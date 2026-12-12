@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "418fb87c857f64d8de523a887de84ab6563dbd8f859c7570e224c1b64ca8dff8",
+  "source_digest": "6f4185e2c12d97f579f748a9640d5c28e04769cb3e56b095af43f7f80963a9f2",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -24248,12 +24248,12 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "418fb87c857f64d8de523a887de84ab6563dbd8f859c7570e224c1b64ca8dff8",
+    "source_digest": "6f4185e2c12d97f579f748a9640d5c28e04769cb3e56b095af43f7f80963a9f2",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "adcebeafe20061b834dcf18559aac849d4920c1f0e54b231737cbb5e3a9296a7",
+      "inventory_sha256": "8344f757d26930a6c917440a9b3419ca451248f84acb25e587f367de0b300386",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -39844,6 +39844,132 @@
           "header": "include/sf/overlay_title.h",
           "header_sha256": "842ee9d088b905c0f5bc95c6a1f6a2091ccb9b073aab865674500166a80b919f",
           "functions": [
+            {
+              "name": "TitleMoveSaveSlot",
+              "guest_name": "sf_TitleMoveSaveSlot",
+              "address": "0x80148cd4",
+              "size": 180,
+              "target_sha256": "bac61cbadf574a126e14fb2d649a8f5fef24a00f6e03d0178c397b0e79ec8adb",
+              "native_source": "src/recovered/overlay_title_counterparts.c",
+              "native_body_sha256": "646254b537873e0b0bce3d1aef079f46f2fe48a35c6156207a2ff4a3a588675a",
+              "guest_source": "src/xport/overlays/title/counterparts.c",
+              "guest_body_sha256": "fba399c8ef18f599e7d840a2239ec341e47db04c25beead3684b6c8c59999459",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_title_card_state_8014A818",
+                  "address": "0x8014a818",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_title_cur_item_8014A8F0",
+                  "address": "0x8014a8f0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_title_mode_8014A8B0",
+                  "address": "0x8014a8b0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_title_menu_items_8014A8B4",
+                  "address": "0x8014a8b4",
+                  "size": 28,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_title_new_menu_8014B468",
+                  "address": "0x8014b468",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "SysPlaySong",
+                  "address": "0x8006bc98"
+                }
+              ]
+            },
+            {
+              "name": "TitleSelectSaveSlot",
+              "guest_name": "sf_TitleSelectSaveSlot",
+              "address": "0x80148c00",
+              "size": 180,
+              "target_sha256": "0c699708c5275b1e5e13ad469855002c2bcf63e516d5c4a836c507ab934dd3c2",
+              "native_source": "src/recovered/overlay_title_counterparts.c",
+              "native_body_sha256": "c8ab70092a07968ef78fcd70bd1ba35d37e45e10bebe3b39b35f79194093f1d8",
+              "guest_source": "src/xport/overlays/title/counterparts.c",
+              "guest_body_sha256": "83beaa2b4995f55b5c724d16650ccb8b764a23bf3c1fc1813cb64285f8e6ea15",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_title_slot_count_8014A8C4",
+                  "address": "0x8014a8c4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_title_cur_item_8014A8F0",
+                  "address": "0x8014a8f0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_title_slot_8014A808",
+                  "address": "0x8014a808",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_title_text_80146D04",
+                  "address": "0x80146d04",
+                  "size": 12,
+                  "access_width": 1
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "SysPlaySong",
+                  "address": "0x8006bc98"
+                },
+                {
+                  "name": "EGSDebugAssert",
+                  "address": "0x800ddc34"
+                },
+                {
+                  "name": "TitleModePush",
+                  "address": "0x8014775c"
+                },
+                {
+                  "name": "sf_TitleModePush",
+                  "address": "0x8014775c"
+                },
+                {
+                  "name": "TitleModePop",
+                  "address": "0x8014785c"
+                },
+                {
+                  "name": "sf_TitleModePop",
+                  "address": "0x8014785c"
+                },
+                {
+                  "name": "TitleResetState",
+                  "address": "0x80147c08"
+                },
+                {
+                  "name": "sf_TitleResetState",
+                  "address": "0x80147c08"
+                }
+              ]
+            },
             {
               "name": "TitleSetSelectionTarget",
               "guest_name": "sf_TitleSetSelectionTarget",
@@ -66231,6 +66357,150 @@
           "linked_artifact_sha256": "0b53759066fd24125a0113a844e90faef58187d8d29dc7c196d85a3578592125",
           "base_artifact": "local/build/ps1/overlay-matching/SUBWAY3/Subway3StopSong24/guest/base.elf",
           "base_artifact_sha256": "8fa833492a3f44c5013b12112c20d702e32eb91450825694dbc6ad39dc0081bb"
+        },
+        "exact": true
+      },
+      {
+        "unit": "TITLE",
+        "name": "TitleMoveSaveSlot",
+        "address": "0x80148cd4",
+        "size": 180,
+        "target_sha256": "bac61cbadf574a126e14fb2d649a8f5fef24a00f6e03d0178c397b0e79ec8adb",
+        "native": {
+          "symbol": "TitleMoveSaveSlot",
+          "source": "src/recovered/overlay_title_counterparts.c",
+          "body_sha256": "646254b537873e0b0bce3d1aef079f46f2fe48a35c6156207a2ff4a3a588675a",
+          "header": "include/sf/overlay_title.h",
+          "header_sha256": "842ee9d088b905c0f5bc95c6a1f6a2091ccb9b073aab865674500166a80b919f",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 180,
+          "compiled_sha256": "bac61cbadf574a126e14fb2d649a8f5fef24a00f6e03d0178c397b0e79ec8adb",
+          "exact": true,
+          "preprocessed_sha256": "dbdf929a3f8c761ce66e20e7ecf5e59a337fa5d657d06ee686ce742f55d507cd",
+          "linker_sha256": "138fc9c2d539f022d2169686d3c555b75f13e0f8bd1e31097190f5f58615d980",
+          "linked_artifact": "local/build/ps1/overlay-matching/TITLE/TitleMoveSaveSlot/native/function.elf",
+          "linked_artifact_sha256": "f9588e36269ab996ae023afea0d9dba739d55b3fc4d611afc3fbcd0c3cf47074",
+          "base_artifact": "local/build/ps1/overlay-matching/TITLE/TitleMoveSaveSlot/native/base.elf",
+          "base_artifact_sha256": "228cda7266f901e70ae230a7cef3e3cc33c1e524dc2ed31f0170bfafeb86dc50"
+        },
+        "guest": {
+          "symbol": "sf_TitleMoveSaveSlot",
+          "source": "src/xport/overlays/title/counterparts.c",
+          "body_sha256": "fba399c8ef18f599e7d840a2239ec341e47db04c25beead3684b6c8c59999459",
+          "header": "include/sf/overlay_title.h",
+          "header_sha256": "842ee9d088b905c0f5bc95c6a1f6a2091ccb9b073aab865674500166a80b919f",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 180,
+          "compiled_sha256": "bac61cbadf574a126e14fb2d649a8f5fef24a00f6e03d0178c397b0e79ec8adb",
+          "exact": true,
+          "preprocessed_sha256": "1b53af862a53bf1817a38595ea0e59522de9b1ef4076bf244b1eca0733d2207d",
+          "linker_sha256": "138fc9c2d539f022d2169686d3c555b75f13e0f8bd1e31097190f5f58615d980",
+          "linked_artifact": "local/build/ps1/overlay-matching/TITLE/TitleMoveSaveSlot/guest/function.elf",
+          "linked_artifact_sha256": "e525b998255f827cc4f44bb7dee527b3d2c322830a02ec636172ca1dd82334e3",
+          "base_artifact": "local/build/ps1/overlay-matching/TITLE/TitleMoveSaveSlot/guest/base.elf",
+          "base_artifact_sha256": "24e1fdb7186f3678ba06b2d5dda7917b4533d5c0bb1bbcff99868ec7cfad24da"
+        },
+        "exact": true
+      },
+      {
+        "unit": "TITLE",
+        "name": "TitleSelectSaveSlot",
+        "address": "0x80148c00",
+        "size": 180,
+        "target_sha256": "0c699708c5275b1e5e13ad469855002c2bcf63e516d5c4a836c507ab934dd3c2",
+        "native": {
+          "symbol": "TitleSelectSaveSlot",
+          "source": "src/recovered/overlay_title_counterparts.c",
+          "body_sha256": "c8ab70092a07968ef78fcd70bd1ba35d37e45e10bebe3b39b35f79194093f1d8",
+          "header": "include/sf/overlay_title.h",
+          "header_sha256": "842ee9d088b905c0f5bc95c6a1f6a2091ccb9b073aab865674500166a80b919f",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 180,
+          "compiled_sha256": "0c699708c5275b1e5e13ad469855002c2bcf63e516d5c4a836c507ab934dd3c2",
+          "exact": true,
+          "preprocessed_sha256": "8d776668bf02e5559b0762768b05026dfd603216ba2dd47a7bca7093a9056cc3",
+          "linker_sha256": "2191f4335f2aa7f9cb489ea26fc1af09aed1f2e242d607bccfd25f3d9e4ca2ca",
+          "linked_artifact": "local/build/ps1/overlay-matching/TITLE/TitleSelectSaveSlot/native/function.elf",
+          "linked_artifact_sha256": "c2832de3707e80c3d8894310a043526f8913ce3e35919b949e74d0c737cc8da4",
+          "base_artifact": "local/build/ps1/overlay-matching/TITLE/TitleSelectSaveSlot/native/base.elf",
+          "base_artifact_sha256": "a729ed58643a7d876300d335922094b633969188660a1e0ba19b5613feca1ef9"
+        },
+        "guest": {
+          "symbol": "sf_TitleSelectSaveSlot",
+          "source": "src/xport/overlays/title/counterparts.c",
+          "body_sha256": "83beaa2b4995f55b5c724d16650ccb8b764a23bf3c1fc1813cb64285f8e6ea15",
+          "header": "include/sf/overlay_title.h",
+          "header_sha256": "842ee9d088b905c0f5bc95c6a1f6a2091ccb9b073aab865674500166a80b919f",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 180,
+          "compiled_sha256": "0c699708c5275b1e5e13ad469855002c2bcf63e516d5c4a836c507ab934dd3c2",
+          "exact": true,
+          "preprocessed_sha256": "78eba1518188668d041fc6c7099bcd88f933f74300d0968077ed3c60e7d4b261",
+          "linker_sha256": "2191f4335f2aa7f9cb489ea26fc1af09aed1f2e242d607bccfd25f3d9e4ca2ca",
+          "linked_artifact": "local/build/ps1/overlay-matching/TITLE/TitleSelectSaveSlot/guest/function.elf",
+          "linked_artifact_sha256": "d0ef23594b640dc1298f80639cdd5a16c2eff3268cdf1a964d2e8acdb8887ab5",
+          "base_artifact": "local/build/ps1/overlay-matching/TITLE/TitleSelectSaveSlot/guest/base.elf",
+          "base_artifact_sha256": "c73269f4af3049dff4d9b25953e0cd41d8d7df485ef018c2f5d796f7abdf7e16"
         },
         "exact": true
       },

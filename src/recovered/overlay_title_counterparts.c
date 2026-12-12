@@ -8,6 +8,45 @@
 #include "sf/overlay_title.h"
 
 #ifdef SF_PS1_MATCHING
+void TitleMoveSaveSlot(sint32 cursor)
+{
+    extern sint32 sf_title_card_state_8014A818;
+    extern sint32 sf_title_cur_item_8014A8F0;
+    extern uint32 sf_title_mode_8014A8B0;
+    extern sint32 sf_title_menu_items_8014A8B4[7];
+    extern sint32 sf_title_new_menu_8014B468;
+
+    if (cursor == 1 && sf_title_card_state_8014A818)
+        cursor = cursor - sf_title_cur_item_8014A8F0 + 1;
+    if (cursor < sf_title_menu_items_8014A8B4[sf_title_mode_8014A8B0] && cursor >= 0) {
+        if (!sf_title_new_menu_8014B468)
+            SysPlaySong(5, 2, 0, 0);
+        sf_title_cur_item_8014A8F0 = cursor;
+    }
+}
+
+void TitleSelectSaveSlot(void)
+{
+    extern sint32 sf_title_slot_count_8014A8C4;
+    extern sint32 sf_title_cur_item_8014A8F0;
+    extern sint32 sf_title_slot_8014A808;
+    extern char sf_title_text_80146D04[];
+    extern void TitleModePush(uint32 mode);
+    extern void TitleModePop(void);
+
+    if (sf_title_cur_item_8014A8F0 < sf_title_slot_count_8014A8C4 - 1) {
+        SysPlaySong(5, 1, 0, 0);
+        sf_title_slot_8014A808 = sf_title_cur_item_8014A8F0 - 1;
+        if ((uint32)sf_title_slot_8014A808 >= 5)
+            EGSDebugAssert(1, 0, sf_title_text_80146D04, 1937);
+        TitleModePush(5);
+    } else {
+        SysPlaySong(5, 0, 0, 0);
+        TitleResetState();
+        TitleModePop();
+    }
+}
+
 /* TITLE 0x801473A4; authored name; prototype counterpart func_80141CE0 (selection rectangle target). */
 void TitleSetSelectionTarget(sint32 x, sint32 y, sint32 w, sint32 h)
 {
