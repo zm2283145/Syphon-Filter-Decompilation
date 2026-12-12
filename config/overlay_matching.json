@@ -4029,6 +4029,34 @@
             ]
           },
           {
+            "name": "Park2PlayEncounterLine",
+            "guest_name": "sf_Park2PlayEncounterLine",
+            "address": "0x80146a5c",
+            "size": 44,
+            "target_sha256": "9a39260d2175821a5dab485ff9277b7ee1ce05596d203b514f7e1215271e531e",
+            "native_source": "src/recovered/overlay_park2_counterparts.c",
+            "native_body_sha256": "06750de949d5bc7e97ebd10dcf5fffcf2b5a2756e2c53d3683cb1e2dc7f619f1",
+            "guest_source": "src/xport/overlays/park2/counterparts.c",
+            "guest_body_sha256": "43340064de2fc5858bfd9f98bc139b077738512e128bcedde1488a5dce65d50b",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "D_PARK2_80148E40",
+                "address": "0x80148e40",
+                "size": 76,
+                "access_width": 4
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "SysSoundPlayRandTimeLimitedNoRepeatGobjXA",
+                "address": "0x8006cd10"
+              }
+            ]
+          },
+          {
             "name": "Park2BombDamaged",
             "guest_name": "sf_Park2BombDamaged",
             "address": "0x80146a88",

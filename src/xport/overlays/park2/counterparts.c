@@ -28,6 +28,15 @@ void sf_Park2SpawnObjectBlast(const void *object)
     sf_park2_particle_explosion(-1, point, (sint32)(uintptr_t)D_PARK2_80148DA8, 1433, 1);
 }
 
+/* PARK2 0x80146A5C; authored name. */
+void sf_Park2PlayEncounterLine(void *object)
+{
+    extern uint32 D_PARK2_80148E40[19];
+    extern void SysSoundPlayRandTimeLimitedNoRepeatGobjXA(void *, void *);
+
+    SysSoundPlayRandTimeLimitedNoRepeatGobjXA(D_PARK2_80148E40, object);
+}
+
 /* PARK2 0x80146CA8; prototype SIPHON.MAP name iPark2Init (level init; retail also clears 0x8014A408). */
 void sf_iPark2Init(void)
 {

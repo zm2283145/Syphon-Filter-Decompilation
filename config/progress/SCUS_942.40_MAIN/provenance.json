@@ -1,6 +1,6 @@
 {
-  "report_sha256": "512fe9123b904735abcc253fcd3d5f2952adde2fe542c7091143240edb14e30b",
-  "source_digest": "2a5cc78828e8e4d895a1b4ccc059074206a4d8d27850731d0d368fd0ef3fc0a1",
+  "report_sha256": "a4ce8fb71e4e57d4afc35337fd060300ed40021ee2089f977fa4e07439432446",
+  "source_digest": "8dce998118d0a8f8b2070eeaf3c9dcfcdbb58cbb09ab81248ffe5c5d8910aea7",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "f7c59e866b6cb2323f3b57e620e0872a014684564461a719b77cc8d76434d96f",
+      "inventory_sha256": "a45ea8da1515ed81276708e5329f0caff4b8df6f7bfdc9ab1bb1519d5f09262f",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -4175,6 +4175,34 @@
                 {
                   "name": "sf_park2_particle_explosion",
                   "address": "0x8004f6dc"
+                }
+              ]
+            },
+            {
+              "name": "Park2PlayEncounterLine",
+              "guest_name": "sf_Park2PlayEncounterLine",
+              "address": "0x80146a5c",
+              "size": 44,
+              "target_sha256": "9a39260d2175821a5dab485ff9277b7ee1ce05596d203b514f7e1215271e531e",
+              "native_source": "src/recovered/overlay_park2_counterparts.c",
+              "native_body_sha256": "06750de949d5bc7e97ebd10dcf5fffcf2b5a2756e2c53d3683cb1e2dc7f619f1",
+              "guest_source": "src/xport/overlays/park2/counterparts.c",
+              "guest_body_sha256": "43340064de2fc5858bfd9f98bc139b077738512e128bcedde1488a5dce65d50b",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "D_PARK2_80148E40",
+                  "address": "0x80148e40",
+                  "size": 76,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "SysSoundPlayRandTimeLimitedNoRepeatGobjXA",
+                  "address": "0x8006cd10"
                 }
               ]
             },
@@ -22405,6 +22433,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "f625eb941aecbf07b98f2c23cd146ce358dae3fba1bc5510862c2df2c0cfc903"
+    "compiler_ledger_sha256": "ceb7c4417c23bb7d04ef470f11222fc08fac0c85e0ca725db7a584c330ddc7bd"
   }
 }
