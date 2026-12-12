@@ -1,6 +1,6 @@
 {
-  "report_sha256": "1d32f106baddcb4651bbee4c1484048d08442137eccb0f45a7c772263894c34e",
-  "source_digest": "17ccf794c88b6753ce8bd38a0a656d35c534d47e48ac4ed064a1c2f6bfe85484",
+  "report_sha256": "498547c4f41d8b0b489861908667bd748a277290ba3aaf974a79cb21e3d1020c",
+  "source_digest": "1a18ccefe85cecf1cde2105bafac5759fa9876d23e51a3747f716c6fee64dd56",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "f734742f6b0058b0c156c23aa68155512da75555da68399c587881c116a83e7c",
+      "inventory_sha256": "c004cf86a230a73234eb5517bfd28b28d7be03ceb3951b9020de1801f17de8e4",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -19965,6 +19965,155 @@
               ]
             },
             {
+              "name": "MenuColorToggleText",
+              "guest_name": "sf_MenuColorToggleText",
+              "address": "0x8013f298",
+              "size": 300,
+              "target_sha256": "596fea3c73f85f78a18d9499d60b4a3a4e31001018dc1d2bd0ba3fed9d68ce91",
+              "native_source": "src/recovered/overlay_menu_counterparts.c",
+              "native_body_sha256": "b5107f21134186eac9e0bd45fe07250cb5ff710c120bdb1e86829aa52f249f72",
+              "guest_source": "src/xport/overlays/menu/counterparts.c",
+              "guest_body_sha256": "001db074258f55584dd06b34aa2d7a537d885e4d9ff181415f8f4475e5112232",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [],
+              "external_functions": [
+                {
+                  "name": "TextSetStringIntensity",
+                  "address": "0x80086e44"
+                },
+                {
+                  "name": "TextStringRect",
+                  "address": "0x800864f8"
+                },
+                {
+                  "name": "MenuDrawFrame",
+                  "address": "0x8013ec20"
+                },
+                {
+                  "name": "sf_MenuDrawFrame",
+                  "address": "0x8013ec20"
+                }
+              ]
+            },
+            {
+              "name": "MenuOpenPositionEditor",
+              "guest_name": "sf_MenuOpenPositionEditor",
+              "address": "0x80144628",
+              "size": 436,
+              "target_sha256": "839d4db62a911c357113f4e109fb834fbe4323a7b5a425a718243eb8c6742a28",
+              "native_source": "src/recovered/overlay_menu_counterparts.c",
+              "native_body_sha256": "f10b4c8b7bf009fdd301389e94a6c66ee83570afef6b113b89c464acdf1b2152",
+              "guest_source": "src/xport/overlays/menu/counterparts.c",
+              "guest_body_sha256": "4847df26866d53e25e47c179dad8ae2021d4d46e2f74f8149276508e67f18eb1",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_menu_quad_8014648C",
+                  "address": "0x8014648c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_menu_gInterfaceWindow_80116998",
+                  "address": "0x80116998",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_menu_position_text_80146490",
+                  "address": "0x80146490",
+                  "size": 12,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_menu_position_title_80145D88",
+                  "address": "0x80145d88",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_menu_strings_80146454",
+                  "address": "0x80146454",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_menu_position_title_id_8014644E",
+                  "address": "0x8014644e",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "MenuSourceX",
+                  "address": "0x8011658c",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "MenuSourceY",
+                  "address": "0x8011658e",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "MenuPositionX",
+                  "address": "0x80145da4",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "MenuPositionY",
+                  "address": "0x80145da6",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "MenuFlags",
+                  "address": "0x8012d69e",
+                  "size": 2,
+                  "access_width": 2
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "InterfaceSetMode",
+                  "address": "0x80044848"
+                },
+                {
+                  "name": "sf_menu_func_8013E9A8",
+                  "address": "0x8013e9a8"
+                },
+                {
+                  "name": "TextSetStringIntensity",
+                  "address": "0x80086e44"
+                },
+                {
+                  "name": "TextAddPersistentString",
+                  "address": "0x80085e04"
+                },
+                {
+                  "name": "TextSetStringJustification",
+                  "address": "0x80086254"
+                },
+                {
+                  "name": "TextStringRect",
+                  "address": "0x800864f8"
+                },
+                {
+                  "name": "EGSDisplayBuildPoly4F",
+                  "address": "0x800c7cec"
+                },
+                {
+                  "name": "EGSDisplayAddPoly",
+                  "address": "0x800c7bb0"
+                }
+              ]
+            },
+            {
               "name": "MenuTruncateTextItems",
               "guest_name": "sf_MenuTruncateTextItems",
               "address": "0x8013fdb8",
@@ -21094,6 +21243,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "c69434b1cb430b0f53a64d56e36244dc5ec2baf1b691252a829cefda71e19f9f"
+    "compiler_ledger_sha256": "5a67de34f487c77794691221b0548d679c728a57742b8664d29a9da6247bfe94"
   }
 }

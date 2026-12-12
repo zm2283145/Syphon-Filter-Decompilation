@@ -885,6 +885,71 @@ void sf_MenuInitializeVolumeBoxes(void)
     sf_menu_func_8013F298(&sf_menu_stereo_option, SysSoundGetStereoFlag(), 0);
 }
 
+void sf_MenuColorToggleText(void *item, sint32 enabled, sint32 frame)
+{
+    struct SfMoMenuItem { sint32 count; void *strings; uint16 *textIds; };
+    extern sint16 *TextStringRect(uint16 text, sint32 all);
+    struct SfMoMenuItem *text = item;
+
+    if (frame) {
+        uint16 selected;
+        if (enabled) {
+            TextSetStringIntensity(text->textIds[1], 140, 240, 140);
+            TextSetStringIntensity(text->textIds[2], 160, 90, 90);
+            selected = text->textIds[1];
+        } else {
+            TextSetStringIntensity(text->textIds[1], 90, 160, 90);
+            TextSetStringIntensity(text->textIds[2], 240, 140, 140);
+            selected = text->textIds[2];
+        }
+        sf_MenuDrawFrame((uint32)(uintptr_t)TextStringRect(selected, 0));
+    } else if (enabled) {
+        TextSetStringIntensity(text->textIds[1], 90, 160, 90);
+        TextSetStringIntensity(text->textIds[2], 100, 60, 60);
+    } else {
+        TextSetStringIntensity(text->textIds[1], 60, 100, 60);
+        TextSetStringIntensity(text->textIds[2], 160, 90, 90);
+    }
+}
+
+void sf_MenuOpenPositionEditor(void)
+{
+    struct SfMoPoly36 { uint32 tag; uint8 bytes[11]; uint8 code; uint8 other[20]; };
+    extern struct SfMoPoly36 *sf_menu_quad_8014648C;
+    extern SfDisplayView *sf_menu_gInterfaceWindow_80116998;
+    extern uint16 sf_menu_position_text_80146490[6];
+    extern char *sf_menu_position_title_80145D88;
+    extern void *sf_menu_strings_80146454;
+    extern uint16 sf_menu_position_title_id_8014644E;
+    extern void sf_menu_func_8013E9A8(sint32 a, sint32 b);
+    extern uint16 TextAddPersistentString(char *str, void *sprites, sint16 x, sint16 y);
+    extern void TextSetStringJustification(sint32 text, sint32 justification);
+    extern sint16 *TextStringRect(uint16 text, sint32 all);
+    uint16 title;
+    sint16 *rect;
+    sint32 i;
+
+    InterfaceSetMode(1);
+    sf_menu_func_8013E9A8(9, 9);
+    for (i = 0; i < 6; i++)
+        TextSetStringIntensity(sf_menu_position_text_80146490[i], 0, 0, 0);
+    title = TextAddPersistentString(sf_menu_position_title_80145D88, sf_menu_strings_80146454, 0, 0);
+    TextSetStringJustification(title, 0);
+    TextSetStringIntensity(title, 130, 160, 200);
+    rect = TextStringRect(title, 0);
+    EGSDisplayBuildPoly4F((uint32)(uintptr_t)sf_menu_quad_8014648C, 0,
+                         ((rect[0] - 5) & 0xFFFF) | ((uint32)(rect[1] - 4) << 16),
+                         ((rect[0] + rect[2] + 5) & 0xFFFF) | ((uint32)(rect[1] - 4) << 16),
+                         ((rect[0] - 5) & 0xFFFF) | ((uint32)(rect[1] + rect[3] + 4) << 16),
+                         ((rect[0] + rect[2] + 5) & 0xFFFF) | ((uint32)(rect[1] + rect[3] + 4) << 16));
+    sf_menu_quad_8014648C->code |= 2;
+    EGSDisplayAddPoly(sf_menu_gInterfaceWindow_80116998, &sf_menu_quad_8014648C->tag);
+    sf_menu_position_title_id_8014644E = title;
+    MenuPositionX = MenuSourceX;
+    MenuPositionY = MenuSourceY;
+    MenuFlags |= 1;
+}
+
 /* MENU 0x801419F4; authored name; prototype func_8013B780 (volume change for the sound page). */
 void sf_MenuVolumeChange(sint32 delta)
 {
