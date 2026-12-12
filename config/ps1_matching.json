@@ -16309,7 +16309,7 @@
       "assembler_flags": [
         "-G8",
         "--dont-force-G0",
-        "--absolute-externs=gObjectives,SfSaveGameState"
+        "--absolute-externs=SfNpcObjectiveState,SfSaveGameState"
       ],
       "prototype": "0x800902A4"
     },
@@ -23725,18 +23725,18 @@
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
-      "name": "gObjectives",
+      "name": "SfNpcObjectiveState",
       "address": "0x8011699C",
       "size": 4,
-      "identity_evidence": "November SIPHON.MAP and corresponding NPCCopKilledWashington accesses. See MrSapps/UnfilteredSyphon 8950f27 src/main/npc.c.",
+      "identity_evidence": "November SIPHON.MAP gObjectives. Retain the shared SfNpcObjectiveState linker name. See NPCCopKilledWashington in MrSapps/UnfilteredSyphon 8950f27 src/main/npc.c.",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
       "prototype": "0x801102E0"
     },
     {
-      "name": "gLevelInnocentsKilled",
+      "name": "SfNpcInnocentKills",
       "address": "0x8011698C",
       "size": 4,
-      "identity_evidence": "November SIPHON.MAP and corresponding NPCCopKilledWashington accesses. See MrSapps/UnfilteredSyphon 8950f27 src/main/npc.c.",
+      "identity_evidence": "November SIPHON.MAP gLevelInnocentsKilled. Retain the host SfNpcInnocentKills linker name. See NPCCopKilledWashington in MrSapps/UnfilteredSyphon 8950f27 src/main/npc.c.",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
       "prototype": "0x801102D0"
     },

@@ -3093,13 +3093,13 @@ int32_t EGSAnimHMDCreate(void *model, int32_t animations, int32_t unused, uint8_
 /* 0x80066B08: NPCCopKilledWashington (prototype MAP 0x800660B8).
    See MrSapps/UnfilteredSyphon 8950f27, src/main/npc.c. Retail reads
    gPlayerOffset before stack setup. The three callers pass objective
-   zero and a second index of zero, one or three. Handles a police/innocent kill on the Washington levels: the first player
-   kill of an innocent fails the objective, and NPC kills of model-46 targets
-   trigger the second objective message. */
+   zero and a second index of zero, one or three. The first innocent
+   killed by the player fails the objective. NPC kills of model-46
+   targets trigger the second objective message. */
 void NPCCopKilledWashington(int16_t id, int16_t by, int32_t ref, int32_t objective, int32_t objective2)
 {
-    extern uint32_t *gObjectives;
-    extern int32_t gLevelInnocentsKilled;
+    extern uint32_t *gObjectives __asm__("SfNpcObjectiveState");
+    extern int32_t gLevelInnocentsKilled __asm__("SfNpcInnocentKills");
     extern uint32_t gameObjectsModelInfoWords[];
     extern void sub_800669F4(int16_t id, int16_t by);
     extern int32_t SysSoundIsXAPlaying(void);
@@ -3109,7 +3109,6 @@ void NPCCopKilledWashington(int16_t id, int16_t by, int32_t ref, int32_t objecti
 #ifndef SF_PS1_MATCHING
     extern SfLevelObjectRecord76 *gameObjectsInfo;
 #endif
-
 
     if (by == gPlayerOffset) {
         if (gObjectives == 0 || !(gObjectives[8] & (1 << objective))) {

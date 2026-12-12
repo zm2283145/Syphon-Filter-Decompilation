@@ -5910,7 +5910,7 @@ int32_t sub_800E154C(int32_t *vector, SfFixVector3 *unit, SfFixVector3 *along, S
 #ifdef SF_PS1_MATCHING
 void sub_80017ED8(int32_t objective, int32_t quipFrom)
 {
-    extern uint32_t *gObjectives;
+    extern uint32_t *SfNpcObjectiveState;
     extern uint32_t mLastTickAddedObjectives;
     extern uint32_t gExeTick;
     extern uint8_t gAddingObjectiveViaQuip;
@@ -5920,7 +5920,7 @@ void sub_80017ED8(int32_t objective, int32_t quipFrom)
     extern void SysExeTickQueueTimer(void *callback, int32_t ticks, int32_t data);
     extern void SfLevelContactDelayedCallback(int32_t argument);
     extern void iLevelAddingObjectiveMsgDelayed(int32_t argument);
-    uint32_t *state = gObjectives;
+    uint32_t *state = SfNpcObjectiveState;
     uint32_t bit;
     uint16_t quip;
 
@@ -16265,7 +16265,7 @@ void LevelMissionFailed(int16_t reason, int32_t xa, uint8_t secondary)
     typedef struct SfMissionPlayer { uint8_t pad00[24]; SfMissionHealth *health; } SfMissionPlayer;
     typedef struct SfMissionObjectives { uint8_t pad00[20]; uint32_t secondary_failures; uint8_t pad18[8]; uint32_t primary_failures; } SfMissionObjectives;
     extern SfMissionPlayer *sfMissionPlayer __asm__("gObjPlayer");
-    extern SfMissionObjectives *sfMissionObjectives __asm__("gObjectives");
+    extern SfMissionObjectives *sfMissionObjectives __asm__("SfNpcObjectiveState");
     extern uint8_t gMissionFailed __asm__("SfByte_80116B24");
     extern uint8_t mMissionFailedMsgFlag __asm__("SfByte_80115CC8");
     extern uint16_t sfMissionLevel __asm__("gSysInfo");
@@ -16664,7 +16664,7 @@ void SaveObjectivesNTimersReinit(void *argument, int32_t *timer)
 {
     typedef struct SfReinitObjectives { uint8_t pad00[16]; uint32_t bits[6]; } SfReinitObjectives;
     typedef struct SfReinitSaved { uint8_t pad00[112]; uint32_t bits[6]; int32_t countdown, timer; } SfReinitSaved;
-    extern SfReinitObjectives *sfReinitObjectives __asm__("gObjectives");
+    extern SfReinitObjectives *sfReinitObjectives __asm__("SfNpcObjectiveState");
     extern SfReinitSaved sfReinitSaved __asm__("SfSaveGameState");
     extern void InterfaceCountdownAbort(void);
     extern void InterfaceCountdownReset(int32_t ticks);
@@ -18710,7 +18710,7 @@ void LevelObjectiveComplete(int16_t objective)
         uint32_t reported;
     } SfObjectiveStatus;
     extern SfObjectivePlayer *sfObjectivePlayer __asm__("gObjPlayer");
-    extern SfObjectiveStatus *sfObjectiveStatus __asm__("gObjectives");
+    extern SfObjectiveStatus *sfObjectiveStatus __asm__("SfNpcObjectiveState");
     extern char *sfObjectiveReminder __asm__("SfWord_801162E0");
     extern uint8_t SfByte_80116B24;
     extern uint32_t gExeTick;
