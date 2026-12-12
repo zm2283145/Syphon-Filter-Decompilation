@@ -1,6 +1,74 @@
 /* Guest twins of the TITLE.OVL counterpart routines in src/recovered/overlay_title_counterparts.c. */
 #include "sf/overlay_title.h"
 
+void sf_TitleSelectCardAction(void)
+{
+    extern sint32 sf_title_cur_item_8014A8F0;
+    extern sint32 sf_title_card_state_8014A818;
+    extern uint32 sf_title_mode_8014A8B0;
+    extern void sf_TitleCardShutdown(void);
+    extern sint32 sf_title_func_80148070(sint32 result);
+    extern void sf_TitleQueueCardOp(sint32 op);
+    sint32 state;
+
+    SysPlaySong(5, 1, 0, 0);
+    switch (sf_title_cur_item_8014A8F0) {
+    case 0:
+    default:
+        sf_TitleCardShutdown();
+        sf_title_mode_8014A8B0 = 10;
+        break;
+    case 1:
+        state = sf_title_card_state_8014A818;
+        if (state == 1)
+            goto confirm;
+        if (state == 0)
+            goto open_slots;
+        if (state == 4)
+            goto format;
+        goto report_card;
+    }
+    return;
+
+confirm:
+    sf_title_func_80148070(1);
+    return;
+format:
+    sf_title_func_80148070(4);
+    return;
+report_card:
+    sf_TitleQueueCardOp(3);
+open_slots:
+    sf_TitleQueueCardOp(7);
+    sf_TitleQueueCardOp(5);
+}
+
+void sf_TitleMoveMenuHighlight(sint32 cursor)
+{
+    struct SfMoMenuEntry { sint32 count; char **strings; uint16 *textIds; };
+    extern uint32 sf_title_mode_8014A8B0;
+    extern sint32 sf_title_card_ready_8014A838;
+    extern sint32 sf_title_menu_items_8014A8B4[7];
+    extern struct SfMoMenuEntry *sf_title_menus_8014A8D0[8];
+    extern sint32 sf_title_cur_item_8014A8F0;
+    extern void TextSetStringIntensity(uint16 text, sint32 r, sint32 g, sint32 b);
+    extern void sf_title_func_80148610(uint16 text);
+    uint32 mode = sf_title_mode_8014A8B0;
+    sint32 count;
+    uint16 *ids;
+
+    if (mode == 1 && sf_title_card_ready_8014A838 != 2)
+        return;
+    count = sf_title_menu_items_8014A8B4[mode];
+    ids = sf_title_menus_8014A8D0[mode][1].textIds;
+    if (cursor < count && cursor >= 0) {
+        TextSetStringIntensity(ids[sf_title_cur_item_8014A8F0], 0x6E, 0x82, 0xC8);
+        sf_title_cur_item_8014A8F0 = cursor;
+        TextSetStringIntensity(ids[cursor], 0xB4, 0xB4, 0xF0);
+        sf_title_func_80148610(ids[sf_title_cur_item_8014A8F0]);
+    }
+}
+
 void sf_TitleMoveSaveSlot(sint32 cursor)
 {
     extern sint32 sf_title_card_state_8014A818;
