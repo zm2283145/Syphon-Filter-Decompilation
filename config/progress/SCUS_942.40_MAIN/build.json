@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "101dec49c82e29e8a57b4fa4b7a4138e02970b683065c98b3e7c9bccda1528ef",
+  "source_digest": "d98616f09bc7dce664199b3ca5394b23997fb2e89712093a8f152dae15cb3916",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -24248,12 +24248,12 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "101dec49c82e29e8a57b4fa4b7a4138e02970b683065c98b3e7c9bccda1528ef",
+    "source_digest": "d98616f09bc7dce664199b3ca5394b23997fb2e89712093a8f152dae15cb3916",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "33c619c6aee19b463d91fc50eedfc9021e96c5bc8b72c24b9476f1315159acc0",
+      "inventory_sha256": "52e2604b1ca8b2032ea4c8c60580eb3f341ce5e2c621fb9d7ecc86a91f0d9657",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -44357,6 +44357,34 @@
                 {
                   "name": "sf_menu_InterfacePlaceQuad",
                   "address": "0x8003b138"
+                }
+              ]
+            },
+            {
+              "name": "MenuDeleteSliderPolys",
+              "guest_name": "sf_MenuDeleteSliderPolys",
+              "address": "0x8013f670",
+              "size": 164,
+              "target_sha256": "6a231ae566082084f539f0df796846ab35e74085c9dd056c9f7c35e7899bda8c",
+              "native_source": "src/recovered/overlay_menu_counterparts.c",
+              "native_body_sha256": "a767be369bd72928141cef97b0354c6c0cf0b8f04083d64fa36b93ada02e8e80",
+              "guest_source": "src/xport/overlays/menu/counterparts.c",
+              "guest_body_sha256": "23586599db631c8672a1a2b1c8f2a0a9ab1b2a8c96dffb6851dcc0c8c6b4ce16",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_menu_gInterfaceWindow_80116998",
+                  "address": "0x80116998",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "EGSDisplayDeletePoly",
+                  "address": "0x800c7bf8"
                 }
               ]
             },
@@ -74007,6 +74035,78 @@
           "linked_artifact_sha256": "9fe88bac0ba7792a66164c540363f08314e1362159bf5f67fc0c01e0208d9d7a",
           "base_artifact": "local/build/ps1/overlay-matching/MENU/MenuSetBoxWidth/guest/base.elf",
           "base_artifact_sha256": "15c420ac5e9279de7b57ad80238d578ef8f5feda9538dc48ebb378f272649bfb"
+        },
+        "exact": true
+      },
+      {
+        "unit": "MENU",
+        "name": "MenuDeleteSliderPolys",
+        "address": "0x8013f670",
+        "size": 164,
+        "target_sha256": "6a231ae566082084f539f0df796846ab35e74085c9dd056c9f7c35e7899bda8c",
+        "native": {
+          "symbol": "MenuDeleteSliderPolys",
+          "source": "src/recovered/overlay_menu_counterparts.c",
+          "body_sha256": "a767be369bd72928141cef97b0354c6c0cf0b8f04083d64fa36b93ada02e8e80",
+          "header": "include/sf/overlay_menu.h",
+          "header_sha256": "d1e105dc799fef2b19f1b245400190d7e4c9cdeb65cd7ea3973b3f358a97f79e",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 164,
+          "compiled_sha256": "6a231ae566082084f539f0df796846ab35e74085c9dd056c9f7c35e7899bda8c",
+          "exact": true,
+          "preprocessed_sha256": "68fd5415b75f2018f6fa802b867ff3540a2dc7a370624d322c6458c676a4018d",
+          "linker_sha256": "0c3e3eb4f062b5340b309f5977a4c69ad690fa6eec82611101e219d5f13cfa8e",
+          "linked_artifact": "local/build/ps1/overlay-matching/MENU/MenuDeleteSliderPolys/native/function.elf",
+          "linked_artifact_sha256": "9354d7b862879892c97c898c61bbca46bf0f3e6602df0fecc819f1cf0f49556d",
+          "base_artifact": "local/build/ps1/overlay-matching/MENU/MenuDeleteSliderPolys/native/base.elf",
+          "base_artifact_sha256": "674ae07d85b503ae0f057d49f3a5b3c1f48b68d82a87aeb196354e8a1525280c"
+        },
+        "guest": {
+          "symbol": "sf_MenuDeleteSliderPolys",
+          "source": "src/xport/overlays/menu/counterparts.c",
+          "body_sha256": "23586599db631c8672a1a2b1c8f2a0a9ab1b2a8c96dffb6851dcc0c8c6b4ce16",
+          "header": "include/sf/overlay_menu.h",
+          "header_sha256": "d1e105dc799fef2b19f1b245400190d7e4c9cdeb65cd7ea3973b3f358a97f79e",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 164,
+          "compiled_sha256": "6a231ae566082084f539f0df796846ab35e74085c9dd056c9f7c35e7899bda8c",
+          "exact": true,
+          "preprocessed_sha256": "c247be51874228a897f417deffd81ef82df5c30010d51a7e9004222a981c9427",
+          "linker_sha256": "0c3e3eb4f062b5340b309f5977a4c69ad690fa6eec82611101e219d5f13cfa8e",
+          "linked_artifact": "local/build/ps1/overlay-matching/MENU/MenuDeleteSliderPolys/guest/function.elf",
+          "linked_artifact_sha256": "d43a8836d92d8803c34e20add187ce9f349f72f036de8721a0449627f8b85555",
+          "base_artifact": "local/build/ps1/overlay-matching/MENU/MenuDeleteSliderPolys/guest/base.elf",
+          "base_artifact_sha256": "9ad25173aceb8ced039736f029ade4e6a5c60841e2a5b61547548251f41ed0ca"
         },
         "exact": true
       },

@@ -19541,6 +19541,26 @@
             ]
           },
           {
+            "name": "MenuDeleteSliderPolys",
+            "guest_name": "sf_MenuDeleteSliderPolys",
+            "address": "0x8013f670",
+            "size": 164,
+            "target_sha256": "6a231ae566082084f539f0df796846ab35e74085c9dd056c9f7c35e7899bda8c",
+            "native_source": "src/recovered/overlay_menu_counterparts.c",
+            "native_body_sha256": "a767be369bd72928141cef97b0354c6c0cf0b8f04083d64fa36b93ada02e8e80",
+            "guest_source": "src/xport/overlays/menu/counterparts.c",
+            "guest_body_sha256": "23586599db631c8672a1a2b1c8f2a0a9ab1b2a8c96dffb6851dcc0c8c6b4ce16",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_menu_gInterfaceWindow_80116998", "address": "0x80116998", "size": 4, "access_width": 4}
+            ],
+            "external_functions": [
+              {"name": "EGSDisplayDeletePoly", "address": "0x800c7bf8"}
+            ]
+          },
+          {
             "name": "MenuMainSelect",
             "guest_name": "sf_MenuMainSelect",
             "address": "0x8013f714",

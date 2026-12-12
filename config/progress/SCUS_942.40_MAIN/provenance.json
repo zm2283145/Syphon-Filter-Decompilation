@@ -1,6 +1,6 @@
 {
-  "report_sha256": "3d92dd6c8d5b01dadd405d72f2693ff0c9c3b63c3e55f3ba2ad050ce7a07a897",
-  "source_digest": "101dec49c82e29e8a57b4fa4b7a4138e02970b683065c98b3e7c9bccda1528ef",
+  "report_sha256": "49677db7fb3026cbe35d2686d541979413fa46869fd6ba5a4ac1d0ea8bdb3c3a",
+  "source_digest": "d98616f09bc7dce664199b3ca5394b23997fb2e89712093a8f152dae15cb3916",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "33c619c6aee19b463d91fc50eedfc9021e96c5bc8b72c24b9476f1315159acc0",
+      "inventory_sha256": "52e2604b1ca8b2032ea4c8c60580eb3f341ce5e2c621fb9d7ecc86a91f0d9657",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -20246,6 +20246,34 @@
               ]
             },
             {
+              "name": "MenuDeleteSliderPolys",
+              "guest_name": "sf_MenuDeleteSliderPolys",
+              "address": "0x8013f670",
+              "size": 164,
+              "target_sha256": "6a231ae566082084f539f0df796846ab35e74085c9dd056c9f7c35e7899bda8c",
+              "native_source": "src/recovered/overlay_menu_counterparts.c",
+              "native_body_sha256": "a767be369bd72928141cef97b0354c6c0cf0b8f04083d64fa36b93ada02e8e80",
+              "guest_source": "src/xport/overlays/menu/counterparts.c",
+              "guest_body_sha256": "23586599db631c8672a1a2b1c8f2a0a9ab1b2a8c96dffb6851dcc0c8c6b4ce16",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_menu_gInterfaceWindow_80116998",
+                  "address": "0x80116998",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "EGSDisplayDeletePoly",
+                  "address": "0x800c7bf8"
+                }
+              ]
+            },
+            {
               "name": "MenuMainSelect",
               "guest_name": "sf_MenuMainSelect",
               "address": "0x8013f714",
@@ -22731,6 +22759,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "68767f145e6249fb7a0d4a64fbdd31e20470f3e68ff63973da50654485e29c6f"
+    "compiler_ledger_sha256": "84c45b62845bcf40a0f86084a8a3e814e1e9fa17f9f15b896bae51c24ae9c755"
   }
 }

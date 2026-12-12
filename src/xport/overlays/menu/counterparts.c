@@ -2,6 +2,25 @@
 #include "sf/overlay_menu.h"
 
 #ifdef SF_PS1_MATCHING
+/* MENU 0x8013F670: unlink the two lines and two quads of a volume slider. */
+void sf_MenuDeleteSliderPolys(uint32 *box)
+{
+    extern SfDisplayView *sf_menu_gInterfaceWindow_80116998;
+    uint32 *poly;
+
+    if (box[0])
+        EGSDisplayDeletePoly(sf_menu_gInterfaceWindow_80116998, box);
+    poly = box + 6;
+    if (*poly)
+        EGSDisplayDeletePoly(sf_menu_gInterfaceWindow_80116998, poly);
+    poly = box + 12;
+    if (*poly)
+        EGSDisplayDeletePoly(sf_menu_gInterfaceWindow_80116998, poly);
+    poly = box + 21;
+    if (*poly)
+        EGSDisplayDeletePoly(sf_menu_gInterfaceWindow_80116998, poly);
+}
+
 /* MENU 0x8014167C: audio page cursor callback. */
 void sf_MenuMoveAudioOptionCursor(sint32 cursor)
 {
