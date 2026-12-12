@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "8dce998118d0a8f8b2070eeaf3c9dcfcdbb58cbb09ab81248ffe5c5d8910aea7",
+  "source_digest": "489986e4c5539d1dbf887ba72a7bd3d0e7cd4baef4bc120206302ca2f5395f81",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -24248,12 +24248,12 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "8dce998118d0a8f8b2070eeaf3c9dcfcdbb58cbb09ab81248ffe5c5d8910aea7",
+    "source_digest": "489986e4c5539d1dbf887ba72a7bd3d0e7cd4baef4bc120206302ca2f5395f81",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "a45ea8da1515ed81276708e5329f0caff4b8df6f7bfdc9ab1bb1519d5f09262f",
+      "inventory_sha256": "53e27593fb9a9ba0e9046ca601d063bb7a0f2eb75afd15ba43cdbb5e24e1b904",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -28693,6 +28693,40 @@
           "header": "include/sf/overlay_museum2.h",
           "header_sha256": "c7ef9e516e8f565e673286a5be3b693847852d192eaae1697605fba545c6d26b",
           "functions": [
+            {
+              "name": "Museum2InitTextureAnimation0",
+              "guest_name": "sf_Museum2InitTextureAnimation0",
+              "address": "0x801468e8",
+              "size": 60,
+              "target_sha256": "5cac0f787101d45fc2a54f8ad4d465beeb470796a157ac103a2e258d9806408d",
+              "native_source": "src/recovered/overlay_museum2_counterparts.c",
+              "native_body_sha256": "e366c88380b9ee6a3fbc60effdf436b21b69ab329ada21af36ea8a88a6de341a",
+              "guest_source": "src/xport/overlays/museum2/counterparts.c",
+              "guest_body_sha256": "0b8615d760ecf003b601e93c7a2418a5259db9129216cc6bc5689f6bce2bebc7",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "D_MUSEUM2_80147B24",
+                  "address": "0x80147b24",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "D_MUSEUM2_80147B3C",
+                  "address": "0x80147b3c",
+                  "size": 36,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "EGSDisplayInitTextureAnimation",
+                  "address": "0x800cc7c4"
+                }
+              ]
+            },
             {
               "name": "Museum2InitTextureAnimation5",
               "guest_name": "sf_Museum2InitTextureAnimation5",
@@ -51533,6 +51567,78 @@
           "linked_artifact_sha256": "9749ee0d5d002a0fb6085286c2f4486eaa471d0fd3afa9b39ec28caee4902278",
           "base_artifact": "local/build/ps1/overlay-matching/PARK2/Park2BossAttackTimer/guest/base.elf",
           "base_artifact_sha256": "7f0dfa788d303d3525cd22d9c41c08f7e7c1507d20b64c508144176cf038114a"
+        },
+        "exact": true
+      },
+      {
+        "unit": "MUSEUM2",
+        "name": "Museum2InitTextureAnimation0",
+        "address": "0x801468e8",
+        "size": 60,
+        "target_sha256": "5cac0f787101d45fc2a54f8ad4d465beeb470796a157ac103a2e258d9806408d",
+        "native": {
+          "symbol": "Museum2InitTextureAnimation0",
+          "source": "src/recovered/overlay_museum2_counterparts.c",
+          "body_sha256": "e366c88380b9ee6a3fbc60effdf436b21b69ab329ada21af36ea8a88a6de341a",
+          "header": "include/sf/overlay_museum2.h",
+          "header_sha256": "c7ef9e516e8f565e673286a5be3b693847852d192eaae1697605fba545c6d26b",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 60,
+          "compiled_sha256": "5cac0f787101d45fc2a54f8ad4d465beeb470796a157ac103a2e258d9806408d",
+          "exact": true,
+          "preprocessed_sha256": "f7c03571b9f1ae805f8ee54800075dd0c718573f5425323b3f47c5b43126bdae",
+          "linker_sha256": "ee9bb8c7e9262264a0db49deca3a68e32878c94b9d33bc26dd8ac2b100a2af20",
+          "linked_artifact": "local/build/ps1/overlay-matching/MUSEUM2/Museum2InitTextureAnimation0/native/function.elf",
+          "linked_artifact_sha256": "cbf470c26456a11f14f9fd0b2afeae6f97e76ec342303eb3f376552ae1fd3a91",
+          "base_artifact": "local/build/ps1/overlay-matching/MUSEUM2/Museum2InitTextureAnimation0/native/base.elf",
+          "base_artifact_sha256": "28eb96d22ad54899accdfe0c914ff70c49dcff8e7d764da6fa96daa7a74db257"
+        },
+        "guest": {
+          "symbol": "sf_Museum2InitTextureAnimation0",
+          "source": "src/xport/overlays/museum2/counterparts.c",
+          "body_sha256": "0b8615d760ecf003b601e93c7a2418a5259db9129216cc6bc5689f6bce2bebc7",
+          "header": "include/sf/overlay_museum2.h",
+          "header_sha256": "c7ef9e516e8f565e673286a5be3b693847852d192eaae1697605fba545c6d26b",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 60,
+          "compiled_sha256": "5cac0f787101d45fc2a54f8ad4d465beeb470796a157ac103a2e258d9806408d",
+          "exact": true,
+          "preprocessed_sha256": "e18bb6d4a46f84627c770c6c7d80d281c9cdfc58044c402063ecf4585777c20b",
+          "linker_sha256": "ee9bb8c7e9262264a0db49deca3a68e32878c94b9d33bc26dd8ac2b100a2af20",
+          "linked_artifact": "local/build/ps1/overlay-matching/MUSEUM2/Museum2InitTextureAnimation0/guest/function.elf",
+          "linked_artifact_sha256": "8d855aa03b7390cc540f1cdd897c099bbb7a8718cc6b6ccc5131013d5d4f39af",
+          "base_artifact": "local/build/ps1/overlay-matching/MUSEUM2/Museum2InitTextureAnimation0/guest/base.elf",
+          "base_artifact_sha256": "829f4f5e71ef1b9c65ad4c37dce0ddfef8d83be9343524b7ccb53bacbad393ae"
         },
         "exact": true
       },

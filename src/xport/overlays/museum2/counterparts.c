@@ -1,6 +1,18 @@
 /* Guest twins of the MUSEUM2.OVL counterpart routines in src/recovered/overlay_museum2_counterparts.c. */
 #include "sf/overlay_museum2.h"
 
+#ifdef SF_PS1_MATCHING
+/* MUSEUM2 0x801468E8; authored name. */
+void sf_Museum2InitTextureAnimation0(void)
+{
+    extern uint32 D_MUSEUM2_80147B24;
+    extern uint32 D_MUSEUM2_80147B3C[9];
+    uint8 *animation = EGSDisplayInitTextureAnimation(&D_MUSEUM2_80147B24, D_MUSEUM2_80147B3C, 9, 60, 0);
+
+    animation[9] = 32;
+}
+#endif
+
 /* MUSEUM2 0x80146F2C; authored name; no prototype counterpart paired (use-string query: returns the class-59 object message for use kind 4; unlinked objects count as class 59). */
 uint32 sf_Museum2UseString(sint16 id, sint16 kind)
 {

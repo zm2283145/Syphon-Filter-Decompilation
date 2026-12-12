@@ -1,6 +1,6 @@
 {
-  "report_sha256": "a4ce8fb71e4e57d4afc35337fd060300ed40021ee2089f977fa4e07439432446",
-  "source_digest": "8dce998118d0a8f8b2070eeaf3c9dcfcdbb58cbb09ab81248ffe5c5d8910aea7",
+  "report_sha256": "bc265de6eb831480bca0ec8dc099626ccf743178f05b89177f5d4abb44400847",
+  "source_digest": "489986e4c5539d1dbf887ba72a7bd3d0e7cd4baef4bc120206302ca2f5395f81",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "a45ea8da1515ed81276708e5329f0caff4b8df6f7bfdc9ab1bb1519d5f09262f",
+      "inventory_sha256": "53e27593fb9a9ba0e9046ca601d063bb7a0f2eb75afd15ba43cdbb5e24e1b904",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -4578,6 +4578,40 @@
           "header": "include/sf/overlay_museum2.h",
           "header_sha256": "c7ef9e516e8f565e673286a5be3b693847852d192eaae1697605fba545c6d26b",
           "functions": [
+            {
+              "name": "Museum2InitTextureAnimation0",
+              "guest_name": "sf_Museum2InitTextureAnimation0",
+              "address": "0x801468e8",
+              "size": 60,
+              "target_sha256": "5cac0f787101d45fc2a54f8ad4d465beeb470796a157ac103a2e258d9806408d",
+              "native_source": "src/recovered/overlay_museum2_counterparts.c",
+              "native_body_sha256": "e366c88380b9ee6a3fbc60effdf436b21b69ab329ada21af36ea8a88a6de341a",
+              "guest_source": "src/xport/overlays/museum2/counterparts.c",
+              "guest_body_sha256": "0b8615d760ecf003b601e93c7a2418a5259db9129216cc6bc5689f6bce2bebc7",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "D_MUSEUM2_80147B24",
+                  "address": "0x80147b24",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "D_MUSEUM2_80147B3C",
+                  "address": "0x80147b3c",
+                  "size": 36,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "EGSDisplayInitTextureAnimation",
+                  "address": "0x800cc7c4"
+                }
+              ]
+            },
             {
               "name": "Museum2InitTextureAnimation5",
               "guest_name": "sf_Museum2InitTextureAnimation5",
@@ -22433,6 +22467,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "ceb7c4417c23bb7d04ef470f11222fc08fac0c85e0ca725db7a584c330ddc7bd"
+    "compiler_ledger_sha256": "095e111cb491f1fbe11044ba6e1a10861c34e854c49a76b08e52acb1680f9f0f"
   }
 }

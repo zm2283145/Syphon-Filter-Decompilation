@@ -433,6 +433,7 @@ Check `origin/main` and the claims folder before taking any of these.
 - Round 267 adds `Park2SpawnObjectBlast` (`0x801468D8–0x80146958`, direct call at `0x801469A8`), 128 B of US retail PARK2 Code. It copies the model position before negating Y and calls the existing MAIN `ParticleExplosion` with the overlay's direction-vector address. The extent starts at the PARK2 Code boundary, after a table of data values; the next entry at `0x80146958` remains uncredited. The vector at `0x80148DA8` is address-only for this round. No MAIN Code, Data, or regional credit is claimed.
 
 - Round 268 adds `Park2PlayEncounterLine` (`0x80146A5C–0x80146A88`, direct MAIN call at `0x8006A060`), 44 B of US retail PARK2 Code. It passes the existing dialogue table at `0x80148E40` and the incoming object to `SysSoundPlayRandTimeLimitedNoRepeatGobjXA`. The linked-blast caller and MAIN animation-rate helper remain uncredited. No MAIN Code, Data, or regional credit is claimed.
+- Round 270 adds `Museum2InitTextureAnimation0` (`0x801468E8–0x80146924`, callback queued at `0x8014749C`), 60 B of US retail MUSEUM2 Code. The entry begins at the Code boundary and invokes the existing MAIN texture-animation initializer before setting the height to 32. The frame and animation tables at `0x80147B24` and `0x80147B3C` have existing Data proofs; no new Data, MAIN Code, or regional credit is claimed.
 
 ## Deferred header batch (do once, at a session end)
 
