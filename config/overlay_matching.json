@@ -4001,6 +4001,34 @@
         "header_sha256": "822e42a7c3099eb0fac52e6a4cf35faf64f394ec5de0b7b42404e719be938639",
         "functions": [
           {
+            "name": "Park2SpawnObjectBlast",
+            "guest_name": "sf_Park2SpawnObjectBlast",
+            "address": "0x801468d8",
+            "size": 128,
+            "target_sha256": "f0a36f140167d8b69e8b1546e495708f51455d5343879f3b849234c368d2d08e",
+            "native_source": "src/recovered/overlay_park2_counterparts.c",
+            "native_body_sha256": "2b9818d78dbaba0c8eb62e23401ca55445a0e80bd38824507f5a34de68431f13",
+            "guest_source": "src/xport/overlays/park2/counterparts.c",
+            "guest_body_sha256": "4166ed937544ad7c2f1a4269911a208d03b34354fc55b120ab096cc9526d6641",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "D_PARK2_80148DA8",
+                "address": "0x80148da8",
+                "size": 16,
+                "access_width": 4
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "sf_park2_particle_explosion",
+                "address": "0x8004f6dc"
+              }
+            ]
+          },
+          {
             "name": "Park2BombDamaged",
             "guest_name": "sf_Park2BombDamaged",
             "address": "0x80146a88",

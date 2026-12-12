@@ -1,6 +1,33 @@
 /* Guest twins of the PARK2.OVL counterpart routines in src/recovered/overlay_park2_counterparts.c. */
 #include "sf/overlay_park2.h"
 
+/* PARK2 0x801468D8; authored name. The model's Y coordinate has the opposite sign. */
+void sf_Park2SpawnObjectBlast(const void *object)
+{
+    typedef struct {
+        uint8 opaque00[20];
+        sint32 x, y, z;
+    } Model;
+    typedef struct {
+        uint8 opaque00[12];
+        const Model *model_0c;
+    } Reference;
+    typedef struct {
+        uint8 opaque00[8];
+        const Reference *reference_08;
+    } Object;
+    extern uint32 D_PARK2_80148DA8[4];
+    extern uint8 *sf_park2_particle_explosion(sint32, sint32 *, sint32, sint32, sint32);
+    const Object *source = object;
+    sint32 point[4];
+
+    point[0] = source->reference_08->model_0c->x;
+    point[1] = source->reference_08->model_0c->y;
+    point[2] = source->reference_08->model_0c->z;
+    point[1] = 0u - (uint32)point[1];
+    sf_park2_particle_explosion(-1, point, (sint32)(uintptr_t)D_PARK2_80148DA8, 1433, 1);
+}
+
 /* PARK2 0x80146CA8; prototype SIPHON.MAP name iPark2Init (level init; retail also clears 0x8014A408). */
 void sf_iPark2Init(void)
 {

@@ -1,6 +1,6 @@
 {
-  "report_sha256": "0f725a0b9698ba8786239d3a70a9be6bcf095e37fc871923e9c5cfa7d2b5ef70",
-  "source_digest": "f080eb6ebe6e7d8147e1a8219ba6ab60cf6992c89cd9d8057ad2337ade47a830",
+  "report_sha256": "512fe9123b904735abcc253fcd3d5f2952adde2fe542c7091143240edb14e30b",
+  "source_digest": "2a5cc78828e8e4d895a1b4ccc059074206a4d8d27850731d0d368fd0ef3fc0a1",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "2b5f01df3eab84841d1d505d09e63f4d77faabeea1652d5616c72029f40dc07e",
+      "inventory_sha256": "f7c59e866b6cb2323f3b57e620e0872a014684564461a719b77cc8d76434d96f",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -4150,6 +4150,34 @@
           "header": "include/sf/overlay_park2.h",
           "header_sha256": "822e42a7c3099eb0fac52e6a4cf35faf64f394ec5de0b7b42404e719be938639",
           "functions": [
+            {
+              "name": "Park2SpawnObjectBlast",
+              "guest_name": "sf_Park2SpawnObjectBlast",
+              "address": "0x801468d8",
+              "size": 128,
+              "target_sha256": "f0a36f140167d8b69e8b1546e495708f51455d5343879f3b849234c368d2d08e",
+              "native_source": "src/recovered/overlay_park2_counterparts.c",
+              "native_body_sha256": "2b9818d78dbaba0c8eb62e23401ca55445a0e80bd38824507f5a34de68431f13",
+              "guest_source": "src/xport/overlays/park2/counterparts.c",
+              "guest_body_sha256": "4166ed937544ad7c2f1a4269911a208d03b34354fc55b120ab096cc9526d6641",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "D_PARK2_80148DA8",
+                  "address": "0x80148da8",
+                  "size": 16,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_park2_particle_explosion",
+                  "address": "0x8004f6dc"
+                }
+              ]
+            },
             {
               "name": "Park2BombDamaged",
               "guest_name": "sf_Park2BombDamaged",
@@ -22377,6 +22405,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "9a1267c3a1a969066517f2fbbe2b889ae894e877fa9151a94c49f5a3f6ee459c"
+    "compiler_ledger_sha256": "f625eb941aecbf07b98f2c23cd146ce358dae3fba1bc5510862c2df2c0cfc903"
   }
 }

@@ -430,6 +430,8 @@ Check `origin/main` and the claims folder before taking any of these.
 - Round 254 adds `BaseExtInitializeSmoke` (`0x8014A424–0x8014A59C`, direct calls at `0x80148080`, `0x80148280`, and `0x80148994`), 376 B of US retail BASEEXT Code. It initializes the smoke emitter from the player position and two existing vector objects, preserving the active-group and allocation checks. The vector objects do not receive new Data credit. No regional mapping is claimed.
 - Round 255 adds `BaseextProcessObjects` (`0x801477E4–0x80147A10`, with direct calls at `0x801476AC`, `0x8014775C`, `0x80147A3C`, `0x80148478`, `0x801489E0`, and `0x80149480`), 556 B of US retail BASEEXT Code. The routine only tests the incoming mode word for zero; existing aliases at that address pass either zero or the player object's address. Expressing the object loop as an indexed 76-byte stride lets GCC strength-reduce it into the retail instruction order. Adjacent `BaseextPlaySong15` and `BaseextAlert` are already accounted for; no Data or regional credit is claimed.
 
+- Round 267 adds `Park2SpawnObjectBlast` (`0x801468D8–0x80146958`, direct call at `0x801469A8`), 128 B of US retail PARK2 Code. It copies the model position before negating Y and calls the existing MAIN `ParticleExplosion` with the overlay's direction-vector address. The extent starts at the PARK2 Code boundary, after a table of data values; the next entry at `0x80146958` remains uncredited. The vector at `0x80148DA8` is address-only for this round. No MAIN Code, Data, or regional credit is claimed.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:
