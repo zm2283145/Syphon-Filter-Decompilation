@@ -8886,6 +8886,14 @@
       "access_width": 1,
       "identity_evidence": "Run flag (SIPHON.MAP gRunFlag) set from the run argument by sub_800C973C",
       "inferred_type": "Authored access view only; no data matching claim"
+    },
+    {
+      "name": "SfWord_8010BB54",
+      "address": "0x8010BB54",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Strafe side (1 left / 2 right) word of the joystick controller block (SfJoyController_8010BB3C + 0x18) read by sub_80038E1C (prototype joystick.c JoystickGobjTurn D_801056F8 test)",
+      "inferred_type": "Authored access view only; no data matching claim"
     }
   ]
 }

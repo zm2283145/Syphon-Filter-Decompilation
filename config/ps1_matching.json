@@ -18117,6 +18117,18 @@
       "forced_match": [
         "asm_barrier"
       ]
+    },
+    {
+      "name": "sub_80038E1C",
+      "address": "0x80038E1C",
+      "size": 1524,
+      "target_sha256": "70c6aa908adc8342fae532595acdc7f949b6e0ac050c5b1b9b3784e3de154e0f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gCASJoystickGobjID,SfWord_8010BCA0,SfWord_8010BB54"
+      ]
     }
   ],
   "external_functions": [
@@ -19954,10 +19966,6 @@
     {
       "name": "sub_80031858",
       "address": "0x80031858"
-    },
-    {
-      "name": "sub_80038E1C",
-      "address": "0x80038E1C"
     },
     {
       "name": "sub_8001D9A4",
