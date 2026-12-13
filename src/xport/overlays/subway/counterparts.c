@@ -933,3 +933,100 @@ void sf_TRAINObjDispatch(void *message)
         break;
     }
 }
+
+/* SUBWAY 0x80148168; authored name (SUBWAY counterpart of PARK ParkObjectKilled). Destroyed-object callback: the hostage NPC (sets the npc-dead flag and completes the objective once the crate is gone too), cops (NPCCopKilledWashington with the objective result), guards killed by a train or by weapon 6/7 or a class-1 weapon (SubwayTrainHitGuards), bombs, the detonator (mission failed, big explosion, fire wave, kill everyone) and the crate. FORCED (asm_barrier, shaping_local): see the FORCED comments in the body. */
+void sf_SubwayObjectKilled(sint16 id, sint16 by, sint32 arg2, sint32 arg3)
+{
+    struct SfSwFlags { uint8 npcDead : 1; uint8 crateDead : 1; uint8 switchUsed : 1; uint8 inTunnel : 1; uint8 agentMarked : 1; uint8 rest : 3; uint8 opaque01[3]; };
+    struct SfSwVec { sint32 vx; sint32 vy; sint32 vz; sint32 pad; };
+    struct SfSwWeapon { uint32 flags_00; uint8 opaque04[28]; };
+    struct SfSwRuntime { uint8 flags_00; uint8 flags_01; sint16 id_02; uint8 opaque04[30]; uint8 npcState_22; uint8 flags_23; };
+    struct SfSwObject { uint8 opaque00[36]; union { uint8 weapon; uint32 flags; } u_24; uint8 opaque28[8]; sint16 ref_30; uint8 opaque32[2]; struct SfSwRuntime *gobj_34; uint8 opaque38[20]; };
+    extern sint16 sf_subway_npc_id_80116AAE;
+    extern uint8 sf_subway_detonated_80116960;
+    extern uint8 sf_subway_mission_failed_80116B24;
+    extern uint16 sf_subway_current_weapon_80115FB8;
+    extern struct SfSwWeapon sf_subway_weapon_info_8010C390[];
+    extern struct SfSwFlags sf_subway_flags_80149910[];
+    extern sint16 sf_subway_SubwayObjectiveResult(sint32 objective);
+    extern void sf_subway_NPCCopKilledWashington(sint16 id, sint16 by, sint16 ref, sint32 zero, sint16 result);
+    extern void sf_subway_SubwayTrainHitGuards(void *object, sint16 by);
+    extern void sf_subway_ObjectBombDeath(sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_subway_ParticleFireWaveDeath(void);
+    extern void sf_subway_DamageKillAllPeople(sint32 by, sint32 kind);
+    extern void sf_subway_SysPlayXA(sint32 track, sint32 entity, sint32 force);
+    extern void sf_subway_LevelObjectiveComplete(sint32 objective);
+    struct SfSwVec pos;
+    struct SfSwRuntime *rt;
+    struct SfSwRuntime *attacker;
+    sint32 type;
+    sint16 ref;
+    uint16 weapon;
+    sint32 bits;
+
+    rt = ((struct SfSwObject *)gameObjectsInfo)[id].gobj_34;
+    {
+        /* FORCED: shaping_local - the block temp t (class_00 is already sint16, 666 fits) is a no-op in C; it makes retail's
+           lhu + shared sll/sra 16 after the ternary join. Writing the ternary straight into type: 860/868 bytes, 35/217 words
+           (also with a (sint16) cast); declaring type as sint16 instead: 868/868, 210/217 words. */
+        sint16 t = id != 666 ? gameObjectsModelInfo[gameObjectsInfo[id].definition_00].class_00 : 666;
+        type = t;
+    }
+    if (type == 1) {
+        if (id == sf_subway_npc_id_80116AAE && !sf_subway_detonated_80116960) {
+            sf_subway_flags_80149910[0].npcDead = 1;
+            if (sf_subway_flags_80149910[0].crateDead) {
+                sf_subway_SysPlayXA(0x62, 0, 1);
+                sf_subway_LevelObjectiveComplete(0);
+            }
+        }
+    } else if (type == 53) {
+        if (!sf_subway_detonated_80116960) {
+            ref = ((struct SfSwObject *)gameObjectsInfo)[id].ref_30;
+            sf_subway_NPCCopKilledWashington(id, by, ref, 0, sf_subway_SubwayObjectiveResult(ref));
+        }
+    } else if (type == 77) {
+        if (by != -1) {
+            if (by != gPlayerOffset) {
+                attacker = ((struct SfSwObject *)gameObjectsInfo)[by].gobj_34;
+                if (rt->npcState_22 == 2) {
+                    type = attacker->id_02;
+                    weapon = ((struct SfSwObject *)gameObjectsInfo)[type].u_24.weapon;
+                    if (((struct SfSwObject *)gameObjectsInfo)[type].u_24.weapon == 0) {
+                        bits = ((struct SfSwObject *)gameObjectsInfo)[type].u_24.flags & 0x3000;
+                        if (bits != 0x1000) {
+                            weapon = bits == 0x2000 ? 0x14 : 0;
+                        } else {
+                            weapon = 0x13;
+                        }
+                    }
+                } else {
+                    weapon = 0;
+                }
+            } else {
+                weapon = sf_subway_current_weapon_80115FB8;
+            }
+            /* FORCED: asm_barrier - hides the 16-bit range of weapon so the (uint16)(weapon - 6) < 2 test keeps retail's andi 0xffff (natural best 864/868: identical except that andi) */
+            __asm__("" : "=r"(weapon) : "0"(weapon));
+            if (((sf_subway_weapon_info_8010C390[(sint16)weapon].flags_00 >> 8) & 7) == 1 || (uint16)(weapon - 6) < 2) {
+                sf_subway_SubwayTrainHitGuards(rt, by);
+            }
+        }
+    } else if (type == 46) {
+        if (!(rt->flags_01 & 0x80)) {
+            sf_subway_ObjectBombDeath(1, 0x6B, 0, arg3);
+        }
+    } else if (type == 88) {
+        sf_subway_mission_failed_80116B24 = 1;
+        sf_subway_detonated_80116960 = 1;
+        ObjectBigExplosionFX(id, &pos, 0x1000, 5, 10);
+        sf_subway_ParticleFireWaveDeath();
+        sf_subway_DamageKillAllPeople(gPlayerOffset, 0x11);
+    } else if (type == 5) {
+        sf_subway_flags_80149910[0].crateDead = 1;
+        if (sf_subway_flags_80149910[0].npcDead) {
+            sf_subway_SysPlayXA(0x62, 0, 1);
+            sf_subway_LevelObjectiveComplete(0);
+        }
+    }
+}

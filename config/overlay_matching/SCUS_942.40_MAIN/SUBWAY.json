@@ -750,6 +750,118 @@
       ]
     },
     {
+      "name": "SubwayObjectKilled",
+      "guest_name": "sf_SubwayObjectKilled",
+      "address": "0x80148168",
+      "size": 868,
+      "target_sha256": "f722bed80a38db989d3e3345b08f55616156a57c5c88db5406bedfb8c72acbaa",
+      "native_source": "src/recovered/overlay_subway_counterparts.c",
+      "native_body_sha256": "20fff9ebe747ce68dd3710d78446240d6c3a9dd7daa9c55f5b15f5b7c0af6ed2",
+      "guest_source": "src/xport/overlays/subway/counterparts.c",
+      "guest_body_sha256": "bc67b7c56d4ecf66c4f0b4141bcf0f27001cfb3a9a668b55e18bf0b3ef5a29b7",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "gameObjectsInfo",
+          "address": "0x80115ccc",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "gameObjectsModelInfo",
+          "address": "0x80116b98",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "gPlayerOffset",
+          "address": "0x80116ab0",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_subway_npc_id_80116AAE",
+          "address": "0x80116aae",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_subway_detonated_80116960",
+          "address": "0x80116960",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_subway_mission_failed_80116B24",
+          "address": "0x80116b24",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_subway_current_weapon_80115FB8",
+          "address": "0x80115fb8",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_subway_weapon_info_8010C390",
+          "address": "0x8010c390",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_subway_flags_80149910",
+          "address": "0x80149910",
+          "size": 4,
+          "access_width": 1
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "sf_subway_SubwayObjectiveResult",
+          "address": "0x80147d88"
+        },
+        {
+          "name": "sf_subway_NPCCopKilledWashington",
+          "address": "0x80066b08"
+        },
+        {
+          "name": "sf_subway_SubwayTrainHitGuards",
+          "address": "0x80147f5c"
+        },
+        {
+          "name": "sf_subway_ObjectBombDeath",
+          "address": "0x80091b9c"
+        },
+        {
+          "name": "ObjectBigExplosionFX",
+          "address": "0x8002a9a8"
+        },
+        {
+          "name": "sf_subway_ParticleFireWaveDeath",
+          "address": "0x80050ab0"
+        },
+        {
+          "name": "sf_subway_DamageKillAllPeople",
+          "address": "0x8006a398"
+        },
+        {
+          "name": "sf_subway_SysPlayXA",
+          "address": "0x8006c620"
+        },
+        {
+          "name": "sf_subway_LevelObjectiveComplete",
+          "address": "0x80017c24"
+        }
+      ],
+      "forced_match": [
+        "asm_barrier",
+        "shaping_local"
+      ]
+    },
+    {
       "name": "SubwayExitCheck",
       "guest_name": "sf_SubwayExitCheck",
       "address": "0x801484cc",
