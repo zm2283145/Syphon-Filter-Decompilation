@@ -775,6 +775,131 @@
       ]
     },
     {
+      "name": "Subway3AramovUpdate",
+      "guest_name": "sf_Subway3AramovUpdate",
+      "address": "0x801480ac",
+      "size": 1388,
+      "target_sha256": "e7502620839d9cfe3bae2e9ff8cfa9098244e0d28897e4498fa3717c44890212",
+      "native_source": "src/recovered/overlay_subway3_counterparts.c",
+      "native_body_sha256": "30bfbbfa64cf725d732a3764cee70c94daea26df571864da7a5eb22f2e158db4",
+      "guest_source": "src/xport/overlays/subway3/counterparts.c",
+      "guest_body_sha256": "bd9e41f6ea6e1efa0c6c5c089ebafc92e89712a066ebc3357e331158d60d6a50",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_s3ai_aramov_80148B7C",
+          "address": "0x80148b7c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_s3ai_state_80148B80",
+          "address": "0x80148b80",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_s3ai_path_80148CD0",
+          "address": "0x80148cd0",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_s3ai_xa_80148AA0",
+          "address": "0x80148aa0",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_s3ai_box_80148AEC",
+          "address": "0x80148aec",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_s3ai_points_80148B0C",
+          "address": "0x80148b0c",
+          "size": 80,
+          "access_width": 4
+        },
+        {
+          "name": "sf_s3ai_normal_80148B6C",
+          "address": "0x80148b6c",
+          "size": 12,
+          "access_width": 4
+        },
+        {
+          "name": "sf_s3ai_normalvx_80148B6C",
+          "address": "0x80148b6c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_s3ai_gObjPlayer",
+          "address": "0x80116b9c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_s3ai_gameObjectsInfo",
+          "address": "0x80115ccc",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_s3ai_gSniperMode",
+          "address": "0x80115e80",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_s3ai_carids_80148CB4",
+          "address": "0x80148cb4",
+          "size": 20,
+          "access_width": 2
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "sf_s3ai_rand",
+          "address": "0x800ec8f4"
+        },
+        {
+          "name": "sf_s3ai_XA",
+          "address": "0x8006cd10"
+        },
+        {
+          "name": "sf_s3ai_IsIntersectXZPoint2UnrotBox",
+          "address": "0x800e279c"
+        },
+        {
+          "name": "sf_s3ai_TrainCarsClear",
+          "address": "0x80147dc0"
+        },
+        {
+          "name": "sf_s3ai_TrainReset",
+          "address": "0x80147c48"
+        },
+        {
+          "name": "sf_s3ai_TrainPlace",
+          "address": "0x80147a5c"
+        },
+        {
+          "name": "Subway3AramovNearTrain",
+          "address": "0x80147f08"
+        },
+        {
+          "name": "sf_s3ai_NPCSetChaseStopFlag",
+          "address": "0x8005ab10"
+        }
+      ],
+      "forced_match": [
+        "duplicate_alias"
+      ]
+    },
+    {
       "name": "Subway3NpcKilled",
       "guest_name": "sf_Subway3NpcKilled",
       "address": "0x80148618",
