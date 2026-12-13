@@ -18147,6 +18147,38 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "EGSGeometryINT_PointProjectOnFacePlaneAlongY",
+      "address": "0x800E1E64",
+      "size": 416,
+      "target_sha256": "1a822b18ed56863bdac4076631655ef28ee2cd979753d1c175b5520039beed50",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "forced_match": [
+        "duplicate_alias",
+        "shaping_local"
+      ]
+    },
+    {
+      "name": "EGSGeometryINT_PointProjectOnPlaneAlongY",
+      "address": "0x800E2004",
+      "size": 624,
+      "target_sha256": "b42d0ed42f9fe8e10ed2908454063561bba16250ef985ba63bd96c71cbc7fe1e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "forced_match": [
+        "duplicate_alias",
+        "shaping_local"
+      ]
     }
   ],
   "external_functions": [
@@ -19996,10 +20028,6 @@
       "address": "0x800959EC"
     },
     {
-      "name": "EGSGeometryINT_PointProjectOnPlaneAlongY",
-      "address": "0x800E2004"
-    },
-    {
       "name": "SetRotMatrix",
       "address": "0x800EB714"
     },
@@ -20018,10 +20046,6 @@
     {
       "name": "GameCameraSetModeFixed",
       "address": "0x8001CC64"
-    },
-    {
-      "name": "EGSGeometryINT_PointProjectOnFacePlaneAlongY",
-      "address": "0x800E1E64"
     },
     {
       "name": "sub_80035D58",
