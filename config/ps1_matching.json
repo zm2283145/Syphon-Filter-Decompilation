@@ -17041,9 +17041,9 @@
       "target_sha256": "d95d96b903cd1d27a68ea26731f43870e119be065e3d87c5110094f925bd319b",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [
-       "-G8",
-       "--dont-force-G0",
-       "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
       ]
     },
     {
@@ -17053,18 +17053,18 @@
       "target_sha256": "bfcfdd4428452f2df4662e213be79027ca281f5d484161148132a006b7b2b254",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [
-       "-G8",
-       "--dont-force-G0",
-       "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,SfOvlEntry_80150E9C"
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,SfOvlEntry_80150E9C"
       ],
       "rodata": {
-       "address": "0x800133E0",
-       "size": 164,
-       "target_sha256": "41e98d7840eb9c07d1dd49991593dce05d5b815cc53d3e034d4e8665a18a32c5",
-       "unowned_alignment_pad": {
-         "bytes": 4,
-         "reason": "Only the 41 dispatch entries belong to this function. The existing D_800133E0 Data record remains unchanged."
-       }
+        "address": "0x800133E0",
+        "size": 164,
+        "target_sha256": "41e98d7840eb9c07d1dd49991593dce05d5b815cc53d3e034d4e8665a18a32c5",
+        "unowned_alignment_pad": {
+          "bytes": 4,
+          "reason": "Only the 41 dispatch entries belong to this function. The existing D_800133E0 Data record remains unchanged."
+        }
       }
     },
     {
@@ -17074,9 +17074,9 @@
       "target_sha256": "dd39de99f5cb9723cc6e3bb5cfe0bb223fe1a9ad0c4e79743edeaa60d1745d0c",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [
-       "-G8",
-       "--dont-force-G0",
-       "--absolute-externs=SfTargetCasSlots,gLevData,SfWord_801169BC"
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfTargetCasSlots,gLevData,SfWord_801169BC"
       ]
     },
     {
@@ -17086,9 +17086,9 @@
       "target_sha256": "4b690efb3365b2fb7dc2976a71c469c021f1d4006fb0fdd190955f8e63537702",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [
-       "-G8",
-       "--dont-force-G0",
-       "--absolute-externs=SfAnimateSlots"
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfAnimateSlots"
       ]
     },
     {
@@ -17098,9 +17098,9 @@
       "target_sha256": "66c21949bcac96b6b033064a5baf7dac9feb6778d9b8db46f9b6bfd17adc6231",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [
-       "-G8",
-       "--dont-force-G0",
-       "--absolute-externs=gameObjectsInfo,npcList"
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,npcList"
       ]
     },
     {
@@ -17110,9 +17110,9 @@
       "target_sha256": "38a32b26683251f18fd835817280cdf848b0e2fe0407c9d5e4a1611c4e43541f",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [
-       "-G8",
-       "--dont-force-G0",
-       "--absolute-externs=npcList"
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=npcList"
       ]
     },
     {
@@ -17122,9 +17122,9 @@
       "target_sha256": "c8cb824bf984fe34605be009fcda2498315bb88377de9d30fc3867673b020507",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [
-       "-G8",
-       "--dont-force-G0",
-       "--absolute-externs=SfTextBackdropPoly,SfRadarPolyColor"
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfTextBackdropPoly,SfRadarPolyColor"
       ]
     },
     {
@@ -17134,10 +17134,10 @@
       "target_sha256": "ce58a8ebf50074b298ad93cab52be279d156e0e8614c661174cfcf7dfa2298d1",
       "compiler": "gcc-2.7.2-psx",
       "assembler_flags": [
-       "-G8",
-       "--dont-force-G0",
-       "--absolute-la",
-       "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gObjPlayer,gExeTick,generatorInfo,gSysInfo"
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-la",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gObjPlayer,gExeTick,generatorInfo,gSysInfo"
       ]
     },
     {
@@ -17274,6 +17274,38 @@
       "size": 1672,
       "target_sha256": "843b322259cfe84eb9e9947618f9ee29573ae55eb6c4838e95df70a790ef6597",
       "compiler": "gcc-2.7.2-psx"
+    },
+    {
+      "name": "GetVoiceVolume",
+      "address": "0x800C31E8",
+      "size": 648,
+      "target_sha256": "2f4fcffe2bbaf92142b8a31ed676ba4e2c5f71f4c4994c95747bd7b6467e0890",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "prototype": "0x800BE6E4"
+    },
+    {
+      "name": "sub_800BF2A0",
+      "address": "0x800BF2A0",
+      "size": 1396,
+      "target_sha256": "f4b984a48aea9dc2e447eb5b58e2a1af60d875904f13abc9d7951d2570aacb94",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "prototype": "0x800BAA28"
+    },
+    {
+      "name": "LOSRotBoxV",
+      "address": "0x80077278",
+      "size": 1532,
+      "asm_source": "src/asm/los_rot_box_v.s",
+      "target_sha256": "9f58c5ad2284bd6ee894bdb6c88fce0f52e27c8482387378b645a251efc17d3f"
     }
   ],
   "external_functions": [
@@ -18637,11 +18669,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "LOSRotBoxV",
-      "address": "0x80077278",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "sub_80088EFC",
       "address": "0x80088EFC",
       "status": "US retail approximate-distance call target of sub_80088FB4; address binding only, independent C matching hold unchanged."
@@ -18657,11 +18684,6 @@
       "address": "0x800861AC",
       "prototype": "0x80085118",
       "status": "SIPHON.MAP callee. Replaces the sound flag on a validated text handle."
-    },
-    {
-      "name": "GetVoiceVolume",
-      "address": "0x800C31E8",
-      "status": "unverified dependency. Retail callee of SetLoopingVolume; prototype SIPHON.MAP name at the matching relative position."
     },
     {
       "name": "SsUtSetDetVVol",
@@ -19178,10 +19200,6 @@
     {
       "name": "NPCTakeShot",
       "address": "0x800630C0"
-    },
-    {
-      "name": "sub_800BF2A0",
-      "address": "0x800BF2A0"
     },
     {
       "name": "NPCActivate",
@@ -27772,6 +27790,14 @@
       "size": 4,
       "access_width": 4,
       "status": "AUTHORED name: observed handler-table prefix or pointer access only; no original global name/allocation claim and no Data credit."
+    },
+    {
+      "name": "gLOSFace",
+      "address": "0x800770F4",
+      "prototype": "0x80076A98",
+      "size": 4,
+      "access_width": 4,
+      "status": "SIPHON.MAP name. A runtime face-selector word in the MAIN text section, written by LOSRotBoxV before each SfLosTestBoxFace call; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
