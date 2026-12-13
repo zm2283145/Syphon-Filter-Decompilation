@@ -112,6 +112,90 @@ void Park2InitializeDisplayPools(void)
     sf_park2_groups_8014A598[4].frame = sf_park2_scene_8014A3FC->animation->frame;
 }
 
+/* PARK2 0x801477E0; pool indexing adapted from MrSapps/UnfilteredSyphon 76bbd940. */
+void Park2RetireFireSegment(int32_t segment, SfVector3 *position, SfDisplayView *view)
+{
+    struct Point { int32_t x, y, z; };
+    struct Light { uint32_t handle; SfFrame *frame; uint8_t opaque08[36]; };
+    struct Runtime { uint8_t flags; uint8_t opaque01[3]; int32_t active, word08; };
+    struct Record {
+        uint8_t opaque00[24];
+        struct Point pos;
+        uint8_t opaque24[16];
+        struct Runtime *runtime;
+        uint8_t opaque38[20];
+    };
+    struct Poly { uint32_t words[12]; };
+    extern int32_t sf_park2_fire_keys[9];
+    extern struct Light sf_park2_fire_lights[9], sf_park2_fade_lights[5];
+    extern struct Poly sf_park2_fire_polys[72];
+    extern uint8_t sf_park2_fire_effect_slot;
+    extern uint16_t sf_park2_fire_tick;
+    extern int16_t sf_park2_fire_effect_first;
+    extern struct Record *sf_park2_fire_objects;
+    extern int32_t ParticleFireFade(int16_t);
+    extern void *ParticleFireShow(int16_t, void *, int32_t, int32_t);
+    extern uint32_t EGSDisplayPointSourceOn(uint32_t);
+    extern uint32_t EGSDisplayPointSourceOff(uint32_t);
+    extern void sub_8002AFB4(int);
+    extern void sub_8002AF78(int);
+    int32_t fire;
+
+    if ((segment & 7) == 0) {
+        int32_t *key;
+        int32_t *handles = sf_park2_fire_keys;
+        fire = segment >> 3;
+        key = handles + fire;
+        if (*key)
+            ParticleFireFade((int16_t)*key);
+        {
+            int32_t id = 0x7fff0000 | sf_park2_fire_tick;
+            *key = id;
+            if (ParticleFireShow((int16_t)id, position, 2048, 0)) {
+                struct Light *light;
+                struct Runtime *runtime;
+                int32_t effect;
+                if (!sf_park2_fire_lights[fire].frame->node) {
+                    sf_park2_fire_lights[fire].frame->x_14 = position->word[0];
+                    sf_park2_fire_lights[fire].frame->y_18 = -position->word[1];
+                    sf_park2_fire_lights[fire].frame->z_1c = position->word[2];
+                } else {
+                    EGSFrameSetPosition(sf_park2_fire_lights[fire].frame, 0, position);
+                }
+                {
+                    struct Light *lights = sf_park2_fire_lights;
+                    light = lights + fire;
+                }
+                if (!light->handle)
+                    EGSDisplayPointSourceOn((uint32_t)(uintptr_t)light);
+                if (++sf_park2_fire_effect_slot >= 3)
+                    sf_park2_fire_effect_slot = 0;
+                effect = sf_park2_fire_effect_slot + sf_park2_fire_effect_first;
+                runtime = sf_park2_fire_objects[effect].runtime;
+                if (runtime->active)
+                    sub_8002AFB4((int)(uintptr_t)runtime);
+                runtime->word08 = 0;
+                sf_park2_fire_objects[effect].pos.x = position->word[0];
+                sf_park2_fire_objects[effect].pos.y = position->word[1] + 96u;
+                sf_park2_fire_objects[effect].pos.z = position->word[2];
+                runtime->active = 1;
+                runtime->flags |= 0x40;
+                sub_8002AF78((int)(uintptr_t)runtime);
+            } else {
+                *key = 0;
+            }
+        }
+    }
+    fire = segment >> 4;
+    if ((segment & 15) == 3) {
+        struct Light *lights = sf_park2_fade_lights;
+        struct Light *light = lights + fire;
+        if (light->handle)
+            EGSDisplayPointSourceOff((uint32_t)(uintptr_t)light);
+    }
+    EGSDisplayDeletePoly(view, sf_park2_fire_polys[segment].words);
+}
+
 /* PARK2 0x801468D8; authored name. The model's Y coordinate has the opposite sign. */
 void Park2SpawnObjectBlast(const void *object)
 {

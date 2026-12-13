@@ -1,6 +1,6 @@
 {
-  "report_sha256": "f75914b65e697fe62f08434af05f4d7c6204f157c6f9cc19f516b1fd9bb8b133",
-  "source_digest": "53ea55a33b7e5d1d80463e55feb4fb4ff9f4997582eff0890c6e6e00c8b68e11",
+  "report_sha256": "9aa3f4449e6cb534ccb50d3b22c430635f76eeb6be9aa8199f6c35de5cf27511",
+  "source_digest": "370d82e0c5edd033a298c28ddfd75ab9b124f19b4f5422724cfe06c560fb27dc",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "96c8ffd86572d371e587088d4e67fc7af5f413f3ab065c45cd567c2580f9c916",
+      "inventory_sha256": "8b2d3a543c218d29eef448287eea940616b22194aa626ecabdf669a78e217e92",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -4771,6 +4771,104 @@
                 {
                   "name": "sf_park2_PointSourceFrame",
                   "address": "0x800cd61c"
+                }
+              ]
+            },
+            {
+              "name": "Park2RetireFireSegment",
+              "guest_name": "sf_Park2RetireFireSegment",
+              "address": "0x801477e0",
+              "size": 684,
+              "target_sha256": "8e4fed2417ac868dc859770e8c776cf0c33bf5c55fe00c7332856142fd0dbd49",
+              "native_source": "src/recovered/overlay_park2_counterparts.c",
+              "native_body_sha256": "4d6e0e7243d83ab412f76b651f2f500e786ae794c00718502c40fd26d168be17",
+              "guest_source": "src/xport/overlays/park2/counterparts.c",
+              "guest_body_sha256": "fbe2c981440c12eb8310594587b0176aeaa71b0c1bad4000d237b6300b6d5f08",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_park2_fire_keys",
+                  "address": "0x8014b8a0",
+                  "size": 36,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_park2_fire_lights",
+                  "address": "0x8014a40c",
+                  "size": 396,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_park2_fade_lights",
+                  "address": "0x8014a598",
+                  "size": 220,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_park2_fire_polys",
+                  "address": "0x8014ab20",
+                  "size": 3456,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_park2_fire_effect_slot",
+                  "address": "0x8014a408",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_park2_fire_tick",
+                  "address": "0x801169a4",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_park2_fire_effect_first",
+                  "address": "0x801168c4",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_park2_fire_objects",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "ParticleFireFade",
+                  "address": "0x80050178"
+                },
+                {
+                  "name": "ParticleFireShow",
+                  "address": "0x8004fd20"
+                },
+                {
+                  "name": "EGSFrameSetPosition",
+                  "address": "0x800dc8ac"
+                },
+                {
+                  "name": "EGSDisplayPointSourceOn",
+                  "address": "0x800cd630"
+                },
+                {
+                  "name": "sub_8002AFB4",
+                  "address": "0x8002afb4"
+                },
+                {
+                  "name": "sub_8002AF78",
+                  "address": "0x8002af78"
+                },
+                {
+                  "name": "EGSDisplayPointSourceOff",
+                  "address": "0x800cd68c"
+                },
+                {
+                  "name": "EGSDisplayDeletePoly",
+                  "address": "0x800c7bf8"
                 }
               ]
             }
@@ -24509,6 +24607,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "f03a2db3ca56658530d61f88f4cd9b2d6118713e4d20db9852e5d14dee0e256f"
+    "compiler_ledger_sha256": "59d2c104b9dfa16af23ba76aeacaebe0150827ac37273661f1297a481b50136f"
   }
 }

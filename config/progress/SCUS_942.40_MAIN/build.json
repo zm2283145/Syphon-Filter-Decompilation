@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "53ea55a33b7e5d1d80463e55feb4fb4ff9f4997582eff0890c6e6e00c8b68e11",
+  "source_digest": "370d82e0c5edd033a298c28ddfd75ab9b124f19b4f5422724cfe06c560fb27dc",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -24345,12 +24345,12 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "53ea55a33b7e5d1d80463e55feb4fb4ff9f4997582eff0890c6e6e00c8b68e11",
+    "source_digest": "370d82e0c5edd033a298c28ddfd75ab9b124f19b4f5422724cfe06c560fb27dc",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "96c8ffd86572d371e587088d4e67fc7af5f413f3ab065c45cd567c2580f9c916",
+      "inventory_sha256": "8b2d3a543c218d29eef448287eea940616b22194aa626ecabdf669a78e217e92",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -28983,6 +28983,104 @@
                 {
                   "name": "sf_park2_PointSourceFrame",
                   "address": "0x800cd61c"
+                }
+              ]
+            },
+            {
+              "name": "Park2RetireFireSegment",
+              "guest_name": "sf_Park2RetireFireSegment",
+              "address": "0x801477e0",
+              "size": 684,
+              "target_sha256": "8e4fed2417ac868dc859770e8c776cf0c33bf5c55fe00c7332856142fd0dbd49",
+              "native_source": "src/recovered/overlay_park2_counterparts.c",
+              "native_body_sha256": "4d6e0e7243d83ab412f76b651f2f500e786ae794c00718502c40fd26d168be17",
+              "guest_source": "src/xport/overlays/park2/counterparts.c",
+              "guest_body_sha256": "fbe2c981440c12eb8310594587b0176aeaa71b0c1bad4000d237b6300b6d5f08",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_park2_fire_keys",
+                  "address": "0x8014b8a0",
+                  "size": 36,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_park2_fire_lights",
+                  "address": "0x8014a40c",
+                  "size": 396,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_park2_fade_lights",
+                  "address": "0x8014a598",
+                  "size": 220,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_park2_fire_polys",
+                  "address": "0x8014ab20",
+                  "size": 3456,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_park2_fire_effect_slot",
+                  "address": "0x8014a408",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_park2_fire_tick",
+                  "address": "0x801169a4",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_park2_fire_effect_first",
+                  "address": "0x801168c4",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_park2_fire_objects",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "ParticleFireFade",
+                  "address": "0x80050178"
+                },
+                {
+                  "name": "ParticleFireShow",
+                  "address": "0x8004fd20"
+                },
+                {
+                  "name": "EGSFrameSetPosition",
+                  "address": "0x800dc8ac"
+                },
+                {
+                  "name": "EGSDisplayPointSourceOn",
+                  "address": "0x800cd630"
+                },
+                {
+                  "name": "sub_8002AFB4",
+                  "address": "0x8002afb4"
+                },
+                {
+                  "name": "sub_8002AF78",
+                  "address": "0x8002af78"
+                },
+                {
+                  "name": "EGSDisplayPointSourceOff",
+                  "address": "0x800cd68c"
+                },
+                {
+                  "name": "EGSDisplayDeletePoly",
+                  "address": "0x800c7bf8"
                 }
               ]
             }
@@ -53922,6 +54020,78 @@
           "linked_artifact_sha256": "6a48a6ccd0361e028071ecf01e8407f48853d007caa346c98af408e80753377f",
           "base_artifact": "local/build/ps1/overlay-matching/PARK2/Park2InitializeDisplayPools/guest/base.elf",
           "base_artifact_sha256": "b9eb9444fd755f027187306c02e9643e12808be52028f326412f969d46190224"
+        },
+        "exact": true
+      },
+      {
+        "unit": "PARK2",
+        "name": "Park2RetireFireSegment",
+        "address": "0x801477e0",
+        "size": 684,
+        "target_sha256": "8e4fed2417ac868dc859770e8c776cf0c33bf5c55fe00c7332856142fd0dbd49",
+        "native": {
+          "symbol": "Park2RetireFireSegment",
+          "source": "src/recovered/overlay_park2_counterparts.c",
+          "body_sha256": "4d6e0e7243d83ab412f76b651f2f500e786ae794c00718502c40fd26d168be17",
+          "header": "include/sf/overlay_park2.h",
+          "header_sha256": "822e42a7c3099eb0fac52e6a4cf35faf64f394ec5de0b7b42404e719be938639",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 684,
+          "compiled_sha256": "8e4fed2417ac868dc859770e8c776cf0c33bf5c55fe00c7332856142fd0dbd49",
+          "exact": true,
+          "preprocessed_sha256": "966baca26caf395a8cd790c8ab7af0384c98eb8d63a1880a4537c9e40c7c123c",
+          "linker_sha256": "b28bc67b50900e13adb4a28fbc7042e71a1379ef9969d600cd953dc2a2303a42",
+          "linked_artifact": "local/build/ps1/overlay-matching/PARK2/Park2RetireFireSegment/native/function.elf",
+          "linked_artifact_sha256": "e288ac13c66e0ebc7db6c16cdcd5da59dd309bc244d600cdd5204caf562c8498",
+          "base_artifact": "local/build/ps1/overlay-matching/PARK2/Park2RetireFireSegment/native/base.elf",
+          "base_artifact_sha256": "9e905415783db5aab685ca7946695ea68217bf25aa8a19c478c1ce6d6dde1166"
+        },
+        "guest": {
+          "symbol": "sf_Park2RetireFireSegment",
+          "source": "src/xport/overlays/park2/counterparts.c",
+          "body_sha256": "fbe2c981440c12eb8310594587b0176aeaa71b0c1bad4000d237b6300b6d5f08",
+          "header": "include/sf/overlay_park2.h",
+          "header_sha256": "822e42a7c3099eb0fac52e6a4cf35faf64f394ec5de0b7b42404e719be938639",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 684,
+          "compiled_sha256": "8e4fed2417ac868dc859770e8c776cf0c33bf5c55fe00c7332856142fd0dbd49",
+          "exact": true,
+          "preprocessed_sha256": "9cab3f54f31e56e327598838a9d36e7682eaac3a414e276af6dc6d1f0abd593a",
+          "linker_sha256": "b28bc67b50900e13adb4a28fbc7042e71a1379ef9969d600cd953dc2a2303a42",
+          "linked_artifact": "local/build/ps1/overlay-matching/PARK2/Park2RetireFireSegment/guest/function.elf",
+          "linked_artifact_sha256": "c554bab19f2ea14d6a3f6b620092a0c3230e15cd26ffd2f49a21d5eb61b5cbd7",
+          "base_artifact": "local/build/ps1/overlay-matching/PARK2/Park2RetireFireSegment/guest/base.elf",
+          "base_artifact_sha256": "b1cd29fbf8d8641a546626d8a588db643aa74d5bdbdaafac4cb0ff7b73159e12"
         },
         "exact": true
       },

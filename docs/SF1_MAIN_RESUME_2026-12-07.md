@@ -619,6 +619,27 @@ four 44-byte sprites, RGB at offsets 20–22, the frame threshold of 629,
 and the nine-word controller map restored on exit. The open flag and
 frame counter belong to resident MOVIE; neither adds Data or MOVIE credit.
 
+## US PARK2 segment retirement
+
+`Park2RetireFireSegment` (`0x801477E0` to `0x80147A8C`, end exclusive,
+684 B) follows the display-pool initializer. The call at `0x80147BF8`
+passes the segment, a mutable stack position and the display view.
+The round 276 draft uses the pool bases and shared index from
+`FlamethrowerJetLanded` in MrSapps/UnfilteredSyphon `76bbd940`,
+`src/park2/park2.c` (author permission via Discord per the user).
+US retail checks `ParticleFireShow` before updating the light and
+sound object, and clears the key on failure.
+
+The 72 quads end at `0x8014B8A0`. Retirement indexes nine keys there;
+the initializer clears only the first five. All nine are zero in the
+authenticated bank. The nine pool lights and five group lights are the
+same storage used by `Park2InitializeDisplayPools`, not new Data.
+The US PARK2 FOG has five consecutive class-42 objects (39 through 43).
+`InitCreateRuntimes` assigns them runtimes, and MAIN dispatch table
+entry 42 selects `NPCGenDispatch`, which records the first ID even
+without terrain generators. The three rotating slots use IDs 39–41.
+Only the PARK2 Code extent counts, once across both source bodies.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:
