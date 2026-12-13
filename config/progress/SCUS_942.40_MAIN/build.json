@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "73a5a3f2cd3d27ceaf76ad8337150b82defabc6d805f4063c6ce45bc36b71eb7",
+  "source_digest": "7762f21de964051171da965fadbdb6ae3b34d20ad86b2c761f4c0c5960a00c75",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -25093,12 +25093,12 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "73a5a3f2cd3d27ceaf76ad8337150b82defabc6d805f4063c6ce45bc36b71eb7",
+    "source_digest": "7762f21de964051171da965fadbdb6ae3b34d20ad86b2c761f4c0c5960a00c75",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "e98901c6463c65a15d45dca3ce0e99686f9f5f79b3808c4caad27d3285f16a36",
+      "inventory_sha256": "5b47638859d693ba032f5b4e8060c9f165ce4c3a5d6cce675c58d87eefc40cbc",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -52444,6 +52444,219 @@
               "assembler_flags": [],
               "global_symbols": [],
               "external_functions": []
+            },
+            {
+              "name": "CASAnimInit",
+              "guest_name": "sf_CASAnimInit",
+              "address": "0x80150fbc",
+              "size": 7580,
+              "target_sha256": "8efb9c3387c3dc53621e64a08e5464e77bd2fff003f981b3b03104dee98b49a2",
+              "native_source": "src/recovered/overlay_init_counterparts.c",
+              "native_body_sha256": "724f7446cfb03cd12cbf290730aa037b8c60777f4c661188ca3b4499d2243b11",
+              "guest_source": "src/xport/overlays/init/counterparts.c",
+              "guest_body_sha256": "b974961948c2ef6d64eca6419ef2b751c77e81fac7f28a8006eb3258ba2b844b",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "gCASAnimInfo",
+                  "address": "0x80129a90",
+                  "size": 5056,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_80103F94",
+                  "address": "0x80103f94",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_80103FA4",
+                  "address": "0x80103fa4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_80104024",
+                  "address": "0x80104024",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_8010403C",
+                  "address": "0x8010403c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_8010404C",
+                  "address": "0x8010404c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_80104074",
+                  "address": "0x80104074",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_8010408C",
+                  "address": "0x8010408c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_801040A4",
+                  "address": "0x801040a4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_801040B4",
+                  "address": "0x801040b4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_801040C4",
+                  "address": "0x801040c4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_801040D4",
+                  "address": "0x801040d4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_801040E4",
+                  "address": "0x801040e4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_801040F4",
+                  "address": "0x801040f4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_80104104",
+                  "address": "0x80104104",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_8010411C",
+                  "address": "0x8010411c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_80104134",
+                  "address": "0x80104134",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_8010414C",
+                  "address": "0x8010414c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_8010415C",
+                  "address": "0x8010415c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_8010416C",
+                  "address": "0x8010416c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_8010417C",
+                  "address": "0x8010417c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_80104194",
+                  "address": "0x80104194",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_801041AC",
+                  "address": "0x801041ac",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_801041C4",
+                  "address": "0x801041c4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_801041DC",
+                  "address": "0x801041dc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_801041F4",
+                  "address": "0x801041f4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_80104204",
+                  "address": "0x80104204",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_80104214",
+                  "address": "0x80104214",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_80104224",
+                  "address": "0x80104224",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_80104234",
+                  "address": "0x80104234",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cas_cb_80104244",
+                  "address": "0x80104244",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "InitClearRecords",
+                  "address": "0x80150f78"
+                }
+              ],
+              "forced_match": [
+                "block_barrier",
+                "shaping_local",
+                "asm_barrier"
+              ]
             },
             {
               "name": "InitSetReadyFlag",
@@ -89138,6 +89351,78 @@
           "linked_artifact_sha256": "95294597e6f39756d3790df4b36ce3439ffa664ac2df72b3a71b1e6acc5addfd",
           "base_artifact": "local/build/ps1/overlay-matching/INIT/InitClearRecords/guest/base.elf",
           "base_artifact_sha256": "f7e22f944f3ad6ba1a9df81fd1a995f666e4d550fe3855bf93bdd466424dfed8"
+        },
+        "exact": true
+      },
+      {
+        "unit": "INIT",
+        "name": "CASAnimInit",
+        "address": "0x80150fbc",
+        "size": 7580,
+        "target_sha256": "8efb9c3387c3dc53621e64a08e5464e77bd2fff003f981b3b03104dee98b49a2",
+        "native": {
+          "symbol": "CASAnimInit",
+          "source": "src/recovered/overlay_init_counterparts.c",
+          "body_sha256": "724f7446cfb03cd12cbf290730aa037b8c60777f4c661188ca3b4499d2243b11",
+          "header": "include/sf/overlay_init.h",
+          "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 7580,
+          "compiled_sha256": "8efb9c3387c3dc53621e64a08e5464e77bd2fff003f981b3b03104dee98b49a2",
+          "exact": true,
+          "preprocessed_sha256": "46b6eae535ea9c781559eb76235f614ba89e34262cb103aaddbc353e216d6db9",
+          "linker_sha256": "8f6a16594fd839b9b89437a68e98159ae88bc268737dd9789612c38d49965644",
+          "linked_artifact": "local/build/ps1/overlay-matching/INIT/CASAnimInit/native/function.elf",
+          "linked_artifact_sha256": "6aa55c71459fcc2cac01c2c7687354e11d547e5b69a73ac92c757bb6884ac1cd",
+          "base_artifact": "local/build/ps1/overlay-matching/INIT/CASAnimInit/native/base.elf",
+          "base_artifact_sha256": "7a27472d9a370d8db194b53446965b13119aa19d166a3e3a8f9567d185095fd2"
+        },
+        "guest": {
+          "symbol": "sf_CASAnimInit",
+          "source": "src/xport/overlays/init/counterparts.c",
+          "body_sha256": "b974961948c2ef6d64eca6419ef2b751c77e81fac7f28a8006eb3258ba2b844b",
+          "header": "include/sf/overlay_init.h",
+          "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 7580,
+          "compiled_sha256": "8efb9c3387c3dc53621e64a08e5464e77bd2fff003f981b3b03104dee98b49a2",
+          "exact": true,
+          "preprocessed_sha256": "42f4c679222ba476b06a6312c84bde07418310e12e2b13568f327ef8ae53c2eb",
+          "linker_sha256": "8f6a16594fd839b9b89437a68e98159ae88bc268737dd9789612c38d49965644",
+          "linked_artifact": "local/build/ps1/overlay-matching/INIT/CASAnimInit/guest/function.elf",
+          "linked_artifact_sha256": "5234bf9a1ca7d433a850219c4ace50459c24243a41d4e0f4157c268d831c10f1",
+          "base_artifact": "local/build/ps1/overlay-matching/INIT/CASAnimInit/guest/base.elf",
+          "base_artifact_sha256": "31a64b7fdddbf6e5658614ffeab99df2d44c9853c8d9cbf5291822a2d54f8359"
         },
         "exact": true
       },
