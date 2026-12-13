@@ -1756,6 +1756,61 @@ void TGTObjInit(void *object, sint32 type)
 #undef rt
 }
 
+/* INIT 0x80152D6C; prototype SIPHON.MAP name InitStreaming (prototype main terrain.c; retail moved it into INIT) (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Clears the texture page map and fills both VRAM hog banks' page table (sector positions) for the level. */
+void InitStreaming(void)
+{
+    struct SfIsVram { uint32 unk_00; uint8 pos[4]; uint8 opaque08; uint8 page; uint8 page2; uint8 opaque0b[5]; };
+    extern uint8 gTexturePageMap[64];
+    extern char sf_istream_name_8012FF68[];
+    extern char sf_istream_format_8014C45C[];
+    extern char *gLevelNames[];
+    extern sint16 sf_istream_level_80130C88;
+    extern char sf_istream_bank0_8014C0A8[];
+    extern char sf_istream_bank1_8014C470[];
+    extern char sf_istream_file_8014C284[];
+    extern uint16 gVramHogCount;
+    extern struct SfIsVram gVRAMMap[2][33];
+    extern void sf_istream_InitStreamRequests(void);
+    extern sint32 sf_istream_sprintf(char *out, char *format, ...);
+    extern sint32 sf_istream_EGSFileSearchCD(uint8 *pos, char *name);
+    extern void sf_istream_EGSDebugAssert(sint32 a, sint32 b, char *file, sint32 line);
+    extern sint32 sf_istream_CdPosToInt(sint32 pos);
+    extern void sf_istream_CdIntToPos(sint32 sector, uint8 *pos);
+    uint8 pos[0x50];
+    uint8 *map;
+    sint32 file;
+    sint32 sector;
+    sint32 bank;
+    sint32 i;
+    struct SfIsVram *entry;
+
+    sf_istream_InitStreamRequests();
+    for (bank = 0, map = gTexturePageMap; bank < 2; bank++) {
+        for (i = 31; i >= 0; i--) {
+            (map + bank * 32)[i] = 0;
+        }
+        sf_istream_sprintf(sf_istream_name_8012FF68, sf_istream_format_8014C45C, gLevelNames[sf_istream_level_80130C88],
+                           bank ? sf_istream_bank1_8014C470 : sf_istream_bank0_8014C0A8);
+        file = sf_istream_EGSFileSearchCD(pos, sf_istream_name_8012FF68);
+        if (bank == 0) {
+            if (file == 0) {
+                sf_istream_EGSDebugAssert(1, 0, sf_istream_file_8014C284, 1830);
+            }
+        }
+        if (file != 0) {
+            gVramHogCount++;
+            sector = sf_istream_CdPosToInt(file) + 1;
+            for (i = 0; i < 33; i++, sector += 0x10) {
+                entry = &gVRAMMap[bank][i];
+                entry->unk_00 = 0;
+                sf_istream_CdIntToPos(sector, entry->pos);
+                entry->page = i;
+                entry->page2 = i;
+            }
+        }
+    }
+}
+
 #else
 typedef int sf_overlay_init_counterparts_ps1_only;
 #endif

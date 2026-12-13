@@ -20954,6 +20954,40 @@
             "external_functions": []
           },
           {
+            "name": "InitStreaming",
+            "guest_name": "sf_InitStreaming",
+            "address": "0x80152d6c",
+            "size": 384,
+            "target_sha256": "bb8f331e1d2be32b71094cc6b6537f298624de3cb311ff4f4e096101f5fe6b4e",
+            "native_source": "src/recovered/overlay_init_counterparts.c",
+            "native_body_sha256": "e381572f9f6f8ba4cd4b1836a22e4e3ab4df250424716a7037d135caa79916a1",
+            "guest_source": "src/xport/overlays/init/counterparts.c",
+            "guest_body_sha256": "616646b36e390f22f6143c93d9c4fecb2f9523d9bba9e7492ce219635909260f",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "gTexturePageMap", "address": "0x80127ca8", "size": 64, "access_width": 1},
+              {"name": "sf_istream_name_8012FF68", "address": "0x8012ff68", "size": 4, "access_width": 1},
+              {"name": "sf_istream_format_8014C45C", "address": "0x8014c45c", "size": 4, "access_width": 1},
+              {"name": "gLevelNames", "address": "0x80102d1c", "size": 4, "access_width": 4},
+              {"name": "sf_istream_level_80130C88", "address": "0x80130c88", "size": 2, "access_width": 2},
+              {"name": "sf_istream_bank0_8014C0A8", "address": "0x8014c0a8", "size": 4, "access_width": 1},
+              {"name": "sf_istream_bank1_8014C470", "address": "0x8014c470", "size": 4, "access_width": 1},
+              {"name": "sf_istream_file_8014C284", "address": "0x8014c284", "size": 12, "access_width": 1},
+              {"name": "gVramHogCount", "address": "0x8011606a", "size": 2, "access_width": 2},
+              {"name": "gVRAMMap", "address": "0x8012dbb8", "size": 1056, "access_width": 4}
+            ],
+            "external_functions": [
+              {"name": "sf_istream_InitStreamRequests", "address": "0x80082358"},
+              {"name": "sf_istream_sprintf", "address": "0x800ec924"},
+              {"name": "sf_istream_EGSFileSearchCD", "address": "0x800deb50"},
+              {"name": "sf_istream_EGSDebugAssert", "address": "0x800ddc34"},
+              {"name": "sf_istream_CdPosToInt", "address": "0x800edb24"},
+              {"name": "sf_istream_CdIntToPos", "address": "0x800eda20"}
+            ]
+          },
+          {
             "name": "WeaponInit",
             "guest_name": "sf_WeaponInit",
             "address": "0x80153578",
