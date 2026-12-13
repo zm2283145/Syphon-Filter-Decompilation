@@ -126,10 +126,25 @@ def check_original_inline_asm(row, variants, scope='OVERLAY'):
 DEFINE = re.compile(r'^[ \t]*#[ \t]*define[ \t]+(\w+)\((?:[^\\\n]|\\\n|\\.)*', re.M)
 
 
+STRING_DEFINE = re.compile(r'^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)[ \t]+((?:"(?:[^"\\\n]|\\.)*"[ \t]*(?:\\\n[ \t]*)?)+)$', re.M)
+
+
+def string_macros(text):
+    """Object-like macros of a source file whose replacement is only string literals (asm template pieces)."""
+    return {m.group(1): re.sub(r'\\\n', ' ', m.group(2)).strip() for m in STRING_DEFINE.finditer(text)}
+
+
+def expand_strings(text, strings):
+    for name, value in strings.items():
+        text = re.sub(r'\b' + name + r'\b', lambda _: value, text)
+    return text
+
+
 def asm_macros(text):
     """Function-like macros of a source file whose replacement emits asm (a non-empty template)."""
-    return {m.group(1): m.group(0) for m in DEFINE.finditer(text)
-            if re.search(r'(?:__asm__|asm)\s*(?:__volatile__|volatile)?\s*\(\s*"[^"]', m.group(0))}
+    strings = string_macros(text)
+    return {m.group(1): expand_strings(m.group(0), strings) for m in DEFINE.finditer(text)
+            if re.search(r'(?:__asm__|asm)\s*(?:__volatile__|volatile)?\s*\(\s*"[^"]', expand_strings(m.group(0), strings))}
 
 
 def bodies_in(paths):
@@ -137,6 +152,7 @@ def bodies_in(paths):
     for path in paths:
         text = path.read_text(encoding='utf-8')
         macros = asm_macros(text)
+        strings = string_macros(text)
         previous = 0
         for fn in sorted(functions(text), key=lambda item: item['start']):
             body = text[fn['start']:fn['end']]
@@ -144,6 +160,8 @@ def bodies_in(paths):
             used = [d for name, d in macros.items() if d not in body and re.search(r'\b' + name + r'\s*\(', body)]
             if used:
                 body = body + '\n' + '\n'.join(used) + '\n'
+            # String macros used as asm template pieces are expanded so the templates can be checked.
+            body = expand_strings(body, strings)
             # The lead is the text between the previous function and this one (its header comment).
             found.setdefault(fn['name'], []).append((body, text[previous:fn['start']]))
             previous = fn['end']

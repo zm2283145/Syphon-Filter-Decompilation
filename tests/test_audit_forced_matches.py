@@ -93,3 +93,17 @@ def test_file_level_asm_macros_are_audited_with_the_row(tmp_path):
     assert audit.check_original_inline_asm(row, bodies['f'])
     assert audit.check_original_inline_asm(declared, bodies['f']) == []
     assert audit.check_original_inline_asm(dict(declared, name='h'), bodies['h'])
+
+
+def test_asm_templates_built_from_string_macros_are_checked(tmp_path):
+    src = tmp_path / 'y.c'
+    src.write_text('#define ENTER ".set noat\\n\\tlui $1, 0x1F80\\n\\tsw $29, 0($1)\\n\\tlui $29, 0x1F80\\n\\tori $29, $29, 0x3E0\\n\\t"\n'
+                   '#define LEAVE "lui $29, 0x1F80\\n\\tlw $29, 0($29)\\n\\t.set at"\n'
+                   '#define CALL1(fn, arg) __asm__(ENTER "move $4, %0\\n\\tjal " #fn "\\n\\t" LEAVE : : "r"(arg))\n'
+                   '#define WORSE(fn) __asm__(ENTER "addiu $2, $2, 1\\n\\tjal " #fn "\\n\\t" LEAVE)\n'
+                   'void f(int x)\n{\n    CALL1(g, x);\n}\n\nvoid h(void)\n{\n    WORSE(g);\n}\n', encoding='utf-8')
+    bodies = audit.bodies_in([src])
+    forced = dict(name='f', address='0x80140000', size=64, forced_match=['scratch_call_asm'])
+    assert audit.check_original_inline_asm(dict(forced, forced_match=None), bodies['f'])
+    assert audit.check_original_inline_asm(forced, bodies['f']) == []
+    assert audit.check_original_inline_asm(dict(forced, name='h'), bodies['h'])
