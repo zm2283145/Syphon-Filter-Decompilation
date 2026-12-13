@@ -1,6 +1,6 @@
 {
-  "report_sha256": "6349bf8a3f662fcde5da7f0d483d8e7aef16640c719a225abc057caf8fea171d",
-  "source_digest": "4028d0b1d58c56d8c5f197788e196c3b052061134f9114903cbdcb4aa444305c",
+  "report_sha256": "88f60ee403262a29d1d6cda1d608de0243563ea149bb19158266a087541275fa",
+  "source_digest": "ee2be8d65f503883c50f979df07783cd0c902e2cbcca6b770ac9236758551263",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "d5ad77f652a6219214b9d11f5920ca1ccf750a14a390f619d72fe683106c6d92",
+      "inventory_sha256": "35f26b2293f3b6b6d330bf6174157fbede8dde5b1bb7e0c1891bce88a80c1917",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -26114,6 +26114,29 @@
               "external_functions": []
             },
             {
+              "name": "MenuSetScaledFrameBounds",
+              "guest_name": "sf_MenuSetScaledFrameBounds",
+              "address": "0x8013eb30",
+              "size": 240,
+              "target_sha256": "b4029b32e71db513e92653e46c559d261dd71c19b3b055db49712aae02c399d6",
+              "native_source": "src/recovered/overlay_menu_counterparts.c",
+              "native_body_sha256": "55a1c7b3ddbc2978e54b359569610f99d3674a323dde89df98a0abf0346698b5",
+              "guest_source": "src/xport/overlays/menu/counterparts.c",
+              "guest_body_sha256": "5b2b05aa8774c74c80b669e83763b437cd1b5bf7c5ff9c1906cfcded2e827122",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_mfb_rects_8014646C",
+                  "address": "0x8014646c",
+                  "size": 24,
+                  "access_width": 2
+                }
+              ],
+              "external_functions": []
+            },
+            {
               "name": "MenuDrawFrame",
               "guest_name": "sf_MenuDrawFrame",
               "address": "0x8013ec20",
@@ -27897,6 +27920,129 @@
                   "name": "sf_mwdesc_StreamHogBlock",
                   "address": "0x800827fc"
                 }
+              ]
+            },
+            {
+              "name": "MenuMapUpdatePlayerArrow",
+              "guest_name": "sf_MenuMapUpdatePlayerArrow",
+              "address": "0x80143780",
+              "size": 976,
+              "target_sha256": "7e03c8802e697484f77e1175ce3b80e1d9c966da11ee8e357ebf8a3bfd55a83c",
+              "native_source": "src/recovered/overlay_menu_counterparts.c",
+              "native_body_sha256": "43c18278784f048fcdbb18341cc53866f90ef314d14b318b9c05e88e0e75fee1",
+              "guest_source": "src/xport/overlays/menu/counterparts.c",
+              "guest_body_sha256": "183a0dd56cf480e4b9d95e35bea2a74c9819a56f1538def25a3db8518d77ad7d",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_marrow_sysinfo_80130C88",
+                  "address": "0x80130c88",
+                  "size": 32,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_marrow_mapfuncs_80146130",
+                  "address": "0x80146130",
+                  "size": 80,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_marrow_gObjPlayer",
+                  "address": "0x80116b9c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_marrow_quad_80146484",
+                  "address": "0x80146484",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_marrow_section_801460DD",
+                  "address": "0x801460dd",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_marrow_arrows_801460AC",
+                  "address": "0x801460ac",
+                  "size": 48,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_marrow_cursor_80145DA4",
+                  "address": "0x80145da4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_marrow_state_80145DAA",
+                  "address": "0x80145daa",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_menu_current_8014629C",
+                  "address": "0x8014629c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_menu_handlers_8013DD44",
+                  "address": "0x8013dd44",
+                  "size": 52,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_marrow_text_80145D80",
+                  "address": "0x80145d80",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_menu_strings_80146454",
+                  "address": "0x80146454",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_marrow_title_8014644E",
+                  "address": "0x8014644e",
+                  "size": 2,
+                  "access_width": 2
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_marrow_ratan2",
+                  "address": "0x800ec124"
+                },
+                {
+                  "name": "sf_marrow_MenuMapRefresh",
+                  "address": "0x801407d8"
+                },
+                {
+                  "name": "sf_marrow_TextAddPersistentString",
+                  "address": "0x80085e04"
+                },
+                {
+                  "name": "sf_marrow_TextSetStringSpeed",
+                  "address": "0x8008616c"
+                },
+                {
+                  "name": "sf_marrow_TextSetStringJustification",
+                  "address": "0x80086254"
+                },
+                {
+                  "name": "sf_marrow_TextSetStringIntensity",
+                  "address": "0x80086e44"
+                }
+              ],
+              "forced_match": [
+                "register_hint"
               ]
             },
             {
@@ -30917,6 +31063,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "0edfc31de6e903fdd70762890943e6cc11c1be42199dcd948ff6176b25459abc"
+    "compiler_ledger_sha256": "c87085fcdbe14314eb80bb91b32a82858ee7d75f64e580b53b7ea47fa6948df6"
   }
 }
