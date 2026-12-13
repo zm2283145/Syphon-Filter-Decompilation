@@ -2018,6 +2018,129 @@
       ]
     },
     {
+      "name": "MenuMapUpdatePlayerArrow",
+      "guest_name": "sf_MenuMapUpdatePlayerArrow",
+      "address": "0x80143780",
+      "size": 976,
+      "target_sha256": "7e03c8802e697484f77e1175ce3b80e1d9c966da11ee8e357ebf8a3bfd55a83c",
+      "native_source": "src/recovered/overlay_menu_counterparts.c",
+      "native_body_sha256": "43c18278784f048fcdbb18341cc53866f90ef314d14b318b9c05e88e0e75fee1",
+      "guest_source": "src/xport/overlays/menu/counterparts.c",
+      "guest_body_sha256": "183a0dd56cf480e4b9d95e35bea2a74c9819a56f1538def25a3db8518d77ad7d",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_marrow_sysinfo_80130C88",
+          "address": "0x80130c88",
+          "size": 32,
+          "access_width": 2
+        },
+        {
+          "name": "sf_marrow_mapfuncs_80146130",
+          "address": "0x80146130",
+          "size": 80,
+          "access_width": 4
+        },
+        {
+          "name": "sf_marrow_gObjPlayer",
+          "address": "0x80116b9c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_marrow_quad_80146484",
+          "address": "0x80146484",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_marrow_section_801460DD",
+          "address": "0x801460dd",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_marrow_arrows_801460AC",
+          "address": "0x801460ac",
+          "size": 48,
+          "access_width": 1
+        },
+        {
+          "name": "sf_marrow_cursor_80145DA4",
+          "address": "0x80145da4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_marrow_state_80145DAA",
+          "address": "0x80145daa",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_menu_current_8014629C",
+          "address": "0x8014629c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_handlers_8013DD44",
+          "address": "0x8013dd44",
+          "size": 52,
+          "access_width": 4
+        },
+        {
+          "name": "sf_marrow_text_80145D80",
+          "address": "0x80145d80",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_strings_80146454",
+          "address": "0x80146454",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_marrow_title_8014644E",
+          "address": "0x8014644e",
+          "size": 2,
+          "access_width": 2
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "sf_marrow_ratan2",
+          "address": "0x800ec124"
+        },
+        {
+          "name": "sf_marrow_MenuMapRefresh",
+          "address": "0x801407d8"
+        },
+        {
+          "name": "sf_marrow_TextAddPersistentString",
+          "address": "0x80085e04"
+        },
+        {
+          "name": "sf_marrow_TextSetStringSpeed",
+          "address": "0x8008616c"
+        },
+        {
+          "name": "sf_marrow_TextSetStringJustification",
+          "address": "0x80086254"
+        },
+        {
+          "name": "sf_marrow_TextSetStringIntensity",
+          "address": "0x80086e44"
+        }
+      ],
+      "forced_match": [
+        "register_hint"
+      ]
+    },
+    {
       "name": "MenuStreamNextMapTexture",
       "guest_name": "sf_MenuStreamNextMapTexture",
       "address": "0x80143b50",

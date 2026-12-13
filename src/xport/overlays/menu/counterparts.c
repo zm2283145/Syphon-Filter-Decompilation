@@ -2838,3 +2838,107 @@ void sf_MenuMapInit(void)
         sf_mmap_MenuMapStreamFailed(-1);
     }
 }
+
+/* MENU 0x80143780; authored name. Map screen: finds the map section that contains the player through the per-level map function table (0x80146130), points the two-quad arrow along the player's heading (ratan2 of the screen delta, one of eight 6-byte shapes at 0x801460AC), then refreshes the map and re-enters the current menu handler; levels without a map show the no-map title instead. FORCED (register_hint): see the FORCED comment in the body. */
+void sf_MenuMapUpdatePlayerArrow(sint32 count)
+{
+#define SHIFT_TO_ZERO(x, n) ((x) < 0 ? -(-(x) >> (n)) : (x) >> (n))
+    struct SfMaVec { sint32 vx, vy, vz, pad; };
+    struct SfMaPoint { sint16 x, y; };
+    struct SfMaFrame { uint8 pad00[4]; sint16 x; uint8 pad06[10]; sint16 z; };
+    struct SfMaAnim { uint8 pad00[12]; struct SfMaFrame *frame; };
+    struct SfMaMove { struct SfMaVec pos; };
+    struct SfMaRt { uint8 pad00[8]; struct SfMaAnim *anim; struct SfMaMove *move; };
+    struct SfMaQuad { uint8 pad00[16]; sint32 xy0, xy1, xy2, xy3; uint8 pad20[4]; };
+    struct SfMaSysInfo { sint16 level; uint8 pad02[30]; };
+    extern struct SfMaSysInfo sf_marrow_sysinfo_80130C88;
+    extern sint32 (*sf_marrow_mapfuncs_80146130[20])(sint32 index, struct SfMaVec *pos, struct SfMaPoint *screen);
+    extern struct SfMaRt *sf_marrow_gObjPlayer;
+    extern struct SfMaQuad *sf_marrow_quad_80146484;
+    extern uint8 sf_marrow_section_801460DD[];
+    extern sint8 sf_marrow_arrows_801460AC[8][6];
+    extern sint32 sf_marrow_cursor_80145DA4;
+    extern sint16 sf_marrow_state_80145DAA;
+    extern sint32 sf_menu_current_8014629C;
+    extern void (*sf_menu_handlers_8013DD44[13])(sint32 delta);
+    extern char *sf_marrow_text_80145D80;
+    extern uint8 *sf_menu_strings_80146454;
+    extern uint16 sf_marrow_title_8014644E[];
+    extern sint32 sf_marrow_ratan2(sint32 y, sint32 x);
+    extern void sf_marrow_MenuMapRefresh(sint32 delta);
+    extern uint16 sf_marrow_TextAddPersistentString(char *text, void *sprites, sint32 x, sint32 y);
+    extern void sf_marrow_TextSetStringSpeed(uint16 id, sint32 speed);
+    extern void sf_marrow_TextSetStringJustification(uint16 id, sint32 justify);
+    extern void sf_marrow_TextSetStringIntensity(uint16 id, sint32 r, sint32 g, sint32 b);
+    struct SfMaPoint p[2];
+    struct SfMaVec pos;
+    sint32 d[6];
+    struct SfMaQuad *quad;
+    struct SfMaFrame *frame;
+    /* FORCED: register_hint. The section index i must sit in s0 (retail keeps &pos in s1); natural C gives the same code with the
+       two callee-saved registers swapped (27 natural compiles: loop forms, declaration orders, pointer temps; best natural 233/244). */
+    register sint32 i asm("$16");
+    sint32 j;
+    sint32 k;
+    sint32 angle;
+    sint32 idx;
+    sint8 *arrow;
+    sint32 cursor;
+
+    if (sf_marrow_mapfuncs_80146130[sf_marrow_sysinfo_80130C88.level] != 0) {
+        for (i = 0; i < count; i++) {
+            pos = sf_marrow_gObjPlayer->move->pos;
+            quad = sf_marrow_quad_80146484;
+            if (sf_marrow_mapfuncs_80146130[sf_marrow_sysinfo_80130C88.level](i, &pos, &p[0])) {
+                sf_marrow_section_801460DD[0] = i;
+                frame = sf_marrow_gObjPlayer->anim->frame;
+                pos.vx += frame->x;
+                pos.vz += frame->z;
+                sf_marrow_mapfuncs_80146130[sf_marrow_sysinfo_80130C88.level](i, &pos, &p[1]);
+                pos.vy = p[1].y - p[0].y;
+                pos.vx = p[1].x - p[0].x;
+                angle = sf_marrow_ratan2(pos.vy, pos.vx);
+                angle += 256;
+                if (angle < 0) {
+                    angle += 4096;
+                }
+                angle <<= 3;
+                idx = SHIFT_TO_ZERO(angle, 12);
+                for (j = 0; j < 6; j++) {
+                    d[j] = sf_marrow_arrows_801460AC[idx][j];
+                }
+                for (j = 0; j < 2; j++) {
+                    quad[j].xy0 = ((p[0].x + d[2] - 57) & 0xFFFF) | ((p[0].y + d[3] - 5) << 16);
+                    quad[j].xy1 = ((p[0].x + d[0] - 57) & 0xFFFF) | ((p[0].y + d[1] - 5) << 16);
+                    quad[j].xy2 = ((p[0].x - 57) & 0xFFFF) | ((p[0].y - 5) << 16);
+                    quad[j].xy3 = ((p[0].x + d[4] - 57) & 0xFFFF) | ((p[0].y + d[5] - 5) << 16);
+                    for (k = 0; k < 6; k++) {
+                        if (d[k] > 0) {
+                            d[k]++;
+                        } else if (d[k] < 0) {
+                            d[k]--;
+                        }
+                    }
+                }
+                break;
+            }
+        }
+        if (i == count) {
+            sf_marrow_section_801460DD[0] = 0xFF;
+        }
+        cursor = sf_marrow_cursor_80145DA4;
+        sf_marrow_state_80145DAA = 1;
+        sf_marrow_MenuMapRefresh(0x7F);
+        sf_menu_handlers_8013DD44[sf_menu_current_8014629C](cursor);
+        return;
+    }
+    sf_marrow_title_8014644E[0] = sf_marrow_TextAddPersistentString(sf_marrow_text_80145D80, sf_menu_strings_80146454 + 0x372C, -57, -17);
+    if (sf_marrow_title_8014644E[0] != 0xFFFF) {
+        sf_marrow_TextSetStringSpeed(sf_marrow_title_8014644E[0], 0x2000);
+        sf_marrow_TextSetStringJustification(sf_marrow_title_8014644E[0], 0);
+        sf_marrow_TextSetStringIntensity(sf_marrow_title_8014644E[0], 240, 180, 180);
+    }
+    sf_marrow_section_801460DD[0] = 0xFF;
+    sf_marrow_state_80145DAA = 1;
+#undef SHIFT_TO_ZERO
+}
