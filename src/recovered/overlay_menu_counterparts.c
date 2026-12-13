@@ -2754,6 +2754,28 @@ void MenuMapUpdatePlayerArrow(sint32 count)
 #undef SHIFT_TO_ZERO
 }
 
+/* MENU 0x8013EB30; authored name (MENU counterpart of the TITLE selection-rectangle target, prototype title.c func_80141CE0 used as orientation). Sets the frame target rectangle (x, y, w, h scaled by 64, packed) and the per-step deltas (target - current) / 4. */
+void MenuSetScaledFrameBounds(sint32 x, sint32 y, sint32 w, sint32 h)
+{
+    struct SfMfbRect { sint16 x, y, w, h; };
+    extern struct SfMfbRect sf_mfb_rects_8014646C[3];
+    sint32 dx;
+    sint32 dy;
+    sint32 dw;
+    sint32 dh;
+
+    *(sint32 *)&sf_mfb_rects_8014646C[0].x = ((x << 6) & 0xFFFF) | (y << 22);
+    dx = sf_mfb_rects_8014646C[0].x - sf_mfb_rects_8014646C[1].x;
+    dy = sf_mfb_rects_8014646C[0].y - sf_mfb_rects_8014646C[1].y;
+    *(sint32 *)&sf_mfb_rects_8014646C[0].w = ((w << 6) & 0xFFFF) | (h << 22);
+    dw = sf_mfb_rects_8014646C[0].w - sf_mfb_rects_8014646C[1].w;
+    dh = sf_mfb_rects_8014646C[0].h - sf_mfb_rects_8014646C[1].h;
+    sf_mfb_rects_8014646C[2].x = dx / 4;
+    sf_mfb_rects_8014646C[2].y = dy / 4;
+    sf_mfb_rects_8014646C[2].w = dw / 4;
+    sf_mfb_rects_8014646C[2].h = dh / 4;
+}
+
 #else
 typedef int sf_overlay_menu_counterparts_ps1_only;
 #endif

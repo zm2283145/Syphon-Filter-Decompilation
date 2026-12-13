@@ -2942,3 +2942,39 @@ void sf_MenuMapUpdatePlayerArrow(sint32 count)
     sf_marrow_state_80145DAA = 1;
 #undef SHIFT_TO_ZERO
 }
+
+/* MENU 0x8013EB30; authored name (MENU counterpart of the TITLE selection-rectangle target, prototype title.c func_80141CE0 used as orientation). Sets the frame target rectangle (x, y, w, h scaled by 64, packed) and the per-step deltas (target - current) / 4. */
+void sf_MenuSetScaledFrameBounds(sint32 x, sint32 y, sint32 w, sint32 h)
+{
+    struct SfMfbRect { sint16 x, y, w, h; };
+#ifdef SF_PS1_MATCHING
+    extern struct SfMfbRect sf_mfb_rects_8014646C[3];
+#define SF_MFB_WORD(field) (*(sint32 *)&sf_mfb_rects_8014646C[0].field)
+#else
+#define sf_mfb_rects_8014646C SF_DRAFT_PTR(struct SfMfbRect, 0x8014646Cu)
+#define SF_MFB_WORD_x (*SF_DRAFT_PTR(sint32, 0x8014646Cu))
+#define SF_MFB_WORD_w (*SF_DRAFT_PTR(sint32, 0x80146470u))
+#define SF_MFB_WORD(field) SF_MFB_WORD_##field
+#endif
+    sint32 dx;
+    sint32 dy;
+    sint32 dw;
+    sint32 dh;
+
+    SF_MFB_WORD(x) = ((x << 6) & 0xFFFF) | (y << 22);
+    dx = sf_mfb_rects_8014646C[0].x - sf_mfb_rects_8014646C[1].x;
+    dy = sf_mfb_rects_8014646C[0].y - sf_mfb_rects_8014646C[1].y;
+    SF_MFB_WORD(w) = ((w << 6) & 0xFFFF) | (h << 22);
+    dw = sf_mfb_rects_8014646C[0].w - sf_mfb_rects_8014646C[1].w;
+    dh = sf_mfb_rects_8014646C[0].h - sf_mfb_rects_8014646C[1].h;
+    sf_mfb_rects_8014646C[2].x = (sint16)(dx / 4);
+    sf_mfb_rects_8014646C[2].y = (sint16)(dy / 4);
+    sf_mfb_rects_8014646C[2].w = (sint16)(dw / 4);
+    sf_mfb_rects_8014646C[2].h = (sint16)(dh / 4);
+#undef SF_MFB_WORD
+#ifndef SF_PS1_MATCHING
+#undef SF_MFB_WORD_x
+#undef SF_MFB_WORD_w
+#undef sf_mfb_rects_8014646C
+#endif
+}

@@ -232,6 +232,29 @@
       "external_functions": []
     },
     {
+      "name": "MenuSetScaledFrameBounds",
+      "guest_name": "sf_MenuSetScaledFrameBounds",
+      "address": "0x8013eb30",
+      "size": 240,
+      "target_sha256": "b4029b32e71db513e92653e46c559d261dd71c19b3b055db49712aae02c399d6",
+      "native_source": "src/recovered/overlay_menu_counterparts.c",
+      "native_body_sha256": "55a1c7b3ddbc2978e54b359569610f99d3674a323dde89df98a0abf0346698b5",
+      "guest_source": "src/xport/overlays/menu/counterparts.c",
+      "guest_body_sha256": "5b2b05aa8774c74c80b669e83763b437cd1b5bf7c5ff9c1906cfcded2e827122",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_mfb_rects_8014646C",
+          "address": "0x8014646c",
+          "size": 24,
+          "access_width": 2
+        }
+      ],
+      "external_functions": []
+    },
+    {
       "name": "MenuDrawFrame",
       "guest_name": "sf_MenuDrawFrame",
       "address": "0x8013ec20",
