@@ -20,6 +20,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
+from overlay_inventory import load_inventory  # noqa: E402
+
 KEEP = {0x4A: 0xFC000000, 0x52: 0xFFFF0000, 0x54: 0xFFFF0000, 0x64: 0xFFFF0000, 0x10: 0}
 MIN_MODULE = 64
 
@@ -96,7 +98,7 @@ def main():
         sys.exit('SF_PSYQ_LIB must name the PsyQ 4.3 LIB directory')
     sections = library_sections(lib_dir)
     scopes = {s['id']: s for s in json.loads((ROOT / 'config/overlay_scopes.json').read_text())['versions'][args.version]}
-    units = json.loads((ROOT / matching_inventory(args.version)).read_text())['versions'][args.version]
+    units = load_inventory(matching_inventory(args.version), ROOT)['versions'][args.version]
     failed = checked = 0
     for unit in units:
         if args.banks and unit['id'] not in args.banks:

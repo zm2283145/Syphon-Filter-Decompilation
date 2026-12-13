@@ -16,6 +16,7 @@ from embedded_assets import main_code_ranges, main_data_view
 from elf32 import function_bytes, read_elf, write_text_elf
 from organize_xport import functions
 from overlay_scopes import load_scopes, integer
+from overlay_inventory import inventory_digest, load_inventory
 
 ROOT = Path(__file__).resolve().parents[1]
 HASH = re.compile(r'[0-9a-f]{64}\Z')
@@ -160,10 +161,8 @@ def _load_matching_with_scopes(config, root, authenticate):
     inventory = config.get('overlay_matching_inventory')
     if inventory is None:
         return [], {}
-    path = _path(root, inventory, 'config', '.json')
-    catalog = _read(path)
-    if catalog.get('schema_version') != 1 or not isinstance(catalog.get('versions'), dict):
-        raise ValueError('Unsupported overlay matching inventory')
+    _path(root, inventory, 'config', '.json')
+    catalog = load_inventory(inventory, root)
     units = copy.deepcopy(catalog['versions'].get(config['version']))
     if not isinstance(units, list) or not units:
         raise ValueError('Enabled overlay matching version needs explicit units')
@@ -294,7 +293,7 @@ def matching_provenance(config, root=ROOT):
     root = Path(root).resolve()
     units = load_matching(config, root)
     return dict(schema_version=1, inventory=config['overlay_matching_inventory'],
-                inventory_sha256=file_hash(root / config['overlay_matching_inventory']),
+                inventory_sha256=inventory_digest(config['overlay_matching_inventory'], root),
                 main_executable_sha256=config['original_executable_sha256'],
                 global_pointer=config.get('global_pointer'),
                 compiler_flags=config.get('compiler_flags'), assembler_version=config.get('assembler_version'),
