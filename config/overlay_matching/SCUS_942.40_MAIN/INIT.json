@@ -2012,6 +2012,188 @@
       ]
     },
     {
+      "name": "SetupTerrain",
+      "guest_name": "sf_SetupTerrain",
+      "address": "0x80152eec",
+      "size": 1676,
+      "target_sha256": "80106805448dd5256499c1ab7b39115030d79b438f77ce785b158f94fbff3366",
+      "native_source": "src/recovered/overlay_init_counterparts.c",
+      "native_body_sha256": "a375482af5ac78c0226009f0e27130588a107e3e17e0b0b34d0b33e2a0255be2",
+      "guest_source": "src/xport/overlays/init/counterparts.c",
+      "guest_body_sha256": "a28287513e2ca8d2befe80f54eb81125a08fb654988e12c4e2d59028766fe52e",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "global_symbols": [
+        {
+          "name": "sf_iterr_level_80130C88",
+          "address": "0x80130c88",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_iterr_activation_80116B54",
+          "address": "0x80116b54",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_iterr_gLevData",
+          "address": "0x80116a60",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_iterr_perblock_8011696C",
+          "address": "0x8011696c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_iterr_filename_80128DF8",
+          "address": "0x80128df8",
+          "size": 64,
+          "access_width": 1
+        },
+        {
+          "name": "sf_iterr_fmt_8014C474",
+          "address": "0x8014c474",
+          "size": 20,
+          "access_width": 1
+        },
+        {
+          "name": "sf_iterr_gLevelNames",
+          "address": "0x80102d1c",
+          "size": 80,
+          "access_width": 4
+        },
+        {
+          "name": "sf_iterr_file_8014C284",
+          "address": "0x8014c284",
+          "size": 12,
+          "access_width": 1
+        },
+        {
+          "name": "sf_iterr_dir_80116A44",
+          "address": "0x80116a44",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_iterr_map_80116BA4",
+          "address": "0x80116ba4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_iterr_sector_80116994",
+          "address": "0x80116994",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_iterr_count_801169B0",
+          "address": "0x801169b0",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_iterr_identity_8010E1EC",
+          "address": "0x8010e1ec",
+          "size": 32,
+          "access_width": 4
+        },
+        {
+          "name": "sf_iterr_blocks_80116950",
+          "address": "0x80116950",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_iterr_free_80116A50",
+          "address": "0x80116a50",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_iterr_inactive_801169E4",
+          "address": "0x801169e4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_iterr_cache_80116A8C",
+          "address": "0x80116a8c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_iterr_header_80116B94",
+          "address": "0x80116b94",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_iterr_gcache_8011693C",
+          "address": "0x8011693c",
+          "size": 4,
+          "access_width": 4
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "sf_iterr_sprintf",
+          "address": "0x800ec924"
+        },
+        {
+          "name": "sf_iterr_EGSFileSearchCD",
+          "address": "0x800deb50"
+        },
+        {
+          "name": "sf_iterr_EGSDebugAssert",
+          "address": "0x800ddc34"
+        },
+        {
+          "name": "sf_iterr_CdPosToInt",
+          "address": "0x800edb24"
+        },
+        {
+          "name": "sf_iterr_EGSHogOpenDirectoryOnly",
+          "address": "0x800df99c"
+        },
+        {
+          "name": "sf_iterr_EGSMemMalloc",
+          "address": "0x800de414"
+        },
+        {
+          "name": "sf_iterr_CdIntToPos",
+          "address": "0x800eda20"
+        },
+        {
+          "name": "sf_iterr_strlen",
+          "address": "0x800ec8a4"
+        },
+        {
+          "name": "sf_iterr_strchr",
+          "address": "0x800ec8b4"
+        },
+        {
+          "name": "sf_iterr_EGSAnimSimpleCreate",
+          "address": "0x800d8cdc"
+        },
+        {
+          "name": "sf_iterr_TerrainStreamCallback",
+          "address": "0x80080758"
+        },
+        {
+          "name": "sf_iterr_SysLoadTextureCacheOverlay",
+          "address": "0x80015b68"
+        }
+      ]
+    },
+    {
       "name": "WeaponInit",
       "guest_name": "sf_WeaponInit",
       "address": "0x80153578",
