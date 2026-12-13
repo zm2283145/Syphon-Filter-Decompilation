@@ -17373,6 +17373,22 @@
       "forced_match": [
         "shaping_local"
       ]
+    },
+    {
+      "name": "SetSoundVol",
+      "address": "0x800C12E4",
+      "size": 1540,
+      "target_sha256": "7b6316f56a7b75ebdc854f6804e78890cad72a981e5f0fe57a0ba00aea791366",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "prototype": "0x800BC8F8",
+      "forced_match": [
+        "block_barrier"
+      ]
     }
   ],
   "external_functions": [
@@ -19401,9 +19417,12 @@
       "identity_evidence": "Authored name; retail address binding only: mode-1 physics integrator called by sub_80071384"
     },
     {
-      "name": "SetSoundVol",
-      "address": "0x800C12E4",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+      "name": "SsSeqSetCrescendo",
+      "address": "0x800F28C4"
+    },
+    {
+      "name": "SsSepSetCrescendo",
+      "address": "0x800F2940"
     }
   ],
   "global_pointer": "0x80115C68",

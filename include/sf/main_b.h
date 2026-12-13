@@ -874,7 +874,7 @@ int32_t GetStereoMode(void);
 int16_t GetSoundVol(void *block, int16_t index, int16_t which);
 int16_t GetSoundVolByID(int32_t id, int16_t index, int16_t which);
 int16_t GetSoundVolByNum(uint32_t bank, int16_t index, int16_t which);
-void SetSoundVol(int32_t, int32_t, int32_t, int32_t, int32_t);
+void SetSoundVol(uint32_t block, int16_t snd, int16_t vol, int16_t time, int16_t mode);
 void SetSoundPan(int32_t, int16_t, int16_t, int16_t, int16_t);
 void SetSoundVolByID(int32_t id, int16_t sound, int16_t value, int16_t duration, int16_t mode);
 void SetSoundVolByNum(uint32_t bank, int16_t sound, int16_t value, int16_t duration, int16_t mode);

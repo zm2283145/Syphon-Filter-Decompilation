@@ -467,16 +467,6 @@ void iSndCalcVolPan(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int16_t * a4
     (void)sf_draft_call(0x8006B90Cu, 6u, args);
 }
 #endif
-void SetSoundVol(int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4)
-{
-    uint32_t args[5];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    args[3] = (uint32_t)(uintptr_t)a3;
-    args[4] = (uint32_t)(uintptr_t)a4;
-    (void)sf_draft_call(0x800C12E4u, 5u, args);
-}
 int32_t rand(void)
 {
     return (int32_t)(uintptr_t)sf_draft_call(0x800EC8F4u, 0u, 0);
