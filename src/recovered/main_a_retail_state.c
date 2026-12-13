@@ -614,13 +614,6 @@ void EGSFrameUpdateHierarchy(void * a0)
     args[0] = (uint32_t)(uintptr_t)a0;
     (void)sf_draft_call(0x800C777Cu, 1u, args);
 }
-int32_t TextReplaceString(uint16_t id, char *text)
-{
-    uint32_t args[2];
-    args[0] = (uint32_t)id;
-    args[1] = (uint32_t)(uintptr_t)text;
-    return (int32_t)sf_draft_call(0x80086EA0u, 2u, args);
-}
 void EGSDisplayTransformWorldToScreen(void *world, void *screen)
 {
     uint32_t args[2];

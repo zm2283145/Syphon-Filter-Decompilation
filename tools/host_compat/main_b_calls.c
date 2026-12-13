@@ -1341,3 +1341,11 @@ void CheckStreamRequests(int32_t wait)
     args[0] = (uint32_t)wait;
     (void)sf_draft_call(0x8008294Cu, 1u, args);
 }
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/claude_main_r11_forced.c). */
+int32_t TextReplaceString(uint16_t id, char *text)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)id;
+    args[1] = (uint32_t)(uintptr_t)text;
+    return (int32_t)sf_draft_call(0x80086EA0u, 2u, args);
+}

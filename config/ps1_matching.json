@@ -17727,6 +17727,21 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "TextReplaceString",
+      "address": "0x80086EA0",
+      "size": 756,
+      "target_sha256": "04c5d663e19a30a44748e13cf4f01ff0e243e4937c6e1c21972b81cd3b36f15d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick"
+      ],
+      "forced_match": [
+        "asm_barrier"
+      ]
     }
   ],
   "external_functions": [
@@ -19047,11 +19062,6 @@
       "name": "sub_8004A55C",
       "address": "0x8004A55C",
       "status": "Unnamed callee (no SIPHON.MAP symbol at prototype 0x8004B058); reference only, no matching credit."
-    },
-    {
-      "name": "TextReplaceString",
-      "address": "0x80086EA0",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
       "name": "WeaponGetTip",
