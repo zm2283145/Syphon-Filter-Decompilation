@@ -6,13 +6,14 @@ expressing the original program: register hints, empty asm barriers or keep-live
 dummy call arguments. Such rows are allowed as a last resort, but they must say so:
 
 * the ps1_matching.json or overlay_matching.json row carries "forced_match": [construct, ...] using the
-  vocabulary below, and
+  vocabulary below (`block_barrier` is an empty `do { } while (0)`, loop or block used as a scheduling
+  barrier), and
 * the source has a `FORCED:` comment in or immediately before the function.
 
 This audit validates the field, requires the comment, fails when a row that is not grandfathered uses a
-mechanically detectable construct (empty asm statement, register asm hint, `volatile`) without declaring it,
-and prints clean/forced/asm totals for MAIN and the US 1.0 overlays. Rows credited before the decision are
-listed in GRANDFATHERED and are not relabelled here. See docs/BYTEMATCH.md.
+mechanically detectable construct (empty asm statement, register asm hint, `volatile`, empty
+`do { } while (0)` or empty `for` loop) without declaring it, and prints clean/forced/asm totals for MAIN and the US 1.0 overlays. Rows credited
+before the decision are listed in GRANDFATHERED and are not relabelled here. See docs/BYTEMATCH.md.
 
 Usage: python tools/audit_forced_matches.py [--list]
 """
@@ -26,12 +27,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from organize_xport import functions  # noqa: E402
 
-VOCABULARY = {'register_hint', 'asm_barrier', 'shaping_local', 'volatile', 'duplicate_alias',
+VOCABULARY = {'register_hint', 'asm_barrier', 'block_barrier', 'shaping_local', 'volatile', 'duplicate_alias',
               'offset_arithmetic', 'dummy_argument'}
 DETECTORS = {
     'asm_barrier': re.compile(r'\b(?:__asm__|asm)\s*(?:__volatile__|volatile)?\s*\(\s*""\s*[:)]|\bSF_PS_BARRIER\b'),
     'register_hint': re.compile(r'\bregister\b[^;{}]*\b(?:__asm__|asm)\s*\(\s*"\$'),
     'volatile': re.compile(r'\bvolatile\b'),
+    'block_barrier': re.compile(r'\bdo\s*\{\s*\}\s*while\s*\(\s*0\s*\)|\bfor\s*\([^()]*\)\s*;'),
 }
 # Credited rows whose bodies already tripped a detector when the forced_match field was introduced.
 # They are not relabelled by this audit (owner decision 2026-12-13); see local survey notes in the PR.
