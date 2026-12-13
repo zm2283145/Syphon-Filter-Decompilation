@@ -3055,6 +3055,131 @@ void MenuJoyMapHandleInput(uint16 pressed)
 #undef SF_MJ_SET
 }
 
+/* MENU 0x801407D8; name MenuMapRefresh (already used for this address by the credited MenuMapUpdatePlayerArrow row); prototype counterpart func_8013A744 (MrSapps/UnfilteredSyphon menu.c, orientation; retail decides). Map page refresh: without the map sprites it defers to sub_80082724; cursor 0x7F resets the map and the paired cursor; otherwise moves the paired cursor, shows the map that holds the selected objective (or the player) and removes the position title, else keeps the previous selection's map and shows or replaces the position title; then places the objective markers of the shown map (highlighting the selected one) or the player marker. Retail adds the sprite-state gate and the previous-map fallback. */
+void MenuMapRefresh(sint32 cursor)
+{
+    struct MenuItem { sint32 count; char **strings; uint16 *textIds; };
+    struct MapLocation { uint8 unk00; uint8 map; sint8 x; sint8 y; };
+    struct SfMmObjectives { uint8 pad00[28]; uint32 flags_1c; };
+    struct SfMmSprite { uint8 pad00[40]; sint32 unk28; };
+    struct SfMmQuad { uint32 tag; sint32 z; uint32 pad08; uint32 code; uint8 pad10[20]; };
+    struct SfMmPair { struct SfMmQuad q[2]; };
+    struct SfMmSysInfo { sint16 level; uint8 pad[30]; };
+    extern sint16 sf_menu_sprite_state_80145DAA;
+    extern uint8 sf_mmap_count_801462AF;
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern struct SfMmQuad *sf_menu_polys_80146484;
+    extern struct MenuItem sf_menu_objective_items_80145DAC[13];
+    extern uint16 sf_menu_objective_ids_8014640A[];
+    extern struct SfMmSysInfo sf_mmap_sysinfo_80130C88;
+    extern struct MapLocation *sf_mmap_locations_801460E0[];
+    extern struct MapLocation sf_mmap_player_loc_801460DC;
+    extern struct SfMmObjectives *sf_mmap_objectives_8011699C;
+    extern struct SfMmSprite *sf_menu_map_sprites_801464B4;
+    extern uint8 *sf_menu_gInterfaceWindow_80116998;
+    extern uint16 sf_menu_position_title_id_8014644E[];
+    extern char *sf_marrow_text_80145D80;
+    extern char *sf_mmap_text_80145D84;
+    extern uint8 *sf_menu_strings_80146454;
+    extern struct SfMmPair *sf_menu_poly_pairs_80146488;
+    extern void sub_80082724(void);
+    extern void MenuMovePairedItemCursor(sint32 cursor);
+    extern void MenuWeaponsRemove(void);
+    extern void TextRemoveString(uint16 id);
+    extern uint16 TextAddPersistentString(char *text, void *chars, sint32 x, sint32 y);
+    extern void TextSetStringJustification(uint16 id, sint32 justify);
+    extern void TextSetStringIntensity(uint16 id, sint32 r, sint32 g, sint32 b);
+    extern uint16 TextReplaceString(uint16 id, char *text);
+    extern void InterfacePlaceQuad(void *quad, sint32 xy, sint32 a, sint32 b);
+#define SF_MM_INDEX(row) ((sf_menu_objective_items_80145DAC[row].textIds - sf_menu_objective_ids_8014640A) / 2)
+#define SF_MM_LOC(row) ((row) != 0 ? &sf_mmap_locations_801460E0[sf_mmap_sysinfo_80130C88.level][SF_MM_INDEX(row)] : &sf_mmap_player_loc_801460DC)
+#define SF_MM_ON_MAP(row) (sf_mmap_objectives_8011699C != 0 && (sf_mmap_objectives_8011699C->flags_1c & (1 << SF_MM_INDEX(row))))
+    sint32 old;
+    struct MapLocation *loc;
+    sint32 map;
+    sint32 i;
+    sint32 xy;
+    uint8 *chars;
+
+    if (sf_menu_sprite_state_80145DAA == 0) {
+        sub_80082724();
+        return;
+    }
+    if (sf_mmap_count_801462AF == 0) {
+        return;
+    }
+    old = sf_menu_cursor_80145DA4;
+    if (cursor == 0x7F) {
+        MenuMapRefresh(0);
+        MenuMovePairedItemCursor(0x7F);
+        sf_menu_polys_80146484->code = 0x285CFFFF;
+        return;
+    }
+    MenuMovePairedItemCursor(cursor);
+    loc = SF_MM_LOC(sf_menu_cursor_80145DA4);
+    map = loc->map;
+    if (map != 0xFF && (sf_menu_cursor_80145DA4 == 0 || SF_MM_ON_MAP(sf_menu_cursor_80145DA4))) {
+        MenuWeaponsRemove();
+        sf_menu_map_sprites_801464B4[map].unk28 = EGSListAdd((uint32 *)(sf_menu_gInterfaceWindow_80116998 + 0x90), (uint32)&sf_menu_map_sprites_801464B4[map]);
+        if (sf_menu_position_title_id_8014644E[0] != 0xFFFF) {
+            TextRemoveString(sf_menu_position_title_id_8014644E[0]);
+            sf_menu_position_title_id_8014644E[0] = 0xFFFF;
+        }
+    } else {
+        if (SF_MM_ON_MAP(old)) {
+            loc = SF_MM_LOC(old);
+            map = loc->map;
+        } else {
+            map = 0xFF;
+        }
+        if (sf_menu_position_title_id_8014644E[0] == 0xFFFF) {
+            chars = sf_menu_strings_80146454 + 0x372C;
+            if (sf_menu_cursor_80145DA4 == 0) {
+                sf_menu_position_title_id_8014644E[0] = TextAddPersistentString(sf_marrow_text_80145D80, chars, -0x39, -0x11);
+            } else {
+                sf_menu_position_title_id_8014644E[0] = TextAddPersistentString(sf_mmap_text_80145D84, chars, -0x39, -0xD);
+            }
+            if (sf_menu_position_title_id_8014644E[0] != 0xFFFF) {
+                TextSetStringSpeed(sf_menu_position_title_id_8014644E[0], 0x2000);
+                TextSetStringJustification(sf_menu_position_title_id_8014644E[0], 0);
+                TextSetStringIntensity(sf_menu_position_title_id_8014644E[0], 0xF0, 0xB4, 0xB4);
+            }
+        } else if (old == 0 || sf_menu_cursor_80145DA4 == 0) {
+            if (sf_menu_cursor_80145DA4 == 0) {
+                sf_menu_position_title_id_8014644E[0] = TextReplaceString(sf_menu_position_title_id_8014644E[0], sf_marrow_text_80145D80);
+            } else {
+                sf_menu_position_title_id_8014644E[0] = TextReplaceString(sf_menu_position_title_id_8014644E[0], sf_mmap_text_80145D84);
+            }
+        }
+    }
+    if (map != 0xFF) {
+        for (i = 0; i < sf_mmap_count_801462AF; i++) {
+            if (sf_menu_objective_items_80145DAC[i].count > 0) {
+                loc = SF_MM_LOC(i);
+                if (loc->map == map) {
+                    xy = ((loc->x - 0x39) & 0xFFFF) | ((loc->y - 5) << 16);
+                    if (i != 0 && SF_MM_ON_MAP(i)) {
+                        if (sf_menu_cursor_80145DA4 == i) {
+                            sf_menu_poly_pairs_80146488[i - 1].q[0].z = 0;
+                        } else {
+                            sf_menu_poly_pairs_80146488[i - 1].q[0].code = 0x28C08000;
+                            sf_menu_poly_pairs_80146488[i - 1].q[0].z = 1;
+                        }
+                        InterfacePlaceQuad(&sf_menu_poly_pairs_80146488[i - 1].q[0], xy, 1, 1);
+                        InterfacePlaceQuad(&sf_menu_poly_pairs_80146488[i - 1].q[1], xy, 2, 2);
+                    } else if (sf_menu_polys_80146484->tag == 0) {
+                        EGSDisplayAddPoly((SfDisplayView *)sf_menu_gInterfaceWindow_80116998, (uint32 *)&sf_menu_polys_80146484[0]);
+                        EGSDisplayAddPoly((SfDisplayView *)sf_menu_gInterfaceWindow_80116998, (uint32 *)&sf_menu_polys_80146484[1]);
+                    }
+                }
+            }
+        }
+    }
+#undef SF_MM_INDEX
+#undef SF_MM_LOC
+#undef SF_MM_ON_MAP
+}
+
 #else
 typedef int sf_overlay_menu_counterparts_ps1_only;
 #endif

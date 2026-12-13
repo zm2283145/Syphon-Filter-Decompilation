@@ -1620,6 +1620,174 @@
       ]
     },
     {
+      "name": "MenuMapRefresh",
+      "guest_name": "sf_MenuMapRefresh",
+      "address": "0x801407d8",
+      "size": 1500,
+      "target_sha256": "7362d2e5ac5a6af5930812537cdcd0ecabe280a466d5f8248c5ad7371e461efe",
+      "native_source": "src/recovered/overlay_menu_counterparts.c",
+      "native_body_sha256": "3142b0bba62a425008be3466bd087e70f0bbcb7bfb73d3c9c80fda072cd97523",
+      "guest_source": "src/xport/overlays/menu/counterparts.c",
+      "guest_body_sha256": "9c04a422fd1f6fe349f12319ef891064be8ccc892a00e7417c8c97a44cf6f9cf",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_menu_sprite_state_80145DAA",
+          "address": "0x80145daa",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_mmap_count_801462AF",
+          "address": "0x801462af",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_menu_cursor_80145DA4",
+          "address": "0x80145da4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_polys_80146484",
+          "address": "0x80146484",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_objective_items_80145DAC",
+          "address": "0x80145dac",
+          "size": 156,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_objective_ids_8014640A",
+          "address": "0x8014640a",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_mmap_sysinfo_80130C88",
+          "address": "0x80130c88",
+          "size": 32,
+          "access_width": 2
+        },
+        {
+          "name": "sf_mmap_locations_801460E0",
+          "address": "0x801460e0",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_mmap_player_loc_801460DC",
+          "address": "0x801460dc",
+          "size": 4,
+          "access_width": 1
+        },
+        {
+          "name": "sf_mmap_objectives_8011699C",
+          "address": "0x8011699c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_map_sprites_801464B4",
+          "address": "0x801464b4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_gInterfaceWindow_80116998",
+          "address": "0x80116998",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_position_title_id_8014644E",
+          "address": "0x8014644e",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_marrow_text_80145D80",
+          "address": "0x80145d80",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_mmap_text_80145D84",
+          "address": "0x80145d84",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_strings_80146454",
+          "address": "0x80146454",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_poly_pairs_80146488",
+          "address": "0x80146488",
+          "size": 4,
+          "access_width": 4
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "sub_80082724",
+          "address": "0x80082724"
+        },
+        {
+          "name": "MenuMovePairedItemCursor",
+          "address": "0x801402cc"
+        },
+        {
+          "name": "MenuWeaponsRemove",
+          "address": "0x80141014"
+        },
+        {
+          "name": "EGSListAdd",
+          "address": "0x800de5e0"
+        },
+        {
+          "name": "TextRemoveString",
+          "address": "0x80086018"
+        },
+        {
+          "name": "TextAddPersistentString",
+          "address": "0x80085e04"
+        },
+        {
+          "name": "TextSetStringSpeed",
+          "address": "0x8008616c"
+        },
+        {
+          "name": "TextSetStringJustification",
+          "address": "0x80086254"
+        },
+        {
+          "name": "TextSetStringIntensity",
+          "address": "0x80086e44"
+        },
+        {
+          "name": "TextReplaceString",
+          "address": "0x80086ea0"
+        },
+        {
+          "name": "InterfacePlaceQuad",
+          "address": "0x8003b138"
+        },
+        {
+          "name": "EGSDisplayAddPoly",
+          "address": "0x800c7bb0"
+        }
+      ]
+    },
+    {
       "name": "MenuNoOp",
       "guest_name": "sf_MenuNoOp",
       "address": "0x80140e2c",
