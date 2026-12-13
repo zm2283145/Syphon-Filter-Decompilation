@@ -17682,6 +17682,21 @@
           "0x80015340"
         ]
       ]
+    },
+    {
+      "name": "sub_800C84F4",
+      "address": "0x800C84F4",
+      "size": 1448,
+      "target_sha256": "85dc9f4d619be2e49a66349ea6b252b6b31b80042f74364dc58de61538ac27ed",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gOutPacket,SfStreamFlags,GsOUT_PACKET_P,gOtbl,D_801164E4,gErrorString"
+      ],
+      "forced_match": [
+        "scratch_call_asm"
+      ]
     }
   ],
   "external_functions": [
@@ -19698,6 +19713,41 @@
       "name": "srand",
       "address": "0x800EC904",
       "identity_evidence": "LIBC.LIB srand (config/sdk_functions.json); GameSysJoystick seeds it with 1 when demo playback starts. Callee binding only; no matching credit."
+    },
+    {
+      "name": "GsSortFastSprite",
+      "address": "0x800E87B4",
+      "identity_evidence": "PsyQ libgs GsSortFastSprite (config/sdk_functions.json); called by the US iEGSDisplaySort counterpart for camera index 1 sprites as in the prototype. Callee binding only."
+    },
+    {
+      "name": "GsSortSprite",
+      "address": "0x800E82B4",
+      "identity_evidence": "PsyQ libgs GsSortSprite (config/sdk_functions.json); called by the US iEGSDisplaySort counterpart. Callee binding only."
+    },
+    {
+      "name": "GsSortGLine",
+      "address": "0x800E8024",
+      "identity_evidence": "PsyQ libgs GsSortGLine (config/sdk_functions.json); called by the US iEGSDisplaySort counterpart for the camera line list. Callee binding only."
+    },
+    {
+      "name": "SetDrawTPage",
+      "address": "0x800E7F94",
+      "identity_evidence": "PsyQ libgpu SetDrawTPage (config/sdk_functions.json); called by the US iEGSDisplaySort counterpart for semi-transparent primitives. Callee binding only."
+    },
+    {
+      "name": "sub_800D0058",
+      "address": "0x800D0058",
+      "identity_evidence": "Retail inventory start; counterpart of the prototype SIPHON.MAP SortHMDs (egsdisp.c), called by the US iEGSDisplaySort counterpart when sortHMDs is set with (camera, anims, gSortBuffer); body not reconstructed"
+    },
+    {
+      "name": "sub_800D3100",
+      "address": "0x800D3100",
+      "identity_evidence": "Retail inventory start; counterpart of the prototype SIPHON.MAP SortEMDs (egsdisp.c), called by the US iEGSDisplaySort counterpart with (camera, anims, gSortBuffer); body not reconstructed"
+    },
+    {
+      "name": "sub_800CDE88",
+      "address": "0x800CDE88",
+      "identity_evidence": "Retail inventory start; counterpart of the prototype SIPHON.MAP SortGs (egsdisp.c), called by the US iEGSDisplaySort counterpart on the scratchpad stack with (camera, anims, gSortBuffer); body not reconstructed"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -28271,6 +28321,44 @@
       "address": "0x8010D024",
       "size": 28,
       "status": "main_data.json .data name (src/data/data_data_8010_d024.c owns the data); text buffer (the stream code prints its WAIT message into it) whose first 7 bytes the US SysExecute counterpart restores. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gCurrentDrawBuffer",
+      "address": "0x80116460",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Prototype SIPHON.MAP gCurrentDrawBuffer (0x8010FDBA, 2 bytes after gDisplayBuffer and 2 before gSortBuffer): the US iEGSDisplaySort counterpart indexes gOutPacket with this halfword exactly as the prototype iEGSDisplaySort does; same +2 spacing to gSortBuffer at 0x80116462 (main_data.json long D_80116460 owns the data).",
+      "inferred_type": "Authored access view only; no Data matching credit"
+    },
+    {
+      "name": "gSortBuffer",
+      "address": "0x80116462",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Prototype SIPHON.MAP gSortBuffer (0x8010FDBC): the US iEGSDisplaySort counterpart indexes gOtbl with this halfword and passes it to the HMD/EMD/Gs sorters, as the prototype does.",
+      "inferred_type": "Authored access view only; no Data matching credit"
+    },
+    {
+      "name": "gSubsectorsSorted",
+      "address": "0x80116A70",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Prototype SIPHON.MAP gSubsectorsSorted ($gp common): cleared at the start of the US iEGSDisplaySort counterpart as in the prototype.",
+      "inferred_type": "Authored access view only; no Data matching credit"
+    },
+    {
+      "name": "gSubsectorPolysSorted",
+      "address": "0x801169F8",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Prototype SIPHON.MAP gSubsectorPolysSorted ($gp common): cleared at the start of the US iEGSDisplaySort counterpart and added to camera->polysSorted after the sorters, as in the prototype.",
+      "inferred_type": "Authored access view only; no Data matching credit"
+    },
+    {
+      "name": "D_801164E4",
+      "address": "0x801164E4",
+      "size": 8,
+      "status": "main_data.json .sdata name (src/data/data_sdata_801164_c4.c owns the data); 8-byte error text the US iEGSDisplaySort counterpart copies into gErrorString for a malformed primitive (the prototype copies D_8010FE38). Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
