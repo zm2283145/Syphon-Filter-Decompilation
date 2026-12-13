@@ -1021,6 +1021,100 @@
       ]
     },
     {
+      "name": "ParkParticleDisplayRain",
+      "guest_name": "sf_ParkParticleDisplayRain",
+      "address": "0x801480e4",
+      "size": 1824,
+      "target_sha256": "0fa80cb0cb5346d4965406955b57edfe051587ed7dbf1d807fcc451f4cd8d4fc",
+      "native_source": "src/recovered/overlay_park_counterparts.c",
+      "native_body_sha256": "48df080d8c5f3c16760016226077efa8fe4f8efd8aa33152d79fae8bad8f90c1",
+      "guest_source": "src/xport/overlays/park/counterparts.c",
+      "guest_body_sha256": "8542717674ca8bce932938016d89975384a133ed9bc552c6eb6b0098dfca7520",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "--expand-div"
+      ],
+      "global_symbols": [
+        {
+          "name": "gPlayerOffset",
+          "address": "0x80116ab0",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_rain_gameObjectsInfo",
+          "address": "0x80115ccc",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_rain_gCamera",
+          "address": "0x80115d84",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_rain_gSniperMode",
+          "address": "0x80115e80",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_rain_gCurrentWeapon",
+          "address": "0x80115fb8",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_rain_inside_80116ACE",
+          "address": "0x80116ace",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_rain_floor_80116B58",
+          "address": "0x80116b58",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_rain_wind_8012FA20",
+          "address": "0x8012fa20",
+          "size": 12,
+          "access_width": 4
+        },
+        {
+          "name": "sf_rain_particles_80137740",
+          "address": "0x80137740",
+          "size": 16640,
+          "access_width": 4
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "sf_rain_CameraGetDisplay",
+          "address": "0x80018430"
+        },
+        {
+          "name": "sf_rain_ParkUpdateSineOffset",
+          "address": "0x80147efc"
+        },
+        {
+          "name": "sf_rain_ParticleFindFloor",
+          "address": "0x800511a0"
+        },
+        {
+          "name": "sf_rain_EGSDisplayTransformWorldToScreen",
+          "address": "0x800c6eac"
+        },
+        {
+          "name": "sf_rain_rand",
+          "address": "0x800ec8f4"
+        }
+      ]
+    },
+    {
       "name": "ParkPlayerSplash",
       "guest_name": "sf_ParkPlayerSplash",
       "address": "0x80148804",

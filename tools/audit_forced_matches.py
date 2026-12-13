@@ -15,6 +15,13 @@ mechanically detectable construct (empty asm statement, register asm hint, `vola
 `do { } while (0)` or empty `for` loop) without declaring it, and prints clean/forced/asm totals for MAIN and the US 1.0 overlays. Rows credited
 before the decision are listed in GRANDFATHERED and are not relabelled here. See docs/BYTEMATCH.md.
 
+C with original inline asm (orchestrator ruling 2026-12-13): an overlay row whose original used inline asm for a few
+instructions C cannot produce declares "original_inline_asm": <kind> with "original_inline_asm_ranges":
+[["0xSTART", "0xEND"], ...] (retail addresses, end exclusive, inside the row). The only kind is
+scratchpad_stack_switch: the body may emit instructions only through SF_SPAD_STACK_ENTER/LEAVE/LEAVE_WAIT
+(include/sf/psx_inline.h). Any other instruction-emitting inline asm in an overlay row is an error. Such rows are
+counted on their own line ("OVERLAY C original-inline-asm"), neither clean nor forced C nor asm routines.
+
 Usage: python tools/audit_forced_matches.py [--list]
 """
 import argparse
@@ -36,6 +43,10 @@ DETECTORS = {
     'volatile': re.compile(r'\bvolatile\b'),
     'block_barrier': re.compile(r'\bdo\s*\{\s*\}\s*while\s*\(\s*0\s*\)|\bfor\s*\([^()]*\)\s*;'),
 }
+# Instruction-emitting inline asm: an asm statement with a non-empty template, or a psx_inline.h macro.
+INLINE_ASM = re.compile(r'(?:^|[;{}])\s*(?:__asm__|asm)\s*(?:__volatile__|volatile)?\s*\(\s*"[^"]'
+                        r'|\bSF_SPAD_[A-Z0-9_]+\s*\(|\bSF_LOAD_DELAY\s*\(', re.M)
+ORIGINAL_INLINE_ASM = {'scratchpad_stack_switch': re.compile(r'\bSF_SPAD_STACK_(?:ENTER|LEAVE|LEAVE_WAIT)\s*\(')}
 # Credited rows whose bodies already tripped a detector when the forced_match field was introduced.
 # They are not relabelled by this audit (owner decision 2026-12-13); see local survey notes in the PR.
 COMMENTS = re.compile(r'//[^\n]*|/\*.*?\*/', re.S)
@@ -45,6 +56,36 @@ GRANDFATHERED = frozenset(json.loads((ROOT / 'config/forced_match_grandfathered.
 def detect(body):
     clean = COMMENTS.sub(' ', body)
     return sorted(name for name, rx in DETECTORS.items() if rx.search(clean))
+
+
+def inline_asm_uses(body):
+    clean = COMMENTS.sub(' ', body)
+    return [m.group(0).strip(' \t\n;{}') for m in INLINE_ASM.finditer(clean)]
+
+
+def check_original_inline_asm(row, variants):
+    """Errors for an overlay row's instruction-emitting inline asm and its original_inline_asm declaration."""
+    name, kind = row['name'], row.get('original_inline_asm')
+    uses = [u for body, _ in variants for u in inline_asm_uses(body)]
+    if kind is None:
+        return [f'{name}: instruction-emitting inline asm {sorted(set(uses))} without original_inline_asm'] if uses else []
+    if kind not in ORIGINAL_INLINE_ASM:
+        return [f'{name}: original_inline_asm must be one of {sorted(ORIGINAL_INLINE_ASM)}']
+    errors = []
+    allowed = ORIGINAL_INLINE_ASM[kind]
+    if not uses:
+        errors.append(f'{name}: original_inline_asm declared but the source emits no inline asm')
+    if any(not allowed.match(u) for u in uses):
+        errors.append(f'{name}: original_inline_asm {kind} allows only SF_SPAD_STACK_ENTER/LEAVE/LEAVE_WAIT, found {sorted(set(uses))}')
+    ranges = row.get('original_inline_asm_ranges')
+    start, end = int(row['address'], 16), int(row['address'], 16) + row['size']
+    try:
+        spans = [(int(a, 16), int(b, 16)) for a, b in ranges]
+    except (TypeError, ValueError):
+        spans = None
+    if not ranges or spans is None or any(a % 4 or b % 4 or not start <= a < b <= end for a, b in spans):
+        errors.append(f'{name}: original_inline_asm_ranges must list word-aligned retail [start, end) spans inside the row')
+    return errors
 
 
 def bodies_in(paths):
@@ -79,6 +120,10 @@ def audit(root=ROOT):
     for scope, row, variants in groups:
         name, flag = row['name'], row.get('forced_match')
         found = sorted({c for body, _ in variants for c in detect(body)})
+        if scope == 'OVERLAY':
+            errors.extend(check_original_inline_asm(row, variants))
+        elif 'original_inline_asm' in row:
+            errors.append(f'{name}: original_inline_asm is reviewed for overlay rows only')
         if flag is not None:
             if not isinstance(flag, list) or not flag or len(set(flag)) != len(flag) or not set(flag) <= VOCABULARY:
                 errors.append(f'{name}: forced_match must be a non-empty list drawn from {sorted(VOCABULARY)}')
@@ -90,7 +135,12 @@ def audit(root=ROOT):
             forced_rows.append((scope, name, row['size'], flag))
         elif found and name not in GRANDFATHERED:
             errors.append(f'{name}: uses {found} without a forced_match flag')
-        key = f"{scope} C {'forced' if flag is not None else 'clean'}"
+        if flag is not None:
+            key = f'{scope} C forced'
+        elif row.get('original_inline_asm') is not None:
+            key = f'{scope} C original-inline-asm'
+        else:
+            key = f'{scope} C clean'
         t = totals.setdefault(key, [0, 0]); t[0] += 1; t[1] += row['size']
     return errors, totals, forced_rows
 

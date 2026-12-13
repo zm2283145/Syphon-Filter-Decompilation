@@ -1527,3 +1527,154 @@ void sf_BaseextAlarmBoxObjDispatch(void *message)
         break;
     }
 }
+
+/* BASEEXT 0x8014A5D0; retail copy of the prototype main ParticleUpdateSnow (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Snow flakes: a box of flat triangles around the camera display frame; retail takes the frame from CameraGetDisplay, updates the sine offset with BaseExtUpdateSineOffset, and fades the flake brightness in and out through a BASEEXT .bss counter while the player is indoors (byte 0x80116ACE). */
+void sf_BaseextParticleUpdateSnow(void *group)
+{
+    struct SfSnVec { sint32 vx, vy, vz; };
+    struct SfSnFrame { sint16 m[3][3]; sint16 pad12; struct SfSnVec pos; };
+    struct SfSnBox { uint8 pad00[4]; sint16 x, y, z; };
+    struct SfSnAnim { uint8 pad00[28]; struct SfSnBox *box; };
+    struct SfSnRuntime { uint8 pad00[8]; struct SfSnAnim *anim; };
+    struct SfSnObject { uint8 pad00[52]; struct SfSnRuntime *runtime; uint8 tail[20]; };
+    struct SfSnGroup { uint8 pad00[26]; uint16 wind; uint8 pad1C[2]; sint16 head; uint8 pad20[6]; sint8 unk26; };
+    struct SfSnPoly { uint32 tag; sint32 z; uint8 pad08[4]; union { uint32 word; struct { uint8 r, g, b, code; } c; } rgbc0; sint32 xy0, xy1, xy2; };
+    struct SfSnParticle {
+        struct SfSnVec pos; uint8 pad0C[26]; sint16 next; struct SfSnPoly prim; uint8 pad44[18]; sint16 size; uint8 pad58[4];
+        sint16 unk5C; uint8 pad5E[4]; uint16 unk62; uint16 unk64; uint8 pad66[2];
+    };
+    extern sint32 gPlayerOffset;
+    extern struct SfSnObject *sf_snow_gameObjectsInfo;
+    extern void *sf_snow_gCamera;
+    extern uint8 sf_snow_inside_80116ACE;
+    extern sint16 sf_snow_floor_80116B58;
+    extern struct SfSnVec sf_snow_wind_8012FA20;
+    extern sint16 sf_snow_level_80130C88;
+    extern sint16 sf_snow_floors_8010C714[20][7];
+    extern struct SfSnParticle sf_snow_particles_80137740[];
+    extern sint16 sf_snow_fade_8014B940;
+    extern void sf_snow_CameraGetDisplay(void *camera, struct SfSnFrame ***display);
+    extern void sf_snow_BaseExtUpdateSineOffset(void *group);
+    extern void sf_snow_EGSDisplayTransformWorldToScreen(struct SfSnVec *pos, struct SfSnVec *screen);
+    extern sint32 sf_snow_rand(void);
+    extern sint32 sf_snow_rcos(sint32 a);
+    extern sint32 sf_snow_rsin(sint32 a);
+#define g ((struct SfSnGroup *)group)
+    struct SfSnVec center;
+    struct SfSnVec dir;
+    struct SfSnFrame **display;
+    sint32 i;
+    sint32 size;
+    sint32 fall;
+    sint32 floor;
+    sint32 depth;
+    sint32 bias;
+    sint32 height;
+    sint32 c;
+    sint32 angle;
+    sint32 x;
+    sint32 y;
+    uint32 color;
+    struct SfSnParticle *p;
+    struct SfSnPoly *poly;
+    struct SfSnBox *box;
+
+    sf_snow_CameraGetDisplay(sf_snow_gCamera, &display);
+    i = g->head;
+    sf_snow_BaseExtUpdateSineOffset(group);
+    box = sf_snow_gameObjectsInfo[gPlayerOffset].runtime->anim->box;
+    size = (box->x + box->y + box->z) >> 1;
+    fall = ((sint16)g->wind >> 12) + ((sint16)g->wind >> 13);
+    if (size > 0x1000) {
+        size = 0x1000;
+    }
+    size = (size >> 7) + 16;
+    if (sf_snow_floor_80116B58 >= 0) {
+        floor = sf_snow_floors_8010C714[sf_snow_level_80130C88][0];
+    } else {
+        floor = 0;
+    }
+    center.vx = (*display)->pos.vx;
+    center.vy = (*display)->pos.vy;
+    center.vz = (*display)->pos.vz;
+    center.vy = -center.vy;
+    dir.vx = (*display)->m[0][2];
+    dir.vy = (*display)->m[1][2];
+    dir.vz = (*display)->m[2][2];
+    dir.vy = -dir.vy;
+    center.vx += (dir.vx >> 2) - (dir.vx >> 4);
+    center.vz += (dir.vz >> 2) - (dir.vz >> 4);
+    while (i >= 0) {
+        struct SfSnVec screen;
+
+        p = &sf_snow_particles_80137740[i];
+        if (p->pos.vy < floor) {
+            p->pos.vx = center.vx + (sf_snow_rand() & 0x3FF) - 0x1FF;
+            p->pos.vy = floor + (height = i * 4 + 500);
+            p->pos.vz = center.vz + (sf_snow_rand() & 0x3FF) - 0x1FF;
+        }
+        if (p->pos.vx < center.vx - 0x1FF) {
+            p->pos.vx += 0x3FF;
+        }
+        if (center.vx + 0x1FF < p->pos.vx) {
+            p->pos.vx -= 0x3FF;
+        }
+        if (p->pos.vz < center.vz - 0x1FF) {
+            p->pos.vz += 0x3FF;
+        }
+        if (center.vz + 0x1FF < p->pos.vz) {
+            p->pos.vz -= 0x3FF;
+        }
+        p->pos.vx += (sf_snow_wind_8012FA20.vx - i + 40) >> 4;
+        p->pos.vy += fall - ((i - 40) >> 4);
+        p->pos.vz += (sf_snow_wind_8012FA20.vz - i + 40) >> 4;
+        angle = (sint16)(p->unk62 += p->unk64);
+        sf_snow_EGSDisplayTransformWorldToScreen(&p->pos, &screen);
+        poly = &p->prim;
+        if (sf_snow_inside_80116ACE) {
+            screen.vz = 0x800;
+            if (sf_snow_fade_8014B940 < 16) {
+                sf_snow_fade_8014B940++;
+                screen.vz = (sf_snow_fade_8014B940 << 7) + 0x800;
+            }
+        } else {
+            if (sf_snow_fade_8014B940 > 0) {
+                sf_snow_fade_8014B940--;
+                screen.vz += sf_snow_fade_8014B940 << 7;
+            }
+            sf_snow_fade_8014B940 = 0;
+        }
+        depth = (screen.vz >> 2) - (screen.vz >> 4);
+        depth += (bias = g->unk26 - 16);
+        if (depth >= 0) {
+            poly->z = depth;
+        } else {
+            poly->z = 0;
+        }
+        if (screen.vz > 0x800) {
+            screen.vz = 0x800;
+        }
+        c = ((size * ((0x800 - screen.vz) >> 3)) >> 6) + 16;
+        if (c > 255) {
+            c = 255;
+        }
+        color = (c << 16) + (c << 8) + c;
+        x = screen.vx + (sf_snow_rcos(angle) >> 11);
+        y = (screen.vy + (sf_snow_rsin(angle) >> 11)) << 16;
+        poly->xy0 = (uint16)x - y;
+        x = screen.vx + (sf_snow_rcos(angle + p->size) >> 11);
+        y = (screen.vy + (sf_snow_rsin(angle + p->size) >> 11)) << 16;
+        poly->xy1 = (uint16)x - y;
+        x = screen.vx + (sf_snow_rcos(angle + p->unk5C) >> 11);
+        y = (screen.vy + (sf_snow_rsin(angle + p->unk5C) >> 11)) << 16;
+        poly->xy2 = (uint16)x - y;
+        if (color & 0xFF000000) {
+            poly->rgbc0.word = (color & 0xFFFFFF) | 0x20000000;
+        } else {
+            poly->rgbc0.word = color | 0x20000000;
+        }
+        poly->rgbc0.c.code |= 2;
+        i = p->next;
+    }
+#undef g
+}
