@@ -1,6 +1,6 @@
 {
-  "report_sha256": "88f60ee403262a29d1d6cda1d608de0243563ea149bb19158266a087541275fa",
-  "source_digest": "ee2be8d65f503883c50f979df07783cd0c902e2cbcca6b770ac9236758551263",
+  "report_sha256": "7cd6f7c067a520c5f16998b9ab9a9cc12a68cccc561357fcee5812fc5671cb9a",
+  "source_digest": "e3cb3f1269aad4a3adb977d147c8d1935f2e1a7341c8d3886550a8581b0f86d5",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "35f26b2293f3b6b6d330bf6174157fbede8dde5b1bb7e0c1891bce88a80c1917",
+      "inventory_sha256": "96ebf293fa87fc0e34c47fbffd7a10b0b4f8dcbcb810b372a4c4d43f433771cb",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -24060,6 +24060,606 @@
               ]
             },
             {
+              "name": "ENTEROverlay",
+              "guest_name": "sf_ENTEROverlay",
+              "address": "0x8014d7ac",
+              "size": 2312,
+              "target_sha256": "14191f38481dd2a865b104cbc78262733d122ca400abd4c1f44b873bea7ae58f",
+              "native_source": "src/recovered/overlay_init_counterparts.c",
+              "native_body_sha256": "de4ac4ff49b4b91b9b62f241a459d51f0caa673f984bc50e5ead63e01bc4ab7a",
+              "guest_source": "src/xport/overlays/init/counterparts.c",
+              "guest_body_sha256": "72331d345c1fed075c22220a08efd59bae4725ff0045568c369b6b9e34a16a61",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_enter_sysinfo_80130C88",
+                  "address": "0x80130c88",
+                  "size": 32,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_enter_camera_8012D78C",
+                  "address": "0x8012d78c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_moviedone_80115C80",
+                  "address": "0x80115c80",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_gBriefings",
+                  "address": "0x801168d4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_briefings_80154648",
+                  "address": "0x80154648",
+                  "size": 80,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_hogtex_8014C290",
+                  "address": "0x8014c290",
+                  "size": 20,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_enter_hogtex_8014C2A4",
+                  "address": "0x8014c2a4",
+                  "size": 28,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_enter_fakehanhog_80116900",
+                  "address": "0x80116900",
+                  "size": 16,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_pchan_800982FC",
+                  "address": "0x800982fc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_gHanHogFile",
+                  "address": "0x80116910",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_startheap_80115CD0",
+                  "address": "0x80115cd0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_restartheap_80115CD4",
+                  "address": "0x80115cd4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_file_8014C284",
+                  "address": "0x8014c284",
+                  "size": 12,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_enter_gLevelReady",
+                  "address": "0x80116962",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_enter_gLevelNames",
+                  "address": "0x80102d1c",
+                  "size": 80,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_fogfmt_8014C2C0",
+                  "address": "0x8014c2c0",
+                  "size": 16,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_enter_ovlfmt_8014C22C",
+                  "address": "0x8014c22c",
+                  "size": 8,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_enter_ovlnames_801545F4",
+                  "address": "0x801545f4",
+                  "size": 80,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_ovlbase_80146630",
+                  "address": "0x80146630",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_slffmt_8014C2D0",
+                  "address": "0x8014c2d0",
+                  "size": 16,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_enter_vlffmt_8014C2E0",
+                  "address": "0x8014c2e0",
+                  "size": 16,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_enter_rect_8014C2F0",
+                  "address": "0x8014c2f0",
+                  "size": 8,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_enter_rect_8014C2F8",
+                  "address": "0x8014c2f8",
+                  "size": 8,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_enter_dlffmt_8014C300",
+                  "address": "0x8014c300",
+                  "size": 16,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_enter_gTexturePageMap",
+                  "address": "0x80127ca8",
+                  "size": 64,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_enter_header_80116B94",
+                  "address": "0x80116b94",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_word_80116AF4",
+                  "address": "0x80116af4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_levdata_8012F148",
+                  "address": "0x8012f148",
+                  "size": 512,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_gLevData",
+                  "address": "0x80116a60",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_permhog_80116958",
+                  "address": "0x80116958",
+                  "size": 16,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_gPermHogFile",
+                  "address": "0x801169c8",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_hanlvlhog_80116A68",
+                  "address": "0x80116a68",
+                  "size": 16,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_gHanLvlHogFile",
+                  "address": "0x80116ad0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_gWorldBin",
+                  "address": "0x80116b18",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_gGabeSector",
+                  "address": "0x80116946",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_enter_gExeTick",
+                  "address": "0x80116a88",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_eolfade_80116B25",
+                  "address": "0x80116b25",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_enter_eolstate_801168D8",
+                  "address": "0x801168d8",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "gPlayerOffset",
+                  "address": "0x80116ab0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_gameObjectsInfo",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_alerted_80116A95",
+                  "address": "0x80116a95",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_enter_failed_80116B24",
+                  "address": "0x80116b24",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_enter_word_80116B4C",
+                  "address": "0x80116b4c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_reload_80116AF0",
+                  "address": "0x80116af0",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_enter_loadstr_80116350",
+                  "address": "0x80116350",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_gInitHeap",
+                  "address": "0x801164b0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_enter_loading_8015469C",
+                  "address": "0x8015469c",
+                  "size": 2,
+                  "access_width": 2
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_enter_GameCameraInit",
+                  "address": "0x8001fcc4"
+                },
+                {
+                  "name": "sf_enter_TextInitialize",
+                  "address": "0x80084698"
+                },
+                {
+                  "name": "sf_enter_InterfaceSetup",
+                  "address": "0x8003b320"
+                },
+                {
+                  "name": "sf_enter_EGSDisplayCameraMalloc",
+                  "address": "0x800caed0"
+                },
+                {
+                  "name": "sf_enter_SysStatePush",
+                  "address": "0x80016020"
+                },
+                {
+                  "name": "sf_enter_EGSDisplayFadeOff",
+                  "address": "0x800ca750"
+                },
+                {
+                  "name": "sf_enter_InitLoadHogTextures",
+                  "address": "0x8014d270"
+                },
+                {
+                  "name": "sf_enter_LoadPlayerAnimations",
+                  "address": "0x801539a0"
+                },
+                {
+                  "name": "sf_enter_SetupSound",
+                  "address": "0x800beb64"
+                },
+                {
+                  "name": "sf_enter_SysInitMenuSoundBank",
+                  "address": "0x8006b618"
+                },
+                {
+                  "name": "sf_enter_EGSMemGetHeap",
+                  "address": "0x800de4f8"
+                },
+                {
+                  "name": "sf_enter_EGSDebugAssert",
+                  "address": "0x800ddc34"
+                },
+                {
+                  "name": "sf_enter_LevelLoadData",
+                  "address": "0x8014c834"
+                },
+                {
+                  "name": "sf_enter_SysPlaySong",
+                  "address": "0x8006bc98"
+                },
+                {
+                  "name": "sf_enter_EGSMemSetHeap",
+                  "address": "0x800de4ec"
+                },
+                {
+                  "name": "sf_enter_InitStreamRequests",
+                  "address": "0x80082358"
+                },
+                {
+                  "name": "sf_enter_sprintf",
+                  "address": "0x800ec924"
+                },
+                {
+                  "name": "sf_enter_EGSFileOpenFog",
+                  "address": "0x800dec7c"
+                },
+                {
+                  "name": "sf_enter_SysLoadOverlay",
+                  "address": "0x80015a00"
+                },
+                {
+                  "name": "sf_enter_LevelShowBriefing",
+                  "address": "0x8014d5a0"
+                },
+                {
+                  "name": "sf_enter_ClearHeapBelow",
+                  "address": "0x8014d744"
+                },
+                {
+                  "name": "sf_enter_SysInitSound",
+                  "address": "0x8006b2d4"
+                },
+                {
+                  "name": "sf_enter_EGSDeviceCounterSetPeriodicCallback",
+                  "address": "0x800d8930"
+                },
+                {
+                  "name": "sf_enter_LevelLoadCallback",
+                  "address": "0x8014d3a8"
+                },
+                {
+                  "name": "sf_enter_InitStreaming",
+                  "address": "0x80152d6c"
+                },
+                {
+                  "name": "sf_enter_EGSHogOpen",
+                  "address": "0x800dfb74"
+                },
+                {
+                  "name": "sf_enter_LoadImage",
+                  "address": "0x800e52ac"
+                },
+                {
+                  "name": "sf_enter_DrawSync",
+                  "address": "0x800e5000"
+                },
+                {
+                  "name": "sf_enter_EGSHogClose",
+                  "address": "0x800dfc64"
+                },
+                {
+                  "name": "sf_enter_EGSMiscMemcpy",
+                  "address": "0x800c6e48"
+                },
+                {
+                  "name": "sf_enter_EGSDisplaySetCollideXZ",
+                  "address": "0x800cd808"
+                },
+                {
+                  "name": "sf_enter_EGSDisplaySetCollideY",
+                  "address": "0x800cd818"
+                },
+                {
+                  "name": "sf_enter_EGSMemFree",
+                  "address": "0x800de4a4"
+                },
+                {
+                  "name": "sf_enter_EGSDisplaySetTerrainFog",
+                  "address": "0x800cb5b8"
+                },
+                {
+                  "name": "sf_enter_InitRelocateWorld",
+                  "address": "0x8014c500"
+                },
+                {
+                  "name": "sf_enter_ParticleInit",
+                  "address": "0x8004bbb0"
+                },
+                {
+                  "name": "sf_enter_CASAnimInit",
+                  "address": "0x80150fbc"
+                },
+                {
+                  "name": "sf_enter_NPCInit",
+                  "address": "0x80056588"
+                },
+                {
+                  "name": "sf_enter_TargetInit",
+                  "address": "0x80032730"
+                },
+                {
+                  "name": "sf_enter_SetupTerrain",
+                  "address": "0x80152eec"
+                },
+                {
+                  "name": "sf_enter_GameCameraScrimInit",
+                  "address": "0x8015421c"
+                },
+                {
+                  "name": "sf_enter_DamageInit",
+                  "address": "0x80068704"
+                },
+                {
+                  "name": "sf_enter_NPCInitData",
+                  "address": "0x80056548"
+                },
+                {
+                  "name": "sf_enter_PickupInitData",
+                  "address": "0x8008bd14"
+                },
+                {
+                  "name": "sf_enter_FixupTerrain",
+                  "address": "0x80080580"
+                },
+                {
+                  "name": "sf_enter_CobjInit",
+                  "address": "0x80073e48"
+                },
+                {
+                  "name": "sf_enter_SysExeTickQueueInit",
+                  "address": "0x800167ec"
+                },
+                {
+                  "name": "sf_enter_InitCreateRuntimes",
+                  "address": "0x8014d118"
+                },
+                {
+                  "name": "sf_enter_LevelFindModels",
+                  "address": "0x8014cc70"
+                },
+                {
+                  "name": "sf_enter_LevelSetupLights",
+                  "address": "0x80017390"
+                },
+                {
+                  "name": "sf_enter_CollisionInit",
+                  "address": "0x8006e064"
+                },
+                {
+                  "name": "sf_enter_AnimateInit",
+                  "address": "0x8007e6a8"
+                },
+                {
+                  "name": "sf_enter_StringInitMessages",
+                  "address": "0x8008bb2c"
+                },
+                {
+                  "name": "sf_enter_GameCameraActivateAndDisplay",
+                  "address": "0x800201a8"
+                },
+                {
+                  "name": "sf_enter_GameCameraRequestCutToBehind",
+                  "address": "0x800201f0"
+                },
+                {
+                  "name": "sf_enter_SysPostMessage",
+                  "address": "0x80015364"
+                },
+                {
+                  "name": "sf_enter_InitUpdateModeSixLines",
+                  "address": "0x8014d4f4"
+                },
+                {
+                  "name": "sf_enter_EGSDeviceCounterUnsetPeriodicCallback",
+                  "address": "0x800d89d8"
+                },
+                {
+                  "name": "sf_enter_SysStatePop",
+                  "address": "0x80016094"
+                },
+                {
+                  "name": "sf_enter_InitResetLevelDispatch",
+                  "address": "0x8014e0cc"
+                },
+                {
+                  "name": "sf_enter_GameSysSetLetterBoxMode",
+                  "address": "0x80016f90"
+                },
+                {
+                  "name": "sf_enter_EGSDisplayQueueInterrupt",
+                  "address": "0x800c8a9c"
+                },
+                {
+                  "name": "sf_enter_LevelPlaySOLMovie",
+                  "address": "0x800173ec"
+                },
+                {
+                  "name": "sf_enter_EGSDisplayFadeFull",
+                  "address": "0x800ca718"
+                },
+                {
+                  "name": "sf_enter_EGSDisplayFade",
+                  "address": "0x800ca780"
+                },
+                {
+                  "name": "sf_enter_strlen",
+                  "address": "0x800ec8a4"
+                },
+                {
+                  "name": "sf_enter_TextSpriteInitialize",
+                  "address": "0x800848d4"
+                },
+                {
+                  "name": "sf_enter_TextAddPersistentString",
+                  "address": "0x80085e04"
+                },
+                {
+                  "name": "sf_enter_TextSetStringJustification",
+                  "address": "0x80086254"
+                },
+                {
+                  "name": "sf_enter_TextStringLength",
+                  "address": "0x800862dc"
+                },
+                {
+                  "name": "sf_enter_TextSetStringIntensity",
+                  "address": "0x80086e44"
+                },
+                {
+                  "name": "sf_enter_EGSDisplayMalloc",
+                  "address": "0x800cb000"
+                },
+                {
+                  "name": "sf_enter_EGSMemAvail",
+                  "address": "0x800de3fc"
+                },
+                {
+                  "name": "sf_enter_InterfaceSetMode",
+                  "address": "0x80044848"
+                },
+                {
+                  "name": "sf_enter_LevelSetMusic",
+                  "address": "0x800c7940"
+                }
+              ]
+            },
+            {
               "name": "InitClearObjectives",
               "guest_name": "sf_InitClearObjectives",
               "address": "0x8014e0b4",
@@ -31063,6 +31663,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "c87085fcdbe14314eb80bb91b32a82858ee7d75f64e580b53b7ea47fa6948df6"
+    "compiler_ledger_sha256": "a62c4f54939ccd1470f04c5f79ce6e850485d05dc508a498a62d00597366f124"
   }
 }
