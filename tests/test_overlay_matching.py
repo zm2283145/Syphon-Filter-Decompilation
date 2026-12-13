@@ -504,3 +504,64 @@ def test_overlay_jump_table_is_verified_without_data_credit():
             om.compiled_table(fn, sections)
     with pytest.raises(ValueError, match='silently omit'):
         om.compiled_table({}, [section])
+
+
+def test_inline_helpers_must_be_pinned_static_inline_definitions(fixture):
+    root, config, manifest, _, _ = fixture
+    fn = manifest['versions']['Fixture'][0]['functions'][0]
+    helper = {}
+    for kind, folder, name in [('native', 'recovered', 'Helper'), ('guest', 'xport', 'sf_Helper')]:
+        path = root / f'src/{folder}/overlay.c'
+        path.write_text(path.read_text() + 'static inline uint32 ' + name + '(uint32 a)\n{\n    return a + 1;\n}\n')
+        helper[kind + '_body_sha256'] = sha(om.source_body(root, fn[kind + '_source'], name, 'src/' + folder).encode())
+    fn['inline_helpers'] = [dict(name='Helper', **helper)]
+    save(root / config['overlay_matching_inventory'], manifest)
+    assert om.load_matching(config, root)[0]['functions'][0]['inline_helpers'][0]['name'] == 'Helper'
+    assert om.inline_helpers(root, fn, 'guest').startswith('static inline uint32 sf_Helper(')
+    for mutate, reason in [(lambda h: h.update(native_body_sha256='f' * 64), 'helper body changed'),
+                           (lambda h: h.update(name='OverlayLeaf'), 'Invalid overlay inline helper'),
+                           (lambda h: h.update(extra=1), 'Invalid overlay inline helper')]:
+        broken = copy.deepcopy(manifest)
+        mutate(broken['versions']['Fixture'][0]['functions'][0]['inline_helpers'][0])
+        save(root / config['overlay_matching_inventory'], broken)
+        with pytest.raises(ValueError, match=reason):
+            om.load_matching(config, root)
+    # A helper that is not static inline would emit code of its own.
+    path = root / 'src/recovered/overlay.c'
+    path.write_text(path.read_text().replace('static inline uint32 Helper(', 'uint32 Helper('))
+    fn['inline_helpers'][0]['native_body_sha256'] = sha(om.source_body(root, fn['native_source'], 'Helper', 'src/recovered').encode())
+    save(root / config['overlay_matching_inventory'], manifest)
+    with pytest.raises(ValueError, match='static inline'):
+        om.load_matching(config, root)
+
+
+def test_two_jump_tables_share_one_slot_with_an_interior_alignment_pad():
+    # Two 3-entry tables (12 bytes each): gcc aligns the second to 8, leaving one zero word between them.
+    first = struct.pack('<III', 0x80140000, 0x80140008, 0x80140004)
+    second = struct.pack('<III', 0x8014000C, 0x80140000, 0x80140004)
+    owned = first + bytes(4) + second
+    data = dict(objects=[dict(bank='Fixture', address='0x80140020', size=48, section='.rdata')])
+    pad = dict(offset=12, reason='zero word that 8-aligns the second jump table')
+    slot = dict(address='0x80140020', size=28, target_sha256=sha(owned), interior_alignment_pads=[pad],
+                unowned_alignment_pad=dict(bytes=4, reason='Odd entry count'))
+    fn = dict(address='0x80140000', size=16, rodata=slot)
+    original = bytes(32) + owned
+    assert om.check_jump_table(slot, 'Fixture', 0x80140000, 0x80140000, 16, data, original) == (0x80140020, 0x8014003C)
+    section = dict(name='.rodata', address=0x80140020, size=32, flags=2, data=owned + bytes(4))
+    assert om.compiled_table(fn, [section])['exact']
+    # Without the declaration the zero word is a jump target outside the function.
+    bare = {k: v for k, v in slot.items() if k != 'interior_alignment_pads'}
+    with pytest.raises(ValueError, match='outside its function'):
+        om.check_jump_table(bare, 'Fixture', 0x80140000, 0x80140000, 16, data, original)
+    with pytest.raises(ValueError, match='outside its function'):
+        om.compiled_table(dict(fn, rodata=bare), [section])
+    # A declared pad must be zero fill in the original and in the compiled section.
+    nonzero = first + struct.pack('<I', 0x80140004) + second
+    with pytest.raises(ValueError, match='not zero fill'):
+        om.check_jump_table(dict(slot, target_sha256=sha(nonzero)), 'Fixture', 0x80140000, 0x80140000, 16, data, bytes(32) + nonzero)
+    with pytest.raises(ValueError, match='not zero fill'):
+        om.compiled_table(dict(fn, rodata=dict(slot, target_sha256=sha(nonzero))), [dict(section, data=nonzero + bytes(4))])
+    for wrong in ([dict(pad, offset=8)], [dict(pad, offset=0)], [dict(pad, offset=24)], [dict(pad, reason='x')],
+                  [pad, pad], [], 'pad', [dict(pad, extra=1)]):
+        with pytest.raises(ValueError):
+            om.check_jump_table(dict(slot, interior_alignment_pads=wrong), 'Fixture', 0x80140000, 0x80140000, 16, data)

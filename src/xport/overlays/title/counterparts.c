@@ -1686,3 +1686,82 @@ void sf_TitleExecute(void)
     }
     sf_texec_TextUpdate();
 }
+
+/* TITLE 0x80148070; name TitleCardResult (already used for this address by the credited TitleExecute row); prototype counterpart func_80142888 (MrSapps/UnfilteredSyphon title.c, orientation; retail decides). Memory card operation result: 0 runs the pending success callback once every step is done and returns 1; otherwise records the card state (3 unformatted, 1, 7, 5, 4, other 2; 6 keeps it), runs a pending failure callback, or reacts: 3 starts the format operation, 1/2/6/7 show the message and reset, 5/4 ask create-file/format; retail sets state 2 for any other code (the prototype asserted). Two 7-entry jump tables in one slot (0x80146D24, 0x80146D44) with the interior alignment word. */
+sint32 sf_TitleCardResult(sint32 result)
+{
+    extern sint16 sf_tcres_done_8014A814;
+    extern sint16 sf_tcres_total_8014A816;
+    extern sint32 sf_tcres_state_8014A818;
+    extern void (*sf_tcres_success_8014A8F4)(void);
+    extern void (*sf_tcres_failed_8014A8F8)(void);
+    extern char *sf_tcres_messages_8014A484[];
+    extern void TitleRunCardOp(sint32 op);
+    extern void TitleShowMessage(char *msg, uint32 type, sint32 cursor, void (*cb)(sint32 item));
+    extern void TitleResetState(void);
+    extern void TitleFormatCardConfirm(sint32 yes);
+    extern void TitleCreateCardFileConfirm(sint32 yes);
+    void (*cb)(void);
+
+    if (result == 0) {
+        if (sf_tcres_done_8014A814 >= sf_tcres_total_8014A816) {
+            sf_tcres_failed_8014A8F8 = 0;
+            cb = sf_tcres_success_8014A8F4;
+            if (cb != 0) {
+                sf_tcres_success_8014A8F4 = 0;
+                cb();
+            }
+        }
+        return 1;
+    }
+    switch (result) {
+    case 3:
+        sf_tcres_state_8014A818 = 7;
+        break;
+    case 1:
+        sf_tcres_state_8014A818 = 1;
+        break;
+    case 7:
+        sf_tcres_state_8014A818 = 6;
+        break;
+    case 5:
+        sf_tcres_state_8014A818 = 5;
+        break;
+    case 4:
+        sf_tcres_state_8014A818 = 4;
+        break;
+    default:
+        sf_tcres_state_8014A818 = 2;
+        break;
+    case 6:
+        break;
+    }
+    cb = sf_tcres_failed_8014A8F8;
+    if (cb != 0) {
+        sf_tcres_failed_8014A8F8 = 0;
+        cb();
+        return 0;
+    }
+    switch (result) {
+    case 3:
+        TitleRunCardOp(1);
+        break;
+    case 1:
+    case 2:
+    case 6:
+    case 7:
+        TitleShowMessage(sf_tcres_messages_8014A484[result], 1, 0, 0);
+        TitleResetState();
+        break;
+    case 5:
+        TitleShowMessage(sf_tcres_messages_8014A484[result], 2, 0, TitleCreateCardFileConfirm);
+        break;
+    case 4:
+        TitleShowMessage(sf_tcres_messages_8014A484[result], 2, 0, TitleFormatCardConfirm);
+        break;
+    default:
+        sf_tcres_state_8014A818 = 2;
+        break;
+    }
+    return 0;
+}

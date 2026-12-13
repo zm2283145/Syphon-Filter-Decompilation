@@ -255,6 +255,222 @@
       "external_functions": []
     },
     {
+      "name": "TRAINObjDispatch",
+      "guest_name": "sf_TRAINObjDispatch",
+      "address": "0x80147144",
+      "size": 2260,
+      "target_sha256": "9164c7ceef703fd74fc1b7e8d7034409518e13c4a19cc8f01cab72b963ef7ed5",
+      "native_source": "src/recovered/overlay_subway_counterparts.c",
+      "native_body_sha256": "de3c6d1a5de5737170eb61695c019bc73fe49329317bfb885763fc9a8fc85693",
+      "guest_source": "src/xport/overlays/subway/counterparts.c",
+      "guest_body_sha256": "f8a635c6d04d1620c42ddb75bf515f63c1be6799c0eb0fdce73870a4b49f6332",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_swtrain_info",
+          "address": "0x80115ccc",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_swtrain_models",
+          "address": "0x80116b98",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_swtrain_player_80116B9C",
+          "address": "0x80116b9c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_swtrain_flags_80149B00",
+          "address": "0x80149b00",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_swtrain_sound_80149B01",
+          "address": "0x80149b01",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_swtrain_soundbyte_80149B01",
+          "address": "0x80149b01",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_swtrain_tunnel_80149910",
+          "address": "0x80149910",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_swtrain_cars_80149AE4",
+          "address": "0x80149ae4",
+          "size": 20,
+          "access_width": 2
+        },
+        {
+          "name": "sf_swtrain_count_80149AFC",
+          "address": "0x80149afc",
+          "size": 2,
+          "access_width": 1
+        },
+        {
+          "name": "sf_swtrain_near_80149ADC",
+          "address": "0x80149adc",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_swtrain_far_80149AE0",
+          "address": "0x80149ae0",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_swtrain_shake_80149A94",
+          "address": "0x80149a94",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_swtrain_shakeparm_801498DC",
+          "address": "0x801498dc",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_swtrain_light_80149A54",
+          "address": "0x80149a54",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_swtrain_frame_80149AD8",
+          "address": "0x80149ad8",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_swtrain_pathscale_8010B760",
+          "address": "0x8010b760",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_swtrain_playerid_80116AB0",
+          "address": "0x80116ab0",
+          "size": 4,
+          "access_width": 4
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "SubwayNearestTrainFlags",
+          "address": "0x80146ff8"
+        },
+        {
+          "name": "sf_swtrain_FuzzyXZDistance",
+          "address": "0x80016b14"
+        },
+        {
+          "name": "sf_swtrain_GameCameraShakeStart",
+          "address": "0x80020724"
+        },
+        {
+          "name": "sf_swtrain_SysPlaySong",
+          "address": "0x8006bc98"
+        },
+        {
+          "name": "sf_swtrain_EGSDisplayFlashlightFrame",
+          "address": "0x800cd710"
+        },
+        {
+          "name": "sf_swtrain_EGSDisplayFlashlightOn",
+          "address": "0x800cd734"
+        },
+        {
+          "name": "sf_swtrain_GameCameraShakeStop",
+          "address": "0x800208cc"
+        },
+        {
+          "name": "sf_swtrain_SysStopSong",
+          "address": "0x8006be10"
+        },
+        {
+          "name": "sf_swtrain_EGSDisplayFlashlightOff",
+          "address": "0x800cd790"
+        },
+        {
+          "name": "sf_swtrain_PathHandleEx",
+          "address": "0x80022d10"
+        },
+        {
+          "name": "sf_swtrain_ResetGroup",
+          "address": "0x80147a18"
+        },
+        {
+          "name": "sf_swtrain_SysPostMessage",
+          "address": "0x80015364"
+        },
+        {
+          "name": "sf_swtrain_CobjAddBulletCollisionBoxGobj",
+          "address": "0x80073cd8"
+        },
+        {
+          "name": "sf_swtrain_CobjAddCollisionBoxGobj",
+          "address": "0x80073d88"
+        },
+        {
+          "name": "sf_swtrain_CobjRemoveBulletCollisionBoxGobj",
+          "address": "0x80073df8"
+        },
+        {
+          "name": "sf_swtrain_CobjRemoveCollisionBoxGobj",
+          "address": "0x80073dd8"
+        },
+        {
+          "name": "sf_swtrain_crush_8006A330",
+          "address": "0x8006a330"
+        },
+        {
+          "name": "sf_swtrain_ParkTrains",
+          "address": "0x80147b68"
+        },
+        {
+          "name": "LevelCreateGOBJ",
+          "address": "0x8014c94c",
+          "bank": "INIT",
+          "identity_evidence": "INIT.OVL stays resident below the level bank while a level runs (level banks are loaded at 0x80146630 and call INIT entries); 0x8014C94C is the INIT entry LevelCreateGOBJ (prototype SIPHON.MAP LevelCreateGOBJ, INIT 0x801463A4), preceded by jr ra."
+        },
+        {
+          "name": "InitAttachObjectPath",
+          "address": "0x8015389c",
+          "bank": "INIT",
+          "identity_evidence": "INIT.OVL routine InitAttachObjectPath 0x8015389C (matched INIT row; prototype PathSetupEX); INIT stays resident below the level bank while SUBWAY runs (carve.py co-resident INIT transfers)"
+        }
+      ],
+      "rodata": {
+        "address": "0x80146b6c",
+        "size": 164,
+        "target_sha256": "58bd1bdce103fcb275808464f076016472c6781203878f506b5f2d1b0d6aa3ed",
+        "unowned_alignment_pad": {
+          "bytes": 4,
+          "reason": "The 41 destinations occupy 164 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump table."
+        }
+      },
+      "forced_match": [
+        "duplicate_alias"
+      ]
+    },
+    {
       "name": "SubwayResetGroup",
       "guest_name": "sf_SubwayResetGroup",
       "address": "0x80147a18",
@@ -531,6 +747,118 @@
           "name": "sf_subway_DamageGOBJ",
           "address": "0x80069cb0"
         }
+      ]
+    },
+    {
+      "name": "SubwayObjectKilled",
+      "guest_name": "sf_SubwayObjectKilled",
+      "address": "0x80148168",
+      "size": 868,
+      "target_sha256": "f722bed80a38db989d3e3345b08f55616156a57c5c88db5406bedfb8c72acbaa",
+      "native_source": "src/recovered/overlay_subway_counterparts.c",
+      "native_body_sha256": "20fff9ebe747ce68dd3710d78446240d6c3a9dd7daa9c55f5b15f5b7c0af6ed2",
+      "guest_source": "src/xport/overlays/subway/counterparts.c",
+      "guest_body_sha256": "bc67b7c56d4ecf66c4f0b4141bcf0f27001cfb3a9a668b55e18bf0b3ef5a29b7",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "gameObjectsInfo",
+          "address": "0x80115ccc",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "gameObjectsModelInfo",
+          "address": "0x80116b98",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "gPlayerOffset",
+          "address": "0x80116ab0",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_subway_npc_id_80116AAE",
+          "address": "0x80116aae",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_subway_detonated_80116960",
+          "address": "0x80116960",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_subway_mission_failed_80116B24",
+          "address": "0x80116b24",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_subway_current_weapon_80115FB8",
+          "address": "0x80115fb8",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_subway_weapon_info_8010C390",
+          "address": "0x8010c390",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_subway_flags_80149910",
+          "address": "0x80149910",
+          "size": 4,
+          "access_width": 1
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "sf_subway_SubwayObjectiveResult",
+          "address": "0x80147d88"
+        },
+        {
+          "name": "sf_subway_NPCCopKilledWashington",
+          "address": "0x80066b08"
+        },
+        {
+          "name": "sf_subway_SubwayTrainHitGuards",
+          "address": "0x80147f5c"
+        },
+        {
+          "name": "sf_subway_ObjectBombDeath",
+          "address": "0x80091b9c"
+        },
+        {
+          "name": "ObjectBigExplosionFX",
+          "address": "0x8002a9a8"
+        },
+        {
+          "name": "sf_subway_ParticleFireWaveDeath",
+          "address": "0x80050ab0"
+        },
+        {
+          "name": "sf_subway_DamageKillAllPeople",
+          "address": "0x8006a398"
+        },
+        {
+          "name": "sf_subway_SysPlayXA",
+          "address": "0x8006c620"
+        },
+        {
+          "name": "sf_subway_LevelObjectiveComplete",
+          "address": "0x80017c24"
+        }
+      ],
+      "forced_match": [
+        "asm_barrier",
+        "shaping_local"
       ]
     },
     {

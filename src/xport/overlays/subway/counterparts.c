@@ -737,3 +737,296 @@ sint32 sf_SubwayQuipCheck(sint16 id)
     }
     return ret;
 }
+
+/* SUBWAY 0x80147144; name TRAINObjDispatch (MrSapps/UnfilteredSyphon subway.c reconstruction, used as orientation; retail decides). Train car dispatcher (41-entry jump table 0x80146B6C): message 10 runs the near/pass checks against the player (camera shake, train song, headlight frame), path handling and the reset/place of the train line; messages 5/6 remove/add the collision boxes, 26 crushes the player, 41/42 save/restore the flags, 2 creates the car. FORCED (duplicate_alias): see the FORCED comment in the body. */
+void sf_TRAINObjDispatch(void *message)
+{
+    struct SfSwtVec { sint32 vx; sint32 vy; sint32 vz; };
+    struct SfSwtMsg { uint16 id_00; uint8 opaque02[2]; sint32 from_04; sint32 to_08; void *data0_0c; void *data1_10; };
+    struct SfSwtFrame { uint8 opaque00[20]; struct SfSwtVec pos_14; };
+    struct SfSwtModel { uint8 opaque00[40]; uint32 flags_28; };
+    struct SfSwtAnim { uint8 opaque00[9]; uint8 rate_09; uint8 flags_0a; uint8 opaque0b; struct SfSwtFrame *frame_0c; struct SfSwtModel *model_10; };
+    struct SfSwtHealth { uint8 opaque00[8]; sint16 health_08; };
+    struct SfSwtGobj { uint8 flags0_00; uint8 flags1_01; sint16 id_02; uint8 opaque04[4]; struct SfSwtAnim *anim_08; void *move_0c;
+        uint8 opaque10[8]; struct SfSwtHealth *health_18; uint8 opaque1c[5]; uint8 unk_21; uint8 unk_22; };
+    struct SfSwtObj { sint32 model_00; uint8 opaque04[44]; sint32 ref_30; struct SfSwtGobj *runtime_34; uint8 opaque38[20]; };
+    struct SfSwtType { sint16 type_00; uint8 opaque02[18]; };
+    struct SfSwtFlags { uint8 low : 6; uint8 near : 1; uint8 shaking : 1; };
+    struct SfSwtSound { uint8 playing : 1; uint8 rest : 7; uint8 pad[3]; };
+    struct SfSwtTunnel { uint8 low : 3; uint8 in_tunnel : 1; uint8 rest : 4; };
+    extern struct SfSwtObj *sf_swtrain_info;
+    extern struct SfSwtType *sf_swtrain_models;
+    extern struct SfSwtGobj *sf_swtrain_player_80116B9C;
+    extern struct SfSwtFlags sf_swtrain_flags_80149B00[];
+    extern uint8 sf_swtrain_sound_80149B01[];
+    extern uint8 sf_swtrain_soundbyte_80149B01; /* FORCED: duplicate_alias - second (scalar) view of the sound flag byte; retail clears it with absolute lbu/sb while the set goes through the array (la) */
+    extern struct SfSwtTunnel sf_swtrain_tunnel_80149910;
+    extern uint16 sf_swtrain_cars_80149AE4[2][5];
+    extern uint8 sf_swtrain_count_80149AFC[2];
+    extern sint32 sf_swtrain_near_80149ADC;
+    extern sint32 sf_swtrain_far_80149AE0;
+    extern uint8 sf_swtrain_shake_80149A94[];
+    extern uint8 sf_swtrain_shakeparm_801498DC[];
+    extern sint32 sf_swtrain_light_80149A54;
+    extern struct SfSwtFrame *sf_swtrain_frame_80149AD8;
+    extern uint8 sf_swtrain_pathscale_8010B760[];
+    extern sint32 sf_swtrain_playerid_80116AB0;
+    extern sint32 SubwayNearestTrainFlags(void);
+    extern sint32 sf_swtrain_FuzzyXZDistance(struct SfSwtVec *a, struct SfSwtVec *b);
+    extern void sf_swtrain_GameCameraShakeStart(void *shake, sint32 a, sint32 b, void *parm, struct SfSwtFrame *frame, sint32 d);
+    extern void sf_swtrain_SysPlaySong(sint32 a, sint32 song, sint32 b, sint32 c);
+    extern void sf_swtrain_EGSDisplayFlashlightFrame(void *light, struct SfSwtFrame *frame, sint32 a);
+    extern void sf_swtrain_EGSDisplayFlashlightOn(void *light);
+    extern void sf_swtrain_GameCameraShakeStop(void *shake);
+    extern void sf_swtrain_SysStopSong(sint32 a, sint32 song);
+    extern void sf_swtrain_EGSDisplayFlashlightOff(void *light);
+    extern void sf_swtrain_PathHandleEx(struct SfSwtGobj *gobj, void *scale, sint32 a, sint32 b, sint32 c, sint32 d, uint8 *out);
+    extern void sf_swtrain_ResetGroup(sint32 group, sint32 mode);
+    extern void sf_swtrain_SysPostMessage(sint32 kind, sint32 type, sint32 from, sint32 to, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_swtrain_CobjAddBulletCollisionBoxGobj(struct SfSwtGobj *gobj, sint32 a, sint32 b, sint32 c);
+    extern void sf_swtrain_CobjAddCollisionBoxGobj(struct SfSwtGobj *gobj, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_swtrain_CobjRemoveBulletCollisionBoxGobj(struct SfSwtGobj *gobj);
+    extern void sf_swtrain_CobjRemoveCollisionBoxGobj(struct SfSwtGobj *gobj);
+    extern void sf_swtrain_crush_8006A330(struct SfSwtGobj *victim, struct SfSwtGobj *by, sint32 fx);
+    extern void sf_swtrain_ParkTrains(sint32 mode);
+    extern void LevelCreateGOBJ(sint32 id, sint32 mode);
+    extern void InitAttachObjectPath(struct SfSwtGobj *gobj, sint32 mode);
+    struct SfSwtMsg *msg = (struct SfSwtMsg *)message;
+    struct SfSwtVec player;
+    struct SfSwtVec car;
+    struct SfSwtVec end;
+    uint8 done;
+    struct SfSwtGobj *rt;
+    struct SfSwtGobj *last;
+    struct SfSwtFrame *frame;
+    sint32 dy;
+    sint32 dist;
+    sint16 type;
+    struct SfSwtFlags *fl;
+    rt = sf_swtrain_info[msg->to_08].runtime_34;
+    type = rt->id_02 != 666 ? sf_swtrain_models[sf_swtrain_info[rt->id_02].model_00].type_00 : 666;
+    switch (msg->id_00) {
+    case 10:
+        if (rt->move_0c == 0 || !(rt->flags0_00 & 8)) {
+            break;
+        }
+        if (rt->flags1_01 == SubwayNearestTrainFlags()) {
+            if (sf_swtrain_info[rt->id_02].ref_30 == -1) {
+                player.vx = sf_swtrain_player_80116B9C->anim_08->frame_0c->pos_14.vx;
+                player.vy = sf_swtrain_player_80116B9C->anim_08->frame_0c->pos_14.vy;
+                player.vz = sf_swtrain_player_80116B9C->anim_08->frame_0c->pos_14.vz;
+                player.vy = -player.vy;
+                if (!sf_swtrain_flags_80149B00[0].near) {
+                    frame = rt->anim_08->frame_0c;
+                    last = sf_swtrain_info[sf_swtrain_cars_80149AE4[rt->flags1_01][sf_swtrain_count_80149AFC[rt->flags1_01] - 1]].runtime_34;
+                    car.vx = frame->pos_14.vx;
+                    car.vy = frame->pos_14.vy;
+                    car.vz = frame->pos_14.vz;
+                    car.vy = -car.vy;
+                    end.vx = last->anim_08->frame_0c->pos_14.vx;
+                    end.vy = last->anim_08->frame_0c->pos_14.vy;
+                    end.vz = last->anim_08->frame_0c->pos_14.vz;
+                    end.vy = -end.vy;
+                    dy = player.vy - car.vy;
+                    if (dy < 0) {
+                        dy = -dy;
+                    }
+                    if (dy < 0x460) {
+                        dist = sf_swtrain_FuzzyXZDistance(&player, &car);
+                        if (dist < sf_swtrain_near_80149ADC) {
+                            if (dist < sf_swtrain_FuzzyXZDistance(&player, &end)) {
+                                sf_swtrain_flags_80149B00[0].near = 1;
+                                if (!sf_swtrain_flags_80149B00[0].shaking && sf_swtrain_tunnel_80149910.in_tunnel) {
+                                    sf_swtrain_flags_80149B00[0].shaking = 1;
+                                    sf_swtrain_GameCameraShakeStart(sf_swtrain_shake_80149A94, -1, 1, sf_swtrain_shakeparm_801498DC,
+                                        sf_swtrain_info[sf_swtrain_cars_80149AE4[rt->flags1_01][2]].runtime_34->anim_08->frame_0c, 0);
+                                }
+                                ((struct SfSwtSound *)sf_swtrain_sound_80149B01)->playing = 1;
+                                sf_swtrain_SysPlaySong(0, 24, 0, 0);
+                                sf_swtrain_frame_80149AD8 = frame;
+                                sf_swtrain_EGSDisplayFlashlightFrame(&sf_swtrain_light_80149A54, frame, 0);
+                                sf_swtrain_EGSDisplayFlashlightOn(&sf_swtrain_light_80149A54);
+                            }
+                        }
+                    }
+                }
+            } else if (sf_swtrain_flags_80149B00[0].near) {
+                if (rt == sf_swtrain_info[sf_swtrain_cars_80149AE4[rt->flags1_01][sf_swtrain_count_80149AFC[rt->flags1_01] - 1]].runtime_34) {
+                    last = sf_swtrain_info[sf_swtrain_cars_80149AE4[rt->flags1_01][0]].runtime_34;
+                    frame = last->anim_08->frame_0c;
+                    end.vx = frame->pos_14.vx;
+                    end.vy = frame->pos_14.vy;
+                    end.vz = frame->pos_14.vz;
+                    end.vy = -end.vy;
+                    car.vx = rt->anim_08->frame_0c->pos_14.vx;
+                    car.vy = rt->anim_08->frame_0c->pos_14.vy;
+                    car.vz = rt->anim_08->frame_0c->pos_14.vz;
+                    car.vy = -car.vy;
+                    player.vx = sf_swtrain_player_80116B9C->anim_08->frame_0c->pos_14.vx;
+                    player.vy = sf_swtrain_player_80116B9C->anim_08->frame_0c->pos_14.vy;
+                    player.vz = sf_swtrain_player_80116B9C->anim_08->frame_0c->pos_14.vz;
+                    player.vy = -player.vy;
+                    dy = player.vy - car.vy;
+                    if (dy < 0) {
+                        dy = -dy;
+                    }
+                    if (dy < 0x460) {
+                        dist = sf_swtrain_FuzzyXZDistance(&player, &car);
+                    } else {
+                        dist = sf_swtrain_near_80149ADC + 1;
+                    }
+                    if (dy >= 0x460 || (dist >= sf_swtrain_far_80149AE0 && dist < sf_swtrain_FuzzyXZDistance(&player, &end))) {
+                        sf_swtrain_flags_80149B00[0].near = 0;
+                        if (sf_swtrain_flags_80149B00[0].shaking) {
+                            sf_swtrain_flags_80149B00[0].shaking = 0;
+                            sf_swtrain_GameCameraShakeStop(sf_swtrain_shake_80149A94);
+                        }
+                        sf_swtrain_soundbyte_80149B01 &= ~1;
+                        sf_swtrain_SysStopSong(0, 24);
+                        sf_swtrain_EGSDisplayFlashlightOff(&sf_swtrain_light_80149A54);
+                    }
+                }
+            }
+        }
+        sf_swtrain_PathHandleEx(rt, sf_swtrain_pathscale_8010B760, 2, 0, -1, -1, &done);
+        if (sf_swtrain_info[rt->id_02].ref_30 == -1 && done) {
+            sf_swtrain_ResetGroup(rt->flags1_01, 0);
+        }
+        if (rt->flags0_00 & 8) {
+            sf_swtrain_SysPostMessage(10, 4, rt->id_02, rt->id_02, 0, 0, 0, 0);
+        }
+        break;    case 6:
+        sf_swtrain_CobjAddBulletCollisionBoxGobj(rt, 1, 0, 0);
+        sf_swtrain_CobjAddCollisionBoxGobj(rt, 1, 0, 1, sf_swtrain_info[rt->id_02].ref_30 != -1);
+        rt->flags0_00 |= 0x40;
+        break;
+    case 5:
+        sf_swtrain_CobjRemoveBulletCollisionBoxGobj(rt);
+        sf_swtrain_CobjRemoveCollisionBoxGobj(rt);
+        rt->flags0_00 &= ~0x40;
+        break;
+    case 26:
+        if (sf_swtrain_player_80116B9C->health_18->health_08 > 0 && sf_swtrain_playerid_80116AB0 == msg->from_04) {
+            sf_swtrain_crush_8006A330(sf_swtrain_player_80116B9C, rt, 96);
+        }
+        break;
+    case 18:
+        if (!(rt->flags0_00 & 8) && type == 30) {
+            sf_swtrain_ParkTrains(0);
+        }
+        break;
+    case 41:
+        *(uint16 *)msg->data1_10 = rt->flags0_00;
+        break;
+    case 42:
+        rt->flags0_00 = *(uint16 *)msg->data1_10;
+        break;
+    case 2:
+        rt->unk_22 = 7;
+        LevelCreateGOBJ(rt->id_02, 0);
+        InitAttachObjectPath(rt, 1);
+        rt->anim_08->flags_0a |= 0x20;
+        rt->anim_08->model_10->flags_28 |= 0x8000;
+        rt->flags0_00 &= ~0x48;
+        rt->anim_08->rate_09 = 0x80;
+        rt->unk_21 = 0x96;
+        break;
+    }
+}
+
+/* SUBWAY 0x80148168; authored name (SUBWAY counterpart of PARK ParkObjectKilled). Destroyed-object callback: the hostage NPC (sets the npc-dead flag and completes the objective once the crate is gone too), cops (NPCCopKilledWashington with the objective result), guards killed by a train or by weapon 6/7 or a class-1 weapon (SubwayTrainHitGuards), bombs, the detonator (mission failed, big explosion, fire wave, kill everyone) and the crate. FORCED (asm_barrier, shaping_local): see the FORCED comments in the body. */
+void sf_SubwayObjectKilled(sint16 id, sint16 by, sint32 arg2, sint32 arg3)
+{
+    struct SfSwFlags { uint8 npcDead : 1; uint8 crateDead : 1; uint8 switchUsed : 1; uint8 inTunnel : 1; uint8 agentMarked : 1; uint8 rest : 3; uint8 opaque01[3]; };
+    struct SfSwVec { sint32 vx; sint32 vy; sint32 vz; sint32 pad; };
+    struct SfSwWeapon { uint32 flags_00; uint8 opaque04[28]; };
+    struct SfSwRuntime { uint8 flags_00; uint8 flags_01; sint16 id_02; uint8 opaque04[30]; uint8 npcState_22; uint8 flags_23; };
+    struct SfSwObject { uint8 opaque00[36]; union { uint8 weapon; uint32 flags; } u_24; uint8 opaque28[8]; sint16 ref_30; uint8 opaque32[2]; struct SfSwRuntime *gobj_34; uint8 opaque38[20]; };
+    extern sint16 sf_subway_npc_id_80116AAE;
+    extern uint8 sf_subway_detonated_80116960;
+    extern uint8 sf_subway_mission_failed_80116B24;
+    extern uint16 sf_subway_current_weapon_80115FB8;
+    extern struct SfSwWeapon sf_subway_weapon_info_8010C390[];
+    extern struct SfSwFlags sf_subway_flags_80149910[];
+    extern sint16 sf_subway_SubwayObjectiveResult(sint32 objective);
+    extern void sf_subway_NPCCopKilledWashington(sint16 id, sint16 by, sint16 ref, sint32 zero, sint16 result);
+    extern void sf_subway_SubwayTrainHitGuards(void *object, sint16 by);
+    extern void sf_subway_ObjectBombDeath(sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_subway_ParticleFireWaveDeath(void);
+    extern void sf_subway_DamageKillAllPeople(sint32 by, sint32 kind);
+    extern void sf_subway_SysPlayXA(sint32 track, sint32 entity, sint32 force);
+    extern void sf_subway_LevelObjectiveComplete(sint32 objective);
+    struct SfSwVec pos;
+    struct SfSwRuntime *rt;
+    struct SfSwRuntime *attacker;
+    sint32 type;
+    sint16 ref;
+    uint16 weapon;
+    sint32 bits;
+
+    rt = ((struct SfSwObject *)gameObjectsInfo)[id].gobj_34;
+    {
+        /* FORCED: shaping_local - the block temp t (class_00 is already sint16, 666 fits) is a no-op in C; it makes retail's
+           lhu + shared sll/sra 16 after the ternary join. Writing the ternary straight into type: 860/868 bytes, 35/217 words
+           (also with a (sint16) cast); declaring type as sint16 instead: 868/868, 210/217 words. */
+        sint16 t = id != 666 ? gameObjectsModelInfo[gameObjectsInfo[id].definition_00].class_00 : 666;
+        type = t;
+    }
+    if (type == 1) {
+        if (id == sf_subway_npc_id_80116AAE && !sf_subway_detonated_80116960) {
+            sf_subway_flags_80149910[0].npcDead = 1;
+            if (sf_subway_flags_80149910[0].crateDead) {
+                sf_subway_SysPlayXA(0x62, 0, 1);
+                sf_subway_LevelObjectiveComplete(0);
+            }
+        }
+    } else if (type == 53) {
+        if (!sf_subway_detonated_80116960) {
+            ref = ((struct SfSwObject *)gameObjectsInfo)[id].ref_30;
+            sf_subway_NPCCopKilledWashington(id, by, ref, 0, sf_subway_SubwayObjectiveResult(ref));
+        }
+    } else if (type == 77) {
+        if (by != -1) {
+            if (by != gPlayerOffset) {
+                attacker = ((struct SfSwObject *)gameObjectsInfo)[by].gobj_34;
+                if (rt->npcState_22 == 2) {
+                    type = attacker->id_02;
+                    weapon = ((struct SfSwObject *)gameObjectsInfo)[type].u_24.weapon;
+                    if (((struct SfSwObject *)gameObjectsInfo)[type].u_24.weapon == 0) {
+                        bits = ((struct SfSwObject *)gameObjectsInfo)[type].u_24.flags & 0x3000;
+                        if (bits != 0x1000) {
+                            weapon = bits == 0x2000 ? 0x14 : 0;
+                        } else {
+                            weapon = 0x13;
+                        }
+                    }
+                } else {
+                    weapon = 0;
+                }
+            } else {
+                weapon = sf_subway_current_weapon_80115FB8;
+            }
+            /* FORCED: asm_barrier - hides the 16-bit range of weapon so the (uint16)(weapon - 6) < 2 test keeps retail's andi 0xffff (natural best 864/868: identical except that andi) */
+            __asm__("" : "=r"(weapon) : "0"(weapon));
+            if (((sf_subway_weapon_info_8010C390[(sint16)weapon].flags_00 >> 8) & 7) == 1 || (uint16)(weapon - 6) < 2) {
+                sf_subway_SubwayTrainHitGuards(rt, by);
+            }
+        }
+    } else if (type == 46) {
+        if (!(rt->flags_01 & 0x80)) {
+            sf_subway_ObjectBombDeath(1, 0x6B, 0, arg3);
+        }
+    } else if (type == 88) {
+        sf_subway_mission_failed_80116B24 = 1;
+        sf_subway_detonated_80116960 = 1;
+        ObjectBigExplosionFX(id, &pos, 0x1000, 5, 10);
+        sf_subway_ParticleFireWaveDeath();
+        sf_subway_DamageKillAllPeople(gPlayerOffset, 0x11);
+    } else if (type == 5) {
+        sf_subway_flags_80149910[0].crateDead = 1;
+        if (sf_subway_flags_80149910[0].npcDead) {
+            sf_subway_SysPlayXA(0x62, 0, 1);
+            sf_subway_LevelObjectiveComplete(0);
+        }
+    }
+}

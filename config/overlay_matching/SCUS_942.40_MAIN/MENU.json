@@ -232,6 +232,187 @@
       "external_functions": []
     },
     {
+      "name": "MenuPulseHighlight",
+      "guest_name": "sf_MenuPulseHighlight",
+      "address": "0x8013e664",
+      "size": 836,
+      "target_sha256": "3d04869c068661e68bd90026f60ca82b4970c64bf3f1c21934157881cd1b67e6",
+      "native_source": "src/recovered/overlay_menu_counterparts.c",
+      "native_body_sha256": "aa96918a63905d324f13118b79b310291e4f21023e14e708fb6636f6683d9653",
+      "guest_source": "src/xport/overlays/menu/counterparts.c",
+      "guest_body_sha256": "2030ac63c5aeb16ae48b49be7293679ff9e02401f95f873201bf11c35232f9f9",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_mpulse_cursor_80145DA4",
+          "address": "0x80145da4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_mpulse_tick_801169A4",
+          "address": "0x801169a4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_mpulse_pairs_80146488",
+          "address": "0x80146488",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_mpulse_quad_80146484",
+          "address": "0x80146484",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_mpulse_level_80130C88",
+          "address": "0x80130c88",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_mpulse_items_80145DB4",
+          "address": "0x80145db4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_mpulse_text_8014640A",
+          "address": "0x8014640a",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_mpulse_maps_801460E0",
+          "address": "0x801460e0",
+          "size": 80,
+          "access_width": 4
+        },
+        {
+          "name": "sf_mpulse_none_801460DC",
+          "address": "0x801460dc",
+          "size": 4,
+          "access_width": 1
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "sf_mpulse_rcos",
+          "address": "0x800ea474"
+        },
+        {
+          "name": "sf_mpulse_InterfacePlaceQuad",
+          "address": "0x8003b138"
+        }
+      ],
+      "inline_helpers": [
+        {
+          "name": "MenuBlendColour",
+          "native_body_sha256": "37d0835d7cb16ea0c22cf993034a7f8775e758f94dabdda835f6039bccf8f5fe",
+          "guest_body_sha256": "4b5eb273e4656855244916890e1c41f684b2142906201d59d62c305344e89b1c"
+        }
+      ]
+    },
+    {
+      "name": "MenuRefreshHeading",
+      "guest_name": "sf_MenuRefreshHeading",
+      "address": "0x8013e9a8",
+      "size": 392,
+      "target_sha256": "209de7d62d60a8613f8d459d59cacc9ab293c8db74cc3733db42767ee6e876e6",
+      "native_source": "src/recovered/overlay_menu_counterparts.c",
+      "native_body_sha256": "1f4f53829438775aa03a9bfaa7d2d4c49b0fd16b7c5a9cb212950dbc40b4f431",
+      "guest_source": "src/xport/overlays/menu/counterparts.c",
+      "guest_body_sha256": "f44b1c62dc2f6545e8e09f512d4e5585e422c1bd693ed5be15bbb9aa7d0ba568",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_mhead_cur_801463CC",
+          "address": "0x801463cc",
+          "size": 8,
+          "access_width": 4
+        },
+        {
+          "name": "sf_mhead_window_80145DA2",
+          "address": "0x80145da2",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_mhead_labels_80145D30",
+          "address": "0x80145d30",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_mhead_format_8013DD78",
+          "address": "0x8013dd78",
+          "size": 12,
+          "access_width": 1
+        },
+        {
+          "name": "sf_mhead_file_8013DD84",
+          "address": "0x8013dd84",
+          "size": 12,
+          "access_width": 1
+        },
+        {
+          "name": "sf_mhead_pool_80146458",
+          "address": "0x80146458",
+          "size": 4,
+          "access_width": 4
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "sf_mhead_TextRemoveWindow",
+          "address": "0x80084bd8"
+        },
+        {
+          "name": "sf_mhead_TextRemoveWindowNow",
+          "address": "0x80084c30"
+        },
+        {
+          "name": "sf_mhead_sprintf",
+          "address": "0x800ec924"
+        },
+        {
+          "name": "sf_mhead_strcpy",
+          "address": "0x800ec894"
+        },
+        {
+          "name": "sf_mhead_TextSetWindowJustification",
+          "address": "0x80084cc0"
+        },
+        {
+          "name": "sf_mhead_TextAddString",
+          "address": "0x8008582c"
+        },
+        {
+          "name": "sf_mhead_TextStringMakeNoise",
+          "address": "0x800861ac"
+        },
+        {
+          "name": "sf_mhead_TextStringLength",
+          "address": "0x800862dc"
+        },
+        {
+          "name": "sf_mhead_EGSDebugAssert",
+          "address": "0x800ddc34"
+        }
+      ],
+      "forced_match": [
+        "register_hint",
+        "shaping_local"
+      ]
+    },
+    {
       "name": "MenuSetScaledFrameBounds",
       "guest_name": "sf_MenuSetScaledFrameBounds",
       "address": "0x8013eb30",
@@ -1527,6 +1708,174 @@
       ]
     },
     {
+      "name": "MenuMapRefresh",
+      "guest_name": "sf_MenuMapRefresh",
+      "address": "0x801407d8",
+      "size": 1500,
+      "target_sha256": "7362d2e5ac5a6af5930812537cdcd0ecabe280a466d5f8248c5ad7371e461efe",
+      "native_source": "src/recovered/overlay_menu_counterparts.c",
+      "native_body_sha256": "3142b0bba62a425008be3466bd087e70f0bbcb7bfb73d3c9c80fda072cd97523",
+      "guest_source": "src/xport/overlays/menu/counterparts.c",
+      "guest_body_sha256": "9c04a422fd1f6fe349f12319ef891064be8ccc892a00e7417c8c97a44cf6f9cf",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_menu_sprite_state_80145DAA",
+          "address": "0x80145daa",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_mmap_count_801462AF",
+          "address": "0x801462af",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_menu_cursor_80145DA4",
+          "address": "0x80145da4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_polys_80146484",
+          "address": "0x80146484",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_objective_items_80145DAC",
+          "address": "0x80145dac",
+          "size": 156,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_objective_ids_8014640A",
+          "address": "0x8014640a",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_mmap_sysinfo_80130C88",
+          "address": "0x80130c88",
+          "size": 32,
+          "access_width": 2
+        },
+        {
+          "name": "sf_mmap_locations_801460E0",
+          "address": "0x801460e0",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_mmap_player_loc_801460DC",
+          "address": "0x801460dc",
+          "size": 4,
+          "access_width": 1
+        },
+        {
+          "name": "sf_mmap_objectives_8011699C",
+          "address": "0x8011699c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_map_sprites_801464B4",
+          "address": "0x801464b4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_gInterfaceWindow_80116998",
+          "address": "0x80116998",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_position_title_id_8014644E",
+          "address": "0x8014644e",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_marrow_text_80145D80",
+          "address": "0x80145d80",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_mmap_text_80145D84",
+          "address": "0x80145d84",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_strings_80146454",
+          "address": "0x80146454",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_poly_pairs_80146488",
+          "address": "0x80146488",
+          "size": 4,
+          "access_width": 4
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "sub_80082724",
+          "address": "0x80082724"
+        },
+        {
+          "name": "MenuMovePairedItemCursor",
+          "address": "0x801402cc"
+        },
+        {
+          "name": "MenuWeaponsRemove",
+          "address": "0x80141014"
+        },
+        {
+          "name": "EGSListAdd",
+          "address": "0x800de5e0"
+        },
+        {
+          "name": "TextRemoveString",
+          "address": "0x80086018"
+        },
+        {
+          "name": "TextAddPersistentString",
+          "address": "0x80085e04"
+        },
+        {
+          "name": "TextSetStringSpeed",
+          "address": "0x8008616c"
+        },
+        {
+          "name": "TextSetStringJustification",
+          "address": "0x80086254"
+        },
+        {
+          "name": "TextSetStringIntensity",
+          "address": "0x80086e44"
+        },
+        {
+          "name": "TextReplaceString",
+          "address": "0x80086ea0"
+        },
+        {
+          "name": "InterfacePlaceQuad",
+          "address": "0x8003b138"
+        },
+        {
+          "name": "EGSDisplayAddPoly",
+          "address": "0x800c7bb0"
+        }
+      ]
+    },
+    {
       "name": "MenuNoOp",
       "guest_name": "sf_MenuNoOp",
       "address": "0x80140e2c",
@@ -1910,6 +2259,138 @@
           "name": "sf_MenuDrawFrame",
           "address": "0x8013ec20"
         }
+      ]
+    },
+    {
+      "name": "MenuJoyMapHandleInput",
+      "guest_name": "sf_MenuJoyMapHandleInput",
+      "address": "0x80141e88",
+      "size": 2312,
+      "target_sha256": "20bdcb0d5cde6dec421d2fa7aeabfeb5b1e93c1c1bf49704692f78cc4ed3d6cf",
+      "native_source": "src/recovered/overlay_menu_counterparts.c",
+      "native_body_sha256": "a01c0368d886e23bc8f8f0d4439516a5e0027567271a6ce6635a378d28acd15d",
+      "guest_source": "src/xport/overlays/menu/counterparts.c",
+      "guest_body_sha256": "024669ebad9e84b2e0d95282fdc04f06ce98960453ba24b7b91316ff5bcea669",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_menu_cursor_80145DA4",
+          "address": "0x80145da4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_joy_items_801461C0",
+          "address": "0x801461c0",
+          "size": 168,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_text_8013D634",
+          "address": "0x8013d634",
+          "size": 4,
+          "access_width": 1
+        },
+        {
+          "name": "sf_menu_code_801463D4",
+          "address": "0x801463d4",
+          "size": 9,
+          "access_width": 1
+        },
+        {
+          "name": "sf_menu_codes_801463E0",
+          "address": "0x801463e0",
+          "size": 18,
+          "access_width": 1
+        },
+        {
+          "name": "sf_menu_joystate_801463F4",
+          "address": "0x801463f4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_gButtonStrings_8010BB18",
+          "address": "0x8010bb18",
+          "size": 36,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_code_names_80145D8C",
+          "address": "0x80145d8c",
+          "size": 12,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_gJoyMap_8010BAF4",
+          "address": "0x8010baf4",
+          "size": 36,
+          "access_width": 4
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "MenuPopMenu",
+          "address": "0x8013f020"
+        },
+        {
+          "name": "TextReplaceString",
+          "address": "0x80086ea0"
+        },
+        {
+          "name": "MenuMatchCheatCode",
+          "address": "0x80141de0"
+        },
+        {
+          "name": "SysPlaySong",
+          "address": "0x8006bc98"
+        },
+        {
+          "name": "EGSDeviceControllerVibrate",
+          "address": "0x800d85bc"
+        },
+        {
+          "name": "MenuColorToggleText",
+          "address": "0x8013f298"
+        },
+        {
+          "name": "JoystickSetFlightControls",
+          "address": "0x80039708"
+        },
+        {
+          "name": "GameSysJoystickInit",
+          "address": "0x80034a58"
+        },
+        {
+          "name": "MenuSetupJoyMapItems",
+          "address": "0x80144994"
+        },
+        {
+          "name": "MenuMoveJoyMapCursor",
+          "address": "0x80141b9c"
+        },
+        {
+          "name": "TextSetStringIntensity",
+          "address": "0x80086e44"
+        },
+        {
+          "name": "TextStringRect",
+          "address": "0x800864f8"
+        },
+        {
+          "name": "MenuDrawFrame",
+          "address": "0x8013ec20"
+        }
+      ],
+      "rodata": {
+        "address": "0x8013de74",
+        "size": 56,
+        "target_sha256": "750048a74d058bc07d9c9b593b7163f04bb66ef732efbf82bf07c1a67c97c5a1"
+      },
+      "forced_match": [
+        "shaping_local"
       ]
     },
     {

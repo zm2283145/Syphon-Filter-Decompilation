@@ -100,11 +100,42 @@ def source_body(root, path, name, folder):
     return text[f['start']:f['end']]
 
 
+HELPER_KEYS = {'name', 'native_body_sha256', 'guest_body_sha256'}
+
+
+def inline_helpers(root, fn, variant=None):
+    """File-scope static inline helpers a row compiles in front of its body (prototype inline functions).
+
+    Each helper is a hash-pinned `static inline` definition in the row's own native/guest source (guest name
+    sf_<name>). The compiled object must still define only the row's function, so a helper emits no code of
+    its own; it is audited together with the row. Returns the helper text for one variant."""
+    helpers = fn.get('inline_helpers')
+    if helpers is None:
+        return ''
+    if not isinstance(helpers, list) or not helpers or len(helpers) > 4:
+        raise ValueError('Invalid overlay inline helper list')
+    texts, seen = {'native': [], 'guest': []}, set()
+    for h in helpers:
+        if (not isinstance(h, dict) or set(h) != HELPER_KEYS or not isinstance(h['name'], str)
+                or not IDENTIFIER.fullmatch(h['name']) or h['name'] in seen or h['name'] in (fn['name'], fn['guest_name'])):
+            raise ValueError('Invalid overlay inline helper')
+        seen.add(h['name'])
+        for kind, symbol, folder in [('native', h['name'], 'src/recovered'), ('guest', 'sf_' + h['name'], 'src/xport')]:
+            _hash(h[kind + '_body_sha256'])
+            body = source_body(root, fn.get(kind + '_source'), symbol, folder)
+            if not re.match(r'static\s+(?:__inline__|inline)\b', body.lstrip()):
+                raise ValueError('Overlay inline helper must be a static inline definition: ' + symbol)
+            if digest(body.encode()) != h[kind + '_body_sha256']:
+                raise ValueError('Tracked overlay inline helper body changed: ' + symbol)
+            texts[kind].append(body)
+    return '' if variant is None else ''.join(t + '\n' for t in texts[variant])
+
+
 def check_jump_table(slot, bank, load, address, size, data, original=None):
     """Validate a switch table view inside one already tracked overlay Data object."""
     from matching import unowned_alignment_pad
     keys = {'address', 'size', 'target_sha256'}
-    if (not isinstance(slot, dict) or set(slot) not in (keys, keys | {'unowned_alignment_pad'})
+    if (not isinstance(slot, dict) or not keys <= set(slot) <= keys | {'unowned_alignment_pad', 'interior_alignment_pads'}
             or not isinstance(slot['address'], str) or type(slot['size']) is not int):
         raise ValueError('Invalid overlay jump table declaration')
     start, count = integer(slot['address']), slot['size']
@@ -112,6 +143,7 @@ def check_jump_table(slot, bank, load, address, size, data, original=None):
     pad = unowned_alignment_pad(slot)
     if start % 4 or count < 4 or count % 4 or pad not in (0, 4):
         raise ValueError('Unaligned overlay jump table')
+    gaps = interior_alignment_pads(slot)
     owners = [item for item in (data or {}).get('objects', [])
               if item['bank'] == bank and item['section'] == '.rdata'
               and integer(item['address']) <= start < start + count <= integer(item['address']) + integer(item['size'])]
@@ -121,12 +153,42 @@ def check_jump_table(slot, bank, load, address, size, data, original=None):
         off = start - load
         if off < 0 or off + count > len(original) or digest(original[off:off + count]) != slot['target_sha256']:
             raise ValueError('Original overlay jump table fingerprint mismatch')
-        check_destinations(original[off:off + count], address, size)
+        if any(original[off + g:off + g + 4] != bytes(4) for g in gaps):
+            raise ValueError('Overlay interior alignment pad is not zero fill')
+        check_destinations(original[off:off + count], address, size, gaps)
     return start, start + count
 
 
-def check_destinations(table, address, size):
+def interior_alignment_pads(slot):
+    """Offsets of zero words between consecutive jump tables of one routine inside its slot.
+
+    gcc 2.7.2 emits each switch table of a routine 8-byte aligned in the routine's one .rodata section; a
+    7-entry table (28 bytes) is followed by a 4-byte zero word before the next table (TITLE 0x80148070).
+    A reviewed slot may cover several tables and declare those words as "interior_alignment_pads":
+    [{"offset": N, "reason": "..."}]: each a 4-byte zero word that ends on an 8-byte boundary of the slot,
+    between two tables (never first or last). Pads are compiled and fingerprinted with the slot but are
+    not jump targets."""
+    pads = slot.get('interior_alignment_pads')
+    if pads is None:
+        return []
+    if not isinstance(pads, list) or not pads or len(pads) > 8:
+        raise ValueError('Invalid overlay interior alignment pads')
+    offsets = []
+    for pad in pads:
+        if (not isinstance(pad, dict) or set(pad) != {'offset', 'reason'} or type(pad['offset']) is not int
+                or not isinstance(pad['reason'], str) or len(pad['reason'].strip()) < 16):
+            raise ValueError('Invalid overlay interior alignment pad')
+        offset = pad['offset']
+        if offset < 4 or offset % 4 or (offset + 4) % 8 or offset + 4 >= slot['size'] or offset in offsets:
+            raise ValueError('Overlay interior alignment pad must be one word ending on an 8-byte boundary between tables')
+        offsets.append(offset)
+    return sorted(offsets)
+
+
+def check_destinations(table, address, size, gaps=()):
     for offset in range(0, len(table), 4):
+        if offset in gaps:
+            continue
         target = int.from_bytes(table[offset:offset + 4], 'little')
         if target % 4 or not address <= target < address + size:
             raise ValueError('Overlay jump target outside its function')
@@ -145,7 +207,11 @@ def compiled_table(fn, sections):
     status = rodata_status(fn, sections)
     if not status['exact']:
         raise ValueError('Compiled overlay jump table differs from original')
-    check_destinations(allocated[0]['data'][:status['target_size']], integer(fn['address']), fn['size'])
+    gaps = interior_alignment_pads(fn['rodata'])
+    owned = allocated[0]['data'][:status['target_size']]
+    if any(owned[g:g + 4] != bytes(4) for g in gaps):
+        raise ValueError('Compiled overlay interior alignment pad is not zero fill')
+    check_destinations(owned, integer(fn['address']), fn['size'], gaps)
     return status
 
 
@@ -230,6 +296,7 @@ def _load_matching_with_scopes(config, root, authenticate):
                 body = source_body(root, fn.get(variant + '_source'), symbol, folder)
                 if digest(body.encode()) != fn[variant + '_body_sha256']:
                     raise ValueError('Tracked overlay ' + variant + ' body changed: ' + name)
+            inline_helpers(root, fn)
             if fn.get('compiler') not in ('gcc-2.7.2-cdk', 'gcc-2.7.2-psx'):
                 raise ValueError('Overlay matching requires the reviewed pinned CDK compiler')
             if fn.get('compiler_extra_flags') != [] or fn.get('assembler_flags') not in REVIEWED_ASSEMBLER_FLAGS:
@@ -406,7 +473,8 @@ def _compile_variant(config, unit, fn, variant, build, root, tools, use_cache, s
     linker += ''.join(f'PROVIDE({c["name"]} = 0x{integer(c["value"]):08X});\n' for c in fn.get('absolute_symbols', []))
     linker += linker_script(linker_config, address)
     header = PurePosixPath(unit['header']).relative_to('include').as_posix()
-    source.write_text('#include "' + header + '"\n' + body + '\n', encoding='utf-8', newline='\n')
+    helpers = inline_helpers(root, fn, variant)
+    source.write_text('#include "' + header + '"\n' + helpers + body + '\n', encoding='utf-8', newline='\n')
     relative = lambda p: p.relative_to(root).as_posix()
     subprocess.run(['cpp', '-P', *profile['defines'], '-nostdinc', '-Itools/ps1_compat', '-Iinclude',
                     relative(source), '-o', relative(pp)], cwd=root, check=True)
@@ -428,6 +496,8 @@ def _compile_variant(config, unit, fn, variant, build, root, tools, use_cache, s
     symbols = [s for s in linked['symbols'] if s['name'] == symbol and s['type'] == 2]
     if len(symbols) != 1 or symbols[0]['value'] != address:
         raise ValueError('Overlay linker moved the whole function: ' + symbol)
+    if 'inline_helpers' in fn and {s['name'] for s in linked['symbols'] if s['type'] == 2} != {symbol}:
+        raise ValueError('Overlay inline helper emitted code of its own: ' + symbol)
     table = compiled_table(fn, linked['sections'])
     code = function_bytes(elf, symbol)
     if not code:
