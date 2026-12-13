@@ -438,4 +438,72 @@ static __inline uint8_t SfJoyGobjIsStill(SfJtGobj *gobj)
     return still;
 }
 #endif
+#ifdef SF_PS1_MATCHING
+/* Joystick helpers for the PS1 matching unit of sub_800382B0 (prototype joystick.c func_800389E0): the prototype
+ * JoyAngleToMatrixYXZ / JoyAngleToForward again over the unit's own vector types, and JoyGobjIsStill split the way
+ * retail inlines it (turn type 5/8/9 test, then CAS flag bit 1, each result copied).
+ * FORCED: shaping_local - the split into SfJpTurnIsStill / SfJpCasIsStill and the int8_t still flag are authored to
+ * reproduce retail's two result copies (the prototype's single uint8_t helper gives andi copies, 472/513 r13b05). */
+typedef struct SfJpVec { int32_t vx, vy, vz, pad; } SfJpVec;
+typedef struct SfJpCas { uint32_t flags; uint8_t pad04[4]; uint8_t active; } SfJpCas;
+typedef struct SfJpCasBits { uint32_t grounded : 1; uint32_t still : 1; } SfJpCasBits;
+typedef struct SfJpTurn { uint8_t pad00[0x18]; SfJpVec vel; uint8_t pad28[4]; SfJpVec dir; int32_t type; } SfJpTurn;
+typedef struct SfJpColl { int32_t mode; } SfJpColl;
+typedef struct SfJpMove { uint8_t pad000[0x198]; SfJpTurn *turn; uint8_t pad19C[4]; SfJpColl *coll; } SfJpMove;
+typedef struct SfJpGobj { uint8_t pad00[12]; SfJpMove *move; SfJpCas *cas; } SfJpGobj;
+
+typedef struct SfJpMatrix { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfJpMatrix;
+typedef struct SfJpAngles { int16_t vx, vy, vz, pad; } SfJpAngles;
+extern SfJpMatrix *sfJpRotMatrixYXZ(SfJpAngles *r, SfJpMatrix *m) __asm__("RotMatrixYXZ");
+
+static __inline void SfJpAngleToMatrixYXZ(SfJpVec *angle, SfJpMatrix *m)
+{
+    SfJpAngles r;
+
+    r.vx = -angle->vx;
+    r.vy = angle->vy;
+    r.vz = -angle->vz;
+    sfJpRotMatrixYXZ(&r, m);
+    m->m[0][1] = -m->m[0][1];
+    m->m[1][0] = -m->m[1][0];
+    m->m[1][2] = -m->m[1][2];
+    m->m[2][1] = -m->m[2][1];
+}
+
+static __inline void SfJpAngleToForward(SfJpVec *angle, SfJpVec *fwd)
+{
+    SfJpMatrix m;
+
+    SfJpAngleToMatrixYXZ(angle, &m);
+    fwd->vx = m.m[0][2];
+    fwd->vy = m.m[1][2];
+    fwd->vz = m.m[2][2];
+}
+
+static __inline int32_t SfJpTurnIsStill(SfJpGobj *gobj)
+{
+    int32_t type = gobj->move->turn->type;
+    int8_t still = 0;
+
+    if (type == 5 || type == 8 || type == 9) {
+        still = 1;
+    }
+    return still;
+}
+
+static __inline int32_t SfJpCasIsStill(SfJpGobj *gobj)
+{
+    return (gobj->cas->flags >> 1) & 1;
+}
+
+static __inline int32_t SfJpGobjIsStill(SfJpGobj *gobj)
+{
+    int8_t still = 0;
+
+    if (SfJpTurnIsStill(gobj) || SfJpCasIsStill(gobj)) {
+        still = 1;
+    }
+    return still;
+}
+#endif
 #endif
