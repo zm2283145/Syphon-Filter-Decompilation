@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "e247e506bf0eb7036b3bb5783877ee4f3330a190b79a8d8e9eb1626f7f10320b",
+  "source_digest": "881009e985033c1aa711bea8cc7429883914665a63ff89a0bfbdcb65d3704e2f",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -25163,12 +25163,36 @@
         "exact": true,
         "unowned_alignment_pad": 4
       }
+    },
+    {
+      "name": "DoSoundTick",
+      "source_path": "src/recovered/claude_main_r14_forced.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "address": "0x800C3ADC",
+      "target_size": 3092,
+      "compiled_size": 3092,
+      "compiled_sha256": "d8c0b7632427beb128c0d1ba3b372ae6977eccc9acb83ca763ab50d7b57185bf",
+      "exact": true,
+      "rodata": {
+        "address": "0x80013614",
+        "target_size": 56,
+        "compiled_address": "0x80013614",
+        "compiled_size": 56,
+        "compiled_sha256": "bf7d51490ff8df7efe2170f13f58fe2b7dc418b0963fe2e7c0430d683a4cccf9",
+        "exact": true
+      }
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "e247e506bf0eb7036b3bb5783877ee4f3330a190b79a8d8e9eb1626f7f10320b",
+    "source_digest": "881009e985033c1aa711bea8cc7429883914665a63ff89a0bfbdcb65d3704e2f",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

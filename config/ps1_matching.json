@@ -18014,6 +18014,26 @@
         },
         "target_sha256": "c1b2a28c6b79ae405b5a85f51dc3cff15458af75c80debec19ca8fa2e9045d16"
       }
+    },
+    {
+      "name": "DoSoundTick",
+      "address": "0x800C3ADC",
+      "size": 3092,
+      "target_sha256": "d8c0b7632427beb128c0d1ba3b372ae6977eccc9acb83ca763ab50d7b57185bf",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "forced_match": [
+        "duplicate_alias"
+      ],
+      "rodata": {
+        "address": "0x80013614",
+        "size": 56,
+        "target_sha256": "bf7d51490ff8df7efe2170f13f58fe2b7dc418b0963fe2e7c0430d683a4cccf9"
+      }
     }
   ],
   "external_functions": [
