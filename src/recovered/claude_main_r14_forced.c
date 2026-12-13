@@ -298,3 +298,152 @@ done:
 #undef abs
 }
 #endif
+
+/* 0x800869EC: sub_800869EC (prototype text.c func_800857B8, a static with no MAP entry; called by TextUpdate). String animator of a text window (or of the marker list): keeps flag-0x10 strings alive (endTick < 0xFFFFFFFF, retail sltu $at form), scrolls the window's strings by the accumulated shift (window 6 scrolls down), places pointer-text labels (flag 2, sub_80083DF8 / sub_80084620), fades out and deletes expired strings (6 or 8 fade steps, shift by line height, unlinks the node, removes an empty window), else reveals (sub_80087208) or recolours (sub_80087528) and returns the earliest end tick. Prototype constructs taken as-is: the reveal assignment inside the condition and the 24-bit colour compare through u32 views. FORCED (register_hint, 2 constructs): node and shift are pinned to s4/s5 with local register asm variables; the prototype reached the same allocation with a permuter FAKE dead use of node, which gives 259/278 on retail; natural best 262/278 (r13a02: node/shift registers swapped, every other word exact). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/text.c, used with the author's permission) as orientation. PS1-only. */
+#ifdef SF_PS1_MATCHING
+uint32_t sub_800869EC(void *window)
+{
+    typedef struct SfTwNode { struct SfTwString *data; uint8_t pad04[4]; struct SfTwNode *next; } SfTwNode;
+    typedef struct SfTwChar { uint8_t pad00[6]; uint16_t y; uint8_t pad08[12]; uint8_t r, g, b; uint8_t pad17[21]; } SfTwChar;
+    typedef struct SfTwString {
+        SfTwChar *chars;
+        uint32_t startTick;
+        uint32_t endTick;
+        uint16_t length;
+        uint8_t pad0E[2];
+        uint8_t r, g, b, lineHeight;
+        uint8_t flags;
+        uint8_t pad15;
+        uint16_t speed;
+        struct SfTwString *next;
+    } SfTwString;
+    typedef struct SfTwWindow { uint8_t pad00[7]; int8_t yAdjust; uint8_t pad08[8]; SfTwNode *strings; } SfTwWindow;
+    extern uint32_t gSystemTick;
+    extern SfTwWindow sf_upstream_text_windows_[7] __asm__("sf_upstream_text_windows");
+    extern SfTwNode *textStrings_ __asm__("SfTextMarkerListAddr");
+    extern int32_t sub_80083DF8(SfTwString *s, int32_t count);
+    extern void sub_80084620(int32_t count);
+    extern void iTextDeleteString(void *string);
+    extern int32_t iTextRemoveWindow(void *window);
+    extern void sub_80087194(void *s);
+    extern uint8_t sub_80087208(void *s);
+    extern void sub_80087528(void *s);
+    SfTwWindow *w = window;
+    register SfTwNode *node __asm__("$20"); /* FORCED: register_hint (retail keeps node in s4; prototype text.c used a permuter FAKE dead use of node instead) */
+    SfTwNode *dead;
+    SfTwString *s;
+    SfTwChar *ch;
+    SfTwChar *last;
+    SfAddress display;
+    uint32_t next;
+    register int32_t shift __asm__("$21"); /* FORCED: register_hint (retail keeps shift in s5) */
+    int32_t count;
+    int32_t scale;
+    int32_t lines;
+    int32_t dt;
+    int32_t k;
+    int32_t i;
+    int32_t speed;
+    int32_t reveal;
+
+    next = -1;
+    count = 0;
+    node = (w != NULL) ? w->strings : textStrings_;
+    shift = 0;
+    while (node != NULL) {
+        s = node->data;
+        if (s->flags & 0x10) {
+            if (s->endTick < 0xFFFFFFFF) {
+                s->endTick++;
+            }
+        } else {
+            if (w != NULL && shift != 0) {
+                for (; s != NULL; s = s->next) {
+                    ch = s->chars;
+                    for (i = 0; i < s->length; i++, ch++) {
+                        if (w != &sf_upstream_text_windows_[6]) {
+                            ch->y -= shift;
+                        } else {
+                            ch->y += shift;
+                        }
+                    }
+                }
+                s = node->data;
+            }
+            if (s->flags & 2) {
+                if (count == 0) {
+                    CameraGetDisplay(gCamera, &display);
+                    EGSDisplaySetupTransformWorldToScreen((SfWorldCamera2 *)display);
+                }
+                if (sub_80083DF8(s, count)) {
+                    count++;
+                } else {
+                    sub_80084620(count);
+                }
+                next = 0;
+            }
+            if (s->endTick <= gSystemTick) {
+                dt = gSystemTick - s->endTick;
+                scale = 8;
+                if (s->flags & 0x80) {
+                    scale = 6;
+                }
+                lines = s->lineHeight;
+                if (scale > 8) {
+                    k = scale / 9 + 1;
+                    if (8 - scale / k < dt) {
+                        shift += k * lines;
+                    }
+                } else if (8 - scale < dt) {
+                    shift += lines;
+                }
+                if (dt >= 8) {
+                    iTextDeleteString(s);
+                    dead = node;
+                    node = node->next;
+                    if (w != NULL) {
+                        w->yAdjust -= scale * lines;
+                        EGSListRemove((unsigned int *)&w->strings, (unsigned int)dead);
+                        if (w->strings == NULL) {
+                            iTextRemoveWindow(w);
+                        }
+                    } else {
+                        EGSListRemove((unsigned int *)&textStrings_, (unsigned int)dead);
+                    }
+                    continue;
+                }
+                sub_80087194(s);
+                next = 0;
+            } else {
+                for (; s != NULL; s = s->next) {
+                    speed = (s->flags & 2) ? 1 : s->speed;
+                    if (gSystemTick <= s->startTick + (reveal = (s->length << 12) / speed + 8)) {
+                        if (sub_80087208(s)) {
+                            next = 0;
+                        }
+                    } else {
+                        last = &s->chars[s->length - 1];
+                        if ((*(uint32_t *)&s->r & 0xFFFFFF) != (*(uint32_t *)&last->r & 0xFFFFFF)) {
+                            sub_80087528(s);
+                            next = 0;
+                        } else if (s->endTick < next) {
+                            next = s->endTick;
+                        }
+                    }
+                }
+            }
+        }
+        node = node->next;
+    }
+    if (w != NULL) {
+        w->yAdjust += shift;
+        if (w->yAdjust < 0) {
+            w->yAdjust = 0;
+        }
+        if (w->strings == NULL && w->yAdjust != 0) {
+            w->yAdjust = 0;
+        }
+    }
+    return next;
+}
+#endif
