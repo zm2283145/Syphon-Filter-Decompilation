@@ -382,4 +382,60 @@ typedef struct SfRdTarget { int16_t targetId; } SfRdTarget;
 typedef struct SfRdPGobj { uint8_t opaque_00[20]; SfRdTarget *target; } SfRdPGobj;
 #endif
 
+#ifdef SF_PS1_MATCHING
+/* Joystick turn helpers of the prototype joystick.c (JoyAngleToMatrixYXZ, JoyAngleToForward, JoyArctan,
+ * JoyGobjIsStill), static inlines in the original unit; shared here so the PS1 matching unit of sub_80038E1C
+ * (prototype JoystickGobjTurn) inlines them as the original did (their locals take the inline stack slots, the
+ * arctangent result lives in memory, the still result is copied). SfJoyGobjIsStill has the retail test (type 5, 8
+ * or 9; the prototype also tested CAS flag 2). AUTHORED names. */
+typedef struct SfJtVec { int32_t vx, vy, vz, pad; } SfJtVec;
+typedef struct SfJtSVec { int16_t vx, vy, vz, pad; } SfJtSVec;
+typedef struct SfJtMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfJtMat;
+typedef struct SfJtTurn { int32_t turnSpeedStill; int32_t turnSpeedMoving; uint8_t opaque_08[16]; SfJtVec vel; uint8_t opaque_28[4]; SfJtVec dir; int32_t type; } SfJtTurn;
+typedef struct SfJtMove { uint8_t opaque_000[128]; SfJtVec rot; uint8_t opaque_090[16]; SfJtVec unkA0; uint8_t opaque_0B0[64]; SfJtVec unkF0; uint8_t opaque_100[152]; SfJtTurn *turn; } SfJtMove;
+typedef struct SfJtCas { uint32_t flags; uint8_t opaque_04[4]; uint8_t active; } SfJtCas;
+typedef struct SfJtGobj { uint8_t opaque_00[12]; SfJtMove *move; SfJtCas *cas; } SfJtGobj;
+extern void SfJtRotMatrixYXZ(SfJtSVec *r, SfJtMat *m) __asm__("RotMatrixYXZ");
+
+static __inline void SfJoyAngleToMatrixYXZ(SfJtVec *angle, SfJtMat *m)
+{
+    SfJtSVec r;
+
+    r.vx = -angle->vx;
+    r.vy = angle->vy;
+    r.vz = -angle->vz;
+    SfJtRotMatrixYXZ(&r, m);
+    m->m[0][1] = -m->m[0][1];
+    m->m[1][0] = -m->m[1][0];
+    m->m[1][2] = -m->m[1][2];
+    m->m[2][1] = -m->m[2][1];
+}
+
+/* Facing direction (matrix column 2) for YXZ angles. */
+static __inline void SfJoyAngleToForward(SfJtVec *angle, SfJtVec *fwd)
+{
+    SfJtMat m;
+
+    SfJoyAngleToMatrixYXZ(angle, &m);
+    fwd->vx = m.m[0][2];
+    fwd->vy = m.m[1][2];
+    fwd->vz = m.m[2][2];
+}
+
+static __inline void SfJoyArctan(int32_t y, int32_t x, int32_t *out)
+{
+    *out = ratan2(y, x);
+}
+
+static __inline uint8_t SfJoyGobjIsStill(SfJtGobj *gobj)
+{
+    int32_t type = gobj->move->turn->type;
+    int32_t still = 0;
+
+    if (type == 5 || type == 8 || type == 9) {
+        still = 1;
+    }
+    return still;
+}
+#endif
 #endif

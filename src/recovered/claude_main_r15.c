@@ -121,3 +121,104 @@ int32_t sub_80032340(void *rtArg)
 #undef rt
 }
 #endif
+
+/* 0x80038E1C: sub_80038E1C (counterpart of the prototype SIPHON.MAP JoystickGobjTurn, joystick.c; inventory name kept because src/xport host drafts reference it). Turns the joystick character toward its movement direction (returned in out): turn speeds, the predicted YXZ angle from the angular velocity, the forward vector, the arctangent heading, EGSGeometry_AngleInterpolate, the active-9 / strafe big-turn handling, then the yaw push into move->unkF0 (still: (6v + 10s) / 22; camera mode 0: / 20, or (retail) / 28 while the strafe mode word SfWord_8010BCA0 is set; else / 32). Retail differences: the strafe test reads SfWord_8010BCA0 == 2 or 3 directly (prototype called JoystickGobjIsInPureStrafe), only camera mode 0 is tested, and the still test drops the CAS flag. The prototype's static inline helpers are shared in include/sf/main_a_inline.h (SfJoyAngleToMatrixYXZ, SfJoyAngleToForward, SfJoyArctan, SfJoyGobjIsStill). Borderline (please screen): SfJoyGobjIsStill is the prototype JoyGobjIsStill minus its CAS-flag test (retail semantics; retail copies its result with a move, so it was an inline there too); written without a helper the routine is 1520 B, 256/381 (local/proto/cand/r15d03.c). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/joystick.c, used with the author's permission) as orientation. PS1-only. */
+#ifdef SF_PS1_MATCHING
+void sub_80038E1C(void *outArg)
+{
+    typedef struct SfJtInfo { uint8_t pad00[0x34]; SfJtGobj *runtime; uint8_t pad38[20]; } SfJtInfo;
+    extern SfJtInfo *sfInfo_ __asm__("gameObjectsInfo");
+    extern int32_t sfJoyGobjID_ __asm__("gCASJoystickGobjID");
+    extern int32_t sfStrafeMode_ __asm__("SfWord_8010BCA0");
+    extern int32_t sfStrafeSide_ __asm__("SfWord_8010BB54");
+    extern const SfJtVec sfZero_ __asm__("SfJoyZeroVector");
+    extern uint8_t sfCheckMode_(int32_t mode) __asm__("GameCameraCheckMode");
+    extern void sfAngleInterpolate_(int32_t from, int32_t to, int32_t speed, int32_t mode, int32_t *step, int32_t *remain) __asm__("EGSGeometry_AngleInterpolate");
+#define JOY_ABS(x) ((x) >= 0 ? (x) : -(x))
+#define JOY_FIX_TO_INT(x) ((x) >= 0 ? (x) >> 12 : -(-(x) >> 12))
+#define out ((SfJtVec *)outArg)
+    SfJtGobj *gobj = sfInfo_[sfJoyGobjID_].runtime;
+    SfJtTurn *cm;
+    SfJtVec vel;
+    SfJtVec angle;
+    SfJtVec fwd;
+    int32_t yaw;
+    int32_t target;
+    int32_t step;
+    int32_t remain;
+    int32_t speed;
+    int32_t diff;
+
+    if (gobj == 0 || gobj->move == 0 || gobj->move->turn == 0) {
+        return;
+    }
+    cm = gobj->move->turn;
+    if (cm->dir.vx != 0 || cm->dir.vy != 0 || cm->dir.vz != 0) {
+        *out = cm->dir;
+    } else {
+        *out = cm->vel;
+    }
+    if (gobj->cas->flags & 0xC000000) {
+        cm->turnSpeedMoving = 0xC00;
+    } else {
+        cm->turnSpeedMoving = 0x400;
+    }
+    cm->turnSpeedStill = 0xC00;
+    cm->turnSpeedMoving = 0xC00;
+    cm->turnSpeedStill = 0xC00;
+    cm->turnSpeedMoving = 0xC00;
+    vel = gobj->move->unkA0;
+    angle = gobj->move->rot;
+    angle.vx += JOY_FIX_TO_INT(vel.vx);
+    angle.vy += JOY_FIX_TO_INT(vel.vy);
+    angle.vz += JOY_FIX_TO_INT(vel.vz);
+    SfJoyAngleToForward(&angle, &fwd);
+    {
+        SfJtVec push = sfZero_;
+
+        if (out->vx != 0 || out->vy != 0 || out->vz != 0) {
+            yaw = angle.vy;
+            SfJoyArctan(out->vx, out->vz, &target);
+            if (cm->type == 5 || cm->type == 8 || cm->type == 9 || cm->type == 6) {
+                speed = cm->turnSpeedStill;
+            } else {
+                speed = cm->turnSpeedMoving;
+            }
+            sfAngleInterpolate_(yaw, target, speed, 1, &step, &remain);
+            diff = step + remain;
+            if (gobj->cas->active == 9) {
+                if (JOY_ABS(diff) >= 0x78F) {
+                    step = 0;
+                }
+            } else if (JOY_ABS(diff) >= 0x78F && (sfStrafeMode_ == 2 || sfStrafeMode_ == 3)) {
+                if ((sfStrafeSide_ == 1 && diff < 0) || (sfStrafeSide_ == 2 && diff > 0)) {
+                    step = -step;
+                }
+            }
+            step <<= 12;
+            if (SfJoyGobjIsStill(gobj)) {
+                push.vy = (vel.vy * 6 + step * 10) / 22;
+            } else if (sfCheckMode_(0)) {
+                if (sfStrafeMode_ == 0) {
+                    push.vy = (vel.vy * 8 + step * 4) / 20;
+                } else {
+                    push.vy = (vel.vy * 8 + step * 4) / 28;
+                }
+            } else {
+                push.vy = (vel.vy * 8 + step * 4) / 32;
+            }
+            gobj->move->unkF0.vx += push.vx;
+            gobj->move->unkF0.vy += push.vy;
+            gobj->move->unkF0.vz += push.vz;
+        }
+    }
+    if (cm->dir.vx != 0 || cm->dir.vy != 0 || cm->dir.vz != 0) {
+        *out = cm->dir;
+    } else {
+        *out = cm->vel;
+    }
+#undef out
+#undef JOY_ABS
+#undef JOY_FIX_TO_INT
+}
+#endif
