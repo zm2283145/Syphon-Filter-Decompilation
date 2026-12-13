@@ -614,3 +614,289 @@ void sub_80046A74(void *gobjArg, uint8_t fire)
 #undef SF_WT_TYPE
 }
 #endif
+
+/* 0x8008EDEC: sub_8008EDEC (prototype pickup.c DOORObjDispatch (SIPHON.MAP); placeholder name kept because the object dispatch table data_data_801028_a4.c refers to it by this name). Door object message dispatcher (41-entry message table and a 121-entry door-type table, both in the rodata slot 0x80012EB0): 10 activate (sub_8008E764), 6/5 collision boxes, 26 touch (retail adds the lift-door path test: PathGetPoint 0/1 heights against the move direction, door and toucher heights, then flips the path point/direction and toggles type-7 flags), 13 damage, 18/19 use messages, 20/21/24 open (retail: type-126 doors also call sub_8008E3BC, linked doors are activated through sub_8008E764 with their own type, type 62 rotates and plays song 27), 27, 41 save state (retail tests flag 0x40 for the path point), 42 restore (retail: flag 8 clears into flag 1, path doors restore point/direction, other doors rotate +-0x400 by flag 2), 2 INIT overlay create 0x8014F04C. Prototype constructs taken as-is: GOBJ_TYPE (gameobj.h), the *(u32 *)gobj flag-word test (object.c form), the explicit memset of the rotation vector. NOTE: retail's door-type switch is a jump table over 6..126, which gcc only emits with at least 12 case labels; the prototype lists 11, so one extra label falling into the break group is required - written as case 7 (a door type this routine tests elsewhere); any unused value in range gives the same bytes. Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/pickup.c, used with the author's permission) as orientation. PS1-only: host builds keep their xport definition. */
+#ifdef SF_PS1_MATCHING
+void sub_8008EDEC(void *msgArg)
+{
+    typedef struct SfDoVec { int32_t vx, vy, vz, pad; } SfDoVec;
+    typedef struct SfDoMsg { uint16_t id; uint16_t pad02; int32_t from; int32_t to; void *data[2]; } SfDoMsg;
+    typedef struct SfDoFrame { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfDoFrame;
+    typedef struct SfDoAnim { uint8_t unk00[12]; SfDoFrame *frame; } SfDoAnim;
+    typedef struct SfDoMove { uint8_t pad00[128]; SfDoVec rot; uint8_t pad90[96]; SfDoVec unkF0; uint8_t pad100[100]; int32_t point; uint8_t pad168[4]; int32_t dir; } SfDoMove;
+    typedef struct SfDoHealth { uint8_t pad00[8]; int16_t health; } SfDoHealth;
+    typedef struct SfDoGobj { uint8_t flags0; uint8_t flags1; int16_t id; uint8_t pad04[4]; SfDoAnim *anim; SfDoMove *move; uint8_t pad10[8]; SfDoHealth *healthInfo; uint8_t pad1C[4]; uint8_t unk20[2]; uint8_t npcState; uint8_t flags23; } SfDoGobj;
+    typedef struct SfDoInfo { int32_t modelIndex; uint8_t pad04[44]; int32_t refId; SfDoGobj *runtime; uint8_t pad38[20]; } SfDoInfo;
+    typedef struct SfDoModelInfo { int16_t type; uint8_t pad02[18]; } SfDoModelInfo;
+    extern SfDoInfo *sfDoInfo_ __asm__("gameObjectsInfo");
+    extern SfDoModelInfo *sfDoModelInfo_ __asm__("gameObjectsModelInfo");
+    extern int32_t sfDoPlayerOffset_ __asm__("gPlayerOffset");
+    extern void sfDoActivate_(SfDoGobj *door, int32_t type) __asm__("sub_8008E764");
+    extern void sfDoOpen_(SfDoGobj *door) __asm__("sub_8008E3F0");
+    extern void sfDoOpenSpecial_(SfDoGobj *door) __asm__("sub_8008E3BC");
+    extern void sfDoLink_(SfDoGobj *door, int32_t from) __asm__("sub_8008E280");
+    extern void sfDoCreate_(SfDoGobj *door, int32_t type) __asm__("SfOvlEntry_8014F04C");
+    extern void sfDoAddBullet_(SfDoGobj *g, int32_t a, int32_t b, int32_t c) __asm__("CobjAddBulletCollisionBoxGobj");
+    extern void sfDoAddBox_(SfDoGobj *g, int32_t a, int32_t b, int32_t c, int32_t d) __asm__("CobjAddCollisionBoxGobj");
+    extern void sfDoRemoveBullet_(SfDoGobj *g) __asm__("CobjRemoveBulletCollisionBoxGobj");
+    extern void sfDoRemoveBox_(SfDoGobj *g) __asm__("CobjRemoveCollisionBoxGobj");
+    extern void sfDoPost_(int32_t msg, int32_t a, int32_t from, int32_t to, int32_t b, int32_t c, int32_t d, int32_t e) __asm__("sub_80015364");
+    extern void sfDoPathGetPoint_(SfDoGobj *g, int32_t i, SfDoVec *out) __asm__("PathGetPoint");
+    extern void sfDoPathSet_(SfDoGobj *g, int32_t point) __asm__("PathSetPositionToPoint");
+    extern void sfDoShowDetail_(SfDoAnim *anim) __asm__("EGSAnimShowDetailDef");
+    extern void sfDoRemoveDamage_(SfDoGobj *g) __asm__("EGSDisplayRemoveDamage");
+    extern void sfDoRemoveHoles_(SfDoGobj *g) __asm__("ObjectRemoveAndIgnoreBulletHoles");
+    extern void sfDoAddUse_(int32_t id, int32_t a) __asm__("PickupAddUseMsg");
+    extern void sfDoRemoveUse_(int32_t id) __asm__("PickupRemoveUseMsg");
+    extern void sfDoMoveAdd_(SfDoGobj *g) __asm__("MovementAddGobj");
+    extern int32_t sfDoPlaySong_(int32_t a, int32_t song, void *g, int32_t d) __asm__("SysPlaySong");
+    extern void sfDoRotateLocal_(SfDoFrame *f, SfDoVec *r) __asm__("EGSFrameRotateLocalYXZ");
+    extern void sfDoSetRotation_(SfDoFrame *f, int32_t a, SfDoVec *r) __asm__("EGSFrameSetRotationYXZ");
+/* prototype gameobj.h GOBJ_TYPE, as-is */
+#define SF_DO_TYPE(id) ((id) != 0x29A ? sfDoModelInfo_[sfDoInfo_[id].modelIndex].type : 0x29A)
+#define msg ((SfDoMsg *)msgArg)
+    SfDoVec p0;
+    SfDoVec p1;
+    SfDoVec rot;
+    SfDoVec pos;
+    SfDoGobj *door = sfDoInfo_[msg->to].runtime;
+    int32_t type = SF_DO_TYPE(door->id);
+    int32_t ref;
+    SfDoGobj *linked;
+    int32_t state;
+    int32_t *dst;
+    switch (msg->id) {
+    case 10:
+        if (!(door->flags0 & 0x10)) {
+            sfDoActivate_(door, type);
+        }
+        break;
+    case 6:
+        if (!(door->flags1 & 0x80)) {
+            sfDoAddBullet_(door, 1, 0, (door->unk20[0] >> 4) & 1);
+        }
+        sfDoAddBox_(door, 1, 0, 1, 1);
+        break;
+    case 5:
+        if (!(door->flags1 & 0x80)) {
+            sfDoRemoveBullet_(door);
+        }
+        sfDoRemoveBox_(door);
+        break;
+    case 26:
+        if ((door->flags1 & 7) != 4) {
+            sfDoPost_(0x1A, 4, door->id, sfDoPlayerOffset_, 0, 0, 0, 0);
+        }
+        if (type != 0x7E && (*(uint32_t *)door & 0x8048) == 0x48) {
+            SfDoGobj *other = sfDoInfo_[msg->from].runtime;
+
+            if (door->flags0 & 0x80) {
+                SfDoMove *move = door->move;
+
+                sfDoPathGetPoint_(door, 0, &p0);
+                sfDoPathGetPoint_(door, 1, &p1);
+                if ((p0.vy < p1.vy && move->dir == 1) || (p1.vy < p0.vy && move->dir == 0)) {
+                    rot.vx = door->anim->frame->t[0];
+                    rot.vy = door->anim->frame->t[1];
+                    rot.vz = door->anim->frame->t[2];
+                    rot.vy = -rot.vy;
+                    pos.vx = other->anim->frame->t[0];
+                    pos.vy = other->anim->frame->t[1];
+                    pos.vz = other->anim->frame->t[2];
+                    pos.vy = -pos.vy;
+                    if (pos.vy < rot.vy) {
+                        door->flags0 &= 0x7F;
+                        if (move->dir == 0) {
+                            move->point = 0;
+                            move->dir = 1;
+                        } else {
+                            move->point = 1;
+                            move->dir = 0;
+                        }
+                        if (type == 7) {
+                            door->flags0 ^= 5;
+                        }
+                    }
+                }
+            }
+        }
+        break;
+    case 13:
+        if (door->healthInfo->health <= 0 && (door->unk20[0] & 0x10)) {
+            if (door->anim->unk00[0xA] & 8) {
+                sfDoShowDetail_(door->anim);
+                sfDoRemoveDamage_(door);
+            } else {
+                door->flags23 |= 2;
+                sfDoRemoveHoles_(door);
+            }
+        }
+        break;
+    case 18:
+        if (!(door->flags0 & 0x10)) {
+            if (!(door->flags0 & 0x20) && type != 0x61 && type != 0x54) {
+                sfDoPost_(0x18, 3, door->id, sfDoPlayerOffset_, 0, 0, 0, 0);
+            }
+        } else {
+            sfDoAddUse_(door->id, 3);
+        }
+        break;
+    case 19:
+        if (!(door->flags0 & 0x20)) {
+            if (!(door->flags0 & 0x10)) {
+                if (type != 0x61 && type != 0x54) {
+                    sfDoPost_(0x19, 3, door->id, sfDoPlayerOffset_, 0, 0, 0, 0);
+                }
+            } else {
+                sfDoRemoveUse_(door->id);
+            }
+        }
+        break;
+    case 20:
+        if ((door->flags0 & 8) && (type == 7 || type == 0x3B)) {
+            break;
+        }
+        if (type == 0x61 || type == 0x54) {
+            door->flags0 &= ~0x10;
+            door->flags23 |= 2;
+            door->healthInfo->health = -1;
+            break;
+        }
+        /* fall through */
+    case 21:
+        door->flags0 |= 8;
+        if (!(door->flags1 & 0x80)) {
+            sfDoRemoveHoles_(door);
+        }
+        if (type != 0x3E) {
+            sfDoOpen_(door);
+            if (type == 0x7E) {
+                sfDoOpenSpecial_(door);
+            }
+            sfDoActivate_(door, type);
+            break;
+        }
+        /* fall through */
+    case 24:
+        if (door->flags0 & 0x10) {
+            break;
+        }
+        sfDoOpen_(door);
+        switch (type) {
+        case 0x49:
+        case 0x71:
+        case 0x76:
+        case 0x60:
+        case 0xA:
+        case 0x6:
+        case 0x7E:
+            sfDoLink_(door, msg->from);
+            ref = door->id;
+            while ((ref = sfDoInfo_[ref].refId) != -1) {
+                linked = sfDoInfo_[ref].runtime;
+                if (linked != NULL && linked->npcState == 9) {
+                    linked->flags0 |= 0x28;
+                    sfDoLink_(linked, msg->from);
+                    if (!(linked->flags1 & 0x80)) {
+                        sfDoRemoveHoles_(linked);
+                    }
+                    if (type == 0x7E) {
+                        sfDoOpenSpecial_(door);
+                    }
+                    sfDoActivate_(linked, SF_DO_TYPE(ref));
+                }
+            }
+            break;
+        case 0x3E:
+            if (door->flags0 & 0x20) {
+                return;
+            }
+            door->flags1 = (door->flags1 & ~7) | 2;
+            sfDoMoveAdd_(door);
+            rot.vy = 0;
+            rot.vz = 0;
+            rot.vx = 0x44444;
+            door->move->unkF0.vx += rot.vx;
+            door->move->unkF0.vy += rot.vy;
+            door->move->unkF0.vz += rot.vz;
+            sfDoPlaySong_(0, 0x1B, door, 0);
+            break;
+        case 0x7:
+        case 0x3B:
+        case 0x54:
+        case 0x61:
+            break;
+        }
+        door->flags0 |= 0x28;
+        if (!(door->flags1 & 0x80)) {
+            sfDoRemoveHoles_(door);
+        }
+        if (msg->id == 0x18) {
+            sfDoPost_(0x19, 3, door->id, sfDoPlayerOffset_, 0, 0, 0, 0);
+        }
+        sfDoActivate_(door, type);
+        break;
+    case 27:
+        if (door->flags0 & 0x10) {
+            door->flags0 &= ~0x10;
+        }
+        break;    case 41:
+        state = (door->flags23 >> 1) & 1;
+        dst = (int32_t *)msg->data[0];
+        if (door->flags0 & 0x40) {
+            state |= door->move->point << 16;
+        }
+        *dst = state;
+        if ((door->flags0 & 1) && type != 0x3E) {
+            door->flags0 ^= 2;
+        }
+        *(int16_t *)msg->data[1] = door->flags0 | (door->flags1 << 8);
+        if ((door->flags0 & 1) && type != 0x3E) {
+            door->flags0 ^= 2;
+        }
+        break;
+    case 42:
+        if (*(int16_t *)msg->data[0] != 0) {
+            door->flags23 |= 2;
+        } else if (door->healthInfo->health <= 0 && (door->anim->unk00[0xA] & 8)) {
+            sfDoShowDetail_(door->anim);
+        }
+        door->flags0 = ((uint8_t *)msg->data[1])[0];
+        door->flags1 = ((uint8_t *)msg->data[1])[1];
+        if (type != 0x3E) {
+            if (door->flags0 & 8) {
+                door->flags0 = (door->flags0 & ~8) ^ 1;
+            }
+            if (door->flags0 & 0x40) {
+                door->move->point = ((int16_t *)msg->data[0])[1];
+                door->move->dir = door->move->point != 0;
+                sfDoPathSet_(door, door->move->point);
+            } else if (door->flags0 & 1) {
+                memset(&pos, 0, sizeof(pos));
+                pos.vx = 0;
+                pos.vy = !(door->flags0 & 2) ? -0x400 : 0x400;
+                pos.vz = 0;
+                rot = pos;
+                sfDoRotateLocal_(door->anim->frame, &rot);
+                door->flags0 ^= 2;
+            }
+        } else if (door->flags0 & 1) {
+            door->flags1 = (door->flags1 & ~7) | 4;
+            rot = door->move->rot;
+            rot.vx += 0x3F4;
+            if (rot.vx > 0x800) {
+                rot.vx -= 0x1000;
+            } else if (rot.vx < -0x800) {
+                rot.vx += 0x1000;
+            }
+            sfDoSetRotation_(door->anim->frame, 0, &rot);
+        }
+        break;
+    case 2:
+        sfDoCreate_(door, type);
+        break;
+    }
+#undef msg
+#undef SF_DO_TYPE
+}
+#endif

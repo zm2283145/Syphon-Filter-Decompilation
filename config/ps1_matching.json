@@ -17993,6 +17993,27 @@
         "size": 16,
         "target_sha256": "aeceedc2904996deeee3387a0d9c9517d978ffa0d53684e05d9239b0adc8b2c4"
       }
+    },
+    {
+      "name": "sub_8008EDEC",
+      "address": "0x8008EDEC",
+      "size": 2756,
+      "target_sha256": "d4853f2d069eaa6cb9d96260a9a64356489382f23f1f1b1e9ced3b108cc138d2",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,gameObjectsModelInfo"
+      ],
+      "rodata": {
+        "address": "0x80012EB0",
+        "size": 652,
+        "unowned_alignment_pad": {
+          "bytes": 4,
+          "reason": "the slot holds the 41-entry message table (164 B, its own 4-byte 8-alignment fill at 0x80012F54) and the 121-entry door-type table (484 B); gcc rounds the section up to 8 bytes, retail places the next item at +652"
+        },
+        "target_sha256": "c1b2a28c6b79ae405b5a85f51dc3cff15458af75c80debec19ca8fa2e9045d16"
+      }
     }
   ],
   "external_functions": [
