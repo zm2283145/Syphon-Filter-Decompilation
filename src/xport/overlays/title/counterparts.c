@@ -986,3 +986,218 @@ void sf_TitleOpenSaveScreen(void)
     sf_title_TitleQueueCardOp(0);
     sf_title_cur_item_8014A8F0 = 1;
 }
+
+/* TITLE 0x80148770; authored name (prototype func_80142D8C, main menu X pressed); retail adds the intro XA wait and the full-card block count (MOVIE LIBMCRD MemCardSync/MemCardGetDirentry called, not credited). */
+void sf_TitleMainMenuSelect(void)
+{
+    struct SfTimDir { uint8 opaque00[24]; sint32 size_18; uint8 opaque1c[12]; };
+    extern void *sf_timain_sprites_8014B5A0;
+    extern sint32 sf_timain_item_8014A8F0;
+    extern uint8 sf_timain_music_801168D0;
+    extern sint16 sf_timain_tail_8014A814;
+    extern sint16 sf_timain_head_8014A816;
+    extern sint32 sf_timain_state_8014A818;
+    extern char sf_timain_mask_80146DDC[];
+    extern sint32 sf_timain_busy_8014A840;
+    extern sint32 sf_timain_fullmsg_8014A4F0;
+    extern void *sf_timain_success_8014A8F4;
+    extern void sf_timain_SysPlaySong(sint32 a, sint32 song, sint32 b, sint32 c);
+    extern void TitleStopMovieSprites(void);
+    extern void sf_timain_TextSpriteInitialize(void *sprites, sint32 n);
+    extern void sf_timain_InterfaceSetMode(sint32 mode);
+    extern sint32 sf_timain_VSync(sint32 mode);
+    extern void sf_timain_SysPlayXA(sint32 a, sint32 b, sint32 c);
+    extern uint8 sf_timain_SysSoundIsXAPlaying(void);
+    extern sint32 sf_timain_MemCardSync(sint32 mode, sint32 *cmd, sint32 *result);
+    extern sint32 sf_timain_MemCardGetDirentry(sint32 chan, char *name, struct SfTimDir *dir, sint32 *files, sint32 ofs, sint32 max);
+    extern sint32 TitleNextCardOp(void);
+    extern void sf_timain_run_80148230(sint32 op);
+    extern sint32 sf_timain_check_80148070(sint32 result);
+    extern void TitleShowMessage(sint32 msg, sint32 a, sint32 b, void (*cb)(sint32));
+    extern void TitleEnterMode8(sint32 yes);
+    extern void TitleQueueCardOp(sint32 op);
+    extern void TitleSelectSlotMode(void);
+    extern void TitleModePush(sint32 mode);
+    struct SfTimDir dir[15];
+    sint32 files;
+    sint32 j;
+    sint32 blocks;
+    sint32 start;
+
+    sf_timain_SysPlaySong(5, 1, 0, 0);
+    TitleStopMovieSprites();
+    sf_timain_TextSpriteInitialize(sf_timain_sprites_8014B5A0, 210);
+    if (sf_timain_item_8014A8F0 != 2) {
+        sf_timain_InterfaceSetMode(7);
+    }
+    switch (sf_timain_item_8014A8F0) {
+    case 0:
+        if (sf_timain_music_801168D0) {
+            start = sf_timain_VSync(-1);
+            sf_timain_SysPlayXA(177, 0, 1);
+            while (sf_timain_SysSoundIsXAPlaying() && sf_timain_VSync(-1) - start < 2000) {
+            }
+        }
+        while (sf_timain_tail_8014A814 < sf_timain_head_8014A816) {
+            sf_timain_MemCardSync(0, 0, 0);
+            sf_timain_run_80148230(TitleNextCardOp());
+        }
+        sf_timain_MemCardSync(0, 0, 0);
+        if (sf_timain_state_8014A818 == 5
+            && sf_timain_check_80148070(sf_timain_MemCardGetDirentry(0, sf_timain_mask_80146DDC, dir, &files, 0, 15))) {
+            blocks = 0;
+            for (j = 0; j < files; j++) {
+                blocks += (dir[j].size_18 + 0x1FFF) / 0x2000;
+            }
+            if (blocks >= 15) {
+                sf_timain_busy_8014A840 = 0;
+                TitleShowMessage(sf_timain_fullmsg_8014A4F0, 2, 1, TitleEnterMode8);
+                break;
+            }
+        }
+        TitleEnterMode8(1);
+        break;
+    case 1:
+        TitleQueueCardOp(7);
+        TitleQueueCardOp(3);
+        TitleQueueCardOp(4);
+        sf_timain_MemCardSync(0, 0, 0);
+        sf_timain_success_8014A8F4 = (void *)TitleSelectSlotMode;
+        break;
+    case 2:
+        TitleModePush(6);
+        break;
+    }
+}
+
+/* TITLE 0x80148230; authored name (prototype func_80142A54, runs one queued memory-card operation; 9-entry jump table 0x80146D64 in D_TITLE_80146D20; MOVIE LIBMCRD calls not credited). */
+void sf_TitleRunCardOp(sint32 op)
+{
+    struct SfTirHeader { sint32 level_00[10]; sint16 last_28; sint16 last2_2a; };
+    extern char sf_tirun_name_80146D10[];
+    extern struct SfTirHeader sf_tirun_header_8014B470;
+    extern sint32 sf_tirun_slot_8014A808;
+    extern uint8 sf_tirun_savebuf_8014B258[];
+    extern sint32 sf_tirun_overwrite_8014A4F4;
+    extern char sf_tirun_file_80146D04[];
+    extern char *sf_tirun_msgs_8014A4A4[];
+    extern sint32 sf_tirun_MemCardExist(sint32 chan);
+    extern sint32 sf_tirun_MemCardAccept(sint32 chan);
+    extern sint32 sf_tirun_MemCardReadFile(sint32 chan, char *name, void *buf, sint32 offset, sint32 bytes);
+    extern sint32 sf_tirun_MemCardWriteFile(sint32 chan, char *name, void *buf, sint32 offset, sint32 bytes);
+    extern void sf_tirun_SaveGetDataBuffer(void **buf, sint32 *size, sint32 mode);
+    extern void TitleShowMessage(sint32 msg, sint32 a, sint32 b, void (*cb)(sint32));
+    extern void TitleWriteSaveSlot(sint32 yes);
+    extern void TitleModePush(sint32 mode);
+    extern void sf_tirun_EGSDebugAssert(sint32 a, sint32 b, char *file, sint32 line);
+    void *buf;
+    sint32 size;
+    sint32 ok;
+
+    ok = 0;
+    if (op == 9) {
+        return;
+    }
+    switch (op) {
+    case 0:
+        ok = sf_tirun_MemCardExist(0);
+        break;
+    case 1:
+        ok = sf_tirun_MemCardAccept(0);
+        break;
+    case 2:
+        ok = sf_tirun_MemCardReadFile(0, sf_tirun_name_80146D10, &sf_tirun_header_8014B470, 0x200, 128);
+        break;
+    case 3:
+        sf_tirun_header_8014B470.last_28 = sf_tirun_header_8014B470.last2_2a = sf_tirun_slot_8014A808;
+        ok = sf_tirun_MemCardWriteFile(0, sf_tirun_name_80146D10, &sf_tirun_header_8014B470, 0x200, 128);
+        break;
+    case 4:
+        if (sf_tirun_header_8014B470.level_00[sf_tirun_slot_8014A808] != 0) {
+            sf_tirun_SaveGetDataBuffer(&buf, &size, 0);
+            ok = sf_tirun_MemCardReadFile(0, sf_tirun_name_80146D10, buf, size * sf_tirun_slot_8014A808 + 0x280, size);
+        } else {
+            ok = 1;
+        }
+        break;
+    case 5:
+        if (sf_tirun_header_8014B470.level_00[sf_tirun_slot_8014A808] > 0) {
+            TitleShowMessage(sf_tirun_overwrite_8014A4F4, 2, 0, TitleWriteSaveSlot);
+        } else {
+            TitleWriteSaveSlot(1);
+        }
+        ok = 1;
+        break;
+    case 7:
+        TitleModePush(4);
+        ok = 1;
+        break;
+    case 8:
+        sf_tirun_SaveGetDataBuffer(&buf, &size, 0);
+        ok = sf_tirun_MemCardReadFile(0, sf_tirun_name_80146D10, sf_tirun_savebuf_8014B258, size * sf_tirun_slot_8014A808 + 0x280, size);
+        break;
+    }
+    if (!ok) {
+        sf_tirun_EGSDebugAssert(1, 0, sf_tirun_file_80146D04, 1510);
+    }
+    if (*sf_tirun_msgs_8014A4A4[op] != 0) {
+        TitleShowMessage((sint32)sf_tirun_msgs_8014A4A4[op], 4, 0, 0);
+    }
+}
+
+/* TITLE 0x80148610; authored name; highlights a menu text: grows its rect by 3/2 pixels, plays the cursor sound unless a new menu is opening, and slides the selection box to it (prototype inline in func_8014335C). */
+void sf_TitleHighlightText(uint16 id)
+{
+    struct SfTihRect { sint16 x; sint16 y; sint16 w; sint16 h; };
+    extern sint32 sf_tihl_new_menu_8014B468;
+    extern struct SfTihRect *sf_tihl_TextStringRect(uint16 id, sint32 mode);
+    extern void sf_tihl_SysPlaySong(sint32 a, sint32 song, sint32 b, sint32 c);
+    extern void TitleSetSelectionTarget(sint32 x, sint32 y, sint32 w, sint32 h);
+    struct SfTihRect *rect;
+
+    rect = sf_tihl_TextStringRect(id, 0);
+    rect->x -= 3;
+    rect->y -= 2;
+    rect->w += 6;
+    rect->h += 4;
+    if (sf_tihl_new_menu_8014B468 == 0) {
+        sf_tihl_SysPlaySong(5, 2, 0, 0);
+    }
+    TitleSetSelectionTarget(rect->x, rect->y, rect->w, rect->h);
+}
+
+/* TITLE 0x801491B8; authored name; builds the five save-slot play-time texts (h:mm from frames / 1200) or empty strings. */
+void sf_TitleBuildSlotTimes(void)
+{
+    struct SfTisRecords { sint32 used_00[10]; sint16 last_28; uint8 opaque2a[2]; uint32 time_2c[5]; };
+    extern sint32 sf_tislot_state_8014A818;
+    extern struct SfTisRecords sf_tislot_records_8014B470;
+    extern uint8 sf_tislot_window_8014A811;
+    extern sint32 sf_tislot_item_8014A8F0;
+    extern char sf_tislot_format_80146DE0[];
+    extern char sf_tislot_empty_80146634[];
+    extern void sf_tislot_TextSetWindowJustification(uint8 window, sint32 justify);
+    extern void sf_tislot_TextSetWindowColor(uint8 window, sint32 r, sint32 g, sint32 b);
+    extern uint16 sf_tislot_TextAddString(uint8 window, char *text, sint32 limit, void *pool);
+    extern void sf_tislot_TextSetStringSpeed(uint16 id, sint32 speed);
+    extern sint32 sf_tislot_sprintf(char *out, char *format, ...);
+    char text[8];
+    sint32 i;
+    sint32 minutes;
+
+    if (sf_tislot_state_8014A818 != 0) {
+        return;
+    }
+    sf_tislot_item_8014A8F0 = sf_tislot_records_8014B470.last_28 + 1;
+    sf_tislot_TextSetWindowJustification(sf_tislot_window_8014A811, 1);
+    sf_tislot_TextSetWindowColor(sf_tislot_window_8014A811, 110, 130, 200);
+    for (i = 0; i < 5; i++) {
+        if (sf_tislot_records_8014B470.used_00[i] != 0) {
+            minutes = sf_tislot_records_8014B470.time_2c[i] / 1200;
+            sf_tislot_sprintf(text, sf_tislot_format_80146DE0, minutes / 60, minutes % 60);
+            sf_tislot_TextSetStringSpeed(sf_tislot_TextAddString(sf_tislot_window_8014A811, text, -1, 0), 1024);
+        } else {
+            sf_tislot_TextAddString(sf_tislot_window_8014A811, sf_tislot_empty_80146634, -1, 0);
+        }
+    }
+}

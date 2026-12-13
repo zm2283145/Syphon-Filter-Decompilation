@@ -3095,6 +3095,71 @@
                 "access_width": 4
               }
             ]
+          },
+          {
+            "name": "iSubway2Init",
+            "guest_name": "sf_iSubway2Init",
+            "address": "0x8014736c",
+            "size": 1240,
+            "target_sha256": "5b8d25fffc80663337469804f8330862afb3925b6e123589d27d46355f7bc872",
+            "native_source": "src/recovered/overlay_subway2_counterparts.c",
+            "native_body_sha256": "d9d508f7aadaeb379e7038929c59fa82104150a809c4dbc978474b471b932773",
+            "guest_source": "src/xport/overlays/subway2/counterparts.c",
+            "guest_body_sha256": "373bfdae98af3ac7d7eacc770ac74ca26c0ca5acf95d9edec6340db728c412d3",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_s2init_cop_801478B4", "address": "0x801478b4", "size": 4, "access_width": 4},
+              {"name": "sf_s2init_bomb_801478B8", "address": "0x801478b8", "size": 2, "access_width": 2},
+              {"name": "sf_s2init_device_801478BC", "address": "0x801478bc", "size": 2, "access_width": 2},
+              {"name": "sf_s2init_b_801478C0", "address": "0x801478c0", "size": 1, "access_width": 1},
+              {"name": "sf_s2init_b_801478C4", "address": "0x801478c4", "size": 1, "access_width": 1},
+              {"name": "sf_s2init_b_801478C8", "address": "0x801478c8", "size": 1, "access_width": 1},
+              {"name": "sf_s2init_b_801478CC", "address": "0x801478cc", "size": 1, "access_width": 1},
+              {"name": "sf_s2init_data_8014788C", "address": "0x8014788c", "size": 8, "access_width": 4},
+              {"name": "sf_s2init_objectives_8011699C", "address": "0x8011699c", "size": 4, "access_width": 4},
+              {"name": "sf_s2init_msg_80127D70", "address": "0x80127d70", "size": 4, "access_width": 1},
+              {"name": "sf_s2init_reload_80116AF0", "address": "0x80116af0", "size": 1, "access_width": 1},
+              {"name": "sf_s2init_moviecb_80115C80", "address": "0x80115c80", "size": 4, "access_width": 4},
+              {"name": "sf_s2init_bigfire_8011692C", "address": "0x8011692c", "size": 1, "access_width": 1},
+              {"name": "sf_s2init_count_80116A5C", "address": "0x80116a5c", "size": 4, "access_width": 4},
+              {"name": "sf_s2init_info", "address": "0x80115ccc", "size": 4, "access_width": 4},
+              {"name": "sf_s2init_models", "address": "0x80116b98", "size": 4, "access_width": 4},
+              {"name": "sf_s2init_innocents_8011698C", "address": "0x8011698c", "size": 4, "access_width": 4},
+              {"name": "sf_s2init_dmgfx_80116A20", "address": "0x80116a20", "size": 2, "access_width": 2}
+            ],
+            "external_functions": [
+              {"name": "sf_s2init_InterfaceViralRadarInit", "address": "0x8003cd50"},
+              {"name": "sf_s2init_SaveObjectivesNTimersReinit", "address": "0x80092308"},
+              {"name": "sf_s2init_LevelObjectiveAdd", "address": "0x80017ed8"},
+              {"name": "sf_s2init_StartGenerators", "address": "0x80146bf8"},
+              {"name": "sf_s2init_DamageSetDamagedCallback", "address": "0x800686e4"},
+              {"name": "sf_s2init_DamageSetDestroyedCallback", "address": "0x800686f4"},
+              {"name": "sf_s2init_SetCallback8001746C", "address": "0x8001746c"},
+              {"name": "sf_s2init_LevelSetEOLCallback", "address": "0x8001745c"},
+              {"name": "sf_s2init_NPCSetCopDeactivateCallback", "address": "0x80066f50"},
+              {"name": "sf_s2init_cop_80066848", "address": "0x80066848"},
+              {"name": "sf_s2init_UseSetSwitchCallback", "address": "0x80091cf8"},
+              {"name": "sf_s2init_UseSetLevSpecObjCallback", "address": "0x80090614"},
+              {"name": "sf_s2init_UseSetComputerCallback", "address": "0x80091220"},
+              {"name": "sf_s2init_ObjectSetQuipObjectCallback", "address": "0x8002d2c8"},
+              {"name": "sf_s2init_ObjectSetSpecialObjectCallback", "address": "0x8002d2d8"},
+              {"name": "sf_s2init_SetLockedStringCallback", "address": "0x8008be80"},
+              {"name": "sf_s2init_SetUseStringCallback", "address": "0x8008be90"},
+              {"name": "sf_s2init_ObjectMatchToRefID", "address": "0x8002a634"},
+              {"name": "sf_s2init_cb_80146A44", "address": "0x80146a44"},
+              {"name": "sf_s2init_cb_80146AA0", "address": "0x80146aa0"},
+              {"name": "sf_s2init_cb_80146C38", "address": "0x80146c38"},
+              {"name": "sf_s2init_cb_80146C68", "address": "0x80146c68"},
+              {"name": "sf_s2init_cb_80146D20", "address": "0x80146d20"},
+              {"name": "sf_s2init_cb_80146D48", "address": "0x80146d48"},
+              {"name": "sf_s2init_cb_80146E9C", "address": "0x80146e9c"},
+              {"name": "sf_s2init_cb_80146FD8", "address": "0x80146fd8"},
+              {"name": "sf_s2init_cb_801471F8", "address": "0x801471f8"},
+              {"name": "sf_s2init_cb_801472B0", "address": "0x801472b0"},
+              {"name": "sf_s2init_cb_801472C0", "address": "0x801472c0"}
+            ]
           }
         ]
       },
@@ -4131,6 +4196,48 @@
               {"name": "WhouseSelectData", "address": "0x80147c70"},
               {"name": "WhouseShowObjectiveCount", "address": "0x80147128"}
             ]
+          },
+          {
+            "name": "WhousePlatformObjDispatch",
+            "guest_name": "sf_WhousePlatformObjDispatch",
+            "address": "0x80147e68",
+            "size": 1588,
+            "target_sha256": "10db8f9f2d82fb3cba24b205162abb7bde982c1eb004129365d9378faf454474",
+            "native_source": "src/recovered/overlay_whouse_counterparts.c",
+            "native_body_sha256": "8ff79f4e0cdbe9a20a82f8347085ffa27726c07a8aaf55c3a237cd74700df379",
+            "guest_source": "src/xport/overlays/whouse/counterparts.c",
+            "guest_body_sha256": "7ae6c1c0c3322061021fcdc157dc69c1291cfa1cbf27bc8a22faed688bec695a",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_whplat_info", "address": "0x80115ccc", "size": 4, "access_width": 4},
+              {"name": "sf_whplat_tick_80116A88", "address": "0x80116a88", "size": 4, "access_width": 4},
+              {"name": "sf_whplat_falls_801485FC", "address": "0x801485fc", "size": 4, "access_width": 4},
+              {"name": "sf_whplat_song_80148600", "address": "0x80148600", "size": 4, "access_width": 4},
+              {"name": "sf_whplat_shake_801485B8", "address": "0x801485b8", "size": 4, "access_width": 4},
+              {"name": "sf_whplat_shakeparm_80148568", "address": "0x80148568", "size": 4, "access_width": 4}
+            ],
+            "external_functions": [
+              {"name": "sf_whplat_PathGetVelocity", "address": "0x80022940"},
+              {"name": "__floatsidf", "address": "0x800fefe4"},
+              {"name": "__fixdfsi", "address": "0x800fee24"},
+              {"name": "sf_whplat_PathGetPoint", "address": "0x800229f0"},
+              {"name": "sf_whplat_SysPlaySong", "address": "0x8006bc98"},
+              {"name": "sf_whplat_MatrixNormal_0", "address": "0x800ea514"},
+              {"name": "sf_whplat_MovementRemoveGobj", "address": "0x80048a70"},
+              {"name": "sf_whplat_SysPostMessage", "address": "0x80015364"},
+              {"name": "sf_whplat_MovementAddGobj", "address": "0x800489f8"},
+              {"name": "sf_whplat_GameCameraShakeStart", "address": "0x80020724"},
+              {"name": "sf_whplat_CobjAddCollisionBoxGobj", "address": "0x80073d88"},
+              {"name": "sf_whplat_CobjRemoveCollisionBoxGobj", "address": "0x80073dd8"},
+              {"name": "sf_whplat_MovementGobjInit", "address": "0x80048884"},
+              {"name": "sf_whplat_PhysicsGobjBasicInit", "address": "0x800223e0"},
+              {"name": "sf_whplat_CollisionGobjBasicInit", "address": "0x8006e0d8"},
+              {"name": "LevelCreateGOBJ", "address": "0x8014c94c", "bank": "INIT", "identity_evidence": "INIT.OVL stays resident below the level bank while a level runs (level banks are loaded at 0x80146630 and call INIT entries); 0x8014C94C is the INIT entry LevelCreateGOBJ (prototype SIPHON.MAP LevelCreateGOBJ, INIT 0x801463A4), preceded by jr ra."},
+              {"name": "InitAttachObjectPath", "address": "0x8015389c", "bank": "INIT", "identity_evidence": "INIT.OVL routine InitAttachObjectPath 0x8015389C (matched INIT row; prototype PathSetupEX); INIT stays resident below the level bank while WHOUSE runs (carve.py co-resident INIT transfers)"}
+            ],
+            "rodata": {"address": "0x80146e4c", "size": 100, "target_sha256": "f3fd231da02cd411e9485cefee0f76a2cb67fcb6263e36097bb2478f1a9c6a66", "unowned_alignment_pad": {"bytes": 4, "reason": "The 25 destinations occupy 100 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump table."}}
           }
         ]
       },
@@ -14141,6 +14248,38 @@
             "assembler_flags": [],
             "global_symbols": [],
             "external_functions": []
+          },
+          {
+            "name": "TGTMUSEUMObjDispatch",
+            "guest_name": "sf_TGTMUSEUMObjDispatch",
+            "address": "0x8014797c",
+            "size": 640,
+            "target_sha256": "12821b38a4a722c09c829eb335bde8475b49e839ba2b78e118200850b0fdb10b",
+            "native_source": "src/recovered/overlay_museum_counterparts.c",
+            "native_body_sha256": "6d3082cf5a3c378392a8758319d377e58a70dbd39d8071cfb11ff2aefd41c6a5",
+            "guest_source": "src/xport/overlays/museum/counterparts.c",
+            "guest_body_sha256": "d66011e9bd8fcc46155d8c1fc214d4cf332241afae6a44b4e80d5a12553844e0",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_mplane_info", "address": "0x80115ccc", "size": 4, "access_width": 4},
+              {"name": "sf_mplane_target_80147C58", "address": "0x80147c58", "size": 4, "access_width": 4}
+            ],
+            "external_functions": [
+              {"name": "sf_mplane_CobjAddBulletCollisionBoxGobj", "address": "0x80073cd8"},
+              {"name": "sf_mplane_CobjAddCollisionBoxGobj", "address": "0x80073d88"},
+              {"name": "sf_mplane_CobjRemoveBulletCollisionBoxGobj", "address": "0x80073df8"},
+              {"name": "sf_mplane_CobjRemoveCollisionBoxGobj", "address": "0x80073dd8"},
+              {"name": "sf_mplane_EGSFrameSetPosition3", "address": "0x800dc8ac"},
+              {"name": "sf_mplane_TargetInitGobj", "address": "0x80032784"},
+              {"name": "sf_mplane_MovementGobjInit", "address": "0x80048884"},
+              {"name": "sf_mplane_PhysicsGobjBasicInit", "address": "0x800223e0"},
+              {"name": "sf_mplane_CollisionGobjBasicInit", "address": "0x8006e0d8"},
+              {"name": "LevelCreateGOBJ", "address": "0x8014c94c", "bank": "INIT", "identity_evidence": "INIT.OVL stays resident below the level bank while a level runs (level banks are loaded at 0x80146630 and call INIT entries); 0x8014C94C is the INIT entry LevelCreateGOBJ (prototype SIPHON.MAP LevelCreateGOBJ, INIT 0x801463A4), preceded by jr ra."}
+            ],
+            "rodata": {"address": "0x8014694c", "size": 164, "target_sha256": "2db2b44a89de9e43d30ffbab3d2ba49bd790d8cfd8f9d71d82f2b2e4844037d9", "unowned_alignment_pad": {"bytes": 4, "reason": "The 41 destinations occupy 164 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump table."}},
+            "forced_match": ["shaping_local"]
           }
         ]
       },
@@ -17042,6 +17181,108 @@
             ]
           },
           {
+            "name": "TitleRunCardOp",
+            "guest_name": "sf_TitleRunCardOp",
+            "address": "0x80148230",
+            "size": 580,
+            "target_sha256": "0913a8d3a632abbb4d29af6ed9f3c19df6cd48a88ce0e0ab10616b9f3180110f",
+            "native_source": "src/recovered/overlay_title_counterparts.c",
+            "native_body_sha256": "1be0b4ef7720179424efe605faf36824d7a43d11e59ce9c221292f0c3a11a5d7",
+            "guest_source": "src/xport/overlays/title/counterparts.c",
+            "guest_body_sha256": "609993e9ac512f51c0f9f7c0f44be760d4943de5a23d0a27ff92a0dd44119318",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_tirun_name_80146D10", "address": "0x80146d10", "size": 4, "access_width": 1},
+              {"name": "sf_tirun_header_8014B470", "address": "0x8014b470", "size": 44, "access_width": 4},
+              {"name": "sf_tirun_slot_8014A808", "address": "0x8014a808", "size": 4, "access_width": 4},
+              {"name": "sf_tirun_savebuf_8014B258", "address": "0x8014b258", "size": 4, "access_width": 4},
+              {"name": "sf_tirun_overwrite_8014A4F4", "address": "0x8014a4f4", "size": 4, "access_width": 4},
+              {"name": "sf_tirun_file_80146D04", "address": "0x80146d04", "size": 12, "access_width": 1},
+              {"name": "sf_tirun_msgs_8014A4A4", "address": "0x8014a4a4", "size": 4, "access_width": 4}
+            ],
+            "external_functions": [
+              {"name": "sf_tirun_MemCardExist", "address": "0x8013f5bc", "bank": "MOVIE", "identity_evidence": "TITLE (load 0x80146630) runs with MOVIE.OVL resident at 0x8013D630-0x80142B48 (non-overlapping); the jal target 0x8013f5bc is the PsyQ LIBMCRD MemCardExist entry placed in MOVIE.OVL (prototype TITLE func_80142A54 calls MemCardExist at the same site). Called only; the library routine is not credited."},
+              {"name": "sf_tirun_MemCardAccept", "address": "0x8013f7f8", "bank": "MOVIE", "identity_evidence": "TITLE (load 0x80146630) runs with MOVIE.OVL resident at 0x8013D630-0x80142B48 (non-overlapping); the jal target 0x8013f7f8 is the PsyQ LIBMCRD MemCardAccept entry placed in MOVIE.OVL (prototype TITLE func_80142A54 calls MemCardAccept at the same site). Called only; the library routine is not credited."},
+              {"name": "sf_tirun_MemCardReadFile", "address": "0x80140048", "bank": "MOVIE", "identity_evidence": "TITLE (load 0x80146630) runs with MOVIE.OVL resident at 0x8013D630-0x80142B48 (non-overlapping); the jal target 0x80140048 is the PsyQ LIBMCRD MemCardReadFile entry placed in MOVIE.OVL (prototype TITLE func_80142A54 calls MemCardReadFile at the same site). Called only; the library routine is not credited."},
+              {"name": "sf_tirun_MemCardWriteFile", "address": "0x80140268", "bank": "MOVIE", "identity_evidence": "TITLE (load 0x80146630) runs with MOVIE.OVL resident at 0x8013D630-0x80142B48 (non-overlapping); the jal target 0x80140268 is the PsyQ LIBMCRD MemCardWriteFile entry placed in MOVIE.OVL (prototype TITLE func_80142A54 calls MemCardWriteFile at the same site). Called only; the library routine is not credited."},
+              {"name": "sf_tirun_SaveGetDataBuffer", "address": "0x800932ac"},
+              {"name": "TitleShowMessage", "address": "0x80147c34"},
+              {"name": "TitleWriteSaveSlot", "address": "0x80147f28"},
+              {"name": "TitleModePush", "address": "0x8014775c"},
+              {"name": "sf_tirun_EGSDebugAssert", "address": "0x800ddc34"}
+            ],
+            "rodata": {"address": "0x80146d64", "size": 36, "target_sha256": "8530c0e1afd4345019b789f593616c5b9609484dc3c9c1b8cf5008e8d688d0bd", "unowned_alignment_pad": {"bytes": 4, "reason": "The 9 destinations occupy 36 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump table."}}
+          },
+          {
+            "name": "TitleHighlightText",
+            "guest_name": "sf_TitleHighlightText",
+            "address": "0x80148610",
+            "size": 152,
+            "target_sha256": "f9c6b14b9833d4c008f06b8e7ba818df9ccd4fa2acd1edeac613d42cfb8485da",
+            "native_source": "src/recovered/overlay_title_counterparts.c",
+            "native_body_sha256": "f88376d5f76f872c666cfac924aa39281e0b70596d4e6ee4fb7381231b699cc4",
+            "guest_source": "src/xport/overlays/title/counterparts.c",
+            "guest_body_sha256": "9684cb91dd7bf841c39a9ab8284a3ddd075765ef40b22cb741ade039b4c019ed",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_tihl_new_menu_8014B468", "address": "0x8014b468", "size": 4, "access_width": 4}
+            ],
+            "external_functions": [
+              {"name": "sf_tihl_TextStringRect", "address": "0x800864f8"},
+              {"name": "sf_tihl_SysPlaySong", "address": "0x8006bc98"},
+              {"name": "TitleSetSelectionTarget", "address": "0x801473a4"}
+            ]
+          },
+          {
+            "name": "TitleMainMenuSelect",
+            "guest_name": "sf_TitleMainMenuSelect",
+            "address": "0x80148770",
+            "size": 616,
+            "target_sha256": "0313bdc44a348043478b7de66533e27ccbb547c4541f53950e13bc3c8508f8c9",
+            "native_source": "src/recovered/overlay_title_counterparts.c",
+            "native_body_sha256": "455f2bebac00e4a3bbbf4b78fcf42b8e11b9398958332e8edd3a27af375130cd",
+            "guest_source": "src/xport/overlays/title/counterparts.c",
+            "guest_body_sha256": "63f2bbf653708b684e6bff5ae40e429ee6c5b52c251dc7b8d3746f17d61d0223",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_timain_sprites_8014B5A0", "address": "0x8014b5a0", "size": 4, "access_width": 4},
+              {"name": "sf_timain_item_8014A8F0", "address": "0x8014a8f0", "size": 4, "access_width": 4},
+              {"name": "sf_timain_music_801168D0", "address": "0x801168d0", "size": 1, "access_width": 1},
+              {"name": "sf_timain_tail_8014A814", "address": "0x8014a814", "size": 2, "access_width": 2},
+              {"name": "sf_timain_head_8014A816", "address": "0x8014a816", "size": 2, "access_width": 2},
+              {"name": "sf_timain_state_8014A818", "address": "0x8014a818", "size": 4, "access_width": 4},
+              {"name": "sf_timain_mask_80146DDC", "address": "0x80146ddc", "size": 2, "access_width": 1},
+              {"name": "sf_timain_busy_8014A840", "address": "0x8014a840", "size": 4, "access_width": 4},
+              {"name": "sf_timain_fullmsg_8014A4F0", "address": "0x8014a4f0", "size": 4, "access_width": 4},
+              {"name": "sf_timain_success_8014A8F4", "address": "0x8014a8f4", "size": 4, "access_width": 4}
+            ],
+            "external_functions": [
+              {"name": "sf_timain_SysPlaySong", "address": "0x8006bc98"},
+              {"name": "TitleStopMovieSprites", "address": "0x801486a8"},
+              {"name": "sf_timain_TextSpriteInitialize", "address": "0x800848d4"},
+              {"name": "sf_timain_InterfaceSetMode", "address": "0x80044848"},
+              {"name": "sf_timain_VSync", "address": "0x800e3f54"},
+              {"name": "sf_timain_SysPlayXA", "address": "0x8006c620"},
+              {"name": "sf_timain_SysSoundIsXAPlaying", "address": "0x8006c180"},
+              {"name": "sf_timain_MemCardSync", "address": "0x801406fc", "bank": "MOVIE", "identity_evidence": "TITLE (load 0x80146630) runs with MOVIE.OVL resident at 0x8013D630-0x80142B48 (non-overlapping); the jal target 0x801406fc is the PsyQ LIBMCRD MemCardSync entry placed in MOVIE.OVL (prototype TITLE calls MemCardSync at the same site). Called only; the library routine is not credited."},
+              {"name": "sf_timain_MemCardGetDirentry", "address": "0x80140488", "bank": "MOVIE", "identity_evidence": "TITLE (load 0x80146630) runs with MOVIE.OVL resident at 0x8013D630-0x80142B48 (non-overlapping); the jal target 0x80140488 is the PsyQ LIBMCRD MemCardGetDirentry entry placed in MOVIE.OVL (prototype TITLE calls MemCardGetDirentry at the same site). Called only; the library routine is not credited."},
+              {"name": "TitleNextCardOp", "address": "0x80147b90"},
+              {"name": "sf_timain_run_80148230", "address": "0x80148230"},
+              {"name": "sf_timain_check_80148070", "address": "0x80148070"},
+              {"name": "TitleShowMessage", "address": "0x80147c34"},
+              {"name": "TitleEnterMode8", "address": "0x80148740"},
+              {"name": "TitleQueueCardOp", "address": "0x80147b0c"},
+              {"name": "TitleSelectSlotMode", "address": "0x8014a3d0"},
+              {"name": "TitleModePush", "address": "0x8014775c"}
+            ]
+          },
+          {
             "name": "TitlePlayIntro",
             "guest_name": "sf_TitlePlayIntro",
             "address": "0x80148f78",
@@ -17733,6 +17974,35 @@
                 "name": "sf_title_func_80148230",
                 "address": "0x80148230"
               }
+            ]
+          },
+          {
+            "name": "TitleBuildSlotTimes",
+            "guest_name": "sf_TitleBuildSlotTimes",
+            "address": "0x801491b8",
+            "size": 328,
+            "target_sha256": "5ab09c819f001a5a7491bcc88f05c450783c5c5a76822db1385ee46d1c33c5ad",
+            "native_source": "src/recovered/overlay_title_counterparts.c",
+            "native_body_sha256": "e963e0835a78045ac1ab38630a8b104cd0a2fb64c1c912d138ce621d4a7d6f4c",
+            "guest_source": "src/xport/overlays/title/counterparts.c",
+            "guest_body_sha256": "7a217301b8dd31d3059e2ac1ff077bc61a9663a3757021a3ed5a84cadcf41dcd",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_tislot_state_8014A818", "address": "0x8014a818", "size": 4, "access_width": 4},
+              {"name": "sf_tislot_records_8014B470", "address": "0x8014b470", "size": 64, "access_width": 4},
+              {"name": "sf_tislot_window_8014A811", "address": "0x8014a811", "size": 1, "access_width": 1},
+              {"name": "sf_tislot_item_8014A8F0", "address": "0x8014a8f0", "size": 4, "access_width": 4},
+              {"name": "sf_tislot_format_80146DE0", "address": "0x80146de0", "size": 8, "access_width": 1},
+              {"name": "sf_tislot_empty_80146634", "address": "0x80146634", "size": 4, "access_width": 1}
+            ],
+            "external_functions": [
+              {"name": "sf_tislot_TextSetWindowJustification", "address": "0x80084cc0"},
+              {"name": "sf_tislot_TextSetWindowColor", "address": "0x80084dd0"},
+              {"name": "sf_tislot_TextAddString", "address": "0x8008582c"},
+              {"name": "sf_tislot_TextSetStringSpeed", "address": "0x8008616c"},
+              {"name": "sf_tislot_sprintf", "address": "0x800ec924"}
             ]
           },
           {
@@ -19964,6 +20234,35 @@
             "external_functions": []
           },
           {
+            "name": "DOORObjInit",
+            "guest_name": "sf_DOORObjInit",
+            "address": "0x8014f04c",
+            "size": 760,
+            "target_sha256": "e3b84bd602dad9ce9eb80ada0617acfdce4cb03f79f42c73a3db308f7ab1ed09",
+            "native_source": "src/recovered/overlay_init_counterparts.c",
+            "native_body_sha256": "63dc41e218e435914e3af899ac42c8fda3eb9c6049b67f5f820f43c27246c6bd",
+            "guest_source": "src/xport/overlays/init/counterparts.c",
+            "guest_body_sha256": "b63697cf62e3057a98fab531a9a96f0229056dddee36ee69b6edbef061afb797",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_init_target_8012C8B0", "address": "0x8012c8b0", "size": 4, "access_width": 1}
+            ],
+            "external_functions": [
+              {"name": "LevelCreateGOBJ", "address": "0x8014c94c"},
+              {"name": "sf_init_PathSetupEX", "address": "0x8015389c"},
+              {"name": "PathSetPositionToPoint", "address": "0x80022aa8"},
+              {"name": "MovementGobjInit", "address": "0x80048884"},
+              {"name": "PhysicsGobjBasicInit", "address": "0x800223e0"},
+              {"name": "CollisionGobjBasicInit", "address": "0x8006e0d8"},
+              {"name": "TargetInitGobj", "address": "0x80032784"},
+              {"name": "sf_init_IsWideDoor", "address": "0x8008e22c"},
+              {"name": "InitFindLinkedCamera", "address": "0x8014eed8"}
+            ],
+            "forced_match": ["shaping_local"]
+          },
+          {
             "name": "EFFECTSObjInit",
             "guest_name": "sf_EFFECTSObjInit",
             "address": "0x8014f344",
@@ -20119,6 +20418,55 @@
             ]
           },
           {
+            "name": "GLASSObjInit",
+            "guest_name": "sf_GLASSObjInit",
+            "address": "0x8014f818",
+            "size": 620,
+            "target_sha256": "fe168c2bab01cef917ed1265da4c7a7c397ecbab2ae1947af16825f97e840e03",
+            "native_source": "src/recovered/overlay_init_counterparts.c",
+            "native_body_sha256": "049b2f4f39d68ac92e1a4184714d2939df0b7305f7ab361d2a3cfe6f13c4a927",
+            "guest_source": "src/xport/overlays/init/counterparts.c",
+            "guest_body_sha256": "1cdce115361e660ecd7c80822ba9932c6c009339adfadc0a77b6dbad73e6a925",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_iglass_target_8012C8B0", "address": "0x8012c8b0", "size": 4, "access_width": 4},
+              {"name": "sf_iglass_level_80130C88", "address": "0x80130c88", "size": 2, "access_width": 2}
+            ],
+            "external_functions": [
+              {"name": "LevelCreateGOBJ", "address": "0x8014c94c"},
+              {"name": "sf_iglass_InitBxv", "address": "0x80076990"},
+              {"name": "sf_iglass_TargetInitGobj", "address": "0x80032784"},
+              {"name": "ObjectMakeMinimumBox", "address": "0x8014e748"}
+            ]
+          },
+          {
+            "name": "INTERACTObjInit",
+            "guest_name": "sf_INTERACTObjInit",
+            "address": "0x8014fa84",
+            "size": 540,
+            "target_sha256": "637f00cf812934fae2c78cd8b9f6222ec20ef1225aa5d308b025508ff05e6cf2",
+            "native_source": "src/recovered/overlay_init_counterparts.c",
+            "native_body_sha256": "9d5b9dc3284de377f411a45265cf37ade06f7025864f815c971de09a8c04e42f",
+            "guest_source": "src/xport/overlays/init/counterparts.c",
+            "guest_body_sha256": "c0bb7d23738842b31b062aec01edf9183d9b234c2f0eea2bf2c13236cff70910",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_iinter_target_8012C8B0", "address": "0x8012c8b0", "size": 4, "access_width": 4}
+            ],
+            "external_functions": [
+              {"name": "LevelCreateGOBJ", "address": "0x8014c94c"},
+              {"name": "UseObjectTeleportCameraSetup", "address": "0x8014eb54"},
+              {"name": "InitAttachObjectPath", "address": "0x8015389c"},
+              {"name": "ObjectRaiseTopOfBoxIfTooShort", "address": "0x8014e8c0"},
+              {"name": "ObjectMakeMaximumBox", "address": "0x8014e804"},
+              {"name": "sf_iinter_TargetInitGobj", "address": "0x80032784"}
+            ]
+          },
+          {
             "name": "LASERObjInit",
             "guest_name": "sf_LASERObjInit",
             "address": "0x8014fca0",
@@ -20141,6 +20489,35 @@
                 "name": "sf_init_PathSetupEX",
                 "address": "0x8015389c"
               }
+            ]
+          },
+          {
+            "name": "LIGHTObjInit",
+            "guest_name": "sf_LIGHTObjInit",
+            "address": "0x8014fd78",
+            "size": 976,
+            "target_sha256": "40cbfae9e85b08c21ebd7e01c8d2b02245eccccf53ca33875f56f401921c8892",
+            "native_source": "src/recovered/overlay_init_counterparts.c",
+            "native_body_sha256": "7035f703b5df89246508f8b12260d136f80b2419de8fa57c90592b3cca244f5a",
+            "guest_source": "src/xport/overlays/init/counterparts.c",
+            "guest_body_sha256": "5dbc5f84fe86baa1917c241ac45f5c6e29d2b8edae768f39c3a29d6d4ca602a6",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_ilight_target_8012C8B0", "address": "0x8012c8b0", "size": 4, "access_width": 4},
+              {"name": "sf_ilight_level_80130C88", "address": "0x80130c88", "size": 2, "access_width": 2}
+            ],
+            "external_functions": [
+              {"name": "LevelCreateGOBJ", "address": "0x8014c94c"},
+              {"name": "InitAttachObjectPath", "address": "0x8015389c"},
+              {"name": "ObjectMakeMinimumBox", "address": "0x8014e748"},
+              {"name": "ObjectMakeMaximumBox", "address": "0x8014e804"},
+              {"name": "sf_ilight_PathGetVelocity", "address": "0x80022940"},
+              {"name": "sf_ilight_TargetInitGobj", "address": "0x80032784"},
+              {"name": "sf_ilight_MovementGobjInit", "address": "0x80048884"},
+              {"name": "sf_ilight_PhysicsGobjBasicInit", "address": "0x800223e0"},
+              {"name": "sf_ilight_CollisionGobjBasicInit", "address": "0x8006e0d8"}
             ]
           },
           {
@@ -20305,6 +20682,33 @@
             ]
           },
           {
+            "name": "TGTObjInit",
+            "guest_name": "sf_TGTObjInit",
+            "address": "0x80150c64",
+            "size": 568,
+            "target_sha256": "2e1fc06afa8bcd955ed1f111d2486c897883ebddee48530abf73c73eb7f31dd0",
+            "native_source": "src/recovered/overlay_init_counterparts.c",
+            "native_body_sha256": "31296af61156ab91e97de046eb8153062ed30e446c29512391761a11a49e1c66",
+            "guest_source": "src/xport/overlays/init/counterparts.c",
+            "guest_body_sha256": "26bedb763401e322256809927207644ca469e0e22281172229cc222299874b49",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_itgt_target_8012C8B0", "address": "0x8012c8b0", "size": 4, "access_width": 4}
+            ],
+            "external_functions": [
+              {"name": "LevelCreateGOBJ", "address": "0x8014c94c"},
+              {"name": "sf_itgt_TargetInitGobj", "address": "0x80032784"},
+              {"name": "ObjectMakeMinimumBox", "address": "0x8014e748"},
+              {"name": "sf_itgt_MovementGobjInit", "address": "0x80048884"},
+              {"name": "sf_itgt_PhysicsGobjBasicInit", "address": "0x800223e0"},
+              {"name": "sf_itgt_CollisionGobjBasicInit", "address": "0x8006e0d8"}
+            ],
+            "rodata": {"address": "0x8014c340", "size": 284, "target_sha256": "3e916c14883550025c566d8958fab486e509577bd7bdd8d33e2d1f851f2ee25a", "unowned_alignment_pad": {"bytes": 4, "reason": "The 71 destinations occupy 284 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump table."}},
+            "forced_match": ["shaping_local"]
+          },
+          {
             "name": "InitConfigureSwitchObject",
             "guest_name": "sf_InitConfigureSwitchObject",
             "address": "0x80150e9c",
@@ -20388,6 +20792,72 @@
             "external_functions": []
           },
           {
+            "name": "WeaponInit",
+            "guest_name": "sf_WeaponInit",
+            "address": "0x80153578",
+            "size": 564,
+            "target_sha256": "b7b7f5a5d738d5a43d6fe556c25753f21f9130c2e5701cc6d0053492b229497f",
+            "native_source": "src/recovered/overlay_init_counterparts.c",
+            "native_body_sha256": "2300495ab12fd623f2be5a71f48a6dc982d7f5fe317df0f501da57125e473d12",
+            "guest_source": "src/xport/overlays/init/counterparts.c",
+            "guest_body_sha256": "3257a2f34252246fdbefa47a7ffd3eeb8972514d544d13b2023559cfbbf478ca",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_iweap_available_80115FBC", "address": "0x80115fbc", "size": 4, "access_width": 4},
+              {"name": "sf_iweap_state_8012F0B0", "address": "0x8012f0b0", "size": 4, "access_width": 2},
+              {"name": "sf_iweap_info_8010C384", "address": "0x8010c384", "size": 32, "access_width": 4},
+              {"name": "sf_iweap_permhog_801169C8", "address": "0x801169c8", "size": 4, "access_width": 4},
+              {"name": "sf_iweap_file_8014C284", "address": "0x8014c284", "size": 12, "access_width": 1},
+              {"name": "sf_iweap_vest_8014C488", "address": "0x8014c488", "size": 12, "access_width": 1},
+              {"name": "sf_iweap_xest_8014C494", "address": "0x8014c494", "size": 12, "access_width": 1},
+              {"name": "sf_iweap_vestanim_801168E0", "address": "0x801168e0", "size": 4, "access_width": 4},
+              {"name": "sf_iweap_drops_8012B828", "address": "0x8012b828", "size": 4, "access_width": 4},
+              {"name": "sf_iweap_anims_80127CE8", "address": "0x80127ce8", "size": 4, "access_width": 4},
+              {"name": "sf_iweap_taser_801169A0", "address": "0x801169a0", "size": 2, "access_width": 2},
+              {"name": "sf_iweap_ready_80116A74", "address": "0x80116a74", "size": 1, "access_width": 1}
+            ],
+            "external_functions": [
+              {"name": "sf_iweap_EGSHogGetBlockByName", "address": "0x800dfd64"},
+              {"name": "sf_iweap_EGSAnimCreateMasterAnim", "address": "0x800d8de8"},
+              {"name": "sf_iweap_strcpy", "address": "0x800ec894"},
+              {"name": "sf_iweap_LevelGetModel", "address": "0x80017270"},
+              {"name": "sf_iweap_EGSDebugAssert", "address": "0x800ddc34"},
+              {"name": "sf_iweap_EGSAnimSimpleCreate", "address": "0x800d8cdc"}
+            ]
+          },
+          {
+            "name": "InitLevelPlayerSetup",
+            "guest_name": "sf_InitLevelPlayerSetup",
+            "address": "0x801537ac",
+            "size": 240,
+            "target_sha256": "88a837bfda4be2a8225e4c8fa49c1b418adced6ac84cf29dee871d3f8ba1806c",
+            "native_source": "src/recovered/overlay_init_counterparts.c",
+            "native_body_sha256": "d9a7b90552611b2e55fee61395b0b4d8a41db25700ad96a839e0f418ee282453",
+            "guest_source": "src/xport/overlays/init/counterparts.c",
+            "guest_body_sha256": "ec591a86750502f59e016a21d6b79c6f3e837c8788e5689d434d890d6bd38eac",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_iplay_reload_80116AF0", "address": "0x80116af0", "size": 1, "access_width": 1},
+              {"name": "sf_iplay_continue_801163B1", "address": "0x801163b1", "size": 1, "access_width": 1},
+              {"name": "sf_iplay_level_80130C88", "address": "0x80130c88", "size": 2, "access_width": 2}
+            ],
+            "external_functions": [
+              {"name": "sf_iplay_GameSysJoystickInit", "address": "0x80034a58"},
+              {"name": "sf_iplay_func_80153578", "address": "0x80153578"},
+              {"name": "sf_iplay_SaveIsPlayerVirginal", "address": "0x80093530"},
+              {"name": "sf_iplay_SaveObjectivesNTimersClear", "address": "0x800922b8"},
+              {"name": "sf_iplay_PlayerReinit", "address": "0x80027c4c"},
+              {"name": "sf_iplay_SaveRestoreContinue", "address": "0x80092d3c"},
+              {"name": "sf_iplay_SavePlayerRestore", "address": "0x8009268c"},
+              {"name": "sf_iplay_SysPostMessage", "address": "0x80015364"}
+            ],
+            "rodata": {"address": "0x8014c4a0", "size": 60, "target_sha256": "383dbf70a49c5dd08d5fbc99380bfafca3d1a3cba47006c9fc85925bfb79802d", "unowned_alignment_pad": {"bytes": 4, "reason": "The 15 destinations occupy 60 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump table."}}
+          },
+          {
             "name": "InitAttachObjectPath",
             "guest_name": "sf_InitAttachObjectPath",
             "address": "0x8015389c",
@@ -20421,6 +20891,30 @@
                 "name": "EGSDebugAssert",
                 "address": "0x800ddc34"
               }
+            ]
+          },
+          {
+            "name": "LoadPlayerAnimations",
+            "guest_name": "sf_LoadPlayerAnimations",
+            "address": "0x801539a0",
+            "size": 176,
+            "target_sha256": "90cfe27f2f8039cf232b3739ec6a02be91493f79c5b7b1e1891b90af0c69212e",
+            "native_source": "src/recovered/overlay_init_counterparts.c",
+            "native_body_sha256": "dd76a40e95b2b26f50e5f960b29981e8e035267743411d97ae61d452796baa32",
+            "guest_source": "src/xport/overlays/init/counterparts.c",
+            "guest_body_sha256": "03af3a329545b757f042a4bc61b8e3bf89324b0656d876fca4c2c889ec6fb9b8",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_ianim_gabe_files_8010AA64", "address": "0x8010aa64", "size": 4, "access_width": 4},
+              {"name": "sf_ianim_addl_files_8010ACC0", "address": "0x8010acc0", "size": 4, "access_width": 4},
+              {"name": "sf_ianim_anims_80127DC0", "address": "0x80127dc0", "size": 4, "access_width": 4},
+              {"name": "sf_ianim_sysinfo_80130C88", "address": "0x80130c88", "size": 32, "access_width": 2},
+              {"name": "sf_ianim_level_files_8013C6B0", "address": "0x8013c6b0", "size": 32, "access_width": 4}
+            ],
+            "external_functions": [
+              {"name": "sf_ianim_LevelLoadHMD", "address": "0x800171a8"}
             ]
           }
         ]

@@ -162,6 +162,145 @@ sint32 Subway2QuipObject(sint16 id)
     return ret;
 }
 
+/* SUBWAY2 0x8014736C; prototype SIPHON.MAP name (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides); level init: objectives, callbacks and the bomb/device/cop/switch scan (retail adds the reload start, the cop-deactivate callback and the class-93 switch flag). */
+void iSubway2Init(sint32 mode)
+{
+    struct SfS2Health { uint8 opaque00[6]; sint16 armor_06; sint16 health_08; };
+    struct SfS2Rt { uint8 flags0_00; uint8 opaque01; sint16 id_02; uint8 opaque04[20]; struct SfS2Health *health_18; uint8 opaque1c[7]; uint8 flags23_23; };
+    struct SfS2Obj { sint32 model_00; uint8 opaque04[32]; uint16 flags_24; uint8 opaque26[10]; sint32 ref_30; struct SfS2Rt *runtime_34; uint8 opaque38[20]; };
+    struct SfS2Model { sint16 type_00; uint8 opaque02[18]; };
+    struct SfS2Objectives { uint8 opaque00[16]; uint32 completed_10; uint8 opaque14[4]; sint32 count_18; };
+    struct SfS2Texts { sint32 unk_00; void **texts_04; };
+    extern struct SfS2Rt *sf_s2init_cop_801478B4;
+    extern sint16 sf_s2init_bomb_801478B8;
+    extern sint16 sf_s2init_device_801478BC;
+    extern uint8 sf_s2init_b_801478C0;
+    extern uint8 sf_s2init_b_801478C4;
+    extern uint8 sf_s2init_b_801478C8;
+    extern uint8 sf_s2init_b_801478CC;
+    extern struct SfS2Texts sf_s2init_data_8014788C;
+    extern struct SfS2Objectives *sf_s2init_objectives_8011699C;
+    extern uint8 sf_s2init_msg_80127D70[];
+    extern uint8 sf_s2init_reload_80116AF0;
+    extern void (*sf_s2init_moviecb_80115C80)();
+    extern uint8 sf_s2init_bigfire_8011692C;
+    extern sint32 sf_s2init_count_80116A5C;
+    extern struct SfS2Obj *sf_s2init_info;
+    extern struct SfS2Model *sf_s2init_models;
+    extern sint32 sf_s2init_innocents_8011698C;
+    extern sint16 sf_s2init_dmgfx_80116A20;
+    extern void sf_s2init_InterfaceViralRadarInit(void);
+    extern void sf_s2init_SaveObjectivesNTimersReinit(struct SfS2Texts *texts, sint32 *timer);
+    extern void sf_s2init_LevelObjectiveAdd(sint32 a, sint32 b);
+    extern void sf_s2init_StartGenerators(void);
+    extern void sf_s2init_DamageSetDamagedCallback(void (*cb)());
+    extern void sf_s2init_DamageSetDestroyedCallback(void (*cb)());
+    extern void sf_s2init_SetCallback8001746C(void (*cb)());
+    extern void sf_s2init_LevelSetEOLCallback(void (*cb)());
+    extern void sf_s2init_NPCSetCopDeactivateCallback(void (*cb)());
+    extern void sf_s2init_cop_80066848();
+    extern void sf_s2init_UseSetSwitchCallback(void (*cb)());
+    extern void sf_s2init_UseSetLevSpecObjCallback(void (*cb)());
+    extern void sf_s2init_UseSetComputerCallback(void (*cb)());
+    extern void sf_s2init_ObjectSetQuipObjectCallback(void (*cb)());
+    extern void sf_s2init_ObjectSetSpecialObjectCallback(void (*cb)());
+    extern void sf_s2init_SetLockedStringCallback(void (*cb)());
+    extern void sf_s2init_SetUseStringCallback(void (*cb)());
+    extern struct SfS2Rt *sf_s2init_ObjectMatchToRefID(sint16 id, sint32 kind);
+    extern void sf_s2init_cb_80146A44();
+    extern void sf_s2init_cb_80146AA0();
+    extern void sf_s2init_cb_80146C38();
+    extern void sf_s2init_cb_80146C68();
+    extern void sf_s2init_cb_80146D20();
+    extern void sf_s2init_cb_80146D48();
+    extern void sf_s2init_cb_80146E9C();
+    extern void sf_s2init_cb_80146FD8();
+    extern void sf_s2init_cb_801471F8();
+    extern void sf_s2init_cb_801472B0();
+    extern void sf_s2init_cb_801472C0();
+    int i;
+    struct SfS2Rt *rt;
+    sint32 type;
+    sint32 linked_type;
+    struct SfS2Health *health;
+    sint32 ref;
+    struct SfS2Obj *obj;
+    sf_s2init_cop_801478B4 = 0;
+    sf_s2init_bomb_801478B8 = -1;
+    sf_s2init_device_801478BC = -1;
+    sf_s2init_b_801478C0 = 0;
+    sf_s2init_b_801478C4 = 0;
+    sf_s2init_b_801478C8 = 0;
+    sf_s2init_InterfaceViralRadarInit();
+    sf_s2init_SaveObjectivesNTimersReinit(&sf_s2init_data_8014788C, 0);
+    if (sf_s2init_objectives_8011699C->count_18 == 0) {
+        sf_s2init_LevelObjectiveAdd(2, -1);
+    }
+    sf_s2init_data_8014788C.texts_04[2] = sf_s2init_msg_80127D70;
+    if (mode == 3 || sf_s2init_reload_80116AF0) {
+        sf_s2init_StartGenerators();
+    } else {
+        sf_s2init_moviecb_80115C80 = sf_s2init_StartGenerators;
+    }
+    sf_s2init_bigfire_8011692C = 1;
+    sf_s2init_DamageSetDamagedCallback(sf_s2init_cb_80146A44);
+    sf_s2init_DamageSetDestroyedCallback(sf_s2init_cb_80146AA0);
+    sf_s2init_SetCallback8001746C(sf_s2init_cb_80146C38);
+    sf_s2init_LevelSetEOLCallback(sf_s2init_cb_80146C68);
+    sf_s2init_NPCSetCopDeactivateCallback(sf_s2init_cop_80066848);
+    sf_s2init_UseSetSwitchCallback(sf_s2init_cb_80146D20);
+    sf_s2init_UseSetLevSpecObjCallback(sf_s2init_cb_80146D48);
+    sf_s2init_UseSetComputerCallback(sf_s2init_cb_80146E9C);
+    sf_s2init_ObjectSetQuipObjectCallback(sf_s2init_cb_80146FD8);
+    sf_s2init_ObjectSetSpecialObjectCallback(sf_s2init_cb_801471F8);
+    sf_s2init_SetLockedStringCallback(sf_s2init_cb_801472B0);
+    sf_s2init_SetUseStringCallback(sf_s2init_cb_801472C0);
+    for (i = 0; i < sf_s2init_count_80116A5C; i++) {
+        rt = sf_s2init_info[i].runtime_34;
+        type = i == 666 ? 666 : sf_s2init_models[sf_s2init_info[i].model_00].type_00;
+        if (type == 88) {
+            sf_s2init_bomb_801478B8 = i;
+            if (sf_s2init_objectives_8011699C == 0 || !(sf_s2init_objectives_8011699C->completed_10 & 1)) {
+                rt->flags0_00 |= 0x10;
+            }
+        } else if (type == 118) {
+            sf_s2init_device_801478BC = i;
+            if (sf_s2init_objectives_8011699C == 0 || !(sf_s2init_objectives_8011699C->completed_10 & 2)) {
+                health = rt->health_18;
+                health->armor_06 = 0x7FFF;
+                health->health_08 = 0x7FFF;
+            }
+        } else if (type == 46) {
+            sf_s2init_cop_801478B4 = sf_s2init_ObjectMatchToRefID(i, 53);
+            linked_type = sf_s2init_cop_801478B4->id_02 == 666 ? 666
+                : sf_s2init_models[sf_s2init_info[sf_s2init_cop_801478B4->id_02].model_00].type_00;
+            rt->flags0_00 |= 0x20;
+            if (sf_s2init_cop_801478B4->id_02 == i || linked_type != 53) {
+                sf_s2init_cop_801478B4 = 0;
+            } else {
+                sf_s2init_cop_801478B4->flags23_23 |= 2;
+            }
+            if (sf_s2init_cop_801478B4->health_18->health_08 <= 0) {
+                sf_s2init_innocents_8011698C++;
+            }
+        } else if (type == 123) {
+            sf_s2init_b_801478C8 = rt->flags0_00 & 0x20;
+        } else if (type == 93) {
+            ref = sf_s2init_info[i].ref_30;
+            if (ref != -1) {
+                linked_type = ref == 666 ? 666 : sf_s2init_models[sf_s2init_info[ref].model_00].type_00;
+                if (linked_type == 93) {
+                    obj = &sf_s2init_info[(sint16)ref];
+                    if (obj->flags_24 & 0x20) {
+                        sf_s2init_b_801478CC = 1;
+                    }
+                }
+            }
+        }
+    }
+    sf_s2init_dmgfx_80116A20 = 11;
+}
+
 #else
 typedef int sf_overlay_subway2_counterparts_ps1_only;
 #endif

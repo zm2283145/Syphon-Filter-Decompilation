@@ -236,6 +236,15 @@ checks the actual ELF artifacts, and includes only the verified entry in
 credit fail instead of silently publishing a core-only or successful empty
 overlay result. No regional overlay job becomes a US retail gate.
 
+## CI: regional jobs manual-only (2026-12-13)
+
+Regional jobs manual-only since 2026-12-13 by owner decision; re-enable by restoring the push trigger.
+On push and pull_request, `.github/workflows/source-checks.yml` runs only the US jobs: source and tool
+checks, US 1.0 matching with its ByteMatch report, and the US 1.1 (`SCUS_942.40_REV1_MAIN`) regional
+build. The Japanese and PAL builds moved to the `regional-manual` job, which runs only on
+`workflow_dispatch`. To re-enable them on push, remove that job's `if:` line, or move its versions back
+into the `regional` matrix. No regional code, configuration or report was removed.
+
 ## Build and inspect a version
 
 Extract your own disc archives under ignored `local/regions/`. The existing
