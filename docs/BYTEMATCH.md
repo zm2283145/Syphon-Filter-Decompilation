@@ -403,7 +403,7 @@ those instructions (orchestrator ruling 2026-12-13; the ground is that C cannot 
 original header). A MAIN or overlay row may emit exactly those instructions through `SF_SPAD_STACK_ENTER()` /
 `SF_SPAD_STACK_LEAVE()` / `SF_SPAD_STACK_LEAVE_WAIT()` (`include/sf/psx_inline.h`) or an equivalent template,
 with everything else in C, when the row carries `"original_inline_asm": "scratchpad_stack_switch"` and
-`"original_inline_asm_ranges"` (the retail `[start, end)` addresses of the asm instructions) and arrives in its own
+`"original_inline_asm_ranges"` (the retail `[start, end)` span of each switched region, from the switch to its restore) and arrives in its own
 commit. These rows are reported on their own line, "C with original inline asm": not clean C, not forced C, not
 hand-written asm routines.
 
