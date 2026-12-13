@@ -1595,6 +1595,167 @@ void INTERACTObjInit(void *object, sint32 type)
 #undef rt
 }
 
+/* INIT 0x8014F04C; prototype SIPHON.MAP name (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides); door object init. FORCED (shaping_local): see the comment in the body. */
+void DOORObjInit(void *object_rt, sint32 type)
+{
+    struct SfMoBox { uint8 opaque00[40]; uint32 flags_28; };
+    struct SfMoAnim { uint8 opaque00[8]; uint8 byte_08; uint8 byte_09; uint8 byte_0a; uint8 byte_0b; uint8 opaque0c[4]; struct SfMoBox *box_10; };
+    struct SfMoRuntime { uint8 flags_00; uint8 flags_01; sint16 id_02; sint32 word_04; struct SfMoAnim *anim_08; sint32 *move_0c; uint8 opaque10[16];
+        uint8 flags_20; uint8 byte_21; uint8 state_22; uint8 flags_23; };
+    extern uint8 sf_init_target_8012C8B0;
+    extern void LevelCreateGOBJ(sint16 id, sint32 hmd);
+    extern void sf_init_PathSetupEX(void *object, sint32 mode);
+    extern void MovementGobjInit(void *object, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void CollisionGobjBasicInit(void *object, sint32 move, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void TargetInitGobj(void *object, void *target, sint32 a, sint32 b);
+    extern uint8 sf_init_IsWideDoor(void *object);
+    extern void InitFindLinkedCamera(void *object);
+#define rt ((struct SfMoRuntime *)object_rt)
+    sint32 hi;
+
+    rt->state_22 = 9;
+    LevelCreateGOBJ(rt->id_02, 0);
+    rt->anim_08->byte_09 = 0x40;
+    sf_init_PathSetupEX(rt, 1);
+    if (rt->move_0c != 0) {
+        PathSetPositionToPoint(rt, 0);
+        rt->flags_00 |= 0x40;
+    } else {
+        rt->flags_00 &= ~0x40;
+    }
+    {
+        uint8 a = rt->flags_01 & 0xF8;
+
+        rt->flags_00 &= 0xD4;
+        rt->flags_01 = a;
+    }
+    if (type != 0xA && type != 0x60 && type != 0x61 && type != 0x54) {
+        rt->flags_00 &= ~0x10;
+    } else {
+        rt->flags_00 |= 0x10;
+    }
+    if (type != 0x49 && type != 0x60 && type != 0x3B && type != 0x76 && type != 0x54 && type != 0x3E) {
+        rt->flags_20 |= 0x80;
+        rt->flags_01 &= 0x7F;
+        if (type == 0x7E) {
+            rt->flags_00 |= 5;
+            rt->anim_08->byte_08 |= 8;
+        }
+    } else {
+        rt->flags_01 |= 0x80;
+        if (type == 0x3E) {
+            rt->flags_00 &= ~4;
+            /* FORCED: shaping_local b routes the flags1 update through a temporary so the scheduler issues its load before the flags0 load like retail; best natural 186/190 (the two flag-byte loads swapped). */
+            {
+                uint8 b = rt->flags_01 & 0xF8;
+
+                rt->flags_01 = b;
+            }
+            MovementGobjInit(rt, 0, 0, 0, 0);
+            PhysicsGobjBasicInit((const SfPhysicsGobj *)rt, 0x2000, 1);
+            CollisionGobjBasicInit(rt, rt->move_0c[1], 0x666, 0x800, 1, 0xC00);
+        }
+    }
+    if (type == 0x71 || type == 0x76) {
+        TargetInitGobj(rt, &sf_init_target_8012C8B0, 0, 0);
+        rt->flags_20 |= 0x10;
+    }
+    rt->anim_08->byte_0a |= 0x20;
+    rt->anim_08->box_10->flags_28 |= 0x8000;
+    rt->flags_01 &= 0x80;
+    hi = rt->flags_01;
+    if (type != 0x3B && type != 7) {
+        rt->flags_01 = sf_init_IsWideDoor(rt) ? hi | 0xF : hi | 6;
+    } else {
+        rt->flags_01 = hi;
+    }
+    rt->word_04 = -1;
+    if (type != 0x3E) {
+        InitFindLinkedCamera(rt);
+    }
+    if ((*(uint32 *)rt & 0x8040) == 0x40) {
+        rt->flags_00 |= 0x80;
+        rt->anim_08->byte_0b |= 8;
+    }
+#undef rt
+}
+
+/* INIT 0x80150C64; prototype SIPHON.MAP name (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides); target object init. FORCED (shaping_local): see the comment in the body. */
+void TGTObjInit(void *object, sint32 type)
+{
+    struct SfItBox { uint8 opaque00[40]; uint32 flags_28; };
+    struct SfItAnim { uint8 flags_00[8]; uint8 flags_08; uint8 rate_09; uint8 flags_0a; uint8 opaque0b[5]; struct SfItBox *box_10; uint8 opaque14[4]; sint32 unk_18; };
+    struct SfItMove { uint8 opaque00[4]; sint32 y_04; };
+    struct SfItRt { uint8 flags0_00; uint8 flags1_01; sint16 id_02; sint32 unk_04; struct SfItAnim *anim_08; struct SfItMove *move_0c; void *cas_10;
+        uint8 opaque14[12]; uint8 flags20_20; uint8 unk_21; uint8 unk_22; };
+    extern uint8 sf_itgt_target_8012C8B0[];
+    extern void LevelCreateGOBJ(sint16 id, sint32 hmd);
+    extern void sf_itgt_TargetInitGobj(struct SfItRt *rt, void *target, sint32 a, sint32 b);
+    extern void ObjectMakeMinimumBox(void *rt, sint32 w, sint32 h, sint32 d);
+    extern void sf_itgt_MovementGobjInit(struct SfItRt *rt, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_itgt_PhysicsGobjBasicInit(struct SfItRt *rt, sint32 a, sint32 b);
+    extern void sf_itgt_CollisionGobjBasicInit(struct SfItRt *rt, sint32 y, sint32 a, sint32 b, sint32 c, sint32 d);
+#define rt ((struct SfItRt *)object)
+
+    LevelCreateGOBJ(rt->id_02, 0);
+    rt->unk_22 = 3;
+    sf_itgt_TargetInitGobj(rt, sf_itgt_target_8012C8B0, 0, 0);
+    rt->cas_10 = 0;
+    rt->flags0_00 &= 0x37;
+    ObjectMakeMinimumBox(rt, 0x10, 0x10, 0x10);
+    switch (type) {
+    case 0x67:
+        rt->anim_08->flags_08 |= 8;
+        break;
+    case 0x3D:
+    case 0x66:
+        sf_itgt_MovementGobjInit(rt, 0, 0, 0, 0);
+        sf_itgt_PhysicsGobjBasicInit(rt, 0x3000, 1);
+        sf_itgt_CollisionGobjBasicInit(rt, rt->move_0c->y_04, 0x666, 0x1000, 0x800, 0);
+        rt->anim_08->rate_09 = 0x40;
+        rt->flags20_20 |= 0x80;
+        break;
+    case 0x2C:
+        rt->unk_21 = 0x8C;
+        rt->unk_04 = 0;
+        /* FORCED: shaping_local t1 computes the new flags1 byte before the flags0 update so its load is scheduled first like retail; best natural 131/142 (flag-byte load order and anim pointer hoist). */
+        {
+            uint8 t1 = rt->flags1_01 & 0x80;
+
+            rt->flags0_00 &= ~0x22;
+            rt->flags1_01 = t1;
+        }
+        rt->anim_08->unk_18 = 0;
+        rt->anim_08->rate_09 = 0x18;
+        rt->anim_08->flags_0a |= 0x20;
+        rt->anim_08->box_10->flags_28 |= 0x8000;
+        sf_itgt_MovementGobjInit(rt, 0, 0, 0, 0);
+        sf_itgt_PhysicsGobjBasicInit(rt, 0x10000, 1);
+        sf_itgt_CollisionGobjBasicInit(rt, rt->move_0c->y_04, 0x666, 0x800, -1, 0xC00);
+        rt->flags20_20 |= 0x80;
+        break;
+    case 0x38:
+        rt->unk_04 = 0;
+        rt->unk_21 = 0x8C;
+        rt->anim_08->flags_08 |= 8;
+        rt->flags20_20 |= 0x80;
+        break;
+    case 0x44:
+        rt->anim_08->rate_09 = 0x40;
+        rt->flags20_20 |= 0x20;
+        break;
+    case 0x42:
+        rt->anim_08->rate_09 = 0x40;
+        break;
+    case 0x21:
+    default:
+        rt->anim_08->rate_09 = 0x40;
+        rt->flags20_20 |= 0x80;
+        break;
+    }
+#undef rt
+}
+
 #else
 typedef int sf_overlay_init_counterparts_ps1_only;
 #endif
