@@ -218,7 +218,12 @@ def audit(root=ROOT):
                 src = root / row['native_source']
                 if src not in cache:
                     cache[src] = bodies_in([src])
-                groups.append(('OVERLAY', row, cache[src].get(row['name'], [])))
+                variants = cache[src].get(row['name'], [])
+                # Row-supplied static inline helpers (inline_helpers) are audited as part of the row.
+                for helper in row.get('inline_helpers', []):
+                    extra = '\n'.join(body for body, _ in cache[src].get(helper.get('name'), []))
+                    variants = [(body + '\n' + extra + '\n', lead) for body, lead in variants]
+                groups.append(('OVERLAY', row, variants))
     for scope, row, variants in groups:
         name, flag = row['name'], row.get('forced_match')
         found = sorted({c for body, _ in variants for c in detect(body)})
