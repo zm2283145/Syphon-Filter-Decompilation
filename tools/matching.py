@@ -120,7 +120,7 @@ def asm_source_path(fn):
     path = fn['asm_source']
     if not re.fullmatch(r'src/asm/[a-z0-9_]+\.s', path) or not (ROOT / path).is_file():
         raise ValueError(f'{fn["name"]}: invalid hand-written assembly source')
-    if fn.get('compiler') or fn.get('compiler_extra_flags') or fn.get('assembler_flags') or fn.get('rodata'):
+    if fn.get('compiler') or fn.get('compiler_extra_flags') or fn.get('assembler_flags') or fn.get('rodata') or fn.get('rodata_slots'):
         raise ValueError(f'{fn["name"]}: assembly routines take no compiler settings')
     if not re.search(r'^\s*\.globl\s+' + re.escape(fn['name']) + r'\s*$', (ROOT / path).read_text(), re.M):
         raise ValueError(f'{fn["name"]}: assembly source does not define the routine')
@@ -228,9 +228,9 @@ def linker_script(config, address):
                 raise ValueError('Invalid linker size binding')
             bindings[name] = bindings[limit] - bindings[first]
             assignments += f'\nPROVIDE({name} = {limit} - {first});'
-    rodata = function.get('rodata')
+    slots = rodata_slots(function)
     section = ''
-    if rodata:
+    for rodata in slots:
         target, size = int(rodata['address'], 16), rodata['size']
         if target % 4 or size <= 0 or size % 4 or not 0x80000000 <= target < target + size <= 0x80200000:
             raise ValueError('Invalid original read-only data slot')
@@ -238,8 +238,64 @@ def linker_script(config, address):
             raise ValueError('Original read-only data slot overlaps scoped code')
         if not re.fullmatch(r'[0-9a-f]{64}', rodata['target_sha256']):
             raise ValueError('Read-only data slot needs an original fingerprint')
-        section = f'.rodata 0x{target:08X} : SUBALIGN(4) {{ *(.rodata) *(.rodata.*) *(.rdata) *(.rdata.*) }} '
+    if len(slots) == 1:
+        section = f'.rodata 0x{int(slots[0]["address"], 16):08X} : SUBALIGN(4) {{ *(.rodata) *(.rodata.*) *(.rdata) *(.rdata.*) }} '
+    else:
+        # One output section per slot; split_rodata_asm puts each compiler block in its slot's input section.
+        section = ''.join(f'.rodata.slot{k} 0x{int(s["address"], 16):08X} : SUBALIGN(4) {{ *({RODATA_SLOT_SECTION}{k}) }} '
+                          for k, s in enumerate(slots))
     return assignments + f'\nSECTIONS {{ {section}.text 0x{address:08X} : SUBALIGN(4) {{ *(.text) }} /DISCARD/ : {{ *(.reginfo) *(.MIPS.abiflags) *(.pdr) *(.comment) *(.gnu.attributes) }} }}\n'
+
+
+RODATA_SLOT_SECTION = '.rodata.sfslot'
+
+
+def rodata_slots(function):
+    """The original read-only data slots of a C row, in address order.
+
+    "rodata" declares one slot. "rodata_slots" declares two or more when the compiler's read-only output is
+    split in retail by another routine's data (e.g. a function's string/vector literals before a foreign
+    constant and its jump table after it). Each slot takes the next "blocks" (default 1) read-only blocks
+    the compiler emits for the function, in emission order; every slot is fingerprinted on its own and may
+    carry its own reviewed unowned_alignment_pad.
+    """
+    if 'rodata_slots' not in function:
+        return [function['rodata']] if function.get('rodata') else []
+    slots = function['rodata_slots']
+    if 'rodata' in function or not isinstance(slots, list) or len(slots) < 2 or not all(isinstance(s, dict) for s in slots):
+        raise ValueError('rodata_slots must list two or more slots and replaces rodata')
+    previous = 0
+    for slot in slots:
+        if not set(slot) <= {'address', 'size', 'target_sha256', 'blocks', 'unowned_alignment_pad'}:
+            raise ValueError('Unsupported read-only data slot field')
+        blocks = slot.get('blocks', 1)
+        if type(blocks) is not int or blocks < 1:
+            raise ValueError('A read-only data slot takes a positive number of compiler blocks')
+        if type(slot.get('size')) is not int or not isinstance(slot.get('address'), str):
+            raise ValueError('Invalid original read-only data slot')
+        target = int(slot['address'], 16)
+        if target < previous:
+            raise ValueError('Read-only data slots must be ordered and must not overlap')
+        previous = target + slot['size'] + unowned_alignment_pad(slot)
+    return slots
+
+
+def split_rodata_asm(text, slots):
+    """Route the compiler's read-only blocks (each `.rdata` switch) to the row's slots, in emission order."""
+    owners = [k for k, slot in enumerate(slots) for _ in range(slot.get('blocks', 1))]
+    lines, index = text.split('\n'), 0
+    for i, line in enumerate(lines):
+        directive = line.strip()
+        if directive.startswith(('.section', '.rodata', '.rdata')) and ('rodata' in directive or 'rdata' in directive):
+            if directive != '.rdata':
+                raise ValueError(f'Unsupported read-only section directive: {directive}')
+            if index >= len(owners):
+                raise ValueError('The compiler emitted more read-only blocks than rodata_slots declare')
+            lines[i] = f'\t.section\t{RODATA_SLOT_SECTION}{owners[index]},"a"'
+            index += 1
+    if index != len(owners):
+        raise ValueError(f'The compiler emitted {index} read-only blocks; rodata_slots declare {len(owners)}')
+    return '\n'.join(lines)
 
 
 def rodata_status(function, sections):
@@ -247,14 +303,24 @@ def rodata_status(function, sections):
     actual = [s for s in sections if s['name'].startswith(('.rodata', '.rdata')) and s['size']]
     if any(s['size'] and s.get('flags', 0) & 2 and not s['flags'] & 5 and s not in actual for s in sections):
         raise ValueError('Unsupported allocated read-only section in matching function')
-    expected = function.get('rodata')
-    if not expected:
+    slots = rodata_slots(function)
+    if not slots:
         if actual:
             raise ValueError('Generated read-only data requires an explicit original slot and fingerprint')
         return None
+    if len(slots) > 1:
+        if len(actual) > len(slots):
+            raise ValueError('Generated read-only data must occupy the declared output sections')
+        found = {s['address']: s for s in actual}
+        statuses = [slot_status(slot, found.get(int(slot['address'], 16), dict(address=0, size=0, data=b'')))
+                    for slot in slots]
+        return dict(slots=statuses, exact=len(actual) == len(slots) and all(s['exact'] for s in statuses))
     if len(actual) > 1:
         raise ValueError('Generated read-only data must occupy one declared output section')
-    section = actual[0] if actual else dict(address=0, size=0, data=b'')
+    return slot_status(slots[0], actual[0] if actual else dict(address=0, size=0, data=b''))
+
+
+def slot_status(expected, section):
     pad = unowned_alignment_pad(expected)
     data = section['data']
     owned, tail = data[:expected['size']], data[expected['size']:]
@@ -362,11 +428,16 @@ def compile_slots(config, use_cache=True):
         # The cache covers only compile+assemble (function.o). The object is
         # always relinked with the complete current linker script, so config
         # bindings never invalidate unrelated slots and never go stale.
-        key = cache_key(name, pp.read_bytes(), 'object-only', compiler, compiler_flags,
+        slots = rodata_slots(fn)
+        split = 'object-only' if len(slots) < 2 else 'object-only;rodata-blocks=' + ','.join(str(s.get('blocks', 1)) for s in slots)
+        key = cache_key(name, pp.read_bytes(), split, compiler, compiler_flags,
                         config['assembler_version'], assembler_flags, tools)
         hit = use_cache and reusable(directory, key, 'function.o')
         if not hit:
             subprocess.run(['local/toolchain/' + compiler + '/cc1', *compiler_flags, relative(pp), '-o', relative(asm)], cwd=ROOT, check=True)
+            if len(slots) > 1:
+                asm = directory / 'function.slots.s'
+                asm.write_text(split_rodata_asm((directory / 'function.s').read_text(), slots), newline='\n')
             with asm.open('rb') as input_file:
                 subprocess.run(['python3', 'tools/maspsx_adapter.py', '--aspsx-version=' + config['assembler_version'], '--run-assembler', *assembler_flags, '-o', relative(obj)], cwd=ROOT, stdin=input_file, check=True)
         subprocess.run(['mipsel-linux-gnu-ld', '-T', relative(script), '-e', name, '-o', relative(elf), relative(obj)], cwd=ROOT, check=True)
@@ -434,12 +505,15 @@ def check_report(report, config, ledger, root=None):
     validate_report(report, root)
     functions = {f['name']: f for f in config['functions']}
     for row in ledger['functions']:
-        spec = functions[row['name']].get('rodata')
-        if spec and row['exact']:
+        specs = rodata_slots(functions[row['name']])
+        if specs and row['exact']:
             data = row.get('rodata', {})
-            if (not data.get('exact') or data.get('compiled_size') != spec['size'] + unowned_alignment_pad(spec)
-                    or data.get('compiled_sha256') != spec['target_sha256']
-                    or int(data.get('compiled_address', '0'), 16) != int(spec['address'], 16)):
+            statuses = data.get('slots', []) if len(specs) > 1 else [data]
+            if (len(statuses) != len(specs) or not data.get('exact')
+                    or any(not status.get('exact') or status.get('compiled_size') != spec['size'] + unowned_alignment_pad(spec)
+                           or status.get('compiled_sha256') != spec['target_sha256']
+                           or int(status.get('compiled_address', '0'), 16) != int(spec['address'], 16)
+                           for spec, status in zip(specs, statuses))):
                 raise ValueError('Matching code lacks verified compiler-generated read-only data')
     sdk_rows = ledger.get('sdk_functions', [])
     manifest = load_sdk_functions(config, root)
@@ -482,7 +556,7 @@ def generate(config, ledger, objdiff, executable):
         raise ValueError('Main code hash mismatch')
     verify_embedded_assets(config, extract)
     for fn in config['functions']:
-        if spec := fn.get('rodata'):
+        for spec in rodata_slots(fn):
             if sha(extract(int(spec['address'], 16), spec['size'])) != spec['target_sha256']:
                 raise ValueError(f'Original read-only data fingerprint mismatch: {fn["name"]}')
     units, rows = [], {f['name']: f for f in ledger['functions']}

@@ -12,7 +12,7 @@ from bytematch import source_digest
 from elf32 import function_bytes, read_elf, write_text_elf
 from inventory_functions import imported_entries
 from matching_config import read_config
-from matching import check_report, compiler_flags_for, coverage, function_spans, linker_script, rodata_status, sha
+from matching import check_report, compiler_flags_for, coverage, function_spans, linker_script, rodata_slots, rodata_status, sha, split_rodata_asm
 
 
 def test_reviewed_matching_scheduler_flag_is_per_function_and_keeps_baseline():
@@ -390,5 +390,73 @@ def test_matching_text_without_matching_generated_table_is_rejected():
     # Add a required table to a genuinely matching slot without supplying
     # a verified compiler-produced table in the ledger. Text cannot promote it.
     config['functions'][0]['rodata'] = dict(address='0x80008000', size=16, target_sha256='a'*64)
+    with pytest.raises(ValueError, match='compiler-generated read-only data'):
+        check_report(report, config, ledger)
+
+
+def _two_slots():
+    literals = b'Hung at 0x%8lX\0\0' + bytes(range(32))
+    table = bytes(range(64, 84))
+    return literals, table, [dict(address='0x80010B14', size=len(literals), target_sha256=sha(literals)),
+                             dict(address='0x80010B58', size=len(table), target_sha256=sha(table),
+                                  unowned_alignment_pad=dict(bytes=4, reason='five-entry table padded to 8'))]
+
+
+def test_several_rodata_slots_route_compiler_blocks_in_emission_order():
+    _, _, slots = _two_slots()
+    asm = '\t.rdata\n\t.align\t2\n$LC0:\n\t.ascii\t"x"\n\t.text\nf:\n\t.rdata\n\t.align\t3\n$L9:\n\t.word\t$L1\n\t.text\n'
+    split = split_rodata_asm(asm, slots)
+    assert split.count('.section\t.rodata.sfslot0,"a"') == 1 and split.count('.section\t.rodata.sfslot1,"a"') == 1
+    assert split.index('sfslot0') < split.index('$LC0') < split.index('sfslot1') < split.index('$L9') and '.rdata' not in split
+    with pytest.raises(ValueError, match='emitted 2 read-only blocks'):
+        split_rodata_asm(asm, [dict(slots[0], blocks=2), slots[1]])
+    with pytest.raises(ValueError, match='more read-only blocks'):
+        split_rodata_asm(asm + '\t.rdata\n', slots)
+    with pytest.raises(ValueError, match='Unsupported read-only section'):
+        split_rodata_asm(asm.replace('\t.rdata\n\t.align\t3', '\t.section\t.rodata\n\t.align\t3'), slots)
+
+
+def test_several_rodata_slots_are_each_fingerprinted():
+    literals, table, slots = _two_slots()
+    function = dict(rodata_slots=slots)
+    sections = [dict(name='.rodata.slot0', address=0x80010B14, size=len(literals), data=literals, flags=2),
+                dict(name='.rodata.slot1', address=0x80010B58, size=24, data=table + bytes(4), flags=2)]
+    status = rodata_status(function, sections)
+    assert status['exact'] and [s['exact'] for s in status['slots']] == [True, True]
+    assert status['slots'][1]['unowned_alignment_pad'] == 4
+    assert not rodata_status(function, sections[:1])['exact']
+    assert not rodata_status(function, [sections[0], dict(sections[1], address=0x80010B5C)])['exact']
+    assert not rodata_status(function, [dict(sections[0], data=b'x' + literals[1:]), sections[1]])['exact']
+    with pytest.raises(ValueError, match='declared output sections'):
+        rodata_status(function, sections + [dict(sections[0], name='.rodata', address=0x80010C00)])
+
+
+def test_several_rodata_slots_link_separately_and_are_validated():
+    _, _, slots = _two_slots()
+    config = dict(text_start='0x80010000', text_end_exclusive='0x80020000',
+                  functions=[dict(name='Dispatch', address='0x80014000', rodata_slots=slots)])
+    config['text_start'] = '0x80012000'
+    script = linker_script(config, 0x80014000)
+    assert '.rodata.slot0 0x80010B14' in script and '*(.rodata.sfslot0)' in script
+    assert '.rodata.slot1 0x80010B58' in script and '*(.rodata.sfslot1)' in script
+    assert rodata_slots(dict(rodata=slots[0])) == [slots[0]] and rodata_slots({}) == []
+    for bad in [dict(rodata_slots=slots[:1]), dict(rodata_slots=slots, rodata=slots[0]),
+                dict(rodata_slots=list(reversed(slots))), dict(rodata_slots=[slots[0], dict(slots[1], address='0x80010B20')]),
+                dict(rodata_slots=[dict(slots[0], blocks=0), slots[1]]), dict(rodata_slots=[dict(slots[0], name='x'), slots[1]])]:
+        with pytest.raises(ValueError):
+            rodata_slots(bad)
+
+
+def test_matching_text_needs_every_declared_rodata_slot_verified():
+    directory = ROOT / 'config/progress/SCUS_942.40_MAIN'
+    report = json.loads((directory / 'report.json').read_text())
+    ledger = json.loads((directory / 'build.json').read_text())
+    config = read_config(ROOT / 'config/ps1_matching.json')
+    _, _, slots = _two_slots()
+    row = next(r for r in ledger['functions'] if r['exact'] and not rodata_slots(next(f for f in config['functions'] if f['name'] == r['name'])))
+    fn = next(f for f in config['functions'] if f['name'] == row['name'])
+    fn['rodata_slots'] = slots
+    row['rodata'] = dict(exact=True, slots=[dict(exact=True, compiled_size=slots[0]['size'], compiled_sha256=slots[0]['target_sha256'],
+                                                 compiled_address=slots[0]['address'])])
     with pytest.raises(ValueError, match='compiler-generated read-only data'):
         check_report(report, config, ledger)

@@ -99,6 +99,20 @@ own. Such a routine is accepted as exact only when all of these hold:
 
 `tools/matching.py` (`rodata_status`, `unowned_alignment_pad`) enforces this;
 without the flag a compiled section larger than its slot is never exact.
+
+### Several read-only slots for one routine (publisher round 10, 2026-12-13)
+
+A routine's compiler-generated read-only data normally occupies one slot (`"rodata"`). When retail
+places another routine's data between parts of it (PLAYERObjDispatch: its format string and two
+camera vectors at 0x80010B14, then sub_800246C0's 20-byte constant, then its jump table at
+0x80010B58), the row declares `"rodata_slots"` instead: two or more slots in address order, each with
+`address`, `size`, `target_sha256`, an optional reviewed `unowned_alignment_pad` and an optional
+`blocks` count (default 1). `tools/matching.py` routes the compiler's read-only blocks (each `.rdata`
+switch in the generated assembly, in emission order) to the slots (`split_rodata_asm`), links each slot
+at its own address and fingerprints every slot separately (`rodata_status`). The routine is exact only
+if its code and every slot are byte-identical; the block count must equal the declared total, so a
+changed source cannot silently move literals between slots. Probe tools (`probe_matching.py`) still
+take one slot.
 ## Embedded assets excluded from the denominators
 
 User decision 2026-12-03: embedded asset archives that are not compiled code are excluded
