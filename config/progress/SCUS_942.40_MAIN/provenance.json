@@ -1,6 +1,6 @@
 {
-  "report_sha256": "9aa3f4449e6cb534ccb50d3b22c430635f76eeb6be9aa8199f6c35de5cf27511",
-  "source_digest": "370d82e0c5edd033a298c28ddfd75ab9b124f19b4f5422724cfe06c560fb27dc",
+  "report_sha256": "16456cee2b0b455d6a01678a0819ac9d39c9f57c04b48de986bc01fa9563e8f4",
+  "source_digest": "17c80ac3c7d0e6b68c77d9fb17e8c77448d8ffb030ea8a5d7d13d2915f1ab589",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "8b2d3a543c218d29eef448287eea940616b22194aa626ecabdf669a78e217e92",
+      "inventory_sha256": "96464c90450d5c73bab49fa1ce9114ac16f988216be5f0da6627fa13288cb31d",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -19479,6 +19479,46 @@
               ]
             },
             {
+              "name": "InitUpdateModeSixLines",
+              "guest_name": "sf_InitUpdateModeSixLines",
+              "address": "0x8014d4f4",
+              "size": 172,
+              "target_sha256": "a65555d33c936c125644b1705cdad66659a68f6c1f00f2115b51f13148b7ea6a",
+              "native_source": "src/recovered/overlay_init_counterparts.c",
+              "native_body_sha256": "1db0e37b8945b9fa9b25c646471795411567a55f64dafe0ff4aecb38880af95b",
+              "guest_source": "src/xport/overlays/init/counterparts.c",
+              "guest_body_sha256": "e4dbdb71134e39131a76a03058e42ac8508aa2715d66e37400ca1b49153307ce",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_init_mode_80116984",
+                  "address": "0x80116984",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_init_scene_80116964",
+                  "address": "0x80116964",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_init_poly_80155098",
+                  "address": "0x80155098",
+                  "size": 72,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "EGSDisplayAddPoly",
+                  "address": "0x800c7bb0"
+                }
+              ]
+            },
+            {
               "name": "LevelShowBriefing",
               "guest_name": "sf_LevelShowBriefing",
               "address": "0x8014d5a0",
@@ -24607,6 +24647,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "59d2c104b9dfa16af23ba76aeacaebe0150827ac37273661f1297a481b50136f"
+    "compiler_ledger_sha256": "12d16f7c8a23324493becd589b36153dbbe16b6c8d9082d6a5fd9557e0754425"
   }
 }

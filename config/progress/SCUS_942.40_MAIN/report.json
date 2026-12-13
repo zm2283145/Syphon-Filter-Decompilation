@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 69.65675,
+    "fuzzy_match_percent": 69.67359,
     "total_code": "1021420",
-    "matched_code": "711488",
-    "matched_code_percent": 69.65675,
+    "matched_code": "711660",
+    "matched_code_percent": 69.67359,
     "total_data": "153632",
     "matched_data": "153536",
     "matched_data_percent": 99.93751,
-    "total_functions": 2833,
-    "matched_functions": 2594,
-    "matched_functions_percent": 91.56371,
-    "total_units": 2940
+    "total_functions": 2834,
+    "matched_functions": 2595,
+    "matched_functions_percent": 91.56669,
+    "total_units": 2941
   },
   "units": [
     {
@@ -90408,7 +90408,7 @@
     {
       "name": "overlays/INIT/code_0/unknown_8014D3A8",
       "measures": {
-        "total_code": "504",
+        "total_code": "332",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -90417,14 +90417,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "504",
+          "size": "332",
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "__unrecovered_code_range_INIT_8014D3A8",
-          "size": "504",
+          "size": "332",
           "metadata": {},
           "address": "0"
         }
@@ -90432,6 +90432,46 @@
       "metadata": {
         "complete": false,
         "source_path": "src/xport",
+        "progress_categories": [
+          "overlays",
+          "overlay_init"
+        ]
+      }
+    },
+    {
+      "name": "overlays/INIT/code_0/InitUpdateModeSixLines",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "172",
+        "matched_code": "172",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "172",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "InitUpdateModeSixLines",
+          "size": "172",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/overlay_init_counterparts.c",
         "progress_categories": [
           "overlays",
           "overlay_init"
@@ -113020,17 +113060,17 @@
       "id": "overlays",
       "name": "Supported overlays",
       "measures": {
-        "fuzzy_match_percent": 49.99116,
+        "fuzzy_match_percent": 50.075615,
         "total_code": "203660",
-        "matched_code": "101812",
-        "matched_code_percent": 49.99116,
+        "matched_code": "101984",
+        "matched_code_percent": 50.075615,
         "total_data": "54464",
         "matched_data": "54464",
         "matched_data_percent": 100.0,
-        "total_functions": 493,
-        "matched_functions": 445,
-        "matched_functions_percent": 90.263695,
-        "total_units": 528
+        "total_functions": 494,
+        "matched_functions": 446,
+        "matched_functions_percent": 90.2834,
+        "total_units": 529
       }
     },
     {
@@ -113068,17 +113108,17 @@
       "id": "overlay_init",
       "name": "INIT.OVL",
       "measures": {
-        "fuzzy_match_percent": 33.963406,
+        "fuzzy_match_percent": 34.48443,
         "total_code": "33012",
-        "matched_code": "11212",
-        "matched_code_percent": 33.963406,
+        "matched_code": "11384",
+        "matched_code_percent": 34.484432,
         "total_data": "3908",
         "matched_data": "3908",
         "matched_data_percent": 100.0,
-        "total_functions": 39,
-        "matched_functions": 30,
-        "matched_functions_percent": 76.92308,
-        "total_units": 41
+        "total_functions": 40,
+        "matched_functions": 31,
+        "matched_functions_percent": 77.5,
+        "total_units": 42
       }
     },
     {

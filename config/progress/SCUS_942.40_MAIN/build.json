@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "370d82e0c5edd033a298c28ddfd75ab9b124f19b4f5422724cfe06c560fb27dc",
+  "source_digest": "17c80ac3c7d0e6b68c77d9fb17e8c77448d8ffb030ea8a5d7d13d2915f1ab589",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -24345,12 +24345,12 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "370d82e0c5edd033a298c28ddfd75ab9b124f19b4f5422724cfe06c560fb27dc",
+    "source_digest": "17c80ac3c7d0e6b68c77d9fb17e8c77448d8ffb030ea8a5d7d13d2915f1ab589",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "8b2d3a543c218d29eef448287eea940616b22194aa626ecabdf669a78e217e92",
+      "inventory_sha256": "96464c90450d5c73bab49fa1ce9114ac16f988216be5f0da6627fa13288cb31d",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -43687,6 +43687,46 @@
                 {
                   "name": "ObjectTextureAnimationsHack",
                   "address": "0x80029e40"
+                }
+              ]
+            },
+            {
+              "name": "InitUpdateModeSixLines",
+              "guest_name": "sf_InitUpdateModeSixLines",
+              "address": "0x8014d4f4",
+              "size": 172,
+              "target_sha256": "a65555d33c936c125644b1705cdad66659a68f6c1f00f2115b51f13148b7ea6a",
+              "native_source": "src/recovered/overlay_init_counterparts.c",
+              "native_body_sha256": "1db0e37b8945b9fa9b25c646471795411567a55f64dafe0ff4aecb38880af95b",
+              "guest_source": "src/xport/overlays/init/counterparts.c",
+              "guest_body_sha256": "e4dbdb71134e39131a76a03058e42ac8508aa2715d66e37400ca1b49153307ce",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_init_mode_80116984",
+                  "address": "0x80116984",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_init_scene_80116964",
+                  "address": "0x80116964",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_init_poly_80155098",
+                  "address": "0x80155098",
+                  "size": 72,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "EGSDisplayAddPoly",
+                  "address": "0x800c7bb0"
                 }
               ]
             },
@@ -73460,6 +73500,78 @@
           "linked_artifact_sha256": "a538e139df32b0168b8bdd4a145bdc090a1721258442ed434097dcf5423e21ae",
           "base_artifact": "local/build/ps1/overlay-matching/INIT/InitLoadHogTextures/guest/base.elf",
           "base_artifact_sha256": "4281bc2b475ae45d53eb2ca83e965747103ec4ebfef843e31e48c3d84bd5f60d"
+        },
+        "exact": true
+      },
+      {
+        "unit": "INIT",
+        "name": "InitUpdateModeSixLines",
+        "address": "0x8014d4f4",
+        "size": 172,
+        "target_sha256": "a65555d33c936c125644b1705cdad66659a68f6c1f00f2115b51f13148b7ea6a",
+        "native": {
+          "symbol": "InitUpdateModeSixLines",
+          "source": "src/recovered/overlay_init_counterparts.c",
+          "body_sha256": "1db0e37b8945b9fa9b25c646471795411567a55f64dafe0ff4aecb38880af95b",
+          "header": "include/sf/overlay_init.h",
+          "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 172,
+          "compiled_sha256": "a65555d33c936c125644b1705cdad66659a68f6c1f00f2115b51f13148b7ea6a",
+          "exact": true,
+          "preprocessed_sha256": "575afad584e92458938148bcd777fafe3871997a3c9c2f5f8bf158375660b24b",
+          "linker_sha256": "dd776e0f42380514669a0e55d14cfb76a65e50fb216dd1f3ace50e83a86dcfde",
+          "linked_artifact": "local/build/ps1/overlay-matching/INIT/InitUpdateModeSixLines/native/function.elf",
+          "linked_artifact_sha256": "36091355f7c9ccee816f00f4c05440e5089243bbab21e24240bec85b529f02b2",
+          "base_artifact": "local/build/ps1/overlay-matching/INIT/InitUpdateModeSixLines/native/base.elf",
+          "base_artifact_sha256": "40ef3075a99f8bdf13aa313955a8bf23b7992940bf8a18d5f1f6876b36d8b136"
+        },
+        "guest": {
+          "symbol": "sf_InitUpdateModeSixLines",
+          "source": "src/xport/overlays/init/counterparts.c",
+          "body_sha256": "e4dbdb71134e39131a76a03058e42ac8508aa2715d66e37400ca1b49153307ce",
+          "header": "include/sf/overlay_init.h",
+          "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 172,
+          "compiled_sha256": "a65555d33c936c125644b1705cdad66659a68f6c1f00f2115b51f13148b7ea6a",
+          "exact": true,
+          "preprocessed_sha256": "83dd36fe14e86ecdc6bb82ab885c72da921c543007198755fcfbf3e23022f9ef",
+          "linker_sha256": "dd776e0f42380514669a0e55d14cfb76a65e50fb216dd1f3ace50e83a86dcfde",
+          "linked_artifact": "local/build/ps1/overlay-matching/INIT/InitUpdateModeSixLines/guest/function.elf",
+          "linked_artifact_sha256": "cf43561bf52905118b20cd520a1270822c8fc6d9b1bde53e1ffa68b40abab6a9",
+          "base_artifact": "local/build/ps1/overlay-matching/INIT/InitUpdateModeSixLines/guest/base.elf",
+          "base_artifact_sha256": "6c27a22a51ccb08e1d54f7b4201d368b4445e713fb68b4ac8d0eb2e49913a59d"
         },
         "exact": true
       },

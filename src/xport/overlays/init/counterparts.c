@@ -2,6 +2,32 @@
 #include "sf/overlay_init.h"
 
 #ifdef SF_PS1_MATCHING
+/* INIT 0x8014D4F4; update the three line endpoints in interface mode 6. */
+void sf_InitUpdateModeSixLines(int16_t offset)
+{
+    struct Polygon { uint32_t first; uint8_t pad[16]; uint32_t packed; };
+    extern int32_t sf_init_mode_80116984;
+    extern SfDisplayView *sf_init_scene_80116964;
+    extern struct Polygon sf_init_poly_80155098[3];
+    struct Polygon *poly;
+    uint32_t packedOffset;
+    int32_t i;
+
+    if (sf_init_mode_80116984 == 6) {
+        i = 0;
+        packedOffset = (uint16_t)(offset - 50);
+        poly = sf_init_poly_80155098;
+        do {
+            if (!poly->first)
+                EGSDisplayAddPoly(sf_init_scene_80116964, &poly->first);
+            sf_init_poly_80155098[i].packed =
+                packedOffset | ((uint32_t)(uint16_t)(i + 79) << 16);
+            ++poly;
+            ++i;
+        } while (i < 3);
+    }
+}
+
 /* INIT 0x80150E9C; message 2 for object classes 46 and 89, distinct from SWITCHObjInit. */
 void sf_InitConfigureSwitchObject(void *object, int32_t type)
 {

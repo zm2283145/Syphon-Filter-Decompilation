@@ -640,6 +640,18 @@ entry 42 selects `NPCGenDispatch`, which records the first ID even
 without terrain generators. The three rotating slots use IDs 39–41.
 Only the PARK2 Code extent counts, once across both source bodies.
 
+## US INIT mode-six lines
+
+`InitUpdateModeSixLines` (`0x8014D4F4` to `0x8014D5A0`, end exclusive,
+172 B) tests the interface mode, not the mission number. The three
+direct calls are at `0x8014D4AC`, `0x8014DEE8` and `0x8014E2C0`.
+The round 260 draft's old `0x80145098` binding was one bank too low.
+The line builder and cleanup in `game_batch64.c`, the update in
+`game_batch66.c` and `D_INIT_80155098` agree on three 24-byte records
+ending at `0x801550E0`. The update walks the tags by pointer and writes
+the indexed second endpoint at offset 20, packing both coordinates as
+16-bit values. No separate endpoint array or additional Data credit.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:

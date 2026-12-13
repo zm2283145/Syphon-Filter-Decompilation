@@ -18722,6 +18722,46 @@
             ]
           },
           {
+            "name": "InitUpdateModeSixLines",
+            "guest_name": "sf_InitUpdateModeSixLines",
+            "address": "0x8014d4f4",
+            "size": 172,
+            "target_sha256": "a65555d33c936c125644b1705cdad66659a68f6c1f00f2115b51f13148b7ea6a",
+            "native_source": "src/recovered/overlay_init_counterparts.c",
+            "native_body_sha256": "1db0e37b8945b9fa9b25c646471795411567a55f64dafe0ff4aecb38880af95b",
+            "guest_source": "src/xport/overlays/init/counterparts.c",
+            "guest_body_sha256": "e4dbdb71134e39131a76a03058e42ac8508aa2715d66e37400ca1b49153307ce",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_init_mode_80116984",
+                "address": "0x80116984",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_init_scene_80116964",
+                "address": "0x80116964",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_init_poly_80155098",
+                "address": "0x80155098",
+                "size": 72,
+                "access_width": 4
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "EGSDisplayAddPoly",
+                "address": "0x800c7bb0"
+              }
+            ]
+          },
+          {
             "name": "LevelShowBriefing",
             "guest_name": "sf_LevelShowBriefing",
             "address": "0x8014d5a0",
