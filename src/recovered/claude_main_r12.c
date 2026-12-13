@@ -244,7 +244,10 @@ int32_t SaveRestoreContinue(void)
 }
 #endif
 
-/* 0x8003F4B0: sub_8003F4B0 (prototype interface.c func_8003FA60, a static with no MAP entry; called by the target cursor update). Keeps a target cursor point within 320 units of the cursor position: when SquareRoot0 of the offset is larger it scales each component back to 320 along the same direction. Same as the prototype. Clean C; the per-component store is a small static inline helper (SfTcClampAxis, include/sf/main_a_inline.h), as the stores through a pointer parameter give the retail order (plain member stores let gcc interleave the cursor reloads: 67/97). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/interface.c, used with the author's permission) as orientation. PS1-only. */
+/* FORCED: shaping_local (publisher classification, round 8) - the per-component store goes through the AUTHORED static inline
+   SfTcClampAxis (include/sf/main_a_inline.h), which has no evidence in the original program; it only reproduces retail's
+   cursor reloads (plain stores: 67/97). The row is counted as forced C, not clean. */
+/* 0x8003F4B0: sub_8003F4B0 (prototype interface.c func_8003FA60, a static with no MAP entry; called by the target cursor update). Keeps a target cursor point within 320 units of the cursor position: when SquareRoot0 of the offset is larger it scales each component back to 320 along the same direction. Same as the prototype. FORCED (shaping_local, see the note above); the per-component store is a small authored static inline helper (SfTcClampAxis, include/sf/main_a_inline.h), as the stores through a pointer parameter give the retail order (plain member stores let gcc interleave the cursor reloads: 67/97). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/interface.c, used with the author's permission) as orientation. PS1-only. */
 #ifdef SF_PS1_MATCHING
 void sub_8003F4B0(SfTcVec *pos)
 {

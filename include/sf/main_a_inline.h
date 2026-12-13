@@ -266,6 +266,7 @@ static __inline uint8_t SfDamageGobjBlocksBlast(void *gobj)
  * component address. sub_800937DC (prototype shadow.c func_800915DC): the prototype MAX/MIN macros. sub_8008E5D4 and
  * sub_8008F8B0 (prototype pickup.c func_8008C3A4, func_8008C534): object views. */
 typedef struct SfTcVec { int32_t vx, vy, vz, pad; } SfTcVec;
+/* FORCED: shaping_local - authored helper used only to steer codegen (sub_8003F4B0 is a forced row). */
 static __inline void SfTcClampAxis(int32_t *p, int32_t center, int32_t d, int32_t dist)
 {
     *p = center + d * 320 / dist;
