@@ -353,7 +353,7 @@ barrier or keep-live, an empty `do { } while (0)`, loop or block used as a barri
 extern or alias, hand-computed offset arithmetic, a dummy call argument) is allowed as a last resort
 (owner decision, 2026-12-13). It must carry `"forced_match": [...]` in its matching row (vocabulary:
 `register_hint`, `asm_barrier`, `block_barrier`, `shaping_local`, `volatile`, `duplicate_alias`, `offset_arithmetic`,
-`dummy_argument`) and a `FORCED:` comment at its source. Forced rows are still exact and still count as
+`dummy_argument`, `scratch_call_asm`) and a `FORCED:` comment at its source. Forced rows are still exact and still count as
 compiled C bytes, but progress reports list them separately from clean C. `tools/audit_forced_matches.py`
 prints the clean, forced and assembly totals for MAIN and the overlays. It fails when a flag is malformed
 or lacks its comment, or when a row uses a detectable construct (empty asm, register asm, `volatile`, empty `do { } while (0)` or `for` loop)
@@ -395,14 +395,21 @@ The functional list contains behavior-tested names present in the report.
 Already matched routines do not add extra progress. See the
 [functional list format](https://bytematch.dev/docs/api#functional-list).
 
-### C with original inline asm (overlays)
+### C with original inline asm
 
 Some routines switch the stack to the scratchpad around calls (`lui at,0x1f80; sw sp,0(at); lui sp,0x1f80;
-ori sp,sp,0x3e0` ... `lui sp,0x1f80; lw sp,0(sp)`). C cannot produce that sequence, so the original used
-inline asm there (orchestrator ruling 2026-12-13). An overlay row may emit exactly those instructions through
-`SF_SPAD_STACK_ENTER()` / `SF_SPAD_STACK_LEAVE()` / `SF_SPAD_STACK_LEAVE_WAIT()` (`include/sf/psx_inline.h`), with
-everything else in C, when the row carries `"original_inline_asm": "scratchpad_stack_switch"` and
-`"original_inline_asm_ranges"` (the retail `[start, end)` addresses of the asm instructions) and arrives in its own
-commit. `tools/audit_forced_matches.py` rejects any other instruction-emitting inline asm in overlay rows and
-reports these rows on their own line, "C with original inline asm": not clean C, not forced C, not hand-written
-asm routines.
+ori sp,sp,0x3e0` ... `lui sp,0x1f80; lw sp,0(sp)`). C cannot move `$sp`, so the original used inline asm for
+those instructions (orchestrator ruling 2026-12-13; the ground is that C cannot express it, not any recovered
+original header). A MAIN or overlay row may emit exactly those instructions through `SF_SPAD_STACK_ENTER()` /
+`SF_SPAD_STACK_LEAVE()` / `SF_SPAD_STACK_LEAVE_WAIT()` (`include/sf/psx_inline.h`) or an equivalent template,
+with everything else in C, when the row carries `"original_inline_asm": "scratchpad_stack_switch"` and
+`"original_inline_asm_ranges"` (the retail `[start, end)` span of each switched region, from the switch to its restore) and arrives in its own
+commit. These rows are reported on their own line, "C with original inline asm": not clean C, not forced C, not
+hand-written asm routines.
+
+Putting the argument moves and the `jal` inside the asm as well (`SF_SPAD_CALL0/CALL1/CALL0_WAIT`) is not
+original inline asm: such a row is forced (`"forced_match": [..., "scratch_call_asm"]`, a `FORCED:` comment, its own
+commit) and counted as forced C. `tools/audit_forced_matches.py` checks every asm template in a row instruction by
+instruction against its declaration and rejects any other instruction-emitting inline asm. The 22 MAIN rows
+(13,320 bytes) that already used such inline asm before the ruling are listed in
+`config/inline_asm_grandfathered.json` and are not relabelled.

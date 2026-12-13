@@ -1917,3 +1917,48 @@ void sf_GameCameraScrimInit(void)
     }
     sf_iscrim_GameCameraSetScrimFR(0);
 }
+
+/* INIT 0x8014D3A8; prototype SIPHON.MAP name LevelLoadCallback (prototype init/init.c) (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Periodic callback while the level loads: ticks, text update, the interface animation and the display sort on the scratchpad stack, and the mode-six loading lines percentage. ORIGINAL INLINE ASM (orchestrator ruling 2026-12-13): the two scratchpad stack switches (retail 0x8014D40C-0x8014D42C and 0x8014D4B4-0x8014D4DC: lui at,0x1F80; sw sp,0(at); lui sp,0x1F80; ori sp,sp,0x3E0 ... lui sp,0x1F80; lw sp,0(sp)) cannot be produced by C and are written as inline asm (SPAD_ENTER/SPAD_LEAVE); everything else is C. Evidence: C cannot move $sp (the asm macro names follow the UnfilteredSyphon reconstruction header include/scratch.h, which is not prototype source). The percentage division carries the div traps (reviewed --expand-div flag). */
+void sf_LevelLoadCallback(void)
+{
+    extern sint32 sf_llcb_busy_801546F8;
+    extern sint32 sf_llcb_ticks_801546A0;
+    extern sint32 sf_llcb_gSystemTick;
+    extern sint32 sf_llcb_mode_80116984;
+    extern sint16 sf_llcb_level_80130C88;
+    extern uint32 sf_llcb_counts_801546A4[20];
+    extern void sf_llcb_TextUpdate(void);
+    extern void sf_llcb_InterfaceAnimate(void);
+    extern void sf_llcb_InitUpdateModeSixLines(sint32 percent);
+    extern void sf_llcb_EGSDisplaySort(sint32 a, sint32 b);
+/* ORIGINAL INLINE ASM: the original switches to the scratchpad stack (0x1F8003E0, real $sp saved at 0x1F800000) around these calls. */
+#define SPAD_ENTER() __asm__(".set noat\n\tlui $1, 0x1F80\n\tsw $29, 0($1)\n\t.set at\n\tlui $29, 0x1F80\n\tori $29, $29, 0x3E0")
+#define SPAD_LEAVE() __asm__("lui $29, 0x1F80\n\tlw $29, 0($29)")
+    sint32 percent;
+    uint32 count;
+
+    if (sf_llcb_busy_801546F8 == 0) {
+        sf_llcb_busy_801546F8 = 1;
+        sf_llcb_ticks_801546A0++;
+        sf_llcb_gSystemTick++;
+        sf_llcb_TextUpdate();
+        if (sf_llcb_mode_80116984 == 9) {
+            SPAD_ENTER();
+            sf_llcb_InterfaceAnimate();
+            SPAD_LEAVE();
+        }
+        count = sf_llcb_counts_801546A4[sf_llcb_level_80130C88];
+        if (sf_llcb_ticks_801546A0 <= count + 1) {
+            percent = sf_llcb_ticks_801546A0 * 100 / (sint32)count;
+            if (percent <= 100) {
+                sf_llcb_InitUpdateModeSixLines(percent);
+            }
+            SPAD_ENTER();
+            sf_llcb_EGSDisplaySort(1, 0x7FFFFFFF);
+            SPAD_LEAVE();
+        }
+        sf_llcb_busy_801546F8 = 0;
+    }
+#undef SPAD_ENTER
+#undef SPAD_LEAVE
+}
