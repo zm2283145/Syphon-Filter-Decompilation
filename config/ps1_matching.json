@@ -17954,6 +17954,45 @@
         "--expand-div",
         "--absolute-externs=gPlayerOffset,mGrenadeGobj,gCamera"
       ]
+    },
+    {
+      "name": "sub_8002337C",
+      "address": "0x8002337C",
+      "size": 3604,
+      "target_sha256": "ac41e1723d352cf2d1021ae642431e03c40cb744744c7d9b83e234fdbf1dfc71",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,SfByte_80116B7C,gCurrentWeapon,gCASJoystickGobjID,HANGpc,particleTaserState,gSniperMode,gSystemState,SfByte_80116925,SfUseInfoTarget,gPlayerOnFireFlag,SfByte_80116B70,gameObjectsModelInfo,gCamera,SfByte_80116B32,gPlayerRadioFlag,gPlayerFlashlight,gSysInfo,mShootInfo"
+      ],
+      "rodata": {
+        "address": "0x80010B58",
+        "size": 172,
+        "unowned_alignment_pad": {
+          "bytes": 4,
+          "reason": "gcc 2.7.2 rounds the 43-entry (172-byte) jump table of the message switch up to 8 bytes; retail places PlayerEdgeGrabCASAnimCB's table at +172+4 (0x80010C08), the 4 zero bytes are not owned by this slot"
+        },
+        "target_sha256": "13d6b670d901dcfe85c43cab59da87ac81f8fbfa4c79999e1376996b9ecbc95a"
+      }
+    },
+    {
+      "name": "sub_80046A74",
+      "address": "0x80046A74",
+      "size": 3676,
+      "target_sha256": "af9cb8462b6be7d8b8c516c45389e60fe26663b74f42b08e00fac9e2fd2a16a5",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,gameObjectsModelInfo,particleTaserState,gSniperMode,gSniperBonesHit,SfWord_80115EA4,gCamera,gObjPlayer"
+      ],
+      "rodata": {
+        "address": "0x80011F10",
+        "size": 16,
+        "target_sha256": "aeceedc2904996deeee3387a0d9c9517d978ffa0d53684e05d9239b0adc8b2c4"
+      }
     }
   ],
   "external_functions": [
@@ -19498,10 +19537,6 @@
       "status": "Existing retail address alias of the matched ParticleIsNPCOnFire; no additional function credit."
     },
     {
-      "name": "sub_80046A74",
-      "address": "0x80046A74"
-    },
-    {
       "name": "sub_80024190",
       "address": "0x80024190",
       "status": "Existing retail address alias of the matched iPlayerFlashlightChangeState; no additional function credit."
@@ -19952,6 +19987,21 @@
       "name": "sub_8003EE3C",
       "address": "0x8003EE3C",
       "identity_evidence": "Retail inventory start; target cursor sibling of sub_8003E984 (prototype interface.c func_8003EF48 family), called by sub_8003F634 for cursor mode 2 with (pos, fresh, size); body not reconstructed"
+    },
+    {
+      "name": "__floatsidf",
+      "address": "0x800FEFE4",
+      "identity_evidence": "libgcc int-to-double libcall emitted by gcc for WeaponTaser's double comparisons; SIPHON.MAP __floatsidf 0x800F8FB4 (+0x6030 shift as __gedf2)"
+    },
+    {
+      "name": "__eqdf2",
+      "address": "0x800FEDD4",
+      "identity_evidence": "libgcc double equality libcall emitted by gcc for WeaponTaser's tick == 30.0 / 45.0 tests (result tested bnez -> not equal); retail-only libgcc module just before __floatsidf"
+    },
+    {
+      "name": "__gedf2",
+      "address": "0x800FF1A4",
+      "identity_evidence": "SIPHON.MAP __gedf2 0x800F9174 (+0x6030, same shift as __floatsidf); libcall for WeaponTaser's tick >= 30.0 test"
     }
   ],
   "global_pointer": "0x80115C68",
