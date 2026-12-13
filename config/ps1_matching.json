@@ -18219,6 +18219,21 @@
       "forced_match": [
         "asm_barrier"
       ]
+    },
+    {
+      "name": "sub_80027094",
+      "address": "0x80027094",
+      "size": 1264,
+      "target_sha256": "8ac0aa9b46fd33f0fc9c7c666c838fc1571d91cf5a550691a5b3cf7b2d8ae66d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "forced_match": [
+        "shaping_local"
+      ]
     }
   ],
   "external_functions": [
@@ -20029,10 +20044,6 @@
       "name": "NPCActivate",
       "address": "0x800659B8",
       "status": "Exact US retail implementation; existing link binding retained."
-    },
-    {
-      "name": "sub_80027094",
-      "address": "0x80027094"
     },
     {
       "name": "sub_80076380",

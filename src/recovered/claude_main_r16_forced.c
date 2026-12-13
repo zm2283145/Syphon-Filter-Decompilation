@@ -89,3 +89,111 @@ int32_t sub_80020258(void)
     return 1;
 }
 #endif
+
+/* 0x80027094: sub_80027094 (retail-only weapon arc helper called by sub_80027584, the prototype WeaponThrowGrenade). Ballistic launch velocity from from to to: flat distance by EGSMath_VectorModulus, straight up (sqrt(2 g dy)) when the distance is 0, else the pitch from the XZ-plane angle plus the scaled pitch argument clamped to minAngle..1023; a flat shot solves the speed directly, otherwise tan = sin/cos and t = g d^2 / (2 (dy - d tan)) (split into two forms for large d), vy = sqrt(t tan^2) with the sign of tan and speed = vy / tan; the velocity is the flat direction times speed with vy. Each arm of the distance test writes the whole div/mul/mul/sqrt chain: retail cross-jumps their tails. FORCED (1 construct, shaping_local): the temporary t lives in the address-taken angle struct (aim.t) so every intermediate is stored to the frame as in retail; a plain local t gives 224/316 (local/proto/cand/r16c05.c). Borderline (listed): the duplicated chain in both arms. PS1-only. */
+#ifdef SF_PS1_MATCHING
+void sub_80027094(void *fromPoint, void *toPoint, int32_t pitch, int32_t minAngle, void *velocity)
+{
+    typedef struct SfGaVec { int32_t vx, vy, vz, pad; } SfGaVec;
+    typedef struct SfGaArc { int32_t dist; int32_t dy; int32_t zero; int32_t pad0C; int32_t speed; int32_t vy; int32_t pad18[2]; } SfGaArc;
+    typedef struct SfGaAim { int32_t angle; int32_t t; } SfGaAim;
+    extern void sfGaModulus_(SfGaVec *v, int32_t *out) __asm__("EGSMath_VectorModulus");
+    extern int32_t sfGaSqrt_(int32_t v) __asm__("SquareRoot12");
+    extern void sfGaAngle_(SfGaVec *v, int32_t *out) __asm__("EGSGeometryINT_VectorGetAngleFromXZPlane");
+    extern int32_t sfGaSin_(int32_t a) __asm__("sf_rsin");
+    extern int32_t sfGaCos_(int32_t a) __asm__("sub_800EA474");
+    extern int32_t sfGaDiv_(int32_t a, int32_t b) __asm__("EGSMathFIXDiv");
+    extern int32_t sfGaMul_(int32_t a, int32_t b) __asm__("EGSMathFIXMul");
+    extern void sfGaNormal_(SfGaVec *in, SfGaVec *out) __asm__("GTEMath_VectorNormal");
+#define from ((SfGaVec *)fromPoint)
+#define to ((SfGaVec *)toPoint)
+#define vel ((SfGaVec *)velocity)
+#define GRAVITY -0x2916
+#define FIX(x) ((x) >= 0 ? (x) >> 12 : -(-(x) >> 12))
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+#define MIN(a, b) ((a) > (b) ? (b) : (a))
+    SfGaVec delta;
+    SfGaArc arc;
+    SfGaVec dir;
+    SfGaVec flat;
+    /* FORCED: shaping_local - the arc temporary t is grouped with the address-taken angle (aim) so it lives in the
+       frame (sp+100) and every intermediate is stored there as in retail; a plain local t gives 224/316 (r16c05). */
+    SfGaAim aim;
+    int32_t tanv;
+    int32_t den;
+
+    delta.vx = to->vx - from->vx;
+    delta.vy = to->vy - from->vy;
+    delta.vz = to->vz - from->vz;
+    flat = delta;
+    flat.vy = 0;
+    sfGaModulus_(&flat, &arc.dist);
+    arc.dy = delta.vy;
+    arc.zero = 0;
+    if (arc.dist == 0) {
+        arc.speed = 0;
+        if (arc.dy > 0) {
+            arc.vy = sfGaSqrt_(arc.dy * -GRAVITY * 2);
+        } else {
+            arc.vy = 0;
+        }
+    } else {
+        sfGaAngle_(&delta, &aim.angle);
+        aim.angle = -aim.angle;
+        if (aim.angle > 0) {
+            pitch = MAX(FIX(pitch * (1024 - aim.angle)), 0);
+        } else {
+            pitch = MAX(FIX(pitch << 10), 0);
+        }
+        aim.angle += MAX(pitch, 0);
+        aim.angle = minAngle < aim.angle ? aim.angle : minAngle;
+        aim.angle = MAX(MIN(aim.angle, 1023), -1023);
+        if (aim.angle == 0) {
+            arc.vy = 0;
+            if (arc.dist * arc.dist <= 0x31D8C) {
+                arc.speed = sfGaSqrt_((arc.dist * GRAVITY) * arc.dist / (arc.dy * 2));
+            } else {
+                arc.speed = sfGaSqrt_(arc.dist * GRAVITY / (arc.dy * 2) * arc.dist);
+            }
+        } else {
+            tanv = sfGaDiv_(sfGaSin_(aim.angle), sfGaCos_(aim.angle));
+            den = ((arc.dy << 12) - arc.dist * tanv) * 2;
+            if (den >= 0) {
+                den = -1;
+            }
+            if (arc.dist * arc.dist <= 0x31D8C) {
+                aim.t = (arc.dist * GRAVITY) * arc.dist;
+                aim.t = sfGaDiv_(aim.t, den);
+                aim.t = sfGaMul_(aim.t, tanv);
+                aim.t = sfGaMul_(aim.t, tanv);
+                arc.vy = sfGaSqrt_(aim.t);
+            } else {
+                aim.t = arc.dist * GRAVITY;
+                aim.t = sfGaDiv_(aim.t, den);
+                aim.t *= arc.dist;
+                aim.t = sfGaMul_(aim.t, tanv);
+                aim.t = sfGaMul_(aim.t, tanv);
+                arc.vy = sfGaSqrt_(aim.t);
+            }
+            if (tanv < 0) {
+                arc.vy = -arc.vy;
+            }
+            arc.speed = sfGaDiv_(arc.vy, tanv);
+        }
+    }
+    dir = delta;
+    dir.vy = 0;
+    sfGaNormal_(&dir, &dir);
+    vel->vx = sfGaMul_(dir.vx, arc.speed);
+    vel->vy = sfGaMul_(dir.vy, arc.speed);
+    vel->vz = sfGaMul_(dir.vz, arc.speed);
+    vel->vy = arc.vy;
+#undef from
+#undef to
+#undef vel
+#undef GRAVITY
+#undef FIX
+#undef MAX
+#undef MIN
+}
+#endif
