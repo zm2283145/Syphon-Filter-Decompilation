@@ -357,6 +357,8 @@ int32_t sub_800C973C(uint8_t run, int32_t tick)
                         SfEdImage *lv; /* FORCED: duplicate-alias local - second name for img (retail keeps a copy in s7 for the in-loop mark reload; without it movie is not spilled, 3744 B) */
 
                         mark = img->mark;
+                        /* FORCED: block_barrier - the loop is written as a guarded do-while so the alias copy lv = img sits in the guard
+                           (publisher round 10: the for form leaves the copy in a filled delay slot and does not match). */
                         if (p < img->end) {
                             lv = img;
                             do {
