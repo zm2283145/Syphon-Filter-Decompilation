@@ -21,7 +21,6 @@ import subprocess
 
 from regional_lib import BUILD, FUNCTIONS, INVENTORY, ROOT, load_versions, read_json, sha, write_json
 from matching import source_bodies
-from matching_config import read_config
 
 US_CONFIG = ROOT / 'config/ps1_matching.json'
 US_EXE = ROOT / 'analysis/retail-1.0/extracted/SCUS_942.40'
@@ -286,7 +285,7 @@ def main(argv=None):
     parser.add_argument('--version', action='append')
     parser.add_argument('--prune', action='store_true', help='Keep only rows match_regional.py rebuilt exactly')
     args = parser.parse_args(argv)
-    us = read_config(US_CONFIG)
+    us = read_json(US_CONFIG)
     bodies = source_bodies()
     for version in load_versions(args.version):
         path = FUNCTIONS / (version['version'] + '.json')
