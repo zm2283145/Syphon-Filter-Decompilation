@@ -341,7 +341,7 @@ def check_scoped_report(report, config, root, core_units, core_slots, exact_name
         category = next(c for c in categories if c['id'] == identity['id'])
         if category.get('name') != identity['name']:
             raise ValueError('Objdiff category name differs from supported scope')
-        selected = (core_units if identity['id'] == 'core' else data_units if identity['id'] == 'main_data'
+        selected = (core_units + data_units if identity['id'] == 'core' else data_units if identity['id'] == 'main_data'
                     else [u for u in core_units if 'sdk' in u['metadata']['progress_categories']] if identity['id'] == 'sdk'
                     else [u for u in core_units if 'main_asm' in u['metadata']['progress_categories']] if identity['id'] == 'main_asm'
                     else [u for u in extra if identity['id'] in u['metadata']['progress_categories']])
@@ -351,8 +351,8 @@ def check_scoped_report(report, config, root, core_units, core_slots, exact_name
                 if key != 'total_units':
                     expected_measures[key] += int(unit.get('measures', {}).get(key, 0))
         if identity['id'] == 'core':
-            expected_measures.update(total_code=core_code_size(config), total_data=0,
-                                     matched_code=expected_matched, matched_data=0,
+            expected_measures.update(total_code=core_code_size(config), total_data=data_total,
+                                     matched_code=expected_matched, matched_data=data_matched,
                                      total_functions=len(core_slots), matched_functions=len(exact_names))
         actual = category.get('measures', {})
         if any(int(actual.get(key, 0)) != value for key, value in expected_measures.items()):

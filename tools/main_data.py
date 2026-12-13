@@ -24,6 +24,9 @@ HASH = re.compile(r'[0-9a-f]{64}\Z')
 NAME = re.compile(r'[A-Za-z_][A-Za-z_0-9]*\Z')
 SECTIONS = {'.rdata': 'rodata', '.data': 'data', '.sdata': 'data'}
 DATA_CATEGORY = dict(id='main_data', name='Main executable data')
+# Main data units also belong to 'core' (the Main executable), so its default ByteMatch view carries the
+# executable's Data measure beside its Code measure; objdiff keeps the two denominators separate.
+DATA_UNIT_CATEGORIES = ['core', 'main_data']
 SDK_CATEGORY = dict(id='sdk', name='Sony PsyQ SDK library code (main executable)')
 
 
@@ -214,7 +217,7 @@ def build_data_units(spec, image, build, root=ROOT, data_ledger=None):
         write_data_elf(target, unit, content)
         record = dict(name=unit['name'], target_path=target.relative_to(root).as_posix(),
                       metadata=dict(source_path=unit.get('source_path', 'src/xport'), complete=False,
-                                    progress_categories=['main_data']))
+                                    progress_categories=list(DATA_UNIT_CATEGORIES)))
         if unit['recovered']:
             compiled = b''
             for name in unit['objects']:
@@ -250,7 +253,7 @@ def check_data_report(report, spec, data_ledger=None):
         spec_unit = expected[unit['name']]
         measures = unit.get('measures', {})
         if (unit.get('metadata', {}).get('complete') is not False
-                or unit['metadata'].get('progress_categories') != ['main_data']):
+                or unit['metadata'].get('progress_categories') != DATA_UNIT_CATEGORIES):
             raise ValueError('Main data unit has invalid completion/category metadata')
         if int(measures.get('total_data', 0)) != spec_unit['size'] or int(measures.get('total_code', 0)):
             raise ValueError('Objdiff main data denominator differs from the data inventory')

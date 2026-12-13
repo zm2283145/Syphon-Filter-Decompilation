@@ -43,7 +43,7 @@ def data_report(units, matched=None):
     matched = matched or {}
     return dict(units=[dict(name=u['name'], measures=dict(total_data=str(u['size']),
                                                           matched_data=str(matched.get(u['name'], 0))),
-                            metadata=dict(complete=False, progress_categories=['main_data']))
+                            metadata=dict(complete=False, progress_categories=['core', 'main_data']))
                        for u in units])
 
 
