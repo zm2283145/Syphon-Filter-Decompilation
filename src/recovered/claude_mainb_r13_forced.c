@@ -122,3 +122,72 @@ int EGSGeometryINT_PointProjectOnFacePlaneAlongY(void *point, void *face_view, u
 #undef face
 }
 #endif
+
+/* 0x800E2004: EGSGeometryINT_PointProjectOnPlaneAlongY (SIPHON.MAP name; prototype egsgeom.c). Projects a point onto a plane (point + normal) along Y: picks the dominant normal axis (|n| max) to build two in-plane edge vectors, the 2x2 determinant n.vx and the two cross terms, then *y = o.vy + (n.vy * e0.vy + n.vz * e1.vy) / n.vx and *ok = 1 when n.vx != 0, else *ok = 0; returns 0. FORCED (duplicate_alias + shaping_local, 3 constructs, as in the prototype reconstruction): n.vx and n.vz are written through an int32_t view of n and n.vy through a pointer local, so the scheduler keeps retail's store order and registers. Natural best 115/156 words. Note: the sibling 0x800E1C18 is HELD by the owner for an aliased store; this row is delivered FORCED and flags the same family for the owner's decision. Point and face are block-scope struct views through #defines over the parameters (borderline, MAIN convention). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/egsgeom.c, used with the author's permission) as orientation. PS1-only. */
+#ifdef SF_PS1_MATCHING
+int EGSGeometryINT_PointProjectOnPlaneAlongY(void *point, void *plane_view, uint8_t *ok, int32_t *y)
+{
+    typedef struct { int32_t vx, vy, vz, pad; } GeoVector;
+    typedef struct { GeoVector point; GeoVector normal; } GeoPlane;
+#define p ((GeoVector *)point)
+#define plane ((GeoPlane *)plane_view)
+#define ABS(x) ((x) >= 0 ? (x) : -(x))
+#define MAX(a, b) ((a) < (b) ? (b) : (a))
+    GeoVector o;
+    GeoVector e0;
+    GeoVector e1;
+    GeoVector n;
+    int32_t ax, ay, az, max;
+    uint8_t hit;
+
+    o = plane->point;
+    n = plane->normal;
+    ax = ABS(n.vx);
+    ay = ABS(n.vy);
+    az = ABS(n.vz);
+    max = MAX(ax, MAX(ay, az));
+    if (max == ax) {
+        e0.vz = 0;
+        e1.vy = 0;
+        e0.vx = -n.vy;
+        e0.vy = n.vx;
+        e1.vx = -n.vz;
+        e1.vz = n.vx;
+    } else if (max == ay) {
+        e0.vx = 0;
+        e1.vz = 0;
+        e0.vy = -n.vz;
+        e0.vz = n.vy;
+        e1.vx = n.vy;
+        e1.vy = -n.vx;
+    } else {
+        e0.vy = 0;
+        e1.vx = 0;
+        e0.vx = n.vz;
+        e0.vz = -n.vx;
+        e1.vy = n.vz;
+        e1.vz = -n.vy;
+    }
+    /* FORCED: duplicate_alias - n.vx and n.vz are written through an int32_t view of n, and shaping_local q - n.vy is written through
+     * a pointer local (a plain, not in-struct store), so sched keeps retail's store order and registers. Natural form (n.vx/n.vy/n.vz =): 115/156 words. */
+    ((int32_t *)&n)[0] = e1.vx * e0.vz - e1.vz * e0.vx;
+    {
+        int32_t *q = &n.vy;
+
+        *q = (p->vz - o.vz) * e1.vx - (p->vx - o.vx) * e1.vz;
+    }
+    ((int32_t *)&n)[2] = (p->vx - o.vx) * e0.vz - (p->vz - o.vz) * e0.vx;
+    if (n.vx != 0) {
+        *y = o.vy + (n.vy * e0.vy + n.vz * e1.vy) / n.vx;
+        hit = 1;
+    } else {
+        hit = 0;
+    }
+    *ok = hit;
+    return 0;
+#undef p
+#undef plane
+#undef ABS
+#undef MAX
+}
+#endif
