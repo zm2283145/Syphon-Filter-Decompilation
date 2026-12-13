@@ -658,6 +658,173 @@ void TRAIN3ObjDispatch(void *message)
     }
 }
 
+/* SUBWAY3 0x80147F08; authored name (guess; no SIPHON.MAP entry, SUBWAY3 is not in the prototype). Returns whether Aramov may cross: the last car of the train must be on Aramov's side of the dividing line (dot product with the line normal) and either not be the car nearest to Aramov, or be within 0x140 of the given point (fuzzy XZ distance). The side flag is a separate signed char like the retail move-based test. */
+uint8 Subway3AramovNearTrain(sint32 train, void *point)
+{
+    struct SfS3Vec { sint32 vx; sint32 vy; sint32 vz; };
+    struct SfS3Frame { uint8 opaque00[20]; struct SfS3Vec pos; };
+    struct SfS3Anim { uint8 opaque00[12]; struct SfS3Frame *frame; };
+    struct SfS3Car { uint8 opaque00[8]; struct SfS3Anim *anim; };
+    struct SfS3Object { uint8 opaque00[52]; struct SfS3Car *gobj_34; uint8 opaque38[20]; };
+    extern uint16 sf_subway3_car_ids_80148CB4[2][5];
+    extern uint8 sf_subway3_car_counts_80148CCC[2];
+    extern void *sf_s3near_aramov_80148B7C;
+    extern struct SfS3Vec sf_subway3_line_origin_80148B0C, sf_subway3_line_normal_80148B6C;
+    extern void sf_subway3_GetFuzzyXZDistance(struct SfS3Vec *a, void *b, sint32 *distance);
+    void *Subway3NearestCar(sint32 train, void *object);
+    void Subway3AramovNextPoint(void *object);
+    struct SfS3Vec next, pos;
+    sint32 dist;
+    struct SfS3Car *last;
+    uint8 ret;
+    sint8 side;
+
+    last = ((struct SfS3Object *)gameObjectsInfo)[sf_subway3_car_ids_80148CB4[train][sf_subway3_car_counts_80148CCC[train] - 1]].gobj_34;
+    pos.vx = last->anim->frame->pos.vx;
+    pos.vy = last->anim->frame->pos.vy;
+    pos.vz = last->anim->frame->pos.vz;
+    pos.vy = -pos.vy;
+    Subway3AramovNextPoint(&next);
+    side = (next.vx - sf_subway3_line_origin_80148B0C.vx) * sf_subway3_line_normal_80148B6C.vx
+           + (next.vz - sf_subway3_line_origin_80148B0C.vz) * sf_subway3_line_normal_80148B6C.vz < 0;
+    if ((train == 0 && side) || (train == 1 && !side))
+        return 0;
+    ret = last != Subway3NearestCar(train, sf_s3near_aramov_80148B7C);
+    if (!ret) {
+        sf_subway3_GetFuzzyXZDistance(&pos, point, &dist);
+        ret = dist < 0x140;
+    }
+    return ret;
+}
+
+/* SUBWAY3 0x801480AC; authored name (guess; no SIPHON.MAP entry). Aramov per-frame AI: random XA taunt, the escape box test (stops when inside or dead), which side of the platform line he is on and whether he has left the path corridor, then the train logic: when he crosses sides (or waits) clear and reset the trains or wait for the near train, otherwise stop the chase near a train or when the player is far (sniper mode forces the near case). FORCED (duplicate_alias): see the comment in the body. */
+void Subway3AramovUpdate(void)
+{
+    struct SfS3Path { uint8 count : 2; uint8 current : 2; uint8 stopped : 1; uint8 reverse : 1; uint8 nearTrain : 1; uint8 shaking : 1; };
+    struct SfS3State { sint8 side : 2; uint8 waits : 1; uint8 inBox : 1; uint8 rest : 4; };
+    struct SfS3Vec { sint32 vx, vy, vz, pad; };
+    struct SfS3Health { uint8 pad00[8]; sint16 health; };
+    struct SfS3Npc { uint8 pad00[32]; uint32 flags; uint8 pad24[8]; sint16 distance; uint8 pad2E[6]; sint16 unk34; };
+    struct SfS3Move { struct SfS3Vec pos; };
+    struct SfS3Rt { uint8 flags0; uint8 pad01; sint16 id; uint8 pad04[8]; struct SfS3Move *move; uint8 pad10[8]; struct SfS3Health *healthInfo;
+        struct SfS3Npc *npc; };
+    struct SfS3Object { uint8 pad00[52]; struct SfS3Rt *runtime; uint8 tail[20]; };
+    extern struct SfS3Rt *sf_s3ai_aramov_80148B7C;
+    extern struct SfS3State sf_s3ai_state_80148B80[];
+    extern struct SfS3Path sf_s3ai_path_80148CD0[];
+    extern uint8 sf_s3ai_xa_80148AA0[];
+    extern uint8 sf_s3ai_box_80148AEC[];
+    extern struct SfS3Vec sf_s3ai_points_80148B0C[5];
+    extern struct SfS3Vec sf_s3ai_normal_80148B6C;
+    /* FORCED: duplicate_alias - a second scalar view of the line normal's vx word (same address as sf_s3ai_normal_80148B6C.vx), used by the
+       line 1-4 tests, so CSE reloads vx in the side branches like retail while keeping vz in a register. Best natural form: 1380/1388 bytes. */
+    extern sint32 sf_s3ai_normalvx_80148B6C;
+    extern struct SfS3Rt *sf_s3ai_gObjPlayer;
+    extern struct SfS3Object *sf_s3ai_gameObjectsInfo;
+    extern sint32 sf_s3ai_gSniperMode;
+    extern uint16 sf_s3ai_carids_80148CB4[2][5];
+    extern sint32 sf_s3ai_rand(void);
+    extern void sf_s3ai_XA(void *list, struct SfS3Rt *rt);
+    extern void sf_s3ai_IsIntersectXZPoint2UnrotBox(struct SfS3Vec *p, void *box, sint32 a, uint8 *out);
+    extern uint8 sf_s3ai_TrainCarsClear(sint32 train);
+    extern void sf_s3ai_TrainReset(sint32 train);
+    extern void sf_s3ai_TrainPlace(sint32 train, uint8 notify);
+    extern uint8 Subway3AramovNearTrain(sint32 train, void *point);
+    extern void sf_s3ai_NPCSetChaseStopFlag(sint16 id, sint32 stop);
+#define LINE_SIDE2(p, n) (((p).vx - sf_s3ai_points_80148B0C[n].vx) * sf_s3ai_normalvx_80148B6C \
+    + ((p).vz - sf_s3ai_points_80148B0C[n].vz) * sf_s3ai_normal_80148B6C.vz)
+#define LINE_SIDE(p, n) (((p).vx - sf_s3ai_points_80148B0C[n].vx) * sf_s3ai_normal_80148B6C.vx \
+    + ((p).vz - sf_s3ai_points_80148B0C[n].vz) * sf_s3ai_normal_80148B6C.vz)
+    struct SfS3Vec pos;
+    struct SfS3Vec player;
+    uint8 out;
+    uint8 side;
+    sint32 train;
+    sint32 other;
+    uint8 far;
+
+    if (sf_s3ai_aramov_80148B7C->healthInfo->health > 0 && !(sf_s3ai_rand() & 0xFF)) {
+        sf_s3ai_XA(sf_s3ai_xa_80148AA0, sf_s3ai_aramov_80148B7C);
+    }
+    if (sf_s3ai_state_80148B80->inBox) {
+        return;
+    }
+    if (sf_s3ai_aramov_80148B7C->healthInfo->health > 0) {
+        if (sf_s3ai_aramov_80148B7C->move != 0) {
+            pos = sf_s3ai_aramov_80148B7C->move->pos;
+            sf_s3ai_IsIntersectXZPoint2UnrotBox(&pos, sf_s3ai_box_80148AEC, 0, &out);
+        } else {
+            out = 0;
+        }
+    } else {
+        out = 1;
+    }
+    sf_s3ai_state_80148B80->inBox = out;
+    sf_s3ai_path_80148CD0->reverse = out;
+    if (sf_s3ai_state_80148B80->inBox) {
+        return;
+    }
+    player = sf_s3ai_gObjPlayer->move->pos;
+    sf_s3ai_aramov_80148B7C->npc->unk34 = 0x7FFF;
+    side = sf_s3ai_state_80148B80->side;
+    sf_s3ai_state_80148B80->side = (uint32)LINE_SIDE(pos, 0) >> 31;
+    if (sf_s3ai_state_80148B80->side) {
+        if (LINE_SIDE2(pos, 1) > 0) {
+            sf_s3ai_path_80148CD0->reverse = 1;
+        } else if (LINE_SIDE2(pos, 2) <= 0) {
+            sf_s3ai_path_80148CD0->reverse = 1;
+        } else {
+            sf_s3ai_path_80148CD0->reverse = 0;
+        }
+    } else {
+        if (LINE_SIDE2(pos, 3) < 0) {
+            sf_s3ai_path_80148CD0->reverse = 1;
+        } else if (LINE_SIDE2(pos, 4) >= 0) {
+            sf_s3ai_path_80148CD0->reverse = 1;
+        } else {
+            sf_s3ai_path_80148CD0->reverse = 0;
+        }
+    }
+    if (side != sf_s3ai_state_80148B80->side || sf_s3ai_state_80148B80->waits) {
+        if (sf_s3ai_state_80148B80->side) {
+            train = 1;
+            other = 0;
+        } else {
+            train = 0;
+            other = 1;
+        }
+        if (sf_s3ai_TrainCarsClear(train)) {
+            sf_s3ai_TrainReset(train);
+            if (!(sf_s3ai_gameObjectsInfo[sf_s3ai_carids_80148CB4[other][0]].runtime->flags0 & 8)) {
+                sf_s3ai_TrainPlace(other, 1);
+            }
+            if (sf_s3ai_state_80148B80->waits) {
+                sf_s3ai_state_80148B80->waits = 0;
+                sf_s3ai_NPCSetChaseStopFlag(sf_s3ai_aramov_80148B7C->id, 0);
+            }
+        } else {
+            far = Subway3AramovNearTrain(train, &pos);
+            sf_s3ai_state_80148B80->side = side;
+            sf_s3ai_state_80148B80->waits = far;
+            sf_s3ai_NPCSetChaseStopFlag(sf_s3ai_aramov_80148B7C->id, far);
+        }
+    } else if (sf_s3ai_path_80148CD0->reverse || (sf_s3ai_aramov_80148B7C->npc->flags & 0x80000)) {
+        train = sf_s3ai_state_80148B80->side == 0;
+        if (sf_s3ai_TrainCarsClear(train) || !Subway3AramovNearTrain(train, &pos)) {
+            if (!sf_s3ai_gSniperMode) {
+                far = sf_s3ai_aramov_80148B7C->npc->distance >= 0xC81;
+            } else {
+                far = 0;
+            }
+            if (!far) {
+                sf_s3ai_path_80148CD0->reverse = 0;
+            }
+            sf_s3ai_NPCSetChaseStopFlag(sf_s3ai_aramov_80148B7C->id, far);
+        }
+    }
+#undef LINE_SIDE
+}
+
 #else
 typedef int sf_overlay_subway3_counterparts_ps1_only;
 #endif

@@ -2990,3 +2990,129 @@ void sf_CASAnimInit(void)
     cas[131].unk08 = 0x80;
     cas[132] = gCASAnimInfo[131];
 }
+
+/* INIT 0x80153A50; authored name (prototype counterpart player.c func_80025F18, no MAP name; MrSapps/UnfilteredSyphon used as orientation; retail decides). Player collision setup: fills the body/head/foot contact lists, initialises the collision object (mode 3), creates the body, head and two foot detectors (node, offset, radius and limits per detector), links the feet to the move info, registers the push-detector list, deselects the linked entry and sets the collision mode and the physics constant 1433; returns 1. FORCED (block_barrier, asm_barrier, shaping_local): see the comments in the body. */
+sint32 sf_InitPlayerCollision(void *object)
+{
+    sint32 ret;
+    /* FORCED: shaping_local mv - the move-info pointer loaded first after the barrier, so the scheduler puts li v0,1 in its load delay like retail. */
+    struct SfIpMove *mv;
+    struct SfIpHit { uint8 opaque00[144]; };
+    struct SfIpParams { void *node; sint32 x; sint32 y; sint32 z; sint32 unk_10; sint32 radius; sint32 min; sint32 max; sint32 slope; sint32 max2;
+        sint32 unk_28; sint32 unk_2C; sint32 scale_30; sint32 scale_34; struct SfIpHit **list; };
+    struct SfIpSkel { uint8 opaque00[4]; void *foot_04; uint8 opaque08[20]; void *foot_1C; uint8 opaque20[24]; void *head_38; };
+    struct SfIpAnim { uint8 opaque00[12]; void *node_0C; uint8 opaque10[8]; struct SfIpSkel *skel_18; };
+    struct SfIpColl { sint32 mode; uint8 opaque04[40]; sint32 unk_2C; sint32 unk_30; sint32 unk_34; };
+    struct SfIpPhys { uint8 opaque00[4]; sint32 unk_04; };
+    struct SfIpMove { uint8 opaque00[408]; struct SfIpPhys *phys_198; uint8 opaque19c[4]; struct SfIpColl *coll_1A0; };
+    struct SfIpRt { uint8 opaque00[8]; struct SfIpAnim *anim_08; struct SfIpMove *move_0C; };
+    extern struct SfIpHit *sf_ipcol_bodylist_8012FFB8[15];
+    extern struct SfIpHit *sf_ipcol_headlist_8012FFF8[15];
+    extern struct SfIpHit *sf_ipcol_footlist_80130038[15];
+    extern struct SfIpHit sf_ipcol_body_80134298[15];
+    extern struct SfIpHit sf_ipcol_head_80134B08[15];
+    extern struct SfIpHit sf_ipcol_foot_80135378[15];
+    extern sint32 sf_ipcol_det_80116AD8;
+    extern sint32 sf_ipcol_det_801169B4;
+    extern sint32 sf_ipcol_det_80116B5C;
+    extern sint32 sf_ipcol_det_80116AC0;
+    extern void sf_ipcol_CollisionGobjInit(void *object, sint32 *mode);
+    extern void sf_ipcol_CollisionDetectorCreate(sint32 *detector, struct SfIpParams *params, void *object);
+    extern void sf_ipcol_CollisionDetectorAddToList(sint32 detector, sint32 index, sint32 *mask);
+    extern void sf_ipcol_CollisionGobjSetPushDetectorList(void *object, sint32 mask);
+    extern void sf_ipcol_SfSelectLinkedEntry(void *object, sint32 index);
+#define rt ((struct SfIpRt *)object)
+    struct SfIpParams params;
+    sint32 mode;
+    sint32 mask;
+    sint32 i;
+
+    mode = 3;
+    for (i = 0; i < 15; i++) {
+        sf_ipcol_bodylist_8012FFB8[i] = &sf_ipcol_body_80134298[i];
+        sf_ipcol_headlist_8012FFF8[i] = &sf_ipcol_head_80134B08[i];
+        sf_ipcol_footlist_80130038[i] = &sf_ipcol_foot_80135378[i];
+    }
+    sf_ipcol_CollisionGobjInit(rt, &mode);
+    params.node = rt->anim_08->node_0C;
+    params.x = 0;
+    params.y = -73;
+    params.z = 0;
+    params.radius = 48;
+    params.min = 0x80000001;
+    params.max = 0x7FFFFFFF;
+    params.slope = 0xB50;
+    params.max2 = 0x7FFFFFFF;
+    params.unk_28 = 0;
+    params.unk_2C = 0;
+    params.scale_30 = 0x1000;
+    params.scale_34 = 0x1000;
+    params.list = sf_ipcol_bodylist_8012FFB8;
+    sf_ipcol_CollisionDetectorCreate(&sf_ipcol_det_80116AD8, &params, rt);
+    params.node = rt->anim_08->skel_18->head_38;
+    params.x = 0;
+    params.y = -4;
+    params.z = 0;
+    params.radius = 20;
+    params.min = 0x80000001;
+    params.max = 0x7FFFFFFF;
+    params.slope = 0xB50;
+    params.max2 = 0x7FFFFFFF;
+    params.unk_28 = 0;
+    params.unk_2C = 0;
+    params.scale_30 = 0x1000;
+    params.scale_34 = 0x1000;
+    params.list = sf_ipcol_headlist_8012FFF8;
+    sf_ipcol_CollisionDetectorCreate(&sf_ipcol_det_801169B4, &params, rt);
+    params.node = rt->anim_08->skel_18->foot_1C;
+    params.x = 0;
+    params.y = 3;
+    params.z = -5;
+    params.radius = 16;
+    params.min = 0x80000001;
+    params.max = 0x7FFFFFFF;
+    params.slope = 0xB50;
+    params.max2 = 0x7FFFFFFF;
+    params.unk_28 = 0;
+    params.unk_2C = 0;
+    params.scale_30 = 0x1000;
+    params.scale_34 = 0x1000;
+    params.list = sf_ipcol_footlist_80130038;
+    sf_ipcol_CollisionDetectorCreate(&sf_ipcol_det_80116B5C, &params, rt);
+    params.node = rt->anim_08->skel_18->foot_04;
+    params.x = 0;
+    params.y = 3;
+    params.z = -5;
+    params.radius = 16;
+    params.min = 0x80000001;
+    params.max = 0x7FFFFFFF;
+    params.slope = 0xB50;
+    params.max2 = 0x7FFFFFFF;
+    params.unk_28 = 0;
+    params.unk_2C = 0;
+    params.scale_30 = 0x1000;
+    params.scale_34 = 0x1000;
+    params.list = sf_ipcol_footlist_80130038;
+    sf_ipcol_CollisionDetectorCreate(&sf_ipcol_det_80116AC0, &params, rt);
+    rt->move_0C->coll_1A0->unk_34 = 0;
+    rt->move_0C->coll_1A0->unk_2C = sf_ipcol_det_80116AD8;
+    rt->move_0C->coll_1A0->unk_30 = sf_ipcol_det_80116AD8;
+    mask = 0;
+    sf_ipcol_CollisionDetectorAddToList(sf_ipcol_det_80116B5C, 0, &mask);
+    sf_ipcol_CollisionDetectorAddToList(sf_ipcol_det_80116AC0, 1, &mask);
+    sf_ipcol_CollisionDetectorAddToList(sf_ipcol_det_801169B4, 2, &mask);
+    sf_ipcol_CollisionGobjSetPushDetectorList(rt, mask);
+    sf_ipcol_SfSelectLinkedEntry(rt, -1);
+    rt->move_0C->coll_1A0->mode = 3;
+    /* FORCED: block_barrier - keeps the return value set below the mode store (sched1 would hoist it). */
+    do {
+    } while (0);
+    mv = rt->move_0C;
+    ret = 1;
+    /* FORCED: asm_barrier - pins ret in v0 before the last store, so the store uses v1/a0 like retail.
+       Best natural form (prototype player.c func_80025F18 order): 828/824 bytes. */
+    __asm__("" : "=r"(ret) : "0"(ret));
+    mv->phys_198->unk_04 = 1433;
+#undef rt
+    return ret;
+}
