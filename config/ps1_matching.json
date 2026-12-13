@@ -17615,6 +17615,18 @@
       "forced_match": [
         "shaping_local"
       ]
+    },
+    {
+      "name": "GameSysJoystick",
+      "address": "0x80034C28",
+      "size": 2100,
+      "target_sha256": "37069858a88131f01afc4aa62975de9892f3dad2228d61856c3f87a3cee64ae1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCASJoystickGobjID,gameObjectsInfo,SfJoyController_8010BB3C,gSystemTick,SfByte_80116AF0,SfWord_801169C4,gObjPlayer,sf_stream_system_state,gPlayerRadioFlag,gSniperMode,gExeTick"
+      ]
     }
   ],
   "external_functions": [
@@ -19631,6 +19643,11 @@
       "name": "sub_800C973C",
       "address": "0x800C973C",
       "identity_evidence": "Retail inventory start; counterpart of the prototype SIPHON.MAP EGSDisplaySort (egsdisp.c), called by MainLoop with (not paused, paused ? 0x7FFFFFFF : gExeTick); body not reconstructed"
+    },
+    {
+      "name": "srand",
+      "address": "0x800EC904",
+      "identity_evidence": "LIBC.LIB srand (config/sdk_functions.json); GameSysJoystick seeds it with 1 when demo playback starts. Callee binding only; no matching credit."
     }
   ],
   "global_pointer": "0x80115C68",
@@ -28178,6 +28195,13 @@
       "size": 4,
       "access_width": 4,
       "status": "AUTHORED name: no SIPHON.MAP symbol (prototype .sdata word D_8010F604); the system state MainLoop last sorted the display for. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfHalf_80115EDC",
+      "address": "0x80115EDC",
+      "size": 2,
+      "access_width": 2,
+      "status": "AUTHORED name: no SIPHON.MAP symbol (main_data.json .sdata word D_80115EDC owns the data); retail-only halfword counter GameSysJoystick increments while a movie plays or the radio is up and resets after a confirm (more than 40 ticks gate). Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
