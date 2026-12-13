@@ -367,7 +367,8 @@ barrier or keep-live, an empty `do { } while (0)`, loop or block used as a barri
 extern or alias, hand-computed offset arithmetic, a dummy call argument) is allowed as a last resort
 (owner decision, 2026-12-13). It must carry `"forced_match": [...]` in its matching row (vocabulary:
 `register_hint`, `asm_barrier`, `block_barrier`, `shaping_local`, `volatile`, `duplicate_alias`, `offset_arithmetic`,
-`dummy_argument`, `scratch_call_asm`) and a `FORCED:` comment at its source. Forced rows are still exact and still count as
+`dummy_argument`, `scratch_call_asm`, `spelled_arithmetic` [arithmetic spelled out instead of `%` or another plain
+operator], `dummy_case` [a no-effect case label added to change a switch's table shape]) and a `FORCED:` comment at its source. Forced rows are still exact and still count as
 compiled C bytes, but progress reports list them separately from clean C. `tools/audit_forced_matches.py`
 prints the clean, forced and assembly totals for MAIN and the overlays. It fails when a flag is malformed
 or lacks its comment, or when a row uses a detectable construct (empty asm, register asm, `volatile`, empty `do { } while (0)` or `for` loop)

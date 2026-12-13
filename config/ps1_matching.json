@@ -17967,6 +17967,10 @@
         "--expand-div",
         "--absolute-externs=gameObjectsInfo,gPlayerOffset,SfByte_80116B7C,gCurrentWeapon,gCASJoystickGobjID,HANGpc,particleTaserState,gSniperMode,gSystemState,SfByte_80116925,SfUseInfoTarget,gPlayerOnFireFlag,SfByte_80116B70,gameObjectsModelInfo,gCamera,SfByte_80116B32,gPlayerRadioFlag,gPlayerFlashlight,gSysInfo,mShootInfo"
       ],
+      "forced_match": [
+        "spelled_arithmetic",
+        "offset_arithmetic"
+      ],
       "rodata_slots": [
         {
           "address": "0x80010B14",
@@ -18012,6 +18016,9 @@
         "--dont-force-G0",
         "--absolute-externs=gameObjectsInfo,gPlayerOffset,gameObjectsModelInfo"
       ],
+      "forced_match": [
+        "dummy_case"
+      ],
       "rodata": {
         "address": "0x80012EB0",
         "size": 652,
@@ -18032,9 +18039,6 @@
         "-G8",
         "--dont-force-G0",
         "--expand-div"
-      ],
-      "forced_match": [
-        "duplicate_alias"
       ],
       "rodata": {
         "address": "0x80013614",
@@ -18072,7 +18076,8 @@
       ],
       "forced_match": [
         "duplicate_alias",
-        "shaping_local"
+        "shaping_local",
+        "block_barrier"
       ],
       "original_inline_asm": "scratchpad_stack_switch",
       "original_inline_asm_ranges": [
@@ -18090,6 +18095,20 @@
         "size": 16,
         "target_sha256": "babe6c808271fe64a7dfbbbace8ad2af8d06bc89875c721edee6af2831802c4a"
       }
+    },
+    {
+      "name": "sub_800950C4",
+      "address": "0x800950C4",
+      "size": 480,
+      "target_sha256": "c5d232e18d9478b9369923eb5ab4d093c8ebc0dc7518e9f20b37e250c39c07e1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "forced_match": [
+        "shaping_local"
+      ]
     },
     {
       "name": "sub_80032340",
@@ -18141,6 +18160,49 @@
         "--dont-force-G0"
       ],
       "forced_match": [
+        "shaping_local"
+      ]
+    },
+    {
+      "name": "sub_80087528",
+      "address": "0x80087528",
+      "size": 312,
+      "target_sha256": "036d322cfb2e8ee61141f83652e400ecb81dfe6ade720e7c62d0064512f40900",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "EGSGeometryINT_PointProjectOnFacePlaneAlongY",
+      "address": "0x800E1E64",
+      "size": 416,
+      "target_sha256": "1a822b18ed56863bdac4076631655ef28ee2cd979753d1c175b5520039beed50",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "forced_match": [
+        "duplicate_alias",
+        "shaping_local"
+      ]
+    },
+    {
+      "name": "EGSGeometryINT_PointProjectOnPlaneAlongY",
+      "address": "0x800E2004",
+      "size": 624,
+      "target_sha256": "b42d0ed42f9fe8e10ed2908454063561bba16250ef985ba63bd96c71cbc7fe1e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "forced_match": [
+        "duplicate_alias",
         "shaping_local"
       ]
     }
@@ -19839,12 +19901,6 @@
       "identity_evidence": "Authored name; retail address binding only (match-main): predicate called by sub_80096A30 with (obj + 68, word 36, word 48)"
     },
     {
-      "name": "sub_800950C4",
-      "address": "0x800950C4",
-      "status": "unverified dependency",
-      "identity_evidence": "Authored name; retail address binding only (match-main): called by sub_80096A30 when byte 56 stays set"
-    },
-    {
       "name": "sub_800C1B54",
       "address": "0x800C1B54",
       "status": "unverified dependency",
@@ -19994,10 +20050,6 @@
       "address": "0x800959EC"
     },
     {
-      "name": "EGSGeometryINT_PointProjectOnPlaneAlongY",
-      "address": "0x800E2004"
-    },
-    {
       "name": "SetRotMatrix",
       "address": "0x800EB714"
     },
@@ -20016,10 +20068,6 @@
     {
       "name": "GameCameraSetModeFixed",
       "address": "0x8001CC64"
-    },
-    {
-      "name": "EGSGeometryINT_PointProjectOnFacePlaneAlongY",
-      "address": "0x800E1E64"
     },
     {
       "name": "sub_80035D58",
@@ -20123,11 +20171,6 @@
       "name": "__gedf2",
       "address": "0x800FF1A4",
       "identity_evidence": "SIPHON.MAP __gedf2 0x800F9174 (+0x6030, same shift as __floatsidf); libcall for WeaponTaser's tick >= 30.0 test"
-    },
-    {
-      "name": "sub_80087528",
-      "address": "0x80087528",
-      "identity_evidence": "MAIN routine at 0x80087528 (prototype text.c func_800862B0, string recolour) called by sub_800869EC; unmatched, bound by address"
     },
     {
       "name": "GsSetLightMode",

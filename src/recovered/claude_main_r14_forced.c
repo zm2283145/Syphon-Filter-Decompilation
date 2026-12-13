@@ -8,7 +8,7 @@
 #pragma warning(disable: 4244) /* narrowing stores mirror the original byte and halfword writes */
 #endif
 
-/* 0x800C3ADC: DoSoundTick (prototype snddrv.c DoSoundTick (SIPHON.MAP); inventory entry was unidentified_code_800C3ADC). Per-tick sound event processor: walks gSEvent (pitch glide 0, pan 2/3, volume 4, stop 9, MIDI underscore volume 10, movie volume 11, retail master-volume fades 12/13 through SetMasterVolume with gDucking = 3 around the call), fires the VAB-transfer callback, then (retail) calls sub_800C60D8 and, while ducked (gDucking 1) with no XA playing, starts the two master-volume restore fades to gPreDuckSFXVol / gPreDuckMusicVol (step 1 every 40 / d ticks, or d / 40 per tick; on failure restores at once), then the user XA callback. Retail also skips to the next event (not to the end) while a delayed event counts down. The prototype body is otherwise taken as-is (gotos, FadeDownMovieSound's divisor-variable form for the fade setup). FORCED (duplicate_alias, 1 construct): the master volumes are read for kinds 12/13 through an unsized view of SfWord_80116840 indexed by ev->kind; the natural SfHalf_80116858[ev->kind - 12] compiles to exactly the retail words but tools/maspsx_adapter.py rejects its operand SfHalf_80116858-24($2) (small-extern minus form; see agents/_wip/claude-match-main/FOR-PUBLISHER.md - a probe with the adapter accepting it was exact). Overlap: the view starts at SfWord_80116840 and is read at +24/+26 = SfHalf_80116858[0..1]. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/snddrv.c, used with the author's permission) as orientation. PS1-only. */
+/* 0x800C3ADC: DoSoundTick (prototype snddrv.c DoSoundTick (SIPHON.MAP); inventory entry was unidentified_code_800C3ADC). Per-tick sound event processor: walks gSEvent (pitch glide 0, pan 2/3, volume 4, stop 9, MIDI underscore volume 10, movie volume 11, retail master-volume fades 12/13 through SetMasterVolume with gDucking = 3 around the call), fires the VAB-transfer callback, then (retail) calls sub_800C60D8 and, while ducked (gDucking 1) with no XA playing, starts the two master-volume restore fades to gPreDuckSFXVol / gPreDuckMusicVol (step 1 every 40 / d ticks, or d / 40 per tick; on failure restores at once), then the user XA callback. Retail also skips to the next event (not to the end) while a delayed event counts down. The prototype body is otherwise taken as-is (gotos, FadeDownMovieSound's divisor-variable form for the fade setup). Clean C (publisher round 10: the natural SfHalf_80116858[ev->kind - 12] became assemblable when tools/maspsx_adapter.py accepted indexed small-extern operands; the duplicate_alias view used by the r14C delivery is gone). Overlap: the view starts at SfWord_80116840 and is read at +24/+26 = SfHalf_80116858[0..1]. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/snddrv.c, used with the author's permission) as orientation. PS1-only. */
 #ifdef SF_PS1_MATCHING
 void DoSoundTick(void)
 {
@@ -29,9 +29,6 @@ void DoSoundTick(void)
     extern int16_t sfStPreDuckSFX_ __asm__("gPreDuckSFXVol");
     extern int16_t sfStPreDuckMusic_ __asm__("gPreDuckMusicVol");
     extern int16_t sfStMasterVol_[3] __asm__("SfHalf_80116858");
-    /* FORCED: duplicate_alias - unsized view of the master volumes 24 bytes low (SfWord_80116840), indexed by ev->kind: the natural
-       sfStMasterVol_[ev->kind - 12] is exact but tools/maspsx_adapter.py rejects its operand SfHalf_80116858-24($2) */
-    extern int16_t sfStMasterVolX_[] __asm__("SfWord_80116840");
     extern int32_t sfStVoice_(int32_t voices, int16_t i) __asm__("GetVoiceFromField");
     extern void sfStChangePitch_(int16_t voice, int16_t vab, int16_t prog, int16_t tone, int16_t a, int16_t b, int16_t c) __asm__("SsUtChangePitch");
     extern void sfStStopSound_(SfStBlock *block, int16_t id) __asm__("StopSound");
@@ -196,14 +193,14 @@ loop:
             goto remove;
         case 12:
         case 13:
-            v = sfStMasterVolX_[ev->kind] + ev->step; /* FORCED: duplicate_alias (natural: sfStMasterVol_[ev->kind - 12]) */
+            v = sfStMasterVol_[ev->kind - 12] + ev->step;
             if ((ev->step > 0 && v > ev->value) || (ev->step < 0 && v < ev->value)) {
                 v = ev->value;
             }
             sfStDucking_ = 3;
             sfStSetMaster_(ev->kind - 12, v);
             sfStDucking_ = 2;
-            if (sfStMasterVolX_[ev->kind] != ev->value) { /* FORCED: duplicate_alias */
+            if (sfStMasterVol_[ev->kind - 12] != ev->value) {
                 goto next;
             }
         remove:

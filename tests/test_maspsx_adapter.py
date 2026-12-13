@@ -148,12 +148,35 @@ def test_ambiguous_declarations_fail_closed(externs,reason):
     assert result.returncode!=0 and reason in result.stderr
     ROWS.append({'fixture':reason,'status':'rejected_ambiguous_input'})
 
-@pytest.mark.parametrize('operand',['fixture_state-0x4','fixture_state -4','fixture_state - 4','fixture_state +4','fixture_state+0x4','fixture_state($3)'])
+@pytest.mark.parametrize('operand',['fixture_state-0x4','fixture_state -4','fixture_state - 4','fixture_state +4','fixture_state+0x4','fixture_state($3)','fixture_state+4($3)','fixture_state -4($3)','fixture_state-0x4($3)'])
 def test_unsupported_small_operand_spellings_fail_closed(operand):
     directory,asm=synthetic_assembly('unsupported_operand_'+str(len(ROWS)),'.extern fixture_state,8',operand)
     _,result=assemble(directory,asm,'extern_context',8,check=False)
     assert result.returncode!=0 and 'Unsupported small-extern' in result.stderr
     ROWS.append({'fixture':operand,'status':'rejected_unsupported_shape'})
+
+@pytest.mark.parametrize('suffix',['($4)','+4($4)','+-4($4)','-4($4)'])
+def test_indexed_small_extern_expands_absolutely_like_stock(suffix):
+    # An indexed small-extern load: every spelling assembles to lui $at / addu $at,$at,$4 / lw ...($at), byte-identical
+    # to the stock assembler (which does not know the extern is small). Indexed stores stay rejected (see above).
+    name='indexed_load_'+suffix.replace('(','_').replace(')','').replace('$','').replace('+','p').replace('-','m')
+    directory=OUT/'adapter_regression'/name
+    directory.mkdir(parents=True,exist_ok=True)
+    asm=directory/'fixture.s'
+    asm.write_text('.extern fixture_state,8\n.text\n.align 2\n.globl independent_store\n.ent independent_store\nindependent_store:\n'
+                   '\tlw\t$2,fixture_state'+suffix+'\n\taddu\t$2,$2,$5\n\tj\t$31\n\tnop\n.end independent_store\n')
+    codes={}
+    for mode in ['stock','extern_context']:
+        obj,_=assemble(directory,asm,mode,8)
+        ld=directory/(mode+'.ld');elf=directory/(mode+'.elf')
+        ld.write_text(f'PROVIDE(fixture_state = 0x{GP+0x100:08X});\n_gp = 0x{GP:08X};\nSECTIONS {{ .text 0x{ENTRY:08X} : SUBALIGN(4) {{ *(.text) }} /DISCARD/ : {{ *(.reginfo) *(.MIPS.abiflags) *(.comment) *(.note*) }} }}\n')
+        subprocess.run(['mipsel-linux-gnu-ld','-T',str(ld),'-e','independent_store','-o',str(elf),str(obj)],cwd=ROOT,check=True,capture_output=True)
+        codes[mode]=function_bytes(elf,'independent_store')
+    assert codes['stock']==codes['extern_context']
+    words=[int.from_bytes(codes['stock'][i:i+4],'little') for i in range(0,len(codes['stock']),4)]
+    assert any(w>>16==0x3c01 for w in words) and 0x00240821 in words  # lui $at ; addu $at,$at,$a0
+    assert all((w>>21)&31!=28 and (w>>16)&31!=28 for w in words)  # $gp is never used
+    ROWS.append({'fixture':name,'status':'indexed_absolute_like_stock'})
 
 def test_absolute_la_spells_out_aspsx_expansion():
     directory=OUT/'adapter_regression'/'absolute_la'
