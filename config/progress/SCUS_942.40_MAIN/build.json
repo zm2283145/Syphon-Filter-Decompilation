@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "231b2de3e03f6e92e6cfe09b68b6e84a486e68fe973578961ba8395f2d3377b0",
+  "source_digest": "0c05555e9786e222f5630cc8b7b8001b01af4874dafb6ad89dc0c77bccf06338",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -24345,12 +24345,12 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "231b2de3e03f6e92e6cfe09b68b6e84a486e68fe973578961ba8395f2d3377b0",
+    "source_digest": "0c05555e9786e222f5630cc8b7b8001b01af4874dafb6ad89dc0c77bccf06338",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "b898ea745e265bf2244703f62cb8da3d6649541a548c3b89c15439edb504db85",
+      "inventory_sha256": "a4b55e1d42323e7efb0905f45ecb88aca20249b0a6b6b2ca7f3f92d7bbf52dbc",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -41906,6 +41906,102 @@
                 {
                   "name": "sf_title_func_80148230",
                   "address": "0x80148230"
+                }
+              ]
+            },
+            {
+              "name": "TitleWriteSaveSlot",
+              "guest_name": "sf_TitleWriteSaveSlot",
+              "address": "0x80147f28",
+              "size": 328,
+              "target_sha256": "2408a427f7ac71921560eb539762ef8a30314a0deb71408db5d6c3252b808dfe",
+              "native_source": "src/recovered/overlay_title_counterparts.c",
+              "native_body_sha256": "93f1e889bc779630c2f088875c8f9ebfad203036730a82b3b213e2a12c3a1039",
+              "guest_source": "src/xport/overlays/title/counterparts.c",
+              "guest_body_sha256": "b90f3d29cc2523956ef5673654b3e03896624d41fc6f232b3f3f6b206515f60e",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_title_slot_8014A808",
+                  "address": "0x8014a808",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_title_mode_depth_8014A8EC",
+                  "address": "0x8014a8ec",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "gSysInfo",
+                  "address": "0x80130c88",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_title_slot_records_8014B470",
+                  "address": "0x8014b470",
+                  "size": 84,
+                  "access_width": 4
+                },
+                {
+                  "name": "mCardSuccessCallback",
+                  "address": "0x8014a8f4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_title_save_name_80146D10",
+                  "address": "0x80146d10",
+                  "size": 13,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_title_text_80146D04",
+                  "address": "0x80146d04",
+                  "size": 12,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sub_80092FF8",
+                  "address": "0x80092ff8"
+                },
+                {
+                  "name": "sub_800932AC",
+                  "address": "0x800932ac"
+                },
+                {
+                  "name": "sf_title_MemCardSync",
+                  "address": "0x801406fc",
+                  "bank": "MOVIE",
+                  "identity_evidence": "TITLE (load 0x80146630) runs with MOVIE.OVL resident at 0x8013D630-0x80142B48 (non-overlapping); the jal target 0x801406fc is the PsyQ LIBMCRD MemCardSync entry placed in MOVIE.OVL (prototype TITLE calls MemCardSync at the same site). Called only; the library routine is not credited."
+                },
+                {
+                  "name": "sf_title_MemCardWriteFile",
+                  "address": "0x80140268",
+                  "bank": "MOVIE",
+                  "identity_evidence": "TITLE (load 0x80146630) runs with MOVIE.OVL resident at 0x8013D630-0x80142B48 (non-overlapping); the jal target 0x80140268 is the PsyQ LIBMCRD MemCardWriteFile entry placed in MOVIE.OVL (prototype TITLE calls MemCardWriteFile at the same site). Called only; the library routine is not credited."
+                },
+                {
+                  "name": "EGSDebugAssert",
+                  "address": "0x800ddc34"
+                },
+                {
+                  "name": "TitleQueueMode10",
+                  "address": "0x8014a39c"
+                },
+                {
+                  "name": "TitleQueueCardOp",
+                  "address": "0x80147b0c"
+                },
+                {
+                  "name": "TitleModePop",
+                  "address": "0x8014785c"
                 }
               ]
             },
@@ -71172,6 +71268,78 @@
           "linked_artifact_sha256": "5696fd75f2b971f1f3b9a929cac420a30ed6e2992d37edfba69c2a72667fd1ea",
           "base_artifact": "local/build/ps1/overlay-matching/TITLE/TitleFormatCardConfirm/guest/base.elf",
           "base_artifact_sha256": "3c44e05f8ed8af54b9ecade955426443d680a1d1576c18e170bd8f51341db72a"
+        },
+        "exact": true
+      },
+      {
+        "unit": "TITLE",
+        "name": "TitleWriteSaveSlot",
+        "address": "0x80147f28",
+        "size": 328,
+        "target_sha256": "2408a427f7ac71921560eb539762ef8a30314a0deb71408db5d6c3252b808dfe",
+        "native": {
+          "symbol": "TitleWriteSaveSlot",
+          "source": "src/recovered/overlay_title_counterparts.c",
+          "body_sha256": "93f1e889bc779630c2f088875c8f9ebfad203036730a82b3b213e2a12c3a1039",
+          "header": "include/sf/overlay_title.h",
+          "header_sha256": "842ee9d088b905c0f5bc95c6a1f6a2091ccb9b073aab865674500166a80b919f",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 328,
+          "compiled_sha256": "2408a427f7ac71921560eb539762ef8a30314a0deb71408db5d6c3252b808dfe",
+          "exact": true,
+          "preprocessed_sha256": "81b8643ff1e14665a2c3414c07c0400db6b8e29bcd0ac28c06339bc66baf225f",
+          "linker_sha256": "104e48ef496db9d95a4cb67a1e4250f75be6f8fa54951dab764de5b1f0180882",
+          "linked_artifact": "local/build/ps1/overlay-matching/TITLE/TitleWriteSaveSlot/native/function.elf",
+          "linked_artifact_sha256": "45ae3b392c34afb8c720981b261b5959fc6844141ab1255fd83ada0b4f2779c9",
+          "base_artifact": "local/build/ps1/overlay-matching/TITLE/TitleWriteSaveSlot/native/base.elf",
+          "base_artifact_sha256": "7392c80240bfb156c4ff21d1218c0c9d632e3e4723a1b02114e58e78a99cfa1d"
+        },
+        "guest": {
+          "symbol": "sf_TitleWriteSaveSlot",
+          "source": "src/xport/overlays/title/counterparts.c",
+          "body_sha256": "b90f3d29cc2523956ef5673654b3e03896624d41fc6f232b3f3f6b206515f60e",
+          "header": "include/sf/overlay_title.h",
+          "header_sha256": "842ee9d088b905c0f5bc95c6a1f6a2091ccb9b073aab865674500166a80b919f",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 328,
+          "compiled_sha256": "2408a427f7ac71921560eb539762ef8a30314a0deb71408db5d6c3252b808dfe",
+          "exact": true,
+          "preprocessed_sha256": "eab9a5df2477e3468f39899188c554ef55c80167c29eb6d613737eec22075c24",
+          "linker_sha256": "104e48ef496db9d95a4cb67a1e4250f75be6f8fa54951dab764de5b1f0180882",
+          "linked_artifact": "local/build/ps1/overlay-matching/TITLE/TitleWriteSaveSlot/guest/function.elf",
+          "linked_artifact_sha256": "fac3a7346ddbda6aa8657b5bfa2488a69d8f08ef71d1f27f43f5ea6c8cf27fa7",
+          "base_artifact": "local/build/ps1/overlay-matching/TITLE/TitleWriteSaveSlot/guest/base.elf",
+          "base_artifact_sha256": "065336ae0318e0d2f1345cea329d121f39f909aeec34adf46a2d7b5b65a06921"
         },
         "exact": true
       },

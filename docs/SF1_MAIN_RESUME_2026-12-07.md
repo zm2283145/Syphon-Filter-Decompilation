@@ -586,6 +586,24 @@ name field of the 156-byte request at `0x80149914`; its end is the
 separate index at `0x801499B0`. The callback passed to `SysStall` is
 `SubwayShutdown`. No new Data, MAIN or regional credit.
 
+## US TITLE slot writer
+
+`TitleWriteSaveSlot` (`0x80147F28` to `0x80148070` exclusive, 328 B)
+is passed as a confirmation callback at `0x8014838C` and called at
+`0x801483A0` and `0x8014A2AC`. The round 251 draft now reads the signed
+level from `gSysInfo[0]` using MAIN's array view. `TitleSelectSaveSlot`
+checks the five-slot index. `sub_800932AC` supplies 256 bytes and word
+32 for the two time arrays. The level copies and callback follow
+`CardOverwriteAnswered` in MrSapps/UnfilteredSyphon `76bbd940`,
+`src/title/title.c` (used with permission); the time copies and two
+queued operations are retail-specific. The MOVIE card calls use the
+existing `TitleCreateCardFileConfirm` bindings without additional credit.
+
+Separate hold: `TitleDisplaySlotTimes` at `0x801491B8` matches with an
+eight-byte local buffer, but `%d:%02d` needs nine bytes including NUL
+starting at 720,000,000 ticks. The save accessor returns a full word.
+Do not credit without a proven input bound or a safe matching draft.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:

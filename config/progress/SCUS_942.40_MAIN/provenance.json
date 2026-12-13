@@ -1,6 +1,6 @@
 {
-  "report_sha256": "982dd53fa80dbd8f4facc04b43e86467d342755eaaf142a32e4d57a093fc3893",
-  "source_digest": "231b2de3e03f6e92e6cfe09b68b6e84a486e68fe973578961ba8395f2d3377b0",
+  "report_sha256": "260e74fb1246c62bafa8aa06b9e7c2d7481e9f06150940926134d15844f00976",
+  "source_digest": "0c05555e9786e222f5630cc8b7b8001b01af4874dafb6ad89dc0c77bccf06338",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "b898ea745e265bf2244703f62cb8da3d6649541a548c3b89c15439edb504db85",
+      "inventory_sha256": "a4b55e1d42323e7efb0905f45ecb88aca20249b0a6b6b2ca7f3f92d7bbf52dbc",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -17698,6 +17698,102 @@
               ]
             },
             {
+              "name": "TitleWriteSaveSlot",
+              "guest_name": "sf_TitleWriteSaveSlot",
+              "address": "0x80147f28",
+              "size": 328,
+              "target_sha256": "2408a427f7ac71921560eb539762ef8a30314a0deb71408db5d6c3252b808dfe",
+              "native_source": "src/recovered/overlay_title_counterparts.c",
+              "native_body_sha256": "93f1e889bc779630c2f088875c8f9ebfad203036730a82b3b213e2a12c3a1039",
+              "guest_source": "src/xport/overlays/title/counterparts.c",
+              "guest_body_sha256": "b90f3d29cc2523956ef5673654b3e03896624d41fc6f232b3f3f6b206515f60e",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_title_slot_8014A808",
+                  "address": "0x8014a808",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_title_mode_depth_8014A8EC",
+                  "address": "0x8014a8ec",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "gSysInfo",
+                  "address": "0x80130c88",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_title_slot_records_8014B470",
+                  "address": "0x8014b470",
+                  "size": 84,
+                  "access_width": 4
+                },
+                {
+                  "name": "mCardSuccessCallback",
+                  "address": "0x8014a8f4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_title_save_name_80146D10",
+                  "address": "0x80146d10",
+                  "size": 13,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_title_text_80146D04",
+                  "address": "0x80146d04",
+                  "size": 12,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sub_80092FF8",
+                  "address": "0x80092ff8"
+                },
+                {
+                  "name": "sub_800932AC",
+                  "address": "0x800932ac"
+                },
+                {
+                  "name": "sf_title_MemCardSync",
+                  "address": "0x801406fc",
+                  "bank": "MOVIE",
+                  "identity_evidence": "TITLE (load 0x80146630) runs with MOVIE.OVL resident at 0x8013D630-0x80142B48 (non-overlapping); the jal target 0x801406fc is the PsyQ LIBMCRD MemCardSync entry placed in MOVIE.OVL (prototype TITLE calls MemCardSync at the same site). Called only; the library routine is not credited."
+                },
+                {
+                  "name": "sf_title_MemCardWriteFile",
+                  "address": "0x80140268",
+                  "bank": "MOVIE",
+                  "identity_evidence": "TITLE (load 0x80146630) runs with MOVIE.OVL resident at 0x8013D630-0x80142B48 (non-overlapping); the jal target 0x80140268 is the PsyQ LIBMCRD MemCardWriteFile entry placed in MOVIE.OVL (prototype TITLE calls MemCardWriteFile at the same site). Called only; the library routine is not credited."
+                },
+                {
+                  "name": "EGSDebugAssert",
+                  "address": "0x800ddc34"
+                },
+                {
+                  "name": "TitleQueueMode10",
+                  "address": "0x8014a39c"
+                },
+                {
+                  "name": "TitleQueueCardOp",
+                  "address": "0x80147b0c"
+                },
+                {
+                  "name": "TitleModePop",
+                  "address": "0x8014785c"
+                }
+              ]
+            },
+            {
               "name": "TitleCreateCardFileConfirm",
               "guest_name": "sf_TitleCreateCardFileConfirm",
               "address": "0x80147e00",
@@ -24335,6 +24431,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "27e00340a11346be1cf524e8743cb9661eb9edc92bef774b230fbaedd1595ce2"
+    "compiler_ledger_sha256": "271b45f62289c216f0309bb4e19378d596c75503db2446e24e1f0b53a26d0051"
   }
 }

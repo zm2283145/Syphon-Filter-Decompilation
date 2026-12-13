@@ -1,6 +1,57 @@
 /* Guest twins of the TITLE.OVL counterpart routines in src/recovered/overlay_title_counterparts.c. */
 #include "sf/overlay_title.h"
 
+#ifdef SF_PS1_MATCHING
+/* TITLE 0x80147F28; see CardOverwriteAnswered in MrSapps/UnfilteredSyphon 76bbd940. */
+void sf_TitleWriteSaveSlot(int32_t confirmed)
+{
+    struct TitleSummary {
+        int32_t levels[5];
+        int32_t display_levels[5];
+        int16_t last;
+        int16_t last_copy;
+        uint32_t times[5];
+        uint32_t display_times[5];
+    };
+    extern int32_t sf_title_slot_8014A808;
+    extern int32_t sf_title_mode_depth_8014A8EC;
+    extern uint16_t gSysInfo[];
+    extern struct TitleSummary sf_title_slot_records_8014B470;
+    extern char sf_title_save_name_80146D10[];
+    extern char sf_title_text_80146D04[];
+    extern void sub_80092FF8(void);
+    extern void sub_800932AC(uint32_t **block, uint32_t *size, uint32_t *word);
+    extern int32_t sf_title_MemCardSync(int32_t mode, int32_t *command, int32_t *result);
+    extern int32_t sf_title_MemCardWriteFile(int32_t channel, char *name, uint8_t *data, int32_t offset, int32_t bytes);
+    extern void TitleQueueMode10(void);
+    extern void TitleQueueCardOp(int32_t op);
+    extern void TitleModePop(void);
+    uint32_t *data;
+    uint32_t bytes, ticks;
+    int32_t offset, slot;
+
+    if (confirmed) {
+        sub_80092FF8();
+        sub_800932AC(&data, &bytes, &ticks);
+        offset = bytes * sf_title_slot_8014A808 + 640;
+        sf_title_MemCardSync(0, 0, 0);
+        if (!sf_title_MemCardWriteFile(0, sf_title_save_name_80146D10, (uint8_t *)data, offset, bytes))
+            EGSDebugAssert(1, 0, sf_title_text_80146D04, 1295);
+        slot = sf_title_slot_8014A808;
+        mCardSuccessCallback = (uint32_t)(uintptr_t)TitleQueueMode10;
+        sf_title_slot_records_8014B470.levels[slot] = (int16_t)gSysInfo[0];
+        sf_title_slot_records_8014B470.display_levels[slot] = (int16_t)gSysInfo[0];
+        sf_title_slot_records_8014B470.times[slot] = ticks;
+        sf_title_slot_records_8014B470.display_times[slot] = ticks;
+        TitleQueueCardOp(8);
+        TitleQueueCardOp(3);
+    } else {
+        while (sf_title_mode_depth_8014A8EC >= 2)
+            TitleModePop();
+    }
+}
+#endif
+
 void sf_TitleSetupCardScreen(void)
 {
     struct SfTiQuad { uint8 bytes[36]; };
