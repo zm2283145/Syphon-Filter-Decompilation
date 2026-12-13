@@ -17928,6 +17928,32 @@
         "--dont-force-G0",
         "--absolute-externs=gameObjectsInfo,gObjPlayer,gPlayerOffset,gCurrentWeapon,gSniperMode,SfByte_80116B7C,SfHalf_801169EE,SfHalf_801169EA,SfHalf_801169EC,gCamera"
       ]
+    },
+    {
+      "name": "sub_80083DF8",
+      "address": "0x80083DF8",
+      "size": 2088,
+      "target_sha256": "1af88a1fe8d76ebe38268b517634253a0318f162fab57c670e45ca7931c3966a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gSystemTick,gCamera"
+      ]
+    },
+    {
+      "name": "sub_80027584",
+      "address": "0x80027584",
+      "size": 1224,
+      "target_sha256": "d1d77f8d97e4425d98920d28e4b2833fda35d328f93fe57c39b73f15c000118f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gPlayerOffset,mGrenadeGobj,gCamera"
+      ]
     }
   ],
   "external_functions": [
@@ -19758,11 +19784,6 @@
     {
       "name": "sub_80027094",
       "address": "0x80027094"
-    },
-    {
-      "name": "sub_80027584",
-      "address": "0x80027584",
-      "status": "Address-only binding for the US retail JAL at 0x800267E0. The callee remains unrecovered and receives no matching credit."
     },
     {
       "name": "sub_80076380",
