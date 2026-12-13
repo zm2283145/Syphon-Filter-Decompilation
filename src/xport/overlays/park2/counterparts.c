@@ -510,7 +510,6 @@ void sf_Park2UpdateFlameJets(void)
     sint32 z;
     uint32 r;
     sint32 g;
-    uint32 colour;
 
     onFire = gPlayerOnFireFlag;
     sf_p2fu_CameraGetDisplay(sf_p2fu_camera_80115D84, display);
