@@ -2359,3 +2359,482 @@ void sf_MenuBuildBriefingList(void)
     }
 #endif
 }
+
+/* MENU 0x80144F1C; authored name; prototype func_8013E98C (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Opens the in-game menu: letterbox, packet-area carve-up (text sprites, map, VRAM save, quads, lines), the four text windows, the six main items with their frame lines, the VRAM save, the level map hog stream and the first cursor. */
+void sf_MenuOpen(void)
+{
+    struct SfMoQuad36 { uint8 opaque00[4]; sint32 z_04; uint8 opaque08[28]; };
+    struct SfMoLine24 { uint8 opaque00[24]; };
+    struct SfMoItem { void *opaque00; char **strings_04; uint16 *ids_08; };
+    extern uint8 *sf_mopen_strings_80146450;
+    extern uint8 *sf_mopen_chars_80146454;
+    extern uint8 *sf_mopen_pool_80146458;
+    extern uint8 *sf_mopen_map_801464B4;
+    extern uint8 *sf_mopen_vram_80146460;
+    extern uint8 *sf_mopen_base_80146464;
+    extern uint8 *sf_mopen_quad_8014648C;
+    extern uint8 *sf_mopen_quad2_80146484;
+    extern uint8 *sf_mopen_pairs_80146488;
+    extern struct SfMoQuad36 *gMenuPolys;
+    extern uint8 *gMenuLines;
+    extern sint32 sf_mopen_header_80146468;
+    extern uint8 sf_mopen_window0_80145DA0;
+    extern uint8 sf_mopen_window1_80145DA1;
+    extern uint8 sf_mopen_window2_80145DA2;
+    extern uint8 sf_mopen_window3_80145DA3;
+    extern struct SfMoItem sf_mopen_items_80145E48[6];
+    extern struct SfMoItem *sf_mopen_item_801462A4;
+    extern uint8 sf_mopen_vram_rect_8013DCA4[];
+    extern char sf_mopen_format_8013DF44[];
+    extern char *gLevelNames[];
+    extern struct SfMoSys { sint16 level; sint16 opaque02; } sf_mopen_sysinfo_80130C88;
+    extern sint16 sf_mopen_xy_80146474;
+    extern sint16 sf_mopen_xy_80146476;
+    extern sint16 sf_mopen_xy_80146478;
+    extern sint16 sf_mopen_xy_8014647A;
+    extern void sf_mopen_GameSysSetLetterBoxMode(sint32 mode);
+    extern sint32 sf_mopen_SfLevelGetLoadHeader(void);
+    extern void sf_mopen_OpenHogForStreaming(char *path, sint32 header);
+    extern void sf_mopen_TextSpriteInitialize(uint8 *chars, sint32 count);
+    extern uint8 sf_mopen_TextAddWindow(sint32 x, sint32 y, sint32 w, sint32 h);
+    extern void sf_mopen_TextSetWindowJustification(uint8 window, sint32 justify);
+    extern void sf_mopen_TextSetWindowMini(uint8 window, sint32 mini);
+    extern void sf_mopen_TextSetWindowColor(uint8 window, sint32 r, sint32 g, sint32 b);
+    extern void sf_mopen_TextActivateAllWindows(sint32 on);
+    extern uint16 sf_mopen_TextAddString(uint8 window, char *text, sint32 limit, uint8 *chars);
+    extern void sf_mopen_TextSetStringSpeed(uint16 id, sint32 speed);
+    extern sint32 sf_mopen_TextStringLength(uint16 id, sint32 a);
+    extern void sf_mopen_EGSDisplayBuildPoly4F(void *poly, sint32 a, sint32 b, sint32 c, sint32 d, sint32 e);
+    extern void sf_mopen_EGSDisplayBuildLineF(void *line, sint32 color, sint32 a, sint32 b);
+    extern void sf_mopen_EGSDisplayFadeOff(void);
+    extern uint8 *sf_mopen_EGSDisplayPacketAreaMalloc(sint32 size);
+    extern sint32 sf_mopen_DrawSync(sint32 mode);
+    extern sint32 sf_mopen_StoreImage(void *rect, uint8 *dst);
+    extern sint32 sf_mopen_sprintf(char *out, char *format, ...);
+    extern void MenuMainMoveCursor(sint32 a);
+    extern void sf_mopen_MenuClose(void);
+    char path[32];
+    uint8 *mem;
+    uint8 *chars;
+    uint8 *base;
+    uint8 *p;
+    struct SfMoLine24 *lines;
+    struct SfMoItem *item;
+    uint32 i;
+    sint32 j;
+    sint32 top;
+    sint32 bottom;
+    sint32 a, b;
+
+    sf_mopen_GameSysSetLetterBoxMode(3);
+    mem = sf_mopen_EGSDisplayPacketAreaMalloc(0x15AB8);
+    chars = sf_mopen_strings_80146450 = mem + 0x3C28;
+    p = mem + 0x43E4;
+    sf_mopen_pool_80146458 = p;
+    p = mem + 0x4830;
+    sf_mopen_chars_80146454 = mem;
+    mem += 0x4AF0;
+    sf_mopen_map_801464B4 = p;
+    sf_mopen_vram_80146460 = mem;
+    base = mem + 0xF000;
+    sf_mopen_quad_8014648C = base + 0x400;
+    sf_mopen_quad2_80146484 = base + 0x424;
+    gMenuPolys = (struct SfMoQuad36 *)(base + 0x46C);
+    sf_mopen_pairs_80146488 = base + 0x8C8;
+    sf_mopen_base_80146464 = base;
+    gMenuLines = base + 0xB08;
+    lines = (struct SfMoLine24 *)(base + 0x1588);
+    sf_mopen_header_80146468 = sf_mopen_SfLevelGetLoadHeader();
+    sf_mopen_TextSpriteInitialize(sf_mopen_strings_80146450, 45);
+    sf_mopen_TextSpriteInitialize(sf_mopen_chars_80146454, 350);
+    sf_mopen_TextSpriteInitialize(sf_mopen_pool_80146458, 25);
+    sf_mopen_TextActivateAllWindows(0);
+    sf_mopen_window0_80145DA0 = sf_mopen_TextAddWindow(-0x8C, -0x58, 0xA5, 0x9B);
+    sf_mopen_window1_80145DA1 = sf_mopen_TextAddWindow(0x3C, 0xE, 0x64, 0x64);
+    sf_mopen_window3_80145DA3 = sf_mopen_TextAddWindow(0x2C, -0x50, 0x6D, 0x46);
+    sf_mopen_window2_80145DA2 = sf_mopen_TextAddWindow(-0x8C, 0x50, 0xA5, 0xA);
+    sf_mopen_TextSetWindowColor(sf_mopen_window0_80145DA0, 0x6E, 0x82, 0xC8);
+    sf_mopen_TextSetWindowColor(sf_mopen_window3_80145DA3, 0x6E, 0x82, 0xC8);
+    sf_mopen_TextSetWindowColor(sf_mopen_window1_80145DA1, 0x6E, 0x82, 0xC8);
+    sf_mopen_TextSetWindowColor(sf_mopen_window2_80145DA2, 0x82, 0xA0, 0xC8);
+    sf_mopen_TextSetWindowJustification(sf_mopen_window1_80145DA1, 0);
+    sf_mopen_TextSetWindowMini(sf_mopen_window3_80145DA3, 1);
+    item = sf_mopen_item_801462A4 = sf_mopen_items_80145E48;
+    for (i = 0, top = 0xC, bottom = 0x17; i < 6; top += 16, bottom += 16, i++, item++) {
+        *item->ids_08 = sf_mopen_TextAddString(sf_mopen_window1_80145DA1, *item->strings_04, -1, chars);
+        if (*item->ids_08 == 0xFFFF) {
+            sf_mopen_MenuClose();
+            break;
+        }
+        sf_mopen_TextSetStringSpeed(*item->ids_08, 0x800);
+        chars += sf_mopen_TextStringLength(*item->ids_08, 1) * 44;
+        for (j = 0; j < 4; j++) {
+            a = ((j & 2) ? 0xA0 : 0x3C) | ((j & 2) ? bottom << 16 : top << 16);
+            b = ((j & 1) ? 0xA0 : 0x3C) | (!(j & 1) ? bottom << 16 : top << 16);
+            sf_mopen_EGSDisplayBuildLineF(&lines[j + i * 4], 0xC8826E, a, b);
+        }
+    }
+    sf_mopen_DrawSync(0);
+    sf_mopen_StoreImage(sf_mopen_vram_rect_8013DCA4, sf_mopen_base_80146464);
+    sf_mopen_EGSDisplayBuildPoly4F(&gMenuPolys[30], 0, 0, 0, 0, 0);
+    gMenuPolys[30].z_04 = 5;
+    sf_mopen_sprintf(path, sf_mopen_format_8013DF44, gLevelNames[sf_mopen_sysinfo_80130C88.level]);
+    sf_mopen_OpenHogForStreaming(path, sf_mopen_header_80146468);
+    MenuMainMoveCursor(0);
+    sf_mopen_xy_80146474 = 0x3C;
+    sf_mopen_xy_80146476 = 0xC;
+    sf_mopen_xy_80146478 = 0;
+    sf_mopen_xy_8014647A = 0xB;
+    sf_mopen_EGSDisplayFadeOff();
+}
+
+/* MENU 0x8014573C; authored name; prototype func_8013F144 (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Builds the current submenu's item strings from START (negative: run the submenu's enter hook first) into the menu text window; on a full text pool it truncates the submenu count (retail) or skips the rest for submenu 7. */
+void sf_MenuBuildItems(sint32 start)
+{
+    struct SfMiChar { uint8 opaque00[40]; sint32 unk_28; };
+    struct SfMiItem { sint32 count; char **strings; uint16 *ids; };
+    extern struct SfMiChar *sf_mitems_chars_80146454;
+    extern uint8 sf_mitems_window0_80145DA0;
+    extern uint8 sf_mitems_window3_80145DA3;
+    extern uint16 sf_mitems_ids_80146408[35];
+    extern sint32 sf_mitems_current_8014629C;
+    extern sint32 sf_mitems_cursor_80145DA4;
+    extern uint8 sf_mitems_menu_ids_80146294[8];
+    extern void (*sf_mitems_enter_80146320[13])(void);
+    extern struct SfMiItem *sf_mitems_tables_801462B8[13];
+    extern uint8 sf_mitems_counts_801462A8[13];
+    extern struct SfMiItem sf_mitems_objectives_80145DAC[13];
+    extern void (*sf_mitems_after_80146354[13])(void);
+    extern void (*sf_mitems_handlers_8013DD44[13])(sint32 cursor);
+    extern char sf_mitems_file_8013DD84[];
+    extern void sf_mitems_TextSetWindowMini(uint8 window, sint32 mini);
+    extern uint16 sf_mitems_TextAddString(uint8 window, char *text, sint32 limit, struct SfMiChar *chars);
+    extern void sf_mitems_TextAddStringMulti(uint8 window, sint32 count, char **strings, sint32 limit, struct SfMiChar *chars, uint16 *ids);
+    extern void sf_mitems_TextStringMakeNoise(uint16 id, sint32 a);
+    extern sint32 sf_mitems_TextStringLength(uint16 id, sint32 a);
+    extern void sf_mitems_EGSDebugAssert(sint32 a, sint32 b, char *file, sint32 line);
+    struct SfMiChar *chars = sf_mitems_chars_80146454;
+    struct SfMiItem *item;
+    sint32 menu;
+    sint32 i;
+    uint8 window;
+
+    if (sf_mitems_window0_80145DA0 != 0xFF) {
+        uint16 none = 0xFFFF;
+
+        for (i = 34; i >= 0; i--) {
+            sf_mitems_ids_80146408[i] = none;
+        }
+        if (sf_mitems_current_8014629C == 0) {
+            menu = sf_mitems_menu_ids_80146294[sf_mitems_cursor_80145DA4];
+        } else {
+            menu = sf_mitems_current_8014629C;
+        }
+        if (start < 0) {
+            start = 0;
+            if (sf_mitems_enter_80146320[menu] != 0) {
+                sf_mitems_enter_80146320[menu]();
+            }
+        }
+        item = &sf_mitems_tables_801462B8[menu][start];
+        if (menu == 7 || menu == 8) {
+            window = sf_mitems_window3_80145DA3;
+            sf_mitems_TextSetWindowMini(window, 1);
+        } else {
+            window = sf_mitems_window0_80145DA0;
+        }
+        if (sf_mitems_current_8014629C == 11 || (sf_mitems_current_8014629C == 0 && sf_mitems_menu_ids_80146294[sf_mitems_cursor_80145DA4] == 11)) {
+            while ((chars++)->unk_28 != 0) {
+            }
+            chars--;
+        }
+        if (item != 0) {
+            for (i = start; i < sf_mitems_counts_801462A8[menu]; i++, item++) {
+                if (sf_mitems_tables_801462B8[menu] == sf_mitems_objectives_80145DAC && item >= &sf_mitems_objectives_80145DAC[13]) {
+                    break;
+                }
+                if (item->count != 0) {
+                    if (item->count == 1) {
+                        *item->ids = sf_mitems_TextAddString(window, *item->strings, -1, chars);
+                    } else {
+                        sf_mitems_TextAddStringMulti(window, item->count, item->strings, -1, chars, item->ids);
+                    }
+                    if (*item->ids == 0xFFFF) {
+                        if (sf_mitems_current_8014629C == 7 || (sf_mitems_current_8014629C == 0 && sf_mitems_menu_ids_80146294[sf_mitems_cursor_80145DA4] == 7)) {
+                            i = sf_mitems_counts_801462A8[menu];
+                            continue;
+                        }
+                        sf_mitems_counts_801462A8[menu] = i;
+                        return;
+                    }
+                    sf_mitems_TextStringMakeNoise(*item->ids, 1);
+                    chars += sf_mitems_TextStringLength(*item->ids, 1);
+                    if (chars >= sf_mitems_chars_80146454 + 350) {
+                        sf_mitems_EGSDebugAssert(1, 0, sf_mitems_file_8013DD84, 4789);
+                    }
+                }
+            }
+        }
+        if (sf_mitems_after_80146354[menu] != 0) {
+            sf_mitems_after_80146354[menu]();
+        }
+        if (sf_mitems_current_8014629C != 0) {
+            sf_mitems_handlers_8013DD44[sf_mitems_current_8014629C](sf_mitems_cursor_80145DA4);
+        }
+    }
+}
+
+/* MENU 0x801432F8; authored name; prototype func_8013CD40 (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Weapon page icon load and weapon description streaming chain (its own StreamHogBlock completion callback: TAG < 26 loads the next weapon's TIM, otherwise splits WEAPDESC.TXT into the 26 description strings); retail names weapons 18 and 20 directly. */
+void sf_MenuLoadWeaponDescriptions(uint32 tag)
+{
+    struct SfMwItem { sint32 count; char **strings; uint16 *ids; };
+    struct SfMwIcon { uint8 opaque00[36]; sint32 unk_24; uint8 opaque28[4]; };
+    struct SfMwTexture { uint8 *tim; uint8 opaque04[44]; };
+    struct SfMwPos { uint16 x; uint16 y; };
+    struct SfMwWeapon { char *name; uint8 opaque04[28]; };
+    /* The two fixed names are word-aligned string literals in MENU .rdata (12 and 13 bytes with the NUL);
+       retail copies them with the builtin block move of a literal strcpy. */
+    struct SfMwName12 { sint32 w[3]; };
+    struct SfMwName13 { sint32 w[3]; char c; };
+    struct SfMwExt { char c[4]; };
+    extern struct SfMwItem sf_mwdesc_items_80145DAC[26];
+    extern uint16 sf_mwdesc_ids_80146408[35];
+    extern struct SfMwIcon *sf_mwdesc_map_801464B4;
+    extern char **sf_mwdesc_strings_80146460;
+    extern struct SfMwPos sf_mwdesc_pos_8012C7B0;
+    extern sint16 sf_mwdesc_page_80145DA8;
+    extern sint16 sf_mwdesc_ready_80145DAA;
+    extern struct SfMwWeapon sf_mwdesc_weapons_8010C384[32];
+    extern char sf_mwdesc_file_8013DD84[];
+    extern struct SfMwName12 sf_mwdesc_name20_8013DEF0;
+    extern struct SfMwName13 sf_mwdesc_name18_8013DEFC;
+    extern struct SfMwExt sf_mwdesc_ext_8013DF0C;
+    extern char sf_mwdesc_text_8013DF10[];
+    extern void sf_mwdesc_EGSTextureCreate(struct SfMwTexture *tex);
+    extern void sf_mwdesc_EGSTextureCreateSprite(struct SfMwTexture *tex, struct SfMwIcon *icon, sint16 x, sint16 y, sint32 a, sint32 b);
+    extern void sf_mwdesc_EGSTextureLoad(struct SfMwTexture *tex);
+    extern sint32 sf_mwdesc_DrawSync(sint32 mode);
+    extern sint32 sf_mwdesc_WeaponGetNextID(sint32 weapon);
+    extern char *sf_mwdesc_strcpy(char *out, char *text);
+    extern void sf_mwdesc_EGSDebugAssert(sint32 a, sint32 b, char *file, sint32 line);
+    extern sint32 sf_mwdesc_StreamHogBlock(char *name, void *dst, sint32 size, sint32 tag, void (*done)(uint32 tag));
+    char name[24];
+    struct SfMwTexture tex;
+    sint32 weapon;
+    sint32 i;
+    sint32 busy;
+    struct SfMwIcon *icon;
+    char *p;
+    char **strings;
+
+    if (tag < 26) {
+        weapon = sf_mwdesc_items_80145DAC[tag].ids - sf_mwdesc_ids_80146408;
+        icon = &sf_mwdesc_map_801464B4[tag];
+        tex.tim = (uint8 *)sf_mwdesc_strings_80146460;
+        sf_mwdesc_EGSTextureCreate(&tex);
+        sf_mwdesc_EGSTextureCreateSprite(&tex, icon, sf_mwdesc_pos_8012C7B0.x + 99, sf_mwdesc_pos_8012C7B0.y - 45, 0, 0);
+        sf_mwdesc_EGSTextureLoad(&tex);
+        icon->unk_24 = 3;
+        sf_mwdesc_DrawSync(0);
+        if (sf_mwdesc_page_80145DA8 == 6) {
+            do {
+                weapon = sf_mwdesc_WeaponGetNextID(weapon);
+                tag++;
+                if (weapon != 1) {
+                    switch (weapon) {
+                    case 20:
+                        __builtin_memcpy(name, &sf_mwdesc_name20_8013DEF0, 12);
+                        break;
+                    case 18:
+                        __builtin_memcpy(name, &sf_mwdesc_name18_8013DEFC, 13);
+                        break;
+                    default:
+                        sf_mwdesc_strcpy(name, sf_mwdesc_weapons_8010C384[weapon].name);
+                        i = 0;
+                        while (name[i] != '.') {
+                            if (name[i] == '\0') {
+                                sf_mwdesc_EGSDebugAssert(1, 0, sf_mwdesc_file_8013DD84, 3683);
+                            }
+                            i++;
+                        }
+                        i++;
+                        *(struct SfMwExt *)&name[i] = sf_mwdesc_ext_8013DF0C;
+                        break;
+                    }
+                    busy = sf_mwdesc_StreamHogBlock(name, sf_mwdesc_strings_80146460, 0xF000, tag, sf_MenuLoadWeaponDescriptions);
+                } else {
+                    busy = sf_mwdesc_StreamHogBlock(sf_mwdesc_text_8013DF10, sf_mwdesc_strings_80146460 + 26, 0xF000, -1, sf_MenuLoadWeaponDescriptions);
+                }
+            } while (busy != 0 && weapon != 1);
+        }
+    } else {
+        p = (char *)(sf_mwdesc_strings_80146460 + 26);
+        strings = sf_mwdesc_strings_80146460;
+        for (i = 0; i < 26; i++) {
+            while (!(*p >= '0' && *p <= '9') && !(*p >= 'A' && *p <= 'Z') && *p != '.') {
+                p++;
+            }
+            *strings++ = p;
+            while (*p != '*') {
+                p++;
+            }
+            *p = '\0';
+        }
+        sf_mwdesc_ready_80145DAA = 1;
+    }
+}
+
+/* MENU 0x80144C18; authored name; prototype func_8013E5B0 (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Steps the menu highlight rectangle (10.6 fixed point) toward its target, snapping and clearing the step when within half a step, and writes the highlight quad corners (retail drops the prototype's step setup). */
+void sf_MenuStepHighlight(void)
+{
+    struct SfMhRect { sint16 x; sint16 y; sint16 w; sint16 h; };
+    struct SfMhQuad { uint8 opaque00[16]; sint32 xy0; sint32 xy1; sint32 xy2; sint32 xy3; uint8 opaque20[4]; };
+#define SF_MH_ABS(v) ((v) < 0 ? -(v) : (v))
+#define SF_MH_STEP(cur, target, step) \
+    if (SF_MH_ABS((step) / 2) < SF_MH_ABS((target) - (cur))) { \
+        (cur) += (step); \
+    } else { \
+        (step) = 0; \
+        (cur) = (target); \
+    }
+#define SF_MH_XY(x, y) (((x) & 0xFFFF) | ((y) << 16))
+#ifdef SF_PS1_MATCHING
+    extern struct SfMhRect sf_mhstep_target_8014646C;
+#else
+#define sf_mhstep_target_8014646C (*(struct SfMhRect *)sf_draft_guest_ptr(0x8014646Cu))
+#endif
+#ifdef SF_PS1_MATCHING
+    extern struct SfMhRect sf_mhstep_cur_80146474[];
+#else
+#define sf_mhstep_cur_80146474 ((struct SfMhRect *)sf_draft_guest_ptr(0x80146474u))
+#endif
+#ifdef SF_PS1_MATCHING
+    extern struct SfMhRect sf_mhstep_step_8014647C;
+#else
+#define sf_mhstep_step_8014647C (*(struct SfMhRect *)sf_draft_guest_ptr(0x8014647Cu))
+#endif
+#ifdef SF_PS1_MATCHING
+    extern struct SfMhQuad *gMenuPolys;
+#else
+#define gMenuPolys (*(struct SfMhQuad * *)sf_draft_guest_ptr(0x80115F34u))
+#endif
+    sint32 x, y, w, h;
+    struct SfMhQuad *quad;
+
+    SF_MH_STEP(sf_mhstep_cur_80146474[0].x, sf_mhstep_target_8014646C.x, sf_mhstep_step_8014647C.x);
+    SF_MH_STEP(sf_mhstep_cur_80146474[0].y, sf_mhstep_target_8014646C.y, sf_mhstep_step_8014647C.y);
+    SF_MH_STEP(sf_mhstep_cur_80146474[0].w, sf_mhstep_target_8014646C.w, sf_mhstep_step_8014647C.w);
+    SF_MH_STEP(sf_mhstep_cur_80146474[0].h, sf_mhstep_target_8014646C.h, sf_mhstep_step_8014647C.h);
+    x = sf_mhstep_cur_80146474[0].x >> 6;
+    y = sf_mhstep_cur_80146474[0].y >> 6;
+    w = sf_mhstep_cur_80146474[0].w >> 6;
+    h = sf_mhstep_cur_80146474[0].h >> 6;
+    quad = &gMenuPolys[30];
+    quad->xy0 = SF_MH_XY(x, y);
+    quad->xy1 = SF_MH_XY(x + w, y);
+    quad->xy2 = SF_MH_XY(x, y + h);
+    quad->xy3 = SF_MH_XY(x + w, y + h);
+#undef SF_MH_ABS
+#undef SF_MH_STEP
+#undef SF_MH_XY
+#ifndef SF_PS1_MATCHING
+#undef sf_mhstep_target_8014646C
+#undef sf_mhstep_cur_80146474
+#undef sf_mhstep_step_8014647C
+#undef gMenuPolys
+#endif
+}
+
+/* MENU 0x80143C6C; authored name; prototype counterpart func_8013DC98 builds the same objective list (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Map page setup: open-objective list (optional level title row first), item count, and on first entry the map sprite reset, highlight quads and the map texture stream (MenuStreamNextMapTexture callback). */
+void sf_MenuMapInit(void)
+{
+    struct SfMmObjectives { sint32 count; char **texts; uint8 opaque08[8]; uint32 done_10; uint32 failed_14; uint32 known_18; sint32 unk_1C; };
+    struct SfMmSys { sint16 level; uint8 opaque02[30]; };
+    struct SfMmItem { sint32 count; char **strings; uint16 *ids; };
+    struct SfMmPair { char *label; char *text; };
+    struct SfMmSprite { uint8 opaque00[8]; sint16 unk_08; sint16 unk_0A; uint8 opaque0c[32]; };
+    struct SfMmQuad { uint8 opaque00[4]; sint32 z_04; uint8 opaque08[28]; };
+    struct SfMmQuadPair { struct SfMmQuad q[2]; };
+    extern struct SfMmObjectives *gObjectives;
+    extern struct SfMmSys sf_mmap_sysinfo_80130C88;
+    extern char sf_mmap_file_8013DD84[];
+    extern void *sf_mmap_maps_801460E0[20];
+    extern sint32 sf_mmap_extra_80146130[20];
+    extern struct SfMmItem sf_mmap_items_80145DAC[13];
+    extern struct SfMmPair sf_mmap_pairs_80146180[13];
+    extern char *sf_mmap_title_80145D24;
+    extern uint16 sf_mmap_ids_80146408[35];
+    extern uint8 sf_mmap_count_801462AF;
+    extern sint16 sf_mmap_page_80145DA8;
+    extern sint16 sf_mmap_state_80145DAA;
+    extern struct SfMmSprite *sf_mmap_sprites_801464B4;
+    extern struct SfMmQuad *sf_mmap_quad_80146484;
+    extern struct SfMmQuadPair *sf_mmap_pairs_80146488;
+    extern void *sf_mmap_buffer_80146460;
+    extern char sf_mmap_name_8013DF38[];
+    extern void sf_mmap_EGSDebugAssert(sint32 a, sint32 b, char *file, sint32 line);
+    extern void MenuWeaponsRemove(void);
+    extern void sf_mmap_EGSDisplayBuildPoly4F(void *poly, sint32 color, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_mmap_FlushAllStreamRequests(void);
+    extern sint32 sf_mmap_StreamHogBlock(char *name, void *dst, sint32 size, sint32 tag, void (*done)(uint32 tag));
+    extern void MenuStreamNextMapTexture(uint32 tag);
+    extern void sf_mmap_MenuMapStreamFailed(sint32 page);
+    struct SfMmItem *item;
+    struct SfMmPair *pair;
+    sint32 i;
+
+    if (gObjectives == 0) {
+        sf_mmap_EGSDebugAssert(1, 0, sf_mmap_file_8013DD84, 3910);
+    }
+    if (gObjectives->count >= 9) {
+        sf_mmap_EGSDebugAssert(1, 0, sf_mmap_file_8013DD84, 3911);
+    }
+    if (sf_mmap_maps_801460E0[sf_mmap_sysinfo_80130C88.level] == 0) {
+        gObjectives->unk_1C = 0;
+    }
+    item = sf_mmap_items_80145DAC;
+    pair = sf_mmap_pairs_80146180;
+    if (sf_mmap_extra_80146130[sf_mmap_sysinfo_80130C88.level] != 0) {
+        pair->text = sf_mmap_title_80145D24;
+        item->count = 2;
+        item->strings = &pair->label;
+        pair++;
+        item->ids = sf_mmap_ids_80146408;
+        item++;
+    }
+    for (i = 0; i < gObjectives->count; i++) {
+        if (gObjectives != 0 && (gObjectives->known_18 & (1 << i)) && !(gObjectives->done_10 & (1 << i)) && !(gObjectives->failed_14 & (1 << i))) {
+            pair->text = gObjectives->texts[i];
+            item->count = 2;
+            item->strings = &pair->label;
+            pair++;
+            item->ids = &sf_mmap_ids_80146408[(i + 1) * 2];
+            item++;
+        }
+    }
+    sf_mmap_count_801462AF = item - sf_mmap_items_80145DAC;
+    if (sf_mmap_page_80145DA8 != 7) {
+        MenuWeaponsRemove();
+        sf_mmap_state_80145DAA = 0;
+        for (i = 0; i < 16; i++) {
+            sf_mmap_sprites_801464B4[i].unk_0A = 0;
+            sf_mmap_sprites_801464B4[i].unk_08 = 0;
+        }
+        sf_mmap_EGSDisplayBuildPoly4F(&sf_mmap_quad_80146484[0], 0x5CFFFF, 0, 0, 0, 0);
+        sf_mmap_EGSDisplayBuildPoly4F(&sf_mmap_quad_80146484[1], 0, 0, 0, 0, 0);
+        sf_mmap_quad_80146484[0].z_04 = 1;
+        sf_mmap_quad_80146484[1].z_04 = 2;
+        for (i = 0; i < 8; i++) {
+            sf_mmap_EGSDisplayBuildPoly4F(&sf_mmap_pairs_80146488[i].q[0], 0, 0, 0, 0, 0);
+            sf_mmap_EGSDisplayBuildPoly4F(&sf_mmap_pairs_80146488[i].q[1], 0, 0, 0, 0, 0);
+            sf_mmap_pairs_80146488[i].q[1].z_04 = 2;
+        }
+        sf_mmap_FlushAllStreamRequests();
+        sf_mmap_page_80145DA8 = 7;
+        if (sf_mmap_StreamHogBlock(sf_mmap_name_8013DF38, sf_mmap_buffer_80146460, 0xF000, 0, MenuStreamNextMapTexture) != 0) {
+            sf_mmap_MenuMapStreamFailed(0);
+        }
+    } else {
+        sf_mmap_MenuMapStreamFailed(-1);
+    }
+}

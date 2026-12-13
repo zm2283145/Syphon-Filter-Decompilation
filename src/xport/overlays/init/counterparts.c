@@ -1759,3 +1759,161 @@ void sf_TGTObjInit(void *object, sint32 type)
     }
 #undef rt
 }
+
+/* INIT 0x80152D6C; prototype SIPHON.MAP name InitStreaming (prototype main terrain.c; retail moved it into INIT) (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Clears the texture page map and fills both VRAM hog banks' page table (sector positions) for the level. */
+void sf_InitStreaming(void)
+{
+    struct SfIsVram { uint32 unk_00; uint8 pos[4]; uint8 opaque08; uint8 page; uint8 page2; uint8 opaque0b[5]; };
+    extern uint8 gTexturePageMap[64];
+    extern char sf_istream_name_8012FF68[];
+    extern char sf_istream_format_8014C45C[];
+    extern char *gLevelNames[];
+    extern sint16 sf_istream_level_80130C88;
+    extern char sf_istream_bank0_8014C0A8[];
+    extern char sf_istream_bank1_8014C470[];
+    extern char sf_istream_file_8014C284[];
+    extern uint16 gVramHogCount;
+    extern struct SfIsVram gVRAMMap[2][33];
+    extern void sf_istream_InitStreamRequests(void);
+    extern sint32 sf_istream_sprintf(char *out, char *format, ...);
+    extern sint32 sf_istream_EGSFileSearchCD(uint8 *pos, char *name);
+    extern void sf_istream_EGSDebugAssert(sint32 a, sint32 b, char *file, sint32 line);
+    extern sint32 sf_istream_CdPosToInt(sint32 pos);
+    extern void sf_istream_CdIntToPos(sint32 sector, uint8 *pos);
+    uint8 pos[0x50];
+    uint8 *map;
+    sint32 file;
+    sint32 sector;
+    sint32 bank;
+    sint32 i;
+    struct SfIsVram *entry;
+
+    sf_istream_InitStreamRequests();
+    for (bank = 0, map = gTexturePageMap; bank < 2; bank++) {
+        for (i = 31; i >= 0; i--) {
+            (map + bank * 32)[i] = 0;
+        }
+        sf_istream_sprintf(sf_istream_name_8012FF68, sf_istream_format_8014C45C, gLevelNames[sf_istream_level_80130C88],
+                           bank ? sf_istream_bank1_8014C470 : sf_istream_bank0_8014C0A8);
+        file = sf_istream_EGSFileSearchCD(pos, sf_istream_name_8012FF68);
+        if (bank == 0) {
+            if (file == 0) {
+                sf_istream_EGSDebugAssert(1, 0, sf_istream_file_8014C284, 1830);
+            }
+        }
+        if (file != 0) {
+            gVramHogCount++;
+            sector = sf_istream_CdPosToInt(file) + 1;
+            for (i = 0; i < 33; i++, sector += 0x10) {
+                entry = &gVRAMMap[bank][i];
+                entry->unk_00 = 0;
+                sf_istream_CdIntToPos(sector, entry->pos);
+                entry->page = i;
+                entry->page2 = i;
+            }
+        }
+    }
+}
+
+/* INIT 0x8015421C; prototype SIPHON.MAP name GameCameraScrimInit (prototype main gamecam.c; retail moved it into INIT and creates the scrim through GameCameraCreateScrimAnim) (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Scrim model setup and the 13 VRAM move primitives of the level's PMI rectangles. */
+void sf_GameCameraScrimInit(void)
+{
+    struct SfIsRect { sint16 x; sint16 y; sint16 w; sint16 h; };
+    struct SfIsPmi { sint32 unk_00; sint32 unk_04; uint8 move[24]; };
+    struct SfIsLev { uint8 opaque00[84]; sint16 src_x; sint16 src_y; sint16 dst_x; sint16 dst_y; };
+    extern char sf_iscrim_name_8014C4F4[];
+    extern struct SfIsLev *gLevData;
+    extern struct SfIsRect sf_iscrim_rects_8012F950[13];
+    extern struct SfIsPmi sf_iscrim_pmi_80130D38[13];
+    extern void sf_iscrim_LevelGetModel(char *name, sint16 **model);
+    extern void sf_iscrim_GameCameraCreateScrimAnim(sint16 *model);
+    extern void sf_iscrim_GameCameraSetScrimFlag(sint32 flag);
+    extern void sf_iscrim_GameCameraSetScrimFR(sint32 on);
+    extern void sf_iscrim_SetDrawMove(void *move, struct SfIsRect *rect, sint32 x, sint32 y);
+    sint16 *model;
+    sint32 i;
+    struct SfIsPmi *pmi;
+    sint32 flag;
+
+    sf_iscrim_LevelGetModel(sf_iscrim_name_8014C4F4, &model);
+    if (model != 0) {
+        sf_iscrim_GameCameraCreateScrimAnim(model);
+        flag = 1;
+    } else {
+        flag = -1;
+    }
+    sf_iscrim_GameCameraSetScrimFlag(flag);
+    if (gLevData->src_x != 0) {
+        struct SfIsRect src;
+        struct SfIsRect dst;
+
+        src.x = gLevData->src_x;
+        src.y = gLevData->src_y;
+        dst.x = gLevData->dst_x;
+        dst.y = gLevData->dst_y;
+        sf_iscrim_rects_8012F950[0].x = src.x;
+        sf_iscrim_rects_8012F950[0].y = src.y;
+        sf_iscrim_rects_8012F950[0].w = 1;
+        sf_iscrim_rects_8012F950[0].h = 0x40;
+        sf_iscrim_rects_8012F950[1].x = src.x + 0x3F;
+        sf_iscrim_rects_8012F950[1].y = src.y + 0x40;
+        sf_iscrim_rects_8012F950[1].w = 1;
+        sf_iscrim_rects_8012F950[1].h = 0x40;
+        sf_iscrim_rects_8012F950[2].x = src.x;
+        sf_iscrim_rects_8012F950[2].y = src.y + 0x40;
+        sf_iscrim_rects_8012F950[2].w = 1;
+        sf_iscrim_rects_8012F950[2].h = 0x40;
+        sf_iscrim_rects_8012F950[3].x = src.x;
+        sf_iscrim_rects_8012F950[3].y = src.y + 0x80;
+        sf_iscrim_rects_8012F950[3].w = 1;
+        sf_iscrim_rects_8012F950[3].h = 0x40;
+        sf_iscrim_rects_8012F950[4].x = src.x + 0x3F;
+        sf_iscrim_rects_8012F950[4].y = src.y + 0xC0;
+        sf_iscrim_rects_8012F950[4].w = 1;
+        sf_iscrim_rects_8012F950[4].h = 0x40;
+        sf_iscrim_rects_8012F950[5].x = src.x;
+        sf_iscrim_rects_8012F950[5].y = src.y + 0xC0;
+        sf_iscrim_rects_8012F950[5].w = 1;
+        sf_iscrim_rects_8012F950[5].h = 0x40;
+        for (i = 0; i < 6; i++) {
+            sf_iscrim_SetDrawMove(sf_iscrim_pmi_80130D38[i].move, &sf_iscrim_rects_8012F950[i], dst.x + i, dst.y);
+            pmi = &sf_iscrim_pmi_80130D38[i];
+            pmi->unk_04 = 1;
+            pmi->unk_00 = 0;
+        }
+        sf_iscrim_rects_8012F950[6].x = src.x + 1;
+        sf_iscrim_rects_8012F950[6].y = src.y;
+        sf_iscrim_rects_8012F950[6].w = 0x3F;
+        sf_iscrim_rects_8012F950[6].h = 0x100;
+        sf_iscrim_SetDrawMove(sf_iscrim_pmi_80130D38[6].move, &sf_iscrim_rects_8012F950[6], src.x, src.y);
+        sf_iscrim_pmi_80130D38[6].unk_04 = 1;
+        sf_iscrim_pmi_80130D38[6].unk_00 = 0;
+        for (i = 7; i < 13; i++) {
+            sf_iscrim_rects_8012F950[i].x = dst.x - (7 - i);
+            sf_iscrim_rects_8012F950[i].y = dst.y;
+            sf_iscrim_rects_8012F950[i].w = 1;
+            sf_iscrim_rects_8012F950[i].h = 0x40;
+        }
+        sf_iscrim_SetDrawMove(sf_iscrim_pmi_80130D38[7].move, &sf_iscrim_rects_8012F950[7], src.x + 0x3F, src.y + 0x40);
+        sf_iscrim_pmi_80130D38[7].unk_04 = 1;
+        sf_iscrim_pmi_80130D38[7].unk_00 = 0;
+        sf_iscrim_SetDrawMove(sf_iscrim_pmi_80130D38[8].move, &sf_iscrim_rects_8012F950[8], src.x + 0x3E, src.y + 0x40);
+        sf_iscrim_pmi_80130D38[8].unk_04 = 1;
+        sf_iscrim_pmi_80130D38[8].unk_00 = 0;
+        sf_iscrim_SetDrawMove(sf_iscrim_pmi_80130D38[9].move, &sf_iscrim_rects_8012F950[9], src.x + 0x3F, src.y);
+        sf_iscrim_pmi_80130D38[9].unk_04 = 1;
+        sf_iscrim_pmi_80130D38[9].unk_00 = 0;
+        sf_iscrim_SetDrawMove(sf_iscrim_pmi_80130D38[10].move, &sf_iscrim_rects_8012F950[10], src.x + 0x3F, src.y + 0xC0);
+        sf_iscrim_pmi_80130D38[10].unk_04 = 1;
+        sf_iscrim_pmi_80130D38[10].unk_00 = 0;
+        sf_iscrim_SetDrawMove(sf_iscrim_pmi_80130D38[11].move, &sf_iscrim_rects_8012F950[11], src.x + 0x3E, src.y + 0xC0);
+        sf_iscrim_pmi_80130D38[11].unk_04 = 1;
+        sf_iscrim_pmi_80130D38[11].unk_00 = 0;
+        sf_iscrim_SetDrawMove(sf_iscrim_pmi_80130D38[12].move, &sf_iscrim_rects_8012F950[12], src.x + 0x3F, src.y + 0x80);
+        sf_iscrim_pmi_80130D38[12].unk_04 = 1;
+        sf_iscrim_pmi_80130D38[12].unk_00 = 0;
+        sf_iscrim_GameCameraSetScrimFR(0);
+        return;
+    }
+    sf_iscrim_GameCameraSetScrimFR(0);
+}
