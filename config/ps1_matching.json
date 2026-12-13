@@ -17294,6 +17294,25 @@
       "size": 1532,
       "asm_source": "src/asm/los_rot_box_v.s",
       "target_sha256": "9f58c5ad2284bd6ee894bdb6c88fce0f52e27c8482387378b645a251efc17d3f"
+    },
+    {
+      "name": "LOSSetupGTEBoth",
+      "address": "0x80077DB0",
+      "size": 496,
+      "asm_source": "src/asm/los_setup_gte_both.s",
+      "target_sha256": "38de047eb26f0757b9259c8df18705ad25f2bedddd0afd8f6bce45cb027cc884"
+    },
+    {
+      "name": "sub_800848D4",
+      "address": "0x800848D4",
+      "size": 196,
+      "target_sha256": "377e9484e9bb35805642370376e051d03a87cad9e05551120f7fa978d96da885",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "prototype": "0x800837E8"
     }
   ],
   "external_functions": [
@@ -18422,11 +18441,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "SetSoundVol",
-      "address": "0x800C12E4",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "rand",
       "address": "0x800EC8F4",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -18874,10 +18888,6 @@
       "address": "0x800CB250"
     },
     {
-      "name": "sub_800848D4",
-      "address": "0x800848D4"
-    },
-    {
       "name": "SetDrawMode",
       "address": "0x800E5ED4"
     },
@@ -19190,10 +19200,6 @@
       "address": "0x800630C0"
     },
     {
-      "name": "sub_800BF2A0",
-      "address": "0x800BF2A0"
-    },
-    {
       "name": "NPCActivate",
       "address": "0x800659B8",
       "status": "Exact US retail implementation; existing link binding retained."
@@ -19333,6 +19339,15 @@
       "address": "0x8006ED44",
       "status": "unverified dependency",
       "identity_evidence": "Authored name; retail address binding only: mode-1 physics integrator called by sub_80071384"
+    },
+    {
+      "name": "SetSoundVol",
+      "address": "0x800C12E4",
+      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+    },
+    {
+      "name": "sub_800BF2A0",
+      "address": "0x800BF2A0"
     }
   ],
   "global_pointer": "0x80115C68",

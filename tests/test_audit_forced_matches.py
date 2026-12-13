@@ -18,6 +18,8 @@ def test_detectors_flag_steering_constructs():
     assert audit.detect('void f(void) { __asm__(""); }') == ['asm_barrier']
     assert audit.detect('void f(void) { register int x asm("$2"); }') == ['register_hint']
     assert audit.detect('void f(void) { volatile int x; }') == ['volatile']
+    assert audit.detect('void f(void) { do { } while (0); }') == ['block_barrier']
+    assert audit.detect('void f(int *p) { do { p++; } while (*p); }') == []
     assert audit.detect('void f(void) { /* volatile in a comment */ int x = 0; }') == []
 
 
