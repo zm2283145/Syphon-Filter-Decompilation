@@ -17850,6 +17850,18 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "sub_80031488",
+      "address": "0x80031488",
+      "size": 976,
+      "target_sha256": "d1f8cd4256ec2290a9834985416be73fd3dfac016c0110602d26618c00fa364e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,gCurrentWeapon,gPlayerRadioFlag"
+      ]
     }
   ],
   "external_functions": [
@@ -19703,10 +19715,6 @@
     {
       "name": "sub_8001F1B8",
       "address": "0x8001F1B8"
-    },
-    {
-      "name": "sub_80031488",
-      "address": "0x80031488"
     },
     {
       "name": "sub_80031858",

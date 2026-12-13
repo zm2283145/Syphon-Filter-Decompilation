@@ -325,4 +325,17 @@ typedef struct SfGbGobj { uint8_t opaque_00[8]; SfGbAnim *anim; SfGbMove *move; 
 #define SF_GB_HALVE(x) ((x) >= 0 ? (x) >> 1 : -(-(x) >> 1))
 #endif
 
+#ifdef SF_PS1_MATCHING
+/* Views of sub_80031488 (claude_main_r12.c; prototype target.c func_80031F6C): AUTHORED names. */
+typedef struct SfAvVec { int32_t vx, vy, vz, pad; } SfAvVec;
+typedef struct SfAvTarget { int16_t targetId; uint8_t opaque_02[52]; int16_t facing; int16_t angleScore; } SfAvTarget;
+typedef struct SfAvFrame { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfAvFrame;
+typedef struct SfAvAnim { uint8_t opaque_00[12]; SfAvFrame *frame; } SfAvAnim;
+typedef struct SfAvMove { SfAvVec pos; uint8_t opaque_10[16]; SfAvVec head; } SfAvMove;
+typedef struct SfAvCas { uint32_t flags; } SfAvCas;
+typedef struct SfAvGobj { uint8_t opaque_00[2]; int16_t id; uint8_t opaque_04[4]; SfAvAnim *anim; SfAvMove *move; SfAvCas *cas; SfAvTarget *target; uint8_t opaque_18[10]; uint8_t npcState; } SfAvGobj;
+typedef struct SfAvInfo { uint8_t opaque_00[0x24]; union { uint8_t weapon; uint32_t flags; } w; uint8_t opaque_28[12]; SfAvGobj *runtime; uint8_t opaque_38[20]; } SfAvInfo;
+typedef struct SfAvWeapon { uint8_t opaque_00[12]; uint32_t unk0 : 3; uint32_t kind : 3; uint8_t opaque_10[16]; } SfAvWeapon;
+#endif
+
 #endif

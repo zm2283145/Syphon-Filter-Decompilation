@@ -510,3 +510,96 @@ int32_t sub_8006ED44(SfGbGobj *obj)
     return 1;
 }
 #endif
+
+/* 0x80031488: sub_80031488 (prototype target.c func_80031F6C, a static with no MAP entry). Aim/facing score of a target pair: the angle between the shooter's heading and the bearing to the target (folded to 0..0x800; NPC shooters report it to NPCPickAimer); for the player the angle score (bonus inside 0x71, penalty past 0x400, -3000 past 0x4B0 with a kind-2 weapon); otherwise the facing score (-5000 for the radio-silenced player target, from the head-to-head bearing when the target's CAS flag 8 is set, else 0). Retail differs from the prototype in taking the target position from its frame and in testing the CAS pointer before its flags. The weapon lookup is the prototype ACT_WEAPON macro written out. Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/target.c, used with the author's permission) as orientation. PS1-only. */
+#ifdef SF_PS1_MATCHING
+void sub_80031488(SfAvGobj *rt)
+{
+    extern SfAvInfo *sfInfo_ __asm__("gameObjectsInfo");
+    extern int32_t sfPlayer_ __asm__("gPlayerOffset");
+    extern int32_t sfCurWeapon_ __asm__("gCurrentWeapon");
+    extern uint8_t sfRadio_ __asm__("gPlayerRadioFlag");
+    extern SfAvWeapon sfWeapons_[] __asm__("gWeaponInfo");
+    extern int32_t sfAtan2_(int32_t, int32_t) __asm__("ratan2");
+    extern void sfPickAimer_(int16_t, int32_t) __asm__("NPCPickAimer");
+    SfAvTarget *target = rt->target;
+    SfAvGobj *other = sfInfo_[target->targetId].runtime;
+    SfAvVec otherPos;
+    SfAvVec myPos;
+    SfAvVec diff;
+    SfAvVec fwd;
+    SfAvFrame *frame;
+    int32_t heading;
+    int32_t bearing;
+    int32_t angle;
+    int32_t score = 0;
+
+    frame = rt->anim->frame;
+    myPos = rt->move->pos;
+    otherPos.vx = other->anim->frame->t[0];
+    otherPos.vy = other->anim->frame->t[1];
+    otherPos.vz = other->anim->frame->t[2];
+    otherPos.vy = -otherPos.vy;
+    fwd.vx = frame->m[0][2];
+    fwd.vy = frame->m[1][2];
+    fwd.vz = frame->m[2][2];
+    fwd.vy = -fwd.vy;
+    heading = sfAtan2_(fwd.vz, fwd.vx);
+    diff.vz = otherPos.vz - myPos.vz;
+    diff.vx = otherPos.vx - myPos.vx;
+    diff.vy = otherPos.vy - myPos.vy;
+    bearing = sfAtan2_(diff.vz, diff.vx);
+    angle = heading - bearing;
+    if (angle < 0) {
+        angle += 0x1000;
+    }
+    if (angle > 0x800) {
+        angle = 0x1000 - angle;
+    }
+    if (rt->npcState == 2) {
+        sfPickAimer_(rt->id, angle);
+    }
+    if (rt->id == sfPlayer_) {
+        if (angle < 0x71) {
+            score = (0x71 - angle) >> 1;
+        } else if (angle > 0x400) {
+            score = (0x400 - angle) >> 5;
+        }
+        if (sfWeapons_[rt->id != sfPlayer_
+                ? (sfInfo_[rt->id].w.weapon ? sfInfo_[rt->id].w.weapon
+                    : (sfInfo_[rt->id].w.flags & 0x3000) == 0x1000 ? 19
+                    : (sfInfo_[rt->id].w.flags & 0x3000) == 0x2000 ? 20
+                    : 0)
+                : sfCurWeapon_].kind == 2 && angle > 0x4B0) {
+            score = -3000;
+        }
+        target->angleScore = score;
+    } else if (sfRadio_ && other->id == sfPlayer_) {
+        target->facing = -5000;
+    } else if (other->cas != NULL && (other->cas->flags & 8)) {
+        SfAvVec b;
+        SfAvVec a;
+        SfAvVec d;
+
+        a = other->move->head;
+        b = rt->move->head;
+        d.vz = a.vz - b.vz;
+        d.vx = a.vx - b.vx;
+        d.vy = a.vy - b.vy;
+        angle = bearing - sfAtan2_(d.vz, d.vx);
+        if (angle < 0) {
+            angle += 0x1000;
+        }
+        if (angle > 0x800) {
+            angle = 0x1000 - angle;
+        }
+        if (angle > 0x400) {
+            angle = 0x800 - angle;
+        }
+        score = -((angle * 120) >> 11);
+        target->facing = score;
+    } else {
+        target->facing = 0;
+    }
+}
+#endif
