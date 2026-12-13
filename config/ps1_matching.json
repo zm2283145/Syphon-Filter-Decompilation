@@ -18034,6 +18034,23 @@
         "size": 56,
         "target_sha256": "bf7d51490ff8df7efe2170f13f58fe2b7dc418b0963fe2e7c0430d683a4cccf9"
       }
+    },
+    {
+      "name": "sub_800869EC",
+      "address": "0x800869EC",
+      "size": 1112,
+      "target_sha256": "2312532d1cfcd6bd4c2e8274191e136eea940883415d1ed7b3d7bf0e6b3dbebc",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-la",
+        "--absolute-externs=gSystemTick,gCamera,sf_upstream_text_windows"
+      ],
+      "forced_match": [
+        "register_hint"
+      ]
     }
   ],
   "external_functions": [
@@ -19953,12 +19970,6 @@
       "status": "Address alias for reconstructed PickupObjectIsNotMaxed; retained for existing byte-return caller declarations; no separate matching credit"
     },
     {
-      "name": "sub_800869EC",
-      "address": "0x800869EC",
-      "status": "unverified dependency",
-      "identity_evidence": "Authored name; retail address binding only (match-main): per-window text update called by TextUpdate"
-    },
-    {
       "name": "SsSeqSetCrescendo",
       "address": "0x800F28C4"
     },
@@ -20043,6 +20054,11 @@
       "name": "__gedf2",
       "address": "0x800FF1A4",
       "identity_evidence": "SIPHON.MAP __gedf2 0x800F9174 (+0x6030, same shift as __floatsidf); libcall for WeaponTaser's tick >= 30.0 test"
+    },
+    {
+      "name": "sub_80087528",
+      "address": "0x80087528",
+      "identity_evidence": "MAIN routine at 0x80087528 (prototype text.c func_800862B0, string recolour) called by sub_800869EC; unmatched, bound by address"
     }
   ],
   "global_pointer": "0x80115C68",
