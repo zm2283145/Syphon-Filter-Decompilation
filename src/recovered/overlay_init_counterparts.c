@@ -2163,6 +2163,169 @@ void SetupTerrain(sint32 sectorsPerBlock, uint8 preload)
     sf_iterr_SysLoadTextureCacheOverlay(0, 0);
 }
 
+/* INIT 0x8014E1B8; authored name (no prototype SIPHON.MAP entry; INIT's counterpart of the TITLE AnimateMemCardScreen frame, MrSapps/UnfilteredSyphon title.c used as orientation; retail decides). Builds (frame <= 0) and animates the level-load (mode six) frame: 17 outline polys with their edge lines, 43 grid lines and three accent lines; on = adds them progressively with frame (edges 11/15 stay hidden), off = removes the spare text window and deletes them. Calls InitUpdateModeSixLines(0) after building the polys. */
+uint8 InitAnimateModeSixScreen(uint8 on, sint32 frame)
+{
+    struct SfM6Poly { void *next; sint32 type; uint8 opaque08[4]; sint32 rgbc; uint8 opaque10[20]; };
+    struct SfM6Line { void *next; sint32 type; uint8 opaque08[4]; sint32 rgbc; uint8 opaque10[8]; };
+#define SF_M6_XY(x, y) (((x) & 0xFFFF) | ((y) << 16))
+#define SF_M6_COUNT(a) (sizeof(a) / sizeof((a)[0]))
+    extern const sint32 sf_im6_points_8014C17C[18][2];
+    extern struct SfM6Poly sf_im6_polys_801546FC[17];
+    extern struct SfM6Line sf_im6_edges_80154960[17][2];
+    extern struct SfM6Line sf_im6_lines_80154C90[43];
+    extern struct SfM6Line sf_im6_extra_80155098[3];
+    extern void *sf_im6_camera_80116964;
+    extern uint8 sf_im6_window_80115F16;
+    extern void sf_im6_EGSDisplayBuildPoly4F(void *poly, sint32 color, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_im6_EGSDisplayBuildLineF(void *line, sint32 color, sint32 a, sint32 b);
+    extern void sf_im6_InitUpdateModeSixLines(sint32 percent);
+    extern void sf_im6_EGSDisplayAddPoly(void *camera, void *poly);
+    extern void sf_im6_EGSDisplayDeletePoly(void *camera, void *poly);
+    extern void sf_im6_TextRemoveWindowNow(sint32 window);
+    sint32 i;
+    sint32 x;
+    sint16 y;
+    struct SfM6Line *line;
+
+    if (frame <= 0 && on) {
+        const sint32 (*pt)[2] = sf_im6_points_8014C17C;
+        struct SfM6Poly *poly = sf_im6_polys_801546FC;
+        struct SfM6Line *edge = sf_im6_edges_80154960[0];
+
+        line = sf_im6_lines_80154C90;
+        for (i = 0; i < SF_M6_COUNT(sf_im6_polys_801546FC); i++, pt++) {
+            sint32 nextOuter, nextInner;
+
+            nextOuter = pt[1][0];
+            nextInner = pt[1][1];
+            sf_im6_EGSDisplayBuildPoly4F(poly, 0x5A281E, pt[0][0], pt[0][1], nextOuter, nextInner);
+            poly->type = 2;
+            poly++;
+            poly->next = 0;
+            sf_im6_EGSDisplayBuildLineF(edge, 0xB4645A, pt[0][0], nextOuter);
+            edge->type = 1;
+            edge++;
+            edge->next = 0;
+            sf_im6_EGSDisplayBuildLineF(edge, 0xB4645A, pt[0][1], nextInner);
+            edge->type = 1;
+            edge++;
+            edge->next = 0;
+        }
+        sf_im6_InitUpdateModeSixLines(0);
+        for (i = 0; i < 27; i++) {
+            x = i * 12 - 156;
+            y = 70;
+            if (i >= 9 && i < 18) {
+                y = 83;
+            }
+            sf_im6_EGSDisplayBuildLineF(line, 0x461E28, SF_M6_XY(x, -93), SF_M6_XY(x, y));
+            line->type = 7;
+            line++;
+            line->next = 0;
+        }
+        for (i = 0; i < 16; i++) {
+            x = i * 10 - 88;
+            sf_im6_EGSDisplayBuildLineF(line, 0x461E28, SF_M6_XY(-167, (uint16)x), SF_M6_XY(167, (uint16)x));
+            line->type = 7;
+            line++;
+            line->next = 0;
+        }
+        {
+            struct SfM6Line *x3 = sf_im6_extra_80155098;
+
+            for (i = 0; i < 3; i++, x3++) {
+                sf_im6_EGSDisplayBuildLineF(x3, 0xFFB478, SF_M6_XY(-50, (uint16)(i + 79)), SF_M6_XY(-50, (uint16)(i + 79)));
+            }
+        }
+    }
+    if (on) {
+        struct SfM6Poly *p = sf_im6_polys_801546FC;
+        struct SfM6Line *e = sf_im6_edges_80154960[0];
+        struct SfM6Line *l;
+        sint32 nPolys;
+
+        nPolys = SF_M6_COUNT(sf_im6_polys_801546FC) * frame / 12;
+        for (i = 0; i < nPolys; i++) {
+            if (p->next == 0) {
+                sf_im6_EGSDisplayAddPoly(sf_im6_camera_80116964, p);
+            }
+            p->rgbc = 0x285A281E;
+            p++;
+            if (e->next == 0 && i != 11) {
+                sf_im6_EGSDisplayAddPoly(sf_im6_camera_80116964, e);
+            }
+            e++;
+            if (e->next == 0 && i != 15) {
+                sf_im6_EGSDisplayAddPoly(sf_im6_camera_80116964, e);
+            }
+            e++;
+        }
+        if (i < SF_M6_COUNT(sf_im6_polys_801546FC)) {
+            sf_im6_EGSDisplayAddPoly(sf_im6_camera_80116964, p);
+            p->rgbc = 0x28FFB478;
+        }
+        l = sf_im6_lines_80154C90;
+        nPolys = 43 * frame / 12;
+        for (i = 0; i < nPolys; i++) {
+            if (l->next == 0) {
+                sf_im6_EGSDisplayAddPoly(sf_im6_camera_80116964, l);
+            }
+            l->rgbc = 0x40461E28;
+            l++;
+        }
+        if (i < 43) {
+            sf_im6_EGSDisplayAddPoly(sf_im6_camera_80116964, l);
+            l->rgbc = 0x40F0B478;
+        }
+    } else {
+        struct SfM6Poly *p;
+        struct SfM6Line *e;
+        struct SfM6Line *l;
+        sint32 nPolys;
+
+        if (sf_im6_window_80115F16 != 0xFF) {
+            sf_im6_TextRemoveWindowNow(sf_im6_window_80115F16);
+            sf_im6_window_80115F16 = 0xFF;
+        }
+        nPolys = SF_M6_COUNT(sf_im6_polys_801546FC) * frame / 12;
+        p = &sf_im6_polys_801546FC[nPolys];
+        e = sf_im6_edges_80154960[nPolys];
+        for (i = nPolys; i < SF_M6_COUNT(sf_im6_polys_801546FC); i++) {
+            if (p->next != 0) {
+                sf_im6_EGSDisplayDeletePoly(sf_im6_camera_80116964, p);
+            }
+            p++;
+            if (e->next != 0) {
+                sf_im6_EGSDisplayDeletePoly(sf_im6_camera_80116964, e);
+            }
+            e++;
+            if (e->next != 0) {
+                sf_im6_EGSDisplayDeletePoly(sf_im6_camera_80116964, e);
+            }
+            e++;
+        }
+        nPolys = 43 * frame / 12;
+        l = &sf_im6_lines_80154C90[nPolys];
+        for (i = nPolys; i < 43; i++) {
+            if (l->next != 0) {
+                sf_im6_EGSDisplayDeletePoly(sf_im6_camera_80116964, l);
+            }
+            l++;
+        }
+        l = sf_im6_extra_80155098;
+        for (i = 0; i < 3; i++) {
+            if (l->next != 0) {
+                sf_im6_EGSDisplayDeletePoly(sf_im6_camera_80116964, l);
+            }
+            l++;
+        }
+    }
+#undef SF_M6_XY
+#undef SF_M6_COUNT
+    return 1;
+}
+
 #else
 typedef int sf_overlay_init_counterparts_ps1_only;
 #endif

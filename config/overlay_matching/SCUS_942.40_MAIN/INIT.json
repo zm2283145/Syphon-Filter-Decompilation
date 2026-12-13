@@ -967,6 +967,90 @@
       ]
     },
     {
+      "name": "InitAnimateModeSixScreen",
+      "guest_name": "sf_InitAnimateModeSixScreen",
+      "address": "0x8014e1b8",
+      "size": 1424,
+      "target_sha256": "0fa049a10e3f30f89a066a787efedaa49f0b66ad81b190607c24a48360b0d0c8",
+      "native_source": "src/recovered/overlay_init_counterparts.c",
+      "native_body_sha256": "c1bd8409728a41d3203b9803692830b459f9d4355bd8768ffa02cc0ba64295b4",
+      "guest_source": "src/xport/overlays/init/counterparts.c",
+      "guest_body_sha256": "98c071759804d32077ccb3ce999e8aed584e9fee86361811f940b2f7e2d16155",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_im6_points_8014C17C",
+          "address": "0x8014c17c",
+          "size": 144,
+          "access_width": 4
+        },
+        {
+          "name": "sf_im6_polys_801546FC",
+          "address": "0x801546fc",
+          "size": 612,
+          "access_width": 4
+        },
+        {
+          "name": "sf_im6_edges_80154960",
+          "address": "0x80154960",
+          "size": 816,
+          "access_width": 4
+        },
+        {
+          "name": "sf_im6_lines_80154C90",
+          "address": "0x80154c90",
+          "size": 1032,
+          "access_width": 4
+        },
+        {
+          "name": "sf_im6_extra_80155098",
+          "address": "0x80155098",
+          "size": 72,
+          "access_width": 4
+        },
+        {
+          "name": "sf_im6_camera_80116964",
+          "address": "0x80116964",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_im6_window_80115F16",
+          "address": "0x80115f16",
+          "size": 1,
+          "access_width": 1
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "sf_im6_EGSDisplayBuildPoly4F",
+          "address": "0x800c7cec"
+        },
+        {
+          "name": "sf_im6_EGSDisplayBuildLineF",
+          "address": "0x800c8148"
+        },
+        {
+          "name": "sf_im6_InitUpdateModeSixLines",
+          "address": "0x8014d4f4"
+        },
+        {
+          "name": "sf_im6_EGSDisplayAddPoly",
+          "address": "0x800c7bb0"
+        },
+        {
+          "name": "sf_im6_EGSDisplayDeletePoly",
+          "address": "0x800c7bf8"
+        },
+        {
+          "name": "sf_im6_TextRemoveWindowNow",
+          "address": "0x80084c30"
+        }
+      ]
+    },
+    {
       "name": "ObjectMakeMinimumBox",
       "guest_name": "sf_ObjectMakeMinimumBox",
       "address": "0x8014e748",
