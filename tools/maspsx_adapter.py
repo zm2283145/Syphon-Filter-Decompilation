@@ -12,8 +12,20 @@ import maspsx
 
 ABSOLUTE_EXTERNS=()
 ABSOLUTE_LA=False
+# SF1's assembler expands `sltu rd,rs,-N` (an unsigned compare against a constant >= 0xFFFF8000, e.g.
+# `x < 0xFFFFFFFF`) as `li $at,-N; sltu rd,rs,$at`, although maspsx's 2.77 profile (sltu_at off from 2.60)
+# leaves it to GNU as, which emits `sltiu rd,rs,-N`. Evidence (local scan of the US retail MAIN text outside
+# the embedded PCHAN.HOG and of the qualified code of all 17 overlay banks): the $at form occurs at
+# 0x80084590 and 0x80086A70 and a negative-immediate sltiu occurs nowhere, so the expansion is applied to
+# every SF1 build. No credited row contains either form.
+SLTU_AT=True
 
 class ExternAwareProcessor(maspsx.MaspsxProcessor):
+    def __init__(self,*args,**kwargs):
+        if SLTU_AT:
+            kwargs['sltu_at']=True
+        super().__init__(*args,**kwargs)
+
     def preprocess_lines(self):
         if ABSOLUTE_EXTERNS:
             # Symbols that the original module reached with absolute (lui)

@@ -176,3 +176,12 @@ def test_absolute_la_spells_out_aspsx_expansion():
     assert words[True][0]==0x3C020000|((address+0x8000)>>16)&0xFFFF
     assert 0x24420000|(address&0xFFFF) in words[True] and all(w>>16!=0x2782 for w in words[True])
     ROWS.append({'fixture':'absolute_la','status':'GP by default; absolute lui/addiu with --absolute-la'})
+
+def test_negative_immediate_sltu_expands_through_at():
+    # SF1's assembler: unsigned compare against a constant >= 0xFFFF8000 uses li $at (see SLTU_AT in the adapter).
+    text='\t.text\n\tsltu\t$2,$4,-1\n\tsltu\t$3,$5,7\n'
+    out=subprocess.run([sys.executable,'tools/maspsx_adapter.py','--aspsx-version=2.77'],input=text,cwd=ROOT,
+                       capture_output=True,text=True,check=True).stdout
+    lines=[l.split('#',1)[0].strip() for l in out.splitlines() if l.split('#',1)[0].strip()]
+    assert lines[lines.index('li\t$at,-1')+1]=='sltu\t$2,$4,$at'
+    assert 'sltu\t$3,$5,7' in lines
