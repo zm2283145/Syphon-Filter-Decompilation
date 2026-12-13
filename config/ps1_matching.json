@@ -18058,6 +18058,38 @@
       "forced_match": [
         "register_hint"
       ]
+    },
+    {
+      "name": "sub_800C973C",
+      "address": "0x800C973C",
+      "size": 3804,
+      "target_sha256": "7be44a67fcd38fd2ecf7fc0225dbcf098c67fc6da63e048f67264bc23abfdb22",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gImagePtr,lastCounterTick,lastCounterTickSort,gOutPacket,GsOUT_PACKET_P,SfStreamFlags,sf_packet_area_end"
+      ],
+      "forced_match": [
+        "duplicate_alias",
+        "shaping_local"
+      ],
+      "original_inline_asm": "scratchpad_stack_switch",
+      "original_inline_asm_ranges": [
+        [
+          "0x800CA290",
+          "0x800CA2A0"
+        ],
+        [
+          "0x800CA2A8",
+          "0x800CA2B0"
+        ]
+      ],
+      "rodata": {
+        "address": "0x800138B0",
+        "size": 16,
+        "target_sha256": "babe6c808271fe64a7dfbbbace8ad2af8d06bc89875c721edee6af2831802c4a"
+      }
     }
   ],
   "external_functions": [
@@ -19990,11 +20022,6 @@
       "identity_evidence": "Retail inventory start; counterpart of the prototype SIPHON.MAP TargetShoot (target.c), called by sub_80025DFC with (gobj, 1, 0); body not reconstructed"
     },
     {
-      "name": "sub_800C973C",
-      "address": "0x800C973C",
-      "identity_evidence": "Retail inventory start; counterpart of the prototype SIPHON.MAP EGSDisplaySort (egsdisp.c), called by MainLoop with (not paused, paused ? 0x7FFFFFFF : gExeTick); body not reconstructed"
-    },
-    {
       "name": "srand",
       "address": "0x800EC904",
       "identity_evidence": "LIBC.LIB srand (config/sdk_functions.json); GameSysJoystick seeds it with 1 when demo playback starts. Callee binding only; no matching credit."
@@ -20066,6 +20093,22 @@
       "name": "sub_80087528",
       "address": "0x80087528",
       "identity_evidence": "MAIN routine at 0x80087528 (prototype text.c func_800862B0, string recolour) called by sub_800869EC; unmatched, bound by address"
+    },
+    {
+      "name": "GsSetLightMode",
+      "address": "0x800E9B44"
+    },
+    {
+      "name": "GsSetFogParam",
+      "address": "0x800E9BC4"
+    },
+    {
+      "name": "sub_800C9140",
+      "address": "0x800C9140"
+    },
+    {
+      "name": "sub_800E9F74",
+      "address": "0x800E9F74"
     }
   ],
   "global_pointer": "0x80115C68",

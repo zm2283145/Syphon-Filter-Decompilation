@@ -8797,6 +8797,95 @@
       "size": 4,
       "identity_evidence": "Authored name; INIT overlay code outside the main text called by DOORObjDispatch (sub_8008EDEC) message 2 with the door and its type (prototype pickup.c func_80148440), bound as a symbol (as SfOvlEntry_8014EDBC)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gFLArray",
+      "address": "0x8012FD08",
+      "size": 512,
+      "identity_evidence": "SIPHON.MAP gFLArray (prototype egsdisp.c flashlight entry table, 16-byte entries); filled by sub_800C973C (EGSDisplaySort counterpart). Extent unknown (512 is the access view size)",
+      "inferred_type": "Authored access view only; no data matching claim"
+    },
+    {
+      "name": "GsIDMATRIX2",
+      "address": "0x80130EE0",
+      "size": 32,
+      "identity_evidence": "SIPHON.MAP GsIDMATRIX2; copied into gGabeView.view by sub_800C973C when the Gabe view is reset (prototype egsdisp.c EGSDisplaySort)",
+      "inferred_type": "Authored access view only; no data matching claim"
+    },
+    {
+      "name": "gGabeView",
+      "address": "0x801311F0",
+      "size": 36,
+      "identity_evidence": "SIPHON.MAP gGabeView (GsRVIEW-like: matrix + super); overlaps SfData_801311F0. Used by sub_800C973C (prototype egsdisp.c EGSDisplaySort)",
+      "inferred_type": "Authored access view only; no data matching claim"
+    },
+    {
+      "name": "gPCGouraudLight",
+      "address": "0x8013C628",
+      "size": 16,
+      "identity_evidence": "SIPHON.MAP gPCGouraudLight; OuterProduct12 output and GsSetFlatLight(1) vector in sub_800C973C (prototype egsdisp.c EGSDisplaySort)",
+      "inferred_type": "Authored access view only; no data matching claim"
+    },
+    {
+      "name": "gFoo",
+      "address": "0x8010E00C",
+      "size": 16,
+      "identity_evidence": "SIPHON.MAP gFoo (prototype egsdisp.c .data VECTOR {0,-0xFFF,0,0}); GsSetFlatLight(0/2) vector in sub_800C973C",
+      "inferred_type": "Authored access view only; no data matching claim"
+    },
+    {
+      "name": "gCameraWSMatrix",
+      "address": "0x8013C688",
+      "size": 32,
+      "identity_evidence": "SIPHON.MAP gCameraWSMatrix; GsWSMATRIX copy in sub_800C973C (prototype egsdisp.c EGSDisplaySort)",
+      "inferred_type": "Authored access view only; no data matching claim"
+    },
+    {
+      "name": "SfIrImageTags",
+      "address": "0x8010E198",
+      "size": 12,
+      "identity_evidence": "Authored name; three tag words stored into the infrared image packets by sub_800C973C (prototype egsdisp.c EGSDisplaySort D_80107B1C[i - 1])",
+      "inferred_type": "Authored access view only; no data matching claim"
+    },
+    {
+      "name": "SfWord_801164F8",
+      "address": "0x801164F8",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Gabe-view reset flag read and cleared by sub_800C973C (prototype egsdisp.c static D_8010FE44)",
+      "inferred_type": "Authored access view only; no data matching claim"
+    },
+    {
+      "name": "SfWord_801164FC",
+      "address": "0x801164FC",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Last VSync(-1) count kept by sub_800C973C for the frame-rate wait (prototype egsdisp.c static D_8010FE48)",
+      "inferred_type": "Authored access view only; no data matching claim"
+    },
+    {
+      "name": "SfHalf_80116974",
+      "address": "0x80116974",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Head-flashlight entry index (-1 when none) written by sub_800C973C (retail addition; SF3 twin D_80122238)",
+      "inferred_type": "Authored access view only; no data matching claim"
+    },
+    {
+      "name": "SfWord_80116A58",
+      "address": "0x80116A58",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Flashlight entry count (SIPHON.MAP gFLCount) maintained by sub_800C973C",
+      "inferred_type": "Authored access view only; no data matching claim"
+    },
+    {
+      "name": "SfByte_80116A90",
+      "address": "0x80116A90",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Run flag (SIPHON.MAP gRunFlag) set from the run argument by sub_800C973C",
+      "inferred_type": "Authored access view only; no data matching claim"
     }
   ]
 }
