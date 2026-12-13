@@ -2,6 +2,37 @@
 #include "sf/overlay_subway.h"
 
 #ifdef SF_PS1_MATCHING
+/* SUBWAY 0x80148CBC; see SubwayCommArrayCheckFacing in MrSapps/UnfilteredSyphon 76bbd940. */
+void sf_SubwayShowFacingMessage(void *runtime, void *position)
+{
+    struct Vector { int32_t x, y, z; };
+    struct Runtime { uint8_t flags, pad; int16_t id; };
+    struct Matrix { int16_t m[3][3]; };
+    struct Transform { uint8_t pad[12]; struct Matrix *matrix; };
+    struct Player { uint8_t pad[8]; struct Transform *transform; };
+    extern struct Player *sf_subway_player_80116B9C;
+    extern struct Vector sf_subway_caption_origin_801498FC;
+    extern char *sf_subway_caption_text_80116310;
+    extern uint16_t TextAddMarker(uint16_t message, char *text, int32_t ticks, void *sprites);
+    struct Runtime *state = runtime;
+    struct Vector *pos = position;
+    struct Vector forward;
+    int32_t dot;
+
+    if (!(state->flags & 0x20)) {
+        forward.x = sf_subway_player_80116B9C->transform->matrix->m[0][2];
+        forward.y = sf_subway_player_80116B9C->transform->matrix->m[1][2];
+        forward.z = sf_subway_player_80116B9C->transform->matrix->m[2][2];
+        forward.y = -forward.y;
+        dot = (sf_subway_caption_origin_801498FC.x - pos->x) * forward.x
+            + (sf_subway_caption_origin_801498FC.z - pos->z) * forward.z;
+        if (dot >= 0) {
+            state->flags |= 0x20;
+            TextAddMarker(state->id, sf_subway_caption_text_80116310, 60, 0);
+        }
+    }
+}
+
 /* SUBWAY 0x80148AC0; movie-end callback installed by SubwayShutdown. */
 void sf_SubwayExitCallback(void)
 {

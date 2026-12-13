@@ -8,6 +8,110 @@
 #include "sf/overlay_park2.h"
 
 #ifdef SF_PS1_MATCHING
+/* PARK2 0x80146958; class 66 carries a signed link to the recipient. */
+void Park2TriggerLinkedBlast(void *object, int32_t attacker)
+{
+    typedef struct {
+        int16_t fields[8];
+    } Health;
+    typedef struct {
+        uint8_t reserved[2];
+        int16_t id;
+        uint8_t before_health[20];
+        Health *health;
+    } Object;
+    typedef struct {
+        uint8_t prefix[48];
+        int32_t linked_id;
+        Object *runtime;
+        uint8_t tail[20];
+    } Record;
+    extern const Record *sf_park2_blast_objects_80115CCC;
+    extern uint8_t sf_park2_blast_mission_failed_80116B24;
+    extern uint32_t D_PARK2_80148DFC[17];
+    extern void Park2SpawnObjectBlast(const void *object);
+    extern void sf_park2_blast_freeze(void *, int32_t);
+    extern void CASRequestAction(int32_t, int32_t);
+    extern void SysStopXA(void);
+    extern void SysSoundPlayRandTimeLimitedNoRepeatGobjXA(void *, void *);
+    Object *linked;
+    int16_t linked_id = sf_park2_blast_objects_80115CCC[((Object *)object)->id].linked_id;
+
+    sf_park2_blast_freeze(object, 40);
+    Park2SpawnObjectBlast(object);
+    linked = sf_park2_blast_objects_80115CCC[linked_id].runtime;
+    linked->health->fields[2] = attacker;
+    linked->health->fields[5] = attacker;
+    linked->health->fields[6] = 0;
+    linked->health->fields[7] = 89;
+    CASRequestAction(linked_id, 14);
+    if (!sf_park2_blast_mission_failed_80116B24)
+        SysStopXA();
+    SysSoundPlayRandTimeLimitedNoRepeatGobjXA(D_PARK2_80148DFC, linked);
+}
+
+/* PARK2 0x80147630; indexed texture loop from MrSapps/UnfilteredSyphon 76bbd940. */
+void Park2InitializeDisplayPools(void)
+{
+    typedef struct {
+        uint32_t first;
+        uint8_t packet[44];
+    } QuadSlot;
+    typedef struct {
+        uint32_t flags;
+        void *frame;
+        uint32_t rest[9];
+    } PointSource;
+    typedef struct {
+        uint8_t bytes[44];
+    } Texture;
+    typedef struct {
+        void *frame;
+        uint32_t rest[2];
+    } FrameSlot;
+    extern void sf_park2_BuildPoly4FT(QuadSlot *, uint32_t, uint32_t, uint32_t,
+                                     uint32_t, uint32_t, Texture *, int32_t);
+    extern int32_t sf_park2_FrameCreate(void **);
+    extern void sf_park2_PointSourceInit(PointSource *);
+    extern void sf_park2_PointSourceFrame(PointSource *, void *);
+    extern QuadSlot sf_park2_quads_8014AB20[72];
+    extern Texture *sf_park2_textures_8010C260;
+    extern FrameSlot sf_park2_frames_8014BD48[72];
+    extern uint32_t sf_park2_group_flags_8014B8A0[5];
+    extern PointSource sf_park2_groups_8014A598[5];
+    extern void *sf_park2_point_frames_8014A678[9];
+    extern PointSource sf_park2_points_8014A40C[9];
+    struct Animation { uint32_t reserved[3]; void *frame; };
+    struct Boss { uint32_t reserved[2]; struct Animation *animation; };
+    extern struct Boss *sf_park2_scene_8014A3FC;
+    int32_t i;
+    QuadSlot *quad = sf_park2_quads_8014AB20;
+
+    for (i = 0; i < 72; ++i, ++quad) {
+        sf_park2_BuildPoly4FT(quad, 0, 0, 0, 0, 0, &sf_park2_textures_8010C260[2 + (i & 3)], 1);
+        quad->first = 0;
+    }
+
+    for (i = 0; i < 72; ++i) {
+        sf_park2_FrameCreate(&sf_park2_frames_8014BD48[i].frame);
+        if ((i & 15) == 3) {
+            int32_t group = i >> 4;
+            PointSource *source = &sf_park2_groups_8014A598[group];
+            sf_park2_group_flags_8014B8A0[group] = 0;
+            sf_park2_PointSourceInit(source);
+            sf_park2_PointSourceFrame(source, sf_park2_frames_8014BD48[i].frame);
+        }
+    }
+
+    for (i = 0; i < 9; ++i) {
+        sf_park2_FrameCreate(&sf_park2_point_frames_8014A678[i]);
+        sf_park2_points_8014A40C[i].frame = sf_park2_point_frames_8014A678[i];
+        sf_park2_PointSourceInit(&sf_park2_points_8014A40C[i]);
+    }
+    sf_park2_PointSourceInit(&sf_park2_groups_8014A598[4]);
+    sf_park2_groups_8014A598[4].frame = sf_park2_scene_8014A3FC->animation->frame;
+}
+
 /* PARK2 0x801468D8; authored name. The model's Y coordinate has the opposite sign. */
 void Park2SpawnObjectBlast(const void *object)
 {

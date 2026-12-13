@@ -8,6 +8,68 @@
 #include "sf/overlay_cave.h"
 
 #ifdef SF_PS1_MATCHING
+/* CAVE 0x80148D5C; movie completion callback installed at 0x80149204. */
+void CaveHandleObjectTransition(int16_t id)
+{
+    typedef struct {
+        uint8_t opaque00[35];
+        uint8_t flags;
+    } Runtime;
+    typedef struct {
+        int32_t definition;
+        uint8_t opaque04[48];
+        Runtime *runtime;
+        uint8_t opaque38[20];
+    } Record;
+    typedef struct {
+        int16_t type;
+        uint8_t opaque02[18];
+    } Definition;
+    typedef struct {
+        uint8_t opaque00[36];
+        uint32_t flags;
+    } Objectives;
+    extern Record *sf_cave_transition_records;
+    extern Definition *sf_cave_transition_definitions;
+    extern Objectives *sf_cave_transition_objectives;
+    extern int16_t sf_cave_transition_guard;
+    extern uint8_t sf_cave_transition_active;
+    extern char sf_cave_transition_sector[];
+    extern char sf_cave_transition_next_text[];
+    extern char *sf_cave_transition_text, *sf_cave_transition_hint;
+    extern int32_t TerrainGetSectorIdByName(char *);
+    extern void ObjectTeleportPlayer(int16_t, int32_t);
+    extern void sf_cave_transition_timer(int32_t);
+    extern void LevelObjectiveComplete(int16_t);
+    extern void sub_80017ED8(int32_t objective, int32_t quipFrom);
+    extern uint16_t TextStatusMessage(char *, int32_t);
+    extern void SysSoundSetChaseExciteLevel(int32_t);
+    int32_t type = id == 666 ? 666 : sf_cave_transition_definitions[sf_cave_transition_records[id].definition].type;
+
+    if (type == 34) {
+        int32_t sector;
+        sf_cave_transition_active = 0;
+        sector = TerrainGetSectorIdByName(sf_cave_transition_sector);
+        ObjectTeleportPlayer(id, sector);
+        sf_cave_transition_timer(0);
+        if (sf_cave_transition_objectives)
+            sf_cave_transition_objectives->flags &= ~2u;
+        LevelObjectiveComplete(0);
+    } else {
+        uint16_t message;
+        sf_cave_transition_records[sf_cave_transition_guard].runtime->flags &= ~2u;
+        sub_80017ED8(2, -1);
+        if (sf_cave_transition_objectives)
+            sf_cave_transition_objectives->flags &= ~4u;
+        LevelObjectiveComplete(1);
+        sf_cave_transition_hint = sf_cave_transition_next_text;
+        message = TextStatusMessage(sf_cave_transition_text, 0);
+        if (message != 65535)
+            TextStringMakeNoise(message, 1);
+        SysSoundSetChaseExciteLevel(50);
+    }
+}
+
 /* CAVE 0x80147060; authored name; prototype func_801417E8 (start a chain of falling objects). */
 void CaveStartFallingChain(void *object)
 {

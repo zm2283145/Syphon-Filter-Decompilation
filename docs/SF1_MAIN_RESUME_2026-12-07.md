@@ -533,6 +533,46 @@ regional or scope changes.
   runtime offset 8 and `LevelCreateGOBJ` restores the health pointer at
   `0x18`. The timer uses the already matched `UseBeaconUpdate`.
 
+## US overlay follow-up: CAVE, PARK2 and SUBWAY
+
+- CAVE `CaveHandleObjectTransition` (`0x80148D5C–0x80148F04`, 424 B).
+  The call to `ObjectSetMovieDoneCallback` at `0x80149204` registers
+  the signed object-ID callback. The round 271 draft omitted the second
+  argument of `sub_80017ED8` (`LevelObjectiveAdd`). The existing MAIN
+  definition and the `LevelObjectiveAdd(2, -1)` call in MrSapps/UnfilteredSyphon
+  `8950f27`, `src/cave/cave.c`, support the no-quip argument. It belongs
+  to the objective call, not to `TerrainGetSectorIdByName`. The non-34
+  path assumes an initialized second level NPC, as in `NPCGobjInit` for
+  path kind 4. This is a match for the standalone US CAVE bank, not
+  evidence that the SILO FOG loads it: that directory names WHOUSE.
+- PARK2 `Park2TriggerLinkedBlast` (`0x80146958–0x80146A5C`, 260 B).
+  MAIN calls this entry for class 66 with the source object and message
+  sender. The PARK2 FOG contains one class-66 object (8), linked to
+  class-60 object 9. The round 268 draft now saves the signed link before
+  the two calls and keeps the linked runtime distinct from the source.
+  The stores use the health record at runtime offset `0x18`.
+- PARK2 `Park2InitializeDisplayPools` (`0x80147630–0x801477E0`, 432 B),
+  called at `0x80147408`. The round 263 draft now indexes textures 2–5
+  independently of the quad pointer increment, following the 72-entry
+  loop in MrSapps/UnfilteredSyphon `76bbd940`, `src/park2/park2.c`.
+  The fifth group at `0x8014A648` is also the final light, not a separate
+  allocation. The nine pool records end where the groups begin. The
+  point-source initializer leaves the frame at offset 4 intact. The
+  one-argument frame call uses the observed PS1 interface; MAIN's extra
+  host parameter is unused.
+
+- SUBWAY `SubwayShowFacingMessage` (`0x80148CBC–0x80148DB4`, 248 B).
+  `SubwayWatchPlayer` and `SubwayHandleUseMessage` pass a runtime and
+  a local position. The round 256 draft now follows the mutable position
+  parameter and signed object ID in `SubwayCommArrayCheckFacing`
+  (MrSapps/UnfilteredSyphon `76bbd940`, `src/subway/subway.c`).
+  Only the first three vector components are needed. `TextAddMarker`
+  receives the ID, caption, 60 ticks and a null sprite pointer.
+
+All four names are authored. Prototype source used with permission for
+orientation. Only the four US bank ranges count (1,364 Code bytes total);
+no MAIN, Data or regional change.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:
