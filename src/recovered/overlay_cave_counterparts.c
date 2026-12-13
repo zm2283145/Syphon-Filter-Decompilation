@@ -894,6 +894,268 @@ void FALLINGObjDispatch(void *message)
     }
 }
 
+/* CAVE 0x801481F4; authored name (already declared in include/sf/overlay_cave.h as the 1200-tick timer callback). Silo launch: unless already done or in transition and while the silo still has health, disables its linked object, resets the linked gantry movers, starts the missile on its path, ignites and fades fires, then fails the mission (objective 0 not done) or starts the 180 s countdown, and queues CaveKillPlayer. */
+void CaveTimerCallback(void)
+{
+    struct SfCtVec { sint32 vx; sint32 vy; sint32 vz; };
+    struct SfCtHealth { uint8 opaque00[8]; sint16 health_08; };
+    struct SfCtMove { uint8 opaque00[356]; sint32 unk_164; uint8 opaque168[4]; sint32 unk_16C; };
+    struct SfCtGobj { uint8 flags_00; uint8 opaque01; sint16 id_02; sint32 y_04; uint8 opaque08[4]; struct SfCtMove *move_0C; uint8 opaque10[8];
+        struct SfCtHealth *health_18; };
+    struct SfCtObj { uint8 opaque00[48]; sint32 link_30; struct SfCtGobj *gobj_34; uint8 opaque38[20]; };
+    struct SfCtObjectives { uint8 opaque00[16]; uint32 done_10; };
+    extern uint8 sf_cvtimer_done_80149E68;
+    extern uint8 sf_cvtimer_busy_80149E6C;
+    extern sint32 sf_cvtimer_silo_80149E60;
+    extern struct SfCtObj *sf_cvtimer_info_80115CCC;
+    extern sint32 sf_cvtimer_ref_80149E50;
+    extern uint8 sf_cvtimer_byte_8011692C;
+    extern struct SfCtObjectives *sf_cvtimer_objectives_8011699C;
+    extern sint32 sf_cvtimer_player_80116AB0;
+    extern void sf_cvtimer_CaveDisableObject(struct SfCtGobj *gobj);
+    extern void sf_cvtimer_PathSetPositionToPoint(struct SfCtGobj *gobj, sint32 point);
+    extern void sf_cvtimer_ObjectRefMultiSYSPOSTMSG0(sint16 ref, sint32 msg, sint32 a);
+    extern void sf_cvtimer_MovementAddGobj(struct SfCtGobj *gobj);
+    extern sint32 sf_cvtimer_PathGetNumPoints(struct SfCtGobj *gobj);
+    extern void sf_cvtimer_PathGetPoint(struct SfCtGobj *gobj, sint32 point, struct SfCtVec *out);
+    extern void sf_cvtimer_SysPlaySong(sint32 a, sint32 b, void *c, sint32 d);
+    extern void sf_cvtimer_CaveIgniteObjects(void);
+    extern void sf_cvtimer_CaveFadeFires(sint32 a);
+    extern void sf_cvtimer_SysPostMessage(sint32 id, sint32 type, sint32 from, sint32 to, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern uint8 sf_cvtimer_sub_8008BEA0(sint16 id);
+    extern void sf_cvtimer_PickupRemoveUseMsg(sint16 id);
+    extern void sf_cvtimer_LevelMissionFailed(sint32 a, sint32 msg, sint32 b);
+    extern void sf_cvtimer_SysExeTickQueueTimer(void (*fn)(void), sint32 ticks, sint32 a);
+    extern void sf_cvtimer_InterfaceStartCountdown(sint32 seconds, sint32 a, void (*done)(void));
+    extern void sf_cvtimer_CavePostObjectMessage24(void);
+    extern void sf_cvtimer_CaveCheckObjectiveFailed(void);
+    extern void sf_cvtimer_CaveKillPlayer(void);
+    struct SfCtGobj *gobj;
+    struct SfCtVec p;
+    sint32 link;
+
+    if (sf_cvtimer_done_80149E68 == 0 && sf_cvtimer_busy_80149E6C == 0) {
+        if (sf_cvtimer_info_80115CCC[sf_cvtimer_silo_80149E60].gobj_34->health_18->health_08 > 0) {
+            link = sf_cvtimer_info_80115CCC[sf_cvtimer_silo_80149E60].link_30;
+            if (link != -1) {
+                sf_cvtimer_CaveDisableObject(sf_cvtimer_info_80115CCC[link].gobj_34);
+            }
+            link = sf_cvtimer_info_80115CCC[sf_cvtimer_ref_80149E50].link_30;
+            if (link != -1) {
+                do {
+                    struct SfCtGobj *g = sf_cvtimer_info_80115CCC[link].gobj_34;
+
+                    g->flags_00 = (g->flags_00 & 0xF7) | 5;
+                    g->move_0C->unk_164 = 0;
+                    g->move_0C->unk_16C = 0;
+                    sf_cvtimer_PathSetPositionToPoint(g, 0);
+                    link = sf_cvtimer_info_80115CCC[link].link_30;
+                } while (link != -1);
+                sf_cvtimer_ObjectRefMultiSYSPOSTMSG0(sf_cvtimer_ref_80149E50, 20, 3);
+            }
+            gobj = sf_cvtimer_info_80115CCC[sf_cvtimer_silo_80149E60].gobj_34;
+            gobj->flags_00 |= 0x18;
+            sf_cvtimer_MovementAddGobj(gobj);
+            sf_cvtimer_PathGetPoint(gobj, sf_cvtimer_PathGetNumPoints(gobj) - 1, &p);
+            gobj->y_04 = p.vy;
+            sf_cvtimer_SysPlaySong(0, 24, gobj, 0);
+            sf_cvtimer_byte_8011692C = 1;
+            sf_cvtimer_CaveIgniteObjects();
+            sf_cvtimer_CaveFadeFires(0);
+            sf_cvtimer_SysPostMessage(10, 4, sf_cvtimer_silo_80149E60, sf_cvtimer_silo_80149E60, 0, 0, 0, 0);
+            sf_cvtimer_done_80149E68 = 1;
+            if (sf_cvtimer_objectives_8011699C == 0 || !(sf_cvtimer_objectives_8011699C->done_10 & 1)) {
+                if (sf_cvtimer_sub_8008BEA0(gobj->id_02)) {
+                    sf_cvtimer_PickupRemoveUseMsg(gobj->id_02);
+                    sf_cvtimer_SysPostMessage(25, 5, gobj->id_02, sf_cvtimer_player_80116AB0, 0, 0, 0, 0);
+                }
+                sf_cvtimer_LevelMissionFailed(1, 83, 0);
+            } else {
+                sf_cvtimer_SysExeTickQueueTimer(sf_cvtimer_CavePostObjectMessage24, 320, 0);
+                sf_cvtimer_InterfaceStartCountdown(180, 0, sf_cvtimer_CaveCheckObjectiveFailed);
+            }
+            sf_cvtimer_SysExeTickQueueTimer(sf_cvtimer_CaveKillPlayer, 150, 0);
+        }
+    }
+}
+
+/* CAVE 0x80149034; prototype SIPHON.MAP name iCaveInit (the retail CAVE bank is the missile-silo level; body follows retail) (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Level init: objective/id resets, objectives and XA timers on a fresh start, level callbacks, the per-object scan (fires, silo, gantry ids, guard health), Phagan's linked NPC and, after a reload past objective 0, the silo launch re-run (CaveTimerCallback, called with its timer argument 0). */
+void iCaveInit(sint32 mode)
+{
+    struct SfCiHealth { uint8 opaque00[6]; sint16 armor_06; sint16 health_08; };
+    struct SfCiBox { uint8 opaque00[40]; uint32 flags_28; };
+    struct SfCiAnim { uint8 opaque00[10]; uint8 flags_0a; uint8 opaque0b[5]; struct SfCiBox *box_10; };
+    struct SfCiMove { uint8 opaque00[356]; sint32 unk_164; uint8 opaque168[4]; sint32 unk_16C; };
+    struct SfCiRt { uint8 opaque00[8]; struct SfCiAnim *anim_08; struct SfCiMove *move_0C; uint8 opaque10[8]; struct SfCiHealth *health_18;
+        uint8 opaque1c[5]; uint8 unk_21; uint8 state_22; uint8 flags23_23; };
+    struct SfCiObj { sint32 model_00; uint8 opaque04[36]; sint32 mode_28; uint8 opaque2c[4]; sint32 ref_30; struct SfCiRt *runtime_34; uint8 opaque38[20]; };
+    struct SfCiModel { sint16 type_00; uint8 opaque02[18]; };
+    struct SfCiObjectives { uint8 opaque00[16]; uint32 completed_10; uint8 opaque14[4]; sint32 count_18; uint8 opaque1c[8]; uint32 known_24; };
+    struct SfCiTexts { sint32 unk_00; void **texts_04; };
+    extern sint32 sf_cvinit_ref_80149E50;
+    extern sint32 sf_cvinit_id_80149E54;
+    extern sint32 sf_cvinit_id_80149E58;
+    extern sint32 sf_cvinit_msg_80149E5C;
+    extern sint32 sf_cvinit_silo_80149E60;
+    extern uint8 sf_cvinit_xa_80149E64;
+    extern struct SfCiTexts sf_cvinit_data_80149D30;
+    extern struct SfCiObjectives *sf_cvinit_objectives_8011699C;
+    extern uint8 sf_cvinit_msg_80127D70[];
+    extern void *sf_cvinit_briefing_801168D4;
+    extern uint8 sf_cvinit_next_80149C90[];
+    extern void (*sf_cvinit_moviecb_80115C80)();
+    extern uint8 sf_cvinit_done_80149E68;
+    extern uint8 sf_cvinit_busy_80149E6C;
+    extern sint32 sf_cvinit_count_80116A5C;
+    extern struct SfCiObj *sf_cvinit_info_80115CCC;
+    extern struct SfCiModel *sf_cvinit_models_80116B98;
+    extern sint16 sf_cvinit_npc2_80116B00;
+    extern void *sf_cvinit_npc2name_80116970;
+    extern void *sf_cvinit_str_80116348;
+    extern sint16 sf_cvinit_dmgfx_80116A20;
+    extern void sf_cvinit_SaveObjectivesNTimersReinit(struct SfCiTexts *texts, sint32 *timer);
+    extern void sf_cvinit_LevelObjectiveAdd(sint32 a, sint32 b);
+    extern void sf_cvinit_SysExeTickQueueTimer(void (*fn)(), sint32 ticks, void (*b)());
+    extern void sf_cvinit_GameCamCheckScriptCamDoneCallback();
+    extern void sf_cvinit_CaveQueueXATimers();
+    extern void sf_cvinit_SysSoundSetChaseExciteLevel(sint32 level);
+    extern void sf_cvinit_CavePlaySong12B();
+    extern void sf_cvinit_DamageSetDamagedCallback(void (*cb)());
+    extern void sf_cvinit_DamageSetDestroyedCallback(void (*cb)());
+    extern void sf_cvinit_LevelSetObjectiveInstructionsCallback(void (*cb)());
+    extern void sf_cvinit_UseSetBombCallback(void (*cb)());
+    extern void sf_cvinit_UseSetLevSpecObjCallback(void (*cb)());
+    extern void sf_cvinit_ObjectSetQuipObjectCallback(void (*cb)());
+    extern void sf_cvinit_ObjectSetSpecialObjectCallback(void (*cb)());
+    extern void sf_cvinit_SfObjectSetCallback8002D56C(void (*cb)());
+    extern void sf_cvinit_ObjectSetMovieDoneCallback(void (*cb)());
+    extern void sf_cvinit_SetLockedStringCallback(void (*cb)());
+    extern void sf_cvinit_SetUseStringCallback(void (*cb)());
+    extern void sf_cvinit_CaveHitXA();
+    extern void sf_cvinit_CaveSiloDestroyed();
+    extern void sf_cvinit_CaveStopSongs9_12();
+    extern void sf_cvinit_CaveNpcStartMovie();
+    extern void sf_cvinit_CaveSiloActivate();
+    extern void sf_cvinit_CaveLinkedObjectiveOpen();
+    extern void sf_cvinit_CaveUseSwitchPair();
+    extern void sf_cvinit_CaveReturnMinus1B();
+    extern void sf_cvinit_CaveHandleObjectTransition();
+    extern void sf_cvinit_CaveActionMessage();
+    extern void sf_cvinit_CaveUseText();
+    extern void sf_cvinit_MovementGobjInit(struct SfCiRt *rt, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_cvinit_PhysicsGobjBasicInit(struct SfCiRt *rt, sint32 a, sint32 b);
+    extern sint32 sf_cvinit_PathGetNumPoints(struct SfCiRt *rt);
+    extern void sf_cvinit_PathSetPositionToPoint(struct SfCiRt *rt, sint32 point);
+    extern void sf_cvinit_CaveTimerCallback(sint32 arg);
+    int i;
+    sint32 type;
+    struct SfCiRt *rt;
+    sint32 link;
+
+    sf_cvinit_ref_80149E50 = -1;
+    sf_cvinit_id_80149E54 = -1;
+    sf_cvinit_id_80149E58 = -1;
+    sf_cvinit_msg_80149E5C = -1;
+    sf_cvinit_silo_80149E60 = -1;
+    sf_cvinit_xa_80149E64 = 0;
+    sf_cvinit_SaveObjectivesNTimersReinit(&sf_cvinit_data_80149D30, 0);
+    if (sf_cvinit_objectives_8011699C->count_18 == 0) {
+        sf_cvinit_LevelObjectiveAdd(0, -1);
+        sf_cvinit_LevelObjectiveAdd(1, -1);
+        if (sf_cvinit_objectives_8011699C != 0) {
+            sf_cvinit_objectives_8011699C->known_24 |= 7;
+        }
+        sf_cvinit_SysExeTickQueueTimer(sf_cvinit_GameCamCheckScriptCamDoneCallback, 20, sf_cvinit_CaveQueueXATimers);
+    }
+    sf_cvinit_data_80149D30.texts_04[2] = sf_cvinit_msg_80127D70;
+    if (sf_cvinit_objectives_8011699C != 0 && (sf_cvinit_objectives_8011699C->completed_10 & 2)) {
+        sf_cvinit_briefing_801168D4 = sf_cvinit_next_80149C90;
+        sf_cvinit_SysSoundSetChaseExciteLevel(50);
+    }
+    if (mode == 3) {
+        sf_cvinit_CavePlaySong12B();
+    } else {
+        sf_cvinit_moviecb_80115C80 = sf_cvinit_CavePlaySong12B;
+    }
+    sf_cvinit_DamageSetDamagedCallback(sf_cvinit_CaveHitXA);
+    sf_cvinit_DamageSetDestroyedCallback(sf_cvinit_CaveSiloDestroyed);
+    sf_cvinit_LevelSetObjectiveInstructionsCallback(sf_cvinit_CaveStopSongs9_12);
+    sf_cvinit_LevelSetObjectiveInstructionsCallback(sf_cvinit_CaveStopSongs9_12);
+    sf_cvinit_UseSetBombCallback(sf_cvinit_CaveNpcStartMovie);
+    sf_cvinit_UseSetLevSpecObjCallback(sf_cvinit_CaveSiloActivate);
+    sf_cvinit_ObjectSetQuipObjectCallback(sf_cvinit_CaveLinkedObjectiveOpen);
+    sf_cvinit_ObjectSetSpecialObjectCallback(sf_cvinit_CaveUseSwitchPair);
+    sf_cvinit_SfObjectSetCallback8002D56C(sf_cvinit_CaveReturnMinus1B);
+    sf_cvinit_ObjectSetMovieDoneCallback(sf_cvinit_CaveHandleObjectTransition);
+    sf_cvinit_SetLockedStringCallback(sf_cvinit_CaveActionMessage);
+    sf_cvinit_SetUseStringCallback(sf_cvinit_CaveUseText);
+    sf_cvinit_done_80149E68 = sf_cvinit_objectives_8011699C != 0 ? sf_cvinit_objectives_8011699C->completed_10 & 2 : 0;
+    sf_cvinit_busy_80149E6C = 0;
+    for (i = 0; i < sf_cvinit_count_80116A5C; i++) {
+        type = i == 666 ? 666 : sf_cvinit_models_80116B98[sf_cvinit_info_80115CCC[i].model_00].type_00;
+        if (type == 48) {
+            sf_cvinit_info_80115CCC[i].runtime_34->flags23_23 |= 2;
+        } else if (type == 54) {
+            if (sf_cvinit_objectives_8011699C != 0 && (sf_cvinit_objectives_8011699C->completed_10 & 1)) {
+                sf_cvinit_info_80115CCC[i].runtime_34->flags23_23 |= 2;
+            }
+        } else if (type == 34) {
+            switch (sf_cvinit_info_80115CCC[i].mode_28) {
+            case 2:
+                sf_cvinit_ref_80149E50 = i;
+                break;
+            case 3:
+                sf_cvinit_id_80149E54 = i;
+                break;
+            }
+        } else if (type == 108) {
+            rt = sf_cvinit_info_80115CCC[i].runtime_34;
+            sf_cvinit_silo_80149E60 = i;
+            rt->anim_08->flags_0a |= 0x20;
+            rt->anim_08->box_10->flags_28 |= 0x8000;
+            rt->unk_21 = 250;
+            rt->flags23_23 |= 4;
+            sf_cvinit_MovementGobjInit(rt, 0, 0, 0, 0);
+            sf_cvinit_PhysicsGobjBasicInit(rt, 0x1000, 0);
+        } else if (type == 5) {
+            struct SfCiHealth *health;
+
+            rt = sf_cvinit_info_80115CCC[i].runtime_34;
+            health = rt->health_18;
+            sf_cvinit_msg_80149E5C = i;
+            health->armor_06 = 0x7FFF;
+            health->health_08 = 0x7FFF;
+            if (sf_cvinit_info_80115CCC[i].ref_30 != -1) {
+                sf_cvinit_id_80149E58 = sf_cvinit_info_80115CCC[i].ref_30;
+            }
+        }
+    }
+    if (sf_cvinit_npc2_80116B00 != -1) {
+        struct SfCiRt *npc = sf_cvinit_info_80115CCC[sf_cvinit_npc2_80116B00].runtime_34;
+
+        if (npc->state_22 == 2) {
+            sf_cvinit_npc2name_80116970 = sf_cvinit_str_80116348;
+            npc->health_18->health_08 = 0x7FFF;
+            if (sf_cvinit_objectives_8011699C == 0 || !(sf_cvinit_objectives_8011699C->completed_10 & 2)) {
+                npc->flags23_23 |= 2;
+            }
+        }
+    }
+    if (sf_cvinit_objectives_8011699C != 0 && (sf_cvinit_objectives_8011699C->completed_10 & 1)
+        && !(sf_cvinit_objectives_8011699C->completed_10 & 2)) {
+        link = sf_cvinit_info_80115CCC[sf_cvinit_ref_80149E50].ref_30;
+        while (link != -1) {
+            rt = sf_cvinit_info_80115CCC[link].runtime_34;
+            rt->move_0C->unk_16C = 0;
+            rt->move_0C->unk_164 = sf_cvinit_PathGetNumPoints(rt) - 1;
+            sf_cvinit_PathSetPositionToPoint(rt, 0);
+            link = sf_cvinit_info_80115CCC[link].ref_30;
+        }
+        sf_cvinit_CaveTimerCallback(0);
+    }
+    sf_cvinit_dmgfx_80116A20 = 15;
+}
+
 #else
 typedef int sf_overlay_cave_counterparts_ps1_only;
 #endif
