@@ -17716,6 +17716,17 @@
       "forced_match": [
         "volatile"
       ]
+    },
+    {
+      "name": "EGSGeometry_GetBoundingBox",
+      "address": "0x800E2814",
+      "size": 412,
+      "target_sha256": "c35afa068840770cdd35a9f62ef2895228b4a494f1fd3101de48666eccc7ebcf",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -18145,12 +18156,6 @@
     {
       "name": "SsSetSerialAttr",
       "address": "0x800F5C64",
-      "status": "unverified dependency",
-      "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
-    },
-    {
-      "name": "EGSGeometry_GetBoundingBox",
-      "address": "0x800E2814",
       "status": "unverified dependency",
       "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype call target (main-b); callee body not reconstructed"
     },
