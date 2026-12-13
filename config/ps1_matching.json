@@ -17742,6 +17742,18 @@
       "forced_match": [
         "asm_barrier"
       ]
+    },
+    {
+      "name": "NPCDeactivate",
+      "address": "0x80065FA0",
+      "size": 1032,
+      "target_sha256": "74bf474143d8f4d40b19d5f941ae3be0c28a6d9f3d36ce96dd7d1b6bcb2f2598",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,generatorInfo,gExeTick,gameObjectsModelInfo,gObjPlayer"
+      ]
     }
   ],
   "external_functions": [
@@ -19595,10 +19607,6 @@
       "name": "NPCActivate",
       "address": "0x800659B8",
       "status": "Exact US retail implementation; existing link binding retained."
-    },
-    {
-      "name": "NPCDeactivate",
-      "address": "0x80065FA0"
     },
     {
       "name": "sub_80027094",
