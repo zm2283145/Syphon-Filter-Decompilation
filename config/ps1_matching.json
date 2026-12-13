@@ -17389,6 +17389,56 @@
       "forced_match": [
         "block_barrier"
       ]
+    },
+    {
+      "name": "EFFECTSObjDispatch",
+      "address": "0x8002AB34",
+      "size": 544,
+      "target_sha256": "e58381e6f9e0fbbd2731c5f5e9a19aa8cbd48fcaf1f54df5e3c4dd1f8232ff0c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+      ],
+      "prototype": "0x8002D7D8",
+      "forced_match": [
+        "dummy_argument",
+        "duplicate_alias"
+      ]
+    },
+    {
+      "name": "EGSDisplayCalculateHMDTerrainLighting",
+      "address": "0x800CF77C",
+      "size": 528,
+      "target_sha256": "dc8713d46f64571163883f9efb7289697de9b1f0105d7fb2d7ca09b92dcc0ed5",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "prototype": "0x800C9A14",
+      "forced_match": [
+        "asm_barrier",
+        "shaping_local"
+      ]
+    },
+    {
+      "name": "ParticleUpdateMovement",
+      "address": "0x80054FBC",
+      "size": 732,
+      "target_sha256": "d8d8f6c2a2e07dc33f079fd129cfda1f22967eea51b58a96f89afa3a869b2c41",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo"
+      ],
+      "prototype": "0x80056A20",
+      "forced_match": [
+        "block_barrier"
+      ]
     }
   ],
   "external_functions": [
@@ -19225,10 +19275,6 @@
       "identity_evidence": "PsyQ libc memset (SDK region), called by CameraInit",
       "address": "0x800EC8E4",
       "status": "unverified dependency"
-    },
-    {
-      "name": "ParticleUpdateMovement",
-      "address": "0x80054FBC"
     },
     {
       "status": "Address alias of reconstructed SavePlayerPreserve for existing callers; no separate code credit.",
@@ -27880,6 +27926,20 @@
       "size": 4,
       "access_width": 4,
       "status": "SIPHON.MAP name. A runtime face-selector word in the MAIN text section, written by LOSRotBoxV before each SfLosTestBoxFace call; no Data matching credit."
+    },
+    {
+      "name": "SfOvlEntry_8014F344",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "size": 4,
+      "address": "0x8014F344",
+      "identity_evidence": "Authored name; overlay code outside the main text called by EFFECTSObjDispatch message 2 with the object, bound as a symbol (as SfOvlEntry_801502F0)"
+    },
+    {
+      "name": "SfData_8012FA20",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "size": 12,
+      "address": "0x8012FA20",
+      "identity_evidence": "Authored name; retail address binding only (match-main): wind vector whose x and z ParticleUpdateMovement adds (>>5) for flag 0x4000 (prototype static D_8011D1C0)"
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
