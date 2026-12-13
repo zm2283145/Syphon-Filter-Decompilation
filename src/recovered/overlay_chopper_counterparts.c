@@ -798,6 +798,169 @@ void iChopperLevelInit(void)
     sf_chinit_dmgfx_80116A20 = 3;
 }
 
+/* CHOPPER 0x8014A738; prototype SIPHON.MAP name (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides); chopper message handler (jump table 0x801469D4 in D_CHOPPER_801469C0); retail adds ChopperFireGun to the tick. */
+void CHOPPERObjDispatch(void *message)
+{
+    struct SfChdVec4 { sint32 vx; sint32 vy; sint32 vz; sint32 pad; };
+    struct SfChdVec { sint32 vx; sint32 vy; sint32 vz; };
+    struct SfChdSVec { sint16 vx; sint16 vy; sint16 vz; };
+    struct SfChdMsg { uint16 id_00; uint8 opaque02[6]; sint32 to_08; void *data0_0c; void *data1_10; };
+    struct SfChdHealth { uint8 opaque00[8]; sint16 health_08; };
+    struct SfChdXform { uint8 opaque00[64]; struct SfChdVec4 pos_40; };
+    struct SfChdGobj { uint8 flags0_00; uint8 opaque01; sint16 id_02; uint32 state_04; uint8 opaque08[4]; struct SfChdXform *xform_0c;
+        uint8 opaque10[8]; struct SfChdHealth *health_18; uint8 opaque1c[7]; uint8 flags23_23; };
+    struct SfChdFrame { uint8 opaque00[20]; struct SfChdVec pos_14; };
+    struct SfChdAnim { uint8 opaque00[12]; struct SfChdFrame *frame_0c; };
+    struct SfChdPlayer { uint8 opaque00[8]; struct SfChdAnim *anim_08; };
+    struct SfChdObjectives { uint8 opaque00[16]; uint32 completed_10; uint8 opaque14[4]; uint32 unk_18; };
+    extern struct SfChdGobj *sf_chdisp_object_8014BA80;
+    extern sint32 sf_chdisp_heat_8014BB84;
+    extern sint32 sf_chdisp_lastheat_8014BB88;
+    extern sint32 sf_chdisp_steps_8014BBCC[4];
+    extern uint8 sf_chdisp_light_8014BA84[];
+    extern struct SfChdVec4 sf_chdisp_pos_8014BC00;
+    extern uint8 sf_chdisp_explodir_8010B780[];
+    extern struct SfChdVec sf_chdisp_dir_8014BAE4;
+    extern struct SfChdObjectives *sf_chdisp_objectives_8011699C;
+    extern struct SfChdVec4 sf_chdisp_start_8014BAC4;
+    extern struct SfChdPlayer *sf_chdisp_player_80116B9C;
+    extern struct SfChdVec sf_chdisp_target_8014BAD4;
+    extern sint32 sf_chdisp_channel_8014BBF0;
+    extern sint32 sf_chdisp_mode_8014BBF4;
+    extern uint8 sf_chdisp_flag_8014AFD3;
+    extern uint8 sf_chdisp_placed_8014BBFC;
+    extern void sf_chdisp_update_80147858(uint8 *visible);
+    extern void ChopperFireGun(void);
+    extern void ChopperTrackTarget(uint8 visible);
+    extern void ChopperPickAttack(void);
+    extern void ChopperSpawnEffect(void);
+    extern void sf_chdisp_NPCRemoveDead(void);
+    extern void sf_chdisp_SysSetSongVolPan(sint32 a, sint32 song, struct SfChdGobj *gobj, sint32 vol, sint32 pan);
+    extern void sf_chdisp_SysPostMessage(sint32 kind, sint32 type, sint32 from, sint32 to, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_chdisp_EGSDisplayFlashlightOff(void *light);
+    extern void sf_chdisp_ParticleSmoke(sint32 a, void *pos, void *dir, sint32 b, sint32 c);
+    extern sint32 sf_chdisp_EGSMathFIXMul(sint32 a, sint32 b);
+    extern void sf_chdisp_LevelObjectiveAdd(sint32 a, sint32 b);
+    extern void sf_chdisp_LevelDoEOL(sint32 a);
+    extern void sf_chdisp_AimAtPoint(struct SfChdVec *p);
+    extern void sf_chdisp_ObjectInit(sint32 id);
+    struct SfChdMsg *msg = (struct SfChdMsg *)message;
+
+    switch (msg->id_00) {
+    case 10: {
+        uint8 visible;
+
+        sf_chdisp_update_80147858(&visible);
+        ChopperFireGun();
+        if (sf_chdisp_object_8014BA80->flags23_23 & 2) {
+            break;
+        }
+        ChopperTrackTarget(visible);
+        if (sf_chdisp_lastheat_8014BB88 != sf_chdisp_heat_8014BB84) {
+            if (sf_chdisp_heat_8014BB84 == 1 && (sf_chdisp_lastheat_8014BB88 == 0xAB8 || sf_chdisp_lastheat_8014BB88 == 0x1000)) {
+                ChopperPickAttack();
+            }
+            sf_chdisp_lastheat_8014BB88 = sf_chdisp_heat_8014BB84;
+        }
+        ChopperSpawnEffect();
+        if (sf_chdisp_object_8014BA80->state_04 < 3) {
+            sf_chdisp_NPCRemoveDead();
+        }
+        if (sf_chdisp_channel_8014BBF0 != -1) {
+            sf_chdisp_SysSetSongVolPan(0, sf_chdisp_channel_8014BBF0, sf_chdisp_object_8014BA80, 0x7F, -1);
+        }
+        sf_chdisp_SysPostMessage(10, 4, sf_chdisp_object_8014BA80->id_02, sf_chdisp_object_8014BA80->id_02, 0, 0, 0, 0);
+        break;
+    }
+    case 13: {
+        sint32 hp;
+        uint32 level;
+        sint32 i;
+        sint32 *t;
+
+        if (sf_chdisp_object_8014BA80->health_18->health_08 > 0) {
+            level = 0;
+            hp = sf_chdisp_object_8014BA80->health_18->health_08;
+            for (i = 3, t = &sf_chdisp_steps_8014BBCC[3]; i > 0; i--, t--) {
+                if (hp < *t) {
+                    level = i;
+                    break;
+                }
+            }
+            if (sf_chdisp_object_8014BA80->state_04 < level) {
+                struct SfChdVec4 v;
+                struct SfChdVec4 p;
+
+                sf_chdisp_object_8014BA80->state_04 = level;
+                if (level >= 3) {
+                    sf_chdisp_EGSDisplayFlashlightOff(sf_chdisp_light_8014BA84);
+                }
+                sf_chdisp_ParticleSmoke(-1, &sf_chdisp_pos_8014BC00, sf_chdisp_explodir_8010B780, 0x1000, 1);
+                v.vx = sf_chdisp_EGSMathFIXMul(sf_chdisp_dir_8014BAE4.vx, 0xC0);
+                v.vy = sf_chdisp_EGSMathFIXMul(sf_chdisp_dir_8014BAE4.vy, 0xC0);
+                v.vz = sf_chdisp_EGSMathFIXMul(sf_chdisp_dir_8014BAE4.vz, 0xC0);
+                p.vx = sf_chdisp_pos_8014BC00.vx - v.vx;
+                p.vy = sf_chdisp_pos_8014BC00.vy - v.vy;
+                p.vz = sf_chdisp_pos_8014BC00.vz - v.vz;
+                sf_chdisp_ParticleSmoke(-1, &p, sf_chdisp_explodir_8010B780, 0x1000, 1);
+            }
+        } else if (!(sf_chdisp_object_8014BA80->flags0_00 & 0x80)) {
+            sf_chdisp_object_8014BA80->flags0_00 |= 0x80;
+            sf_chdisp_object_8014BA80->state_04 = 4;
+            if (sf_chdisp_objectives_8011699C != 0) {
+                if (!(sf_chdisp_objectives_8011699C->unk_18 & 2)) {
+                    sf_chdisp_LevelObjectiveAdd(1, -1);
+                }
+                sf_chdisp_objectives_8011699C->completed_10 |= 2;
+            }
+            sf_chdisp_LevelDoEOL(0);
+        }
+        break;
+    }
+    case 41: {
+        struct SfChdSVec sv;
+
+        sv.vx = sf_chdisp_pos_8014BC00.vx;
+        sv.vy = sf_chdisp_pos_8014BC00.vy;
+        sf_chdisp_start_8014BAC4 = sf_chdisp_pos_8014BC00;
+        sv.vz = sf_chdisp_pos_8014BC00.vz;
+        *(sint32 *)msg->data0_0c = (uint16)sv.vx | ((uint16)sv.vy << 16);
+        *(sint16 *)msg->data1_10 = sv.vz;
+        break;
+    }
+    case 42: {
+        struct SfChdVec p;
+        struct SfChdSVec sv;
+
+        sv.vx = ((sint16 *)msg->data0_0c)[0];
+        sv.vy = ((sint16 *)msg->data0_0c)[1];
+        sv.vz = *(sint16 *)msg->data1_10;
+        sf_chdisp_pos_8014BC00.vx = sv.vx;
+        sf_chdisp_pos_8014BC00.vy = sv.vy;
+        sf_chdisp_pos_8014BC00.vz = sv.vz;
+        sf_chdisp_start_8014BAC4 = sf_chdisp_pos_8014BC00;
+        sf_chdisp_object_8014BA80->xform_0c->pos_40 = sf_chdisp_pos_8014BC00;
+        sf_chdisp_target_8014BAD4.vx = sf_chdisp_player_80116B9C->anim_08->frame_0c->pos_14.vx;
+        sf_chdisp_target_8014BAD4.vy = sf_chdisp_player_80116B9C->anim_08->frame_0c->pos_14.vy;
+        sf_chdisp_target_8014BAD4.vz = sf_chdisp_player_80116B9C->anim_08->frame_0c->pos_14.vz;
+        sf_chdisp_target_8014BAD4.vy = -sf_chdisp_target_8014BAD4.vy;
+        p.vx = sf_chdisp_target_8014BAD4.vx;
+        p.vy = sf_chdisp_pos_8014BC00.vy;
+        p.vz = sf_chdisp_target_8014BAD4.vz;
+        sf_chdisp_AimAtPoint(&p);
+        sf_chdisp_mode_8014BBF4 = 2;
+        sf_chdisp_flag_8014AFD3 = 1;
+        sf_chdisp_placed_8014BBFC = 1;
+        break;
+    }
+    case 2:
+        sf_chdisp_flag_8014AFD3 = 0;
+        sf_chdisp_placed_8014BBFC = 0;
+        sf_chdisp_ObjectInit(msg->to_08);
+        break;
+    }
+}
+
 #else
 typedef int sf_overlay_chopper_counterparts_ps1_only;
 #endif

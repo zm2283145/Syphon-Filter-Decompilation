@@ -768,3 +768,177 @@ void sf_CaveLevelInit(sint32 mode)
     }
     sf_cave_state_80116A20 = 11;
 }
+
+/* CAVE 0x8014960C; prototype SIPHON.MAP name (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides); falling-rock message handler (jump table 0x80146FBC in D_CAVE_80146FB8); retail plays the landing sound through SysPlaySong and damages the player through 0x8006A330. */
+void sf_FALLINGObjDispatch(void *message)
+{
+    struct SfCvfVec { sint32 vx; sint32 vy; sint32 vz; };
+    struct SfCvfMsg { uint16 id_00; uint8 opaque02[6]; sint32 to_08; };
+    struct SfCvfFrame { uint8 opaque00[20]; struct SfCvfVec pos_14; };
+    struct SfCvfAnim { uint8 opaque00[9]; uint8 rate_09; uint8 opaque0a[2]; struct SfCvfFrame *frame_0c; };
+    struct SfCvfHealth { uint8 opaque00[8]; sint16 health_08; };
+    struct SfCvfMove { uint8 opaque00[4]; sint32 pos_y_04; uint8 opaque08[24]; struct SfCvfVec vel_20; uint8 opaque2c[213]; uint8 unk_101;
+        uint8 opaque102[6]; uint8 unk_108; uint8 opaque109[35]; sint32 unk_12c; uint8 opaque130[100]; uint32 flags_194; };
+    struct SfCvfGobj { uint8 flags0_00; uint8 flags1_01; sint16 id_02; uint32 unk_04; struct SfCvfAnim *anim_08; struct SfCvfMove *move_0c;
+        uint8 opaque10[8]; struct SfCvfHealth *health_18; uint8 opaque1c[6]; uint8 unk_22; };
+    struct SfCvfObj { uint8 opaque00[48]; sint32 ref_30; struct SfCvfGobj *runtime_34; uint8 opaque38[20]; };
+    extern struct SfCvfObj *sf_cvfall_info;
+    extern uint32 sf_cvfall_tick_80116A88;
+    extern struct SfCvfGobj *sf_cvfall_player_80116B9C;
+    extern uint8 sf_cvfall_explodir_8010B780[];
+    extern uint8 sf_cvfall_shake_80149DF4[];
+    extern uint8 sf_cvfall_shakeparm_80149D68[];
+    extern sint16 sf_cvfall_total_80149E38;
+    extern sint16 sf_cvfall_count_80149E3C;
+    extern void sf_cvfall_PathGetPoint(struct SfCvfGobj *gobj, sint32 index, struct SfCvfVec *out);
+    extern void sf_cvfall_MovementAddGobj(struct SfCvfGobj *gobj);
+    extern void sf_cvfall_SysSetSongVolPan(sint32 a, sint32 song, struct SfCvfGobj *gobj, sint32 b, sint32 c);
+    extern void sf_cvfall_MovementRemoveGobj(struct SfCvfGobj *gobj);
+    extern void sf_cvfall_PathSetPositionToPoint(struct SfCvfGobj *gobj, sint32 index);
+    extern void sf_cvfall_SysPlaySong(sint32 a, sint32 b, struct SfCvfGobj *gobj, sint32 c);
+    extern void sf_cvfall_ParticleSmoke(sint32 a, struct SfCvfVec *pos, void *dir, sint32 b, sint32 c);
+    extern void sf_cvfall_GameCameraShakeStop(void *shake);
+    extern void sf_cvfall_SysStopSong(sint32 a, sint32 song);
+    extern void sf_cvfall_SysPostMessage(sint32 kind, sint32 type, sint32 from, sint32 to, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_cvfall_GameCameraShakeStart(void *shake, sint32 a, sint32 b, void *parm, sint32 c, sint32 d);
+    extern sint32 sf_cvfall_PathGetVelocity(struct SfCvfGobj *gobj);
+    extern void sf_cvfall_StartFallingChain(struct SfCvfGobj *gobj);
+    extern void sf_cvfall_SysExeTickQueueTimer(void (*cb)(struct SfCvfGobj *), sint32 ticks, struct SfCvfGobj *arg);
+    extern void sf_cvfall_crush_8006A330(struct SfCvfGobj *victim, struct SfCvfGobj *by, sint32 fx);
+    extern void sf_cvfall_CobjAddBulletCollisionBoxGobj(struct SfCvfGobj *gobj, sint32 a, sint32 b, sint32 c);
+    extern void sf_cvfall_CobjAddCollisionBoxGobj(struct SfCvfGobj *gobj, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_cvfall_CobjRemoveBulletCollisionBoxGobj(struct SfCvfGobj *gobj);
+    extern void sf_cvfall_CobjRemoveCollisionBoxGobj(struct SfCvfGobj *gobj);
+    extern void sf_cvfall_MovementGobjInit(struct SfCvfGobj *gobj, sint32 a, struct SfCvfVec *pos, sint32 c, sint32 d);
+    extern void sf_cvfall_PhysicsGobjBasicInit(struct SfCvfGobj *gobj, sint32 a, sint32 b);
+    extern void sf_cvfall_CollisionGobjBasicInit(struct SfCvfGobj *gobj, sint32 y, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern sint32 sf_cvfall_PathGetNumPoints(struct SfCvfGobj *gobj);
+    extern void sf_cvfall_EGSFrameSetPosition(struct SfCvfFrame *frame, sint32 a, struct SfCvfVec *pos);
+    extern void LevelCreateGOBJ(sint32 id, sint32 mode);
+    extern void InitAttachObjectPath(struct SfCvfGobj *gobj, sint32 mode);
+    struct SfCvfMsg *msg = (struct SfCvfMsg *)message;
+    struct SfCvfVec pt;
+    struct SfCvfVec pos;
+    struct SfCvfGobj *rt;
+    struct SfCvfGobj *other;
+    struct SfCvfMove *move;
+    struct SfCvfHealth *health;
+    sint32 ref;
+    uint8 done;
+    uint8 landed;
+
+    rt = sf_cvfall_info[msg->to_08].runtime_34;
+    switch (msg->id_00) {
+    case 10:
+        move = rt->move_0c;
+        if (move == 0) {
+            break;
+        }
+        done = 0;
+        if (sf_cvfall_tick_80116A88 > rt->unk_04) {
+            if ((rt->flags1_01 & 7) == 0) {
+                rt->flags1_01 = (rt->flags1_01 & 0xF8) | 2;
+                sf_cvfall_PathGetPoint(rt, 1, &pt);
+                sf_cvfall_MovementAddGobj(rt);
+                rt->move_0c->unk_12c = pt.vy;
+            } else if ((rt->flags1_01 & 7) == 2) {
+                if (((move->unk_108 && (move->flags_194 & 0x100000)) || !move->unk_101)
+                    && (uint32)(move->vel_20.vx + 0x2000) <= 0x4000 && (uint32)(move->vel_20.vy + 0x2000) <= 0x4000
+                    && (uint32)(move->vel_20.vz + 0x2000) <= 0x4000) {
+                    landed = 1;
+                } else {
+                    landed = 0;
+                }
+                if (!landed) {
+                    sf_cvfall_SysSetSongVolPan(0, 24, rt, -1, -1);
+                } else {
+                    rt->flags1_01 = (rt->flags1_01 & 0xF8) | 4;
+                    sf_cvfall_MovementRemoveGobj(rt);
+                    sf_cvfall_PathSetPositionToPoint(rt, 1);
+                    done = 1;
+                    if (!(++sf_cvfall_count_80149E3C & 2)) {
+                        sf_cvfall_SysPlaySong(0, 1, rt, 0);
+                    } else {
+                        sf_cvfall_SysPlaySong(0, 0, rt, 0);
+                        pos.vx = rt->anim_08->frame_0c->pos_14.vx;
+                        pos.vy = rt->anim_08->frame_0c->pos_14.vy;
+                        pos.vz = rt->anim_08->frame_0c->pos_14.vz;
+                        pos.vy = -pos.vy;
+                        sf_cvfall_ParticleSmoke(-1, &pos, sf_cvfall_explodir_8010B780, 0x1000, 1);
+                    }
+                    if (sf_cvfall_total_80149E38 == sf_cvfall_count_80149E3C) {
+                        pos.vx = rt->anim_08->frame_0c->pos_14.vx;
+                        pos.vy = rt->anim_08->frame_0c->pos_14.vy;
+                        sf_cvfall_count_80149E3C = 0;
+                        sf_cvfall_total_80149E38 = 1;
+                        pos.vz = rt->anim_08->frame_0c->pos_14.vz;
+                        pos.vy = -pos.vy;
+                        sf_cvfall_ParticleSmoke(-1, &pos, sf_cvfall_explodir_8010B780, 0x1000, 1);
+                        sf_cvfall_GameCameraShakeStop(sf_cvfall_shake_80149DF4);
+                        sf_cvfall_SysStopSong(0, 24);
+                    }
+                }
+            }
+        }
+        if (!done) {
+            sf_cvfall_SysPostMessage(10, 4, rt->id_02, rt->id_02, 0, 0, 0, 0);
+        }
+        break;
+    case 18:
+    case 20:
+        health = rt->health_18;
+        if (health->health_08 > 0) {
+            health->health_08 = -1;
+            ref = sf_cvfall_info[rt->id_02].ref_30;
+            if (ref != -1) {
+                do {
+                    other = sf_cvfall_info[ref].runtime_34;
+                    other->health_18->health_08 = -1;
+                    ref = sf_cvfall_info[other->id_02].ref_30;
+                } while (ref != -1);
+            }
+            sf_cvfall_GameCameraShakeStart(sf_cvfall_shake_80149DF4, -1, 1, sf_cvfall_shakeparm_80149D68, 0, 0);
+            sf_cvfall_SysExeTickQueueTimer(sf_cvfall_StartFallingChain, (rt->flags1_01 & 0x80) ? sf_cvfall_PathGetVelocity(rt) : 10, rt);
+        }
+        break;
+    case 26:
+        if ((rt->flags1_01 & 7) == 2) {
+            if (sf_cvfall_player_80116B9C->health_18->health_08 > 0) {
+                sf_cvfall_crush_8006A330(sf_cvfall_player_80116B9C, rt, 15);
+            }
+        }
+        break;
+    case 6:
+        sf_cvfall_CobjAddBulletCollisionBoxGobj(rt, 1, 0, 0);
+        sf_cvfall_CobjAddCollisionBoxGobj(rt, 1, 0, 1, 1);
+        break;
+    case 5:
+        sf_cvfall_CobjRemoveBulletCollisionBoxGobj(rt);
+        sf_cvfall_CobjRemoveCollisionBoxGobj(rt);
+        break;
+    case 2:
+        rt->unk_22 = 0;
+        LevelCreateGOBJ(rt->id_02, 0);
+        InitAttachObjectPath(rt, 1);
+        if (rt->move_0c != 0) {
+            rt->flags1_01 |= 0x80;
+        } else {
+            rt->flags1_01 &= 0x7F;
+        }
+        rt->unk_22 = 6;
+        rt->anim_08->rate_09 = 0x40;
+        rt->unk_04 = 0;
+        rt->flags1_01 &= 0xF8;
+        sf_cvfall_PathGetPoint(rt, 0, &pt);
+        sf_cvfall_MovementGobjInit(rt, 0, &pt, 0, 0);
+        sf_cvfall_PhysicsGobjBasicInit(rt, 0x2000, 1);
+        sf_cvfall_CollisionGobjBasicInit(rt, rt->move_0c->pos_y_04, 0x333, 0x800, 0x800, 0x333);
+        break;
+    case 42:
+        if (rt->health_18->health_08 <= 0) {
+            sf_cvfall_PathGetPoint(rt, sf_cvfall_PathGetNumPoints(rt) - 1, &pos);
+            sf_cvfall_EGSFrameSetPosition(rt->anim_08->frame_0c, 0, &pos);
+        }
+        break;
+    }
+}

@@ -1,6 +1,6 @@
 {
-  "report_sha256": "596668b0fac4e0c387ea2fc90006f54fa10b62e941321258abc12cd021754311",
-  "source_digest": "e19effebe48f0a30128c07f88739bc9337493f2d1d583de94cd4b1d9547d562b",
+  "report_sha256": "0da75bb4eaacf2f0fcb3d4e0179b7c8fc681a6794e8473bceeda4e6721be4b1d",
+  "source_digest": "985bd40be421592ed5c409dbe9804eeb03676c55ace0c4223bf869dc69b73103",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "6acb821332992646ab48dcba406519f4f98d2ef793eb8e54ec52b01ae2b1599f",
+      "inventory_sha256": "dd694e86bc194fb5e526854aeabb4cae52cf613e14ace8a0cc4104b3d289eee1",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -6333,6 +6333,89 @@
                   "address": "0x80147354"
                 }
               ]
+            },
+            {
+              "name": "TGTMUSEUM2ObjDispatch",
+              "guest_name": "sf_TGTMUSEUM2ObjDispatch",
+              "address": "0x801478c8",
+              "size": 556,
+              "target_sha256": "f3b8da157427c37a864ae651a527d6b90422531b8be8183343c7fffc56886a6a",
+              "native_source": "src/recovered/overlay_museum2_counterparts.c",
+              "native_body_sha256": "019c4c2f0a892ada9c27989a49732d9a0903e10265943c17737545eafb4796cd",
+              "guest_source": "src/xport/overlays/museum2/counterparts.c",
+              "guest_body_sha256": "16dc4f1b991fa2929252a7c3cb9e42ce4a872ced2eef4da552a1f402cd0b1b93",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_m2win_info",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_m2win_pathscale_8010B760",
+                  "address": "0x8010b760",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_m2win_target_80147C54",
+                  "address": "0x80147c54",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_m2win_PathHandleEx",
+                  "address": "0x80022d10"
+                },
+                {
+                  "name": "sf_m2win_SysPostMessage",
+                  "address": "0x80015364"
+                },
+                {
+                  "name": "sf_m2win_CobjAddWindowGobj",
+                  "address": "0x80073d30"
+                },
+                {
+                  "name": "sf_m2win_CobjRemoveWindowGobj",
+                  "address": "0x80073e20"
+                },
+                {
+                  "name": "sf_m2win_TargetInitGobj",
+                  "address": "0x80032784"
+                },
+                {
+                  "name": "LevelCreateGOBJ",
+                  "address": "0x8014c94c",
+                  "bank": "INIT",
+                  "identity_evidence": "INIT.OVL stays resident below the level bank while a level runs (level banks are loaded at 0x80146630 and call INIT entries); 0x8014C94C is the INIT entry LevelCreateGOBJ (prototype SIPHON.MAP LevelCreateGOBJ, INIT 0x801463A4), preceded by jr ra."
+                },
+                {
+                  "name": "ObjectMakeMinimumBox",
+                  "address": "0x8014e748",
+                  "bank": "INIT",
+                  "identity_evidence": "INIT.OVL routine ObjectMakeMinimumBox 0x8014E748 (already bound by INIT SWITCHObjInit); INIT stays resident below the level bank while MUSEUM2 runs (carve.py co-resident INIT transfers)"
+                },
+                {
+                  "name": "InitAttachObjectPath",
+                  "address": "0x8015389c",
+                  "bank": "INIT",
+                  "identity_evidence": "INIT.OVL routine InitAttachObjectPath 0x8015389C (matched INIT row; prototype PathSetupEX); INIT stays resident below the level bank while MUSEUM2 runs (carve.py co-resident INIT transfers)"
+                }
+              ],
+              "rodata": {
+                "address": "0x80146844",
+                "size": 164,
+                "target_sha256": "dbf458668a3b7f94866d1c53b3359e81efd91f6ee3ba8795ce3543fc9a2ed42a",
+                "unowned_alignment_pad": {
+                  "bytes": 4,
+                  "reason": "The 41 destinations occupy 164 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump table."
+                }
+              }
             }
           ]
         },
@@ -9287,6 +9370,189 @@
               ]
             },
             {
+              "name": "CHOPPERObjDispatch",
+              "guest_name": "sf_CHOPPERObjDispatch",
+              "address": "0x8014a738",
+              "size": 1336,
+              "target_sha256": "0c79ad4a2f3d3df582fbcf4af4713829e30c2fcc0bbb2293cebee918e873c7cc",
+              "native_source": "src/recovered/overlay_chopper_counterparts.c",
+              "native_body_sha256": "0f827ae7b124ad20d6c3719435029f25948bf79678f7341a9ecccde7e258941b",
+              "guest_source": "src/xport/overlays/chopper/counterparts.c",
+              "guest_body_sha256": "c7539f2bad0f066c8adbd4164feb873a03101345d95e351baa79e5443e6e60e8",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_chdisp_object_8014BA80",
+                  "address": "0x8014ba80",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chdisp_heat_8014BB84",
+                  "address": "0x8014bb84",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chdisp_lastheat_8014BB88",
+                  "address": "0x8014bb88",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chdisp_steps_8014BBCC",
+                  "address": "0x8014bbcc",
+                  "size": 16,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chdisp_light_8014BA84",
+                  "address": "0x8014ba84",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chdisp_pos_8014BC00",
+                  "address": "0x8014bc00",
+                  "size": 16,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chdisp_explodir_8010B780",
+                  "address": "0x8010b780",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chdisp_dir_8014BAE4",
+                  "address": "0x8014bae4",
+                  "size": 12,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chdisp_objectives_8011699C",
+                  "address": "0x8011699c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chdisp_start_8014BAC4",
+                  "address": "0x8014bac4",
+                  "size": 16,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chdisp_player_80116B9C",
+                  "address": "0x80116b9c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chdisp_target_8014BAD4",
+                  "address": "0x8014bad4",
+                  "size": 12,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chdisp_channel_8014BBF0",
+                  "address": "0x8014bbf0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chdisp_mode_8014BBF4",
+                  "address": "0x8014bbf4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chdisp_flag_8014AFD3",
+                  "address": "0x8014afd3",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_chdisp_placed_8014BBFC",
+                  "address": "0x8014bbfc",
+                  "size": 1,
+                  "access_width": 1
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_chdisp_update_80147858",
+                  "address": "0x80147858"
+                },
+                {
+                  "name": "ChopperFireGun",
+                  "address": "0x80149968"
+                },
+                {
+                  "name": "ChopperTrackTarget",
+                  "address": "0x8014923c"
+                },
+                {
+                  "name": "ChopperPickAttack",
+                  "address": "0x80149f20"
+                },
+                {
+                  "name": "ChopperSpawnEffect",
+                  "address": "0x8014a0ac"
+                },
+                {
+                  "name": "sf_chdisp_NPCRemoveDead",
+                  "address": "0x80060334"
+                },
+                {
+                  "name": "sf_chdisp_SysSetSongVolPan",
+                  "address": "0x8006bff0"
+                },
+                {
+                  "name": "sf_chdisp_SysPostMessage",
+                  "address": "0x80015364"
+                },
+                {
+                  "name": "sf_chdisp_EGSDisplayFlashlightOff",
+                  "address": "0x800cd790"
+                },
+                {
+                  "name": "sf_chdisp_ParticleSmoke",
+                  "address": "0x8004fb1c"
+                },
+                {
+                  "name": "sf_chdisp_EGSMathFIXMul",
+                  "address": "0x800c6d4c"
+                },
+                {
+                  "name": "sf_chdisp_LevelObjectiveAdd",
+                  "address": "0x80017ed8"
+                },
+                {
+                  "name": "sf_chdisp_LevelDoEOL",
+                  "address": "0x80017698"
+                },
+                {
+                  "name": "sf_chdisp_AimAtPoint",
+                  "address": "0x80146a78"
+                },
+                {
+                  "name": "sf_chdisp_ObjectInit",
+                  "address": "0x80146fec"
+                }
+              ],
+              "rodata": {
+                "address": "0x801469d4",
+                "size": 164,
+                "target_sha256": "4cc26f81760a08ee6fbaa70afb8b0d90d99a84fde49c850613d2ac7921b4d6c1",
+                "unowned_alignment_pad": {
+                  "bytes": 4,
+                  "reason": "The 41 destinations occupy 164 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump table."
+                }
+              }
+            },
+            {
               "name": "ChopperParticleBreath",
               "guest_name": "sf_ChopperParticleBreath",
               "address": "0x8014ac70",
@@ -9370,6 +9636,287 @@
           "header": "include/sf/overlay_baseext.h",
           "header_sha256": "55f40c359d021fc597f2758cd570ffbac020e797b4afb7351c07ef11e5f0b215",
           "functions": [
+            {
+              "name": "ALERTLIGHTObjDispatch",
+              "guest_name": "sf_ALERTLIGHTObjDispatch",
+              "address": "0x80149790",
+              "size": 724,
+              "target_sha256": "794f292c25b20e58359c64672c532b1327bd80009fac2a9ea3e0cc2a8bed402f",
+              "native_source": "src/recovered/overlay_baseext_counterparts.c",
+              "native_body_sha256": "0da4189cbfee1d751e1125a919ad64bb02025ecd1cf12482dbcf586fa1d71bfd",
+              "guest_source": "src/xport/overlays/baseext/counterparts.c",
+              "guest_body_sha256": "a17faa79b5b2c115d699000bc28e209e136cb1b63727159fe5f5c322b2cef62c",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_bxal_info",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_bxal_target_8014B9D4",
+                  "address": "0x8014b9d4",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_bxal_SpinLightInit",
+                  "address": "0x801496a0"
+                },
+                {
+                  "name": "sf_bxal_RemoveFlashlightObject",
+                  "address": "0x80149734"
+                },
+                {
+                  "name": "sf_bxal_ConfigureFlashlight",
+                  "address": "0x80149658"
+                },
+                {
+                  "name": "sf_bxal_CobjAddBulletCollisionBoxGobj",
+                  "address": "0x80073cd8"
+                },
+                {
+                  "name": "sf_bxal_CobjRemoveBulletCollisionBoxGobj",
+                  "address": "0x80073df8"
+                },
+                {
+                  "name": "sf_bxal_EGSAnimHideDetailDef",
+                  "address": "0x800d8fd4"
+                },
+                {
+                  "name": "sf_bxal_EGSAnimShowDetailDef",
+                  "address": "0x800d8f60"
+                },
+                {
+                  "name": "sf_bxal_TargetInitGobj",
+                  "address": "0x80032784"
+                },
+                {
+                  "name": "sf_bxal_MovementGobjInit",
+                  "address": "0x80048884"
+                },
+                {
+                  "name": "sf_bxal_PhysicsGobjBasicInit",
+                  "address": "0x800223e0"
+                },
+                {
+                  "name": "sf_bxal_CollisionGobjBasicInit",
+                  "address": "0x8006e0d8"
+                },
+                {
+                  "name": "sf_bxal_EGSMemMalloc",
+                  "address": "0x800de414"
+                },
+                {
+                  "name": "sf_bxal_EGSDisplayFlashlightFrame",
+                  "address": "0x800cd710"
+                },
+                {
+                  "name": "LevelCreateGOBJ",
+                  "address": "0x8014c94c",
+                  "bank": "INIT",
+                  "identity_evidence": "INIT.OVL stays resident below the level bank while a level runs (level banks are loaded at 0x80146630 and call INIT entries); 0x8014C94C is the INIT entry LevelCreateGOBJ (prototype SIPHON.MAP LevelCreateGOBJ, INIT 0x801463A4), preceded by jr ra."
+                }
+              ],
+              "rodata": {
+                "address": "0x80146e8c",
+                "size": 164,
+                "target_sha256": "24974cfeeca112423bb9d025efe92dd07a2cbf9e7e1c4aac25533e53086e7100",
+                "unowned_alignment_pad": {
+                  "bytes": 4,
+                  "reason": "The 41 destinations occupy 164 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump table."
+                }
+              }
+            },
+            {
+              "name": "SPOTLIGHTObjDispatch",
+              "guest_name": "sf_SPOTLIGHTObjDispatch",
+              "address": "0x80149a64",
+              "size": 1588,
+              "target_sha256": "5edf4c8f8a870cf34d3d35f25ccffa55a96e482d760861605e18d32aaa8184c0",
+              "native_source": "src/recovered/overlay_baseext_counterparts.c",
+              "native_body_sha256": "9ca5b845f737079251bf97943327af09f3238aa76de4d6e5c49779dd2a611c2f",
+              "guest_source": "src/xport/overlays/baseext/counterparts.c",
+              "guest_body_sha256": "e1a968715773225d730862d55b39b8b8f5df03ce806427c3d7d5e72c9f68b5dd",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_bxsp_info",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_bxsp_target_8014B9D4",
+                  "address": "0x8014b9d4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_bxsp_pathscale_8010B760",
+                  "address": "0x8010b760",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_bxsp_PathHandleEx",
+                  "address": "0x80022d10"
+                },
+                {
+                  "name": "sf_bxsp_SysPostMessage",
+                  "address": "0x80015364"
+                },
+                {
+                  "name": "sf_bxsp_EGSFrameLookAtPoint",
+                  "address": "0x800dd464"
+                },
+                {
+                  "name": "sf_bxsp_CobjAddBulletCollisionBoxGobj",
+                  "address": "0x80073cd8"
+                },
+                {
+                  "name": "sf_bxsp_CobjRemoveBulletCollisionBoxGobj",
+                  "address": "0x80073df8"
+                },
+                {
+                  "name": "sf_bxsp_EGSDisplayFlashlightOn",
+                  "address": "0x800cd734"
+                },
+                {
+                  "name": "sf_bxsp_EGSDisplayFlashlightOff",
+                  "address": "0x800cd790"
+                },
+                {
+                  "name": "sf_bxsp_EGSAnimShowDetailDef",
+                  "address": "0x800d8f60"
+                },
+                {
+                  "name": "sf_bxsp_TargetInitGobj",
+                  "address": "0x80032784"
+                },
+                {
+                  "name": "sf_bxsp_PathGetPoint",
+                  "address": "0x800229f0"
+                },
+                {
+                  "name": "sf_bxsp_EGSMemMalloc",
+                  "address": "0x800de414"
+                },
+                {
+                  "name": "sf_bxsp_EGSDisplayFlashlightInit",
+                  "address": "0x800cd6d8"
+                },
+                {
+                  "name": "sf_bxsp_EGSDisplayFlashlightFrame",
+                  "address": "0x800cd710"
+                },
+                {
+                  "name": "sf_bxsp_EGSDisplayFlashlightParams",
+                  "address": "0x800cd724"
+                },
+                {
+                  "name": "LevelCreateGOBJ",
+                  "address": "0x8014c94c",
+                  "bank": "INIT",
+                  "identity_evidence": "INIT.OVL stays resident below the level bank while a level runs (level banks are loaded at 0x80146630 and call INIT entries); 0x8014C94C is the INIT entry LevelCreateGOBJ (prototype SIPHON.MAP LevelCreateGOBJ, INIT 0x801463A4), preceded by jr ra."
+                },
+                {
+                  "name": "InitAttachObjectPath",
+                  "address": "0x8015389c",
+                  "bank": "INIT",
+                  "identity_evidence": "INIT.OVL routine InitAttachObjectPath 0x8015389C (matched INIT row; prototype PathSetupEX); INIT stays resident below the level bank while BASEEXT runs (carve.py co-resident INIT transfers)"
+                }
+              ],
+              "rodata": {
+                "address": "0x80146f34",
+                "size": 164,
+                "target_sha256": "6422555da60271ae7ade7f262985651681bd7ab0585fadb8417868a839ec482b",
+                "unowned_alignment_pad": {
+                  "bytes": 4,
+                  "reason": "The 41 destinations occupy 164 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump table."
+                }
+              }
+            },
+            {
+              "name": "BaseextAlarmBoxObjDispatch",
+              "guest_name": "sf_BaseextAlarmBoxObjDispatch",
+              "address": "0x8014a098",
+              "size": 556,
+              "target_sha256": "abcd1af4d13a878a7e069ba25563074cf9a42cfe666ebfdb2d23126fbc30d7fd",
+              "native_source": "src/recovered/overlay_baseext_counterparts.c",
+              "native_body_sha256": "6cb9c2dcc547a787bdb1ee6bb8316957ffc9869c13e484300ba61d215eacd249",
+              "guest_source": "src/xport/overlays/baseext/counterparts.c",
+              "guest_body_sha256": "a14df2f7e5514851f592cced1afd3547f6a662331ac13def5f2b462804c2717b",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_bxbox_info",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_bxbox_objectives_8011699C",
+                  "address": "0x8011699c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_bxbox_failed_80116B24",
+                  "address": "0x80116b24",
+                  "size": 1,
+                  "access_width": 1
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_bxbox_CobjAddCollisionBoxGobj",
+                  "address": "0x80073d88"
+                },
+                {
+                  "name": "sf_bxbox_CobjRemoveCollisionBoxGobj",
+                  "address": "0x80073dd8"
+                },
+                {
+                  "name": "BaseextAlert",
+                  "address": "0x80147a10"
+                },
+                {
+                  "name": "sf_bxbox_LevelMissionFailed",
+                  "address": "0x80017970"
+                },
+                {
+                  "name": "sf_bxbox_EGSAnimShowDetailDef",
+                  "address": "0x800d8f60"
+                },
+                {
+                  "name": "LevelCreateGOBJ",
+                  "address": "0x8014c94c",
+                  "bank": "INIT",
+                  "identity_evidence": "INIT.OVL stays resident below the level bank while a level runs (level banks are loaded at 0x80146630 and call INIT entries); 0x8014C94C is the INIT entry LevelCreateGOBJ (prototype SIPHON.MAP LevelCreateGOBJ, INIT 0x801463A4), preceded by jr ra."
+                }
+              ],
+              "rodata": {
+                "address": "0x80146fdc",
+                "size": 164,
+                "target_sha256": "a4eb3baea56fb4381f43cca48cd98a44f4ccb16487a67d92312edac771b6890a",
+                "unowned_alignment_pad": {
+                  "bytes": 4,
+                  "reason": "The 41 destinations occupy 164 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump table."
+                }
+              }
+            },
             {
               "name": "BaseExtUpdatePhaseVector",
               "guest_name": "sf_BaseExtUpdatePhaseVector",
@@ -13955,6 +14502,189 @@
                 }
               ],
               "external_functions": []
+            },
+            {
+              "name": "FALLINGObjDispatch",
+              "guest_name": "sf_FALLINGObjDispatch",
+              "address": "0x8014960c",
+              "size": 1576,
+              "target_sha256": "adf94743921c8be9eaf7250cc67f550369b15ba8aade52b21b16539739a8cd8d",
+              "native_source": "src/recovered/overlay_cave_counterparts.c",
+              "native_body_sha256": "f88930e996c98836277267b281254ad29f8d19a0d190c9e85b03f5678ee01e62",
+              "guest_source": "src/xport/overlays/cave/counterparts.c",
+              "guest_body_sha256": "087e6854a12422d3fb80df44928eb942090f49c7585c8292313035f9749d816e",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_cvfall_info",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cvfall_tick_80116A88",
+                  "address": "0x80116a88",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cvfall_player_80116B9C",
+                  "address": "0x80116b9c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cvfall_explodir_8010B780",
+                  "address": "0x8010b780",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cvfall_shake_80149DF4",
+                  "address": "0x80149df4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cvfall_shakeparm_80149D68",
+                  "address": "0x80149d68",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_cvfall_total_80149E38",
+                  "address": "0x80149e38",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_cvfall_count_80149E3C",
+                  "address": "0x80149e3c",
+                  "size": 2,
+                  "access_width": 2
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_cvfall_PathGetPoint",
+                  "address": "0x800229f0"
+                },
+                {
+                  "name": "sf_cvfall_MovementAddGobj",
+                  "address": "0x800489f8"
+                },
+                {
+                  "name": "sf_cvfall_SysSetSongVolPan",
+                  "address": "0x8006bff0"
+                },
+                {
+                  "name": "sf_cvfall_MovementRemoveGobj",
+                  "address": "0x80048a70"
+                },
+                {
+                  "name": "sf_cvfall_PathSetPositionToPoint",
+                  "address": "0x80022aa8"
+                },
+                {
+                  "name": "sf_cvfall_SysPlaySong",
+                  "address": "0x8006bc98"
+                },
+                {
+                  "name": "sf_cvfall_ParticleSmoke",
+                  "address": "0x8004fb1c"
+                },
+                {
+                  "name": "sf_cvfall_GameCameraShakeStop",
+                  "address": "0x800208cc"
+                },
+                {
+                  "name": "sf_cvfall_SysStopSong",
+                  "address": "0x8006be10"
+                },
+                {
+                  "name": "sf_cvfall_SysPostMessage",
+                  "address": "0x80015364"
+                },
+                {
+                  "name": "sf_cvfall_GameCameraShakeStart",
+                  "address": "0x80020724"
+                },
+                {
+                  "name": "sf_cvfall_PathGetVelocity",
+                  "address": "0x80022940"
+                },
+                {
+                  "name": "sf_cvfall_StartFallingChain",
+                  "address": "0x80147060"
+                },
+                {
+                  "name": "sf_cvfall_SysExeTickQueueTimer",
+                  "address": "0x80016834"
+                },
+                {
+                  "name": "sf_cvfall_crush_8006A330",
+                  "address": "0x8006a330"
+                },
+                {
+                  "name": "sf_cvfall_CobjAddBulletCollisionBoxGobj",
+                  "address": "0x80073cd8"
+                },
+                {
+                  "name": "sf_cvfall_CobjAddCollisionBoxGobj",
+                  "address": "0x80073d88"
+                },
+                {
+                  "name": "sf_cvfall_CobjRemoveBulletCollisionBoxGobj",
+                  "address": "0x80073df8"
+                },
+                {
+                  "name": "sf_cvfall_CobjRemoveCollisionBoxGobj",
+                  "address": "0x80073dd8"
+                },
+                {
+                  "name": "sf_cvfall_MovementGobjInit",
+                  "address": "0x80048884"
+                },
+                {
+                  "name": "sf_cvfall_PhysicsGobjBasicInit",
+                  "address": "0x800223e0"
+                },
+                {
+                  "name": "sf_cvfall_CollisionGobjBasicInit",
+                  "address": "0x8006e0d8"
+                },
+                {
+                  "name": "sf_cvfall_PathGetNumPoints",
+                  "address": "0x80022994"
+                },
+                {
+                  "name": "sf_cvfall_EGSFrameSetPosition",
+                  "address": "0x800dc8ac"
+                },
+                {
+                  "name": "LevelCreateGOBJ",
+                  "address": "0x8014c94c",
+                  "bank": "INIT",
+                  "identity_evidence": "INIT.OVL stays resident below the level bank while a level runs (level banks are loaded at 0x80146630 and call INIT entries); 0x8014C94C is the INIT entry LevelCreateGOBJ (prototype SIPHON.MAP LevelCreateGOBJ, INIT 0x801463A4), preceded by jr ra."
+                },
+                {
+                  "name": "InitAttachObjectPath",
+                  "address": "0x8015389c",
+                  "bank": "INIT",
+                  "identity_evidence": "INIT.OVL routine InitAttachObjectPath 0x8015389C (matched INIT row; prototype PathSetupEX); INIT stays resident below the level bank while CAVE runs (carve.py co-resident INIT transfers)"
+                }
+              ],
+              "rodata": {
+                "address": "0x80146fbc",
+                "size": 164,
+                "target_sha256": "e784e7d71bc74c9588c43d002434373213e9f21828167fe7408dfb878b176db4",
+                "unowned_alignment_pad": {
+                  "bytes": 4,
+                  "reason": "The 41 destinations occupy 164 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump table."
+                }
+              }
             }
           ]
         },
@@ -26223,6 +26953,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "dc9fc49f8b3c4b17760b73da29d68a99206ef796c6f05056985e0eccec0dde9f"
+    "compiler_ledger_sha256": "065d772f996ce1a9b0844491983a40542a6bc653f72752a17dfef97e06c121ad"
   }
 }

@@ -1199,6 +1199,316 @@ void BaseextParticleBreath(sint32 id)
 #undef SHIFT_TO_ZERO
 }
 
+/* BASEEXT 0x80149790; prototype SIPHON.MAP name (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides); alert-light message handler (jump table 0x80146E8C in D_BASEEXT_80146E8C). */
+void ALERTLIGHTObjDispatch(void *message)
+{
+    struct SfBxaMsg { uint16 id_00; uint8 opaque02[6]; sint32 to_08; };
+    struct SfBxaAnim { uint8 opaque00[9]; uint8 rate_09; uint8 opaque0a[2]; void *frame_0c; uint8 opaque10[8]; sint32 unk_18; };
+    struct SfBxaHealth { uint8 opaque00[8]; sint16 health_08; };
+    struct SfBxaPath { uint8 opaque00[4]; sint32 cur_y_04; };
+    struct SfBxaGobj { uint8 flags0_00; uint8 flags1_01; sint16 id_02; uint8 opaque04[4]; struct SfBxaAnim *anim_08; struct SfBxaPath *path_0c;
+        void *cas_10; uint8 opaque14[4]; struct SfBxaHealth *health_18; uint8 opaque1c[5]; uint8 unk_21; uint8 unk_22; uint8 flags23_23; };
+    struct SfBxaObj { uint8 opaque00[48]; void *ref_30; struct SfBxaGobj *runtime_34; uint8 opaque38[20]; };
+    extern struct SfBxaObj *sf_bxal_info;
+    extern uint8 sf_bxal_target_8014B9D4[];
+    extern void sf_bxal_SpinLightInit(struct SfBxaGobj *gobj);
+    extern void sf_bxal_RemoveFlashlightObject(struct SfBxaGobj *gobj);
+    extern void sf_bxal_ConfigureFlashlight(struct SfBxaGobj *gobj, void *light);
+    extern void sf_bxal_CobjAddBulletCollisionBoxGobj(struct SfBxaGobj *gobj, sint32 a, sint32 b, sint32 c);
+    extern void sf_bxal_CobjRemoveBulletCollisionBoxGobj(struct SfBxaGobj *gobj);
+    extern void sf_bxal_EGSAnimHideDetailDef(struct SfBxaAnim *anim);
+    extern void sf_bxal_EGSAnimShowDetailDef(struct SfBxaAnim *anim);
+    extern void sf_bxal_TargetInitGobj(struct SfBxaGobj *gobj, void *target, sint32 a, sint32 b);
+    extern void sf_bxal_MovementGobjInit(struct SfBxaGobj *gobj, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_bxal_PhysicsGobjBasicInit(struct SfBxaGobj *gobj, sint32 a, sint32 b);
+    extern void sf_bxal_CollisionGobjBasicInit(struct SfBxaGobj *gobj, sint32 y, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void *sf_bxal_EGSMemMalloc(sint32 size);
+    extern void sf_bxal_EGSDisplayFlashlightFrame(void *light, void *frame, sint32 a);
+    extern void LevelCreateGOBJ(sint32 id, sint32 mode);
+    struct SfBxaMsg *msg = (struct SfBxaMsg *)message;
+    struct SfBxaGobj *rt;
+    void *light;
+
+    rt = sf_bxal_info[msg->to_08].runtime_34;
+    switch (msg->id_00) {
+    case 6:
+        rt->flags0_00 |= 0x40;
+        if (rt->health_18->health_08 > 0 && (rt->flags0_00 & 2)) {
+            sf_bxal_SpinLightInit(rt);
+        }
+        sf_bxal_CobjAddBulletCollisionBoxGobj(rt, 1, 0, 0);
+        break;
+    case 5:
+        rt->flags0_00 &= ~0x40;
+        if (rt->health_18->health_08 > 0 && (rt->flags0_00 & 2)) {
+            sf_bxal_RemoveFlashlightObject(rt);
+        }
+        sf_bxal_CobjRemoveBulletCollisionBoxGobj(rt);
+        break;
+    case 13:
+    case 42:
+        if (rt->health_18->health_08 <= 0) {
+            rt->flags23_23 |= 2;
+            rt->flags0_00 &= ~2;
+            sf_bxal_RemoveFlashlightObject(rt);
+        }
+        break;
+    case 20:
+        if (rt->health_18->health_08 > 0) {
+            rt->flags0_00 ^= 2;
+            if (rt->flags0_00 & 2) {
+                sf_bxal_EGSAnimHideDetailDef(rt->anim_08);
+                if (rt->flags0_00 & 0x40) {
+                    sf_bxal_SpinLightInit(rt);
+                }
+            } else {
+                sf_bxal_EGSAnimShowDetailDef(rt->anim_08);
+                if (rt->flags0_00 & 0x40) {
+                    sf_bxal_RemoveFlashlightObject(rt);
+                }
+            }
+        }
+        break;
+    case 2:
+        LevelCreateGOBJ(rt->id_02, 0);
+        rt->unk_22 = 0xC;
+        sf_bxal_TargetInitGobj(rt, sf_bxal_target_8014B9D4, 0, 0);
+        rt->cas_10 = 0;
+        rt->unk_21 = 0xA0;
+        rt->anim_08->unk_18 = 0;
+        rt->anim_08->rate_09 = 0x17;
+        rt->flags0_00 |= 2;
+        rt->flags0_00 &= ~0xC0;
+        sf_bxal_MovementGobjInit(rt, 0, 0, 0, 0);
+        sf_bxal_PhysicsGobjBasicInit(rt, 0x2000, 1);
+        sf_bxal_CollisionGobjBasicInit(rt, rt->path_0c->cur_y_04, 0x666, 0x1000, 0x800, 0);
+        light = sf_bxal_EGSMemMalloc(0x40);
+        sf_bxal_info[rt->id_02].ref_30 = light;
+        sf_bxal_ConfigureFlashlight(rt, light);
+        sf_bxal_EGSDisplayFlashlightFrame(light, rt->anim_08->frame_0c, 0);
+        break;
+    }
+}
+
+/* BASEEXT 0x80149A64; prototype SIPHON.MAP name (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides); sweeping spotlight message handler (jump table 0x80146F34 in D_BASEEXT_80146E8C); flags1 low 7 bits are the switch-off timer. */
+void SPOTLIGHTObjDispatch(void *message)
+{
+    struct SfBxsVec { sint32 vx; sint32 vy; sint32 vz; };
+    struct SfBxsMsg { uint16 id_00; uint8 opaque02[6]; sint32 to_08; };
+    struct SfBxsFrame { uint8 opaque00[20]; struct SfBxsVec pos_14; };
+    struct SfBxsAnim { uint8 opaque00[9]; uint8 rate_09; uint8 flags_0a; uint8 flags_0b; struct SfBxsFrame *frame_0c; uint8 opaque10[8]; sint32 unk_18; };
+    struct SfBxsHealth { uint8 opaque00[8]; sint16 health_08; };
+    struct SfBxsMove { struct SfBxsVec pos_00; uint8 opaque0c[376]; struct SfBxsVec pending_184; };
+    struct SfBxsGobj { uint8 flags0_00; uint8 flags1_01; sint16 id_02; uint8 opaque04[4]; struct SfBxsAnim *anim_08; struct SfBxsMove *move_0c;
+        void *cas_10; uint8 opaque14[4]; struct SfBxsHealth *health_18; uint8 opaque1c[4]; uint8 unk_20; uint8 unk_21; uint8 unk_22; uint8 flags23_23; };
+    struct SfBxsObj { uint8 opaque00[48]; void *ref_30; struct SfBxsGobj *runtime_34; uint8 opaque38[20]; };
+    extern struct SfBxsObj *sf_bxsp_info;
+    extern uint8 sf_bxsp_target_8014B9D4[];
+    extern uint8 sf_bxsp_pathscale_8010B760[];
+    extern void sf_bxsp_PathHandleEx(struct SfBxsGobj *gobj, void *scale, sint32 a, sint32 b, sint32 c, sint32 d, uint8 *out);
+    extern void sf_bxsp_SysPostMessage(sint32 kind, sint32 type, sint32 from, sint32 to, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_bxsp_EGSFrameLookAtPoint(struct SfBxsFrame *frame, sint32 a, struct SfBxsVec *point, sint32 b);
+    extern void sf_bxsp_CobjAddBulletCollisionBoxGobj(struct SfBxsGobj *gobj, sint32 a, sint32 b, sint32 c);
+    extern void sf_bxsp_CobjRemoveBulletCollisionBoxGobj(struct SfBxsGobj *gobj);
+    extern void sf_bxsp_EGSDisplayFlashlightOn(void *light);
+    extern void sf_bxsp_EGSDisplayFlashlightOff(void *light);
+    extern void sf_bxsp_EGSAnimShowDetailDef(struct SfBxsAnim *anim);
+    extern void sf_bxsp_TargetInitGobj(struct SfBxsGobj *gobj, void *target, sint32 a, sint32 b);
+    extern void sf_bxsp_PathGetPoint(struct SfBxsGobj *gobj, sint32 a, struct SfBxsVec *point);
+    extern void *sf_bxsp_EGSMemMalloc(sint32 size);
+    extern void sf_bxsp_EGSDisplayFlashlightInit(void *light);
+    extern void sf_bxsp_EGSDisplayFlashlightFrame(void *light, struct SfBxsFrame *frame, sint32 a);
+    extern void sf_bxsp_EGSDisplayFlashlightParams(void *light, sint32 a, sint32 b, sint32 c);
+    extern void LevelCreateGOBJ(sint32 id, sint32 mode);
+    extern void InitAttachObjectPath(struct SfBxsGobj *gobj, sint32 mode);
+    struct SfBxsMsg *msg = (struct SfBxsMsg *)message;
+    struct SfBxsGobj *rt;
+    struct SfBxsFrame *frame;
+    struct SfBxsMove *move;
+    void *light;
+    struct SfBxsVec saved;
+    uint8 done;
+    sint32 timer;
+
+    rt = sf_bxsp_info[msg->to_08].runtime_34;
+    switch (msg->id_00) {
+    case 10:
+        if ((rt->health_18->health_08 > 0 && (rt->flags0_00 & 2)) || (timer = (rt->flags1_01 & 0x7F) - 1, rt->flags1_01 = (rt->flags1_01 & 0x80) | (timer & 0x7F), (rt->flags1_01 & 0x7F) != 0)) {
+            frame = rt->anim_08->frame_0c;
+            move = rt->move_0c;
+            saved.vx = frame->pos_14.vx;
+            saved.vy = frame->pos_14.vy;
+            saved.vz = frame->pos_14.vz;
+            frame->pos_14.vx = move->pos_00.vx;
+            frame->pos_14.vy = move->pos_00.vy;
+            frame->pos_14.vz = move->pos_00.vz;
+            sf_bxsp_PathHandleEx(rt, sf_bxsp_pathscale_8010B760, 1, 0, -1, -1, &done);
+            frame->pos_14.vx += rt->move_0c->pending_184.vx;
+            frame->pos_14.vy += rt->move_0c->pending_184.vy;
+            frame->pos_14.vz += rt->move_0c->pending_184.vz;
+            rt->move_0c->pending_184.vx = 0;
+            rt->move_0c->pending_184.vy = 0;
+            rt->move_0c->pending_184.vz = 0;
+            rt->move_0c->pos_00.vx = frame->pos_14.vx;
+            rt->move_0c->pos_00.vy = frame->pos_14.vy;
+            rt->move_0c->pos_00.vz = frame->pos_14.vz;
+            frame->pos_14.vx = saved.vx;
+            frame->pos_14.vy = saved.vy;
+            frame->pos_14.vz = saved.vz;
+            sf_bxsp_EGSFrameLookAtPoint(frame, 0, &move->pos_00, 0);
+            if (rt->flags0_00 & 0x40) {
+                sf_bxsp_SysPostMessage(10, 4, rt->id_02, rt->id_02, 0, 0, 0, 0);
+            }
+        }
+        break;
+    case 6:
+        rt->flags0_00 |= 0x40;
+        if (rt->health_18->health_08 > 0 && (rt->flags0_00 & 2)) {
+            sf_bxsp_EGSDisplayFlashlightOn(sf_bxsp_info[rt->id_02].ref_30);
+            sf_bxsp_SysPostMessage(10, 4, rt->id_02, rt->id_02, 0, 0, 0, 0);
+        }
+        sf_bxsp_CobjAddBulletCollisionBoxGobj(rt, 1, 0, 0);
+        break;
+    case 5:
+        rt->flags0_00 &= ~0x40;
+        if (rt->health_18->health_08 > 0 && (rt->flags0_00 & 2)) {
+            sf_bxsp_EGSDisplayFlashlightOff(sf_bxsp_info[rt->id_02].ref_30);
+        }
+        sf_bxsp_CobjRemoveBulletCollisionBoxGobj(rt);
+        break;
+    case 13:
+    case 42:
+        if (rt->health_18->health_08 <= 0) {
+            sf_bxsp_EGSAnimShowDetailDef(rt->anim_08);
+            rt->anim_08->unk_18 = 0;
+            rt->anim_08->rate_09 = 0x14;
+            if (rt->flags0_00 & 2) {
+                rt->flags0_00 &= ~2;
+                sf_bxsp_EGSDisplayFlashlightOff(sf_bxsp_info[rt->id_02].ref_30);
+            }
+        }
+        break;
+    case 20:
+        if (rt->health_18->health_08 > 0) {
+            rt->flags0_00 ^= 2;
+            if (rt->flags0_00 & 2) {
+                rt->anim_08->unk_18 = 0;
+                rt->anim_08->rate_09 = 0x1C;
+                if (rt->flags0_00 & 0x40) {
+                    sf_bxsp_EGSDisplayFlashlightOn(sf_bxsp_info[rt->id_02].ref_30);
+                }
+            } else {
+                rt->anim_08->unk_18 = 0;
+                rt->anim_08->rate_09 = 0x14;
+                if (rt->flags0_00 & 0x40) {
+                    sf_bxsp_EGSDisplayFlashlightOff(sf_bxsp_info[rt->id_02].ref_30);
+                }
+            }
+        }
+        break;
+    case 2:
+        LevelCreateGOBJ(rt->id_02, 0);
+        rt->unk_22 = 0xC;
+        sf_bxsp_TargetInitGobj(rt, sf_bxsp_target_8014B9D4, 0, 0);
+        rt->cas_10 = 0;
+        rt->unk_21 = 0xC8;
+        rt->anim_08->unk_18 = 0;
+        rt->anim_08->rate_09 = 0x1C;
+        rt->anim_08->flags_0b |= 1;
+        rt->flags0_00 |= 2;
+        rt->flags0_00 &= ~0xC0;
+        if (rt->anim_08->flags_0a & 8) {
+            rt->unk_20 |= 0x80;
+        }
+        InitAttachObjectPath(rt, 1);
+        if (rt->move_0c != 0) {
+            sf_bxsp_PathGetPoint(rt, 0, &rt->move_0c->pos_00);
+            rt->move_0c->pos_00.vy = -rt->move_0c->pos_00.vy;
+        }
+        light = sf_bxsp_EGSMemMalloc(0x40);
+        sf_bxsp_info[rt->id_02].ref_30 = light;
+        sf_bxsp_EGSDisplayFlashlightInit(light);
+        sf_bxsp_EGSDisplayFlashlightFrame(light, rt->anim_08->frame_0c, 0);
+        sf_bxsp_EGSDisplayFlashlightParams(light, 0x96, 0xC, 6);
+        rt->flags1_01 = (rt->flags1_01 & 0x80) | 12;
+        break;
+    }
+}
+
+/* BASEEXT 0x8014A098; authored name (no prototype counterpart); alarm-box message handler: collision box on activate, alert plus mission failure when triggered, detail swap on destruction (jump table 0x80146FDC in D_BASEEXT_80146E8C). */
+void BaseextAlarmBoxObjDispatch(void *message)
+{
+    struct SfBxbMsg { uint16 id_00; uint8 opaque02[6]; sint32 to_08; };
+    struct SfBxbModel { uint8 opaque00[40]; uint32 flags_28; };
+    struct SfBxbAnim { uint8 opaque00[9]; uint8 rate_09; uint8 flags_0a; uint8 flags_0b; uint8 opaque0c[4]; struct SfBxbModel *model_10; uint8 opaque14[4]; sint32 unk_18; };
+    struct SfBxbHealth { uint8 opaque00[6]; sint16 max_06; sint16 health_08; };
+    struct SfBxbGobj { uint8 flags0_00; uint8 flags1_01; sint16 id_02; uint8 opaque04[4]; struct SfBxbAnim *anim_08; uint8 opaque0c[12];
+        struct SfBxbHealth *health_18; uint8 opaque1c[6]; uint8 unk_22; uint8 flags23_23; };
+    struct SfBxbObj { uint8 opaque00[52]; struct SfBxbGobj *runtime_34; uint8 opaque38[20]; };
+    struct SfBxbObjectives { uint8 opaque00[16]; uint32 done_10; };
+    extern struct SfBxbObj *sf_bxbox_info;
+    extern struct SfBxbObjectives *sf_bxbox_objectives_8011699C;
+    extern uint8 sf_bxbox_failed_80116B24;
+    extern void sf_bxbox_CobjAddCollisionBoxGobj(struct SfBxbGobj *gobj, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_bxbox_CobjRemoveCollisionBoxGobj(struct SfBxbGobj *gobj);
+    extern void BaseextAlert(void);
+    extern void sf_bxbox_LevelMissionFailed(sint32 a, sint32 b, sint32 c);
+    extern void sf_bxbox_EGSAnimShowDetailDef(struct SfBxbAnim *anim);
+    extern void LevelCreateGOBJ(sint32 id, sint32 mode);
+    struct SfBxbMsg *msg = (struct SfBxbMsg *)message;
+    struct SfBxbGobj *m;
+    struct SfBxbHealth *h;
+
+    m = sf_bxbox_info[msg->to_08].runtime_34;
+    switch (msg->id_00) {
+    case 6:
+        if (m->health_18->health_08 > 0) {
+            sf_bxbox_CobjAddCollisionBoxGobj(m, 1, 0, 0, 1);
+        }
+        break;
+    case 5:
+        if (m->health_18->health_08 > 0) {
+            sf_bxbox_CobjRemoveCollisionBoxGobj(m);
+        }
+        break;
+    case 26:
+        if (m->health_18->health_08 > 0) {
+            if (sf_bxbox_objectives_8011699C == 0 || !(sf_bxbox_objectives_8011699C->done_10 & 4)) {
+                BaseextAlert();
+                if (sf_bxbox_failed_80116B24 == 0) {
+                    sf_bxbox_LevelMissionFailed(2, 28, 1);
+                }
+            }
+        }
+        break;
+    case 42:
+        if (m->health_18->health_08 > 0) {
+            break;
+        }
+    case 20:
+    case 21:
+        if (!(m->anim_08->flags_0a & 8)) {
+            m->flags23_23 |= 2;
+        } else {
+            sf_bxbox_EGSAnimShowDetailDef(m->anim_08);
+        }
+        m->health_18->health_08 = -1;
+        break;
+    case 2:
+        m->unk_22 = 0;
+        LevelCreateGOBJ(m->id_02, 0);
+        h = m->health_18;
+        h->max_06 = 0x7FFF;
+        h->health_08 = 0x7FFF;
+        m->anim_08->unk_18 = 0;
+        m->anim_08->rate_09 = 0x17;
+        m->anim_08->flags_0a |= 0x20;
+        m->anim_08->model_10->flags_28 |= 0x8000;
+        m->anim_08->flags_0b |= 8;
+        break;
+    }
+}
+
 #else
 typedef int sf_overlay_baseext_counterparts_ps1_only;
 #endif
