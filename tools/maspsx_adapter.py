@@ -93,6 +93,11 @@ class ExternAwareProcessor(maspsx.MaspsxProcessor):
                 match=re.match(r'^'+re.escape(symbol)+r'(?![A-Za-z_0-9.$])(.*)$',operand)
                 if not match:continue
                 suffix=match[1]
+                # An indexed small-extern LOAD: GNU as expands every spelling (sym($r), sym+N($r), sym+-N($r), sym-N($r))
+                # absolutely, lui $at,%hi(sym+N); addu $at,$at,$r; load rt,%lo(sym+N)($at), as ASPSX does in retail
+                # (DoSoundTick 0x800C3ADC: lui $1,0x8011; addu $1,$1,$2; lhu $3,26688($1)). Indexed STORES stay
+                # rejected: GNU as gives them `addu $at,$r,$gp` for sym($r)/sym+N($r) and no retail evidence exists. Round 10.
+                if pieces[0] in maspsx.load_mnemonics and re.fullmatch(r'(?:\+-?[0-9]+|-[0-9]+)?\(\$[0-9a-z]+\)',suffix):continue
                 if suffix.lstrip().startswith('-'):
                     raise ValueError('Unsupported small-extern minus form: '+operand)
                 if suffix and not re.fullmatch(r'\+-?[0-9]+',suffix):
