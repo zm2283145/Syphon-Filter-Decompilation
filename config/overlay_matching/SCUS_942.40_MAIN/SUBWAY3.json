@@ -709,6 +709,72 @@
       ]
     },
     {
+      "name": "Subway3AramovNearTrain",
+      "guest_name": "sf_Subway3AramovNearTrain",
+      "address": "0x80147f08",
+      "size": 420,
+      "target_sha256": "4c33963f954f25e42ec31bb4fd3a3a5cdb2486a239407db6bd764a9246cc0d51",
+      "native_source": "src/recovered/overlay_subway3_counterparts.c",
+      "native_body_sha256": "b65057ddeac6b6635ae4a062ef2744d03fc602c914f1bff20497503b49b7bc4b",
+      "guest_source": "src/xport/overlays/subway3/counterparts.c",
+      "guest_body_sha256": "8e0206113f9d58e1cca99bad4928b258c9c300abff94a51dd19f654e0ba9c2ff",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "gameObjectsInfo",
+          "address": "0x80115ccc",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_subway3_car_ids_80148CB4",
+          "address": "0x80148cb4",
+          "size": 20,
+          "access_width": 2
+        },
+        {
+          "name": "sf_subway3_car_counts_80148CCC",
+          "address": "0x80148ccc",
+          "size": 2,
+          "access_width": 1
+        },
+        {
+          "name": "sf_s3near_aramov_80148B7C",
+          "address": "0x80148b7c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_subway3_line_origin_80148B0C",
+          "address": "0x80148b0c",
+          "size": 12,
+          "access_width": 4
+        },
+        {
+          "name": "sf_subway3_line_normal_80148B6C",
+          "address": "0x80148b6c",
+          "size": 12,
+          "access_width": 4
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "Subway3NearestCar",
+          "address": "0x80146c50"
+        },
+        {
+          "name": "Subway3AramovNextPoint",
+          "address": "0x80147e60"
+        },
+        {
+          "name": "sf_subway3_GetFuzzyXZDistance",
+          "address": "0x800e02dc"
+        }
+      ]
+    },
+    {
       "name": "Subway3NpcKilled",
       "guest_name": "sf_Subway3NpcKilled",
       "address": "0x80148618",

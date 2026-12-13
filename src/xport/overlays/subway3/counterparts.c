@@ -745,3 +745,42 @@ void sf_TRAIN3ObjDispatch(void *message)
         break;
     }
 }
+
+/* SUBWAY3 0x80147F08; authored name (guess; no SIPHON.MAP entry, SUBWAY3 is not in the prototype). Returns whether Aramov may cross: the last car of the train must be on Aramov's side of the dividing line (dot product with the line normal) and either not be the car nearest to Aramov, or be within 0x140 of the given point (fuzzy XZ distance). The side flag is a separate signed char like the retail move-based test. */
+uint8 sf_Subway3AramovNearTrain(sint32 train, void *point)
+{
+    struct SfS3Vec { sint32 vx; sint32 vy; sint32 vz; };
+    struct SfS3Frame { uint8 opaque00[20]; struct SfS3Vec pos; };
+    struct SfS3Anim { uint8 opaque00[12]; struct SfS3Frame *frame; };
+    struct SfS3Car { uint8 opaque00[8]; struct SfS3Anim *anim; };
+    struct SfS3Object { uint8 opaque00[52]; struct SfS3Car *gobj_34; uint8 opaque38[20]; };
+    extern uint16 sf_subway3_car_ids_80148CB4[2][5];
+    extern uint8 sf_subway3_car_counts_80148CCC[2];
+    extern void *sf_s3near_aramov_80148B7C;
+    extern struct SfS3Vec sf_subway3_line_origin_80148B0C, sf_subway3_line_normal_80148B6C;
+    extern void sf_subway3_GetFuzzyXZDistance(struct SfS3Vec *a, void *b, sint32 *distance);
+    void *Subway3NearestCar(sint32 train, void *object);
+    void Subway3AramovNextPoint(void *object);
+    struct SfS3Vec next, pos;
+    sint32 dist;
+    struct SfS3Car *last;
+    uint8 ret;
+    sint8 side;
+
+    last = ((struct SfS3Object *)gameObjectsInfo)[sf_subway3_car_ids_80148CB4[train][sf_subway3_car_counts_80148CCC[train] - 1]].gobj_34;
+    pos.vx = last->anim->frame->pos.vx;
+    pos.vy = last->anim->frame->pos.vy;
+    pos.vz = last->anim->frame->pos.vz;
+    pos.vy = -pos.vy;
+    Subway3AramovNextPoint(&next);
+    side = (next.vx - sf_subway3_line_origin_80148B0C.vx) * sf_subway3_line_normal_80148B6C.vx
+           + (next.vz - sf_subway3_line_origin_80148B0C.vz) * sf_subway3_line_normal_80148B6C.vz < 0;
+    if ((train == 0 && side) || (train == 1 && !side))
+        return 0;
+    ret = last != Subway3NearestCar(train, sf_s3near_aramov_80148B7C);
+    if (!ret) {
+        sf_subway3_GetFuzzyXZDistance(&pos, point, &dist);
+        ret = dist < 0x140;
+    }
+    return ret;
+}
