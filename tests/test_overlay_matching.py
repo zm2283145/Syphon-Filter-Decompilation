@@ -504,3 +504,32 @@ def test_overlay_jump_table_is_verified_without_data_credit():
             om.compiled_table(fn, sections)
     with pytest.raises(ValueError, match='silently omit'):
         om.compiled_table({}, [section])
+
+
+def test_inline_helpers_must_be_pinned_static_inline_definitions(fixture):
+    root, config, manifest, _, _ = fixture
+    fn = manifest['versions']['Fixture'][0]['functions'][0]
+    helper = {}
+    for kind, folder, name in [('native', 'recovered', 'Helper'), ('guest', 'xport', 'sf_Helper')]:
+        path = root / f'src/{folder}/overlay.c'
+        path.write_text(path.read_text() + 'static inline uint32 ' + name + '(uint32 a)\n{\n    return a + 1;\n}\n')
+        helper[kind + '_body_sha256'] = sha(om.source_body(root, fn[kind + '_source'], name, 'src/' + folder).encode())
+    fn['inline_helpers'] = [dict(name='Helper', **helper)]
+    save(root / config['overlay_matching_inventory'], manifest)
+    assert om.load_matching(config, root)[0]['functions'][0]['inline_helpers'][0]['name'] == 'Helper'
+    assert om.inline_helpers(root, fn, 'guest').startswith('static inline uint32 sf_Helper(')
+    for mutate, reason in [(lambda h: h.update(native_body_sha256='f' * 64), 'helper body changed'),
+                           (lambda h: h.update(name='OverlayLeaf'), 'Invalid overlay inline helper'),
+                           (lambda h: h.update(extra=1), 'Invalid overlay inline helper')]:
+        broken = copy.deepcopy(manifest)
+        mutate(broken['versions']['Fixture'][0]['functions'][0]['inline_helpers'][0])
+        save(root / config['overlay_matching_inventory'], broken)
+        with pytest.raises(ValueError, match=reason):
+            om.load_matching(config, root)
+    # A helper that is not static inline would emit code of its own.
+    path = root / 'src/recovered/overlay.c'
+    path.write_text(path.read_text().replace('static inline uint32 Helper(', 'uint32 Helper('))
+    fn['inline_helpers'][0]['native_body_sha256'] = sha(om.source_body(root, fn['native_source'], 'Helper', 'src/recovered').encode())
+    save(root / config['overlay_matching_inventory'], manifest)
+    with pytest.raises(ValueError, match='static inline'):
+        om.load_matching(config, root)

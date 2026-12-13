@@ -100,6 +100,37 @@ def source_body(root, path, name, folder):
     return text[f['start']:f['end']]
 
 
+HELPER_KEYS = {'name', 'native_body_sha256', 'guest_body_sha256'}
+
+
+def inline_helpers(root, fn, variant=None):
+    """File-scope static inline helpers a row compiles in front of its body (prototype inline functions).
+
+    Each helper is a hash-pinned `static inline` definition in the row's own native/guest source (guest name
+    sf_<name>). The compiled object must still define only the row's function, so a helper emits no code of
+    its own; it is audited together with the row. Returns the helper text for one variant."""
+    helpers = fn.get('inline_helpers')
+    if helpers is None:
+        return ''
+    if not isinstance(helpers, list) or not helpers or len(helpers) > 4:
+        raise ValueError('Invalid overlay inline helper list')
+    texts, seen = {'native': [], 'guest': []}, set()
+    for h in helpers:
+        if (not isinstance(h, dict) or set(h) != HELPER_KEYS or not isinstance(h['name'], str)
+                or not IDENTIFIER.fullmatch(h['name']) or h['name'] in seen or h['name'] in (fn['name'], fn['guest_name'])):
+            raise ValueError('Invalid overlay inline helper')
+        seen.add(h['name'])
+        for kind, symbol, folder in [('native', h['name'], 'src/recovered'), ('guest', 'sf_' + h['name'], 'src/xport')]:
+            _hash(h[kind + '_body_sha256'])
+            body = source_body(root, fn.get(kind + '_source'), symbol, folder)
+            if not re.match(r'static\s+(?:__inline__|inline)\b', body.lstrip()):
+                raise ValueError('Overlay inline helper must be a static inline definition: ' + symbol)
+            if digest(body.encode()) != h[kind + '_body_sha256']:
+                raise ValueError('Tracked overlay inline helper body changed: ' + symbol)
+            texts[kind].append(body)
+    return '' if variant is None else ''.join(t + '\n' for t in texts[variant])
+
+
 def check_jump_table(slot, bank, load, address, size, data, original=None):
     """Validate a switch table view inside one already tracked overlay Data object."""
     from matching import unowned_alignment_pad
@@ -230,6 +261,7 @@ def _load_matching_with_scopes(config, root, authenticate):
                 body = source_body(root, fn.get(variant + '_source'), symbol, folder)
                 if digest(body.encode()) != fn[variant + '_body_sha256']:
                     raise ValueError('Tracked overlay ' + variant + ' body changed: ' + name)
+            inline_helpers(root, fn)
             if fn.get('compiler') not in ('gcc-2.7.2-cdk', 'gcc-2.7.2-psx'):
                 raise ValueError('Overlay matching requires the reviewed pinned CDK compiler')
             if fn.get('compiler_extra_flags') != [] or fn.get('assembler_flags') not in REVIEWED_ASSEMBLER_FLAGS:
@@ -406,7 +438,8 @@ def _compile_variant(config, unit, fn, variant, build, root, tools, use_cache, s
     linker += ''.join(f'PROVIDE({c["name"]} = 0x{integer(c["value"]):08X});\n' for c in fn.get('absolute_symbols', []))
     linker += linker_script(linker_config, address)
     header = PurePosixPath(unit['header']).relative_to('include').as_posix()
-    source.write_text('#include "' + header + '"\n' + body + '\n', encoding='utf-8', newline='\n')
+    helpers = inline_helpers(root, fn, variant)
+    source.write_text('#include "' + header + '"\n' + helpers + body + '\n', encoding='utf-8', newline='\n')
     relative = lambda p: p.relative_to(root).as_posix()
     subprocess.run(['cpp', '-P', *profile['defines'], '-nostdinc', '-Itools/ps1_compat', '-Iinclude',
                     relative(source), '-o', relative(pp)], cwd=root, check=True)
@@ -428,6 +461,8 @@ def _compile_variant(config, unit, fn, variant, build, root, tools, use_cache, s
     symbols = [s for s in linked['symbols'] if s['name'] == symbol and s['type'] == 2]
     if len(symbols) != 1 or symbols[0]['value'] != address:
         raise ValueError('Overlay linker moved the whole function: ' + symbol)
+    if 'inline_helpers' in fn and {s['name'] for s in linked['symbols'] if s['type'] == 2} != {symbol}:
+        raise ValueError('Overlay inline helper emitted code of its own: ' + symbol)
     table = compiled_table(fn, linked['sections'])
     code = function_bytes(elf, symbol)
     if not code:
