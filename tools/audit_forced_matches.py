@@ -26,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from organize_xport import functions  # noqa: E402
+from overlay_inventory import load_inventory  # noqa: E402
 
 VOCABULARY = {'register_hint', 'asm_barrier', 'block_barrier', 'shaping_local', 'volatile', 'duplicate_alias',
               'offset_arithmetic', 'dummy_argument'}
@@ -66,7 +67,7 @@ def audit(root=ROOT):
     for row in main['functions']:
         if 'asm_source' in row:
             t = totals.setdefault('MAIN asm', [0, 0]); t[0] += 1; t[1] += row['size']
-    overlay = json.loads((root / 'config/overlay_matching.json').read_text(encoding='utf-8'))
+    overlay = load_inventory('config/overlay_matching.json', root)
     cache = {}
     for units in overlay['versions'].values():
         for unit in units:

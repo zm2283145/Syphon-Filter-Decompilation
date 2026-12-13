@@ -87,9 +87,7 @@ def production_projection(root=ROOT):
         pins.append(dict(path=path, sha256=digest(raw)))
         return raw.decode('utf-8-sig').replace('\r\n', '\n')
 
-    ledger = json.loads(read('config/overlay_matching.json'))
-    units = ledger['versions']['SCUS_942.40_MAIN']
-    movie = next(u for u in units if u['id'] == 'MOVIE')
+    movie = json.loads(read('config/overlay_matching/SCUS_942.40_MAIN/MOVIE.json'))
     # Hash-pinned MOVIE rows: credited game functions plus the uncredited PsyQ library
     # routines (library_routines), whose bodies stay pinned for this production harness.
     pinned = movie['functions'] + movie.get('library_routines', [])

@@ -7,6 +7,7 @@ import subprocess
 from pathlib import Path
 from host_build_cache import LibraryCache, input_key
 from frame_matrix_profiles import frame_matrix_profile
+from overlay_inventory import load_inventory
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -39,7 +40,7 @@ def overlay_host_entries():
     path = ROOT / 'config/overlay_matching.json'
     if not path.is_file():
         return []
-    catalog = json.loads(path.read_text())
+    catalog = load_inventory('config/overlay_matching.json', ROOT)
     if catalog.get('schema_version') != 1:
         raise ValueError('Unsupported host overlay inventory')
     entries = []
@@ -65,7 +66,7 @@ def overlay_host_headers():
     path = ROOT / 'config/overlay_matching.json'
     if not path.is_file():
         return []
-    catalog = json.loads(path.read_text())
+    catalog = load_inventory('config/overlay_matching.json', ROOT)
     return sorted({bank['header'].removeprefix('include/') for bank in catalog['versions'].get('SCUS_942.40_MAIN', [])})
 
 
