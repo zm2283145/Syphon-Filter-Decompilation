@@ -17615,6 +17615,107 @@
       "forced_match": [
         "shaping_local"
       ]
+    },
+    {
+      "name": "GameSysJoystick",
+      "address": "0x80034C28",
+      "size": 2100,
+      "target_sha256": "37069858a88131f01afc4aa62975de9892f3dad2228d61856c3f87a3cee64ae1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCASJoystickGobjID,gameObjectsInfo,SfJoyController_8010BB3C,gSystemTick,SfByte_80116AF0,SfWord_801169C4,gObjPlayer,sf_stream_system_state,gPlayerRadioFlag,gSniperMode,gExeTick"
+      ],
+      "forced_match": [
+        "offset_arithmetic"
+      ]
+    },
+    {
+      "name": "sub_80014FF8",
+      "address": "0x80014FF8",
+      "size": 876,
+      "target_sha256": "a282f6661a9ba63c918f691c118afd6c583142ff46edfb658004254ca1728e56",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gExeTick,D_80115C98,D_8010D024,gObjPlayer,gSniperMode,gCameraArray,SfSysMessageQueue,SfSysMessageQueueNext,gDispatchFunctions,SfSysGlobalMessageHandlers,SfSysLevelMessageTable,gameObjectsInfo,gameObjectsModelInfo"
+      ],
+      "original_inline_asm": "scratchpad_stack_switch",
+      "original_inline_asm_ranges": [
+        [
+          "0x80015030",
+          "0x80015040"
+        ],
+        [
+          "0x80015048",
+          "0x80015050"
+        ],
+        [
+          "0x80015058",
+          "0x80015068"
+        ],
+        [
+          "0x8001508C",
+          "0x80015094"
+        ],
+        [
+          "0x8001509C",
+          "0x800150AC"
+        ],
+        [
+          "0x800150B4",
+          "0x800150BC"
+        ],
+        [
+          "0x800152FC",
+          "0x8001530C"
+        ],
+        [
+          "0x80015314",
+          "0x8001531C"
+        ],
+        [
+          "0x8001531C",
+          "0x8001532C"
+        ],
+        [
+          "0x80015334",
+          "0x80015340"
+        ]
+      ]
+    },
+    {
+      "name": "sub_800C84F4",
+      "address": "0x800C84F4",
+      "size": 1448,
+      "target_sha256": "85dc9f4d619be2e49a66349ea6b252b6b31b80042f74364dc58de61538ac27ed",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gOutPacket,SfStreamFlags,GsOUT_PACKET_P,gOtbl,D_801164E4,gErrorString"
+      ],
+      "forced_match": [
+        "scratch_call_asm"
+      ]
+    },
+    {
+      "name": "CheckStreamRequests",
+      "address": "0x8008294C",
+      "size": 1172,
+      "target_sha256": "6e6241281126b55259096a0ef12fe753658b1c9f1517734dd996c960c682e422",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-la",
+        "--absolute-externs=sf_stream_system_state,SfStreamFlags,gSniperMode,gPlayerRadioFlag,D_8010D024,D_801160B0,cdResult,SfStreamSourceFile"
+      ],
+      "forced_match": [
+        "volatile"
+      ]
     }
   ],
   "external_functions": [
@@ -18943,11 +19044,6 @@
       "status": "Unnamed callee (no SIPHON.MAP symbol at prototype 0x8004B058); reference only, no matching credit."
     },
     {
-      "name": "CheckStreamRequests",
-      "address": "0x8008294C",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "TextReplaceString",
       "address": "0x80086EA0",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -19623,14 +19719,49 @@
       "identity_evidence": "Retail inventory start; counterpart of the prototype SIPHON.MAP TargetShoot (target.c), called by sub_80025DFC with (gobj, 1, 0); body not reconstructed"
     },
     {
-      "name": "sub_80014FF8",
-      "address": "0x80014FF8",
-      "identity_evidence": "Retail inventory start; counterpart of the prototype SIPHON.MAP SysExecute (system.c), called by MainLoop in system states 0 and 5; body not reconstructed"
-    },
-    {
       "name": "sub_800C973C",
       "address": "0x800C973C",
       "identity_evidence": "Retail inventory start; counterpart of the prototype SIPHON.MAP EGSDisplaySort (egsdisp.c), called by MainLoop with (not paused, paused ? 0x7FFFFFFF : gExeTick); body not reconstructed"
+    },
+    {
+      "name": "srand",
+      "address": "0x800EC904",
+      "identity_evidence": "LIBC.LIB srand (config/sdk_functions.json); GameSysJoystick seeds it with 1 when demo playback starts. Callee binding only; no matching credit."
+    },
+    {
+      "name": "GsSortFastSprite",
+      "address": "0x800E87B4",
+      "identity_evidence": "PsyQ libgs GsSortFastSprite (config/sdk_functions.json); called by the US iEGSDisplaySort counterpart for camera index 1 sprites as in the prototype. Callee binding only."
+    },
+    {
+      "name": "GsSortSprite",
+      "address": "0x800E82B4",
+      "identity_evidence": "PsyQ libgs GsSortSprite (config/sdk_functions.json); called by the US iEGSDisplaySort counterpart. Callee binding only."
+    },
+    {
+      "name": "GsSortGLine",
+      "address": "0x800E8024",
+      "identity_evidence": "PsyQ libgs GsSortGLine (config/sdk_functions.json); called by the US iEGSDisplaySort counterpart for the camera line list. Callee binding only."
+    },
+    {
+      "name": "SetDrawTPage",
+      "address": "0x800E7F94",
+      "identity_evidence": "PsyQ libgpu SetDrawTPage (config/sdk_functions.json); called by the US iEGSDisplaySort counterpart for semi-transparent primitives. Callee binding only."
+    },
+    {
+      "name": "sub_800D0058",
+      "address": "0x800D0058",
+      "identity_evidence": "Retail inventory start; counterpart of the prototype SIPHON.MAP SortHMDs (egsdisp.c), called by the US iEGSDisplaySort counterpart when sortHMDs is set with (camera, anims, gSortBuffer); body not reconstructed"
+    },
+    {
+      "name": "sub_800D3100",
+      "address": "0x800D3100",
+      "identity_evidence": "Retail inventory start; counterpart of the prototype SIPHON.MAP SortEMDs (egsdisp.c), called by the US iEGSDisplaySort counterpart with (camera, anims, gSortBuffer); body not reconstructed"
+    },
+    {
+      "name": "sub_800CDE88",
+      "address": "0x800CDE88",
+      "identity_evidence": "Retail inventory start; counterpart of the prototype SIPHON.MAP SortGs (egsdisp.c), called by the US iEGSDisplaySort counterpart on the scratchpad stack with (camera, anims, gSortBuffer); body not reconstructed"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -28178,6 +28309,123 @@
       "size": 4,
       "access_width": 4,
       "status": "AUTHORED name: no SIPHON.MAP symbol (prototype .sdata word D_8010F604); the system state MainLoop last sorted the display for. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfHalf_80115EDC",
+      "address": "0x80115EDC",
+      "size": 2,
+      "access_width": 2,
+      "status": "AUTHORED name: no SIPHON.MAP symbol (main_data.json .sdata word D_80115EDC owns the data); retail-only halfword counter GameSysJoystick increments while a movie plays or the radio is up and resets after a confirm (more than 40 ticks gate). Access view only; no Data matching credit."
+    },
+    {
+      "name": "D_80115C94",
+      "address": "0x80115C94",
+      "size": 4,
+      "access_width": 4,
+      "status": "main_data.json .sdata word name (src/data/data_sdata_80115_c68.c owns the data); retail-only countdown the US SysExecute counterpart sets to 1 when it re-adds the player animation to the camera and counts to 60 while it restores the text buffer at D_8010D024. Access view only; no Data matching credit."
+    },
+    {
+      "name": "D_80115C98",
+      "address": "0x80115C98",
+      "size": 8,
+      "status": "main_data.json .sdata name (src/data/data_sdata_80115_c68.c owns the data); 7-byte text the US SysExecute counterpart copies into D_8010D024. Access view only; no Data matching credit."
+    },
+    {
+      "name": "D_8010D024",
+      "address": "0x8010D024",
+      "size": 28,
+      "status": "main_data.json .data name (src/data/data_data_8010_d024.c owns the data); text buffer (the stream code prints its WAIT message into it) whose first 7 bytes the US SysExecute counterpart restores. Access view only; no Data matching credit."
+    },
+    {
+      "name": "gCurrentDrawBuffer",
+      "address": "0x80116460",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Prototype SIPHON.MAP gCurrentDrawBuffer (0x8010FDBA, 2 bytes after gDisplayBuffer and 2 before gSortBuffer): the US iEGSDisplaySort counterpart indexes gOutPacket with this halfword exactly as the prototype iEGSDisplaySort does; same +2 spacing to gSortBuffer at 0x80116462 (main_data.json long D_80116460 owns the data).",
+      "inferred_type": "Authored access view only; no Data matching credit"
+    },
+    {
+      "name": "gSortBuffer",
+      "address": "0x80116462",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Prototype SIPHON.MAP gSortBuffer (0x8010FDBC): the US iEGSDisplaySort counterpart indexes gOtbl with this halfword and passes it to the HMD/EMD/Gs sorters, as the prototype does.",
+      "inferred_type": "Authored access view only; no Data matching credit"
+    },
+    {
+      "name": "gSubsectorsSorted",
+      "address": "0x80116A70",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Prototype SIPHON.MAP gSubsectorsSorted ($gp common): cleared at the start of the US iEGSDisplaySort counterpart as in the prototype.",
+      "inferred_type": "Authored access view only; no Data matching credit"
+    },
+    {
+      "name": "gSubsectorPolysSorted",
+      "address": "0x801169F8",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Prototype SIPHON.MAP gSubsectorPolysSorted ($gp common): cleared at the start of the US iEGSDisplaySort counterpart and added to camera->polysSorted after the sorters, as in the prototype.",
+      "inferred_type": "Authored access view only; no Data matching credit"
+    },
+    {
+      "name": "D_801164E4",
+      "address": "0x801164E4",
+      "size": 8,
+      "status": "main_data.json .sdata name (src/data/data_sdata_801164_c4.c owns the data); 8-byte error text the US iEGSDisplaySort counterpart copies into gErrorString for a malformed primitive (the prototype copies D_8010FE38). Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfWord_80116098",
+      "address": "0x80116098",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol (main_data.json .sdata word D_80116098 owns the data); retail-only CD sync timeout tick that CheckStreamRequests sets to VSync(-1) + 120 when CdSync is still busy and clears after a sync. Access view only; no Data matching credit."
+    },
+    {
+      "name": "D_801160A4",
+      "address": "0x801160A4",
+      "size": 4,
+      "access_width": 4,
+      "status": "main_data.json .sdata name (src/data/data_sdata_801160_a0.c owns the data); last sector CheckStreamRequests issued (the prototype keeps it in D_8010FA14). Access view only; no Data matching credit."
+    },
+    {
+      "name": "D_801160A8",
+      "address": "0x801160A8",
+      "size": 4,
+      "access_width": 4,
+      "status": "main_data.json .sdata name; the WAIT message counter CheckStreamRequests prints and resets at 61 (prototype D_8010FA18). Access view only; no Data matching credit."
+    },
+    {
+      "name": "D_801160AC",
+      "address": "0x801160AC",
+      "size": 4,
+      "access_width": 4,
+      "status": "main_data.json .sdata name; the system state CheckStreamRequests last saw (prototype D_8010FA1C). Access view only; no Data matching credit."
+    },
+    {
+      "name": "D_801160B0",
+      "address": "0x801160B0",
+      "size": 8,
+      "status": "main_data.json .sdata name; the \"WAIT %d\" format CheckStreamRequests passes to sprintf. Access view only; no Data matching credit."
+    },
+    {
+      "name": "D_801160B8",
+      "address": "0x801160B8",
+      "size": 8,
+      "status": "main_data.json .sdata name (with D_801160BC); the 7-byte \"NOINTR\" text CheckStreamRequests copies into the CD message buffer when CdSync first reports busy (retail-only). Access view only; no Data matching credit."
+    },
+    {
+      "name": "D_801160C0",
+      "address": "0x801160C0",
+      "size": 8,
+      "status": "main_data.json .sdata name (with D_801160C4); the \"CDERR\" text CheckStreamRequests copies into the CD message buffer on a disk error or timeout. Access view only; no Data matching credit."
+    },
+    {
+      "name": "cdResult",
+      "address": "0x80116AB8",
+      "size": 8,
+      "identity_evidence": "Prototype SIPHON.MAP cdResult (0x801103D8): the result buffer the US CheckStreamRequests passes to CdReadSync and CdSync, as the prototype does.",
+      "inferred_type": "Authored access view only; no Data matching credit"
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
