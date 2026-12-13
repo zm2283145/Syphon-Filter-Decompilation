@@ -17554,6 +17554,22 @@
         "--dont-force-G0",
         "--absolute-externs=gameObjectsInfo,gWeaponInfo,gCurrentWeapon,gPlayerOffset,gSniperMode,gExeTick,particleTaserState,gPlayerFlashlight,SfWord_80116B0C,mShootInfo"
       ]
+    },
+    {
+      "name": "LOSGeometry_GetIntersectLine2AnimFacePlane",
+      "address": "0x80078724",
+      "size": 1196,
+      "target_sha256": "b49074d7e94c26ca10eb8fe6589d0bb11e91db1f2825ad281ebe0f55ddba7380",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "prototype": "0x80078070",
+      "forced_match": [
+        "shaping_local",
+        "asm_barrier"
+      ]
     }
   ],
   "external_functions": [
@@ -18915,12 +18931,6 @@
       "name": "sub_80088EFC",
       "address": "0x80088EFC",
       "status": "US retail approximate-distance call target of sub_80088FB4; address binding only, independent C matching hold unchanged."
-    },
-    {
-      "name": "LOSGeometry_GetIntersectLine2AnimFacePlane",
-      "address": "0x80078724",
-      "prototype": "0x80078070",
-      "status": "Reference from the line-of-sight box-face helper. The counterpart in the prototype calls this SIPHON.MAP routine with the ray, face, and two outputs."
     },
     {
       "name": "TextStringMakeNoise",
@@ -28055,6 +28065,14 @@
       "size": 12,
       "identity_evidence": "Prototype SIPHON.MAP mShootInfo (0x80127CC8): fire-button state of player.c (released byte, burst count, last shot tick) read and written by sub_80025DFC (iPlayerShoot counterpart); its tick word is also the existing access view SfWord_80127DA0",
       "inferred_type": "Access view (released u8, burst s32, lastTick u32); no Data matching credit"
+    },
+    {
+      "name": "SfByte_80116062",
+      "address": "0x80116062",
+      "size": 1,
+      "access_width": 1,
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "identity_evidence": "Authored name; retail address binding only (match-main): gp byte that turns on the view-angle tolerance in LOSGeometry_GetIntersectLine2AnimFacePlane"
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
