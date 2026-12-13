@@ -953,3 +953,555 @@ void sf_CHOPPERObjDispatch(void *message)
         break;
     }
 }
+
+/* FORCED: shaping_local (covered by the row flag; publisher note) - authored static inline helper (name and existence are a reconstruction, not prototype evidence): copies an object's placement position from gameObjectsInfo into the chopper's target spot 0x8014BB54. Inline only (emits no code of its own); supplied to the ChopperUpdateFlight row through "inline_helpers". Both retail expansions (nearest-spotlight pick and arrival over the spotlight) need it: without it the following target-height store and ChopperAimAtPoint(&spot) share the spot address register differently. */
+static inline void sf_ChopperSpotFromObject(sint16 id)
+{
+    struct SfChuhVec4 { sint32 vx; sint32 vy; sint32 vz; sint32 pad; };
+    struct SfChuhInfo { sint32 model_00; sint16 m_04[3][3]; sint16 pad16; sint32 t_18[3]; uint8 opaque24[12]; sint32 ref_30; uint8 opaque34[24]; };
+    extern struct SfChuhInfo *sf_chupd_objinfo_80115CCC;
+    extern struct SfChuhVec4 sf_chupd_spot_8014BB54;
+
+    sf_chupd_spot_8014BB54.vx = sf_chupd_objinfo_80115CCC[id].t_18[0];
+    sf_chupd_spot_8014BB54.vy = sf_chupd_objinfo_80115CCC[id].t_18[1];
+    sf_chupd_spot_8014BB54.vz = sf_chupd_objinfo_80115CCC[id].t_18[2];
+}
+
+/* CHOPPER 0x80147858; authored name (guess: the prototype counterpart is the static func_801421D8 of MrSapps/UnfilteredSyphon chopper.c, orientation only, so SIPHON.MAP has no name for it; retail decides). Chopper flight update, called first on every tick by CHOPPERObjDispatch: refreshes the player and chopper positions, heading and gun origin; on turning toward the player picks the nearest spotlight to fly over (mode 1) or starts a strafing circle (mode 2); turns toward the player, sets the gun heat and the rotor sounds (retail: ChopperStopChannel13 / ChopperStartGenerator13 instead of the prototype song calls, and the mode-0 guard); chooses the forward speed from the approach/hover/dive boxes, hovers over the spotlight while ChopperCheckGenerator holds it, circles the player while strafing; then climbs or descends (bank angle, landing check that ends in ChopperSetObjectFlags, searchlight on/off by height) and writes velocity, rotation delta, gun heading and angles back. Uses the authored inline helper ChopperSpotFromObject (inline_helpers). FORCED (shaping_local): see the FORCED comment in the body. */
+void sf_ChopperUpdateFlight(uint8 *facingOut)
+{
+    struct SfChuVec4 { sint32 vx; sint32 vy; sint32 vz; sint32 pad; };
+    struct SfChuXform { struct SfChuVec4 cur_00; uint8 opaque10[48]; struct SfChuVec4 pos_40; sint32 vel_50[3]; uint8 opaque5c[100];
+        sint32 rot_c0[3]; uint8 opaquecc[4]; sint32 rotvel_d0[3]; uint8 opaquedc[4]; struct SfChuVec4 rotdelta_e0; };
+    struct SfChuAnim { uint8 opaque00[8]; uint8 flags_08; uint8 opaque09[3]; sint16 *matrix_0c; };
+    struct SfChuGobj { uint8 flags0_00; uint8 flags1_01; sint16 id_02; uint32 state_04; struct SfChuAnim *anim_08; struct SfChuXform *xform_0c; };
+    struct SfChuInfo { sint32 model_00; sint16 m_04[3][3]; sint16 pad16; sint32 t_18[3]; uint8 opaque24[12]; sint32 ref_30; uint8 opaque34[24]; };
+    struct SfChuFrame { uint8 opaque00[20]; sint32 x_14; sint32 y_18; sint32 z_1c; };
+    struct SfChuPlayer { uint8 opaque00[12]; struct SfChuVec4 *pos_0c; };
+    struct SfChuObjectives { uint8 opaque00[16]; uint32 completed_10; };
+    extern const struct SfChuVec4 sf_chupd_zero_801469C0;
+    extern struct SfChuGobj *sf_chupd_object_8014BA80;
+    extern uint8 sf_chupd_light_8014BA84[];
+    extern struct SfChuPlayer *sf_chupd_player_80116B9C;
+    extern struct SfChuInfo *sf_chupd_objinfo_80115CCC;
+    extern struct SfChuObjectives *sf_chupd_objectives_8011699C;
+    extern struct SfChuFrame *sf_chupd_lightframe_8014AFBC;
+    extern struct SfChuFrame *sf_chupd_gunframe_8014AFC0;
+    extern uint8 sf_chupd_up_8014AFCD;
+    extern uint8 sf_chupd_lit_8014AFCE;
+    extern uint8 sf_chupd_hit_8014AFD1;
+    extern uint8 sf_chupd_facing_8014AFD2;
+    extern uint8 sf_chupd_strafed_8014AFD3;
+    extern uint8 sf_chupd_run_8014AFD4;
+    extern uint8 sf_chupd_arrived_8014AFD5;
+    extern uint8 sf_chupd_hover_8014AFD6;
+    extern uint8 sf_chupd_leave_8014AFD7;
+    extern uint8 sf_chupd_dive_8014AFD8;
+    extern uint8 sf_chupd_stay_8014AFDA;
+    extern uint8 sf_chupd_moving_8014BA20;
+    extern struct SfChuVec4 sf_chupd_boxa_8014BA30[2];
+    extern struct SfChuVec4 sf_chupd_boxb_8014BA50[2];
+    extern sint32 sf_chupd_spots_8014BA70[4];
+    extern struct SfChuVec4 sf_chupd_ppos_8014BAD4;
+    extern struct SfChuVec4 sf_chupd_dir_8014BAE4;
+    extern struct SfChuVec4 sf_chupd_gunpos_8014BB04;
+    extern struct SfChuVec4 sf_chupd_gundir_8014BB24;
+    extern struct SfChuVec4 sf_chupd_gunrot_8014BB34;
+    extern struct SfChuVec4 sf_chupd_spot_8014BB54;
+    extern struct SfChuVec4 sf_chupd_spotdir_8014BB64;
+    extern sint32 sf_chupd_heat_8014BB84;
+    extern sint32 sf_chupd_radius_8014BB8C;
+    extern sint32 sf_chupd_alt0_8014BB90;
+    extern sint32 sf_chupd_lightalt_8014BB94;
+    extern sint32 sf_chupd_lowalt_8014BB98;
+    extern sint32 sf_chupd_cruise_8014BB9C;
+    extern sint32 sf_chupd_climb_8014BBA0;
+    extern sint32 sf_chupd_bankalt_8014BBA8;
+    extern sint32 sf_chupd_far_8014BBAC;
+    extern sint32 sf_chupd_speed_8014BBB0;
+    extern sint32 sf_chupd_divespd_8014BBB4;
+    extern sint32 sf_chupd_divemax_8014BBB8;
+    extern sint32 sf_chupd_farspd_8014BBBC;
+    extern sint32 sf_chupd_curspd_8014BBC0;
+    extern sint32 sf_chupd_vspd_8014BBC4;
+    extern sint32 sf_chupd_started_8014BBDC;
+    extern sint32 sf_chupd_nspots_8014BBE4;
+    extern sint32 sf_chupd_spotid_8014BBE8;
+    extern sint32 sf_chupd_wait_8014BBEC;
+    extern sint32 sf_chupd_song_8014BBF0;
+    extern sint32 sf_chupd_mode_8014BBF4;
+    extern uint8 sf_chupd_side_8014BBF8;
+    extern struct SfChuVec4 sf_chupd_pos_8014BC00;
+    extern void sf_chupd_GetFuzzyXZDistance(struct SfChuVec4 *a, struct SfChuVec4 *b, sint32 *dist);
+    extern sint32 sf_chupd_ratan2(sint32 y, sint32 x);
+    extern void sf_chupd_VectorNormal(struct SfChuVec4 *in, struct SfChuVec4 *out);
+    extern sint32 sf_chupd_FIXMul(sint32 a, sint32 b);
+    extern void sf_chupd_IsIntersectXZPoint2UnrotBox(struct SfChuVec4 *p, struct SfChuVec4 *box, sint32 a, uint8 *inside);
+    extern void sf_chupd_VectorGetAngleFromXZPlane(struct SfChuVec4 *dir, sint32 *angles);
+    extern sint32 sf_chupd_rand(void);
+    extern void sf_chupd_VectorRotateYXZ(struct SfChuVec4 *in, struct SfChuVec4 *angles, struct SfChuVec4 *out);
+    extern void sf_chupd_MovementGobjLookAtPoint(struct SfChuGobj *gobj, struct SfChuVec4 *point, sint32 a);
+    extern void sf_chupd_GetXZDistance(struct SfChuVec4 *a, struct SfChuVec4 *b, sint32 *dist);
+    extern void sf_chupd_FlashlightOn(void *light);
+    extern void sf_chupd_FlashlightOff(void *light);
+#define SF_CHU_SHR(x, n) ((x) >= 0 ? (x) >> (n) : -((-(x)) >> (n)))
+#define SF_CHU_WRAP(a) if ((a) > 0x800) { (a) -= 0x1000; } else if ((a) < -0x800) { (a) += 0x1000; }
+    struct SfChuVec4 savedPos;
+    struct SfChuVec4 move;
+    struct SfChuVec4 savedDir;
+    struct SfChuVec4 ang = sf_chupd_zero_801469C0;
+    struct SfChuVec4 rotDelta = sf_chupd_zero_801469C0;
+    struct SfChuVec4 tmp;
+    struct SfChuVec4 pt;
+    struct SfChuVec4 v;
+    sint32 d[2];
+    uint8 inBoxA;
+    uint8 inBoxB;
+    sint32 dist2;
+    uint8 facing;
+    uint8 far;
+    uint8 approach;
+    uint8 diving;
+    uint8 prevLight;
+    uint8 light;
+    uint8 wasUp;
+    sint32 speed;
+    sint32 bank;
+    sint32 best;
+    sint32 best2;
+    sint32 spot;
+    sint32 i;
+    sint32 lim;
+    sint32 id;
+    sint32 turn;
+    sint32 x;
+    sint32 mode;
+
+    sf_chupd_moving_8014BA20 = 0;
+    sf_chupd_heat_8014BB84 = 1;
+    sf_chupd_ppos_8014BAD4 = *sf_chupd_player_80116B9C->pos_0c;
+    sf_chupd_pos_8014BC00 = sf_chupd_object_8014BA80->xform_0c->cur_00;
+    sf_chupd_dir_8014BAE4.vx = sf_chupd_object_8014BA80->anim_08->matrix_0c[2];
+    sf_chupd_dir_8014BAE4.vy = sf_chupd_object_8014BA80->anim_08->matrix_0c[5];
+    sf_chupd_dir_8014BAE4.vz = sf_chupd_object_8014BA80->anim_08->matrix_0c[8];
+    sf_chupd_dir_8014BAE4.vy = -sf_chupd_dir_8014BAE4.vy;
+    v.vx = SF_CHU_SHR(sf_chupd_object_8014BA80->xform_0c->rotvel_d0[0], 12);
+    v.vy = SF_CHU_SHR(sf_chupd_object_8014BA80->xform_0c->rotvel_d0[1], 12);
+    v.vz = SF_CHU_SHR(sf_chupd_object_8014BA80->xform_0c->rotvel_d0[2], 12);
+    ang.vx = sf_chupd_object_8014BA80->xform_0c->rot_c0[0] + v.vx;
+    SF_CHU_WRAP(ang.vx);
+    ang.vy = sf_chupd_object_8014BA80->xform_0c->rot_c0[1] + v.vy;
+    SF_CHU_WRAP(ang.vy);
+    ang.vz = sf_chupd_object_8014BA80->xform_0c->rot_c0[2] + v.vz;
+    SF_CHU_WRAP(ang.vz);
+    sf_chupd_gunpos_8014BB04.vx = sf_chupd_gunframe_8014AFC0->x_14;
+    sf_chupd_gunpos_8014BB04.vy = sf_chupd_gunframe_8014AFC0->y_18;
+    sf_chupd_gunpos_8014BB04.vz = sf_chupd_gunframe_8014AFC0->z_1c;
+    sf_chupd_gunpos_8014BB04.vy = -sf_chupd_gunpos_8014BB04.vy;
+    sf_chupd_GetFuzzyXZDistance(&sf_chupd_pos_8014BC00, &sf_chupd_ppos_8014BAD4, &d[0]);
+    far = d[0] > sf_chupd_far_8014BBAC;
+    facing = (sf_chupd_ppos_8014BAD4.vx - sf_chupd_pos_8014BC00.vx) * sf_chupd_dir_8014BAE4.vx
+           + (sf_chupd_ppos_8014BAD4.vz - sf_chupd_pos_8014BC00.vz) * sf_chupd_dir_8014BAE4.vz >= 0;
+
+    if (sf_chupd_facing_8014AFD2 != facing) {
+        if (facing) {
+            if (!sf_chupd_run_8014AFD4 && sf_chupd_mode_8014BBF4 == 1) {
+                best2 = 0x7FFFFFFF;
+                best = 0x7FFFFFFF;
+                spot = sf_chupd_spots_8014BA70[0];
+                sf_chupd_run_8014AFD4 = 1;
+                sf_chupd_arrived_8014AFD5 = 0;
+                sf_chupd_hover_8014AFD6 = 0;
+                sf_chupd_leave_8014AFD7 = 0;
+                sf_chupd_wait_8014BBEC = 0;
+                for (i = 0; i < sf_chupd_nspots_8014BBE4; i++) {
+                    id = sf_chupd_spots_8014BA70[i];
+                    pt.vx = sf_chupd_objinfo_80115CCC[(sint16)id].t_18[0];
+                    pt.vy = sf_chupd_objinfo_80115CCC[(sint16)id].t_18[1];
+                    pt.vz = sf_chupd_objinfo_80115CCC[(sint16)id].t_18[2];
+                    sf_chupd_GetFuzzyXZDistance(&pt, &sf_chupd_pos_8014BC00, &d[0]);
+                    if (d[0] < best) {
+                        spot = id;
+                        best2 = best;
+                        best = d[0];
+                    } else if (d[0] < best2) {
+                        best2 = d[0];
+                    }
+                }
+                id = spot;
+                sf_ChopperSpotFromObject(id);
+                sf_chupd_spotdir_8014BB64.vx = sf_chupd_objinfo_80115CCC[(sint16)id].m_04[0][2];
+                sf_chupd_spotdir_8014BB64.vy = sf_chupd_objinfo_80115CCC[(sint16)id].m_04[1][2];
+                sf_chupd_spotdir_8014BB64.vz = sf_chupd_objinfo_80115CCC[(sint16)id].m_04[2][2];
+                sf_chupd_spot_8014BB54.vy = sf_chupd_cruise_8014BB9C;
+                ChopperAimAtPoint((SfChopperVec12 *)&sf_chupd_spot_8014BB54);
+                sf_chupd_spotid_8014BBE8 = sf_chupd_objinfo_80115CCC[id].ref_30;
+            } else if (!sf_chupd_strafed_8014AFD3 && sf_chupd_mode_8014BBF4 == 2) {
+                sf_chupd_object_8014BA80->flags1_01 &= 0x80;
+                sf_chupd_object_8014BA80->flags1_01 |= 0x5A;
+                sf_chupd_strafed_8014AFD3 = 1;
+                sf_chupd_side_8014BBF8 = sf_chupd_rand() & 1;
+                sf_chupd_radius_8014BB8C = d[0];
+                sf_chupd_dive_8014AFD8 = sf_chupd_started_8014BBDC != 0;
+            }
+        }
+        sf_chupd_facing_8014AFD2 = facing;
+    }
+    approach = sf_chupd_run_8014AFD4 && !sf_chupd_arrived_8014AFD5;
+    diving = sf_chupd_dive_8014AFD8 && sf_chupd_mode_8014BBF4 == 1;
+
+    if (!(sf_chupd_object_8014BA80->flags1_01 & 0x7F)) {
+        rotDelta.vy = 0;
+        if ((facing || far) && !approach) {
+            sf_chupd_moving_8014BA20 = 1;
+            if (facing) {
+                if (far) {
+                    sf_chupd_heat_8014BB84 = 0x547;
+                } else {
+                    sf_chupd_heat_8014BB84 = 0xAB8;
+                }
+            } else {
+                sf_chupd_heat_8014BB84 = 0x547;
+            }
+            if (!sf_chupd_run_8014AFD4) {
+                if (sf_chupd_song_8014BBF0 == 0x13) {
+                    if (sf_chupd_heat_8014BB84 == 0x547) {
+                        ChopperStopChannel13();
+                    }
+                } else if (sf_chupd_up_8014AFCD && sf_chupd_heat_8014BB84 == 0xAB8 && sf_chupd_mode_8014BBF4 == 0) {
+                    ChopperStartGenerator13();
+                }
+                tmp.vx = sf_chupd_ppos_8014BAD4.vx - sf_chupd_pos_8014BC00.vx;
+                tmp.vz = sf_chupd_ppos_8014BAD4.vz - sf_chupd_pos_8014BC00.vz;
+                tmp.vy = sf_chupd_ppos_8014BAD4.vy - sf_chupd_pos_8014BC00.vy;
+                d[1] = sf_chupd_ratan2(tmp.vx, tmp.vz);
+                d[1] -= ang.vy;
+                SF_CHU_WRAP(d[1]);
+                x = d[1] << 12;
+                turn = SF_CHU_SHR(x, 3);
+                rotDelta.vy = turn;
+                if (turn > 0x38E38) {
+                    rotDelta.vy = 0x38E38;
+                } else if (turn < -0x38E38) {
+                    rotDelta.vy = -0x38E38;
+                }
+            }
+        }
+        rotDelta.vz = SF_CHU_SHR(-rotDelta.vy * 8 - (ang.vz << 12), 3);
+    }
+
+    savedPos = sf_chupd_pos_8014BC00;
+    savedDir = sf_chupd_dir_8014BAE4;
+    if (sf_chupd_dir_8014BAE4.vy != 0) {
+        sf_chupd_dir_8014BAE4.vy = 0;
+        sf_chupd_VectorNormal(&sf_chupd_dir_8014BAE4, &sf_chupd_dir_8014BAE4);
+    }
+
+    if (sf_chupd_mode_8014BBF4 == 0) {
+        move.vx = sf_chupd_FIXMul(sf_chupd_dir_8014BAE4.vx, sf_chupd_speed_8014BBB0);
+        move.vy = sf_chupd_FIXMul(sf_chupd_dir_8014BAE4.vy, sf_chupd_speed_8014BBB0);
+        move.vz = sf_chupd_FIXMul(sf_chupd_dir_8014BAE4.vz, sf_chupd_speed_8014BBB0);
+    } else {
+        if (far) {
+            speed = sf_chupd_speed_8014BBB0;
+            inBoxB = 0;
+            inBoxA = 0;
+            sf_chupd_curspd_8014BBC0 = sf_chupd_farspd_8014BBBC;
+        } else if (!approach) {
+            sf_chupd_IsIntersectXZPoint2UnrotBox(&sf_chupd_pos_8014BC00, sf_chupd_boxa_8014BA30, 0, &inBoxA);
+            if (facing) {
+                if (inBoxA) {
+                    inBoxB = 0;
+                    if (diving) {
+                        if (sf_chupd_hover_8014AFD6 && !sf_chupd_wait_8014BBEC) {
+                            if (sf_chupd_curspd_8014BBC0 > 2) {
+                                sf_chupd_curspd_8014BBC0 -= 2;
+                                if (sf_chupd_curspd_8014BBC0 < 2) {
+                                    sf_chupd_curspd_8014BBC0 = 2;
+                                }
+                            }
+                        } else if (sf_chupd_leave_8014AFD7) {
+                            sf_chupd_curspd_8014BBC0 += 10;
+                            if (sf_chupd_curspd_8014BBC0 >= sf_chupd_divespd_8014BBB4) {
+                                sf_chupd_dive_8014AFD8 = 0;
+                            }
+                            if (sf_chupd_curspd_8014BBC0 >= sf_chupd_speed_8014BBB0) {
+                                sf_chupd_curspd_8014BBC0 = sf_chupd_speed_8014BBB0;
+                            }
+                        }
+                        speed = sf_chupd_curspd_8014BBC0;
+                    } else {
+                        speed = sf_chupd_curspd_8014BBC0 = sf_chupd_speed_8014BBB0;
+                    }
+                } else {
+                    if (!diving) {
+                        sf_chupd_IsIntersectXZPoint2UnrotBox(&sf_chupd_pos_8014BC00, sf_chupd_boxb_8014BA50, 0, &inBoxB);
+                    } else {
+                        inBoxB = 1;
+                    }
+                    if (!inBoxB) {
+                        speed = sf_chupd_speed_8014BBB0;
+                        sf_chupd_curspd_8014BBC0 = 0;
+                    } else {
+                        if (sf_chupd_pos_8014BC00.vy > sf_chupd_bankalt_8014BBA8) {
+                            if (!diving) {
+                                lim = sf_chupd_speed_8014BBB0;
+                            } else {
+                                lim = sf_chupd_divemax_8014BBB8;
+                            }
+                            sf_chupd_curspd_8014BBC0 += 2;
+                            if (lim < sf_chupd_curspd_8014BBC0) {
+                                sf_chupd_curspd_8014BBC0 = lim;
+                            }
+                        }
+                        speed = sf_chupd_curspd_8014BBC0;
+                    }
+                }
+            } else {
+                inBoxB = 0;
+                speed = sf_chupd_curspd_8014BBC0 = sf_chupd_speed_8014BBB0;
+            }
+        } else {
+            speed = sf_chupd_curspd_8014BBC0 = sf_chupd_speed_8014BBB0;
+        }
+
+        if (!(sf_chupd_object_8014BA80->flags1_01 & 0x7F)) {
+            if (!approach && (!sf_chupd_hover_8014AFD6 || !inBoxA)) {
+                move.vx = sf_chupd_FIXMul(sf_chupd_dir_8014BAE4.vx, speed);
+                move.vy = sf_chupd_FIXMul(sf_chupd_dir_8014BAE4.vy, speed);
+                move.vz = sf_chupd_FIXMul(sf_chupd_dir_8014BAE4.vz, speed);
+            } else {
+                if (speed != 0) {
+                    ChopperAimAtPoint((SfChopperVec12 *)&sf_chupd_spot_8014BB54);
+                    sf_chupd_GetFuzzyXZDistance(&sf_chupd_spot_8014BB54, &sf_chupd_pos_8014BC00, &d[0]);
+                } else {
+                    d[0] = 0;
+                }
+                if (speed < d[0]) {
+                    move.vx = sf_chupd_FIXMul(sf_chupd_dir_8014BAE4.vx, speed);
+                    move.vy = sf_chupd_FIXMul(sf_chupd_dir_8014BAE4.vy, speed);
+                    move.vz = sf_chupd_FIXMul(sf_chupd_dir_8014BAE4.vz, speed);
+                } else if (approach) {
+                    sf_chupd_dir_8014BAE4 = sf_chupd_spotdir_8014BB64;
+                    sf_chupd_curspd_8014BBC0 = 0;
+                    sf_chupd_leave_8014AFD7 = 0;
+                    sf_chupd_wait_8014BBEC = 0;
+                    move.vx = sf_chupd_spot_8014BB54.vx - sf_chupd_pos_8014BC00.vx;
+                    move.vy = sf_chupd_spot_8014BB54.vy - sf_chupd_pos_8014BC00.vy;
+                    move.vz = sf_chupd_spot_8014BB54.vz - sf_chupd_pos_8014BC00.vz;
+                    sf_chupd_arrived_8014AFD5 = 1;
+                    sf_chupd_hover_8014AFD6 = 1;
+                    sf_chupd_dive_8014AFD8 = 1;
+                    sf_chupd_VectorGetAngleFromXZPlane(&sf_chupd_dir_8014BAE4, sf_chupd_object_8014BA80->xform_0c->rot_c0);
+                    sf_chupd_object_8014BA80->xform_0c->rot_c0[1] = sf_chupd_ratan2(sf_chupd_dir_8014BAE4.vx, sf_chupd_dir_8014BAE4.vz);
+                    sf_chupd_object_8014BA80->xform_0c->rot_c0[2] = 0;
+                    sf_ChopperSpotFromObject(sf_chupd_spotid_8014BBE8);
+                    sf_chupd_spot_8014BB54.vy = sf_chupd_lowalt_8014BB98;
+                    ChopperAimAtPoint((SfChopperVec12 *)&sf_chupd_spot_8014BB54);
+                } else if (sf_chupd_hover_8014AFD6) {
+                    if (sf_chupd_curspd_8014BBC0 != 0) {
+                        sf_chupd_curspd_8014BBC0 = 0;
+                        if (ChopperCheckGenerator(sf_chupd_spotid_8014BBE8)) {
+                            sf_chupd_wait_8014BBEC = (sf_chupd_rand() % 2 + 1) * 40;
+                            sf_chupd_hit_8014AFD1 = 1;
+                        } else {
+                            sf_chupd_wait_8014BBEC = 1;
+                        }
+                        move.vx = sf_chupd_spot_8014BB54.vx - sf_chupd_pos_8014BC00.vx;
+                        move.vy = sf_chupd_spot_8014BB54.vy - sf_chupd_pos_8014BC00.vy;
+                        move.vz = sf_chupd_spot_8014BB54.vz - sf_chupd_pos_8014BC00.vz;
+                    } else {
+                        move.vx = 0;
+                        move.vy = 0;
+                        move.vz = 0;
+                        if (--sf_chupd_wait_8014BBEC != 0) {
+                            if (sf_chupd_wait_8014BBEC % 40 == 0 && !ChopperCheckGenerator(sf_chupd_spotid_8014BBE8)) {
+                                sf_chupd_wait_8014BBEC = 1;
+                            }
+                        } else {
+                            sf_chupd_hover_8014AFD6 = 0;
+                            sf_chupd_leave_8014AFD7 = 1;
+                            ChopperStartGenerator13();
+                        }
+                    }
+                }
+                if (approach) {
+                    rotDelta.vy = 0;
+                } else if (sf_chupd_hover_8014AFD6 || sf_chupd_leave_8014AFD7) {
+                    sf_chupd_dir_8014BAE4 = sf_chupd_spotdir_8014BB64;
+                    sf_chupd_VectorGetAngleFromXZPlane(&savedDir, sf_chupd_object_8014BA80->xform_0c->rot_c0);
+                    sf_chupd_object_8014BA80->xform_0c->rot_c0[1] = sf_chupd_ratan2(savedDir.vx, savedDir.vz);
+                    sf_chupd_object_8014BA80->xform_0c->rot_c0[2] = 0;
+                }
+            }
+        } else {
+            struct SfChuVec4 rot = { 0, sf_chupd_side_8014BBF8 ? -0xB : 0xB, 0 };
+
+            sf_chupd_heat_8014BB84 = 0x547;
+            {
+                sint32 lo = (sf_chupd_object_8014BA80->flags1_01 & 0x7F) - 1;
+                sint32 hi = sf_chupd_object_8014BA80->flags1_01 & 0x80;
+                sf_chupd_object_8014BA80->flags1_01 = hi | (lo & 0x7F);
+            }
+            pt.vx = sf_chupd_ppos_8014BAD4.vx;
+            pt.vy = sf_chupd_cruise_8014BB9C;
+            pt.vz = sf_chupd_ppos_8014BAD4.vz;
+            tmp.vx = sf_chupd_pos_8014BC00.vx - sf_chupd_ppos_8014BAD4.vx;
+            tmp.vy = sf_chupd_pos_8014BC00.vy - sf_chupd_cruise_8014BB9C;
+            tmp.vz = sf_chupd_pos_8014BC00.vz - sf_chupd_ppos_8014BAD4.vz;
+            tmp.vy = 0;
+            sf_chupd_VectorNormal(&tmp, &tmp);
+            sf_chupd_VectorRotateYXZ(&tmp, &rot, &tmp);
+            v.vx = sf_chupd_FIXMul(tmp.vx, sf_chupd_radius_8014BB8C);
+            v.vy = sf_chupd_FIXMul(tmp.vy, sf_chupd_radius_8014BB8C);
+            v.vz = sf_chupd_FIXMul(tmp.vz, sf_chupd_radius_8014BB8C);
+            rotDelta.vy = 0;
+            v.vx = pt.vx + v.vx;
+            v.vy = pt.vy + v.vy;
+            v.vz = pt.vz + v.vz;
+            move.vx = v.vx - sf_chupd_pos_8014BC00.vx;
+            move.vy = v.vy - sf_chupd_pos_8014BC00.vy;
+            move.vz = v.vz - sf_chupd_pos_8014BC00.vz;
+            sf_chupd_MovementGobjLookAtPoint(sf_chupd_object_8014BA80, &pt, 0);
+        }
+    }
+
+    sf_chupd_pos_8014BC00.vx += move.vx;
+    sf_chupd_pos_8014BC00.vy += move.vy;
+    sf_chupd_pos_8014BC00.vz += move.vz;
+    sf_chupd_GetXZDistance(&sf_chupd_pos_8014BC00, &sf_chupd_ppos_8014BAD4, &dist2);
+
+    mode = sf_chupd_mode_8014BBF4;
+    if (mode == 0) {
+        sf_chupd_pos_8014BC00.vy = sf_chupd_alt0_8014BB90 + dist2 / 5;
+        rotDelta.vx = SF_CHU_SHR((facing ? 0x1C71C7 : -0x71C71) - ang.vx * 0x1000, 4);
+    } else {
+        bank = 0;
+        if (inBoxA) {
+            if (facing) {
+                if (sf_chupd_pos_8014BC00.vy > sf_chupd_cruise_8014BB9C && !sf_chupd_up_8014AFCD) {
+                    sf_chupd_up_8014AFCD = 1;
+                    sf_chupd_object_8014BA80->anim_08->flags_08 &= ~8;
+                }
+                if (sf_chupd_pos_8014BC00.vy >= sf_chupd_lowalt_8014BB98
+                    || (sf_chupd_pos_8014BC00.vy += sf_chupd_vspd_8014BBC4, sf_chupd_lowalt_8014BB98 < sf_chupd_pos_8014BC00.vy)) {
+                    sf_chupd_pos_8014BC00.vy = sf_chupd_lowalt_8014BB98;
+                    sf_chupd_vspd_8014BBC4 = 0;
+                }
+                if (diving && sf_chupd_curspd_8014BBC0 != 0) {
+                    bank = 0x38E38;
+                    if (!sf_chupd_hover_8014AFD6) {
+                        bank = 0x1C71C7;
+                    }
+                }
+            } else {
+                sf_chupd_vspd_8014BBC4 = 0;
+                sf_chupd_pos_8014BC00.vy -= 10;
+            }
+        } else {
+            prevLight = sf_chupd_lit_8014AFCE;
+            wasUp = sf_chupd_up_8014AFCD;
+            if (far || (!facing && !sf_chupd_started_8014BBDC)) {
+                sf_chupd_vspd_8014BBC4 = 0;
+                sf_chupd_pos_8014BC00.vy = sf_chupd_cruise_8014BB9C;
+            } else if (facing && inBoxB) {
+                if (sf_chupd_pos_8014BC00.vy > sf_chupd_climb_8014BBA0) {
+                    if (sf_chupd_pos_8014BC00.vy > sf_chupd_bankalt_8014BBA8) {
+                        bank = mode != 1 ? 0x1C71C7 : 0x71C71;
+                        if (mode != 1) {
+                            ChopperStartGenerator13();
+                        }
+                    }
+                    sf_chupd_vspd_8014BBC4 -= 2;
+                    if (sf_chupd_vspd_8014BBC4 < 2) {
+                        sf_chupd_vspd_8014BBC4 = 2;
+                    }
+                    {
+                        /* FORCED: shaping_local - the pointer p to the chopper height only makes retail's early la a1,0x8014BC04
+                           before the 0x14 step clamp; writing sf_chupd_pos_8014BC00.vy directly: 6632/6628 bytes, 1355/1657 words. */
+                        sint32 *p = &sf_chupd_pos_8014BC00.vy;
+                        sint32 st = sf_chupd_vspd_8014BBC4;
+                        if (st > 0x14) {
+                            st = 0x14;
+                        }
+                        *p += st;
+                        if (sf_chupd_lowalt_8014BB98 < *p) {
+                            *p = sf_chupd_lowalt_8014BB98;
+                        }
+                    }
+                } else {
+                    sf_chupd_vspd_8014BBC4 += 2;
+                    {
+                        sint32 st = sf_chupd_vspd_8014BBC4;
+                        if (st > 0x14) {
+                            st = 0x14;
+                        }
+                        sf_chupd_pos_8014BC00.vy += st;
+                    }
+                }
+            } else {
+                sf_chupd_pos_8014BC00.vy -= 0x1E;
+                bank = 0xE38E3;
+                if (sf_chupd_pos_8014BC00.vy < sf_chupd_cruise_8014BB9C) {
+                    sf_chupd_pos_8014BC00.vy = sf_chupd_cruise_8014BB9C;
+                }
+            }
+            sf_chupd_up_8014AFCD = sf_chupd_pos_8014BC00.vy > sf_chupd_cruise_8014BB9C;
+            if (wasUp != sf_chupd_up_8014AFCD) {
+                if (sf_chupd_started_8014BBDC) {
+                    if (sf_chupd_up_8014AFCD) {
+                        sf_chupd_object_8014BA80->anim_08->flags_08 &= ~8;
+                    } else {
+                        sf_chupd_object_8014BA80->anim_08->flags_08 |= 8;
+                        ChopperStopChannel13();
+                    }
+                } else if (sf_chupd_stay_8014AFDA || sf_chupd_objectives_8011699C == 0 || !(sf_chupd_objectives_8011699C->completed_10 & 1)) {
+                    sf_chupd_up_8014AFCD = 0;
+                    ChopperSetObjectFlags();
+                    return;
+                } else if (sf_chupd_pos_8014BC00.vy == sf_chupd_cruise_8014BB9C) {
+                    sf_chupd_pos_8014BC00.vy++;
+                    sf_chupd_up_8014AFCD = 1;
+                    sf_chupd_object_8014BA80->xform_0c->pos_40 = sf_chupd_pos_8014BC00;
+                }
+            }
+            if (!sf_chupd_up_8014AFCD && sf_chupd_pos_8014BC00.vy > sf_chupd_cruise_8014BB9C) {
+                sf_chupd_up_8014AFCD = 1;
+                sf_chupd_object_8014BA80->anim_08->flags_08 &= ~8;
+            }
+            v.vx = sf_chupd_lightframe_8014AFBC->x_14;
+            v.vy = sf_chupd_lightframe_8014AFBC->y_18;
+            v.vz = sf_chupd_lightframe_8014AFBC->z_1c;
+            v.vy = -v.vy;
+            light = 0;
+            if (sf_chupd_object_8014BA80->state_04 < 3) {
+                light = v.vy >= sf_chupd_lightalt_8014BB94;
+            }
+            sf_chupd_lit_8014AFCE = light;
+            if (prevLight != light) {
+                if (sf_chupd_up_8014AFCD) {
+                    sf_chupd_FlashlightOn(sf_chupd_light_8014BA84);
+                } else {
+                    sf_chupd_FlashlightOff(sf_chupd_light_8014BA84);
+                }
+            }
+        }
+        rotDelta.vx = SF_CHU_SHR(bank - (ang.vx << 12), 4);
+    }
+
+    move.vx = sf_chupd_pos_8014BC00.vx - savedPos.vx;
+    move.vy = sf_chupd_pos_8014BC00.vy - savedPos.vy;
+    move.vz = sf_chupd_pos_8014BC00.vz - savedPos.vz;
+    move.vx <<= 12;
+    move.vy <<= 12;
+    move.vz <<= 12;
+    sf_chupd_object_8014BA80->xform_0c->vel_50[0] += move.vx;
+    sf_chupd_object_8014BA80->xform_0c->vel_50[1] += move.vy;
+    sf_chupd_object_8014BA80->xform_0c->vel_50[2] += move.vz;
+    sf_chupd_object_8014BA80->xform_0c->rotdelta_e0 = rotDelta;
+    sf_chupd_gundir_8014BB24 = savedDir;
+    sf_chupd_gunrot_8014BB34 = ang;
+    *facingOut = facing;
+#undef SF_CHU_SHR
+#undef SF_CHU_WRAP
+}
