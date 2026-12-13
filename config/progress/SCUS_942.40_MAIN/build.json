@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "b99f1ebfedca75bf92de2c353e999786bf78d7f7638a470da12deb4c9ace9131",
+  "source_digest": "d153bfdd05e52c5a504c146c75fe96a20635218e203055d326daa15b4e81ef1e",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -24345,12 +24345,12 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "b99f1ebfedca75bf92de2c353e999786bf78d7f7638a470da12deb4c9ace9131",
+    "source_digest": "d153bfdd05e52c5a504c146c75fe96a20635218e203055d326daa15b4e81ef1e",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "4583d28d60d6f188cb413611095c81964effe74486912c7238899b45133e9052",
+      "inventory_sha256": "8f5aef87bc75c2a2bf8c67c6bc0a4746d099242dca98fb8773c44a6a25d31cec",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -43751,6 +43751,50 @@
               ]
             },
             {
+              "name": "InitConfigureSwitchObject",
+              "guest_name": "sf_InitConfigureSwitchObject",
+              "address": "0x80150e9c",
+              "size": 220,
+              "target_sha256": "f6526f29fbc69cfa2cfd6bf2cf8de51cb5fca07c6ec65b3982b70ad03359bbd9",
+              "native_source": "src/recovered/overlay_init_counterparts.c",
+              "native_body_sha256": "ccd0f026d716a1bfced615fd6423b1792fe9528f22f649e0e39054e368df0f92",
+              "guest_source": "src/xport/overlays/init/counterparts.c",
+              "guest_body_sha256": "cbd84a627e634ca002b06772df944b568a956b222d0e27515f4724b4eb50cce8",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_init_target_8012C8B0",
+                  "address": "0x8012c8b0",
+                  "size": 1,
+                  "access_width": 1
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "LevelCreateGOBJ",
+                  "address": "0x8014c94c"
+                },
+                {
+                  "name": "TargetInitGobj",
+                  "address": "0x80032784"
+                },
+                {
+                  "name": "UseObjectTeleportCameraSetup",
+                  "address": "0x8014eb54"
+                },
+                {
+                  "name": "UseBeaconUpdate",
+                  "address": "0x8002c378"
+                },
+                {
+                  "name": "sf_init_switch_timer",
+                  "address": "0x80016834"
+                }
+              ]
+            },
+            {
               "name": "InitClearRecords",
               "guest_name": "sf_InitClearRecords",
               "address": "0x80150f78",
@@ -45679,6 +45723,88 @@
                 {
                   "name": "sf_MenuDrawFrame",
                   "address": "0x8013ec20"
+                }
+              ]
+            },
+            {
+              "name": "MenuStreamNextMapTexture",
+              "guest_name": "sf_MenuStreamNextMapTexture",
+              "address": "0x80143b50",
+              "size": 284,
+              "target_sha256": "2db617195a333b181cead7a4ea26a9425cf915de21225f01bf7a45b09f9c12ea",
+              "native_source": "src/recovered/overlay_menu_counterparts.c",
+              "native_body_sha256": "00f872494a6753e5df07dddd21b8d56f050c945627b5b7d8d2936c3dd5596b8a",
+              "guest_source": "src/xport/overlays/menu/counterparts.c",
+              "guest_body_sha256": "12743b968bebeba69cc7651bc0c688c5b7c0ba0e830901e32e9316a04ba25a81",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_menu_map_stream_page",
+                  "address": "0x80145da8",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_menu_map_stream_screen_x",
+                  "address": "0x8012c7b0",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_menu_map_stream_screen_y",
+                  "address": "0x8012c7b2",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_menu_map_stream_buffer",
+                  "address": "0x80146460",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_menu_map_stream_sprites",
+                  "address": "0x801464b4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_menu_map_stream_filename",
+                  "address": "0x8013df2c",
+                  "size": 10,
+                  "access_width": 1
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "EGSTextureCreate",
+                  "address": "0x800ddd24"
+                },
+                {
+                  "name": "EGSTextureCreateSprite",
+                  "address": "0x800de120"
+                },
+                {
+                  "name": "sf_menu_map_stream_draw_sync",
+                  "address": "0x800e5000"
+                },
+                {
+                  "name": "EGSTextureLoad",
+                  "address": "0x800ddf84"
+                },
+                {
+                  "name": "sf_menu_map_stream_sprintf",
+                  "address": "0x800ec924"
+                },
+                {
+                  "name": "StreamHogBlock",
+                  "address": "0x800827fc"
+                },
+                {
+                  "name": "sf_menu_map_stream_failed",
+                  "address": "0x80143780"
                 }
               ]
             },
@@ -73627,6 +73753,78 @@
       },
       {
         "unit": "INIT",
+        "name": "InitConfigureSwitchObject",
+        "address": "0x80150e9c",
+        "size": 220,
+        "target_sha256": "f6526f29fbc69cfa2cfd6bf2cf8de51cb5fca07c6ec65b3982b70ad03359bbd9",
+        "native": {
+          "symbol": "InitConfigureSwitchObject",
+          "source": "src/recovered/overlay_init_counterparts.c",
+          "body_sha256": "ccd0f026d716a1bfced615fd6423b1792fe9528f22f649e0e39054e368df0f92",
+          "header": "include/sf/overlay_init.h",
+          "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 220,
+          "compiled_sha256": "f6526f29fbc69cfa2cfd6bf2cf8de51cb5fca07c6ec65b3982b70ad03359bbd9",
+          "exact": true,
+          "preprocessed_sha256": "40eedc3c6738317dd7ffdcb837f3775c96918dbe6a283178cf839ed2abae9fec",
+          "linker_sha256": "f9c41d6d29bd9e4f40947c5830b86b32eb6d6540227b01dcd2657a98fc3a169b",
+          "linked_artifact": "local/build/ps1/overlay-matching/INIT/InitConfigureSwitchObject/native/function.elf",
+          "linked_artifact_sha256": "792289666391d478704f097a07804cc17bd92a15477e8d508031dae654c8f4d9",
+          "base_artifact": "local/build/ps1/overlay-matching/INIT/InitConfigureSwitchObject/native/base.elf",
+          "base_artifact_sha256": "0dba24dd0eb19603e8ee2fd5c929d479871c2e6cc29cb577f5ba0f83aa8ebacc"
+        },
+        "guest": {
+          "symbol": "sf_InitConfigureSwitchObject",
+          "source": "src/xport/overlays/init/counterparts.c",
+          "body_sha256": "cbd84a627e634ca002b06772df944b568a956b222d0e27515f4724b4eb50cce8",
+          "header": "include/sf/overlay_init.h",
+          "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 220,
+          "compiled_sha256": "f6526f29fbc69cfa2cfd6bf2cf8de51cb5fca07c6ec65b3982b70ad03359bbd9",
+          "exact": true,
+          "preprocessed_sha256": "f684179949b64f968d39cf03c7348af820aaaeed6405da4a9b2f24ffa9c1d483",
+          "linker_sha256": "f9c41d6d29bd9e4f40947c5830b86b32eb6d6540227b01dcd2657a98fc3a169b",
+          "linked_artifact": "local/build/ps1/overlay-matching/INIT/InitConfigureSwitchObject/guest/function.elf",
+          "linked_artifact_sha256": "e29c814de8748354372515001e62d0472f21bd409a031b1e03c30906f831d265",
+          "base_artifact": "local/build/ps1/overlay-matching/INIT/InitConfigureSwitchObject/guest/base.elf",
+          "base_artifact_sha256": "43e285a466db5d68c8ce83be2bc5547ba8349d68bfa0e62974743bd147842f1b"
+        },
+        "exact": true
+      },
+      {
+        "unit": "INIT",
         "name": "InitClearRecords",
         "address": "0x80150f78",
         "size": 68,
@@ -76970,6 +77168,78 @@
           "linked_artifact_sha256": "c7c334bf0836d7294768079f6013dcc138f5f9e089b52299b3d9961c5da742a2",
           "base_artifact": "local/build/ps1/overlay-matching/MENU/MenuColorToggleText/guest/base.elf",
           "base_artifact_sha256": "31bde86c1467bb22bd36cf00811321b0a2232e70c140c55e38f1fdf5cd9902fa"
+        },
+        "exact": true
+      },
+      {
+        "unit": "MENU",
+        "name": "MenuStreamNextMapTexture",
+        "address": "0x80143b50",
+        "size": 284,
+        "target_sha256": "2db617195a333b181cead7a4ea26a9425cf915de21225f01bf7a45b09f9c12ea",
+        "native": {
+          "symbol": "MenuStreamNextMapTexture",
+          "source": "src/recovered/overlay_menu_counterparts.c",
+          "body_sha256": "00f872494a6753e5df07dddd21b8d56f050c945627b5b7d8d2936c3dd5596b8a",
+          "header": "include/sf/overlay_menu.h",
+          "header_sha256": "fe89bdf006e58c8fb14c84bf2f9dc9998bb3bc3be83273eb0dfbd17ba5bfcb60",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 284,
+          "compiled_sha256": "2db617195a333b181cead7a4ea26a9425cf915de21225f01bf7a45b09f9c12ea",
+          "exact": true,
+          "preprocessed_sha256": "063c62427316301f37590249fc4570281d3478e10a3db8cd7496263557c165a5",
+          "linker_sha256": "16e10d490e36afc9cd9039bef2f8169a34b30559ae1b53d97ce9b9a1e40a31d4",
+          "linked_artifact": "local/build/ps1/overlay-matching/MENU/MenuStreamNextMapTexture/native/function.elf",
+          "linked_artifact_sha256": "835ab4d5e143f5d99ed6b9d7a07fc23bbc99cb3fc5a22d3fa85da8be9721491f",
+          "base_artifact": "local/build/ps1/overlay-matching/MENU/MenuStreamNextMapTexture/native/base.elf",
+          "base_artifact_sha256": "4245c6467ff99956a32bb86b3e78cbd8499fb734b80b395bfec93f07eb230f79"
+        },
+        "guest": {
+          "symbol": "sf_MenuStreamNextMapTexture",
+          "source": "src/xport/overlays/menu/counterparts.c",
+          "body_sha256": "12743b968bebeba69cc7651bc0c688c5b7c0ba0e830901e32e9316a04ba25a81",
+          "header": "include/sf/overlay_menu.h",
+          "header_sha256": "fe89bdf006e58c8fb14c84bf2f9dc9998bb3bc3be83273eb0dfbd17ba5bfcb60",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 284,
+          "compiled_sha256": "2db617195a333b181cead7a4ea26a9425cf915de21225f01bf7a45b09f9c12ea",
+          "exact": true,
+          "preprocessed_sha256": "d319a1cbb22ad34c45cfa7c45e784254d0bd5a88e7e63f06ada1cf1887b2205d",
+          "linker_sha256": "16e10d490e36afc9cd9039bef2f8169a34b30559ae1b53d97ce9b9a1e40a31d4",
+          "linked_artifact": "local/build/ps1/overlay-matching/MENU/MenuStreamNextMapTexture/guest/function.elf",
+          "linked_artifact_sha256": "0c739ba95ac5c965d84c2a30d9a8ee8d794a83e489ba6e13ee484d01674f1f23",
+          "base_artifact": "local/build/ps1/overlay-matching/MENU/MenuStreamNextMapTexture/guest/base.elf",
+          "base_artifact_sha256": "a87b314e26d19d837d58e999d3e408acf9aa032fde37652bd6e713b5287da27e"
         },
         "exact": true
       },

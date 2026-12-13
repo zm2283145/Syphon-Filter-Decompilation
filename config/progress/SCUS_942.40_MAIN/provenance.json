@@ -1,6 +1,6 @@
 {
-  "report_sha256": "595705435731cda444a06c92b1a2f4d29b6114924db4bf90e00a3611933c7d34",
-  "source_digest": "b99f1ebfedca75bf92de2c353e999786bf78d7f7638a470da12deb4c9ace9131",
+  "report_sha256": "de4388efa2ae32517bacca91bb639022298748c83e1a82b994b04cebbd6f94c1",
+  "source_digest": "d153bfdd05e52c5a504c146c75fe96a20635218e203055d326daa15b4e81ef1e",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "4583d28d60d6f188cb413611095c81964effe74486912c7238899b45133e9052",
+      "inventory_sha256": "8f5aef87bc75c2a2bf8c67c6bc0a4746d099242dca98fb8773c44a6a25d31cec",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -19539,6 +19539,50 @@
               ]
             },
             {
+              "name": "InitConfigureSwitchObject",
+              "guest_name": "sf_InitConfigureSwitchObject",
+              "address": "0x80150e9c",
+              "size": 220,
+              "target_sha256": "f6526f29fbc69cfa2cfd6bf2cf8de51cb5fca07c6ec65b3982b70ad03359bbd9",
+              "native_source": "src/recovered/overlay_init_counterparts.c",
+              "native_body_sha256": "ccd0f026d716a1bfced615fd6423b1792fe9528f22f649e0e39054e368df0f92",
+              "guest_source": "src/xport/overlays/init/counterparts.c",
+              "guest_body_sha256": "cbd84a627e634ca002b06772df944b568a956b222d0e27515f4724b4eb50cce8",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_init_target_8012C8B0",
+                  "address": "0x8012c8b0",
+                  "size": 1,
+                  "access_width": 1
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "LevelCreateGOBJ",
+                  "address": "0x8014c94c"
+                },
+                {
+                  "name": "TargetInitGobj",
+                  "address": "0x80032784"
+                },
+                {
+                  "name": "UseObjectTeleportCameraSetup",
+                  "address": "0x8014eb54"
+                },
+                {
+                  "name": "UseBeaconUpdate",
+                  "address": "0x8002c378"
+                },
+                {
+                  "name": "sf_init_switch_timer",
+                  "address": "0x80016834"
+                }
+              ]
+            },
+            {
               "name": "InitClearRecords",
               "guest_name": "sf_InitClearRecords",
               "address": "0x80150f78",
@@ -21467,6 +21511,88 @@
                 {
                   "name": "sf_MenuDrawFrame",
                   "address": "0x8013ec20"
+                }
+              ]
+            },
+            {
+              "name": "MenuStreamNextMapTexture",
+              "guest_name": "sf_MenuStreamNextMapTexture",
+              "address": "0x80143b50",
+              "size": 284,
+              "target_sha256": "2db617195a333b181cead7a4ea26a9425cf915de21225f01bf7a45b09f9c12ea",
+              "native_source": "src/recovered/overlay_menu_counterparts.c",
+              "native_body_sha256": "00f872494a6753e5df07dddd21b8d56f050c945627b5b7d8d2936c3dd5596b8a",
+              "guest_source": "src/xport/overlays/menu/counterparts.c",
+              "guest_body_sha256": "12743b968bebeba69cc7651bc0c688c5b7c0ba0e830901e32e9316a04ba25a81",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_menu_map_stream_page",
+                  "address": "0x80145da8",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_menu_map_stream_screen_x",
+                  "address": "0x8012c7b0",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_menu_map_stream_screen_y",
+                  "address": "0x8012c7b2",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_menu_map_stream_buffer",
+                  "address": "0x80146460",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_menu_map_stream_sprites",
+                  "address": "0x801464b4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_menu_map_stream_filename",
+                  "address": "0x8013df2c",
+                  "size": 10,
+                  "access_width": 1
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "EGSTextureCreate",
+                  "address": "0x800ddd24"
+                },
+                {
+                  "name": "EGSTextureCreateSprite",
+                  "address": "0x800de120"
+                },
+                {
+                  "name": "sf_menu_map_stream_draw_sync",
+                  "address": "0x800e5000"
+                },
+                {
+                  "name": "EGSTextureLoad",
+                  "address": "0x800ddf84"
+                },
+                {
+                  "name": "sf_menu_map_stream_sprintf",
+                  "address": "0x800ec924"
+                },
+                {
+                  "name": "StreamHogBlock",
+                  "address": "0x800827fc"
+                },
+                {
+                  "name": "sf_menu_map_stream_failed",
+                  "address": "0x80143780"
                 }
               ]
             },
@@ -23833,6 +23959,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "808fe7acfda04fcb3bef6ba386265ea50399b27815aa714b19fe8cbbe024b45f"
+    "compiler_ledger_sha256": "b5430fe67c2da2fa5402681ad0aef5ecd1e1503e37cff31f5879b855799ead05"
   }
 }

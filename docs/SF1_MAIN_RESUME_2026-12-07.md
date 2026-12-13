@@ -493,6 +493,46 @@ Prototype orientation for rounds 302–304 comes from MrSapps/UnfilteredSyphon `
 - Round 319 adds US `iSubdivideLoop` (`0x800C956C–0x800C964C`, 224 MAIN C bytes). The existing authored name describes the helper called twice by `EGSDisplaySubdividePolys`. Pass 1 visits type 3. Pass 0 visits the other types. Packet overflow stops iteration and the result counts 40-byte packet units.
 - The November MAP and the prototype loop at `0x800CD3AC` identify `gSubdivideCount`, `gSubdividePolys`, `gPacketAreaFull` and `gPacketAreaEnd`. US setup clears the count and overflow flag at `0x800C98A0` and `0x800C98A8`. The producer at `0x800D4FE8` and consumer agree on a 20-byte retail stride, versus 16 bytes in November. The US renderer receives the entry and its ordering table. No separate MAP name is claimed for the helper. No Data, overlay or regional change.
 
+## US overlay follow-up: MENU and INIT
+
+Two existing US drafts from rounds 272 and 278 now have independent retail
+input evidence. Both names are authored. See MrSapps/UnfilteredSyphon
+(`8950f27`, `76bbd940`, used with permission) for prototype orientation only:
+the November menu format and object dispatch are not retail contracts.
+The two native/guest pairs add 504 Code bytes once, with no MAIN, Data,
+regional or scope changes.
+
+- MENU `MenuStreamNextMapTexture` (`0x80143B50–0x80143C6C`, 284 B).
+  INIT at `0x8014DC14–0x8014DC24` stores the DLF base plus field `0x68`
+  at `0x80116AF4`, distinct from the load header at `0x80116B94`.
+  MENU takes this directory through `0x80017FFC` at `0x80144FE4` and
+  passes it to `OpenHogForStreaming` at `0x801452DC`. The call at
+  `0x80143FD0` starts `MAP1.TIM` with context zero. `DataStreamCallback`
+  forwards the context, and the call at `0x80143C38` advances it by one.
+  All 20 US v1.0 FOG extents were checked against their disc inventory.
+  In each, the MENU.HOG header, offsets and packed names agree with the
+  DLF directory through the last name (not the padding). Five levels have
+  no maps, twelve have one, SILO has two, and SUBWAY and SUBWAY2 have three.
+  All map blocks fit `0xF000`. `EGSHogGetBlockInfoFromHeader` compares
+  complete names, so `StreamHogBlock` returns 5 without queuing a callback
+  on the first missing map. The highest reachable sprite index is 2;
+  `MAP17.TIM` cannot be reached.
+- INIT `InitConfigureSwitchObject` (`0x80150E9C–0x80150F78`, 220 B).
+  This is not `SWITCHObjInit`. MAIN dispatch table `0x801028A4` slots
+  46 and 89 share `0x80091D08`, which passes the runtime and class on
+  message 2. Comparing the DLF world records with their standalone BINs
+  found nine class-46 objects (PARK 5, PARK2 1, SUBWAY 2, SUBWAY2 1)
+  and six class-89 objects (WHOUSE and WHOUSE2, three each). None uses
+  ID 666 or an invisible class. `InitCreateRuntimes` sets the ID and
+  health pointer to the corresponding record plus `0x38`.
+  All 15 model names are `BOMB.TMD`. `LevelFindModels` resolves the
+  first group to `BOMB.GMD` and the second to `BOMB.HMD` with `BOMB.HAN`
+  in their respective permanent HOGs. Thus `LevelCreateGOBJ` takes neither
+  the empty-name nor the missing-model path. On successful level load,
+  `EGSAnimSimpleCreate` or `EGSAnimHMDCreate` supplies the animation at
+  runtime offset 8 and `LevelCreateGOBJ` restores the health pointer at
+  `0x18`. The timer uses the already matched `UseBeaconUpdate`.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:

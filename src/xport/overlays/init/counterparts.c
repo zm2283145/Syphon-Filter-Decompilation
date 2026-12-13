@@ -1,6 +1,57 @@
 /* Guest twins of the INIT.OVL counterpart routines in src/recovered/overlay_init_counterparts.c. */
 #include "sf/overlay_init.h"
 
+#ifdef SF_PS1_MATCHING
+/* INIT 0x80150E9C; message 2 for object classes 46 and 89, distinct from SWITCHObjInit. */
+void sf_InitConfigureSwitchObject(void *object, int32_t type)
+{
+    struct SwitchAnimation {
+        uint8_t reserved[8];
+        uint8_t flags, priority;
+    };
+    struct SwitchHealth {
+        uint8_t reserved[6];
+        int16_t maximum, current;
+    };
+    struct SwitchObject {
+        uint8_t flags, stateFlags;
+        int16_t id;
+        uint8_t reserved04[4];
+        struct SwitchAnimation *animation;
+        uint8_t reserved0c[12];
+        struct SwitchHealth *health;
+        uint8_t reserved1c[4];
+        uint8_t targetFlags, displayFlags, state;
+    };
+    extern void LevelCreateGOBJ(int16_t id, int32_t hmd);
+    extern void TargetInitGobj(void *object, void *target, int32_t a, int32_t b);
+    extern void UseObjectTeleportCameraSetup(void *object);
+    extern void UseBeaconUpdate(uint8_t *object);
+    extern void sf_init_switch_timer(void (*callback)(uint8_t *), int32_t ticks, void *data);
+    extern uint8_t sf_init_target_8012C8B0;
+
+    ((struct SwitchObject *)object)->state = 0;
+    LevelCreateGOBJ(((struct SwitchObject *)object)->id, 0);
+    ((struct SwitchObject *)object)->flags &= 0x9F;
+    ((struct SwitchObject *)object)->stateFlags &= 0x7F;
+    if (type == 46) {
+        TargetInitGobj(object, &sf_init_target_8012C8B0, 0, 0);
+        ((struct SwitchObject *)object)->animation->priority = 64;
+        ((struct SwitchObject *)object)->targetFlags |= 0x80;
+    } else {
+        struct SwitchHealth *health;
+
+        ((struct SwitchObject *)object)->animation->flags |= 8;
+        health = ((struct SwitchObject *)object)->health;
+        health->maximum = 32767;
+        health->current = 32767;
+    }
+
+    sf_init_switch_timer(UseBeaconUpdate, 1, object);
+    UseObjectTeleportCameraSetup(object);
+}
+#endif
+
 /* INIT 0x8014C94C; prototype SIPHON.MAP name LevelCreateGOBJ (prototype 0x801463A4). */
 void sf_LevelCreateGOBJ(sint16 id, sint32 hmd)
 {

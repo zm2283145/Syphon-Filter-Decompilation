@@ -8,6 +8,41 @@
 #include "sf/overlay_menu.h"
 
 #ifdef SF_PS1_MATCHING
+/* MENU 0x80143B50; page 7 stream completion, with zero-based sprite index. */
+void MenuStreamNextMapTexture(uint32_t index)
+{
+    extern int16_t sf_menu_map_stream_page;
+    extern int16_t sf_menu_map_stream_screen_x, sf_menu_map_stream_screen_y;
+    extern uint8_t *sf_menu_map_stream_buffer;
+    extern SfSpriteRecord44 *sf_menu_map_stream_sprites;
+    extern const char sf_menu_map_stream_filename[];
+    extern int sf_menu_map_stream_draw_sync(int);
+    extern int sf_menu_map_stream_sprintf(char *, const char *, ...);
+    extern void sf_menu_map_stream_failed(uint32_t);
+    SfSpriteRecord44 *sprite = &sf_menu_map_stream_sprites[index];
+    struct {
+        char filename[24];
+        SfSpriteRecord44 texture;
+    } scratch;
+
+    if (sf_menu_map_stream_page == 7) {
+        SfSpriteRecord44 *texture = &scratch.texture;
+        texture->word[0] = (uint32_t)(uintptr_t)sf_menu_map_stream_buffer;
+        EGSTextureCreate(texture);
+        ++index;
+        EGSTextureCreateSprite((uint8_t *)texture, (uint8_t *)sprite,
+                               (int16_t)(sf_menu_map_stream_screen_x - 57),
+                               (int16_t)(sf_menu_map_stream_screen_y - 5), 0, 0);
+        sf_menu_map_stream_draw_sync(0);
+        EGSTextureLoad((uint8_t *)texture);
+        sprite->word[9] = 3;
+        sf_menu_map_stream_sprintf(scratch.filename, sf_menu_map_stream_filename, (unsigned long)(index + 1));
+        if (StreamHogBlock(scratch.filename, (uint32_t)(uintptr_t)sf_menu_map_stream_buffer, 0xf000, index,
+                           (uint32_t)(uintptr_t)MenuStreamNextMapTexture) != 0)
+            sf_menu_map_stream_failed(index);
+    }
+}
+
 /* MENU 0x8013F670: unlink the two lines and two quads of a volume slider. */
 void MenuDeleteSliderPolys(uint32 *box)
 {
