@@ -1149,3 +1149,71 @@ sint32 sf_BaseextUseLight(sint16 id)
     }
     return 3;
 }
+
+/* BASEEXT 0x8014AB64; authored name after the prototype main ParticleBreath (SIPHON.MAP); retail moved the breath puff into the cold-level overlays (demo MAP label SfPuBreathA). */
+void sf_BaseextParticleBreath(sint32 id)
+{
+#define SHIFT_TO_ZERO(x, n) ((x) >= 0 ? (x) >> (n) : -(-(x) >> (n)))
+    struct SfBrVec { sint32 vx, vy, vz; };
+    struct SfBrFrame { sint16 m[3][3]; sint16 pad12; struct SfBrVec pos; };
+    struct SfBrAnim { uint8 pad00[24]; struct SfBrFrame **frames; };
+    struct SfBrRuntime { uint8 pad00[8]; struct SfBrAnim *anim; };
+    struct SfBrObject { uint8 pad00[52]; struct SfBrRuntime *runtime; uint8 tail[20]; };
+    struct SfBrGroup { uint8 pad00[28]; sint16 unk1C; sint16 head; uint8 pad20[3]; uint8 unk23; uint8 pad24[2]; uint8 unk26; };
+    struct SfBrParticle {
+        struct SfBrVec pos; sint32 pad0C; struct SfBrVec vel; uint8 pad1C[8];
+        sint16 state; sint16 pad26; uint8 prim[56]; sint16 unk60; sint16 pad62; sint16 unk64; sint16 pad66;
+    };
+    extern sint32 gPlayerOffset, gParticleSmokeSize;
+    extern struct SfBrObject *sf_breath_gameObjectsInfo;
+    extern sint32 sf_breath_gSniperMode;
+    extern struct SfBrTextures { void *sprite; uint8 unk04[12]; uint16 unk10; uint16 pad12; } sf_breath_textures_8010C254;
+    extern struct SfBrParticle sf_breath_particles_80137740[];
+    extern void sf_breath_LifeColorNoInfrared(sint32 life, sint32 color);
+    extern struct SfBrGroup *sf_breath_iParticleExplosion(sint32 owner, struct SfBrVec *pos, sint32 count, sint32 kind, sint32 a, sint32 b, sint32 c);
+    extern sint32 sf_breath_AnimSide(struct SfBrAnim *anim);
+    extern sint32 sf_breath_rand(void);
+    extern void sf_breath_SetSpriteTransparency(void *prim, sint32 on);
+    struct SfBrVec dir;
+    struct SfBrVec pos;
+    struct SfBrRuntime *gobj = sf_breath_gameObjectsInfo[id].runtime;
+    struct SfBrGroup *g;
+    struct SfBrParticle *p;
+    sint32 side;
+
+    if (id == gPlayerOffset && sf_breath_gSniperMode) {
+        return;
+    }
+    pos.vx = gobj->anim->frames[0]->pos.vx;
+    pos.vy = gobj->anim->frames[0]->pos.vy;
+    pos.vz = gobj->anim->frames[0]->pos.vz;
+    pos.vy = -pos.vy + 8;
+    dir.vx = gobj->anim->frames[0]->m[0][2];
+    dir.vy = gobj->anim->frames[0]->m[1][2];
+    dir.vz = gobj->anim->frames[0]->m[2][2];
+    dir.vy = -dir.vy;
+    sf_breath_LifeColorNoInfrared(8, 0x1E1E1E);
+    gParticleSmokeSize = 0x10;
+    g = sf_breath_iParticleExplosion(-1, &pos, 1, 0, -1, 0xFFF, 0);
+    if (g != 0) {
+        g->unk23 = 3;
+        p = &sf_breath_particles_80137740[g->head];
+        side = sf_breath_AnimSide(gobj->anim);
+        g->unk26 = side;
+        if (id == gPlayerOffset) {
+            g->unk26 = side + 0x1E;
+        }
+        g->unk1C = 3;
+        p->unk64 = sf_breath_textures_8010C254.unk10 - 1;
+        p->vel.vx = -SHIFT_TO_ZERO(dir.vx, 10);
+        p->vel.vy = -dir.vy << 2;
+        p->vel.vz = -SHIFT_TO_ZERO(dir.vz, 10);
+        p->pos.vx = pos.vx + (p->vel.vx << 2);
+        p->pos.vy = pos.vy;
+        p->pos.vz = pos.vz + (p->vel.vz << 2);
+        p->state = (sf_breath_rand() & 7) + 12;
+        p->unk60 = p->state;
+        sf_breath_SetSpriteTransparency(p->prim, 1);
+    }
+#undef SHIFT_TO_ZERO
+}
