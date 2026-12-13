@@ -1030,3 +1030,234 @@ void sf_SubwayObjectKilled(sint16 id, sint16 by, sint32 arg2, sint32 arg3)
         }
     }
 }
+
+/* SUBWAY 0x80148ED0; prototype SIPHON.MAP name iSubwayInit (prototype subway.c func_80142E90 at the iSubwayInit address; MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Level init: platform texture animations, objective flags, viral radar, flashlight, objectives and level callbacks, then the object scan (target NPC, cars, platform bump, train build, switches, quip timer, zoom object, virus, crate position, bomb/cop innocents count, fog zones), parked trains, the active fog zone and the target NPC name. Retail adds the zoom object (pathStart 5), the right-quip check (SysSoundIsThisRightQuip) and the computer callback, and parks trains with an argument. The flag byte is reached through an unsized array view (retail keeps its address in a register). */
+void sf_iSubwayInit(void)
+{
+    struct SfSwFlags { uint8 npcDead : 1; uint8 crateDead : 1; uint8 switchUsed : 1; uint8 bit3 : 1; uint8 agentMarked : 1; };
+    struct SfSwVec { sint32 x, y, z, pad; };
+    struct SfSwTexAnim { uint8 opaque00[9]; uint8 unk09; };
+    struct SfSwHealth { uint8 opaque00[8]; sint16 health; };
+    struct SfSwFrame { uint8 opaque00[20]; sint32 pos[3]; };
+    struct SfSwModel { uint8 opaque00[20]; sint32 unk14; };
+    struct SfSwAnim { uint8 opaque00[8]; uint8 unk08; uint8 opaque09[3]; struct SfSwFrame *frame; struct SfSwModel *model; };
+    struct SfSwNpc { uint8 opaque00[71]; uint8 nameMsgId; };
+    struct SfSwRt { uint8 flags0; uint8 opaque01; sint16 id; uint8 opaque04[4]; struct SfSwAnim *anim; uint8 opaque0C[12];
+        struct SfSwHealth *healthInfo; struct SfSwNpc *npc; uint8 opaque20[2]; uint8 npcState; };
+    struct SfSwObj { sint32 model; uint8 opaque04[32]; uint16 flags24; uint8 opaque26[2]; sint32 pathStart; uint8 opaque2C[4]; sint32 refId;
+        struct SfSwRt *runtime; uint8 opaque38[20]; };
+    struct SfSwModelInfo { sint16 type; uint8 opaque02[18]; };
+    struct SfSwObjectives { uint8 opaque00[8]; sint32 count; uint8 opaque0C[4]; uint32 completed; uint8 opaque14[4]; uint32 unk18; uint32 unk1C; uint8 opaque20[4]; uint32 unk24; };
+    struct SfSwObjData { sint32 unk00; void **texts; };
+    extern struct SfSwTexAnim *sf_swinit_animA_801498EC;
+    extern struct SfSwTexAnim *sf_swinit_animB_801498F0;
+    extern uint8 sf_swinit_animAOn_801498F4;
+    extern uint8 sf_swinit_animBOn_801498F8;
+    extern sint32 sf_swinit_animAFrames_80149808;
+    extern sint32 sf_swinit_animATimes_8014980C[4];
+    extern sint32 sf_swinit_animBFrames_8014981C;
+    extern sint32 sf_swinit_animBTimes_80149820[4];
+    extern struct SfSwFlags sf_swinit_flags_80149910[];
+    extern struct SfSwRt *sf_swinit_crate_8014990C;
+    extern sint32 sf_swinit_zoom_80149B04;
+    extern struct SfSwVec sf_swinit_cratePos_801498FC;
+    extern struct SfSwObjData sf_swinit_objdata_80149830;
+    extern uint8 sf_swinit_msg_80127D70[];
+    extern struct SfSwObjectives *sf_swinit_objectives_8011699C;
+    extern sint32 sf_swinit_count_80116A5C;
+    extern struct SfSwObj *sf_swinit_info_80115CCC;
+    extern struct SfSwModelInfo *sf_swinit_models_80116B98;
+    extern sint16 sf_swinit_npcid_80116AAE;
+    extern sint16 sf_swinit_level_80130C88;
+    extern sint32 sf_swinit_innocents_8011698C;
+    extern uint16 sf_swinit_groups_80149AE4;
+    extern void *sf_swinit_npcname_80149804;
+    extern void *sf_swinit_npcname_80116934;
+    extern sint16 sf_swinit_dmgfx_80116A20;    extern struct SfSwTexAnim *sf_swinit_EGSDisplayInitTextureAnimation(sint32 *frames, sint32 *times, sint32 a, sint32 b, sint32 c);
+    extern void sf_swinit_npcSetLevelAlert(void);
+    extern void sf_swinit_InterfaceViralRadarInit(void);
+    extern void sf_swinit_SubwayFlashlightSetup(sint32 nearz, sint32 farz, sint32 a, sint32 b, sint32 c);
+    extern void sf_swinit_SaveObjectivesNTimersReinit(struct SfSwObjData *data, sint32 mode);
+    extern void sf_swinit_LevelObjectiveAdd(sint32 a, sint32 b);
+    extern void sf_swinit_SysExeTickQueueTimer(void (*cb)(), sint32 ticks, sint32 arg);
+    extern void sf_swinit_GameCamCheckScriptCamDoneCallback();
+    extern void sf_swinit_LevelAddingObjectiveInstruction();
+    extern void sf_swinit_SysStopSong(sint32 a, sint32 b);
+    extern void sf_swinit_DamageSetDamagedCallback(void (*cb)());
+    extern void sf_swinit_DamageSetDestroyedCallback(void (*cb)());
+    extern void sf_swinit_LevelSetEOLCallback(void (*cb)());
+    extern void sf_swinit_SetCallback8001746C(void (*cb)());
+    extern void sf_swinit_LevelSetObjectiveInstructionsCallback(void (*cb)());
+    extern void sf_swinit_NPCSetCopDeactivateCallback(void (*cb)());
+    extern void sf_swinit_cop_80066848();
+    extern void sf_swinit_UseSetSwitchCallback(void (*cb)());
+    extern void sf_swinit_UseSetComputerCallback(void (*cb)());
+    extern void sf_swinit_ObjectSetQuipObjectCallback(void (*cb)());
+    extern void sf_swinit_ObjectSetSpecialObjectCallback(void (*cb)());
+    extern void sf_swinit_ObjectSetSpecialAmbientCallback(void (*cb)());
+    extern void sf_swinit_SetLockedStringCallback(void (*cb)());
+    extern void sf_swinit_SetUseStringCallback(void (*cb)());
+    extern void sf_swinit_ObjectSetupCar(sint16 id);
+    extern void sf_swinit_SubwayBuildTrain(struct SfSwRt *rt);
+    extern uint8 sf_swinit_SysSoundIsThisRightQuip(sint16 level, sint32 quip, sint32 id);
+    extern sint16 sf_swinit_SubwayObjectiveResult(sint32 id);
+    extern struct SfSwRt *sf_swinit_ObjectMatchToRefID(sint16 id, sint32 type);
+    extern void sf_swinit_SubwayParkTrains(sint32 park);
+    extern void sf_swinit_ObjectUpdateAmbientObjectSetting(sint32 id, sint32 type);
+    extern void sf_swinit_SubwayTunnelZone();
+    extern void sf_swinit_cb_80147E48();
+    extern void sf_swinit_cb_80148168();
+    extern void sf_swinit_cb_801484CC();
+    extern void sf_swinit_cb_80148548();
+    extern void sf_swinit_cb_80148590();
+    extern void sf_swinit_cb_801485B8();
+    extern void sf_swinit_cb_8014860C();
+    extern void sf_swinit_cb_801487C4();
+    extern void sf_swinit_cb_801488C8();
+    extern void sf_swinit_cb_80148C98();
+    extern void sf_swinit_cb_80148DB4();
+    extern void sf_swinit_cb_801486DC();
+#define GOBJ_TYPE(i) ((i) == 666 ? 666 : sf_swinit_models_80116B98[sf_swinit_info_80115CCC[i].model].type)
+    struct SfSwRt *rt;
+    struct SfSwObj *info;
+    int i;
+    int type;
+    sint32 count;
+    int fogOut;
+    int fogIn;
+    int fog;
+    int bumped;
+    sint32 ref;
+    uint32 flags;
+
+    bumped = 0;
+    sf_swinit_animA_801498EC = sf_swinit_EGSDisplayInitTextureAnimation(&sf_swinit_animAFrames_80149808, sf_swinit_animATimes_8014980C, 4, 2, 0);
+    sf_swinit_animA_801498EC->unk09 = 0x20;
+    sf_swinit_animAOn_801498F4 = 1;
+    sf_swinit_animB_801498F0 = sf_swinit_EGSDisplayInitTextureAnimation(&sf_swinit_animBFrames_8014981C, sf_swinit_animBTimes_80149820, 4, 2, 0);
+    sf_swinit_animB_801498F0->unk09 = 0x20;
+    fogIn = -1;
+    sf_swinit_animBOn_801498F8 = 1;
+    sf_swinit_crate_8014990C = 0;
+    sf_swinit_zoom_80149B04 = -1;
+    sf_swinit_flags_80149910[0].npcDead = 0;
+    sf_swinit_flags_80149910[0].crateDead = 0;
+    sf_swinit_flags_80149910[0].switchUsed = 0;
+    sf_swinit_flags_80149910[0].agentMarked = 0;
+    sf_swinit_npcSetLevelAlert();
+    fogOut = -1;
+    sf_swinit_InterfaceViralRadarInit();
+    sf_swinit_SubwayFlashlightSetup(0x1680, 0x1680, 0x78, 0xD, 6);
+    sf_swinit_SaveObjectivesNTimersReinit(&sf_swinit_objdata_80149830, 0);
+    i = 0;
+    if (sf_swinit_objectives_8011699C->unk18 == 0) {
+        sf_swinit_LevelObjectiveAdd(0, -1);
+        sf_swinit_LevelObjectiveAdd(4, -1);
+        if (sf_swinit_objectives_8011699C != 0) {
+            sint32 j;
+            count = sf_swinit_objectives_8011699C->count;
+            for (j = i; j < count; j++) {
+                if (sf_swinit_objectives_8011699C != 0) {
+                    sf_swinit_objectives_8011699C->unk24 |= 1 << j;
+                }
+            }
+            if (sf_swinit_objectives_8011699C != 0) {
+                sf_swinit_objectives_8011699C->unk1C &= ~0x10;
+            }
+        }
+        sf_swinit_SysExeTickQueueTimer(sf_swinit_GameCamCheckScriptCamDoneCallback, 0x14, (sint32)sf_swinit_LevelAddingObjectiveInstruction);
+    }
+    sf_swinit_objdata_80149830.texts[4] = sf_swinit_msg_80127D70;
+    sf_swinit_SysStopSong(0, 0x18);
+    sf_swinit_DamageSetDamagedCallback(sf_swinit_cb_80147E48);
+    sf_swinit_DamageSetDestroyedCallback(sf_swinit_cb_80148168);
+    sf_swinit_LevelSetEOLCallback(sf_swinit_cb_801484CC);
+    sf_swinit_SetCallback8001746C(sf_swinit_cb_80148548);
+    sf_swinit_LevelSetObjectiveInstructionsCallback(
+        sf_swinit_objectives_8011699C == 0 || (!((flags = sf_swinit_objectives_8011699C->unk18) & 2) && !(sf_swinit_objectives_8011699C->unk18 & 8))
+            ? sf_swinit_cb_80148590 : 0);
+    sf_swinit_NPCSetCopDeactivateCallback(sf_swinit_cop_80066848);
+    sf_swinit_UseSetSwitchCallback(sf_swinit_cb_801485B8);
+    sf_swinit_UseSetComputerCallback(sf_swinit_cb_8014860C);
+    sf_swinit_ObjectSetQuipObjectCallback(sf_swinit_cb_801487C4);
+    sf_swinit_ObjectSetSpecialObjectCallback(sf_swinit_cb_801488C8);
+    sf_swinit_ObjectSetSpecialAmbientCallback(sf_swinit_SubwayTunnelZone);
+    sf_swinit_SetLockedStringCallback(sf_swinit_cb_80148C98);
+    sf_swinit_SetUseStringCallback(sf_swinit_cb_80148DB4);
+    for (i = 0; i < sf_swinit_count_80116A5C; i++) {
+        rt = sf_swinit_info_80115CCC[i].runtime;
+        type = GOBJ_TYPE(i);
+        if (type == 1) {
+            if (rt->id == sf_swinit_npcid_80116AAE && rt->healthInfo->health <= 0) {
+                sf_swinit_flags_80149910[0].npcDead |= 1;
+            }
+        } else if (type == 0x38) {
+            sf_swinit_ObjectSetupCar(i);
+        } else if (type == 0x2C && !bumped) {
+            bumped = 1;
+            rt->anim->model->unk14 += 0x20;
+        } else if (rt->npcState == 7 && sf_swinit_info_80115CCC[i].refId == -1) {
+            sf_swinit_SubwayBuildTrain(rt);
+        } else if (type == 0x1D || type == 0x7C) {
+            if (rt->flags0 & 0x20) {
+                sf_swinit_flags_80149910[0].switchUsed = 1;
+            }
+        } else if (type == 0x5D) {
+            if (sf_swinit_SysSoundIsThisRightQuip(sf_swinit_level_80130C88, 97, i) && ((info = &sf_swinit_info_80115CCC[(sint16)i])->flags24 & 0x20) &&
+                (sf_swinit_objectives_8011699C == 0 || !(sf_swinit_objectives_8011699C->completed & 1))) {
+                sf_swinit_SysExeTickQueueTimer(sf_swinit_cb_801486DC, 5, (sint32)sf_swinit_crate_8014990C);
+            }
+        } else if (type == 0x5F) {
+            ref = sf_swinit_info_80115CCC[i].refId;
+            if (ref != -1 && GOBJ_TYPE(ref) != 46 && ((info = &sf_swinit_info_80115CCC[(sint16)i])->flags24 & 0x20)) {
+                sf_swinit_flags_80149910[0].switchUsed = 1;
+            } else if (sf_swinit_info_80115CCC[i].pathStart == 5) {
+                sf_swinit_zoom_80149B04 = i;
+            }
+        } else if (type == 0x58) {
+            rt->anim->unk08 &= ~8;
+            rt->flags0 |= 0x20;
+        } else if (type == 5) {
+            sf_swinit_crate_8014990C = rt;
+            rt->flags0 |= 8;
+            sf_swinit_cratePos_801498FC.x = sf_swinit_crate_8014990C->anim->frame->pos[0];
+            sf_swinit_cratePos_801498FC.y = sf_swinit_crate_8014990C->anim->frame->pos[1];
+            sf_swinit_cratePos_801498FC.z = sf_swinit_crate_8014990C->anim->frame->pos[2];
+            sf_swinit_cratePos_801498FC.y = -sf_swinit_cratePos_801498FC.y;
+            if (sf_swinit_crate_8014990C->healthInfo->health <= 0) {
+                sf_swinit_flags_80149910[0].crateDead = 1;
+            }
+        } else if (type == 46) {
+            if (sf_swinit_SubwayObjectiveResult(i) == 1 && sf_swinit_ObjectMatchToRefID(i, 53)->healthInfo->health <= 0) {
+                sf_swinit_innocents_8011698C++;
+            }
+        } else if (type == 0x73) {
+            if (sf_swinit_info_80115CCC[i].pathStart == 1) {
+                fogIn = i;
+            } else {
+                fogOut = i;
+            }
+        }
+    }
+    rt = sf_swinit_info_80115CCC[sf_swinit_groups_80149AE4].runtime;
+    if (rt != 0 && (rt->flags0 & 8)) {
+        sf_swinit_SubwayParkTrains(1);
+    }
+    if (fogIn != -1 && fogOut != -1) {
+        if (!((info = &sf_swinit_info_80115CCC[(sint16)fogOut])->flags24 & 0x20)) {
+            fog = fogIn;
+        } else {
+            fog = fogOut;
+        }
+        sf_swinit_ObjectUpdateAmbientObjectSetting(fog, 0x73);
+        sf_swinit_SubwayTunnelZone((sint16)fog, 0x73);
+    }
+    if (sf_swinit_npcid_80116AAE != -1) {
+        if (sf_swinit_info_80115CCC[sf_swinit_npcid_80116AAE].runtime->npcState == 2) {
+            sf_swinit_npcname_80116934 = sf_swinit_npcname_80149804;
+            sf_swinit_info_80115CCC[sf_swinit_npcid_80116AAE].runtime->npc->nameMsgId = 0x5A;
+        }
+    }
+    sf_swinit_dmgfx_80116A20 = 11;
+#undef GOBJ_TYPE
+}

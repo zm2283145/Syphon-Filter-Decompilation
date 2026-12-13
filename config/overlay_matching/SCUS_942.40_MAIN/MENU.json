@@ -2408,6 +2408,210 @@
       ]
     },
     {
+      "name": "MenuReadPad",
+      "guest_name": "sf_MenuReadPad",
+      "address": "0x80142950",
+      "size": 2472,
+      "target_sha256": "9ae440fb546479246fbd59aab363bf6fc461768b518e80498cda591e659d787b",
+      "native_source": "src/recovered/overlay_menu_counterparts.c",
+      "native_body_sha256": "02b1c01f95570e0526bd370cd37726209d37e67ec127de60271cb32f9e6d0b96",
+      "guest_source": "src/xport/overlays/menu/counterparts.c",
+      "guest_body_sha256": "e033444bcc371e1e35f3b5841441913776ae2a9bdae4a036156173a38d5831ee",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_mpad_tick_801169A4",
+          "address": "0x801169a4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_mpad_wait_80146290",
+          "address": "0x80146290",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_mpad_prompt_80145D5C",
+          "address": "0x80145d5c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_mpad_held_801463FC",
+          "address": "0x801463fc",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_mpad_ticks_801463FE",
+          "address": "0x801463fe",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_mpad_count_80146400",
+          "address": "0x80146400",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_mpad_delay_80146402",
+          "address": "0x80146402",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_mpad_step_80146404",
+          "address": "0x80146404",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_mpad_lastdir_801463F8",
+          "address": "0x801463f8",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_mpad_menu_8014629C",
+          "address": "0x8014629c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_mpad_cursor_80145DA4",
+          "address": "0x80145da4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_mpad_depth_801462A0",
+          "address": "0x801462a0",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_mpad_move_8013DD44",
+          "address": "0x8013dd44",
+          "size": 56,
+          "access_width": 4
+        },
+        {
+          "name": "sf_mpad_select_801462EC",
+          "address": "0x801462ec",
+          "size": 56,
+          "access_width": 4
+        },
+        {
+          "name": "sf_mpad_codes_801463BC",
+          "address": "0x801463bc",
+          "size": 16,
+          "access_width": 2
+        },
+        {
+          "name": "sf_mpad_srcx_8011658C",
+          "address": "0x8011658c",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_mpad_srcy_8011658E",
+          "address": "0x8011658e",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_mpad_originx_8012C7B0",
+          "address": "0x8012c7b0",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_mpad_originy_8012C7B2",
+          "address": "0x8012c7b2",
+          "size": 2,
+          "access_width": 2
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "sf_mpad_EGSDeviceControllerRead",
+          "address": "0x800d84e8"
+        },
+        {
+          "name": "SysPlaySong",
+          "address": "0x8006bc98"
+        },
+        {
+          "name": "MenuShowMessage",
+          "address": "0x8013f188"
+        },
+        {
+          "name": "MenuClose",
+          "address": "0x80145418"
+        },
+        {
+          "name": "MenuPopMenu",
+          "address": "0x8013f020"
+        },
+        {
+          "name": "MenuDisableCheat",
+          "address": "0x80141590"
+        },
+        {
+          "name": "MenuEnableCheat",
+          "address": "0x801414a0"
+        },
+        {
+          "name": "MenuAdjustAudioOption",
+          "address": "0x80141a98"
+        },
+        {
+          "name": "MenuSetListCursor",
+          "address": "0x801406cc"
+        },
+        {
+          "name": "MenuMainSelect",
+          "address": "0x8013f714"
+        },
+        {
+          "name": "MenuSwitchTo",
+          "address": "0x8013ec60"
+        },
+        {
+          "name": "MenuJoyMapHandleInput",
+          "address": "0x80141e88"
+        },
+        {
+          "name": "MenuSelectBriefingObjective",
+          "address": "0x8014057c"
+        },
+        {
+          "name": "MenuApplyCheatCode",
+          "address": "0x80142790"
+        }
+      ],
+      "rodata": {
+        "address": "0x8013deac",
+        "size": 68,
+        "target_sha256": "601a10b9c741d6019efa306e4ac52e66c9872d361e8ce4611c2c72bebcc1e2e9",
+        "unowned_alignment_pad": {
+          "bytes": 4,
+          "reason": "The 17 destinations occupy 68 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump table."
+        }
+      },
+      "inline_helpers": [
+        {
+          "name": "BitTest",
+          "native_body_sha256": "5115a2027746806f8c1f82a9aba6e05427f376c3698fcc9091f1edd90312a1c5",
+          "guest_body_sha256": "4d4ed221c8b25380f346bbe6b705f2948d57069ced1e38579349b60da3625a1e"
+        }
+      ]
+    },
+    {
       "name": "MenuLoadWeaponDescriptions",
       "guest_name": "sf_MenuLoadWeaponDescriptions",
       "address": "0x801432f8",
