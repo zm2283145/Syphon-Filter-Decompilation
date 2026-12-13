@@ -5,9 +5,81 @@
  * Bodies bind PS1 addresses directly, so they build only for PS1 matching. Original translation
  * unit, types and most names are unknown: prototype MAP names are used where the prototype has one,
  * other names are authored. */
-#include "sf/overlay_title.h"
+#include "sf/overlay_title_us.h"
 
 #ifdef SF_PS1_MATCHING
+/* TITLE 0x80149328; indexed RGB updates follow MrSapps/UnfilteredSyphon 76bbd940. */
+void TitleUpdateCardMenuSprites(void)
+{
+    extern int32_t sf_title_card_selection;
+    extern int32_t sf_title_card_result;
+    extern uint8_t sf_title_card_menu_visible;
+    extern uint32_t sf_title_card_menu_age;
+    extern struct SfTitleSprite sf_title_card_menu_sprites[4];
+    extern int32_t sf_title_card_next_mode;
+    extern uint32_t sf_title_saved_options[9];
+    extern uint32_t sf_title_live_options[9];
+    extern void TitleStopMovieSprites(void);
+    extern void TitleCardShutdown(void);
+    extern void JoystickSetFlightControls(int32_t);
+    struct SfTitleRGB c;
+    int32_t i;
+
+    if (sf_title_card_selection == 1 && sf_title_card_result != 0)
+        sf_title_card_selection = 0;
+    if (sf_title_card_menu_visible) {
+        for (i = 0; i < 4; ++i) {
+            TitleSpriteGetRGB(&c, &sf_title_card_menu_sprites[i]);
+            if ((i == 1 && sf_title_card_result != 0) ||
+                (i == 3 && sf_title_card_result != 7) ||
+                sf_title_card_menu_age >= 629) {
+                if (!c.r)
+                    continue;
+                if (c.r >= 11)
+                    c.r -= 10;
+                else
+                    c.r = 0;
+                c.g = c.b = c.r;
+                TitleSpritePutRGB(&sf_title_card_menu_sprites[i], &c);
+                continue;
+            } else if (i == sf_title_card_selection) {
+                if (c.r == 200)
+                    continue;
+                if (c.r < 190)
+                    c.r += 10;
+                else
+                    c.r = 200;
+                c.g = c.b = c.r;
+                TitleSpritePutRGB(&sf_title_card_menu_sprites[i], &c);
+                continue;
+            } else {
+                if (c.r == 70)
+                    continue;
+                if (c.r >= 81)
+                    c.r -= 10;
+                else if (c.r < 60)
+                    c.r += 10;
+                else
+                    c.r = 70;
+            }
+            c.g = c.b = c.r;
+            TitleSpritePutRGB(&sf_title_card_menu_sprites[i], &c);
+        }
+    } else {
+        uint32_t *dst, *src;
+        TitleStopMovieSprites();
+        TitleCardShutdown();
+        sf_title_card_next_mode = 11;
+        i = 0;
+        dst = sf_title_live_options;
+        src = sf_title_saved_options;
+        do {
+            *dst++ = *src++;
+        } while (++i < 9);
+        JoystickSetFlightControls(1);
+    }
+}
+
 /* TITLE 0x80147F28; see CardOverwriteAnswered in MrSapps/UnfilteredSyphon 76bbd940. */
 void TitleWriteSaveSlot(int32_t confirmed)
 {

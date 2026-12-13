@@ -602,7 +602,22 @@ existing `TitleCreateCardFileConfirm` bindings without additional credit.
 Separate hold: `TitleDisplaySlotTimes` at `0x801491B8` matches with an
 eight-byte local buffer, but `%d:%02d` needs nine bytes including NUL
 starting at 720,000,000 ticks. The save accessor returns a full word.
-Do not credit without a proven input bound or a safe matching draft.
+The increment in `src/xport/game_main.c` has no cap, and the restore in
+`src/recovered/counterpart_matches.c` checks sums but copies the full
+word. The buffer starts at `sp+16` and the first saved register is at
+`sp+24`. Do not credit without a proven input bound or a safe matching draft.
+
+## US TITLE card-menu sprites
+
+`TitleUpdateCardMenuSprites` (`0x80149328` to `0x8014952C` exclusive,
+516 B) is referenced at `0x80146C78`. The round 276 draft uses the
+indexed RGB accessors and branch-local writes from MrSapps/UnfilteredSyphon
+`76bbd940`, `src/title/title.c`, with permission. The US-specific header
+keeps the existing regional context unchanged. The helpers are inlined,
+not separate functions for credit. `src/xport/game_batch119.c` confirms
+four 44-byte sprites, RGB at offsets 20–22, the frame threshold of 629,
+and the nine-word controller map restored on exit. The open flag and
+frame counter belong to resident MOVIE; neither adds Data or MOVIE credit.
 
 ## Deferred header batch (do once, at a session end)
 

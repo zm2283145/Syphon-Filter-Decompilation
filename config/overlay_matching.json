@@ -16198,8 +16198,8 @@
         "input": "analysis/retail-1.0/extracted/BIN/TITLE.OVL",
         "file_sha256": "c91916ff1e12b6abfad1fa7ba5bc266df45140dc306677f93fc643f48fab1cb0",
         "load_address": "0x80146630",
-        "header": "include/sf/overlay_title.h",
-        "header_sha256": "842ee9d088b905c0f5bc95c6a1f6a2091ccb9b073aab865674500166a80b919f",
+        "header": "include/sf/overlay_title_us.h",
+        "header_sha256": "89bd18be938ba4dcdc5e4a9acaad446c93a1459416b1a6bbbfcd2bb41809b36d",
         "functions": [
           {
             "name": "TitleSetupCardScreen",
@@ -16937,6 +16937,84 @@
               {
                 "name": "sf_title_func_80148230",
                 "address": "0x80148230"
+              }
+            ]
+          },
+          {
+            "name": "TitleUpdateCardMenuSprites",
+            "guest_name": "sf_TitleUpdateCardMenuSprites",
+            "address": "0x80149328",
+            "size": 516,
+            "target_sha256": "a3cd9934e1f994b67f5ae9cda7ada41202702083d55c64f8afe94e4e76e4b9f2",
+            "native_source": "src/recovered/overlay_title_counterparts.c",
+            "native_body_sha256": "2e1a6f28e92c719fe41327dca7bc9382f1ea978f52f7d106c4a45e91e2a85ef3",
+            "guest_source": "src/xport/overlays/title/counterparts.c",
+            "guest_body_sha256": "cdf50b472c9dd5abeda982399630b9bf5c6d0ac0c7d08301d933f3e48455eea4",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_title_card_selection",
+                "address": "0x8014a8f0",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_card_result",
+                "address": "0x8014a818",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_card_menu_visible",
+                "address": "0x80141a20",
+                "size": 1,
+                "access_width": 1
+              },
+              {
+                "name": "sf_title_card_menu_age",
+                "address": "0x80141a24",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_card_menu_sprites",
+                "address": "0x8014b4f0",
+                "size": 176,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_card_next_mode",
+                "address": "0x8014a8b0",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_saved_options",
+                "address": "0x8014a900",
+                "size": 36,
+                "access_width": 4
+              },
+              {
+                "name": "sf_title_live_options",
+                "address": "0x8010baf4",
+                "size": 36,
+                "access_width": 4
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "TitleStopMovieSprites",
+                "address": "0x801486a8"
+              },
+              {
+                "name": "TitleCardShutdown",
+                "address": "0x80147a70"
+              },
+              {
+                "name": "JoystickSetFlightControls",
+                "address": "0x80039708"
               }
             ]
           },
