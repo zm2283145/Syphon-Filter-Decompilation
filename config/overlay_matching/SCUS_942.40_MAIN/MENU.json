@@ -232,6 +232,93 @@
       "external_functions": []
     },
     {
+      "name": "MenuPulseHighlight",
+      "guest_name": "sf_MenuPulseHighlight",
+      "address": "0x8013e664",
+      "size": 836,
+      "target_sha256": "3d04869c068661e68bd90026f60ca82b4970c64bf3f1c21934157881cd1b67e6",
+      "native_source": "src/recovered/overlay_menu_counterparts.c",
+      "native_body_sha256": "aa96918a63905d324f13118b79b310291e4f21023e14e708fb6636f6683d9653",
+      "guest_source": "src/xport/overlays/menu/counterparts.c",
+      "guest_body_sha256": "2030ac63c5aeb16ae48b49be7293679ff9e02401f95f873201bf11c35232f9f9",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_mpulse_cursor_80145DA4",
+          "address": "0x80145da4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_mpulse_tick_801169A4",
+          "address": "0x801169a4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_mpulse_pairs_80146488",
+          "address": "0x80146488",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_mpulse_quad_80146484",
+          "address": "0x80146484",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_mpulse_level_80130C88",
+          "address": "0x80130c88",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_mpulse_items_80145DB4",
+          "address": "0x80145db4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_mpulse_text_8014640A",
+          "address": "0x8014640a",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_mpulse_maps_801460E0",
+          "address": "0x801460e0",
+          "size": 80,
+          "access_width": 4
+        },
+        {
+          "name": "sf_mpulse_none_801460DC",
+          "address": "0x801460dc",
+          "size": 4,
+          "access_width": 1
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "sf_mpulse_rcos",
+          "address": "0x800ea474"
+        },
+        {
+          "name": "sf_mpulse_InterfacePlaceQuad",
+          "address": "0x8003b138"
+        }
+      ],
+      "inline_helpers": [
+        {
+          "name": "MenuBlendColour",
+          "native_body_sha256": "37d0835d7cb16ea0c22cf993034a7f8775e758f94dabdda835f6039bccf8f5fe",
+          "guest_body_sha256": "4b5eb273e4656855244916890e1c41f684b2142906201d59d62c305344e89b1c"
+        }
+      ]
+    },
+    {
       "name": "MenuSetScaledFrameBounds",
       "guest_name": "sf_MenuSetScaledFrameBounds",
       "address": "0x8013eb30",

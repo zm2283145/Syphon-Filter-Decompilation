@@ -3328,3 +3328,67 @@ void sf_MenuMapRefresh(sint32 cursor)
 #undef SF_MM_LOC
 #undef SF_MM_ON_MAP
 }
+
+/* Prototype menu.c static inline MenuBlendColour (MrSapps/UnfilteredSyphon menu.c, orientation): blends two 0x00BBGGRR colours with a cosine pulse on the system tick. Inline only (emits no code of its own); supplied to the MenuPulseHighlight row through "inline_helpers". */
+static inline uint32 sf_MenuBlendColour(uint32 a, uint32 b)
+{
+    extern sint32 sf_mpulse_rcos(sint32 a);
+    extern uint32 sf_mpulse_tick_801169A4;
+    uint8 out[4];
+    sint32 t;
+    sint32 i;
+
+    t = (sf_mpulse_rcos(sf_mpulse_tick_801169A4 << 8) + 0x1000) >> 5;
+    out[3] = 0;
+    for (i = 0; i < 3; i++) {
+        out[i] = (t * ((uint8 *)&a)[i] + (0x100 - t) * ((uint8 *)&b)[i]) >> 8;
+    }
+    return *(uint32 *)out;
+}
+
+/* MENU 0x8013E664; authored name; prototype counterpart func_801387B0 (MrSapps/UnfilteredSyphon menu.c, orientation; retail decides). Map/objective highlight pulse: with a selected objective, pulses the colour of its marker quad pair and of the player quad (three expansions of the inline MenuBlendColour, as retail) and, when the marker is placed, re-places it with a size that cycles with the tick; otherwise pulses the player quad only. Clean C with the prototype inline helper. */
+void sf_MenuPulseHighlight(void)
+{
+    struct SfMpQuad { uint32 tag; uint8 pad04[8]; uint32 rgbc; uint8 pad10[20]; };
+    struct SfMpPair { struct SfMpQuad q[2]; };
+    struct SfMpItem { sint16 *text; uint8 pad04[8]; };
+    struct SfMpLoc { uint8 pad00[2]; sint8 x; sint8 y; };
+    extern sint32 sf_mpulse_cursor_80145DA4;
+    extern uint32 sf_mpulse_tick_801169A4;
+    extern struct SfMpPair *sf_mpulse_pairs_80146488;
+    extern struct SfMpQuad *sf_mpulse_quad_80146484;
+    extern sint16 sf_mpulse_level_80130C88;
+    extern struct SfMpItem sf_mpulse_items_80145DB4[];
+    extern sint16 sf_mpulse_text_8014640A[];
+    extern struct SfMpLoc *sf_mpulse_maps_801460E0[20];
+    extern struct SfMpLoc sf_mpulse_none_801460DC;
+    extern sint32 sf_mpulse_rcos(sint32 a);
+    extern void sf_mpulse_InterfacePlaceQuad(void *pair, sint32 xy, sint32 w, sint32 h);
+    struct SfMpLoc *loc;
+    sint32 size;
+    sint32 xy;
+
+    if (sf_mpulse_cursor_80145DA4 > 0) {
+        sf_mpulse_pairs_80146488[sf_mpulse_cursor_80145DA4 - 1].q[0].rgbc = sf_MenuBlendColour(0x5C5CFF, 0xFFFF) | 0x28000000;
+        sf_mpulse_quad_80146484->rgbc = sf_MenuBlendColour(0xA4A45C, 0xC05C00) | 0x28000000;
+        if (sf_mpulse_cursor_80145DA4 != 0) {
+            loc = sf_mpulse_maps_801460E0[sf_mpulse_level_80130C88]
+                + (sf_mpulse_items_80145DB4[sf_mpulse_cursor_80145DA4].text - sf_mpulse_text_8014640A) / 2;
+        } else {
+            loc = &sf_mpulse_none_801460DC;
+        }
+        if (sf_mpulse_pairs_80146488[sf_mpulse_cursor_80145DA4 - 1].q[0].tag != 0) {
+            xy = ((loc->x - 57) & 0xFFFF) | ((loc->y - 5) << 16);
+            size = (sf_mpulse_tick_801169A4 >> 1) & 3;
+            if (size >= 2) {
+                size = 5 - size;
+            } else {
+                size = size + 1;
+            }
+            sf_mpulse_InterfacePlaceQuad(&sf_mpulse_pairs_80146488[sf_mpulse_cursor_80145DA4 - 1],
+                xy, size, size);
+        }
+        return;
+    }
+    sf_mpulse_quad_80146484->rgbc = sf_MenuBlendColour(0x5CFFFF, 0x5CFF) | 0x28000000;
+}
