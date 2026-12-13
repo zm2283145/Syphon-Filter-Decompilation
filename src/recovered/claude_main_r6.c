@@ -89,3 +89,49 @@ void GetVoiceVolume(uint32_t vab, int16_t prog, int16_t tone, int16_t vol, int16
 }
 #endif
 
+/* 0x800848D4: sub_800848D4 (prototype MAP name TextSpriteInitialize; the address name is kept for its matched callers; UnfilteredSyphon text.c). Initialises count 44-byte text glyph sprites (attribute, 8-pixel height, texture page 13, CLUT 0x300/0x1E3, unit scale, cleared links) and marks each semi-transparent through EGSTextureSetSpriteTransparency. Walking the byte pointer parameter itself (no typed local copy) gives retail's 48-byte frame without the upstream draft's unused local. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in. */
+#ifdef SF_PS1_MATCHING
+void sub_800848D4(uint8_t *spritesPtr, int32_t count)
+{
+    typedef struct SfTsChar {
+        uint32_t attribute;
+        uint8_t pad04[6];
+        int16_t h;
+        int16_t tpage;
+        uint8_t pad0e[2];
+        int16_t cx;
+        int16_t cy;
+        uint8_t r;
+        uint8_t g;
+        uint8_t b;
+        uint8_t pad17;
+        int16_t mx;
+        int16_t my;
+        int16_t scalex;
+        int16_t scaley;
+        int32_t rotate;
+        int32_t unk24;
+        int32_t unk28;
+    } SfTsChar;
+
+    for (count--; count != -1; count--) {
+        ((SfTsChar *)spritesPtr)->attribute = 0x1000000;
+        ((SfTsChar *)spritesPtr)->h = 8;
+        ((SfTsChar *)spritesPtr)->tpage = 0xD;
+        ((SfTsChar *)spritesPtr)->cx = 0x300;
+        ((SfTsChar *)spritesPtr)->mx = 0;
+        ((SfTsChar *)spritesPtr)->my = 0;
+        ((SfTsChar *)spritesPtr)->cy = 0x1E3;
+        ((SfTsChar *)spritesPtr)->r = 0;
+        ((SfTsChar *)spritesPtr)->g = 0;
+        ((SfTsChar *)spritesPtr)->b = 0;
+        ((SfTsChar *)spritesPtr)->rotate = 0;
+        ((SfTsChar *)spritesPtr)->scalex = 0x1000;
+        ((SfTsChar *)spritesPtr)->scaley = 0x1000;
+        ((SfTsChar *)spritesPtr)->unk24 = 0;
+        ((SfTsChar *)spritesPtr)->unk28 = 0;
+        EGSTextureSetSpriteTransparency((SfSprite *)spritesPtr, 1);
+        spritesPtr += sizeof(SfTsChar);
+    }
+}
+#endif

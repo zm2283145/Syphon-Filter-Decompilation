@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "4a56d4a49ddee3bdda1fee91f1977d088670ad073046ffc2f8e92b884ebd694c",
+  "source_digest": "d0e83a6ede4a58185e01aaf287989cf686270aa8a8b1366aae2712e301789fa7",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -24374,12 +24374,45 @@
       "compiled_sha256": "9f58c5ad2284bd6ee894bdb6c88fce0f52e27c8482387378b645a251efc17d3f",
       "exact": true,
       "hand_written_assembly": true
+    },
+    {
+      "name": "LOSSetupGTEBoth",
+      "source_path": "src/asm/los_setup_gte_both.s",
+      "compiler": "gnu-as",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-march=r3000",
+        "-mabi=32",
+        "-EL",
+        "-no-pad-sections"
+      ],
+      "address": "0x80077DB0",
+      "target_size": 496,
+      "compiled_size": 496,
+      "compiled_sha256": "38de047eb26f0757b9259c8df18705ad25f2bedddd0afd8f6bce45cb027cc884",
+      "exact": true,
+      "hand_written_assembly": true
+    },
+    {
+      "name": "sub_800848D4",
+      "source_path": "src/recovered/claude_main_r6.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800848D4",
+      "target_size": 196,
+      "compiled_size": 196,
+      "compiled_sha256": "377e9484e9bb35805642370376e051d03a87cad9e05551120f7fa978d96da885",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "4a56d4a49ddee3bdda1fee91f1977d088670ad073046ffc2f8e92b884ebd694c",
+    "source_digest": "d0e83a6ede4a58185e01aaf287989cf686270aa8a8b1366aae2712e301789fa7",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
