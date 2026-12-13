@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 79.39966,
+    "fuzzy_match_percent": 80.09399,
     "total_code": "1021420",
-    "matched_code": "811004",
-    "matched_code_percent": 79.39966,
+    "matched_code": "818096",
+    "matched_code_percent": 80.09399,
     "total_data": "153632",
     "matched_data": "153536",
     "matched_data_percent": 99.93751,
-    "total_functions": 2861,
-    "matched_functions": 2691,
-    "matched_functions_percent": 94.05802,
-    "total_units": 2974
+    "total_functions": 2864,
+    "matched_functions": 2702,
+    "matched_functions_percent": 94.343575,
+    "total_units": 2980
   },
   "units": [
     {
@@ -14284,9 +14284,48 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_80031488",
+      "name": "core/sub_80031488",
       "measures": {
-        "total_code": "1168",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "976",
+        "matched_code": "976",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "976",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "sub_80031488",
+          "size": "976",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/claude_main_r12.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_80031858",
+      "measures": {
+        "total_code": "192",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -14295,14 +14334,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "1168",
+          "size": "192",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_80031488",
-          "size": "1168",
+          "name": "unidentified_code_80031858",
+          "size": "192",
           "metadata": {},
           "address": "0"
         }
@@ -17913,11 +17952,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_8003C0B0",
+      "name": "core/sub_8003C0B0",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "1640",
+        "matched_code": "1640",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -17925,6 +17969,7 @@
         {
           "name": ".text",
           "size": "1640",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -17932,13 +17977,14 @@
         {
           "name": "sub_8003C0B0",
           "size": "1640",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/recovered/claude_main_r12_forced.c",
         "progress_categories": [
           "core"
         ]
@@ -18486,16 +18532,16 @@
     {
       "name": "core/__unrecovered_range_8003DB64",
       "measures": {
-        "total_code": "2940",
+        "total_code": "1904",
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "2940",
+          "size": "1904",
           "metadata": {}
         }
       ],
@@ -18505,17 +18551,50 @@
           "size": "1904",
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_8003E2D4",
-          "size": "1036",
-          "metadata": {},
-          "address": "1904"
         }
       ],
       "metadata": {
         "complete": false,
         "source_path": "src/xport",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/sub_8003E2D4",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "1036",
+        "matched_code": "1036",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1036",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "sub_8003E2D4",
+          "size": "1036",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/claude_main_r12_forced.c",
         "progress_categories": [
           "core"
         ]
@@ -18749,18 +18828,24 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_8003F4B0",
+      "name": "core/sub_8003F4B0",
       "measures": {
-        "total_code": "1628",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "388",
+        "matched_code": "388",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "1628",
+          "size": "388",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -18768,14 +18853,41 @@
         {
           "name": "sub_8003F4B0",
           "size": "388",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/claude_main_r12.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_8003F634",
+      "measures": {
+        "total_code": "1240",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1240",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_8003F634",
           "size": "1240",
           "metadata": {},
-          "address": "388"
+          "address": "0"
         }
       ],
       "metadata": {
@@ -19723,18 +19835,24 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800410D0",
+      "name": "core/sub_800410D0",
       "measures": {
-        "total_code": "8124",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "1888",
+        "matched_code": "1888",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 3,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "8124",
+          "size": "1888",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -19742,20 +19860,47 @@
         {
           "name": "sub_800410D0",
           "size": "1888",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/claude_main_r12_forced.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_80041830",
+      "measures": {
+        "total_code": "6236",
+        "matched_data_percent": 100.0,
+        "total_functions": 2,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "6236",
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "sub_80041830",
           "size": "3696",
           "metadata": {},
-          "address": "1888"
+          "address": "0"
         },
         {
           "name": "sub_800426A0",
           "size": "2540",
           "metadata": {},
-          "address": "5584"
+          "address": "3696"
         }
       ],
       "metadata": {
@@ -29961,11 +30106,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_80065FA0",
+      "name": "core/NPCDeactivate",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "1032",
+        "matched_code": "1032",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -29973,20 +30123,22 @@
         {
           "name": ".text",
           "size": "1032",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_80065FA0",
+          "name": "NPCDeactivate",
           "size": "1032",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/recovered/claude_main_r11.c",
         "progress_categories": [
           "core"
         ]
@@ -33691,11 +33843,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_8006D708",
+      "name": "core/sub_8006D708",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "792",
+        "matched_code": "792",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -33703,6 +33860,7 @@
         {
           "name": ".text",
           "size": "792",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -33710,13 +33868,14 @@
         {
           "name": "sub_8006D708",
           "size": "792",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/recovered/claude_main_r12.c",
         "progress_categories": [
           "core"
         ]
@@ -34457,9 +34616,48 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_8006ED44",
+      "name": "core/sub_8006ED44",
       "measures": {
-        "total_code": "2772",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "1348",
+        "matched_code": "1348",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1348",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "sub_8006ED44",
+          "size": "1348",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/claude_main_r12.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_8006F288",
+      "measures": {
+        "total_code": "1424",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -34468,14 +34666,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "2772",
+          "size": "1424",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_8006ED44",
-          "size": "2772",
+          "name": "unidentified_code_8006F288",
+          "size": "1424",
           "metadata": {},
           "address": "0"
         }
@@ -44288,11 +44486,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_8008E5D4",
+      "name": "core/sub_8008E5D4",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "400",
+        "matched_code": "400",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -44300,20 +44503,22 @@
         {
           "name": ".text",
           "size": "400",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_8008E5D4",
+          "name": "sub_8008E5D4",
           "size": "400",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/recovered/claude_main_r12.c",
         "progress_categories": [
           "core"
         ]
@@ -44361,7 +44566,7 @@
     {
       "name": "core/__unrecovered_range_8008EDEC",
       "measures": {
-        "total_code": "2936",
+        "total_code": "2756",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -44370,14 +44575,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "2936",
+          "size": "2756",
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "sub_8008EDEC",
-          "size": "2936",
+          "size": "2756",
           "metadata": {},
           "address": "0"
         }
@@ -44385,6 +44590,45 @@
       "metadata": {
         "complete": false,
         "source_path": "src/xport",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/sub_8008F8B0",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "180",
+        "matched_code": "180",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "180",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "sub_8008F8B0",
+          "size": "180",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/claude_main_r12.c",
         "progress_categories": [
           "core"
         ]
@@ -45327,32 +45571,78 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_80092834",
+      "name": "core/iSaveCreateContinue",
       "measures": {
-        "total_code": "1988",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "1288",
+        "matched_code": "1288",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "1988",
+          "size": "1288",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_80092834",
-          "size": "1988",
+          "name": "iSaveCreateContinue",
+          "size": "1288",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/recovered/claude_main_r12.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/SaveRestoreContinue",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "700",
+        "matched_code": "700",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "700",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SaveRestoreContinue",
+          "size": "700",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/claude_main_r12.c",
         "progress_categories": [
           "core"
         ]
@@ -45593,11 +45883,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800937DC",
+      "name": "core/sub_800937DC",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "240",
+        "matched_code": "240",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -45605,6 +45900,7 @@
         {
           "name": ".text",
           "size": "240",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
@@ -45612,13 +45908,14 @@
         {
           "name": "sub_800937DC",
           "size": "240",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/recovered/claude_main_r12.c",
         "progress_categories": [
           "core"
         ]
@@ -107857,79 +108154,32 @@
       }
     },
     {
-      "name": "overlays/PARK2/code_0/Park2UpdateFlameJets",
+      "name": "overlays/PARK2/code_0/unknown_80147A8C",
       "measures": {
-        "fuzzy_match_percent": 100.0,
-        "total_code": "2496",
-        "matched_code": "2496",
-        "matched_code_percent": 100.0,
+        "total_code": "4816",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 1,
-        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "2496",
-          "fuzzy_match_percent": 100.0,
+          "size": "4816",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "Park2UpdateFlameJets",
-          "size": "2496",
-          "fuzzy_match_percent": 100.0,
+          "name": "__unrecovered_code_range_PARK2_80147A8C",
+          "size": "4816",
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/recovered/overlay_park2_counterparts.c",
-        "progress_categories": [
-          "overlays",
-          "overlay_park2"
-        ]
-      }
-    },
-    {
-      "name": "overlays/PARK2/code_0/Park2FireFlameSegment",
-      "measures": {
-        "fuzzy_match_percent": 100.0,
-        "total_code": "2320",
-        "matched_code": "2320",
-        "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
-        "total_functions": 1,
-        "matched_functions": 1,
-        "matched_functions_percent": 100.0,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".text",
-          "size": "2320",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {}
-        }
-      ],
-      "functions": [
-        {
-          "name": "Park2FireFlameSegment",
-          "size": "2320",
-          "fuzzy_match_percent": 100.0,
-          "metadata": {},
-          "address": "0"
-        }
-      ],
-      "metadata": {
-        "complete": false,
-        "source_path": "src/recovered/overlay_park2_counterparts.c",
+        "source_path": "src/xport",
         "progress_categories": [
           "overlays",
           "overlay_park2"
@@ -111436,6 +111686,7 @@
         "complete": false,
         "source_path": "src/data/data_rdata_80010000.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -111464,6 +111715,7 @@
         "complete": false,
         "source_path": "src/data/egs_math_identity.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -111492,6 +111744,7 @@
         "complete": false,
         "source_path": "src/data/data_rdata_8001392_c.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -111520,6 +111773,7 @@
         "complete": false,
         "source_path": "src/data/egs_math_vectors.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -111548,6 +111802,7 @@
         "complete": false,
         "source_path": "src/data/data_rdata_8001397_c.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -111576,6 +111831,7 @@
         "complete": false,
         "source_path": "src/data/data_data_801028_a4.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -111604,6 +111860,7 @@
         "complete": false,
         "source_path": "src/data/physics_boxes.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -111632,6 +111889,7 @@
         "complete": false,
         "source_path": "src/data/data_data_80103_f94.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -111660,6 +111918,7 @@
         "complete": false,
         "source_path": "src/data/seq_auto_target.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -111688,6 +111947,7 @@
         "complete": false,
         "source_path": "src/data/data_data_8010438_c.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -111716,6 +111976,7 @@
         "complete": false,
         "source_path": "src/data/seq_kneel.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -111744,6 +112005,7 @@
         "complete": false,
         "source_path": "src/data/data_data_80104_ca4.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -111772,6 +112034,7 @@
         "complete": false,
         "source_path": "src/data/seq_kneel_rel.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -111800,6 +112063,7 @@
         "complete": false,
         "source_path": "src/data/seq_cwkn_transition.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -111828,6 +112092,7 @@
         "complete": false,
         "source_path": "src/data/data_data_80104_eb4.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -111856,6 +112121,7 @@
         "complete": false,
         "source_path": "src/data/seq_death_fall.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -111884,6 +112150,7 @@
         "complete": false,
         "source_path": "src/data/data_data_80105_d24.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -111912,6 +112179,7 @@
         "complete": false,
         "source_path": "src/data/seq_death_headshot.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -111940,6 +112208,7 @@
         "complete": false,
         "source_path": "src/data/seq_death_electrocute.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -111968,6 +112237,7 @@
         "complete": false,
         "source_path": "src/data/seq_death_resurrect.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -111996,6 +112266,7 @@
         "complete": false,
         "source_path": "src/data/data_data_801061_a4.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112024,6 +112295,7 @@
         "complete": false,
         "source_path": "src/data/seq_change_weapon.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112052,6 +112324,7 @@
         "complete": false,
         "source_path": "src/data/seq_aim.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112080,6 +112353,7 @@
         "complete": false,
         "source_path": "src/data/seq_grab_ledge.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112108,6 +112382,7 @@
         "complete": false,
         "source_path": "src/data/data_data_80107_a1_c.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112136,6 +112411,7 @@
         "complete": false,
         "source_path": "src/data/seq_release_ledge.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112164,6 +112440,7 @@
         "complete": false,
         "source_path": "src/data/seq_ledge_drop.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112192,6 +112469,7 @@
         "complete": false,
         "source_path": "src/data/data_data_80107_c5_c.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112220,6 +112498,7 @@
         "complete": false,
         "source_path": "src/data/seq_land.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112248,6 +112527,7 @@
         "complete": false,
         "source_path": "src/data/seq_shallow_land.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112276,6 +112556,7 @@
         "complete": false,
         "source_path": "src/data/data_data_8010873_c.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112304,6 +112585,7 @@
         "complete": false,
         "source_path": "src/data/seq_draw_grenade.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112332,6 +112614,7 @@
         "complete": false,
         "source_path": "src/data/seq_draw_1_h.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112360,6 +112643,7 @@
         "complete": false,
         "source_path": "src/data/seq_draw_2_h.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112388,6 +112672,7 @@
         "complete": false,
         "source_path": "src/data/data_data_80108_f1_c.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112416,6 +112701,7 @@
         "complete": false,
         "source_path": "src/data/seq_fire_walk.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112444,6 +112730,7 @@
         "complete": false,
         "source_path": "src/data/data_data_80109354.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112472,6 +112759,7 @@
         "complete": false,
         "source_path": "src/data/seq_radio_rel.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112500,6 +112788,7 @@
         "complete": false,
         "source_path": "src/data/seq_radio_stand_rel.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112528,6 +112817,7 @@
         "complete": false,
         "source_path": "src/data/data_data_801097_d4.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112556,6 +112846,7 @@
         "complete": false,
         "source_path": "src/data/g_explo_shake_vector.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112584,6 +112875,7 @@
         "complete": false,
         "source_path": "src/data/g_explo_dir.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112612,6 +112904,7 @@
         "complete": false,
         "source_path": "src/data/g_joy_map.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112640,6 +112933,7 @@
         "complete": false,
         "source_path": "src/data/data_data_8010_bb18.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112668,6 +112962,7 @@
         "complete": false,
         "source_path": "src/data/g_multi_textures.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112696,6 +112991,7 @@
         "complete": false,
         "source_path": "src/data/g_weapon_info.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112724,6 +113020,7 @@
         "complete": false,
         "source_path": "src/data/data_data_8010_c714.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112752,6 +113049,7 @@
         "complete": false,
         "source_path": "src/data/kneel_stand_shoot.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112780,6 +113078,7 @@
         "complete": false,
         "source_path": "src/data/data_data_8010_cad4.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112808,6 +113107,7 @@
         "complete": false,
         "source_path": "src/data/grenade.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112836,6 +113136,7 @@
         "complete": false,
         "source_path": "src/data/bone.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112864,6 +113165,7 @@
         "complete": false,
         "source_path": "src/data/data_data_8010_ce90.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112892,6 +113194,7 @@
         "complete": false,
         "source_path": "src/data/m_excite_level_mod_table.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112920,6 +113223,7 @@
         "complete": false,
         "source_path": "src/data/data_data_8010_d024.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112948,6 +113252,7 @@
         "complete": false,
         "source_path": "src/data/g_snd_mem_ptr.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -112976,6 +113281,7 @@
         "complete": false,
         "source_path": "src/data/data_data_8010_e02_c.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113004,6 +113310,7 @@
         "complete": false,
         "source_path": "src/data/g_dla_npc_gun_flash.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113032,6 +113339,7 @@
         "complete": false,
         "source_path": "src/data/g_image_colors.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113060,6 +113368,7 @@
         "complete": false,
         "source_path": "src/data/hmd_min.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113088,6 +113397,7 @@
         "complete": false,
         "source_path": "src/data/data_data_8010_e1_ec.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113116,6 +113426,7 @@
         "complete": false,
         "source_path": "src/data/libgte_rsin_tbl.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113144,6 +113455,7 @@
         "complete": false,
         "source_path": "src/data/libgte_sqrt.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113172,6 +113484,7 @@
         "complete": false,
         "source_path": "src/data/data_data_8010_ff38.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113200,6 +113513,7 @@
         "complete": false,
         "source_path": "src/data/libgte_rcossin_tbl.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113228,6 +113542,7 @@
         "complete": false,
         "source_path": "src/data/libgte_ratan_tbl.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113256,6 +113571,7 @@
         "complete": false,
         "source_path": "src/data/data_data_80114_c08.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113284,6 +113600,7 @@
         "complete": false,
         "source_path": "src/data/libspu_voice_center_note.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113312,6 +113629,7 @@
         "complete": false,
         "source_path": "src/data/data_data_801151_c4.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113340,6 +113658,7 @@
         "complete": false,
         "source_path": "src/data/libspu_rev_startaddr.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113368,6 +113687,7 @@
         "complete": false,
         "source_path": "src/data/data_data_80115618.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113396,6 +113716,7 @@
         "complete": false,
         "source_path": "src/data/libspu_rev_param.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113424,6 +113745,7 @@
         "complete": false,
         "source_path": "src/data/data_data_80115_a68.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113452,6 +113774,7 @@
         "complete": false,
         "source_path": "src/data/data_sdata_80115_c68.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113480,6 +113803,7 @@
         "complete": false,
         "source_path": "src/data/g_default_display_priority.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113508,6 +113832,7 @@
         "complete": false,
         "source_path": "src/data/g_camera.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113536,6 +113861,7 @@
         "complete": false,
         "source_path": "src/data/g_main_camera_rect.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113564,6 +113890,7 @@
         "complete": false,
         "source_path": "src/data/data_sdata_80115_da0.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113592,6 +113919,7 @@
         "complete": false,
         "source_path": "src/data/g_not_killed_by_falling_object.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113620,6 +113948,7 @@
         "complete": false,
         "source_path": "src/data/data_sdata_80115_e80.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113648,6 +113977,7 @@
         "complete": false,
         "source_path": "src/data/g_sniper_view.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113676,6 +114006,7 @@
         "complete": false,
         "source_path": "src/data/data_sdata_80115_e8_c.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113704,6 +114035,7 @@
         "complete": false,
         "source_path": "src/data/vram_loaded.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113732,6 +114064,7 @@
         "complete": false,
         "source_path": "src/data/data_sdata_80116080.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113760,6 +114093,7 @@
         "complete": false,
         "source_path": "src/data/g_tutime.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113788,6 +114122,7 @@
         "complete": false,
         "source_path": "src/data/data_sdata_80116094.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113816,6 +114151,7 @@
         "complete": false,
         "source_path": "src/data/g_current_stream_req.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113844,6 +114180,7 @@
         "complete": false,
         "source_path": "src/data/data_sdata_801160_a0.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113872,6 +114209,7 @@
         "complete": false,
         "source_path": "src/data/g_objective_instructions_msg.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113900,6 +114238,7 @@
         "complete": false,
         "source_path": "src/data/g_health_msg.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113928,6 +114267,7 @@
         "complete": false,
         "source_path": "src/data/g_armor_msg.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113956,6 +114296,7 @@
         "complete": false,
         "source_path": "src/data/data_sdata_80116274.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -113984,6 +114325,7 @@
         "complete": false,
         "source_path": "src/data/g_head_shot_msg.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114012,6 +114354,7 @@
         "complete": false,
         "source_path": "src/data/g_head_msg.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114040,6 +114383,7 @@
         "complete": false,
         "source_path": "src/data/g_weapon_msg.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114068,6 +114412,7 @@
         "complete": false,
         "source_path": "src/data/g_hand_msg.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114096,6 +114441,7 @@
         "complete": false,
         "source_path": "src/data/g_body_msg.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114124,6 +114470,7 @@
         "complete": false,
         "source_path": "src/data/data_sdata_801162_c8.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114152,6 +114499,7 @@
         "complete": false,
         "source_path": "src/data/g_mei_xing_msg.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114180,6 +114528,7 @@
         "complete": false,
         "source_path": "src/data/g_phagan_msg.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114208,6 +114557,7 @@
         "complete": false,
         "source_path": "src/data/data_sdata_8011633_c.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114236,6 +114586,7 @@
         "complete": false,
         "source_path": "src/data/g_string_num_fillers.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114264,6 +114615,7 @@
         "complete": false,
         "source_path": "src/data/data_sdata_80116374.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114292,6 +114644,7 @@
         "complete": false,
         "source_path": "src/data/g_terrain_fog.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114320,6 +114673,7 @@
         "complete": false,
         "source_path": "src/data/data_sdata_8011645_c.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114348,6 +114702,7 @@
         "complete": false,
         "source_path": "src/data/g_collide_xz.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114376,6 +114731,7 @@
         "complete": false,
         "source_path": "src/data/data_sdata_801164_bc.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114404,6 +114760,7 @@
         "complete": false,
         "source_path": "src/data/g_fine_collide_xz.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114432,6 +114789,7 @@
         "complete": false,
         "source_path": "src/data/data_sdata_801164_c4.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114460,6 +114818,7 @@
         "complete": false,
         "source_path": "src/data/g_hmdsort_count.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114488,6 +114847,7 @@
         "complete": false,
         "source_path": "src/data/data_sdata_8011655_c.c",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114513,6 +114873,7 @@
         "complete": false,
         "source_path": "src/xport",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114538,6 +114899,7 @@
         "complete": false,
         "source_path": "src/xport",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114563,6 +114925,7 @@
         "complete": false,
         "source_path": "src/xport",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114588,6 +114951,7 @@
         "complete": false,
         "source_path": "src/xport",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114613,6 +114977,7 @@
         "complete": false,
         "source_path": "src/xport",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114638,6 +115003,7 @@
         "complete": false,
         "source_path": "src/xport",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114663,6 +115029,7 @@
         "complete": false,
         "source_path": "src/xport",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114688,6 +115055,7 @@
         "complete": false,
         "source_path": "src/xport",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114713,6 +115081,7 @@
         "complete": false,
         "source_path": "src/xport",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114738,6 +115107,7 @@
         "complete": false,
         "source_path": "src/xport",
         "progress_categories": [
+          "core",
           "main_data"
         ]
       }
@@ -114749,16 +115119,17 @@
       "id": "core",
       "name": "Main executable",
       "measures": {
-        "fuzzy_match_percent": 78.17208,
+        "fuzzy_match_percent": 79.62825,
         "total_code": "817760",
-        "matched_code": "639260",
-        "matched_code_percent": 78.17208,
-        "matched_data_percent": 100.0,
-        "total_functions": 2340,
-        "matched_functions": 2179,
-        "matched_functions_percent": 93.11966,
-        "complete_data_percent": 100.0,
-        "total_units": 2298
+        "matched_code": "651168",
+        "matched_code_percent": 79.62825,
+        "total_data": "99168",
+        "matched_data": "99072",
+        "matched_data_percent": 99.9032,
+        "total_functions": 2344,
+        "matched_functions": 2192,
+        "matched_functions_percent": 93.51536,
+        "total_units": 2425
       }
     },
     {
@@ -114781,17 +115152,17 @@
       "id": "overlays",
       "name": "Supported overlays",
       "measures": {
-        "fuzzy_match_percent": 84.32878,
+        "fuzzy_match_percent": 81.96406,
         "total_code": "203660",
-        "matched_code": "171744",
-        "matched_code_percent": 84.32878,
+        "matched_code": "166928",
+        "matched_code_percent": 81.96406,
         "total_data": "54464",
         "matched_data": "54464",
         "matched_data_percent": 100.0,
-        "total_functions": 521,
-        "matched_functions": 512,
-        "matched_functions_percent": 98.27255,
-        "total_units": 556
+        "total_functions": 520,
+        "matched_functions": 510,
+        "matched_functions_percent": 98.07692,
+        "total_units": 555
       }
     },
     {
@@ -115016,17 +115387,17 @@
       "id": "overlay_park2",
       "name": "PARK2.OVL",
       "measures": {
-        "fuzzy_match_percent": 100.0,
+        "fuzzy_match_percent": 48.480957,
         "total_code": "9348",
-        "matched_code": "9348",
-        "matched_code_percent": 100.0,
+        "matched_code": "4532",
+        "matched_code_percent": 48.480957,
         "total_data": "8628",
         "matched_data": "8628",
         "matched_data_percent": 100.0,
-        "total_functions": 15,
-        "matched_functions": 15,
-        "matched_functions_percent": 100.0,
-        "total_units": 17
+        "total_functions": 14,
+        "matched_functions": 13,
+        "matched_functions_percent": 92.85714,
+        "total_units": 16
       }
     },
     {

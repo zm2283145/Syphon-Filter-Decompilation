@@ -8659,6 +8659,80 @@
       "size": 8,
       "identity_evidence": "Prototype SIPHON.MAP cdResult (0x801103D8): the result buffer the US CheckStreamRequests passes to CdReadSync and CdSync, as the prototype does.",
       "inferred_type": "Authored access view only; no Data matching credit"
+    },
+    {
+      "name": "SfContinueData",
+      "address": "0x801218B8",
+      "size": 1756,
+      "identity_evidence": "Authored name (prototype save.c static D_80121B08 gContinueData, no SIPHON.MAP entry); retail address binding only (continue point block; SfSaveGameState is its +8 view)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfSaveSourceFile",
+      "address": "0x80013494",
+      "size": 9,
+      "identity_evidence": "AUTHORED name: \"s/save.c\" assert file string (prototype D_80013354 __FILE__; no data credit)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gNPCGeneratorCount",
+      "address": "0x80116A54",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "SIPHON.MAP name (prototype 0x80110380); retail address binding only",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "gSaveLevelData",
+      "address": "0x80116AFC",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "SIPHON.MAP name (prototype 0x80110408); retail address binding only",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_801169EA",
+      "address": "0x801169EA",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfHalf_801169EC",
+      "address": "0x801169EC",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfCompassRects",
+      "address": "0x8010C2E4",
+      "size": 128,
+      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfInterfaceModeSteps",
+      "address": "0x8010C364",
+      "size": 32,
+      "identity_evidence": "Authored name (prototype interface.c static D_80105F2C, per-mode animation steps); retail address binding only (inside the gMultiTextures binding range)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfInterfaceModeShown",
+      "address": "0x80011BA8",
+      "size": 8,
+      "identity_evidence": "Authored name (prototype interface.c const D_80011C10, radar shown per interface mode); retail address binding only (.rdata, inside D_80011B8C)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfMeterOrigins",
+      "address": "0x80011B78",
+      "size": 16,
+      "identity_evidence": "Authored name (prototype interface.c const D_80011BE0, meter origins); retail address binding only (.rdata, inside D_80011B38)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ]
 }

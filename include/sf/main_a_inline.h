@@ -259,4 +259,127 @@ static __inline uint8_t SfDamageGobjBlocksBlast(void *gobj)
     return (((SfDamageGobjFlags *)gobj)->flags & 0xFF0010) == 0x90000;
 }
 #endif
+
+#ifdef SF_PS1_MATCHING
+/* Views and helpers of four small round-12 rows (claude_main_r12.c), file-scope in the original units: AUTHORED names.
+ * sub_8003F4B0 (prototype interface.c func_8003FA60): the per-component clamp store is a static inline taking the
+ * component address. sub_800937DC (prototype shadow.c func_800915DC): the prototype MAX/MIN macros. sub_8008E5D4 and
+ * sub_8008F8B0 (prototype pickup.c func_8008C3A4, func_8008C534): object views. */
+typedef struct SfTcVec { int32_t vx, vy, vz, pad; } SfTcVec;
+/* FORCED: shaping_local - authored helper used only to steer codegen (sub_8003F4B0 is a forced row). */
+static __inline void SfTcClampAxis(int32_t *p, int32_t center, int32_t d, int32_t dist)
+{
+    *p = center + d * 320 / dist;
+}
+typedef struct SfShBox { uint8_t opaque_00[4]; int16_t x; int16_t y; int16_t z; } SfShBox;
+typedef struct SfShModel { uint8_t opaque_00[40]; uint32_t flags; } SfShModel;
+typedef struct SfShAnim { uint8_t opaque_00[16]; SfShModel *model; uint8_t opaque_14[8]; SfShBox *box; } SfShAnim;
+typedef struct SfShObj { uint8_t opaque_00[8]; SfShAnim *anim; } SfShObj;
+#define SF_SHADOW_MAX(a, b) ((a) > (b) ? (a) : (b))
+#define SF_SHADOW_MIN(a, b) ((a) > (b) ? (b) : (a))
+#define SF_SHADOW_MAX2(a, b) ((a) < (b) ? (b) : (a))
+#define SF_SHADOW_MAX3(a, b, c) ((a) < SF_SHADOW_MAX2(b, c) ? (int16_t)SF_SHADOW_MAX2(b, c) : (a))
+typedef struct SfFlInfo { uint32_t modelIndex; uint8_t opaque_04[44]; int32_t refId; struct SfFlGobj *runtime; uint8_t opaque_38[20]; } SfFlInfo;
+typedef struct SfFlModel { int16_t type; uint8_t opaque_02[18]; } SfFlModel;
+typedef struct SfFlGobj { uint8_t opaque_00[2]; uint16_t id; uint8_t opaque_04[30]; uint8_t npcState; } SfFlGobj;
+typedef struct SfPkFrame { int16_t m[3][3]; int16_t pad; int32_t pos[3]; } SfPkFrame;
+typedef struct SfPkAnim { uint8_t opaque_00[12]; SfPkFrame *frame; } SfPkAnim;
+typedef struct SfPkGobj { uint8_t flags0; uint8_t opaque_01[7]; SfPkAnim *anim; } SfPkGobj;
+typedef struct SfPkVec { int32_t vx, vy, vz, pad; } SfPkVec;
+#endif
+
+#ifdef SF_PS1_MATCHING
+/* Views of the collision grab routines sub_8006D708 and sub_8006ED44 (claude_main_r12.c; prototype collision.c func_8006D9F4,
+ * func_8006EABC): AUTHORED names. SfCdActiveDetector is the prototype's static inline CollisionInfoActiveDetector (the
+ * grab detector, else the current one); SF_GB_HALVE is the prototype HALVE macro. */
+typedef struct SfCdVec { int32_t vx, vy, vz, pad; } SfCdVec;
+typedef struct SfCdDet {
+    uint8_t opaque_00[60]; SfCdVec curPos; uint8_t opaque_4C[64]; SfCdVec nextDelta; uint8_t opaque_9C[160];
+    SfCdVec unk13C; SfCdVec unk14C; SfCdVec unk15C; int32_t unk16C; void *records;
+} SfCdDet;
+typedef struct SfCdInfo { int32_t mode; uint8_t opaque_04[32]; SfCdDet *unk20; SfCdDet *push; SfCdDet *hold; uint8_t opaque_30[4]; SfCdDet *unk30; uint8_t opaque_38[8]; SfCdVec unk3C; } SfCdInfo;
+typedef struct SfCdMove { SfCdVec curPos; uint8_t opaque_10[64]; SfCdVec nextDelta; uint8_t opaque_60[320]; SfCdInfo *coll; } SfCdMove;
+typedef struct SfCdAnim { uint8_t opaque_00[10]; uint8_t flags0A; } SfCdAnim;
+typedef struct SfCdGobj { uint8_t opaque_00[8]; SfCdAnim *anim; SfCdMove *move; } SfCdGobj;
+static __inline SfCdDet *SfCdActiveDetector(SfCdInfo *info)
+{
+    SfCdDet *d = info->hold;
+
+    if (d == NULL) {
+        d = info->unk20;
+    }
+    return d;
+}typedef struct SfGbVec { int32_t vx, vy, vz, pad; } SfGbVec;
+typedef struct SfGbGrab {
+    uint8_t opaque_00[8]; SfGbVec offset; int32_t duration; uint8_t follow; uint8_t opaque_1D[3];
+    void (*callback)(void *obj, int32_t arg); int32_t arg; uint8_t keepTarget; uint8_t opaque_29[3];
+    SfGbVec target; int32_t bone; SfGbVec start; int32_t ticks;
+} SfGbGrab;
+typedef struct SfGbDet { uint8_t opaque_00[60]; SfGbVec curPos; uint8_t opaque_4C[240]; SfGbVec unk13C; } SfGbDet;
+typedef struct SfGbInfo { uint8_t opaque_00[8]; SfGbGrab *grab; uint8_t opaque_0C[32]; SfGbDet *hold; } SfGbInfo;
+typedef struct SfGbAux { uint8_t opaque_00[124]; SfGbVec a; SfGbVec b; } SfGbAux;
+typedef struct SfGbMove { SfGbVec curPos; uint8_t opaque_10[64]; SfGbVec nextDelta; uint8_t opaque_60[32]; uint8_t rotation[280]; SfGbAux *aux; uint8_t opaque_19C[4]; SfGbInfo *coll; } SfGbMove;
+typedef struct SfGbFrame { uint8_t opaque_00[20]; int32_t pos[3]; } SfGbFrame;
+typedef struct SfGbAnim { uint8_t opaque_00[24]; SfGbFrame **frames; } SfGbAnim;
+typedef struct SfGbCas { uint8_t opaque_00[8]; uint8_t active; } SfGbCas;
+typedef struct SfGbGobj { uint8_t opaque_00[8]; SfGbAnim *anim; SfGbMove *move; SfGbCas *cas; } SfGbGobj;
+#define SF_GB_HALVE(x) ((x) >= 0 ? (x) >> 1 : -(-(x) >> 1))
+#endif
+
+#ifdef SF_PS1_MATCHING
+/* Views of sub_80031488 (claude_main_r12.c; prototype target.c func_80031F6C): AUTHORED names. */
+typedef struct SfAvVec { int32_t vx, vy, vz, pad; } SfAvVec;
+typedef struct SfAvTarget { int16_t targetId; uint8_t opaque_02[52]; int16_t facing; int16_t angleScore; } SfAvTarget;
+typedef struct SfAvFrame { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfAvFrame;
+typedef struct SfAvAnim { uint8_t opaque_00[12]; SfAvFrame *frame; } SfAvAnim;
+typedef struct SfAvMove { SfAvVec pos; uint8_t opaque_10[16]; SfAvVec head; } SfAvMove;
+typedef struct SfAvCas { uint32_t flags; } SfAvCas;
+typedef struct SfAvGobj { uint8_t opaque_00[2]; int16_t id; uint8_t opaque_04[4]; SfAvAnim *anim; SfAvMove *move; SfAvCas *cas; SfAvTarget *target; uint8_t opaque_18[10]; uint8_t npcState; } SfAvGobj;
+typedef struct SfAvInfo { uint8_t opaque_00[0x24]; union { uint8_t weapon; uint32_t flags; } w; uint8_t opaque_28[12]; SfAvGobj *runtime; uint8_t opaque_38[20]; } SfAvInfo;
+typedef struct SfAvWeapon { uint8_t opaque_00[12]; uint32_t unk0 : 3; uint32_t kind : 3; uint8_t opaque_10[16]; } SfAvWeapon;
+#endif
+
+#ifdef SF_PS1_MATCHING
+/* Radar views and helpers of the FORCED round-12 rows sub_8003E2D4, sub_800410D0, sub_8003C0B0 (claude_main_r12_forced.c; prototype interface.c func_8003E894, func_8004146C, func_8003C724): AUTHORED names. SfRdRadarXY is the prototype's static inline iRadarXY with its leftover block (FORCED, see below), SfRdPointAdd its iPointAdd, SfRdLevelScale its iLevelScale, SF_RD_XY/SF_RD_FIX12 its XY/FIX12 macros. */
+typedef struct SfRdPoint { int16_t vx, vy; } SfRdPoint;
+typedef union SfRdPointW { int32_t w; SfRdPoint p; } SfRdPointW;
+typedef struct SfRdRect { int16_t x, y, w, h; } SfRdRect;
+typedef struct SfRdPoly4 { int32_t link; int32_t unk04; uint32_t tag; int32_t color; int32_t xy[4]; int32_t unk20; } SfRdPoly4;
+typedef struct SfRdPolyG3 { int32_t link; int32_t unk04; uint32_t tag; int32_t c0; int32_t xy0; int32_t c1; int32_t xy1; int32_t c2; int32_t xy2; } SfRdPolyG3;
+typedef struct SfRdVec { int32_t vx, vy, vz, pad; } SfRdVec;
+typedef struct SfRdMatrix { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfRdMatrix;
+typedef struct SfRdAnim { uint8_t opaque_00[12]; SfRdMatrix *frame; } SfRdAnim;
+typedef struct SfRdGobj { uint8_t opaque_00[8]; SfRdAnim *anim; } SfRdGobj;
+#define SF_RD_FIX12(x) ((x) >= 0 ? (x) >> 12 : -(-(x) >> 12))
+static __inline void SfRdPointAdd(SfRdPointW *pt, SfRdPointW *d)
+{
+    pt->p.vx += d->p.vx;
+    pt->p.vy += d->p.vy;
+}
+static __inline int32_t SfRdRadarXY(int32_t xy)
+{
+    SfRdPointW pt;
+    int32_t center;
+
+    pt.w = xy;
+    center = 0x50FF67;
+    SfRdPointAdd(&pt, (SfRdPointW *)&center);
+    {
+        /* FORCED: (shaping_local) unused is never referenced; it only reserves the 8 dead bytes retail's callers keep in
+           their frames after pt/center, as the prototype's leftover block in iRadarXY does (round 8: gcc 2.7 gives every
+           declared aggregate a slot). Without it the radar rows differ only in the frame (253/259, 458/472, 337/410). */
+        uint8_t unused[8];
+    }
+    return pt.w;
+}typedef struct SfRdLine { int32_t link; int32_t unk04; uint32_t tag; int32_t color; int32_t xy0; int32_t xy1; } SfRdLine;
+typedef struct SfRdMulti { uint8_t opaque_00[12]; } SfRdMulti;
+#define SF_RD_XY(x, y) ((uint16_t)(x) | ((uint16_t)(y) << 16))
+static __inline int32_t SfRdLevelScale(int32_t n, int32_t lvl)
+{
+    return n * lvl / 12;
+}typedef struct SfRdPoly30 { int32_t link; int32_t unk04; uint32_t tag; int32_t c0; int32_t xy0; int32_t c1; int32_t xy1; int32_t c2; int32_t xy2; int32_t c3; int32_t xy3; int32_t unk2C; } SfRdPoly30;
+typedef struct SfRdTarget { int16_t targetId; } SfRdTarget;
+typedef struct SfRdPGobj { uint8_t opaque_00[20]; SfRdTarget *target; } SfRdPGobj;
+#endif
+
 #endif
