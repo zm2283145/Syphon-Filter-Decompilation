@@ -21112,6 +21112,33 @@
             "external_functions": [
               {"name": "sf_ianim_LevelLoadHMD", "address": "0x800171a8"}
             ]
+          },
+          {
+            "name": "GameCameraScrimInit",
+            "guest_name": "sf_GameCameraScrimInit",
+            "address": "0x8015421c",
+            "size": 984,
+            "target_sha256": "2e307bacadaecd2391ca1925e1b37fb173bed8aa416c7f8e402eca829f2d24d4",
+            "native_source": "src/recovered/overlay_init_counterparts.c",
+            "native_body_sha256": "a45873c545347e3ee8e8bfe39b8b54b02967e1f9ad9eb5846eeb756ab0629d77",
+            "guest_source": "src/xport/overlays/init/counterparts.c",
+            "guest_body_sha256": "4bb04de917493117cf57110ed43cd17bb3517ccc4f1342f85eb64218376564e8",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_iscrim_name_8014C4F4", "address": "0x8014c4f4", "size": 4, "access_width": 1},
+              {"name": "gLevData", "address": "0x80116a60", "size": 4, "access_width": 4},
+              {"name": "sf_iscrim_rects_8012F950", "address": "0x8012f950", "size": 104, "access_width": 2},
+              {"name": "sf_iscrim_pmi_80130D38", "address": "0x80130d38", "size": 416, "access_width": 4}
+            ],
+            "external_functions": [
+              {"name": "sf_iscrim_LevelGetModel", "address": "0x80017270"},
+              {"name": "sf_iscrim_GameCameraCreateScrimAnim", "address": "0x8002234c"},
+              {"name": "sf_iscrim_GameCameraSetScrimFlag", "address": "0x800223bc"},
+              {"name": "sf_iscrim_GameCameraSetScrimFR", "address": "0x800223cc"},
+              {"name": "sf_iscrim_SetDrawMove", "address": "0x800e7fc4"}
+            ]
           }
         ]
       },
