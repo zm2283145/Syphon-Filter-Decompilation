@@ -484,3 +484,113 @@ out:
     joy->aimState = next;
 }
 #endif
+
+/* 0x8006E6A8: sub_8006E6A8 (retail-only collision.c helper, no prototype counterpart; inventory name kept). Plane test of a character's foot and head points against a contact plane: the foot point is the object's root (or, while the CAS action is 8, bone 8 with bone 2 as the head point and the grab radius instead of the radius), each offset by ofs with Y negated; the plane normal is normalised (GTEMath_VectorNormal), the foot is tested against the plane through pos and the head against the plane through pos + dir; each hit sets its flag and the push vector to the normal scaled by the penetration, the push is halved when both hit, and the flags are stored when their pointers are set. Called by sub_8006ED44 (grab follow) and sub_80089684. FORCED (1 construct, shaping_local): an authored inline dot helper (the prototype friendly.c FriendlyDot form, result by address) keeps dist in the frame so it is reloaded after each EGSMathFIXMul call as in retail; the plain dot expression keeps it in a register (1192 B, 174/302, local/proto/cand/r15e02.c). Reconstructed from US retail SCUS_942.40 (fresh C). PS1-only. */
+#ifdef SF_PS1_MATCHING
+void sub_8006E6A8(void *gobjArg, int32_t radius, int32_t grabRadius, void *ofsArg, void *posArg, void *dirArg, uint8_t *hitFoot, uint8_t *hitHead, void *pushArg)
+{
+    typedef struct SfCvVec { int32_t vx, vy, vz, pad; } SfCvVec;
+    typedef struct SfCvFrame { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfCvFrame;
+    typedef struct SfCvAnim { uint8_t pad00[12]; SfCvFrame *frame; uint8_t pad10[8]; SfCvFrame **bones; } SfCvAnim;
+    typedef struct SfCvCas { uint8_t pad00[8]; uint8_t active; } SfCvCas;
+    typedef struct SfCvGobj { uint8_t pad00[8]; SfCvAnim *anim; uint8_t pad0c[4]; SfCvCas *cas; } SfCvGobj;
+    extern void sfVectorNormal_(SfCvVec *in, SfCvVec *out) __asm__("GTEMath_VectorNormal");
+    /* FORCED: shaping_local - authored inline dot helper (the prototype friendly.c FriendlyDot form) taking the result by address, so dist lives in the frame and is reloaded after each call as in retail; the plain expression keeps dist in a register (1192 B, 174/302) */
+    auto inline void SfCvDot(SfCvVec *a, SfCvVec *b, int32_t *out);
+    inline void SfCvDot(SfCvVec *a, SfCvVec *b, int32_t *out)
+    {
+        *out = EGSMathFIXMul(a->vx, b->vx) + EGSMathFIXMul(a->vy, b->vy) + EGSMathFIXMul(a->vz, b->vz);
+    }
+#define gobj ((SfCvGobj *)gobjArg)
+#define ofs ((SfCvVec *)ofsArg)
+#define pos ((SfCvVec *)posArg)
+#define dir ((SfCvVec *)dirArg)
+#define push ((SfCvVec *)pushArg)
+    SfCvVec foot;
+    SfCvVec head;
+    SfCvVec n;
+    SfCvVec top;
+    SfCvVec rel;
+    int32_t dist;
+    int32_t r;
+    uint8_t hit1 = 0;
+    uint8_t hit2 = 0;
+
+    if (push != 0) {
+        push->vx = 0;
+        push->vy = 0;
+        push->vz = 0;
+    }
+    if (gobj->cas->active == 8) {
+        foot.vx = gobj->anim->bones[8]->t[0];
+        foot.vy = gobj->anim->bones[8]->t[1];
+        foot.vz = gobj->anim->bones[8]->t[2];
+        foot.vy = -foot.vy;
+        foot.vx += ofs->vx;
+        foot.vy += ofs->vy;
+        foot.vz += ofs->vz;
+        head.vx = gobj->anim->bones[2]->t[0];
+        head.vy = gobj->anim->bones[2]->t[1];
+        head.vz = gobj->anim->bones[2]->t[2];
+        head.vy = -head.vy;
+        head.vx += ofs->vx;
+        head.vy += ofs->vy;
+        head.vz += ofs->vz;
+        r = grabRadius;
+    } else {
+        foot.vx = gobj->anim->frame->t[0];
+        foot.vy = gobj->anim->frame->t[1];
+        foot.vz = gobj->anim->frame->t[2];
+        foot.vy = -foot.vy;
+        foot.vx += ofs->vx;
+        foot.vy += ofs->vy;
+        foot.vz += ofs->vz;
+        head = foot;
+        r = radius;
+    }
+    sfVectorNormal_(dir, &n);
+    top.vx = pos->vx + dir->vx;
+    top.vy = pos->vy + dir->vy;
+    top.vz = pos->vz + dir->vz;
+    rel.vx = pos->vx - foot.vx;
+    rel.vy = pos->vy - foot.vy;
+    rel.vz = pos->vz - foot.vz;
+    SfCvDot(&rel, &n, &dist);
+    if (-dist < r) {
+        hit1 = 1;
+        if (push != 0) {
+            push->vx = EGSMathFIXMul(n.vx, r - -dist);
+            push->vy = EGSMathFIXMul(n.vy, r + dist);
+            push->vz = EGSMathFIXMul(n.vz, r + dist);
+        }
+    }
+    rel.vx = top.vx - head.vx;
+    rel.vy = top.vy - head.vy;
+    rel.vz = top.vz - head.vz;
+    SfCvDot(&rel, &n, &dist);
+    if (dist < r) {
+        hit2 = 1;
+        if (push != 0) {
+            push->vx = EGSMathFIXMul(n.vx, -r + dist);
+            push->vy = EGSMathFIXMul(n.vy, -r + dist);
+            push->vz = EGSMathFIXMul(n.vz, -r + dist);
+        }
+    }
+    if (push != 0 && hit1 && hit2) {
+        push->vx /= 2;
+        push->vy /= 2;
+        push->vz /= 2;
+    }
+    if (hitFoot != 0) {
+        *hitFoot = hit1;
+    }
+    if (hitHead != 0) {
+        *hitHead = hit2;
+    }
+#undef gobj
+#undef ofs
+#undef pos
+#undef dir
+#undef push
+}
+#endif
