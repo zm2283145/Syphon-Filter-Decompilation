@@ -123,14 +123,29 @@ def check_original_inline_asm(row, variants, scope='OVERLAY'):
     return errors
 
 
+DEFINE = re.compile(r'^[ \t]*#[ \t]*define[ \t]+(\w+)\((?:[^\\\n]|\\\n|\\.)*', re.M)
+
+
+def asm_macros(text):
+    """Function-like macros of a source file whose replacement emits asm (a non-empty template)."""
+    return {m.group(1): m.group(0) for m in DEFINE.finditer(text)
+            if re.search(r'(?:__asm__|asm)\s*(?:__volatile__|volatile)?\s*\(\s*"[^"]', m.group(0))}
+
+
 def bodies_in(paths):
     found = {}
     for path in paths:
         text = path.read_text(encoding='utf-8')
+        macros = asm_macros(text)
         previous = 0
         for fn in sorted(functions(text), key=lambda item: item['start']):
+            body = text[fn['start']:fn['end']]
+            # A file-level asm macro used in the body is audited as part of it (its definition is appended).
+            used = [d for name, d in macros.items() if d not in body and re.search(r'\b' + name + r'\s*\(', body)]
+            if used:
+                body = body + '\n' + '\n'.join(used) + '\n'
             # The lead is the text between the previous function and this one (its header comment).
-            found.setdefault(fn['name'], []).append((text[fn['start']:fn['end']], text[previous:fn['start']]))
+            found.setdefault(fn['name'], []).append((body, text[previous:fn['start']]))
             previous = fn['end']
     return found
 

@@ -79,3 +79,17 @@ def test_inline_asm_grandfathered_rows_are_credited_main_rows():
     rows = json.loads((ROOT / 'config/inline_asm_grandfathered.json').read_text())['rows']
     main = {row['name'] for row in json.loads((ROOT / 'config/ps1_matching.json').read_text())['functions']}
     assert rows == sorted(rows) and set(rows) <= main
+
+
+def test_file_level_asm_macros_are_audited_with_the_row(tmp_path):
+    src = tmp_path / 'x.c'
+    src.write_text('#define ENTER() __asm__(".set noat\\n\\tlui $1, 0x1F80\\n\\tsw $29, 0($1)\\n\\t.set at\\n\\t'
+                   'lui $29, 0x1F80\\n\\tori $29, $29, 0x3E0")\n'
+                   '#define BAD() __asm__("addiu $2, $2, 1")\n'
+                   'void f(void)\n{\n    ENTER();\n    g();\n}\n\nvoid h(void)\n{\n    BAD();\n}\n', encoding='utf-8')
+    bodies = audit.bodies_in([src])
+    row = dict(name='f', address='0x80140000', size=64)
+    declared = dict(row, original_inline_asm='scratchpad_stack_switch', original_inline_asm_ranges=[['0x80140000', '0x80140010']])
+    assert audit.check_original_inline_asm(row, bodies['f'])
+    assert audit.check_original_inline_asm(declared, bodies['f']) == []
+    assert audit.check_original_inline_asm(dict(declared, name='h'), bodies['h'])
