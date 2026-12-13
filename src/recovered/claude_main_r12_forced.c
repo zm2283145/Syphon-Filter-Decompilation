@@ -206,3 +206,159 @@ uint8_t sub_800410D0(uint8_t active)
     return 1;
 }
 #endif
+
+/* 0x8003C0B0: sub_8003C0B0 (prototype interface.c func_8003C724, a static with no MAP entry). Places an NPC's radar blip: clamps the radar position to the current zoom extent, sets the four corners of the NPC box (eight when the NPC is the player's target in target mode, the extra four on the target box) through the radar centre offset, and for an NPC whose word is at least 0xE66 builds the direction arrow from the bearing +-0xAA clipped to the radar edge. Same as the prototype; the corner switch uses the retail jump table at 0x80011CD8 (rodata slot). FORCED (shaping_local): FORCED: the radar point helper SfRdRadarXY (main_a_inline.h) keeps the prototype's never-referenced 8-byte leftover block; best natural 337/410. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/interface.c, used with the author's permission) as orientation. PS1-only. */
+#ifdef SF_PS1_MATCHING
+void sub_8003C0B0(int32_t slot, SfRdVec *pos)
+{
+    extern int32_t sfSteps_[] __asm__("SfInterfaceModeSteps");
+    extern SfRdPGobj *sfPlayer_ __asm__("gObjPlayer");
+    extern int16_t sfNpcIds_[] __asm__("SfRadarNpcIds");
+    extern uint8_t sfTargetMode_ __asm__("SfByte_80116B7C");
+    extern SfRdPoly4 sfNpcBoxes_[] __asm__("SfRadarNpcBlipPolys");
+    extern SfRdPoly4 sfTargetBox_ __asm__("SfRadarPlayerPoly");
+    extern int32_t sfNpcWords_[] __asm__("SfRadarNpcWords");
+    extern SfRdPoly30 sfArrows_[] __asm__("SfRadarNpcArrowPolys");
+    extern int32_t sfAtan2_(int32_t, int32_t) __asm__("ratan2");
+    extern int32_t sfSin_(int32_t) __asm__("rsin");
+    extern int32_t sfCos_(int32_t) __asm__("rcos");
+    int32_t w;
+    int32_t h;
+    int32_t x;
+    int32_t y;
+    int32_t n;
+    int32_t i;
+    int32_t d;
+    int32_t cx;
+    int32_t cy;
+    int32_t xy;
+
+    if (sfSteps_[1] >= 12) {
+        w = 24;
+        h = 20;
+    } else {
+        w = sfSteps_[1] * 2;
+        h = sfSteps_[1] * 20 / 12;
+    }
+    x = pos->vx;
+    y = pos->vy;
+    if (x > w) {
+        x = w;
+    } else if (x < -w) {
+        x = -w;
+    }
+    if (y > h) {
+        y = h;
+    } else if (y < -h) {
+        y = -h;
+    }
+    n = 4;
+    if (sfPlayer_->target->targetId == sfNpcIds_[slot] && sfTargetMode_) {
+        n = 8;
+    }
+    for (i = 0; i < n; i++) {
+        d = 1;
+        if (i >= 4) {
+            d = 2;
+        }
+        if (i & 1) {
+            cx = x + d;
+            if (w < cx) {
+                cx = w;
+            }
+        } else {
+            cx = x - d < -w ? -w : x - d;
+        }
+        if (i & 2) {
+            cy = y + d;
+            if (h < cy) {
+                cy = h;
+            }
+        } else {
+            cy = y - d < -h ? -h : y - d;
+        }
+        xy = SfRdRadarXY(SF_RD_XY(cx, cy));
+        switch (i) {
+        case 0:
+            sfNpcBoxes_[slot].xy[0] = xy;
+            break;
+        case 1:
+            sfNpcBoxes_[slot].xy[1] = xy;
+            break;
+        case 2:
+            sfNpcBoxes_[slot].xy[2] = xy;
+            break;
+        case 3:
+            sfNpcBoxes_[slot].xy[3] = xy;
+            break;
+        case 4:
+            sfTargetBox_.xy[0] = xy;
+            break;
+        case 5:
+            sfTargetBox_.xy[1] = xy;
+            break;
+        case 6:
+            sfTargetBox_.xy[2] = xy;
+            break;
+        case 7:
+            sfTargetBox_.xy[3] = xy;
+            break;
+        }
+    }
+    if (sfNpcWords_[slot] >= 0xE66) {
+        SfRdPoint p[3];
+        int32_t angle;
+        int32_t a;
+        int32_t s;
+        int32_t c;
+
+        angle = sfAtan2_(y, x);
+        sfArrows_[slot].xy0 = SfRdRadarXY(0);
+        for (i = 0; i < 2; i++) {
+            if (i != 0) {
+                a = angle - 0xAA;
+            } else {
+                a = angle + 0xAA;
+            }
+            s = sfSin_(a);
+            c = sfCos_(a);
+            if (s == 0) {
+                p[i].vy = 0;
+                p[i].vx = c > 0 ? 24 : -24;
+            } else if (c == 0) {
+                p[i].vx = 0;
+                p[i].vy = s > 0 ? 20 : -20;
+            } else {
+                if (__builtin_abs(0x18000 / c) < __builtin_abs(0x14000 / s)) {
+                    p[i].vy = SF_RD_FIX12(s * 31);
+                    if (c > 0) {
+                        p[i].vx = 24;
+                    } else {
+                        p[i].vx = -24;
+                    }
+                } else {
+                    p[i].vx = SF_RD_FIX12(c * 31);
+                    p[i].vy = s > 0 ? 20 : -20;
+                }
+            }
+        }
+        if (p[0].vx == p[1].vx || p[0].vy == p[1].vy) {
+            p[2].vx = (p[0].vx + p[1].vx) / 2;
+            p[2].vy = (p[0].vy + p[1].vy) / 2;
+        } else {
+            int32_t a0 = p[0].vx;
+            int32_t a1 = p[1].vx;
+
+            p[2].vx = (a0 >= 0 ? a0 : -a0) < (a1 >= 0 ? a1 : -a1) ? p[1].vx : p[0].vx;
+            if (__builtin_abs(p[0].vy) < __builtin_abs(p[1].vy)) {
+                p[2].vy = p[1].vy;
+            } else {
+                p[2].vy = p[0].vy;
+            }
+        }
+        sfArrows_[slot].xy1 = SfRdRadarXY(SF_RD_XY(p[0].vx, p[0].vy));
+        sfArrows_[slot].xy2 = SfRdRadarXY(SF_RD_XY(p[1].vx, p[1].vy));
+        sfArrows_[slot].xy3 = SfRdRadarXY(SF_RD_XY(p[2].vx, p[2].vy));
+    }
+}
+#endif
