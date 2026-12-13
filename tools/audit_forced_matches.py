@@ -77,11 +77,35 @@ def inline_asm_uses(body):
     return [m.group(0).strip(' \t\n;{}') for m in INLINE_ASM.finditer(clean)]
 
 
+# An asm label renames a declared object or function (`extern T x_ __asm__("symbol");`, `register T r asm("$16")`):
+# it follows a declarator, holds one symbol name and emits no instruction.
+ASM_LABEL_NAME = re.compile(r'"[A-Za-z_.$][\w.$]*"\s*')
+CONTROL_WORDS = {'if', 'else', 'while', 'for', 'do', 'switch', 'return', 'case', 'default', 'goto'}
+
+
+def is_asm_label(text, m):
+    """True when the asm template match `m` in `text` is an asm label on a declaration rather than an asm statement."""
+    if not ASM_LABEL_NAME.fullmatch(m.group(1)) or re.match(r'\s*\)', text[m.end(1):]) is None:
+        return False
+    prefix = re.split(r'[;{}]', text[:m.start()])[-1].strip()
+    if not prefix or not re.search(r'[\w\])]\Z', prefix) or ':' in prefix:
+        return False
+    first = re.match(r'\w+', prefix)
+    if first is None or first.group(0) in CONTROL_WORDS or prefix.startswith('#'):
+        return False
+    # `extern T f(args) asm("sym")` is a declarator; `g(x) asm(...)` is not a declaration.
+    return ')' not in prefix or first.group(0) in {'extern', 'static'}
+
+
 def asm_instructions(body):
-    """Instruction lists of the asm templates written out in the body (macro uses are checked by name)."""
+    """Instruction lists of the asm templates written out in the body (macro uses are checked by name).
+
+    Asm labels on declarations (symbol aliases, register variables) are skipped: they emit no instructions."""
     clean = COMMENTS.sub(' ', body)
     out = []
     for m in ASM_TEMPLATE.finditer(clean):
+        if is_asm_label(clean, m):
+            continue
         parts = re.findall(r'"((?:[^"\\]|\\.)*)"|#\s*(\w+)', m.group(1))
         text = ''.join(lit if lit else 'sym_' + arg for lit, arg in parts)
         out.append([i.strip() for i in re.split(r'\\n|\\t|;', text) if i.strip()])
