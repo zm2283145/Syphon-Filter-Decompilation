@@ -1,6 +1,6 @@
 {
-  "report_sha256": "5749849b076e715918da5cc52b334c9e7beed36c28f71f13159a439fc2fc4d5f",
-  "source_digest": "50d65f0a541654aa617415031de049d0f2e807f24605ce6b8085f6e0ef5eafce",
+  "report_sha256": "3a4fa8a4882de31d7a2af76e4c6bf58716998a8c7ba25474571ac79ba683d577",
+  "source_digest": "f2272ca848d57ddd2d6b5e00519a57c433442d390f4c58b737d63d869063aa04",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "9b05d335ad77d4a0bfc627d36525cd62f42092f063da405c8057c91248282710",
+      "inventory_sha256": "6cf8ba47189eddd776ebc503755fb953b7c662792f840e7ffac5e2d89a089ca7",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -8258,6 +8258,263 @@
                   "name": "CatacombMarkObjective",
                   "address": "0x80146c30"
                 }
+              ]
+            },
+            {
+              "name": "iCatacombInit",
+              "guest_name": "sf_iCatacombInit",
+              "address": "0x801475c4",
+              "size": 1308,
+              "target_sha256": "3012edc044dd6ed012fbc02f74d46b39b4c47b91e4afd9ce2ac04b3d414fe593",
+              "native_source": "src/recovered/overlay_catacomb_counterparts.c",
+              "native_body_sha256": "742df733b8dfb81aaee75d1f293c1d4ed57d2f3b2048e78f919a91007f6ce5bb",
+              "guest_source": "src/xport/overlays/catacomb/counterparts.c",
+              "guest_body_sha256": "740f1f6b5ee229d78222173f2e44ebe2089f31803fd4877e5feb8c32c7a04b32",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_ccinit_obj_80147CB8",
+                  "address": "0x80147cb8",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_ccinit_obj_80147CBC",
+                  "address": "0x80147cbc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_ccinit_obj_80147CC0",
+                  "address": "0x80147cc0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_ccinit_id_80147CC4",
+                  "address": "0x80147cc4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_ccinit_id_80147CC8",
+                  "address": "0x80147cc8",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_ccinit_seen_80147CCC",
+                  "address": "0x80147ccc",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_ccinit_seen_80147CD0",
+                  "address": "0x80147cd0",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_ccinit_data_80147B14",
+                  "address": "0x80147b14",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_ccinit_objective_8011699C",
+                  "address": "0x8011699c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_ccinit_cb_80115C80",
+                  "address": "0x80115c80",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_ccinit_alerted_80116A95",
+                  "address": "0x80116a95",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_ccinit_count_80116A5C",
+                  "address": "0x80116a5c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "gameObjectsInfo",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "gameObjectsModelInfo",
+                  "address": "0x80116b98",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_ccinit_npc_id_80116AAE",
+                  "address": "0x80116aae",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_ccinit_npc_text_80116330",
+                  "address": "0x80116330",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_ccinit_npc_name_80116934",
+                  "address": "0x80116934",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_ccinit_npc2_id_80116B00",
+                  "address": "0x80116b00",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_ccinit_npc2_text_80116324",
+                  "address": "0x80116324",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_ccinit_npc2_name_80116970",
+                  "address": "0x80116970",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_ccinit_dmgfx_80116A20",
+                  "address": "0x80116a20",
+                  "size": 2,
+                  "access_width": 2
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_ccinit_SaveObjectivesNTimersReinit",
+                  "address": "0x80092308"
+                },
+                {
+                  "name": "sf_ccinit_LevelObjectiveAdd",
+                  "address": "0x80017ed8"
+                },
+                {
+                  "name": "CatacombStartGenerator",
+                  "address": "0x80146fcc"
+                },
+                {
+                  "name": "sf_ccinit_DamageSetDamagedCallback",
+                  "address": "0x800686e4"
+                },
+                {
+                  "name": "sf_ccinit_DamageSetDestroyedCallback",
+                  "address": "0x800686f4"
+                },
+                {
+                  "name": "sf_ccinit_LevelSetEOLCallback",
+                  "address": "0x8001745c"
+                },
+                {
+                  "name": "sf_ccinit_SetCallback8001746C",
+                  "address": "0x8001746c"
+                },
+                {
+                  "name": "sf_ccinit_UseSetComputerCallback",
+                  "address": "0x80091220"
+                },
+                {
+                  "name": "sf_ccinit_ObjectSetSpecialObjectCallback",
+                  "address": "0x8002d2d8"
+                },
+                {
+                  "name": "sf_ccinit_ObjectSetMovieDoneCallback",
+                  "address": "0x8002a3f4"
+                },
+                {
+                  "name": "sf_ccinit_NPCCombatModeCallback",
+                  "address": "0x80066f40"
+                },
+                {
+                  "name": "sf_ccinit_WeaponSetWeaponFiredCallback",
+                  "address": "0x80046a54"
+                },
+                {
+                  "name": "sf_ccinit_npcSetLevelAlert",
+                  "address": "0x8005a17c"
+                },
+                {
+                  "name": "sub_8003B020",
+                  "address": "0x8003b020"
+                },
+                {
+                  "name": "sf_ccinit_NPCSetCopDeactivateCallback",
+                  "address": "0x80066f50"
+                },
+                {
+                  "name": "CatacombGuardHit",
+                  "address": "0x80146b34"
+                },
+                {
+                  "name": "CatacombObjectEvent",
+                  "address": "0x80146ca4"
+                },
+                {
+                  "name": "CatacombObjectivesDone",
+                  "address": "0x8014701c"
+                },
+                {
+                  "name": "CatacombStopChannel",
+                  "address": "0x80146ff8"
+                },
+                {
+                  "name": "CatacombTriggerMovies",
+                  "address": "0x801471ac"
+                },
+                {
+                  "name": "CatacombDoorEvent",
+                  "address": "0x80147288"
+                },
+                {
+                  "name": "CatacombGuardReleased",
+                  "address": "0x80147398"
+                },
+                {
+                  "name": "CatacombTriggerOnId",
+                  "address": "0x801470bc"
+                },
+                {
+                  "name": "CatacombCheckFlag",
+                  "address": "0x80147574"
+                },
+                {
+                  "name": "CatacombGuardActivate",
+                  "address": "0x80146ed8"
+                },
+                {
+                  "name": "CatacombDestroyOnId",
+                  "address": "0x80146e70"
+                },
+                {
+                  "name": "CatacombDestroyOnId2",
+                  "address": "0x80146ea4"
+                }
+              ],
+              "forced_match": [
+                "offset_arithmetic",
+                "block_barrier",
+                "shaping_local"
               ]
             }
           ]
@@ -35095,6 +35352,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "837b45644315b7aa599ff87f45fc04a8213bfd64986d2601f1fafad14c8b9cac"
+    "compiler_ledger_sha256": "8fb2818015b7ca8ec2af089c70d888e49348917f727e75c0e1d9c5bf1030260e"
   }
 }
