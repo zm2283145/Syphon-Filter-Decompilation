@@ -1,6 +1,6 @@
 {
-  "report_sha256": "a4cc8cf8ede2f84139ed3c3023cd44841d66abfdf6c48fcf29c7862fa4ed29e6",
-  "source_digest": "fa2f68f4b9f6600e781cd5c7801afafd141596e188132e104ea6affb464773d6",
+  "report_sha256": "db505d52e735bb541f8958f5472651d1dfdf829cb88a4f0233e1fb4169b7d29c",
+  "source_digest": "664f9f98d21af673c4aefb12be458afcf759c3dc236c4612018fcd54552f212e",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "ce3d4825414b5a1a2d7da990e4782c19233b7c66a46f874011f9fafd0c3c5ef5",
+      "inventory_sha256": "48a65a794f30056e42b40c5bdbb8a9f502bbea2b2cfba6923f6b3d2ea59e819b",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -5269,6 +5269,258 @@
                   "name": "sub_8006BC98",
                   "address": "0x8006bc98"
                 }
+              ]
+            },
+            {
+              "name": "BOSSObjDispatch",
+              "guest_name": "sf_BOSSObjDispatch",
+              "address": "0x80147004",
+              "size": 1580,
+              "target_sha256": "ef57cd2fd005204b0f6932bc4a5d192e1f910ed517b47ecd30cca8b72e162368",
+              "native_source": "src/recovered/overlay_park2_counterparts.c",
+              "native_body_sha256": "dc9b8b29ce3faddbd17368aab38636a64c4fc897925a2366c0a32a57b54c1bfe",
+              "guest_source": "src/xport/overlays/park2/counterparts.c",
+              "guest_body_sha256": "e3bf74ca8024cb258429c67e7784a206c08c153f7434d755d87d7df54efcb5a2",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_boss_rt_8014A3FC",
+                  "address": "0x8014a3fc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_boss_xa_8014A400",
+                  "address": "0x8014a400",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_boss_taunt_8014A3F0",
+                  "address": "0x8014a3f0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_boss_timer_8014A3F4",
+                  "address": "0x8014a3f4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_boss_hits_8014A3F8",
+                  "address": "0x8014a3f8",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_boss_linked_8014A3E4",
+                  "address": "0x8014a3e4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_boss_light_8014A648",
+                  "address": "0x8014a648",
+                  "size": 52,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_boss_xa_80148F24",
+                  "address": "0x80148f24",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_boss_xa_80148ED8",
+                  "address": "0x80148ed8",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_boss_xa_80148F70",
+                  "address": "0x80148f70",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_boss_xadelay_80148F6C",
+                  "address": "0x80148f6c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_boss_xanext_80148F68",
+                  "address": "0x80148f68",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_boss_xalen_80148F20",
+                  "address": "0x80148f20",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_boss_xaend_80148F1C",
+                  "address": "0x80148f1c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_boss_file_80146824",
+                  "address": "0x80146824",
+                  "size": 12,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_boss_npcid_80116AAE",
+                  "address": "0x80116aae",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_boss_gExeTick",
+                  "address": "0x80116a88",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_boss_hitsnow_80116938",
+                  "address": "0x80116938",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_boss_gameObjectsInfo",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "gPlayerOffset",
+                  "address": "0x80116ab0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_boss_player_80116B9C",
+                  "address": "0x80116b9c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_boss_anims_80127DC0",
+                  "address": "0x80127dc0",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_boss_NPCDoAction",
+                  "address": "0x8006075c"
+                },
+                {
+                  "name": "sf_boss_func_80147A8C",
+                  "address": "0x80147a8c"
+                },
+                {
+                  "name": "sf_boss_Park2BossAttackTimer",
+                  "address": "0x80146f18"
+                },
+                {
+                  "name": "sf_boss_func_8014844C",
+                  "address": "0x8014844c"
+                },
+                {
+                  "name": "sf_boss_XA",
+                  "address": "0x8006cd10"
+                },
+                {
+                  "name": "sf_boss_SysSoundIsXAPlaying",
+                  "address": "0x8006c180"
+                },
+                {
+                  "name": "sf_boss_SysStopXA",
+                  "address": "0x8006c7cc"
+                },
+                {
+                  "name": "sf_boss_EGSDisplayPointSourceOff",
+                  "address": "0x800cd68c"
+                },
+                {
+                  "name": "sf_boss_SysStopSong",
+                  "address": "0x8006be10"
+                },
+                {
+                  "name": "sf_boss_SysPlaySong",
+                  "address": "0x8006bc98"
+                },
+                {
+                  "name": "sf_boss_LevelCreateGOBJ",
+                  "address": "0x8014c94c",
+                  "bank": "INIT",
+                  "identity_evidence": "INIT.OVL stays resident below the level bank while a level runs (level banks are loaded at 0x80146630 and call INIT entries); 0x8014C94C is the INIT entry LevelCreateGOBJ (prototype SIPHON.MAP LevelCreateGOBJ, INIT 0x801463A4), preceded by jr ra."
+                },
+                {
+                  "name": "sf_boss_EGSDisplayHMDCache",
+                  "address": "0x800cba34"
+                },
+                {
+                  "name": "sf_boss_EGSMemMalloc",
+                  "address": "0x800de414"
+                },
+                {
+                  "name": "sf_boss_EGSDebugAssert",
+                  "address": "0x800ddc34"
+                },
+                {
+                  "name": "sf_boss_NPCGobjInit",
+                  "address": "0x8005805c"
+                },
+                {
+                  "name": "sf_boss_BossCASInit",
+                  "address": "0x80146e44"
+                },
+                {
+                  "name": "sf_boss_LevelGetGameObjectMatrix",
+                  "address": "0x8001704c"
+                },
+                {
+                  "name": "sf_boss_Park2InitializeDisplayPools",
+                  "address": "0x80147630"
+                },
+                {
+                  "name": "sf_boss_CASRequestAction",
+                  "address": "0x80028f3c"
+                },
+                {
+                  "name": "sf_boss_NPCDoDamage",
+                  "address": "0x80061410"
+                },
+                {
+                  "name": "sf_boss_NPCActivate",
+                  "address": "0x800659b8"
+                },
+                {
+                  "name": "sf_boss_NPCDeactivate",
+                  "address": "0x80065fa0"
+                }
+              ],
+              "rodata": {
+                "address": "0x80146834",
+                "size": 164,
+                "target_sha256": "10c1e31a58b59fd5abd88941d0ebbf779889cda0f8492ae03e3859f39aae40fe",
+                "unowned_alignment_pad": {
+                  "bytes": 4,
+                  "reason": "The 41 destinations occupy 164 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump table."
+                }
+              },
+              "forced_match": [
+                "scratch_call_asm"
               ]
             },
             {
@@ -30399,6 +30651,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "1513efe2b355608da6f817a670e852003e7ded30b4bcd894c3f5e05e209d8111"
+    "compiler_ledger_sha256": "0c093dec2229e153715504a44141f7efa7c2cf063487d871420b087b92b47030"
   }
 }
