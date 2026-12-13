@@ -172,8 +172,8 @@ void sub_8002337C(void *msgArg)
         break;
     case 30:
         if (gobj->cas->flags & 0x2000000) {
-            if (!(sfPoInfo_[gobj->id].w24.weapon != 0 && sfPoInfo_[gobj->id].w24.weapon == 18)
-                && !(sfPoInfo_[gobj->id].w24.weapon != 0 && sfPoInfo_[gobj->id].w24.weapon == 21 && sfPoFlashlight_ == 0)) {
+            if (SF_PO_NPC_WEAPON(&sfPoInfo_[gobj->id]) != 18
+                && !(SF_PO_NPC_WEAPON(&sfPoInfo_[gobj->id]) == 21 && sfPoFlashlight_ == 0)) {
                 sfPoCAS_(gobj->id, 0x2B);
             }
         }
