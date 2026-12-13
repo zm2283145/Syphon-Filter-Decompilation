@@ -24,9 +24,10 @@ def validate_path(path):
 
 
 def size_limit(path):
-    # The staged objdiff report and build ledger (generated, one row per function/data object) may exceed 1 MiB.
+    # The staged objdiff report, build ledger and ByteMatch provenance (generated, one row per function/data
+    # object) may exceed 1 MiB.
     p = PurePosixPath(path)
-    if len(p.parts) == 4 and p.parts[:2] == ('config', 'progress') and p.name in {'report.json', 'build.json'}:
+    if len(p.parts) == 4 and p.parts[:2] == ('config', 'progress') and p.name in {'report.json', 'build.json', 'provenance.json'}:
         return 8 * 1024 * 1024
     return 1024 * 1024
 
