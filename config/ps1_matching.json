@@ -18102,6 +18102,21 @@
         "--dont-force-G0",
         "--absolute-externs=gActivationDistance,gPlayerOffset,gameObjectsInfo,gameObjectsModelInfo,gTaserGobjID,getNPCIndex,SfWord_801169BC,SfByte_80116B7C,gSysInfo,npcList"
       ]
+    },
+    {
+      "name": "sub_80038098",
+      "address": "0x80038098",
+      "size": 536,
+      "target_sha256": "3c5c5edea09dd8b394e64f2053dd2cec8980f526545f753e5908f3a8111dbb4f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gCASJoystickGobjID"
+      ],
+      "forced_match": [
+        "asm_barrier"
+      ]
     }
   ],
   "external_functions": [
@@ -19989,10 +20004,6 @@
       "address": "0x80035D58"
     },
     {
-      "name": "sub_80038098",
-      "address": "0x80038098"
-    },
-    {
       "name": "sub_80036A1C",
       "address": "0x80036A1C"
     },
@@ -20115,6 +20126,10 @@
     {
       "name": "sub_800E9F74",
       "address": "0x800E9F74"
+    },
+    {
+      "name": "__gtdf2",
+      "address": "0x800FF284"
     }
   ],
   "global_pointer": "0x80115C68",
