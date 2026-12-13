@@ -83,3 +83,126 @@ void sub_8003E2D4(SfRdMatrix *m)
     }
 }
 #endif
+
+/* 0x800410D0: sub_800410D0 (prototype interface.c func_8004146C, a static with no MAP entry). Radar zoom animation step: hides the target cursor when the mode shows no radar; steps the zoom level (sub_80040B50) and at its ends removes/adds the radar and its gauge lines; then lays out the radar frame quads, centre arrow and grid lines for the level, the gauge lines from the meter origins and the weapon icons and rounds/countdown text. Same as the prototype. FORCED (shaping_local): FORCED: the radar point helper SfRdRadarXY (main_a_inline.h) keeps the prototype's never-referenced 8-byte leftover block; best natural 458/472 (frame only). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/interface.c, used with the author's permission) as orientation. PS1-only. */
+#ifdef SF_PS1_MATCHING
+uint8_t sub_800410D0(uint8_t active)
+{
+    extern int32_t sfMode_ __asm__("SfInterfaceMode");
+    extern const uint8_t sfModeShown_[] __asm__("SfInterfaceModeShown");
+    extern int32_t sfSteps_[] __asm__("SfInterfaceModeSteps");
+    extern uint8_t sfRadarOn_ __asm__("sf_lower_radar_enabled_byte");
+    extern void *sfWindow_ __asm__("gInterfaceWindow");
+    extern SfRdLine sfLinesB_[] __asm__("SfRadarLinePolysB");
+    extern SfRdPoly4 sfFrame_[] __asm__("SfRadarFramePolys");
+    extern SfRdPolyG3 sfCenter_ __asm__("SfRadarCenterPoly");
+    extern SfRdLine sfLines_[] __asm__("SfRadarLinePolys");
+    extern const SfRdPoint sfOrigins_[] __asm__("SfMeterOrigins");
+    extern SfRdMulti sfIcons_[] __asm__("SfWeaponIconMultis");
+    extern uint16_t sfRoundsText_ __asm__("SfWeaponRoundsStringId");
+    extern uint16_t sfCountdownText_ __asm__("SfCountdownTextId");
+    extern void iDeleteTargetCursor(void);
+    extern void iInterfaceRadarRemove(void);
+    extern void iInterfaceRadarAdd(void);
+    extern uint8_t sub_80040B50(uint8_t active, int32_t *level);
+    extern void sub_80040FDC(SfRdLine *lines, int32_t n, int32_t color, int32_t semi);
+    extern void sfDeletePoly_(void *window, void *poly) __asm__("EGSDisplayDeletePoly");
+    extern void sfSetMultiXY_(SfRdMulti *multi, int32_t x, int32_t y) __asm__("SpriteSetMultiXY");
+    extern void sfMoveString_(uint16_t id, int32_t x, int32_t y) __asm__("TextMoveString");
+    int32_t *level;
+    int32_t lvl;
+    int32_t w;
+    int32_t h;
+    int32_t i;
+    int32_t len;
+    int32_t x;
+    int32_t y;
+    SfRdLine *line;
+
+    if (sfModeShown_[sfMode_] == 0 && !active) {
+        iDeleteTargetCursor();
+        return 0;
+    }
+    level = &sfSteps_[1];
+    if (!sub_80040B50(active, level)) {
+        return 0;
+    }
+    lvl = *level;
+    if (!active) {
+        if (lvl < 0) {
+            if (sfRadarOn_) {
+                iInterfaceRadarRemove();
+            }
+            for (i = 0; i < 4; i++) {
+                line = &sfLinesB_[i];
+                if (line->link) {
+                    sfDeletePoly_(sfWindow_, line);
+                }
+            }
+            return 0;
+        }
+        iDeleteTargetCursor();
+    } else if (lvl == 0) {
+        if (sfRadarOn_) {
+            iInterfaceRadarAdd();
+        }
+        sub_80040FDC(sfLinesB_, 4, 0xE77E6B, 1);
+    }
+
+    w = lvl * 2;
+    h = lvl * 20 / 12;
+    sfFrame_[0].xy[0] = SfRdRadarXY(SF_RD_XY(-w, -h));
+    sfFrame_[0].xy[1] = SfRdRadarXY(SF_RD_XY(w, -h));
+    sfFrame_[0].xy[2] = SfRdRadarXY(SF_RD_XY(-w, h));
+    sfFrame_[0].xy[3] = SfRdRadarXY(SF_RD_XY(w, h));
+    sfCenter_.xy1 = SfRdRadarXY(SF_RD_XY(-w, -h));
+    sfCenter_.xy2 = SfRdRadarXY(SF_RD_XY(w, -h));
+    line = sfLines_;
+    line->xy0 = SfRdRadarXY(SF_RD_XY(-w, 0));
+    line->xy1 = SfRdRadarXY(SF_RD_XY(w - 1, 0));
+
+    w = lvl * 18 / 12 * lvl / 12;
+    h = lvl * 15 / 12 * lvl / 12;
+    sfFrame_[1].xy[0] = SfRdRadarXY(SF_RD_XY(-w, -h));
+    sfFrame_[1].xy[1] = SfRdRadarXY(SF_RD_XY(w, -h));
+    sfFrame_[1].xy[2] = SfRdRadarXY(SF_RD_XY(-w, h));
+    sfFrame_[1].xy[3] = SfRdRadarXY(SF_RD_XY(w, h));
+
+    h -= 7;
+    if (h < 0) {
+        h = 0;
+    }
+    w = h ? 9 : 0;
+    for (i = 1; i < 5; i++) {
+        line[i].xy0 = SfRdRadarXY(SF_RD_XY((i & 1) ? w : -w, (i & 1) ? h : -h));
+        line[i].xy1 = SfRdRadarXY(SF_RD_XY((i & 2) ? w : -w, (i & 2) ? -h : h));
+    }
+
+    line = sfLinesB_;
+    line->xy0 = SF_RD_XY(-182, -94);
+    line->xy1 = SF_RD_XY(-182, lvl * 30 / 12 - 94);
+    for (i = 1; i < 4; i++) {
+        len = sfOrigins_[i].vx;
+        len += 178;
+        len = len * lvl / 12 * 4 - len * 3;
+        if (len > 0) {
+            line[i].xy0 = SF_RD_XY(-181, sfOrigins_[i].vy);
+            line[i].xy1 = SF_RD_XY(len - 182, sfOrigins_[i].vy);
+        } else {
+            line[i].xy0 = line[i].xy1 = 0x04000400;
+        }
+    }
+
+    x = 404;
+    x -= SfRdLevelScale(271, lvl);
+    y = 91;
+    for (i = 0; i < 23; i++) {
+        sfSetMultiXY_(&sfIcons_[i], x, y);
+    }
+    sfMoveString_(sfRoundsText_, x - 15, y + 3);
+    if (sfCountdownText_ != 0xFFFF) {
+        sfMoveString_(sfCountdownText_, -153, 130 - lvl * 80 / 12);
+    }
+    return 1;
+}
+#endif
