@@ -15,6 +15,17 @@ mechanically detectable construct (empty asm statement, register asm hint, `vola
 `do { } while (0)` or empty `for` loop) without declaring it, and prints clean/forced/asm totals for MAIN and the US 1.0 overlays. Rows credited
 before the decision are listed in GRANDFATHERED and are not relabelled here. See docs/BYTEMATCH.md.
 
+C with original inline asm (orchestrator ruling 2026-12-13): C cannot move $sp, so the scratchpad stack switch
+(lui at,0x1f80; sw sp,0(at); lui sp,0x1f80; ori sp,sp,0x3e0 ... lui sp,0x1f80; lw sp,0(sp)) was inline asm in the
+original. A row may emit exactly those instructions (SF_SPAD_STACK_ENTER/LEAVE/LEAVE_WAIT, or an equivalent template)
+when it declares "original_inline_asm": "scratchpad_stack_switch" with "original_inline_asm_ranges":
+[["0xSTART", "0xEND"], ...] (retail addresses, end exclusive, inside the row); such rows are counted on their own line
+("C original-inline-asm"). Putting the argument moves and the jal inside the asm as well (SF_SPAD_CALL0/CALL1/
+CALL0_WAIT) is NOT original inline asm: it is the forced construct scratch_call_asm (forced_match, FORCED: comment,
+counted as forced C). Every asm template in the body is checked instruction by instruction against the allowlist of
+its declaration. Instruction-emitting inline asm in a row with neither declaration is an error, except in the MAIN
+rows listed in config/inline_asm_grandfathered.json (credited before the ruling; not relabelled).
+
 Usage: python tools/audit_forced_matches.py [--list]
 """
 import argparse
@@ -29,13 +40,27 @@ from organize_xport import functions  # noqa: E402
 from overlay_inventory import load_inventory  # noqa: E402
 
 VOCABULARY = {'register_hint', 'asm_barrier', 'block_barrier', 'shaping_local', 'volatile', 'duplicate_alias',
-              'offset_arithmetic', 'dummy_argument'}
+              'offset_arithmetic', 'dummy_argument', 'scratch_call_asm'}
 DETECTORS = {
     'asm_barrier': re.compile(r'\b(?:__asm__|asm)\s*(?:__volatile__|volatile)?\s*\(\s*""\s*[:)]|\bSF_PS_BARRIER\b'),
     'register_hint': re.compile(r'\bregister\b[^;{}]*\b(?:__asm__|asm)\s*\(\s*"\$'),
     'volatile': re.compile(r'\bvolatile\b'),
     'block_barrier': re.compile(r'\bdo\s*\{\s*\}\s*while\s*\(\s*0\s*\)|\bfor\s*\([^()]*\)\s*;'),
 }
+# Instruction-emitting inline asm: an asm statement with a non-empty template, or a psx_inline.h macro.
+INLINE_ASM = re.compile(r'(?:^|[;{}]|^[ \t]*#[ \t]*define[ \t]+\w+(?:\([^)]*\))?)\s*'
+                        r'(?:__asm__|asm)\s*(?:__volatile__|volatile)?\s*\(\s*"[^"]'
+                        r'|\bSF_SPAD_[A-Z0-9_]+\s*\(|\bSF_LOAD_DELAY\s*\(|\bSF_GTE_[A-Z0-9_]+\s*\(', re.M)
+ASM_TEMPLATE = re.compile(r'(?:__asm__|asm)\s*(?:__volatile__|volatile)?\s*\(\s*((?:"(?:[^"\\]|\\.)*"\s*|#\s*\w+\s*)+)')
+SWITCH_INSNS = [r'\.set (?:no)?at', r'lui \$1, ?0x1f80', r'sw \$29, ?0\(\$1\)', r'lui \$29, ?0x1f80',
+                r'ori \$29, ?\$29, ?0x3e0', r'lw \$29, ?0\(\$29\)']
+# A nop is part of a template only as the load-delay slot after the sp restore or the delay slot after a jal.
+NOP_AFTER = re.compile(r'lw \$29, ?0\(\$29\)|jal \S+', re.I)
+CALL_INSNS = SWITCH_INSNS + [r'move \$[4-7], ?%\d', r'jal [A-Za-z_][A-Za-z0-9_]*', r'\.set (?:no)?reorder']
+SWITCH_MACROS = re.compile(r'SF_SPAD_STACK_(?:ENTER|LEAVE|LEAVE_WAIT)\Z')
+CALL_MACROS = re.compile(r'SF_SPAD_(?:STACK_(?:ENTER|LEAVE|LEAVE_WAIT)|CALL0|CALL1|CALL0_WAIT)\Z')
+ORIGINAL_INLINE_ASM = {'scratchpad_stack_switch'}
+INLINE_ASM_GRANDFATHERED = frozenset(json.loads((ROOT / 'config/inline_asm_grandfathered.json').read_text())['rows'])
 # Credited rows whose bodies already tripped a detector when the forced_match field was introduced.
 # They are not relabelled by this audit (owner decision 2026-12-13); see local survey notes in the PR.
 COMMENTS = re.compile(r'//[^\n]*|/\*.*?\*/', re.S)
@@ -47,14 +72,98 @@ def detect(body):
     return sorted(name for name, rx in DETECTORS.items() if rx.search(clean))
 
 
+def inline_asm_uses(body):
+    clean = COMMENTS.sub(' ', body)
+    return [m.group(0).strip(' \t\n;{}') for m in INLINE_ASM.finditer(clean)]
+
+
+def asm_instructions(body):
+    """Instruction lists of the asm templates written out in the body (macro uses are checked by name)."""
+    clean = COMMENTS.sub(' ', body)
+    out = []
+    for m in ASM_TEMPLATE.finditer(clean):
+        parts = re.findall(r'"((?:[^"\\]|\\.)*)"|#\s*(\w+)', m.group(1))
+        text = ''.join(lit if lit else 'sym_' + arg for lit, arg in parts)
+        out.append([i.strip() for i in re.split(r'\\n|\\t|;', text) if i.strip()])
+    return out
+
+
+def check_original_inline_asm(row, variants, scope='OVERLAY'):
+    """Errors for a row's instruction-emitting inline asm against its original_inline_asm / scratch_call_asm declaration."""
+    name, kind = row['name'], row.get('original_inline_asm')
+    forced_call = 'scratch_call_asm' in (row.get('forced_match') or [])
+    uses = [u for body, _ in variants for u in inline_asm_uses(body)]
+    errors = []
+    if kind is not None:
+        if kind not in ORIGINAL_INLINE_ASM:
+            return [f'{name}: original_inline_asm must be one of {sorted(ORIGINAL_INLINE_ASM)}']
+        ranges = row.get('original_inline_asm_ranges')
+        start, end = int(row['address'], 16), int(row['address'], 16) + row['size']
+        try:
+            spans = [(int(a, 16), int(b, 16)) for a, b in ranges]
+        except (TypeError, ValueError):
+            spans = None
+        if not ranges or spans is None or any(a % 4 or b % 4 or not start <= a < b <= end for a, b in spans):
+            errors.append(f'{name}: original_inline_asm_ranges must list word-aligned retail [start, end) spans inside the row')
+    elif not forced_call:
+        if uses and not (scope == 'MAIN' and name in INLINE_ASM_GRANDFATHERED):
+            return [f'{name}: instruction-emitting inline asm without original_inline_asm or forced scratch_call_asm']
+        return []
+    if not uses:
+        errors.append(f'{name}: declares inline asm but the source emits none')
+    macros, insns = (CALL_MACROS, CALL_INSNS) if forced_call else (SWITCH_MACROS, SWITCH_INSNS)
+    macro_uses = sorted({u.split('(')[0].strip() for u in uses if u.startswith('SF_')})
+    if any(not macros.match(u) for u in macro_uses):
+        errors.append(f'{name}: inline asm macros not allowed by its declaration: {[u for u in macro_uses if not macros.match(u)]}')
+    bad = sorted({i for body, _ in variants for template in asm_instructions(body) for k, i in enumerate(template)
+                  if not any(re.fullmatch(p, i, re.I) for p in insns)
+                  and not (i.lower() == 'nop' and k and NOP_AFTER.fullmatch(template[k - 1]))})
+    if bad:
+        errors.append(f'{name}: inline asm template has instructions outside its declaration: {bad}')
+    return errors
+
+
+DEFINE = re.compile(r'^[ \t]*#[ \t]*define[ \t]+(\w+)\((?:[^\\\n]|\\\n|\\.)*', re.M)
+
+
+STRING_DEFINE = re.compile(r'^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)[ \t]+((?:"(?:[^"\\\n]|\\.)*"[ \t]*(?:\\\n[ \t]*)?)+)$', re.M)
+
+
+def string_macros(text):
+    """Object-like macros of a source file whose replacement is only string literals (asm template pieces)."""
+    return {m.group(1): re.sub(r'\\\n', ' ', m.group(2)).strip() for m in STRING_DEFINE.finditer(text)}
+
+
+def expand_strings(text, strings):
+    for name, value in strings.items():
+        text = re.sub(r'\b' + name + r'\b', lambda _: value, text)
+    return text
+
+
+def asm_macros(text):
+    """Function-like macros of a source file whose replacement emits asm (a non-empty template)."""
+    strings = string_macros(text)
+    return {m.group(1): expand_strings(m.group(0), strings) for m in DEFINE.finditer(text)
+            if re.search(r'(?:__asm__|asm)\s*(?:__volatile__|volatile)?\s*\(\s*"[^"]', expand_strings(m.group(0), strings))}
+
+
 def bodies_in(paths):
     found = {}
     for path in paths:
         text = path.read_text(encoding='utf-8')
+        macros = asm_macros(text)
+        strings = string_macros(text)
         previous = 0
         for fn in sorted(functions(text), key=lambda item: item['start']):
+            body = text[fn['start']:fn['end']]
+            # A file-level asm macro used in the body is audited as part of it (its definition is appended).
+            used = [d for name, d in macros.items() if d not in body and re.search(r'\b' + name + r'\s*\(', body)]
+            if used:
+                body = body + '\n' + '\n'.join(used) + '\n'
+            # String macros used as asm template pieces are expanded so the templates can be checked.
+            body = expand_strings(body, strings)
             # The lead is the text between the previous function and this one (its header comment).
-            found.setdefault(fn['name'], []).append((text[fn['start']:fn['end']], text[previous:fn['start']]))
+            found.setdefault(fn['name'], []).append((body, text[previous:fn['start']]))
             previous = fn['end']
     return found
 
@@ -79,6 +188,7 @@ def audit(root=ROOT):
     for scope, row, variants in groups:
         name, flag = row['name'], row.get('forced_match')
         found = sorted({c for body, _ in variants for c in detect(body)})
+        errors.extend(check_original_inline_asm(row, variants, scope))
         if flag is not None:
             if not isinstance(flag, list) or not flag or len(set(flag)) != len(flag) or not set(flag) <= VOCABULARY:
                 errors.append(f'{name}: forced_match must be a non-empty list drawn from {sorted(VOCABULARY)}')
@@ -90,7 +200,12 @@ def audit(root=ROOT):
             forced_rows.append((scope, name, row['size'], flag))
         elif found and name not in GRANDFATHERED:
             errors.append(f'{name}: uses {found} without a forced_match flag')
-        key = f"{scope} C {'forced' if flag is not None else 'clean'}"
+        if flag is not None:
+            key = f'{scope} C forced'
+        elif row.get('original_inline_asm') is not None:
+            key = f'{scope} C original-inline-asm'
+        else:
+            key = f'{scope} C clean'
         t = totals.setdefault(key, [0, 0]); t[0] += 1; t[1] += row['size']
     return errors, totals, forced_rows
 

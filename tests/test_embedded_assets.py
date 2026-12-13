@@ -7,7 +7,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
-from embedded_assets import core_code_size, embedded_asset_ranges, noncode_ranges
+from embedded_assets import core_code_size, embedded_asset_ranges, main_data_view, noncode_ranges
 import matching
 
 
@@ -45,3 +45,24 @@ def test_retail_pchan_and_inline_data_are_excluded_from_core_coverage():
     assert any(s['address'] == 0x800BEB64 for s in spans)
     assert (0x800D37A8, 0x800D37FC) in noncode_ranges(config)
     assert any(s['address'] == 0x800D37FC for s in spans)
+
+
+def test_main_text_views_need_a_data_slot_or_an_embedded_asset():
+    slot = dict(name='gWord', address='0x80010020', size=4, sha256='0' * 64, evidence='fixture')
+    config = fixture(embedded_assets=[asset('0x80010040', 64)], text_data=[slot], main_data_inventory='x')
+    assert main_data_view(config, 'gOutside', 0x80010100, 4)
+    assert main_data_view(config, 'gWord', 0x80010020, 4)
+    assert not main_data_view(config, 'gOther', 0x80010020, 4)
+    assert not main_data_view(config, 'gWord', 0x80010020, 2)
+    # A view of the embedded asset (any name) stays wholly inside it; code is never viewable.
+    assert main_data_view(config, 'SfAssetHog', 0x80010040, 4)
+    assert main_data_view(config, 'SfAssetTail', 0x8001007C, 4)
+    assert not main_data_view(config, 'SfAssetPast', 0x8001007C, 8)
+    assert not main_data_view(config, 'gCode', 0x80010010, 4)
+
+
+def test_retail_pchan_hog_address_is_a_data_view():
+    config = matching.load_config(ROOT / 'config/ps1_matching.json')
+    assert main_data_view(config, 'SfPchanHog', 0x800982FC, 4)
+    assert main_data_view(config, 'gAmbientLight', 0x800D37F4, 4)
+    assert not main_data_view(config, 'SfBeforeHog', 0x800982F8, 8)

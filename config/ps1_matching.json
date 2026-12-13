@@ -17595,6 +17595,26 @@
         "--dont-force-G0",
         "--absolute-externs=gameObjectsInfo,gPlayerOffset,gSysInfo,gNPCLevelAlertFlag,gActivationDistance,pcPos,SfNpcViewOrigin"
       ]
+    },
+    {
+      "name": "MainLoop",
+      "address": "0x800145B4",
+      "size": 1416,
+      "target_sha256": "85040567f9e483b1dc9cd031e5210d2292489cf9004acf9f610f38f49dbe7c07",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick,SfWord_80116B8C,SfByte_80116AF0,sf_stream_system_state,gSysHaltState,mSystemStateDepth,gMovieOpenFlag,SfWord_801163B4,gObjPlayer,gLoadingString,gSpareTextWindow,SfWord_801169C4,gSysInfo,SfStreamFlags,SfScreenOffset,sf_multi_origin,gExeTick"
+      ],
+      "rodata": {
+        "address": "0x80010000",
+        "size": 64,
+        "target_sha256": "e59183781c853104cd497a7669780a348176a74d512f9ce9d454f35a7187411c"
+      },
+      "forced_match": [
+        "shaping_local"
+      ]
     }
   ],
   "external_functions": [
@@ -18848,11 +18868,6 @@
       "status": "PsyQ libapi ResetCallback (SIPHON.MAP); reference only, no matching credit."
     },
     {
-      "name": "MainLoop",
-      "address": "0x800145B4",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "npcRequestKneelRelease",
       "address": "0x80059108",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -19606,6 +19621,16 @@
       "name": "sub_8003352C",
       "address": "0x8003352C",
       "identity_evidence": "Retail inventory start; counterpart of the prototype SIPHON.MAP TargetShoot (target.c), called by sub_80025DFC with (gobj, 1, 0); body not reconstructed"
+    },
+    {
+      "name": "sub_80014FF8",
+      "address": "0x80014FF8",
+      "identity_evidence": "Retail inventory start; counterpart of the prototype SIPHON.MAP SysExecute (system.c), called by MainLoop in system states 0 and 5; body not reconstructed"
+    },
+    {
+      "name": "sub_800C973C",
+      "address": "0x800C973C",
+      "identity_evidence": "Retail inventory start; counterpart of the prototype SIPHON.MAP EGSDisplaySort (egsdisp.c), called by MainLoop with (not paused, paused ? 0x7FFFFFFF : gExeTick); body not reconstructed"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -28100,6 +28125,59 @@
       "access_width": 4,
       "identity_evidence": "Prototype SIPHON.MAP gActivationDistance (0x80110468): the prototype NPCLosUpdateOtherStuff stores EGSDisplayGetFuzzyFoggedOutDistance() to both npcVisibilityDistance and gActivationDistance; sub_80062BC0 (its US counterpart) stores the same value to npcVisibilityDistance (0x801169D0) and to this word, then widens it for levels 3, 7 and 10",
       "inferred_type": "int32_t activation distance; no Data matching credit"
+    },
+    {
+      "name": "SfOvlEntry_80149CF4",
+      "address": "0x80149CF4",
+      "size": 4,
+      "identity_evidence": "US overlay entry called by MainLoop in system state 4 with no arguments (the prototype MainLoop calls TitleExecute there). Authored MAIN address binding only; no Data or overlay code credit."
+    },
+    {
+      "name": "MenuExecute",
+      "address": "0x80145ACC",
+      "size": 4,
+      "identity_evidence": "Prototype SIPHON.MAP MenuExecute, called by the prototype MainLoop in system state 7; the US MainLoop calls 0x80145ACC there, which config/overlay_matching.json already names MenuExecute (MENU overlay). MAIN address binding only; no overlay code credit."
+    },
+    {
+      "name": "gMovieOpenFlag",
+      "address": "0x80141A20",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Prototype SIPHON.MAP gMovieOpenFlag (0x8013BBC0): the prototype MainLoop stops the movie in system state 3 unless gMovieOpenFlag is set, in which case it posts message 4/5; the US MainLoop tests this byte (overlay-resident; config/overlay_matching.json calls it sf_movie_open). Access view only; no Data matching credit."
+    },
+    {
+      "name": "gLoadingString",
+      "address": "0x8015469C",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "Prototype SIPHON.MAP gLoadingString (0x8014BAD0): the text handle the prototype MainLoop replaces, removes, resets to 0xFFFF and blinks in system state 8; the US MainLoop does the same with this halfword. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfWord_80116B8C",
+      "address": "0x80116B8C",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; retail-only word cleared by MainLoop before its first frame. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfWord_801169C4",
+      "address": "0x801169C4",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; demo buffer pointer that MainLoop clears and, in demo mode, points 0x8000 bytes into the overlay area before SysLoadData reads \\COMMON\\<level>.DEM into it. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfData_80115C68",
+      "address": "0x80115C68",
+      "size": 4,
+      "status": "AUTHORED name: the first .sdata word (prototype __sdata_org slot D_8010F600), an empty string that MainLoop passes to TextReplaceString when it clears the loading string. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfWord_80115C6C",
+      "address": "0x80115C6C",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol (prototype .sdata word D_8010F604); the system state MainLoop last sorted the display for. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
