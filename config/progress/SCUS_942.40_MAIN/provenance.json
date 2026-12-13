@@ -1,6 +1,6 @@
 {
-  "report_sha256": "b90d967fe768bc7f3092d361128e2d0c541e1781e7be8ea62d00583beffe9724",
-  "source_digest": "1c56df25ff705fed85f8483fb8cfed18ac228199ef721469ba6ba2998733044d",
+  "report_sha256": "a4cc8cf8ede2f84139ed3c3023cd44841d66abfdf6c48fcf29c7862fa4ed29e6",
+  "source_digest": "fa2f68f4b9f6600e781cd5c7801afafd141596e188132e104ea6affb464773d6",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "aff7b205c5ac6fd5ded801750d4e7d78ab29e7cf89c8c59562ce8e4877710ae2",
+      "inventory_sha256": "ce3d4825414b5a1a2d7da990e4782c19233b7c66a46f874011f9fafd0c3c5ef5",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -23583,6 +23583,89 @@
               ]
             },
             {
+              "name": "LevelLoadCallback",
+              "guest_name": "sf_LevelLoadCallback",
+              "address": "0x8014d3a8",
+              "size": 332,
+              "original_inline_asm": "scratchpad_stack_switch",
+              "original_inline_asm_ranges": [
+                [
+                  "0x8014d40c",
+                  "0x8014d42c"
+                ],
+                [
+                  "0x8014d4b4",
+                  "0x8014d4dc"
+                ]
+              ],
+              "target_sha256": "2b5fe01c73ce072912643a6905ce72b483b30789f7e4b449e5a7d723e0b93fd5",
+              "native_source": "src/recovered/overlay_init_counterparts.c",
+              "native_body_sha256": "725e62f598511a79e92512151d3dfe7ac5f0ea711b3249552b8928f158f7104f",
+              "guest_source": "src/xport/overlays/init/counterparts.c",
+              "guest_body_sha256": "9057c1eeac5965c2bc7edae7d35db7048eb129a4f9c4cf97cdf0dba6dc6100f5",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [
+                "--expand-div"
+              ],
+              "global_symbols": [
+                {
+                  "name": "sf_llcb_busy_801546F8",
+                  "address": "0x801546f8",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_llcb_ticks_801546A0",
+                  "address": "0x801546a0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_llcb_gSystemTick",
+                  "address": "0x801169a4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_llcb_mode_80116984",
+                  "address": "0x80116984",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_llcb_level_80130C88",
+                  "address": "0x80130c88",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_llcb_counts_801546A4",
+                  "address": "0x801546a4",
+                  "size": 80,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_llcb_TextUpdate",
+                  "address": "0x80086830"
+                },
+                {
+                  "name": "sf_llcb_InterfaceAnimate",
+                  "address": "0x8003b1fc"
+                },
+                {
+                  "name": "sf_llcb_InitUpdateModeSixLines",
+                  "address": "0x8014d4f4"
+                },
+                {
+                  "name": "sf_llcb_EGSDisplaySort",
+                  "address": "0x800c973c"
+                }
+              ]
+            },
+            {
               "name": "InitUpdateModeSixLines",
               "guest_name": "sf_InitUpdateModeSixLines",
               "address": "0x8014d4f4",
@@ -30316,6 +30399,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "d044d094694ac1d2148d12509c499d42b4ad8506ca6ffc1d036b894e21ac9c19"
+    "compiler_ledger_sha256": "1513efe2b355608da6f817a670e852003e7ded30b4bcd894c3f5e05e209d8111"
   }
 }
