@@ -18136,6 +18136,17 @@
       "forced_match": [
         "asm_barrier"
       ]
+    },
+    {
+      "name": "sub_80087528",
+      "address": "0x80087528",
+      "size": 312,
+      "target_sha256": "036d322cfb2e8ee61141f83652e400ecb81dfe6ade720e7c62d0064512f40900",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -20118,11 +20129,6 @@
       "name": "__gedf2",
       "address": "0x800FF1A4",
       "identity_evidence": "SIPHON.MAP __gedf2 0x800F9174 (+0x6030, same shift as __floatsidf); libcall for WeaponTaser's tick >= 30.0 test"
-    },
-    {
-      "name": "sub_80087528",
-      "address": "0x80087528",
-      "identity_evidence": "MAIN routine at 0x80087528 (prototype text.c func_800862B0, string recolour) called by sub_800869EC; unmatched, bound by address"
     },
     {
       "name": "GsSetLightMode",
