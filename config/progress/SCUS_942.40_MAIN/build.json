@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "f2272ca848d57ddd2d6b5e00519a57c433442d390f4c58b737d63d869063aa04",
+  "source_digest": "3f1c602c33c2de41f6084936bd5d8878db1bd70b4578bcf69dc4c796399dd4cc",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -25218,12 +25218,51 @@
       "compiled_size": 1112,
       "compiled_sha256": "2312532d1cfcd6bd4c2e8274191e136eea940883415d1ed7b3d7bf0e6b3dbebc",
       "exact": true
+    },
+    {
+      "name": "sub_800C973C",
+      "source_path": "src/recovered/claude_main_r15_forced.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gImagePtr,lastCounterTick,lastCounterTickSort,gOutPacket,GsOUT_PACKET_P,SfStreamFlags,sf_packet_area_end"
+      ],
+      "address": "0x800C973C",
+      "target_size": 3804,
+      "compiled_size": 3804,
+      "compiled_sha256": "7be44a67fcd38fd2ecf7fc0225dbcf098c67fc6da63e048f67264bc23abfdb22",
+      "exact": true,
+      "rodata": {
+        "address": "0x800138B0",
+        "target_size": 16,
+        "compiled_address": "0x800138B0",
+        "compiled_size": 16,
+        "compiled_sha256": "babe6c808271fe64a7dfbbbace8ad2af8d06bc89875c721edee6af2831802c4a",
+        "exact": true
+      }
+    },
+    {
+      "name": "sub_800950C4",
+      "source_path": "src/recovered/claude_mainb_r13_forced.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800950C4",
+      "target_size": 480,
+      "compiled_size": 480,
+      "compiled_sha256": "c5d232e18d9478b9369923eb5ab4d093c8ebc0dc7518e9f20b37e250c39c07e1",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "f2272ca848d57ddd2d6b5e00519a57c433442d390f4c58b737d63d869063aa04",
+    "source_digest": "3f1c602c33c2de41f6084936bd5d8878db1bd70b4578bcf69dc4c796399dd4cc",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
