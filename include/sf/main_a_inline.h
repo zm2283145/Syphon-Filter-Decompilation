@@ -248,4 +248,15 @@ static __inline void SfGrenadeFixDiv(int32_t a, int32_t b, int32_t *out)
 }
 #endif
 
+#ifdef SF_PS1_MATCHING
+/* Blocking-object test of DamageRadius (0x8006A4B8): an object whose word at +0x20 masked with 0xFF0010 is 0x90000
+ * stops the blast's line of sight. A static inline in the original unit (as in SF2's DamageRadius); written as a plain
+ * expression the compiler hoists the 0x90000 constant out of the hit loop. AUTHORED names. */
+typedef struct SfDamageGobjFlags { uint8_t opaque_00[32]; uint32_t flags; } SfDamageGobjFlags;
+
+static __inline uint8_t SfDamageGobjBlocksBlast(void *gobj)
+{
+    return (((SfDamageGobjFlags *)gobj)->flags & 0xFF0010) == 0x90000;
+}
+#endif
 #endif
