@@ -18058,6 +18058,20 @@
       "forced_match": [
         "register_hint"
       ]
+    },
+    {
+      "name": "sub_800950C4",
+      "address": "0x800950C4",
+      "size": 480,
+      "target_sha256": "c5d232e18d9478b9369923eb5ab4d093c8ebc0dc7518e9f20b37e250c39c07e1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "forced_match": [
+        "shaping_local"
+      ]
     }
   ],
   "external_functions": [
@@ -19758,12 +19772,6 @@
       "address": "0x80095464",
       "status": "unverified dependency",
       "identity_evidence": "Authored name; retail address binding only (match-main): predicate called by sub_80096A30 with (obj + 68, word 36, word 48)"
-    },
-    {
-      "name": "sub_800950C4",
-      "address": "0x800950C4",
-      "status": "unverified dependency",
-      "identity_evidence": "Authored name; retail address binding only (match-main): called by sub_80096A30 when byte 56 stays set"
     },
     {
       "name": "sub_800C1B54",
