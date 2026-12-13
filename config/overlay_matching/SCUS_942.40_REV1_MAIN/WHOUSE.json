@@ -1,0 +1,1036 @@
+{
+  "id": "WHOUSE",
+  "input": "analysis/ntsc-u-v1.1-new/extracted/BIN/WHOUSE.OVL",
+  "file_sha256": "b7e15fa9ed72496f3a5785b9538403e588b81ac4b02518140cbce61612be6290",
+  "load_address": "0x80146630",
+  "header": "include/sf/overlay_whouse.h",
+  "header_sha256": "ac1aaf43fb785efd937532ae6a7103c557688648189d1bec0a4b4c9c6dbd363f",
+  "functions": [
+    {
+      "name": "WhouseCountdownExpired",
+      "guest_name": "sf_WhouseCountdownExpired",
+      "address": "0x80146eb0",
+      "size": 164,
+      "target_sha256": "d6ab168b4e02e58c1f77e9896e2216508a88694c51104d5d7dd3c187fef30fca",
+      "native_source": "src/recovered/overlay_whouse_counterparts.c",
+      "native_body_sha256": "694e2067af9cc474536e21eaef4745bc052d9190fe36457153238c6b468343a9",
+      "guest_source": "src/xport/overlays/whouse/counterparts.c",
+      "guest_body_sha256": "c55ae66d65ed3bbae1feda7349740a1b30aa7ef8723910b34ac76afba6cc2f47",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_whouse_countdown_player",
+          "address": "0x80116b9c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_whouse_countdown_death_line",
+          "address": "0x80116b4c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_whouse_countdown_failed",
+          "address": "0x80116b24",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "gExploShakeVector",
+          "address": "0x8010b770",
+          "size": 16,
+          "access_width": 4
+        },
+        {
+          "name": "sf_whouse_countdown_player_id",
+          "address": "0x80116ab0",
+          "size": 4,
+          "access_width": 4
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "LevelMissionFailed",
+          "address": "0x80017970"
+        },
+        {
+          "name": "GameCameraShakeStart",
+          "address": "0x80020724"
+        },
+        {
+          "name": "EGSDisplaySetFlashTime",
+          "address": "0x800cc790"
+        },
+        {
+          "name": "sf_whouse_sub_80050AB0",
+          "address": "0x80050ab0"
+        },
+        {
+          "name": "DamageKillAllPeople",
+          "address": "0x8006a398"
+        }
+      ]
+    },
+    {
+      "name": "WhouseStartGenerators",
+      "guest_name": "sf_WhouseStartGenerators",
+      "address": "0x80146f54",
+      "size": 56,
+      "target_sha256": "f2382f202b8be88d5d8444519013a60d664dc4d98911c2785955216394118d3f",
+      "native_source": "src/recovered/overlay_whouse.c",
+      "native_body_sha256": "cbd4b63877642cf781d5dd5e2dae87fcce7d63496f5d861d2288bc34e2b6a932",
+      "guest_source": "src/xport/overlays/whouse/leaves.c",
+      "guest_body_sha256": "09e7078d92158ec7723c33ffa8e23a93e130a580730d779aed67f8b1c3b171f5",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [],
+      "external_functions": [
+        {
+          "name": "sub_8006BC98",
+          "address": "0x8006bc98"
+        },
+        {
+          "name": "sub_8006D6E0",
+          "address": "0x8006d6e0"
+        }
+      ]
+    },
+    {
+      "name": "WhouseStopChannels",
+      "guest_name": "sf_WhouseStopChannels",
+      "address": "0x80146f8c",
+      "size": 48,
+      "target_sha256": "0b04d25f71f9deefcc75a60e05169a4e6e9d912d75098e3a69a27de8d8f691ed",
+      "native_source": "src/recovered/overlay_whouse.c",
+      "native_body_sha256": "ded4583a094f3f4741f12156c6b9b602bef78762b7d0519eb01e502b717c3558",
+      "guest_source": "src/xport/overlays/whouse/leaves.c",
+      "guest_body_sha256": "dc7b2f8adafc2d25dcf40b3b6a13db1dd2794e8fb1e68480868be03828adbded",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [],
+      "external_functions": [
+        {
+          "name": "sub_8006BE10",
+          "address": "0x8006be10"
+        }
+      ]
+    },
+    {
+      "name": "WhouseLevelAlert",
+      "guest_name": "sf_WhouseLevelAlert",
+      "address": "0x80146fbc",
+      "size": 364,
+      "target_sha256": "91548bd2cd501449de8e98e551111f1744906763266bcd3f9eee36b741ebf5e6",
+      "native_source": "src/recovered/overlay_whouse_counterparts.c",
+      "native_body_sha256": "5647197c08254441de6a6292ad9ea76e979ba92aa5ff41f2c3ba20cf05dafa9d",
+      "guest_source": "src/xport/overlays/whouse/counterparts.c",
+      "guest_body_sha256": "2ecc4141bdfa17a3014b78c90b21d019b2a2cec83e4ccb67e020be185e4cdf3a",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_whouse_alerted_80116A95",
+          "address": "0x80116a95",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_whouse_objectives_8011699C",
+          "address": "0x8011699c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_whouse_data_80148518",
+          "address": "0x80148518",
+          "size": 40,
+          "access_width": 4
+        },
+        {
+          "name": "sf_whouse_cb_80115C80",
+          "address": "0x80115c80",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_whouse_byte_8011692C",
+          "address": "0x8011692c",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_whouse_gDefaultLevelDmgFX",
+          "address": "0x80116a20",
+          "size": 2,
+          "access_width": 2
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "sf_whouse_npcSetLevelAlert",
+          "address": "0x8005a17c"
+        },
+        {
+          "name": "sf_whouse_SaveObjectivesNTimersReinit",
+          "address": "0x80092308"
+        },
+        {
+          "name": "sf_whouse_sub_80017ED8",
+          "address": "0x80017ed8"
+        },
+        {
+          "name": "sf_whouse_InterfaceCountdownGet",
+          "address": "0x80040288"
+        },
+        {
+          "name": "sf_whouse_InterfaceStartCountdownAfterGameCam",
+          "address": "0x80040154"
+        },
+        {
+          "name": "WhouseStartGenerators",
+          "address": "0x80146f54"
+        },
+        {
+          "name": "WhouseStopChannels",
+          "address": "0x80146f8c"
+        },
+        {
+          "name": "sf_whouse_LevelSetObjectiveInstructionsCallback",
+          "address": "0x8001746c"
+        },
+        {
+          "name": "sf_whouse_cb_80146EB0",
+          "address": "0x80146eb0"
+        }
+      ]
+    },
+    {
+      "name": "WhouseShowObjectiveCount",
+      "guest_name": "sf_WhouseShowObjectiveCount",
+      "address": "0x80147128",
+      "size": 84,
+      "target_sha256": "9dd1262c3c48c52d63e8b60946ffba04659dfc3cfb2a6c982b1c9f10473a52d1",
+      "native_source": "src/recovered/overlay_whouse.c",
+      "native_body_sha256": "7f8bf63df4ea55b1a47226bfae6bd247004067845c95bf200a6904c9622115bd",
+      "guest_source": "src/xport/overlays/whouse/leaves.c",
+      "guest_body_sha256": "b63e582e6196f3c2d402e0ef3a2ba51ce7e476c3d8ee6b0f2ca1579da3eb28b9",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_whouse_data_80148578",
+          "address": "0x80148578",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_whouse_word_8014850C",
+          "address": "0x8014850c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_whouse_word_80116318",
+          "address": "0x80116318",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_whouse_data_80146634",
+          "address": "0x80146634",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_whouse_half_80148610",
+          "address": "0x80148610",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_whouse_half_8014860C",
+          "address": "0x8014860c",
+          "size": 2,
+          "access_width": 2
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "StringObjectiveObjectsRemaining2",
+          "address": "0x8008bab8"
+        }
+      ]
+    },
+    {
+      "name": "WhouseAlarmOnId",
+      "guest_name": "sf_WhouseAlarmOnId",
+      "address": "0x8014717c",
+      "size": 164,
+      "target_sha256": "6573c8a3643e9a73ac03aba92aa55faf4082dff36eccec58d113e2ea2afb01a4",
+      "native_source": "src/recovered/overlay_whouse.c",
+      "native_body_sha256": "626d12b1143068d2174d7ef61ece16b455b0fb8bd6d649937e5a598696487abf",
+      "guest_source": "src/xport/overlays/whouse/leaves.c",
+      "guest_body_sha256": "6bec092a52a86c529dae6b6188748c00c32f59a69b23afa910e5a9f3ae108996",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_whouse_word_80116AB0",
+          "address": "0x80116ab0",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_whouse_alarm_started",
+          "address": "0x80148614",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_whouse_half_80116AAE",
+          "address": "0x80116aae",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "gameObjectsInfo",
+          "address": "0x80115ccc",
+          "size": 4,
+          "access_width": 4
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "sub_8006C620",
+          "address": "0x8006c620"
+        }
+      ]
+    },
+    {
+      "name": "WhouseAlarmTriggered",
+      "guest_name": "sf_WhouseAlarmTriggered",
+      "address": "0x80147220",
+      "size": 180,
+      "target_sha256": "4f0de7eb6c7a4e7a35abd91732f004f78c01890b52805f55d5303bde1aab8130",
+      "native_source": "src/recovered/overlay_whouse.c",
+      "native_body_sha256": "9c6e66437b92baa32cf5827f0900d908b074d7f7e19b5a6f4df07a99ba2ef202",
+      "guest_source": "src/xport/overlays/whouse/leaves.c",
+      "guest_body_sha256": "32cba934b4b2d0a5dfdd9722d75fae311b0778e64c6553b44be724dc8fe4a675",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_whouse_half_80116AAE",
+          "address": "0x80116aae",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "gameObjectsInfo",
+          "address": "0x80115ccc",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "gObjectives",
+          "address": "0x8011699c",
+          "size": 4,
+          "access_width": 4
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "SysSoundIsXAPlaying",
+          "address": "0x8006c180"
+        },
+        {
+          "name": "sub_8006C7CC",
+          "address": "0x8006c7cc"
+        },
+        {
+          "name": "sub_80017970",
+          "address": "0x80017970"
+        }
+      ]
+    },
+    {
+      "name": "WhouseObjectiveFlags5",
+      "guest_name": "sf_WhouseObjectiveFlags5",
+      "address": "0x801472d4",
+      "size": 96,
+      "target_sha256": "58fe44deb8dd9dfaa78ca8df559f1a6f83aba440e740b5e5302af3b39c1c0e77",
+      "native_source": "src/recovered/overlay_whouse.c",
+      "native_body_sha256": "4a9426fefe589074b1f16a00e624111f0800bf89d8d9f1b6bd72441ebbb3d531",
+      "guest_source": "src/xport/overlays/whouse/leaves.c",
+      "guest_body_sha256": "3c555006e2838e0870b1f5d44b592575514589ba6c228556048d061129b9f525",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_whouse_byte_80116B24",
+          "address": "0x80116b24",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "gObjectives",
+          "address": "0x8011699c",
+          "size": 4,
+          "access_width": 4
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "sub_80017BB0",
+          "address": "0x80017bb0"
+        }
+      ]
+    },
+    {
+      "name": "WhouseCrateDestroyed",
+      "guest_name": "sf_WhouseCrateDestroyed",
+      "address": "0x80147334",
+      "size": 516,
+      "target_sha256": "1e94c2cd1f3d082c1271b642029077fe6c81f36a7200c5263885ef59219cb9ab",
+      "native_source": "src/recovered/overlay_whouse.c",
+      "native_body_sha256": "dd49fb9ac141ba09f49bb7d2d0d373c630b2c34e5de6e2c835eed8bb5f61acdb",
+      "guest_source": "src/xport/overlays/whouse/leaves.c",
+      "guest_body_sha256": "c276e090f5beec7d6b4d0cf29cd68b3393b32d742682d1d1c5a0f3ce209e14b4",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "gameObjectsInfo",
+          "address": "0x80115ccc",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "gameObjectsModelInfo",
+          "address": "0x80116b98",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_whouse_half_80148610",
+          "address": "0x80148610",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_whouse_half_8014860C",
+          "address": "0x8014860c",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_whouse_word_80148510",
+          "address": "0x80148510",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_whouse_half_80130C88",
+          "address": "0x80130c88",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_whouse_word_80116AB0",
+          "address": "0x80116ab0",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_whouse_byte_80116944",
+          "address": "0x80116944",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_whouse_byte_80116B24",
+          "address": "0x80116b24",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "gObjPlayer",
+          "address": "0x80116b9c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_whouse_word_801162E0",
+          "address": "0x801162e0",
+          "size": 4,
+          "access_width": 4
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "sub_8008B9B4",
+          "address": "0x8008b9b4"
+        },
+        {
+          "name": "WhouseShowObjectiveCount",
+          "address": "0x80147128"
+        },
+        {
+          "name": "sub_8006C9D4",
+          "address": "0x8006c9d4"
+        },
+        {
+          "name": "GameSysSetLetterBoxMode",
+          "address": "0x80016f90"
+        },
+        {
+          "name": "sub_800354E8",
+          "address": "0x800354e8"
+        },
+        {
+          "name": "CASRequestAction",
+          "address": "0x80028f3c"
+        },
+        {
+          "name": "sub_80017530",
+          "address": "0x80017530"
+        },
+        {
+          "name": "sf_whouse_strlen",
+          "address": "0x800ec8a4"
+        },
+        {
+          "name": "sub_80092808",
+          "address": "0x80092808"
+        },
+        {
+          "name": "LevelObjectiveComplete",
+          "address": "0x80017c24"
+        }
+      ]
+    },
+    {
+      "name": "WhouseFenceShutdown",
+      "guest_name": "sf_WhouseFenceShutdown",
+      "address": "0x80147538",
+      "size": 344,
+      "target_sha256": "073d03ec0a8e6ae2ae9e1157e268174c2d1603261926259709735b21093b9b40",
+      "native_source": "src/recovered/overlay_whouse.c",
+      "native_body_sha256": "45c7a76da8d7c8104dae01527335008cf75db6ce9a9c21298561102016f91ffa",
+      "guest_source": "src/xport/overlays/whouse/leaves.c",
+      "guest_body_sha256": "799eeb7cfe6f2e35ee3817ffe7377d2a1b8b8c9897a7e340395e0f39292460ab",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "gElectricFenceFlag",
+          "address": "0x80116a3c",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "gLevelGameObjCount",
+          "address": "0x80116a5c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "gameObjectsInfo",
+          "address": "0x80115ccc",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "gameObjectsModelInfo",
+          "address": "0x80116b98",
+          "size": 4,
+          "access_width": 4
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "SysPostMessage",
+          "address": "0x80015364"
+        },
+        {
+          "name": "LevelObjectiveComplete",
+          "address": "0x80017c24"
+        }
+      ]
+    },
+    {
+      "name": "WhouseMovieOnId",
+      "guest_name": "sf_WhouseMovieOnId",
+      "address": "0x80147690",
+      "size": 120,
+      "target_sha256": "ddad1b431bd305445ae37a9f1c931a8ee19df5c773eac775a75a7c4aaa554652",
+      "native_source": "src/recovered/overlay_whouse.c",
+      "native_body_sha256": "4e94d029804a1dc181e398c20fe66d92817977a7150de37a869200b754117119",
+      "guest_source": "src/xport/overlays/whouse/leaves.c",
+      "guest_body_sha256": "12117b29d41a7093e1d68335b47538fa744987678a81f26b02a6de189468e3b2",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "gameObjectsInfo",
+          "address": "0x80115ccc",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_whouse_byte_80116B24",
+          "address": "0x80116b24",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_whouse_half_80116AAE",
+          "address": "0x80116aae",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_whouse_movie_80146E44",
+          "address": "0x80146e44",
+          "size": 4,
+          "access_width": 4
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "ObjectDoMovieEx",
+          "address": "0x8002a2a0"
+        }
+      ]
+    },
+    {
+      "name": "WhouseFinishObjective",
+      "guest_name": "sf_WhouseFinishObjective",
+      "address": "0x80147708",
+      "size": 192,
+      "target_sha256": "eb416905acdeca0146483486cf5b236d8ecfd68ffab02b0514d9a50e908b5b83",
+      "native_source": "src/recovered/overlay_whouse.c",
+      "native_body_sha256": "c6d7fb564295c6f8b4bb2d4041d51c2f7d6d891cb288231053b2f2c15b08560b",
+      "guest_source": "src/xport/overlays/whouse/leaves.c",
+      "guest_body_sha256": "ed31df280926a082098a60b4419f3b6afdc5bf33e36fcbfb9391f70cdec94552",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_whouse_half_80148608",
+          "address": "0x80148608",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_whouse_half_80116946",
+          "address": "0x80116946",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_whouse_half_80116AAE",
+          "address": "0x80116aae",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "gameObjectsInfo",
+          "address": "0x80115ccc",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "gObjectives",
+          "address": "0x8011699c",
+          "size": 4,
+          "access_width": 4
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "sub_8002CFAC",
+          "address": "0x8002cfac"
+        },
+        {
+          "name": "GameCameraRequestCutToBehind",
+          "address": "0x800201f0"
+        },
+        {
+          "name": "CASRequestAction",
+          "address": "0x80028f3c"
+        },
+        {
+          "name": "LevelObjectiveComplete",
+          "address": "0x80017c24"
+        }
+      ]
+    },
+    {
+      "name": "WhouseFenceMessageId",
+      "guest_name": "sf_WhouseFenceMessageId",
+      "address": "0x801477c8",
+      "size": 32,
+      "target_sha256": "9f89b1f68fcbbd2c5c3c7f4a95694e98788d20a28aaf5089a02481ebe150c54b",
+      "native_source": "src/recovered/overlay_whouse.c",
+      "native_body_sha256": "26fdcdd1ffe787ef3b10ce2d86be6c88805fbbf2ecb720cd34fe5815ec179b07",
+      "guest_source": "src/xport/overlays/whouse/leaves.c",
+      "guest_body_sha256": "cb5512e794f4b67b395d507dc6126af8041727420784693dc0c59e7ebbac155d",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "gElectricFenceFlag",
+          "address": "0x80116a3c",
+          "size": 1,
+          "access_width": 1
+        }
+      ]
+    },
+    {
+      "name": "WhouseGetData",
+      "guest_name": "sf_WhouseGetData",
+      "address": "0x801477e8",
+      "size": 16,
+      "target_sha256": "bf39b709af3fc9a9000a0ef075113a954f099506c32915e413f3b0519845e610",
+      "native_source": "src/recovered/overlay_whouse.c",
+      "native_body_sha256": "82b1b938d3e65ac066238da8612cc99d43b69d49f50b55d52c3a9cab9e08f615",
+      "guest_source": "src/xport/overlays/whouse/leaves.c",
+      "guest_body_sha256": "ad5b06a00bee95ed28418ebee754a67159b049a451e871f4be9cba669c83c39f",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_whouse_data_80146634",
+          "address": "0x80146634",
+          "size": 4,
+          "access_width": 4
+        }
+      ]
+    },
+    {
+      "name": "WhouseSelectMessage",
+      "guest_name": "sf_WhouseSelectMessage",
+      "address": "0x801477f8",
+      "size": 80,
+      "target_sha256": "f84a9e4424575199db68f127a9dd0e854c9c8f91e69b9b0c0374b75ea4805815",
+      "native_source": "src/recovered/overlay_whouse.c",
+      "native_body_sha256": "89284b438f74f356b56c41f51983c0b73d7e00057515bbe01426bdc4b8bf060b",
+      "guest_source": "src/xport/overlays/whouse/leaves.c",
+      "guest_body_sha256": "d72c8e1f2e6d27bec87fc7d020378849f71f5c931594fb1ccfb4c1a8a87b04e7",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_whouse_data_80146634",
+          "address": "0x80146634",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_whouse_word_80148514",
+          "address": "0x80148514",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "gPowerSwitchMsg",
+          "address": "0x8011630c",
+          "size": 4,
+          "access_width": 4
+        }
+      ]
+    },
+    {
+      "name": "iWhouseInit",
+      "guest_name": "sf_iWhouseInit",
+      "address": "0x80147848",
+      "size": 976,
+      "target_sha256": "a01f665e2336b4de85cd16a0bb97f31542f8ace11d80f675d0d2c7a213a9fa63",
+      "native_source": "src/recovered/overlay_whouse_counterparts.c",
+      "native_body_sha256": "2aaba5dd221a4eba352a39e799a3bbf639f7155953bdaf0b620dd74bf9e6500f",
+      "guest_source": "src/xport/overlays/whouse/counterparts.c",
+      "guest_body_sha256": "66bbb0288f61853acbc0c9ff1acf28a57244ba2bc5c2dd696ce3daa7f1bc3cf9",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "gameObjectsInfo",
+          "address": "0x80115ccc",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_whouse_npc_name_80116934",
+          "address": "0x80116934",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_whouse_objective_8011699C",
+          "address": "0x8011699c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_whouse_half_80116A20",
+          "address": "0x80116a20",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_whouse_byte_80116A3C",
+          "address": "0x80116a3c",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_whouse_count_80116A5C",
+          "address": "0x80116a5c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_whouse_alerted_80116A95",
+          "address": "0x80116a95",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_whouse_npc_id_80116AAE",
+          "address": "0x80116aae",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_whouse_models_80116B98",
+          "address": "0x80116b98",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_whouse_npc_text_80148514",
+          "address": "0x80148514",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_whouse_data_80148540",
+          "address": "0x80148540",
+          "size": 8,
+          "access_width": 4
+        },
+        {
+          "name": "sf_whouse_text_80148578",
+          "address": "0x80148578",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_whouse_word_80148604",
+          "address": "0x80148604",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_whouse_ref_80148608",
+          "address": "0x80148608",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_whouse_sniffers_8014860C",
+          "address": "0x8014860c",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_whouse_sniffers_set_80148610",
+          "address": "0x80148610",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_whouse_byte_80148614",
+          "address": "0x80148614",
+          "size": 1,
+          "access_width": 1
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "sf_whouse_LevelSetEOLCallback",
+          "address": "0x8001745c"
+        },
+        {
+          "name": "sf_whouse_LevelObjectiveAdd",
+          "address": "0x80017ed8"
+        },
+        {
+          "name": "sf_whouse_ObjectSetMovieDoneCallback",
+          "address": "0x8002a3f4"
+        },
+        {
+          "name": "sf_whouse_ObjectSetSpecialObjectCallback",
+          "address": "0x8002d2d8"
+        },
+        {
+          "name": "sf_whouse_SfObjectSetCallback8002D56C",
+          "address": "0x8002d56c"
+        },
+        {
+          "name": "sf_whouse_npcSetLevelAlert",
+          "address": "0x8005a17c"
+        },
+        {
+          "name": "sf_whouse_DamageSetDamagedCallback",
+          "address": "0x800686e4"
+        },
+        {
+          "name": "sf_whouse_DamageSetDestroyedCallback",
+          "address": "0x800686f4"
+        },
+        {
+          "name": "sf_whouse_SetLockedStringCallback",
+          "address": "0x8008be80"
+        },
+        {
+          "name": "sf_whouse_SetUseStringCallback",
+          "address": "0x8008be90"
+        },
+        {
+          "name": "sf_whouse_UseSetComputerCallback",
+          "address": "0x80091220"
+        },
+        {
+          "name": "sf_whouse_UseSetSwitchCallback",
+          "address": "0x80091cf8"
+        },
+        {
+          "name": "sf_whouse_func_80092308",
+          "address": "0x80092308"
+        },
+        {
+          "name": "sf_whouse_EGSDisplayRegisterSnifferAnim",
+          "address": "0x800d0d9c"
+        },
+        {
+          "name": "WhouseShowObjectiveCount",
+          "address": "0x80147128"
+        },
+        {
+          "name": "WhouseAlarmOnId",
+          "address": "0x8014717c"
+        },
+        {
+          "name": "WhouseAlarmTriggered",
+          "address": "0x80147220"
+        },
+        {
+          "name": "WhouseObjectiveFlags5",
+          "address": "0x801472d4"
+        },
+        {
+          "name": "WhouseCrateDestroyed",
+          "address": "0x80147334"
+        },
+        {
+          "name": "WhouseFenceShutdown",
+          "address": "0x80147538"
+        },
+        {
+          "name": "WhouseMovieOnId",
+          "address": "0x80147690"
+        },
+        {
+          "name": "WhouseFinishObjective",
+          "address": "0x80147708"
+        },
+        {
+          "name": "WhouseFenceMessageId",
+          "address": "0x801477c8"
+        },
+        {
+          "name": "WhouseGetData",
+          "address": "0x801477e8"
+        },
+        {
+          "name": "WhouseSelectMessage",
+          "address": "0x801477f8"
+        }
+      ]
+    },
+    {
+      "name": "WhouseObjectiveFlag4",
+      "guest_name": "sf_WhouseObjectiveFlag4",
+      "address": "0x80147c18",
+      "size": 88,
+      "target_sha256": "b3ad86e7d229b0dbf5d8ee12a6e7180f3a3ab3ff3e19fca3b2a5dc79db6a53b8",
+      "native_source": "src/recovered/overlay_whouse.c",
+      "native_body_sha256": "24d210f9b67432649c3f34c120b7ac40b6cefb73ce590bafb61d4d59f4949ed8",
+      "guest_source": "src/xport/overlays/whouse/leaves.c",
+      "guest_body_sha256": "b2f71fb236fd028691e643da77268046f87efe1f2b57e7fc211c4d9444d8be78",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "gObjectives",
+          "address": "0x8011699c",
+          "size": 4,
+          "access_width": 4
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "sub_8006C620",
+          "address": "0x8006c620"
+        },
+        {
+          "name": "sub_80017BB0",
+          "address": "0x80017bb0"
+        }
+      ]
+    },
+    {
+      "name": "WhouseSelectData",
+      "guest_name": "sf_WhouseSelectData",
+      "address": "0x80147c70",
+      "size": 32,
+      "target_sha256": "01feaa1c0a07a2be3f70ae20bba75ee60b6c06799eef5a860e1fdd9b55614f62",
+      "native_source": "src/recovered/overlay_whouse.c",
+      "native_body_sha256": "a98e144f3f5298899c6341c2250467e8c953227981dbffa17ec98b94f9df2c13",
+      "guest_source": "src/xport/overlays/whouse/leaves.c",
+      "guest_body_sha256": "fcc6e92daed46243d597b61be043f3b71fc2f7163a20b5cee01da577c7dd8c73",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_whouse_data_80146634",
+          "address": "0x80146634",
+          "size": 4,
+          "access_width": 4
+        }
+      ]
+    }
+  ]
+}

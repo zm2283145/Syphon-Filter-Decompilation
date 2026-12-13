@@ -171,8 +171,7 @@ def test_wrong_resident_image_and_every_actual_guard_word(overlay_movie_producti
 
 
 def test_MOVIE_typed_matching_manifest_scope():
-    ledger = json.loads((ROOT / 'config/overlay_matching.json').read_text())
-    movie = next(row for row in ledger['versions']['SCUS_942.40_MAIN'] if row['id'] == 'MOVIE')
+    movie = json.loads((ROOT / 'config/overlay_matching/SCUS_942.40_MAIN/MOVIE.json').read_text())
     # The dispatcher-certified production paths are a subset of the hash-pinned manifest:
     # credited game functions plus uncredited PsyQ library routines.
     pinned = movie['functions'] + movie['library_routines']
