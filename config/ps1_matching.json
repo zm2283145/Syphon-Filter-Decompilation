@@ -17570,6 +17570,31 @@
         "shaping_local",
         "asm_barrier"
       ]
+    },
+    {
+      "name": "DamageRadius",
+      "address": "0x8006A4B8",
+      "size": 1592,
+      "target_sha256": "84afedf3521913fe74cf465e2c063b2dfe09c9dd30ddb47100efbaebf01f36f4",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=gameObjectsInfo,gCamera,gObjPlayer,gPlayerOffset,gameObjectsModelInfo,losSortedCount"
+      ]
+    },
+    {
+      "name": "sub_80062BC0",
+      "address": "0x80062BC0",
+      "size": 1280,
+      "target_sha256": "b9f9111abfb73d575be11bf42b4514dba4d1d264bd4499f28289d4682f471057",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,gSysInfo,gNPCLevelAlertFlag,gActivationDistance,pcPos,SfNpcViewOrigin"
+      ]
     }
   ],
   "external_functions": [
@@ -19328,12 +19353,6 @@
       "address": "0x800950C4",
       "status": "unverified dependency",
       "identity_evidence": "Authored name; retail address binding only (match-main): called by sub_80096A30 when byte 56 stays set"
-    },
-    {
-      "name": "DamageRadius",
-      "address": "0x8006A4B8",
-      "status": "unverified dependency",
-      "identity_evidence": "Prototype MAP name DamageRadius at the paired call of LIGHTObjDispatch (falling-lamp landing: id, position, weapon damage, 320, 320, 17, 1); retail address binding only"
     },
     {
       "name": "sub_800C1B54",
@@ -28073,6 +28092,14 @@
       "access_width": 1,
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
       "identity_evidence": "Authored name; retail address binding only (match-main): gp byte that turns on the view-angle tolerance in LOSGeometry_GetIntersectLine2AnimFacePlane"
+    },
+    {
+      "name": "gActivationDistance",
+      "address": "0x80116B54",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Prototype SIPHON.MAP gActivationDistance (0x80110468): the prototype NPCLosUpdateOtherStuff stores EGSDisplayGetFuzzyFoggedOutDistance() to both npcVisibilityDistance and gActivationDistance; sub_80062BC0 (its US counterpart) stores the same value to npcVisibilityDistance (0x801169D0) and to this word, then widens it for levels 3, 7 and 10",
+      "inferred_type": "int32_t activation distance; no Data matching credit"
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
