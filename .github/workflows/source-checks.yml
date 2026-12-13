@@ -1,5 +1,8 @@
+# Regional jobs manual-only since 2026-12-13 by owner decision; re-enable by restoring the push trigger.
+# On push/pull_request only the US jobs run: source checks, US 1.0 matching (ByteMatch report) and the
+# US 1.1 (SCUS_942.40_REV1_MAIN) regional build. Japan/PAL builds run in regional-manual on workflow_dispatch.
 name: Source checks
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 jobs:
   source-and-tools:
     runs-on: ubuntu-24.04
@@ -54,6 +57,36 @@ jobs:
       matrix:
         version:
           - SCUS_942.40_REV1_MAIN
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install PS1 assembler and linker
+        run: sudo apt-get update -qq && sudo apt-get install -y cpp binutils-mipsel-linux-gnu
+      - name: Rebuild published C at the regional addresses
+        run: python regional/tools/match_regional.py --verify --version ${{ matrix.version }}
+      - name: Verify the regional objdiff report
+        id: bytematch
+        run: python regional/tools/report_regional.py --verify --version ${{ matrix.version }}
+      - name: Upload objdiff report for ByteMatch
+        if: steps.bytematch.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.version }}_report
+          path: |
+            local/build/bytematch/${{ matrix.version }}/report.json
+            local/build/bytematch/${{ matrix.version }}/functional.json
+          if-no-files-found: error
+  regional-manual:
+    # Japan/PAL regional builds: manual only (owner decision 2026-12-13; restore push to re-enable).
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        version:
           - SLPS_022.16_MAIN
           - SCES_019.10_MAIN
           - SCES_019.11_MAIN
