@@ -463,6 +463,201 @@ void iSubway3Init(sint32 mode)
     sf_subway3_dmgfx_80116A20 = 11;
 }
 
+/* SUBWAY3 0x80146F10; authored name (SUBWAY3 counterpart of SUBWAY TRAINObjDispatch). Train car dispatcher (41-entry jump table 0x801468A4) for the two SUBWAY3 lines: near/pass checks against the player, Aramov update, reset/place of the current line, collision boxes, crush, flag save/restore, car creation. FORCED (asm_barrier): see the FORCED comment in the body. */
+void TRAIN3ObjDispatch(void *message)
+{
+    struct SfS3tVec { sint32 vx; sint32 vy; sint32 vz; };
+    struct SfS3tMsg { uint16 id_00; uint8 opaque02[2]; sint32 from_04; sint32 to_08; void *data0_0c; void *data1_10; };
+    struct SfS3tFrame { uint8 opaque00[20]; struct SfS3tVec pos_14; };
+    struct SfS3tModel { uint8 opaque00[40]; uint32 flags_28; };
+    struct SfS3tAnim { uint8 opaque00[9]; uint8 rate_09; uint8 flags_0a; uint8 opaque0b; struct SfS3tFrame *frame_0c; struct SfS3tModel *model_10; };
+    struct SfS3tHealth { uint8 opaque00[8]; sint16 health_08; };
+    struct SfS3tMove { uint8 opaque00[384]; sint32 speed_180; };
+    struct SfS3tGobj { uint8 flags0_00; uint8 flags1_01; sint16 id_02; sint32 unk_04; struct SfS3tAnim *anim_08; struct SfS3tMove *move_0c;
+        uint8 opaque10[8]; struct SfS3tHealth *health_18; uint8 opaque1c[5]; uint8 unk_21; uint8 unk_22; };
+    struct SfS3tObj { uint8 opaque00[48]; sint32 ref_30; struct SfS3tGobj *runtime_34; uint8 opaque38[20]; };
+    struct SfS3tFlags { uint8 low : 2; uint8 current : 2; uint8 bit4 : 1; uint8 reverse : 1; uint8 near : 1; uint8 shaking : 1; };
+    extern struct SfS3tObj *sf_s3train_info;
+    extern struct SfS3tGobj *sf_s3train_player_80116B9C;
+    extern struct SfS3tFlags sf_s3train_flags_80148CD0[];
+    extern uint8 sf_s3train_sound_80148CD1;
+    extern uint16 sf_s3train_cars_80148CB4[2][5];
+    extern uint8 sf_s3train_count_80148CCC[2];
+    extern sint32 sf_s3train_near_80148CAC;
+    extern sint32 sf_s3train_far_80148CB0;
+    extern uint8 sf_s3train_shake_80148C64[];
+    extern uint8 sf_s3train_shakeparm_80148B5C[];
+    extern sint32 sf_s3train_light_80148C24;
+    extern struct SfS3tFrame *sf_s3train_frame_80148CA8;
+    extern uint8 sf_s3train_pathscale_8010B760[];
+    extern sint32 sf_s3train_playerid_80116AB0;
+    extern sint32 Subway3NearestTrainFlags(void);
+    extern sint32 sf_s3train_FuzzyXZDistance(struct SfS3tVec *a, struct SfS3tVec *b);
+    extern void sf_s3train_GameCameraShakeStart(void *shake, sint32 a, sint32 b, void *parm, struct SfS3tFrame *frame, sint32 d);
+    extern void sf_s3train_SysPlaySong(sint32 a, sint32 song, sint32 b, sint32 c);
+    extern void sf_s3train_EGSDisplayFlashlightFrame(void *light, struct SfS3tFrame *frame, sint32 a);
+    extern void sf_s3train_EGSDisplayFlashlightOn(void *light);
+    extern void sf_s3train_GameCameraShakeStop(void *shake);
+    extern void sf_s3train_SysStopSong(sint32 a, sint32 song);
+    extern void sf_s3train_EGSDisplayFlashlightOff(void *light);
+    extern void sf_s3train_PathHandleEx(struct SfS3tGobj *gobj, void *scale, sint32 a, sint32 b, sint32 c, sint32 d, uint8 *out);
+    extern void sf_s3train_SysPostMessage(sint32 kind, sint32 type, sint32 from, sint32 to, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_s3train_CobjAddBulletCollisionBoxGobj(struct SfS3tGobj *gobj, sint32 a, sint32 b, sint32 c);
+    extern void sf_s3train_CobjAddCollisionBoxGobj(struct SfS3tGobj *gobj, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_s3train_CobjRemoveBulletCollisionBoxGobj(struct SfS3tGobj *gobj);
+    extern void sf_s3train_CobjRemoveCollisionBoxGobj(struct SfS3tGobj *gobj);
+    extern void sf_s3train_crush_8006A330(struct SfS3tGobj *victim, struct SfS3tGobj *by, sint32 fx);
+    extern void sf_s3train_Restart(sint32 group);
+    extern void sf_s3train_SetSpeed(sint32 group, sint32 reverse);
+    extern void sf_s3train_Reset(sint32 group);
+    extern void sf_s3train_Place(sint32 group, sint32 reverse);
+    extern void sf_s3train_update_801480AC(void);
+    extern void LevelCreateGOBJ(sint32 id, sint32 mode);
+    extern void InitAttachObjectPath(struct SfS3tGobj *gobj, sint32 mode);
+    struct SfS3tMsg *msg = (struct SfS3tMsg *)message;
+    struct SfS3tVec player;
+    struct SfS3tVec car;
+    struct SfS3tVec end;
+    uint8 done;
+    struct SfS3tGobj *rt;
+    struct SfS3tGobj *last;
+    struct SfS3tFrame *frame;
+    sint32 dist;
+    struct SfS3tFlags *fl;
+    rt = sf_s3train_info[msg->to_08].runtime_34;
+    switch (msg->id_00) {
+    case 10:
+        if (rt->move_0c == 0 || !(rt->flags0_00 & 8)) {
+            break;
+        }
+        if (rt->flags1_01 == Subway3NearestTrainFlags() || rt->flags1_01 == sf_s3train_flags_80148CD0[0].current) {
+            if (sf_s3train_info[rt->id_02].ref_30 == -1) {
+                player.vx = sf_s3train_player_80116B9C->anim_08->frame_0c->pos_14.vx;
+                player.vy = sf_s3train_player_80116B9C->anim_08->frame_0c->pos_14.vy;
+                player.vz = sf_s3train_player_80116B9C->anim_08->frame_0c->pos_14.vz;
+                player.vy = -player.vy;
+                if (!sf_s3train_flags_80148CD0[0].near) {
+                    frame = rt->anim_08->frame_0c;
+                    last = sf_s3train_info[sf_s3train_cars_80148CB4[rt->flags1_01][sf_s3train_count_80148CCC[rt->flags1_01] - 1]].runtime_34;
+                    car.vx = frame->pos_14.vx;
+                    car.vy = frame->pos_14.vy;
+                    car.vz = frame->pos_14.vz;
+                    car.vy = -car.vy;
+                    end.vx = last->anim_08->frame_0c->pos_14.vx;
+                    end.vy = last->anim_08->frame_0c->pos_14.vy;
+                    end.vz = last->anim_08->frame_0c->pos_14.vz;
+                    end.vy = -end.vy;
+                    dist = sf_s3train_FuzzyXZDistance(&player, &car);
+                    if (dist < sf_s3train_near_80148CAC) {
+                        sf_s3train_Restart(rt->flags1_01);
+                        if (dist < sf_s3train_FuzzyXZDistance(&player, &end)) {
+                            sf_s3train_flags_80148CD0[0].near = 1;
+                            if (!sf_s3train_flags_80148CD0[0].shaking) {
+                                sf_s3train_flags_80148CD0[0].shaking = 1;
+                                sf_s3train_GameCameraShakeStart(sf_s3train_shake_80148C64, -1, 1, sf_s3train_shakeparm_80148B5C,
+                                    sf_s3train_info[sf_s3train_cars_80148CB4[rt->flags1_01][2]].runtime_34->anim_08->frame_0c, 0);
+                            }
+                            sf_s3train_sound_80148CD1 |= 1;
+                            sf_s3train_SysPlaySong(0, 24, 0, 0);
+                            sf_s3train_frame_80148CA8 = frame;
+                            sf_s3train_EGSDisplayFlashlightFrame(&sf_s3train_light_80148C24, frame, 0);
+                            sf_s3train_EGSDisplayFlashlightOn(&sf_s3train_light_80148C24);
+                        }
+                    } else if (sf_s3train_flags_80148CD0[0].reverse && rt->move_0c->speed_180 > 5000 && dist < 0x4600) {
+                        sf_s3train_SetSpeed(rt->flags1_01, sf_s3train_flags_80148CD0[0].reverse);
+                    }
+                }
+            } else if (sf_s3train_flags_80148CD0[0].near) {
+                if (rt == sf_s3train_info[sf_s3train_cars_80148CB4[rt->flags1_01][sf_s3train_count_80148CCC[rt->flags1_01] - 1]].runtime_34) {
+                    last = sf_s3train_info[sf_s3train_cars_80148CB4[rt->flags1_01][0]].runtime_34;
+                    frame = last->anim_08->frame_0c;
+                    end.vx = frame->pos_14.vx;
+                    end.vy = frame->pos_14.vy;
+                    end.vz = frame->pos_14.vz;
+                    end.vy = -end.vy;
+                    car.vx = rt->anim_08->frame_0c->pos_14.vx;
+                    car.vy = rt->anim_08->frame_0c->pos_14.vy;
+                    car.vz = rt->anim_08->frame_0c->pos_14.vz;
+                    car.vy = -car.vy;
+                    player.vx = sf_s3train_player_80116B9C->anim_08->frame_0c->pos_14.vx;
+                    player.vy = sf_s3train_player_80116B9C->anim_08->frame_0c->pos_14.vy;
+                    player.vz = sf_s3train_player_80116B9C->anim_08->frame_0c->pos_14.vz;
+                    player.vy = -player.vy;
+                    dist = sf_s3train_FuzzyXZDistance(&player, &car);
+                    if (dist >= sf_s3train_far_80148CB0 && dist < sf_s3train_FuzzyXZDistance(&player, &end)) {
+                        fl = sf_s3train_flags_80148CD0;
+                        /* FORCED: asm_barrier - retail copies the flags address into a0 (move a0,s3) and stores through the copy; natural C reuses s3 */
+                        __asm__("" : "=r"(fl) : "0"(fl));
+                        fl->near = 0;
+                        if (fl->shaking) {
+                            fl->shaking = 0;
+                            sf_s3train_GameCameraShakeStop(sf_s3train_shake_80148C64);
+                        }
+                        sf_s3train_sound_80148CD1 &= ~1;
+                        sf_s3train_SysStopSong(0, 24);
+                        sf_s3train_EGSDisplayFlashlightOff(&sf_s3train_light_80148C24);
+                        sf_s3train_Reset(rt->flags1_01);
+                        if (sf_s3train_flags_80148CD0[0].reverse) {
+                            sf_s3train_Place(rt->flags1_01 ^ 1, 1);
+                        } else {
+                            sf_s3train_Place(rt->flags1_01, 0);
+                        }
+                    }
+                }
+            }
+        }
+        sf_s3train_PathHandleEx(rt, sf_s3train_pathscale_8010B760, 2, 0, -1, -1, &done);
+        if (sf_s3train_info[rt->id_02].ref_30 == -1) {
+            if (rt->flags1_01 == sf_s3train_flags_80148CD0[0].current) {
+                sf_s3train_update_801480AC();
+                if (done) {
+                    sf_s3train_Reset(rt->flags1_01);
+                    if (sf_s3train_flags_80148CD0[0].reverse) {
+                        sf_s3train_Place(rt->flags1_01 ^ 1, 1);
+                    } else {
+                        sf_s3train_Place(rt->flags1_01, 0);
+                    }
+                }
+            }
+        }
+        if (rt->flags0_00 & 8) {
+            sf_s3train_SysPostMessage(10, 4, rt->id_02, rt->id_02, 0, 0, 0, 0);
+        }
+        break;    case 6:
+        sf_s3train_CobjAddBulletCollisionBoxGobj(rt, 1, 0, 0);
+        sf_s3train_CobjAddCollisionBoxGobj(rt, 1, 0, 1, sf_s3train_info[rt->id_02].ref_30 != -1);
+        rt->flags0_00 |= 0x40;
+        break;
+    case 5:
+        sf_s3train_CobjRemoveBulletCollisionBoxGobj(rt);
+        sf_s3train_CobjRemoveCollisionBoxGobj(rt);
+        rt->flags0_00 &= ~0x40;
+        break;
+    case 26:
+        if (sf_s3train_player_80116B9C->health_18->health_08 > 0 && sf_s3train_playerid_80116AB0 == msg->from_04) {
+            sf_s3train_crush_8006A330(sf_s3train_player_80116B9C, rt, 96);
+        }
+        break;
+    case 41:
+        *(uint16 *)msg->data1_10 = rt->flags0_00;
+        break;
+    case 42:
+        rt->flags0_00 = *(uint16 *)msg->data1_10;
+        break;
+    case 2:
+        rt->unk_22 = 7;
+        LevelCreateGOBJ(rt->id_02, 0);
+        InitAttachObjectPath(rt, 1);
+        rt->anim_08->flags_0a |= 0x20;
+        rt->anim_08->model_10->flags_28 |= 0x8000;
+        rt->flags0_00 &= ~0x48;
+        rt->anim_08->rate_09 = 0x80;
+        rt->unk_21 = 0xA0;
+        rt->unk_04 = rt->move_0c->speed_180;
+        break;
+    }
+}
+
 #else
 typedef int sf_overlay_subway3_counterparts_ps1_only;
 #endif
