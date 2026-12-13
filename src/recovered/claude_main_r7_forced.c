@@ -1000,3 +1000,226 @@ int32_t sub_8007265C(uint8_t *gobjPtr, void *det, void *velPtr, void *outPtr)
 #undef SF_DM_CAM
 }
 #endif
+
+/* 0x80026808: sub_80026808 (counterpart of the prototype SIPHON.MAP iWeaponGrenadeCB, player.c; inventory name kept). Per-tick grenade update: after 60 ticks deletes the animation and sets off a gas cloud (kind 0x14, sub_8006AE14) or an explosion for the thrower, then removes the object; otherwise steps the flight, casts a line of sight 19 units ahead and, when it moved, damages a hit window or bounces off what it hit (friction on the tangential part scaled by the normal/velocity fuzzy-length ratio, restitution on the normal part, a bounce sound above 12.8 units, gas grenades go off at once); then emits the fuse particles and requeues itself through EGSDisplayQueueInterrupt. The prototype's static inline helpers (GrenadeSwap, GrenadeFuzzyLength, GrenadeDot, GrenadeFixDiv) are shared from sf/main_a_inline.h as SfGrenade*. FORCED (block_barrier): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+void sub_80026808(uint8_t *grenadePtr)
+{
+    typedef SfGrenadeVec SfGrVec;
+    typedef struct SfGrMove {
+        SfGrVec pos;
+        uint8_t pad10[64];
+        SfGrVec step;
+        SfGrVec launchVel;
+        SfGrVec impulse;
+        uint8_t pad80[176];
+        int32_t restitution;
+        int32_t friction;
+    } SfGrMove;
+    typedef struct SfGrHealth {
+        uint8_t pad00[8];
+        int16_t health;
+    } SfGrHealth;
+    typedef struct SfGrGobj {
+        uint8_t flags0;
+        uint8_t flags1;
+        int16_t id;
+        int32_t kind;
+        uint8_t *anim;
+        SfGrMove *move;
+        uint8_t pad10[8];
+        SfGrHealth *healthInfo;
+        uint8_t pad1C[6];
+        uint8_t npcState;
+    } SfGrGobj;
+    typedef struct SfGrInfo {
+        int32_t type;
+        uint8_t pad04[48];
+        SfGrGobj *runtime;
+        uint8_t pad38[20];
+    } SfGrInfo;
+    typedef struct SfGrRequest {
+        SfGrVec *from;
+        SfGrVec *to;
+        SfGrGobj *fromObj;
+        SfGrGobj *toObj;
+        SfGrVec *dir;
+        void *angles;
+        int32_t distance;
+        uint8_t *noHit;
+        SfGrVec *hitPos;
+        SfGrVec *hitNormal;
+        void *hitInfo;
+        uint8_t *windowHit;
+        void *windowInfo;
+    } SfGrRequest;
+    typedef struct SfGrOwner {
+        uint8_t pad00[20];
+        uint16_t id;
+    } SfGrOwner;
+    typedef struct SfGrHit {
+        uint8_t pad00[8];
+        int32_t type;
+        uint8_t pad0C[60];
+        SfGrOwner *owner;
+    } SfGrHit;
+    extern SfGrInfo *sfGrInfos __asm__("gameObjectsInfo");
+    extern SfGrGobj *mGrenadeGobj[2];
+    extern int16_t npcGrenadeThrowerID;
+    extern int32_t losWindowCount;
+    extern SfGrGobj *losWindowArray[];
+    extern SfGrHit *losHitsSorted[];
+    extern void sub_8006AE14(int32_t id, SfGrVec *pos, int32_t active);
+    extern void DamageExplosion(int32_t id, SfGrVec *pos, int32_t active);
+    extern void MovementRemoveGobj(SfGrGobj *gobj);
+    extern uint8_t _LOSPoint2PointCollide(SfGrRequest *req);
+    extern void DamageGOBJ(int32_t from, int32_t by, int32_t to, int32_t damage, int32_t kind);
+    extern void npcGrenadeLanded(uint8_t npc);
+    extern void SysPlaySong(int32_t a, int32_t song, SfGrGobj *gobj, int32_t d);
+    extern void ParticleFuse(SfGrVec *pos);
+#define grenade ((SfGrGobj *)grenadePtr)
+#define SF_GR_FIX(x) ((x) >= 0 ? (x) >> 12 : -(-(x) >> 12))
+
+    SfGrVec pos;
+    SfGrVec hitPos;
+    SfGrVec hitNormal;
+    SfGrVec step;
+    SfGrVec dir;
+    SfGrVec next;
+    SfGrVec ahead;
+    SfGrVec push;
+    SfGrVec vel;
+    SfGrVec tang;
+    SfGrVec norm;
+    SfGrGobj *hit;
+    SfGrHit *los;
+    int32_t kind;
+    int32_t thrower;
+    int32_t id;
+    int32_t dot;
+    int32_t ratio;
+    int32_t scale;
+    uint8_t noHit;
+    SfGrGobj *gobj = grenade;
+    void *display = *(void **)gCamera;
+
+    pos = grenade->move->pos;
+    kind = grenade->kind;
+    if (grenade->flags1++ > 60) {
+        EGSDisplayDeleteAnim((uint8_t *)display, grenade->anim);
+        pos = grenade->move->pos;
+        thrower = grenade == mGrenadeGobj[0] ? gPlayerOffset : npcGrenadeThrowerID;
+        if (kind == 0x14) {
+            sub_8006AE14(thrower, &pos, 1);
+        } else {
+            DamageExplosion(thrower, &pos, 1);
+        }
+        MovementRemoveGobj(gobj);
+        gobj->flags0 = 1;
+        return;
+    }
+    step = gobj->move->step;
+    next.vx = pos.vx + SF_GR_FIX(step.vx);
+    next.vy = pos.vy + SF_GR_FIX(step.vy);
+    next.vz = pos.vz + SF_GR_FIX(step.vz);
+    GTEMath_VectorNormal((uint32_t)(uintptr_t)&step, (uint32_t)(uintptr_t)&dir);
+    ahead.vx = next.vx + SF_GR_FIX(dir.vx * 19);
+    ahead.vy = next.vy + SF_GR_FIX(dir.vy * 19);
+    ahead.vz = next.vz + SF_GR_FIX(dir.vz * 19);
+    /* FORCED: the request sits two blocks deep (the outer block holds nothing else) so that its stack slot is free
+       again when the fuzzy-length helpers are inlined below; their locals then reuse it (sp+200..208) as in retail
+       and the prototype iWeaponGrenadeCB. With one block they get fresh slots and the frame grows to 320 bytes
+       (best natural result 511/547 words). */
+    {
+        {
+            SfGrRequest req;
+
+            req.from = &pos;
+            req.to = &ahead;
+            req.fromObj = gobj;
+            req.toObj = 0;
+            req.noHit = &noHit;
+            req.hitPos = &hitPos;
+            req.hitNormal = &hitNormal;
+            req.hitInfo = 0;
+            _LOSPoint2PointCollide(&req);
+        }
+    }
+    if (pos.vx != ahead.vx || pos.vy != ahead.vy || pos.vz != ahead.vz) {
+        if (losWindowCount != 0) {
+            DamageGOBJ((int16_t)gPlayerOffset, (int16_t)gPlayerOffset, losWindowArray[0]->id, 100, 0);
+        } else if (!noHit) {
+            los = losHitsSorted[0];
+            hit = 0;
+            id = los != 0 && los->type == 1 ? los->owner->id & 0x3FF : -1;
+            if (id >= 0) {
+                hit = sfGrInfos[id].runtime;
+            }
+            if (hit == 0 || (uint32_t)(hit->npcState - 1) >= 2 || hit->healthInfo->health == -1) {
+                npcGrenadeLanded(grenade != mGrenadeGobj[0]);
+                push.vx = hitPos.vx - next.vx;
+                push.vy = hitPos.vy - next.vy;
+                push.vz = hitPos.vz - next.vz;
+                push.vx <<= 12;
+                push.vy <<= 12;
+                push.vz <<= 12;
+                gobj->move->step.vx += push.vx;
+                gobj->move->step.vy += push.vy;
+                gobj->move->step.vz += push.vz;
+                push.vx = hitNormal.vx << 4;
+                push.vy = hitNormal.vy << 4;
+                push.vz = hitNormal.vz << 4;
+                gobj->move->step.vx += push.vx;
+                gobj->move->step.vy += push.vy;
+                gobj->move->step.vz += push.vz;
+                vel.vx = gobj->move->launchVel.vx + gobj->move->impulse.vx;
+                vel.vy = gobj->move->launchVel.vy + gobj->move->impulse.vy;
+                vel.vz = gobj->move->launchVel.vz + gobj->move->impulse.vz;
+                SfGrenadeDot(&vel, &hitNormal, &dot);
+
+                norm.vx = EGSMathFIXMul(hitNormal.vx, dot);
+                norm.vy = EGSMathFIXMul(hitNormal.vy, dot);
+                norm.vz = EGSMathFIXMul(hitNormal.vz, dot);
+                tang.vx = vel.vx - norm.vx;
+                tang.vy = vel.vy - norm.vy;
+                tang.vz = vel.vz - norm.vz;
+                {
+                    int32_t fr = gobj->move->friction;
+
+                    SfGrenadeFixDiv(SfGrenadeFuzzyLength(norm.vx, norm.vy, norm.vz),
+                                    SfGrenadeFuzzyLength(vel.vx, vel.vy, vel.vz) + 1, &ratio);
+                    scale = fr * ratio;
+                }
+                scale = SF_GR_FIX(scale);
+                scale = -scale;
+                tang.vx = EGSMathFIXMul(tang.vx, scale);
+                tang.vy = EGSMathFIXMul(tang.vy, scale);
+                tang.vz = EGSMathFIXMul(tang.vz, scale);
+                gobj->move->impulse.vx += tang.vx;
+                gobj->move->impulse.vy += tang.vy;
+                gobj->move->impulse.vz += tang.vz;
+                scale = gobj->move->restitution;
+                scale = -scale;
+                scale -= 0x1000;
+                norm.vx = EGSMathFIXMul(norm.vx, scale);
+                norm.vy = EGSMathFIXMul(norm.vy, scale);
+                norm.vz = EGSMathFIXMul(norm.vz, scale);
+                gobj->move->impulse.vx += norm.vx;
+                gobj->move->impulse.vy += norm.vy;
+                gobj->move->impulse.vz += norm.vz;
+                if ((uint32_t)(norm.vx + 0xCCC0) > 0x19980 || (uint32_t)(norm.vy + 0xCCC0) > 0x19980
+                    || (uint32_t)(norm.vz + 0xCCC0) > 0x19980) {
+                    SysPlaySong(1, 0xB, gobj, 0);
+                }
+                if (kind == 0x14) {
+                    gobj->flags1 = 61;
+                }
+            }
+        }
+    }
+    ParticleFuse(&pos);
+    EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)sub_80026808, 1, (uint32_t)(uintptr_t)grenadePtr);
+#undef grenade
+#undef SF_GR_FIX
+}
+#endif
