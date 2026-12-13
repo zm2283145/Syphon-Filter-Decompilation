@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "9d059b8415c1d0395a07053c2713b0781698b88f4084b4c068512480061325b3",
+  "source_digest": "231b2de3e03f6e92e6cfe09b68b6e84a486e68fe973578961ba8395f2d3377b0",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -24345,12 +24345,12 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "9d059b8415c1d0395a07053c2713b0781698b88f4084b4c068512480061325b3",
+    "source_digest": "231b2de3e03f6e92e6cfe09b68b6e84a486e68fe973578961ba8395f2d3377b0",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "cae5928730f997e72f3c3a79014a3b6e60cedf3439824faa8fb74d47ae619d31",
+      "inventory_sha256": "b898ea745e265bf2244703f62cb8da3d6649541a548c3b89c15439edb504db85",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -39797,6 +39797,100 @@
                 {
                   "name": "sf_subway_SubwayWatchPlayer",
                   "address": "0x801486dc"
+                }
+              ]
+            },
+            {
+              "name": "SubwayPrepareExitMovie",
+              "guest_name": "sf_SubwayPrepareExitMovie",
+              "address": "0x801488c8",
+              "size": 504,
+              "target_sha256": "849f42817a04f64ac227668e126b27e99d20c744d0449db525d76a0774ccc2ca",
+              "native_source": "src/recovered/overlay_subway_counterparts.c",
+              "native_body_sha256": "61c0a3bfeb8f6fcf29c4cfeaf75e6df021061f4d93e27952a934ead335caffe2",
+              "guest_source": "src/xport/overlays/subway/counterparts.c",
+              "guest_body_sha256": "675207dd0eb5baa4cd7112dc7c19c1ee238cf4b9df99eca939520f9ac6dad138",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_subway_exit_records",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_exit_definitions",
+                  "address": "0x80116b98",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_exit_objectives",
+                  "address": "0x8011699c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_exit_flags",
+                  "address": "0x80149910",
+                  "size": 4,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_subway_movie_80149914",
+                  "address": "0x80149914",
+                  "size": 156,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_exit_index_801499B0",
+                  "address": "0x801499b0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "D_SUBWAY_80149858",
+                  "address": "0x80149858",
+                  "size": 132,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_exit_stall_name",
+                  "address": "0x80146c10",
+                  "size": 6,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "SubwayObjectiveResult",
+                  "address": "0x80147d88"
+                },
+                {
+                  "name": "sub_80017ED8",
+                  "address": "0x80017ed8"
+                },
+                {
+                  "name": "ObjectDoQuip",
+                  "address": "0x8002d224"
+                },
+                {
+                  "name": "strcpy",
+                  "address": "0x800ec894"
+                },
+                {
+                  "name": "SysStall",
+                  "address": "0x80015cf0"
+                },
+                {
+                  "name": "SubwayShutdown",
+                  "address": "0x80148b5c"
+                },
+                {
+                  "name": "SysSetMusicExciteLevel",
+                  "address": "0x8006cf48"
                 }
               ]
             },
@@ -68342,6 +68436,78 @@
           "linked_artifact_sha256": "0631dda4a0200cd8d89c8a44aa90691d78e934195977d26ad8cf08fbf360639b",
           "base_artifact": "local/build/ps1/overlay-matching/SUBWAY/SubwayQuipCheck/guest/base.elf",
           "base_artifact_sha256": "d37bb37e6e6a412e9b5fb7aaafaf2eea20b549351310a0ff22d2d14a7cf65614"
+        },
+        "exact": true
+      },
+      {
+        "unit": "SUBWAY",
+        "name": "SubwayPrepareExitMovie",
+        "address": "0x801488c8",
+        "size": 504,
+        "target_sha256": "849f42817a04f64ac227668e126b27e99d20c744d0449db525d76a0774ccc2ca",
+        "native": {
+          "symbol": "SubwayPrepareExitMovie",
+          "source": "src/recovered/overlay_subway_counterparts.c",
+          "body_sha256": "61c0a3bfeb8f6fcf29c4cfeaf75e6df021061f4d93e27952a934ead335caffe2",
+          "header": "include/sf/overlay_subway.h",
+          "header_sha256": "7c290640b4495fb817e8cb982d73aa4c90191183b1efffb134f08dd3a974a7d9",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 504,
+          "compiled_sha256": "849f42817a04f64ac227668e126b27e99d20c744d0449db525d76a0774ccc2ca",
+          "exact": true,
+          "preprocessed_sha256": "5812dc539b978e530803303d9cd1ce7d5c1bdb2dfd4ff7c7c62563284c1f3c69",
+          "linker_sha256": "5355e2c6b2b1164b1e460224bdae4a24f8bac118865ccb27a6b115e2f4befa83",
+          "linked_artifact": "local/build/ps1/overlay-matching/SUBWAY/SubwayPrepareExitMovie/native/function.elf",
+          "linked_artifact_sha256": "5249c89fb601f7444925eac5e356d31cbc34c93663c20be011346f8b8dae622f",
+          "base_artifact": "local/build/ps1/overlay-matching/SUBWAY/SubwayPrepareExitMovie/native/base.elf",
+          "base_artifact_sha256": "89b0d63133bb51cf12c9208f2fdb32058de1be7a8bf176e6f863473c7cada4dd"
+        },
+        "guest": {
+          "symbol": "sf_SubwayPrepareExitMovie",
+          "source": "src/xport/overlays/subway/counterparts.c",
+          "body_sha256": "675207dd0eb5baa4cd7112dc7c19c1ee238cf4b9df99eca939520f9ac6dad138",
+          "header": "include/sf/overlay_subway.h",
+          "header_sha256": "7c290640b4495fb817e8cb982d73aa4c90191183b1efffb134f08dd3a974a7d9",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 504,
+          "compiled_sha256": "849f42817a04f64ac227668e126b27e99d20c744d0449db525d76a0774ccc2ca",
+          "exact": true,
+          "preprocessed_sha256": "8444a9e637373dd32d08220e629cb08e66495463648dbdb31ee182344cf92c81",
+          "linker_sha256": "5355e2c6b2b1164b1e460224bdae4a24f8bac118865ccb27a6b115e2f4befa83",
+          "linked_artifact": "local/build/ps1/overlay-matching/SUBWAY/SubwayPrepareExitMovie/guest/function.elf",
+          "linked_artifact_sha256": "b9f3f8c87030d8abac4177210bfe85234f8b7f9f20fa1cd81785bfbfdfecfc60",
+          "base_artifact": "local/build/ps1/overlay-matching/SUBWAY/SubwayPrepareExitMovie/guest/base.elf",
+          "base_artifact_sha256": "0b4abf2ba015b4443f1f6243b63b7ef7b73ef3cac228e61db818ec21946b181c"
         },
         "exact": true
       },

@@ -15181,6 +15181,100 @@
             ]
           },
           {
+            "name": "SubwayPrepareExitMovie",
+            "guest_name": "sf_SubwayPrepareExitMovie",
+            "address": "0x801488c8",
+            "size": 504,
+            "target_sha256": "849f42817a04f64ac227668e126b27e99d20c744d0449db525d76a0774ccc2ca",
+            "native_source": "src/recovered/overlay_subway_counterparts.c",
+            "native_body_sha256": "61c0a3bfeb8f6fcf29c4cfeaf75e6df021061f4d93e27952a934ead335caffe2",
+            "guest_source": "src/xport/overlays/subway/counterparts.c",
+            "guest_body_sha256": "675207dd0eb5baa4cd7112dc7c19c1ee238cf4b9df99eca939520f9ac6dad138",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_subway_exit_records",
+                "address": "0x80115ccc",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_subway_exit_definitions",
+                "address": "0x80116b98",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_subway_exit_objectives",
+                "address": "0x8011699c",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_subway_exit_flags",
+                "address": "0x80149910",
+                "size": 4,
+                "access_width": 1
+              },
+              {
+                "name": "sf_subway_movie_80149914",
+                "address": "0x80149914",
+                "size": 156,
+                "access_width": 4
+              },
+              {
+                "name": "sf_subway_exit_index_801499B0",
+                "address": "0x801499b0",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "D_SUBWAY_80149858",
+                "address": "0x80149858",
+                "size": 132,
+                "access_width": 4
+              },
+              {
+                "name": "sf_subway_exit_stall_name",
+                "address": "0x80146c10",
+                "size": 6,
+                "access_width": 4
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "SubwayObjectiveResult",
+                "address": "0x80147d88"
+              },
+              {
+                "name": "sub_80017ED8",
+                "address": "0x80017ed8"
+              },
+              {
+                "name": "ObjectDoQuip",
+                "address": "0x8002d224"
+              },
+              {
+                "name": "strcpy",
+                "address": "0x800ec894"
+              },
+              {
+                "name": "SysStall",
+                "address": "0x80015cf0"
+              },
+              {
+                "name": "SubwayShutdown",
+                "address": "0x80148b5c"
+              },
+              {
+                "name": "SysSetMusicExciteLevel",
+                "address": "0x8006cf48"
+              }
+            ]
+          },
+          {
             "name": "SubwayExitCallback",
             "guest_name": "sf_SubwayExitCallback",
             "address": "0x80148ac0",

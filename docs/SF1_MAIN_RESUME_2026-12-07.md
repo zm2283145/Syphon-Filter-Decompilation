@@ -573,6 +573,19 @@ All four names are authored. Prototype source used with permission for
 orientation. Only the four US bank ranges count (1,364 Code bytes total);
 no MAIN, Data or regional change.
 
+## US SUBWAY special-object callback
+
+`SubwayPrepareExitMovie` (`0x801488C8` to `0x80148AC0` exclusive, 504 B)
+is registered at `0x80149180`. The round 272 draft now uses the same
+switch bit at `0x80149910` as `SubwaySwitchObjectiveResult`, the signed
+`SubwayObjectiveResult` binding, and the objective/quip flow of
+`SubwaySpecialObjectCallback` in MrSapps/UnfilteredSyphon `76bbd940`,
+`src/subway/subway.c` (used with permission). The US-only unlinked path
+remains from the retail draft. The first movie name fits in the 128-byte
+name field of the 156-byte request at `0x80149914`; its end is the
+separate index at `0x801499B0`. The callback passed to `SysStall` is
+`SubwayShutdown`. No new Data, MAIN or regional credit.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:

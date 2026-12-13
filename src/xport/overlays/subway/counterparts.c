@@ -33,6 +33,85 @@ void sf_SubwayShowFacingMessage(void *runtime, void *position)
     }
 }
 
+/* SUBWAY 0x801488C8; see SubwaySpecialObjectCallback in MrSapps/UnfilteredSyphon 76bbd940. */
+void sf_SubwayPrepareExitMovie(int16_t id)
+{
+    typedef struct {
+        int32_t definition;
+        uint8_t opaque04[32];
+        uint16_t flags;
+        uint8_t opaque26[10];
+        int32_t linked_id;
+        uint8_t opaque34[24];
+    } Record;
+    typedef struct {
+        int16_t type;
+        uint8_t opaque02[18];
+    } Definition;
+    typedef struct {
+        uint8_t opaque00[24];
+        uint32_t objectives;
+    } Objectives;
+    typedef struct {
+        char name[128];
+        int16_t width, height, channel, half_size;
+        uint8_t true_color, reserved;
+        int32_t trigger, source;
+        uint8_t opaque94[8];
+    } Movie;
+    extern Record *sf_subway_exit_records;
+    extern Definition *sf_subway_exit_definitions;
+    extern Objectives *sf_subway_exit_objectives;
+    struct SfSwState { uint8_t keep0 : 2; uint8_t switchUsed : 1; uint8_t rest : 5; uint8_t opaque01[3]; };
+    extern struct SfSwState sf_subway_exit_flags[];
+    extern Movie sf_subway_movie_80149914;
+    extern int32_t sf_subway_exit_index_801499B0;
+    extern const char *D_SUBWAY_80149858[33];
+    extern char sf_subway_exit_stall_name[];
+    extern char *strcpy(char *, const char *);
+    extern void sub_80017ED8(int32_t, int32_t);
+    extern uint16_t ObjectDoQuip(int32_t);
+    extern void SysStall(char *, int32_t, void (*)(void));
+    extern void SubwayShutdown(void);
+    extern int32_t SysSetMusicExciteLevel(uint8_t);
+    int32_t linked = sf_subway_exit_records[id].linked_id;
+
+    if (linked != -1) {
+        int32_t type = linked == 666 ? 666 : sf_subway_exit_definitions[sf_subway_exit_records[linked].definition].type;
+        int32_t objective;
+        if (type == 46) {
+            objective = SubwayObjectiveResult(linked);
+            if (sf_subway_exit_objectives && (sf_subway_exit_objectives->objectives & (1u << objective)))
+                return;
+        } else if (sf_subway_exit_flags[0].switchUsed) {
+            if (type == 84)
+                return;
+            goto quip;
+        } else {
+            sf_subway_exit_flags[0].switchUsed = 1;
+            objective = 2;
+        }
+        sub_80017ED8(objective, id);
+        return;
+    quip:
+        ObjectDoQuip(id);
+    } else {
+        sf_subway_exit_records[id].flags &= ~0x20u;
+        sf_subway_exit_index_801499B0 = 0;
+        strcpy(sf_subway_movie_80149914.name, D_SUBWAY_80149858[0]);
+        sf_subway_movie_80149914.half_size = 40;
+        sf_subway_movie_80149914.width = 320;
+        sf_subway_movie_80149914.height = 240;
+        sf_subway_movie_80149914.channel = 0;
+        sf_subway_movie_80149914.reserved = 0;
+        sf_subway_movie_80149914.trigger = id;
+        sf_subway_movie_80149914.source = id;
+        sf_subway_movie_80149914.true_color = 1;
+        SysStall(sf_subway_exit_stall_name, 14, SubwayShutdown);
+        SysSetMusicExciteLevel(1);
+    }
+}
+
 /* SUBWAY 0x80148AC0; movie-end callback installed by SubwayShutdown. */
 void sf_SubwayExitCallback(void)
 {
