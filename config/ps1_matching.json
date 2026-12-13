@@ -17781,6 +17781,53 @@
         "--dont-force-G0",
         "--absolute-externs=gameObjectsInfo,generatorInfo,gExeTick,gLevData,gLevelGameObjCount,gGabeSector,gNPCGeneratorCount,SfContinueData,gSaveLevelData"
       ]
+    },
+    {
+      "name": "sub_8003F4B0",
+      "address": "0x8003F4B0",
+      "size": 388,
+      "target_sha256": "ce19f0ebad70ba6638a8a01b7c0fe3770ea2e5db230ab03672d82b1353a038b5",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div",
+        "--absolute-externs=SfHalf_801169EA,SfHalf_801169EC"
+      ]
+    },
+    {
+      "name": "sub_8008E5D4",
+      "address": "0x8008E5D4",
+      "size": 400,
+      "target_sha256": "cee30d022d461ec7b54f91589e8c3e83fd8bad4c5cdbd5040253f3da11c0d5f8",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+      ]
+    },
+    {
+      "name": "sub_8008F8B0",
+      "address": "0x8008F8B0",
+      "size": 180,
+      "target_sha256": "5e739afd25e5ea28c5515e07df7f5fa22430271436edbb03f963ec8497c5ccb7",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
+    },
+    {
+      "name": "sub_800937DC",
+      "address": "0x800937DC",
+      "size": 240,
+      "target_sha256": "676ad0521c6d2fd30dee833356fe3cbbe18311dbd7fdb204c3cb890f53e98390",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -19370,16 +19417,6 @@
       "status": "Exact US retail implementation; existing link binding for ELEVATORObjDispatch retained."
     },
     {
-      "name": "sub_8008E5D4",
-      "address": "0x8008E5D4",
-      "status": "US retail pickup chain callee binding for sub_8008E764; reference only, no matching credit."
-    },
-    {
-      "name": "sub_8008F8B0",
-      "address": "0x8008F8B0",
-      "status": "Unnamed MAIN callee binding for ELEVATORObjDispatch; reference only, no matching credit."
-    },
-    {
       "name": "SsVoKeyOn",
       "address": "0x800F79B4",
       "status": "unverified dependency",
@@ -19678,10 +19715,6 @@
     {
       "name": "EGSGeometryINT_PointProjectOnPlaneAlongY",
       "address": "0x800E2004"
-    },
-    {
-      "name": "sub_800937DC",
-      "address": "0x800937DC"
     },
     {
       "name": "SetRotMatrix",

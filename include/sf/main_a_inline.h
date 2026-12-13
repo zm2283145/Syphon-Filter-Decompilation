@@ -259,4 +259,31 @@ static __inline uint8_t SfDamageGobjBlocksBlast(void *gobj)
     return (((SfDamageGobjFlags *)gobj)->flags & 0xFF0010) == 0x90000;
 }
 #endif
+
+#ifdef SF_PS1_MATCHING
+/* Views and helpers of four small round-12 rows (claude_main_r12.c), file-scope in the original units: AUTHORED names.
+ * sub_8003F4B0 (prototype interface.c func_8003FA60): the per-component clamp store is a static inline taking the
+ * component address. sub_800937DC (prototype shadow.c func_800915DC): the prototype MAX/MIN macros. sub_8008E5D4 and
+ * sub_8008F8B0 (prototype pickup.c func_8008C3A4, func_8008C534): object views. */
+typedef struct SfTcVec { int32_t vx, vy, vz, pad; } SfTcVec;
+static __inline void SfTcClampAxis(int32_t *p, int32_t center, int32_t d, int32_t dist)
+{
+    *p = center + d * 320 / dist;
+}
+typedef struct SfShBox { uint8_t opaque_00[4]; int16_t x; int16_t y; int16_t z; } SfShBox;
+typedef struct SfShModel { uint8_t opaque_00[40]; uint32_t flags; } SfShModel;
+typedef struct SfShAnim { uint8_t opaque_00[16]; SfShModel *model; uint8_t opaque_14[8]; SfShBox *box; } SfShAnim;
+typedef struct SfShObj { uint8_t opaque_00[8]; SfShAnim *anim; } SfShObj;
+#define SF_SHADOW_MAX(a, b) ((a) > (b) ? (a) : (b))
+#define SF_SHADOW_MIN(a, b) ((a) > (b) ? (b) : (a))
+#define SF_SHADOW_MAX2(a, b) ((a) < (b) ? (b) : (a))
+#define SF_SHADOW_MAX3(a, b, c) ((a) < SF_SHADOW_MAX2(b, c) ? (int16_t)SF_SHADOW_MAX2(b, c) : (a))
+typedef struct SfFlInfo { uint32_t modelIndex; uint8_t opaque_04[44]; int32_t refId; struct SfFlGobj *runtime; uint8_t opaque_38[20]; } SfFlInfo;
+typedef struct SfFlModel { int16_t type; uint8_t opaque_02[18]; } SfFlModel;
+typedef struct SfFlGobj { uint8_t opaque_00[2]; uint16_t id; uint8_t opaque_04[30]; uint8_t npcState; } SfFlGobj;
+typedef struct SfPkFrame { int16_t m[3][3]; int16_t pad; int32_t pos[3]; } SfPkFrame;
+typedef struct SfPkAnim { uint8_t opaque_00[12]; SfPkFrame *frame; } SfPkAnim;
+typedef struct SfPkGobj { uint8_t flags0; uint8_t opaque_01[7]; SfPkAnim *anim; } SfPkGobj;
+typedef struct SfPkVec { int32_t vx, vy, vz, pad; } SfPkVec;
+#endif
 #endif

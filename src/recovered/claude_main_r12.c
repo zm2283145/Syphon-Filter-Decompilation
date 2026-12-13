@@ -243,3 +243,99 @@ int32_t SaveRestoreContinue(void)
     return 1;
 }
 #endif
+
+/* 0x8003F4B0: sub_8003F4B0 (prototype interface.c func_8003FA60, a static with no MAP entry; called by the target cursor update). Keeps a target cursor point within 320 units of the cursor position: when SquareRoot0 of the offset is larger it scales each component back to 320 along the same direction. Same as the prototype. Clean C; the per-component store is a small static inline helper (SfTcClampAxis, include/sf/main_a_inline.h), as the stores through a pointer parameter give the retail order (plain member stores let gcc interleave the cursor reloads: 67/97). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/interface.c, used with the author's permission) as orientation. PS1-only. */
+#ifdef SF_PS1_MATCHING
+void sub_8003F4B0(SfTcVec *pos)
+{
+    extern int16_t sfCursorX_ __asm__("mTargetCursorPosition");
+    extern int16_t sfCursorY_ __asm__("SfHalf_801169EA");
+    extern int16_t sfCursorZ_ __asm__("SfHalf_801169EC");
+    extern int32_t sfSqrt_(int32_t) __asm__("SquareRoot0");
+    int32_t dx = pos->vx - sfCursorX_;
+    int32_t dy = pos->vy - sfCursorY_;
+    int32_t dz = pos->vz - sfCursorZ_;
+    int32_t dist = sfSqrt_(dx * dx + dy * dy + dz * dz);
+
+    if (dist > 320) {
+        SfTcClampAxis(&pos->vx, sfCursorX_, dx, dist);
+        SfTcClampAxis(&pos->vy, sfCursorY_, dy, dist);
+        SfTcClampAxis(&pos->vz, sfCursorZ_, dz, dist);
+    }
+}
+#endif
+
+/* 0x8008E5D4: sub_8008E5D4 (prototype pickup.c func_8008C3A4, a static with no MAP entry). Walks an elevator object's reference chain: a type-14 link triggers the end of level (sub_80017698(0), returns 1); other links except type 34 count as floors (three or more, a missing runtime or a different npcState end the walk with 0). Same as the prototype; the end-of-level exit is written before the loop (goto), as in the original layout. Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/pickup.c, used with the author's permission) as orientation. PS1-only. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_8008E5D4(SfFlGobj *obj)
+{
+    extern SfFlInfo *sfInfo_ __asm__("gameObjectsInfo");
+    extern SfFlModel *sfModel_ __asm__("gameObjectsModelInfo");
+    extern void sub_80017698(int32_t);
+    int16_t floors = 1;
+    uint16_t ref = obj->id;
+    SfFlGobj *rt;
+    int16_t type;
+
+    goto start;
+eol:
+    sub_80017698(0);
+    return 1;
+start:
+    while ((int16_t)(ref = sfInfo_[(int16_t)ref].refId) != -1) {
+        type = (int16_t)ref != 666 ? sfModel_[sfInfo_[(int16_t)ref].modelIndex].type : 666;
+        if (type == 0xE) goto eol;
+        if (type != 0x22) {
+            if (++floors >= 3) {
+                return 0;
+            }
+            rt = sfInfo_[(int16_t)ref].runtime;
+            if (rt == NULL || rt->npcState != obj->npcState) {
+                return 0;
+            }
+        }
+    }
+    return 0;
+}
+#endif
+
+/* 0x8008F8B0: sub_8008F8B0 (prototype pickup.c func_8008C534, a static with no MAP entry). Elevator arrival: reads the object position (unused, as in the prototype), plays songs 0x15 and 0x11 on the object, sets flag bit 3 and hands the object and type to sub_8008F964. Same as the prototype. Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/pickup.c, used with the author's permission) as orientation. PS1-only: host builds keep their stub. */
+#ifdef SF_PS1_MATCHING
+void sub_8008F8B0(SfPkGobj *obj, int32_t type)
+{
+    extern void sfPlaySong_(int32_t, int32_t, int32_t, int32_t) __asm__("SysPlaySong");
+    extern void sub_8008F964(SfPkGobj *obj, int32_t type);
+    SfPkVec pos;
+
+    pos.vx = obj->anim->frame->pos[0];
+    pos.vy = obj->anim->frame->pos[1];
+    pos.vz = obj->anim->frame->pos[2];
+    pos.vy = -pos.vy;
+    sfPlaySong_(0, 0x15, (int32_t)obj, 0);
+    sfPlaySong_(0, 0x11, (int32_t)obj, 0);
+    obj->flags0 |= 8;
+    sub_8008F964(obj, type);
+}
+#endif
+
+/* 0x800937DC: sub_800937DC (prototype shadow.c func_800915DC, a static with no MAP entry). Shadow intensity of an object whose model has flag 0x400000: the largest bounding box extent / 16 clamped to 0..255 into the three colour bytes (returns 1), else 0. Same as the prototype (its MAX/MIN macros). Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/shadow.c, used with the author's permission) as orientation. PS1-only. */
+#ifdef SF_PS1_MATCHING
+uint8_t sub_800937DC(SfShObj *obj, uint8_t *rgb)
+{
+    SfShBox *box;
+    int32_t level;
+    int32_t c;
+
+    if (obj->anim->model->flags & 0x400000) {
+        box = obj->anim->box;
+        level = SF_SHADOW_MAX3(box->x, box->y, box->z);
+        level /= 16;
+        c = SF_SHADOW_MAX(SF_SHADOW_MIN(level, 255), 0);
+        rgb[2] = c;
+        rgb[1] = c;
+        rgb[0] = c;
+        return 1;
+    }
+    return 0;
+}
+#endif
