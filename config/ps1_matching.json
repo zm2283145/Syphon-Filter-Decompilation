@@ -17313,6 +17313,82 @@
         "--dont-force-G0"
       ],
       "prototype": "0x800837E8"
+    },
+    {
+      "name": "sub_8001D924",
+      "address": "0x8001D924",
+      "size": 128,
+      "target_sha256": "7a374b3fe2b5c4da4162bdf9124b26526c122621e29fabad5a28aad3ebdff18c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "prototype": "0x8001D89C",
+      "forced_match": [
+        "shaping_local"
+      ]
+    },
+    {
+      "name": "EGSDebugPrinter",
+      "address": "0x800DDB94",
+      "size": 72,
+      "target_sha256": "285c8d80ec42d48d9cf1623a168e23f09642dffe646fea95920f45e56faadc3d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "prototype": "0x800D77B4",
+      "forced_match": [
+        "register_hint",
+        "asm_barrier"
+      ]
+    },
+    {
+      "name": "sub_8002AAEC",
+      "address": "0x8002AAEC",
+      "size": 64,
+      "target_sha256": "bf70be5e44bc5907cba9f3f6940d54ce5e31be506e70f73bdb8856f3466c556a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "forced_match": [
+        "register_hint"
+      ]
+    },
+    {
+      "name": "sub_800BF2A0",
+      "address": "0x800BF2A0",
+      "size": 1396,
+      "target_sha256": "f4b984a48aea9dc2e447eb5b58e2a1af60d875904f13abc9d7951d2570aacb94",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "prototype": "0x800BAA28",
+      "forced_match": [
+        "shaping_local"
+      ]
+    },
+    {
+      "name": "SetSoundVol",
+      "address": "0x800C12E4",
+      "size": 1540,
+      "target_sha256": "7b6316f56a7b75ebdc854f6804e78890cad72a981e5f0fe57a0ba00aea791366",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "prototype": "0x800BC8F8",
+      "forced_match": [
+        "block_barrier"
+      ]
     }
   ],
   "external_functions": [
@@ -19341,13 +19417,12 @@
       "identity_evidence": "Authored name; retail address binding only: mode-1 physics integrator called by sub_80071384"
     },
     {
-      "name": "SetSoundVol",
-      "address": "0x800C12E4",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
+      "name": "SsSeqSetCrescendo",
+      "address": "0x800F28C4"
     },
     {
-      "name": "sub_800BF2A0",
-      "address": "0x800BF2A0"
+      "name": "SsSepSetCrescendo",
+      "address": "0x800F2940"
     }
   ],
   "global_pointer": "0x80115C68",
