@@ -241,7 +241,7 @@ char *SfTakenText;
 static SfSoundEvent *sf_test_unused_event;
 SF_TEST_EXPORT void sf_test_main_b_set_unused_event(SfSoundEvent *event) { sf_test_unused_event = event; }
 SfSoundEvent *GetUnusedEvent(void) { main_b_calls++; return sf_test_unused_event; }
-void GetVoiceVolume(uint32_t vab, int32_t program, int16_t tone, int16_t volume, int16_t pan, int16_t *left, int16_t *right)
+void GetVoiceVolume(uint32_t vab, int16_t program, int16_t tone, int16_t volume, int16_t pan, int16_t *left, int16_t *right)
 {
     (void)vab; (void)program; (void)tone; main_b_calls++;
     *left = volume;

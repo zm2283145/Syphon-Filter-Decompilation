@@ -965,7 +965,7 @@ void AdjustRunningMusicVol(void);
 void SetLoopingVolume(SfLoopSound *sound, int16_t volume, int16_t pan);
 SfSoundEvent *NewSoundEvent(int16_t type, int32_t sound, int16_t index);
 SfSoundEvent *GetUnusedEvent(void);
-void GetVoiceVolume(uint32_t vab, int32_t program, int16_t tone, int16_t volume, int16_t pan, int16_t *left, int16_t *right);
+void GetVoiceVolume(uint32_t vab, int16_t program, int16_t tone, int16_t volume, int16_t pan, int16_t *left, int16_t *right);
 void SsUtSetDetVVol(int16_t voice, int16_t left, int16_t right);
 void sub_800C34C0(int32_t volume, int32_t pan, int16_t *left, int16_t *right, int32_t mode);
 void sub_800F7AFC(int16_t seq, int16_t sep, int16_t left, int16_t right);
