@@ -703,6 +703,172 @@ void ParkParticleDisplayRain(void *group)
 #undef g
 }
 
+/* PARK 0x801476D4; prototype SIPHON.MAP name iParkInit (prototype 0x801420F0; MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Level init: fog scrim, counters, viral radar, rain particles, objective texts and timers (first visit adds objectives 0 and 4 and starts the 1200-second bomb countdown, later visits resume it), park songs and level callbacks, then the object scan (hostage taker or its guards, dead linked objects, the bomb count and the defused count with their linked cops), the remaining-objectives update and the target NPC name. FORCED (register_hint, asm_barrier, shaping_local, block_barrier): see the comments in the body. */
+void iParkInit(void)
+{
+    struct SfPiNpc { uint8 opaque00[71]; uint8 name_47; };
+    struct SfPiHealth { uint8 opaque00[8]; sint16 health_08; };
+    union SfPiHead { uint32 word; uint8 bytes[4]; struct { uint8 flags_00, flags_01; sint16 id_02; } f; };
+    struct SfPiRuntime { union SfPiHead head; uint8 opaque04[20]; struct SfPiHealth *health_18; struct SfPiNpc *npc_1c; uint8 opaque20[2]; uint8 state_22; uint8 flags_23; };
+    struct SfPiObject { sint32 model_00; uint8 opaque04[44]; sint32 ref_30; struct SfPiRuntime *gobj_34; uint8 opaque38[20]; };
+    struct SfPiModel { sint16 type_00; uint8 opaque02[18]; };
+    struct SfPiObjective { uint8 opaque00[16]; uint32 done_10; uint8 opaque14[4]; sint32 count_18; uint8 opaque1c[8]; uint32 flags_24; };
+    struct SfPiTexts { sint32 unk_00; void **texts_04; };
+    extern uint8 sf_pkinit_fog_80149D48[];
+    extern struct SfPiRuntime *sf_pkinit_object_80149E00;
+    extern uint8 sf_pkinit_busy_80149E14;
+    extern uint8 sf_pkinit_total_80149E04, sf_pkinit_done_80149E08, sf_pkinit_byte_80149E0C, sf_pkinit_byte_80149E10;
+    extern struct SfPiTexts sf_pkinit_data_80148BE0;
+    extern uint8 sf_pkinit_text_80149DA0[];
+    extern struct SfPiObjective *sf_pkinit_objective_8011699C;
+    extern sint32 sf_pkinit_count_80116A5C;
+    extern struct SfPiObject *sf_pkinit_info;
+    extern struct SfPiModel *sf_pkinit_models;
+    extern sint32 sf_pkinit_dead_8011698C;
+    extern sint16 sf_pkinit_npc_id_80116AAE;
+    extern sint32 sf_pkinit_npc_text_80148BDC, sf_pkinit_npc_name_80116934;
+    extern sint16 sf_pkinit_dmgfx_80116A20;
+    extern void sf_pkinit_RegisterFogScrim(void *fog);
+    extern void sf_pkinit_func_8003CD50(void);
+    extern void sf_pkinit_SaveObjectivesNTimersReinit(struct SfPiTexts *texts, sint32 *timer);
+    extern void sf_pkinit_LevelObjectiveAdd(sint32 a, sint32 b);
+    extern void sf_pkinit_InterfaceStartCountdown(sint16 seconds, sint32 a, void (*cb)());
+    extern sint16 sf_pkinit_InterfaceCountdownGet(void);
+    extern void sf_pkinit_DamageSetDamagedCallback(void (*cb)());
+    extern void sf_pkinit_DamageSetDestroyedCallback(void (*cb)());
+    extern void sf_pkinit_LevelSetEOLCallback(void (*cb)());
+    extern void sf_pkinit_SetCallback8001746C(void (*cb)());
+    extern void sf_pkinit_NPCCombatModeCallback(void (*cb)());
+    extern void sf_pkinit_NPCSetCopDeactivateCallback(void (*cb)());
+    extern void sf_pkinit_func_80066848();
+    extern void sf_pkinit_UseSetSwitchCallback(void (*cb)());
+    extern void sf_pkinit_UseSetComputerCallback(void (*cb)());
+    extern void sf_pkinit_ObjectSetQuipObjectCallback(void (*cb)());
+    extern void sf_pkinit_ObjectSetSpecialObjectCallback(void (*cb)());
+    extern void sf_pkinit_SetCallback8002D57C(void (*cb)());
+    extern void sf_pkinit_SetUseStringCallback(void (*cb)());
+    extern void sf_pkinit_NPCInitHostageTaker(sint16 id);
+    extern struct SfPiRuntime *sf_pkinit_ObjectGetLinked(sint16 id, sint32 kind);
+    extern struct SfPiRuntime *sf_pkinit_ObjectMatchToRefID(sint16 id, sint32 kind);
+    void ParkInitializeParticles(void);
+    void ParkObjectivesRemaining(void);
+    void ParkDetonateBombs(void);
+    void iMuseumInit(sint16 id);
+    void ParkObjectDamaged(sint16 id, sint16 by);
+    void ParkObjectKilled(sint16 id, sint16 by);
+    sint32 ParkExitCheck(void);
+    void ParkBombDefused(sint16 id, sint16 by);
+    sint32 ParkMeixingContact(void);
+    sint32 ParkQuipCheck(sint16 id);
+    struct SfPiRuntime *rt;
+    struct SfPiRuntime *linked;
+    int i;
+    sint32 type;
+    sint32 ltype;
+    sint32 ref;
+    /* FORCED: register_hint + shaping_local k666 - the 666 test constant held in s3 ($19) like retail (natural allocation swaps it with the
+       hoisted 53 in s4). Best natural form: 1876/1880 bytes (cand pk_init24/pv1). */
+    register sint32 k666 asm("$19");
+
+    sf_pkinit_RegisterFogScrim(sf_pkinit_fog_80149D48);
+    sf_pkinit_object_80149E00 = 0;
+    sf_pkinit_total_80149E04 = 0;
+    sf_pkinit_done_80149E08 = 0;
+    sf_pkinit_byte_80149E0C = 0;
+    sf_pkinit_byte_80149E10 = 0;
+    sf_pkinit_busy_80149E14 = 0;
+    sf_pkinit_func_8003CD50();
+    ParkInitializeParticles();
+    sf_pkinit_data_80148BE0.texts_04[0] = sf_pkinit_text_80149DA0;
+    sf_pkinit_SaveObjectivesNTimersReinit(&sf_pkinit_data_80148BE0, 0);
+    if (sf_pkinit_objective_8011699C->count_18 == 0) {
+        sf_pkinit_LevelObjectiveAdd(0, -1);
+        sf_pkinit_LevelObjectiveAdd(4, -1);
+        if (sf_pkinit_objective_8011699C != 0) {
+            sf_pkinit_objective_8011699C->flags_24 |= 7;
+        }
+        sf_pkinit_InterfaceStartCountdown(1200, 0, (void (*)())ParkDetonateBombs);
+    } else if (sf_pkinit_objective_8011699C == 0 || !(sf_pkinit_objective_8011699C->done_10 & 1)) {
+        sf_pkinit_InterfaceStartCountdown(sf_pkinit_InterfaceCountdownGet() / 20, 0, (void (*)())ParkDetonateBombs);
+    }
+    ParkPlaySongs22_23();
+    sf_pkinit_DamageSetDamagedCallback((void (*)())ParkObjectDamaged);
+    sf_pkinit_DamageSetDestroyedCallback((void (*)())ParkObjectKilled);
+    sf_pkinit_LevelSetEOLCallback((void (*)())ParkExitCheck);
+    sf_pkinit_SetCallback8001746C((void (*)())ParkStopSongs22_23);
+    if (sf_pkinit_objective_8011699C == 0 || !(sf_pkinit_objective_8011699C->done_10 & 2)) {
+        sf_pkinit_NPCCombatModeCallback((void (*)())ParkNpcTrigger);
+    }
+    sf_pkinit_NPCSetCopDeactivateCallback(sf_pkinit_func_80066848);
+    sf_pkinit_UseSetSwitchCallback((void (*)())ParkBombDefused);
+    sf_pkinit_UseSetComputerCallback((void (*)())ParkMeixingContact);
+    sf_pkinit_ObjectSetQuipObjectCallback((void (*)())ParkQuipCheck);
+    sf_pkinit_ObjectSetSpecialObjectCallback((void (*)())iMuseumInit);
+    sf_pkinit_SetCallback8002D57C((void (*)())ParkForwardByteArg);
+    sf_pkinit_SetUseStringCallback((void (*)())ParkCommArrayMessage);
+    /* FORCED: block_barrier - the object loop written as a guarded do-while so k666 is set in the loop preheader after the entry test,
+       where retail loads 666 (a set before a for loop is moved into an earlier jal delay slot). */
+    i = 0;
+    if (i < sf_pkinit_count_80116A5C) {
+        k666 = 666;
+        do {
+        type = i == k666 ? 666 : sf_pkinit_models[sf_pkinit_info[i].model_00].type_00;
+        if (type == 1) {
+            ref = sf_pkinit_info[i].ref_30;
+            if (ref == -1 || ref == k666 || sf_pkinit_models[sf_pkinit_info[ref].model_00].type_00 != 53)
+                continue;
+            sf_pkinit_object_80149E00 = sf_pkinit_info[i].gobj_34;
+            if (sf_pkinit_objective_8011699C == 0 || !(sf_pkinit_objective_8011699C->done_10 & 2)) {
+                sf_pkinit_NPCInitHostageTaker(sf_pkinit_object_80149E00->head.f.id_02);
+            } else {
+                do {
+                    ltype = ref == k666 ? 666 : sf_pkinit_models[sf_pkinit_info[ref].model_00].type_00;
+                    if (ltype == 53) {
+                        sf_pkinit_info[ref].gobj_34->flags_23 |= 2;
+                    }
+                    ref = sf_pkinit_info[ref].ref_30;
+                } while (ref != -1);
+            }
+        } else if (type == 53) {
+            ref = sf_pkinit_info[i].ref_30;
+            if (ref == -1 || (ref != k666 && sf_pkinit_models[sf_pkinit_info[ref].model_00].type_00 == 53)) {
+                {
+                /* FORCED: register_hint + asm_barrier + shaping_local l2 - keeps retail's copy of the ObjectGetLinked result into v1. */
+                register struct SfPiRuntime *l2 asm("$3") = sf_pkinit_ObjectGetLinked(i, 2);
+                __asm__("" : "=r"(l2) : "0"(l2));
+                linked = l2;
+                }
+                if (linked->health_18->health_08 <= 0)
+                    sf_pkinit_busy_80149E14 = 1;
+            }
+        } else if (type == 46) {
+            rt = sf_pkinit_info[i].gobj_34;
+            sf_pkinit_total_80149E04++;
+            if (rt->head.f.flags_01 & 0x80)
+                sf_pkinit_done_80149E08++;
+            linked = sf_pkinit_ObjectMatchToRefID(i, 53);
+            ltype = linked->head.f.id_02 == k666 ? 666 : sf_pkinit_models[sf_pkinit_info[linked->head.f.id_02].model_00].type_00;
+            if (linked->head.f.id_02 != i && ltype == 53 && (rt->head.word & 0x8020) != 0x20)
+                linked->flags_23 |= 2;
+            if (linked->health_18->health_08 <= 0)
+                sf_pkinit_dead_8011698C++;
+        }
+    } while (++i < sf_pkinit_count_80116A5C);
+    }
+    sf_pkinit_total_80149E04--;
+    ParkObjectivesRemaining();
+    if (sf_pkinit_npc_id_80116AAE != -1) {
+        if (sf_pkinit_info[sf_pkinit_npc_id_80116AAE].gobj_34->state_22 == 2) {
+            sf_pkinit_npc_name_80116934 = sf_pkinit_npc_text_80148BDC;
+            sf_pkinit_info[sf_pkinit_npc_id_80116AAE].gobj_34->npc_1c->name_47 = 11;
+            if (sf_pkinit_objective_8011699C == 0 || !(sf_pkinit_objective_8011699C->done_10 & 4)) {
+                sf_pkinit_info[sf_pkinit_npc_id_80116AAE].gobj_34->flags_23 |= 2;
+            }
+        }
+    }
+    sf_pkinit_dmgfx_80116A20 = 11;
+}
+
 #else
 typedef int sf_overlay_park_counterparts_ps1_only;
 #endif
