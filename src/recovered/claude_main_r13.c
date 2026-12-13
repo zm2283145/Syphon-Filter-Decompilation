@@ -135,3 +135,203 @@ void sub_8003F634(void)
 #undef SF_TU_NPC_WEAPON
 }
 #endif
+
+/* 0x80083DF8: sub_80083DF8 (prototype text.c func_80082F20, a static with no MAP entry; called by sub_800869EC for strings with flag 2). Places a pointer-text label on an object: projects the object's anchor (NPCs in state 2: the head bone and the frame position nudged by the frame up column / 128, hidden (sub_80086050) and 0 returned when the NPC has no marker flag 0x200; other modelled objects: the box centre bottom and top through the anim frame, then shifted by the frame position; objects without a model: the record position), clips the two points (sub_80083B1C), clamps the label to the screen, right-justifies it past x 142 with a shortened pointer (flag 0x40), and while the string is live lays out and links the two pointer lines in SfTextLines (unlinks them off-screen, extending a young string's end tick), then moves the string (sub_80083750). Retail returns endTick > gSystemTick. Two prototype constructs are taken as-is: the record address written gobj->id * sizeof + (uint32_t)gameObjectsInfo (natural &gameObjectsInfo[id]: 521/522, addu operand order) and the line pair test through l1 = &line[1], l1[-1].tag (plain line[0]: 453/522). Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/text.c, used with the author's permission) as orientation. PS1-only: host builds keep their xport definition. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_80083DF8(void *string, int32_t index)
+{
+    typedef struct SfTpVec { int32_t vx, vy, vz, pad; } SfTpVec;
+    typedef struct SfTpChar { uint8_t pad00[4]; int16_t x; uint8_t pad06[2]; uint16_t w; uint8_t pad0A[10]; uint8_t r, g, b; uint8_t pad17[21]; } SfTpChar;
+    typedef struct SfTpString {
+        SfTpChar *chars;
+        uint32_t startTick;
+        uint32_t endTick;
+        uint16_t length;
+        uint8_t pad0E[6];
+        uint8_t flags;
+        uint8_t pad15;
+        uint16_t speed;
+    } SfTpString;
+    typedef struct SfTpLine { int32_t tag; uint8_t pad04[8]; uint32_t color; uint32_t xy0; uint32_t xy1; } SfTpLine;
+    typedef struct SfTpFrame { int16_t m[3][3]; int16_t pad; int32_t x, y, z; } SfTpFrame;
+    typedef struct SfTpBone { uint8_t pad00[20]; int32_t x, y, z; } SfTpBone;
+    typedef struct SfTpSkel { SfTpFrame *frame; uint8_t pad04[52]; SfTpBone *head; } SfTpSkel;
+    typedef struct SfTpModel { SfTpVec min; SfTpVec max; } SfTpModel;
+    typedef struct SfTpAnim { int32_t active; uint8_t pad04[8]; SfTpBone *frame; SfTpModel *model; uint8_t pad14[4]; SfTpSkel *skel; } SfTpAnim;
+    typedef struct SfTpNpc { uint8_t pad00[32]; uint32_t flags; } SfTpNpc;
+    typedef struct SfTpGobj { uint8_t pad00[2]; int16_t id; uint8_t pad04[4]; SfTpAnim *anim; uint8_t pad0C[16]; SfTpNpc *npc; uint8_t pad20[2]; uint8_t npcState; } SfTpGobj;
+    typedef struct SfTpInfo { int32_t model; uint8_t pad04[20]; int32_t t[3]; uint8_t pad24[16]; SfTpGobj *runtime; uint8_t pad38[20]; } SfTpInfo;
+    typedef struct SfTpModelData { uint8_t hasModel; } SfTpModelData;
+    typedef struct SfTpModelInfo { uint8_t pad00[4]; SfTpModelData *data; uint8_t pad08[12]; } SfTpModelInfo;
+    extern SfTpInfo *sfTpInfo_ __asm__("gameObjectsInfo");
+    extern SfTpModelInfo *sfTpModelInfo_ __asm__("gameObjectsModelInfo");
+    extern SfTpLine sfTpLines_[] __asm__("SfTextLines");
+    extern uint32_t gSystemTick;
+    extern void *sfTpCamera_ __asm__("gCamera");
+    extern void *sfTpTextCamera_ __asm__("gTextCamera");
+    extern void sfTpHide_(SfTpString *s) __asm__("sub_80086050");
+    extern void sfTpTransform_(SfTpVec *in, SfTpBone *frame, int32_t relative, SfTpVec *out) __asm__("EGSFrameTransformVector");
+    extern void sfTpGetDisplay_(void *camera, void **display) __asm__("CameraGetDisplay");
+    extern void sfTpSetup_(void *display) __asm__("EGSDisplaySetupTransformWorldToScreen");
+    extern void sfTpToScreen_(SfTpVec *in, SfTpVec *out) __asm__("EGSDisplayTransformWorldToScreen");
+    extern void sfTpClip_(SfTpVec *a, SfTpVec *b) __asm__("sub_80083B1C");
+    extern void sfTpAddPoly_(void *camera, SfTpLine *poly) __asm__("EGSDisplayAddPoly");
+    extern void sfTpDeletePoly_(void *camera, SfTpLine *poly) __asm__("EGSDisplayDeletePoly");
+    extern void sfTpPlace_(SfTpString *s, int32_t x, int32_t y) __asm__("sub_80083750");
+#define HALF(x) ((x) >= 0 ? (x) >> 1 : -(-(x) >> 1))
+    SfTpString *s = string;
+    SfTpVec pos;
+    SfTpVec head;
+    SfTpVec mid;
+    SfTpVec at;
+    void *display;
+    SfTpChar *chars;
+    SfTpGobj *gobj;
+    SfTpFrame *frame;
+    SfTpModel *model;
+    SfTpInfo *info;
+    SfTpLine *line;
+    int32_t bone;
+    int32_t width;
+    int32_t arrow;
+    int32_t x;
+    int32_t t;
+    uint32_t color;
+
+    bone = 0;
+    chars = s->chars;
+    gobj = sfTpInfo_[s->speed].runtime;
+    line = &sfTpLines_[index * 2];
+    info = (SfTpInfo *)(gobj->id * sizeof(SfTpInfo) + (uint32_t)sfTpInfo_);
+    if (sfTpModelInfo_[info->model].data->hasModel) {
+        if (gobj->npcState == 2) {
+            if (!(gobj->npc->flags & 0x200)) {
+                if (s->endTick > gSystemTick) {
+                    sfTpHide_(s);
+                }
+                return 0;
+            }
+            head.vx = gobj->anim->skel->head->x;
+            head.vy = gobj->anim->skel->head->y;
+            head.vz = gobj->anim->skel->head->z;
+            head.vy = -head.vy;
+            frame = gobj->anim->skel->frame;
+            pos.vx = frame->x;
+            pos.vy = frame->y;
+            pos.vz = frame->z;
+            pos.vy = -pos.vy;
+            pos.vx -= frame->m[0][1] / 128;
+            pos.vy += frame->m[1][1] / 128;
+            pos.vz -= frame->m[2][1] / 128;
+            bone = 1;
+        } else {
+            if (gobj->anim->active == 0) {
+                return 0;
+            }
+            model = gobj->anim->model;
+            pos.vx = head.vx = (model->min.vx + model->max.vx) / 2;
+            pos.vy = -model->min.vy;
+            head.vy = -model->max.vy;
+            pos.vz = head.vz = (model->min.vz + model->max.vz) / 2;
+            sfTpTransform_(&pos, gobj->anim->frame, 0, &pos);
+            sfTpTransform_(&head, gobj->anim->frame, 0, &head);
+            sfTpGetDisplay_(sfTpCamera_, &display);
+            sfTpSetup_(display);
+            mid.vx = gobj->anim->frame->x;
+            mid.vy = gobj->anim->frame->y;
+            mid.vz = gobj->anim->frame->z;
+            mid.vy = -mid.vy;
+            pos.vx = mid.vx + pos.vx;
+            pos.vy = mid.vy + pos.vy;
+            pos.vz = mid.vz + pos.vz;
+            head.vx = mid.vx + head.vx;
+            head.vy = mid.vy + head.vy;
+            head.vz = mid.vz + head.vz;
+        }
+        sfTpToScreen_(&pos, &pos);
+        sfTpToScreen_(&head, &head);
+    } else {
+        pos.vx = info->t[0];
+        pos.vy = info->t[1];
+        pos.vz = info->t[2];
+        sfTpToScreen_(&pos, &pos);
+        head.vx = pos.vx;
+        head.vy = pos.vy;
+        head.vz = pos.vz;
+    }
+    if (pos.vz > 0 || head.vz > 0) {
+        pos.vz = head.vz = head.vz < pos.vz ? pos.vz : head.vz;
+        width = chars[s->length - 1].x + chars[s->length - 1].w - chars[0].x;
+        if (pos.vx != head.vx || pos.vy != head.vy) {
+            sfTpClip_(&pos, &head);
+        }
+        if (bone) {
+            mid.vx = pos.vx;
+            mid.vy = pos.vy;
+            mid.vz = pos.vz;
+        } else {
+            mid.vx = pos.vx + head.vx;
+            mid.vy = pos.vy + head.vy;
+            mid.vz = pos.vz + head.vz;
+            mid.vx = HALF(mid.vx);
+            mid.vy = HALF(mid.vy);
+            mid.vz = HALF(mid.vz);
+        }
+        at.vy = mid.vy + 8;
+        at.vy = at.vy < -80 ? -80 : at.vy;
+        at.vy = at.vy <= 80 ? at.vy : 80;
+        if (mid.vx + (t = width + 8) > 142) {
+            x = 150 - mid.vx;
+            arrow = x * 6 / (width + 16);
+            at.vx = 142;
+            if (arrow < 0) {
+                arrow = 0;
+            }
+            x = width * x / (width + 16);
+            if (x < 0) {
+                x = 0;
+            }
+            x = 142 - x;
+            s->flags |= 0x40;
+        } else {
+            s->flags &= ~0x40;
+            if (mid.vx + 8 < -142) {
+                at.vx = -142;
+            } else {
+                at.vx = mid.vx + 8;
+            }
+            x = at.vx;
+            arrow = 6;
+        }
+        if (s->endTick > gSystemTick) {
+            line[0].xy0 = (uint16_t)mid.vx | (-mid.vy << 16);
+            line[0].xy1 = (x & 0xFFFF) | (-at.vy << 16);
+            line[1].xy0 = ((x + arrow) & 0xFFFF) | (-at.vy << 16);
+            line[1].xy1 = ((x - (6 - arrow)) & 0xFFFF) | (-at.vy << 16);
+            color = ((chars[0].b << 16) + (chars[0].g << 8) + chars[0].r) | 0x40000000;
+            line[1].color = color;
+            line[0].color = color;
+            {
+                SfTpLine *l1 = &line[1];
+                if (l1[-1].tag == 0) {
+                    sfTpAddPoly_(sfTpTextCamera_, &line[0]);
+                    sfTpAddPoly_(sfTpTextCamera_, l1);
+                }
+            }
+        }
+        at.vy += 8;
+    } else {
+        if (gSystemTick - s->startTick < 100 && s->endTick < 0xFFFFFFFF) {
+            s->endTick++;
+        }
+        at.vy = 300;
+        if (line[0].tag != 0) {
+            sfTpDeletePoly_(sfTpTextCamera_, &line[0]);
+            sfTpDeletePoly_(sfTpTextCamera_, &line[1]);
+        }
+    }
+    sfTpPlace_(s, at.vx, -at.vy);
+    return s->endTick > gSystemTick;
+#undef HALF
+}
+#endif
