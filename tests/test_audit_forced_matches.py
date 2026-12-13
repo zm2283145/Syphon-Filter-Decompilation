@@ -50,3 +50,32 @@ def test_original_inline_asm_rows_allow_only_the_scratchpad_stack_switch():
     alias = 'void f(void) { extern int x __asm__("gX"); x = 1; }'
     assert audit.check_original_inline_asm(dict(name='f', address='0x80140000', size=64), [(alias, '')]) == []
     assert audit.check_original_inline_asm(row, [('void f(void) { }', '')])
+
+
+def test_scratch_call_asm_is_forced_and_main_rows_are_checked():
+    call = 'void f(void) { SF_SPAD_CALL1(g, x); }'
+    row = dict(name='f', address='0x80020000', size=64)
+    # Argument moves + jal inside the asm: only as the forced construct scratch_call_asm.
+    assert audit.check_original_inline_asm(row, [(call, '')], 'MAIN')
+    assert audit.check_original_inline_asm(dict(row, original_inline_asm='scratchpad_stack_switch',
+                                                original_inline_asm_ranges=[['0x80020000', '0x80020010']]), [(call, '')])
+    assert audit.check_original_inline_asm(dict(row, forced_match=['scratch_call_asm']), [(call, '')], 'MAIN') == []
+    template = ('void f(void) { __asm__ volatile(".set noat\\n\\tlui $1, 0x1f80\\n\\tsw $29, 0($1)\\n\\t.set at\\n\\t'
+                'lui $29, 0x1f80\\n\\tori $29, $29, 0x3e0\\n\\tmove $4, %0\\n\\tjal " #g "\\n\\tlui $29, 0x1f80\\n\\t'
+                'lw $29, 0($29)" : : "r"(x)); }')
+    assert audit.check_original_inline_asm(dict(row, forced_match=['scratch_call_asm']), [(template, '')]) == []
+    extra = template.replace('move $4, %0', 'addiu $2, $2, 1')
+    assert audit.check_original_inline_asm(dict(row, forced_match=['scratch_call_asm']), [(extra, '')])
+    # The switch-only template is original inline asm; a GTE macro is not part of either declaration.
+    switch = ('void f(void) { __asm__ volatile(".set noat\\n\\tlui $1, 0x1f80\\n\\tsw $29, 0($1)\\n\\t.set at\\n\\t'
+              'lui $29, 0x1f80\\n\\tori $29, $29, 0x3e0"); g(); SF_SPAD_STACK_LEAVE(); }')
+    declared = dict(row, original_inline_asm='scratchpad_stack_switch', original_inline_asm_ranges=[['0x80020008', '0x80020018']])
+    assert audit.check_original_inline_asm(declared, [(switch, '')], 'MAIN') == []
+    assert audit.check_original_inline_asm(declared, [(switch.replace('g();', 'SF_GTE_LZC(a, b);'), '')], 'MAIN')
+    assert 'scratch_call_asm' in audit.VOCABULARY
+
+
+def test_inline_asm_grandfathered_rows_are_credited_main_rows():
+    rows = json.loads((ROOT / 'config/inline_asm_grandfathered.json').read_text())['rows']
+    main = {row['name'] for row in json.loads((ROOT / 'config/ps1_matching.json').read_text())['functions']}
+    assert rows == sorted(rows) and set(rows) <= main
