@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "8d9b4b452c05e684100d6ee959976b5f3fd1e57134f179f6cf7ecda55a7df3ff",
+  "source_digest": "df9be6e6adff35220e36d9d3bb3c4326c1d33c3fd21c95fbfce1e4ed2c565b48",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -24829,12 +24829,12 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "8d9b4b452c05e684100d6ee959976b5f3fd1e57134f179f6cf7ecda55a7df3ff",
+    "source_digest": "df9be6e6adff35220e36d9d3bb3c4326c1d33c3fd21c95fbfce1e4ed2c565b48",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "790fb4d6030594761a269b47f99343faa3d79e0ce5050e3173ceaf9dd9198582",
+      "inventory_sha256": "97b85bf19fc894f030d5eb820c954a77b169184ef056e4a26ac5adf5fd1c2bf1",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -30396,6 +30396,270 @@
                 {
                   "name": "EGSDisplayDeletePoly",
                   "address": "0x800c7bf8"
+                }
+              ]
+            },
+            {
+              "name": "Park2UpdateFlameJets",
+              "guest_name": "sf_Park2UpdateFlameJets",
+              "address": "0x80147a8c",
+              "size": 2496,
+              "target_sha256": "b9240af96246a032a0d2952e6437f609f0dbd6585cb7dc2c66cdae6306b8a9e5",
+              "native_source": "src/recovered/overlay_park2_counterparts.c",
+              "native_body_sha256": "84548300ee438381d4443fdcdc47873e0b032b0e89188f5075b9cc669635b715",
+              "guest_source": "src/xport/overlays/park2/counterparts.c",
+              "guest_body_sha256": "41cd7b2a480e678a5a8f4df87013e73a20bbbea6d63d91a54f4b56643051a69b",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_p2fu_camera_80115D84",
+                  "address": "0x80115d84",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "gPlayerOnFireFlag",
+                  "address": "0x801169c0",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_p2fu_player_80116B9C",
+                  "address": "0x80116b9c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "gPlayerOffset",
+                  "address": "0x80116ab0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_p2fu_xa_80148E8C",
+                  "address": "0x80148e8c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_p2fu_boss_8014A3FC",
+                  "address": "0x8014a3fc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "mFlamethrowerJet",
+                  "address": "0x8014ab20",
+                  "size": 3456,
+                  "access_width": 4
+                },
+                {
+                  "name": "mFlamethrowerJetPos",
+                  "address": "0x8014bd48",
+                  "size": 864,
+                  "access_width": 4
+                },
+                {
+                  "name": "mFlamethrowerEnd",
+                  "address": "0x8014a6a0",
+                  "size": 1152,
+                  "access_width": 4
+                },
+                {
+                  "name": "mFlamethrowerEndNormal",
+                  "address": "0x8014b8c8",
+                  "size": 1152,
+                  "access_width": 4
+                },
+                {
+                  "name": "mFlameHandle",
+                  "address": "0x8014b8a0",
+                  "size": 36,
+                  "access_width": 4
+                },
+                {
+                  "name": "mFlamePools",
+                  "address": "0x8014a678",
+                  "size": 36,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_p2fu_lights_8014A40C",
+                  "address": "0x8014a40c",
+                  "size": 396,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_p2fu_CameraGetDisplay",
+                  "address": "0x80018430"
+                },
+                {
+                  "name": "sf_p2fu_SetupTransformWorldToScreen",
+                  "address": "0x800c8d98"
+                },
+                {
+                  "name": "sf_p2fu_TransformWorldToScreen",
+                  "address": "0x800c6eac"
+                },
+                {
+                  "name": "sf_p2fu_GetFuzzyXZDistancePoint2Point",
+                  "address": "0x800e02dc"
+                },
+                {
+                  "name": "sf_p2fu_VectorReflectAboutUnitNormal",
+                  "address": "0x800e0798"
+                },
+                {
+                  "name": "sf_p2fu_Park2RetireFireSegment",
+                  "address": "0x801477e0"
+                },
+                {
+                  "name": "sf_p2fu_EGSFrameSetPosition",
+                  "address": "0x800dc8ac"
+                },
+                {
+                  "name": "sf_p2fu_SysPostMessage",
+                  "address": "0x80015364"
+                },
+                {
+                  "name": "sf_p2fu_SysSoundPlayRandTimeLimitedNoRepeatGobjXA",
+                  "address": "0x8006cd10"
+                },
+                {
+                  "name": "sf_p2fu_PointSourceParams",
+                  "address": "0x800cd624"
+                },
+                {
+                  "name": "rand",
+                  "address": "0x800ec8f4"
+                }
+              ]
+            },
+            {
+              "name": "Park2FireFlameSegment",
+              "guest_name": "sf_Park2FireFlameSegment",
+              "address": "0x8014844c",
+              "size": 2320,
+              "target_sha256": "94a48ba056f417b653e7d82bb8e065248b93f704b0b9c3b5d140967ca6afa422",
+              "native_source": "src/recovered/overlay_park2_counterparts.c",
+              "native_body_sha256": "e67e1845acb443684b8370e00dd226f4a050248543554be7d3802a4f537bd9fc",
+              "guest_source": "src/xport/overlays/park2/counterparts.c",
+              "guest_body_sha256": "ae22b77a369d08800307f4f0294de017e24a97ed844c91bc5e899c2a060bdf6b",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [
+                "--expand-div"
+              ],
+              "global_symbols": [
+                {
+                  "name": "sf_p2fs_index_8014A3E8",
+                  "address": "0x8014a3e8",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_p2fs_polys_8014AB20",
+                  "address": "0x8014ab20",
+                  "size": 3456,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_p2fs_jets_8014BD48",
+                  "address": "0x8014bd48",
+                  "size": 864,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_p2fs_camera_80115D84",
+                  "address": "0x80115d84",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_p2fs_boss_8014A3FC",
+                  "address": "0x8014a3fc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_p2fs_player_80116B9C",
+                  "address": "0x80116b9c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_p2fs_ends_8014A6A0",
+                  "address": "0x8014a6a0",
+                  "size": 1152,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_p2fs_normals_8014B8C8",
+                  "address": "0x8014b8c8",
+                  "size": 1152,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_p2fs_fade_8014A598",
+                  "address": "0x8014a598",
+                  "size": 176,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_p2fs_light_8014A648",
+                  "address": "0x8014a648",
+                  "size": 44,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_p2fs_CameraGetDisplay",
+                  "address": "0x80018430"
+                },
+                {
+                  "name": "sf_p2fs_EGSDisplayAddPoly",
+                  "address": "0x800c7bb0"
+                },
+                {
+                  "name": "sf_p2fs_WeaponGetTip",
+                  "address": "0x800456d0"
+                },
+                {
+                  "name": "sf_p2fs_GetFuzzyXZDistancePoint2Point",
+                  "address": "0x800e02dc"
+                },
+                {
+                  "name": "sf_p2fs_LOSPointAlongDirection",
+                  "address": "0x8003a7fc"
+                },
+                {
+                  "name": "sf_p2fs_AnimateGobjRequestAim",
+                  "address": "0x8007e848"
+                },
+                {
+                  "name": "sf_p2fs_VectorNormal",
+                  "address": "0x800c720c"
+                },
+                {
+                  "name": "sf_p2fs_EGSFrameSetPosition",
+                  "address": "0x800dc8ac"
+                },
+                {
+                  "name": "sf_p2fs_PointSourceOn",
+                  "address": "0x800cd630"
+                },
+                {
+                  "name": "sf_p2fs_PointSourceParams",
+                  "address": "0x800cd624"
+                },
+                {
+                  "name": "rand",
+                  "address": "0x800ec8f4"
                 }
               ]
             }
@@ -63568,6 +63832,154 @@
           "linked_artifact_sha256": "c554bab19f2ea14d6a3f6b620092a0c3230e15cd26ffd2f49a21d5eb61b5cbd7",
           "base_artifact": "local/build/ps1/overlay-matching/PARK2/Park2RetireFireSegment/guest/base.elf",
           "base_artifact_sha256": "b1cd29fbf8d8641a546626d8a588db643aa74d5bdbdaafac4cb0ff7b73159e12"
+        },
+        "exact": true
+      },
+      {
+        "unit": "PARK2",
+        "name": "Park2UpdateFlameJets",
+        "address": "0x80147a8c",
+        "size": 2496,
+        "target_sha256": "b9240af96246a032a0d2952e6437f609f0dbd6585cb7dc2c66cdae6306b8a9e5",
+        "native": {
+          "symbol": "Park2UpdateFlameJets",
+          "source": "src/recovered/overlay_park2_counterparts.c",
+          "body_sha256": "84548300ee438381d4443fdcdc47873e0b032b0e89188f5075b9cc669635b715",
+          "header": "include/sf/overlay_park2.h",
+          "header_sha256": "822e42a7c3099eb0fac52e6a4cf35faf64f394ec5de0b7b42404e719be938639",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 2496,
+          "compiled_sha256": "b9240af96246a032a0d2952e6437f609f0dbd6585cb7dc2c66cdae6306b8a9e5",
+          "exact": true,
+          "preprocessed_sha256": "4883f034cc2153b019e13c6bcaccca0dda6d07c25ed615f8bf14c13f1e35fb17",
+          "linker_sha256": "e633c987d127f860e42abd48abe7f17c2ffa7e5a21d7517f587babbcc4a38769",
+          "linked_artifact": "local/build/ps1/overlay-matching/PARK2/Park2UpdateFlameJets/native/function.elf",
+          "linked_artifact_sha256": "442a9404cdd65cb246e46bc0dc859e83a41294907b84cf502a62cfe6a3bf8cdc",
+          "base_artifact": "local/build/ps1/overlay-matching/PARK2/Park2UpdateFlameJets/native/base.elf",
+          "base_artifact_sha256": "7401c9944e3312ad00d0537523b5ed76a0c3c97cac7b6f423f98f21011c36eba"
+        },
+        "guest": {
+          "symbol": "sf_Park2UpdateFlameJets",
+          "source": "src/xport/overlays/park2/counterparts.c",
+          "body_sha256": "41cd7b2a480e678a5a8f4df87013e73a20bbbea6d63d91a54f4b56643051a69b",
+          "header": "include/sf/overlay_park2.h",
+          "header_sha256": "822e42a7c3099eb0fac52e6a4cf35faf64f394ec5de0b7b42404e719be938639",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 2496,
+          "compiled_sha256": "b9240af96246a032a0d2952e6437f609f0dbd6585cb7dc2c66cdae6306b8a9e5",
+          "exact": true,
+          "preprocessed_sha256": "ca642ca07a9c7545fda223172b480d1c2e0a7576928f942a01b0227d891e5ea4",
+          "linker_sha256": "e633c987d127f860e42abd48abe7f17c2ffa7e5a21d7517f587babbcc4a38769",
+          "linked_artifact": "local/build/ps1/overlay-matching/PARK2/Park2UpdateFlameJets/guest/function.elf",
+          "linked_artifact_sha256": "b5bab1e85f0f337494ca9ca074a41dcb77cc7d10d25a1588c7ba20aa7cdcbbab",
+          "base_artifact": "local/build/ps1/overlay-matching/PARK2/Park2UpdateFlameJets/guest/base.elf",
+          "base_artifact_sha256": "1bdd456c318d1bdbc5de672803c35ba24c4b190672d9f15c1d5eedc10d08ffae"
+        },
+        "exact": true
+      },
+      {
+        "unit": "PARK2",
+        "name": "Park2FireFlameSegment",
+        "address": "0x8014844c",
+        "size": 2320,
+        "target_sha256": "94a48ba056f417b653e7d82bb8e065248b93f704b0b9c3b5d140967ca6afa422",
+        "native": {
+          "symbol": "Park2FireFlameSegment",
+          "source": "src/recovered/overlay_park2_counterparts.c",
+          "body_sha256": "e67e1845acb443684b8370e00dd226f4a050248543554be7d3802a4f537bd9fc",
+          "header": "include/sf/overlay_park2.h",
+          "header_sha256": "822e42a7c3099eb0fac52e6a4cf35faf64f394ec5de0b7b42404e719be938639",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [
+              "--expand-div"
+            ],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 2320,
+          "compiled_sha256": "94a48ba056f417b653e7d82bb8e065248b93f704b0b9c3b5d140967ca6afa422",
+          "exact": true,
+          "preprocessed_sha256": "e6ef8958f62f6ed50b4b7617b3a8520c7fa2aaf84d09acb0f20c0bcd27b7f6d2",
+          "linker_sha256": "aac845c351dfa36fe98db7b400f21d458674c12c3eb1be5d574562904ea07bfe",
+          "linked_artifact": "local/build/ps1/overlay-matching/PARK2/Park2FireFlameSegment/native/function.elf",
+          "linked_artifact_sha256": "bb12dea4d35f126b20ccfa3c6b4ebf886a5dbde3974b08bb808bc6367284f061",
+          "base_artifact": "local/build/ps1/overlay-matching/PARK2/Park2FireFlameSegment/native/base.elf",
+          "base_artifact_sha256": "1f6239f217a5b2b113ed753b18a0409b2b1b29a0066fa18e5c4d31407bc96378"
+        },
+        "guest": {
+          "symbol": "sf_Park2FireFlameSegment",
+          "source": "src/xport/overlays/park2/counterparts.c",
+          "body_sha256": "ae22b77a369d08800307f4f0294de017e24a97ed844c91bc5e899c2a060bdf6b",
+          "header": "include/sf/overlay_park2.h",
+          "header_sha256": "822e42a7c3099eb0fac52e6a4cf35faf64f394ec5de0b7b42404e719be938639",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [
+              "--expand-div"
+            ],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 2320,
+          "compiled_sha256": "94a48ba056f417b653e7d82bb8e065248b93f704b0b9c3b5d140967ca6afa422",
+          "exact": true,
+          "preprocessed_sha256": "8cd97c37062fabb93ee7e6599367ab429e7c02256a40e17d52babed89bc4b810",
+          "linker_sha256": "aac845c351dfa36fe98db7b400f21d458674c12c3eb1be5d574562904ea07bfe",
+          "linked_artifact": "local/build/ps1/overlay-matching/PARK2/Park2FireFlameSegment/guest/function.elf",
+          "linked_artifact_sha256": "ef570b560bdf61d47b50160cb28f5df6279c85973ccbc1e1dd0cc9875b3588cc",
+          "base_artifact": "local/build/ps1/overlay-matching/PARK2/Park2FireFlameSegment/guest/base.elf",
+          "base_artifact_sha256": "188f1504891522edcdbfca60dd3bc54f95d23f63daa66ecd7a4dfc6cfb9bbdde"
         },
         "exact": true
       },

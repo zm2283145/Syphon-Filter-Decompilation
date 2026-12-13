@@ -453,3 +453,419 @@ void sf_BOSSObjDispatch(void *message)
 #undef SCRATCH_LEAVE
 #undef SCRATCH_CLOBBERS
 }
+
+/* PARK2 0x80147A8C; authored name (guess: the prototype counterpart is the static func_801422DC of MrSapps/UnfilteredSyphon park2.c, orientation only, so SIPHON.MAP has no name for it; the mFlame* data names are SIPHON.MAP names at the corresponding addresses; retail decides). Flamethrower jet update, called through the scratchpad stack by BOSSObjDispatch every tick: moves the 72 jet segments (gravity, retire on reaching the aim height via Park2RetireFireSegment, reflect once off the hit surface), rebuilds each segment quad from the screen positions of this and the next segment, sets the player on fire within 48 units, flickers the 9 fire lights and checks the 9 burning pools. Retail adds the burn XA line, the per-quad random colour (plain when the display flag 0x10 is set) and 9 instead of 6 fire slots. */
+void sf_Park2UpdateFlameJets(void)
+{
+    struct SfP2fuVec { sint32 x, y, z, pad; };
+    struct SfP2fuFrame { uint8 opaque00[20]; sint32 pos[3]; struct SfP2fuFrame *parent; };
+    struct SfP2fuMove { struct SfP2fuVec pos; };
+    struct SfP2fuGobj { uint8 opaque00[12]; struct SfP2fuMove *move; };
+    struct SfP2fuView { uint8 opaque00[6]; uint16 flags; };
+    struct SfP2fuPoly { uint32 tag; uint32 otz; uint32 opaque08; union { uint32 word; struct { uint8 r, g, b, code; } c; } rgbc;
+        uint32 xy0; uint32 opaque14; uint32 xy1; uint32 opaque1C; uint32 xy2; uint32 opaque24; uint32 xy3; uint32 opaque2C; };
+    struct SfP2fuJet { struct SfP2fuFrame *frame; sint16 vel[3]; };
+    struct SfP2fuLight { uint8 opaque00[44]; };
+    extern void *sf_p2fu_camera_80115D84;
+    extern uint8 gPlayerOnFireFlag;
+    extern struct SfP2fuGobj *sf_p2fu_player_80116B9C;
+    extern sint32 gPlayerOffset;
+    extern uint32 sf_p2fu_xa_80148E8C[];
+    extern void *sf_p2fu_boss_8014A3FC;
+    extern struct SfP2fuPoly mFlamethrowerJet[72];
+    extern struct SfP2fuJet mFlamethrowerJetPos[72];
+    extern struct SfP2fuVec mFlamethrowerEnd[72];
+    extern struct SfP2fuVec mFlamethrowerEndNormal[72];
+    extern sint32 mFlameHandle[9];
+    extern struct SfP2fuFrame *mFlamePools[9];
+    extern struct SfP2fuLight sf_p2fu_lights_8014A40C[9];
+    extern void sf_p2fu_CameraGetDisplay(void *camera, struct SfP2fuView **display);
+    extern void sf_p2fu_SetupTransformWorldToScreen(struct SfP2fuView *view);
+    extern void sf_p2fu_TransformWorldToScreen(struct SfP2fuVec *in, struct SfP2fuVec *out);
+    extern void sf_p2fu_GetFuzzyXZDistancePoint2Point(void *a, struct SfP2fuVec *b, sint32 *dist);
+    extern void sf_p2fu_VectorReflectAboutUnitNormal(struct SfP2fuVec *v, struct SfP2fuVec *n, struct SfP2fuVec *out);
+    extern void sf_p2fu_Park2RetireFireSegment(sint32 segment, sint32 *pos, struct SfP2fuView *view);
+    extern void sf_p2fu_EGSFrameSetPosition(struct SfP2fuFrame *frame, sint32 rel, sint32 *pos);
+    extern void sf_p2fu_SysPostMessage(sint32 a, sint32 b, sint32 c, sint32 d, sint32 e, sint32 f, sint32 g, sint32 h);
+    extern void sf_p2fu_SysSoundPlayRandTimeLimitedNoRepeatGobjXA(uint32 *list, void *gobj);
+    extern void sf_p2fu_PointSourceParams(struct SfP2fuLight *light, sint32 a, sint32 rgb);
+#define ABS(x) ((x) < 0 ? -(x) : (x))
+#define WITHIN_HALF(a, b, tol) (ABS((tol) / 2) > ABS((a) - (b)))
+    struct SfP2fuVec playerPos;
+    struct SfP2fuView *display[2];
+    struct SfP2fuVec cur;
+    struct SfP2fuVec nxt;
+    sint32 dist;
+    struct SfP2fuPoly *poly;
+    struct SfP2fuPoly *nextPoly;
+    struct SfP2fuJet *jet;
+    struct SfP2fuJet *next;
+    uint8 onFire;
+    sint32 i;
+    sint32 dx;
+    sint32 dy;
+    sint32 dz;
+    sint16 w;
+    sint16 h;
+    sint32 z;
+    uint32 r;
+    sint32 g;
+    uint32 colour;
+
+    onFire = gPlayerOnFireFlag;
+    sf_p2fu_CameraGetDisplay(sf_p2fu_camera_80115D84, display);
+    sf_p2fu_SetupTransformWorldToScreen(display[0]);
+    playerPos = sf_p2fu_player_80116B9C->move->pos;
+    for (i = 0; i < 72; i++) {
+        poly = &mFlamethrowerJet[i];
+        if (i != 71) {
+            nextPoly = &mFlamethrowerJet[i + 1];
+        } else {
+            nextPoly = mFlamethrowerJet;
+        }
+        if (poly->tag == 0) {
+            continue;
+        }
+        jet = &mFlamethrowerJetPos[i];
+        jet->vel[1] -= 2;
+        cur.x = jet->frame->pos[0];
+        cur.y = jet->frame->pos[1];
+        cur.z = jet->frame->pos[2];
+        cur.y = -cur.y;
+        if (WITHIN_HALF(cur.y, mFlamethrowerEnd[i].y, jet->vel[1])) {
+            sf_p2fu_Park2RetireFireSegment(i, &cur.x, display[0]);
+            continue;
+        }
+        if (WITHIN_HALF(jet->frame->pos[0], mFlamethrowerEnd[i].x, jet->vel[0]) ||
+            WITHIN_HALF(jet->frame->pos[2], mFlamethrowerEnd[i].z, jet->vel[2])) {
+            cur.x = jet->vel[0];
+            cur.y = jet->vel[1];
+            cur.z = jet->vel[2];
+            sf_p2fu_VectorReflectAboutUnitNormal(&cur, &mFlamethrowerEndNormal[i], &cur);
+            mFlamethrowerEndNormal[i].x = 0;
+            mFlamethrowerEndNormal[i].y = 0;
+            mFlamethrowerEndNormal[i].z = 0;
+            jet->vel[0] = cur.x >> 2;
+            jet->vel[2] = cur.z >> 2;
+        }
+        cur.x = jet->frame->pos[0];
+        cur.y = jet->frame->pos[1];
+        cur.z = jet->frame->pos[2];
+        cur.y = -cur.y;
+        if (nextPoly->tag != 0) {
+            if (i == 71) {
+                next = mFlamethrowerJetPos;
+                nxt.x = next->frame->pos[0];
+                nxt.y = next->frame->pos[1];
+                nxt.z = next->frame->pos[2];
+                nxt.y = -nxt.y;
+                nxt.x += next->vel[0];
+                nxt.y += next->vel[1] - 2;
+                nxt.z += next->vel[2];
+            } else {
+                next = &mFlamethrowerJetPos[i + 1];
+                nxt.x = next->frame->pos[0];
+                nxt.y = next->frame->pos[1];
+                nxt.z = next->frame->pos[2];
+                nxt.y = -nxt.y;
+            }
+            dx = ABS(nxt.x - cur.x) >> 3;
+            dy = ABS(nxt.y - cur.y) >> 3;
+            dz = ABS(nxt.z - cur.z) >> 3;
+            if (ABS(jet->vel[0]) < dx || ABS(jet->vel[1]) < dy || ABS(jet->vel[2]) < dz) {
+                nxt.x -= cur.x;
+                nxt.y -= cur.y;
+                nxt.z -= cur.z;
+                nxt.x /= 4;
+                nxt.y /= 4;
+                nxt.z /= 4;
+                nxt.x = cur.x + nxt.x;
+                nxt.y = cur.y + nxt.y;
+                nxt.z = cur.z + nxt.z;
+            }
+        } else {
+            nxt.x = cur.x;
+            nxt.y = cur.y;
+            nxt.z = cur.z;
+        }
+        sf_p2fu_TransformWorldToScreen(&nxt, &nxt);
+        cur.x += jet->vel[0];
+        cur.y += jet->vel[1];
+        cur.z += jet->vel[2];
+        if (jet->frame->parent == 0) {
+            jet->frame->pos[0] = cur.x;
+            jet->frame->pos[1] = -cur.y;
+            jet->frame->pos[2] = cur.z;
+        } else {
+            sf_p2fu_EGSFrameSetPosition(jet->frame, 0, &cur.x);
+        }
+        if (nxt.z <= 0) {
+            poly->xy3 = 0x04000400;
+            poly->xy2 = 0x04000400;
+            poly->xy1 = 0x04000400;
+            poly->xy0 = 0x04000400;
+            continue;
+        }
+        cur.x += jet->vel[0] >> 1;
+        cur.y += jet->vel[1] >> 1;
+        cur.z += jet->vel[2] >> 1;
+        if (!onFire) {
+            sf_p2fu_GetFuzzyXZDistancePoint2Point(&cur, &playerPos, &dist);
+            if (dist < 0x30) {
+                sf_p2fu_SysPostMessage(0xD, 5, 0x29A, gPlayerOffset, 0, 0, 0, 0);
+                onFire = 1;
+                sf_p2fu_SysSoundPlayRandTimeLimitedNoRepeatGobjXA(sf_p2fu_xa_80148E8C, sf_p2fu_boss_8014A3FC);
+            }
+        }
+        sf_p2fu_TransformWorldToScreen(&cur, &cur);
+        h = cur.x - nxt.x;
+        w = cur.y - nxt.y;
+        if (mFlamethrowerEndNormal[i].x == 0 && mFlamethrowerEndNormal[i].y == 0 && mFlamethrowerEndNormal[i].z == 0) {
+            w >>= 1;
+            h >>= 1;
+        } else {
+            w >>= 2;
+            h >>= 2;
+        }
+        z = nxt.z;
+        if (cur.z < nxt.z) {
+            z = cur.z;
+        }
+        z >>= 2;
+        if (z < 0) {
+            z = 0;
+        }
+        poly->otz = (uint32)(z * 3) >> 2;
+        poly->xy0 = ((nxt.x - w) & 0xFFFF) | ((-nxt.y - h) << 16);
+        poly->xy1 = ((nxt.x + w) & 0xFFFF) | ((h - nxt.y) << 16);
+        poly->xy2 = ((cur.x - w) & 0xFFFF) | ((-cur.y - h) << 16);
+        poly->xy3 = ((cur.x + w) & 0xFFFF) | ((h - cur.y) << 16);
+        r = rand() & 0x7F;
+        g = rand() & 0xCF;
+        sf_p2fu_CameraGetDisplay(sf_p2fu_camera_80115D84, display);
+        poly->rgbc.word = ((display[0]->flags & 0x10) ? (g + 0x30) << 8 : ((rand() & 0xFF) << 16) + ((g + 0x30) << 8) + (r + 0x80)) | 0x2C000000;
+        poly->rgbc.c.code |= 2;
+    }
+    for (i = 0; i < 9; i++) {
+        if (mFlameHandle[i] != 0) {
+            uint32 c = (rand() & 0x1F) + 0x80;
+            sf_p2fu_PointSourceParams(&sf_p2fu_lights_8014A40C[i], 100, (((c >> 1) + (rand() & 0x1F)) << 8) + c);
+        }
+    }
+    if (!onFire) {
+        for (i = 0; i < 9; i++) {
+            if (mFlameHandle[i] != 0) {
+                sf_p2fu_GetFuzzyXZDistancePoint2Point(&mFlamePools[i]->pos, &playerPos, &dist);
+                if (dist < 0x30) {
+                    sf_p2fu_SysPostMessage(0xD, 5, 0x29A, gPlayerOffset, 0, 0, 0, 0);
+                    sf_p2fu_SysSoundPlayRandTimeLimitedNoRepeatGobjXA(sf_p2fu_xa_80148E8C, sf_p2fu_boss_8014A3FC);
+                    return;
+                }
+            }
+        }
+    }
+#undef WITHIN_HALF
+#undef ABS
+}
+
+/* PARK2 0x8014844C; authored name (guess: the prototype counterpart is the static func_80142BF4 of MrSapps/UnfilteredSyphon park2.c, orientation only, so SIPHON.MAP has no name for it; retail decides). Fires the next flamethrower jet segment from the boss weapon tip toward target (returns the flight steps, or -1 without a target): adds the segment quad, aims the segment end with a _LOSPointAlongDirection cast along the boss facing (retail; the prototype used the target hit point) on the player's ground height, keeps the hit normal, requests the boss aim, sets the segment velocity from the boss facing, and drives the jet and muzzle lights. Assembled with --expand-div (retail keeps the divide traps). */
+sint32 sf_Park2FireFlameSegment(sint32 *target)
+{
+    struct SfP2fsVec { sint32 x, y, z, pad; };
+    struct SfP2fsMat { sint16 m[3][3]; sint32 t[3]; };
+    struct SfP2fsFrame { uint8 opaque00[20]; sint32 pos[3]; struct SfP2fsFrame *parent; };
+    struct SfP2fsNode { uint8 opaque00[32]; sint16 *matrix; };
+    struct SfP2fsAnim { uint8 opaque00[24]; void *frames; };
+    struct SfP2fsTarget { uint8 opaque00[132]; sint32 normal[3]; };
+    struct SfP2fsMove { uint8 opaque00[300]; sint32 groundY; };
+    struct SfP2fsGobj { uint8 opaque00[8]; struct SfP2fsAnim *anim; struct SfP2fsMove *move; uint8 opaque10[4]; struct SfP2fsTarget *target; };
+    struct SfP2fsPoly { uint32 tag; uint32 opaque04[3]; uint32 xy0; uint32 opaque14; uint32 xy1; uint32 opaque1C; uint32 xy2; uint32 opaque24; uint32 xy3; uint32 opaque2C; };
+    struct SfP2fsJet { struct SfP2fsFrame *frame; sint16 vel[3]; };
+    struct SfP2fsLight { sint32 on; uint8 opaque04[40]; };
+    struct SfP2fsRay {
+        struct SfP2fsVec *from; sint32 unk04; sint32 unk08; sint32 unk0C; struct SfP2fsVec *dir; sint32 unk14; sint32 length;
+        uint8 *hit; struct SfP2fsVec *point; sint32 *normal; sint32 unk28; uint8 *hitWindow; void *window;
+    };
+    extern sint32 sf_p2fs_index_8014A3E8;
+    extern struct SfP2fsPoly sf_p2fs_polys_8014AB20[72];
+    extern struct SfP2fsJet sf_p2fs_jets_8014BD48[72];
+    extern void *sf_p2fs_camera_80115D84;
+    extern struct SfP2fsGobj *sf_p2fs_boss_8014A3FC;
+    extern struct SfP2fsGobj *sf_p2fs_player_80116B9C;
+    extern struct SfP2fsVec sf_p2fs_ends_8014A6A0[72];
+    extern struct SfP2fsVec sf_p2fs_normals_8014B8C8[72];
+    extern struct SfP2fsLight sf_p2fs_fade_8014A598[4];
+    extern struct SfP2fsLight sf_p2fs_light_8014A648;
+    extern void sf_p2fs_CameraGetDisplay(void *camera, sint32 *display);
+    extern void sf_p2fs_EGSDisplayAddPoly(sint32 display, struct SfP2fsPoly *poly);
+    extern void sf_p2fs_WeaponGetTip(struct SfP2fsGobj *gobj, struct SfP2fsVec *tip);
+    extern void sf_p2fs_GetFuzzyXZDistancePoint2Point(struct SfP2fsVec *a, struct SfP2fsVec *b, sint32 *dist);
+    extern void sf_p2fs_LOSPointAlongDirection(struct SfP2fsRay *ray);
+    extern void sf_p2fs_AnimateGobjRequestAim(struct SfP2fsGobj *gobj, struct SfP2fsVec *aim, sint32 a, sint32 b);
+    extern void sf_p2fs_VectorNormal(struct SfP2fsVec *in, struct SfP2fsVec *out);
+    extern void sf_p2fs_EGSFrameSetPosition(struct SfP2fsFrame *frame, sint32 rel, sint32 *pos);
+    extern void sf_p2fs_PointSourceOn(struct SfP2fsLight *light);
+    extern void sf_p2fs_PointSourceParams(struct SfP2fsLight *light, sint32 a, sint32 rgb);
+#define FIX12(x) ((x) >= 0 ? (x) >> 12 : -(-(x) >> 12))
+    struct SfP2fsVec tip;
+    struct SfP2fsVec dir;
+    sint32 display;
+    sint32 dist;
+    uint8 hit;
+    struct SfP2fsPoly *poly;
+    struct SfP2fsJet *jet;
+    struct SfP2fsVec *nrm;
+    struct SfP2fsLight *ps;
+    sint32 steps;
+    sint32 vy;
+    sint32 n;
+    sint32 rnd;
+    sint32 c0;
+    sint32 c1;
+    sint32 c2;
+    sint32 rnd2;
+    sint32 b;
+    sint32 gr;
+    sint32 rd;
+
+    if (target != 0) {
+        jet = &sf_p2fs_jets_8014BD48[sf_p2fs_index_8014A3E8];
+        poly = &sf_p2fs_polys_8014AB20[sf_p2fs_index_8014A3E8];
+        if (poly->tag == 0) {
+            sf_p2fs_CameraGetDisplay(sf_p2fs_camera_80115D84, &display);
+            sf_p2fs_EGSDisplayAddPoly(display, poly);
+        }
+        sf_p2fs_WeaponGetTip(sf_p2fs_boss_8014A3FC, &tip);
+        dir.x = target[0] - tip.x;
+        dir.y = target[1] - tip.y;
+        dir.z = target[2] - tip.z;
+        sf_p2fs_GetFuzzyXZDistancePoint2Point((struct SfP2fsVec *)target, &tip, &dist);
+        {
+        struct SfP2fsVec look;
+        {
+            struct SfP2fsMat mat;
+
+            mat.m[0][0] = ((struct SfP2fsNode *)sf_p2fs_boss_8014A3FC->anim->frames)->matrix[0];
+            mat.m[0][1] = -((struct SfP2fsNode *)sf_p2fs_boss_8014A3FC->anim->frames)->matrix[1];
+            mat.m[0][2] = ((struct SfP2fsNode *)sf_p2fs_boss_8014A3FC->anim->frames)->matrix[2];
+            mat.m[1][0] = -((struct SfP2fsNode *)sf_p2fs_boss_8014A3FC->anim->frames)->matrix[3];
+            mat.m[1][1] = ((struct SfP2fsNode *)sf_p2fs_boss_8014A3FC->anim->frames)->matrix[4];
+            mat.m[1][2] = -((struct SfP2fsNode *)sf_p2fs_boss_8014A3FC->anim->frames)->matrix[5];
+            mat.m[2][0] = ((struct SfP2fsNode *)sf_p2fs_boss_8014A3FC->anim->frames)->matrix[6];
+            mat.m[2][1] = -((struct SfP2fsNode *)sf_p2fs_boss_8014A3FC->anim->frames)->matrix[7];
+            mat.m[2][2] = ((struct SfP2fsNode *)sf_p2fs_boss_8014A3FC->anim->frames)->matrix[8];
+            look.x = mat.m[0][1];
+            look.y = mat.m[1][1];
+            look.z = mat.m[2][1];
+        }
+        {
+            struct SfP2fsVec pos;
+
+            pos.x = (*(struct SfP2fsFrame **)sf_p2fs_player_80116B9C->anim->frames)->pos[0];
+            pos.y = (*(struct SfP2fsFrame **)sf_p2fs_player_80116B9C->anim->frames)->pos[1];
+            pos.z = (*(struct SfP2fsFrame **)sf_p2fs_player_80116B9C->anim->frames)->pos[2];
+            pos.y = -pos.y;
+            look.y = pos.y;
+            pos.x = (*(struct SfP2fsFrame **)sf_p2fs_boss_8014A3FC->anim->frames)->pos[0];
+            pos.y = (*(struct SfP2fsFrame **)sf_p2fs_boss_8014A3FC->anim->frames)->pos[1];
+            pos.z = (*(struct SfP2fsFrame **)sf_p2fs_boss_8014A3FC->anim->frames)->pos[2];
+            pos.y = -pos.y;
+            look.y -= pos.y;
+            look.x = -look.x;
+            look.y = -look.y;
+            look.z = -look.z;
+            {
+            struct SfP2fsRay ray;
+            ray.from = &tip;
+            ray.dir = &look;
+            ray.length = 0x1900;
+            ray.unk08 = 0;
+            ray.unk0C = 0;
+            ray.hit = &hit;
+            ray.point = &sf_p2fs_ends_8014A6A0[sf_p2fs_index_8014A3E8];
+            ray.normal = sf_p2fs_boss_8014A3FC->target->normal;
+            ray.unk28 = 0;
+            ray.hitWindow = 0;
+            ray.window = 0;
+            sf_p2fs_LOSPointAlongDirection(&ray);
+            }
+        }
+        sf_p2fs_ends_8014A6A0[sf_p2fs_index_8014A3E8].y = sf_p2fs_player_80116B9C->move->groundY;
+        nrm = &sf_p2fs_normals_8014B8C8[sf_p2fs_index_8014A3E8];
+        nrm->x = sf_p2fs_boss_8014A3FC->target->normal[0];
+        nrm->y = sf_p2fs_boss_8014A3FC->target->normal[1];
+        nrm->z = sf_p2fs_boss_8014A3FC->target->normal[2];
+        steps = dist / 48;
+        vy = dir.y / (steps + 1) + steps;
+        dir.y = 0;
+        sf_p2fs_VectorNormal(&dir, &dir);
+        {
+            struct SfP2fsVec aim;
+            struct SfP2fsMat mat;
+
+            aim.x = tip.x + dir.x;
+            aim.y = tip.y + vy * steps;
+            aim.z = tip.z + dir.z;
+            sf_p2fs_AnimateGobjRequestAim(sf_p2fs_boss_8014A3FC, &aim, 1, 0);
+            mat.m[0][0] = ((struct SfP2fsNode *)sf_p2fs_boss_8014A3FC->anim->frames)->matrix[0];
+            mat.m[0][1] = -((struct SfP2fsNode *)sf_p2fs_boss_8014A3FC->anim->frames)->matrix[1];
+            mat.m[0][2] = ((struct SfP2fsNode *)sf_p2fs_boss_8014A3FC->anim->frames)->matrix[2];
+            mat.m[1][0] = -((struct SfP2fsNode *)sf_p2fs_boss_8014A3FC->anim->frames)->matrix[3];
+            mat.m[1][1] = ((struct SfP2fsNode *)sf_p2fs_boss_8014A3FC->anim->frames)->matrix[4];
+            mat.m[1][2] = -((struct SfP2fsNode *)sf_p2fs_boss_8014A3FC->anim->frames)->matrix[5];
+            mat.m[2][0] = ((struct SfP2fsNode *)sf_p2fs_boss_8014A3FC->anim->frames)->matrix[6];
+            mat.m[2][1] = -((struct SfP2fsNode *)sf_p2fs_boss_8014A3FC->anim->frames)->matrix[7];
+            mat.m[2][2] = ((struct SfP2fsNode *)sf_p2fs_boss_8014A3FC->anim->frames)->matrix[8];
+            dir.x = mat.m[0][1];
+            dir.y = mat.m[1][1];
+            dir.z = mat.m[2][1];
+        }
+        }
+        dir.x = -dir.x;
+        dir.y = 0;
+        dir.z = -dir.z;
+        sf_p2fs_VectorNormal(&dir, &dir);
+        dir.y = vy;
+        dir.x /= 85;
+        dir.z /= 85;
+        jet->vel[0] = dir.x;
+        jet->vel[1] = dir.y;
+        jet->vel[2] = dir.z;
+        if (jet->frame->parent == 0) {
+            jet->frame->pos[0] = tip.x;
+            jet->frame->pos[1] = -tip.y;
+            jet->frame->pos[2] = tip.z;
+        } else {
+            sf_p2fs_EGSFrameSetPosition(jet->frame, 0, &tip.x);
+        }
+        poly->xy3 = 0x04000400;
+        poly->xy2 = 0x04000400;
+        poly->xy1 = 0x04000400;
+        poly->xy0 = 0x04000400;
+        if ((sf_p2fs_index_8014A3E8 & 0xF) == 3) {
+            n = sf_p2fs_index_8014A3E8 >> 4;
+            rnd = rand() & 0xFFF;
+            c0 = FIX12(rnd * 220);
+            c1 = FIX12(rnd * 200);
+            c2 = FIX12(rnd * 160);
+            ps = &sf_p2fs_fade_8014A598[n];
+            sf_p2fs_PointSourceOn(ps);
+            sf_p2fs_PointSourceParams(ps, (rand() & 0xFF) | 0x100, (c2 << 16) + (c1 << 8) + c0);
+        }
+        if (sf_p2fs_light_8014A648.on == 0) {
+            sf_p2fs_PointSourceOn(&sf_p2fs_light_8014A648);
+        } else {
+            rnd2 = rand() & 0xFFF;
+            b = FIX12(rnd2 * 180);
+            gr = FIX12(rnd2 * 160);
+            rd = FIX12(rnd2 * 120);
+            sf_p2fs_PointSourceParams(&sf_p2fs_light_8014A648, 0x80, (rd << 16) + (gr << 8) + b);
+        }
+        if (++sf_p2fs_index_8014A3E8 >= 72) {
+            sf_p2fs_index_8014A3E8 = 0;
+        }
+        return steps;
+    }
+    return -1;
+#undef FIX12
+}
