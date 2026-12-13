@@ -1334,3 +1334,10 @@ void SetSoundVol(uint32_t a0, int16_t a1, int16_t a2, int16_t a3, int16_t a4)
     args[4] = (uint32_t)(uintptr_t)a4;
     (void)sf_draft_call(0x800C12E4u, 5u, args);
 }
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/claude_main_r9_forced.c). */
+void CheckStreamRequests(int32_t wait)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)wait;
+    (void)sf_draft_call(0x8008294Cu, 1u, args);
+}

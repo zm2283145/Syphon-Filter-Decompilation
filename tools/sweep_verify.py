@@ -14,6 +14,7 @@ import argparse, copy, json, re, sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import probe_matching  # noqa: E402
+from matching_config import read_config  # noqa: E402
 
 NEUTRAL = {1: 'SfByte_{:08X}', 2: 'SfHalf_{:08X}', 4: 'SfWord_{:08X}'}
 
@@ -64,7 +65,7 @@ def main(argv=None):
     parser.add_argument('rows', help='JSON list of aligned rows with final_name and policy')
     parser.add_argument('--out', default='local/sweep/verified.json')
     args = parser.parse_args(argv)
-    config = json.loads((ROOT / 'config/ps1_matching.json').read_text())
+    config = read_config(ROOT / 'config/ps1_matching.json')
     work = ROOT / 'local/sweep/verify'
     work.mkdir(parents=True, exist_ok=True)
     results = []

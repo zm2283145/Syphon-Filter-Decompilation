@@ -14,6 +14,7 @@ if not (ROOT/'tools/check_matching_handoff.py').is_file():
     ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
 from check_matching_handoff import read_json, schema_path, validate_handoff
+from matching_config import read_config
 
 
 def check_fixture_names(path):
@@ -168,7 +169,7 @@ def main(argv=None):
             value=read_json(path)
             validate_handoff(value,path.parent,schema)
             packages.append((path,value))
-        result=make_plan(packages,read_json(args.config),args.variant,args.unit,args.max_functions)
+        result=make_plan(packages,read_config(args.config),args.variant,args.unit,args.max_functions)
         result['static_fixture_checks']=fixture_checks
     except (ValueError,OSError,KeyError,TypeError,SyntaxError) as error:
         parser.error(str(error))

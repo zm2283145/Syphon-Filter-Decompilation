@@ -608,12 +608,6 @@ void sub_8004A55C(uint8_t *gobj, uint8_t *cm)
     args[1] = (uint32_t)(uintptr_t)cm;
     (void)sf_draft_call(0x8004A55Cu, 2u, args);
 }
-void CheckStreamRequests(int32_t wait)
-{
-    uint32_t args[1];
-    args[0] = (uint32_t)wait;
-    (void)sf_draft_call(0x8008294Cu, 1u, args);
-}
 void EGSFrameUpdateHierarchy(void * a0)
 {
     uint32_t args[1];

@@ -88,7 +88,8 @@ def validate_version_report(version, report, root=ROOT):
     path = (root / registry['matching_configs'][version]).resolve()
     if not path.is_relative_to((root / 'config').resolve()) or path.suffix != '.json':
         raise ValueError('Registered matching configuration must stay inside config/')
-    config = json.loads(path.read_text())
+    from matching_config import read_config
+    config = read_config(path)
     directory = root / 'config/progress' / version
     ledger = json.loads((directory / 'build.json').read_text())
     if config['version'] != version or ledger['version'] != version or ledger['source_digest'] != source_digest(root):
@@ -150,7 +151,8 @@ def version_scope_provenance(version, root=ROOT):
     if not path.is_relative_to((root / 'config').resolve()) or path.suffix != '.json':
         raise ValueError('Registered matching configuration must stay inside config/')
     from overlay_scopes import scope_provenance
-    return scope_provenance(json.loads(path.read_text()), root)
+    from matching_config import read_config
+    return scope_provenance(read_config(path), root)
 
 
 def _version_config(version, root):
@@ -163,7 +165,8 @@ def _version_config(version, root):
     path = (root / relative).resolve()
     if not path.is_relative_to((root / 'config').resolve()) or path.suffix != '.json':
         raise ValueError('Registered matching configuration must stay inside config/')
-    return json.loads(path.read_text())
+    from matching_config import read_config
+    return read_config(path)
 
 
 def version_matching_provenance(version, root=ROOT):

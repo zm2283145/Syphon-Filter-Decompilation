@@ -15,6 +15,7 @@ import argparse, hashlib, json, re, struct, subprocess, sys, tempfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from organize_xport import functions  # noqa: E402
+from matching_config import read_config  # noqa: E402
 
 GP_REGISTER = 28
 R_MIPS_32, R_MIPS_26, R_MIPS_HI16, R_MIPS_LO16, R_MIPS_GPREL16 = 2, 4, 5, 6, 7
@@ -317,7 +318,7 @@ def main(argv=None):
     parser.add_argument('jobs', help='JSON list of {sf1_name,address,size,donor_name,donor_file,donor_profile,donor_tree}')
     parser.add_argument('--out', required=True)
     args = parser.parse_args(argv)
-    config = json.loads((ROOT / 'config/ps1_matching.json').read_text())
+    config = read_config(ROOT / 'config/ps1_matching.json')
     inventory = json.loads((ROOT / config['function_inventory']).read_text())
     image = load_exe(ROOT / 'analysis/retail-1.0/extracted/SCUS_942.40')
     image['gp'] = int(config['global_pointer'], 16)
