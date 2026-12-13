@@ -2923,6 +2923,108 @@
       ]
     },
     {
+      "name": "BaseextParticleUpdateSnow",
+      "guest_name": "sf_BaseextParticleUpdateSnow",
+      "address": "0x8014a5d0",
+      "size": 1428,
+      "target_sha256": "44f1b65b20ec6cf3e33140bb40e794727ab8a753eb0b6243779163c058b8506d",
+      "native_source": "src/recovered/overlay_baseext_counterparts.c",
+      "native_body_sha256": "8842b1383c812d31d44151173258a270669aa6b723d428054aab32b858dbaddd",
+      "guest_source": "src/xport/overlays/baseext/counterparts.c",
+      "guest_body_sha256": "b58ae99527e7717dde44dab201897b95352cc7831d38fb75eb6058aae97c0f7a",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "gPlayerOffset",
+          "address": "0x80116ab0",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_snow_gameObjectsInfo",
+          "address": "0x80115ccc",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_snow_gCamera",
+          "address": "0x80115d84",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_snow_inside_80116ACE",
+          "address": "0x80116ace",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_snow_floor_80116B58",
+          "address": "0x80116b58",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_snow_wind_8012FA20",
+          "address": "0x8012fa20",
+          "size": 12,
+          "access_width": 4
+        },
+        {
+          "name": "sf_snow_level_80130C88",
+          "address": "0x80130c88",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_snow_floors_8010C714",
+          "address": "0x8010c714",
+          "size": 280,
+          "access_width": 2
+        },
+        {
+          "name": "sf_snow_particles_80137740",
+          "address": "0x80137740",
+          "size": 16640,
+          "access_width": 4
+        },
+        {
+          "name": "sf_snow_fade_8014B940",
+          "address": "0x8014b940",
+          "size": 2,
+          "access_width": 2
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "sf_snow_CameraGetDisplay",
+          "address": "0x80018430"
+        },
+        {
+          "name": "sf_snow_BaseExtUpdateSineOffset",
+          "address": "0x8014a394"
+        },
+        {
+          "name": "sf_snow_EGSDisplayTransformWorldToScreen",
+          "address": "0x800c6eac"
+        },
+        {
+          "name": "sf_snow_rand",
+          "address": "0x800ec8f4"
+        },
+        {
+          "name": "sf_snow_rcos",
+          "address": "0x800ea474"
+        },
+        {
+          "name": "sf_snow_rsin",
+          "address": "0x800ea3a4"
+        }
+      ]
+    },
+    {
       "name": "BaseextParticleBreath",
       "guest_name": "sf_BaseextParticleBreath",
       "address": "0x8014ab64",
