@@ -58,7 +58,7 @@ int32_t sub_80020258(void)
         cur = sfCamera_->unkD1C;
         /* FORCED: asm_barrier - empty asm after the copy keeps the sfGc_.primary load below the cur stores (retail order);
            without it gcc hoists the load into the gCamera load delay slot (50/175, r15f01). */
-        __asm__ volatile("");
+        __asm__("");
         if (sfGc_.primary->cas->active == 8) {
             cur.vy += 64;
         }
