@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "50d65f0a541654aa617415031de049d0f2e807f24605ce6b8085f6e0ef5eafce",
+  "source_digest": "3f1c602c33c2de41f6084936bd5d8878db1bd70b4578bcf69dc4c796399dd4cc",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -25218,17 +25218,56 @@
       "compiled_size": 1112,
       "compiled_sha256": "2312532d1cfcd6bd4c2e8274191e136eea940883415d1ed7b3d7bf0e6b3dbebc",
       "exact": true
+    },
+    {
+      "name": "sub_800C973C",
+      "source_path": "src/recovered/claude_main_r15_forced.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gImagePtr,lastCounterTick,lastCounterTickSort,gOutPacket,GsOUT_PACKET_P,SfStreamFlags,sf_packet_area_end"
+      ],
+      "address": "0x800C973C",
+      "target_size": 3804,
+      "compiled_size": 3804,
+      "compiled_sha256": "7be44a67fcd38fd2ecf7fc0225dbcf098c67fc6da63e048f67264bc23abfdb22",
+      "exact": true,
+      "rodata": {
+        "address": "0x800138B0",
+        "target_size": 16,
+        "compiled_address": "0x800138B0",
+        "compiled_size": 16,
+        "compiled_sha256": "babe6c808271fe64a7dfbbbace8ad2af8d06bc89875c721edee6af2831802c4a",
+        "exact": true
+      }
+    },
+    {
+      "name": "sub_800950C4",
+      "source_path": "src/recovered/claude_mainb_r13_forced.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800950C4",
+      "target_size": 480,
+      "compiled_size": 480,
+      "compiled_sha256": "c5d232e18d9478b9369923eb5ab4d093c8ebc0dc7518e9f20b37e250c39c07e1",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "50d65f0a541654aa617415031de049d0f2e807f24605ce6b8085f6e0ef5eafce",
+    "source_digest": "3f1c602c33c2de41f6084936bd5d8878db1bd70b4578bcf69dc4c796399dd4cc",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "9b05d335ad77d4a0bfc627d36525cd62f42092f063da405c8057c91248282710",
+      "inventory_sha256": "6cf8ba47189eddd776ebc503755fb953b7c662792f840e7ffac5e2d89a089ca7",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -33348,6 +33387,263 @@
                   "name": "CatacombMarkObjective",
                   "address": "0x80146c30"
                 }
+              ]
+            },
+            {
+              "name": "iCatacombInit",
+              "guest_name": "sf_iCatacombInit",
+              "address": "0x801475c4",
+              "size": 1308,
+              "target_sha256": "3012edc044dd6ed012fbc02f74d46b39b4c47b91e4afd9ce2ac04b3d414fe593",
+              "native_source": "src/recovered/overlay_catacomb_counterparts.c",
+              "native_body_sha256": "742df733b8dfb81aaee75d1f293c1d4ed57d2f3b2048e78f919a91007f6ce5bb",
+              "guest_source": "src/xport/overlays/catacomb/counterparts.c",
+              "guest_body_sha256": "740f1f6b5ee229d78222173f2e44ebe2089f31803fd4877e5feb8c32c7a04b32",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_ccinit_obj_80147CB8",
+                  "address": "0x80147cb8",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_ccinit_obj_80147CBC",
+                  "address": "0x80147cbc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_ccinit_obj_80147CC0",
+                  "address": "0x80147cc0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_ccinit_id_80147CC4",
+                  "address": "0x80147cc4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_ccinit_id_80147CC8",
+                  "address": "0x80147cc8",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_ccinit_seen_80147CCC",
+                  "address": "0x80147ccc",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_ccinit_seen_80147CD0",
+                  "address": "0x80147cd0",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_ccinit_data_80147B14",
+                  "address": "0x80147b14",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_ccinit_objective_8011699C",
+                  "address": "0x8011699c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_ccinit_cb_80115C80",
+                  "address": "0x80115c80",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_ccinit_alerted_80116A95",
+                  "address": "0x80116a95",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_ccinit_count_80116A5C",
+                  "address": "0x80116a5c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "gameObjectsInfo",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "gameObjectsModelInfo",
+                  "address": "0x80116b98",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_ccinit_npc_id_80116AAE",
+                  "address": "0x80116aae",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_ccinit_npc_text_80116330",
+                  "address": "0x80116330",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_ccinit_npc_name_80116934",
+                  "address": "0x80116934",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_ccinit_npc2_id_80116B00",
+                  "address": "0x80116b00",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_ccinit_npc2_text_80116324",
+                  "address": "0x80116324",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_ccinit_npc2_name_80116970",
+                  "address": "0x80116970",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_ccinit_dmgfx_80116A20",
+                  "address": "0x80116a20",
+                  "size": 2,
+                  "access_width": 2
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_ccinit_SaveObjectivesNTimersReinit",
+                  "address": "0x80092308"
+                },
+                {
+                  "name": "sf_ccinit_LevelObjectiveAdd",
+                  "address": "0x80017ed8"
+                },
+                {
+                  "name": "CatacombStartGenerator",
+                  "address": "0x80146fcc"
+                },
+                {
+                  "name": "sf_ccinit_DamageSetDamagedCallback",
+                  "address": "0x800686e4"
+                },
+                {
+                  "name": "sf_ccinit_DamageSetDestroyedCallback",
+                  "address": "0x800686f4"
+                },
+                {
+                  "name": "sf_ccinit_LevelSetEOLCallback",
+                  "address": "0x8001745c"
+                },
+                {
+                  "name": "sf_ccinit_SetCallback8001746C",
+                  "address": "0x8001746c"
+                },
+                {
+                  "name": "sf_ccinit_UseSetComputerCallback",
+                  "address": "0x80091220"
+                },
+                {
+                  "name": "sf_ccinit_ObjectSetSpecialObjectCallback",
+                  "address": "0x8002d2d8"
+                },
+                {
+                  "name": "sf_ccinit_ObjectSetMovieDoneCallback",
+                  "address": "0x8002a3f4"
+                },
+                {
+                  "name": "sf_ccinit_NPCCombatModeCallback",
+                  "address": "0x80066f40"
+                },
+                {
+                  "name": "sf_ccinit_WeaponSetWeaponFiredCallback",
+                  "address": "0x80046a54"
+                },
+                {
+                  "name": "sf_ccinit_npcSetLevelAlert",
+                  "address": "0x8005a17c"
+                },
+                {
+                  "name": "sub_8003B020",
+                  "address": "0x8003b020"
+                },
+                {
+                  "name": "sf_ccinit_NPCSetCopDeactivateCallback",
+                  "address": "0x80066f50"
+                },
+                {
+                  "name": "CatacombGuardHit",
+                  "address": "0x80146b34"
+                },
+                {
+                  "name": "CatacombObjectEvent",
+                  "address": "0x80146ca4"
+                },
+                {
+                  "name": "CatacombObjectivesDone",
+                  "address": "0x8014701c"
+                },
+                {
+                  "name": "CatacombStopChannel",
+                  "address": "0x80146ff8"
+                },
+                {
+                  "name": "CatacombTriggerMovies",
+                  "address": "0x801471ac"
+                },
+                {
+                  "name": "CatacombDoorEvent",
+                  "address": "0x80147288"
+                },
+                {
+                  "name": "CatacombGuardReleased",
+                  "address": "0x80147398"
+                },
+                {
+                  "name": "CatacombTriggerOnId",
+                  "address": "0x801470bc"
+                },
+                {
+                  "name": "CatacombCheckFlag",
+                  "address": "0x80147574"
+                },
+                {
+                  "name": "CatacombGuardActivate",
+                  "address": "0x80146ed8"
+                },
+                {
+                  "name": "CatacombDestroyOnId",
+                  "address": "0x80146e70"
+                },
+                {
+                  "name": "CatacombDestroyOnId2",
+                  "address": "0x80146ea4"
+                }
+              ],
+              "forced_match": [
+                "offset_arithmetic",
+                "block_barrier",
+                "shaping_local"
               ]
             }
           ]
@@ -69260,6 +69556,78 @@
           "linked_artifact_sha256": "fbb2b88369284c8848e436f26305f0986647e0e0823223e6c2e8d553a5fb9094",
           "base_artifact": "local/build/ps1/overlay-matching/CATACOMB/CatacombCheckFlag/guest/base.elf",
           "base_artifact_sha256": "2225c9dda8f20576060a7b70430e1af59777a73719d6af61748c7c5b0dbae58a"
+        },
+        "exact": true
+      },
+      {
+        "unit": "CATACOMB",
+        "name": "iCatacombInit",
+        "address": "0x801475c4",
+        "size": 1308,
+        "target_sha256": "3012edc044dd6ed012fbc02f74d46b39b4c47b91e4afd9ce2ac04b3d414fe593",
+        "native": {
+          "symbol": "iCatacombInit",
+          "source": "src/recovered/overlay_catacomb_counterparts.c",
+          "body_sha256": "742df733b8dfb81aaee75d1f293c1d4ed57d2f3b2048e78f919a91007f6ce5bb",
+          "header": "include/sf/overlay_catacomb.h",
+          "header_sha256": "73f4abb24924fedace0d68f7c5088cda0de95dd38149c9be7a3fd2c899a0fb64",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 1308,
+          "compiled_sha256": "3012edc044dd6ed012fbc02f74d46b39b4c47b91e4afd9ce2ac04b3d414fe593",
+          "exact": true,
+          "preprocessed_sha256": "6f834d29cec1ce077a81a78602166e61279a1c8d56f39f2fad61b9cbe776068b",
+          "linker_sha256": "3b71518e51675d3a36a6a9be76f937161fd83cf1a77156c6f1da74ff52e7b5be",
+          "linked_artifact": "local/build/ps1/overlay-matching/CATACOMB/iCatacombInit/native/function.elf",
+          "linked_artifact_sha256": "c0dddcf7d225e6ddd2c520218e1d2dd1e1d0e50961ddfd362a85e2ca40c31031",
+          "base_artifact": "local/build/ps1/overlay-matching/CATACOMB/iCatacombInit/native/base.elf",
+          "base_artifact_sha256": "d3b7c20697523b96231de271a5850416d970e76baa44f014db206a523d53e83a"
+        },
+        "guest": {
+          "symbol": "sf_iCatacombInit",
+          "source": "src/xport/overlays/catacomb/counterparts.c",
+          "body_sha256": "740f1f6b5ee229d78222173f2e44ebe2089f31803fd4877e5feb8c32c7a04b32",
+          "header": "include/sf/overlay_catacomb.h",
+          "header_sha256": "73f4abb24924fedace0d68f7c5088cda0de95dd38149c9be7a3fd2c899a0fb64",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 1308,
+          "compiled_sha256": "3012edc044dd6ed012fbc02f74d46b39b4c47b91e4afd9ce2ac04b3d414fe593",
+          "exact": true,
+          "preprocessed_sha256": "7a775c7bb8f0dea3003e9b25f8377f12859c2215941e5b86d70c1d398165ddac",
+          "linker_sha256": "3b71518e51675d3a36a6a9be76f937161fd83cf1a77156c6f1da74ff52e7b5be",
+          "linked_artifact": "local/build/ps1/overlay-matching/CATACOMB/iCatacombInit/guest/function.elf",
+          "linked_artifact_sha256": "ecdd87793d9c065af4b61d628fb50f1f34e820c3f403ef581d2a262ebd622ea1",
+          "base_artifact": "local/build/ps1/overlay-matching/CATACOMB/iCatacombInit/guest/base.elf",
+          "base_artifact_sha256": "795448c9bbf8c115dce73797bcaf4db6d763628a10977fb254befea0b59aa65f"
         },
         "exact": true
       },
