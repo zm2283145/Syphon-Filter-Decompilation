@@ -206,4 +206,46 @@ static inline uint8_t *sf_main_a_launder(void *p)
 typedef struct SfBombPosition { int32_t x, y, z, index; } SfBombPosition;
 typedef struct SfBombPoly { uint32_t tag; int32_t code; uint32_t opaque_08[2]; uint32_t xy[4]; } SfBombPoly;
 
+#ifdef SF_PS1_MATCHING
+/* Grenade bounce helpers of the prototype player.c (GrenadeSwap, GrenadeFuzzyLength, GrenadeDot, GrenadeFixDiv),
+ * static inlines in the original unit; shared here so the PS1 matching unit of sub_80026808 (iWeaponGrenadeCB)
+ * can inline them as the original did (their locals take reusable inline stack slots). AUTHORED names. */
+typedef struct SfGrenadeVec { int32_t vx, vy, vz, pad; } SfGrenadeVec;
+int32_t EGSMathFIXDiv(int32_t a, int32_t b);
+
+static __inline void SfGrenadeSwap(int32_t *a, int32_t *b)
+{
+    int32_t t = *a;
+
+    *a = *b;
+    *b = t;
+}
+
+/* Cheap |v|: largest component plus a quarter of the other two. */
+static __inline int32_t SfGrenadeFuzzyLength(int32_t x, int32_t y, int32_t z)
+{
+    int32_t ax = abs(x);
+    int32_t ay = abs(y);
+    int32_t az = abs(z);
+
+    if (ax < ay) {
+        SfGrenadeSwap(&ax, &ay);
+    }
+    if (ax < az) {
+        SfGrenadeSwap(&ax, &az);
+    }
+    return ax + ((ay + az) >> 2);
+}
+
+static __inline void SfGrenadeDot(SfGrenadeVec *a, SfGrenadeVec *b, int32_t *out)
+{
+    *out = EGSMathFIXMul(a->vx, b->vx) + EGSMathFIXMul(a->vy, b->vy) + EGSMathFIXMul(a->vz, b->vz);
+}
+
+static __inline void SfGrenadeFixDiv(int32_t a, int32_t b, int32_t *out)
+{
+    *out = EGSMathFIXDiv(a, b);
+}
+#endif
+
 #endif
