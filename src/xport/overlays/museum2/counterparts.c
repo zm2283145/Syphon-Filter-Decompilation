@@ -179,3 +179,73 @@ void sf_Museum2LevelInit(sint32 mode)
     }
     sf_m2init_dmgfx_80116A20 = 11;
 }
+
+/* MUSEUM2 0x801478C8; prototype SIPHON.MAP name (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides); breakable-window message handler (switch on the message id through the tracked .rdata jump table 0x80146844 in D_MUSEUM2_80146840); retail adds InitAttachObjectPath on init. */
+void sf_TGTMUSEUM2ObjDispatch(void *message)
+{
+    struct SfM2wMsg { uint16 id_00; uint8 opaque02[6]; sint32 to_08; };
+    struct SfM2wAnim { uint8 opaque00[9]; uint8 rate_09; uint8 opaque0a[14]; sint32 unk_18; };
+    struct SfM2wHealth { uint8 opaque00[8]; sint16 health_08; };
+    struct SfM2wGobj { uint8 flags0_00; uint8 flags1_01; sint16 id_02; uint8 opaque04[4]; struct SfM2wAnim *anim_08; void *path_0c;
+        sint32 unk_10; uint8 opaque14[4]; struct SfM2wHealth *health_18; uint8 opaque1c[4]; uint8 unk_20; uint8 opaque21; uint8 unk_22; uint8 flags23_23; };
+    struct SfM2wObj { uint8 opaque00[52]; struct SfM2wGobj *runtime_34; uint8 opaque38[20]; };
+    extern struct SfM2wObj *sf_m2win_info;
+    extern uint8 sf_m2win_pathscale_8010B760[];
+    extern uint8 sf_m2win_target_80147C54[];
+    extern void sf_m2win_PathHandleEx(struct SfM2wGobj *gobj, void *scale, sint32 a, sint32 b, sint32 c, sint32 d, sint32 *out);
+    extern void sf_m2win_SysPostMessage(sint32 kind, sint32 type, sint32 from, sint32 to, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_m2win_CobjAddWindowGobj(struct SfM2wGobj *gobj, sint32 a, sint32 b, sint32 c);
+    extern void sf_m2win_CobjRemoveWindowGobj(struct SfM2wGobj *gobj);
+    extern void sf_m2win_TargetInitGobj(struct SfM2wGobj *gobj, void *target, sint32 a, sint32 b);
+    extern void LevelCreateGOBJ(sint32 id, sint32 mode);
+    extern void ObjectMakeMinimumBox(struct SfM2wGobj *gobj, sint32 x, sint32 y, sint32 z);
+    extern void InitAttachObjectPath(struct SfM2wGobj *gobj, sint32 mode);
+    struct SfM2wMsg *msg = (struct SfM2wMsg *)message;
+    struct SfM2wGobj *m;
+    sint32 out;
+
+    m = sf_m2win_info[msg->to_08].runtime_34;
+    switch (msg->id_00) {
+    case 10:
+        if (m->path_0c != 0 && (m->flags0_00 & 0x40)) {
+            sf_m2win_PathHandleEx(m, sf_m2win_pathscale_8010B760, 1, 1, -1, -1, &out);
+            sf_m2win_SysPostMessage(10, 4, m->id_02, m->id_02, 0, 0, 0, 0);
+        }
+        break;
+    case 6:
+        m->flags0_00 |= 0x40;
+        sf_m2win_CobjAddWindowGobj(m, 1, 0, 0);
+        if (m->path_0c != 0) {
+            sf_m2win_SysPostMessage(10, 4, m->id_02, m->id_02, 0, 0, 0, 0);
+        }
+        break;
+    case 5:
+        m->flags0_00 &= ~0x40;
+        sf_m2win_CobjRemoveWindowGobj(m);
+        break;
+    case 42:
+        if (m->health_18->health_08 > 0) {
+            break;
+        }
+        m->flags1_01 |= 0x80;
+    case 13:
+        if (m->health_18->health_08 <= 0 && !(m->flags0_00 & 0x80)) {
+            m->flags0_00 |= 0x80;
+            m->flags23_23 |= 2;
+        }
+        break;
+    case 2:
+        LevelCreateGOBJ(m->id_02, 0);
+        m->unk_22 = 10;
+        sf_m2win_TargetInitGobj(m, sf_m2win_target_80147C54, 0, 0);
+        m->flags0_00 &= 0x3D;
+        m->unk_10 = 0;
+        m->flags1_01 &= 0x7F;
+        m->anim_08->unk_18 = 0;
+        m->anim_08->rate_09 = 0x17;
+        m->unk_20 |= 0x20;
+        ObjectMakeMinimumBox(m, 0x20, 0x10, 0x20);
+        InitAttachObjectPath(m, 1);
+        break;
+    }
+}
