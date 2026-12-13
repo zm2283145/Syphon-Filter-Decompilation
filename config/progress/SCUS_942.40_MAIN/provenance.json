@@ -1,6 +1,6 @@
 {
-  "report_sha256": "5068c6134c64258a80f951d92d49ad28397ca1462a8ded74958907765516acb0",
-  "source_digest": "ba21dcde29b4e1f3cca8ed6da2b296365f08ac5cef6a50582d941ab7229c6abf",
+  "report_sha256": "503bec09e31aa064f15d548c7e84d94fb5eb6ba5c864d708dc1ac2835f4922bd",
+  "source_digest": "6534b065475a26fd32f35f62494e2eec109b64794874a9bec9276f90af43490c",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "38f184b5f4b97b929eaed746feed389de7e8f93059a4cafa23004bc053c0d30f",
+      "inventory_sha256": "de2d4f0cdebc85bb40717e7822fc8cb8b587b0b825c1a8a8b08e0329474c0dbd",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -8893,6 +8893,424 @@
                   "name": "ChopperResumeState",
                   "address": "0x80146d30"
                 }
+              ]
+            },
+            {
+              "name": "ChopperUpdateFlight",
+              "guest_name": "sf_ChopperUpdateFlight",
+              "address": "0x80147858",
+              "size": 6628,
+              "target_sha256": "165b45c706b49c3d7b22b382f1f0658501d33d5dab762bab134e01bd6ec09252",
+              "native_source": "src/recovered/overlay_chopper_counterparts.c",
+              "native_body_sha256": "31e5f2f7d702449ab8d655e86fbd233a82d07ab530b6c94dbe06e784fa892522",
+              "guest_source": "src/xport/overlays/chopper/counterparts.c",
+              "guest_body_sha256": "29a1d2d569c52eabe2855deb61a75667a040d455405b36e975e5167320a9b467",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_chupd_zero_801469C0",
+                  "address": "0x801469c0",
+                  "size": 16,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_object_8014BA80",
+                  "address": "0x8014ba80",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_light_8014BA84",
+                  "address": "0x8014ba84",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_player_80116B9C",
+                  "address": "0x80116b9c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_objinfo_80115CCC",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_objectives_8011699C",
+                  "address": "0x8011699c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_lightframe_8014AFBC",
+                  "address": "0x8014afbc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_gunframe_8014AFC0",
+                  "address": "0x8014afc0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_up_8014AFCD",
+                  "address": "0x8014afcd",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_chupd_lit_8014AFCE",
+                  "address": "0x8014afce",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_chupd_hit_8014AFD1",
+                  "address": "0x8014afd1",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_chupd_facing_8014AFD2",
+                  "address": "0x8014afd2",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_chupd_strafed_8014AFD3",
+                  "address": "0x8014afd3",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_chupd_run_8014AFD4",
+                  "address": "0x8014afd4",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_chupd_arrived_8014AFD5",
+                  "address": "0x8014afd5",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_chupd_hover_8014AFD6",
+                  "address": "0x8014afd6",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_chupd_leave_8014AFD7",
+                  "address": "0x8014afd7",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_chupd_dive_8014AFD8",
+                  "address": "0x8014afd8",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_chupd_stay_8014AFDA",
+                  "address": "0x8014afda",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_chupd_moving_8014BA20",
+                  "address": "0x8014ba20",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_chupd_boxa_8014BA30",
+                  "address": "0x8014ba30",
+                  "size": 32,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_boxb_8014BA50",
+                  "address": "0x8014ba50",
+                  "size": 32,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_spots_8014BA70",
+                  "address": "0x8014ba70",
+                  "size": 16,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_ppos_8014BAD4",
+                  "address": "0x8014bad4",
+                  "size": 16,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_dir_8014BAE4",
+                  "address": "0x8014bae4",
+                  "size": 16,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_gunpos_8014BB04",
+                  "address": "0x8014bb04",
+                  "size": 16,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_gundir_8014BB24",
+                  "address": "0x8014bb24",
+                  "size": 16,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_gunrot_8014BB34",
+                  "address": "0x8014bb34",
+                  "size": 16,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_spot_8014BB54",
+                  "address": "0x8014bb54",
+                  "size": 16,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_spotdir_8014BB64",
+                  "address": "0x8014bb64",
+                  "size": 16,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_heat_8014BB84",
+                  "address": "0x8014bb84",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_radius_8014BB8C",
+                  "address": "0x8014bb8c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_alt0_8014BB90",
+                  "address": "0x8014bb90",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_lightalt_8014BB94",
+                  "address": "0x8014bb94",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_lowalt_8014BB98",
+                  "address": "0x8014bb98",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_cruise_8014BB9C",
+                  "address": "0x8014bb9c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_climb_8014BBA0",
+                  "address": "0x8014bba0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_bankalt_8014BBA8",
+                  "address": "0x8014bba8",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_far_8014BBAC",
+                  "address": "0x8014bbac",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_speed_8014BBB0",
+                  "address": "0x8014bbb0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_divespd_8014BBB4",
+                  "address": "0x8014bbb4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_divemax_8014BBB8",
+                  "address": "0x8014bbb8",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_farspd_8014BBBC",
+                  "address": "0x8014bbbc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_curspd_8014BBC0",
+                  "address": "0x8014bbc0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_vspd_8014BBC4",
+                  "address": "0x8014bbc4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_started_8014BBDC",
+                  "address": "0x8014bbdc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_nspots_8014BBE4",
+                  "address": "0x8014bbe4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_spotid_8014BBE8",
+                  "address": "0x8014bbe8",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_wait_8014BBEC",
+                  "address": "0x8014bbec",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_song_8014BBF0",
+                  "address": "0x8014bbf0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_mode_8014BBF4",
+                  "address": "0x8014bbf4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_chupd_side_8014BBF8",
+                  "address": "0x8014bbf8",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_chupd_pos_8014BC00",
+                  "address": "0x8014bc00",
+                  "size": 16,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_chupd_GetFuzzyXZDistance",
+                  "address": "0x800e02dc"
+                },
+                {
+                  "name": "sf_chupd_ratan2",
+                  "address": "0x800ec124"
+                },
+                {
+                  "name": "sf_chupd_VectorNormal",
+                  "address": "0x800c720c"
+                },
+                {
+                  "name": "sf_chupd_FIXMul",
+                  "address": "0x800c6d4c"
+                },
+                {
+                  "name": "sf_chupd_IsIntersectXZPoint2UnrotBox",
+                  "address": "0x800e279c"
+                },
+                {
+                  "name": "sf_chupd_VectorGetAngleFromXZPlane",
+                  "address": "0x800e0c00"
+                },
+                {
+                  "name": "sf_chupd_rand",
+                  "address": "0x800ec8f4"
+                },
+                {
+                  "name": "sf_chupd_VectorRotateYXZ",
+                  "address": "0x800e098c"
+                },
+                {
+                  "name": "sf_chupd_MovementGobjLookAtPoint",
+                  "address": "0x80048108"
+                },
+                {
+                  "name": "sf_chupd_GetXZDistance",
+                  "address": "0x800e027c"
+                },
+                {
+                  "name": "sf_chupd_FlashlightOn",
+                  "address": "0x800cd734"
+                },
+                {
+                  "name": "sf_chupd_FlashlightOff",
+                  "address": "0x800cd790"
+                },
+                {
+                  "name": "ChopperAimAtPoint",
+                  "address": "0x80146a78"
+                },
+                {
+                  "name": "ChopperStartGenerator13",
+                  "address": "0x80146b0c"
+                },
+                {
+                  "name": "ChopperStopChannel13",
+                  "address": "0x80146b50"
+                },
+                {
+                  "name": "ChopperSetObjectFlags",
+                  "address": "0x80146f2c"
+                },
+                {
+                  "name": "ChopperCheckGenerator",
+                  "address": "0x80146f88"
+                },
+                {
+                  "name": "memset",
+                  "address": "0x800ec8e4"
+                }
+              ],
+              "inline_helpers": [
+                {
+                  "name": "ChopperSpotFromObject",
+                  "native_body_sha256": "80932cefc3ad9c1d449ed1071d2918c6de7938f2a05003d6c1089e76f30b7cb8",
+                  "guest_body_sha256": "43e82823d7563d1ad2682a0a2eb9524f90181dd851241cf90e27361f4563b29a"
+                }
+              ],
+              "forced_match": [
+                "shaping_local"
               ]
             },
             {
@@ -32771,6 +33189,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "a019631714cae147bda84696f983580e246be919e93ae8dc6ce9bb062df93b01"
+    "compiler_ledger_sha256": "602da9f20f784b56288adb5d789e0ca2468080ba1fb557e39e796c779c3d01b1"
   }
 }
