@@ -1,16 +1,16 @@
 {
   "measures": {
-    "fuzzy_match_percent": 69.67359,
+    "fuzzy_match_percent": 69.69669,
     "total_code": "1021420",
-    "matched_code": "711660",
-    "matched_code_percent": 69.67359,
+    "matched_code": "711896",
+    "matched_code_percent": 69.69669,
     "total_data": "153632",
     "matched_data": "153536",
     "matched_data_percent": 99.93751,
-    "total_functions": 2834,
-    "matched_functions": 2595,
-    "matched_functions_percent": 91.56669,
-    "total_units": 2941
+    "total_functions": 2835,
+    "matched_functions": 2596,
+    "matched_functions_percent": 91.569664,
+    "total_units": 2942
   },
   "units": [
     {
@@ -90632,9 +90632,49 @@
       }
     },
     {
-      "name": "overlays/INIT/code_0/unknown_8014E0CC",
+      "name": "overlays/INIT/code_0/InitResetLevelDispatch",
       "measures": {
-        "total_code": "1660",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "236",
+        "matched_code": "236",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "236",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "InitResetLevelDispatch",
+          "size": "236",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/recovered/overlay_init_counterparts.c",
+        "progress_categories": [
+          "overlays",
+          "overlay_init"
+        ]
+      }
+    },
+    {
+      "name": "overlays/INIT/code_0/unknown_8014E1B8",
+      "measures": {
+        "total_code": "1424",
         "matched_data_percent": 100.0,
         "total_functions": 1,
         "complete_data_percent": 100.0,
@@ -90643,14 +90683,14 @@
       "sections": [
         {
           "name": ".text",
-          "size": "1660",
+          "size": "1424",
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "__unrecovered_code_range_INIT_8014E0CC",
-          "size": "1660",
+          "name": "__unrecovered_code_range_INIT_8014E1B8",
+          "size": "1424",
           "metadata": {},
           "address": "0"
         }
@@ -113060,17 +113100,17 @@
       "id": "overlays",
       "name": "Supported overlays",
       "measures": {
-        "fuzzy_match_percent": 50.075615,
+        "fuzzy_match_percent": 50.191494,
         "total_code": "203660",
-        "matched_code": "101984",
-        "matched_code_percent": 50.075615,
+        "matched_code": "102220",
+        "matched_code_percent": 50.191498,
         "total_data": "54464",
         "matched_data": "54464",
         "matched_data_percent": 100.0,
-        "total_functions": 494,
-        "matched_functions": 446,
-        "matched_functions_percent": 90.2834,
-        "total_units": 529
+        "total_functions": 495,
+        "matched_functions": 447,
+        "matched_functions_percent": 90.303024,
+        "total_units": 530
       }
     },
     {
@@ -113108,17 +113148,17 @@
       "id": "overlay_init",
       "name": "INIT.OVL",
       "measures": {
-        "fuzzy_match_percent": 34.48443,
+        "fuzzy_match_percent": 35.19932,
         "total_code": "33012",
-        "matched_code": "11384",
-        "matched_code_percent": 34.484432,
+        "matched_code": "11620",
+        "matched_code_percent": 35.19932,
         "total_data": "3908",
         "matched_data": "3908",
         "matched_data_percent": 100.0,
-        "total_functions": 40,
-        "matched_functions": 31,
-        "matched_functions_percent": 77.5,
-        "total_units": 42
+        "total_functions": 41,
+        "matched_functions": 32,
+        "matched_functions_percent": 78.048775,
+        "total_units": 43
       }
     },
     {

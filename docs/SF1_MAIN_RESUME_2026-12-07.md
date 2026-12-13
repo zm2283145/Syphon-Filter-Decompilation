@@ -652,6 +652,24 @@ ending at `0x801550E0`. The update walks the tags by pointer and writes
 the indexed second endpoint at offset 20, packing both coordinates as
 16-bit values. No separate endpoint array or additional Data credit.
 
+## US INIT level dispatch
+
+`InitResetLevelDispatch` (`0x8014E0CC` to `0x8014E1B8`, end exclusive,
+236 B) is called at `0x8014DF14` with the phase. The caller ignores
+the result. The round 266 draft uses the reset grouping, separate tick
+assignments and final indexed call from `LevelSpecificInit` in
+MrSapps/UnfilteredSyphon `76bbd940`, `src/init/init.c` (author permission
+via Discord per the user). The six resident callees match the MAIN
+entries. US retail retains its own flag resets and does not make the
+prototype camera pitch call.
+
+The signed level selects one of 21 pointers in the already credited
+84-byte `D_INIT_8014C128`. Each pointer is aligned and in range in the
+standalone bank named by the corresponding `D_INIT_801545F4` entry.
+This verifies the table, not which bank is loaded in every FOG. In
+particular the SILO/WHOUSE caveat still applies. No callback body,
+table Data, MAIN or regional credit is added.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:

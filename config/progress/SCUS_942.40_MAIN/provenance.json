@@ -1,6 +1,6 @@
 {
-  "report_sha256": "16456cee2b0b455d6a01678a0819ac9d39c9f57c04b48de986bc01fa9563e8f4",
-  "source_digest": "17c80ac3c7d0e6b68c77d9fb17e8c77448d8ffb030ea8a5d7d13d2915f1ab589",
+  "report_sha256": "6396291d9949637682cb8df50b8c9e4e558bf10aa58c6cf3b69ae30ce1f04b9e",
+  "source_digest": "640c06269ce5ddfa73146f6b48b7a14a9b43127948599b6e0f8b0dd71c3b27d9",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "96464c90450d5c73bab49fa1ce9114ac16f988216be5f0da6627fa13288cb31d",
+      "inventory_sha256": "90a87c26e2737f99e21d7bcaa84552e4bc751daef4ce9a3bef62619a9a192f9c",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -19650,6 +19650,144 @@
               "external_functions": []
             },
             {
+              "name": "InitResetLevelDispatch",
+              "guest_name": "sf_InitResetLevelDispatch",
+              "address": "0x8014e0cc",
+              "size": 236,
+              "target_sha256": "f04e0bf548694ba36538054a7086c4df0fb88a019b8f8a395815cf4391712aba",
+              "native_source": "src/recovered/overlay_init_counterparts.c",
+              "native_body_sha256": "3627752e53bb20f21283b7c36694d406da43136b73cf0bba366aa024b32bf2ca",
+              "guest_source": "src/xport/overlays/init/counterparts.c",
+              "guest_body_sha256": "399266f720096c7361a6ecb9e6e380a4409231c1787ffb1093d99c0cfbfdad23",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_init_sys_info_80130C88",
+                  "address": "0x80130c88",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_init_word_80116A20",
+                  "address": "0x80116a20",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_init_byte_80116A91",
+                  "address": "0x80116a91",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_init_byte_80115CC8",
+                  "address": "0x80115cc8",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_init_byte_80115CC9",
+                  "address": "0x80115cc9",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_init_byte_80115CCA",
+                  "address": "0x80115cca",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_init_byte_80116A3C",
+                  "address": "0x80116a3c",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_init_byte_8011692C",
+                  "address": "0x8011692c",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_init_word_80116B0C",
+                  "address": "0x80116b0c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_init_word_80116B34",
+                  "address": "0x80116b34",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_init_word_8011698C",
+                  "address": "0x8011698c",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_init_word_801168C0",
+                  "address": "0x801168c0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_init_word_80116A40",
+                  "address": "0x80116a40",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_init_word_80116B08",
+                  "address": "0x80116b08",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "gExeTick",
+                  "address": "0x80116a88",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_init_level_dispatch_8014C128",
+                  "address": "0x8014c128",
+                  "size": 84,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "LevelSetEOLCallback",
+                  "address": "0x8001745c"
+                },
+                {
+                  "name": "LevelSetObjectiveInstructionsCallback",
+                  "address": "0x8001746c"
+                },
+                {
+                  "name": "sub_8001747C",
+                  "address": "0x8001747c"
+                },
+                {
+                  "name": "sub_80029E70",
+                  "address": "0x80029e70"
+                },
+                {
+                  "name": "WeaponSetWeaponFiredCallback",
+                  "address": "0x80046a54"
+                },
+                {
+                  "name": "WeaponSetTaserHitNpcCallback",
+                  "address": "0x80046a64"
+                }
+              ]
+            },
+            {
               "name": "ObjectMakeMinimumBox",
               "guest_name": "sf_ObjectMakeMinimumBox",
               "address": "0x8014e748",
@@ -24647,6 +24785,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "12d16f7c8a23324493becd589b36153dbbe16b6c8d9082d6a5fd9557e0754425"
+    "compiler_ledger_sha256": "aada4cd5b4b966c73810f756c1bf7b6485adbc71ed8a0c8bc54d7b999a1c8399"
   }
 }

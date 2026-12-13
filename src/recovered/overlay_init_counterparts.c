@@ -34,6 +34,43 @@ void InitUpdateModeSixLines(int16_t offset)
     }
 }
 
+/* INIT 0x8014E0CC; reset order adapted from MrSapps/UnfilteredSyphon 76bbd940, LevelSpecificInit. */
+void InitResetLevelDispatch(int32_t phase)
+{
+    extern int32_t sub_8001747C(int32_t value);
+    extern void sub_80029E70(void);
+    extern int16_t sf_init_sys_info_80130C88[], sf_init_word_80116A20;
+    extern uint8_t sf_init_byte_80116A91, sf_init_byte_80115CC8, sf_init_byte_80115CC9;
+    extern uint8_t sf_init_byte_80115CCA, sf_init_byte_80116A3C, sf_init_byte_8011692C;
+    extern void (*sf_init_word_80116B0C)(int16_t id, int32_t bones);
+    extern void (*sf_init_word_80116B34)(void);
+    extern uint32_t sf_init_word_8011698C;
+    extern uint32_t sf_init_word_801168C0, sf_init_word_80116A40, sf_init_word_80116B08;
+    extern uint32_t gExeTick;
+    extern void (*sf_init_level_dispatch_8014C128[21])(int32_t);
+
+    LevelSetEOLCallback(0);
+    LevelSetObjectiveInstructionsCallback(0);
+    sub_8001747C(0);
+    sub_80029E70();
+    WeaponSetWeaponFiredCallback(0);
+    WeaponSetTaserHitNpcCallback(0);
+    sf_init_byte_80116A91 = 0;
+    sf_init_word_80116B0C = 0;
+    sf_init_word_80116B34 = 0;
+    sf_init_word_8011698C = 0;
+    sf_init_byte_80115CC8 = 0;
+    sf_init_byte_80115CC9 = 0;
+    sf_init_byte_80115CCA = 0;
+    sf_init_word_80116A20 = 2;
+    sf_init_byte_80116A3C = 1;
+    sf_init_byte_8011692C = 0;
+    sf_init_word_801168C0 = gExeTick;
+    sf_init_word_80116A40 = gExeTick;
+    sf_init_word_80116B08 = gExeTick;
+    sf_init_level_dispatch_8014C128[sf_init_sys_info_80130C88[0]](phase);
+}
+
 /* INIT 0x80150E9C; message 2 for object classes 46 and 89, distinct from SWITCHObjInit. */
 void InitConfigureSwitchObject(void *object, int32_t type)
 {
