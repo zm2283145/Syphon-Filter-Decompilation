@@ -18090,6 +18090,18 @@
         "size": 16,
         "target_sha256": "babe6c808271fe64a7dfbbbace8ad2af8d06bc89875c721edee6af2831802c4a"
       }
+    },
+    {
+      "name": "sub_80032340",
+      "address": "0x80032340",
+      "size": 1008,
+      "target_sha256": "6d0920686c67e1d068b0f6f69546a7385204a6e91f2cb6c17e2b186de6c06518",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gActivationDistance,gPlayerOffset,gameObjectsInfo,gameObjectsModelInfo,gTaserGobjID,getNPCIndex,SfWord_801169BC,SfByte_80116B7C,gSysInfo,npcList"
+      ]
     }
   ],
   "external_functions": [
@@ -19452,12 +19464,6 @@
       "address": "0x800DF198",
       "status": "unverified dependency",
       "identity_evidence": "Prototype SIPHON.MAP name EGSFileRead (prototype 0x800d8e24) for the EGSHogOpenDirectoryOnly call target"
-    },
-    {
-      "name": "sub_80032340",
-      "address": "0x80032340",
-      "identity_evidence": "Shape-clone port binding: unnamed retail call target",
-      "inferred_type": "unverified dependency"
     },
     {
       "name": "sub_8006CB74",
