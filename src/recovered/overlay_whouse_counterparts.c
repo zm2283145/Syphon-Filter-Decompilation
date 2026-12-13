@@ -255,6 +255,173 @@ void iWhouse2Init(void)
     sf_whouse_half_80116A20 = 11;
 }
 
+/* WHOUSE 0x80147E68; authored name (prototype func_8014216C, the moving-platform message handler); 25-entry jump table 0x80146E4C (D_WHOUSE_80146E4C); retail adds the fall counter, platform songs and camera shake. */
+void WhousePlatformObjDispatch(void *message)
+{
+    struct SfWhpVec { sint32 vx; sint32 vy; sint32 vz; sint32 pad; };
+    struct SfWhpMsg { uint16 id_00; uint8 opaque02[6]; sint32 to_08; };
+    struct SfWhpAnim { uint8 opaque00[9]; uint8 rate_09; uint8 opaque0a[2]; sint16 *matrix_0c; };
+    struct SfWhpPath { uint8 opaque00[4]; sint32 progress_04; uint8 opaque08[24]; sint32 vel_x_20; sint32 vel_y_24; sint32 vel_z_28; uint8 opaque2c[4];
+        struct SfWhpVec pos_30; uint8 opaque40[112]; struct SfWhpVec target_b0; uint8 opaquec0[48]; struct SfWhpVec push_f0; uint8 opaque100[1];
+        uint8 unk_101; uint8 opaque102[6]; uint8 unk_108; uint8 opaque109[35]; sint32 end_12c; uint8 opaque130[100]; uint32 flags_194; };
+    struct SfWhpGobj { uint8 timer_00; uint8 flags1_01; sint16 id_02; sint32 unk_04; struct SfWhpAnim *anim_08; struct SfWhpPath *path_0c;
+        uint8 opaque10[18]; uint8 unk_22; };
+    struct SfWhpObj { uint8 opaque00[52]; struct SfWhpGobj *runtime_34; uint8 opaque38[20]; };
+    extern struct SfWhpObj *sf_whplat_info;
+    extern sint32 sf_whplat_tick_80116A88;
+    extern sint32 sf_whplat_falls_801485FC;
+    extern sint32 sf_whplat_song_80148600;
+    extern uint8 sf_whplat_shake_801485B8[];
+    extern uint8 sf_whplat_shakeparm_80148568[];
+    extern sint32 sf_whplat_PathGetVelocity(struct SfWhpGobj *gobj);
+    extern void sf_whplat_PathGetPoint(struct SfWhpGobj *gobj, sint32 index, struct SfWhpVec *out);
+    extern void sf_whplat_SysPlaySong(sint32 a, sint32 song, struct SfWhpGobj *gobj, sint32 b);
+    extern void sf_whplat_MatrixNormal_0(sint16 *in, sint16 *out);
+    extern void sf_whplat_MovementRemoveGobj(struct SfWhpGobj *gobj);
+    extern void sf_whplat_SysPostMessage(sint32 kind, sint32 type, sint32 from, sint32 to, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_whplat_MovementAddGobj(struct SfWhpGobj *gobj);
+    extern void sf_whplat_GameCameraShakeStart(void *shake, sint32 a, sint32 b, void *parm, sint16 *frame, sint32 d);
+    extern void sf_whplat_CobjAddCollisionBoxGobj(struct SfWhpGobj *gobj, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_whplat_CobjRemoveCollisionBoxGobj(struct SfWhpGobj *gobj);
+    extern void sf_whplat_MovementGobjInit(struct SfWhpGobj *gobj, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_whplat_PhysicsGobjBasicInit(struct SfWhpGobj *gobj, sint32 a, sint32 b);
+    extern void sf_whplat_CollisionGobjBasicInit(struct SfWhpGobj *gobj, sint32 y, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void LevelCreateGOBJ(sint32 id, sint32 mode);
+    extern void InitAttachObjectPath(struct SfWhpGobj *gobj, sint32 mode);
+    struct SfWhpMsg *msg = (struct SfWhpMsg *)message;
+    struct SfWhpGobj *m;
+    struct SfWhpPath *path;
+    struct SfWhpPath *p2;
+    struct SfWhpVec v;
+    struct SfWhpVec w;
+    struct SfWhpVec d;
+    sint32 limit;
+    sint32 z;
+    uint8 done;
+    uint8 stopped;
+    sint16 *mat;
+    m = sf_whplat_info[msg->to_08].runtime_34;
+    switch (msg->id_00) {
+    case 10:
+        path = m->path_0c;
+        if (path == 0) {
+            break;
+        }
+        done = 0;
+        if ((m->flags1_01 & 7) == 1) {
+            m->timer_00++;
+            if (m->flags1_01 & 0x80) {
+                limit = (double)sf_whplat_PathGetVelocity(m);
+            } else {
+                limit = 13;
+            }
+            if (m->timer_00 >= limit) {
+                m->flags1_01 = (m->flags1_01 & 0xF8) | 2;
+                v.vx = v.vy = 0;
+                v.vz = 0x16C16;
+                m->path_0c->push_f0.vx += v.vx;
+                m->path_0c->push_f0.vy += v.vy;
+                m->path_0c->push_f0.vz += v.vz;
+                sf_whplat_PathGetPoint(m, 1, &v);
+                m->path_0c->end_12c = m->unk_04 = v.vy;
+            } else if (m->timer_00 & 1) {
+                z = 0x4FA4F;
+                if (m->timer_00 & 2) {
+                    z = -0x4FA4F;
+                }
+                w.vz = z;
+                w.vx = w.vy = 0;
+                m->path_0c->push_f0.vx += w.vx;
+                m->path_0c->push_f0.vy += w.vy;
+                m->path_0c->push_f0.vz += w.vz;
+            }
+        } else if ((m->flags1_01 & 7) == 2 && path->progress_04 < path->end_12c + 75) {
+            v = path->pos_30;
+            w = m->path_0c->target_b0;
+            if ((uint32)v.vy <= 10000 && w.vz == 0) {
+                m->flags1_01 = (m->flags1_01 & 0xF8) | 3;
+                d.vx = d.vy = 0;
+                d.vz = -0xE38E3;
+                m->path_0c->push_f0.vx += d.vx;
+                m->path_0c->push_f0.vy += d.vy;
+                m->path_0c->push_f0.vz += d.vz;
+                if (--sf_whplat_falls_801485FC <= 0) {
+                    sf_whplat_falls_801485FC = 0;
+                }
+                sf_whplat_SysPlaySong(0, 1, m, 0);
+            }
+        } else if ((m->flags1_01 & 7) == 3) {
+            p2 = m->path_0c;
+            if (((p2->unk_108 && (p2->flags_194 & 0x100000)) || !p2->unk_101)
+                && (uint32)(p2->vel_x_20 + 0x2000) <= 0x4000 && (uint32)(p2->vel_y_24 + 0x2000) <= 0x4000
+                && (uint32)(p2->vel_z_28 + 0x2000) <= 0x4000) {
+                stopped = 1;
+            } else {
+                stopped = 0;
+            }
+            if (stopped) {
+                mat = m->anim_08->matrix_0c;
+                done = 1;
+                mat[1] = 0;
+                mat[7] = 0;
+                mat[3] = 0;
+                mat[5] = 0;
+                sf_whplat_MatrixNormal_0(mat, mat);
+                m->flags1_01 = (m->flags1_01 & 0xF8) | 4;
+                sf_whplat_MovementRemoveGobj(m);
+            }
+        }
+        if (!done) {
+            sf_whplat_SysPostMessage(10, 4, m->id_02, m->id_02, 0, 0, 0, 0);
+        }
+        break;
+    case 26:
+        if ((m->flags1_01 & 7) == 0) {
+            m->timer_00 = 0;
+            m->flags1_01 = (m->flags1_01 & 0xF8) | 1;
+            sf_whplat_MovementAddGobj(m);
+            sf_whplat_SysPostMessage(10, 4, m->id_02, m->id_02, 0, 0, 0, 0);
+            sf_whplat_SysPlaySong(0, sf_whplat_song_80148600, m, 0);
+            if (sf_whplat_song_80148600 < 37) {
+                sf_whplat_song_80148600++;
+            } else {
+                sf_whplat_song_80148600 = 31;
+            }
+            sf_whplat_GameCameraShakeStart(sf_whplat_shake_801485B8, 20, 1, sf_whplat_shakeparm_80148568, m->anim_08->matrix_0c, 0);
+            sf_whplat_falls_801485FC++;
+        }
+        break;
+    case 6:
+        if ((m->flags1_01 & 7) < 2) {
+            m->timer_00 = 0;
+            m->unk_04 = sf_whplat_tick_80116A88;
+        }
+        sf_whplat_CobjAddCollisionBoxGobj(m, 1, 0, 1, 1);
+        break;
+    case 5:
+        sf_whplat_CobjRemoveCollisionBoxGobj(m);
+        break;
+    case 2:
+        m->unk_22 = 0;
+        LevelCreateGOBJ(m->id_02, 0);
+        InitAttachObjectPath(m, 1);
+        if (m->path_0c != 0) {
+            m->flags1_01 |= 0x80;
+        } else {
+            m->flags1_01 &= 0x7F;
+        }
+        m->timer_00 = 0;
+        m->flags1_01 &= 0xF8;
+        m->anim_08->rate_09 = 0x40;
+        sf_whplat_MovementGobjInit(m, 0, 0, 0, 0);
+        sf_whplat_PhysicsGobjBasicInit(m, 0x2000, 1);
+        sf_whplat_CollisionGobjBasicInit(m, m->path_0c->progress_04, 0x666, 0x800, 1, 0xC00);
+        sf_whplat_falls_801485FC = 0;
+        sf_whplat_song_80148600 = 31;
+        break;
+    }
+}
+
 #else
 typedef int sf_overlay_whouse_counterparts_ps1_only;
 #endif
