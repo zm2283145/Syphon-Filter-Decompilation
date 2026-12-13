@@ -2571,6 +2571,219 @@
       "external_functions": []
     },
     {
+      "name": "CASAnimInit",
+      "guest_name": "sf_CASAnimInit",
+      "address": "0x80150fbc",
+      "size": 7580,
+      "target_sha256": "8efb9c3387c3dc53621e64a08e5464e77bd2fff003f981b3b03104dee98b49a2",
+      "native_source": "src/recovered/overlay_init_counterparts.c",
+      "native_body_sha256": "724f7446cfb03cd12cbf290730aa037b8c60777f4c661188ca3b4499d2243b11",
+      "guest_source": "src/xport/overlays/init/counterparts.c",
+      "guest_body_sha256": "b974961948c2ef6d64eca6419ef2b751c77e81fac7f28a8006eb3258ba2b844b",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "gCASAnimInfo",
+          "address": "0x80129a90",
+          "size": 5056,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_80103F94",
+          "address": "0x80103f94",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_80103FA4",
+          "address": "0x80103fa4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_80104024",
+          "address": "0x80104024",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_8010403C",
+          "address": "0x8010403c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_8010404C",
+          "address": "0x8010404c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_80104074",
+          "address": "0x80104074",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_8010408C",
+          "address": "0x8010408c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_801040A4",
+          "address": "0x801040a4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_801040B4",
+          "address": "0x801040b4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_801040C4",
+          "address": "0x801040c4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_801040D4",
+          "address": "0x801040d4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_801040E4",
+          "address": "0x801040e4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_801040F4",
+          "address": "0x801040f4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_80104104",
+          "address": "0x80104104",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_8010411C",
+          "address": "0x8010411c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_80104134",
+          "address": "0x80104134",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_8010414C",
+          "address": "0x8010414c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_8010415C",
+          "address": "0x8010415c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_8010416C",
+          "address": "0x8010416c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_8010417C",
+          "address": "0x8010417c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_80104194",
+          "address": "0x80104194",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_801041AC",
+          "address": "0x801041ac",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_801041C4",
+          "address": "0x801041c4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_801041DC",
+          "address": "0x801041dc",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_801041F4",
+          "address": "0x801041f4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_80104204",
+          "address": "0x80104204",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_80104214",
+          "address": "0x80104214",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_80104224",
+          "address": "0x80104224",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_80104234",
+          "address": "0x80104234",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_cas_cb_80104244",
+          "address": "0x80104244",
+          "size": 4,
+          "access_width": 4
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "InitClearRecords",
+          "address": "0x80150f78"
+        }
+      ],
+      "forced_match": [
+        "block_barrier",
+        "shaping_local",
+        "asm_barrier"
+      ]
+    },
+    {
       "name": "InitSetReadyFlag",
       "guest_name": "sf_InitSetReadyFlag",
       "address": "0x80152d58",
