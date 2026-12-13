@@ -17627,6 +17627,61 @@
         "--dont-force-G0",
         "--absolute-externs=gCASJoystickGobjID,gameObjectsInfo,SfJoyController_8010BB3C,gSystemTick,SfByte_80116AF0,SfWord_801169C4,gObjPlayer,sf_stream_system_state,gPlayerRadioFlag,gSniperMode,gExeTick"
       ]
+    },
+    {
+      "name": "sub_80014FF8",
+      "address": "0x80014FF8",
+      "size": 876,
+      "target_sha256": "a282f6661a9ba63c918f691c118afd6c583142ff46edfb658004254ca1728e56",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gExeTick,D_80115C98,D_8010D024,gObjPlayer,gSniperMode,gCameraArray,SfSysMessageQueue,SfSysMessageQueueNext,gDispatchFunctions,SfSysGlobalMessageHandlers,SfSysLevelMessageTable,gameObjectsInfo,gameObjectsModelInfo"
+      ],
+      "original_inline_asm": "scratchpad_stack_switch",
+      "original_inline_asm_ranges": [
+        [
+          "0x80015030",
+          "0x80015040"
+        ],
+        [
+          "0x80015048",
+          "0x80015050"
+        ],
+        [
+          "0x80015058",
+          "0x80015068"
+        ],
+        [
+          "0x8001508C",
+          "0x80015094"
+        ],
+        [
+          "0x8001509C",
+          "0x800150AC"
+        ],
+        [
+          "0x800150B4",
+          "0x800150BC"
+        ],
+        [
+          "0x800152FC",
+          "0x8001530C"
+        ],
+        [
+          "0x80015314",
+          "0x8001531C"
+        ],
+        [
+          "0x8001531C",
+          "0x8001532C"
+        ],
+        [
+          "0x80015334",
+          "0x80015340"
+        ]
+      ]
     }
   ],
   "external_functions": [
@@ -19633,11 +19688,6 @@
       "name": "sub_8003352C",
       "address": "0x8003352C",
       "identity_evidence": "Retail inventory start; counterpart of the prototype SIPHON.MAP TargetShoot (target.c), called by sub_80025DFC with (gobj, 1, 0); body not reconstructed"
-    },
-    {
-      "name": "sub_80014FF8",
-      "address": "0x80014FF8",
-      "identity_evidence": "Retail inventory start; counterpart of the prototype SIPHON.MAP SysExecute (system.c), called by MainLoop in system states 0 and 5; body not reconstructed"
     },
     {
       "name": "sub_800C973C",
@@ -28202,6 +28252,25 @@
       "size": 2,
       "access_width": 2,
       "status": "AUTHORED name: no SIPHON.MAP symbol (main_data.json .sdata word D_80115EDC owns the data); retail-only halfword counter GameSysJoystick increments while a movie plays or the radio is up and resets after a confirm (more than 40 ticks gate). Access view only; no Data matching credit."
+    },
+    {
+      "name": "D_80115C94",
+      "address": "0x80115C94",
+      "size": 4,
+      "access_width": 4,
+      "status": "main_data.json .sdata word name (src/data/data_sdata_80115_c68.c owns the data); retail-only countdown the US SysExecute counterpart sets to 1 when it re-adds the player animation to the camera and counts to 60 while it restores the text buffer at D_8010D024. Access view only; no Data matching credit."
+    },
+    {
+      "name": "D_80115C98",
+      "address": "0x80115C98",
+      "size": 8,
+      "status": "main_data.json .sdata name (src/data/data_sdata_80115_c68.c owns the data); 7-byte text the US SysExecute counterpart copies into D_8010D024. Access view only; no Data matching credit."
+    },
+    {
+      "name": "D_8010D024",
+      "address": "0x8010D024",
+      "size": 28,
+      "status": "main_data.json .data name (src/data/data_data_8010_d024.c owns the data); text buffer (the stream code prints its WAIT message into it) whose first 7 bytes the US SysExecute counterpart restores. Access view only; no Data matching credit."
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

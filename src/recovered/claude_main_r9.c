@@ -191,3 +191,126 @@ void GameSysJoystick(void)
     SfJoyController_8010BB3C.prevMode = SfJoyController_8010BB3C.mode;
 }
 #endif
+
+/* 0x80014FF8: sub_80014FF8 (counterpart of the prototype SIPHON.MAP SysExecute, system.c; the existing external binding sub_80014FF8 used by MainLoop becomes this definition; inventory name kept). One game frame: bumps gExeTick, prepares the face lists, runs the camera lead/watch update, the level message 4 post and the move requests on the scratchpad stack, clears the move requests, reverts the face lists and runs CAS; in system states 0 and 5 it also restores the text buffer for 60 frames after the player animation is re-added to the camera (retail-only, unless sniper mode), drains the message queue (global, level and per-object dispatch) and shows the debug windows (iSysDisplayWindows, split out of the prototype body); then the before-display updates, the shadow pass and the camera before-display update on the scratchpad stack. ORIGINAL INLINE ASM: the scratchpad stack switches are SF_SPAD_STACK_ENTER/SF_SPAD_STACK_LEAVE (include/sf/psx_inline.h; C cannot move $sp), the last restore SF_SPAD_STACK_LEAVE_WAIT because the epilogue reads $sp next; every call between them is ordinary C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching; host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+void sub_80014FF8(void)
+{
+    typedef struct SfSeMsg { uint16_t id; uint8_t pad02[6]; int32_t to; uint8_t pad0c[16]; } SfSeMsg;
+    typedef struct SfSeQueue { int32_t count; SfSeMsg msgs[100]; } SfSeQueue;
+    typedef void (*SfSeHandler)(SfSeMsg *msg);
+    typedef struct SfSeGlobal { SfSeHandler handle; uint8_t pad04[8]; } SfSeGlobal;
+    typedef struct SfSeLevel { uint8_t pad00[4]; SfSeHandler handle; uint8_t pad08[4]; } SfSeLevel;
+    typedef struct SfSeInfo { int32_t modelIndex; uint8_t pad04[72]; } SfSeInfo;
+    typedef struct SfSeModel { int16_t type; uint8_t pad02[18]; } SfSeModel;
+    typedef struct SfSeAnim { int32_t camera; } SfSeAnim;
+    typedef struct SfSeGobj { uint8_t pad00[8]; SfSeAnim *anim; } SfSeGobj;
+    typedef struct SfSeStr7 { char s[7]; } SfSeStr7;
+    extern uint32_t gExeTick_ __asm__("gExeTick");
+    extern int32_t SfSysState_ __asm__("sf_stream_system_state");
+    extern int32_t D_80115C94;
+    extern SfSeStr7 D_80115C98_ __asm__("D_80115C98");
+    extern SfSeStr7 D_8010D024_ __asm__("D_8010D024");
+    extern int32_t gSniperMode_ __asm__("gSniperMode");
+    extern uint8_t gCameraArray_[] __asm__("gCameraArray");
+    extern SfSeQueue SfSysMessageQueue_ __asm__("SfSysMessageQueue");
+    extern SfSeQueue SfSysMessageQueueNext_ __asm__("SfSysMessageQueueNext");
+    extern SfSeHandler gDispatchFunctions_[] __asm__("gDispatchFunctions");
+    extern SfSeGlobal SfSysGlobalMessageHandlers_[] __asm__("SfSysGlobalMessageHandlers");
+    extern SfSeLevel *SfSysLevelMessageTable_ __asm__("SfSysLevelMessageTable");
+    extern SfSeInfo *gameObjectsInfo_ __asm__("gameObjectsInfo");
+    extern SfSeModel *gameObjectsModelInfo_ __asm__("gameObjectsModelInfo");
+    extern void FriendlyPrepare_(int32_t flag) __asm__("FriendlyPreparePlayerAndCameraFaceListsBeforeUse");
+    extern void GameCameraUpdateLeadAndWatchOffsets_(void) __asm__("GameCameraUpdateLeadAndWatchOffsets");
+    extern void CameraUpdateBeforeDisplay_(void) __asm__("CameraUpdateBeforeDisplay");
+    extern void sub_80015364(int32_t id, int32_t priority, int32_t from, int32_t to, int32_t d0, int32_t d1, int32_t d2, int32_t d3);
+    extern void MovementUpdateAfterDisplay_(void) __asm__("MovementUpdateAfterDisplay");
+    extern void GameSysProcessMoveRequests_(void) __asm__("GameSysProcessMoveRequests");
+    extern void GameSysClearMoveRequests_(void) __asm__("GameSysClearMoveRequests");
+    extern void FriendlyRevert_(void) __asm__("FriendlyRevertPlayerAndCameraFaceListsAfterUse");
+    extern void CASProcess_(void) __asm__("CASProcess");
+    extern void EGSDisplayAddAnim_(void *camera, SfSeAnim *anim) __asm__("EGSDisplayAddAnim");
+    extern void sub_80016994(void);
+    extern void sub_800156DC(SfSeQueue *from, SfSeQueue *to);
+    extern void iSysDisplayWindows_(void) __asm__("iSysDisplayWindows");
+    extern void MovementUpdateBeforeDisplay_(void) __asm__("MovementUpdateBeforeDisplay");
+    extern void ShadowProcess_(void) __asm__("ShadowProcess");
+    extern void sub_8001AF64(void);
+    SfSeAnim *anim;
+    SfSeMsg *msg;
+    SfSeHandler fn;
+    SfSeHandler *dispatch;
+    SfSeHandler *table;
+    SfSeQueue *queue;
+    int32_t i;
+    int32_t n;
+    int32_t to;
+
+    gExeTick_++;
+    FriendlyPrepare_(1);
+    SF_SPAD_STACK_ENTER();
+    GameCameraUpdateLeadAndWatchOffsets_();
+    SF_SPAD_STACK_LEAVE();
+    CameraUpdateBeforeDisplay_();
+    SF_SPAD_STACK_ENTER();
+    sub_80015364(4, 5, 0xFFFE, 0xFFFE, 0, 0, 0, 0);
+    SF_SPAD_STACK_LEAVE();
+    MovementUpdateAfterDisplay_();
+    SF_SPAD_STACK_ENTER();
+    GameSysProcessMoveRequests_();
+    SF_SPAD_STACK_LEAVE();
+    GameSysClearMoveRequests_();
+    FriendlyRevert_();
+    CASProcess_();
+    if (SfSysState_ == 0 || SfSysState_ == 5) {
+        if (D_80115C94 != 0) {
+            if (D_80115C94++ > 60) {
+                D_80115C94 = 0;
+            } else {
+                D_8010D024_ = D_80115C98_;
+            }
+        }
+        anim = ((SfSeGobj *)gObjPlayer)->anim;
+        if (anim != 0 && anim->camera == 0 && !gSniperMode_) {
+            EGSDisplayAddAnim_(gCameraArray_, anim);
+            D_80115C94 = 1;
+        }
+        sub_80016994();
+        queue = &SfSysMessageQueueNext_;
+        sub_800156DC(&SfSysMessageQueue_, queue);
+        n = queue->count;
+        for (i = 0; i < n; i++) {
+            table = gDispatchFunctions_;
+            msg = &SfSysMessageQueueNext_.msgs[i];
+            queue = &SfSysMessageQueueNext_;
+            to = msg->to;
+            if (queue->count == 0) {
+                break;
+            }
+            if (to == 0xFFFF) {
+                SfSysGlobalMessageHandlers_[msg->id].handle(msg);
+            } else if (to == 0xFFFD || to == 0xFFFE) {
+                SfSysLevelMessageTable_[msg->id].handle(msg);
+            } else {
+                if (to != 666) {
+                    dispatch = &table[gameObjectsModelInfo_[gameObjectsInfo_[to].modelIndex].type];
+                } else {
+                    dispatch = &table[666];
+                }
+                fn = *dispatch;
+                if (fn != 0) {
+                    fn(msg);
+                }
+            }
+        }
+        iSysDisplayWindows_();
+    }
+    MovementUpdateBeforeDisplay_();
+    SF_SPAD_STACK_ENTER();
+    ShadowProcess_();
+    SF_SPAD_STACK_LEAVE();
+    SF_SPAD_STACK_ENTER();
+    sub_8001AF64();
+    SF_SPAD_STACK_LEAVE_WAIT();
+}
+#endif
