@@ -390,3 +390,15 @@ download authentication. This workflow requires no upload token.
 The functional list contains behavior-tested names present in the report.
 Already matched routines do not add extra progress. See the
 [functional list format](https://bytematch.dev/docs/api#functional-list).
+
+### C with original inline asm (overlays)
+
+Some routines switch the stack to the scratchpad around calls (`lui at,0x1f80; sw sp,0(at); lui sp,0x1f80;
+ori sp,sp,0x3e0` ... `lui sp,0x1f80; lw sp,0(sp)`). C cannot produce that sequence, so the original used
+inline asm there (orchestrator ruling 2026-12-13). An overlay row may emit exactly those instructions through
+`SF_SPAD_STACK_ENTER()` / `SF_SPAD_STACK_LEAVE()` / `SF_SPAD_STACK_LEAVE_WAIT()` (`include/sf/psx_inline.h`), with
+everything else in C, when the row carries `"original_inline_asm": "scratchpad_stack_switch"` and
+`"original_inline_asm_ranges"` (the retail `[start, end)` addresses of the asm instructions) and arrives in its own
+commit. `tools/audit_forced_matches.py` rejects any other instruction-emitting inline asm in overlay rows and
+reports these rows on their own line, "C with original inline asm": not clean C, not forced C, not hand-written
+asm routines.
