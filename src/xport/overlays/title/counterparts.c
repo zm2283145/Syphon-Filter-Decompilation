@@ -1201,3 +1201,488 @@ void sf_TitleBuildSlotTimes(void)
         }
     }
 }
+
+/* TITLE 0x80146DE8; authored name (UnfilteredSyphon title.c AnimateMemCardScreen; the prototype counterpart has no SIPHON.MAP name) (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Builds the memory-card drawing (frame 0) and shows or hides it a piece at a time over 12 frames; retail adds the persistent card label string. */
+uint8 sf_AnimateMemCardScreen(uint8 on, sint32 frame)
+{
+    struct SfTcPoly { void *next; sint32 type; uint8 opaque08[4]; sint32 rgbc; uint8 opaque10[20]; };
+    struct SfTcLine { void *next; sint32 type; uint8 opaque08[4]; sint32 rgbc; uint8 opaque10[8]; };
+#define SF_TC_XY(x, y) (((y) << 16) | ((x) & 0xFFFF))
+#define SF_TC_COUNT(a) (sizeof(a) / sizeof((a)[0]))
+    extern const sint32 sf_tcard_points_80146C94[14][2];
+    extern struct SfTcPoly sf_tcard_polys_8014A950[13];
+    extern struct SfTcLine sf_tcard_edges_8014AB24[13][2];
+    extern struct SfTcLine sf_tcard_lines_8014AD94[30];
+    extern uint16 sf_tcard_text_8014A812;
+    extern char sf_tcard_label_80146998[];
+    extern uint8 sf_tcard_sprites_8014B088[];
+    extern char sf_tcard_empty_80146634[];
+    extern void *gTextCamera;
+    extern uint16 sf_tcard_TextAddPersistentString(char *text, void *sprites, sint32 x, sint32 y);
+    extern void sf_tcard_TextSetStringJustification(uint16 id, sint32 justify);
+    extern void sf_tcard_TextSetStringIntensity(uint16 id, sint32 r, sint32 g, sint32 b);
+    extern uint16 sf_tcard_TextReplaceString(uint16 id, char *text);
+    extern void sf_tcard_TextRemoveString(uint16 id);
+    extern void sf_tcard_EGSDisplayAddPoly(void *camera, void *poly);
+    extern void sf_tcard_EGSDisplayDeletePoly(void *camera, void *poly);
+    extern void sf_tcard_EGSDisplayBuildPoly4F(void *poly, sint32 color, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_tcard_EGSDisplayBuildLineF(void *line, sint32 color, sint32 a, sint32 b);
+    sint32 i;
+    sint32 x;
+    sint32 nPolys;
+    sint32 nLines;
+    struct SfTcLine *line;
+
+    if (frame <= 0 && on) {
+        const sint32 (*pt)[2] = sf_tcard_points_80146C94;
+        struct SfTcPoly *poly = sf_tcard_polys_8014A950;
+        struct SfTcLine *edge = sf_tcard_edges_8014AB24[0];
+
+        line = sf_tcard_lines_8014AD94;
+        for (i = 0; i < SF_TC_COUNT(sf_tcard_polys_8014A950); i++, pt++) {
+            sf_tcard_EGSDisplayBuildPoly4F(poly, 0x5A281E, pt[0][0], pt[0][1], pt[1][0], pt[1][1]);
+            poly->type = 2;
+            poly++;
+            sf_tcard_EGSDisplayBuildLineF(edge, 0xB4645A, pt[0][0], pt[1][0]);
+            edge->type = 1;
+            edge++;
+            sf_tcard_EGSDisplayBuildLineF(edge, 0xB4645A, pt[0][1], pt[1][1]);
+            edge->type = 1;
+            edge++;
+        }
+        for (i = 0; i < 20; i++) {
+            x = i * 12 - 118;
+            sf_tcard_EGSDisplayBuildLineF(line, 0x461E28, SF_TC_XY(x, -42), SF_TC_XY(x, 38));
+            line->type = 7;
+            line++;
+        }
+        for (i = 0; i < 8; i++) {
+            x = i * 10 - 37;
+            sf_tcard_EGSDisplayBuildLineF(line, 0x461E28, SF_TC_XY(-124, (uint16)x), SF_TC_XY(120, (uint16)x));
+            line->type = 7;
+            line++;
+        }
+        sf_tcard_EGSDisplayBuildLineF(line++, 0xB4645A, SF_TC_XY(-11, 48), SF_TC_XY(128, 48));
+        sf_tcard_EGSDisplayBuildLineF(line, 0xB4645A, SF_TC_XY(128, 35), SF_TC_XY(128, 48));
+    }
+    if (frame < 0) {
+        return on;
+    }
+    if (on) {
+        if (sf_tcard_text_8014A812 == 0xFFFF) {
+            sf_tcard_text_8014A812 = sf_tcard_TextAddPersistentString(sf_tcard_label_80146998, sf_tcard_sprites_8014B088, -66, 42);
+            if (sf_tcard_text_8014A812 != 0xFFFF) {
+                sf_tcard_TextSetStringJustification(sf_tcard_text_8014A812, 0);
+                sf_tcard_TextSetStringIntensity(sf_tcard_text_8014A812, 0x6E, 0x82, 0xC8);
+            }
+        }
+        nPolys = SF_TC_COUNT(sf_tcard_polys_8014A950) * frame / 12;
+        nLines = SF_TC_COUNT(sf_tcard_lines_8014AD94) * frame / 12;
+        {
+            struct SfTcPoly *polys = sf_tcard_polys_8014A950;
+
+            for (i = 0; i < nPolys; i++) {
+                if (polys[i].next == 0) {
+                    sf_tcard_EGSDisplayAddPoly(gTextCamera, &polys[i]);
+                } else {
+                    sf_tcard_polys_8014A950[i].rgbc = 0x285A281E;
+                }
+                {
+                    struct SfTcLine *e = sf_tcard_edges_8014AB24[i];
+
+                    if (e->next == 0) {
+                        sf_tcard_EGSDisplayAddPoly(gTextCamera, e);
+                        sf_tcard_EGSDisplayAddPoly(gTextCamera, &sf_tcard_edges_8014AB24[i][1]);
+                    }
+                }
+            }
+        }
+        {
+            struct SfTcLine *lines = sf_tcard_lines_8014AD94;
+
+            for (i = 0; i < nLines; i++) {
+                if (lines[i].next == 0) {
+                    sf_tcard_EGSDisplayAddPoly(gTextCamera, &lines[i]);
+                } else {
+                    sf_tcard_lines_8014AD94[i].rgbc = 0x40461E28;
+                }
+            }
+        }
+    } else {
+        if (sf_tcard_text_8014A812 != 0xFFFF) {
+            sf_tcard_text_8014A812 = sf_tcard_TextReplaceString(sf_tcard_text_8014A812, sf_tcard_empty_80146634);
+            sf_tcard_TextRemoveString(sf_tcard_text_8014A812);
+            sf_tcard_text_8014A812 = 0xFFFF;
+        }
+        nPolys = SF_TC_COUNT(sf_tcard_polys_8014A950) - SF_TC_COUNT(sf_tcard_polys_8014A950) * frame / 12;
+        nLines = SF_TC_COUNT(sf_tcard_lines_8014AD94) - SF_TC_COUNT(sf_tcard_lines_8014AD94) * frame / 12;
+        for (i = 0; i < nPolys; i++) {
+            struct SfTcPoly *poly = &sf_tcard_polys_8014A950[i];
+
+            if (poly->next != 0) {
+                sf_tcard_EGSDisplayDeletePoly(gTextCamera, poly);
+                sf_tcard_EGSDisplayDeletePoly(gTextCamera, &sf_tcard_edges_8014AB24[i][0]);
+                sf_tcard_EGSDisplayDeletePoly(gTextCamera, &sf_tcard_edges_8014AB24[i][1]);
+            }
+        }
+        for (i = 0; i < nLines; i++) {
+            line = &sf_tcard_lines_8014AD94[i];
+            if (line->next != 0) {
+                sf_tcard_EGSDisplayDeletePoly(gTextCamera, line);
+            }
+        }
+    }
+    if (nPolys < SF_TC_COUNT(sf_tcard_polys_8014A950)) {
+        struct SfTcPoly *poly;
+
+        sf_tcard_polys_8014A950[nPolys].rgbc = 0x28FFB478;
+        poly = &sf_tcard_polys_8014A950[nPolys];
+        if (poly->next == 0) {
+            sf_tcard_EGSDisplayAddPoly(gTextCamera, poly);
+        }
+    }
+    if (nLines < SF_TC_COUNT(sf_tcard_lines_8014AD94)) {
+        struct SfTcLine *last = &sf_tcard_lines_8014AD94[nLines];
+
+        last->rgbc = 0x40F0B478;
+        if (last->next == 0) {
+            sf_tcard_EGSDisplayAddPoly(gTextCamera, last);
+        }
+    }
+#undef SF_TC_XY
+#undef SF_TC_COUNT
+    return 1;
+}
+
+/* TITLE 0x80149880; authored name; prototype func_80143BA8 (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Reads pad 0: the title-music button combination, then the current mode's select handler (bit 6), cursor handlers (down 14/13, up 12/15) and back (bit 4) in mode 4. The bit tests use a local statement-expression macro shaped like the bit-array helpers (pointer first, then index, word-aligned fold). */
+void sf_TitleReadPad(void)
+{
+    struct SfTpSong { uint8 mode; uint8 item; uint16 buttons; };
+#define SF_TP_TEST(ptr, idx) ({ \
+        uint32 *ptr_ = (uint32 *)(ptr); \
+        uint32 *bits_ = ptr_; \
+        sint32 index_ = (idx); \
+        sint32 word_; \
+        uint32 mask_; \
+        uint32 tag_ = (uint32)bits_ & 3; \
+        if (tag_) { \
+            index_ += tag_ << 3; \
+            bits_ = (uint32 *)((uint32)bits_ & ~3u); \
+        } \
+        word_ = index_ >> 5; \
+        mask_ = 1 << (index_ & 0x1f); \
+        (bits_[word_] & mask_) != 0; \
+    })
+    extern sint32 sf_tpad_mode_8014A8B0;
+    extern sint32 sf_tpad_item_8014A8F0;
+    extern sint32 sf_tpad_buttons_8014A924;
+    extern struct SfTpSong sf_tpad_songs_8014A8FC[1];
+    extern void (*sf_tpad_select_80146C24[6])(void);
+    extern void (*sf_tpad_cursor_80146C40[6])(sint32 item);
+    extern void sf_tpad_EGSDeviceControllerRead(uint8 **pad, sint32 port);
+    extern void TitleStartMusic(sint32 song);
+    extern void sf_tpad_SysPlaySong(sint32 song, sint32 channel, sint32 first, sint32 second);
+    extern void TitleModePop(void);
+    uint8 *pad;
+    uint32 pressed;
+    sint32 buttons;
+    uint32 i;
+
+    sf_tpad_EGSDeviceControllerRead(&pad, 0);
+    buttons = *(uint16 *)(pad + 4);
+    for (i = 0; i < sizeof(sf_tpad_songs_8014A8FC) / sizeof(sf_tpad_songs_8014A8FC[0]); i++) {
+        struct SfTpSong *song = &sf_tpad_songs_8014A8FC[i];
+
+        if (sf_tpad_mode_8014A8B0 == song->mode && sf_tpad_item_8014A8F0 == song->item && buttons == song->buttons
+            && sf_tpad_buttons_8014A924 != buttons) {
+            TitleStartMusic(i);
+        }
+    }
+    pressed = buttons & ~sf_tpad_buttons_8014A924;
+    sf_tpad_buttons_8014A924 = buttons;
+    if (pad[0] != 0xFF && pressed != 0) {
+        if (sf_tpad_select_80146C24[sf_tpad_mode_8014A8B0] != 0 && SF_TP_TEST(&pressed, 6)) {
+            sf_tpad_select_80146C24[sf_tpad_mode_8014A8B0]();
+            return;
+        }
+        if (sf_tpad_cursor_80146C40[sf_tpad_mode_8014A8B0] != 0) {
+            if (SF_TP_TEST(&pressed, 14) || SF_TP_TEST(&pressed, 13)) {
+                sf_tpad_cursor_80146C40[sf_tpad_mode_8014A8B0](sf_tpad_item_8014A8F0 + 1);
+            }
+            if (SF_TP_TEST(&pressed, 12) || SF_TP_TEST(&pressed, 15)) {
+                sf_tpad_cursor_80146C40[sf_tpad_mode_8014A8B0](sf_tpad_item_8014A8F0 - 1);
+            }
+        }
+        if (sf_tpad_mode_8014A8B0 == 4 && SF_TP_TEST(&pressed, 4)) {
+            sf_tpad_SysPlaySong(5, 0, 0, 0);
+            TitleModePop();
+        }
+    }
+#undef SF_TP_TEST
+}
+
+/* TITLE 0x80148474; authored name; prototype func_80142C30 (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Loads the four title menu sprites from one hog (retail; the prototype loaded two TIM files), places them and sets them black and semi-transparent. */
+void sf_TitleLoadMenuSprites(void)
+{
+    struct SfTlColor { uint8 r; uint8 g; uint8 b; uint8 a; };
+    struct SfTlNames { char *name[4]; };
+    struct SfTlTexture { uint8 opaque00[48]; };
+    struct SfTlSprite { uint8 opaque00[20]; uint8 r; uint8 g; uint8 b; uint8 opaque17[21]; };
+    extern struct SfTlColor sf_tlspr_black_80146D88;
+    extern struct SfTlNames sf_tlspr_names_80146DB8;
+    extern char sf_tlspr_file_80146DC8[];
+    extern struct SfTlSprite sf_tlspr_sprites_8014B4F0[4];
+    extern void *sf_tlspr_buffer_8014B5A0;
+    extern void sf_tlspr_EGSTextureCreate(struct SfTlTexture *tex);
+    extern void sf_tlspr_EGSTextureLoad(struct SfTlTexture *tex);
+    extern void sf_tlspr_EGSTextureCreateSprite(struct SfTlTexture *tex, struct SfTlSprite *sprite, sint32 x, sint32 y, sint32 a, sint32 b);
+    extern void sf_tlspr_EGSTextureSetSpriteTransparency(struct SfTlSprite *sprite, sint32 mode);
+    extern sint32 sf_tlspr_EGSFileOpen(char *name, sint32 *file);
+    extern sint32 sf_tlspr_EGSHogOpen_Common(sint32 file, sint32 mode, sint32 *hog, void *buffer, sint32 size);
+    extern sint32 sf_tlspr_EGSHogGetBlockByName(sint32 hog, char *name, struct SfTlTexture *tex);
+    struct SfTlTexture tex;
+    struct SfTlColor black = sf_tlspr_black_80146D88;
+    struct SfTlNames names = sf_tlspr_names_80146DB8;
+    sint32 file;
+    sint32 hog;
+    sint32 i;
+    sint32 x, y;
+
+    sf_tlspr_EGSFileOpen(sf_tlspr_file_80146DC8, &file);
+    sf_tlspr_EGSHogOpen_Common(file, 0, &hog, sf_tlspr_buffer_8014B5A0, 0xF000);
+    for (i = 0; i < 4; i++) {
+        struct SfTlSprite *sprite;
+
+        sf_tlspr_EGSHogGetBlockByName(hog, names.name[i], &tex);
+        sf_tlspr_EGSTextureCreate(&tex);
+        sf_tlspr_EGSTextureLoad(&tex);
+        switch (i) {
+        case 0:
+            x = 42;
+            y = 157;
+            break;
+        case 1:
+            x = 131;
+            y = 157;
+            break;
+        case 2:
+            x = 233;
+            y = 157;
+            break;
+        default:
+            x = 133;
+            y = 166;
+            break;
+        }
+        sprite = &sf_tlspr_sprites_8014B4F0[i];
+        sf_tlspr_EGSTextureCreateSprite(&tex, sprite, x, y, 0, 0);
+        {
+            const uint8 *c = &black.r;
+
+            sprite->r = c[0];
+            sprite->g = c[1];
+            sprite->b = c[2];
+        }
+        sf_tlspr_EGSTextureSetSpriteTransparency(sprite, 1);
+    }
+}
+
+/* TITLE 0x80149CF4; authored name (UnfilteredSyphon title.c TitleExecute; the prototype counterpart has no SIPHON.MAP name) (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Per-frame title driver: leaving the title (load, demo level cycle, new game), first-frame setup, menu build or mode handler plus pad, attract movie, MemCardSync result handling (retail adds the save verify-and-retry) and the selection slide. */
+void sf_TitleExecute(void)
+{
+    struct SfTeSprite { uint8 opaque00[40]; uint32 used_28; };
+    extern sint32 sf_texec_mode_8014A8B0;
+    extern sint32 sf_texec_ifmode_80116984;
+    extern struct SfTeSprite sf_texec_sprites_8014B4F0[4];
+    extern void *gTextCamera;
+    extern uint8 sf_texec_reload_80116AF0;
+    extern sint32 sf_texec_demo_80116B8C;
+    extern sint32 sf_texec_levels_80115E34[2];
+    extern sint32 sf_texec_word_801163B4;
+    extern sint32 sf_texec_busy_8014A840;
+    extern uint32 gSystemTick;
+    extern sint32 sf_texec_state_8014A818;
+    extern sint32 sf_texec_new_menu_8014B468;
+    extern void (*sf_texec_handlers_80146C78[12])(void);
+    extern uint8 sf_texec_movie_80141A20;
+    extern sint32 sf_texec_msgtype_8014A838;
+    extern sint16 sf_texec_tail_8014A814;
+    extern sint16 sf_texec_head_8014A816;
+    extern sint32 sf_texec_ops_8014A928[10];
+    extern uint8 sf_texec_savebuf_8014B258[];
+    extern sint32 sf_texec_retries_8014A804;
+    extern sint32 sf_texec_depth_8014A8EC;
+    extern char *sf_texec_message_8014A48C;
+    extern void (*sf_texec_failed_8014A8F8)(void);
+    extern sint32 sf_texec_slide_8014B250;
+    extern sint32 sf_texec_slide_8014B254;
+    extern void sf_texec_InterfaceAnimate(void);
+    extern void sf_texec_EGSDisplayDeleteSprite(void *camera, void *sprite);
+    extern void sf_texec_SysStatePop(void);
+    extern void sf_texec_SaveMemoryCardLoaded(void);
+    extern void sf_texec_EGSDeviceControllerVibrate(sint32 a, sint32 b, sint32 c);
+    extern void sf_texec_SysChangeLevel(sint32 level);
+    extern void sf_texec_TitleSetupCardScreen(void);
+    extern void sf_texec_TitleLoadMenuSprites(void);
+    extern void sf_texec_TitleModePush(sint32 mode);
+    extern void sf_texec_TitleBuildMenu(void);
+    extern void sf_texec_TitleReadPad(void);
+    extern void sf_texec_TitleAdvanceAttractMovie(void);
+    extern sint32 sf_texec_MemCardSync(sint32 mode, sint32 *type, sint32 *result);
+    extern sint32 sf_texec_TitleNextCardOp(void);
+    extern void sf_texec_TitleRunCardOp(sint32 op);
+    extern void sf_texec_TitleModePop(void);
+    extern void sf_texec_TitleResetState(void);
+    extern sint32 sf_texec_TitleCardResult(sint32 result);
+    extern void sf_texec_SaveGetDataBuffer(void **buffer, sint32 *size, sint32 a);
+    extern sint32 sf_texec_memcmp(void *a, void *b, sint32 n);
+    extern void sf_texec_TitleWriteSaveSlot(sint32 a);
+    extern void sf_texec_TitleShowMessage(char *text, sint32 a, sint32 b, sint32 c);
+    extern void sf_texec_TitleBuildSlotMenu(void);
+    extern void sf_texec_TitleSlideSelection(void);
+    extern void sf_texec_TextUpdate(void);
+    sint32 type;
+    sint32 result;
+    void *buffer;
+    sint32 size;
+    sint32 i;
+
+    sf_texec_InterfaceAnimate();
+    if ((uint32)sf_texec_mode_8014A8B0 >= 8) {
+        if (sf_texec_ifmode_80116984 == 0) {
+            for (i = 0; i < 4; i++) {
+                if (&sf_texec_sprites_8014B4F0[i].used_28 != 0) {
+                    sf_texec_EGSDisplayDeleteSprite(gTextCamera, &sf_texec_sprites_8014B4F0[i]);
+                }
+            }
+            sf_texec_SysStatePop();
+            switch (sf_texec_mode_8014A8B0) {
+            case 9:
+                sf_texec_SaveMemoryCardLoaded();
+                break;
+            case 11:
+                sf_texec_reload_80116AF0 = 1;
+                sf_texec_EGSDeviceControllerVibrate(4, 0, 0);
+                sf_texec_SysChangeLevel(sf_texec_levels_80115E34[sf_texec_demo_80116B8C++]);
+                if (sf_texec_demo_80116B8C == 2) {
+                    sf_texec_demo_80116B8C = 0;
+                }
+                break;
+            case 8:
+                sf_texec_SysChangeLevel(0);
+                sf_texec_word_801163B4 = 0;
+                break;
+            case 10:
+                break;
+            }
+        }
+        return;
+    }
+    if (sf_texec_mode_8014A8B0 == 7) {
+        sf_texec_TitleSetupCardScreen();
+        sf_texec_TitleLoadMenuSprites();
+        sf_texec_busy_8014A840 = 1;
+        if (gSystemTick < 40) {
+            sf_texec_TitleModePush(3);
+        } else {
+            sf_texec_TitleModePush(0);
+        }
+    }
+    if (sf_texec_mode_8014A8B0 == 3 || (uint32)sf_texec_mode_8014A8B0 < 2 || sf_texec_state_8014A818 != 7) {
+        if (sf_texec_new_menu_8014B468) {
+            sf_texec_TitleBuildMenu();
+        } else {
+            if (sf_texec_handlers_80146C78[sf_texec_mode_8014A8B0] != 0) {
+                sf_texec_handlers_80146C78[sf_texec_mode_8014A8B0]();
+            }
+            if ((uint32)sf_texec_mode_8014A8B0 >= 7) {
+                return;
+            }
+            sf_texec_TitleReadPad();
+            if ((uint32)sf_texec_mode_8014A8B0 >= 7) {
+                return;
+            }
+        }
+    }
+    if (sf_texec_mode_8014A8B0 == 3) {
+        if (!sf_texec_movie_80141A20) {
+            sf_texec_TitleAdvanceAttractMovie();
+        }
+        return;
+    }
+    switch (sf_texec_MemCardSync(1, &type, &result)) {
+    case 0:
+        break;
+    case -1:
+        if ((sf_texec_mode_8014A8B0 != 1 || sf_texec_msgtype_8014A838 == 4) && sf_texec_mode_8014A8B0 != 4
+            && sf_texec_tail_8014A814 < sf_texec_head_8014A816) {
+            sf_texec_TitleRunCardOp(sf_texec_TitleNextCardOp());
+        } else {
+            sf_texec_TitleRunCardOp(0);
+        }
+        break;
+    case 1:
+        if (sf_texec_mode_8014A8B0 == 1 && sf_texec_msgtype_8014A838 == 4 && sf_texec_tail_8014A814 >= sf_texec_head_8014A816) {
+            sf_texec_TitleModePop();
+        }
+        switch ((uint32)type) {
+        case 1:
+            if (result == 3) {
+                sf_texec_state_8014A818 = 7;
+                sf_texec_TitleRunCardOp(1);
+            } else if (result == 1) {
+                if (sf_texec_state_8014A818 != result) {
+                    sf_texec_state_8014A818 = result;
+                    while (sf_texec_mode_8014A8B0 != 2 && sf_texec_mode_8014A8B0 != 0 && sf_texec_mode_8014A8B0 != 6) {
+                        sf_texec_TitleModePop();
+                    }
+                    sf_texec_TitleResetState();
+                }
+            } else if (sf_texec_state_8014A818 == 0) {
+                sf_texec_TitleCardResult(result);
+            } else if (sf_texec_state_8014A818 == 7) {
+                sf_texec_TitleRunCardOp(2);
+            }
+            break;
+        case 2:
+            if (sf_texec_TitleCardResult(result) && sf_texec_state_8014A818 == 7) {
+                sf_texec_TitleRunCardOp(2);
+            }
+            break;
+        case 3:
+            if (sf_texec_state_8014A818 == 7) {
+                sf_texec_failed_8014A8F8 = sf_texec_TitleResetState;
+            }
+            if (sf_texec_TitleCardResult(result)) {
+                if (sf_texec_tail_8014A814 < sf_texec_head_8014A816 && sf_texec_ops_8014A928[sf_texec_tail_8014A814] == 8) {
+                    sf_texec_SaveGetDataBuffer(&buffer, &size, 0);
+                    if (sf_texec_memcmp(sf_texec_savebuf_8014B258, buffer, size) != 0) {
+                        sf_texec_TitleResetState();
+                        if (++sf_texec_retries_8014A804 < 10) {
+                            sf_texec_TitleWriteSaveSlot(1);
+                        } else {
+                            while (sf_texec_depth_8014A8EC >= 2) {
+                                sf_texec_TitleModePop();
+                            }
+                            sf_texec_TitleShowMessage(sf_texec_message_8014A48C, 1, 0, 0);
+                            sf_texec_retries_8014A804 = 0;
+                        }
+                    } else {
+                        sf_texec_retries_8014A804 = 0;
+                    }
+                } else {
+                    sf_texec_TitleBuildSlotMenu();
+                }
+            }
+            break;
+        case 4:
+            sf_texec_TitleCardResult(result);
+            break;
+        }
+        break;
+    }
+    if (sf_texec_slide_8014B250 != 0 || sf_texec_slide_8014B254 != 0) {
+        sf_texec_TitleSlideSelection();
+    }
+    sf_texec_TextUpdate();
+}
