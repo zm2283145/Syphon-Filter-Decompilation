@@ -18111,6 +18111,33 @@
       ]
     },
     {
+      "name": "sub_80032340",
+      "address": "0x80032340",
+      "size": 1008,
+      "target_sha256": "6d0920686c67e1d068b0f6f69546a7385204a6e91f2cb6c17e2b186de6c06518",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gActivationDistance,gPlayerOffset,gameObjectsInfo,gameObjectsModelInfo,gTaserGobjID,getNPCIndex,SfWord_801169BC,SfByte_80116B7C,gSysInfo,npcList"
+      ]
+    },
+    {
+      "name": "sub_80038098",
+      "address": "0x80038098",
+      "size": 536,
+      "target_sha256": "3c5c5edea09dd8b394e64f2053dd2cec8980f526545f753e5908f3a8111dbb4f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gCASJoystickGobjID"
+      ],
+      "forced_match": [
+        "asm_barrier"
+      ]
+    },
+    {
       "name": "sub_80087528",
       "address": "0x80087528",
       "size": 312,
@@ -18151,6 +18178,33 @@
       "forced_match": [
         "duplicate_alias",
         "shaping_local"
+      ]
+    },
+    {
+      "name": "sub_80038E1C",
+      "address": "0x80038E1C",
+      "size": 1524,
+      "target_sha256": "70c6aa908adc8342fae532595acdc7f949b6e0ac050c5b1b9b3784e3de154e0f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gCASJoystickGobjID,SfWord_8010BCA0,SfWord_8010BB54"
+      ]
+    },
+    {
+      "name": "sub_8006E6A8",
+      "address": "0x8006E6A8",
+      "size": 1208,
+      "target_sha256": "9ef0a393c5985ef707452afa927016aaa82ce12c6b3f88d1d71e11fc3b755295",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "forced_match": [
+        "shaping_local",
+        "spelled_arithmetic"
       ]
     },
     {
@@ -19537,12 +19591,6 @@
       "identity_evidence": "Prototype SIPHON.MAP name EGSFileRead (prototype 0x800d8e24) for the EGSHogOpenDirectoryOnly call target"
     },
     {
-      "name": "sub_80032340",
-      "address": "0x80032340",
-      "identity_evidence": "Shape-clone port binding: unnamed retail call target",
-      "inferred_type": "unverified dependency"
-    },
-    {
       "name": "sub_8006CB74",
       "address": "0x8006CB74",
       "identity_evidence": "Shape-clone port binding: unnamed retail call target",
@@ -20012,10 +20060,6 @@
       "address": "0x80031858"
     },
     {
-      "name": "sub_80038E1C",
-      "address": "0x80038E1C"
-    },
-    {
       "name": "sub_8001D9A4",
       "address": "0x8001D9A4"
     },
@@ -20050,10 +20094,6 @@
     {
       "name": "sub_80035D58",
       "address": "0x80035D58"
-    },
-    {
-      "name": "sub_80038098",
-      "address": "0x80038098"
     },
     {
       "name": "sub_80036A1C",
@@ -20135,10 +20175,6 @@
       "address": "0x80096A90"
     },
     {
-      "name": "sub_8006E6A8",
-      "address": "0x8006E6A8"
-    },
-    {
       "name": "sub_8003EE3C",
       "address": "0x8003EE3C",
       "identity_evidence": "Retail inventory start; target cursor sibling of sub_8003E984 (prototype interface.c func_8003EF48 family), called by sub_8003F634 for cursor mode 2 with (pos, fresh, size); body not reconstructed"
@@ -20173,6 +20209,14 @@
     {
       "name": "sub_800E9F74",
       "address": "0x800E9F74"
+    },
+    {
+      "name": "__gtdf2",
+      "address": "0x800FF284"
+    },
+    {
+      "name": "sub_80056F8C",
+      "address": "0x80056F8C"
     }
   ],
   "global_pointer": "0x80115C68",
