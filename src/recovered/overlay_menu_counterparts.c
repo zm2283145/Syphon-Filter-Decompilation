@@ -3190,6 +3190,63 @@ void MenuPulseHighlight(void)
     sf_mpulse_quad_80146484->rgbc = MenuBlendColour(0x5CFFFF, 0x5CFF) | 0x28000000;
 }
 
+/* MENU 0x8013E9A8; authored name. Menu heading: when the (page, sub-page) pair changes, removes the old heading window (deferred for page 9), then builds "page - sub-page" (or the page label alone) with sprintf/strcpy, adds it to the heading window with noise and asserts the text pool did not overflow. FORCED (register_hint, shaping_local): see the FORCED comments in the body. */
+void MenuRefreshHeading(sint32 first, sint32 second)
+{
+    extern sint32 sf_mhead_cur_801463CC[];
+    extern uint8 sf_mhead_window_80145DA2;
+    extern char *sf_mhead_labels_80145D30[];
+    extern char sf_mhead_format_8013DD78[];
+    extern char sf_mhead_file_8013DD84[];
+    extern uint8 *sf_mhead_pool_80146458;
+    extern void sf_mhead_TextRemoveWindow(uint8 window);
+    extern void sf_mhead_TextRemoveWindowNow(uint8 window);
+    extern sint32 sf_mhead_sprintf(char *out, char *format, ...);
+    extern char *sf_mhead_strcpy(char *out, char *text);
+    extern void sf_mhead_TextSetWindowJustification(uint8 window, sint32 justify);
+    extern uint16 sf_mhead_TextAddString(uint8 window, char *text, sint32 limit, void *pool);
+    extern void sf_mhead_TextStringMakeNoise(uint16 id, sint32 a);
+    extern sint32 sf_mhead_TextStringLength(uint16 id, sint32 a);
+    extern void sf_mhead_EGSDebugAssert(sint32 a, sint32 b, char *file, sint32 line);
+    /* FORCED: shaping_local - the pointer local current (used for both elements of the pair) only shapes codegen: indexing
+       sf_mhead_cur_801463CC directly gives 94/98 words (the first store moves after the window test); with current but without
+       the register hint below: 96/98 words. */
+    sint32 *current = sf_mhead_cur_801463CC;
+    char title[40];
+    uint16 id;
+    uint8 *pool;
+
+    if (current[0] == first && current[1] == second) {
+        return;
+    }
+    current[0] = first;
+    current[1] = second;
+    if (sf_mhead_window_80145DA2 != 255) {
+        /* FORCED: register_hint - retail tests first == 9 with the constant in v1 (li v1,9); natural C puts it in v0 (best natural 96/98 words) */
+        register sint32 nine asm("$3") = 9;
+        if (first == nine) {
+            sf_mhead_TextRemoveWindow(sf_mhead_window_80145DA2);
+        } else {
+            sf_mhead_TextRemoveWindowNow(sf_mhead_window_80145DA2);
+        }
+    }
+    if (first == 9) {
+        return;
+    }
+    if (second != 9) {
+        sf_mhead_sprintf(title, sf_mhead_format_8013DD78, sf_mhead_labels_80145D30[first], sf_mhead_labels_80145D30[second]);
+    } else {
+        sf_mhead_strcpy(title, sf_mhead_labels_80145D30[first]);
+    }
+    pool = sf_mhead_pool_80146458;
+    sf_mhead_TextSetWindowJustification(sf_mhead_window_80145DA2, 0);
+    id = sf_mhead_TextAddString(sf_mhead_window_80145DA2, title, -1, pool);
+    sf_mhead_TextStringMakeNoise(id, 1);
+    if (pool + sf_mhead_TextStringLength(id, 1) * 44 > sf_mhead_pool_80146458 + 1100) {
+        sf_mhead_EGSDebugAssert(1, 0, sf_mhead_file_8013DD84, 1159);
+    }
+}
+
 #else
 typedef int sf_overlay_menu_counterparts_ps1_only;
 #endif
