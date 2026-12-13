@@ -656,3 +656,347 @@ void sub_8003BE84(int32_t slot, int32_t level)
     }
 }
 #endif
+
+/* 0x80072274: sub_80072274 (counterpart of the prototype collision.c func_80071E04, unnamed in SIPHON.MAP). Momentum exchange between an object and the object it touches: mass-scales both velocities, writes the relative velocity, and returns in the last argument the object's mass-scaled acceleration minus the change toward the shared velocity (the mass-weighted mean when the other object has mass, its velocity otherwise, zero without one). FORCED (shaping_local): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_80072274(void *aPtr, void *bPtr, void *relPtr, void *outPtr)
+{
+    typedef struct SfRmVec {
+        int32_t vx, vy, vz, pad;
+    } SfRmVec;
+    typedef struct SfRmMove {
+        uint8_t pad00[96];
+        SfRmVec vel;
+        SfRmVec accel;
+        uint8_t pad80[132];
+        int32_t mass;
+    } SfRmMove;
+    typedef struct SfRmGobj {
+        uint8_t pad00[12];
+        SfRmMove *move;
+    } SfRmGobj;
+#define a ((SfRmGobj *)aPtr)
+#define b ((SfRmGobj *)bPtr)
+#define rel ((SfRmVec *)relPtr)
+#define out ((SfRmVec *)outPtr)
+    SfRmVec va;
+    SfRmVec vb;
+    SfRmVec aa;
+    SfRmVec ab;
+    SfRmVec pa;
+    SfRmVec pb;
+    SfRmVec sum;
+    SfRmVec vc;
+    SfRmVec dv;
+    int32_t ratio;
+    int32_t ma;
+    int32_t mb;
+
+    /* FORCED: taking ratio's address keeps it in a stack slot (sp+160, spilled around the three EGSMathFIXMul calls
+       through $5) as retail does, as in the prototype func_80071E04. Without it ratio lives in s0 and the frame is
+       184 bytes (best natural result 136/250 words). */
+    (void)&ratio;
+    va = a->move->vel;
+    aa = a->move->accel;
+    ma = a->move->mass;
+    if (ma == 0x1000) {
+        pa = va;
+    } else {
+        pa.vx = EGSMathFIXMul(va.vx, ma);
+        pa.vy = EGSMathFIXMul(va.vy, ma);
+        pa.vz = EGSMathFIXMul(va.vz, ma);
+    }
+    if (b != 0 && b->move != 0) {
+        vb = b->move->vel;
+        ab = b->move->accel;
+        rel->vx = va.vx - vb.vx;
+        rel->vy = va.vy - vb.vy;
+        rel->vz = va.vz - vb.vz;
+        mb = b->move->mass;
+        if (mb > 0) {
+            if (mb == 0x1000) {
+                pb = vb;
+            } else {
+                pb.vx = EGSMathFIXMul(vb.vx, mb);
+                pb.vy = EGSMathFIXMul(vb.vy, mb);
+                pb.vz = EGSMathFIXMul(vb.vz, mb);
+            }
+            sum.vx = pa.vx + pb.vx;
+            sum.vy = pa.vy + pb.vy;
+            sum.vz = pa.vz + pb.vz;
+            ratio = EGSMathFIXDiv(ma, ma + mb);
+            vc.vx = EGSMathFIXMul(sum.vx, ratio);
+            vc.vy = EGSMathFIXMul(sum.vy, ratio);
+            vc.vz = EGSMathFIXMul(sum.vz, ratio);
+        } else if (ma == 0x1000) {
+            vc = vb;
+        } else {
+            vc.vx = EGSMathFIXMul(vb.vx, ma);
+            vc.vy = EGSMathFIXMul(vb.vy, ma);
+            vc.vz = EGSMathFIXMul(vb.vz, ma);
+        }
+    } else {
+        ab.vx = 0;
+        ab.vy = 0;
+        ab.vz = 0;
+        *rel = va;
+        vc.vx = 0;
+        vc.vy = 0;
+        vc.vz = 0;
+    }
+    dv.vx = vc.vx - pa.vx;
+    dv.vy = vc.vy - pa.vy;
+    dv.vz = vc.vz - pa.vz;
+    if (ma == 0x1000) {
+        *out = aa;
+    } else {
+        out->vx = EGSMathFIXMul(aa.vx, ma);
+        out->vy = EGSMathFIXMul(aa.vy, ma);
+        out->vz = EGSMathFIXMul(aa.vz, ma);
+    }
+    out->vx -= dv.vx;
+    out->vy -= dv.vy;
+    out->vz -= dv.vz;
+    return 1;
+#undef a
+#undef b
+#undef rel
+#undef out
+}
+#endif
+
+/* 0x8007265C: sub_8007265C (counterpart of the prototype collision.c func_800721EC, the detector drive; unnamed in SIPHON.MAP). For the detector the object stands on: builds the drive force from the object's facing (or copies the stored drive when not attached), derives the velocity by the mass, adds the floor detector's next and current velocity on the unlocked axes (projected on the facing or its right when one axis is locked), clamps upward components, and in pure strafe removes the camera-right component of both. Retail adds the attached test (info+28) and reads the axis locks from info+29..31. FORCED (shaping_local, duplicate_alias): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_8007265C(uint8_t *gobjPtr, void *det, void *velPtr, void *outPtr)
+{
+    typedef struct SfDmVec {
+        int32_t vx, vy, vz, pad;
+    } SfDmVec;
+    typedef struct SfDmDet {
+        uint8_t pad00[92];
+        SfDmVec curVel;
+        uint8_t pad6C[48];
+        SfDmVec nextVel;
+    } SfDmDet;
+    typedef struct SfDmInfo {
+        uint8_t pad00[12];
+        SfDmVec drive;
+        uint8_t attached;
+        int8_t lock[3];
+        uint8_t pad20[4];
+        SfDmDet *floor;
+    } SfDmInfo;
+    typedef struct SfDmMove {
+        uint8_t pad00[260];
+        int32_t mass;
+        uint8_t pad108[152];
+        SfDmInfo *coll;
+    } SfDmMove;
+    typedef struct SfDmFrame {
+        int16_t m[3][3];
+    } SfDmFrame;
+    typedef struct SfDmAnim {
+        uint8_t pad00[12];
+        SfDmFrame *frame;
+    } SfDmAnim;
+    typedef struct SfDmGobj {
+        uint8_t pad00[8];
+        SfDmAnim *anim;
+        SfDmMove *move;
+    } SfDmGobj;
+    typedef struct SfDmMatrix {
+        int16_t m[3][3];
+        int16_t pad;
+        int32_t t[3];
+    } SfDmMatrix;
+    extern SfDmMatrix ***sfDmCamera __asm__("gCamera");
+    extern uint8_t sfDmPureStrafe(uint8_t *gobj) __asm__("JoystickGobjIsInPureStrafe");
+#define obj ((SfDmGobj *)gobjPtr)
+#define vel ((SfDmVec *)velPtr)
+#define out ((SfDmVec *)outPtr)
+#define SF_DM_DOT(a, b) (EGSMathFIXMul((a).vx, (b).vx) + EGSMathFIXMul((a).vy, (b).vy) + EGSMathFIXMul((a).vz, (b).vz))
+#define SF_DM_CAM (**sfDmCamera)
+    SfDmVec fwd;
+    SfDmVec right;
+    SfDmVec t;
+    SfDmVec g;
+    int8_t free[3];
+    int32_t mass;
+    SfDmInfo *info;
+
+    /* FORCED: (1) d1..d6 have their addresses taken ((void)&dN) so that each dot product lives in its own stack
+       slot (sp+88..100, 168/172) and is reloaded through $5 around the EGSMathFIXMul calls, as in retail and the
+       prototype func_800721EC; (2) the second multiplier of each drive term is read through a const view of info,
+       which lets the t.vx store sink past that load into the call's delay slot as retail schedules it. Without them
+       the best natural result is 94/586 words (size 2,320). */
+    mass = obj->move->mass;
+    info = obj->move->coll;
+    vel->vx = 0;
+    vel->vy = 0;
+    vel->vz = 0;
+    out->vx = 0;
+    out->vy = 0;
+    out->vz = 0;
+    if (det == info->floor) {
+        fwd.vx = obj->anim->frame->m[0][2];
+        fwd.vy = obj->anim->frame->m[1][2];
+        fwd.vz = obj->anim->frame->m[2][2];
+        fwd.vy = -fwd.vy;
+        right.vx = fwd.vz;
+        right.vy = 0;
+        right.vz = -fwd.vx;
+        if (info->attached) {
+            if (info->drive.vx != 0) {
+                t.vx = EGSMathFIXMul(right.vx, info->drive.vx);
+                t.vy = EGSMathFIXMul(right.vy, ((const SfDmInfo *)info)->drive.vx);
+                t.vz = EGSMathFIXMul(right.vz, info->drive.vx);
+                out->vx += t.vx;
+                out->vy += t.vy;
+                out->vz += t.vz;
+            }
+            if (info->drive.vz != 0) {
+                t.vx = EGSMathFIXMul(fwd.vx, info->drive.vz);
+                t.vy = EGSMathFIXMul(fwd.vy, ((const SfDmInfo *)info)->drive.vz);
+                t.vz = EGSMathFIXMul(fwd.vz, info->drive.vz);
+                out->vx += t.vx;
+                out->vy += t.vy;
+                out->vz += t.vz;
+            }
+            out->vy += info->drive.vy;
+        } else {
+            *out = info->drive;
+        }
+        *vel = *out;
+        if (mass != 0x1000 && mass != 0) {
+            vel->vx = EGSMathFIXDiv(vel->vx, mass);
+            vel->vy = EGSMathFIXDiv(vel->vy, mass);
+            vel->vz = EGSMathFIXDiv(vel->vz, mass);
+        }
+        free[0] = info->lock[0] == 0;
+        free[1] = info->lock[1] == 0;
+        free[2] = info->lock[2] == 0;
+        if (free[0] || free[1] || free[2]) {
+            g = info->floor->nextVel;
+            if (free[0]) {
+                if (free[2]) {
+                    out->vx += g.vx;
+                    out->vz += g.vz;
+                } else {
+                    int32_t d1;
+
+                    (void)&d1;
+                    d1 = SF_DM_DOT(g, right);
+                    t.vx = EGSMathFIXMul(right.vx, d1);
+                    t.vy = EGSMathFIXMul(right.vy, d1);
+                    t.vz = EGSMathFIXMul(right.vz, d1);
+                    out->vx += t.vx;
+                    out->vy += t.vy;
+                    out->vz += t.vz;
+                }
+            } else {
+                int32_t d2;
+
+                (void)&d2;
+                d2 = SF_DM_DOT(g, fwd);
+                t.vx = EGSMathFIXMul(fwd.vx, d2);
+                t.vy = EGSMathFIXMul(fwd.vy, d2);
+                t.vz = EGSMathFIXMul(fwd.vz, d2);
+                out->vx += t.vx;
+                out->vy += t.vy;
+                out->vz += t.vz;
+            }
+            if (free[1]) {
+                out->vy += g.vy;
+            }
+            if (mass != 0x1000 && mass != 0) {
+                out->vx = EGSMathFIXMul(out->vx, mass);
+                out->vy = EGSMathFIXMul(out->vy, mass);
+                out->vz = EGSMathFIXMul(out->vz, mass);
+            }
+            if (out->vy <= 0) {
+                out->vy = 0;
+            }
+            g = info->floor->curVel;
+            if (free[0]) {
+                if (free[2]) {
+                    vel->vx += g.vx;
+                    vel->vz += g.vz;
+                } else {
+                    int32_t d3;
+
+                    (void)&d3;
+                    d3 = SF_DM_DOT(g, right);
+                    t.vx = EGSMathFIXMul(right.vx, d3);
+                    t.vy = EGSMathFIXMul(right.vy, d3);
+                    t.vz = EGSMathFIXMul(right.vz, d3);
+                    vel->vx += t.vx;
+                    vel->vy += t.vy;
+                    vel->vz += t.vz;
+                }
+            } else {
+                int32_t d4;
+
+                (void)&d4;
+                d4 = SF_DM_DOT(g, fwd);
+                t.vx = EGSMathFIXMul(fwd.vx, d4);
+                t.vy = EGSMathFIXMul(fwd.vy, d4);
+                t.vz = EGSMathFIXMul(fwd.vz, d4);
+                vel->vx += t.vx;
+                vel->vy += t.vy;
+                vel->vz += t.vz;
+            }
+            if (free[1]) {
+                vel->vy += g.vy;
+            }
+            if (vel->vy <= 0) {
+                vel->vy = 0;
+            }
+        }
+    }
+    if (sfDmPureStrafe(gobjPtr)) {
+        SfDmVec axis;
+        SfDmVec proj;
+        SfDmMatrix cam;
+        int32_t d5;
+        int32_t d6;
+
+        (void)&d5;
+        (void)&d6;
+        cam.m[0][0] = SF_DM_CAM->m[0][0];
+        cam.m[0][1] = -SF_DM_CAM->m[0][1];
+        cam.m[0][2] = SF_DM_CAM->m[0][2];
+        cam.m[1][0] = -SF_DM_CAM->m[1][0];
+        cam.m[1][1] = SF_DM_CAM->m[1][1];
+        cam.m[1][2] = -SF_DM_CAM->m[1][2];
+        cam.m[2][0] = SF_DM_CAM->m[2][0];
+        cam.m[2][1] = -SF_DM_CAM->m[2][1];
+        cam.m[2][2] = SF_DM_CAM->m[2][2];
+        proj.vx = cam.m[0][0];
+        proj.vy = cam.m[1][0];
+        proj.vz = cam.m[2][0];
+        axis.vx = -proj.vz;
+        axis.vy = 0;
+        axis.vz = proj.vx;
+        d5 = SF_DM_DOT(*out, axis);
+        proj.vx = EGSMathFIXMul(axis.vx, d5);
+        proj.vy = EGSMathFIXMul(axis.vy, d5);
+        proj.vz = EGSMathFIXMul(axis.vz, d5);
+        out->vx -= proj.vx;
+        out->vy -= proj.vy;
+        out->vz -= proj.vz;
+        d6 = SF_DM_DOT(*vel, axis);
+        proj.vx = EGSMathFIXMul(axis.vx, d6);
+        proj.vy = EGSMathFIXMul(axis.vy, d6);
+        proj.vz = EGSMathFIXMul(axis.vz, d6);
+        vel->vx -= proj.vx;
+        vel->vy -= proj.vy;
+        vel->vz -= proj.vz;
+    }
+    return 1;
+#undef obj
+#undef vel
+#undef out
+#undef SF_DM_DOT
+#undef SF_DM_CAM
+}
+#endif

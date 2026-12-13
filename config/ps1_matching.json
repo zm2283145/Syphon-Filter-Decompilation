@@ -17497,6 +17497,36 @@
       "forced_match": [
         "shaping_local"
       ]
+    },
+    {
+      "name": "sub_80072274",
+      "address": "0x80072274",
+      "size": 1000,
+      "target_sha256": "aae2ca60e987a322dd31abbe4de1386f39cefc283584076bc4203f4bc3ceb7f6",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "forced_match": [
+        "shaping_local"
+      ]
+    },
+    {
+      "name": "sub_8007265C",
+      "address": "0x8007265C",
+      "size": 2344,
+      "target_sha256": "305018d4e3dfab03ba6b8b284bb7d5c48e443e5fd0fd92aee194bac210c645e0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCamera"
+      ],
+      "forced_match": [
+        "shaping_local",
+        "duplicate_alias"
+      ]
     }
   ],
   "external_functions": [
@@ -19453,14 +19483,6 @@
     {
       "name": "ApplyRotMatrix",
       "address": "0x800EAF54"
-    },
-    {
-      "name": "sub_80072274",
-      "address": "0x80072274"
-    },
-    {
-      "name": "sub_8007265C",
-      "address": "0x8007265C"
     },
     {
       "name": "sub_8007159C",
