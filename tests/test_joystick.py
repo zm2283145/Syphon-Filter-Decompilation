@@ -16,10 +16,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from compare_builds import exe_info
 from mips_leaf import execute
+from matching_config import read_config
 
 MANIFEST = json.loads((ROOT / 'config/recovered_functions.json').read_text())
 FUNCTIONS = {f['name']: f for f in MANIFEST['functions']}
-MATCHING = json.loads((ROOT / 'config/ps1_matching.json').read_text())
+MATCHING = read_config(ROOT / 'config/ps1_matching.json')
 ENTRIES = ['GameSysJoystickSetMode', 'sub_8001C838', 'GameCameraSetModeDefault',
            'GameCameraActivate', 'GameCameraActivateAndDisplay',
            'GameSysJoystickGetMode', 'GameCameraGetMode', 'GameCameraGetAction']

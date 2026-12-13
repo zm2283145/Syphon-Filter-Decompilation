@@ -2914,6 +2914,15 @@ C, narrow-data tooling proposal or regional-storage changes are included.
 All six regional report JSONs are byte-identical to the prior publication;
 only their build/provenance source fingerprints are regenerated.
 
+## Where MAIN global symbol bindings live
+
+The MAIN `global_symbols` list is kept in `config/ps1_matching_globals.json`
+(`{"global_symbols": [...]}`), named from `config/ps1_matching.json` by
+`global_symbols_inventory`, so the hand-maintained configuration stays below
+check_repo's 1 MiB limit. Read the configuration through
+`tools/matching_config.py` `read_config` (or `matching.load_config`), which
+expands the list inline; add new data bindings to the globals file.
+
 ## Explicit narrow original-data bindings
 
 `global_symbols` entries may declare `access_width` as the JSON integer1,2 or4.

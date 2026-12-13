@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from bytematch import source_digest
 from elf32 import function_bytes, read_elf, write_text_elf
 from inventory_functions import imported_entries
+from matching_config import read_config
 from matching import check_report, compiler_flags_for, coverage, function_spans, linker_script, rodata_status, sha
 
 
@@ -233,7 +234,7 @@ def test_multiple_elf_symbols_preserve_unmatched_entry_offsets(tmp_path):
 
 
 def test_dispatch_loads_and_stack_prologues_share_one_entry():
-    config = json.loads((ROOT / 'config/ps1_matching.json').read_text())
+    config = read_config(ROOT / 'config/ps1_matching.json')
     entries = imported_entries(ROOT, 0x80017D78, 0x80066D74)
     spans = function_spans(config)
     for start, end, name in [
@@ -254,7 +255,7 @@ def test_dispatch_loads_and_stack_prologues_share_one_entry():
 
 
 def test_movie_and_instruction_callback_bindings_are_distinct():
-    config = json.loads((ROOT / 'config/ps1_matching.json').read_text())
+    config = read_config(ROOT / 'config/ps1_matching.json')
     routines = {r['address']: r for r in config['functions']}
     globals_by_name = {r['name']: r for r in config['global_symbols']}
     assert 'prototype' not in routines['0x8001746C']
@@ -303,7 +304,7 @@ def test_actual_report_cannot_promote_unknown_code_or_drop_denominator():
     directory = ROOT / 'config/progress/SCUS_942.40_MAIN'
     report = json.loads((directory / 'report.json').read_text())
     ledger = json.loads((directory / 'build.json').read_text())
-    config = json.loads((ROOT / 'config/ps1_matching.json').read_text())
+    config = read_config(ROOT / 'config/ps1_matching.json')
     check_report(report, config, ledger)
     reduced = copy.deepcopy(report)
     reduced['measures']['total_code'] = str(int(report['measures']['matched_code']) + 4)
@@ -385,7 +386,7 @@ def test_matching_text_without_matching_generated_table_is_rejected():
     directory = ROOT / 'config/progress/SCUS_942.40_MAIN'
     report = json.loads((directory / 'report.json').read_text())
     ledger = json.loads((directory / 'build.json').read_text())
-    config = json.loads((ROOT / 'config/ps1_matching.json').read_text())
+    config = read_config(ROOT / 'config/ps1_matching.json')
     # Add a required table to a genuinely matching slot without supplying
     # a verified compiler-produced table in the ledger. Text cannot promote it.
     config['functions'][0]['rodata'] = dict(address='0x80008000', size=16, target_sha256='a'*64)

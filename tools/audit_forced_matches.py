@@ -74,7 +74,15 @@ def detect(body):
 
 def inline_asm_uses(body):
     clean = COMMENTS.sub(' ', body)
-    return [m.group(0).strip(' \t\n;{}') for m in INLINE_ASM.finditer(clean)]
+    uses = []
+    for m in INLINE_ASM.finditer(clean):
+        keyword = re.search(r'(?:__asm__|asm)\b', m.group(0))
+        if keyword and not m.group(0).lstrip(' \t\n;{}').startswith('SF_'):
+            template = ASM_TEMPLATE.match(clean, m.start() + keyword.start())
+            if template and is_asm_label(clean, template):
+                continue  # an asm label on its own line after a multi-line declarator
+        uses.append(m.group(0).strip(' \t\n;{}'))
+    return uses
 
 
 # An asm label renames a declared object or function (`extern T x_ __asm__("symbol");`, `register T r asm("$16")`):
@@ -87,11 +95,13 @@ def is_asm_label(text, m):
     """True when the asm template match `m` in `text` is an asm label on a declaration rather than an asm statement."""
     if not ASM_LABEL_NAME.fullmatch(m.group(1)) or re.match(r'\s*\)', text[m.end(1):]) is None:
         return False
-    prefix = re.split(r'[;{}]', text[:m.start()])[-1].strip()
+    prefix = re.split(r'[;{}]', text[:m.start()])[-1]
+    # Preprocessor lines (#ifdef, #define ... with continuations) between statements are not part of the declaration.
+    prefix = re.sub(r'^[ \t]*#(?:[^\n\\]|\\.|\\\n)*$', ' ', prefix, flags=re.M).strip()
     if not prefix or not re.search(r'[\w\])]\Z', prefix) or ':' in prefix:
         return False
     first = re.match(r'\w+', prefix)
-    if first is None or first.group(0) in CONTROL_WORDS or prefix.startswith('#'):
+    if first is None or first.group(0) in CONTROL_WORDS:
         return False
     # `extern T f(args) asm("sym")` is a declarator; `g(x) asm(...)` is not a declaration.
     return ')' not in prefix or first.group(0) in {'extern', 'static'}

@@ -116,6 +116,15 @@ def test_asm_labels_on_declarations_are_not_asm_templates():
             '    extern unsigned char gOtbl_[] __asm__ ("gOtbl");\n    SF_SPAD_STACK_ENTER(); gExeTick_ = 1; CASProcess_(0); SF_SPAD_STACK_LEAVE();\n}')
     assert audit.asm_instructions(body) == []
     assert audit.check_original_inline_asm(row, [(body, '')], 'MAIN') == []
+    # Aliases right after preprocessor lines (#define with continuation, #ifdef) are still declarations.
+    guarded = ('void f(void) {\n    int a;\n#define HALF(v) ((v) >= 0 ? (v) >> 1 \\\n    : -(-(v) >> 1))\n#ifdef SF_PS1_MATCHING\n'
+               '    extern int32_t sfCount[] __asm__("losWindowCount");\n#endif\n    sfCount[0] = HALF(a);\n}')
+    assert audit.asm_instructions(guarded) == []
+    # A label on its own line after a multi-line function declarator is not instruction-emitting inline asm.
+    wrapped = 'void f(void) {\n    extern int g_(int a,\n        int b)\n        __asm__("CanIHaveTheCDPlease");\n    g_(1, 2);\n}'
+    assert audit.inline_asm_uses(wrapped) == []
+    assert audit.check_original_inline_asm(dict(name='f', address='0x80020000', size=64), [(wrapped, '')], 'MAIN') == []
+    assert audit.inline_asm_uses('void f(void) {\n    g();\n    __asm__("nop");\n}')
     # Real asm statements still count, including a lone symbol-like template after a control statement or label.
     for stmt in ['__asm__ volatile("nop");', 'if (x) __asm__("nop");', 'else asm("nop");', 'lbl: __asm__("nop");',
                  'x = 1; __asm__("addiu $2, $2, 1");']:

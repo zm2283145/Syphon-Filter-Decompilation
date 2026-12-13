@@ -15,6 +15,7 @@ import time
 
 from bootstrap_matching import ROOT, bootstrap, linux_run
 from bytematch import source_digest, validate_report
+from matching_config import read_config
 from compare_builds import exe_info
 from elf32 import function_bytes, read_elf, write_text_elf
 from organize_xport import functions
@@ -33,7 +34,7 @@ def load_config(path):
     path = Path(path).resolve()
     if not path.is_relative_to((ROOT / 'config').resolve()) or path.suffix != '.json':
         raise ValueError('Matching configuration must be JSON inside config/')
-    config = json.loads(path.read_text())
+    config = read_config(path)
     if not isinstance(config.get('version'), str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*', config['version']):
         raise ValueError('Invalid matching version identifier')
     return config
