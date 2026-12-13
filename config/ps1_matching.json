@@ -18109,6 +18109,33 @@
       "forced_match": [
         "shaping_local"
       ]
+    },
+    {
+      "name": "sub_80032340",
+      "address": "0x80032340",
+      "size": 1008,
+      "target_sha256": "6d0920686c67e1d068b0f6f69546a7385204a6e91f2cb6c17e2b186de6c06518",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gActivationDistance,gPlayerOffset,gameObjectsInfo,gameObjectsModelInfo,gTaserGobjID,getNPCIndex,SfWord_801169BC,SfByte_80116B7C,gSysInfo,npcList"
+      ]
+    },
+    {
+      "name": "sub_80038098",
+      "address": "0x80038098",
+      "size": 536,
+      "target_sha256": "3c5c5edea09dd8b394e64f2053dd2cec8980f526545f753e5908f3a8111dbb4f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gCASJoystickGobjID"
+      ],
+      "forced_match": [
+        "asm_barrier"
+      ]
     }
   ],
   "external_functions": [
@@ -19473,12 +19500,6 @@
       "identity_evidence": "Prototype SIPHON.MAP name EGSFileRead (prototype 0x800d8e24) for the EGSHogOpenDirectoryOnly call target"
     },
     {
-      "name": "sub_80032340",
-      "address": "0x80032340",
-      "identity_evidence": "Shape-clone port binding: unnamed retail call target",
-      "inferred_type": "unverified dependency"
-    },
-    {
       "name": "sub_8006CB74",
       "address": "0x8006CB74",
       "identity_evidence": "Shape-clone port binding: unnamed retail call target",
@@ -19996,10 +20017,6 @@
       "address": "0x80035D58"
     },
     {
-      "name": "sub_80038098",
-      "address": "0x80038098"
-    },
-    {
       "name": "sub_80036A1C",
       "address": "0x80036A1C"
     },
@@ -20122,6 +20139,14 @@
     {
       "name": "sub_800E9F74",
       "address": "0x800E9F74"
+    },
+    {
+      "name": "__gtdf2",
+      "address": "0x800FF284"
+    },
+    {
+      "name": "sub_80056F8C",
+      "address": "0x80056F8C"
     }
   ],
   "global_pointer": "0x80115C68",

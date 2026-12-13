@@ -409,3 +409,78 @@ int32_t sub_800C973C(uint8_t run, int32_t tick)
     return 0;
 }
 #endif
+
+/* 0x80038098: sub_80038098 (counterpart of the prototype joystick.c func_80038720, static, no MAP name; inventory name kept). Aim-stick state machine: retail keeps the 'still' test (type 5 or 8/9) but no longer uses it (both stick limits are +-0x0A49), tests only camera mode 0 and the CAS action 1/2, steps the turn counter while it stays above -3.0 (double compare) and falls back to state 1 instead of the CAS-flag / state-3 branches. FORCED (1 construct, asm_barrier): an empty asm statement uses 'still' so the dead test survives as in retail (without it gcc deletes the test and the type load: 492 B, 29/134). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/joystick.c, used with the author's permission) as orientation. PS1-only. */
+#ifdef SF_PS1_MATCHING
+void sub_80038098(void *joystick)
+{
+    typedef struct SfJaVec { int32_t vx, vy, vz, pad; } SfJaVec;
+    typedef struct SfJaStick { SfJaVec dir; SfJaVec unit; uint8_t pad20[20]; int32_t turn; uint8_t pad38[4]; } SfJaStick;
+    typedef struct SfJaJoy { uint8_t pad000[100]; SfJaStick sticks[4]; uint8_t pad154[4]; uint32_t prevAimState; uint32_t aimState; uint8_t pad160[4]; int32_t unk164; int32_t unk168; } SfJaJoy;
+    typedef struct SfJaCharMove { uint8_t pad00[60]; int32_t type; } SfJaCharMove;
+    typedef struct SfJaMove { uint8_t pad000[408]; SfJaCharMove *charMove; } SfJaMove;
+    typedef struct SfJaCas { uint8_t pad00[8]; uint8_t active; } SfJaCas;
+    typedef struct SfJaGobj { uint8_t pad00[12]; SfJaMove *move; SfJaCas *cas; } SfJaGobj;
+    typedef struct SfJaInfo { uint8_t pad00[0x34]; SfJaGobj *runtime; uint8_t pad38[20]; } SfJaInfo;
+    extern SfJaInfo *sfInfo_ __asm__("gameObjectsInfo");
+    extern int32_t sfJoyGobjID_ __asm__("gCASJoystickGobjID");
+    extern uint8_t sfCheckMode_(int32_t mode) __asm__("GameCameraCheckMode");
+    SfJaJoy *joy = joystick;
+    int32_t still = 0;
+    uint32_t state = joy->aimState;
+    SfJaGobj *gobj = sfInfo_[sfJoyGobjID_].runtime;
+    SfJaVec v = joy->sticks[3].unit;
+    int32_t type = gobj->move->charMove->type;
+    SfJaStick *aim = &joy->sticks[3];
+    int32_t lowY;
+    int32_t highY;
+    uint32_t next;
+
+    if (type == 5 || (uint32_t)(type - 8) < 2) {
+        still = 1;
+    }
+    __asm__("" : : "r"(still)); /* FORCED: empty asm barrier keeping the dead 'still' test alive (retail computes still into a0 and never reads it; without the barrier the test and the type load are deleted: 492 B, 29/134, local/proto/cand/r15b06.c) */
+    lowY = -0xA49;
+    highY = 0xA49;
+    if (joy->aimState >= 2 && joy->unk168 == 3) {
+        next = 4;
+        if (state == 5) {
+            next = 5;
+        }
+    } else if ((gobj->cas->active != 1 && gobj->cas->active != 2) || !sfCheckMode_(0) || joy->unk164 != 0) {
+        next = 0;
+    } else if (v.vx != 0 || v.vy != 0 || v.vz != 0) {
+        if (state < 2) {
+            if (lowY <= v.vz) {
+                next = 0;
+                goto out;
+            }
+        } else if (highY < v.vz) {
+            next = 0;
+            goto out;
+        }
+        if (state == 1) {
+            aim->turn = -1;
+            next = 2;
+        } else if (state == 2) {
+            if ((double)aim->turn > -3.0) {
+                aim->turn = aim->turn - 1;
+                next = 2;
+            } else {
+                next = 4;
+            }
+        } else if (state == 4) {
+            next = 4;
+        } else {
+            next = 5;
+        }
+    } else if (state == 2) {
+        next = 3;
+    } else {
+        next = 1;
+    }
+out:
+    joy->prevAimState = state;
+    joy->aimState = next;
+}
+#endif
