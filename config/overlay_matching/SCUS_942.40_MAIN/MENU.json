@@ -2006,6 +2006,138 @@
       ]
     },
     {
+      "name": "MenuJoyMapHandleInput",
+      "guest_name": "sf_MenuJoyMapHandleInput",
+      "address": "0x80141e88",
+      "size": 2312,
+      "target_sha256": "20bdcb0d5cde6dec421d2fa7aeabfeb5b1e93c1c1bf49704692f78cc4ed3d6cf",
+      "native_source": "src/recovered/overlay_menu_counterparts.c",
+      "native_body_sha256": "a01c0368d886e23bc8f8f0d4439516a5e0027567271a6ce6635a378d28acd15d",
+      "guest_source": "src/xport/overlays/menu/counterparts.c",
+      "guest_body_sha256": "024669ebad9e84b2e0d95282fdc04f06ce98960453ba24b7b91316ff5bcea669",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_menu_cursor_80145DA4",
+          "address": "0x80145da4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_joy_items_801461C0",
+          "address": "0x801461c0",
+          "size": 168,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_text_8013D634",
+          "address": "0x8013d634",
+          "size": 4,
+          "access_width": 1
+        },
+        {
+          "name": "sf_menu_code_801463D4",
+          "address": "0x801463d4",
+          "size": 9,
+          "access_width": 1
+        },
+        {
+          "name": "sf_menu_codes_801463E0",
+          "address": "0x801463e0",
+          "size": 18,
+          "access_width": 1
+        },
+        {
+          "name": "sf_menu_joystate_801463F4",
+          "address": "0x801463f4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_gButtonStrings_8010BB18",
+          "address": "0x8010bb18",
+          "size": 36,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_code_names_80145D8C",
+          "address": "0x80145d8c",
+          "size": 12,
+          "access_width": 4
+        },
+        {
+          "name": "sf_menu_gJoyMap_8010BAF4",
+          "address": "0x8010baf4",
+          "size": 36,
+          "access_width": 4
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "MenuPopMenu",
+          "address": "0x8013f020"
+        },
+        {
+          "name": "TextReplaceString",
+          "address": "0x80086ea0"
+        },
+        {
+          "name": "MenuMatchCheatCode",
+          "address": "0x80141de0"
+        },
+        {
+          "name": "SysPlaySong",
+          "address": "0x8006bc98"
+        },
+        {
+          "name": "EGSDeviceControllerVibrate",
+          "address": "0x800d85bc"
+        },
+        {
+          "name": "MenuColorToggleText",
+          "address": "0x8013f298"
+        },
+        {
+          "name": "JoystickSetFlightControls",
+          "address": "0x80039708"
+        },
+        {
+          "name": "GameSysJoystickInit",
+          "address": "0x80034a58"
+        },
+        {
+          "name": "MenuSetupJoyMapItems",
+          "address": "0x80144994"
+        },
+        {
+          "name": "MenuMoveJoyMapCursor",
+          "address": "0x80141b9c"
+        },
+        {
+          "name": "TextSetStringIntensity",
+          "address": "0x80086e44"
+        },
+        {
+          "name": "TextStringRect",
+          "address": "0x800864f8"
+        },
+        {
+          "name": "MenuDrawFrame",
+          "address": "0x8013ec20"
+        }
+      ],
+      "rodata": {
+        "address": "0x8013de74",
+        "size": 56,
+        "target_sha256": "750048a74d058bc07d9c9b593b7163f04bb66ef732efbf82bf07c1a67c97c5a1"
+      },
+      "forced_match": [
+        "shaping_local"
+      ]
+    },
+    {
       "name": "MenuLoadWeaponDescriptions",
       "guest_name": "sf_MenuLoadWeaponDescriptions",
       "address": "0x801432f8",

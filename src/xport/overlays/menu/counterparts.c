@@ -3032,3 +3032,228 @@ void sf_MenuRefreshHeading(sint32 first, sint32 second)
         sf_mhead_EGSDebugAssert(1, 0, sf_mhead_file_8013DD84, 1159);
     }
 }
+
+/* MENU 0x80141E88; authored name; prototype counterpart func_8013BBE4 (MrSapps/UnfilteredSyphon menu.c, orientation; retail decides). Joystick-config page input (14-entry jump table 0x8013DE74 on the cursor): button rows 4-12 rebind the pressed button (retail scans 8 buttons and plays the menu sound), rows 0/1 toggle vibration and flight controls, row 2 cycles the preset maps, row 13 is the accept/default/cancel prompt (accept checks that every action is bound, otherwise moves the cursor to the first unbound one) with retail colours and sounds; retail pops the menu on button 4 only. FORCED (shaping_local): see the FORCED comment in the body. */
+void sf_MenuJoyMapHandleInput(uint16 pressed)
+{
+    struct MenuItem { sint32 count; char **strings; uint16 *textIds; };
+#define SF_MJ_TEST(ptr, idx) ({ \
+        uint32 *ptr_ = (uint32 *)(ptr); \
+        uint32 *bits_ = ptr_; \
+        sint32 index_ = (idx); \
+        sint32 word_; \
+        uint32 mask_; \
+        uint32 tag_ = (uint32)bits_ & 3; \
+        if (tag_) { \
+            index_ += tag_ << 3; \
+            bits_ = (uint32 *)((uint32)bits_ & ~3u); \
+        } \
+        word_ = index_ >> 5; \
+        mask_ = 1 << (index_ & 0x1f); \
+        (bits_[word_] & mask_) != 0; \
+    })
+#define SF_MJ_SET(ptr, idx) do { \
+        uint32 *ptr_ = (uint32 *)(ptr); \
+        uint32 *bits_ = ptr_; \
+        sint32 index_ = (idx); \
+        sint32 word_; \
+        uint32 mask_; \
+        uint32 tag_ = (uint32)bits_ & 3; \
+        if (tag_) { \
+            index_ += tag_ << 3; \
+            bits_ = (uint32 *)((uint32)bits_ & ~3u); \
+        } \
+        word_ = index_ >> 5; \
+        mask_ = 1 << (index_ & 0x1f); \
+        bits_[word_] |= mask_; \
+    } while (0)
+    extern sint32 sf_menu_cursor_80145DA4;
+    extern struct MenuItem sf_menu_joy_items_801461C0[14];
+    extern char sf_menu_text_8013D634[];
+    extern uint8 sf_menu_code_801463D4[9];
+    extern uint8 sf_menu_codes_801463E0[2][9];
+    extern uint32 sf_menu_joystate_801463F4;
+    extern char *sf_menu_gButtonStrings_8010BB18[9];
+    extern char *sf_menu_code_names_80145D8C[3];
+    extern sint32 sf_menu_gJoyMap_8010BAF4[9];
+    extern void MenuPopMenu(void);
+    extern uint16 TextReplaceString(uint16 id, char *text);
+    extern uint32 MenuMatchCheatCode(void);
+    extern void SysPlaySong(sint32 song, sint32 channel, sint32 first, sint32 second);
+    extern sint32 EGSDeviceControllerVibrate(sint32 mode, sint32 a, sint32 b);
+    extern void MenuColorToggleText(void *item, sint32 enabled, sint32 frame);
+    extern void JoystickSetFlightControls(sint32 on);
+    extern void GameSysJoystickInit(void);
+    extern void MenuSetupJoyMapItems(void);
+    extern void MenuMoveJoyMapCursor(sint32 cursor);
+    extern void TextSetStringIntensity(uint16 text, sint32 r, sint32 g, sint32 b);
+    extern sint16 *TextStringRect(uint16 text, sint32 a);
+    struct MenuItem *item = &sf_menu_joy_items_801461C0[sf_menu_cursor_80145DA4];
+    uint32 used;
+    /* FORCED: shaping_local - usedp/usedp2 are set to &used inside the two used-mask loops so the address is a per-iteration pointer copy that loop.c hoists, as retail's (move v1,a1 / move a0,a1: the prototype's BitSet/BitTest were inlined functions whose pointer parameter is copied each call; overlay rows cannot supply a helper, FOR-PUBLISHER 30). Best natural (&used passed directly): 2300/2312 bytes. */
+    uint32 *usedp;
+    uint32 *usedp2;
+    sint32 i;
+    uint32 n;
+    sint32 action;
+
+    if (sf_menu_cursor_80145DA4 < 4) {
+        if (SF_MJ_TEST(&pressed, 4)) {
+            MenuPopMenu();
+            return;
+        }
+    }
+    switch (sf_menu_cursor_80145DA4) {
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+        action = sf_menu_cursor_80145DA4 - 4;
+        for (i = 0; i < 8; i++) {
+            if (SF_MJ_TEST(&pressed, i)) {
+                uint8 old = sf_menu_code_801463D4[i];
+                sint32 j;
+
+                if (old != action && old != 0xFF) {
+                    sf_menu_joy_items_801461C0[old + 4].textIds[1] =
+                        TextReplaceString(sf_menu_joy_items_801461C0[old + 4].textIds[1], sf_menu_text_8013D634);
+                }
+                for (j = 0; j < 9; j++) {
+                    if (sf_menu_code_801463D4[j] == action) {
+                        sf_menu_code_801463D4[j] = 0xFF;
+                    }
+                }
+                sf_menu_code_801463D4[i] = action;
+                item->textIds[1] = TextReplaceString(item->textIds[1], sf_menu_gButtonStrings_8010BB18[i]);
+                item = &sf_menu_joy_items_801461C0[2];
+                item->textIds[1] = TextReplaceString(item->textIds[1], sf_menu_code_names_80145D8C[MenuMatchCheatCode()]);
+                SysPlaySong(5, 2, 0, 0);
+            }
+        }
+        sf_menu_joystate_801463F4 = 0;
+        break;
+    case 0:
+        if (SF_MJ_TEST(&pressed, 13)) {
+            EGSDeviceControllerVibrate(4, 0, 0);
+            MenuColorToggleText(item, 0, 1);
+            SysPlaySong(5, 2, 0, 0);
+        } else if (SF_MJ_TEST(&pressed, 15)) {
+            EGSDeviceControllerVibrate(3, 0, 0);
+            MenuColorToggleText(item, 1, 1);
+            SysPlaySong(5, 2, 0, 0);
+        }
+        sf_menu_joystate_801463F4 = 0;
+        break;
+    case 1:
+        if (SF_MJ_TEST(&pressed, 13)) {
+            JoystickSetFlightControls(0);
+            MenuColorToggleText(item, 0, 1);
+            SysPlaySong(5, 2, 0, 0);
+        } else if (SF_MJ_TEST(&pressed, 15)) {
+            JoystickSetFlightControls(1);
+            MenuColorToggleText(item, 1, 1);
+            SysPlaySong(5, 2, 0, 0);
+        }
+        sf_menu_joystate_801463F4 = 0;
+        break;
+    case 2:
+        sf_menu_joystate_801463F4 = 0;
+        n = MenuMatchCheatCode();
+        if (SF_MJ_TEST(&pressed, 13)) {
+            n++;
+        }
+        if (SF_MJ_TEST(&pressed, 15)) {
+            n--;
+        }
+        if (n < 2) {
+            for (i = 0; i < 9; i++) {
+                sf_menu_gJoyMap_8010BAF4[i] = sf_menu_codes_801463E0[n][i];
+            }
+            GameSysJoystickInit();
+            MenuSetupJoyMapItems();
+        }
+        break;
+    case 13:
+        if (SF_MJ_TEST(&pressed, 6)) {
+            switch (sf_menu_joystate_801463F4) {
+            case 2:
+                for (i = 0; i < 9; i++) {
+                    sf_menu_gJoyMap_8010BAF4[i] = sf_menu_codes_801463E0[0][i];
+                }
+                MenuSetupJoyMapItems();
+                break;
+            case 1:
+                used = 0;
+                for (i = 0; i < 9; i++) {
+                    if (sf_menu_code_801463D4[i] != 0xFF) {
+                        usedp = &used;
+                        SF_MJ_SET(usedp, sf_menu_code_801463D4[i]);
+                    }
+                }
+                for (i = 0; i < 9; i++) {
+                    usedp2 = &used;
+                    if (!SF_MJ_TEST(usedp2, i)) {
+                        break;
+                    }
+                }
+                if (i == 9) {
+                    for (i = 0; i < 9; i++) {
+                        sf_menu_gJoyMap_8010BAF4[i] = sf_menu_code_801463D4[i];
+                    }
+                    GameSysJoystickInit();
+                    MenuPopMenu();
+                } else {
+                    MenuMoveJoyMapCursor(i + 4);
+                }
+                break;
+            case 0:
+                MenuSetupJoyMapItems();
+                MenuMoveJoyMapCursor(2);
+                break;
+            }
+            break;
+        }
+        if (SF_MJ_TEST(&pressed, 13)) {
+            switch (sf_menu_joystate_801463F4) {
+            case 0:
+                sf_menu_joystate_801463F4 = 1;
+                TextSetStringIntensity(item->textIds[0], 110, 130, 200);
+                TextSetStringIntensity(item->textIds[1], 140, 240, 140);
+                SysPlaySong(5, 2, 0, 0);
+                break;
+            case 1:
+                sf_menu_joystate_801463F4 = 2;
+                TextSetStringIntensity(item->textIds[1], 110, 130, 200);
+                TextSetStringIntensity(item->textIds[2], 240, 140, 140);
+                SysPlaySong(5, 2, 0, 0);
+                break;
+            }
+        } else if (SF_MJ_TEST(&pressed, 15)) {
+            switch (sf_menu_joystate_801463F4) {
+            case 1:
+                sf_menu_joystate_801463F4 = 0;
+                TextSetStringIntensity(item->textIds[0], 240, 140, 140);
+                TextSetStringIntensity(item->textIds[1], 110, 130, 200);
+                SysPlaySong(5, 2, 0, 0);
+                break;
+            case 2:
+                sf_menu_joystate_801463F4 = 1;
+                TextSetStringIntensity(item->textIds[1], 140, 240, 140);
+                TextSetStringIntensity(item->textIds[2], 110, 130, 200);
+                SysPlaySong(5, 2, 0, 0);
+                break;
+            }
+        }
+        MenuDrawFrame(TextStringRect(item->textIds[sf_menu_joystate_801463F4], 0));
+        break;
+    case 3:
+        break;
+    }
+#undef SF_MJ_TEST
+#undef SF_MJ_SET
+}
