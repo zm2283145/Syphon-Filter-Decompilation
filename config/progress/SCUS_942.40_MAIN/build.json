@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "bf937508edf85ccc80d417df5dda1b733372bbf09c5dbe7a810d8c2526c9c17e",
+  "source_digest": "25204e5fc8772cbfef23a4b6851c881a0bf993d2949ee4426d39a971eac1ad93",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -24813,12 +24813,12 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "bf937508edf85ccc80d417df5dda1b733372bbf09c5dbe7a810d8c2526c9c17e",
+    "source_digest": "25204e5fc8772cbfef23a4b6851c881a0bf993d2949ee4426d39a971eac1ad93",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "78ef8caefbac9dee9a7c8a6b416a37ea033476be16f551216c0945550865a6a9",
+      "inventory_sha256": "4c76a90aa3546175000d76a8d9cd30a44b2fc8996b9b1f8cf332004096bf540a",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -45583,6 +45583,95 @@
               ]
             },
             {
+              "name": "TitleCardResult",
+              "guest_name": "sf_TitleCardResult",
+              "address": "0x80148070",
+              "size": 448,
+              "target_sha256": "cee4096a19c4a22f4160d8f8e62252f4d5d142ff09552e27e1865011864b3f21",
+              "native_source": "src/recovered/overlay_title_counterparts.c",
+              "native_body_sha256": "f52afa5b44d62b3c15df3749bd1c88cf21aa17d2a543724da9361cfa4c5a8cc2",
+              "guest_source": "src/xport/overlays/title/counterparts.c",
+              "guest_body_sha256": "967b4aad497e809fca2ffc5766c9696859999e1598d8153a2aaf092b05df1097",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_tcres_done_8014A814",
+                  "address": "0x8014a814",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_tcres_total_8014A816",
+                  "address": "0x8014a816",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_tcres_state_8014A818",
+                  "address": "0x8014a818",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_tcres_success_8014A8F4",
+                  "address": "0x8014a8f4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_tcres_failed_8014A8F8",
+                  "address": "0x8014a8f8",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_tcres_messages_8014A484",
+                  "address": "0x8014a484",
+                  "size": 32,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "TitleRunCardOp",
+                  "address": "0x80148230"
+                },
+                {
+                  "name": "TitleShowMessage",
+                  "address": "0x80147c34"
+                },
+                {
+                  "name": "TitleResetState",
+                  "address": "0x80147c08"
+                },
+                {
+                  "name": "TitleFormatCardConfirm",
+                  "address": "0x80147d78"
+                },
+                {
+                  "name": "TitleCreateCardFileConfirm",
+                  "address": "0x80147e00"
+                }
+              ],
+              "rodata": {
+                "address": "0x80146d24",
+                "size": 60,
+                "target_sha256": "8730465ed37811782a34111fa257bdbf51fd655e3f653e5828f3c94101514136",
+                "unowned_alignment_pad": {
+                  "bytes": 4,
+                  "reason": "The 14 destinations of the two 7-entry tables end at 60 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump tables."
+                },
+                "interior_alignment_pads": [
+                  {
+                    "offset": 28,
+                    "reason": "GCC 8-aligns the second 7-entry jump table (0x80146D44): the zero word at 0x80146D40 after the first table (0x80146D24) is alignment fill, not a destination."
+                  }
+                ]
+              }
+            },
+            {
               "name": "TitleRunCardOp",
               "guest_name": "sf_TitleRunCardOp",
               "address": "0x80148230",
@@ -57164,7 +57253,7 @@
       },
       "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
       "worker": {
-        "overlay_matching.py": "4a86d10d8f0aa5e7ed09b0cb667b5e55ab5b101ea68378012cec27c1524f580f",
+        "overlay_matching.py": "b5376a938af87bccc9c249fe0d37d80d8c10e0d3f9907f32b8993c8643123cf2",
         "matching.py": "b790210470dbff88137065d894035f40ef2264c4f3bd9ccdde8fc083b7cfa5af",
         "matching_cache.py": "2fe72a14c102cabbc36b9fd018f8c54592f9752682d3e45a592bedaf21853fca",
         "elf32.py": "9d7b9609bd332f61aceaf1bcf42b4a312b2a4837a5723bc0848b96f3820b9b2c",
@@ -80919,6 +81008,96 @@
           "linked_artifact_sha256": "4a32f2fd9fa0d2751fe375b35122ab3ca28548d76e0dde3cef4709c83786efec",
           "base_artifact": "local/build/ps1/overlay-matching/TITLE/TitleSetupCardScreen/guest/base.elf",
           "base_artifact_sha256": "9be8f867db33e354294a8f92fb86c81910b4f7943fb6094ecae0952d9bded23d"
+        },
+        "exact": true
+      },
+      {
+        "unit": "TITLE",
+        "name": "TitleCardResult",
+        "address": "0x80148070",
+        "size": 448,
+        "target_sha256": "cee4096a19c4a22f4160d8f8e62252f4d5d142ff09552e27e1865011864b3f21",
+        "native": {
+          "symbol": "TitleCardResult",
+          "source": "src/recovered/overlay_title_counterparts.c",
+          "body_sha256": "f52afa5b44d62b3c15df3749bd1c88cf21aa17d2a543724da9361cfa4c5a8cc2",
+          "header": "include/sf/overlay_title_us.h",
+          "header_sha256": "89bd18be938ba4dcdc5e4a9acaad446c93a1459416b1a6bbbfcd2bb41809b36d",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 448,
+          "compiled_sha256": "cee4096a19c4a22f4160d8f8e62252f4d5d142ff09552e27e1865011864b3f21",
+          "exact": true,
+          "preprocessed_sha256": "e846c86f1259ef9c2ae682bb32baaeb02981a2c5de6c54a0f79e4422eb828721",
+          "linker_sha256": "7419ff09c3047fb5c601531263131e20c1e78278a4db44460ad24bbb58f3aef8",
+          "linked_artifact": "local/build/ps1/overlay-matching/TITLE/TitleCardResult/native/function.elf",
+          "linked_artifact_sha256": "883719c4b84c47b0e536dd0ea5af73fa7d3c13bcc73162156db016022b029d5d",
+          "base_artifact": "local/build/ps1/overlay-matching/TITLE/TitleCardResult/native/base.elf",
+          "base_artifact_sha256": "c818e87711cf51a6a00b86ddc4a0aee01bf1770a1cadc4fe084414648d428b06",
+          "rodata": {
+            "address": "0x80146d24",
+            "target_size": 60,
+            "compiled_address": "0x80146D24",
+            "compiled_size": 64,
+            "compiled_sha256": "8730465ed37811782a34111fa257bdbf51fd655e3f653e5828f3c94101514136",
+            "exact": true,
+            "unowned_alignment_pad": 4
+          }
+        },
+        "guest": {
+          "symbol": "sf_TitleCardResult",
+          "source": "src/xport/overlays/title/counterparts.c",
+          "body_sha256": "967b4aad497e809fca2ffc5766c9696859999e1598d8153a2aaf092b05df1097",
+          "header": "include/sf/overlay_title_us.h",
+          "header_sha256": "89bd18be938ba4dcdc5e4a9acaad446c93a1459416b1a6bbbfcd2bb41809b36d",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 448,
+          "compiled_sha256": "cee4096a19c4a22f4160d8f8e62252f4d5d142ff09552e27e1865011864b3f21",
+          "exact": true,
+          "preprocessed_sha256": "6fc0a900990de297690c8046540f471d1999296aa8211ef3094e61697d2ad1f2",
+          "linker_sha256": "7419ff09c3047fb5c601531263131e20c1e78278a4db44460ad24bbb58f3aef8",
+          "linked_artifact": "local/build/ps1/overlay-matching/TITLE/TitleCardResult/guest/function.elf",
+          "linked_artifact_sha256": "77e645e1e5073bb7688f876ba3d5285eff1f51c22ebba6647bbca25011258ec9",
+          "base_artifact": "local/build/ps1/overlay-matching/TITLE/TitleCardResult/guest/base.elf",
+          "base_artifact_sha256": "2e19d8e552592e08129893181b6ae6212b5e2b9f41264b6819bfd1c4378096ba",
+          "rodata": {
+            "address": "0x80146d24",
+            "target_size": 60,
+            "compiled_address": "0x80146D24",
+            "compiled_size": 64,
+            "compiled_sha256": "8730465ed37811782a34111fa257bdbf51fd655e3f653e5828f3c94101514136",
+            "exact": true,
+            "unowned_alignment_pad": 4
+          }
         },
         "exact": true
       },
