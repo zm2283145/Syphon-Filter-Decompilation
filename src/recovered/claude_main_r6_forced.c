@@ -226,3 +226,183 @@ void sub_800BF2A0(int16_t revType, int16_t revDepth)
 #undef gVab
 }
 #endif
+
+/* 0x800C12E4: SetSoundVol (prototype MAP name, shape 0.988; UnfilteredSyphon snddrv.c). Sets the volume of a bank sound: groups recurse over their idle members, one-shot/voiced sounds store it, looping sounds either apply it at once (GetVolumesFromPan = sub_800C34C0, SetLoopingVolume) or schedule a SoundEvent fade (mode 3 rescales a fade in progress), and SEQ/SEP sounds set a libsnd crescendo scaled by the master volume table, unless the sequence slot is 99 (retail-only test). -3 fades out and stops. Parameters are signed halfwords (main_b.h corrected in a separate commit). --expand-div for the checked divisions. FORCED (block_barrier): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in. */
+#ifdef SF_PS1_MATCHING
+void SetSoundVol(uint32_t blockPtr, int16_t snd, int16_t vol, int16_t time, int16_t mode)
+{
+    /* FORCED: the two stop-event stores in the SEQ arm sit in a do { } while (0) block (upstream draft form). Its loop
+       notes raise the weight of ev's references so that ev, i and the entry pointer take s0/s1/s2 as in retail. The
+       natural form (and 20 natural variants: declaration orders, store order, NULL/0, comparison forms) reaches
+       330/385 words, size exact, differing only in that register assignment. */
+    typedef struct SfSvEntry {
+        uint16_t flags;
+        uint8_t vab;
+        uint8_t seq;
+        int8_t sepNum;
+        uint8_t prog;
+        uint8_t firstTone;
+        uint8_t tone;
+        uint8_t note;
+        uint8_t vol;
+        int16_t pan;
+        uint8_t defVol;
+        uint8_t unk0D;
+        int16_t defPan;
+        int8_t numVoices;
+        uint8_t playTone;
+        uint8_t unk12;
+        uint8_t unk13;
+        int32_t voices;
+    } SfSvEntry;
+    typedef struct SfSvBlock {
+        int32_t id;
+        SfSvEntry *sounds;
+        int32_t vabId;
+        uint32_t numSounds;
+    } SfSvBlock;
+    typedef struct SfSvEvent {
+        int16_t kind;
+        int16_t id;
+        void *block;
+        uint16_t unk08;
+        int16_t step;
+        uint16_t unk0C;
+        int16_t unk0E;
+        int16_t value;
+        int16_t unk12;
+        int16_t unk14;
+    } SfSvEvent;
+    extern int16_t gLoopsPaused;
+    extern int16_t SfHalf_80116858[];
+    extern void SsSeqSetCrescendo(int16_t seq, int16_t vol, int32_t time);
+    extern void SsSepSetCrescendo(int16_t seq, int16_t sep, int16_t vol, int32_t time);
+#define block ((SfSvBlock *)(uintptr_t)blockPtr)
+#define abs(x) __builtin_abs(x)
+    SfSvEntry *sounds;
+    SfSvEvent *ev = 0;
+    int16_t left, right;
+    int16_t diff;
+    int16_t stop;
+    int16_t d;
+    int16_t i;
+    int32_t type;
+    int32_t master;
+    int32_t newVol, oldVol;
+
+    if (snd != -1 && (uint8_t)block->numSounds - 1 >= snd) {
+        sounds = block->sounds;
+        if (vol == -1) {
+            vol = sounds[snd].defVol;
+        }
+        stop = (vol == -3);
+        if (stop) {
+            vol = 0;
+        }
+        type = sounds[snd].flags & 0x1F;
+        if (type == 11) {
+            for (i = 0; i < sounds[snd].prog; i++) {
+                if (sounds[i + snd + 1].numVoices == -1) {
+                    SetSoundVol(blockPtr, snd + (int16_t)(i + 1), vol, 0, 2);
+                }
+            }
+            return;
+        }
+        switch (type) {
+        case 0:
+        case 14:
+            sounds[snd].vol = vol;
+            break;
+        case 1:
+            gLoopsPaused = 0;
+            if (sounds[snd].numVoices == -1) {
+                sounds[snd].vol = vol;
+                return;
+            }
+            if (time == 0) {
+                RemoveSoundEvent(FindSoundEvent(4, (int32_t)block, snd));
+                sounds[snd].vol = vol;
+                sub_800C34C0(sounds[snd].vol, sounds[snd].pan, &left, &right, sounds[snd].unk12);
+                SetLoopingVolume((SfLoopSound *)&sounds[snd], left, right);
+                if (stop) {
+                    StopSound(block, snd);
+                }
+                return;
+            } else {
+                diff = vol - sounds[snd].vol;
+                if (diff == 0) {
+                    return;
+                }
+                ev = (SfSvEvent *)FindSoundEvent(4, (int32_t)block, snd);
+                if (mode == 3) {
+                    if (ev != 0) {
+                        d = vol - ev->value;
+                        if (d == 0) {
+                            sounds[snd].vol = vol;
+                            sub_800C34C0(sounds[snd].vol, sounds[snd].pan, &left, &right, sounds[snd].unk12);
+                            SetLoopingVolume((SfLoopSound *)&sounds[snd], left, right);
+                            RemoveSoundEvent(ev);
+                            if (stop) {
+                                StopSound(block, snd);
+                            }
+                            return;
+                        }
+                        time = abs(diff * time / d);
+                        if (time <= 0) {
+                            time = 1;
+                        }
+                    }
+                }
+                if (ev == 0) {
+                    ev = (SfSvEvent *)NewSoundEvent(4, (int32_t)block, snd);
+                }
+                if (time > abs(diff)) {
+                    ev->unk08 = abs(time / diff);
+                    ev->unk0E = 1;
+                    ev->unk0C = ev->unk08;
+                    if (vol >= sounds[snd].vol) {
+                        ev->step = 1;
+                    } else {
+                        ev->step = -1;
+                    }
+                } else {
+                    ev->step = diff / time;
+                    ev->unk0E = 0;
+                }
+                ev->value = vol;
+                if (stop) {
+                    ev->unk14 = 1;
+                } else {
+                    ev->unk14 = 0;
+                }
+                return;
+            }
+            break;
+        case 2:
+            if (sounds[snd].seq != 99) {
+                master = SfHalf_80116858[sounds[snd].unk12];
+                newVol = vol * master / 127;
+                oldVol = sounds[snd].vol * master / 127;
+                if (newVol != oldVol) {
+                    if (sounds[snd].sepNum == -1) {
+                        SsSeqSetCrescendo(sounds[snd].seq, newVol - oldVol, time);
+                    } else {
+                        SsSepSetCrescendo(sounds[snd].seq, sounds[snd].sepNum, newVol - oldVol, time);
+                    }
+                    sounds[snd].vol = vol;
+                    if (stop) {
+                        ev = (SfSvEvent *)NewSoundEvent(9, (int32_t)block, snd);
+                        do {
+                        ev->unk0E = 1;
+                        ev->unk0C = time;
+                        } while (0);
+                    }
+                }
+            }
+            break;
+        }
+    }
+#undef block
+#undef abs
+}
+#endif
