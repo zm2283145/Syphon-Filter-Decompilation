@@ -8733,6 +8733,87 @@
       "size": 16,
       "identity_evidence": "Authored name (prototype interface.c const D_80011BE0, meter origins); retail address binding only (.rdata, inside D_80011B38)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfOvlEntry_80153D88",
+      "address": "0x80153D88",
+      "size": 4,
+      "identity_evidence": "Authored name; INIT overlay code outside the main text called by PLAYERObjDispatch (sub_8002337C) message 2 with (gobj, &frame, move) (prototype player.c func_80025A98, the player create), bound as a symbol (as SfOvlEntry_8014EDBC)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfPlayerHangFormat",
+      "address": "0x80010B14",
+      "size": 16,
+      "access_width": 4,
+      "identity_evidence": "Authored name; .rodata string \"Hung at 0x%8lX\" (prototype player.c PLAYERObjDispatch message 2 literal) passed to sprintf by sub_8002337C",
+      "inferred_type": "Authored access view only; no data matching claim"
+    },
+    {
+      "name": "SfPlayerRadioCamOffset",
+      "address": "0x80010B24",
+      "size": 16,
+      "access_width": 4,
+      "identity_evidence": "Authored name; .rodata VECTOR {0x355,0,0,0} copied to the camera by sub_8002337C message 43 (retail radio camera block)",
+      "inferred_type": "Authored access view only; no data matching claim"
+    },
+    {
+      "name": "SfPlayerRadioCamUp",
+      "address": "0x80010B34",
+      "size": 16,
+      "access_width": 4,
+      "identity_evidence": "Authored name; .rodata VECTOR {0,1,0,0} copied to the camera by sub_8002337C message 43 (retail radio camera block)",
+      "inferred_type": "Authored access view only; no data matching claim"
+    },
+    {
+      "name": "SfByte_80115E24",
+      "address": "0x80115E24",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "gp+444 byte: prototype player.c D_8010F7A8 (push flag), set by sub_8002337C message 26 and cleared by message 10"
+    },
+    {
+      "name": "SfWord_80115E28",
+      "address": "0x80115E28",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "gp+448 word: retail taser-hit flag of sub_8002337C (cleared on create, tested on update, set/cleared by the elevator messages)"
+    },
+    {
+      "name": "SfByte_80116B32",
+      "address": "0x80116B32",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Retail elevator-ride byte set by sub_8002337C message 37 and cleared by message 38"
+    },
+    {
+      "name": "SfTaserCameraSlot",
+      "address": "0x8011C968",
+      "size": 20,
+      "access_width": 4,
+      "identity_evidence": "Authored name; camera slot passed by sub_80046A74 (WeaponTaser) to GameCameraSetModeFirstPerson (prototype weapon.c D_80118A78 taser close-up slot)",
+      "inferred_type": "Authored access view only; no data matching claim"
+    },
+    {
+      "name": "SfHalf_80115FC4",
+      "address": "0x80115FC4",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "gp+860 halfword: prototype weapon.c D_8010F92E (taser song handle) in sub_80046A74"
+    },
+    {
+      "name": "SfWord_80115FC8",
+      "address": "0x80115FC8",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "gp+864 word: prototype weapon.c D_8010F930 (taser tick counter) in sub_80046A74"
+    },
+    {
+      "name": "SfByte_80116A74",
+      "address": "0x80116A74",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "gp+3596 byte: prototype weapon.c D_80110028 (trigger released) in sub_80046A74"
     }
   ]
 }

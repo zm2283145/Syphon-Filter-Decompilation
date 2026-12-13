@@ -1,6 +1,6 @@
 {
-  "report_sha256": "3a9bc90944f9ada00c4c098d747b33f5488e89f3ae2d45ba8aa799d071b61cc6",
-  "source_digest": "8401fa466ff4d8857fd72c2f58464843b5c67899112658c735c378c8ccf7447a",
+  "report_sha256": "8bf87b63216e02abbc45b2e5106e1b0881e853b51af16f6a213ec8ed00074769",
+  "source_digest": "c12f32207b871c3ca850c2ac04ed952616b5284627b58198d61b3c6383171afa",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "20d883a686efd7f4b89d54b6d8400c0ec05430f827c484e81aaa1f3616d39853",
+      "inventory_sha256": "5b47638859d693ba032f5b4e8060c9f165ce4c3a5d6cce675c58d87eefc40cbc",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -21461,197 +21461,6 @@
               ]
             },
             {
-              "name": "Subway3AramovNearTrain",
-              "guest_name": "sf_Subway3AramovNearTrain",
-              "address": "0x80147f08",
-              "size": 420,
-              "target_sha256": "4c33963f954f25e42ec31bb4fd3a3a5cdb2486a239407db6bd764a9246cc0d51",
-              "native_source": "src/recovered/overlay_subway3_counterparts.c",
-              "native_body_sha256": "b65057ddeac6b6635ae4a062ef2744d03fc602c914f1bff20497503b49b7bc4b",
-              "guest_source": "src/xport/overlays/subway3/counterparts.c",
-              "guest_body_sha256": "8e0206113f9d58e1cca99bad4928b258c9c300abff94a51dd19f654e0ba9c2ff",
-              "compiler": "gcc-2.7.2-psx",
-              "compiler_extra_flags": [],
-              "assembler_flags": [],
-              "global_symbols": [
-                {
-                  "name": "gameObjectsInfo",
-                  "address": "0x80115ccc",
-                  "size": 4,
-                  "access_width": 4
-                },
-                {
-                  "name": "sf_subway3_car_ids_80148CB4",
-                  "address": "0x80148cb4",
-                  "size": 20,
-                  "access_width": 2
-                },
-                {
-                  "name": "sf_subway3_car_counts_80148CCC",
-                  "address": "0x80148ccc",
-                  "size": 2,
-                  "access_width": 1
-                },
-                {
-                  "name": "sf_s3near_aramov_80148B7C",
-                  "address": "0x80148b7c",
-                  "size": 4,
-                  "access_width": 4
-                },
-                {
-                  "name": "sf_subway3_line_origin_80148B0C",
-                  "address": "0x80148b0c",
-                  "size": 12,
-                  "access_width": 4
-                },
-                {
-                  "name": "sf_subway3_line_normal_80148B6C",
-                  "address": "0x80148b6c",
-                  "size": 12,
-                  "access_width": 4
-                }
-              ],
-              "external_functions": [
-                {
-                  "name": "Subway3NearestCar",
-                  "address": "0x80146c50"
-                },
-                {
-                  "name": "Subway3AramovNextPoint",
-                  "address": "0x80147e60"
-                },
-                {
-                  "name": "sf_subway3_GetFuzzyXZDistance",
-                  "address": "0x800e02dc"
-                }
-              ]
-            },
-            {
-              "name": "Subway3AramovUpdate",
-              "guest_name": "sf_Subway3AramovUpdate",
-              "address": "0x801480ac",
-              "size": 1388,
-              "target_sha256": "e7502620839d9cfe3bae2e9ff8cfa9098244e0d28897e4498fa3717c44890212",
-              "native_source": "src/recovered/overlay_subway3_counterparts.c",
-              "native_body_sha256": "30bfbbfa64cf725d732a3764cee70c94daea26df571864da7a5eb22f2e158db4",
-              "guest_source": "src/xport/overlays/subway3/counterparts.c",
-              "guest_body_sha256": "bd9e41f6ea6e1efa0c6c5c089ebafc92e89712a066ebc3357e331158d60d6a50",
-              "compiler": "gcc-2.7.2-psx",
-              "compiler_extra_flags": [],
-              "assembler_flags": [],
-              "global_symbols": [
-                {
-                  "name": "sf_s3ai_aramov_80148B7C",
-                  "address": "0x80148b7c",
-                  "size": 4,
-                  "access_width": 4
-                },
-                {
-                  "name": "sf_s3ai_state_80148B80",
-                  "address": "0x80148b80",
-                  "size": 1,
-                  "access_width": 1
-                },
-                {
-                  "name": "sf_s3ai_path_80148CD0",
-                  "address": "0x80148cd0",
-                  "size": 1,
-                  "access_width": 1
-                },
-                {
-                  "name": "sf_s3ai_xa_80148AA0",
-                  "address": "0x80148aa0",
-                  "size": 4,
-                  "access_width": 4
-                },
-                {
-                  "name": "sf_s3ai_box_80148AEC",
-                  "address": "0x80148aec",
-                  "size": 4,
-                  "access_width": 4
-                },
-                {
-                  "name": "sf_s3ai_points_80148B0C",
-                  "address": "0x80148b0c",
-                  "size": 80,
-                  "access_width": 4
-                },
-                {
-                  "name": "sf_s3ai_normal_80148B6C",
-                  "address": "0x80148b6c",
-                  "size": 12,
-                  "access_width": 4
-                },
-                {
-                  "name": "sf_s3ai_normalvx_80148B6C",
-                  "address": "0x80148b6c",
-                  "size": 4,
-                  "access_width": 4
-                },
-                {
-                  "name": "sf_s3ai_gObjPlayer",
-                  "address": "0x80116b9c",
-                  "size": 4,
-                  "access_width": 4
-                },
-                {
-                  "name": "sf_s3ai_gameObjectsInfo",
-                  "address": "0x80115ccc",
-                  "size": 4,
-                  "access_width": 4
-                },
-                {
-                  "name": "sf_s3ai_gSniperMode",
-                  "address": "0x80115e80",
-                  "size": 4,
-                  "access_width": 4
-                },
-                {
-                  "name": "sf_s3ai_carids_80148CB4",
-                  "address": "0x80148cb4",
-                  "size": 20,
-                  "access_width": 2
-                }
-              ],
-              "external_functions": [
-                {
-                  "name": "sf_s3ai_rand",
-                  "address": "0x800ec8f4"
-                },
-                {
-                  "name": "sf_s3ai_XA",
-                  "address": "0x8006cd10"
-                },
-                {
-                  "name": "sf_s3ai_IsIntersectXZPoint2UnrotBox",
-                  "address": "0x800e279c"
-                },
-                {
-                  "name": "sf_s3ai_TrainCarsClear",
-                  "address": "0x80147dc0"
-                },
-                {
-                  "name": "sf_s3ai_TrainReset",
-                  "address": "0x80147c48"
-                },
-                {
-                  "name": "sf_s3ai_TrainPlace",
-                  "address": "0x80147a5c"
-                },
-                {
-                  "name": "Subway3AramovNearTrain",
-                  "address": "0x80147f08"
-                },
-                {
-                  "name": "sf_s3ai_NPCSetChaseStopFlag",
-                  "address": "0x8005ab10"
-                }
-              ],
-              "forced_match": [
-                "duplicate_alias"
-              ]
-            },
-            {
               "name": "Subway3NpcKilled",
               "guest_name": "sf_Subway3NpcKilled",
               "address": "0x80148618",
@@ -34421,6 +34230,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "5ea6176d14fbce070b22f1bcb73d9747d0e79602b71ddd2d42a1942950edc212"
+    "compiler_ledger_sha256": "63b3ea9aac243c36ee0be0e97885b61f9d1f9593f0d83cd0096bd6ef764caec5"
   }
 }
