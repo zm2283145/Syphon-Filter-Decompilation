@@ -2661,9 +2661,9 @@ void sf_MenuLoadWeaponDescriptions(uint32 tag)
                         *(struct SfMwExt *)&name[i] = sf_mwdesc_ext_8013DF0C;
                         break;
                     }
-                    busy = sf_mwdesc_StreamHogBlock(name, sf_mwdesc_strings_80146460, 0xF000, tag, MenuLoadWeaponDescriptions);
+                    busy = sf_mwdesc_StreamHogBlock(name, sf_mwdesc_strings_80146460, 0xF000, tag, sf_MenuLoadWeaponDescriptions);
                 } else {
-                    busy = sf_mwdesc_StreamHogBlock(sf_mwdesc_text_8013DF10, sf_mwdesc_strings_80146460 + 26, 0xF000, -1, MenuLoadWeaponDescriptions);
+                    busy = sf_mwdesc_StreamHogBlock(sf_mwdesc_text_8013DF10, sf_mwdesc_strings_80146460 + 26, 0xF000, -1, sf_MenuLoadWeaponDescriptions);
                 }
             } while (busy != 0 && weapon != 1);
         }
