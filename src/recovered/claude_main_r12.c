@@ -339,3 +339,174 @@ uint8_t sub_800937DC(SfShObj *obj, uint8_t *rgb)
     return 0;
 }
 #endif
+
+/* 0x8006D708: sub_8006D708 (prototype collision.c func_8006D9F4, a static with no MAP entry). Per-frame update of a pushing/held collision object: refreshes the collision state (sub_8006DAE0, sub_8006DDEC), runs the detector motion of the current (in mode 3) and secondary detectors, updates velocity and (retail: only when the anim flag 2 is set) movement, re-selects the push detector in mode 3, then offsets the active detector (SfCdActiveDetector: the grab detector, else the current one) by the object position/delta and, for the grab detector, collects contacts with sub_80096A90 and applies the push correction. Retail differs from the prototype in the callee split, the movement-update condition and the contact routine. Clean C (the prototype's never-set blocked flag stays). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/collision.c, used with the author's permission) as orientation. PS1-only: host builds keep their stub. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_8006D708(SfCdGobj *obj)
+{
+    extern void sub_8006DAE0(SfCdGobj *);
+    extern void sub_8006DDEC(SfCdGobj *, int32_t);
+    extern void sfDetMotion_(SfCdGobj *, int32_t, SfCdDet *, void *, int32_t, SfCdVec *) __asm__("CollisionPhysicsGobj_DetectorMotion");
+    extern void sfUpdVel_(SfCdGobj *, int32_t, int32_t) __asm__("MovementGobjUpdateVelocity");
+    extern void sfUpdMove_(SfCdGobj *, int32_t, int32_t) __asm__("MovementGobjUpdateMovement");
+    extern void sfSetPush_(SfCdGobj *, int32_t) __asm__("SfSelectLinkedEntry");
+    extern void sub_80096A90(SfCdGobj *, SfCdDet *, int32_t, void *, int32_t *);
+    SfCdVec pos;
+    SfCdVec delta;
+    SfCdInfo *info;
+    SfCdDet *det;
+    SfCdDet *cur;
+    uint8_t blocked = 0;
+
+    info = obj->move->coll;
+    sub_8006DAE0(obj);
+    sub_8006DDEC(obj, 1);
+    det = info->unk20;
+    if (det != NULL && obj->move->coll->mode == 3) {
+        sfDetMotion_(obj, 0, det, det->records, det->unk16C, &info->unk3C);
+    }
+    det = info->unk30;
+    if (det != NULL) {
+        sfDetMotion_(obj, 0, det, det->records, det->unk16C, &info->unk3C);
+    }
+    sfUpdVel_(obj, 1, 0);
+    if (obj->anim->flags0A & 2) {
+        sfUpdMove_(obj, 1, 0);
+    }
+    if (obj->move->coll->mode == 3) {
+        if (info->push == NULL) {
+            sfSetPush_(obj, -1);
+        }
+        info->unk20 = info->push;
+        sfSetPush_(obj, 0);
+    }
+    sub_8006DDEC(obj, 0);
+    pos = obj->move->curPos;
+    delta = obj->move->nextDelta;
+    det = SfCdActiveDetector(info);
+    cur = info->unk20;
+    if (det != NULL) {
+        det->unk13C.vx = pos.vx + det->curPos.vx;
+        det->unk13C.vy = pos.vy + det->curPos.vy;
+        det->unk13C.vz = pos.vz + det->curPos.vz;
+        det->unk14C.vx = delta.vx + det->nextDelta.vx;
+        det->unk14C.vy = delta.vy + det->nextDelta.vy;
+        det->unk14C.vz = delta.vz + det->nextDelta.vz;
+        det->unk15C.vx = 0;
+        det->unk15C.vy = 0;
+        det->unk15C.vz = 0;
+        if (det != info->hold) {
+            det->unk16C = 0;
+            cur->unk16C = 0;
+        } else {
+            sub_80096A90(obj, det, 0x7FFFFFFF, cur->records, &cur->unk16C);
+        }
+        if (cur->unk16C != 0 && !blocked) {
+            delta.vx += det->unk15C.vx;
+            delta.vy += det->unk15C.vy;
+            delta.vz += det->unk15C.vz;
+            obj->move->nextDelta = delta;
+        }
+    }
+    return 1;
+}
+#endif
+
+/* 0x8006ED44: sub_8006ED44 (prototype collision.c func_8006EABC, a static with no MAP entry). Grab mode update: refreshes the collision state, places the grab detector at the object, ends the grab after its duration (sub_8006EC64) and otherwise (retail additions) calls the grab callback on the first tick, records the grabbed bone position as target and start once, adds the frame-transformed offset, optionally follows a moving target through sub_8006E6A8, moves the start point toward the target (halved while the CAS action is 8, else clipped to length 11) and pushes the object by 3/4 of the remaining bone offset; the tick count saturates. Retail differs from the prototype in these additions (the prototype adds the clipped delta directly). Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/collision.c, used with the author's permission) as orientation. PS1-only. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_8006ED44(SfGbGobj *obj)
+{
+    extern void sub_8006DAE0(SfGbGobj *);
+    extern void sub_8006DDEC(SfGbGobj *, int32_t);
+    extern int32_t sub_8006EC64(SfGbGobj *, SfGbGrab *);
+    extern void sub_8006E6A8(SfGbGobj *, int32_t, int32_t, SfGbVec *, SfGbVec *, SfGbVec *, int32_t, int32_t, SfGbVec *);
+    extern void sfBasicReset_(void *, void *) __asm__("MovementBasicInfoReset");
+    extern void sfFrameVec_(SfGbVec *, SfGbFrame *, void *, SfGbVec *) __asm__("EGSFrameTransformVector");
+    extern void sfClip_(SfGbVec *, int32_t, SfGbVec *) __asm__("EGSMathINT_VectorClipToLength");
+    SfGbVec fpos;
+    SfGbVec off;
+    SfGbVec t;
+    SfGbVec r;
+    SfGbVec d;
+    SfGbVec e;
+    SfGbFrame *frame;
+    SfGbGrab *grab;
+
+    if (obj == NULL || obj->move == NULL) {
+        return 0;
+    }
+    if (obj->move->coll == NULL) {
+        return 0;
+    }
+    sub_8006DAE0(obj);
+    sub_8006DDEC(obj, 1);
+    sub_8006DDEC(obj, 0);
+    obj->move->coll->hold->unk13C.vx = obj->move->curPos.vx + obj->move->coll->hold->curPos.vx;
+    obj->move->coll->hold->unk13C.vy = obj->move->curPos.vy + obj->move->coll->hold->curPos.vy;
+    obj->move->coll->hold->unk13C.vz = obj->move->curPos.vz + obj->move->coll->hold->curPos.vz;
+    grab = obj->move->coll->grab;
+    if (grab == NULL) {
+        return 0;
+    }
+    if (grab->duration >= 0 && grab->ticks >= grab->duration) {
+        sub_8006EC64(obj, NULL);
+        return 1;
+    }
+    if (grab->ticks == 0 && grab->callback != NULL) {
+        grab->callback(obj, grab->arg);
+    }
+    sfBasicReset_(obj->move, NULL);
+    sfBasicReset_(obj->move->rotation, NULL);
+    frame = obj->anim->frames[grab->bone];
+    fpos.vx = frame->pos[0];
+    fpos.vy = frame->pos[1];
+    fpos.vz = frame->pos[2];
+    fpos.vy = -fpos.vy;
+    if (grab->ticks == 0 && !grab->keepTarget) {
+        grab->target = fpos;
+        grab->keepTarget = 1;
+        grab->start = fpos;
+    }
+    if (grab->offset.vx != 0 || grab->offset.vy != 0 || grab->offset.vz != 0) {
+        sfFrameVec_(&grab->offset, frame, NULL, &off);
+        grab->target.vx += off.vx;
+        grab->target.vy += off.vy;
+        grab->target.vz += off.vz;
+    }
+    if (grab->follow) {
+        t.vx = grab->target.vx - fpos.vx;
+        t.vy = grab->target.vy - fpos.vy;
+        t.vz = grab->target.vz - fpos.vz;
+        sub_8006E6A8(obj, 32, 4, &t, &obj->move->aux->a, &obj->move->aux->b, 0, 0, &r);
+        grab->target.vx += r.vx;
+        grab->target.vy += r.vy;
+        grab->target.vz += r.vz;
+    }
+    d.vx = grab->target.vx - grab->start.vx;
+    d.vy = grab->target.vy - grab->start.vy;
+    d.vz = grab->target.vz - grab->start.vz;
+    if (obj->cas->active == 8) {
+        d.vx = SF_GB_HALVE(d.vx);
+        d.vy = SF_GB_HALVE(d.vy);
+        d.vz = SF_GB_HALVE(d.vz);
+    } else {
+        sfClip_(&d, 11, &d);
+    }
+    grab->start.vx += d.vx;
+    grab->start.vy += d.vy;
+    grab->start.vz += d.vz;
+    e.vx = grab->start.vx - fpos.vx;
+    e.vy = grab->start.vy - fpos.vy;
+    e.vz = grab->start.vz - fpos.vz;
+    e.vx *= 0xC00;
+    e.vy *= 0xC00;
+    e.vz *= 0xC00;
+    obj->move->nextDelta.vx += e.vx;
+    obj->move->nextDelta.vy += e.vy;
+    obj->move->nextDelta.vz += e.vz;
+    if (grab->ticks < 0x7FFFFFFF) {
+        grab->ticks++;
+    }
+    return 1;
+}
+#endif

@@ -286,4 +286,43 @@ typedef struct SfPkAnim { uint8_t opaque_00[12]; SfPkFrame *frame; } SfPkAnim;
 typedef struct SfPkGobj { uint8_t flags0; uint8_t opaque_01[7]; SfPkAnim *anim; } SfPkGobj;
 typedef struct SfPkVec { int32_t vx, vy, vz, pad; } SfPkVec;
 #endif
+
+#ifdef SF_PS1_MATCHING
+/* Views of the collision grab routines sub_8006D708 and sub_8006ED44 (claude_main_r12.c; prototype collision.c func_8006D9F4,
+ * func_8006EABC): AUTHORED names. SfCdActiveDetector is the prototype's static inline CollisionInfoActiveDetector (the
+ * grab detector, else the current one); SF_GB_HALVE is the prototype HALVE macro. */
+typedef struct SfCdVec { int32_t vx, vy, vz, pad; } SfCdVec;
+typedef struct SfCdDet {
+    uint8_t opaque_00[60]; SfCdVec curPos; uint8_t opaque_4C[64]; SfCdVec nextDelta; uint8_t opaque_9C[160];
+    SfCdVec unk13C; SfCdVec unk14C; SfCdVec unk15C; int32_t unk16C; void *records;
+} SfCdDet;
+typedef struct SfCdInfo { int32_t mode; uint8_t opaque_04[32]; SfCdDet *unk20; SfCdDet *push; SfCdDet *hold; uint8_t opaque_30[4]; SfCdDet *unk30; uint8_t opaque_38[8]; SfCdVec unk3C; } SfCdInfo;
+typedef struct SfCdMove { SfCdVec curPos; uint8_t opaque_10[64]; SfCdVec nextDelta; uint8_t opaque_60[320]; SfCdInfo *coll; } SfCdMove;
+typedef struct SfCdAnim { uint8_t opaque_00[10]; uint8_t flags0A; } SfCdAnim;
+typedef struct SfCdGobj { uint8_t opaque_00[8]; SfCdAnim *anim; SfCdMove *move; } SfCdGobj;
+static __inline SfCdDet *SfCdActiveDetector(SfCdInfo *info)
+{
+    SfCdDet *d = info->hold;
+
+    if (d == NULL) {
+        d = info->unk20;
+    }
+    return d;
+}typedef struct SfGbVec { int32_t vx, vy, vz, pad; } SfGbVec;
+typedef struct SfGbGrab {
+    uint8_t opaque_00[8]; SfGbVec offset; int32_t duration; uint8_t follow; uint8_t opaque_1D[3];
+    void (*callback)(void *obj, int32_t arg); int32_t arg; uint8_t keepTarget; uint8_t opaque_29[3];
+    SfGbVec target; int32_t bone; SfGbVec start; int32_t ticks;
+} SfGbGrab;
+typedef struct SfGbDet { uint8_t opaque_00[60]; SfGbVec curPos; uint8_t opaque_4C[240]; SfGbVec unk13C; } SfGbDet;
+typedef struct SfGbInfo { uint8_t opaque_00[8]; SfGbGrab *grab; uint8_t opaque_0C[32]; SfGbDet *hold; } SfGbInfo;
+typedef struct SfGbAux { uint8_t opaque_00[124]; SfGbVec a; SfGbVec b; } SfGbAux;
+typedef struct SfGbMove { SfGbVec curPos; uint8_t opaque_10[64]; SfGbVec nextDelta; uint8_t opaque_60[32]; uint8_t rotation[280]; SfGbAux *aux; uint8_t opaque_19C[4]; SfGbInfo *coll; } SfGbMove;
+typedef struct SfGbFrame { uint8_t opaque_00[20]; int32_t pos[3]; } SfGbFrame;
+typedef struct SfGbAnim { uint8_t opaque_00[24]; SfGbFrame **frames; } SfGbAnim;
+typedef struct SfGbCas { uint8_t opaque_00[8]; uint8_t active; } SfGbCas;
+typedef struct SfGbGobj { uint8_t opaque_00[8]; SfGbAnim *anim; SfGbMove *move; SfGbCas *cas; } SfGbGobj;
+#define SF_GB_HALVE(x) ((x) >= 0 ? (x) >> 1 : -(-(x) >> 1))
+#endif
+
 #endif

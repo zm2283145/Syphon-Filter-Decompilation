@@ -7,7 +7,7 @@
   "source_entry_count": 1462,
   "prototype_candidate_only_count": 494,
   "reconstructed_only_count": 181,
-  "unidentified_boundary_count": 51,
+  "unidentified_boundary_count": 52,
   "entries": [
     {
       "address": "0x8001457C",
@@ -6427,7 +6427,8 @@
       "name": "sub_8006D708",
       "evidence": [
         "source_definition"
-      ]
+      ],
+      "identity_evidence": "Prototype collision.c func_8006D9F4 (static, no MAP entry): detector motion, velocity/movement updates, push re-selection and the active-detector offsets correspond."
     },
     {
       "address": "0x8006DA20",
@@ -6572,6 +6573,14 @@
       "name": "sub_8006ED44",
       "evidence": [
         "source_link_stub"
+      ],
+      "identity_evidence": "Prototype collision.c func_8006EABC (static, no MAP entry): grab detector placement, duration end, bone target and offset transform correspond; retail adds callback, follow and start-point smoothing."
+    },
+    {
+      "address": "0x8006F288",
+      "name": "unidentified_code_8006F288",
+      "evidence": [
+        "unidentified_code_after_reconstructed_function"
       ]
     },
     {
