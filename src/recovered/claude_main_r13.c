@@ -335,3 +335,127 @@ int32_t sub_80083DF8(void *string, int32_t index)
 #undef HALF
 }
 #endif
+
+/* 0x80027584: sub_80027584 (prototype player.c WeaponThrowGrenade (SIPHON.MAP); placeholder name kept because demo_map_matches.c calls it by this name). Throws a grenade from the thrower's hand (anim frame 8): with no target and no aim point the direction is the thrower's facing (frame 0, reversed under CAS flag 0x2000000), and retail re-derives it from the facing yaw (ratan2) and the pitch argument (pitch << 10 rounded >> 12, YXZ rotation, column 2), at fixed speed 0x40000 plus the thrower's velocity; otherwise the destination is the aim point or the target's position (move +0x10C, randomised by the spread argument) and retail hands the arc to the new helper sub_80027094(from, to, pitch, -1024, &vel). Then resets and launches the grenade (MovementGobjReset, launch position/velocity, MovementAddGobj), shows it and queues sub_80026808. The parameter casts are written as #define views of the void * parameters (round-4 technique). Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/player.c, used with the author's permission) as orientation. PS1-only. */
+#ifdef SF_PS1_MATCHING
+void sub_80027584(void *thrower, void *victim, int32_t pitch, int32_t power, void *aimAt)
+{
+    typedef struct SfWgVec { int32_t vx, vy, vz, pad; } SfWgVec;
+    typedef struct SfWgFrame { int16_t m[3][3]; int16_t pad; int32_t x, y, z; } SfWgFrame;
+    typedef struct SfWgAnim { uint8_t pad00[12]; SfWgFrame *frame; uint8_t pad10[8]; SfWgFrame **frames; } SfWgAnim;
+    typedef struct SfWgMove { SfWgVec pos; uint8_t pad10[16]; SfWgVec vel; uint8_t pad30[16]; SfWgVec launchPos; uint8_t pad50[16]; SfWgVec launchVel; uint8_t pad70[156]; SfWgVec aimPos; } SfWgMove;
+    typedef struct SfWgCas { uint32_t flags; } SfWgCas;
+    typedef struct SfWgGobj { uint8_t active; uint8_t flags1; int16_t id; uint8_t pad04[4]; SfWgAnim *anim; SfWgMove *move; SfWgCas *cas; } SfWgGobj;
+    typedef struct SfWgMatrix { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfWgMatrix;
+    typedef struct SfWgAngles { int16_t vx, vy, vz, pad; } SfWgAngles;
+    extern int32_t gPlayerOffset;
+    extern SfWgGobj *mGrenadeGobj[2];
+    extern void **sfWgCamera_ __asm__("gCamera");
+    extern SfWgMatrix *sfWgRotMatrixYXZ_(SfWgAngles *r, SfWgMatrix *m) __asm__("RotMatrixYXZ");
+    extern void sfWgArc_(SfWgVec *from, SfWgVec *to, int32_t pitch, int32_t gravity, SfWgVec *vel) __asm__("sub_80027094");
+    extern void sfWgReset_(SfWgGobj *gobj, SfWgVec *vel) __asm__("MovementGobjReset");
+    extern void sfWgAdd_(SfWgGobj *gobj) __asm__("MovementAddGobj");
+    extern void sfWgAddAnim_(void *display, SfWgAnim *anim) __asm__("EGSDisplayAddAnim");
+    extern void sfWgQueue_(void (*callback)(), int32_t delay, SfWgGobj *arg) __asm__("EGSDisplayQueueInterrupt");
+    extern void sub_80026808();
+#define gobj ((SfWgGobj *)thrower)
+#define target ((SfWgGobj *)victim)
+#define aim ((SfWgVec *)aimAt)
+    SfWgVec vel;
+    SfWgVec dir;
+    SfWgVec ang;
+    SfWgVec pos;
+    SfWgVec dest;
+    SfWgVec base;
+    SfWgGobj **slot;
+    SfWgGobj *grenade;
+    void *display;
+    int32_t spread;
+
+    if (gobj->id != gPlayerOffset) {
+        slot = &mGrenadeGobj[1];
+    } else {
+        slot = &mGrenadeGobj[0];
+    }
+    grenade = *slot;
+    pos.vx = gobj->anim->frames[8]->x;
+    pos.vy = gobj->anim->frames[8]->y;
+    pos.vz = gobj->anim->frames[8]->z;
+    pos.vy = -pos.vy;
+    if (target == NULL && aim == NULL) {
+        if (gobj->cas->flags & 0x2000000) {
+            dir.vx = gobj->anim->frames[0]->m[0][2];
+            dir.vy = gobj->anim->frames[0]->m[1][2];
+            dir.vz = gobj->anim->frames[0]->m[2][2];
+            dir.vy = -dir.vy;
+            dir.vx = -dir.vx;
+            dir.vy = -dir.vy;
+            dir.vz = -dir.vz;
+        } else {
+            dir.vx = gobj->anim->frame->m[0][2];
+            dir.vy = gobj->anim->frame->m[1][2];
+            dir.vz = gobj->anim->frame->m[2][2];
+            dir.vy = -dir.vy;
+        }
+        ang.vy = ratan2(dir.vx, dir.vz);
+        pitch = (pitch << 10) >= 0 ? (pitch << 10) >> 12 : -(-(pitch << 10) >> 12);
+        ang.vx = -pitch;
+        ang.vz = 0;
+        {
+            SfWgMatrix m;
+            SfWgAngles r;
+
+            r.vx = -ang.vx;
+            r.vy = ang.vy;
+            r.vz = -ang.vz;
+            sfWgRotMatrixYXZ_(&r, &m);
+            m.m[0][1] = -m.m[0][1];
+            m.m[1][0] = -m.m[1][0];
+            m.m[1][2] = -m.m[1][2];
+            m.m[2][1] = -m.m[2][1];
+            dir.vx = m.m[0][2];
+            dir.vy = m.m[1][2];
+            dir.vz = m.m[2][2];
+        }
+        vel.vx = EGSMathFIXMul(dir.vx, 0x40000);
+        vel.vy = EGSMathFIXMul(dir.vy, 0x40000);
+        vel.vz = EGSMathFIXMul(dir.vz, 0x40000);
+        base = gobj->move->vel;
+        vel.vx += base.vx;
+        vel.vy += base.vy;
+        vel.vz += base.vz;
+    } else {
+        if (aim != NULL) {
+            dest.vx = aim->vx;
+            dest.vy = aim->vy;
+            dest.vz = aim->vz;
+        } else {
+            if (target->move != NULL) {
+                dest = target->move->aimPos;
+            } else {
+                dest = target->move->pos;
+            }
+            if (power != 0) {
+                spread = power >> 1;
+                dest.vx += rand() % power - spread;
+                dest.vz += rand() % power - spread;
+            }
+        }
+        sfWgArc_(&pos, &dest, pitch, -1024, &vel);
+    }
+    base.vx = 0;
+    base.vy = 0;
+    sfWgReset_(grenade, &base);
+    grenade->move->launchPos = pos;
+    grenade->move->launchVel = vel;
+    sfWgAdd_(grenade);
+    display = *sfWgCamera_;
+    grenade->flags1 = 0;
+    sfWgAddAnim_(display, grenade->anim);
+    sfWgQueue_(sub_80026808, 1, grenade);
+    grenade->active = 0;
+#undef gobj
+#undef target
+#undef aim
+}
+#endif
