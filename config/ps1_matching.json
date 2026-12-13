@@ -18206,6 +18206,32 @@
         "shaping_local",
         "spelled_arithmetic"
       ]
+    },
+    {
+      "name": "sub_800E1C18",
+      "address": "0x800E1C18",
+      "size": 256,
+      "target_sha256": "26b4bbb09aad37dc25233a4d02f8a28a8a9c77f321d5f17c34e8830976196abf",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ]
+    },
+    {
+      "name": "sub_80088EFC",
+      "address": "0x80088EFC",
+      "size": 184,
+      "target_sha256": "21c8068c02a987569a91e693b33f41c4c2a9397738cb3023eb3df6dcaae6d99d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "forced_match": [
+        "asm_barrier"
+      ]
     }
   ],
   "external_functions": [
@@ -19530,11 +19556,6 @@
       "name": "DamageGobjCAS2",
       "address": "0x80068770",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "sub_80088EFC",
-      "address": "0x80088EFC",
-      "status": "US retail approximate-distance call target of sub_80088FB4; address binding only, independent C matching hold unchanged."
     },
     {
       "name": "TextStringMakeNoise",
