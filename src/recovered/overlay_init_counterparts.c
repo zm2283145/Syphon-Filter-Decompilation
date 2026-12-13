@@ -3113,6 +3113,173 @@ sint32 InitPlayerCollision(void *object)
     return ret;
 }
 
+/* INIT 0x80153D88; authored name PlayerInit (prototype player.c func_80025A98, no MAP name; MrSapps/UnfilteredSyphon used as orientation; retail decides). Creates the player object: Gabe's HMD model and reference animation (retail adds the bounding-box rebuild with a temporary size 32), display/bullet-box/flashlight point source, start matrix raised by 105, movement/CAS/physics init and InitPlayerCollision, the two grenade objects, health info, flashlight, shooting state, the per-level footstep effect (level 3: 1; 7, 9, 10: 2) and the level hook call. FORCED (block_barrier, shaping_local): see the comments in the body. */
+void PlayerInit(void *object, sint32 *frame)
+{
+    struct SfIpVec { sint32 vx; sint32 vy; sint32 vz; };
+    struct SfIpMatrix { sint16 m[3][3]; sint16 pad; struct SfIpVec t; };
+    struct SfIpBox { uint8 opaque00[24]; sint32 unk_18; };
+    struct SfIpSkel { void *frame_00; uint8 opaque04[28]; void *frame_20; };
+    struct SfIpAnim { uint8 opaque00[9]; uint8 flags_09; uint8 opaque0a[2]; sint32 frame_0C; struct SfIpBox *box_10; sint16 unk_14; sint16 unk_16; struct SfIpSkel *skel_18; };
+    struct SfIpGobj { uint8 flags_00; uint8 opaque01; sint16 id_02; sint32 unk_04; struct SfIpAnim *anim_08; sint32 unk_0C; sint32 unk_10; uint8 opaque14[4];
+        void *info_18; uint8 opaque1c[6]; uint8 unk_22; uint8 unk_23; };
+    struct SfIpLev { uint8 opaque00[8]; uint8 r; uint8 g; uint8 b; };
+    extern char sf_iplinit_hmdname_8014C4DC[];
+    extern sint32 sf_iplinit_hmd_80116AEC;
+    extern uint8 iAnimationArray[];
+    extern struct SfIpGobj *sf_iplinit_player_80116B9C;
+    struct SfIpCam { sint32 display; };
+    extern struct SfIpCam *sf_iplinit_camera_80115D84;
+    extern uint8 sf_iplinit_point_80135D88[];
+    extern struct SfIpGobj *mGrenadeGobj[2];
+    extern char sf_iplinit_file_8014C284[];
+    extern sint32 sf_iplinit_frames_80116A80[2];
+    extern char sf_iplinit_grenade_8014C4E8[];
+    extern uint8 *sf_iplinit_info_80115CCC;
+    extern uint8 gPlayerFlashlight[];
+    extern struct SfIpLev *gLevData;
+    extern uint8 sf_iplinit_byte_80127D98;
+    extern sint32 sf_iplinit_word_80127DA0;
+    extern sint32 sf_iplinit_word_80127D9C;
+    extern uint8 mShootReqFlag;
+    extern sint32 sf_iplinit_sniper_80115E80;
+    extern uint8 sf_iplinit_byte_80116B32;
+    extern uint8 gPlayerRadioFlag;
+    extern sint16 sf_iplinit_level_80130C88;
+    extern sint32 mFootFx;
+    extern sint32 sf_iplinit_word_80116938;
+    extern sint16 mUseInfo;
+    extern sint16 sf_iplinit_target_80116A9A;
+    extern uint8 gPlayerOnFireFlag;
+    extern void sf_iplinit_LevelGetHMDModel(char *name, sint32 *model);
+    extern void sf_iplinit_EGSAnimHMDCreate(sint32 model, void *anims, sint32 a, sint32 b, struct SfIpAnim **anim, sint32 c);
+    extern void sf_iplinit_EGSAnimSetReferenceAnim(struct SfIpAnim *anim);
+    extern void sf_iplinit_InitBxv(struct SfIpBox *box);
+    extern void sf_iplinit_EGSDisplayAddAnim(sint32 camera, struct SfIpAnim *anim);
+    extern void sf_iplinit_CobjAddBulletCollisionBoxGobj(void *gobj, sint32 a, sint32 b, sint32 c);
+    extern void sf_iplinit_EGSDisplayPointSourceInit(void *source);
+    extern void sf_iplinit_EGSDisplayPointSourceFrame(void *source, void *frame);
+    extern void sf_iplinit_EGSDisplayPointSourceParams(void *source, sint32 a, sint32 color);
+    extern void sf_iplinit_LevelGetGameObjectMatrix(sint16 id, struct SfIpMatrix *m);
+    extern void sf_iplinit_MovementGobjInit(void *gobj, struct SfIpMatrix *m, sint32 a, sint32 b, sint32 c);
+    extern void sf_iplinit_MovementGobjInitCAS(void *gobj, sint32 a, sint32 b, sint32 c, sint32 d, sint32 e, sint32 f);
+    extern void sf_iplinit_PhysicsGobjBasicInit(void *gobj, sint32 a, sint32 b);
+    extern sint32 InitPlayerCollision(void *object);
+    extern void *sf_iplinit_EGSMemMalloc(sint32 size);
+    extern void sf_iplinit_EGSDebugAssert(sint32 a, sint32 b, char *file, sint32 line);
+    extern void sf_iplinit_EGSFrameCreate(sint32 *frame);
+    extern void sf_iplinit_LevelGetModel(char *name, sint32 *model);
+    extern void sf_iplinit_EGSAnimSimpleCreate(sint32 model, sint32 frame, sint32 flags, struct SfIpAnim **anim);
+    extern void sf_iplinit_CollisionGobjBasicInit(void *gobj, sint32 a, sint32 b, sint32 c, sint32 d, sint32 e);
+    extern void sf_iplinit_EGSDisplayFlashlightInit(void *light);
+    extern void sf_iplinit_EGSDisplayFlashlightFrame(void *light, void *frame, sint32 a);
+    extern void sf_iplinit_EGSDisplayFlashlightParams(void *light, sint32 r, sint32 g, sint32 b);
+    extern void sf_iplinit_PlayerSetFlashlightChangeStateCallback(void *callback);
+    extern void sf_iplinit_sub_8006C824(sint32 level);
+#define rt ((struct SfIpGobj *)object)
+    struct SfIpMatrix m;
+    struct SfIpVec pos;
+    sint32 model;
+    sint32 i;
+    sint32 level;
+    /* FORCED: shaping_local v - one byte local for the grenade flag/state constants, so the constant 1 after the loop is a fresh register (s1) like retail. */
+    uint8 v;
+    /* FORCED: shaping_local id - the object id read into a local before the flags23 store, so the load comes first. */
+    sint32 id;
+
+    sf_iplinit_LevelGetHMDModel(sf_iplinit_hmdname_8014C4DC, &sf_iplinit_hmd_80116AEC);
+    sf_iplinit_EGSAnimHMDCreate(sf_iplinit_hmd_80116AEC, iAnimationArray, 0, 30, &rt->anim_08, 0);
+    rt->anim_08->unk_14 = rt->id_02 + 0x2000;
+    sf_iplinit_EGSAnimSetReferenceAnim(rt->anim_08);
+    {
+        struct SfIpBox *box = rt->anim_08->box_10;
+        sint16 save = box->unk_18;
+
+        box->unk_18 = 32;
+        sf_iplinit_InitBxv(rt->anim_08->box_10);
+        box->unk_18 = save;
+    }
+    sf_iplinit_player_80116B9C = rt;
+    sf_iplinit_EGSDisplayAddAnim(sf_iplinit_camera_80115D84->display, rt->anim_08);
+    rt->anim_08->unk_16 = -1;
+    sf_iplinit_CobjAddBulletCollisionBoxGobj(rt, 1, 0, 0);
+    sf_iplinit_EGSDisplayPointSourceInit(sf_iplinit_point_80135D88);
+    sf_iplinit_EGSDisplayPointSourceFrame(sf_iplinit_point_80135D88, rt->anim_08->skel_18->frame_20);
+    sf_iplinit_EGSDisplayPointSourceParams(sf_iplinit_point_80135D88, 200, 0x20282828);
+    *frame = rt->anim_08->frame_0C;
+    sf_iplinit_LevelGetGameObjectMatrix(rt->id_02, &m);
+    pos.vx = m.t.vx;
+    pos.vy = m.t.vy;
+    pos.vz = m.t.vz;
+    pos.vy += 105;
+    m.t.vx = pos.vx;
+    m.t.vy = pos.vy;
+    m.t.vz = pos.vz;
+    sf_iplinit_MovementGobjInit(rt, &m, 0, 0, 1);
+    sf_iplinit_MovementGobjInitCAS(rt, 30144, 0x18500, 0x1000, 3686, 1433, 1);
+    sf_iplinit_PhysicsGobjBasicInit(rt, 0x1000, 1);
+    InitPlayerCollision(rt);
+    for (i = 0; i < 2; i++) {
+        mGrenadeGobj[i] = sf_iplinit_EGSMemMalloc(0x24);
+        if (mGrenadeGobj[i] == 0) {
+            sf_iplinit_EGSDebugAssert(1, 0, sf_iplinit_file_8014C284, 2738);
+        }
+        sf_iplinit_EGSFrameCreate(&sf_iplinit_frames_80116A80[i]);
+        sf_iplinit_LevelGetModel(sf_iplinit_grenade_8014C4E8, &model);
+        sf_iplinit_EGSAnimSimpleCreate(model, sf_iplinit_frames_80116A80[i], 0x04010000, &mGrenadeGobj[i]->anim_08);
+        mGrenadeGobj[i]->anim_08->skel_18 = 0;
+        mGrenadeGobj[i]->anim_08->flags_09 = 0x11;
+        mGrenadeGobj[i]->anim_08->skel_18 = 0;
+        mGrenadeGobj[i]->unk_0C = 0;
+        sf_iplinit_MovementGobjInit(mGrenadeGobj[i], &m, 0, 0, 0);
+        sf_iplinit_PhysicsGobjBasicInit(mGrenadeGobj[i], 0x1000, 1);
+        sf_iplinit_CollisionGobjBasicInit(mGrenadeGobj[i], 0x80000001, 409, 3993, -1, -1);
+        mGrenadeGobj[i]->unk_10 = 0;
+        mGrenadeGobj[i]->id_02 = 666;
+        mGrenadeGobj[i]->unk_22 = 15;
+        v = 1;
+        mGrenadeGobj[i]->flags_00 = v;
+        v = 19;
+        mGrenadeGobj[i]->unk_04 = v;
+    }
+    id = rt->id_02;
+    rt->unk_23 = 0;
+    /* FORCED: block_barrier - ends the scheduling region after the flags23 store, which then fills the id load delay like retail. */
+    do {
+    } while (0);
+    rt->info_18 = sf_iplinit_info_80115CCC + id * 76 + 0x38;
+    /* FORCED: block_barrier - keeps the npcState store after the health-info computation (it lands in the jal delay slot like retail).
+       Best natural form: 1180/1172 bytes (no barriers or shaping locals); without the barriers only, 1172 bytes with 16 differing lines. */
+    do {
+    } while (0);
+    rt->unk_22 = 1;
+    sf_iplinit_EGSDisplayFlashlightInit(gPlayerFlashlight);
+    sf_iplinit_EGSDisplayFlashlightFrame(gPlayerFlashlight, rt->anim_08->skel_18->frame_00, 1);
+    sf_iplinit_EGSDisplayFlashlightParams(gPlayerFlashlight, gLevData->r, gLevData->g, gLevData->b);
+    sf_iplinit_PlayerSetFlashlightChangeStateCallback(0);
+    sf_iplinit_byte_80127D98 = 1;
+    sf_iplinit_word_80127DA0 = 0;
+    sf_iplinit_word_80127D9C = 0;
+    mShootReqFlag = 0;
+    sf_iplinit_sniper_80115E80 = 0;
+    sf_iplinit_byte_80116B32 = 0;
+    gPlayerRadioFlag = 0;
+    level = sf_iplinit_level_80130C88;
+    if (sf_iplinit_level_80130C88 == 3) {
+        mFootFx = 1;
+    } else if (sf_iplinit_level_80130C88 == 7 || sf_iplinit_level_80130C88 == 9 || sf_iplinit_level_80130C88 == 10) {
+        mFootFx = 2;
+    } else {
+        mFootFx = 0;
+    }
+    sf_iplinit_word_80116938 = 0;
+    mUseInfo = 0;
+    sf_iplinit_target_80116A9A = -1;
+    gPlayerOnFireFlag = 0;
+    sf_iplinit_sub_8006C824(level);
+#undef rt
+}
+
 #else
 typedef int sf_overlay_init_counterparts_ps1_only;
 #endif

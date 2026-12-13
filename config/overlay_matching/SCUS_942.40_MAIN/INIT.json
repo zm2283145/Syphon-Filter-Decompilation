@@ -3473,6 +3473,284 @@
       ]
     },
     {
+      "name": "PlayerInit",
+      "guest_name": "sf_PlayerInit",
+      "address": "0x80153d88",
+      "size": 1172,
+      "target_sha256": "a30cb711407b0345a049bec3557c0ac96f5047883313f550f4768e02b8b7d893",
+      "native_source": "src/recovered/overlay_init_counterparts.c",
+      "native_body_sha256": "9e54f11c19606cdcf71cdecf3a74fa30fa20c1e7bb51fde9e9020e6a1a261360",
+      "guest_source": "src/xport/overlays/init/counterparts.c",
+      "guest_body_sha256": "c45c304f17ac6f509eec36f2a1874e38533f5b2114036c6a495869bb1c99ee81",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_iplinit_hmdname_8014C4DC",
+          "address": "0x8014c4dc",
+          "size": 4,
+          "access_width": 1
+        },
+        {
+          "name": "sf_iplinit_hmd_80116AEC",
+          "address": "0x80116aec",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "iAnimationArray",
+          "address": "0x80127dc0",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_iplinit_player_80116B9C",
+          "address": "0x80116b9c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_iplinit_camera_80115D84",
+          "address": "0x80115d84",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_iplinit_point_80135D88",
+          "address": "0x80135d88",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "mGrenadeGobj",
+          "address": "0x801169d8",
+          "size": 8,
+          "access_width": 4
+        },
+        {
+          "name": "sf_iplinit_file_8014C284",
+          "address": "0x8014c284",
+          "size": 12,
+          "access_width": 1
+        },
+        {
+          "name": "sf_iplinit_frames_80116A80",
+          "address": "0x80116a80",
+          "size": 8,
+          "access_width": 4
+        },
+        {
+          "name": "sf_iplinit_grenade_8014C4E8",
+          "address": "0x8014c4e8",
+          "size": 4,
+          "access_width": 1
+        },
+        {
+          "name": "sf_iplinit_info_80115CCC",
+          "address": "0x80115ccc",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "gPlayerFlashlight",
+          "address": "0x8012f9b8",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "gLevData",
+          "address": "0x80116a60",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_iplinit_byte_80127D98",
+          "address": "0x80127d98",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_iplinit_word_80127DA0",
+          "address": "0x80127da0",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_iplinit_word_80127D9C",
+          "address": "0x80127d9c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "mShootReqFlag",
+          "address": "0x80116a94",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_iplinit_sniper_80115E80",
+          "address": "0x80115e80",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_iplinit_byte_80116B32",
+          "address": "0x80116b32",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "gPlayerRadioFlag",
+          "address": "0x80116944",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_iplinit_level_80130C88",
+          "address": "0x80130c88",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "mFootFx",
+          "address": "0x80116a00",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_iplinit_word_80116938",
+          "address": "0x80116938",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "mUseInfo",
+          "address": "0x80116a98",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_iplinit_target_80116A9A",
+          "address": "0x80116a9a",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "gPlayerOnFireFlag",
+          "address": "0x801169c0",
+          "size": 1,
+          "access_width": 1
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "sf_iplinit_LevelGetHMDModel",
+          "address": "0x80017244"
+        },
+        {
+          "name": "sf_iplinit_EGSAnimHMDCreate",
+          "address": "0x800d9110"
+        },
+        {
+          "name": "sf_iplinit_EGSAnimSetReferenceAnim",
+          "address": "0x800cb554"
+        },
+        {
+          "name": "sf_iplinit_InitBxv",
+          "address": "0x80076990"
+        },
+        {
+          "name": "sf_iplinit_EGSDisplayAddAnim",
+          "address": "0x800c818c"
+        },
+        {
+          "name": "sf_iplinit_CobjAddBulletCollisionBoxGobj",
+          "address": "0x80073cd8"
+        },
+        {
+          "name": "sf_iplinit_EGSDisplayPointSourceInit",
+          "address": "0x800cd608"
+        },
+        {
+          "name": "sf_iplinit_EGSDisplayPointSourceFrame",
+          "address": "0x800cd61c"
+        },
+        {
+          "name": "sf_iplinit_EGSDisplayPointSourceParams",
+          "address": "0x800cd624"
+        },
+        {
+          "name": "sf_iplinit_LevelGetGameObjectMatrix",
+          "address": "0x8001704c"
+        },
+        {
+          "name": "sf_iplinit_MovementGobjInit",
+          "address": "0x80048884"
+        },
+        {
+          "name": "sf_iplinit_MovementGobjInitCAS",
+          "address": "0x8004a240"
+        },
+        {
+          "name": "sf_iplinit_PhysicsGobjBasicInit",
+          "address": "0x800223e0"
+        },
+        {
+          "name": "InitPlayerCollision",
+          "address": "0x80153a50"
+        },
+        {
+          "name": "sf_iplinit_EGSMemMalloc",
+          "address": "0x800de414"
+        },
+        {
+          "name": "sf_iplinit_EGSDebugAssert",
+          "address": "0x800ddc34"
+        },
+        {
+          "name": "sf_iplinit_EGSFrameCreate",
+          "address": "0x800db558"
+        },
+        {
+          "name": "sf_iplinit_LevelGetModel",
+          "address": "0x80017270"
+        },
+        {
+          "name": "sf_iplinit_EGSAnimSimpleCreate",
+          "address": "0x800d8cdc"
+        },
+        {
+          "name": "sf_iplinit_CollisionGobjBasicInit",
+          "address": "0x8006e0d8"
+        },
+        {
+          "name": "sf_iplinit_EGSDisplayFlashlightInit",
+          "address": "0x800cd6d8"
+        },
+        {
+          "name": "sf_iplinit_EGSDisplayFlashlightFrame",
+          "address": "0x800cd710"
+        },
+        {
+          "name": "sf_iplinit_EGSDisplayFlashlightParams",
+          "address": "0x800cd724"
+        },
+        {
+          "name": "sf_iplinit_PlayerSetFlashlightChangeStateCallback",
+          "address": "0x80024278"
+        },
+        {
+          "name": "sf_iplinit_sub_8006C824",
+          "address": "0x8006c824"
+        }
+      ],
+      "forced_match": [
+        "block_barrier",
+        "shaping_local"
+      ]
+    },
+    {
       "name": "GameCameraScrimInit",
       "guest_name": "sf_GameCameraScrimInit",
       "address": "0x8015421c",
