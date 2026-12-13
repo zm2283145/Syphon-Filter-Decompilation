@@ -17542,6 +17542,34 @@
       "forced_match": [
         "block_barrier"
       ]
+    },
+    {
+      "name": "sub_80025DFC",
+      "address": "0x80025DFC",
+      "size": 2060,
+      "target_sha256": "525da57ec949e8a997b300285b749ba9801601bbcfd06dee53fba467161228cb",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gWeaponInfo,gCurrentWeapon,gPlayerOffset,gSniperMode,gExeTick,particleTaserState,gPlayerFlashlight,SfWord_80116B0C,mShootInfo"
+      ]
+    },
+    {
+      "name": "LOSGeometry_GetIntersectLine2AnimFacePlane",
+      "address": "0x80078724",
+      "size": 1196,
+      "target_sha256": "b49074d7e94c26ca10eb8fe6589d0bb11e91db1f2825ad281ebe0f55ddba7380",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "prototype": "0x80078070",
+      "forced_match": [
+        "shaping_local",
+        "asm_barrier"
+      ]
     }
   ],
   "external_functions": [
@@ -18905,12 +18933,6 @@
       "status": "US retail approximate-distance call target of sub_80088FB4; address binding only, independent C matching hold unchanged."
     },
     {
-      "name": "LOSGeometry_GetIntersectLine2AnimFacePlane",
-      "address": "0x80078724",
-      "prototype": "0x80078070",
-      "status": "Reference from the line-of-sight box-face helper. The counterpart in the prototype calls this SIPHON.MAP routine with the ray, face, and two outputs."
-    },
-    {
       "name": "TextStringMakeNoise",
       "address": "0x800861AC",
       "prototype": "0x80085118",
@@ -19560,6 +19582,11 @@
     {
       "name": "SsSepSetCrescendo",
       "address": "0x800F2940"
+    },
+    {
+      "name": "sub_8003352C",
+      "address": "0x8003352C",
+      "identity_evidence": "Retail inventory start; counterpart of the prototype SIPHON.MAP TargetShoot (target.c), called by sub_80025DFC with (gobj, 1, 0); body not reconstructed"
     }
   ],
   "global_pointer": "0x80115C68",
@@ -28031,6 +28058,21 @@
       "size": 12,
       "address": "0x8012FA20",
       "identity_evidence": "Authored name; retail address binding only (match-main): wind vector whose x and z ParticleUpdateMovement adds (>>5) for flag 0x4000 (prototype static D_8011D1C0)"
+    },
+    {
+      "name": "mShootInfo",
+      "address": "0x80127D98",
+      "size": 12,
+      "identity_evidence": "Prototype SIPHON.MAP mShootInfo (0x80127CC8): fire-button state of player.c (released byte, burst count, last shot tick) read and written by sub_80025DFC (iPlayerShoot counterpart); its tick word is also the existing access view SfWord_80127DA0",
+      "inferred_type": "Access view (released u8, burst s32, lastTick u32); no Data matching credit"
+    },
+    {
+      "name": "SfByte_80116062",
+      "address": "0x80116062",
+      "size": 1,
+      "access_width": 1,
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
+      "identity_evidence": "Authored name; retail address binding only (match-main): gp byte that turns on the view-angle tolerance in LOSGeometry_GetIntersectLine2AnimFacePlane"
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",
