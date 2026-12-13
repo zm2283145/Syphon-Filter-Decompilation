@@ -1223,3 +1223,146 @@ void sub_80026808(uint8_t *grenadePtr)
 #undef SF_GR_FIX
 }
 #endif
+
+/* 0x80078724: LOSGeometry_GetIntersectLine2AnimFacePlane (prototype MAP name; UnfilteredSyphon gtegeo.c). Intersects a ray with the plane of an animated face: flips the face's vertex y, builds and normalises the face normal (stored back as halfwords), intersects (origin returned and a miss reported when the ray is parallel), then tests the point against the face with iLOSGeometry_IsIntersectPoint2CoplanarAnimFace, using a tolerance of 4 or, when SfByte_80116062 is set, 4 plus 27/4096 of one minus the cosine between the ray and the normal (retail-only), and flips the y back. FORCED (shaping_local, asm_barrier): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+int32_t LOSGeometry_GetIntersectLine2AnimFacePlane(uint8_t *rayPtr, uint8_t *facePtr, int32_t *outPtr, int32_t *normalPtr)
+{
+    typedef struct SfLfVec {
+        int32_t vx, vy, vz, pad;
+    } SfLfVec;
+    typedef struct SfLfFix {
+        int32_t vx, vy;
+    } SfLfFix;
+    typedef struct SfLfSVec {
+        int16_t vx, vy, vz, pad;
+    } SfLfSVec;
+    typedef struct SfLfRay {
+        SfLfVec origin;
+        SfLfVec dir;
+    } SfLfRay;
+    typedef struct SfLfFace {
+        int32_t count;
+        uint8_t pad04[4];
+        SfLfSVec *faceNormal;
+        uint8_t pad0C[8];
+        SfLfSVec *v[4];
+    } SfLfFace;
+    extern uint8_t SfByte_80116062;
+    extern void OuterProduct0(SfLfVec *a, SfLfVec *b, SfLfVec *out);
+    extern void LOSVectorNormal(SfLfVec *in, SfLfVec *out);
+    extern uint8_t iLOSGeometry_IsIntersectPoint2CoplanarAnimFace(SfLfVec *p, SfLfFace *face, int32_t tolerance);
+#define ray ((SfLfRay *)rayPtr)
+#define face ((SfLfFace *)facePtr)
+#define out ((SfLfVec *)outPtr)
+#define normal ((SfLfVec *)normalPtr)
+#define SF_LF_FIX(x) ((x) >= 0 ? (x) >> 12 : -(-(x) >> 12))
+#define SF_LF_MIN(a, b) ((a) > (b) ? (b) : (a))
+#define SF_LF_MAX(a, b) ((a) > (b) ? (a) : (b))
+    SfLfVec edge1;
+    SfLfVec edge0;
+    SfLfFix denom;
+    SfLfVec base;
+    SfLfVec diff;
+    SfLfVec step;
+    SfLfFix num;
+    int32_t i;
+    int32_t miss;
+    int32_t tolerance;
+    int32_t t;
+    int32_t a;
+    int32_t b;
+
+    miss = 0;
+    for (i = 0; i < face->count; i++) {
+        face->v[i]->vy = -face->v[i]->vy;
+    }
+    edge1.vx = face->v[2]->vx - face->v[1]->vx;
+    edge1.vy = face->v[2]->vy - face->v[1]->vy;
+    edge1.vz = face->v[2]->vz - face->v[1]->vz;
+    edge0.vx = face->v[0]->vx - face->v[1]->vx;
+    edge0.vy = face->v[0]->vy - face->v[1]->vy;
+    edge0.vz = face->v[0]->vz - face->v[1]->vz;
+    OuterProduct0(&edge1, &edge0, normal);
+    LOSVectorNormal(normal, normal);
+    face->faceNormal->vx = normal->vx;
+    face->faceNormal->vy = normal->vy;
+    face->faceNormal->vz = normal->vz;
+    denom.vx = ray->dir.vx * normal->vx + ray->dir.vy * normal->vy + ray->dir.vz * normal->vz;
+    denom.vx = SF_LF_FIX(denom.vx);
+    if (denom.vx != 0) {
+        base.vx = face->v[1]->vx;
+        base.vy = face->v[1]->vy;
+        base.vz = face->v[1]->vz;
+        diff.vx = base.vx - ray->origin.vx;
+        diff.vy = base.vy - ray->origin.vy;
+        diff.vz = base.vz - ray->origin.vz;
+        num.vx = diff.vx * normal->vx + diff.vy * normal->vy + diff.vz * normal->vz;
+        /* FORCED: t, a and b only reorder the statements: each result is stored after the next call's arguments are
+           loaded (so the stores land in the call delay slots as retail schedules them), as in the prototype; and the empty
+           asm in the positive arm of the tolerance rounding keeps the shift out of the jump's delay slot, which then takes
+           the +4 from the join as in retail. Best natural result 254/299 words (size 1,192). */
+        t = SF_LF_FIX(num.vx);
+        a = ray->dir.vx;
+        b = denom.vx;
+        num.vx = t;
+        t = EGSMathFIXDiv(a, b);
+        a = ray->dir.vy;
+        b = denom.vx;
+        step.vx = t;
+        step.vy = EGSMathFIXDiv(a, b);
+        a = ray->dir.vz;
+        b = denom.vx;
+        t = EGSMathFIXDiv(a, b);
+        a = step.vx;
+        b = num.vx;
+        step.vz = t;
+        t = EGSMathFIXMul(a, b);
+        a = step.vy;
+        b = num.vx;
+        step.vx = t;
+        t = EGSMathFIXMul(a, b);
+        a = step.vz;
+        b = num.vx;
+        step.vy = t;
+        step.vz = EGSMathFIXMul(a, b);
+        out->vx = ray->origin.vx + step.vx;
+        out->vy = ray->origin.vy + step.vy;
+        out->vz = ray->origin.vz + step.vz;
+    } else {
+        *out = ray->origin;
+        miss = 1;
+    }
+    if (!miss) {
+        tolerance = 4;
+        if (SfByte_80116062) {
+            GTEMath_VectorNormal((uint32_t)(uintptr_t)&ray->dir, (uint32_t)(uintptr_t)&base);
+            num.vy = EGSMathFIXMul(base.vx, normal->vx) + EGSMathFIXMul(base.vy, normal->vy)
+                + EGSMathFIXMul(base.vz, normal->vz);
+            num.vy = abs(num.vy);
+            num.vy = SF_LF_MAX(SF_LF_MIN(num.vy, 0x1000), 0);
+            t = (0x1000 - num.vy) * 27;
+            if (t >= 0) {
+                t >>= 12;
+                __asm__("");
+            } else {
+                t = -(-t >> 12);
+            }
+            tolerance = t + 4;
+        }
+        miss = iLOSGeometry_IsIntersectPoint2CoplanarAnimFace(out, face, tolerance) != 1;
+    }
+    for (i = 0; i < face->count; i++) {
+        face->v[i]->vy = -face->v[i]->vy;
+    }
+    face->faceNormal->vy = -face->faceNormal->vy;
+    return miss;
+#undef ray
+#undef face
+#undef out
+#undef normal
+#undef SF_LF_FIX
+#undef SF_LF_MIN
+#undef SF_LF_MAX
+}
+#endif
