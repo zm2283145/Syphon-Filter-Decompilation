@@ -1959,6 +1959,373 @@ void LevelLoadCallback(void)
 #undef SPAD_LEAVE
 }
 
+/* INIT 0x80152EEC; prototype SIPHON.MAP name SetupTerrain (prototype main terrain.c; retail moved it into INIT) (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Builds the sector map from the level's WLDEMD.HOG directory, the terrain sector animations, the stream cache blocks and (when preloading) the preloaded cache blocks. Retail marks big sectors from the level data's 16-entry list at +0x78 instead of the prototype's 'O' name prefix. The block count division carries the divide-by-zero traps (reviewed --expand-div flag). */
+void SetupTerrain(sint32 sectorsPerBlock, uint8 preload)
+{
+    struct SfTeFile { uint8 pos[4]; uint32 size; char name[16]; };
+    struct SfTeDir { sint32 unk0; sint32 numBlocks; sint32 offsetTable; sint32 names; sint32 dataStart; };
+    struct SfTeMap { char *name; uint8 pos[4]; uint8 numParts; uint8 id; uint8 originalId; uint8 pad0B; sint16 size; sint16 pad0E; };
+    struct SfTeModel { uint8 pad00[32]; sint32 data; uint8 pad24[4]; sint32 flags; };
+    struct SfTeAnim { uint8 pad00[16]; struct SfTeModel *model; };
+    struct SfTeSector { struct SfTeAnim *anim; sint32 parts[14]; };
+    struct SfTeCache { sint32 data; struct SfTeAnim *owner; struct SfTeMap *map; sint32 sector; sint32 state; };
+    struct SfTeHeader { uint8 pad00[8]; sint32 cacheOffset; uint8 pad0C[36]; sint32 base; uint32 preloadCount; uint8 preload[4]; };
+    struct SfTeLev { uint8 pad00[120]; uint8 big[24]; uint8 neighbors[1][15]; };
+    struct SfTeReq { uint8 pad00[24]; sint32 tag; uint8 pad1C[12]; };
+    extern sint16 sf_iterr_level_80130C88;
+    extern sint32 sf_iterr_activation_80116B54;
+    extern struct SfTeLev *sf_iterr_gLevData;
+    extern sint32 sf_iterr_perblock_8011696C;
+    extern char sf_iterr_filename_80128DF8[];
+    extern char sf_iterr_fmt_8014C474[];
+    extern char *sf_iterr_gLevelNames[20];
+    extern char sf_iterr_file_8014C284[];
+    extern struct SfTeDir *sf_iterr_dir_80116A44;
+    extern struct SfTeMap *sf_iterr_map_80116BA4;
+    extern struct SfTeSector *sf_iterr_sector_80116994;
+    extern sint32 sf_iterr_count_801169B0;
+    extern uint8 sf_iterr_identity_8010E1EC[];
+    extern sint32 sf_iterr_blocks_80116950, sf_iterr_free_80116A50, sf_iterr_inactive_801169E4;
+    extern struct SfTeCache *sf_iterr_cache_80116A8C;
+    extern struct SfTeHeader *sf_iterr_header_80116B94;
+    extern sint32 sf_iterr_gcache_8011693C;
+    extern sint32 sf_iterr_sprintf(char *out, char *fmt, ...);
+    extern struct SfTeFile *sf_iterr_EGSFileSearchCD(struct SfTeFile *file, char *name);
+    extern void sf_iterr_EGSDebugAssert(sint32 a, sint32 b, char *file, sint32 line);
+    extern sint32 sf_iterr_CdPosToInt(struct SfTeFile *pos);
+    extern sint32 sf_iterr_EGSHogOpenDirectoryOnly(char *path, sint32 unused, struct SfTeDir **out);
+    extern void *sf_iterr_EGSMemMalloc(sint32 size);
+    extern void sf_iterr_CdIntToPos(sint32 sector, uint8 *pos);
+    extern sint32 sf_iterr_strlen(char *s);
+    extern char *sf_iterr_strchr(char *s, sint32 c);
+    extern void sf_iterr_EGSAnimSimpleCreate(sint32 model, void *frame, sint32 flags, struct SfTeAnim **out);
+    extern void sf_iterr_TerrainStreamCallback(struct SfTeReq *req);
+    extern void sf_iterr_SysLoadTextureCacheOverlay(sint32 a, sint32 b);
+    struct SfTeFile file;
+    struct SfTeDir *dir = 0;
+    struct SfTeDir *hdr;
+    sint32 base;
+    sint32 maxBlocks = 0;
+    struct SfTeFile *found;
+    uint8 *list;
+    uint8 big;
+    char *names;
+    sint32 *offsets;
+    sint32 count;
+    struct SfTeMap *map;
+    sint32 i;
+    sint32 end;
+    sint32 start;
+    sint32 size;
+    uint8 c;
+    char *dot;
+    struct SfTeModel *model;
+    sint32 j;
+    sint16 blocks;
+    uint8 *neighbor;
+    sint32 cache;
+    struct SfTeCache *entry;
+    uint8 sector;
+    uint8 last;
+    sint32 part;
+    struct SfTeHeader *lh;
+    uint8 *ids;
+
+    sf_iterr_perblock_8011696C = sectorsPerBlock;
+    sf_iterr_activation_80116B54 = 5;
+    list = sf_iterr_gLevData->big;
+    sf_iterr_sprintf(sf_iterr_filename_80128DF8, sf_iterr_fmt_8014C474, sf_iterr_gLevelNames[sf_iterr_level_80130C88]);
+    found = sf_iterr_EGSFileSearchCD(&file, sf_iterr_filename_80128DF8);
+    if (found == 0) {
+        sf_iterr_EGSDebugAssert(1, 0, sf_iterr_file_8014C284, 2019);
+    }
+    base = sf_iterr_CdPosToInt(found);
+    if (sf_iterr_EGSHogOpenDirectoryOnly(sf_iterr_filename_80128DF8, 0, &dir) != 0) {
+        sf_iterr_EGSDebugAssert(1, 0, sf_iterr_file_8014C284, 2023);
+    }
+    sf_iterr_dir_80116A44 = dir;
+    hdr = sf_iterr_dir_80116A44;
+    names = (char *)hdr + hdr->names;
+    count = hdr->numBlocks;
+    offsets = (sint32 *)((uint8 *)hdr + hdr->offsetTable);
+    sf_iterr_map_80116BA4 = sf_iterr_EGSMemMalloc(count * sizeof(struct SfTeMap));
+    sf_iterr_sector_80116994 = sf_iterr_EGSMemMalloc(count * sizeof(struct SfTeSector));
+    sf_iterr_count_801169B0 = count;
+    for (i = 0; i < count; i++) {
+        map = &sf_iterr_map_80116BA4[i];
+        big = 0;
+        start = offsets[i];
+        if (i == count - 1) {
+            end = found->size - hdr->dataStart;
+        } else {
+            end = offsets[i + 1];
+        }
+        sf_iterr_CdIntToPos(base + ((uint32)(start + hdr->dataStart) >> 11), map->pos);
+        size = start + 1;
+        size = end - size;
+        map->name = names;
+        map->size = size;
+        map->numParts = ((uint32)size / (sf_iterr_perblock_8011696C << 11) + 1) * sf_iterr_perblock_8011696C;
+        map->id = i;
+        map->originalId = i;
+        c = names[0];
+        {
+            sint32 k;
+
+            for (k = 0; k < 16; k++) {
+                if (list[k] == 0xFF) {
+                    break;
+                }
+                if (list[k] == i) {
+                    big = 1;
+                    break;
+                }
+            }
+        }
+        names += sf_iterr_strlen(names) + 1;
+        dot = sf_iterr_strchr(map->name, '.');
+        if (dot != 0) {
+            *dot = 0;
+        }
+        sf_iterr_EGSAnimSimpleCreate(-1, sf_iterr_identity_8010E1EC, 0x1000000, &sf_iterr_sector_80116994[i].anim);
+        if (big) {
+            sf_iterr_sector_80116994[i].anim->model->flags |= 0x20000;
+        }
+        if (c == '8' || c == '9') {
+            model = sf_iterr_sector_80116994[i].anim->model;
+            if (c == '9') {
+                model->flags |= 0x200000;
+            } else {
+                model->flags |= 0x100000;
+            }
+        }
+    }
+    for (i = 0; i < count; i++) {
+        neighbor = sf_iterr_gLevData->neighbors[i];
+        blocks = sf_iterr_map_80116BA4[i].numParts / sf_iterr_perblock_8011696C;
+        for (j = 0; *neighbor != 0xFF && j < 14; j++, neighbor++) {
+            if (*neighbor != 0xFE) {
+                struct SfTeMap *m = &sf_iterr_map_80116BA4[*neighbor];
+
+                blocks += m->numParts / sf_iterr_perblock_8011696C;
+            }
+        }
+        if (maxBlocks < blocks) {
+            maxBlocks = blocks;
+        }
+    }
+    sf_iterr_blocks_80116950 = maxBlocks;
+    sf_iterr_free_80116A50 = maxBlocks;
+    sf_iterr_inactive_801169E4 = maxBlocks;
+    sf_iterr_cache_80116A8C = sf_iterr_EGSMemMalloc(maxBlocks * sizeof(struct SfTeCache));
+    sf_iterr_gcache_8011693C = sf_iterr_header_80116B94->base + sf_iterr_header_80116B94->cacheOffset;
+    cache = sf_iterr_gcache_8011693C;
+    for (i = 0; i < maxBlocks; i++) {
+        sf_iterr_cache_80116A8C[i].data = cache;
+        sf_iterr_cache_80116A8C[i].owner = 0;
+        sf_iterr_cache_80116A8C[i].map = 0;
+        sf_iterr_cache_80116A8C[i].sector = -1;
+        sf_iterr_cache_80116A8C[i].state = 1;
+        cache += sectorsPerBlock << 11;
+    }
+    if (preload) {
+        struct SfTeReq req;
+
+        last = 0xFE;
+        part = 0;
+        lh = sf_iterr_header_80116B94;
+        ids = lh->preload;
+        for (i = 0; i < lh->preloadCount; i++) {
+            entry = &sf_iterr_cache_80116A8C[i];
+            sector = ids[i];
+            entry->sector = sector;
+            entry->state = -1;
+            entry->map = &sf_iterr_map_80116BA4[sector];
+            sf_iterr_free_80116A50--;
+            entry->owner = sf_iterr_sector_80116994[sector].anim;
+            sf_iterr_inactive_801169E4--;
+            if (sector != last) {
+                if (last != 0xFE) {
+                    req.tag = last;
+                    sf_iterr_TerrainStreamCallback(&req);
+                }
+                part = 0;
+                sf_iterr_sector_80116994[sector].anim->model->data = entry->data & 0x7FFFFFFF;
+                last = sector;
+            } else {
+                part++;
+            }
+            sf_iterr_sector_80116994[sector].parts[part] = entry->data;
+        }
+        req.tag = last;
+        sf_iterr_TerrainStreamCallback(&req);
+    }
+    sf_iterr_SysLoadTextureCacheOverlay(0, 0);
+}
+
+/* INIT 0x8014E1B8; authored name (no prototype SIPHON.MAP entry; INIT's counterpart of the TITLE AnimateMemCardScreen frame, MrSapps/UnfilteredSyphon title.c used as orientation; retail decides). Builds (frame <= 0) and animates the level-load (mode six) frame: 17 outline polys with their edge lines, 43 grid lines and three accent lines; on = adds them progressively with frame (edges 11/15 stay hidden), off = removes the spare text window and deletes them. Calls InitUpdateModeSixLines(0) after building the polys. */
+uint8 InitAnimateModeSixScreen(uint8 on, sint32 frame)
+{
+    struct SfM6Poly { void *next; sint32 type; uint8 opaque08[4]; sint32 rgbc; uint8 opaque10[20]; };
+    struct SfM6Line { void *next; sint32 type; uint8 opaque08[4]; sint32 rgbc; uint8 opaque10[8]; };
+#define SF_M6_XY(x, y) (((x) & 0xFFFF) | ((y) << 16))
+#define SF_M6_COUNT(a) (sizeof(a) / sizeof((a)[0]))
+    extern const sint32 sf_im6_points_8014C17C[18][2];
+    extern struct SfM6Poly sf_im6_polys_801546FC[17];
+    extern struct SfM6Line sf_im6_edges_80154960[17][2];
+    extern struct SfM6Line sf_im6_lines_80154C90[43];
+    extern struct SfM6Line sf_im6_extra_80155098[3];
+    extern void *sf_im6_camera_80116964;
+    extern uint8 sf_im6_window_80115F16;
+    extern void sf_im6_EGSDisplayBuildPoly4F(void *poly, sint32 color, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_im6_EGSDisplayBuildLineF(void *line, sint32 color, sint32 a, sint32 b);
+    extern void sf_im6_InitUpdateModeSixLines(sint32 percent);
+    extern void sf_im6_EGSDisplayAddPoly(void *camera, void *poly);
+    extern void sf_im6_EGSDisplayDeletePoly(void *camera, void *poly);
+    extern void sf_im6_TextRemoveWindowNow(sint32 window);
+    sint32 i;
+    sint32 x;
+    sint16 y;
+    struct SfM6Line *line;
+
+    if (frame <= 0 && on) {
+        const sint32 (*pt)[2] = sf_im6_points_8014C17C;
+        struct SfM6Poly *poly = sf_im6_polys_801546FC;
+        struct SfM6Line *edge = sf_im6_edges_80154960[0];
+
+        line = sf_im6_lines_80154C90;
+        for (i = 0; i < SF_M6_COUNT(sf_im6_polys_801546FC); i++, pt++) {
+            sint32 nextOuter, nextInner;
+
+            nextOuter = pt[1][0];
+            nextInner = pt[1][1];
+            sf_im6_EGSDisplayBuildPoly4F(poly, 0x5A281E, pt[0][0], pt[0][1], nextOuter, nextInner);
+            poly->type = 2;
+            poly++;
+            poly->next = 0;
+            sf_im6_EGSDisplayBuildLineF(edge, 0xB4645A, pt[0][0], nextOuter);
+            edge->type = 1;
+            edge++;
+            edge->next = 0;
+            sf_im6_EGSDisplayBuildLineF(edge, 0xB4645A, pt[0][1], nextInner);
+            edge->type = 1;
+            edge++;
+            edge->next = 0;
+        }
+        sf_im6_InitUpdateModeSixLines(0);
+        for (i = 0; i < 27; i++) {
+            x = i * 12 - 156;
+            y = 70;
+            if (i >= 9 && i < 18) {
+                y = 83;
+            }
+            sf_im6_EGSDisplayBuildLineF(line, 0x461E28, SF_M6_XY(x, -93), SF_M6_XY(x, y));
+            line->type = 7;
+            line++;
+            line->next = 0;
+        }
+        for (i = 0; i < 16; i++) {
+            x = i * 10 - 88;
+            sf_im6_EGSDisplayBuildLineF(line, 0x461E28, SF_M6_XY(-167, (uint16)x), SF_M6_XY(167, (uint16)x));
+            line->type = 7;
+            line++;
+            line->next = 0;
+        }
+        {
+            struct SfM6Line *x3 = sf_im6_extra_80155098;
+
+            for (i = 0; i < 3; i++, x3++) {
+                sf_im6_EGSDisplayBuildLineF(x3, 0xFFB478, SF_M6_XY(-50, (uint16)(i + 79)), SF_M6_XY(-50, (uint16)(i + 79)));
+            }
+        }
+    }
+    if (on) {
+        struct SfM6Poly *p = sf_im6_polys_801546FC;
+        struct SfM6Line *e = sf_im6_edges_80154960[0];
+        struct SfM6Line *l;
+        sint32 nPolys;
+
+        nPolys = SF_M6_COUNT(sf_im6_polys_801546FC) * frame / 12;
+        for (i = 0; i < nPolys; i++) {
+            if (p->next == 0) {
+                sf_im6_EGSDisplayAddPoly(sf_im6_camera_80116964, p);
+            }
+            p->rgbc = 0x285A281E;
+            p++;
+            if (e->next == 0 && i != 11) {
+                sf_im6_EGSDisplayAddPoly(sf_im6_camera_80116964, e);
+            }
+            e++;
+            if (e->next == 0 && i != 15) {
+                sf_im6_EGSDisplayAddPoly(sf_im6_camera_80116964, e);
+            }
+            e++;
+        }
+        if (i < SF_M6_COUNT(sf_im6_polys_801546FC)) {
+            sf_im6_EGSDisplayAddPoly(sf_im6_camera_80116964, p);
+            p->rgbc = 0x28FFB478;
+        }
+        l = sf_im6_lines_80154C90;
+        nPolys = 43 * frame / 12;
+        for (i = 0; i < nPolys; i++) {
+            if (l->next == 0) {
+                sf_im6_EGSDisplayAddPoly(sf_im6_camera_80116964, l);
+            }
+            l->rgbc = 0x40461E28;
+            l++;
+        }
+        if (i < 43) {
+            sf_im6_EGSDisplayAddPoly(sf_im6_camera_80116964, l);
+            l->rgbc = 0x40F0B478;
+        }
+    } else {
+        struct SfM6Poly *p;
+        struct SfM6Line *e;
+        struct SfM6Line *l;
+        sint32 nPolys;
+
+        if (sf_im6_window_80115F16 != 0xFF) {
+            sf_im6_TextRemoveWindowNow(sf_im6_window_80115F16);
+            sf_im6_window_80115F16 = 0xFF;
+        }
+        nPolys = SF_M6_COUNT(sf_im6_polys_801546FC) * frame / 12;
+        p = &sf_im6_polys_801546FC[nPolys];
+        e = sf_im6_edges_80154960[nPolys];
+        for (i = nPolys; i < SF_M6_COUNT(sf_im6_polys_801546FC); i++) {
+            if (p->next != 0) {
+                sf_im6_EGSDisplayDeletePoly(sf_im6_camera_80116964, p);
+            }
+            p++;
+            if (e->next != 0) {
+                sf_im6_EGSDisplayDeletePoly(sf_im6_camera_80116964, e);
+            }
+            e++;
+            if (e->next != 0) {
+                sf_im6_EGSDisplayDeletePoly(sf_im6_camera_80116964, e);
+            }
+            e++;
+        }
+        nPolys = 43 * frame / 12;
+        l = &sf_im6_lines_80154C90[nPolys];
+        for (i = nPolys; i < 43; i++) {
+            if (l->next != 0) {
+                sf_im6_EGSDisplayDeletePoly(sf_im6_camera_80116964, l);
+            }
+            l++;
+        }
+        l = sf_im6_extra_80155098;
+        for (i = 0; i < 3; i++) {
+            if (l->next != 0) {
+                sf_im6_EGSDisplayDeletePoly(sf_im6_camera_80116964, l);
+            }
+            l++;
+        }
+    }
+#undef SF_M6_XY
+#undef SF_M6_COUNT
+    return 1;
+}
+
 #else
 typedef int sf_overlay_init_counterparts_ps1_only;
 #endif
