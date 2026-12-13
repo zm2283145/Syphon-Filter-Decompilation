@@ -17967,15 +17967,22 @@
         "--expand-div",
         "--absolute-externs=gameObjectsInfo,gPlayerOffset,SfByte_80116B7C,gCurrentWeapon,gCASJoystickGobjID,HANGpc,particleTaserState,gSniperMode,gSystemState,SfByte_80116925,SfUseInfoTarget,gPlayerOnFireFlag,SfByte_80116B70,gameObjectsModelInfo,gCamera,SfByte_80116B32,gPlayerRadioFlag,gPlayerFlashlight,gSysInfo,mShootInfo"
       ],
-      "rodata": {
-        "address": "0x80010B58",
-        "size": 172,
-        "unowned_alignment_pad": {
-          "bytes": 4,
-          "reason": "gcc 2.7.2 rounds the 43-entry (172-byte) jump table of the message switch up to 8 bytes; retail places PlayerEdgeGrabCASAnimCB's table at +172+4 (0x80010C08), the 4 zero bytes are not owned by this slot"
+      "rodata_slots": [
+        {
+          "address": "0x80010B14",
+          "size": 48,
+          "target_sha256": "43a143148868fd9e5fc4cca7cb8038534c3b76e06b883a5523e8c2744e36881c"
         },
-        "target_sha256": "13d6b670d901dcfe85c43cab59da87ac81f8fbfa4c79999e1376996b9ecbc95a"
-      }
+        {
+          "address": "0x80010B58",
+          "size": 172,
+          "unowned_alignment_pad": {
+            "bytes": 4,
+            "reason": "gcc 2.7.2 rounds the 43-entry (172-byte) jump table of the message switch up to 8 bytes; retail places PlayerEdgeGrabCASAnimCB's table at +172+4 (0x80010C08), the 4 zero bytes are not owned by this slot"
+          },
+          "target_sha256": "13d6b670d901dcfe85c43cab59da87ac81f8fbfa4c79999e1376996b9ecbc95a"
+        }
+      ]
     },
     {
       "name": "sub_80046A74",

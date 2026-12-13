@@ -9,7 +9,7 @@
 #pragma warning(disable: 4244) /* narrowing stores mirror the original byte and halfword writes */
 #endif
 
-/* 0x8002337C: sub_8002337C (prototype player.c PLAYERObjDispatch (SIPHON.MAP); placeholder name kept because the object dispatch table data_data_801028_a4.c refers to it by this name). Player object message dispatcher, 43-entry jump table at 0x80010B58: 2 create (INIT overlay entry 0x80153D88 = prototype func_80025A98, target init, CAS init from the held weapon's hold type, sniper camera, hang marker), 10 update (retail adds the taser-hit rumble, skips the sniper HMD animation for weapons 19/20, and toggles the weapon model's flag 8 from CAS flag 0x100 and the hold type), 11 sniper toggle (retail adds the taser/stream/sniper-allowed tests), 30 (retail skips weapon 18 and weapon 21 without the flashlight), 20-25/35/36 use info, 7/8 shoot, 32 game over, 13 damage rumble and fire (retail damage values and the death hand-off to the menu), 26 push, 37/38 elevator ride (retail rumble and flags), 40, 43/44 radio (retail camera offset/up block). Prototype constructs taken as-is: GOBJINFO_NPC_WEAPON (damage.c) and GOBJ_TYPE (gameobj.h) macros, the msg+4 halfword-target load. The format string and the two camera vectors live in .rodata BEFORE another function's 20-byte constant (0x80010B44, used by sub_800246C0) while the jump table comes after it, so they cannot share one generated slot: they are bound as data objects SfPlayerHangFormat / SfPlayerRadioCamOffset / SfPlayerRadioCamUp (as LIGHTObjDispatch's D_80010F24; the code is identical to literal initialisers). Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/player.c, used with the author's permission) as orientation; SF3 PLAYERObjDispatch twin consulted. PS1-only: host builds keep their xport definition. */
+/* 0x8002337C: sub_8002337C (prototype player.c PLAYERObjDispatch (SIPHON.MAP); placeholder name kept because the object dispatch table data_data_801028_a4.c refers to it by this name). Player object message dispatcher, 43-entry jump table at 0x80010B58: 2 create (INIT overlay entry 0x80153D88 = prototype func_80025A98, target init, CAS init from the held weapon's hold type, sniper camera, hang marker), 10 update (retail adds the taser-hit rumble, skips the sniper HMD animation for weapons 19/20, and toggles the weapon model's flag 8 from CAS flag 0x100 and the hold type), 11 sniper toggle (retail adds the taser/stream/sniper-allowed tests), 30 (retail skips weapon 18 and weapon 21 without the flashlight), 20-25/35/36 use info, 7/8 shoot, 32 game over, 13 damage rumble and fire (retail damage values and the death hand-off to the menu), 26 push, 37/38 elevator ride (retail rumble and flags), 40, 43/44 radio (retail camera offset/up block). Prototype constructs taken as-is: GOBJINFO_NPC_WEAPON (damage.c) and GOBJ_TYPE (gameobj.h) macros, the msg+4 halfword-target load. The format string and the two camera vectors are compiler-generated .rodata placed before another function's 20-byte constant (0x80010B44, used by sub_800246C0) while the jump table comes after it: the row declares two rodata_slots (literals 0x80010B14/48, jump table 0x80010B58/172). Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/player.c, used with the author's permission) as orientation; SF3 PLAYERObjDispatch twin consulted. PS1-only: host builds keep their xport definition. */
 #ifdef SF_PS1_MATCHING
 void sub_8002337C(void *msgArg)
 {
@@ -49,9 +49,7 @@ void sub_8002337C(void *msgArg)
     extern int32_t sfPoFlashlight_ __asm__("gPlayerFlashlight");
     extern uint8_t sfPoShootReleased_ __asm__("mShootInfo");
     extern SfPoCamera *sfPoCamera_ __asm__("gCamera");
-    extern char sfPoHangFormat_[] __asm__("SfPlayerHangFormat");
-    extern SfPoVec sfPoRadioCamOffset_ __asm__("SfPlayerRadioCamOffset");
-    extern SfPoVec sfPoRadioCamUp_ __asm__("SfPlayerRadioCamUp");    extern void sfPoCreate_(SfPoGobj *gobj, void **frame, SfPoMove *move) __asm__("SfOvlEntry_80153D88");
+    extern void sfPoCreate_(SfPoGobj *gobj, void **frame, SfPoMove *move) __asm__("SfOvlEntry_80153D88");
     extern void sfPoTargetInit_(SfPoGobj *gobj, void *a, int32_t b, int32_t c) __asm__("sub_80032784");
     extern void sfPoCASInit_(SfPoGobj *gobj, int32_t hold) __asm__("PlayerCASInit");
     extern void sfPoSniperSetupCamera_(void) __asm__("SniperSetupCamera");
@@ -126,7 +124,7 @@ void sub_8002337C(void *msgArg)
         if (sfPoHangPc_ != 0) {
             char buf[24];
 
-            sfPoSprintf_(buf, sfPoHangFormat_, sfPoHangPc_);
+            sfPoSprintf_(buf, "Hung at 0x%8lX", sfPoHangPc_);
             sfPoTextAddMarker_(gobj->id, buf, 200, 0);
             sfPoUnhang_();
         }
@@ -285,19 +283,19 @@ void sub_8002337C(void *msgArg)
     case 43:
         if (sfPoOnFire_ == 0) {
             if (sfPoCamMode_() != 11) {
-                SfPoVec offset;
-                SfPoVec up;
-
                 if (sfPoSniperMode_ != 0) {
                     sfPoCAS_(gobj->id, 0xD);
                 }
                 sfPoTargetMode_ = 0;
                 sfPoCamTarget_(0, 0, 0, 0);
                 sfPoCamDeath_(1, 9, gobj, 0, NULL, NULL, NULL, 0);
-                offset = sfPoRadioCamOffset_;
-                up = sfPoRadioCamUp_;
-                sfPoCamera_->offset = offset;
-                sfPoCamera_->up = up;
+                {
+                    SfPoVec offset = { 0x355, 0, 0, 0 };
+                    SfPoVec up = { 1, 0, 0, 0 };
+
+                    sfPoCamera_->offset = offset;
+                    sfPoCamera_->up = up;
+                }
                 sfPoCamera_->flag = 1;
                 sfPoCamMoveInfo_(sfPoCamera_, 1, 7, 1);
                 sfPoCamera_->offset.vx = 288;
