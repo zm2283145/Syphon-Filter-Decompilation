@@ -369,6 +369,140 @@ void ParkBombDefused(sint16 id, sint16 by)
     }
 }
 
+/* PARK 0x80147F8C; authored name; level particle emitter at the player (gravity -10518, 80 particles; retail stores extra=5 after the NULL test as the original does). */
+void ParkInitializeParticles(void)
+{
+    struct SfPkVec { sint32 x, y, z, pad; };
+    struct SfPkMove { struct SfPkVec position; };
+    struct SfPkRuntime { uint8 pad[12]; struct SfPkMove *move; };
+    struct SfPkObj { uint8 pad[52]; struct SfPkRuntime *runtime; uint8 tail[20]; };
+    struct SfPkGroup {
+        uint8 pad[26];
+        sint16 gravity, floor;
+        uint8 gap[5], size, tail[8];
+        sint32 renderMode, extra;
+    };
+    extern sint32 gPlayerOffset, gParticleSmokeSize;
+    extern struct SfPkObj *sf_park_particle_gameObjectsInfo;
+    extern const struct SfPkVec sf_park_particle_mask_801469A8;
+    extern const struct SfPkVec sf_park_particle_direction_801469B8;
+    extern void sf_smoke_EmitterMask(struct SfPkVec *origin, struct SfPkVec *mask);
+    extern void sf_smoke_LifeColor(sint32 life, sint32 color);
+    extern void sf_smoke_Direction(struct SfPkVec *direction, sint32 spread, sint32 mode);
+    extern struct SfPkGroup *sf_smoke_Allocate(sint32 count, void *owner);
+    extern void sf_smoke_Start(struct SfPkGroup *group, sint32 count);
+    struct SfPkVec mask, origin, direction;
+    struct SfPkGroup *group;
+
+    mask = sf_park_particle_mask_801469A8;
+    direction = sf_park_particle_direction_801469B8;
+    origin = sf_park_particle_gameObjectsInfo[gPlayerOffset].runtime->move->position;
+    origin.y += 255;
+    sf_smoke_EmitterMask(&origin, &mask);
+    sf_smoke_LifeColor(1, 0x202020);
+    gParticleSmokeSize = 512;
+    sf_smoke_Direction(&direction, 0, 0);
+    group = sf_smoke_Allocate(80, 0);
+    if (group) {
+        group->gravity = -10518;
+        group->renderMode = 1;
+        group->size = 0;
+        group->floor = 0;
+        group->extra = 3;
+        sf_smoke_Start(group, 80);
+    }
+    group->extra = 5;
+}
+
+/* PARK 0x80148804; authored name (demo MAP label sfPfcSplash); water splash from the player's foot frame (1 or 7), two sideways particle bursts; retail keeps the overwritten y store. */
+void ParkPlayerSplash(sint32 right)
+{
+    struct SfSpVec { sint32 vx, vy, vz, pad; };
+    struct SfSpFrame { sint16 m[3][3]; sint16 pad12; sint32 pos[3]; };
+    struct SfSpMotion { uint8 pad00[4]; sint16 a, b, c; };
+    struct SfSpAnim { uint8 pad00[12]; struct SfSpFrame *frame; uint8 pad10[8]; struct SfSpFrame **frames; struct SfSpMotion *motion; };
+    struct SfSpState { uint32 flags; };
+    struct SfSpPlayer { uint8 pad00[8]; struct SfSpAnim *anim; uint8 pad0c[4]; struct SfSpState *state; };
+    struct SfSpGroup {
+        uint8 pad[26];
+        sint16 gravity, floor;
+        uint8 gap[5], size, pad24[2]; sint8 unk26; uint8 tail[5];
+        sint32 renderMode, extra;
+    };
+    extern sint32 gParticleSmokeSize;
+    extern struct SfSpPlayer *sf_splash_gObjPlayer;
+    extern sint16 sf_splash_depth_80116AE4, sf_splash_water_80116B58;
+    extern const struct SfSpVec sf_splash_direction_801469C8, sf_splash_mask_801469D8;
+    extern void sf_splash_Angle(sint32 angle, sint32 spread, sint32 offset);
+    extern void sf_splash_LifeColor(sint32 life, sint32 color);
+    extern void sf_splash_EmitterMask(struct SfSpVec *origin, struct SfSpVec *mask);
+    extern void sf_splash_Direction(struct SfSpVec *direction, sint32 spread, sint32 mode);
+    extern struct SfSpGroup *sf_splash_Allocate(sint32 count, void *owner);
+    extern void sf_splash_Start(struct SfSpGroup *group, sint32 count);
+    struct SfSpVec pos, dir, mask;
+    struct SfSpGroup *group;
+    sint32 speed, color, frame, t;
+
+    dir = sf_splash_direction_801469C8;
+    mask = sf_splash_mask_801469D8;
+    if (sf_splash_depth_80116AE4 + 16 < 120) {
+        speed = (sf_splash_gObjPlayer->anim->motion->a + sf_splash_gObjPlayer->anim->motion->b + sf_splash_gObjPlayer->anim->motion->c) >> 1;
+        if (speed > 4096)
+            speed = 4096;
+        speed = (speed >> 6) + 64;
+        color = ((speed + (speed >> 2)) << 16) + (speed << 8) + speed;
+        frame = 1;
+        if (right)
+            frame = 7;
+        pos.vx = sf_splash_gObjPlayer->anim->frames[frame]->pos[0];
+        pos.vy = sf_splash_gObjPlayer->anim->frames[frame]->pos[1];
+        pos.vz = sf_splash_gObjPlayer->anim->frames[frame]->pos[2];
+        pos.vy = -pos.vy;
+        pos.vy = sf_splash_water_80116B58;
+        sf_splash_Angle(1365, 0, 255);
+        sf_splash_LifeColor(8, color);
+        dir.vx = sf_splash_gObjPlayer->anim->frame->m[0][2];
+        dir.vy = sf_splash_gObjPlayer->anim->frame->m[1][2];
+        dir.vz = sf_splash_gObjPlayer->anim->frame->m[2][2];
+        dir.vy = -dir.vy;
+        t = dir.vx;
+        dir.vx = dir.vz;
+        dir.vz = -t;
+        gParticleSmokeSize = 1672;
+        dir.vy = (sf_splash_gObjPlayer->state->flags & 8) ? 512 : 256;
+        pos.vx += dir.vx >> 9;
+        pos.vz += dir.vz >> 9;
+        sf_splash_EmitterMask(&pos, &mask);
+        sf_splash_Direction(&dir, 2047, 3);
+        group = sf_splash_Allocate(8, 0);
+        if (group) {
+            group->size = 2;
+            group->gravity = -10518;
+            group->renderMode = 7;
+            group->extra = 3;
+            group->floor = sf_splash_water_80116B58;
+            sf_splash_Start(group, 8);
+            group->unk26 = -10;
+        }
+        dir.vx = -dir.vx;
+        dir.vz = -dir.vz;
+        pos.vx += dir.vz >> 8;
+        pos.vz += dir.vx >> 8;
+        sf_splash_EmitterMask(&pos, &mask);
+        sf_splash_Direction(&dir, 2047, 3);
+        group = sf_splash_Allocate(8, 0);
+        if (group) {
+            group->size = 2;
+            group->gravity = -10518;
+            group->renderMode = 7;
+            group->extra = 3;
+            group->floor = sf_splash_water_80116B58;
+            sf_splash_Start(group, 8);
+            group->unk26 = -10;
+        }
+    }
+}
+
 #else
 typedef int sf_overlay_park_counterparts_ps1_only;
 #endif

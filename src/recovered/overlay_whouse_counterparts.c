@@ -195,6 +195,66 @@ void WhouseLevelAlert(sint32 mode)
     sf_whouse_gDefaultLevelDmgFX = 20;
 }
 
+/* WHOUSE 0x80147C90; authored name; second warehouse level init (alert, objectives 2-3, EOL/switch/use-string callbacks, sniffer scan); counterpart of iWhouseInit. */
+void iWhouse2Init(void)
+{
+    struct SfWhRuntime { uint8 flags_00; uint8 opaque01[7]; void *anim_08; uint8 opaque0c[22]; uint8 state_22; uint8 flags_23; };
+    struct SfWhObject { sint32 model_00; uint8 opaque04[44]; sint32 ref_30; struct SfWhRuntime *gobj_34; uint8 opaque38[20]; };
+    struct SfWhModel { sint16 type_00; uint8 opaque02[18]; };
+    struct SfWhObjective { uint8 opaque00[8]; sint32 count_08; uint8 opaque0c[4]; uint32 done_10; uint8 opaque14[4]; sint32 added_18; uint8 opaque1c[8]; uint32 flags_24; };
+    struct SfWhTexts { sint32 unk_00; void **texts_04; };
+    extern struct SfWhObject *sfWhInfo __asm__("gameObjectsInfo");
+    extern struct SfWhObjective *sf_whouse_objective_8011699C;
+    extern sint16 sf_whouse_half_80116A20;
+    extern uint8 sf_whouse_byte_80116A3C;
+    extern sint32 sf_whouse_count_80116A5C;
+    extern uint8 sf_whouse_alerted_80116A95;
+    extern struct SfWhModel *sf_whouse_models_80116B98;
+    extern struct SfWhTexts sf_whouse_data_80148540;
+    extern uint8 sf_whouse_text_80148578[];
+    extern sint16 sf_whouse_sniffers_8014860C;
+    extern sint16 sf_whouse_sniffers_set_80148610;
+    extern void sf_whouse_LevelSetEOLCallback(void (*cb)());
+    extern void sf_whouse_LevelObjectiveAdd(sint32 a, sint32 b);
+    extern void sf_whouse_npcSetLevelAlert(void);
+    extern void sf_whouse_SetUseStringCallback(void (*cb)());
+    extern void sf_whouse_UseSetSwitchCallback(void (*cb)());
+    extern void sf_whouse_func_80092308(struct SfWhTexts *texts, sint32 *timer);
+    extern void sf_whouse_EGSDisplayRegisterSnifferAnim(void *anim);
+    struct SfWhRuntime *rt;
+    int i;
+    int type;
+
+    sf_whouse_sniffers_8014860C = 0;
+    sf_whouse_sniffers_set_80148610 = 0;
+    sf_whouse_alerted_80116A95 = 1;
+    sf_whouse_npcSetLevelAlert();
+    sf_whouse_data_80148540.texts_04[2] = sf_whouse_text_80148578;
+    sf_whouse_func_80092308(&sf_whouse_data_80148540, 0);
+    if (sf_whouse_objective_8011699C->added_18 == 0) {
+        sf_whouse_LevelObjectiveAdd(2, -1);
+        sf_whouse_LevelObjectiveAdd(3, -1);
+    }
+    sf_whouse_LevelSetEOLCallback((void (*)())WhouseObjectiveFlag4);
+    sf_whouse_UseSetSwitchCallback((void (*)())WhouseCrateDestroyed);
+    sf_whouse_SetUseStringCallback((void (*)())WhouseSelectData);
+    sf_whouse_byte_80116A3C = 0;
+    for (i = 0; i < sf_whouse_count_80116A5C; i++) {
+        rt = sfWhInfo[i].gobj_34;
+        type = i == 666 ? 666 : sf_whouse_models_80116B98[sfWhInfo[i].model_00].type_00;
+        if (type == 0x59) {
+            if (++sf_whouse_sniffers_8014860C == 1) {
+                sf_whouse_EGSDisplayRegisterSnifferAnim(rt->anim_08);
+            }
+            if (rt->flags_00 & 0x20) {
+                sf_whouse_sniffers_set_80148610++;
+            }
+        }
+    }
+    WhouseShowObjectiveCount();
+    sf_whouse_half_80116A20 = 11;
+}
+
 #else
 typedef int sf_overlay_whouse_counterparts_ps1_only;
 #endif
