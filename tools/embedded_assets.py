@@ -69,8 +69,12 @@ def main_code_ranges(config):
 
 
 def main_data_view(config, name, start, size):
-    """Inside MAIN text, require the exact name and extent of a tracked Data slot."""
+    """Inside MAIN text, require the exact name and extent of a tracked Data slot, or a view that lies
+    wholly inside one documented embedded asset (asset data, never code: e.g. the address of the embedded
+    PCHAN.HOG archive that INIT hands to the HOG reader)."""
     if start + size <= _int(config['text_start']) or start >= _int(config['text_end_exclusive']):
+        return True
+    if any(first <= start and start + size <= end for first, end in embedded_asset_ranges(config)):
         return True
     return any(row['name'] == name and _int(row['address']) == start and _int(row['size']) == size
                for row in config.get('text_data', []))

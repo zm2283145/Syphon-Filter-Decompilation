@@ -115,6 +115,10 @@ Evidence: byte-identical to the disc file; HOG header (stamp `0x369860F6`, 151 b
 prologue starts at `0x800BEB64`; nothing in `.text` calls, jumps to or loads an address in the
 range; it is the only HOG header in `.rdata`, `.text`, `.data` and `.sdata`. The archive exclusion reduced the original 975,656-byte scope to 817,856 bytes. The overlay/asset load area after `0x8013D630` (`INTRFACEHog`/`SPFXHog`) was
 already excluded and no other archive lies in `.rdata`, `.data` or `.sdata`.
+Because the archive is data, an overlay row may name an address inside it as a global view
+(INIT hands the embedded PCHAN.HOG at `0x800982FC` to the HOG reader); views of MAIN text
+otherwise need the exact name and extent of a tracked text-section Data slot
+(`tools/embedded_assets.py` `main_data_view`). Neither earns data or code credit.
 
 Three words in the US 1.0 MAIN text section move 12 bytes from core Code into
 `main_data` Data. The prototype map names them `gLOSFace` (retail `0x800770F4`),
