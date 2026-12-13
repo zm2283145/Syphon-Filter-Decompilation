@@ -2503,6 +2503,80 @@
         "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
         "functions": [
           {
+            "name": "Subway2FinishBombCountdown",
+            "guest_name": "sf_Subway2FinishBombCountdown",
+            "address": "0x80146930",
+            "size": 276,
+            "target_sha256": "8532785e34815dafd38a46d523cb434814bc530519a73c1dc1d960a6c7dbdfcc",
+            "native_source": "src/recovered/overlay_subway2_counterparts.c",
+            "native_body_sha256": "9ea1ff82d1a0a4411d801b9b99f6150e50b67942fd4989aa0d016d23b28c7718",
+            "guest_source": "src/xport/overlays/subway2/counterparts.c",
+            "guest_body_sha256": "668cc14986125aeefa06e2f25e73d2c5ea5ff90729973572cc14758a7d4b6d33",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_subway2_countdown_objects_80115CCC",
+                "address": "0x80115ccc",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_subway2_half_801478B8",
+                "address": "0x801478b8",
+                "size": 2,
+                "access_width": 2
+              },
+              {
+                "name": "sf_subway2_rubble_801478BC",
+                "address": "0x801478bc",
+                "size": 2,
+                "access_width": 2
+              },
+              {
+                "name": "sf_subway2_agent_801478B4",
+                "address": "0x801478b4",
+                "size": 4,
+                "access_width": 4
+              },
+              {
+                "name": "sf_subway2_byte_801478C0",
+                "address": "0x801478c0",
+                "size": 1,
+                "access_width": 1
+              },
+              {
+                "name": "sf_subway2_byte_801478C4",
+                "address": "0x801478c4",
+                "size": 1,
+                "access_width": 1
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "ObjectBigExplosionFX",
+                "address": "0x8002a9a8"
+              },
+              {
+                "name": "DamageExplosion",
+                "address": "0x8006aaf0"
+              },
+              {
+                "name": "sub_80066934",
+                "address": "0x80066934"
+              },
+              {
+                "name": "SysPlayXA",
+                "address": "0x8006c620"
+              },
+              {
+                "name": "InterfaceCountdownAbort",
+                "address": "0x8004024c"
+              }
+            ]
+          },
+          {
             "name": "Subway2BombDamaged",
             "guest_name": "sf_Subway2BombDamaged",
             "address": "0x80146a44",

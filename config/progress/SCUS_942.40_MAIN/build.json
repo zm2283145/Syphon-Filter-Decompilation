@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "da76cdc95fca2f7cb09576e15f8ea09130fed6eb7669a3658e8e3d63f5733cba",
+  "source_digest": "bd9bd5342551c9f93d4ee2ef454a91a5ef28693aeb9df93621e44f4948504806",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -24345,12 +24345,12 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "da76cdc95fca2f7cb09576e15f8ea09130fed6eb7669a3658e8e3d63f5733cba",
+    "source_digest": "bd9bd5342551c9f93d4ee2ef454a91a5ef28693aeb9df93621e44f4948504806",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "fb10f8da4dd316bfe67d292ddb0d50f5de85000679f84e1b7bcdca2729c2b460",
+      "inventory_sha256": "bcaae88679486701f20a8a7b8b3790f1b61ca3a80b30aec7c09f91cc59bc9334",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -26864,6 +26864,80 @@
           "header": "include/sf/overlay_subway2.h",
           "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
           "functions": [
+            {
+              "name": "Subway2FinishBombCountdown",
+              "guest_name": "sf_Subway2FinishBombCountdown",
+              "address": "0x80146930",
+              "size": 276,
+              "target_sha256": "8532785e34815dafd38a46d523cb434814bc530519a73c1dc1d960a6c7dbdfcc",
+              "native_source": "src/recovered/overlay_subway2_counterparts.c",
+              "native_body_sha256": "9ea1ff82d1a0a4411d801b9b99f6150e50b67942fd4989aa0d016d23b28c7718",
+              "guest_source": "src/xport/overlays/subway2/counterparts.c",
+              "guest_body_sha256": "668cc14986125aeefa06e2f25e73d2c5ea5ff90729973572cc14758a7d4b6d33",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_subway2_countdown_objects_80115CCC",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway2_half_801478B8",
+                  "address": "0x801478b8",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_subway2_rubble_801478BC",
+                  "address": "0x801478bc",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_subway2_agent_801478B4",
+                  "address": "0x801478b4",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway2_byte_801478C0",
+                  "address": "0x801478c0",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_subway2_byte_801478C4",
+                  "address": "0x801478c4",
+                  "size": 1,
+                  "access_width": 1
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "ObjectBigExplosionFX",
+                  "address": "0x8002a9a8"
+                },
+                {
+                  "name": "DamageExplosion",
+                  "address": "0x8006aaf0"
+                },
+                {
+                  "name": "sub_80066934",
+                  "address": "0x80066934"
+                },
+                {
+                  "name": "SysPlayXA",
+                  "address": "0x8006c620"
+                },
+                {
+                  "name": "InterfaceCountdownAbort",
+                  "address": "0x8004024c"
+                }
+              ]
+            },
             {
               "name": "Subway2BombDamaged",
               "guest_name": "sf_Subway2BombDamaged",
@@ -51282,6 +51356,78 @@
           "linked_artifact_sha256": "45ecc61845489013d27d75eaa3e1d676d7950dbece2f0077ac1e3d4f644c1161",
           "base_artifact": "local/build/ps1/overlay-matching/LEVSPEC/iChurchInit/guest/base.elf",
           "base_artifact_sha256": "810704afb643cc1ab86bdfe9342e6c4214bb10c81879d0a15508a62ea410f459"
+        },
+        "exact": true
+      },
+      {
+        "unit": "SUBWAY2",
+        "name": "Subway2FinishBombCountdown",
+        "address": "0x80146930",
+        "size": 276,
+        "target_sha256": "8532785e34815dafd38a46d523cb434814bc530519a73c1dc1d960a6c7dbdfcc",
+        "native": {
+          "symbol": "Subway2FinishBombCountdown",
+          "source": "src/recovered/overlay_subway2_counterparts.c",
+          "body_sha256": "9ea1ff82d1a0a4411d801b9b99f6150e50b67942fd4989aa0d016d23b28c7718",
+          "header": "include/sf/overlay_subway2.h",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 276,
+          "compiled_sha256": "8532785e34815dafd38a46d523cb434814bc530519a73c1dc1d960a6c7dbdfcc",
+          "exact": true,
+          "preprocessed_sha256": "00ba3af4877627851eb60b328c5aff4fa8deb2fde209beed7cde728d61a8479b",
+          "linker_sha256": "f1857a2a049e08ba538e3e0669f774502b4c071a7c570e794f3c4d2c9bb92893",
+          "linked_artifact": "local/build/ps1/overlay-matching/SUBWAY2/Subway2FinishBombCountdown/native/function.elf",
+          "linked_artifact_sha256": "e9b5cc5dcb9189f83fe2f13f22a21cfd2ed9dc28c547fca05e048f4be0e6211e",
+          "base_artifact": "local/build/ps1/overlay-matching/SUBWAY2/Subway2FinishBombCountdown/native/base.elf",
+          "base_artifact_sha256": "ece1791b8ae39d8bd8e402318f555283c893b5c3115674d03a829a955d0ecdd4"
+        },
+        "guest": {
+          "symbol": "sf_Subway2FinishBombCountdown",
+          "source": "src/xport/overlays/subway2/counterparts.c",
+          "body_sha256": "668cc14986125aeefa06e2f25e73d2c5ea5ff90729973572cc14758a7d4b6d33",
+          "header": "include/sf/overlay_subway2.h",
+          "header_sha256": "620c8f5a66098365a85a555f384add7e6d5d160274a49a168e2ea664aecdfcb3",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 276,
+          "compiled_sha256": "8532785e34815dafd38a46d523cb434814bc530519a73c1dc1d960a6c7dbdfcc",
+          "exact": true,
+          "preprocessed_sha256": "ecc1fc62a20997114b90b561cd683d0116e0ed1c26519914269983fb608742f6",
+          "linker_sha256": "f1857a2a049e08ba538e3e0669f774502b4c071a7c570e794f3c4d2c9bb92893",
+          "linked_artifact": "local/build/ps1/overlay-matching/SUBWAY2/Subway2FinishBombCountdown/guest/function.elf",
+          "linked_artifact_sha256": "e4b171c8ccbce6188823ba73da90116a85bfc08cee2ada35bc2090018c47b2b2",
+          "base_artifact": "local/build/ps1/overlay-matching/SUBWAY2/Subway2FinishBombCountdown/guest/base.elf",
+          "base_artifact_sha256": "c6cd2cf934d78db0c55a633e1f4171a28edd924cbf7be52a75179fd3a8bc6f47"
         },
         "exact": true
       },

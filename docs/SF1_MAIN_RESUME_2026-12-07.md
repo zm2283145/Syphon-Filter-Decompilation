@@ -689,6 +689,30 @@ points. The field at object offset 44 also carries other classes'
 payloads; this is not a claim that every nonzero value denotes a path.
 No MAIN, Data or regional credit is added.
 
+## US SUBWAY2 countdown
+
+`Subway2FinishBombCountdown` (`0x80146930` to `0x80146A44`, end
+exclusive, 276 B) is the target of `Subway2ObjectHit` at `0x80146BE0`
+and the five-second callback registered at `0x80146E84`. The address
+alias in the shared regional header predates this US match. The revised
+draft uses scoped health pointers and a signed passage ID from
+`Subway2BlowPassage` in MrSapps/UnfilteredSyphon `76bbd940`,
+`src/subway2/subway2.c` (author permission via Discord per the user).
+Retail updates both records before the calls and passes the same
+four-word position buffer to `ObjectBigExplosionFX` and `DamageExplosion`.
+
+The SUBWAY2 FOG's overlay matches the standalone bank. Its world has
+one passage (204, class 88), rubble object (206, class 118), bomb
+(0, class 46) and agent (209, class 53). The agent's reference is
+zero, the bomb ID, not the passage ID. The permanent HOG contains
+`DEVICE.GMD`, `GATEM.GMD`, `BOMB.GMD` and `CHEMO.HMD`. MAIN dispatch
+table `0x801028A4` selects `NPCObjDispatch` for class 53. On successful
+initialization `NPCObjDispatch` creates the agent animation and
+`NPCGobjInit` sets state 2, not the state 4 rejected by
+`ObjectMatchToRefID`. The runtime health pointers come from
+`InitCreateRuntimes` and `LevelCreateGOBJ`. No Data, MAIN or regional
+credit is added.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:

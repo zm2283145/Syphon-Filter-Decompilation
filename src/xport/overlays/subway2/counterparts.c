@@ -1,6 +1,62 @@
 /* Guest twins of the SUBWAY2.OVL counterpart routines in src/recovered/overlay_subway2_counterparts.c. */
 #include "sf/overlay_subway2.h"
 
+#ifdef SF_PS1_MATCHING
+/* SUBWAY2 0x80146930; health scopes adapted from MrSapps/UnfilteredSyphon 76bbd940, Subway2BlowPassage. */
+void sf_Subway2FinishBombCountdown(void)
+{
+    typedef struct {
+        uint8_t prefix[6];
+        int16_t armor, health;
+    } Health;
+    typedef struct {
+        uint8_t prefix[2];
+        int16_t id;
+        uint8_t before_health[20];
+        Health *healthInfo;
+        uint8_t before_flags[7];
+        uint8_t flags;
+    } Object;
+    typedef struct {
+        uint8_t prefix[52];
+        Object *object;
+        uint8_t tail[20];
+    } Record;
+    extern Record *sf_subway2_countdown_objects_80115CCC;
+    extern int16_t sf_subway2_rubble_801478BC;
+    extern Object *sf_subway2_agent_801478B4;
+    extern void ObjectBigExplosionFX(int16_t, int32_t *, int32_t, int32_t, int32_t);
+    extern void DamageExplosion(int32_t, void *, uint8_t);
+    extern void sub_80066934(int32_t);
+    extern void SysPlayXA(int32_t, void *, int32_t);
+    extern void InterfaceCountdownAbort(void);
+    int32_t position[4];
+    int16_t id;
+    Object *passage = sf_subway2_countdown_objects_80115CCC[sf_subway2_half_801478B8].object;
+    Object *rubble = sf_subway2_countdown_objects_80115CCC[sf_subway2_rubble_801478BC].object;
+
+    {
+        Health *h = passage->healthInfo;
+        h->armor = -1;
+        h->health = -1;
+    }
+    passage->flags |= 2;
+    {
+        Health *h = rubble->healthInfo;
+        h->armor = 1;
+        h->health = 1;
+    }
+    id = sf_subway2_half_801478B8;
+    ObjectBigExplosionFX(id, position, 6144, 5, 10);
+    DamageExplosion(id, position, 0);
+    sub_80066934(sf_subway2_agent_801478B4->id);
+    SysPlayXA(115, 0, 1);
+    InterfaceCountdownAbort();
+    sf_subway2_byte_801478C0 = 0;
+    sf_subway2_byte_801478C4 = 1;
+}
+#endif
+
 /* SUBWAY2 0x80146C68; authored name; no prototype counterpart paired (exit check: XA 0xE7 when objective 1 is done, else the failure path or the comm-array status message and bomb). */
 sint32 sf_Subway2ExitCheck(void)
 {
