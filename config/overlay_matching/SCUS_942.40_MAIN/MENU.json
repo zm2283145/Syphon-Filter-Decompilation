@@ -2268,9 +2268,9 @@
       "size": 2312,
       "target_sha256": "20bdcb0d5cde6dec421d2fa7aeabfeb5b1e93c1c1bf49704692f78cc4ed3d6cf",
       "native_source": "src/recovered/overlay_menu_counterparts.c",
-      "native_body_sha256": "a01c0368d886e23bc8f8f0d4439516a5e0027567271a6ce6635a378d28acd15d",
+      "native_body_sha256": "30ba6eace12babae6df50d0feb97ca107154bb5734947b71616280969a696475",
       "guest_source": "src/xport/overlays/menu/counterparts.c",
-      "guest_body_sha256": "024669ebad9e84b2e0d95282fdc04f06ce98960453ba24b7b91316ff5bcea669",
+      "guest_body_sha256": "a273906555b32fcad1b492a866d1e3574ee3c3010f912874d2d9a8ecb441df84",
       "compiler": "gcc-2.7.2-psx",
       "compiler_extra_flags": [],
       "assembler_flags": [],
@@ -2389,8 +2389,22 @@
         "size": 56,
         "target_sha256": "750048a74d058bc07d9c9b593b7163f04bb66ef732efbf82bf07c1a67c97c5a1"
       },
-      "forced_match": [
-        "shaping_local"
+      "inline_helpers": [
+        {
+          "name": "BitTest",
+          "native_body_sha256": "5115a2027746806f8c1f82a9aba6e05427f376c3698fcc9091f1edd90312a1c5",
+          "guest_body_sha256": "4d4ed221c8b25380f346bbe6b705f2948d57069ced1e38579349b60da3625a1e"
+        },
+        {
+          "name": "BitTestAt",
+          "native_body_sha256": "1a6725fda152cd3180f7964b8beecd573fcaefff4c8eff7985d020a90f36ad3e",
+          "guest_body_sha256": "f7aeaf0fee5f9dec9efdef5947bcab71a5ae0a22f26bdd4742f4c6ea1e32f4ce"
+        },
+        {
+          "name": "BitSet",
+          "native_body_sha256": "3c60b0916ef260ef1f3b884b351b69fa9ab87951bbd24a685720efc3fa9f11ac",
+          "guest_body_sha256": "a5b6efb69b2d647340ff6705025cbc8c213f54fbca86b8d94f21016749fdb5ab"
+        }
       ]
     },
     {
