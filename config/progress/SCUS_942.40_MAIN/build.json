@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "4ee7476368b2fbb6f7fb6bd8bf9e32c109543aae046f9fa5468511e66f931e6a",
+  "source_digest": "8f3aec83811042284cce728bf78c83d70e2a83307e6921fc0cdb628086f5c2ac",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -2022,6 +2022,24 @@
       "target_size": 156,
       "compiled_size": 156,
       "compiled_sha256": "8906e45eb434d5086b78502f4b10280b8e2eee751527e7878cc40bec7be54b18",
+      "exact": true,
+      "hand_written_assembly": true
+    },
+    {
+      "name": "unidentified_code_800C6E24",
+      "source_path": "src/asm/egs_unnamed_800c6e24.s",
+      "compiler": "gnu-as",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-march=r3000",
+        "-mabi=32",
+        "-EL",
+        "-no-pad-sections"
+      ],
+      "address": "0x800C6E24",
+      "target_size": 36,
+      "compiled_size": 36,
+      "compiled_sha256": "2eeb0c6cb133c59803054b28f0685ba9eaf71a8c51c4e614bda24de6282491af",
       "exact": true,
       "hand_written_assembly": true
     },
@@ -25367,12 +25385,43 @@
       "compiled_size": 1208,
       "compiled_sha256": "9ef0a393c5985ef707452afa927016aaa82ce12c6b3f88d1d71e11fc3b755295",
       "exact": true
+    },
+    {
+      "name": "sub_800E1C18",
+      "source_path": "src/recovered/claude_mainb_r14.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "address": "0x800E1C18",
+      "target_size": 256,
+      "compiled_size": 256,
+      "compiled_sha256": "26b4bbb09aad37dc25233a4d02f8a28a8a9c77f321d5f17c34e8830976196abf",
+      "exact": true
+    },
+    {
+      "name": "sub_80088EFC",
+      "source_path": "src/recovered/claude_mainb_r14_forced.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x80088EFC",
+      "target_size": 184,
+      "compiled_size": 184,
+      "compiled_sha256": "21c8068c02a987569a91e693b33f41c4c2a9397738cb3023eb3df6dcaae6d99d",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "4ee7476368b2fbb6f7fb6bd8bf9e32c109543aae046f9fa5468511e66f931e6a",
+    "source_digest": "8f3aec83811042284cce728bf78c83d70e2a83307e6921fc0cdb628086f5c2ac",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
