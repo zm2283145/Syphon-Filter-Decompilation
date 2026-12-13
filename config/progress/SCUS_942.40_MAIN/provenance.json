@@ -1,6 +1,6 @@
 {
-  "report_sha256": "d75349592710ef9f63c016daca449bbd6fcbe66491c6243f700633d6b38792c8",
-  "source_digest": "25204e5fc8772cbfef23a4b6851c881a0bf993d2949ee4426d39a971eac1ad93",
+  "report_sha256": "5068c6134c64258a80f951d92d49ad28397ca1462a8ded74958907765516acb0",
+  "source_digest": "ba21dcde29b4e1f3cca8ed6da2b296365f08ac5cef6a50582d941ab7229c6abf",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "4c76a90aa3546175000d76a8d9cd30a44b2fc8996b9b1f8cf332004096bf540a",
+      "inventory_sha256": "38f184b5f4b97b929eaed746feed389de7e8f93059a4cafa23004bc053c0d30f",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -18918,6 +18918,118 @@
               ]
             },
             {
+              "name": "SubwayObjectKilled",
+              "guest_name": "sf_SubwayObjectKilled",
+              "address": "0x80148168",
+              "size": 868,
+              "target_sha256": "f722bed80a38db989d3e3345b08f55616156a57c5c88db5406bedfb8c72acbaa",
+              "native_source": "src/recovered/overlay_subway_counterparts.c",
+              "native_body_sha256": "20fff9ebe747ce68dd3710d78446240d6c3a9dd7daa9c55f5b15f5b7c0af6ed2",
+              "guest_source": "src/xport/overlays/subway/counterparts.c",
+              "guest_body_sha256": "bc67b7c56d4ecf66c4f0b4141bcf0f27001cfb3a9a668b55e18bf0b3ef5a29b7",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "gameObjectsInfo",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "gameObjectsModelInfo",
+                  "address": "0x80116b98",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "gPlayerOffset",
+                  "address": "0x80116ab0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_npc_id_80116AAE",
+                  "address": "0x80116aae",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_subway_detonated_80116960",
+                  "address": "0x80116960",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_subway_mission_failed_80116B24",
+                  "address": "0x80116b24",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_subway_current_weapon_80115FB8",
+                  "address": "0x80115fb8",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_subway_weapon_info_8010C390",
+                  "address": "0x8010c390",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_subway_flags_80149910",
+                  "address": "0x80149910",
+                  "size": 4,
+                  "access_width": 1
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_subway_SubwayObjectiveResult",
+                  "address": "0x80147d88"
+                },
+                {
+                  "name": "sf_subway_NPCCopKilledWashington",
+                  "address": "0x80066b08"
+                },
+                {
+                  "name": "sf_subway_SubwayTrainHitGuards",
+                  "address": "0x80147f5c"
+                },
+                {
+                  "name": "sf_subway_ObjectBombDeath",
+                  "address": "0x80091b9c"
+                },
+                {
+                  "name": "ObjectBigExplosionFX",
+                  "address": "0x8002a9a8"
+                },
+                {
+                  "name": "sf_subway_ParticleFireWaveDeath",
+                  "address": "0x80050ab0"
+                },
+                {
+                  "name": "sf_subway_DamageKillAllPeople",
+                  "address": "0x8006a398"
+                },
+                {
+                  "name": "sf_subway_SysPlayXA",
+                  "address": "0x8006c620"
+                },
+                {
+                  "name": "sf_subway_LevelObjectiveComplete",
+                  "address": "0x80017c24"
+                }
+              ],
+              "forced_match": [
+                "asm_barrier",
+                "shaping_local"
+              ]
+            },
+            {
               "name": "SubwayExitCheck",
               "guest_name": "sf_SubwayExitCheck",
               "address": "0x801484cc",
@@ -27316,6 +27428,100 @@
               ]
             },
             {
+              "name": "MenuRefreshHeading",
+              "guest_name": "sf_MenuRefreshHeading",
+              "address": "0x8013e9a8",
+              "size": 392,
+              "target_sha256": "209de7d62d60a8613f8d459d59cacc9ab293c8db74cc3733db42767ee6e876e6",
+              "native_source": "src/recovered/overlay_menu_counterparts.c",
+              "native_body_sha256": "1f4f53829438775aa03a9bfaa7d2d4c49b0fd16b7c5a9cb212950dbc40b4f431",
+              "guest_source": "src/xport/overlays/menu/counterparts.c",
+              "guest_body_sha256": "f44b1c62dc2f6545e8e09f512d4e5585e422c1bd693ed5be15bbb9aa7d0ba568",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_mhead_cur_801463CC",
+                  "address": "0x801463cc",
+                  "size": 8,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_mhead_window_80145DA2",
+                  "address": "0x80145da2",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_mhead_labels_80145D30",
+                  "address": "0x80145d30",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_mhead_format_8013DD78",
+                  "address": "0x8013dd78",
+                  "size": 12,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_mhead_file_8013DD84",
+                  "address": "0x8013dd84",
+                  "size": 12,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_mhead_pool_80146458",
+                  "address": "0x80146458",
+                  "size": 4,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_mhead_TextRemoveWindow",
+                  "address": "0x80084bd8"
+                },
+                {
+                  "name": "sf_mhead_TextRemoveWindowNow",
+                  "address": "0x80084c30"
+                },
+                {
+                  "name": "sf_mhead_sprintf",
+                  "address": "0x800ec924"
+                },
+                {
+                  "name": "sf_mhead_strcpy",
+                  "address": "0x800ec894"
+                },
+                {
+                  "name": "sf_mhead_TextSetWindowJustification",
+                  "address": "0x80084cc0"
+                },
+                {
+                  "name": "sf_mhead_TextAddString",
+                  "address": "0x8008582c"
+                },
+                {
+                  "name": "sf_mhead_TextStringMakeNoise",
+                  "address": "0x800861ac"
+                },
+                {
+                  "name": "sf_mhead_TextStringLength",
+                  "address": "0x800862dc"
+                },
+                {
+                  "name": "sf_mhead_EGSDebugAssert",
+                  "address": "0x800ddc34"
+                }
+              ],
+              "forced_match": [
+                "register_hint",
+                "shaping_local"
+              ]
+            },
+            {
               "name": "MenuSetScaledFrameBounds",
               "guest_name": "sf_MenuSetScaledFrameBounds",
               "address": "0x8013eb30",
@@ -32565,6 +32771,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "3b992b7b227d0608248b6b9a202a50f3bedd695ae54e7ad3eec9b61f1a6f792c"
+    "compiler_ledger_sha256": "a019631714cae147bda84696f983580e246be919e93ae8dc6ce9bb062df93b01"
   }
 }
