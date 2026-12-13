@@ -459,3 +459,94 @@ void sf_Subway3BuildTrain(void *object)
 #undef sfS3Info
 #endif
 }
+
+/* SUBWAY3 0x80148774; iSubway3Init (prototype name); level init: flashlight, train line normal, objectives, callbacks, train build scan, Aramov setup. */
+void sf_iSubway3Init(sint32 mode)
+{
+    struct SfS3Path { uint8 count : 2; uint8 current : 2; uint8 stopped : 1; uint8 reverse : 1; uint8 nearTrain : 1; uint8 shaking : 1; };
+    struct SfS3State { sint8 side : 2; uint8 waits : 1; uint8 timing : 1; uint8 rest : 4; };
+    struct SfS3Vec { sint32 vx; sint32 vy; sint32 vz; };
+    struct SfS3Npc { uint8 opaque00[71]; uint8 name_47; };
+    struct SfS3Runtime { uint8 opaque00[2]; sint16 id_02; uint8 opaque04[24]; struct SfS3Npc *npc_1c; uint8 opaque20[2]; uint8 state_22; uint8 flags_23; };
+    struct SfS3Object { sint32 model_00; uint8 opaque04[44]; sint32 ref_30; struct SfS3Runtime *gobj_34; uint8 opaque38[20]; };
+    struct SfS3Model { sint16 type_00; uint8 opaque02[18]; };
+    struct SfS3Objectives { uint8 opaque00[36]; sint32 flags_24; };
+    extern struct SfS3Runtime *sf_s3init_aramov_80148B7C;
+    extern struct SfS3State sf_subway3_state_80148B80[];
+    extern struct SfS3Path Subway3FlashlightPath[];
+    extern struct SfS3Vec sf_subway3_line_normal_80148B6C;
+    extern uint8 sf_subway3_timers_80148A78[];
+    extern struct SfS3Objectives *sf_s3init_objectives_8011699C;
+    extern void (*sf_subway3_movie_done_80115C80)();
+    extern sint32 sf_s3init_count_80116A5C;
+    extern struct SfS3Object *sfS3iInfo __asm__("gameObjectsInfo");
+    extern struct SfS3Model *sfS3iModels __asm__("gameObjectsModelInfo");
+    extern sint16 sf_s3init_npc_id_80116AAE;
+    extern sint32 sf_subway3_npc_name_80116934;
+    extern sint32 sf_subway3_gAramovMsg_8011633C;
+    extern sint16 sf_subway3_dmgfx_80116A20;
+    extern void sf_subway3_SysStopSong(sint32 kind, sint32 channel);
+    extern void sf_subway3_VectorNormal(struct SfS3Vec *in, struct SfS3Vec *out);
+    extern void sf_subway3_SaveObjectivesNTimersReinit(void *timers, sint32 *timer);
+    extern void sf_subway3_LevelObjectiveAdd(sint32 objective, sint32 arg);
+    extern void sf_subway3_DamageSetDestroyedCallback(void (*cb)());
+    extern void sf_subway3_SetCallback8001746C(void (*cb)());
+    extern void sf_subway3_WeaponSetWeaponFiredCallback(void (*cb)());
+    extern void ObjectMakeMinimumBox(struct SfS3Runtime *rt, sint32 a, sint32 b, sint32 c);
+    extern void sf_subway3_NPCSetAwarenessLevel(struct SfS3Runtime *rt, sint32 level, sint32 a, sint32 b);
+    void Subway3FlashlightInit(sint32 nearValue, sint32 farValue, sint32 a, sint32 b, sint32 c);
+    void Subway3NpcKilled(sint16 id, sint16 by);
+    void Subway3BuildTrain(void *object);
+    void Subway3TrainPlace(sint32 train, uint8 notify);
+    struct SfS3Runtime *rt;
+    int i;
+    sint16 type;
+
+    sf_s3init_aramov_80148B7C = 0;
+    sf_subway3_state_80148B80->side = -2;
+    sf_subway3_state_80148B80->waits = 0;
+    sf_subway3_state_80148B80->timing = 0;
+    Subway3FlashlightInit(0x3200, 0x1900, 120, 13, 7);
+    Subway3FlashlightPath->stopped = 1;
+    Subway3FlashlightPath->reverse = 0;
+    sf_subway3_SysStopSong(0, 0x18);
+    sf_subway3_line_normal_80148B6C.vx = -0xD651;
+    sf_subway3_line_normal_80148B6C.vy = 0;
+    sf_subway3_line_normal_80148B6C.vz = 0x7C8C;
+    sf_subway3_VectorNormal(&sf_subway3_line_normal_80148B6C, &sf_subway3_line_normal_80148B6C);
+    sf_subway3_SaveObjectivesNTimersReinit(sf_subway3_timers_80148A78, 0);
+    sf_subway3_LevelObjectiveAdd(0, -1);
+    if (sf_s3init_objectives_8011699C != 0) {
+        sf_s3init_objectives_8011699C->flags_24 |= 1;
+    }
+    if (mode == 3) {
+        Subway3QueuePlayXA225();
+    } else {
+        sf_subway3_movie_done_80115C80 = Subway3QueuePlayXA225;
+    }
+    sf_subway3_DamageSetDestroyedCallback((void (*)())Subway3NpcKilled);
+    sf_subway3_SetCallback8001746C(Subway3StopSong24);
+    sf_subway3_WeaponSetWeaponFiredCallback((void (*)())Subway3FailOnAction);
+    for (i = 0; i < sf_s3init_count_80116A5C; i++) {
+        rt = sfS3iInfo[i].gobj_34;
+        type = i == 666 ? 666 : sfS3iModels[sfS3iInfo[i].model_00].type_00;
+        if (rt != 0 && rt->state_22 == 7) {
+            if (sfS3iInfo[rt->id_02].ref_30 == -1) {
+                Subway3BuildTrain(rt);
+            } else {
+                ObjectMakeMinimumBox(rt, 430, 32, 32);
+            }
+        } else if (type == 2) {
+            sf_s3init_aramov_80148B7C = rt;
+        }
+    }
+    Subway3TrainPlace(0, 1);
+    if (sf_s3init_aramov_80148B7C != 0) {
+        sf_s3init_npc_id_80116AAE = sf_s3init_aramov_80148B7C->id_02;
+        sf_subway3_npc_name_80116934 = sf_subway3_gAramovMsg_8011633C;
+        sf_s3init_aramov_80148B7C->npc_1c->name_47 = 9;
+        sf_subway3_NPCSetAwarenessLevel(sf_s3init_aramov_80148B7C, 2, 1, 0);
+        sf_s3init_aramov_80148B7C->flags_23 |= 1;
+    }
+    sf_subway3_dmgfx_80116A20 = 11;
+}

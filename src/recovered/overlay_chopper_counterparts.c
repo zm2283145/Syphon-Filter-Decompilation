@@ -608,6 +608,196 @@ void ChopperTargeting(sint32 *mode, uint8 *active)
         sfChObj->target_14->unk_58 = 0;
 }
 
+/* CHOPPER 0x8014AC70; authored name after the prototype main ParticleBreath (SIPHON.MAP); byte-identical to BASEEXT 0x8014AB64 (demo MAP label SfPuBreathB). */
+void ChopperParticleBreath(sint32 id)
+{
+#define SHIFT_TO_ZERO(x, n) ((x) >= 0 ? (x) >> (n) : -(-(x) >> (n)))
+    struct SfBrVec { sint32 vx, vy, vz; };
+    struct SfBrFrame { sint16 m[3][3]; sint16 pad12; struct SfBrVec pos; };
+    struct SfBrAnim { uint8 pad00[24]; struct SfBrFrame **frames; };
+    struct SfBrRuntime { uint8 pad00[8]; struct SfBrAnim *anim; };
+    struct SfBrObject { uint8 pad00[52]; struct SfBrRuntime *runtime; uint8 tail[20]; };
+    struct SfBrGroup { uint8 pad00[28]; sint16 unk1C; sint16 head; uint8 pad20[3]; uint8 unk23; uint8 pad24[2]; uint8 unk26; };
+    struct SfBrParticle {
+        struct SfBrVec pos; sint32 pad0C; struct SfBrVec vel; uint8 pad1C[8];
+        sint16 state; sint16 pad26; uint8 prim[56]; sint16 unk60; sint16 pad62; sint16 unk64; sint16 pad66;
+    };
+    extern sint32 gPlayerOffset, gParticleSmokeSize;
+    extern struct SfBrObject *sf_breath_gameObjectsInfo;
+    extern sint32 sf_breath_gSniperMode;
+    extern struct SfBrTextures { void *sprite; uint8 unk04[12]; uint16 unk10; uint16 pad12; } sf_breath_textures_8010C254;
+    extern struct SfBrParticle sf_breath_particles_80137740[];
+    extern void sf_breath_LifeColorNoInfrared(sint32 life, sint32 color);
+    extern struct SfBrGroup *sf_breath_iParticleExplosion(sint32 owner, struct SfBrVec *pos, sint32 count, sint32 kind, sint32 a, sint32 b, sint32 c);
+    extern sint32 sf_breath_AnimSide(struct SfBrAnim *anim);
+    extern sint32 sf_breath_rand(void);
+    extern void sf_breath_SetSpriteTransparency(void *prim, sint32 on);
+    struct SfBrVec dir;
+    struct SfBrVec pos;
+    struct SfBrRuntime *gobj = sf_breath_gameObjectsInfo[id].runtime;
+    struct SfBrGroup *g;
+    struct SfBrParticle *p;
+    sint32 side;
+
+    if (id == gPlayerOffset && sf_breath_gSniperMode) {
+        return;
+    }
+    pos.vx = gobj->anim->frames[0]->pos.vx;
+    pos.vy = gobj->anim->frames[0]->pos.vy;
+    pos.vz = gobj->anim->frames[0]->pos.vz;
+    pos.vy = -pos.vy + 8;
+    dir.vx = gobj->anim->frames[0]->m[0][2];
+    dir.vy = gobj->anim->frames[0]->m[1][2];
+    dir.vz = gobj->anim->frames[0]->m[2][2];
+    dir.vy = -dir.vy;
+    sf_breath_LifeColorNoInfrared(8, 0x1E1E1E);
+    gParticleSmokeSize = 0x10;
+    g = sf_breath_iParticleExplosion(-1, &pos, 1, 0, -1, 0xFFF, 0);
+    if (g != 0) {
+        g->unk23 = 3;
+        p = &sf_breath_particles_80137740[g->head];
+        side = sf_breath_AnimSide(gobj->anim);
+        g->unk26 = side;
+        if (id == gPlayerOffset) {
+            g->unk26 = side + 0x1E;
+        }
+        g->unk1C = 3;
+        p->unk64 = sf_breath_textures_8010C254.unk10 - 1;
+        p->vel.vx = -SHIFT_TO_ZERO(dir.vx, 10);
+        p->vel.vy = -dir.vy << 2;
+        p->vel.vz = -SHIFT_TO_ZERO(dir.vz, 10);
+        p->pos.vx = pos.vx + (p->vel.vx << 2);
+        p->pos.vy = pos.vy;
+        p->pos.vz = pos.vz + (p->vel.vz << 2);
+        p->state = (sf_breath_rand() & 7) + 12;
+        p->unk60 = p->state;
+        sf_breath_SetSpriteTransparency(p->prim, 1);
+    }
+#undef SHIFT_TO_ZERO
+}
+
+/* CHOPPER 0x8014A348; iChopperLevelInit (prototype name); level init: fog scrim, texture animation, search points, state reset, breath flag, callbacks, spotlight scan. */
+void iChopperLevelInit(void)
+{
+    struct SfChVec { sint32 vx, vy, vz, pad; };
+    struct SfChObjective { uint8 opaque00[16]; uint32 completed_10; uint8 opaque14[4]; sint32 added_18; };
+    struct SfChObject { sint32 model_00; uint8 opaque04[44]; sint32 ref_30; void *gobj_34; uint8 opaque38[20]; };
+    struct SfChModel { sint16 type_00; uint8 opaque02[18]; };
+    extern uint8 sf_chinit_fog_8014B990[];
+    extern uint8 sf_chinit_anim_8014AF7C[];
+    extern uint8 sf_chinit_frames_8014AF80[];
+    extern sint32 sf_chinit_word_8014B9D0;
+    extern uint8 sf_chinit_timers_8014AF90[];
+    extern struct SfChVec sf_chinit_pt_8014BA30, sf_chinit_pt_8014BA40, sf_chinit_pt_8014BA50, sf_chinit_pt_8014BA60;
+    extern sint32 sf_chinit_lights_8014BA70[4];
+    extern sint32 sf_chinit_w_8014BB84, sf_chinit_w_8014BB88, sf_chinit_w_8014BB8C, sf_chinit_w_8014BB90, sf_chinit_w_8014BB9C, sf_chinit_w_8014BBA0,
+        sf_chinit_w_8014BBA4, sf_chinit_w_8014BBA8, sf_chinit_w_8014BBAC, sf_chinit_w_8014BBBC, sf_chinit_w_8014BBC0, sf_chinit_w_8014BBC4,
+        sf_chinit_w_8014BBC8, sf_chinit_w_8014BBDC, sf_chinit_w_8014BBE0, sf_chinit_w_8014BBE4, sf_chinit_w_8014BBE8, sf_chinit_w_8014BBEC,
+        sf_chinit_w_8014BBF0, sf_chinit_w_8014BBF4;
+    extern uint8 sf_chinit_b_8014AFCC, sf_chinit_b_8014AFCD, sf_chinit_b_8014AFCE, sf_chinit_b_8014AFCF, sf_chinit_b_8014AFD0, sf_chinit_b_8014AFD1,
+        sf_chinit_b_8014AFD2, sf_chinit_b_8014BBF8, sf_chinit_b_8014AFD4, sf_chinit_b_8014AFD5, sf_chinit_b_8014AFD6, sf_chinit_b_8014AFD7,
+        sf_chinit_b_8014AFD8, sf_chinit_b_8014AFD9, sf_chinit_b_8014AFDA;
+    extern sint16 particleBreathFlag;
+    extern struct SfChObjective *sf_chinit_objectives_8011699C;
+    extern sint32 sf_chinit_count_80116A5C;
+    extern struct SfChObject *sfChiInfo __asm__("gameObjectsInfo");
+    extern struct SfChModel *sfChiModels __asm__("gameObjectsModelInfo");
+    extern sint16 sf_chinit_dmgfx_80116A20;
+    extern void sf_chinit_RegisterFogScrim(void *fog);
+    extern void sf_chinit_InitTextureAnimation(void *anim, void *frames, sint32 a, sint32 b, sint32 c);
+    extern void sf_chinit_SaveObjectivesNTimersReinit(void *timers, sint32 *timer);
+    extern void sf_chinit_LevelObjectiveAdd(sint32 objective, sint32 arg);
+    extern void sf_chinit_DamageSetDestroyedCallback(void (*cb)());
+    extern void sf_chinit_SetCallback8001746C(void (*cb)());
+    extern void sf_chinit_UseSetComputerCallback(void (*cb)());
+    extern void sf_chinit_SetUseStringCallback(void (*cb)());
+    void ChopperBeginAttackRun(void);
+    sint32 i;
+    sint32 generator;
+    sint32 type;
+    sint32 ref;
+
+    sf_chinit_RegisterFogScrim(sf_chinit_fog_8014B990);
+    sf_chinit_word_8014B9D0 = 0x300;
+    sf_chinit_InitTextureAnimation(sf_chinit_anim_8014AF7C, sf_chinit_frames_8014AF80, 4, 4, 0);
+    sf_chinit_pt_8014BA30.vx = 0x541;
+    sf_chinit_pt_8014BA50.vx = -0x37;
+    sf_chinit_pt_8014BA30.vy = 0x320;
+    sf_chinit_pt_8014BA50.vy = 0x320;
+    sf_chinit_pt_8014BA30.vz = -0x1708;
+    sf_chinit_pt_8014BA50.vz = -0x1C80;
+    sf_chinit_pt_8014BA40.vx = 0x1549;
+    sf_chinit_pt_8014BA60.vx = 0x1AC1;
+    sf_chinit_pt_8014BA40.vy = 0x320;
+    sf_chinit_pt_8014BA60.vy = 0x320;
+    sf_chinit_pt_8014BA40.vz = -0xC7F;
+    sf_chinit_pt_8014BA60.vz = -0x707;
+    sf_chinit_w_8014BB84 = 1;
+    sf_chinit_w_8014BB88 = 1;
+    sf_chinit_w_8014BBF0 = -1;
+    sf_chinit_w_8014BB8C = 0;
+    sf_chinit_w_8014BBA8 = 0;
+    sf_chinit_w_8014BBA4 = 0;
+    sf_chinit_w_8014BBA0 = 0;
+    sf_chinit_w_8014BB9C = 0;
+    sf_chinit_w_8014BB90 = 0;
+    sf_chinit_w_8014BBAC = 0;
+    sf_chinit_w_8014BBC4 = 0;
+    sf_chinit_w_8014BBC0 = 0;
+    sf_chinit_w_8014BBBC = 0;
+    sf_chinit_w_8014BBC8 = 0;
+    sf_chinit_w_8014BBDC = 0;
+    sf_chinit_w_8014BBE0 = 0;
+    sf_chinit_w_8014BBE4 = 0;
+    sf_chinit_w_8014BBEC = 0;
+    sf_chinit_w_8014BBF4 = 2;
+    sf_chinit_b_8014AFCC = 0;
+    sf_chinit_b_8014AFCD = 0;
+    sf_chinit_b_8014AFCE = 0;
+    sf_chinit_b_8014AFCF = 0;
+    sf_chinit_b_8014AFD0 = 0;
+    sf_chinit_b_8014AFD1 = 0;
+    sf_chinit_b_8014AFD2 = 0;
+    sf_chinit_b_8014BBF8 = 0;
+    sf_chinit_b_8014AFD4 = 0;
+    sf_chinit_b_8014AFD5 = 0;
+    sf_chinit_b_8014AFD6 = 0;
+    sf_chinit_b_8014AFD7 = 0;
+    sf_chinit_b_8014AFD8 = 0;
+    sf_chinit_b_8014AFD9 = 0;
+    sf_chinit_b_8014AFDA = 0;
+    generator = -1;
+    particleBreathFlag = 1;
+    sf_chinit_SaveObjectivesNTimersReinit(sf_chinit_timers_8014AF90, 0);
+    if (sf_chinit_objectives_8011699C->added_18 == 0) {
+        sf_chinit_LevelObjectiveAdd(0, -1);
+    }
+    if (sf_chinit_objectives_8011699C != 0 && (sf_chinit_objectives_8011699C->completed_10 & 1)) {
+        sf_chopper_status_text = sf_chopper_text_8014AF5C;
+    }
+    sf_chinit_DamageSetDestroyedCallback((void (*)())ChopperDestroyObjective);
+    sf_chinit_SetCallback8001746C((void (*)())ChopperStopAll);
+    sf_chinit_UseSetComputerCallback((void (*)())ChopperDamageObject);
+    sf_chinit_SetUseStringCallback((void (*)())ChopperGetWord);
+    for (i = 0; i < sf_chinit_count_80116A5C; i++) {
+        type = i == 666 ? 666 : sfChiModels[sfChiInfo[i].model_00].type_00;
+        if (type == 0x22) {
+            ref = sfChiInfo[i].ref_30;
+            if ((ref == 666 ? 666 : sfChiModels[sfChiInfo[ref].model_00].type_00) == 0x5F && sf_chinit_w_8014BBE4 < 4) {
+                sf_chinit_lights_8014BA70[sf_chinit_w_8014BBE4] = i;
+                sf_chinit_w_8014BBE4++;
+            }
+        } else if (type == 3) {
+            generator = i;
+        }
+    }
+    sf_chinit_w_8014BBE8 = generator;
+    if (generator != -1) {
+        ChopperBeginAttackRun();
+    }
+    sf_chinit_dmgfx_80116A20 = 3;
+}
+
 #else
 typedef int sf_overlay_chopper_counterparts_ps1_only;
 #endif
