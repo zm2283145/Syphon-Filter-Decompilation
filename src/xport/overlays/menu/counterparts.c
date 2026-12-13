@@ -3465,3 +3465,257 @@ void sf_MenuJoyMapHandleInput(uint16 pressed)
         break;
     }
 }
+
+/* MENU 0x80142950; authored name (guess: the prototype counterpart is func_8013C530 of MrSapps/UnfilteredSyphon menu.c, the pad/repeat driver, orientation only, not in SIPHON.MAP; retail decides). Reads pad 1 once per menu tick: on a disconnected pad shows the prompt; otherwise edge-detects the buttons with the prototype's inlined BitTest (the existing BitTest definition of this file, row inline_helpers), closes or pops the menu, handles the cheat entry, turns held directions into repeated steps (delay/step counters), then dispatches the direction on the current menu through the 12-entry menu table and the 5-entry direction table (rodata 0x8013DEAC, 17 contiguous entries plus the four trailing pad bytes): list cursors, volume/options, cheats, briefing objectives, the joystick map and (retail) the map-position nudges, which move the map source and the screen origin through unsized array views (retail keeps both addresses in registers and shares the case tails). */
+void sf_MenuReadPad(void)
+{
+    struct SfMpadPad { uint8 status_00; uint8 opaque01[3]; uint16 buttons_04; };
+    struct SfMpadCode { uint8 menu; uint8 cursor; uint16 buttons; };
+    extern uint32 sf_mpad_tick_801169A4;
+    extern uint32 sf_mpad_wait_80146290;
+    extern char *sf_mpad_prompt_80145D5C;
+    extern uint16 sf_mpad_held_801463FC;
+    extern uint16 sf_mpad_ticks_801463FE;
+    extern uint16 sf_mpad_count_80146400;
+    extern uint16 sf_mpad_delay_80146402;
+    extern uint16 sf_mpad_step_80146404;
+    extern sint32 sf_mpad_lastdir_801463F8;
+    extern sint32 sf_mpad_menu_8014629C;
+    extern sint32 sf_mpad_cursor_80145DA4;
+    extern uint8 sf_mpad_depth_801462A0;
+    extern void (*const sf_mpad_move_8013DD44[14])(sint32 cursor);
+    extern void (*sf_mpad_select_801462EC[14])(void);
+    extern struct SfMpadCode sf_mpad_codes_801463BC[4];
+    extern sint16 sf_mpad_srcx_8011658C[];
+    extern sint16 sf_mpad_srcy_8011658E[];
+    extern uint16 sf_mpad_originx_8012C7B0[];
+    extern uint16 sf_mpad_originy_8012C7B2[];
+    extern sint32 sf_mpad_EGSDeviceControllerRead(void *out, uint32 port);
+    extern void SysPlaySong(sint32 song, sint32 channel, sint32 first, sint32 second);
+    extern void MenuShowMessage(char *msg, uint32 type, sint32 cursor, void (*done)(sint32 yes));
+    extern void MenuClose(void);
+    extern void MenuPopMenu(void);
+    extern sint32 MenuDisableCheat(void);
+    extern sint32 MenuEnableCheat(void);
+    extern sint32 MenuAdjustAudioOption(sint32 delta);
+    extern void MenuSetListCursor(sint32 cursor);
+    extern void MenuMainSelect(void);
+    extern void MenuSwitchTo(sint32 menu);
+    extern void MenuJoyMapHandleInput(uint16 pressed);
+    extern void MenuSelectBriefingObjective(sint32 cursor);
+    extern void MenuApplyCheatCode(sint32 action);
+    struct SfMpadPad *pad;
+    uint16 pressed;
+    sint32 dir = 0;
+    sint32 handled;
+    uint16 buttons;
+    uint32 i;
+
+    if (sf_mpad_tick_801169A4 < sf_mpad_wait_80146290) {
+        return;
+    }
+    sf_mpad_EGSDeviceControllerRead(&pad, 0);
+    if (pad->status_00 == 0xFF) {
+        if (sf_mpad_held_801463FC != 0xFFFF) {
+            sf_mpad_held_801463FC = 0xFFFF;
+            MenuShowMessage(sf_mpad_prompt_80145D5C, 0, 0, 0);
+        }
+        return;
+    }
+    buttons = pad->buttons_04;
+    if (sf_mpad_tick_801169A4 == sf_mpad_wait_80146290) {
+        sf_mpad_held_801463FC = buttons;
+        return;
+    }
+    if (!(buttons & sf_mpad_held_801463FC)) {
+        pressed = buttons & ~sf_mpad_held_801463FC;
+    } else {
+        pressed = 0;
+    }
+    if (sf_BitTest(&pressed, 11) || (sf_BitTest(&pressed, 4) && sf_mpad_depth_801462A0 == 0)) {
+        MenuClose();
+        return;
+    }
+
+    if (sf_BitTest(&pressed, 14)) {
+        dir = 4;
+    }
+    if (sf_BitTest(&pressed, 12)) {
+        if (dir == 4) {
+            dir = 0;
+        } else {
+            dir = 3;
+        }
+    }
+    if (dir == 0) {
+        if (sf_BitTest(&pressed, 15)) {
+            dir = 1;
+        }
+        if (sf_BitTest(&pressed, 13)) {
+            if (dir == 1) {
+                dir = 0;
+            } else {
+                dir = 2;
+            }
+        }
+    }
+
+    if (pressed != 0) {
+        handled = 0;
+        if (sf_mpad_menu_8014629C == 11 && (dir == 3 || dir == 4)) {
+            MenuPopMenu();
+        }
+        if (dir == 4) {
+            sf_mpad_move_8013DD44[sf_mpad_menu_8014629C](sf_mpad_cursor_80145DA4 + 1);
+        }
+        if (dir == 3) {
+            sf_mpad_move_8013DD44[sf_mpad_menu_8014629C](sf_mpad_cursor_80145DA4 - 1);
+        }
+        switch (sf_mpad_menu_8014629C) {
+        case 1:
+            if (dir == 2) {
+                handled = MenuDisableCheat();
+            }
+            if (dir == 1) {
+                handled = MenuEnableCheat();
+            }
+            break;
+        case 3:
+            if (dir == 2) {
+                handled = MenuAdjustAudioOption(sf_mpad_step_80146404);
+            }
+            if (dir == 1) {
+                handled = MenuAdjustAudioOption(-sf_mpad_step_80146404);
+            }
+            break;
+        case 5:
+            if (dir == 2) {
+                MenuSetListCursor(sf_mpad_cursor_80145DA4 + 1);
+            }
+            if (dir == 1) {
+                MenuSetListCursor(sf_mpad_cursor_80145DA4 - 1);
+            }
+            handled = 1;
+            break;
+        case 4:
+        case 8:
+        case 11:
+            handled = 1;
+            break;
+        case 12:
+            switch (dir) {
+            case 0:
+                break;
+            case 3:
+                if (sf_mpad_srcy_8011658E[0] > -16) {
+                    sf_mpad_srcy_8011658E[0]--;
+                    sf_mpad_originy_8012C7B2[0]--;
+                }
+                break;
+            case 4:
+                if (sf_mpad_srcy_8011658E[0] < 16) {
+                    sf_mpad_srcy_8011658E[0]++;
+                    sf_mpad_originy_8012C7B2[0]++;
+                }
+                break;
+            case 1:
+                if (sf_mpad_srcx_8011658C[0] > -16) {
+                    sf_mpad_srcx_8011658C[0]--;
+                    sf_mpad_originx_8012C7B0[0]--;
+                }
+                break;
+            case 2:
+                if (sf_mpad_srcx_8011658C[0] < 16) {
+                    sf_mpad_srcx_8011658C[0]++;
+                    sf_mpad_originx_8012C7B0[0]++;
+                }
+                break;
+            }
+            if (dir != 0) {
+                SysPlaySong(5, 2, 0, 0);
+            }
+            handled = 1;
+            break;
+        }
+        if (!handled) {
+            if (sf_mpad_menu_8014629C == 0) {
+                if (dir == 1) {
+                    MenuMainSelect();
+                }
+            } else if (dir == 2) {
+                while (sf_mpad_depth_801462A0 != 0) {
+                    MenuPopMenu();
+                }
+                if (sf_mpad_menu_8014629C != 0) {
+                    MenuSwitchTo(0);
+                }
+            }
+        }
+        sf_mpad_ticks_801463FE = 0;
+        if (sf_mpad_menu_8014629C == 4) {
+            MenuJoyMapHandleInput(pressed);
+        } else if (dir == 0) {
+            if (sf_BitTest(&pressed, 4)) {
+                if (sf_mpad_menu_8014629C == 11) {
+                    MenuSelectBriefingObjective(sf_mpad_cursor_80145DA4 - 1);
+                } else {
+                    MenuPopMenu();
+                }
+            }
+            if (sf_mpad_select_801462EC[sf_mpad_menu_8014629C] != 0 && sf_BitTest(&pressed, 6)) {
+                buttons |= 0x800;
+                sf_mpad_select_801462EC[sf_mpad_menu_8014629C]();
+            }
+        }
+    }
+
+    if (buttons & 0xF000) {
+        if (sf_mpad_held_801463FC != 0 || sf_mpad_lastdir_801463F8 == dir) {
+            sf_mpad_held_801463FC = buttons;
+            if (++sf_mpad_ticks_801463FE > sf_mpad_delay_80146402) {
+                sf_mpad_ticks_801463FE = 0;
+                if (sf_mpad_menu_8014629C == 3 && sf_mpad_cursor_80145DA4 >= 4 && sf_mpad_cursor_80145DA4 <= 6) {
+                    sf_mpad_count_80146400++;
+                }
+                sf_mpad_held_801463FC &= 0xFFF;
+            }
+            if (sf_mpad_count_80146400 >= 5) {
+                if (sf_mpad_delay_80146402 != 0) {
+                    sf_mpad_count_80146400 = 0;
+                    sf_mpad_delay_80146402--;
+                } else {
+                    sf_mpad_step_80146404 = (sf_mpad_count_80146400 >> 4) + 2;
+                }
+            }
+        } else {
+            sf_mpad_held_801463FC = buttons;
+            sf_mpad_ticks_801463FE = 0;
+            sf_mpad_count_80146400 = 0;
+            sf_mpad_step_80146404 = 1;
+            sf_mpad_lastdir_801463F8 = dir;
+            if (sf_mpad_menu_8014629C == 12) {
+                sf_mpad_delay_80146402 = 1;
+            } else if (dir == 1 || dir == 2) {
+                if (sf_mpad_menu_8014629C == 3 && sf_mpad_cursor_80145DA4 >= 4 && sf_mpad_cursor_80145DA4 <= 6) {
+                    sf_mpad_delay_80146402 = 1;
+                } else {
+                    sf_mpad_delay_80146402 = 0xFFFF;
+                }
+            } else {
+                sf_mpad_delay_80146402 = 6;
+            }
+        }
+    } else {
+        sf_mpad_held_801463FC = buttons;
+        sf_mpad_lastdir_801463F8 = 0;
+        sf_mpad_count_80146400 = 0;
+    }
+    for (i = 0; i < sizeof(sf_mpad_codes_801463BC) / sizeof(sf_mpad_codes_801463BC[0]); i++) {
+        struct SfMpadCode *code = &sf_mpad_codes_801463BC[i];
+
+        if (sf_mpad_menu_8014629C == code->menu && sf_mpad_cursor_80145DA4 == code->cursor && buttons == code->buttons) {
+            sf_mpad_select_801462EC[sf_mpad_menu_8014629C]();
+            MenuApplyCheatCode(i);
+        }
+    }
+}
