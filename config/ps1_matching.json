@@ -1185,6 +1185,14 @@
       "target_sha256": "8906e45eb434d5086b78502f4b10280b8e2eee751527e7878cc40bec7be54b18"
     },
     {
+      "name": "unidentified_code_800C6E24",
+      "address": "0x800C6E24",
+      "size": 36,
+      "asm_source": "src/asm/egs_unnamed_800c6e24.s",
+      "target_sha256": "2eeb0c6cb133c59803054b28f0685ba9eaf71a8c51c4e614bda24de6282491af",
+      "asm_evidence": "Hand-written asm (owner standing rule 2026-12-13): unnamed local routine of the EGS asm file between EGSMathFIXDiv and EGSMiscMemcpy (both hand-written); same 9 instructions at prototype 0x800C1EE8 with no MAP symbol; $8/$9 temporaries with $2/$3 free (natural C gives 4/9 words); unreferenced. Evidence: src/asm/egs_unnamed_800c6e24.s header, docs/BYTEMATCH.md, agents/_wip/claude-match-ovl/ASM-EVIDENCE.md section 1."
+    },
+    {
       "name": "EGSMiscMemcpy",
       "address": "0x800C6E48",
       "size": 100,

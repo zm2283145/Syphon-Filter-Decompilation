@@ -428,3 +428,17 @@ commit) and counted as forced C. `tools/audit_forced_matches.py` checks every as
 instruction against its declaration and rejects any other instruction-emitting inline asm. The 22 MAIN rows
 (13,320 bytes) that already used such inline asm before the ruling are listed in
 `config/inline_asm_grandfathered.json` and are not relabelled.
+
+## Hand-written asm credited on evidence: unidentified_code_800C6E24 (publisher round 10, 2026-12-13)
+
+Owner standing rule: a routine is credited as hand-written assembly only when the evidence makes that very
+likely, and the evidence is recorded. `unidentified_code_800C6E24` (0x800C6E24, 36 bytes, unnamed in the
+prototype MAP) is assembled from `src/asm/egs_unnamed_800c6e24.s` and matched byte-exact by `tools/matching.py`
+like the other `src/asm` rows (main_asm, never C). Verified by the publisher: the nine retail words; the routine
+fills the gap between the credited hand-written EGSMathFIXDiv (0x800C6D90) and EGSMiscMemcpy (0x800C6E48); the
+1998-11-11 prototype has the same nine instructions at 0x800C1EE8 between the same two symbols with no MAP symbol
+(a local routine of the asm file); its temporaries are $8/$9 with $2/$3 free and $9 reused, while the natural C
+(`end = src + n; do *dst++ = *src++; while (end != src); return 0;`) compiles with the pinned gcc 2.7.2 to the
+same shape on $2/$3 (4 of 9 words equal); no jal/j, address build or data word in retail MAIN refers to it.
+Evidence file: `agents/_wip/claude-match-ovl/ASM-EVIDENCE.md` section 1 (private working notes).
+
