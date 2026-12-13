@@ -24,6 +24,7 @@ from compare_builds import exe_info
 from elf32 import function_bytes, read_elf
 from matching import compiler_flags_for, linker_script, preprocessor_defines, rodata_status
 from organize_xport import functions
+import matching_config
 
 PINNED_COMPILERS = ('gcc-2.7.2-cdk', 'gcc-2.7.2-psx')
 SAFE_COMPILER_FLAGS = frozenset({
@@ -181,7 +182,7 @@ def prepare(args, root=ROOT):
         raise ValueError('Function name must be a C identifier')
     config_path = Path(args.config or root / 'config/ps1_matching.json').resolve()
     config_bytes = config_path.read_bytes()
-    config = json.loads(config_bytes)
+    config = matching_config.expand(json.loads(config_bytes), config_path)
     required = {'compiler_flags', 'assembler_version', 'text_start', 'text_end_exclusive', 'functions', 'original_executable_sha256'}
     if not isinstance(config, dict) or required - config.keys():
         raise ValueError('Matching configuration lacks required fields')
@@ -278,7 +279,7 @@ def prepare(args, root=ROOT):
     inherited_compiler = compiler_flags_for(config, specification)[len(config['compiler_flags']):]
     trials = parse_trials(matrix, args.compiler, args.compiler_extra, explicit_assembler, inherited, inherited_compiler)
     return dict(root=root, name=args.name, build=args.build, config_path=config_path,
-                config_sha256=sha(config_bytes), manifest_sha256=sha(manifest_bytes), config=config,
+                config_sha256=matching_config.config_sha256(config_path), manifest_sha256=sha(manifest_bytes), config=config,
                 linker_config=cfg, script=script, image=image, executable=executable,
                 target=target, target_address=address, rodata=rodata,
                 source_path=source_path, source_body=body, header_path=header_path,

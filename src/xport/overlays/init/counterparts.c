@@ -2329,3 +2329,331 @@ uint8 sf_InitAnimateModeSixScreen(uint8 on, sint32 frame)
 #undef SF_M6_COUNT
     return 1;
 }
+
+/* INIT 0x8014D7AC; prototype SIPHON.MAP name ENTEROverlay (prototype init/init.c) (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Level overlay entry: mode 1 (menu) loads the hog textures and player animations, mode 3 (restart) restores the restart heap, otherwise loads fog, the level overlay, sound, the VLF texture pages and the DLF level file; then (re)initialises every subsystem, the loading text and the interface mode. Retail drops the prototype loading-string block from the load path, adds the collision ceiling per level and the mode-six-lines update. The two VRAM rectangles are struct copies of INIT .rdata templates (0x8014C2F0/0x8014C2F8). */
+void sf_ENTEROverlay(sint32 mode)
+{
+    struct SfEnRect { sint16 x, y, w, h; };
+    struct SfEnSysInfo { sint16 level; uint8 pad02[30]; };
+    struct SfEnHog { void *data; uint8 pad04[12]; };
+    struct SfEnHeader { sint32 permHog; uint8 pad04[44]; sint32 base; uint8 pad34[52]; sint32 unk68; };
+    struct SfEnLevData { uint8 pad00; uint8 fogColor; sint16 fogDist; uint8 pad04[7]; uint8 terrain; uint8 pad0C[66]; sint16 collideX; sint16 collideZ;
+        uint8 pad52[58]; sint32 gabeSector; uint8 pad90[368]; };
+    struct SfEnSprite { uint8 bytes[44]; };
+    struct SfEnObject { uint8 pad00[52]; void *runtime; uint8 tail[20]; };
+    extern struct SfEnSysInfo sf_enter_sysinfo_80130C88;
+    extern uint8 sf_enter_camera_8012D78C[];
+    extern void *sf_enter_moviedone_80115C80;
+    extern void *sf_enter_gBriefings;
+    extern void *sf_enter_briefings_80154648[20];
+    extern char sf_enter_hogtex_8014C290[], sf_enter_hogtex_8014C2A4[];
+    extern struct SfEnHog sf_enter_fakehanhog_80116900;
+    extern uint8 sf_enter_pchan_800982FC[];
+    extern struct SfEnHog *sf_enter_gHanHogFile;
+    extern void *sf_enter_startheap_80115CD0, *sf_enter_restartheap_80115CD4;
+    extern char sf_enter_file_8014C284[];
+    extern uint8 sf_enter_gLevelReady;
+    extern char *sf_enter_gLevelNames[20];
+    extern char sf_enter_fogfmt_8014C2C0[], sf_enter_ovlfmt_8014C22C[];
+    extern char *sf_enter_ovlnames_801545F4[20];
+    extern uint8 sf_enter_ovlbase_80146630[];
+    extern char sf_enter_slffmt_8014C2D0[], sf_enter_vlffmt_8014C2E0[], sf_enter_dlffmt_8014C300[];
+    extern struct SfEnRect sf_enter_rect_8014C2F0, sf_enter_rect_8014C2F8;
+    extern uint8 sf_enter_gTexturePageMap[64];
+    extern struct SfEnHeader *sf_enter_header_80116B94;
+    extern sint32 sf_enter_word_80116AF4;
+    extern struct SfEnLevData sf_enter_levdata_8012F148;
+    extern struct SfEnLevData *sf_enter_gLevData;
+    extern struct SfEnHog sf_enter_permhog_80116958;
+    extern struct SfEnHog *sf_enter_gPermHogFile;
+    extern struct SfEnHog sf_enter_hanlvlhog_80116A68;
+    extern struct SfEnHog *sf_enter_gHanLvlHogFile;
+    extern void *sf_enter_gWorldBin;
+    extern sint16 sf_enter_gGabeSector;
+    extern sint32 sf_enter_gExeTick;
+    extern uint8 sf_enter_eolfade_80116B25, sf_enter_eolstate_801168D8;
+    extern sint32 gPlayerOffset;
+    extern struct SfEnObject *sf_enter_gameObjectsInfo;
+    extern uint8 sf_enter_alerted_80116A95, sf_enter_failed_80116B24;
+    extern sint32 sf_enter_word_80116B4C;
+    extern uint8 sf_enter_reload_80116AF0;
+    extern char *sf_enter_loadstr_80116350;
+    extern struct SfEnSprite *sf_enter_gInitHeap;
+    extern uint16 sf_enter_loading_8015469C;
+    extern void sf_enter_GameCameraInit(void);
+    extern void sf_enter_TextInitialize(sint32 a);
+    extern void sf_enter_InterfaceSetup(void);
+    extern void sf_enter_EGSDisplayCameraMalloc(void *camera, sint32 n);
+    extern void sf_enter_SysStatePush(sint32 state);
+    extern void sf_enter_EGSDisplayFadeOff(void);
+    extern void sf_enter_InitLoadHogTextures(char *name);
+    extern void sf_enter_LoadPlayerAnimations(sint32 a);
+    extern void sf_enter_SetupSound(sint32 a);
+    extern void sf_enter_SysInitMenuSoundBank(void);
+    extern void *sf_enter_EGSMemGetHeap(void);
+    extern void sf_enter_EGSDebugAssert(sint32 a, sint32 b, char *file, sint32 line);
+    extern void sf_enter_LevelLoadData(void);
+    extern void sf_enter_SysPlaySong(sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_enter_EGSMemSetHeap(void *heap);
+    extern void sf_enter_InitStreamRequests(void);
+    extern sint32 sf_enter_sprintf(char *buf, char *fmt, ...);
+    extern void sf_enter_EGSFileOpenFog(char *name);
+    extern void sf_enter_SysLoadOverlay(char *name, void *base, sint32 a);
+    extern void sf_enter_LevelShowBriefing(void);
+    extern void sf_enter_ClearHeapBelow(void *heap);
+    extern void sf_enter_SysInitSound(char *path, sint32 a, uint8 *sound, sint32 b);
+    extern void sf_enter_EGSDeviceCounterSetPeriodicCallback(void *callback, sint32 period, sint32 *handle);
+    extern void sf_enter_LevelLoadCallback(void);
+    extern void sf_enter_InitStreaming(void);
+    extern sint32 sf_enter_EGSHogOpen(char *path, sint32 a, uint32 ***hog);
+    extern void sf_enter_LoadImage(struct SfEnRect *rect, uint32 *data);
+    extern void sf_enter_DrawSync(sint32 a);
+    extern void sf_enter_EGSHogClose(uint32 ***hog);
+    extern void sf_enter_EGSMiscMemcpy(void *dst, void *src, sint32 n);
+    extern void sf_enter_EGSDisplaySetCollideXZ(sint16 x, sint16 z);
+    extern void sf_enter_EGSDisplaySetCollideY(sint16 y);
+    extern void sf_enter_EGSMemFree(void *p);
+    extern void sf_enter_EGSDisplaySetTerrainFog(sint32 dist, sint32 color);
+    extern void sf_enter_InitRelocateWorld(sint32 reload);
+    extern void sf_enter_ParticleInit(void);
+    extern void sf_enter_CASAnimInit(void);
+    extern void sf_enter_NPCInit(void);
+    extern void sf_enter_TargetInit(void);
+    extern void sf_enter_SetupTerrain(sint32 terrain, sint32 reload);
+    extern void sf_enter_GameCameraScrimInit(void);
+    extern void sf_enter_DamageInit(void);
+    extern void sf_enter_NPCInitData(void);
+    extern void sf_enter_PickupInitData(void);
+    extern void sf_enter_FixupTerrain(void);
+    extern void sf_enter_CobjInit(sint32 a);
+    extern void sf_enter_SysExeTickQueueInit(void);
+    extern void sf_enter_InitCreateRuntimes(void);
+    extern void sf_enter_LevelFindModels(void);
+    extern void sf_enter_LevelSetupLights(void);
+    extern void sf_enter_CollisionInit(void);
+    extern void sf_enter_AnimateInit(void);
+    extern void sf_enter_StringInitMessages(void);
+    extern void sf_enter_GameCameraActivateAndDisplay(sint32 a, void *rt);
+    extern void sf_enter_GameCameraRequestCutToBehind(void);
+    extern void sf_enter_SysPostMessage(sint32 a, sint32 b, sint32 c, sint32 d, sint32 e, sint32 f, sint32 g, sint32 h);
+    extern void sf_enter_InitUpdateModeSixLines(sint32 a);
+    extern void sf_enter_EGSDeviceCounterUnsetPeriodicCallback(sint32 handle);
+    extern void sf_enter_SysStatePop(void);
+    extern void sf_enter_InitResetLevelDispatch(sint32 mode);
+    extern void sf_enter_GameSysSetLetterBoxMode(sint32 a);
+    extern void sf_enter_EGSDisplayQueueInterrupt(void *fn, sint32 a, sint32 b);
+    extern void sf_enter_LevelPlaySOLMovie(void);
+    extern void sf_enter_EGSDisplayFadeFull(void);
+    extern void sf_enter_EGSDisplayFade(sint32 a, sint32 b, void *c);
+    extern sint32 sf_enter_strlen(char *s);
+    extern void sf_enter_TextSpriteInitialize(struct SfEnSprite *sprites, sint32 n);
+    extern uint16 sf_enter_TextAddPersistentString(char *s, struct SfEnSprite *sprites, sint32 x, sint32 y);
+    extern void sf_enter_TextSetStringJustification(uint16 id, sint32 a);
+    extern sint32 sf_enter_TextStringLength(uint16 id, sint32 a);
+    extern void sf_enter_TextSetStringIntensity(uint16 id, sint32 r, sint32 g, sint32 b);
+    extern void sf_enter_EGSDisplayMalloc(sint32 n);
+    extern sint32 sf_enter_EGSMemAvail(void);
+    extern void sf_enter_InterfaceSetMode(sint32 a);
+    extern void sf_enter_LevelSetMusic(sint16 level);
+#define LEVEL sf_enter_sysinfo_80130C88.level
+    char path[32];
+    uint8 sound[32];
+    char str[80];
+    sint32 callback;
+    uint32 **hog;
+    sint32 i;
+    uint32 *data;
+    uint32 pages;
+    sint32 page;
+    uint32 *file;
+    sint32 reload;
+    struct SfEnSprite *sprites;
+
+    callback = 0;
+    sf_enter_GameCameraInit();
+    sf_enter_TextInitialize(1);
+    sf_enter_InterfaceSetup();
+    sf_enter_EGSDisplayCameraMalloc(sf_enter_camera_8012D78C, 400);
+    sf_enter_SysStatePush(1);
+    sf_enter_EGSDisplayFadeOff();
+    sf_enter_moviedone_80115C80 = 0;
+    sf_enter_gBriefings = sf_enter_briefings_80154648[LEVEL];
+    if (mode == 1) {
+        sf_enter_InitLoadHogTextures(sf_enter_hogtex_8014C290);
+        sf_enter_InitLoadHogTextures(sf_enter_hogtex_8014C2A4);
+        sf_enter_fakehanhog_80116900.data = sf_enter_pchan_800982FC;
+        sf_enter_gHanHogFile = &sf_enter_fakehanhog_80116900;
+        sf_enter_LoadPlayerAnimations(1);
+        sf_enter_SetupSound(1);
+        sf_enter_SysInitMenuSoundBank();
+        sf_enter_startheap_80115CD0 = sf_enter_EGSMemGetHeap();
+    } else if (mode == 3) {
+        if (sf_enter_restartheap_80115CD4 == 0) {
+            sf_enter_EGSDebugAssert(1, 0, sf_enter_file_8014C284, 1133);
+        }
+        sf_enter_LevelLoadData();
+        sf_enter_SysPlaySong(3, 0, 0, 0);
+        sf_enter_EGSMemSetHeap(sf_enter_restartheap_80115CD4);
+        sf_enter_InitStreamRequests();
+        sf_enter_gLevelReady = 1;
+    } else {
+        sf_enter_sprintf(str, sf_enter_fogfmt_8014C2C0, sf_enter_gLevelNames[LEVEL]);
+        sf_enter_EGSFileOpenFog(str);
+        sf_enter_sprintf(str, sf_enter_ovlfmt_8014C22C, sf_enter_ovlnames_801545F4[LEVEL]);
+        sf_enter_SysLoadOverlay(str, sf_enter_ovlbase_80146630, 1);
+        sf_enter_LevelShowBriefing();
+        sf_enter_EGSMemSetHeap(sf_enter_startheap_80115CD0);
+        sf_enter_ClearHeapBelow(sf_enter_startheap_80115CD0);
+        sf_enter_sprintf(path, sf_enter_slffmt_8014C2D0, sf_enter_gLevelNames[LEVEL]);
+        sf_enter_SysInitSound(path, 0, sound, 0);
+        sf_enter_SysPlaySong(3, 0, 0, 0);
+        sf_enter_EGSDeviceCounterSetPeriodicCallback(sf_enter_LevelLoadCallback, 3, &callback);
+        sf_enter_InitStreaming();
+        sf_enter_sprintf(path, sf_enter_vlffmt_8014C2E0, sf_enter_gLevelNames[LEVEL]);
+        if (sf_enter_EGSHogOpen(path, 0, &hog) != 0) {
+            sf_enter_EGSDebugAssert(1, 0, sf_enter_file_8014C284, 1224);
+        }
+        pages = **hog;
+        page = 0;
+        data = *hog;
+        do {
+            struct SfEnRect rect;
+
+            rect = sf_enter_rect_8014C2F0;
+            if (pages & 1) {
+                i = page;
+                if ((page & 0xF) < 6) {
+                    i = page + 6;
+                }
+                rect.x = (i & 0xF) << 6;
+                if (i >= 0x10) {
+                    rect.y = 256;
+                } else {
+                    rect.y = 0;
+                }
+                sf_enter_LoadImage(&rect, data);
+                sf_enter_DrawSync(0);
+                data += 0x2000;
+                sf_enter_gTexturePageMap[page] = 1;
+            }
+            page++;
+            pages >>= 1;
+        } while (page < 32);
+        {
+            struct SfEnRect rect;
+
+            rect = sf_enter_rect_8014C2F8;
+            sf_enter_LoadImage(&rect, data);
+            sf_enter_DrawSync(0);
+        }
+        sf_enter_EGSHogClose(&hog);
+        sf_enter_sprintf(path, sf_enter_dlffmt_8014C300, sf_enter_gLevelNames[LEVEL]);
+        if (sf_enter_EGSHogOpen(path, 0, &hog) != 0) {
+            sf_enter_EGSDebugAssert(1, 0, sf_enter_file_8014C284, 1269);
+        }
+        file = *hog;
+        sf_enter_header_80116B94 = (struct SfEnHeader *)((uint8 *)file + file[11]);
+        sf_enter_EGSMiscMemcpy(sf_enter_header_80116B94, file, 0x2E);
+        sf_enter_header_80116B94->base = (sint32)file;
+        sf_enter_word_80116AF4 = (sint32)((uint8 *)file + sf_enter_header_80116B94->unk68);
+        sf_enter_EGSMiscMemcpy(&sf_enter_levdata_8012F148, (uint8 *)file + file[4], 0x200);
+        sf_enter_gLevData = &sf_enter_levdata_8012F148;
+        sf_enter_EGSDisplaySetCollideXZ(sf_enter_levdata_8012F148.collideX, sf_enter_levdata_8012F148.collideZ);
+        {
+            sint32 y = 392;
+
+            if (LEVEL == 6 || LEVEL == 11 || LEVEL == 12 || LEVEL == 13) {
+                y += 64;
+            }
+            sf_enter_EGSDisplaySetCollideY(y);
+        }
+        sf_enter_permhog_80116958.data = (uint8 *)file + file[0];
+        sf_enter_gPermHogFile = &sf_enter_permhog_80116958;
+        if (file[1] != file[2]) {
+            sf_enter_hanlvlhog_80116A68.data = (uint8 *)file + file[1];
+            sf_enter_gHanLvlHogFile = &sf_enter_hanlvlhog_80116A68;
+            sf_enter_LoadPlayerAnimations(0);
+        }
+        sf_enter_restartheap_80115CD4 = (void *)(sf_enter_header_80116B94->base + sf_enter_header_80116B94->permHog);
+        sf_enter_EGSMemFree(sf_enter_restartheap_80115CD4);
+    }
+    sf_enter_EGSDisplaySetTerrainFog(sf_enter_gLevData->fogDist != 0 ? sf_enter_gLevData->fogDist : 0x7FF, sf_enter_gLevData->fogColor);
+    if (mode != 1) {
+        if (mode == 3) {
+            sf_enter_ClearHeapBelow(sf_enter_restartheap_80115CD4);
+        }
+        reload = mode != 3;
+        sf_enter_InitRelocateWorld(reload);
+        sf_enter_EGSMemFree(sf_enter_gWorldBin);
+        sf_enter_ClearHeapBelow(sf_enter_gWorldBin);
+        sf_enter_ParticleInit();
+        sf_enter_CASAnimInit();
+        sf_enter_NPCInit();
+        sf_enter_TargetInit();
+        sf_enter_SetupTerrain(sf_enter_gLevData->terrain, reload);
+        sf_enter_GameCameraScrimInit();
+        sf_enter_DamageInit();
+        sf_enter_NPCInitData();
+        sf_enter_PickupInitData();
+        if (mode == 3) {
+            sf_enter_FixupTerrain();
+        }
+        sf_enter_gGabeSector = sf_enter_gLevData->gabeSector;
+        sf_enter_CobjInit(0);
+        sf_enter_gExeTick = 0;
+        sf_enter_SysExeTickQueueInit();
+        sf_enter_InitCreateRuntimes();
+        sf_enter_LevelFindModels();
+        sf_enter_LevelSetupLights();
+        sf_enter_CollisionInit();
+        sf_enter_eolfade_80116B25 = 0;
+        sf_enter_eolstate_801168D8 = 0;
+        sf_enter_AnimateInit();
+        sf_enter_StringInitMessages();
+        sf_enter_GameCameraActivateAndDisplay(1, sf_enter_gameObjectsInfo[gPlayerOffset].runtime);
+        sf_enter_GameCameraRequestCutToBehind();
+        sf_enter_alerted_80116A95 = 0;
+        sf_enter_failed_80116B24 = 0;
+        sf_enter_word_80116B4C = -1;
+        sf_enter_SysPostMessage(1, 5, 0xFFFE, 0xFFFE, 0, 0, 0, 0);
+    }
+    if (callback != 0) {
+        sf_enter_InitUpdateModeSixLines(100);
+        sf_enter_EGSDeviceCounterUnsetPeriodicCallback(callback);
+        callback = 0;
+    }
+    sf_enter_SysStatePop();
+    if (mode != 1) {
+        sf_enter_InitResetLevelDispatch(mode);
+        sf_enter_GameSysSetLetterBoxMode(3);
+        if (mode != 3 && sf_enter_reload_80116AF0 == 0) {
+            sf_enter_EGSDisplayQueueInterrupt(sf_enter_LevelPlaySOLMovie, 2, 0);
+        } else {
+            if (sf_enter_reload_80116AF0 != 0) {
+                sf_enter_gLevelReady = 1;
+            }
+            sf_enter_EGSDisplayFadeFull();
+            sf_enter_EGSDisplayFade(-1, 15, 0);
+        }
+    }
+    if (mode != 1 && mode != 3) {
+        sprites = sf_enter_gInitHeap;
+        sf_enter_TextSpriteInitialize(sprites, sf_enter_strlen(sf_enter_loadstr_80116350));
+        sf_enter_loading_8015469C = sf_enter_TextAddPersistentString(sf_enter_loadstr_80116350, sprites, 170, 98);
+        sf_enter_TextSetStringJustification(sf_enter_loading_8015469C, 1);
+        sprites += sf_enter_TextStringLength(sf_enter_loading_8015469C, 1);
+        sf_enter_gInitHeap = sprites;
+        sf_enter_TextSetStringIntensity(sf_enter_loading_8015469C, 0, 0, 0);
+        sf_enter_SysStatePush(8);
+    } else {
+        sf_enter_EGSDisplayMalloc(sf_enter_EGSMemAvail());
+        sf_enter_loading_8015469C = 0xFFFF;
+    }
+    if (mode == 3) {
+        sf_enter_InterfaceSetMode(1);
+    } else {
+        sf_enter_InterfaceSetMode(0);
+    }
+    sf_enter_LevelSetMusic(LEVEL);
+#undef LEVEL
+}
