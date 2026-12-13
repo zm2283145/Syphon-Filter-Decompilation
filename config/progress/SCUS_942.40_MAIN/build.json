@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "640c06269ce5ddfa73146f6b48b7a14a9b43127948599b6e0f8b0dd71c3b27d9",
+  "source_digest": "da76cdc95fca2f7cb09576e15f8ea09130fed6eb7669a3658e8e3d63f5733cba",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -24345,12 +24345,12 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "640c06269ce5ddfa73146f6b48b7a14a9b43127948599b6e0f8b0dd71c3b27d9",
+    "source_digest": "da76cdc95fca2f7cb09576e15f8ea09130fed6eb7669a3658e8e3d63f5733cba",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "90a87c26e2737f99e21d7bcaa84552e4bc751daef4ce9a3bef62619a9a192f9c",
+      "inventory_sha256": "fb10f8da4dd316bfe67d292ddb0d50f5de85000679f84e1b7bcdca2729c2b460",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -44658,6 +44658,42 @@
                 }
               ],
               "external_functions": []
+            },
+            {
+              "name": "InitAttachObjectPath",
+              "guest_name": "sf_InitAttachObjectPath",
+              "address": "0x8015389c",
+              "size": 260,
+              "target_sha256": "29d881898ce1c1c7f06d4d3d296bcb08238ce0e48bc95c77ac5eceacab0b9b7a",
+              "native_source": "src/recovered/overlay_init_counterparts.c",
+              "native_body_sha256": "cc3c1680552f7d94555dc3800d8d8eceae6fc025467710239c1e6f591edaaa2b",
+              "guest_source": "src/xport/overlays/init/counterparts.c",
+              "guest_body_sha256": "4095543b25aabba55fb1e0aad7a0b2b37b3d0095ab52d9ff57c6e06836a0ff00",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_init_text_8014C284",
+                  "address": "0x8014c284",
+                  "size": 12,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "LevelGetPathInfo",
+                  "address": "0x80017140"
+                },
+                {
+                  "name": "GameSysInitMoveInfo",
+                  "address": "0x80016a64"
+                },
+                {
+                  "name": "EGSDebugAssert",
+                  "address": "0x800ddc34"
+                }
+              ]
             }
           ]
         },
@@ -75510,6 +75546,78 @@
           "linked_artifact_sha256": "92720e9daa86b637c0184ad7031e8a99f1771537fe35a75c49f387c0f7e1802b",
           "base_artifact": "local/build/ps1/overlay-matching/INIT/InitSetReadyFlag/guest/base.elf",
           "base_artifact_sha256": "30671c18314cfe9f6f965f2fe1f815bd44c4ad089c0685e4bf749ab361be838b"
+        },
+        "exact": true
+      },
+      {
+        "unit": "INIT",
+        "name": "InitAttachObjectPath",
+        "address": "0x8015389c",
+        "size": 260,
+        "target_sha256": "29d881898ce1c1c7f06d4d3d296bcb08238ce0e48bc95c77ac5eceacab0b9b7a",
+        "native": {
+          "symbol": "InitAttachObjectPath",
+          "source": "src/recovered/overlay_init_counterparts.c",
+          "body_sha256": "cc3c1680552f7d94555dc3800d8d8eceae6fc025467710239c1e6f591edaaa2b",
+          "header": "include/sf/overlay_init.h",
+          "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 260,
+          "compiled_sha256": "29d881898ce1c1c7f06d4d3d296bcb08238ce0e48bc95c77ac5eceacab0b9b7a",
+          "exact": true,
+          "preprocessed_sha256": "b7dd10cadfae15b7a7bb676d697db9be76824e8885961f5aa5c496f7212bbef7",
+          "linker_sha256": "835aae6b76690c559bcfab5ffedf2f708d33a61df0a26b885b2f1b8d4037e9ec",
+          "linked_artifact": "local/build/ps1/overlay-matching/INIT/InitAttachObjectPath/native/function.elf",
+          "linked_artifact_sha256": "54c48e8e56b30ae9ecaedeb331d3413a21369be503c79b8c20819de5ac8283f3",
+          "base_artifact": "local/build/ps1/overlay-matching/INIT/InitAttachObjectPath/native/base.elf",
+          "base_artifact_sha256": "cb200df886382e289b74972cf3f9de6657d1373c6bc40628825a45672395092f"
+        },
+        "guest": {
+          "symbol": "sf_InitAttachObjectPath",
+          "source": "src/xport/overlays/init/counterparts.c",
+          "body_sha256": "4095543b25aabba55fb1e0aad7a0b2b37b3d0095ab52d9ff57c6e06836a0ff00",
+          "header": "include/sf/overlay_init.h",
+          "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 260,
+          "compiled_sha256": "29d881898ce1c1c7f06d4d3d296bcb08238ce0e48bc95c77ac5eceacab0b9b7a",
+          "exact": true,
+          "preprocessed_sha256": "bca1e6a249dca17188faf35ce8ccf34b2b633a31109175e54395691e4cf1e1f9",
+          "linker_sha256": "835aae6b76690c559bcfab5ffedf2f708d33a61df0a26b885b2f1b8d4037e9ec",
+          "linked_artifact": "local/build/ps1/overlay-matching/INIT/InitAttachObjectPath/guest/function.elf",
+          "linked_artifact_sha256": "b96b3acfe97436a208b03a7d0fe09ee0bd6d8a5ebb6295937ea493f8d432c608",
+          "base_artifact": "local/build/ps1/overlay-matching/INIT/InitAttachObjectPath/guest/base.elf",
+          "base_artifact_sha256": "2faf5a3b9f8fc01134dd2a93a66a2cd139c635ae633e25d257a52292c412fddf"
         },
         "exact": true
       },

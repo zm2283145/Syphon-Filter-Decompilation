@@ -1,6 +1,6 @@
 {
-  "report_sha256": "6396291d9949637682cb8df50b8c9e4e558bf10aa58c6cf3b69ae30ce1f04b9e",
-  "source_digest": "640c06269ce5ddfa73146f6b48b7a14a9b43127948599b6e0f8b0dd71c3b27d9",
+  "report_sha256": "33d02ceb6bda9330db0ce1d975f78769104529a25de3d281bc505a75c78fd3f8",
+  "source_digest": "da76cdc95fca2f7cb09576e15f8ea09130fed6eb7669a3658e8e3d63f5733cba",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "90a87c26e2737f99e21d7bcaa84552e4bc751daef4ce9a3bef62619a9a192f9c",
+      "inventory_sha256": "fb10f8da4dd316bfe67d292ddb0d50f5de85000679f84e1b7bcdca2729c2b460",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -20446,6 +20446,42 @@
                 }
               ],
               "external_functions": []
+            },
+            {
+              "name": "InitAttachObjectPath",
+              "guest_name": "sf_InitAttachObjectPath",
+              "address": "0x8015389c",
+              "size": 260,
+              "target_sha256": "29d881898ce1c1c7f06d4d3d296bcb08238ce0e48bc95c77ac5eceacab0b9b7a",
+              "native_source": "src/recovered/overlay_init_counterparts.c",
+              "native_body_sha256": "cc3c1680552f7d94555dc3800d8d8eceae6fc025467710239c1e6f591edaaa2b",
+              "guest_source": "src/xport/overlays/init/counterparts.c",
+              "guest_body_sha256": "4095543b25aabba55fb1e0aad7a0b2b37b3d0095ab52d9ff57c6e06836a0ff00",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "sf_init_text_8014C284",
+                  "address": "0x8014c284",
+                  "size": 12,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "LevelGetPathInfo",
+                  "address": "0x80017140"
+                },
+                {
+                  "name": "GameSysInitMoveInfo",
+                  "address": "0x80016a64"
+                },
+                {
+                  "name": "EGSDebugAssert",
+                  "address": "0x800ddc34"
+                }
+              ]
             }
           ]
         },
@@ -24785,6 +24821,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "aada4cd5b4b966c73810f756c1bf7b6485adbc71ed8a0c8bc54d7b999a1c8399"
+    "compiler_ledger_sha256": "38ef520de0a02d00684e8a4b5c037b21d64abadcf542bd3f75776c495a564264"
   }
 }

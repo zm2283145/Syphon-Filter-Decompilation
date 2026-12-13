@@ -670,6 +670,25 @@ This verifies the table, not which bank is loaded in every FOG. In
 particular the SILO/WHOUSE caveat still applies. No callback body,
 table Data, MAIN or regional credit is added.
 
+## US INIT object paths
+
+`InitAttachObjectPath` (`0x8015389C` to `0x801539A0`, end exclusive,
+260 B) has seven direct INIT calls, including `EFFECTSObjInit`,
+`ELEVATORObjInit`, `FIREObjInit` and `LASERObjInit`. The guest adapter
+in `game_batch139.c` confirms that zero velocity rejects the path
+independently of the optional two-node check. The round 277 draft now
+groups the two `LevelGetPathInfo` outputs, checks the count before
+relocating the point array and reads the velocity alongside the newly
+allocated movement pointer. `GameSysInitMoveInfo` allocates 424 bytes;
+the three word stores are at offsets 356, 360 and 384. Both assertions
+use `bin/init.c` at `0x8014C284`, lines 2403 and 2435.
+
+Across 20 authenticated US FOGs the seven class-54 records with
+non-null paths have space for the eight-byte header and all eight-byte
+points. The field at object offset 44 also carries other classes'
+payloads; this is not a claim that every nonzero value denotes a path.
+No MAIN, Data or regional credit is added.
+
 ## Deferred header batch (do once, at a session end)
 
 These need shared-header edits, so they were held back from the per-round batches:

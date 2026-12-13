@@ -8,6 +8,57 @@
 #include "sf/overlay_init.h"
 
 #ifdef SF_PS1_MATCHING
+/* INIT 0x8015389C; path velocity and address are separate LevelGetPathInfo outputs. */
+int32_t InitAttachObjectPath(void *object, uint8_t requireMultipleNodes)
+{
+    struct PathHeader {
+        int32_t count;
+        int16_t (*nodes)[4];
+    };
+    struct ObjectView {
+        uint8_t flags[2];
+        int16_t index;
+        uint8_t reserved[8];
+        uint8_t *moveInfo;
+    } *state = object;
+    struct MoveView {
+        uint8_t reserved[356];
+        int32_t currentNode;
+        int32_t nodeProgress;
+        uint8_t reserved364[20];
+        int32_t pathVelocity;
+    } *move;
+    extern int32_t LevelGetPathInfo(int32_t index, int32_t *first, int32_t *second);
+    extern int32_t GameSysInitMoveInfo(uint8_t **info);
+    extern char sf_init_text_8014C284[];
+    struct { int32_t velocity, pathAddress; } info;
+    struct PathHeader *path;
+    int32_t velocity;
+
+    info.pathAddress = 0;
+    if (state->moveInfo)
+        return 1;
+    if ((uint8_t)LevelGetPathInfo(state->index, &info.velocity, &info.pathAddress) != 1)
+        EGSDebugAssert(1, 0, sf_init_text_8014C284, 2403);
+    if (info.pathAddress == 0)
+        return 1;
+    if (!info.velocity)
+        return 1;
+    if (requireMultipleNodes && ((struct PathHeader *)(uintptr_t)info.pathAddress)->count < 2)
+        return 1;
+
+    path = (struct PathHeader *)(uintptr_t)info.pathAddress;
+    path->nodes = (int16_t (*)[4])(path + 1);
+    if (!(uint8_t)GameSysInitMoveInfo(&state->moveInfo))
+        EGSDebugAssert(1, 0, sf_init_text_8014C284, 2435);
+    move = (struct MoveView *)state->moveInfo;
+    velocity = info.velocity;
+    move->currentNode = 0;
+    move->nodeProgress = 0;
+    move->pathVelocity = velocity;
+    return 1;
+}
+
 /* INIT 0x8014D4F4; update the three line endpoints in interface mode 6. */
 void InitUpdateModeSixLines(int16_t offset)
 {

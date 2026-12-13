@@ -19689,6 +19689,42 @@
               }
             ],
             "external_functions": []
+          },
+          {
+            "name": "InitAttachObjectPath",
+            "guest_name": "sf_InitAttachObjectPath",
+            "address": "0x8015389c",
+            "size": 260,
+            "target_sha256": "29d881898ce1c1c7f06d4d3d296bcb08238ce0e48bc95c77ac5eceacab0b9b7a",
+            "native_source": "src/recovered/overlay_init_counterparts.c",
+            "native_body_sha256": "cc3c1680552f7d94555dc3800d8d8eceae6fc025467710239c1e6f591edaaa2b",
+            "guest_source": "src/xport/overlays/init/counterparts.c",
+            "guest_body_sha256": "4095543b25aabba55fb1e0aad7a0b2b37b3d0095ab52d9ff57c6e06836a0ff00",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {
+                "name": "sf_init_text_8014C284",
+                "address": "0x8014c284",
+                "size": 12,
+                "access_width": 4
+              }
+            ],
+            "external_functions": [
+              {
+                "name": "LevelGetPathInfo",
+                "address": "0x80017140"
+              },
+              {
+                "name": "GameSysInitMoveInfo",
+                "address": "0x80016a64"
+              },
+              {
+                "name": "EGSDebugAssert",
+                "address": "0x800ddc34"
+              }
+            ]
           }
         ]
       },
