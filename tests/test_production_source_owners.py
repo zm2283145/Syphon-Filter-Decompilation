@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from organize_xport import functions
+from overlay_inventory import load_inventory
 
 
 def test_every_verified_guest_has_one_unconditional_project_source_owner():
@@ -30,7 +31,9 @@ def test_every_verified_guest_has_one_unconditional_project_source_owner():
     manifest = json.loads((ROOT / 'config/recovered_functions.json').read_text())
     expected = {'sf_' + function['name'] for function in manifest['functions']}
     # One overlay matching inventory per version (config/overlay_matching*.json).
-    inventories = [json.loads(path.read_text()) for path in sorted((ROOT / 'config').glob('overlay_matching*.json'))]
+    # Each is an index naming per-bank unit files (tools/overlay_inventory.py).
+    inventories = [load_inventory(path.relative_to(ROOT).as_posix(), ROOT)
+                   for path in sorted((ROOT / 'config').glob('overlay_matching*.json'))]
     overlay_paths = {}
     for units in (units for overlays in inventories for units in overlays['versions'].values()):
         for unit in units:
