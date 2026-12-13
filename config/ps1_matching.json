@@ -17697,6 +17697,22 @@
       "forced_match": [
         "scratch_call_asm"
       ]
+    },
+    {
+      "name": "CheckStreamRequests",
+      "address": "0x8008294C",
+      "size": 1172,
+      "target_sha256": "6e6241281126b55259096a0ef12fe753658b1c9f1517734dd996c960c682e422",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-la",
+        "--absolute-externs=sf_stream_system_state,SfStreamFlags,gSniperMode,gPlayerRadioFlag,D_8010D024,D_801160B0,cdResult,SfStreamSourceFile"
+      ],
+      "forced_match": [
+        "volatile"
+      ]
     }
   ],
   "external_functions": [
@@ -19023,11 +19039,6 @@
       "name": "sub_8004A55C",
       "address": "0x8004A55C",
       "status": "Unnamed callee (no SIPHON.MAP symbol at prototype 0x8004B058); reference only, no matching credit."
-    },
-    {
-      "name": "CheckStreamRequests",
-      "address": "0x8008294C",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
       "name": "TextReplaceString",
@@ -28359,6 +28370,59 @@
       "address": "0x801164E4",
       "size": 8,
       "status": "main_data.json .sdata name (src/data/data_sdata_801164_c4.c owns the data); 8-byte error text the US iEGSDisplaySort counterpart copies into gErrorString for a malformed primitive (the prototype copies D_8010FE38). Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfWord_80116098",
+      "address": "0x80116098",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol (main_data.json .sdata word D_80116098 owns the data); retail-only CD sync timeout tick that CheckStreamRequests sets to VSync(-1) + 120 when CdSync is still busy and clears after a sync. Access view only; no Data matching credit."
+    },
+    {
+      "name": "D_801160A4",
+      "address": "0x801160A4",
+      "size": 4,
+      "access_width": 4,
+      "status": "main_data.json .sdata name (src/data/data_sdata_801160_a0.c owns the data); last sector CheckStreamRequests issued (the prototype keeps it in D_8010FA14). Access view only; no Data matching credit."
+    },
+    {
+      "name": "D_801160A8",
+      "address": "0x801160A8",
+      "size": 4,
+      "access_width": 4,
+      "status": "main_data.json .sdata name; the WAIT message counter CheckStreamRequests prints and resets at 61 (prototype D_8010FA18). Access view only; no Data matching credit."
+    },
+    {
+      "name": "D_801160AC",
+      "address": "0x801160AC",
+      "size": 4,
+      "access_width": 4,
+      "status": "main_data.json .sdata name; the system state CheckStreamRequests last saw (prototype D_8010FA1C). Access view only; no Data matching credit."
+    },
+    {
+      "name": "D_801160B0",
+      "address": "0x801160B0",
+      "size": 8,
+      "status": "main_data.json .sdata name; the \"WAIT %d\" format CheckStreamRequests passes to sprintf. Access view only; no Data matching credit."
+    },
+    {
+      "name": "D_801160B8",
+      "address": "0x801160B8",
+      "size": 8,
+      "status": "main_data.json .sdata name (with D_801160BC); the 7-byte \"NOINTR\" text CheckStreamRequests copies into the CD message buffer when CdSync first reports busy (retail-only). Access view only; no Data matching credit."
+    },
+    {
+      "name": "D_801160C0",
+      "address": "0x801160C0",
+      "size": 8,
+      "status": "main_data.json .sdata name (with D_801160C4); the \"CDERR\" text CheckStreamRequests copies into the CD message buffer on a disk error or timeout. Access view only; no Data matching credit."
+    },
+    {
+      "name": "cdResult",
+      "address": "0x80116AB8",
+      "size": 8,
+      "identity_evidence": "Prototype SIPHON.MAP cdResult (0x801103D8): the result buffer the US CheckStreamRequests passes to CdReadSync and CdSync, as the prototype does.",
+      "inferred_type": "Authored access view only; no Data matching credit"
     }
   ],
   "overlay_scope_inventory": "config/overlay_scopes.json",

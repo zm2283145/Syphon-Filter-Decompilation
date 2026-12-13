@@ -352,3 +352,170 @@ int32_t sub_800C84F4(void *cameraArg, uint8_t sortHMDs)
 #undef camera
 }
 #endif
+
+/* 0x8008294C: CheckStreamRequests (prototype SIPHON.MAP name, stream.c; the existing external binding CheckStreamRequests becomes this definition). Services the CD stream queue: returns while stream flag 1 is set (retail); on a system state change pauses the drive, flushes the pause list for state 0 and resets the current request and the terrain pause; drops a current request whose data is gone (retail); while the terrain pause or sniper mode 2 holds, prints the WAIT counter into the CD message buffer (stopping XA at 61); otherwise loops: finishes the current read (callback or drop on a sector mismatch), then checks CdSync with a retail timeout (VSync + 120 ticks, NOINTR text; a timeout counts as a disk error: CDERR text and a drive pause), and starts the next request (CdIntToPos, CdControl set-location, CdRead). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching; host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+void CheckStreamRequests(uint8_t noStart)
+{
+    typedef struct SfCsReq {
+        void *addr;
+        int32_t sector;
+        int32_t numSectors;
+        uint8_t sync;
+        uint8_t pad0d[3];
+        void (*callback)(struct SfCsReq *req);
+        uint8_t pad14[8];
+        int32_t free;
+    } SfCsReq;
+    typedef struct SfCsNode { SfCsReq *data; } SfCsNode;
+    extern int32_t SfSysState_ __asm__("sf_stream_system_state");
+    extern uint16_t SfStreamFlags_ __asm__("SfStreamFlags");
+    extern int32_t gSniperMode_ __asm__("gSniperMode");
+    extern uint8_t gPlayerRadioFlag_ __asm__("gPlayerRadioFlag");
+    extern SfCsNode *gCurrentStreamReq_ __asm__("gCurrentStreamReq");
+    extern uint8_t gTerrainStreamPause_ __asm__("gTerrainStreamPause");
+    extern SfCsNode *sf_stream_run_ __asm__("sf_stream_run");
+    extern SfCsNode *sf_stream_pause_ __asm__("sf_stream_pause");
+    extern uint32_t SfWord_80116098;
+    extern int32_t D_801160A4;
+    extern int32_t D_801160A8;
+    extern int32_t D_801160AC;
+    extern char D_801160B0[];
+    extern int32_t D_801160B8[2];
+    extern int32_t D_801160C0[2];
+    extern uint8_t cdResult[8];
+    extern int32_t D_8010D024_[7] __asm__("D_8010D024");
+    extern char SfStreamSourceFile_[] __asm__("SfStreamSourceFile");
+    extern void sf_stream_cd_control_(int32_t com, void *param) __asm__("sf_stream_cd_control");
+    extern void FlushStreamReqList_(SfCsNode **list) __asm__("FlushStreamReqList");
+    extern int sprintf(char *buf, const char *fmt, ...);
+    extern void SysStopXA_(void) __asm__("SysStopXA");
+    extern int32_t CdReadSync_(int32_t mode, uint8_t *result) __asm__("CdReadSync");
+    extern int32_t CdSync_(int32_t mode, uint8_t *result) __asm__("CdSync");
+    extern void EGSListRemove_(SfCsNode **list, SfCsNode *node) __asm__("EGSListRemove");
+    extern int32_t VSync_(int32_t mode) __asm__("VSync");
+    extern void sf_ui_assert_(int32_t cond, int32_t a, char *file, int32_t line) __asm__("sf_ui_assert");
+    extern void CdIntToPos_(int32_t i, void *p) __asm__("CdIntToPos");
+    extern int32_t CdControl_(int32_t com, void *param, uint8_t *result) __asm__("CdControl");
+    extern int32_t CdRead_(int32_t sectors, void *buf, int32_t mode) __asm__("CdRead");
+    int32_t state;
+    uint8_t more;
+    int32_t readResult;
+    int32_t syncResult;
+    SfCsReq *req;
+    uint8_t loc[4];
+
+    state = SfSysState_;
+    more = 1;
+    if (SfStreamFlags_ & 1) {
+        return;
+    }
+    if (state != D_801160AC) {
+        sf_stream_cd_control_(9, 0);
+        if (state == 0) {
+            FlushStreamReqList_(&sf_stream_pause_);
+        }
+        /* FORCED: volatile - the reset of the IRQ-shared stream state stores gCurrentStreamReq and gTerrainStreamPause and then reloads the system state in that order (retail keeps the load-delay nop); written plainly the reload is scheduled above the two stores. Natural attempts: plain accesses 292/293 in size (one word short, positional 24/293), the state copy written before the stores (same), one volatile access only (store or load, 24-25/293). Best natural 292 of 293 words (positional 24/293). */
+        *(SfCsNode * volatile *)&gCurrentStreamReq_ = 0;
+        *(volatile uint8_t *)&gTerrainStreamPause_ = 0;
+        D_801160AC = *(volatile int32_t *)&SfSysState_;
+    }
+    if (gCurrentStreamReq_ != 0 && gCurrentStreamReq_->data == 0) {
+        gCurrentStreamReq_ = 0;
+        return;
+    }
+    if (gTerrainStreamPause_ || gSniperMode_ == 2) {
+        if ((SfSysState_ == 0 ? sf_stream_run_ : sf_stream_pause_) == 0) {
+            return;
+        }
+        if (gPlayerRadioFlag_) {
+            return;
+        }
+        sprintf((char *)D_8010D024_, D_801160B0, (D_801160A8 >> 3) + 1);
+        if (++D_801160A8 == 61) {
+            SysStopXA_();
+            D_801160A8 = 0;
+        }
+        return;
+    }
+    D_801160A8 = 0;
+    while (more) {
+        if (gCurrentStreamReq_ != 0) {
+            readResult = CdReadSync_(1, cdResult);
+            req = gCurrentStreamReq_->data;
+            if (req == 0) {
+                gCurrentStreamReq_ = 0;
+                return;
+            }
+            if (readResult == 0) {
+                *(char *)D_8010D024_ = 0;
+                sf_stream_cd_control_(9, 0);
+                if (req->sector == D_801160A4) {
+                    if (req->callback != 0) {
+                        req->callback(req);
+                    }
+                } else {
+                    req->sync = 0;
+                    req->free = -1;
+                    EGSListRemove_(SfSysState_ == 0 ? &sf_stream_run_ : &sf_stream_pause_, gCurrentStreamReq_);
+                    gCurrentStreamReq_ = 0;
+                    return;
+                }
+                EGSListRemove_(SfSysState_ == 0 ? &sf_stream_run_ : &sf_stream_pause_, gCurrentStreamReq_);
+                gCurrentStreamReq_ = 0;
+                req->free = -1;
+                req->sync = 0;
+            } else if (readResult < 0) {
+                gCurrentStreamReq_ = 0;
+                return;
+            } else {
+                if (req->sync) {
+                    continue;
+                }
+                return;
+            }
+        }
+        if (gCurrentStreamReq_ != 0 && gCurrentStreamReq_->data->sync == 0) {
+            return;
+        }
+        if ((SfSysState_ == 0 ? sf_stream_run_ : sf_stream_pause_) == 0) {
+            return;
+        }
+        if (noStart) {
+            return;
+        }
+        syncResult = CdSync_(1, cdResult);
+        *(char *)D_8010D024_ = 0;
+        if (syncResult == 0) {
+            if (SfWord_80116098 == 0) {
+                SfWord_80116098 = VSync_(-1) + 120;
+                __builtin_memcpy(D_8010D024_, D_801160B8, 7);
+                return;
+            }
+            if (VSync_(-1) < SfWord_80116098) {
+                return;
+            }
+            syncResult = 5;
+        }
+        if (syncResult == 5) {
+            __builtin_memcpy(D_8010D024_, D_801160C0, 6);
+            sf_stream_cd_control_(9, 0);
+        }
+        SfWord_80116098 = 0;
+        if (gCurrentStreamReq_ == 0) {
+            gCurrentStreamReq_ = SfSysState_ == 0 ? sf_stream_run_ : sf_stream_pause_;
+            if (gCurrentStreamReq_ == 0) {
+                sf_ui_assert_(1, 0, SfStreamSourceFile_, 489);
+            }
+        }
+        req = gCurrentStreamReq_->data;
+        CdIntToPos_(req->sector, loc);
+        CdControl_(2, loc, 0);
+        CdRead_(req->numSectors, req->addr, 0x80);
+        D_801160A4 = req->sector;
+        if (!req->sync) {
+            more = 0;
+        }
+    }
+}
+#endif
