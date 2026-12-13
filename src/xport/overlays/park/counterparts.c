@@ -494,3 +494,203 @@ void sf_ParkPlayerSplash(sint32 right)
         }
     }
 }
+
+/* PARK 0x801480E4; retail copy of the prototype main ParticleDisplayRain (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Rain streaks as line primitives around the camera display frame; drops that reach the floor splash for three frames, or are hidden at once while the player is indoors (byte 0x80116ACE). The two wind divisions carry the divide-by-zero/overflow traps, so the row uses the reviewed --expand-div assembler flag. */
+void sf_ParkParticleDisplayRain(void *group)
+{
+    struct SfRnVec { sint32 vx, vy, vz, pad; };
+    struct SfRnWind { sint32 vx, vy, vz; };
+    struct SfRnFrame { sint16 m[3][3]; sint16 pad12; sint32 x, y, z; };
+    struct SfRnBox { uint8 pad00[4]; sint16 x, y, z; };
+    struct SfRnAnim { uint8 pad00[24]; struct SfRnFrame **frames; struct SfRnBox *box; };
+    struct SfRnRuntime { uint8 pad00[8]; struct SfRnAnim *anim; };
+    struct SfRnObject { uint8 pad00[52]; struct SfRnRuntime *runtime; uint8 tail[20]; };
+    struct SfRnGroup { uint8 pad00[26]; uint16 wind; uint8 pad1C[2]; sint16 head; uint8 pad20[6]; sint8 unk26; };
+    struct SfRnLine { uint32 tag; sint32 z; uint8 pad08[4]; union { uint32 word; struct { uint8 r, g, b, code; } c; } rgbc0;
+        sint32 xy0; uint32 rgb1; sint32 xy1; };
+    struct SfRnParticle {
+        struct SfRnVec pos; uint8 pad10[20]; sint16 state; sint16 next;
+        union { struct SfRnLine line; struct { uint32 tag; sint32 depth; uint8 pad08[8]; sint32 xy0; uint32 pad14; sint32 xy1; } p; } prim;
+        uint8 pad44[36];
+    };
+    extern sint32 gPlayerOffset;
+    extern struct SfRnObject *sf_rain_gameObjectsInfo;
+    extern void *sf_rain_gCamera;
+    extern sint32 sf_rain_gSniperMode, sf_rain_gCurrentWeapon;
+    extern uint8 sf_rain_inside_80116ACE;
+    extern sint16 sf_rain_floor_80116B58;
+    extern struct SfRnWind sf_rain_wind_8012FA20;
+    extern struct SfRnParticle sf_rain_particles_80137740[];
+    extern void sf_rain_CameraGetDisplay(void *camera, struct SfRnFrame ***display);
+    extern void sf_rain_ParkUpdateSineOffset(void *group);
+    extern sint32 sf_rain_ParticleFindFloor(sint32 y);
+    extern void sf_rain_EGSDisplayTransformWorldToScreen(struct SfRnVec *pos, struct SfRnVec *screen);
+    extern sint32 sf_rain_rand(void);
+#define g ((struct SfRnGroup *)group)
+    struct SfRnVec cam;
+    struct SfRnVec old;
+    struct SfRnVec dir;
+    struct SfRnVec screen;
+    struct SfRnFrame **display;
+    struct SfRnRuntime *gobj = sf_rain_gameObjectsInfo[gPlayerOffset].runtime;
+    sint32 i;
+    struct SfRnBox *box;
+    sint32 size;
+    sint32 fall;
+    sint32 top;
+    sint32 windX;
+    sint32 windZ;
+    sint32 floor;
+    sint32 c;
+    uint32 color;
+    uint32 head;
+    uint32 tail;
+    sint32 odd;
+    sint32 width;
+    sint32 x;
+    sint32 d;
+    sint32 depth;
+    sint32 height;
+    struct SfRnParticle *p;
+    struct SfRnLine *line;
+
+    sf_rain_CameraGetDisplay(sf_rain_gCamera, &display);
+    i = g->head;
+    sf_rain_ParkUpdateSineOffset(group);
+    box = gobj->anim->box;
+    size = (box->x + box->y + box->z) >> 1;
+    windX = sf_rain_wind_8012FA20.vx >> 3;
+    fall = (sint16)g->wind >> 8;
+    windZ = sf_rain_wind_8012FA20.vz >> 3;
+    if (size > 0x1000) {
+        size = 0x1000;
+    }
+    c = (size >> 6) + 0x10;
+    color = (c << 16) + (c << 8) + c;
+    if (color & 0xFF000000) {
+        head = (color & 0xFFFFFF) | 0x50000000;
+    } else {
+        head = color | 0x50000000;
+    }
+    c >>= 1;
+    tail = (c << 16) + (c << 8) + c;
+    if (sf_rain_gSniperMode && sf_rain_gCurrentWeapon == 12) {
+        head &= 0xFF00FF00;
+        tail &= 0xFF00;
+    }
+    {
+        struct SfRnVec player;
+
+        player.vx = gobj->anim->frames[13]->x;
+        player.vy = gobj->anim->frames[13]->y;
+        player.vz = gobj->anim->frames[13]->z;
+        top = player.vy = -player.vy;
+    }
+    floor = sf_rain_ParticleFindFloor(sf_rain_floor_80116B58);
+    cam.vx = (*display)->x;
+    cam.vy = (*display)->y;
+    cam.vz = (*display)->z;
+    cam.vy = -cam.vy;
+    dir.vx = (*display)->m[0][2];
+    dir.vy = (*display)->m[1][2];
+    dir.vz = (*display)->m[2][2];
+    dir.vy = -dir.vy;
+    cam.vx += dir.vx >> 3;
+    cam.vz += dir.vz >> 3;
+    while (i >= 0) {
+        p = &sf_rain_particles_80137740[i];
+        line = &p->prim.line;
+        odd = i & 1;
+        if (p->state <= odd) {
+            p->pos.vx = cam.vx + (sf_rain_rand() & 0x3FF) - 0x1FF;
+            p->pos.vy = top - (height = (i & 0x1F) - 0x104);
+            p->pos.vz = cam.vz + (sf_rain_rand() & 0x3FF) - 0x1FF;
+            p->state = 3;
+            line->rgbc0.word = head;
+            line->rgb1 = tail;
+        }
+        if (p->pos.vx < cam.vx - 0x1FF) {
+            p->pos.vx += 0x3FF;
+        }
+        if (cam.vx + 0x1FF < p->pos.vx) {
+            p->pos.vx -= 0x3FF;
+        }
+        if (p->pos.vz < cam.vz - 0x1FF) {
+            p->pos.vz += 0x3FF;
+        }
+        if (cam.vz + 0x1FF < p->pos.vz) {
+            p->pos.vz -= 0x3FF;
+        }
+        old = p->pos;
+        p->pos.vy += fall;
+        if (p->pos.vy <= floor) {
+            if (sf_rain_inside_80116ACE) {
+                p->prim.p.xy0 = p->prim.p.xy1 = 0x4000400;
+                p->state = 1;
+            } else {
+                width = (4 - p->state) << 1;
+                if (p->state == 3) {
+                    p->pos.vx = old.vx + windX * (floor - old.vy) / fall;
+                    p->pos.vz = old.vz + windZ * (floor - old.vy) / fall;
+                    if (!odd) {
+                        line->rgb1 = head & 0xFFFFFF;
+                        if (tail & 0xFF000000) {
+                            line->rgbc0.word = (tail & 0xFFFFFF) | 0x50000000;
+                        } else {
+                            line->rgbc0.word = tail | 0x50000000;
+                        }
+                    }
+                }
+                p->pos.vy = floor;
+                sf_rain_EGSDisplayTransformWorldToScreen(&p->pos, &screen);
+                if (screen.vz > 0) {
+                    width >>= (cam.vy - floor) >> 8;
+                    line->xy0 = -(screen.vy << 16) + (uint16)(screen.vx - width);
+                    line->xy1 = -(screen.vy << 16) + (uint16)(screen.vx + width);
+                    {
+                        sint32 bias;
+
+                        depth = (screen.vz >> 2) - (screen.vz >> 4) + (bias = g->unk26 - 16);
+                    }
+                    if (depth >= 0) {
+                        line->z = depth;
+                    } else {
+                        line->z = 0;
+                    }
+                } else {
+                    line->xy0 = line->xy1 = 0x4000400;
+                }
+            }
+            p->state--;
+        } else {
+            p->pos.vx += windX;
+            p->pos.vz += windZ;
+            sf_rain_EGSDisplayTransformWorldToScreen(&old, &screen);
+            if (screen.vz > 0) {
+                x = screen.vx;
+                p->prim.p.xy1 = -(screen.vy << 16) + (uint16)x;
+                sf_rain_EGSDisplayTransformWorldToScreen(&p->pos, &screen);
+                if (screen.vz > 0 && (d = screen.vx - x, (d >= 0 ? d : -d) < 0x40)) {
+                    p->prim.p.xy0 = -(screen.vy << 16) + (uint16)screen.vx;
+                    {
+                        sint32 bias;
+
+                        depth = (screen.vz >> 2) - (screen.vz >> 4) + (bias = g->unk26 - 16);
+                    }
+                    if (depth >= 0) {
+                        p->prim.p.depth = depth;
+                    } else {
+                        p->prim.p.depth = 0;
+                    }
+                } else {
+                    line->xy0 = line->xy1 = 0x4000400;
+                }
+            } else {
+                p->prim.p.xy0 = p->prim.p.xy1 = 0x4000400;
+            }
+        }
+        line->rgbc0.c.code |= 2;
+        i = p->next;
+    }
+#undef g
+}
