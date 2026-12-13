@@ -9,7 +9,7 @@
 #pragma warning(disable: 4244) /* narrowing stores mirror the original byte and halfword writes */
 #endif
 
-/* 0x8002337C: sub_8002337C (prototype player.c PLAYERObjDispatch (SIPHON.MAP); placeholder name kept because the object dispatch table data_data_801028_a4.c refers to it by this name). Player object message dispatcher, 43-entry jump table at 0x80010B58: 2 create (INIT overlay entry 0x80153D88 = prototype func_80025A98, target init, CAS init from the held weapon's hold type, sniper camera, hang marker), 10 update (retail adds the taser-hit rumble, skips the sniper HMD animation for weapons 19/20, and toggles the weapon model's flag 8 from CAS flag 0x100 and the hold type), 11 sniper toggle (retail adds the taser/stream/sniper-allowed tests), 30 (retail skips weapon 18 and weapon 21 without the flashlight), 20-25/35/36 use info, 7/8 shoot, 32 game over, 13 damage rumble and fire (retail damage values and the death hand-off to the menu), 26 push, 37/38 elevator ride (retail rumble and flags), 40, 43/44 radio (retail camera offset/up block). Prototype constructs taken as-is: GOBJINFO_NPC_WEAPON (damage.c) and GOBJ_TYPE (gameobj.h) macros, the msg+4 halfword-target load. The format string and the two camera vectors are compiler-generated .rodata placed before another function's 20-byte constant (0x80010B44, used by sub_800246C0) while the jump table comes after it: the row declares two rodata_slots (literals 0x80010B14/48, jump table 0x80010B58/172). Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/player.c, used with the author's permission) as orientation; SF3 PLAYERObjDispatch twin consulted. PS1-only: host builds keep their xport definition. */
+/* 0x8002337C: sub_8002337C (prototype player.c PLAYERObjDispatch (SIPHON.MAP); placeholder name kept because the object dispatch table data_data_801028_a4.c refers to it by this name). Player object message dispatcher, 43-entry jump table at 0x80010B58: 2 create (INIT overlay entry 0x80153D88 = prototype func_80025A98, target init, CAS init from the held weapon's hold type, sniper camera, hang marker), 10 update (retail adds the taser-hit rumble, skips the sniper HMD animation for weapons 19/20, and toggles the weapon model's flag 8 from CAS flag 0x100 and the hold type), 11 sniper toggle (retail adds the taser/stream/sniper-allowed tests), 30 (retail skips weapon 18 and weapon 21 without the flashlight), 20-25/35/36 use info, 7/8 shoot, 32 game over, 13 damage rumble and fire (retail damage values and the death hand-off to the menu), 26 push, 37/38 elevator ride (retail rumble and flags), 40, 43/44 radio (retail camera offset/up block). Prototype constructs taken as-is: GOBJINFO_NPC_WEAPON (damage.c) and GOBJ_TYPE (gameobj.h) macros, the msg+4 halfword-target load. The format string and the two camera vectors are compiler-generated .rodata placed before another function's 20-byte constant (0x80010B44, used by sub_800246C0) while the jump table comes after it: the row declares two rodata_slots (literals 0x80010B14/48, jump table 0x80010B58/172). FORCED (spelled_arithmetic, offset_arithmetic; publisher round 10 reclassification): the spelled-out rand() % 5 and the msg+4 byte-offset load are steering forms that the UnfilteredSyphon reconstruction itself annotates as such (player.c lines 596/614); the plain forms (r % 5, msg->from) do not match. See the FORCED comments in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/player.c, used with the author's permission) as orientation; SF3 PLAYERObjDispatch twin consulted. PS1-only: host builds keep their xport definition. */
 #ifdef SF_PS1_MATCHING
 void sub_8002337C(void *msgArg)
 {
@@ -186,6 +186,8 @@ void sub_8002337C(void *msgArg)
     case 35:
     case 36:
         sfPoUseInfo_ = msg->id;
+        /* FORCED: offset_arithmetic - the target is read through a byte offset (msg + 4) instead of msg->from so the load stays
+           after the mUseInfo store (UnfilteredSyphon player.c:596 annotates the same steering); msg->from does not match. */
         sfPoUseTarget_ = *(int32_t *)((uint8_t *)msg + 4);
         break;
     case 25:
@@ -204,6 +206,8 @@ void sub_8002337C(void *msgArg)
     case 13:
         rumble = 0xE1;
         r = sfPoRand_();
+        /* FORCED: spelled_arithmetic - rand() % 5 written as r - r / 5 * 5 (UnfilteredSyphon player.c:614 annotates the same
+           steering: the % form reuses ticks for the quotient); r % 5 does not match. */
         ticks = r - r / 5 * 5;
         shortTicks = ticks + 5;
         if (gobj->healthInfo->damage < 50) {
@@ -613,7 +617,7 @@ void sub_80046A74(void *gobjArg, uint8_t fire)
 }
 #endif
 
-/* 0x8008EDEC: sub_8008EDEC (prototype pickup.c DOORObjDispatch (SIPHON.MAP); placeholder name kept because the object dispatch table data_data_801028_a4.c refers to it by this name). Door object message dispatcher (41-entry message table and a 121-entry door-type table, both in the rodata slot 0x80012EB0): 10 activate (sub_8008E764), 6/5 collision boxes, 26 touch (retail adds the lift-door path test: PathGetPoint 0/1 heights against the move direction, door and toucher heights, then flips the path point/direction and toggles type-7 flags), 13 damage, 18/19 use messages, 20/21/24 open (retail: type-126 doors also call sub_8008E3BC, linked doors are activated through sub_8008E764 with their own type, type 62 rotates and plays song 27), 27, 41 save state (retail tests flag 0x40 for the path point), 42 restore (retail: flag 8 clears into flag 1, path doors restore point/direction, other doors rotate +-0x400 by flag 2), 2 INIT overlay create 0x8014F04C. Prototype constructs taken as-is: GOBJ_TYPE (gameobj.h), the *(u32 *)gobj flag-word test (object.c form), the explicit memset of the rotation vector. NOTE: retail's door-type switch is a jump table over 6..126, which gcc only emits with at least 12 case labels; the prototype lists 11, so one extra label falling into the break group is required - written as case 7 (a door type this routine tests elsewhere); any unused value in range gives the same bytes. Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/pickup.c, used with the author's permission) as orientation. PS1-only: host builds keep their xport definition. */
+/* 0x8008EDEC: sub_8008EDEC (prototype pickup.c DOORObjDispatch (SIPHON.MAP); placeholder name kept because the object dispatch table data_data_801028_a4.c refers to it by this name). Door object message dispatcher (41-entry message table and a 121-entry door-type table, both in the rodata slot 0x80012EB0): 10 activate (sub_8008E764), 6/5 collision boxes, 26 touch (retail adds the lift-door path test: PathGetPoint 0/1 heights against the move direction, door and toucher heights, then flips the path point/direction and toggles type-7 flags), 13 damage, 18/19 use messages, 20/21/24 open (retail: type-126 doors also call sub_8008E3BC, linked doors are activated through sub_8008E764 with their own type, type 62 rotates and plays song 27), 27, 41 save state (retail tests flag 0x40 for the path point), 42 restore (retail: flag 8 clears into flag 1, path doors restore point/direction, other doors rotate +-0x400 by flag 2), 2 INIT overlay create 0x8014F04C. Prototype constructs taken as-is: GOBJ_TYPE (gameobj.h), the *(u32 *)gobj flag-word test (object.c form), the explicit memset of the rotation vector. NOTE: retail's door-type switch is a jump table over 6..126, which gcc only emits with at least 12 case labels; the prototype lists 11, so one extra label falling into the break group is required - written as case 7 (a door type this routine tests elsewhere); any unused value in range gives the same bytes. FORCED (dummy_case; publisher round 10 reclassification on the orchestrator ruling): see the FORCED comment at case 0x7. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/pickup.c, used with the author's permission) as orientation. PS1-only: host builds keep their xport definition. */
 #ifdef SF_PS1_MATCHING
 void sub_8008EDEC(void *msgArg)
 {
@@ -819,6 +823,9 @@ void sub_8008EDEC(void *msgArg)
             door->move->unkF0.vz += rot.vz;
             sfDoPlaySong_(0, 0x1B, door, 0);
             break;
+        /* FORCED: dummy_case - an extra no-effect label in the break group: gcc 2.7.2 emits retail's 6..126 jump table only with
+           >= 12 case labels and the prototype lists 11; the value 7 is unverifiable (any unused value in range gives the same bytes).
+           Natural 11-label form: compare tree, 2,892 B, 310/723 words. */
         case 0x7:
         case 0x3B:
         case 0x54:

@@ -73,6 +73,8 @@ def test_scratch_call_asm_is_forced_and_main_rows_are_checked():
     assert audit.check_original_inline_asm(declared, [(switch, '')], 'MAIN') == []
     assert audit.check_original_inline_asm(declared, [(switch.replace('g();', 'SF_GTE_LZC(a, b);'), '')], 'MAIN')
     assert 'scratch_call_asm' in audit.VOCABULARY
+    # Publisher round 10: arithmetic spelled out instead of % and a no-effect case label added to shape a jump table.
+    assert {'spelled_arithmetic', 'dummy_case'} <= audit.VOCABULARY
 
 
 def test_inline_asm_grandfathered_rows_are_credited_main_rows():

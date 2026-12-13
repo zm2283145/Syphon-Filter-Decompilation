@@ -62,7 +62,7 @@ class _EmptyAsm:
 
 
 VOCABULARY = {'register_hint', 'asm_barrier', 'block_barrier', 'shaping_local', 'volatile', 'duplicate_alias',
-              'offset_arithmetic', 'dummy_argument', 'scratch_call_asm'}
+              'offset_arithmetic', 'dummy_argument', 'scratch_call_asm', 'spelled_arithmetic', 'dummy_case'}
 DETECTORS = {
     'asm_barrier': _EmptyAsm(),
     'register_hint': re.compile(r'\bregister\b[^;{}]*\b(?:__asm__|asm)\s*\(\s*"\$'),
