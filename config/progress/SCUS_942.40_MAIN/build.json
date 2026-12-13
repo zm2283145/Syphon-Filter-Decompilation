@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "931b1f56feb8ec590ad3ea910bec07be5ae528ca101c7ee962a4dc9f19e5b5f5",
+  "source_digest": "1c56df25ff705fed85f8483fb8cfed18ac228199ef721469ba6ba2998733044d",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -24709,12 +24709,12 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "931b1f56feb8ec590ad3ea910bec07be5ae528ca101c7ee962a4dc9f19e5b5f5",
+    "source_digest": "1c56df25ff705fed85f8483fb8cfed18ac228199ef721469ba6ba2998733044d",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "45cc2eef11235bc2c15897cc90deeed09cb51a72f96fb17f0df55f1ce4002e6c",
+      "inventory_sha256": "aff7b205c5ac6fd5ded801750d4e7d78ab29e7cf89c8c59562ce8e4877710ae2",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -37506,6 +37506,108 @@
               ]
             },
             {
+              "name": "BaseextParticleUpdateSnow",
+              "guest_name": "sf_BaseextParticleUpdateSnow",
+              "address": "0x8014a5d0",
+              "size": 1428,
+              "target_sha256": "44f1b65b20ec6cf3e33140bb40e794727ab8a753eb0b6243779163c058b8506d",
+              "native_source": "src/recovered/overlay_baseext_counterparts.c",
+              "native_body_sha256": "8842b1383c812d31d44151173258a270669aa6b723d428054aab32b858dbaddd",
+              "guest_source": "src/xport/overlays/baseext/counterparts.c",
+              "guest_body_sha256": "b58ae99527e7717dde44dab201897b95352cc7831d38fb75eb6058aae97c0f7a",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [],
+              "global_symbols": [
+                {
+                  "name": "gPlayerOffset",
+                  "address": "0x80116ab0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_snow_gameObjectsInfo",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_snow_gCamera",
+                  "address": "0x80115d84",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_snow_inside_80116ACE",
+                  "address": "0x80116ace",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_snow_floor_80116B58",
+                  "address": "0x80116b58",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_snow_wind_8012FA20",
+                  "address": "0x8012fa20",
+                  "size": 12,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_snow_level_80130C88",
+                  "address": "0x80130c88",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_snow_floors_8010C714",
+                  "address": "0x8010c714",
+                  "size": 280,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_snow_particles_80137740",
+                  "address": "0x80137740",
+                  "size": 16640,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_snow_fade_8014B940",
+                  "address": "0x8014b940",
+                  "size": 2,
+                  "access_width": 2
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_snow_CameraGetDisplay",
+                  "address": "0x80018430"
+                },
+                {
+                  "name": "sf_snow_BaseExtUpdateSineOffset",
+                  "address": "0x8014a394"
+                },
+                {
+                  "name": "sf_snow_EGSDisplayTransformWorldToScreen",
+                  "address": "0x800c6eac"
+                },
+                {
+                  "name": "sf_snow_rand",
+                  "address": "0x800ec8f4"
+                },
+                {
+                  "name": "sf_snow_rcos",
+                  "address": "0x800ea474"
+                },
+                {
+                  "name": "sf_snow_rsin",
+                  "address": "0x800ea3a4"
+                }
+              ]
+            },
+            {
               "name": "BaseextParticleBreath",
               "guest_name": "sf_BaseextParticleBreath",
               "address": "0x8014ab64",
@@ -42211,6 +42313,100 @@
                 {
                   "name": "sf_smoke_Start",
                   "address": "0x8004c7b0"
+                }
+              ]
+            },
+            {
+              "name": "ParkParticleDisplayRain",
+              "guest_name": "sf_ParkParticleDisplayRain",
+              "address": "0x801480e4",
+              "size": 1824,
+              "target_sha256": "0fa80cb0cb5346d4965406955b57edfe051587ed7dbf1d807fcc451f4cd8d4fc",
+              "native_source": "src/recovered/overlay_park_counterparts.c",
+              "native_body_sha256": "48df080d8c5f3c16760016226077efa8fe4f8efd8aa33152d79fae8bad8f90c1",
+              "guest_source": "src/xport/overlays/park/counterparts.c",
+              "guest_body_sha256": "8542717674ca8bce932938016d89975384a133ed9bc552c6eb6b0098dfca7520",
+              "compiler": "gcc-2.7.2-psx",
+              "compiler_extra_flags": [],
+              "assembler_flags": [
+                "--expand-div"
+              ],
+              "global_symbols": [
+                {
+                  "name": "gPlayerOffset",
+                  "address": "0x80116ab0",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_rain_gameObjectsInfo",
+                  "address": "0x80115ccc",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_rain_gCamera",
+                  "address": "0x80115d84",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_rain_gSniperMode",
+                  "address": "0x80115e80",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_rain_gCurrentWeapon",
+                  "address": "0x80115fb8",
+                  "size": 4,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_rain_inside_80116ACE",
+                  "address": "0x80116ace",
+                  "size": 1,
+                  "access_width": 1
+                },
+                {
+                  "name": "sf_rain_floor_80116B58",
+                  "address": "0x80116b58",
+                  "size": 2,
+                  "access_width": 2
+                },
+                {
+                  "name": "sf_rain_wind_8012FA20",
+                  "address": "0x8012fa20",
+                  "size": 12,
+                  "access_width": 4
+                },
+                {
+                  "name": "sf_rain_particles_80137740",
+                  "address": "0x80137740",
+                  "size": 16640,
+                  "access_width": 4
+                }
+              ],
+              "external_functions": [
+                {
+                  "name": "sf_rain_CameraGetDisplay",
+                  "address": "0x80018430"
+                },
+                {
+                  "name": "sf_rain_ParkUpdateSineOffset",
+                  "address": "0x80147efc"
+                },
+                {
+                  "name": "sf_rain_ParticleFindFloor",
+                  "address": "0x800511a0"
+                },
+                {
+                  "name": "sf_rain_EGSDisplayTransformWorldToScreen",
+                  "address": "0x800c6eac"
+                },
+                {
+                  "name": "sf_rain_rand",
+                  "address": "0x800ec8f4"
                 }
               ]
             },
@@ -68938,6 +69134,78 @@
       },
       {
         "unit": "BASEEXT",
+        "name": "BaseextParticleUpdateSnow",
+        "address": "0x8014a5d0",
+        "size": 1428,
+        "target_sha256": "44f1b65b20ec6cf3e33140bb40e794727ab8a753eb0b6243779163c058b8506d",
+        "native": {
+          "symbol": "BaseextParticleUpdateSnow",
+          "source": "src/recovered/overlay_baseext_counterparts.c",
+          "body_sha256": "8842b1383c812d31d44151173258a270669aa6b723d428054aab32b858dbaddd",
+          "header": "include/sf/overlay_baseext.h",
+          "header_sha256": "55f40c359d021fc597f2758cd570ffbac020e797b4afb7351c07ef11e5f0b215",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 1428,
+          "compiled_sha256": "44f1b65b20ec6cf3e33140bb40e794727ab8a753eb0b6243779163c058b8506d",
+          "exact": true,
+          "preprocessed_sha256": "035e944190f864a7dff7874021ed7690a996a50ff3423d7df6c9f7f98e80aa69",
+          "linker_sha256": "44ff78d9e182c2213a437b6503b24a1dc741875d852e640fd3561fec6603b692",
+          "linked_artifact": "local/build/ps1/overlay-matching/BASEEXT/BaseextParticleUpdateSnow/native/function.elf",
+          "linked_artifact_sha256": "417a8622f9969ae877b7b61cdbfae667e6f61e1b312a02b546289227d59694b7",
+          "base_artifact": "local/build/ps1/overlay-matching/BASEEXT/BaseextParticleUpdateSnow/native/base.elf",
+          "base_artifact_sha256": "2c1fb9420a2c2c0995d7756527f4b0775318d18b197a1a41853240983de371ef"
+        },
+        "guest": {
+          "symbol": "sf_BaseextParticleUpdateSnow",
+          "source": "src/xport/overlays/baseext/counterparts.c",
+          "body_sha256": "b58ae99527e7717dde44dab201897b95352cc7831d38fb75eb6058aae97c0f7a",
+          "header": "include/sf/overlay_baseext.h",
+          "header_sha256": "55f40c359d021fc597f2758cd570ffbac020e797b4afb7351c07ef11e5f0b215",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 1428,
+          "compiled_sha256": "44f1b65b20ec6cf3e33140bb40e794727ab8a753eb0b6243779163c058b8506d",
+          "exact": true,
+          "preprocessed_sha256": "87959eafb17d9295e05ea84dc3e6f27d2013b1e6e13c8840e2204d5b51c5a1da",
+          "linker_sha256": "44ff78d9e182c2213a437b6503b24a1dc741875d852e640fd3561fec6603b692",
+          "linked_artifact": "local/build/ps1/overlay-matching/BASEEXT/BaseextParticleUpdateSnow/guest/function.elf",
+          "linked_artifact_sha256": "eacef87df9af823805632fb6ade152cee04aaafec7c56d0946d02b6a6d66d99a",
+          "base_artifact": "local/build/ps1/overlay-matching/BASEEXT/BaseextParticleUpdateSnow/guest/base.elf",
+          "base_artifact_sha256": "1dade222871a9d7bf73526206623012d67f9413a046866deddf88fb984585127"
+        },
+        "exact": true
+      },
+      {
+        "unit": "BASEEXT",
         "name": "BaseextParticleBreath",
         "address": "0x8014ab64",
         "size": 712,
@@ -74873,6 +75141,82 @@
           "linked_artifact_sha256": "392abe9762d5c2c069c4f25732e30581cd20d7b7ddeec1111720d5da62ded48f",
           "base_artifact": "local/build/ps1/overlay-matching/PARK/ParkInitializeParticles/guest/base.elf",
           "base_artifact_sha256": "d7d3ac9ec4978475bbfa2ca05470f77797b8fb1d74a1c17bca40345c0e686e8a"
+        },
+        "exact": true
+      },
+      {
+        "unit": "PARK",
+        "name": "ParkParticleDisplayRain",
+        "address": "0x801480e4",
+        "size": 1824,
+        "target_sha256": "0fa80cb0cb5346d4965406955b57edfe051587ed7dbf1d807fcc451f4cd8d4fc",
+        "native": {
+          "symbol": "ParkParticleDisplayRain",
+          "source": "src/recovered/overlay_park_counterparts.c",
+          "body_sha256": "48df080d8c5f3c16760016226077efa8fe4f8efd8aa33152d79fae8bad8f90c1",
+          "header": "include/sf/overlay_park.h",
+          "header_sha256": "83d3f1e50f2c389c0bfbb973780950bdf2b74c2b08b487358b3cfe633d88b1c2",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [
+              "--expand-div"
+            ],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 1824,
+          "compiled_sha256": "0fa80cb0cb5346d4965406955b57edfe051587ed7dbf1d807fcc451f4cd8d4fc",
+          "exact": true,
+          "preprocessed_sha256": "819632cffabc70358afba38b1a3398ea796574f531cd0c746c13f1d0d68796af",
+          "linker_sha256": "7053c327674a4f309dcb45e503ce70e75bde7306fbf22c831e1543eb894e544e",
+          "linked_artifact": "local/build/ps1/overlay-matching/PARK/ParkParticleDisplayRain/native/function.elf",
+          "linked_artifact_sha256": "0e7076793ecd8f44d3127ea33f215abc67cc59a905f3736d92817e7254876516",
+          "base_artifact": "local/build/ps1/overlay-matching/PARK/ParkParticleDisplayRain/native/base.elf",
+          "base_artifact_sha256": "4a0c23a488f89b77834ca6194fa2cd7afab7aa2103a497e1550087abc44e8ae6"
+        },
+        "guest": {
+          "symbol": "sf_ParkParticleDisplayRain",
+          "source": "src/xport/overlays/park/counterparts.c",
+          "body_sha256": "8542717674ca8bce932938016d89975384a133ed9bc552c6eb6b0098dfca7520",
+          "header": "include/sf/overlay_park.h",
+          "header_sha256": "83d3f1e50f2c389c0bfbb973780950bdf2b74c2b08b487358b3cfe633d88b1c2",
+          "profile": {
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_flags": [
+              "-quiet",
+              "-O2",
+              "-G8",
+              "-mips1",
+              "-mcpu=3000",
+              "-msoft-float"
+            ],
+            "assembler_version": "2.77",
+            "assembler_flags": [
+              "--expand-div"
+            ],
+            "defines": [
+              "-DSF_PS1_MATCHING"
+            ]
+          },
+          "compiled_size": 1824,
+          "compiled_sha256": "0fa80cb0cb5346d4965406955b57edfe051587ed7dbf1d807fcc451f4cd8d4fc",
+          "exact": true,
+          "preprocessed_sha256": "a6209a96ba3fed459bd25ccacdd863961a9bdcb010443a30f1048fc2f0947c7a",
+          "linker_sha256": "7053c327674a4f309dcb45e503ce70e75bde7306fbf22c831e1543eb894e544e",
+          "linked_artifact": "local/build/ps1/overlay-matching/PARK/ParkParticleDisplayRain/guest/function.elf",
+          "linked_artifact_sha256": "5052ca987b8562e14fa998f877ae691d8bf67cef6b54edab582d6c00836c8c16",
+          "base_artifact": "local/build/ps1/overlay-matching/PARK/ParkParticleDisplayRain/guest/base.elf",
+          "base_artifact_sha256": "d0f1bb5524cdaa1f12bbf6190cd8182e6d8b8c45670e7668a9edc95e734f1291"
         },
         "exact": true
       },
