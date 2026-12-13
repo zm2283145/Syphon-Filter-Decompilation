@@ -1,6 +1,6 @@
 {
   "report_sha256": "503bec09e31aa064f15d548c7e84d94fb5eb6ba5c864d708dc1ac2835f4922bd",
-  "source_digest": "6534b065475a26fd32f35f62494e2eec109b64794874a9bec9276f90af43490c",
+  "source_digest": "972c907ba3d7295bbf0d463c9dac5cc83318372464dc514d32867556e72fe6fe",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "de2d4f0cdebc85bb40717e7822fc8cb8b587b0b825c1a8a8b08e0329474c0dbd",
+      "inventory_sha256": "790fb4d6030594761a269b47f99343faa3d79e0ce5050e3173ceaf9dd9198582",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -29795,9 +29795,9 @@
               "size": 2312,
               "target_sha256": "20bdcb0d5cde6dec421d2fa7aeabfeb5b1e93c1c1bf49704692f78cc4ed3d6cf",
               "native_source": "src/recovered/overlay_menu_counterparts.c",
-              "native_body_sha256": "a01c0368d886e23bc8f8f0d4439516a5e0027567271a6ce6635a378d28acd15d",
+              "native_body_sha256": "30ba6eace12babae6df50d0feb97ca107154bb5734947b71616280969a696475",
               "guest_source": "src/xport/overlays/menu/counterparts.c",
-              "guest_body_sha256": "024669ebad9e84b2e0d95282fdc04f06ce98960453ba24b7b91316ff5bcea669",
+              "guest_body_sha256": "a273906555b32fcad1b492a866d1e3574ee3c3010f912874d2d9a8ecb441df84",
               "compiler": "gcc-2.7.2-psx",
               "compiler_extra_flags": [],
               "assembler_flags": [],
@@ -29916,8 +29916,22 @@
                 "size": 56,
                 "target_sha256": "750048a74d058bc07d9c9b593b7163f04bb66ef732efbf82bf07c1a67c97c5a1"
               },
-              "forced_match": [
-                "shaping_local"
+              "inline_helpers": [
+                {
+                  "name": "BitTest",
+                  "native_body_sha256": "5115a2027746806f8c1f82a9aba6e05427f376c3698fcc9091f1edd90312a1c5",
+                  "guest_body_sha256": "4d4ed221c8b25380f346bbe6b705f2948d57069ced1e38579349b60da3625a1e"
+                },
+                {
+                  "name": "BitTestAt",
+                  "native_body_sha256": "1a6725fda152cd3180f7964b8beecd573fcaefff4c8eff7985d020a90f36ad3e",
+                  "guest_body_sha256": "f7aeaf0fee5f9dec9efdef5947bcab71a5ae0a22f26bdd4742f4c6ea1e32f4ce"
+                },
+                {
+                  "name": "BitSet",
+                  "native_body_sha256": "3c60b0916ef260ef1f3b884b351b69fa9ab87951bbd24a685720efc3fa9f11ac",
+                  "guest_body_sha256": "a5b6efb69b2d647340ff6705025cbc8c213f54fbca86b8d94f21016749fdb5ab"
+                }
               ]
             },
             {
@@ -33189,6 +33203,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "602da9f20f784b56288adb5d789e0ca2468080ba1fb557e39e796c779c3d01b1"
+    "compiler_ledger_sha256": "02bbf7d0392b0eaa5b5db82e2403e739959621715b7fb20a8dc206233c5eb4a1"
   }
 }
