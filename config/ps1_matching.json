@@ -17916,6 +17916,18 @@
         "size": 32,
         "target_sha256": "eb824e695722dca56fabca3c63054737a65c4a592a9ce7d3d9dd62215389f739"
       }
+    },
+    {
+      "name": "sub_8003F634",
+      "address": "0x8003F634",
+      "size": 1240,
+      "target_sha256": "327635c24f323a1fde115eaa17996e222dea9a2cbaaf886d9defb6f12f62f1a0",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gObjPlayer,gPlayerOffset,gCurrentWeapon,gSniperMode,SfByte_80116B7C,SfHalf_801169EE,SfHalf_801169EA,SfHalf_801169EC,gCamera"
+      ]
     }
   ],
   "external_functions": [
@@ -19002,11 +19014,6 @@
       "status": "Prototype MAP 0x800626F0. Second call in the same pair. Both entries return immediately. Alias of nullsub_15. Reference only, no extra matching credit."
     },
     {
-      "name": "sub_8003F634",
-      "address": "0x8003F634",
-      "status": "InterfaceUpdate calls this entry on the scratchpad stack for mode 1. Reference only, no extra matching credit."
-    },
-    {
       "name": "sub_8003DB64",
       "address": "0x8003DB64",
       "status": "Final non-animating helper before SysPostMessage. Alias of the host binding SfInterfaceUpdate. Reference only, no extra matching credit."
@@ -19919,6 +19926,11 @@
     {
       "name": "sub_8006E6A8",
       "address": "0x8006E6A8"
+    },
+    {
+      "name": "sub_8003EE3C",
+      "address": "0x8003EE3C",
+      "identity_evidence": "Retail inventory start; target cursor sibling of sub_8003E984 (prototype interface.c func_8003EF48 family), called by sub_8003F634 for cursor mode 2 with (pos, fresh, size); body not reconstructed"
     }
   ],
   "global_pointer": "0x80115C68",
