@@ -342,6 +342,19 @@ when every object in it compiled to its fingerprinted bytes. All 18 overlays:
 (before: 58,564 tracked bytes that included TCACHE's BSS and only 186 bytes of
 mission-bank data views).
 
+## Forced C matches
+
+A C row that only matches with a construct that steers the compiler (register hints, an empty asm
+barrier or keep-live, a shaping or dummy local, `volatile` on an ordinary variable, a duplicate
+extern or alias, hand-computed offset arithmetic, a dummy call argument) is allowed as a last resort
+(owner decision, 2026-12-13). It must carry `"forced_match": [...]` in its matching row (vocabulary:
+`register_hint`, `asm_barrier`, `shaping_local`, `volatile`, `duplicate_alias`, `offset_arithmetic`,
+`dummy_argument`) and a `FORCED:` comment at its source. Forced rows are still exact and still count as
+compiled C bytes, but progress reports list them separately from clean C. `tools/audit_forced_matches.py`
+prints the clean, forced and assembly totals for MAIN and the overlays. It fails when a flag is malformed
+or lacks its comment, or when a row uses a detectable construct (empty asm, register asm, `volatile`)
+without the flag. Rows credited before the decision that trip a detector are listed in
+`config/forced_match_grandfathered.json` and are not relabelled.
 ## Regenerate and publish
 
 See [matching instructions](MATCHING.md) for prerequisites. After source edits:
