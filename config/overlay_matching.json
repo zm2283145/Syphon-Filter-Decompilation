@@ -20381,6 +20381,31 @@
             ]
           },
           {
+            "name": "INTERACTObjInit",
+            "guest_name": "sf_INTERACTObjInit",
+            "address": "0x8014fa84",
+            "size": 540,
+            "target_sha256": "637f00cf812934fae2c78cd8b9f6222ec20ef1225aa5d308b025508ff05e6cf2",
+            "native_source": "src/recovered/overlay_init_counterparts.c",
+            "native_body_sha256": "9d5b9dc3284de377f411a45265cf37ade06f7025864f815c971de09a8c04e42f",
+            "guest_source": "src/xport/overlays/init/counterparts.c",
+            "guest_body_sha256": "c0bb7d23738842b31b062aec01edf9183d9b234c2f0eea2bf2c13236cff70910",
+            "compiler": "gcc-2.7.2-psx",
+            "compiler_extra_flags": [],
+            "assembler_flags": [],
+            "global_symbols": [
+              {"name": "sf_iinter_target_8012C8B0", "address": "0x8012c8b0", "size": 4, "access_width": 4}
+            ],
+            "external_functions": [
+              {"name": "LevelCreateGOBJ", "address": "0x8014c94c"},
+              {"name": "UseObjectTeleportCameraSetup", "address": "0x8014eb54"},
+              {"name": "InitAttachObjectPath", "address": "0x8015389c"},
+              {"name": "ObjectRaiseTopOfBoxIfTooShort", "address": "0x8014e8c0"},
+              {"name": "ObjectMakeMaximumBox", "address": "0x8014e804"},
+              {"name": "sf_iinter_TargetInitGobj", "address": "0x80032784"}
+            ]
+          },
+          {
             "name": "LASERObjInit",
             "guest_name": "sf_LASERObjInit",
             "address": "0x8014fca0",

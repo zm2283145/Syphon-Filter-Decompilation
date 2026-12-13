@@ -1527,6 +1527,74 @@ void LoadPlayerAnimations(uint8 gabe)
     }
 }
 
+/* INIT 0x8014FA84; prototype SIPHON.MAP name (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides); interactive object init (teleport camera, path, per-type box/target/health setup). */
+void INTERACTObjInit(void *object, sint32 type)
+{
+    struct SfIiBox { uint8 opaque00[40]; uint32 flags_28; };
+    struct SfIiAnim { uint8 opaque00[8]; uint8 flags_08; uint8 rate_09; uint8 flags_0a; uint8 opaque0b[5]; struct SfIiBox *box_10; uint16 flags_14; uint8 opaque16[2]; sint32 unk_18; };
+    struct SfIiHealth { uint8 opaque00[6]; sint16 armor_06; sint16 health_08; };
+    struct SfIiRt { uint8 flags0_00; uint8 flags1_01; sint16 id_02; uint8 opaque04[4]; struct SfIiAnim *anim_08; void *move_0c; uint8 opaque10[8];
+        struct SfIiHealth *health_18; uint8 opaque1c[6]; uint8 unk_22; };
+    extern uint8 sf_iinter_target_8012C8B0[];
+    extern void LevelCreateGOBJ(sint16 id, sint32 hmd);
+    extern void UseObjectTeleportCameraSetup(void *rt);
+    extern void InitAttachObjectPath(void *rt, sint32 mode);
+    extern void ObjectRaiseTopOfBoxIfTooShort(void *rt, sint32 h);
+    extern void ObjectMakeMaximumBox(void *rt, sint32 w, sint32 h, sint32 d);
+    extern void sf_iinter_TargetInitGobj(struct SfIiRt *rt, void *target, sint32 a, sint32 b);
+#define rt ((struct SfIiRt *)object)
+
+    rt->unk_22 = 0;
+    LevelCreateGOBJ(rt->id_02, 0);
+    UseObjectTeleportCameraSetup(rt);
+    InitAttachObjectPath(rt, 1);
+    rt->flags0_00 &= 0x87;
+    switch (type) {
+    case 0x57:
+        ObjectRaiseTopOfBoxIfTooShort(rt, 0x30);
+        rt->anim_08->unk_18 = 0;
+        rt->anim_08->rate_09 = 0x10;
+        {
+            struct SfIiHealth *h = rt->health_18;
+
+            h->armor_06 = 0x7FFF;
+            h->health_08 = 0x7FFF;
+        }
+        break;
+    default:
+        rt->anim_08->rate_09 = 0x40;
+        {
+            struct SfIiHealth *h = rt->health_18;
+
+            h->armor_06 = 0x7FFF;
+            h->health_08 = 0x7FFF;
+        }
+        break;
+    case 0x58:
+        rt->anim_08->flags_08 |= 8;
+        sf_iinter_TargetInitGobj(rt, sf_iinter_target_8012C8B0, 0, 0);
+        break;
+    case 0x64:
+        sf_iinter_TargetInitGobj(rt, sf_iinter_target_8012C8B0, 0, 0);
+        if (rt->move_0c != 0) {
+            rt->anim_08->flags_0a |= 0x20;
+            rt->anim_08->box_10->flags_28 |= 0x8000;
+            rt->flags0_00 |= 0x10;
+        } else {
+            rt->anim_08->flags_08 |= 8;
+        }
+        break;
+    case 0x6C:
+        ObjectMakeMaximumBox(rt, 386, 3783, 389);
+        sf_iinter_TargetInitGobj(rt, sf_iinter_target_8012C8B0, 0, 0);
+        rt->anim_08->flags_0a |= 0x20;
+        rt->anim_08->box_10->flags_28 |= 0x8000;
+        rt->anim_08->flags_14 |= 0x1000;
+        break;
+    }
+#undef rt
+}
+
 #else
 typedef int sf_overlay_init_counterparts_ps1_only;
 #endif
