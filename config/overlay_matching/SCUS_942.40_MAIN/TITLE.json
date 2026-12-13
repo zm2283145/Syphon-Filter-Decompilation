@@ -245,6 +245,95 @@
       ]
     },
     {
+      "name": "TitleCardResult",
+      "guest_name": "sf_TitleCardResult",
+      "address": "0x80148070",
+      "size": 448,
+      "target_sha256": "cee4096a19c4a22f4160d8f8e62252f4d5d142ff09552e27e1865011864b3f21",
+      "native_source": "src/recovered/overlay_title_counterparts.c",
+      "native_body_sha256": "f52afa5b44d62b3c15df3749bd1c88cf21aa17d2a543724da9361cfa4c5a8cc2",
+      "guest_source": "src/xport/overlays/title/counterparts.c",
+      "guest_body_sha256": "967b4aad497e809fca2ffc5766c9696859999e1598d8153a2aaf092b05df1097",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_tcres_done_8014A814",
+          "address": "0x8014a814",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_tcres_total_8014A816",
+          "address": "0x8014a816",
+          "size": 2,
+          "access_width": 2
+        },
+        {
+          "name": "sf_tcres_state_8014A818",
+          "address": "0x8014a818",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_tcres_success_8014A8F4",
+          "address": "0x8014a8f4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_tcres_failed_8014A8F8",
+          "address": "0x8014a8f8",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_tcres_messages_8014A484",
+          "address": "0x8014a484",
+          "size": 32,
+          "access_width": 4
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "TitleRunCardOp",
+          "address": "0x80148230"
+        },
+        {
+          "name": "TitleShowMessage",
+          "address": "0x80147c34"
+        },
+        {
+          "name": "TitleResetState",
+          "address": "0x80147c08"
+        },
+        {
+          "name": "TitleFormatCardConfirm",
+          "address": "0x80147d78"
+        },
+        {
+          "name": "TitleCreateCardFileConfirm",
+          "address": "0x80147e00"
+        }
+      ],
+      "rodata": {
+        "address": "0x80146d24",
+        "size": 60,
+        "target_sha256": "8730465ed37811782a34111fa257bdbf51fd655e3f653e5828f3c94101514136",
+        "unowned_alignment_pad": {
+          "bytes": 4,
+          "reason": "The 14 destinations of the two 7-entry tables end at 60 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump tables."
+        },
+        "interior_alignment_pads": [
+          {
+            "offset": 28,
+            "reason": "GCC 8-aligns the second 7-entry jump table (0x80146D44): the zero word at 0x80146D40 after the first table (0x80146D24) is alignment fill, not a destination."
+          }
+        ]
+      }
+    },
+    {
       "name": "TitleRunCardOp",
       "guest_name": "sf_TitleRunCardOp",
       "address": "0x80148230",
