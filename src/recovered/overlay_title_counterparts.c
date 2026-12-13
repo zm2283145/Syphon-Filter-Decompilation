@@ -1406,6 +1406,206 @@ void TitleLoadMenuSprites(void)
     }
 }
 
+/* TITLE 0x80149CF4; authored name (UnfilteredSyphon title.c TitleExecute; the prototype counterpart has no SIPHON.MAP name) (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Per-frame title driver: leaving the title (load, demo level cycle, new game), first-frame setup, menu build or mode handler plus pad, attract movie, MemCardSync result handling (retail adds the save verify-and-retry) and the selection slide. */
+void TitleExecute(void)
+{
+    struct SfTeSprite { uint8 opaque00[40]; uint32 used_28; };
+    extern sint32 sf_texec_mode_8014A8B0;
+    extern sint32 sf_texec_ifmode_80116984;
+    extern struct SfTeSprite sf_texec_sprites_8014B4F0[4];
+    extern void *gTextCamera;
+    extern uint8 sf_texec_reload_80116AF0;
+    extern sint32 sf_texec_demo_80116B8C;
+    extern sint32 sf_texec_levels_80115E34[2];
+    extern sint32 sf_texec_word_801163B4;
+    extern sint32 sf_texec_busy_8014A840;
+    extern uint32 gSystemTick;
+    extern sint32 sf_texec_state_8014A818;
+    extern sint32 sf_texec_new_menu_8014B468;
+    extern void (*sf_texec_handlers_80146C78[12])(void);
+    extern uint8 sf_texec_movie_80141A20;
+    extern sint32 sf_texec_msgtype_8014A838;
+    extern sint16 sf_texec_tail_8014A814;
+    extern sint16 sf_texec_head_8014A816;
+    extern sint32 sf_texec_ops_8014A928[10];
+    extern uint8 sf_texec_savebuf_8014B258[];
+    extern sint32 sf_texec_retries_8014A804;
+    extern sint32 sf_texec_depth_8014A8EC;
+    extern char *sf_texec_message_8014A48C;
+    extern void (*sf_texec_failed_8014A8F8)(void);
+    extern sint32 sf_texec_slide_8014B250;
+    extern sint32 sf_texec_slide_8014B254;
+    extern void sf_texec_InterfaceAnimate(void);
+    extern void sf_texec_EGSDisplayDeleteSprite(void *camera, void *sprite);
+    extern void sf_texec_SysStatePop(void);
+    extern void sf_texec_SaveMemoryCardLoaded(void);
+    extern void sf_texec_EGSDeviceControllerVibrate(sint32 a, sint32 b, sint32 c);
+    extern void sf_texec_SysChangeLevel(sint32 level);
+    extern void sf_texec_TitleSetupCardScreen(void);
+    extern void sf_texec_TitleLoadMenuSprites(void);
+    extern void sf_texec_TitleModePush(sint32 mode);
+    extern void sf_texec_TitleBuildMenu(void);
+    extern void sf_texec_TitleReadPad(void);
+    extern void sf_texec_TitleAdvanceAttractMovie(void);
+    extern sint32 sf_texec_MemCardSync(sint32 mode, sint32 *type, sint32 *result);
+    extern sint32 sf_texec_TitleNextCardOp(void);
+    extern void sf_texec_TitleRunCardOp(sint32 op);
+    extern void sf_texec_TitleModePop(void);
+    extern void sf_texec_TitleResetState(void);
+    extern sint32 sf_texec_TitleCardResult(sint32 result);
+    extern void sf_texec_SaveGetDataBuffer(void **buffer, sint32 *size, sint32 a);
+    extern sint32 sf_texec_memcmp(void *a, void *b, sint32 n);
+    extern void sf_texec_TitleWriteSaveSlot(sint32 a);
+    extern void sf_texec_TitleShowMessage(char *text, sint32 a, sint32 b, sint32 c);
+    extern void sf_texec_TitleBuildSlotMenu(void);
+    extern void sf_texec_TitleSlideSelection(void);
+    extern void sf_texec_TextUpdate(void);
+    sint32 type;
+    sint32 result;
+    void *buffer;
+    sint32 size;
+    sint32 i;
+
+    sf_texec_InterfaceAnimate();
+    if ((uint32)sf_texec_mode_8014A8B0 >= 8) {
+        if (sf_texec_ifmode_80116984 == 0) {
+            for (i = 0; i < 4; i++) {
+                if (&sf_texec_sprites_8014B4F0[i].used_28 != 0) {
+                    sf_texec_EGSDisplayDeleteSprite(gTextCamera, &sf_texec_sprites_8014B4F0[i]);
+                }
+            }
+            sf_texec_SysStatePop();
+            switch (sf_texec_mode_8014A8B0) {
+            case 9:
+                sf_texec_SaveMemoryCardLoaded();
+                break;
+            case 11:
+                sf_texec_reload_80116AF0 = 1;
+                sf_texec_EGSDeviceControllerVibrate(4, 0, 0);
+                sf_texec_SysChangeLevel(sf_texec_levels_80115E34[sf_texec_demo_80116B8C++]);
+                if (sf_texec_demo_80116B8C == 2) {
+                    sf_texec_demo_80116B8C = 0;
+                }
+                break;
+            case 8:
+                sf_texec_SysChangeLevel(0);
+                sf_texec_word_801163B4 = 0;
+                break;
+            case 10:
+                break;
+            }
+        }
+        return;
+    }
+    if (sf_texec_mode_8014A8B0 == 7) {
+        sf_texec_TitleSetupCardScreen();
+        sf_texec_TitleLoadMenuSprites();
+        sf_texec_busy_8014A840 = 1;
+        if (gSystemTick < 40) {
+            sf_texec_TitleModePush(3);
+        } else {
+            sf_texec_TitleModePush(0);
+        }
+    }
+    if (sf_texec_mode_8014A8B0 == 3 || (uint32)sf_texec_mode_8014A8B0 < 2 || sf_texec_state_8014A818 != 7) {
+        if (sf_texec_new_menu_8014B468) {
+            sf_texec_TitleBuildMenu();
+        } else {
+            if (sf_texec_handlers_80146C78[sf_texec_mode_8014A8B0] != 0) {
+                sf_texec_handlers_80146C78[sf_texec_mode_8014A8B0]();
+            }
+            if ((uint32)sf_texec_mode_8014A8B0 >= 7) {
+                return;
+            }
+            sf_texec_TitleReadPad();
+            if ((uint32)sf_texec_mode_8014A8B0 >= 7) {
+                return;
+            }
+        }
+    }
+    if (sf_texec_mode_8014A8B0 == 3) {
+        if (!sf_texec_movie_80141A20) {
+            sf_texec_TitleAdvanceAttractMovie();
+        }
+        return;
+    }
+    switch (sf_texec_MemCardSync(1, &type, &result)) {
+    case 0:
+        break;
+    case -1:
+        if ((sf_texec_mode_8014A8B0 != 1 || sf_texec_msgtype_8014A838 == 4) && sf_texec_mode_8014A8B0 != 4
+            && sf_texec_tail_8014A814 < sf_texec_head_8014A816) {
+            sf_texec_TitleRunCardOp(sf_texec_TitleNextCardOp());
+        } else {
+            sf_texec_TitleRunCardOp(0);
+        }
+        break;
+    case 1:
+        if (sf_texec_mode_8014A8B0 == 1 && sf_texec_msgtype_8014A838 == 4 && sf_texec_tail_8014A814 >= sf_texec_head_8014A816) {
+            sf_texec_TitleModePop();
+        }
+        switch ((uint32)type) {
+        case 1:
+            if (result == 3) {
+                sf_texec_state_8014A818 = 7;
+                sf_texec_TitleRunCardOp(1);
+            } else if (result == 1) {
+                if (sf_texec_state_8014A818 != result) {
+                    sf_texec_state_8014A818 = result;
+                    while (sf_texec_mode_8014A8B0 != 2 && sf_texec_mode_8014A8B0 != 0 && sf_texec_mode_8014A8B0 != 6) {
+                        sf_texec_TitleModePop();
+                    }
+                    sf_texec_TitleResetState();
+                }
+            } else if (sf_texec_state_8014A818 == 0) {
+                sf_texec_TitleCardResult(result);
+            } else if (sf_texec_state_8014A818 == 7) {
+                sf_texec_TitleRunCardOp(2);
+            }
+            break;
+        case 2:
+            if (sf_texec_TitleCardResult(result) && sf_texec_state_8014A818 == 7) {
+                sf_texec_TitleRunCardOp(2);
+            }
+            break;
+        case 3:
+            if (sf_texec_state_8014A818 == 7) {
+                sf_texec_failed_8014A8F8 = sf_texec_TitleResetState;
+            }
+            if (sf_texec_TitleCardResult(result)) {
+                if (sf_texec_tail_8014A814 < sf_texec_head_8014A816 && sf_texec_ops_8014A928[sf_texec_tail_8014A814] == 8) {
+                    sf_texec_SaveGetDataBuffer(&buffer, &size, 0);
+                    if (sf_texec_memcmp(sf_texec_savebuf_8014B258, buffer, size) != 0) {
+                        sf_texec_TitleResetState();
+                        if (++sf_texec_retries_8014A804 < 10) {
+                            sf_texec_TitleWriteSaveSlot(1);
+                        } else {
+                            while (sf_texec_depth_8014A8EC >= 2) {
+                                sf_texec_TitleModePop();
+                            }
+                            sf_texec_TitleShowMessage(sf_texec_message_8014A48C, 1, 0, 0);
+                            sf_texec_retries_8014A804 = 0;
+                        }
+                    } else {
+                        sf_texec_retries_8014A804 = 0;
+                    }
+                } else {
+                    sf_texec_TitleBuildSlotMenu();
+                }
+            }
+            break;
+        case 4:
+            sf_texec_TitleCardResult(result);
+            break;
+        }
+        break;
+    }
+    if (sf_texec_slide_8014B250 != 0 || sf_texec_slide_8014B254 != 0) {
+        sf_texec_TitleSlideSelection();
+    }
+    sf_texec_TextUpdate();
+}
+
 #else
 typedef int sf_overlay_title_counterparts_ps1_only;
 #endif
