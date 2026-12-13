@@ -297,3 +297,706 @@ int32_t ParticleUpdateMovement(uint8_t *group, void *particle)
 #undef p
 }
 #endif
+
+/* 0x8006DDEC: sub_8006DDEC (counterpart of the prototype collision.c func_8006E0BC, unnamed in SIPHON.MAP). Attaches or detaches an object's hand-held collision detector at the CAS hip motion: attach (1) restores the saved detector, moves it to the hip height in the object frame, sets the carry velocity from the hip offsets (reversed or doubled while retreating), copies the floor detector's records, makes it the floor detector and sets its three flags; detach (0, no hip motion) saves it and re-bases it on the floor detector. Both paths store the object height above its lowest point. Retail drops the prototype's walk-key test and sets the flags to 1. FORCED (shaping_local): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_8006DDEC(uint8_t *gobjPtr, uint8_t attach)
+{
+    typedef struct SfHdVec {
+        int32_t vx, vy, vz, pad;
+    } SfHdVec;
+    typedef struct SfHdDet {
+        uint8_t pad00[20];
+        int32_t height;
+        int32_t base;
+        uint8_t pad1C[32];
+        uint32_t translation[17];
+        int32_t nextY;
+        uint8_t pad84[232];
+        int32_t count;
+        void **records;
+    } SfHdDet;
+    typedef struct SfHdInfo {
+        uint8_t pad00[12];
+        int32_t vx, vy, vz;
+        uint8_t pad18[5];
+        uint8_t flag1D, flag1E, flag1F;
+        uint8_t pad20[4];
+        SfHdDet *floor;
+        uint8_t pad28[4];
+        SfHdDet *hold;
+        SfHdDet *holdSaved;
+    } SfHdInfo;
+    typedef struct SfHdMove {
+        uint8_t pad00[272];
+        int32_t lowest[4];
+        int32_t top[4];
+        uint8_t pad130[112];
+        SfHdInfo *coll;
+    } SfHdMove;
+    typedef struct SfHdCas {
+        uint32_t flags;
+    } SfHdCas;
+    typedef struct SfHdAnim {
+        uint8_t pad00[12];
+        uint32_t frame;
+    } SfHdAnim;
+    typedef struct SfHdGobj {
+        uint8_t pad00[2];
+        int16_t id;
+        uint8_t pad04[4];
+        SfHdAnim *anim;
+        SfHdMove *move;
+        SfHdCas *cas;
+    } SfHdGobj;
+    extern int8_t *CASGetHipMotion(int16_t id);
+    extern uint8_t sfFullRetreat(uint8_t *gobj) __asm__("JoystickGobjIsInFullRetreat");
+#define gobj ((SfHdGobj *)gobjPtr)
+    SfHdVec v;
+    /* FORCED: unused1 and unused2 are never referenced; they only give the 88-byte frame retail reserves (v at sp+16,
+       the 32 bytes at sp+32..63 unreferenced), as the two unused locals of the prototype func_8006E0BC do. Without them the body is
+       identical but the frame is 64 bytes (best natural result 144/158 words, only the frame offsets differ). */
+    SfHdVec unused1;
+    int16_t unused2[4];
+    SfHdInfo *info;
+    SfHdDet *det;
+    int8_t *hip;
+    int32_t i;
+
+    info = gobj->move->coll;
+    hip = CASGetHipMotion(gobj->id);
+    if (hip != 0) {
+        if (attach == 1) {
+            if (info->hold == 0) {
+                info->hold = info->holdSaved;
+                info->holdSaved = 0;
+            }
+            det = info->hold;
+            if (det != 0) {
+                v.vx = 0;
+                v.vy = det->height - hip[1];
+                v.vz = 0;
+                EGSFrameTransformVector((SfVector3 *)&v, gobj->anim->frame, 0, (SfVector3 *)&v);
+                MovementBasicInfoUpdateCurrent((uint32_t)(uintptr_t)det->translation);
+                MovementBasicInfoUpdate(det->translation, (SfOffset4 *)&v);
+                info->vx = -(hip[0] << 12);
+                info->vy = 0;
+                info->vz = -(hip[2] << 12);
+                if (sfFullRetreat(gobjPtr)) {
+                    if (gobj->cas->flags & 0x100000) {
+                        info->vz = -info->vz;
+                    } else if (gobj->cas->flags & 4) {
+                        info->vz = -(info->vz * 2);
+                    }
+                }
+                if (info->floor != 0) {
+                    det->count = info->floor->count;
+                    for (i = 0; i < det->count; i++) {
+                        det->records[i] = info->floor->records[i];
+                    }
+                } else {
+                    det->count = 0;
+                }
+                info->floor = det;
+                info->flag1D = 1;
+                info->flag1E = 1;
+                info->flag1F = 1;
+                det->base = gobj->move->top[0] - gobj->move->lowest[0];
+            }
+        }
+    } else if (attach == 0) {
+        if (info->holdSaved == 0) {
+            info->holdSaved = info->hold;
+            info->hold = 0;
+        }
+        det = info->hold;
+        if (det != 0 && info->floor != 0) {
+            v.vx = 0;
+            v.vy = 0;
+            v.vz = 0;
+            v.vy = info->floor->nextY - info->floor->height + det->height;
+            MovementBasicInfoUpdateCurrent((uint32_t)(uintptr_t)det->translation);
+            MovementBasicInfoUpdate(det->translation, (SfOffset4 *)&v);
+            det->base = gobj->move->top[0] - gobj->move->lowest[0];
+        }
+    }
+    return 1;
+#undef gobj
+}
+#endif
+
+/* 0x8003CED0: sub_8003CED0 (counterpart of the prototype interface.c func_8003D53C, unnamed in SIPHON.MAP). Places the radar bomb marker: inside the radar range (|x| < 24, |y| < 20) it pulses the colour with gSystemTick, offsets the point to the radar centre (-153, 80) and places mBombPoly through InterfacePlaceQuad with the point passed as one packed word; otherwise it parks the quad off screen. FORCED (shaping_local): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+void sub_8003CED0(int32_t *pos)
+{
+    typedef union SfBpPoint {
+        struct {
+            int16_t vx, vy;
+        } p;
+        int32_t w;
+    } SfBpPoint;
+    typedef struct SfBpPoly {
+        uint8_t tag[12];
+        union {
+            uint32_t word;
+            uint8_t c[4];
+        } color;
+        uint32_t xy[4];
+    } SfBpPoly;
+    extern SfBpPoly mBombPoly;
+    extern uint32_t gSystemTick;
+    extern void sfPlaceQuad(SfBpPoly *poly, SfBpPoint pos, int32_t w, int32_t h) __asm__("InterfacePlaceQuad");
+#define SF_BP_ABS(x) ({ int32_t _v = (x); if (_v < 0) _v = -_v; _v; })
+#define SF_BP_ADD(a, b) ((a)->p.vx += (b)->p.vx, (a)->p.vy += (b)->p.vy)
+    SfBpPoint pt;
+    SfBpPoint center;
+    uint32_t f;
+    int32_t c;
+    int32_t col;
+
+    if (pos != 0) {
+        if (SF_BP_ABS(pos[0]) < 24 && SF_BP_ABS(pos[1]) < 20) {
+            center.w = 0x50FF67;
+            f = ~gSystemTick & 7;
+            c = f << 5;
+            col = ((c | 0x1F) << 16) | ((c & 0xFF) << 8) | (c & 0xFF);
+            mBombPoly.color.word = col | 0x28000000;
+            pt.w = (uint16_t)pos[0] | ((uint16_t)pos[1] << 16);
+            SF_BP_ADD(&pt, &center);
+            {
+                /* FORCED: unused is never referenced; it only gives the 40-byte frame retail reserves (pt/center at
+                   sp+16/20, 8 dead bytes at sp+24..31), as the leftover block of the prototype func_8003D53C does.
+                   Without it the frame is 32 bytes (best natural result 72/76 words, only the frame differs). */
+                uint8_t unused[8];
+            }
+            sfPlaceQuad(&mBombPoly, pt, f >> 1, f >> 1);
+            mBombPoly.color.c[3] |= 2;
+            return;
+        }
+    }
+    mBombPoly.xy[0] = 0x04000400;
+    mBombPoly.xy[1] = 0x04000400;
+    mBombPoly.xy[2] = 0x04000400;
+#undef SF_BP_ABS
+#undef SF_BP_ADD
+}
+#endif
+
+/* 0x8001A7AC: sub_8001A7AC (counterpart of the prototype camera.c func_8001A228, unnamed in SIPHON.MAP). Scalar camera spring step: unless at rest, the wanted velocity is the target offset times the gain, the acceleration toward it is clamped to maxAccel, the velocity is cut at zero or at the wanted value and clamped to maxVel, and the value moves by the velocity rounded away from zero from 20.12. The clamps are the prototype's two inline helpers, written as block macros over the locals' addresses. FORCED (shaping_local): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+void sub_8001A7AC(int32_t *springPtr)
+{
+    typedef struct SfCsSpring {
+        int32_t value;
+        int32_t vel;
+        int32_t accel;
+        int32_t target;
+        int32_t pad10[2];
+        int32_t maxVel;
+        int32_t maxAccel;
+        int32_t gain;
+    } SfCsSpring;
+#define s ((SfCsSpring *)springPtr)
+#define SF_CS_CLAMP_ABS(p, m) \
+    if ((m) >= 0) { \
+        if ((m) < *(p)) { \
+            *(p) = (m); \
+        } else if (*(p) < -(m)) { \
+            *(p) = -(m); \
+        } \
+    }
+#define SF_CS_CLAMP_ABS_ALWAYS(p, m) \
+    { \
+        int32_t _x = *(p); \
+        int32_t _m = (m); \
+        if (_m >= 0 && (_m < _x || _x < (_m = -_m))) { \
+            *(p) = _m; \
+        } else { \
+            *(p) = _x; \
+        } \
+    }
+    int32_t accel;
+    int32_t vel;
+    int32_t want;
+    int32_t v;
+
+    if (s->value == s->target && s->vel == 0 && s->accel == 0) {
+        return;
+    }
+    want = (s->target - s->value) * s->gain;
+    accel = want - s->vel;
+    SF_CS_CLAMP_ABS(&accel, s->maxAccel);
+    vel = s->vel + accel;
+    if ((vel > 0 && want <= 0) || (vel < 0 && want >= 0)) {
+        vel = 0;
+    } else if ((vel > 0 && vel >= want) || (vel < 0 && vel <= want)) {
+        vel = want;
+    }
+    SF_CS_CLAMP_ABS_ALWAYS(&vel, s->maxVel);
+    s->accel = vel - s->vel;
+    s->vel = vel;
+    v = vel;
+    if (v >= 0) {
+        v += 0xFFF;
+    } else {
+        v -= 0xFFF;
+    }
+    if (v >= 0) {
+        v >>= 12;
+    } else {
+        v = -(-v >> 12);
+    }
+    s->value += v;
+    {
+        /* FORCED: unused is never referenced; it only gives the 16-byte frame retail reserves (accel and vel at
+           sp+0/4, 8 dead bytes above them), as in the prototype func_8001A228. Without it the frame is 8 bytes
+           (best natural result 92/94 words, only the frame size differs). */
+        int32_t unused[2];
+    }
+#undef SF_CS_CLAMP_ABS
+#undef SF_CS_CLAMP_ABS_ALWAYS
+#undef s
+}
+#endif
+
+/* 0x8003BE84: sub_8003BE84 (counterpart of the prototype interface.c func_8003C4F8, unnamed in SIPHON.MAP). Radar NPC blip colour: stores the slot's threat level, maps it to red/yellow/green (negative = 0xFA6464), steps the blip colour toward it by at most 10 per channel (the prototype's inline iStepColor over the two colours' addresses) and, when the slot holds the player's current target in target mode, blends the player marker colour toward 0x503028 with rcos(gSystemTick). FORCED (shaping_local): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+void sub_8003BE84(int32_t slot, int32_t level)
+{
+    typedef struct SfRbPoly {
+        uint8_t tag[12];
+        uint32_t color;
+        uint8_t xy[20];
+    } SfRbPoly;
+    typedef union SfRbColor {
+        int32_t w;
+        uint8_t c[4];
+    } SfRbColor;
+    typedef struct SfRbTarget {
+        int16_t targetId;
+    } SfRbTarget;
+    typedef struct SfRbGobj {
+        uint8_t pad00[20];
+        SfRbTarget *target;
+    } SfRbGobj;
+    extern int32_t SfRadarNpcWords[];
+    extern SfRbPoly SfRadarNpcBlipPolys[];
+    extern int16_t SfRadarNpcIds[];
+    extern SfRbPoly SfRadarPlayerPoly;
+    extern uint8_t SfByte_80116B7C;
+    extern SfRbGobj *sfRbPlayer __asm__("gObjPlayer");
+    extern uint32_t gSystemTick;
+    extern int rcos(int a);
+    SfRbPoly *blip;
+    int32_t k;
+    SfRbColor cur;
+    SfRbColor want;
+    int32_t c;
+
+    SfRadarNpcWords[slot] = level;
+    blip = &SfRadarNpcBlipPolys[slot];
+    if (level < 0) {
+        level = 0xFA6464;
+    } else if (level < 0x553) {
+        level *= 0x300;
+        k = level >> 12;
+        if (level < 0) {
+            k = -(-level >> 12);
+        }
+        level = (k & 0xFF) | 0xFF00;
+    } else if (level < 0xAA7) {
+        level = (level - 0x553) * 0x300;
+        k = level >> 12;
+        if (level < 0) {
+            k = -(-level >> 12);
+        }
+        level = ((~k & 0xFF) << 8) | 0xFF;
+    } else {
+        level = 0xFF;
+    }
+    cur.w = blip->color;
+    want.w = level;
+    {
+        SfRbColor *pc = &cur;
+        SfRbColor *pw = &want;
+
+        for (c = 0; c < 3; c++) {
+            if (pw->c[c] < pc->c[c]) {
+                pw->c[c] = (pw->c[c] < pc->c[c] - 10) ? pc->c[c] - 10 : pw->c[c];
+            } else {
+                int32_t v = pw->c[c];
+
+                if (pc->c[c] + 10 < v) {
+                    v = pc->c[c] + 10;
+                }
+                pw->c[c] = v;
+            }
+        }
+    }
+    level = want.w;
+    blip->color = level | 0x28000000;
+    if (sfRbPlayer->target->targetId == SfRadarNpcIds[slot] && SfByte_80116B7C) {
+        /* FORCED: unused is never referenced; it only gives the 48-byte frame retail reserves (cur/want at sp+16/20,
+           8 dead bytes at sp+24..31, mix at sp+32), as the unused array of the prototype func_8003C4F8 does. Without
+           it the frame is 40 bytes (best natural result 131/139 words, only the mix offset and frame differ). */
+        uint8_t unused[8];
+        uint8_t mix[4];
+        uint8_t *m = mix;
+        int32_t t;
+        int32_t i;
+
+        cur.w = level;
+        want.w = 0x503028;
+        t = (rcos(gSystemTick << 8) + 0x1000) >> 5;
+        m[3] = 0;
+        for (i = 0; i < 3; i++) {
+            m[i] = (t * cur.c[i] + (0x100 - t) * want.c[i]) >> 8;
+        }
+        SfRadarPlayerPoly.color = *(int32_t *)mix | 0x28000000;
+    }
+}
+#endif
+
+/* 0x80072274: sub_80072274 (counterpart of the prototype collision.c func_80071E04, unnamed in SIPHON.MAP). Momentum exchange between an object and the object it touches: mass-scales both velocities, writes the relative velocity, and returns in the last argument the object's mass-scaled acceleration minus the change toward the shared velocity (the mass-weighted mean when the other object has mass, its velocity otherwise, zero without one). FORCED (shaping_local): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_80072274(void *aPtr, void *bPtr, void *relPtr, void *outPtr)
+{
+    typedef struct SfRmVec {
+        int32_t vx, vy, vz, pad;
+    } SfRmVec;
+    typedef struct SfRmMove {
+        uint8_t pad00[96];
+        SfRmVec vel;
+        SfRmVec accel;
+        uint8_t pad80[132];
+        int32_t mass;
+    } SfRmMove;
+    typedef struct SfRmGobj {
+        uint8_t pad00[12];
+        SfRmMove *move;
+    } SfRmGobj;
+#define a ((SfRmGobj *)aPtr)
+#define b ((SfRmGobj *)bPtr)
+#define rel ((SfRmVec *)relPtr)
+#define out ((SfRmVec *)outPtr)
+    SfRmVec va;
+    SfRmVec vb;
+    SfRmVec aa;
+    SfRmVec ab;
+    SfRmVec pa;
+    SfRmVec pb;
+    SfRmVec sum;
+    SfRmVec vc;
+    SfRmVec dv;
+    int32_t ratio;
+    int32_t ma;
+    int32_t mb;
+
+    /* FORCED: taking ratio's address keeps it in a stack slot (sp+160, spilled around the three EGSMathFIXMul calls
+       through $5) as retail does, as in the prototype func_80071E04. Without it ratio lives in s0 and the frame is
+       184 bytes (best natural result 136/250 words). */
+    (void)&ratio;
+    va = a->move->vel;
+    aa = a->move->accel;
+    ma = a->move->mass;
+    if (ma == 0x1000) {
+        pa = va;
+    } else {
+        pa.vx = EGSMathFIXMul(va.vx, ma);
+        pa.vy = EGSMathFIXMul(va.vy, ma);
+        pa.vz = EGSMathFIXMul(va.vz, ma);
+    }
+    if (b != 0 && b->move != 0) {
+        vb = b->move->vel;
+        ab = b->move->accel;
+        rel->vx = va.vx - vb.vx;
+        rel->vy = va.vy - vb.vy;
+        rel->vz = va.vz - vb.vz;
+        mb = b->move->mass;
+        if (mb > 0) {
+            if (mb == 0x1000) {
+                pb = vb;
+            } else {
+                pb.vx = EGSMathFIXMul(vb.vx, mb);
+                pb.vy = EGSMathFIXMul(vb.vy, mb);
+                pb.vz = EGSMathFIXMul(vb.vz, mb);
+            }
+            sum.vx = pa.vx + pb.vx;
+            sum.vy = pa.vy + pb.vy;
+            sum.vz = pa.vz + pb.vz;
+            ratio = EGSMathFIXDiv(ma, ma + mb);
+            vc.vx = EGSMathFIXMul(sum.vx, ratio);
+            vc.vy = EGSMathFIXMul(sum.vy, ratio);
+            vc.vz = EGSMathFIXMul(sum.vz, ratio);
+        } else if (ma == 0x1000) {
+            vc = vb;
+        } else {
+            vc.vx = EGSMathFIXMul(vb.vx, ma);
+            vc.vy = EGSMathFIXMul(vb.vy, ma);
+            vc.vz = EGSMathFIXMul(vb.vz, ma);
+        }
+    } else {
+        ab.vx = 0;
+        ab.vy = 0;
+        ab.vz = 0;
+        *rel = va;
+        vc.vx = 0;
+        vc.vy = 0;
+        vc.vz = 0;
+    }
+    dv.vx = vc.vx - pa.vx;
+    dv.vy = vc.vy - pa.vy;
+    dv.vz = vc.vz - pa.vz;
+    if (ma == 0x1000) {
+        *out = aa;
+    } else {
+        out->vx = EGSMathFIXMul(aa.vx, ma);
+        out->vy = EGSMathFIXMul(aa.vy, ma);
+        out->vz = EGSMathFIXMul(aa.vz, ma);
+    }
+    out->vx -= dv.vx;
+    out->vy -= dv.vy;
+    out->vz -= dv.vz;
+    return 1;
+#undef a
+#undef b
+#undef rel
+#undef out
+}
+#endif
+
+/* 0x8007265C: sub_8007265C (counterpart of the prototype collision.c func_800721EC, the detector drive; unnamed in SIPHON.MAP). For the detector the object stands on: builds the drive force from the object's facing (or copies the stored drive when not attached), derives the velocity by the mass, adds the floor detector's next and current velocity on the unlocked axes (projected on the facing or its right when one axis is locked), clamps upward components, and in pure strafe removes the camera-right component of both. Retail adds the attached test (info+28) and reads the axis locks from info+29..31. FORCED (shaping_local, duplicate_alias): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_8007265C(uint8_t *gobjPtr, void *det, void *velPtr, void *outPtr)
+{
+    typedef struct SfDmVec {
+        int32_t vx, vy, vz, pad;
+    } SfDmVec;
+    typedef struct SfDmDet {
+        uint8_t pad00[92];
+        SfDmVec curVel;
+        uint8_t pad6C[48];
+        SfDmVec nextVel;
+    } SfDmDet;
+    typedef struct SfDmInfo {
+        uint8_t pad00[12];
+        SfDmVec drive;
+        uint8_t attached;
+        int8_t lock[3];
+        uint8_t pad20[4];
+        SfDmDet *floor;
+    } SfDmInfo;
+    typedef struct SfDmMove {
+        uint8_t pad00[260];
+        int32_t mass;
+        uint8_t pad108[152];
+        SfDmInfo *coll;
+    } SfDmMove;
+    typedef struct SfDmFrame {
+        int16_t m[3][3];
+    } SfDmFrame;
+    typedef struct SfDmAnim {
+        uint8_t pad00[12];
+        SfDmFrame *frame;
+    } SfDmAnim;
+    typedef struct SfDmGobj {
+        uint8_t pad00[8];
+        SfDmAnim *anim;
+        SfDmMove *move;
+    } SfDmGobj;
+    typedef struct SfDmMatrix {
+        int16_t m[3][3];
+        int16_t pad;
+        int32_t t[3];
+    } SfDmMatrix;
+    extern SfDmMatrix ***sfDmCamera __asm__("gCamera");
+    extern uint8_t sfDmPureStrafe(uint8_t *gobj) __asm__("JoystickGobjIsInPureStrafe");
+#define obj ((SfDmGobj *)gobjPtr)
+#define vel ((SfDmVec *)velPtr)
+#define out ((SfDmVec *)outPtr)
+#define SF_DM_DOT(a, b) (EGSMathFIXMul((a).vx, (b).vx) + EGSMathFIXMul((a).vy, (b).vy) + EGSMathFIXMul((a).vz, (b).vz))
+#define SF_DM_CAM (**sfDmCamera)
+    SfDmVec fwd;
+    SfDmVec right;
+    SfDmVec t;
+    SfDmVec g;
+    int8_t free[3];
+    int32_t mass;
+    SfDmInfo *info;
+
+    /* FORCED: (1) d1..d6 have their addresses taken ((void)&dN) so that each dot product lives in its own stack
+       slot (sp+88..100, 168/172) and is reloaded through $5 around the EGSMathFIXMul calls, as in retail and the
+       prototype func_800721EC; (2) the second multiplier of each drive term is read through a const view of info,
+       which lets the t.vx store sink past that load into the call's delay slot as retail schedules it. Without them
+       the best natural result is 94/586 words (size 2,320). */
+    mass = obj->move->mass;
+    info = obj->move->coll;
+    vel->vx = 0;
+    vel->vy = 0;
+    vel->vz = 0;
+    out->vx = 0;
+    out->vy = 0;
+    out->vz = 0;
+    if (det == info->floor) {
+        fwd.vx = obj->anim->frame->m[0][2];
+        fwd.vy = obj->anim->frame->m[1][2];
+        fwd.vz = obj->anim->frame->m[2][2];
+        fwd.vy = -fwd.vy;
+        right.vx = fwd.vz;
+        right.vy = 0;
+        right.vz = -fwd.vx;
+        if (info->attached) {
+            if (info->drive.vx != 0) {
+                t.vx = EGSMathFIXMul(right.vx, info->drive.vx);
+                t.vy = EGSMathFIXMul(right.vy, ((const SfDmInfo *)info)->drive.vx);
+                t.vz = EGSMathFIXMul(right.vz, info->drive.vx);
+                out->vx += t.vx;
+                out->vy += t.vy;
+                out->vz += t.vz;
+            }
+            if (info->drive.vz != 0) {
+                t.vx = EGSMathFIXMul(fwd.vx, info->drive.vz);
+                t.vy = EGSMathFIXMul(fwd.vy, ((const SfDmInfo *)info)->drive.vz);
+                t.vz = EGSMathFIXMul(fwd.vz, info->drive.vz);
+                out->vx += t.vx;
+                out->vy += t.vy;
+                out->vz += t.vz;
+            }
+            out->vy += info->drive.vy;
+        } else {
+            *out = info->drive;
+        }
+        *vel = *out;
+        if (mass != 0x1000 && mass != 0) {
+            vel->vx = EGSMathFIXDiv(vel->vx, mass);
+            vel->vy = EGSMathFIXDiv(vel->vy, mass);
+            vel->vz = EGSMathFIXDiv(vel->vz, mass);
+        }
+        free[0] = info->lock[0] == 0;
+        free[1] = info->lock[1] == 0;
+        free[2] = info->lock[2] == 0;
+        if (free[0] || free[1] || free[2]) {
+            g = info->floor->nextVel;
+            if (free[0]) {
+                if (free[2]) {
+                    out->vx += g.vx;
+                    out->vz += g.vz;
+                } else {
+                    int32_t d1;
+
+                    (void)&d1;
+                    d1 = SF_DM_DOT(g, right);
+                    t.vx = EGSMathFIXMul(right.vx, d1);
+                    t.vy = EGSMathFIXMul(right.vy, d1);
+                    t.vz = EGSMathFIXMul(right.vz, d1);
+                    out->vx += t.vx;
+                    out->vy += t.vy;
+                    out->vz += t.vz;
+                }
+            } else {
+                int32_t d2;
+
+                (void)&d2;
+                d2 = SF_DM_DOT(g, fwd);
+                t.vx = EGSMathFIXMul(fwd.vx, d2);
+                t.vy = EGSMathFIXMul(fwd.vy, d2);
+                t.vz = EGSMathFIXMul(fwd.vz, d2);
+                out->vx += t.vx;
+                out->vy += t.vy;
+                out->vz += t.vz;
+            }
+            if (free[1]) {
+                out->vy += g.vy;
+            }
+            if (mass != 0x1000 && mass != 0) {
+                out->vx = EGSMathFIXMul(out->vx, mass);
+                out->vy = EGSMathFIXMul(out->vy, mass);
+                out->vz = EGSMathFIXMul(out->vz, mass);
+            }
+            if (out->vy <= 0) {
+                out->vy = 0;
+            }
+            g = info->floor->curVel;
+            if (free[0]) {
+                if (free[2]) {
+                    vel->vx += g.vx;
+                    vel->vz += g.vz;
+                } else {
+                    int32_t d3;
+
+                    (void)&d3;
+                    d3 = SF_DM_DOT(g, right);
+                    t.vx = EGSMathFIXMul(right.vx, d3);
+                    t.vy = EGSMathFIXMul(right.vy, d3);
+                    t.vz = EGSMathFIXMul(right.vz, d3);
+                    vel->vx += t.vx;
+                    vel->vy += t.vy;
+                    vel->vz += t.vz;
+                }
+            } else {
+                int32_t d4;
+
+                (void)&d4;
+                d4 = SF_DM_DOT(g, fwd);
+                t.vx = EGSMathFIXMul(fwd.vx, d4);
+                t.vy = EGSMathFIXMul(fwd.vy, d4);
+                t.vz = EGSMathFIXMul(fwd.vz, d4);
+                vel->vx += t.vx;
+                vel->vy += t.vy;
+                vel->vz += t.vz;
+            }
+            if (free[1]) {
+                vel->vy += g.vy;
+            }
+            if (vel->vy <= 0) {
+                vel->vy = 0;
+            }
+        }
+    }
+    if (sfDmPureStrafe(gobjPtr)) {
+        SfDmVec axis;
+        SfDmVec proj;
+        SfDmMatrix cam;
+        int32_t d5;
+        int32_t d6;
+
+        (void)&d5;
+        (void)&d6;
+        cam.m[0][0] = SF_DM_CAM->m[0][0];
+        cam.m[0][1] = -SF_DM_CAM->m[0][1];
+        cam.m[0][2] = SF_DM_CAM->m[0][2];
+        cam.m[1][0] = -SF_DM_CAM->m[1][0];
+        cam.m[1][1] = SF_DM_CAM->m[1][1];
+        cam.m[1][2] = -SF_DM_CAM->m[1][2];
+        cam.m[2][0] = SF_DM_CAM->m[2][0];
+        cam.m[2][1] = -SF_DM_CAM->m[2][1];
+        cam.m[2][2] = SF_DM_CAM->m[2][2];
+        proj.vx = cam.m[0][0];
+        proj.vy = cam.m[1][0];
+        proj.vz = cam.m[2][0];
+        axis.vx = -proj.vz;
+        axis.vy = 0;
+        axis.vz = proj.vx;
+        d5 = SF_DM_DOT(*out, axis);
+        proj.vx = EGSMathFIXMul(axis.vx, d5);
+        proj.vy = EGSMathFIXMul(axis.vy, d5);
+        proj.vz = EGSMathFIXMul(axis.vz, d5);
+        out->vx -= proj.vx;
+        out->vy -= proj.vy;
+        out->vz -= proj.vz;
+        d6 = SF_DM_DOT(*vel, axis);
+        proj.vx = EGSMathFIXMul(axis.vx, d6);
+        proj.vy = EGSMathFIXMul(axis.vy, d6);
+        proj.vz = EGSMathFIXMul(axis.vz, d6);
+        vel->vx -= proj.vx;
+        vel->vy -= proj.vy;
+        vel->vz -= proj.vz;
+    }
+    return 1;
+#undef obj
+#undef vel
+#undef out
+#undef SF_DM_DOT
+#undef SF_DM_CAM
+}
+#endif
