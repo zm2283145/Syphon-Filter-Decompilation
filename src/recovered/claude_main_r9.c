@@ -95,6 +95,7 @@ void GameSysJoystick(void)
             GameSysSetLetterBoxMode(2);
             GameSysSetLetterBoxMode(0);
         }
+        /* FORCED: offset_arithmetic - the record address is written as index * sizeof(record) + (uint32_t)base so that gcc emits retail's addu operand order (scaled index first). Natural forms &base[i], base + i, i + base, rec = base; rec += i, a pointer-to-array global (&(*base)[i]), an unsigned index and a separate base local all give 524/525 (addu base, index). */
         rec = (SfGjDemo *)(D_80115EB4 * sizeof(SfGjDemo) + (uint32_t)SfWord_801169C4_);
         if (rec->buttons == -1 || pad->buttons != 0 || ((SfGjGobj *)gObjPlayer)->health->value < 6) {
             D_80115EB4 = -1;
