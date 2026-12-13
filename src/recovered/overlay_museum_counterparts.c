@@ -358,6 +358,81 @@ void MuseumLevelInit(sint32 mode)
     sf_museum_half_80116A20 = 11;
 }
 
+/* MUSEUM 0x8014797C; prototype SIPHON.MAP name (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides); message handler of the falling plane target (41-entry jump table 0x8014694C). FORCED (shaping_local): see the comment in the body. */
+void TGTMUSEUMObjDispatch(void *message)
+{
+    struct SfMpVec { sint32 vx; sint32 vy; sint32 vz; };
+    struct SfMpMsg { uint16 id_00; uint8 opaque02[6]; sint32 to_08; sint32 *data_0c; };
+    struct SfMpFrame { uint8 opaque00[20]; struct SfMpVec pos_14; };
+    struct SfMpModel { uint8 opaque00[40]; uint32 flags_28; };
+    struct SfMpAnim { uint8 opaque00[10]; uint8 flags_0a; uint8 opaque0b; struct SfMpFrame *frame_0c; struct SfMpModel *model_10; };
+    struct SfMpPath { uint8 opaque00[4]; sint32 cur_y_04; };
+    struct SfMpGobj { uint8 flags0_00; uint8 flags1_01; sint16 id_02; uint8 opaque04[4]; struct SfMpAnim *anim_08; struct SfMpPath *path_0c;
+        sint32 unk_10; uint8 opaque14[14]; uint8 unk_22; };
+    struct SfMpObj { uint8 opaque00[52]; struct SfMpGobj *runtime_34; uint8 opaque38[20]; };
+    extern struct SfMpObj *sf_mplane_info;
+    extern uint8 sf_mplane_target_80147C58[];
+    extern void sf_mplane_CobjAddBulletCollisionBoxGobj(struct SfMpGobj *gobj, sint32 a, sint32 b, sint32 c);
+    extern void sf_mplane_CobjAddCollisionBoxGobj(struct SfMpGobj *gobj, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_mplane_CobjRemoveBulletCollisionBoxGobj(struct SfMpGobj *gobj);
+    extern void sf_mplane_CobjRemoveCollisionBoxGobj(struct SfMpGobj *gobj);
+    extern void sf_mplane_EGSFrameSetPosition3(struct SfMpFrame *frame, sint32 a, struct SfMpVec *pos);
+    extern void sf_mplane_TargetInitGobj(struct SfMpGobj *gobj, void *target, sint32 a, sint32 b);
+    extern void sf_mplane_MovementGobjInit(struct SfMpGobj *gobj, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_mplane_PhysicsGobjBasicInit(struct SfMpGobj *gobj, sint32 a, sint32 b);
+    extern void sf_mplane_CollisionGobjBasicInit(struct SfMpGobj *gobj, sint32 y, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void LevelCreateGOBJ(sint32 id, sint32 mode);
+    struct SfMpMsg *msg = (struct SfMpMsg *)message;
+    struct SfMpGobj *m;
+    struct SfMpVec p;
+    struct SfMpVec v;
+
+    m = sf_mplane_info[msg->to_08].runtime_34;
+    switch (msg->id_00) {
+    case 6:
+        sf_mplane_CobjAddBulletCollisionBoxGobj(m, 1, 0, 0);
+        sf_mplane_CobjAddCollisionBoxGobj(m, 1, 0, 1, 0);
+        break;
+    case 5:
+        sf_mplane_CobjRemoveBulletCollisionBoxGobj(m);
+        sf_mplane_CobjRemoveCollisionBoxGobj(m);
+        break;
+    case 42:
+        p.vx = m->anim_08->frame_0c->pos_14.vx;
+        p.vy = m->anim_08->frame_0c->pos_14.vy;
+        p.vz = m->anim_08->frame_0c->pos_14.vz;
+        p.vy = -p.vy;
+        p.vy = *msg->data_0c;
+        sf_mplane_EGSFrameSetPosition3(m->anim_08->frame_0c, 0, &p);
+        break;
+    case 41:
+        v.vx = m->anim_08->frame_0c->pos_14.vx;
+        v.vy = m->anim_08->frame_0c->pos_14.vy;
+        v.vz = m->anim_08->frame_0c->pos_14.vz;
+        v.vy = -v.vy;
+        *msg->data_0c = v.vy;
+        break;
+    case 2:
+        LevelCreateGOBJ(m->id_02, 0);
+        m->unk_22 = 3;
+        sf_mplane_TargetInitGobj(m, sf_mplane_target_80147C58, 0, 0);
+        /* FORCED: shaping_local t1 computes the new flags1 byte before the flags0 update so its load is scheduled first and the two stores stay flags0-then-flags1 like retail; best natural 156/160 (load order of the two flag bytes swapped). */
+        {
+            uint8 t1 = m->flags1_01 & 0xF8;
+
+            m->flags0_00 &= 0x77;
+            m->unk_10 = 0;
+            m->flags1_01 = t1;
+        }
+        sf_mplane_MovementGobjInit(m, 0, 0, 0, 0);
+        sf_mplane_PhysicsGobjBasicInit(m, 0x10000, 1);
+        sf_mplane_CollisionGobjBasicInit(m, m->path_0c->cur_y_04, 0x666, 0x1000, 0x800, 0xC00);
+        m->anim_08->flags_0a |= 0x20;
+        m->anim_08->model_10->flags_28 |= 0x8000;
+        break;
+    }
+}
+
 #else
 typedef int sf_overlay_museum_counterparts_ps1_only;
 #endif
