@@ -338,4 +338,47 @@ typedef struct SfAvInfo { uint8_t opaque_00[0x24]; union { uint8_t weapon; uint3
 typedef struct SfAvWeapon { uint8_t opaque_00[12]; uint32_t unk0 : 3; uint32_t kind : 3; uint8_t opaque_10[16]; } SfAvWeapon;
 #endif
 
+#ifdef SF_PS1_MATCHING
+/* Radar views and helpers of the FORCED round-12 rows sub_8003E2D4, sub_800410D0, sub_8003C0B0 (claude_main_r12_forced.c; prototype interface.c func_8003E894, func_8004146C, func_8003C724): AUTHORED names. SfRdRadarXY is the prototype's static inline iRadarXY with its leftover block (FORCED, see below), SfRdPointAdd its iPointAdd, SfRdLevelScale its iLevelScale, SF_RD_XY/SF_RD_FIX12 its XY/FIX12 macros. */
+typedef struct SfRdPoint { int16_t vx, vy; } SfRdPoint;
+typedef union SfRdPointW { int32_t w; SfRdPoint p; } SfRdPointW;
+typedef struct SfRdRect { int16_t x, y, w, h; } SfRdRect;
+typedef struct SfRdPoly4 { int32_t link; int32_t unk04; uint32_t tag; int32_t color; int32_t xy[4]; int32_t unk20; } SfRdPoly4;
+typedef struct SfRdPolyG3 { int32_t link; int32_t unk04; uint32_t tag; int32_t c0; int32_t xy0; int32_t c1; int32_t xy1; int32_t c2; int32_t xy2; } SfRdPolyG3;
+typedef struct SfRdVec { int32_t vx, vy, vz, pad; } SfRdVec;
+typedef struct SfRdMatrix { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfRdMatrix;
+typedef struct SfRdAnim { uint8_t opaque_00[12]; SfRdMatrix *frame; } SfRdAnim;
+typedef struct SfRdGobj { uint8_t opaque_00[8]; SfRdAnim *anim; } SfRdGobj;
+#define SF_RD_FIX12(x) ((x) >= 0 ? (x) >> 12 : -(-(x) >> 12))
+static __inline void SfRdPointAdd(SfRdPointW *pt, SfRdPointW *d)
+{
+    pt->p.vx += d->p.vx;
+    pt->p.vy += d->p.vy;
+}
+static __inline int32_t SfRdRadarXY(int32_t xy)
+{
+    SfRdPointW pt;
+    int32_t center;
+
+    pt.w = xy;
+    center = 0x50FF67;
+    SfRdPointAdd(&pt, (SfRdPointW *)&center);
+    {
+        /* FORCED: (shaping_local) unused is never referenced; it only reserves the 8 dead bytes retail's callers keep in
+           their frames after pt/center, as the prototype's leftover block in iRadarXY does (round 8: gcc 2.7 gives every
+           declared aggregate a slot). Without it the radar rows differ only in the frame (253/259, 458/472, 337/410). */
+        uint8_t unused[8];
+    }
+    return pt.w;
+}typedef struct SfRdLine { int32_t link; int32_t unk04; uint32_t tag; int32_t color; int32_t xy0; int32_t xy1; } SfRdLine;
+typedef struct SfRdMulti { uint8_t opaque_00[12]; } SfRdMulti;
+#define SF_RD_XY(x, y) ((uint16_t)(x) | ((uint16_t)(y) << 16))
+static __inline int32_t SfRdLevelScale(int32_t n, int32_t lvl)
+{
+    return n * lvl / 12;
+}typedef struct SfRdPoly30 { int32_t link; int32_t unk04; uint32_t tag; int32_t c0; int32_t xy0; int32_t c1; int32_t xy1; int32_t c2; int32_t xy2; int32_t c3; int32_t xy3; int32_t unk2C; } SfRdPoly30;
+typedef struct SfRdTarget { int16_t targetId; } SfRdTarget;
+typedef struct SfRdPGobj { uint8_t opaque_00[20]; SfRdTarget *target; } SfRdPGobj;
+#endif
+
 #endif

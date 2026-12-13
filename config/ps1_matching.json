@@ -17862,6 +17862,21 @@
         "--dont-force-G0",
         "--absolute-externs=gameObjectsInfo,gPlayerOffset,gCurrentWeapon,gPlayerRadioFlag"
       ]
+    },
+    {
+      "name": "sub_8003E2D4",
+      "address": "0x8003E2D4",
+      "size": 1036,
+      "target_sha256": "da18b54dcf82137bfde926da52c520337786680836554f6b2f95a1a2e7ff1d1a",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gObjPlayer"
+      ],
+      "forced_match": [
+        "shaping_local"
+      ]
     }
   ],
   "external_functions": [
