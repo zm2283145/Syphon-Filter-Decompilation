@@ -1201,3 +1201,288 @@ void sf_TitleBuildSlotTimes(void)
         }
     }
 }
+
+/* TITLE 0x80146DE8; authored name (UnfilteredSyphon title.c AnimateMemCardScreen; the prototype counterpart has no SIPHON.MAP name) (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Builds the memory-card drawing (frame 0) and shows or hides it a piece at a time over 12 frames; retail adds the persistent card label string. */
+uint8 sf_AnimateMemCardScreen(uint8 on, sint32 frame)
+{
+    struct SfTcPoly { void *next; sint32 type; uint8 opaque08[4]; sint32 rgbc; uint8 opaque10[20]; };
+    struct SfTcLine { void *next; sint32 type; uint8 opaque08[4]; sint32 rgbc; uint8 opaque10[8]; };
+#define SF_TC_XY(x, y) (((y) << 16) | ((x) & 0xFFFF))
+#define SF_TC_COUNT(a) (sizeof(a) / sizeof((a)[0]))
+    extern const sint32 sf_tcard_points_80146C94[14][2];
+    extern struct SfTcPoly sf_tcard_polys_8014A950[13];
+    extern struct SfTcLine sf_tcard_edges_8014AB24[13][2];
+    extern struct SfTcLine sf_tcard_lines_8014AD94[30];
+    extern uint16 sf_tcard_text_8014A812;
+    extern char sf_tcard_label_80146998[];
+    extern uint8 sf_tcard_sprites_8014B088[];
+    extern char sf_tcard_empty_80146634[];
+    extern void *gTextCamera;
+    extern uint16 sf_tcard_TextAddPersistentString(char *text, void *sprites, sint32 x, sint32 y);
+    extern void sf_tcard_TextSetStringJustification(uint16 id, sint32 justify);
+    extern void sf_tcard_TextSetStringIntensity(uint16 id, sint32 r, sint32 g, sint32 b);
+    extern uint16 sf_tcard_TextReplaceString(uint16 id, char *text);
+    extern void sf_tcard_TextRemoveString(uint16 id);
+    extern void sf_tcard_EGSDisplayAddPoly(void *camera, void *poly);
+    extern void sf_tcard_EGSDisplayDeletePoly(void *camera, void *poly);
+    extern void sf_tcard_EGSDisplayBuildPoly4F(void *poly, sint32 color, sint32 a, sint32 b, sint32 c, sint32 d);
+    extern void sf_tcard_EGSDisplayBuildLineF(void *line, sint32 color, sint32 a, sint32 b);
+    sint32 i;
+    sint32 x;
+    sint32 nPolys;
+    sint32 nLines;
+    struct SfTcLine *line;
+
+    if (frame <= 0 && on) {
+        const sint32 (*pt)[2] = sf_tcard_points_80146C94;
+        struct SfTcPoly *poly = sf_tcard_polys_8014A950;
+        struct SfTcLine *edge = sf_tcard_edges_8014AB24[0];
+
+        line = sf_tcard_lines_8014AD94;
+        for (i = 0; i < SF_TC_COUNT(sf_tcard_polys_8014A950); i++, pt++) {
+            sf_tcard_EGSDisplayBuildPoly4F(poly, 0x5A281E, pt[0][0], pt[0][1], pt[1][0], pt[1][1]);
+            poly->type = 2;
+            poly++;
+            sf_tcard_EGSDisplayBuildLineF(edge, 0xB4645A, pt[0][0], pt[1][0]);
+            edge->type = 1;
+            edge++;
+            sf_tcard_EGSDisplayBuildLineF(edge, 0xB4645A, pt[0][1], pt[1][1]);
+            edge->type = 1;
+            edge++;
+        }
+        for (i = 0; i < 20; i++) {
+            x = i * 12 - 118;
+            sf_tcard_EGSDisplayBuildLineF(line, 0x461E28, SF_TC_XY(x, -42), SF_TC_XY(x, 38));
+            line->type = 7;
+            line++;
+        }
+        for (i = 0; i < 8; i++) {
+            x = i * 10 - 37;
+            sf_tcard_EGSDisplayBuildLineF(line, 0x461E28, SF_TC_XY(-124, (uint16)x), SF_TC_XY(120, (uint16)x));
+            line->type = 7;
+            line++;
+        }
+        sf_tcard_EGSDisplayBuildLineF(line++, 0xB4645A, SF_TC_XY(-11, 48), SF_TC_XY(128, 48));
+        sf_tcard_EGSDisplayBuildLineF(line, 0xB4645A, SF_TC_XY(128, 35), SF_TC_XY(128, 48));
+    }
+    if (frame < 0) {
+        return on;
+    }
+    if (on) {
+        if (sf_tcard_text_8014A812 == 0xFFFF) {
+            sf_tcard_text_8014A812 = sf_tcard_TextAddPersistentString(sf_tcard_label_80146998, sf_tcard_sprites_8014B088, -66, 42);
+            if (sf_tcard_text_8014A812 != 0xFFFF) {
+                sf_tcard_TextSetStringJustification(sf_tcard_text_8014A812, 0);
+                sf_tcard_TextSetStringIntensity(sf_tcard_text_8014A812, 0x6E, 0x82, 0xC8);
+            }
+        }
+        nPolys = SF_TC_COUNT(sf_tcard_polys_8014A950) * frame / 12;
+        nLines = SF_TC_COUNT(sf_tcard_lines_8014AD94) * frame / 12;
+        {
+            struct SfTcPoly *polys = sf_tcard_polys_8014A950;
+
+            for (i = 0; i < nPolys; i++) {
+                if (polys[i].next == 0) {
+                    sf_tcard_EGSDisplayAddPoly(gTextCamera, &polys[i]);
+                } else {
+                    sf_tcard_polys_8014A950[i].rgbc = 0x285A281E;
+                }
+                {
+                    struct SfTcLine *e = sf_tcard_edges_8014AB24[i];
+
+                    if (e->next == 0) {
+                        sf_tcard_EGSDisplayAddPoly(gTextCamera, e);
+                        sf_tcard_EGSDisplayAddPoly(gTextCamera, &sf_tcard_edges_8014AB24[i][1]);
+                    }
+                }
+            }
+        }
+        {
+            struct SfTcLine *lines = sf_tcard_lines_8014AD94;
+
+            for (i = 0; i < nLines; i++) {
+                if (lines[i].next == 0) {
+                    sf_tcard_EGSDisplayAddPoly(gTextCamera, &lines[i]);
+                } else {
+                    sf_tcard_lines_8014AD94[i].rgbc = 0x40461E28;
+                }
+            }
+        }
+    } else {
+        if (sf_tcard_text_8014A812 != 0xFFFF) {
+            sf_tcard_text_8014A812 = sf_tcard_TextReplaceString(sf_tcard_text_8014A812, sf_tcard_empty_80146634);
+            sf_tcard_TextRemoveString(sf_tcard_text_8014A812);
+            sf_tcard_text_8014A812 = 0xFFFF;
+        }
+        nPolys = SF_TC_COUNT(sf_tcard_polys_8014A950) - SF_TC_COUNT(sf_tcard_polys_8014A950) * frame / 12;
+        nLines = SF_TC_COUNT(sf_tcard_lines_8014AD94) - SF_TC_COUNT(sf_tcard_lines_8014AD94) * frame / 12;
+        for (i = 0; i < nPolys; i++) {
+            struct SfTcPoly *poly = &sf_tcard_polys_8014A950[i];
+
+            if (poly->next != 0) {
+                sf_tcard_EGSDisplayDeletePoly(gTextCamera, poly);
+                sf_tcard_EGSDisplayDeletePoly(gTextCamera, &sf_tcard_edges_8014AB24[i][0]);
+                sf_tcard_EGSDisplayDeletePoly(gTextCamera, &sf_tcard_edges_8014AB24[i][1]);
+            }
+        }
+        for (i = 0; i < nLines; i++) {
+            line = &sf_tcard_lines_8014AD94[i];
+            if (line->next != 0) {
+                sf_tcard_EGSDisplayDeletePoly(gTextCamera, line);
+            }
+        }
+    }
+    if (nPolys < SF_TC_COUNT(sf_tcard_polys_8014A950)) {
+        struct SfTcPoly *poly;
+
+        sf_tcard_polys_8014A950[nPolys].rgbc = 0x28FFB478;
+        poly = &sf_tcard_polys_8014A950[nPolys];
+        if (poly->next == 0) {
+            sf_tcard_EGSDisplayAddPoly(gTextCamera, poly);
+        }
+    }
+    if (nLines < SF_TC_COUNT(sf_tcard_lines_8014AD94)) {
+        struct SfTcLine *last = &sf_tcard_lines_8014AD94[nLines];
+
+        last->rgbc = 0x40F0B478;
+        if (last->next == 0) {
+            sf_tcard_EGSDisplayAddPoly(gTextCamera, last);
+        }
+    }
+#undef SF_TC_XY
+#undef SF_TC_COUNT
+    return 1;
+}
+
+/* TITLE 0x80149880; authored name; prototype func_80143BA8 (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Reads pad 0: the title-music button combination, then the current mode's select handler (bit 6), cursor handlers (down 14/13, up 12/15) and back (bit 4) in mode 4. The bit tests use a local statement-expression macro shaped like the bit-array helpers (pointer first, then index, word-aligned fold). */
+void sf_TitleReadPad(void)
+{
+    struct SfTpSong { uint8 mode; uint8 item; uint16 buttons; };
+#define SF_TP_TEST(ptr, idx) ({ \
+        uint32 *ptr_ = (uint32 *)(ptr); \
+        uint32 *bits_ = ptr_; \
+        sint32 index_ = (idx); \
+        sint32 word_; \
+        uint32 mask_; \
+        uint32 tag_ = (uint32)bits_ & 3; \
+        if (tag_) { \
+            index_ += tag_ << 3; \
+            bits_ = (uint32 *)((uint32)bits_ & ~3u); \
+        } \
+        word_ = index_ >> 5; \
+        mask_ = 1 << (index_ & 0x1f); \
+        (bits_[word_] & mask_) != 0; \
+    })
+    extern sint32 sf_tpad_mode_8014A8B0;
+    extern sint32 sf_tpad_item_8014A8F0;
+    extern sint32 sf_tpad_buttons_8014A924;
+    extern struct SfTpSong sf_tpad_songs_8014A8FC[1];
+    extern void (*sf_tpad_select_80146C24[6])(void);
+    extern void (*sf_tpad_cursor_80146C40[6])(sint32 item);
+    extern void sf_tpad_EGSDeviceControllerRead(uint8 **pad, sint32 port);
+    extern void TitleStartMusic(sint32 song);
+    extern void sf_tpad_SysPlaySong(sint32 song, sint32 channel, sint32 first, sint32 second);
+    extern void TitleModePop(void);
+    uint8 *pad;
+    uint32 pressed;
+    sint32 buttons;
+    uint32 i;
+
+    sf_tpad_EGSDeviceControllerRead(&pad, 0);
+    buttons = *(uint16 *)(pad + 4);
+    for (i = 0; i < sizeof(sf_tpad_songs_8014A8FC) / sizeof(sf_tpad_songs_8014A8FC[0]); i++) {
+        struct SfTpSong *song = &sf_tpad_songs_8014A8FC[i];
+
+        if (sf_tpad_mode_8014A8B0 == song->mode && sf_tpad_item_8014A8F0 == song->item && buttons == song->buttons
+            && sf_tpad_buttons_8014A924 != buttons) {
+            TitleStartMusic(i);
+        }
+    }
+    pressed = buttons & ~sf_tpad_buttons_8014A924;
+    sf_tpad_buttons_8014A924 = buttons;
+    if (pad[0] != 0xFF && pressed != 0) {
+        if (sf_tpad_select_80146C24[sf_tpad_mode_8014A8B0] != 0 && SF_TP_TEST(&pressed, 6)) {
+            sf_tpad_select_80146C24[sf_tpad_mode_8014A8B0]();
+            return;
+        }
+        if (sf_tpad_cursor_80146C40[sf_tpad_mode_8014A8B0] != 0) {
+            if (SF_TP_TEST(&pressed, 14) || SF_TP_TEST(&pressed, 13)) {
+                sf_tpad_cursor_80146C40[sf_tpad_mode_8014A8B0](sf_tpad_item_8014A8F0 + 1);
+            }
+            if (SF_TP_TEST(&pressed, 12) || SF_TP_TEST(&pressed, 15)) {
+                sf_tpad_cursor_80146C40[sf_tpad_mode_8014A8B0](sf_tpad_item_8014A8F0 - 1);
+            }
+        }
+        if (sf_tpad_mode_8014A8B0 == 4 && SF_TP_TEST(&pressed, 4)) {
+            sf_tpad_SysPlaySong(5, 0, 0, 0);
+            TitleModePop();
+        }
+    }
+#undef SF_TP_TEST
+}
+
+/* TITLE 0x80148474; authored name; prototype func_80142C30 (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Loads the four title menu sprites from one hog (retail; the prototype loaded two TIM files), places them and sets them black and semi-transparent. */
+void sf_TitleLoadMenuSprites(void)
+{
+    struct SfTlColor { uint8 r; uint8 g; uint8 b; uint8 a; };
+    struct SfTlNames { char *name[4]; };
+    struct SfTlTexture { uint8 opaque00[48]; };
+    struct SfTlSprite { uint8 opaque00[20]; uint8 r; uint8 g; uint8 b; uint8 opaque17[21]; };
+    extern struct SfTlColor sf_tlspr_black_80146D88;
+    extern struct SfTlNames sf_tlspr_names_80146DB8;
+    extern char sf_tlspr_file_80146DC8[];
+    extern struct SfTlSprite sf_tlspr_sprites_8014B4F0[4];
+    extern void *sf_tlspr_buffer_8014B5A0;
+    extern void sf_tlspr_EGSTextureCreate(struct SfTlTexture *tex);
+    extern void sf_tlspr_EGSTextureLoad(struct SfTlTexture *tex);
+    extern void sf_tlspr_EGSTextureCreateSprite(struct SfTlTexture *tex, struct SfTlSprite *sprite, sint32 x, sint32 y, sint32 a, sint32 b);
+    extern void sf_tlspr_EGSTextureSetSpriteTransparency(struct SfTlSprite *sprite, sint32 mode);
+    extern sint32 sf_tlspr_EGSFileOpen(char *name, sint32 *file);
+    extern sint32 sf_tlspr_EGSHogOpen_Common(sint32 file, sint32 mode, sint32 *hog, void *buffer, sint32 size);
+    extern sint32 sf_tlspr_EGSHogGetBlockByName(sint32 hog, char *name, struct SfTlTexture *tex);
+    struct SfTlTexture tex;
+    struct SfTlColor black = sf_tlspr_black_80146D88;
+    struct SfTlNames names = sf_tlspr_names_80146DB8;
+    sint32 file;
+    sint32 hog;
+    sint32 i;
+    sint32 x, y;
+
+    sf_tlspr_EGSFileOpen(sf_tlspr_file_80146DC8, &file);
+    sf_tlspr_EGSHogOpen_Common(file, 0, &hog, sf_tlspr_buffer_8014B5A0, 0xF000);
+    for (i = 0; i < 4; i++) {
+        struct SfTlSprite *sprite;
+
+        sf_tlspr_EGSHogGetBlockByName(hog, names.name[i], &tex);
+        sf_tlspr_EGSTextureCreate(&tex);
+        sf_tlspr_EGSTextureLoad(&tex);
+        switch (i) {
+        case 0:
+            x = 42;
+            y = 157;
+            break;
+        case 1:
+            x = 131;
+            y = 157;
+            break;
+        case 2:
+            x = 233;
+            y = 157;
+            break;
+        default:
+            x = 133;
+            y = 166;
+            break;
+        }
+        sprite = &sf_tlspr_sprites_8014B4F0[i];
+        sf_tlspr_EGSTextureCreateSprite(&tex, sprite, x, y, 0, 0);
+        {
+            const uint8 *c = &black.r;
+
+            sprite->r = c[0];
+            sprite->g = c[1];
+            sprite->b = c[2];
+        }
+        sf_tlspr_EGSTextureSetSpriteTransparency(sprite, 1);
+    }
+}
