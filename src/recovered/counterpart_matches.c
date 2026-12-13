@@ -3098,8 +3098,16 @@ int32_t EGSAnimHMDCreate(void *model, int32_t animations, int32_t unused, uint8_
    targets trigger the second objective message. */
 void NPCCopKilledWashington(int16_t id, int16_t by, int32_t ref, int32_t objective, int32_t objective2)
 {
+#ifdef SF_PS1_MATCHING
     extern uint32_t *gObjectives __asm__("SfNpcObjectiveState");
     extern int32_t gLevelInnocentsKilled __asm__("SfNpcInnocentKills");
+#else
+    /* Host: MSVC has no asm labels; use the host definitions directly. */
+    extern uint32_t *SfNpcObjectiveState;
+    extern int32_t SfNpcInnocentKills;
+#define gObjectives SfNpcObjectiveState
+#define gLevelInnocentsKilled SfNpcInnocentKills
+#endif
     extern uint32_t gameObjectsModelInfoWords[];
     extern void sub_800669F4(int16_t id, int16_t by);
     extern int32_t SysSoundIsXAPlaying(void);
@@ -3137,6 +3145,10 @@ void NPCCopKilledWashington(int16_t id, int16_t by, int32_t ref, int32_t objecti
         }
     }
 }
+#ifndef SF_PS1_MATCHING
+#undef gObjectives
+#undef gLevelInnocentsKilled
+#endif
 
 /* 0x8002CFAC: ObjectTeleportPlayer (prototype MAP name). Teleports the player to an object position and facing; for negative
    sectors it keeps the player height, mirrors through a linked door when the
@@ -6436,7 +6448,13 @@ void sub_800175C8(void)
 void sub_80017630(void)
 {
     extern uint8_t *gObjPlayer;
+#ifdef SF_PS1_MATCHING
     extern uint8_t gInEOLState __asm__("SfByte_801168D8");
+#else
+    /* Host: MSVC has no asm labels; use the host definition directly. */
+    extern uint8_t SfByte_801168D8;
+#define gInEOLState SfByte_801168D8
+#endif
     extern void SysStatePush(int32_t state);
     extern void EGSDisplayQueueInterrupt(uint32_t callback, int32_t delay, uint32_t argument);
     extern void sub_800175C8(void);
@@ -6450,6 +6468,9 @@ void sub_80017630(void)
         LevelDoRestart();
     }
 }
+#ifndef SF_PS1_MATCHING
+#undef gInEOLState
+#endif
 
 /* 0x80015A00: SysLoadOverlay (prototype and demo MAP name). Waits for DrawSync, then up to six times builds the \BIN\name;1 path, opens it through the HOG layer and reads it either straight to its destination or, for a buffered load, into the overlay load base; a buffered load is rounded to words, capped to the overlay region, copied to the destination, registered as the variable overlay end and clears tcOverlay. Returns the loaded size, or 0 after six failed tries. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 int32_t SysLoadOverlay(const char *name, void *base, uint8_t flags)
