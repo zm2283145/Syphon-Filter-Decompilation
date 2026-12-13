@@ -39,19 +39,41 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from organize_xport import functions  # noqa: E402
 from overlay_inventory import load_inventory  # noqa: E402
 
+ASM_KEYWORD = r'(?:__asm__|__asm|asm)\s*(?:__volatile__|__volatile|volatile)?'
+# An asm statement whose template is one or more string literals that emit no instruction: empty, whitespace,
+# \n/\t escapes or assembler comments ("# keep"). With or without volatile (an asm with no outputs is
+# implicitly volatile), these are barriers or keep-lives, never original code.
+ASM_STATEMENT = re.compile(r'\b' + ASM_KEYWORD + r'\s*\(\s*((?:"(?:[^"\\]|\\.)*"\s*)+)')
+
+
+def empty_template(literals):
+    text = ''.join(re.findall(r'"((?:[^"\\]|\\.)*)"', literals)).replace('\\n', '\n').replace('\\t', ' ')
+    return re.sub(r'#[^\n]*', '', text).strip() == ''
+
+
+class _EmptyAsm:
+    """Detector for empty-template asm statements (barriers), plus the SF_PS_BARRIER macro."""
+    macro = re.compile(r'\bSF_PS_BARRIER\b')
+
+    def search(self, text):
+        if self.macro.search(text):
+            return True
+        return any(empty_template(m.group(1)) and re.match(r'\s*[:)]', text[m.end():]) for m in ASM_STATEMENT.finditer(text))
+
+
 VOCABULARY = {'register_hint', 'asm_barrier', 'block_barrier', 'shaping_local', 'volatile', 'duplicate_alias',
               'offset_arithmetic', 'dummy_argument', 'scratch_call_asm'}
 DETECTORS = {
-    'asm_barrier': re.compile(r'\b(?:__asm__|asm)\s*(?:__volatile__|volatile)?\s*\(\s*""\s*[:)]|\bSF_PS_BARRIER\b'),
+    'asm_barrier': _EmptyAsm(),
     'register_hint': re.compile(r'\bregister\b[^;{}]*\b(?:__asm__|asm)\s*\(\s*"\$'),
     'volatile': re.compile(r'\bvolatile\b'),
     'block_barrier': re.compile(r'\bdo\s*\{\s*\}\s*while\s*\(\s*0\s*\)|\bfor\s*\([^()]*\)\s*;'),
 }
 # Instruction-emitting inline asm: an asm statement with a non-empty template, or a psx_inline.h macro.
 INLINE_ASM = re.compile(r'(?:^|[;{}]|^[ \t]*#[ \t]*define[ \t]+\w+(?:\([^)]*\))?)\s*'
-                        r'(?:__asm__|asm)\s*(?:__volatile__|volatile)?\s*\(\s*"[^"]'
+                        r'(?:__asm__|__asm|asm)\s*(?:__volatile__|__volatile|volatile)?\s*\(\s*"[^"]'
                         r'|\bSF_SPAD_[A-Z0-9_]+\s*\(|\bSF_LOAD_DELAY\s*\(|\bSF_GTE_[A-Z0-9_]+\s*\(', re.M)
-ASM_TEMPLATE = re.compile(r'(?:__asm__|asm)\s*(?:__volatile__|volatile)?\s*\(\s*((?:"(?:[^"\\]|\\.)*"\s*|#\s*\w+\s*)+)')
+ASM_TEMPLATE = re.compile(r'(?:__asm__|__asm|asm)\s*(?:__volatile__|__volatile|volatile)?\s*\(\s*((?:"(?:[^"\\]|\\.)*"\s*|#\s*\w+\s*)+)')
 SWITCH_INSNS = [r'\.set (?:no)?at', r'lui \$1, ?0x1f80', r'sw \$29, ?0\(\$1\)', r'lui \$29, ?0x1f80',
                 r'ori \$29, ?\$29, ?0x3e0', r'lw \$29, ?0\(\$29\)']
 # A nop is part of a template only as the load-delay slot after the sp restore or the delay slot after a jal.
@@ -76,11 +98,14 @@ def inline_asm_uses(body):
     clean = COMMENTS.sub(' ', body)
     uses = []
     for m in INLINE_ASM.finditer(clean):
-        keyword = re.search(r'(?:__asm__|asm)\b', m.group(0))
+        keyword = re.search(r'(?:__asm__|__asm|asm)\b', m.group(0))
         if keyword and not m.group(0).lstrip(' \t\n;{}').startswith('SF_'):
             template = ASM_TEMPLATE.match(clean, m.start() + keyword.start())
             if template and is_asm_label(clean, template):
                 continue  # an asm label on its own line after a multi-line declarator
+            statement = ASM_STATEMENT.match(clean, m.start() + keyword.start())
+            if statement and empty_template(statement.group(1)):
+                continue  # whitespace/comment-only template: an asm_barrier, not instruction-emitting asm
         uses.append(m.group(0).strip(' \t\n;{}'))
     return uses
 

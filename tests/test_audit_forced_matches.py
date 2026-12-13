@@ -129,3 +129,14 @@ def test_asm_labels_on_declarations_are_not_asm_templates():
     for stmt in ['__asm__ volatile("nop");', 'if (x) __asm__("nop");', 'else asm("nop");', 'lbl: __asm__("nop");',
                  'x = 1; __asm__("addiu $2, $2, 1");']:
         assert audit.asm_instructions('void f(void) { ' + stmt + ' }'), stmt
+
+
+def test_empty_template_asm_is_a_barrier_with_or_without_volatile():
+    for stmt in ['__asm__("" : : "r"(a), "r"(b));', '__asm("" : "=r"(x));', '__asm__ __volatile ("" ::: "memory");',
+                 '__asm__(" " : "=r"(x) : "0"(x));', '__asm__("# keep" : "+r"(x));', '__asm__(""\n"" : "=r"(x));',
+                 '__asm__ ("\\n\\t" : "+r"(x));', 'asm volatile ("");']:
+        body = 'void f(int a, int b, int x) { ' + stmt + ' }'
+        assert 'asm_barrier' in audit.detect(body), stmt
+        assert audit.inline_asm_uses(body) == [], stmt
+    for stmt in ['extern int y __asm__("gSymbol");', 'register int r asm("$16");', '__asm__("nop");']:
+        assert 'asm_barrier' not in audit.detect('void f(void) { ' + stmt + ' }'), stmt
