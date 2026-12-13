@@ -17754,6 +17754,30 @@
         "--dont-force-G0",
         "--absolute-externs=gameObjectsInfo,generatorInfo,gExeTick,gameObjectsModelInfo,gObjPlayer"
       ]
+    },
+    {
+      "name": "iSaveCreateContinue",
+      "address": "0x80092834",
+      "size": 1288,
+      "target_sha256": "90405f61ac8d514d25aac6b6e6ac35fc9637b6593c24075c55fec7998bb5a685",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfByte_80116B24,gObjPlayer,SfNpcObjectiveState,gameObjectsInfo,generatorInfo,gExeTick,gLevData,gLevelGameObjCount,gGabeSector,gNPCGeneratorCount,SfContinueData,gSaveLevelData"
+      ]
+    },
+    {
+      "name": "SaveRestoreContinue",
+      "address": "0x80092D3C",
+      "size": 700,
+      "target_sha256": "5b4eb9ad3df2c7b0c8f598b4f11e6a22a203c52ec223a463e1ebe00e5bcd4c35",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,generatorInfo,gExeTick,gLevData,gLevelGameObjCount,gGabeSector,gNPCGeneratorCount,SfContinueData,gSaveLevelData"
+      ]
     }
   ],
   "external_functions": [
@@ -17964,12 +17988,6 @@
       "address": "0x800C777C",
       "status": "unverified dependency",
       "identity_evidence": "Prototype SIPHON.MAP name of the paired prototype DoSortHMD call target (main-b)"
-    },
-    {
-      "name": "iSaveCreateContinue",
-      "address": "0x80092834",
-      "status": "unverified dependency",
-      "identity_evidence": "SF2/SF3 SYPHON.MAP name of the static interrupt routine whose address SaveCreateContinue queues (no SIPHON.MAP entry) (main-b)"
     },
     {
       "name": "strcmp",
