@@ -17439,6 +17439,64 @@
       "forced_match": [
         "block_barrier"
       ]
+    },
+    {
+      "name": "sub_8006DDEC",
+      "address": "0x8006DDEC",
+      "size": 632,
+      "target_sha256": "721a64bfbbeda7a8abc806b1092d5929c2ce66f64b999fc8d921cf559431c987",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "forced_match": [
+        "shaping_local"
+      ]
+    },
+    {
+      "name": "sub_8003CED0",
+      "address": "0x8003CED0",
+      "size": 304,
+      "target_sha256": "8cd2676593f1061f91e9b1d4ca4b3be7378c9d58fbe11209b56755adf9b13087",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick"
+      ],
+      "forced_match": [
+        "shaping_local"
+      ]
+    },
+    {
+      "name": "sub_8001A7AC",
+      "address": "0x8001A7AC",
+      "size": 376,
+      "target_sha256": "1faebb4a41f16880be24de2f56b74ffa2ed5ac64f8dc753c8fa6444a248e4c4d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "forced_match": [
+        "shaping_local"
+      ]
+    },
+    {
+      "name": "sub_8003BE84",
+      "address": "0x8003BE84",
+      "size": 556,
+      "target_sha256": "b6c37396c8f63599b7c58d269f75182bc87fef4c0f805d775fe7c0677cad26a2",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick,gObjPlayer,SfByte_80116B7C"
+      ],
+      "forced_match": [
+        "shaping_local"
+      ]
     }
   ],
   "external_functions": [
@@ -19347,10 +19405,6 @@
     {
       "name": "sub_8004FD20",
       "address": "0x8004FD20"
-    },
-    {
-      "name": "sub_8001A7AC",
-      "address": "0x8001A7AC"
     },
     {
       "name": "sub_8001F1B8",
