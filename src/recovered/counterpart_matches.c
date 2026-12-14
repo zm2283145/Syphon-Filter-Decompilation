@@ -12542,7 +12542,7 @@ uint8_t PickupObjectTake(uint8_t manual)
     extern void StringMaxedAmmoMsg(char *buffer, int16_t item, uint8_t named, uint8_t plural);
     extern void SysPlayXA(int32_t track, int32_t a1, int32_t a2);
     extern void SysPostMessage(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h);
-    extern void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
+    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
     extern uint32_t TextStatusMessage(const char *text, int32_t duration);
     extern uint8_t sub_800454C4(int32_t weapon);
     extern void sub_8008B82C(char *buffer, int32_t count, int32_t item);

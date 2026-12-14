@@ -1,43 +1,8 @@
 /* Claude SF1 matcher B round 16 (2026-12-13): MAIN matches written from the US retail SCUS_942.40.
-   Rows here are clean C; a row with original_inline_asm keeps the original's inline asm statements (see the row). */
+   Rows here are clean C. */
 #include "sf/recovered.h"
 #ifdef _MSC_VER
 #pragma warning(disable: 4210) /* block-scope declarations */
-#endif
-
-/* 0x800DDC34: EGSDebugAssert (prototype SIPHON.MAP 0x800D7854, 144 B there). When halt is set: print the file/line report (and the message when given) and "Program Halted!", then call the installed handler D_801165D4 or execute break 0x80; afterwards print the report again when gEGSDebugFlag == 1. Each report is skipped by an original inline asm 'bgez $sp' test (the stack pointer is negative only on the debug unit), written as asm statements with a local label; the break is an inline .word. Retail parameter types are honest (uint8_t halt, const char *message): the shared prototype in sf/main_b.h was corrected to match (all callers pass constants). Owner ruling 2026-12-13: C with original inline asm (debug_assert_asm); see _wip/claude-match-ovl/ASM-EVIDENCE.md. PS1-only (MIPS asm). */
-#ifdef SF_PS1_MATCHING
-void EGSDebugAssert(uint8_t halt, const char *msg, const char *file, int32_t line)
-{
-    extern char SfText_8001397C[];
-    extern char SfText_801165D8[];
-    extern uint8_t gEGSDebugFlag;
-    extern void (*sfAssertCallback)(void) __asm__("D_801165D4");
-    extern int printf(const char *, ...);
-
-    if (halt) {
-        __asm__ ("bgez $29, 1f");
-        printf(SfText_8001397C, file, line);
-        if (msg != 0) {
-            printf(SfText_801165D8, msg);
-        }
-        printf("Program Halted!\n");
-        __asm__ ("1:");
-        if (sfAssertCallback != 0) {
-            sfAssertCallback();
-        } else {
-            __asm__(".word 0x0000200D");
-        }
-    }
-    __asm__ ("bgez $29, 1f");
-    if (gEGSDebugFlag == 1) {
-        printf(SfText_8001397C, file, line);
-        if (msg != 0) {
-            printf(SfText_801165D8, msg);
-        }
-    }
-    __asm__ ("1:");
-}
 #endif
 
 /* 0x80080930: TerrainUpdateActivation (prototype SIPHON.MAP 0x80080130, 3848 B there). Per frame: picks the player's sector (forced: the camera sector after clearing the face-collision counts; otherwise the sector with the most collision faces, with the runner-up taken when the player stands in its model box), deactivates the old neighbourhood (FindSectorInNewMap) and activates the new one, then walks the neighbour list activating/deactivating objects by fuzzy distance (every other object on alternate frames, remembering the sector anim on each object anim), faces billboard objects (flags 8/0x20) to the camera, and finally services the SH request list (add/delete display anims with the 6/5 messages and NPCActivationOK). Retail differences from the prototype: no sniper camera, no CheckStreamRequests, the object-anim sector store, the id range checks in the request loop, sub_80082724 when forced. Written from the reconstruction's terrain.c version with the SF3 port as reference; the neighbour walk is a for(;;) loop and the neighbour/activation sector anims are separate block locals (both visible in the retail register allocation). The never-set reset flag test is real retail code (move $2,$0; bnez). Clean C; block-scope struct types over the header globals (existing __asm__ view convention). PS1-only. */

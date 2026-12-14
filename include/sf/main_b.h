@@ -708,7 +708,7 @@ extern uint8_t sfDisplayInterruptListAddr[]; /* AUTHORED address-only alias of g
 void EGSDisplayCheckInterruptQueue(uint8_t force);
 extern uint8_t gControllerInfo[]; /* SF2/SF3 SYPHON.MAP name: 8 x 60-byte controller records */
 extern const char SfEgsdevSourceFile[]; /* AUTHORED: "s/egsdev.c" assert file string */
-void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
+void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
 int32_t EGSDeviceControllerRead(void *out_arg, uint32_t port);
 int32_t EGSDeviceControllerGetStatus(uint32_t port, uint8_t *status);
 extern const char SfEgsdispSourceFile[]; /* AUTHORED: "s/egsdisp.c" assert file string */

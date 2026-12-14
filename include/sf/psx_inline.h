@@ -67,4 +67,19 @@ static __inline int32_t sf_host_lzc(int32_t v)
     return n;
 }
 #endif
+/*
+ * Debug-assert stack test and break (owner ruling 2026-12-13, original_inline_asm "debug_assert_asm"):
+ * EGSDebugAssert tests the sign of the stack pointer with bgez $29 and halts with break 0x80 when no
+ * assert callback is set. Retail leaves the delay slot of each sp test an unfilled nop, which gcc fills
+ * from C, so the test was asm in the original; a break has no C form.
+ *   SF_SP_TEST_BGEZ(label)   bgez $29,label ; nop (the assembler fills the delay slot)
+ *   SF_SP_TEST_BLTZ(label)   bltz $29,label ; nop
+ *   SF_BREAK(code)           break code, written as its .word (maspsx rejects the two-field spelling)
+ * PS1-only; host builds never compile the routines that use them.
+ */
+#if defined(SF_PS1_MATCHING) || defined(__mips__)
+#define SF_SP_TEST_BGEZ(label) __asm__ volatile("bgez $29, %0" : : "i"(&&label))
+#define SF_SP_TEST_BLTZ(label) __asm__ volatile("bltz $29, %0" : : "i"(&&label))
+#define SF_BREAK(code) __asm__ volatile(".word %0" : : "i"(((code) << 6) | 0x0D))
+#endif
 #endif

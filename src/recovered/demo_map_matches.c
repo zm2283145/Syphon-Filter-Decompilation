@@ -18297,7 +18297,7 @@ void SfSysStateApply(int32_t state, int32_t push)
     extern int32_t EGSDisplayMalloc(int32_t size);
     extern void SysStall(char *overlay, int32_t mode, void (*callback)(void));
     extern void sub_80015CA0(void);
-    extern void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
+    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
 
     gSystemState = state;
     switch (state) {
