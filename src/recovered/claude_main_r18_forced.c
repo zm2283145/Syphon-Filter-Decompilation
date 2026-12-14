@@ -2166,4 +2166,78 @@ void InterfaceSetup(void)
 #undef SF_IS_OFF
 #undef SF_IS_SEMI
 }
+
+/* 0x8007E314: AnimateProcess, team g14 and UnfilteredSyphon animate.c.
+ * FORCED: scratch_call_asm for both pose calls, shaping_local pause and
+ * comparison snapshots, duplicate_alias and offset_arithmetic for the
+ * LOS output. The aim request begins at slot +12 and the point at +24. */
+void AnimateProcess(uint8_t paused)
+{
+    extern AnimSlot SfAnimateSlots[];
+    extern uint8_t SfAnimateAimRequests[];
+    extern uint8_t sub_8007DFD4(void *slot);
+    extern void sub_8007A49C(AnimSlot *slot);
+    extern void sub_8007F650(AnimSlot *slot);
+    extern void PlayerEdgeGrabWithLeftHand(uint8_t *gobj);
+    int32_t i;
+    AnimGobj *gobj;
+    uint8_t action;
+    int32_t p = paused;
+
+    i = 0;
+    do {
+        AnimSlot *slot = &SfAnimateSlots[i];
+        gobj = SfAnimateSlots[i].gobj;
+        if (!SfAnimateSlots[i].active)
+            continue;
+        if (SfAnimateSlots[i].aimRequest) {
+            if ((gobj->unk22 == 1 || gobj->unk22 == 2) && (gobj->anim->master->flags & 0x400000) &&
+                !(gobj->anim->flags & 0x10) && gobj->runtime) {
+                int32_t one = 1;
+                if (SfAnimateSlots[i].unk14 == one) {
+                    sfAn_LOSGetGobjLOSTestPoint((void *)SfAnimateSlots[i].aimPoint.vx,
+                        (AnimVec *)((uintptr_t)SfAnimateAimRequests + 12 + i * sizeof(AnimSlot)));
+                }
+                if (sub_8007DFD4(slot) == one) {
+                    if (SfAnimateSlots[i].mode == 0) {
+                        if (p && !(SfAnimateSlots[i].gobj->state->flags & 0x20000)) {
+                            sub_8007A49C(slot);
+                            if (gobj->state->action == 8)
+                                PlayerEdgeGrabWithLeftHand((uint8_t *)SfAnimateSlots[i].gobj);
+                        }
+                    } else {
+                        SfAnimateSlots[i].unk00 = paused;
+                        SF_SPAD_CALL1(sub_8007F650, slot);
+                    }
+                }
+            }
+        } else {
+            action = gobj->state->action;
+            if (action == 5 || action == 6 || action == 9)
+                goto timers;
+            if (SfAnimateSlots[i].mode == 0) {
+                if (p)
+                    sub_8007A49C(slot);
+            } else {
+                SfAnimateSlots[i].unk00 = paused;
+                SF_SPAD_CALL1(sub_8007F650, slot);
+            }
+        }
+timers:
+        if (p)
+            continue;
+        if (SfAnimateSlots[i].aimRequest > 0)
+            SfAnimateSlots[i].aimRequest--;
+        if (SfAnimateSlots[i].recoilTime > 0)
+            SfAnimateSlots[i].recoilTime--;
+        if (SfAnimateSlots[i].hitTime > 0)
+            SfAnimateSlots[i].hitTime--;
+        SfAnimateSlots[i].recoil = 0;
+        SfAnimateSlots[i].hit = 0;
+        if (SfAnimateSlots[i].aimRequest == 0 &&
+            (SfAnimateSlots[i].mode == 0 || (SfAnimateSlots[i].recoilTime == 0 && SfAnimateSlots[i].hitTime == 0))) {
+            SfAnimateSlots[i].active = 0;
+        }
+    } while (++i < ANIM_SLOT_MAX);
+}
 #endif

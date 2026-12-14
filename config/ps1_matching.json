@@ -18642,6 +18642,24 @@
         "shaping_local",
         "block_barrier"
       ]
+    },
+    {
+      "name": "AnimateProcess",
+      "address": "0x8007E314",
+      "size": 916,
+      "target_sha256": "65401ea3f7b6a1adc416473d231aee590e22f5cdf26dd9971ebfcd00e9627ee1",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfAnimateSlots"
+      ],
+      "forced_match": [
+        "scratch_call_asm",
+        "shaping_local",
+        "duplicate_alias",
+        "offset_arithmetic"
+      ]
     }
   ],
   "external_functions": [
@@ -19842,7 +19860,12 @@
     {
       "name": "sub_8007E314",
       "address": "0x8007E314",
-      "status": "Retail binding (SIPHON.MAP AnimateProcess); reference only, no matching credit."
+      "status": "Host movement call boundary. Alias of AnimateProcess; no additional credit."
+    },
+    {
+      "name": "sub_8007F650",
+      "address": "0x8007F650",
+      "status": "Pose helper called by AnimateProcess at 0x8007E4D8 and 0x8007E56C. Reference only; no matching credit."
     },
     {
       "name": "__main",

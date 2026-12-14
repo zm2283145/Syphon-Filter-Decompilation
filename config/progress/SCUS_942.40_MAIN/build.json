@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "c256187356dae52bab16de2dc713ebe687a65730f76264303279b3dad45e90e4",
+  "source_digest": "16b9828ae11ff3957f48ebd7fa529a21f8eeb09a652e3e3deede391a1589a696",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -25813,12 +25813,28 @@
       "compiled_size": 2656,
       "compiled_sha256": "e527a1c358739afa8fa101c3d9f41ce9ac9f21d547cc407c3cfc7684ed3bf4ae",
       "exact": true
+    },
+    {
+      "name": "AnimateProcess",
+      "source_path": "src/recovered/claude_main_r18_forced.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfAnimateSlots"
+      ],
+      "address": "0x8007E314",
+      "target_size": 916,
+      "compiled_size": 916,
+      "compiled_sha256": "65401ea3f7b6a1adc416473d231aee590e22f5cdf26dd9971ebfcd00e9627ee1",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "c256187356dae52bab16de2dc713ebe687a65730f76264303279b3dad45e90e4",
+    "source_digest": "16b9828ae11ff3957f48ebd7fa529a21f8eeb09a652e3e3deede391a1589a696",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

@@ -127,6 +127,14 @@ loop locals make its 2,656 bytes forced C. The setup views include the
 same meter origins, slide coordinates and zoom bars used by the update
 routines; no overlapping storage receives additional Data credit.
 
+`AnimateProcess` (`0x8007E314`) uses the team's `g14` and `game_batch20.c`
+with MrSapps/UnfilteredSyphon `8950f27`, `src/main/animate.c:AnimateProcess`.
+US retail adds a left-hand edge-grab update and changes the pause tests.
+The two `SF_SPAD_CALL1` invocations, local snapshots and indexed aim-request
+view make the 916 bytes forced C. The pose callee remains uncredited:
+`RotMatrixYXZ` writes only rotation, but `EGSFrameSetRotationMatrix` reads
+translation Y on the world-frame path.
+
 The MOVIE counterpart files use the same MrSapps/UnfilteredSyphon `8950f27`
 reference. `MovieOutCallback` continues Claude's retail draft at `0x8013DF00`.
 Its two empty compiler barriers keep the output-index read before the slice
