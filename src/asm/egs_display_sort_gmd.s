@@ -1,4 +1,4 @@
-# EGSDisplaySortGMD - retail SCUS_942.40 0x800CF0E4, 1220 bytes (SIPHON.MAP name EGSDisplaySortGMD (prototype 0x800C9560, right after EGSDisplayTMDOnScreen as here))
+# EGSDisplaySortGMD - retail SCUS_942.40 0x800CF0E4, 1224 bytes (SIPHON.MAP name EGSDisplaySortGMD (prototype 0x800C9560, right after EGSDisplayTMDOnScreen as here))
 #
 # Judged hand-written assembly: part of the hand-written GTE display module (the same module Syphon Filter 3 matched as
 # hand-written assembly). SF1 evidence (agents/_wip/integrator/asm/evid_sf1.py, calibrated over the C-matched SF1
@@ -334,4 +334,5 @@ EGSDisplaySortGMD:
 	lui	$at, 0x8011
 	sw	$t0, 25756($at)
 	j	.LEGSDisplaySortGMD_F53C
+	nop				# 0x800CF5A8: jump delay slot
 	.end	EGSDisplaySortGMD

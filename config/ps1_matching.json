@@ -966,9 +966,9 @@
     {
       "name": "iegsDisplay_800D5B50",
       "address": "0x800D5B50",
-      "size": 3596,
+      "size": 3600,
       "asm_source": "src/asm/iegs_display_800d5b50.s",
-      "target_sha256": "9c18102d165c024721efa752927cadbd1597088c5bfc0d7a2c64f6c573dcb1f1"
+      "target_sha256": "d6f76f6ea2bcfc1dbf2f1770a5cddb8ab0535a565dd656f53359268667ecda26"
     },
     {
       "name": "EGSDisplayPointColor",
@@ -994,9 +994,9 @@
     {
       "name": "EGSDisplaySortGMD",
       "address": "0x800CF0E4",
-      "size": 1220,
+      "size": 1224,
       "asm_source": "src/asm/egs_display_sort_gmd.s",
-      "target_sha256": "a2af22194402a0d065aefe28e32751fdaf74ad03859f4ae88ef66ab970f8132a"
+      "target_sha256": "ba469508bfae6f48c5c856130d169f57889d9a03f0d16c90b2306b51806b9937"
     },
     {
       "name": "EGSDisplaySectorLight",
@@ -20626,6 +20626,7 @@
   "main_data_inventory": "config/main_data.json",
   "overlay_data_inventory": "config/overlay_data.json",
   "sdk_function_manifest": "config/sdk_functions.json",
+  "movie_sdk": true,
   "text_data": [
     {
       "name": "gLOSFace",
@@ -20647,6 +20648,20 @@
       "size": 4,
       "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
       "evidence": "SIPHON.MAP label. LOSRotBoxV stores its ray pointer at 0x800772AC. The box-face helper loads it at 0x80077234 for the face-plane intersection call. This slot precedes the separate LOSRotBoxV entry at 0x80077278."
+    },
+    {
+      "name": "gEmergencyRA",
+      "address": "0x800C77D8",
+      "size": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "evidence": "SIPHON.MAP 0x800C289C, between EGSFrameUpdateHierarchy and EGSEmergencyBreak at the same offsets as retail. EGSEmergencyBreak reloads ra from this word at 0x800C77E8."
+    },
+    {
+      "name": "gSortInfo",
+      "address": "0x800D304C",
+      "size": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "evidence": "SIPHON.MAP 0x800CD2F8 between EGSDisplayFindAnimBoneVertexNearAndFacing and SortDamage. EGSDisplayMalloc stores the allocation pointer at 0x800CB044; EGSDisplaySortHMD loads it at 0x800D1D24 and 0x800D1F08."
     },
     {
       "name": "lowColor",

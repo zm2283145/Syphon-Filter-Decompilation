@@ -15,13 +15,17 @@ its published history is preserved.
 
 The `core` category of `SCUS_942.40_MAIN` covers the supplied retail executable's main core
 `.text`, from `0x8001457C` to `0x801028A4` exclusive (975,656 bytes), minus
-the embedded HOG archive and 96 bytes of inline data, leaving 817,760 code bytes. Unknown code ranges remain in this
+the embedded HOG archive and 104 bytes of inline data, leaving 817,752 code bytes. Unknown code ranges remain in this
 category's denominator. Startup before this core
 and main-executable data remain outside it. This is not whole-game completion.
 Boundary evidence and hashes are in `config/ps1_matching.json`.
 
 The primary US 1.0 report includes `overlays` and 18 individual
-`overlay_*` categories, each with independent Code/Data measures. Mission-bank
+`overlay_*` bank categories, each with independent Code/Data measures. The
+additional `overlay_sdk` category labels 11,376 bytes of linked PsyQ 4.3
+objects already counted in MOVIE and `overlays`. The US 1.0 game-source
+ledger remains at 191,372 bytes. The combined 202,748/203,660 Code bytes
+exclude END alignment and leave the 912-byte decoder unmatched. Mission-bank
 categories are explicitly partial supported scopes; their unknown complements
 remain excluded and documented. See [overlay scope inventory](OVERLAY_SCOPES.md).
 The seven supplemental CI artifacts, including the US v1.1 identity alias,
@@ -142,6 +146,13 @@ the face helper reads. The 376 bytes between the slots, starting at `0x800770F8`
 are hand-written assembly. Each word has zero matched data bytes. The regional
 builds retain their own scope definitions.
 
+Two more US words are unmatched Data, not alignment fill. The prototype map
+places `gEmergencyRA` at `0x800C289C` and `gSortInfo` at `0x800CD2F8`, each
+between the same two functions as in retail. `EGSEmergencyBreak` reloads
+`ra` from `0x800C77D8` at `0x800C77E8`. `EGSDisplayMalloc` stores the
+allocation pointer at `0x800D304C` and `EGSDisplaySortHMD` reads it twice.
+Neither change adds matched bytes or functions.
+
 An additional 84 bytes at `0x800D37A8–0x800D37FC` match the prototype display
 data block at `0x800CDAAC–0x800CDB00`. The old provisional function label
 came from that exact byte match. The retail routine ends with a return and
@@ -170,7 +181,7 @@ table is the eleven-entry MENU switch at `0x8013DDCC` in `D_MENU_8013DD90`.
 * `main_data` - the retail executable's initialized data: `.rdata`
   `0x80010000`-`0x8001457C` (17,788 bytes: strings, switch tables, constants),
   `.data` `0x801028A4`-`0x80115C68` (78,788 bytes) and `.sdata`
-  `0x80115C68`-`0x80116628` (2,496 bytes), 99,072 section bytes, plus the 96 text-section bytes above. Boundaries come
+  `0x80115C68`-`0x80116628` (2,496 bytes), 99,072 section bytes, plus the 104 text-section bytes above. Boundaries come
   from the core code end, the startup `gp` and the range `__SN_ENTRY_POINT`
   clears, cross-checked against the prototype map's section table. `.sbss`/`.bss`
   (zero-filled) and the overlay/asset-hog area after `0x8013D630` are listed as
@@ -201,6 +212,11 @@ table is the eleven-entry MENU switch at `0x8013DDCC` in `D_MENU_8013DD90`.
   `config/ps1_matching.json`). Like `sdk` it is a second category on core units,
   so each matched byte counts once in `core`. The commit hook allows `.s` files
   only directly under `src/asm/`.
+
+The final jumps in `EGSDisplaySortGMD` and `iegsDisplay_800D5B50` return
+from out-of-line paths to their own epilogues. Their `nop` delay slots at
+`0x800CF5A8` and `0x800D695C` execute before the jumps take effect. They
+belong to those assembly routines, not padding or separate functions.
 
 To count all reconstructed C, sum the sizes of verified MAIN function slots
 without an `asm_source` entry in the [matching configuration](../config/ps1_matching.json).

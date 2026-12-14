@@ -324,6 +324,19 @@ def test_actual_report_cannot_promote_unknown_code_or_drop_denominator():
         check_report(wrong_census, config, ledger)
 
 
+def test_movie_sdk_credit_needs_the_ledger_and_its_separate_category():
+    directory = ROOT / 'config/progress/SCUS_942.40_MAIN'
+    report = json.loads((directory / 'report.json').read_text())
+    ledger = json.loads((directory / 'build.json').read_text())
+    config = read_config(ROOT / 'config/ps1_matching.json')
+    with pytest.raises(ValueError, match='MOVIE SDK ledger'):
+        check_report(report, config, dict(ledger, movie_sdk=ledger['movie_sdk'][:-1]))
+    service = next(u for u in report['units'] if u['name'].endswith('/PsyQ_LIBCARD_C171'))
+    service['metadata']['progress_categories'].remove('overlay_sdk')
+    with pytest.raises(ValueError, match='completion/category'):
+        check_report(report, config, ledger)
+
+
 def test_build_tool_edits_invalidate_report_but_python_cache_does_not(tmp_path):
     tools = tmp_path / 'tools'
     tools.mkdir()

@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "bb985dab0a533de6efa113b30f1204e06591164cff8e52e7c77bcf77c8ca7e23",
+  "source_digest": "5707abc6270d7ac53b0e788f6367b1f76428ed4f914ba2ffaa885b3fa7d7b8c9",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -1482,9 +1482,9 @@
         "-no-pad-sections"
       ],
       "address": "0x800D5B50",
-      "target_size": 3596,
-      "compiled_size": 3596,
-      "compiled_sha256": "9c18102d165c024721efa752927cadbd1597088c5bfc0d7a2c64f6c573dcb1f1",
+      "target_size": 3600,
+      "compiled_size": 3600,
+      "compiled_sha256": "d6f76f6ea2bcfc1dbf2f1770a5cddb8ab0535a565dd656f53359268667ecda26",
       "exact": true,
       "hand_written_assembly": true
     },
@@ -1554,9 +1554,9 @@
         "-no-pad-sections"
       ],
       "address": "0x800CF0E4",
-      "target_size": 1220,
-      "compiled_size": 1220,
-      "compiled_sha256": "a2af22194402a0d065aefe28e32751fdaf74ad03859f4ae88ef66ab970f8132a",
+      "target_size": 1224,
+      "compiled_size": 1224,
+      "compiled_sha256": "ba469508bfae6f48c5c856130d169f57889d9a03f0d16c90b2306b51806b9937",
       "exact": true,
       "hand_written_assembly": true
     },
@@ -25904,7 +25904,7 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "bb985dab0a533de6efa113b30f1204e06591164cff8e52e7c77bcf77c8ca7e23",
+    "source_digest": "5707abc6270d7ac53b0e788f6367b1f76428ed4f914ba2ffaa885b3fa7d7b8c9",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
@@ -61217,8 +61217,8 @@
       },
       "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
       "worker": {
-        "overlay_matching.py": "b5376a938af87bccc9c249fe0d37d80d8c10e0d3f9907f32b8993c8643123cf2",
-        "matching.py": "0275dbb28baaa19ae44a0366d3a2ac46dfbb00bceedcb0f5a224786ae835d49f",
+        "overlay_matching.py": "f5a27ca2ad0b2ea6b5dc154d7d3d7c2820c1b9aaf2f719936435291a4c2e0013",
+        "matching.py": "d40ee380a01622513edd9860f8f6e6a13a99c0f13c9cb57bd37decd9825e6545",
         "matching_cache.py": "2fe72a14c102cabbc36b9fd018f8c54592f9752682d3e45a592bedaf21853fca",
         "elf32.py": "9d7b9609bd332f61aceaf1bcf42b4a312b2a4837a5723bc0848b96f3820b9b2c",
         "maspsx_adapter.py": "6e98d42eb0b3123f8e24cb44ed6806116be1d2b276932734d25b60e5852dab11"
@@ -99220,6 +99220,120 @@
     ],
     "complete": true
   },
+  "movie_sdk": [
+    {
+      "name": "PsyQ_LIBPRESS_LIBPRESS",
+      "module": "LIBPRESS:LIBPRESS",
+      "address": "0x8013E9D0",
+      "size": 1680,
+      "target_sha256": "eb6350a4d0bc263804a95a78f9051aa6f99789d8badfb1881002ea1a2eb3670c"
+    },
+    {
+      "name": "PsyQ_LIBPRESS_BUILD",
+      "module": "LIBPRESS:BUILD",
+      "address": "0x8013F060",
+      "size": 240,
+      "target_sha256": "518dcb01899a77bad21906b97c5a43238421535e879c973119645fe243a1ea93"
+    },
+    {
+      "name": "PsyQ_LIBMCRD_LIBMCRD",
+      "module": "LIBMCRD:LIBMCRD",
+      "address": "0x8013F4E0",
+      "size": 6512,
+      "target_sha256": "c8a544ebc61dbd0354737486e19b7fd6c218d737e4335569487c4698a5816af9"
+    },
+    {
+      "name": "PsyQ_LIBCARD_C171",
+      "module": "LIBCARD:C171",
+      "address": "0x80140E50",
+      "size": 16,
+      "target_sha256": "11dcfe43209fc9bb5923bffe17270c11ea219ad0e3451eab2b6a33aa4ac963f7"
+    },
+    {
+      "name": "PsyQ_LIBCARD_C172",
+      "module": "LIBCARD:C172",
+      "address": "0x80140E60",
+      "size": 16,
+      "target_sha256": "a08dc303c2f49e952b8fea94de48c9c9394ad5224d2bed02f3eca73eda4b7dba"
+    },
+    {
+      "name": "PsyQ_LIBCARD_A78",
+      "module": "LIBCARD:A78",
+      "address": "0x80140E70",
+      "size": 16,
+      "target_sha256": "200c4646072657a6bdc483f97e42a6060cfaf179a8cf487de3f834512a6a04d6"
+    },
+    {
+      "name": "PsyQ_LIBCARD_A80",
+      "module": "LIBCARD:A80",
+      "address": "0x80140E80",
+      "size": 16,
+      "target_sha256": "9899f3f1d62d45d7ff9083fb267aadebc5f91b0e45585f77c63c0354d134829d"
+    },
+    {
+      "name": "PsyQ_LIBCARD_CARD",
+      "module": "LIBCARD:CARD",
+      "address": "0x80140E90",
+      "size": 64,
+      "target_sha256": "43b66c70b2cf08fb1c688e2ddcb6036f4d06b0a5ddbeaa7e154cfcd37a0685a0"
+    },
+    {
+      "name": "PsyQ_LIBMCRD_USERFUNC",
+      "module": "LIBMCRD:USERFUNC",
+      "address": "0x80140ED0",
+      "size": 272,
+      "target_sha256": "d3db888d8b3464f3903f4f593dcb95bb329983e3247061818eabfc9c8eee221d"
+    },
+    {
+      "name": "PsyQ_LIBMCRD_BIOS",
+      "module": "LIBMCRD:BIOS",
+      "address": "0x80140FE0",
+      "size": 1712,
+      "target_sha256": "228119735901ccc47899e3d52dbb81dc24686d40bc473ecc9871ceac040f13ab"
+    },
+    {
+      "name": "PsyQ_LIBCARD_INIT",
+      "module": "LIBCARD:INIT",
+      "address": "0x80141690",
+      "size": 208,
+      "target_sha256": "d0aa4ae96aa286d5b94f4624ac23ee55a8745ec03f3fc52142fd4eaae4fa3f39"
+    },
+    {
+      "name": "PsyQ_LIBCARD_A74",
+      "module": "LIBCARD:A74",
+      "address": "0x80141760",
+      "size": 16,
+      "target_sha256": "7cfd68eefaba92fdc3389626a5aa4ef88237b50ad00d42c9a2ae8f28d70f1333"
+    },
+    {
+      "name": "PsyQ_LIBCARD_A75",
+      "module": "LIBCARD:A75",
+      "address": "0x80141770",
+      "size": 16,
+      "target_sha256": "3201dbd265d1f569cf4baf14ae09238125f26cc61e03ebfe31e51f5faf83600d"
+    },
+    {
+      "name": "PsyQ_LIBCARD_A76",
+      "module": "LIBCARD:A76",
+      "address": "0x80141780",
+      "size": 16,
+      "target_sha256": "dc68b38cc61ea46be7fd2afa6debf2528cfbc6fd5b9ec83e656fe9279c58a244"
+    },
+    {
+      "name": "PsyQ_LIBCARD_PATCH",
+      "module": "LIBCARD:PATCH",
+      "address": "0x80141790",
+      "size": 464,
+      "target_sha256": "61819d4384cbd886e4edc41ad996a1043a07e36135ae8a6d4bfd1dfed6c8ef87"
+    },
+    {
+      "name": "PsyQ_LIBCARD_END",
+      "module": "LIBCARD:END",
+      "address": "0x80141960",
+      "size": 112,
+      "target_sha256": "013837822ac990a073a84356a55ac29e4be2214939ece2d9d3a3739f5b74bc6d"
+    }
+  ],
   "sdk_functions": [
     {
       "name": "PClseek",

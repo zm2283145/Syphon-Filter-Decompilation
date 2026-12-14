@@ -1,6 +1,6 @@
 # EGSDisplayFindAnimBoneVertexNearAndFacing - retail SCUS_942.40 0x800D2DD4, 632 bytes (SIPHON.MAP name EGSDisplayFindAnimBoneVertexNearAndFacing)
 #
-# Ported from the Syphon Filter 3 match (egs_display_find_anim_bone_vertex_near_and_facing.s); SF1 differs only in two data addresses (gEGSIdentityMatrix and the light record); the word after it (0x800D304C) is alignment padding.
+# Ported from the Syphon Filter 3 match (egs_display_find_anim_bone_vertex_near_and_facing.s); SF1 differs only in two data addresses (gEGSIdentityMatrix and the light record); the word after it (0x800D304C) is gSortInfo.
 # Judged hand-written assembly: s-registers saved in s1..s7,s0,ra,fp order, raw cop2 commands with pipeline nops; gcc 2.7.2 cannot emit cop2 code and never lays frames out this way.
 # SF1 evidence (agents/_wip/integrator/asm/evid_sf1.py, calibrated over the C-matched SF1 functions): trap=11@0x800D2E74,0x800D2ED4,0x800D2EF0,0x800D2F7C|at_arith=2@0x800D2E00,0x800D2FDC|bgez0=0|t-no-v1=False|addi_sp=0|gte=23|calls=4|frame=True|nonABI_inputs=[]|first=addiu $29,$29,-80
 # Matched as an assembly source file (user decision 2026-12-03 10:44, second).

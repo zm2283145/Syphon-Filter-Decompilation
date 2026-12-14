@@ -7,11 +7,13 @@ Unknown banks/programs remain pending and do not create empty categories.
 import copy
 import hashlib
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
 
 from embedded_assets import core_code_size
 from overlay_report_elf import placeholder_name, write_scope_elf
+from verify_movie_sdk import link_movie, manifest as movie_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 HASH = re.compile(r'[0-9a-f]{64}\Z')
@@ -162,12 +164,14 @@ def scope_provenance(config, root=ROOT):
 ASM_CATEGORY = dict(id='main_asm', name='Main executable: hand-written assembly')
 
 
-def progress_categories(scopes, data_spec=None, asm=False):
+def progress_categories(scopes, data_spec=None, asm=False, movie_sdk=False):
     from main_data import categories as data_categories
     categories = [dict(id='core', name='Main executable')] + ([ASM_CATEGORY] if asm else [])
     if scopes:
         categories.append(dict(id='overlays', name='Supported overlays'))
         categories.extend(dict(id=scope['category_id'], name=scope['name']) for scope in scopes)
+        if movie_sdk:
+            categories.append(dict(id='overlay_sdk', name='Supported overlays: linked PsyQ SDK'))
     return categories + data_categories(data_spec)
 
 
@@ -183,6 +187,13 @@ def range_units(scopes):
                                   size=integer(region['size']), symbol=placeholder_name(scope['id'], kind, index),
                                   objects=region.get('objects', [])))
     return units
+
+
+def overlay_categories(unit):
+    categories = ['overlays', unit['category']]
+    if unit.get('function', {}).get('sdk_module'):
+        categories.append('overlay_sdk')
+    return categories
 
 
 def build_report_units(config, build, root=ROOT, overlay_ledger=None, overlay_data_ledger=None):
@@ -205,7 +216,12 @@ def build_report_units(config, build, root=ROOT, overlay_ledger=None, overlay_da
         if hashlib.sha256(raw).hexdigest() != scope['file_sha256']:
             raise ValueError('Overlay changed during report generation')
         payloads[scope['id']] = raw
-    for unit in split_range_units(scopes, matching):
+    sdk = movie_manifest(config)
+    units = split_range_units(scopes, matching, sdk)
+    if sdk:
+        lib_dir = Path(os.environ.get('SF_PSYQ_LIB', root / '../../sdk/4.3/LIB'))
+        linked = link_movie(config, payloads['MOVIE'], lib_dir, root)
+    for unit in units:
         start, count = unit['file_offset'], unit['size']
         target = build.joinpath(*PurePosixPath(unit['name']).parts).with_suffix('.elf')
         if not target.resolve().is_relative_to((root / 'local').resolve()):
@@ -220,8 +236,16 @@ def build_report_units(config, build, root=ROOT, overlay_ledger=None, overlay_da
             write_scope_elf(target, [(section, unit['address'], content, unit['kind'])], unit['bank'], [unit['index']])
         record = dict(name=unit['name'], target_path=target.relative_to(root).as_posix(),
                       metadata=dict(source_path=unit['source_path'], complete=False,
-                                    progress_categories=['overlays', unit['category']]))
-        if unit['recovered'] and unit['kind'] == 'data':
+                                    progress_categories=overlay_categories(unit)))
+        sdk_module = unit.get('function', {}).get('sdk_module')
+        if sdk_module:
+            compiled = linked[sdk_module]
+            if compiled != content:
+                raise ValueError('Linked MOVIE SDK base differs from target: ' + unit['name'])
+            base = target.with_name(target.stem + '.base.elf')
+            write_text_elf(base, compiled, unit['address'], unit['symbol'])
+            record['base_path'] = base.relative_to(root).as_posix()
+        elif unit['recovered'] and unit['kind'] == 'data':
             compiled = b''
             for name in unit['objects']:
                 row = exact_data.get(name)
@@ -261,10 +285,13 @@ def check_scoped_report(report, config, root, core_units, core_slots, exact_name
     exact_data = verified_objects(overlay_data_spec, overlay_data_ledger) if overlay_data_spec is not None else {}
     matching = load_matching(config, root)
     verified = load_ledger(config, root, overlay_ledger)
-    expected = {unit['name']: unit for unit in split_range_units(scopes, matching)}
+    sdk = movie_manifest(config)
+    expected = {unit['name']: unit for unit in split_range_units(scopes, matching, sdk)}
     overlay_data_matched = 0
     overlay_matched = sum(r['size'] for r in verified['functions']) if verified else 0
     overlay_matched_functions = len(verified['functions']) if verified else 0
+    overlay_matched += sum(row['size'] for row in sdk)
+    overlay_matched_functions += len(sdk)
     extra = [unit for unit in report['units'] if unit['name'].startswith('overlays/')]
     if len(core_units) + len(extra) + len(data_units) != len(report['units']):
         raise ValueError('Objdiff report has units outside the core, overlay and main data scopes')
@@ -275,7 +302,7 @@ def check_scoped_report(report, config, root, core_units, core_slots, exact_name
         measures = unit.get('measures', {})
         if (unit.get('metadata', {}).get('complete') is not False
                 or unit['metadata'].get('source_path') != spec['source_path']
-                or unit['metadata'].get('progress_categories') != ['overlays', spec['category']]):
+                or unit['metadata'].get('progress_categories') != overlay_categories(spec)):
             raise ValueError('Unknown overlay unit has invalid completion/category metadata')
         code, data = (spec['size'], 0) if spec['kind'] == 'code' else (0, spec['size'])
         if int(measures.get('total_code', 0)) != code or int(measures.get('total_data', 0)) != data:
@@ -322,7 +349,7 @@ def check_scoped_report(report, config, root, core_units, core_slots, exact_name
         return  # Legacy synthetic configurations remain usable without categories.
     categories = report.get('categories', [])
     asm = {fn['name'] for fn in config['functions'] if fn.get('asm_source')}
-    identities = progress_categories(scopes, data_spec, asm=bool(asm))
+    identities = progress_categories(scopes, data_spec, asm=bool(asm), movie_sdk=bool(sdk))
     if len(categories) != len(identities) or {c['id'] for c in categories} != {c['id'] for c in identities}:
         raise ValueError('Objdiff categories differ from supported nonempty scopes')
     sizes = {s['name']: s['size'] for s in core_slots}

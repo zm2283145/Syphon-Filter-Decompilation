@@ -367,11 +367,20 @@ def matching_provenance(config, root=ROOT):
                 preprocessor_defines=config.get('preprocessor_defines', []), units=units)
 
 
-def split_range_units(scopes, units):
+def split_range_units(scopes, units, movie_sdk=()):
     """Known whole functions plus explicit unknown gaps; never padding credit."""
     from overlay_scopes import range_units
     originals = range_units(scopes)
     functions_by_unit = {u['id']: u['functions'] for u in units}
+    if any('sdk_module' in fn for rows in functions_by_unit.values() for fn in rows):
+        raise ValueError('Game source cannot claim an SDK module')
+    if movie_sdk:
+        from verify_movie_sdk import validate_scope
+        scope, = (s for s in scopes if s['id'] == 'MOVIE')
+        movie, = (u for u in units if u['id'] == 'MOVIE')
+        validate_scope(movie_sdk, scope, movie)
+        functions_by_unit['MOVIE'] = movie['functions'] + [
+            dict(row, native_source='tools/verify_movie_sdk.py', sdk_module=row['module']) for row in movie_sdk]
     result = []
     for region in originals:
         if region['kind'] == 'data' and region.get('objects'):

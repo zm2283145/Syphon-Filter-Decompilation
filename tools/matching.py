@@ -22,6 +22,7 @@ from organize_xport import functions
 from overlay_scopes import build_report_units, check_scoped_report, progress_categories
 from main_data import build_data_units, core_split_points, core_unit_categories, load_main_data
 from sdk_functions import build_sdk_bases, load_sdk_functions
+from verify_movie_sdk import manifest as movie_manifest
 from embedded_assets import core_code_size, embedded_asset_ranges, noncode_ranges, verify_embedded_assets
 from matching_cache import cache_key, remember, reusable, tool_fingerprints
 
@@ -480,6 +481,9 @@ def compile_slots(config, use_cache=True):
     overlay = compile_matching(config, build, use_cache=use_cache)
     if overlay is not None:
         ledger['overlay_matching'] = overlay
+    movie_sdk = movie_manifest(config)
+    if movie_sdk:
+        ledger['movie_sdk'] = movie_sdk
     sdk = load_sdk_functions(config)
     if sdk:
         # Library-object credit is verified locally against the SDK files (generate);
@@ -515,6 +519,8 @@ def check_report(report, config, ledger, root=None):
                            or int(status.get('compiled_address', '0'), 16) != int(spec['address'], 16)
                            for spec, status in zip(specs, statuses))):
                 raise ValueError('Matching code lacks verified compiler-generated read-only data')
+    if ledger.get('movie_sdk', []) != movie_manifest(config):
+        raise ValueError('MOVIE SDK ledger differs from the committed manifest')
     sdk_rows = ledger.get('sdk_functions', [])
     manifest = load_sdk_functions(config, root)
     if [(r['name'], r['address'], r['target_size'], r['target_sha256']) for r in sdk_rows] != \
@@ -590,7 +596,8 @@ def generate(config, ledger, objdiff, executable):
         units.extend(build_data_units(data_spec, image, build / 'main_data', ROOT, ledger.get('main_data')))
     # This generated root config is ignored; it opens directly in the objdiff UI.
     project = dict(build_target=False, build_base=False, units=units,
-                   progress_categories=progress_categories(overlay_scopes, data_spec, asm=bool(asm_names(config))))
+                   progress_categories=progress_categories(overlay_scopes, data_spec, asm=bool(asm_names(config)),
+                                                           movie_sdk=bool(ledger.get('movie_sdk'))))
     if config['version'] == 'SCUS_942.40_MAIN':
         write_json(ROOT / 'objdiff.json', project)
     # Each version owns its project file as well as its linked objects.
@@ -606,9 +613,12 @@ def generate(config, ledger, objdiff, executable):
     # Stage the actual CLI output, never a hand-computed substitute.
     subprocess.run([sys.executable, 'tools/bytematch.py', '--version', config['version'], '--stage-report', str(report_path)], check=True, cwd=ROOT)
     core_matched = sum(row['target_size'] for row in ledger['functions'] if row['exact'])
+    core_matched += sum(row['target_size'] for row in ledger.get('sdk_functions', []))
     overlay_matched = sum(row['size'] for row in ledger.get('overlay_matching', {}).get('functions', []))
+    overlay_sdk = sum(row['size'] for row in ledger.get('movie_sdk', []))
     print(f"Exact main code: {core_matched} / {core_code_size(config)} bytes; "
-          f"exact overlay code: {overlay_matched} bytes in separate Code/Data categories.")
+          f"exact overlay code: {overlay_matched + overlay_sdk} bytes "
+          f"({overlay_matched} game, {overlay_sdk} SDK).")
 
 
 def main():

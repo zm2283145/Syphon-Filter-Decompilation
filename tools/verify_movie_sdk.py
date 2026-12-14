@@ -30,7 +30,7 @@ MODULES = (
     ('LIBCARD', 'END', 0x80141960, {'.bss': 0x80142B34}),
 )
 
-# Call destinations only. No credit for short wrappers or extra MAIN entries.
+# Import bindings alone never establish credit.
 IMPORTS = {
     'VSyncCallbacks': 0x800E4248, '_bu_init': 0x80102444, 'ReadInitPadFlag': 0x80102460,
     '_card_info': 0x80140E50, '_card_load': 0x80140E60, '_card_write': 0x80140E70,
@@ -41,15 +41,59 @@ CARD_SERVICES = {
     'C171': '_card_info', 'C172': '_card_load', 'A78': '_card_write', 'A80': '_new_card',
     'A74': 'InitCARD2', 'A75': 'StartCARD2', 'A76': 'StopCARD2',
 }
+SERVICE_CALLS = {
+    'C171': ('LIBMCRD:LIBMCRD', 428), 'C172': ('LIBMCRD:LIBMCRD', 1156),
+    'A78': ('LIBMCRD:LIBMCRD', 6148), 'A80': ('LIBMCRD:LIBMCRD', 6132),
+    'A74': ('LIBCARD:INIT', 52), 'A75': ('LIBCARD:INIT', 124), 'A76': ('LIBCARD:INIT', 172),
+}
+
+# Supported text only. The final 16 bytes of END are verified but not Code.
+MOVIE_SHA256 = 'cea353514219ffa9784215af6cb2cda7cbd3e0f9acc68ac1930a6b935aa531ab'
+TEXT = {
+    'LIBPRESS:LIBPRESS': (1680, 'eb6350a4d0bc263804a95a78f9051aa6f99789d8badfb1881002ea1a2eb3670c'),
+    'LIBPRESS:BUILD': (240, '518dcb01899a77bad21906b97c5a43238421535e879c973119645fe243a1ea93'),
+    'LIBMCRD:LIBMCRD': (6512, 'c8a544ebc61dbd0354737486e19b7fd6c218d737e4335569487c4698a5816af9'),
+    'LIBCARD:C171': (16, '11dcfe43209fc9bb5923bffe17270c11ea219ad0e3451eab2b6a33aa4ac963f7'),
+    'LIBCARD:C172': (16, 'a08dc303c2f49e952b8fea94de48c9c9394ad5224d2bed02f3eca73eda4b7dba'),
+    'LIBCARD:A78': (16, '200c4646072657a6bdc483f97e42a6060cfaf179a8cf487de3f834512a6a04d6'),
+    'LIBCARD:A80': (16, '9899f3f1d62d45d7ff9083fb267aadebc5f91b0e45585f77c63c0354d134829d'),
+    'LIBCARD:CARD': (64, '43b66c70b2cf08fb1c688e2ddcb6036f4d06b0a5ddbeaa7e154cfcd37a0685a0'),
+    'LIBMCRD:USERFUNC': (272, 'd3db888d8b3464f3903f4f593dcb95bb329983e3247061818eabfc9c8eee221d'),
+    'LIBMCRD:BIOS': (1712, '228119735901ccc47899e3d52dbb81dc24686d40bc473ecc9871ceac040f13ab'),
+    'LIBCARD:INIT': (208, 'd0aa4ae96aa286d5b94f4624ac23ee55a8745ec03f3fc52142fd4eaae4fa3f39'),
+    'LIBCARD:A74': (16, '7cfd68eefaba92fdc3389626a5aa4ef88237b50ad00d42c9a2ae8f28d70f1333'),
+    'LIBCARD:A75': (16, '3201dbd265d1f569cf4baf14ae09238125f26cc61e03ebfe31e51f5faf83600d'),
+    'LIBCARD:A76': (16, 'dc68b38cc61ea46be7fd2afa6debf2528cfbc6fd5b9ec83e656fe9279c58a244'),
+    'LIBCARD:PATCH': (464, '61819d4384cbd886e4edc41ad996a1043a07e36135ae8a6d4bfd1dfed6c8ef87'),
+    'LIBCARD:END': (112, '013837822ac990a073a84356a55ac29e4be2214939ece2d9d3a3739f5b74bc6d'),
+}
 
 
-def verify_service(raw, base, obj, symbol, address, references):
+def manifest(config):
+    if 'movie_sdk' not in config:
+        return []
+    if config['movie_sdk'] is not True or config['version'] != 'SCUS_942.40_MAIN':
+        raise ValueError('MOVIE SDK proof is US 1.0 only')
+    addresses = {f'{lib}:{module}': address for lib, module, address, _ in MODULES}
+    addresses.update({f'LIBCARD:{m}': IMPORTS[s] for m, s in CARD_SERVICES.items()})
+    if addresses.keys() != TEXT.keys() or CARD_SERVICES.keys() != SERVICE_CALLS.keys():
+        raise ValueError('Incomplete MOVIE SDK manifest')
+    return [dict(name='PsyQ_' + key.replace(':', '_'), module=key, address=f'0x{addresses[key]:08X}',
+                 size=size, target_sha256=digest) for key, (size, digest) in TEXT.items()]
+
+
+def verify_service(raw, base, obj, module, references):
+    if module not in CARD_SERVICES:
+        raise ValueError(f'Unapproved MOVIE service: {module}')
+    symbol = CARD_SERVICES[module]
+    address = IMPORTS[symbol]
     text, = (s for s in obj.sections.values() if s.name == '.text')
     offset = address - base
-    if (symbol not in references or (symbol, text.id, 0) not in obj.xdefs.values()
+    if ((*SERVICE_CALLS[module], symbol) not in references or (symbol, text.id, 0) not in obj.xdefs.values()
             or text.patches or len(text.data) != 16 or offset < 0
-            or raw[offset:offset + 16] != text.data or raw.count(text.data) != 1):
+            or raw.find(text.data) != offset or raw.rfind(text.data) != offset):
         raise ValueError(f'Unconfirmed MOVIE service binding: {symbol}')
+    return bytes(text.data)
 
 
 def resolve(expr, obj, bases, symbols):
@@ -91,35 +135,29 @@ def link(obj, section, bases, symbols):
     return out
 
 
+def service_spans():
+    return {(IMPORTS[s], IMPORTS[s] + 16, 'LIBCARD:' + m) for m, s in CARD_SERVICES.items()}
+
+
 def scoped_bytes(spans, code, functions):
     if library_rows(functions, spans):
         raise ValueError('MOVIE SDK overlaps game source')
     total = 0
     previous = 0
     for start, end, name in spans:
-        if start < previous or end - start < MIN_MODULE:
+        if start < previous or (end - start < MIN_MODULE and (start, end, name) not in service_spans()):
             raise ValueError(f'Overlapping or short MOVIE module: {name}')
         total += max(0, min(end, code[1]) - max(start, code[0]))
         previous = end
     return total
 
 
-def verify(lib_dir):
-    config = json.loads((ROOT / 'config/ps1_matching.json').read_text())
-    scopes = json.loads((ROOT / 'config/overlay_scopes.json').read_text())['versions'][config['version']]
-    scope = next(s for s in scopes if s['id'] == 'MOVIE')
-    inventory = load_inventory(config['overlay_matching_inventory'], ROOT)
-    movie = next(m for m in inventory['versions'][config['version']] if m['id'] == 'MOVIE')
-    raw = (ROOT / scope['input']).read_bytes()
-    if (hashlib.sha256(raw).hexdigest() != scope['file_sha256']
-            or scope['file_sha256'] != movie['file_sha256']
-            or int(scope['load_address'], 16) != int(movie['load_address'], 16)):
+def link_movie(config, raw, lib_dir, root=ROOT):
+    if hashlib.sha256(raw).hexdigest() != MOVIE_SHA256:
         raise ValueError('Wrong US MOVIE bank')
-    base = int(scope['load_address'], 16)
-    region, = scope['code']
-    start = base + region['file_offset']
+    base = 0x8013D630
     symbols = dict(IMPORTS)
-    for row in load_sdk_functions(config):
+    for row in load_sdk_functions(config, root):
         address = int(row['address'], 16)
         if symbols.setdefault(row['symbol'], address) != address:
             raise ValueError(f"Conflicting MAIN binding: {row['symbol']}")
@@ -138,7 +176,7 @@ def verify(lib_dir):
                     raise ValueError(f'Duplicate SDK export: {symbol}')
                 symbols[symbol] = address + offset
 
-    spans = []
+    texts = {}
     references = set()
     for archive, name, address, bindings in MODULES:
         obj = objects[archive, name]
@@ -151,15 +189,34 @@ def verify(lib_dir):
             if offset < 0 or linked != raw[offset:offset + len(linked)]:
                 raise ValueError(f'Linked {archive}:{name} {section.name} differs from US MOVIE')
             if section.name == '.text':
-                references.update(obj.xrefs[e[1]] for _, kind, e in section.patches
+                key = f'{archive}:{name}'
+                references.update((key, off, obj.xrefs[e[1]]) for off, kind, e in section.patches
                                   if kind == 0x4A and e[0] == 'sym')
-                spans.append((address, address + len(linked), f'{archive}:{name}'))
-    for module, symbol in CARD_SERVICES.items():
-        verify_service(raw, base, objects['LIBCARD', module], symbol, symbols[symbol], references)
-    if len(spans) != len(MODULES):
+                texts[key] = linked
+    for module in CARD_SERVICES:
+        texts['LIBCARD:' + module] = verify_service(raw, base, objects['LIBCARD', module], module, references)
+    if texts.keys() != TEXT.keys():
         raise ValueError('Incomplete MOVIE SDK module set')
+    for key, (size, digest) in TEXT.items():
+        if (len(texts[key]) != size + (16 if key == 'LIBCARD:END' else 0)
+                or hashlib.sha256(texts[key][:size]).hexdigest() != digest):
+            raise ValueError(f'Wrong linked MOVIE extent: {key}')
+        texts[key] = texts[key][:size]
+    return texts
+
+
+def validate_scope(rows, scope, movie):
+    if (scope['id'] != 'MOVIE' or movie['id'] != 'MOVIE'
+            or scope['file_sha256'] != MOVIE_SHA256 or movie['file_sha256'] != MOVIE_SHA256
+            or int(scope['load_address'], 16) != 0x8013D630 or int(movie['load_address'], 16) != 0x8013D630):
+        raise ValueError('Wrong US MOVIE bank')
+    region, = scope['code']
+    start = 0x8013D630 + region['file_offset']
     end = start + region['size']
+    spans = [(int(r['address'], 16), int(r['address'], 16) + r['size'], r['module']) for r in rows]
     count = scoped_bytes(spans, (start, end), movie['functions'])
+    if (start, end) != (0x8013D830, 0x801419D0) or count != 11376 or not service_spans().issubset(spans):
+        raise ValueError('Wrong MOVIE SDK coverage')
     cursor = start
     remaining = region['size'] - count
     for fn in sorted(movie['functions'], key=lambda f: int(f['address'], 16)):
@@ -168,15 +225,23 @@ def verify(lib_dir):
             raise ValueError(f"Invalid MOVIE source range: {fn['name']}")
         cursor = address + fn['size']
         remaining -= fn['size']
+    if remaining != 912:
+        raise ValueError('Unexpected MOVIE gap')
     return spans, count, remaining
 
 
 if __name__ == '__main__':
     if not os.environ.get('SF_PSYQ_LIB'):
         raise SystemExit('Set SF_PSYQ_LIB to the PsyQ 4.3 LIB directory')
-    spans, count, remaining = verify(Path(os.environ['SF_PSYQ_LIB']))
+    config = json.loads((ROOT / 'config/ps1_matching.json').read_text())
+    scopes = json.loads((ROOT / 'config/overlay_scopes.json').read_text())['versions'][config['version']]
+    scope = next(s for s in scopes if s['id'] == 'MOVIE')
+    inventory = load_inventory(config['overlay_matching_inventory'], ROOT)
+    movie = next(m for m in inventory['versions'][config['version']] if m['id'] == 'MOVIE')
+    spans, count, remaining = validate_scope(manifest(config), scope, movie)
+    link_movie(config, (ROOT / scope['input']).read_bytes(), Path(os.environ['SF_PSYQ_LIB']))
     for start, end, name in spans:
         print(f'{name}: {start:#010x}-{end:#010x} verified')
     print(f'US MOVIE: {count} supported Code bytes in linked SDK allocations (not game C)')
-    print(f'{sum(end - start for start, end, _ in spans) - count} bytes outside Code; '
+    print('16 END bytes outside Code; '
           f'{remaining} Code bytes outside SDK allocations and source inventory')

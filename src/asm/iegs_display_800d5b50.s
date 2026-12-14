@@ -1,4 +1,4 @@
-# iegsDisplay_800D5B50 - retail SCUS_942.40 0x800D5B50, 3596 bytes (AUTHORED name (prototype static, no SIPHON.MAP entry))
+# iegsDisplay_800D5B50 - retail SCUS_942.40 0x800D5B50, 3600 bytes (AUTHORED name (prototype static, no SIPHON.MAP entry))
 #
 # Judged hand-written assembly: part of the hand-written GTE display module (the same module Syphon Filter 3 matched as
 # hand-written assembly). SF1 evidence (agents/_wip/integrator/asm/evid_sf1.py, calibrated over the C-matched SF1
@@ -973,4 +973,5 @@ iegsDisplay_800D5B50:
 	lui	$at, 0x8011
 	sw	$s3, 25756($at)
 	j	.LiegsDisplay_800D5B50_690C
+	nop				# 0x800D695C: jump delay slot
 	.end	iegsDisplay_800D5B50

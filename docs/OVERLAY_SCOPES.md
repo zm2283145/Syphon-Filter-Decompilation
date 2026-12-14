@@ -76,11 +76,10 @@ be named. `absolute_symbols` names evidenced link-time constants (non-zero,
 word-aligned, below 0x00200000) that retail loads with `la`; they can never
 name RAM or code.
 
-Five MOVIE routines contribute 84 exact Code bytes in each supplied US entry;
-the identical US v1.1 input has its own configured compiler/report gate. Their
-Code denominator remains 16,800 bytes, with zero matched Data bytes. Six unknown
-Code spans surround the five functions; these eleven spans are not a complete
-MOVIE function census. Other regional overlays remain unpromoted.
+US 1.0 MOVIE has 4,512 bytes of verified game Code and 11,376 bytes of
+independently linked SDK Code, or 15,888 of 16,800 bytes. Its 4,668 Data
+bytes are separately matched. US v1.1 retains its independent 4,228-byte
+MOVIE Code proof without SDK credit. Report spans are not a function census.
 
 ### PsyQ library code inside overlays
 
@@ -106,7 +105,7 @@ CHOPPER and MOVIE have 16-48 byte call wrappers or setters whose relocation-mask
 shape equals SsInitHot, GsSetProjection or OpenTIM while their calls reach game code in
 the same bank.
 
-#### Independent US MOVIE SDK report
+#### US 1.0 MOVIE SDK reporting
 
 Run `python tools/verify_movie_sdk.py` with the original US bank and
 `SF_PSYQ_LIB` pointing to the pinned 4.3 LIB directory. Unlike the masked
@@ -116,21 +115,27 @@ relocation values from retail**. It resolves 299 jumps, 314 HI/LO pairs and
 address bindings, then compares all `.text` and `.rdata` bytes against the
 authenticated bank. Mutable data and BSS are address bindings only.
 
-The 11,280 linked `.text` bytes include 16 excluded alignment bytes at the end
-of END. **11,264 bytes** are in the supported Code range. These are SDK
-allocations, not individually recovered functions or game C. This separate
-report does not change ByteMatch, the Data ledger or the denominator.
-Of the remaining 1,024 bytes outside game source and these allocations:
+The nine objects contribute **11,264** of their 11,280 linked `.text`
+bytes. The last 16 bytes of END are verified but outside Code. The only
+exception to the 64-byte minimum is the seven 16-byte LIBCARD services
+at `0x80140E50`–`0x80140E90` and `0x80141760`–`0x80141790` (ends exclusive):
+C171, C172, A78, A80, A74, A75 and A76. Each requires its own named jump
+relocation at the pinned offset in the verified LIBMCRD or INIT object,
+an export at offset zero and unique, exact, unpatched text at its assigned
+address in the authenticated bank. The generic placement audit is unchanged.
 
-* 912 bytes at `0x8013F150` precede LIBMCRD. PsyQ 4.3, 4.4 and the
-  [4.5 comparison archive](https://github.com/FoxdieTeam/psyq_sdk/tree/c2ef6aec5823c6ca3a2ceef4ee370495e92fa4d2/psyq_4.5/lib)
-  each match only 207 of 224 relocation-masked `VLC_C` words. The standalone
-  4.5 VLC objects have the same text and relocations as the archive.
-* Seven 16-byte destinations at `0x80140E50`–`0x80140E90` and
-  `0x80141760`–`0x80141790` (ends exclusive) are call bindings only.
-  Each must have a named jump from a verified caller, an export at offset
-  zero and a unique, byte-identical, unpatched LIBCARD service in the bank.
-  This checks the bindings without counting any short module.
+`tools/matching.py` builds separate objdiff bases from these linked objects.
+The `movie_sdk` ledger records the 16 allocation fingerprints, independently
+of the game compiler ledger. ROM-free CI reproduces the manifest and checks
+the partition and report, not the private archives. The `overlay_sdk` category
+is a subset of `overlay_movie` and `overlays`, never additional bytes. Its
+symbols denote allocations, not individual recovered game functions. These
+units earn no Data, functional or linked-completion credit.
+
+The 912 bytes at `0x8013F150` before LIBMCRD remain unmatched. PsyQ 4.3,
+4.4 and the [4.5 comparison archive](https://github.com/FoxdieTeam/psyq_sdk/tree/c2ef6aec5823c6ca3a2ceef4ee370495e92fa4d2/psyq_4.5/lib)
+each match only 207 of 224 relocation-masked `VLC_C` words. The standalone
+4.5 VLC objects have the same text and relocations as the archive.
 
 A successful private probe alone does not change reported progress. Recovered
 data likewise needs an authored,
@@ -183,8 +188,9 @@ namespace guards without game inputs or compiler downloads.
 ## Current US overlay inventory
 
 Both supplied US builds independently authenticate these identical overlay files.
-Code/Data values below are supported bytes. MOVIE has 84 matched Code bytes;
-the other banks and all Data remain unmatched. Mission scopes are minima, not complete bank inventories.
+Code/Data values below are supported bytes. US 1.0 matches 191,372 game
+and 11,376 SDK Code bytes out of 203,660, plus all 54,464 supported Data
+bytes. Mission scopes are minima, not complete bank inventories.
 The other retail versions retain their independent main-executable category.
 Regional whole-file differences and aliases are tracked separately in
 `regional/overlays/tracking.json` (see [regional versions](REGIONAL_VERSIONS.md)).
