@@ -1,9 +1,14 @@
 """Authored placement fixtures for tools/audit_overlay_library.py (no SDK or game bytes)."""
 from pathlib import Path
+import struct
 import sys
+
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from audit_overlay_library import library_rows, placements
+from psyq_lib import Obj, Section
+from verify_movie_sdk import link, scoped_bytes
 
 FULL = 0xFFFFFFFF
 
@@ -32,3 +37,31 @@ def test_unrelocated_difference_or_short_module_is_not_placement():
     assert placements(raw, 0x80100000, [('LIBX.LIB:MOD', lib, [FULL] * 20)]) == []
     short = module(8)
     assert placements(short, 0x80100000, [('LIBX.LIB:TINY', short, [FULL] * 8)]) == []
+
+
+def test_movie_link_replaces_object_addends_and_carries_signed_low():
+    obj = Obj()
+    obj.xrefs[1] = 'callback'
+    text = obj.sections[2] = Section(2, '.text', 0, 4)
+    text.data = struct.pack('<4I', 0x3C020000, 0x24421234, 0x0C000009, 0xDEADBEEF)
+    local = (('op', 0x2C), ('const', 4), ('secbase', 2))
+    text.patches = [(0, 0x52, local), (4, 0x54, local), (8, 0x4A, ('sym', 1)), (12, 0x10, local)]
+    result = link(obj, text, {'.text': 0x80107FFC}, {'callback': 0x80010014})
+    assert struct.unpack('<4I', result) == (0x3C028011, 0x24428000, 0x0C004005, 0x80108000)
+    with pytest.raises(ValueError, match='Invalid MOVIE jump'):
+        link(obj, text, {'.text': 0x80107FFC}, {'callback': 0x90010014})
+    text.patches.append(text.patches[0])
+    with pytest.raises(ValueError, match='patch offset'):
+        link(obj, text, {'.text': 0x80107FFC}, {'callback': 0x80010014})
+
+
+def test_movie_sdk_counts_only_disjoint_in_scope_allocations():
+    spans = [(0x1000, 0x1040, 'first'), (0x1080, 0x1100, 'last')]
+    code = (0x1000, 0x10F0)
+    assert scoped_bytes(spans, code, []) == 176
+    with pytest.raises(ValueError, match='game source'):
+        scoped_bytes(spans, code, [{'name': 'straddle', 'address': '0x107c', 'size': 8}])
+    with pytest.raises(ValueError, match='Overlapping'):
+        scoped_bytes(spans + [(0x10F0, 0x1150, 'duplicate')], code, [])
+    with pytest.raises(ValueError, match='short'):
+        scoped_bytes([(0x1040, 0x1050, 'wrapper')], code, [])

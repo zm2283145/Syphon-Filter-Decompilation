@@ -106,6 +106,30 @@ CHOPPER and MOVIE have 16-48 byte call wrappers or setters whose relocation-mask
 shape equals SsInitHot, GsSetProjection or OpenTIM while their calls reach game code in
 the same bank.
 
+#### Independent US MOVIE SDK report
+
+Run `python tools/verify_movie_sdk.py` with the original US bank and
+`SF_PSYQ_LIB` pointing to the pinned 4.3 LIB directory. Unlike the masked
+placement audit, this links the nine whole objects above **without reading
+relocation values from retail**. It resolves 299 jumps, 314 HI/LO pairs and
+32 absolute table entries from object expressions, MAIN exports and explicit
+address bindings, then compares all `.text` and `.rdata` bytes against the
+authenticated bank. Mutable data and BSS are address bindings only.
+
+The 11,280 linked `.text` bytes include 16 excluded alignment bytes at the end
+of END. **11,264 bytes** are in the supported Code range. These are SDK
+allocations, not individually recovered functions or game C. This separate
+report does not change ByteMatch, the Data ledger or the denominator.
+Of the remaining 1,024 bytes outside game source and these allocations:
+
+* 912 bytes at `0x8013F150` precede LIBMCRD. PsyQ 4.3, 4.4 and the
+  [4.5 comparison archive](https://github.com/FoxdieTeam/psyq_sdk/tree/c2ef6aec5823c6ca3a2ceef4ee370495e92fa4d2/psyq_4.5/lib)
+  each match only 207 of 224 relocation-masked `VLC_C` words. The standalone
+  4.5 VLC objects have the same text and relocations as the archive.
+* Seven 16-byte destinations at `0x80140E50`–`0x80140E90` and
+  `0x80141760`–`0x80141790` (ends exclusive) are call bindings only.
+  No short module is counted.
+
 A successful private probe alone does not change reported progress. Recovered
 data likewise needs an authored,
 reproducible comparison; copying original bytes or zero-fill is not credit.
