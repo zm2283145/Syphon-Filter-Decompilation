@@ -18433,6 +18433,39 @@
       "load_delay_sites": [
         "0x800D0B80"
       ]
+    },
+    {
+      "name": "sub_8001EE00",
+      "address": "0x8001EE00",
+      "size": 952,
+      "target_sha256": "4b6e695e3952b206a6650b4dfef26eefb26495f5fa205a2745a6de9f218023b4",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfByte_8011921A,SfGameCameraAction,SfWord_801191EC,SfWord_80119394"
+      ],
+      "rodata": {
+        "address": "0x800101F0",
+        "size": 48,
+        "target_sha256": "4513bad2795b8205f0a4433e63e60a90dcd36c83748f90d69e23db65595551fe"
+      },
+      "original_inline_asm": "scratchpad_stack_switch",
+      "original_inline_asm_ranges": [
+        [
+          "0x8001EE54",
+          "0x8001EE64"
+        ],
+        [
+          "0x8001EE6C",
+          "0x8001EE74"
+        ]
+      ],
+      "forced_match": [
+        "dummy_argument",
+        "volatile",
+        "shaping_local"
+      ]
     }
   ],
   "external_functions": [

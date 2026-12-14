@@ -607,3 +607,93 @@ void sub_800D0058(SfHmdCamera *camera, SfHmdList *list, int otIndex)
     }
 }
 #endif
+
+/* Camera callback at 0x80103B7C. Adapted from Claude's r18e03 and game_batch16.c.
+ * FORCED: dummy_argument (retail clears a0 for the orbit call), volatile and
+ * shaping_local (the saved -1; a plain scalar produces 948 B instead of 952).
+ * Only the stack switch is original inline asm. Command 1 consumes XYZ, not
+ * the fourth word of either packet (sub_80018D68). */
+#ifdef SF_PS1_MATCHING
+int32_t sub_8001EE00(void)
+{
+    typedef struct SfCeVec { int32_t vx, vy, vz; int32_t : 32; } SfCeVec;
+    typedef struct SfCeCamera {
+        uint8_t pad0[3356];
+        SfCeVec moveTarget;
+        uint8_t pad3372[4];
+        SfCeVec moveScale;
+        uint8_t moveReset;
+    } SfCeCamera;
+    extern SfCeCamera *sfCeCamera __asm__("gCamera");
+    extern int32_t sfCeOrbit(int32_t) __asm__("sub_8001E350");
+    extern int32_t sub_8001E710(int32_t *);
+    extern SfCeVec SfGameCamTargetScale;
+    extern void sub_8001E8A4(void);
+    extern void sub_8001D9A4(void);
+    extern void sub_8001E314(void);
+    extern void sub_8001B51C(void);
+    extern int32_t sub_80020258(void);
+    extern uint8_t SfByte_8011921A;
+    extern int32_t SfGameCameraAction;
+    extern int32_t SfWord_801191EC;
+    extern int32_t SfWord_80119394[];
+    int32_t pos[4];
+
+    if (SfByte_8011921A == 1) {
+        sub_8001E8A4();
+    } else {
+        sub_8001D9A4();
+        sub_8001E314();
+        sub_8001B51C();
+        sfCeOrbit(0);
+        sub_8001E710(pos);
+        SF_SPAD_STACK_ENTER();
+        sub_80020258();
+        SF_SPAD_STACK_LEAVE();
+    }
+    if (SfGameCameraAction == 7 && SfWord_801191EC == 0) {
+        SfCeVec lo = { -1, 0, -1 };
+        SfCeVec hi = { 1, 0, 1 };
+        SfCeVec at;
+        SfCeVec up;
+        volatile int32_t k;
+        SfCeVec watch;
+        SfCeVec scale;
+
+        k = -1;
+        up = (SfCeVec){ 0, 1, 0 };
+        sfCeCamera->moveTarget = lo;
+        sfCeCamera->moveScale = hi;
+        sfCeCamera->moveReset = 0;
+        CameraAccessMoveInfo((SfCamera *)sfCeCamera, 1, 0, 5);
+        sfCeCamera->moveTarget = lo;
+        sfCeCamera->moveScale = hi;
+        sfCeCamera->moveReset = 0;
+        CameraAccessMoveInfo((SfCamera *)sfCeCamera, 1, 3, 5);
+        scale = SfGameCamTargetScale;
+        watch.vz = watch.vy = watch.vx = k;
+        sfCeCamera->moveTarget = watch;
+        sfCeCamera->moveScale = scale;
+        sfCeCamera->moveReset = 0;
+        CameraAccessMoveInfo((SfCamera *)sfCeCamera, 1, 2, 5);
+        at.vx = 0;
+        at.vy = 0x18E000;
+        at.vz = 0;
+        sfCeCamera->moveTarget = at;
+        sfCeCamera->moveScale = up;
+        sfCeCamera->moveReset = 0;
+        CameraAccessMoveInfo((SfCamera *)sfCeCamera, 1, 6, 4);
+        at.vx = 0;
+        at.vy = -1;
+        at.vz = 0;
+        sfCeCamera->moveTarget = at;
+        sfCeCamera->moveScale = up;
+        sfCeCamera->moveReset = 0;
+        CameraAccessMoveInfo((SfCamera *)sfCeCamera, 1, 6, 5);
+    }
+    if (SfWord_80119394[0] != 0 && SfWord_80119394[0] > 0)
+        SfWord_80119394[0]--;
+    SfByte_8011921A = 0;
+    return 1;
+}
+#endif

@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "132c5808ef96317c477d74d0cd8592bae5bd435492d09fd4324572ce4822a385",
+  "source_digest": "27a8203040345ab4d6e2f16ea8330d4fcc57007c9166a0fadd3906262345df25",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -25613,12 +25613,36 @@
       "compiled_size": 3384,
       "compiled_sha256": "0dad94d154672c06af9b306795a8c51abf987664de74c0978840e2202ddd620d",
       "exact": true
+    },
+    {
+      "name": "sub_8001EE00",
+      "source_path": "src/recovered/claude_main_r18_forced.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfByte_8011921A,SfGameCameraAction,SfWord_801191EC,SfWord_80119394"
+      ],
+      "address": "0x8001EE00",
+      "target_size": 952,
+      "compiled_size": 952,
+      "compiled_sha256": "4b6e695e3952b206a6650b4dfef26eefb26495f5fa205a2745a6de9f218023b4",
+      "exact": true,
+      "rodata": {
+        "address": "0x800101F0",
+        "target_size": 48,
+        "compiled_address": "0x800101F0",
+        "compiled_size": 48,
+        "compiled_sha256": "4513bad2795b8205f0a4433e63e60a90dcd36c83748f90d69e23db65595551fe",
+        "exact": true
+      }
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "132c5808ef96317c477d74d0cd8592bae5bd435492d09fd4324572ce4822a385",
+    "source_digest": "27a8203040345ab4d6e2f16ea8330d4fcc57007c9166a0fadd3906262345df25",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
