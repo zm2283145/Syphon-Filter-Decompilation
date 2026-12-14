@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "16a6a4b4b6089667a85f1ddd54fd5e25fab751432e6ef3ded7661ad65e674e48",
+  "source_digest": "95a60088d8f30feefdcaae370d7508a187745c3a70dbeb49948cb603cb89965d",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -25463,12 +25463,44 @@
       "compiled_size": 2052,
       "compiled_sha256": "c285d7f34ef62d6291da398bf49141844c1ae181e955b96b08ca60d9b3bfa540",
       "exact": true
+    },
+    {
+      "name": "sub_80075B08",
+      "source_path": "src/recovered/claude_mainb_r15.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gLevData,gTerrSectorCount,gTerrSector"
+      ],
+      "address": "0x80075B08",
+      "target_size": 888,
+      "compiled_size": 888,
+      "compiled_sha256": "0c5db1b8ec0c9c6616477b49ebdb26a8fb367d930b47888e1da52161c2c7d873",
+      "exact": true
+    },
+    {
+      "name": "sub_800C9140",
+      "source_path": "src/recovered/claude_mainb_r15.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=GsOUT_PACKET_P"
+      ],
+      "address": "0x800C9140",
+      "target_size": 1068,
+      "compiled_size": 1068,
+      "compiled_sha256": "85e99b044a3ead9a3e6ff6eede87181bdc193d0917bff5b1cd6cd984b15dd713",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "16a6a4b4b6089667a85f1ddd54fd5e25fab751432e6ef3ded7661ad65e674e48",
+    "source_digest": "95a60088d8f30feefdcaae370d7508a187745c3a70dbeb49948cb603cb89965d",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
