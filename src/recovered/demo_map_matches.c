@@ -5119,23 +5119,21 @@ void *sub_800208F4(int32_t id, int32_t *key, void *entry)
 
 /* 0x8008A31C: sub_8008A31C (authored name; counterpart unnamed in both MAPs). Moves items whose state word (+76) is below 2 to the end of the list and shrinks its count, then calls sub_80089684 with the list as both list and target. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_8008A31C(int32_t a0, void *arg)
+void sub_8008A31C(void *object, void *arg)
 {
-    typedef struct SfSortItem { uint8_t pad_00[76]; uint32_t state; } SfSortItem;
-    typedef struct SfSortList { uint8_t pad_00[36]; int32_t count; SfSortItem *items[1]; } SfSortList;
-    SfSortList *list = arg;
-    SfSortItem *item;
+    SfEfGroup *list = arg;
+    SfEfEdge *item;
     int32_t i;
 
     for (i = 0; i < list->count; i++) {
         item = list->items[i];
-        if (item->state < 2) {
+        if (item->kind < 2) {
             list->items[i] = list->items[list->count - 1];
             list->items[list->count - 1] = item;
             list->count--;
         }
     }
-    return sub_80089684(a0, (int32_t)list, (int32_t)list);
+    sub_80089684(object, (SfEfCollect *)list, list);
 }
 #endif
 
@@ -18508,7 +18506,7 @@ void sub_8008AD30(void *object, int32_t edge)
     extern int32_t FriendlyGobjGetReferenceY(uint8_t *, uint8_t);
     extern void sub_80088FB4(void *);
     extern void sub_80089440(void *, void *, void *);
-    extern int32_t sf_edge_case_3(Actor *, Scratch *) __asm__("sub_8008A31C");
+    extern void sf_edge_case_3(Actor *, Scratch *) __asm__("sub_8008A31C");
     extern void sf_edge_case_4(Actor *, Scratch *) __asm__("nullsub_9");
     extern void sf_edge_case_5(Actor *, Scratch *) __asm__("sub_8008A3BC");
     extern void sf_edge_case_6(Actor *, Scratch *) __asm__("sub_8008A3DC");

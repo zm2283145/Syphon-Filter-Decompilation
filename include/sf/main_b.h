@@ -382,7 +382,9 @@ int32_t EGSFrameLookAt(void *frame, void *target, void *a2);
 /* main-b batch 4 (scratchpad stack macros live in sf/psx_inline.h) */
 #include "sf/psx_inline.h"
 typedef void (*SfMainBCallback)(void);
+#ifndef SF_PS1_MATCHING
 int32_t sub_80089684(int32_t a0, int32_t a1, int32_t a2);
+#endif
 int32_t sub_80088244(); /* unprototyped: FriendlyGobjCollectGameObjectBoxFaces passes its a0 through */
 #ifdef SF_PS1_MATCHING
 int32_t sub_80088154(void *gobj);
@@ -416,9 +418,15 @@ extern uint8_t SfByteFlags[]; /* AUTHORED name */
 extern void (*SfFileCallback)(int32_t error); /* AUTHORED name */
 void nullsub_9(void);
 void nullsub_10(void);
+#ifdef SF_PS1_MATCHING
+void sub_8008A3BC(void *object, void *scratch);
+void sub_8008A3DC(void *object, void *scratch);
+void sub_8008A3FC(void *object, void *scratch);
+#else
 int32_t sub_8008A3BC(int32_t a0, int32_t a1);
 int32_t sub_8008A3DC(int32_t a0, int32_t a1);
 int32_t sub_8008A3FC(int32_t a0, int32_t a1);
+#endif
 void FriendlyGobjCollectGameObjectBoxFaces(void *object);
 void FriendlyGobjNegateFaceListYs(void *object);
 void sub_8008B410(void *object);
@@ -769,6 +777,117 @@ static inline void sfVectorDotFIX(const int32_t *a, const int32_t *b, int32_t *o
 {
     *out = EGSMathFIXMul(a[0], b[0]) + EGSMathFIXMul(a[1], b[1]) + EGSMathFIXMul(a[2], b[2]);
 }
+#ifdef SF_PS1_MATCHING
+/* Friendly edge group and probe views for sub_80089684. */
+typedef struct SfEfVec {
+    int32_t x, y, z, pad;
+} SfEfVec;
+
+typedef struct SfEfLine {
+    SfEfVec start, dir;
+} SfEfLine;
+
+typedef struct SfEfEdge {
+    SfEfVec a, b, dir, normal;
+    int32_t midY;
+    int32_t dot;
+    uint8_t left, right, pad4A[2];
+    uint32_t kind;
+    struct SfEfEdge *head, *next;
+} SfEfEdge;
+
+typedef struct SfEfGroup {
+    int32_t flagBit, leftBit, rightBit;
+    int32_t dotMin, dotMax, distMin, distMax;
+    int32_t probe;
+    int32_t unk20;
+    int32_t count;
+    SfEfEdge *items[16];
+    SfEfEdge *best;
+} SfEfGroup;
+
+typedef struct SfEfCollect {
+    SfEfGroup groups[5];
+    uint8_t pad21C[4];
+    SfEfVec pos;
+    SfEfVec dir;
+} SfEfCollect;
+
+typedef struct SfEfMove {
+    uint8_t pad000[0x194];
+    uint32_t flags194;
+} SfEfMove;
+
+typedef struct SfEfType {
+    uint32_t flags;
+} SfEfType;
+
+typedef struct SfEfGobj {
+    uint8_t pad00[12];
+    SfEfMove *move;
+    SfEfType *type;
+} SfEfGobj;
+
+/* *out = a . b in whole units, rounded toward zero */
+static inline void sfEfDotWhole(SfEfVec *a, SfEfVec *b, int32_t *out)
+{
+    *out = a->x * b->x + a->y * b->y + a->z * b->z;
+    *out = *out >= 0 ? *out >> 12 : -(-*out >> 12);
+}
+
+/* signed distance of pos from the plane through p with normal n */
+static inline int32_t sfEfPlaneDist(SfEfVec *pos, SfEfVec *p, SfEfVec *n)
+{
+    SfEfVec rel;
+    int32_t dist;
+
+    rel.x = pos->x - p->x;
+    rel.y = pos->y - p->y;
+    rel.z = pos->z - p->z;
+    sfVectorDotFIX(&rel.x, &n->x, &dist);
+    return dist;
+}
+
+static inline void sfEfFraction(int32_t *t, int32_t num, int32_t den)
+{
+    *t = EGSMathFIXDiv(num, den);
+}
+
+/* XZ intersection of line a with segment b; optionally the Y on b */
+static inline void sfEfSegment(SfEfLine *a, SfEfLine *b, uint8_t *hit, int32_t *y)
+{
+    struct {
+        int32_t den, num;
+    } cross;
+    int32_t t;
+
+    cross.den = -a->dir.x * b->dir.z - -a->dir.z * b->dir.x;
+    cross.num = (a->start.z - b->start.z) * -a->dir.x - (a->start.x - b->start.x) * -a->dir.z;
+    if (cross.den > 0) {
+        *hit = cross.num >= 0 && !(cross.den < cross.num);
+    } else if (cross.den < 0) {
+        *hit = cross.num <= 0 && !(cross.num < cross.den);
+    } else {
+        *hit = 0;
+    }
+    if (*hit) {
+        if (y) {
+            sfEfFraction(&t, cross.num, cross.den);
+            *y = EGSMathFIXMul(b->dir.y, t) + b->start.y;
+        }
+    }
+}
+
+static inline void sfEfSwap(int32_t *a, int32_t *b)
+{
+    int32_t t = *a;
+
+    *a = *b;
+    *b = t;
+}
+
+void sub_80089684(SfEfGobj *gobj, SfEfCollect *c, SfEfGroup *g);
+#endif
 int32_t EGSGeometry_VectorProjectOnUnitVector(const int32_t *vector, SfFixVector3 *unit, SfFixVector3 *output);
 int32_t EGSMathFIX_VectorModulus(int32_t *v, int32_t *out);
 void SetSoundNoteByID(int32_t id, int16_t a, int16_t b, int16_t c, int16_t d);

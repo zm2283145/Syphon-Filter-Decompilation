@@ -655,3 +655,172 @@ void sub_8008A41C(void *gobjv)
 #undef EM_WHOLE
 }
 #endif
+
+/* US 0x80089684, friendly edge selection (Claude ef6). All four wrappers
+ * dispatch for side effects in sub_8008AD30; no result is consumed.
+ * FORCED: shaping_local. The per-item threshold update is dead, but removing
+ * it adds a word. The dot helpers use addressable outputs, and the second
+ * pass reuses its probe for the selected segment's endpoints. */
+#ifdef SF_PS1_MATCHING
+void sub_80089684(SfEfGobj *gobj, SfEfCollect *c, SfEfGroup *g)
+{
+    typedef SfEfVec Vec;
+    typedef SfEfEdge Edge;
+    extern Vec SfFriendlyScratch_8010DDBC;
+    extern void sub_8006E6A8(void *gobj, int32_t probe, int32_t height, void *offset, void *pos, void *dir,
+                             uint8_t *left, uint8_t *right, void *push);
+    SfEfLine edge;
+    int32_t facing;
+    int32_t dist;
+    uint8_t hit;
+    uint8_t left, right;
+    int32_t index = 0;
+    Edge *best;
+    Edge *e;
+    Edge *it;
+    uint32_t pass;
+#define DROP()                                                                \
+    {                                                                         \
+        Edge *t = g->items[index];                                            \
+        g->items[index] = g->items[g->count - 1];                             \
+        g->items[g->count - 1] = t;                                           \
+        g->count--;                                                           \
+    }
+#define SOLVE(u, v, t) iFriendlySolveForYOn2dLine(best->a.u, best->a.v, best->dir.u, best->dir.v, t)
+
+    best = 0;
+    for (; index < g->count;) {
+        e = g->items[index];
+        sfEfDotWhole(&c->dir, &e->normal, &facing);
+        if (facing < g->dotMin || facing > g->dotMax) {
+            DROP();
+            continue;
+        }
+        e->dot = facing;
+        edge.start = e->a;
+        edge.dir = e->normal;
+        dist = sfEfPlaneDist(&c->pos, &edge.start, &edge.dir);
+        if (dist < g->distMin || dist > g->distMax) {
+            DROP();
+            continue;
+        }
+        index++;
+    }
+    {
+        SfEfLine probe;
+
+        for (pass = 0; !best && pass < 2; pass++) {
+            for (index = 0; index < g->count; index++) {
+                int32_t threshold = 0x7fffffff;
+
+                e = g->items[index];
+                edge.start = e->a;
+                edge.dir = e->dir;
+                if (!pass) {
+                    probe.start = c->pos;
+                    probe.dir = e->normal;
+                    sfEfSegment(&probe, &edge, &hit, 0);
+                } else {
+                    Vec offset;
+
+                    offset.x = e->normal.z;
+                    offset.y = 0;
+                    offset.z = -e->normal.x;
+                    offset.x = EGSMathFIXMul(offset.x, 40);
+                    offset.y = EGSMathFIXMul(offset.y, 40);
+                    offset.z = EGSMathFIXMul(offset.z, 40);
+                    probe.start.x = c->pos.x - offset.x;
+                    probe.start.y = c->pos.y - offset.y;
+                    probe.start.z = c->pos.z - offset.z;
+                    probe.dir = e->normal;
+                    sfEfSegment(&probe, &edge, &hit, 0);
+                    if (!hit) {
+                        probe.start.x = c->pos.x + offset.x;
+                        probe.start.y = c->pos.y + offset.y;
+                        probe.start.z = c->pos.z + offset.z;
+                        sfEfSegment(&probe, &edge, &hit, 0);
+                    }
+                }
+                if (hit && (!best || e->dot < threshold)) {
+                    best = e;
+                    threshold = e->dot;
+                }
+            }
+        }
+        gobj->move->flags194 &= ~(1 << g->flagBit);
+        gobj->move->flags194 &= ~(1 << g->leftBit);
+        gobj->move->flags194 &= ~(1 << g->rightBit);
+        g->best = best;
+        if (best) {
+            Vec size;
+            int32_t low, high;
+
+            size.x = abs(best->dir.x);
+            size.y = abs(best->dir.y);
+            size.z = abs(best->dir.z);
+            low = 0x7fffffff;
+            high = -0x7fffffff;
+            for (it = best->head; it; it = it->next) {
+                int32_t a, b;
+
+                if (size.x > size.z) {
+                    a = it->a.x;
+                    b = it->b.x;
+                } else {
+                    a = it->a.z;
+                    b = it->b.z;
+                }
+                if (a < low)
+                    low = a;
+                if (b < low)
+                    low = b;
+                if (a > high)
+                    high = a;
+                if (b > high)
+                    high = b;
+            }
+            if (size.x > size.z) {
+                if (best->dir.x < 0)
+                    sfEfSwap(&low, &high);
+                probe.start.x = low;
+                probe.start.y = SOLVE(x, y, low);
+                probe.start.z = SOLVE(x, z, low);
+                probe.dir.x = high;
+                probe.dir.y = SOLVE(x, y, high);
+                probe.dir.z = SOLVE(x, z, high);
+            } else {
+                if (best->dir.z < 0)
+                    sfEfSwap(&low, &high);
+                probe.start.x = SOLVE(z, x, low);
+                probe.start.y = SOLVE(z, y, low);
+                probe.start.z = low;
+                probe.dir.x = SOLVE(z, x, high);
+                probe.dir.y = SOLVE(z, y, high);
+                probe.dir.z = high;
+            }
+            best->a = probe.start;
+            best->b = probe.dir;
+            best->dir.x = probe.dir.x - probe.start.x;
+            best->dir.y = probe.dir.y - probe.start.y;
+            best->dir.z = probe.dir.z - probe.start.z;
+            gobj->move->flags194 |= 1 << g->flagBit;
+            sub_8006E6A8(gobj, g->probe, (gobj->type->flags & 2) ? 24 : 12, &SfFriendlyScratch_8010DDBC, &best->a, &best->dir,
+                         &left, &right, 0);
+            if (left) {
+                best->left = 0;
+            } else {
+                best->left = 1;
+                gobj->move->flags194 |= 1 << g->leftBit;
+            }
+            if (right) {
+                best->right = 0;
+            } else {
+                best->right = 1;
+                gobj->move->flags194 |= 1 << g->rightBit;
+            }
+        }
+    }
+#undef DROP
+#undef SOLVE
+}
+#endif

@@ -339,20 +339,25 @@ void nullsub_10(void)
 {
 }
 
-int32_t sub_8008A3BC(int32_t a0, int32_t a1)
+#ifdef SF_PS1_MATCHING
+void sub_8008A3BC(void *object, void *scratch)
 {
-    return sub_80089684(a0, a1, a1 + 216);
+    SfEfCollect *c = scratch;
+    sub_80089684(object, c, &c->groups[2]);
 }
 
-int32_t sub_8008A3DC(int32_t a0, int32_t a1)
+void sub_8008A3DC(void *object, void *scratch)
 {
-    return sub_80089684(a0, a1, a1 + 324);
+    SfEfCollect *c = scratch;
+    sub_80089684(object, c, &c->groups[3]);
 }
 
-int32_t sub_8008A3FC(int32_t a0, int32_t a1)
+void sub_8008A3FC(void *object, void *scratch)
 {
-    return sub_80089684(a0, a1, a1 + 432);
+    SfEfCollect *c = scratch;
+    sub_80089684(object, c, &c->groups[4]);
 }
+#endif
 
 void FriendlyGobjCollectGameObjectBoxFaces(void *object)
 {

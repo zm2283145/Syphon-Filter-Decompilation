@@ -304,6 +304,22 @@ int32_t SfGraphicsColorMode;
 uint8_t SfByteFlags[256];
 void (*SfFileCallback)(int32_t error);
 int32_t sub_80089684(int32_t a0, int32_t a1, int32_t a2) { (void)a0; (void)a1; (void)a2; main_b_calls++; return 0; }
+/* Keep the host integer-address boundary; the PS1 edge dispatcher uses pointers. */
+int32_t sub_8008A3BC(int32_t a0, int32_t a1)
+{
+    return sub_80089684(a0, a1, a1 + 216);
+}
+
+int32_t sub_8008A3DC(int32_t a0, int32_t a1)
+{
+    return sub_80089684(a0, a1, a1 + 324);
+}
+
+int32_t sub_8008A3FC(int32_t a0, int32_t a1)
+{
+    return sub_80089684(a0, a1, a1 + 432);
+}
+
 void sub_8008A41C(void *object) { (void)object; main_b_calls++; }
 
 /* Batch B5 host stubs (scratchpad-call callees). */
