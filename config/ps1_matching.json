@@ -18312,6 +18312,24 @@
       "forced_match": [
         "duplicate_alias"
       ]
+    },
+    {
+      "name": "sub_8007A49C",
+      "address": "0x8007A49C",
+      "size": 15160,
+      "target_sha256": "f7bbd3c622725e87c6041bbb964a9549e81eee86900ed1ab0eb44b4de4e582e4",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gSystemTick"
+      ],
+      "forced_match": [
+        "asm_barrier",
+        "block_barrier",
+        "shaping_local",
+        "spelled_arithmetic"
+      ]
     }
   ],
   "external_functions": [

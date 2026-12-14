@@ -506,4 +506,399 @@ static __inline int32_t SfJpGobjIsStill(SfJpGobj *gobj)
     return still;
 }
 #endif
+#ifdef SF_PS1_MATCHING
+/* Aim-tracking types and helpers for the PS1 matching unit of sub_8007A49C (retail successor of the reconstruction's
+ * animate.c func_80079950): the unit's own vector/matrix/slot views, angle macros and small inline helpers; library
+ * routines are declared as sfAn_* asm-label aliases over these types. FORCED constructs in this block (counted in the
+ * row's marker): AnimUse (address taken only for gcc 2.7.2 temp-slot promotion), AnimSetS32 (pointer store) and the
+ * unusedA/unusedB padding pair in AnimMatrixFacing - each marked FORCED below. */
+typedef struct AnimVec {
+    int32_t vx, vy, vz, pad;
+} AnimVec;
+
+typedef struct AnimMatrix {
+    /* 0x00 */ int16_t m[3][3];
+    /* 0x12 */ int16_t pad;
+    /* 0x14 */ int32_t t[3];
+} AnimMatrix; /* size 0x20 */
+
+typedef struct AnimMaster {
+    /* 0x00 */ uint8_t unk00[0x28];
+    /* 0x28 */ uint32_t flags;
+} AnimMaster;
+
+/* Hierarchy frame: local matrix plus a pointer to the world matrix */
+typedef struct AnimFrame {
+    /* 0x00 */ AnimMatrix local;
+    /* 0x20 */ AnimMatrix *world;
+} AnimFrame;
+
+typedef struct AnimNode {
+    /* 0x00 */ uint8_t unk00[8];
+    /* 0x08 */ uint8_t flags;
+    /* 0x09 */ uint8_t unk09[3];
+    /* 0x0C */ AnimMatrix *frame;
+    /* 0x10 */ AnimMaster *master;
+    /* 0x14 */ int32_t unk14;
+    /* 0x18 */ AnimFrame **bones;
+    /* 0x1C */ uint8_t unk1C[8];
+    /* 0x24 */ int16_t (*restRot)[4]; /* per-bone rest rotation */
+} AnimNode;
+
+/* Character state as seen by the animation code */
+typedef struct AnimCharState {
+    /* 0x00 */ uint32_t flags;
+    /* 0x04 */ uint8_t unk04[4];
+    /* 0x08 */ uint8_t action;
+    /* 0x09 */ uint8_t weaponPose;
+} AnimCharState;
+
+/* Game object as seen by the animation code */
+typedef struct AnimGobj {
+    /* 0x00 */ uint8_t unk00[2];
+    /* 0x02 */ int16_t objId; /* gameObjectsInfo index */
+    /* 0x04 */ uint8_t unk04[4];
+    /* 0x08 */ AnimNode *anim;
+    /* 0x0C */ struct AnimRuntime *runtime;
+    /* 0x10 */ AnimCharState *state;
+    /* 0x14 */ int16_t *id; /* gameObjectsInfo index */
+    /* 0x18 */ uint8_t unk18[0xA];
+    /* 0x22 */ uint8_t unk22;
+} AnimGobj;
+
+/* Per-object animation request slot */
+typedef struct AnimSlot {
+    /* 0x00 */ uint8_t unk00;
+    /* 0x01 */ uint8_t active;
+    /* 0x04 */ AnimGobj *gobj;
+    /* 0x08 */ uint8_t mode;
+    /* 0x0C */ int32_t aimRequest;
+    /* 0x10 */ uint8_t aimArg;
+    /* 0x14 */ int32_t unk14;
+    /* 0x18 */ AnimVec aimPoint;
+    /* 0x28 */ int32_t aimType;
+    /* 0x2C */ uint8_t aimTwoHanded;
+    /* 0x30 */ AnimVec aimAngle;
+    /* 0x40 */ uint8_t recoil;
+    /* 0x44 */ int32_t recoilTime;
+    /* 0x48 */ uint8_t hit;
+    /* 0x4C */ int32_t hitTime;
+    /* 0x50 */ AnimVec hitDir;
+} AnimSlot; /* size 0x60 */
+
+#define ANIM_SLOT_MAX 7
+
+typedef struct AnimGameObjectInfo {
+    /* 0x00 */ uint8_t unk00[0x24];
+    /* 0x24 */ uint32_t flags24; /* low byte: object class */
+    /* 0x28 */ uint8_t unk28[0xC];
+    /* 0x34 */ void *runtime;
+    /* 0x38 */ uint8_t unk38[0x14];
+} AnimGameObjectInfo; /* size 0x4C */
+
+
+
+
+extern const AnimVec SfAnimZeroVec;
+
+typedef struct AnimSVec {
+    int16_t vx, vy, vz, pad;
+} AnimSVec;
+
+void sfAn_RotMatrixYXZ(AnimSVec *r, AnimMatrix *m) __asm__("RotMatrixYXZ");
+int32_t sfAn_ratan2(int32_t y, int32_t x) __asm__("ratan2");
+void sfAn_EGSGeometryINT_VectorGetAngleFromXZPlane(AnimVec *v, AnimVec *angle) __asm__("EGSGeometryINT_VectorGetAngleFromXZPlane");
+void sfAn_EGSFrameSetRotationMatrix(AnimFrame *frame, int32_t arg1, AnimMatrix *m) __asm__("EGSFrameSetRotationMatrix");
+
+void sfAn_LOSGetGobjLOSTestPoint(void *runtime, AnimVec *out) __asm__("LOSGetGobjLOSTestPoint");
+int32_t sfAn_EGSMathFIXMul(int32_t a, int32_t b) __asm__("EGSMathFIXMul");
+void sfAn_GTEMath_VectorNormal(AnimVec *in, AnimVec *out) __asm__("GTEMath_VectorNormal");
+void sfAn_EGSFrameSetRotationMatrixParent(AnimFrame *frame, AnimMatrix *m) __asm__("EGSFrameSetRotationMatrixParent");
+void sfAn_EGSFrameSetPositionParent(AnimFrame *frame, AnimVec *pos) __asm__("EGSFrameSetPositionParent");
+void sfAn_EGSFrameSetRotationParentYXZ(AnimFrame *frame, AnimVec *rot) __asm__("EGSFrameSetRotationParentYXZ");
+void sfAn_EGSFrameSetMatrix(AnimFrame *frame, int32_t arg1, AnimMatrix *m) __asm__("EGSFrameSetMatrix");
+void sfAn_EGSFrameUpdateHierarchy(AnimMatrix *frame) __asm__("EGSFrameUpdateHierarchy");
+int sfAn_rand(void) __asm__("rand");
+
+/* Per-character aim tracking state (gobj->runtime->aim) */
+typedef struct AnimAimState {
+    /* 0x00 */ uint8_t unk00[0xC4];
+    /* 0xB4 */ int32_t tick[3];   /* sfAn_gSystemTick of the last spine / head / arm update */
+    /* 0xD0 */ AnimVec extra[2];
+    /* 0xF0 */ AnimVec ang[4]; /* smoothed spine, head, upper-arm and forearm angles */
+} AnimAimState;
+
+typedef struct AnimRuntime {
+    /* 0x000 */ uint8_t unk000[0x198];
+    /* 0x198 */ AnimAimState *aim;
+} AnimRuntime;
+
+enum {
+    AIM_SPINE,
+    AIM_HEAD,
+    AIM_UPPER_ARM,
+    AIM_FOREARM,
+};
+
+extern int32_t sfAn_gSystemTick __asm__("gSystemTick");
+
+void sfAn_EGSFrameUpdateNode(AnimFrame *frame) __asm__("EGSFrameUpdateNode");
+void sfAn_MulMatrix0(AnimMatrix *a, AnimMatrix *b, AnimMatrix *out) __asm__("MulMatrix0");
+void sfAn_EGSGeometry_VectorReverseRotateYXZ(AnimVec *v, AnimVec *angle, AnimVec *out) __asm__("EGSGeometry_VectorReverseRotateYXZ");
+void sfAn_EGSGeometryINT_GetXZDistancePoint2Point(AnimVec *a, AnimVec *b, int32_t *out) __asm__("EGSGeometryINT_GetXZDistancePoint2Point");
+void sfAn_EGSGeometry_GetFuzzyDistancePoint2Point(AnimVec *a, AnimVec *b, int32_t *out) __asm__("EGSGeometry_GetFuzzyDistancePoint2Point");
+void sfAn_EGSGeometry_VectorToRotationMatrix(AnimVec *v, int32_t arg1, AnimMatrix *m) __asm__("EGSGeometry_VectorToRotationMatrix");
+
+#define WRAP_ANGLE(a)          \
+    if ((a) > 0x800) {         \
+        (a) -= 0x1000;         \
+    } else if ((a) < -0x800) { \
+        (a) += 0x1000;         \
+    }
+
+/* local matrix converted to the y-up coordinate system */
+#define GET_MATRIX_YUP(in, out)                \
+    {                                          \
+        (out)->m[0][0] = (in)->m[0][0];        \
+        (out)->m[0][1] = -(in)->m[0][1];       \
+        (out)->m[0][2] = (in)->m[0][2];        \
+        (out)->m[1][0] = -(in)->m[1][0];       \
+        (out)->m[1][1] = (in)->m[1][1];        \
+        (out)->m[1][2] = -(in)->m[1][2];       \
+        (out)->m[2][0] = (in)->m[2][0];        \
+        (out)->m[2][1] = -(in)->m[2][1];       \
+        (out)->m[2][2] = (in)->m[2][2];        \
+        (out)->t[0] = (in)->t[0];              \
+        (out)->t[1] = -(in)->t[1];             \
+        (out)->t[2] = (in)->t[2];              \
+    }
+
+/* translation of a matrix in y-up coordinates */
+#define GET_POS_YUP(m, v)      \
+    {                          \
+        (v).vx = (m)->t[0];    \
+        (v).vy = (m)->t[1];    \
+        (v).vz = (m)->t[2];    \
+        (v).vy = -(v).vy;      \
+    }
+
+#define GET_COLUMNS(mat, x, y, z) \
+    {                             \
+        (x).vx = (mat)->m[0][0];  \
+        (x).vy = (mat)->m[1][0];  \
+        (x).vz = (mat)->m[2][0];  \
+        (y).vx = (mat)->m[0][1];  \
+        (y).vy = (mat)->m[1][1];  \
+        (y).vz = (mat)->m[2][1];  \
+        (z).vx = (mat)->m[0][2];  \
+        (z).vy = (mat)->m[1][2];  \
+        (z).vz = (mat)->m[2][2];  \
+    }
+
+#define SET_COLUMNS(mat, x, y, z) \
+    {                             \
+        (mat)->m[0][0] = (x).vx;  \
+        (mat)->m[1][0] = (x).vy;  \
+        (mat)->m[2][0] = (x).vz;  \
+        (mat)->m[0][1] = (y).vx;  \
+        (mat)->m[1][1] = (y).vy;  \
+        (mat)->m[2][1] = (y).vz;  \
+        (mat)->m[0][2] = (z).vx;  \
+        (mat)->m[1][2] = (z).vy;  \
+        (mat)->m[2][2] = (z).vz;  \
+    }
+
+#define NEGATE_VEC(v)       \
+    {                       \
+        (v).vx = -(v).vx;   \
+        (v).vy = -(v).vy;   \
+        (v).vz = -(v).vz;   \
+    }
+
+/* d = a - b, each component wrapped to [-0x800, 0x800] */
+#define ANGLE_SUB(d, a, b)          \
+    {                               \
+        (d).vx = (a).vx - (b).vx;   \
+        WRAP_ANGLE((d).vx);         \
+        (d).vy = (a).vy - (b).vy;   \
+        WRAP_ANGLE((d).vy);         \
+        (d).vz = (a).vz - (b).vz;   \
+        WRAP_ANGLE((d).vz);         \
+    }
+
+/* d = a + b, each component wrapped to [-0x800, 0x800] */
+#define ANGLE_ADD(d, a, b)          \
+    {                               \
+        (d).vx = (a).vx + (b).vx;   \
+        WRAP_ANGLE((d).vx);         \
+        (d).vy = (a).vy + (b).vy;   \
+        WRAP_ANGLE((d).vy);         \
+        (d).vz = (a).vz + (b).vz;   \
+        WRAP_ANGLE((d).vz);         \
+    }
+
+#define CLAMP(x, lo, hi)  \
+    if ((x) < (lo)) {     \
+        (x) = (lo);       \
+    } else if ((x) > (hi)) { \
+        (x) = (hi);       \
+    }
+
+/* arithmetic shift rounding toward zero */
+#define SHIFT_DOWN(x, n) ((x) >= 0 ? (x) >> (n) : -(-(x) >> (n)))
+
+#define ANGLE_TO_DEG(a) SHIFT_DOWN((a) * 360, 12)
+#define DEG_TO_ANGLE(d) ((d) * 4096 / 360)
+#define SF_AN_MIN(a, b) ((a) < (b) ? (a) : (b))
+#define SF_AN_MAX(a, b) ((a) > (b) ? (a) : (b))
+
+/* *out = dot product of v with (x, y, z) */
+static __inline void AnimDotVec(AnimVec *v, int32_t x, int32_t y, int32_t z, int32_t *out) {
+    *out = x * v->vx + y * v->vy + z * v->vz;
+}
+
+/* Euler (y-up) angles to a rotation matrix */
+static __inline void AnimRotMatrix(AnimVec *ang, AnimMatrix *m) {
+    AnimSVec r;
+
+    r.vx = -ang->vx;
+    r.vy = ang->vy;
+    r.vz = -ang->vz;
+    sfAn_RotMatrixYXZ(&r, m);
+    m->m[0][1] = -m->m[0][1];
+    m->m[1][0] = -m->m[1][0];
+    m->m[1][2] = -m->m[1][2];
+    m->m[2][1] = -m->m[2][1];
+}
+
+/* rotate 180 degrees about y: negate the x and z axes */
+static __inline void AnimMatrixFlipXZ(AnimMatrix *m) {
+    AnimVec x, y, z;
+
+    GET_COLUMNS(m, x, y, z);
+    NEGATE_VEC(x);
+    NEGATE_VEC(z);
+    SET_COLUMNS(m, x, y, z);
+}
+
+/* permute the axes into an arm bone's frame */
+static __inline void AnimMatrixToArm(AnimMatrix *m) {
+    AnimVec x, y, z;
+
+    GET_COLUMNS(m, x, y, z);
+    NEGATE_VEC(y);
+    NEGATE_VEC(z);
+    SET_COLUMNS(m, y, z, x);
+}
+
+static __inline void AnimMatrixFromArm(AnimMatrix *m) {
+    AnimVec x, y, z;
+
+    GET_COLUMNS(m, x, y, z);
+    NEGATE_VEC(x);
+    NEGATE_VEC(y);
+    SET_COLUMNS(m, z, x, y);
+}
+
+/* permute the axes into the hand bone's frame */
+static __inline void AnimMatrixToHand(AnimMatrix *m) {
+    AnimVec x, y, z;
+
+    GET_COLUMNS(m, x, y, z);
+    NEGATE_VEC(x);
+    NEGATE_VEC(z);
+    SET_COLUMNS(m, y, z, x);
+}
+
+static __inline void AnimMatrixFromHand(AnimMatrix *m) {
+    AnimVec x, y, z;
+
+    GET_COLUMNS(m, x, y, z);
+    NEGATE_VEC(y);
+    NEGATE_VEC(z);
+    SET_COLUMNS(m, z, x, y);
+}
+
+/* heading/pitch of the matrix z axis */
+static __inline void AnimMatrixFacing(AnimMatrix *m, AnimVec *ang) {
+    AnimVec z;
+    AnimVec unusedA, unusedB; /* FORCED: shaping_local - unused padding pair: retail's inline frame here is 48 bytes */
+
+    z.vx = m->m[0][2];
+    z.vy = m->m[1][2];
+    z.vz = m->m[2][2];
+    ang->vy = sfAn_ratan2(z.vx, z.vz);
+    sfAn_EGSGeometryINT_VectorGetAngleFromXZPlane(&z, ang);
+    ang->vz = 0;
+}
+
+/* full YXZ euler angles of a matrix */
+static __inline void AnimMatrixAngles(AnimMatrix *m, AnimVec *ang) {
+    AnimVec x, z, y;
+
+    x.vx = m->m[0][0];
+    x.vy = m->m[1][0];
+    x.vz = m->m[2][0];
+    y.vx = m->m[0][1];
+    y.vy = m->m[1][1];
+    y.vz = m->m[2][1];
+    z.vx = m->m[0][2];
+    z.vy = m->m[1][2];
+    z.vz = m->m[2][2];
+    ang->vy = sfAn_ratan2(z.vx, z.vz);
+    sfAn_EGSGeometryINT_VectorGetAngleFromXZPlane(&z, ang);
+    ang->vz = 0;
+    sfAn_EGSGeometry_VectorReverseRotateYXZ(&x, ang, &x);
+    ang->vz = sfAn_ratan2(x.vy, x.vx);
+}
+
+/* FORCED: shaping_local - store through a pointer (scalar MEM) so the scheduler may sink it under the next load */
+static __inline void AnimSetS32(int32_t *p, int32_t v) {
+    *p = v;
+}
+
+/* FORCED: shaping_local - AnimUse only takes a vector's address so gcc 2.7.2 promotes its temp slot outward (frame layout) */
+static __inline void AnimUse(AnimVec *v) {
+    (void)v;
+}
+
+/* vector from a bone to the aim point */
+#define AIM_DELTA(bone, pos, delta, target)   \
+    {                                         \
+        GET_POS_YUP(&(bone)->local, pos);     \
+        (delta).vx = (target)->vx - (pos).vx; \
+        (delta).vy = (target)->vy - (pos).vy; \
+        (delta).vz = (target)->vz - (pos).vz; \
+    }
+
+/* heading/pitch of a vector */
+#define VECTOR_ANGLES(v, ang)                                   \
+    {                                                           \
+        (ang).vy = sfAn_ratan2((v).vx, (v).vz);                      \
+        sfAn_EGSGeometryINT_VectorGetAngleFromXZPlane(&(v), &(ang)); \
+        (ang).vz = 0;                                           \
+    }
+
+#define AIM_ANGLES(bone, pos, delta, ang, target) \
+    {                                             \
+        AIM_DELTA(bone, pos, delta, target);      \
+        VECTOR_ANGLES(delta, ang);                \
+    }
+/*
+ * Aim tracking for the simple (non-scratchpad) animation mode: turns the
+ * spine, head and arms of a character towards slot->aimPoint, smoothing the
+ * angles kept in gobj->runtime->aim, and reacts to recoil and hits.
+ *
+ * The code shape is pinned by gcc 2.7.2 temp-slot behaviour (function.c): block locals and
+ * inline-function frames are temp slots freed at block end; the allocator takes the first
+ * exact-size free slot, else splits the smallest larger one, merging adjacent free slots; a
+ * slot whose address is taken is promoted one block level outward at each statement end, so
+ * it outlives its block. The AnimUse()/AnimSetS32() calls, the doubly/triply nested blocks, the
+ * pad AnimVecs and the block-local x/y/z column swaps all exist to reproduce the original
+ * 0x380 frame; use tools/nm/slottrace.py to see the allocation order. The empty asm uses of
+ * spine/root raise their global-alloc priority (they get lower s-regs than upperArm), the
+ * volatile asm after `crouched = 0` pins that store before the first lw, and AnimMatrixFacing
+ * has two dummy locals so its inline frame is 48 bytes like the original's.
+ */
+#endif
 #endif

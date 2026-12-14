@@ -8894,6 +8894,14 @@
       "access_width": 4,
       "identity_evidence": "Strafe side (1 left / 2 right) word of the joystick controller block (SfJoyController_8010BB3C + 0x18) read by sub_80038E1C (prototype joystick.c JoystickGobjTurn D_801056F8 test)",
       "inferred_type": "Authored access view only; no data matching claim"
+    },
+    {
+      "name": "SfAnimZeroVec",
+      "address": "0x80012330",
+      "size": 16,
+      "access_width": 4,
+      "identity_evidence": "Constant zero AnimVec {0,0,0,0} in MAIN rodata copied into spineAim by sub_8007A49C (reconstruction animate.c D_8001232C/zero vector)",
+      "inferred_type": "Authored access view only; no data matching claim"
     }
   ]
 }
