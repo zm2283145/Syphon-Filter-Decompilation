@@ -96,7 +96,7 @@ void sub_80025DFC(uint8_t *gobjPtr, int32_t action)
     extern uint8_t sfPsIsTime(uint32_t tick, uint32_t delay) __asm__("GameSysIsTime");
     extern void WeaponSubRound(SfPsGobj *gobj);
     extern void SniperShoot(void);
-    extern int32_t sub_8003352C(SfPsGobj *gobj, int32_t canHit, int32_t c);
+    extern int32_t sub_8003352C(void *gobj, int32_t canHit, int32_t c);
     extern int32_t WeaponGetDeathAction(int32_t weapon);
     extern void DamageGOBJ(int32_t from, int32_t by, int32_t to, int32_t damage, int32_t kind);
     extern void WeaponDoFiredCallback(int32_t id, int32_t weapon);

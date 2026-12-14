@@ -9013,6 +9013,13 @@
       "size": 16,
       "access_width": 4,
       "identity_evidence": "Offset vector passed to sub_8006E6A8 by sub_80089684. View of the start of D_8010DDBC; no new Data."
+    },
+    {
+      "name": "SfWord_8010C390",
+      "address": "0x8010C390",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "TargetShoot checks bits 3-5 of the word at gWeaponInfo + 12, stride 32. Same word as the BASEEXT flag view; no new Data."
     }
   ]
 }

@@ -697,3 +697,254 @@ int32_t sub_8001EE00(void)
     return 1;
 }
 #endif
+
+#ifdef SF_PS1_MATCHING
+/* TargetShoot (prototype MAP name). Both US callers pass a zero third argument.
+ * FORCED: asm_barrier keeps the object live at entry and separates the shared
+ * miss exit. The byte conversion and unused target direction are shaping_local.
+ * The retail NPCDoNoDamage stub ignores the supplied ID (dummy_argument). */
+int32_t sub_8003352C(void *object, int32_t input, int32_t unused)
+{
+    typedef struct SfTsVec { int32_t x, y, z; uint32_t : 32; } SfTsVec;
+    typedef struct SfTsFrame { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfTsFrame;
+    typedef struct SfTsAnim { uint8_t unknown_00[12]; SfTsFrame *frame; } SfTsAnim;
+    typedef struct SfTsMove { SfTsVec pos; } SfTsMove;
+    typedef struct SfTsHealth { uint8_t unknown_00[8]; int16_t health; } SfTsHealth;
+    typedef struct SfTsNpc { uint8_t unknown_00[32]; uint32_t flags; } SfTsNpc;
+    typedef struct SfTsTarget {
+        int16_t targetId; uint8_t unknown_02[2]; uint32_t flags; uint8_t unknown_08[80];
+        int16_t value; uint8_t unknown_5A[2]; int16_t victim; int16_t extra; uint16_t fx; uint8_t unknown_62[18];
+        SfTsVec hitPos; uint8_t unknown_84[16]; SfTsVec hitNormal; uint8_t unknown_A4[24];
+        int16_t lastTarget; uint8_t unknown_BE[2]; int32_t tick; int32_t prevTick; int8_t hits; uint8_t unknown_C9[7]; int32_t shotTick;
+    } SfTsTarget;
+    typedef struct SfTsObj {
+        uint8_t unknown_00[2]; int16_t id; uint8_t unknown_04[4]; SfTsAnim *anim; SfTsMove *move; uint8_t unknown_10[4];
+        SfTsTarget *target; SfTsHealth *healthInfo; SfTsNpc *npc; uint8_t unknown_20[2]; uint8_t npcState;
+    } SfTsObj;
+    typedef struct SfTsInfo { int32_t model; uint8_t unknown_04[32]; union { uint8_t weapon; uint32_t flags; } u; uint8_t unknown_28[8]; int32_t refId; SfTsObj *runtime; uint8_t unknown_38[20]; } SfTsInfo;
+    typedef struct SfTsModel { int16_t type; uint8_t unknown_02[18]; } SfTsModel;
+    typedef struct SfTsKind { uint32_t unknown_00 : 3; uint32_t kind : 3; uint32_t unknown_06 : 26; uint8_t unknown_04[28]; } SfTsKind;
+    typedef struct SfTsDamage { uint32_t accuracy : 6; uint32_t nearDamage : 10; uint32_t farDamage : 10; uint32_t unknown_26 : 6; uint8_t unknown_04[28]; } SfTsDamage;
+    extern int32_t sfTsPlayerId __asm__("gPlayerOffset");
+    extern SfTsInfo *sfTsInfos __asm__("gameObjectsInfo");
+    extern SfTsModel *sfTsModels __asm__("gameObjectsModelInfo");
+    extern uint16_t sfTsWeapon __asm__("gCurrentWeapon");
+    extern int32_t sfTsTick __asm__("gExeTick");
+    extern int16_t sfTsDefaultFx __asm__("SfHalf_80116A20");
+    extern int32_t sfTsStreak __asm__("SfWord_80116938");
+    extern SfTsKind sfTsKinds[] __asm__("SfWord_8010C390");
+    extern SfTsDamage sfTsDamage[] __asm__("SfWord_8010C398");
+    extern void sfTsRecoil(void *object, uint8_t npc) __asm__("AnimateGobjRequestShotRecoil");
+    extern int32_t sfTsViewCone(int32_t id, SfTsVec *from, SfTsVec *dir, int32_t range, int32_t angle, SfTsVec *at) __asm__("TargetViewConeCheck");
+    extern void sfTsRequest(int32_t id, int32_t action) __asm__("CASRequestAction");
+    extern void sfTsDamageGobj(int16_t from, int16_t owner, int16_t id, int16_t damage, int16_t action) __asm__("DamageGOBJ");
+    extern int32_t sfTsDeathAction(int32_t weapon) __asm__("WeaponGetDeathAction");
+    extern void sfTsDistance(SfTsVec *a, SfTsVec *b, int32_t *out) __asm__("EGSGeometry_GetFuzzyDistancePoint2Point");
+    extern void sfTsRegister(void *at, void *normal, void *dir, void *texture, void *extra) __asm__("EGSDisplayRegisterDamage");
+    extern void sfTsTerrain(int32_t id, int32_t *at, int32_t *normal, int32_t *dir, int32_t fx) __asm__("DamageTerrain");
+    extern int32_t sfTsNoDamage(int32_t id) __asm__("NPCDoNoDamage");
+    extern int32_t sfTsRand(void) __asm__("rand");
+    extern uint8_t sfTsMissPoint(void *t, int32_t *from, int32_t *to, int32_t *out) __asm__("sub_800340AC");
+    SfTsObj *rt = object;
+    SfTsVec muzzle;
+    SfTsVec me;
+    SfTsVec tpos;
+    SfTsVec dir;
+    SfTsVec tdir;
+    int32_t dist;
+    SfTsTarget *target;
+    SfTsObj *t;
+    SfTsObj *r;
+    int32_t value;
+    uint16_t fx;
+    int16_t weapon;
+    int32_t ref;
+    int32_t type;
+    uint8_t visible, canHit;
+
+    __asm__("" : : "r"(rt));
+    canHit = input;
+    t = 0;
+    target = rt->target;
+    visible = 1;
+    value = target->value;
+    if (rt->id == sfTsPlayerId) {
+        sfTsRecoil(rt, 0);
+    } else {
+        sfTsRecoil(rt, 1);
+    }
+    fx = target->fx;
+    if ((int16_t)target->fx == 0) {
+        fx = sfTsDefaultFx;
+    }
+    weapon = rt->id != sfTsPlayerId
+        ? (sfTsInfos[rt->id].u.weapon ? sfTsInfos[rt->id].u.weapon
+           : ((sfTsInfos[rt->id].u.flags & 0x3000) == 0x1000 ? 19
+              : ((sfTsInfos[rt->id].u.flags & 0x3000) == 0x2000 ? 20 : 0)))
+        : sfTsWeapon;
+    dir.x = rt->anim->frame->m[0][2];
+    dir.y = rt->anim->frame->m[1][2];
+    dir.z = rt->anim->frame->m[2][2];
+    dir.y = -dir.y;
+    me = rt->move->pos;
+    if (rt->target->targetId >= 0) {
+        t = sfTsInfos[rt->target->targetId].runtime;
+        tdir.x = t->anim->frame->m[0][2];
+        tdir.y = t->anim->frame->m[1][2];
+        tdir.z = t->anim->frame->m[2][2];
+        tdir.y = -tdir.y;
+        tpos = t->move->pos;
+        if (sfTsKinds[weapon].kind == 2) {
+            visible = sfTsViewCone(rt->id, &me, &dir, 32000, 2048, &tpos);
+        }
+    } else {
+        sfTsRequest(rt->id, 43);
+    }
+    target->shotTick = sfTsTick;
+    if (target->extra >= 0) {
+        sfTsDamageGobj(rt->id, rt->id, target->extra, sfTsDamage[weapon].farDamage, 0x892);
+    }
+    ref = sfTsInfos[rt->id].refId;
+    if (ref >= 0 && rt->npcState == 2 && ref != target->extra && (rt->npc->flags & 0x1000000)) {
+        r = sfTsInfos[ref].runtime;
+        if (r->healthInfo->health > 0) {
+            type = r->id == 666 ? 666 : sfTsModels[sfTsInfos[r->id].model].type;
+            if (type == 55) {
+                sfTsDamageGobj(rt->id, rt->id, ref, sfTsDamage[weapon].nearDamage, 0x892);
+            } else {
+                sfTsDamageGobj(rt->id, rt->id, ref, sfTsDamage[weapon].nearDamage, sfTsDeathAction(weapon));
+                return 1;
+            }
+        }
+    }
+    if (rt->target->targetId < 0 || !visible) {
+        muzzle.x = rt->anim->frame->t[0];
+        muzzle.y = rt->anim->frame->t[1];
+        muzzle.z = rt->anim->frame->t[2];
+        muzzle.y = -muzzle.y;
+        sfTsDistance(&muzzle, &target->hitPos, &dist);
+        if (dist < 961) {
+            ref = sfTsDamage[weapon].nearDamage;
+        } else {
+            ref = sfTsDamage[weapon].farDamage;
+        }
+        if (target->victim >= 0) {
+            if (target->victim == sfTsPlayerId) {
+                goto done;
+            }
+            sfTsDamageGobj(rt->id, rt->id, target->victim, ref, sfTsDeathAction(weapon));
+            return 0;
+        }
+        if (weapon != 16) {
+            int16_t fx16;
+            int32_t id;
+            void *tex;
+            SfTsVec *hit;
+            SfTsVec *normal;
+
+            fx16 = fx;
+            id = rt->id;
+            tex = BulletTextureGet(fx16);
+            hit = &target->hitPos;
+            normal = &target->hitNormal;
+            if (tex != 0) {
+                sfTsRegister(hit, normal, &dir, tex, 0);
+            }
+            sfTsTerrain(id, &hit->x, &normal->x, &dir.x, fx16);
+        } else {
+            sfTsTerrain(rt->id, &target->hitPos.x, &target->hitNormal.x, &dir.x, (int16_t)fx);
+        }
+        if (rt->id == sfTsPlayerId) {
+            goto missed;
+        }
+        return 0;
+    }
+    if (target->lastTarget != target->targetId) {
+        target->lastTarget = target->targetId;
+        target->tick = target->prevTick = sfTsTick;
+        target->hits = 0;
+    } else if (rt->target->flags & 2) {
+        target->prevTick = target->tick;
+        target->tick = sfTsTick;
+        if (++target->hits > 100) {
+            target->hits = 100;
+        }
+    }
+    if (rt->npcState == 2) {
+        if (t->id == sfTsPlayerId && sfTsNoDamage(rt->id)) {
+            value = 0;
+        }
+        if (value >= 120) {
+            return value;
+        }
+    } else if (value >= 100 || weapon == 16) {
+        return 100;
+    }
+    if (!canHit || value <= 0 || value < sfTsRand() % 100) {
+        SfTsVec v;
+
+        if (rt->npcState == 2) {
+            SfTsObj *vic;
+
+            vic = 0;
+            if (target->victim >= 0) {
+                vic = sfTsInfos[rt->target->victim].runtime;
+            }
+            if (vic != 0 && !(vic->npcState == 1 || vic->npcState == 2) && vic->healthInfo->health > 0) {
+                int32_t saved = target->targetId;
+
+                target->targetId = -1;
+                sfTsDamageGobj(rt->id, rt->id, target->victim, sfTsDamage[weapon].farDamage, sfTsDeathAction(weapon));
+                target->targetId = saved;
+                goto done;
+            }
+            if ((rt->target->flags & 2) && target->targetId == sfTsPlayerId) {
+                if (sfTsMissPoint(t, &me.x, &me.x, &v.x) == 1) {
+                    int16_t fx2 = sfTsDefaultFx;
+                    int32_t id = rt->id;
+                    void *tex = BulletTextureGet(fx2);
+
+                    if (tex != 0) {
+                        sfTsRegister(&me, &v, &v, tex, 0);
+                    }
+                    sfTsTerrain(id, &me.x, &v.x, &v.x, fx2);
+                }
+                return 0;
+            }
+            if (vic == 0) {
+                sfTsTerrain(rt->id, &target->hitPos.x, &target->hitNormal.x, &target->hitNormal.x, (int16_t)fx);
+            }
+            return 0;
+        }
+        if (rt->target->flags & 2) {
+            v.x = me.x - target->hitPos.x;
+            v.y = me.y - target->hitPos.y;
+            v.z = me.z - target->hitPos.z;
+            target->hitPos.x += (v.x >> 4) + (sfTsRand() & 0xFF) - 127;
+            target->hitPos.y += (v.y >> 4) + (sfTsRand() & 0xFF) - 127;
+            target->hitPos.z += (v.z >> 4) + (sfTsRand() & 0xFF) - 127;
+            sfTsTerrain(rt->id, &target->hitPos.x, &target->hitNormal.x, &v.x, (int16_t)fx);
+        } else if (target->victim >= 0) {
+            if (target->victim != sfTsPlayerId) {
+                muzzle.x = rt->anim->frame->t[0];
+                muzzle.y = rt->anim->frame->t[1];
+                muzzle.z = rt->anim->frame->t[2];
+                muzzle.y = -muzzle.y;
+                sfTsDistance(&muzzle, &target->hitPos, &dist);
+                sfTsDamageGobj(rt->id, rt->id, target->victim,
+                               dist < 961 ? sfTsDamage[weapon].nearDamage : sfTsDamage[weapon].farDamage,
+                               sfTsDeathAction(weapon));
+            }
+        } else {
+            sfTsTerrain(rt->id, &target->hitPos.x, &target->hitNormal.x, &target->hitNormal.x, (int16_t)fx);
+        }
+missed:
+        sfTsStreak = sfTsStreak > 0 ? -1 : sfTsStreak - 1;
+done:
+        __asm__("" : : : "memory");
+        return 0;
+    }
+    sfTsStreak = sfTsStreak < 0 ? 1 : sfTsStreak + 1;
+    return value;
+}
+#endif

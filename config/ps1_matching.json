@@ -18480,6 +18480,23 @@
       "forced_match": [
         "shaping_local"
       ]
+    },
+    {
+      "name": "sub_8003352C",
+      "address": "0x8003352C",
+      "size": 2944,
+      "target_sha256": "13f21cc615950f9f9a70335cb904c756e5d0e91765259d46fc11ee500fce483f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerOffset,gameObjectsInfo,gameObjectsModelInfo,gCurrentWeapon,gExeTick,SfHalf_80116A20,SfWord_80116938"
+      ],
+      "forced_match": [
+        "asm_barrier",
+        "shaping_local",
+        "dummy_argument"
+      ]
     }
   ],
   "external_functions": [
@@ -20322,11 +20339,6 @@
     {
       "name": "SsSepSetCrescendo",
       "address": "0x800F2940"
-    },
-    {
-      "name": "sub_8003352C",
-      "address": "0x8003352C",
-      "identity_evidence": "Retail inventory start; counterpart of the prototype SIPHON.MAP TargetShoot (target.c), called by sub_80025DFC with (gobj, 1, 0); body not reconstructed"
     },
     {
       "name": "srand",
