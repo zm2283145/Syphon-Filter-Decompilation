@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "16b9828ae11ff3957f48ebd7fa529a21f8eeb09a652e3e3deede391a1589a696",
+  "source_digest": "1d381c1ce098948f04e62512671b56b5b56692b33cf8d2ef3223de6f6a684254",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -25829,12 +25829,27 @@
       "compiled_size": 916,
       "compiled_sha256": "65401ea3f7b6a1adc416473d231aee590e22f5cdf26dd9971ebfcd00e9627ee1",
       "exact": true
+    },
+    {
+      "name": "sf_math_linear3_provider",
+      "source_path": "src/recovered/math_linear3.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x800DA628",
+      "target_size": 3100,
+      "compiled_size": 3100,
+      "compiled_sha256": "bb901f07b209376bf55dd3cb0c5cea65c6954ef0997fdda7b9e42232bb25ba82",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "16b9828ae11ff3957f48ebd7fa529a21f8eeb09a652e3e3deede391a1589a696",
+    "source_digest": "1d381c1ce098948f04e62512671b56b5b56692b33cf8d2ef3223de6f6a684254",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

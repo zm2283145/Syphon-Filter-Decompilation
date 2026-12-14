@@ -18660,6 +18660,20 @@
         "duplicate_alias",
         "offset_arithmetic"
       ]
+    },
+    {
+      "name": "sf_math_linear3_provider",
+      "address": "0x800DA628",
+      "size": 3100,
+      "target_sha256": "bb901f07b209376bf55dd3cb0c5cea65c6954ef0997fdda7b9e42232bb25ba82",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "forced_match": [
+        "spelled_arithmetic"
+      ]
     }
   ],
   "external_functions": [
@@ -19196,16 +19210,6 @@
       "name": "sf_EGSFrameSetPosition",
       "address": "0x800DC8AC",
       "status": "Existing guest word-ABI alias of the independently matched canonical frame routine; no additional function credit."
-    },
-    {
-      "name": "sf_math_linear3_provider",
-      "address": "0x800da628",
-      "prototype": "0x800d43b4",
-      "size": 3100,
-      "prototype_size": 2700,
-      "status": "unverified dependency",
-      "original_name": null,
-      "identity_evidence": "Own complete88B caller JAL64 entries and independently fingerprinted closed native providers. Actual3100 and prototype2700 genuinely differ; entry reference only, no same-body/algorithm, provider C, original type or ABI claim."
     },
     {
       "name": "sub_8001B584",

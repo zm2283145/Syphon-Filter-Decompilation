@@ -135,6 +135,14 @@ view make the 916 bytes forced C. The pose callee remains uncredited:
 `RotMatrixYXZ` writes only rotation, but `EGSFrameSetRotationMatrix` reads
 translation Y on the world-frame path.
 
+`sf_math_linear3_provider` (`0x800DA628`, 3,100 bytes) adapts the elimination
+in MrSapps/UnfilteredSyphon `8950f27`, `src/main/egsmath.c:EGSMathINT_Solve3LinearEquationsIn3Unknowns`.
+The team's `game_batch149.c:sub_800DA628` supplies the US six-permutation
+pivot search and signed rescaling. Conditional row wrap instead of modulo
+three is disclosed as forced C. Only the US PS1 provider is credited; the
+2,700-byte prototype at `0x800D43B4` differs. The host adapter, caller and
+scale helper retain their existing ownership.
+
 The MOVIE counterpart files use the same MrSapps/UnfilteredSyphon `8950f27`
 reference. `MovieOutCallback` continues Claude's retail draft at `0x8013DF00`.
 Its two empty compiler barriers keep the output-index read before the slice
