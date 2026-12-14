@@ -155,7 +155,7 @@ def asm_instructions(body):
         if is_asm_label(clean, m):
             continue
         parts = re.findall(r'"((?:[^"\\]|\\.)*)"|#\s*(\w+)', m.group(1))
-        text = ''.join(lit if lit else 'sym_' + arg for lit, arg in parts)
+        text = ''.join(lit if lit or not arg else 'sym_' + arg for lit, arg in parts)  # an empty literal emits nothing
         out.append([i.strip() for i in re.split(r'\\n|\\t|;', text) if i.strip()])
     return out
 

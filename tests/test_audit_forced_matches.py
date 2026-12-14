@@ -181,5 +181,8 @@ def test_debug_assert_asm_allows_only_sp_tests_and_break_words():
     assert audit.check_debug_assert_asm(row, [(raw, '')], raw_uses, spans, bytes(image)) == []
     assert audit.is_sp_branch_word(0x07A00004) and not audit.is_sp_branch_word(0x04810004)
     assert audit.is_break_word(0x0000000D) and not audit.is_break_word(0x0000000C)
+    # An empty asm barrier beside the declared asm is not an asm instruction (it is a forced asm_barrier).
+    barrier = body.replace('b: ; }', 'b: __asm__(""); }')
+    assert audit.check_debug_assert_asm(row, [(barrier, '')], uses, spans, bytes(image)) == []
     # The macros are instruction-emitting inline asm: undeclared use is an error.
     assert audit.check_original_inline_asm(dict(name='f', address='0x800DDC34', size=240), variants, 'OVERLAY')
