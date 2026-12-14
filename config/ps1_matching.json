@@ -1185,6 +1185,14 @@
       "target_sha256": "8906e45eb434d5086b78502f4b10280b8e2eee751527e7878cc40bec7be54b18"
     },
     {
+      "name": "unidentified_code_800C6E24",
+      "address": "0x800C6E24",
+      "size": 36,
+      "asm_source": "src/asm/egs_unnamed_800c6e24.s",
+      "target_sha256": "2eeb0c6cb133c59803054b28f0685ba9eaf71a8c51c4e614bda24de6282491af",
+      "asm_evidence": "Hand-written asm (owner standing rule 2026-12-13): unnamed local routine of the EGS asm file between EGSMathFIXDiv and EGSMiscMemcpy (both hand-written); same 9 instructions at prototype 0x800C1EE8 with no MAP symbol; $8/$9 temporaries with $2/$3 free (natural C gives 4/9 words); unreferenced. Evidence: src/asm/egs_unnamed_800c6e24.s header, docs/BYTEMATCH.md, agents/_wip/claude-match-ovl/ASM-EVIDENCE.md section 1."
+    },
+    {
       "name": "EGSMiscMemcpy",
       "address": "0x800C6E48",
       "size": 100,
@@ -18138,32 +18146,6 @@
       ]
     },
     {
-      "name": "sub_80038E1C",
-      "address": "0x80038E1C",
-      "size": 1524,
-      "target_sha256": "70c6aa908adc8342fae532595acdc7f949b6e0ac050c5b1b9b3784e3de154e0f",
-      "compiler": "gcc-2.7.2-psx",
-      "assembler_flags": [
-        "-G8",
-        "--dont-force-G0",
-        "--absolute-externs=gameObjectsInfo,gCASJoystickGobjID,SfWord_8010BCA0,SfWord_8010BB54"
-      ]
-    },
-    {
-      "name": "sub_8006E6A8",
-      "address": "0x8006E6A8",
-      "size": 1208,
-      "target_sha256": "9ef0a393c5985ef707452afa927016aaa82ce12c6b3f88d1d71e11fc3b755295",
-      "compiler": "gcc-2.7.2-psx",
-      "assembler_flags": [
-        "-G8",
-        "--dont-force-G0"
-      ],
-      "forced_match": [
-        "shaping_local"
-      ]
-    },
-    {
       "name": "sub_80087528",
       "address": "0x80087528",
       "size": 312,
@@ -18204,6 +18186,59 @@
       "forced_match": [
         "duplicate_alias",
         "shaping_local"
+      ]
+    },
+    {
+      "name": "sub_80038E1C",
+      "address": "0x80038E1C",
+      "size": 1524,
+      "target_sha256": "70c6aa908adc8342fae532595acdc7f949b6e0ac050c5b1b9b3784e3de154e0f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gCASJoystickGobjID,SfWord_8010BCA0,SfWord_8010BB54"
+      ]
+    },
+    {
+      "name": "sub_8006E6A8",
+      "address": "0x8006E6A8",
+      "size": 1208,
+      "target_sha256": "9ef0a393c5985ef707452afa927016aaa82ce12c6b3f88d1d71e11fc3b755295",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "forced_match": [
+        "shaping_local",
+        "spelled_arithmetic"
+      ]
+    },
+    {
+      "name": "sub_800E1C18",
+      "address": "0x800E1C18",
+      "size": 256,
+      "target_sha256": "26b4bbb09aad37dc25233a4d02f8a28a8a9c77f321d5f17c34e8830976196abf",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ]
+    },
+    {
+      "name": "sub_80088EFC",
+      "address": "0x80088EFC",
+      "size": 184,
+      "target_sha256": "21c8068c02a987569a91e693b33f41c4c2a9397738cb3023eb3df6dcaae6d99d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "forced_match": [
+        "asm_barrier"
       ]
     },
     {
@@ -19576,11 +19611,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "sub_80088EFC",
-      "address": "0x80088EFC",
-      "status": "US retail approximate-distance call target of sub_80088FB4; address binding only, independent C matching hold unchanged."
-    },
-    {
       "name": "TextStringMakeNoise",
       "address": "0x800861AC",
       "prototype": "0x80085118",
@@ -20062,6 +20092,10 @@
       "status": "Exact US retail implementation; existing link binding retained."
     },
     {
+      "name": "sub_80027094",
+      "address": "0x80027094"
+    },
+    {
       "name": "sub_80076380",
       "address": "0x80076380",
       "status": "Exact US retail implementation; existing link binding for GetSortOrder retained."
@@ -20081,6 +20115,10 @@
     {
       "name": "sub_8001D9A4",
       "address": "0x8001D9A4"
+    },
+    {
+      "name": "sub_80020258",
+      "address": "0x80020258"
     },
     {
       "name": "sub_800959EC",
@@ -20113,6 +20151,10 @@
     {
       "name": "sub_80036A1C",
       "address": "0x80036A1C"
+    },
+    {
+      "name": "sub_800382B0",
+      "address": "0x800382B0"
     },
     {
       "name": "sub_8003D100",

@@ -559,6 +559,7 @@ void sub_8006E6A8(void *gobjArg, int32_t radius, int32_t grabRadius, void *ofsAr
     if (-dist < r) {
         hit1 = 1;
         if (push != 0) {
+            /* FORCED: spelled_arithmetic - r - -dist instead of r + dist (publisher round 10: r + dist gives 1,204 B, nonmatching). */
             push->vx = EGSMathFIXMul(n.vx, r - -dist);
             push->vy = EGSMathFIXMul(n.vy, r + dist);
             push->vz = EGSMathFIXMul(n.vz, r + dist);
