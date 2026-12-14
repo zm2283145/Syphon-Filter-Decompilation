@@ -108,7 +108,7 @@ SF_API uintptr_t sf_test_reference_call(uint32 kind,uint32 implementation,uint32
 
 /* Host call boundary for EGSDebugAssert (0x800DDC34). Moved here from src/recovered/main_a_retail_state.c when the
    routine became matched PS1 C (src/recovered/publisher_r11_debug_assert.c, PS1-only: its sp tests and break are asm). */
-void EGSDebugAssert(int32_t a0, int32_t a1, const char * a2, int32_t a3)
+void EGSDebugAssert(uint8_t a0, const char *a1, const char * a2, int32_t a3)
 {
     uint32_t args[4];
     args[0] = (uint32_t)(uintptr_t)a0;

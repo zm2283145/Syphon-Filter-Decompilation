@@ -1449,7 +1449,7 @@ void MenuMovePairedItemCursor(sint32 cursor)
     extern sint16 SysPlaySong(sint32 type, sint32 song, sint32 source, sint32 position);
     extern void sf_menu_func_8013E9A8(sint32 first, sint32 second);
     extern void TextSetStringIntensity(uint16 text, sint32 r, sint32 g, sint32 b);
-    extern void EGSDebugAssert(sint32 condition, sint32 unused, const char *file, sint32 line);
+    extern void EGSDebugAssert(uint8 halt, const char *message, const char *file, sint32 line);
     extern sint16 *TextStringRect(uint16 text, sint32 all);
     extern void MenuTruncateTextItems(sint32 index);
     sint32 dir = cursor - sf_menu_cursor_80145DA4;
