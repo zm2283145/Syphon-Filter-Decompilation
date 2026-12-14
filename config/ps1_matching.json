@@ -18332,6 +18332,50 @@
       ]
     },
     {
+      "name": "sub_80095464",
+      "address": "0x80095464",
+      "size": 1416,
+      "target_sha256": "5639e5a05508983f1bd7bdb919d57049ca0903348bf30807c52b470e42181fb4",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "forced_match": [
+        "shaping_local"
+      ]
+    },
+    {
+      "name": "EGSDebugAssert",
+      "address": "0x800DDC34",
+      "size": 240,
+      "target_sha256": "2bc7f892176d361c80a6d624e3d4705e6ef1a8597adf3a7e3afc465db43ed11f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "rodata": {
+        "address": "0x800139A8",
+        "size": 20,
+        "target_sha256": "f08d4488d2ed30bd881eb52d5334aec1457f862f98ac3b263422df639b001411"
+      },
+      "original_inline_asm": "debug_assert_asm",
+      "original_inline_asm_ranges": [
+        [
+          "0x800DDC5C",
+          "0x800DDC64"
+        ],
+        [
+          "0x800DDCC0",
+          "0x800DDCCC"
+        ]
+      ],
+      "forced_match": [
+        "asm_barrier"
+      ]
+    },
+    {
       "name": "sub_8005DE18",
       "address": "0x8005DE18",
       "size": 3704,
@@ -19487,11 +19531,6 @@
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
-      "name": "EGSDebugAssert",
-      "address": "0x800DDC34",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
       "name": "EGSDisplayRemoveDamage",
       "address": "0x800CD1EC",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
@@ -20035,12 +20074,6 @@
       "address": "0x8002E6F4",
       "status": "unverified dependency",
       "identity_evidence": "Authored name; retail address binding only: call target of TGTObjDispatch"
-    },
-    {
-      "name": "sub_80095464",
-      "address": "0x80095464",
-      "status": "unverified dependency",
-      "identity_evidence": "Authored name; retail address binding only (match-main): predicate called by sub_80096A30 with (obj + 68, word 36, word 48)"
     },
     {
       "name": "sub_800C1B54",

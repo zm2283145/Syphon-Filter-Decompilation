@@ -371,6 +371,8 @@ void sub_8007A49C(AnimSlot *slot) {
             toTarget.vz = target->vz - bonePos.vz;
             toTarget.vy -= 0xC0;
             VECTOR_ANGLES(toTarget, targetAng);
+            /* FORCED: shaping_local (publisher r11) - this angle is never read: the computation and its frame store exist
+               only because 'unused' is address-taken (AnimUse above); retail computes it. */
             ANGLE_SUB(unused, targetAng, rootAng);
             aim->tick[2] = sfAn_gSystemTick;
             sfAn_EGSFrameUpdateNode(upperArm);

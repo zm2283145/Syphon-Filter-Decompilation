@@ -26,6 +26,10 @@ counted as forced C). Every asm template in the body is checked instruction by i
 its declaration. Instruction-emitting inline asm in a row with neither declaration is an error, except in the MAIN
 rows listed in config/inline_asm_grandfathered.json (credited before the ruling; not relabelled).
 
+Debug-assert asm (owner ruling 2026-12-13): "original_inline_asm": "debug_assert_asm" allows only the stack-pointer sign test
+(bgez/bltz $29 with its unfilled delay-slot nop: SF_SP_TEST_BGEZ/BLTZ) and break words (SF_BREAK or .word of a break
+encoding); its ranges must cover exactly those words, and with the retail executable present every word in them is checked.
+
 Usage: python tools/audit_forced_matches.py [--list]
 """
 import argparse
@@ -72,7 +76,8 @@ DETECTORS = {
 # Instruction-emitting inline asm: an asm statement with a non-empty template, or a psx_inline.h macro.
 INLINE_ASM = re.compile(r'(?:^|[;{}]|^[ \t]*#[ \t]*define[ \t]+\w+(?:\([^)]*\))?)\s*'
                         r'(?:__asm__|__asm|asm)\s*(?:__volatile__|__volatile|volatile)?\s*\(\s*"[^"]'
-                        r'|\bSF_SPAD_[A-Z0-9_]+\s*\(|\bSF_LOAD_DELAY\s*\(|\bSF_GTE_[A-Z0-9_]+\s*\(', re.M)
+                        r'|\bSF_SPAD_[A-Z0-9_]+\s*\(|\bSF_LOAD_DELAY\s*\(|\bSF_GTE_[A-Z0-9_]+\s*\('
+                        r'|\bSF_SP_TEST_[A-Z]+\s*\(|\bSF_BREAK\s*\(', re.M)
 ASM_TEMPLATE = re.compile(r'(?:__asm__|__asm|asm)\s*(?:__volatile__|__volatile|volatile)?\s*\(\s*((?:"(?:[^"\\]|\\.)*"\s*|#\s*\w+\s*)+)')
 SWITCH_INSNS = [r'\.set (?:no)?at', r'lui \$1, ?0x1f80', r'sw \$29, ?0\(\$1\)', r'lui \$29, ?0x1f80',
                 r'ori \$29, ?\$29, ?0x3e0', r'lw \$29, ?0\(\$29\)']
@@ -81,7 +86,15 @@ NOP_AFTER = re.compile(r'lw \$29, ?0\(\$29\)|jal \S+', re.I)
 CALL_INSNS = SWITCH_INSNS + [r'move \$[4-7], ?%\d', r'jal [A-Za-z_][A-Za-z0-9_]*', r'\.set (?:no)?reorder']
 SWITCH_MACROS = re.compile(r'SF_SPAD_STACK_(?:ENTER|LEAVE|LEAVE_WAIT)\Z')
 CALL_MACROS = re.compile(r'SF_SPAD_(?:STACK_(?:ENTER|LEAVE|LEAVE_WAIT)|CALL0|CALL1|CALL0_WAIT)\Z')
-ORIGINAL_INLINE_ASM = {'scratchpad_stack_switch'}
+ORIGINAL_INLINE_ASM = {'scratchpad_stack_switch', 'debug_assert_asm'}
+# debug_assert_asm (owner ruling 2026-12-13): only the stack-pointer sign test (bgez/bltz $29 + its unfilled delay-slot
+# nop) and break words. The ranges hold exactly those words; with the retail executable present they are checked
+# word by word.
+DEBUG_ASSERT_INSNS = [r'b(?:gez|ltz) \$29, ?(?:%\d+|[A-Za-z_.$][\w.$]*)', r'break(?: (?:0x[0-9a-f]+|\d+)(?:, ?(?:0x[0-9a-f]+|\d+))?)?',
+                      r'\.word (?:%\d+|0x[0-9a-f]+|\d+)']
+DEBUG_ASSERT_MACROS = re.compile(r'SF_SP_TEST_(?:BGEZ|BLTZ)\Z|SF_BREAK\Z')
+SP_BRANCH = re.compile(r'b(?:gez|ltz) \$29\b', re.I)
+RETAIL_EXE = ROOT / 'analysis/retail-1.0/extracted/SCUS_942.40'
 INLINE_ASM_GRANDFATHERED = frozenset(json.loads((ROOT / 'config/inline_asm_grandfathered.json').read_text())['rows'])
 # Credited rows whose bodies already tripped a detector when the forced_match field was introduced.
 # They are not relabelled by this audit (owner decision 2026-12-13); see local survey notes in the PR.
@@ -142,7 +155,7 @@ def asm_instructions(body):
         if is_asm_label(clean, m):
             continue
         parts = re.findall(r'"((?:[^"\\]|\\.)*)"|#\s*(\w+)', m.group(1))
-        text = ''.join(lit if lit else 'sym_' + arg for lit, arg in parts)
+        text = ''.join(lit if lit or not arg else 'sym_' + arg for lit, arg in parts)  # an empty literal emits nothing
         out.append([i.strip() for i in re.split(r'\\n|\\t|;', text) if i.strip()])
     return out
 
@@ -170,6 +183,8 @@ def check_original_inline_asm(row, variants, scope='OVERLAY'):
         return []
     if not uses:
         errors.append(f'{name}: declares inline asm but the source emits none')
+    if kind == 'debug_assert_asm' and not forced_call:
+        return errors + check_debug_assert_asm(row, variants, uses, spans or [])
     macros, insns = (CALL_MACROS, CALL_INSNS) if forced_call else (SWITCH_MACROS, SWITCH_INSNS)
     macro_uses = sorted({u.split('(')[0].strip() for u in uses if u.startswith('SF_')})
     if any(not macros.match(u) for u in macro_uses):
@@ -179,6 +194,60 @@ def check_original_inline_asm(row, variants, scope='OVERLAY'):
                   and not (i.lower() == 'nop' and k and NOP_AFTER.fullmatch(template[k - 1]))})
     if bad:
         errors.append(f'{name}: inline asm template has instructions outside its declaration: {bad}')
+    return errors
+
+
+def is_break_word(word):
+    return word & 0xFC00003F == 0x0D
+
+
+def is_sp_branch_word(word):
+    return word >> 26 == 1 and (word >> 21) & 31 == 29 and (word >> 16) & 31 in (0, 1)
+
+
+def check_debug_assert_asm(row, variants, uses, spans, image=None):
+    """debug_assert_asm: sp sign tests (bgez/bltz $29 + delay-slot nop) and break words only, exactly covering the ranges."""
+    name, errors = row['name'], []
+    macro_uses = [u.split('(')[0].strip() for u in uses if u.startswith('SF_')]
+    if any(not DEBUG_ASSERT_MACROS.match(u) for u in macro_uses):
+        errors.append(f'{name}: inline asm macros not allowed by debug_assert_asm: {sorted(set(u for u in macro_uses if not DEBUG_ASSERT_MACROS.match(u)))}')
+    branches = sum(1 for u in macro_uses if u.startswith('SF_SP_TEST_'))
+    breaks = sum(1 for u in macro_uses if u == 'SF_BREAK')
+    bad = []
+    templates = [template for body, _ in variants[:1] for template in asm_instructions(body)]
+    for body, _ in variants:
+        for template in asm_instructions(body):
+            for k, insn in enumerate(template):
+                word = re.fullmatch(r'\.word (0x[0-9a-f]+|\d+)', insn, re.I)
+                if not any(re.fullmatch(p, insn, re.I) for p in DEBUG_ASSERT_INSNS) and not (
+                        insn.lower() == 'nop' and k and SP_BRANCH.match(template[k - 1])):
+                    bad.append(insn)
+                elif word and not is_break_word(int(word.group(1), 0)):
+                    bad.append(insn)
+    if bad:
+        errors.append(f'{name}: inline asm template has instructions outside debug_assert_asm: {sorted(set(bad))}')
+    for template in templates:
+        branches += sum(1 for insn in template if SP_BRANCH.match(insn))
+        breaks += sum(1 for insn in template if re.match(r'break\b|\.word', insn, re.I))
+    if not branches:
+        errors.append(f'{name}: debug_assert_asm needs at least one stack-pointer test')
+    if sum(b - a for a, b in spans) != 8 * branches + 4 * breaks:
+        errors.append(f'{name}: original_inline_asm_ranges must cover exactly the sp tests (8 bytes each) and break words (4 bytes each)')
+    if image is None and RETAIL_EXE.is_file():
+        image = RETAIL_EXE.read_bytes()
+    if image is not None:
+        load = int.from_bytes(image[0x18:0x1C], 'little')
+        for a, b in spans:
+            words = [int.from_bytes(image[0x800 + x - load:0x804 + x - load], 'little') for x in range(a, b, 4)]
+            k = 0
+            while k < len(words):
+                if is_sp_branch_word(words[k]) and k + 1 < len(words) and words[k + 1] == 0:
+                    k += 2
+                elif is_break_word(words[k]):
+                    k += 1
+                else:
+                    errors.append(f'{name}: retail word 0x{words[k]:08X} at 0x{a + 4 * k:08X} is not an sp test + nop or a break')
+                    break
     return errors
 
 

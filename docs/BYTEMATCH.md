@@ -429,6 +429,20 @@ instruction against its declaration and rejects any other instruction-emitting i
 (13,320 bytes) that already used such inline asm before the ruling are listed in
 `config/inline_asm_grandfathered.json` and are not relabelled.
 
+Debug-assert stack test and break (owner ruling 2026-12-13, kind `"debug_assert_asm"`): EGSDebugAssert (0x800DDC34)
+tests the sign of the stack pointer with `bgez $29` twice and halts with `break 0x0,0x80` when no assert callback is
+set. Evidence that these were inline asm in the original: retail leaves the delay slot after both `bgez $29` branches
+an unfilled `nop`, which gcc 2.7.2 fills from the following C (`move $5,$17`, `li $2,1`) for every C spelling of the
+test (register variable on `$29`, signed/unsigned/mask/pointer/global variants: 232 of 240 bytes); a `break` cannot
+come from C. Everything else in the routine is ordinary gcc output (frame, save order, `-G8` small-data loads, printf
+calls). A row declaring `"original_inline_asm": "debug_assert_asm"` may emit only `SF_SP_TEST_BGEZ(label)` /
+`SF_SP_TEST_BLTZ(label)` (`bgez`/`bltz $29` to a C label; the assembler supplies the delay-slot `nop`) and
+`SF_BREAK(code)` (`include/sf/psx_inline.h`), or templates of exactly those instructions; its
+`"original_inline_asm_ranges"` must cover exactly those words (8 bytes per test, 4 per break), and when the retail
+executable is present the audit checks every word in the ranges is an sp test followed by `nop`, or a break. Any other
+asm fails. These rows count as "C with original inline asm"; an extra steering construct (for example an empty asm
+barrier) makes the row forced C that also carries the original inline asm.
+
 ## Hand-written asm credited on evidence: unidentified_code_800C6E24 (publisher round 10, 2026-12-13)
 
 Owner standing rule: a routine is credited as hand-written assembly only when the evidence makes that very
