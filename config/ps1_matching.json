@@ -18546,6 +18546,22 @@
         "asm_barrier",
         "shaping_local"
       ]
+    },
+    {
+      "name": "sub_8004A55C",
+      "address": "0x8004A55C",
+      "size": 1456,
+      "target_sha256": "90eb229e4e7df11016a46b111eb325f62b0ad4d2837a67d7ffcb3bfd54a13168",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gPlayerOffset,gCASJoystickGobjID"
+      ],
+      "forced_match": [
+        "block_barrier",
+        "shaping_local"
+      ]
     }
   ],
   "external_functions": [
@@ -19822,11 +19838,6 @@
       "name": "MovementGobjReset",
       "address": "0x80048628",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "sub_8004A55C",
-      "address": "0x8004A55C",
-      "status": "Unnamed callee (no SIPHON.MAP symbol at prototype 0x8004B058); reference only, no matching credit."
     },
     {
       "name": "WeaponGetTip",

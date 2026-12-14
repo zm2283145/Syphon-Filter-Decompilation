@@ -1326,7 +1326,15 @@ uint8_t sub_8008B164(uint8_t *gobj, int32_t a, int32_t b)
     return (uint8_t)sf_draft_call(0x8008B164u, 3u, args);
 }
 
-/* Preserve the existing void host forwarding ABI for the matched PS1 routine. */
+/* Preserve the existing void host forwarding ABI for these PS1 routines. */
+SF_API void sub_8004A55C(uint8_t *gobj, uint8_t *cm)
+{
+    uint32_t args[2];
+    args[0] = (uint32_t)(uintptr_t)gobj;
+    args[1] = (uint32_t)(uintptr_t)cm;
+    (void)sf_draft_call(0x8004A55Cu, 2u, args);
+}
+
 SF_API void MovementGobjInitCAS(uint8_t *gobj, int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f)
 {
     uint32_t args[7];

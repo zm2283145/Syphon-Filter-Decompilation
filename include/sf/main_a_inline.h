@@ -930,5 +930,76 @@ static inline int32_t SfNpcPickVecDotXZ(SfNpcPickVec *a, SfNpcPickVec *b)
 {
     return a->vx * b->vx + a->vz * b->vz;
 }
+
+/* Movement pass 5: partial US views. The caller passes the original movement
+ * pointer separately; it is not interchangeable with a later gobj->move. */
+typedef struct SfFeVec { int32_t x, y, z, pad; } SfFeVec;
+typedef struct SfFeCm {
+    uint8_t pad0[44]; SfFeVec turn;
+    uint8_t pad3C[96]; int32_t lookX, lookY, lookZ;
+    uint8_t padA8[140]; uint8_t shadow;
+} SfFeCm;
+typedef struct SfFeMove {
+    uint8_t pad0[36]; int32_t velY;
+    uint8_t pad28[92]; int32_t rotY;
+    uint8_t pad88[76]; int32_t deltaY;
+    uint8_t padD8[56]; int32_t floor;
+    uint8_t pad114[24]; int32_t top;
+    uint8_t pad130[100]; uint32_t edgeFlags;
+    SfFeCm *charMove;
+    int32_t pad19C;
+    int32_t *friendly;
+} SfFeMove;
+typedef struct SfFeCas { uint32_t flags; uint8_t pad4[4]; uint8_t active; } SfFeCas;
+typedef struct SfFeModel { uint8_t pad0[40]; uint32_t flags; } SfFeModel;
+typedef struct SfFeInfo { uint8_t pad0[8]; uint8_t flags; uint8_t pad9[7]; SfFeModel *model; } SfFeInfo;
+typedef struct SfFeGobj {
+    int16_t pad0, id;
+    int32_t pad4;
+    SfFeInfo *info;
+    SfFeMove *move;
+    SfFeCas *cas;
+} SfFeGobj;
+
+static inline void sfFeAngle(int32_t x, int32_t z, int32_t *angle)
+{
+    extern int32_t sfFeAtan(int32_t y, int32_t x) __asm__("ratan2");
+    *angle = sfFeAtan(x, z);
+}
+
+static inline uint8_t sfFeHolding(SfFeGobj *gobj, SfFeMove *move, uint8_t *ctl)
+{
+    uint32_t mask = 0x400000;
+    int32_t hold = 0;
+    do {} while (0);
+
+    if ((gobj->info->model->flags & mask) && ((gobj->info->flags & 0x10) || move == NULL)) {
+        hold = 1;
+    } else if (ctl[256]) {
+        hold = 1;
+    }
+    return hold;
+}
+
+static inline void sfFeTurnTowards(SfFeGobj *gobj, SfFeVec *v, uint8_t mode)
+{
+    extern int32_t sfFeInterp(int32_t cur, int32_t target, int32_t speed, uint8_t mode,
+                              int32_t *step, int32_t *remain) __asm__("EGSGeometry_AngleInterpolate");
+    SfFeVec dir = *v;
+    int32_t speed, target, step, remain;
+
+    if (dir.x != 0 || dir.y != 0 || dir.z != 0) {
+        if (gobj->cas->active == 8) {
+            speed = 284;
+            mode = 0;
+        } else {
+            speed = 113;
+            mode = 0;
+        }
+        sfFeAngle(dir.x, dir.z, &target);
+        sfFeInterp(gobj->move->rotY, target, speed, mode, &step, &remain);
+        gobj->move->deltaY = (uint32_t)step << 12;
+    }
+}
 #endif
 #endif

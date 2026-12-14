@@ -83,6 +83,13 @@ in the team's retail draft. `TargetInitGobj` installs it in the modifier
 table consumed by `TargetCalcProb`. An empty compiler barrier separates the
 profile reload from the maximum read, so the 192 bytes count as forced C.
 
+`sub_8004A55C` uses Claude's `v62r` retail movement draft and the
+`MovementTurnTowards` and `MovementValueArctan` helper pattern from
+MrSapps/UnfilteredSyphon `8950f27`, `src/main/movement.c:func_8004B058`.
+US retail passes the original movement pointer as a second argument and
+uses different action tests. The mask local and empty block barrier in
+`sfFeHolding` make the 1,456 bytes forced C. The host keeps its void forwarder.
+
 The MOVIE counterpart files use the same MrSapps/UnfilteredSyphon `8950f27`
 reference. `MovieOutCallback` continues Claude's retail draft at `0x8013DF00`.
 Its two empty compiler barriers keep the output-index read before the slice

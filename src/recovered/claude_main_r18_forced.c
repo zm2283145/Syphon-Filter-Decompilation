@@ -1337,3 +1337,86 @@ void sub_80031858(void *actor)
     aim->modifier = 0;
 }
 #endif
+
+#ifdef SF_PS1_MATCHING
+/* 0x8004A55C: movement actions, turn and shadow update for iMovementUpdate5.
+ * Based on Claude's retail v62r and MrSapps/UnfilteredSyphon 8950f27 movement.c.
+ * FORCED: shaping_local mask and block_barrier in sfFeHolding schedule the
+ * model flag check. sfFeTurnTowards keeps the mode assignment in both arms. */
+int32_t sub_8004A55C(uint8_t *obj, uint8_t *ctl)
+{
+    extern int32_t gPlayerOffset;
+    extern int32_t gCASJoystickGobjID;
+    extern void sfFeRequest(int32_t id, int32_t action) __asm__("CASRequestAction");
+    extern int32_t sfFeJoyMode(void) __asm__("GameSysJoystickGetMode");
+    extern uint8_t sfFeFoundEdge(void *gobj, int32_t edge, uint8_t take) __asm__("sub_8008B164");
+    extern void sfFeBank(uint8_t *gobj) __asm__("sub_8004AE84");
+    extern uint32_t sfFeShadow(uint32_t shadow) __asm__("ShadowRequestDraw");
+    SfFeGobj *gobj = (SfFeGobj *)obj;
+    uint32_t flags = gobj->move->edgeFlags;
+    SfFeCm *cm = gobj->move->charMove;
+
+    if (flags & 0x400) {
+        sfFeRequest(gobj->id, 20);
+        gobj->move->edgeFlags &= ~0x400;
+    } else if (flags & 0x200) {
+        sfFeRequest(gobj->id, 19);
+    } else if (((flags & 0x100) || (gobj->cas->flags & 0x800000)
+                || ((gobj->cas->flags & 0x1000) || gobj->cas->active == 4))
+               && (!(gobj->cas->flags & 0x10000) || gobj->move->velY <= -0x11F9A)
+               && gobj->cas->active != 8 && sfFeJoyMode() != 6
+               && !(gobj->move->edgeFlags & 0x40000)
+               && sfFeFoundEdge(gobj, 6, 0)
+               && (gobj->move->edgeFlags & 0xC000) == 0xC000
+               && sfFeFoundEdge(gobj, 6, 1)) {
+        sfFeRequest(gobj->id, 28);
+    } else {
+        if (gobj->move->velY <= 0
+            && ((gobj->move->edgeFlags & 0x100) || (gobj->cas->flags & 0x800000)
+                || (gobj->move->edgeFlags & 0x80000))
+            && !(gobj->cas->flags & 0x1000) && gobj->cas->active != 8) {
+            SfFeMove *move = gobj->move;
+            int32_t reach = (int32_t)((uint32_t)move->floor - 192u);
+
+            if (gobj->id == gPlayerOffset && move->top >= reach) {
+                uint8_t frozen = sfFeHolding(gobj, move, ctl);
+
+                if (frozen || (gobj->move->edgeFlags & 0x80000)) {
+                    sfFeRequest(gobj->id, 51);
+                } else {
+                    sfFeRequest(gobj->id, 107);
+                }
+            } else {
+                sfFeRequest(gobj->id, 51);
+            }
+        }
+        if ((gobj->cas->flags & 0x8000) && gobj->cas->active != 12) {
+            if (gobj->move->edgeFlags & 0x800) {
+                sfFeRequest(gobj->id, 33);
+            } else if (gobj->move->edgeFlags & 0x100000) {
+                sfFeRequest(gobj->id, 63);
+            }
+        }
+    }
+    if (gobj->id == gCASJoystickGobjID && gobj->cas->active == 2 && (gobj->cas->flags & 0xC)
+        && sfFeJoyMode() != 6 && sfFeFoundEdge(gobj, 3, 1)) {
+        sfFeRequest(gobj->id, 94);
+    }
+    sfFeBank((uint8_t *)gobj);
+    if (gobj->id == gCASJoystickGobjID
+        && ((gobj->cas->flags & 0x1000) || gobj->cas->active == 4
+            || (gobj != NULL && gobj->move != NULL && gobj->move->friendly != NULL && *gobj->move->friendly == 1))
+        && gobj != NULL && gobj->move != NULL && gobj->move->charMove != NULL) {
+        if ((gobj->cas->flags & 0x1000) || gobj->cas->active == 4) {
+            cm->turn.x = 0u - (uint32_t)cm->lookX;
+            cm->turn.y = 0u - (uint32_t)cm->lookY;
+            cm->turn.z = 0u - (uint32_t)cm->lookZ;
+        }
+        sfFeTurnTowards(gobj, &cm->turn, 0);
+    }
+    if (cm->shadow) {
+        sfFeShadow((uint32_t)(uintptr_t)gobj);
+    }
+    return 1;
+}
+#endif

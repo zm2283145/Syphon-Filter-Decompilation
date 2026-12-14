@@ -5442,7 +5442,11 @@ void particleGroupDelete(uint8_t * grp)
 void iMovementUpdate5(void)
 {
     extern uint8_t *SfMovementInitWord;
+#ifdef SF_PS1_MATCHING
+    extern int32_t sub_8004A55C(uint8_t *gobj, uint8_t *cm);
+#else
     extern void sub_8004A55C(uint8_t *gobj, uint8_t *cm);
+#endif
     uint8_t *gobj;
     uint8_t *cm;
     for (gobj = SfMovementInitWord; gobj != 0; gobj = *(uint8_t **)(cm + 420)) {
