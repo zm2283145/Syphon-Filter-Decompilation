@@ -18767,6 +18767,19 @@
         "--dont-force-G0",
         "--absolute-externs=gMultiTextures,gCamera,SfTargetCursorPolys,SfRadarLinePolysC,SfSniperArrowPolys,SfSniperBarPolys"
       ]
+    },
+    {
+      "name": "sub_8003EE3C",
+      "address": "0x8003EE3C",
+      "size": 1204,
+      "target_sha256": "3ff5f023bca42bc137f470c5f84d70991e9842a9e0e19462e6e149a11458b9bb",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCamera",
+        "--expand-div"
+      ]
     }
   ],
   "external_functions": [
@@ -20605,11 +20618,6 @@
     {
       "name": "sub_80096A90",
       "address": "0x80096A90"
-    },
-    {
-      "name": "sub_8003EE3C",
-      "address": "0x8003EE3C",
-      "identity_evidence": "Retail inventory start; target cursor sibling of sub_8003E984 (prototype interface.c func_8003EF48 family), called by sub_8003F634 for cursor mode 2 with (pos, fresh, size); body not reconstructed"
     },
     {
       "name": "__floatsidf",

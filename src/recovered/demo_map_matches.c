@@ -20431,3 +20431,88 @@ uint8_t sub_800426A0(uint8_t active)
 #undef SF_IR_SEMI
 }
 #endif
+
+/* Small target cursor. Adapted from the permitted MrSapps/UnfilteredSyphon
+ * 76bbd94 InterfaceTargetCursorDrawSmall and the project's cursor draft.
+ * Retail takes a model-size bias and clamps all twelve foreground depths. */
+#ifdef SF_PS1_MATCHING
+void sub_8003EE3C(SfTcVec *scr, int32_t fresh, int32_t bias)
+{
+    typedef struct { int32_t link, depth; uint32_t tag, color, xy0, xy1; } CursorLine;
+    typedef struct { int32_t pad0; uint16_t projection; } CursorView;
+    extern CursorLine SfTargetCursorPolys[36];
+    extern int32_t SfTargetCursorActive;
+#define SF_TC_XY(x, y) ((uint16_t)(x) | ((uint32_t)(uint16_t)(y) << 16))
+    CursorLine *lines = SfTargetCursorPolys;
+    int32_t i, size, len, span, extent, half, tick, depth;
+
+    for (i = 29; i >= 18; i--) {
+        lines[i].xy0 = lines[i - 6].xy0;
+        lines[i].xy1 = lines[i - 6].xy1;
+        lines[i].depth = lines[i - 6].depth + 4;
+    }
+    if (fresh) {
+        for (i = 17; i >= 12; i--) {
+            lines[i].xy0 = lines[i - 8].xy0;
+            lines[i].xy1 = lines[i - 8].xy1;
+            lines[i].depth = lines[i - 8].depth + 4;
+        }
+    } else {
+        for (i = 17; i >= 12; i--) {
+            lines[i].xy1 = 0x04000400;
+            lines[i].xy0 = 0x04000400;
+        }
+    }
+    if (scr->vz > 0) {
+        extent = ((CursorView *)(uintptr_t)gCamera->display)->projection * 30 / scr->vz;
+        size = 4;
+        if (extent >= 4) {
+            size = extent;
+        }
+        len = size * SfTargetCursorActive / 4;
+        span = len * 2;
+        extent = len * SfTargetCursorActive / 4;
+        lines[0].xy0 = SF_TC_XY(scr->vx - span, scr->vy);
+        lines[0].xy1 = SF_TC_XY(scr->vx - len, scr->vy);
+        lines[1].xy0 = SF_TC_XY(scr->vx + len, scr->vy);
+        lines[1].xy1 = SF_TC_XY(scr->vx + span, scr->vy);
+        half = extent / 2;
+        lines[2].xy0 = SF_TC_XY(scr->vx, scr->vy - extent);
+        lines[2].xy1 = SF_TC_XY(scr->vx, scr->vy - half);
+        lines[3].xy0 = SF_TC_XY(scr->vx, scr->vy + half);
+        lines[3].xy1 = SF_TC_XY(scr->vx, scr->vy + extent);
+        lines[4].xy0 = SF_TC_XY(scr->vx - len, scr->vy - half);
+        lines[4].xy1 = SF_TC_XY(scr->vx + len, scr->vy - half);
+        lines[5].xy0 = SF_TC_XY(scr->vx - len, scr->vy + half);
+        lines[5].xy1 = SF_TC_XY(scr->vx + len, scr->vy + half);
+        extent = half / 2;
+        lines[6].xy0 = SF_TC_XY(scr->vx - len, scr->vy - half);
+        lines[6].xy1 = SF_TC_XY(scr->vx - len, scr->vy - extent);
+        lines[7].xy0 = SF_TC_XY(scr->vx - len, scr->vy + half);
+        lines[7].xy1 = SF_TC_XY(scr->vx - len, scr->vy + extent);
+        lines[8].xy0 = SF_TC_XY(scr->vx + len, scr->vy - half);
+        lines[8].xy1 = SF_TC_XY(scr->vx + len, scr->vy - extent);
+        lines[9].xy0 = SF_TC_XY(scr->vx + len, scr->vy + half);
+        lines[9].xy1 = SF_TC_XY(scr->vx + len, scr->vy + extent);
+        tick = len / 8;
+        extent = half / 6;
+        lines[10].xy0 = SF_TC_XY(scr->vx, scr->vy - extent);
+        lines[10].xy1 = SF_TC_XY(scr->vx, scr->vy + extent);
+        lines[11].xy0 = SF_TC_XY(scr->vx - tick, scr->vy);
+        lines[11].xy1 = SF_TC_XY(scr->vx + tick, scr->vy);
+        depth = (scr->vz >> 3) + bias - 18;
+        if (depth < 0) {
+            depth = 0;
+        }
+        for (i = 11; i >= 0; i--) {
+            lines[i].depth = depth;
+        }
+        return;
+    }
+    for (i = 0; i < 12; i++) {
+        lines[i].xy1 = 0x04000400;
+        lines[i].xy0 = 0x04000400;
+    }
+#undef SF_TC_XY
+}
+#endif

@@ -216,3 +216,9 @@ The frame corners, signed ruler coordinates and zoom progression use the
 updated source with unsigned coordinate packing and the project's retail
 sprite and display interfaces. `D_80115F44` and `gMultiTextures[76]` are
 already compiled Data. The adjacent scope routine remains separate.
+
+US `sub_8003EE3C` (1,204 bytes) adapts Claude's cursor draft and the permitted
+MrSapps/UnfilteredSyphon `76bbd94047fd53b2305913c595bc5d4eaef1b256`
+`src/main/interface.c:InterfaceTargetCursorDrawSmall`. The display projection
+and shared extent follow that source; the retail caller supplies a third
+argument for the model-dependent depth clamp.
