@@ -471,15 +471,6 @@ int32_t rand(void)
 {
     return (int32_t)(uintptr_t)sf_draft_call(0x800EC8F4u, 0u, 0);
 }
-void EGSDebugAssert(int32_t a0, int32_t a1, const char * a2, int32_t a3)
-{
-    uint32_t args[4];
-    args[0] = (uint32_t)(uintptr_t)a0;
-    args[1] = (uint32_t)(uintptr_t)a1;
-    args[2] = (uint32_t)(uintptr_t)a2;
-    args[3] = (uint32_t)(uintptr_t)a3;
-    (void)sf_draft_call(0x800DDC34u, 4u, args);
-}
 
 /* Host call boundaries for the movement update callees (SIPHON.MAP iMovementUpdate*, AnimateProcess). */
 int32_t sub_800498B4(void)

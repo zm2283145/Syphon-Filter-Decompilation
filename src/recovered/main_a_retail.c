@@ -1865,7 +1865,7 @@ void DataStream(uint32_t destination, int32_t sector, uint32_t sectors, uint32_t
 {
     extern uint32_t gCurrentStreamReq;
     extern const char SfStreamSourceFile[];
-    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    extern void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
     extern uint32_t *StreamRequest(uint32_t destination, int32_t sector, uint32_t sectors, int32_t flags, void *callback, uint32_t context);
     extern void DataStreamCallback(uint32_t *request);
     if (gCurrentStreamReq == 0xCACACACA)
@@ -3429,7 +3429,7 @@ void SectorActivated(int32_t index)
     extern int16_t gVramHogCount;
     extern uint8_t gTexturePageMap[][32];
     extern const char SfTerrainSourceFile[];
-    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    extern void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
     extern void StreamVramPage(int32_t page, int32_t clut);
     uint8_t *sector = gTerrSector + index * 60;
     uint8_t *terr = *(uint8_t **)(sector + 0);
@@ -3457,7 +3457,7 @@ void ClearTerrainCachePending(int32_t sector)
     extern uint8_t *gTerrainCache;
     extern int32_t gTerrainCacheFreeBlocks;
     extern const char SfTerrainSourceFile[];
-    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    extern void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
     int32_t i;
     for (i = 0; i < gNumTerrainDataBlocks; i++) {
         if (((SfTerrainCacheBlock *)gTerrainCache)[i].sector == sector) {
@@ -3602,7 +3602,7 @@ void GameSysClearMoveRequests(void)
 int32_t PathGetVelocity(int16_t *path)
 {
     extern const char SfPathSourceFile[];
-    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    extern void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
     int32_t velocity;
     int32_t info = 0;
     if ((uint8_t)LevelGetPathInfo(path[1], &velocity, &info) != 1)
@@ -3614,7 +3614,7 @@ int32_t PathGetVelocity(int16_t *path)
 int32_t PathGetNumPoints(int16_t *path)
 {
     extern const char SfPathSourceFile[];
-    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    extern void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
     int32_t velocity;
     int32_t info = 0;
     if ((uint8_t)LevelGetPathInfo(path[1], &velocity, &info) != 1)
@@ -3628,7 +3628,7 @@ void PathGetPoint(void *path, int32_t index, int32_t *point)
     typedef struct { int16_t x, y, z, pad; } SfPathPoint;
     typedef struct { int32_t count; SfPathPoint *points; } SfPathInfo;
     extern const char SfPathSourceFile[];
-    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    extern void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
     int32_t velocity;
     int32_t info = 0;
     SfPathInfo *p;
@@ -3930,7 +3930,7 @@ void SHReq(int32_t id, uint32_t active)
     extern int32_t gSHCount;
     extern uint8_t gSHArray[];
     extern const char SfTerrainSourceFile[];
-    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    extern void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
     uint8_t *gobj = *(uint8_t **)((uint8_t *)&SF_OBJECTS_INFO[id] + 52);
     SfSHRequest *request;
     int32_t i;
@@ -3956,7 +3956,7 @@ void SysStatePush(int32_t state)
     extern int32_t mSystemStateDepth;
     extern int32_t mSystemStateStack[10];
     extern const char SfSystemSourceFile[];
-    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    extern void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
     extern void SfSysStateApply(int32_t state, int32_t push);
     if (mSystemStateDepth >= 10)
         EGSDebugAssert(1, 0, SfSystemSourceFile, 1530);
@@ -3970,7 +3970,7 @@ void SysStatePop(void)
     extern int32_t mSystemStateDepth;
     extern int32_t mSystemStateStack[10];
     extern const char SfSystemSourceFile[];
-    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    extern void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
     extern void SfSysStateApply(int32_t state, int32_t push);
     if (mSystemStateDepth <= 0)
         EGSDebugAssert(1, 0, SfSystemSourceFile, 1547);
@@ -4176,7 +4176,7 @@ void GameSysRequestMove(uint32_t gobj)
     extern int16_t gMoveRequestCount;
     extern uint32_t SfMoveRequests[];
     extern const char SfGameSourceFile[];
-    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    extern void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
     if (gMoveRequestCount >= 30)
         EGSDebugAssert(1, 0, SfGameSourceFile, 415);
     SfMoveRequests[gMoveRequestCount++] = gobj;
@@ -5267,7 +5267,7 @@ void SfTerrainZoomToSector(int32_t sector)
     extern void DeactivateCurrentTerrain(void);
     extern void TerrainUpdateActivation(int32_t flag);
     extern void sub_80082724(void);
-    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    extern void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
     if (sector >= *(int32_t *)(gLevData + 136))
         EGSDebugAssert(1, 0, SfTerrainSourceFile, 1213);
     SniperSetMode(0);
@@ -5621,7 +5621,7 @@ void SysExeTickQueueTimer(void * callback, int32_t ticks, int32_t data)
     extern uint32_t exeTickTimerList;
     extern int32_t SfSysExeTickQueue[];
     extern const char SfSystemSourceFile[];
-    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    extern void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
     /* retail takes the list address with lui/addiu while the head load is gp-relative */
 #ifdef SF_PS1_MATCHING
     extern uint32_t sfExeTickListHead[] __asm__("SfExeTickTimerListAddr");
@@ -6339,7 +6339,7 @@ int32_t AllocateFromTerrainCache(uint8_t *owner_view, uint8_t *sector, SfAddress
     extern int32_t gTerrainCacheInactiveBlocks;
     extern int32_t gTerrainCacheFreeBlocks;
     extern const char SfTerrainSourceFile[];
-    extern void EGSDebugAssert(int32_t kind, int32_t zero, const char *file, int32_t line);
+    extern void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
     extern void FindBadCacheEntries(void);
     SfTerrainCacheBlock **out = (SfTerrainCacheBlock **)blocks;
     SfTerrainCacheBlock *b;

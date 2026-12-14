@@ -1349,3 +1349,13 @@ int32_t TextReplaceString(uint16_t id, char *text)
     args[1] = (uint32_t)(uintptr_t)text;
     return (int32_t)sf_draft_call(0x80086EA0u, 2u, args);
 }
+/* Host call boundary for EGSDebugAssert (PS1 definition in src/recovered/claude_mainb_r16.c). */
+void EGSDebugAssert(uint8_t a0, const char * a1, const char * a2, int32_t a3)
+{
+    uint32_t args[4];
+    args[0] = (uint32_t)(uintptr_t)a0;
+    args[1] = (uint32_t)(uintptr_t)a1;
+    args[2] = (uint32_t)(uintptr_t)a2;
+    args[3] = (uint32_t)(uintptr_t)a3;
+    (void)sf_draft_call(0x800DDC34u, 4u, args);
+}
