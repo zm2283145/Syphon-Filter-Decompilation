@@ -1221,3 +1221,65 @@ int32_t sub_80056F8C(int32_t self)
 #undef NPC_NEXT_ID
 }
 #endif
+
+#ifdef SF_PS1_MATCHING
+/* 0x80035D58: update joystick mode. FORCED: offset_arithmetic and a
+ * shaping_local hold the object record address across the empty asm_barrier.
+ * Retail clears bit 5 on the stack copies but tests the original buttons. */
+void sub_80035D58(void *arg)
+{
+    typedef struct SfJmMode { uint8_t pad00[8]; uint8_t mode; } SfJmMode;
+    typedef struct SfJmGobj { uint8_t pad00[16]; SfJmMode *cas; } SfJmGobj;
+    typedef struct SfJmInfo { uint8_t pad00[52]; SfJmGobj *runtime; uint8_t pad38[20]; } SfJmInfo;
+    typedef struct SfJmJoy { uint8_t pad00[24]; int32_t requested; uint8_t pad1C[324]; int32_t prevState; int32_t state; } SfJmJoy;
+    typedef struct SfJmButtons { uint32_t held; uint32_t pressed; } SfJmButtons;
+    typedef struct SfJmDir { SfJmButtons buttons; int32_t x, y, z; uint8_t pad14[8]; } SfJmDir;
+    extern int32_t gCASJoystickGobjID;
+    extern SfJmInfo *gameObjectsInfo_ __asm__("gameObjectsInfo");
+    SfJmGobj *gobj;
+    SfJmDir *dir;
+    uint8_t active;
+    int32_t i;
+    uintptr_t info;
+    SfJmJoy *joy = arg;
+
+    dir = (SfJmDir *)(uintptr_t)SF_JOY_DIRECTION_BASE;
+    active = 0;
+    info = gCASJoystickGobjID * sizeof(SfJmInfo) + (uintptr_t)gameObjectsInfo_;
+    __asm__("" : : "r"(info) : "memory");
+    gobj = ((SfJmInfo *)info)->runtime;
+    joy->prevState = joy->state;
+    if (gobj->cas->mode == 8) {
+        joy->state = 0;
+        return;
+    }
+    for (i = 0; i < 4; i++) {
+        uint32_t held = dir[i].buttons.held;
+        uint32_t pressed = dir[i].buttons.pressed;
+        SfJmButtons buttons;
+
+        buttons.held = held;
+        buttons.pressed = pressed;
+        SF_BIT_ARRAY_CLEAR(&buttons.held, 5);
+        SF_BIT_ARRAY_CLEAR(&buttons.pressed, 5);
+        if (i != 3 && (held != 0 || pressed != 0) && (dir[i].x != 0 || dir[i].y != 0 || dir[i].z != 0)) {
+            active = 1;
+            break;
+        }
+    }
+    if (joy->requested != 0) {
+        if (active) {
+            joy->state = 1;
+        } else if (joy->requested == 2) {
+            joy->state = 2;
+        } else {
+            joy->state = 3;
+        }
+        return;
+    }
+    if (!active && (uint32_t)(gobj->cas->mode - 1) < 2 && ((uint32_t)joy->state - 2u) < 2) {
+        return;
+    }
+    joy->state = 0;
+}
+#endif

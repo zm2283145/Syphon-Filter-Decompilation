@@ -18513,6 +18513,23 @@
         "asm_barrier",
         "shaping_local"
       ]
+    },
+    {
+      "name": "sub_80035D58",
+      "address": "0x80035D58",
+      "size": 492,
+      "target_sha256": "f58771e6c11e8a34efdf4170240537cdd0738a8f0670fd01fd17aa45d5f7787c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCASJoystickGobjID,gameObjectsInfo,sf_lower_joy_direction_base"
+      ],
+      "forced_match": [
+        "asm_barrier",
+        "shaping_local",
+        "offset_arithmetic"
+      ]
     }
   ],
   "external_functions": [
@@ -20325,10 +20342,6 @@
     {
       "name": "GameCameraSetModeFixed",
       "address": "0x8001CC64"
-    },
-    {
-      "name": "sub_80035D58",
-      "address": "0x80035D58"
     },
     {
       "name": "sub_80036A1C",
