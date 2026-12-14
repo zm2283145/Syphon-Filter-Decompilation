@@ -18397,6 +18397,21 @@
         "-G8",
         "--dont-force-G0"
       ]
+    },
+    {
+      "name": "sub_8005DE18",
+      "address": "0x8005DE18",
+      "size": 3704,
+      "target_sha256": "ec86512e4230d5c22bd41b69c6d05de4eac9bcc578623c27b7d51e9b623a4035",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gExeTick,gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,gSysInfo,particleBreathFlag"
+      ],
+      "forced_match": [
+        "shaping_local"
+      ]
     }
   ],
   "external_functions": [
@@ -19864,10 +19879,6 @@
       "name": "sub_80017970",
       "address": "0x80017970",
       "status": "Address alias for reconstructed LevelMissionFailed; preserves existing callers, no separate matching credit"
-    },
-    {
-      "name": "sub_8005DE18",
-      "address": "0x8005DE18"
     },
     {
       "name": "sub_80062220",
