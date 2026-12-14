@@ -20208,3 +20208,226 @@ void sub_80050AB0(void)
     }
 }
 #endif
+
+/* 0x800426A0: mode 3 (night vision). Based on game_batch7.c and the
+ * permitted MrSapps/UnfilteredSyphon 76bbd94 InterfaceModeNightvisionAnimate.
+ * The frame shares its drawing lists with the scope; wait for them to clear
+ * before starting a new transition. */
+#ifdef SF_PS1_MATCHING
+uint8_t sub_800426A0(uint8_t active)
+{
+    typedef struct {
+        uint32_t attribute;
+        int16_t x, y;
+        uint16_t w, h, tpage;
+        uint8_t u, v;
+        int16_t cx, cy;
+        uint8_t r, g, b;
+        int16_t mx, my;
+        int16_t scalex, scaley;
+        int32_t rotate, unk24, link;
+    } IfaceSprite;
+    typedef union {
+        struct { uint32_t addr, color; } words;
+        struct { uint32_t addr; uint8_t r, g, b, code; } bytes;
+    } Packet;
+    typedef struct {
+        uint32_t link;
+        int32_t depth;
+        Packet tag;
+        uint32_t xy0, xy1;
+    } IfaceLine;
+    typedef struct {
+        uint32_t link;
+        int32_t depth;
+        Packet tag;
+        uint32_t xy[4];
+        uint32_t pad;
+    } IfacePoly4;
+    typedef struct {
+        uint32_t link;
+        int32_t depth;
+        Packet tag;
+        uint32_t xy0, xy1, xy2;
+    } IfacePolyF3;
+    extern void InterfaceRadarSetColors(int32_t, int32_t, int32_t);
+    extern void iDestroyDirectionSprites(void);
+    extern void iAnimateDirectionSprites(int32_t);
+    extern long gMultiTextures[];
+    extern int32_t SfCountdownState, SfInterfaceMode;
+    extern long D_80115F44;
+    extern SfDisplayView *gInterfaceWindow;
+    extern IfaceLine SfTargetCursorPolys[], SfRadarLinePolysC[];
+    extern IfacePoly4 SfSniperBarPolys[];
+    extern IfacePolyF3 SfSniperArrowPolys[];
+    extern uint8_t sub_80040B50(uint8_t, long *);
+    extern void sub_80040FDC(IfaceLine *, int32_t, int32_t, int32_t);
+#define SF_IR_SEMI(t) ((t)->bytes.code |= 2)
+#define XY16(x, y) ((uint16_t)(x) | ((uint32_t)(uint16_t)(y) << 16))
+#define XY32(x, y) (((x) & 65535) | ((uint32_t)(y) << 16))
+    IfaceSprite *spr = (IfaceSprite *)sf_ui_sprite_get(0x2E);
+    long *level;
+    int32_t lvl, i, y, h;
+    IfaceLine *line;
+    IfacePoly4 *p;
+
+    if (gMultiTextures[76] < 0) {
+        if (D_80115F44 != 0)
+            return SfInterfaceMode == 3;
+        {
+            IfacePolyF3 *f3;
+            for (i = 0, f3 = SfSniperArrowPolys; i < 2; i++, f3++) {
+                if (f3->link != 0)
+                    return SfInterfaceMode == 3;
+            }
+        }
+        {
+            IfaceLine *l;
+            for (i = 0, l = SfTargetCursorPolys; i < 18; i++, l++) {
+                if (l->link != 0)
+                    return SfInterfaceMode == 3;
+            }
+        }
+        {
+            IfacePoly4 *q;
+            for (i = 0, q = SfSniperBarPolys; i < 16; i++, q++) {
+                if (q->link != 0)
+                    return SfInterfaceMode == 3;
+            }
+        }
+    }
+    level = &gMultiTextures[76];
+    if (!sub_80040B50(active, level))
+        return 0;
+    lvl = *level;
+    if (lvl < 0 && !active) {
+        iDestroyDirectionSprites();
+        for (i = 0; i < 2; i++)
+            EGSDisplayDeletePoly(gInterfaceWindow, (uint32_t *)&SfSniperArrowPolys[i]);
+        for (i = 0; i < 18; i++)
+            EGSDisplayDeletePoly(gInterfaceWindow, (uint32_t *)&SfTargetCursorPolys[i]);
+        for (i = 0; i < 16; i++)
+            EGSDisplayDeletePoly(gInterfaceWindow, (uint32_t *)&SfSniperBarPolys[i]);
+        for (i = 0; i < 5; i++)
+            sf_texture_delete_sprite((uint32_t)gInterfaceWindow, (SfMultiRecord44 *)&spr[i]);
+        EGSDisplayInfraredOff((SfInfraredPacket *)gCamera->display);
+        InterfaceRadarSetColors(0x503028, 0xE77E6B, 0xD0D0D0);
+        SfCountdownState = 5;
+        for (i = 0x19; i < 0x1C; i++) {
+            IfaceSprite *s = (IfaceSprite *)sf_ui_sprite_get(i);
+            s->b = 0x80;
+            s->g = 0x80;
+            s->r = 0x80;
+        }
+        for (i = 0; i < 4; i++) {
+            SfRadarLinePolysC[i].tag.words.color = 0x40E77E6B;
+            SF_IR_SEMI(&SfRadarLinePolysC[i].tag);
+        }
+        return 0;
+    }
+    if (active && lvl == 0) {
+        iSetupDirectionSprites(SfInterfaceMode);
+        spr[1].mx = -1;
+        spr[0].mx = spr[0].w;
+        spr[2].mx = spr[2].w + ((spr[3].w >> 1) - 1);
+        spr[3].mx = (spr[3].w >> 1) - 1;
+        spr[4].mx = 1 - (spr[3].w >> 1);
+        for (i = 0; i < 5; i++) {
+            spr[i].b = 0x20;
+            spr[i].g = 0x20;
+            spr[i].r = 0x20;
+            spr[i].y = 0;
+            spr[i].x = 0;
+            spr[i].link = (int32_t)sf_multi_list_add(&gInterfaceWindow->sprites_90, (SfMultiRecord44 *)&spr[i]);
+        }
+        for (i = 0; i < 16; i++) {
+            SfSniperBarPolys[i].tag.words.color = 0x28106010;
+            SF_IR_SEMI(&SfSniperBarPolys[i].tag);
+            EGSDisplayAddPoly(gInterfaceWindow, (uint32_t *)&SfSniperBarPolys[i]);
+        }
+        sub_80040FDC(SfTargetCursorPolys, 18, 0x106010, 1);
+        for (i = 0; i < 2; i++) {
+            SF_IR_SEMI(&SfSniperArrowPolys[i].tag);
+            EGSDisplayAddPoly(gInterfaceWindow, (uint32_t *)&SfSniperArrowPolys[i]);
+        }
+        EGSDisplayInfraredOn((SfInfraredPacket *)gCamera->display, 0);
+        InterfaceRadarSetColors(0x285030, 0x40FF40, 0x20D020);
+        SfCountdownState = 5;
+        for (i = 0x19; i < 0x1C; i++) {
+            IfaceSprite *s = (IfaceSprite *)sf_ui_sprite_get(i);
+            s->b = 0x20;
+            s->r = 0x20;
+            s->g = 0xA0;
+        }
+    }
+
+    spr[2].scaley = spr[3].scaley = spr[4].scaley = spr[0].scalex = spr[1].scalex =
+        ((int32_t)((uint32_t)lvl << 12)) / 12;
+
+    /* The two halves of the frame occupy four quads each. */
+    for (i = 0; i < 2; i++) {
+        int32_t x0, x1, x2, dx, tx, y2, ty, ty2;
+        y = i ? lvl * 50 / 12 : -(lvl * 50) / 12;
+        y2 = i ? y + 2 : y - 2;
+        x0 = i ? 140 : -140;
+        x1 = i ? 137 : -137;
+        x2 = i ? 155 : -155;
+        dx = i ? -1 : 1;
+        tx = i ? 2 : -2;
+        ty = i ? lvl * 31 / 12 : -(lvl * 31) / 12;
+        ty2 = i ? lvl * 50 / 12 : -(lvl * 50) / 12;
+        p = &SfSniperBarPolys[i * 4];
+        p[0].xy[0] = XY32(i ? -1 : 1, y);
+        p[0].xy[1] = p[1].xy[3] = XY32(x0, y);
+        p[0].xy[2] = XY32(i ? -1 : 1, y2);
+        p[0].xy[3] = XY32(x0, y2);
+        p[1].xy[0] = XY32(x1, -y);
+        p[1].xy[1] = XY32(x0, -y);
+        p[1].xy[2] = XY32(x1, y);
+        p[2].xy[0] = XY32(x1, -y2);
+        p[2].xy[1] = XY32(x2, -y2);
+        p[2].xy[2] = XY32(x1, -y);
+        p[2].xy[3] = XY32(x2, -y);
+        p[3].xy[0] = XY32(tx, ty);
+        p[3].xy[1] = XY32(dx, ty);
+        p[3].xy[2] = XY32(tx, ty2);
+        p[3].xy[3] = XY32(dx, ty2);
+    }
+
+    for (i = 0; i < 9; i++) {
+        int32_t step = lvl * 10;
+        line = &SfTargetCursorPolys[i];
+        line->xy0 = XY16(139 - lvl * ((i & 1) ? 5 : 8) / 12, (i - 4) * step / 12);
+        line->xy1 = XY16(lvl / 3 + 139, (i - 4) * step / 12);
+    }
+    for (i = 0; i < 9; i++) {
+        IfaceLine *l = &SfTargetCursorPolys[9 + i];
+        l->xy0 = XY16((i + 1) * -140 / 10, lvl * -55 / 12);
+        l->xy1 = XY16((i + 1) * -140 / 10, (i & 1) ? -(lvl * 48) / 12 : -(lvl * 46) / 12);
+    }
+    {
+        int32_t zy = 52;
+        for (i = 0; i < 8; i++) {
+            p = &SfSniperBarPolys[8 + i];
+            h = i * 2 + 4;
+            zy -= h + 2;
+            p->xy[0] = XY32(-149, zy);
+            p->xy[1] = XY32(-144, zy);
+            h = h * lvl / 12;
+            p->xy[2] = XY32(-149, zy + h);
+            p->xy[3] = XY32(-144, zy + h);
+        }
+    }
+    SfSniperArrowPolys[0].xy0 = XY32(140 - lvl / 4, 0);
+    SfSniperArrowPolys[0].xy1 = XY32(140 - lvl, 3);
+    SfSniperArrowPolys[0].xy2 = XY32(140 - lvl, -3);
+    SfSniperArrowPolys[1].xy0 = XY32(-70, -(lvl * 50) / 12);
+    SfSniperArrowPolys[1].xy1 = XY32(-66, lvl * -43 / 12);
+    SfSniperArrowPolys[1].xy2 = XY32(-74, lvl * -43 / 12);
+    iAnimateDirectionSprites(lvl);
+    return 1;
+#undef XY32
+#undef XY16
+#undef SF_IR_SEMI
+}
+#endif

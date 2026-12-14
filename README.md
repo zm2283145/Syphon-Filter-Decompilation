@@ -8,7 +8,7 @@ Prototype MAP names and existing prototype proofs remain useful reference
 evidence, but a prototype counterpart, byte match or runtime/API qualification
 is not required for retail acceptance. Existing certified regional and prototype
 support is retained, not inferred for new retail-only routines.
-Current US 1.0 main-core coverage: **766,868 / 817,752 bytes (93.78%)**,
+Current US 1.0 main-core coverage: **769,408 / 817,752 bytes (94.09%)**,
 including hand-written assembly and verified SDK objects.
 The two supplied US builds also report separate Code/Data categories for all
 18 overlays; mission categories explicitly contain partial supported scopes.
@@ -16,7 +16,7 @@ US 1.0 matches **202,748 / 203,660 supported overlay Code bytes (99.55%)**:
 191,372 game bytes and 11,376 linked MOVIE SDK bytes. `overlay_sdk` is a
 subset, not additional credit. All 54,464 supported overlay Data bytes match.
 Across MAIN and supported overlays, the [US aggregate](https://bytematch.dev/zm2283145/SyphonFilter-xport/SCUS_942.40_MAIN?category=)
-matches **969,616 / 1,021,412 Code bytes (94.93%)** and **153,640 / 153,640 Data bytes (100%)**.
+matches **972,156 / 1,021,412 Code bytes (95.18%)** and **153,640 / 153,640 Data bytes (100%)**.
 See [overlay scope inventory and limits](docs/OVERLAY_SCOPES.md).
 The primary US entry also tracks `main_data` (the executable's initialized
 .rdata/.data/.sdata plus 104 bytes inside .text, **99,176 / 99,176 bytes**
@@ -30,7 +30,7 @@ retail-publication prerequisites or additional unique reconstruction credit.
 
 | Supplied build | Tracker version | Exact C routines | Main-core exact bytes |
 | --- | --- | ---: | ---: |
-| US supplied base | `SCUS_942.40_MAIN` | 1,724 | 766,868 / 817,752 (93.78%, including assembly and SDK) |
+| US supplied base | `SCUS_942.40_MAIN` | 1,725 | 769,408 / 817,752 (94.09%, including assembly and SDK) |
 | US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 239 | 22,540 / 975,656 (2.3102%) |
 | Japan | `SLPS_022.16_MAIN` | 189 | 18,292 / 975,968 (1.8742%) |
 | PAL English | `SCES_019.10_MAIN` | 187 | 18,200 / 977,116 (1.8626%) |
@@ -142,8 +142,8 @@ not every regional release or disc bearing the same version label.
   have retail-only evidence.
 - All 243 compile and link to the exact supplied retail bytes at their
   original addresses using the pinned PS1 toolchain.
-- The US 1.0 report lists 2,357 provisional main-core code spans: 2,339 matched
-  and 18 unmatched. These include SDK allocations, not just individual functions.
+- The US 1.0 report lists 2,357 provisional main-core code spans: 2,340 matched
+  and 17 unmatched. These include SDK allocations, not just individual functions.
 - Report units are build groups, not a count of original source files or tasks.
   Build groups include unknown ranges containing many function spans.
 

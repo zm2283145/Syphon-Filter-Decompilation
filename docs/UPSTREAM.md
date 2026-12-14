@@ -208,3 +208,11 @@ camera's first field points to its frame, as corroborated by `CameraGetDisplay`
 and the particle update. This typed access resolves the flag-store scheduling
 difference without register hints or assembly. The prototype MAP names the
 counterpart at `0x80051504`; only the US retail function is credited.
+
+US `sub_800426A0` (2,540 bytes) uses `src/xport/game_batch7.c` and
+MrSapps/UnfilteredSyphon `76bbd94047fd53b2305913c595bc5d4eaef1b256`,
+`src/main/interface.c:InterfaceModeNightvisionAnimate` (used with permission).
+The frame corners, signed ruler coordinates and zoom progression use the
+updated source with unsigned coordinate packing and the project's retail
+sprite and display interfaces. `D_80115F44` and `gMultiTextures[76]` are
+already compiled Data. The adjacent scope routine remains separate.
