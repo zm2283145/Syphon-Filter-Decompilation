@@ -1283,3 +1283,57 @@ void sub_80035D58(void *arg)
     joy->state = 0;
 }
 #endif
+
+#ifdef SF_PS1_MATCHING
+/* 0x80031858: timed aim modifier (MrSapps/UnfilteredSyphon 8950f27,
+ * target.c func_80032304). FORCED: the shaping_local current and tied
+ * asm_barrier keep the profile reload available across the modifier store
+ * but defer the maximum read until after that store. */
+void sub_80031858(void *actor)
+{
+    typedef struct {
+        uint8_t reserved_00[8];
+        uint16_t increment;
+        int16_t maximum;
+        int16_t window;
+    } AimTuning;
+    typedef struct {
+        int16_t target;
+        uint8_t reserved_02[46];
+        const AimTuning *tuning;
+        uint8_t reserved_34[8];
+        int16_t modifier;
+        uint8_t reserved_3e[126];
+        int16_t previousTarget;
+        uint16_t reserved_be;
+        uint32_t lastTick;
+        uint32_t previousTick;
+        uint8_t multiplier;
+    } AimState;
+    typedef struct {
+        uint8_t reserved_00[20];
+        AimState *aim;
+    } AimActor;
+    extern uint32_t gExeTick;
+    AimState *aim = ((AimActor *)actor)->aim;
+    const AimTuning *tuning = aim->tuning;
+    const AimTuning *current;
+    int32_t window = tuning->window;
+
+    if (aim->previousTarget == aim->target &&
+        gExeTick - aim->lastTick <= (uint32_t)window &&
+        aim->lastTick - aim->previousTick <= (uint32_t)window) {
+        aim->modifier = (int16_t)tuning->increment * (int8_t)aim->multiplier;
+        __asm__("" : "=r"(current) : "0"(aim->tuning), "m"(aim->modifier));
+        if (current->maximum < aim->modifier) {
+            aim->modifier = current->maximum;
+        }
+        return;
+    }
+    aim->previousTarget = -1;
+    aim->multiplier = 0;
+    aim->previousTick = 0;
+    aim->lastTick = 0;
+    aim->modifier = 0;
+}
+#endif

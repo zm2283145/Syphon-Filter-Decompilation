@@ -77,6 +77,12 @@ permission for this use (via Discord, per the repository owner). Commits that
 draw on it credit it. Every routine is accepted only when it is byte-exact
 against US retail, and prototype matching is not a target.
 
+The US MAIN callback `sub_80031858` adapts the signed aim step and counter
+from MrSapps/UnfilteredSyphon `8950f27`, `src/main/target.c:func_80032304`,
+in the team's retail draft. `TargetInitGobj` installs it in the modifier
+table consumed by `TargetCalcProb`. An empty compiler barrier separates the
+profile reload from the maximum read, so the 192 bytes count as forced C.
+
 The MOVIE counterpart files use the same MrSapps/UnfilteredSyphon `8950f27`
 reference. `MovieOutCallback` continues Claude's retail draft at `0x8013DF00`.
 Its two empty compiler barriers keep the output-index read before the slice

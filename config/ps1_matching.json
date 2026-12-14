@@ -18530,6 +18530,22 @@
         "shaping_local",
         "offset_arithmetic"
       ]
+    },
+    {
+      "name": "sub_80031858",
+      "address": "0x80031858",
+      "size": 192,
+      "target_sha256": "c14116520d3b77922599256d3a34726c66b7ad42802457e4666eb42b1d961603",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gExeTick"
+      ],
+      "forced_match": [
+        "asm_barrier",
+        "shaping_local"
+      ]
     }
   ],
   "external_functions": [
@@ -20310,10 +20326,6 @@
     {
       "name": "sub_8001F1B8",
       "address": "0x8001F1B8"
-    },
-    {
-      "name": "sub_80031858",
-      "address": "0x80031858"
     },
     {
       "name": "sub_8001D9A4",
