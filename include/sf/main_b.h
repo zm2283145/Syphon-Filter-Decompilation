@@ -853,6 +853,39 @@ static inline void sfEfFraction(int32_t *t, int32_t num, int32_t den)
     *t = EGSMathFIXDiv(num, den);
 }
 
+typedef struct { SfGbVec pt, dir, normal; } SfGrabEdge;
+typedef struct { SfGbVec start, dir; } SfGrabLine;
+
+/* Like sfEfSegment, but on the infinite line, with separate XZ and height outputs. */
+static inline void sfGrabProject(SfGrabLine *line, SfGrabEdge *edge, uint8_t *hit,
+                                 SfGbVec *out, int32_t *y)
+{
+    struct { int32_t den, num; } cross;
+    int32_t t, x, z;
+    uint32_t den = (0u - line->dir.vx) * edge->dir.vz - (0u - line->dir.vz) * edge->dir.vx;
+    uint32_t num = ((uint32_t)line->start.vz - edge->pt.vz) * (0u - line->dir.vx)
+                 - ((uint32_t)line->start.vx - edge->pt.vx) * (0u - line->dir.vz);
+
+    cross.den = den;
+    cross.num = num;
+    if (cross.den)
+        *hit = 1;
+    else
+        *hit = 0;
+    if (*hit) {
+        sfEfFraction(&t, cross.num, cross.den);
+        *y = EGSMathFIXMul(edge->dir.vy, t);
+        *y += (uint32_t)edge->pt.vy;
+        x = EGSMathFIXMul(edge->dir.vx, t);
+        out->vy = edge->dir.vy;
+        z = edge->dir.vz;
+        out->vx = x;
+        out->vz = EGSMathFIXMul(z, t);
+        out->vx += (uint32_t)edge->pt.vx;
+        out->vz += (uint32_t)edge->pt.vz;
+    }
+}
+
 /* XZ intersection of line a with segment b; optionally the Y on b */
 static inline void sfEfSegment(SfEfLine *a, SfEfLine *b, uint8_t *hit, int32_t *y)
 {

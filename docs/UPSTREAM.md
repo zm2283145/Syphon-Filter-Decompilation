@@ -90,6 +90,13 @@ US retail passes the original movement pointer as a second argument and
 uses different action tests. The mask local and empty block barrier in
 `sfFeHolding` make the 1,456 bytes forced C. The host keeps its void forwarder.
 
+The US first-tick edge-grab callback `sub_8006F288` adapts the geometry in
+MrSapps/UnfilteredSyphon `8950f27`, `src/main/collision.c:CollisionGobjSetModeEdgeGrab`,
+with the XZ determinant from `src/main/friendly.c:FriendlyInsideEdge` and the
+team's jump draft. Retail registers the callback separately, preserves the
+same-slot target and records the bone start on success. The projection locals,
+height representation copy and const factor reads make the 1,424 bytes forced C.
+
 The MOVIE counterpart files use the same MrSapps/UnfilteredSyphon `8950f27`
 reference. `MovieOutCallback` continues Claude's retail draft at `0x8013DF00`.
 Its two empty compiler barriers keep the output-index read before the slice

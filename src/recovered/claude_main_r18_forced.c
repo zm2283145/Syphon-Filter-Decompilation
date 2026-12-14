@@ -1419,4 +1419,119 @@ int32_t sub_8004A55C(uint8_t *obj, uint8_t *ctl)
     }
     return 1;
 }
+
+/* 0x8006F288: first-tick callback split from CollisionGobjSetModeEdgeGrab
+ * (MrSapps/UnfilteredSyphon 8950f27, collision.c). FORCED: shaping_local
+ * cross pair and X/Z snapshots in sfGrabProject, separate height copy,
+ * and const Y-factor views to schedule the two vector scales. */
+void sub_8006F288(uint8_t *actor, void *probe)
+{
+    typedef struct {
+        SfGbGrab grab;
+        int32_t side, up, out, unused;
+        uint8_t isEdge, pad[3];
+        int32_t face;
+    } EdgeGrab;
+    typedef struct { uint8_t unknown[20]; SfGbVec pos; } Frame;
+    typedef struct { uint8_t pad[12]; Frame *frame; uint8_t reserved[8]; Frame **frames; } Animation;
+    typedef struct { uint8_t pad[408]; uint8_t *charMove; } Move;
+    typedef struct { uint8_t pad[8]; Animation *anim; Move *move; } Gobj;
+    extern int32_t grabPoint(SfGbVec *, Frame *, Frame *, SfGbVec *) __asm__("EGSFrameTransformPoint");
+    extern int32_t grabPosition(Frame *, void *, SfGbVec *) __asm__("EGSFrameSetPosition");
+    extern int32_t grabOrientation(Frame *, void *, SfGbVec *, int32_t) __asm__("EGSFrameSetOrientation");
+    extern int32_t grabNormalize(SfGbVec *, SfGbVec *) __asm__("GTEMath_VectorNormal");
+    Gobj *obj = (Gobj *)actor;
+    EdgeGrab *eg = probe;
+    SfGbVec n, p, fp;
+    Frame local;
+    SfGrabLine line;
+    SfGbVec target;
+    uint8_t hit;
+    int32_t height;
+    SfGrabEdge *edge;
+    Frame *frame;
+    int32_t zero;
+
+    if (eg == NULL || obj == NULL || obj->move == NULL) {
+        return;
+    }
+    edge = (SfGrabEdge *)(obj->move->charMove + 124);
+    if (eg->face != 0) {
+        if (eg->face == 1) {
+            n.vx = 0u - edge->normal.vx;
+            n.vy = 0u - edge->normal.vy;
+            n.vz = 0u - edge->normal.vz;
+        } else {
+            n = edge->normal;
+        }
+    }
+    if (eg->isEdge == 1 && !eg->grab.keepTarget) {
+        frame = obj->anim->frames[eg->grab.bone];
+        zero = eg->grab.offset.vx == 0 && eg->grab.offset.vy == 0 && eg->grab.offset.vz == 0;
+        if (zero == 1) {
+            p.vx = frame->pos.vx;
+            p.vy = frame->pos.vy;
+            p.vz = frame->pos.vz;
+            p.vy = 0u - p.vy;
+        } else {
+            grabPoint(&eg->grab.offset, frame, NULL, &p);
+        }
+        if (eg->face != 0) {
+            local.pos.pad = 0; /* SfFrame.node */
+            fp.vx = obj->anim->frame->pos.vx;
+            fp.vy = obj->anim->frame->pos.vy;
+            fp.vz = obj->anim->frame->pos.vz;
+            fp.vy = 0u - fp.vy;
+            grabPosition(&local, NULL, &fp);
+            grabOrientation(&local, 0, &n, 0);
+            grabPoint(&p, NULL, obj->anim->frame, &p);
+            grabPoint(&p, &local, NULL, &p);
+        }
+        line.start = p;
+        line.dir = edge->normal;
+        sfGrabProject(&line, edge, &hit, &target, &height);
+        /* Copy only the representation: on a miss there is no height to evaluate. */
+        __builtin_memcpy(&target.vy, &height, sizeof(height));
+        if (hit) {
+            target.vy += (uint32_t)eg->up;
+            if (eg->side != 0 || eg->out != 0) {
+                SfGbVec dirn;
+                SfGbVec tmp;
+
+                dirn = edge->dir;
+                dirn.vy = 0;
+                grabNormalize(&dirn, &dirn);
+                tmp.vx = EGSMathFIXMul(dirn.vx, eg->side);
+                tmp.vy = EGSMathFIXMul(dirn.vy, ((const EdgeGrab *)eg)->side);
+                tmp.vz = EGSMathFIXMul(dirn.vz, eg->side);
+                target.vx += (uint32_t)tmp.vx;
+                target.vy += (uint32_t)tmp.vy;
+                target.vz += (uint32_t)tmp.vz;
+                if (eg->out != 0) {
+                    SfGbVec perp;
+                    SfGbVec tmp2;
+
+                    perp.vx = 0u - dirn.vz;
+                    perp.vy = 0;
+                    perp.vz = dirn.vx;
+                    tmp2.vx = EGSMathFIXMul(perp.vx, eg->out);
+                    tmp2.vy = EGSMathFIXMul(perp.vy, ((const EdgeGrab *)eg)->out);
+                    tmp2.vz = EGSMathFIXMul(perp.vz, eg->out);
+                    target.vx += (uint32_t)tmp2.vx;
+                    target.vy += (uint32_t)tmp2.vy;
+                    target.vz += (uint32_t)tmp2.vz;
+                }
+            }
+            eg->grab.target = target;
+            eg->grab.keepTarget = 1;
+            eg->grab.start.vx = frame->pos.vx;
+            eg->grab.start.vy = frame->pos.vy;
+            eg->grab.start.vz = frame->pos.vz;
+            eg->grab.start.vy = 0u - eg->grab.start.vy;
+        }
+    }
+    if (eg->face != 0 && obj != NULL && obj->move != NULL && obj->move->charMove != NULL) {
+        *(SfGbVec *)(obj->move->charMove + 44) = n;
+    }
+}
 #endif
