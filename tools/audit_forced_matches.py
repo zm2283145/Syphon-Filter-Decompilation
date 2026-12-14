@@ -29,6 +29,8 @@ rows listed in config/inline_asm_grandfathered.json (credited before the ruling;
 Debug-assert asm (owner ruling 2026-12-13): "original_inline_asm": "debug_assert_asm" allows only the stack-pointer sign test
 (bgez/bltz $29 with its unfilled delay-slot nop: SF_SP_TEST_BGEZ/BLTZ) and break words (SF_BREAK or .word of a break
 encoding); its ranges must cover exactly those words, and with the retail executable present every word in them is checked.
+Load-delay nop (orchestrator ruling 2026-12-13): SF_LOAD_DELAY() outside the grandfathered rows needs the forced kind
+load_delay_asm and "load_delay_sites" (one retail address per use; each must be a nop when the retail executable is present).
 
 Usage: python tools/audit_forced_matches.py [--list]
 """
@@ -66,7 +68,8 @@ class _EmptyAsm:
 
 
 VOCABULARY = {'register_hint', 'asm_barrier', 'block_barrier', 'shaping_local', 'volatile', 'duplicate_alias',
-              'offset_arithmetic', 'dummy_argument', 'scratch_call_asm', 'spelled_arithmetic', 'dummy_case'}
+              'offset_arithmetic', 'dummy_argument', 'scratch_call_asm', 'spelled_arithmetic', 'dummy_case',
+              'load_delay_asm'}
 DETECTORS = {
     'asm_barrier': _EmptyAsm(),
     'register_hint': re.compile(r'\bregister\b[^;{}]*\b(?:__asm__|asm)\s*\(\s*"\$'),
@@ -164,8 +167,17 @@ def check_original_inline_asm(row, variants, scope='OVERLAY'):
     """Errors for a row's instruction-emitting inline asm against its original_inline_asm / scratch_call_asm declaration."""
     name, kind = row['name'], row.get('original_inline_asm')
     forced_call = 'scratch_call_asm' in (row.get('forced_match') or [])
+    load_delay = 'load_delay_asm' in (row.get('forced_match') or [])
     uses = [u for body, _ in variants for u in inline_asm_uses(body)]
     errors = []
+    if 'load_delay_sites' in row and not load_delay:
+        errors.append(f'{name}: load_delay_sites requires forced load_delay_asm')
+    if load_delay:
+        if scope != 'MAIN':
+            return [f'{name}: load_delay_asm needs MAIN executable evidence']
+        errors += check_load_delay_sites(row, variants)
+        # SF_LOAD_DELAY is accounted for by the forced load_delay_asm declaration; the rest is checked as usual.
+        uses = [u for u in uses if not u.startswith('SF_LOAD_DELAY')]
     if kind is not None:
         if kind not in ORIGINAL_INLINE_ASM:
             return [f'{name}: original_inline_asm must be one of {sorted(ORIGINAL_INLINE_ASM)}']
@@ -179,8 +191,8 @@ def check_original_inline_asm(row, variants, scope='OVERLAY'):
             errors.append(f'{name}: original_inline_asm_ranges must list word-aligned retail [start, end) spans inside the row')
     elif not forced_call:
         if uses and not (scope == 'MAIN' and name in INLINE_ASM_GRANDFATHERED):
-            return [f'{name}: instruction-emitting inline asm without original_inline_asm or forced scratch_call_asm']
-        return []
+            errors.append(f'{name}: instruction-emitting inline asm without original_inline_asm or forced scratch_call_asm')
+        return errors
     if not uses:
         errors.append(f'{name}: declares inline asm but the source emits none')
     if kind == 'debug_assert_asm' and not forced_call:
@@ -194,6 +206,40 @@ def check_original_inline_asm(row, variants, scope='OVERLAY'):
                   and not (i.lower() == 'nop' and k and NOP_AFTER.fullmatch(template[k - 1]))})
     if bad:
         errors.append(f'{name}: inline asm template has instructions outside its declaration: {bad}')
+    return errors
+
+
+def load_delay_uses(body):
+    return len(re.findall(r'\bSF_LOAD_DELAY\s*\(', COMMENTS.sub(' ', body)))
+
+
+def check_load_delay_sites(row, variants, image=None):
+    """load_delay_asm (orchestrator ruling 2026-12-13): each SF_LOAD_DELAY() is a listed retail nop (load_delay_sites)."""
+    name, errors = row['name'], []
+    sites = row.get('load_delay_sites')
+    start, end = int(row['address'], 16), int(row['address'], 16) + row['size']
+    try:
+        addresses = [int(a, 16) for a in sites]
+    except (TypeError, ValueError):
+        addresses = None
+    if (not isinstance(sites, list) or not addresses or len(set(addresses)) != len(addresses)
+            or any(a % 4 or not start <= a <= end - 4 for a in addresses)):
+        return [f'{name}: load_delay_asm needs load_delay_sites: distinct word-aligned retail addresses inside the row']
+    counts = {load_delay_uses(body) for body, _ in variants}
+    if counts != {len(addresses)}:
+        errors.append(f'{name}: load_delay_sites lists {len(addresses)} sites but the source has {sorted(counts)} SF_LOAD_DELAY() uses')
+    if image is None and RETAIL_EXE.is_file():
+        image = RETAIL_EXE.read_bytes()
+    if image is not None:
+        load = int.from_bytes(image[0x18:0x1C], 'little')
+        for a in addresses:
+            offset = 0x800 + a - load
+            if offset < 0x800 or offset + 4 > len(image):
+                errors.append(f'{name}: load_delay_sites address 0x{a:08X} outside retail image')
+                continue
+            word = int.from_bytes(image[offset:offset + 4], 'little')
+            if word != 0:
+                errors.append(f'{name}: retail word 0x{word:08X} at 0x{a:08X} is not a nop (load_delay_sites)')
     return errors
 
 

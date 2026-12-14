@@ -367,7 +367,7 @@ barrier or keep-live, an empty `do { } while (0)`, loop or block used as a barri
 extern or alias, hand-computed offset arithmetic, a dummy call argument) is allowed as a last resort
 (owner decision, 2026-12-13). It must carry `"forced_match": [...]` in its matching row (vocabulary:
 `register_hint`, `asm_barrier`, `block_barrier`, `shaping_local`, `volatile`, `duplicate_alias`, `offset_arithmetic`,
-`dummy_argument`, `scratch_call_asm`, `spelled_arithmetic` [arithmetic spelled out instead of `%` or another plain
+`dummy_argument`, `scratch_call_asm`, `load_delay_asm`, `spelled_arithmetic` [arithmetic spelled out instead of `%` or another plain
 operator], `dummy_case` [a no-effect case label added to change a switch's table shape]) and a `FORCED:` comment at its source. Forced rows are still exact and still count as
 compiled C bytes, but progress reports list them separately from clean C. `tools/audit_forced_matches.py`
 prints the clean, forced and assembly totals for MAIN and the overlays. It fails when a flag is malformed
@@ -442,6 +442,12 @@ calls). A row declaring `"original_inline_asm": "debug_assert_asm"` may emit onl
 executable is present the audit checks every word in the ranges is an sp test followed by `nop`, or a break. Any other
 asm fails. These rows count as "C with original inline asm"; an extra steering construct (for example an empty asm
 barrier) makes the row forced C that also carries the original inline asm.
+
+Load-delay nop (orchestrator ruling 2026-12-13, forced kind `load_delay_asm`): outside the grandfathered rows,
+`SF_LOAD_DELAY()` (an asm `nop`) is accepted only in a forced MAIN row that declares `load_delay_asm` and lists each use's
+distinct word-aligned retail address inside the row in `"load_delay_sites"`; the number of sites must equal the number of uses, and with the retail
+executable present each site must be a `nop` word. It is a steering construct (the nop the original got from a
+load-delay slot at a join label), so the row counts as forced C; an undeclared use fails the audit.
 
 ## Hand-written asm credited on evidence: unidentified_code_800C6E24 (publisher round 10, 2026-12-13)
 

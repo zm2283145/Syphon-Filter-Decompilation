@@ -186,3 +186,32 @@ def test_debug_assert_asm_allows_only_sp_tests_and_break_words():
     assert audit.check_debug_assert_asm(row, [(barrier, '')], uses, spans, bytes(image)) == []
     # The macros are instruction-emitting inline asm: undeclared use is an error.
     assert audit.check_original_inline_asm(dict(name='f', address='0x800DDC34', size=240), variants, 'OVERLAY')
+
+
+def test_load_delay_asm_is_a_declared_forced_construct_on_a_retail_nop():
+    body = 'void f(int x) { if (x) { SF_SPAD_CALL0(g); } SF_LOAD_DELAY(); h(); }'
+    row = dict(name='f', address='0x800D0058', size=64, forced_match=['scratch_call_asm', 'load_delay_asm'],
+               load_delay_sites=['0x800D0070'])
+    image = bytearray(0x800 + 0x100)
+    image[0x18:0x1C] = (0x800D0000).to_bytes(4, 'little')
+    assert audit.check_load_delay_sites(row, [(body, '')], bytes(image)) == []
+    image[0x800 + 0x70] = 0x21    # not a nop
+    assert audit.check_load_delay_sites(row, [(body, '')], bytes(image))
+    # Undeclared use still fails (forced scratch_call_asm alone does not allow SF_LOAD_DELAY).
+    assert audit.check_original_inline_asm(dict(row, forced_match=['scratch_call_asm']), [(body, '')], 'MAIN')
+    assert audit.check_original_inline_asm(dict(name='f', address='0x800D0058', size=64), [('void f(void) { SF_LOAD_DELAY(); }', '')], 'MAIN')
+    # The sites are required and must match the uses.
+    assert audit.check_original_inline_asm(dict(row, load_delay_sites=None), [(body, '')], 'MAIN')
+    assert audit.check_load_delay_sites(dict(row, load_delay_sites=['0x800D0070', '0x800D0074']), [(body, '')], bytes(0x900))
+    assert audit.check_load_delay_sites(dict(row, load_delay_sites=['0x800E0000']), [(body, '')], bytes(0x900))
+    # A load_delay_asm-only row (no scratchpad call) may use SF_LOAD_DELAY and nothing else.
+    only = dict(name='f', address='0x800D0058', size=64, forced_match=['load_delay_asm'], load_delay_sites=['0x800D0070'])
+    zero = bytearray(0x900); zero[0x18:0x1C] = (0x800D0000).to_bytes(4, 'little')
+    assert audit.check_load_delay_sites(only, [('void f(void) { SF_LOAD_DELAY(); }', '')], bytes(zero)) == []
+    assert audit.check_load_delay_sites(only, [('SF_LOAD_DELAY();', '')], bytes(zero[:0x872]))
+    assert audit.check_load_delay_sites(dict(only, load_delay_sites=['0x800D0070'] * 2),
+                                        [('SF_LOAD_DELAY(); SF_LOAD_DELAY();', '')], bytes(zero))
+    assert audit.check_original_inline_asm(only, [('SF_LOAD_DELAY();', '')], 'OVERLAY')
+    assert audit.check_original_inline_asm(dict(only, forced_match=[]), [('h();', '')], 'MAIN')
+    assert audit.check_original_inline_asm(only, [('void f(void) { SF_LOAD_DELAY(); SF_SPAD_STACK_ENTER(); }', '')], 'MAIN')
+    assert 'load_delay_asm' in audit.VOCABULARY
