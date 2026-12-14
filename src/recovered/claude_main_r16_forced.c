@@ -90,7 +90,7 @@ int32_t sub_80020258(void)
 }
 #endif
 
-/* 0x80027094: sub_80027094 (retail-only weapon arc helper called by sub_80027584, the prototype WeaponThrowGrenade). Ballistic launch velocity from from to to: flat distance by EGSMath_VectorModulus, straight up (sqrt(2 g dy)) when the distance is 0, else the pitch from the XZ-plane angle plus the scaled pitch argument clamped to minAngle..1023; a flat shot solves the speed directly, otherwise tan = sin/cos and t = g d^2 / (2 (dy - d tan)) (split into two forms for large d), vy = sqrt(t tan^2) with the sign of tan and speed = vy / tan; the velocity is the flat direction times speed with vy. Each arm of the distance test writes the whole div/mul/mul/sqrt chain: retail cross-jumps their tails. FORCED (1 construct, shaping_local): the temporary t lives in the address-taken angle struct (aim.t) so every intermediate is stored to the frame as in retail; a plain local t gives 224/316 (local/proto/cand/r16c05.c). Borderline (listed): the duplicated chain in both arms. PS1-only. */
+/* 0x80027094: sub_80027094 (retail-only weapon arc helper called by sub_80027584, the prototype WeaponThrowGrenade). Ballistic launch velocity from from to to: flat distance by EGSMath_VectorModulus, straight up (sqrt(2 g dy)) when the distance is 0, else the pitch from the XZ-plane angle plus the scaled pitch argument clamped to minAngle..1023; a flat shot solves the speed directly, otherwise tan = sin/cos and t = g d^2 / (2 (dy - d tan)) (split into two forms for large d), vy = sqrt(t tan^2) with the sign of tan and speed = vy / tan; the velocity is the flat direction times speed with vy. Each arm of the distance test writes the whole div/mul/mul/sqrt chain: retail cross-jumps their tails. FORCED (shaping_local x3: aim.t, the arc frame grouping, the unread arc.zero store; the last two flagged by the publisher): the temporary t lives in the address-taken angle struct (aim.t) so every intermediate is stored to the frame as in retail; a plain local t gives 224/316 (local/proto/cand/r16c05.c). Borderline (listed): the duplicated chain in both arms. PS1-only. */
 #ifdef SF_PS1_MATCHING
 void sub_80027094(void *fromPoint, void *toPoint, int32_t pitch, int32_t minAngle, void *velocity)
 {
@@ -113,6 +113,8 @@ void sub_80027094(void *fromPoint, void *toPoint, int32_t pitch, int32_t minAngl
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) > (b) ? (b) : (a))
     SfGaVec delta;
+    /* FORCED: shaping_local (publisher r11) - arc groups dist/dy/zero/speed/vy (with pad words) into one frame object
+       whose address escapes through &arc.dist, which fixes retail's frame offsets. */
     SfGaArc arc;
     SfGaVec dir;
     SfGaVec flat;
@@ -129,6 +131,8 @@ void sub_80027094(void *fromPoint, void *toPoint, int32_t pitch, int32_t minAngl
     flat.vy = 0;
     sfGaModulus_(&flat, &arc.dist);
     arc.dy = delta.vy;
+    /* FORCED: shaping_local (publisher r11) - arc.zero is never read; the store only exists because arc escapes, and it
+       reproduces retail's store of 0 to the frame (without it 1260/1264). */
     arc.zero = 0;
     if (arc.dist == 0) {
         arc.speed = 0;
