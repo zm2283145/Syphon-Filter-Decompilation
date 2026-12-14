@@ -142,3 +142,44 @@ def test_empty_template_asm_is_a_barrier_with_or_without_volatile():
         assert audit.inline_asm_uses(body) == [], stmt
     for stmt in ['extern int y __asm__("gSymbol");', 'register int r asm("$16");', '__asm__("nop");']:
         assert 'asm_barrier' not in audit.detect('void f(void) { ' + stmt + ' }'), stmt
+
+
+def test_debug_assert_asm_allows_only_sp_tests_and_break_words():
+    body = 'void f(int h) { if (h) { SF_SP_TEST_BGEZ(a); g(); a: SF_BREAK(0x80); } SF_SP_TEST_BGEZ(b); g(); b: ; }'
+    row = dict(name='f', address='0x800DDC34', size=240, original_inline_asm='debug_assert_asm',
+               original_inline_asm_ranges=[['0x800DDC50', '0x800DDC58'], ['0x800DDCB0', '0x800DDCB4'], ['0x800DDCC0', '0x800DDCC8']])
+    image = bytearray(0x800 + 0x200)
+    image[0x18:0x1C] = (0x800DDC00).to_bytes(4, 'little')
+    def put(address, word):
+        image[0x800 + address - 0x800DDC00:0x804 + address - 0x800DDC00] = word.to_bytes(4, 'little')
+    put(0x800DDC50, 0x07A10010)   # bgez $29, +16
+    put(0x800DDCB0, 0x0000200D)   # break 0x80
+    put(0x800DDCC0, 0x07A10004)   # bgez $29
+    variants = [(body, '')]
+    uses = [u for b, _ in variants for u in audit.inline_asm_uses(b)]
+    spans = [(int(a, 16), int(b, 16)) for a, b in row['original_inline_asm_ranges']]
+    assert audit.check_debug_assert_asm(row, variants, uses, spans, bytes(image)) == []
+    assert audit.check_original_inline_asm(row, variants, 'MAIN') == [] or audit.RETAIL_EXE.is_file()
+    # Retail words outside the allowlist, or a filled delay slot, fail.
+    put(0x800DDC54, 0x02202821)   # move $5,$17 in the delay slot
+    assert audit.check_debug_assert_asm(row, variants, uses, spans, bytes(image))
+    put(0x800DDC54, 0)
+    put(0x800DDCB0, 0x00851021)   # addu instead of break
+    assert audit.check_debug_assert_asm(row, variants, uses, spans, bytes(image))
+    put(0x800DDCB0, 0x0000200D)
+    # Ranges must cover exactly the asm words.
+    wide = dict(row, original_inline_asm_ranges=[['0x800DDC50', '0x800DDC60'], ['0x800DDCB0', '0x800DDCB4'], ['0x800DDCC0', '0x800DDCC8']])
+    assert audit.check_original_inline_asm(wide, variants, 'MAIN')
+    # Other inline asm is rejected under this kind.
+    for other in ['SF_SPAD_STACK_ENTER();', 'SF_LOAD_DELAY();', '__asm__ volatile("addu $2, $3, $4");',
+                  '__asm__ volatile(".word 0x00851021");', '__asm__ volatile("bgez $4, %0" : : "i"(&&b));',
+                  '__asm__ volatile("nop");']:
+        assert audit.check_original_inline_asm(row, [(body.replace('g();', other, 1), '')], 'MAIN')
+    # Raw templates of the same instructions are accepted and counted like the macros.
+    raw = body.replace('SF_BREAK(0x80);', '__asm__ volatile(".word 0x0000200D");')
+    raw_uses = [u for b in [raw] for u in audit.inline_asm_uses(b)]
+    assert audit.check_debug_assert_asm(row, [(raw, '')], raw_uses, spans, bytes(image)) == []
+    assert audit.is_sp_branch_word(0x07A00004) and not audit.is_sp_branch_word(0x04810004)
+    assert audit.is_break_word(0x0000000D) and not audit.is_break_word(0x0000000C)
+    # The macros are instruction-emitting inline asm: undeclared use is an error.
+    assert audit.check_original_inline_asm(dict(name='f', address='0x800DDC34', size=240), variants, 'OVERLAY')
