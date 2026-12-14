@@ -18576,6 +18576,21 @@
       "forced_match": [
         "shaping_local"
       ]
+    },
+    {
+      "name": "sub_800246C0",
+      "address": "0x800246C0",
+      "size": 1408,
+      "target_sha256": "56936d17fb2c2be1143a1027782b428a7c338cdd05f73a1ff0bc9c4e466a6f5e",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=D_80115E2C"
+      ],
+      "forced_match": [
+        "shaping_local"
+      ]
     }
   ],
   "external_functions": [
@@ -19510,7 +19525,7 @@
       "name": "sf_lower_player_jump_request",
       "address": "0x800246C0",
       "prototype": "0x800265FC",
-      "status": "Opaque four-register caller transport only. Provider identity, extent, original C formals and algorithm remain unknown."
+      "status": "Four-register caller transport alias for sub_800246C0. No second owner or original return-type claim."
     },
     {
       "name": "sf_lower_player_foot_request",

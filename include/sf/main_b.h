@@ -886,6 +886,13 @@ static inline void sfGrabProject(SfGrabLine *line, SfGrabEdge *edge, uint8_t *hi
     }
 }
 
+static inline void sfJumpDivideXZ(SfGbVec *out, const SfGbVec *in, int32_t speed)
+{
+    out->vx = EGSMathFIXDiv(in->vx, speed);
+    out->vy = in->vy;
+    out->vz = EGSMathFIXDiv(in->vz, speed);
+}
+
 /* XZ intersection of line a with segment b; optionally the Y on b */
 static inline void sfEfSegment(SfEfLine *a, SfEfLine *b, uint8_t *hit, int32_t *y)
 {

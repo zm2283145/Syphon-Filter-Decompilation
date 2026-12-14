@@ -1534,4 +1534,127 @@ void sub_8006F288(uint8_t *actor, void *probe)
         *(SfGbVec *)(obj->move->charMove + 44) = n;
     }
 }
+
+/* 0x800246C0: PlayerJumpCASAnimCB provider. Team jump draft and
+ * MrSapps/UnfilteredSyphon 8950f27 player.c:func_800265FC. FORCED:
+ * shaping_local packed phase snapshot, separate top/height, projection
+ * and XZ scale temporaries, and in-place sfJumpDivideXZ Y passthrough. */
+void sub_800246C0(uint8_t *object, uint32_t mode)
+{
+    typedef struct JumpPhase {
+        uint32_t value;
+    } __attribute__((packed)) JumpPhase;
+    extern const int32_t D_80010B44[5];
+    extern JumpPhase D_80115E2C;
+    extern void SysPlaySong(int32_t group, int32_t id, uint8_t *object, int32_t flags);
+    extern void sub_8006E6A8(uint8_t *object, int32_t radius, int32_t grabRadius,
+                             SfGbVec *direction, SfGbVec *origin, SfGbVec *axis,
+                             uint8_t *foot, uint8_t *head, SfGbVec *offset);
+#define SF_JUMP_MOVE (*(uint8_t **)(object + 12))
+    SfGbVec motion;
+    JumpPhase phase;
+    uint8_t *jump;
+    int32_t scale;
+
+    __builtin_memcpy(&motion, D_80010B44, sizeof(motion));
+    phase = D_80115E2C;
+    jump = *(uint8_t **)(SF_JUMP_MOVE + 416);
+    if (jump)
+        jump[28] = 1;
+    switch (mode) {
+    case 6:
+        if (jump) {
+            jump[29] = 0;
+            jump[30] = 0;
+            jump[31] = 0;
+        }
+        break;
+    case 7:
+        if (jump && (**(uint32_t **)(object + 16) & 0x00100000)) {
+            jump[29] = 0;
+            jump[30] = 0;
+            jump[31] = 0;
+        }
+        break;
+    case 24: {
+        uint8_t *kinematics;
+        SfGbVec start, origin;
+        SfGrabLine line;
+        SfGbVec direction, offset;
+        uint8_t hit;
+        int32_t top;
+
+        if (jump)
+            __builtin_memcpy(jump + 29, &phase, sizeof(phase));
+        SysPlaySong(0, 38, object, 0);
+        kinematics = *(uint8_t **)(SF_JUMP_MOVE + 408);
+        start = *(SfGbVec *)SF_JUMP_MOVE;
+        line.start = start;
+        line.dir = *(SfGbVec *)(kinematics + 156);
+        __builtin_memcpy(&direction, D_80010B44, sizeof(direction));
+        sub_8006E6A8(object, 48, 4, &direction,
+                     (SfGbVec *)(*(uint8_t **)(SF_JUMP_MOVE + 408) + 124),
+                     (SfGbVec *)(*(uint8_t **)(SF_JUMP_MOVE + 408) + 140),
+                     0, 0, &offset);
+        line.start.vx += (uint32_t)offset.vx;
+        line.start.vy += (uint32_t)offset.vy;
+        line.start.vz += (uint32_t)offset.vz;
+        sfGrabProject(&line, (SfGrabEdge *)(kinematics + 124), &hit, &origin, &top);
+        if (hit) {
+            SfGbVec correction, delta;
+            int32_t height;
+            int32_t speed;
+
+            height = *(int32_t *)(SF_JUMP_MOVE + 272);
+            height = (uint32_t)top - height - 165;
+            if (height < 0)
+                height = 0;
+            top = height;
+            speed = (int32_t)(sf_math_square_root12_provider(84144u * top + 27008u) - 10518u) / 2;
+            if (speed < 0)
+                speed = 0;
+            direction.vx = (uint32_t)start.vx - origin.vx;
+            direction.vy = 0;
+            direction.vz = (uint32_t)start.vz - origin.vz;
+            {
+                int32_t x = EGSMathFIXMul(*(int32_t *)(kinematics + 156), 8);
+                int32_t z;
+                correction.vy = *(int32_t *)(kinematics + 160);
+                z = *(int32_t *)(kinematics + 164);
+                correction.vx = x;
+                correction.vz = EGSMathFIXMul(z, 8);
+            }
+            delta.vx = (uint32_t)correction.vx - direction.vx;
+            delta.vy = (uint32_t)correction.vy - direction.vy;
+            delta.vz = (uint32_t)correction.vz - direction.vz;
+            motion.vx = (0u - 14462u) * delta.vx;
+            motion.vy = delta.vy;
+            motion.vz = (0u - 14462u) * delta.vz;
+            sfJumpDivideXZ(&motion, &motion, speed);
+            motion.vy -= (uint32_t)speed;
+            /* A projected player jump requires the state installed by InitPlayerCollision. */
+            jump[28] = 0;
+        }
+        break;
+    }
+    }
+    scale = *(int32_t *)(SF_JUMP_MOVE + 260);
+    if (scale != 4096) {
+        motion.vx = EGSMathFIXMul(motion.vx, scale);
+        motion.vy = EGSMathFIXMul(motion.vy, scale);
+        motion.vz = EGSMathFIXMul(motion.vz, scale);
+    }
+    if (jump) {
+        *(SfGbVec *)(jump + 12) = motion;
+    } else if (object) {
+        if (SF_JUMP_MOVE) {
+            uint8_t *kinematics = *(uint8_t **)(SF_JUMP_MOVE + 408);
+            if (kinematics) {
+                *(int32_t *)(kinematics + 172) = 0u - motion.vz;
+                *(int32_t *)(kinematics + 176) = 0u - motion.vy;
+            }
+        }
+    }
+#undef SF_JUMP_MOVE
+}
 #endif

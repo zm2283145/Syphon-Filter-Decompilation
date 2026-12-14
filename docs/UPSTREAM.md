@@ -97,6 +97,16 @@ team's jump draft. Retail registers the callback separately, preserves the
 same-slot target and records the bone start on success. The projection locals,
 height representation copy and const factor reads make the 1,424 bytes forced C.
 
+`sub_800246C0` completes the team's round 233 jump draft using the state
+transitions and speed calculation from MrSapps/UnfilteredSyphon `8950f27`,
+`src/main/player.c:func_800265FC`. Retail action 24 selects animation 50
+through `D_80106684`; INIT installs `0x80103FA4`, whose frame 10 calls
+`PlayerJumpCASAnimCB`. Player creation runs `InitPlayerCollision` before
+`PlayerCASInit`, installing the state required on a successful projection.
+`EGSMathFIXDiv` saturates at zero speed. The packed snapshot and projected
+velocity temporaries make this 1,408-byte provider forced C. The four-word
+host transport, existing Data and SDK bindings receive no additional credit.
+
 The MOVIE counterpart files use the same MrSapps/UnfilteredSyphon `8950f27`
 reference. `MovieOutCallback` continues Claude's retail draft at `0x8013DF00`.
 Its two empty compiler barriers keep the output-index read before the slice
