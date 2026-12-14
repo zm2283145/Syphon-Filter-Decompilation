@@ -227,6 +227,15 @@ report. These routines count in both `core` and `sdk`. Nothing from the SDK is
 committed. Inventory boundaries added for these routines carry the evidence
 `psyq_4.3_library_object_boundary`.
 
+The US manifest includes 51 additional exports (2,596 bytes) from complete
+4.3 modules placed in MAIN, bringing SDK coverage to 110,728 bytes. Each
+export uses its object's symbol offset, not a search for a short routine in
+isolation. For example, `SpuRead` and `SpuWrite` have the same masked shape
+at `0x800FE4A4`, but only `SpuWrite` calls the placed transfer helper.
+Eleven additional boundaries split previously uncredited ranges; no existing
+entry was removed. Ambiguous library aliases, anonymous prefixes and exports
+crossing existing inventory entries were not added in this batch.
+
 Library code is never game C. The five C reconstructions above (`GetVideoMode`,
 `CheckCallback`, `CdStatus`, `_spu_getInTransfer`, `GsInitCoordinate2`; 184 bytes)
 are PsyQ routines and are credited in SDK scope only: they are linked from their
