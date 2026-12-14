@@ -9034,6 +9034,27 @@
       "size": 4,
       "access_width": 4,
       "identity_evidence": "Packed phase snapshot for the action-24 copy at collision state +29 in sub_800246C0. Existing main_data .sdata owner; no new Data."
+    },
+    {
+      "name": "SfRadarScaleRow2",
+      "address": "0x80115F68",
+      "size": 6,
+      "access_width": 2,
+      "identity_evidence": "Third radar matrix row in sub_8003D100; three halfwords of D_80115F68, not new Data."
+    },
+    {
+      "name": "SfRadarScaleOffset",
+      "address": "0x80011CB8",
+      "size": 12,
+      "access_width": 4,
+      "identity_evidence": "Radar matrix translation in sub_8003D100. Same allocation as D_80011CB8, not new Data."
+    },
+    {
+      "name": "SfWord_8011668C",
+      "address": "0x8011668C",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Radar accumulator at GP+0xA24, read at 0x8003D6F0 and written at 0x8003D700; also referenced at 0x8003E084 and 0x8003E2AC. No Data credit."
     }
   ]
 }

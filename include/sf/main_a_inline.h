@@ -356,6 +356,80 @@ static __inline void SfRdPointAdd(SfRdPointW *pt, SfRdPointW *d)
     pt->p.vx += d->p.vx;
     pt->p.vy += d->p.vy;
 }
+
+typedef struct SfRdSV3 { int16_t x, y, z; } SfRdSV3;
+typedef struct SfRdRows { SfRdSV3 r[3]; } SfRdRows;
+typedef struct SfRdT3 { int32_t x, y, z; } SfRdT3;
+typedef struct SfRdMat { SfRdRows rows; int16_t : 16; SfRdT3 t; } SfRdMat;
+typedef union SfRdColor { uint8_t c[4]; uint32_t w; } SfRdColor;
+
+static inline void SfRdRadarScale(SfRdMat *out)
+{
+    extern int16_t sfRdScaleH __asm__("sf_upstream_radar_horizontal_scale");
+    extern int16_t sfRdScaleV __asm__("sf_upstream_radar_vertical_scale");
+    extern SfRdSV3 SfRadarScaleRow2;
+    extern const SfRdT3 SfRadarScaleOffset;
+    SfRdMat tmp;
+    SfRdRows rows;
+    SfRdSV3 r0, r1;
+
+    /* FORCED: block_barrier around row zero keeps the scale reads on
+       opposite sides of its copy. The four shaping_local self-copies
+       flush GCC 2.7's pending memory references before heading setup. */
+    do {
+        r0.x = sfRdScaleH;
+        r0.y = 0;
+        r0.z = 0;
+    } while (0);
+    rows.r[0] = r0;
+    r1.x = 0;
+    r1.y = 0;
+    r1.z = sfRdScaleV;
+    rows.r[1] = r1;
+    rows.r[2] = SfRadarScaleRow2;
+    tmp.rows = rows;
+    tmp.t = SfRadarScaleOffset;
+    tmp = tmp;
+    tmp = tmp;
+    tmp = tmp;
+    tmp = tmp;
+    *out = tmp;
+}
+
+static inline void SfRdStepColor(SfRdColor *cur, SfRdColor *want)
+{
+    int32_t c;
+    for (c = 0; c < 3; c++) {
+        if (want->c[c] < cur->c[c]) {
+            want->c[c] = (want->c[c] < cur->c[c] - 10) ? cur->c[c] - 10 : want->c[c];
+        } else {
+            int32_t v = want->c[c];
+            if (cur->c[c] + 10 < v)
+                v = cur->c[c] + 10;
+            want->c[c] = v;
+        }
+    }
+}
+
+static inline void SfRdFadeBox(SfRdPoly4 *box)
+{
+    SfRdColor cur, want;
+    cur.w = box->color;
+    want.w = 0x503028;
+    SfRdStepColor(&cur, &want);
+    box->color = want.w | 0x28000000;
+}
+
+static inline int32_t SfRdXYAdd(int32_t xy, int32_t d)
+{
+    SfRdPointW pt;
+    int32_t delta;
+    delta = d;
+    pt.w = xy;
+    SfRdPointAdd(&pt, (SfRdPointW *)&delta);
+    return pt.w;
+}
+
 static __inline int32_t SfRdRadarXY(int32_t xy)
 {
     SfRdPointW pt;

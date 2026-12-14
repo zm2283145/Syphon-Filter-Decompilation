@@ -107,6 +107,13 @@ through `D_80106684`; INIT installs `0x80103FA4`, whose frame 10 calls
 velocity temporaries make this 1,408-byte provider forced C. The four-word
 host transport, existing Data and SDK bindings receive no additional credit.
 
+`sub_8003D100` completes Claude's v55k radar draft using the scale helper
+and scheduling notes in MrSapps/UnfilteredSyphon `8950f27`,
+`src/main/interface.c:iRadarScale` and `func_8003D76C`. The row-zero block,
+four matrix and three translation self-copies, box snapshot and packed
+point view make these 2,204 bytes forced C. The scale row and translation
+reuse existing Data. The six NPC slots use the retail add/remove contract.
+
 The MOVIE counterpart files use the same MrSapps/UnfilteredSyphon `8950f27`
 reference. `MovieOutCallback` continues Claude's retail draft at `0x8013DF00`.
 Its two empty compiler barriers keep the output-index read before the slice

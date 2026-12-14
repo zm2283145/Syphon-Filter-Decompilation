@@ -1657,4 +1657,165 @@ void sub_800246C0(uint8_t *object, uint32_t mode)
     }
 #undef SF_JUMP_MOVE
 }
+
+/* 0x8003D100: radar blips. Claude v55k and MrSapps/UnfilteredSyphon
+ * 8950f27 interface.c:func_8003D76C. FORCED: block_barrier and four matrix
+ * self-copies in SfRdRadarScale, shaping_local translation self-copies
+ * and box snapshot, duplicate_alias packed delta view in SfRdXYAdd. */
+void sub_8003D100(void)
+{
+    typedef struct { int32_t x, y, z; } Move;
+    typedef struct { int16_t id; uint8_t pad2[210]; int32_t threat; } Target;
+    typedef struct { uint8_t pad0[82]; uint8_t mode; } Control;
+    typedef struct {
+        int16_t pad0, id;
+        uint8_t pad4[8];
+        Move *move;
+        uint8_t pad16[4];
+        Target *target;
+        uint8_t pad24[4];
+        Control *ctl;
+    } Obj;
+    typedef struct {
+        int32_t def;
+        uint8_t pad4[32];
+        uint32_t flags;
+        uint8_t pad40[12];
+        Obj *runtime;
+        uint8_t pad56[20];
+    } Info;
+    typedef struct { int16_t type; uint8_t pad2[18]; } Model;
+    extern SfRdMatrix ***sfRdCamera __asm__("gCamera");
+    extern Info *sfRdInfos __asm__("gameObjectsInfo");
+    extern Model *sfRdModels __asm__("gameObjectsModelInfo");
+    extern Obj *sfRdPlayer __asm__("gObjPlayer");
+    extern int32_t sfRdPlayerOffset __asm__("gPlayerOffset");
+    extern int32_t sfRdWindow __asm__("gInterfaceWindow");
+    extern SfRdPoly4 sfRdBlips[] __asm__("SfRadarNpcBlipPolys");
+    extern int16_t sfRdIds[] __asm__("SfRadarNpcIds");
+    extern int32_t sfRdLevels[] __asm__("SfRadarNpcWords");
+    extern SfRdPoly4 sfRdPlayerPoly __asm__("SfRadarPlayerPoly");
+    extern SfRdVec sfRdBomb __asm__("mBombPosition");
+    extern int32_t sfRdViral __asm__("SfViralRadarOn");
+    extern uint8_t SfByte_80116976;
+    extern uint8_t SfByte_80116B7C;
+    extern int32_t SfWord_8011668C;
+    extern void sfRdMatrixNormal(SfRdMat *a, SfRdMat *b) __asm__("MatrixNormal_0");
+    extern void sfRdTranspose(SfRdMat *a, SfRdMat *b) __asm__("TransposeMatrix");
+    extern void sfRdMul(SfRdMat *a, SfRdMat *b, SfRdMat *c) __asm__("MulMatrix0");
+    extern void sfRdApply(SfRdMat *m, SfRdVec *a, SfRdVec *b) __asm__("ApplyMatrixLV");
+    extern void sfRdAddPoly(int32_t w, SfRdPoly4 *p) __asm__("EGSDisplayAddPoly");
+    extern void sfRdDeletePoly(int32_t w, SfRdPoly4 *p) __asm__("EGSDisplayDeletePoly");
+    extern void sub_8003E2D4(SfRdMat *m);
+    extern void sub_8003C0B0(int32_t i, SfRdVec *pos);
+    extern void sub_8003BE84(int32_t i, int32_t level);
+    extern void sub_8003CED0(SfRdVec *pos);
+    extern void sub_8003BD80(void);
+    SfRdVec pos;
+    SfRdMat m, scale;
+    SfRdPoly4 *box;
+    int32_t i, id, type, level;
+    Obj *obj;
+    SfRdPoly4 *base;
+
+    SfRdRadarScale(&scale);
+    m.rows.r[0].x = (**sfRdCamera)->m[0][0];
+    m.rows.r[0].y = -(**sfRdCamera)->m[0][1];
+    m.rows.r[0].z = (**sfRdCamera)->m[0][2];
+    m.rows.r[1].x = -(**sfRdCamera)->m[1][0];
+    m.rows.r[1].y = (**sfRdCamera)->m[1][1];
+    m.rows.r[1].z = -(**sfRdCamera)->m[1][2];
+    m.rows.r[2].x = (**sfRdCamera)->m[2][0];
+    m.rows.r[2].y = -(**sfRdCamera)->m[2][1];
+    m.rows.r[2].z = (**sfRdCamera)->m[2][2];
+    m.t.x = (**sfRdCamera)->t[0];
+    m.t.y = 0u - (**sfRdCamera)->t[1];
+    m.t.z = (**sfRdCamera)->t[2];
+    m.rows.r[2].y = 0;
+    m.rows.r[1].z = 0;
+    m.rows.r[1].x = 0;
+    m.rows.r[0].y = 0;
+    m.rows.r[1].y = 0x1000;
+    sfRdMatrixNormal(&m, &m);
+    sfRdTranspose(&m, &m);
+    m.t.x = m.t.x;
+    m.t.y = m.t.y;
+    m.t.z = m.t.z;
+    sub_8003E2D4(&m);
+    sfRdMul(&scale, &m, &m);
+    base = sfRdBlips;
+    for (i = 0; i < 6; i++) {
+        box = &base[i];
+        id = sfRdIds[i];
+        if (id == -1) {
+            SfRdPoly4 *p = box;
+
+            if (box->link != 0) {
+                if (box->color != 0x28503028) {
+                    SfRdFadeBox(p);
+                } else {
+                    sfRdDeletePoly(sfRdWindow, box);
+                }
+            }
+            continue;
+        }
+        obj = sfRdInfos[id].runtime;
+        type = id == 666 ? 666 : sfRdModels[sfRdInfos[id].def].type;
+        if ((type == 53 && !SfByte_80116976) || type == 76 || type == 92 ||
+            (type == 101 && *(uint8_t *)&sfRdInfos[obj->id].flags == 0 &&
+             (sfRdInfos[obj->id].flags & 0x3000) != 0x1000 && (sfRdInfos[obj->id].flags & 0x3000) != 0x2000)) {
+            level = -1;
+        } else {
+            level = obj->target->threat & ~0xC000;
+            if ((uint32_t)level > 0x1000) {
+                level = (level > 0x1000) << 12;
+            }
+            if (obj->ctl->mode == 9 && level < 2744) {
+                level = 2744;
+            }
+            if (obj->target->id != sfRdPlayerOffset) {
+                level = 0;
+            }
+        }
+        pos.vx = obj->move->x - (uint32_t)sfRdPlayer->move->x;
+        pos.vy = obj->move->y - (uint32_t)sfRdPlayer->move->y;
+        pos.vz = obj->move->z - (uint32_t)sfRdPlayer->move->z;
+        sfRdApply(&m, &pos, &pos);
+        sub_8003C0B0(i, &pos);
+        if (type == 53 || type == 101) {
+            sub_8003BE84(i, -1);
+            sfRdLevels[i] = level;
+        } else {
+            sub_8003BE84(i, level);
+        }
+        SfWord_8011668C = EGSMathFIXMul(SfWord_8011668C, 0x1000 - level);
+        if (box->link == 0) {
+            sfRdAddPoly(sfRdWindow, box);
+            box->color = 0x28FFFFFF;
+            box->xy[0] = SfRdXYAdd(box->xy[0], 0xFFFEFFFE);
+            box->xy[1] = SfRdXYAdd(box->xy[1], 0xFFFE0002);
+            box->xy[2] = SfRdXYAdd(box->xy[2], 0x0002FFFE);
+            box->xy[3] = SfRdXYAdd(box->xy[3], 0x00020002);
+        }
+    }
+    if (SfByte_80116B7C && sfRdPlayer->target->id >= 0) {
+        if (sfRdPlayerPoly.link == 0) {
+            sfRdAddPoly(sfRdWindow, &sfRdPlayerPoly);
+        }
+    } else if (sfRdPlayerPoly.link != 0) {
+        sfRdDeletePoly(sfRdWindow, &sfRdPlayerPoly);
+    }
+    if (sfRdViral != 0) {
+        if (sfRdBomb.vx != 0 || sfRdBomb.vy != 0 || sfRdBomb.vz != 0) {
+            pos.vx = sfRdBomb.vx - (uint32_t)sfRdPlayer->move->x;
+            pos.vy = sfRdBomb.vy - (uint32_t)sfRdPlayer->move->y;
+            pos.vz = sfRdBomb.vz - (uint32_t)sfRdPlayer->move->z;
+            sfRdApply(&m, &pos, &pos);
+            sub_8003CED0(&pos);
+        } else {
+            sub_8003CED0(0);
+        }
+    }
+    sub_8003BD80();
+}
 #endif

@@ -18591,6 +18591,23 @@
       "forced_match": [
         "shaping_local"
       ]
+    },
+    {
+      "name": "sub_8003D100",
+      "address": "0x8003D100",
+      "size": 2204,
+      "target_sha256": "64a55fcbac06383ce21b919817cd6e699163c08964a1c1b73d5c7d665a262023",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCamera,gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,gObjPlayer,SfByte_80116976,SfByte_80116B7C,SfRadarScaleRow2,SfRadarScaleOffset"
+      ],
+      "forced_match": [
+        "block_barrier",
+        "shaping_local",
+        "duplicate_alias"
+      ]
     }
   ],
   "external_functions": [
@@ -20393,10 +20410,6 @@
     {
       "name": "sub_80036A1C",
       "address": "0x80036A1C"
-    },
-    {
-      "name": "sub_8003D100",
-      "address": "0x8003D100"
     },
     {
       "name": "sub_80031F2C",
