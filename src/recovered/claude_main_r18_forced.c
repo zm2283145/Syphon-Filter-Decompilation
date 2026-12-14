@@ -948,3 +948,276 @@ done:
     return value;
 }
 #endif
+
+#ifdef SF_PS1_MATCHING
+/* NPCPickNPCTarget. FORCED: shaping_local keeps the signed strafe snapshot
+ * and mask live together, and the flat normal uses a full XYZ difference.
+ * The empty asm_barrier preserves the second strafe read on the fallback path. */
+int32_t sub_80056F8C(int32_t self)
+{
+    typedef struct SfNpTarget { int16_t targetId; int16_t pad02; uint32_t flags; uint8_t pad08[80]; int16_t unk58; int16_t unk5A; int16_t unk5C; } SfNpTarget;
+    typedef struct SfNpHealth { uint8_t pad00[8]; int16_t health; } SfNpHealth;
+    typedef struct SfNpNpc {
+        SfNpcPickVec dir;
+        uint8_t pad10[16];
+        uint32_t flags;
+        uint8_t pad24[8];
+        int16_t unk2C;
+        uint8_t pad2E[6];
+        int16_t unk34;
+        uint8_t pad36[11];
+        uint8_t unk41;
+        uint8_t pad42[3];
+        uint8_t unk45;
+        uint8_t pad46;
+        uint8_t nameMsgId;
+        uint8_t pad48[3];
+        uint8_t unk4B;
+        uint8_t pad4C[6];
+        uint8_t unk52;
+    } SfNpNpc;
+    typedef struct SfNpCas { uint32_t flags; } SfNpCas;
+    typedef struct SfNpGobj { uint8_t pad00[2]; int16_t id; uint8_t pad04[8]; SfNpcPickVec *move; SfNpCas *cas; SfNpTarget *target; SfNpHealth *healthInfo; SfNpNpc *npc; } SfNpGobj;
+    typedef struct SfNpInfo { uint8_t pad00[52]; SfNpGobj *runtime; uint8_t pad38[20]; } SfNpInfo;
+    extern SfNpInfo *sfInfo_ __asm__("gameObjectsInfo");
+    extern int32_t sfPlayerOffset_ __asm__("gPlayerOffset");
+    extern SfNpGobj *sfObjPlayer_ __asm__("gObjPlayer");
+    extern int16_t sfSysLevel_ __asm__("gSysInfo");
+    extern int32_t sfNpcList_[] __asm__("npcList");
+    extern int16_t sfGetNPCIndex_ __asm__("getNPCIndex");
+    extern SfNpcPickVec sfPcPos_ __asm__("pcPos");
+    extern SfNpcPickVec sfFlatDir_ __asm__("D_8011CEB8");
+    extern uint8_t sfSide0_ __asm__("SfNpcLiveCountSide0");
+    extern uint8_t sfSide1_ __asm__("SfNpcLiveCountSide1");
+    extern int16_t sfStrafeId_ __asm__("SfNpcStrafeGobjId");
+    extern int16_t sfCopNearest_ __asm__("SfHalf_801167B4");
+    extern int16_t sfCop2Nearest_ __asm__("SfHalf_801167B0");
+    extern uint8_t sfCopKilledByPC_ __asm__("SfByte_80116976");
+    extern int16_t sfXaNpc_ __asm__("SfHalf_80116ACC");
+    extern void sfFuzzy_(SfNpcPickVec *a, SfNpcPickVec *b, int32_t *out) __asm__("EGSGeometry_GetFuzzyDistancePoint2Point");
+    extern int32_t sfPickHostage_(int32_t self, int32_t arg) __asm__("NPCPickHostageTarget");
+    extern int32_t sfKneelRelease_(uint8_t *obj) __asm__("npcRequestKneelRelease");
+    extern void sfPlayXA_(int32_t id, void *a, int32_t b) __asm__("SysPlayXA");
+#define NPC_SCAN_IDS(id, i)                  \
+    for (; i < 6; i++) {                     \
+        id = sfNpcList_[i];                  \
+        if (id >= 0) {                       \
+            sfGetNPCIndex_ = i + 1;          \
+            break;                           \
+        }                                    \
+    }
+#define NPC_NEXT_ID(id, i) \
+    id = -1;               \
+    i = sfGetNPCIndex_;    \
+    NPC_SCAN_IDS(id, i)
+    int32_t best = 0x7FFFFFF;
+    int32_t copBest = 0x7FFFFFF;
+    SfNpGobj *obj = sfInfo_[self].runtime;
+    SfNpNpc *npc = obj->npc;
+    int32_t target = obj->target->targetId;
+    int32_t cop2Best = 0x7FFFFFF;
+    SfNpcPickVec pos;
+    int32_t dist;
+    int32_t dist2;
+    int32_t d3;
+    int32_t d4;
+    int32_t d5;
+    int32_t id;
+    int32_t i;
+    int32_t j;
+    SfNpGobj *o;
+
+    if (sfSysLevel_ == 14) {
+        if (obj->healthInfo->health > 0) {
+            if (target < 0) {
+                o = 0;
+            } else {
+                o = sfInfo_[target].runtime;
+            }
+            if (npc->flags & 0x100000) {
+                if (o == 0 || o->healthInfo->health <= 0 || (o->npc != 0 && !(o->npc->flags & 0x200))) {
+                    target = -1;
+                    npc->flags &= ~0x100000;
+                }
+            } else {
+                pos = *obj->move;
+                sfGetNPCIndex_ = 0;
+                j = 0;
+                NPC_SCAN_IDS(id, j)
+                sfSide0_ = 0;
+                sfSide1_ = 0;
+                sfFuzzy_(&pos, &sfPcPos_, &dist);
+                target = -1;
+                if (dist <= 480) {
+                    target = sfPlayerOffset_;
+                    best = dist;
+                }
+                while (id >= 0) {
+                    o = sfInfo_[id].runtime;
+                    if (o->healthInfo->health > 0 && (o->npc->flags & 1)) {
+                        if (!(o->npc->nameMsgId & 1)) {
+                            sfSide0_++;
+                        } else {
+                            sfSide1_++;
+                        }
+                        if ((uint8_t)!(obj->npc->nameMsgId & 1) != (uint8_t)!(o->npc->nameMsgId & 1)) {
+                            sfFuzzy_(&pos, o->move, &dist);
+                            if (dist < best) {
+                                target = id;
+                                best = dist;
+                            }
+                        }
+                    }
+                    NPC_NEXT_ID(id, i);
+                }
+                if (target < 0 && !(sfObjPlayer_->cas->flags & 0x200000)) {
+                    target = sfPlayerOffset_;
+                }
+            }
+            npc->unk4B = 0;
+        }
+    } else if (sfSysLevel_ == 13) {
+        if (npc->unk52 >= 3) {
+            target = -1;
+            if (obj->healthInfo->health > 0) {
+                SfNpcPickVec other;
+
+                sfStrafeId_ = obj->id;
+                pos = *obj->move;
+                sfGetNPCIndex_ = 0;
+                j = 0;
+                NPC_SCAN_IDS(id, j)
+                while (id >= 0) {
+                    if (id != obj->id) {
+                        o = sfInfo_[id].runtime;
+                        other = *o->move;
+                        sfFuzzy_(&pos, &other, &dist2);
+                        if (o->healthInfo->health != -1) {
+                            SfNpcPickVecDiffFlatNorm(&sfFlatDir_, &pos, &other);
+                            if ((SfNpcPickVecDotXZ(&sfFlatDir_, &npc->dir) < 0 || dist2 < 480) && dist2 < best) {
+                                target = id;
+                                best = dist2;
+                            }
+                        }
+                    }
+                    NPC_NEXT_ID(id, i);
+                }
+                npc->unk4B = 0;
+                if (target < 0) {
+                    if (npc->unk41 != 0) {
+                        npc->unk41 = 0;
+                    }
+                    return target;
+                }
+            }
+        } else {
+            int32_t strafe = sfStrafeId_;
+            uint32_t mask = 0x100000;
+            __asm__("" : : "r"(strafe), "r"(mask) : "memory");
+            if (npc->flags & mask) {
+                /* NPCDamaged stores the attacker ID before setting this bit. */
+                o = sfInfo_[target].runtime;
+                npc->flags |= 1;
+                if (o != 0 && o->healthInfo->health > 0 && (o->npc == 0 || (o->npc->flags & 0x200))) {
+                    if (target != obj->target->unk5A || obj->target->unk58 > 0) {
+                        return target;
+                    }
+                }
+                target = -1;
+                npc->flags &= ~0x100000;
+                npc->flags &= ~1;
+                npc->nameMsgId |= 1;
+            } else {
+                target = sfStrafeId_;
+            }
+        }
+    } else if (npc->flags & 0x10) {
+        target = sfPickHostage_(self, 1);
+    } else if (obj->healthInfo->health > 0) {
+        SfNpcPickVec other;
+        SfNpGobj *victim;
+
+        if ((npc->nameMsgId & 1) && (obj->target->flags & 2) && target >= 0 && sfInfo_[target].runtime->healthInfo->health > 0) {
+            return target;
+        }
+        victim = 0;
+        if (obj->target->unk5C >= 0) {
+            victim = sfInfo_[obj->target->unk5C].runtime;
+        }
+        npc->unk34 = 100;
+        if (!(obj->npc->nameMsgId & 1) && sfCopNearest_ == self && sfCopKilledByPC_) {
+            target = sfPlayerOffset_;
+        } else if ((obj->npc->nameMsgId & 1) && victim != 0 &&
+                   (victim->id == sfPlayerOffset_ || (!(victim->npc->nameMsgId & 1) && (victim->npc->flags & 1)))) {
+            target = victim->id;
+        } else {
+            other = *obj->move;
+            sfGetNPCIndex_ = 0;
+            j = 0;
+            NPC_SCAN_IDS(id, j)
+            sfSide0_ = 0;
+            if (obj->npc->nameMsgId & 1) {
+                if (sfSysLevel_ != 3 || (obj->id & 1)) {
+                    target = sfPlayerOffset_;
+                    sfFuzzy_(&other, sfObjPlayer_->move, &best);
+                } else {
+                    target = -1;
+                }
+            } else {
+                target = -1;
+            }
+            while (id >= 0) {
+                o = sfInfo_[id].runtime;
+                if (o->healthInfo->health > 0 && (o->npc->flags & 1)) {
+                    if (!(o->npc->nameMsgId & 1)) {
+                        sfSide0_++;
+                        if (o->npc->unk2C < copBest) {
+                            sfCopNearest_ = o->id;
+                            copBest = o->npc->unk2C;
+                        }
+                        if (obj->npc->nameMsgId & 1) {
+                            sfFuzzy_(&other, o->move, &d3);
+                            if (d3 < best) {
+                                target = id;
+                                best = d3;
+                            }
+                        }
+                    } else {
+                        if (o->npc->unk2C < cop2Best) {
+                            sfCop2Nearest_ = o->id;
+                            cop2Best = o->npc->unk2C;
+                        }
+                        if (!(obj->npc->nameMsgId & 1)) {
+                            sfFuzzy_(&other, o->move, &d4);
+                            if (d4 < best) {
+                                target = id;
+                                best = d4;
+                            }
+                        }
+                    }
+                }
+                NPC_NEXT_ID(id, i);
+            }
+            if (target < 0) {
+                if ((obj->npc->nameMsgId & 1) || sfCopKilledByPC_) {
+                    target = sfPlayerOffset_;
+                } else {
+                    sfKneelRelease_((uint8_t *)obj);
+                    npc->unk41 = 0;
+                    npc->unk45 = 0;
+                    if (obj->id == sfXaNpc_) {
+                        sfFuzzy_(&other, &sfPcPos_, &d5);
+                        if (d5 < 640) {
+                            sfPlayXA_(68, 0, 1);
+                            sfXaNpc_ = -1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return target;
+#undef NPC_SCAN_IDS
+#undef NPC_NEXT_ID
+}
+#endif

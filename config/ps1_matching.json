@@ -18497,6 +18497,22 @@
         "shaping_local",
         "dummy_argument"
       ]
+    },
+    {
+      "name": "sub_80056F8C",
+      "address": "0x80056F8C",
+      "size": 2952,
+      "target_sha256": "58e2518e2d8350ce0b74b800ef208a293c59fa5eca875beae07ae7e21e5ba591",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=npcList,gameObjectsInfo,gPlayerOffset,D_8011CEB8,pcPos,gSysInfo,gObjPlayer"
+      ],
+      "forced_match": [
+        "asm_barrier",
+        "shaping_local"
+      ]
     }
   ],
   "external_functions": [
@@ -20414,10 +20430,6 @@
     {
       "name": "__gtdf2",
       "address": "0x800FF284"
-    },
-    {
-      "name": "sub_80056F8C",
-      "address": "0x80056F8C"
     },
     {
       "name": "GsSortOt",

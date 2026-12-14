@@ -915,5 +915,20 @@ typedef struct SfHmdPointSource { uint8_t pad0[8]; SfHmdObj *active; uint8_t pad
 typedef struct SfHmdText { char c[7]; } SfHmdText;
 typedef struct SfHmdSniffer { uint8_t pad0[16]; SfHmdInfo *info; } SfHmdSniffer;
 static inline int SfColorMax(int c) { if (c >= 4096) c = 4095; return c; }
+
+typedef struct SfNpcPickVec { int32_t vx, vy, vz; uint32_t : 32; } SfNpcPickVec;
+extern void sfNpVectorNormal_(SfNpcPickVec *in, SfNpcPickVec *out) __asm__("GTEMath_VectorNormal");
+static inline void SfNpcPickVecDiffFlatNorm(SfNpcPickVec *out, SfNpcPickVec *a, SfNpcPickVec *b)
+{
+    out->vx = a->vx - b->vx;
+    out->vy = a->vy - b->vy;
+    out->vz = a->vz - b->vz;
+    out->vy = 0;
+    sfNpVectorNormal_(out, out);
+}
+static inline int32_t SfNpcPickVecDotXZ(SfNpcPickVec *a, SfNpcPickVec *b)
+{
+    return a->vx * b->vx + a->vz * b->vz;
+}
 #endif
 #endif
