@@ -394,7 +394,7 @@ void sub_80087E64(void);
 void sub_80079AFC(void *gobj);
 void sub_8008B44C(void *gobj);
 int32_t sub_80087FE4(int32_t gobj, int8_t negate);
-void sub_8008A41C(void);
+void sub_8008A41C(); /* takes the object (void *); sub_8008B410 passes its own first argument through */
 int32_t sub_800BED9C(int32_t a0, int32_t a1, int32_t a2);
 int32_t EGSDeviceGraphicsReInit(int32_t width, int32_t height, int32_t mode);
 typedef struct SfMatrix32Words { int32_t w[8]; } SfMatrix32Words;
