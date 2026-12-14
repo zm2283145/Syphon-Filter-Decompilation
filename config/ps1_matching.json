@@ -18344,6 +18344,36 @@
       "forced_match": [
         "shaping_local"
       ]
+    },
+    {
+      "name": "EGSDebugAssert",
+      "address": "0x800DDC34",
+      "size": 240,
+      "target_sha256": "2bc7f892176d361c80a6d624e3d4705e6ef1a8597adf3a7e3afc465db43ed11f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "rodata": {
+        "address": "0x800139A8",
+        "size": 20,
+        "target_sha256": "f08d4488d2ed30bd881eb52d5334aec1457f862f98ac3b263422df639b001411"
+      },
+      "original_inline_asm": "debug_assert_asm",
+      "original_inline_asm_ranges": [
+        [
+          "0x800DDC5C",
+          "0x800DDC64"
+        ],
+        [
+          "0x800DDCC0",
+          "0x800DDCCC"
+        ]
+      ],
+      "forced_match": [
+        "asm_barrier"
+      ]
     }
   ],
   "external_functions": [
@@ -19466,11 +19496,6 @@
     {
       "name": "EGSTextureLoad",
       "address": "0x800DDF84",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "EGSDebugAssert",
-      "address": "0x800DDC34",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
