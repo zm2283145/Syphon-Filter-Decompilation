@@ -18691,6 +18691,25 @@
         "asm_barrier",
         "spelled_arithmetic"
       ]
+    },
+    {
+      "name": "sub_80079AFC",
+      "address": "0x80079AFC",
+      "size": 2464,
+      "target_sha256": "e3de2029fe8eacf65a1f5aeb973bcaba19c154a522b148bfe25c464dc8f52d2c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfWord_8012D724,SfData_80116A34,gameObjectsInfo,gameObjectsModelInfo,gSysInfo"
+      ],
+      "forced_match": [
+        "shaping_local",
+        "volatile",
+        "asm_barrier",
+        "duplicate_alias",
+        "offset_arithmetic"
+      ]
     }
   ],
   "external_functions": [
@@ -18995,12 +19014,6 @@
     {
       "name": "sub_80087E64",
       "address": "0x80087E64",
-      "status": "unverified dependency",
-      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)"
-    },
-    {
-      "name": "sub_80079AFC",
-      "address": "0x80079AFC",
       "status": "unverified dependency",
       "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)"
     },

@@ -143,6 +143,18 @@ three is disclosed as forced C. Only the US PS1 provider is credited; the
 2,700-byte prototype at `0x800D43B4` differs. The host adapter, caller and
 scale helper retain their existing ownership.
 
+`sub_80079AFC` (US GobjCollideLoop, 2,464 bytes) adapts the team's
+`src/xport/game_batch4.c` and, with permission, MrSapps/UnfilteredSyphon
+`8950f27` `src/main/gtegeo.c:GobjCollideLoop`. US uses projection 50,
+a ten-box assertion threshold and class-specific temporary bounds. Both
+passes use the front hit record despite the separate back owner store.
+INIT links visible runtimes and stamps animation IDs; collision flags are
+enabled through the owner's animation. NPCGobjInit uses PlayerCASInit
+except for class 60, whose PARK2 handler calls BossCASInit. Forced C:
+the position snapshots, separate hit slots, bounds alias, record offsets,
+four empty scheduling barriers and volatile origin Y store retain US code
+generation. The matrix and constant bindings add no Data credit.
+
 `sub_8001F1B8` (US camera shake, 2,388 bytes) adapts the C portions of
 MrSapps/UnfilteredSyphon `8950f27`, `src/main/gamecam.c:func_8001EF10`,
 with the author's permission, and the team's `game_batch12.c`. The distance
