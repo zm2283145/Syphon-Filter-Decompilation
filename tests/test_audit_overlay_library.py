@@ -8,7 +8,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from audit_overlay_library import library_rows, placements
 from psyq_lib import Obj, Section
-from verify_movie_sdk import link, scoped_bytes
+from verify_movie_sdk import link, scoped_bytes, verify_service
 
 FULL = 0xFFFFFFFF
 
@@ -53,6 +53,21 @@ def test_movie_link_replaces_object_addends_and_carries_signed_low():
     text.patches.append(text.patches[0])
     with pytest.raises(ValueError, match='patch offset'):
         link(obj, text, {'.text': 0x80107FFC}, {'callback': 0x80010014})
+
+
+def test_movie_service_needs_unique_unpatched_text_and_a_linked_reference():
+    obj = Obj()
+    text = obj.sections[2] = Section(2, '.text', 0, 4)
+    text.data = bytes(range(16))
+    obj.xdefs[1] = ('service', 2, 0)
+    raw = bytes(4) + text.data
+    verify_service(raw, 0x1000, obj, 'service', 0x1004, {'service'})
+    for bank, refs in [(raw, set()), (raw + text.data, {'service'}), (raw[1:], {'service'})]:
+        with pytest.raises(ValueError, match='service binding'):
+            verify_service(bank, 0x1000, obj, 'service', 0x1004, refs)
+    text.patches.append((0, 0x4A, ('sym', 1)))
+    with pytest.raises(ValueError, match='service binding'):
+        verify_service(raw, 0x1000, obj, 'service', 0x1004, {'service'})
 
 
 def test_movie_sdk_counts_only_disjoint_in_scope_allocations():

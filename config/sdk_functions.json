@@ -1,9 +1,9 @@
 {
  "version": "SCUS_942.40_MAIN",
  "target_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
- "release": "Sony PsyQ Runtime Library 4.3",
- "library_dir": "../../sdk/4.3/LIB relative to the worktree (override with SF_PSYQ_LIB); never committed",
- "method": "Each routine is the .text of the named library function, taken from the original LIB object and placed at its retail address. Non-relocated bytes must equal retail; relocated fields keep their instruction bits and calls to other listed routines must hit their retail addresses. See tools/sdk_functions.py.",
+ "release": "Sony PsyQ Runtime Library 4.3; LIBCD.LIB:CDREAD from 4.4",
+ "library_dir": "SF_PSYQ_LIB (default ../../sdk/4.3/LIB); CDREAD only: SF_PSYQ_LIB_44 (default sibling 4.4/LIB); never committed",
+ "method": "Link exported routines or partition complete .text sections at inventory boundaries (section_offset). Check non-relocated bytes, instruction bits and calls as described in tools/sdk_functions.py.",
  "functions": [
   {
    "name": "PClseek",
@@ -132,6 +132,26 @@
    "target_sha256": "a7d65f2d2d0b3e50cd7e3b7618c28583529b83037ecfb62e3cf108e58fa1818d"
   },
   {
+   "name": "VSyncCallbacks",
+   "library": "LIBETC.LIB",
+   "module": "INTR",
+   "symbol": "VSyncCallbacks",
+   "address": "0x800E4248",
+   "size": 8,
+   "section_offset": 196,
+   "target_sha256": "ca22a12b9ff29705303bbc8c8aae94dff6818ccd11097ace3430d545c6768dbe"
+  },
+  {
+   "name": "sub_800E4250",
+   "library": "LIBETC.LIB",
+   "module": "INTR",
+   "symbol": "sub_800E4250",
+   "address": "0x800E4250",
+   "size": 40,
+   "section_offset": 204,
+   "target_sha256": "1e9b3e5f00fae1fb6523fc3d73150e4f88c31820ece046d13955e0f9158d264e"
+  },
+  {
    "name": "StopCallback",
    "library": "LIBETC.LIB",
    "module": "INTR",
@@ -177,6 +197,16 @@
    "target_sha256": "f0135a087747687f6987f4f961c151e4aa237e81c3272af147137db39cc0f4d3"
   },
   {
+   "name": "C114_text_prefix",
+   "library": "LIBAPI.LIB",
+   "module": "C114",
+   "symbol": "C114_text_prefix",
+   "address": "0x800E4844",
+   "size": 8,
+   "section_offset": 0,
+   "target_sha256": "2e71d2638550c15d2f0ea3e3385135f7af13e5f1953feab1dc56def4e5c66bbb"
+  },
+  {
    "name": "_96_remove",
    "library": "LIBAPI.LIB",
    "module": "C114",
@@ -213,6 +243,26 @@
    "target_sha256": "71bc7d71dd0d687c9d2831da8cfefac289bd4e79b870095ce0e51d39f49f64e8"
   },
   {
+   "name": "startIntrVSync",
+   "library": "LIBETC.LIB",
+   "module": "INTR_VB",
+   "symbol": "startIntrVSync",
+   "address": "0x800E4894",
+   "size": 196,
+   "section_offset": 0,
+   "target_sha256": "632018f26cc7bbe4e16edf59329740a5de3b013679bcc2e998e44fa17ac889de"
+  },
+  {
+   "name": "sub_800E4958",
+   "library": "LIBETC.LIB",
+   "module": "INTR_VB",
+   "symbol": "sub_800E4958",
+   "address": "0x800E4958",
+   "size": 92,
+   "section_offset": 196,
+   "target_sha256": "2dff366b7af603bc8abbd8b69d4291ba7a242c5980b464b3582d6798c4012773"
+  },
+  {
    "name": "startIntrDMA",
    "library": "LIBETC.LIB",
    "module": "INTR_DMA",
@@ -220,6 +270,16 @@
    "address": "0x800E49B4",
    "size": 672,
    "target_sha256": "d4406b1fe833598fb558eb247a73a13c763d83bdea0d482f43942063cd0d0fbc"
+  },
+  {
+   "name": "SetVideoMode",
+   "library": "LIBETC.LIB",
+   "module": "VMODE",
+   "symbol": "SetVideoMode",
+   "address": "0x800E4C54",
+   "size": 20,
+   "section_offset": 0,
+   "target_sha256": "b2404c5bfeaaec47160b68ff189e1a31e63ddfd977661fce6cb373a00a3e756c"
   },
   {
    "name": "GetVideoMode",
@@ -483,6 +543,36 @@
    "target_sha256": "a938cd9fbebffc6f5dc5fb9a079f20c33cda248e785e0b39669ea386b8aee4cc"
   },
   {
+   "name": "SetDrawEnv",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "SetDrawEnv",
+   "address": "0x800E5F28",
+   "size": 1160,
+   "section_offset": 4772,
+   "target_sha256": "478e69e8447fb0ade53f0bf018ad3cb7f7cf52c66493f5a9b19e09d18ba620c4"
+  },
+  {
+   "name": "sub_800E63B0",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "sub_800E63B0",
+   "address": "0x800E63B0",
+   "size": 152,
+   "section_offset": 5932,
+   "target_sha256": "98d6da245df9a032ad361330f4d2ab443b25d5ef4ec7cc7c37db3d026e40ce52"
+  },
+  {
+   "name": "sub_800E6448",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "sub_800E6448",
+   "address": "0x800E6448",
+   "size": 5088,
+   "section_offset": 6084,
+   "target_sha256": "600972fd713a54273213429f94cf19f989c15bba9c11f02406c0a5691701ebb3"
+  },
+  {
    "name": "LoadImage2",
    "library": "LIBGPU.LIB",
    "module": "SYS",
@@ -645,6 +735,26 @@
    "target_sha256": "a9a77f7d31df955f619279eb1ad4dab87d4e423318c13e3c34f73caddf6dcc3f"
   },
   {
+   "name": "GsInitGraph2",
+   "library": "LIBGS.LIB",
+   "module": "GS_001",
+   "symbol": "GsInitGraph2",
+   "address": "0x800E8AC4",
+   "size": 104,
+   "section_offset": 400,
+   "target_sha256": "0e9df9f1a344722169c9d1355426bbafb707188bc8dac3a3d53b68514128d65a"
+  },
+  {
+   "name": "sub_800E8B2C",
+   "library": "LIBGS.LIB",
+   "module": "GS_001",
+   "symbol": "sub_800E8B2C",
+   "address": "0x800E8B2C",
+   "size": 544,
+   "section_offset": 504,
+   "target_sha256": "5067b8350faa855deb6dd6abc253031b2a6dfc21d3ca635a6478dcd6053025f5"
+  },
+  {
    "name": "GsSortClear",
    "library": "LIBGS.LIB",
    "module": "GS_001",
@@ -798,6 +908,16 @@
    "target_sha256": "eda81412b625ba40d764c8e4bf6f677b163888c2355e00bca6d45f48205b8439"
   },
   {
+   "name": "GsSetProjection",
+   "library": "LIBGS.LIB",
+   "module": "GS_106",
+   "symbol": "GsSetProjection",
+   "address": "0x800E95B4",
+   "size": 32,
+   "section_offset": 0,
+   "target_sha256": "773d2d6e14683859f38b85f2755b448292e8350f47b53e403f093d379d64aa7e"
+  },
+  {
    "name": "GsSetFlatLight",
    "library": "LIBGS.LIB",
    "module": "GS_107",
@@ -823,6 +943,16 @@
    "address": "0x800E9BC4",
    "size": 80,
    "target_sha256": "0c1c37550ff8797d45dc010377d8d84a17e2d7783ed8222080e10549500adb74"
+  },
+  {
+   "name": "GsDrawOt",
+   "library": "LIBGS.LIB",
+   "module": "GS_111",
+   "symbol": "GsDrawOt",
+   "address": "0x800E9C14",
+   "size": 48,
+   "section_offset": 0,
+   "target_sha256": "6342373d2218591424adba15ea0b21154a900a8b56c38ec40b9061c9c6985782"
   },
   {
    "name": "GsClearOt",
@@ -868,6 +998,25 @@
    "address": "0x800E9EA4",
    "size": 208,
    "target_sha256": "cc96d6c374e27466b1ce6090a67e24da607ecd36b2d8bb80b95d228db24c424b"
+  },
+  {
+   "name": "GsSetWorkBase",
+   "library": "LIBGS.LIB",
+   "module": "GS_124",
+   "symbol": "GsSetWorkBase",
+   "address": "0x800E9F74",
+   "size": 16,
+   "section_offset": 0,
+   "target_sha256": "f94313a86dcca9b52d8ac5c00700c467977fe74ae7ba4ca058d26678cc8761de"
+  },
+  {
+   "name": "GsSetView2",
+   "library": "LIBGS.LIB",
+   "module": "GS_132",
+   "symbol": "GsSetView2",
+   "address": "0x800E9F84",
+   "size": 352,
+   "target_sha256": "43cae8b6b57d6cb743ecfae3d105be5456b986828b3d217a1d16d728b227b932"
   },
   {
    "name": "GsGetLw",
@@ -931,6 +1080,16 @@
    "address": "0x800EA74C",
    "size": 296,
    "target_sha256": "b16c8d41b7877e50bb1a4272fae265e30e70db41a82e5dd18376e8ceb9ab475c"
+  },
+  {
+   "name": "MSC00_text_prefix",
+   "library": "LIBGTE.LIB",
+   "module": "MSC00",
+   "symbol": "MSC00_text_prefix",
+   "address": "0x800EA874",
+   "size": 8,
+   "section_offset": 0,
+   "target_sha256": "64ff715f9810fed4ee2769b810141d56f98285eb414a18bd29de4926bc8b7d10"
   },
   {
    "name": "InitGeom",
@@ -1509,6 +1668,16 @@
    "target_sha256": "9f242de258f612efe1924d192b1f6fdaa89dfebdde5a0a422e8057f76ca5ef94"
   },
   {
+   "name": "A63_text_prefix",
+   "library": "LIBC.LIB",
+   "module": "A63",
+   "symbol": "A63_text_prefix",
+   "address": "0x800EC844",
+   "size": 8,
+   "section_offset": 0,
+   "target_sha256": "6c68c5ccaec2d8eabf54088e2d7886cdfafff2b6d7c91db3ec4e2ee6d147d24e"
+  },
+  {
    "name": "puts",
    "library": "LIBC.LIB",
    "module": "A63",
@@ -1642,6 +1811,36 @@
    "address": "0x800ED1B4",
    "size": 16,
    "target_sha256": "2cf33c1d3c2e56be4bedc55e50c92b3a9c385781d695274ddd44e3bb64dd6927"
+  },
+  {
+   "name": "memmove",
+   "library": "LIBC.LIB",
+   "module": "MEMMOVE",
+   "symbol": "memmove",
+   "address": "0x800ED1C4",
+   "size": 112,
+   "section_offset": 0,
+   "target_sha256": "ff3ce22e33071b5645b40e32d7b74e290cc68017a04b2a17c005cb49f25f2eff"
+  },
+  {
+   "name": "memcmp",
+   "library": "LIBC.LIB",
+   "module": "MEMCMP",
+   "symbol": "memcmp",
+   "address": "0x800ED234",
+   "size": 80,
+   "section_offset": 0,
+   "target_sha256": "e4082a1cab6100c612cefac78bd3fdf4d48695174fd33081533a2408babd9cf2"
+  },
+  {
+   "name": "StSetRing",
+   "library": "LIBCD.LIB",
+   "module": "CDROM",
+   "symbol": "StSetRing",
+   "address": "0x800ED284",
+   "size": 48,
+   "section_offset": 0,
+   "target_sha256": "5c323ca85cbe7e07a4e78d16ef93c5f9c7a2eea3f57c6e18e4807eb239819efd"
   },
   {
    "name": "CdInit",
@@ -1869,6 +2068,16 @@
    "target_sha256": "91ea1fb723b4ee635699703080fc31c086af6ade091e87f0fb3c93316bdfecf2"
   },
   {
+   "name": "sub_800EDBA4",
+   "library": "LIBCD.LIB",
+   "module": "BIOS",
+   "symbol": "sub_800EDBA4",
+   "address": "0x800EDBA4",
+   "size": 1372,
+   "section_offset": 0,
+   "target_sha256": "b6b43a4e9592aa2d1922ab8412369d8defc97dcfa3c687e50515b422b6989bdb"
+  },
+  {
    "name": "CD_sync",
    "library": "LIBCD.LIB",
    "module": "BIOS",
@@ -1995,6 +2204,66 @@
    "target_sha256": "bdbc720eea468b392fda982eea65ddec5bbc068fa3fab6fcf707543078f5ebdc"
   },
   {
+   "name": "sub_800EFC84",
+   "library": "LIBCD.LIB",
+   "module": "CDREAD",
+   "symbol": "sub_800EFC84",
+   "address": "0x800EFC84",
+   "size": 1376,
+   "section_offset": 0,
+   "target_sha256": "d9ffa06ec61a3337e5d5a6a0a5a9a5909a8225e85c9fc69f82fb19dcfeb16a34"
+  },
+  {
+   "name": "CdReadBreak",
+   "library": "LIBCD.LIB",
+   "module": "CDREAD",
+   "symbol": "CdReadBreak",
+   "address": "0x800F01E4",
+   "size": 416,
+   "section_offset": 1376,
+   "target_sha256": "a8eae48a8441237e7103ee3f8eb27148fef038ec96c56fd10414ca80fa79cba9"
+  },
+  {
+   "name": "CdRead",
+   "library": "LIBCD.LIB",
+   "module": "CDREAD",
+   "symbol": "CdRead",
+   "address": "0x800F0384",
+   "size": 412,
+   "section_offset": 1792,
+   "target_sha256": "4c9fde3060a9a4577242aa432b8b1f1ddf2968fe81333d34999ab80d249ab3c0"
+  },
+  {
+   "name": "CdReadSync",
+   "library": "LIBCD.LIB",
+   "module": "CDREAD",
+   "symbol": "CdReadSync",
+   "address": "0x800F0520",
+   "size": 260,
+   "section_offset": 2204,
+   "target_sha256": "b5225bb34cc59f85fefcb2226f9cf36a00efe74b7dc208bdffe0bef9a03bbc76"
+  },
+  {
+   "name": "CdReadCallback",
+   "library": "LIBCD.LIB",
+   "module": "CDREAD",
+   "symbol": "CdReadCallback",
+   "address": "0x800F0624",
+   "size": 20,
+   "section_offset": 2464,
+   "target_sha256": "a80b20a68ad8c86f0c8de7bc12fb9f4dc07b512be1b0873a8ab4fb430f5818d1"
+  },
+  {
+   "name": "CdReadMode",
+   "library": "LIBCD.LIB",
+   "module": "CDREAD",
+   "symbol": "CdReadMode",
+   "address": "0x800F0638",
+   "size": 28,
+   "section_offset": 2484,
+   "target_sha256": "294f4bbe14ba5a1fc40493737b5d93c22aac286d023466b372f101b914becb11"
+  },
+  {
    "name": "CdRead2",
    "library": "LIBCD.LIB",
    "module": "CDREAD2",
@@ -2074,6 +2343,16 @@
    "address": "0x800F0A54",
    "size": 192,
    "target_sha256": "965835c56a682e3717030fbec11be379a9d3422507be555403ed30b977d712f8"
+  },
+  {
+   "name": "StSetMask",
+   "library": "LIBCD.LIB",
+   "module": "C_010",
+   "symbol": "StSetMask",
+   "address": "0x800F0B14",
+   "size": 32,
+   "section_offset": 0,
+   "target_sha256": "34de8b98958e58984f13b1172581abf4fb36109d4be7801768ba52def94a5b84"
   },
   {
    "name": "StCdInterrupt",
@@ -2265,6 +2544,16 @@
    "target_sha256": "6b093c247a07d84a837161ce7164acc702b7f0be498cdaa6cef89f343e989b0e"
   },
   {
+   "name": "sub_800F25D4",
+   "library": "LIBSND.LIB",
+   "module": "SSCLOSE",
+   "symbol": "sub_800F25D4",
+   "address": "0x800F25D4",
+   "size": 380,
+   "section_offset": 0,
+   "target_sha256": "f7ae589d1999b937dd04be4d48f7a8d480558d5119d6acd617285648af197b9e"
+  },
+  {
    "name": "SsSeqClose",
    "library": "LIBSND.LIB",
    "module": "SSCLOSE",
@@ -2353,6 +2642,16 @@
    "address": "0x800F2B84",
    "size": 64,
    "target_sha256": "d07fa463abb61af525d40d89911155458aee1bd72fa6d0fb8d425cdb46609c19"
+  },
+  {
+   "name": "SpuInit",
+   "library": "LIBSPU.LIB",
+   "module": "S_I",
+   "symbol": "SpuInit",
+   "address": "0x800F2BC4",
+   "size": 32,
+   "section_offset": 0,
+   "target_sha256": "7e8f6186a27c6fdd05d07f113b40f118dcf67c7885fab0b4e9d751bb9e802bd8"
   },
   {
    "name": "SsSetLoop",
@@ -2652,6 +2951,16 @@
    "target_sha256": "c70685d3e49a5273267fdcf6c95a58fd6c47c0f42890caa17675ed3865cf52e6"
   },
   {
+   "name": "_SsSetNrpnVabAttr15",
+   "library": "LIBSND.LIB",
+   "module": "DE_15",
+   "symbol": "_SsSetNrpnVabAttr15",
+   "address": "0x800F4684",
+   "size": 48,
+   "section_offset": 0,
+   "target_sha256": "71ca9a008b35e577f4e09b190645112621dc483d4c84e95eb6894b4b8577be97"
+  },
+  {
    "name": "_SsSetNrpnVabAttr16",
    "library": "LIBSND.LIB",
    "module": "DE_16",
@@ -2659,6 +2968,36 @@
    "address": "0x800F46B4",
    "size": 48,
    "target_sha256": "5836f280b9dc2d6b3ebf4b658810f5b8fa01c6c52f8ab064c8f2aaec0036ca76"
+  },
+  {
+   "name": "_SsSetNrpnVabAttr17",
+   "library": "LIBSND.LIB",
+   "module": "DE_17",
+   "symbol": "_SsSetNrpnVabAttr17",
+   "address": "0x800F46E4",
+   "size": 48,
+   "section_offset": 0,
+   "target_sha256": "ef9c2f8bd8dea942c04a6695507bf1f1a4daf90cab914000c694c75f96be9fe2"
+  },
+  {
+   "name": "_SsSetNrpnVabAttr18",
+   "library": "LIBSND.LIB",
+   "module": "DE_18",
+   "symbol": "_SsSetNrpnVabAttr18",
+   "address": "0x800F4714",
+   "size": 48,
+   "section_offset": 0,
+   "target_sha256": "88e2ca345e19be8247e273b7beef84950089e2b602f5871dc8cf30abcc9b8d49"
+  },
+  {
+   "name": "_SsSetNrpnVabAttr19",
+   "library": "LIBSND.LIB",
+   "module": "DE_19",
+   "symbol": "_SsSetNrpnVabAttr19",
+   "address": "0x800F4744",
+   "size": 48,
+   "section_offset": 0,
+   "target_sha256": "88e2ca345e19be8247e273b7beef84950089e2b602f5871dc8cf30abcc9b8d49"
   },
   {
    "name": "_SsSetPitchBend",
@@ -2787,6 +3126,16 @@
    "target_sha256": "b926c82ba171617684eb7a59438e00143df397f673b97c7cf232450bc4d59f03"
   },
   {
+   "name": "SsQuit",
+   "library": "LIBSND.LIB",
+   "module": "SSQUIT",
+   "symbol": "SsQuit",
+   "address": "0x800F5994",
+   "size": 32,
+   "section_offset": 0,
+   "target_sha256": "a0d777faccd51c0288da8ae4ddce1b4b02f8cc280330a4eab14d2bf2c109db93"
+  },
+  {
    "name": "SpuQuit",
    "library": "LIBSPU.LIB",
    "module": "S_Q",
@@ -2877,6 +3226,16 @@
    "target_sha256": "9f76390e75b9c12974a8b44e2d3a7c44e7832a7d6f6a495c49dc9e94ddcc9630"
   },
   {
+   "name": "sub_800F60F4",
+   "library": "LIBSND.LIB",
+   "module": "SSSTART",
+   "symbol": "sub_800F60F4",
+   "address": "0x800F60F4",
+   "size": 560,
+   "section_offset": 0,
+   "target_sha256": "23e556c36b6c8c7130f22bf411c387b71ebaa226768a82807df3bf0699747e9e"
+  },
+  {
    "name": "SsStart",
    "library": "LIBSND.LIB",
    "module": "SSSTART",
@@ -2965,6 +3324,16 @@
    "address": "0x800F69F4",
    "size": 160,
    "target_sha256": "6f50eb1797f426e76fd19b5bc458867352dc9f16daa198ac11877335e2d9dddf"
+  },
+  {
+   "name": "_SsSndPlay",
+   "library": "LIBSND.LIB",
+   "module": "PLAY",
+   "symbol": "_SsSndPlay",
+   "address": "0x800F6A94",
+   "size": 48,
+   "section_offset": 0,
+   "target_sha256": "dd61c5188f574bd0dec563089d0f2c2a5b1bcdfd5e4d98cf114aaec8c5f6fce4"
   },
   {
    "name": "_SsSeqPlay",
@@ -3300,6 +3669,26 @@
    "target_sha256": "dc784791348e4c18693ddb9cafa0d01a3e15e75c02c8477cd780077d3a574c36"
   },
   {
+   "name": "SsUtReverbOff",
+   "library": "LIBSND.LIB",
+   "module": "UT_ROFF",
+   "symbol": "SsUtReverbOff",
+   "address": "0x800F9CF4",
+   "size": 32,
+   "section_offset": 0,
+   "target_sha256": "7db9f058835af0be85c3b00b9bcf441df8a0a07c56ce07e55ceedc3e03f856d5"
+  },
+  {
+   "name": "SsUtReverbOn",
+   "library": "LIBSND.LIB",
+   "module": "UT_RON",
+   "symbol": "SsUtReverbOn",
+   "address": "0x800F9D14",
+   "size": 32,
+   "section_offset": 0,
+   "target_sha256": "c30447017be836af85269e37d759ed32d6e5dc50bea7a8d47a8212630d5151b3"
+  },
+  {
    "name": "SsUtSetVagAtr",
    "library": "LIBSND.LIB",
    "module": "UT_SVA",
@@ -3361,6 +3750,16 @@
    "address": "0x800FA134",
    "size": 464,
    "target_sha256": "57e4ad47d068a8501bd0311b4e448d84e196944f4f8b3c65cd322681b8e3fcc0"
+  },
+  {
+   "name": "_SsVmDamperOff",
+   "library": "LIBSND.LIB",
+   "module": "VM_DOFF",
+   "symbol": "_SsVmDamperOff",
+   "address": "0x800FA304",
+   "size": 16,
+   "section_offset": 0,
+   "target_sha256": "04832b85f2063170b5da4acff33fa7a69e00919455b6f586404cb12fbfff3116"
   },
   {
    "name": "_SsVmDamperOn",
@@ -3714,6 +4113,26 @@
    "target_sha256": "c85297d40b5e0c1208e38bad22915a410050693e085fb5db83f2346ac3fda9b9"
   },
   {
+   "name": "SsSetMono",
+   "library": "LIBSND.LIB",
+   "module": "VS_MONO",
+   "symbol": "SsSetMono",
+   "address": "0x800FDB74",
+   "size": 16,
+   "section_offset": 0,
+   "target_sha256": "6a9dcdd1ea0bb50d56a30caae8c8e9568af92cdf7d54e21b7946a7ee29d8ae9b"
+  },
+  {
+   "name": "SsSetStereo",
+   "library": "LIBSND.LIB",
+   "module": "VS_MONO",
+   "symbol": "SsSetStereo",
+   "address": "0x800FDB84",
+   "size": 16,
+   "section_offset": 16,
+   "target_sha256": "c0128162e8e4985c3f2c814a8fef632db2e390a388da6602d327550c36b27e42"
+  },
+  {
    "name": "SsVabClose",
    "library": "LIBSND.LIB",
    "module": "VS_VAB",
@@ -3901,6 +4320,16 @@
    "address": "0x800FED54",
    "size": 128,
    "target_sha256": "b9754b2e90c5f37008d773e6d9ae7457c7f7d5b289a69e856fd39a19cdd14ea3"
+  },
+  {
+   "name": "__eqdf2",
+   "library": "LIBMATH.LIB",
+   "module": "EQDF2",
+   "symbol": "__eqdf2",
+   "address": "0x800FEDD4",
+   "size": 80,
+   "section_offset": 0,
+   "target_sha256": "735d408007d941a004ec5638cf889e7296c6a1cca317fc75e0e9dfa6fb03159f"
   },
   {
    "name": "__fixdfsi",
@@ -4290,6 +4719,16 @@
    "target_sha256": "6f5842158fce6e4e9c6a49ebda6d67399b035004a41395a555fb40719d2c5435"
   },
   {
+   "name": "sub_80100F64",
+   "library": "LIBPAD.LIB",
+   "module": "PADIF",
+   "symbol": "sub_80100F64",
+   "address": "0x80100F64",
+   "size": 1520,
+   "section_offset": 0,
+   "target_sha256": "ca3768bd973f6ec298dad917df0c640341ed591dadca0b695d9dafb7fa68c0cc"
+  },
+  {
    "name": "PadInitDirect",
    "library": "LIBPAD.LIB",
    "module": "PADPORTD",
@@ -4432,6 +4871,16 @@
    "address": "0x80102434",
    "size": 16,
    "target_sha256": "6536f490307d3083867f9d89a5ff355072695e06e95a529a14e4c13d2ffac8ae"
+  },
+  {
+   "name": "_bu_init",
+   "library": "LIBAPI.LIB",
+   "module": "C112",
+   "symbol": "_bu_init",
+   "address": "0x80102444",
+   "size": 16,
+   "section_offset": 0,
+   "target_sha256": "6d011673eb04bf3a24a7326b3e0c93884881d829922f15cd3c1829b2c7dcbd4f"
   },
   {
    "name": "SetInitPadFlag",

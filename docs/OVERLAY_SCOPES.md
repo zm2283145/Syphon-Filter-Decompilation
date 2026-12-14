@@ -128,7 +128,9 @@ Of the remaining 1,024 bytes outside game source and these allocations:
   4.5 VLC objects have the same text and relocations as the archive.
 * Seven 16-byte destinations at `0x80140E50`–`0x80140E90` and
   `0x80141760`–`0x80141790` (ends exclusive) are call bindings only.
-  No short module is counted.
+  Each must have a named jump from a verified caller, an export at offset
+  zero and a unique, byte-identical, unpatched LIBCARD service in the bank.
+  This checks the bindings without counting any short module.
 
 A successful private probe alone does not change reported progress. Recovered
 data likewise needs an authored,

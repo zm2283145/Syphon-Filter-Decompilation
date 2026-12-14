@@ -37,6 +37,19 @@ IMPORTS = {
     '_new_card': 0x80140E80, 'InitCARD2': 0x80141760, 'StartCARD2': 0x80141770,
     'StopCARD2': 0x80141780,
 }
+CARD_SERVICES = {
+    'C171': '_card_info', 'C172': '_card_load', 'A78': '_card_write', 'A80': '_new_card',
+    'A74': 'InitCARD2', 'A75': 'StartCARD2', 'A76': 'StopCARD2',
+}
+
+
+def verify_service(raw, base, obj, symbol, address, references):
+    text, = (s for s in obj.sections.values() if s.name == '.text')
+    offset = address - base
+    if (symbol not in references or (symbol, text.id, 0) not in obj.xdefs.values()
+            or text.patches or len(text.data) != 16 or offset < 0
+            or raw[offset:offset + 16] != text.data or raw.count(text.data) != 1):
+        raise ValueError(f'Unconfirmed MOVIE service binding: {symbol}')
 
 
 def resolve(expr, obj, bases, symbols):
@@ -126,6 +139,7 @@ def verify(lib_dir):
                 symbols[symbol] = address + offset
 
     spans = []
+    references = set()
     for archive, name, address, bindings in MODULES:
         obj = objects[archive, name]
         bases = {'.text': address, **bindings}
@@ -137,7 +151,11 @@ def verify(lib_dir):
             if offset < 0 or linked != raw[offset:offset + len(linked)]:
                 raise ValueError(f'Linked {archive}:{name} {section.name} differs from US MOVIE')
             if section.name == '.text':
+                references.update(obj.xrefs[e[1]] for _, kind, e in section.patches
+                                  if kind == 0x4A and e[0] == 'sym')
                 spans.append((address, address + len(linked), f'{archive}:{name}'))
+    for module, symbol in CARD_SERVICES.items():
+        verify_service(raw, base, objects['LIBCARD', module], symbol, symbols[symbol], references)
     if len(spans) != len(MODULES):
         raise ValueError('Incomplete MOVIE SDK module set')
     end = start + region['size']

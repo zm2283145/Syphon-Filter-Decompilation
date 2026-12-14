@@ -213,7 +213,7 @@ inside that range. For example, at [d7f36da](https://github.com/zm2283145/Syphon
 bytes in `core`. The SDK category displays 108,120 bytes because it also includes
 those five C routines.
 
-SDK code credit: the linked libraries are Sony PsyQ Runtime Library 4.3
+SDK code credit: the baseline is Sony PsyQ Runtime Library 4.3
 (per-function, relocation-masked comparison inside the SDK range: 4.3 matches
 120,856 bytes uniquely, 4.4 only 96,200). `config/sdk_functions.json` lists the
 routines credited from the original library objects (library, module, symbol,
@@ -227,7 +227,7 @@ report. These routines count in both `core` and `sdk`. Nothing from the SDK is
 committed. Inventory boundaries added for these routines carry the evidence
 `psyq_4.3_library_object_boundary`.
 
-The US manifest includes 51 additional exports (2,596 bytes) from complete
+The first US SDK expansion added 51 exports (2,596 bytes) from complete
 4.3 modules placed in MAIN, bringing SDK coverage to 110,728 bytes. Each
 export uses its object's symbol offset, not a search for a short routine in
 isolation. For example, `SpuRead` and `SpuWrite` have the same masked shape
@@ -235,6 +235,43 @@ at `0x800FE4A4`, but only `SpuWrite` calls the placed transfer helper.
 Eleven additional boundaries split previously uncredited ranges; no existing
 entry was removed. Ambiguous library aliases, anonymous prefixes and exports
 crossing existing inventory entries were not added in this batch.
+
+The next 14,080 bytes bring MAIN SDK coverage to 124,808 of 125,732 bytes.
+`section_offset` rows partition an entire linked `.text` at inventory boundaries,
+including internal entries that PsyQ does not export. A `sub_` label identifies
+an inventory span, not a recovered original name or a claim that the span
+contains only one routine. The linker checks all exports, instruction bits,
+non-relocated bytes and each named or section-relative jump before slicing
+the section. Existing named rows still undergo their individual checks.
+Eight 4.3 sections supply 11,216 previously uncredited bytes. Separately,
+`GS_132` adds 352 bytes: the call at the matched site targets `GsGetLw`,
+not the byte-different `GsGetLwUnit` required by `LIBHMD:VWUNIT`.
+
+**Local input for US MAIN generation:** set `SF_PSYQ_LIB_44` to the PsyQ 4.4
+LIB directory (default: `4.4/LIB` beside `4.3/LIB`). Only `LIBCD.LIB:CDREAD`
+uses this archive, pinned by SHA-256 in `tools/sdk_functions.py`. Its 2,512
+bytes at `0x800EFC84` match all 628 masked words and all 81 jumps. The 4.3
+object is only 1,968 bytes. This is evidence of a matching object, not the
+version of the entire SDK. Two new `psyq_4.4_library_object_boundary` entries
+identify `CdReadCallback` and `CdReadMode`. ROM-free verification needs
+neither archive. No library bytes are checked in.
+
+The final 924 SDK bytes cover the remaining 25 slots, completing the
+125,732-byte US MAIN library range without changing its boundaries. Three
+8-byte slots are the `.text` prefixes of `C114`, `MSC00` and `A63`, verified
+together with the following exports. They are not three additional routines.
+The other slots have named exports. Checks include the `SSOPENP` and
+`SSOPENQ` callback references distinguishing `DE_18` from `DE_19`, the
+`GsOUT_PACKET_P` address used by `GsSetWorkBase`, and the distinct damper
+and stereo globals. `C_009` and `C_011` corroborate `StSetMask`'s operands.
+
+The manifest identifies **reproducing objects**, not a unique original
+archive or spelling. `LIBC:MEMCMP` and `BCMP` have identical text and
+relocations; the TITLE caller uses the result only as a zero test.
+`LIBMATH:EQDF2` and `NEDF2` also coincide; the matched caller uses
+`__eqdf2`. `LIBAPI:C112` and `LIBCARD:C112` both supply `_bu_init` and
+`LIBC2` also supplies the matching memory routines. Each location counts
+once. None of these placements earns game C, Data or overlay credit.
 
 Library code is never game C. The five C reconstructions above (`GetVideoMode`,
 `CheckCallback`, `CdStatus`, `_spu_getInTransfer`, `GsInitCoordinate2`; 184 bytes)
