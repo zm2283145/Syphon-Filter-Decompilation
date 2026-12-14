@@ -20115,3 +20115,96 @@ void sub_80026608(int16_t id)
         sub_80027584(thrower, target, strength, lift, position);
 }
 #endif
+
+/* ParticleFireWaveDeath (prototype 0x80051504). Claude's SF1 draft with
+ * MrSapps/UnfilteredSyphon 76bbd94's display-camera view (used with permission).
+ * CameraGetDisplay supplies the camera, whose first field points to the frame.
+ * The fourth word of each XYZ vector is padding, not a velocity component. */
+#ifdef SF_PS1_MATCHING
+void sub_80050AB0(void)
+{
+    typedef struct SfFwVec { int32_t vx, vy, vz; uint32_t : 32; } SfFwVec;
+    typedef struct SfFwMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfFwMat;
+    typedef struct SfFwDisplay { SfFwMat *frame; } SfFwDisplay;
+    typedef struct SfFwPart {
+        uint8_t pad00[16];
+        SfFwVec vel;
+        uint8_t pad20[4];
+        int16_t state;
+        int16_t next;
+        uint8_t pad28[56];
+        int16_t life;
+        uint8_t pad62[6];
+    } SfFwPart;
+    typedef struct SfFwGroup {
+        uint32_t fade;
+        uint8_t pad04[4];
+        int16_t x;
+        uint8_t pad0a[16];
+        int16_t wind;
+        uint8_t pad1c[2];
+        int16_t head;
+        uint8_t pad20[6];
+        int8_t depthBias;
+    } SfFwGroup;
+    extern void EGSDisplaySetFlashTime(int32_t time);
+    extern uint8_t particleFireWaveFlag;
+    extern int32_t gParticleSmokeSize;
+    extern SfFwDisplay *SfParticleViewMatrixRef;
+    extern int16_t SfParticleDefaultFloor;
+    extern SfFwPart SfParticlePool[];
+    extern SfFwGroup *iParticleExplosion(int32_t, SfFwVec *, int32_t, int32_t, int32_t, int32_t, int32_t);
+    SfFwVec pos;
+    SfFwVec vel;
+    SfFwVec step;
+    SfFwGroup *g;
+    SfFwPart *p;
+    int32_t n;
+    int32_t i;
+    int32_t delay;
+
+    if (particleFireWaveFlag == 0) {
+        pos.vx = SfParticleViewMatrixRef->frame->t[0];
+        pos.vy = SfParticleViewMatrixRef->frame->t[1];
+        pos.vz = SfParticleViewMatrixRef->frame->t[2];
+        pos.vy = (int32_t)(0u - (uint32_t)pos.vy);
+        vel.vx = SfParticleViewMatrixRef->frame->m[0][2];
+        vel.vy = SfParticleViewMatrixRef->frame->m[1][2];
+        vel.vz = SfParticleViewMatrixRef->frame->m[2][2];
+        particleFireWaveFlag = 1;
+        vel.vy = -vel.vy;
+        pos.vx = (uint32_t)pos.vx + (vel.vx >> 2);
+        pos.vy = SfParticleDefaultFloor;
+        pos.vz = (uint32_t)pos.vz + (vel.vz >> 2);
+        ParticleInitLifeColorNoInfrared(16, 0x808080);
+        gParticleSmokeSize = 0x3010;
+        step.vx = -(vel.vz >> 3);
+        step.vz = vel.vx >> 3;
+        pos.vx = (uint32_t)pos.vx - step.vx;
+        pos.vz = (uint32_t)pos.vz - step.vz;
+        vel.vx = -vel.vx >> 7;
+        vel.vz = -vel.vz >> 7;
+        vel.vy = -vel.vy * 32;
+        for (n = 0; n < 3; n++) {
+            pos.vx = (uint32_t)pos.vx + step.vx;
+            pos.vz = (uint32_t)pos.vz + step.vz;
+            g = iParticleExplosion(-1, &pos, 3, -1, 0, 0x800, 0);
+            if (g != 0) {
+                delay = 1;
+                for (i = g->head; i >= 0; i = p->next) {
+                    p = &SfParticlePool[i];
+                    p->vel = vel;
+                    p->life = 12;
+                    p->state = delay;
+                    delay += p->life / 3;
+                }
+                g->x = n - 1;
+                g->wind = 0;
+                g->depthBias = -127;
+                g->fade = 0x8000FF00;
+            }
+        }
+        EGSDisplaySetFlashTime(100);
+    }
+}
+#endif
