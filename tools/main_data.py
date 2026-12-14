@@ -97,18 +97,27 @@ def load_main_data(config, root=ROOT, image=None):
         start, end = _int(row['address']), _int(row['end_exclusive'])
         if any(start < e and s < end for s, e in claims):
             raise ValueError('Excluded range overlaps tracked main data')
-    seen, objects = set(), []
+    sections = {s['name']: s for s in spec['sections']}
     for item in spec.get('objects', []):
-        name, address, size = item.get('name'), _int(item['address']), _int(item['size'])
-        if not isinstance(name, str) or not NAME.fullmatch(name) or name in seen:
-            raise ValueError('Invalid or duplicate main data object name')
-        seen.add(name)
-        section = next((s for s in spec['sections'] if s['name'] == item.get('section')), None)
+        address, size = _int(item['address']), _int(item['size'])
+        section = sections.get(item.get('section'))
         if section is None or size <= 0:
             raise ValueError('Data object must name a tracked section')
         start = _int(section['address'])
         if not start <= address < address + size <= start + _int(section['size']):
             raise ValueError('Data object lies outside its section')
+    # Inline slots already passed noncode_ranges; never infer a new extent from a source.
+    for row in spec.get('text_data', []):
+        if 'source_path' in row:
+            spec.setdefault('objects', []).append(dict(
+                name=row['name'], address=row['address'], size=row['size'], section='.text',
+                target_sha256=row['sha256'], source_path=row['source_path']))
+    seen, objects = set(), []
+    for item in spec.get('objects', []):
+        name = item.get('name')
+        if not isinstance(name, str) or not NAME.fullmatch(name) or name in seen:
+            raise ValueError('Invalid or duplicate main data object name')
+        seen.add(name)
         _fingerprint(item['target_sha256'])
         source = PurePosixPath(item.get('source_path', ''))
         if (source.parts[:2] != ('src', 'data') or source.suffix != '.c' or '..' in source.parts
@@ -127,7 +136,7 @@ def load_main_data(config, root=ROOT, image=None):
     if image is not None:
         if hashlib.sha256(image).hexdigest() != spec['original_executable_sha256']:
             raise ValueError('Supply the hash-checked retail PS-X executable')
-        for row in spec['sections'] + objects + spec.get('text_data', []):
+        for row in spec['sections'] + objects + [r for r in spec.get('text_data', []) if 'source_path' not in r]:
             digest = row.get('sha256', row.get('target_sha256'))
             if hashlib.sha256(extract(image, _int(row['address']), _int(row['size']))).hexdigest() != digest:
                 raise ValueError('Original main data fingerprint mismatch: ' + row['name'])
@@ -169,9 +178,13 @@ def data_units(spec):
             units.append(gap(cursor, end))
     for row in spec.get('text_data', []):
         address = _int(row['address'])
-        units.append(dict(name=f'main_data/text_data/{address:08X}', section='.data', kind='data',
-                          address=address, size=_int(row['size']), recovered=False, objects=[],
-                          symbol=row['name']))
+        source = row.get('source_path')
+        unit = dict(name=f'main_data/text_data/{address:08X}', section='.data', kind='data',
+                    address=address, size=_int(row['size']), recovered=bool(source),
+                    objects=[row['name']] if source else [], symbol=row['name'])
+        if source:
+            unit['source_path'] = source
+        units.append(unit)
     return units
 
 
@@ -245,6 +258,13 @@ def check_data_report(report, spec, data_ledger=None):
     if any(r['exact'] and r.get('compiled_sha256') != targets.get(r['name']) for r in rows):
         raise ValueError('Exact data ledger row differs from its original fingerprint')
     exact = {r['name'] for r in rows if r['exact']}
+    inline = {r['name']: r for r in spec.get('text_data', []) if 'source_path' in r}
+    for row in rows:
+        slot = inline.get(row['name'])
+        if slot and row['exact'] and (row.get('source_path') != slot['source_path']
+                                      or row.get('compiled_address') != f"0x{_int(slot['address']):08X}"
+                                      or row.get('compiled_size') != _int(slot['size'])):
+            raise ValueError('Compiled inline data differs from its original placement')
     units = [u for u in report['units'] if u['name'].startswith('main_data/')]
     if len(units) != len(expected) or {u['name'] for u in units} != set(expected):
         raise ValueError('Objdiff main data coverage differs from the data inventory')

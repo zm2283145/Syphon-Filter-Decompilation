@@ -193,3 +193,10 @@ checks its disabled mask before forwarding. PARK2's `Park2TriggerLinkedBlast`
 actually calls `0x8006CB74` directly with the 68-byte `0x80148DFC` table,
 not that timed wrapper. The two PARK2 source views now use the direct name;
 their linked bytes and overlay credit are unchanged.
+
+The US inline MAIN data definitions use the supplied prototype `SIPHON.MAP`
+labels and retail references documented in `docs/BYTEMATCH.md`. The display
+block also matches the supplied prototype at `0x800CDAAC` for 84 bytes.
+MrSapps/UnfilteredSyphon `8950f27`, `src/main/egsdisp.c` (used with permission),
+corroborates the sort workspace pointer, emergency return word, packed shifts
+and ambient color. Only the US retail placements earn Data credit.

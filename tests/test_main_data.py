@@ -121,3 +121,25 @@ def test_writable_text_words_transfer_bytes_to_unmatched_data(fixture):
     config['text_data'][0]['sha256'] = '1' * 64
     with pytest.raises(ValueError, match='fingerprint'):
         load_main_data(config, root, image)
+
+
+def test_inline_data_needs_its_own_compiled_placement(fixture):
+    root, config, _, image = fixture
+    (root / 'src/data/counter.c').write_text('int counter = 0;\n')
+    word = dict(size=4, sha256=sha(bytes(4)), evidence='fixture stores to this address')
+    config['text_data'] = [dict(word, name='counter', address='0x80010020', source_path='src/data/counter.c'),
+                           dict(word, name='state', address='0x80010024')]
+    spec = load_main_data(config, root, image)
+    units = data_units(spec)
+    report = data_report(units, {'main_data/text_data/80010020': 4})
+    row = dict(name='counter', source_path='src/data/counter.c', exact=True, compiled_sha256=word['sha256'],
+               compiled_address='0x80010020', compiled_size=4)
+    assert check_data_report(report, spec, dict(objects=[row]))[:2] == (40, 4)
+    with pytest.raises(ValueError, match='credit'):
+        check_data_report(report, spec)
+    for change in [dict(compiled_address='0x80010024'), dict(compiled_size=8), dict(source_path='src/data/table.c')]:
+        with pytest.raises(ValueError, match='placement'):
+            check_data_report(report, spec, dict(objects=[dict(row, **change)]))
+    config['text_data'][0]['source_path'] = 'src/xport/counter.c'
+    with pytest.raises(ValueError, match='src/data'):
+        load_main_data(config, root)

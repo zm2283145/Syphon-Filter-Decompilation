@@ -143,15 +143,15 @@ Three words in the US 1.0 MAIN text section move 12 bytes from core Code into
 `gTestHit` (`0x80077270`) and `gTestRay` (`0x80077274`). The first holds a face
 index. The other two hold pointers that the box intersection routine writes and
 the face helper reads. The 376 bytes between the slots, starting at `0x800770F8`,
-are hand-written assembly. Each word has zero matched data bytes. The regional
+are hand-written assembly. The regional
 builds retain their own scope definitions.
 
-Two more US words are unmatched Data, not alignment fill. The prototype map
+Two more US words are Data, not alignment fill. The prototype map
 places `gEmergencyRA` at `0x800C289C` and `gSortInfo` at `0x800CD2F8`, each
 between the same two functions as in retail. `EGSEmergencyBreak` reloads
 `ra` from `0x800C77D8` at `0x800C77E8`. `EGSDisplayMalloc` stores the
 allocation pointer at `0x800D304C` and `EGSDisplaySortHMD` reads it twice.
-Neither change adds matched bytes or functions.
+Neither word counts as Code or a function.
 
 An additional 84 bytes at `0x800D37A8–0x800D37FC` match the prototype display
 data block at `0x800CDAAC–0x800CDB00`. The old provisional function label
@@ -160,8 +160,14 @@ delay slot at `0x800D37A0` and `0x800D37A4`. Code resumes at `0x800D37FC`.
 The map identifies `lowColor`, then 60 bytes contain three terminated strings.
 Five words follow, ending with `gAmbientLight` and `gCollidePolys`. The
 flashlight and ambient setters write into this block. The inventory tracks
-all seven slots as unmatched MAIN Data. Overlay references require an exact
+all seven slots as MAIN Data. Overlay references require an exact
 slot name and extent, and call bindings exclude both Data and embedded assets.
+
+Each of these 12 `text_data` slots retains its own report unit. A `source_path`
+opts the slot into the regular MAIN data compiler and linker. The label must
+match the slot's address, extent and fingerprint. In particular, the packed
+strings occupy 60 bytes, not the assembler's padded 64. A slot without a
+source remains target-only. Neither references nor alignment earn credit.
 
 ## Overlay switch tables
 
@@ -190,7 +196,8 @@ table is the eleven-entry MENU switch at `0x8013DDCC` in `D_MENU_8013DD90`.
   PS1 compiler/assembler and linked at its original address with original symbol
   bindings, reproduces its fingerprinted bytes (`tools/main_data.py`); the
   ledger records each compiled object and CI recompiles it ROM-free.
-  `src/data/` now rebuilds all 99,072 bytes. Named constant tables (EGS math,
+  `src/data/` now rebuilds all 99,176 bytes, including the inline slots.
+  Named constant tables (EGS math,
   physics boxes, LIBGTE/LIBSPU tables) have typed sources; the rest is
   transcribed per object as 32-bit word arrays whose pointers name their
   targets (prototype map names where the object start matches, otherwise
