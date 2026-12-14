@@ -222,3 +222,12 @@ MrSapps/UnfilteredSyphon `76bbd94047fd53b2305913c595bc5d4eaef1b256`
 `src/main/interface.c:InterfaceTargetCursorDrawSmall`. The display projection
 and shared extent follow that source; the retail caller supplies a third
 argument for the model-dependent depth clamp.
+
+US `sub_8003DB64` (1,904 bytes, forced C) adapts `src/xport/game_batch11.c`,
+Claude's HUD draft and the permitted MrSapps/UnfilteredSyphon
+`76bbd94047fd53b2305913c595bc5d4eaef1b256`
+`src/main/interface.c:InterfaceMetersUpdate` and `iBlendColor`. The shared
+meter edges, five-pixel clamps and danger pulse use the retail display and
+text bindings. Empty constraints and shaping locals preserve register and
+stack layout; no instructions are embedded. The four label pointers are
+existing Data, and the host alias `SfInterfaceUpdate` adds no second credit.

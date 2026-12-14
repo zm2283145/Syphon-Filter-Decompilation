@@ -18780,6 +18780,22 @@
         "--absolute-externs=gCamera",
         "--expand-div"
       ]
+    },
+    {
+      "name": "sub_8003DB64",
+      "address": "0x8003DB64",
+      "size": 1904,
+      "target_sha256": "204cb87c9c4c589f47e57fcb11833c7a66a8569c4779044af26ed9d722cf6dcf",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfInterfaceSlideRows,gObjPlayer,gSystemTick,SfByte_80116B7C,gHealthMsg,gArmorMsg,gTargetMsg,D_80116280"
+      ],
+      "forced_match": [
+        "asm_barrier",
+        "shaping_local"
+      ]
     }
   ],
   "external_functions": [
@@ -19830,11 +19846,6 @@
       "name": "NPCAim",
       "address": "0x80062218",
       "status": "Prototype MAP 0x800626F0. Second call in the same pair. Both entries return immediately. Alias of nullsub_15. Reference only, no extra matching credit."
-    },
-    {
-      "name": "sub_8003DB64",
-      "address": "0x8003DB64",
-      "status": "Final non-animating helper before SysPostMessage. Alias of the host binding SfInterfaceUpdate. Reference only, no extra matching credit."
     },
     {
       "name": "SfInterfaceUpdate",

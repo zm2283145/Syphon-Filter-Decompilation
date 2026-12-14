@@ -9508,6 +9508,241 @@ void sub_8003E984(int32_t *scr, int32_t fresh)
 }
 #endif
 
+/* 0x8003DB64: HUD meters. Adapted from game_batch11.c and the permitted
+ * MrSapps/UnfilteredSyphon 76bbd94 InterfaceMetersUpdate and iBlendColor.
+ * FORCED: three empty pointer constraints on the armor edges, shared target
+ * and edge pointer, duplicated clamp-arm setup and carry locals. sfBlendHud
+ * also uses two shaping slots and an empty output-pointer constraint.
+ * Each 36-byte polygon starts four words before its first coordinate. */
+#ifdef SF_PS1_MATCHING
+void sub_8003DB64(void)
+{
+    SfRdColor from, to;
+    typedef struct { uint8_t reserved[6]; int16_t armor, health; } Vital;
+    typedef struct { int16_t id; uint8_t reserved[86]; int16_t chance; } Target;
+    typedef struct { uint8_t reserved[20]; Target *target; Vital *vital; } Player;
+    extern int32_t SfInterfaceMode, SfWord_8011668C;
+    extern uint32_t gSystemTick;
+    extern uint8_t *gObjPlayer;
+    extern uint8_t SfByte_80116B7C;
+    extern uint16_t SfRadarTextIds[3];
+    extern uint8_t SfCountdownColorB[3];
+    extern SfRdPointW SfInterfaceSlideRows[32];
+    extern const uint8_t SfInterfaceModeShown[];
+    extern const uint32_t SfInterfaceBoxColors[4];
+    extern long gHealthMsg[3], gArmorMsg[3], gTargetMsg, D_80116280;
+    extern uint8_t SfRadarTextSprites[836];
+    extern int32_t rcos(int32_t);
+    extern uint16_t TextAddPersistentString(char *, void *, int16_t, int16_t);
+    extern int32_t TextReplaceString(uint16_t, char *);
+    extern void TextRemoveString(uint16_t);
+    extern void TextSetStringIntensity(uint16_t, uint8_t, uint8_t, uint8_t);
+    extern int32_t sub_8003D99C(int32_t, uint8_t);
+    char *text = 0;
+    int32_t health, armor, armorShown, healthShown, level;
+    uint16_t str;
+    int32_t step, targetShown, shown;
+    SfRdPointW *edge, *adjacent;
+    SfRdPointW *base;
+
+#define SET_TINT(id) TextSetStringIntensity((id), SfCountdownColorB[0], \
+    SfCountdownColorB[1], SfCountdownColorB[2])
+#define PULSE_WEIGHT ((rcos(gSystemTick << 8) + 4096) >> 5)
+#define DANGER_COST ((int32_t)(50u * (uint32_t)SfWord_8011668C))
+
+    if (!SfInterfaceModeShown[SfInterfaceMode] && gObjPlayer) {
+        Vital *vital = ((Player *)gObjPlayer)->vital;
+        int32_t armorPoints = vital->armor;
+        int32_t healthPoints = vital->health;
+        armor = armorPoints / 12;
+        health = healthPoints / 3;
+        if (armor == 0) {
+            uint32_t tint;
+            from.w = 255;
+            to.w = 0;
+            tint = sfBlendHud(&from, &to, PULSE_WEIGHT);
+            text = (char *)(uintptr_t)gHealthMsg[0];
+            SfInterfaceSlideRows[8].w = tint | 0x28000000u;
+        } else {
+            SfInterfaceSlideRows[8].w = SfInterfaceBoxColors[1] | 0x28000000u;
+            text = (char *)(uintptr_t)gArmorMsg[0];
+            ((uint8_t *)&SfInterfaceSlideRows[8].w)[3] |= 2;
+        }
+    } else {
+        health = 0;
+        armor = 0;
+    }
+    armorShown = SfInterfaceSlideRows[1].p.vx - SfInterfaceSlideRows[0].p.vx;
+    healthShown = SfInterfaceSlideRows[10].p.vx - SfInterfaceSlideRows[0].p.vx;
+    if (text) {
+        str = SfRadarTextIds[0];
+        if (str != 0xffff) {
+            if (armorShown > 0 && !armor) {
+                SfRadarTextIds[0] = TextReplaceString(str, text);
+            } else if (armorShown == 0 && armor > 0) {
+                SfRadarTextIds[0] = TextReplaceString(SfRadarTextIds[0], text);
+            }
+        } else {
+            SfRadarTextIds[0] = TextAddPersistentString(text, SfRadarTextSprites, -172, -102);
+            if (SfRadarTextIds[0] != str)
+                SET_TINT(SfRadarTextIds[0]);
+        }
+    } else if (SfRadarTextIds[0] != 0xffff) {
+        TextRemoveString(SfRadarTextIds[0]);
+        SfRadarTextIds[0] = 0xffff;
+    }
+    sub_8003D99C(0, SfInterfaceModeShown[SfInterfaceMode] == 0);
+    if (armor != armorShown) {
+        int32_t carry;
+        step = armor < armorShown - 5 ? armorShown - 5 : armor;
+        step = step < armorShown + 5 ? step : armorShown + 5;
+        {
+            int16_t top, bottom;
+            base = SfInterfaceSlideRows;
+            __asm__("" : "=r"(base) : "0"(base));
+            edge = &base[1];
+            adjacent = &base[9];
+            __asm__("" : "=r"(adjacent) : "0"(adjacent));
+            __asm__("" : "=r"(edge) : "0"(edge));
+            carry = step;
+            top = base[0].p.vx + carry;
+            bottom = base[2].p.vx + carry;
+            base[9].p.vx = top;
+            base[1].p.vx = top;
+            adjacent[2].p.vx = bottom;
+            edge[2].p.vx = bottom;
+        }
+        if (health >= carry)
+            carry = health;
+        health = carry;
+    } else {
+        int32_t carry = armor;
+        if (health >= carry)
+            carry = health;
+        health = carry;
+    }
+    if (health != healthShown) {
+        int16_t top, bottom;
+        health = health < healthShown - 5 ? healthShown - 5 : health;
+        if (healthShown + 5 < health) {
+            health = healthShown + 5;
+            base = SfInterfaceSlideRows;
+            edge = &base[10];
+        } else {
+            base = SfInterfaceSlideRows;
+            edge = &base[10];
+        }
+        top = base[0].p.vx + health;
+        bottom = base[2].p.vx + health;
+        base[10].p.vx = top;
+        edge[2].p.vx = bottom;
+    }
+
+    level = -1;
+    if (!SfInterfaceModeShown[SfInterfaceMode] && gObjPlayer) {
+        base = (SfRdPointW *)((Player *)gObjPlayer)->target;
+        if (((Target *)base)->id >= 0 && SfByte_80116B7C) {
+            level = ((Target *)base)->chance;
+            if (level > 100)
+                level = 100;
+            level /= 2;
+        }
+    }
+    SfInterfaceSlideRows[17].w = SfInterfaceBoxColors[2] | 0x28000000u;
+    ((uint8_t *)&SfInterfaceSlideRows[17].w)[3] |= 2;
+    targetShown = SfInterfaceSlideRows[19].p.vx - SfInterfaceSlideRows[18].p.vx;
+    str = SfRadarTextIds[1];
+    if (str == 0xffff) {
+        if (level >= 0) {
+            uint16_t id = TextAddPersistentString((char *)(uintptr_t)gTargetMsg, &SfRadarTextSprites[6 * 44], -172, -72);
+            SfRadarTextIds[1] = id;
+            if (id != 0xffff)
+                SET_TINT(id);
+        }
+    } else if (level < 0) {
+        TextRemoveString(str);
+        SfRadarTextIds[1] = 0xffff;
+    }
+    sub_8003D99C(1, level != -1);
+    if (level < 0)
+        level = 0;
+    if (level != targetShown) {
+        int16_t top, bottom;
+        level = level < targetShown - 5 ? targetShown - 5 : level;
+        if (targetShown + 5 < level) {
+            level = targetShown + 5;
+            base = &SfInterfaceSlideRows[18];
+            edge = &base[1];
+        } else {
+            base = &SfInterfaceSlideRows[18];
+            edge = &base[1];
+        }
+        top = base[0].p.vx + level;
+        bottom = base[2].p.vx + level;
+        base[1].p.vx = top;
+        edge[2].p.vx = bottom;
+    }
+
+    level = 0;
+    if (!SfInterfaceModeShown[SfInterfaceMode]) {
+        if (DANGER_COST >= 0)
+            level = 50 - (DANGER_COST >> 12);
+        else
+            level = 50 + ((int32_t)(0u - (uint32_t)DANGER_COST) >> 12);
+        if (level >= 3) {
+            if (level > 50)
+                level = 50;
+        } else {
+            level = 0;
+        }
+    }
+    if (level >= 49) {
+        uint32_t tint;
+        from.w = 0;
+        to.w = 255;
+        tint = sfBlendHud(&from, &to, PULSE_WEIGHT);
+        SfInterfaceSlideRows[26].w = tint | 0x28000000u;
+    } else {
+        SfInterfaceSlideRows[26].w = SfInterfaceBoxColors[3] | 0x28000000u;
+        ((uint8_t *)&SfInterfaceSlideRows[26].w)[3] |= 2;
+    }
+    str = SfRadarTextIds[2];
+    shown = SfInterfaceSlideRows[28].p.vx - SfInterfaceSlideRows[27].p.vx;
+    if (str == 0xffff) {
+        if (level > 0) {
+            uint16_t id = TextAddPersistentString((char *)(uintptr_t)D_80116280, &SfRadarTextSprites[12 * 44], -172, -87);
+            SfRadarTextIds[2] = id;
+            if (id != 0xffff)
+                SET_TINT(id);
+        }
+    } else if (!level) {
+        TextRemoveString(str);
+        SfRadarTextIds[2] = 0xffff;
+    }
+    sub_8003D99C(2, level);
+    if (level != shown) {
+        int16_t top, bottom;
+        level = level < shown - 5 ? shown - 5 : level;
+        if (shown + 5 < level) {
+            level = shown + 5;
+            base = &SfInterfaceSlideRows[27];
+            edge = &base[1];
+        } else {
+            base = &SfInterfaceSlideRows[27];
+            edge = &base[1];
+        }
+        top = base[0].p.vx + level;
+        bottom = base[2].p.vx + level;
+        base[1].p.vx = top;
+        edge[2].p.vx = bottom;
+    }
+    SfWord_8011668C = 4096;
+#undef DANGER_COST
+#undef PULSE_WEIGHT
+#undef SET_TINT
+}
+#endif
+
 /* 0x80020A8C: sub_80020A8C (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_80022414 (gamecam.c) is unnamed in the prototype SIPHON.MAP). Game camera request add: looks for an existing request with the same mode in the camera request table; when none is found it takes the first free slot, copies the mode and the four-word position into it and links it into the request list. Returns whether a slot was used. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
 uint8_t sub_80020A8C(int32_t mode, int32_t *pos, void *slot)

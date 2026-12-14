@@ -363,6 +363,23 @@ typedef struct SfRdT3 { int32_t x, y, z; } SfRdT3;
 typedef struct SfRdMat { SfRdRows rows; int16_t : 16; SfRdT3 t; } SfRdMat;
 typedef union SfRdColor { uint8_t c[4]; uint32_t w; } SfRdColor;
 
+/* FORCED: sub_8003DB64 uses two color-sized shaping slots for the inlined
+ * argument area and an empty constraint to keep the output pointer live.
+ * Passing both colors by value at both sites grows the second frame offset. */
+static inline uint32_t sfBlendHud(SfRdColor *from, SfRdColor *to, int32_t weight)
+{
+    SfRdColor argumentSlots[2];
+    SfRdColor color;
+    int32_t i, inverse = 256 - weight;
+    uint8_t *out = color.c;
+
+    __asm__("" : : "r"(out));
+    color.c[3] = 0;
+    for (i = 0; i < 3; ++i)
+        color.c[i] = (weight * from->c[i] + inverse * to->c[i]) >> 8;
+    return color.w;
+}
+
 static inline void SfRdRadarScale(SfRdMat *out)
 {
     extern int16_t sfRdScaleH __asm__("sf_upstream_radar_horizontal_scale");
