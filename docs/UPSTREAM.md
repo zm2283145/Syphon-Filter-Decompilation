@@ -76,3 +76,9 @@ be consulted and adapted as a reference for these routines. Its author gave
 permission for this use (via Discord, per the repository owner). Commits that
 draw on it credit it. Every routine is accepted only when it is byte-exact
 against US retail, and prototype matching is not a target.
+
+The MOVIE counterpart files use the same MrSapps/UnfilteredSyphon `8950f27`
+reference. `MovieOutCallback` continues Claude's retail draft at `0x8013DF00`.
+Its two empty compiler barriers keep the output-index read before the slice
+address calculation. The 284 bytes count as forced C, not as part of the
+LIBPRESS routines called by the decoder.

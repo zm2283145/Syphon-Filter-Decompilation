@@ -323,6 +323,35 @@ sint32 MovieGetStreamFrame(uint32 **frame, sint32 *size)
     return 0;
 }
 
+/* MOVIE 0x8013DF00: output callback registered by MovieOpen. */
+void MovieOutCallback(void)
+{
+    extern sint32 StCdIntrFlag;
+    extern void StCdInterrupt(void);
+    sint32 next;
+    SfMovieRect *slice;
+
+    if (sf_movie_mode_80141A30 == 1 && StCdIntrFlag == sf_movie_mode_80141A30) {
+        StCdInterrupt();
+        StCdIntrFlag = 0;
+    }
+    if (sf_movie_rect_80142A1C.x + sf_movie_rect_80142A1C.w * 2 <= sf_movie_rect_80142A14.x + sf_movie_rect_80142A14.w) {
+        DecDCTout(sf_movie_out_buffers[sf_movie_out_index], sf_movie_word_80142A10);
+    } else {
+        DrawSync(0);
+        sf_movie_frame_done = 1;
+    }
+    /* FORCED: asm_barrier, shaping_local. Snapshot the index before materializing
+     * the slice pointer, then keep that pointer across LoadImage. */
+    next = sf_movie_out_index;
+    __asm__("" : : "r"(next));
+    __asm__("" : "=r"(slice) : "0"(&sf_movie_rect_80142A1C));
+    next = next == 0;
+    sf_movie_out_index = next;
+    LoadImage((SfClearRect *)slice, sf_movie_out_buffers[next]);
+    slice->x += sf_movie_rect_80142A1C.w;
+}
+
 #else
 typedef int sf_overlay_movie_counterparts_ps1_only;
 #endif

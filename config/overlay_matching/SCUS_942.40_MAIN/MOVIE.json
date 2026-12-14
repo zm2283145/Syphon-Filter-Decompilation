@@ -730,6 +730,92 @@
       ]
     },
     {
+      "name": "MovieOutCallback",
+      "guest_name": "sf_MovieOutCallback",
+      "address": "0x8013df00",
+      "size": 284,
+      "target_sha256": "52b93dec9a837d461460e30c770758b2e4127848c3b7c92a5ff1b012a84482e9",
+      "native_source": "src/recovered/overlay_movie_counterparts.c",
+      "native_body_sha256": "f148375caaf7e7896a80a06c7943213b1879489964afae14a3dbcc3af14e4c7d",
+      "guest_source": "src/xport/overlays/movie/counterparts.c",
+      "guest_body_sha256": "cb88934769ebe108deadf2453a3b7901e233105b96f582c5b3dea127798baa56",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_movie_mode_80141A30",
+          "address": "0x80141a30",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "StCdIntrFlag",
+          "address": "0x8012ca00",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_movie_rect_80142A14",
+          "address": "0x80142a14",
+          "size": 8,
+          "access_width": 2
+        },
+        {
+          "name": "sf_movie_rect_80142A1C",
+          "address": "0x80142a1c",
+          "size": 8,
+          "access_width": 2
+        },
+        {
+          "name": "sf_movie_out_index",
+          "address": "0x80141a1c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_movie_word_80142A10",
+          "address": "0x80142a10",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_movie_out_buffers",
+          "address": "0x80141a0c",
+          "size": 8,
+          "access_width": 4
+        },
+        {
+          "name": "sf_movie_frame_done",
+          "address": "0x80141a2a",
+          "size": 1,
+          "access_width": 1
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "StCdInterrupt",
+          "address": "0x800f0b34"
+        },
+        {
+          "name": "DecDCTout",
+          "address": "0x8013ebb0"
+        },
+        {
+          "name": "DrawSync",
+          "address": "0x800e5000"
+        },
+        {
+          "name": "LoadImage",
+          "address": "0x800e52ac"
+        }
+      ],
+      "forced_match": [
+        "asm_barrier",
+        "shaping_local"
+      ]
+    },
+    {
       "name": "MovieRewind",
       "guest_name": "sf_MovieRewind",
       "address": "0x8013e4e0",
