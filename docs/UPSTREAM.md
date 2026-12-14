@@ -143,6 +143,15 @@ three is disclosed as forced C. Only the US PS1 provider is credited; the
 2,700-byte prototype at `0x800D43B4` differs. The host adapter, caller and
 scale helper retain their existing ownership.
 
+`sub_8001F1B8` (US camera shake, 2,388 bytes) adapts the C portions of
+MrSapps/UnfilteredSyphon `8950f27`, `src/main/gamecam.c:func_8001EF10`,
+with the author's permission, and the team's `game_batch12.c`. The distance
+block uses Claude's matched `sub_80088EFC` magnitude pattern with widened
+negation, not the prototype's handwritten assembly. The shake slots and
+signs follow `GameCameraShakeStart` and `sf_game_camera_control`. Vector
+temporaries, two volatile Y reads, an empty keep-live barrier and the
+shifted vibration scale make this forced C. No physical registers are pinned.
+
 The MOVIE counterpart files use the same MrSapps/UnfilteredSyphon `8950f27`
 reference. `MovieOutCallback` continues Claude's retail draft at `0x8013DF00`.
 Its two empty compiler barriers keep the output-index read before the slice
