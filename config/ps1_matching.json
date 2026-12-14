@@ -18285,6 +18285,30 @@
         "register_hint",
         "shaping_local"
       ]
+    },
+    {
+      "name": "sub_80075B08",
+      "address": "0x80075B08",
+      "size": 888,
+      "target_sha256": "0c5db1b8ec0c9c6616477b49ebdb26a8fb367d930b47888e1da52161c2c7d873",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gLevData,gTerrSectorCount,gTerrSector"
+      ]
+    },
+    {
+      "name": "sub_800C9140",
+      "address": "0x800C9140",
+      "size": 1068,
+      "target_sha256": "85e99b044a3ead9a3e6ff6eede87181bdc193d0917bff5b1cd6cd984b15dd713",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=GsOUT_PACKET_P"
+      ]
     }
   ],
   "external_functions": [
@@ -18590,12 +18614,6 @@
       "name": "sub_80087E64",
       "address": "0x80087E64",
       "status": "unverified dependency",
-      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)"
-    },
-    {
-      "name": "sub_80075B08",
-      "address": "0x80075B08",
-      "status": "US retail hotbox traversal call target of sub_80088154; reference only, no matching credit.",
       "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)"
     },
     {
@@ -20242,10 +20260,6 @@
     {
       "name": "GsSetFogParam",
       "address": "0x800E9BC4"
-    },
-    {
-      "name": "sub_800C9140",
-      "address": "0x800C9140"
     },
     {
       "name": "sub_800E9F74",
