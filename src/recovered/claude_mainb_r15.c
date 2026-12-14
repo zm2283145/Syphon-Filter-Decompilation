@@ -164,7 +164,7 @@ int32_t sub_80075B08(void *qv)
 }
 #endif
 
-/* 0x800C9140: sub_800C9140 = retail EGSDisplaySortFogScrim (6 arguments; called twice from sub_800C973C/EGSDisplaySort; SF2/SF3 have a shorter 784-byte EGSDisplaySortFogScrim). Sets camera 0's projection and view (counter cleared, view matrix copied from the camera frame), builds the scrim matrix at the camera position (height optionally rescaled about the fog base height, rounded toward zero), stores primitive class/flags/depth into the fog record, flips the Y axis of the matrix, then sorts the fog (EGSDisplaySortFog) and adds a draw-mode tpage packet; unless mode 4, also a full-screen semi-transparent TILE in the fog colour (infrared camera: green channel = brightest fog channel, via MAX) and a SetDrawMode packet with the fog's blend rate. Written fresh from the retail disassembly (the Copilot draft round192-render-fog-scrim.c scored 88/270). Borderline (ordinary C): block-scope CAMERA/FOG/OT macros view the header-typed gCameraArray prefix, the int32 header gFogInfo and the void* OT parameter through local struct types; the post-call camera-position reads use the header's gCameraArray.frame_00 (SfAddress) cast to SfMatrix32*; MAX is a block-local macro. PS1-only. */
+/* 0x800C9140: sub_800C9140 = retail EGSDisplaySortFogScrim (6 arguments; called twice from sub_800C973C/EGSDisplaySort; SF2/SF3 have a shorter 784-byte EGSDisplaySortFogScrim). Sets camera 0's projection and view (counter cleared, view matrix copied from the camera frame), builds the scrim matrix at the camera position (height optionally rescaled about the fog base height, rounded toward zero), stores primitive class/flags/depth into the fog record, flips the Y axis of the matrix, then sorts the fog (EGSDisplaySortFog) and adds a draw-mode tpage packet; unless mode 4, also a full-screen semi-transparent TILE in the fog colour (infrared camera: green channel = brightest fog channel, via MAX) and a SetDrawMode packet with the fog's blend rate. Written fresh from the retail disassembly (the Copilot draft round192-render-fog-scrim.c scored 88/270). FORCED (publisher r11, delivered clean): duplicate_alias - the camera frame pointer is read through two views (local CAMERA for the matrix copy, header gCameraArray.frame_00 for the position); the delivered dead store 'pos.y = y; pos.y = y + base' was rewritten as 'pos.y = y; pos.y += base' (exact; without the first store 266/267). Borderline (ordinary C): block-scope CAMERA/FOG/OT macros view the header-typed gCameraArray prefix, the int32 header gFogInfo and the void* OT parameter through local struct types; the post-call camera-position reads use the header's gCameraArray.frame_00 (SfAddress) cast to SfMatrix32*; MAX is a block-local macro. PS1-only. */
 #ifdef SF_PS1_MATCHING
 void sub_800C9140(uint32_t primitiveClass, uint32_t flags, int32_t mode, int32_t depth, void *otArg,
                   uint8_t useCameraHeight)
@@ -226,6 +226,9 @@ void sub_800C9140(uint32_t primitiveClass, uint32_t flags, int32_t mode, int32_t
     CAMERA->counter = 0;
     CAMERA->matrix = *CAMERA->frame;
     GsSetView2(CAMERA->view);
+    /* FORCED: duplicate_alias (publisher r11) - the camera frame pointer is read through the local CAMERA view for the
+       matrix copy above and through the header gCameraArray.frame_00 here; one view for both gives 1072 B (CAMERA->frame
+       here 185/267, frame_00 for the copy 39/267). */
     pos.x = ((SfMatrix32 *)gCameraArray.frame_00)->translation[0];
     pos.y = ((SfMatrix32 *)gCameraArray.frame_00)->translation[1];
     pos.z = ((SfMatrix32 *)gCameraArray.frame_00)->translation[2];
@@ -238,7 +241,7 @@ void sub_800C9140(uint32_t primitiveClass, uint32_t flags, int32_t mode, int32_t
         else
             y = product >> 12;
         pos.y = y;
-        pos.y = y + FOG->baseHeight;
+        pos.y += FOG->baseHeight;
     }
     matrix.translation[0] = pos.x;
     matrix.translation[1] = pos.y;
