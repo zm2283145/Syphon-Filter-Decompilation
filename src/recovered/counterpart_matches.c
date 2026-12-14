@@ -5635,7 +5635,7 @@ void SysInit(uint8_t mode)
     extern void ShadowInit(void);
     extern void GameSysTableHook(void);
     extern void SfInitOvl_8014D7AC(uint8_t mode);
-    extern void TerrainUpdateActivation(int32_t on);
+    extern void TerrainUpdateActivation(uint8_t on);
     extern void SysStatePush(int32_t state);
     int32_t i;
     int32_t offset;

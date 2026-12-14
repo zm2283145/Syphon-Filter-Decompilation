@@ -587,7 +587,7 @@ SF_API void SfTerrainZoomToSector(int32_t sector);
 SF_API void TerrainZoom(int32_t * position, int32_t sector);
 SF_API void TerrainZoomAndOrient(int32_t * position, void * orientation, int32_t sector);
 SF_API void JoystickGobjTeleport(void *gobj, int32_t *position, void *orientation, int32_t flags);
-SF_API void TerrainUpdateActivation(int32_t flag);
+SF_API void TerrainUpdateActivation(uint8_t flag);
 SF_API void sub_80075E80(void); /* unnamed retail-only routine */
 SF_API void sub_80082724(void); /* unnamed retail-only routine */
 SF_API void LOSVerifyHits(void * los_view);

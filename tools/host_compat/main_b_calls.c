@@ -304,7 +304,7 @@ int32_t SfGraphicsColorMode;
 uint8_t SfByteFlags[256];
 void (*SfFileCallback)(int32_t error);
 int32_t sub_80089684(int32_t a0, int32_t a1, int32_t a2) { (void)a0; (void)a1; (void)a2; main_b_calls++; return 0; }
-void sub_8008A41C(void) { main_b_calls++; }
+void sub_8008A41C(void *object) { (void)object; main_b_calls++; }
 
 /* Batch B5 host stubs (scratchpad-call callees). */
 void sub_80088154(void *gobj) { (void)gobj; main_b_calls++; }
@@ -1348,4 +1348,11 @@ int32_t TextReplaceString(uint16_t id, char *text)
     args[0] = (uint32_t)id;
     args[1] = (uint32_t)(uintptr_t)text;
     return (int32_t)sf_draft_call(0x80086EA0u, 2u, args);
+}
+/* Host call boundary for TerrainUpdateActivation (PS1 definition in src/recovered/claude_mainb_r16.c). */
+void TerrainUpdateActivation(uint8_t flag)
+{
+    uint32_t args[1];
+    args[0] = (uint32_t)flag;
+    (void)sf_draft_call(0x80080930u, 1u, args);
 }

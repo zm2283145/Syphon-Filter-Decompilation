@@ -373,10 +373,10 @@ void FriendlyGobjUnNegateFaceListYs(void *object)
     SF_SPAD_STACK_LEAVE_WAIT();
 }
 
-void sub_8008B410(void)
+void sub_8008B410(void *object)
 {
     SF_SPAD_STACK_ENTER();
-    sub_8008A41C();
+    sub_8008A41C(object);
     SF_SPAD_STACK_LEAVE_WAIT();
 }
 

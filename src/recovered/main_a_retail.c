@@ -3073,7 +3073,7 @@ void iMovementUpdate2(void)
     for (gobj = SfMovementInitWord; gobj != 0; gobj = *(uint8_t **)(cm + 420)) {
         cm = *(uint8_t **)(gobj + 12);
         if (*(int32_t *)(cm + 416) != 0)
-            ((void (*)())sub_8008B410)(gobj);
+            sub_8008B410(gobj);
     }
 }
 
@@ -5265,7 +5265,7 @@ void SfTerrainZoomToSector(int32_t sector)
     extern void SniperSetMode(int32_t mode);
     extern void sub_80075E80(void);
     extern void DeactivateCurrentTerrain(void);
-    extern void TerrainUpdateActivation(int32_t flag);
+    extern void TerrainUpdateActivation(uint8_t flag);
     extern void sub_80082724(void);
     extern void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
     if (sector >= *(int32_t *)(gLevData + 136))

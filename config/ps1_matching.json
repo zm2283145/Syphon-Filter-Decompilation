@@ -18374,6 +18374,29 @@
       "forced_match": [
         "asm_barrier"
       ]
+    },
+    {
+      "name": "TerrainUpdateActivation",
+      "address": "0x80080930",
+      "size": 3680,
+      "target_sha256": "cc4613f25f96f198ed54ef087cb1cef8be164dfd365e6b0c3f4029aa940341ac",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCamera,gPlayerOffset,gameObjectsInfo,gGabeSector,gLevData,objActivationList,gActivationDistance,gLevelGameObjCount"
+      ]
+    },
+    {
+      "name": "sub_8008A41C",
+      "address": "0x8008A41C",
+      "size": 2316,
+      "target_sha256": "fd4c2ebe82435f7b4befbe8d18b6dfae7d75aed079461a8d830d87ad837d0a0c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ]
     }
   ],
   "external_functions": [
@@ -18684,12 +18707,6 @@
     {
       "name": "sub_80079AFC",
       "address": "0x80079AFC",
-      "status": "unverified dependency",
-      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)"
-    },
-    {
-      "name": "sub_8008A41C",
-      "address": "0x8008A41C",
       "status": "unverified dependency",
       "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (main-b)"
     },
@@ -19656,11 +19673,6 @@
     {
       "name": "EGSGeometry_VectorRotateYXZ",
       "address": "0x800E098C",
-      "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "TerrainUpdateActivation",
-      "address": "0x80080930",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
     },
     {
