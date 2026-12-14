@@ -18240,6 +18240,51 @@
       "forced_match": [
         "asm_barrier"
       ]
+    },
+    {
+      "name": "sub_80020258",
+      "address": "0x80020258",
+      "size": 700,
+      "target_sha256": "44507d1ae222ed74da953343e736c0e9a6fabc0a6f89e6029d168e49044dd2cf",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "forced_match": [
+        "asm_barrier"
+      ]
+    },
+    {
+      "name": "sub_80027094",
+      "address": "0x80027094",
+      "size": 1264,
+      "target_sha256": "8ac0aa9b46fd33f0fc9c7c666c838fc1571d91cf5a550691a5b3cf7b2d8ae66d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "forced_match": [
+        "shaping_local"
+      ]
+    },
+    {
+      "name": "sub_800382B0",
+      "address": "0x800382B0",
+      "size": 2052,
+      "target_sha256": "c285d7f34ef62d6291da398bf49141844c1ae181e955b96b08ca60d9b3bfa540",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCamera,gameObjectsInfo,gCASJoystickGobjID"
+      ],
+      "forced_match": [
+        "register_hint",
+        "shaping_local"
+      ]
     }
   ],
   "external_functions": [
@@ -20047,10 +20092,6 @@
       "status": "Exact US retail implementation; existing link binding retained."
     },
     {
-      "name": "sub_80027094",
-      "address": "0x80027094"
-    },
-    {
       "name": "sub_80076380",
       "address": "0x80076380",
       "status": "Exact US retail implementation; existing link binding for GetSortOrder retained."
@@ -20070,10 +20111,6 @@
     {
       "name": "sub_8001D9A4",
       "address": "0x8001D9A4"
-    },
-    {
-      "name": "sub_80020258",
-      "address": "0x80020258"
     },
     {
       "name": "sub_800959EC",
@@ -20106,10 +20143,6 @@
     {
       "name": "sub_80036A1C",
       "address": "0x80036A1C"
-    },
-    {
-      "name": "sub_800382B0",
-      "address": "0x800382B0"
     },
     {
       "name": "sub_8003D100",
