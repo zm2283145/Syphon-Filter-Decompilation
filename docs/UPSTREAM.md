@@ -178,3 +178,18 @@ reference. `MovieOutCallback` continues Claude's retail draft at `0x8013DF00`.
 Its two empty compiler barriers keep the output-index read before the slice
 address calculation. The 284 bytes count as forced C, not as part of the
 LIBPRESS routines called by the decoder.
+
+US `sub_8006CB74` uses the team's `game_batch66.c` and, with permission,
+MrSapps/UnfilteredSyphon `8950f27`, `src/main/sound.c:SysSoundPlayRandXA`.
+The prototype supplies the 32-entry list and options array. Retail reads
+the sentinel first but selects among at most four IDs, passing the source
+object through to `SysPlayXA`. The IDs are read-only; only the mask changes.
+
+The six MAIN, five CATACOMB, seven PARK2 and one SUBWAY3 tables referenced
+by the retail selector and its wrappers start with a zero mask and at least
+one ID. A pick with two or more choices leaves another choice; the last
+pick resets the mask after playback. The no-repeat wrapper at `0x8006CD10`
+checks its disabled mask before forwarding. PARK2's `Park2TriggerLinkedBlast`
+actually calls `0x8006CB74` directly with the 68-byte `0x80148DFC` table,
+not that timed wrapper. The two PARK2 source views now use the direct name;
+their linked bytes and overlay credit are unchanged.

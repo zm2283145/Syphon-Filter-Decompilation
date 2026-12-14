@@ -18732,6 +18732,18 @@
         "duplicate_alias",
         "offset_arithmetic"
       ]
+    },
+    {
+      "name": "sub_8006CB74",
+      "address": "0x8006CB74",
+      "size": 288,
+      "target_sha256": "dcd098c3eef4a192293fdb923b880bf978d0dbd058f5431562a30bba4503ce7c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ]
     }
   ],
   "external_functions": [
@@ -20045,12 +20057,6 @@
       "address": "0x800DF198",
       "status": "unverified dependency",
       "identity_evidence": "Prototype SIPHON.MAP name EGSFileRead (prototype 0x800d8e24) for the EGSHogOpenDirectoryOnly call target"
-    },
-    {
-      "name": "sub_8006CB74",
-      "address": "0x8006CB74",
-      "identity_evidence": "Shape-clone port binding: unnamed retail call target",
-      "inferred_type": "unverified dependency"
     },
     {
       "name": "SsVabTransCompleted",

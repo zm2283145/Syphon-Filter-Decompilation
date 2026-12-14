@@ -221,10 +221,10 @@ void SysSoundGetSongVolPan(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint3
 }
 
 /* 0x8006CB54: same instruction shape as Syphon Filter 2 (SCUS-94451) CobjForceExitFromHotboxesInActiveSectors at 0x800983E8. Name aligned by prototype SIPHON.MAP (order) only; the demo MAP count disagrees, so it stays uncertain. */
-void SysSoundPlayRandXA(uint8_t *gobj)
+void SysSoundPlayRandXA(uint8_t *table)
 {
-    extern void sub_8006CB74(uint8_t *gobj, int32_t all);
-    sub_8006CB74(gobj, 0);
+    extern void sub_8006CB74(void *table, uint8_t *source);
+    sub_8006CB74(table, 0);
 }
 
 int32_t sub_8006D708(void);

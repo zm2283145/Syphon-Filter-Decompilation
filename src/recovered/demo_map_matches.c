@@ -1032,6 +1032,39 @@ void SysSoundPlayRandTimeLimitedNoRepeatGobjXA(void *table, void *gobj)
 }
 #endif
 
+/* US 0x8006CB74: game_batch66.c and MrSapps/UnfilteredSyphon 8950f27 sound.c
+   (used with permission). Retail considers only the first four IDs. */
+#ifdef SF_PS1_MATCHING
+void sub_8006CB74(void *input, uint8_t *source)
+{
+    typedef struct {
+        uint32_t used;
+        const int16_t tracks[32];
+    } XaSelection;
+    extern int32_t rand(void);
+    extern void SysPlayXA(int32_t track, void *source, int32_t queue);
+    int32_t options[32];
+    int32_t count = 0;
+    uint32_t track = 0;
+    int32_t pick;
+    int16_t id = ((XaSelection *)input)->tracks[track];
+
+    while (id != -1) {
+        if (track >= 4)
+            break;
+        if (!(((XaSelection *)input)->used & (1u << track)))
+            options[count++] = track;
+        id = ((XaSelection *)input)->tracks[++track];
+    }
+    /* Each nonempty table resets as its last available entry is played. */
+    pick = rand() % count;
+    ((XaSelection *)input)->used |= 1u << options[pick];
+    SysPlayXA(((XaSelection *)input)->tracks[options[pick]], source, 0);
+    if (count == 1)
+        ((XaSelection *)input)->used = 0;
+}
+#endif
+
 /* 0x8006CC94: SysSoundPlayRandTimeLimitedGobjXA (demo SIPHON.MAP name; not in the prototype MAP, so the name rests on demo address-order alignment only). When no XA is playing and the table's interval has elapsed since its last play tick, plays a random line through sub_8006CB74 and records the next allowed tick. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
 void SysSoundPlayRandTimeLimitedGobjXA(void *table, void *gobj)

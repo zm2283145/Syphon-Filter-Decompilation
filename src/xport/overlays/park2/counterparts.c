@@ -27,7 +27,7 @@ void sf_Park2TriggerLinkedBlast(void *object, int32_t attacker)
     extern void sf_park2_blast_freeze(void *, int32_t);
     extern void CASRequestAction(int32_t, int32_t);
     extern void SysStopXA(void);
-    extern void SysSoundPlayRandTimeLimitedNoRepeatGobjXA(void *, void *);
+    extern void sub_8006CB74(void *, uint8_t *);
     Object *linked;
     int16_t linked_id = sf_park2_blast_objects_80115CCC[((Object *)object)->id].linked_id;
 
@@ -41,7 +41,7 @@ void sf_Park2TriggerLinkedBlast(void *object, int32_t attacker)
     CASRequestAction(linked_id, 14);
     if (!sf_park2_blast_mission_failed_80116B24)
         SysStopXA();
-    SysSoundPlayRandTimeLimitedNoRepeatGobjXA(D_PARK2_80148DFC, linked);
+    sub_8006CB74(D_PARK2_80148DFC, (uint8_t *)linked);
 }
 
 /* PARK2 0x80147630; indexed texture loop from MrSapps/UnfilteredSyphon 76bbd940. */
