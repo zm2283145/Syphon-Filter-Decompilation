@@ -114,6 +114,11 @@ four matrix and three translation self-copies, box snapshot and packed
 point view make these 2,204 bytes forced C. The scale row and translation
 reuse existing Data. The six NPC slots use the retail add/remove contract.
 
+`sub_80097F98` combines the team's `q9` nested face layout and `codex130b`
+corner writes with the existing `game_batch20.c` transport. The repeated
+offset local makes the 868 bytes forced C. The host transport and the
+three scratch views receive no additional credit.
+
 The MOVIE counterpart files use the same MrSapps/UnfilteredSyphon `8950f27`
 reference. `MovieOutCallback` continues Claude's retail draft at `0x8013DF00`.
 Its two empty compiler barriers keep the output-index read before the slice

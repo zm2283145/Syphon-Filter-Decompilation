@@ -9055,6 +9055,27 @@
       "size": 4,
       "access_width": 4,
       "identity_evidence": "Radar accumulator at GP+0xA24, read at 0x8003D6F0 and written at 0x8003D700; also referenced at 0x8003E084 and 0x8003E2AC. No Data credit."
+    },
+    {
+      "name": "sf_actor_face_scratch",
+      "address": "0x80121F98",
+      "size": 44,
+      "access_width": 4,
+      "identity_evidence": "Single linked face returned by sub_80097F98, with inline normal at +20 and four pointers at +28. Scratch view only."
+    },
+    {
+      "name": "sf_actor_face_vertices",
+      "address": "0x80121FC4",
+      "size": 32,
+      "access_width": 2,
+      "identity_evidence": "Four eight-byte point records linked from the face by sub_80097F98. Scratch view only."
+    },
+    {
+      "name": "sf_actor_face_flags",
+      "address": "0x80116850",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Byte cleared through the flags pointer at face +12 by sub_80097F98. Scratch view only."
     }
   ]
 }

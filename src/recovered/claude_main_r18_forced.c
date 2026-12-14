@@ -1818,4 +1818,85 @@ void sub_8003D100(void)
     }
     sub_8003BD80();
 }
+
+/* 0x80097F98: team q9 face layout and codex130b corner writes.
+ * FORCED: shaping_local offset is rebuilt before each vertex. The sole
+ * caller at 0x80096B8C already reads actor->classification; retail's
+ * later actor check does not make a null input valid. */
+void *sub_80097F98(void *input)
+{
+    typedef struct { int32_t x, y, z, pad; } Position;
+    typedef struct { int16_t x, y, z, pad; } Vertex;
+    typedef struct {
+        int32_t vertex_count;
+        uint8_t *flags;
+        Vertex *normal;
+        Vertex normal_storage;
+        Vertex *vertex[4];
+    } FacePoly;
+    typedef struct Face Face;
+    struct Face {
+        Face *previous, *next;
+        FacePoly poly;
+    };
+    typedef struct { uint8_t bytes[184]; int32_t floor_y; } Movement;
+    typedef struct {
+        Position position;
+        uint8_t bytes[392];
+        Movement *movement;
+    } ActorState;
+    typedef struct { uint32_t flags, unknown; uint8_t type; } ActorClass;
+    typedef struct { uint8_t bytes[40]; void *default_face; } ActorBounds;
+    typedef struct {
+        uint8_t bytes[8];
+        ActorBounds *bounds;
+        ActorState *state;
+        ActorClass *classification;
+    } Actor;
+    extern Face sf_actor_face_scratch[1];
+    extern Vertex sf_actor_face_vertices[][4];
+    extern uint8_t sf_actor_face_flags[];
+    Actor *actor = input;
+    uint8_t type = actor->classification->type;
+    Position origin;
+    int32_t offset[3];
+    int32_t i, n;
+
+    if ((type != 4 && (actor->classification->flags & 0x00810000u) != 0x00800000u) ||
+        type == 6 || !actor || !actor->state || !actor->state->movement)
+        return actor->bounds->default_face;
+
+    for (i = 0; i < 1; i++) {
+        sf_actor_face_scratch[i].poly.vertex_count = 4;
+        for (n = 0; n < 4; n++)
+            sf_actor_face_scratch[i].poly.vertex[n] = &sf_actor_face_vertices[i][n];
+        sf_actor_face_scratch[i].poly.normal = &sf_actor_face_scratch[i].poly.normal_storage;
+        sf_actor_face_scratch[i].poly.flags = &sf_actor_face_flags[i];
+        sf_actor_face_scratch[i].poly.normal->pad = 0;
+        *sf_actor_face_scratch[i].poly.flags = 0;
+        if (i - 1 >= 0)
+            sf_actor_face_scratch[i].previous = &sf_actor_face_scratch[i - 1];
+        else
+            sf_actor_face_scratch[i].previous = 0;
+        sf_actor_face_scratch[i].next = i + 1 < 1 ? &sf_actor_face_scratch[i + 1] : 0;
+    }
+    origin = actor->state->position;
+    origin.y = actor->state->movement->floor_y;
+
+#define SF_FACE_CORNER(index, dx, dz) \
+    offset[0] = (dx); offset[1] = 0; offset[2] = (dz); \
+    sf_actor_face_scratch[0].poly.vertex[index]->x = (uint32_t)origin.x + offset[0]; \
+    sf_actor_face_scratch[0].poly.vertex[index]->y = origin.y + offset[1]; \
+    sf_actor_face_scratch[0].poly.vertex[index]->z = (uint32_t)origin.z + offset[2]
+    SF_FACE_CORNER(0, -256, -256);
+    SF_FACE_CORNER(1, -256, 256);
+    SF_FACE_CORNER(2, 256, 256);
+    SF_FACE_CORNER(3, 256, -256);
+#undef SF_FACE_CORNER
+
+    sf_actor_face_scratch[0].poly.normal->x = 0;
+    sf_actor_face_scratch[0].poly.normal->y = 4096;
+    sf_actor_face_scratch[0].poly.normal->z = 0;
+    return sf_actor_face_scratch;
+}
 #endif
