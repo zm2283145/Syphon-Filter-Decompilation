@@ -9195,6 +9195,34 @@
       "size": 56,
       "access_width": 4,
       "identity_evidence": "InterfaceSetup: Two 28-byte triangles immediately following the 26 quads. Access view only."
+    },
+    {
+      "name": "SfTaserSagAmp",
+      "address": "0x801166B0",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "ParticleUpdateTaser: sag amplitude initialized to twice the segment count. Access only."
+    },
+    {
+      "name": "SfTaserSwingAmp",
+      "address": "0x801166B4",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "ParticleUpdateTaser: signed swing amplitude reset during extension. Access only."
+    },
+    {
+      "name": "SfTaserWavePhase",
+      "address": "0x801166B8",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "ParticleUpdateTaser: accumulated sine phase advanced from the segment count. Access only."
+    },
+    {
+      "name": "SfTaserSagStart",
+      "address": "0x80116738",
+      "size": 2,
+      "access_width": 2,
+      "identity_evidence": "ParticleUpdateTaser: halfword snapshot of the initial sag amplitude. Access only."
     }
   ]
 }

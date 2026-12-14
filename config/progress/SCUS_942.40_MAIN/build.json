@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "8e89ae9741d0e84aa04d954d7b31c064700ecd4bd899011058f35535f4b1423f",
+  "source_digest": "f13eff335827d0180d48c83856ad09ae0961801a5759771fddf6a95f779084d7",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -25875,12 +25875,36 @@
       "compiled_size": 2464,
       "compiled_sha256": "e3de2029fe8eacf65a1f5aeb973bcaba19c154a522b148bfe25c464dc8f52d2c",
       "exact": true
+    },
+    {
+      "name": "ParticleUpdateTaser",
+      "source_path": "src/recovered/particle_update_line.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "address": "0x8004D5C4",
+      "target_size": 3116,
+      "compiled_size": 3116,
+      "compiled_sha256": "1b1d25ef488708c9f3b516efc398a8358009ff06a3a752ffe79a608fe2c97edc",
+      "exact": true,
+      "rodata": {
+        "address": "0x80011F60",
+        "target_size": 16,
+        "compiled_address": "0x80011F60",
+        "compiled_size": 16,
+        "compiled_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+        "exact": true
+      }
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "8e89ae9741d0e84aa04d954d7b31c064700ecd4bd899011058f35535f4b1423f",
+    "source_digest": "f13eff335827d0180d48c83856ad09ae0961801a5759771fddf6a95f779084d7",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

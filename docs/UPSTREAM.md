@@ -143,6 +143,15 @@ three is disclosed as forced C. Only the US PS1 provider is credited; the
 2,700-byte prototype at `0x800D43B4` differs. The host adapter, caller and
 scale helper retain their existing ownership.
 
+`ParticleUpdateTaser` (US `0x8004D5C4`, 3,116 bytes) adapts Claude's
+`put15` draft and MrSapps/UnfilteredSyphon `8950f27`
+`src/main/particle.c:ParticleUpdateTaser` with permission. The US line
+update shares the tick sample with brightness, reuses the wave and color
+locals for projected depth, and keeps the signed group bias separate.
+Those shaping locals, far and promoted argument aliases and runtime
+offsets are reported as forced C. The 16-byte zero vector at `0x80011F60`
+is already owned by MAIN Data; the function adds Code only.
+
 `sub_80079AFC` (US GobjCollideLoop, 2,464 bytes) adapts the team's
 `src/xport/game_batch4.c` and, with permission, MrSapps/UnfilteredSyphon
 `8950f27` `src/main/gtegeo.c:GobjCollideLoop`. US uses projection 50,
