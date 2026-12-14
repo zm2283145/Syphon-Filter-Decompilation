@@ -430,6 +430,20 @@ static inline int32_t SfRdXYAdd(int32_t xy, int32_t d)
     return pt.w;
 }
 
+/* FORCED: InterfaceSetup's inlined origin leaves 16 frame bytes, not
+   the eight used by SfRdRadarXY (UnfilteredSyphon iRadarOrigin). */
+static inline int32_t SfRdRadarOrigin(void)
+{
+    SfRdPointW pt, center;
+    pt.w = 0;
+    center.w = 0x50FF67;
+    SfRdPointAdd(&pt, &center);
+    {
+        uint8_t unused[16];
+    }
+    return pt.w;
+}
+
 static __inline int32_t SfRdRadarXY(int32_t xy)
 {
     SfRdPointW pt;

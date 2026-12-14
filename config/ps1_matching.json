@@ -18624,6 +18624,24 @@
       "forced_match": [
         "shaping_local"
       ]
+    },
+    {
+      "name": "InterfaceSetup",
+      "address": "0x8003B320",
+      "size": 2656,
+      "target_sha256": "e527a1c358739afa8fa101c3d9f41ce9ac9f21d547cc407c3cfc7684ed3bf4ae",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-la",
+        "--absolute-externs=SfInterfaceCameraOrigin,SfInterfaceCameraView,SfInterfaceBackdrop,SfInterfaceChasePolyB,SfWeaponRoundsText,SfWeaponRoundsFormat,SfWeaponRoundsBlank,SfRadarTextSprites,SfInterfaceBoxPolys,SfInterfaceBoxColors,SfMeterOrigins,SfSniperBarPolys,SfSniperArrowPolys,sf_ui_descriptions,SfWeaponIconMultis,SfInterfaceChasePointer,mBombPosition,SfRadarFramePolys,SfRadarCenterPoly,SfRadarLinePolys,SfRadarBlipPolys,SfRadarLinePolysB,SfRadarNpcBlipPolys,SfRadarNpcIds,SfRadarNpcArrowPolys,SfRadarNpcWords,SfRadarPlayerPoly,SfInterfaceChasePoly,SfCountdownText,SfRadarLinePolysC,SfTargetCursorPolys,gMultiTextures,SfHealthMeterRect,SfHealthMeterClut"
+      ],
+      "forced_match": [
+        "offset_arithmetic",
+        "shaping_local",
+        "block_barrier"
+      ]
     }
   ],
   "external_functions": [

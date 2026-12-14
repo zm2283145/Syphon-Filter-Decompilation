@@ -119,6 +119,14 @@ corner writes with the existing `game_batch20.c` transport. The repeated
 offset local makes the 868 bytes forced C. The host transport and the
 three scratch views receive no additional credit.
 
+`InterfaceSetup` adapts Claude's `v57z4` and MrSapps/UnfilteredSyphon
+`8950f27`, `src/main/interface.c:InterfaceSetup` and `iRadarOrigin`.
+INIT calls the US routine at `0x8003B320`. Separate icon byte offsets,
+the origin helper's 16-byte frame block, depth pointer expressions and
+loop locals make its 2,656 bytes forced C. The setup views include the
+same meter origins, slide coordinates and zoom bars used by the update
+routines; no overlapping storage receives additional Data credit.
+
 The MOVIE counterpart files use the same MrSapps/UnfilteredSyphon `8950f27`
 reference. `MovieOutCallback` continues Claude's retail draft at `0x8013DF00`.
 Its two empty compiler barriers keep the output-index read before the slice

@@ -9076,6 +9076,90 @@
       "size": 1,
       "access_width": 1,
       "identity_evidence": "Byte cleared through the flags pointer at face +12 by sub_80097F98. Scratch view only."
+    },
+    {
+      "name": "SfInterfaceCameraOrigin",
+      "address": "0x80011CA8",
+      "size": 16,
+      "access_width": 4,
+      "identity_evidence": "InterfaceSetup: D_80011CA8 copied into the position passed to sub_800CB250. Access view only."
+    },
+    {
+      "name": "SfInterfaceCameraView",
+      "address": "0x80115F58",
+      "size": 8,
+      "access_width": 2,
+      "identity_evidence": "InterfaceSetup: D_80115F58 passed as the camera view to sub_800CB250. Access view only."
+    },
+    {
+      "name": "SfInterfaceBackdrop",
+      "address": "0x8011B360",
+      "size": 44,
+      "access_width": 4,
+      "identity_evidence": "InterfaceSetup: 44-byte sprite copied from sprite zero, resized and added to the interface window. Access view only."
+    },
+    {
+      "name": "SfInterfaceChasePolyB",
+      "address": "0x8011B33C",
+      "size": 36,
+      "access_width": 4,
+      "identity_evidence": "InterfaceSetup: Second 36-byte triangle at the end of SfInterfaceChasePoly; first word also within the SfInterfaceChasePointer access span. Access view only."
+    },
+    {
+      "name": "SfWeaponRoundsText",
+      "address": "0x8011BED0",
+      "size": 264,
+      "access_width": 4,
+      "identity_evidence": "InterfaceSetup: Six 44-byte text sprites initialized by sub_800848D4. Access view only."
+    },
+    {
+      "name": "SfWeaponRoundsFormat",
+      "address": "0x80115F60",
+      "size": 8,
+      "access_width": 1,
+      "identity_evidence": "InterfaceSetup: Initial six-character text at D_80115F60. Access view only."
+    },
+    {
+      "name": "SfWeaponRoundsBlank",
+      "address": "0x80115F04",
+      "size": 4,
+      "access_width": 1,
+      "identity_evidence": "InterfaceSetup: Empty replacement string at D_80115F04. Access view only."
+    },
+    {
+      "name": "SfRadarTextSprites",
+      "address": "0x8011B530",
+      "size": 836,
+      "access_width": 4,
+      "identity_evidence": "InterfaceSetup: 19 text sprites initialized by sub_800848D4. The SfInterfaceSlideRows span extends 16 bytes into this view. Access view only."
+    },
+    {
+      "name": "SfInterfaceBoxPolys",
+      "address": "0x8011B4A0",
+      "size": 144,
+      "access_width": 4,
+      "identity_evidence": "InterfaceSetup: Four 36-byte meter polygons. SfInterfaceSlideRows addresses their coordinates at +16. Access view only."
+    },
+    {
+      "name": "SfInterfaceBoxColors",
+      "address": "0x80011B68",
+      "size": 16,
+      "access_width": 4,
+      "identity_evidence": "InterfaceSetup: Four meter colors within D_80011B38 before SfMeterOrigins. Access view only."
+    },
+    {
+      "name": "SfSniperBarPolys",
+      "address": "0x8011C498",
+      "size": 936,
+      "access_width": 4,
+      "identity_evidence": "InterfaceSetup: 26 36-byte quads; SfSniperZoomBars starts at quad eight. Access view only."
+    },
+    {
+      "name": "SfSniperArrowPolys",
+      "address": "0x8011C840",
+      "size": 56,
+      "access_width": 4,
+      "identity_evidence": "InterfaceSetup: Two 28-byte triangles immediately following the 26 quads. Access view only."
     }
   ]
 }

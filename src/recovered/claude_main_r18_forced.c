@@ -1899,4 +1899,271 @@ void *sub_80097F98(void *input)
     sf_actor_face_scratch[0].poly.normal->z = 0;
     return sf_actor_face_scratch;
 }
+
+/* 0x8003B320: Claude v57z4 and MrSapps/UnfilteredSyphon 8950f27
+ * interface.c. FORCED: offset_arithmetic for the two icon strides,
+ * shaping_local sprite/count and none, depth pointer expressions and
+ * the 16-byte origin helper block (block_barrier). */
+void InterfaceSetup(void)
+{
+    typedef struct SfIsVec { int32_t x; int32_t y; int32_t z; int32_t pad; } SfIsVec;
+    typedef struct SfIsSprite { uint32_t w0; uint32_t w4; uint16_t w; uint16_t h; uint32_t w12; uint32_t w16; uint8_t r; uint8_t g; uint8_t b; uint8_t w23; uint32_t w24; uint32_t w28; uint32_t w32; uint32_t mode; uint32_t flags; } SfIsSprite;
+    typedef struct SfIsTag { uint32_t addr; uint8_t r; uint8_t g; uint8_t b; uint8_t code; } SfIsTag;
+    typedef struct SfIsF4 { uint32_t link; int32_t depth; SfIsTag tag; int32_t xy[4]; uint32_t pad; } SfIsF4;
+    typedef struct SfIsF3 { uint32_t link; int32_t depth; SfIsTag tag; int32_t xy[3]; } SfIsF3;
+    typedef struct SfIsG3 { uint32_t link; int32_t depth; SfIsTag tag; int32_t xy0; int32_t c1; int32_t xy1; int32_t c2; int32_t xy2; } SfIsG3;
+    typedef struct SfIsG4 { uint32_t link; int32_t depth; SfIsTag tag; int32_t xy0; int32_t c1; int32_t xy1; int32_t c2; int32_t xy2; int32_t c3; int32_t xy3; uint32_t pad; } SfIsG4;
+    typedef struct SfIsLine { uint32_t link; int32_t depth; SfIsTag tag; int32_t xy[2]; } SfIsLine;
+    typedef struct SfIsMulti { uint32_t w[3]; } SfIsMulti;
+    typedef struct SfIsPoint { int16_t x; int16_t y; } SfIsPoint;
+    extern const SfIsVec SfInterfaceCameraOrigin;
+    extern uint8_t SfInterfaceCameraView[];
+    extern SfIsSprite SfInterfaceBackdrop;
+    extern SfIsG3 SfInterfaceChasePolyB;
+    extern uint8_t SfWeaponRoundsText[];
+    extern char SfWeaponRoundsFormat[];
+    extern char SfWeaponRoundsBlank[];
+    extern uint8_t SfRadarTextSprites[];
+    extern SfIsF4 SfInterfaceBoxPolys[];
+    extern const int32_t SfInterfaceBoxColors[];
+    extern const SfIsPoint SfMeterOrigins[];
+    extern SfIsF4 SfSniperBarPolys[];
+    extern SfIsF3 SfSniperArrowPolys[];
+    extern SfIsMulti SfWeaponIconMultis[];
+    extern SfIsVec SfInterfaceChasePointer;
+    extern SfIsVec mBombPosition;
+    extern SfIsF4 SfRadarFramePolys[];
+    extern SfIsG3 SfRadarCenterPoly;
+    extern SfIsLine SfRadarLinePolys[];
+    extern SfIsF4 SfRadarBlipPolys[];
+    extern SfIsLine SfRadarLinePolysB[];
+    extern SfIsF4 SfRadarNpcBlipPolys[];
+    extern int16_t SfRadarNpcIds[];
+    extern SfIsG4 SfRadarNpcArrowPolys[];
+    extern int32_t SfRadarNpcWords[];
+    extern SfIsF4 SfRadarPlayerPoly;
+    extern SfIsG3 SfInterfaceChasePoly;
+    extern char SfCountdownText[];
+    extern SfIsLine SfRadarLinePolysC[];
+    extern SfIsLine SfTargetCursorPolys[];
+    extern long gMultiTextures[];
+    extern int16_t SfHealthMeterRect[];
+    extern int16_t SfHealthMeterClut[];
+    extern int32_t SfViralRadarOn;
+    extern void *gInterfaceWindow;
+    extern int32_t SfRadarLineColor;
+    extern int32_t SfRadarPolyColor;
+    extern int32_t SfTargetCursorActive;
+    extern int32_t SfCountdownTimer;
+    extern int32_t SfCountdownStep;
+    extern int32_t SfWeaponShownWeapon;
+    extern uint16_t SfWeaponRoundsStringId;
+    extern uint16_t SfCountdownTextId;
+    extern uint16_t SfRadarTextIds[3];
+    extern uint8_t SfInterfaceAnimating;
+    extern int32_t SfWeaponSelectHoldCount;
+    extern void isGetResolution(uint16_t *w, uint16_t *h) __asm__("EGSDeviceGraphicsGetResolution");
+    extern void isCameraCreate(int32_t a, const SfIsVec *pos, int32_t b, void *view, int32_t c, int32_t d, int32_t e, void **out) __asm__("sub_800CB250");
+    extern SfIsSprite *isSpriteGet(uint32_t id) __asm__("sf_ui_sprite_get");
+    extern void isSuperSetXY(SfIsSprite *s, int32_t n, int32_t x, int32_t y) __asm__("SpriteSuperSetXY");
+    extern void isMultiCreate(SfIsMulti *m, int32_t n, SfIsSprite *s) __asm__("sf_ui_multi_create");
+    extern void isTransparency(SfIsSprite *s, int32_t mode) __asm__("EGSTextureSetSpriteTransparency");
+    extern void isAddSprite(void *win, SfIsSprite *s) __asm__("EGSDisplayAddSprite");
+    extern void isAddPoly(void *win, void *p) __asm__("EGSDisplayAddPoly");
+    extern void isLineF(void *p, int32_t c, int32_t xy0, int32_t xy1) __asm__("EGSDisplayBuildLineF");
+    extern void isPoly3F(void *p, int32_t c, int32_t xy0, int32_t xy1, int32_t xy2) __asm__("EGSDisplayBuildPoly3F");
+    extern void isPoly4F(void *p, int32_t c, int32_t xy0, int32_t xy1, int32_t xy2, int32_t xy3) __asm__("EGSDisplayBuildPoly4F");
+    extern void isPoly3G(void *p, int32_t c0, int32_t xy0, int32_t xy1, int32_t xy2, int32_t c1, int32_t c2) __asm__("EGSDisplayBuildPoly3G");
+    extern void isPoly4G(void *p, int32_t c0, int32_t xy0, int32_t xy1, int32_t xy2, int32_t xy3, int32_t r, int32_t g, int32_t b) __asm__("EGSDisplayBuildPoly4G");
+    extern void isSniperInit(void) __asm__("sub_8002F568");
+    extern void isSpriteInitTemporary(void) __asm__("SpriteInitTemporary");
+    extern void isTextInit(void *sprites, int32_t n) __asm__("sub_800848D4");
+    extern uint16_t isTextAdd(char *fmt, void *sprites, int32_t x, int32_t y) __asm__("TextAddPersistentString");
+    extern uint16_t isTextReplace(uint16_t id, char *text) __asm__("TextReplaceString");
+    extern void isTextIntensity(uint16_t id, int32_t r, int32_t g, int32_t b) __asm__("TextSetStringIntensity");
+    extern void isSetMode(int32_t mode) __asm__("InterfaceSetMode");
+    extern void isRadarColors(int32_t poly, int32_t line, int32_t text) __asm__("InterfaceRadarSetColors");
+    extern void isSetNpcCallback(void *cb) __asm__("InterfaceSetAddLevelSpecificNPCCallback");
+    extern void isSetRadarRadius(int32_t r) __asm__("InterfaceSetRadarWorldRadius");
+    extern void isPost(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h) __asm__("SysPostMessage");
+    extern void isLoadImage(int16_t *rect, int16_t *pixels) __asm__("LoadImage");
+#define SF_IS_OFF 0x04000400
+#define SF_IS_SEMI(t) ((t)->code |= 2)
+    SfIsVec pos;
+    uint16_t w;
+    uint16_t h;
+    int32_t i, off, multi;
+    int32_t j;
+    int32_t n;
+    SfIsSprite *spr;
+
+    pos = SfInterfaceCameraOrigin;
+    SfViralRadarOn = 0;
+    SfInterfaceChasePointer.x = 0;
+    SfInterfaceChasePointer.y = 0;
+    SfInterfaceChasePointer.z = 0;
+    mBombPosition.x = 0;
+    mBombPosition.y = 0;
+    mBombPosition.z = 0;
+    isGetResolution(&w, &h);
+    isCameraCreate(0, &pos, 1, SfInterfaceCameraView, 3, 3, 300, &gInterfaceWindow);
+    ((uint16_t *)gInterfaceWindow)[3] |= 1;
+    for (i = 1, multi = sizeof(SfIsMulti), off = sizeof(SfUiDescription); i < 23;
+         multi += sizeof(SfIsMulti), i++, off += sizeof(SfUiDescription)) {
+        const SfUiDescription *def;
+        int32_t k;
+
+        def = (const SfUiDescription *)((uint8_t *)sf_ui_descriptions + off);
+        spr = isSpriteGet(def->sprite_id);
+        n = def->count;
+        isSuperSetXY(spr, n, 400, 400);
+        isMultiCreate((SfIsMulti *)((uint8_t *)SfWeaponIconMultis + multi), n, spr);
+        k = 0;
+        if (n != 0) {
+            SfIsSprite *s = spr;
+            int32_t c = n;
+            do {
+                s[k].mode = 0;
+                s[k].flags = 0;
+            } while (++k < c);
+        }
+    }
+    {
+        SfIsSprite *bg = &SfInterfaceBackdrop;
+
+        *bg = *isSpriteGet(0);
+        bg->mode = 7;
+        isTransparency(bg, 1);
+        isAddSprite(gInterfaceWindow, bg);
+        bg->h = 1;
+        bg->w = 1;
+    }
+    for (i = 0; i < 2; i++) {
+        isPoly4F(&SfRadarFramePolys[i], 0x503028, SF_IS_OFF, SF_IS_OFF, SF_IS_OFF, SF_IS_OFF);
+        (&SfRadarFramePolys[i])->depth = 3;
+        SF_IS_SEMI(&SfRadarFramePolys[i].tag);
+        SfRadarFramePolys[i].link = 0;
+    }
+    isPoly3G(&SfRadarCenterPoly, 0, 0x50FF67, SF_IS_OFF, SF_IS_OFF, 0x503028, 0x503028);
+    SfRadarCenterPoly.depth = 4;
+    SfRadarCenterPoly.link = 0;
+    SF_IS_SEMI(&SfRadarCenterPoly.tag);
+    for (i = 0; i < 5; i++) {
+        isLineF(&SfRadarLinePolys[i], 0xE77E6B, SF_IS_OFF, SF_IS_OFF);
+        (&SfRadarLinePolys[i])->depth = 2;
+        SF_IS_SEMI(&SfRadarLinePolys[i].tag);
+        SfRadarLinePolys[i].link = 0;
+    }
+    for (i = 0; i < 2; i++) {
+        isPoly4F(&SfRadarBlipPolys[i], 0xE77E6B, SF_IS_OFF, SF_IS_OFF, SF_IS_OFF, SF_IS_OFF);
+        SfRadarBlipPolys[i].link = 0;
+        SF_IS_SEMI(&SfRadarBlipPolys[i].tag);
+    }
+    SfRadarLineColor = 0xE77E6B;
+    SfRadarPolyColor = 0x503028;
+    for (i = 0; i < 4; i++) {
+        isLineF(&SfRadarLinePolysB[i], 0xE77E6B, SF_IS_OFF, SF_IS_OFF);
+        (&SfRadarLinePolysB[i])->depth = 2;
+        SF_IS_SEMI(&SfRadarLinePolysB[i].tag);
+        SfRadarLinePolysB[i].link = 0;
+    }
+    for (i = 0; i < 6; i++) {
+        isPoly4F(&SfRadarNpcBlipPolys[i], 0, SF_IS_OFF, SF_IS_OFF, SF_IS_OFF, SF_IS_OFF);
+        SfRadarNpcBlipPolys[i].link = 0;
+        SfRadarNpcIds[i] = -1;
+        isPoly4G(&SfRadarNpcArrowPolys[i], 0x400040, 0, 0, 0, 0, 255, 255, 255);
+        (&SfRadarNpcArrowPolys[i])->depth = 3;
+        SF_IS_SEMI(&SfRadarNpcArrowPolys[i].tag);
+        SfRadarNpcArrowPolys[i].link = 0;
+        SfRadarNpcWords[i] = 0;
+    }
+    isPoly4F(&SfRadarPlayerPoly, 0xFFFFFF, SF_IS_OFF, SF_IS_OFF, SF_IS_OFF, SF_IS_OFF);
+    SfRadarPlayerPoly.depth = 1;
+    SfRadarPlayerPoly.link = 0;
+    isPoly3G(&SfInterfaceChasePoly, 0xFEC4C4, SfRdRadarOrigin(), 0, 0, 0x75583E, 0x75583E);
+
+    SfInterfaceChasePoly.link = 0;
+    isPoly3G(&SfInterfaceChasePolyB, 0xFEC4C4, 0, 0, 0, 0x75583E, 0x75583E);
+    SfInterfaceChasePolyB.link = 0;
+    SfTargetCursorActive = 0;
+    isSniperInit();
+    isSpriteInitTemporary();
+    SfCountdownTimer = 0x7FFFFFFF;
+    SfCountdownStep = 0x7FFFFFFF;
+    SfWeaponShownWeapon = 0;
+    isTextInit(SfWeaponRoundsText, 6);
+    SfWeaponRoundsStringId = isTextAdd(SfWeaponRoundsFormat, SfWeaponRoundsText, 400, 400);
+    SfWeaponRoundsStringId = isTextReplace(SfWeaponRoundsStringId, SfWeaponRoundsBlank);
+    isTextIntensity(SfWeaponRoundsStringId, 208, 208, 208);
+    SfCountdownTextId = 0xFFFF;
+    isTextInit(SfCountdownText, 8);
+    isTextInit(SfRadarTextSprites, 19);
+    SfRadarTextIds[0] = 0xFFFF;
+    SfRadarTextIds[1] = 0xFFFF;
+    SfRadarTextIds[2] = 0xFFFF;
+    for (i = 0; i < 4; i++) {
+        const SfIsPoint *pt = &SfMeterOrigins[i];
+        int32_t top = (uint16_t)pt->x | ((uint32_t)pt->y << 16);
+        int32_t bottom = (uint16_t)pt->x | ((uint32_t)(pt->y + 4) << 16);
+
+        isPoly4F(&SfInterfaceBoxPolys[i], SfInterfaceBoxColors[i], top, top, bottom, bottom);
+        SF_IS_SEMI(&SfInterfaceBoxPolys[i].tag);
+        (&SfInterfaceBoxPolys[i])->depth = 1;
+        SfInterfaceBoxPolys[i].link = 0;
+        isAddPoly(gInterfaceWindow, &SfInterfaceBoxPolys[i]);
+        if (i > 0) {
+            for (j = 0; j < 2; j++) {
+                int32_t k = (i - 1) * 2 + j;
+                SfIsLine *line = &SfRadarLinePolysC[k];
+
+                isLineF(line, 0xE77E6B, SF_IS_OFF, SF_IS_OFF);
+                /* Retail clears the outer index, not the line just built. */
+                SfRadarLinePolysC[i].link = 0;
+                isAddPoly(gInterfaceWindow, line);
+                SF_IS_SEMI(&SfRadarLinePolysC[k].tag);
+                line->depth = 0;
+            }
+        }
+    }
+    for (i = 0; i < 36; i++) {
+        isLineF(&SfTargetCursorPolys[i], 0x106010, SF_IS_OFF, SF_IS_OFF);
+        SF_IS_SEMI(&SfTargetCursorPolys[i].tag);
+        SfTargetCursorPolys[i].link = 0;
+    }
+    for (i = 0; i < 26; i++) {
+        isPoly4F(&SfSniperBarPolys[i], 0x40FF40, 0, 0, 0, 0);
+        SfSniperBarPolys[i].link = 0;
+    }
+    for (i = 0; i < 2; i++) {
+        isPoly3F(&SfSniperArrowPolys[i], 0x106010, 0, 0, 0);
+        SfSniperArrowPolys[i].link = 0;
+    }
+    for (i = 45; i < 59; i++) {
+        SfIsSprite *spr = isSpriteGet(i);
+
+        isTransparency(isSpriteGet(i), 1);
+        spr->b = 64;
+        spr->g = 64;
+        spr->r = 64;
+        spr->flags = 0;
+    }
+    sf_ui_direction_first = 0;
+    sf_ui_direction_second = (SfUiDirectionSprite *)isSpriteGet(51);
+    isSetMode(0);
+    SfInterfaceAnimating = 1;
+    {
+        int32_t none = -1;
+        for (i = 7; i >= 0; i--) {
+            gMultiTextures[i + 73] = none;
+        }
+    }
+    isRadarColors(0x503028, 0xE77E6B, 0xD0D0D0);
+    SfWeaponSelectHoldCount = -5;
+    isSetNpcCallback(0);
+    isSetRadarRadius(60);
+    isPost(14, 4, 0xFFFE, 0xFFFE, 0, 0, 0, 0);
+    isLoadImage(SfHealthMeterRect, SfHealthMeterClut);
+#undef SF_IS_OFF
+#undef SF_IS_SEMI
+}
 #endif
