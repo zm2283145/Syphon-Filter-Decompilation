@@ -8922,6 +8922,76 @@
       "size": 16,
       "access_width": 4,
       "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart (npc.c static movement direction of NPCIQEveryFrame). Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfHmdOverflowText",
+      "address": "0x80116554",
+      "size": 7,
+      "access_width": 1,
+      "identity_evidence": "Authored name; 7-byte message copied into gErrorString by SortHMDs (sub_800D0058) when an infrared image overflows 8000 bytes",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_8011654C",
+      "address": "0x8011654C",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; count of point-source candidate objects collected by SortHMDs (sub_800D0058)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_8012D724",
+      "address": "0x8012D724",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; sniper-mode sort list head used by SortHMDs (sub_800D0058) instead of the passed list (SF3 contactList)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfByte_80116550",
+      "address": "0x80116550",
+      "size": 1,
+      "access_width": 1,
+      "identity_evidence": "Authored name; request flag that makes SortHMDs (sub_800D0058) call InitImages and clears it",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116528",
+      "address": "0x80116528",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; on-screen depth of the self object stored by SortHMDs (sub_800D0058)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116530",
+      "address": "0x80116530",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; fog/near brightening amount (1536 default) set per object by SortHMDs (sub_800D0058)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_8011652C",
+      "address": "0x8011652C",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Authored name; infrared image packet limit (base + 8000) set by SortHMDs (sub_800D0058)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_8010E01C",
+      "address": "0x8010E01C",
+      "size": 16,
+      "identity_evidence": "Authored name; flat light vector passed to GsSetFlatLight(1) for non-self HMD models by SortHMDs (sub_800D0058)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfData_8012FCA8",
+      "address": "0x8012FCA8",
+      "size": 24,
+      "identity_evidence": "Authored name; point-source candidate object list (up to six) filled by SortHMDs (sub_800D0058)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     }
   ]
 }

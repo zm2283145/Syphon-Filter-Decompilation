@@ -329,3 +329,281 @@ void sub_8005DE18(uint8_t *gobj)
 #undef IQ_MODEL_TYPE
 }
 #endif
+
+/* 0x800D0058: SortHMDs (prototype egshmd.c; SF1 game_batch9.c and SF3 SortHMDs).
+ * FORCED: scratch_call_asm, load_delay_asm and four shaping_local constructs noted below.
+ * Retail restores sp at 0x800D0B7C; the other two DoSortHMD arms jump to the nop at 0x800D0B80.
+ * The point-source slot at +8 holds the object pointer used for the self comparison. */
+#ifdef SF_PS1_MATCHING
+void sub_800D0058(SfHmdCamera *camera, SfHmdList *list, int otIndex)
+{
+    extern uint32_t sfH_gTerrainFog __asm__("gTerrainFog");
+    extern int32_t gFogFlag;
+    extern SfHmdSniffer *sfH_gSnifferAnim __asm__("gSnifferAnim");
+    extern uint16_t SfStreamFlags;
+    extern int32_t SfWord_8011654C;
+    extern void *gHMDDLA;
+    extern uint8_t gDLA_none[];
+    extern int32_t gInfraredColor;
+    extern int32_t SfWord_80116540;
+    extern SfHmdList *SfWord_8012D724;
+    extern uint8_t SfByte_80116550;
+    extern int32_t sfH_gImagePtr __asm__("gImagePtr");
+    extern SfHmdImage sfH_gImages[] __asm__("gImages");
+    extern int32_t SfWord_80116528;
+    extern int32_t SfWord_80116530;
+    extern uint8_t *SfWord_8011652C;
+    extern int16_t gCurrentDrawBuffer;
+    extern SfHmdOT sfH_hmdOtbl[] __asm__("hmdOtbl");
+    extern SfHmdOT sfH_gOtbl[] __asm__("gOtbl");
+    extern uint8_t *GsOUT_PACKET_P;
+    extern uint32_t *sfH_gInfraredModel __asm__("gInfraredModel");
+    extern char sfH_SfEgshmdSourceFile[] __asm__("SfEgshmdSourceFile");
+    extern uint8_t SfData_8010E01C[];
+    extern uint8_t gPCGouraudLight[];
+    extern SfHmdText SfHmdOverflowText;
+    extern SfHmdText sfHmdError_ __asm__("gErrorString");
+    extern SfHmdObj *SfData_8012FCA8[];
+    extern int32_t sfH_gPointSourceCount __asm__("gPointSourceCount");
+    extern SfHmdPointSource gPointSourceArray[];
+    extern void InitImages(void);
+    extern void EGSDisplaySetupGTE(void *matrix);
+    extern void sfH_EGSDisplayAnimateHMD(SfHmdObj *obj) __asm__("EGSDisplayAnimateHMD");
+    extern int EGSDisplayOnScreen(int range, int limit);
+    extern int sfH_sub_800D0028(SfHmdObj *obj) __asm__("sub_800D0028");
+    extern void sfH_GsClearOt(int offset, int point, SfHmdOT *ot) __asm__("GsClearOt");
+    extern void sfH_sf_ui_assert(int a, int b, char *file, int line) __asm__("sf_ui_assert");
+    extern void GsSetFlatLight(int id, void *light);
+    extern void sfH_DoSortHMD(uint32_t *hmd, int key, uint32_t *ot, SfHmdObj *obj) __asm__("DoSortHMD");
+    extern void GsSortOt(SfHmdOT *src, SfHmdOT *dst);
+    SfHmdObj *objs[6];
+    int16_t depths[8];
+    SfHmdObj *self;
+    int k;
+    int n;
+    int sniper;
+    int fogStart;
+    int start;
+    int far;
+    int range;
+    int fogOn;
+    uint8_t *scrim;
+    uint8_t infrared;
+    uint8_t targetLight;
+    SfHmdInfo *tgt;
+    SfHmdImage *image;
+    uint32_t *hmd;
+    int16_t sortOffset;
+    uint8_t isTgt;
+    uint8_t isSelf;
+    uint32_t fog;
+    int index;
+    int falloff;
+
+    fog = sfH_gTerrainFog;
+    fogStart = fog & 0xFFFF;
+    self = gPointSourceArray[0].active;
+    n = 0;
+    start = fogStart;
+    sniper = camera->sniper;
+    k = 0;
+    if (sniper)
+        start = fogStart + (fogStart >> 3);
+    falloff = ((int)fog >> 16) - 1; /* FORCED: shaping_local - single-use falloff temporary (inline shift count: 4096 constant scheduled first, r18r01) */
+    far = start + ((4096 - start) >> falloff);
+    range = far - start;
+    fogOn = gFogFlag;
+    scrim = 0;
+    infrared = 0;
+    targetLight = 0;
+    image = 0;
+    index = 0; /* FORCED: shaping_local - dead init of the function-scope index keeps 'index = gImagePtr' a copy (move a0,v0); without it 3376 B (r18r02) */
+    tgt = sfH_gSnifferAnim->info;
+    if (!sniper && (SfStreamFlags & 1))
+        return;
+    SfWord_8011654C = 0;
+    gHMDDLA = gDLA_none;
+    if (camera->flags & 0x10) {
+        if (gInfraredColor != SfWord_80116540)
+            infrared = 1;
+        else
+            targetLight = 1;
+    }
+    if (list && camera->sniper)
+        list = SfWord_8012D724;
+    if (SfByte_80116550) {
+        SfByte_80116550 = 0;
+        InitImages();
+    }
+    if (camera->flags & 0x10) {
+        index = sfH_gImagePtr++;
+        if (sfH_gImagePtr == 5)
+            sfH_gImagePtr = 0;
+        image = &sfH_gImages[index];
+        image->count = 0;
+    }
+    for (; list; list = list->next) {
+        SfHmdObj *obj = list->obj;
+        uint8_t isTarget = 0;
+        uint32_t flags;
+
+        if (targetLight)
+            isTarget = obj->info == tgt;
+        flags = obj->info->flags;
+        if ((flags & 0x400000) && obj->p24 && obj->p36 && (!(obj->flags8 & 8) || isTarget) && (!(flags & 0x2000000) || isTarget)) {
+            int16_t d;
+            int dist = 4500;
+
+            if (obj->flags10 & 0x40)
+                dist = 20000;
+            EGSDisplaySetupGTE(obj->matrix);
+            if (!isTarget)
+                sfH_EGSDisplayAnimateHMD(obj);
+            d = EGSDisplayOnScreen(dist, 240);
+            if (d >= 1001 && !sniper)
+                d = EGSDisplayOnScreen(dist, 205);
+            if (obj == self) {
+                SfWord_80116528 = d;
+                if (sniper || (camera->flags & 0x10) || (SfStreamFlags & 1))
+                    goto clear;
+            }
+            if (d) {
+                if (n >= 6)
+                    n = 5;
+                objs[n++] = obj;
+                depths[k++] = isTarget ? 200 : d;
+            } else
+                obj->pos->fade = 100;
+        }
+    clear:
+        obj->flags8 &= 0xBF;
+        obj->flags9 &= 0xDF;
+    }
+    /* FORCED: shaping_local - fogStart reused as the index of both later loops (own index variable: prologue spills differ, 3376 B, r18r03) */
+    for (fogStart = 0; fogStart < n; fogStart++) {
+        SfHmdObj *obj = objs[fogStart];
+        SfHmdInfo *info = obj->info;
+        SfHmdPos *pos = obj->pos;
+        int ot;
+        int16_t d;
+        uint16_t flags;
+        int16_t r, g, b;
+
+        ot = fogStart * 4 + (sniper ? 2 : 0) + gCurrentDrawBuffer;
+        isTgt = 0;
+        hmd = info->hmd;
+        d = depths[fogStart];
+        if (targetLight)
+            isTgt = info == tgt;
+        flags = camera->flags;
+        isSelf = obj == self;
+        /* FORCED: shaping_local - authored SfColorMax helper (include/sf/main_a_inline.h) for the three colour clamps; the plain if or ?: forms give the 328-byte frame (r18s04, r18r04) */
+        r = SfColorMax(pos->r);
+        g = SfColorMax(pos->g);
+        b = SfColorMax(pos->b);
+        sortOffset = sfH_sub_800D0028(obj);
+        pos->fade = 0;
+        SfWord_80116530 = 1536;
+        if (infrared)
+            gte_ldbkdir(0, 3000, 0);
+        else {
+            if (fogOn && far < d && !sniper && !(obj->flags10 & 0x10)) {
+                pos->fade = 100;
+                continue;
+            }
+            if (fogOn && start < d) {
+                int t = far - d;
+
+                pos->fade = 100 - t * 100 / range;
+                SfWord_80116530 = t * 1536 / range;
+                gte_ldbkdir(r * t / range, g * t / range, b * t / range);
+            } else if (d >= 512 && info->hmdNear) {
+                int add;
+                int x = 1024 - d;
+
+                if (x < 0)
+                    x = 0;
+                SfWord_80116530 = x * 3;
+                add = 1536 - SfWord_80116530;
+                if (add > 0) {
+                    r = r + add >= 4096 ? 4095 : r + add;
+                    g = g + add >= 4096 ? 4095 : g + add;
+                    b = b + add >= 4096 ? 4095 : b + add;
+                }
+                gte_ldbkdir(r, g, b);
+            } else
+                gte_ldbkdir(r, g, b);
+        }
+        sfH_GsClearOt(0, 0, &sfH_hmdOtbl[ot]);
+        if (info->hmdNear && !sniper && d >= 1024)
+            hmd = info->hmdNear;
+        if (flags & 0x10) {
+            if (infrared || isTgt) {
+                scrim = GsOUT_PACKET_P;
+                SfWord_8011652C = image->base + 8000;
+                if (image->count == 0) {
+                    image->start = image->base;
+                    GsOUT_PACKET_P = image->base;
+                } else
+                    GsOUT_PACKET_P = image->cur;
+                image->packets[image->count] = GsOUT_PACKET_P;
+                image->depth[image->count++] = d >> 2;
+                if (info != tgt) {
+                    hmd = sfH_gInfraredModel;
+                    if (hmd == 0)
+                        sfH_sf_ui_assert(1, 0, sfH_SfEgshmdSourceFile, 638);
+                }
+            } else
+                flags = (flags & 0xFFEF) | 0x8000;
+        }
+        if (d < 70 && isSelf && !(obj->flags11 & 0x20)) {
+            if (d < 37)
+                continue;
+            flags |= 0x8000;
+            obj->flags9 |= 0x20;
+        }
+        GsSetFlatLight(1, isSelf ? gPCGouraudLight : SfData_8010E01C);
+        if (isTgt) {
+            gte_ldbkdir(0, 0, 3072);
+            sfH_DoSortHMD(hmd, 0x100000, sfH_gOtbl[otIndex].org, obj);
+        } else if (*hmd & 1)
+            sfH_DoSortHMD(hmd, (flags << 16) + d, sfH_hmdOtbl[ot].org + 128, obj);
+        else {
+            int key = (flags << 16) + d;
+            uint32_t *otp = sfH_hmdOtbl[ot].org + 128;
+
+            /* FORCED: scratch_call_asm - the scratchpad DoSortHMD call is one asm statement (stack switch, argument moves, jal, restore) clobbering the caller-saved registers; with SF_SPAD_STACK_ENTER/LEAVE around a plain call reload uses t1-t3 instead of s3/s5/s7 and the frame is 272 (r18s02) */
+            __asm__(".set noat\n\tlui $1, 0x1f80\n\tsw $29, 0($1)\n\t.set at\n\tlui $29, 0x1f80\n\tori $29, $29, 0x3e0\n\tmove $4, %0\n\tmove $5, %1\n\tmove $6, %2\n\tmove $7, %3\n\tjal DoSortHMD\n\tlui $29, 0x1f80\n\tlw $29, 0($29)" : : "r"(hmd), "r"(key), "r"(otp), "r"(obj) : SF_SPAD_CALL_CLOBBERS);
+        }
+        /* FORCED: load_delay_asm - SF_LOAD_DELAY() is the retail load-delay nop AT the join label after the scratchpad-call arm (the other two arms jump to it); the nop inside the asm template moves both j targets (2 raw words, r18s09) */
+        SF_LOAD_DELAY();
+        if (infrared || isTgt) {
+            image->cur = GsOUT_PACKET_P;
+            if (GsOUT_PACKET_P - image->start > 8000)
+                sfHmdError_ = SfHmdOverflowText;
+            GsOUT_PACKET_P = scrim;
+            if (isTgt)
+                continue;
+        }
+        if (!sniper && !isSelf)
+            SfData_8012FCA8[SfWord_8011654C++] = obj;
+        {
+            int z = (d >> 2) + sortOffset;
+
+            if (z <= 0)
+                z = 1;
+            sfH_hmdOtbl[ot].point = z;
+        }
+        GsSortOt(&sfH_hmdOtbl[ot], &sfH_gOtbl[otIndex]);
+    }
+    for (fogStart = 0; fogStart < SfWord_8011654C; fogStart++) {
+        int c = sfH_gPointSourceCount;
+
+        if (c >= 10)
+            break;
+        gPointSourceArray[c].active = 0;
+        sfH_gPointSourceCount = c + 1;
+        gPointSourceArray[c].obj = SfData_8012FCA8[fogStart];
+    }
+}
+#endif

@@ -901,4 +901,19 @@ static __inline void AnimUse(AnimVec *v) {
  * has two dummy locals so its inline frame is 48 bytes like the original's.
  */
 #endif
+#ifdef SF_PS1_MATCHING
+/* SortHMDs (sub_800D0058, egshmd.c) record views: HMD object, its info/position, the HMD sort list, the camera,
+ * ordering tables, infrared images and the point-source slots. SfColorMax clamps a light colour component. */
+typedef struct SfHmdPos { uint8_t pad0[4]; int16_t r, g, b; int16_t level; uint8_t pad12[6]; int16_t fade; } SfHmdPos;
+typedef struct SfHmdInfo { uint8_t pad0[32]; uint32_t *hmd; uint32_t *hmdNear; uint32_t flags; } SfHmdInfo;
+typedef struct SfHmdObj { uint8_t pad0[8]; uint8_t flags8, flags9, flags10, flags11; void *matrix; SfHmdInfo *info; uint16_t id; uint8_t pad22[2]; void *p24; SfHmdPos *pos; uint8_t pad32[4]; void *p36; } SfHmdObj;
+typedef struct SfHmdList { SfHmdObj *obj; uint8_t pad4[4]; struct SfHmdList *next; } SfHmdList;
+typedef struct SfHmdCamera { uint8_t pad0[6]; uint16_t flags; uint8_t pad8; uint8_t sniper; } SfHmdCamera;
+typedef struct SfHmdOT { uint32_t length; uint32_t *org; uint32_t offset; uint32_t point; uint32_t *tag; } SfHmdOT;
+typedef struct SfHmdImage { uint8_t pad0[4]; uint8_t *start; uint8_t *cur; uint8_t *base; uint8_t *packets[6]; int32_t depth[6]; int32_t count; } SfHmdImage;
+typedef struct SfHmdPointSource { uint8_t pad0[8]; SfHmdObj *active; uint8_t pad12[28]; SfHmdObj *obj; } SfHmdPointSource;
+typedef struct SfHmdText { char c[7]; } SfHmdText;
+typedef struct SfHmdSniffer { uint8_t pad0[16]; SfHmdInfo *info; } SfHmdSniffer;
+static inline int SfColorMax(int c) { if (c >= 4096) c = 4095; return c; }
+#endif
 #endif
