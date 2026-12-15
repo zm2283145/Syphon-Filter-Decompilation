@@ -82,6 +82,17 @@ def translate(obj, text, group, unit):
     return payload, list(relocs.values())
 
 
+def assemble_text(folder, index, unit, payload, relocs):
+    """Keep a private input's text and emit explicit ELF REL records around it."""
+    data = folder / f'{index}.bin'
+    data.write_bytes(payload)
+    unit.path = folder / f'{index}.o'
+    asm = ['.text', f'.globl {unit.name}', f'.ent {unit.name}', f'{unit.name}:',
+           f'.incbin "{data.name}"', *relocs, f'.end {unit.name}']
+    subprocess.run(['mipsel-linux-gnu-as', *ASM_FLAGS, '-o', unit.path.name],
+                   cwd=folder, input=('\n'.join(asm) + '\n').encode(), check=True)
+
+
 def assemble_sdk(units, folder):
     groups = defaultdict(list)
     for key, unit in enumerate(units):
@@ -121,12 +132,5 @@ def assemble_sdk(units, folder):
             if result is None:
                 excluded[index] = 'unsupported SDK relocation'
                 continue
-            payload, relocs = result
-            data = folder / f'{index}.bin'
-            data.write_bytes(payload)
-            unit.path = folder / f'{index}.o'
-            asm = ['.text', f'.globl {unit.name}', f'.ent {unit.name}', f'{unit.name}:',
-                   f'.incbin "{data.name}"', *relocs, f'.end {unit.name}']
-            subprocess.run(['mipsel-linux-gnu-as', *ASM_FLAGS, '-o', unit.path.name],
-                           cwd=folder, input=('\n'.join(asm) + '\n').encode(), check=True)
+            assemble_text(folder, index, unit, *result)
     return excluded, peers

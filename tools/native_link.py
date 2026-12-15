@@ -16,7 +16,7 @@ import subprocess
 from elf32 import read_elf
 from main_data import extract, load_main_data
 import matching
-from native_sdk import assemble_sdk
+from native_sdk import assemble_sdk, assemble_text
 from overlay_data import load_overlay_data
 from overlay_matching import load_matching
 from overlay_scopes import integer, load_scopes
@@ -86,12 +86,16 @@ def inventory(config, build):
             raise ValueError('Retail span mismatch: ' + unit.name)
         targets[unit.bank, unit.name] = raw
         slot = unit.row.get('rodata')
-        if unit.code and unit.bank == 'MAIN' and slot and not slot.get('unowned_alignment_pad'):
+        if unit.code and slot:
             address, size = integer(slot['address']), slot['size']
+            regions = data['sections'] if unit.bank == 'MAIN' else overlays['banks'][unit.bank]['sections']
             if not any(integer(s['address']) <= address and address + size <= integer(s['address']) + s['size']
-                       for s in data['sections'] if s['name'] == '.rdata'):
+                       for s in regions if s['name'] == '.rdata'):
                 continue
-            raw = extract(image, address, size)
+            if unit.bank == 'MAIN':
+                raw = extract(image, address, size)
+            else:
+                raw = bank[address - base:address - base + size]
             if matching.sha(raw) != slot['target_sha256']:
                 raise ValueError('Retail read-only span mismatch: ' + unit.name)
             targets[unit.bank, unit.name, 'table'] = raw
@@ -213,6 +217,92 @@ def assemble_data(units, folder):
                     unit.padding = unit.size - size
 
 
+def symbolic_assembly(units, folder):
+    """Use the same table references as LOSVectorNormal and PsyQ RotMatrixYXZ."""
+    pairs = {
+        'GTEMath_VectorNormal': ('SQRT+420', 'lh\t$t5, -164($at)', 1),
+        'EGSRotMatYXZ': ('rcossin_tbl', 'lw\t$t9, 1016($at)', 6),
+    }
+    for key, u in enumerate(units):
+        if u.name not in pairs or not u.row.get('asm_source'):
+            continue
+        expr, load, count = pairs[u.name]
+        source = (matching.ROOT / matching.asm_source_path(u.row)).read_text()
+        hi = 'lui\t$at, 0x8011'
+        if source.count(hi) != count or source.count(load) != count:
+            raise ValueError('Unexpected table reference layout: ' + u.name)
+        source = source.replace(hi, f'lui\t$at, %hi({expr})')
+        source = source.replace(load, load.split(',')[0] + f', %lo({expr})($at)')
+        u.path = folder / f'{key}.o'
+        subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', u.path],
+                       input=source.encode(), check=True)
+
+
+def pool_literals(units, folder, targets):
+    """Route constant-pool relocations to the native data already owning every byte."""
+    labels = {(u.bank, u.start): k for k, u in enumerate(units) if not u.code and not u.storage}
+    kinds = {4: 'R_MIPS_26', 5: 'R_MIPS_HI16', 6: 'R_MIPS_LO16', 7: 'R_MIPS_GPREL16'}
+    for k, unit in enumerate(units):
+        if not unit.table:
+            continue
+        elf = read_elf(unit.path)
+        sections = elf['sections']
+        if any(s['type'] in (4, 9) and s['name'] not in ('.rel.text', '.rel.pdr') for s in sections):
+            continue
+        alloc = {s['name']: i for i, s in enumerate(sections) if s['size'] and s['flags'] & 2
+                 and s['name'] not in ('.reginfo', '.MIPS.abiflags')}
+        if set(alloc) != {'.text', '.rodata'}:
+            continue
+        pool = sections[alloc['.rodata']]['data']
+        if pool != targets[unit.bank, unit.name, 'table']:
+            continue
+        start = integer(unit.table['address'])
+        owner = next((idx for idx, u in enumerate(units) if u.bank == unit.bank and not u.code
+                      and u.start <= start < u.start + u.size), None)
+        if owner is None:
+            continue
+        owners = {owner}
+        first = units[owner]
+        end = first.start + first.size
+        while end < start + len(pool) and (unit.bank, end) in labels:
+            idx = labels[unit.bank, end]
+            owners.add(idx)
+            end += units[idx].size
+        if end < start + len(pool):
+            continue
+        alias = f'__sf_pool_{start:08x}'
+        relocs = []
+        refs = [(off, info) for s in sections if s['name'] == '.rel.text'
+                for off, info in struct.iter_unpack('<II', s['data'])]
+        for off, info in refs:
+            symbol = elf['symbols'][info >> 8]
+            kind = info & 255
+            if kind not in kinds or symbol['value']:
+                break
+            if symbol['section'] == alloc['.rodata'] and kind in (5, 6):
+                name = alias
+            elif symbol['section'] == alloc['.text'] and kind == 4:
+                name = unit.name
+            elif not symbol['section'] and re.fullmatch(r'[A-Za-z_]\w*', symbol['name']):
+                name = symbol['name']
+            else:
+                break
+            relocs.append(f'.reloc {unit.name}+{off},{kinds[kind]},{name}')
+        else:
+            if not any(r.endswith(',' + alias) for r in relocs):
+                continue
+            text = sections[alloc['.text']]['data']
+            if not any(s['name'] == unit.name and s['type'] == 2 and s['section'] == alloc['.text']
+                       and not s['value'] and s['size'] == unit.size for s in elf['symbols']):
+                continue
+            if not unit.size <= len(text) < unit.size + 16 or any(text[unit.size:]):
+                continue
+            assemble_text(folder, k, unit, text[:unit.size], relocs)
+            unit.bindings = {**unit.bindings, alias: start}
+            unit.peers.update(owners)
+            unit.table = None
+
+
 def local_table(elf, index, code_index, size):
     """Every table word must relocate to an instruction in its own function."""
     sections = elf['sections']
@@ -251,8 +341,11 @@ def inspect(unit, output):
     table_index = None
     if unit.table:
         tables = [(i, s) for i, s in allocated if s['name'] == '.rodata' and s['type'] == 1]
-        if len(tables) != 1 or tables[0][1]['size'] != unit.table['size']:
+        pad = matching.unowned_alignment_pad(unit.table)
+        if (len(tables) != 1 or tables[0][1]['size'] != unit.table['size'] + pad
+                or any(tables[0][1]['data'][unit.table['size']:])):
             return 'unsupported read-only extent'
+        tables[0][1]['data'] = tables[0][1]['data'][:unit.table['size']]
         table_index = tables[0][0]
         allocated.remove(tables[0])
     if len(allocated) != 1:
@@ -319,6 +412,8 @@ def inspect(unit, output):
     shoff = struct.unpack_from('<I', obj, 32)[0]
     stride = struct.unpack_from('<H', obj, 46)[0]
     struct.pack_into('<I', obj, shoff + index * stride + 20, unit.size)
+    if unit.table:
+        struct.pack_into('<I', obj, shoff + table_index * stride + 20, unit.table['size'])
     output.write_bytes(obj)
     return imports
 
@@ -338,7 +433,7 @@ def close(units, imports):
     edges, missing, aliases = defaultdict(set), {}, {}
     for key, unit in units.items():
         if not unit.peers <= units.keys():
-            missing[key] = 'incomplete SDK section'
+            missing[key] = 'incomplete section'
         else:
             edges[key].update(unit.peers)
         for name, kind, addend in sorted(imports[key]):
@@ -458,13 +553,15 @@ def joint_link(config, build, units, targets, scopes):
     folder = build / 'joint'
     folder.mkdir(exist_ok=True)
     assemble_data(units, folder)
+    symbolic_assembly(units, folder)
+    pool_literals(units, folder, targets)
     add_storage(units, targets, folder, integer(config['global_pointer']))
     excluded, peers = assemble_sdk(units, folder)
     imports, report = {}, {}
     for key, unit in enumerate(units):
         if key in excluded:
             continue
-        unit.peers = peers.get(key, set())
+        unit.peers.update(peers.get(key, set()))
         result = set() if unit.storage else inspect(unit, folder / f'{key}.o')
         if isinstance(result, str):
             excluded[key] = result

@@ -102,6 +102,24 @@ def test_wider_access_cannot_use_partial_bss():
 
 
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_shared_literal_requires_the_complete_pool(tmp_path):
+    reader = unit('reader', 0x1000)
+    reader.table = dict(address=0x2000, size=16)
+    reader.path = tmp_path / 'reader.o'
+    source = ('.section .rodata\n.Lpool:\n.space 16\n.text\n.globl reader\n.ent reader\nreader:\n'
+              'lui $2,%hi(.Lpool)\naddiu $2,$2,%lo(.Lpool)\n.end reader\n')
+    subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', reader.path],
+                   input=source.encode(), check=True)
+    units = [reader, unit('start', 0x2000, False), unit('tail', 0x2008, False)]
+    targets = {('MAIN', 'reader', 'table'): bytes(16)}
+    joint.pool_literals(units, tmp_path, targets)
+    refs = joint.inspect(reader, tmp_path / 'checked.o')
+    assert reader.table is None and reader.peers == {1, 2}
+    assert joint.close(dict(enumerate(units)), {0: refs, 1: set(), 2: set()})[0] == [0, 1, 2]
+    assert joint.close(dict(enumerate(units[:2])), {0: refs, 1: set()})[0] == [1]
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
 def test_standalone_array_does_not_provide_tail_padding(tmp_path):
     source = tmp_path / 'data.s'
     source.write_text('.globl a\n.data\na:\n.word 1, 2\n')
