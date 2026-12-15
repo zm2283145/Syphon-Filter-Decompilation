@@ -135,7 +135,14 @@ def address_pair(hi, lo):
 # counter instruction and its immediate, record count and stride. These are
 # native access extents, not the sometimes shorter host compatibility views.
 ARRAY_LOOPS = {
-    'SetupSound': [('gVabBlock', 0x74, 0x78, 0, 0x9c, 16, 16, 4)],
+    'SetupSound': [('gVabBlock', 0x74, 0x78, 0, 0x9c, 16, 16, 4),
+                   ('gEventQue', 0x48, 0x50, 2, 0x64, 8, 8, 28)],
+    'GetUnusedEvent': [('gEventQue', 8, 12, 0, 0x50, 8, 8, 28)],
+    # Reset walks backwards from 7*12. PlayXA writes three words per record.
+    'ResetXARequestQueue': [('SfRecords_80122328', 4, 12, 0, 0, 84, 8, 12)],
+    'PlayXA': [('SfRecords_80122328', 0xb0, 0xb4, 84, 0xac, 12, 8, 12)],
+    'SoundSeqCallback': [('SfByte_80116860', 0x3c, 0x40, 7, 0x38, 7, 8, 1),
+                         ('SfData_80121FE8', 0xa8, 0xac, 2, 0x128, 832, 16, 52)],
     'NPCInit': [('npcList', 8, 12, 0, 0x24, 6, 6, 4),
                 ('SfBytes_8011678C', 0x14, 0x1c, 0, 0x24, 6, 6, 1)],
     'SysInitSound': [('SfSongHandles', 0x5c, 0x60, 12, 0x44, 3, 4, 4),
@@ -214,6 +221,27 @@ def camera_word(targets, gp):
     return addr, ('MAIN', name, 0x70, 'gCamera')
 
 
+def midi_storage(unit, targets):
+    """Marker cases 12..15 select four macros; four runs of eight select MIDI registers."""
+    raw = targets['MAIN', unit.name]
+    table = targets['MAIN', unit.name, 'table']
+    if (struct.unpack_from('<I', raw, 0x880)[0] != 0x2c620080
+            or struct.unpack_from('<I', raw, 0xa50)[0] != 0x2463fff4
+            or struct.unpack_from('<III', raw, 0xa54) != (0x00031080, 0x00431021, 0x00021080)):
+        raise ValueError('Unexpected MIDI dispatch layout')
+    for case, count, dest in [(12, 4, 0xa28), (16, 8, 0xaec), (24, 8, 0xc08),
+                              (104, 8, 0x106c), (112, 8, 0x10c4)]:
+        if struct.unpack_from(f'<{count}I', table, 64 + 4 * case) != (unit.start + dest,) * count:
+            raise ValueError('Unexpected MIDI switch targets')
+    for name, hi, delta, size in [('SfData_80134238', 0xa60, 0, 80), ('SfByte_80116868', 0xb4c, -16, 8)]:
+        high, index, low = struct.unpack_from('<III', raw, hi)
+        base = address_pair(high, low) - delta
+        if (high >> 16 != 0x3c01 or index not in (0x00220821, 0x00300821)
+                or base != unit.bindings[name] or not BSS_START <= base <= BSS_END - size):
+            raise ValueError('Unexpected MIDI storage: ' + name)
+        yield base, size, ('MAIN', unit.name, hi + 8, name)
+
+
 def add_storage(units, targets, folder, gp, sdk):
     # Merge overlapping views, not gaps. A witnessed field is not evidence for
     # the rest of its containing structure or for initialized data credit.
@@ -235,6 +263,9 @@ def add_storage(units, targets, folder, gp, sdk):
                 raise ValueError('Conflicting SDK storage binding')
             unit.bindings = {**unit.bindings, **sdk_bindings}
         elif unit.code:
+            if unit.bank == 'MAIN' and unit.name == 'SoundSeqCallback':
+                for addr, size, proof in midi_storage(unit, targets):
+                    spans.setdefault((addr, size), proof)
             for addr, size, proof in observed_storage(unit, targets[unit.bank, unit.name], gp):
                 spans.setdefault((addr, size), proof)
     end = 0
@@ -482,6 +513,20 @@ def spu_allocation_flag(name, content, offset):
             and struct.unpack_from('<I', content, use)[0] == instruction)
 
 
+def midi_index(content, offset, bias):
+    # The index comes from the switch case, or from a nonzero one-based
+    # register number. The ELF addend stays intact; only the owner is unbiased.
+    cases = {0xb54: (16, 16), 0xb74: (16, 16), 0xc38: (24, 2), 0xd00: (1, 2),
+             0x109c: (104, 4), 0x10b8: (104, 4), 0x10f4: (112, 3), 0x110c: (112, 3)}
+    if offset not in cases or offset + 4 > len(content):
+        return False
+    case, reg = cases[offset]
+    high, index, access = struct.unpack_from('<III', content, offset - 8)
+    return (bias == -case and high == 0x3c010000 and index == (0x00200821 | reg << 16)
+            and access >> 26 in (36, 40) and (access >> 21 & 31) == 1 and signed_low(access) == bias
+            and (case != 1 or struct.unpack_from('<I', content, 0xce4)[0] == 0x14400004))
+
+
 def inspect(unit, output):
     """Keep original relocations; remove only assembler tail alignment from private copies."""
     elf = read_elf(unit.path)
@@ -544,6 +589,9 @@ def inspect(unit, output):
             else:
                 addend = struct.unpack_from('<h', content, offset)[0] << (16 if kind == 5 else 0)
             if not symbol['section']:
+                if (unit.name == 'SoundSeqCallback' and symbol['name'] == 'SfByte_80116868'
+                        and kind == 6 and midi_index(content, offset, addend)):
+                    addend = 0
                 imports.add((symbol['name'], kind, addend))
                 if kind in (6, 7):
                     ref = symbol['name'], addend

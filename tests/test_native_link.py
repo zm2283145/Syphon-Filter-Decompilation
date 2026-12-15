@@ -147,6 +147,15 @@ def test_displaced_array_access_needs_both_data_labels():
     assert joint.close(units, imports)[0] == [1]
 
 
+def test_midi_bias_requires_register_index_and_correct_dispatch_case():
+    text = bytearray(0xb58)
+    struct.pack_into('<III', text, 0xb4c, 0x3c010000, 0x00300821, 0x9025fff0)
+    assert joint.midi_index(text, 0xb54, -16)
+    assert not joint.midi_index(text, 0xb54, -24)
+    struct.pack_into('<I', text, 0xb50, 0)
+    assert not joint.midi_index(text, 0xb54, -16)
+
+
 def test_symbolic_memory_requires_whole_fields_and_leaves_arithmetic_alone():
     source = 'sb $0,-2146381788\nlw $2,-2146381788\nli $3,-2146381788\n'
     result, refs = joint.symbolic_memory(source, [(0x8010d024, 0x8010d025)])
