@@ -617,3 +617,31 @@ dot product preserve the 376-byte frame and scheduling. Volatile reads
 reload the two vertex pointers for each edge axis. The arithmetic keeps
 32-bit wrap, signed fixed-point shifts and the retail order of rounding
 before scaling the back tolerance.
+
+## US display camera creation at 0x800CB250
+
+The [display camera routine](UPSTREAM.md) ends at `0x800CB424`.
+All 117 instructions match, including four calls. The trailing 12 bytes
+of zero alignment fill are excluded.
+
+The direct US calls in `CameraInit`, `InterfaceSetup` and `TextInitialize`
+all pass a null parent and provide at least three position words.
+`EGSDisplayInit` and `EGSDisplayReinitCameras` reset the slot counter.
+The INIT entry path sets up the game, text and interface cameras.
+The player setup also creates a scope camera. `EGSDisplayCameraMalloc`
+callers confirm the 244-byte stride. This PS1 access assumes the next
+slot exists and adds no claim about the size of the full array.
+
+The routine advances the counter before allocation. If allocation fails
+it returns without publishing an output pointer. On success the matched
+`EGSFrameCreate` initializes the frame from the identity matrix.
+`EGSFrameGetPosition` writes all three coordinates before the unsigned
+position additions. `EGSFrameSetPosition` consumes those three words.
+
+This is forced C. Three empty clobbers of the incoming parent register
+move its save ahead of the stack argument loads. Two leave the output
+load ahead of it. A register hint and empty position constraint retain
+the second argument in s2. Two volatile empty constraints keep the
+unsigned index and its signed slot conversion distinct. The slot value
+is also present in the allocator's second argument, which the matched
+allocator ignores. These constraints emit no instructions.

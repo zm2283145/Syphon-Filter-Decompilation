@@ -18851,6 +18851,25 @@
         "offset_arithmetic",
         "spelled_arithmetic"
       ]
+    },
+    {
+      "name": "sub_800CB250",
+      "address": "0x800CB250",
+      "size": 468,
+      "target_sha256": "3d032a0522ab60d2dc09c839fef50dae998135da40c285569ad2c4df465b209d",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "forced_match": [
+        "asm_barrier",
+        "volatile",
+        "register_hint",
+        "spelled_arithmetic",
+        "offset_arithmetic",
+        "dummy_argument"
+      ]
     }
   ],
   "external_functions": [
@@ -20306,10 +20325,6 @@
       "name": "sub_8008507C",
       "address": "0x8008507C",
       "identity_evidence": "Existing retail address alias of the matched iTextAddStringCommon; no additional function credit."
-    },
-    {
-      "name": "sub_800CB250",
-      "address": "0x800CB250"
     },
     {
       "name": "SetDrawMode",

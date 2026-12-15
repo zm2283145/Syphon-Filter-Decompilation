@@ -259,3 +259,10 @@ with the author's permission. The retail version queries the primary
 object and two mode fields on entry, caps the second-pass radius at 120
 and tests edge length with EGSMathFIX_VectorModulus. See the
 [US evidence and forced C classification](BYTEMATCH.md#us-camera-collision-at-0x800959ec).
+
+US `sub_800CB250` (468 bytes, display camera creation) adapts the team's
+draft and the permitted
+[MrSapps/UnfilteredSyphon](https://github.com/MrSapps/UnfilteredSyphon/blob/76bbd94047fd53b2305913c595bc5d4eaef1b256/src/main/egsdisp.c)
+`EGSCameraCreate`. The US call passes the signed camera slot in the
+unused second argument of the frame allocator. See the [US call-site
+checks and forced C classification](BYTEMATCH.md#us-display-camera-creation-at-0x800cb250).

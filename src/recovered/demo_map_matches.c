@@ -21949,3 +21949,92 @@ uint8_t sub_800959EC(int32_t *start, int32_t *step, int32_t *direction, int32_t 
     return collided;
 }
 #endif
+
+#ifdef SF_PS1_MATCHING
+/* 0x800CB250, display camera creation. Adapted for US retail from the
+ * team's draft and the permitted MrSapps/UnfilteredSyphon 76bbd940
+ * EGSCameraCreate in egsdisp.c. See docs/UPSTREAM.md.
+ * FORCED: asm_barrier for incoming parent, position, index and slot.
+ * volatile keeps both index constraints. register_hint fixes position
+ * in s2. spelled_arithmetic preserves the
+ * signed halfword slot. offset_arithmetic uses the 244-byte camera
+ * stride. dummy_argument reflects the ignored second argument of
+ * EGSFrameCreate. */
+int32_t sub_800CB250(SfFrame *parent, SfVector3 *posPtr, uint16_t dist, void *region, uint16_t priority,
+                     uint8_t otShift, int32_t unused, void **out)
+{
+    typedef struct SfCcCamera {
+        void *frame;
+        uint16_t projection, flags;
+        uint8_t priority, index, otShift, pad0B;
+        void *region;
+        uint8_t bgColor[3], pad13;
+        int32_t id;
+        uint8_t coord[80];
+        SfMatrix32 view;
+        void *viewCoord;
+        void *anims, *sprites, *glines, *polys, *refAnim;
+        uint8_t padA0[64];
+        uint8_t ambient[3], padE3[13];
+        uint8_t fogOn, padF1[3];
+    } SfCcCamera;
+    extern const SfMatrix32 GsIDMATRIX2;
+
+    register SfVector3 *pos __asm__("$18");
+    uint16_t id;
+    SfCcCamera *camera;
+    SfVector3 p;
+    int32_t err, shifted, slot;
+
+    (void)unused;
+    /* Three empty clobbers move the incoming parent save ahead of the
+     * stack argument loads. With two, the output pointer loads first. */
+    __asm__("" : : : "$4");
+    __asm__("" : : : "$4");
+    __asm__("" : : : "$4");
+    pos = posPtr;
+    id = gCameraID++;
+    __asm__ volatile("" : "=r"(id) : "0"(id));
+
+    __asm__("" : "=r"(pos) : "0"(pos));
+    shifted = (int32_t)((uint32_t)id << 16);
+    slot = shifted >> 16;
+    __asm__ volatile("" : "=r"(slot) : "0"(slot), "r"(shifted));
+    camera = (SfCcCamera *)((uintptr_t)&gCameraArray + sizeof(SfCcCamera) * (uint32_t)slot);
+
+    /* The matched allocator ignores argument two, which holds the
+     * signed slot at the call site. It never follows this value. */
+    err = EGSFrameCreate(&camera->frame, (void *)(uintptr_t)slot);
+    if (err != 0) {
+        return err;
+    }
+    camera->id = -1;
+    camera->projection = dist;
+    camera->priority = priority;
+    camera->region = region;
+    camera->index = id;
+    camera->otShift = otShift;
+    camera->flags = 0;
+    camera->anims = 0;
+    camera->sprites = 0;
+    camera->glines = 0;
+    camera->polys = 0;
+    camera->refAnim = 0;
+    camera->bgColor[0] = camera->bgColor[1] = camera->bgColor[2] = 0;
+    camera->fogOn = 0;
+    camera->ambient[0] = 0x80;
+    camera->ambient[1] = 0x80;
+    camera->ambient[2] = 0x80;
+    /* Set up the view before placing its newly allocated frame. */
+    camera->view = GsIDMATRIX2;
+    GsInitCoordinate2(0, (uint32_t)(uintptr_t)camera->coord);
+    camera->viewCoord = camera->coord;
+    EGSFrameGetPosition((SfFrame *)camera->frame, parent, &p);
+    p.word[0] += pos->word[0];
+    p.word[1] += pos->word[1];
+    p.word[2] += pos->word[2];
+    EGSFrameSetPosition((SfFrame *)camera->frame, (SfAddress)(uintptr_t)parent, &p);
+    *out = camera;
+    return 0;
+}
+#endif
