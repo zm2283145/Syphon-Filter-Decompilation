@@ -23120,3 +23120,28 @@ void sub_80096A90(SfCdGobj *actor_input, SfCdDet *detector_input, int32_t correc
 #undef SF_TOUCH_POS
 }
 #endif
+
+#ifdef SF_PS1_MATCHING
+/* US pane particle range mask. Compared with ParticleRangeMask in
+ * MrSapps/UnfilteredSyphon 76bbd940 particle.c with the author's permission.
+ * FORCED: register_hint binds the GTE output to v1. The asm_barrier keeps
+ * extent and the initial return value live. spelled_arithmetic preserves
+ * the nontrapping negate even for INT_MIN. gte_lzc_asm covers only the
+ * approved SF_GTE_LZC at 0x80052460 through 0x8005246F. */
+int32_t sub_80052448(int32_t extent)
+{
+    register int32_t leadingBits __asm__("$3");
+    int32_t result = 0;
+
+    if (extent < 0)
+        extent = (int32_t)(0u - (uint32_t)extent);
+    if (extent > 0) {
+        __asm__("" : "=r"(extent) : "0"(extent), "r"(result));
+        leadingBits = 0;
+        SF_GTE_LZC(leadingBits, extent);
+        /* Retail performs the transfer but never uses its result. */
+        result = 0x7fffffff;
+    }
+    return result;
+}
+#endif

@@ -279,3 +279,10 @@ with the author's permission to compare the face and vertex loops.
 The US routine tracks separate endpoint tolerances and checks existing
 contacts before collecting a new one. See the [US caller and frame
 checks](BYTEMATCH.md#us-detector-contacts-at-0x80096a90).
+
+For US `sub_80052448` we compared the team draft with `ParticleRangeMask`
+in [MrSapps/UnfilteredSyphon particle.c](https://github.com/MrSapps/UnfilteredSyphon/blob/76bbd94047fd53b2305913c595bc5d4eaef1b256/src/main/particle.c)
+with the author's permission. The US reconstruction declares the GTE
+output correctly through the existing project macro and returns the
+constant observed in retail directly. See the [single approved GTE
+site](BYTEMATCH.md#us-pane-particle-range-mask-at-0x80052448).

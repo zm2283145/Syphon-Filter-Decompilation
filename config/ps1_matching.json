@@ -18918,6 +18918,27 @@
         "offset_arithmetic",
         "spelled_arithmetic"
       ]
+    },
+    {
+      "name": "sub_80052448",
+      "address": "0x80052448",
+      "size": 56,
+      "target_sha256": "7e00c4388b182f20bd3651d33e56d9c36b62eb1d4b3dcde74f6ae07add4a27e2",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "forced_match": [
+        "register_hint",
+        "asm_barrier",
+        "spelled_arithmetic",
+        "gte_lzc_asm"
+      ],
+      "gte_lzc_range": [
+        "0x80052460",
+        "0x80052470"
+      ]
     }
   ],
   "external_functions": [
@@ -20462,12 +20483,6 @@
       "address": "0x8002DE00",
       "status": "unverified dependency",
       "identity_evidence": "SWITCHObjDispatch press path for shot activation (message 13) of kind-4 switches, passed the switch and sender; name unconfirmed"
-    },
-    {
-      "name": "sub_80052448",
-      "address": "0x80052448",
-      "status": "unverified dependency",
-      "identity_evidence": "Authored name; retail address binding only (counterpart reconstruction): pane extent scaler called by ParticleGlassPaneWall"
     },
     {
       "name": "ParticleGlassPoint",

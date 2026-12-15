@@ -747,3 +747,28 @@ packed-word address calculations and explicit fixed-point arithmetic.
 The same face cursor traverses the list for marking, correction and
 cleanup. There is no instruction-emitting inline assembly in this row.
 The US comparison gives no new data, overlay or regional credit.
+
+## US pane particle range mask at 0x80052448
+
+The owner approved one use of the existing `SF_GTE_LZC` macro on
+2026-12-15. This 56-byte MAIN helper counts once as **forced C**.
+Its `gte_lzc_asm` declaration covers only the four instructions at
+`[0x80052460, 0x80052470)`. The GTE receives the magnitude from a0,
+waits two instructions and transfers the leading-bit count to v1.
+The output constraint is tied to a defined zero input. The function
+never uses v1 to compute its return value.
+
+The register hint binds that output to v1. An empty constraint keeps
+the extent and initial result live. Unsigned subtraction models the
+nontrapping negate on the PS1. For `INT_MIN` the bit pattern remains
+negative, so both that input and zero bypass the transfer and return
+zero. All other inputs return `0x7fffffff`. Both `ParticleGlassPaneWall`
+and `ParticleGlassPaneCeiling` pass three extents in a0 and save the v0
+results at stack offsets 40, 44 and 48. The next helper boundary is
+`0x80052480`. Eight compiler alignment bytes are excluded.
+
+The audit pins the US row, target hash, exact range, macro operands
+and tied-output template. With the US executable present it checks
+the site's SHA-256 independently. The existing ROM-free build verifies
+the complete function against its target hash. All other rows retain
+their previous rules. See the [source credit](UPSTREAM.md).

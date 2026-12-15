@@ -32,9 +32,13 @@ encoding); its ranges must cover exactly those words, and with the retail execut
 Load-delay nop (orchestrator ruling 2026-12-13): SF_LOAD_DELAY() outside the grandfathered rows needs the forced kind
 load_delay_asm and "load_delay_sites" (one retail address per use; each must be a nop when the retail executable is present).
 
+Pane extent (owner approval 2026-12-15): gte_lzc_asm permits one existing SF_GTE_LZC invocation at
+0x80052460 in sub_80052448 only. It is counted as forced C and has no effect on the grandfather list.
+
 Usage: python tools/audit_forced_matches.py [--list]
 """
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -69,7 +73,7 @@ class _EmptyAsm:
 
 VOCABULARY = {'register_hint', 'asm_barrier', 'block_barrier', 'shaping_local', 'volatile', 'duplicate_alias',
               'offset_arithmetic', 'dummy_argument', 'scratch_call_asm', 'spelled_arithmetic', 'dummy_case',
-              'load_delay_asm'}
+              'load_delay_asm', 'gte_lzc_asm'}
 DETECTORS = {
     'asm_barrier': _EmptyAsm(),
     'register_hint': re.compile(r'\bregister\b[^;{}]*\b(?:__asm__|asm)\s*\(\s*"\$'),
@@ -163,9 +167,44 @@ def asm_instructions(body):
     return out
 
 
+def check_pane_lzc(row, variants, scope):
+    """Only the forced US pane extent helper may use this one four-instruction GTE site."""
+    name = row['name']
+    required = {'asm_barrier', 'register_hint', 'spelled_arithmetic', 'gte_lzc_asm'}
+    if (scope != 'MAIN' or name != 'sub_80052448' or row.get('address') != '0x80052448'
+            or row.get('size') != 56 or row.get('gte_lzc_range') != ['0x80052460', '0x80052470']
+            or row.get('target_sha256') != '7e00c4388b182f20bd3651d33e56d9c36b62eb1d4b3dcde74f6ae07add4a27e2'
+            or not isinstance(row.get('forced_match'), list)
+            or sorted(row['forced_match']) != sorted(required)
+            or any(k in row for k in ('original_inline_asm', 'original_inline_asm_ranges', 'load_delay_sites', 'inline_helpers'))):
+        return [f'{name}: gte_lzc_asm requires the exact forced MAIN pane row and its single 16-byte range']
+    header = (ROOT / 'include/sf/psx_inline.h').read_text(encoding='utf-8')
+    macro = asm_macros(header).get('SF_GTE_LZC', '')
+    if (asm_instructions(macro) != [['mtc2 %1, $30', 'nop', 'nop', 'mfc2 %0, $31']]
+            or not macro.startswith('#define SF_GTE_LZC(out, in) __asm__ volatile(')
+            or not macro.endswith(': "=r"(out) : "r"(in), "0"(out))')):
+        return [f'{name}: expected the existing GTE LZC template and tied output']
+    if len(variants) != 1:
+        return [f'{name}: expected one pane extent body']
+    body = COMMENTS.sub(' ', variants[0][0])
+    if (inline_asm_uses(body) != ['SF_GTE_LZC('] or any(asm_instructions(body))
+            or not re.search(r'\bSF_GTE_LZC\(\s*leadingBits\s*,\s*extent\s*\)\s*;', body)):
+        return [f'{name}: only the approved SF_GTE_LZC(leadingBits, extent) is permitted']
+    if RETAIL_EXE.is_file():
+        image = RETAIL_EXE.read_bytes()
+        offset = 0x800 + 0x80052460 - int.from_bytes(image[0x18:0x1C], 'little')
+        if (offset < 0x800 or offset + 16 > len(image)
+                or hashlib.sha256(image[offset:offset + 16]).hexdigest()
+                != '4181087c05e5e10a1cb9475a1c08d60e9f1c4ec84ca5a906eec58b20e7634e70'):
+            return [f'{name}: retail GTE transfer differs at 0x80052460']
+    return []
+
+
 def check_original_inline_asm(row, variants, scope='OVERLAY'):
     """Errors for a row's instruction-emitting inline asm against its original_inline_asm / scratch_call_asm declaration."""
     name, kind = row['name'], row.get('original_inline_asm')
+    if 'gte_lzc_range' in row or 'gte_lzc_asm' in (row.get('forced_match') or []):
+        return check_pane_lzc(row, variants, scope)
     forced_call = 'scratch_call_asm' in (row.get('forced_match') or [])
     load_delay = 'load_delay_asm' in (row.get('forced_match') or [])
     uses = [u for body, _ in variants for u in inline_asm_uses(body)]
@@ -349,6 +388,8 @@ def audit(root=ROOT):
     groups = [('MAIN', row, main_bodies.get(row['name'], [])) for row in main['functions'] if 'asm_source' not in row]
     for row in main['functions']:
         if 'asm_source' in row:
+            if 'gte_lzc_range' in row or 'gte_lzc_asm' in (row.get('forced_match') or []):
+                errors.append(f"{row['name']}: gte_lzc_asm is a forced C declaration only")
             t = totals.setdefault('MAIN asm', [0, 0]); t[0] += 1; t[1] += row['size']
     overlay = load_inventory('config/overlay_matching.json', root)
     cache = {}

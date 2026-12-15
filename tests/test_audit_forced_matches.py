@@ -215,3 +215,52 @@ def test_load_delay_asm_is_a_declared_forced_construct_on_a_retail_nop():
     assert audit.check_original_inline_asm(dict(only, forced_match=[]), [('h();', '')], 'MAIN')
     assert audit.check_original_inline_asm(only, [('void f(void) { SF_LOAD_DELAY(); SF_SPAD_STACK_ENTER(); }', '')], 'MAIN')
     assert 'load_delay_asm' in audit.VOCABULARY
+
+
+def test_pane_lzc_only_at_approved_main_site(tmp_path, monkeypatch):
+    cfg = json.loads((ROOT / 'config/ps1_matching.json').read_text())
+    row, = (r for r in cfg['functions'] if r['name'] == 'sub_80052448')
+    body, lead = audit.bodies_in([ROOT / 'src/recovered/demo_map_matches.c'])[row['name']][0]
+
+    def check(r=row, text=body, scope='MAIN'):
+        return audit.check_original_inline_asm(r, [(text, lead)], scope)
+
+    assert not check()
+    assert row['name'] not in audit.INLINE_ASM_GRANDFATHERED
+    assert check(scope='OVERLAY')
+    assert check(dict(row, name='other'))
+    assert check(dict(row, size=60))
+    assert check(dict(row, address='0x80052444'))
+    assert check(dict(row, target_sha256='0' * 64))
+    assert check(dict(row, original_inline_asm='scratchpad_stack_switch'))
+    assert check(dict(row, load_delay_sites=['0x80052464']))
+    assert check(dict(row, forced_match=row['forced_match'] + ['scratch_call_asm']))
+    for flag in row['forced_match']:
+        assert check(dict(row, forced_match=[f for f in row['forced_match'] if f != flag]))
+    assert check({k: v for k, v in row.items() if k != 'gte_lzc_range'})
+    for bad in ([], ['0x80052460', '0x80052474'], ['0x80052464', '0x80052474']):
+        assert check(dict(row, gte_lzc_range=bad))
+    call = 'SF_GTE_LZC(leadingBits, extent);'
+    assert body.count(call) == 1
+    for bad in ('', call + call, 'SF_GTE_LZC(extent, leadingBits);', 'SF_GTE_OTHER(leadingBits, extent);',
+                call + ' SF_LOAD_DELAY();', call + ' __asm__ volatile("nop");'):
+        assert check(text=body.replace(call, bad))
+    assert audit.check_original_inline_asm(row, [(body, lead)] * 2, 'MAIN')
+
+    # Check the ROM-free path and rejection of a wrong sequence inside an otherwise valid address span.
+    image = tmp_path / 'image'
+    monkeypatch.setattr(audit, 'RETAIL_EXE', image)
+    assert not check()
+    data = bytearray(0x838)
+    data[0x18:0x1c] = (0x80052448).to_bytes(4, 'little')
+    image.write_bytes(data)
+    assert 'retail GTE transfer differs' in check()[0]
+    image.write_bytes(b'')
+    assert check()
+    header = tmp_path / 'include/sf/psx_inline.h'
+    header.parent.mkdir(parents=True)
+    original = (ROOT / 'include/sf/psx_inline.h').read_text()
+    monkeypatch.setattr(audit, 'ROOT', tmp_path)
+    for bad in (original.replace('mfc2 %0, $31', 'mfc2 %0, $30'), original.replace('"=r"(out)', '"r"(out)')):
+        header.write_text(bad)
+        assert 'tied output' in check()[0]
