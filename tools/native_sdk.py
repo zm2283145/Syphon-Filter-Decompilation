@@ -57,15 +57,34 @@ PRIVATE_BSS = {
     ('LIBGPU', 'SYS'): 0x801252c8, ('LIBGS', 'GS_001'): 0x80125418,
     ('LIBGTE', 'PATCHGTE'): 0x80125438, ('LIBPAD', 'PADMAIN'): 0x801279a8,
     ('LIBPAD', 'PADCMD'): 0x801279c8, ('LIBPAD', 'PADPORTD'): 0x801279d8,
+    ('LIBSND', 'VM_INIT'): 0x80127898,
 }
 
 # Only one archive member consumes each of these COMMONs. Cross-check its
 # allocation record and the reviewed references within that member.
 LOCAL_COMMON = {
+    ('LIBDS.LIB', 'DSCB'): {'GlobalCallback': (0x80131008, 12, {0, 4, 8})},
     ('LIBGPU.LIB', 'SYS'): {'_que': (0x80135f08, 6144, {0, 4, 8, 12})},
     ('LIBSND.LIB', 'VM_F'): {'_svm_envx_ptr': (0x80135db4, 4, {0}),
                              '_svm_envx_hist': (0x8013d478, 64, {0})},
 }
+
+LOCAL_WORDS = {
+    ('LIBSND.LIB', 'VM_F'): {'_autovol': (0x801311a8, 35), '_autopan': (0x80130f04, 35)},
+    ('LIBGS.LIB', 'GS_104'): {'GsCLIP3near': (0x8013b8c4, 43), 'GsLIGHT_MODE': (0x8013b8c0, 43),
+                              'GsCLIP3far': (0x80130ed8, 43)},
+}
+
+
+def local_word(obj, raw, name, reference, expected):
+    """A word-sized COMMON read or written in full by its own declaring module."""
+    addr, hi, lo, delta = reference
+    num, = (i for i, (n, sid, off) in obj.xdefs.items()
+            if n == name and obj.sections[sid].name == '.bss' and off is None)
+    word, = struct.unpack_from('<I', raw, lo)
+    if (obj.common_sizes[num] != 4 or addr % 4 or delta or lo != hi + 4
+            or (addr, word >> 26) != expected):
+        raise ValueError('Unverified SDK word: ' + name)
 
 
 def numeric_audio(units, targets, archives):
@@ -204,6 +223,12 @@ def operand(expr, obj, text, group, private=None):
     else:
         if private and sid in private:
             alias, first = private[sid]
+            # ISO9660 compares its cursor with the end of the buffer, without
+            # accessing that address. Keep the one-past addend on the ELF pair.
+            if (alias == '__sf_sdk_80125478' and addend == obj.sections[sid].bss == 9216
+                    and group[0].row['module'] == 'ISO9660'
+                    and struct.unpack_from('<II', text.data, 0x874) == (0x0202102b, 0x1440ffb2)):
+                return alias, addend
             if first <= addend < (len(obj.sections[sid].data) or obj.sections[sid].bss):
                 return alias, addend - first
             return None
@@ -339,6 +364,12 @@ def assemble_sdk(units, folder, targets):
         private = {}
         if key != CDREAD_44:
             raw = b''.join(targets[u.bank, u.name] for u in group)
+            if key == ('LIBSPU.LIB', 'S_SAV'):
+                for caller, reg in [('SpuSetNoiseVoice', 202), ('SpuSetReverbVoice', 204)]:
+                    low, call, high = struct.unpack_from('<III', targets['MAIN', caller], 8)
+                    if (low != 0x24060000 | reg or high != 0x24070000 | (reg + 1)
+                            or call != 0x0c000000 | ((group[0].start >> 2) & 0x3ffffff)):
+                        raise ValueError('Unexpected SPU voice register pair: ' + caller)
             local = defaultdict(list)
             common = defaultdict(list)
             for name, addr, hi, lo, delta in storage_references(obj, text, raw):
@@ -348,6 +379,11 @@ def assemble_sdk(units, folder, targets):
                     sites[name][addr].setdefault(f'{library}:{module}', (hi, lo, delta))
                     if name in LOCAL_COMMON.get(key, {}):
                         common[name].append((addr, hi, lo, delta))
+                    if name in LOCAL_WORDS.get(key, {}):
+                        ref = (addr, hi, lo, delta)
+                        local_word(obj, raw, name, ref, LOCAL_WORDS[key][name])
+                        proof = dict(provider=f'{library}:{module}', symbol=name, reference=ref)
+                        allocations.append((name, addr, 4, proof))
                     if key == ('LIBSPU.LIB', 'S_CRWA') and name == '_spu_zerobuf':
                         if addr != 0x801151e8:
                             raise ValueError('Wrong SPU zero buffer reference')
@@ -364,13 +400,23 @@ def assemble_sdk(units, folder, targets):
             for sid, refs in local.items():
                 section = obj.sections[sid]
                 base = PRIVATE_BSS.get((path.stem, module))
-                if section.name != '.bss' or base is None or len(refs) < 2:
+                if section.name != '.bss' or base is None:
                     continue
                 if any(addr != base for addr, _, _, _ in refs):
                     raise ValueError('SDK BSS placement mismatch: ' + module)
                 # ISO9660 also forms a one-past pointer. It proves no storage.
                 refs = [ref for ref in refs if ref[3] < section.bss]
-                if len(refs) < 2:
+                if key == ('LIBSND.LIB', 'VM_INIT'):
+                    # SpuInitMalloc(32, .bss+8) uses eight-byte entries;
+                    # the 272-byte section fits exactly between C_011 and PADMAIN.
+                    malloc = next(u for u in units if u.bank == 'MAIN' and u.name == 'SpuInitMalloc')
+                    call, count = struct.unpack_from('<II', raw, 0x3c)
+                    if (refs != [(base, 0x2c, 0x30, 8)] or section.bss != 272 or count != 0x24040020
+                            or call != 0x0c000000 | ((malloc.start >> 2) & 0x3ffffff)
+                            or base + section.bss != PRIVATE_BSS['LIBPAD', 'PADMAIN']
+                            or not any(a + size == base for _, a, size, _ in allocations if size)):
+                        raise ValueError('Unexpected VM heap placement')
+                elif len(refs) < 2:
                     continue
                 alias = f'__sf_sdk_{base:08x}'
                 private[sid] = alias, 0

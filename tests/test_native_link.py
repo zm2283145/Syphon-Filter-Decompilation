@@ -161,6 +161,30 @@ def test_displaced_array_access_needs_both_data_labels():
     assert joint.close(units, imports)[0] == [1]
 
 
+def test_spu_queue_requires_both_halfword_indices():
+    text = bytearray(0xac)
+    struct.pack_into('<I', text, 0x98, 0x00061840)
+    struct.pack_into('<I', text, 0xa0, 0x24a5fe78)
+    assert not joint.spu_queue_index(text, 0xa0)
+    struct.pack_into('<I', text, 0xa8, 0x00072040)
+    assert joint.spu_queue_index(text, 0xa0)
+
+
+def test_local_word_rejects_a_partial_access_or_mismatched_size():
+    obj = Obj()
+    obj.sections[1] = Section(1, '.bss', 0, 4)
+    obj.xdefs[7] = ('field', 1, None)
+    obj.common_sizes[7] = 4
+    args = ('field', (0x80131000, 0, 4, 0), (0x80131000, 35))
+    raw = struct.pack('<II', 0x3c028013, 0x8c421000)
+    native_sdk.local_word(obj, raw, *args)
+    with pytest.raises(ValueError, match='Unverified SDK word'):
+        native_sdk.local_word(obj, struct.pack('<II', 0x3c028013, 0x94421000), *args)
+    obj.common_sizes[7] = 8
+    with pytest.raises(ValueError, match='Unverified SDK word'):
+        native_sdk.local_word(obj, raw, *args)
+
+
 def test_midi_bias_requires_register_index_and_correct_dispatch_case():
     text = bytearray(0xb58)
     struct.pack_into('<III', text, 0xb4c, 0x3c010000, 0x00300821, 0x9025fff0)

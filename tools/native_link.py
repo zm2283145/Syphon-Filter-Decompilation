@@ -574,6 +574,23 @@ def midi_index(content, offset, bias):
             and (case != 1 or struct.unpack_from('<I', content, 0xce4)[0] == 0x14400004))
 
 
+def spu_queue_index(content, offset):
+    # The SDK biases the queue by -196 halfwords before indexing by SPU
+    # register number. The two callers supply 202..205 (bytes 12..19).
+    shifts = {
+        0x18: (0x2c, 0x00071040, 0x38, 0x00061040),
+        0xa0: (0x98, 0x00061840, 0xa8, 0x00072040),
+        0x15c: (0x154, 0x00061840, 0x170, 0x00072040),
+        0x230: (0x228, 0x00071840, 0x234, 0x00061040),
+    }
+    if offset not in shifts:
+        return False
+    a, first, b, second = shifts[offset]
+    return (b + 4 <= len(content) and struct.unpack_from('<I', content, offset)[0] in (0x2484fe78, 0x24a5fe78)
+            and struct.unpack_from('<I', content, a)[0] == first
+            and struct.unpack_from('<I', content, b)[0] == second)
+
+
 def inspect(unit, output):
     """Keep original relocations; remove only assembler tail alignment from private copies."""
     elf = read_elf(unit.path)
@@ -636,6 +653,16 @@ def inspect(unit, output):
             else:
                 addend = struct.unpack_from('<h', content, offset)[0] << (16 if kind == 5 else 0)
             if not symbol['section']:
+                if (unit.name == '_SpuSetAnyVoice' and symbol['name'] == '_spu_RQ' and kind == 6
+                        and addend == -392 and spu_queue_index(content, offset)):
+                    addend = 12
+                    unit.widths['_spu_RQ', addend] = 8
+                if (unit.name == 'CdSearchFile' and symbol['name'] == '__sf_sdk_80125478'
+                        and kind == 6 and offset == 0x870 and addend == 9216
+                        and struct.unpack_from('<III', content, offset) == (0x24422400, 0x0202102b, 0x1440ffb2)):
+                    # SLTU compares against the exclusive end; it needs the
+                    # buffer provider, not a byte of the next allocation.
+                    addend = 0
                 if (unit.name == 'SoundSeqCallback' and symbol['name'] == 'SfByte_80116868'
                         and kind == 6 and midi_index(content, offset, addend)):
                     addend = 0
@@ -656,6 +683,9 @@ def inspect(unit, output):
         if unit.code:
             opcode = word >> 26
             if word == 0x3c018000 and divide_guard(content, offset):
+                continue
+            if (unit.name == 'SetDrawMove' and offset == 0x30 and word == 0x3c028000
+                    and struct.unpack_from('<I', content, offset + 4)[0] == 0xad020008):
                 continue
             if opcode == 15 and word & 0xffff == 0x8000 and spu_allocation_flag(unit.name, content, offset):
                 continue
