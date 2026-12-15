@@ -241,3 +241,13 @@ signed halfword tick positions with an unsigned shift. The US compiler
 produces the full function and the separate 48-byte switch block at
 `0x80011D20` without register constraints. The switch block already belongs
 to `D_80011D20` in the data ledger.
+
+US `sub_80036A1C` (5,756 bytes, joystick look and camera update) uses the
+team's input draft and the author's permission to adapt
+[MrSapps/UnfilteredSyphon](https://github.com/MrSapps/UnfilteredSyphon/blob/76bbd94047fd53b2305913c595bc5d4eaef1b256/src/main/joystick.c)
+`iJoyLookStick`, `JoyBitMask` and the signed angle and speed formulas.
+The US version uses different camera modes, controller mappings and
+stillness tests. Its final camera limits use the existing retail data
+objects `D_80011440` through `D_80011480`. The [forced C
+classification](BYTEMATCH.md#us-joystick-look-at-0x80036a1c) documents the
+compiler-dependent choices.

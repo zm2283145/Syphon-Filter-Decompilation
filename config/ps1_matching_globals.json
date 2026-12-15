@@ -9258,6 +9258,34 @@
       "size": 2,
       "access_width": 2,
       "identity_evidence": "ParticleUpdateTaser: halfword snapshot of the initial sag amplitude. Access only."
+    },
+    {
+      "name": "D_80011440",
+      "address": "0x80011440",
+      "size": 16,
+      "access_width": 4,
+      "identity_evidence": "Existing MAIN .rdata object in src/data/data_rdata_80010000.c. sub_80036A1C copies the three-component mask with four word loads. Access only."
+    },
+    {
+      "name": "D_80011460",
+      "address": "0x80011460",
+      "size": 16,
+      "access_width": 4,
+      "identity_evidence": "Existing MAIN .rdata object in src/data/data_rdata_80010000.c. sub_80036A1C copies the camera angle minimum with four word loads. Access only."
+    },
+    {
+      "name": "D_80011470",
+      "address": "0x80011470",
+      "size": 16,
+      "access_width": 4,
+      "identity_evidence": "Existing MAIN .rdata object in src/data/data_rdata_80010000.c. sub_80036A1C copies the turn-state camera limits with four word loads. Access only."
+    },
+    {
+      "name": "D_80011480",
+      "address": "0x80011480",
+      "size": 16,
+      "access_width": 4,
+      "identity_evidence": "Existing MAIN .rdata object in src/data/data_rdata_80010000.c. sub_80036A1C copies the fixed-point limit multipliers with four word loads. Access only."
     }
   ]
 }

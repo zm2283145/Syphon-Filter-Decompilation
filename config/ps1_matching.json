@@ -18814,6 +18814,24 @@
         "size": 48,
         "target_sha256": "35f88609ae0f80e762acdc62035eb3e385221e3b2fd3db6cb99fe5a8beab3f3f"
       }
+    },
+    {
+      "name": "sub_80036A1C",
+      "address": "0x80036A1C",
+      "size": 5756,
+      "target_sha256": "0220613c5b6f48d2c74801db18bb2482c7a4c9dba2f88536e28eb01e6a886bca",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCASJoystickGobjID,gameObjectsInfo,gCamera,gSniperMode"
+      ],
+      "forced_match": [
+        "shaping_local",
+        "block_barrier",
+        "offset_arithmetic",
+        "spelled_arithmetic"
+      ]
     }
   ],
   "external_functions": [
@@ -20586,10 +20604,6 @@
     {
       "name": "GameCameraSetModeFixed",
       "address": "0x8001CC64"
-    },
-    {
-      "name": "sub_80036A1C",
-      "address": "0x80036A1C"
     },
     {
       "name": "sub_80031F2C",

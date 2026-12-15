@@ -21102,3 +21102,588 @@ uint8_t sub_80041830(uint8_t active)
 #undef XY32
 }
 #endif
+
+#ifdef SF_PS1_MATCHING
+/* 0x80036A1C, joystick look and camera update. US retail reconstruction
+ * from the team's input draft and the permitted MrSapps/UnfilteredSyphon
+ * 76bbd940 joystick.c (iJoyLookStick and JoyBitMask). See docs/UPSTREAM.md.
+ * FORCED: shaping_local for the shared vector slots, address-taken projections,
+ * speed spill and folded state test. block_barrier separates the first two
+ * mode flags. offset_arithmetic uses the retail stick and camera access views.
+ * spelled_arithmetic keeps signed fixed-point truncation and wrap explicit. */
+int32_t sub_80036A1C(void *controller)
+{
+    typedef struct {
+        int32_t word[4];
+    } JoyVec;
+    uint32_t entry_camera, counter_word, mode_word;
+    uint32_t actor;
+    uint32_t move, look;
+    uint8_t still;
+    uint8_t firstPerson;
+    uint8_t behind;
+    int zoomOut;
+    int minZoom;
+    int zoomIn;
+    int maxZoom;
+    uint32_t sniper;
+    uint32_t zoomCamera;
+    int ticks;
+    int32_t *override;
+    int eyeZ;
+    int strafe;
+    int rightTicks;
+    int leftTicks;
+    uint32_t panCamera;
+    uint32_t maskCamera;
+    int maxSpeed;
+    uint32_t motionState;
+    int action;
+    int flags;
+    int unitX;
+    uint32_t turnState;
+    int turnAction;
+    int turnFlags;
+    int unitZ;
+    int moveX;
+    int fov;
+    uint32_t fovCamera;
+    int forwardX;
+    int forwardY;
+    int sideX;
+    int sideY;
+    int limit;
+    int adjusted;
+    int lateral;
+    /* Only X, Y and Z are fields. CameraAccessMoveInfo(3, 6, 1) consumes
+     * three words through sub_800195D8, with X and Y enabled here.
+     * The 16-byte PS1 copy includes padding, never a fourth input. */
+    typedef struct {
+        int32_t axis[3];
+        unsigned : 32;
+    } CameraPacket;
+    typedef char JoyPacketIs16Bytes[(sizeof(CameraPacket) == 16) ? 1 : -1];
+    CameraPacket packet;
+#define cam packet.axis
+    SfOffset4 axes;
+    uint8_t *pad[2];
+    union {
+        JoyVec vector;
+        SfOffset4 bits;
+    } basis;
+#define basis_vector basis.vector
+
+    /* Zoom and the later line-of-sight and motion vectors occupy
+     * overlapping stack slots with disjoint lifetimes. */
+    union {
+        JoyVec sniper;
+        struct {
+            int32_t reserved[2];
+            int32_t target[4];
+            JoyVec cur;
+        } motion;
+    } statevec;
+#define zoom statevec.sniper
+#define los statevec.motion.target
+#define motion_vector statevec.motion.cur
+    /* The compiler spills the scaled speed at offset 116. */
+    struct {
+        int hole, speed;
+    } timing;
+#define speed timing.speed
+    {
+        JoyVec rate;
+        int32_t side[4];
+        int along;
+        int across;
+#define r_u8(addr) (*(uint8_t *)(addr))
+#define w_u8(addr, v) (r_u8(addr) = (v))
+#define r_u32(addr) (*(uint32_t *)(addr))
+#define w_u32(addr, v) (r_u32(addr) = (v))
+        auto inline int32_t JoySpeedUnits(int32_t scale);
+        inline int32_t JoySpeedUnits(int32_t scale)
+        {
+            int32_t product = (int32_t)((uint32_t)scale << 2);
+            if (product < 0)
+                return (int32_t)(0u - (uint32_t)((int32_t)(0u - (uint32_t)product) >> 12));
+            return product >> 12;
+        }
+
+        auto inline void JoyStoreVector(uint32_t camera, uint32_t offset, const SfOffset4 *values);
+        inline void JoyStoreVector(uint32_t camera, uint32_t offset, const SfOffset4 *values)
+        {
+            *(SfOffset4 *)(camera + offset) = *values;
+        }
+
+        auto inline int32_t JoyDirection(uint32_t object, uint8_t reverse);
+        inline int32_t JoyDirection(uint32_t object, uint8_t reverse)
+        {
+            int32_t x, z;
+            if (reverse) {
+                z = (int32_t)r_u32(object + 24u);
+                x = (int32_t)r_u32(object + 16u);
+                z = (int32_t)(0u - (uint32_t)z);
+            } else {
+                x = (int32_t)r_u32(object + 16u);
+                z = (int32_t)r_u32(object + 24u);
+            }
+            return (int32_t)sf_math_arctan_provider(x, z);
+        }
+
+        extern int32_t gCASJoystickGobjID;
+        extern const SfOffset4 D_80011440, SfJoyZeroVector, D_80011460, D_80011470, D_80011480;
+        extern void InterfaceSetSniperDoodads(int32_t, int32_t, int32_t);
+#define JOY_ANGLE(r) ((int32_t)((r) ? 0u - JoyDirection(look, 1) : (uint32_t)JoyDirection(look, 0)))
+#define JOY_ABS(x) ((x) >= 0 ? (x) : (int32_t)(0u - (uint32_t)(x)))
+#define JOY_SCALE(a, b, k)                                                                                        \
+    ((uint32_t)((int32_t)((uint32_t)JoySpeedUnits(speed) * ((uint32_t)JOY_ABS(JOY_ANGLE(a)) - (uint32_t)(b))) /   \
+                (k))                                                                                              \
+     << 12)
+
+        auto inline int32_t JoyStillAndTurn(SfJpGobj * actor);
+        inline int32_t JoyStillAndTurn(SfJpGobj * actor)
+        {
+            int8_t still = 0;
+            if (SfJpTurnIsStill(actor) && SfJpCasIsStill(actor))
+                still = 1;
+            return still;
+        }
+
+        auto inline uint32_t JoyBitMask(uint8_t * bits, int32_t idx);
+        inline uint32_t JoyBitMask(uint8_t * bits, int32_t idx)
+        {
+            uint32_t misalign = (uint32_t)bits & 3u;
+            int32_t word;
+            uint32_t bit;
+            if (misalign != 0) {
+                idx = (int32_t)((uint32_t)idx + misalign * 8u);
+                bits = (uint8_t *)((uint32_t)bits & ~3u);
+            }
+            word = idx >> 5;
+            bit = 1u << (idx & 31);
+            return r_u32((uint32_t)bits + (uint32_t)word * 4u) & bit;
+        }
+
+        (void)&along;
+        (void)&across;
+        /* The two 60-byte stick records begin at offsets 160 and 220. */
+        move = (uint32_t)controller + 160u;
+        actor = r_u32((uint32_t)&gameObjectsInfo[gCASJoystickGobjID] + 52u);
+        axes = SfJoyZeroVector;
+        look = (uint32_t)controller + 220u;
+        still = JoyStillAndTurn((SfJpGobj *)actor);
+        /* Keep the still result ahead of the first camera-mode test. */
+        do {
+        } while (0);
+        firstPerson = 0;
+        if ((uint8_t)GameCameraCheckMode(6) || (uint8_t)GameCameraCheckMode(7) ||
+            (uint8_t)GameCameraCheckMode(8) || (uint8_t)GameCameraCheckMode(9))
+            firstPerson = 1;
+        behind = (uint8_t)GameCameraCheckMode(0);
+        /* Update zoom and pass the camera angles and FOV to the HUD. */
+        if (gSniperMode - 2u < 2u) {
+            EGSDeviceControllerRead(pad, 0);
+            if (JoyBitMask(pad[0] + 4u, (int32_t)r_u32((uint32_t)controller + 32u))) {
+                zoomOut = (int32_t)r_u32((uint32_t)controller + 372u);
+                minZoom = (int32_t)((uint32_t)zoomOut - 45u);
+                if (zoomOut <= 0) {
+                    if (minZoom < -45)
+                        minZoom = -45;
+                    w_u32((uint32_t)controller + 372u, (uint32_t)minZoom);
+                    goto apply_zoom;
+                }
+            } else {
+                if (JoyBitMask(pad[0] + 4u, (int32_t)r_u32((uint32_t)controller + 48u))) {
+                    zoomIn = (int32_t)r_u32((uint32_t)controller + 372u);
+                    if (zoomIn >= 0) {
+                        maxZoom = 45;
+                        if ((int32_t)((uint32_t)zoomIn + 45u) < 46)
+                            maxZoom = (int32_t)((uint32_t)zoomIn + 45u);
+                        w_u32((uint32_t)controller + 372u, (uint32_t)maxZoom);
+                        goto apply_zoom;
+                    }
+                }
+            }
+            w_u32((uint32_t)controller + 372u, 0u);
+        apply_zoom:
+            entry_camera = (uint32_t)SniperGetCam();
+            counter_word = r_u32((uint32_t)controller + 372u);
+            w_u32(entry_camera + 3356u, counter_word);
+            entry_camera = (uint32_t)SniperGetCam();
+            w_u8(entry_camera + 3392u, 1u);
+            sniper = (uint32_t)SniperGetCam();
+            CameraAccessMoveInfo((SfCamera *)sniper, 3, 8, 1);
+            CameraAccessFrameInfo((uint8_t *)gCamera, 0, 0, 4);
+            basis_vector = *(const JoyVec *)((uint32_t)gCamera + 3356u);
+            zoomCamera = (uint32_t)SniperGetCam();
+            if (!r_u32(zoomCamera + 3028u))
+                zoom.word[0] = (int32_t)r_u32(zoomCamera + 3036u);
+            else
+                zoom = *(const JoyVec *)(zoomCamera + 3036u);
+            InterfaceSetSniperDoodads(basis_vector.word[0], basis_vector.word[1], zoom.word[0]);
+        } else
+            w_u32((uint32_t)controller + 372u, 0u);
+
+        /* A sustained pan substitutes the camera X/Z for the actor test point. */
+        if ((uint8_t)GameCameraCheckMode(6) || (uint8_t)GameCameraCheckMode(7) ||
+            (uint8_t)GameCameraCheckMode(8)) {
+            basis.bits = SfJoyZeroVector;
+            ticks = (int32_t)r_u32((uint32_t)controller + 376u);
+            if (ticks < 0)
+                ticks = (int32_t)(0u - (uint32_t)ticks);
+            override = 0;
+            if ((unsigned int)ticks >= 0x14) {
+                LOSGetGobjLOSTestPoint((void *)actor, los);
+                motion_vector.word[0] = (int32_t)r_u32(r_u32(r_u32((uint32_t)gCamera)) + 20u);
+                motion_vector.word[1] = (int32_t)r_u32(r_u32(r_u32((uint32_t)gCamera)) + 24u);
+                override = los;
+                eyeZ = (int32_t)r_u32(r_u32(r_u32((uint32_t)gCamera)) + 28u);
+                motion_vector.word[1] = (int32_t)(0u - (uint32_t)motion_vector.word[1]);
+                los[0] = motion_vector.word[0];
+                motion_vector.word[2] = eyeZ;
+                los[2] = eyeZ;
+            }
+            LOSOverride(override);
+            strafe = (int32_t)r_u32((uint32_t)controller + 24u);
+            if (strafe == 1) {
+                basis_vector.word[0] = 128;
+                rightTicks = (int32_t)r_u32((uint32_t)controller + 376u);
+                if (rightTicks <= 0)
+                    w_u32((uint32_t)controller + 376u, 1u);
+                else if (rightTicks < 20)
+                    w_u32((uint32_t)controller + 376u, (uint32_t)rightTicks + 1u);
+            } else if (strafe == 2) {
+                basis_vector.word[0] = -128;
+                leftTicks = (int32_t)r_u32((uint32_t)controller + 376u);
+                if (leftTicks >= 0)
+                    w_u32((uint32_t)controller + 376u, 0xFFFFFFFFu);
+                else if (leftTicks >= -19)
+                    w_u32((uint32_t)controller + 376u, (uint32_t)leftTicks - 1u);
+            } else {
+                basis_vector.word[0] = 0;
+                w_u32((uint32_t)controller + 376u, 0u);
+            }
+            axes.word[0] = 1;
+            axes.word[1] = 0;
+            axes.word[2] = 0;
+            panCamera = (uint32_t)gCamera;
+            *(JoyVec *)(panCamera + 3356u) = basis_vector;
+            maskCamera = (uint32_t)gCamera;
+            JoyStoreVector(maskCamera, 3376u, &axes);
+            w_u8((uint32_t)gCamera + 3392u, 0u);
+            CameraAccessMoveInfo(gCamera, 1, 1, 1);
+        } else {
+            w_u32((uint32_t)controller + 376u, 0u);
+            LOSOverride(0);
+        }
+        /* Scale the turn speed by the stick angle and source dead zone. */
+        mode_word = gSniperMode;
+        if (mode_word - 2u < 2u || mode_word == 4u) {
+            maxSpeed = 184320;
+            speed = 184320;
+            goto apply_length;
+        }
+        if (firstPerson) {
+            GameCameraCheckMode(9);
+            maxSpeed = 311296;
+        } else if (behind) {
+            {
+                int resting = SfJpGobjIsStill((SfJpGobj *)actor);
+                /* Both cases use the same base speed in retail. Reuse the
+                 * acceleration test below to preserve the extra active-byte
+                 * read at +1588. The folded comparisons are source shaping. */
+                uint8_t active;
+                if (resting &&
+                    ((uint32_t)(active = r_u8(r_u32(actor + 16u) + 8u)) - 1u < 2u || (uint8_t)active == 9))
+                    maxSpeed = 311296;
+                else
+                    maxSpeed = 311296;
+            }
+            motionState = r_u32(actor + 16u);
+            action = r_u8(motionState + 8u);
+            if (action != 10) {
+                flags = (int32_t)r_u32(motionState);
+                if ((flags & 0x8000) == 0 && action != 12 && action != 7 && (flags & 0x2000) == 0 && action != 4 &&
+                    (flags & 0x1000) == 0)
+                    maxSpeed = (int32_t)((uint32_t)maxSpeed * 3) / 2;
+            }
+        } else
+            maxSpeed = 311296;
+
+        unitX = (int32_t)r_u32(look + 16u);
+        speed = maxSpeed;
+        if (!unitX && !r_u32(look + 20u)) {
+            if (!r_u32(look + 24u))
+                goto apply_length;
+        }
+        turnState = r_u32(actor + 16u);
+        turnAction = r_u8(turnState + 8u);
+        if (turnAction == 10 || ((turnFlags = (int32_t)r_u32(turnState)) & 0x8000) || turnAction == 12 ||
+            turnAction == 7 || (turnFlags & 0x2000)) {
+            unitZ = (int32_t)r_u32(look + 24u);
+            if (JOY_ABS(unitZ) >= 2634)
+                speed = 0;
+        } else {
+            if (turnAction == 4 || (turnFlags & 0x1000) != 0) {
+                speed = 0;
+                goto apply_length;
+            }
+            if (r_u32((uint32_t)controller + 356u)) {
+                int32_t units = JoySpeedUnits(speed);
+                if (JOY_ABS(JOY_ANGLE(0)) <= 1024)
+                    speed = (uint32_t)((int32_t)((uint32_t)units * (uint32_t)JOY_ABS(JOY_ANGLE(0))) / 4096) << 12;
+                else
+                    speed = (uint32_t)(units / 4) << 12;
+            } else if (!still) {
+                if (r_u32(look + 36u) == 1 || r_u32(look + 40u) == 1 || r_u32(look + 36u) == 0 ||
+                    r_u32(look + 40u) == 0) {
+                    if (r_u32((uint32_t)controller + 348u) >= 2) {
+                        if ((int32_t)((uint32_t)JOY_ABS(JOY_ANGLE(1)) - 284u) > 0)
+                            speed = JOY_SCALE(1, 284, 2960);
+                        else
+                            speed = 0;
+                    } else if ((int32_t)((uint32_t)JOY_ABS(JOY_ANGLE(0)) - 284u) > 0)
+                        speed = JOY_SCALE(0, 284, 2960);
+                    else
+                        speed = 0;
+                } else if (r_u32((uint32_t)controller + 348u) >= 2)
+                    speed = JOY_SCALE(1, 0, 4096);
+                else
+                    speed = JOY_SCALE(0, 0, 4096);
+            }
+        }
+
+    apply_length:
+        if (firstPerson)
+            speed = EGSMathFIXMul(speed, (int32_t)r_u32(move + 32u));
+        else
+            speed = EGSMathFIXMul(speed, (int32_t)r_u32(look + 32u));
+        if ((r_u32(look + 36u) == 1 || r_u32(look + 40u) == 1 || !r_u32(look + 36u) || !r_u32(look + 40u)) &&
+            !still && behind && !r_u32((uint32_t)controller + 356u)) {
+            {
+                uint32_t motion;
+                moveX = (int32_t)r_u32(move);
+                w_u32(move + 52u, 0u);
+                if (moveX <= 0) {
+                    if (moveX < 0)
+                        motion = 0u - (uint32_t)speed;
+                    else
+                        motion = 0u;
+                } else
+                    motion = (uint32_t)speed;
+                w_u32(move + 44u, motion);
+            }
+        } else {
+            if (firstPerson) {
+                mode_word = gSniperMode;
+                if (mode_word - 2u < 2u || mode_word == 4u) {
+                    rate.word[1] = 294;
+                    rate.word[2] = 4096;
+                    fovCamera = (uint32_t)SniperGetCam();
+                    if (!r_u32(fovCamera + 3028u))
+                        rate.word[0] = (int32_t)r_u32(fovCamera + 3036u);
+                    else
+                        rate = *(JoyVec *)(fovCamera + 3036u);
+                    fov = rate.word[0];
+                    rate.word[1] = (int32_t)((uint32_t)rate.word[1] * (uint32_t)fov) / 827;
+                } else if ((uint8_t)GameCameraCheckMode(9)) {
+                    rate.word[1] = 256;
+                    rate.word[2] = 3072;
+                } else if (gSniperMode == 5u) {
+                    rate.word[1] = 341;
+                    rate.word[2] = 4096;
+                } else {
+                    rate.word[1] = 128;
+                    rate.word[2] = 614;
+                }
+            } else {
+                int resting = SfJpGobjIsStill((SfJpGobj *)actor);
+                if (resting && (((SfJpGobj *)actor)->cas->active == 1 || ((SfJpGobj *)actor)->cas->active == 2 ||
+                                ((SfJpGobj *)actor)->cas->active == 9))
+                    rate.word[1] = 409;
+                else
+                    rate.word[1] = 273;
+                rate.word[2] = 4096;
+            }
+
+            if (rate.word[1] >= 4097)
+                rate.word[1] = 4096;
+            if (rate.word[2] >= 4097)
+                rate.word[2] = 4096;
+            rate.word[1] = EGSMathFIXMul(rate.word[1], speed);
+            rate.word[2] = EGSMathFIXMul(rate.word[2], maxSpeed);
+            if (speed && rate.word[1] < 61)
+                rate.word[1] = 61;
+            if (maxSpeed && rate.word[2] < 61)
+                rate.word[2] = 61;
+            /* Resolve the old turn along the input and its perpendicular.
+             * Approach the requested speed while damping the side component. */
+            motion_vector = *(JoyVec *)(move + 44u);
+            basis_vector = *(JoyVec *)(move + 16u);
+            if (!basis_vector.word[0] && !basis_vector.word[1] && !basis_vector.word[2] &&
+                (motion_vector.word[0] || motion_vector.word[1] || motion_vector.word[2])) {
+                GTEMath_VectorNormal((uint32_t)(&motion_vector.word[0]), (uint32_t)(&basis_vector.word[0]));
+                basis_vector.word[0] = (int32_t)(0u - (uint32_t)basis_vector.word[0]);
+                basis_vector.word[1] = (int32_t)(0u - (uint32_t)basis_vector.word[1]);
+                basis_vector.word[2] = (int32_t)(0u - (uint32_t)basis_vector.word[2]);
+            }
+            side[1] = 0;
+            side[0] = basis_vector.word[2];
+            side[2] = (int32_t)(0u - (uint32_t)basis_vector.word[0]);
+            forwardX = EGSMathFIXMul(motion_vector.word[0], basis_vector.word[0]);
+            forwardY = EGSMathFIXMul(motion_vector.word[1], basis_vector.word[1]);
+            along = (int32_t)((uint32_t)forwardX + (uint32_t)forwardY +
+                              (uint32_t)EGSMathFIXMul(motion_vector.word[2], basis_vector.word[2]));
+            sideX = EGSMathFIXMul(motion_vector.word[0], side[0]);
+            sideY = EGSMathFIXMul(motion_vector.word[1], side[1]);
+            across = (int32_t)((uint32_t)sideX + (uint32_t)sideY +
+                               (uint32_t)EGSMathFIXMul(motion_vector.word[2], side[2]));
+            if (along > speed) {
+                adjusted = (int32_t)((uint32_t)along - (uint32_t)rate.word[2]);
+                limit = adjusted;
+                if (speed >= limit)
+                    limit = speed;
+                along = limit;
+            } else if (along >= 0) {
+                limit = speed;
+                if ((int32_t)((uint32_t)along + (uint32_t)rate.word[1]) < limit)
+                    limit = (int32_t)((uint32_t)along + (uint32_t)rate.word[1]);
+                along = limit;
+            } else {
+                adjusted = (int32_t)((uint32_t)along + (uint32_t)rate.word[2]);
+                if (adjusted > 0)
+                    adjusted = 0;
+                along = adjusted;
+            }
+            if (across > 0) {
+                lateral = (int32_t)((uint32_t)across - (uint32_t)rate.word[1]);
+                if (lateral < 0)
+                    lateral = 0;
+                across = lateral;
+            } else if (across < 0) {
+                lateral = (int32_t)((uint32_t)across + (uint32_t)rate.word[1]);
+                if (lateral > 0)
+                    lateral = 0;
+                across = lateral;
+            }
+            basis_vector.word[0] = EGSMathFIXMul(basis_vector.word[0], along);
+            basis_vector.word[1] = EGSMathFIXMul(basis_vector.word[1], along);
+            basis_vector.word[2] = EGSMathFIXMul(basis_vector.word[2], along);
+            side[0] = EGSMathFIXMul(side[0], across);
+            side[1] = EGSMathFIXMul(side[1], across);
+            side[2] = EGSMathFIXMul(side[2], across);
+            w_u32(move + 44u, (uint32_t)basis_vector.word[0] + (uint32_t)side[0]);
+            w_u32(move + 48u, (uint32_t)basis_vector.word[1] + (uint32_t)side[1]);
+            w_u32(move + 52u, (uint32_t)basis_vector.word[2] + (uint32_t)side[2]);
+        }
+
+        {
+            SfOffset4 literal;
+            /* Convert fixed-point requests to signed steps, retaining a
+             * one-unit step for nonzero movement below the unit threshold. */
+            cam[0] = r_u32(move + 52u);
+            cam[1] = r_u32(move + 44u);
+            cam[2] = 0;
+            {
+                if ((cam[0] >= 0 ? cam[0] : (int32_t)(0u - (uint32_t)cam[0])) > 4096)
+                    cam[0] = (cam[0] >= 0 ? cam[0] >> 12
+                                          : (int32_t)(0u - (uint32_t)((int32_t)(0u - (uint32_t)cam[0]) >> 12)));
+                else
+                    cam[0] = (cam[0] > 0 ? 1 : cam[0] >> 31);
+            }
+            {
+                if ((cam[1] >= 0 ? cam[1] : (int32_t)(0u - (uint32_t)cam[1])) > 4096)
+                    cam[1] = (cam[1] >= 0 ? cam[1] >> 12
+                                          : (int32_t)(0u - (uint32_t)((int32_t)(0u - (uint32_t)cam[1]) >> 12)));
+                else
+                    cam[1] = (cam[1] > 0 ? 1 : cam[1] >> 31);
+            }
+            if (!r_u8((uint32_t)controller + 384u))
+                cam[0] = 0u - cam[0];
+            if (r_u32((uint32_t)controller + 348u) == 3u)
+                cam[1] = 2048;
+            axes.word[0] = 1u;
+            axes.word[1] = 1u;
+            axes.word[2] = 0;
+            *(CameraPacket *)((uint32_t)gCamera + 3356u) = packet;
+            JoyStoreVector((uint32_t)gCamera, 3376u, &axes);
+            w_u8((uint32_t)gCamera + 3392u, 1u);
+            CameraAccessMoveInfo(gCamera, 3, 6, 1);
+            if ((uint8_t)GameCameraCheckMode(0)) {
+
+                literal = D_80011460;
+                axes.word[0] = 1u;
+                axes.word[1] = 0;
+                axes.word[2] = 0;
+                JoyStoreVector((uint32_t)gCamera, 3356u, &literal);
+                JoyStoreVector((uint32_t)gCamera, 3376u, &axes);
+                w_u8((uint32_t)gCamera + 3392u, 0u);
+                CameraAccessMoveInfo(gCamera, 1, 6, 2);
+            }
+            if ((uint8_t)GameCameraCheckMode(0)) {
+                if (SfJpTurnIsStill((SfJpGobj *)actor)) {
+                    SfOffset4 multiplier, scaled, mask;
+                    /* Apply the still-turn camera limits and fixed-point multipliers. */
+                    literal = D_80011470;
+                    multiplier = D_80011480;
+                    axes.word[0] = 1u;
+                    axes.word[1] = 0u;
+                    axes.word[2] = 1u;
+                    JoyStoreVector((uint32_t)gCamera, 3356u, &literal);
+                    JoyStoreVector((uint32_t)gCamera, 3376u, &axes);
+                    w_u8((uint32_t)gCamera + 3392u, 0u);
+                    CameraAccessMoveInfo(gCamera, 1, 0, 6);
+                    scaled = literal;
+                    if ((int32_t)scaled.word[0] > 0) {
+                        int32_t p = (int32_t)(scaled.word[0] * multiplier.word[0]);
+                        if (p >= 0)
+                            scaled.word[0] = (uint32_t)(p >> 12);
+                        else
+                            scaled.word[0] = 0u - (uint32_t)((int32_t)(0u - (uint32_t)p) >> 12);
+                    }
+                    if ((int32_t)scaled.word[1] > 0) {
+                        int32_t p = (int32_t)(scaled.word[1] * multiplier.word[1]);
+                        if (p >= 0)
+                            scaled.word[1] = (uint32_t)(p >> 12);
+                        else
+                            scaled.word[1] = 0u - (uint32_t)((int32_t)(0u - (uint32_t)p) >> 12);
+                    }
+                    if ((int32_t)scaled.word[2] > 0) {
+                        int32_t p = (int32_t)(scaled.word[2] * multiplier.word[2]);
+                        if (p >= 0)
+                            scaled.word[2] = (uint32_t)(p >> 12);
+                        else
+                            scaled.word[2] = 0u - (uint32_t)((int32_t)(0u - (uint32_t)p) >> 12);
+                    }
+                    JoyStoreVector((uint32_t)gCamera, 3356u, &scaled);
+                    JoyStoreVector((uint32_t)gCamera, 3376u, &axes);
+                    w_u8((uint32_t)gCamera + 3392u, 0u);
+                    CameraAccessMoveInfo(gCamera, 1, 3, 6);
+                    mask = D_80011440;
+                    scaled.word[0] = literal.word[0];
+                    scaled.word[1] = literal.word[0];
+                    scaled.word[2] = literal.word[0];
+                    JoyStoreVector((uint32_t)gCamera, 3356u, &scaled);
+                    JoyStoreVector((uint32_t)gCamera, 3376u, &mask);
+                    w_u8((uint32_t)gCamera + 3392u, 0u);
+                    CameraAccessMoveInfo(gCamera, 1, 2, 6);
+                }
+            }
+        }
+        return 1;
+    }
+#undef basis_vector
+#undef cam
+#undef zoom
+#undef los
+#undef motion_vector
+#undef speed
+#undef r_u8
+#undef w_u8
+#undef r_u32
+#undef w_u32
+#undef JOY_ANGLE
+#undef JOY_ABS
+#undef JOY_SCALE
+}
+#endif

@@ -549,3 +549,32 @@ the rulers and 22–25 for the connector. The four text pointers come
 from words 4–7 of the existing eleven-word `D_8010DE90` block. The four
 halfword stores span the existing eight-byte `gSniperView` object.
 Neither view adds data credit.
+
+## US joystick look at 0x80036A1C
+
+The [joystick reconstruction](UPSTREAM.md) ends at `0x80038098`. Its
+1,439 instructions occupy 5,756 bytes. The four zero bytes following the
+linked body are alignment fill and earn no credit. All five 16-byte
+constants already have MAIN data owners.
+
+The first state test requires both a still turn and the CAS still flag.
+The later speed and acceleration tests accept either condition. Both
+branches of the base-speed test select the same value. Their source form
+preserves a conditional load of the active byte at function offset 1,588.
+The US code establishes that load and the common speed. The comparisons
+that fold away are an inference from the later acceleration test.
+
+The controller read uses port zero, which writes the first pad pointer.
+Bit indices use an unsigned one and a five-bit shift count. The temporary
+zoom vector has room for all four words even when only X is consumed.
+The line-of-sight helper writes three coordinates before the override
+copies them. The camera request contains three signed axes and unnamed
+padding. Command 3 for angle channel 6 goes through `sub_80018F3C` and
+`sub_800195D8`. Its three component additions never consume the padding.
+
+This is forced C. The shared vector slots, speed spill, folded state test
+and address-taken projections preserve the 264-byte frame and register
+allocation. An empty block separates the first two mode flags. Explicit
+offsets describe the two 60-byte stick records and camera fields.
+Unsigned arithmetic preserves wrap and the fixed-point conversions
+truncate toward zero. The match includes all 67 call sites.
