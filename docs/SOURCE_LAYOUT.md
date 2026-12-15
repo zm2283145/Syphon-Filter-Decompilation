@@ -78,7 +78,7 @@ every function body is unchanged.
 
 Matched functions use their prototype MAP name when the correspondence is proven. Otherwise
 they keep an address placeholder (`sub_8001xxxx`) until there is evidence for a better name.
-`config/symbol_updates_batch11.json` records 336 later names. Each entry gives its origin:
+`config/function_name_updates_batch1.json` records 336 later names. Each entry gives its origin:
 `prototype_correspondence` or `reconstructed_from_behavior`. It also records a confidence and
 the evidence, so a reconstructed name can be replaced if a better source appears. Apply a
 manifest with `python tools/apply_function_renames.py <manifest>`; `--check` confirms that no

@@ -1,7 +1,7 @@
 """Apply a reviewed function-rename manifest across SF1 source and metadata.
 
 A rename changes only the identifier. The manifest
-(config/symbol_updates_batchN.json) records each old name, new name, retail
+(config/function_name_updates_batchN.json) records each old name, new name, retail
 address and the evidence for the name. This tool replaces whole identifiers in
 C source, headers, assembly, tool and test code and JSON metadata, then
 confirms that no old name remains. Reports, inventories and provenance must be regenerated afterwards by
@@ -18,7 +18,7 @@ SOURCE_DIRS = ('src', 'include', 'tools', 'tests', 'regional')
 SOURCE_SUFFIXES = {'.c', '.h', '.s', '.inc', '.py'}
 METADATA_DIRS = ('config', 'regional')
 # Records of earlier work keep the names they used at the time.
-HISTORY = re.compile(r'(^|/)(reconstruction_batch[^/]*|symbol_updates_batch\d+|source_migration)\.json$')
+HISTORY = re.compile(r'(^|/)(reconstruction_batch[^/]*|symbol_updates_batch\d+|function_name_updates_batch\d+|source_migration)\.json$')
 
 
 def load_mapping(manifest):

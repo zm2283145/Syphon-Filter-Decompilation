@@ -77,10 +77,12 @@ def test_all_renamed_definitions_are_present_and_old_identifiers_are_absent():
     consolidations = {}
     for path in (ROOT / 'config').glob('reconstruction_batch*.json'):
         for change in json.loads(path.read_text()).get('definition_consolidations', []):
-            assert change['name'] in verified
-            assert change['name'] not in consolidations
+            # A later function-name batch may rename the consolidated definition.
+            name = change.get('current_name', change['name'])
+            assert name in verified
+            assert name not in consolidations
             assert 0 < change['after'] < change['before']
-            consolidations[change['name']] = change
+            consolidations[name] = change
     for entry in manifest['entries']:
         expected = len(entry['origin_files'])
         current_name = entry.get('current_name', entry['new_name'])
@@ -130,7 +132,7 @@ def test_incremental_symbol_updates_preserve_definitions():
         pytest.skip('Incremental batch not yet applied')
     from collections import Counter
     names = Counter(f['name'] for p in (ROOT / 'src/xport').rglob('*.c') for f in functions(p.read_text()))
-    consolidated = {change['name']: change for path in (ROOT / 'config').glob('reconstruction_batch*.json')
+    consolidated = {change.get('current_name', change['name']): change for path in (ROOT / 'config').glob('reconstruction_batch*.json')
                     for change in json.loads(path.read_text()).get('definition_consolidations', [])}
     for path in paths:
         for entry in json.loads(path.read_text())['entries']:
