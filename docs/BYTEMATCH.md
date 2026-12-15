@@ -896,17 +896,33 @@ ELF per module and compares the linked bytes with authenticated retail. These
 are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
-At 2dc7dcab, a clean run rebuilt all 1,801 objects with none cached. All 19
+At 9368d0e6, a clean run rebuilt all 1,801 objects with none cached. All 19
 final ELFs matched retail:
 
 | Scope | Functions | Code bytes | Initialized data bytes |
 |---|---|---|---|
-| MAIN | 406 (367 C, 39 asm) | 54,596 | 67,296 |
-| Overlays | 56 | 5,500 | 44,548 |
-| Total | 462 | 60,096 | 111,844 |
+| MAIN | 1,205 | 262,184 | 69,348 |
+| Overlays | 114 | 20,768 | 44,596 |
+| Total | 1,319 | 282,952 | 113,944 |
 
-MAIN data includes 848 bytes of local switch tables. The counts exclude the
-SDK, unowned storage, address-only imports, unresolved reference chains,
+MAIN data includes 848 bytes of local switch tables. The counts exclude
+unowned storage, address-only imports, unresolved reference chains,
 multi-section providers, unbacked literals and 36 bytes of assembler fill on
 three arrays. A data reference into displaced storage must have a linked
-provider for that storage. `tests/test_native_link.py` covers these rules.
+provider for that storage. A shared literal pool is linked only when every
+native owner of its data is linked. Padded switch tables and the SQRT and
+rcossin table references are linked symbolically in the joint-only input.
+`tests/test_native_link.py` covers these rules.
+
+Zero-initialized (NOBITS) fields are linked only when the startup clear covers
+them and the code reaches them through a direct, width-checked GP access, a
+paired LUI access or a verified indexed queue, array or pointer extent. They
+give no initialized data credit; 32,096 such bytes are excluded from the data
+count.
+
+The SDK functions come from the private PsyQ 4.3 libraries named by
+`SF_PSYQ_LIB`. `tools/native_sdk.py` translates each archive object's
+relocations into GNU form and links the complete resident section. PsyQ
+COMMON storage is linked only when its recorded size agrees with distinct
+retail consumer modules. No SDK bytes are stored in the repository, and these
+functions are not C matches.
