@@ -147,6 +147,38 @@ def test_displaced_array_access_needs_both_data_labels():
     assert joint.close(units, imports)[0] == [1]
 
 
+def test_spu_heap_flag_requires_the_matching_mask_use():
+    text = bytearray(0x44)
+    struct.pack_into('<I', text, 0x24, 0x3c088000)
+    assert not joint.spu_allocation_flag('_SpuIsInAllocateArea_', text, 0x24)
+    struct.pack_into('<I', text, 0x40, 0x00681024)
+    assert joint.spu_allocation_flag('_SpuIsInAllocateArea_', text, 0x24)
+    assert not joint.spu_allocation_flag('another', text, 0x24)
+
+
+def test_packed_audio_data_requires_an_unpatched_archive_match(tmp_path):
+    data = unit('_spu_rev_param', 0x2000, False)
+    data.row['size'] = 680
+    obj = Obj()
+    section = Section(1, '.data', 0, 4)
+    obj.sections[1] = section
+    section.data = bytes(688)
+    archives = {tmp_path / 'LIBSPU.LIB': [Module('S_RMP2', [], obj)]}
+    targets = {('MAIN', data.name): bytes(688)}
+    native_sdk.numeric_audio([data], targets, archives)
+    section.patches = [(132, 16, ('sym', 2))]
+    with pytest.raises(ValueError, match='Unverified SDK numeric'):
+        native_sdk.numeric_audio([data], targets, archives)
+
+
+def test_single_switch_tail_requires_bound_and_no_explicit_last_word():
+    source = ('sltu $2,$3,3\nlw $2,$L4($2)\nj $2\n.rdata\n.align 3\n$L4:\n'
+              '.word $L1\n.word $L2\n.word $L3\n.text\n')
+    assert joint.switch_tail(source, 16)
+    assert not joint.switch_tail(source.replace(',3', ',4'), 16)
+    assert not joint.switch_tail(source.replace('.text', '.word 0\n.text'), 16)
+
+
 def test_jump_table_requires_every_word_to_target_its_own_code():
     table = dict(data=struct.pack('<II', 0, 4))
     rel = dict(name='.rel.rodata', type=9, data=struct.pack('<IIII', 0, 2, 4, 2))

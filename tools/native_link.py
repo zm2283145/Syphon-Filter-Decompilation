@@ -34,6 +34,7 @@ class Unit:
     storage: bool = False
     widths: dict = field(default_factory=dict)
     peers: set = field(default_factory=set)
+    numeric: dict = field(default_factory=dict)
 
     @property
     def start(self):
@@ -226,7 +227,8 @@ def add_storage(units, targets, folder, gp, sdk):
             spans[addr, size] = proof
         elif not any(not u.code and u.bank == 'MAIN' and u.start <= addr < u.start + u.size for u in units):
             continue
-        sdk_bindings[name] = addr
+        if sdk_bindings.setdefault(name, addr) != addr:
+            raise ValueError('Inconsistent SDK placements: ' + name)
     for unit in units:
         if unit.row.get('library'):
             if any(unit.bindings.get(n, a) != a for n, a in sdk_bindings.items()):
@@ -281,6 +283,11 @@ def assemble_data(units, folder):
                 raise ValueError('Missing compiler label: ' + name)
             unit.path = folder / f'{key}.o'
             asm = f'.data\n.globl {name}\n' + body[body.index(label):]
+            if name in ('D_80115A80', 'D_801156B0'):
+                # Both note-to-pitch tables begin with two unsigned halfwords.
+                asm, count = re.subn(r'(?m)^\s*\.word\s+D_800E8000$', '\t.half 32768,32782', asm)
+                if count != 1:
+                    raise ValueError('Unexpected pitch declaration: ' + name)
             subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', unit.path],
                            input=asm.encode(), check=True)
             if len(names) == 1:
@@ -400,6 +407,20 @@ def local_table(elf, index, code_index, size):
     return True
 
 
+def switch_tail(source, size):
+    """A single odd-length, bounded switch followed immediately by .text."""
+    if size % 8 or size < 8 or source.count('.rdata') != 1:
+        return False
+    count = size // 4 - 1
+    before, after = source.split('.rdata')
+    rows = [line.strip() for line in after.splitlines() if line.strip()]
+    return (len(rows) >= count + 3 and re.fullmatch(r'\.align\s+3', rows[0])
+            and re.fullmatch(r'\$L\d+:', rows[1]) and rows[count + 2] == '.text'
+            and all(re.fullmatch(r'\.word\s+\$L\d+', row) for row in rows[2:count + 2])
+            and re.search(rf'\bsltu\s+\$\d+,\$\d+,{count}\s*$', before, re.M) is not None
+            and re.search(r'\blw\s+\$\d+,' + re.escape(rows[1][:-1]) + r'\(\$\d+\)', before) is not None)
+
+
 def divide_guard(content, offset):
     """The standard signed-division overflow check compares against INT_MIN."""
     if offset < 8 or offset + 16 > len(content):
@@ -407,6 +428,22 @@ def divide_guard(content, offset):
     minus_one, divisor, high, dividend, delay, trap = struct.unpack_from('<6I', content, offset - 8)
     return (minus_one == 0x2401ffff and divisor & 0xfc1fffff == 0x14010004 and high == 0x3c018000
             and dividend & 0xfc1fffff == 0x14010002 and delay == 0 and trap == 0x0006000d)
+
+
+def spu_allocation_flag(name, content, offset):
+    """SPU heap entries use bit 31 as a free flag, not a RAM address."""
+    uses = {
+        ('_SpuIsInAllocateArea', 0x10): (0x3c088000, 0x34, 0x00681024),
+        ('_SpuIsInAllocateArea_', 0x24): (0x3c088000, 0x40, 0x00681024),
+        ('_spu_gcSPU', 0x14): (0x3c0c8000, 0x40, 0x004c1024),
+        ('_spu_gcSPU', 0x288): (0x3c088000, 0x2b0, 0x00681024),
+        ('SpuFree', 0x1c): (0x3c028000, 0x20, 0x00824025),
+    }
+    if (name, offset) not in uses:
+        return False
+    high, use, instruction = uses[name, offset]
+    return (use + 4 <= len(content) and struct.unpack_from('<I', content, offset)[0] == high
+            and struct.unpack_from('<I', content, use)[0] == instruction)
 
 
 def inspect(unit, output):
@@ -431,7 +468,14 @@ def inspect(unit, output):
         return 'multiple or missing sections'
     index, section = allocated[0]
     if unit.table and not local_table(elf, table_index, index, unit.size):
-        return 'unsupported read-only relocations'
+        table = sections[table_index]
+        if (pad or table['data'][-4:] != bytes(4)
+                or not switch_tail(unit.path.with_suffix('.s').read_text(), unit.table['size'])):
+            return 'unsupported read-only relocations'
+        table['data'] = table['data'][:-4]
+        if not local_table(elf, table_index, index, unit.size):
+            return 'unsupported read-only relocations'
+        unit.table = dict(unit.table, size=unit.table['size'] - 4, excluded_tail=4)
     if section['type'] != 1 or section['name'] not in (('.text',) if unit.code else ('.data', '.sdata', '.rdata', '.rodata')):
         return 'unsupported storage'
     content = section['data']
@@ -482,6 +526,16 @@ def inspect(unit, output):
             opcode = word >> 26
             if word == 0x3c018000 and divide_guard(content, offset):
                 continue
+            if opcode == 15 and word & 0xffff == 0x8000 and spu_allocation_flag(unit.name, content, offset):
+                continue
+            # VSync masks the field bit of the XOR; VM_SEQ multiplies by a reciprocal.
+            if (unit.name == 'VSync' and offset == 0x108 and word == 0x3c048000
+                    and struct.unpack_from('<II', content, 0x114) == (0x02021026, 0x00441024)):
+                continue
+            if (unit.name == '_SsVmSetSeqVol' and offset == 0xc0 and word == 0x3c148002
+                    and struct.unpack_from('<I', content, 0xc4)[0] == 0x36940009
+                    and struct.unpack_from('<I', content, 0x4ac)[0] == 0x00540018):
+                continue
             # DMA compares the masked interrupt flags; GPU packs bit 31 with RGB.
             if (unit.name == 'startIntrDMA' and offset == 0x140
                     and struct.unpack_from('<4I', content, offset - 8) ==
@@ -498,7 +552,7 @@ def inspect(unit, output):
             if (opcode in (2, 3) or (opcode == 15 and 0x8000 <= word & 0xffff <= 0x8020)
                     or ((opcode >= 32 or opcode in (8, 9, 13)) and (word >> 21) & 31 == 28)):
                 return 'fixed address instruction'
-        elif 0x80000000 <= word < 0x80200000:
+        elif 0x80000000 <= word < 0x80200000 and unit.numeric.get(offset) != word:
             return 'possible fixed data pointer'
     obj = bytearray(unit.path.read_bytes())
     shoff = struct.unpack_from('<I', obj, 32)[0]
@@ -642,8 +696,13 @@ def link(folder, bank, units, imports, targets, gp):
         u = units[key]
         if u.table:
             _, table = sections[f'.t{key}']
+            raw = targets[u.bank, u.name, 'table']
+            if u.table.get('excluded_tail'):
+                if raw[-4:] != bytes(4):
+                    raise ValueError('Nonzero retail switch tail: ' + u.name)
+                raw = raw[:-4]
             if (table['type'] != 1 or table['address'] != integer(u.table['address'])
-                    or table['data'] != targets[u.bank, u.name, 'table']):
+                    or table['data'] != raw):
                 raise ValueError('Joint table mismatch: ' + u.name)
         index, section = sections[f'.u{key}']
         if (section['address'] != u.start or section['size'] != u.size or
@@ -699,7 +758,8 @@ def joint_link(config, build, units, targets, scopes):
                                                 for k in credited] + tables,
                             storage=[dict(units[k].row, object=f'{k}.o') for k in keys
                                      if units[k].bank == bank and units[k].storage],
-                            excluded_padding={u.name: u.padding for u in selected if u.padding},
+                            excluded_padding={u.name: u.padding for u in selected if u.padding} |
+                            {u.name + '.rodata': 4 for u in selected if u.table and u.table.get('excluded_tail')},
                             excluded={units[k].name: v for k, v in excluded.items() if units[k].bank == bank})
     matching.write_json(folder / 'report.json', report)
 

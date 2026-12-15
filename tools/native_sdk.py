@@ -54,6 +54,68 @@ PRIVATE_BSS = {
     ('LIBPAD', 'PADCMD'): 0x801279c8, ('LIBPAD', 'PADPORTD'): 0x801279d8,
 }
 
+# Only one archive member consumes each of these COMMONs. Cross-check its
+# allocation record and the reviewed references within that member.
+LOCAL_COMMON = {
+    ('LIBGPU.LIB', 'SYS'): {'_que': (0x80135f08, 6144, {0, 4, 8, 12})},
+    ('LIBSND.LIB', 'VM_F'): {'_svm_envx_ptr': (0x80135db4, 4, {0}),
+                             '_svm_envx_hist': (0x8013d478, 64, {0})},
+}
+
+
+def numeric_audio(units, targets, archives):
+    """Check packed pitch halfwords and 68-byte reverb records against unpatched SDK data."""
+    data = {u.name: u for u in units if u.bank == 'MAIN' and not u.code}
+    for lib, module, label, start in [('LIBSND.LIB', 'VM_N2P', 'D_80115A80', 24),
+                                      ('LIBSPU.LIB', 'S_N2P', 'D_801156B0', 24),
+                                      ('LIBSPU.LIB', 'S_RMP2', '_spu_rev_param', 0)]:
+        if label not in data:
+            continue
+        unit = data[label]
+        obj, = (m.obj for path, mods in archives.items() if path.name == lib for m in mods if m.name == module)
+        section, = (s for s in obj.sections.values() if s.name == '.data')
+        if section.patches or section.data[start:start + unit.size] != targets['MAIN', label][:unit.size]:
+            raise ValueError('Unverified SDK numeric data: ' + label)
+        if start:
+            text, = (s for s in obj.sections.values() if s.name == '.text')
+            if not any(k == 0x54 and expr == (('op', 44), ('const', start), ('secbase', section.id))
+                       and struct.unpack_from('<I', text.data, p)[0] >> 26 == 37 for p, k, expr in text.patches):
+                raise ValueError('Missing pitch halfword load')
+            unit.numeric = {0: 0x800e8000}
+        else:
+            unit.numeric = {i * 68 + 64: 0x80008000 for i in range(1, 10)}
+
+
+def zero_buffer(units, targets, archives, group):
+    """The SPU clear reads across both native labels in the original ZEROBUF member."""
+    obj, = (m.obj for path, mods in archives.items() if path.name == 'LIBSPU.LIB'
+            for m in mods if m.name == 'ZEROBUF')
+    section, = (s for s in obj.sections.values() if s.name == '.data')
+    if (('_spu_zerobuf', section.id, 0) not in obj.xdefs.values() or section.patches
+            or section.data != bytes(1024)):
+        raise ValueError('Unexpected SPU zero buffer')
+    owners = section_owners(units, targets, 0x801151e8, section.data)
+    if not owners:
+        raise ValueError('Incomplete SPU zero buffer')
+    for unit in group:
+        unit.peers.update(i for _, i in owners)
+        unit.bindings = {**unit.bindings, '_spu_zerobuf': 0x801151e8}
+
+
+def section_owners(units, targets, base, expected):
+    owners = sorted((u.start, i) for i, u in enumerate(units) if not u.code and u.bank == 'MAIN'
+                    and u.start < base + len(expected) and u.start + u.size > base)
+    cursor = base
+    for start, index in owners:
+        unit = units[index]
+        end = min(start + unit.size, base + len(expected))
+        if start > cursor:
+            return None
+        if targets['MAIN', unit.name][cursor-start:end-start] != expected[cursor-base:end-base]:
+            raise ValueError('SDK data placement mismatch: ' + unit.name)
+        cursor = end
+    return owners if cursor == base + len(expected) else None
+
 
 def private_section(section, text, group, units, targets, base, obj):
     """Resolve pointer words from archive expressions, then require all native owners."""
@@ -90,18 +152,8 @@ def private_section(section, text, group, units, targets, base, obj):
         else:
             return None
         struct.pack_into('<I', expected, pos, entries[pos])
-    owners = sorted((u.start, i) for i, u in enumerate(units) if not u.code and u.bank == 'MAIN'
-                    and u.start < base + len(expected) and u.start + u.size > base)
-    cursor = base
-    for start, index in owners:
-        unit = units[index]
-        end = min(start + unit.size, base + len(expected))
-        if start > cursor:
-            return None
-        if targets['MAIN', unit.name][cursor-start:end-start] != expected[cursor-base:end-base]:
-            raise ValueError('SDK data placement mismatch: ' + unit.name)
-        cursor = end
-    if cursor != base + len(expected):
+    owners = section_owners(units, targets, base, expected)
+    if not owners:
         return None
     for start, index in owners:
         unit = units[index]
@@ -278,24 +330,27 @@ def assemble_sdk(units, folder, targets):
         if key != CDREAD_44:
             raw = b''.join(targets[u.bank, u.name] for u in group)
             local = defaultdict(list)
-            queue = []
+            common = defaultdict(list)
             for name, addr, hi, lo, delta in storage_references(obj, text, raw):
                 if isinstance(name, int):
                     local[name].append((addr, hi, lo, delta))
                 else:
                     sites[name][addr].setdefault(f'{library}:{module}', (hi, lo, delta))
-                    if key == ('LIBGPU.LIB', 'SYS') and name == '_que':
-                        queue.append((addr, hi, lo, delta))
-            # The private queue has only one consumer module. Require its
-            # own COMMON declaration and multiple distinct record fields.
-            if queue:
+                    if name in LOCAL_COMMON.get(key, {}):
+                        common[name].append((addr, hi, lo, delta))
+                    if key == ('LIBSPU.LIB', 'S_CRWA') and name == '_spu_zerobuf':
+                        if addr != 0x801151e8:
+                            raise ValueError('Wrong SPU zero buffer reference')
+                        zero_buffer(units, targets, archives, group)
+            for name, refs in common.items():
+                address, size, fields = LOCAL_COMMON[key][name]
                 num, = (i for i, (n, sid, off) in obj.xdefs.items()
-                        if n == '_que' and obj.sections[sid].name == '.bss' and off is None)
-                if (obj.common_sizes[num] != 6144 or {r[0] for r in queue} != {0x80135f08}
-                        or not {0, 4, 8, 12} <= {r[3] for r in queue}):
-                    raise ValueError('Unexpected GPU queue allocation')
-                allocations.append(('_que', 0x80135f08, 6144,
-                                    dict(provider='LIBGPU.LIB:SYS', symbol='_que', references=queue)))
+                        if n == name and obj.sections[sid].name == '.bss' and off is None)
+                if (obj.common_sizes[num] != size or {r[0] for r in refs} != {address}
+                        or len(refs) < 3 or not fields <= {r[3] for r in refs}):
+                    raise ValueError('Unexpected SDK allocation: ' + name)
+                allocations.append((name, address, size,
+                                    dict(provider=f'{library}:{module}', symbol=name, references=refs)))
             for sid, refs in local.items():
                 section = obj.sections[sid]
                 base = PRIVATE_BSS.get((path.stem, module))
@@ -321,6 +376,9 @@ def assemble_sdk(units, folder, targets):
                 continue
             alias = f'__sf_sdk_{base:08x}'
             private[section.id] = alias
+            for name, sid, offset in obj.xdefs.values():
+                if sid == section.id and offset is not None and offset < len(section.data):
+                    allocations.append((name, base + offset, None, None))
             for unit in group:
                 unit.peers.update(owners)
                 unit.bindings = {**unit.bindings, alias: base}
@@ -334,4 +392,5 @@ def assemble_sdk(units, folder, targets):
                 continue
             assemble_text(folder, index, unit, *result)
     primary = {p: mods for p, mods in archives.items() if p.parent == Path(os.environ['SF_PSYQ_LIB'])}
+    numeric_audio(units, targets, primary)
     return excluded, peers, allocations + list(storage_proofs(primary, sites))
