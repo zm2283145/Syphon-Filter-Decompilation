@@ -130,6 +130,26 @@ def address_pair(hi, lo):
     return ((hi & 0xffff) << 16) + signed_low(lo)
 
 
+# Reviewed US loops: HI/LO sites, displacement of the referenced field,
+# counter instruction and its immediate, record count and stride. These are
+# native access extents, not the sometimes shorter host compatibility views.
+ARRAY_LOOPS = {
+    'SetupSound': [('gVabBlock', 0x74, 0x78, 0, 0x9c, 16, 16, 4)],
+    'NPCInit': [('npcList', 8, 12, 0, 0x24, 6, 6, 4),
+                ('SfBytes_8011678C', 0x14, 0x1c, 0, 0x24, 6, 6, 1)],
+    'SysInitSound': [('SfSongHandles', 0x5c, 0x60, 12, 0x44, 3, 4, 4),
+                     ('SfData_8011E8C8', 0x2a0, 0x2a8, 0, 0x2c8, 10, 10, 12)],
+    'EGSDisplayQueueInterrupt': [('gDisplayInterruptArray', 0x24, 0x2c, 0, 0x20, 132, 12, 12)],
+    'SavePlayerPreserve': [('gWeaponState', 0x6c, 0x70, 0, 0xa8, 26, 26, 4)],
+    'TextInitialize': [('sf_text_string_records', 0x48, 0x4c, 0, 0x16c, 40, 40, 28)],
+    'SysFlushMsgQueue': [('SfSysMessageQueue', 8, 0x10, 4, 0x24, 100, 100, 28),
+                         ('SfSysMessageQueueNext', 0x14, 0x1c, 4, 0x24, 100, 100, 28)],
+    # ParticleInit walks backwards from 159*104, storing state at +36;
+    # ParticlePoolAllocate independently walks 160 records at that stride.
+    'ParticleInit': [('SfParticlePool', 0x16c, 0x174, 36, 0x154, 16536, 160, 104)],
+}
+
+
 def observed_storage(unit, raw, gp):
     """Witness only direct, in-bounds retail loads/stores, never guessed array sizes."""
     elf = read_elf(unit.path)
@@ -137,6 +157,18 @@ def observed_storage(unit, raw, gp):
     relocations = {off: (elf['symbols'][info >> 8]['name'], info & 255)
                    for s in elf['sections'] if s['name'] == '.rel.text'
                    for off, info in struct.iter_unpack('<II', s['data'])}
+    if unit.bank == 'MAIN':
+        for name, hi, lo, delta, limit, bound, count, stride in ARRAY_LOOPS.get(unit.name, []):
+            high, = struct.unpack_from('<I', raw, hi)
+            low, = struct.unpack_from('<I', raw, lo)
+            counter, = struct.unpack_from('<I', raw, limit)
+            base = address_pair(high, low) - delta
+            start = base + (4 if unit.name == 'SysFlushMsgQueue' else 0)
+            if (relocations.get(hi) != (name, 5) or relocations.get(lo) != (name, 6)
+                    or high >> 26 != 15 or signed_low(counter) != bound or base != unit.bindings[name]
+                    or not BSS_START <= start <= BSS_END - count * stride):
+                raise ValueError('Unexpected indexed storage witness: ' + name)
+            yield start, count * stride, (unit.bank, unit.name, lo, name)
     for off, (name, kind) in relocations.items():
         base = unit.bindings.get(name)
         if not base or not BSS_START <= base < BSS_END or kind not in (6, 7):
@@ -144,7 +176,7 @@ def observed_storage(unit, raw, gp):
         word, = struct.unpack_from('<I', raw, off)
         src, = struct.unpack_from('<I', text, off)
         width = WIDTH.get(word >> 26)
-        if not width or word >> 16 != src >> 16:
+        if word >> 16 != src >> 16:
             continue
         reg = word >> 21 & 31
         if kind == 7 and reg == 28:
@@ -156,14 +188,36 @@ def observed_storage(unit, raw, gp):
             addr = address_pair(hi, word)
         else:
             continue
-        if addr == base + signed_low(src) and addr % width == 0 and BSS_START <= addr <= BSS_END - width:
+        if addr != base + signed_low(src):
+            continue
+        if word >> 26 == 9 and off + 8 <= len(raw) and off + 4 not in relocations:
+            # Address formation alone proves no storage. Require the next
+            # instruction to dereference the register just produced.
+            dest = word >> 16 & 31
+            access, = struct.unpack_from('<I', raw, off + 4)
+            if dest and (access >> 21 & 31) == dest:
+                width = WIDTH.get(access >> 26)
+                addr += signed_low(access)
+        if width and addr % width == 0 and BSS_START <= addr <= BSS_END - width:
             yield addr, width, (unit.bank, unit.name, off, name)
+
+
+def camera_word(targets, gp):
+    """The initialized gCamera pointer is dereferenced as a word after the load delay."""
+    name = 'GameCameraSetModeSnapToWall'
+    load, delay, access = struct.unpack_from('<III', targets['MAIN', name], 0x68)
+    addr, = struct.unpack_from('<I', targets['MAIN', 'gCamera'])
+    if (load >> 16 != 0x8f83 or gp + signed_low(load) != 0x80115d84 or delay or access != 0x8c620000
+            or addr % 4 or not BSS_START <= addr <= BSS_END - 4):
+        raise ValueError('Unexpected camera pointer witness')
+    return addr, ('MAIN', name, 0x70, 'gCamera')
 
 
 def add_storage(units, targets, folder, gp):
     # Merge overlapping views, not gaps. A witnessed field is not evidence for
     # the rest of its containing structure or for initialized data credit.
-    spans = {}
+    camera, witness = camera_word(targets, gp)
+    spans = {(camera, 4): witness}
     for unit in units:
         if unit.code and not unit.row.get('library'):
             for addr, size, proof in observed_storage(unit, targets[unit.bank, unit.name], gp):
@@ -402,6 +456,10 @@ def inspect(unit, output):
         if unit.code:
             opcode = word >> 26
             if word == 0x3c018000 and divide_guard(content, offset):
+                continue
+            # The numerator is 2^31, consumed by DIVU before MFLO replaces t3.
+            if (unit.name == 'EGSMathFIXDiv' and offset == 0x50 and word == 0x3c0b8000
+                    and struct.unpack_from('<I', content, offset + 4)[0] == 0x0165001b):
                 continue
             if (opcode in (2, 3) or (opcode == 15 and 0x8000 <= word & 0xffff <= 0x8020)
                     or ((opcode >= 32 or opcode in (8, 9, 13)) and (word >> 21) & 31 == 28)):

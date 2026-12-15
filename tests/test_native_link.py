@@ -101,6 +101,25 @@ def test_wider_access_cannot_use_partial_bss():
     assert joint.close({0: u, 1: storage}, {0: {('ref', 7, 0)}, 1: set()})[0] == [1]
 
 
+def test_address_formation_needs_a_real_dereference(monkeypatch):
+    u = unit('reader', 0x80010000, array=0x80119000)
+    elf = dict(symbols=[dict(name='array')], sections=[
+        dict(name='.text', data=struct.pack('<II', 0x3c020000, 0x24420000)),
+        dict(name='.rel.text', data=struct.pack('<IIII', 0, 5, 4, 6))])
+    monkeypatch.setattr(joint, 'read_elf', lambda path: elf)
+    raw = struct.pack('<II', 0x3c028012, 0x24429000)
+    assert not list(joint.observed_storage(u, raw, 0))
+    assert not list(joint.observed_storage(u, raw + struct.pack('<I', 0x8c630004), 0))
+    assert list(joint.observed_storage(u, raw + struct.pack('<I', 0x8c430004), 0))[0][:2] == (0x80119004, 4)
+
+
+def test_camera_pointer_cannot_back_storage_outside_startup_clear():
+    targets = {('MAIN', 'GameCameraSetModeSnapToWall'): bytes(0x68) + struct.pack('<III', 0x8f83011c, 0, 0x8c620000),
+               ('MAIN', 'gCamera'): struct.pack('<I', joint.BSS_END)}
+    with pytest.raises(ValueError, match='camera pointer'):
+        joint.camera_word(targets, 0x80115c68)
+
+
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
 def test_shared_literal_requires_the_complete_pool(tmp_path):
     reader = unit('reader', 0x1000)
