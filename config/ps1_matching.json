@@ -18870,6 +18870,34 @@
         "offset_arithmetic",
         "dummy_argument"
       ]
+    },
+    {
+      "name": "sub_8001B584",
+      "address": "0x8001B584",
+      "size": 4604,
+      "target_sha256": "15f4a7cc425d96fbd5326355b3f6b31e04aa47e96a66183669eba939ca901c01",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=sf_game_camera_control,SfGameCameraModeTable,SfGameCamViews"
+      ],
+      "rodata": {
+        "address": "0x80010240",
+        "size": 44,
+        "target_sha256": "a39a0ed86ba91e6b95d2c5f8ca0ff3b661a5c3ab92af6600751ec3d2ef5c6e7c",
+        "unowned_alignment_pad": {
+          "bytes": 4,
+          "reason": "GCC 2.7.2 emits four zero bytes to round the eleven 4-byte switch destinations up to 8-byte alignment. US retail places SfPathSourceFile directly at 0x8001026C. Those four bytes are excluded."
+        }
+      },
+      "forced_match": [
+        "register_hint",
+        "duplicate_alias",
+        "shaping_local",
+        "offset_arithmetic",
+        "spelled_arithmetic"
+      ]
     }
   ],
   "external_functions": [
@@ -19400,16 +19428,6 @@
       "name": "sf_EGSFrameSetPosition",
       "address": "0x800DC8AC",
       "status": "Existing guest word-ABI alias of the independently matched canonical frame routine; no additional function credit."
-    },
-    {
-      "name": "sub_8001B584",
-      "address": "0x8001B584",
-      "prototype": "0x8001B000",
-      "size": 4604,
-      "identity_evidence": "paired original call sites; original name unavailable",
-      "status": "unverified dependency",
-      "original_name": null,
-      "size_evidence": "provisional retail next-entry span; implementation not verified"
     },
     {
       "name": "EGSFrameTransformPoint",

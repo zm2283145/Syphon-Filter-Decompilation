@@ -645,3 +645,61 @@ the second argument in s2. Two volatile empty constraints keep the
 unsigned index and its signed slot conversion distinct. The slot value
 is also present in the allocator's second argument, which the matched
 allocator ignores. These constraints emit no instructions.
+
+## US camera mode application at 0x8001B584
+
+The PS1 implementation of `sub_8001B584` in
+[demo_map_matches.c](../src/recovered/demo_map_matches.c) matches
+1,151 instructions through `0x8001C77C`, including all 30 direct calls.
+The 11 switch destinations at `0x80010240` match 44 bytes. The existing
+`unowned_alignment_pad` check verifies the compiler's four zero bytes
+separately. Retail places `SfPathSourceFile` at `0x8001026C`. Neither
+the switch table nor the padding adds Data credit.
+
+### Packet inputs
+
+`GameCameraInit` installs the 13 mode slots at `0x801037D0` and the
+views at `0x80102F48`. The US rows select views 0 through 12 at a
+168-byte stride. Each view contains the complete four-word gain at
+offset 120. Retail already reads that coefficient at `0x8001C1D0`
+before testing the address. The watch request replicates one
+coefficient across three axes.
+
+Several US copies move whole 16-byte packets with fewer than four
+active words. The C uses typed packets with unnamed trailing padding
+and representation copies. It does not evaluate the inactive lanes as
+integers or rely on a prior stack occupant.
+
+* Modes 6–8 obtain pitch and yaw from the current angle packet.
+  A pitch difference of less than 114 units snaps to the view.
+  Mode 9 sets only pitch. The component mask disables Z for all four
+  and Y for mode 9.
+* Both initialization tables select type 2 for channel 6. The gameplay
+  row is active and the other row is inactive. Neither installs a
+  transform source. For an active channel, operation 1 reaches
+  `sub_800191F0` through `sub_80018E78` and checks the component mask
+  before each read. Its scalar alternative `sub_80018FB8` consumes X
+  only. The optional yaw word is copied as bytes even on this path.
+* Mode 12 sends a complete watch direction with a three-axis mask.
+  `sub_800193EC` and `sub_800196E4` do not inspect a fourth mask
+  component. The acceleration packet at `0x8001BE6C` supplies XYZ
+  with X and Y enabled. Operation 5 goes through `sub_80018D68`
+  and uses only the requested axes.
+
+The two `sf_game_camera_control` views share one existing linker symbol.
+The primary pointer at offset zero is tested, then loaded again.
+Only the distinct target field can be cleared between these accesses.
+The active placement comes from the existing `SfData_80119398` list head.
+
+### Forced C
+
+The recovered source uses two register hints for the spring apply
+flags, separate typed views of the control record, a second zero
+vector initializer and the original fixed-point gain rounding. No
+instruction-emitting assembly is added. The literal at `0x800101E0`
+supplies all four gain scale words. The existing `SfByte_800101D0`
+binding now records the full 16 bytes transferred twice at entry.
+These access widths carry no additional Data credit.
+
+This PS1 match preserves the host port and its explicit input adapters.
+It does not establish runtime equivalence for the port.

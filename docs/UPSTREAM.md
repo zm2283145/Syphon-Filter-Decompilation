@@ -266,3 +266,8 @@ draft and the permitted
 `EGSCameraCreate`. The US call passes the signed camera slot in the
 unused second argument of the frame allocator. See the [US call-site
 checks and forced C classification](BYTEMATCH.md#us-display-camera-creation-at-0x800cb250).
+
+US `sub_8001B584` (4,604 bytes, camera mode application) adapts
+`GameCameraApplyMode` from [MrSapps/UnfilteredSyphon gamecam.c](https://github.com/MrSapps/UnfilteredSyphon/blob/76bbd94047fd53b2305913c595bc5d4eaef1b256/src/main/gamecam.c)
+with the author's permission. The US routine uses 168-byte views and a
+different angle selection for modes 6–9. See the [US camera packet checks](BYTEMATCH.md#us-camera-mode-application-at-0x8001b584).

@@ -22038,3 +22038,493 @@ int32_t sub_800CB250(SfFrame *parent, SfVector3 *posPtr, uint16_t dist, void *re
     return 0;
 }
 #endif
+
+#ifdef SF_PS1_MATCHING
+/* 0x8001B584, apply a game camera mode. US retail reconstruction using
+ * MrSapps/UnfilteredSyphon 76bbd940 GameCameraApplyMode in gamecam.c
+ * with the author's permission. See docs/UPSTREAM.md.
+ * FORCED: register_hint keeps the spring apply flags in s2 and s0.
+ * duplicate_alias uses a typed control view and the canonical activation
+ * field on the same linker symbol. shaping_local retains the initial
+ * speed packet and separate mask copies. offset_arithmetic copies the
+ * yaw lane at byte four. spelled_arithmetic keeps the original fixed
+ * point gain rounding and signed pitch comparison. */
+int32_t sub_8001B584(uint32_t mode, uint8_t on, uint8_t cut)
+{
+    typedef struct {
+        int32_t vx, vy, vz, w;
+    } Quad;
+    typedef struct {
+        int32_t vx, vy, vz;
+        uint32_t : 32;
+    } Triple;
+    typedef struct {
+        uint8_t prefix[12];
+        SfAddress frame;
+    } Animation;
+    typedef struct {
+        uint8_t prefix[8];
+        Animation *animation;
+    } Actor;
+    typedef struct {
+        int32_t view;
+        SfAddress leadFrame, watchFrame;
+        uint32_t scriptType;
+        Actor *primary, *target;
+        Quad lead, watch;
+        uint8_t cut;
+        uint8_t pad[3];
+    } Mode;
+    typedef struct {
+        Quad lead, watch, offset, angle;
+        int32_t distance, fov;
+        Quad yaw, maxVel, maxAccel, gain, angleMin, angleMax;
+    } View;
+    typedef struct {
+        uint32_t index;
+        Quad pos;
+    } Placement;
+    typedef struct {
+        Placement *data;
+    } Slot;
+    typedef struct {
+        Actor *primary, *target;
+        uint8_t prefix[4];
+        SfAddress fixedFrame;
+        uint8_t unknown[36];
+        struct {
+            int32_t matrix[5];
+            int32_t t[3];
+            SfAddress node;
+        } posFrame;
+        int32_t mode;
+        uint32_t scriptType;
+        uint8_t rest[16];
+        View *views;
+        Mode *modes;
+        uint8_t more[14];
+        uint8_t cut;
+        uint8_t end;
+    } Control;
+    extern Slot *SfData_80119398[];
+    extern const Quad SfByte_800101D0, SfGameCamGainScale, SfGameCamTargetScale;
+    extern Control mGameCam __asm__("sf_game_camera_control");
+#define SF_MODE_COPY(destination, quad) __builtin_memcpy(&(destination), &(quad), sizeof(SfOffset4))
+#define SF_MODE_FRAME(src, dst)                                                                                   \
+    do {                                                                                                          \
+        if ((src) && (src)->animation)                                                                            \
+            (dst) = (src)->animation->frame;                                                                      \
+    } while (0)
+#define SF_MODE_GAIN(target, factor)                                                                              \
+    do {                                                                                                          \
+        if ((target) > 0) {                                                                                       \
+            int32_t p = (uint32_t)(target) * (uint32_t)(factor);                                                  \
+            if (p >= 0)                                                                                           \
+                p >>= 12;                                                                                         \
+            else                                                                                                  \
+                p = -((int32_t)(0u - p) >> 12);                                                                   \
+            target = p;                                                                                           \
+        }                                                                                                         \
+    } while (0)
+
+    extern Mode *SfGameCameraModeTable;
+    Mode *info = &SfGameCameraModeTable[mode];
+    int32_t *modeSlot = &mGameCam.mode;
+    int32_t oldMode = *modeSlot;
+    View *view = &mGameCam.views[info->view];
+    Quad initialSpeed = SfByte_800101D0, mask = SfByte_800101D0;
+    int32_t distance = view->distance;
+    Triple angleMaxAccel;
+    typedef struct {
+        int32_t vx, vy;
+        uint32_t : 32;
+        uint32_t : 32;
+    } Pair;
+    typedef struct {
+        int32_t vx;
+        uint32_t : 32;
+        uint32_t : 32;
+        uint32_t : 32;
+    } Pitch;
+    union {
+        Quad position;
+        Pair intent;
+        Pitch pitch;
+    } packet;
+    union {
+        Pitch scalar;
+        Quad vector;
+    } source;
+    union {
+        Quad full;
+        Triple axes;
+    } value;
+    union {
+        Quad complete;
+        Triple active;
+    } flags;
+    Quad *gainScale;
+    register uint8_t applyG __asm__("$18");
+    register uint8_t applyM __asm__("$16");
+    Triple watch;
+    Slot *active;
+    (void)on;
+    /* Retail copies a second zero vector at sp+16 even though the
+     * later speed request takes its values from the view. */
+    (void)initialSpeed;
+    mGameCam.scriptType = 0;
+    mask.vx = 1;
+    mask.vy = 1;
+    mask.vz = 1;
+
+    /* Yaw and pitch limits. */
+    SF_MODE_COPY(gCamera->move_scratch.packet_08, view->angleMax);
+    SF_MODE_COPY(gCamera->move_scratch.components_1c, mask);
+    gCamera->move_scratch.enabled_2c = 1;
+    CameraAccessMoveInfo(gCamera, 1, 6, 3);
+    SF_MODE_COPY(gCamera->move_scratch.packet_08, view->angleMin);
+    SF_MODE_COPY(gCamera->move_scratch.components_1c, mask);
+    gCamera->move_scratch.enabled_2c = 1;
+    CameraAccessMoveInfo(gCamera, 1, 6, 2);
+
+    /* An active placement overrides the lead position. */
+    active = SfData_80119398[0];
+    if (active != 0) {
+        mGameCam.modes[mode].lead = ((Placement *)active->data)->pos;
+        if (mGameCam.posFrame.node == 0) {
+            mGameCam.posFrame.t[0] = mGameCam.modes[mode].lead.vx;
+            mGameCam.posFrame.t[1] = 0u - (uint32_t)mGameCam.modes[mode].lead.vy;
+            mGameCam.posFrame.t[2] = mGameCam.modes[mode].lead.vz;
+        } else {
+            EGSFrameSetPosition((SfFrame *)&mGameCam.posFrame, 0, (SfVector3 *)&mGameCam.modes[mode].lead);
+        }
+    }
+
+    angleMaxAccel.vx = -1;
+    angleMaxAccel.vy = -1;
+    angleMaxAccel.vz = -1;
+    switch (mode) {
+    case 4:
+    case 10:
+        /* look from the fixed frame at the primary */
+        info->leadFrame = mGameCam.fixedFrame;
+        SF_MODE_FRAME(mGameCam.primary, info->watchFrame);
+        if (mode == 4) {
+            angleMaxAccel.vx = 0xB60B;
+            angleMaxAccel.vy = 0xB60B;
+            angleMaxAccel.vz = -1;
+        }
+        break;
+
+    case 2:
+    case 5:
+    case 11:
+        /* follow the primary, watch the target */
+        SF_MODE_FRAME(mGameCam.primary, info->leadFrame);
+        SF_MODE_FRAME(mGameCam.target, info->watchFrame);
+        angleMaxAccel.vx = 0xB60B;
+        angleMaxAccel.vy = 0xB60B;
+        angleMaxAccel.vz = -1;
+        break;
+
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+        /* Mode 9 sets pitch only. Modes 6-8 also request yaw from the
+           current angle. Copy the packet as an object representation.
+           An inactive axis is not a scalar input. */
+        SF_MODE_FRAME(mGameCam.primary, info->leadFrame);
+        info->watchFrame = 0;
+        mask.vx = 1;
+        mask.vy = 0;
+        mask.vz = 0;
+        if (mode == 9) {
+            packet.pitch.vx = view->angle.vx;
+        } else {
+            int32_t delta;
+            mask.vx = 1;
+            mask.vy = 1;
+            mask.vz = 0;
+            if (gCamera->move_channels[6].word_04 == 0) {
+                source.scalar.vx = gCamera->move_channels[6].value_0c.word[0];
+            } else
+                __builtin_memcpy(&source.vector, &gCamera->move_channels[6].value_0c, sizeof(source.vector));
+            delta = (uint32_t)view->angle.vx - (uint32_t)source.scalar.vx;
+            if ((delta < 0 ? (int32_t)((uint32_t)source.scalar.vx - (uint32_t)view->angle.vx) : delta) < 114)
+                packet.intent.vx = view->angle.vx;
+            else
+                packet.intent.vx = source.scalar.vx;
+            /* Only vector channels consume yaw. On a scalar channel
+             * this is a copy of object representation, including the
+             * first word of padding, never a signed value read. */
+            __builtin_memcpy((uint8_t *)&packet + 4, (uint8_t *)&source + 4, 4);
+        }
+        __builtin_memcpy(&gCamera->move_scratch.packet_08, &packet, 16);
+        SF_MODE_COPY(gCamera->move_scratch.components_1c, mask);
+        gCamera->move_scratch.enabled_2c = 1;
+        CameraAccessMoveInfo(gCamera, 1, 6, 1);
+        break;
+
+    case 12:
+        /* The first primary check and the reload both use the same
+           camera control. No call can replace the pointer between
+           the check and its use. */
+        {
+            uint32_t *script = &mGameCam.scriptType;
+            *script = mGameCam.modes[mode].scriptType;
+        }
+        mGameCam.primary = mGameCam.modes[mode].primary;
+        mGameCam.target = mGameCam.modes[mode].target;
+        packet.position = mGameCam.modes[mode].lead;
+        value.full = mGameCam.modes[mode].watch;
+        mGameCam.cut = mGameCam.modes[mode].cut;
+        switch (mGameCam.modes[mode].scriptType) {
+        case 1:
+            /* follow the primary, yaw/pitch along the watch direction */
+            {
+                Actor *prior = mGameCam.primary;
+                mGameCam.target = 0;
+                if (prior) {
+                    Actor *src = (Actor *)sf_game_camera_control.activation_object;
+                    if (src->animation)
+                        info->leadFrame = src->animation->frame;
+                }
+            }
+            info->watchFrame = 0;
+            flags.active.vx = 1;
+            flags.active.vy = 1;
+            flags.active.vz = 0;
+            SF_MODE_COPY(gCamera->move_scratch.packet_08, value.full);
+            __builtin_memcpy(&gCamera->move_scratch.components_1c, &flags.active, 16);
+            gCamera->move_scratch.enabled_2c = 1;
+            CameraAccessMoveInfo(gCamera, 2, 6, 1);
+            break;
+        case 2:
+            /* look from lead at the primary */
+            mGameCam.target = 0;
+            info->leadFrame = (SfAddress)&mGameCam.posFrame;
+            if (mGameCam.primary) {
+                Actor *src = (Actor *)sf_game_camera_control.activation_object;
+                if (src->animation)
+                    info->watchFrame = src->animation->frame;
+            }
+            EGSFrameSetPosition((SfFrame *)&mGameCam.posFrame, 0, (SfVector3 *)&packet.position);
+            view->distance = 0;
+            break;
+        case 3:
+            /* stand at lead, looking along the watch direction */
+            mGameCam.primary = 0;
+            mGameCam.target = 0;
+            info->leadFrame = (SfAddress)&mGameCam.posFrame;
+            info->watchFrame = 0;
+            EGSFrameSetPosition((SfFrame *)&mGameCam.posFrame, 0, (SfVector3 *)&packet.position);
+            flags.active.vx = 1;
+            flags.active.vy = 1;
+            flags.active.vz = 0;
+            SF_MODE_COPY(gCamera->move_scratch.packet_08, value.full);
+            __builtin_memcpy(&gCamera->move_scratch.components_1c, &flags.active, 16);
+            gCamera->move_scratch.enabled_2c = 1;
+            CameraAccessMoveInfo(gCamera, 2, 6, 1);
+            view->distance = 0;
+            break;
+        case 9: {
+            Actor *prior = mGameCam.primary;
+            mGameCam.target = 0;
+            if (prior) {
+                Actor *src = (Actor *)sf_game_camera_control.activation_object;
+                if (src->animation)
+                    info->leadFrame = src->animation->frame;
+            }
+        }
+            info->watchFrame = 0;
+            break;
+        }
+        angleMaxAccel.vx = 46603;
+        angleMaxAccel.vy = 46603;
+        angleMaxAccel.vz = -1;
+        break;
+
+    default:
+        /* follow and watch the primary */
+        SF_MODE_FRAME(mGameCam.primary, info->leadFrame);
+        info->watchFrame = info->leadFrame;
+        if (mode == 1 || mode == 3) {
+            /* pitch from the view */
+            mask.vx = 1;
+            mask.vy = 0;
+            mask.vz = 0;
+            SF_MODE_COPY(gCamera->move_scratch.packet_08, view->angle);
+            SF_MODE_COPY(gCamera->move_scratch.components_1c, mask);
+            gCamera->move_scratch.enabled_2c = 1;
+            CameraAccessMoveInfo(gCamera, 1, 6, 1);
+            if (mode == 1) {
+                angleMaxAccel.vx = 0x38E38;
+                angleMaxAccel.vy = 0x38E38;
+                angleMaxAccel.vz = -1;
+            }
+        } else {
+            angleMaxAccel.vx = 0xB60B;
+            angleMaxAccel.vy = 0x22222;
+            angleMaxAccel.vz = -1;
+        }
+        break;
+    }
+
+    mask.vx = 1;
+    mask.vy = 1;
+    mask.vz = 0;
+    __builtin_memcpy(&gCamera->move_scratch.packet_08, &angleMaxAccel, 16);
+    SF_MODE_COPY(gCamera->move_scratch.components_1c, mask);
+    gCamera->move_scratch.enabled_2c = 1;
+    CameraAccessMoveInfo(gCamera, 1, 6, 5);
+
+    mGameCam.mode = mode;
+    CameraSetLeadFrame(gCamera, info->leadFrame, (SfOffset4 *)&view->lead);
+    CameraSetWatchFrame(gCamera, info->watchFrame, (SfOffset4 *)&view->watch);
+
+    /* Leaving script mode also applies the goals immediately. */
+    mask.vx = 1;
+    mask.vy = 1;
+    mask.vz = 1;
+    SF_MODE_COPY(gCamera->move_scratch.packet_08, view->offset);
+    SF_MODE_COPY(gCamera->move_scratch.components_1c, mask);
+    gCamera->move_scratch.enabled_2c = 1;
+    CameraAccessMoveInfo(gCamera, 1, 1, 1);
+    if (oldMode == 11) {
+        SF_MODE_COPY(gCamera->move_scratch.packet_08, view->offset);
+        SF_MODE_COPY(gCamera->move_scratch.components_1c, mask);
+        CameraAccessMoveInfo(gCamera, 1, 1, 0);
+    }
+    mask.vx = 1;
+    mask.vy = 1;
+    mask.vz = 1;
+    SF_MODE_COPY(gCamera->move_scratch.packet_08, view->angle);
+    SF_MODE_COPY(gCamera->move_scratch.components_1c, mask);
+    gCamera->move_scratch.enabled_2c = 1;
+    CameraAccessMoveInfo(gCamera, 1, 7, 1);
+    if (oldMode == 11) {
+        SF_MODE_COPY(gCamera->move_scratch.packet_08, view->angle);
+        SF_MODE_COPY(gCamera->move_scratch.components_1c, mask);
+        CameraAccessMoveInfo(gCamera, 1, 7, 0);
+    }
+    gCamera->move_scratch.packet_08.word[0] = view->distance;
+    gCamera->move_scratch.enabled_2c = 1;
+    CameraAccessMoveInfo(gCamera, 1, 5, 1);
+    if (oldMode == 11) {
+        gCamera->move_scratch.packet_08.word[0] = view->distance;
+        CameraAccessMoveInfo(gCamera, 1, 5, 0);
+    }
+    if (view->fov >= 0) {
+        gCamera->move_scratch.packet_08.word[0] = view->fov;
+        gCamera->move_scratch.enabled_2c = 1;
+        CameraAccessMoveInfo(gCamera, 1, 8, 1);
+    }
+
+    /* The retail view carries the full three-axis speed limit. */
+
+    mask.vx = 1;
+    mask.vy = 1;
+    mask.vz = 1;
+    SF_MODE_COPY(gCamera->move_scratch.packet_08, view->yaw);
+    SF_MODE_COPY(gCamera->move_scratch.components_1c, mask);
+    gCamera->move_scratch.enabled_2c = 1;
+    CameraAccessMoveInfo(gCamera, 1, 6, 4);
+
+    /* The watch point repeats the first spring coefficient on each axis. */
+    mask.vx = 1;
+    mask.vy = 1;
+    mask.vz = 1;
+    source.vector = SfGameCamGainScale;
+    if (mode == 7 || mode == 8 || mode == 6) {
+        gainScale = 0;
+    } else {
+        gainScale = &source.vector;
+    }
+    {
+        int32_t gain = view->gain.vx, accel = view->maxAccel.vx, speed = view->maxVel.vx;
+        watch.vx = gain;
+        watch.vy = accel;
+        watch.vz = speed;
+    }
+
+    applyG = 1;
+    if (&view->gain != 0) {
+        SF_MODE_COPY(gCamera->move_scratch.packet_08, view->gain);
+        SF_MODE_COPY(gCamera->move_scratch.components_1c, mask);
+        gCamera->move_scratch.enabled_2c = applyG;
+        CameraAccessMoveInfo(gCamera, 1, 0, 6);
+        value.full = view->gain;
+        if (gainScale != 0) {
+            SF_MODE_GAIN(value.full.vx, gainScale->vx);
+            SF_MODE_GAIN(value.full.vy, gainScale->vy);
+            SF_MODE_GAIN(value.full.vz, gainScale->vz);
+        }
+        SF_MODE_COPY(gCamera->move_scratch.packet_08, value.full);
+        SF_MODE_COPY(gCamera->move_scratch.components_1c, mask);
+        gCamera->move_scratch.enabled_2c = applyG;
+        CameraAccessMoveInfo(gCamera, 1, 3, 6);
+        /* Both branches load the mask used by the watch request. */
+        flags.complete = SfGameCamTargetScale;
+    } else {
+        flags.complete = SfGameCamTargetScale;
+    }
+    value.axes.vx = watch.vx;
+    value.axes.vy = watch.vx;
+    value.axes.vz = watch.vx;
+    __builtin_memcpy(&gCamera->move_scratch.packet_08, &value.axes, 16);
+    SF_MODE_COPY(gCamera->move_scratch.components_1c, flags.complete);
+    gCamera->move_scratch.enabled_2c = applyG;
+    CameraAccessMoveInfo(gCamera, 1, 2, 6);
+
+    applyM = 1;
+    if (&view->maxAccel != 0) {
+        SF_MODE_COPY(gCamera->move_scratch.packet_08, view->maxAccel);
+        SF_MODE_COPY(gCamera->move_scratch.components_1c, mask);
+        gCamera->move_scratch.enabled_2c = applyM;
+        CameraAccessMoveInfo(gCamera, 1, 0, 5);
+        SF_MODE_COPY(gCamera->move_scratch.packet_08, view->maxAccel);
+        SF_MODE_COPY(gCamera->move_scratch.components_1c, mask);
+        gCamera->move_scratch.enabled_2c = applyM;
+        CameraAccessMoveInfo(gCamera, 1, 3, 5);
+        flags.complete = SfGameCamTargetScale;
+    } else {
+        flags.complete = SfGameCamTargetScale;
+    }
+    value.axes.vx = watch.vy;
+    value.axes.vy = watch.vy;
+    value.axes.vz = watch.vy;
+    __builtin_memcpy(&gCamera->move_scratch.packet_08, &value.axes, 16);
+    SF_MODE_COPY(gCamera->move_scratch.components_1c, flags.complete);
+    gCamera->move_scratch.enabled_2c = applyM;
+    CameraAccessMoveInfo(gCamera, 1, 2, 5);
+
+    if (&view->maxVel != 0) {
+        SF_MODE_COPY(gCamera->move_scratch.packet_08, view->maxVel);
+        SF_MODE_COPY(gCamera->move_scratch.components_1c, mask);
+        gCamera->move_scratch.enabled_2c = applyM;
+        CameraAccessMoveInfo(gCamera, 1, 0, 4);
+        SF_MODE_COPY(gCamera->move_scratch.packet_08, view->maxVel);
+        SF_MODE_COPY(gCamera->move_scratch.components_1c, mask);
+        gCamera->move_scratch.enabled_2c = applyM;
+        CameraAccessMoveInfo(gCamera, 1, 3, 4);
+    }
+    flags.complete = SfGameCamTargetScale;
+    value.axes.vx = watch.vz;
+    value.axes.vy = watch.vz;
+    value.axes.vz = watch.vz;
+    __builtin_memcpy(&gCamera->move_scratch.packet_08, &value.axes, 16);
+    SF_MODE_COPY(gCamera->move_scratch.components_1c, flags.complete);
+    gCamera->move_scratch.enabled_2c = applyM;
+    CameraAccessMoveInfo(gCamera, 1, 2, 4);
+
+    if (cut == 1) {
+        GameCameraRequestCut();
+    }
+    view->distance = distance;
+    return 1;
+#undef SF_MODE_COPY
+#undef SF_MODE_FRAME
+#undef SF_MODE_GAIN
+}
+#endif

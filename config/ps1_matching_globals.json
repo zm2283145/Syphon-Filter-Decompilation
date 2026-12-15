@@ -4030,9 +4030,9 @@
     {
       "name": "SfByte_800101D0",
       "address": "0x800101D0",
-      "size": 1,
-      "access_width": 1,
-      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (shape-clone port)",
+      "size": 16,
+      "access_width": 4,
+      "identity_evidence": "Existing zero vector used by the camera helpers. US sub_8001B584 copies all four words twice from 0x800101D0 at 0x8001B5E4 and 0x8001B604. Retain the legacy binding name. No Data credit.",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -9293,6 +9293,13 @@
       "size": 16,
       "access_width": 4,
       "identity_evidence": "Existing MAIN .rdata object in src/data/data_rdata_80010000.c. sub_800959EC initializes the camera shift and its two extrema with four word loads each. Access only."
+    },
+    {
+      "name": "SfGameCamGainScale",
+      "address": "0x800101E0",
+      "size": 16,
+      "access_width": 4,
+      "identity_evidence": "US sub_8001B584 loads the 16-byte vector at 0x8001C184 and scales the three positive eye spring gains by its fixed-point coefficients. Authored access view only. No Data credit."
     }
   ]
 }
