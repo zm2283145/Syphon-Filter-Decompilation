@@ -50,6 +50,13 @@ work remains. Each new ledger row records its independent entry/caller
 reference, decoded regional bindings and complete first linked-C fingerprint.
 Existing matches and code denominators are retained; unmatched, variant,
 context-blocked and assembly-only entries receive no new C credit.
+Large new rounds keep complete proofs in version-scoped files under
+`regional/proofs/`, in bounded chunks below the unchanged 1 MiB file limit.
+Ledger references authenticate both the manifest and each complete function
+proof; regional report provenance includes those files. This does not split,
+prune or replace the historical `config/regional_shared_source.json` ledger.
+Large generated reports use compact JSON without dropping units or measures;
+the same source-only file limit still applies.
 Source-only batches go to the sole SF1 publisher for report freeze and main
 publication. Local verification is not GitHub synchronization, and regional
 backlog does not block US acceptance.

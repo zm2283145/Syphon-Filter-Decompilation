@@ -18,6 +18,7 @@ from regional_lib import (BUILD, PROGRESS, ROOT, digest, ledger_for, load_versio
                           sha, write_json)
 from bootstrap_matching import bootstrap
 from bytematch import validate_report
+from check_repo import size_limit
 from compare_builds import exe_info
 from elf32 import write_text_elf
 from matching import coverage, function_spans
@@ -27,6 +28,16 @@ import reporting as overlays
 
 def relative(path):
     return path.relative_to(ROOT).as_posix()
+
+
+def report_bytes(raw, version):
+    raw = raw.replace(b'\r\n', b'\n')
+    limit = size_limit(f'regional/progress/{version}/report.json')
+    if len(raw) > limit:
+        raw = (json.dumps(json.loads(raw), separators=(',', ':')) + '\n').encode()
+    if len(raw) > limit:
+        raise ValueError('Regional objdiff report exceeds the unchanged source-only size limit')
+    return raw
 
 
 def summary(version, report, ledger):
@@ -100,7 +111,7 @@ def generate(version, executable):
     report_path = build / 'report.json'
     subprocess.run([str(bootstrap()), 'report', 'generate', '-p', str(build), '-o', str(report_path),
                     '-f', 'json-pretty'], check=True, cwd=ROOT)
-    raw = report_path.read_bytes().replace(b'\r\n', b'\n')
+    raw = report_bytes(report_path.read_bytes(), version['version'])
     report = json.loads(raw)
     validate_report(report, ROOT)
     result = summary(version, report, ledger)

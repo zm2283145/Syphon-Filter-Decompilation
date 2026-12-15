@@ -86,3 +86,77 @@ def test_regional_builder_rejects_invalid_absolute_symbol_names(monkeypatch, fla
     monkeypatch.setattr(match_regional, 'tool_fingerprints', lambda *args: {})
     with pytest.raises(ValueError, match='Unsupported matching assembler flag'):
         match_regional.build_version(version, {})
+
+
+def regional_proof_fixture(tmp_path, monkeypatch):
+    version = dict(version='SLPS_022.16_MAIN', executable_sha256='a' * 64)
+    proof = dict(full_function_sha256='b' * 64, published_us_pin='c' * 40, round='round2')
+    path = tmp_path / 'regional/proofs/SLPS_022.16_MAIN/round2-000.json'
+    path.parent.mkdir(parents=True)
+    raw = (json.dumps(dict(schema_version=1, version=version['version'],
+                          executable_sha256=version['executable_sha256'], published_us_pin='c' * 40,
+                          functions=[dict(name='Example', proof=proof)])) + '\n').encode()
+    path.write_bytes(raw)
+    proof_sha = regional_lib.sha((json.dumps(proof, sort_keys=True, separators=(',', ':')) + '\n').encode())
+    relative = path.relative_to(tmp_path).as_posix()
+    ledger = dict(functions=[dict(name='Example', target_sha256='b' * 64,
+                                 counterpart_proof=dict(manifest=relative, sha256=proof_sha))],
+                  catchup_rounds=[dict(published_us_pin='c' * 40, round='round2',
+                                      proof_manifests=[dict(path=relative, sha256=regional_lib.sha(raw))])])
+    monkeypatch.setattr(regional_lib, 'ROOT', tmp_path)
+    return version, ledger, path
+
+
+def test_regional_proofs_authenticate_scoped_full_function_fingerprints(tmp_path, monkeypatch):
+    version, ledger, path = regional_proof_fixture(tmp_path, monkeypatch)
+    assert regional_lib.proof_manifests(version, ledger) == [path]
+    ledger['functions'][0]['target_sha256'] = 'd' * 64
+    with pytest.raises(ValueError, match='complete fingerprinted counterpart proof'):
+        regional_lib.proof_manifests(version, ledger)
+
+
+@pytest.mark.parametrize('mutation', ['bytes', 'target', 'unreferenced', 'duplicate', 'escape', 'round', 'proof_source'])
+def test_regional_proofs_reject_stale_or_wrong_target_manifests(tmp_path, monkeypatch, mutation):
+    version, ledger, path = regional_proof_fixture(tmp_path, monkeypatch)
+    spec = ledger['catchup_rounds'][0]['proof_manifests'][0]
+    if mutation == 'bytes':
+        path.write_bytes(path.read_bytes() + b' ')
+    elif mutation == 'target':
+        version['executable_sha256'] = 'd' * 64
+    elif mutation == 'unreferenced':
+        ledger['functions'] = []
+    elif mutation == 'duplicate':
+        ledger['catchup_rounds'][0]['proof_manifests'].append(dict(spec))
+    elif mutation == 'round':
+        ledger['catchup_rounds'][0]['round'] = 'round3'
+    elif mutation == 'proof_source':
+        manifest = json.loads(path.read_bytes())
+        proof = manifest['functions'][0]['proof']
+        proof['published_us_pin'] = 'd' * 40
+        raw = (json.dumps(manifest) + '\n').encode()
+        path.write_bytes(raw)
+        spec['sha256'] = regional_lib.sha(raw)
+        ledger['functions'][0]['counterpart_proof']['sha256'] = regional_lib.sha(
+            (json.dumps(proof, sort_keys=True, separators=(',', ':')) + '\n').encode())
+    else:
+        spec['path'] = 'regional/proofs/SLPS_022.16_MAIN/../round2-000.json'
+    with pytest.raises(ValueError, match='Regional proof manifest'):
+        regional_lib.proof_manifests(version, ledger)
+
+
+def test_large_regional_reports_keep_entire_payload_under_unchanged_source_cap():
+    report = dict(units=[dict(name=f'row_{i}', values=list(range(8))) for i in range(12000)])
+    raw = (json.dumps(report, indent=3) + '\n').encode()
+    from check_repo import size_limit
+    limit = size_limit('regional/progress/SLPS_022.16_MAIN/report.json')
+    assert len(raw) > limit
+    encoded = report_regional.report_bytes(raw, 'SLPS_022.16_MAIN')
+    assert len(encoded) <= limit and json.loads(encoded) == report
+    assert encoded.endswith(b'\n')
+
+
+def test_oversized_regional_payload_cannot_bypass_source_cap():
+    from check_repo import size_limit
+    raw = json.dumps(dict(value='x' * size_limit('regional/progress/SLPS_022.16_MAIN/report.json'))).encode()
+    with pytest.raises(ValueError, match='unchanged source-only size limit'):
+        report_regional.report_bytes(raw, 'SLPS_022.16_MAIN')

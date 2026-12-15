@@ -9,6 +9,7 @@ regional address earns credit.
 import hashlib
 import json
 from pathlib import Path
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -52,7 +53,55 @@ def ledger_for(version):
     ledger = read_json(FUNCTIONS / (version['version'] + '.json'))
     if ledger['version'] != version['version'] or ledger['executable_sha256'] != version['executable_sha256']:
         raise ValueError(version['version'] + ': ledger belongs to a different executable')
+    proof_manifests(version, ledger)
     return ledger
+
+
+def proof_manifests(version, ledger):
+    paths, proofs = [], {}
+    for batch in ledger.get('catchup_rounds', []):
+        for spec in batch.get('proof_manifests', []):
+            relative = Path(spec['path'])
+            if (relative.parts[:3] != ('regional', 'proofs', version['version'])
+                    or len(relative.parts) != 4
+                    or not re.fullmatch(r'round[0-9]+-[0-9]{3}\.json', relative.name)
+                    or relative.stem.rsplit('-', 1)[0] != batch['round']):
+                raise ValueError('Regional proof manifest lies outside its version')
+            path = ROOT / relative
+            if not path.resolve().is_relative_to((ROOT / 'regional/proofs').resolve()) or path in paths:
+                raise ValueError('Regional proof manifest is duplicated or escapes its scope')
+            raw = path.read_bytes().replace(b'\r\n', b'\n')
+            if sha(raw) != spec['sha256']:
+                raise ValueError('Regional proof manifest fingerprint differs')
+            manifest = json.loads(raw)
+            if (manifest['schema_version'] != 1 or manifest['version'] != version['version']
+                    or manifest['executable_sha256'] != version['executable_sha256']
+                    or manifest['published_us_pin'] != batch['published_us_pin']):
+                raise ValueError('Regional proof manifest belongs to a different target or round')
+            for row in manifest['functions']:
+                if (row['proof']['published_us_pin'] != batch['published_us_pin']
+                        or row['proof']['round'] != batch['round']):
+                    raise ValueError('Regional proof manifest contains a proof for a different source or round')
+                key = (spec['path'], row['name'])
+                if key in proofs:
+                    raise ValueError('Duplicate function in regional proof manifest')
+                proofs[key] = row['proof']
+            paths.append(path)
+    referenced = set()
+    for row in ledger['functions']:
+        reference = row.get('counterpart_proof', {})
+        if 'manifest' not in reference:
+            continue
+        key = (reference['manifest'], row['name'])
+        proof = proofs.get(key)
+        if (proof is None or proof['full_function_sha256'] != row['target_sha256']
+                or sha((json.dumps(proof, sort_keys=True, separators=(',', ':')) + '\n').encode())
+                != reference['sha256']):
+            raise ValueError('Regional function lacks its complete fingerprinted counterpart proof')
+        referenced.add(key)
+    if referenced != set(proofs):
+        raise ValueError('Regional proof manifest contains uncredited or unreferenced functions')
+    return paths
 
 
 def defines(version):
@@ -80,6 +129,8 @@ def matching_config(version, ledger):
 
 def digest_inputs(version_id):
     paths = [VERSIONS, FUNCTIONS / (version_id + '.json'), INVENTORY / (version_id + '.json')]
+    version = load_versions([version_id])[0]
+    paths += proof_manifests(version, read_json(FUNCTIONS / (version_id + '.json')))
     return paths + sorted((REGIONAL / 'tools').glob('*.py')) + sorted(
         p for p in (REGIONAL / 'overlays').iterdir() if p.suffix in {'.py', '.json'} and p.is_file())
 
