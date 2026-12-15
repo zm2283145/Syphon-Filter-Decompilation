@@ -3,6 +3,8 @@
 Rebuild from source, then link MAIN and each resident bank separately. The
 isolated links are not inputs. Only providers surviving transitive closure
 and the final ELF comparison appear in local/build/ps1/joint/report.json.
+Set SF_PSYQ_LIB to the 4.3 archive directory and optionally SF_PSYQ_LIB_44
+for CDREAD. SDK providers are code, not C recovery. Storage is never Data.
 """
 from collections import defaultdict
 from dataclasses import dataclass, field
@@ -14,6 +16,7 @@ import subprocess
 from elf32 import read_elf
 from main_data import extract, load_main_data
 import matching
+from native_sdk import assemble_sdk
 from overlay_data import load_overlay_data
 from overlay_matching import load_matching
 from overlay_scopes import integer, load_scopes
@@ -30,6 +33,7 @@ class Unit:
     padding: int = 0
     storage: bool = False
     widths: dict = field(default_factory=dict)
+    peers: set = field(default_factory=set)
 
     @property
     def start(self):
@@ -68,6 +72,8 @@ def inventory(config, build):
             refs = {name: integer(addr) for name, addr in row.get('symbols', {}).items()}
             path = build / folder / Path(row['source_path']).stem / 'data.s'
             units.append(Unit(row.get('bank', 'MAIN'), row, path, False, refs))
+    for row in matching.load_sdk_functions(config):
+        units.append(Unit('MAIN', row, None, True, bindings))
     targets = {}
     for unit in units:
         if unit.bank == 'MAIN':
@@ -225,6 +231,15 @@ def local_table(elf, index, code_index, size):
     return True
 
 
+def divide_guard(content, offset):
+    """The standard signed-division overflow check compares against INT_MIN."""
+    if offset < 8 or offset + 16 > len(content):
+        return False
+    minus_one, divisor, high, dividend, delay, trap = struct.unpack_from('<6I', content, offset - 8)
+    return (minus_one == 0x2401ffff and divisor & 0xfc1fffff == 0x14010004 and high == 0x3c018000
+            and dividend & 0xfc1fffff == 0x14010002 and delay == 0 and trap == 0x0006000d)
+
+
 def inspect(unit, output):
     """Keep original relocations; remove only assembler tail alignment from private copies."""
     elf = read_elf(unit.path)
@@ -293,6 +308,8 @@ def inspect(unit, output):
         word = struct.unpack_from('<I', content, offset)[0]
         if unit.code:
             opcode = word >> 26
+            if word == 0x3c018000 and divide_guard(content, offset):
+                continue
             if (opcode in (2, 3) or (opcode == 15 and 0x8000 <= word & 0xffff <= 0x8020)
                     or ((opcode >= 32 or opcode in (8, 9, 13)) and (word >> 21) & 31 == 28)):
                 return 'fixed address instruction'
@@ -320,6 +337,10 @@ def close(units, imports):
         raise ValueError('Overlapping providers')
     edges, missing, aliases = defaultdict(set), {}, {}
     for key, unit in units.items():
+        if not unit.peers <= units.keys():
+            missing[key] = 'incomplete SDK section'
+        else:
+            edges[key].update(unit.peers)
         for name, kind, addend in sorted(imports[key]):
             address = unit.bindings.get(name)
             if address is None and name in unit.bindings:
@@ -340,7 +361,8 @@ def close(units, imports):
                 value = address
             provider = units[owner]
             target = owner
-            if kind == 4 and (not provider.code or value + addend != provider.start):
+            internal = unit.row.get('library') and owner in unit.peers
+            if kind == 4 and (not provider.code or (value + addend != provider.start and not internal)):
                 missing[key] = name
                 continue
             if not provider.start <= value + addend < provider.start + provider.size:
@@ -437,8 +459,12 @@ def joint_link(config, build, units, targets, scopes):
     folder.mkdir(exist_ok=True)
     assemble_data(units, folder)
     add_storage(units, targets, folder, integer(config['global_pointer']))
-    imports, excluded, report = {}, {}, {}
+    excluded, peers = assemble_sdk(units, folder)
+    imports, report = {}, {}
     for key, unit in enumerate(units):
+        if key in excluded:
+            continue
+        unit.peers = peers.get(key, set())
         result = set() if unit.storage else inspect(unit, folder / f'{key}.o')
         if isinstance(result, str):
             excluded[key] = result
@@ -462,7 +488,8 @@ def joint_link(config, build, units, targets, scopes):
         print(bank, totals)
         report[bank] = dict(**totals, providers=[dict(name=units[k].name, address=hex(units[k].start),
                                                     size=units[k].size, object=f'{k}.o',
-                                                    kind='assembly' if units[k].row.get('asm_source') else
+                                                    kind='sdk' if units[k].row.get('library') else
+                                                    'assembly' if units[k].row.get('asm_source') else
                                                     'code' if units[k].code else 'data')
                                                 for k in credited] + tables,
                             storage=[dict(units[k].row, object=f'{k}.o') for k in keys

@@ -6,6 +6,8 @@ import pytest
 
 import matching
 import native_link as joint
+import native_sdk
+from psyq_lib import Obj, Section
 
 
 def unit(name, addr, code=True, **bindings):
@@ -18,6 +20,30 @@ def test_closed_cycle_lost_when_an_import_has_no_provider():
     assert joint.close(units, imports)[0] == [0, 1]
     imports[1].add(('unknown', 7, 0))
     assert joint.close(units, imports) == ([], {}, {0: 'callee', 1: 'unknown'})
+
+
+def test_sdk_relocation_uses_section_partition_not_retail_operand():
+    first, second = unit('first', 0x1000), unit('second', 0x1008)
+    text = Section(1, '.text', 0, 4)
+    text.data = bytearray(struct.pack('<4I', 0x0c000003, 0, 0, 0))
+    text.patches = [(0, 0x4a, (('op', 0x2c), ('const', 12), ('secbase', 1)))]
+    payload, relocs = native_sdk.translate(Obj(), text, [first, second], first)
+    assert payload == struct.pack('<II', 0x0c000001, 0)
+    assert relocs == ['.reloc first+0,R_MIPS_26,second']
+    text.patches = [(0, 0x4a, (('op', 0x2c), ('const', 16), ('secbase', 1)))]
+    assert native_sdk.translate(Obj(), text, [first, second], first) is None
+
+
+def test_sdk_missing_peer_prunes_whole_section_and_callers():
+    caller, entry = unit('caller', 0x1000), unit('entry', 0x2000)
+    entry.peers = {1, 2}
+    assert not joint.close({0: caller, 1: entry}, {0: {('entry', 4, 0)}, 1: set()})[0]
+
+
+def test_signed_divide_guard_does_not_exempt_other_lui_instructions():
+    guard = struct.pack('<6I', 0x2401ffff, 0x14410004, 0x3c018000, 0x14810002, 0, 0x6000d)
+    assert joint.divide_guard(guard, 8)
+    assert not joint.divide_guard(guard[:-4] + bytes(4), 8)
 
 
 def test_alias_requires_resident_bytes_and_calls_require_code():
