@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "a82612a80cf4f460ee06e7212638f6ea9eea92498eb6906c028f414fe262dc9f",
+  "source_digest": "5d59b98765c82255d601d0e8e54eafa5a9423ce2bf599decc0e169e599b02789",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -26107,12 +26107,28 @@
       "compiled_size": 56,
       "compiled_sha256": "7e00c4388b182f20bd3651d33e56d9c36b62eb1d4b3dcde74f6ae07add4a27e2",
       "exact": true
+    },
+    {
+      "name": "sub_8007F650",
+      "source_path": "src/recovered/claude_main_r17_forced.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfAnimZeroVec"
+      ],
+      "address": "0x8007F650",
+      "target_size": 2168,
+      "compiled_size": 2168,
+      "compiled_sha256": "7c3d859e881bbad2f7e97f2c6886a7916160cb6ccf4e7962d471f2764c7a1945",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "a82612a80cf4f460ee06e7212638f6ea9eea92498eb6906c028f414fe262dc9f",
+    "source_digest": "5d59b98765c82255d601d0e8e54eafa5a9423ce2bf599decc0e169e599b02789",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

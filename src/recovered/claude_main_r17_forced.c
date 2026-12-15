@@ -667,3 +667,202 @@ void sub_8007A49C(AnimSlot *slot) {
     aim->extra[1] = spineAng;
 }
 #endif
+
+/* 0x8007F650: sub_8007F650 (retail successor of the reconstruction's animate.c func_8007E650, aim-mode pose helper). AnimateProcess sets slot->unk00 to its paused flag and calls this for non-zero slot modes. When paused, it applies recoil and hit kicks to the spine and head bones and stores the clamped aim angle in slot->aimAngle. Otherwise it rotates the aiming arm bone (11 one-handed, 8 two-handed) to that stored angle and updates the frame hierarchy. FORCED (4 constructs): block_barrier x1 (six empty loop levels around the aimAngle store), shaping_local x2 (the two-word facing array and an unused 16-byte vector), spelled_arithmetic x1 (the negate-twice recoil and hit kicks). Each is marked below. Natural best 535/542 words. A later cleanup should replace them. Types and helpers in include/sf/main_a_inline.h. PS1-only. */
+#ifdef SF_PS1_MATCHING
+void sub_8007F650(AnimSlot *slot) {
+    AnimVec spineOfs;
+    AnimVec headOfs;
+    AnimVec forward;
+    int32_t facing[2]; /* FORCED: shaping_local - only facing[0] is used; the array keeps it in a stack slot */
+    uint8_t aiming;
+    AnimGobj *gobj;
+    int32_t aimType;
+    int32_t kick;
+    uint8_t paused;
+
+    gobj = slot->gobj;
+    paused = slot->unk00;
+    if (!((gobj->unk22 == 1 || gobj->unk22 == 2) && (gobj->anim->master->flags & 0x400000) &&
+          !(gobj->anim->flags & 0x10) && gobj->runtime)) {
+        return;
+    }
+    spineOfs = SfAnimZeroVec;
+    headOfs = SfAnimZeroVec;
+    aimType = slot->aimType;
+    aiming = 0;
+    if (slot->aimRequest) {
+        aiming = aimType == 1 || aimType == 2;
+    }
+    /* Facing direction: the root frame's third column, with Y negated */
+    forward.vx = gobj->anim->frame->m[0][2];
+    forward.vy = gobj->anim->frame->m[1][2];
+    forward.vz = gobj->anim->frame->m[2][2];
+    forward.vy = -forward.vy;
+    if (paused) {
+        /* Pass 1: accumulate recoil, hit and aim offsets for the spine and head bones */
+        if (slot->recoilTime && aiming) {
+            /* FORCED: spelled_arithmetic - the negated constants and the negate keep retail's subtraction */
+            kick = -0x4F;
+            if (aimType == 1) {
+                kick = -0x38;
+            }
+            kick = -kick;
+            kick = (kick * slot->recoilTime) / 10;
+            spineOfs.vx += kick;
+            if (aimType == 1) {
+                kick = 0x4F;
+                headOfs.vx += (slot->recoilTime * kick) / 10;
+            }
+        }
+        if (slot->hitTime) {
+            /* The spine kick's sign follows the hit direction's dot product with the facing direction */
+            kick = -0xAA;
+            facing[0] = (uint32_t)slot->hitDir.vx * forward.vx + (uint32_t)slot->hitDir.vz * forward.vz;
+            if (facing[0] > 0) {
+                kick = 0xAA;
+            }
+            kick = -kick;
+            kick = (kick * slot->hitTime) / 10;
+            spineOfs.vx += kick;
+        }
+        if (aiming) {
+            if (slot->unk14 == 2) {
+                AnimVec bonePos;
+                AnimVec delta;
+                AnimVec ang;
+                AnimVec cur;
+                AnimVec diff;
+                AnimFrame *bone;
+
+                /* aiming guarantees aimType is 1 (one-handed) or 2 (two-handed), so bone is set */
+                bone = 0;
+                cur = SfAnimZeroVec;
+                if (aimType == 1) {
+                    bone = gobj->anim->bones[11];
+                } else if (aimType == 2) {
+                    bone = gobj->anim->bones[8];
+                }
+                bonePos.vx = bone->local.t[0];
+                bonePos.vy = bone->local.t[1];
+                bonePos.vz = bone->local.t[2];
+                bonePos.vy = 0u - (uint32_t)bonePos.vy;
+                delta.vx = slot->aimPoint.vx - (uint32_t)bonePos.vx;
+                delta.vy = slot->aimPoint.vy - (uint32_t)bonePos.vy;
+                delta.vz = slot->aimPoint.vz - (uint32_t)bonePos.vz;
+                ang.vy = sfAn_ratan2(delta.vx, delta.vz);
+                sfAn_EGSGeometryINT_VectorGetAngleFromXZPlane(&delta, &ang);
+                ang.vz = 0;
+                cur.vy = sfAn_ratan2(forward.vx, forward.vz);
+                diff.vx = ang.vx - cur.vx;
+                WRAP_ANGLE(diff.vx);
+                diff.vy = ang.vy - cur.vy;
+                WRAP_ANGLE(diff.vy);
+                diff.vz = ang.vz - cur.vz;
+                WRAP_ANGLE(diff.vz);
+                /* Turn at most 45 degrees either side of the facing direction */
+                if (diff.vy < -0x200) {
+                    diff.vy = -0x200;
+                } else if (diff.vy > 0x200) {
+                    diff.vy = 0x200;
+                }
+                if (aimType == 2) {
+                    spineOfs.vx += -diff.vx / 2;
+                }
+                ang.vx = cur.vx + diff.vx;
+                ang.vy = cur.vy + diff.vy;
+                ang.vz = cur.vz + diff.vz;
+                if (aimType == 1) {
+                    ang.vx += 0x38;
+                }
+                ang.vz -= 0x400;
+                /* FORCED: block_barrier - six empty loop levels raise slot's use weight so gcc 2.7.2
+                 * gives slot s0 and aiming s1 as retail does (one to five levels leave them swapped) */
+                do {
+                do {
+                do {
+                do {
+                do {
+                do {
+                slot->aimAngle = ang;
+                } while (0);
+                } while (0);
+                } while (0);
+                } while (0);
+                } while (0);
+                } while (0);
+            } else {
+                aiming = 0;
+            }
+        }
+        if (spineOfs.vx != 0 || spineOfs.vy != 0 || spineOfs.vz != 0) {
+            {
+            AnimVec rot;
+
+            rot.vx = -gobj->anim->restRot[13][0];
+            rot.vy = gobj->anim->restRot[13][1];
+            rot.vz = -gobj->anim->restRot[13][2];
+            rot.vx += spineOfs.vx;
+            rot.vy += spineOfs.vy;
+            rot.vz += spineOfs.vz;
+            sfAn_EGSFrameSetRotationParentYXZ(gobj->anim->bones[13], &rot);
+            }
+        }
+        if (headOfs.vx != 0 || headOfs.vy != 0 || headOfs.vz != 0 || (aiming && aimType == 1)) {
+            AnimVec rot;
+
+            rot.vx = 0x71;
+            rot.vy = 0;
+            rot.vz = 0;
+            rot.vx += headOfs.vx;
+            rot.vy += headOfs.vy;
+            rot.vz += headOfs.vz;
+            sfAn_EGSFrameSetRotationParentYXZ(gobj->anim->bones[9], &rot);
+        }
+    } else {
+        /* Pass 2: point the aiming arm along the stored aim angle, then refresh the hierarchy */
+        if (aiming) {
+            AnimVec unused; /* FORCED: shaping_local - 16 bytes that put m and ang at retail's stack offsets */
+            AnimMatrix m;
+            AnimVec ang;
+            AnimFrame *bone;
+
+            bone = 0;
+            ang = slot->aimAngle;
+            if (aimType == 1) {
+                bone = gobj->anim->bones[11];
+            } else if (aimType == 2) {
+                bone = gobj->anim->bones[8];
+            }
+            /* Only m.m is written here. m.t stays indeterminate; see the 8007F650 note in docs/BYTEMATCH.md */
+            AnimRotMatrix(&ang, &m);
+            if (aimType == 1) {
+                goto toArm;
+            }
+            if (aimType == 2) {
+                AnimVec x, y, z;
+
+            toArm:
+                GET_COLUMNS(&m, x, y, z);
+                NEGATE_VEC(y);
+                NEGATE_VEC(z);
+                SET_COLUMNS(&m, y, z, x);
+            }
+            if (bone->world == 0) {
+                bone->local.m[0][0] = m.m[0][0];
+                bone->local.m[0][1] = -m.m[0][1];
+                bone->local.m[0][2] = m.m[0][2];
+                bone->local.m[1][0] = -m.m[1][0];
+                bone->local.m[1][1] = m.m[1][1];
+                bone->local.m[1][2] = -m.m[1][2];
+                bone->local.m[2][0] = m.m[2][0];
+                bone->local.m[2][1] = -m.m[2][1];
+                bone->local.m[2][2] = m.m[2][2];
+            } else {
+                sfAn_EGSFrameSetRotationMatrix(bone, 0, &m);
+            }
+        }
+        sfAn_EGSFrameUpdateHierarchy(gobj->anim->frame);
+    }
+}
+#endif

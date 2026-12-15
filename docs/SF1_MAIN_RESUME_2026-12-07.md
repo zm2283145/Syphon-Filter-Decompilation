@@ -217,8 +217,8 @@ hints, and no `volatile` on ordinary variables.
 - 0x8007265C (2,344 B, prototype collision.c func_800721EC, the detector drive): the
   prototype C keeps its dot products in memory only by taking their addresses, which is
   forcing. This is the same pattern as 0x80072274.
-- 0x8007F650 (2,168 B, prototype animate.c func_8007E650): the prototype C relies on six nested
-  `do { } while (0)` blocks and an unused stack local. Not attempted without them.
+- 0x8007F650 (2,168 B, prototype animate.c func_8007E650): matched on 2026-12-15 as forced C with
+  the six nested `do { } while (0)` blocks and the unused stack local. See docs/BYTEMATCH.md.
 - TextSpriteInitialize (0x800848D4, 196 B): retail's frame is 48 B where 40 would suffice; the
   extra 8-byte slot has no natural source, and the prototype C gets it only with an unused
   local, which is forcing.

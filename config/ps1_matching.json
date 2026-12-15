@@ -18939,6 +18939,23 @@
         "0x80052460",
         "0x80052470"
       ]
+    },
+    {
+      "name": "sub_8007F650",
+      "address": "0x8007F650",
+      "size": 2168,
+      "target_sha256": "7c3d859e881bbad2f7e97f2c6886a7916160cb6ccf4e7962d471f2764c7a1945",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfAnimZeroVec"
+      ],
+      "forced_match": [
+        "block_barrier",
+        "shaping_local",
+        "spelled_arithmetic"
+      ]
     }
   ],
   "external_functions": [
@@ -20109,11 +20126,6 @@
       "name": "sub_8007E314",
       "address": "0x8007E314",
       "status": "Host movement call boundary. Alias of AnimateProcess; no additional credit."
-    },
-    {
-      "name": "sub_8007F650",
-      "address": "0x8007F650",
-      "status": "Pose helper called by AnimateProcess at 0x8007E4D8 and 0x8007E56C. Reference only; no matching credit."
     },
     {
       "name": "__main",

@@ -131,9 +131,15 @@ routines; no overlapping storage receives additional Data credit.
 with MrSapps/UnfilteredSyphon `8950f27`, `src/main/animate.c:AnimateProcess`.
 US retail adds a left-hand edge-grab update and changes the pause tests.
 The two `SF_SPAD_CALL1` invocations, local snapshots and indexed aim-request
-view make the 916 bytes forced C. The pose callee remains uncredited:
-`RotMatrixYXZ` writes only rotation, but `EGSFrameSetRotationMatrix` reads
-translation Y on the world-frame path.
+view make the 916 bytes forced C.
+
+Its pose callee `sub_8007F650` (2,168 bytes) follows `func_8007E650` in
+MrSapps/UnfilteredSyphon `8950f27`, `src/main/animate.c`, used with the
+author's permission. The US row keeps that function's six empty loop levels and
+unused vector, and names the paused pass after its `AnimateProcess` caller.
+It also uses struct assignment instead of a byte copy. The row counts as forced C.
+`RotMatrixYXZ` writes only rotation, and `EGSFrameSetRotationMatrix` reads and
+restores translation Y. See [why that read is defined](BYTEMATCH.md#us-aim-pose-helper-at-0x8007f650).
 
 `sf_math_linear3_provider` (`0x800DA628`, 3,100 bytes) adapts the elimination
 in MrSapps/UnfilteredSyphon `8950f27`, `src/main/egsmath.c:EGSMathINT_Solve3LinearEquationsIn3Unknowns`.

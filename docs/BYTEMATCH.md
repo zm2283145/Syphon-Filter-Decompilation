@@ -772,3 +772,41 @@ and tied-output template. With the US executable present it checks
 the site's SHA-256 independently. The existing ROM-free build verifies
 the complete function against its target hash. All other rows retain
 their previous rules. See the [source credit](UPSTREAM.md).
+
+## US aim pose helper at 0x8007F650
+
+`sub_8007F650` is called by `AnimateProcess` (0x8007E4D8, 0x8007E56C) for
+non-zero slot modes after it stores its paused flag in `slot->unk00`.
+This 2,168-byte MAIN row counts once as **forced C**. The `block_barrier`
+is six empty loop levels around the `aimAngle` store. Fewer levels leave
+`slot` and `aiming` in swapped saved registers. The two `shaping_local`
+entries are the two-word `facing` array and an unused 16-byte vector,
+which keep the dot product and the pose matrix at retail stack offsets.
+The `spelled_arithmetic` entry is the negate-twice recoil and hit kicks.
+The best natural form found reaches 535/542 words. These constructs are
+marked for later cleanup.
+
+The apply pass builds the automatic `AnimMatrix m` with `RotMatrixYXZ`,
+which writes only `m.m`. `m.t` is never written. `EGSFrameSetRotationMatrix`
+negates `translation[1]` on entry and negates it back before it returns,
+so this read and negation are defined under C11 and C17:
+
+- `m` is in its lifetime for the whole call. It is declared in the block
+  that makes the call, and the callee does not keep the pointer.
+- Its address is taken, so 6.3.2.1p2 (reading an uninitialized
+  register-eligible object) does not apply. The member holds an
+  indeterminate value (6.7.9p10).
+- The callee reads it through a `uint32_t` lvalue, the unsigned type
+  corresponding to the member's `int32_t` effective type (6.5p7).
+  `uint32_t` has no padding bits (7.20.1.1p2), so every bit pattern is a
+  value and none is a trap representation (6.2.6.2p1). The read gives an
+  unspecified value, not undefined behavior (3.19.2, 6.2.6.1p5).
+- `0u - x` is unsigned arithmetic, which wraps modulo 2^32 (6.2.5p9). It
+  cannot overflow, and the result is stored back through the same lvalue.
+
+No signed negation of the indeterminate member occurs. All three output
+paths (`MulMatrix0` and both nine-entry copies) read only rotation, and
+the bone path with no world matrix copies `m.m` directly. The value
+therefore never affects game state. The ROM-free build verifies the
+function against its target hash, and there is no inline assembly in
+this row. See the [source credit](UPSTREAM.md).
