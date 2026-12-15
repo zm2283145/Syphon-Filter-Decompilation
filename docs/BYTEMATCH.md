@@ -578,3 +578,42 @@ allocation. An empty block separates the first two mode flags. Explicit
 offsets describe the two 60-byte stick records and camera fields.
 Unsigned arithmetic preserves wrap and the fixed-point conversions
 truncate toward zero. The match includes all 67 call sites.
+
+## US camera collision at 0x800959EC
+
+The [camera sweep](UPSTREAM.md) ends at `0x80096708`. Its 839 instructions
+include all seven calls. The four bytes of alignment fill after the C
+body are excluded. The three shift vectors start from the existing
+16-byte MAIN constant `D_800135C4`. This adds no data credit.
+
+The calls at `0x80020470` and `0x80020DF4` pass four-word vector slots.
+Only three axes carry values. In both passes `sub_80094DEC` writes the
+six bounds tested for triangles and quads. Within `sub_80096A30`,
+`sub_80096708` initializes the hit byte and writes the plane intersection
+on success. A surviving hit runs `sub_800950C4`, which writes all three
+correction axes at offset 84. The edge check uses the difference of two
+signed 16-bit coordinates per axis. Its modulus helper always writes the
+length.
+
+The first list starts at `gCameraAnim` offset 40. The other is the
+primary object's animation list when its ID matches the joystick ID.
+`iCobjHandleCollisionBox_RegisterBox` encodes a live object's ID plus
+one in bits 4 through 13, and `AddFaceToFaceList` links its faces.
+The sweep assumes valid live owners for nonzero IDs. As in
+`InitCreateRuntimes`, each object record has a 76-byte stride and its
+runtime pointer at offset 52.
+
+For encoded ID zero, the US code loads a word 24 bytes before the object
+table, then skips the actor test. `InitRelocateWorld` obtains the table
+from offset 20 of the loaded world. In all 20 authenticated US worlds,
+the standalone and preloaded files agree through the object table. This
+earlier word lies in the model table, aligned and at least 924 bytes
+into the world. The PS1 code computes its byte address with unsigned
+arithmetic and never follows this word as an actor pointer.
+
+This is forced C. Two empty compiler constraints retain the list head
+and face store. The spread comparison, bounds result and address-taken
+dot product preserve the 376-byte frame and scheduling. Volatile reads
+reload the two vertex pointers for each edge axis. The arithmetic keeps
+32-bit wrap, signed fixed-point shifts and the retail order of rounding
+before scaling the back tolerance.

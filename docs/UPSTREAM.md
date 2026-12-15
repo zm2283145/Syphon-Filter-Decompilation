@@ -251,3 +251,11 @@ stillness tests. Its final camera limits use the existing retail data
 objects `D_80011440` through `D_80011480`. The [forced C
 classification](BYTEMATCH.md#us-joystick-look-at-0x80036a1c) documents the
 compiler-dependent choices.
+
+US camera collision at 0x800959EC (3,356 bytes) adapts the team's
+camera sweep draft and the GameCamCollide routine from
+[MrSapps/UnfilteredSyphon](https://github.com/MrSapps/UnfilteredSyphon/blob/76bbd94047fd53b2305913c595bc5d4eaef1b256/src/main/gamecam.c)
+with the author's permission. The retail version queries the primary
+object and two mode fields on entry, caps the second-pass radius at 120
+and tests edge length with EGSMathFIX_VectorModulus. See the
+[US evidence and forced C classification](BYTEMATCH.md#us-camera-collision-at-0x800959ec).

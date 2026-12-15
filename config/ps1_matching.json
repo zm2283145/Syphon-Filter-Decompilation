@@ -18832,6 +18832,25 @@
         "offset_arithmetic",
         "spelled_arithmetic"
       ]
+    },
+    {
+      "name": "sub_800959EC",
+      "address": "0x800959EC",
+      "size": 3356,
+      "target_sha256": "c7e0d72d4743014c1fca1713fd61388c50bf828ad0ede6e78fc4309c055973c3",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCASJoystickGobjID,gameObjectsInfo,gCameraAnim"
+      ],
+      "forced_match": [
+        "asm_barrier",
+        "shaping_local",
+        "volatile",
+        "offset_arithmetic",
+        "spelled_arithmetic"
+      ]
     }
   ],
   "external_functions": [
@@ -20580,10 +20599,6 @@
     {
       "name": "sub_8001D9A4",
       "address": "0x8001D9A4"
-    },
-    {
-      "name": "sub_800959EC",
-      "address": "0x800959EC"
     },
     {
       "name": "SetRotMatrix",

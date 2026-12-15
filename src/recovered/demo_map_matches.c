@@ -21687,3 +21687,265 @@ int32_t sub_80036A1C(void *controller)
 #undef JOY_SCALE
 }
 #endif
+
+#ifdef SF_PS1_MATCHING
+/* 0x800959EC, two-pass camera collision. Adapted for US retail from the
+ * team's camera sweep draft and the permitted MrSapps/UnfilteredSyphon
+ * 76bbd940 GameCamCollide in gamecam.c. See docs/UPSTREAM.md.
+ * FORCED: asm_barrier keeps the list head and face assignment in place.
+ * shaping_local preserves the dot spill, bounds result and spread comparison.
+ * volatile repeats each edge pointer read. offset_arithmetic covers the
+ * pre-test owner fetch. spelled_arithmetic preserves wrapping and Q12 shifts. */
+uint8_t sub_800959EC(int32_t *start, int32_t *step, int32_t *direction, int32_t *end)
+{
+    typedef struct {
+        int32_t v[3];
+        uint32_t : 32; /* Only three axes have values in the four-word copy. */
+    } Vector;
+    typedef struct {
+        int16_t v[3];
+        uint16_t flags;
+    } Point;
+    typedef struct {
+        int32_t vertices, reserved4;
+        const Point *normal;
+        Point embedded;
+        const Point *point[4];
+    } Face;
+    typedef struct Link {
+        uint32_t reserved0;
+        struct Link *next;
+        Face face;
+    } Link;
+    typedef struct {
+        Vector position;
+        int32_t radius;
+        Vector movement;
+        const Face *face;
+        int32_t bias, limit, scale, slide_limit;
+        uint8_t hit, reserved57[3];
+        int32_t offset_dot, approach_dot;
+        Vector contact;
+        Vector correction, other, difference;
+    } Clip;
+    typedef struct {
+        uint8_t reserved[40];
+        Link *faces;
+    } Shape;
+    typedef struct {
+        uint8_t reserved0[2];
+        int16_t id;
+        uint8_t reserved4[4];
+        Shape *shape;
+        uint8_t reserved12[22];
+        uint8_t kind;
+    } Actor;
+    extern const Vector D_800135C4;
+    extern int32_t gCASJoystickGobjID;
+    extern int32_t SfGameCameraGetModeWord5C(void);
+    extern void sub_80094DEC(int32_t *, int32_t, int32_t, int32_t, int32_t *, int32_t, int32_t, int32_t *);
+    extern void sub_80096A30(uint8_t *);
+    Vector normal_step;
+    Clip clip;
+    int32_t bounds[8];
+    uint8_t collided = 0;
+    Actor *camera_actor = (Actor *)(uintptr_t)GameCameraGetPrimaryGobj();
+    int32_t camera_mode = GameCameraGetMode();
+    int32_t camera_submode = SfGameCameraGetModeWord5C();
+    uint32_t pass;
+
+#define Q12(v) ((v) >= 0 ? (v) >> 12 : (int32_t)(0u - (uint32_t)((int32_t)(0u - (uint32_t)(v)) >> 12)))
+#define ADDR(p) ((uint32_t)(uintptr_t)(p))
+#define IN_BOUNDS3(axis)                                                                                          \
+    ((p0->v[axis] >= bounds[axis] || p1->v[axis] >= bounds[axis] || p2->v[axis] >= bounds[axis]) &&               \
+     (p0->v[axis] <= bounds[(axis) + 4] || p1->v[axis] <= bounds[(axis) + 4] ||                                   \
+      p2->v[axis] <= bounds[(axis) + 4]))
+#define IN_BOUNDS4(axis)                                                                                          \
+    ((p0->v[axis] >= bounds[axis] || p1->v[axis] >= bounds[axis] || p2->v[axis] >= bounds[axis] ||                \
+      p3->v[axis] >= bounds[axis]) &&                                                                             \
+     (p0->v[axis] <= bounds[(axis) + 4] || p1->v[axis] <= bounds[(axis) + 4] ||                                   \
+      p2->v[axis] <= bounds[(axis) + 4] || p3->v[axis] <= bounds[(axis) + 4]))
+
+    GTEMath_VectorNormal(ADDR(step), ADDR(&normal_step));
+    for (pass = 0; pass < 2; ++pass) {
+        Vector shift = D_800135C4, positive = D_800135C4, negative = D_800135C4;
+        int32_t spread;
+        uint32_t list;
+        /* Sweep first, then resolve penetration at the corrected endpoint. */
+        if (!pass) {
+            int32_t bias, limit, scale;
+            clip.position = *(const Vector *)start;
+            clip.radius = 0;
+            clip.movement.v[0] = (uint32_t)step[0] << 12;
+            clip.movement.v[1] = (uint32_t)step[1] << 12;
+            clip.movement.v[2] = (uint32_t)step[2] << 12;
+            clip.bias = 0;
+            clip.limit = 0;
+            clip.scale = 0x10000;
+            clip.slide_limit = 0;
+            end[0] = (uint32_t)start[0] + step[0];
+            end[1] = (uint32_t)start[1] + step[1];
+            end[2] = (uint32_t)start[2] + step[2];
+#define CABS(x) ((x) >= 0 ? (x) : (int32_t)(0u - (uint32_t)(x)))
+#define CMAX(x, y) ((x) < (y) ? (y) : (x))
+            bias = CABS(clip.bias);
+            limit = CABS(clip.limit);
+            scale = CABS(clip.scale);
+            if (bias < CMAX(limit, scale))
+                spread = CMAX(CABS(clip.limit), CABS(clip.scale));
+            else
+                spread = CABS(clip.bias);
+            sub_80094DEC(clip.position.v, clip.radius, (uint32_t)clip.position.v[1] - clip.radius,
+                         (uint32_t)clip.position.v[1] + clip.radius, clip.movement.v, spread, spread, bounds);
+        } else {
+            clip.position = *(const Vector *)end;
+            clip.radius = 80;
+            clip.bias = 0x8000;
+            clip.limit = 0x20000;
+            clip.scale = 0x10000;
+            clip.movement.v[0] = 0;
+            clip.movement.v[1] = 0;
+            clip.movement.v[2] = 0;
+            clip.slide_limit = 0;
+            spread = 0x20000;
+            sub_80094DEC(clip.position.v, clip.radius, (uint32_t)clip.position.v[1] - clip.radius,
+                         (uint32_t)clip.position.v[1] + clip.radius, clip.movement.v, spread, spread, bounds);
+        }
+        for (list = 0; list < 2; ++list) {
+            Link *node;
+            if (!list)
+                node = (Link *)gCameraAnim.model_28;
+            else {
+                node = 0;
+                if (camera_actor && camera_actor->id == gCASJoystickGobjID)
+                    node = camera_actor->shape->faces;
+            }
+
+            if ((int32_t)(uintptr_t)node >= 0)
+                continue;
+            /* Retain the list walk after the address sign test. */
+            __asm__("" : "=r"(node) : "0"(node));
+            for (; node; node = node->next) {
+                const Face *face = &node->face;
+                int32_t id = (((uint32_t)face->embedded.flags << 18) >> 22) - 1;
+                const Point *p0, *p1, *p2;
+                int32_t j;
+                uint32_t owner;
+                clip.face = face;
+                __asm__("" : : "m"(clip.face));
+                /* The ID is one-based in bits 4..13. For a static face, retail
+                 * fetches a word 24 bytes before the object table in the loaded
+                 * world, but never interprets that word as an actor. */
+                owner = *(const uint32_t *)((uint32_t)gameObjectsInfo + (uint32_t)id * 76u + 52u);
+                if (id >= 0 && (uint32_t)(((const Actor *)owner)->kind - 1) < 2 &&
+                    (camera_mode != 12 || camera_submode != 2))
+                    continue;
+                p0 = clip.face->point[0];
+                p1 = clip.face->point[1];
+                p2 = clip.face->point[2];
+                {
+                    uint8_t inside;
+                    if (clip.face->vertices == 3) {
+                        if (IN_BOUNDS3(1) && IN_BOUNDS3(0) && IN_BOUNDS3(2))
+                            goto keep;
+                        else
+                            goto skip;
+                    } else if (clip.face->vertices == 4) {
+                        const Point *p3 = clip.face->point[3];
+                        if (IN_BOUNDS4(1) && IN_BOUNDS4(0) && IN_BOUNDS4(2))
+                            goto keep;
+                    }
+                skip:
+                    inside = 0;
+                    goto checked;
+                keep:
+                    inside = 1;
+                checked:
+                    if (!inside)
+                        continue;
+                }
+                if (pass == 1) {
+                    int32_t dot;
+                    (void)&dot; /* Keep the intermediate in the probe frame. */
+                    dot = clip.face->normal->v[0] * (uint32_t)direction[0] +
+                          clip.face->normal->v[1] * (uint32_t)direction[1] +
+                          clip.face->normal->v[2] * (uint32_t)direction[2];
+                    dot = Q12(dot);
+#define ANGLE(x) ((x) >= -4096 ? (x) : -4096)
+#define RADIUS(x) ((4096 - ANGLE(x)) >= 6145 ? (120 << 12) : 80 * (4096 - ANGLE(x)))
+                    clip.radius = Q12(RADIUS(dot));
+                    dot = clip.face->normal->v[0] * (uint32_t)normal_step.v[0] +
+                          clip.face->normal->v[1] * (uint32_t)normal_step.v[1] +
+                          clip.face->normal->v[2] * (uint32_t)normal_step.v[2];
+                    dot = Q12(dot);
+                    dot = (int32_t)(0u - (uint32_t)dot);
+                    clip.limit = 32 * Q12(3723 * (ANGLE(dot) + 409));
+                }
+                sub_80096A30((uint8_t *)&clip);
+                /* Reject nonzero edge lengths below 24. */
+                if (clip.hit == 1) {
+                    for (j = 0; j < clip.face->vertices; ++j) {
+                        int32_t next = j == clip.face->vertices - 1 ? 0 : j + 1;
+                        Vector edge;
+                        int32_t length;
+#define EDGE_POINT(index) (*(const Point *volatile *)&clip.face->point[(index)])
+                        edge.v[0] = EDGE_POINT(next)->v[0] - EDGE_POINT(j)->v[0];
+                        edge.v[1] = EDGE_POINT(next)->v[1] - EDGE_POINT(j)->v[1];
+                        edge.v[2] = EDGE_POINT(next)->v[2] - EDGE_POINT(j)->v[2];
+#undef EDGE_POINT
+                        EGSMathFIX_VectorModulus(edge.v, &length);
+                        if (((uint32_t)length - 1u) < 23) {
+                            clip.hit = 0;
+                            break;
+                        }
+                    }
+                }
+                if (clip.hit) {
+                    collided = 1;
+                    if (!pass) {
+                        clip.movement.v[0] += (uint32_t)clip.correction.v[0];
+                        clip.movement.v[1] += (uint32_t)clip.correction.v[1];
+                        clip.movement.v[2] += (uint32_t)clip.correction.v[2];
+                        shift.v[0] += (uint32_t)clip.correction.v[0];
+                        shift.v[1] += (uint32_t)clip.correction.v[1];
+                        shift.v[2] += (uint32_t)clip.correction.v[2];
+                    } else {
+                        if (clip.correction.v[0] > positive.v[0])
+                            positive.v[0] = clip.correction.v[0];
+                        if (clip.correction.v[0] < negative.v[0])
+                            negative.v[0] = clip.correction.v[0];
+                        if (clip.correction.v[1] > positive.v[1])
+                            positive.v[1] = clip.correction.v[1];
+                        if (clip.correction.v[1] < negative.v[1])
+                            negative.v[1] = clip.correction.v[1];
+                        if (clip.correction.v[2] > positive.v[2])
+                            positive.v[2] = clip.correction.v[2];
+                        if (clip.correction.v[2] < negative.v[2])
+                            negative.v[2] = clip.correction.v[2];
+                    }
+                }
+            }
+        }
+        if (pass == 1) {
+            shift.v[0] = (uint32_t)positive.v[0] + negative.v[0];
+            shift.v[1] = (uint32_t)positive.v[1] + negative.v[1];
+            shift.v[2] = (uint32_t)positive.v[2] + negative.v[2];
+        }
+        shift.v[0] = Q12(shift.v[0]);
+        shift.v[1] = Q12(shift.v[1]);
+        shift.v[2] = Q12(shift.v[2]);
+        end[0] += (uint32_t)shift.v[0];
+        end[1] += (uint32_t)shift.v[1];
+        end[2] += (uint32_t)shift.v[2];
+    }
+#undef RADIUS
+#undef ANGLE
+#undef CABS
+#undef CMAX
+#undef IN_BOUNDS4
+#undef IN_BOUNDS3
+#undef ADDR
+#undef Q12
+    return collided;
+}
+#endif
