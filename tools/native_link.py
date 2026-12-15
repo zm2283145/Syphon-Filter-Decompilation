@@ -242,11 +242,31 @@ def midi_storage(unit, targets):
         yield base, size, ('MAIN', unit.name, hi + 8, name)
 
 
+def cd_result(units, targets):
+    """Follow CheckStreamRequests' second argument through CdSync to its eight-byte copy."""
+    code = {u.name: u for u in units if u.bank == 'MAIN' and u.code}
+    high, low, call = struct.unpack_from('<III', targets['MAIN', 'CheckStreamRequests'], 0x33c)
+    wrapper, = struct.unpack_from('<I', targets['MAIN', 'CdSync'], 8)
+    sync = targets['MAIN', 'CD_sync']
+    base = address_pair(high, low)
+    if (high >> 16 != 0x3c05 or low >> 16 != 0x24a5
+            or base != code['CheckStreamRequests'].bindings['cdResult'] or not BSS_START <= base <= BSS_END - 8
+            or call != 0x0c000000 | ((code['CdSync'].start >> 2) & 0x3ffffff)
+            or wrapper != 0x0c000000 | ((code['CD_sync'].start >> 2) & 0x3ffffff)
+            or struct.unpack_from('<I', sync, 0x10)[0] != 0x00a0b821
+            or struct.unpack_from('<I', sync, 0x210)[0] != 0x02e02821
+            or struct.unpack_from('<8I', sync, 0x220) !=
+            (0x24030007, 0x2407ffff, 0x90820000, 0x24840001, 0x2463ffff, 0xa0a20000, 0x1467fffb, 0x24a50001)):
+        raise ValueError('Unexpected CD result copy')
+    return base, ('MAIN', 'CD_sync', 0x234, 'cdResult')
+
+
 def add_storage(units, targets, folder, gp, sdk):
     # Merge overlapping views, not gaps. A witnessed field is not evidence for
     # the rest of its containing structure or for initialized data credit.
     camera, witness = camera_word(targets, gp)
-    spans = {(camera, 4): witness}
+    result, copy = cd_result(units, targets)
+    spans = {(camera, 4): witness, (result, 8): copy}
     sdk_bindings = {}
     for name, addr, size, proof in sdk:
         if size is not None:
@@ -319,6 +339,11 @@ def assemble_data(units, folder):
                 asm, count = re.subn(r'(?m)^\s*\.word\s+D_800E8000$', '\t.half 32768,32782', asm)
                 if count != 1:
                     raise ValueError('Unexpected pitch declaration: ' + name)
+            if name in ('D_8010F4A4', 'D_8010F4D8'):
+                # VRAM-to-VRAM copy command in the second word of each GPU packet.
+                asm, count = re.subn(r'(?m)^\s*\.word\s+D_80000000$', '\t.word 0x80 << 24', asm)
+                if count != 1:
+                    raise ValueError('Unexpected GPU command declaration: ' + name)
             subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', unit.path],
                            input=asm.encode(), check=True)
             if len(names) == 1:

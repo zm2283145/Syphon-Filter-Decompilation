@@ -29,7 +29,7 @@ PRIVATE_DATA = {
     ('LIBSND', 'VM_N2P'): 0x80115a68, ('LIBSND', 'VS_VTBP'): 0x80115b88,
     ('LIBSPU', 'SPU'): 0x801150f8, ('LIBSPU', 'S_INI'): 0x80115158,
     ('LIBSPU', 'S_N2P'): 0x80115698,
-    # LIBCD BIOS has two differing unrelocated words at .data+0; omit it.
+    ('LIBCD', 'BIOS'): 0x80114cb8, ('LIBCD', 'CDREAD'): 0x80114fe8,
     ('LIBETC', 'INTR'): 0x8010e258,
     ('LIBGPU', 'SYS'): 0x8010f3c8, ('LIBPAD', 'PADIF'): 0x80115c28,
 }
@@ -43,6 +43,7 @@ PRIVATE_RDATA = {
     ('LIBSPU', 'S_SVA'): 0x8001451c,
     ('LIBCD', 'BIOS'): 0x80013eec,
     ('LIBETC', 'VSYNC'): 0x800139fc, ('LIBCD', 'EVENT'): 0x80013ebc,
+    ('LIBCD', 'CDREAD'): 0x8001433c,
 }
 PRIVATE_BSS = {
     ('LIBAPI', 'PATCH'): 0x80127c88, ('LIBAPI', 'FIRST'): 0x80127c48,
@@ -117,13 +118,13 @@ def section_owners(units, targets, base, expected):
     return owners if cursor == base + len(expected) else None
 
 
-def private_section(section, text, group, units, targets, base, obj):
+def private_section(section, text, group, units, targets, base, obj, first=0):
     """Resolve pointer words from archive expressions, then require all native owners."""
     expected = bytearray(section.data)
     entries = {}
     key = (Path(group[0].row['library']).stem, group[0].row['module'])
     for pos, kind, expr in section.patches:
-        if kind != 0x10 or pos % 4 or not 0 <= pos <= len(expected) - 4 or pos in entries:
+        if kind != 0x10 or pos % 4 or not first <= pos <= len(expected) - 4 or pos in entries:
             return None
         offset = 0
         if expr[0] == ('op', 0x2c) and expr[1][0] == 'const':
@@ -133,6 +134,8 @@ def private_section(section, text, group, units, targets, base, obj):
             if target.id == text.id:
                 address = group[0].start
             elif target.id == section.id:
+                if offset < first:
+                    return None
                 address = base
             elif target.name == '.rdata':
                 address = PRIVATE_RDATA.get(key)
@@ -152,7 +155,7 @@ def private_section(section, text, group, units, targets, base, obj):
         else:
             return None
         struct.pack_into('<I', expected, pos, entries[pos])
-    owners = section_owners(units, targets, base, expected)
+    owners = section_owners(units, targets, base + first, expected[first:])
     if not owners:
         return None
     for start, index in owners:
@@ -195,8 +198,11 @@ def operand(expr, obj, text, group, private=None):
             if 0 <= delta < unit.size:
                 return unit.name, delta
     else:
-        if private and sid in private and 0 <= addend < (len(obj.sections[sid].data) or obj.sections[sid].bss):
-            return private[sid], addend
+        if private and sid in private:
+            alias, first = private[sid]
+            if first <= addend < (len(obj.sections[sid].data) or obj.sections[sid].bss):
+                return alias, addend - first
+            return None
         exports = [name for name, section, off in obj.xdefs.values() if section == sid and off == 0]
         if len(exports) == 1:
             return exports[0], addend
@@ -363,7 +369,7 @@ def assemble_sdk(units, folder, targets):
                 if len(refs) < 2:
                     continue
                 alias = f'__sf_sdk_{base:08x}'
-                private[sid] = alias
+                private[sid] = alias, 0
                 proof = dict(provider=f'{library}:{module}', section='.bss', references=refs)
                 allocations.append((alias, base, section.bss, proof))
         for section in obj.sections.values():
@@ -371,17 +377,36 @@ def assemble_sdk(units, folder, targets):
             base = placements.get((path.stem, module))
             if base is None:
                 continue
-            owners = private_section(section, text, group, units, targets, base, obj)
+            # BIOS's first two unexported words differ between builds. Only
+            # bind the suffix from CD_cbsync; no SDK operand may use the prefix.
+            first = 0
+            if key == ('LIBCD.LIB', 'BIOS') and section.name == '.data':
+                first = 8
+                if ('CD_cbsync', section.id, first) not in obj.xdefs.values():
+                    raise ValueError('Missing LIBCD export boundary')
+            owners = private_section(section, text, group, units, targets, base, obj, first)
             if not owners:
                 continue
-            alias = f'__sf_sdk_{base:08x}'
-            private[section.id] = alias
+            if key == ('LIBGPU.LIB', 'SYS') and section.name == '.data':
+                # MoveImage submits 20 bytes from .data+0xe8; ClearOTag
+                # chains an equivalent four-word command at .data+0x110.
+                for i in owners:
+                    unit = units[i]
+                    if unit.name not in ('D_8010F4A4', 'D_8010F4D8'):
+                        continue
+                    pos = 0xec if unit.name == 'D_8010F4A4' else 0x114
+                    if (any(p == pos for p, _, _ in section.patches)
+                            or struct.unpack_from('<I', section.data, pos)[0] != 0x80000000):
+                        raise ValueError('Unexpected relocated GPU command')
+                    unit.numeric = {base + pos - unit.start: 0x80000000}
+            alias = f'__sf_sdk_{base + first:08x}'
+            private[section.id] = alias, first
             for name, sid, offset in obj.xdefs.values():
-                if sid == section.id and offset is not None and offset < len(section.data):
+                if sid == section.id and offset is not None and first <= offset < len(section.data):
                     allocations.append((name, base + offset, None, None))
             for unit in group:
                 unit.peers.update(owners)
-                unit.bindings = {**unit.bindings, alias: base}
+                unit.bindings = {**unit.bindings, alias: base + first}
         for index, unit in members:
             # Inventory cuts can share branches or fall through to a peer.
             # Retain the complete archive section or none of it.

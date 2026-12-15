@@ -81,6 +81,20 @@ def test_private_sdk_table_requires_contiguous_native_owners_and_real_text():
     assert native_sdk.private_section(table, text, [code], units, targets, 0x2000, obj) == {1, 2}
 
 
+def test_sdk_suffix_cannot_supply_unowned_prefix_or_one_past():
+    obj = Obj()
+    text = Section(1, '.text', 0, 4)
+    data = Section(2, '.data', 0, 4)
+    data.data = bytes(16)
+    obj.sections[2] = data
+    def resolve(offset):
+        expr = (('op', 44), ('const', offset), ('secbase', 2))
+        return native_sdk.operand(expr, obj, text, [], {2: ('suffix', 8)})
+    assert resolve(4) is None
+    assert resolve(12) == ('suffix', 4)
+    assert resolve(16) is None
+
+
 def test_sdk_missing_peer_prunes_whole_section_and_callers():
     caller, entry = unit('caller', 0x1000), unit('entry', 0x2000)
     entry.peers = {1, 2}
