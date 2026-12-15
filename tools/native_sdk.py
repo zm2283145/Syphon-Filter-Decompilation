@@ -14,8 +14,80 @@ from sdk_functions import CDREAD_44, LIBCD_44_SHA256, KEEP
 
 RELOC = {0x4a: 'R_MIPS_26', 0x52: 'R_MIPS_HI16', 0x54: 'R_MIPS_LO16'}
 
+# US section placements reviewed against paired LNK references. These are
+# constraints on existing native owners, never output section definitions.
+PRIVATE_DATA = {
+    ('LIBAPI', 'COUNTER'): 0x80115678, ('LIBAPI', 'PAD'): 0x80115c58,
+    ('LIBC', 'SPRINTF'): 0x80114c08, ('LIBCD', 'EVENT'): 0x80114c28,
+    ('LIBCD', 'SYS'): 0x80114c38, ('LIBCD', 'ISO9660'): 0x80114fd8,
+    ('LIBCD', 'C_003'): 0x80115038, ('LIBCD', 'C_011'): 0x801150a8,
+    ('LIBETC', 'VSYNC'): 0x8010e238, ('LIBETC', 'INTR_VB'): 0x8010f358,
+    ('LIBETC', 'INTR_DMA'): 0x8010f388, ('LIBETC', 'VMODE'): 0x8010f3b8,
+    ('LIBGPU', 'BREAK'): 0x8010f568, ('LIBGTE', 'MSC00'): 0x8010ff38,
+    ('LIBGTE', 'MTX_006'): 0x801100e8, ('LIBMATH', 'FERR'): 0x80115b98,
+    ('LIBPAD', 'PADMAIN'): 0x80115ba8, ('LIBPAD', 'PADPORTD'): 0x80115c48,
+    ('LIBSND', 'VM_N2P'): 0x80115a68, ('LIBSND', 'VS_VTBP'): 0x80115b88,
+    ('LIBSPU', 'SPU'): 0x801150f8, ('LIBSPU', 'S_INI'): 0x80115158,
+    ('LIBSPU', 'S_N2P'): 0x80115698,
+}
+PRIVATE_RDATA = {
+    ('LIBC', 'SPRINTF'): 0x80013ddc, ('LIBCD', 'SYS'): 0x80013edc,
+    ('LIBCD', 'ISO9660'): 0x8001414c, ('LIBETC', 'INTR'): 0x80013a0c,
+    ('LIBETC', 'INTR_DMA'): 0x80013a7c, ('LIBGPU', 'SYS'): 0x80013aac,
+    ('LIBGS', 'MATRIX'): 0x80013cfc, ('LIBGS', 'GS_123'): 0x80013d4c,
+    ('LIBPAD', 'PADENTRY'): 0x8001455c, ('LIBSND', 'SSTICK'): 0x800144fc,
+    ('LIBSPU', 'SPU'): 0x800143ac, ('LIBSPU', 'S_SCA'): 0x800144bc,
+    ('LIBSPU', 'S_SVA'): 0x8001451c,
+}
+PRIVATE_BSS = {
+    ('LIBAPI', 'PATCH'): 0x80127c88, ('LIBAPI', 'FIRST'): 0x80127c48,
+    ('LIBAPI', 'PAD'): 0x80127c78, ('LIBAPI', 'CHCLRPAD'): 0x80127c98,
+    ('LIBCD', 'BIOS'): 0x80125448, ('LIBCD', 'ISO9660'): 0x80125478,
+    ('LIBCD', 'C_004'): 0x80127878, ('LIBCD', 'C_011'): 0x80127888,
+    ('LIBGPU', 'SYS'): 0x801252c8, ('LIBGS', 'GS_001'): 0x80125418,
+    ('LIBGTE', 'PATCHGTE'): 0x80125438, ('LIBPAD', 'PADMAIN'): 0x801279a8,
+    ('LIBPAD', 'PADCMD'): 0x801279c8, ('LIBPAD', 'PADPORTD'): 0x801279d8,
+}
 
-def operand(expr, obj, text, group):
+
+def private_section(section, text, group, units, targets, base):
+    """Require the whole section, including every independently resolved switch entry."""
+    expected = bytearray(section.data)
+    entries = {}
+    for pos, kind, expr in section.patches:
+        if (kind != 0x10 or pos % 4 or not 0 <= pos <= len(expected) - 4
+                or expr[0] != ('op', 0x2c) or expr[1][0] != 'const' or expr[2] != ('secbase', text.id)):
+            return None
+        offset = expr[1][1]
+        if offset % 4 or not 0 <= offset < len(text.data) or pos in entries:
+            return None
+        entries[pos] = group[0].start + offset
+        struct.pack_into('<I', expected, pos, entries[pos])
+    owners = sorted((u.start, i) for i, u in enumerate(units) if not u.code and u.bank == 'MAIN'
+                    and u.start < base + len(expected) and u.start + u.size > base)
+    cursor = base
+    for start, index in owners:
+        unit = units[index]
+        end = min(start + unit.size, base + len(expected))
+        if start > cursor:
+            return None
+        if targets['MAIN', unit.name][cursor-start:end-start] != expected[cursor-base:end-base]:
+            raise ValueError('SDK data placement mismatch: ' + unit.name)
+        cursor = end
+    if cursor != base + len(expected):
+        return None
+    for start, index in owners:
+        unit = units[index]
+        for pos, address in entries.items():
+            if start <= base + pos <= start + unit.size - 4:
+                name = f'D_{address:08X}'
+                if unit.bindings.get(name, address) != address:
+                    raise ValueError('Conflicting SDK table entry: ' + name)
+                unit.bindings[name] = address
+    return {i for _, i in owners}
+
+
+def operand(expr, obj, text, group, private=None):
     """Return the defining label and offset, not an address from the executable."""
     addend = 0
     if expr[0] == ('op', 0x2c):
@@ -44,6 +116,8 @@ def operand(expr, obj, text, group):
             if 0 <= delta < unit.size:
                 return unit.name, delta
     else:
+        if private and sid in private and 0 <= addend < (len(obj.sections[sid].data) or obj.sections[sid].bss):
+            return private[sid], addend
         exports = [name for name, section, off in obj.xdefs.values() if section == sid and off == 0]
         if len(exports) == 1:
             return exports[0], addend
@@ -55,7 +129,7 @@ def operand(expr, obj, text, group):
     return None
 
 
-def translate(obj, text, group, unit):
+def translate(obj, text, group, unit, private=None):
     start = unit.start - group[0].start
     payload = bytearray(text.data[start:start + unit.size])
     relocs = {}
@@ -64,7 +138,7 @@ def translate(obj, text, group, unit):
             continue
         if pos % 4 or pos in relocs or kind not in RELOC:
             return None
-        target = operand(expr, obj, text, group)
+        target = operand(expr, obj, text, group, private)
         if target is None:
             return None
         name, delta = target
@@ -102,9 +176,9 @@ def storage_references(obj, text, raw):
         delta = 0
         if expr[0] == ('op', 0x2c) and expr[1][0] == 'const':
             delta, expr = expr[1][1], expr[2]
-        if expr[0] != 'sym' or delta >= 0x8000:
+        if expr[0] not in ('sym', 'secbase') or delta >= 0x8000:
             continue
-        name = obj.xrefs.get(expr[1])
+        name = expr[1] if expr[0] == 'secbase' else obj.xrefs.get(expr[1])
         if name is None:
             name = obj.xdefs[expr[1]][0]
         upper, lower = (struct.unpack_from('<I', raw, p)[0] for p in (hi, lo))
@@ -113,7 +187,7 @@ def storage_references(obj, text, raw):
             continue
         if any((struct.unpack_from('<I', text.data, p)[0] ^ w) & 0xffff0000
                for p, w in ((hi, upper), (lo, lower))):
-            raise ValueError('SDK storage reference differs from archive: ' + name)
+            raise ValueError(f'SDK storage reference differs from archive: {name}')
         address = ((upper & 0xffff) << 16) + (lower & 0x7fff) - (lower & 0x8000)
         yield name, address - delta, hi, lo, delta
 
@@ -147,6 +221,7 @@ def assemble_sdk(units, folder, targets):
             groups[unit.row['library'], unit.row['module']].append((key, unit))
     archives, excluded, peers = {}, {}, {}
     sites = defaultdict(lambda: defaultdict(dict))
+    allocations = []
     for key, members in groups.items():
         library, module = key
         directory = Path(os.environ['SF_PSYQ_LIB'])
@@ -172,18 +247,51 @@ def assemble_sdk(units, folder, targets):
             cursor += unit.size
         if cursor != len(text.data) or any(not 0 <= p < cursor for p, _, _ in text.patches):
             raise ValueError('Incomplete SDK text: ' + module)
+        private = {}
         if key != CDREAD_44:
             raw = b''.join(targets[u.bank, u.name] for u in group)
+            local = defaultdict(list)
             for name, addr, hi, lo, delta in storage_references(obj, text, raw):
-                sites[name][addr].setdefault(f'{library}:{module}', (hi, lo, delta))
+                if isinstance(name, int):
+                    local[name].append((addr, hi, lo, delta))
+                else:
+                    sites[name][addr].setdefault(f'{library}:{module}', (hi, lo, delta))
+            for sid, refs in local.items():
+                section = obj.sections[sid]
+                base = PRIVATE_BSS.get((path.stem, module))
+                if section.name != '.bss' or base is None or len(refs) < 2:
+                    continue
+                if any(addr != base for addr, _, _, _ in refs):
+                    raise ValueError('SDK BSS placement mismatch: ' + module)
+                # ISO9660 also forms a one-past pointer. It proves no storage.
+                refs = [ref for ref in refs if ref[3] < section.bss]
+                if len(refs) < 2:
+                    continue
+                alias = f'__sf_sdk_{base:08x}'
+                private[sid] = alias
+                proof = dict(provider=f'{library}:{module}', section='.bss', references=refs)
+                allocations.append((alias, base, section.bss, proof))
+        for section in obj.sections.values():
+            placements = {'.data': PRIVATE_DATA, '.rdata': PRIVATE_RDATA}.get(section.name, {})
+            base = placements.get((path.stem, module))
+            if base is None:
+                continue
+            owners = private_section(section, text, group, units, targets, base)
+            if not owners:
+                continue
+            alias = f'__sf_sdk_{base:08x}'
+            private[section.id] = alias
+            for unit in group:
+                unit.peers.update(owners)
+                unit.bindings = {**unit.bindings, alias: base}
         for index, unit in members:
             # Inventory cuts can share branches or fall through to a peer.
             # Retain the complete archive section or none of it.
             peers[index] = {i for i, _ in members}
-            result = translate(obj, text, group, unit)
+            result = translate(obj, text, group, unit, private)
             if result is None:
                 excluded[index] = 'unsupported SDK relocation'
                 continue
             assemble_text(folder, index, unit, *result)
     primary = {p: mods for p, mods in archives.items() if p.parent == Path(os.environ['SF_PSYQ_LIB'])}
-    return excluded, peers, list(storage_proofs(primary, sites))
+    return excluded, peers, allocations + list(storage_proofs(primary, sites))
