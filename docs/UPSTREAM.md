@@ -271,3 +271,11 @@ US `sub_8001B584` (4,604 bytes, camera mode application) adapts
 `GameCameraApplyMode` from [MrSapps/UnfilteredSyphon gamecam.c](https://github.com/MrSapps/UnfilteredSyphon/blob/76bbd94047fd53b2305913c595bc5d4eaef1b256/src/main/gamecam.c)
 with the author's permission. The US routine uses 168-byte views and a
 different angle selection for modes 6–9. See the [US camera packet checks](BYTEMATCH.md#us-camera-mode-application-at-0x8001b584).
+
+US `sub_80096A90` (5,192 bytes, detector contacts) builds on the team
+contact draft. We used `CollisionDetectorCollideFaces` from
+[MrSapps/UnfilteredSyphon collision.c](https://github.com/MrSapps/UnfilteredSyphon/blob/76bbd94047fd53b2305913c595bc5d4eaef1b256/src/main/collision.c)
+with the author's permission to compare the face and vertex loops.
+The US routine tracks separate endpoint tolerances and checks existing
+contacts before collecting a new one. See the [US caller and frame
+checks](BYTEMATCH.md#us-detector-contacts-at-0x80096a90).

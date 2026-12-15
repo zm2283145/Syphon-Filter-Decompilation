@@ -22528,3 +22528,595 @@ int32_t sub_8001B584(uint32_t mode, uint8_t on, uint8_t cut)
 #undef SF_MODE_GAIN
 }
 #endif
+
+#ifdef SF_PS1_MATCHING
+/* 0x80096A90, classify and resolve detector contacts against the face list.
+ * US retail reconstruction from the team contact draft. Compared with
+ * MrSapps/UnfilteredSyphon 76bbd940 CollisionDetectorCollideFaces in
+ * collision.c with the author's permission. See docs/UPSTREAM.md.
+ * FORCED: register_hint and asm_barrier preserve endpoint and vertex
+ * lifetimes and the active face across the box call. shaping_local
+ * retains the dot product store and separate per-end radius products.
+ * volatile keeps the first hit read after the probe. offset_arithmetic
+ * locates packed flag words and owner records. spelled_arithmetic keeps
+ * the retail fixed-point scaling and sign handling. */
+void sub_80096A90(SfCdGobj *actor_input, SfCdDet *detector_input, int32_t correction_limit, void *slots_input,
+                  int32_t *count)
+{
+    typedef struct {
+        int16_t v[3];
+        uint16_t flags;
+    } Vertex;
+    typedef union {
+        Vertex xyz;
+        uint32_t words[2];
+    } PackedVertex;
+    typedef struct {
+        int32_t count;
+        uint8_t *flags;
+        Vertex *normal;
+        PackedVertex embedded;
+        Vertex *verts[4];
+    } Polygon;
+    typedef struct Face {
+        struct Face *prev, *next;
+        Polygon polygon;
+    } Face;
+    typedef struct {
+        int32_t x, y, z;
+        uint32_t : 32;
+    } Vector;
+    typedef struct {
+        uint8_t prefix[404];
+        uint32_t flags;
+    } ActorState;
+    typedef struct {
+        uint32_t flags, unused;
+        uint8_t type;
+    } Classification;
+    typedef struct {
+        uint16_t unused;
+        int16_t id;
+        uint8_t prefix[8];
+        ActorState *state;
+        Classification *classification;
+    } Actor;
+    typedef struct {
+        uint8_t prefix[20];
+        int32_t radius, height;
+        uint8_t body[288];
+        union {
+            Vector vector;
+            int32_t words[4];
+        } position;
+        Vector move, result;
+    } Detector;
+    typedef struct {
+        int32_t count;
+        Vector points[4];
+        Vector normal;
+        uint8_t body[40];
+        int32_t parameter_a, parameter_b, unknown, elapsed;
+        Polygon *polygon;
+    } Collision;
+    extern void *sub_80097F98(void *);
+    extern void sub_80094DEC(int32_t *, int32_t, int32_t, int32_t, int32_t *, int32_t, int32_t, int32_t *);
+    extern void sub_80096A30(uint8_t *);
+    register Detector *detector __asm__("$23") = (Detector *)(void *)detector_input;
+    Vector lo, hi;
+    union {
+        Vector vec[3];
+        int32_t words[12];
+    } motion;
+
+    int32_t bounds[8];
+    typedef struct {
+        Vector origin;
+        int32_t clearance;
+        Vector travel;
+        void *plane;
+        int32_t upper_limit, lower_limit, tolerance, correction_limit;
+        uint8_t hit;
+        int32_t elapsed, duration;
+        Vector intercept, start, end;
+        Vector difference;
+    } Contact;
+
+    register Polygon *poly __asm__("$22");
+    Vertex **v;
+    Classification *classification;
+
+    register int32_t k __asm__("$2");
+    int32_t magnitudeB;
+    int32_t magnitudeT;
+
+    int32_t radius;
+
+    uint8_t empty;
+
+    int32_t one;
+    Face *face;
+    int32_t vertexCount;
+    int32_t slope;
+
+    register int32_t tolerance __asm__("$2");
+    int32_t ownerIndex;
+    uint32_t solidAddr;
+    int32_t solidBit;
+    SfFlInfo *owner;
+    extern void sub_80015364(uint8_t, uint8_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t);
+    extern void sub_80097ED8(uint8_t *, uint8_t *);
+    int32_t modelClass;
+    int32_t actorId;
+    int32_t objectId;
+    int32_t vertexIndex;
+    Vertex **vertex;
+    register uintptr_t nextVertex __asm__("$6");
+
+    register int32_t dx __asm__("$4");
+    register int32_t dy __asm__("$5");
+    register int32_t dz __asm__("$2");
+    register int32_t px __asm__("$2");
+    register int32_t py __asm__("$2");
+    int32_t pz;
+    register int32_t az __asm__("$6");
+
+    int32_t swap;
+    Classification *traits;
+    uint32_t fakeAddr;
+    int32_t fakeBit;
+    int32_t contactIndex;
+    Collision **slot;
+    uintptr_t priorAddr;
+    int32_t priorBit;
+    int32_t otherX;
+    int32_t normalX;
+    int32_t dotX;
+    int32_t dotY;
+    Collision *output;
+    int32_t contactClass;
+
+    ActorState *movement;
+    int32_t preferTop;
+    int32_t *origin;
+
+    Contact record;
+    extern const Vector D_800135C4;
+
+    Vector positive, negative;
+    Vector edge, length;
+
+    int32_t bottomThreshold, topThreshold;
+    register int32_t slideLimit __asm__("$16");
+
+    int32_t dot;
+    Actor *actor;
+    Collision **slots;
+    uint8_t collect;
+    Face *head;
+    int32_t scaleB, scaleT, radB, radT;
+    int32_t spreadB, spreadT;
+    char onGround;
+    char onSteep;
+    uint8_t onWall;
+    uint32_t pass;
+    int32_t lastOwner;
+    char fixedTolerance;
+    int32_t floorMinimum;
+    int32_t wordIndex;
+    int32_t bitOffset;
+
+    __asm__("" : : "r"(detector) : "$16");
+    /* Keep the stored intermediate of the duplicate normal test. */
+    (void)&dot;
+    actor = (Actor *)(void *)actor_input;
+    slots = slots_input;
+    onGround = 0;
+    onSteep = 0;
+    onWall = 0;
+    lastOwner = -1;
+    fixedTolerance = 0;
+    classification = actor->classification;
+    __asm__("" : "=rm"(actor), "=rm"(slots) : "0"(actor), "1"(slots));
+    slideLimit = correction_limit;
+    if (classification->type == 9 || (classification->flags & 0x400) != 0)
+        fixedTolerance = 1;
+    positive = D_800135C4;
+    negative = D_800135C4;
+    collect = 0;
+    if (count)
+        collect = slots != 0;
+    if (collect)
+        *count = 0;
+    /* Sweep both detector endpoints. The orientation draft uses a
+     * single radius product, but the US routine evaluates each end. */
+    head = sub_80097F98(actor);
+    hi = detector->position.vector;
+    lo = hi;
+    lo.y -= (uint32_t)detector->radius;
+    hi.y += (uint32_t)detector->radius + detector->height;
+
+    motion.vec[0] = detector->move;
+    radB = detector->radius;
+    radT = detector->radius;
+    motion.vec[1] = lo;
+    motion.vec[1].y += (uint32_t)radB;
+    motion.vec[2] = hi;
+    motion.vec[2].y -= (uint32_t)radT;
+
+#define SF_TOUCH_MAX(a, b) ((a) < (b) ? (b) : (a))
+#define SF_TOUCH_MAXF(a, b) ((a) > (b) ? (a) : (b))
+    k = (int32_t)(1228u * (uint32_t)radB);
+
+    magnitudeB = (k >= 0) ? k : (int32_t)(0u - (uint32_t)k);
+    scaleB = k;
+    spreadB = SF_TOUCH_MAXF(SF_TOUCH_MAX(magnitudeB, 26208), 19648);
+    k = (int32_t)(1228u * (uint32_t)radT);
+
+    magnitudeT = (k >= 0) ? k : (int32_t)(0u - (uint32_t)k);
+    scaleT = k;
+    spreadT = SF_TOUCH_MAXF(SF_TOUCH_MAX(magnitudeT, 26208), 19648);
+#define SF_TOUCH_FIX12(v) ((v) >= 0 ? (v) >> 12 : -((int32_t)(0u - (uint32_t)(v)) >> 12))
+#define SF_TOUCH_POS(v) ((v) >= 0 ? (v) : 0)
+
+    bottomThreshold =
+        motion.words[5] + (uint32_t)SF_TOUCH_FIX12((int32_t)((uint32_t)SF_TOUCH_POS(motion.words[1]) + spreadB));
+    topThreshold = motion.words[9] +
+                   (uint32_t)SF_TOUCH_FIX12((motion.words[1] <= 0 ? (int32_t)((uint32_t)motion.words[1] - spreadT)
+                                                                  : (int32_t)(0u - (uint32_t)spreadT)));
+    origin = detector->position.words;
+    radius = radT;
+    if (radB >= radT)
+        radius = radB;
+
+    preferTop = spreadB < spreadT;
+    sub_80094DEC(origin, radius, lo.y, hi.y, motion.words, (preferTop == 0 ? spreadB : spreadT),
+                 (preferTop == 0 ? spreadB : spreadT), bounds);
+
+    record.upper_limit = 19648;
+    record.tolerance = 26208;
+    record.correction_limit = slideLimit;
+    __asm__("" : "=r"(face) : "0"(head));
+    /* Mark triangles and quads that overlap the swept box. */
+    for (; face; face = face->next) {
+        uint16_t *info;
+#define IN_BOUNDS3(axis)                                                                                          \
+    ((p0->v[axis] >= bounds[axis] || p1->v[axis] >= bounds[axis] || p2->v[axis] >= bounds[axis]) &&               \
+     (p0->v[axis] <= bounds[(axis) + 4] || p1->v[axis] <= bounds[(axis) + 4] ||                                   \
+      p2->v[axis] <= bounds[(axis) + 4]))
+#define IN_BOUNDS4(axis)                                                                                          \
+    ((p0->v[axis] >= bounds[axis] || p1->v[axis] >= bounds[axis] || p2->v[axis] >= bounds[axis] ||                \
+      p3->v[axis] >= bounds[axis]) &&                                                                             \
+     (p0->v[axis] <= bounds[(axis) + 4] || p1->v[axis] <= bounds[(axis) + 4] ||                                   \
+      p2->v[axis] <= bounds[(axis) + 4] || p3->v[axis] <= bounds[(axis) + 4]))
+
+        const Vertex *p0, *p1, *p2;
+        uint32_t flag;
+        uint32_t bit;
+        poly = &face->polygon;
+        __asm__("" : : "r"(poly));
+        info = &face->polygon.embedded.xyz.flags;
+        flag = (uintptr_t)info;
+        bit = 0;
+        if (flag & 3u) {
+            bit = (flag & 3u) * 8u;
+            flag &= ~3u;
+        }
+        {
+            uint32_t ignored = *(uint32_t *)flag & (1u << bit);
+            __asm__("" : : "r"(ignored));
+            if (ignored)
+                goto next_face;
+        }
+        p0 = face->polygon.verts[0];
+        p1 = face->polygon.verts[1];
+        p2 = face->polygon.verts[2];
+        {
+            uint8_t inside;
+            if (face->polygon.count == 3) {
+                if (IN_BOUNDS3(1) && IN_BOUNDS3(0) && IN_BOUNDS3(2))
+                    goto keep;
+                else
+                    goto skip;
+            } else if (face->polygon.count == 4) {
+                const Vertex *p3 = face->polygon.verts[3];
+                if (IN_BOUNDS4(1) && IN_BOUNDS4(0) && IN_BOUNDS4(2))
+                    goto keep;
+            }
+        skip:
+            inside = 0;
+            goto checked;
+        keep:
+            inside = 1;
+        checked:
+            if (inside != 1)
+                goto next_face;
+        }
+        {
+            vertexCount = poly->count;
+            v = poly->verts;
+            *info |= 2u;
+            if (v[0]->v[1] <= bottomThreshold || v[1]->v[1] <= bottomThreshold || v[2]->v[1] <= bottomThreshold ||
+                (vertexCount == 4 && v[3]->v[1] <= bottomThreshold))
+                *info |= 8u;
+            if (v[0]->v[1] >= topThreshold || v[1]->v[1] >= topThreshold || v[2]->v[1] >= topThreshold ||
+                (vertexCount == 4 && v[3]->v[1] >= topThreshold))
+                *info |= 4u;
+        }
+    next_face:;
+    }
+    __asm__("" : : : "$10");
+    /* Test the upper end first. The second pass also checks the
+     * lowest accepted vertex before trying a floor correction. */
+    pass = 0;
+    one = 1;
+    floorMinimum = (uint32_t)bottomThreshold - 20u;
+    do {
+        face = head;
+        __asm__("" : : "r"(face));
+        if (head) {
+            do {
+                poly = &face->polygon;
+                if ((face->polygon.embedded.xyz.flags & 2) != 0) {
+                    __asm__("" : : "r"(poly));
+                    vertexCount = face->polygon.count;
+                    slope = face->polygon.embedded.xyz.v[1];
+                    v = poly->verts;
+                    record.hit = 0;
+                    if (pass == one) {
+                        if ((face->polygon.embedded.xyz.flags & 8) != 0 && slope >= -2047 &&
+                            (slope >= 2896 || v[0]->v[1] >= floorMinimum || v[1]->v[1] >= floorMinimum ||
+                             v[2]->v[1] >= floorMinimum || (vertexCount == 4 && v[3]->v[1] >= floorMinimum))) {
+                            record.plane = poly;
+                            record.origin = motion.vec[1];
+                            record.travel = detector->move;
+                            record.tolerance = 26208;
+                            record.lower_limit = scaleB;
+                            record.clearance = radB;
+
+                            sub_80096A30((uint8_t *)&record);
+                            __asm__ volatile("" : : "m"(record.hit));
+                        }
+                    } else if ((face->polygon.embedded.xyz.flags & 4) != 0 && slope < 2048) {
+                        record.plane = poly;
+                        record.origin = motion.vec[2];
+                        record.travel = detector->move;
+                        record.lower_limit = scaleT;
+                        if (!fixedTolerance)
+                            tolerance = (int32_t)((uint32_t)radT << 11);
+                        else
+                            tolerance = 26208;
+                        __asm__("" : : "r"(tolerance));
+                        record.tolerance = tolerance;
+                        __asm__("" : : "m"(record.tolerance));
+                        record.clearance = radT;
+
+                        sub_80096A30((uint8_t *)&record);
+                    }
+                    if (record.hit) {
+                        ownerIndex = (int32_t)(((uint32_t)poly->embedded.xyz.flags << 18) >> 22) - 1;
+                        if (ownerIndex >= 0) {
+                            solidAddr = (uintptr_t)&poly->embedded.xyz.flags;
+                            if (ownerIndex != lastOwner) {
+                                solidBit = 14;
+                                if ((solidAddr & 3) != 0) {
+                                    solidBit = 8 * (solidAddr & 3) + 14;
+                                    solidAddr &= 0xFFFFFFFC;
+                                }
+                                wordIndex = solidBit >> 5;
+                                solidBit &= 31;
+                                if ((*(uint32_t *)(solidAddr + 4u * (uint32_t)wordIndex) &
+                                     ((uint32_t)one << solidBit)) != 0) {
+                                    owner = (SfFlInfo *)((uint32_t)ownerIndex * 76u + (uintptr_t)gameObjectsInfo);
+                                    if (owner->runtime->npcState != 7) {
+                                        if (ownerIndex == 666 ||
+                                            (modelClass = gameObjectsModelInfo[owner->modelIndex].class_00,
+                                             modelClass != 32) &&
+                                                modelClass != 55) {
+                                            actorId = actor->id;
+                                            objectId = ownerIndex;
+                                            sub_80015364(0x1Au, 1u, actorId, objectId, 0, 0, 0, 0);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        lastOwner = ownerIndex;
+                        if (record.hit == one) {
+                            if (slope >= 2897) {
+                                int32_t last;
+                                /* The final edge wraps back to the first vertex. */
+                                for (vertexIndex = 0; vertexIndex < vertexCount; ++vertexIndex) {
+                                    last = vertexCount - 1;
+                                    vertex = &v[vertexIndex];
+                                    nextVertex = (vertexIndex != last) ? vertexIndex + 1 : 0;
+                                    nextVertex = nextVertex * 4u + (uintptr_t)v;
+                                    __asm__("" : "=r"(nextVertex) : "0"(nextVertex));
+                                    dx = (*(Vertex **)nextVertex)->v[0];
+                                    px = (*vertex)->v[0];
+                                    dx -= px;
+                                    edge.x = dx;
+                                    dy = (*(Vertex **)nextVertex)->v[1];
+                                    py = (*vertex)->v[1];
+                                    if (dx < 0)
+                                        dx = -dx;
+                                    length.x = dx;
+                                    __asm__("" : : "m"(length.x));
+                                    dy -= py;
+                                    edge.y = dy;
+                                    dz = (*(Vertex **)nextVertex)->v[2];
+                                    pz = (*vertex)->v[2];
+                                    if (dy < 0)
+                                        dy = -dy;
+                                    length.y = dy;
+                                    dz -= pz;
+                                    az = dz;
+                                    if (dz < 0)
+                                        az = -az;
+                                    edge.z = dz;
+                                    length.z = az;
+                                    if (length.x < length.y) {
+                                        swap = length.x;
+                                        length.x = length.y;
+                                        length.y = swap;
+                                    }
+                                    if (length.x < length.z) {
+                                        swap = length.x;
+                                        length.x = length.z;
+                                        length.z = swap;
+                                    }
+                                    if ((uint32_t)(length.x + ((length.y + length.z) >> 2) - 1) < 0xA)
+                                        record.hit = 0;
+                                }
+                            }
+                            if (record.hit == one) {
+                                if (ownerIndex >= 0 && ownerIndex != 666 &&
+                                    gameObjectsModelInfo[gameObjectsInfo[ownerIndex].definition_00].class_00 ==
+                                        55) {
+                                    traits = actor->classification;
+                                    if ((traits->flags & 8) != 0 || traits->type == 8 ||
+                                        (traits->flags & 0x400) != 0)
+                                        record.hit = 0;
+                                }
+                                fakeAddr = (uintptr_t)&poly->embedded.xyz.flags;
+                                if (record.hit == one) {
+                                    fakeBit = 15;
+                                    if ((fakeAddr & 3) != 0) {
+                                        fakeBit = 8 * (fakeAddr & 3) + 15;
+                                        fakeAddr &= 0xFFFFFFFC;
+                                    }
+                                    wordIndex = fakeBit >> 5;
+                                    fakeBit &= 31;
+                                    if ((*(uint32_t *)(fakeAddr + 4u * (uint32_t)wordIndex) &
+                                         ((uint32_t)one << fakeBit)) == 0) {
+                                        /* Reject an opposing contact already in the list. */
+                                        for (contactIndex = 0; contactIndex < *count; ++contactIndex) {
+                                            slot = &slots[contactIndex];
+                                            if (record.elapsed < 20960 || (*slot)->elapsed < 20960) {
+                                                register uint32_t flagWord __asm__("$2");
+                                                priorAddr = (uintptr_t) & (*slot)->polygon->embedded.xyz.flags;
+                                                priorBit = 15;
+                                                if ((priorAddr & 3) != 0) {
+                                                    bitOffset = 8 * (priorAddr & 3);
+                                                    __asm__("" : : "r"(bitOffset));
+                                                    priorBit = bitOffset + 15;
+                                                    priorAddr &= 0xFFFFFFFC;
+                                                }
+                                                __asm__("" : : "r"(priorAddr), "r"(priorBit));
+                                                wordIndex = priorBit >> 5;
+                                                priorBit &= 31;
+                                                flagWord = *(uint32_t *)(priorAddr + 4u * (uint32_t)wordIndex);
+                                                __asm__("" : : "r"(flagWord));
+                                                if ((flagWord & ((uint32_t)one << priorBit)) == 0) {
+                                                    otherX = (*slot)->normal.x;
+                                                    normalX = poly->normal->v[0];
+                                                    dotX = EGSMathFIXMul(normalX, otherX);
+                                                    dotY = EGSMathFIXMul(poly->normal->v[1], ((*slot)->normal.y));
+                                                    dot = (uint32_t)dotX + (uint32_t)dotY +
+                                                          EGSMathFIXMul(poly->normal->v[2], ((*slot)->normal.z));
+                                                    if (dot < -4014) {
+                                                        record.hit = 0;
+                                                        goto duplicates_checked;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                duplicates_checked:
+                                    if (record.hit == one) {
+                                        detector->move.x += (uint32_t)record.end.x;
+                                        detector->move.y += (uint32_t)record.end.y;
+                                        detector->move.z += (uint32_t)record.end.z;
+                                        detector->result.x += (uint32_t)record.end.x;
+                                        detector->result.y += (uint32_t)record.end.y;
+                                        detector->result.z += (uint32_t)record.end.z;
+                                        if (record.difference.x > positive.x)
+                                            positive.x = record.difference.x;
+                                        if (record.difference.x < negative.x)
+                                            negative.x = record.difference.x;
+                                        if (record.difference.y > positive.y)
+                                            positive.y = record.difference.y;
+                                        if (record.difference.y < negative.y)
+                                            negative.y = record.difference.y;
+                                        if (record.difference.z > positive.z)
+                                            positive.z = record.difference.z;
+                                        if (record.difference.z < negative.z)
+                                            negative.z = record.difference.z;
+                                        if (slope >= 2048) {
+                                            if (pass == one) {
+                                                onGround = 1;
+                                                if (slope >= 2896)
+                                                    onSteep = 1;
+                                            }
+                                        } else if (slope >= -2048)
+                                            onWall = 1;
+                                        if (collect == one && (int32_t)*count < 15) {
+                                            output = slots[*count];
+                                            sub_80097ED8((uint8_t *)poly, (uint8_t *)output);
+                                            if (ownerIndex >= 0 && ownerIndex != 666 &&
+                                                ((contactClass = gameObjectsModelInfo[gameObjectsInfo[ownerIndex]
+                                                                                          .definition_00]
+                                                                     .class_00,
+                                                  contactClass == 15) ||
+                                                 contactClass == 67)) {
+                                                slots[*count]->parameter_a = 0u;
+                                                slots[*count]->parameter_b = 0u;
+                                            } else {
+                                                slots[*count]->parameter_a = 6195u;
+                                                slots[*count]->parameter_b = 2162u;
+                                            }
+
+                                            slots[*count]->elapsed = record.elapsed;
+                                            slots[*count]->polygon = poly;
+                                            ++*count;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                face = face->next;
+            } while (face);
+        }
+        ++pass;
+    } while (pass < 2);
+    /* Apply one third of the signed extrema on each axis, then
+     * clear the temporary face flags before publishing movement. */
+    edge.x = positive.x + negative.x;
+    edge.y = positive.y + negative.y;
+    edge.z = positive.z + negative.z;
+    edge.x /= 3;
+    edge.y /= 3;
+    edge.z /= 3;
+    detector->result.x += (uint32_t)edge.x;
+    detector->result.y += (uint32_t)edge.y;
+    face = head;
+    empty = head == 0;
+    detector->result.z += (uint32_t)edge.z;
+    if (!empty) {
+        int32_t keep = -15;
+        __asm__("" : "=r"(keep) : "0"(keep));
+        do {
+            face->polygon.embedded.xyz.flags &= keep;
+            face = face->next;
+        } while (face);
+    }
+    if (onSteep)
+        actor->state->flags |= 0x100000u;
+    if (onGround)
+        actor->state->flags |= 4u;
+
+    if (onWall) {
+        movement = actor->state;
+
+        movement->flags |= 2u;
+    }
+#undef IN_BOUNDS3
+#undef IN_BOUNDS4
+#undef SF_TOUCH_FIX12
+#undef SF_TOUCH_MAX
+#undef SF_TOUCH_MAXF
+#undef SF_TOUCH_POS
+}
+#endif

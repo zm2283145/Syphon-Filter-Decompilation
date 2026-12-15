@@ -18898,6 +18898,26 @@
         "offset_arithmetic",
         "spelled_arithmetic"
       ]
+    },
+    {
+      "name": "sub_80096A90",
+      "address": "0x80096A90",
+      "size": 5192,
+      "target_sha256": "ddaf935ecdf5a2422bd660dc7d42a44ef90d458831e955969bf07a1389eca51c",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+      ],
+      "forced_match": [
+        "register_hint",
+        "asm_barrier",
+        "shaping_local",
+        "volatile",
+        "offset_arithmetic",
+        "spelled_arithmetic"
+      ]
     }
   ],
   "external_functions": [
@@ -20705,10 +20725,6 @@
       "name": "sub_800CDE88",
       "address": "0x800CDE88",
       "identity_evidence": "Retail inventory start; counterpart of the prototype SIPHON.MAP SortGs (egsdisp.c), called by the US iEGSDisplaySort counterpart on the scratchpad stack with (camera, anims, gSortBuffer); body not reconstructed"
-    },
-    {
-      "name": "sub_80096A90",
-      "address": "0x80096A90"
     },
     {
       "name": "__floatsidf",

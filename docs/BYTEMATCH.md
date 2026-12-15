@@ -703,3 +703,47 @@ These access widths carry no additional Data credit.
 
 This PS1 match preserves the host port and its explicit input adapters.
 It does not establish runtime equivalence for the port.
+
+## US detector contacts at 0x80096A90
+
+The PS1 body of `sub_80096A90` in
+[demo_map_matches.c](../src/recovered/demo_map_matches.c) matches
+1,298 US instructions including all nine direct calls. The next routine
+`sub_80097ED8` starts at the end of the 5,192-byte range. The compiler's
+eight trailing zero bytes are excluded. The host implementation is
+unchanged.
+
+### Caller and contact storage
+
+The call at `0x8006D97C` in `sub_8006D708` passes the actor, held
+detector, signed maximum correction and the current detector's record
+list. The fifth argument is the address of the current detector's
+count. The current and held detectors can differ.
+
+* `CollisionDetectorInitParams` clears the count at byte 364 and takes
+  the list at byte 368 from parameter byte 56. `InitPlayerCollision` in
+  INIT sets up body, head and foot lists of 15 pointers each. Their
+  records have a 144-byte stride. Both foot detectors share a list.
+* The contact pass clears the count before collecting, checks existing
+  normals and caps insertion at 15. When testing a triangle or quad,
+  the final edge wraps back to vertex zero.
+* The 132-byte probe goes through `sub_80096A30`. The plane test
+  supplies the projection, and the correction helper supplies both
+  vectors used on a hit. The response takes one third of the sum of
+  the positive and negative extrema on each axis.
+
+### Forced C and frame verification
+
+GCC 2.7.2 PSX uses a 536-byte frame. The vertex and duplicate-contact
+loops both start at zero. During optimization the compiler replaces
+their entry comparisons and retains two internal `USE` records.
+The register allocation dump assigns those records to stack offsets
+472 and 480. Neither slot emits a load or store. The two caller saves
+land at 488 and 492. No extra local is reserved to fill that space.
+
+The forced classification covers register hints, empty compiler
+barriers, retained intermediate values, the volatile hit barrier,
+packed-word address calculations and explicit fixed-point arithmetic.
+The same face cursor traverses the list for marking, correction and
+cleanup. There is no instruction-emitting inline assembly in this row.
+The US comparison gives no new data, overlay or regional credit.
