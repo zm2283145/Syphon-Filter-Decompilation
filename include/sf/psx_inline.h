@@ -82,4 +82,13 @@ static __inline int32_t sf_host_lzc(int32_t v)
 #define SF_SP_TEST_BLTZ(label) __asm__ volatile("bltz $29, %0" : : "i"(&&label))
 #define SF_BREAK(code) __asm__ volatile(".word %0" : : "i"(((code) << 6) | 0x0D))
 #endif
+/*
+ * Variable arithmetic shift with PS1 semantics (owner-approved for the terrain sorter only, srav_asm):
+ *   SF_SRAV(out, value, amount)   srav out,value,amount
+ * The hardware uses only the low five bits of amount, so -1 shifts by 31; in C a negative or
+ * oversized shift count is undefined. PS1-only; a host build would need value >> (amount & 31).
+ */
+#if defined(SF_PS1_MATCHING) || defined(__mips__)
+#define SF_SRAV(out, value, amount) __asm__("srav %0, %1, %2" : "=r"(out) : "r"(value), "r"(amount))
+#endif
 #endif

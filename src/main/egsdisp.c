@@ -4032,4 +4032,248 @@ void EGSDisplayHADoneCallback(uint32_t callback)
     gHADoneCallback = callback;
 }
 
+/* SF1 unit: terrain_sort */
+#include "sf/recovered.h"
+#include "sf/psx_inline.h"
+/* 0x800D3100: sub_800D3100 (counterpart of the prototype SIPHON.MAP SortEMDs, egsdisp.c; inventory name kept
+ * because iEGSDisplaySort declares it). Sorts the terrain sectors of one camera: works out the fog limits,
+ * finds the sector under the camera, then for every visible sector loads its matrix, picks the
+ * flashlight, flash, infrared and stream lighting modes and draws the primary or alternate mesh into the
+ * view's order table. The sector under the camera is drawn 72 bytes deeper in the table when it lies in a
+ * different terrain group. Afterwards the animated lights of up to 24 drawn sectors run every other frame.
+ * Reconstructed from US retail; the prototype map gave the name and module.
+ * FORCED: register_hint pins near fog to s0 and the shift results, raw flags and camera height to v0,
+ * the view offset to a0 and the fog limit to a1. asm_barrier keeps the camera and chain inputs, the
+ * chain pointer, the old count and transform, the widened fog and the negated height live where retail
+ * keeps them. volatile repeats the camera frame, sector flag and frame translation reads from memory as
+ * retail does. offset_arithmetic
+ * spells the view offset as view * 20 in three steps. shaping_local adds extra, mag and test.
+ * duplicate_alias reads gOtbl through the typed local alias orders. srav_asm is SF_SRAV at the two
+ * owner-approved sites 0x800D3170 and 0x800D32AC. PS1-only: host builds never compile this body. */
+#ifdef SF_PS1_MATCHING
+void sub_800D3100(void *camera_input, void *chain_input, int32_t view)
+{
+    typedef struct { int32_t x, y, z; } Vector;
+    typedef struct {
+        int16_t basis[10];
+        Vector translation;
+    } CameraFrame;
+    typedef struct {
+        CameraFrame *frame;
+        uint8_t reserved4[2];
+        uint16_t flags;
+        uint8_t reserved8;
+        uint8_t alternate;
+        uint8_t reserved10[146];
+        const uint32_t *mask;
+        uint16_t reserved160;
+        uint16_t count;
+    } Camera;
+    typedef struct {
+        uint8_t reserved[32];
+        uint16_t *primary;
+        uint16_t *alternate;
+        uint32_t flags;
+    } Terrain;
+    typedef struct {
+        uint8_t reserved8[8];
+        uint8_t flags8;
+        uint8_t reserved9;
+        uint8_t flags10;
+        uint8_t reserved11;
+        SfMatrix32 *matrix;
+        Terrain *terrain;
+    } Mesh;
+    typedef struct Link {
+        Mesh *mesh;
+        uint8_t reserved4[4];
+        struct Link *next;
+    } Link;
+    /* One 20-byte order-table record per view; order is the current insertion point. */
+    typedef struct { uint32_t length; uintptr_t order; uint32_t reserved[3]; } ViewOrder;
+    extern ViewOrder orders[] __asm__("gOtbl");
+    extern int32_t gTerrainFog, gFogFlag; extern long D_80116454;
+    extern int32_t gFlashEffect, SfWord_80116448;
+    extern uint16_t SfStreamFlags;
+    extern Mesh *SfWord_80116070;
+
+    extern uint32_t SfWord_80116928, SfWord_80116AE0;
+    extern long D_80116560;
+    extern long D_8011655C; extern uint8_t gGabeInCamera;
+    extern void SortDamage(int32_t);
+    extern void iegsDisplay_800D39D8(SfMatrix32 *);
+    extern int32_t EGSDisplaySectorOnScreen(Terrain *);
+    extern void iegsDisplay_800D40A4(uint16_t *, uint32_t, uintptr_t, Mesh *);
+    extern void EGSDisplayRunAnimatedLights(uint16_t *);
+    Camera *camera = camera_input;
+    Link *chain = chain_input;
+    enum { LIGHT_LIMIT = 24 };
+    uint16_t *lights[LIGHT_LIMIT + 1];
+    int32_t light_count;
+    uint8_t setup_pending;
+    /* Low half: near fog distance. High half: fog falloff shift plus one (EGSDisplaySetTerrainFog). */
+    int32_t packed_fog = gTerrainFog;
+    register int32_t near __asm__("$16") = (uint16_t)packed_fog;
+    int32_t fog = near;
+    int32_t shift; int32_t wide_fog, world_x, world_z;
+    register int32_t distance __asm__("$2");
+    uintptr_t base_order;
+    uint32_t camera_flags, point_flags;
+    int32_t bias;
+
+    Vector point;
+    Mesh *point_sector;
+
+
+    __asm__("" : "=r"(camera), "=r"(chain) : "0"(camera), "1"(chain));
+
+    setup_pending = 1;
+    if (camera->alternate) {
+        int32_t extra;  extra = near >> 3;
+        fog = near + extra;
+    }
+    /* Porting note: a zero high half (Museum and Museum2, from the SortGs fog analysis) makes the count -1.
+     * PS1 SRAV uses only its low five bits, so retail shifts by 31. Shifting by -1 in C is undefined;
+     * SF_SRAV keeps the hardware result. A port needs (shift & 31). */
+    shift = (packed_fog >> 16) - 1;
+
+    {register int32_t scaled __asm__("$2"); SF_SRAV(scaled, 4096 - fog, shift); scaled = fog + scaled; light_count = 0;     __asm__ volatile("" : : "r"(scaled)); wide_fog = scaled;}
+    { uint32_t sector_mask = 0x20000u;
+    {
+    Mesh *owner = SfWord_80116070;
+    CameraFrame *f = ((volatile Camera *)camera)->frame;
+    register uint32_t bits __asm__("$2") = ((volatile Terrain *)owner->terrain)->flags;
+    bits &= sector_mask; camera_flags = bits;
+    /* The raw flag register is reused for the frame Z, as in retail. */
+    bits = (uint32_t)((volatile CameraFrame *)f)->translation.z; world_z = (int32_t)bits; world_x = ((volatile CameraFrame *)f)->translation.x;
+    {     register uint32_t offset __asm__("$4") = (uint32_t)view << 2; offset += (uint32_t)view; offset <<= 2;     { base_order = *(uintptr_t *)((uintptr_t)&orders[0].order + offset); } }
+    }
+    /* Camera X/Z packed into the last scratchpad word. */
+    *(uint32_t *)0x1f8003fcu = (uint32_t)world_x + ((uint32_t)world_z << 16);
+    point.x = world_x;
+    point.y = (*(CameraFrame *volatile *)&camera->frame)->translation.y;
+    point.z = (*(CameraFrame *volatile *)&camera->frame)->translation.z;
+    point.y = 0u - (uint32_t)point.y;
+    point_sector = (Mesh *)(uintptr_t)EGSDisplayGetPointSector((uintptr_t)&point);
+    /* 666 marks "no sector under the camera". */
+    point_flags = point_sector ? point_sector->terrain->flags & sector_mask : 666; }
+    if (camera->alternate || (camera->mask && !*camera->mask) || (camera->flags & 16) || (SfStreamFlags & 1)) gGabeInCamera = 0; else gGabeInCamera = 1;
+    { register int32_t limit __asm__("$5"); if (gFogFlag) {register int32_t scaled __asm__("$2"); SF_SRAV(scaled, 4096 - fog, shift); limit = fog + scaled;} else limit = 0x2000;
+
+    point.x = camera->frame->basis[2];
+    D_80116454 = limit; }
+    point.y = camera->frame->basis[5];
+    wide_fog += wide_fog >> 1;
+    point.z = camera->frame->basis[8];
+
+    {
+    point.y=-point.y;
+    __asm__("" : "=r"(distance) : "0"(point.y));
+    }
+    /* The basis entry is a signed 16-bit value, so the magnitude cannot overflow. */
+    { int32_t mag;mag=__builtin_abs(distance);
+    bias = mag > 2500 ? 2048 : mag > 1800 ? 768 : 256; }
+    if (!camera->alternate) {
+        SfWord_80116AE0 = 0;
+        SfWord_80116928 = 0;
+        D_80116560 = (long)((uint32_t)D_80116560 + 1u);
+        if (gFlashEffect > 0) {
+            --gFlashEffect;
+        }
+    }
+    for (; chain; chain = chain->next) {
+        Mesh *mesh = chain->mesh;
+        Terrain *terrain = mesh->terrain;
+        uint32_t mode;
+        uint8_t identity; SfMatrix32 *transform;
+        uint8_t on_screen;
+        uint16_t *mesh_data;
+
+        __asm__ volatile("" : : "r"(chain), "r"(chain));
+        if (!(terrain->flags & 0x1000000u) || (mesh->flags8 & 8)) {
+            continue;
+        }
+        mode = bias;
+        {
+            uint16_t old_count = camera->count;
+            transform = mesh->matrix;
+            __asm__("" : : "r"(old_count),"r"(transform));
+            ((unsigned char *)&D_8011655C)[1] = 0;
+            camera->count = old_count + 1;
+        }
+        identity = transform == &gEGSIdentityMatrix;
+        if (!identity || *gFlashlightList || setup_pending || gFlashEffect > 0) {
+            if (setup_pending) {
+                EGSDisplaySetupGTE(&gEGSIdentityMatrix);
+                SortDamage(view);
+                setup_pending = 0;
+            }
+            iegsDisplay_800D39D8(mesh->matrix);
+            if (*gFlashlightList) {
+                mode |= 0x80000000u;
+            }
+            if (gFlashEffect > 0) {
+                mode |= 0x40000000u;
+            }
+        }
+        if (camera->flags & 16) {
+            mode = 0x200000c8u;
+        }
+        if (terrain->flags & 0x200000u) {
+            gFogFlag = 0x3fff;
+            D_80116454 = 0x2000;
+        }
+        if (camera->flags & 128) {
+            if ((int16_t)terrain->primary[1] == 240) {
+                continue;
+            }
+            gFogFlag = 329728;
+            mode |= 0x10000000u;
+            D_80116454 = 1000;
+        }
+        if (!camera->alternate && (SfStreamFlags & 1)) {
+            gFogFlag = 262400;
+            mode |= 0x10000000u;
+            D_80116454 = 730;
+        }
+        iegsDisplay_800D39D8(mesh->matrix);
+        if (!identity) {
+            mode = (mode & 0xffff0000u) | (2u * (uint16_t)mode);
+            { int32_t test;
+            if (mesh->flags10 & 32) test = 1; else test = EGSDisplayOnScreen(8000, 200);
+            if (test) goto visible;
+            continue;
+            }
+        } else {
+            if (point_flags == camera_flags && point_flags != 666 &&
+                point_flags != (terrain->flags & 0x20000u)) {
+                orders[view].order = base_order + 72;
+                ((unsigned char *)&D_8011655C)[1] = 18;
+            }
+        }
+visible:
+        if (light_count < LIGHT_LIMIT) {
+            lights[light_count++] = terrain->primary;
+        }
+        on_screen = SfWord_80116448 >= 9 && EGSDisplaySectorOnScreen(terrain);
+        mesh_data = (mesh->flags10 & 4) ? terrain->alternate : terrain->primary;
+        iegsDisplay_800D40A4(mesh_data, mode, on_screen ? orders[view].order : 0, mesh);
+        orders[view].order = base_order;
+        if (terrain->flags & 0x200000u) {
+            D_80116454 = wide_fog;
+            gFogFlag = gTerrainFog;
+        }
+        if (!identity) {
+            iegsDisplay_800D39D8(&gEGSIdentityMatrix);
+        }
+    }
+    if (!camera->alternate && (D_80116560 & 1)) {
+        int32_t i;
+        for (i = 0; i < light_count; ++i) {
+            EGSDisplayRunAnimatedLights(lights[i]);
+        }
+    }
+}
+#endif
+
 

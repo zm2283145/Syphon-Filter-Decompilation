@@ -265,3 +265,55 @@ def test_pane_lzc_only_at_approved_main_site(tmp_path, monkeypatch):
     for bad in (original.replace('mfc2 %0, $31', 'mfc2 %0, $30'), original.replace('"=r"(out)', '"r"(out)')):
         header.write_text(bad)
         assert 'tied output' in check()[0]
+
+def test_terrain_srav_only_at_approved_main_sites(tmp_path, monkeypatch):
+    cfg = json.loads((ROOT / 'config/ps1_matching.json').read_text())
+    row, = (r for r in cfg['functions'] if r['name'] == 'sub_800D3100')
+    body, lead = audit.bodies_in([(ROOT / 'src/main/egsdisp.c').read_text(encoding='utf-8')])[row['name']][0]
+
+    def check(r=row, text=body, scope='MAIN'):
+        return audit.check_original_inline_asm(r, [(text, lead)], scope)
+
+    assert not check()
+    assert 'srav_asm' in audit.VOCABULARY
+    assert check(scope='OVERLAY')
+    assert check(dict(row, name='other'))
+    assert check(dict(row, size=1708))
+    assert check(dict(row, target_sha256='0' * 64))
+    assert check(dict(row, forced_match=[f for f in row['forced_match'] if f != 'srav_asm']))
+    assert check(dict(row, forced_match=row['forced_match'] + ['scratch_call_asm']))
+    assert check(dict(row, load_delay_sites=['0x800D3170']))
+    assert check({k: v for k, v in row.items() if k != 'srav_sites'})
+    for bad in ([], ['0x800D3170'], ['0x800D3170', '0x800D32B0']):
+        assert check(dict(row, srav_sites=bad))
+    assert body.count('SF_SRAV(') == 2
+    first = body.index('SF_SRAV(')
+    assert check(text=body[:first] + 'SF_SRAV(scaled, 1, 2); ' + body[first:])
+    assert check(text=body.replace('SF_SRAV(', 'SF_OTHER(', 1))
+    assert check(text=body + ' __asm__ volatile("nop");')
+    assert audit.check_original_inline_asm(row, [(body, lead)] * 2, 'MAIN')
+    # Any other row using the macro is instruction-emitting inline asm without a declaration.
+    other = {'name': 'other', 'address': '0x80010000', 'size': 8}
+    assert audit.check_original_inline_asm(other, [('{ SF_SRAV(a, b, c); }', '')], 'MAIN')
+
+    # Retail words at the sites must be srav; the ROM-free path skips the check.
+    image = tmp_path / 'image'
+    monkeypatch.setattr(audit, 'RETAIL_EXE', image)
+    assert not check()
+    data = bytearray(0x800 + 0x800D32B0 - 0x800D3100)
+    data[0x18:0x1c] = (0x800D3100).to_bytes(4, 'little')
+    image.write_bytes(data)
+    assert 'is not srav' in check()[0]
+    for site in audit.SRAV_SITES:
+        offset = 0x800 + int(site, 16) - 0x800D3100
+        data[offset:offset + 4] = (0x00431007).to_bytes(4, 'little')
+    image.write_bytes(data)
+    assert not check()
+    header = tmp_path / 'include/sf/psx_inline.h'
+    header.parent.mkdir(parents=True)
+    original = (ROOT / 'include/sf/psx_inline.h').read_text()
+    monkeypatch.setattr(audit, 'ROOT', tmp_path)
+    for bad in (original.replace('"srav %0, %1, %2"', '"srlv %0, %1, %2"'),
+                original.replace('"srav %0, %1, %2" :', '"srav %0, %1, %2\\n\\tnop" :')):
+        header.write_text(bad)
+        assert 'single-instruction SF_SRAV' in check()[0]

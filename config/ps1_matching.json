@@ -18987,6 +18987,31 @@
         "asm_barrier",
         "shaping_local"
       ]
+    },
+    {
+      "name": "sub_800D3100",
+      "address": "0x800D3100",
+      "size": 1704,
+      "target_sha256": "5021f88a097caf910cc1cf8b045abd8a2bc91815ae4f303a299bbc686bfbb9f8",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfStreamFlags,D_80116454,SfWord_80116928,SfWord_80116AE0,SfWord_80116070,SfWord_80116448,gFlashEffect,gFogFlag,gTerrainFog"
+      ],
+      "forced_match": [
+        "register_hint",
+        "asm_barrier",
+        "volatile",
+        "offset_arithmetic",
+        "shaping_local",
+        "duplicate_alias",
+        "srav_asm"
+      ],
+      "srav_sites": [
+        "0x800D3170",
+        "0x800D32AC"
+      ]
     }
   ],
   "external_functions": [
@@ -20765,11 +20790,6 @@
       "name": "SetDrawTPage",
       "address": "0x800E7F94",
       "identity_evidence": "PsyQ libgpu SetDrawTPage (config/sdk_functions.json); called by the US iEGSDisplaySort counterpart for semi-transparent primitives. Callee binding only."
-    },
-    {
-      "name": "sub_800D3100",
-      "address": "0x800D3100",
-      "identity_evidence": "Retail inventory start; counterpart of the prototype SIPHON.MAP SortEMDs (egsdisp.c), called by the US iEGSDisplaySort counterpart with (camera, anims, gSortBuffer); body not reconstructed"
     },
     {
       "name": "sub_800CDE88",

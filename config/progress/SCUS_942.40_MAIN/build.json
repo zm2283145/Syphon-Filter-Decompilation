@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "10ceedb06c179cdc81b3494ac8f4e72ac04be277cdc619f3ff27027de1bd5c16",
+  "source_digest": "887bca826a182b12f0cc7f30e1b643f0658dabdd8c53bed6c7e31ba8b0b9d7f3",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -26154,12 +26154,28 @@
       "compiled_size": 2084,
       "compiled_sha256": "f87a25d4086f0abb49b98f12fa7534d2d6dd234d283e6f5cc8b47b71ac34c8ba",
       "exact": true
+    },
+    {
+      "name": "sub_800D3100",
+      "source_path": "src/main/egsdisp.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfStreamFlags,D_80116454,SfWord_80116928,SfWord_80116AE0,SfWord_80116070,SfWord_80116448,gFlashEffect,gFogFlag,gTerrainFog"
+      ],
+      "address": "0x800D3100",
+      "target_size": 1704,
+      "compiled_size": 1704,
+      "compiled_sha256": "5021f88a097caf910cc1cf8b045abd8a2bc91815ae4f303a299bbc686bfbb9f8",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "10ceedb06c179cdc81b3494ac8f4e72ac04be277cdc619f3ff27027de1bd5c16",
+    "source_digest": "887bca826a182b12f0cc7f30e1b643f0658dabdd8c53bed6c7e31ba8b0b9d7f3",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

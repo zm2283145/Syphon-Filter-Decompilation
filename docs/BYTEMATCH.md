@@ -926,3 +926,33 @@ relocations into GNU form and links the complete resident section. PsyQ
 COMMON storage is linked only when its recorded size agrees with distinct
 retail consumer modules. No SDK bytes are stored in the repository, and these
 functions are not C matches.
+## US terrain sorter at 0x800D3100
+
+The owner approved a defined PS1 shift for the terrain fog only. This
+1,704-byte MAIN routine counts once as **forced C**. It matches the
+prototype `SortEMDs` in `egsdisp.c`; the inventory name `sub_800D3100`
+is kept because `iEGSDisplaySort` declares it.
+
+`srav_asm` covers exactly two `SF_SRAV` uses, at `0x800D3170` and
+`0x800D32AC`. Each emits one `srav` of `4096 - fog` by the high half of
+`gTerrainFog`. A zero high half makes the count -1. The PS1 uses only
+the low five bits of the count, so it shifts by 31. The same shift in
+C is undefined, so the source states the hardware instruction instead
+of relying on compiler behavior. A port must mask the count with 31.
+
+The other declarations are disclosed in the source. Register hints pin
+near fog, the shift results, the raw flags and camera height, the view
+offset and the fog limit to their retail registers. Empty constraints
+keep the inputs, chain pointer, old count and transform, the widened
+fog and the negated height live. Volatile reads repeat the camera
+frame, sector flag and frame translation loads. The view offset is
+spelled as `view * 20` in three steps. `gOtbl` is read through a typed
+order-table alias. `__builtin_abs` sees a value bounded by a signed
+16-bit basis, so it cannot overflow.
+
+The audit pins the US row, target hash and both site addresses, and
+requires the exact macro text and exactly two uses. With the US
+executable present it checks that both retail words are `srav`. All
+other rows keep their previous rules. Astra reconstructed the source;
+no external donor was used. There is no new data, overlay or regional
+credit.

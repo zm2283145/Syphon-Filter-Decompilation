@@ -5550,6 +5550,44 @@
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
+      "name": "D_80116454",
+      "address": "0x80116454",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Terrain fog limit word stored by sub_800D3100 (0x800D3100) per camera and per special sector, read back by iegsDisplay_800D40A4 (src/data/data_sdata_80116374.c owns the data)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_8011655C",
+      "address": "0x8011655C",
+      "size": 4,
+      "access_width": 1,
+      "identity_evidence": "sub_800D3100 stores 0 or 18 to the byte at +1 (0x8011655D) before drawing each terrain sector (src/data/data_sdata_8011655_c.c owns the data)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "D_80116560",
+      "address": "0x80116560",
+      "size": 4,
+      "access_width": 4,
+      "identity_evidence": "Terrain frame counter incremented by sub_800D3100 for the main view; its low bit gates the animated sector lights (src/data/data_sdata_8011655_c.c owns the data)",
+      "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+    },
+    {
+      "name": "SfWord_80116928",
+      "address": "0x80116928",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; word cleared by sub_800D3100 once per main-view terrain sort. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfWord_80116AE0",
+      "address": "0x80116AE0",
+      "size": 4,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol; word cleared by sub_800D3100 once per main-view terrain sort. Access view only; no Data matching credit."
+    },
+    {
       "name": "SfNpcLiveCountSide0",
       "address": "0x801167B8",
       "size": 1,
