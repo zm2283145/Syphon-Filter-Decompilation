@@ -888,3 +888,25 @@ caller still builds the same retail bytes. Passive 36,000-frame boots of
 US 1.0 and 1.1 reached the zero-contact path 35 times out of 2,676 calls
 each, and each time the difference was discarded. Thanks to the projection
 and NPC behaviour session for the caller change and the traces.
+
+## Joint native link of closed US providers
+
+`tools/native_link.py` links each closed US MAIN and overlay provider into one
+ELF per module and compares the linked bytes with authenticated retail. These
+are linked-build counts. They are separate from ByteMatch matched credit and do
+not change it.
+
+At 2dc7dcab, a clean run rebuilt all 1,801 objects with none cached. All 19
+final ELFs matched retail:
+
+| Scope | Functions | Code bytes | Initialized data bytes |
+|---|---|---|---|
+| MAIN | 406 (367 C, 39 asm) | 54,596 | 67,296 |
+| Overlays | 56 | 5,500 | 44,548 |
+| Total | 462 | 60,096 | 111,844 |
+
+MAIN data includes 848 bytes of local switch tables. The counts exclude the
+SDK, unowned storage, address-only imports, unresolved reference chains,
+multi-section providers, unbacked literals and 36 bytes of assembler fill on
+three arrays. A data reference into displaced storage must have a linked
+provider for that storage. `tests/test_native_link.py` covers these rules.
