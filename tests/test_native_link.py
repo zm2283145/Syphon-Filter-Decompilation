@@ -1,0 +1,69 @@
+import shutil
+import struct
+import subprocess
+
+import pytest
+
+import matching
+import native_link as joint
+
+
+def unit(name, addr, code=True, **bindings):
+    return joint.Unit('MAIN', dict(name=name, address=addr, size=8), None, code, bindings)
+
+
+def test_closed_cycle_lost_when_an_import_has_no_provider():
+    units = {0: unit('caller', 0x1000), 1: unit('callee', 0x2000, unknown=0x3000)}
+    imports = {0: {('callee', 4, 0)}, 1: {('caller', 4, 0)}}
+    assert joint.close(units, imports)[0] == [0, 1]
+    imports[1].add(('unknown', 7, 0))
+    assert joint.close(units, imports) == ([], {}, {0: 'callee', 1: 'unknown'})
+
+
+def test_alias_requires_resident_bytes_and_calls_require_code():
+    units = {0: unit('caller', 0x1000, field=0x2004), 1: unit('record', 0x2000, False)}
+    imports = {0: {('field', 6, 0)}, 1: set()}
+    assert joint.close(units, imports) == ([0, 1], {'field': (1, 0x2004)}, {})
+    for ref in [('field', 6, 4), ('record', 4, 0), ('record', 7, -4)]:
+        assert joint.close(units, {0: {ref}, 1: set()})[0] == [1]
+    units[0].bindings['record'] = None  # Named peer bank, not this resident record.
+    assert joint.close(units, {0: {('record', 2, 0)}, 1: set()})[0] == [1]
+
+
+def test_map_cannot_substitute_an_object_at_the_same_address():
+    units = {0: unit('a', 0x1000)}
+    with pytest.raises(ValueError, match='provider'):
+        joint.check_map(' .text  0x1000  0x8  1.o\n', units, [0])
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_data_split_keeps_raw_address_out_of_closed_neighbor(tmp_path):
+    source = tmp_path / 'data.s'
+    source.write_text('.globl a\n.data\na:\n.word 0x80100000, 0\n.globl b\nb:\n.word 1, 2\n')
+    units = [unit('a', 0x1000, False), unit('b', 0x1008, False)]
+    for u in units:
+        u.path = source
+    joint.assemble_data(units, tmp_path)
+    assert joint.inspect(units[0], tmp_path / 'a.o') == 'possible fixed data pointer'
+    assert joint.inspect(units[1], tmp_path / 'b.o') == set()
+
+
+@pytest.mark.skipif(not all(shutil.which('mipsel-linux-gnu-' + tool) for tool in ('as', 'ld')),
+                    reason='requires matching binutils')
+def test_real_joint_link_and_retail_mismatch(tmp_path):
+    units = {0: unit('fn', 0x80010000), 1: unit('table', 0x80020000, False, entry=0x80010000)}
+    sources = ['.text\n.globl fn\n.ent fn\nfn:\n.set noreorder\njr $ra\nnop\n.end fn\n',
+               '.data\n.globl table\ntable:\n.word entry, 7\n']
+    imports = {}
+    for k, u in units.items():
+        u.path = tmp_path / f'input{k}.o'
+        subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', u.path],
+                       input=sources[k].encode(), check=True)
+        imports[k] = joint.inspect(u, tmp_path / f'{k}.o')
+    assert imports == {0: set(), 1: {('entry', 2, 0)}}
+    targets = {('MAIN', 'fn'): struct.pack('<II', 0x03e00008, 0),
+               ('MAIN', 'table'): struct.pack('<II', 0x80010000, 7)}
+    assert joint.link(tmp_path, 'MAIN', units, imports, targets, '0x80100000') == ([0, 1], {})
+    targets['MAIN', 'table'] = bytes(8)
+    with pytest.raises(ValueError, match='Joint retail mismatch: table'):
+        joint.link(tmp_path, 'MAIN', units, imports, targets, '0x80100000')
