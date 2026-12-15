@@ -50,6 +50,14 @@ work remains. Each new ledger row records its independent entry/caller
 reference, decoded regional bindings and complete first linked-C fingerprint.
 Existing matches and code denominators are retained; unmatched, variant,
 context-blocked and assembly-only entries receive no new C credit.
+Already-published compiler-steering C can transfer under the same profile;
+regional rows retain its `forced_match` declarations rather than presenting
+it as clean C. Register hints and empty barriers do not authorize new
+instruction-emitting assembly. Scratch-call, load-delay and original-inline-asm
+cases remain separate unless their regional requirements are independently met.
+Existing linker-defined distances between validated RAM labels retain their
+normal linker checks. They earn no Data credit and do not establish original
+allocation limits.
 Large new rounds keep complete proofs in version-scoped files under
 `regional/proofs/`, in bounded chunks below the unchanged 1 MiB file limit.
 Ledger references authenticate both the manifest and each complete function

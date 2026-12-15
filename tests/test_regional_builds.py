@@ -107,6 +107,20 @@ def regional_proof_fixture(tmp_path, monkeypatch):
     return version, ledger, path
 
 
+def test_regional_linker_retains_declared_ram_label_distances():
+    from matching import linker_script
+    version = VERSIONS[1]
+    ledger = dict(functions=[dict(name='Example', address=version['text_start'], size=32,
+                                 target_sha256='b' * 64,
+                                 linker_sizes=[dict(name='example_bytes', start='example_start',
+                                                    end='example_end')])],
+                  global_symbols=[dict(name='example_start', address='0x800F0000', size=4),
+                                  dict(name='example_end', address='0x800F0180', size=4)])
+    config = regional_lib.matching_config(version, ledger)
+    assert 'PROVIDE(example_bytes = example_end - example_start);' in linker_script(
+        config, int(version['text_start'], 16))
+
+
 def test_regional_proofs_authenticate_scoped_full_function_fingerprints(tmp_path, monkeypatch):
     version, ledger, path = regional_proof_fixture(tmp_path, monkeypatch)
     assert regional_lib.proof_manifests(version, ledger) == [path]
