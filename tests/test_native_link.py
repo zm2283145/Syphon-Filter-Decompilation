@@ -55,6 +55,26 @@ def test_jump_table_requires_every_word_to_target_its_own_code():
     assert not joint.local_table(elf, 2, 1, 8)
 
 
+def test_storage_witness_is_a_direct_retail_access_not_a_declared_extent(monkeypatch):
+    u = unit('reader', 0x80010000, field=0x80119000)
+    elf = dict(symbols=[dict(name='field')], sections=[
+        dict(name='.text', data=struct.pack('<II', 0x3c020000, 0x84430002)),
+        dict(name='.rel.text', data=struct.pack('<IIII', 0, 5, 4, 6))])
+    monkeypatch.setattr(joint, 'read_elf', lambda path: elf)
+    raw = struct.pack('<II', 0x3c028012, 0x84439002)
+    assert list(joint.observed_storage(u, raw, 0)) == [(0x80119002, 2, ('MAIN', 'reader', 4, 'field'))]
+    for wrong in (0x3c038012, 0x3c028011):
+        assert not list(joint.observed_storage(u, struct.pack('<I', wrong) + raw[4:], 0))
+
+
+def test_wider_access_cannot_use_partial_bss():
+    u = unit('load', 0x1000, ref=0x2006)
+    u.widths['ref', 0] = 4
+    storage = unit('field', 0x2000, False)
+    storage.storage = True
+    assert joint.close({0: u, 1: storage}, {0: {('ref', 7, 0)}, 1: set()})[0] == [1]
+
+
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
 def test_standalone_array_does_not_provide_tail_padding(tmp_path):
     source = tmp_path / 'data.s'

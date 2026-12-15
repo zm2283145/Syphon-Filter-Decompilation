@@ -5,7 +5,7 @@ isolated links are not inputs. Only providers surviving transitive closure
 and the final ELF comparison appear in local/build/ps1/joint/report.json.
 """
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 import re
 import struct
@@ -28,6 +28,8 @@ class Unit:
     bindings: dict
     table: dict | None = None
     padding: int = 0
+    storage: bool = False
+    widths: dict = field(default_factory=dict)
 
     @property
     def start(self):
@@ -48,6 +50,7 @@ def inventory(config, build):
         raise ValueError('US executable fingerprint mismatch')
     scopes = load_scopes(config, authenticate=True)
     data = load_main_data(config, image=image)
+    verify_clear(image, config)
     overlays = load_overlay_data(config, scopes, authenticate=True)
     originals = {s['id']: (integer(s['load_address']), (matching.ROOT / s['input']).read_bytes())
                  for s in scopes}
@@ -88,6 +91,86 @@ def inventory(config, build):
             targets[unit.bank, unit.name, 'table'] = raw
             unit.table = slot
     return units, targets, scopes
+
+
+def verify_clear(image, config):
+    """The authenticated startup routine clears [start,end) in four-byte steps."""
+    entry = next(r for r in matching.load_sdk_functions(config) if r['name'] == '__SN_ENTRY_POINT')
+    raw = extract(image, integer(entry['address']), entry['size'])
+    if matching.sha(raw) != entry['target_sha256']:
+        raise ValueError('Startup fingerprint mismatch')
+    words = struct.unpack_from('<9I', raw)
+    if ([w >> 16 for w in words[:4]] != [0x3c02, 0x2442, 0x3c03, 0x2463]
+            or words[4:] != (0xac400000, 0x24420004, 0x0043082b, 0x1420fffc, 0)
+            or [address_pair(words[i], words[i+1]) for i in (0, 2)] != [BSS_START, BSS_END]
+            or [w >> 16 for w in struct.unpack_from('<II', raw, 31 * 4)] != [0x3c1c, 0x279c]
+            or address_pair(*struct.unpack_from('<II', raw, 31 * 4)) != integer(config['global_pointer'])):
+        raise ValueError('Unexpected US startup clear or GP')
+
+
+BSS_START, BSS_END = 0x80116628, 0x8013d630
+WIDTH = {32: 1, 33: 2, 35: 4, 36: 1, 37: 2, 40: 1, 41: 2, 43: 4}
+
+
+def signed_low(word):
+    return (word & 0x7fff) - (word & 0x8000)
+
+
+def address_pair(hi, lo):
+    return ((hi & 0xffff) << 16) + signed_low(lo)
+
+
+def observed_storage(unit, raw, gp):
+    """Witness only direct, in-bounds retail loads/stores, never guessed array sizes."""
+    elf = read_elf(unit.path)
+    text = next(s['data'] for s in elf['sections'] if s['name'] == '.text')
+    relocations = {off: (elf['symbols'][info >> 8]['name'], info & 255)
+                   for s in elf['sections'] if s['name'] == '.rel.text'
+                   for off, info in struct.iter_unpack('<II', s['data'])}
+    for off, (name, kind) in relocations.items():
+        base = unit.bindings.get(name)
+        if not base or not BSS_START <= base < BSS_END or kind not in (6, 7):
+            continue
+        word, = struct.unpack_from('<I', raw, off)
+        src, = struct.unpack_from('<I', text, off)
+        width = WIDTH.get(word >> 26)
+        if not width or word >> 16 != src >> 16:
+            continue
+        reg = word >> 21 & 31
+        if kind == 7 and reg == 28:
+            addr = gp + signed_low(word)
+        elif kind == 6 and relocations.get(off - 4) == (name, 5):
+            hi, = struct.unpack_from('<I', raw, off - 4)
+            if not reg or hi >> 16 != (0x3c00 | reg):
+                continue
+            addr = address_pair(hi, word)
+        else:
+            continue
+        if addr == base + signed_low(src) and addr % width == 0 and BSS_START <= addr <= BSS_END - width:
+            yield addr, width, (unit.bank, unit.name, off, name)
+
+
+def add_storage(units, targets, folder, gp):
+    # Merge overlapping views, not gaps. A witnessed field is not evidence for
+    # the rest of its containing structure or for initialized data credit.
+    spans = {}
+    for unit in units:
+        if unit.code and not unit.row.get('library'):
+            for addr, size, proof in observed_storage(unit, targets[unit.bank, unit.name], gp):
+                spans.setdefault((addr, size), proof)
+    end = 0
+    for (addr, size), proof in sorted(spans.items(), key=lambda pair: (pair[0][0], -pair[0][1])):
+        if addr < end:
+            if addr + size > end:
+                raise ValueError('Partially overlapping storage evidence')
+            continue
+        end = addr + size
+        name = f'__sf_bss_{addr:08x}'
+        path = folder / f'{len(units)}.o'
+        asm = f'.bss\n.globl {name}\n.type {name},@object\n{name}:\n.space {size}\n.size {name},.-{name}\n'
+        subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', path], input=asm.encode(), check=True)
+        row = dict(name=name, address=addr, size=size, witness=proof)
+        units.append(Unit('MAIN', row, path, False, {}, storage=True))
 
 
 def assemble_data(units, folder):
@@ -195,6 +278,9 @@ def inspect(unit, output):
                 addend = struct.unpack_from('<h', content, offset)[0] << (16 if kind == 5 else 0)
             if not symbol['section']:
                 imports.add((symbol['name'], kind, addend))
+                if kind in (6, 7):
+                    ref = symbol['name'], addend
+                    unit.widths[ref] = max(unit.widths.get(ref, 1), WIDTH.get(word >> 26, 1))
             elif symbol['section'] == table_index:
                 if kind not in (5, 6) or not 0 <= symbol['value'] + addend < unit.table['size']:
                     return 'invalid local table reference'
@@ -253,6 +339,7 @@ def close(units, imports):
                     raise ValueError('Conflicting alias: ' + name)
                 value = address
             provider = units[owner]
+            target = owner
             if kind == 4 and (not provider.code or value + addend != provider.start):
                 missing[key] = name
                 continue
@@ -265,6 +352,10 @@ def close(units, imports):
                     missing[key] = name
                     continue
                 edges[key].add(target)
+            if units[target].storage and value + addend + unit.widths.get((name, addend), 1) > (
+                    units[target].start + units[target].size):
+                missing[key] = name
+                continue
             edges[key].add(owner)
     active = set(units) - missing.keys()
     while True:
@@ -280,10 +371,11 @@ def close(units, imports):
 
 def check_map(text, units, keys):
     """Cross-check the actual GNU ld input contributions, independent of output labels."""
-    entries = re.findall(r'^ +\.(text|data|rodata)\s+(0x\w+)\s+(0x\w+)\s+(\d+)\.o$', text, re.M)
+    entries = re.findall(r'^ +\.(text|data|rodata|bss)\s+(0x\w+)\s+(0x\w+)\s+(\d+)\.o$', text, re.M)
     actual = sorted((int(key), kind, int(addr, 16), int(size, 16))
                     for kind, addr, size, key in entries if int(size, 16))
-    expected = sorted((key, 'text' if units[key].code else 'data', units[key].start, units[key].size)
+    expected = sorted((key, 'bss' if units[key].storage else 'text' if units[key].code else 'data',
+                       units[key].start, units[key].size)
                       for key in keys)
     expected.extend((k, 'rodata', integer(units[k].table['address']), units[k].table['size'])
                     for k in keys if units[k].table)
@@ -303,8 +395,9 @@ def link(folder, bank, units, imports, targets, gp):
         u = units[key]
         if u.table:
             lines.append(f'.t{key} {u.table["address"]} : SUBALIGN(4) {{ {key}.o(.rodata) }}')
+        inputs = '.bss' if u.storage else '.text .data .sdata .rodata .rdata'
         lines.append(f'.u{key} {u.start:#x} : SUBALIGN(1) {{ {" ".join(assignments[key])} '
-                     f'{key}.o(.text .data .sdata .rodata .rdata) }}')
+                     f'{key}.o({inputs}) }}')
     lines.append('/DISCARD/ : { *(.reginfo .MIPS.abiflags .pdr .comment .gnu.attributes) } }')
     (folder / (bank + '.ld')).write_text('\n'.join(lines) + '\n')
     subprocess.run(['mipsel-linux-gnu-ld', '--no-undefined', '-T', bank + '.ld', '-Map', bank + '.map',
@@ -328,11 +421,13 @@ def link(folder, bank, units, imports, targets, gp):
                     or table['data'] != targets[u.bank, u.name, 'table']):
                 raise ValueError('Joint table mismatch: ' + u.name)
         index, section = sections[f'.u{key}']
-        if (section['type'] != 1 or section['address'] != u.start or section['size'] != u.size
-                or section['data'] != targets[u.bank, u.name][:u.size]):
+        if (section['address'] != u.start or section['size'] != u.size or
+                (u.storage and (section['type'] != 8 or section['flags'] & 7 != 3)) or
+                (not u.storage and (section['type'] != 1 or section['data'] != targets[u.bank, u.name][:u.size]))):
             raise ValueError('Joint retail mismatch: ' + u.name)
         symbol = labels[u.name]
-        if symbol['section'] != index or symbol['value'] != u.start:
+        if (symbol['section'] != index or symbol['value'] != u.start
+                or (u.storage and (symbol['type'] != 1 or symbol['size'] != u.size))):
             raise ValueError('Wrong linked provider: ' + u.name)
     return keys, missing
 
@@ -341,9 +436,10 @@ def joint_link(config, build, units, targets, scopes):
     folder = build / 'joint'
     folder.mkdir(exist_ok=True)
     assemble_data(units, folder)
+    add_storage(units, targets, folder, integer(config['global_pointer']))
     imports, excluded, report = {}, {}, {}
     for key, unit in enumerate(units):
-        result = inspect(unit, folder / f'{key}.o')
+        result = set() if unit.storage else inspect(unit, folder / f'{key}.o')
         if isinstance(result, str):
             excluded[key] = result
         else:
@@ -355,7 +451,8 @@ def joint_link(config, build, units, targets, scopes):
                              config['global_pointer'])
         if bank == 'MAIN':
             main = keys
-        selected = [units[k] for k in keys if units[k].bank == bank]
+        credited = [k for k in keys if units[k].bank == bank and not units[k].storage]
+        selected = [units[k] for k in credited]
         excluded.update({k: 'missing provider: ' + n for k, n in missing.items()})
         tables = [dict(name=units[k].name + '.rodata', address=units[k].table['address'],
                        size=units[k].table['size'], object=f'{k}.o', kind='table')
@@ -367,7 +464,9 @@ def joint_link(config, build, units, targets, scopes):
                                                     size=units[k].size, object=f'{k}.o',
                                                     kind='assembly' if units[k].row.get('asm_source') else
                                                     'code' if units[k].code else 'data')
-                                                for k in keys if units[k].bank == bank] + tables,
+                                                for k in credited] + tables,
+                            storage=[dict(units[k].row, object=f'{k}.o') for k in keys
+                                     if units[k].bank == bank and units[k].storage],
                             excluded_padding={u.name: u.padding for u in selected if u.padding},
                             excluded={units[k].name: v for k, v in excluded.items() if units[k].bank == bank})
     matching.write_json(folder / 'report.json', report)
