@@ -1,4 +1,4 @@
-/* Guest twins of the PARK.OVL counterpart routines in src/recovered/overlay_park_counterparts.c. */
+/* Guest twins of the PARK.OVL counterpart routines in src/overlays/park.c. */
 #include "sf/overlay_park.h"
 
 void sf_ParkUpdatePhaseVector(void)

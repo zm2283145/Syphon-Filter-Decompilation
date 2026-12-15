@@ -1,4 +1,4 @@
-/* Guest twins of the SUBWAY.OVL counterpart routines in src/recovered/overlay_subway_counterparts.c. */
+/* Guest twins of the SUBWAY.OVL counterpart routines in src/overlays/subway.c. */
 #include "sf/overlay_subway.h"
 
 #ifdef SF_PS1_MATCHING

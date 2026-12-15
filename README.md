@@ -244,7 +244,9 @@ src/xport/             Imported port, with symbol-assisted cleanup
   bin/                 Known secondary paths; ownership remains evidence-based
   recovered/           New guest-memory implementations; file ownership unresolved
   game_batch*.c        Remaining drafts awaiting attribution and verification
-src/recovered/         Independent C reconstructions for differential testing
+src/main/              Matched US MAIN C, grouped into game modules (docs/SOURCE_LAYOUT.md)
+  psyq/                Matched PsyQ SDK routines, one file per library
+src/overlays/          Matched overlay C, one file per overlay
 include/sf/            Partial structures with checked field offsets
 config/                Authored provenance and migration metadata
 tools/                 Disc triage, symbol comparison, migration and Git checks

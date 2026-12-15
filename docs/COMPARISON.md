@@ -108,7 +108,7 @@ Camera module filenames remain unresolved where no direct ownership evidence
 exists.
 
 The first seven functions received new implementations under `src/xport/recovered/`, plus
-independent structure-based equivalents under `src/recovered/`:
+independent structure-based equivalents under `src/main/`:
 
 - `CameraGetDisplay`
 - `CameraSetDisplayRegion`

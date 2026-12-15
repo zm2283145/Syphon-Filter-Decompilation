@@ -1,0 +1,83 @@
+# SF1 source layout
+
+Matched SF1 C lives in game modules, grouped by subsystem and by image:
+
+```text
+src/main/<module>.c        US MAIN game code, one file per original module (npc.c, camera.c, ...)
+src/main/psyq/<lib>.c      PsyQ SDK routines matched in MAIN (libc, libcd, libetc, libgs, libgte, libspu)
+src/main/host_storage.c    Host-only globals and storage with no retail address
+src/overlays/<overlay>.c   Matched code for one overlay (init.c, movie.c, subway.c, ...)
+```
+
+This replaced the 174 files in the former `src/recovered/` folder. The move did not change
+any matched byte, function name, compiler flag, provider or report total. The seven
+unmatched MAIN ranges (19,940 bytes) are still unmatched and listed in the report.
+
+## Compiler units
+
+A module file is a reading view. It is not one compiler input. Each matched function is still
+compiled exactly as before:
+
+- MAIN: `#include "sf/recovered.h"` followed by the function body.
+- Overlays: the overlay header and inline helpers followed by the function body.
+
+The host build still compiles each original compiler unit as one file. Every module
+therefore keeps markers that record which unit each block came from:
+
+```c
+/* SF1 unit: camera_move */
+/* SF1 unit: demo_map_matches part 3 of 41 */
+```
+
+A marker must start a line. Its text runs to the next marker or to the end of the file, and
+ends with one blank separator line. The first marker is at the top of the file.
+`tools/source_units.py` reads the markers, joins each unit's parts in order and returns:
+
+- `units(root)`: unit name to full unit text, for the host build and audits;
+- `function_sources(root)`: function name to (module, unit, body), for matching and probes.
+
+A function name defined in two places is an error.
+
+Do not edit or remove marker lines by hand unless you are moving a whole unit. Code between
+two markers belongs to the earlier marker's unit, so file-scope declarations stay with the
+unit that needs them.
+
+## How functions were placed
+
+Each MAIN function was placed by its US retail address:
+
+| Method | Functions | Evidence |
+|---|---:|---|
+| Name | 667 | The function name appears in a prototype module listing. |
+| Bracketing | 709 | Both neighbours by address belong to the same module. |
+| Boundary | 366 | The neighbours belong to different modules. Placed with the preceding module. |
+| Unit neighbour | 15 | No retail address (host-only helpers). Kept beside the neighbouring code in its unit. |
+| SDK | 13 | A PsyQ library routine. |
+| Overlay | 552 | All code from one overlay goes to that overlay's file. |
+
+Module names come from the November 1998 prototype's symbols in MrSapps'
+[UnfilteredSyphon](https://github.com/MrSapps/UnfilteredSyphon). The prototype `interface`
+module uses its retail name, `intrface`. A name only counts when the prototype lists it in
+exactly one MAIN module. Placement did not use `config/source_migration.json`, which records
+xport history rather than module ownership.
+
+The 366 boundary placements are not proven. They follow address order only. If evidence
+shows a function belongs to the next module, move it with its unit marker.
+
+The split between `camera.c` and `gamecam.c` follows prototype names, but the original owner
+of some camera routines is still unresolved (`config/source_layout.json`).
+
+## Guard normalisation
+
+Four units wrapped many functions in one `#ifdef SF_PS1_MATCHING` block:
+`demo_map_matches`, `claude_main_r18_forced`, `egs_frame_b` and `egs_misc_b`. These blocks
+were split so that each function has its own guard. The preprocessor output is the same and
+every function body is unchanged.
+
+## Adding a match
+
+1. Put the function in the module that owns its address. Add it to an existing unit, or start
+   a new unit with a new marker.
+2. Point the function's `source_path` in `config/ps1_matching.json` (or the overlay config)
+   at that module.
+3. Run the matching build and the checks in [MATCHING.md](MATCHING.md).

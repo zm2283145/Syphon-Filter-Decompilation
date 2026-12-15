@@ -9,9 +9,9 @@ from check_matching_change import affected_functions, call_graph
 
 
 def test_parent_selection_handles_recursion_and_ignores_comments_and_strings(tmp_path):
-    directory = tmp_path / 'src/recovered'
+    directory = tmp_path / 'src/main'
     directory.mkdir(parents=True)
-    (directory / 'example.c').write_text('''
+    (directory / 'example.c').write_text('''/* SF1 unit: example */
 int Child(void) { return 1; }
 int Parent(void) { return Child(); }
 int Grandparent(void) { return Parent(); }

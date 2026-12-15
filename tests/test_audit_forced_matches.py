@@ -89,7 +89,7 @@ def test_file_level_asm_macros_are_audited_with_the_row(tmp_path):
                    'lui $29, 0x1F80\\n\\tori $29, $29, 0x3E0")\n'
                    '#define BAD() __asm__("addiu $2, $2, 1")\n'
                    'void f(void)\n{\n    ENTER();\n    g();\n}\n\nvoid h(void)\n{\n    BAD();\n}\n', encoding='utf-8')
-    bodies = audit.bodies_in([src])
+    bodies = audit.bodies_in([src.read_text(encoding='utf-8')])
     row = dict(name='f', address='0x80140000', size=64)
     declared = dict(row, original_inline_asm='scratchpad_stack_switch', original_inline_asm_ranges=[['0x80140000', '0x80140010']])
     assert audit.check_original_inline_asm(row, bodies['f'])
@@ -104,7 +104,7 @@ def test_asm_templates_built_from_string_macros_are_checked(tmp_path):
                    '#define CALL1(fn, arg) __asm__(ENTER "move $4, %0\\n\\tjal " #fn "\\n\\t" LEAVE : : "r"(arg))\n'
                    '#define WORSE(fn) __asm__(ENTER "addiu $2, $2, 1\\n\\tjal " #fn "\\n\\t" LEAVE)\n'
                    'void f(int x)\n{\n    CALL1(g, x);\n}\n\nvoid h(void)\n{\n    WORSE(g);\n}\n', encoding='utf-8')
-    bodies = audit.bodies_in([src])
+    bodies = audit.bodies_in([src.read_text(encoding='utf-8')])
     forced = dict(name='f', address='0x80140000', size=64, forced_match=['scratch_call_asm'])
     assert audit.check_original_inline_asm(dict(forced, forced_match=None), bodies['f'])
     assert audit.check_original_inline_asm(forced, bodies['f']) == []
@@ -220,7 +220,8 @@ def test_load_delay_asm_is_a_declared_forced_construct_on_a_retail_nop():
 def test_pane_lzc_only_at_approved_main_site(tmp_path, monkeypatch):
     cfg = json.loads((ROOT / 'config/ps1_matching.json').read_text())
     row, = (r for r in cfg['functions'] if r['name'] == 'sub_80052448')
-    body, lead = audit.bodies_in([ROOT / 'src/recovered/demo_map_matches.c'])[row['name']][0]
+    units = audit.source_units.units(ROOT)
+    body, lead = audit.bodies_in([units['demo_map_matches']])[row['name']][0]
 
     def check(r=row, text=body, scope='MAIN'):
         return audit.check_original_inline_asm(r, [(text, lead)], scope)

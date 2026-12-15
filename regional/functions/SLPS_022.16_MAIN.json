@@ -5,7 +5,7 @@
  "functions": [
   {
    "name": "ReverbOn",
-   "source_path": "src/recovered/sound_b.c",
+   "source_path": "src/main/snddrv.c",
    "us_address": "0x800C2C38",
    "address": "0x800C31DC",
    "size": 48,
@@ -17,7 +17,7 @@
   },
   {
    "name": "ReverbOff",
-   "source_path": "src/recovered/sound_b.c",
+   "source_path": "src/main/snddrv.c",
    "us_address": "0x800C2C68",
    "address": "0x800C320C",
    "size": 44,
@@ -30,7 +30,7 @@
   },
   {
    "name": "ResetMIDICallback",
-   "source_path": "src/recovered/sound_b.c",
+   "source_path": "src/main/snddrv.c",
    "us_address": "0x800C5D68",
    "address": "0x800C630C",
    "size": 40,
@@ -39,7 +39,7 @@
   },
   {
    "name": "EGSDeviceControllerStop",
-   "source_path": "src/recovered/egs_frame_b.c",
+   "source_path": "src/main/egsdev.c",
    "us_address": "0x800D86A4",
    "address": "0x800D8D44",
    "size": 32,
@@ -47,7 +47,7 @@
   },
   {
    "name": "EGSGeometry_TransformVector",
-   "source_path": "src/recovered/egs_frame_b.c",
+   "source_path": "src/main/egsgeom.c",
    "us_address": "0x800E2310",
    "address": "0x800E29B0",
    "size": 40,
@@ -55,7 +55,7 @@
   },
   {
    "name": "EGSGeometry_ReverseTransformPoint",
-   "source_path": "src/recovered/egs_frame_b.c",
+   "source_path": "src/main/egsgeom.c",
    "us_address": "0x800E22F0",
    "address": "0x800E2990",
    "size": 32,
@@ -63,7 +63,7 @@
   },
   {
    "name": "EGSFrameSetIdentityMatrix",
-   "source_path": "src/recovered/egs_frame_b.c",
+   "source_path": "src/main/egsframe.c",
    "us_address": "0x800DC708",
    "address": "0x800DCDA8",
    "size": 40,
@@ -72,7 +72,7 @@
   },
   {
    "name": "EGSFrameSetIdentityRotationMatrix",
-   "source_path": "src/recovered/egs_frame_b.c",
+   "source_path": "src/main/egsframe.c",
    "us_address": "0x800DC6E0",
    "address": "0x800DCD80",
    "size": 40,
@@ -81,7 +81,7 @@
   },
   {
    "name": "EGSFrameSetRotationLocalYXZ",
-   "source_path": "src/recovered/egs_frame_b.c",
+   "source_path": "src/main/egsframe.c",
    "us_address": "0x800DBF74",
    "address": "0x800DC614",
    "size": 36,
@@ -89,7 +89,7 @@
   },
   {
    "name": "EGSFrameRotateLocalYXZ",
-   "source_path": "src/recovered/egs_frame_b.c",
+   "source_path": "src/main/egsframe.c",
    "us_address": "0x800DBED8",
    "address": "0x800DC578",
    "size": 36,
@@ -97,7 +97,7 @@
   },
   {
    "name": "EGSFastInitFaceList",
-   "source_path": "src/recovered/egs_display_b.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800CC700",
    "address": "0x800CCC98",
    "size": 44,
@@ -109,7 +109,7 @@
   },
   {
    "name": "EGSDisplayHAStart",
-   "source_path": "src/recovered/egs_display_b.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800CB96C",
    "address": "0x800CBF04",
    "size": 40,
@@ -117,7 +117,7 @@
   },
   {
    "name": "EGSDisplayHAStart2",
-   "source_path": "src/recovered/egs_display_b.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800CB948",
    "address": "0x800CBEE0",
    "size": 36,
@@ -125,7 +125,7 @@
   },
   {
    "name": "EGSDisplayNoSort",
-   "source_path": "src/recovered/egs_display_b.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800CDB60",
    "address": "0x800CE10C",
    "size": 32,
@@ -133,7 +133,7 @@
   },
   {
    "name": "EGSDisplayBuildTile1",
-   "source_path": "src/recovered/egs_display_b.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800C816C",
    "address": "0x800C8710",
    "size": 32,
@@ -141,7 +141,7 @@
   },
   {
    "name": "CameraGetDisplay",
-   "source_path": "src/recovered/camera.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x80018430",
    "address": "0x800189BC",
    "size": 44,
@@ -149,7 +149,7 @@
   },
   {
    "name": "CameraSetDisplayRegion",
-   "source_path": "src/recovered/camera.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x8001845C",
    "address": "0x800189E8",
    "size": 52,
@@ -157,7 +157,7 @@
   },
   {
    "name": "CameraSetDisplayPriority",
-   "source_path": "src/recovered/camera.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x80018490",
    "address": "0x80018A1C",
    "size": 44,
@@ -165,7 +165,7 @@
   },
   {
    "name": "CameraSetLeadFrameOffset",
-   "source_path": "src/recovered/camera.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x80018914",
    "address": "0x80018EA0",
    "size": 40,
@@ -173,7 +173,7 @@
   },
   {
    "name": "CameraSetWatchFrameOffset",
-   "source_path": "src/recovered/camera.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x8001893C",
    "address": "0x80018EC8",
    "size": 40,
@@ -181,7 +181,7 @@
   },
   {
    "name": "CameraSetParent",
-   "source_path": "src/recovered/camera.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x80018964",
    "address": "0x80018EF0",
    "size": 48,
@@ -189,7 +189,7 @@
   },
   {
    "name": "EGSTextureSetSpriteDimensions",
-   "source_path": "src/recovered/texture.c",
+   "source_path": "src/main/egstex.c",
    "us_address": "0x800DE2BC",
    "address": "0x800DE95C",
    "size": 32,
@@ -197,7 +197,7 @@
   },
   {
    "name": "EGSAnimGetBox",
-   "source_path": "src/recovered/animation.c",
+   "source_path": "src/main/egsanim.c",
    "us_address": "0x800D8E60",
    "address": "0x800D9500",
    "size": 80,
@@ -205,7 +205,7 @@
   },
   {
    "name": "EGSAnimSetBox",
-   "source_path": "src/recovered/animation.c",
+   "source_path": "src/main/egsanim.c",
    "us_address": "0x800D9008",
    "address": "0x800D96A8",
    "size": 76,
@@ -213,7 +213,7 @@
   },
   {
    "name": "EGSAnimGetFrame",
-   "source_path": "src/recovered/animation.c",
+   "source_path": "src/main/egsanim.c",
    "us_address": "0x800D8EB0",
    "address": "0x800D9550",
    "size": 32,
@@ -221,7 +221,7 @@
   },
   {
    "name": "EGSFrameLinkParent",
-   "source_path": "src/recovered/frame.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800CBF10",
    "address": "0x800CC4A8",
    "size": 52,
@@ -229,7 +229,7 @@
   },
   {
    "name": "EGSTextureSetSpriteTransparency",
-   "source_path": "src/recovered/texture.c",
+   "source_path": "src/main/egstex.c",
    "us_address": "0x800DE31C",
    "address": "0x800DE9BC",
    "size": 108,
@@ -237,7 +237,7 @@
   },
   {
    "name": "GameCameraShakeModifyMagnitude",
-   "source_path": "src/recovered/camera.c",
+   "source_path": "src/main/gamecam.c",
    "us_address": "0x800208A4",
    "address": "0x80020E30",
    "size": 40,
@@ -245,7 +245,7 @@
   },
   {
    "name": "PhysicsGobjBasicInit",
-   "source_path": "src/recovered/physics.c",
+   "source_path": "src/main/physics.c",
    "us_address": "0x800223E0",
    "address": "0x8002296C",
    "size": 56,
@@ -253,7 +253,7 @@
   },
   {
    "name": "TargetClear",
-   "source_path": "src/recovered/target.c",
+   "source_path": "src/main/target.c",
    "us_address": "0x800334F0",
    "address": "0x80033A7C",
    "size": 60,
@@ -261,7 +261,7 @@
   },
   {
    "name": "TextComputeChecksum",
-   "source_path": "src/recovered/text.c",
+   "source_path": "src/main/text.c",
    "us_address": "0x800865BC",
    "address": "0x80086D1C",
    "size": 48,
@@ -269,7 +269,7 @@
   },
   {
    "name": "PickupSetDataIDs",
-   "source_path": "src/recovered/pickup.c",
+   "source_path": "src/main/pickup.c",
    "us_address": "0x8008C900",
    "address": "0x8008CE44",
    "size": 40,
@@ -277,7 +277,7 @@
   },
   {
    "name": "CameraDisplay",
-   "source_path": "src/recovered/camera.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x80018388",
    "address": "0x80018914",
    "size": 76,
@@ -286,7 +286,7 @@
   },
   {
    "name": "EGSMath_VectorNegate",
-   "source_path": "src/recovered/math.c",
+   "source_path": "src/main/egsmath.c",
    "us_address": "0x800D9E64",
    "address": "0x800DA504",
    "size": 56,
@@ -294,7 +294,7 @@
   },
   {
    "name": "EGSListFind",
-   "source_path": "src/recovered/list.c",
+   "source_path": "src/main/egsmisc.c",
    "us_address": "0x800DE5A0",
    "address": "0x800DEC40",
    "size": 64,
@@ -302,7 +302,7 @@
   },
   {
    "name": "EGSListCount",
-   "source_path": "src/recovered/list.c",
+   "source_path": "src/main/egsmisc.c",
    "us_address": "0x800DE7DC",
    "address": "0x800DEE7C",
    "size": 32,
@@ -310,7 +310,7 @@
   },
   {
    "name": "EGSMiscMemset",
-   "source_path": "src/recovered/misc.c",
+   "source_path": "src/main/egsmisc.c",
    "us_address": "0x800DE7FC",
    "address": "0x800DEE9C",
    "size": 40,
@@ -318,7 +318,7 @@
   },
   {
    "name": "EGSFileGetFileSize",
-   "source_path": "src/recovered/file.c",
+   "source_path": "src/main/egsfile.c",
    "us_address": "0x800DF11C",
    "address": "0x800DF7BC",
    "size": 44,
@@ -326,7 +326,7 @@
   },
   {
    "name": "EGSFileGetBufferSize",
-   "source_path": "src/recovered/file.c",
+   "source_path": "src/main/egsfile.c",
    "us_address": "0x800DF148",
    "address": "0x800DF7E8",
    "size": 80,
@@ -334,7 +334,7 @@
   },
   {
    "name": "EGSHogGetBlockCount",
-   "source_path": "src/recovered/file.c",
+   "source_path": "src/main/egshog.c",
    "us_address": "0x800DFCD0",
    "address": "0x800E0370",
    "size": 36,
@@ -342,7 +342,7 @@
   },
   {
    "name": "CameraActivateAndDisplay",
-   "source_path": "src/recovered/camera_calls.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x800183D4",
    "address": "0x80018960",
    "size": 92,
@@ -351,7 +351,7 @@
   },
   {
    "name": "GameCameraDisplay",
-   "source_path": "src/recovered/camera_calls.c",
+   "source_path": "src/main/gamecam.c",
    "us_address": "0x80020180",
    "address": "0x8002070C",
    "size": 40,
@@ -363,7 +363,7 @@
   },
   {
    "name": "GameCameraActivate",
-   "source_path": "src/recovered/camera_calls.c",
+   "source_path": "src/main/gamecam.c",
    "us_address": "0x80020100",
    "address": "0x8002068C",
    "size": 128,
@@ -376,7 +376,7 @@
   },
   {
    "name": "GameCameraActivateAndDisplay",
-   "source_path": "src/recovered/camera_calls.c",
+   "source_path": "src/main/gamecam.c",
    "us_address": "0x800201A8",
    "address": "0x80020734",
    "size": 52,
@@ -388,7 +388,7 @@
   },
   {
    "name": "CameraActivate",
-   "source_path": "src/recovered/camera_calls.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x800182C0",
    "address": "0x8001884C",
    "size": 200,
@@ -397,7 +397,7 @@
   },
   {
    "name": "GameCameraSetModeDefault",
-   "source_path": "src/recovered/camera_calls.c",
+   "source_path": "src/main/gamecam.c",
    "us_address": "0x8001C9F0",
    "address": "0x8001CF7C",
    "size": 148,
@@ -406,7 +406,7 @@
   },
   {
    "name": "sub_8001C780",
-   "source_path": "src/recovered/camera_calls.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x8001C780",
    "address": "0x8001CD0C",
    "size": 184,
@@ -415,7 +415,7 @@
   },
   {
    "name": "GameSysJoystickSetMode",
-   "source_path": "src/recovered/joystick.c",
+   "source_path": "src/main/joystick.c",
    "us_address": "0x8003545C",
    "address": "0x800359E4",
    "size": 124,
@@ -424,7 +424,7 @@
   },
   {
    "name": "sub_8001C838",
-   "source_path": "src/recovered/camera_calls.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x8001C838",
    "address": "0x8001CDC4",
    "size": 280,
@@ -433,7 +433,7 @@
   },
   {
    "name": "GameSysJoystickGetMode",
-   "source_path": "src/recovered/joystick.c",
+   "source_path": "src/main/joystick.c",
    "us_address": "0x800354D8",
    "address": "0x80035A60",
    "size": 16,
@@ -441,7 +441,7 @@
   },
   {
    "name": "GameCameraGetMode",
-   "source_path": "src/recovered/camera_calls.c",
+   "source_path": "src/main/gamecam.c",
    "us_address": "0x8001C950",
    "address": "0x8001CEDC",
    "size": 16,
@@ -449,7 +449,7 @@
   },
   {
    "name": "GameCameraGetAction",
-   "source_path": "src/recovered/camera_calls.c",
+   "source_path": "src/main/gamecam.c",
    "us_address": "0x8001C9A0",
    "address": "0x8001CF2C",
    "size": 16,
@@ -457,7 +457,7 @@
   },
   {
    "name": "CameraAccessMoveInfo",
-   "source_path": "src/recovered/camera_move.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x80018994",
    "address": "0x80018F20",
    "size": 104,
@@ -466,7 +466,7 @@
   },
   {
    "name": "sub_80018A70",
-   "source_path": "src/recovered/camera_move.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x80018A70",
    "address": "0x80018FFC",
    "size": 348,
@@ -480,7 +480,7 @@
   },
   {
    "name": "sub_80018BCC",
-   "source_path": "src/recovered/camera_move.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x80018BCC",
    "address": "0x80019158",
    "size": 64,
@@ -488,7 +488,7 @@
   },
   {
    "name": "sub_80018C0C",
-   "source_path": "src/recovered/camera_move.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x80018C0C",
    "address": "0x80019198",
    "size": 96,
@@ -496,7 +496,7 @@
   },
   {
    "name": "sub_80018CFC",
-   "source_path": "src/recovered/camera_move.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x80018CFC",
    "address": "0x80019288",
    "size": 108,
@@ -504,7 +504,7 @@
   },
   {
    "name": "sub_80018D68",
-   "source_path": "src/recovered/camera_move.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x80018D68",
    "address": "0x800192F4",
    "size": 272,
@@ -512,7 +512,7 @@
   },
   {
    "name": "sub_80018C6C",
-   "source_path": "src/recovered/camera_orientation.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x80018C6C",
    "address": "0x800191F8",
    "size": 144,
@@ -521,7 +521,7 @@
   },
   {
    "name": "sub_80018E78",
-   "source_path": "src/recovered/camera_orientation.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x80018E78",
    "address": "0x80019404",
    "size": 124,
@@ -529,7 +529,7 @@
   },
   {
    "name": "sub_80018EF4",
-   "source_path": "src/recovered/camera_orientation.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x80018EF4",
    "address": "0x80019480",
    "size": 72,
@@ -537,7 +537,7 @@
   },
   {
    "name": "sub_80018F3C",
-   "source_path": "src/recovered/camera_orientation.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x80018F3C",
    "address": "0x800194C8",
    "size": 124,
@@ -545,7 +545,7 @@
   },
   {
    "name": "sub_80018FB8",
-   "source_path": "src/recovered/camera_orientation.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x80018FB8",
    "address": "0x80019544",
    "size": 116,
@@ -554,7 +554,7 @@
   },
   {
    "name": "sub_80019550",
-   "source_path": "src/recovered/camera_orientation.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x80019550",
    "address": "0x80019ADC",
    "size": 48,
@@ -562,7 +562,7 @@
   },
   {
    "name": "sub_80019580",
-   "source_path": "src/recovered/camera_orientation.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x80019580",
    "address": "0x80019B0C",
    "size": 88,
@@ -570,7 +570,7 @@
   },
   {
    "name": "sub_800195D8",
-   "source_path": "src/recovered/camera_orientation.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x800195D8",
    "address": "0x80019B64",
    "size": 88,
@@ -578,7 +578,7 @@
   },
   {
    "name": "sub_800196E4",
-   "source_path": "src/recovered/camera_orientation.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x800196E4",
    "address": "0x80019C70",
    "size": 132,
@@ -587,7 +587,7 @@
   },
   {
    "name": "CameraSetLeadFrame",
-   "source_path": "src/recovered/camera_frame.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x80018804",
    "address": "0x80018D90",
    "size": 136,
@@ -595,7 +595,7 @@
   },
   {
    "name": "CameraSetWatchFrame",
-   "source_path": "src/recovered/camera_frame.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x8001888C",
    "address": "0x80018E18",
    "size": 136,
@@ -603,7 +603,7 @@
   },
   {
    "name": "sub_80019D60",
-   "source_path": "src/recovered/camera_frame.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x80019D60",
    "address": "0x8001A2EC",
    "size": 92,
@@ -611,7 +611,7 @@
   },
   {
    "name": "sub_80019DBC",
-   "source_path": "src/recovered/camera_frame.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x80019DBC",
    "address": "0x8001A348",
    "size": 92,
@@ -619,7 +619,7 @@
   },
   {
    "name": "sub_80019A3C",
-   "source_path": "src/recovered/position.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x80019A3C",
    "address": "0x80019FC8",
    "size": 344,
@@ -627,7 +627,7 @@
   },
   {
    "name": "EGSMath_VectorINTtoFIX",
-   "source_path": "src/recovered/position.c",
+   "source_path": "src/main/egsmath.c",
    "us_address": "0x800D94C8",
    "address": "0x800D9B68",
    "size": 56,
@@ -635,7 +635,7 @@
   },
   {
    "name": "EGSFrameGetPosition",
-   "source_path": "src/recovered/sdk_frame.c",
+   "source_path": "src/main/egsframe.c",
    "us_address": "0x800DC780",
    "address": "0x800DCE20",
    "size": 300,
@@ -644,7 +644,7 @@
   },
   {
    "name": "EGSFrameSetPosition",
-   "source_path": "src/recovered/sdk_frame.c",
+   "source_path": "src/main/egsframe.c",
    "us_address": "0x800DC8AC",
    "address": "0x800DCF4C",
    "size": 204,
@@ -653,7 +653,7 @@
   },
   {
    "name": "EGSFrameGetOrientation",
-   "source_path": "src/recovered/sdk_frame.c",
+   "source_path": "src/main/egsframe.c",
    "us_address": "0x800DC730",
    "address": "0x800DCDD0",
    "size": 80,
@@ -662,7 +662,7 @@
   },
   {
    "name": "EGSFrameGetRotationMatrix",
-   "source_path": "src/recovered/sdk_frame.c",
+   "source_path": "src/main/egsframe.c",
    "us_address": "0x800DB9E0",
    "address": "0x800DC080",
    "size": 500,
@@ -671,7 +671,7 @@
   },
   {
    "name": "sub_8001902C",
-   "source_path": "src/recovered/camera_setters.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x8001902C",
    "address": "0x800195B8",
    "size": 452,
@@ -680,7 +680,7 @@
   },
   {
    "name": "sub_800191F0",
-   "source_path": "src/recovered/camera_setters.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x800191F0",
    "address": "0x8001977C",
    "size": 508,
@@ -689,7 +689,7 @@
   },
   {
    "name": "sub_800193EC",
-   "source_path": "src/recovered/camera_setters.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x800193EC",
    "address": "0x80019978",
    "size": 356,
@@ -698,7 +698,7 @@
   },
   {
    "name": "EGSGeometry_ReverseTransformVector",
-   "source_path": "src/recovered/geometry.c",
+   "source_path": "src/main/egsgeom.c",
    "us_address": "0x800E2338",
    "address": "0x800E29D8",
    "size": 40,
@@ -707,7 +707,7 @@
   },
   {
    "name": "EGSGeometryFIX_VectorGetAngleFromXZPlane",
-   "source_path": "src/recovered/geometry.c",
+   "source_path": "src/main/egsgeom.c",
    "us_address": "0x800E0C00",
    "address": "0x800E12A0",
    "size": 84,
@@ -716,7 +716,7 @@
   },
   {
    "name": "EGSGeometry_VectorGetXZAngleFromZAxis",
-   "source_path": "src/recovered/geometry.c",
+   "source_path": "src/main/egsgeom.c",
    "us_address": "0x800E0D14",
    "address": "0x800E13B4",
    "size": 64,
@@ -725,7 +725,7 @@
   },
   {
    "name": "GameCameraRequestCut",
-   "source_path": "src/recovered/camera_cut.c",
+   "source_path": "src/main/gamecam.c",
    "us_address": "0x800201DC",
    "address": "0x80020768",
    "size": 20,
@@ -734,7 +734,7 @@
   },
   {
    "name": "GameCameraRequestCutToBehind",
-   "source_path": "src/recovered/camera_cut.c",
+   "source_path": "src/main/gamecam.c",
    "us_address": "0x800201F0",
    "address": "0x8002077C",
    "size": 32,
@@ -743,7 +743,7 @@
   },
   {
    "name": "GameCameraRequestGetBehind",
-   "source_path": "src/recovered/camera_cut.c",
+   "source_path": "src/main/gamecam.c",
    "us_address": "0x80020210",
    "address": "0x8002079C",
    "size": 20,
@@ -752,7 +752,7 @@
   },
   {
    "name": "sub_80040328",
-   "source_path": "src/recovered/interface.c",
+   "source_path": "src/main/intrface.c",
    "us_address": "0x80040328",
    "address": "0x800409C8",
    "size": 424,
@@ -770,7 +770,7 @@
   },
   {
    "name": "iSetupDirectionSprites",
-   "source_path": "src/recovered/interface_update.c",
+   "source_path": "src/main/intrface.c",
    "us_address": "0x80040BA8",
    "address": "0x80041248",
    "size": 724,
@@ -788,7 +788,7 @@
   },
   {
    "name": "EGSMath_ValueModulus",
-   "source_path": "src/recovered/camera_scalar.c",
+   "source_path": "src/main/egsmath.c",
    "us_address": "0x800D92F0",
    "address": "0x800D9990",
    "size": 132,
@@ -799,7 +799,7 @@
   },
   {
    "name": "sub_80019630",
-   "source_path": "src/recovered/camera_scalar.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x80019630",
    "address": "0x80019BBC",
    "size": 124,
@@ -807,7 +807,7 @@
   },
   {
    "name": "sub_800196AC",
-   "source_path": "src/recovered/camera_scalar.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x800196AC",
    "address": "0x80019C38",
    "size": 56,
@@ -815,7 +815,7 @@
   },
   {
    "name": "sub_80019B94",
-   "source_path": "src/recovered/transform.c",
+   "source_path": "src/main/camera.c",
    "us_address": "0x80019B94",
    "address": "0x8001A120",
    "size": 460,
@@ -832,7 +832,7 @@
   },
   {
    "name": "SpriteGet",
-   "source_path": "src/recovered/sprite_helpers.c",
+   "source_path": "src/main/sprite.c",
    "us_address": "0x80039F60",
    "address": "0x8003A600",
    "size": 36,
@@ -841,7 +841,7 @@
   },
   {
    "name": "SpriteGetTemporary",
-   "source_path": "src/recovered/sprite_helpers.c",
+   "source_path": "src/main/sprite.c",
    "us_address": "0x8003A090",
    "address": "0x8003A730",
    "size": 280,
@@ -850,7 +850,7 @@
   },
   {
    "name": "SpriteCreateMulti",
-   "source_path": "src/recovered/multi_sprite.c",
+   "source_path": "src/main/sprite.c",
    "us_address": "0x80039778",
    "address": "0x80039E18",
    "size": 296,
@@ -862,7 +862,7 @@
   },
   {
    "name": "SpriteSetMultiXY",
-   "source_path": "src/recovered/multi_sprite.c",
+   "source_path": "src/main/sprite.c",
    "us_address": "0x800398a8",
    "address": "0x80039F48",
    "size": 120,
@@ -874,7 +874,7 @@
   },
   {
    "name": "SpriteShowMulti",
-   "source_path": "src/recovered/multi_sprite.c",
+   "source_path": "src/main/sprite.c",
    "us_address": "0x80039920",
    "address": "0x80039FC0",
    "size": 140,
@@ -886,7 +886,7 @@
   },
   {
    "name": "EGSListAdd",
-   "source_path": "src/recovered/list.c",
+   "source_path": "src/main/egsmisc.c",
    "us_address": "0x800DE5E0",
    "address": "0x800DEC80",
    "size": 100,
@@ -899,7 +899,7 @@
   },
   {
    "name": "EGSListAddToEnd",
-   "source_path": "src/recovered/list.c",
+   "source_path": "src/main/egsmisc.c",
    "us_address": "0x800de644",
    "address": "0x800DECE4",
    "size": 156,
@@ -912,7 +912,7 @@
   },
   {
    "name": "EGSListFlush",
-   "source_path": "src/recovered/list.c",
+   "source_path": "src/main/egsmisc.c",
    "us_address": "0x800de784",
    "address": "0x800DEE24",
    "size": 88,
@@ -925,7 +925,7 @@
   },
   {
    "name": "EGSMathFIX_VectorGetXZComponent",
-   "source_path": "src/recovered/vector_components.c",
+   "source_path": "src/main/egsmath.c",
    "us_address": "0x800da15c",
    "address": "0x800DA7FC",
    "size": 100,
@@ -934,7 +934,7 @@
   },
   {
    "name": "EGSMathINT_VectorGetXZComponent",
-   "source_path": "src/recovered/vector_components.c",
+   "source_path": "src/main/egsmath.c",
    "us_address": "0x800da108",
    "address": "0x800DA7A8",
    "size": 84,
@@ -943,7 +943,7 @@
   },
   {
    "name": "EGSMathFIX_VectorGetXYComponent",
-   "source_path": "src/recovered/vector_components.c",
+   "source_path": "src/main/egsmath.c",
    "us_address": "0x800da214",
    "address": "0x800DA8B4",
    "size": 100,
@@ -952,7 +952,7 @@
   },
   {
    "name": "EGSMathFIX_VectorGetYZComponent",
-   "source_path": "src/recovered/vector_components.c",
+   "source_path": "src/main/egsmath.c",
    "us_address": "0x800da2cc",
    "address": "0x800DA96C",
    "size": 100,
@@ -961,7 +961,7 @@
   },
   {
    "name": "EGSMathINT_VectorGetXYComponent",
-   "source_path": "src/recovered/vector_components.c",
+   "source_path": "src/main/egsmath.c",
    "us_address": "0x800da1c0",
    "address": "0x800DA860",
    "size": 84,
@@ -970,7 +970,7 @@
   },
   {
    "name": "EGSMathINT_VectorGetYZComponent",
-   "source_path": "src/recovered/vector_components.c",
+   "source_path": "src/main/egsmath.c",
    "us_address": "0x800da278",
    "address": "0x800DA918",
    "size": 84,
@@ -979,7 +979,7 @@
   },
   {
    "name": "BulletTextureGet",
-   "source_path": "src/recovered/sprite_helpers.c",
+   "source_path": "src/main/sprite.c",
    "us_address": "0x80039f84",
    "address": "0x8003A624",
    "size": 88,
@@ -988,7 +988,7 @@
   },
   {
    "name": "SpriteFootFxTextureGet",
-   "source_path": "src/recovered/sprite_helpers.c",
+   "source_path": "src/main/sprite.c",
    "us_address": "0x8003a02c",
    "address": "0x8003A6CC",
    "size": 36,
@@ -997,7 +997,7 @@
   },
   {
    "name": "SpriteInitTemporary",
-   "source_path": "src/recovered/sprite_helpers.c",
+   "source_path": "src/main/sprite.c",
    "us_address": "0x8003a050",
    "address": "0x8003A6F0",
    "size": 64,
@@ -1006,7 +1006,7 @@
   },
   {
    "name": "SpriteDisposeTemporary",
-   "source_path": "src/recovered/sprite_helpers.c",
+   "source_path": "src/main/sprite.c",
    "us_address": "0x8003a1a8",
    "address": "0x8003A848",
    "size": 256,
@@ -1015,7 +1015,7 @@
   },
   {
    "name": "EGSTextureGetSpriteXY",
-   "source_path": "src/recovered/texture.c",
+   "source_path": "src/main/egstex.c",
    "us_address": "0x800de2dc",
    "address": "0x800DE97C",
    "size": 64,
@@ -1024,7 +1024,7 @@
   },
   {
    "name": "SpriteDestroyMulti",
-   "source_path": "src/recovered/multi_sprite.c",
+   "source_path": "src/main/sprite.c",
    "us_address": "0x800398a0",
    "address": "0x80039F40",
    "size": 8,
@@ -1033,7 +1033,7 @@
   },
   {
    "name": "SpriteHideMulti",
-   "source_path": "src/recovered/multi_sprite.c",
+   "source_path": "src/main/sprite.c",
    "us_address": "0x800399ac",
    "address": "0x8003A04C",
    "size": 124,
@@ -1042,7 +1042,7 @@
   },
   {
    "name": "EGSListRemove",
-   "source_path": "src/recovered/list.c",
+   "source_path": "src/main/egsmisc.c",
    "us_address": "0x800de6e0",
    "address": "0x800DED80",
    "size": 164,
@@ -1055,7 +1055,7 @@
   },
   {
    "name": "EGSFrameGetLocalX",
-   "source_path": "src/recovered/frame_axes.c",
+   "source_path": "src/main/egsframe.c",
    "us_address": "0x800dcacc",
    "address": "0x800DD16C",
    "size": 80,
@@ -1063,7 +1063,7 @@
   },
   {
    "name": "EGSFrameGetLocalY",
-   "source_path": "src/recovered/frame_axes.c",
+   "source_path": "src/main/egsframe.c",
    "us_address": "0x800dcb1c",
    "address": "0x800DD1BC",
    "size": 80,
@@ -1071,7 +1071,7 @@
   },
   {
    "name": "EGSFrameGetLocalZ",
-   "source_path": "src/recovered/frame_axes.c",
+   "source_path": "src/main/egsframe.c",
    "us_address": "0x800dcb6c",
    "address": "0x800DD20C",
    "size": 80,
@@ -1079,7 +1079,7 @@
   },
   {
    "name": "FlushStreamReqList",
-   "source_path": "src/recovered/stream.c",
+   "source_path": "src/main/stream.c",
    "us_address": "0x800828a4",
    "address": "0x80082F00",
    "size": 84,
@@ -1092,7 +1092,7 @@
   },
   {
    "name": "FlushAllStreamRequests",
-   "source_path": "src/recovered/stream.c",
+   "source_path": "src/main/stream.c",
    "us_address": "0x800828f8",
    "address": "0x80082F54",
    "size": 84,
@@ -1105,7 +1105,7 @@
   },
   {
    "name": "FlushStreamRequests",
-   "source_path": "src/recovered/stream.c",
+   "source_path": "src/main/stream.c",
    "us_address": "0x80082ed4",
    "address": "0x80083530",
    "size": 260,
@@ -1118,7 +1118,7 @@
   },
   {
    "name": "EGSFrameSetPositionLocal",
-   "source_path": "src/recovered/frame_move.c",
+   "source_path": "src/main/egsframe.c",
    "us_address": "0x800dc978",
    "address": "0x800DD018",
    "size": 36,
@@ -1126,7 +1126,7 @@
   },
   {
    "name": "EGSFrameMove",
-   "source_path": "src/recovered/frame_move.c",
+   "source_path": "src/main/egsframe.c",
    "us_address": "0x800dc9d8",
    "address": "0x800DD078",
    "size": 148,
@@ -1134,7 +1134,7 @@
   },
   {
    "name": "EGSFrameMoveLocal",
-   "source_path": "src/recovered/frame_move.c",
+   "source_path": "src/main/egsframe.c",
    "us_address": "0x800dca6c",
    "address": "0x800DD10C",
    "size": 36,
@@ -1142,7 +1142,7 @@
   },
   {
    "name": "EGSDisplayGetDefaultCamera",
-   "source_path": "src/recovered/display_reference.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800CB544",
    "address": "0x800CBADC",
    "size": 16,
@@ -1151,7 +1151,7 @@
   },
   {
    "name": "EGSAnimSetReferenceAnim",
-   "source_path": "src/recovered/display_reference.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800CB554",
    "address": "0x800CBAEC",
    "size": 16,
@@ -1160,7 +1160,7 @@
   },
   {
    "name": "EGSDisplayRegisterScrimModel",
-   "source_path": "src/recovered/display_reference.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800CB564",
    "address": "0x800CBAFC",
    "size": 12,
@@ -1173,7 +1173,7 @@
   },
   {
    "name": "CobjAddCollisionBoxGobj",
-   "source_path": "src/recovered/collision_box_flags.c",
+   "source_path": "src/main/cobj.c",
    "us_address": "0x80073D88",
    "address": "0x800743E4",
    "size": 80,
@@ -1181,7 +1181,7 @@
   },
   {
    "name": "CobjRemoveCollisionBoxGobj",
-   "source_path": "src/recovered/collision_box_flags.c",
+   "source_path": "src/main/cobj.c",
    "us_address": "0x80073DD8",
    "address": "0x80074434",
    "size": 32,
@@ -1189,7 +1189,7 @@
   },
   {
    "name": "EGSHogGetBlock",
-   "source_path": "src/recovered/hog.c",
+   "source_path": "src/main/egshog.c",
    "us_address": "0x800dfcf4",
    "address": "0x800E0394",
    "size": 112,
@@ -1198,7 +1198,7 @@
   },
   {
    "name": "EGSHogGetBlockByName",
-   "source_path": "src/recovered/hog.c",
+   "source_path": "src/main/egshog.c",
    "us_address": "0x800dfd64",
    "address": "0x800E0404",
    "size": 332,
@@ -1207,7 +1207,7 @@
   },
   {
    "name": "SpriteInitTextureRam",
-   "source_path": "src/recovered/sprite_creation.c",
+   "source_path": "src/main/sprite.c",
    "us_address": "0x80039718",
    "address": "0x80039DB8",
    "size": 96,
@@ -1220,7 +1220,7 @@
   },
   {
    "name": "SpriteCreateFootFx",
-   "source_path": "src/recovered/sprite_creation.c",
+   "source_path": "src/main/sprite.c",
    "us_address": "0x80039fdc",
    "address": "0x8003A67C",
    "size": 80,
@@ -1233,7 +1233,7 @@
   },
   {
    "name": "EGSTextureCreate",
-   "source_path": "src/recovered/sprite_creation.c",
+   "source_path": "src/main/egstex.c",
    "us_address": "0x800ddd24",
    "address": "0x800DE3C4",
    "size": 100,
@@ -1246,7 +1246,7 @@
   },
   {
    "name": "ParticleInitEmitterPoint",
-   "source_path": "src/recovered/particle_initializers.c",
+   "source_path": "src/main/particle.c",
    "us_address": "0x8004c354",
    "address": "0x8004C9A8",
    "size": 56,
@@ -1259,7 +1259,7 @@
   },
   {
    "name": "ParticleInitLifeColorNoInfrared",
-   "source_path": "src/recovered/particle_initializers.c",
+   "source_path": "src/main/particle.c",
    "us_address": "0x8004c5dc",
    "address": "0x8004CC30",
    "size": 20,
@@ -1272,7 +1272,7 @@
   },
   {
    "name": "ParticleInitDirection",
-   "source_path": "src/recovered/particle_initializers.c",
+   "source_path": "src/main/particle.c",
    "us_address": "0x8004c70c",
    "address": "0x8004CD60",
    "size": 76,
@@ -1288,7 +1288,7 @@
   },
   {
    "name": "ParticleInitNegativeDirection",
-   "source_path": "src/recovered/particle_initializers.c",
+   "source_path": "src/main/particle.c",
    "us_address": "0x8004c758",
    "address": "0x8004CDAC",
    "size": 88,
@@ -1304,7 +1304,7 @@
   },
   {
    "name": "NPCInitTerrainGenerator",
-   "source_path": "src/recovered/npc_generators.c",
+   "source_path": "src/main/npc.c",
    "us_address": "0x8005fc80",
    "address": "0x800602D4",
    "size": 72,
@@ -1317,7 +1317,7 @@
   },
   {
    "name": "NPCDisableGenerator",
-   "source_path": "src/recovered/npc_generators.c",
+   "source_path": "src/main/npc.c",
    "us_address": "0x8005fcd0",
    "address": "0x80060324",
    "size": 52,
@@ -1330,7 +1330,7 @@
   },
   {
    "name": "NPCEnableGenerator",
-   "source_path": "src/recovered/npc_generators.c",
+   "source_path": "src/main/npc.c",
    "us_address": "0x8005fd04",
    "address": "0x80060358",
    "size": 72,
@@ -1343,7 +1343,7 @@
   },
   {
    "name": "NPCCombatModeCallback",
-   "source_path": "src/recovered/npc_callbacks.c",
+   "source_path": "src/main/npc.c",
    "us_address": "0x80066f40",
    "address": "0x80067594",
    "size": 16,
@@ -1356,7 +1356,7 @@
   },
   {
    "name": "NPCSetCopDeactivateCallback",
-   "source_path": "src/recovered/npc_callbacks.c",
+   "source_path": "src/main/npc.c",
    "us_address": "0x80066f50",
    "address": "0x800675A4",
    "size": 16,
@@ -1369,7 +1369,7 @@
   },
   {
    "name": "NPCSetInteractEnteredRangeCallback",
-   "source_path": "src/recovered/npc_callbacks.c",
+   "source_path": "src/main/npc.c",
    "us_address": "0x80066f60",
    "address": "0x800675B4",
    "size": 16,
@@ -1382,7 +1382,7 @@
   },
   {
    "name": "NPCSetInteractExitedRangeCallback",
-   "source_path": "src/recovered/npc_callbacks.c",
+   "source_path": "src/main/npc.c",
    "us_address": "0x80066f70",
    "address": "0x800675C4",
    "size": 16,
@@ -1395,7 +1395,7 @@
   },
   {
    "name": "NPCSetInteractOtherCallback",
-   "source_path": "src/recovered/npc_callbacks.c",
+   "source_path": "src/main/npc.c",
    "us_address": "0x80066f80",
    "address": "0x800675D4",
    "size": 16,
@@ -1408,7 +1408,7 @@
   },
   {
    "name": "NPCInitData",
-   "source_path": "src/recovered/npc_callbacks.c",
+   "source_path": "src/main/npc.c",
    "us_address": "0x80056548",
    "address": "0x80056B9C",
    "size": 64,
@@ -1421,7 +1421,7 @@
   },
   {
    "name": "SetMIDIVolPan",
-   "source_path": "src/recovered/audio_video_scalars.c",
+   "source_path": "src/main/snddrv.c",
    "us_address": "0x800c5d58",
    "address": "0x800C62FC",
    "size": 16,
@@ -1434,7 +1434,7 @@
   },
   {
    "name": "GetVideoMode",
-   "source_path": "src/recovered/audio_video_scalars.c",
+   "source_path": "src/main/psyq/libetc.c",
    "us_address": "0x800e4c68",
    "address": "0x800E5478",
    "size": 16,
@@ -1447,7 +1447,7 @@
   },
   {
    "name": "SetNextTickAllowMsgLongText",
-   "source_path": "src/recovered/text_display_state.c",
+   "source_path": "src/main/pickup.c",
    "us_address": "0x8008be60",
    "address": "0x8008C3A4",
    "size": 32,
@@ -1460,7 +1460,7 @@
   },
   {
    "name": "EGSDisplayRegisterFaceCollisionAnim",
-   "source_path": "src/recovered/text_display_state.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800cc72c",
    "address": "0x800CCCC4",
    "size": 32,
@@ -1473,7 +1473,7 @@
   },
   {
    "name": "EGSDeviceGetVideoType",
-   "source_path": "src/recovered/video_mode.c",
+   "source_path": "src/main/egsdev.c",
    "us_address": "0x800d777c",
    "address": "0x800D7DE8",
    "size": 36,
@@ -1486,7 +1486,7 @@
   },
   {
    "name": "EGSDeviceGraphicsGetResolution",
-   "source_path": "src/recovered/device_resolution.c",
+   "source_path": "src/main/egsdev.c",
    "us_address": "0x800D7A4C",
    "address": "0x800D80F0",
    "size": 32,
@@ -1499,7 +1499,7 @@
   },
   {
    "name": "EGSFrameGetMatrix",
-   "source_path": "src/recovered/frame_get_matrix.c",
+   "source_path": "src/main/egsframe.c",
    "us_address": "0x800DBBD4",
    "address": "0x800DC274",
    "size": 324,
@@ -1512,7 +1512,7 @@
   },
   {
    "name": "EGSHogOpen_Common",
-   "source_path": "src/recovered/hog_open.c",
+   "source_path": "src/main/egshog.c",
    "us_address": "0x800df83c",
    "address": "0x800DFEDC",
    "size": 352,
@@ -1530,7 +1530,7 @@
   },
   {
    "name": "EGSHogOpenWithBuffer",
-   "source_path": "src/recovered/hog_open.c",
+   "source_path": "src/main/egshog.c",
    "us_address": "0x800dfae4",
    "address": "0x800E0184",
    "size": 144,
@@ -1543,7 +1543,7 @@
   },
   {
    "name": "EGSHogOpen",
-   "source_path": "src/recovered/hog_open.c",
+   "source_path": "src/main/egshog.c",
    "us_address": "0x800dfb74",
    "address": "0x800E0214",
    "size": 120,
@@ -1556,7 +1556,7 @@
   },
   {
    "name": "EGSHogClose",
-   "source_path": "src/recovered/hog_close.c",
+   "source_path": "src/main/egshog.c",
    "us_address": "0x800dfc64",
    "address": "0x800E0304",
    "size": 108,
@@ -1569,7 +1569,7 @@
   },
   {
    "name": "LevelGameObjectIsInvisibleClass",
-   "source_path": "src/recovered/level_object_class.c",
+   "source_path": "src/main/level.c",
    "us_address": "0x800172B4",
    "address": "0x80017834",
    "size": 220,
@@ -1582,7 +1582,7 @@
   },
   {
    "name": "LevelGetGameObjectMatrix",
-   "source_path": "src/recovered/level_object_matrix.c",
+   "source_path": "src/main/level.c",
    "us_address": "0x8001704C",
    "address": "0x800175CC",
    "size": 140,
@@ -1595,7 +1595,7 @@
   },
   {
    "name": "LevelGetModel",
-   "source_path": "src/recovered/level_resources.c",
+   "source_path": "src/main/level.c",
    "us_address": "0x80017270",
    "address": "0x800177F0",
    "size": 68,
@@ -1608,7 +1608,7 @@
   },
   {
    "name": "EGSMathINT_ValueGetScaleForMultiplication",
-   "source_path": "src/recovered/integer_linear.c",
+   "source_path": "src/main/egsmath.c",
    "us_address": "0x800da5c0",
    "address": "0x800DAC60",
    "size": 104,
@@ -1621,7 +1621,7 @@
   },
   {
    "name": "EGSMathINT_Solve2LinearEquationsIn2Unknowns",
-   "source_path": "src/recovered/integer_linear.c",
+   "source_path": "src/main/egsmath.c",
    "us_address": "0x800da52c",
    "address": "0x800DABCC",
    "size": 148,
@@ -1634,7 +1634,7 @@
   },
   {
    "name": "LevelGetHMDModel",
-   "source_path": "src/recovered/level_resources.c",
+   "source_path": "src/main/level.c",
    "us_address": "0x80017244",
    "address": "0x800177C4",
    "size": 44,
@@ -1647,7 +1647,7 @@
   },
   {
    "name": "CheckCallback",
-   "source_path": "src/recovered/sdk_scalar_getters.c",
+   "source_path": "src/main/psyq/libetc.c",
    "us_address": "0x800e42d8",
    "address": "0x800E4AE8",
    "size": 16,
@@ -1660,7 +1660,7 @@
   },
   {
    "name": "CdStatus",
-   "source_path": "src/recovered/sdk_scalar_getters.c",
+   "source_path": "src/main/psyq/libcd.c",
    "us_address": "0x800ed414",
    "address": "0x800EDC24",
    "size": 16,
@@ -1673,7 +1673,7 @@
   },
   {
    "name": "EGSMath_VectorFIXtoINT",
-   "source_path": "src/recovered/vector_reductions.c",
+   "source_path": "src/main/egsmath.c",
    "us_address": "0x800d9500",
    "address": "0x800D9BA0",
    "size": 128,
@@ -1686,7 +1686,7 @@
   },
   {
    "name": "EGSMath_VectorHalf",
-   "source_path": "src/recovered/vector_reductions.c",
+   "source_path": "src/main/egsmath.c",
    "us_address": "0x800d9de4",
    "address": "0x800DA484",
    "size": 128,
@@ -1699,7 +1699,7 @@
   },
   {
    "name": "EndFlash",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800ccbe8",
    "address": "0x800CD180",
    "size": 32,
@@ -1708,7 +1708,7 @@
   },
   {
    "name": "EGSDisplayBuildLineF",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800c8148",
    "address": "0x800C86EC",
    "size": 36,
@@ -1717,7 +1717,7 @@
   },
   {
    "name": "EGSDisplayBuildPoly3F",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800c7c40",
    "address": "0x800C81E4",
    "size": 44,
@@ -1726,7 +1726,7 @@
   },
   {
    "name": "EGSDisplayBuildLineG",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800c811c",
    "address": "0x800C86C0",
    "size": 44,
@@ -1735,7 +1735,7 @@
   },
   {
    "name": "JoystickGobjIsInFullRetreat",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/joystick.c",
    "us_address": "0x80035638",
    "address": "0x80035BC0",
    "size": 52,
@@ -1744,7 +1744,7 @@
   },
   {
    "name": "EGSDisplaySetFogColor",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800cb580",
    "address": "0x800CBB18",
    "size": 56,
@@ -1753,7 +1753,7 @@
   },
   {
    "name": "EGSDisplayFlashlightInit",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800cd6d8",
    "address": "0x800CDC84",
    "size": 56,
@@ -1762,7 +1762,7 @@
   },
   {
    "name": "EGSDisplayBuildPoly3G",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800c7cb0",
    "address": "0x800C8254",
    "size": 60,
@@ -1771,7 +1771,7 @@
   },
   {
    "name": "EGSDisplayBuildPoly4F",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800c7cec",
    "address": "0x800C8290",
    "size": 60,
@@ -1780,7 +1780,7 @@
   },
   {
    "name": "AddFaceToFaceList",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/gtegeo.c",
    "us_address": "0x800791e8",
    "address": "0x80079844",
    "size": 64,
@@ -1789,7 +1789,7 @@
   },
   {
    "name": "EGSDisplayGetHAWithType",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800cb720",
    "address": "0x800CBCB8",
    "size": 68,
@@ -1798,7 +1798,7 @@
   },
   {
    "name": "SaveObjectivesNTimersClear",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/save.c",
    "us_address": "0x800922b8",
    "address": "0x800927F8",
    "size": 80,
@@ -1807,7 +1807,7 @@
   },
   {
    "name": "EGSDisplayBuildPoly4G",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800c7ee0",
    "address": "0x800C8484",
    "size": 84,
@@ -1816,7 +1816,7 @@
   },
   {
    "name": "EGSDisplayDeleteMovie",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800c7a8c",
    "address": "0x800C8030",
    "size": 24,
@@ -1825,7 +1825,7 @@
   },
   {
    "name": "EGSDisplayFogOn",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800cb570",
    "address": "0x800CBB08",
    "size": 16,
@@ -1834,7 +1834,7 @@
   },
   {
    "name": "EGSDisplayPointSourceInit",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800cd608",
    "address": "0x800CDBB4",
    "size": 20,
@@ -1843,7 +1843,7 @@
   },
   {
    "name": "EGSDisplayPointSourceParams",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800cd624",
    "address": "0x800CDBD0",
    "size": 12,
@@ -1852,7 +1852,7 @@
   },
   {
    "name": "EGSDisplayFlashlightParams",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800cd724",
    "address": "0x800CDCD0",
    "size": 16,
@@ -1861,7 +1861,7 @@
   },
   {
    "name": "MovementBasicInfoReset",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/movement.c",
    "us_address": "0x800482b8",
    "address": "0x8004890C",
    "size": 156,
@@ -1870,7 +1870,7 @@
   },
   {
    "name": "GameSysIsTime",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/game.c",
    "us_address": "0x80016ae0",
    "address": "0x80017060",
    "size": 28,
@@ -1879,7 +1879,7 @@
   },
   {
    "name": "getShift",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/particle.c",
    "us_address": "0x80055530",
    "address": "0x80055B84",
    "size": 28,
@@ -1888,7 +1888,7 @@
   },
   {
    "name": "JoystickDirInputDeactivate",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/joystick.c",
    "us_address": "0x8003550c",
    "address": "0x80035A94",
    "size": 24,
@@ -1897,7 +1897,7 @@
   },
   {
    "name": "_spu_getInTransfer",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/psyq/libspu.c",
    "us_address": "0x800fb08c",
    "address": "0x800FB72C",
    "size": 24,
@@ -1906,7 +1906,7 @@
   },
   {
    "name": "EGSDisplayPointSourceFrame",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800cd61c",
    "address": "0x800CDBC8",
    "size": 8,
@@ -1915,7 +1915,7 @@
   },
   {
    "name": "EGSDisplayFlashlightFrame",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800cd710",
    "address": "0x800CDCBC",
    "size": 20,
@@ -1924,7 +1924,7 @@
   },
   {
    "name": "EGSDisplayGetPointSector",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800cccd4",
    "address": "0x800CD26C",
    "size": 212,
@@ -1933,7 +1933,7 @@
   },
   {
    "name": "EGSDisplayGetHMDSector",
-   "source_path": "src/recovered/display_get_hmd_sector.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800cf98c",
    "address": "0x800CFF38",
    "size": 92,
@@ -1942,7 +1942,7 @@
   },
   {
    "name": "GameCameraGetPrimaryGobj",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/gamecam.c",
    "us_address": "0x80020714",
    "address": "0x80020CA0",
    "size": 16,
@@ -1951,7 +1951,7 @@
   },
   {
    "name": "JoystickActivate",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/joystick.c",
    "us_address": "0x800354fc",
    "address": "0x80035A84",
    "size": 16,
@@ -1960,7 +1960,7 @@
   },
   {
    "name": "JoystickDeactivateMenu",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/joystick.c",
    "us_address": "0x8003558c",
    "address": "0x80035B14",
    "size": 16,
@@ -1969,7 +1969,7 @@
   },
   {
    "name": "EGSMemAvail",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/egsmem.c",
    "us_address": "0x800de3fc",
    "address": "0x800DEA9C",
    "size": 16,
@@ -1982,7 +1982,7 @@
   },
   {
    "name": "UnpauseTerrainStream",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/stream.c",
    "us_address": "0x80082ec0",
    "address": "0x8008351C",
    "size": 20,
@@ -1995,7 +1995,7 @@
   },
   {
    "name": "ClearMIDIMuteStatus",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/snddrv.c",
    "us_address": "0x800c5d34",
    "address": "0x800C62D8",
    "size": 36,
@@ -2004,7 +2004,7 @@
   },
   {
    "name": "SetGlobalExcite",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/snddrv.c",
    "us_address": "0x800c5d04",
    "address": "0x800C62A8",
    "size": 36,
@@ -2017,7 +2017,7 @@
   },
   {
    "name": "GetGlobalExcite",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/snddrv.c",
    "us_address": "0x800c5d28",
    "address": "0x800C62CC",
    "size": 12,
@@ -2030,7 +2030,7 @@
   },
   {
    "name": "SysSetMusicExciteLevel",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/sound.c",
    "us_address": "0x8006cf48",
    "address": "0x8006D5A4",
    "size": 32,
@@ -2039,7 +2039,7 @@
   },
   {
    "name": "SysUpdateMusicExciteLevel",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/sound.c",
    "us_address": "0x8006cf68",
    "address": "0x8006D5C4",
    "size": 84,
@@ -2048,7 +2048,7 @@
   },
   {
    "name": "JoystickIsDirInputDeactivated",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/joystick.c",
    "us_address": "0x80035524",
    "address": "0x80035AAC",
    "size": 104,
@@ -2057,7 +2057,7 @@
   },
   {
    "name": "EGSMemInit",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/egsmem.c",
    "us_address": "0x800de388",
    "address": "0x800DEA28",
    "size": 44,
@@ -2070,7 +2070,7 @@
   },
   {
    "name": "FindSoundBlockByID",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/snddrv.c",
    "us_address": "0x800c2ee0",
    "address": "0x800C3484",
    "size": 72,
@@ -2079,7 +2079,7 @@
   },
   {
    "name": "FindSoundBlockByNum",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/snddrv.c",
    "us_address": "0x800c2f28",
    "address": "0x800C34CC",
    "size": 72,
@@ -2088,7 +2088,7 @@
   },
   {
    "name": "FindMIDIByID",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/snddrv.c",
    "us_address": "0x800c302c",
    "address": "0x800C35D0",
    "size": 72,
@@ -2097,7 +2097,7 @@
   },
   {
    "name": "FindMIDIDesc",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/snddrv.c",
    "us_address": "0x800c2fa8",
    "address": "0x800C354C",
    "size": 76,
@@ -2106,7 +2106,7 @@
   },
   {
    "name": "EGSGeometry_GetFuzzyDistancePoint2Point",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/egsgeom.c",
    "us_address": "0x800e0364",
    "address": "0x800E0A04",
    "size": 148,
@@ -2115,7 +2115,7 @@
   },
   {
    "name": "MovementGobjUpdateMovement",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/movement.c",
    "us_address": "0x80049690",
    "address": "0x80049CE4",
    "size": 228,
@@ -2124,7 +2124,7 @@
   },
   {
    "name": "MovementBasicInfoUpdateCurrent",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/movement.c",
    "us_address": "0x80048420",
    "address": "0x80048A74",
    "size": 136,
@@ -2133,7 +2133,7 @@
   },
   {
    "name": "EGSDisplayGetHA",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800cb6dc",
    "address": "0x800CBC74",
    "size": 68,
@@ -2143,7 +2143,7 @@
   },
   {
    "name": "InterfaceSetRadarWorldRadius",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/intrface.c",
    "us_address": "0x8003b2a4",
    "address": "0x8003B944",
    "size": 124,
@@ -2157,7 +2157,7 @@
   },
   {
    "name": "EGSDisplayHAGetHipMotionArray",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800cb764",
    "address": "0x800CBCFC",
    "size": 76,
@@ -2167,7 +2167,7 @@
   },
   {
    "name": "EGSDisplayHAStop",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800cb994",
    "address": "0x800CBF2C",
    "size": 160,
@@ -2177,7 +2177,7 @@
   },
   {
    "name": "TextSetWindowColor",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/text.c",
    "us_address": "0x80084dd0",
    "address": "0x8008542C",
    "size": 72,
@@ -2187,7 +2187,7 @@
   },
   {
    "name": "EGSDisplayRegisterInfraredModel",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/egshmd.c",
    "us_address": "0x800d0d90",
    "address": "0x800D133C",
    "size": 12,
@@ -2200,7 +2200,7 @@
   },
   {
    "name": "EGSDisplayRegisterSnifferAnim",
-   "source_path": "src/recovered/text_display_state.c",
+   "source_path": "src/main/egshmd.c",
    "us_address": "0x800d0d9c",
    "address": "0x800D1348",
    "size": 12,
@@ -2213,7 +2213,7 @@
   },
   {
    "name": "GsInitCoordinate2",
-   "source_path": "src/recovered/sdk_frame.c",
+   "source_path": "src/main/psyq/libgs.c",
    "us_address": "0x800e90d4",
    "address": "0x800E98E4",
    "size": 112,
@@ -2226,7 +2226,7 @@
   },
   {
    "name": "EGSDeviceCounterInitSystemClock",
-   "source_path": "src/recovered/device_counter.c",
+   "source_path": "src/main/egsdev.c",
    "us_address": "0x800d88fc",
    "address": "0x800D8F9C",
    "size": 52,
@@ -2239,7 +2239,7 @@
   },
   {
    "name": "EGSDisplayPointSourceOn",
-   "source_path": "src/recovered/point_source_control.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800cd630",
    "address": "0x800CDBDC",
    "size": 92,
@@ -2252,7 +2252,7 @@
   },
   {
    "name": "EGSDisplayPointSourceOff",
-   "source_path": "src/recovered/point_source_control.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800cd68c",
    "address": "0x800CDC38",
    "size": 76,
@@ -2265,7 +2265,7 @@
   },
   {
    "name": "EGSDeviceGraphicsGetDrawingEnvironment",
-   "source_path": "src/recovered/device_sdk_wrappers.c",
+   "source_path": "src/main/egsdev.c",
    "us_address": "0x800d8b38",
    "address": "0x800D91D8",
    "size": 20,
@@ -2274,7 +2274,7 @@
   },
   {
    "name": "EGSDeviceCdInit",
-   "source_path": "src/recovered/device_sdk_wrappers.c",
+   "source_path": "src/main/egsdev.c",
    "us_address": "0x800d8b4c",
    "address": "0x800D91EC",
    "size": 48,
@@ -2283,7 +2283,7 @@
   },
   {
    "name": "EGSMath_ValueTan",
-   "source_path": "src/recovered/math_value_tan.c",
+   "source_path": "src/main/egsmath.c",
    "us_address": "0x800d9464",
    "address": "0x800D9B04",
    "size": 100,
@@ -2292,7 +2292,7 @@
   },
   {
    "name": "GetVoiceFromField",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/snddrv.c",
    "us_address": "0x800c3470",
    "address": "0x800C3A14",
    "size": 80,
@@ -2301,7 +2301,7 @@
   },
   {
    "name": "SysSoundIsXAPlaying",
-   "source_path": "src/recovered/upstream_named_reuse.c",
+   "source_path": "src/main/sound.c",
    "us_address": "0x8006c180",
    "address": "0x8006C7DC",
    "size": 32,
@@ -2310,7 +2310,7 @@
   },
   {
    "name": "SysSoundIsXAQueued",
-   "source_path": "src/recovered/sound_xa_queued.c",
+   "source_path": "src/main/sound.c",
    "us_address": "0x8006cb3c",
    "address": "0x8006D198",
    "size": 24,
@@ -2319,7 +2319,7 @@
   },
   {
    "name": "EGSMathINT_SolveLinear3VectorEquationForParameters",
-   "source_path": "src/recovered/math_linear3.c",
+   "source_path": "src/main/egsmath.c",
    "us_address": "0x800db3c4",
    "address": "0x800DBA64",
    "size": 88,
@@ -2328,7 +2328,7 @@
   },
   {
    "name": "EGSMathFIX_ValueSquareRoot",
-   "source_path": "src/recovered/math_square_root.c",
+   "source_path": "src/main/egsmath.c",
    "us_address": "0x800d9374",
    "address": "0x800D9A14",
    "size": 48,
@@ -2337,7 +2337,7 @@
   },
   {
    "name": "EGSMathINT_ValueSquareRoot",
-   "source_path": "src/recovered/math_square_root.c",
+   "source_path": "src/main/egsmath.c",
    "us_address": "0x800d93a4",
    "address": "0x800D9A44",
    "size": 48,
@@ -2346,7 +2346,7 @@
   },
   {
    "name": "EGSMath_ValueArctan",
-   "source_path": "src/recovered/math_trig.c",
+   "source_path": "src/main/egsmath.c",
    "us_address": "0x800d93d4",
    "address": "0x800D9A74",
    "size": 48,
@@ -2355,7 +2355,7 @@
   },
   {
    "name": "EGSMath_ValueSin",
-   "source_path": "src/recovered/math_trig.c",
+   "source_path": "src/main/egsmath.c",
    "us_address": "0x800d9404",
    "address": "0x800D9AA4",
    "size": 48,
@@ -2364,7 +2364,7 @@
   },
   {
    "name": "EGSMath_ValueCos",
-   "source_path": "src/recovered/math_trig.c",
+   "source_path": "src/main/egsmath.c",
    "us_address": "0x800d9434",
    "address": "0x800D9AD4",
    "size": 48,
@@ -2373,7 +2373,7 @@
   },
   {
    "name": "EGSDisplayAddMovie",
-   "source_path": "src/recovered/display_movie.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800c7a58",
    "address": "0x800C7FFC",
    "size": 44,
@@ -2382,7 +2382,7 @@
   },
   {
    "name": "NPCPathDeltaToAction",
-   "source_path": "src/recovered/npc_path_delta.c",
+   "source_path": "src/main/npc.c",
    "us_address": "0x8005B438",
    "address": "0x8005BA8C",
    "size": 76,
@@ -2391,7 +2391,7 @@
   },
   {
    "name": "EGSFrameGetLocalAxes",
-   "source_path": "src/recovered/frame_local_axes.c",
+   "source_path": "src/main/egsframe.c",
    "us_address": "0x800dcbbc",
    "address": "0x800DD25C",
    "size": 176,
@@ -2400,7 +2400,7 @@
   },
   {
    "name": "EGSFrameTransformPoint",
-   "source_path": "src/recovered/frame_transform_point.c",
+   "source_path": "src/main/egsframe.c",
    "us_address": "0x800dd8c0",
    "address": "0x800DDF60",
    "size": 144,
@@ -2409,7 +2409,7 @@
   },
   {
    "name": "EGSFrameTransformVector",
-   "source_path": "src/recovered/frame_transform_vector.c",
+   "source_path": "src/main/egsframe.c",
    "us_address": "0x800dd950",
    "address": "0x800DDFF0",
    "size": 88,
@@ -2418,7 +2418,7 @@
   },
   {
    "name": "EGSCameraGetFrame",
-   "source_path": "src/recovered/display_camera_controls.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800CACC8",
    "address": "0x800CB260",
    "size": 24,
@@ -2427,7 +2427,7 @@
   },
   {
    "name": "EGSDisplaySetAmbientLight",
-   "source_path": "src/recovered/display_camera_controls.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800CD7E8",
    "address": "0x800CDD94",
    "size": 32,
@@ -2436,7 +2436,7 @@
   },
   {
    "name": "CASGetCurrentAnim",
-   "source_path": "src/recovered/character_animation_controls.c",
+   "source_path": "src/main/cas.c",
    "us_address": "0x80028B20",
    "address": "0x800290AC",
    "size": 120,
@@ -2445,7 +2445,7 @@
   },
   {
    "name": "PlayerRightFootCASAnimCB",
-   "source_path": "src/recovered/character_animation_controls.c",
+   "source_path": "src/main/player.c",
    "us_address": "0x80024604",
    "address": "0x80024B90",
    "size": 40,
@@ -2454,7 +2454,7 @@
   },
   {
    "name": "PlayerLeftFootCASAnimCB",
-   "source_path": "src/recovered/character_animation_controls.c",
+   "source_path": "src/main/player.c",
    "us_address": "0x8002462C",
    "address": "0x80024BB8",
    "size": 40,
@@ -2463,7 +2463,7 @@
   },
   {
    "name": "iElectronicStopShockSnd",
-   "source_path": "src/recovered/game_control_callers.c",
+   "source_path": "src/main/object.c",
    "us_address": "0x8002DD98",
    "address": "0x8002E324",
    "size": 36,
@@ -2472,7 +2472,7 @@
   },
   {
    "name": "GSAddAnim",
-   "source_path": "src/recovered/game_control_callers.c",
+   "source_path": "src/main/terrain.c",
    "us_address": "0x80081DBC",
    "address": "0x80082418",
    "size": 100,
@@ -2481,7 +2481,7 @@
   },
   {
    "name": "SniperToggleMode",
-   "source_path": "src/recovered/game_control_callers.c",
+   "source_path": "src/main/sniper.c",
    "us_address": "0x8002FAF8",
    "address": "0x80030084",
    "size": 36,
@@ -2494,7 +2494,7 @@
   },
   {
    "name": "InterfaceRadarTurnOff",
-   "source_path": "src/recovered/game_control_callers.c",
+   "source_path": "src/main/intrface.c",
    "us_address": "0x8003C8C4",
    "address": "0x8003CF64",
    "size": 44,
@@ -2507,7 +2507,7 @@
   },
   {
    "name": "InterfaceRadarTurnOn",
-   "source_path": "src/recovered/game_control_callers.c",
+   "source_path": "src/main/intrface.c",
    "us_address": "0x8003CA38",
    "address": "0x8003D0D8",
    "size": 48,
@@ -2520,7 +2520,7 @@
   },
   {
    "name": "DamageDestroyImmediately",
-   "source_path": "src/recovered/damage_controls.c",
+   "source_path": "src/main/damage.c",
    "us_address": "0x8006A2B8",
    "address": "0x8006A90C",
    "size": 120,
@@ -2533,7 +2533,7 @@
   },
   {
    "name": "PlayerJumpCASAnimCB",
-   "source_path": "src/recovered/character_animation_controls.c",
+   "source_path": "src/main/player.c",
    "us_address": "0x80024C40",
    "address": "0x800251CC",
    "size": 76,
@@ -2542,7 +2542,7 @@
   },
   {
    "name": "JoystickSetDirectionalInputType",
-   "source_path": "src/recovered/joystick.c",
+   "source_path": "src/main/joystick.c",
    "us_address": "0x800396D8",
    "address": "0x80039D78",
    "size": 32,
@@ -2553,7 +2553,7 @@
   },
   {
    "name": "PathSetPositionToPoint",
-   "source_path": "src/recovered/path_point.c",
+   "source_path": "src/main/path.c",
    "us_address": "0x80022AA8",
    "address": "0x80023034",
    "size": 64,
@@ -2564,7 +2564,7 @@
   },
   {
    "name": "SpriteSuperSetXY",
-   "source_path": "src/recovered/multi_sprite.c",
+   "source_path": "src/main/sprite.c",
    "us_address": "0x80039B44",
    "address": "0x8003A1E4",
    "size": 432,
@@ -2575,7 +2575,7 @@
   },
   {
    "name": "CollisionNegateYValues",
-   "source_path": "src/recovered/collision_y.c",
+   "source_path": "src/main/text.c",
    "us_address": "0x80087FE4",
    "address": "0x8008876C",
    "size": 368,
@@ -2589,7 +2589,7 @@
   },
   {
    "name": "SYSGameInit",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/system.c",
    "us_address": "0x80016A58",
    "address": "0x80016FD8",
    "size": 12,
@@ -2601,7 +2601,7 @@
   },
   {
    "name": "SYSCameraInit",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/level.c",
    "us_address": "0x80018008",
    "address": "0x80018594",
    "size": 12,
@@ -2613,7 +2613,7 @@
   },
   {
    "name": "LevelSetEOLCallback",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/level.c",
    "us_address": "0x8001745C",
    "address": "0x800179DC",
    "size": 16,
@@ -2625,7 +2625,7 @@
   },
   {
    "name": "LevelSetObjectiveInstructionsCallback",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/level.c",
    "us_address": "0x8001746C",
    "address": "0x800179EC",
    "size": 16,
@@ -2637,7 +2637,7 @@
   },
   {
    "name": "ObjectSetMovieDoneCallback",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/object.c",
    "us_address": "0x8002A3F4",
    "address": "0x8002A980",
    "size": 16,
@@ -2649,7 +2649,7 @@
   },
   {
    "name": "ObjectSetQuipObjectCallback",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/object.c",
    "us_address": "0x8002D2C8",
    "address": "0x8002D854",
    "size": 16,
@@ -2661,7 +2661,7 @@
   },
   {
    "name": "ObjectSetSpecialObjectCallback",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/object.c",
    "us_address": "0x8002D2D8",
    "address": "0x8002D864",
    "size": 16,
@@ -2673,7 +2673,7 @@
   },
   {
    "name": "ObjectSetSpecialAmbientCallback",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/object.c",
    "us_address": "0x8002D2E8",
    "address": "0x8002D874",
    "size": 16,
@@ -2685,7 +2685,7 @@
   },
   {
    "name": "SYSMovementInit",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/movement.c",
    "us_address": "0x800489EC",
    "address": "0x80049040",
    "size": 12,
@@ -2697,7 +2697,7 @@
   },
   {
    "name": "NPCDebugGetNoDamageFlag",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/npc.c",
    "us_address": "0x8005A688",
    "address": "0x8005ACDC",
    "size": 12,
@@ -2709,7 +2709,7 @@
   },
   {
    "name": "iSndExciteShootCB",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/sound.c",
    "us_address": "0x8006D37C",
    "address": "0x8006D9D8",
    "size": 12,
@@ -2721,7 +2721,7 @@
   },
   {
    "name": "SfListPrependUnique",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/cobj.c",
    "us_address": "0x80073B28",
    "address": "0x80074184",
    "size": 80,
@@ -2729,7 +2729,7 @@
   },
   {
    "name": "SfSelectLinkedEntry",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/sound.c",
    "us_address": "0x8006DA20",
    "address": "0x8006E07C",
    "size": 192,
@@ -2737,7 +2737,7 @@
   },
   {
    "name": "MovementGobjUpdateVelocity",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/movement.c",
    "us_address": "0x800493F0",
    "address": "0x80049A44",
    "size": 672,
@@ -2746,7 +2746,7 @@
   },
   {
    "name": "GameCameraSetAction",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/gamecam.c",
    "us_address": "0x8001C9C8",
    "address": "0x8001CF54",
    "size": 16,
@@ -2755,7 +2755,7 @@
   },
   {
    "name": "InterfaceSetAddLevelSpecificNPCCallback",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/los.c",
    "us_address": "0x8003B020",
    "address": "0x8003B6C0",
    "size": 16,
@@ -2767,7 +2767,7 @@
   },
   {
    "name": "WeaponSetWeaponFiredCallback",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/weapon.c",
    "us_address": "0x80046A54",
    "address": "0x800470A8",
    "size": 16,
@@ -2779,7 +2779,7 @@
   },
   {
    "name": "WeaponSetTaserHitNpcCallback",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/weapon.c",
    "us_address": "0x80046A64",
    "address": "0x800470B8",
    "size": 16,
@@ -2791,7 +2791,7 @@
   },
   {
    "name": "DamageSetDamagedCallback",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/damage.c",
    "us_address": "0x800686E4",
    "address": "0x80068D38",
    "size": 16,
@@ -2803,7 +2803,7 @@
   },
   {
    "name": "SfObjectSetCallback8002D56C",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/object.c",
    "us_address": "0x8002D56C",
    "address": "0x8002DAF8",
    "size": 16,
@@ -2815,7 +2815,7 @@
   },
   {
    "name": "SfObjectSetCallback8002D57C",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/object.c",
    "us_address": "0x8002D57C",
    "address": "0x8002DB08",
    "size": 16,
@@ -2827,7 +2827,7 @@
   },
   {
    "name": "JoystickSetFlightControls",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/joystick.c",
    "us_address": "0x80039708",
    "address": "0x80039DA8",
    "size": 16,
@@ -2836,7 +2836,7 @@
   },
   {
    "name": "CollisionClearFakeFaces",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/text.c",
    "us_address": "0x80087E64",
    "address": "0x800885EC",
    "size": 16,
@@ -2845,7 +2845,7 @@
   },
   {
    "name": "JoystickDeactivate",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/joystick.c",
    "us_address": "0x800354E8",
    "address": "0x80035A70",
    "size": 20,
@@ -2854,7 +2854,7 @@
   },
   {
    "name": "ParticleInitAngle",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/particle.c",
    "us_address": "0x8004C5C8",
    "address": "0x8004CC1C",
    "size": 20,
@@ -2866,7 +2866,7 @@
   },
   {
    "name": "SysSoundGetMasterVolume",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/sound.c",
    "us_address": "0x8006B854",
    "address": "0x8006BEB0",
    "size": 20,
@@ -2876,7 +2876,7 @@
   },
   {
    "name": "WeaponGetDeathAction",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/weapon.c",
    "us_address": "0x80046A3C",
    "address": "0x80047090",
    "size": 24,
@@ -2886,7 +2886,7 @@
   },
   {
    "name": "CollisionDetectorAddToList",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/collision.c",
    "us_address": "0x8006E54C",
    "address": "0x8006EBA8",
    "size": 92,
@@ -2895,7 +2895,7 @@
   },
   {
    "name": "TextSetWindowMini",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/text.c",
    "us_address": "0x80084D70",
    "address": "0x800853CC",
    "size": 96,
@@ -2905,7 +2905,7 @@
   },
   {
    "name": "ParticleInitLifeColor",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/particle.c",
    "us_address": "0x8004C5F0",
    "address": "0x8004CC44",
    "size": 100,
@@ -2918,7 +2918,7 @@
   },
   {
    "name": "LevelGetPathInfo",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/level.c",
    "us_address": "0x80017140",
    "address": "0x800176C0",
    "size": 104,
@@ -2931,7 +2931,7 @@
   },
   {
    "name": "CollisionDetectorRemoveFromList",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/collision.c",
    "us_address": "0x8006E5A8",
    "address": "0x8006EC04",
    "size": 100,
@@ -2940,7 +2940,7 @@
   },
   {
    "name": "ParticleFindGroup",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/particle.c",
    "us_address": "0x8004FCB4",
    "address": "0x80050308",
    "size": 108,
@@ -2953,7 +2953,7 @@
   },
   {
    "name": "ParticleInitEmitterMask",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/particle.c",
    "us_address": "0x8004C38C",
    "address": "0x8004C9E0",
    "size": 136,
@@ -2966,7 +2966,7 @@
   },
   {
    "name": "CASReset",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/cas.c",
    "us_address": "0x80028A98",
    "address": "0x80029024",
    "size": 136,
@@ -2976,7 +2976,7 @@
   },
   {
    "name": "MovementBasicInfoUpdate",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/movement.c",
    "us_address": "0x80048354",
    "address": "0x800489A8",
    "size": 204,
@@ -2985,7 +2985,7 @@
   },
   {
    "name": "TextSetWindowJustification",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/text.c",
    "us_address": "0x80084CC0",
    "address": "0x8008531C",
    "size": 176,
@@ -2995,7 +2995,7 @@
   },
   {
    "name": "MovementGobjGetPosition",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/movement.c",
    "us_address": "0x80048210",
    "address": "0x80048864",
    "size": 168,
@@ -3004,7 +3004,7 @@
   },
   {
    "name": "NPCLosToPCProcess",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/npc.c",
    "us_address": "0x80063A6C",
    "address": "0x800640C0",
    "size": 164,
@@ -3014,7 +3014,7 @@
   },
   {
    "name": "SniperGetTarget",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/sniper.c",
    "us_address": "0x8002FC5C",
    "address": "0x800301E8",
    "size": 188,
@@ -3027,7 +3027,7 @@
   },
   {
    "name": "InterfaceAddBomb",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/intrface.c",
    "us_address": "0x8003CDCC",
    "address": "0x8003D46C",
    "size": 188,
@@ -3037,7 +3037,7 @@
   },
   {
    "name": "GSActivateGameObject",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/terrain.c",
    "us_address": "0x8008187C",
    "address": "0x80081ED8",
    "size": 36,
@@ -3045,7 +3045,7 @@
   },
   {
    "name": "GSDeactivateGameObject",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/terrain.c",
    "us_address": "0x800818A0",
    "address": "0x80081EFC",
    "size": 56,
@@ -3053,7 +3053,7 @@
   },
   {
    "name": "LevelRemoveContactMeiXingMsgForRadio",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/level.c",
    "us_address": "0x80017E60",
    "address": "0x800183EC",
    "size": 68,
@@ -3066,7 +3066,7 @@
   },
   {
    "name": "StreamLock",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/stream.c",
    "us_address": "0x800826C0",
    "address": "0x80082D1C",
    "size": 100,
@@ -3078,7 +3078,7 @@
   },
   {
    "name": "TextRemoveWindow",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/text.c",
    "us_address": "0x80084BD8",
    "address": "0x80085234",
    "size": 88,
@@ -3088,7 +3088,7 @@
   },
   {
    "name": "MovementGobjTranslationInfoReset",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/movement.c",
    "us_address": "0x800484A8",
    "address": "0x80048AFC",
    "size": 64,
@@ -3096,7 +3096,7 @@
   },
   {
    "name": "MovementGobjRotationInfoReset",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/movement.c",
    "us_address": "0x800484E8",
    "address": "0x80048B3C",
    "size": 64,
@@ -3104,7 +3104,7 @@
   },
   {
    "name": "MovementGobjTranslationInfoUpdateCurrent",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/movement.c",
    "us_address": "0x80048528",
    "address": "0x80048B7C",
    "size": 64,
@@ -3112,7 +3112,7 @@
   },
   {
    "name": "WeaponDoFiredCallback",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/weapon.c",
    "us_address": "0x80046550",
    "address": "0x80046BA4",
    "size": 52,
@@ -3124,7 +3124,7 @@
   },
   {
    "name": "MovementGobjRotationInfoUpdateCurrent",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/movement.c",
    "us_address": "0x80048568",
    "address": "0x80048BBC",
    "size": 64,
@@ -3132,7 +3132,7 @@
   },
   {
    "name": "MovementGobjTranslationInfoUpdate",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/movement.c",
    "us_address": "0x800485A8",
    "address": "0x80048BFC",
    "size": 64,
@@ -3140,7 +3140,7 @@
   },
   {
    "name": "MovementGobjRotationInfoUpdate",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/movement.c",
    "us_address": "0x800485E8",
    "address": "0x80048C3C",
    "size": 64,
@@ -3148,7 +3148,7 @@
   },
   {
    "name": "NPCShoot",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/npc.c",
    "us_address": "0x8005B1FC",
    "address": "0x8005B850",
    "size": 60,
@@ -3156,7 +3156,7 @@
   },
   {
    "name": "SysSoundSetMasterVolume",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/sound.c",
    "us_address": "0x8006B824",
    "address": "0x8006BE80",
    "size": 48,
@@ -3166,7 +3166,7 @@
   },
   {
    "name": "CollisionInit",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/sound.c",
    "us_address": "0x8006E064",
    "address": "0x8006E6C0",
    "size": 32,
@@ -3174,7 +3174,7 @@
   },
   {
    "name": "ParticleHitWallChopper",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/particle.c",
    "us_address": "0x800510E4",
    "address": "0x80051738",
    "size": 32,
@@ -3182,7 +3182,7 @@
   },
   {
    "name": "InterfaceCountdownAbort",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/intrface.c",
    "us_address": "0x8004024C",
    "address": "0x800408EC",
    "size": 48,
@@ -3194,7 +3194,7 @@
   },
   {
    "name": "CobjHandleHotBoxXZ",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/cobj.c",
    "us_address": "0x80074D08",
    "address": "0x80075364",
    "size": 76,
@@ -3204,7 +3204,7 @@
   },
   {
    "name": "WindowLOSLoop",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/gtegeo.c",
    "us_address": "0x80077FA0",
    "address": "0x800785FC",
    "size": 56,
@@ -3212,7 +3212,7 @@
   },
   {
    "name": "NPCGetCamera",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/npc.c",
    "us_address": "0x80066EFC",
    "address": "0x80067550",
    "size": 68,
@@ -3220,7 +3220,7 @@
   },
   {
    "name": "InterfaceCountdownPause",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/intrface.c",
    "us_address": "0x8003FE00",
    "address": "0x800404A0",
    "size": 88,
@@ -3233,7 +3233,7 @@
   },
   {
    "name": "iCollisionPhysicsFaceGetFrictionForceValue",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/cobj.c",
    "us_address": "0x80073190",
    "address": "0x800737EC",
    "size": 84,
@@ -3241,7 +3241,7 @@
   },
   {
    "name": "PathObjectIsAtPoint",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/path.c",
    "us_address": "0x80022AE8",
    "address": "0x80023074",
    "size": 132,
@@ -3249,7 +3249,7 @@
   },
   {
    "name": "iDamageShowParticleGlassSpark",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/damage.c",
    "us_address": "0x800677E4",
    "address": "0x80067E38",
    "size": 104,
@@ -3257,7 +3257,7 @@
   },
   {
    "name": "AnimateGobjRequestShotRecoil",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/gtegeo.c",
    "us_address": "0x8007EAA8",
    "address": "0x8007F104",
    "size": 144,
@@ -3267,7 +3267,7 @@
   },
   {
    "name": "LevelLoadHMD",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/level.c",
    "us_address": "0x800171A8",
    "address": "0x80017728",
    "size": 156,
@@ -3279,7 +3279,7 @@
   },
   {
    "name": "iDestroyDirectionSprites",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/intrface.c",
    "us_address": "0x80040E7C",
    "address": "0x8004151C",
    "size": 136,
@@ -3292,7 +3292,7 @@
   },
   {
    "name": "ParticleSparkShowerTime",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/particle.c",
    "us_address": "0x800513AC",
    "address": "0x80051A00",
    "size": 132,
@@ -3301,7 +3301,7 @@
   },
   {
    "name": "NPCRethinkNextPoint",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/npc.c",
    "us_address": "0x80059EC0",
    "address": "0x8005A514",
    "size": 140,
@@ -3309,7 +3309,7 @@
   },
   {
    "name": "InterfacePlaceQuad",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/intrface.c",
    "us_address": "0x8003B138",
    "address": "0x8003B7D8",
    "size": 196,
@@ -3322,7 +3322,7 @@
   },
   {
    "name": "StreamOverlay",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/stream.c",
    "us_address": "0x8008260C",
    "address": "0x80082C68",
    "size": 180,
@@ -3331,7 +3331,7 @@
   },
   {
    "name": "StreamHogBlock",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/stream.c",
    "us_address": "0x800827FC",
    "address": "0x80082E58",
    "size": 168,
@@ -3344,7 +3344,7 @@
   },
   {
    "name": "OpenHogForStreaming",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/stream.c",
    "us_address": "0x800827A4",
    "address": "0x80082E00",
    "size": 88,
@@ -3356,7 +3356,7 @@
   },
   {
    "name": "_LOSGobj2Point",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/los.c",
    "us_address": "0x8003AA50",
    "address": "0x8003B0F0",
    "size": 96,
@@ -3364,7 +3364,7 @@
   },
   {
    "name": "_LOSGobj2Gobj",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/los.c",
    "us_address": "0x8003A9B4",
    "address": "0x8003B054",
    "size": 156,
@@ -3372,7 +3372,7 @@
   },
   {
    "name": "GameCameraSetModeGetBehind",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/gamecam.c",
    "us_address": "0x8001CBD0",
    "address": "0x8001D15C",
    "size": 148,
@@ -3381,7 +3381,7 @@
   },
   {
    "name": "GameCameraSetModeWaist",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/gamecam.c",
    "us_address": "0x8001CE5C",
    "address": "0x8001D3E8",
    "size": 148,
@@ -3390,7 +3390,7 @@
   },
   {
    "name": "GameCameraSetModeHead",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/gamecam.c",
    "us_address": "0x8001CEF0",
    "address": "0x8001D47C",
    "size": 148,
@@ -3399,7 +3399,7 @@
   },
   {
    "name": "MovementGobjLookAtGobj",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/weapon.c",
    "us_address": "0x80047F74",
    "address": "0x800485C8",
    "size": 68,
@@ -3407,7 +3407,7 @@
   },
   {
    "name": "MovementGobjLookAtAnim",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/weapon.c",
    "us_address": "0x80047FB8",
    "address": "0x8004860C",
    "size": 60,
@@ -3415,7 +3415,7 @@
   },
   {
    "name": "InterfaceStartCountdownAfterGameCam",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/intrface.c",
    "us_address": "0x80040154",
    "address": "0x800407F4",
    "size": 76,
@@ -3428,7 +3428,7 @@
   },
   {
    "name": "CopyMsgToSysQueue",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/main.c",
    "us_address": "0x80014F9C",
    "address": "0x8001551C",
    "size": 92,
@@ -3438,7 +3438,7 @@
   },
   {
    "name": "GameCamCheckScriptCamDoneCallback",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/gamecam.c",
    "us_address": "0x800212E4",
    "address": "0x80021870",
    "size": 104,
@@ -3451,7 +3451,7 @@
   },
   {
    "name": "GameSysProcessMoveRequests",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/game.c",
    "us_address": "0x80016E68",
    "address": "0x800173E8",
    "size": 116,
@@ -3464,7 +3464,7 @@
   },
   {
    "name": "NPCRegPCSound",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/npc.c",
    "us_address": "0x80057FEC",
    "address": "0x80058640",
    "size": 112,
@@ -3474,7 +3474,7 @@
   },
   {
    "name": "PlayerChangeSniperWpnCAS",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/player.c",
    "us_address": "0x80027A4C",
    "address": "0x80027FD8",
    "size": 108,
@@ -3483,7 +3483,7 @@
   },
   {
    "name": "iScrimRemoveVRAMScroll",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/gamecam.c",
    "us_address": "0x80021FC4",
    "address": "0x80022550",
    "size": 96,
@@ -3496,7 +3496,7 @@
   },
   {
    "name": "JoystickGobjTeleport_ByXZLookAtPoint",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/joystick.c",
    "us_address": "0x8003966C",
    "address": "0x80039D0C",
    "size": 108,
@@ -3508,7 +3508,7 @@
    "size": 64,
    "target_sha256": "e5226fee361ccf9844d03796174780accf8aafe9f9d8e21e1a70650a52059e04",
    "compiler": "gcc-2.7.2-cdk",
-   "source_path": "src/recovered/egs_ports_b2.c",
+   "source_path": "src/main/egsdisp.c",
    "us_address": "0x800C84B4",
    "address": "0x800C8A58"
   },
@@ -3517,7 +3517,7 @@
    "size": 84,
    "target_sha256": "624216b9feb16d5976c4801d921b25d6ff4d3978da27e3b38de586cf135beaff",
    "compiler": "gcc-2.7.2-cdk",
-   "source_path": "src/recovered/egs_ports_b2.c",
+   "source_path": "src/main/pickup.c",
    "us_address": "0x8008E22C",
    "address": "0x8008E76C"
   },
@@ -3526,7 +3526,7 @@
    "size": 24,
    "target_sha256": "9a1af88376818e4ba1aedb3bd19bb8546ad5ce68b540ac6e10043384b13094e1",
    "compiler": "gcc-2.7.2-psx",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/npc.c",
    "us_address": "0x800658F4",
    "address": "0x80065F48"
   },
@@ -3535,7 +3535,7 @@
    "size": 32,
    "target_sha256": "20b032bc9f0b65745e25afb6d463fa47f3a3af03cad6a65ea0820579805d8629",
    "compiler": "gcc-2.7.2-psx",
-   "source_path": "src/recovered/main_a_retail.c",
+   "source_path": "src/main/sound.c",
    "us_address": "0x8006E0B8",
    "address": "0x8006E714"
   },
@@ -3550,7 +3550,7 @@
     "--dont-force-G0",
     "--absolute-externs=gameObjectsInfo"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/movement.c",
    "us_address": "0x8004AC64"
   },
   {
@@ -3564,7 +3564,7 @@
     "--dont-force-G0",
     "--absolute-externs=SfScrimState,mPMI"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/gamecam.c",
    "us_address": "0x80022120"
   },
   {
@@ -3578,7 +3578,7 @@
     "--dont-force-G0",
     "--absolute-externs=gameObjectsInfo,gPlayerOffset,gCASJoystickGobjID"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/movement.c",
    "us_address": "0x8004B57C"
   },
   {
@@ -3592,7 +3592,7 @@
     "--dont-force-G0",
     "--absolute-externs=gCurrentWeapon,sf_ui_weapon_view,gCamera,gObjPlayer,gSniperCam"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/object.c",
    "us_address": "0x8002F5D8"
   },
   {
@@ -3607,7 +3607,7 @@
     "--absolute-externs=gCurrentWeapon,gCamera,gObjPlayer,gSniperCam,gInterfaceCurrentMode",
     "--absolute-la"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/object.c",
    "us_address": "0x8002F804"
   },
   {
@@ -3620,7 +3620,7 @@
     "-G8",
     "--dont-force-G0"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/level.c",
    "us_address": "0x80017904"
   },
   {
@@ -3633,7 +3633,7 @@
     "-G8",
     "--dont-force-G0"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/level.c",
    "us_address": "0x8001793C"
   },
   {
@@ -3647,7 +3647,7 @@
     "--dont-force-G0",
     "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerFlashlight,SfPickupEmptyUseText,SfHalf_80121758"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/pickup.c",
    "us_address": "0x8008C10C"
   },
   {
@@ -3660,7 +3660,7 @@
     "-G8",
     "--dont-force-G0"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/movement.c",
    "us_address": "0x80048B0C"
   },
   {
@@ -3673,7 +3673,7 @@
     "-G8",
     "--dont-force-G0"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/cas.c",
    "us_address": "0x800284C8"
   },
   {
@@ -3686,7 +3686,7 @@
     "-G8",
     "--dont-force-G0"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/text.c",
    "us_address": "0x8008A0AC"
   },
   {
@@ -3700,7 +3700,7 @@
     "--dont-force-G0",
     "--absolute-externs=gObjPlayer,gCurrentWeapon,gWeaponsAvailable,gWeaponState,gExeTick,gSysInfo,SfSaveGameState,mLevelData"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/save.c",
    "us_address": "0x80092590"
   },
   {
@@ -3714,7 +3714,7 @@
     "--dont-force-G0",
     "--absolute-externs=gObjPlayer,gCurrentWeapon,gWeaponsAvailable,gWeaponState,gameObjectsInfo,gPlayerOffset,gWeaponInfo,SfSaveGameState"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/save.c",
    "us_address": "0x8009268C"
   },
   {
@@ -3728,7 +3728,7 @@
     "--dont-force-G0",
     "--absolute-externs=SfNpcObjectiveState,SfSaveGameState"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/save.c",
    "us_address": "0x80092308"
   },
   {
@@ -3742,7 +3742,7 @@
     "--dont-force-G0",
     "--absolute-externs=SfSaveGameState"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/save.c",
    "us_address": "0x800923E8"
   },
   {
@@ -3756,7 +3756,7 @@
     "--dont-force-G0",
     "--absolute-externs=gPlayerOffset"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/save.c",
    "us_address": "0x800923F8"
   },
   {
@@ -3770,7 +3770,7 @@
     "--dont-force-G0",
     "--absolute-externs=mSOLState,SfSaveGameState"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/save.c",
    "us_address": "0x80092428"
   },
   {
@@ -3784,7 +3784,7 @@
     "--dont-force-G0",
     "--absolute-externs=mLevelData,SfSaveGameState,mSOLState"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/save.c",
    "us_address": "0x800924D0"
   },
   {
@@ -3798,7 +3798,7 @@
     "--dont-force-G0",
     "--absolute-externs=SfHalf_80116858,gVabBlock"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/snddrv.c",
    "us_address": "0x800C3814"
   },
   {
@@ -3812,7 +3812,7 @@
     "--dont-force-G0",
     "--absolute-externs=mGrenadeGobj,npcList,gameObjectsInfo"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/npc.c",
    "us_address": "0x800591FC"
   },
   {
@@ -3826,7 +3826,7 @@
     "--dont-force-G0",
     "--absolute-externs=mShadowPool,mShadowTexture"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/shadow.c",
    "us_address": "0x80093540"
   },
   {
@@ -3839,7 +3839,7 @@
     "-G8",
     "--dont-force-G0"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/hotbox.c",
    "us_address": "0x80083B1C"
   },
   {
@@ -3853,7 +3853,7 @@
     "--dont-force-G0",
     "--absolute-externs=gPlayerOffset,gameObjectsInfo,gameObjectsModelInfo,gExeTick,gSysInfo,gLevData,SfByte_801168D0,SfByte_801168D1"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/sniper.c",
    "us_address": "0x80030FA4"
   },
   {
@@ -3866,7 +3866,7 @@
     "-G8",
     "--dont-force-G0"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/movement.c",
    "us_address": "0x8004A240"
   },
   {
@@ -3880,7 +3880,7 @@
     "--dont-force-G0",
     "--absolute-externs=gExploDir"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/object.c",
    "us_address": "0x8002DE00"
   },
   {
@@ -3893,7 +3893,7 @@
     "-G8",
     "--dont-force-G0"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/object.c",
    "us_address": "0x8002DEB8"
   },
   {
@@ -3907,7 +3907,7 @@
     "--dont-force-G0",
     "--absolute-externs=gameObjectsInfo"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/gtegeo.c",
    "us_address": "0x8007DFD4"
   },
   {
@@ -3921,7 +3921,7 @@
     "--dont-force-G0",
     "--absolute-externs=gObjPlayer,gameObjectsInfo"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/cas.c",
    "us_address": "0x8002A0A4"
   },
   {
@@ -3935,7 +3935,7 @@
     "--dont-force-G0",
     "--absolute-externs=SfByte_80116925"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/object.c",
    "us_address": "0x8002A254"
   },
   {
@@ -3950,7 +3950,7 @@
     "--absolute-externs=SfMovieNameFormat,SfMovieStallName,SfObjectSourceFile,gSniperMode,mSniperCameraIsActive,SfByte_80116925,SfStreamFlags",
     "--absolute-la"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/object.c",
    "us_address": "0x8002A2A0"
   },
   {
@@ -3965,7 +3965,7 @@
     "--absolute-externs=gLevelGameObjCount,gSysInfo,SfParticlePool",
     "--expand-div"
    ],
-   "source_path": "src/recovered/demo_map_matches.c",
+   "source_path": "src/main/particle.c",
    "us_address": "0x8004FD20"
   }
  ],

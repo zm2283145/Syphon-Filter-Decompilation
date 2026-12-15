@@ -1,4 +1,4 @@
-/* Guest twins of the BASEEXT.OVL counterpart routines in src/recovered/overlay_baseext_counterparts.c. */
+/* Guest twins of the BASEEXT.OVL counterpart routines in src/overlays/baseext.c. */
 #include "sf/overlay_baseext.h"
 
 void sf_BaseExtUpdatePhaseVector(void)

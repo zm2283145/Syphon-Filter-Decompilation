@@ -2,8 +2,8 @@
 
   python regional/tools/match_regional.py --verify [--version V ...]
 
-Every row of regional/functions/<VERSION>.json names tracked C under
-src/recovered and the regional address/size/fingerprint it must reproduce.
+Every row of regional/functions/<VERSION>.json names tracked C in its game
+module (src/main or src/overlays) and the regional address/size/fingerprint it must reproduce.
 The same body, headers and compiler profile as the US match are compiled with
 that build's preprocessor switch and linked at the regional address with the
 recorded regional bindings. Any difference fails; nothing is promoted from

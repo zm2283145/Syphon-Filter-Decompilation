@@ -1,4 +1,4 @@
-/* Guest twins of the MOVIE.OVL counterpart routines in src/recovered/overlay_movie_counterparts.c. */
+/* Guest twins of the MOVIE.OVL counterpart routines in src/overlays/movie.c. */
 #include "sf/overlay_movie.h"
 
 /* MOVIE 0x8013D8E8; authored name (header call boundary MovieSetupDecode); prototype static func_80137A98 (decode buffer and slice setup). */

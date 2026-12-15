@@ -1,4 +1,4 @@
-/* Guest twins of the CHOPPER.OVL counterpart routines in src/recovered/overlay_chopper_counterparts.c. */
+/* Guest twins of the CHOPPER.OVL counterpart routines in src/overlays/chopper.c. */
 #include "sf/overlay_chopper.h"
 
 /* CHOPPER 0x80146BBC; authored name; prototype func_8014162C (flashlight on, chopper placed at its start point and aimed at the player). */

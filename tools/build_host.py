@@ -8,6 +8,7 @@ from pathlib import Path
 from host_build_cache import LibraryCache, input_key
 from frame_matrix_profiles import frame_matrix_profile
 from overlay_inventory import load_inventory
+import source_units
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -48,7 +49,7 @@ def overlay_host_entries():
         for entry in bank['functions']:
             if entry['guest_name'] != 'sf_' + entry['name']:
                 raise ValueError('Unexpected overlay guest alias')
-            for key, folder in [('native_source', 'src/recovered'), ('guest_source', 'src/xport')]:
+            for key, folder in [('native_source', 'src/overlays'), ('guest_source', 'src/xport')]:
                 candidate = (ROOT / entry[key]).resolve()
                 if not candidate.is_relative_to((ROOT / folder).resolve()) or not candidate.is_file():
                     raise ValueError('Overlay host source is outside its authored source folder')
@@ -312,23 +313,21 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
                                     value_root_contract=value_root_contract,
                                     trig_caller_contract=trig_caller_contract)
     sources, removed = [], []
-    retail_overlay_sources = {(ROOT / entry['native_source']).resolve()
-                              for entry in overlay_host_entries()}
-    for path in sorted((ROOT / 'src/recovered').glob('*.c')):
-        if prototype and path.resolve() in retail_overlay_sources:
+    # Each compiler unit is rebuilt from its module parts (tools/source_units.py) and compiled whole.
+    # Prototype builds leave out the units that define retail overlay host functions.
+    owners = source_units.function_sources(ROOT)
+    retail_overlay_units = {owners[entry['name']][1] for entry in overlay_host_entries()}
+    (out / 'units').mkdir(exist_ok=True)
+    for stem, text in sorted(source_units.units(ROOT).items()):
+        if prototype and stem in retail_overlay_units:
             continue
-        text = path.read_text()
-        excluded = [f for f in functions(text) if f['name'] in stubbed or f['name'] in HOST_TEST_HOOKS]
-        if excluded:
-            for fn in reversed(excluded):
-                text = text[:fn['start']] + text[fn['end']:]
-                if fn['name'] in stubbed:
-                    removed.append(fn['name'])
-            target = out / path.name
-            write_generated(target, text)
-            sources.append(str(target))
-        else:
-            sources.append(str(path.relative_to(ROOT)))
+        for fn in reversed([f for f in functions(text) if f['name'] in stubbed or f['name'] in HOST_TEST_HOOKS]):
+            text = text[:fn['start']] + text[fn['end']:]
+            if fn['name'] in stubbed:
+                removed.append(fn['name'])
+        target = out / 'units' / (stem + '.c')
+        write_generated(target, text)
+        sources.append(str(target))
     if sorted(removed) != sorted(stubbed):
         raise ValueError('Contract build must replace exactly the selected recovered bodies')
     sources += [str(bridge), 'tools/host_compat/calls.c', 'tools/host_compat/camera_move_calls.c', 'tools/host_compat/camera_frame_calls.c']

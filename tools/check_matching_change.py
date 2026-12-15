@@ -10,19 +10,14 @@ import re
 import subprocess
 import sys
 
-from organize_xport import TOKEN, functions
+from organize_xport import TOKEN
+import source_units
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def call_graph(root):
-    bodies = {}
-    for path in sorted((root / 'src/recovered').glob('*.c')):
-        text = path.read_text()
-        for fn in functions(text):
-            if fn['name'] in bodies:
-                raise ValueError('Duplicate recovered body: '+fn['name'])
-            bodies[fn['name']] = text[fn['start']:fn['end']]
+    bodies = {name: body for name, (_, _, body) in source_units.function_sources(root).items()}
     graph = {}
     for name, body in bodies.items():
         clean = TOKEN.sub(lambda match: ' ' if match.group().startswith(('//', '/*', '"', "'")) else match.group(), body)

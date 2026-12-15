@@ -124,9 +124,14 @@ def parse_trials(matrix, compilers, extras, assembler_flags, inherited_assembler
 
 
 def choose_body(root, name, candidate=None):
-    paths = [Path(candidate).resolve()] if candidate else sorted((root / 'src/recovered').glob('*.c'))
+    if not candidate:
+        import source_units
+        found = source_units.function_sources(root).get(name)
+        if found is None:
+            raise ValueError('Expected exactly one named C body; use --candidate for an unintegrated function')
+        return root / found[0], found[2]
     matches = []
-    for path in paths:
+    for path in [Path(candidate).resolve()]:
         if not path.is_file():
             raise ValueError('Candidate source is not a regular file')
         text = path.read_text()

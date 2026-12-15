@@ -642,7 +642,8 @@ It does not read any executable or original object. GitHub Actions uses this
 route before producing the [ByteMatch artifact](BYTEMATCH.md).
 
 New routines need reviewed original spans and target fingerprints in
-`config/ps1_matching.json`, authored C under `src/recovered/`, and local report
+`config/ps1_matching.json`, authored C in a `src/main/` or `src/overlays/` module (see
+[the source layout](SOURCE_LAYOUT.md)), and local report
 regeneration. Additional external references and globals need independently
 reviewed bindings in the linker configuration.
 
@@ -2329,7 +2330,7 @@ The complete own pinned getter20B and initializer48B are independently named
 by both prototype MAP orders. Their entire68B pair is unique in each
 authenticated actual core; existing configured spans do not overlap it.
 Retail entries are800D8B38/800D8B4C, prototype800D2648/800D265C.
-The native source is`src/recovered/device_sdk_wrappers.c`; guest owners remain
+The native source is`src/main/egsdev.c`; guest owners remain
 the existing batch95 and game_main definitions, not inferred original files.
 
 The getter writes the per-image`GsDRAWENV`ADDRESS to its mandatory fullword
@@ -2395,7 +2396,7 @@ retail800D9464/prototype800D2F7C, complete100B. The whole retail caller has
 one normalized hit in the authenticated actual core. The existing inventory
 already ends this span at800D94C8; no boundaries or source intervals change.
 Complete own pinned`src/game_batch31.c:1675`supplies the algorithm, not a peer
-body or another game's certificate. Native`src/recovered/math_value_tan.c`
+body or another game's certificate. Native`src/main/egsmath.c`
 and the retained guest owner are authored port organization, not recovered
 original physical source placement.
 
@@ -3037,7 +3038,7 @@ The source-only publication has41 paths and adds only three unique callers /
 
 `EGSDisplayAddMovie` reuses the upstream algorithm from `src/game_batch60.c`
 while preserving its existing guest owner in `src/xport/game_batch60.c`.
-The authored native grouping is `src/recovered/display_movie.c`; this path is
+The authored native grouping is `src/main/egsdisp.c`; this path is
 not a recovered original translation unit. The routine reads an unsigned
 halfword at display+6. Mask0x0002 already set returns29 without writing;
 otherwise it sets the mask and returns0. Fullword address/return carriers and
@@ -3087,8 +3088,8 @@ The regional consumer uses published US commit
 `EGSMathFIX_ValueSquareRoot`, `EGSMathINT_ValueSquareRoot`,
 `EGSMath_ValueArctan`, `EGSMath_ValueSin` and `EGSMath_ValueCos` each have
 complete48B ordinary-CDK counterparts in Japan and all five supplied PAL builds.
-The shared source remains `src/recovered/math_square_root.c` and
-`src/recovered/math_trig.c`; no shared C, header, US binding or production
+The shared source remains `src/main/egsmath.c` and
+`src/main/egsmath.c`; no shared C, header, US binding or production
 boundary changes are needed.
 
 Each independently unique240B family contains five genuine JALs at offsets
@@ -3126,7 +3127,7 @@ remote publication remain separate gates.
 ## Independent SF1 HMD-sector caller
 
 `EGSDisplayGetHMDSector` is independently reconstructed in
-`src/recovered/display_get_hmd_sector.c`: US `0x800CF98C`, prototype
+`src/main/egsdisp.c`: US `0x800CF98C`, prototype
 `0x800C9C24`, complete92 bytes in both images. Both prototype MAP lists supply
 the name; whole-native pairing and control-flow closure establish the extent.
 The metadata-only namespace review preserves existing original/emitted holds.

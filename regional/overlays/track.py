@@ -108,7 +108,7 @@ def load_evidence(root, files, versions):
     from overlay_matching import source_body
     if sha((root / baseline['header']).read_bytes()) != baseline['header_sha256']:
         raise ValueError('Bounded overlay context header changed')
-    for kind, symbol, folder in [('native', fn['name'], 'src/recovered'), ('guest', fn['guest_name'], 'src/xport')]:
+    for kind, symbol, folder in [('native', fn['name'], 'src/overlays'), ('guest', fn['guest_name'], 'src/xport')]:
         if sha(source_body(root, fn[kind + '_source'], symbol, folder).encode()) != fn[kind + '_body_sha256']:
             raise ValueError('Bounded overlay source body changed')
     scopes = {}

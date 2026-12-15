@@ -63,7 +63,7 @@ the `core` category; main executable data is the separate `main_data` category.
 Overlay data is partitioned and credited from source by `config/overlay_data.json`
 (see "Overlay data" below).
 Units remain incomplete because this is a partial build. Reconstructed source
-paths point into `src/recovered/`; unknown ranges point at `src/xport/`.
+paths point into `src/main/` or `src/overlays/`; unknown ranges point at `src/xport/`.
 
 The initial report in commit `92f5af1` used twelve real functions and eight
 coarse placeholder ranges, producing a misleading 20-function total and 60%
@@ -649,7 +649,7 @@ allocator ignores. These constraints emit no instructions.
 ## US camera mode application at 0x8001B584
 
 The PS1 implementation of `sub_8001B584` in
-[demo_map_matches.c](../src/recovered/demo_map_matches.c) matches
+[camera.c](../src/main/camera.c) matches
 1,151 instructions through `0x8001C77C`, including all 30 direct calls.
 The 11 switch destinations at `0x80010240` match 44 bytes. The existing
 `unowned_alignment_pad` check verifies the compiler's four zero bytes
@@ -707,7 +707,7 @@ It does not establish runtime equivalence for the port.
 ## US detector contacts at 0x80096A90
 
 The PS1 body of `sub_80096A90` in
-[demo_map_matches.c](../src/recovered/demo_map_matches.c) matches
+[shadow.c](../src/main/shadow.c) matches
 1,298 US instructions including all nine direct calls. The next routine
 `sub_80097ED8` starts at the end of the 5,192-byte range. The compiler's
 eight trailing zero bytes are excluded. The host implementation is

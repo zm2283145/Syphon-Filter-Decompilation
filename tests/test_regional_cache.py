@@ -26,7 +26,7 @@ def test_object_cache_relinks_changed_bindings_and_rechecks_bytes(tmp_path, monk
                    text_size=0x1000, text_sha256='0' * 64, global_pointer='0x80118000',
                    compiler='gcc-2.7.2-cdk', compiler_flags=['-O2'], assembler_version='2.77')
     row = dict(name='Example', address='0x80010000', size=16,
-               source_path='src/recovered/example.c', target_sha256=sha(pointer_return(0x80120000)))
+               source_path='src/main/example.c', target_sha256=sha(pointer_return(0x80120000)))
     ledger = dict(functions=[row], global_symbols=[dict(name='FixtureState', address='0x80120000', size=4)])
     bodies = dict(Example=(row['source_path'], 'extern int FixtureState; int *Example(void) { return &FixtureState; }'))
     monkeypatch.setattr(match_regional, 'ROOT', tmp_path)

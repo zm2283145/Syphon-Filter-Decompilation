@@ -1,4 +1,4 @@
-/* Guest twins of the CATACOMB.OVL counterpart routines in src/recovered/overlay_catacomb_counterparts.c. */
+/* Guest twins of the CATACOMB.OVL counterpart routines in src/overlays/catacomb.c. */
 #include "sf/overlay_catacomb.h"
 
 /* CATACOMB 0x80146978; authored name; posts the door/guard messages for mode 0 or completes objective 0 and posts the second door messages. */

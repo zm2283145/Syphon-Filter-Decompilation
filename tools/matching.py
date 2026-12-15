@@ -102,15 +102,8 @@ def coverage(config):
 
 
 def source_bodies():
-    result = {}
-    for path in sorted((ROOT / 'src/recovered').glob('*.c')):
-        text = path.read_text()
-        for fn in functions(text):
-            name = fn['name']
-            if name in result:
-                raise ValueError(f'Duplicate C function: {name}')
-            result[name] = (relative(path), text[fn['start']:fn['end']])
-    return result
+    import source_units
+    return {name: (module, body) for name, (module, _, body) in source_units.function_sources(ROOT).items()}
 
 
 ASM_FLAGS = ['-march=r3000', '-mabi=32', '-EL', '-no-pad-sections']

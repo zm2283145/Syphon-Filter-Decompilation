@@ -1,4 +1,4 @@
-/* Guest twins of the SUBWAY3.OVL counterpart routines in src/recovered/overlay_subway3_counterparts.c. */
+/* Guest twins of the SUBWAY3.OVL counterpart routines in src/overlays/subway3.c. */
 #include "sf/overlay_subway3.h"
 
 /* SUBWAY3 0x80146948; authored name; retail-only bank, counterpart of SUBWAY prototype func_80141720 (flashlight and train state init). */

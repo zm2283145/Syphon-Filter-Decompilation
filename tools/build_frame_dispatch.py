@@ -25,9 +25,9 @@ EXPECTED = {
 }
 # Root supplies the canonical promoted paths before the execution gate.
 OWNERS = {
-    'EGSFrameGetLocalAxes': ('src/recovered/frame_local_axes.c', 'src/xport/recovered/frame_local_axes.c'),
-    'EGSFrameTransformPoint': ('src/recovered/frame_transform_point.c', 'src/xport/recovered/frame_transform_point.c'),
-    'EGSFrameTransformVector': ('src/recovered/frame_transform_vector.c', 'src/xport/recovered/frame_transform_vector.c'),
+    'EGSFrameGetLocalAxes': ('src/main/egsframe.c', 'src/xport/recovered/frame_local_axes.c'),
+    'EGSFrameTransformPoint': ('src/main/egsframe.c', 'src/xport/recovered/frame_transform_point.c'),
+    'EGSFrameTransformVector': ('src/main/egsframe.c', 'src/xport/recovered/frame_transform_vector.c'),
 }
 PUBLIC_HEADER = 'include/sf/frame_transform.h'
 BODY_SHA256 = {

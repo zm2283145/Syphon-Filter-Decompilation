@@ -61,13 +61,14 @@ See [implementation lineage](../config/upstream_named_reuse.json),
 [source census](UPSTREAM_SOURCE_CENSUS.md). The other raw compiler candidates
 remain separate from verified matching progress.
 
-`src/recovered/` contains newly authored small C reconstructions that can be
+`src/main/` and `src/overlays/` contain newly authored C reconstructions that can be
 tested independently against locally supplied executables. The full port still
 requires upstream's separate xport runtime and an appropriate Windows SDK.
 
 ## Prototype counterpart reference
 
-The prototype-counterpart routines in `src/recovered/counterpart_*.c` are
+The prototype-counterpart routines (the `counterpart_matches` and
+`counterpart_letterbox` compiler units in `src/main/`) are
 reconstructed from the US retail executable, with prototype and demo map names
 used only as naming evidence. MrSapps'
 [UnfilteredSyphon](https://github.com/MrSapps/UnfilteredSyphon) (upstream

@@ -1,4 +1,4 @@
-/* Guest twins of the TITLE.OVL counterpart routines in src/recovered/overlay_title_counterparts.c. */
+/* Guest twins of the TITLE.OVL counterpart routines in src/overlays/title.c. */
 #include "sf/overlay_title_us.h"
 
 #ifdef SF_PS1_MATCHING

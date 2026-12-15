@@ -1,4 +1,4 @@
-/* Guest twins of the WHOUSE.OVL counterpart routines in src/recovered/overlay_whouse_counterparts.c. */
+/* Guest twins of the WHOUSE.OVL counterpart routines in src/overlays/whouse.c. */
 #include "sf/overlay_whouse.h"
 
 #ifdef SF_PS1_MATCHING

@@ -25,7 +25,7 @@ from elf32 import write_text_elf
 @pytest.fixture
 def authored(tmp_path):
     root = tmp_path/'repo'
-    for directory in ['config/progress', 'src/recovered', 'include/sf', 'analysis/retail-1.0/extracted', 'analysis/prototype-1998-11-11/extracted', '.git']:
+    for directory in ['config/progress', 'src/main', 'include/sf', 'analysis/retail-1.0/extracted', 'analysis/prototype-1998-11-11/extracted', '.git']:
         (root/directory).mkdir(parents=True)
     # Independently authored word patterns, not extracted instructions.
     target = struct.pack('<III', 0x11002233, 0x44556677, 0x8899aabb)
@@ -56,7 +56,7 @@ def authored(tmp_path):
     manifest = dict(prototype_exe_sha256=p.sha(prototype), retail_exe_sha256=p.sha(raw),
                     functions=[dict(name='Fixture',retail=hex(address),prototype=hex(address+0x20),size=12)])
     (root/'config/recovered_functions.json').write_text(json.dumps(manifest))
-    (root/'src/recovered/fixture.c').write_text('int Fixture(void) { return 1; }\n')
+    (root/'src/main/fixture.c').write_text('/* SF1 unit: fixture */\nint Fixture(void) { return 1; }\n\n')
     (root/'include/sf/recovered.h').write_bytes(b'/* authored type/header fixture */\n')
     (root/'config/progress/sentinel.json').write_text('{"matched_code":123}\n')
     (root/'.git/index').write_bytes(b'authored index sentinel')
@@ -136,8 +136,8 @@ def test_candidate_and_header_snapshots_do_not_compile_unrelated_functions(autho
     assert 'Other' not in (out/'candidate.c').read_text()
     assert (out/'probe_header.h').read_text()=='/* selected header */'
     assert report['source']['header_sha256']==p.sha(b'/* selected header */')
-    (authored['root']/'src/recovered/duplicate.c').write_text('int Fixture(void) { return 3; }')
-    with pytest.raises(ValueError,match='exactly one'):
+    (authored['root']/'src/main/duplicate.c').write_text('/* SF1 unit: duplicate */\nint Fixture(void) { return 3; }\n\n')
+    with pytest.raises(ValueError,match='defined in both'):
         p.prepare(arguments(),authored['root'])
 
 

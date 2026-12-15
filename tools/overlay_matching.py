@@ -120,7 +120,7 @@ def inline_helpers(root, fn, variant=None):
                 or not IDENTIFIER.fullmatch(h['name']) or h['name'] in seen or h['name'] in (fn['name'], fn['guest_name'])):
             raise ValueError('Invalid overlay inline helper')
         seen.add(h['name'])
-        for kind, symbol, folder in [('native', h['name'], 'src/recovered'), ('guest', 'sf_' + h['name'], 'src/xport')]:
+        for kind, symbol, folder in [('native', h['name'], 'src/overlays'), ('guest', 'sf_' + h['name'], 'src/xport')]:
             _hash(h[kind + '_body_sha256'])
             body = source_body(root, fn.get(kind + '_source'), symbol, folder)
             if not re.match(r'static\s+(?:__inline__|inline)\b', body.lstrip()):
@@ -292,7 +292,7 @@ def _load_matching_with_scopes(config, root, authenticate):
                 tables.append((start, stop))
             for field in ['target_sha256', 'native_body_sha256', 'guest_body_sha256']:
                 _hash(fn.get(field))
-            for variant, symbol, folder in [('native', name, 'src/recovered'), ('guest', guest, 'src/xport')]:
+            for variant, symbol, folder in [('native', name, 'src/overlays'), ('guest', guest, 'src/xport')]:
                 body = source_body(root, fn.get(variant + '_source'), symbol, folder)
                 if digest(body.encode()) != fn[variant + '_body_sha256']:
                     raise ValueError('Tracked overlay ' + variant + ' body changed: ' + name)
@@ -464,7 +464,7 @@ def _compile_variant(config, unit, fn, variant, build, root, tools, use_cache, s
     profile = _profile(config, fn)
     symbol = fn['name'] if variant == 'native' else fn['guest_name']
     path = fn[variant + '_source']
-    body = source_body(root, path, symbol, 'src/recovered' if variant == 'native' else 'src/xport')
+    body = source_body(root, path, symbol, 'src/overlays' if variant == 'native' else 'src/xport')
     directory = build / 'overlay-matching' / unit['id'] / fn['name'] / variant
     directory.mkdir(parents=True, exist_ok=True)
     source, pp, asm, obj, elf, script = [directory / ('function.' + suffix) for suffix in ['c', 'i', 's', 'o', 'elf', 'ld']]

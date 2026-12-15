@@ -1,4 +1,4 @@
-/* Guest twins of the CAVE.OVL counterpart routines in src/recovered/overlay_cave_counterparts.c. */
+/* Guest twins of the CAVE.OVL counterpart routines in src/overlays/cave.c. */
 #include "sf/overlay_cave.h"
 
 #ifdef SF_PS1_MATCHING

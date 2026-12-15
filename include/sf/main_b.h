@@ -104,7 +104,7 @@ int32_t EGSFileClose(uint32_t *file);
 int32_t EGSAnimInitBox(SfAnimDetailOwner *owner, void *box);
 int32_t EGSFrameRevolveYXZ(void *frame, void *reference, void *angles);
 
-/* Reconstructed routines (src/recovered/egs_display_b.c, egs_frame_b.c, sound_b.c). */
+/* Reconstructed routines (src/main/egsdisp.c, egshmd.c, egsframe.c, egsgeom.c, snddrv.c and neighbours). */
 void EGSDisplayBuildTile1(uint32_t *packet, uint32_t color, uint32_t xy);
 void EGSDisplayNoSort(void);
 int32_t EGSDisplayHAStart2(void *a, void *b, int32_t c, int32_t d);

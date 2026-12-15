@@ -1,4 +1,4 @@
-/* Guest twins of the INIT.OVL counterpart routines in src/recovered/overlay_init_counterparts.c. */
+/* Guest twins of the INIT.OVL counterpart routines in src/overlays/init.c. */
 #include "sf/overlay_init.h"
 
 #ifdef SF_PS1_MATCHING

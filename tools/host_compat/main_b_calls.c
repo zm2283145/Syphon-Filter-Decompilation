@@ -275,7 +275,7 @@ void GsSetView2(void *view) { (void)view; main_b_calls++; }
 void GsClearOt(int32_t a, int32_t b, void *ot) { (void)a; (void)b; (void)ot; main_b_calls++; }
 void *EGSMemMalloc(int32_t size) { (void)size; main_b_calls++; return 0; }
 int32_t EGSFileClose(uint32_t *file) { (void)file; main_b_calls++; return 0; }
-/* Host contract for EGSFileStreamPause (0x800DF6EC): the exact retail body in src/recovered/claude_publisher.c is
+/* Host contract for EGSFileStreamPause (0x800DF6EC): the exact retail body in src/main/egsfile.c is
  * PS1-only (it stores three never-written stack bytes into the stream file); the host keeps this counting stub that
  * reports success (0), as the host callers always assumed (sfEGSFileStreamPauseStatus). */
 int32_t EGSFileStreamPause(int32_t pause) { (void)pause; main_b_calls++; return 0; }
@@ -947,7 +947,7 @@ int16_t SfHalf_80116978;
 SfMainBCallback SfWord_80116B04;
 int16_t SfData_80116830[2];
 void sub_8006D408(void) { main_b_calls++; }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/claude_main_r4.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/egsdisp.c). */
 void EGSDisplayRegisterDamage(void * a0, void * a1, void * a2, void * a3, void * a4)
 {
     uint32_t args[5];
@@ -958,7 +958,7 @@ void EGSDisplayRegisterDamage(void * a0, void * a1, void * a2, void * a3, void *
     args[4] = (uint32_t)(uintptr_t)a4;
     (void)sf_draft_call(0x800CCDD0u, 5u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/claude_main_r4.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/camera.c). */
 uint8_t CameraInit(uint8_t *cam, uint8_t *camera, SfOffset4 *position, SfOffset4 *angle, int32_t fov, void *view, uint8_t priority, int32_t a7, uint8_t *mode, uint8_t *params, uint8_t activate, uint8_t display)
 {
     uint32_t args[12];
@@ -976,7 +976,7 @@ uint8_t CameraInit(uint8_t *cam, uint8_t *camera, SfOffset4 *position, SfOffset4
     args[11] = (uint32_t)display;
     return (uint8_t)sf_draft_call(0x80018014u, 12u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/claude_main_r4.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/weapon.c). */
 void WeaponAddAmmo(int32_t a0, int32_t a1)
 {
     uint32_t args[2];
@@ -984,17 +984,17 @@ void WeaponAddAmmo(int32_t a0, int32_t a1)
     args[1] = (uint32_t)(uintptr_t)a1;
     (void)sf_draft_call(0x80045554u, 2u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/claude_main_r4.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/stream.c). */
 void sub_80082724(void)
 {
     (void)sf_draft_call(0x80082724u, 0u, NULL);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/claude_main_r5.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/player.c). */
 void iWeaponShootCB(void)
 {
     (void)sf_draft_call(0x80025C04u, 0u, NULL);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/text.c). */
 int32_t TextAddPersistentString(void * a0, void * a1, int32_t a2, int32_t a3)
 {
     uint32_t args[4];
@@ -1004,7 +1004,7 @@ int32_t TextAddPersistentString(void * a0, void * a1, int32_t a2, int32_t a3)
     args[3] = (uint32_t)(uintptr_t)a3;
     return (int32_t)(uintptr_t)sf_draft_call(0x80085E04u, 4u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/sound.c). */
 int32_t SysPlaySong(int32_t a0, int32_t a1, void * a2, int32_t a3)
 {
     uint32_t args[4];
@@ -1014,14 +1014,14 @@ int32_t SysPlaySong(int32_t a0, int32_t a1, void * a2, int32_t a3)
     args[3] = (uint32_t)(uintptr_t)a3;
     return (int32_t)sf_draft_call(0x8006BC98u, 4u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/strings.c). */
 void StringReplaceContactMeiXingMsg(int32_t a0)
 {
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)a0;
     (void)sf_draft_call(0x8008BCACu, 1u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/particle.c). */
 void ParticleHitWall(void * a0, void * a1, void * a2, uint32_t a3)
 {
     uint32_t args[4];
@@ -1031,19 +1031,19 @@ void ParticleHitWall(void * a0, void * a1, void * a2, uint32_t a3)
     args[3] = (uint32_t)(uintptr_t)a3;
     (void)sf_draft_call(0x80050D1Cu, 4u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/terrain.c). */
 int32_t GSDeleteAnim(uint32_t a0)
 {
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)a0;
     return (int32_t)(uintptr_t)sf_draft_call(0x80081E20u, 1u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/strings.c). */
 uint16_t StringContactMeiXingMsg(void)
 {
     return (uint16_t)(uintptr_t)sf_draft_call(0x8008BBCCu, 0u, 0);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/particle.c). */
 void ParticleFree(void * a0, void * a1, int32_t a2, int32_t a3)
 {
     uint32_t args[4];
@@ -1053,21 +1053,21 @@ void ParticleFree(void * a0, void * a1, int32_t a2, int32_t a3)
     args[3] = (uint32_t)(uintptr_t)a3;
     (void)sf_draft_call(0x8004BEDCu, 4u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/terrain.c). */
 void FlushSectorFromCache(int32_t a0)
 {
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)a0;
     (void)sf_draft_call(0x80081E80u, 1u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/npc.c). */
 int32_t npcRequestKneelRelease(uint8_t *gobj)
 {
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)gobj;
     return (int32_t)sf_draft_call(0x80059108u, 1u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/particle.c). */
 uint8_t * ParticleSparkShower(void * a0, void * a1, void * a2)
 {
     uint32_t args[3];
@@ -1076,7 +1076,7 @@ uint8_t * ParticleSparkShower(void * a0, void * a1, void * a2)
     args[2] = (uint32_t)(uintptr_t)a2;
     return (uint8_t *)(uintptr_t)sf_draft_call(0x8005123Cu, 3u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/sound.c). */
 void SysSoundPlayQueuedXA(int32_t a0, int32_t a1)
 {
     uint32_t args[2];
@@ -1084,7 +1084,7 @@ void SysSoundPlayQueuedXA(int32_t a0, int32_t a1)
     args[1] = (uint32_t)(uintptr_t)a1;
     (void)sf_draft_call(0x8006CA74u, 2u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/npc.c). */
 void NPCSetAwarenessLevel(uint8_t *npc, int32_t level, int32_t mode, int32_t force)
 {
     uint32_t args[4];
@@ -1094,7 +1094,7 @@ void NPCSetAwarenessLevel(uint8_t *npc, int32_t level, int32_t mode, int32_t for
     args[3] = (uint32_t)force;
     (void)sf_draft_call(0x80059FCCu, 4u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/gtegeo.c). */
 void GobjLOSLoop(void * a0, int32_t a1, int32_t a2)
 {
     uint32_t args[3];
@@ -1103,7 +1103,7 @@ void GobjLOSLoop(void * a0, int32_t a1, int32_t a2)
     args[2] = (uint32_t)(uintptr_t)a2;
     (void)sf_draft_call(0x80077FD8u, 3u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/particle.c). */
 int32_t ParticleDamageDelay(int32_t a0, int32_t * a1)
 {
     uint32_t args[2];
@@ -1111,7 +1111,7 @@ int32_t ParticleDamageDelay(int32_t a0, int32_t * a1)
     args[1] = (uint32_t)(uintptr_t)a1;
     return (int32_t)(uintptr_t)sf_draft_call(0x8004CD24u, 2u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/damage.c). */
 void DamageGOBJ(int32_t attacker, int32_t damage, int32_t id, int32_t kind, int32_t type)
 {
     uint32_t args[5];
@@ -1122,7 +1122,7 @@ void DamageGOBJ(int32_t attacker, int32_t damage, int32_t id, int32_t kind, int3
     args[4] = (uint32_t)type;
     (void)sf_draft_call(0x80069CB0u, 5u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/weapon.c). */
 void WeaponDrop(void *weapon, int32_t mode)
 {
     uint32_t args[2];
@@ -1130,7 +1130,7 @@ void WeaponDrop(void *weapon, int32_t mode)
     args[1] = (uint32_t)mode;
     (void)sf_draft_call(0x80045F84u, 2u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/sound.c). */
 void SysSoundQueueXA(int32_t a0, int32_t a1)
 {
     uint32_t args[2];
@@ -1138,7 +1138,7 @@ void SysSoundQueueXA(int32_t a0, int32_t a1)
     args[1] = (uint32_t)(uintptr_t)a1;
     (void)sf_draft_call(0x8006C9D4u, 2u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/gamecam.c). */
 int32_t SfGameCameraModeRequest(uint8_t *enabled, int32_t mode, SfVector3 *position, int32_t extra)
 {
     uint32_t args[4];
@@ -1148,7 +1148,7 @@ int32_t SfGameCameraModeRequest(uint8_t *enabled, int32_t mode, SfVector3 *posit
     args[3] = (uint32_t)extra;
     return (int32_t)sf_draft_call(0x80020990u, 4u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/gamecam.c). */
 void SfGameCameraModeConfigure(SfAddress context, int32_t kind, int32_t a2, int32_t a3, SfVector3 *position, int32_t a5, int32_t option)
 {
     uint32_t args[7];
@@ -1161,14 +1161,14 @@ void SfGameCameraModeConfigure(SfAddress context, int32_t kind, int32_t a2, int3
     args[6] = (uint32_t)option;
     (void)sf_draft_call(0x8001D29Cu, 7u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/intrface.c). */
 void InterfaceAddNPC(int32_t index)
 {
     uint32_t args[1];
     args[0] = (uint32_t)index;
     (void)sf_draft_call(0x8003D000u, 1u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/text.c). */
 uint32_t TextStatusMessage(const char * a0, int32_t a1)
 {
     uint32_t args[2];
@@ -1218,7 +1218,7 @@ int32_t MovementGobjUpdatePosition(uint8_t *gobj, int32_t first, int32_t second)
     args[2] = (uint32_t)second;
     return (int32_t)sf_draft_call(0x80048F3Cu, 3u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/cobj.c). */
 void InitBxv2(void *box, uint8_t *faces, int32_t damage, uint32_t flags)
 {
     uint32_t args[4];
@@ -1228,7 +1228,7 @@ void InitBxv2(void *box, uint8_t *faces, int32_t damage, uint32_t flags)
     args[3] = flags;
     (void)sf_draft_call(0x80076630u, 4u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/target.c). */
 void TargetAcquire(void *gobj, int32_t mode)
 {
     uint32_t args[2];
@@ -1236,7 +1236,7 @@ void TargetAcquire(void *gobj, int32_t mode)
     args[1] = (uint32_t)mode;
     (void)sf_draft_call(0x8003320Cu, 2u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/npc.c). */
 void NPCInitSlot(uint8_t *gobj, int32_t slot)
 {
     uint32_t args[2];
@@ -1244,19 +1244,19 @@ void NPCInitSlot(uint8_t *gobj, int32_t slot)
     args[1] = (uint32_t)slot;
     (void)sf_draft_call(0x800654F4u, 2u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/cobj.c). */
 void sub_80075E80(void)
 {
     (void)sf_draft_call(0x80075E80u, 0u, NULL);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/movement.c). */
 void MovementAddGobj(uint8_t *gobj)
 {
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)gobj;
     (void)sf_draft_call(0x800489F8u, 1u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/demo_map_matches.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/movement.c). */
 void MovementCharacterRelative(int16_t id, void *arg)
 {
     uint32_t args[2];
@@ -1347,7 +1347,7 @@ SF_API void MovementGobjInitCAS(uint8_t *gobj, int32_t a, int32_t b, int32_t c, 
     args[6] = (uint32_t)f;
     (void)sf_draft_call(0x8004A240u, 7u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/claude_main_r6_forced.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/snddrv.c). */
 void SetSoundVol(uint32_t a0, int16_t a1, int16_t a2, int16_t a3, int16_t a4)
 {
     uint32_t args[5];
@@ -1358,14 +1358,14 @@ void SetSoundVol(uint32_t a0, int16_t a1, int16_t a2, int16_t a3, int16_t a4)
     args[4] = (uint32_t)(uintptr_t)a4;
     (void)sf_draft_call(0x800C12E4u, 5u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/claude_main_r9_forced.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/stream.c). */
 void CheckStreamRequests(int32_t wait)
 {
     uint32_t args[1];
     args[0] = (uint32_t)wait;
     (void)sf_draft_call(0x8008294Cu, 1u, args);
 }
-/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/recovered/claude_main_r11_forced.c). */
+/* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/text.c). */
 int32_t TextReplaceString(uint16_t id, char *text)
 {
     uint32_t args[2];
@@ -1373,7 +1373,7 @@ int32_t TextReplaceString(uint16_t id, char *text)
     args[1] = (uint32_t)(uintptr_t)text;
     return (int32_t)sf_draft_call(0x80086EA0u, 2u, args);
 }
-/* Host call boundary for TerrainUpdateActivation (PS1 definition in src/recovered/claude_mainb_r16.c). */
+/* Host call boundary for TerrainUpdateActivation (PS1 definition in src/main/terrain.c). */
 void TerrainUpdateActivation(uint8_t flag)
 {
     uint32_t args[1];

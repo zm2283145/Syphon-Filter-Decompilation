@@ -14,7 +14,7 @@
       "test_kind": "numeric_behavior",
       "matching": false,
       "matching_slot_eligible": false,
-      "native_source": "src/recovered/numeric_behavior.c",
+      "native_source": "src/main/snddrv.c",
       "guest_candidate_source": "tools/host_compat/numeric_guest_candidates.c",
       "portable_compiler_sizes": {
         "gcc-2.7.2-cdk": 112,
@@ -33,7 +33,7 @@
       "test_kind": "numeric_behavior",
       "matching": false,
       "matching_slot_eligible": false,
-      "native_source": "src/recovered/numeric_behavior.c",
+      "native_source": "src/main/psyq/libgte.c",
       "guest_candidate_source": "tools/host_compat/numeric_guest_candidates.c",
       "portable_compiler_sizes": {
         "gcc-2.7.2-cdk": 224,
@@ -52,7 +52,7 @@
       "test_kind": "numeric_behavior",
       "matching": false,
       "matching_slot_eligible": false,
-      "native_source": "src/recovered/square_root0_behavior.c",
+      "native_source": "src/main/psyq/libgte.c",
       "guest_candidate_source": "tools/host_compat/root0_guest_software.c",
       "optional_gte_contract_candidate": "tools/host_compat/root0_guest_gte_contract.c",
       "host_profile_required": "real_root0",
@@ -72,7 +72,7 @@
       "test_kind": "video_callers",
       "matching": false,
       "matching_slot_eligible": false,
-      "native_source": "src/recovered/video_mode.c",
+      "native_source": "src/main/psyq/libetc.c",
       "guest_candidate_source": "src/xport/recovered/video_mode.c",
       "production_guest_enabled": true,
       "portable_compiler_sizes": {
@@ -94,7 +94,7 @@
       "test_kind": "sdk_scalar_callbacks",
       "matching": false,
       "matching_slot_eligible": false,
-      "native_source": "src/recovered/cd_sync_callback.c",
+      "native_source": "src/main/psyq/libcd.c",
       "guest_candidate_source": "src/xport/recovered/cd_sync_callback.c",
       "production_guest_enabled": true,
       "portable_compiler_sizes": {

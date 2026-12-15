@@ -1,4 +1,4 @@
-/* Guest twins of the PARK2.OVL counterpart routines in src/recovered/overlay_park2_counterparts.c. */
+/* Guest twins of the PARK2.OVL counterpart routines in src/overlays/park2.c. */
 #include "sf/overlay_park2.h"
 
 #ifdef SF_PS1_MATCHING

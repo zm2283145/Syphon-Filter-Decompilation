@@ -1,4 +1,4 @@
-/* Guest twins of the MUSEUM2.OVL counterpart routines in src/recovered/overlay_museum2_counterparts.c. */
+/* Guest twins of the MUSEUM2.OVL counterpart routines in src/overlays/museum2.c. */
 #include "sf/overlay_museum2.h"
 
 #ifdef SF_PS1_MATCHING

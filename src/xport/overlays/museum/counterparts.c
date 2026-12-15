@@ -1,4 +1,4 @@
-/* Guest twins of the MUSEUM.OVL counterpart routines in src/recovered/overlay_museum_counterparts.c. */
+/* Guest twins of the MUSEUM.OVL counterpart routines in src/overlays/museum.c. */
 #include "sf/overlay_museum.h"
 
 /* MUSEUM 0x801469F0; authored name; prototype func_80141744 (release the path mover, clear level callbacks, raise the alert). */

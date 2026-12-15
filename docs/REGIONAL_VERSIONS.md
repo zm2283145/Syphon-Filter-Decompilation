@@ -1,6 +1,6 @@
 # Regional matching builds
 
-All versions use the same authored C under `src/recovered/` and belong to
+All versions use the same authored C in `src/main/` and `src/overlays/` and belong to
 [one ByteMatch project](https://bytematch.dev/zm2283145/SyphonFilter-xport).
 Each version has its own executable fingerprint, code scope, entry inventory,
 linker bindings, build ledger, objdiff report and CI artifact. An address shift
@@ -348,8 +348,8 @@ work never stales a regional report and regional work never stales the US one.
 
 - `regional/versions.json`: each build's executable fingerprint, code scope,
   startup GP, preprocessor switch and compiler profile.
-- `regional/functions/<VERSION>.json`: the ledger. Each row names tracked C in
-  `src/recovered`, its US address, the regional address/size/fingerprint and
+- `regional/functions/<VERSION>.json`: the ledger. Each row names the module in
+  `src/main` that holds the tracked C, its US address, the regional address/size/fingerprint and
   optional read-only data slot, plus the regional link bindings decoded from
   relocation pairs. `verified_us_commit` records the US commit the rows were
   verified against; it is advanced each regional round.

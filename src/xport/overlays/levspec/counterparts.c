@@ -1,4 +1,4 @@
-/* Guest twins of the LEVSPEC.OVL counterpart routines in src/recovered/overlay_levspec_counterparts.c. */
+/* Guest twins of the LEVSPEC.OVL counterpart routines in src/overlays/levspec.c. */
 #include "sf/overlay_levspec.h"
 
 /* LEVSPEC 0x80147234; prototype MAP name iChurchInit (prototype 0x80142674); retail adds level 12 movie callbacks and a third objective text. */

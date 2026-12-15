@@ -30,10 +30,10 @@ def save(path, value):
 
 @pytest.fixture
 def fixture(tmp_path):
-    for name in ['src/recovered', 'src/xport', 'include/sf', 'config', 'tools', 'analysis/fixture', 'local/report']:
+    for name in ['src/overlays', 'src/xport', 'include/sf', 'config', 'tools', 'analysis/fixture', 'local/report']:
         (tmp_path / name).mkdir(parents=True, exist_ok=True)
     (tmp_path / 'include/sf/fixture.h').write_text('typedef unsigned int uint32;\n')
-    for kind, folder, name in [('native', 'recovered', 'OverlayLeaf'), ('guest', 'xport', 'sf_OverlayLeaf')]:
+    for kind, folder, name in [('native', 'overlays', 'OverlayLeaf'), ('guest', 'xport', 'sf_OverlayLeaf')]:
         (tmp_path / f'src/{folder}/overlay.c').write_text('#include "sf/fixture.h"\nuint32 ' + name + '(void)\n{\n    return 0;\n}\n')
     for name in ['overlay_matching.py', 'matching.py', 'matching_cache.py', 'elf32.py', 'maspsx_adapter.py']:
         (tmp_path / 'tools' / name).write_text('# Authored metadata fixture, not a compiler\n')
@@ -50,10 +50,10 @@ def fixture(tmp_path):
     (tmp_path / scope['input']).write_bytes(raw)
     save(tmp_path / 'config/overlay_scopes.json', dict(schema_version=1, default_category='core', versions={'Fixture': [scope]}))
     fn = dict(name='OverlayLeaf', guest_name='sf_OverlayLeaf', address='0x80140008', size=8,
-              target_sha256=sha(leaf), native_source='src/recovered/overlay.c', guest_source='src/xport/overlay.c',
+              target_sha256=sha(leaf), native_source='src/overlays/overlay.c', guest_source='src/xport/overlay.c',
               compiler='gcc-2.7.2-cdk', compiler_extra_flags=[], assembler_flags=[], global_symbols=[])
     for kind, symbol in [('native', 'OverlayLeaf'), ('guest', 'sf_OverlayLeaf')]:
-        fn[kind + '_body_sha256'] = sha(om.source_body(tmp_path, fn[kind + '_source'], symbol, 'src/recovered' if kind == 'native' else 'src/xport').encode())
+        fn[kind + '_body_sha256'] = sha(om.source_body(tmp_path, fn[kind + '_source'], symbol, 'src/overlays' if kind == 'native' else 'src/xport').encode())
     unit = dict(id='FIXTURE', input=scope['input'], file_sha256=scope['file_sha256'], load_address='0x80140000',
                 header='include/sf/fixture.h', header_sha256=om.file_hash(tmp_path / 'include/sf/fixture.h'), functions=[fn])
     manifest = dict(schema_version=1, versions={'Fixture': [unit]})
@@ -510,7 +510,7 @@ def test_inline_helpers_must_be_pinned_static_inline_definitions(fixture):
     root, config, manifest, _, _ = fixture
     fn = manifest['versions']['Fixture'][0]['functions'][0]
     helper = {}
-    for kind, folder, name in [('native', 'recovered', 'Helper'), ('guest', 'xport', 'sf_Helper')]:
+    for kind, folder, name in [('native', 'overlays', 'Helper'), ('guest', 'xport', 'sf_Helper')]:
         path = root / f'src/{folder}/overlay.c'
         path.write_text(path.read_text() + 'static inline uint32 ' + name + '(uint32 a)\n{\n    return a + 1;\n}\n')
         helper[kind + '_body_sha256'] = sha(om.source_body(root, fn[kind + '_source'], name, 'src/' + folder).encode())
@@ -527,9 +527,9 @@ def test_inline_helpers_must_be_pinned_static_inline_definitions(fixture):
         with pytest.raises(ValueError, match=reason):
             om.load_matching(config, root)
     # A helper that is not static inline would emit code of its own.
-    path = root / 'src/recovered/overlay.c'
+    path = root / 'src/overlays/overlay.c'
     path.write_text(path.read_text().replace('static inline uint32 Helper(', 'uint32 Helper('))
-    fn['inline_helpers'][0]['native_body_sha256'] = sha(om.source_body(root, fn['native_source'], 'Helper', 'src/recovered').encode())
+    fn['inline_helpers'][0]['native_body_sha256'] = sha(om.source_body(root, fn['native_source'], 'Helper', 'src/overlays').encode())
     save(root / config['overlay_matching_inventory'], manifest)
     with pytest.raises(ValueError, match='static inline'):
         om.load_matching(config, root)

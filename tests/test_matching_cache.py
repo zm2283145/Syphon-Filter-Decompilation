@@ -73,7 +73,7 @@ def test_warm_worker_skips_compiler_but_revalidates_current_target_and_clean_mod
     monkeypatch.setattr(matching, 'ROOT', tmp_path)
     monkeypatch.setattr(matching, 'BUILD', build)
     body = {'value': 'int Example(void) { return 1; }'}
-    monkeypatch.setattr(matching, 'source_bodies', lambda: {'Example': ('src/recovered/example.c', body['value'])})
+    monkeypatch.setattr(matching, 'source_bodies', lambda: {'Example': ('src/main/example.c', body['value'])})
     monkeypatch.setattr(matching, 'source_digest', lambda: 'fixture-source')
     monkeypatch.setattr(matching, 'tool_fingerprints', lambda *args: inputs()['tools'])
     code = b'authored fixture'

@@ -16,7 +16,7 @@ uint32 sub_800D57A4(uint32 fourth_sxy, uint32 primitive_kind)
 }
 
 /* Host-only helper body of sf_InterfaceCountdownUpdate: not a retail entry point (retail 0x8004008C is inside
- * InterfaceCountdownUpdate 0x80040088, matched in src/recovered/main_a_retail.c), so it carries no FUNCTION_MARKER. */
+ * InterfaceCountdownUpdate 0x80040088, matched in src/main/intrface.c), so it carries no FUNCTION_MARKER. */
 uint32 sub_8004008C(uint32 incoming_v0)
 {
     sint32 count, limit;

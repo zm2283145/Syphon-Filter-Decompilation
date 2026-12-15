@@ -12,7 +12,7 @@ System cpp and MIPS binutils must already be installed.
 
 ## Quick comparisons
 
-Compare the named native body from src/recovered with both pinned compilers:
+Compare the named native body from `src/main` or `src/overlays` with both pinned compilers:
 
 ```
 python3 tools/probe_matching.py sub_80018A70

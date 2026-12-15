@@ -5,6 +5,9 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
+import sys
+sys.path.insert(0, str(ROOT / 'tools'))
+import source_units  # noqa: E402
 MANIFEST = json.loads((ROOT / 'config/recovered_functions.json').read_text())
 SLOTS = {r['name']: r for r in json.loads((ROOT / 'config/ps1_matching.json').read_text())['functions']}
 ROWS = [f for f in MANIFEST['functions'] if f.get('test_kind') == 'main_a_retail']
@@ -15,7 +18,7 @@ def test_slot_matches_manifest(row):
     slot = SLOTS[row['name']]
     assert int(slot['address'], 16) == int(row['retail'], 16)
     assert slot['size'] == row['size']
-    source = (ROOT / 'src/recovered/main_a_retail.c').read_text()
+    source = source_units.units(ROOT)['main_a_retail']
     guest = (ROOT / 'src/xport/recovered/main_a_retail.c').read_text()
     assert ' ' + row['name'] + '(' in source and ' sf_' + row['name'] + '(' in guest
 

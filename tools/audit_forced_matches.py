@@ -47,6 +47,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from organize_xport import functions  # noqa: E402
+import source_units  # noqa: E402
 from overlay_inventory import load_inventory  # noqa: E402
 
 ASM_KEYWORD = r'(?:__asm__|__asm|asm)\s*(?:__volatile__|__volatile|volatile)?'
@@ -360,10 +361,10 @@ def asm_macros(text):
             if re.search(r'(?:__asm__|asm)\s*(?:__volatile__|volatile)?\s*\(\s*"[^"]', expand_strings(m.group(0), strings))}
 
 
-def bodies_in(paths):
+def bodies_in(texts):
+    """Map each function to its (body, lead) variants within whole compiler unit texts."""
     found = {}
-    for path in paths:
-        text = path.read_text(encoding='utf-8')
+    for text in texts:
         macros = asm_macros(text)
         strings = string_macros(text)
         previous = 0
@@ -384,7 +385,9 @@ def bodies_in(paths):
 def audit(root=ROOT):
     errors, totals, forced_rows = [], {}, []
     main = json.loads((root / 'config/ps1_matching.json').read_text(encoding='utf-8'))
-    main_bodies = bodies_in(sorted((root / 'src/recovered').glob('*.c')))
+    unit_texts = source_units.units(root)
+    main_bodies = bodies_in(unit_texts[stem] for stem in sorted(unit_texts))
+    unit_of = {name: stem for name, (_, stem, _) in source_units.function_sources(root).items()}
     groups = [('MAIN', row, main_bodies.get(row['name'], [])) for row in main['functions'] if 'asm_source' not in row]
     for row in main['functions']:
         if 'asm_source' in row:
@@ -396,9 +399,11 @@ def audit(root=ROOT):
     for units in overlay['versions'].values():
         for unit in units:
             for row in unit['functions']:
-                src = root / row['native_source']
+                if not (root / row['native_source']).is_file():
+                    errors.append(f"{row['name']}: native_source {row['native_source']} is missing")
+                src = unit_of.get(row['name'])
                 if src not in cache:
-                    cache[src] = bodies_in([src])
+                    cache[src] = bodies_in([unit_texts[src]] if src else [])
                 variants = cache[src].get(row['name'], [])
                 # Row-supplied static inline helpers (inline_helpers) are audited as part of the row.
                 for helper in row.get('inline_helpers', []):
