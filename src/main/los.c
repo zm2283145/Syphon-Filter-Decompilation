@@ -25,12 +25,6 @@ void LOSGetGobjLOSTestPoint(void * gobj_view, void * point)
 /* 0x8003A3C8: _LOSPoint2Point (prototype MAP name). Point-to-point line-of-sight query: builds the segment context (origin, delta, midpoint, radius = half length + 0xF00) in the current gGabeSector, runs the collision walk (sub_80076C58, ignoring the source object when it is the 666 sentinel) and copies the hit flag, position, normal and info back to the request. Retail adds an optional window pass: WindowLOSLoop on the scratchpad stack, the window-hit flag from losWindowCount and a copy of dummyCobjInfo tagged with the first window object. The 16-byte stack slot below the context is unused in retail. gGabeSector is reached absolutely (--absolute-externs). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 int32_t _LOSPoint2Point(void *request)
 {
-    typedef struct SfLosVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfLosVec;
     typedef struct SfLosHitInfo {
         uint32_t obj;
         uint8_t kind;
@@ -43,14 +37,14 @@ int32_t _LOSPoint2Point(void *request)
         uint32_t w10;
     } SfLosHitInfo;
     typedef struct SfLosRequest {
-        SfLosVec *from;
-        SfLosVec *to;
+        SfTransformVector4 *from;
+        SfTransformVector4 *to;
         uint32_t from_obj;
         uint32_t to_obj;
         uint8_t opaque10[12];
         uint8_t *no_hit;
-        SfLosVec *hit_pos;
-        SfLosVec *hit_normal;
+        SfTransformVector4 *hit_pos;
+        SfTransformVector4 *hit_normal;
         SfLosHitInfo *hit_info;
         uint8_t *window_hit;
         SfLosHitInfo *window_info;
@@ -65,17 +59,17 @@ int32_t _LOSPoint2Point(void *request)
         uint32_t target;
         uint8_t first;
         uint8_t pad_a9[3];
-        SfLosVec from;
-        SfLosVec delta;
-        SfLosVec mid;
+        SfTransformVector4 from;
+        SfTransformVector4 delta;
+        SfTransformVector4 mid;
         int32_t radius;
         int32_t length;
         int32_t half_length;
         int32_t nearest;
         uint8_t hit;
         uint8_t pad_ed[3];
-        SfLosVec hit_pos;
-        SfLosVec hit_normal;
+        SfTransformVector4 hit_pos;
+        SfTransformVector4 hit_normal;
         SfLosHitInfo hit_info;
     } SfLosContext;
 #define SF_LOS_HALF(v) ((v) >= 0 ? (v) >> 1 : -(-(v) >> 1))
@@ -92,11 +86,11 @@ int32_t _LOSPoint2Point(void *request)
     extern void sub_80076C58();
     extern void WindowLOSLoop(void *ctx);
     SfLosRequest *r = (SfLosRequest *)request;
-    SfLosVec from;
-    SfLosVec delta;
-    SfLosVec half;
-    SfLosVec mid;
-    SfLosVec unused_view;
+    SfTransformVector4 from;
+    SfTransformVector4 delta;
+    SfTransformVector4 half;
+    SfTransformVector4 mid;
+    SfTransformVector4 unused_view;
     SfLosContext ctx;
     int32_t length;
     int32_t half_length;
@@ -329,12 +323,6 @@ int32_t _LOSGobj2Gobj(void ** los)
    --dont-force-G0. */
 uint8_t _LOSPoint2PointCollide(uint8_t *req)
 {
-    typedef struct SfLosP2PVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfLosP2PVec;
     typedef struct SfLosP2PHit {
         uint32_t obj;
         uint8_t kind;
@@ -347,14 +335,14 @@ uint8_t _LOSPoint2PointCollide(uint8_t *req)
         uint32_t w10;
     } SfLosP2PHit;
     typedef struct SfLosP2PRequest {
-        SfLosP2PVec *from;
-        SfLosP2PVec *to;
+        SfTransformVector4 *from;
+        SfTransformVector4 *to;
         uint32_t from_obj;
         uint32_t to_obj;
         uint8_t opaque10[12];
         uint8_t *no_hit;
-        SfLosP2PVec *hit_pos;
-        SfLosP2PVec *hit_normal;
+        SfTransformVector4 *hit_pos;
+        SfTransformVector4 *hit_normal;
         SfLosP2PHit *hit_info;
     } SfLosP2PRequest;
     typedef struct SfLosP2PContext {
@@ -367,27 +355,27 @@ uint8_t _LOSPoint2PointCollide(uint8_t *req)
         uint32_t target;
         uint8_t first;
         uint8_t pad_a9[3];
-        SfLosP2PVec from;
-        SfLosP2PVec delta;
-        SfLosP2PVec mid;
+        SfTransformVector4 from;
+        SfTransformVector4 delta;
+        SfTransformVector4 mid;
         int32_t radius;
         int32_t length;
         int32_t half_length;
         int32_t nearest;
         uint8_t hit;
         uint8_t pad_ed[3];
-        SfLosP2PVec hit_pos;
-        SfLosP2PVec hit_normal;
+        SfTransformVector4 hit_pos;
+        SfTransformVector4 hit_normal;
         SfLosP2PHit hit_info;
     } SfLosP2PContext;
 #define SF_LOS_P2P_HALF(v) ((v) >= 0 ? (v) >> 1 : -(-(v) >> 1))
     extern int16_t gGabeSector;
     extern void sub_80076C58(SfLosP2PContext *ctx, int32_t mode, int32_t flags);
     SfLosP2PRequest *r = (SfLosP2PRequest *)req;
-    SfLosP2PVec from;
-    SfLosP2PVec delta;
-    SfLosP2PVec half;
-    SfLosP2PVec mid;
+    SfTransformVector4 from;
+    SfTransformVector4 delta;
+    SfTransformVector4 half;
+    SfTransformVector4 mid;
     SfLosP2PContext ctx;
     int32_t length;
     int32_t half_length;

@@ -241,10 +241,9 @@ int32_t EGSAnimGetTransformedZ(SfAnimTransform *anim)
    the default bounding box and links the model animations. */
 int32_t EGSAnimHMDCreate(void *model, int32_t animations, int32_t unused, uint8_t shaded, void **out, int32_t link)
 {
-    typedef struct { int32_t x, y, z, pad; } SfHmdBoxCorner;
     typedef struct {
-        SfHmdBoxCorner min;
-        SfHmdBoxCorner max;
+        SfTransformVector4 min;
+        SfTransformVector4 max;
         uint32_t opaque20[2];
         uint32_t flags;
     } SfHmdMaster;
@@ -271,8 +270,8 @@ int32_t EGSAnimHMDCreate(void *model, int32_t animations, int32_t unused, uint8_
         uint32_t opaque20[2];
         uint32_t word40;
     } SfHmdAnim;
-    extern SfHmdBoxCorner SfHmdDefaultBoxMin;
-    extern SfHmdBoxCorner SfHmdDefaultBoxMax;
+    extern SfTransformVector4 SfHmdDefaultBoxMin;
+    extern SfTransformVector4 SfHmdDefaultBoxMax;
     extern void EGSAnimHMDLink(SfHmdAnim *anim, void *model, int32_t animations, int32_t link);
     SfHmdAnim *anim;
     SfHmdState *hmd;

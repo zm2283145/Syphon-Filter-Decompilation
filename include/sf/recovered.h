@@ -484,6 +484,11 @@ int32_t sf_EGSMathFIXDiv(int32_t dividend,uint32_t divisor_word);
 int abs(int value);
 #endif
 typedef struct SfTransformVector4 { int32_t x, y, z, pad; } SfTransformVector4;
+/* Same layouts as PsyQ libgte VECTOR, SVECTOR and MATRIX. Matched bodies
+ * used to repeat these as block-scope typedefs; a typedef emits no code. */
+typedef struct SfGteVector { int32_t vx, vy, vz, pad; } SfGteVector;
+typedef struct SfGteSVector { int16_t vx, vy, vz, pad; } SfGteSVector;
+typedef struct SfGteMatrix { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfGteMatrix;
 typedef struct SfTransformMatrix { int16_t m[3][3]; int16_t pad; uint32_t t[3]; } SfTransformMatrix;
 uint32_t sf_transform_normalize(SfTransformVector4 *input, SfTransformVector4 *output);
 uint32_t sf_transform_apply_matrix(const SfTransformMatrix *matrix, const SfOffset4 *point, SfOffset4 *output);

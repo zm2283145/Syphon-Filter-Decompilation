@@ -389,11 +389,8 @@ int32_t EGSMath_VectorScaleDownByPowerOf2(const int32_t *input, int32_t shift, i
 #ifdef SF_PS1_MATCHING
 int32_t EGSMathFIX_VectorScaleForMultiplication(int32_t *inPtr, int32_t *outPtr)
 {
-    typedef struct SfVsVec {
-        int32_t vx, vy, vz, pad;
-    } SfVsVec;
-#define in ((SfVsVec *)inPtr)
-#define out ((SfVsVec *)outPtr)
+#define in ((SfGteVector *)inPtr)
+#define out ((SfGteVector *)outPtr)
 #define ABS(x) ((x) >= 0 ? (x) : -(x))
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
     int32_t ax, ay, az, max;

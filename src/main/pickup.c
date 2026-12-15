@@ -63,7 +63,6 @@ void sub_80091D08(void *input)
         uint32_t *event;
         uint16_t *state;
     } SwitchMessage;
-    typedef struct { int32_t x, y, z, pad; } SwitchPosition;
     extern SwitchRecord *sfSwitchRecords __asm__("gameObjectsInfo");
     extern int32_t gPlayerOffset;
     extern void InterfaceAddBomb(int32_t);
@@ -150,7 +149,7 @@ void sub_80091D08(void *input)
     case 39: {
         uint8_t byPlayer = msg->sender == gPlayerOffset;
         uint8_t canUse = byPlayer ? !(object->flags & 0x20) : !(object->state & 0x80);
-        SwitchPosition position;
+        SfTransformVector4 position;
 
         if (!canUse)
             break;
@@ -214,12 +213,6 @@ void sub_80091D08(void *input)
 /* 0x8002C3E8: LIGHTObjDispatch (prototype MAP name; UnfilteredSyphon object.c). Message dispatcher of light objects: flickering lamps 107/111 (message 10 countdown toggles ObjectSetLightState and the detail mesh), falling lamp 109 (damages nearby actives while falling, smokes every fourth tick, and on landing glass, fire, radius damage, camera shake and sounds), collision boxes on activate/deactivate (6/5), shooting and save/restore (20, 21, 26, 41, 42) and death (13). Retail differs from the prototype: landing also smokes and passes the landed flag to ParticleExplosion, activation of 107/111 calls ObjectLightApplyState, and the falling lamp plays/stops songs and calls ObjectSmallFireSndStart/ObjectSmallFireSndStop. The landing test is a GNU C nested inline helper in the matching build (retail inlined it); the explosion direction initializer is the existing .rdata object D_80010F24 (gcc emits it in .rdata, apart from the jump table). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void LIGHTObjDispatch(uint8_t *message)
 {
-    typedef struct SfLtVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfLtVec;
     typedef struct SfLtFrame {
         uint8_t pad00[20];
         int32_t x;
@@ -233,7 +226,7 @@ void LIGHTObjDispatch(uint8_t *message)
         SfLtFrame *frame;
     } SfLtAnim;
     typedef struct SfLtMove {
-        SfLtVec pos;
+        SfTransformVector4 pos;
         uint8_t pad010[16];
         int32_t velX;
         int32_t velY;
@@ -290,14 +283,14 @@ void LIGHTObjDispatch(uint8_t *message)
     extern SfLtInfo *sfLtInfos __asm__("gameObjectsInfo");
     extern SfLtModel *sfLtModels __asm__("gameObjectsModelInfo");
     extern SfLtList *sfLtActivation __asm__("objActivationList");
-    extern const SfLtVec sfLtZeroDir __asm__("D_80010F24");
+    extern const SfTransformVector4 sfLtZeroDir __asm__("D_80010F24");
 #define SF_LT_INFOS sfLtInfos
 #define SF_LT_MODELS sfLtModels
 #define SF_LT_ACTIVATION sfLtActivation
 #define SF_LT_ZERO_DIR sfLtZeroDir
 #else
     extern uint8_t *objActivationList;
-    static const SfLtVec sfLtZeroDir = {0, 0, 0, 0};
+    static const SfTransformVector4 sfLtZeroDir = {0, 0, 0, 0};
 #define SF_LT_INFOS ((SfLtInfo *)(void *)gameObjectsInfo)
 #define SF_LT_MODELS ((SfLtModel *)(void *)gameObjectsModelInfo)
 #define SF_LT_ACTIVATION ((SfLtList *)(void *)objActivationList)
@@ -307,9 +300,9 @@ void LIGHTObjDispatch(uint8_t *message)
     extern uint32_t SfWord_8010C5F8;
     extern int32_t gExploShakeVector[];
     extern void DamageGOBJ(int32_t attacker, int32_t damage, int32_t id, int32_t kind, int32_t type);
-    extern void ParticleGlassPoint(int32_t id, int32_t gobjId, SfLtVec *point);
+    extern void ParticleGlassPoint(int32_t id, int32_t gobjId, SfTransformVector4 *point);
     extern void ParticleFire(int32_t owner, int32_t *position, int32_t radius, uint32_t color, int32_t a4, int32_t a5, int32_t a6);
-    extern int32_t DamageRadius(int32_t id, SfLtVec *pos, int32_t damage, int32_t inner, int32_t outer, int32_t kind, int32_t self);
+    extern int32_t DamageRadius(int32_t id, SfTransformVector4 *pos, int32_t damage, int32_t inner, int32_t outer, int32_t kind, int32_t self);
     extern int32_t SysPlaySong(int32_t channel, int32_t song, void *gobj, int32_t flags);
     extern void ObjectSetLightState(uint8_t *gobj, int32_t on);
     extern void ObjectSmallFireSndStart(uint8_t *obj);
@@ -339,8 +332,8 @@ void LIGHTObjDispatch(uint8_t *message)
 #define SF_LT_MSG ((SfLtMsg *)(void *)message)
     SfLtObj *obj = SF_LT_INFOS[SF_LT_MSG->to].runtime;
     int32_t type = obj->id == 666 ? 666 : SF_LT_MODELS[SF_LT_INFOS[obj->id].type].kind;
-    SfLtVec pos;
-    SfLtVec other;
+    SfTransformVector4 pos;
+    SfTransformVector4 other;
     int32_t dist;
     SfLtList *list;
     int32_t i;
@@ -382,8 +375,8 @@ void LIGHTObjDispatch(uint8_t *message)
                 }
             }
             if ((gExeTick & 3) == (uint32_t)(obj->id & 3) || landed) {
-                SfLtVec at;
-                SfLtVec dir = SF_LT_ZERO_DIR;
+                SfTransformVector4 at;
+                SfTransformVector4 dir = SF_LT_ZERO_DIR;
 
                 at.x = obj->anim->frame->x;
                 at.y = obj->anim->frame->y;
@@ -392,7 +385,7 @@ void LIGHTObjDispatch(uint8_t *message)
                 ParticleExplosion(-1, &at.x, &dir.x, 2048, landed);
             }
             if (landed) {
-                SfLtVec hit;
+                SfTransformVector4 hit;
 
                 if (obj->flags & 2)
                     ObjectSetLightState((uint8_t *)obj, 0);
@@ -492,7 +485,7 @@ void LIGHTObjDispatch(uint8_t *message)
                     obj->flags &= ~8;
                 if (type == 109 && SF_LT_MSG->id != 42) {
                     if (!(obj->flags & 8)) {
-                        SfLtVec at;
+                        SfTransformVector4 at;
 
                         obj->flags |= 8;
                         MovementAddGobj((uint8_t *)obj);
@@ -1227,15 +1220,9 @@ int32_t PickupObjectIsNotMaxed(int32_t object_id)
 /* 0x8008CF34: sub_8008CF34 (retail inventory name). Plays sound 20 on channel 1 at a copy of the player's position. Match-main round 2, reconstructed from the US retail executable. */
 void sub_8008CF34(void)
 {
-    typedef struct SfPsVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfPsVec;
     extern uint8_t *gObjPlayer;
     extern void SysPlaySong(int32_t song, int32_t channel, void *gobj, int32_t *pos);
-    SfPsVec pos = **(SfPsVec **)(gObjPlayer + 12);
+    SfTransformVector4 pos = **(SfTransformVector4 **)(gObjPlayer + 12);
 
     SysPlaySong(1, 20, 0, &pos.x);
 }
@@ -1503,16 +1490,11 @@ int32_t UseKey(void)
 #ifdef SF_PS1_MATCHING
 void KeyDroppedByNPC(uint8_t *npcObj)
 {
-    typedef struct SfKdMatrix {
-        int16_t m[3][3];
-        int16_t pad;
-        int32_t t[3];
-    } SfKdMatrix;
     typedef struct SfKdAnim {
         uint8_t unk00[12];
-        SfKdMatrix *frame;
+        SfGteMatrix *frame;
         uint8_t pad10[8];
-        SfKdMatrix **frames;
+        SfGteMatrix **frames;
     } SfKdAnim;
     typedef struct SfKdMove {
         uint8_t pad000[300];
@@ -1533,7 +1515,7 @@ void KeyDroppedByNPC(uint8_t *npcObj)
     } SfKdObj;
     typedef struct SfKdInfo {
         int32_t type;
-        SfKdMatrix matrix;
+        SfGteMatrix matrix;
         uint8_t pad24[12];
         int32_t refId;
         uint8_t pad34[24];
@@ -1608,12 +1590,6 @@ void iKeyRestore(uint8_t *obj)
 /* 0x8008D990: AUTOPICKUPObjDispatch (prototype and demo MAP name). Auto-pickup key dispatcher: message 10 collects the key when the player is within fuzzy distance 192 (PickupObjectSet/PickupObjectTake via PickupObjectSet/sub_8008CF8C, keycard count, optional key callback) or re-posts itself; 41 lets a dead carrier NPC drop it (KeyDroppedByNPC, demo MAP KeyDroppedByNPC) and saves its packed position (0x7FFF when not placed); 42 restores that position or queues iKeyRestore; 6/5 set and clear the active bit; 2 calls the overlay entry at 0x8014EDBC. The 41-entry jump table at 0x80012D58 is bound with its alignment word. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void AUTOPICKUPObjDispatch(uint8_t *message)
 {
-    typedef struct SfApuVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfApuVec;
     typedef struct SfApuSVec {
         int16_t x;
         int16_t y;
@@ -1678,12 +1654,12 @@ void AUTOPICKUPObjDispatch(uint8_t *message)
 
     switch (msg->id) {
     case 10: {
-        SfApuVec player_pos;
-        SfApuVec key_pos;
+        SfTransformVector4 player_pos;
+        SfTransformVector4 key_pos;
         int32_t dist;
 
         if ((*(uint32_t *)key & 0x62) == 0x42) {
-            player_pos = **(SfApuVec **)(gObjPlayer + 12);
+            player_pos = **(SfTransformVector4 **)(gObjPlayer + 12);
             key_pos.x = key->anim->frame->x;
             key_pos.y = key->anim->frame->y;
             key_pos.z = key->anim->frame->z;
@@ -1707,8 +1683,8 @@ void AUTOPICKUPObjDispatch(uint8_t *message)
     }
     case 41: {
         SfApuSVec saved;
-        SfApuVec pos;
-        SfApuVec up;
+        SfTransformVector4 pos;
+        SfTransformVector4 up;
 
         ref = ((SfApuInfo *)gameObjectsInfo)[key->id].ref;
         if (ref != -1) {
@@ -1931,12 +1907,9 @@ uint32_t IsWideDoor(const uint8_t *gobj)
 /* US retail 0x8008E280: update the pickup's facing flag against the selected actor. */
 void DoorCheckToucherSide(uint8_t *object, int32_t target)
 {
-    typedef struct Vec {
-        int32_t x, y, z, pad;
-    } Vec;
     typedef struct Transform {
         int16_t m[3][3];
-        Vec translation;
+        SfTransformVector4 translation;
     } Transform;
     typedef struct Child {
         uint8_t fields[12];
@@ -1944,7 +1917,7 @@ void DoorCheckToucherSide(uint8_t *object, int32_t target)
     } Child;
     typedef struct Actor {
         uint8_t fields[12];
-        const Vec *position;
+        const SfTransformVector4 *position;
         uint8_t state[18];
         uint8_t kind;
     } Actor;
@@ -1956,7 +1929,7 @@ void DoorCheckToucherSide(uint8_t *object, int32_t target)
     extern const Entry *objects __asm__("gameObjectsInfo");
     extern const Actor *player __asm__("gObjPlayer");
     const Transform *transform = (*(const Child **)(object + 8))->transform;
-    Vec direction, origin, position;
+    SfTransformVector4 direction, origin, position;
     const Actor *actor;
 
     direction.x = transform->m[0][2];
@@ -2122,16 +2095,13 @@ void DoorLiftStart(SfPkGobj *obj, int32_t type)
 /* US retail 0x8008E764: advance pickup paths, rotations, and motion events. */
 void DoorMoveUpdate(uint8_t *object, int32_t event)
 {
-    typedef struct Vec {
-        int32_t x, y, z, pad;
-    } Vec;
     typedef struct Motion {
         uint8_t fields[128];
-        Vec velocity;
+        SfTransformVector4 velocity;
         uint8_t pad144[16];
-        Vec nominal;
+        SfTransformVector4 nominal;
         uint8_t pad176[48];
-        Vec target, accumulated;
+        SfTransformVector4 target, accumulated;
         uint8_t pad256[60];
         int32_t gain;
     } Motion;
@@ -2153,11 +2123,11 @@ void DoorMoveUpdate(uint8_t *object, int32_t event)
     typedef struct PathStatus {
         uint8_t arrived;
     } PathStatus;
-    extern const Vec launchTarget __asm__("SfPickupLaunchTarget");
+    extern const SfTransformVector4 launchTarget __asm__("SfPickupLaunchTarget");
     extern void followPath(Pickup *, void *, int32_t, uint8_t,
                            int32_t, int32_t, uint8_t *) __asm__("PathHandleEx");
     extern uint8_t wideDoor(Pickup *) __asm__("IsWideDoor");
-    extern void rotateFrame(void *, const Vec *) __asm__("EGSFrameRotateLocalYXZ");
+    extern void rotateFrame(void *, const SfTransformVector4 *) __asm__("EGSFrameRotateLocalYXZ");
     extern void movedCue(Pickup *) __asm__("DoorStopMoveSnd");
     extern void stoppedCue(Pickup *) __asm__("DoorStartMoveSnd");
     extern int32_t triggerChain(Pickup *) __asm__("DoorCheckElevatorExit");
@@ -2197,7 +2167,7 @@ void DoorMoveUpdate(uint8_t *object, int32_t event)
         }
         {
             /* Rotation and event 62 share the velocity temporary. */
-            Vec angles, velocity;
+            SfTransformVector4 angles, velocity;
             uint8_t wide, timer;
             int32_t remaining;
             clearBytes(&velocity, 0, sizeof(velocity));
@@ -2274,7 +2244,7 @@ void DoorMoveUpdate(uint8_t *object, int32_t event)
             goto repeat;
         }
         case 62: {
-            Vec nominal;
+            SfTransformVector4 nominal;
             velocity = pickup->motion->velocity;
             finished = 0;
             if ((pickup->timer & 7) == 2) {
@@ -2336,11 +2306,9 @@ repeat:
 #ifdef SF_PS1_MATCHING
 void DOORObjDispatch(void *msgArg)
 {
-    typedef struct SfDoVec { int32_t vx, vy, vz, pad; } SfDoVec;
     typedef struct SfDoMsg { uint16_t id; uint16_t pad02; int32_t from; int32_t to; void *data[2]; } SfDoMsg;
-    typedef struct SfDoFrame { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfDoFrame;
-    typedef struct SfDoAnim { uint8_t unk00[12]; SfDoFrame *frame; } SfDoAnim;
-    typedef struct SfDoMove { uint8_t pad00[128]; SfDoVec rot; uint8_t pad90[96]; SfDoVec unkF0; uint8_t pad100[100]; int32_t point; uint8_t pad168[4]; int32_t dir; } SfDoMove;
+    typedef struct SfDoAnim { uint8_t unk00[12]; SfGteMatrix *frame; } SfDoAnim;
+    typedef struct SfDoMove { uint8_t pad00[128]; SfGteVector rot; uint8_t pad90[96]; SfGteVector unkF0; uint8_t pad100[100]; int32_t point; uint8_t pad168[4]; int32_t dir; } SfDoMove;
     typedef struct SfDoHealth { uint8_t pad00[8]; int16_t health; } SfDoHealth;
     typedef struct SfDoGobj { uint8_t flags0; uint8_t flags1; int16_t id; uint8_t pad04[4]; SfDoAnim *anim; SfDoMove *move; uint8_t pad10[8]; SfDoHealth *healthInfo; uint8_t pad1C[4]; uint8_t unk20[2]; uint8_t npcState; uint8_t flags23; } SfDoGobj;
     typedef struct SfDoInfo { int32_t modelIndex; uint8_t pad04[44]; int32_t refId; SfDoGobj *runtime; uint8_t pad38[20]; } SfDoInfo;
@@ -2358,7 +2326,7 @@ void DOORObjDispatch(void *msgArg)
     extern void sfDoRemoveBullet_(SfDoGobj *g) __asm__("CobjRemoveBulletCollisionBoxGobj");
     extern void sfDoRemoveBox_(SfDoGobj *g) __asm__("CobjRemoveCollisionBoxGobj");
     extern void sfDoPost_(int32_t msg, int32_t a, int32_t from, int32_t to, int32_t b, int32_t c, int32_t d, int32_t e) __asm__("sub_80015364");
-    extern void sfDoPathGetPoint_(SfDoGobj *g, int32_t i, SfDoVec *out) __asm__("PathGetPoint");
+    extern void sfDoPathGetPoint_(SfDoGobj *g, int32_t i, SfGteVector *out) __asm__("PathGetPoint");
     extern void sfDoPathSet_(SfDoGobj *g, int32_t point) __asm__("PathSetPositionToPoint");
     extern void sfDoShowDetail_(SfDoAnim *anim) __asm__("EGSAnimShowDetailDef");
     extern void sfDoRemoveDamage_(SfDoGobj *g) __asm__("EGSDisplayRemoveDamage");
@@ -2367,15 +2335,15 @@ void DOORObjDispatch(void *msgArg)
     extern void sfDoRemoveUse_(int32_t id) __asm__("PickupRemoveUseMsg");
     extern void sfDoMoveAdd_(SfDoGobj *g) __asm__("MovementAddGobj");
     extern int32_t sfDoPlaySong_(int32_t a, int32_t song, void *g, int32_t d) __asm__("SysPlaySong");
-    extern void sfDoRotateLocal_(SfDoFrame *f, SfDoVec *r) __asm__("EGSFrameRotateLocalYXZ");
-    extern void sfDoSetRotation_(SfDoFrame *f, int32_t a, SfDoVec *r) __asm__("EGSFrameSetRotationYXZ");
+    extern void sfDoRotateLocal_(SfGteMatrix *f, SfGteVector *r) __asm__("EGSFrameRotateLocalYXZ");
+    extern void sfDoSetRotation_(SfGteMatrix *f, int32_t a, SfGteVector *r) __asm__("EGSFrameSetRotationYXZ");
 /* prototype gameobj.h GOBJ_TYPE, as-is */
 #define SF_DO_TYPE(id) ((id) != 0x29A ? sfDoModelInfo_[sfDoInfo_[id].modelIndex].type : 0x29A)
 #define msg ((SfDoMsg *)msgArg)
-    SfDoVec p0;
-    SfDoVec p1;
-    SfDoVec rot;
-    SfDoVec pos;
+    SfGteVector p0;
+    SfGteVector p1;
+    SfGteVector rot;
+    SfGteVector pos;
     SfDoGobj *door = sfDoInfo_[msg->to].runtime;
     int32_t type = SF_DO_TYPE(door->id);
     int32_t ref;
@@ -2747,7 +2715,6 @@ void ELEVATORObjDispatch(uint8_t *message)
     typedef struct SfElMsg { uint16_t id; uint8_t pad_02[2]; int32_t from; int32_t to; void *data0; void *data1; } SfElMsg;
     typedef struct SfElRecord { int32_t model; uint8_t pad_04[48]; SfElGobj *runtime; uint8_t pad_38[20]; } SfElRecord;
     typedef struct SfElModel { int16_t type; uint8_t pad_02[18]; } SfElModel;
-    typedef struct SfElPos { int32_t x, y, z, pad; } SfElPos;
     extern SfLevelObjectRecord76 *gameObjectsInfo;
     extern SfLevelModelRecord20 *gameObjectsModelInfo;
     extern uint32_t gExeTick;
@@ -2763,8 +2730,8 @@ void ELEVATORObjDispatch(uint8_t *message)
 #define SF_EL_RECORD(i) (&((SfElRecord *)(void *)gameObjectsInfo)[i])
 #define SF_EL_TYPE(i) ((i) != 666 ? ((SfElModel *)(void *)gameObjectsModelInfo)[SF_EL_RECORD(i)->model].type : 666)
 #define msg ((SfElMsg *)message)
-    SfElPos pos;
-    SfElPos rider;
+    SfTransformVector4 pos;
+    SfTransformVector4 rider;
     SfElGobj *lift;
     SfElGobj *other;
     SfElMove *move;
@@ -2959,12 +2926,6 @@ int32_t PickupCheckWeaponUseArea(void)
    (41) and restore (42) of the switch state, and overlay setup (2). */
 void SWITCHObjDispatch(uint8_t *message)
 {
-    typedef struct SfSwVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfSwVec;
     typedef struct SfSwFrame {
         uint8_t pad00[20];
         int32_t x;
@@ -3046,7 +3007,7 @@ void SWITCHObjDispatch(uint8_t *message)
 #define SF_SW_PLAYER gPlayerOffset
 #endif
 #define SF_SW_MSG ((SfSwMsg *)(void *)message)
-    SfSwVec pos;
+    SfTransformVector4 pos;
     SfSwObj *sw = SF_SW_INFOS[SF_SW_MSG->to].runtime;
     int16_t type = sw->id == 666 ? 666 : SF_SW_MODELS[SF_SW_INFOS[sw->id].type].kind;
     SfSwObj *other;
@@ -3252,12 +3213,6 @@ void SWITCHObjDispatch(uint8_t *message)
    restore (42) of flags and height, and overlay setup (2). */
 void INTERACTObjDispatch(uint8_t *message)
 {
-    typedef struct SfIaVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfIaVec;
     typedef struct SfIaFrame {
         uint8_t pad00[20];
         int32_t x;
@@ -3274,7 +3229,7 @@ void INTERACTObjDispatch(uint8_t *message)
     } SfIaAnim;
     typedef struct SfIaMove {
         uint8_t pad000[268];
-        SfIaVec pos;
+        SfTransformVector4 pos;
         uint8_t pad11c[72];
         int32_t pathPoint;
         uint8_t pad168[4];
@@ -3339,8 +3294,8 @@ void INTERACTObjDispatch(uint8_t *message)
 #define SF_IA_PLAYER_OBJ ((SfIaObj *)(void *)gObjPlayer)
 #endif
 #define SF_IA_MSG ((SfIaMsg *)(void *)message)
-    SfIaVec pos;
-    SfIaVec other;
+    SfTransformVector4 pos;
+    SfTransformVector4 other;
     SfIaObj *obj = SF_IA_INFOS[SF_IA_MSG->to].runtime;
     int32_t type = obj->id == 666 ? 666 : SF_IA_MODELS[SF_IA_INFOS[obj->id].type].kind;
     const char *text;

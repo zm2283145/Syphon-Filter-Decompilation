@@ -221,12 +221,6 @@ int32_t EGSDeviceUnhang(void)
 /* 0x800D7AEC: EGSDeviceControllerDecodePacket (no MAP symbol; the counterpart list pairs it with EGSDeviceControllerInit, but that routine is at 0x800D7AAC). Static pad-packet decoder called by EGSDeviceControllerPoll for each device slot: copies status, type, active-high buttons and stick bytes, arms the DualShock actuators when the pad reports state 6, derives the digital direction vector from the d-pad bits (cancelling opposing presses), and for analog pad types fills both stick vectors and promotes a stick deflection beyond 96 to a d-pad bit when no d-pad direction is held. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. The bit helpers are GNU nested inline functions on the PS1 build (the repo convention for routines whose helpers retail inlined). */
 void EGSDeviceControllerDecodePacket(void *device, uint8_t *packet, int32_t port)
 {
-    typedef struct SfPadAxis {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfPadAxis;
     typedef struct SfPadState {
         uint8_t status;
         uint8_t type;
@@ -238,7 +232,7 @@ void EGSDeviceControllerDecodePacket(void *device, uint8_t *packet, int32_t port
         uint8_t left_x;
         uint8_t left_y;
         uint8_t pad_a[2];
-        SfPadAxis axis[3];
+        SfTransformVector4 axis[3];
     } SfPadState;
     extern int32_t PadGetState(int32_t port);
     extern int32_t PadInfoMode(int32_t port, int32_t term, int32_t offs);

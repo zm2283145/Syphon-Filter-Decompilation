@@ -612,11 +612,10 @@ void JoystickUpdateButtonPair(uint8_t *inputPtr, uint32_t *pad)
 #ifdef SF_PS1_MATCHING
 void JoystickStickToDirection(void *stick, uint8_t analog, void *direction)
 {
-    typedef struct SfJsV4 { int32_t x, y, z, pad; } SfJsV4;
-    extern void sfJsModulus(SfJsV4 *v, int32_t *len) __asm__("EGSMath_VectorModulus");
-    extern void sfJsNormal(SfJsV4 *in, SfJsV4 *out) __asm__("GTEMath_VectorNormal");
-    SfJsV4 *in = stick;
-    SfJsV4 *out = direction;
+    extern void sfJsModulus(SfTransformVector4 *v, int32_t *len) __asm__("EGSMath_VectorModulus");
+    extern void sfJsNormal(SfTransformVector4 *in, SfTransformVector4 *out) __asm__("GTEMath_VectorNormal");
+    SfTransformVector4 *in = stick;
+    SfTransformVector4 *out = direction;
     int32_t len;
 
     if (analog) {
@@ -849,14 +848,13 @@ void sub_80035F44(uint8_t *camera)
 #ifdef SF_PS1_MATCHING
 void JoystickTransformCameraVector(SfTransformVector4 *local, SfTransformVector4 *world, uint8_t toWorld)
 {
-    typedef struct SfJsVec { int32_t vx, vy, vz, pad; } SfJsVec;
     typedef struct SfJsMatrix { int16_t m[3][3]; int32_t t[3]; } SfJsMatrix;
     typedef struct SfJsDisplay { SfJsMatrix *frame; } SfJsDisplay;
     typedef struct SfJsCamera { SfJsDisplay *display; } SfJsCamera;
     extern SfJsCamera *sfJsCamera __asm__("gCamera");
-    SfJsVec x;
-    SfJsVec y;
-    SfJsVec z;
+    SfGteVector x;
+    SfGteVector y;
+    SfGteVector z;
     SfJsMatrix m;
     int32_t *px;
     int32_t *pz;
@@ -932,20 +930,19 @@ int32_t JoystickUpdateMovement(void *joyArg)
 {
     typedef struct SfJtVec { int32_t x, y, z, w; } SfJtVec;
     typedef struct SfJtRot { int16_t x, y, z, w; } SfJtRot;
-    typedef struct SfJtMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfJtMat;
     typedef struct SfJtStick { uint8_t pad0[16]; SfJtVec unit; int32_t len; } SfJtStick;
     typedef struct SfJtJoy { uint8_t pad0[100]; SfJtStick stick; uint8_t pad136[208]; uint32_t prevAim; uint32_t aim; uint8_t pad352[4]; int32_t lookLock; int32_t mode; uint8_t pad364[16]; int32_t runTicks; } SfJtJoy;
     typedef struct SfJtCtl { uint8_t pad0[8]; SfJtVec input; uint8_t pad24[16]; int32_t speed; uint8_t pad44[16]; int32_t type; } SfJtCtl;
     typedef struct SfJtColl { int32_t mode; } SfJtColl;
     typedef struct SfJtMove { uint8_t pad0[192]; SfJtVec rot; SfJtVec rotStep; uint8_t pad224[180]; uint32_t edge; SfJtCtl *ctl; uint8_t pad412[4]; SfJtColl *coll; } SfJtMove;
-    typedef struct SfJtFrame { uint8_t pad0[12]; SfJtMat *mat; } SfJtFrame;
+    typedef struct SfJtFrame { uint8_t pad0[12]; SfGteMatrix *mat; } SfJtFrame;
     typedef struct SfJtCas { uint32_t flags; uint8_t pad4[4]; uint8_t active; } SfJtCas;
     typedef struct SfJtObj { int16_t pad0; int16_t id; uint8_t pad4[4]; SfJtFrame *anim; SfJtMove *move; SfJtCas *cas; } SfJtObj;
     typedef struct SfJtInfo { uint8_t pad0[52]; SfJtObj *runtime; uint8_t pad56[20]; } SfJtInfo;
     extern SfJtInfo *sfJtInfos __asm__("gameObjectsInfo");
     extern int32_t gCASJoystickGobjID;
     extern const SfJtVec sfJtZero __asm__("SfJoyZeroVector");
-    extern void sfJtRotMatrixYXZ(SfJtRot *r, SfJtMat *m) __asm__("RotMatrixYXZ");
+    extern void sfJtRotMatrixYXZ(SfJtRot *r, SfGteMatrix *m) __asm__("RotMatrixYXZ");
     extern uint8_t sfJtCamMode(int32_t mode) __asm__("GameCameraCheckMode");
     extern uint8_t sfJtNoDir(void) __asm__("JoystickIsDirInputDeactivated");
     extern int32_t sfJtRegister(SfJtObj *gobj, SfJtVec *world, int32_t type) __asm__("MovementGobjRegisterCharacterMovement");
@@ -991,7 +988,7 @@ int32_t JoystickUpdateMovement(void *joyArg)
     }
     {
         SfJtRot r;
-        SfJtMat m;
+        SfGteMatrix m;
 
         r.x = -angle.x;
         r.y = angle.y;
@@ -1698,8 +1695,7 @@ int32_t JoystickUpdateLook(void *controller)
 #ifdef SF_PS1_MATCHING
 void JoystickUpdateAimState(void *joystick)
 {
-    typedef struct SfJaVec { int32_t vx, vy, vz, pad; } SfJaVec;
-    typedef struct SfJaStick { SfJaVec dir; SfJaVec unit; uint8_t pad20[20]; int32_t turn; uint8_t pad38[4]; } SfJaStick;
+    typedef struct SfJaStick { SfGteVector dir; SfGteVector unit; uint8_t pad20[20]; int32_t turn; uint8_t pad38[4]; } SfJaStick;
     typedef struct SfJaJoy { uint8_t pad000[100]; SfJaStick sticks[4]; uint8_t pad154[4]; uint32_t prevAimState; uint32_t aimState; uint8_t pad160[4]; int32_t unk164; int32_t unk168; } SfJaJoy;
     typedef struct SfJaCharMove { uint8_t pad00[60]; int32_t type; } SfJaCharMove;
     typedef struct SfJaMove { uint8_t pad000[408]; SfJaCharMove *charMove; } SfJaMove;
@@ -1713,7 +1709,7 @@ void JoystickUpdateAimState(void *joystick)
     int32_t still = 0;
     uint32_t state = joy->aimState;
     SfJaGobj *gobj = sfInfo_[sfJoyGobjID_].runtime;
-    SfJaVec v = joy->sticks[3].unit;
+    SfGteVector v = joy->sticks[3].unit;
     int32_t type = gobj->move->charMove->type;
     SfJaStick *aim = &joy->sticks[3];
     int32_t lowY;
@@ -1916,16 +1912,15 @@ done:
 #ifdef SF_PS1_MATCHING
 void JoystickUpdateController(void *joyArg, uint8_t *pad)
 {
-    typedef struct { int32_t vx, vy, vz, pad; } SfJpVec;
     typedef struct { uint32_t xbits; uint32_t zbits; int32_t x; int32_t y; int32_t z; uint8_t pad14[8]; } SfJpDir;
-    typedef struct { SfJpVec dir; SfJpVec unit; int32_t len; int32_t srcX; int32_t srcZ; uint8_t pad2C[16]; } SfJpStick;
+    typedef struct { SfGteVector dir; SfGteVector unit; int32_t len; int32_t srcX; int32_t srcZ; uint8_t pad2C[16]; } SfJpStick;
     typedef struct { uint8_t pad00[20]; uint8_t downA; uint8_t pad15[3]; int32_t mode; int32_t bitA; uint8_t pad20[64]; SfJpDir *dirs; SfJpStick sticks[4]; } SfJpJoy;
     extern void SfJp_JoystickUpdateButtonPair(void *joy, void *pad) __asm__("JoystickUpdateButtonPair");
     extern void SfJp_JoystickStickToDirection(void *src, int32_t flag, void *dst) __asm__("JoystickStickToDirection");
     extern void SfJp_JoystickUpdateDirSlots(void *joy) __asm__("JoystickUpdateDirSlots");
     extern void SfJp_JoystickReloadDirDefaults(void *joy) __asm__("JoystickReloadDirDefaults");
-    extern void SfJp_EGSMath_VectorModulus(SfJpVec *v, int32_t *len) __asm__("EGSMath_VectorModulus");
-    extern void SfJp_GTEMath_VectorNormal(SfJpVec *v, SfJpVec *out) __asm__("GTEMath_VectorNormal");
+    extern void SfJp_EGSMath_VectorModulus(SfGteVector *v, int32_t *len) __asm__("EGSMath_VectorModulus");
+    extern void SfJp_GTEMath_VectorNormal(SfGteVector *v, SfGteVector *out) __asm__("GTEMath_VectorNormal");
     extern void SfJp_JoystickUpdateInputState(void *joy) __asm__("JoystickUpdateInputState");
     extern void SfJp_sub_80035F44(void *joy) __asm__("sub_80035F44");
     extern void SfJp_JoystickUpdateAimState(void *joy) __asm__("JoystickUpdateAimState");

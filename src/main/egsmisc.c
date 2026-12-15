@@ -189,18 +189,15 @@ int32_t EGSCollideGetTransformedCenterBottom(uint8_t *gobj, uint32_t unused, voi
 /* collideTransformBox (SF2/SF3 SYPHON.MAP name; prototype static, no SIPHON.MAP entry): SF2 collide_transform_box.c. */
 int32_t collideTransformBox(uint8_t *box_, uint8_t *matrix_, uint8_t *out_)
 {
-    typedef struct SfBoxVector {
-        int32_t vx, vy, vz, pad;
-    } SfBoxVector;
     typedef struct SfCollideBox {
-        SfBoxVector min;
-        SfBoxVector max;
+        SfGteVector min;
+        SfGteVector max;
     } SfCollideBox;
     typedef struct SfCollideMatrix16 {
         int16_t m[3][3];
     } SfCollideMatrix16;
     typedef struct SfCollideBoxAxes {
-        SfBoxVector origin;
+        SfGteVector origin;
         int32_t axis[3][4];
     } SfCollideBoxAxes;
 #define box ((SfCollideBox *)box_)

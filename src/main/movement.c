@@ -441,14 +441,13 @@ int32_t MovementRemoveGobj(uint8_t *gobj)
 #ifdef SF_PS1_MATCHING
 int32_t MovementUpdateBodyHeights(void *argument)
 {
-    typedef struct SfHeightVector { int32_t x, y, z, pad; } SfHeightVector;
     typedef struct SfHeightFrame { uint8_t pad00[20]; int32_t x, y, z; } SfHeightFrame;
     typedef struct SfHeightModel { uint8_t pad00[40]; uint32_t flags; } SfHeightModel;
     typedef struct SfHeightAnimation { uint8_t pad00[8]; uint8_t flags; uint8_t pad09[7]; SfHeightModel *model; uint8_t pad14[4]; SfHeightFrame **frames; } SfHeightAnimation;
-    typedef struct SfHeightMove { SfHeightVector position; uint8_t pad10[252]; SfHeightVector lower, upper; } SfHeightMove;
+    typedef struct SfHeightMove { SfTransformVector4 position; uint8_t pad10[252]; SfTransformVector4 lower, upper; } SfHeightMove;
     typedef struct SfHeightObject { uint8_t pad00[8]; SfHeightAnimation *animation; SfHeightMove *move; uint8_t pad10[18]; uint8_t state; } SfHeightObject;
     SfHeightObject *object = (SfHeightObject *)argument;
-    SfHeightVector point;
+    SfTransformVector4 point;
     SfHeightFrame *frame;
     int32_t minimum;
     int32_t maximum;
@@ -558,24 +557,23 @@ void iMovementGobjUpdateExtendedBodyInfo(uint8_t *gobj)
 #ifdef SF_PS1_MATCHING
 int32_t MovementGobjUpdatePosition(uint8_t *gobj, uint8_t translation, uint8_t rotation)
 {
-    typedef struct SfMvVec { int32_t vx, vy, vz, pad; } SfMvVec;
     typedef struct SfMvAxis {
-        SfMvVec pos;
-        SfMvVec delta;
+        SfGteVector pos;
+        SfGteVector delta;
         uint8_t pad20[32];
-        SfMvVec nextPos;
-        SfMvVec nextDelta;
+        SfGteVector nextPos;
+        SfGteVector nextDelta;
         uint8_t pad60[32];
     } SfMvAxis;
     typedef struct SfMvState { SfMvAxis move; SfMvAxis turn; } SfMvState;
-    extern const SfMvVec sfMvZero __asm__("SfVelocityResetTemplate");
+    extern const SfGteVector sfMvZero __asm__("SfVelocityResetTemplate");
     extern int32_t EGSFrameSetRotationYXZ(void *frame, void *reference, void *angles);
 #define SF_MV (*(SfMvState **)(gobj + 12))
 #define SF_FRAME (*(void **)(*(uint8_t **)(gobj + 8) + 12))
     SfMvState *mv = SF_MV;
-    SfMvVec delta;
-    SfMvVec pos;
-    SfMvVec zero = sfMvZero;
+    SfGteVector delta;
+    SfGteVector pos;
+    SfGteVector zero = sfMvZero;
 
     if (translation) {
         pos = mv->move.nextPos;
@@ -1034,12 +1032,11 @@ int32_t MovementGobjGetCharacterMovement(uint8_t *gobj, void *movement, int32_t 
 #ifdef SF_PS1_MATCHING
 int32_t MovementGobjInitCAS(void *actor, int32_t arg1, int32_t arg2, int32_t arg3, int32_t initial00, int32_t initial04, int32_t arg6)
 {
-    typedef struct SfCasVector { int32_t x, y, z, pad; } SfCasVector;
     typedef struct SfCasState {
         int32_t initial00, initial04;
-        SfCasVector input, velocity;
+        SfTransformVector4 input, velocity;
         int32_t word28;
-        SfCasVector vector2C;
+        SfTransformVector4 vector2C;
         int32_t type, previousType;
         uint8_t byte44;
     } SfCasState;
@@ -1247,8 +1244,7 @@ void MovementGobjTeleport_ByXZLookAtPoint(uint8_t *gobj, SfTransformVector4 *pos
 #ifdef SF_PS1_MATCHING
 int32_t MovementCharacterRelative(int16_t id, int32_t arg1)
 {
-    typedef struct SfMcVec { int32_t x, y, z, pad; } SfMcVec;
-    typedef struct SfMcChar { uint8_t pad00[8]; SfMcVec input; uint8_t pad18[36]; int32_t type; } SfMcChar;
+    typedef struct SfMcChar { uint8_t pad00[8]; SfTransformVector4 input; uint8_t pad18[36]; int32_t type; } SfMcChar;
     typedef struct SfMcMove { uint8_t pad00[408]; SfMcChar *charMove; } SfMcMove;
     typedef struct SfMcCas { uint32_t flags; uint8_t pad04[4]; uint8_t active; } SfMcCas;
     typedef struct SfMcObj { uint8_t pad00[2]; int16_t id; uint8_t pad04[8]; SfMcMove *move; SfMcCas *cas; } SfMcObj;
@@ -1257,7 +1253,7 @@ int32_t MovementCharacterRelative(int16_t id, int32_t arg1)
     extern uint8_t sub_8008B164(void *gobj, int32_t edge, uint8_t take);
     SfMcObj *gobj = sfMcInfo[id].runtime;
     SfMcChar *cm;
-    SfMcVec input;
+    SfTransformVector4 input;
 
     if (gobj == 0 || gobj->move == 0 || gobj->move->charMove == 0) {
         return 0;
@@ -1305,12 +1301,11 @@ int32_t MovementCharacterRelative(int16_t id, int32_t arg1)
 #ifdef SF_PS1_MATCHING
 void MovementTurnTowardVelocity(uint8_t *gobj, int32_t *out)
 {
-    typedef struct SfMvVec { int32_t vx, vy, vz, pad; } SfMvVec;
     typedef struct SfMvCharMove {
         int32_t turnSnap;
         int32_t turnRate;
         uint8_t opaque08[16];
-        SfMvVec vel;
+        SfGteVector vel;
         uint8_t opaque28[20];
         int32_t type;
         int32_t prevType;
@@ -1350,8 +1345,8 @@ void MovementTurnTowardVelocity(uint8_t *gobj, int32_t *out)
     SfMvGobj *g = (SfMvGobj *)gobj;
     SfMvInfo *move = g->move;
     SfMvCharMove *cm = move->charMove;
-    SfMvVec angle;
-    SfMvVec d;
+    SfGteVector angle;
+    SfGteVector d;
     int32_t target;
     int32_t step;
     int32_t remain;
@@ -1365,7 +1360,7 @@ void MovementTurnTowardVelocity(uint8_t *gobj, int32_t *out)
         sfMvJoystickTurn(out);
         return;
     }
-    *(SfMvVec *)out = cm->vel;
+    *(SfGteVector *)out = cm->vel;
     if (out[0] == 0 && out[1] == 0 && out[2] == 0) {
         return;
     }
@@ -1417,15 +1412,14 @@ void MovementTurnTowardVelocity(uint8_t *gobj, int32_t *out)
 #ifdef SF_PS1_MATCHING
 void MovementIntegrateVelocity(uint8_t *gobj)
 {
-    typedef struct SfMvVec { int32_t vx, vy, vz, pad; } SfMvVec;
     typedef struct SfMvInfo {
         uint8_t opaque000[32];
-        SfMvVec transVel;
+        SfGteVector transVel;
         uint8_t opaque030[112];
-        SfMvVec rotVel;
+        SfGteVector rotVel;
         uint8_t opaque0b0[16];
-        SfMvVec pos;
-        SfMvVec delta;
+        SfGteVector pos;
+        SfGteVector delta;
         uint8_t opaque0e0[180];
         uint32_t edgeFlags;
     } SfMvInfo;
@@ -1439,7 +1433,7 @@ void MovementIntegrateVelocity(uint8_t *gobj)
         SfMvInfo *move;
         SfMvCas *cas;
     } SfMvGobj;
-    extern void sfMvModulus(SfMvVec *v, int32_t *len) __asm__("EGSMath_VectorModulus");
+    extern void sfMvModulus(SfGteVector *v, int32_t *len) __asm__("EGSMath_VectorModulus");
     auto inline void sfMvClampAbs(int32_t *v, int32_t limit);
     auto inline void sfMvClampAbs(int32_t *v, int32_t limit)
     {
@@ -1454,9 +1448,9 @@ void MovementIntegrateVelocity(uint8_t *gobj)
         }
     }
     SfMvGobj *g = (SfMvGobj *)gobj;
-    SfMvVec angle;
-    SfMvVec add = { 0, 0, 0, 0 };
-    SfMvVec d;
+    SfGteVector angle;
+    SfGteVector add = { 0, 0, 0, 0 };
+    SfGteVector d;
     int32_t speed;
 
     d.vx = g->move->delta.vx >= 0 ? g->move->delta.vx >> 12 : -(-g->move->delta.vx >> 12);
@@ -1486,7 +1480,7 @@ void MovementIntegrateVelocity(uint8_t *gobj)
         d.vy = 0;
         sfMvModulus(&d, &speed);
         if (angle.vz > 0x4FA4F ? speed >= 0x3321 : speed > 0xB320) {
-            SfMvVec rv;
+            SfGteVector rv;
             int32_t bank;
 
             rv = g->move->rotVel;
@@ -1512,8 +1506,7 @@ void MovementIntegrateVelocity(uint8_t *gobj)
 #ifdef SF_PS1_MATCHING
 int32_t MovementWorldRelative(int16_t id, int32_t argument)
 {
-    typedef struct SfMwVec { int32_t x, y, z, pad; } SfMwVec;
-    typedef struct SfMwChar { uint8_t pad00[8]; SfMwVec input; uint8_t pad18[36]; int32_t type, previous_type; } SfMwChar;
+    typedef struct SfMwChar { uint8_t pad00[8]; SfTransformVector4 input; uint8_t pad18[36]; int32_t type, previous_type; } SfMwChar;
     typedef struct SfMwMove { uint8_t pad00[408]; SfMwChar *character; } SfMwMove;
     typedef struct SfMwCas { uint32_t flags, secondary_flags; } SfMwCas;
     typedef struct SfMwObject { uint8_t pad00[2]; int16_t id; uint8_t pad04[8]; SfMwMove *move; SfMwCas *cas; } SfMwObject;
@@ -1521,10 +1514,10 @@ int32_t MovementWorldRelative(int16_t id, int32_t argument)
     extern SfMwInfo *sfMwInfo __asm__("gameObjectsInfo");
     extern int32_t sfMwPlayer __asm__("gPlayerOffset");
     extern int32_t sfMwJoystick __asm__("gCASJoystickGobjID");
-    extern void sfMwTurn(SfMwObject *object, SfMwVec *direction) __asm__("MovementTurnTowardVelocity");
+    extern void sfMwTurn(SfMwObject *object, SfTransformVector4 *direction) __asm__("MovementTurnTowardVelocity");
     SfMwObject *object = sfMwInfo[id].runtime;
     SfMwChar *character;
-    SfMwVec direction;
+    SfTransformVector4 direction;
 
     if (object == 0)
         return 0;

@@ -372,10 +372,9 @@ void SysStopSound(void)
 void sub_8006B90C(int32_t type, int32_t song, int32_t source, int32_t position,
                   int16_t *outVolume, int16_t *outPan)
 {
-    typedef struct { int32_t x, y, z, pad; } Vec;
     typedef struct {
         uint8_t reserved00[20];
-        Vec position;
+        SfTransformVector4 position;
     } Frame;
     typedef struct {
         uint8_t reserved00[12];
@@ -389,7 +388,7 @@ void sub_8006B90C(int32_t type, int32_t song, int32_t source, int32_t position,
     } Object;
     typedef struct {
         uint8_t reserved00[24];
-        Vec position;
+        SfTransformVector4 position;
         uint8_t reserved28[36];
     } ObjectRecord;
     typedef struct { Frame *frame; } DisplayCamera;
@@ -400,14 +399,14 @@ void sub_8006B90C(int32_t type, int32_t song, int32_t source, int32_t position,
     extern int32_t soundHandles[] __asm__("SfSongHandles");
     extern int8_t SfByte_80116022;
     extern int32_t soundVolume(int32_t, int16_t, int32_t) __asm__("GetSoundVol");
-    extern void soundTransform(Vec *, void *, Frame *, Vec *) __asm__("EGSFrameTransformPoint");
+    extern void soundTransform(SfTransformVector4 *, void *, Frame *, SfTransformVector4 *) __asm__("EGSFrameTransformPoint");
     extern int32_t ratan2(int32_t, int32_t);
     Object *object = (Object *)(uintptr_t)source;
-    Vec *fallback = (Vec *)(uintptr_t)position;
+    SfTransformVector4 *fallback = (SfTransformVector4 *)(uintptr_t)position;
     int16_t volume, pan;
 
     if ((object && object->id != gPlayerOffset) || fallback) {
-        Vec listener, point, relative;
+        SfTransformVector4 listener, point, relative;
         int32_t distance, baseVolume, attenuation, angle;
 
         if (object) {
@@ -1722,15 +1721,14 @@ void SfSelectLinkedEntry(const void * actor_view, int32_t mode)
 #ifdef SF_PS1_MATCHING
 int32_t CollisionGobjUpdateDetectorFollow(void *arg)
 {
-    typedef struct SfCdVec { int32_t vx, vy, vz, pad; } SfCdVec;
     typedef struct SfCdDet {
         void *frame;
-        SfCdVec offset;
+        SfGteVector offset;
         uint8_t pad20[40];
-        SfCdVec cur;
+        SfGteVector cur;
         uint8_t pad76[48];
-        SfCdVec next;
-        SfCdVec delta;
+        SfGteVector next;
+        SfGteVector delta;
         uint8_t pad156[216];
         struct SfCdDet *link;
     } SfCdDet;
@@ -1742,21 +1740,21 @@ int32_t CollisionGobjUpdateDetectorFollow(void *arg)
         SfCdDet *anim;
         SfCdDet *push;
     } SfCdInfo;
-    typedef struct SfCdRuntime { SfCdVec pos; uint8_t pad16[400]; SfCdInfo *info; } SfCdRuntime;
+    typedef struct SfCdRuntime { SfGteVector pos; uint8_t pad16[400]; SfCdInfo *info; } SfCdRuntime;
     typedef struct SfCdAnim { uint8_t pad0[12]; void *frame; } SfCdAnim;
     typedef struct SfCdObj { uint8_t pad0[8]; SfCdAnim *anim; SfCdRuntime *rt; } SfCdObj;
-    extern const SfCdVec sfCdZero __asm__("SfCollisionZeroQuad");
-    extern void sfCdTransform(SfCdVec *, void *, void *, SfCdVec *) __asm__("EGSFrameTransformPoint");
-    extern void sfCdUpdateCurrent(SfCdVec *) __asm__("MovementBasicInfoUpdateCurrent");
-    extern void sfCdUpdate(SfCdVec *, SfCdVec *) __asm__("MovementBasicInfoUpdate");
-    extern void sfCdModulus(SfCdVec *, int32_t *) __asm__("EGSMath_VectorModulus");
-    extern void sfCdScale(SfCdVec *, int32_t, SfCdVec *) __asm__("EGSMathINT_VectorScaleToLength");
+    extern const SfGteVector sfCdZero __asm__("SfCollisionZeroQuad");
+    extern void sfCdTransform(SfGteVector *, void *, void *, SfGteVector *) __asm__("EGSFrameTransformPoint");
+    extern void sfCdUpdateCurrent(SfGteVector *) __asm__("MovementBasicInfoUpdateCurrent");
+    extern void sfCdUpdate(SfGteVector *, SfGteVector *) __asm__("MovementBasicInfoUpdate");
+    extern void sfCdModulus(SfGteVector *, int32_t *) __asm__("EGSMath_VectorModulus");
+    extern void sfCdScale(SfGteVector *, int32_t, SfGteVector *) __asm__("EGSMathINT_VectorScaleToLength");
     SfCdObj *obj = (SfCdObj *)arg;
-    SfCdVec pos;
-    SfCdVec off = sfCdZero;
-    SfCdVec world;
-    SfCdVec rel;
-    SfCdVec d;
+    SfGteVector pos;
+    SfGteVector off = sfCdZero;
+    SfGteVector world;
+    SfGteVector rel;
+    SfGteVector d;
     int32_t len;
     SfCdInfo *info;
     SfCdDet *det;
@@ -1820,9 +1818,6 @@ int32_t CollisionGobjUpdateDetectorFollow(void *arg)
 #ifdef SF_PS1_MATCHING
 int32_t CollisionGobjSetHandDetector(uint8_t *gobjPtr, uint8_t attach)
 {
-    typedef struct SfHdVec {
-        int32_t vx, vy, vz, pad;
-    } SfHdVec;
     typedef struct SfHdDet {
         uint8_t pad00[20];
         int32_t height;
@@ -1870,11 +1865,11 @@ int32_t CollisionGobjSetHandDetector(uint8_t *gobjPtr, uint8_t attach)
     extern int8_t *CASGetHipMotion(int16_t id);
     extern uint8_t sfFullRetreat(uint8_t *gobj) __asm__("JoystickGobjIsInFullRetreat");
 #define gobj ((SfHdGobj *)gobjPtr)
-    SfHdVec v;
+    SfGteVector v;
     /* FORCED: unused1 and unused2 are never referenced; they only give the 88-byte frame retail reserves (v at sp+16,
        the 32 bytes at sp+32..63 unreferenced), as the two unused locals of the prototype func_8006E0BC do. Without them the body is
        identical but the frame is 64 bytes (best natural result 144/158 words, only the frame offsets differ). */
-    SfHdVec unused1;
+    SfGteVector unused1;
     int16_t unused2[4];
     SfHdInfo *info;
     SfHdDet *det;

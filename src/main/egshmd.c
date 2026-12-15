@@ -463,9 +463,7 @@ int32_t Fooble(int32_t a, int32_t b)
 #ifdef SF_PS1_MATCHING
 void EGSDisplayHAnimate(uint8_t *hmd, uint8_t *objArg, int32_t a2)
 {
-    typedef struct SfHaMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfHaMat;
-    typedef struct SfHaRot { int16_t vx, vy, vz, pad; } SfHaRot;
-    typedef struct SfHaNode { SfHaMat local; uint8_t pad20[12]; uint8_t dirty; } SfHaNode;
+    typedef struct SfHaNode { SfGteMatrix local; uint8_t pad20[12]; uint8_t dirty; } SfHaNode;
     typedef struct SfHaFrame { uint8_t pad00[32]; SfHaNode *node; } SfHaFrame;
     typedef struct SfHaSkel { uint8_t pad00[4]; int32_t boneCount; } SfHaSkel;
     typedef struct SfHaDamage { uint8_t pad00[32]; SfHaSkel *skeleton; } SfHaDamage;
@@ -475,7 +473,7 @@ void EGSDisplayHAnimate(uint8_t *hmd, uint8_t *objArg, int32_t a2)
         uint8_t pad14[4];
         SfHaFrame **frames;
         uint8_t pad1c[8];
-        SfHaRot *rotations;
+        SfGteSVector *rotations;
     } SfHaHmd;
     typedef void (*SfHaCallback)(void *, int32_t, int32_t);
     typedef struct SfHaObj {
@@ -493,14 +491,14 @@ void EGSDisplayHAnimate(uint8_t *hmd, uint8_t *objArg, int32_t a2)
         int32_t type;
         int32_t loops;
         uint8_t pad30[4];
-        SfHaRot targets[1];
+        SfGteSVector targets[1];
     } SfHaObj;
     extern int16_t sfHaFooble(int32_t, int32_t) __asm__("Fooble");
-    extern void sfHaRotMat(SfHaRot *, SfHaMat *) __asm__("EGSRotMatYXZ");
+    extern void sfHaRotMat(SfGteSVector *, SfGteMatrix *) __asm__("EGSRotMatYXZ");
     extern void sfHaStop(void *, int32_t) __asm__("EGSDisplayHAStop");
     uint8_t apply = a2;
 #define SF_HA_OBJ ((SfHaObj *)objArg)
-    SfHaMat mat;
+    SfGteMatrix mat;
     SfHaHmd *h;
     SfHaSkel *skel;
     uint8_t blend;
@@ -510,7 +508,7 @@ void EGSDisplayHAnimate(uint8_t *hmd, uint8_t *objArg, int32_t a2)
     SfHaFrame **frames;
     uint8_t *data;
     uint8_t *start;
-    SfHaRot *rot;
+    SfGteSVector *rot;
     SfHaFrame *frame;
     SfHaNode *node;
     SfHaNode *cur;

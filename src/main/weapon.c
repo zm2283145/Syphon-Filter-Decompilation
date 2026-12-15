@@ -169,14 +169,13 @@ int32_t SfWeaponPlayerValue_800456AC(void * gobj)
 /* WeaponGetTip: retail 0x800456D0, 808 bytes; prototype 0x800466D0 (SIPHON.MAP). */
 int32_t WeaponGetTip(uint8_t *gobj, int32_t *tip)
 {
-    typedef struct { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfTipMatrix;
     extern uint8_t gWeaponInfo[32];
 #ifdef SF_PS1_MATCHING
     /* the function's static matrix: stores go through lui per field, the call takes its address */
-    extern SfTipMatrix tipm __asm__("SfWeaponGetTipM");
-    extern SfTipMatrix tipmcall[] __asm__("SfWeaponGetTipM");
+    extern SfGteMatrix tipm __asm__("SfWeaponGetTipM");
+    extern SfGteMatrix tipmcall[] __asm__("SfWeaponGetTipM");
 #else
-    SfTipMatrix *const tipmcall = (SfTipMatrix *)(void *)SfWeaponGetTipM;
+    SfGteMatrix *const tipmcall = (SfGteMatrix *)(void *)SfWeaponGetTipM;
 #define tipm (*tipmcall)
 #endif
     uint8_t *w;
@@ -199,7 +198,7 @@ int32_t WeaponGetTip(uint8_t *gobj, int32_t *tip)
     tip[0] = 0;
     tip[1] = (int8_t)w[26];
     tip[2] = (int8_t)w[27];
-#define SF_TIP_FRAME (*(SfTipMatrix **)(*(uint8_t **)(*(uint8_t **)(gobj + 8) + 24) + 32))
+#define SF_TIP_FRAME (*(SfGteMatrix **)(*(uint8_t **)(*(uint8_t **)(gobj + 8) + 24) + 32))
     tipmcall->m[0][0] = SF_TIP_FRAME->m[0][0];
     tipm.m[0][1] = -SF_TIP_FRAME->m[0][1];
     tipm.m[0][2] = SF_TIP_FRAME->m[0][2];
@@ -800,16 +799,15 @@ void * WeaponSetTaserHitNpcCallback(void * callback)
 #ifdef SF_PS1_MATCHING
 void WeaponTaser(void *gobjArg, uint8_t fire)
 {
-    typedef struct SfWtVec { int32_t vx, vy, vz, pad; } SfWtVec;
     typedef struct SfWtCas { uint32_t flags; uint32_t flags2; uint8_t state; } SfWtCas;
-    typedef struct SfWtTarget { int16_t targetId; int16_t pad02; uint32_t flags; uint8_t pad08[80]; int16_t unk58; int16_t unk5A; uint8_t pad5C[2]; int16_t windowId; uint8_t pad60[4]; SfWtVec bonePoint; SfWtVec bodyPoint; } SfWtTarget;
+    typedef struct SfWtTarget { int16_t targetId; int16_t pad02; uint32_t flags; uint8_t pad08[80]; int16_t unk58; int16_t unk5A; uint8_t pad5C[2]; int16_t windowId; uint8_t pad60[4]; SfGteVector bonePoint; SfGteVector bodyPoint; } SfWtTarget;
     typedef struct SfWtHealth { uint8_t pad00[8]; int16_t health; } SfWtHealth;
     typedef struct SfWtNpc { uint8_t pad00[32]; uint32_t flags; } SfWtNpc;
-    typedef struct SfWtGobj { uint8_t flags0; uint8_t pad01; int16_t id; uint8_t pad04[8]; SfWtVec *move; SfWtCas *cas; SfWtTarget *target; SfWtHealth *healthInfo; SfWtNpc *npc; uint8_t pad20[2]; uint8_t npcState; } SfWtGobj;
+    typedef struct SfWtGobj { uint8_t flags0; uint8_t pad01; int16_t id; uint8_t pad04[8]; SfGteVector *move; SfWtCas *cas; SfWtTarget *target; SfWtHealth *healthInfo; SfWtNpc *npc; uint8_t pad20[2]; uint8_t npcState; } SfWtGobj;
     typedef struct SfWtInfo { int32_t modelIndex; uint8_t pad04[32]; uint32_t word24; uint8_t pad28[12]; SfWtGobj *runtime; uint8_t pad38[20]; } SfWtInfo;
     typedef struct SfWtModelInfo { int16_t type; uint8_t pad02[18]; } SfWtModelInfo;
     typedef struct SfWtWeapon { uint8_t pad00[20]; uint32_t lo : 6; uint32_t damageNear : 10; uint32_t hi : 16; uint8_t pad18[8]; } SfWtWeapon;
-    typedef struct SfWtCamera { uint8_t pad00[0xD1C]; SfWtVec offset; uint8_t pad0D2C[4]; SfWtVec up; uint8_t flag; } SfWtCamera;
+    typedef struct SfWtCamera { uint8_t pad00[0xD1C]; SfGteVector offset; uint8_t pad0D2C[4]; SfGteVector up; uint8_t flag; } SfWtCamera;
     extern SfWtInfo *sfWtInfo_ __asm__("gameObjectsInfo");
     extern SfWtModelInfo *sfWtModelInfo_ __asm__("gameObjectsModelInfo");
     extern SfWtWeapon sfWtWeapons_[] __asm__("gWeaponInfo");
@@ -828,10 +826,10 @@ void WeaponTaser(void *gobjArg, uint8_t fire)
     extern int32_t sfWtTicks_ __asm__("SfWord_80115FC8");
     extern int16_t sfWtGobjID_ __asm__("gTaserGobjID");
     extern uint8_t sfWtReady_ __asm__("SfByte_80116A74");
-    extern SfWtVec *sfWtSniperGetTarget_(int32_t *outId) __asm__("SniperGetTarget");
+    extern SfGteVector *sfWtSniperGetTarget_(int32_t *outId) __asm__("SniperGetTarget");
     extern void sfWtDirOff_(int32_t a, int32_t b) __asm__("JoystickDirInputDeactivate");
     extern void sfWtSetTarget_(SfWtGobj *target, int32_t bone) __asm__("ParticleTaserSetTarget");
-    extern void sfWtParticle_(SfWtVec *aim) __asm__("ParticleTaser");
+    extern void sfWtParticle_(SfGteVector *aim) __asm__("ParticleTaser");
     extern void sfWtRetract_(void) __asm__("ParticleTaserRetract");
     extern void sfWtDamagedByPC_(int32_t id) __asm__("NPCDamagedByPC");
     extern void sfWtFlak_(int32_t id) __asm__("DamageShowFlakJacketMsg");
@@ -840,13 +838,13 @@ void WeaponTaser(void *gobjArg, uint8_t fire)
     extern void sfWtStopSong_(int32_t a, int32_t song) __asm__("SysStopSong");
     extern void sfWtCAS_(int32_t id, int32_t action) __asm__("CASRequestAction");
     extern void sfWtSound_(int32_t a, int32_t id, void *c, int32_t d) __asm__("NPCSoundGobj");
-    extern void sfWtDistXZ_(SfWtVec *a, SfWtVec *b, int32_t *out) __asm__("EGSGeometryINT_GetXZDistancePoint2Point");
-    extern void sfWtDist_(SfWtVec *a, SfWtVec *b, int32_t *out) __asm__("EGSGeometryINT_GetDistancePointToPoint");
-    extern void sfWtNormal_(SfWtVec *in, SfWtVec *out) __asm__("GTEMath_VectorNormal");
-    extern void sfWtRotate_(SfWtVec *in, SfWtVec *angle, SfWtVec *out) __asm__("EGSGeometry_VectorRotateYXZ");
+    extern void sfWtDistXZ_(SfGteVector *a, SfGteVector *b, int32_t *out) __asm__("EGSGeometryINT_GetXZDistancePoint2Point");
+    extern void sfWtDist_(SfGteVector *a, SfGteVector *b, int32_t *out) __asm__("EGSGeometryINT_GetDistancePointToPoint");
+    extern void sfWtNormal_(SfGteVector *in, SfGteVector *out) __asm__("GTEMath_VectorNormal");
+    extern void sfWtRotate_(SfGteVector *in, SfGteVector *angle, SfGteVector *out) __asm__("EGSGeometry_VectorRotateYXZ");
     extern int32_t sfWtFIXMul_(int32_t a, int32_t b) __asm__("EGSMathFIXMul");
     extern uint8_t sfWtCheckMode_(int32_t mode) __asm__("GameCameraCheckMode");
-    extern void sfWtCamFirstPerson_(int32_t on, SfWtGobj *primary, SfWtVec *pos, void *slot, int32_t arg4) __asm__("GameCameraSetModeFirstPerson");
+    extern void sfWtCamFirstPerson_(int32_t on, SfWtGobj *primary, SfGteVector *pos, void *slot, int32_t arg4) __asm__("GameCameraSetModeFirstPerson");
     extern void sfWtCamHang_(int32_t on, SfWtGobj *a, SfWtGobj *b, int32_t c) __asm__("GameCameraSetModeHang");
     extern void sfWtCamMoveInfo_(SfWtCamera *cam, int32_t a, int32_t b, int32_t c) __asm__("CameraAccessMoveInfo");
     extern void sfWtGetBehind_(void) __asm__("GameCameraRequestGetBehind");
@@ -862,7 +860,7 @@ void WeaponTaser(void *gobjArg, uint8_t fire)
 #define gobj ((SfWtGobj *)gobjArg)
     SfWtGobj *target;
     SfWtGobj *hit;
-    SfWtVec *aim;
+    SfGteVector *aim;
     int32_t hitId;
     int32_t bone;
     uint32_t bits;
@@ -963,12 +961,12 @@ void WeaponTaser(void *gobjArg, uint8_t fire)
                     }
                 } else {
                     if (sfWtSniperMode_ == 0) {
-                        SfWtVec from;
-                        SfWtVec to;
-                        SfWtVec dir;
-                        SfWtVec out;
-                        SfWtVec cam;
-                        SfWtVec rot = { 0, 0x11C, 0, 0 };
+                        SfGteVector from;
+                        SfGteVector to;
+                        SfGteVector dir;
+                        SfGteVector out;
+                        SfGteVector cam;
+                        SfGteVector rot = { 0, 0x11C, 0, 0 };
                         int32_t dist;
                         SfWtGobj *vic;
                         uint8_t close;

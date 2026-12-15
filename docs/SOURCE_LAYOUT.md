@@ -85,6 +85,15 @@ manifest with `python tools/apply_function_renames.py <manifest>`; `--check` con
 old name remains. The tool also renames aliases that embed the name, such as `sf_<name>`.
 Pinned source and body hashes and the progress reports must then be refreshed and verified.
 
+## Shared layouts
+
+Each matched body is compiled on its own after `sf/recovered.h`, so a layout a body needs must be
+declared either inside the body or in that header. Bodies that repeated the PsyQ GTE layouts as
+block-scope typedefs now use the shared `SfGteVector`, `SfGteSVector`, `SfGteMatrix` and
+`SfTransformVector4` from `sf/recovered.h`. A typedef emits no code, and US, REV1 and regional
+output stayed byte-identical. Other repeated layouts, such as health or model views that only
+match by size and offset, are left in their functions until their real owner is known.
+
 ## Adding a match
 
 1. Put the function in the module that owns its address. Add it to an existing unit, or start

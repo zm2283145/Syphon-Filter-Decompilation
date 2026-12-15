@@ -98,12 +98,6 @@ void GobjLOSLoop(void *query, int32_t type, int32_t flags)
 /* 0x80078254: iLOSGeometry_IsIntersectPoint2CoplanarAnimFace (prototype MAP name). Tests whether a point lying in an animated face's plane is inside the face: drops the normal's major axis to project the point and the face corners to 2D, then checks the point against each edge, using either the octagonal length estimate (when SfLosQuickLength, AUTHORED name for byte 0x80116061, is set) or EGSMath_VectorModulus for the edge length and the tolerance. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 uint8_t iLOSGeometry_IsIntersectPoint2CoplanarAnimFace(int32_t *point, void *face_view, int32_t tolerance)
 {
-    typedef struct SfLosFaceVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfLosFaceVec;
     typedef struct SfLosFaceVertex {
         int16_t x;
         int16_t y;
@@ -135,11 +129,11 @@ uint8_t iLOSGeometry_IsIntersectPoint2CoplanarAnimFace(int32_t *point, void *fac
     }
     extern uint8_t SfLosQuickLength;
     SfLosFace *face = (SfLosFace *)face_view;
-    SfLosFaceVec flat;
-    SfLosFaceVec corner[4];
-    SfLosFaceVec edge;
-    SfLosFaceVec offset;
-    SfLosFaceVec length;
+    SfTransformVector4 flat;
+    SfTransformVector4 corner[4];
+    SfTransformVector4 edge;
+    SfTransformVector4 offset;
+    SfTransformVector4 length;
     SfLosFaceVertex *normal;
     SfLosFaceVertex **vertex;
     int32_t count;
@@ -241,43 +235,37 @@ uint8_t iLOSGeometry_IsIntersectPoint2CoplanarAnimFace(int32_t *point, void *fac
 #ifdef SF_PS1_MATCHING
 int32_t LOSGeometry_GetIntersectLine2AnimFacePlane(uint8_t *rayPtr, uint8_t *facePtr, int32_t *outPtr, int32_t *normalPtr)
 {
-    typedef struct SfLfVec {
-        int32_t vx, vy, vz, pad;
-    } SfLfVec;
     typedef struct SfLfFix {
         int32_t vx, vy;
     } SfLfFix;
-    typedef struct SfLfSVec {
-        int16_t vx, vy, vz, pad;
-    } SfLfSVec;
     typedef struct SfLfRay {
-        SfLfVec origin;
-        SfLfVec dir;
+        SfGteVector origin;
+        SfGteVector dir;
     } SfLfRay;
     typedef struct SfLfFace {
         int32_t count;
         uint8_t pad04[4];
-        SfLfSVec *faceNormal;
+        SfGteSVector *faceNormal;
         uint8_t pad0C[8];
-        SfLfSVec *v[4];
+        SfGteSVector *v[4];
     } SfLfFace;
     extern uint8_t SfByte_80116062;
-    extern void OuterProduct0(SfLfVec *a, SfLfVec *b, SfLfVec *out);
-    extern void LOSVectorNormal(SfLfVec *in, SfLfVec *out);
-    extern uint8_t iLOSGeometry_IsIntersectPoint2CoplanarAnimFace(SfLfVec *p, SfLfFace *face, int32_t tolerance);
+    extern void OuterProduct0(SfGteVector *a, SfGteVector *b, SfGteVector *out);
+    extern void LOSVectorNormal(SfGteVector *in, SfGteVector *out);
+    extern uint8_t iLOSGeometry_IsIntersectPoint2CoplanarAnimFace(SfGteVector *p, SfLfFace *face, int32_t tolerance);
 #define ray ((SfLfRay *)rayPtr)
 #define face ((SfLfFace *)facePtr)
-#define out ((SfLfVec *)outPtr)
-#define normal ((SfLfVec *)normalPtr)
+#define out ((SfGteVector *)outPtr)
+#define normal ((SfGteVector *)normalPtr)
 #define SF_LF_FIX(x) ((x) >= 0 ? (x) >> 12 : -(-(x) >> 12))
 #define SF_LF_MIN(a, b) ((a) > (b) ? (b) : (a))
 #define SF_LF_MAX(a, b) ((a) > (b) ? (a) : (b))
-    SfLfVec edge1;
-    SfLfVec edge0;
+    SfGteVector edge1;
+    SfGteVector edge0;
     SfLfFix denom;
-    SfLfVec base;
-    SfLfVec diff;
-    SfLfVec step;
+    SfGteVector base;
+    SfGteVector diff;
+    SfGteVector step;
     SfLfFix num;
     int32_t i;
     int32_t miss;
@@ -562,30 +550,19 @@ sint32 AddFaceToFaceList(uint32 object, uint32 node)
 /* 0x80079228: iCobjHandleCollisionBox_RegisterBox (prototype MAP name). Builds collision box `box` for a game object: flips the model bounds into world Y, projects the min/max extents onto the frame matrix axes with EGSMathFIXMul, writes the eight corner vertices and the six face normals (negated for the near face), stamps each face pad with the owner id (bits 4..13) and sets or clears bit 14 from the retail-only `solid` argument, then clears each face flag and adds the face to the owner with AddFaceToFaceList. The table names mCollisionBoxVertices, mCollisionBoxFaceFlags and mCollisionBoxFaces come from the SCUS-94362 demo MAP (sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c), aligned by role; their retail addresses differ. The owner and bit helpers (SfCobjBoxSetOwner, SfCobjBitSet, SfCobjBitClear in main_b.h) are inlined as retail does. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 int32_t iCobjHandleCollisionBox_RegisterBox(uint8_t *gobj_view, uint8_t *owner, int32_t box, uint8_t solid)
 {
-    typedef struct SfRbVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfRbVec;
     typedef struct SfRbSVec {
         int16_t x;
         int16_t y;
         int16_t z;
         uint16_t pad;
     } SfRbSVec;
-    typedef struct SfRbMatrix {
-        int16_t m[3][3];
-        int16_t pad;
-        int32_t t[3];
-    } SfRbMatrix;
     typedef struct SfRbBounds {
-        SfRbVec min;
-        SfRbVec max;
+        SfTransformVector4 min;
+        SfTransformVector4 max;
     } SfRbBounds;
     typedef struct SfRbAnim {
         uint8_t pad00[12];
-        SfRbMatrix *frame;
+        SfGteMatrix *frame;
         SfRbBounds *model;
     } SfRbAnim;
     typedef struct SfRbGobj {
@@ -607,13 +584,13 @@ int32_t iCobjHandleCollisionBox_RegisterBox(uint8_t *gobj_view, uint8_t *owner, 
     extern int32_t AddFaceToFaceList(uint32_t object, uint32_t node);
     SfRbGobj *gobj = (SfRbGobj *)gobj_view;
     SfRbBounds bounds;
-    SfRbMatrix m;
-    SfRbVec axis[3];
-    SfRbVec min_proj[3];
-    SfRbVec max_proj[3];
-    SfRbVec corner;
-    SfRbVec delta[3];
-    SfRbVec *axis_ptr[3];
+    SfGteMatrix m;
+    SfTransformVector4 axis[3];
+    SfTransformVector4 min_proj[3];
+    SfTransformVector4 max_proj[3];
+    SfTransformVector4 corner;
+    SfTransformVector4 delta[3];
+    SfTransformVector4 *axis_ptr[3];
     int32_t t;
     int32_t i;
     int32_t j;
@@ -2126,12 +2103,6 @@ int32_t SfAnimateGobjRecoilSlot(void *gobj, uint8_t *mode)
    1600 units along its own facing. */
 void AnimateGobjRequestAim(uint8_t *gobj, void *point, uint8_t mode, uint8_t heavy)
 {
-    typedef struct SfAnimateAimVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfAnimateAimVec;
 #ifdef SF_PS1_MATCHING
     extern uint8_t *sfAnimateAimObjects[] __asm__("gameObjectsInfo");
 #define SF_AIM_OBJECTS sfAnimateAimObjects[0]
@@ -2144,15 +2115,15 @@ void AnimateGobjRequestAim(uint8_t *gobj, void *point, uint8_t mode, uint8_t hea
         uint8_t mode_04;
         uint8_t opaque05[3];
         int32_t state_08;
-        SfAnimateAimVec aim_0c;
+        SfTransformVector4 aim_0c;
         uint8_t opaque1c[68];
     } SfAnimateAimRequest;
     extern SfAnimateAimRequest SfAnimateAimRequests[];
     extern int32_t SfAnimateGobjRecoilSlot(void *gobj, uint8_t *heavy);
     extern void LOSGetGobjLOSTestPoint(void *gobj, void *point);
-    SfAnimateAimVec aim;
-    SfAnimateAimVec pos;
-    SfAnimateAimVec offset;
+    SfTransformVector4 aim;
+    SfTransformVector4 pos;
+    SfTransformVector4 offset;
     int32_t slot = SfAnimateGobjRecoilSlot(gobj, &heavy);
 
     if (slot >= 0) {
@@ -2160,7 +2131,7 @@ void AnimateGobjRequestAim(uint8_t *gobj, void *point, uint8_t mode, uint8_t hea
         SfAnimateAimRequests[slot].mode_04 = mode;
         SfAnimateAimRequests[slot].state_08 = 2;
         if (point != 0) {
-            aim = *(SfAnimateAimVec *)point;
+            aim = *(SfTransformVector4 *)point;
         } else {
             uint8_t *target = (uint8_t *)(uintptr_t)*(uint32_t *)(gobj + 20);
             if (target != 0 && *(int16_t *)target >= 0) {
@@ -2380,8 +2351,6 @@ uint32_t iAnimateFrameRestoreLocalMatrix(uint8_t *frame, SfTransformMatrix *save
 #ifdef SF_PS1_MATCHING
 void AnimateGobjElectrocute(void *gobjArg)
 {
-    typedef struct SfAeMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfAeMat;
-    typedef struct SfAeVec { int32_t vx, vy, vz, pad; } SfAeVec;
     typedef struct SfAeMaster { uint8_t pad00[40]; int32_t flags; } SfAeMaster;
     typedef struct SfAeAnim {
         uint8_t pad00[8];
@@ -2390,7 +2359,7 @@ void AnimateGobjElectrocute(void *gobjArg)
         void *frame;
         SfAeMaster *master;
         uint8_t pad14[4];
-        SfAeMat **bones;
+        SfGteMatrix **bones;
         uint8_t pad1c[8];
         int16_t (*restRot)[4];
     } SfAeAnim;
@@ -2401,19 +2370,19 @@ void AnimateGobjElectrocute(void *gobjArg)
         uint8_t pad10[18];
         uint8_t state;
     } SfAeGobj;
-    extern SfAeMat SfAnimateElecSaved0;
-    extern SfAeMat SfAnimateElecSaved1;
-    extern SfAeMat SfAnimateElecSaved2;
-    extern SfAeMat SfAnimateElecCurrent0;
-    extern SfAeMat SfAnimateElecCurrent1;
-    extern SfAeMat SfAnimateElecCurrent2;
+    extern SfGteMatrix SfAnimateElecSaved0;
+    extern SfGteMatrix SfAnimateElecSaved1;
+    extern SfGteMatrix SfAnimateElecSaved2;
+    extern SfGteMatrix SfAnimateElecCurrent0;
+    extern SfGteMatrix SfAnimateElecCurrent1;
+    extern SfGteMatrix SfAnimateElecCurrent2;
     SfAeGobj *gobj = gobjArg;
-    SfAeVec rot;
-    SfAeVec jitter;
-    SfAeMat m1;
-    SfAeMat m2;
+    SfGteVector rot;
+    SfGteVector jitter;
+    SfGteMatrix m1;
+    SfGteMatrix m2;
     int32_t i;
-    SfAeMat *bone;
+    SfGteMatrix *bone;
 
     if ((gobj->state == 1 || gobj->state == 2) && (gobj->anim->master->flags & 0x400000) &&
         !(gobj->anim->flags & 0x10) && gobj->runtime) {

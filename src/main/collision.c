@@ -178,28 +178,26 @@ int32_t CollisionGobjGetMode(uint8_t *gobj, int32_t *mode)
 #ifdef SF_PS1_MATCHING
 void CollisionGobjPlaneContactTest(void *gobjArg, int32_t radius, int32_t grabRadius, void *ofsArg, void *posArg, void *dirArg, uint8_t *hitFoot, uint8_t *hitHead, void *pushArg)
 {
-    typedef struct SfCvVec { int32_t vx, vy, vz, pad; } SfCvVec;
-    typedef struct SfCvFrame { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfCvFrame;
-    typedef struct SfCvAnim { uint8_t pad00[12]; SfCvFrame *frame; uint8_t pad10[8]; SfCvFrame **bones; } SfCvAnim;
+    typedef struct SfCvAnim { uint8_t pad00[12]; SfGteMatrix *frame; uint8_t pad10[8]; SfGteMatrix **bones; } SfCvAnim;
     typedef struct SfCvCas { uint8_t pad00[8]; uint8_t active; } SfCvCas;
     typedef struct SfCvGobj { uint8_t pad00[8]; SfCvAnim *anim; uint8_t pad0c[4]; SfCvCas *cas; } SfCvGobj;
-    extern void sfVectorNormal_(SfCvVec *in, SfCvVec *out) __asm__("GTEMath_VectorNormal");
+    extern void sfVectorNormal_(SfGteVector *in, SfGteVector *out) __asm__("GTEMath_VectorNormal");
     /* FORCED: shaping_local - authored inline dot helper (the prototype friendly.c FriendlyDot form) taking the result by address, so dist lives in the frame and is reloaded after each call as in retail; the plain expression keeps dist in a register (1192 B, 174/302) */
-    auto inline void SfCvDot(SfCvVec *a, SfCvVec *b, int32_t *out);
-    inline void SfCvDot(SfCvVec *a, SfCvVec *b, int32_t *out)
+    auto inline void SfCvDot(SfGteVector *a, SfGteVector *b, int32_t *out);
+    inline void SfCvDot(SfGteVector *a, SfGteVector *b, int32_t *out)
     {
         *out = EGSMathFIXMul(a->vx, b->vx) + EGSMathFIXMul(a->vy, b->vy) + EGSMathFIXMul(a->vz, b->vz);
     }
 #define gobj ((SfCvGobj *)gobjArg)
-#define ofs ((SfCvVec *)ofsArg)
-#define pos ((SfCvVec *)posArg)
-#define dir ((SfCvVec *)dirArg)
-#define push ((SfCvVec *)pushArg)
-    SfCvVec foot;
-    SfCvVec head;
-    SfCvVec n;
-    SfCvVec top;
-    SfCvVec rel;
+#define ofs ((SfGteVector *)ofsArg)
+#define pos ((SfGteVector *)posArg)
+#define dir ((SfGteVector *)dirArg)
+#define push ((SfGteVector *)pushArg)
+    SfGteVector foot;
+    SfGteVector head;
+    SfGteVector n;
+    SfGteVector top;
+    SfGteVector rel;
     int32_t dist;
     int32_t r;
     uint8_t hit1 = 0;
@@ -652,15 +650,14 @@ int32_t CollisionGobjUpdateModePush(void)
 #ifdef SF_PS1_MATCHING
 int32_t CollisionGobjClassifyLanding(void *objArg)
 {
-    typedef struct SfCcVec { int32_t vx, vy, vz, pad; } SfCcVec;
     typedef struct SfCcGrab { int32_t state; } SfCcGrab;
     typedef struct SfCcChar { uint8_t pad0[304]; int32_t groundY; } SfCcChar;
-    typedef struct SfCcMove { uint8_t pad0[32]; SfCcVec vel; uint8_t pad48[220]; SfCcVec lowest; uint8_t pad284[120]; uint32_t collFlags; SfCcChar *charMove; uint8_t pad412[4]; SfCcGrab *grab; } SfCcMove;
+    typedef struct SfCcMove { uint8_t pad0[32]; SfGteVector vel; uint8_t pad48[220]; SfGteVector lowest; uint8_t pad284[120]; uint32_t collFlags; SfCcChar *charMove; uint8_t pad412[4]; SfCcGrab *grab; } SfCcMove;
     typedef struct SfCcObj { uint8_t pad0[12]; SfCcMove *move; } SfCcObj;
 #define obj ((SfCcObj *)objArg)
 #define SF_GRABBING(o) ((o) && (o)->move && (o)->move->grab && (o)->move->grab->state == 1)
-    SfCcVec vel;
-    SfCcVec low;
+    SfGteVector vel;
+    SfGteVector low;
     uint32_t flags;
     uint8_t b9;
     uint8_t b19;
@@ -756,13 +753,12 @@ void sub_8006FB70(uint8_t *obj, int32_t speed)
 #ifdef SF_PS1_MATCHING
 void CollisionGobjApplyBounce(uint8_t *gobj)
 {
-    typedef struct SfCbVec { int32_t vx, vy, vz, pad; } SfCbVec;
     typedef struct SfCbMove {
         uint8_t pad000[160];
-        SfCbVec curVel;
+        SfGteVector curVel;
         uint8_t pad0B0[48];
-        SfCbVec nextVel;
-        SfCbVec nextAccel;
+        SfGteVector nextVel;
+        SfGteVector nextAccel;
         uint8_t pad100[56];
         int32_t boost;
         int32_t damp;
@@ -771,8 +767,8 @@ void CollisionGobjApplyBounce(uint8_t *gobj)
     } SfCbMove;
     extern int32_t EGSMathFIXMul(int32_t a, int32_t b);
 #define SF_CB_MOVE (*(SfCbMove **)(gobj + 12))
-    SfCbVec v;
-    SfCbVec w;
+    SfGteVector v;
+    SfGteVector w;
     int32_t f;
 
     if (gobj[34] == 1 || gobj[34] == 2) {
@@ -1189,23 +1185,17 @@ void CollisionGobjBasicUpdate_Human(uint8_t *gobj)
    quad is the 16-byte constant at 0x800122B4. */
 void CollisionGobjBasicUpdate_NonHuman(uint8_t *gobj)
 {
-    typedef struct SfCollisionBasicQuad {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfCollisionBasicQuad;
     typedef struct SfCollisionBasicMove {
-        SfCollisionBasicQuad pos_000;
+        SfTransformVector4 pos_000;
         uint8_t opaque010[64];
         int32_t delta_050[3];
         int32_t pad_05c;
-        SfCollisionBasicQuad vel_060;
-        SfCollisionBasicQuad acc_070;
+        SfTransformVector4 vel_060;
+        SfTransformVector4 acc_070;
         uint8_t opaque080[137];
         uint8_t mode_109;
         uint8_t pad_10a[2];
-        SfCollisionBasicQuad lowest_10c;
+        SfTransformVector4 lowest_10c;
         uint8_t opaque11c[16];
         int32_t floor_12c;
         int32_t bounce_130;
@@ -1215,15 +1205,15 @@ void CollisionGobjBasicUpdate_NonHuman(uint8_t *gobj)
     } SfCollisionBasicMove;
 #define SF_COLL_BASIC_MOVE ((SfCollisionBasicMove *)*(uint8_t **)(gobj + 12))
 #define SF_COLL_BASIC_FIX(v) ((v) >= 0 ? (v) >> 12 : -(-(v) >> 12))
-    extern const SfCollisionBasicQuad SfCollisionZeroQuad;
+    extern const SfTransformVector4 SfCollisionZeroQuad;
     extern int32_t MovementGobjUpdatePosition(uint8_t *gobj, int32_t first, int32_t second);
     extern int32_t MovementGobjUpdateVelocity(const void *gobj, uint32_t first, uint32_t second);
     extern void CollisionGobjApplyBounce(uint8_t *gobj);
-    SfCollisionBasicQuad push;
-    SfCollisionBasicQuad base;
-    SfCollisionBasicQuad v;
-    SfCollisionBasicQuad vel;
-    SfCollisionBasicQuad acc;
+    SfTransformVector4 push;
+    SfTransformVector4 base;
+    SfTransformVector4 v;
+    SfTransformVector4 vel;
+    SfTransformVector4 acc;
     int32_t bounce;
     int32_t friction;
     SfCollisionBasicMove *move = SF_COLL_BASIC_MOVE;
@@ -1381,13 +1371,10 @@ int32_t CollisionGobjPhysicsStep(void *arg)
 #ifdef SF_PS1_MATCHING
 int32_t CollisionGobjExchangeMomentum(void *aPtr, void *bPtr, void *relPtr, void *outPtr)
 {
-    typedef struct SfRmVec {
-        int32_t vx, vy, vz, pad;
-    } SfRmVec;
     typedef struct SfRmMove {
         uint8_t pad00[96];
-        SfRmVec vel;
-        SfRmVec accel;
+        SfGteVector vel;
+        SfGteVector accel;
         uint8_t pad80[132];
         int32_t mass;
     } SfRmMove;
@@ -1397,17 +1384,17 @@ int32_t CollisionGobjExchangeMomentum(void *aPtr, void *bPtr, void *relPtr, void
     } SfRmGobj;
 #define a ((SfRmGobj *)aPtr)
 #define b ((SfRmGobj *)bPtr)
-#define rel ((SfRmVec *)relPtr)
-#define out ((SfRmVec *)outPtr)
-    SfRmVec va;
-    SfRmVec vb;
-    SfRmVec aa;
-    SfRmVec ab;
-    SfRmVec pa;
-    SfRmVec pb;
-    SfRmVec sum;
-    SfRmVec vc;
-    SfRmVec dv;
+#define rel ((SfGteVector *)relPtr)
+#define out ((SfGteVector *)outPtr)
+    SfGteVector va;
+    SfGteVector vb;
+    SfGteVector aa;
+    SfGteVector ab;
+    SfGteVector pa;
+    SfGteVector pb;
+    SfGteVector sum;
+    SfGteVector vc;
+    SfGteVector dv;
     int32_t ratio;
     int32_t ma;
     int32_t mb;
@@ -1489,18 +1476,15 @@ int32_t CollisionGobjExchangeMomentum(void *aPtr, void *bPtr, void *relPtr, void
 #ifdef SF_PS1_MATCHING
 int32_t CollisionGobjDetectorDrive(uint8_t *gobjPtr, void *det, void *velPtr, void *outPtr)
 {
-    typedef struct SfDmVec {
-        int32_t vx, vy, vz, pad;
-    } SfDmVec;
     typedef struct SfDmDet {
         uint8_t pad00[92];
-        SfDmVec curVel;
+        SfGteVector curVel;
         uint8_t pad6C[48];
-        SfDmVec nextVel;
+        SfGteVector nextVel;
     } SfDmDet;
     typedef struct SfDmInfo {
         uint8_t pad00[12];
-        SfDmVec drive;
+        SfGteVector drive;
         uint8_t attached;
         int8_t lock[3];
         uint8_t pad20[4];
@@ -1524,22 +1508,17 @@ int32_t CollisionGobjDetectorDrive(uint8_t *gobjPtr, void *det, void *velPtr, vo
         SfDmAnim *anim;
         SfDmMove *move;
     } SfDmGobj;
-    typedef struct SfDmMatrix {
-        int16_t m[3][3];
-        int16_t pad;
-        int32_t t[3];
-    } SfDmMatrix;
-    extern SfDmMatrix ***sfDmCamera __asm__("gCamera");
+    extern SfGteMatrix ***sfDmCamera __asm__("gCamera");
     extern uint8_t sfDmPureStrafe(uint8_t *gobj) __asm__("JoystickGobjIsInPureStrafe");
 #define obj ((SfDmGobj *)gobjPtr)
-#define vel ((SfDmVec *)velPtr)
-#define out ((SfDmVec *)outPtr)
+#define vel ((SfGteVector *)velPtr)
+#define out ((SfGteVector *)outPtr)
 #define SF_DM_DOT(a, b) (EGSMathFIXMul((a).vx, (b).vx) + EGSMathFIXMul((a).vy, (b).vy) + EGSMathFIXMul((a).vz, (b).vz))
 #define SF_DM_CAM (**sfDmCamera)
-    SfDmVec fwd;
-    SfDmVec right;
-    SfDmVec t;
-    SfDmVec g;
+    SfGteVector fwd;
+    SfGteVector right;
+    SfGteVector t;
+    SfGteVector g;
     int8_t free[3];
     int32_t mass;
     SfDmInfo *info;
@@ -1674,9 +1653,9 @@ int32_t CollisionGobjDetectorDrive(uint8_t *gobjPtr, void *det, void *velPtr, vo
         }
     }
     if (sfDmPureStrafe(gobjPtr)) {
-        SfDmVec axis;
-        SfDmVec proj;
-        SfDmMatrix cam;
+        SfGteVector axis;
+        SfGteVector proj;
+        SfGteMatrix cam;
         int32_t d5;
         int32_t d6;
 

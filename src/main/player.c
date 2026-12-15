@@ -735,9 +735,6 @@ void PlayerShootCASAnimCB(int16_t id)
 #ifdef SF_PS1_MATCHING
 void iPlayerShoot(uint8_t *gobjPtr, int32_t action)
 {
-    typedef struct SfPsVec {
-        int32_t vx, vy, vz, pad;
-    } SfPsVec;
     typedef struct SfPsCas {
         uint32_t flags;
         uint32_t flags2;
@@ -764,7 +761,7 @@ void iPlayerShoot(uint8_t *gobjPtr, int32_t action)
         int16_t id;
         int32_t unk04;
         SfPsAnim *anim;
-        SfPsVec *move;
+        SfGteVector *move;
         SfPsCas *cas;
         SfPsTarget *target;
         uint8_t *healthInfo;
@@ -913,7 +910,7 @@ void iPlayerShoot(uint8_t *gobjPtr, int32_t action)
                 if (gSniperMode != 0) {
                     SniperShoot();
                 } else if (TargetResolveShot(gobj, 1, 0)) {
-                    SfPsVec pos;
+                    SfGteVector pos;
                     int32_t dist;
 
                     target = sfPsInfos[gobj->target->targetId].runtime;
@@ -1309,30 +1306,29 @@ void iWeaponGrenadeCB(uint8_t *grenadePtr)
 #ifdef SF_PS1_MATCHING
 void WeaponCalcGrenadeArc(void *fromPoint, void *toPoint, int32_t pitch, int32_t minAngle, void *velocity)
 {
-    typedef struct SfGaVec { int32_t vx, vy, vz, pad; } SfGaVec;
     typedef struct SfGaArc { int32_t dist; int32_t dy; int32_t zero; int32_t pad0C; int32_t speed; int32_t vy; int32_t pad18[2]; } SfGaArc;
     typedef struct SfGaAim { int32_t angle; int32_t t; } SfGaAim;
-    extern void sfGaModulus_(SfGaVec *v, int32_t *out) __asm__("EGSMath_VectorModulus");
+    extern void sfGaModulus_(SfGteVector *v, int32_t *out) __asm__("EGSMath_VectorModulus");
     extern int32_t sfGaSqrt_(int32_t v) __asm__("SquareRoot12");
-    extern void sfGaAngle_(SfGaVec *v, int32_t *out) __asm__("EGSGeometryINT_VectorGetAngleFromXZPlane");
+    extern void sfGaAngle_(SfGteVector *v, int32_t *out) __asm__("EGSGeometryINT_VectorGetAngleFromXZPlane");
     extern int32_t sfGaSin_(int32_t a) __asm__("sf_rsin");
     extern int32_t sfGaCos_(int32_t a) __asm__("sub_800EA474");
     extern int32_t sfGaDiv_(int32_t a, int32_t b) __asm__("EGSMathFIXDiv");
     extern int32_t sfGaMul_(int32_t a, int32_t b) __asm__("EGSMathFIXMul");
-    extern void sfGaNormal_(SfGaVec *in, SfGaVec *out) __asm__("GTEMath_VectorNormal");
-#define from ((SfGaVec *)fromPoint)
-#define to ((SfGaVec *)toPoint)
-#define vel ((SfGaVec *)velocity)
+    extern void sfGaNormal_(SfGteVector *in, SfGteVector *out) __asm__("GTEMath_VectorNormal");
+#define from ((SfGteVector *)fromPoint)
+#define to ((SfGteVector *)toPoint)
+#define vel ((SfGteVector *)velocity)
 #define GRAVITY -0x2916
 #define FIX(x) ((x) >= 0 ? (x) >> 12 : -(-(x) >> 12))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) > (b) ? (b) : (a))
-    SfGaVec delta;
+    SfGteVector delta;
     /* FORCED: shaping_local (publisher r11) - arc groups dist/dy/zero/speed/vy (with pad words) into one frame object
        whose address escapes through &arc.dist, which fixes retail's frame offsets. */
     SfGaArc arc;
-    SfGaVec dir;
-    SfGaVec flat;
+    SfGteVector dir;
+    SfGteVector flat;
     /* FORCED: shaping_local - the arc temporary t is grouped with the address-taken angle (aim) so it lives in the
        frame (sp+100) and every intermediate is stored there as in retail; a plain local t gives 224/316 (r16c05). */
     SfGaAim aim;
@@ -1423,33 +1419,30 @@ void WeaponCalcGrenadeArc(void *fromPoint, void *toPoint, int32_t pitch, int32_t
 #ifdef SF_PS1_MATCHING
 void WeaponThrowGrenade(void *thrower, void *victim, int32_t pitch, int32_t power, void *aimAt)
 {
-    typedef struct SfWgVec { int32_t vx, vy, vz, pad; } SfWgVec;
     typedef struct SfWgFrame { int16_t m[3][3]; int16_t pad; int32_t x, y, z; } SfWgFrame;
     typedef struct SfWgAnim { uint8_t pad00[12]; SfWgFrame *frame; uint8_t pad10[8]; SfWgFrame **frames; } SfWgAnim;
-    typedef struct SfWgMove { SfWgVec pos; uint8_t pad10[16]; SfWgVec vel; uint8_t pad30[16]; SfWgVec launchPos; uint8_t pad50[16]; SfWgVec launchVel; uint8_t pad70[156]; SfWgVec aimPos; } SfWgMove;
+    typedef struct SfWgMove { SfGteVector pos; uint8_t pad10[16]; SfGteVector vel; uint8_t pad30[16]; SfGteVector launchPos; uint8_t pad50[16]; SfGteVector launchVel; uint8_t pad70[156]; SfGteVector aimPos; } SfWgMove;
     typedef struct SfWgCas { uint32_t flags; } SfWgCas;
     typedef struct SfWgGobj { uint8_t active; uint8_t flags1; int16_t id; uint8_t pad04[4]; SfWgAnim *anim; SfWgMove *move; SfWgCas *cas; } SfWgGobj;
-    typedef struct SfWgMatrix { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfWgMatrix;
-    typedef struct SfWgAngles { int16_t vx, vy, vz, pad; } SfWgAngles;
     extern int32_t gPlayerOffset;
     extern SfWgGobj *mGrenadeGobj[2];
     extern void **sfWgCamera_ __asm__("gCamera");
-    extern SfWgMatrix *sfWgRotMatrixYXZ_(SfWgAngles *r, SfWgMatrix *m) __asm__("RotMatrixYXZ");
-    extern void sfWgArc_(SfWgVec *from, SfWgVec *to, int32_t pitch, int32_t gravity, SfWgVec *vel) __asm__("WeaponCalcGrenadeArc");
-    extern void sfWgReset_(SfWgGobj *gobj, SfWgVec *vel) __asm__("MovementGobjReset");
+    extern SfGteMatrix *sfWgRotMatrixYXZ_(SfGteSVector *r, SfGteMatrix *m) __asm__("RotMatrixYXZ");
+    extern void sfWgArc_(SfGteVector *from, SfGteVector *to, int32_t pitch, int32_t gravity, SfGteVector *vel) __asm__("WeaponCalcGrenadeArc");
+    extern void sfWgReset_(SfWgGobj *gobj, SfGteVector *vel) __asm__("MovementGobjReset");
     extern void sfWgAdd_(SfWgGobj *gobj) __asm__("MovementAddGobj");
     extern void sfWgAddAnim_(void *display, SfWgAnim *anim) __asm__("EGSDisplayAddAnim");
     extern void sfWgQueue_(void (*callback)(), int32_t delay, SfWgGobj *arg) __asm__("EGSDisplayQueueInterrupt");
     extern void iWeaponGrenadeCB();
 #define gobj ((SfWgGobj *)thrower)
 #define target ((SfWgGobj *)victim)
-#define aim ((SfWgVec *)aimAt)
-    SfWgVec vel;
-    SfWgVec dir;
-    SfWgVec ang;
-    SfWgVec pos;
-    SfWgVec dest;
-    SfWgVec base;
+#define aim ((SfGteVector *)aimAt)
+    SfGteVector vel;
+    SfGteVector dir;
+    SfGteVector ang;
+    SfGteVector pos;
+    SfGteVector dest;
+    SfGteVector base;
     SfWgGobj **slot;
     SfWgGobj *grenade;
     void *display;
@@ -1485,8 +1478,8 @@ void WeaponThrowGrenade(void *thrower, void *victim, int32_t pitch, int32_t powe
         ang.vx = -pitch;
         ang.vz = 0;
         {
-            SfWgMatrix m;
-            SfWgAngles r;
+            SfGteMatrix m;
+            SfGteSVector r;
 
             r.vx = -ang.vx;
             r.vy = ang.vy;

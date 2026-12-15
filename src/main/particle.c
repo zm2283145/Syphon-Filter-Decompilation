@@ -253,15 +253,14 @@ void particleGroupDelete(uint8_t * grp)
 #ifdef SF_PS1_MATCHING
 void ParticleFuse(int32_t *pos)
 {
-    typedef struct SfFuseVec { int32_t x, y, z, pad; } SfFuseVec;
     extern int rand(void);
     extern int32_t gParticleSmokeSize;
     extern void ParticleInitEmitterMask(const int32_t *origin, const int32_t *mask);
     extern void ParticleInitLifeColorFade(int32_t life, uint32_t color);
     extern uint8_t *ParticlePoolAllocate(int32_t count, void *owner);
     extern void ParticleStart(uint8_t *group, int32_t count);
-    SfFuseVec dir = { 0, 0, 0, 0 };
-    SfFuseVec mask = { 7, 7, 7, 0 };
+    SfTransformVector4 dir = { 0, 0, 0, 0 };
+    SfTransformVector4 mask = { 7, 7, 7, 0 };
     int32_t c;
     uint8_t *g;
 
@@ -609,10 +608,9 @@ void ParticleInitLifeColorFade(int32_t life, uint32_t color)
  * 400 argument, as upstream also needed. */
 void ParticleStart(uint8_t *group, int32_t count)
 {
-    typedef struct SfPsVec { int32_t x, y, z, pad; } SfPsVec;
     typedef struct SfPsDir { int32_t x, y, z; } SfPsDir;
     typedef struct SfPsParticle {
-        SfPsVec pos;
+        SfTransformVector4 pos;
         int32_t vx, vy, vz;
         uint8_t pad_1c[4];
         uint32_t color;
@@ -651,9 +649,9 @@ void ParticleStart(uint8_t *group, int32_t count)
     extern int32_t SfParticleAngle2;
     extern int32_t sfPsSpread __asm__("sf_particle_spread_word");
     extern int32_t sfPsShift __asm__("sf_particle_direction_mode");
-    extern SfPsVec sfPsOrigin __asm__("SfParticleEmitterOrigin");
-    extern SfPsVec sfPsEnd __asm__("SfParticleEmitterEnd");
-    extern SfPsVec sfPsMask __asm__("SfParticleEmitterMask");
+    extern SfTransformVector4 sfPsOrigin __asm__("SfParticleEmitterOrigin");
+    extern SfTransformVector4 sfPsEnd __asm__("SfParticleEmitterEnd");
+    extern SfTransformVector4 sfPsMask __asm__("SfParticleEmitterMask");
     extern SfPsDir sfPsDir __asm__("sf_particle_direction");
     extern SfPsParticle sfPsPool[] __asm__("SfParticlePool");
     extern SfCamera *sfPsCamera[] __asm__("gCamera");
@@ -699,9 +697,9 @@ void ParticleStart(uint8_t *group, int32_t count)
 #define SF_PS_ANGLE2 SF_PS_WORD(0x80116720u)
 #define SF_PS_SPREAD SF_PS_WORD(0x80116724u)
 #define SF_PS_SHIFT SF_PS_WORD(0x80116728u)
-#define SF_PS_ORIGIN SF_PS_HOST_VEC(SfPsVec, 0x8011CE48u)
-#define SF_PS_END SF_PS_HOST_VEC(SfPsVec, 0x8011CE58u)
-#define SF_PS_MASK SF_PS_HOST_VEC(SfPsVec, 0x8011CE68u)
+#define SF_PS_ORIGIN SF_PS_HOST_VEC(SfTransformVector4, 0x8011CE48u)
+#define SF_PS_END SF_PS_HOST_VEC(SfTransformVector4, 0x8011CE58u)
+#define SF_PS_MASK SF_PS_HOST_VEC(SfTransformVector4, 0x8011CE68u)
 #define SF_PS_DIR SF_PS_HOST_VEC(SfPsDir, 0x8011CE78u)
 #define SF_PS_POOL ((SfPsParticle *)(void *)SfHostParticlePool())
 #define SF_PS_CAMERA gCamera
@@ -850,7 +848,6 @@ void ParticleDisplayPolyWorld(uint8_t *group)
         uint8_t pad_64[4];
     } SfWorldParticle;
     typedef struct SfWorldPoly { uint32_t tag; int32_t depth; uint8_t pad_08[4]; uint32_t rgb; int32_t xy[6]; } SfWorldPoly;
-    typedef struct SfWorldVec { int32_t x, y, z, pad; } SfWorldVec;
 #ifdef SF_PS1_MATCHING
     extern SfWorldParticle sfWorldPool[] __asm__("SfParticlePool");
 #define SF_WORLD_POOL sfWorldPool
@@ -862,9 +859,9 @@ void ParticleDisplayPolyWorld(uint8_t *group)
     extern void EGSDisplayTransformWorldToScreen(const void *world, int32_t *screen);
     extern int32_t rcos(int32_t angle);
     extern int32_t rsin(int32_t angle);
-    SfWorldVec screen;
-    SfWorldVec v;
-    SfWorldVec w;
+    SfTransformVector4 screen;
+    SfTransformVector4 v;
+    SfTransformVector4 w;
     SfWorldParticle *p;
     SfWorldPoly *poly;
     int32_t angle;
@@ -1032,7 +1029,6 @@ void ParticleDisplayPolyFlat4(uint8_t *group)
         int16_t angle;
         uint8_t pad_64[4];
     } SfGlowParticle;
-    typedef struct SfGlowVec { int32_t x, y, z, pad; } SfGlowVec;
     typedef struct SfGlowMatrix { int16_t m[3][3]; int32_t t[3]; } SfGlowMatrix;
 #ifdef SF_PS1_MATCHING
     extern SfGlowParticle sfGlowPool[] __asm__("SfParticlePool");
@@ -1057,10 +1053,10 @@ void ParticleDisplayPolyFlat4(uint8_t *group)
     extern void EGSDisplayTransformWorldToScreen(const void *world, int32_t *screen);
     extern int32_t rcos(int32_t angle);
     extern uint32_t EGSDisplayFogPrimColor(uint32_t primitive, int32_t depth);
-    SfGlowVec screen;
+    SfTransformVector4 screen;
     SfAddress display[2];
-    SfGlowVec pos;
-    SfGlowVec up;
+    SfTransformVector4 pos;
+    SfTransformVector4 up;
     SfGlowMatrix m;
     SfAddress display2[6];
     int32_t i;
@@ -1217,7 +1213,6 @@ void ParticleDisplayPolyFlat4(uint8_t *group)
  * compiler-generated .rodata copies. */
 void *ParticleHitSnow(int32_t id, int32_t *pos, int32_t unused)
 {
-    typedef struct SfSnowVec { int32_t x, y, z, pad; } SfSnowVec;
     typedef struct SfSnowGroup { uint8_t pad_00[26]; int16_t wind; int16_t floor; uint8_t pad_1e[5]; uint8_t kind; uint8_t pad_24[8]; int32_t update; int32_t draw; } SfSnowGroup;
     extern int32_t gParticleSmokeSize;
 #ifndef SF_PS1_MATCHING
@@ -1230,10 +1225,10 @@ void *ParticleHitSnow(int32_t id, int32_t *pos, int32_t unused)
     extern uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags);
     extern void ParticleStart(uint8_t *group, int32_t count);
     int32_t big = 0;
-    SfSnowVec mask = { 7, 7, 7, 0 };
-    SfSnowVec dir = { 0, 4096, 0, 0 };
-    SfSnowVec *pMask = &mask;
-    SfSnowVec *pDir = &dir;
+    SfTransformVector4 mask = { 7, 7, 7, 0 };
+    SfTransformVector4 dir = { 0, 4096, 0, 0 };
+    SfTransformVector4 *pMask = &mask;
+    SfTransformVector4 *pDir = &dir;
     int32_t speed;
     int32_t count;
     SfSnowGroup *g;
@@ -1533,7 +1528,6 @@ void ParticleUpdateGlass(uint8_t *group)
    and emits its spark segments. */
 void ParticleTaser(int32_t *pos)
 {
-    typedef struct SfTaserVec { int32_t x, y, z, pad; } SfTaserVec;
     typedef struct SfTaserBone { uint8_t pad_00[20]; int32_t x, y, z; } SfTaserBone;
 #ifdef SF_PS1_MATCHING
     extern int16_t sfTaserTargetId[] __asm__("gTaserGobjID");
@@ -1559,8 +1553,8 @@ void ParticleTaser(int32_t *pos)
 #define SF_TASER_PLAYER3 gObjPlayer
 #define SF_TASER_SNIPER gSniperMode
 #endif
-    extern SfTaserVec SfTaserTip;
-    extern SfTaserVec SfTaserTipStart;
+    extern SfTransformVector4 SfTaserTip;
+    extern SfTransformVector4 SfTaserTipStart;
     extern int32_t SfTaserDirection[];
     extern int16_t SfTaserLength;
     extern int16_t SfTaserLengthStart;
@@ -1579,8 +1573,8 @@ void ParticleTaser(int32_t *pos)
     extern void ParticleInitLifeColor(uint32_t life, uint32_t color);
     extern uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags);
     extern void ParticleStart(uint8_t *group, int32_t count);
-    SfTaserVec dir;
-    SfTaserVec target;
+    SfTransformVector4 dir;
+    SfTransformVector4 target;
     int32_t dist;
     uint8_t *gobj = 0;
     uint8_t *group;
@@ -1595,7 +1589,7 @@ void ParticleTaser(int32_t *pos)
         target.z = (*(SfTaserBone ***)(*(uint8_t **)(gobj + 8) + 24))[taserTargetBone]->z;
         target.y = -target.y;
     } else {
-        target = *(SfTaserVec *)pos;
+        target = *(SfTransformVector4 *)pos;
     }
     dir.x = SfTaserTip.x - target.x;
     dir.y = SfTaserTip.y - target.y;
@@ -1920,7 +1914,6 @@ void ParticleDisplayPolyFlat(uint8_t *group)
         uint8_t pad_64[4];
     } SfFlatParticle;
     typedef struct SfFlatPoly { uint32_t tag; int32_t depth; uint8_t pad_08[4]; uint32_t rgb; int32_t xy0, xy1, xy2; } SfFlatPoly;
-    typedef struct SfFlatVec { int32_t x, y, z, pad; } SfFlatVec;
 #ifdef SF_PS1_MATCHING
     extern SfFlatParticle sfFlatPool[] __asm__("SfParticlePool");
     extern uint32_t sfFlatTick[] __asm__("gSystemTick");
@@ -1946,9 +1939,9 @@ void ParticleDisplayPolyFlat(uint8_t *group)
     extern void EGSDisplayTransformWorldToScreen(const void *world, int32_t *screen);
     extern int32_t rcos(int32_t angle);
     extern int32_t rsin(int32_t angle);
-    SfFlatVec top;
-    SfFlatVec screen;
-    SfFlatVec center;
+    SfTransformVector4 top;
+    SfTransformVector4 screen;
+    SfTransformVector4 center;
     int32_t i = *(int16_t *)(group + 30);
     int32_t prev;
     int32_t next;
@@ -2037,7 +2030,6 @@ void ParticleDisplayPolyFlat(uint8_t *group)
  * retain the US allocation. The fourth vector word is copied with the tip. */
 void ParticleUpdateTaser(uint8_t *unused)
 {
-    typedef struct { int32_t x, y, z, pad; } Vec;
     typedef struct {
         uint32_t tag, depth, pad08, rgbc0, xy0, rgb1, xy1;
     } Line;
@@ -2061,7 +2053,7 @@ void ParticleUpdateTaser(uint8_t *unused)
     extern uint8_t *SfTaserShooter;
     extern int16_t targetId[] __asm__("gTaserGobjID");
     extern SfLevelObjectRecord76 *objects[] __asm__("gameObjectsInfo");
-    extern Vec SfTaserTip, SfTaserTipStart;
+    extern SfTransformVector4 SfTaserTip, SfTaserTipStart;
     extern int32_t SfTaserDirection[];
     extern int32_t SfGrenadeLauncherLight[];
     extern Group *activeGroup __asm__("SfTaserGroup");
@@ -2085,7 +2077,7 @@ void ParticleUpdateTaser(uint8_t *unused)
     extern void ParticleStart(uint8_t *group, int32_t count);
     extern void ParticleInitLifeColorFade(int32_t life, uint32_t color);
     extern void NPCSoundGobj(int32_t kind, int32_t id, void *pos, int32_t volume);
-    Vec screen, pos, cur, dir;
+    SfTransformVector4 screen, pos, cur, dir;
     int32_t prev = 0;
     int32_t bright = 100;
     uint8_t *target = 0;
@@ -2265,7 +2257,7 @@ void ParticleUpdateTaser(uint8_t *unused)
             if (!flag) {
                 g = (Group *)ParticleHitWall(-1, (SfOffset4 *)&cur, (uint8_t *)SfTaserDirection, 0xFFC8C8);
             } else {
-                Vec zero = {0, 0, 0, 0};
+                SfTransformVector4 zero = {0, 0, 0, 0};
 
                 if (target != 0) {
                     floor = SfTaserTipStart.y - 96;
@@ -2305,7 +2297,6 @@ void ParticleUpdateTaser(uint8_t *unused)
 /* 0x800536C0: ParticleUpdateExplosion (prototype MAP name). Per-frame update for an explosion/fire particle group: steps the three-stage fade word (stage counters in bits 16-23, 8-15 and 0-7), hands the scene fire light to the group while its middle stage burns and releases it at the end, drifts moving groups toward the floor with a darkening smoke tint, respawns expired particles with a random lifetime around the group origin (camera-anchored, directional or radial velocity by group flags), selects the animation frame texture for each sprite, and integrates velocity with optional drag. The camera-anchored branch reads the view matrix through the pointer at 0x801166F8 (AUTHORED name SfParticleViewMatrixRef). Retail builds the frame division with the assembler divide checks (--expand-div). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void ParticleUpdateExplosion(uint8_t *group)
 {
-    typedef struct SfExpVec { int32_t x, y, z, pad; } SfExpVec;
     typedef struct SfExpSprite {
         uint32_t attribute;
         int16_t x, y;
@@ -2317,7 +2308,7 @@ void ParticleUpdateExplosion(uint8_t *group)
         int16_t mx, my;
     } SfExpSprite;
     typedef struct SfExpParticle {
-        SfExpVec pos;
+        SfTransformVector4 pos;
         int32_t vx, vy, vz;
         uint8_t pad_1c[4];
         uint32_t color;
@@ -2352,18 +2343,17 @@ void ParticleUpdateExplosion(uint8_t *group)
         uint8_t pad_20[12];
     } SfExpTexture;
     typedef struct SfExpMulti { int16_t frames; uint8_t pad_02[6]; SfExpTexture *tex; } SfExpMulti;
-    typedef struct SfExpMatrix { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfExpMatrix;
     extern int rand(void);
     extern void ParticleFree(void *owner, void *particle, int32_t prev, int32_t index);
     extern int16_t SfFireLightScale;
     extern int16_t SfParticleDefaultFloor;
-    extern SfExpMatrix **SfParticleViewMatrixRef;
+    extern SfGteMatrix **SfParticleViewMatrixRef;
 #ifdef SF_PS1_MATCHING
     extern SfExpParticle sfExpPool[] __asm__("SfParticlePool");
 #define SF_EXP_POOL sfExpPool
     extern SfExpGroup *sfExpFireGroup __asm__("SfFireLightGroup");
 #define SF_EXP_FIRE_GROUP sfExpFireGroup
-    extern SfExpVec sfExpFirePos __asm__("SfFireLightPos");
+    extern SfTransformVector4 sfExpFirePos __asm__("SfFireLightPos");
 #define SF_EXP_FIRE_POS sfExpFirePos
     extern SfExpMulti sfExpMulti[] __asm__("gMultiTextures");
 #define SF_EXP_MULTI sfExpMulti
@@ -2373,13 +2363,13 @@ void ParticleUpdateExplosion(uint8_t *group)
     extern uint8_t **sf_host_fire_light_group(void);
 #define SF_EXP_FIRE_GROUP (*(SfExpGroup **)(void *)sf_host_fire_light_group())
     extern int32_t *sf_host_fire_light_pos(void);
-#define SF_EXP_FIRE_POS (*(SfExpVec *)(void *)sf_host_fire_light_pos())
+#define SF_EXP_FIRE_POS (*(SfTransformVector4 *)(void *)sf_host_fire_light_pos())
     extern long gMultiTextures[];
 #define SF_EXP_MULTI ((SfExpMulti *)gMultiTextures)
 #endif
 #define g ((SfExpGroup *)group)
-    SfExpVec cam;
-    SfExpVec dir;
+    SfTransformVector4 cam;
+    SfTransformVector4 dir;
     SfExpParticle *p;
     int32_t prev = 0;
     int32_t set = 0;
@@ -2584,9 +2574,7 @@ void ParticleUpdateExplosion(uint8_t *group)
 /* 0x8004E1F0: ParticleTracer (prototype MAP name). Emits gunfire tracer particles: finds the muzzle tip (WeaponGetTip for the player, the gun model matrix for armed NPCs), aims a normalised direction at the target, spawns a gouraud tracer line every N shots by the weapon fire-rate bits, and for the player also ejects a lit shell-casing particle from the hand bone. SfTracerDir (0x8011CDB8) and SfTracerTip (0x8011CDC8) are AUTHORED names for the static direction and tip vectors. Retail builds the shot-rate modulo with the assembler divide checks (--expand-div). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void ParticleTracer(uint8_t *gobj, int32_t *target, int32_t unused)
 {
-    typedef struct SfTrVec { int32_t x, y, z, pad; } SfTrVec;
-    typedef struct SfTrMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfTrMat;
-    typedef struct SfTrAnim { int32_t active; uint8_t pad_04[20]; SfTrMat **frames; int16_t *light; } SfTrAnim;
+    typedef struct SfTrAnim { int32_t active; uint8_t pad_04[20]; SfGteMatrix **frames; int16_t *light; } SfTrAnim;
     typedef struct SfTrNpc { uint8_t pad_00[32]; uint32_t flags; uint8_t pad_24[20]; int16_t shots; } SfTrNpc;
     typedef struct SfTrGobj {
         uint8_t pad_00[2];
@@ -2610,7 +2598,7 @@ void ParticleTracer(uint8_t *gobj, int32_t *target, int32_t unused)
         int32_t draw;
     } SfTrGroup;
     typedef struct SfTrParticle {
-        SfTrVec pos;
+        SfTransformVector4 pos;
         int32_t vx, vy, vz;
         uint8_t pad_1c[4];
         uint32_t color;
@@ -2639,13 +2627,13 @@ void ParticleTracer(uint8_t *gobj, int32_t *target, int32_t unused)
     extern uint8_t *sfTrModels[] __asm__("gameObjectsModelInfo");
     extern int32_t sfTrCurrent[] __asm__("gCurrentWeapon");
     extern SfTrWpn sfTrWpn[] __asm__("gWeaponInfo");
-    extern SfTrVec sfTrDir __asm__("SfTracerDir");
-    extern SfTrVec sfTrTip __asm__("SfTracerTip");
+    extern SfTransformVector4 sfTrDir __asm__("SfTracerDir");
+    extern SfTransformVector4 sfTrTip __asm__("SfTracerTip");
     extern void *sfTrCamera[] __asm__("gCamera");
     extern uint32_t sfTrSniper[] __asm__("gSniperMode");
     extern int32_t sfTrPlayer[] __asm__("gPlayerOffset");
     extern void sfTrGetDisplay(void *camera, uint32_t *display) __asm__("CameraGetDisplay");
-    extern void sfTrNormal(SfTrVec *in, SfTrVec *out) __asm__("GTEMath_VectorNormal");
+    extern void sfTrNormal(SfTransformVector4 *in, SfTransformVector4 *out) __asm__("GTEMath_VectorNormal");
     extern void sfTrLineG(uint32_t *packet, uint32_t color, int32_t a, int32_t b, uint32_t c) __asm__("EGSDisplayBuildLineG");
     extern void sfTrLineF(uint32_t *packet, uint32_t color, int32_t a, int32_t b) __asm__("EGSDisplayBuildLineF");
     extern void sfTrAddPoly(uint32_t display, uint32_t *poly) __asm__("EGSDisplayAddPoly");
@@ -2682,8 +2670,8 @@ void ParticleTracer(uint8_t *gobj, int32_t *target, int32_t unused)
 #define SF_TR_MODELS ((uint8_t *)gameObjectsModelInfo)
 #define SF_TR_CURRENT gCurrentWeapon[0]
 #define SF_TR_WPN ((SfTrWpn *)(void *)gWeaponInfo)
-#define SF_TR_DIR (*(SfTrVec *)(void *)sf_host_tracer_vec(0))
-#define SF_TR_TIP (*(SfTrVec *)(void *)sf_host_tracer_vec(1))
+#define SF_TR_DIR (*(SfTransformVector4 *)(void *)sf_host_tracer_vec(0))
+#define SF_TR_TIP (*(SfTransformVector4 *)(void *)sf_host_tracer_vec(1))
 #define SF_TR_GET_DISPLAY(d) sf_host_tracer_display((d))
 #define SF_TR_SNIPER gSniperMode
 #define SF_TR_PLAYER gPlayerOffset
@@ -2717,8 +2705,8 @@ void ParticleTracer(uint8_t *gobj, int32_t *target, int32_t unused)
     SfTrGroup *group;
     SfTrParticle *line;
     SfTrParticle *p;
-    SfTrMat *gun;
-    SfTrVec *tip;
+    SfGteMatrix *gun;
+    SfTransformVector4 *tip;
     uint32_t *prim;
 
     (void)unused;
@@ -2903,7 +2891,6 @@ void ParticleTracer(uint8_t *gobj, int32_t *target, int32_t unused)
 /* 0x8004EC5C: ParticleHitGobj (prototype MAP name). Emits the 20-particle spark burst for a bullet hitting an object, along the impact normal, skipped for the player while scoped. Retail takes the side offset from sub_800D0028 for live objects, biases it by the camera facing for the player and widens the smoke size for objects. Non-player objects above the default particle floor that are not badly hurt add a heavier debris burst; the player instead adds a dust burst when in CAS state 2. gCamera and gPlayerOffset are reached absolutely (--absolute-externs). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 uint8_t *ParticleHitGobj(int32_t chain, int32_t id, const int32_t *pos, const int32_t *normal)
 {
-    typedef struct SfHitVec { int32_t x, y, z, pad; } SfHitVec;
     typedef struct SfHitGroup { uint8_t pad_00[20]; int16_t id; } SfHitGroup;
 #ifdef SF_PS1_MATCHING
     extern uint8_t *sfHitObjects[] __asm__("gameObjectsInfo");
@@ -2926,9 +2913,9 @@ uint8_t *ParticleHitGobj(int32_t chain, int32_t id, const int32_t *pos, const in
     extern void ParticleInitLifeColor(uint32_t life, uint32_t color);
     extern uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags);
     extern void ParticleStart(uint8_t *group, int32_t count);
-    SfHitVec n;
-    SfHitVec at;
-    SfHitVec view;
+    SfTransformVector4 n;
+    SfTransformVector4 at;
+    SfTransformVector4 view;
     uint8_t *gobj;
     int32_t side;
     int32_t behind;
@@ -3042,7 +3029,6 @@ uint8_t *ParticleHitGobj(int32_t chain, int32_t id, const int32_t *pos, const in
 /* 0x8004F048: ParticleHitFlakJacket (prototype MAP name). Emits a spark burst off a hit object's flak jacket along the impact normal, skipped for the player while scoped. Retail takes the side offset from sub_800D0028 for live objects, biases it by the camera facing for the player, widens the smoke size for objects, and records the object id, type and side before the chain test; a dust burst follows when the object is in CAS state 2. gCamera is reached absolutely (--absolute-externs). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 uint8_t *ParticleHitFlakJacket(int32_t chain, int32_t id, const int32_t *pos, const int32_t *normal)
 {
-    typedef struct SfFlakVec { int32_t x, y, z, pad; } SfFlakVec;
 #ifdef SF_PS1_MATCHING
     extern uint8_t *sfFlakObjects[] __asm__("gameObjectsInfo");
     extern uint32_t sfFlakSniper[] __asm__("gSniperMode");
@@ -3064,9 +3050,9 @@ uint8_t *ParticleHitFlakJacket(int32_t chain, int32_t id, const int32_t *pos, co
     extern void ParticleInitLifeColorFade(int32_t life, uint32_t color);
     extern uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags);
     extern void ParticleStart(uint8_t *group, int32_t count);
-    SfFlakVec at;
-    SfFlakVec n;
-    SfFlakVec view;
+    SfTransformVector4 at;
+    SfTransformVector4 n;
+    SfTransformVector4 view;
     uint8_t *gobj;
     int32_t side;
     int32_t behind;
@@ -3245,17 +3231,16 @@ uint8_t *ParticleFire(int32_t owner, int32_t *position, int32_t radius, int32_t 
 #ifdef SF_PS1_MATCHING
 void *ParticleFireShow(int16_t id,void *position,int32_t size,int32_t type)
 {
-    typedef struct SfFireVec { int32_t x,y,z,pad; } SfFireVec;
     typedef struct SfFirePoint { int16_t x,y,z,pad; } SfFirePoint;
     typedef struct SfFirePath { int32_t count; SfFirePoint *points; } SfFirePath;
     typedef struct SfFireGroup { uint32_t fade; uint8_t opaque04[10]; int16_t dx,dy,dz; uint8_t opaque14[6]; int16_t wind; uint8_t opaque1C[2]; int16_t head; uint8_t opaque20[6]; uint8_t byte26,byte27; } SfFireGroup;
-    typedef struct SfFireNode { uint8_t opaque00[16]; SfFireVec velocity; uint8_t opaque20[4]; int16_t state,next; uint8_t opaque28[56]; int16_t life; uint8_t opaque62[6]; } SfFireNode;
+    typedef struct SfFireNode { uint8_t opaque00[16]; SfTransformVector4 velocity; uint8_t opaque20[4]; int16_t state,next; uint8_t opaque28[56]; int16_t life; uint8_t opaque62[6]; } SfFireNode;
     extern int32_t gLevelGameObjCount,gParticleSmokeSize;
     extern int16_t gSysInfo;
     extern SfFireNode sfFirePool[] __asm__("SfParticlePool");
     extern uint8_t sfFirePath(int32_t,int32_t *,SfFirePath **) __asm__("LevelGetPathInfo");
     extern void sfFireColor(int32_t,int32_t) __asm__("ParticleInitLifeColorNoInfrared");
-    extern SfFireGroup *sfFireExplosion(int32_t,SfFireVec *,int32_t,int32_t,int32_t,int32_t,int32_t) __asm__("iParticleExplosion");
+    extern SfFireGroup *sfFireExplosion(int32_t,SfTransformVector4 *,int32_t,int32_t,int32_t,int32_t,int32_t) __asm__("iParticleExplosion");
     extern int32_t rand(void);
     int32_t pathSpeed;
     SfFirePath *path=0;
@@ -3264,7 +3249,7 @@ void *ParticleFireShow(int16_t id,void *position,int32_t size,int32_t type)
     SfFireNode *particle;
     if(id<gLevelGameObjCount) sfFirePath(id,&pathSpeed,&path);
     if(path!=0) {
-        SfFireVec v;
+        SfTransformVector4 v;
         sfFireColor(16,0x808080);
         v.x=path->points[0].x;
         v.y=path->points[0].y;
@@ -3298,8 +3283,8 @@ void *ParticleFireShow(int16_t id,void *position,int32_t size,int32_t type)
             group->wind=0;
         }
     } else {
-        SfFireVec p;
-        SfFireVec *pos=position;
+        SfTransformVector4 p;
+        SfTransformVector4 *pos=position;
         sfFireColor(16,0x808080);
         p.x=pos->x;
         gParticleSmokeSize=0x201010;
@@ -3484,8 +3469,7 @@ int32_t ParticleNPCFireMove(uint16_t id, int32_t *pos)
     typedef struct SfFireObject { uint8_t pad_0[52]; SfFireRuntime *runtime; uint8_t pad_38[20]; } SfFireObject;
     extern void *ParticleFindGroup(int32_t id);
     extern SfFireGroup *SfFireLightGroup;
-    typedef struct SfFireVec { int32_t vx; int32_t vy; int32_t vz; int32_t pad; } SfFireVec;
-    extern SfFireVec SfFireLightPos;
+    extern SfGteVector SfFireLightPos;
 #ifdef SF_PS1_MATCHING
     extern SfFireParticle sfFirePool[] __asm__("SfParticlePool");
 #define SF_NFM_POOL sfFirePool
@@ -3507,7 +3491,7 @@ int32_t ParticleNPCFireMove(uint16_t id, int32_t *pos)
     if (g != 0) {
         i = g->head;
         if (g == SfFireLightGroup) {
-            SfFireLightPos = *(SfFireVec *)pos;
+            SfFireLightPos = *(SfGteVector *)pos;
         }
         for (; i >= 0; i = p->next) {
             p = &SF_NFM_POOL[i];
@@ -3633,8 +3617,7 @@ void ParticleGrenadeLauncher(int32_t id, int32_t *target)
 void ParticleFireWaveDeath(void)
 {
     typedef struct SfFwVec { int32_t vx, vy, vz; uint32_t : 32; } SfFwVec;
-    typedef struct SfFwMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfFwMat;
-    typedef struct SfFwDisplay { SfFwMat *frame; } SfFwDisplay;
+    typedef struct SfFwDisplay { SfGteMatrix *frame; } SfFwDisplay;
     typedef struct SfFwPart {
         uint8_t pad00[16];
         SfFwVec vel;
@@ -3724,13 +3707,12 @@ void ParticleFireWaveDeath(void)
 #ifdef SF_PS1_MATCHING
 uint8_t *ParticleHitWall(int32_t unused, SfOffset4 *pos, uint8_t *normal, uint32_t color)
 {
-    typedef struct SfHitWallVector { int32_t x, y, z, pad; } SfHitWallVector;
     extern uint32_t gSystemTick[];
     extern int32_t gParticleSmokeSize;
     extern void ParticleInitLifeColorFade(int32_t life, uint32_t color);
     extern uint8_t *ParticlePoolAllocate(int32_t count, void *owner);
     extern void ParticleStart(uint8_t *group, int32_t count);
-    SfHitWallVector n;
+    SfTransformVector4 n;
     uint8_t *g;
 
     GTEMath_VectorNormal((uint32_t)normal, (uint32_t)&n);
@@ -3824,12 +3806,6 @@ int32_t ParticleFindFloor(int32_t y)
 #ifdef SF_PS1_MATCHING
 void *ParticleSparkShower(int32_t *pos, int32_t size, int32_t color)
 {
-    typedef struct SfPssVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfPssVec;
     typedef struct SfPssGroup {
         uint8_t pad00[26];
         int16_t wind;
@@ -3847,13 +3823,13 @@ void *ParticleSparkShower(int32_t *pos, int32_t size, int32_t color)
     extern int32_t gParticleSmokeSize;
     extern int rand(void);
     extern int32_t ParticleFindFloor(int32_t y);
-    extern void ParticleInitEmitterMask(int32_t *pos, SfPssVec *mask);
+    extern void ParticleInitEmitterMask(int32_t *pos, SfTransformVector4 *mask);
     extern void ParticleInitLifeColorFade(int32_t life, int32_t color);
     extern SfPssGroup *ParticlePoolAllocate(int32_t count, void *arg);
     extern void ParticleStart(SfPssGroup *group, int32_t count);
     SfPssGroup *g = 0;
-    SfPssVec dir = {0, 4096, 0, 0};
-    SfPssVec mask;
+    SfTransformVector4 dir = {0, 4096, 0, 0};
+    SfTransformVector4 mask;
     int32_t floor;
 
     size--;
@@ -3938,20 +3914,14 @@ uint8_t *ParticleSparkSphere(const SfOffset4 * point, uint32_t color)
 #ifdef SF_PS1_MATCHING
 void ParticleSparkFence(int32_t *pos)
 {
-    typedef struct SfSparkVector {
-        int32_t vx;
-        int32_t vy;
-        int32_t vz;
-        int32_t pad;
-    } SfSparkVector;
     extern uint8_t *ParticleHitWall(int32_t unused, SfOffset4 *pos, uint8_t *normal, uint32_t color);
-    SfSparkVector dir;
-    SfSparkVector target;
+    SfGteVector dir;
+    SfGteVector target;
     int32_t kind;
     uint8_t *particle;
 
     kind = (int16_t)sub_800D0028(*(uint8_t **)(gObjPlayer + 8)) + 28;
-    target = **(SfSparkVector **)(gObjPlayer + 12);
+    target = **(SfGteVector **)(gObjPlayer + 12);
     target.vy = pos[1];
     dir.vx = target.vx - pos[0];
     dir.vy = target.vy - pos[1];
@@ -4196,12 +4166,6 @@ finish:
 #ifdef SF_PS1_MATCHING
 void ParticleUpdateLineMeter(uint8_t *group)
 {
-    typedef struct SfLmVec {
-        int32_t vx;
-        int32_t vy;
-        int32_t vz;
-        int32_t pad;
-    } SfLmVec;
     typedef struct SfLmGroup {
         uint32_t fade;
         uint32_t flags;
@@ -4230,16 +4194,16 @@ void ParticleUpdateLineMeter(uint8_t *group)
         uint32_t xy1;
     } SfLmLine;
     typedef struct SfLmParticle {
-        SfLmVec pos;
-        SfLmVec vel;
+        SfGteVector pos;
+        SfGteVector vel;
         int32_t color;
         int16_t state;
         int16_t next;
         uint8_t prim[64];
     } SfLmParticle;
     typedef struct SfLmMove {
-        SfLmVec pos;
-        SfLmVec vel;
+        SfGteVector pos;
+        SfGteVector vel;
     } SfLmMove;
     typedef struct SfLmObj {
         uint8_t pad00[12];
@@ -4258,7 +4222,7 @@ void ParticleUpdateLineMeter(uint8_t *group)
     extern void EGSDisplayTransformWorldToScreen(const void *world, int32_t *screen);
     extern int32_t ParticleUpdateMovement(uint8_t *group, void *particle);
 #define g ((SfLmGroup *)group)
-    SfLmVec screen;
+    SfGteVector screen;
     int32_t prev = 0;
     int32_t i = g->head;
     int32_t next;
@@ -4384,16 +4348,15 @@ void particleGlassTexture(uint8_t *polyPtr, int32_t x0, int32_t y0, int32_t x1, 
 #ifdef SF_PS1_MATCHING
 void ParticleBuildGlass(void *shardArg, void *aArg, void *bArg, void *cArg, int32_t plane, int32_t textured)
 {
-    typedef struct SfPbgVec { int32_t vx, vy, vz, pad; } SfPbgVec;
     typedef struct SfPbgShard { int32_t pos[3]; uint8_t pad0c[28]; uint8_t poly[40]; int16_t corner[3][3]; int16_t spin; } SfPbgShard;
     extern int32_t sfPbgRand(void) __asm__("rand");
     extern void sfPbgTexture(void *, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t) __asm__("particleGlassTexture");
     extern int32_t sfPbgAtan2(int32_t, int32_t) __asm__("ratan2");
     extern int32_t sfPbgSqrt(int32_t) __asm__("SquareRoot0");
     SfPbgShard *shard = shardArg;
-    SfPbgVec *a = aArg;
-    SfPbgVec *b = bArg;
-    SfPbgVec *c = cArg;
+    SfGteVector *a = aArg;
+    SfGteVector *b = bArg;
+    SfGteVector *c = cArg;
     int32_t tx, ty, tz;
     int32_t cx, cy, cz;
     int32_t x0, y0, z0;
@@ -4479,13 +4442,6 @@ int32_t ParticleRangeMask(int32_t extent)
 /* 0x80052480: ParticleGlassPaneWall (prototype MAP name; counterpart 0x80052DC8). Shatters a glass pane: optionally binds the model texture (tpage, clut and texture window halfs at gp+2792..2828), builds the emitter plane from the pane extents, pushes away from the shooter unless the pane is a fixed class-49 object, spawns the shard group and two dust puffs, then seeds the pane edge shards through ParticleBuildGlass with a random fall speed and spin. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 uint8_t *ParticleGlassPaneWall(int32_t shooter, uint8_t *obj, int32_t *min, int32_t *max, int32_t *dir)
 {
-    typedef struct SfPaneVec
-    {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfPaneVec;
 
     typedef struct SfPaneTexture
     {
@@ -4543,13 +4499,13 @@ uint8_t *ParticleGlassPaneWall(int32_t shooter, uint8_t *obj, int32_t *min, int3
     extern uint8_t *ParticlePoolAllocate(int32_t count, int32_t flags);
     extern void ParticleStart(uint8_t *group, int32_t count);
 #define SF_PANE_FIXED(id) ((id) != 666 && gameObjectsModelInfo[gameObjectsInfo[id].definition_00].class_00 == 49)
-    SfPaneVec center;
-    SfPaneVec size;
-    SfPaneVec push = { 0, 0, 0, 0 };
-    SfPaneVec delta;
+    SfTransformVector4 center;
+    SfTransformVector4 size;
+    SfTransformVector4 push = { 0, 0, 0, 0 };
+    SfTransformVector4 delta;
     SfPaneTexture tex;
-    SfPaneVec pos;
-    SfPaneVec edge;
+    SfTransformVector4 pos;
+    SfTransformVector4 edge;
     int32_t plane;
     int32_t rows;
     int32_t cols;
@@ -4615,7 +4571,7 @@ uint8_t *ParticleGlassPaneWall(int32_t shooter, uint8_t *obj, int32_t *min, int3
         delta.y = pos.y - center.y;
         delta.z = pos.z - center.z;
     } else {
-        delta = *(SfPaneVec *)dir;
+        delta = *(SfTransformVector4 *)dir;
     }
     if (dz < dx) {
         plane = 3;
@@ -4757,9 +4713,6 @@ uint8_t *ParticleGlassPaneWall(int32_t shooter, uint8_t *obj, int32_t *min, int3
 #ifdef SF_PS1_MATCHING
 uint8_t *ParticleGlassPaneCeiling(int32_t unused, int32_t id, int32_t *minPtr, int32_t *maxPtr)
 {
-    typedef struct SfGcVec {
-        int32_t vx, vy, vz, pad;
-    } SfGcVec;
     typedef struct SfGcPoint {
         int16_t x, y, z, pad;
     } SfGcPoint;
@@ -4792,12 +4745,12 @@ uint8_t *ParticleGlassPaneCeiling(int32_t unused, int32_t id, int32_t *minPtr, i
     extern int32_t LevelGetPathInfo(int32_t id, int32_t *velocity, SfGcPath **path);
     extern int32_t ParticleFindFloor(int32_t y);
     extern int32_t ParticleRangeMask(int32_t value);
-    extern void ParticleInitEmitterMask(SfGcVec *origin, SfGcVec *mask);
+    extern void ParticleInitEmitterMask(SfGteVector *origin, SfGteVector *mask);
     extern void ParticleInitAngle(int32_t angle, int32_t a1, int32_t a2);
     extern void ParticleInitLifeColor(int32_t life, int32_t color);
     extern SfGcGroup *ParticlePoolAllocate(int32_t count, void *owner);
     extern void ParticleStart(SfGcGroup *group, int32_t count);
-    extern void ParticleBuildGlass(SfGcParticle *p, SfGcVec *pos, SfGcVec *edge, SfGcVec *center, int32_t type, int32_t textured);
+    extern void ParticleBuildGlass(SfGcParticle *p, SfGteVector *pos, SfGteVector *edge, SfGteVector *center, int32_t type, int32_t textured);
     extern int rand(void);
     extern int16_t SfHalf_80116768;
     extern int16_t SfHalf_8011676C;
@@ -4805,13 +4758,13 @@ uint8_t *ParticleGlassPaneCeiling(int32_t unused, int32_t id, int32_t *minPtr, i
     extern int16_t SfHalf_80116774;
     extern int32_t gParticleSmokeSize;
     extern int16_t SfParticleActiveCount;
-    extern SfGcVec SfData_8010C888;
+    extern SfGteVector SfData_8010C888;
     extern SfGcParticle SfParticlePool[];
-#define min ((SfGcVec *)minPtr)
-#define max ((SfGcVec *)maxPtr)
+#define min ((SfGteVector *)minPtr)
+#define max ((SfGteVector *)maxPtr)
 #define GOBJ_TYPE(i) ((i) == 666 ? 666 : gameObjectsModelInfo[gameObjectsInfo[i].definition_00].class_00)
-    SfGcVec center;
-    SfGcVec size;
+    SfGteVector center;
+    SfGteVector size;
     int32_t velocity;
     SfGcPath *path;
     int32_t rows;
@@ -4899,8 +4852,8 @@ uint8_t *ParticleGlassPaneCeiling(int32_t unused, int32_t id, int32_t *minPtr, i
         }
     }
     if (g != 0 && (i = g->head) >= 0) {
-        SfGcVec pos;
-        SfGcVec edge;
+        SfGteVector pos;
+        SfGteVector edge;
 
         g->unk25 = 3;
         spin = (rand() & 0x3F) - 0x1F;
@@ -4980,12 +4933,6 @@ uint8_t *ParticleGlassPaneCeiling(int32_t unused, int32_t id, int32_t *minPtr, i
 #ifdef SF_PS1_MATCHING
 int32_t ParticleUpdateMovement(uint8_t *group, void *particle)
 {
-    typedef struct SfPmVec {
-        int32_t vx;
-        int32_t vy;
-        int32_t vz;
-        int32_t pad;
-    } SfPmVec;
     typedef struct SfPmGroup {
         uint32_t fade;
         uint32_t flags;
@@ -4998,14 +4945,14 @@ int32_t ParticleUpdateMovement(uint8_t *group, void *particle)
         uint8_t unk22;
     } SfPmGroup;
     typedef struct SfPmParticle {
-        SfPmVec pos;
-        SfPmVec vel;
+        SfGteVector pos;
+        SfGteVector vel;
         int32_t color;
         int16_t state;
     } SfPmParticle;
     typedef struct SfPmMove {
-        SfPmVec pos;
-        SfPmVec vel;
+        SfGteVector pos;
+        SfGteVector vel;
     } SfPmMove;
     typedef struct SfPmObj {
         uint8_t pad00[12];
@@ -5018,7 +4965,7 @@ int32_t ParticleUpdateMovement(uint8_t *group, void *particle)
         uint8_t pad38[20];
     } SfPmInfo;
     extern SfPmInfo *sfPmInfos __asm__("gameObjectsInfo");
-    extern SfPmVec SfData_8012FA20;
+    extern SfGteVector SfData_8012FA20;
 #define g ((SfPmGroup *)group)
 #define p ((SfPmParticle *)particle)
     uint32_t flags = g->flags;
@@ -5338,12 +5285,6 @@ void ParticleUpdateFireLight(void)
 #ifdef SF_PS1_MATCHING
 void ParticleUpdate(void)
 {
-    typedef struct SfPuVec {
-        int32_t vx;
-        int32_t vy;
-        int32_t vz;
-        int32_t pad;
-    } SfPuVec;
     typedef struct SfPuGroup {
         uint8_t pad00[8];
         int16_t x;
@@ -5417,8 +5358,8 @@ void ParticleUpdate(void)
     extern void SfPuLightOff(SfPuLight *light) __asm__("EGSDisplayPointSourceOff");
     extern void SfPuExplode(int32_t id, void *pos, uint8_t kind) __asm__("DamageExplosion");
     extern void SfPuGrenade(SfPuGroup *g) __asm__("ParticleUpdateGrenadeLauncher");
-    extern void SfPuTip(SfPuPlayer *player, SfPuVec *tip) __asm__("WeaponGetTip");
-    extern void SfPuFramePos(void *frame, int32_t mode, SfPuVec *pos) __asm__("EGSFrameSetPosition");
+    extern void SfPuTip(SfPuPlayer *player, SfGteVector *tip) __asm__("WeaponGetTip");
+    extern void SfPuFramePos(void *frame, int32_t mode, SfGteVector *pos) __asm__("EGSFrameSetPosition");
     extern void SfPuGetDisplay(void *camera, void **out) __asm__("CameraGetDisplay");
     extern void SfPuSetupView(void *view) __asm__("EGSDisplaySetupTransformWorldToScreen");
     extern void SfPuSong(int32_t a, int32_t b, int32_t c, int32_t d) __asm__("SysPlaySong");
@@ -5442,10 +5383,10 @@ void ParticleUpdate(void)
     extern void *SfPuView __asm__("SfParticleViewMatrixRef");
     extern SfPuParticle SfPuPool[64] __asm__("SfParticlePool");
     extern SfPuLight SfPuLauncherLight __asm__("SfGrenadeLauncherLight");
-    extern SfPuVec SfPuTaserTip __asm__("SfTaserTip");
-    extern SfPuVec SfPuTaserStart __asm__("SfTaserTipStart");
-    SfPuVec pos;
-    SfPuVec base;
+    extern SfGteVector SfPuTaserTip __asm__("SfTaserTip");
+    extern SfGteVector SfPuTaserStart __asm__("SfTaserTipStart");
+    SfGteVector pos;
+    SfGteVector base;
     extern int16_t particleBreathFlag;
     int32_t i;
     int32_t index;

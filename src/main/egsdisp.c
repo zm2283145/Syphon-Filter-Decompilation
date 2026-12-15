@@ -1593,7 +1593,6 @@ void EGSDisplaySortFade(uint32_t **ot)
 /* 0x800CBCB8: EGSDisplayRegisterHMDDamage (prototype and demo MAP name). For the camera target it refreshes the Gabe damage cache when empty or stale; then finds the cache entry for the animation frame, locates the hit vertex (by vertex search or bone normal, transforming the hit point by the bone matrix in the latter case) and inserts its id into the entry's sorted ten-slot damage list, returning 1 when added. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 int32_t EGSDisplayRegisterHMDDamage(void *anim, int32_t bone, int32_t *in, int32_t *out, uint8_t byVertex)
 {
-    typedef struct SfRhMatrix { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfRhMatrix;
     typedef struct SfRhHmd { uint8_t pad_0[16]; SfGabeCache *cache; } SfRhHmd;
     typedef struct SfRhModel { uint8_t pad_0[32]; SfRhHmd *info; } SfRhModel;
     typedef struct SfRhAnim { uint8_t pad_0[16]; SfRhModel *model; uint32_t pad_14; uint8_t *key; } SfRhAnim;
@@ -1613,7 +1612,7 @@ int32_t EGSDisplayRegisterHMDDamage(void *anim, int32_t bone, int32_t *in, int32
     SfRhHmd *hmd = ((SfRhAnim *)anim)->model->info;
     SfGabeCache *list = hmd->cache;
     SfGabeEntry *e;
-    SfRhMatrix *m;
+    SfGteMatrix *m;
     uint32_t found;
     uint32_t id;
     int32_t i;
@@ -1634,7 +1633,7 @@ int32_t EGSDisplayRegisterHMDDamage(void *anim, int32_t bone, int32_t *in, int32
     for (i = 0; i < list->count; i++) {
         e = &list->entries[i];
         if (e->frame == ((SfRhAnim *)anim)->key) {
-            m = ((SfRhMatrix **)e->frame)[bone];
+            m = ((SfGteMatrix **)e->frame)[bone];
             found = byVertex ? EGSDisplayFindAnimBoneVertexNearAndFacing(anim, bone, in, out)
                              : EGSDisplayFindHMDBoneNormalFacing(hmd, bone, in, anim);
             if (found == 0) {
@@ -1901,14 +1900,12 @@ void EGSDisplayFlashlightOffInterrupt(void)
 #ifdef SF_PS1_MATCHING
 int32_t EGSDisplaySort(uint8_t run, int32_t tick)
 {
-    typedef struct SfEdVec { int32_t vx, vy, vz, pad; } SfEdVec;
-    typedef struct SfEdMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfEdMat;
-    typedef struct SfEdFrame { SfEdMat matrix; } SfEdFrame;
+    typedef struct SfEdFrame { SfGteMatrix matrix; } SfEdFrame;
     typedef struct SfEdNode { void *data; void *prev; struct SfEdNode *next; } SfEdNode;
-    typedef struct SfEdFl { uint8_t pad00[4]; uint32_t headFlag; SfEdFrame *frame; uint8_t pad0c[16]; int32_t color; SfEdMat ws; } SfEdFl;
+    typedef struct SfEdFl { uint8_t pad00[4]; uint32_t headFlag; SfEdFrame *frame; uint8_t pad0c[16]; int32_t color; SfGteMatrix ws; } SfEdFl;
     typedef struct SfEdFLEntry { int32_t x, y, z; uint32_t angle; } SfEdFLEntry;
-    typedef struct SfEdCoord { int32_t flg; SfEdMat coord; } SfEdCoord;
-    typedef struct SfEdView { SfEdMat view; SfEdCoord *super; } SfEdView;
+    typedef struct SfEdCoord { int32_t flg; SfGteMatrix coord; } SfEdCoord;
+    typedef struct SfEdView { SfGteMatrix view; SfEdCoord *super; } SfEdView;
     typedef struct SfEdAnim { uint8_t pad00[10]; uint8_t flags; uint8_t pad0b; SfEdFrame *frame; uint8_t pad10[24]; int32_t unk28; } SfEdAnim;
     typedef struct SfEdCam {
         SfEdFrame *frame;
@@ -1974,16 +1971,16 @@ int32_t EGSDisplaySort(uint8_t run, int32_t tick)
     extern int32_t lastCounterTickSort_ __asm__("lastCounterTickSort");
     extern uint16_t SfStreamFlags_ __asm__("SfStreamFlags");
     extern SfEdFLEntry gFLArray[];
-    extern SfEdMat GsIDMATRIX2;
+    extern SfGteMatrix GsIDMATRIX2;
     extern SfEdView gGabeView;
     extern SfEdCoord gGabeCoord_ __asm__("SfData_8013C5D8");
-    extern SfEdVec gPCGouraudLight;
-    extern SfEdVec gFoo;
-    extern SfEdMat gCameraWSMatrix;
-    extern SfEdMat GsWSMATRIX_ __asm__("GsWSMATRIX");
+    extern SfGteVector gPCGouraudLight;
+    extern SfGteVector gFoo;
+    extern SfGteMatrix gCameraWSMatrix;
+    extern SfGteMatrix GsWSMATRIX_ __asm__("GsWSMATRIX");
     extern uint32_t SfIrImageTags[];
     extern uint32_t SfInterruptFlashlight_[] __asm__("SfInterruptFlashlight");
-    extern void GsSetFlatLight_(int32_t id, SfEdVec *v) __asm__("GsSetFlatLight");
+    extern void GsSetFlatLight_(int32_t id, SfGteVector *v) __asm__("GsSetFlatLight");
     extern void GsSetWorkBase_(uint8_t *base) __asm__("sub_800E9F74");
     extern void GsInitCoordinate2_(void *super, SfEdCoord *base) __asm__("GsInitCoordinate2");
     extern void GsSetLightMode_(int32_t mode) __asm__("GsSetLightMode");
@@ -2001,13 +1998,13 @@ int32_t EGSDisplaySort(uint8_t run, int32_t tick)
     extern void EGSDisplaySubdividePolys_(void) __asm__("EGSDisplaySubdividePolys");
     extern void AddPrim_(uint32_t *ot, void *p) __asm__("AddPrim");
     extern void StreamPacketFull_(void) __asm__("PlayerRollSndCASAnimCB");
-    static const SfEdVec upInit = {0, 0x1000, 0, 0};
-    SfEdVec dir;
-    SfEdVec up;
-    SfEdVec fd;
-    SfEdMat m;
-    SfEdVec c1;
-    SfEdVec c2;
+    static const SfGteVector upInit = {0, 0x1000, 0, 0};
+    SfGteVector dir;
+    SfGteVector up;
+    SfGteVector fd;
+    SfGteMatrix m;
+    SfGteVector c1;
+    SfGteVector c2;
     SfEdAnim *ref;
     uint8_t movie;
     uint8_t stream = 0;
@@ -2921,7 +2918,6 @@ int32_t EGSCameraCreate(SfFrame *parent, SfVector3 *posPtr, uint16_t dist, void 
 /* 0x800CB424: same instruction shape as Syphon Filter 2 (SCUS-94451) EGSDisplayTransformWorldPointToScreen at 0x80015B6C. Name aligned by demo SIPHON.MAP sha256 a53e94af (order), prototype SIPHON.MAP (order). */
 int32_t EGSDisplayTransformWorldPointToScreen(int32_t *world, void *camera_, int32_t *out)
 {
-    typedef struct { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfMat;
     typedef struct { void *frame; uint16_t focal; } SfProjCam;
 #ifdef SF_PS1_MATCHING
     extern uint32_t GetResolution_l(int16_t *w, int16_t *h) __asm__("EGSDeviceGraphicsGetResolution");
@@ -2929,17 +2925,17 @@ int32_t EGSDisplayTransformWorldPointToScreen(int32_t *world, void *camera_, int
 #define GetResolution_l(w, h) EGSDeviceGraphicsGetResolution((uint16_t *)(w), (uint16_t *)(h))
 #endif
 #ifdef SF_PS1_MATCHING
-    extern int32_t GetMatrix_l(void *frame, void *relative, SfMat *m) __asm__("EGSFrameGetMatrix");
+    extern int32_t GetMatrix_l(void *frame, void *relative, SfGteMatrix *m) __asm__("EGSFrameGetMatrix");
 #else
 #define GetMatrix_l(frame, relative, m) EGSFrameGetMatrix((SfAddress)(uintptr_t)(frame), (SfAddress)(uintptr_t)(relative), (uint32_t *)(uintptr_t)(m))
 #endif
 #ifdef SF_PS1_MATCHING
-    extern int ReverseTransform_l(int32_t *point, SfMat *m, int32_t *out) __asm__("EGSGeometry_ReverseTransformPoint");
+    extern int ReverseTransform_l(int32_t *point, SfGteMatrix *m, int32_t *out) __asm__("EGSGeometry_ReverseTransformPoint");
 #else
 #define ReverseTransform_l(point, m, out) EGSGeometry_ReverseTransformPoint((point), (m), (out))
 #endif
 #define camera ((SfProjCam *)camera_)
-    SfMat m;
+    SfGteMatrix m;
     int16_t w;
     int16_t h;
     int32_t v;
@@ -3326,12 +3322,11 @@ void FinalizePointSources(void)
         uint8_t pad00[4]; SfFpsFrame *frame; SfFpsAnim *anim; int32_t color;
         int16_t pos[3]; int16_t radius; int32_t count; int32_t sum[3]; SfFpsAnim *anim2;
     } SfFpsSource;
-    typedef struct SfFpsVec { int32_t vx; int32_t vy; int32_t vz; int32_t pad; } SfFpsVec;
     extern SfFpsSource sfFpsArray[] __asm__("gPointSourceArray");
     extern int32_t sfFpsCount __asm__("gPointSourceCount");
     extern int32_t sfFpsCollideXZ __asm__("gCollideXZ");
     extern void sfFpsInitFaceList(void) __asm__("EGSFastInitFaceList");
-    SfFpsVec v;
+    SfGteVector v;
     SfFpsSource *ps;
     SfFpsAnim *a2;
     SfFpsAnim *a;
@@ -3559,20 +3554,8 @@ sint32 EGSDisplayGetPointSector(uint32 a1)
 #ifdef SF_PS1_MATCHING
 void EGSDisplayRegisterDamage(void *posPtr, void *dirPtr, void *normalPtr, void *texPtr, void *ownerPtr)
 {
-    typedef struct SfRdVec {
-        int32_t vx;
-        int32_t vy;
-        int32_t vz;
-        int32_t pad;
-    } SfRdVec;
-    typedef struct SfRdSVec {
-        int16_t vx;
-        int16_t vy;
-        int16_t vz;
-        int16_t pad;
-    } SfRdSVec;
     typedef struct SfRdPoly {
-        SfRdSVec v[4];
+        SfGteSVector v[4];
         int32_t active;
         void *owner;
         int32_t uv[4];
@@ -3590,13 +3573,13 @@ void EGSDisplayRegisterDamage(void *posPtr, void *dirPtr, void *normalPtr, void 
     extern int32_t sfRdPtr __asm__("gDamagePolyPtr");
     extern SfRdPoly sfRdPolys[] __asm__("gDamagePolys");
     extern uint8_t D_80116514;
-#define pos ((SfRdVec *)posPtr)
-#define dir ((SfRdVec *)dirPtr)
-#define normal ((SfRdVec *)normalPtr)
+#define pos ((SfGteVector *)posPtr)
+#define dir ((SfGteVector *)dirPtr)
+#define normal ((SfGteVector *)normalPtr)
 #define tex ((SfRdTex *)texPtr)
 #define ownerId ((int32_t)ownerPtr)
-    SfRdVec a;
-    SfRdVec b;
+    SfGteVector a;
+    SfGteVector b;
     SfRdPoly *d;
     int32_t shift;
     int32_t u;
@@ -3729,21 +3712,16 @@ int32_t EGSDisplayHASetCurrentFrame(uint8_t *display, int32_t id, uint32_t frame
 #ifdef SF_PS1_MATCHING
 void EGSDisplaySetAlternateViewpoint(uint8_t *matrix)
 {
-    typedef struct SfAvMatrix {
-        int16_t m[3][3];
-        int16_t pad;
-        int32_t t[3];
-    } SfAvMatrix;
     typedef struct SfAvCoord {
         uint32_t flg;
-        SfAvMatrix coord;
+        SfGteMatrix coord;
     } SfAvCoord;
     extern SfAvCoord SfData_8013C5D8;
     extern uint8_t SfData_801311F0[];
-    extern SfAvMatrix SfData_8012FD48;
-    extern SfAvMatrix SfData_8012DB60;
-    extern SfAvMatrix GsWSMATRIX;
-    SfAvMatrix *m = (SfAvMatrix *)matrix;
+    extern SfGteMatrix SfData_8012FD48;
+    extern SfGteMatrix SfData_8012DB60;
+    extern SfGteMatrix GsWSMATRIX;
+    SfGteMatrix *m = (SfGteMatrix *)matrix;
 
     SfData_8013C5D8.flg = 0;
     m->m[0][2] = -m->m[0][2];

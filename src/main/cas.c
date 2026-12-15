@@ -1082,18 +1082,17 @@ void ObjectAmbientSndRemove(uint8_t *timer, int32_t a, int32_t b, uint8_t *obj)
 #ifdef SF_PS1_MATCHING
 void ObjectAmbientSndTick(void *record)
 {
-    typedef struct SfAmbVec { int32_t x,y,z,pad; } SfAmbVec;
-    typedef struct SfAmbObject { uint8_t flags,flags01; uint8_t opaque02[10]; SfAmbVec *position; } SfAmbObject;
+    typedef struct SfAmbObject { uint8_t flags,flags01; uint8_t opaque02[10]; SfTransformVector4 *position; } SfAmbObject;
     typedef struct SfAmbInfo { uint8_t opaque00[24]; int32_t x,y,z; uint8_t opaque24[16]; SfAmbObject *runtime; uint8_t opaque38[20]; } SfAmbInfo;
     typedef struct SfAmbQueue { int32_t word00,count; int32_t ids[12]; int32_t channel,song; } SfAmbQueue;
     extern SfAmbObject *sfAmbPlayer __asm__("gObjPlayer");
     extern SfAmbInfo *sfAmbInfo __asm__("gameObjectsInfo");
-    extern void sfAmbDistance(SfAmbVec *,SfAmbVec *,int32_t *) __asm__("EGSGeometry_GetFuzzyXZDistancePoint2Point");
+    extern void sfAmbDistance(SfTransformVector4 *,SfTransformVector4 *,int32_t *) __asm__("EGSGeometry_GetFuzzyXZDistancePoint2Point");
     extern void sfAmbStart(int32_t,int32_t,SfAmbObject *) __asm__("SfObjectStartSong");
     extern void sfAmbStop(int32_t,SfAmbObject *) __asm__("SfObjectStopSong");
     extern void sfAmbQueue(void (*)(void *),int32_t,void *) __asm__("SysExeTickQueueTimer");
     SfAmbQueue *timer=record;
-    SfAmbVec pos,player;
+    SfTransformVector4 pos,player;
     int32_t distance,count,i;
     SfAmbObject *object;
     int32_t id;

@@ -17,14 +17,13 @@ void ShadowInit(void)
 #define SF_SHADOW_FIX(x) ((x) >= 0 ? (x) >> 12 : -(-(x) >> 12))
 #define SF_SHADOW_MAX(a, b) ((a) > (b) ? (a) : (b))
 #define SF_SHADOW_MIN(a, b) ((a) > (b) ? (b) : (a))
-    typedef struct SfShadowVector { int32_t x, y, z, pad; } SfShadowVector;
     typedef struct SfShadowPolygon { int32_t data; uint8_t pad04[44]; } SfShadowPolygon;
     typedef struct SfShadowEntry { SfShadowPolygon polygons[4]; } SfShadowEntry;
     extern SfShadowEntry sfShadowPool[6] __asm__("mShadowPool");
     extern uint16_t sfShadowTexture[32][16] __asm__("mShadowTexture");
     extern uint32_t mShadowRequestList;
-    extern void sfShadowModulus(SfShadowVector *, int32_t *) __asm__("EGSMath_VectorModulus");
-    SfShadowVector point;
+    extern void sfShadowModulus(SfTransformVector4 *, int32_t *) __asm__("EGSMath_VectorModulus");
+    SfTransformVector4 point;
     int32_t length;
     int32_t i, j, intensity;
 
@@ -154,19 +153,13 @@ void ShadowBuildPolys(uint8_t *shadow, int32_t *center, int32_t *points, int32_t
 #ifdef SF_PS1_MATCHING
 uint8_t ShadowUpdateObject(uint32_t object, SfShadowPacket *packet, int32_t mode)
 {
-    typedef struct SfSdVec {
-        int32_t vx;
-        int32_t vy;
-        int32_t vz;
-        int32_t pad;
-    } SfSdVec;
     typedef struct SfSdCaster {
         uint8_t pad000[312];
         uint8_t matrix[20];
         int32_t pos[3];
     } SfSdCaster;
     typedef struct SfSdState {
-        SfSdVec pos;
+        SfGteVector pos;
         uint8_t pad010[284];
         int32_t groundY;
         uint8_t pad130[104];
@@ -176,20 +169,20 @@ uint8_t ShadowUpdateObject(uint32_t object, SfShadowPacket *packet, int32_t mode
         uint8_t pad00[12];
         SfSdState *state;
     } SfSdObj;
-    extern uint8_t SfSdOutline(SfSdObj *obj, SfSdVec *center, SfSdVec *points, int32_t count) __asm__("ShadowCalculateFootprint");
+    extern uint8_t SfSdOutline(SfSdObj *obj, SfGteVector *center, SfGteVector *points, int32_t count) __asm__("ShadowCalculateFootprint");
     extern uint8_t SfSdColour(SfSdObj *obj, uint8_t *rgb) __asm__("ShadowGetIntensity");
-    extern void SfSdDraw(SfShadowPacket *shadow, SfSdVec *center, SfSdVec *points, int32_t count, uint8_t *rgb) __asm__("ShadowBuildPolys");
+    extern void SfSdDraw(SfShadowPacket *shadow, SfGteVector *center, SfGteVector *points, int32_t count, uint8_t *rgb) __asm__("ShadowBuildPolys");
     extern void SfSdSetup(void *camera, void *matrix) __asm__("EGSDisplaySetupTransformLocalToScreen");
-    extern void SfSdProject(SfSdVec *in, SfSdVec *out) __asm__("EGSDisplayTransformWorldToScreen");
+    extern void SfSdProject(SfGteVector *in, SfGteVector *out) __asm__("EGSDisplayTransformWorldToScreen");
     extern int32_t SfSdSniperMode __asm__("gSniperMode");
     extern void *SfSdSniperCam __asm__("gSniperCam");
     extern void **SfSdCamera __asm__("gCamera");
     SfSdObj *obj = (SfSdObj *)object;
-    SfSdVec center;
-    SfSdVec pos;
-    SfSdVec screenCenter;
-    SfSdVec points[8];
-    SfSdVec screenPoints[8];
+    SfGteVector center;
+    SfGteVector pos;
+    SfGteVector screenCenter;
+    SfGteVector points[8];
+    SfGteVector screenPoints[8];
     uint8_t rgb[4];
     SfSdCaster *caster;
     void *camera;
@@ -228,23 +221,6 @@ uint8_t ShadowUpdateObject(uint32_t object, SfShadowPacket *packet, int32_t mode
 #ifdef SF_PS1_MATCHING
 uint8_t ShadowCalculateFootprint(void *objArg, void *centerArg, void *pointsArg, int32_t count)
 {
-    typedef struct SfOlVec {
-        int32_t vx;
-        int32_t vy;
-        int32_t vz;
-        int32_t pad;
-    } SfOlVec;
-    typedef struct SfOlSVec {
-        int16_t vx;
-        int16_t vy;
-        int16_t vz;
-        int16_t pad;
-    } SfOlSVec;
-    typedef struct SfOlMat {
-        int16_t m[3][3];
-        int16_t pad;
-        int32_t t[3];
-    } SfOlMat;
     typedef struct SfOlModel {
         uint8_t pad00[40];
         uint32_t flags;
@@ -253,48 +229,48 @@ uint8_t ShadowCalculateFootprint(void *objArg, void *centerArg, void *pointsArg,
         uint8_t pad00[8];
         uint8_t flags;
         uint8_t pad09[3];
-        SfOlMat *frame;
+        SfGteMatrix *frame;
         SfOlModel *model;
         uint8_t pad14[4];
-        SfOlMat **bones;
+        SfGteMatrix **bones;
     } SfOlAnim;
     typedef struct SfOlObj {
         uint8_t pad00[8];
         SfOlAnim *anim;
-        SfOlVec *pos;
+        SfGteVector *pos;
         uint8_t pad10[18];
         uint8_t kind;
     } SfOlObj;
-    extern const SfOlVec SfOlUp __asm__("D_80013554");
-    extern void SfOlNormal(SfOlVec *in, SfOlVec *out) __asm__("GTEMath_VectorNormal");
-    extern void SfOlTranspose(SfOlMat *in, SfOlMat *out) __asm__("TransposeMatrix");
-    extern void SfOlSetRot(SfOlMat *m) __asm__("SetRotMatrix");
-    extern void SfOlSetTrans(SfOlMat *m) __asm__("SetTransMatrix");
-    extern void SfOlApply(SfOlSVec *in, SfOlVec *out) __asm__("ApplyRotMatrix");
+    extern const SfGteVector SfOlUp __asm__("D_80013554");
+    extern void SfOlNormal(SfGteVector *in, SfGteVector *out) __asm__("GTEMath_VectorNormal");
+    extern void SfOlTranspose(SfGteMatrix *in, SfGteMatrix *out) __asm__("TransposeMatrix");
+    extern void SfOlSetRot(SfGteMatrix *m) __asm__("SetRotMatrix");
+    extern void SfOlSetTrans(SfGteMatrix *m) __asm__("SetTransMatrix");
+    extern void SfOlApply(SfGteSVector *in, SfGteVector *out) __asm__("ApplyRotMatrix");
 #define SF_OL_FIX(x) ((x) >= 0 ? (x) >> 12 : -(-(x) >> 12))
 #define SF_OL_HALF(x) ((x) >= 0 ? (x) >> 1 : -(-(x) >> 1))
 #define SF_OL_MIRROR(d, s) ((d)->vx = -(s)->vx, (d)->vy = (s)->vy, (d)->vz = -(s)->vz)
 #define obj ((SfOlObj *)objArg)
-#define center ((SfOlVec *)centerArg)
-#define points ((SfOlVec *)pointsArg)
+#define center ((SfGteVector *)centerArg)
+#define points ((SfGteVector *)pointsArg)
     int32_t i;
 
     if ((uint32_t)(obj->kind - 1) < 2) {
         if ((obj->anim->model->flags & 0x400000) && !(obj->anim->flags & 0x10) && obj->pos != 0) {
-            SfOlVec box[2] = { { -32, 0, -16 }, { 32, 0, 16 } };
-            SfOlMat basis;
+            SfGteVector box[2] = { { -32, 0, -16 }, { 32, 0, 16 } };
+            SfGteMatrix basis;
 
             {
                 int32_t joints[5] = { 0, 7, 1, 9, 3 };
-                SfOlVec reach[5] = { { 32, 0, 16 }, { 12, 0, 16 }, { 12, 0, 16 }, { 3, 0, 3 }, { 3, 0, 3 } };
-                SfOlVec origin;
-                SfOlMat local = { 0 };
-                SfOlVec ahead;
+                SfGteVector reach[5] = { { 32, 0, 16 }, { 12, 0, 16 }, { 12, 0, 16 }, { 3, 0, 3 }, { 3, 0, 3 } };
+                SfGteVector origin;
+                SfGteMatrix local = { 0 };
+                SfGteVector ahead;
 
                 origin = *obj->pos;
                 {
-                    SfOlVec across;
-                    SfOlVec up = SfOlUp;
+                    SfGteVector across;
+                    SfGteVector up = SfOlUp;
 
                     ahead.vx = obj->anim->frame->m[0][2];
                     ahead.vy = obj->anim->frame->m[1][2];
@@ -325,10 +301,10 @@ uint8_t ShadowCalculateFootprint(void *objArg, void *centerArg, void *pointsArg,
                 SfOlSetTrans(&local);
                 {
                     for (i = 0; i < 5; i++) {
-                        SfOlVec v;
-                        SfOlSVec s;
-                        SfOlVec lo;
-                        SfOlVec hi;
+                        SfGteVector v;
+                        SfGteSVector s;
+                        SfGteVector lo;
+                        SfGteVector hi;
                         int32_t j = joints[i];
 
                         v.vx = obj->anim->bones[j]->t[0];
@@ -369,14 +345,14 @@ uint8_t ShadowCalculateFootprint(void *objArg, void *centerArg, void *pointsArg,
                 }
             }
             {
-                SfOlVec ax;
-                SfOlVec az;
-                SfOlVec ex;
-                SfOlVec ez;
-                SfOlVec hx;
-                SfOlVec hz;
-                SfOlVec cx;
-                SfOlVec cz;
+                SfGteVector ax;
+                SfGteVector az;
+                SfGteVector ex;
+                SfGteVector ez;
+                SfGteVector hx;
+                SfGteVector hz;
+                SfGteVector cx;
+                SfGteVector cz;
 
                 {
                     ax.vx = basis.m[0][0];
@@ -551,21 +527,19 @@ void ShadowProcess(void)
 #ifdef SF_PS1_MATCHING
 uint8_t sub_8009498C(void *normalArg, void *outArg)
 {
-    typedef struct SfScpVec { int32_t vx, vy, vz, pad; } SfScpVec;
-    typedef struct SfScpPlane { SfScpVec point; SfScpVec normal; } SfScpPlane;
-    typedef struct SfScpMatrix { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfScpMatrix;
-    extern const SfScpVec sfScpAxisY __asm__("D_80013554");
-    extern const SfScpVec sfScpAxisX __asm__("D_80013564");
-    extern const SfScpVec sfScpAxisZ __asm__("D_80013574");
-    extern const SfScpVec sfScpOrigin __asm__("D_80013584");
+    typedef struct SfScpPlane { SfGteVector point; SfGteVector normal; } SfScpPlane;
+    extern const SfGteVector sfScpAxisY __asm__("D_80013554");
+    extern const SfGteVector sfScpAxisX __asm__("D_80013564");
+    extern const SfGteVector sfScpAxisZ __asm__("D_80013574");
+    extern const SfGteVector sfScpOrigin __asm__("D_80013584");
     extern const SfScpPlane sfScpGround __asm__("D_80013594");
-    extern void EGSGeometryINT_PointProjectOnPlaneAlongY(SfScpVec *, SfScpPlane *, uint8_t *, int32_t *);
-    SfScpVec *normal = normalArg;
-    SfScpMatrix *out = outArg;
-    SfScpVec ax = sfScpAxisX;
-    SfScpVec ay = sfScpAxisY;
-    SfScpVec az = sfScpAxisZ;
-    SfScpVec t = sfScpOrigin;
+    extern void EGSGeometryINT_PointProjectOnPlaneAlongY(SfGteVector *, SfScpPlane *, uint8_t *, int32_t *);
+    SfGteVector *normal = normalArg;
+    SfGteMatrix *out = outArg;
+    SfGteVector ax = sfScpAxisX;
+    SfGteVector ay = sfScpAxisY;
+    SfGteVector az = sfScpAxisZ;
+    SfGteVector t = sfScpOrigin;
     SfScpPlane plane;
     uint8_t ok;
     int32_t y0;
@@ -603,18 +577,18 @@ uint8_t sub_8009498C(void *normalArg, void *outArg)
             if (az.vx < -0x7E66 || az.vx > 0x7E66 || az.vy < -0x7E66 || az.vy > 0x7E66 || az.vz < -0x7E66 || az.vz > 0x7E66) {
                 EGSMathFIX_VectorScaleToLength(&az.vx, 0x7E66, &az.vx);
             }
-            ((SfScpMatrix *)outArg)->m[0][0] = ax.vx;
-            ((SfScpMatrix *)outArg)->m[1][0] = ax.vy;
-            ((SfScpMatrix *)outArg)->m[2][0] = ax.vz;
-            ((SfScpMatrix *)outArg)->m[0][1] = ay.vx;
-            ((SfScpMatrix *)outArg)->m[1][1] = ay.vy;
-            ((SfScpMatrix *)outArg)->m[2][1] = ay.vz;
-            ((SfScpMatrix *)outArg)->m[0][2] = az.vx;
-            ((SfScpMatrix *)outArg)->m[1][2] = az.vy;
-            ((SfScpMatrix *)outArg)->m[2][2] = az.vz;
-            ((SfScpMatrix *)outArg)->t[0] = t.vx;
-            ((SfScpMatrix *)outArg)->t[1] = t.vy;
-            ((SfScpMatrix *)outArg)->t[2] = t.vz;
+            ((SfGteMatrix *)outArg)->m[0][0] = ax.vx;
+            ((SfGteMatrix *)outArg)->m[1][0] = ax.vy;
+            ((SfGteMatrix *)outArg)->m[2][0] = ax.vz;
+            ((SfGteMatrix *)outArg)->m[0][1] = ay.vx;
+            ((SfGteMatrix *)outArg)->m[1][1] = ay.vy;
+            ((SfGteMatrix *)outArg)->m[2][1] = ay.vz;
+            ((SfGteMatrix *)outArg)->m[0][2] = az.vx;
+            ((SfGteMatrix *)outArg)->m[1][2] = az.vy;
+            ((SfGteMatrix *)outArg)->m[2][2] = az.vz;
+            ((SfGteMatrix *)outArg)->t[0] = t.vx;
+            ((SfGteMatrix *)outArg)->t[1] = t.vy;
+            ((SfGteMatrix *)outArg)->t[2] = t.vz;
         }
     }
     return ok;
@@ -736,12 +710,6 @@ int32_t CollisionPointInsideEdges(int32_t *pos, void *edges, int32_t margin)
         int32_t y;
         int32_t z;
     } SfEdgePoint;
-    typedef struct SfEdgeVec {
-        int32_t vx;
-        int32_t vy;
-        int32_t vz;
-        int32_t pad;
-    } SfEdgeVec;
 #define SF_EDGE_OCTAGON_LENGTH(v)                      \
     ({                                                 \
         int32_t sf_ax = (v).vx >= 0 ? (v).vx : -(v).vx; \
@@ -761,8 +729,8 @@ int32_t CollisionPointInsideEdges(int32_t *pos, void *edges, int32_t margin)
     SfEdgePoint *poly = (SfEdgePoint *)edges;
     SfEdgePoint *p;
     SfEdgePoint *q;
-    SfEdgeVec normal;
-    SfEdgeVec offset;
+    SfGteVector normal;
+    SfGteVector offset;
     struct {
         int32_t vx;
         int32_t vz;
@@ -1179,7 +1147,6 @@ uint8_t GameCamCollide(int32_t *start, int32_t *step, int32_t *direction, int32_
 #ifdef SF_PS1_MATCHING
 void CollisionTestPlaneContact(uint8_t *record)
 {
-    typedef struct { int32_t x, y, z, pad; } SfPlaneVector;
     typedef struct {
         uint8_t unused00[8];
         const int16_t *normal;
@@ -1187,18 +1154,18 @@ void CollisionTestPlaneContact(uint8_t *record)
         const int16_t *origin;
     } SfContactPlane;
     typedef struct {
-        SfPlaneVector origin;
+        SfTransformVector4 origin;
         int32_t clearance;
-        SfPlaneVector travel;
+        SfTransformVector4 travel;
         const SfContactPlane *plane;
         int32_t upper_limit, lower_limit, unused30, correction_limit;
         uint8_t hit;
         int32_t offset_dot, approach_dot;
-        SfPlaneVector contact;
+        SfTransformVector4 contact;
     } SfPlaneContact;
     extern int32_t EGSMathFIXDiv(int32_t numerator, int32_t denominator);
     SfPlaneContact *context = (SfPlaneContact *)record;
-    SfPlaneVector normal, travel, offset, correction, contact;
+    SfTransformVector4 normal, travel, offset, correction, contact;
     struct { int32_t approach, depth, fraction; } projection;
     int32_t clearance, approach, limit, depth, depth_xy, depth_z;
 
@@ -1884,15 +1851,9 @@ void CollisionCopyPolygonPoints(uint8_t *src, uint8_t *dst)
         uint8_t pad0c[8];
         int16_t *points[1];
     } SfPcIn;
-    typedef struct SfPcVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfPcVec;
     typedef struct SfPcOut {
         int32_t count;
-        SfPcVec points[4];
+        SfTransformVector4 points[4];
         int32_t cx;
         int32_t cy;
         int32_t cz;
@@ -1924,7 +1885,6 @@ void CollisionCopyPolygonPoints(uint8_t *src, uint8_t *dst)
  * later actor check does not make a null input valid. */
 void *sub_80097F98(void *input)
 {
-    typedef struct { int32_t x, y, z, pad; } Position;
     typedef struct { int16_t x, y, z, pad; } Vertex;
     typedef struct {
         int32_t vertex_count;
@@ -1940,7 +1900,7 @@ void *sub_80097F98(void *input)
     };
     typedef struct { uint8_t bytes[184]; int32_t floor_y; } Movement;
     typedef struct {
-        Position position;
+        SfTransformVector4 position;
         uint8_t bytes[392];
         Movement *movement;
     } ActorState;
@@ -1957,7 +1917,7 @@ void *sub_80097F98(void *input)
     extern uint8_t sf_actor_face_flags[];
     Actor *actor = input;
     uint8_t type = actor->classification->type;
-    Position origin;
+    SfTransformVector4 origin;
     int32_t offset[3];
     int32_t i, n;
 

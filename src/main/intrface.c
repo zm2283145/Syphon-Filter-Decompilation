@@ -81,7 +81,6 @@ sint32 InterfaceSetRadarWorldRadius(sint32 a1)
  * the 16-byte origin helper block (block_barrier). */
 void InterfaceSetup(void)
 {
-    typedef struct SfIsVec { int32_t x; int32_t y; int32_t z; int32_t pad; } SfIsVec;
     typedef struct SfIsSprite { uint32_t w0; uint32_t w4; uint16_t w; uint16_t h; uint32_t w12; uint32_t w16; uint8_t r; uint8_t g; uint8_t b; uint8_t w23; uint32_t w24; uint32_t w28; uint32_t w32; uint32_t mode; uint32_t flags; } SfIsSprite;
     typedef struct SfIsTag { uint32_t addr; uint8_t r; uint8_t g; uint8_t b; uint8_t code; } SfIsTag;
     typedef struct SfIsF4 { uint32_t link; int32_t depth; SfIsTag tag; int32_t xy[4]; uint32_t pad; } SfIsF4;
@@ -91,7 +90,7 @@ void InterfaceSetup(void)
     typedef struct SfIsLine { uint32_t link; int32_t depth; SfIsTag tag; int32_t xy[2]; } SfIsLine;
     typedef struct SfIsMulti { uint32_t w[3]; } SfIsMulti;
     typedef struct SfIsPoint { int16_t x; int16_t y; } SfIsPoint;
-    extern const SfIsVec SfInterfaceCameraOrigin;
+    extern const SfTransformVector4 SfInterfaceCameraOrigin;
     extern uint8_t SfInterfaceCameraView[];
     extern SfIsSprite SfInterfaceBackdrop;
     extern SfIsG3 SfInterfaceChasePolyB;
@@ -105,8 +104,8 @@ void InterfaceSetup(void)
     extern SfIsF4 SfSniperBarPolys[];
     extern SfIsF3 SfSniperArrowPolys[];
     extern SfIsMulti SfWeaponIconMultis[];
-    extern SfIsVec SfInterfaceChasePointer;
-    extern SfIsVec mBombPosition;
+    extern SfTransformVector4 SfInterfaceChasePointer;
+    extern SfTransformVector4 mBombPosition;
     extern SfIsF4 SfRadarFramePolys[];
     extern SfIsG3 SfRadarCenterPoly;
     extern SfIsLine SfRadarLinePolys[];
@@ -138,7 +137,7 @@ void InterfaceSetup(void)
     extern uint8_t SfInterfaceAnimating;
     extern int32_t SfWeaponSelectHoldCount;
     extern void isGetResolution(uint16_t *w, uint16_t *h) __asm__("EGSDeviceGraphicsGetResolution");
-    extern void isCameraCreate(int32_t a, const SfIsVec *pos, int32_t b, void *view, int32_t c, int32_t d, int32_t e, void **out) __asm__("EGSCameraCreate");
+    extern void isCameraCreate(int32_t a, const SfTransformVector4 *pos, int32_t b, void *view, int32_t c, int32_t d, int32_t e, void **out) __asm__("EGSCameraCreate");
     extern SfIsSprite *isSpriteGet(uint32_t id) __asm__("sf_ui_sprite_get");
     extern void isSuperSetXY(SfIsSprite *s, int32_t n, int32_t x, int32_t y) __asm__("SpriteSuperSetXY");
     extern void isMultiCreate(SfIsMulti *m, int32_t n, SfIsSprite *s) __asm__("sf_ui_multi_create");
@@ -164,7 +163,7 @@ void InterfaceSetup(void)
     extern void isLoadImage(int16_t *rect, int16_t *pixels) __asm__("LoadImage");
 #define SF_IS_OFF 0x04000400
 #define SF_IS_SEMI(t) ((t)->code |= 2)
-    SfIsVec pos;
+    SfTransformVector4 pos;
     uint16_t w;
     uint16_t h;
     int32_t i, off, multi;
@@ -1346,13 +1345,12 @@ void InterfaceRadarUpdate(void)
 #ifdef SF_PS1_MATCHING
 void InterfaceGetTargetCursorAnchor(void *output)
 {
-    typedef struct SfVec32 { int32_t vx, vy, vz, pad; } SfVec32;
     typedef struct SfFrame { uint8_t unknown_00[20]; int32_t vx, vy, vz; } SfFrame;
     typedef struct SfAnim { uint8_t unknown_00[24]; SfFrame **frames; } SfAnim;
-    typedef struct SfObj { uint8_t unknown_00[8]; SfAnim *anim; SfVec32 *move; uint8_t unknown_10[18]; uint8_t state; } SfObj;
+    typedef struct SfObj { uint8_t unknown_00[8]; SfAnim *anim; SfGteVector *move; uint8_t unknown_10[18]; uint8_t state; } SfObj;
     SfObj *obj = *(SfObj **)&gameObjectsInfo[**(int16_t **)(gObjPlayer + 20)].opaque24[16];
-    SfVec32 a;
-    SfVec32 b;
+    SfGteVector a;
+    SfGteVector b;
 
     if (obj->state == 1 || obj->state == 2) {
         a.vx = obj->anim->frames[0]->vx;
@@ -1363,11 +1361,11 @@ void InterfaceGetTargetCursorAnchor(void *output)
         b.vy = obj->anim->frames[13]->vy;
         b.vz = obj->anim->frames[13]->vz;
         b.vy = -b.vy;
-        ((SfVec32 *)output)->vx = (a.vx * 3 + b.vx) >> 2;
-        ((SfVec32 *)output)->vy = (a.vy * 3 + b.vy) >> 2;
-        ((SfVec32 *)output)->vz = (a.vz * 3 + b.vz) >> 2;
+        ((SfGteVector *)output)->vx = (a.vx * 3 + b.vx) >> 2;
+        ((SfGteVector *)output)->vy = (a.vy * 3 + b.vy) >> 2;
+        ((SfGteVector *)output)->vz = (a.vz * 3 + b.vz) >> 2;
     } else {
-        *(SfVec32 *)output = *obj->move;
+        *(SfGteVector *)output = *obj->move;
     }
 }
 #endif
@@ -4280,14 +4278,13 @@ void InterfaceSetSniperDoodads(int32_t angle, int32_t pitch, int32_t zoom)
 void iInterfaceDoSniffer(void)
 {
     typedef struct SfSniffLine { uint8_t pad_0[12]; int32_t color; union { int32_t w; uint16_t h; } x0; uint16_t x1; uint8_t pad_16[2]; } SfSniffLine;
-    typedef struct SfSniffVec { int32_t x; int32_t y; int32_t z; int32_t pad; } SfSniffVec;
-    extern SfSniffVec mBombPosition;
+    extern SfTransformVector4 mBombPosition;
     extern uint16_t SfHalf_80115F8A;
     extern char *SfWord_80116370[];
     extern uint8_t gSpareTextWindow;
     extern uint16_t TextAddString(uint8_t window, char *text, int32_t time, int32_t flags);
     extern void TextRemoveString(int32_t id);
-    extern void EGSDisplayTransformWorldPointToScreen(SfSniffVec *point, uint32_t camera, SfSniffVec *out);
+    extern void EGSDisplayTransformWorldPointToScreen(SfTransformVector4 *point, uint32_t camera, SfTransformVector4 *out);
 #ifdef SF_PS1_MATCHING
     extern SfSniffLine sfSniffPolys[] __asm__("SfTargetCursorPolys");
     extern uint32_t *sfSniffCamera[] __asm__("gCamera");
@@ -4301,7 +4298,7 @@ void iInterfaceDoSniffer(void)
 #define SF_SNIFF_CAMERA (*(uint32_t *)(void *)gCamera)
 #define SF_SNIFF_TICK gSystemTick[0]
 #endif
-    SfSniffVec scr;
+    SfTransformVector4 scr;
     int32_t color = 0x404DAEFF;
     int32_t dist;
     int32_t half;

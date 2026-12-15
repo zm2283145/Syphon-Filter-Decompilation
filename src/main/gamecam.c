@@ -290,19 +290,13 @@ void SfGameCameraModeConfigure(int32_t mode, int32_t kind, int32_t a2, int32_t a
 #ifdef SF_PS1_MATCHING
 void GameCameraGetLeadDistance(int32_t *out)
 {
-    typedef struct LeadVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } LeadVec;
     typedef struct LeadMode {
         int32_t lead;
         uint8_t opaque04[56];
     } LeadMode;
     typedef struct LeadEntry {
-        LeadVec lead_offset;
-        LeadVec watch_offset;
+        SfTransformVector4 lead_offset;
+        SfTransformVector4 watch_offset;
         uint8_t opaque20[16];
         int32_t value30;
         uint8_t opaque34[12];
@@ -319,19 +313,13 @@ void GameCameraGetLeadDistance(int32_t *out)
 #ifdef SF_PS1_MATCHING
 void GameCameraSetLeadDistance(int32_t mode, int32_t value)
 {
-    typedef struct LeadVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } LeadVec;
     typedef struct LeadMode {
         int32_t lead;
         uint8_t opaque04[56];
     } LeadMode;
     typedef struct LeadEntry {
-        LeadVec lead_offset;
-        LeadVec watch_offset;
+        SfTransformVector4 lead_offset;
+        SfTransformVector4 watch_offset;
         uint8_t opaque20[16];
         int32_t value30;
         uint8_t opaque34[12];
@@ -348,19 +336,13 @@ void GameCameraSetLeadDistance(int32_t mode, int32_t value)
 #ifdef SF_PS1_MATCHING
 void sub_800206CC(int32_t mode, int32_t value)
 {
-    typedef struct LeadVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } LeadVec;
     typedef struct LeadMode {
         int32_t lead;
         uint8_t opaque04[56];
     } LeadMode;
     typedef struct LeadEntry {
-        LeadVec lead_offset;
-        LeadVec watch_offset;
+        SfTransformVector4 lead_offset;
+        SfTransformVector4 watch_offset;
         uint8_t opaque20[16];
         int32_t value30;
         uint8_t opaque34[12];
@@ -435,38 +417,37 @@ int32_t SfGameCameraModeReturnTrue(void)
 #ifdef SF_PS1_MATCHING
 void GameCameraUpdateLeadAndWatchOffsets(void)
 {
-    typedef struct { int32_t vx, vy, vz, pad; } SfGlVec;
     typedef struct { uint8_t pad00[20]; int32_t x, y, z; } SfGlFrame;
     typedef struct { uint8_t pad00[12]; SfGlFrame *frame; } SfGlAnim;
     typedef struct { uint8_t pad00[264]; uint8_t tracksHeight; uint8_t pad109[35]; int32_t groundY; uint8_t pad130[112]; int32_t *coll; } SfGlMove;
     typedef struct { uint32_t flags; uint8_t pad04[4]; uint8_t state; } SfGlHealth;
     typedef struct { uint8_t pad00[8]; SfGlAnim *anim; SfGlMove *move; SfGlHealth *health; uint8_t pad14[14]; uint8_t npcState; } SfGlGobj;
-    typedef struct { uint8_t pad000[268]; SfGlVec leadOffset; uint8_t pad11C[124]; SfGlVec watchOffset; uint8_t pad1A8[2924]; SfGlFrame *accessFrame; } SfGlCam;
+    typedef struct { uint8_t pad000[268]; SfGteVector leadOffset; uint8_t pad11C[124]; SfGteVector watchOffset; uint8_t pad1A8[2924]; SfGlFrame *accessFrame; } SfGlCam;
     typedef struct { SfGlGobj *primary; SfGlGobj *target; uint8_t pad08[80]; int32_t mode; int32_t submode; } SfGlCtl;
     extern SfGlCam *sfGlCam __asm__("gCamera");
     extern SfGlCtl sfGlCtl __asm__("sf_game_camera_control");
     extern void SfGlAccess(SfGlCam *cam, int32_t a, int32_t b, int32_t c) __asm__("CameraAccessFrameInfo");
-    extern void SfGlLead(int32_t mode, SfGlVec *out) __asm__("GameCameraModeGetDefaultLeadOffset");
-    extern void SfGlWatch(int32_t mode, SfGlVec *out) __asm__("GameCameraModeGetDefaultWatchOffset");
+    extern void SfGlLead(int32_t mode, SfGteVector *out) __asm__("GameCameraModeGetDefaultLeadOffset");
+    extern void SfGlWatch(int32_t mode, SfGteVector *out) __asm__("GameCameraModeGetDefaultWatchOffset");
     extern uint8_t SfGlCheck(int32_t mode) __asm__("GameCameraCheckMode");
     extern int32_t SfGlRefY(SfGlGobj *gobj, int32_t flag) __asm__("FriendlyGobjGetReferenceY");
-    SfGlVec pos;
-    SfGlVec offset;
+    SfGteVector pos;
+    SfGteVector offset;
     SfGlFrame *frames[2];
     SfGlGobj *gobj;
     SfGlFrame *frame;
     int32_t i;
     int32_t height;
-    auto inline void sfGlPos(SfGlFrame *f, SfGlVec *out);
-    auto inline int32_t sfGlHeight(SfGlFrame *f, int32_t ground, SfGlVec *out);
-    inline void sfGlPos(SfGlFrame *f, SfGlVec *out)
+    auto inline void sfGlPos(SfGlFrame *f, SfGteVector *out);
+    auto inline int32_t sfGlHeight(SfGlFrame *f, int32_t ground, SfGteVector *out);
+    inline void sfGlPos(SfGlFrame *f, SfGteVector *out)
     {
         out->vx = f->x;
         out->vy = f->y;
         out->vz = f->z;
         out->vy = -out->vy;
     }
-    inline int32_t sfGlHeight(SfGlFrame *f, int32_t ground, SfGlVec *out)
+    inline int32_t sfGlHeight(SfGlFrame *f, int32_t ground, SfGteVector *out)
     {
         sfGlPos(f, out);
         return out->vy - ground;
@@ -537,14 +518,12 @@ void GameCameraUpdateLeadAndWatchOffsets(void)
 #ifdef SF_PS1_MATCHING
 void GameCameraInit(void)
 {
-    typedef struct { int32_t vx, vy, vz, pad; } SfGiVec;
-    typedef struct { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfGiMatrix;
     typedef struct { uint8_t pad00[4]; int32_t leadFrame; int32_t watchFrame; int32_t scriptType; int32_t primary; int32_t target; int32_t lead[3]; uint8_t pad24[4]; int32_t watch[3]; uint8_t pad34[4]; uint8_t cut; uint8_t pad39[3]; } SfGiMode;
     typedef struct { uint8_t active; uint8_t pad01[67]; } SfGiShake;
     typedef struct { int32_t mode; uint8_t pad04[16]; } SfGiSlot;
     typedef struct {
         void *primary; void *target; uint8_t pad08[8];
-        SfGiMatrix base; int32_t baseFlag; SfGiMatrix current;
+        SfGteMatrix base; int32_t baseFlag; SfGteMatrix current;
         int32_t action; int32_t mode; int32_t submode; int32_t modeMask; int32_t joystickMask;
         int32_t joystickMode; int32_t joystickRequests;
         void *views; SfGiMode *modes; void *modeData; void *modeJoystick; void *joystickModes;
@@ -557,7 +536,7 @@ void GameCameraInit(void)
     extern SfGiCam *sfGiCam __asm__("gCamera");
     extern int32_t sfGiBusy __asm__("SfScriptCamBusy");
     extern SfGiCtl sfGiCtl __asm__("sf_game_camera_control");
-    extern SfGiMatrix sfGiIdentity __asm__("gEGSIdentityMatrix");
+    extern SfGteMatrix sfGiIdentity __asm__("gEGSIdentityMatrix");
     extern uint8_t SfGcData_80115D88[];
     extern uint8_t SfGcData_80103B78[];
     extern uint8_t SfGcData_80103C80[];
@@ -568,11 +547,11 @@ void GameCameraInit(void)
     extern uint8_t SfGcData_80103B44[];
     extern int32_t SfGiCos(int32_t a) __asm__("rcos");
     extern int32_t SfGiSin(int32_t a) __asm__("rsin");
-    extern void SfGiCameraInit(SfGiCam *cam, int32_t a, SfGiVec *pos, SfGiVec *angle, int32_t fov, void *info, int32_t b, int32_t far, void *c, void *d, int32_t e, int32_t f) __asm__("CameraInit");
+    extern void SfGiCameraInit(SfGiCam *cam, int32_t a, SfGteVector *pos, SfGteVector *angle, int32_t fov, void *info, int32_t b, int32_t far, void *c, void *d, int32_t e, int32_t f) __asm__("CameraInit");
     extern void *SfGiMemset(void *p, int32_t v, uint32_t n) __asm__("memset");
     extern void SfGiMoveInfo(SfGiCam *cam, int32_t a, int32_t b, int32_t c) __asm__("CameraAccessMoveInfo");
-    SfGiVec pos = { 0, 0x180, 0, 0 };
-    SfGiVec angle = { 0, 0x800, 0, 0 };
+    SfGteVector pos = { 0, 0x180, 0, 0 };
+    SfGteVector angle = { 0, 0x800, 0, 0 };
     int32_t i;
     int32_t j;
     int32_t k;
@@ -656,22 +635,19 @@ void GameCameraInit(void)
 #ifdef SF_PS1_MATCHING
 void sub_8001D924(void *posPtr)
 {
-    typedef struct SfCdVec {
-        int32_t vx, vy, vz, pad;
-    } SfCdVec;
     typedef struct SfCdCamera {
         uint8_t pad000[2704];
         int32_t mode;
         int32_t pad2708;
-        SfCdVec value;
+        SfGteVector value;
     } SfCdCamera;
-#define pos ((SfCdVec *)posPtr)
+#define pos ((SfGteVector *)posPtr)
     /* FORCED: args and unused are never referenced; they only give the 120-byte frame retail reserves (the
        vector copies at sp+16 and sp+32, 72 dead bytes above them), as in the upstream draft of the prototype
        func_8001D89C. Without them the body is identical but the frame is 48 bytes (20/32 words). */
     uint8_t args[0x10];
-    SfCdVec in;
-    SfCdVec out;
+    SfGteVector in;
+    SfGteVector out;
     uint8_t unused[0x48];
 
     in = *pos;
@@ -705,23 +681,21 @@ void sub_8001E314(void)
 #ifdef SF_PS1_MATCHING
 int32_t GameCameraPlaceOrbit(void)
 {
-    typedef struct SfGcVec { int32_t vx, vy, vz, pad; } SfGcVec;
-    typedef struct SfGcSVec { int16_t vx, vy, vz, pad; } SfGcSVec;
     typedef struct SfGcMat { int16_t m[3][3]; int32_t t[3]; } SfGcMat;
-    typedef struct SfGcParam { int32_t mode; int32_t pad4; SfGcVec value; } SfGcParam;
+    typedef struct SfGcParam { int32_t mode; int32_t pad4; SfGteVector value; } SfGcParam;
     typedef struct SfGcCamera {
         uint8_t pad0[436];
         int32_t posMode;
         uint8_t pad440[52];
-        SfGcVec posTarget;
+        SfGteVector posTarget;
         uint8_t pad508[1548];
         SfGcParam dist;
         uint8_t pad2080[300];
         SfGcParam angle;
         uint8_t pad2404[952];
-        SfGcVec eye;
+        SfGteVector eye;
         uint8_t pad3372[4];
-        SfGcVec scale;
+        SfGteVector scale;
         uint8_t reset;
     } SfGcCamera;
     typedef struct SfGcState {
@@ -731,20 +705,20 @@ int32_t GameCameraPlaceOrbit(void)
         int32_t offX, offY, offZ;
     } SfGcState;
     extern SfGcCamera *sfGcCamera __asm__("gCamera");
-    extern SfGcVec sfGcScaleInit __asm__("SfByte_800101D0");
+    extern SfGteVector sfGcScaleInit __asm__("SfByte_800101D0");
     extern SfGcState sfGcState __asm__("sf_game_camera_control");
     extern int32_t sfGcFixMul(int32_t, int32_t) __asm__("EGSMathFIXMul");
     extern void sfGcFrameInfo(SfGcCamera *, int32_t, int32_t, int32_t) __asm__("CameraAccessFrameInfo");
     extern void sfGcMoveInfo(SfGcCamera *, int32_t, int32_t, int32_t) __asm__("CameraAccessMoveInfo");
-    extern void sfGcModulus(SfGcVec *, int32_t *) __asm__("EGSMath_VectorModulus");
-    extern void sfGcNormal(SfGcVec *, SfGcVec *) __asm__("GTEMath_VectorNormal");
-    extern void sfGcRotMatrixYXZ(SfGcSVec *, SfGcMat *) __asm__("RotMatrixYXZ");
-    SfGcVec cur;
-    SfGcVec angle;
-    SfGcVec dir;
-    SfGcVec off;
-    SfGcVec eye;
-    SfGcVec scale;
+    extern void sfGcModulus(SfGteVector *, int32_t *) __asm__("EGSMath_VectorModulus");
+    extern void sfGcNormal(SfGteVector *, SfGteVector *) __asm__("GTEMath_VectorNormal");
+    extern void sfGcRotMatrixYXZ(SfGteSVector *, SfGcMat *) __asm__("RotMatrixYXZ");
+    SfGteVector cur;
+    SfGteVector angle;
+    SfGteVector dir;
+    SfGteVector off;
+    SfGteVector eye;
+    SfGteVector scale;
 
     scale = sfGcScaleInit;
     if (sfGcCamera->angle.mode == 0) {
@@ -753,11 +727,11 @@ int32_t GameCameraPlaceOrbit(void)
         angle = sfGcCamera->angle.value;
     }
     {
-        SfGcVec *a = &angle;
-        SfGcVec *d = &dir;
+        SfGteVector *a = &angle;
+        SfGteVector *d = &dir;
         {
             SfGcMat m;
-            SfGcSVec rot;
+            SfGteSVector rot;
 
             rot.vx = -a->vx;
             rot.vy = a->vy;
@@ -777,7 +751,7 @@ int32_t GameCameraPlaceOrbit(void)
         if (sfGcCamera->dist.mode == 0) {
             dist = sfGcCamera->dist.value.vx;
         } else {
-            *(SfGcVec *)&dist = sfGcCamera->dist.value;
+            *(SfGteVector *)&dist = sfGcCamera->dist.value;
         }
         off.vx = sfGcFixMul(dir.vx, dist);
         off.vy = sfGcFixMul(dir.vy, dist);
@@ -792,8 +766,8 @@ int32_t GameCameraPlaceOrbit(void)
     eye.vy = cur.vy - off.vy;
     eye.vz = cur.vz - off.vz;
     if (sfGcState.mode == 1) {
-        SfGcVec p;
-        SfGcVec delta;
+        SfGteVector p;
+        SfGteVector delta;
         int32_t len;
 
         if (sfGcCamera->posMode == 0) {
@@ -832,8 +806,7 @@ int32_t GameCameraPlaceOrbit(void)
 #ifdef SF_PS1_MATCHING
 void GameCameraSnapToTargets(void)
 {
-    typedef struct SfCcVec { int32_t vx, vy, vz, pad; } SfCcVec;
-    typedef struct SfCcParam { int32_t mode; uint8_t pad4[52]; SfCcVec target; } SfCcParam;
+    typedef struct SfCcParam { int32_t mode; uint8_t pad4[52]; SfGteVector target; } SfCcParam;
     typedef struct SfCcCamera {
         uint8_t pad0[436];
         SfCcParam pos;
@@ -850,33 +823,33 @@ void GameCameraSnapToTargets(void)
         uint8_t pad2776[252];
         SfCcParam fov;
         uint8_t pad3100[256];
-        SfCcVec moveTarget;
+        SfGteVector moveTarget;
         uint8_t pad3372[4];
-        SfCcVec moveScale;
+        SfGteVector moveScale;
         uint8_t moveReset;
     } SfCcCamera;
     extern SfCcCamera *sfCcCamera __asm__("gCamera");
     extern void sfCcMoveInfo(SfCcCamera *, int32_t, int32_t, int32_t) __asm__("CameraAccessMoveInfo");
     extern int32_t sfCcOrbit(int32_t) __asm__("GameCameraPlaceOrbit");
-    extern void sfCcWatch(SfCcVec *) __asm__("GameCameraSetLookAhead");
+    extern void sfCcWatch(SfGteVector *) __asm__("GameCameraSetLookAhead");
     extern void sub_8001D9A4(void);
     extern void sub_8001E314(void);
     extern void sub_8001B51C(void);
     extern void GameCameraClampCollision(void);
-    SfCcVec pos;
-    SfCcVec look;
-    SfCcVec angle;
-    SfCcVec roll;
-    SfCcVec watch;
-    SfCcVec eye;
-    SfCcVec ones;
+    SfGteVector pos;
+    SfGteVector look;
+    SfGteVector angle;
+    SfGteVector roll;
+    SfGteVector watch;
+    SfGteVector eye;
+    SfGteVector ones;
     int32_t dist;
     int32_t fov;
 
     if (sfCcCamera->dist.mode == 0) {
         dist = sfCcCamera->dist.target.vx;
     } else {
-        *(SfCcVec *)&dist = sfCcCamera->dist.target;
+        *(SfGteVector *)&dist = sfCcCamera->dist.target;
     }
     sfCcCamera->moveTarget.vx = dist;
     sfCcMoveInfo(sfCcCamera, 1, 5, 0);
@@ -954,7 +927,7 @@ void GameCameraSnapToTargets(void)
     if (sfCcCamera->fov.mode == 0) {
         fov = sfCcCamera->fov.target.vx;
     } else {
-        *(SfCcVec *)&fov = sfCcCamera->fov.target;
+        *(SfGteVector *)&fov = sfCcCamera->fov.target;
     }
     sfCcCamera->moveTarget.vx = fov;
     sfCcMoveInfo(sfCcCamera, 1, 8, 0);
@@ -967,34 +940,28 @@ void GameCameraSnapToTargets(void)
 #ifdef SF_PS1_MATCHING
 int32_t GameCameraSetLookAhead(int32_t *out)
 {
-    typedef struct SfGcuVec {
-        int32_t vx;
-        int32_t vy;
-        int32_t vz;
-        int32_t pad;
-    } SfGcuVec;
     typedef struct SfGcuCam {
         uint8_t opaque000[436];
         int32_t posMode;
         uint8_t opaque1b8[52];
-        SfGcuVec posTarget;
+        SfGteVector posTarget;
         uint8_t opaque1fc[1872];
         int32_t angleMode;
         uint8_t opaque950[4];
-        SfGcuVec angleValue;
+        SfGteVector angleValue;
         uint8_t opaque964[952];
-        SfGcuVec lookTarget;
+        SfGteVector lookTarget;
         uint8_t opaqued2c[4];
-        SfGcuVec lookScale;
+        SfGteVector lookScale;
         uint8_t lookActive;
     } SfGcuCam;
     extern SfGcuCam *sfGcuCamera __asm__("gCamera");
-    extern SfGcuVec SfGameCamTargetScale;
-    SfGcuVec *result = (SfGcuVec *)out;
-    SfGcuVec pos;
-    SfGcuVec angle;
-    SfGcuVec off;
-    SfGcuVec scale;
+    extern SfGteVector SfGameCamTargetScale;
+    SfGteVector *result = (SfGteVector *)out;
+    SfGteVector pos;
+    SfGteVector angle;
+    SfGteVector off;
+    SfGteVector scale;
 
     scale = SfGameCamTargetScale;
     if (sfGcuCamera->angleMode == 0) {
@@ -1126,7 +1093,6 @@ int32_t GameCameraUpdateCallback(void)
  * asm_barrier (keep eyeX live), spelled_arithmetic (vibration scale). */
 void GameCameraApplyShake(void)
 {
-    typedef struct { int32_t vx, vy, vz, pad; } SfShakeVec;
     typedef struct {
         int16_t m[3][3];
         struct { int32_t vx, vy, vz; } pos;
@@ -1136,7 +1102,7 @@ void GameCameraApplyShake(void)
     typedef struct {
         uint8_t active;
         int32_t magnitude, duration;
-        SfShakeVec axis;
+        SfGteVector axis;
         SfShakeFrame *frame;
     } SfShakePulse;
     typedef struct SfShakeNode {
@@ -1150,12 +1116,12 @@ void GameCameraApplyShake(void)
         int8_t signs[3];
     } SfShakeControl;
     extern SfShakeControl control __asm__("sf_game_camera_control");
-    extern const SfShakeVec shakeZero __asm__("SfByte_800101D0");
+    extern const SfGteVector shakeZero __asm__("SfByte_800101D0");
     extern SfShakeCamera *camera __asm__("gCamera");
     extern int32_t rand(void);
-    union { SfShakeVec v; SfVector3 position; } eye;
-    union { SfShakeVec v; int32_t words[4]; } offset;
-    SfShakeVec right, side, alongRight, alongSide, amp, base, total;
+    union { SfGteVector v; SfVector3 position; } eye;
+    union { SfGteVector v; int32_t words[4]; } offset;
+    SfGteVector right, side, alongRight, alongSide, amp, base, total;
     SfShakeNode *node, *next;
     SfShakePulse *shake;
     int32_t len;
@@ -1214,7 +1180,7 @@ void GameCameraApplyShake(void)
             amp.vz = (int32_t)((uint32_t)control.signs[2] * shake->axis.vz * (rand() % 4096)) / 4096;
             __builtin_memcpy(&base, &amp, sizeof(base));
             if (shake->frame != NULL) {
-                SfShakeVec src, unused, d, a;
+                SfGteVector src, unused, d, a;
                 int32_t t, dist;
                 int32_t dx, dy, dz, ax, ay, az, sy, sz;
                 int32_t eyeX, eyeY, eyeZ;
@@ -1227,7 +1193,7 @@ void GameCameraApplyShake(void)
                 dx = (int32_t)((uint32_t)src.vx - eyeX);
                 sy = ((volatile SfShakeFrame *)frame)->pos.vy;
                 __asm__ volatile("" : "=r"(eyeX) : "0"(eyeX));
-                eyeY = ((volatile SfShakeVec *)&eye.v)->vy;
+                eyeY = ((volatile SfGteVector *)&eye.v)->vy;
                 ax = (int32_t)(dx < 0 ? -(long long)dx : (long long)dx);
                 a.vx = ax;
                 src.vy = sy;
@@ -1344,36 +1310,35 @@ void GameCameraApplyShake(void)
 #ifdef SF_PS1_MATCHING
 int32_t GameCameraApplyView(void *camera)
 {
-    typedef struct SfGcV4 { int32_t vx, vy, vz, pad; } SfGcV4;
     typedef struct SfGcCam {
         uint8_t **display;
         uint8_t unknown_004[432];
-        int32_t posMode; int32_t unknown_1B8; SfGcV4 pos;
+        int32_t posMode; int32_t unknown_1B8; SfGteVector pos;
         uint8_t unknown_1CC[624];
-        int32_t watchMode; int32_t unknown_440; SfGcV4 watch;
+        int32_t watchMode; int32_t unknown_440; SfGteVector watch;
         uint8_t unknown_454[300];
-        int32_t eyeMode; int32_t unknown_584; SfGcV4 eye;
+        int32_t eyeMode; int32_t unknown_584; SfGteVector eye;
         uint8_t unknown_598[1596];
-        int32_t fovMode; int32_t unknown_BD8; SfGcV4 fov;
+        int32_t fovMode; int32_t unknown_BD8; SfGteVector fov;
     } SfGcCam;
     extern int32_t sfGcSetAngle(uint8_t **display, int32_t angle) __asm__("EGSCameraSetProjectionAngle");
-    extern int32_t sfGcSetPos(uint8_t *frame, int32_t relative, SfGcV4 *pos) __asm__("EGSFrameSetPosition");
-    extern int32_t sfGcSetDir(uint8_t *frame, int32_t relative, SfGcV4 *dir, int32_t up) __asm__("EGSFrameSetOrientation");
+    extern int32_t sfGcSetPos(uint8_t *frame, int32_t relative, SfGteVector *pos) __asm__("EGSFrameSetPosition");
+    extern int32_t sfGcSetDir(uint8_t *frame, int32_t relative, SfGteVector *dir, int32_t up) __asm__("EGSFrameSetOrientation");
     extern void sfGcA(void) __asm__("GameCameraApplyShake");
     extern void sfGcB(void) __asm__("GameCameraUpdateScrim");
     SfGcCam *cam = camera;
-    SfGcV4 pos;
-    SfGcV4 eye;
-    SfGcV4 at;
-    SfGcV4 watch;
-    SfGcV4 dir;
+    SfGteVector pos;
+    SfGteVector eye;
+    SfGteVector at;
+    SfGteVector watch;
+    SfGteVector dir;
     int32_t fov;
     uint8_t *frame;
 
     if (cam->fovMode == 0) {
         fov = cam->fov.vx;
     } else {
-        *(SfGcV4 *)&fov = cam->fov;
+        *(SfGteVector *)&fov = cam->fov;
     }
     sfGcSetAngle(cam->display, fov);
     frame = *cam->display;
@@ -1589,24 +1554,18 @@ int32_t GameCameraClampCollision(void)
    (60-byte entries) selects a lead-table entry (168-byte entries). */
 void GameCameraModeGetDefaultLeadOffset(int32_t mode, void *out)
 {
-    typedef struct LeadVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } LeadVec;
     typedef struct LeadMode {
         int32_t lead;
         uint8_t opaque04[56];
     } LeadMode;
     typedef struct LeadEntry {
-        LeadVec offset;
+        SfTransformVector4 offset;
         uint8_t opaque10[152];
     } LeadEntry;
     LeadEntry *leads = (LeadEntry *)(uintptr_t)*(uint32_t *)&sf_game_camera_control.unknown_70[0];
     LeadMode *modes = (LeadMode *)(uintptr_t)*(uint32_t *)&sf_game_camera_control.unknown_70[4];
 
-    *(LeadVec *)out = leads[modes[mode].lead].offset;
+    *(SfTransformVector4 *)out = leads[modes[mode].lead].offset;
 }
 
 
@@ -1615,26 +1574,20 @@ void GameCameraModeGetDefaultLeadOffset(int32_t mode, void *out)
 #ifdef SF_PS1_MATCHING
 void GameCameraModeGetDefaultWatchOffset(int32_t mode, void *out)
 {
-    typedef struct LeadVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } LeadVec;
     typedef struct LeadMode {
         int32_t lead;
         uint8_t opaque04[56];
     } LeadMode;
     typedef struct LeadEntry {
-        LeadVec lead_offset;
-        LeadVec watch_offset;
+        SfTransformVector4 lead_offset;
+        SfTransformVector4 watch_offset;
         uint8_t opaque20[32];
         int32_t distance;
         uint8_t opaque44[100];
     } LeadEntry;
     LeadEntry *leads = (LeadEntry *)(uintptr_t)*(uint32_t *)&sf_game_camera_control.unknown_70[0];
     LeadMode *modes = (LeadMode *)(uintptr_t)*(uint32_t *)&sf_game_camera_control.unknown_70[4];
-    *(LeadVec *)out = leads[modes[mode].lead].watch_offset;
+    *(SfTransformVector4 *)out = leads[modes[mode].lead].watch_offset;
 }
 #endif
 
@@ -1642,19 +1595,13 @@ void GameCameraModeGetDefaultWatchOffset(int32_t mode, void *out)
 #ifdef SF_PS1_MATCHING
 void GameCameraModeGetDefaultDistance(int32_t mode, int32_t *out)
 {
-    typedef struct LeadVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } LeadVec;
     typedef struct LeadMode {
         int32_t lead;
         uint8_t opaque04[56];
     } LeadMode;
     typedef struct LeadEntry {
-        LeadVec lead_offset;
-        LeadVec watch_offset;
+        SfTransformVector4 lead_offset;
+        SfTransformVector4 watch_offset;
         uint8_t opaque20[32];
         int32_t distance;
         uint8_t opaque44[100];
@@ -1886,28 +1833,24 @@ uint8_t GameCameraAddRequest(int32_t mode, int32_t *pos, void *slot)
 #ifdef SF_PS1_MATCHING
 void GameCameraFollowPlayerPath(void *camArg)
 {
-    typedef struct SfGcVec { int32_t vx, vy, vz, pad; } SfGcVec;
-    typedef struct SfGcSVec { int16_t vx, vy, vz, pad; } SfGcSVec;
-    typedef struct SfGcMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfGcMat;
-    typedef struct SfGcPoint { int16_t vx, vy, vz, pad; } SfGcPoint;
-    typedef struct SfGcPath { int32_t count; SfGcPoint *points; } SfGcPath;
-    typedef struct SfGcView { SfGcVec lead; int32_t pad10[4]; SfGcVec offset; SfGcVec angle; int32_t distance; } SfGcView;
+    typedef struct SfGcPath { int32_t count; SfGteSVector *points; } SfGcPath;
+    typedef struct SfGcView { SfGteVector lead; int32_t pad10[4]; SfGteVector offset; SfGteVector angle; int32_t distance; } SfGcView;
     typedef struct SfGcFrame { int32_t pad00[5]; int32_t pos[3]; } SfGcFrame;
     typedef struct SfGcAnim { int32_t pad00[3]; SfGcFrame *frame; } SfGcAnim;
-    typedef struct SfGcMove { int32_t pad00[32]; SfGcVec rot; } SfGcMove;
+    typedef struct SfGcMove { int32_t pad00[32]; SfGteVector rot; } SfGcMove;
     typedef struct SfGcObj { int16_t pad00; int16_t id; int32_t pad04; SfGcAnim *anim; SfGcMove *move; } SfGcObj;
     typedef struct SfGcInfo { int32_t pad00[12]; int32_t refId; SfGcObj *runtime; int32_t pad38[5]; } SfGcInfo;
     extern SfGcInfo *sfGcInfo __asm__("gameObjectsInfo");
     extern int32_t sfGcJoystick __asm__("gCASJoystickGobjID");
     extern SfGcView *sfGcViews __asm__("SfGameCamViews");
-    extern void sfGcFrameXform(SfGcVec *, SfGcFrame *, void *, SfGcVec *) __asm__("EGSFrameTransformVector");
-    extern void sfGcRotYXZ(SfGcSVec *, SfGcMat *) __asm__("RotMatrixYXZ");
-    extern void sfGcApply(SfGcMat *, SfGcVec *, SfGcVec *) __asm__("ApplyMatrixLV");
-    extern void sfGcNormal(SfGcVec *, SfGcVec *) __asm__("GTEMath_VectorNormal");
-    extern void sfGcClip(SfGcVec *, SfGcVec *, SfGcVec *, SfGcVec *) __asm__("GameCamCollide");
+    extern void sfGcFrameXform(SfGteVector *, SfGcFrame *, void *, SfGteVector *) __asm__("EGSFrameTransformVector");
+    extern void sfGcRotYXZ(SfGteSVector *, SfGteMatrix *) __asm__("RotMatrixYXZ");
+    extern void sfGcApply(SfGteMatrix *, SfGteVector *, SfGteVector *) __asm__("ApplyMatrixLV");
+    extern void sfGcNormal(SfGteVector *, SfGteVector *) __asm__("GTEMath_VectorNormal");
+    extern void sfGcClip(SfGteVector *, SfGteVector *, SfGteVector *, SfGteVector *) __asm__("GameCamCollide");
     extern void sfGcPathInfo(int32_t, int32_t *, SfGcPath **) __asm__("LevelGetPathInfo");
-    auto inline void angleMatrix(SfGcSVec *sv, SfGcVec *a, SfGcMat *mm);
-    auto inline void angleMatrix(SfGcSVec *sv, SfGcVec *a, SfGcMat *mm)
+    auto inline void angleMatrix(SfGteSVector *sv, SfGteVector *a, SfGteMatrix *mm);
+    auto inline void angleMatrix(SfGteSVector *sv, SfGteVector *a, SfGteMatrix *mm)
     {
         sv->vx = -a->vx;
         sv->vy = a->vy;
@@ -1919,19 +1862,19 @@ void GameCameraFollowPlayerPath(void *camArg)
         mm->m[2][1] = -mm->m[2][1];
     }
     SfGcObj *cam = camArg;
-    SfGcVec eye;
-    SfGcVec watch;
-    SfGcVec pos;
-    SfGcVec lead;
-    SfGcVec rot;
-    SfGcVec angle;
-    SfGcVec offset;
-    SfGcVec back;
-    SfGcVec base;
-    SfGcMat m;
-    SfGcSVec svec;
-    SfGcVec d;
-    SfGcVec dir;
+    SfGteVector eye;
+    SfGteVector watch;
+    SfGteVector pos;
+    SfGteVector lead;
+    SfGteVector rot;
+    SfGteVector angle;
+    SfGteVector offset;
+    SfGteVector back;
+    SfGteVector base;
+    SfGteMatrix m;
+    SfGteSVector svec;
+    SfGteVector d;
+    SfGteVector dir;
     int32_t start;
     SfGcPath *path;
     SfGcView *view;
@@ -2011,14 +1954,13 @@ void GameCameraFollowPlayerPath(void *camArg)
 #ifdef SF_PS1_MATCHING
 void GameCameraTrackPathPair(void *eyeArg, void *watchArg)
 {
-    typedef struct SfGpVec { int32_t vx, vy, vz, pad; } SfGpVec;
     typedef struct SfGpFrame { int32_t pad00[5]; int32_t pos[3]; } SfGpFrame;
     typedef struct SfGpAnim { int32_t pad00[3]; SfGpFrame *frame; } SfGpAnim;
-    typedef struct SfGpMove { uint8_t pad000[356]; int32_t point; int32_t pad168; int32_t reverse; uint8_t pad170[20]; SfGpVec pending; } SfGpMove;
+    typedef struct SfGpMove { uint8_t pad000[356]; int32_t point; int32_t pad168; int32_t reverse; uint8_t pad170[20]; SfGteVector pending; } SfGpMove;
     typedef struct SfGpObj { int32_t pad00[2]; SfGpAnim *anim; SfGpMove *move; } SfGpObj;
     extern int32_t sfGpNumPoints(SfGpObj *) __asm__("PathGetNumPoints");
-    extern void sfGpPoint(SfGpObj *, int32_t, SfGpVec *) __asm__("PathGetPoint");
-    extern int32_t sfGpDistance(SfGpVec *, SfGpVec *, int32_t *) __asm__("EGSGeometryINT_GetDistancePointToPoint");
+    extern void sfGpPoint(SfGpObj *, int32_t, SfGteVector *) __asm__("PathGetPoint");
+    extern int32_t sfGpDistance(SfGteVector *, SfGteVector *, int32_t *) __asm__("EGSGeometryINT_GetDistancePointToPoint");
     extern void sfGpRequestMove(SfGpObj *) __asm__("GameSysRequestMove");
     auto inline void pathSegment(SfGpObj *obj, int32_t *prev, int32_t *cur);
     auto inline void pathSegment(SfGpObj *obj, int32_t *prev, int32_t *cur)
@@ -2037,8 +1979,8 @@ void GameCameraTrackPathPair(void *eyeArg, void *watchArg)
             *prev = 0;
         }
     }
-    auto inline void objPos(SfGpObj *obj, SfGpVec *out);
-    auto inline void objPos(SfGpObj *obj, SfGpVec *out)
+    auto inline void objPos(SfGpObj *obj, SfGteVector *out);
+    auto inline void objPos(SfGpObj *obj, SfGteVector *out)
     {
         out->vx = obj->anim->frame->pos[0];
         out->vy = obj->anim->frame->pos[1];
@@ -2047,12 +1989,12 @@ void GameCameraTrackPathPair(void *eyeArg, void *watchArg)
     }
     SfGpObj *eye = eyeArg;
     SfGpObj *watch = watchArg;
-    SfGpVec a;
-    SfGpVec b;
-    SfGpVec pos;
-    SfGpVec delta;
-    SfGpVec diff;
-    SfGpVec target;
+    SfGteVector a;
+    SfGteVector b;
+    SfGteVector pos;
+    SfGteVector delta;
+    SfGteVector diff;
+    SfGteVector target;
     int32_t prev;
     int32_t cur;
     int32_t dist;
@@ -2134,18 +2076,12 @@ void GameCamCheckScriptCamDoneCallback(void * callback)
    the path until the camera settles and the quip ends, 19 ends it, 2 sets it up. */
 void CAMERAObjDispatch(uint8_t *message)
 {
-    typedef struct SfCamVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfCamVec;
     typedef struct SfCamParam {
         int32_t mode;
         int32_t pad04;
-        SfCamVec value;
+        SfTransformVector4 value;
         uint8_t pad18[32];
-        SfCamVec target;
+        SfTransformVector4 target;
     } SfCamParam;
     typedef struct SfCamCtl {
         uint8_t pad000[1084];
@@ -2327,10 +2263,10 @@ void CAMERAObjDispatch(uint8_t *message)
         SF_CAM_SET_MODE(1, gobj, target, 1);
         /* fall through */
     case 10: {
-        SfCamVec eye;
-        SfCamVec eyeTarget;
-        SfCamVec watch;
-        SfCamVec watchTarget;
+        SfTransformVector4 eye;
+        SfTransformVector4 eyeTarget;
+        SfTransformVector4 watch;
+        SfTransformVector4 watchTarget;
 
         path.done = 1;
         path.reachedEnd = 0;
@@ -2452,12 +2388,6 @@ void CAMERAObjDispatch(uint8_t *message)
 /* 0x80021B68: GameCamDeathViewCASAnimCB (prototype MAP name). Player death-animation callback: letterboxes the screen, takes a randomised side-on view direction from the player facing and, for the retail death animations 15-18, 77, 81 and 96, may place a close death camera (sub_8001D494) looking back at the body. Retail adds animation 20 (forwarded to PlayerLandCASAnimCB, with a view unless the camera is in mode 12), takes the camera flag as a third argument, and either stops a playing XA, plays the forced track in SfWord_80116B4C, or picks a random quip from the D_80103E38, D_80103E7C or D_80103EC0 (prototype mQuipDeaths) tables. gameObjectsInfo, gPlayerOffset and SfWord_80116B4C are reached absolutely (--absolute-externs). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void GameCamDeathViewCASAnimCB(int16_t id, uint32_t anim, int32_t flag)
 {
-    typedef struct SfDeathVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfDeathVec;
     extern SfLevelObjectRecord76 *gameObjectsInfo;
     extern int32_t gPlayerOffset;
     extern void GameSysSetLetterBoxMode(int32_t mode);
@@ -2468,7 +2398,7 @@ void GameCamDeathViewCASAnimCB(int16_t id, uint32_t anim, int32_t flag)
     extern uint8_t D_80103E38[];
     extern uint8_t D_80103E7C[];
     extern uint8_t D_80103EC0[];
-    extern void sub_8001D494(int32_t mode, int32_t view, uint8_t *gobj, int32_t a3, SfDeathVec *eye, SfDeathVec *look,
+    extern void sub_8001D494(int32_t mode, int32_t view, uint8_t *gobj, int32_t a3, SfTransformVector4 *eye, SfTransformVector4 *look,
                              uint8_t *slot, int32_t flag);
 #ifdef SF_PS1_MATCHING
     extern void PlayerLandCASAnimCB(int16_t id, int32_t anim, int32_t flag);
@@ -2480,11 +2410,11 @@ void GameCamDeathViewCASAnimCB(int16_t id, uint32_t anim, int32_t flag)
     extern void SysSoundPlayRandXA(uint8_t *table);
     extern void SysPlayXA(int32_t track, int32_t a1, int32_t a2);
     uint8_t *gobj;
-    SfDeathVec pos;
-    SfDeathVec dir;
-    SfDeathVec eye;
-    SfDeathVec look;
-    SfDeathVec side;
+    SfTransformVector4 pos;
+    SfTransformVector4 dir;
+    SfTransformVector4 eye;
+    SfTransformVector4 look;
+    SfTransformVector4 side;
     int32_t view;
 
     gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[id] + 52);
@@ -2492,7 +2422,7 @@ void GameCamDeathViewCASAnimCB(int16_t id, uint32_t anim, int32_t flag)
         return;
     }
     GameSysSetLetterBoxMode(1);
-    pos = **(SfDeathVec **)(gobj + 12);
+    pos = **(SfTransformVector4 **)(gobj + 12);
     dir.x = (*(int16_t **)(*(uint8_t **)(gobj + 8) + 12))[2];
     dir.y = (*(int16_t **)(*(uint8_t **)(gobj + 8) + 12))[5];
     dir.z = (*(int16_t **)(*(uint8_t **)(gobj + 8) + 12))[8];
@@ -2643,11 +2573,10 @@ void GameCameraUpdateScrim(void)
 {
     typedef struct SfScAnim { uint8_t pad00[12]; uint32_t frame; } SfScAnim;
     typedef struct SfScView { SfScAnim *anim; int32_t rate; uint8_t on; } SfScView;
-    typedef struct SfScFrame { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfScFrame;
     typedef struct SfScPoly { uint32_t w[8]; } SfScPoly;
     extern SfScView SfScrimState;
     extern SfScPoly mPMI[13];
-    extern SfScFrame ***sfScCamera __asm__("gCamera");
+    extern SfGteMatrix ***sfScCamera __asm__("gCamera");
     extern int32_t EGSMathFIXMul(int32_t first, int32_t second);
     extern int32_t sfScFrameSetPosition(uint32_t frame, uint32_t relative, int32_t *position) __asm__("EGSFrameSetPosition");
     extern int32_t sfScGetDisplay(void *camera, uint32_t *display) __asm__("CameraGetDisplay");

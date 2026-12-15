@@ -181,28 +181,17 @@ void SniperCheckHits(int32_t weapon)
 /* 0x8002FF6C: SniperCheckLOS (prototype and demo MAP name). Casts the sniper line of sight for the frame. Outside the non-scope modes 2-4 it builds the view from the camera parameters (weapons 19 and 20 use the camera frame info and the scope eye, others the difference of the two camera parameter vectors and the camera matrix origin), runs _LOSPointAlongAngleDirectionYXZ and requests the aim; in modes 2-4 it casts along the camera forward axis with _LOSPointAlongDirection. It then runs SniperCheckHits, drops the head-shot marker when its text is gone or the head is no longer hit, records the blocker hit (position, normal, the whole hit and its material bits) and, new in retail, also drops the marker when the blocker object differs from the previous blocker, sets the no-hit flag when nothing blocks, and copies the LOS window list. SfWord_80115EA4 is sWindowCount by SCUS-94362 demo MAP (sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c) neighbourhood (gSniperBonesHit + 0x14 in both builds); the data transcription currently labels 0x80115EAC with that name, so the address name is kept here. sWindowArray follows the same demo MAP name. The SfSniper* names are authored aliases inside SfSniperData and the no-hit byte so retail's separate address forms are kept. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void SniperCheckLOS(void *gobj)
 {
-    typedef struct SfSclVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfSclVec;
-    typedef struct SfSclMatrix {
-        int16_t m[3][3];
-        int16_t pad;
-        int32_t t[3];
-    } SfSclMatrix;
     typedef struct SfSclRequest {
-        SfSclVec *from;
-        SfSclVec *to;
+        SfTransformVector4 *from;
+        SfTransformVector4 *to;
         uint8_t *ignore;
         int32_t ignore_target;
-        SfSclVec *dir;
-        SfSclVec *angles;
+        SfTransformVector4 *dir;
+        SfTransformVector4 *angles;
         int32_t length;
         uint8_t *no_hit;
-        SfSclVec *hit_pos;
-        SfSclVec *hit_normal;
+        SfTransformVector4 *hit_pos;
+        SfTransformVector4 *hit_normal;
         int32_t hit_info;
         int32_t *window_hit;
         void *window_info;
@@ -211,8 +200,8 @@ void SniperCheckLOS(void *gobj)
         int32_t pad_00[2];
         int32_t kind;
         int32_t pad_0c;
-        SfSclVec normal;
-        SfSclVec pos;
+        SfTransformVector4 normal;
+        SfTransformVector4 pos;
         uint8_t pad_30[24];
         uint8_t *owner;
         int16_t *poly;
@@ -233,7 +222,7 @@ void SniperCheckLOS(void *gobj)
     extern int32_t SfData_80116660[];
 #ifdef SF_PS1_MATCHING
     extern uint8_t SfSniperNoHit[];
-    extern SfSclVec SfSniperHitNormal;
+    extern SfTransformVector4 SfSniperHitNormal;
     extern SfSclHit SfSniperLastHit;
     extern uint8_t SfSniperWindowInfo[];
 #define SF_SCL_NO_HIT SfSniperNoHit
@@ -242,7 +231,7 @@ void SniperCheckLOS(void *gobj)
 #define SF_SCL_WINDOW_INFO SfSniperWindowInfo
 #else
 #define SF_SCL_NO_HIT (&SfByte_8011665C)
-#define SF_SCL_HIT_NORMAL ((SfSclVec *)(SfSniperData + 16))
+#define SF_SCL_HIT_NORMAL ((SfTransformVector4 *)(SfSniperData + 16))
 #define SF_SCL_LAST_HIT ((SfSclHit *)(SfSniperData + 32))
 #define SF_SCL_WINDOW_INFO (SfSniperData + 112)
 #endif
@@ -254,14 +243,14 @@ void SniperCheckLOS(void *gobj)
     extern int32_t TextIsStringShowing(uint16_t id);
     extern void TextRemoveString(int32_t id);
 #define SF_SCL_CAM ((uint8_t *)gCamera)
-#define SF_SCL_MATRIX (**(SfSclMatrix ***)SF_SCL_CAM)
+#define SF_SCL_MATRIX (**(SfGteMatrix ***)SF_SCL_CAM)
 #define SF_SCL_PARAM(flag, src, dst)                      \
     if (*(int32_t *)(SF_SCL_CAM + (flag)) == 0) {         \
-        (dst).x = ((SfSclVec *)(SF_SCL_CAM + (src)))->x;  \
+        (dst).x = ((SfTransformVector4 *)(SF_SCL_CAM + (src)))->x;  \
     } else {                                              \
-        (dst) = *(SfSclVec *)(SF_SCL_CAM + (src));        \
+        (dst) = *(SfTransformVector4 *)(SF_SCL_CAM + (src));        \
     }
-#define SF_SCL_HIT_POS ((SfSclVec *)SfSniperData)
+#define SF_SCL_HIT_POS ((SfTransformVector4 *)SfSniperData)
 #define SF_SCL_HIT_ID(h) ((h) != 0 ? ((h)->kind == 1 ? *(uint16_t *)((h)->owner + 20) & 0x3FF : -1) : -1)
 #define SF_SCL_REQUEST(req, fromv, field, dirv)        \
     (req).from = &(fromv);                             \
@@ -278,19 +267,19 @@ void SniperCheckLOS(void *gobj)
     int32_t weapon = gCurrentWeapon[0];
     uint32_t i;
     SfSclHit *blocker;
-    SfSclVec dir;
-    SfSclVec pos;
-    SfSclVec spare; /* reserves the original stack frame layout */
+    SfTransformVector4 dir;
+    SfTransformVector4 pos;
+    SfTransformVector4 spare; /* reserves the original stack frame layout */
 
     (void)spare;
     if (gSniperMode != 2 && gSniperMode != 3 && gSniperMode != 4) {
         if (weapon == 19 || weapon == 20) {
             SF_SCL_PARAM(2380, 2436, dir)
             CameraAccessFrameInfo(SF_SCL_CAM, 0, 1, 1);
-            pos = *(SfSclVec *)(SF_SCL_CAM + 3356);
+            pos = *(SfTransformVector4 *)(SF_SCL_CAM + 3356);
         } else {
-            SfSclVec a;
-            SfSclVec b;
+            SfTransformVector4 a;
+            SfTransformVector4 b;
             int32_t spare_words[2]; /* reserves the original stack frame layout */
 
             (void)spare_words;
@@ -312,8 +301,8 @@ void SniperCheckLOS(void *gobj)
         }
         AnimateGobjRequestAim(gobj, SF_SCL_HIT_POS, 0, 0);
     } else {
-        SfSclVec eye;
-        SfSclVec fwd;
+        SfTransformVector4 eye;
+        SfTransformVector4 fwd;
         SfSclRequest req;
 
         eye.x = SF_SCL_MATRIX->t[0];
@@ -403,9 +392,8 @@ void SniperUpdate(void)
 #ifdef SF_PS1_MATCHING
 void SniperShoot(void)
 {
-    typedef struct SfSsVec { int32_t x, y, z, pad; } SfSsVec;
-    typedef struct SfSsTarget { uint8_t unknown_00[96]; int16_t fx; uint8_t unknown_62[2]; SfSsVec hitPos; uint8_t unknown_74[16]; SfSsVec hitNormal; } SfSsTarget;
-    typedef struct SfSsMove { SfSsVec pos; } SfSsMove;
+    typedef struct SfSsTarget { uint8_t unknown_00[96]; int16_t fx; uint8_t unknown_62[2]; SfTransformVector4 hitPos; uint8_t unknown_74[16]; SfTransformVector4 hitNormal; } SfSsTarget;
+    typedef struct SfSsMove { SfTransformVector4 pos; } SfSsMove;
     typedef struct SfSsPlayer { uint8_t unknown_00[2]; int16_t id; uint8_t unknown_04[8]; SfSsMove *move; uint8_t unknown_10[4]; SfSsTarget *target; } SfSsPlayer;
     typedef struct SfSsFrame { uint8_t unknown_00[20]; int32_t t[3]; } SfSsFrame;
     typedef struct SfSsAnim { uint8_t unknown_00[12]; SfSsFrame *frame; } SfSsAnim;
@@ -419,8 +407,8 @@ void SniperShoot(void)
     extern int32_t sfSsWeapon __asm__("gCurrentWeapon");
     extern int32_t sfSsPlayerId __asm__("gPlayerOffset");
     extern SfSsInfo *sfSsInfos __asm__("gameObjectsInfo");
-    extern SfSsVec sfSsHitPos __asm__("SfSniperData");
-    extern SfSsVec sfSsHitNormal __asm__("SfSniperHitNormal");
+    extern SfTransformVector4 sfSsHitPos __asm__("SfSniperData");
+    extern SfTransformVector4 sfSsHitNormal __asm__("SfSniperHitNormal");
     extern SfSsHit sfSsLastHit __asm__("SfSniperLastHit");
     extern uint32_t sfSsWindowCount __asm__("SfWord_80115EA4");
     extern SfSsObj *sfSsWindows[] __asm__("sWindowArray");
@@ -433,19 +421,19 @@ void SniperShoot(void)
     extern int32_t sfSsStreak __asm__("SfWord_80116938");
     extern int16_t sfSsDefaultFx __asm__("SfHalf_80116A20");
     extern void sfSsDamageGobj(int16_t from, int16_t owner, int16_t id, int16_t damage, int16_t action) __asm__("DamageGOBJ");
-    extern void sfSsGrenade(int32_t id, SfSsVec *at) __asm__("ParticleGrenadeLauncher");
-    extern void sfSsTracer(void *gobj, SfSsVec *at, int32_t mode) __asm__("ParticleTracer");
+    extern void sfSsGrenade(int32_t id, SfTransformVector4 *at) __asm__("ParticleGrenadeLauncher");
+    extern void sfSsTracer(void *gobj, SfTransformVector4 *at, int32_t mode) __asm__("ParticleTracer");
     extern void sfSsExplode(int32_t id, void *at, uint8_t mode) __asm__("DamageExplosion");
     extern void sfSsGas(int32_t id, void *at, uint8_t mode) __asm__("DamageGasCloudStart");
-    extern void sfSsHitWall(int32_t id, SfSsVec *at, SfSsVec *normal, int32_t color) __asm__("ParticleHitWall");
+    extern void sfSsHitWall(int32_t id, SfTransformVector4 *at, SfTransformVector4 *normal, int32_t color) __asm__("ParticleHitWall");
     extern void sfSsSound(int32_t kind, int32_t id, void *move, int32_t range) __asm__("NPCSoundGobj");
-    extern void sfSsDistance(SfSsVec *a, SfSsVec *b, int32_t *out) __asm__("EGSGeometry_GetFuzzyDistancePoint2Point");
+    extern void sfSsDistance(SfTransformVector4 *a, SfTransformVector4 *b, int32_t *out) __asm__("EGSGeometry_GetFuzzyDistancePoint2Point");
     extern int16_t sfSsDeathAction(int32_t weapon) __asm__("WeaponGetDeathAction");
     extern int32_t sfSsBulletTexture(int32_t fx) __asm__("BulletTextureGet");
-    extern void sfSsRegister(SfSsVec *at, SfSsVec *normal, SfSsVec *dir, int32_t texture, int32_t extra) __asm__("EGSDisplayRegisterDamage");
-    extern void sfSsTerrain(int32_t id, SfSsVec *at, SfSsVec *normal, SfSsVec *dir, int32_t fx) __asm__("DamageTerrain");
-    SfSsVec from;
-    SfSsVec at;
+    extern void sfSsRegister(SfTransformVector4 *at, SfTransformVector4 *normal, SfTransformVector4 *dir, int32_t texture, int32_t extra) __asm__("EGSDisplayRegisterDamage");
+    extern void sfSsTerrain(int32_t id, SfTransformVector4 *at, SfTransformVector4 *normal, SfTransformVector4 *dir, int32_t fx) __asm__("DamageTerrain");
+    SfTransformVector4 from;
+    SfTransformVector4 at;
     int32_t dist;
     int32_t weapon;
     int32_t damage = 0;
@@ -529,7 +517,7 @@ void SniperShoot(void)
             sfSsStreak = sfSsStreak < 0 ? 1 : sfSsStreak + 1;
             return;
         } else {
-            SfSsVec dir;
+            SfTransformVector4 dir;
             int32_t fx;
             int32_t who;
             int32_t texture;

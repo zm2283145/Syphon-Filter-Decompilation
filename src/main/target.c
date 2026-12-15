@@ -86,12 +86,6 @@ void TargetAcquireNoneCAS(int16_t id, int32_t message)
 /* 0x80032C24: TargetAimCAS (prototype MAP name). Aim callback for a character animation: skips the aim entirely for record kind 18 (and kind 21 while the flashlight is off), aims at the current target when it is a valid, live, unhidden object, and otherwise aims 10 units ahead along the joystick camera view (camera modes 0 and 2 only in retail) or the object's flattened facing. gameObjectsInfo, gPlayerFlashlight, SfByte_80116B7C and gCASJoystickGobjID are reached absolutely (--absolute-externs). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void TargetAimCAS(int16_t id)
 {
-    typedef struct SfAimVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfAimVec;
     typedef struct SfAimMatrix {
         int16_t m[3][3];
         int32_t t[3];
@@ -113,7 +107,7 @@ void TargetAimCAS(int16_t id)
         int16_t id;
         uint8_t pad04[4];
         SfAimAnim *anim;
-        SfAimVec *move;
+        SfTransformVector4 *move;
         uint32_t *cas;
         SfAimTarget *target;
         uint8_t pad18[10];
@@ -133,9 +127,9 @@ void TargetAimCAS(int16_t id)
     extern int32_t gCASJoystickGobjID;
     extern void AnimateGobjRequestAim(uint8_t *gobj, void *point, uint8_t mode, uint8_t heavy);
     extern int32_t GameCameraCheckMode(int32_t mode);
-    SfAimVec dir;
-    SfAimVec aim;
-    SfAimVec side;
+    SfTransformVector4 dir;
+    SfTransformVector4 aim;
+    SfTransformVector4 side;
     SfAimMatrix m;
     SfAimGobj *gobj;
     SfAimGobj *t;
@@ -177,7 +171,7 @@ void TargetAimCAS(int16_t id)
             dir.y = 0;
             dir.z = side.x;
         } else {
-            SfAimVec *pd = &dir;
+            SfTransformVector4 *pd = &dir;
             dir.x = gobj->anim->frame[2];
             dir.y = gobj->anim->frame[5];
             dir.z = gobj->anim->frame[8];
@@ -382,8 +376,7 @@ void TargetClear(const SfTargetOwner *owner)
 int32_t TargetResolveShot(void *object, int32_t input, int32_t unused)
 {
     typedef struct SfTsVec { int32_t x, y, z; uint32_t : 32; } SfTsVec;
-    typedef struct SfTsFrame { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfTsFrame;
-    typedef struct SfTsAnim { uint8_t unknown_00[12]; SfTsFrame *frame; } SfTsAnim;
+    typedef struct SfTsAnim { uint8_t unknown_00[12]; SfGteMatrix *frame; } SfTsAnim;
     typedef struct SfTsMove { SfTsVec pos; } SfTsMove;
     typedef struct SfTsHealth { uint8_t unknown_00[8]; int16_t health; } SfTsHealth;
     typedef struct SfTsNpc { uint8_t unknown_00[32]; uint32_t flags; } SfTsNpc;

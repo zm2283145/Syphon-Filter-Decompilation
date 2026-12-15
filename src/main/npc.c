@@ -1886,11 +1886,10 @@ int32_t NPCPickRandomPoint(uint8_t *points, int32_t current, int32_t previous)
    scream alerts override the goal. */
 int32_t NPCPointIQ(uint8_t *obj, uint8_t *path)
 {
-    typedef struct SfNpqVec { int32_t vx, vy, vz, pad; } SfNpqVec;
     typedef struct SfNpqPoint { int16_t x, y, z; uint16_t flags; int8_t links[3]; uint8_t pad; } SfNpqPoint;
     typedef struct SfNpqNpc {
         uint8_t pad0[16];
-        SfNpqVec goal;
+        SfGteVector goal;
         uint32_t flags;
         uint8_t pad24[31];
         uint8_t cur;
@@ -1909,10 +1908,10 @@ int32_t NPCPointIQ(uint8_t *obj, uint8_t *path)
     extern uint16_t gSysInfo[];
 #define SF_NPQ_PATH ((SfNpqPoint *)path)
 #ifdef SF_PS1_MATCHING
-    extern SfNpqVec sfNpqMid __asm__("SfNpcIqMidGoal");
-    extern SfNpqVec sfNpqPc __asm__("pcPos");
-    extern SfNpqVec sfNpqOrigin __asm__("SfNpcViewOrigin");
-    extern SfNpqVec sfNpqGrenade __asm__("grenadePos");
+    extern SfGteVector sfNpqMid __asm__("SfNpcIqMidGoal");
+    extern SfGteVector sfNpqPc __asm__("pcPos");
+    extern SfGteVector sfNpqOrigin __asm__("SfNpcViewOrigin");
+    extern SfGteVector sfNpqGrenade __asm__("grenadePos");
     extern SfNpqObject *sfNpqObjects[] __asm__("gameObjectsInfo");
     extern int32_t sfNpqPlayer[] __asm__("gPlayerOffset");
 #define SF_NPQ_MID sfNpqMid
@@ -1928,10 +1927,10 @@ int32_t NPCPointIQ(uint8_t *obj, uint8_t *path)
     extern int32_t *sf_host_npc_view_origin(void);
     extern SfLevelObjectRecord76 *gameObjectsInfo;
     extern int32_t gPlayerOffset;
-#define SF_NPQ_MID (*(SfNpqVec *)(void *)SfNpcIqMidGoal)
-#define SF_NPQ_PC (*(SfNpqVec *)(void *)pcPos)
-#define SF_NPQ_ORIGIN (*(SfNpqVec *)(void *)sf_host_npc_view_origin())
-#define SF_NPQ_GRENADE (*(SfNpqVec *)(void *)grenadePos)
+#define SF_NPQ_MID (*(SfGteVector *)(void *)SfNpcIqMidGoal)
+#define SF_NPQ_PC (*(SfGteVector *)(void *)pcPos)
+#define SF_NPQ_ORIGIN (*(SfGteVector *)(void *)sf_host_npc_view_origin())
+#define SF_NPQ_GRENADE (*(SfGteVector *)(void *)grenadePos)
 #define SF_NPQ_OBJECTS ((SfNpqObject *)(void *)gameObjectsInfo)
 #define SF_NPQ_PLAYER gPlayerOffset
 #endif
@@ -1939,12 +1938,12 @@ int32_t NPCPointIQ(uint8_t *obj, uint8_t *path)
     extern void DamageGOBJ(int32_t attacker, int32_t damage, int32_t id, int32_t kind, int32_t type);
     extern void NPCSetAwarenessLevel(uint8_t *npc, int32_t level, int32_t mode, int32_t force);
     extern int32_t NPCPickRandomPoint(uint8_t *points, int32_t current, int32_t previous);
-    SfNpqVec pt;
+    SfGteVector pt;
     int32_t dist;
     int32_t best;
     int32_t d2;
     SfNpqNpc *npc = *(SfNpqNpc **)(obj + 28);
-    SfNpqVec *goal = &npc->goal;
+    SfGteVector *goal = &npc->goal;
     int32_t range = 0;
     int32_t skip = -1;
     int32_t next;
@@ -1958,17 +1957,17 @@ int32_t NPCPointIQ(uint8_t *obj, uint8_t *path)
 
     if (SfByte_8011691C) {
         if (SfByte_8011691C & 1) {
-            EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)(uintptr_t)*(SfNpqVec **)(SfNpcGrenadeGobjs[0] + 12),
+            EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)(uintptr_t)*(SfGteVector **)(SfNpcGrenadeGobjs[0] + 12),
                                                     (uint32_t)(uintptr_t)&SF_NPQ_ORIGIN, (uint32_t)(uintptr_t)&dist);
             if (dist < 2560) {
-                goal = *(SfNpqVec **)(SfNpcGrenadeGobjs[0] + 12);
+                goal = *(SfGteVector **)(SfNpcGrenadeGobjs[0] + 12);
                 range = 1920;
             }
         } else if (SfByte_8011691C & 2) {
-            EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)(uintptr_t)*(SfNpqVec **)(SfNpcGrenadeGobjs[1] + 12),
+            EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)(uintptr_t)*(SfGteVector **)(SfNpcGrenadeGobjs[1] + 12),
                                                     (uint32_t)(uintptr_t)&SF_NPQ_ORIGIN, (uint32_t)(uintptr_t)&dist);
             if (dist < 1280) {
-                goal = *(SfNpqVec **)(SfNpcGrenadeGobjs[1] + 12);
+                goal = *(SfGteVector **)(SfNpcGrenadeGobjs[1] + 12);
                 range = 960;
             }
         }
@@ -1989,7 +1988,7 @@ int32_t NPCPointIQ(uint8_t *obj, uint8_t *path)
                 return SF_NPQ_PATH[npc->cur].links[0];
             }
             if ((*(SfNpqTarget **)(obj + 20))->id >= 0) {
-                goal = *(SfNpqVec **)(SF_NPQ_OBJECTS[(*(SfNpqTarget **)(obj + 20))->id].runtime + 12);
+                goal = *(SfGteVector **)(SF_NPQ_OBJECTS[(*(SfNpqTarget **)(obj + 20))->id].runtime + 12);
                 range = 32;
             } else {
                 range = 32000;
@@ -2061,8 +2060,8 @@ int32_t NPCPointIQ(uint8_t *obj, uint8_t *path)
             NPCSetAwarenessLevel(obj, 2, 1, 0);
             npc->flags |= 0x4000;
         } else if (npc->awareness == 2 && range <= 960 && !((*(SfNpqTarget **)(obj + 20))->flags & 2)) {
-            SfNpqVec away;
-            SfNpqVec to;
+            SfGteVector away;
+            SfGteVector to;
 
             away.vx = goal->vx - SF_NPQ_ORIGIN.vx;
             away.vy = goal->vy - SF_NPQ_ORIGIN.vy;
@@ -2289,7 +2288,6 @@ int32_t NPCCheckGenerators(void)
    player is visible from the NPC eye position. */
 int32_t NPCViewConeCheck(uint8_t *obj)
 {
-    typedef struct SfVccVec { int32_t vx, vy, vz, pad; } SfVccVec;
     typedef struct SfVccTarget { int16_t id; int16_t pad02; uint32_t flags; } SfVccTarget;
     typedef struct SfVccNpc {
         uint8_t pad_00[16];
@@ -2308,7 +2306,7 @@ int32_t NPCViewConeCheck(uint8_t *obj)
     extern uint8_t *sfVccInfo[] __asm__("gameObjectsInfo");
     extern int16_t sfVccLevel[] __asm__("gSysInfo");
     extern int32_t sfVccFlashlight[] __asm__("gPlayerFlashlight");
-    extern SfVccVec sfVccEye[] __asm__("pcPos");
+    extern SfGteVector sfVccEye[] __asm__("pcPos");
 #define SF_VCC_PLAYER sfVccPlayer[0]
 #define SF_VCC_INFO sfVccInfo[0]
 #define SF_VCC_LEVEL sfVccLevel[0]
@@ -2324,19 +2322,19 @@ int32_t NPCViewConeCheck(uint8_t *obj)
 #define SF_VCC_INFO ((uint8_t *)(void *)gameObjectsInfo)
 #define SF_VCC_LEVEL ((int16_t)gSysInfo[0])
 #define SF_VCC_FLASHLIGHT gPlayerFlashlight
-#define SF_VCC_EYE ((SfVccVec *)(void *)pcPos)
+#define SF_VCC_EYE ((SfGteVector *)(void *)pcPos)
 #endif
     extern int32_t npcVisibilityDistance;
-    extern SfVccVec SfNpcViewOrigin;
+    extern SfGteVector SfNpcViewOrigin;
     extern void TargetAcquire(uint8_t *gobj, int32_t mode);
     extern int32_t TargetViewConeCheck(int32_t id, SfFixVector3 *origin, SfFixVector3 *dir, int32_t range, int32_t cone, SfFixVector3 *eye);
     extern void NPCRecordPlayerSighting(uint8_t *gobj);
     int32_t seen = 0;
-    SfVccVec *eye = SF_VCC_EYE;
+    SfGteVector *eye = SF_VCC_EYE;
     SfVccNpc *npc = *(SfVccNpc **)(obj + 28);
     SfVccTarget *target;
-    SfVccVec dir;
-    SfVccVec tpos;
+    SfGteVector dir;
+    SfGteVector tpos;
     int32_t dist;
     int32_t range;
     int32_t cone;
@@ -2367,10 +2365,10 @@ int32_t NPCViewConeCheck(uint8_t *obj)
                 dir.vy = npc->seen_y - SfNpcViewOrigin.vy;
                 dir.vz = npc->seen_z - SfNpcViewOrigin.vz;
             } else if (tid >= 0) {
-                dir.vx = (*(SfVccVec **)(((SfVccInfo *)SF_VCC_INFO)[tid].runtime + 12))->vx - SfNpcViewOrigin.vx;
-                dir.vy = (*(SfVccVec **)(((SfVccInfo *)SF_VCC_INFO)[tid].runtime + 12))->vy - SfNpcViewOrigin.vy;
-                dir.vz = (*(SfVccVec **)(((SfVccInfo *)SF_VCC_INFO)[tid].runtime + 12))->vz - SfNpcViewOrigin.vz;
-                tpos = **(SfVccVec **)(((SfVccInfo *)SF_VCC_INFO)[tid].runtime + 12);
+                dir.vx = (*(SfGteVector **)(((SfVccInfo *)SF_VCC_INFO)[tid].runtime + 12))->vx - SfNpcViewOrigin.vx;
+                dir.vy = (*(SfGteVector **)(((SfVccInfo *)SF_VCC_INFO)[tid].runtime + 12))->vy - SfNpcViewOrigin.vy;
+                dir.vz = (*(SfGteVector **)(((SfVccInfo *)SF_VCC_INFO)[tid].runtime + 12))->vz - SfNpcViewOrigin.vz;
+                tpos = **(SfGteVector **)(((SfVccInfo *)SF_VCC_INFO)[tid].runtime + 12);
                 eye = &tpos;
             } else {
                 dir.vx = (*(*(SfVccAnim **)(obj + 8))->frames)[2];
@@ -2546,7 +2544,6 @@ void NPCDoDamage(void *obj_view)
     typedef struct SfNdAnim { uint8_t pad0[12]; SfNdFrame *frame; } SfNdAnim;
     typedef struct SfNdCas { uint32_t flags; } SfNdCas;
     typedef struct SfNdGobj { int16_t h0; int16_t id; int32_t w4; SfNdAnim *anim; int32_t w12; SfNdCas *cas; int32_t w20; SfNdHealth *health; SfNdNpc *npc; } SfNdGobj;
-    typedef struct SfNdVec { int32_t x; int32_t y; int32_t z; int32_t pad; } SfNdVec;
     extern uint8_t *sfNdInfos __asm__("gameObjectsInfo");
     extern int16_t *sfNdModels __asm__("gameObjectsModelInfo");
     extern int32_t gPlayerOffset;
@@ -2554,7 +2551,7 @@ void NPCDoDamage(void *obj_view)
     extern uint16_t sfNdLevel __asm__("gSysInfo");
     extern int32_t gLevelGameObjCount;
     extern int16_t D_8011690C;
-    extern SfNdVec SfNpcViewOrigin;
+    extern SfTransformVector4 SfNpcViewOrigin;
     extern void NPCSoundGobj(int32_t type, int32_t id, void *position, int32_t value);
     extern void NPCDamaged(int32_t npc, int32_t attacker);
     extern void NPCRecordPlayerSighting(uint8_t *gobj);
@@ -2723,7 +2720,6 @@ void NPCSetLOSFirstSeen(uint8_t *gobj, int32_t seen, int32_t arg)
 /* 0x8005AE20: doShootingLogic (prototype MAP name). Decides whether an armed NPC (or the armed player object) fires this frame: it bails for dead targets, pending shot timers, kneel mode 1, level state 4, dead shooters and the stand-down timer; mode 2 always fires, a flagged NPC fires on a live player, and otherwise it fires when the target's victim is more than 640 units from the shared NPC view origin. A firing shooter leaves kneel, requests CAS action 43 and arms its shot timer with a burst multiplier (3 for burst weapons, else 1) times 1-4. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void doShootingLogic(uint8_t *obj, int32_t dist)
 {
-    typedef struct SfDslVec { int32_t vx, vy, vz, pad; } SfDslVec;
     typedef struct SfDslWeapon { uint8_t pad_00[12]; uint32_t flags; uint8_t pad_10[16]; } SfDslWeapon;
 #ifdef SF_PS1_MATCHING
     extern uint8_t *sfDslObjects[] __asm__("gameObjectsInfo");
@@ -2731,7 +2727,7 @@ void doShootingLogic(uint8_t *obj, int32_t dist)
     extern int32_t sfDslWeapon[] __asm__("gCurrentWeapon");
     extern int16_t sfDslLevel[] __asm__("gSysInfo");
     extern SfDslWeapon sfDslWeapons[] __asm__("gWeaponInfo");
-    extern SfDslVec sfDslOrigin[] __asm__("SfNpcViewOrigin");
+    extern SfGteVector sfDslOrigin[] __asm__("SfNpcViewOrigin");
 #define SF_DSL_OBJECTS sfDslObjects[0]
 #define SF_DSL_PLAYER sfDslPlayer[0]
 #define SF_DSL_WEAPON sfDslWeapon[0]
@@ -2750,7 +2746,7 @@ void doShootingLogic(uint8_t *obj, int32_t dist)
 #define SF_DSL_WEAPON gCurrentWeapon[0]
 #define SF_DSL_LEVEL ((int16_t)gSysInfo[0])
 #define SF_DSL_WEAPONS ((SfDslWeapon *)(void *)gWeaponInfo)
-#define SF_DSL_ORIGIN ((SfDslVec *)(void *)sf_host_npc_view_origin())
+#define SF_DSL_ORIGIN ((SfGteVector *)(void *)sf_host_npc_view_origin())
 #endif
 #define SF_DSL_REC(i) ((uint8_t *)((uintptr_t)((i) * 76) + (uintptr_t)SF_DSL_OBJECTS))
 #define SF_DSL_INDEX(r) ((r)[36] != 0 ? (r)[36] \
@@ -2770,7 +2766,7 @@ void doShootingLogic(uint8_t *obj, int32_t dist)
     uint8_t *victim;
     uint8_t *cas;
     uint8_t mode;
-    SfDslVec pos;
+    SfGteVector pos;
     int32_t d;
 
     (void)dist;
@@ -3350,24 +3346,18 @@ void NPCRollAwayFromPath(uint8_t *obj)
    path point. */
 void NPCNavigateActionPath(uint8_t *gobj)
 {
-    typedef struct SfNavigateVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfNavigateVec;
     extern uint8_t *pathInfo;
 #ifdef SF_PS1_MATCHING
-    extern void sfNavigateNormal(SfNavigateVec *in, SfNavigateVec *out) __asm__("GTEMath_VectorNormal");
+    extern void sfNavigateNormal(SfTransformVector4 *in, SfTransformVector4 *out) __asm__("GTEMath_VectorNormal");
 #define SF_NAV_NORMAL(v) sfNavigateNormal((v), (v))
 #else
 #define SF_NAV_NORMAL(v) GTEMath_VectorNormal((uint32_t)(uintptr_t)(v), (uint32_t)(uintptr_t)(v))
 #endif
     uint8_t *npc = (uint8_t *)(uintptr_t)*(uint32_t *)(gobj + 28);
-    SfNavigateVec target;
-    SfNavigateVec pos;
-    SfNavigateVec dir;
-    SfNavigateVec offset;
+    SfTransformVector4 target;
+    SfTransformVector4 pos;
+    SfTransformVector4 dir;
+    SfTransformVector4 offset;
 #define SF_NAV_FIX_TO_INT(v) ((v) >= 0 ? (v) >> 12 : -(-(v) >> 12))
 
     target.x = *(int16_t *)(pathInfo + npc[73] * 12);
@@ -4156,7 +4146,6 @@ void NPCObjDispatch(struct SfNoMsg *msg)
     typedef struct SfNoRec { int32_t model; uint8_t pad4[32]; union { uint32_t w; uint8_t b; } u36; uint8_t pad40[8]; int32_t refId; SfNoGobj *runtime; uint8_t pad56[20]; } SfNoRec;
     typedef struct SfNoModel { int16_t type; uint8_t pad2[18]; } SfNoModel;
     typedef struct SfNoGen { uint8_t gen, path, variant; } SfNoGen;
-    typedef struct SfNoMatrix { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfNoMatrix;
     extern SfNoRec *sfNoInfo __asm__("gameObjectsInfo");
     extern SfNoModel *sfNoModels __asm__("gameObjectsModelInfo");
     extern int32_t gPlayerOffset;
@@ -4169,8 +4158,8 @@ void NPCObjDispatch(struct SfNoMsg *msg)
     extern char SfNpcSourceFile[];
     extern void sfNoAnimInit(int32_t id, void *anims) __asm__("SfOvlEntry_8014C94C");
     extern void *EGSMemMalloc(int32_t size);
-    extern void sfNoMatrix(int32_t id, SfNoMatrix *m) __asm__("LevelGetGameObjectMatrix");
-    extern void sfNoSetMatrix(void *frame, int32_t a, SfNoMatrix *m) __asm__("EGSFrameSetMatrix");
+    extern void sfNoMatrix(int32_t id, SfGteMatrix *m) __asm__("LevelGetGameObjectMatrix");
+    extern void sfNoSetMatrix(void *frame, int32_t a, SfGteMatrix *m) __asm__("EGSFrameSetMatrix");
     extern void sfNoInit(SfNoGobj *obj) __asm__("NPCGobjInit");
     extern void sfNoSurrender(SfNoGobj *obj) __asm__("NPCSurrender");
     extern void sfNoCas(int32_t id, int32_t action) __asm__("CASRequestAction");
@@ -4181,7 +4170,7 @@ void NPCObjDispatch(struct SfNoMsg *msg)
     SfNoNpc *npc;
     SfNoHealth *health;
     SfNoGobj *ref;
-    SfNoMatrix m;
+    SfGteMatrix m;
     int32_t save;
     int32_t refId;
     int32_t type;
@@ -4544,18 +4533,17 @@ int32_t NPCFaceDirection(uint8_t *gobj, int32_t *target)
 #ifdef SF_PS1_MATCHING
 void NPCIQEveryFrame(uint8_t *gobj)
 {
-    typedef struct SfIqVec { int32_t vx, vy, vz, pad; } SfIqVec;
     typedef struct SfIqStep { int16_t kind; uint16_t duration; int16_t randMask; uint16_t moveMode; int16_t shoot; } SfIqStep;
     typedef struct SfIqPoint { int16_t x, y, z; uint16_t flags; int16_t pad[2]; } SfIqPoint;
-    typedef struct SfIqPathCtrl { uint8_t pad00[68]; uint8_t active; uint8_t pad45[3]; SfIqVec from; SfIqVec to; } SfIqPathCtrl;
-    typedef struct SfIqMove { SfIqVec pos; uint8_t pad10[48]; SfIqVec unk40; SfIqVec unk50; uint8_t pad60[96]; SfIqVec rot; uint8_t padD0[92]; int32_t unk12C; uint8_t pad130[104]; SfIqPathCtrl *pathCtrl; } SfIqMove;
+    typedef struct SfIqPathCtrl { uint8_t pad00[68]; uint8_t active; uint8_t pad45[3]; SfGteVector from; SfGteVector to; } SfIqPathCtrl;
+    typedef struct SfIqMove { SfGteVector pos; uint8_t pad10[48]; SfGteVector unk40; SfGteVector unk50; uint8_t pad60[96]; SfGteVector rot; uint8_t padD0[92]; int32_t unk12C; uint8_t pad130[104]; SfIqPathCtrl *pathCtrl; } SfIqMove;
     typedef struct SfIqMatrix { int16_t m[3][3]; } SfIqMatrix;
     typedef struct SfIqAnim { uint8_t pad00[12]; SfIqMatrix *frame; } SfIqAnim;
     typedef struct SfIqCas { uint32_t flags; } SfIqCas;
     typedef struct SfIqTarget { int16_t targetId; int16_t pad02; uint32_t flags; } SfIqTarget;
     typedef struct SfIqNpc {
-        SfIqVec dir;
-        SfIqVec lastSeenPos;
+        SfGteVector dir;
+        SfGteVector lastSeenPos;
         uint32_t flags;
         uint32_t pad24;
         SfIqStep *script;
@@ -4585,13 +4573,13 @@ void NPCIQEveryFrame(uint8_t *gobj)
     typedef struct SfIqGobj { int16_t pad00; int16_t id; uint32_t pad04; SfIqAnim *anim; SfIqMove *move; SfIqCas *cas; SfIqTarget *target; uint32_t pad18; SfIqNpc *npc; } SfIqGobj;
     typedef struct SfIqInfo { int32_t modelIndex; uint8_t pad04[48]; SfIqGobj *runtime; uint8_t pad38[20]; } SfIqInfo;
     extern SfIqInfo *sfIqInfo_ __asm__("gameObjectsInfo");
-    extern SfIqVec SfNpcIqMoveDir;
-    extern SfIqVec sfIqOrigin_ __asm__("SfNpcViewOrigin");
+    extern SfGteVector SfNpcIqMoveDir;
+    extern SfGteVector sfIqOrigin_ __asm__("SfNpcViewOrigin");
     extern SfIqPoint *sfIqPath_ __asm__("pathInfo");
     extern int16_t pointActionMoveMode;
     extern int16_t particleBreathFlag;
-    extern void sfIqVectorNormal_(SfIqVec *in, SfIqVec *out) __asm__("GTEMath_VectorNormal");
-    extern void sfIqAngleXZ_(SfIqVec *in, SfIqVec *out) __asm__("EGSGeometryFIX_VectorGetAngleFromXZPlane");
+    extern void sfIqVectorNormal_(SfGteVector *in, SfGteVector *out) __asm__("GTEMath_VectorNormal");
+    extern void sfIqAngleXZ_(SfGteVector *in, SfGteVector *out) __asm__("EGSGeometryFIX_VectorGetAngleFromXZPlane");
     extern void NPCPlayRandXA(SfIqGobj *obj, int32_t kind);
     extern void NPCSound(int32_t type, void *pos, int32_t radius, int32_t id);
     extern void doPointAction(SfIqGobj *obj, int32_t kind);
@@ -4601,8 +4589,8 @@ void NPCIQEveryFrame(uint8_t *gobj)
     extern void npcRequestKneel(SfIqGobj *obj);
     extern void npcRequestKneelRelease(SfIqGobj *obj);
     extern void CASRequestAction(int32_t id, int32_t action);
-    extern void MovementGobjRegisterCharacterMovement(SfIqGobj *obj, SfIqVec *dir, int32_t mode);
-    extern void NPCFaceDirection(SfIqGobj *obj, SfIqVec *dir);
+    extern void MovementGobjRegisterCharacterMovement(SfIqGobj *obj, SfGteVector *dir, int32_t mode);
+    extern void NPCFaceDirection(SfIqGobj *obj, SfGteVector *dir);
     extern void NPCRandomActions(SfIqGobj *obj);
     extern void SfOvlEntry_8014AB64(int32_t id);
     extern void SfOvlEntry_8014AC70(int32_t id);
@@ -4614,9 +4602,9 @@ void NPCIQEveryFrame(uint8_t *gobj)
 #define obj ((SfIqGobj *)gobj)
     SfIqNpc *npc = obj->npc;
     int32_t mode = npc->unk46;
-    SfIqVec pt;
-    SfIqVec pos;
-    SfIqVec off;
+    SfGteVector pt;
+    SfGteVector pos;
+    SfGteVector off;
     int32_t step;
     int32_t kind;
     uint32_t k;
@@ -5214,9 +5202,6 @@ int32_t NPCGenerate(int32_t genIdx)
         SfNgPoint **paths;
         uint8_t pad0C[4];
     } SfNgGen;
-    typedef struct SfNgVec {
-        int32_t vx, vy, vz, pad;
-    } SfNgVec;
     typedef struct SfNgNpc {
         uint8_t pad00[44];
         int16_t dist;
@@ -5244,22 +5229,22 @@ int32_t NPCGenerate(int32_t genIdx)
     extern SfNgGen *sfNgGenerators __asm__("generatorInfo");
     extern SfNgLevel *gLevData;
     extern int16_t gSysInfo;
-    extern SfNgVec chopperPos;
-    extern SfNgVec pcPos;
+    extern SfGteVector chopperPos;
+    extern SfGteVector pcPos;
     extern uint32_t gExeTick;
     extern uint8_t SfByte_80116988;
     extern int16_t SfHalf_801168C4;
     extern int32_t SfWord_801168CC;
     extern int32_t SfNpcGenLastTick;
     extern int16_t SfNpcGenLastId;
-    extern SfNgVec SfData_8011CF08;
-    extern SfNgVec SfData_8011CF18;
+    extern SfGteVector SfData_8011CF08;
+    extern SfGteVector SfData_8011CF18;
     extern SfNgRecord SfData_8012D688[];
     extern int32_t NPCFindGobjIDForGenerator(void);
     extern int32_t sub_8005EEA4(int32_t genIdx);
     extern int32_t NPCCreateGenerator(SfNgGen *gen, int32_t id, int32_t path, int32_t variant);
     extern void NPCRemoveDead(void);
-    extern void EGSDisplayTransformWorldPointToScreen(SfNgVec *point, void *camera, SfNgVec *screen);
+    extern void EGSDisplayTransformWorldPointToScreen(SfGteVector *point, void *camera, SfGteVector *screen);
     extern int rand(void);
     int32_t ret = 0;
     int32_t dist;
@@ -5475,10 +5460,8 @@ void NPCRemoveDead(void)
  * (upstream 8950f27, used with the author's permission) as orientation. */
 void NPCDoAction(uint8_t *gobj)
 {
-    typedef struct SfNdaVec { int32_t vx, vy, vz, pad; } SfNdaVec;
-    typedef struct SfNdaMatrix { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfNdaMatrix;
 #ifdef SF_PS1_MATCHING
-    extern SfNdaVec sfNdaOrigin[] __asm__("SfNpcViewOrigin");
+    extern SfGteVector sfNdaOrigin[] __asm__("SfNpcViewOrigin");
 #define SF_NDA_ORIGIN sfNdaOrigin[0]
     extern int16_t sfNdaTaser[] __asm__("gTaserGobjID");
     extern int32_t sfNdaPathInfo[] __asm__("pathInfo");
@@ -5490,7 +5473,7 @@ void NPCDoAction(uint8_t *gobj)
 #define SF_NDA_TASER ((int16_t)gTaserGobjID)
 #define SF_NDA_PATH_INFO ((int32_t *)(void *)&pathInfo)
     extern int32_t *sf_host_npc_view_origin(void);
-#define SF_NDA_ORIGIN (*(SfNdaVec *)(void *)sf_host_npc_view_origin())
+#define SF_NDA_ORIGIN (*(SfGteVector *)(void *)sf_host_npc_view_origin())
 #endif
     extern int32_t LevelGetPathInfo(int32_t index, int32_t *first, int32_t *second);
     extern void NPCIQEveryFrame(uint8_t *gobj);
@@ -5505,9 +5488,9 @@ void NPCDoAction(uint8_t *gobj)
     int32_t path;
 
     LevelGetPathInfo(*(int16_t *)(gobj + 2), &path, SF_NDA_PATH_INFO);
-    SF_NDA_ORIGIN.vx = (*(SfNdaMatrix **)(*(uint8_t **)(gobj + 8) + 12))->t[0];
-    SF_NDA_ORIGIN.vy = (*(SfNdaMatrix **)(*(uint8_t **)(gobj + 8) + 12))->t[1];
-    SF_NDA_ORIGIN.vz = (*(SfNdaMatrix **)(*(uint8_t **)(gobj + 8) + 12))->t[2];
+    SF_NDA_ORIGIN.vx = (*(SfGteMatrix **)(*(uint8_t **)(gobj + 8) + 12))->t[0];
+    SF_NDA_ORIGIN.vy = (*(SfGteMatrix **)(*(uint8_t **)(gobj + 8) + 12))->t[1];
+    SF_NDA_ORIGIN.vz = (*(SfGteMatrix **)(*(uint8_t **)(gobj + 8) + 12))->t[2];
     SF_NDA_ORIGIN.vy = -SF_NDA_ORIGIN.vy;
     if (npc != 0 && (*(uint32_t *)(npc + 32) & 0x200)) {
         if ((*(int16_t **)(gobj + 24))[4] > 0 && *(int16_t *)(gobj + 2) != SF_NDA_TASER) {
@@ -5704,7 +5687,6 @@ void LOSOverride(int32_t * vector)
 #ifdef SF_PS1_MATCHING
 void NPCLosUpdateOtherStuff(int32_t index)
 {
-    typedef struct { int32_t x, y, z, pad; } Vector;
     typedef struct { uint8_t reserved[8]; int16_t health; } Health;
     typedef struct {
         uint8_t reserved[32];
@@ -5719,9 +5701,9 @@ void NPCLosUpdateOtherStuff(int32_t index)
         uint8_t sound;
     } Brain;
     typedef struct {
-        Vector position;
+        SfTransformVector4 position;
         uint8_t reserved[252];
-        Vector upper_position;
+        SfTransformVector4 upper_position;
         uint8_t reserved284[120];
         uint32_t flags;
     } Transform;
@@ -5749,8 +5731,8 @@ void NPCLosUpdateOtherStuff(int32_t index)
     } ActorEntry;
     typedef struct { int16_t x, y, z, reserved[3]; } Waypoint;
     extern ActorEntry *encounter_actors __asm__("gameObjectsInfo");
-    extern Vector player_position[] __asm__("pcPos");
-    extern Vector npc_position[] __asm__("SfNpcViewOrigin");
+    extern SfTransformVector4 player_position[] __asm__("pcPos");
+    extern SfTransformVector4 npc_position[] __asm__("SfNpcViewOrigin");
     extern int32_t gActivationDistance;
     extern int32_t npcVisibilityDistance;
     extern int16_t gSysInfo, SfNpcStrafeGobjId;
@@ -5798,7 +5780,7 @@ void NPCLosUpdateOtherStuff(int32_t index)
 
         *npc_position = npc->transform->position;
         if (npc->health->health > 0) {
-            Vector point;
+            SfTransformVector4 point;
             int32_t path_start, path_address;
             int32_t distance;
             const Waypoint *path;
@@ -5822,7 +5804,7 @@ void NPCLosUpdateOtherStuff(int32_t index)
             }
             NPCIQ(npc);
         } else {
-            Vector body, player;
+            SfTransformVector4 body, player;
             int32_t distance;
 
             NPCDeadContactTheLiving(npc);
@@ -5917,10 +5899,9 @@ int16_t GetSortOrder(uint8_t *anim)
 #ifdef SF_PS1_MATCHING
 void NPCInitSlot(void *objArg, int32_t slot)
 {
-    typedef struct SfNiVec { int32_t vx, vy, vz, pad; } SfNiVec;
     typedef struct SfNiPoint { int16_t x, y, z; uint8_t pad6[2]; int8_t links[4]; } SfNiPoint;
     typedef struct SfNiTarget { uint8_t pad0[2]; int16_t unk02; uint8_t pad4[176]; int32_t unkB4; int32_t unkB8; uint8_t pad188[28]; } SfNiTarget;
-    typedef struct SfNiPathCtrl { uint8_t pad0[68]; uint8_t active; uint8_t pad69[3]; SfNiVec from; SfNiVec to; uint8_t pad104[240]; } SfNiPathCtrl;
+    typedef struct SfNiPathCtrl { uint8_t pad0[68]; uint8_t active; uint8_t pad69[3]; SfGteVector from; SfGteVector to; uint8_t pad104[240]; } SfNiPathCtrl;
     typedef struct SfNiMove { uint8_t pad0[408]; SfNiPathCtrl *pathCtrl; uint8_t pad412[12]; } SfNiMove;
     typedef struct SfNiNpc { uint8_t pad0[32]; uint32_t flags; uint8_t pad36[31]; uint8_t curPoint; uint8_t nextPoint; uint8_t unk45; uint8_t pad70[7]; int8_t slot; } SfNiNpc;
     typedef struct SfNiAnim { uint8_t pad0[12]; void *frame; } SfNiAnim;
@@ -5937,10 +5918,10 @@ void NPCInitSlot(void *objArg, int32_t slot)
     extern void niPhysicsInit(void *obj, int32_t a, int32_t b) __asm__("PhysicsGobjBasicInit");
     extern void niCollisionInit(void *obj, uint32_t a, int32_t b, int32_t c, int32_t d, int32_t e) __asm__("CollisionGobjBasicInit");
     extern void niGetPathInfo(int32_t id, int32_t *start, SfNiPoint **path) __asm__("LevelGetPathInfo");
-    extern void niSetOrientation(void *frame, void *a, SfNiVec *dir, void *b) __asm__("EGSFrameSetOrientation");
+    extern void niSetOrientation(void *frame, void *a, SfGteVector *dir, void *b) __asm__("EGSFrameSetOrientation");
 #define obj ((SfNiObj *)objArg)
-    SfNiVec from;
-    SfNiVec to;
+    SfGteVector from;
+    SfGteVector to;
     int32_t start;
 
     obj->npc->slot = slot;
@@ -5966,8 +5947,8 @@ void NPCInitSlot(void *objArg, int32_t slot)
     obj->move->pathCtrl->from = from;
     obj->move->pathCtrl->to = to;
     if ((obj->npc->flags & 0x20) && obj->npc->curPoint == 0) {
-        SfNiVec here;
-        SfNiVec dir;
+        SfGteVector here;
+        SfGteVector dir;
         int32_t i;
 
         here.vx = niPath[0].x;
@@ -6727,10 +6708,9 @@ int32_t NPCGetCamera(int32_t id)
 #ifdef SF_PS1_MATCHING
 void NPCUpdateUseMsgRange(void *arg)
 {
-    typedef struct SfNpVec { int32_t x, y, z, pad; } SfNpVec;
     typedef struct SfNpFrame { uint8_t pad00[20]; int32_t x, y, z; } SfNpFrame;
     typedef struct SfNpAnim { uint8_t pad00[12]; SfNpFrame *frame; } SfNpAnim;
-    typedef struct SfNpMove { uint8_t pad00[268]; SfNpVec pos; } SfNpMove;
+    typedef struct SfNpMove { uint8_t pad00[268]; SfTransformVector4 pos; } SfNpMove;
     typedef struct SfNpPlayer { uint8_t pad00[12]; SfNpMove *move; } SfNpPlayer;
     typedef struct SfNpState { uint8_t pad00[32]; uint32_t flags; uint8_t pad24[41]; int8_t slot; } SfNpState;
     typedef struct SfNpObj { uint8_t flags0; uint8_t pad01; int16_t id; uint8_t pad04[4]; SfNpAnim *anim; uint8_t pad0C[16]; SfNpState *npc; } SfNpObj;
@@ -6741,8 +6721,8 @@ void NPCUpdateUseMsgRange(void *arg)
     extern void (*sfNpOther)(int32_t id) __asm__("sf_npc_other_callback_word");
     extern void PickupRemoveUseMsg(int32_t id);
     SfNpObj *obj = (SfNpObj *)arg;
-    SfNpVec pos;
-    SfNpVec pc;
+    SfTransformVector4 pos;
+    SfTransformVector4 pc;
     int32_t dist;
     uint8_t was;
 

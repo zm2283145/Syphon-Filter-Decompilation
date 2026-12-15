@@ -17,12 +17,6 @@ void DamagePacketUpdate(void)
         uint8_t flag_1e;
         uint8_t pad_1f;
     } SfDamagePacket;
-    typedef struct SfDamageVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfDamageVec;
 #ifdef SF_PS1_MATCHING
     extern SfDamagePacket sfDamagePacketView[] __asm__("SfDamagePacketList");
 #else
@@ -32,10 +26,10 @@ void DamagePacketUpdate(void)
     extern int32_t gPlayerOffset;
     extern void iDamageShowParticle(int32_t index, int32_t a1, int32_t effect, int32_t *pos, int32_t *dir);
     extern void DamageGobjCAS2(int32_t target, int32_t owner, int32_t type, int32_t part, int32_t damage, int32_t flag,
-                               SfDamageVec *pos, SfDamageVec *dir);
+                               SfTransformVector4 *pos, SfTransformVector4 *dir);
     extern void iDamagePacketFree(uint8_t *packet, int32_t prev);
-    SfDamageVec pos;
-    SfDamageVec dir;
+    SfTransformVector4 pos;
+    SfTransformVector4 dir;
     int32_t prev = 16;
     int32_t index = SfDamageInitByte_801167E0;
 
@@ -192,19 +186,13 @@ void iDamageShowParticleGlassSpark(void * gobj, void * point, void * normal)
    MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void iDamageShowParticle(int32_t id, int32_t gobjp, int32_t kind, int32_t *pos, int32_t *normalp)
 {
-    typedef struct SfIdsVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfIdsVec;
     typedef struct SfIdsSeg {
-        SfIdsVec p0;
-        SfIdsVec p1;
+        SfTransformVector4 p0;
+        SfTransformVector4 p1;
     } SfIdsSeg;
     typedef struct SfIdsBox {
-        SfIdsVec origin;
-        SfIdsVec axis[3];
+        SfTransformVector4 origin;
+        SfTransformVector4 axis[3];
     } SfIdsBox;
     typedef struct SfIdsFrame {
         uint8_t pad00[20];
@@ -255,21 +243,21 @@ void iDamageShowParticle(int32_t id, int32_t gobjp, int32_t kind, int32_t *pos, 
     extern void NPCSoundGobj(int32_t type, int32_t id, void *position, int32_t value);
     extern void SysPlaySong(int32_t song, int32_t channel, void *gobj, int32_t *pos);
     extern uint8_t *ParticleHitGobj(int32_t chain, int32_t id, const int32_t *pos, const int32_t *normal);
-    extern int32_t WhichBoneIsHit(SfIdsAnim *anim, SfIdsVec *dir, int32_t **bones, int32_t *count);
+    extern int32_t WhichBoneIsHit(SfIdsAnim *anim, SfTransformVector4 *dir, int32_t **bones, int32_t *count);
     extern int32_t EGSDisplayRegisterHMDDamage(void *anim, int32_t bone, int32_t *in, int32_t *out, uint8_t byVertex);
     extern uint8_t *ParticleHitFlakJacket(int32_t chain, int32_t id, const int32_t *pos, const int32_t *normal);
     extern void ParticleSparkShowerTime(void *pos, int32_t size, int32_t color, int32_t count);
-    extern void ParticleHitWall(int32_t id, int32_t *pos, SfIdsVec *normal, uint32_t color);
-    extern void ParticleWood(int32_t id, int32_t *pos, SfIdsVec *normal, uint32_t color);
+    extern void ParticleHitWall(int32_t id, int32_t *pos, SfTransformVector4 *normal, uint32_t color);
+    extern void ParticleWood(int32_t id, int32_t *pos, SfTransformVector4 *normal, uint32_t color);
     extern void ParticleHitSnow(int32_t id, int32_t *pos, uint32_t color);
-    extern void ParticleHitWallChopper(int32_t id, int32_t *pos, SfIdsVec *normal, uint32_t color);
-    extern void ParticleHitChopper(int32_t id, int32_t *pos, SfIdsVec *normal);
-    extern void ParticleGlassPaneCeiling(int32_t id, int32_t gobjId, SfIdsVec *min, SfIdsVec *max);
+    extern void ParticleHitWallChopper(int32_t id, int32_t *pos, SfTransformVector4 *normal, uint32_t color);
+    extern void ParticleHitChopper(int32_t id, int32_t *pos, SfTransformVector4 *normal);
+    extern void ParticleGlassPaneCeiling(int32_t id, int32_t gobjId, SfTransformVector4 *min, SfTransformVector4 *max);
     extern uint8_t *ParticleGlassPaneWall(int32_t shooter, uint8_t *obj, int32_t *min, int32_t *max, int32_t *dir);
-    extern void iDamageShowParticleGlassSpark(int32_t id, int32_t *pos, SfIdsVec *normal);
-    extern void ParticleGlassPoint(int32_t id, int32_t gobjId, SfIdsVec *point);
+    extern void iDamageShowParticleGlassSpark(int32_t id, int32_t *pos, SfTransformVector4 *normal);
+    extern void ParticleGlassPoint(int32_t id, int32_t gobjId, SfTransformVector4 *point);
     extern void ParticleSparkSphere(int32_t *pos, uint32_t color);
-    extern void ParticleExplosion(int32_t id, int32_t *pos, SfIdsVec *normal, int32_t size, int32_t count);
+    extern void ParticleExplosion(int32_t id, int32_t *pos, SfTransformVector4 *normal, int32_t size, int32_t count);
 #define SF_IDS_INFO ((SfIdsInfo *)(void *)gameObjectsInfo)
 #define SF_IDS_WEAPON(info) (*(uint8_t *)&(info)->flags24)
 #define SF_IDS_NPC_WEAPON(info)                                                       \
@@ -279,11 +267,11 @@ void iDamageShowParticle(int32_t id, int32_t gobjp, int32_t kind, int32_t *pos, 
 #define SF_IDS_TYPE_IS(id, t) ((id) != 666 && gameObjectsModelInfo[gameObjectsInfo[id].definition_00].class_00 == (t))
 #define SF_IDS_BREAKS(g) ((g)->health->health > 0 && !((g)->flags1 & 0x80) && (g)->health->pending >= (g)->health->armor)
 #define gobj ((SfIdsGobj *)(void *)(uintptr_t)gobjp)
-#define normal ((SfIdsVec *)(void *)normalp)
-    SfIdsVec back;
-    SfIdsVec bonePos;
+#define normal ((SfTransformVector4 *)(void *)normalp)
+    SfTransformVector4 back;
+    SfTransformVector4 bonePos;
     SfIdsSeg seg;
-    SfIdsVec dir;
+    SfTransformVector4 dir;
     SfIdsGobj *shooter;
     uint16_t weapon;
     int32_t *bones;
@@ -330,7 +318,7 @@ void iDamageShowParticle(int32_t id, int32_t gobjp, int32_t kind, int32_t *pos, 
             }
             ParticleHitGobj(id, gobj->id, &bonePos.x, &normal->x);
         } else {
-            SfIdsVec line;
+            SfTransformVector4 line;
             int32_t bits;
             SfIdsGobj *sniper;
 
@@ -463,7 +451,7 @@ void iDamageShowParticle(int32_t id, int32_t gobjp, int32_t kind, int32_t *pos, 
             break;
         }
         if (SF_IDS_BREAKS(gobj)) {
-            SfIdsVec corners[4];
+            SfTransformVector4 corners[4];
             SfIdsBox box;
 
             if (id != -1) {
@@ -493,7 +481,7 @@ void iDamageShowParticle(int32_t id, int32_t gobjp, int32_t kind, int32_t *pos, 
             break;
         }
         if (SF_IDS_BREAKS(gobj)) {
-            SfIdsVec corners[8];
+            SfTransformVector4 corners[8];
             SfIdsSeg bounds;
             SfIdsBox box;
 
@@ -542,7 +530,7 @@ void iDamageShowParticle(int32_t id, int32_t gobjp, int32_t kind, int32_t *pos, 
             break;
         }
         if (SF_IDS_BREAKS(gobj)) {
-            SfIdsVec point;
+            SfTransformVector4 point;
 
             point.x = gobj->anim->frame->x;
             point.y = gobj->anim->frame->y;
@@ -654,12 +642,6 @@ void DamageShowFlakJacketMsg(uint16_t id)
 /* 0x80068770: DamageGobjCAS2 (prototype MAP name). Applies one hit: works out the shooter's weapon, shows the bullet hole and impact particle, switches the hit to flak-jacket damage (kind 23) when armour absorbs it, subtracts armour or health, and on a kill requests the death CAS action (with a random 101..106 variant for some hit types), pushes the body away from the shooter or the blast origin, and calls the destroy or damaged callback before posting message 13. Retail differs from the prototype in the weapon/flak tests, the alive check and the kill impulse. SfDamageBlastOrigin (0x80135D78) is an AUTHORED name. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void DamageGobjCAS2(int16_t id, int16_t from, int16_t by, int32_t amount, int32_t kind, int32_t aimed, int32_t *pos, int32_t *normal)
 {
-    typedef struct SfDgc2Vec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfDgc2Vec;
     typedef struct SfDgc2Health {
         uint8_t pad00[6];
         int16_t armor;
@@ -669,8 +651,8 @@ void DamageGobjCAS2(int16_t id, int16_t from, int16_t by, int32_t amount, int32_
     } SfDgc2Health;
     typedef struct SfDgc2Move {
         uint8_t pad00[96];
-        SfDgc2Vec velocity;
-        SfDgc2Vec impulse;
+        SfTransformVector4 velocity;
+        SfTransformVector4 impulse;
     } SfDgc2Move;
     typedef struct SfDgc2Ctrl {
         uint8_t pad00[82];
@@ -699,11 +681,11 @@ void DamageGobjCAS2(int16_t id, int16_t from, int16_t by, int32_t amount, int32_
     extern uint32_t gSniperMode;
     extern int32_t gCurrentWeapon[];
     extern uint8_t gPlayerOnFireFlag;
-    extern SfDgc2Vec SfDamageBlastOrigin;
+    extern SfTransformVector4 SfDamageBlastOrigin;
     extern void *SfDamageDamagedCallback;
     extern uint32_t sf_lower_damage_destroy_hook_word;
     extern void NPCDamagedByPC(int32_t id);
-    extern int32_t sub_8006090C(int32_t id, int32_t from, SfDgc2Vec *dir);
+    extern int32_t sub_8006090C(int32_t id, int32_t from, SfTransformVector4 *dir);
     extern void AnimateGobjElectrocute(SfDgc2Obj *gobj);
     extern void DamageShowObjectBulletHole(int16_t id, int32_t *pos, int32_t *normal);
     extern void iDamageShowParticle(int32_t index, int32_t a1, int32_t effect, int32_t *pos, int32_t *dir);
@@ -717,12 +699,12 @@ void DamageGobjCAS2(int16_t id, int16_t from, int16_t by, int32_t amount, int32_
     extern void SfDamageGobjRelativePoint(int32_t *point, uint8_t *gobj, int32_t *out);
     extern void DamageDeathCAS(int16_t id, int32_t action);
     extern void SysPlaySong(int32_t song, int32_t channel, int32_t first, int32_t second);
-    extern void AnimateGobjRequestHit(SfDgc2Obj *gobj, SfDgc2Vec *dir, uint8_t mode);
+    extern void AnimateGobjRequestHit(SfDgc2Obj *gobj, SfTransformVector4 *dir, uint8_t mode);
     extern void SysPostMessage(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h);
-    static const SfDgc2Vec zero = { 0, 0, 0, 0 };
-    SfDgc2Vec dir;
-    SfDgc2Vec push;
-    SfDgc2Vec hit_dir;
+    static const SfTransformVector4 zero = { 0, 0, 0, 0 };
+    SfTransformVector4 dir;
+    SfTransformVector4 push;
+    SfTransformVector4 hit_dir;
     SfDgc2Info *info = (SfDgc2Info *)gameObjectsInfo;
     SfDgc2Obj *gobj = info[id].runtime;
     SfDgc2Health *health = gobj->health;
@@ -895,12 +877,6 @@ void DamageGobjCAS2(int16_t id, int16_t from, int16_t by, int32_t amount, int32_
 /* 0x80069224: DamageGobjCAS (prototype MAP name). Hit-animation callback: picks the hit point (SfDamageHitPoint, AUTHORED name, 0x8011E670) and direction from the attacker's aim target, the sniper target or the object frame, then fires the taser effect, applies the damage now through DamageGobjCAS2 or queues a delayed packet, and clears the pending attacker ids. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void DamageGobjCAS(int16_t id, int32_t action)
 {
-    typedef struct SfDgcVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfDgcVec;
     typedef struct SfDgcFrame {
         uint8_t pad00[20];
         int32_t x;
@@ -928,10 +904,10 @@ void DamageGobjCAS(int16_t id, int32_t action)
         uint8_t pad02[90];
         int16_t id2;
         uint8_t pad5e[6];
-        SfDgcVec pos;
-        SfDgcVec aim_pos;
-        SfDgcVec dir;
-        SfDgcVec aim_dir;
+        SfTransformVector4 pos;
+        SfTransformVector4 aim_pos;
+        SfTransformVector4 dir;
+        SfTransformVector4 aim_dir;
     } SfDgcTarget;
     typedef struct SfDgcObj {
         uint8_t pad00[2];
@@ -966,7 +942,7 @@ void DamageGobjCAS(int16_t id, int32_t action)
         uint8_t aimed;
     } SfDgcPacket;
     extern SfLevelObjectRecord76 *gameObjectsInfo;
-    extern SfDgcVec SfDamageHitPoint;
+    extern SfTransformVector4 SfDamageHitPoint;
     extern int16_t particleTaserState;
     extern uint32_t gSniperMode;
     extern int32_t gCurrentWeapon[];
@@ -978,7 +954,7 @@ void DamageGobjCAS(int16_t id, int32_t action)
     extern int32_t ParticleDamageDelay(int32_t index, int32_t *pos);
     extern uint8_t *iDamagePacketAlloc(void);
     extern void ParticleTracer(uint8_t *gobj, int32_t *target, int32_t unused);
-    SfDgcVec dir;
+    SfTransformVector4 dir;
     uint8_t aimed = 0;
     SfDgcPacket *packet = 0;
     SfDgcObj *gobj = ((SfDgcInfo *)gameObjectsInfo)[id].runtime;
@@ -1002,7 +978,7 @@ void DamageGobjCAS(int16_t id, int32_t action)
             target = attacker->target;
             aimed = 1;
             if (from == gPlayerOffset && gSniperMode != 0) {
-                SfDamageHitPoint = *(SfDgcVec *)SniperGetTarget(0);
+                SfDamageHitPoint = *(SfTransformVector4 *)SniperGetTarget(0);
                 dir = target->dir;
             } else if (id == target->id) {
                 SfDamageHitPoint = target->pos;
@@ -1414,7 +1390,6 @@ void DamageKillAllPeople(int32_t by, int16_t kind)
 #ifdef SF_PS1_MATCHING
 int32_t DamageRadius(int16_t id, int32_t *pos, int32_t damage, int32_t inner, int32_t outer, int32_t kind, uint8_t self)
 {
-    typedef struct SfDrVec { int32_t x, y, z, pad; } SfDrVec;
     typedef struct SfDrFrame { uint8_t pad00[20]; int32_t x, y, z; } SfDrFrame;
     typedef struct SfDrAnim { uint8_t pad00[12]; SfDrFrame *frame; uint8_t pad10[4]; uint16_t id; } SfDrAnim;
     typedef struct SfDrNode { SfDrAnim *anim; uint8_t pad04[4]; struct SfDrNode *next; } SfDrNode;
@@ -1434,8 +1409,8 @@ int32_t DamageRadius(int16_t id, int32_t *pos, int32_t damage, int32_t inner, in
     typedef struct SfDrModel { int16_t type; uint8_t pad02[18]; } SfDrModel;
     typedef struct SfDrHit { uint32_t pad00; uint32_t depth; uint32_t type; uint8_t pad0c[60]; SfDrAnim *object; } SfDrHit;
     typedef struct SfDrQuery {
-        SfDrVec *from;
-        SfDrVec *to;
+        SfTransformVector4 *from;
+        SfTransformVector4 *to;
         int32_t a;
         int32_t b;
         int32_t pad10[3];
@@ -1446,23 +1421,23 @@ int32_t DamageRadius(int16_t id, int32_t *pos, int32_t damage, int32_t inner, in
     extern SfDrInfo *gameObjectsInfo_ __asm__("gameObjectsInfo");
     extern SfDrModel *gameObjectsModelInfo_ __asm__("gameObjectsModelInfo");
     extern SfDrDisplay **gCamera_ __asm__("gCamera");
-    extern SfDrVec mLosOverride_ __asm__("mLosOverride");
-    extern SfDrVec SfDamageBlastOrigin;
+    extern SfTransformVector4 mLosOverride_ __asm__("mLosOverride");
+    extern SfTransformVector4 SfDamageBlastOrigin;
     extern uint32_t losSortedCount_ __asm__("losSortedCount");
     extern SfDrHit *losHitsSorted_[] __asm__("losHitsSorted");
 
     extern void _LOSPoint2Point(SfDrQuery *q);
-    extern void EGSGeometry_GetFuzzyDistancePoint2Point_(SfDrVec *a, SfDrVec *b, int32_t *out) __asm__("EGSGeometry_GetFuzzyDistancePoint2Point");
+    extern void EGSGeometry_GetFuzzyDistancePoint2Point_(SfTransformVector4 *a, SfTransformVector4 *b, int32_t *out) __asm__("EGSGeometry_GetFuzzyDistancePoint2Point");
     extern void DamageGOBJ(int16_t from, int16_t by, int16_t to, int16_t amount, int16_t type);
     extern void NPCPutFireOnNPCMove(int32_t id);
-    SfDrVec center;
-    SfDrVec at;
+    SfTransformVector4 center;
+    SfTransformVector4 at;
     int32_t dist;
     SfDrGobj *gobj = gameObjectsInfo_[id].runtime;
     SfDrNode *node;
     SfDrAnim *anim;
     SfDrGobj *other;
-    SfDrVec *ppt;
+    SfTransformVector4 *ppt;
     int32_t idx;
     uint16_t objId;
     uint8_t isNpc;
@@ -1477,7 +1452,7 @@ int32_t DamageRadius(int16_t id, int32_t *pos, int32_t damage, int32_t inner, in
         center.z = gobj->anim->frame->z;
         center.y = -center.y;
     } else {
-        center = *(SfDrVec *)pos;
+        center = *(SfTransformVector4 *)pos;
     }
     node = (*gCamera_)->anims;
     while (node != 0 || !playerSeen) {

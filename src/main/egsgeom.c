@@ -894,12 +894,11 @@ int32_t EGSGeometryFIX_VectorSplitAlongAxis(int32_t *vector, SfFixVector3 *unit,
 /* 0x800E18B4 */
 int32_t EGSGeometryFIX_VectorProjectOnPlaneAlongY(int32_t *point, int32_t *normal, int32_t *out)
 {
-    typedef struct SfFixVector { int32_t x; int32_t y; int32_t z; int32_t pad; } SfFixVector;
     extern void OuterProduct12(void *a, void *b, void *c);
     extern int32_t EGSMathFIXDiv(int32_t a, int32_t b);
-    SfFixVector up = { 0, 0x1000, 0, 0 };
-    SfFixVector across;
-    SfFixVector slope;
+    SfTransformVector4 up = { 0, 0x1000, 0, 0 };
+    SfTransformVector4 across;
+    SfTransformVector4 slope;
     int32_t scaled;
     int32_t ax;
     int32_t product;
@@ -1028,14 +1027,13 @@ int32_t EGSGeometryINT_PlaneGetY(SfFixVector3 *origin, SfFixVector3 *e0, SfFixVe
 #ifdef SF_PS1_MATCHING
 int EGSGeometryINT_PointProjectOnFacePlaneAlongY(void *point, void *face_view, uint8_t *ok, int32_t *y)
 {
-    typedef struct { int32_t vx, vy, vz, pad; } GeoVector;
-    typedef struct { int32_t type; GeoVector v[3]; } GeoFace;
-#define p ((GeoVector *)point)
+    typedef struct { int32_t type; SfGteVector v[3]; } GeoFace;
+#define p ((SfGteVector *)point)
 #define face ((GeoFace *)face_view)
-    GeoVector o;
-    GeoVector e0;
-    GeoVector e1;
-    GeoVector n;
+    SfGteVector o;
+    SfGteVector e0;
+    SfGteVector e1;
+    SfGteVector n;
     uint8_t hit;
 
     o = face->v[1];
@@ -1071,16 +1069,15 @@ int EGSGeometryINT_PointProjectOnFacePlaneAlongY(void *point, void *face_view, u
 #ifdef SF_PS1_MATCHING
 int EGSGeometryINT_PointProjectOnPlaneAlongY(void *point, void *plane_view, uint8_t *ok, int32_t *y)
 {
-    typedef struct { int32_t vx, vy, vz, pad; } GeoVector;
-    typedef struct { GeoVector point; GeoVector normal; } GeoPlane;
-#define p ((GeoVector *)point)
+    typedef struct { SfGteVector point; SfGteVector normal; } GeoPlane;
+#define p ((SfGteVector *)point)
 #define plane ((GeoPlane *)plane_view)
 #define ABS(x) ((x) >= 0 ? (x) : -(x))
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
-    GeoVector o;
-    GeoVector e0;
-    GeoVector e1;
-    GeoVector n;
+    SfGteVector o;
+    SfGteVector e0;
+    SfGteVector e1;
+    SfGteVector n;
     int32_t ax, ay, az, max;
     uint8_t hit;
 
@@ -1202,11 +1199,10 @@ miss:
 #ifdef SF_PS1_MATCHING
 int32_t EGSGeometry_GetBoundingBox(void *points, void *count, int32_t *result)
 {
-    typedef struct SfBbVec { int32_t vx, vy, vz, pad; } SfBbVec;
-    typedef struct SfBbBox { SfBbVec min, max; } SfBbBox;
+    typedef struct SfBbBox { SfGteVector min, max; } SfBbBox;
     SfBbBox box;
     int32_t i;
-#define pts ((SfBbVec *)points)
+#define pts ((SfGteVector *)points)
 #define out ((SfBbBox *)result)
 #define n ((int32_t)(uintptr_t)count)
 

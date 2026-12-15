@@ -79,8 +79,7 @@ int32_t EGSFrameCreateWithNode(void **frame, void *a1)
  * Y-axis terms negated. */
 int32_t EGSFrameAddNode(void *frame, void *parent)
 {
-    typedef struct { int16_t m[3][3]; int16_t pad; int32_t t[3]; } Mat;
-    Mat mat;
+    SfGteMatrix mat;
     int32_t err;
 
     if (frame == 0 && parent == 0)
@@ -103,18 +102,18 @@ int32_t EGSFrameAddNode(void *frame, void *parent)
         }
         if (*(*(uint8_t **)((uint8_t *)frame + 32) + 44) != 0)
             return 0;
-        mat.m[0][0] = ((Mat *)frame)->m[0][0];
-        mat.m[0][1] = -((Mat *)frame)->m[0][1];
-        mat.m[0][2] = ((Mat *)frame)->m[0][2];
-        mat.m[1][0] = -((Mat *)frame)->m[1][0];
-        mat.m[1][1] = ((Mat *)frame)->m[1][1];
-        mat.m[1][2] = -((Mat *)frame)->m[1][2];
-        mat.m[2][0] = ((Mat *)frame)->m[2][0];
-        mat.m[2][1] = -((Mat *)frame)->m[2][1];
-        mat.m[2][2] = ((Mat *)frame)->m[2][2];
-        mat.t[0] = ((Mat *)frame)->t[0];
-        mat.t[1] = -((Mat *)frame)->t[1];
-        mat.t[2] = ((Mat *)frame)->t[2];
+        mat.m[0][0] = ((SfGteMatrix *)frame)->m[0][0];
+        mat.m[0][1] = -((SfGteMatrix *)frame)->m[0][1];
+        mat.m[0][2] = ((SfGteMatrix *)frame)->m[0][2];
+        mat.m[1][0] = -((SfGteMatrix *)frame)->m[1][0];
+        mat.m[1][1] = ((SfGteMatrix *)frame)->m[1][1];
+        mat.m[1][2] = -((SfGteMatrix *)frame)->m[1][2];
+        mat.m[2][0] = ((SfGteMatrix *)frame)->m[2][0];
+        mat.m[2][1] = -((SfGteMatrix *)frame)->m[2][1];
+        mat.m[2][2] = ((SfGteMatrix *)frame)->m[2][2];
+        mat.t[0] = ((SfGteMatrix *)frame)->t[0];
+        mat.t[1] = -((SfGteMatrix *)frame)->t[1];
+        mat.t[2] = ((SfGteMatrix *)frame)->t[2];
         EGSFrameSetMatrix(frame, 0, (SfMatrix32 *)&mat);
     }
     return 0;

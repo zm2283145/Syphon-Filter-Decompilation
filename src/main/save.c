@@ -283,8 +283,7 @@ void iSaveCreateContinue(void)
     typedef struct SfSrcHealth { uint8_t pad00[8]; int16_t health; } SfSrcHealth;
     typedef struct SfSrcFrame { int16_t m[3][3]; } SfSrcFrame;
     typedef struct SfSrcAnim { uint8_t pad00[12]; SfSrcFrame *frame; } SfSrcAnim;
-    typedef struct SfSrcVec { int32_t vx, vy, vz, pad; } SfSrcVec;
-    typedef struct SfSrcGobj { uint8_t pad00[8]; SfSrcAnim *anim; SfSrcVec *move; uint8_t pad10[8]; SfSrcHealth *healthInfo; } SfSrcGobj;
+    typedef struct SfSrcGobj { uint8_t pad00[8]; SfSrcAnim *anim; SfGteVector *move; uint8_t pad10[8]; SfSrcHealth *healthInfo; } SfSrcGobj;
     typedef struct SfSrcObjectives { uint8_t pad00[0x10]; uint32_t bits[6]; } SfSrcObjectives;
     extern uint8_t gMissionFailed_ __asm__("SfByte_80116B24");
     extern SfSrcGobj *sfPlayer_ __asm__("gObjPlayer");
@@ -332,7 +331,7 @@ void iSaveCreateContinue(void)
     sfContinue_.orient[1] = sfPlayer_->anim->frame->m[1][2];
     sfContinue_.orient[2] = sfPlayer_->anim->frame->m[2][2];
     sfContinue_.orient[1] = -sfContinue_.orient[1];
-    *(SfSrcVec *)sfContinue_.position = *sfPlayer_->move;
+    *(SfGteVector *)sfContinue_.position = *sfPlayer_->move;
     sfContinue_.position[1] = sfRefY_(sfPlayer_, 1) + 0x69;
     if (sfObjectives_ == NULL) {
         sfAssert_(1, 0, sfSaveFile_, 366);

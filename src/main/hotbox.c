@@ -431,7 +431,6 @@ void TextClipSegmentToWindow(int32_t *first, int32_t *second)
 #ifdef SF_PS1_MATCHING
 int32_t TextPlaceObjectLabel(void *string, int32_t index)
 {
-    typedef struct SfTpVec { int32_t vx, vy, vz, pad; } SfTpVec;
     typedef struct SfTpChar { uint8_t pad00[4]; int16_t x; uint8_t pad06[2]; uint16_t w; uint8_t pad0A[10]; uint8_t r, g, b; uint8_t pad17[21]; } SfTpChar;
     typedef struct SfTpString {
         SfTpChar *chars;
@@ -447,7 +446,7 @@ int32_t TextPlaceObjectLabel(void *string, int32_t index)
     typedef struct SfTpFrame { int16_t m[3][3]; int16_t pad; int32_t x, y, z; } SfTpFrame;
     typedef struct SfTpBone { uint8_t pad00[20]; int32_t x, y, z; } SfTpBone;
     typedef struct SfTpSkel { SfTpFrame *frame; uint8_t pad04[52]; SfTpBone *head; } SfTpSkel;
-    typedef struct SfTpModel { SfTpVec min; SfTpVec max; } SfTpModel;
+    typedef struct SfTpModel { SfGteVector min; SfGteVector max; } SfTpModel;
     typedef struct SfTpAnim { int32_t active; uint8_t pad04[8]; SfTpBone *frame; SfTpModel *model; uint8_t pad14[4]; SfTpSkel *skel; } SfTpAnim;
     typedef struct SfTpNpc { uint8_t pad00[32]; uint32_t flags; } SfTpNpc;
     typedef struct SfTpGobj { uint8_t pad00[2]; int16_t id; uint8_t pad04[4]; SfTpAnim *anim; uint8_t pad0C[16]; SfTpNpc *npc; uint8_t pad20[2]; uint8_t npcState; } SfTpGobj;
@@ -461,20 +460,20 @@ int32_t TextPlaceObjectLabel(void *string, int32_t index)
     extern void *sfTpCamera_ __asm__("gCamera");
     extern void *sfTpTextCamera_ __asm__("gTextCamera");
     extern void sfTpHide_(SfTpString *s) __asm__("sub_80086050");
-    extern void sfTpTransform_(SfTpVec *in, SfTpBone *frame, int32_t relative, SfTpVec *out) __asm__("EGSFrameTransformVector");
+    extern void sfTpTransform_(SfGteVector *in, SfTpBone *frame, int32_t relative, SfGteVector *out) __asm__("EGSFrameTransformVector");
     extern void sfTpGetDisplay_(void *camera, void **display) __asm__("CameraGetDisplay");
     extern void sfTpSetup_(void *display) __asm__("EGSDisplaySetupTransformWorldToScreen");
-    extern void sfTpToScreen_(SfTpVec *in, SfTpVec *out) __asm__("EGSDisplayTransformWorldToScreen");
-    extern void sfTpClip_(SfTpVec *a, SfTpVec *b) __asm__("TextClipSegmentToWindow");
+    extern void sfTpToScreen_(SfGteVector *in, SfGteVector *out) __asm__("EGSDisplayTransformWorldToScreen");
+    extern void sfTpClip_(SfGteVector *a, SfGteVector *b) __asm__("TextClipSegmentToWindow");
     extern void sfTpAddPoly_(void *camera, SfTpLine *poly) __asm__("EGSDisplayAddPoly");
     extern void sfTpDeletePoly_(void *camera, SfTpLine *poly) __asm__("EGSDisplayDeletePoly");
     extern void sfTpPlace_(SfTpString *s, int32_t x, int32_t y) __asm__("TextMoveStringChain");
 #define HALF(x) ((x) >= 0 ? (x) >> 1 : -(-(x) >> 1))
     SfTpString *s = string;
-    SfTpVec pos;
-    SfTpVec head;
-    SfTpVec mid;
-    SfTpVec at;
+    SfGteVector pos;
+    SfGteVector head;
+    SfGteVector mid;
+    SfGteVector at;
     void *display;
     SfTpChar *chars;
     SfTpGobj *gobj;

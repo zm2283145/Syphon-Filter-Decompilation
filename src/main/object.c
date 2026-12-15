@@ -481,7 +481,6 @@ void EFFECTSObjDispatch(uint8_t *message)
 #ifdef SF_PS1_MATCHING
 void EFFECTS2ObjDispatch(void *arg)
 {
-    typedef struct SfE2Vec { int32_t x, y, z, pad; } SfE2Vec;
     typedef struct SfE2Frame { uint8_t pad00[20]; int32_t x, y, z; } SfE2Frame;
     typedef struct SfE2Anim { uint8_t pad00[12]; SfE2Frame *frame; } SfE2Anim;
     typedef struct SfE2Obj { uint8_t flags0; uint8_t flags1; int16_t id; int32_t value; SfE2Anim *anim; } SfE2Obj;
@@ -492,12 +491,12 @@ void EFFECTS2ObjDispatch(void *arg)
     extern SfE2Model *sfE2Models __asm__("gameObjectsModelInfo");
     extern uint32_t gExeTick;
     extern int32_t SfData_8010B754[2];
-    extern void ParticleSparkShower(SfE2Vec *pos, int32_t count, int32_t color);
+    extern void ParticleSparkShower(SfTransformVector4 *pos, int32_t count, int32_t color);
     extern void sfE2Ovl(SfE2Obj *gobj) __asm__("SfOvlEntry_8014F400");
     SfE2Msg *msg = (SfE2Msg *)arg;
     SfE2Obj *gobj = sfE2Infos[msg->to].runtime;
     int32_t type = gobj->id == 666 ? 666 : sfE2Models[sfE2Infos[gobj->id].type].kind;
-    SfE2Vec pos;
+    SfTransformVector4 pos;
 
     switch (msg->id) {
     case 10:
@@ -563,9 +562,6 @@ void ObjectSmallFireSndStop(int object)
 void ObjectFireDispatch(void *event)
 {
     typedef struct {
-        int32_t x, y, z, pad;
-    } SfEffectVector;
-    typedef struct {
         uint8_t flags;
         uint8_t pad01;
         int16_t id;
@@ -601,7 +597,7 @@ void ObjectFireDispatch(void *event)
     SfEffectObject *obj = sfEffectObjects[*(int32_t *)((uint8_t *)event + 8)].object;
     int32_t class_id = obj->id == 666 ? 666 :
         sfEffectModels[sfEffectObjects[obj->id].model].class_id;
-    SfEffectVector pos;
+    SfTransformVector4 pos;
     int32_t size, type;
 
     switch (*(uint16_t *)event) {
@@ -1231,15 +1227,9 @@ void ObjectLightSetAlive(uint8_t *obj, uint8_t *other, uint8_t on)
 /* 0x8002CE64: ROTATINGObjDispatch (prototype MAP name; UnfilteredSyphon object.c). Message dispatcher of rotating objects: activation (6) adds the bullet collision box and movement with a constant rotation velocity 0x2AAAAA about z and registers the object in the timer record D_8010B714 through ObjectAmbientSndAdd; deactivation (5) removes them through ObjectAmbientSndRemove; message 2 calls overlay code 0x801502F0. Retail adds the timer-record calls and the active flag 0x40 to the prototype. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void ROTATINGObjDispatch(uint8_t *message)
 {
-    typedef struct SfRtVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfRtVec;
     typedef struct SfRtMove {
         uint8_t pad000[224];
-        SfRtVec rotVel;
+        SfTransformVector4 rotVel;
     } SfRtMove;
     typedef struct SfRtObj {
         uint8_t flags;
@@ -1272,7 +1262,7 @@ void ROTATINGObjDispatch(uint8_t *message)
     extern void SfOvlEntry_801502F0(uint8_t *obj);
 #define SF_RT_MSG ((SfRtMsg *)(void *)message)
     SfRtObj *obj = SF_RT_INFOS[SF_RT_MSG->to].runtime;
-    SfRtVec rotVel;
+    SfTransformVector4 rotVel;
 
     switch (SF_RT_MSG->id) {
     case 6:
@@ -1312,8 +1302,6 @@ void ROTATINGObjDispatch(uint8_t *message)
    player is on its other side, and uses the current sector. */
 void ObjectTeleportPlayer(int16_t id, int32_t sector)
 {
-    typedef struct { int32_t x, y, z, pad; } SfTeleportVector;
-    typedef struct { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfTeleportMatrix;
 #ifndef SF_PS1_MATCHING
     extern SfLevelObjectRecord76 *gameObjectsInfo;
 #endif
@@ -1322,31 +1310,31 @@ void ObjectTeleportPlayer(int16_t id, int32_t sector)
     extern uint8_t *ObjectMatchToRefIDByCatID(int16_t ref, int16_t category);
     extern void TerrainZoom(int32_t *position, int32_t sector);
     extern void TerrainZoomAndOrient(int32_t *position, void *orientation, int32_t sector);
-    SfTeleportVector dir;
-    SfTeleportVector door_dir;
-    SfTeleportVector pos;
-    SfTeleportVector door_pos;
-    SfTeleportVector local;
-    SfTeleportVector player;
-    SfTeleportMatrix *frame;
+    SfTransformVector4 dir;
+    SfTransformVector4 door_dir;
+    SfTransformVector4 pos;
+    SfTransformVector4 door_pos;
+    SfTransformVector4 local;
+    SfTransformVector4 player;
+    SfGteMatrix *frame;
     uint8_t *door;
     uint8_t orient = 1;
 
-    dir.x = ((SfTeleportMatrix *)(void *)((uint8_t *)gameObjectsInfo + id * (int32_t)sizeof(SfLevelObjectRecord76) + 4))->m[0][2];
-    dir.y = ((SfTeleportMatrix *)(void *)((uint8_t *)gameObjectsInfo + id * (int32_t)sizeof(SfLevelObjectRecord76) + 4))->m[1][2];
-    dir.z = ((SfTeleportMatrix *)(void *)((uint8_t *)gameObjectsInfo + id * (int32_t)sizeof(SfLevelObjectRecord76) + 4))->m[2][2];
-    pos.x = ((SfTeleportMatrix *)(void *)((uint8_t *)gameObjectsInfo + id * (int32_t)sizeof(SfLevelObjectRecord76) + 4))->t[0];
-    pos.y = ((SfTeleportMatrix *)(void *)((uint8_t *)gameObjectsInfo + id * (int32_t)sizeof(SfLevelObjectRecord76) + 4))->t[1];
-    pos.z = ((SfTeleportMatrix *)(void *)((uint8_t *)gameObjectsInfo + id * (int32_t)sizeof(SfLevelObjectRecord76) + 4))->t[2];
+    dir.x = ((SfGteMatrix *)(void *)((uint8_t *)gameObjectsInfo + id * (int32_t)sizeof(SfLevelObjectRecord76) + 4))->m[0][2];
+    dir.y = ((SfGteMatrix *)(void *)((uint8_t *)gameObjectsInfo + id * (int32_t)sizeof(SfLevelObjectRecord76) + 4))->m[1][2];
+    dir.z = ((SfGteMatrix *)(void *)((uint8_t *)gameObjectsInfo + id * (int32_t)sizeof(SfLevelObjectRecord76) + 4))->m[2][2];
+    pos.x = ((SfGteMatrix *)(void *)((uint8_t *)gameObjectsInfo + id * (int32_t)sizeof(SfLevelObjectRecord76) + 4))->t[0];
+    pos.y = ((SfGteMatrix *)(void *)((uint8_t *)gameObjectsInfo + id * (int32_t)sizeof(SfLevelObjectRecord76) + 4))->t[1];
+    pos.z = ((SfGteMatrix *)(void *)((uint8_t *)gameObjectsInfo + id * (int32_t)sizeof(SfLevelObjectRecord76) + 4))->t[2];
     if (sector < 0) {
-        player = *(SfTeleportVector *)*(uint8_t **)(gObjPlayer + 12);
+        player = *(SfTransformVector4 *)*(uint8_t **)(gObjPlayer + 12);
         pos.y = player.y;
         if (sector < -1) {
             orient = 0;
         } else {
             door = ObjectMatchToRefIDByCatID(id, 9);
             if (door != 0 && id != *(int16_t *)(door + 2)) {
-                frame = *(SfTeleportMatrix **)(*(uint8_t **)(door + 8) + 12);
+                frame = *(SfGteMatrix **)(*(uint8_t **)(door + 8) + 12);
                 door_dir.x = frame->m[0][2];
                 door_dir.y = frame->m[1][2];
                 door_dir.z = frame->m[2][2];
@@ -1671,16 +1659,15 @@ void ObjectPlayShockSnd(uint8_t *gobj)
 #ifdef SF_PS1_MATCHING
 void ObjectElectronicDestruction(void *object)
 {
-    typedef struct SfElectronicVector { int32_t x, y, z, pad; } SfElectronicVector;
     typedef struct SfElectronicFrame { uint8_t opaque00[20]; int32_t x, y, z; } SfElectronicFrame;
     typedef struct SfElectronicAnim { uint8_t opaque00[10]; uint8_t flags; uint8_t opaque0B; SfElectronicFrame *frame; } SfElectronicAnim;
     typedef struct SfElectronicObject { uint8_t opaque00[8]; SfElectronicAnim *anim; } SfElectronicObject;
-    extern SfElectronicVector gExploDir;
-    extern void sfElectronicSmoke(int32_t, SfElectronicVector *, SfElectronicVector *, int32_t, int32_t) __asm__("ParticleSmoke");
+    extern SfTransformVector4 gExploDir;
+    extern void sfElectronicSmoke(int32_t, SfTransformVector4 *, SfTransformVector4 *, int32_t, int32_t) __asm__("ParticleSmoke");
     extern void sfElectronicShow(SfElectronicAnim *) __asm__("EGSAnimShowDetailDef");
     extern void ObjectPlayShockSnd(void *);
     SfElectronicObject *gobj=object;
-    SfElectronicVector pos;
+    SfTransformVector4 pos;
     pos.x=gobj->anim->frame->x;
     pos.y=gobj->anim->frame->y;
     pos.z=gobj->anim->frame->z;
@@ -1704,10 +1691,9 @@ void ObjectElectronicDestruction(void *object)
 #ifdef SF_PS1_MATCHING
 void ObjectExplodeAndLaunch(void *object,int16_t type,int32_t from,uint8_t *intact)
 {
-    typedef struct SfExplodeVector { int32_t x, y, z, pad; } SfExplodeVector;
     typedef struct SfExplodeFrame { uint8_t opaque00[20]; int32_t x, y, z; } SfExplodeFrame;
     typedef struct SfExplodeAnim { uint8_t opaque00[12]; SfExplodeFrame *frame; } SfExplodeAnim;
-    typedef struct SfExplodeMove { uint8_t opaque00[112]; SfExplodeVector velocity; uint8_t opaque80[112]; SfExplodeVector rotationVelocity; } SfExplodeMove;
+    typedef struct SfExplodeMove { uint8_t opaque00[112]; SfTransformVector4 velocity; uint8_t opaque80[112]; SfTransformVector4 rotationVelocity; } SfExplodeMove;
     typedef struct SfExplodeObject { uint8_t flags,byte01; int16_t id; uint8_t opaque04[4]; SfExplodeAnim *anim; SfExplodeMove *move; } SfExplodeObject;
     extern void sfExplodeDamage(int32_t id, void *position, uint8_t fired) __asm__("DamageExplosion");
     extern void sfExplodeMove(void *) __asm__("MovementAddGobj");
@@ -1715,7 +1701,7 @@ void ObjectExplodeAndLaunch(void *object,int16_t type,int32_t from,uint8_t *inta
     extern void sfExplodePost(int32_t,int32_t,int32_t,int32_t,int32_t,int32_t,int32_t,int32_t) __asm__("SysPostMessage");
     extern int32_t rand(void);
     SfExplodeObject *gobj=object;
-    SfExplodeVector pos,vel;
+    SfTransformVector4 pos,vel;
     pos.x=gobj->anim->frame->x;
     pos.y=gobj->anim->frame->y;
     pos.z=gobj->anim->frame->z;
@@ -1749,17 +1735,15 @@ void ObjectExplodeAndLaunch(void *object,int16_t type,int32_t from,uint8_t *inta
 #ifdef SF_PS1_MATCHING
 void ObjectShowDamageFire(uint8_t *obj)
 {
-    typedef struct SfLookVec4 { int32_t vx, vy, vz, pad; } SfLookVec4;
-    typedef struct SfLookMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfLookMat;
     extern int32_t EGSMathFIXMul(int32_t a, int32_t b);
     extern void *ParticleFireShow(int16_t id, void *pos, int32_t size, int32_t type);
-    SfLookVec4 scaled;
-    SfLookVec4 pos;
-    SfLookVec4 out;
-    SfLookVec4 dir;
-    SfLookMat *mat;
+    SfGteVector scaled;
+    SfGteVector pos;
+    SfGteVector out;
+    SfGteVector dir;
+    SfGteMatrix *mat;
 
-    mat = *(SfLookMat **)(*(uint8_t **)(obj + 8) + 12);
+    mat = *(SfGteMatrix **)(*(uint8_t **)(obj + 8) + 12);
     pos.vx = mat->t[0];
     pos.vy = mat->t[1];
     pos.vz = mat->t[2];
@@ -1785,19 +1769,17 @@ void ObjectShowDamageFire(uint8_t *obj)
 #ifdef SF_PS1_MATCHING
 void ObjectFireOn(uint8_t *obj)
 {
-    typedef struct SfLookVec4 { int32_t vx, vy, vz, pad; } SfLookVec4;
-    typedef struct SfLookMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfLookMat;
     extern int32_t EGSMathFIXMul(int32_t a, int32_t b);
     extern void *ParticleFireShow(int16_t id, void *pos, int32_t size, int32_t type);
     extern void ObjectSmallFireSndStart(uint8_t *obj);
-    SfLookVec4 scaled;
-    SfLookVec4 pos;
-    SfLookVec4 out;
-    SfLookVec4 dir;
-    SfLookMat *mat;
+    SfGteVector scaled;
+    SfGteVector pos;
+    SfGteVector out;
+    SfGteVector dir;
+    SfGteMatrix *mat;
 
     if (!(obj[0] & 2)) {
-        mat = *(SfLookMat **)(*(uint8_t **)(obj + 8) + 12);
+        mat = *(SfGteMatrix **)(*(uint8_t **)(obj + 8) + 12);
         obj[0] |= 2;
         pos.vx = mat->t[0];
         pos.vy = mat->t[1];
@@ -1970,7 +1952,6 @@ void ObjectUpdateDamageState(void *gobj, int16_t type)
 #ifdef SF_PS1_MATCHING
 void ObjectExplodeTwoPart(void *gobjArg, int16_t type, int32_t from)
 {
-    typedef struct { int32_t vx, vy, vz, pad; } SfOkVec;
     typedef struct { int16_t m[3][3]; int16_t pad12; int32_t pos[3]; } SfOkFrame;
     typedef struct { uint8_t pad00[12]; SfOkFrame *frame; } SfOkAnim;
     typedef struct { uint8_t pad00[8]; int16_t health; } SfOkHealth;
@@ -1979,12 +1960,12 @@ void ObjectExplodeTwoPart(void *gobjArg, int16_t type, int32_t from)
     typedef struct { uint8_t pad00[48]; int32_t refId; SfOkGobj *runtime; uint8_t pad38[20]; } SfOkInfo;
     typedef struct { int32_t up; int32_t spin; } SfOkKick;
     extern SfOkInfo *sfOkInfos __asm__("gameObjectsInfo");
-    extern SfOkVec sfOkExploDir __asm__("gExploDir");
+    extern SfGteVector sfOkExploDir __asm__("gExploDir");
     extern SfOkGobj *SfOkObjectMatchToRefID(int32_t id, int32_t ref) __asm__("ObjectMatchToRefID");
     extern void SfOkParticleFireHide(int32_t id) __asm__("ParticleFireHide");
     extern void SfOkSetState(SfOkGobj *gobj, int32_t state) __asm__("ObjectSetStateAndRef");
     extern int32_t EGSMathFIXMul(int32_t a, int32_t b);
-    extern void SfOkParticleExplosion(int32_t id, SfOkVec *at, SfOkVec *dir, int32_t scale, int32_t flags) __asm__("ParticleExplosion");
+    extern void SfOkParticleExplosion(int32_t id, SfGteVector *at, SfGteVector *dir, int32_t scale, int32_t flags) __asm__("ParticleExplosion");
     extern void SfOkDamageExplosion(int32_t from, void *pos, uint8_t flags) __asm__("DamageExplosion");
     extern void SfOkMovementAddGobj(SfOkGobj *gobj) __asm__("MovementAddGobj");
     extern void SfOkRemoveHoles(SfOkGobj *gobj) __asm__("ObjectRemoveAndIgnoreBulletHoles");
@@ -1995,10 +1976,10 @@ void ObjectExplodeTwoPart(void *gobjArg, int16_t type, int32_t from)
         { 0x33320, 0xAE000 }, { 0x33320, -0xAE000 }, { 0x33320, 0x105000 }, { 0x33320, -0x105000 },
     };
 #define gobj ((SfOkGobj *)gobjArg)
-    SfOkVec v;
-    SfOkVec pos;
-    SfOkVec at;
-    SfOkVec dir;
+    SfGteVector v;
+    SfGteVector pos;
+    SfGteVector at;
+    SfGteVector dir;
     SfOkGobj *main;
     SfOkGobj *part;
     int32_t i;
@@ -2119,12 +2100,6 @@ int32_t ObjectAimModeGetHighest(void)
 /* 0x8002EB38: TGTObjDispatch (prototype MAP name). Message dispatcher for TGT (target) objects: 41-case switch over messages 2..42 through the jump table at 0x80011370 (164 bytes; gcc emits 168 with 4 bytes of unowned alignment zero-fill, accepted under the unowned-alignment-pad rule), with the settled-motion test sfTgtHasSettled inlined as retail does (helper in main_b.h) and three overlay entries bound as SfOvlEntry_ symbols. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void TGTObjDispatch(uint8_t *message)
 {
-    typedef struct SfTgVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfTgVec;
     typedef struct SfTgFrame {
         uint8_t pad00[20];
         int32_t x;
@@ -2138,9 +2113,9 @@ void TGTObjDispatch(uint8_t *message)
         SfTgFrame *frame;
     } SfTgAnim;
     typedef struct SfTgMove {
-        SfTgVec pos;
+        SfTransformVector4 pos;
         uint8_t pad010[16];
-        SfTgVec vel;
+        SfTransformVector4 vel;
         uint8_t pad030[112];
         int32_t spin[3];
         uint8_t pad0ac[85];
@@ -2202,13 +2177,13 @@ void TGTObjDispatch(uint8_t *message)
     extern uint32_t gExeTick;
     extern uint8_t gPlayerOnFireFlag;
     extern uint8_t SfByte_80116B70;
-    extern SfTgVec gExploDir;
+    extern SfTransformVector4 gExploDir;
     extern void SysPostMessage(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h);
-    extern void ParticleExplosion(int32_t shooter, SfTgVec *pos, SfTgVec *dir, int32_t size, int32_t flags);
+    extern void ParticleExplosion(int32_t shooter, SfTransformVector4 *pos, SfTransformVector4 *dir, int32_t size, int32_t flags);
     extern int32_t MovementRemoveGobj(uint8_t *gobj);
     extern void SysSoundGetSongVolPan(int32_t a, int32_t b, void *gobj, int16_t *vol, int16_t *pan);
     extern void SysPlaySongVolPanPitch(int32_t a, int32_t b, int16_t vol, int16_t pan);
-    extern void EGSGeometry_GetFuzzyXZDistancePoint2Point(SfTgVec *a, SfTgVec *b, int32_t *dist);
+    extern void EGSGeometry_GetFuzzyXZDistancePoint2Point(SfTransformVector4 *a, SfTransformVector4 *b, int32_t *dist);
     extern uint8_t *ObjectMatchToRefID(int16_t refID, int16_t type);
     extern void ObjectFireOn(SfTgObj *obj);
     extern void ObjectFireOff(SfTgObj *obj);
@@ -2226,9 +2201,9 @@ void TGTObjDispatch(uint8_t *message)
     extern int32_t DamageGOBJHierarchy(int16_t id, int16_t from);
     extern int32_t ObjectRemoveAndIgnoreBulletHoles(void *obj);
 #define SF_TG_MSG ((SfTgMsg *)(void *)message)
-    SfTgVec pos;
-    SfTgVec at;
-    SfTgVec hit;
+    SfTransformVector4 pos;
+    SfTransformVector4 at;
+    SfTransformVector4 hit;
     int16_t vol;
     int16_t pan;
     int32_t dist;

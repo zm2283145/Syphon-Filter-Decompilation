@@ -3,12 +3,6 @@
 #ifdef SF_PS1_MATCHING
 uint8_t CameraInit(uint8_t *camPtr, uint8_t *display, SfOffset4 *pos, SfOffset4 *angle, int32_t fov, void *view, uint8_t priority, int32_t a7, uint8_t *mode, uint8_t *params, uint8_t activate, uint8_t show)
 {
-    typedef struct SfCiVec {
-        int32_t vx;
-        int32_t vy;
-        int32_t vz;
-        int32_t pad;
-    } SfCiVec;
     typedef struct SfCiDisplay {
         void *frame;
         uint8_t pad04[2];
@@ -17,9 +11,9 @@ uint8_t CameraInit(uint8_t *camPtr, uint8_t *display, SfOffset4 *pos, SfOffset4 
         int32_t id;
     } SfCiDisplay;
     typedef struct SfCiMotion {
-        SfCiVec value;
-        SfCiVec vel;
-        SfCiVec accel;
+        SfGteVector value;
+        SfGteVector vel;
+        SfGteVector accel;
     } SfCiMotion;
     typedef struct SfCiCam {
         SfCiDisplay *display;
@@ -32,8 +26,8 @@ uint8_t CameraInit(uint8_t *camPtr, uint8_t *display, SfOffset4 *pos, SfOffset4 
         uint8_t padD20[32];
         uint8_t apply;
     } SfCiCam;
-    extern SfCiVec D_80102D70;
-    extern SfCiVec D_80102D80;
+    extern SfGteVector D_80102D70;
+    extern SfGteVector D_80102D80;
     extern uint8_t D_80102D90[];
     extern uint8_t gDefaultDisplayPriority;
     extern uint16_t sfCiNextId __asm__("SfCameraInitHalfword");
@@ -77,14 +71,14 @@ uint8_t CameraInit(uint8_t *camPtr, uint8_t *display, SfOffset4 *pos, SfOffset4 
             cam->display = (SfCiDisplay *)display;
         }
         cam->frame = cam->display->frame;
-        cam->pos.value = *(SfCiVec *)pos;
+        cam->pos.value = *(SfGteVector *)pos;
         cam->pos.vel.vx = 0;
         cam->pos.vel.vy = 0;
         cam->pos.vel.vz = 0;
         cam->pos.accel.vx = 0;
         cam->pos.accel.vy = 0;
         cam->pos.accel.vz = 0;
-        cam->angle.value = *(SfCiVec *)angle;
+        cam->angle.value = *(SfGteVector *)angle;
         cam->angle.vel.vx = 0;
         cam->angle.vel.vy = 0;
         cam->angle.vel.vz = 0;
@@ -1206,18 +1200,12 @@ int32_t CameraSaveRestoreWord(int32_t mode, int32_t *value, uint8_t flag, int32_
 /* 0x800198CC: CameraSaveRestoreVector (retail inventory name). Mode 0 saves a 16-byte vector and its source pointer in a record; mode 1 restores it when the flag byte is 1; returns 0 for other modes or a cleared flag. Match-main round 3, reconstructed from the US retail executable. */
 int32_t CameraSaveRestoreVector(int32_t mode, uint8_t *vector, int32_t flag, uint8_t *record)
 {
-    typedef struct SfVrVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfVrVec;
     typedef struct SfVrRec {
         uint8_t pad00[8];
-        SfVrVec saved;
-        SfVrVec *source;
+        SfTransformVector4 saved;
+        SfTransformVector4 *source;
     } SfVrRec;
-    SfVrVec *vec = (SfVrVec *)vector;
+    SfTransformVector4 *vec = (SfTransformVector4 *)vector;
     uint8_t result = 1;
 
     switch (mode) {
@@ -1499,12 +1487,11 @@ uint8_t CameraUpdateMoves(uint8_t *cameraPtr)
 #ifdef SF_PS1_MATCHING
 uint8_t CameraMoveStepSpring(void *moveArg)
 {
-    typedef struct SfCamVec4 { int32_t vx, vy, vz, pad; } SfCamVec4;
     typedef struct SfCamSpringScalarT {
         int32_t value, vel, accel, target, targetVel, targetAccel, maxVel, maxAccel, gain;
     } SfCamSpringScalarT;
     typedef struct SfCamSpringVectorT {
-        SfCamVec4 value, vel, accel, target, targetVel, targetAccel;
+        SfGteVector value, vel, accel, target, targetVel, targetAccel;
         int32_t maxVel, maxAccel, gain;
     } SfCamSpringVectorT;
     typedef struct SfCamMoveInfo {
@@ -1512,11 +1499,11 @@ uint8_t CameraMoveStepSpring(void *moveArg)
         uint8_t pad01[3];
         int32_t type;
         int32_t mode;
-        SfCamVec4 value, vel, accel;
+        SfGteVector value, vel, accel;
         uint8_t pad3c[32];
-        SfCamVec4 motionValue, motionVel, motionAccel;
+        SfGteVector motionValue, motionVel, motionAccel;
         uint8_t pad8c[80];
-        SfCamVec4 limit[3];
+        SfGteVector limit[3];
     } SfCamMoveInfo;
     extern SfCamSpringScalarT SfCamSpringScalar;
     extern SfCamSpringVectorT SfCamSpringVector;
@@ -1722,7 +1709,6 @@ void CameraSpringStepScalar(int32_t *springPtr)
 #ifdef SF_PS1_MATCHING
 void CameraSpringStepXZ(uint8_t *springPtr)
 {
-    typedef struct { int32_t vx; int32_t vy; int32_t vz; int32_t pad; } SfSpringVec32;
     typedef struct {
         int32_t value;
         int32_t vel;
@@ -1735,10 +1721,10 @@ void CameraSpringStepXZ(uint8_t *springPtr)
         int32_t gain;
     } SfCameraSpring;
     typedef struct {
-        SfSpringVec32 value;
-        SfSpringVec32 vel;
-        SfSpringVec32 accel;
-        SfSpringVec32 target;
+        SfGteVector value;
+        SfGteVector vel;
+        SfGteVector accel;
+        SfGteVector target;
         int32_t w64[8];
         int32_t maxVel;
         int32_t maxAccel;
@@ -1751,9 +1737,9 @@ void CameraSpringStepXZ(uint8_t *springPtr)
         return x >= 0 ? x >> 12 : -(-x >> 12);
     }
     SfCameraSpringVec *s = (SfCameraSpringVec *)springPtr;
-    SfSpringVec32 d;
-    SfSpringVec32 dir;
-    SfSpringVec32 step;
+    SfGteVector d;
+    SfGteVector dir;
+    SfGteVector step;
     SfCameraSpring sp;
 
     if (s->value.vx == s->target.vx && s->vel.vx == 0 && s->accel.vx == 0 &&
@@ -1800,7 +1786,6 @@ void CameraSpringStepXZ(uint8_t *springPtr)
 #ifdef SF_PS1_MATCHING
 void CameraSpringStepVector(uint8_t *springPtr)
 {
-    typedef struct { int32_t vx; int32_t vy; int32_t vz; int32_t pad; } SfSpringVec32;
     typedef struct {
         int32_t value;
         int32_t vel;
@@ -1813,10 +1798,10 @@ void CameraSpringStepVector(uint8_t *springPtr)
         int32_t gain;
     } SfCameraSpring;
     typedef struct {
-        SfSpringVec32 value;
-        SfSpringVec32 vel;
-        SfSpringVec32 accel;
-        SfSpringVec32 target;
+        SfGteVector value;
+        SfGteVector vel;
+        SfGteVector accel;
+        SfGteVector target;
         int32_t w64[8];
         int32_t maxVel;
         int32_t maxAccel;
@@ -1829,9 +1814,9 @@ void CameraSpringStepVector(uint8_t *springPtr)
         return x >= 0 ? x >> 12 : -(-x >> 12);
     }
     SfCameraSpringVec *s = (SfCameraSpringVec *)springPtr;
-    SfSpringVec32 d;
-    SfSpringVec32 dir;
-    SfSpringVec32 step;
+    SfGteVector d;
+    SfGteVector dir;
+    SfGteVector step;
     SfCameraSpring sp;
 
     if (s->value.vx == s->target.vx && s->vel.vx == 0 && s->accel.vx == 0 &&
@@ -1962,22 +1947,20 @@ int32_t iCameraScale(uint32_t *camera)
 #ifdef SF_PS1_MATCHING
 void CameraMapMoveToView(void *vArg, void *outArg)
 {
-    typedef struct SfGcrVec { int32_t vx, vy, vz, pad; } SfGcrVec;
-    typedef struct SfGcrMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfGcrMat;
-    typedef struct SfGcrFrame { SfGcrMat *matrix; } SfGcrFrame;
-    typedef struct SfGcrCam { SfGcrFrame *frame; uint8_t pad004[2376]; int32_t angleMode; uint8_t pad950[52]; SfGcrVec angleTarget; } SfGcrCam;
+    typedef struct SfGcrFrame { SfGteMatrix *matrix; } SfGcrFrame;
+    typedef struct SfGcrCam { SfGcrFrame *frame; uint8_t pad004[2376]; int32_t angleMode; uint8_t pad950[52]; SfGteVector angleTarget; } SfGcrCam;
     extern uint8_t sfGcrCut __asm__("SfByte_8011921A");
     extern SfGcrCam *sfGcrCamera __asm__("gCamera");
-    extern void sfGcrAngleToVector(SfGcrVec *, SfGcrVec *) __asm__("EGSGeometry_AngleToVectorYX");
-    extern void sfGcrNormal(SfGcrVec *, SfGcrVec *) __asm__("GTEMath_VectorNormal");
+    extern void sfGcrAngleToVector(SfGteVector *, SfGteVector *) __asm__("EGSGeometry_AngleToVectorYX");
+    extern void sfGcrNormal(SfGteVector *, SfGteVector *) __asm__("GTEMath_VectorNormal");
     extern int32_t sfGcrFixMul(int32_t, int32_t) __asm__("EGSMathFIXMul");
-    SfGcrVec *v = vArg;
-    SfGcrVec *out = outArg;
-    SfGcrVec angle;
-    SfGcrVec side;
-    SfGcrVec fwd;
-    SfGcrVec x;
-    SfGcrMat m;
+    SfGteVector *v = vArg;
+    SfGteVector *out = outArg;
+    SfGteVector angle;
+    SfGteVector side;
+    SfGteVector fwd;
+    SfGteVector x;
+    SfGteMatrix m;
     int32_t *ps;
     int32_t *pf;
     int32_t up;
@@ -2040,21 +2023,15 @@ void CameraMapMoveToView(void *vArg, void *outArg)
 /* 0x8001B51C: sub_8001B51C (retail inventory name). Copies the camera target (only its x when camera mode word 760 is zero) and passes it with the record at 0x8011921C to CameraMapMoveToView. Match-main round 2, reconstructed from the US retail executable. */
 void sub_8001B51C(void)
 {
-    typedef struct SfCamVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfCamVec;
     typedef struct SfCamView {
         uint8_t pad000[760];
         int32_t mode;
         uint8_t pad2fc[4];
-        SfCamVec target;
+        SfTransformVector4 target;
     } SfCamView;
     extern uint32_t SfData_8011921C;
-    extern void CameraMapMoveToView(SfCamVec *point, void *out);
-    SfCamVec point;
+    extern void CameraMapMoveToView(SfTransformVector4 *point, void *out);
+    SfTransformVector4 point;
 
     if (((SfCamView *)gCamera)->mode == 0)
         point.x = ((SfCamView *)gCamera)->target.x;

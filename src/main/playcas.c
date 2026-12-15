@@ -62,7 +62,6 @@ void NPCActionDoneCAS(int16_t id, int32_t action)
 void PLAYERObjDispatch(void *msgArg)
 {
     typedef struct SfPoMsg { uint16_t id; uint16_t pad02; int32_t from; int32_t to; } SfPoMsg;
-    typedef struct SfPoVec { int32_t vx, vy, vz, pad; } SfPoVec;
     typedef struct SfPoAnim { uint8_t unk00[12]; void *frame; uint8_t pad10[6]; int16_t riding; } SfPoAnim;
     typedef struct SfPoMove { uint8_t pad00[404]; uint32_t collFlags; } SfPoMove;
     typedef struct SfPoCas { uint32_t flags; uint32_t flags2; } SfPoCas;
@@ -72,7 +71,7 @@ void PLAYERObjDispatch(void *msgArg)
     typedef struct SfPoInfo { int32_t modelIndex; uint8_t pad04[32]; union { uint8_t weapon; uint32_t flags; } w24; uint8_t pad28[12]; SfPoGobj *runtime; uint8_t pad38[20]; } SfPoInfo;
     typedef struct SfPoModelInfo { int16_t type; uint8_t pad02[18]; } SfPoModelInfo;
     typedef struct SfPoWeapon { uint8_t pad00[12]; uint32_t lo : 3; uint32_t holdType : 3; uint32_t hi : 26; uint8_t pad10[16]; } SfPoWeapon;
-    typedef struct SfPoCamera { uint8_t pad00[0xD1C]; SfPoVec offset; uint8_t pad0D2C[4]; SfPoVec up; uint8_t flag; } SfPoCamera;
+    typedef struct SfPoCamera { uint8_t pad00[0xD1C]; SfGteVector offset; uint8_t pad0D2C[4]; SfGteVector up; uint8_t flag; } SfPoCamera;
     extern SfPoInfo *sfPoInfo_ __asm__("gameObjectsInfo");
     extern SfPoModelInfo *sfPoModelInfo_ __asm__("gameObjectsModelInfo");
     extern SfPoWeapon sfPoWeapons_[] __asm__("gWeaponInfo");
@@ -342,8 +341,8 @@ void PLAYERObjDispatch(void *msgArg)
                 sfPoCamTarget_(0, 0, 0, 0);
                 sfPoCamDeath_(1, 9, gobj, 0, NULL, NULL, NULL, 0);
                 {
-                    SfPoVec offset = { 0x355, 0, 0, 0 };
-                    SfPoVec up = { 1, 0, 0, 0 };
+                    SfGteVector offset = { 0x355, 0, 0, 0 };
+                    SfGteVector up = { 1, 0, 0, 0 };
 
                     sfPoCamera_->offset = offset;
                     sfPoCamera_->up = up;

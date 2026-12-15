@@ -2202,8 +2202,7 @@ void CollisionGobjAddFakeFace(uint8_t *gobjPtr, uint8_t *polyPtr, uint8_t flags)
         FakeCollisionFace face;
     } FakeFace;
     typedef struct { int32_t count; FakeFace faces[30]; } FakeFacePool;
-    typedef struct { int32_t vx; int32_t vy; int32_t vz; int32_t pad; } PolyVert;
-    typedef struct { int32_t count; PolyVert v[4]; int32_t nx; int32_t ny; int32_t nz; } FriendlyPoly;
+    typedef struct { int32_t count; SfGteVector v[4]; int32_t nx; int32_t ny; int32_t nz; } FriendlyPoly;
     extern FakeFacePool sfFakeFacePool __asm__("mCollisionFakeFacePool");
     FriendlyPoly *poly = (FriendlyPoly *)polyPtr;
     FakeFace *f;
@@ -2351,18 +2350,12 @@ int32_t sub_80088244(void *gobj)
 #ifdef SF_PS1_MATCHING
 int32_t FriendlyPointInPolygonXZ(void *point, void *polygon, uint8_t *inside)
 {
-    typedef struct Vec {
-        int32_t vx;
-        int32_t vy;
-        int32_t vz;
-        int32_t pad;
-    } Vec;
     typedef struct Poly {
         int32_t count;
-        Vec v[1];
+        SfGteVector v[1];
     } Poly;
-    Vec n;
-    Vec r;
+    SfGteVector n;
+    SfGteVector r;
     int32_t d[2];
     int32_t i;
     int32_t j;
@@ -2375,8 +2368,8 @@ int32_t FriendlyPointInPolygonXZ(void *point, void *polygon, uint8_t *inside)
             j = i + 1;
         n.vx = ((Poly *)polygon)->v[i].vz - ((Poly *)polygon)->v[j].vz;
         n.vz = ((Poly *)polygon)->v[j].vx - ((Poly *)polygon)->v[i].vx;
-        r.vx = ((Vec *)point)->vx - ((Poly *)polygon)->v[i].vx;
-        r.vz = ((Vec *)point)->vz - ((Poly *)polygon)->v[i].vz;
+        r.vx = ((SfGteVector *)point)->vx - ((Poly *)polygon)->v[i].vx;
+        r.vz = ((SfGteVector *)point)->vz - ((Poly *)polygon)->v[i].vz;
         d[0] = r.vx * n.vx + r.vz * n.vz;
         if (d[0] > 0) {
             *inside = 0;
@@ -2393,20 +2386,19 @@ int32_t FriendlyPointInPolygonXZ(void *point, void *polygon, uint8_t *inside)
 #ifdef SF_PS1_MATCHING
 int32_t FriendlyGobjProbeFloor(void *gobjArg, uint8_t *found, void **face, int32_t *floorY, int32_t *dist)
 {
-    typedef struct { int32_t vx, vy, vz, pad; } SfFgVec;
     typedef struct { int16_t x, y, z; } SfFgVert;
     typedef struct { int32_t count; int32_t pad04; int16_t *normal; int32_t pad0C[2]; SfFgVert *verts[4]; } SfFgFace;
     typedef struct SfFgFaceNode { int32_t pad00; struct SfFgFaceNode *next; SfFgFace face; } SfFgFaceNode;
-    typedef struct { int32_t count; SfFgVec v[4]; int32_t nx, ny, nz; int32_t pad50; } SfFgPoly;
+    typedef struct { int32_t count; SfGteVector v[4]; int32_t nx, ny, nz; int32_t pad50; } SfFgPoly;
     typedef struct { uint8_t pad00[20]; int32_t height; uint8_t pad18[36]; int32_t ox, oy, oz; } SfFgBox;
     typedef struct { uint8_t pad00[44]; SfFgBox *box; } SfFgRide;
-    typedef struct { SfFgVec pos; uint8_t pad10[252]; SfFgVec prev; uint8_t pad11C[16]; int32_t floorY; uint8_t pad130[112]; SfFgRide *ride; } SfFgMove;
+    typedef struct { SfGteVector pos; uint8_t pad10[252]; SfGteVector prev; uint8_t pad11C[16]; int32_t floorY; uint8_t pad130[112]; SfFgRide *ride; } SfFgMove;
     typedef struct { uint8_t pad00[40]; SfFgFaceNode *faces; } SfFgAnim;
     typedef struct { uint8_t pad00[8]; SfFgAnim *anim; SfFgMove *move; } SfFgGobj;
-    extern void FriendlyPointInPolygonXZ(SfFgVec *pos, SfFgPoly *poly, uint8_t *near);
-    extern void EGSGeometryINT_PointProjectOnFacePlaneAlongY(SfFgVec *pos, SfFgPoly *poly, uint8_t *hit, int32_t *y);
+    extern void FriendlyPointInPolygonXZ(SfGteVector *pos, SfFgPoly *poly, uint8_t *near);
+    extern void EGSGeometryINT_PointProjectOnFacePlaneAlongY(SfGteVector *pos, SfFgPoly *poly, uint8_t *hit, int32_t *y);
 #define gobj ((SfFgGobj *)gobjArg)
-    SfFgVec pos;
+    SfGteVector pos;
     SfFgPoly poly;
     uint8_t near;
     uint8_t hit;
@@ -2490,15 +2482,14 @@ int32_t FriendlyGobjProbeFloor(void *gobjArg, uint8_t *found, void **face, int32
 #ifdef SF_PS1_MATCHING
 void FriendlyGobjSnapToFloor(void *gobjArg)
 {
-    typedef struct { int32_t vx, vy, vz, pad; } SfFgVec;
     typedef struct { int32_t kind; uint8_t pad04[4]; int16_t *normal; uint8_t pad0C[2]; int16_t slope; uint8_t pad10[4]; int16_t *point; } SfFgFace;
     typedef struct { int32_t kind; uint8_t pad04[56]; SfFgFace *ground; } SfFgRide;
     typedef struct { uint8_t pad00[308]; uint8_t shadowOk; uint8_t pad135[3]; uint8_t shadowMatrix[32]; } SfFgEdge;
-    typedef struct { uint8_t pad00[320]; SfFgVec groundPoint; SfFgVec groundNormal; uint8_t pad160[52]; uint32_t flags; SfFgEdge *edge; uint8_t pad19C[4]; SfFgRide *ride; } SfFgMove;
+    typedef struct { uint8_t pad00[320]; SfGteVector groundPoint; SfGteVector groundNormal; uint8_t pad160[52]; uint32_t flags; SfFgEdge *edge; uint8_t pad19C[4]; SfFgRide *ride; } SfFgMove;
     typedef struct { uint8_t pad00[11]; uint8_t flagB; } SfFgAnim;
     typedef struct { uint8_t pad00[8]; SfFgAnim *anim; SfFgMove *move; } SfFgObj;
     extern int32_t SfFgProbe(void *gobj, uint8_t *found, SfFgFace **face, int32_t *floorY, int32_t *dist) __asm__("FriendlyGobjProbeFloor");
-    extern uint8_t SfFgShadowMatrix(SfFgVec *normal, void *matrix) __asm__("sub_8009498C");
+    extern uint8_t SfFgShadowMatrix(SfGteVector *normal, void *matrix) __asm__("sub_8009498C");
 #define gobj ((SfFgObj *)gobjArg)
     uint8_t found;
     SfFgFace *face;
@@ -2527,8 +2518,8 @@ void FriendlyGobjSnapToFloor(void *gobjArg)
         gobj->anim->flagB &= 0x7F;
     }
     if (face != 0) {
-        SfFgVec point;
-        SfFgVec normal;
+        SfGteVector point;
+        SfGteVector normal;
         SfFgMove *move;
 
         point.vx = face->point[0];
@@ -2564,7 +2555,6 @@ void FriendlyGobjSnapToFloor(void *gobjArg)
 #ifdef SF_PS1_MATCHING
 int32_t FriendlyGobjGetReferenceY(uint8_t *gobj, uint8_t useMove)
 {
-    typedef struct SfFrVec { int32_t vx, vy, vz, pad; } SfFrVec;
     typedef struct SfFrFrame { uint8_t pad00[20]; int32_t t[3]; } SfFrFrame;
     typedef struct SfFrModel { uint8_t pad00[40]; uint32_t flags; } SfFrModel;
     typedef struct SfFrAnim {
@@ -2578,9 +2568,9 @@ int32_t FriendlyGobjGetReferenceY(uint8_t *gobj, uint8_t useMove)
     typedef struct SfFrTarget { uint8_t pad00[60]; int32_t bone; } SfFrTarget;
     typedef struct SfFrRide { int32_t type; uint8_t pad04[4]; SfFrTarget *target; } SfFrRide;
     typedef struct SfFrMove {
-        SfFrVec pos;
+        SfGteVector pos;
         uint8_t pad10[252];
-        SfFrVec ref;
+        SfGteVector ref;
         uint8_t pad11c[16];
         int32_t floorY;
         uint8_t pad130[100];
@@ -2598,9 +2588,9 @@ int32_t FriendlyGobjGetReferenceY(uint8_t *gobj, uint8_t useMove)
         uint8_t npcState;
     } SfFrGobj;
 #define SF_G ((SfFrGobj *)gobj)
-    SfFrVec a;
-    SfFrVec b;
-    SfFrVec c;
+    SfGteVector a;
+    SfGteVector b;
+    SfGteVector c;
     SfFrRide *ride;
     SfFrAnim *anim;
     int32_t floorY;
@@ -2746,11 +2736,10 @@ int32_t FriendlyApproxDistance3D(const int32_t *left, const int32_t *right)
 #ifdef SF_PS1_MATCHING
 void FriendlyLinkConnectedEdges(void *context)
 {
-    typedef struct { int32_t x, y, z, pad; } Vec;
     typedef struct Row {
-        Vec end[2];
+        SfTransformVector4 end[2];
         uint8_t reserved20[16];
-        Vec facing;
+        SfTransformVector4 facing;
         uint8_t reserved40[12];
         int32_t group;
         struct Row *root, *next;
@@ -2760,8 +2749,8 @@ void FriendlyLinkConnectedEdges(void *context)
         Row rows[32];
         int32_t rowsUsed;
     } EdgeState;
-    extern int32_t approxDistance(const Vec *, const Vec *) __asm__("FriendlyApproxDistance3D");
-    extern void exactDistance(const Vec *, const Vec *, int32_t *)
+    extern int32_t approxDistance(const SfTransformVector4 *, const SfTransformVector4 *) __asm__("FriendlyApproxDistance3D");
+    extern void exactDistance(const SfTransformVector4 *, const SfTransformVector4 *, int32_t *)
         __asm__("EGSGeometryINT_GetDistancePointToPoint");
     EdgeState *state = context;
     Row *rows = state->rows;
@@ -2843,7 +2832,6 @@ void FriendlyLinkConnectedEdges(void *context)
 /* US retail 0x8008AD30: initializes the friendly-edge cache and runs the requested group once. */
 void FriendlyGobjPrepareEdgeGroup(void *object, int32_t edge)
 {
-    typedef struct Vec { int32_t x, y, z, pad; } Vec;
     typedef struct ShortExtent {
         uint8_t pad_00[4];
         int16_t x;
@@ -2854,7 +2842,7 @@ void FriendlyGobjPrepareEdgeGroup(void *object, int32_t edge)
     } ShortExtent;
     typedef struct ModelPoint {
         uint8_t pad_00[20];
-        Vec position;
+        SfTransformVector4 position;
     } ModelPoint;
     typedef struct Pose {
         uint8_t pad_00[8];
@@ -2869,9 +2857,9 @@ void FriendlyGobjPrepareEdgeGroup(void *object, int32_t edge)
         const Pose *pose;
     } RenderInfo;
     typedef struct Motion {
-        Vec position;
+        SfTransformVector4 position;
         uint8_t pad_10[80];
-        Vec offset, velocity;
+        SfTransformVector4 offset, velocity;
     } Motion;
     typedef struct Actor {
         uint8_t pad_00[8];
@@ -2890,7 +2878,7 @@ void FriendlyGobjPrepareEdgeGroup(void *object, int32_t edge)
         Slot slots[5];
         uint8_t collected;
         uint8_t pad_21d[3];
-        Vec origin, extent, travel, reference, primary, secondary;
+        SfTransformVector4 origin, extent, travel, reference, primary, secondary;
         FoundFace faces[32];
         int32_t face_count;
     } Scratch;
@@ -3082,9 +3070,6 @@ int32_t iFriendlySolveForYOn2dLine(int32_t x1, int32_t y1, int32_t dx, int32_t d
 #ifdef SF_PS1_MATCHING
 void FriendlyGobjCollectEdges(void *gobjv)
 {
-    typedef struct EmVec {
-        int32_t vx, vy, vz, pad;
-    } EmVec;
     typedef struct EmVertex {
         int16_t x, y, z, pad;
     } EmVertex;
@@ -3102,10 +3087,10 @@ void FriendlyGobjCollectEdges(void *gobjv)
         EmFace face;
     } EmFakeFace;
     typedef struct EmFound {
-        EmVec p0;
-        EmVec p1;
-        EmVec delta;
-        EmVec normal;
+        SfGteVector p0;
+        SfGteVector p1;
+        SfGteVector delta;
+        SfGteVector normal;
         int32_t midY;
         int32_t facing;
         uint8_t left, right, pad4A[2];
@@ -3126,35 +3111,30 @@ void FriendlyGobjCollectEdges(void *gobjv)
         EmGroup groups[5];
         uint8_t unk21C;
         uint8_t pad21D[3];
-        EmVec pos;
+        SfGteVector pos;
         int32_t dir[3];
         uint8_t pad23C[4];
         int32_t vel[3];
         uint8_t pad24C[4];
-        EmVec ref;
-        EmVec head;
-        EmVec chest;
+        SfGteVector ref;
+        SfGteVector head;
+        SfGteVector chest;
         EmFound found[32];
         int32_t foundCount;
     } EmCollect;
-    typedef struct EmMatrix {
-        int16_t m[3][3];
-        int16_t pad;
-        int32_t t[3];
-    } EmMatrix;
     typedef struct EmAnim {
         uint8_t pad00[12];
-        EmMatrix *frame;
+        SfGteMatrix *frame;
         uint8_t pad10[8];
-        EmMatrix **frames;
+        SfGteMatrix **frames;
         uint8_t pad1C[12];
         EmFakeFace *faceList;
     } EmAnim;
     typedef struct EmMove {
-        EmVec pos;
+        SfGteVector pos;
         uint8_t pad010[0x50];
-        EmVec unk60;
-        EmVec unk70;
+        SfGteVector unk60;
+        SfGteVector unk70;
         uint8_t pad080[0x114];
         uint32_t flags194;
     } EmMove;
@@ -3184,8 +3164,8 @@ void FriendlyGobjCollectEdges(void *gobjv)
     EmFace *cf;
     EmFound *found;
     EmVertex **verts;
-    EmVec normal;
-    EmVec v;
+    SfGteVector normal;
+    SfGteVector v;
     uint8_t *edgeFlags;
     uint8_t flags;
     uint8_t solid;
@@ -3494,14 +3474,13 @@ void FriendlyGobjSelectGroupEdge(SfEfGobj *gobj, SfEfCollect *c, SfEfGroup *g)
 #ifdef SF_PS1_MATCHING
 void FriendlyGobjAddEdgeWalls(void *object, void *collector, uint8_t high)
 {
-    typedef struct SfEdgeVector { int32_t x, y, z, pad; } SfEdgeVector;
-    typedef struct SfEdgeFace { SfEdgeVector a, b, unknown20, normal; } SfEdgeFace;
+    typedef struct SfEdgeFace { SfTransformVector4 a, b, unknown20, normal; } SfEdgeFace;
     typedef struct SfEdgeCollector { uint8_t pad00[36]; int32_t count; SfEdgeFace *faces[16]; } SfEdgeCollector;
-    typedef struct SfEdgePolygon { int32_t count; SfEdgeVector vertices[4]; int32_t nx, ny, nz, unknown50; } SfEdgePolygon;
+    typedef struct SfEdgePolygon { int32_t count; SfTransformVector4 vertices[4]; int32_t nx, ny, nz, unknown50; } SfEdgePolygon;
     extern uint8_t JoystickGobjShouldCollideWithEdges(void *object);
     extern void CollisionGobjAddFakeFace(uint8_t *, uint8_t *, uint8_t);
     SfEdgePolygon polygon;
-    SfEdgeVector a, b, normal, offset;
+    SfTransformVector4 a, b, normal, offset;
     SfEdgeFace **edges;
     int32_t i, count;
 

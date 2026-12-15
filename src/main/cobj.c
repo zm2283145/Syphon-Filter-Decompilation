@@ -39,14 +39,13 @@ int32_t iCollisionPhysicsGetKineticFrictionForce(int32_t * velocity, int32_t fri
 #ifdef SF_PS1_MATCHING
 void CobjContactNormalPush(void *physics, void **contacts, int32_t count, void *out)
 {
-    typedef struct SfCcV4 { int32_t x, y, z, pad; } SfCcV4;
     typedef struct SfCcV3 { int32_t x, y, z; } SfCcV3;
     typedef struct SfCcContact { uint8_t unknown_00[68]; SfCcV3 normal; } SfCcContact;
     typedef struct SfCcPhys { uint8_t unknown_00[36]; int32_t minNormalY; } SfCcPhys;
-    extern void sfCcModulus(SfCcV4 *v, int32_t *len) __asm__("EGSMath_VectorModulus");
+    extern void sfCcModulus(SfTransformVector4 *v, int32_t *len) __asm__("EGSMath_VectorModulus");
     extern int32_t sfCcMul(int32_t a, int32_t b) __asm__("EGSMathFIXMul");
-    SfCcV4 sum = { 0, 0, 0, 0 };
-    SfCcV4 push;
+    SfTransformVector4 sum = { 0, 0, 0, 0 };
+    SfTransformVector4 push;
     int32_t len;
     int32_t i;
     int32_t n = 0;
@@ -498,34 +497,23 @@ int32_t CobjInit(void)
    1 = rotated box, 2 = animated object, 3 = static model bounds. */
 int32_t CobjHandleHotBoxLosXZ(void *node_view, void *query_view, uint8_t *hit)
 {
-    typedef struct SfHbVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfHbVec;
-    typedef struct SfHbMtx {
-        int16_t m[3][3];
-        int16_t pad;
-        int32_t t[3];
-    } SfHbMtx;
     typedef struct SfHbBox {
-        SfHbVec lo;
-        SfHbVec hi;
+        SfTransformVector4 lo;
+        SfTransformVector4 hi;
     } SfHbBox;
     typedef struct SfHbSeg {
-        SfHbVec a;
-        SfHbVec b;
+        SfTransformVector4 a;
+        SfTransformVector4 b;
     } SfHbSeg;
     typedef struct SfHbRot {
         uint8_t pad00[4];
-        SfHbVec center;
-        SfHbMtx frame;
-        SfHbVec size;
+        SfTransformVector4 center;
+        SfGteMatrix frame;
+        SfTransformVector4 size;
     } SfHbRot;
     typedef struct SfHbModel {
         uint8_t pad00[12];
-        SfHbMtx *frame;
+        SfGteMatrix *frame;
         SfHbBox *bounds;
     } SfHbModel;
     typedef struct SfHbGobj {
@@ -543,7 +531,7 @@ int32_t CobjHandleHotBoxLosXZ(void *node_view, void *query_view, uint8_t *hit)
         void *ignore;
         int32_t unk10;
         SfHbSeg seg;
-        SfHbVec point;
+        SfTransformVector4 point;
         int32_t radius;
         int32_t unk48;
         int32_t margin;
@@ -553,11 +541,11 @@ int32_t CobjHandleHotBoxLosXZ(void *node_view, void *query_view, uint8_t *hit)
     extern int32_t EGSGeometry_GetIntersectRaySegment2UnrotBox(void *ray_view, int32_t *box_view, int32_t margin, uint8_t *hit, void *point_view, void *normal_view);
 #define node ((SfHbNode *)node_view)
 #define q ((SfHbQuery *)query_view)
-    SfHbVec point;
-    SfHbVec center;
-    SfHbVec d;
-    SfHbVec half;
-    SfHbVec v;
+    SfTransformVector4 point;
+    SfTransformVector4 center;
+    SfTransformVector4 d;
+    SfTransformVector4 half;
+    SfTransformVector4 v;
     int32_t radius;
     int32_t adx;
     int32_t adz;
@@ -647,12 +635,12 @@ int32_t CobjHandleHotBoxLosXZ(void *node_view, void *query_view, uint8_t *hit)
     }
     {
         SfHbSeg seg;
-        SfHbMtx inv;
+        SfGteMatrix inv;
         SfHbBox box;
-        SfHbVec at;
-        SfHbVec normal;
+        SfTransformVector4 at;
+        SfTransformVector4 normal;
         uint8_t aligned;
-        SfHbMtx *m;
+        SfGteMatrix *m;
 
         (void)&aligned;
         (void)&m;
@@ -756,7 +744,7 @@ int32_t CobjHandleHotBoxLosXZ(void *node_view, void *query_view, uint8_t *hit)
         }
         case 3: {
             int32_t swap;
-            SfHbVec c;
+            SfTransformVector4 c;
 
             box = *((SfHbModel *)node->obj)->bounds;
             swap = box.lo.y;
@@ -820,27 +808,19 @@ int32_t CobjHandleHotBoxXZ(uint8_t ** cobj, void * unused, uint8_t * out)
 #ifdef SF_PS1_MATCHING
 int32_t CobjHandleHotBox(void *node_view, void *query_view, uint8_t *hit)
 {
-    typedef struct SfHhVec {
-        int32_t vx, vy, vz, pad;
-    } SfHhVec;
-    typedef struct SfHhMtx {
-        int16_t m[3][3];
-        int16_t pad;
-        int32_t t[3];
-    } SfHhMtx;
     typedef struct SfHhBounds {
-        SfHhVec min;
-        SfHhVec max;
+        SfGteVector min;
+        SfGteVector max;
     } SfHhBounds;
     typedef struct SfHhRot {
         uint32_t flags;
-        SfHhVec center;
-        SfHhMtx mtx;
-        SfHhVec size;
+        SfGteVector center;
+        SfGteMatrix mtx;
+        SfGteVector size;
     } SfHhRot;
     typedef struct SfHhModel {
         uint8_t pad00[12];
-        SfHhMtx *frame;
+        SfGteMatrix *frame;
         SfHhBounds *bounds;
     } SfHhModel;
     typedef struct SfHhGobj {
@@ -858,7 +838,7 @@ int32_t CobjHandleHotBox(void *node_view, void *query_view, uint8_t *hit)
     typedef struct SfHhQuery {
         int32_t unk00;
         SfHhGobj *unk04;
-        SfHhVec point;
+        SfGteVector point;
         SfHhGobj *self;
         int32_t radius;
     } SfHhQuery;
@@ -989,7 +969,7 @@ int32_t CobjHandleHotBox(void *node_view, void *query_view, uint8_t *hit)
     }
 #define CobjHotBoxGetBox(nd, type, box) \
     { \
-        SfHhVec c; \
+        SfGteVector c; \
         int32_t t; \
         int32_t u; \
         switch (type) { \
@@ -1029,11 +1009,11 @@ int32_t CobjHandleHotBox(void *node_view, void *query_view, uint8_t *hit)
             break; \
         } \
     }
-    SfHhVec point;
-    SfHhVec center;
-    SfHhVec d;
-    SfHhVec half;
-    SfHhVec v;
+    SfGteVector point;
+    SfGteVector center;
+    SfGteVector d;
+    SfGteVector half;
+    SfGteVector v;
     int32_t radius;
     int32_t adx;
     int32_t ady;
@@ -1097,10 +1077,10 @@ int32_t CobjHandleHotBox(void *node_view, void *query_view, uint8_t *hit)
         return 1;
     }
     {
-        SfHhMtx mtx;
+        SfGteMatrix mtx;
         SfHhBounds box;
         uint8_t unrotated;
-        SfHhMtx *m;
+        SfGteMatrix *m;
 
         CobjHotBoxIsUnrotated(node, type, &unrotated);
         if (!unrotated) {
@@ -1615,16 +1595,14 @@ int32_t sub_80076380(uint8_t *animation)
 #ifdef SF_PS1_MATCHING
 void InitBxv2(void *bxvArg, void *modelArg, int32_t pad, uint8_t raise)
 {
-    typedef struct { int32_t vx, vy, vz, pad; } SfBxVec;
-    typedef struct { SfBxVec min; SfBxVec max; } SfBxBounds;
+    typedef struct { SfGteVector min; SfGteVector max; } SfBxBounds;
     typedef struct { int32_t vx, vy, vz; } SfBxSize;
-    typedef struct { int16_t vx, vy, vz, pad; } SfBxVert;
-    typedef struct { int32_t unk00; SfBxVert verts[8]; int32_t unk44; } SfBxBxv;
+    typedef struct { int32_t unk00; SfGteSVector verts[8]; int32_t unk44; } SfBxBxv;
 #define bxv ((SfBxBxv *)bxvArg)
 #define model ((SfBxBounds *)modelArg)
     SfBxBounds b;
     SfBxSize size;
-    SfBxVert *v = bxv->verts;
+    SfGteSVector *v = bxv->verts;
     int32_t small;
     uint8_t all;
     int32_t m;
@@ -1791,20 +1769,14 @@ void GTELOSFinish(void *query, uint8_t windows, uint8_t flags)
 /* 0x80076C58: GTELOSLoop (prototype MAP name; callers in this file still use the configured alias sub_80076C58). Sector line-of-sight walk: normalises the ray direction, nudges the origin back along it when an ignore object is set (not the 666 sentinel) and windows are off, picks the projection, points the LOS frame along the ray, records the end point and its view-space Z, then, when that Z is nonzero, visits the query sector and each sector in its level link list, tests each active terrain model's bounds against both ray ends or its rotated box, and draws the hit sector's LOS polygons before finishing on the scratchpad stack. gLevData, gTerrSectorCount and gTerrSector are reached absolutely (--absolute-externs). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void GTELOSLoop(void *query, uint8_t windows, uint8_t arg2)
 {
-    typedef struct SfGllVec {
-        int32_t x;
-        int32_t y;
-        int32_t z;
-        int32_t pad;
-    } SfGllVec;
     typedef struct SfGllQuery {
         int16_t sector;
         uint8_t pad002[158];
         void *ignore;
         int32_t flag;
         uint8_t pad0a8[4];
-        SfGllVec origin;
-        SfGllVec dir;
+        SfTransformVector4 origin;
+        SfTransformVector4 dir;
     } SfGllQuery;
     typedef struct SfGllRay {
         int32_t w[8];
@@ -1882,11 +1854,11 @@ void GTELOSLoop(void *query, uint8_t windows, uint8_t arg2)
     extern void EGSDisplayLOSSectorPolys(int32_t sector, uint8_t steep, uint8_t arg2);
     extern void GTELOSFinish(void *query, uint8_t windows, uint8_t flags);
 #define SF_GLL_QUERY ((SfGllQuery *)query)
-    SfGllVec normal;
+    SfTransformVector4 normal;
     uint8_t steep = 0;
     void *ignore;
     int32_t flag;
-    SfGllVec *origin;
+    SfTransformVector4 *origin;
     uint8_t *link;
     int32_t i;
     int32_t sector;
