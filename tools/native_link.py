@@ -399,6 +399,13 @@ def assemble_data(units, folder):
                 raise ValueError('Missing compiler label: ' + name)
             unit.path = folder / f'{key}.o'
             asm = f'.data\n.globl {name}\n' + body[body.index(label):]
+            if unit.bank == 'MAIN' and name == 'D_80102F48':
+                # GameCameraApplyMode reads angleMin and angleMax from
+                # thirteen 168-byte views. The signed limits are not imports.
+                asm, count = re.subn(r'(?m)^\s*\.word\s+D_80000001$', '\t.word -2147483647', asm)
+                if unit.size != 13 * 168 or count != 26:
+                    raise ValueError('Unexpected camera view declaration')
+                unit.numeric = {row * 168 + field: 0x80000001 for row in range(13) for field in (140, 144)}
             if name in ('D_80115A80', 'D_801156B0'):
                 # Both note-to-pitch tables begin with two unsigned halfwords.
                 asm, count = re.subn(r'(?m)^\s*\.word\s+D_800E8000$', '\t.half 32768,32782', asm)
@@ -662,6 +669,32 @@ def math_high_bit(name, content, offset):
     return False
 
 
+def state_sentinel(name, content, offset):
+    """Check consumers of signed floor limits, target reset flags and particle colors."""
+    def word(at):
+        return struct.unpack_from('<I', content, at)[0]
+
+    if name in ('TargetResetRecord', 'TargetInitGobj'):
+        site, store, instruction = ((0x10, 0x28, 0xac8200a8) if name == 'TargetResetRecord'
+                                    else (0x18c, 0x190, 0xae0200a8))
+        return offset == site and word(site) == 0x3c028000 and word(store) == instruction
+    if name == 'ParticleSmokeFade' and offset == 0x3c:
+        return struct.unpack_from('<III', content, offset) == (0x3c038000, 0x00431025, 0xae220000)
+    if (name, offset) in (('ParticleFireFade', 0x54), ('ParticleNPCFireFade', 0x94)):
+        return struct.unpack_from('<III', content, offset) == (0x3c028000, 0x02028025, 0xae300000)
+    if name == 'ParticleNPCFireFade' and offset == 0x5c:
+        return (word(offset) == 0x3c028000 and word(0x60) == 0x3442001f
+                and word(0x64) >> 26 == 2 and word(0x68) == 0xae220000)
+    if name == 'MovementGobjReset' and offset == 0x20c:
+        return word(offset) == 0x3c038000 and word(0x210) == 0x34630001 and word(0x238) == 0xae43012c
+    if name == 'MovementGobjInitCAS' and offset == 0x2dc:
+        return word(offset) == 0x3c038000 and word(0x2e8) == 0x34630001 and word(0x2ec) == 0xac430130
+    if name == 'InitPlayerCollision' and offset == 0xa8:
+        return (struct.unpack_from('<4I', content, offset) == (0x3c168000, 0x36d60001, 0x3c117fff, 0x3631ffff)
+                and all(word(at) == 0xafb60028 for at in (0xf8, 0x160, 0x1cc, 0x224)))
+    return False
+
+
 def inspect(unit, output):
     """Keep original relocations; remove only assembler tail alignment from private copies."""
     elf = read_elf(unit.path)
@@ -695,6 +728,11 @@ def inspect(unit, output):
     if section['type'] != 1 or section['name'] not in (('.text',) if unit.code else ('.data', '.sdata', '.rdata', '.rodata')):
         return 'unsupported storage'
     content = section['data']
+    if unit.name == 'D_80102F48' and unit.bank == 'MAIN':
+        if any(struct.unpack_from('<I', content, off)[0] != value or
+               struct.unpack_from('<I', content, off + 16)[0] != 0x7fffffff
+               for off, value in unit.numeric.items()):
+            raise ValueError('Unexpected paired camera limits')
     if not unit.size <= len(content) < unit.size + 16 or any(content[unit.size:]) or (
             not unit.code and len(content) != unit.size):
         return 'extent mismatch'
@@ -702,7 +740,7 @@ def inspect(unit, output):
     symbol = labels.get(unit.name)
     if (not symbol or symbol['value'] or (unit.code and (symbol['type'] != 2 or symbol['size'] != unit.size))):
         return 'provider label mismatch'
-    imports, relocated = set(), set()
+    imports, relocated, calls = set(), set(), {}
     for rel in sections:
         if unit.table and rel['name'] == '.rel.rodata':
             continue
@@ -719,6 +757,8 @@ def inspect(unit, output):
             word = struct.unpack_from('<I', content, offset)[0]
             if kind == 4:
                 addend = (word & 0x3ffffff) << 2
+                if not symbol['section'] and word == 0x0c000000:
+                    calls[offset] = symbol['name']
             elif kind == 2:
                 addend = word
             else:
@@ -762,6 +802,15 @@ def inspect(unit, output):
         if unit.code:
             opcode = word >> 26
             if word == 0x3c018000 and divide_guard(content, offset):
+                continue
+            if opcode == 15 and word & 0xffff == 0x8000 and state_sentinel(unit.name, content, offset):
+                continue
+            # CollisionGobjBasicInit's floor argument is -INT_MAX.
+            if (word == 0x3c058000 and (unit.name, offset) in (
+                    ('MovementGobjTeleport', 0x74), ('CollisionGobjInit', 0x30), ('PlayerInit', 0x2bc))
+                    and struct.unpack_from('<I', content, offset + 4)[0] == 0x34a50001
+                    and (calls.get(offset + 0x1c) == 'sf_iplinit_CollisionGobjBasicInit'
+                         if unit.name == 'PlayerInit' else calls.get(offset + 0x18) == 'CollisionGobjBasicInit')):
                 continue
             # Paired limits for the camera transition coordinates.
             if (unit.name == 'CameraSetMode' and offset == 0x60

@@ -186,6 +186,15 @@ def test_joystick_copy_does_not_claim_intermediate_configurations():
         list(joint.joystick_rows(u, raw, refs))
 
 
+def test_target_flag_requires_the_reset_field_not_a_pointer_load():
+    text = bytearray(0x30)
+    struct.pack_into('<I', text, 0x10, 0x3c028000)
+    struct.pack_into('<I', text, 0x28, 0xac8200a8)
+    assert joint.state_sentinel('TargetResetRecord', text, 0x10)
+    struct.pack_into('<I', text, 0x28, 0x8c4200a8)
+    assert not joint.state_sentinel('TargetResetRecord', text, 0x10)
+
+
 def test_math_sign_bit_requires_the_reviewed_branch_and_mask():
     text = bytearray(0xd0)
     struct.pack_into('<II', text, 0x70, 0x14400012, 0x3c028000)
