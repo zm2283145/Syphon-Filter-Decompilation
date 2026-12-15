@@ -43,11 +43,16 @@ The formatter rejects duplicate keys rather than silently discarding evidence
 and enforces the unchanged source-only 1 MiB per-file limit. Pretty-printing
 for inspection is safe, but committing an expanded copy can exhaust that limit.
 
-The regional consumer processes published US rounds, not speculative upstream
-source. After reviewing the current backlog it waits for the US owner to supply
-the next pinned published commit and affected-routine list. Source-only regional
-changes go back to that owner for one combined report freeze and publication;
-locally verified work is not reported as published before remote integration.
+The regional consumer reviews the full backlog of certified published US C,
+not speculative upstream source. The catch-up campaign pins public main and
+continues bounded rounds across Japan and all five PAL releases while useful
+work remains. Each new ledger row records its independent entry/caller
+reference, decoded regional bindings and complete first linked-C fingerprint.
+Existing matches and code denominators are retained; unmatched, variant,
+context-blocked and assembly-only entries receive no new C credit.
+Source-only batches go to the sole SF1 publisher for report freeze and main
+publication. Local verification is not GitHub synchronization, and regional
+backlog does not block US acceptance.
 
 The math-value follow-up consumes published US commit
 `4ed52200a344881e39772884cdb5360f4530dec7` and only its five48B FIX/INT
