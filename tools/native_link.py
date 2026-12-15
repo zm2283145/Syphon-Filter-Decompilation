@@ -681,6 +681,14 @@ def inspect(unit, output):
             else:
                 addend = struct.unpack_from('<h', content, offset)[0] << (16 if kind == 5 else 0)
             if not symbol['section']:
+                # GsGetLw pops stack[depth - 1] only while depth is positive.
+                if (unit.name == 'GsGetLw' and symbol['name'] == 'DSTACK' and kind == 6
+                        and addend == -4 and offset == 0x228
+                        and struct.unpack_from('<II', content, 0x21c) == (0x1a200020, 0x00111080)
+                        and struct.unpack_from('<III', content, 0x228) == (0x2463fffc, 0x00438021, 0x8e050000)
+                        and struct.unpack_from('<II', content, 0x294) == (0x2610fffc, 0x1e20ffe5)):
+                    addend = 0
+                    unit.widths['DSTACK', 0] = 128
                 if (unit.name == '_SpuSetAnyVoice' and symbol['name'] == '_spu_RQ' and kind == 6
                         and addend == -392 and spu_queue_index(content, offset)):
                     addend = 12

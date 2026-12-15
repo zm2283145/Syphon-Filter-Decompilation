@@ -183,6 +183,26 @@ def test_math_sign_bit_requires_the_reviewed_branch_and_mask():
     assert not joint.math_high_bit('__gtdf2', text, 0x74)
 
 
+def test_stream_common_requires_read_write_and_unique_matching_declaration(tmp_path):
+    obj = Obj()
+    obj.sections[1] = Section(1, '.bss', 0, 4)
+    obj.xdefs[7] = ('StRingBase', 1, None)
+    obj.common_sizes[7] = 4
+    archives = {tmp_path / 'LIBCD.LIB': [Module('CDROM', [], obj)]}
+    addr = 0x8013c640
+    refs = {'StRingBase': [(addr, 0, 4, 0), (addr, 8, 12, 0)], 'StEmu_Idx': []}
+    key = ('LIBCD.LIB', 'C_011')
+    raw = bytearray(struct.pack('<4I', 0x3c018014, 0xac23c640, 0x3c048014, 0x8c84c640))
+    consumer = ':'.join(key)
+    sites = {'StRingBase': {addr: {consumer: (0, 4, 0)}}}
+    external = {name: (consumer, decl, a, r) for name, decl, a, r in native_sdk.external_common(key, raw, refs)}
+    assert list(native_sdk.storage_proofs(archives, sites, external))[0][:3] == ('StRingBase', addr, 4)
+    obj.common_sizes[7] = 8
+    assert not list(native_sdk.storage_proofs(archives, sites, external))
+    raw[15] = 0xac
+    assert not list(native_sdk.external_common(key, raw, refs))
+
+
 def test_local_word_rejects_a_partial_access_or_mismatched_size():
     obj = Obj()
     obj.sections[1] = Section(1, '.bss', 0, 4)

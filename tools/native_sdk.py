@@ -306,7 +306,35 @@ def storage_references(obj, text, raw):
         yield name, address - delta, hi, lo, delta
 
 
-def storage_proofs(archives, sites):
+def external_common(key, raw, references):
+    """Corroborate single-consumer COMMONs with the actual reads and writes."""
+    if key == ('LIBCD.LIB', 'C_011'):
+        for name, addr in [('StRingBase', 0x8013c640), ('StEmu_Idx', 0x80131214)]:
+            refs = references[name]
+            if (all(a == addr and not delta and lo == hi + 4 for a, hi, lo, delta in refs)
+                    and {struct.unpack_from('<I', raw, lo)[0] >> 26 for _, _, lo, _ in refs} == {35, 43}):
+                yield name, ('LIBCD.LIB', 'CDROM', 4), addr, refs
+    elif key == ('LIBGS.LIB', 'GS_132'):
+        # GsSetView2 fills GsWSMATRIX then copies all eight words to the original.
+        for name, addr, hi, base, stores in [
+                ('GsWSMATRIX', 0x80130cd8, 8, 17, (0xd0, 0xd4, 0xd8, 0xdc, 0xf0, 0xf4, 0xf8, 0xfc)),
+                ('GsWSMATRIX_ORG', 0x8012c9c8, 0x100, 5, (0x114, 0x118, 0x11c, 0x12c, 0x130, 0x134, 0x140, 0x144))]:
+            refs = references[name]
+            if (refs == [(addr, hi, hi + 4, 0)]
+                    and struct.unpack_from('<I', raw, hi + 4)[0] >> 16 == 0x2400 | base << 5 | base
+                    and all(struct.unpack_from('<I', raw, off)[0] & 0xffe0ffff == 0xac000000 | base << 21 | i * 4
+                            for i, off in enumerate(stores))):
+                yield name, ('LIBGS.LIB', 'GS_123', 32), addr, refs
+    elif key == ('LIBGS.LIB', 'GS_133'):
+        refs = references['DSTACK']
+        addr = 0x8013b840
+        if (refs == [(addr, 0x1c, 0x20, 0), (addr, 0x104, 0x108, 0)]
+                and struct.unpack_from('<III', raw, 0x30) == (0x00111080, 0x00461021, 0xac470000)
+                and struct.unpack_from('<I', raw, 0x108)[0] == 0x8c42b840):
+            yield 'DSTACK', ('LIBGS.LIB', 'MATRIX', 128), addr, refs
+
+
+def storage_proofs(archives, sites, external=None):
     """Require a real archive definition and agreement across distinct modules."""
     definitions = defaultdict(list)
     for path, modules in archives.items():
@@ -322,14 +350,20 @@ def storage_proofs(archives, sites):
         if len(locations) != 1 or len(definitions[name]) != 1:
             continue
         addr, witnesses = next(iter(locations.items()))
-        if len(witnesses) < 2:
-            continue
         library, module, size = definitions[name][0]
+        if len(witnesses) < 2:
+            if not external or name not in external:
+                continue
+            consumer, declaration, expected, refs = external[name]
+            if declaration != definitions[name][0] or addr != expected or set(witnesses) != {consumer}:
+                continue
+            witnesses = {consumer: refs}
         yield name, addr, size, dict(provider=f'{library}:{module}', symbol=name, consumers=witnesses)
 
 
 def assemble_sdk(units, folder, targets):
     groups = defaultdict(list)
+    external = {}
     for key, unit in enumerate(units):
         if unit.row.get('library'):
             groups[unit.row['library'], unit.row['module']].append((key, unit))
@@ -377,8 +411,7 @@ def assemble_sdk(units, folder, targets):
                     local[name].append((addr, hi, lo, delta))
                 else:
                     sites[name][addr].setdefault(f'{library}:{module}', (hi, lo, delta))
-                    if name in LOCAL_COMMON.get(key, {}):
-                        common[name].append((addr, hi, lo, delta))
+                    common[name].append((addr, hi, lo, delta))
                     if name in LOCAL_WORDS.get(key, {}):
                         ref = (addr, hi, lo, delta)
                         local_word(obj, raw, name, ref, LOCAL_WORDS[key][name])
@@ -388,7 +421,10 @@ def assemble_sdk(units, folder, targets):
                         if addr != 0x801151e8:
                             raise ValueError('Wrong SPU zero buffer reference')
                         zero_buffer(units, targets, archives, group)
-            for name, refs in common.items():
+            for name, declaration, addr, refs in external_common(key, raw, common):
+                external[name] = f'{library}:{module}', declaration, addr, refs
+            for name in LOCAL_COMMON.get(key, {}):
+                refs = common[name]
                 address, size, fields = LOCAL_COMMON[key][name]
                 num, = (i for i, (n, sid, off) in obj.xdefs.items()
                         if n == name and obj.sections[sid].name == '.bss' and off is None)
@@ -468,4 +504,4 @@ def assemble_sdk(units, folder, targets):
             assemble_text(folder, index, unit, *result)
     primary = {p: mods for p, mods in archives.items() if p.parent == Path(os.environ['SF_PSYQ_LIB'])}
     numeric_audio(units, targets, primary)
-    return excluded, peers, allocations + list(storage_proofs(primary, sites))
+    return excluded, peers, allocations + list(storage_proofs(primary, sites, external))
