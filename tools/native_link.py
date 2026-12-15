@@ -155,6 +155,10 @@ ARRAY_LOOPS = {
     # ParticleInit walks backwards from 159*104, storing state at +36;
     # ParticlePoolAllocate independently walks 160 records at that stride.
     'ParticleInit': [('SfParticlePool', 0x16c, 0x174, 36, 0x154, 16536, 160, 104)],
+    # Each default loader copies nine full bindings. Extra slots are only
+    # partially cleared; do not infer any other rows from the mode index.
+    'JoystickLoadConfig2Defaults': [('mJoyBtnInfo', 0x14, 0x18, 768, 0x70, 9, 9, 24)],
+    'JoystickLoadConfig6Defaults': [('mJoyBtnInfo', 0x14, 0x18, 2304, 0x70, 9, 9, 24)],
 }
 
 
@@ -172,11 +176,29 @@ def observed_storage(unit, raw, gp):
             counter, = struct.unpack_from('<I', raw, limit)
             base = address_pair(high, low) - delta
             start = base + (4 if unit.name == 'SysFlushMsgQueue' else 0)
+            if name == 'mJoyBtnInfo':
+                start += delta
             if (relocations.get(hi) != (name, 5) or relocations.get(lo) != (name, 6)
                     or high >> 26 != 15 or signed_low(counter) != bound or base != unit.bindings[name]
                     or not BSS_START <= start <= BSS_END - count * stride):
                 raise ValueError('Unexpected indexed storage witness: ' + name)
             yield start, count * stride, (unit.bank, unit.name, lo, name)
+        if unit.name in ('JoystickCopyConfig0To1', 'JoystickCopyConfig0To3', 'JoystickCopyConfig0To7'):
+            yield from joystick_rows(unit, raw, relocations)
+        if unit.name == 'GameCameraInit':
+            # Each embedded frame starts with eight word stores. Neither
+            # copy establishes the extent of the entire control block.
+            name = 'sf_game_camera_control'
+            stores = (20, 24, 28, 44, 48, 52, 64, 68)
+            for site, delta in [(0x120, 16), (0x170, 52)]:
+                hi, lo = struct.unpack_from('<II', raw, site)
+                start = address_pair(hi, lo)
+                if (relocations.get(site) != (name, 5) or relocations.get(site + 4) != (name, 6)
+                        or hi != 0x3c068012 or lo >> 16 != 0x24c6 or start != unit.bindings[name] + delta
+                        or any(struct.unpack_from('<I', raw, site + off)[0] & 0xffe0ffff != 0xacc00000 + i * 4
+                               for i, off in enumerate(stores))):
+                    raise ValueError('Unexpected camera frame initialization')
+                yield start, 32, (unit.bank, unit.name, site + 4, name)
     for off, (name, kind) in relocations.items():
         base = unit.bindings.get(name)
         if not base or not BSS_START <= base < BSS_END or kind not in (6, 7):
@@ -208,6 +230,27 @@ def observed_storage(unit, raw, gp):
                 addr += signed_low(access)
         if width and addr % width == 0 and BSS_START <= addr <= BSS_END - width:
             yield addr, width, (unit.bank, unit.name, off, name)
+
+
+def joystick_rows(unit, raw, relocations):
+    """A 16-iteration copy witnesses the source and destination, not the gap."""
+    name = 'mJoyBtnInfo'
+    row = int(unit.name[-1])
+    hi, lo = struct.unpack_from('<II', raw, 4)
+    dest = address_pair(hi, lo)
+    source = dest - row * 384
+    if (relocations.get(4) != (name, 5) or relocations.get(8) != (name, 6)
+            or hi != 0x3c028013 or lo >> 16 != 0x2442 or source != unit.bindings[name]
+            or not BSS_START <= source < dest <= BSS_END - 384
+            or struct.unpack_from('<II', raw, 12) != (0x00403021, 0x24c80000 - row * 384)
+            or struct.unpack_from('<12I', raw, 0x14) != (
+                0x8ce20000, 0x8ce30004, 0x8ce40008, 0x8ce5000c, 0xacc20000, 0xacc30004,
+                0xacc40008, 0xacc5000c, 0x8ce20010, 0x8ce30014, 0xacc20010, 0xacc30014)
+            or struct.unpack_from('<5I', raw, 0x44) != (0x24c60018, 0x25080001, 0x29020010,
+                                                        0x1440fff0, 0x24e70018)):
+        raise ValueError('Unexpected joystick binding copy')
+    for addr in (source, dest):
+        yield addr, 384, (unit.bank, unit.name, 8, name)
 
 
 def camera_word(targets, gp):
@@ -719,6 +762,12 @@ def inspect(unit, output):
         if unit.code:
             opcode = word >> 26
             if word == 0x3c018000 and divide_guard(content, offset):
+                continue
+            # Paired limits for the camera transition coordinates.
+            if (unit.name == 'CameraSetMode' and offset == 0x60
+                    and struct.unpack_from('<5I', content, offset) ==
+                    (0x3c138000, 0x0000b021, 0x36730001, 0x3c127fff, 0x3652ffff)
+                    and struct.unpack_from('<II', content, 0xe8) == (0xae1300bc, 0xae13009c)):
                 continue
             if (opcode == 15 and word & 0xffff == 0x8000 and unit.row.get('library') == 'LIBMATH.LIB'
                     and math_high_bit(unit.name, content, offset)):

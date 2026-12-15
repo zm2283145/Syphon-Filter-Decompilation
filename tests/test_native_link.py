@@ -170,6 +170,22 @@ def test_spu_queue_requires_both_halfword_indices():
     assert joint.spu_queue_index(text, 0xa0)
 
 
+def test_joystick_copy_does_not_claim_intermediate_configurations():
+    base = 0x80128e90
+    u = unit('JoystickCopyConfig0To7', 0x800349f8, mJoyBtnInfo=base)
+    refs = {4: ('mJoyBtnInfo', 5), 8: ('mJoyBtnInfo', 6)}
+    words = [0, 0x3c028013, 0x24429910, 0x00403021, 0x24c7f580]
+    for start, count in [(0, 4), (16, 2)]:
+        for op in (0x8ce20000, 0xacc20000):
+            words.extend(op + start + i * 0x10004 for i in range(count))
+    words.extend([0x24c60018, 0x25080001, 0x29020010, 0x1440fff0, 0x24e70018])
+    raw = bytearray(struct.pack('<22I', *words))
+    assert [p[:2] for p in joint.joystick_rows(u, raw, refs)] == [(base, 384), (base + 2688, 384)]
+    raw[0x10] += 4
+    with pytest.raises(ValueError, match='joystick'):
+        list(joint.joystick_rows(u, raw, refs))
+
+
 def test_math_sign_bit_requires_the_reviewed_branch_and_mask():
     text = bytearray(0xd0)
     struct.pack_into('<II', text, 0x70, 0x14400012, 0x3c028000)
