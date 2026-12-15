@@ -213,13 +213,26 @@ def camera_word(targets, gp):
     return addr, ('MAIN', name, 0x70, 'gCamera')
 
 
-def add_storage(units, targets, folder, gp):
+def add_storage(units, targets, folder, gp, sdk):
     # Merge overlapping views, not gaps. A witnessed field is not evidence for
     # the rest of its containing structure or for initialized data credit.
     camera, witness = camera_word(targets, gp)
     spans = {(camera, 4): witness}
+    sdk_bindings = {}
+    for name, addr, size, proof in sdk:
+        if size is not None:
+            if size <= 0 or not BSS_START <= addr <= BSS_END - size:
+                raise ValueError('SDK COMMON outside startup clear: ' + name)
+            spans[addr, size] = proof
+        elif not any(not u.code and u.bank == 'MAIN' and u.start <= addr < u.start + u.size for u in units):
+            continue
+        sdk_bindings[name] = addr
     for unit in units:
-        if unit.code and not unit.row.get('library'):
+        if unit.row.get('library'):
+            if any(unit.bindings.get(n, a) != a for n, a in sdk_bindings.items()):
+                raise ValueError('Conflicting SDK storage binding')
+            unit.bindings = {**unit.bindings, **sdk_bindings}
+        elif unit.code:
             for addr, size, proof in observed_storage(unit, targets[unit.bank, unit.name], gp):
                 spans.setdefault((addr, size), proof)
     end = 0
@@ -613,8 +626,8 @@ def joint_link(config, build, units, targets, scopes):
     assemble_data(units, folder)
     symbolic_assembly(units, folder)
     pool_literals(units, folder, targets)
-    add_storage(units, targets, folder, integer(config['global_pointer']))
-    excluded, peers = assemble_sdk(units, folder)
+    excluded, peers, sdk = assemble_sdk(units, folder, targets)
+    add_storage(units, targets, folder, integer(config['global_pointer']), sdk)
     imports, report = {}, {}
     for key, unit in enumerate(units):
         if key in excluded:

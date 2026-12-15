@@ -7,7 +7,7 @@ import pytest
 import matching
 import native_link as joint
 import native_sdk
-from psyq_lib import Obj, Section
+from psyq_lib import Module, Obj, Section, parse_obj
 
 
 def unit(name, addr, code=True, **bindings):
@@ -38,6 +38,36 @@ def test_sdk_missing_peer_prunes_whole_section_and_callers():
     caller, entry = unit('caller', 0x1000), unit('entry', 0x2000)
     entry.peers = {1, 2}
     assert not joint.close({0: caller, 1: entry}, {0: {('entry', 4, 0)}, 1: set()})[0]
+
+
+def test_sdk_common_requires_consensus_and_real_allocation(tmp_path):
+    obj = parse_obj(b'LNK\x02' + struct.pack('<BHHIB', 48, 7, 1, 26, 5) + b'field\0')
+    assert obj.xdefs[7] == ('field', 1, None)
+    obj.sections[1] = Section(1, '.bss', 0, 4)
+    archives = {tmp_path / 'TEST.LIB': [Module('alloc', [], obj)]}
+    sites = {'field': {0x80130000: {'one': (0, 4, 0)}}}
+    assert not list(native_sdk.storage_proofs(archives, sites))
+    sites['field'][0x80130000]['two'] = (16, 20, 4)
+    assert list(native_sdk.storage_proofs(archives, sites))[0][:3] == ('field', 0x80130000, 26)
+    assert not list(native_sdk.storage_proofs({}, sites))
+    assert not list(native_sdk.storage_proofs({tmp_path / 'TEST.LIB': [Module('a', [], obj),
+                                                                       Module('b', [], obj)]}, sites))
+    sites['field'][0x80130004] = {'three': (0, 4, 0)}
+    assert not list(native_sdk.storage_proofs(archives, sites))
+
+
+def test_sdk_common_displacement_and_wrong_opcode():
+    obj = Obj()
+    obj.xrefs[1] = 'record'
+    text = Section(1, '.text', 0, 4)
+    expr = (('op', 0x2c), ('const', 20), ('sym', 1))
+    text.patches = [(0, 0x52, expr), (4, 0x54, expr)]
+    text.data = struct.pack('<II', 0x3c020000, 0x84430014)
+    raw = struct.pack('<II', 0x3c028013, 0x8443fffc)
+    assert list(native_sdk.storage_references(obj, text, raw)) == [('record', 0x8012ffe8, 0, 4, 20)]
+    assert not list(native_sdk.storage_references(obj, text, struct.pack('<II', 0x3c038013, 0x8443fffc)))
+    with pytest.raises(ValueError, match='differs from archive'):
+        list(native_sdk.storage_references(obj, text, struct.pack('<II', 0x3c028013, 0x8444fffc)))
 
 
 def test_signed_divide_guard_does_not_exempt_other_lui_instructions():

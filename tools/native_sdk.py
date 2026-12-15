@@ -93,12 +93,60 @@ def assemble_text(folder, index, unit, payload, relocs):
                    cwd=folder, input=('\n'.join(asm) + '\n').encode(), check=True)
 
 
-def assemble_sdk(units, folder):
+def storage_references(obj, text, raw):
+    """Undo the LNK field displacement before comparing independent references."""
+    patches = sorted(text.patches)
+    for (hi, kind, expr), (lo, other, second) in zip(patches, patches[1:]):
+        if (kind, other) != (0x52, 0x54) or expr != second:
+            continue
+        delta = 0
+        if expr[0] == ('op', 0x2c) and expr[1][0] == 'const':
+            delta, expr = expr[1][1], expr[2]
+        if expr[0] != 'sym' or delta >= 0x8000:
+            continue
+        name = obj.xrefs.get(expr[1])
+        if name is None:
+            name = obj.xdefs[expr[1]][0]
+        upper, lower = (struct.unpack_from('<I', raw, p)[0] for p in (hi, lo))
+        base = lower >> 21 & 31
+        if not base or upper >> 16 != (0x3c00 | base) or lower >> 26 not in (9, 32, 33, 35, 36, 37, 40, 41, 43):
+            continue
+        if any((struct.unpack_from('<I', text.data, p)[0] ^ w) & 0xffff0000
+               for p, w in ((hi, upper), (lo, lower))):
+            raise ValueError('SDK storage reference differs from archive: ' + name)
+        address = ((upper & 0xffff) << 16) + (lower & 0x7fff) - (lower & 0x8000)
+        yield name, address - delta, hi, lo, delta
+
+
+def storage_proofs(archives, sites):
+    """Require a real archive definition and agreement across distinct modules."""
+    definitions = defaultdict(list)
+    for path, modules in archives.items():
+        for module in modules:
+            obj = module.obj
+            for num, (name, sid, off) in obj.xdefs.items():
+                section = obj.sections[sid]
+                if section.name in ('.bss', '.sbss') and num in obj.common_sizes:
+                    definitions[name].append((path.name, module.name, obj.common_sizes[num]))
+                elif section.name in ('.sdata', '.data', '.rdata') and off is not None and off < len(section.data):
+                    definitions[name].append((path.name, module.name, None))
+    for name, locations in sites.items():
+        if len(locations) != 1 or len(definitions[name]) != 1:
+            continue
+        addr, witnesses = next(iter(locations.items()))
+        if len(witnesses) < 2:
+            continue
+        library, module, size = definitions[name][0]
+        yield name, addr, size, dict(provider=f'{library}:{module}', symbol=name, consumers=witnesses)
+
+
+def assemble_sdk(units, folder, targets):
     groups = defaultdict(list)
     for key, unit in enumerate(units):
         if unit.row.get('library'):
             groups[unit.row['library'], unit.row['module']].append((key, unit))
     archives, excluded, peers = {}, {}, {}
+    sites = defaultdict(lambda: defaultdict(dict))
     for key, members in groups.items():
         library, module = key
         directory = Path(os.environ['SF_PSYQ_LIB'])
@@ -124,6 +172,10 @@ def assemble_sdk(units, folder):
             cursor += unit.size
         if cursor != len(text.data) or any(not 0 <= p < cursor for p, _, _ in text.patches):
             raise ValueError('Incomplete SDK text: ' + module)
+        if key != CDREAD_44:
+            raw = b''.join(targets[u.bank, u.name] for u in group)
+            for name, addr, hi, lo, delta in storage_references(obj, text, raw):
+                sites[name][addr].setdefault(f'{library}:{module}', (hi, lo, delta))
         for index, unit in members:
             # Inventory cuts can share branches or fall through to a peer.
             # Retain the complete archive section or none of it.
@@ -133,4 +185,5 @@ def assemble_sdk(units, folder):
                 excluded[index] = 'unsupported SDK relocation'
                 continue
             assemble_text(folder, index, unit, *result)
-    return excluded, peers
+    primary = {p: mods for p, mods in archives.items() if p.parent == Path(os.environ['SF_PSYQ_LIB'])}
+    return excluded, peers, list(storage_proofs(primary, sites))

@@ -12,6 +12,7 @@ class Section:
 class Obj:
     def __init__(self):
         self.sections = {}; self.xdefs = {}; self.xrefs = {}; self.locals = []; self.files = {}
+        self.common_sizes = {}
 
 class Module:
     def __init__(self, name, exports, obj):
@@ -78,6 +79,7 @@ def parse_obj(d):
             p += 1
         elif r == 48:
             num, sec, size = struct.unpack_from('<HHI', d, p); n = d[p + 8]
+            o.common_sizes[num] = size
             o.xdefs[num] = (d[p + 9:p + 9 + n].decode('latin-1'), sec, None); p += 9 + n
         else:
             raise ValueError(f'unknown record {r:#x} at {p - 1:#x}')
