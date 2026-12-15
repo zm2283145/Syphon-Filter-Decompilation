@@ -250,6 +250,17 @@ def add_storage(units, targets, folder, gp, sdk):
         units.append(Unit('MAIN', row, path, False, {}, storage=True))
 
 
+def share_data_bindings(group):
+    """Symbol declarations belong to the translation unit, not its first label."""
+    bindings = {}
+    for unit in group:
+        for name, addr in unit.bindings.items():
+            if bindings.setdefault(name, addr) != addr:
+                raise ValueError('Conflicting native data binding: ' + name)
+    for unit in group:
+        unit.bindings = bindings.copy()
+
+
 def assemble_data(units, folder):
     """Separate cc1 label blocks so an unresolved table cannot hide its neighbors."""
     groups = defaultdict(dict)
@@ -257,6 +268,7 @@ def assemble_data(units, folder):
         if not unit.code:
             groups[unit.path][unit.name] = key
     for path, names in groups.items():
+        share_data_bindings([units[k] for k in names.values()])
         text = path.read_text()
         blocks = re.split(r'(?m)^\s*\.globl\s+(\w+)\s*$', text)[1:]
         if len(blocks) != 2 * len(names) or set(blocks[::2]) != names.keys():
@@ -470,6 +482,15 @@ def inspect(unit, output):
             opcode = word >> 26
             if word == 0x3c018000 and divide_guard(content, offset):
                 continue
+            # DMA compares the masked interrupt flags; GPU packs bit 31 with RGB.
+            if (unit.name == 'startIntrDMA' and offset == 0x140
+                    and struct.unpack_from('<4I', content, offset - 8) ==
+                    (0x3c03ff00, 0x00431024, 0x3c038000, 0x10430006)):
+                continue
+            if (unit.name == 'ClearImage2' and offset == 0x4c
+                    and struct.unpack_from('<5I', content, offset - 8) ==
+                    (0x321000ff, 0x00108200, 0x3c028000, 0x02028025, 0x02308825)):
+                continue
             # The numerator is 2^31, consumed by DIVU before MFLO replaces t3.
             if (unit.name == 'EGSMathFIXDiv' and offset == 0x50 and word == 0x3c0b8000
                     and struct.unpack_from('<I', content, offset + 4)[0] == 0x0165001b):
@@ -571,8 +592,24 @@ def check_map(text, units, keys):
         raise ValueError('Link map provider or extent mismatch')
 
 
-def link(folder, bank, units, imports, targets, gp):
+def select_providers(units, imports):
+    """Prefer a closed compiler switch table over a second data view of its words."""
     keys, aliases, missing = close(units, imports)
+    tables = {k: (integer(units[k].table['address']), units[k].table['size'])
+              for k in keys if units[k].table}
+    duplicates = {k for k in keys if not units[k].code and not units[k].storage
+                  and any(units[k].start < addr + size and addr < units[k].start + units[k].size
+                          for addr, size in tables.values())}
+    if duplicates:
+        keys, aliases, missing = close({k: u for k, u in units.items() if k not in duplicates}, imports)
+        if not tables.keys() <= set(keys):
+            raise ValueError('Switch table depends on overlapping data')
+        missing.update(dict.fromkeys(duplicates, 'overlapping compiler table'))
+    return keys, aliases, missing
+
+
+def link(folder, bank, units, imports, targets, gp):
+    keys, aliases, missing = select_providers(units, imports)
     if len(keys) < 2:
         raise ValueError('No joint link for ' + bank)
     lines = [f'_gp = {gp};', 'SECTIONS {']

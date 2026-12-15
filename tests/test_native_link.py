@@ -22,6 +22,28 @@ def test_closed_cycle_lost_when_an_import_has_no_provider():
     assert joint.close(units, imports) == ([], {}, {0: 'callee', 1: 'unknown'})
 
 
+def test_split_data_bindings_still_require_a_provider():
+    a = unit('a', 0x1000, False, callback=0x2004)
+    b = unit('b', 0x1008, False)
+    joint.share_data_bindings([a, b])
+    imports = {0: {('callback', 2, 0)}, 1: set()}
+    assert not joint.close({0: b}, imports)[0]
+    assert joint.close({0: b, 1: unit('fn', 0x2000)}, imports)[0] == [0, 1]
+    b.bindings['callback'] = 0x2000
+    with pytest.raises(ValueError, match='Conflicting native data'):
+        joint.share_data_bindings([a, b])
+
+
+def test_overlapping_data_view_cannot_double_count_a_closed_table():
+    fn = unit('fn', 0x1000)
+    fn.table = dict(address=0x2000, size=4)
+    units = {0: fn, 1: unit('view', 0x2000, False), 2: unit('reader', 0x3000)}
+    imports = {0: set(), 1: set(), 2: {('view', 6, 4)}}
+    assert joint.select_providers(units, imports)[0] == [0]
+    imports[0].add(('unknown', 4, 0))
+    assert joint.select_providers(units, imports)[0] == [1, 2]
+
+
 def test_sdk_relocation_uses_section_partition_not_retail_operand():
     first, second = unit('first', 0x1000), unit('second', 0x1008)
     text = Section(1, '.text', 0, 4)
@@ -41,14 +63,22 @@ def test_private_sdk_table_requires_contiguous_native_owners_and_real_text():
     table.data = bytes(12)
     table.patches = [(8, 0x10, (('op', 0x2c), ('const', 4), ('secbase', 1)))]
     code = unit('routine', 0x80010000)
+    code.row.update(library='TEST.LIB', module='TEST')
+    obj = Obj()
+    obj.sections = {1: text, 2: table}
     units = [code, unit('a', 0x2000, False), unit('b', 0x2008, False)]
     targets = {('MAIN', 'a'): bytes(8), ('MAIN', 'b'): struct.pack('<II', code.start + 4, 0)}
-    assert native_sdk.private_section(table, text, [code], units[:2], targets, 0x2000) is None
-    assert native_sdk.private_section(table, text, [code], units, targets, 0x2000) == {1, 2}
+    assert native_sdk.private_section(table, text, [code], units[:2], targets, 0x2000, obj) is None
+    assert native_sdk.private_section(table, text, [code], units, targets, 0x2000, obj) == {1, 2}
     assert units[2].bindings == {'D_80010004': code.start + 4}
     targets['MAIN', 'b'] = bytes(8)
     with pytest.raises(ValueError, match='placement mismatch'):
-        native_sdk.private_section(table, text, [code], units, targets, 0x2000)
+        native_sdk.private_section(table, text, [code], units, targets, 0x2000, obj)
+    table.patches = [(0, 16, ('secbase', 2)), (4, 16, ('sym', 3))]
+    obj.xrefs[3] = 'routine'
+    targets['MAIN', 'a'] = struct.pack('<II', 0x2000, code.start)
+    assert native_sdk.private_section(table, text, [code], units[1:], targets, 0x2000, obj) is None
+    assert native_sdk.private_section(table, text, [code], units, targets, 0x2000, obj) == {1, 2}
 
 
 def test_sdk_missing_peer_prunes_whole_section_and_callers():

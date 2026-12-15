@@ -29,6 +29,9 @@ PRIVATE_DATA = {
     ('LIBSND', 'VM_N2P'): 0x80115a68, ('LIBSND', 'VS_VTBP'): 0x80115b88,
     ('LIBSPU', 'SPU'): 0x801150f8, ('LIBSPU', 'S_INI'): 0x80115158,
     ('LIBSPU', 'S_N2P'): 0x80115698,
+    # LIBCD BIOS has two differing unrelocated words at .data+0; omit it.
+    ('LIBETC', 'INTR'): 0x8010e258,
+    ('LIBGPU', 'SYS'): 0x8010f3c8, ('LIBPAD', 'PADIF'): 0x80115c28,
 }
 PRIVATE_RDATA = {
     ('LIBC', 'SPRINTF'): 0x80013ddc, ('LIBCD', 'SYS'): 0x80013edc,
@@ -38,6 +41,8 @@ PRIVATE_RDATA = {
     ('LIBPAD', 'PADENTRY'): 0x8001455c, ('LIBSND', 'SSTICK'): 0x800144fc,
     ('LIBSPU', 'SPU'): 0x800143ac, ('LIBSPU', 'S_SCA'): 0x800144bc,
     ('LIBSPU', 'S_SVA'): 0x8001451c,
+    ('LIBCD', 'BIOS'): 0x80013eec,
+    ('LIBETC', 'VSYNC'): 0x800139fc, ('LIBCD', 'EVENT'): 0x80013ebc,
 }
 PRIVATE_BSS = {
     ('LIBAPI', 'PATCH'): 0x80127c88, ('LIBAPI', 'FIRST'): 0x80127c48,
@@ -50,18 +55,40 @@ PRIVATE_BSS = {
 }
 
 
-def private_section(section, text, group, units, targets, base):
-    """Require the whole section, including every independently resolved switch entry."""
+def private_section(section, text, group, units, targets, base, obj):
+    """Resolve pointer words from archive expressions, then require all native owners."""
     expected = bytearray(section.data)
     entries = {}
+    key = (Path(group[0].row['library']).stem, group[0].row['module'])
     for pos, kind, expr in section.patches:
-        if (kind != 0x10 or pos % 4 or not 0 <= pos <= len(expected) - 4
-                or expr[0] != ('op', 0x2c) or expr[1][0] != 'const' or expr[2] != ('secbase', text.id)):
+        if kind != 0x10 or pos % 4 or not 0 <= pos <= len(expected) - 4 or pos in entries:
             return None
-        offset = expr[1][1]
-        if offset % 4 or not 0 <= offset < len(text.data) or pos in entries:
+        offset = 0
+        if expr[0] == ('op', 0x2c) and expr[1][0] == 'const':
+            offset, expr = expr[1][1], expr[2]
+        if expr[0] == 'secbase':
+            target = obj.sections[expr[1]]
+            if target.id == text.id:
+                address = group[0].start
+            elif target.id == section.id:
+                address = base
+            elif target.name == '.rdata':
+                address = PRIVATE_RDATA.get(key)
+            elif target.name == '.bss':
+                address = PRIVATE_BSS.get(key)
+            else:
+                return None
+            if address is None or (target.id == text.id and offset % 4) or not 0 <= offset < (len(target.data) or target.bss):
+                return None
+            entries[pos] = address + offset
+        elif expr[0] == 'sym' and not offset:
+            name = obj.xrefs.get(expr[1])
+            providers = [u for u in units if u.bank == 'MAIN' and u.code and u.name == name]
+            if len(providers) != 1:
+                return None
+            entries[pos] = providers[0].start
+        else:
             return None
-        entries[pos] = group[0].start + offset
         struct.pack_into('<I', expected, pos, entries[pos])
     owners = sorted((u.start, i) for i, u in enumerate(units) if not u.code and u.bank == 'MAIN'
                     and u.start < base + len(expected) and u.start + u.size > base)
@@ -251,11 +278,24 @@ def assemble_sdk(units, folder, targets):
         if key != CDREAD_44:
             raw = b''.join(targets[u.bank, u.name] for u in group)
             local = defaultdict(list)
+            queue = []
             for name, addr, hi, lo, delta in storage_references(obj, text, raw):
                 if isinstance(name, int):
                     local[name].append((addr, hi, lo, delta))
                 else:
                     sites[name][addr].setdefault(f'{library}:{module}', (hi, lo, delta))
+                    if key == ('LIBGPU.LIB', 'SYS') and name == '_que':
+                        queue.append((addr, hi, lo, delta))
+            # The private queue has only one consumer module. Require its
+            # own COMMON declaration and multiple distinct record fields.
+            if queue:
+                num, = (i for i, (n, sid, off) in obj.xdefs.items()
+                        if n == '_que' and obj.sections[sid].name == '.bss' and off is None)
+                if (obj.common_sizes[num] != 6144 or {r[0] for r in queue} != {0x80135f08}
+                        or not {0, 4, 8, 12} <= {r[3] for r in queue}):
+                    raise ValueError('Unexpected GPU queue allocation')
+                allocations.append(('_que', 0x80135f08, 6144,
+                                    dict(provider='LIBGPU.LIB:SYS', symbol='_que', references=queue)))
             for sid, refs in local.items():
                 section = obj.sections[sid]
                 base = PRIVATE_BSS.get((path.stem, module))
@@ -276,7 +316,7 @@ def assemble_sdk(units, folder, targets):
             base = placements.get((path.stem, module))
             if base is None:
                 continue
-            owners = private_section(section, text, group, units, targets, base)
+            owners = private_section(section, text, group, units, targets, base, obj)
             if not owners:
                 continue
             alias = f'__sf_sdk_{base:08x}'
