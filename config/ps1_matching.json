@@ -18956,6 +18956,37 @@
         "shaping_local",
         "spelled_arithmetic"
       ]
+    },
+    {
+      "name": "sub_8007159C",
+      "address": "0x8007159C",
+      "size": 3288,
+      "target_sha256": "17ab98a460b0aa33071fb04853442e477ab0a25b7df0d58820745a8598629123",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "forced_match": [
+        "shaping_local",
+        "spelled_arithmetic"
+      ]
+    },
+    {
+      "name": "NPCTakeShot",
+      "address": "0x800630C0",
+      "size": 2084,
+      "target_sha256": "f87a25d4086f0abb49b98f12fa7534d2d6dd234d283e6f5cc8b47b71ac34c8ba",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,gSysInfo,gCurrentWeapon,gExeTick,gPlayerRadioFlag,SfByte_80116B32,gObjPlayer"
+      ],
+      "forced_match": [
+        "asm_barrier",
+        "shaping_local"
+      ]
     }
   ],
   "external_functions": [
@@ -20659,10 +20690,6 @@
       "address": "0x800C04A4"
     },
     {
-      "name": "NPCTakeShot",
-      "address": "0x800630C0"
-    },
-    {
       "name": "NPCActivate",
       "address": "0x800659B8",
       "status": "Exact US retail implementation; existing link binding retained."
@@ -20691,10 +20718,6 @@
     {
       "name": "ApplyRotMatrix",
       "address": "0x800EAF54"
-    },
-    {
-      "name": "sub_8007159C",
-      "address": "0x8007159C"
     },
     {
       "name": "GameCameraSetModeFixed",

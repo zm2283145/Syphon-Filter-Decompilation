@@ -11,7 +11,8 @@ src/overlays/<overlay>.c   Matched code for one overlay (init.c, movie.c, subway
 
 This replaced the 174 files in the former `src/recovered/` folder. The move did not change
 any matched byte, function name, compiler flag, provider or report total. The seven
-unmatched MAIN ranges (19,940 bytes) are still unmatched and listed in the report.
+MAIN ranges unmatched at that time (19,940 bytes) stayed unmatched; the report lists the
+ranges that remain.
 
 ## Compiler units
 

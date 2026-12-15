@@ -810,3 +810,81 @@ the bone path with no world matrix copies `m.m` directly. The value
 therefore never affects game state. The ROM-free build verifies the
 function against its target hash, and there is no inline assembly in
 this row. See the [source credit](UPSTREAM.md).
+
+## US NPC shot handler at 0x800630C0
+
+`NPCTakeShot` (`0x800630C0`, 2,084 bytes) counts once in MAIN as **forced C**
+(`asm_barrier`, `shaping_local`): three empty register/memory barriers and
+the packed weapon-rate, flag and level locals preserve the reload delay
+schedule, alongside the retained 16-byte `obj->move` stack copy and the
+1920 distance clamp.
+
+Its sole caller across MAIN and all overlays is `NPCDoShootingSchedule`
+(`0x800638E4`), which requires an active NPC slot with `health != -1` and
+`npc->flags & 0x2000`. That guarantees two invariants:
+
+- Active scheduled NPCs already have `obj->cas` initialized (`NPCGobjInit`
+  and `NPCGenDispatch`, plus `BossCASInit` for class 60 in PARK2; class 3
+  in CHOPPER is skipped before reading NPC state).
+- `0x800621FC` in `NPCPickAimer` (`0x80061F78`) is the sole instruction in
+  `SCUS_942.40` that sets `npc->flags |= 0x2000`, and its sole caller
+  `TargetCalcAimScore` (`0x80031488`) runs inside `TargetCalcProb`
+  (`0x8003194C`) only after `if (target->id < 0) return;`. No NPC can enter
+  `NPCTakeShot` before acquiring `targetId >= 0`.
+
+When `TargetResolveShot` (`0x8003352C`) hits a live non-class-55 reference
+object (`npc->flags & 0x1000000`, such as SUBWAY terrorist `184` targeting
+class-44 control panel `57`), `TargetResolveShot` damages `ref` and returns
+`1`, and `NPCTakeShot` (`restore < 0 && hit`) then indexes
+`gameObjectsInfo_[obj->target->targetId].runtime` and damages it a second
+time. While `ref` has `health > 0`, `TargetAcquire` (`0x8003320C`) always
+assigns `targetId = ref >= 0` (observed live in SUBWAY at ticks 8–46), and
+no live-NPC path stores `-1` into `targetId` outside locally-restored
+scopes (`restore >= 0` skips the `restore < 0` block). Once `ref` reaches
+`health <= 0`, `TargetResolveShot` cannot take the reference return and
+checks `targetId < 0` before returning `0`. Every reachable execution of
+`gameObjectsInfo_[obj->target->targetId]` therefore uses a valid
+non-negative index. See the [source credit](UPSTREAM.md).
+
+## US contact projection at 0x8007159C
+
+`sub_8007159C` is called once, from the contact routine in `cobj.c`, with
+the object's motion and its contact list. It picks up to three planes the
+motion pushes into, returns how many it found, the remaining slide vector
+and the slide axis, and shares the blocked motion between those contacts.
+This 3,288-byte MAIN row counts once as **forced C**:
+
+- `shaping_local`: the dot products go through the result's address, as an
+  inlined by-address helper would, and `share` has its address taken. Both
+  keep the values in the stack slots retail uses.
+- `spelled_arithmetic`: six stores to a member at offset 0 (`slide.vx` in
+  the two-plane case and each chosen contact's `push.vx`) are written `*&x = ...`.
+  GCC 2.7.2 then treats them as plain memory stores, so its scheduler orders
+  them against nearby loads as retail does.
+
+The best natural form found reaches 806/822 words.
+
+When no plane is chosen, `slide` is never written and the function copies
+it to the caller's vector with `*slideOut = slide`. This copy is defined under
+C11 and C17:
+
+- `slide` is in its lifetime for the whole call. Its address is taken
+  (`SfProjModulus(&slide, slideLength)`, bound to `EGSMath_VectorModulus`), so 6.3.2.1p2 does not apply.
+- The copy is a struct assignment. A structure value is never a trap
+  representation (6.2.6.1p6), and its `int32_t` members have no padding
+  bits or trap representations (7.20.1.1p1). The copied members hold
+  unspecified values.
+
+No arithmetic in this function reads them. The ROM-free build verifies the
+row against its target hash, and there is no inline assembly in it.
+
+The sole caller, `CollisionPhysicsGobj_DetectorMotion` (`0x800734E4`, clean
+C), subtracts the returned vector from the motion before it checks for
+zero contacts, then returns without using the difference. It reads both
+vectors and stores the difference through `uint32_t` lvalues, the unsigned
+type corresponding to `int32_t` (6.5p7). Unsigned subtraction wraps modulo
+2^32 (6.2.5p9), so the unspecified values cannot cause overflow. That
+caller still builds the same retail bytes. Passive 36,000-frame boots of
+US 1.0 and 1.1 reached the zero-contact path 35 times out of 2,676 calls
+each, and each time the difference was discarded. Thanks to the projection
+and NPC behaviour session for the caller change and the traces.

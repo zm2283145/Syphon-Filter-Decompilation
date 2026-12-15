@@ -5847,6 +5847,214 @@ void NPCLosUpdateOtherStuff(int32_t index)
 }
 #endif
 
+/* US 0x800630C0: NPCTakeShot (prototype SIPHON.MAP name NPCTakeShot, npc.c). Team r9b05 and game_batch11.c, with MrSapps/UnfilteredSyphon 8950f27 (src/main/npc.c:NPCTakeShot, used with the author's permission) as orientation. FORCED (asm_barrier, shaping_local): packed rate, flag and level snapshots, three empty compiler barriers, retained position copy and distance clamp. Every reachable path enters with a non-negative targetId (see docs/BYTEMATCH.md). PS1-only. */
+#ifdef SF_PS1_MATCHING
+void NPCTakeShot(uint8_t *input, int32_t dist)
+{
+    typedef struct SfTsHealth { uint8_t pad00[8]; int16_t health; } SfTsHealth;
+    typedef struct SfTsTarget {
+        int16_t targetId;
+        uint8_t pad02[2];
+        uint32_t flags;
+        uint8_t pad08[80];
+        int16_t unk58;
+        uint8_t pad5a[74];
+        uint32_t seenTick;
+    } SfTsTarget;
+    typedef struct SfTsNpc {
+        uint8_t pad00[32];
+        uint32_t flags;
+        uint32_t fireTick;
+        uint8_t pad28[25];
+        uint8_t rounds;
+        uint8_t pad42[10];
+        uint8_t delay;
+        int8_t slot;
+        uint8_t shortRange;
+        uint8_t pad4f;
+        union {
+            uint32_t word;
+            struct { uint8_t bark, pad, voice, extra; } b;
+        } speech;
+    } SfTsNpc;
+    typedef struct SfTsObj {
+        uint8_t pad00[2];
+        int16_t id;
+        uint8_t pad04[4];
+        SfGunFlashOwner *anim;
+        SfTransformVector4 *move;
+        uint32_t *cas;
+        SfTsTarget *target;
+        SfTsHealth *healthInfo;
+        SfTsNpc *npc;
+    } SfTsObj;
+    typedef struct SfTsInfo {
+        uint8_t pad00[36];
+        union { uint32_t word; uint8_t weapon; } flags24;
+        uint8_t pad28[12];
+        SfTsObj *runtime;
+        uint8_t pad38[20];
+    } SfTsInfo;
+    typedef struct SfTsWeapon {
+        uint8_t pad00[20];
+        union {
+            uint32_t word;
+            struct {
+                uint32_t unk14_0 : 6;
+                uint32_t nearDamage : 10;
+                uint32_t farDamage : 10;
+                uint32_t fireRate : 5;
+                uint32_t unk14_31 : 1;
+            } bits;
+        } packed;
+        uint32_t pad18;
+        uint32_t flash;
+    } SfTsWeapon;
+    extern SfTsInfo *gameObjectsInfo_ __asm__("gameObjectsInfo");
+    extern SfTsWeapon gWeaponInfo_[] __asm__("gWeaponInfo");
+    extern int32_t gCurrentWeapon_ __asm__("gCurrentWeapon");
+    extern uint32_t gExeTick_ __asm__("gExeTick");
+    extern uint8_t gPlayerRadioFlag_ __asm__("gPlayerRadioFlag");
+    extern int16_t gSysInfo_ __asm__("gSysInfo");
+    extern uint8_t SfByte_80116B32;
+    extern const uint8_t SfNpcLevelShotShift[28];
+    extern SfTransformVector4 SfNpcViewOrigin_ __asm__("SfNpcViewOrigin");
+    extern uint32_t SfNpcSlotTimers_[] __asm__("SfNpcSlotTimers");
+    extern int32_t rand(void);
+    extern void CASRequestAction_(int32_t id, int32_t action) __asm__("CASRequestAction");
+    extern void NPCSoundGobj_(int32_t type, int32_t id, void *pos, int32_t value) __asm__("NPCSoundGobj");
+    extern void NPCSetLOSFirstSeen_(uint8_t *obj, int32_t seen, int32_t arg) __asm__("NPCSetLOSFirstSeen");
+    extern void WeaponSubRound(void *obj);
+    extern void WeaponDoFiredCallback_(int32_t id, int32_t weapon) __asm__("WeaponDoFiredCallback");
+    extern void EGSGeometry_GetFuzzyDistancePoint2Point_(void *a, void *b, int32_t *out) __asm__("EGSGeometry_GetFuzzyDistancePoint2Point");
+    extern int32_t TargetResolveShot(void *obj, int32_t a, int32_t b);
+    extern void SysPlayXA_(int32_t track, void *obj, int32_t force) __asm__("SysPlayXA");
+    extern void SysSoundSetShootingExciteLevel_(void) __asm__("SysSoundSetShootingExciteLevel");
+    extern int32_t WeaponGetDeathAction_(int32_t weapon) __asm__("WeaponGetDeathAction");
+    extern void DamageGOBJ(int16_t from, int16_t by, int16_t to, int16_t amount, int16_t type);
+    extern void NPCPlayRandXA(uint8_t *obj, int32_t kind);
+#define obj ((SfTsObj *)input)
+#define SF_NPC_WEAPON(id, f) \
+    (gameObjectsInfo_[id].flags24.weapon != 0 ? gameObjectsInfo_[id].flags24.weapon \
+     : ((f = gameObjectsInfo_[id].flags24.word & 0x3000) != 0x1000 ? (f == 0x2000 ? 20 : 0) : 19))
+#define SF_WEAPON(id, f) ((id) != gPlayerOffset ? SF_NPC_WEAPON(id, f) : gCurrentWeapon_)
+    SfTsNpc *npc = obj->npc;
+    int32_t restore = -1;
+    int32_t weapon;
+    SfTsTarget *target;
+    int32_t hit;
+    SfTsObj *victim;
+    int32_t r;
+    int32_t d;
+    uint32_t rate;
+    int32_t f;
+
+    weapon = SF_WEAPON(obj->id, f);
+    if (obj->target->unk58 <= 0 && !(obj->npc->flags & 0x10000000) && gExeTick_ - obj->target->seenTick >= 40) {
+        return;
+    }
+    if (npc->delay != 0) {
+        return;
+    }
+    if ((SfByte_80116B32 || gPlayerRadioFlag_) && obj->target->targetId == gPlayerOffset) {
+        return;
+    }
+    if (!(uint8_t)GameSysIsTime(npc->fireTick, gWeaponInfo_[weapon].packed.bits.fireRate)) {
+        return;
+    }
+    /* Scheduled actors already have CAS. The late retail comparison is not a null guard. */
+    if (!(*obj->cas & 0x100) && obj->cas != 0) {
+        CASRequestAction_(obj->id, 43);
+        npc->delay = 10;
+        return;
+    }
+    target = obj->target;
+    npc->fireTick = gExeTick_;
+    NPCSoundGobj_(0, obj->id, 0, 32000);
+    if (!(target->flags & 8) && obj->healthInfo->health > 0) {
+        NPCSetLOSFirstSeen_(input, 1, 0);
+    }
+    if (--npc->rounds == 0) {
+        /* FORCED: shaping_local, asm_barrier - snapshots and empty constraints preserve reload delay scheduling */
+        int32_t level;
+        uint32_t raw, flags, mask;
+        r = rand();
+        raw = gWeaponInfo_[SF_WEAPON(obj->id, f)].packed.word;
+        mask = ~0x10000000u;
+        flags = npc->flags;
+        level = gSysInfo_;
+        flags &= mask;
+        __asm__("" : "=r"(raw), "=r"(flags), "=r"(level) : "0"(raw), "1"(flags), "2"(level));
+        rate = raw >> 26;
+        __asm__("" ::: "memory");
+        level = SfNpcLevelShotShift[level];
+        __asm__("" : "=r"(rate), "=r"(level) : "0"(rate), "1"(level));
+        npc->flags = flags;
+        npc->delay = (rate & 31) + (((r & 0x1F) + 20) >> level);
+    }
+    WeaponSubRound(obj);
+    if (weapon != 19 && weapon != 20) {
+        WeaponDoFiredCallback_(obj->id, weapon);
+    }
+    if (npc->shortRange != 0) {
+        if (obj->target->targetId >= 0) {
+            EGSGeometry_GetFuzzyDistancePoint2Point_(&SfNpcViewOrigin_, gameObjectsInfo_[obj->target->targetId].runtime->move, &d);
+            if (d > 320) {
+                restore = obj->target->targetId;
+                target->targetId = -1;
+            }
+        }
+    }
+    hit = TargetResolveShot(obj, 0, 0);
+    if (!(npc->flags & 0x4000000) && npc->speech.b.voice == 5 && !(rand() & 1)) {
+        SysPlayXA_(!(rand() & 1) ? 259 : 267, obj, 0);
+    }
+    npc->flags |= 0x4000000;
+    CASRequestAction_(obj->id, 21);
+    {
+        /* FORCED: shaping_local - retail retains a dead 16-byte stack copy of obj->move */
+        SfTransformVector4 pos;
+        __builtin_memcpy(&pos, obj->move, sizeof(pos));
+    }
+    EGSAnimGunFlash2(obj->anim, 2, gWeaponInfo_[SF_NPC_WEAPON(obj->id, f)].flash);
+    SysSoundSetShootingExciteLevel_();
+    if (restore < 0) {
+        if (hit) {
+            victim = gameObjectsInfo_[obj->target->targetId].runtime;
+            /* FORCED: shaping_local - retail clamps dist at 1920 before the 960 threshold check */
+            if (dist > 1920) {
+                dist = 1920;
+            }
+            if (dist <= 960) {
+                weapon = gWeaponInfo_[SF_WEAPON(obj->id, f)].packed.bits.nearDamage;
+            } else {
+                weapon = gWeaponInfo_[SF_WEAPON(obj->id, f)].packed.bits.farDamage;
+            }
+            DamageGOBJ(obj->id, obj->id, victim->id, weapon, WeaponGetDeathAction_(SF_NPC_WEAPON(obj->id, f)));
+            SfNpcSlotTimers_[npc->slot] = gExeTick_ + 60;
+            if (npc->speech.b.voice != 1 || gSysInfo_ == 9) {
+                NPCPlayRandXA(input, 2);
+            }
+        } else if (obj->npc->speech.b.voice >= 3) {
+            NPCPlayRandXA(input, 2);
+        } else if ((npc->speech.word & 0xFF00FF) == 0x20000) {
+            if (obj->target->targetId != gPlayerOffset) {
+                NPCPlayRandXA(input, 4);
+                npc->speech.b.bark = 255;
+            } else if (*((SfTsObj *)gObjPlayer)->cas & 2) {
+                SysPlayXA_((obj->id & 3) + 330, obj, 0);
+                npc->speech.b.bark = 255;
+            }
+        }
+    } else {
+        target->targetId = restore;
+    }
+#undef SF_WEAPON
+#undef SF_NPC_WEAPON
+#undef obj
+}
+#endif
+
 /* SF1 unit: main_a_retail part 31 of 278 */
 /* NPCLosToPCProcess: retail 0x80063A6C, 164 bytes; prototype 0x800639F8 (SIPHON.MAP). */
 int32_t NPCLosToPCProcess(int32_t self, int32_t target)

@@ -142,6 +142,13 @@ It also uses struct assignment instead of a byte copy. The row counts as forced 
 `RotMatrixYXZ` writes only rotation, and `EGSFrameSetRotationMatrix` reads and
 restores translation Y. See [why that read is defined](BYTEMATCH.md#us-aim-pose-helper-at-0x8007f650).
 
+The contact projection `sub_8007159C` (3,288 bytes) takes its contact
+layout (normal at 0x44, push at 0x68, weight at 0x78) from `CollHit` in
+MrSapps/UnfilteredSyphon `8950f27`, `src/main/collision.c`, used with the
+author's permission. That project still keeps the function, its
+`func_8007112C`, as assembly; the C was reconstructed from US retail. The
+row counts as forced C. See [the zero-contact copy](BYTEMATCH.md#us-contact-projection-at-0x8007159c).
+
 `sf_math_linear3_provider` (`0x800DA628`, 3,100 bytes) adapts the elimination
 in MrSapps/UnfilteredSyphon `8950f27`, `src/main/egsmath.c:EGSMathINT_Solve3LinearEquationsIn3Unknowns`.
 The team's `game_batch149.c:sub_800DA628` supplies the US six-permutation
@@ -293,3 +300,10 @@ with the author's permission. The US reconstruction declares the GTE
 output correctly through the existing project macro and returns the
 constant observed in retail directly. See the [single approved GTE
 site](BYTEMATCH.md#us-pane-particle-range-mask-at-0x80052448).
+
+US `NPCTakeShot` (`0x800630C0`, 2,084 bytes) combines the team's `r9b05`
+and `src/xport/game_batch11.c` drafts with `NPCTakeShot` in
+[MrSapps/UnfilteredSyphon npc.c](https://github.com/MrSapps/UnfilteredSyphon/blob/76bbd94047fd53b2305913c595bc5d4eaef1b256/src/main/npc.c),
+used with the author's permission. `D_8010C8C4` and `SfNpcSlotTimers`
+retain their existing storage owners. See the [US target-ID and CAS
+invariants](BYTEMATCH.md#us-npc-shot-handler-at-0x800630c0).

@@ -222,9 +222,9 @@ hints, and no `volatile` on ordinary variables.
 - TextSpriteInitialize (0x800848D4, 196 B): retail's frame is 48 B where 40 would suffice; the
   extra 8-byte slot has no natural source, and the prototype C gets it only with an unused
   local, which is forcing.
-- 0x8007159C (3,288 B, prototype collision.c func_8007112C): best 42/822. Retail keeps four
-  scalars (dot, dot2, len, ratio) in memory at sp+128..140; the prototype C gets that only by
-  taking their addresses to steer allocation, which is forcing.
+- 0x8007159C (3,288 B, prototype collision.c func_8007112C): matched on 2026-12-15 as forced C
+  with by-address dot products, an addressed local and `*&` on six offset-0 member stores. See
+  docs/BYTEMATCH.md.
 - EGSCameraCreate (sub_800CB250, 468 B): best 114/117. Retail stores the post-incremented
   gCameraID before the index computation; the prototype C gets that order only with an empty
   loop barrier, which is a forcing construct. GsIDMATRIX2 is at retail 0x80130EE0.

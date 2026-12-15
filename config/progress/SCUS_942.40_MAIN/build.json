@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "6af267785f8462901f327ff361bc09753d08f08a0371e6f51e31b4126a412330",
+  "source_digest": "4ddc26dab672c2fb999a70ed03b54803ce3aa7d1cff285fb00608fa7140013a2",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -26123,12 +26123,43 @@
       "compiled_size": 2168,
       "compiled_sha256": "7c3d859e881bbad2f7e97f2c6886a7916160cb6ccf4e7962d471f2764c7a1945",
       "exact": true
+    },
+    {
+      "name": "sub_8007159C",
+      "source_path": "src/main/collision.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0"
+      ],
+      "address": "0x8007159C",
+      "target_size": 3288,
+      "compiled_size": 3288,
+      "compiled_sha256": "17ab98a460b0aa33071fb04853442e477ab0a25b7df0d58820745a8598629123",
+      "exact": true
+    },
+    {
+      "name": "NPCTakeShot",
+      "source_path": "src/main/npc.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gameObjectsInfo,gPlayerOffset,gSysInfo,gCurrentWeapon,gExeTick,gPlayerRadioFlag,SfByte_80116B32,gObjPlayer"
+      ],
+      "address": "0x800630C0",
+      "target_size": 2084,
+      "compiled_size": 2084,
+      "compiled_sha256": "f87a25d4086f0abb49b98f12fa7534d2d6dd234d283e6f5cc8b47b71ac34c8ba",
+      "exact": true
     }
   ],
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "6af267785f8462901f327ff361bc09753d08f08a0371e6f51e31b4126a412330",
+    "source_digest": "4ddc26dab672c2fb999a70ed03b54803ce3aa7d1cff285fb00608fa7140013a2",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,

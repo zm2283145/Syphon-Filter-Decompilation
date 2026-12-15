@@ -3582,6 +3582,29 @@
       "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit."
     },
     {
+      "name": "SfNpcLevelShotShift",
+      "address": "0x8010C8C4",
+      "size": 28,
+      "access_width": 1,
+      "identity_evidence": "NPCTakeShot indexes D_8010C8C4 by the level halfword in gSysInfo. Authored byte view of existing Data; no additional credit."
+    },
+    {
+      "name": "SfCollisionSolveRows_8011E940",
+      "address": "0x8011E940",
+      "prototype": "0x8011EB40",
+      "size": 64,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Four-vector scratch that sub_8007159C fills with contact normals and the blocked direction for the EGSMathINT_SolveLinear2/3VectorEquationForParameters solve. Access view only; no Data matching credit."
+    },
+    {
+      "name": "SfCollisionSolveParams_8011E980",
+      "address": "0x8011E980",
+      "prototype": "0x8011EB80",
+      "size": 24,
+      "access_width": 4,
+      "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Six-word parameter output of the same solve, read in pairs by sub_8007159C to weight each contact. Access view only; no Data matching credit."
+    },
+    {
       "name": "mCobjInfoAllocation",
       "address": "0x8011E998",
       "prototype": "0x8011EB98",

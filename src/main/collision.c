@@ -1366,6 +1366,250 @@ int32_t CollisionGobjPhysicsStep(void *arg)
 #endif
 
 
+/* 0x8007159C: sub_8007159C (counterpart of the prototype collision.c func_8007112C, unnamed in SIPHON.MAP). Contact projection for a moving object, called from cobj.c with the requested motion and its list of contacts. Picks up to three contact planes the motion pushes into, reorders the list so they come first and returns their count, the remaining slide vector, and (for one or three planes) the slide axis and length; two planes slide along their crease. It then shares the blocked part of the motion between the chosen contacts as a push vector and a 12-bit weight. FORCED: shaping_local x2 (the by-address dot products and the addressed share local) and spelled_arithmetic x1 (*& on six offset-0 member stores); each is marked in the body. Natural best 806/822 words. Contact layout after MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/collision.c CollHit, used with the author's permission); the function itself is still assembly there. Reconstructed from the US retail executable. PS1-only: host builds keep their existing stand-in. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_8007159C(SfGteVector *motion, SfGteVector *slideOut, SfGteVector *axis, int32_t *slideLength, void *hitList, int32_t *hitCount)
+{
+    typedef struct SfCollisionHit {
+        uint8_t pad00[0x44];
+        SfGteVector normal;
+        uint8_t pad54[0x14];
+        SfGteVector push;
+        int32_t weight;
+    } SfCollisionHit;
+    extern int32_t SfProjMul(int32_t a, int32_t b) __asm__("EGSMathFIXMul");
+    extern int32_t SfProjDiv(int32_t a, int32_t b) __asm__("EGSMathFIXDiv");
+    extern void SfProjModulus(SfGteVector *v, int32_t *length) __asm__("EGSMath_VectorModulus");
+    extern void SfProjNormal(SfGteVector *in, SfGteVector *out) __asm__("GTEMath_VectorNormal");
+    extern void SfProjCross(SfGteVector *a, SfGteVector *b, SfGteVector *out) __asm__("OuterProduct12");
+    extern void SfProjSolve2(SfGteVector *rows, int32_t *params) __asm__("EGSMathINT_SolveLinear2VectorEquationForParameters");
+    extern void SfProjSolve3(SfGteVector *rows, int32_t *params) __asm__("EGSMathINT_SolveLinear3VectorEquationForParameters");
+    extern SfGteVector SfCollisionSolveRows_8011E940[4];
+    extern int32_t SfCollisionSolveParams_8011E980[6];
+#define hits ((SfCollisionHit **)hitList)
+#define rows SfCollisionSolveRows_8011E940
+#define params SfCollisionSolveParams_8011E980
+#define SF_PROJ_DOT(a, b) (SfProjMul((a).vx, (b).vx) + SfProjMul((a).vy, (b).vy) + SfProjMul((a).vz, (b).vz))
+/* FORCED (shaping_local): the dot products go through the result's address, as an inlined by-address helper would. */
+#define SF_PROJ_DOT_INTO(a, b, out) (*(out) = SF_PROJ_DOT(*(a), *(b)))
+#define SF_PROJ_ABS(x) ((x) >= 0 ? (x) : -(x))
+#define SF_PROJ_MIN_PUSH (-0x3320)    /* later passes need a dot below -3.2 (1.0 = 0x1000) */
+#define SF_PROJ_MAX_ALIGNMENT 0xF0B   /* skip planes within about 20 degrees of one already chosen */
+    SfGteVector blocked;
+    SfGteVector slide;
+    SfGteVector probe;
+    SfGteVector normal;
+    SfGteVector chosen[3];
+    int32_t dot;
+    int32_t alignment;
+    int32_t blockedLength;
+    int32_t share;
+    int32_t contacts;
+    int32_t best;
+    int32_t minDot;
+    int32_t i;
+    SfCollisionHit **nextSlot;
+    SfCollisionHit *swap;
+
+    /* Choose up to three contact planes. Each pass takes the remaining hit whose normal most
+       opposes the current direction and moves it to the front of the list. */
+    contacts = 0;
+    nextSlot = hits;
+    do {
+        switch (contacts) {
+        case 0:
+            probe = *motion;
+            break;
+        case 1:
+            probe = slide;
+            break;
+        case 2:
+            probe = slide;
+            break;
+        }
+        best = -1;
+        minDot = 0x7FFFFFFF;
+        for (i = contacts; i < *hitCount; i++) {
+            normal = hits[i]->normal;
+            SF_PROJ_DOT_INTO(&probe, &normal, &dot);
+            if (((contacts == 0 && dot < 0) || dot < SF_PROJ_MIN_PUSH) && dot < minDot) {
+                switch (contacts) {
+                case 0:
+                    best = i;
+                    minDot = dot;
+                    break;
+                case 1:
+                    SF_PROJ_DOT_INTO(&chosen[0], &normal, &alignment);
+                    if (SF_PROJ_ABS(alignment) < SF_PROJ_MAX_ALIGNMENT) {
+                        best = i;
+                        minDot = dot;
+                    }
+                    break;
+                case 2:
+                    SF_PROJ_DOT_INTO(&chosen[0], &normal, &alignment);
+                    if (SF_PROJ_ABS(alignment) < SF_PROJ_MAX_ALIGNMENT) {
+                        SF_PROJ_DOT_INTO(&chosen[1], &normal, &alignment);
+                        if (SF_PROJ_ABS(alignment) < SF_PROJ_MAX_ALIGNMENT) {
+                            best = i;
+                            minDot = dot;
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+        if (best >= 0) {
+            chosen[contacts] = hits[best]->normal;
+            switch (contacts) {
+            case 0:
+                /* One plane: remove the motion's component along its normal. */
+                blocked.vx = SfProjMul(chosen[0].vx, minDot);
+                blocked.vy = SfProjMul(chosen[0].vy, minDot);
+                blocked.vz = SfProjMul(chosen[0].vz, minDot);
+                slide.vx = motion->vx - blocked.vx;
+                slide.vy = motion->vy - blocked.vy;
+                slide.vz = motion->vz - blocked.vz;
+                break;
+            case 1:
+                /* Two planes: slide only along the crease where they meet. FORCED (spelled_arithmetic):
+                   storing a member at offset 0 through *& makes GCC treat it as a plain memory store,
+                   so the scheduler orders it against the other loads and stores as retail does. */
+                SfProjCross(&chosen[1], &chosen[0], axis);
+                SfProjNormal(axis, axis);
+                *slideLength = SF_PROJ_DOT(*motion, *axis);
+                *&slide.vx = SfProjMul(axis->vx, *slideLength);
+                slide.vy = SfProjMul(axis->vy, *slideLength);
+                slide.vz = SfProjMul(axis->vz, *slideLength);
+                blocked.vx = motion->vx - slide.vx;
+                blocked.vy = motion->vy - slide.vy;
+                blocked.vz = motion->vz - slide.vz;
+                break;
+            case 2:
+                /* Three planes: the motion is stopped completely. */
+                blocked = *motion;
+                slide.vx = 0;
+                slide.vy = 0;
+                slide.vz = 0;
+                break;
+            }
+            swap = hits[best];
+            hits[best] = *nextSlot;
+            *nextSlot = swap;
+            nextSlot++;
+            contacts++;
+        }
+    } while (contacts < 3 && best >= 0);
+    switch (contacts) {
+    case 1:
+        SfProjModulus(&slide, slideLength);
+        if (*slideLength != 0) {
+            axis->vx = SfProjDiv(slide.vx, *slideLength);
+            axis->vy = SfProjDiv(slide.vy, *slideLength);
+            axis->vz = SfProjDiv(slide.vz, *slideLength);
+            break;
+        }
+        axis->vx = 0;
+        axis->vy = 0;
+        axis->vz = 0;
+        break;
+    case 2:
+        break;
+    case 3:
+        *slideLength = 0;
+        axis->vx = 0;
+        axis->vy = 0;
+        axis->vz = 0;
+        break;
+    }
+    *hitCount = contacts;
+    /* With no contacts, slide was never written and its unspecified value is copied out;
+       the caller only uses it when contacts were found. See docs/BYTEMATCH.md. */
+    *slideOut = slide;
+    /* Share the blocked motion between the chosen contacts. With two or three, solve for the
+       weights that rebuild the blocked direction from their normals. Each contact gets its
+       weight and its push (its normal scaled by the blocked length and the weight). */
+    switch (*hitCount) {
+    case 1:
+        hits[0]->push = blocked;
+        hits[0]->weight = 0x1000;
+        break;
+    case 2:
+        rows[0] = hits[0]->normal;
+        rows[1] = hits[1]->normal;
+        SfProjModulus(&blocked, &blockedLength);
+        /* FORCED (shaping_local): taking share's address keeps it in a stack slot as retail does. */
+        (void)&share;
+        rows[2].vx = SfProjDiv(blocked.vx, blockedLength);
+        rows[2].vy = SfProjDiv(blocked.vy, blockedLength);
+        rows[2].vz = SfProjDiv(blocked.vz, blockedLength);
+        SfProjSolve2(rows, params);
+        share = SfProjDiv(params[1], params[0]);
+        hits[0]->weight = share;
+        rows[0].vx = SfProjMul(rows[0].vx, blockedLength);
+        rows[0].vy = SfProjMul(rows[0].vy, blockedLength);
+        rows[0].vz = SfProjMul(rows[0].vz, blockedLength);
+        /* FORCED (spelled_arithmetic): *& on the offset-0 push store, as above. */
+        *&hits[0]->push.vx = SfProjMul(rows[0].vx, share);
+        hits[0]->push.vy = SfProjMul(rows[0].vy, share);
+        hits[0]->push.vz = SfProjMul(rows[0].vz, share);
+        share = SfProjDiv(params[3], params[2]);
+        hits[1]->weight = share;
+        rows[1].vx = SfProjMul(rows[1].vx, blockedLength);
+        rows[1].vy = SfProjMul(rows[1].vy, blockedLength);
+        rows[1].vz = SfProjMul(rows[1].vz, blockedLength);
+        *&hits[1]->push.vx = SfProjMul(rows[1].vx, share);
+        hits[1]->push.vy = SfProjMul(rows[1].vy, share);
+        hits[1]->push.vz = SfProjMul(rows[1].vz, share);
+        break;
+    case 3:
+        rows[0] = hits[0]->normal;
+        rows[1] = hits[1]->normal;
+        rows[2] = hits[2]->normal;
+        SfProjModulus(&blocked, &blockedLength);
+        (void)&share;
+        rows[3].vx = SfProjDiv(blocked.vx, blockedLength);
+        rows[3].vy = SfProjDiv(blocked.vy, blockedLength);
+        rows[3].vz = SfProjDiv(blocked.vz, blockedLength);
+        SfProjSolve3(rows, params);
+        share = SfProjDiv(params[1], params[0]);
+        hits[0]->weight = share;
+        rows[0].vx = SfProjMul(rows[0].vx, blockedLength);
+        rows[0].vy = SfProjMul(rows[0].vy, blockedLength);
+        rows[0].vz = SfProjMul(rows[0].vz, blockedLength);
+        *&hits[0]->push.vx = SfProjMul(rows[0].vx, share);
+        hits[0]->push.vy = SfProjMul(rows[0].vy, share);
+        hits[0]->push.vz = SfProjMul(rows[0].vz, share);
+        share = SfProjDiv(params[3], params[2]);
+        hits[1]->weight = share;
+        rows[1].vx = SfProjMul(rows[1].vx, blockedLength);
+        rows[1].vy = SfProjMul(rows[1].vy, blockedLength);
+        rows[1].vz = SfProjMul(rows[1].vz, blockedLength);
+        *&hits[1]->push.vx = SfProjMul(rows[1].vx, share);
+        hits[1]->push.vy = SfProjMul(rows[1].vy, share);
+        hits[1]->push.vz = SfProjMul(rows[1].vz, share);
+        share = SfProjDiv(params[5], params[4]);
+        hits[2]->weight = share;
+        rows[2].vx = SfProjMul(rows[2].vx, blockedLength);
+        rows[2].vy = SfProjMul(rows[2].vy, blockedLength);
+        rows[2].vz = SfProjMul(rows[2].vz, blockedLength);
+        *&hits[2]->push.vx = SfProjMul(rows[2].vx, share);
+        hits[2]->push.vy = SfProjMul(rows[2].vy, share);
+        hits[2]->push.vz = SfProjMul(rows[2].vz, share);
+        break;
+    }
+    return 1;
+#undef hits
+#undef rows
+#undef params
+#undef SF_PROJ_DOT
+#undef SF_PROJ_DOT_INTO
+#undef SF_PROJ_ABS
+#undef SF_PROJ_MIN_PUSH
+#undef SF_PROJ_MAX_ALIGNMENT
+}
+#endif
+
+
 /* SF1 unit: claude_main_r7_forced part 8 of 10 */
 /* 0x80072274: CollisionGobjExchangeMomentum (counterpart of the prototype collision.c func_80071E04, unnamed in SIPHON.MAP). Momentum exchange between an object and the object it touches: mass-scales both velocities, writes the relative velocity, and returns in the last argument the object's mass-scaled acceleration minus the change toward the shared velocity (the mass-weighted mean when the other object has mass, its velocity otherwise, zero without one). FORCED (shaping_local): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING

@@ -146,9 +146,11 @@ int32_t CollisionPhysicsGobj_DetectorMotion(void *self, void *other, void *physA
         b.y += d.y;
     }
     sub_8007159C(&b, &f, &axis, limit, hits, &count);
-    e.x = b.x - f.x;
-    e.y = b.y - f.y;
-    e.z = b.z - f.z;
+    /* With no contact chosen, f holds unspecified values; subtracting through uint32_t
+       wraps instead of overflowing, and e is discarded on that path. */
+    *(uint32_t *)&e.x = *(uint32_t *)&b.x - *(uint32_t *)&f.x;
+    *(uint32_t *)&e.y = *(uint32_t *)&b.y - *(uint32_t *)&f.y;
+    *(uint32_t *)&e.z = *(uint32_t *)&b.z - *(uint32_t *)&f.z;
     if (count == 0)
         return 1;
     if (coll->hold != NULL && count != 3) {
