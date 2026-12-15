@@ -170,6 +170,19 @@ def test_spu_queue_requires_both_halfword_indices():
     assert joint.spu_queue_index(text, 0xa0)
 
 
+def test_math_sign_bit_requires_the_reviewed_branch_and_mask():
+    text = bytearray(0xd0)
+    struct.pack_into('<II', text, 0x70, 0x14400012, 0x3c028000)
+    struct.pack_into('<I', text, 0xbc, 0x01221024)
+    assert joint.math_high_bit('__gtdf2', text, 0x74)
+    assert not joint.math_high_bit('__gedf2', text, 0x74)
+    text[0x70] -= 1
+    assert not joint.math_high_bit('__gtdf2', text, 0x74)
+    text[0x70] += 1
+    struct.pack_into('<I', text, 0xbc, 0x8c420000)
+    assert not joint.math_high_bit('__gtdf2', text, 0x74)
+
+
 def test_local_word_rejects_a_partial_access_or_mismatched_size():
     obj = Obj()
     obj.sections[1] = Section(1, '.bss', 0, 4)

@@ -591,6 +591,34 @@ def spu_queue_index(content, offset):
             and struct.unpack_from('<I', content, b)[0] == second)
 
 
+def math_high_bit(name, content, offset):
+    """LIBMATH uses bit 31 for double signs, shift carries and signed saturation."""
+    def word(at):
+        return struct.unpack_from('<I', content, at)[0]
+
+    if name in ('_dbl_shift', '_dbl_shift_us'):
+        return word(offset) == 0x3c078000 and (
+            (offset == 0x1c and word(0x2c) == 0x00a71024) or
+            (offset == 0x68 and word(0x84) == 0x00671025))
+    if name == '__floatsidf':
+        return offset == 0x38 and word(offset) == 0x3c138000 and word(0xc8) == 0x00738825
+    if word(offset) != 0x3c028000:
+        return False
+    if name == '__fixdfsi':
+        # Negative overflow returns INT_MIN in the jump delay slot.
+        return ((offset == 0x34 and word(0x3c) == 0x02221024) or
+                (offset == 0x6c and word(0x60) == 0x0621001f and word(0x64) == 0x3442ffff
+                 and word(0x68) >> 26 == 2 and word(0xe0) == 0x8fbf0030))
+    if name in ('__gedf2', '__gtdf2') and offset in (0x24, 0x38):
+        at = 0x44 if name == '__gedf2' else 0x4c
+        return word(at) == 0x01221824 and word(at + 4) == 0x00e21024
+    if name == '__gtdf2' and offset in (0x74, 0xa4, 0xb8):
+        branch = word(offset - 4)
+        return (branch >> 26 in (4, 5) and offset + 4 * (branch & 0xffff) ==
+                (0xc8 if offset == 0xb8 else 0xbc) and word(0xbc) == 0x01221024)
+    return False
+
+
 def inspect(unit, output):
     """Keep original relocations; remove only assembler tail alignment from private copies."""
     elf = read_elf(unit.path)
@@ -683,6 +711,9 @@ def inspect(unit, output):
         if unit.code:
             opcode = word >> 26
             if word == 0x3c018000 and divide_guard(content, offset):
+                continue
+            if (opcode == 15 and word & 0xffff == 0x8000 and unit.row.get('library') == 'LIBMATH.LIB'
+                    and math_high_bit(unit.name, content, offset)):
                 continue
             if (unit.name == 'SetDrawMove' and offset == 0x30 and word == 0x3c028000
                     and struct.unpack_from('<I', content, offset + 4)[0] == 0xad020008):
