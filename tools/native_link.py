@@ -26,6 +26,8 @@ class Unit:
     path: Path
     code: bool
     bindings: dict
+    table: dict | None = None
+    padding: int = 0
 
     @property
     def start(self):
@@ -33,7 +35,7 @@ class Unit:
 
     @property
     def size(self):
-        return integer(self.row['size'])
+        return integer(self.row['size']) - self.padding
 
     @property
     def name(self):
@@ -74,6 +76,17 @@ def inventory(config, build):
         if len(raw) != unit.size or matching.sha(raw) != unit.row['target_sha256']:
             raise ValueError('Retail span mismatch: ' + unit.name)
         targets[unit.bank, unit.name] = raw
+        slot = unit.row.get('rodata')
+        if unit.code and unit.bank == 'MAIN' and slot and not slot.get('unowned_alignment_pad'):
+            address, size = integer(slot['address']), slot['size']
+            if not any(integer(s['address']) <= address and address + size <= integer(s['address']) + s['size']
+                       for s in data['sections'] if s['name'] == '.rdata'):
+                continue
+            raw = extract(image, address, size)
+            if matching.sha(raw) != slot['target_sha256']:
+                raise ValueError('Retail read-only span mismatch: ' + unit.name)
+            targets[unit.bank, unit.name, 'table'] = raw
+            unit.table = slot
     return units, targets, scopes
 
 
@@ -98,6 +111,35 @@ def assemble_data(units, folder):
             asm = f'.data\n.globl {name}\n' + body[body.index(label):]
             subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', unit.path],
                            input=asm.encode(), check=True)
+            if len(names) == 1:
+                # Some standalone arrays end before the original assembler's
+                # 16-byte boundary. Do not claim that fill as addressable data.
+                original = read_elf(path.with_suffix('.o'))
+                sections = [s for s in original['sections'] if s['name'] in ('.data', '.rodata', '.sdata')
+                            and s['size']]
+                emitted = next(s for s in read_elf(unit.path)['sections'] if s['name'] == '.data')
+                size = emitted['size']
+                if (len(sections) == 1 and 0 < unit.size - size < 16 and unit.size == (size + 15) & ~15
+                        and sections[0]['data'] == emitted['data'] + bytes(unit.size - size)):
+                    unit.padding = unit.size - size
+
+
+def local_table(elf, index, code_index, size):
+    """Every table word must relocate to an instruction in its own function."""
+    sections = elf['sections']
+    rels = [s for s in sections if s['name'] == '.rel.rodata' and s['type'] == 9]
+    if len(rels) != 1:
+        return False
+    table = sections[index]['data']
+    entries = list(struct.iter_unpack('<II', rels[0]['data']))
+    if [off for off, _ in entries] != list(range(0, len(table), 4)):
+        return False
+    for off, info in entries:
+        symbol = elf['symbols'][info >> 8]
+        dest = symbol['value'] + struct.unpack_from('<I', table, off)[0]
+        if info & 255 != 2 or symbol['section'] != code_index or dest % 4 or dest >= size:
+            return False
+    return True
 
 
 def inspect(unit, output):
@@ -108,9 +150,18 @@ def inspect(unit, output):
     sections = elf['sections']
     allocated = [(i, s) for i, s in enumerate(sections) if s['flags'] & 2 and s['size']
                  and s['name'] not in ('.reginfo', '.MIPS.abiflags')]
+    table_index = None
+    if unit.table:
+        tables = [(i, s) for i, s in allocated if s['name'] == '.rodata' and s['type'] == 1]
+        if len(tables) != 1 or tables[0][1]['size'] != unit.table['size']:
+            return 'unsupported read-only extent'
+        table_index = tables[0][0]
+        allocated.remove(tables[0])
     if len(allocated) != 1:
         return 'multiple or missing sections'
     index, section = allocated[0]
+    if unit.table and not local_table(elf, table_index, index, unit.size):
+        return 'unsupported read-only relocations'
     if section['type'] != 1 or section['name'] not in (('.text',) if unit.code else ('.data', '.sdata', '.rdata', '.rodata')):
         return 'unsupported storage'
     content = section['data']
@@ -123,6 +174,8 @@ def inspect(unit, output):
         return 'provider label mismatch'
     imports, relocated = set(), set()
     for rel in sections:
+        if unit.table and rel['name'] == '.rel.rodata':
+            continue
         if rel['type'] not in (4, 9) or rel['name'] == '.rel.pdr':
             continue
         if rel['name'] != '.rel' + section['name'] or rel['type'] != 9:
@@ -142,6 +195,9 @@ def inspect(unit, output):
                 addend = struct.unpack_from('<h', content, offset)[0] << (16 if kind == 5 else 0)
             if not symbol['section']:
                 imports.add((symbol['name'], kind, addend))
+            elif symbol['section'] == table_index:
+                if kind not in (5, 6) or not 0 <= symbol['value'] + addend < unit.table['size']:
+                    return 'invalid local table reference'
             elif symbol['section'] != index or not 0 <= symbol['value'] + addend < unit.size:
                 return 'nonresident relocation'
     # A fixed RAM literal is not a dependency satisfied by the linker.
@@ -197,10 +253,18 @@ def close(units, imports):
                     raise ValueError('Conflicting alias: ' + name)
                 value = address
             provider = units[owner]
-            if (not provider.start <= value + addend < provider.start + provider.size
-                    or (kind == 4 and (not provider.code or value + addend != provider.start))):
+            if kind == 4 and (not provider.code or value + addend != provider.start):
                 missing[key] = name
                 continue
+            if not provider.start <= value + addend < provider.start + provider.size:
+                # An array's reviewed labels can split its storage. Require actual
+                # data at both ends of a displaced reference in the same bank.
+                target = next((k for lo, hi, k in spans if lo <= value + addend < hi), None)
+                if (provider.code or target is None or units[target].code or
+                        units[target].bank != provider.bank):
+                    missing[key] = name
+                    continue
+                edges[key].add(target)
             edges[key].add(owner)
     active = set(units) - missing.keys()
     while True:
@@ -216,12 +280,14 @@ def close(units, imports):
 
 def check_map(text, units, keys):
     """Cross-check the actual GNU ld input contributions, independent of output labels."""
-    entries = re.findall(r'^ +\.(text|data)\s+(0x\w+)\s+(0x\w+)\s+(\d+)\.o$', text, re.M)
+    entries = re.findall(r'^ +\.(text|data|rodata)\s+(0x\w+)\s+(0x\w+)\s+(\d+)\.o$', text, re.M)
     actual = sorted((int(key), kind, int(addr, 16), int(size, 16))
                     for kind, addr, size, key in entries if int(size, 16))
     expected = sorted((key, 'text' if units[key].code else 'data', units[key].start, units[key].size)
                       for key in keys)
-    if actual != expected:
+    expected.extend((k, 'rodata', integer(units[k].table['address']), units[k].table['size'])
+                    for k in keys if units[k].table)
+    if actual != sorted(expected):
         raise ValueError('Link map provider or extent mismatch')
 
 
@@ -235,6 +301,8 @@ def link(folder, bank, units, imports, targets, gp):
         assignments[key].append(f'{name} = . + {address - units[key].start};')
     for key in sorted(keys, key=lambda k: units[k].start):
         u = units[key]
+        if u.table:
+            lines.append(f'.t{key} {u.table["address"]} : SUBALIGN(4) {{ {key}.o(.rodata) }}')
         lines.append(f'.u{key} {u.start:#x} : SUBALIGN(1) {{ {" ".join(assignments[key])} '
                      f'{key}.o(.text .data .sdata .rodata .rdata) }}')
     lines.append('/DISCARD/ : { *(.reginfo .MIPS.abiflags .pdr .comment .gnu.attributes) } }')
@@ -244,7 +312,8 @@ def link(folder, bank, units, imports, targets, gp):
     check_map((folder / (bank + '.map')).read_text(), units, keys)
     elf = read_elf(folder / (bank + '.elf'))
     sections = {s['name']: (i, s) for i, s in enumerate(elf['sections']) if s['flags'] & 2 and s['size']}
-    if (elf['type'] != 2 or set(sections) != {f'.u{k}' for k in keys}
+    expected = {f'.u{k}' for k in keys} | {f'.t{k}' for k in keys if units[k].table}
+    if (elf['type'] != 2 or set(sections) != expected
             or any(s['name'] and not s['section'] for s in elf['symbols'])):
         raise ValueError('Unexpected output sections: ' + bank)
     labels = {s['name']: s for s in elf['symbols'] if s['binding']}
@@ -253,9 +322,14 @@ def link(folder, bank, units, imports, targets, gp):
             raise ValueError('Alias not backed by its provider: ' + name)
     for key in keys:
         u = units[key]
+        if u.table:
+            _, table = sections[f'.t{key}']
+            if (table['type'] != 1 or table['address'] != integer(u.table['address'])
+                    or table['data'] != targets[u.bank, u.name, 'table']):
+                raise ValueError('Joint table mismatch: ' + u.name)
         index, section = sections[f'.u{key}']
         if (section['type'] != 1 or section['address'] != u.start or section['size'] != u.size
-                or section['data'] != targets[u.bank, u.name]):
+                or section['data'] != targets[u.bank, u.name][:u.size]):
             raise ValueError('Joint retail mismatch: ' + u.name)
         symbol = labels[u.name]
         if symbol['section'] != index or symbol['value'] != u.start:
@@ -283,14 +357,18 @@ def joint_link(config, build, units, targets, scopes):
             main = keys
         selected = [units[k] for k in keys if units[k].bank == bank]
         excluded.update({k: 'missing provider: ' + n for k, n in missing.items()})
+        tables = [dict(name=units[k].name + '.rodata', address=units[k].table['address'],
+                       size=units[k].table['size'], object=f'{k}.o', kind='table')
+                  for k in keys if units[k].bank == bank and units[k].table]
         totals = dict(functions=sum(u.code for u in selected), code=sum(u.size for u in selected if u.code),
-                      data=sum(u.size for u in selected if not u.code))
+                      data=sum(u.size for u in selected if not u.code) + sum(t['size'] for t in tables))
         print(bank, totals)
         report[bank] = dict(**totals, providers=[dict(name=units[k].name, address=hex(units[k].start),
                                                     size=units[k].size, object=f'{k}.o',
                                                     kind='assembly' if units[k].row.get('asm_source') else
                                                     'code' if units[k].code else 'data')
-                                                for k in keys if units[k].bank == bank],
+                                                for k in keys if units[k].bank == bank] + tables,
+                            excluded_padding={u.name: u.padding for u in selected if u.padding},
                             excluded={units[k].name: v for k, v in excluded.items() if units[k].bank == bank})
     matching.write_json(folder / 'report.json', report)
 

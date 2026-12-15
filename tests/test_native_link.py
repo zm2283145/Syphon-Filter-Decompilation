@@ -36,6 +36,39 @@ def test_map_cannot_substitute_an_object_at_the_same_address():
         joint.check_map(' .text  0x1000  0x8  1.o\n', units, [0])
 
 
+def test_displaced_array_access_needs_both_data_labels():
+    units = {0: unit('caller', 0x1000), 1: unit('base', 0x2000, False), 2: unit('tail', 0x2008, False)}
+    imports = {0: {('base', 6, 9)}, 1: set(), 2: set()}
+    assert joint.close(units, imports)[0] == [0, 1, 2]
+    imports[2].add(('unknown', 2, 0))
+    assert joint.close(units, imports)[0] == [1]
+
+
+def test_jump_table_requires_every_word_to_target_its_own_code():
+    table = dict(data=struct.pack('<II', 0, 4))
+    rel = dict(name='.rel.rodata', type=9, data=struct.pack('<IIII', 0, 2, 4, 2))
+    elf = dict(sections=[dict(name=''), dict(name='.text'), dict(name='.rodata', **table), rel],
+               symbols=[dict(value=0, section=1)])
+    assert joint.local_table(elf, 2, 1, 8)
+    assert not joint.local_table(elf, 2, 1, 4)
+    rel['data'] = rel['data'][:8]
+    assert not joint.local_table(elf, 2, 1, 8)
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_standalone_array_does_not_provide_tail_padding(tmp_path):
+    source = tmp_path / 'data.s'
+    source.write_text('.globl a\n.data\na:\n.word 1, 2\n')
+    subprocess.run(['mipsel-linux-gnu-as', '-EL', '-o', source.with_suffix('.o'), source], check=True)
+    array = unit('a', 0x2000, False)
+    array.row['size'] = 16
+    array.path = source
+    joint.assemble_data([array], tmp_path)
+    assert array.size == 8 and array.padding == 8
+    units = {0: array, 1: unit('reader', 0x1000, tail=0x2008)}
+    assert joint.close(units, {0: set(), 1: {('tail', 7, 0)}})[0] == [0]
+
+
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
 def test_data_split_keeps_raw_address_out_of_closed_neighbor(tmp_path):
     source = tmp_path / 'data.s'
