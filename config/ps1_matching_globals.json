@@ -3648,9 +3648,9 @@
       "name": "gSniperView",
       "address": "0x80115E84",
       "prototype": "0x8010F7FC",
-      "size": 4,
-      "access_width": 4,
-      "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit."
+      "size": 8,
+      "access_width": 2,
+      "status": "SIPHON.MAP name. Mode 2 stores four halfwords in the existing eight-byte gSniperView data object. No additional Data credit."
     },
     {
       "name": "SfSniperCamMode",
@@ -6372,8 +6372,8 @@
     {
       "name": "SfData_8010DE90",
       "address": "0x8010DE90",
-      "size": 16,
-      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): four-entry string pointer table indexed by sub_80044900",
+      "size": 32,
+      "identity_evidence": "Authored view of D_8010DE90. sub_80044900 indexes words 0-3 and sub_80041830 reads words 4-7. Words 8-10 have the separate SfSnifferSpareStrings view.",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {

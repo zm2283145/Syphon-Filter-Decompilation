@@ -531,3 +531,21 @@ fills the gap between the credited hand-written EGSMathFIXDiv (0x800C6D90) and E
 same shape on $2/$3 (4 of 9 words equal); no jal/j, address build or data word in retail MAIN refers to it.
 Evidence file: `agents/_wip/claude-match-ovl/ASM-EVIDENCE.md` section 1 (private working notes).
 
+## US scope animation at 0x80041830
+
+The [scope reconstruction](UPSTREAM.md) covers 924 words up to the
+night-vision routine at `0x800426A0`. The linked switch block reproduces
+eleven in-function targets and a trailing zero at `0x80011D20`. Only the
+3,696 code bytes add coverage.
+
+Mode 2 starts with `gMultiTextures[75]` at −1. On the way up, the step
+helper at `0x80040B50` stops reporting a change when it stores 13. On the
+way down, the scope removes its graphics and returns at −1. Drawing uses
+levels 0 through 12. The US view starts at (−100, −45) with width 200
+and height 90, so the jitter divisor `h + 1` ranges from 1 to 91.
+
+The cursor lines use slots 0–3 for the crosshairs, 4–12 and 13–21 for
+the rulers and 22–25 for the connector. The four text pointers come
+from words 4–7 of the existing eleven-word `D_8010DE90` block. The four
+halfword stores span the existing eight-byte `gSniperView` object.
+Neither view adds data credit.

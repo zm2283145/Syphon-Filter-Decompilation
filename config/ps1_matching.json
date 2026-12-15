@@ -18796,6 +18796,24 @@
         "asm_barrier",
         "shaping_local"
       ]
+    },
+    {
+      "name": "sub_80041830",
+      "address": "0x80041830",
+      "size": 3696,
+      "target_sha256": "a963657bbcea8dbde6bee94d8885e4271cab174babfc0239506a1a48616c059f",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gMultiTextures,sf_multi_origin,gSniperView,SfTargetCursorPolys,SfSniperArrowPolys,SfSniperBarPolys",
+        "--expand-div"
+      ],
+      "rodata": {
+        "address": "0x80011D20",
+        "size": 48,
+        "target_sha256": "35f88609ae0f80e762acdc62035eb3e385221e3b2fd3db6cb99fe5a8beab3f3f"
+      }
     }
   ],
   "external_functions": [

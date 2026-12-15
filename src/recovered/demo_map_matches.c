@@ -20751,3 +20751,354 @@ void sub_8003EE3C(SfTcVec *scr, int32_t fresh, int32_t bias)
 #undef SF_TC_XY
 }
 #endif
+
+/* 0x80041830: mode 2 (scope). Adapted from game_batch4.c and the permitted
+ * MrSapps/UnfilteredSyphon 76bbd94 InterfaceModeScopeAnimate. The two rulers
+ * share the cursor line array with the crosshairs and the text connector. */
+#ifdef SF_PS1_MATCHING
+uint8_t sub_80041830(uint8_t active)
+{
+    typedef struct {
+        uint32_t attribute;
+        int16_t x, y;
+        uint16_t w, h, tpage;
+        uint8_t u, v;
+        int16_t cx, cy;
+        uint8_t r, g, b;
+        int16_t mx, my;
+        int16_t scalex, scaley;
+        int32_t rotate, unk24, link;
+    } IfaceSprite;
+    typedef union {
+        struct { uint32_t addr, color; } words;
+        struct { uint32_t addr; uint8_t r, g, b, code; } bytes;
+    } Packet;
+    typedef struct {
+        uint32_t link;
+        int32_t depth;
+        Packet tag;
+        uint32_t xy0, xy1;
+    } IfaceLine;
+    typedef struct {
+        uint32_t link;
+        int32_t depth;
+        Packet tag;
+        uint32_t xy[4];
+        uint32_t pad;
+    } IfacePoly4;
+    typedef struct {
+        uint32_t link;
+        int32_t depth;
+        Packet tag;
+        uint32_t xy0, xy1, xy2;
+    } IfacePolyF3;
+    extern long gMultiTextures[];
+    extern int32_t SfInterfaceMode;
+    extern long D_80115F44;
+    extern SfDisplayView *gInterfaceWindow;
+    extern IfaceLine SfTargetCursorPolys[];
+    extern IfacePoly4 SfSniperBarPolys[];
+    extern IfacePolyF3 SfSniperArrowPolys[];
+    extern uint8_t sub_80040B50(uint8_t, long *);
+    extern uint8_t *sub_80040FDC(uint8_t *, int32_t, uint32_t, int32_t);
+    extern void iAnimateDirectionSprites(int32_t);
+    extern void iDestroyDirectionSprites(void);
+    extern uint8_t gSpareTextWindow;
+    extern int16_t gSniperView[4];
+    extern char *SfData_8010DE90[];
+    extern int32_t TextRemoveWindowNow(uint32_t);
+    extern uint8_t TextAddWindow(int16_t, int16_t, int16_t, int16_t);
+    extern void TextSetWindowMini(uint32_t, uint32_t);
+    extern uint16_t TextAddString(uint8_t, char *, int32_t, void *);
+    extern int rand(void);
+#define XY32(x, y) (((x) & 65535) | ((uint32_t)(y) << 16))
+    long *level;
+    int32_t lvl, scale;
+    int32_t i, cx, cy, w, h;
+    IfaceSprite *spr;
+    IfaceLine *line;
+
+    if (gMultiTextures[75] < 0 && (D_80115F44 != 0 || SfTargetCursorPolys[0].link != 0)) {
+        return SfInterfaceMode == 2;
+    }
+    level = &gMultiTextures[75];
+    if (!sub_80040B50(active, level)) {
+        return 0;
+    }
+    lvl = *level;
+    if (!active) {
+        if (gSpareTextWindow != 0xFF) {
+            TextRemoveWindowNow(gSpareTextWindow);
+            gSpareTextWindow = 0xFF;
+        }
+        if (lvl < 0) {
+            iDestroyDirectionSprites();
+            for (i = 0; i < 2; i++) {
+                EGSDisplayDeletePoly(gInterfaceWindow, (uint32_t *)&SfSniperArrowPolys[i]);
+            }
+            sf_texture_delete_sprite((uint32_t)gInterfaceWindow, (SfMultiRecord44 *)sf_ui_sprite_get(0x2D));
+            for (i = 0; i < 26; i++) {
+                EGSDisplayDeletePoly(gInterfaceWindow, (uint32_t *)&SfTargetCursorPolys[i]);
+            }
+            for (i = 0; i < 14; i++) {
+                EGSDisplayDeletePoly(gInterfaceWindow, (uint32_t *)&SfSniperBarPolys[i]);
+            }
+            return 0;
+        }
+    } else {
+        if (gSpareTextWindow == 0xFF) {
+            gSpareTextWindow = TextAddWindow(
+                (int16_t)(sf_ui_direction_view.x + sf_ui_direction_view.width + 11), -2, 100, 100);
+            TextSetWindowMini(gSpareTextWindow, 1);
+            TextSetWindowColor(gSpareTextWindow, 0x10, 0x60, 0x10);
+            TextAddString(gSpareTextWindow, SfData_8010DE90[4], 30, 0);
+            TextAddString(gSpareTextWindow, SfData_8010DE90[5], 20, 0);
+            TextAddString(gSpareTextWindow, SfData_8010DE90[6], 20, 0);
+            TextAddString(gSpareTextWindow, SfData_8010DE90[7], 25, 0);
+        }
+        if (lvl == 0) {
+            IfaceSprite *setup = (IfaceSprite *)sf_ui_sprite_get(0x2D);
+            setup->y = 0;
+            setup->x = 0;
+            setup->link = (int32_t)sf_multi_list_add(&gInterfaceWindow->sprites_90, (SfMultiRecord44 *)setup);
+            sub_80040FDC((uint8_t *)SfTargetCursorPolys, 26, 0x40FF40, 1);
+            for (i = 0; i < 14; i++) {
+                Packet *tag = &SfSniperBarPolys[i].tag;
+                SfSniperBarPolys[i].tag.words.color = 0x2840FF40;
+                if (i >= 8) {
+                    tag->bytes.code |= 2;
+                } else {
+                    tag->bytes.code &= ~2;
+                }
+                EGSDisplayAddPoly(gInterfaceWindow, (uint32_t *)&SfSniperBarPolys[i]);
+            }
+            for (i = 0; i < 2; i++) {
+                EGSDisplayAddPoly(gInterfaceWindow, (uint32_t *)&SfSniperArrowPolys[i]);
+            }
+            iSetupDirectionSprites(SfInterfaceMode);
+        }
+    }
+
+    spr = (IfaceSprite *)sf_ui_sprite_get(0x2D);
+    scale = (int32_t)((uint32_t)lvl << 12) / 12;
+    cx = sf_ui_direction_view.x * lvl / 12;
+    cy = sf_ui_direction_view.y * lvl / 12;
+    w = sf_ui_direction_view.width * lvl / 12;
+    h = sf_ui_direction_view.height * lvl / 12;
+    spr->scalex = scale;
+    gSniperView[0] = sf_multi_origin.x + cx;
+    gSniperView[1] = sf_multi_origin.y + cy;
+    if (w != 0 || h != 0) {
+        gSniperView[2] = w + 1;
+        gSniperView[3] = h + 1;
+    } else {
+        gSniperView[2] = 0;
+        gSniperView[3] = 0;
+    }
+
+    /* Two quads form each corner bracket. */
+    for (i = 0; i < 4; i++) {
+        int32_t x, y, x2, y2, x3, y3;
+        IfacePoly4 *p;
+
+        if (i & 1) {
+            x = cx;
+        } else {
+            x = cx + w + 1;
+        }
+        if (i & 2) {
+            y = cy;
+        } else {
+            y = cy + h + 1;
+        }
+        x2 = (i & 1) ? x + 20 : x - 20;
+        y2 = (i & 2) ? y + 15 : y - 15;
+        x3 = (i & 1) ? x + 3 : x - 3;
+        y3 = (i & 2) ? y + 2 : y - 2;
+        if (i & 1) {
+            x2 = x2 > 0 ? 0 : x2;
+            x3 = x3 > 0 ? 0 : x3;
+        } else {
+            if (x2 < 0) {
+                x2 = 0;
+            }
+            if (x3 < 0) {
+                x3 = 0;
+            }
+        }
+        if (i & 2) {
+            y2 = y2 > 0 ? 0 : y2;
+            y3 = y3 > 0 ? 0 : y3;
+        } else {
+            if (y2 < 0) {
+                y2 = 0;
+            }
+            if (y3 < 0) {
+                y3 = 0;
+            }
+        }
+        p = SfSniperBarPolys;
+        p += i * 2;
+        p[0].xy[0] = p[1].xy[0] = XY32(x, y);
+        p[0].xy[1] = p[1].xy[2] = XY32(x3, y3);
+        p[0].xy[2] = XY32(x, y2);
+        p[0].xy[3] = XY32(x3, y2);
+        p[1].xy[1] = XY32(x2, y);
+        p[1].xy[3] = XY32(x2, y3);
+    }
+
+    {
+        int32_t top = sf_ui_direction_view.y + sf_ui_direction_view.height;
+        int32_t m = sf_ui_direction_view.x;
+
+        SfSniperBarPolys[8].xy[0] = XY32(cx, top + 15);
+        SfSniperBarPolys[8].xy[1] = XY32(cx + w + 1, top + 15);
+        SfSniperBarPolys[8].xy[2] = XY32(cx, top + 16);
+        SfSniperBarPolys[8].xy[3] = XY32(cx + w + 1, top + 16);
+        SfSniperBarPolys[9].xy[0] = XY32(cx, top + 9);
+        SfSniperBarPolys[9].xy[1] = XY32(cx + 2, top + 9);
+        SfSniperBarPolys[9].xy[2] = XY32(cx, top + 15);
+        SfSniperBarPolys[9].xy[3] = XY32(cx + 2, top + 15);
+        SfSniperBarPolys[10].xy[0] = XY32(cx + w - 1, top + 9);
+        SfSniperBarPolys[10].xy[1] = XY32(cx + w + 1, top + 9);
+        SfSniperBarPolys[10].xy[2] = XY32(cx + w - 1, top + 15);
+        SfSniperBarPolys[10].xy[3] = XY32(cx + w + 1, top + 15);
+        SfSniperBarPolys[11].xy[0] = XY32(m - 19, cy);
+        SfSniperBarPolys[11].xy[1] = XY32(m - 17, cy);
+        SfSniperBarPolys[11].xy[2] = XY32(m - 19, cy + h + 1);
+        SfSniperBarPolys[11].xy[3] = XY32(m - 17, cy + h + 1);
+        SfSniperBarPolys[12].xy[0] = XY32(m - 17, cy);
+        SfSniperBarPolys[12].xy[1] = XY32(m - 10, cy);
+        SfSniperBarPolys[12].xy[2] = XY32(m - 17, cy + 1);
+        SfSniperBarPolys[12].xy[3] = XY32(m - 10, cy + 1);
+        SfSniperBarPolys[13].xy[0] = XY32(m - 17, cy + h);
+        SfSniperBarPolys[13].xy[1] = XY32(m - 10, cy + h);
+        SfSniperBarPolys[13].xy[2] = XY32(m - 17, cy + h + 1);
+        SfSniperBarPolys[13].xy[3] = XY32(m - 10, cy + h + 1);
+    }
+
+    /* Each pair of crosshairs jitters until the corresponding span opens. */
+    if (w > 100) {
+        SfTargetCursorPolys[0].xy0 = XY32(cx + 40, cy);
+        SfTargetCursorPolys[0].xy1 = XY32(cx + w - 40, cy);
+        SfTargetCursorPolys[1].xy0 = XY32(cx + 40, cy + h);
+        SfTargetCursorPolys[1].xy1 = XY32(cx + w - 40, cy + h);
+    } else {
+        int32_t r;
+
+        r = rand() % (h + 1) - h / 2;
+        SfTargetCursorPolys[0].xy0 = XY32(cx, r);
+        SfTargetCursorPolys[0].xy1 = XY32(cx + w, r);
+        r = rand() % (h + 1) - h / 2;
+        SfTargetCursorPolys[1].xy0 = XY32(cx, r);
+        SfTargetCursorPolys[1].xy1 = XY32(cx + w, r);
+    }
+    if (h > 70) {
+        SfTargetCursorPolys[2].xy0 = XY32(cx, cy + 30);
+        SfTargetCursorPolys[2].xy1 = XY32(cx, cy + h - 30);
+        SfTargetCursorPolys[3].xy0 = XY32(cx + w, cy + 30);
+        SfTargetCursorPolys[3].xy1 = XY32(cx + w, cy + h - 30);
+    } else {
+        int32_t r;
+
+        r = rand() % (h + 1) - h / 2;
+        SfTargetCursorPolys[2].xy0 = XY32(cx, r);
+        SfTargetCursorPolys[2].xy1 = XY32(cx + w, r);
+        r = rand() % (h + 1) - h / 2;
+        SfTargetCursorPolys[3].xy0 = XY32(cx, r);
+        SfTargetCursorPolys[3].xy1 = XY32(cx + w, r);
+    }
+
+    /* Each ruler has nine ticks centered on index 4. */
+    {
+        int32_t left = sf_ui_direction_view.x;
+
+        for (i = 0; i < 9; i++) {
+            int32_t d;
+
+            line = &SfTargetCursorPolys[4 + i];
+            line->xy0 = XY32(left - 18 + lvl * ((i & 1) ? 5 : 7) / 12, (i - 4) * h / 10);
+            d = lvl / 3 + 18;
+            line->xy1 = XY32(left - d, (i - 4) * h / 10);
+        }
+    }
+    {
+        int32_t baseTop = sf_ui_direction_view.y;
+        int32_t height = sf_ui_direction_view.height;
+
+        for (i = 0; i < 9; i++) {
+            int32_t top = baseTop + height;
+            IfaceLine *tick = &SfTargetCursorPolys[13 + i];
+            int16_t x = (i - 4) * w / 10;
+
+            tick->xy0 = XY32(x, (uint16_t)(top + (lvl / 4 + 15)));
+            tick->xy1 = XY32(x, (uint16_t)(top + 15 - ((i & 1) ? lvl / 3 : lvl / 2)));
+        }
+    }
+    {
+        int32_t top = sf_ui_direction_view.y + sf_ui_direction_view.height;
+        int32_t ax, ay, u, t;
+
+        SfSniperArrowPolys[0].xy0 = XY32(sf_ui_direction_view.x - 17, 0);
+        SfSniperArrowPolys[1].xy0 = (uint32_t)(top + 15) << 16;
+        u = lvl * 9 / 12 - 17;
+        ax = sf_ui_direction_view.x + u;
+        SfSniperArrowPolys[0].xy1 = XY32(ax, 3);
+        SfSniperArrowPolys[0].xy2 = XY32(ax, -3);
+        t = lvl * 7 / 12 - 15;
+        ay = top - t;
+        SfSniperArrowPolys[1].xy1 = XY32(4, ay);
+        SfSniperArrowPolys[1].xy2 = XY32(-4, ay);
+    }
+
+    iAnimateDirectionSprites(lvl);
+
+    /* Draw the connector to the spare-text window one segment at a time. */
+    switch (lvl) {
+    case 0:
+        SfTargetCursorPolys[22].xy0 = 0;
+        break;
+    case 3:
+        SfTargetCursorPolys[23].xy0 = SfTargetCursorPolys[23].xy1 = 0x04000400;
+        /* fallthrough */
+    case 1:
+    case 2:
+        SfTargetCursorPolys[22].xy1 = (uint32_t)((sf_ui_direction_view.y - 20) * lvl / 4) << 16;
+        break;
+    case 4:
+        SfTargetCursorPolys[22].xy1 = (uint32_t)(sf_ui_direction_view.y - 20) << 16;
+        SfTargetCursorPolys[23].xy0 = SfTargetCursorPolys[23].xy1 = SfTargetCursorPolys[22].xy1 | 1;
+        break;
+    case 6:
+        SfTargetCursorPolys[24].xy0 = SfTargetCursorPolys[24].xy1 = 0x04000400;
+        /* fallthrough */
+    case 5:
+        SfTargetCursorPolys[23].xy1 = XY32((lvl - 4) * 25, sf_ui_direction_view.y - 20);
+        break;
+    case 7:
+        SfTargetCursorPolys[23].xy1 =
+            XY32(sf_ui_direction_view.x + sf_ui_direction_view.width + 16, sf_ui_direction_view.y - 20);
+        SfTargetCursorPolys[24].xy0 = SfTargetCursorPolys[24].xy1 =
+            XY32(sf_ui_direction_view.x + sf_ui_direction_view.width + 16, sf_ui_direction_view.y - 19);
+        break;
+    case 8:
+        SfTargetCursorPolys[25].xy0 = SfTargetCursorPolys[25].xy1 = 0x04000400;
+        SfTargetCursorPolys[24].xy1 =
+            XY32(sf_ui_direction_view.x + sf_ui_direction_view.width + 16, (sf_ui_direction_view.y - 20) / 2);
+        break;
+    case 9:
+        SfTargetCursorPolys[24].xy1 = SfTargetCursorPolys[25].xy0 = SfTargetCursorPolys[25].xy1 =
+            XY32(sf_ui_direction_view.x + sf_ui_direction_view.width + 16, -6);
+        break;
+    case 10:
+        SfTargetCursorPolys[25].xy0 =
+            XY32(sf_ui_direction_view.x + sf_ui_direction_view.width + 11, -5);
+        SfTargetCursorPolys[25].xy1 =
+            XY32(sf_ui_direction_view.x + sf_ui_direction_view.width + 41, -5);
+        break;
+    }
+    SfTargetCursorPolys[22].xy0 = XY32(0, cy - 1);
+    return 1;
+#undef XY32
+}
+#endif

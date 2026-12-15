@@ -231,3 +231,13 @@ meter edges, five-pixel clamps and danger pulse use the retail display and
 text bindings. Empty constraints and shaping locals preserve register and
 stack layout; no instructions are embedded. The four label pointers are
 existing Data, and the host alias `SfInterfaceUpdate` adds no second credit.
+
+US `sub_80041830` (3,696 bytes, scope animation) adapts
+`src/xport/game_batch4.c`, the team's scope draft and
+[MrSapps/UnfilteredSyphon](https://github.com/MrSapps/UnfilteredSyphon/blob/76bbd94047fd53b2305913c595bc5d4eaef1b256/src/main/interface.c)
+`InterfaceModeScopeAnimate` with the author's permission. The two ruler
+loops use the project's view fields and packet layouts. The second packs
+signed halfword tick positions with an unsigned shift. The US compiler
+produces the full function and the separate 48-byte switch block at
+`0x80011D20` without register constraints. The switch block already belongs
+to `D_80011D20` in the data ledger.
