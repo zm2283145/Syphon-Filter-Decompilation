@@ -324,6 +324,42 @@ def symbolic_assembly(units, folder):
                        input=source.encode(), check=True)
 
 
+DIRECT_MEMORY = re.compile(r'(?m)^([ \t]*(lbu?|lhu?|lw|s[bhw])[ \t]+\$\d+,)(-214\d{7})[ \t]*$')
+
+
+def symbolic_memory(source, owners):
+    """Replace only explicit memory operands covered by a complete native field."""
+    refs = {}
+
+    def replace(match):
+        addr = int(match[3]) & 0xffffffff
+        width = {'b': 1, 'h': 2, 'w': 4}[match[2][1]]
+        if addr % width or not any(lo <= addr and addr + width <= hi for lo, hi in owners):
+            return match[0]
+        name = f'__sf_mem_{addr:08x}'
+        refs[name] = addr
+        return match[1] + name
+
+    return DIRECT_MEMORY.sub(replace, source), refs
+
+
+def reassemble_memory(units, folder, config):
+    # Collect witnesses before this pass so a new alias cannot prove its own storage.
+    owners = [(u.start, u.start + u.size) for u in units if not u.code and u.bank == 'MAIN']
+    for k, unit in enumerate(units):
+        if (not unit.code or unit.bank != 'MAIN' or unit.row.get('library') or unit.row.get('asm_source')
+                or unit.row.get('rodata') or unit.row.get('rodata_slots')):
+            continue
+        source, refs = symbolic_memory(unit.path.with_suffix('.s').read_text(), owners)
+        if not refs:
+            continue
+        unit.path = folder / f'{k}.o'
+        unit.bindings = {**unit.bindings, **refs}
+        subprocess.run(['python3', 'tools/maspsx_adapter.py', '--aspsx-version=' + config['assembler_version'],
+                        '--run-assembler', *unit.row.get('assembler_flags', []), '-o', matching.relative(unit.path)],
+                       cwd=matching.ROOT, input=source.encode(), check=True)
+
+
 def pool_literals(units, folder, targets):
     """Route constant-pool relocations to the native data already owning every byte."""
     labels = {(u.bank, u.start): k for k, u in enumerate(units) if not u.code and not u.storage}
@@ -724,6 +760,7 @@ def joint_link(config, build, units, targets, scopes):
     pool_literals(units, folder, targets)
     excluded, peers, sdk = assemble_sdk(units, folder, targets)
     add_storage(units, targets, folder, integer(config['global_pointer']), sdk)
+    reassemble_memory(units, folder, config)
     imports, report = {}, {}
     for key, unit in enumerate(units):
         if key in excluded:

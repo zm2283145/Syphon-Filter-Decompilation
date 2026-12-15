@@ -147,6 +147,14 @@ def test_displaced_array_access_needs_both_data_labels():
     assert joint.close(units, imports)[0] == [1]
 
 
+def test_symbolic_memory_requires_whole_fields_and_leaves_arithmetic_alone():
+    source = 'sb $0,-2146381788\nlw $2,-2146381788\nli $3,-2146381788\n'
+    result, refs = joint.symbolic_memory(source, [(0x8010d024, 0x8010d025)])
+    assert refs == {'__sf_mem_8010d024': 0x8010d024}
+    assert result == source.replace('-2146381788', '__sf_mem_8010d024', 1)
+    assert joint.symbolic_memory(source, []) == (source, {})
+
+
 def test_spu_heap_flag_requires_the_matching_mask_use():
     text = bytearray(0x44)
     struct.pack_into('<I', text, 0x24, 0x3c088000)
