@@ -5,7 +5,7 @@
  * The first function name and all type/local names remain unavailable;
  * iSetupDirectionSprites is transferred from its named prototype counterpart. Dependencies retain
  * their observed address/argument contracts; their implementations are separate. */
-sint32 sf_sub_80040328(uint32 weapon)
+sint32 sf_InterfaceBuildWeaponStrip(uint32 weapon)
 {
     uint32 arguments[4];
     uint32 description, destination, source, multi, count, j, block;

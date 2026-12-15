@@ -588,8 +588,8 @@ SF_API void TerrainZoom(int32_t * position, int32_t sector);
 SF_API void TerrainZoomAndOrient(int32_t * position, void * orientation, int32_t sector);
 SF_API void JoystickGobjTeleport(void *gobj, int32_t *position, void *orientation, int32_t flags);
 SF_API void TerrainUpdateActivation(uint8_t flag);
-SF_API void sub_80075E80(void); /* unnamed retail-only routine */
-SF_API void sub_80082724(void); /* unnamed retail-only routine */
+SF_API void CobjHotboxSweepGabeSector(void); /* unnamed retail-only routine */
+SF_API void StreamSynchronous(void); /* unnamed retail-only routine */
 SF_API void LOSVerifyHits(void * los_view);
 SF_API void LOSSortHits(void);
 SF_API int32_t MovementGobjInit(uint8_t * gobj, void * matrix, void * rotation, void * position, uint8_t add);
@@ -598,7 +598,7 @@ SF_API void MovementAddGobj(uint8_t *gobj);
 SF_API void particleGroupAdd(uint8_t * grp);
 SF_API void particleGroupDelete(uint8_t * grp);
 SF_API void iMovementUpdate5(void);
-SF_API void sub_8004A55C(uint8_t *gobj, uint8_t *cm); /* unnamed routine */
+SF_API void MovementUpdateActions(uint8_t *gobj, uint8_t *cm); /* unnamed routine */
 SF_API void PauseTerrainStream(void);
 SF_API void WeaponGetRounds(int32_t weapon, int32_t * clip, int32_t * reserve);
 SF_API void CheckStreamRequests(int32_t wait);

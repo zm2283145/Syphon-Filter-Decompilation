@@ -42,16 +42,16 @@ int32_t SetupSound(int32_t has_cd)
 
 
 /* SF1 unit: egs_misc_b part 17 of 28 */
-int32_t sub_800BED04(int32_t a0, int32_t a1)
+int32_t SoundRegisterVABWhole(int32_t a0, int32_t a1)
 {
-    return sub_800BED9C(a0, a1, 0);
+    return SoundRegisterVABPartly(a0, a1, 0);
 }
 
 
 /* SF1 unit: claude_main_r5 part 2 of 17 */
-/* 0x800BED24: sub_800BED24 (prototype MAP name SoundRegisterVABContinue, paired by opcode shape; UnfilteredSyphon snddrv.c). Continues a partial VAB body transfer with SsVabTransBodyPartly; on failure clears the transfer state (SfWord_801163E8 = -1, SfWord_801163EC = 0), otherwise records the block and its VAB id and returns the block once the transfer reports that id. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+/* 0x800BED24: SoundRegisterVABContinue (prototype MAP name SoundRegisterVABContinue, paired by opcode shape; UnfilteredSyphon snddrv.c). Continues a partial VAB body transfer with SsVabTransBodyPartly; on failure clears the transfer state (SfWord_801163E8 = -1, SfWord_801163EC = 0), otherwise records the block and its VAB id and returns the block once the transfer reports that id. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-uint8_t *sub_800BED24(uint8_t *blockPtr, uint8_t *vb, uint32_t size)
+uint8_t *SoundRegisterVABContinue(uint8_t *blockPtr, uint8_t *vb, uint32_t size)
 {
     typedef struct SfVcBlock {
         uint8_t pad00[8];
@@ -120,7 +120,7 @@ void ReleaseMIDI(void *midi)
 
 /* 0x800C0A78: PauseMusicUnderscore (demo MAP name). Pauses the playing
    underscore separators, or replays the paused ones on resume. */
-void sub_800C0A78(int32_t muted)
+void PauseMusicUnderscore(int32_t muted)
 {
     extern int16_t SsIsEos(int16_t access, int16_t sep);
     extern void SsSepPause(int16_t access, int16_t sep);
@@ -170,7 +170,7 @@ void sub_800C0A78(int32_t muted)
 
 /* 0x800C34C0: GetVolumesFromPan (demo MAP name). Splits a volume into
    left/right levels from a 0-359 degree pan, attenuating sounds behind. */
-void sub_800C34C0(int32_t volume, int32_t pan, int16_t *left, int16_t *right, int32_t mode)
+void GetVolumesFromPan(int32_t volume, int32_t pan, int16_t *left, int16_t *right, int32_t mode)
 {
     extern int16_t SfHalf_80116858[];
     extern int16_t gStereoMode;
@@ -231,7 +231,7 @@ void sub_800C34C0(int32_t volume, int32_t pan, int16_t *left, int16_t *right, in
 /* 0x800BED9C: SoundRegisterVABPartly (prototype MAP name). Opens a VAB header
    in the next free slot 8-15, transfers its body (whole or partly) and
    restores the game sound records the header carries. */
-int32_t sub_800BED9C(int32_t a0, int32_t a1, int32_t a2)
+int32_t SoundRegisterVABPartly(int32_t a0, int32_t a1, int32_t a2)
 {
     typedef struct SfVabRecordView {
         uint16_t kind;
@@ -726,7 +726,7 @@ void SfXAReadyCallback(int32_t status)
                                              SfWord_80116870->word8)) {
                         sf_stream_cd_control(9, 0);
                         gXAPlaying = 0;
-                        sub_800C6264();
+                        ResetXARequestQueue();
                     } else {
                         SfRecord12 *request = SfWord_80116870;
                         SfWord_8011687C = 64;
@@ -757,7 +757,7 @@ void SfXAReadyCallback(int32_t status)
         if (++gXAStopFrame >= 6) {
             sf_stream_cd_control(9, 0);
             gXAPlaying = 0;
-            sub_800C6264();
+            ResetXARequestQueue();
             gXAStopFrame = 0;
         }
     }
@@ -779,7 +779,7 @@ void PrepareXA(void)
             oldreadycallback = old;
         param[0] = 200;
         CdControlB(14, param, 0);
-        sub_800C6264();
+        ResetXARequestQueue();
         gXAPlaying = 0;
         gXAPaused = 0;
         gXAStatus = 1;
@@ -815,7 +815,7 @@ void StopXA(void)
         gXAPlaying = 0;
         sf_stream_cd_control(9, 0);
         SsSetSerialVol(0, 0, 0);
-        sub_800C6264();
+        ResetXARequestQueue();
     }
 }
 
@@ -993,7 +993,7 @@ void AdjustRunningMusicVol(void)
     if (gPlayingMIDIUnderscore == 0)
         return;
     SetMIDIVolPan(gPlayingMIDIUnderscore[gUnderscoreID].volume, gPlayingMIDIUnderscore[gUnderscoreID].pan);
-    sub_800C34C0(gPlayingMIDIUnderscore[gUnderscoreID].volume, gPlayingMIDIUnderscore[gUnderscoreID].pan, &left, &right, gPlayingMIDIUnderscore[gUnderscoreID].mode);
+    GetVolumesFromPan(gPlayingMIDIUnderscore[gUnderscoreID].volume, gPlayingMIDIUnderscore[gUnderscoreID].pan, &left, &right, gPlayingMIDIUnderscore[gUnderscoreID].mode);
     midi = FindMIDIByID(gPlayingMIDIUnderscore[gUnderscoreID].seq);
     if (midi != -1)
     {
@@ -1001,9 +1001,9 @@ void AdjustRunningMusicVol(void)
             sub_800F7AFC(gPlayingMIDIUnderscore[gUnderscoreID].seq, (int16_t)i, left, right);
     }
     if (left == 0 && right == 0)
-        sub_800C0A78(1);
+        PauseMusicUnderscore(1);
     else
-        sub_800C0A78(0);
+        PauseMusicUnderscore(0);
 }
 
 void SetLoopingVolume(SfLoopSound *sound, int16_t volume, int16_t pan)
@@ -1152,9 +1152,9 @@ void ClearVABsResolvedFlag(uint8_t *blockPtr)
 
 
 /* SF1 unit: claude_main_r6_forced part 4 of 4 */
-/* 0x800BF2A0: sub_800BF2A0 (prototype MAP name SetupAllLoaded, shape 1.000; kept under its existing binding name because the host forwarding layer and two matched callers use it; UnfilteredSyphon snddrv.c). Resolves every registered sound bank once: SEQ sounds look up their MIDI descriptor (99 when none, where the prototype used 0xFF), then each unresolved bank's sounds are linked to the bank they reference by ID or number (types 7/8 and 9/10), copying the voice parameters, and bit 31 marks the bank resolved; finally ReverbSet. FORCED match (dead declaration initialisers, see the comment in the body). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in. */
+/* 0x800BF2A0: SetupAllLoaded (prototype MAP name SetupAllLoaded, shape 1.000; kept under its existing binding name because the host forwarding layer and two matched callers use it; UnfilteredSyphon snddrv.c). Resolves every registered sound bank once: SEQ sounds look up their MIDI descriptor (99 when none, where the prototype used 0xFF), then each unresolved bank's sounds are linked to the bank they reference by ID or number (types 7/8 and 9/10), copying the voice parameters, and bit 31 marks the bank resolved; finally ReverbSet. FORCED match (dead declaration initialisers, see the comment in the body). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in. */
 #ifdef SF_PS1_MATCHING
-void sub_800BF2A0(int16_t revType, int16_t revDepth)
+void SetupAllLoaded(int16_t revType, int16_t revDepth)
 {
     /* FORCED: byID and t are initialised to 0 at their declarations although retail never stores those zeros
        (its only zero moves are the two loop-counter inits at 0x800BF310 and 0x800BF3EC); the dead initialisers
@@ -1292,7 +1292,7 @@ void sub_800BF2A0(int16_t revType, int16_t revDepth)
 }
 #endif
 
-/* 0x800C12E4: SetSoundVol (prototype MAP name, shape 0.988; UnfilteredSyphon snddrv.c). Sets the volume of a bank sound: groups recurse over their idle members, one-shot/voiced sounds store it, looping sounds either apply it at once (GetVolumesFromPan = sub_800C34C0, SetLoopingVolume) or schedule a SoundEvent fade (mode 3 rescales a fade in progress), and SEQ/SEP sounds set a libsnd crescendo scaled by the master volume table, unless the sequence slot is 99 (retail-only test). -3 fades out and stops. Parameters are signed halfwords (main_b.h corrected in a separate commit). --expand-div for the checked divisions. FORCED (block_barrier): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in. */
+/* 0x800C12E4: SetSoundVol (prototype MAP name, shape 0.988; UnfilteredSyphon snddrv.c). Sets the volume of a bank sound: groups recurse over their idle members, one-shot/voiced sounds store it, looping sounds either apply it at once (GetVolumesFromPan = GetVolumesFromPan, SetLoopingVolume) or schedule a SoundEvent fade (mode 3 rescales a fade in progress), and SEQ/SEP sounds set a libsnd crescendo scaled by the master volume table, unless the sequence slot is 99 (retail-only test). -3 fades out and stops. Parameters are signed halfwords (main_b.h corrected in a separate commit). --expand-div for the checked divisions. FORCED (block_barrier): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in. */
 #ifdef SF_PS1_MATCHING
 void SetSoundVol(uint32_t blockPtr, int16_t snd, int16_t vol, int16_t time, int16_t mode)
 {
@@ -1387,7 +1387,7 @@ void SetSoundVol(uint32_t blockPtr, int16_t snd, int16_t vol, int16_t time, int1
             if (time == 0) {
                 RemoveSoundEvent(FindSoundEvent(4, (int32_t)block, snd));
                 sounds[snd].vol = vol;
-                sub_800C34C0(sounds[snd].vol, sounds[snd].pan, &left, &right, sounds[snd].unk12);
+                GetVolumesFromPan(sounds[snd].vol, sounds[snd].pan, &left, &right, sounds[snd].unk12);
                 SetLoopingVolume((SfLoopSound *)&sounds[snd], left, right);
                 if (stop) {
                     StopSound(block, snd);
@@ -1404,7 +1404,7 @@ void SetSoundVol(uint32_t blockPtr, int16_t snd, int16_t vol, int16_t time, int1
                         d = vol - ev->value;
                         if (d == 0) {
                             sounds[snd].vol = vol;
-                            sub_800C34C0(sounds[snd].vol, sounds[snd].pan, &left, &right, sounds[snd].unk12);
+                            GetVolumesFromPan(sounds[snd].vol, sounds[snd].pan, &left, &right, sounds[snd].unk12);
                             SetLoopingVolume((SfLoopSound *)&sounds[snd], left, right);
                             RemoveSoundEvent(ev);
                             if (stop) {
@@ -1619,7 +1619,7 @@ int16_t PlaySoundVolPan(void *block, int16_t sound, int16_t vol, int16_t pan)
     }
     switch (sounds[sound].flags & 0x1F) {
     case 0:
-        sub_800C34C0(sounds[sound].vol, sounds[sound].pan, &left, &right, sounds[sound].mode);
+        GetVolumesFromPan(sounds[sound].vol, sounds[sound].pan, &left, &right, sounds[sound].mode);
         if (left != 0 || right != 0) {
             EnterCriticalSection();
             SsVoKeyOn((sounds[sound].vab << 8) | sounds[sound].prog, (sounds[sound].tone << 8) | sounds[sound].note, left, right);
@@ -1627,7 +1627,7 @@ int16_t PlaySoundVolPan(void *block, int16_t sound, int16_t vol, int16_t pan)
         }
         break;
     case 14:
-        sub_800C34C0(sounds[sound].vol, sounds[sound].pan, &left, &right, sounds[sound].mode);
+        GetVolumesFromPan(sounds[sound].vol, sounds[sound].pan, &left, &right, sounds[sound].mode);
         if (left != 0 || right != 0) {
             if (sounds[sound].voice_count != -1) {
                 for (i = 0; i < sounds[sound].voice_count; i++) {
@@ -1659,7 +1659,7 @@ int16_t PlaySoundVolPan(void *block, int16_t sound, int16_t vol, int16_t pan)
         if (sounds[sound].voice_count != -1) {
             return -1;
         }
-        sub_800C34C0(sounds[sound].vol, sounds[sound].pan, &left, &right, sounds[sound].mode);
+        GetVolumesFromPan(sounds[sound].vol, sounds[sound].pan, &left, &right, sounds[sound].mode);
         EnterCriticalSection();
         sounds[sound].voices = SsVoKeyOn((sounds[sound].vab << 8) | sounds[sound].prog,
                                          (sounds[sound].tone << 8) | sounds[sound].note, 1, 1);
@@ -1678,7 +1678,7 @@ int16_t PlaySoundVolPan(void *block, int16_t sound, int16_t vol, int16_t pan)
         break;
     case 2:
         if (sounds[sound].seq != 99) {
-            sub_800C34C0(sounds[sound].vol, sounds[sound].pan, &left, &right, sounds[sound].mode);
+            GetVolumesFromPan(sounds[sound].vol, sounds[sound].pan, &left, &right, sounds[sound].mode);
             if (left != 0 || right != 0) {
                 StopSound(block, sound);
                 if (sounds[sound].sep == -1) {
@@ -1740,7 +1740,7 @@ int32_t PlayXADirect(uint8_t *xa, int16_t track, int16_t vol, int16_t pan, int16
         if (v >= 0x80) {
             v = 0x7F;
         }
-        sub_800C34C0((int16_t)v, pan, &left, &right, 2);
+        GetVolumesFromPan((int16_t)v, pan, &left, &right, 2);
         if (duck != 0 && gDucking != 1) {
             if (gDucking != 2) {
                 gPreDuckSFXVol = SfHalf_80116858[0];
@@ -1810,9 +1810,9 @@ int32_t PlayXADirectByIDwCB(int32_t id, int16_t vol, int16_t pan, int16_t a3, in
 
 
 /* SF1 unit: claude_main_r5 part 5 of 17 */
-/* 0x800C0EB0: sub_800C0EB0 (prototype MAP name SetMusicUnderscoreVol, paired by opcode shape; UnfilteredSyphon snddrv.c). Sets the volume of a music underscore sound: -1 restores the default, -3 fades to zero and stops; without a playing underscore it only stores the value, with time 0 it applies at once (AdjustRunningMusicVol), otherwise it schedules or retimes a type-10 SoundEvent slide (mode 3 rescales by the slide in progress). --expand-div for the checked divisions. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+/* 0x800C0EB0: SetMusicUnderscoreVol (prototype MAP name SetMusicUnderscoreVol, paired by opcode shape; UnfilteredSyphon snddrv.c). Sets the volume of a music underscore sound: -1 restores the default, -3 fades to zero and stops; without a playing underscore it only stores the value, with time 0 it applies at once (AdjustRunningMusicVol), otherwise it schedules or retimes a type-10 SoundEvent slide (mode 3 rescales by the slide in progress). --expand-div for the checked divisions. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-void sub_800C0EB0(void *blockPtr, int16_t snd, int16_t vol, int16_t time, int16_t mode)
+void SetMusicUnderscoreVol(void *blockPtr, int16_t snd, int16_t vol, int16_t time, int16_t mode)
 {
     typedef struct SfMuEntry {
         uint8_t pad00[9];
@@ -1917,9 +1917,9 @@ void sub_800C0EB0(void *blockPtr, int16_t snd, int16_t vol, int16_t time, int16_
 
 
 /* SF1 unit: demo_map_matches part 77 of 270 */
-/* 0x800C1234: sub_800C1234 (authored name; counterpart unnamed in both MAPs). Records the XA volume and pan in gLastXAVol/gLastXAPan, scales the volume to 60 percent capped at 127, converts it to left/right levels through sub_800C34C0 (mode 2) and applies them with SsSetSerialVol when either is non-zero. Reconstructed from the US retail executable. */
+/* 0x800C1234: SetXAVolumePan (authored name; counterpart unnamed in both MAPs). Records the XA volume and pan in gLastXAVol/gLastXAPan, scales the volume to 60 percent capped at 127, converts it to left/right levels through GetVolumesFromPan (mode 2) and applies them with SsSetSerialVol when either is non-zero. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-void sub_800C1234(int32_t unused0, int32_t unused1, int16_t volume, int16_t pan)
+void SetXAVolumePan(int32_t unused0, int32_t unused1, int16_t volume, int16_t pan)
 {
     extern int16_t gLastXAVol;
     extern int16_t gLastXAPan;
@@ -1932,7 +1932,7 @@ void sub_800C1234(int32_t unused0, int32_t unused1, int16_t volume, int16_t pan)
     scaled = volume * 60 / 100;
     if (scaled > 127)
         scaled = 127;
-    sub_800C34C0((int16_t)scaled, pan, &left, &right, 2);
+    GetVolumesFromPan((int16_t)scaled, pan, &left, &right, 2);
     if (left || right)
         SsSetSerialVol(0, left, right);
 }
@@ -2065,7 +2065,7 @@ void SetSoundPan(int32_t block_arg, int16_t snd_arg, int16_t pan_arg, int16_t di
                 }
                 if ((int16_t)time_arg == 0) {
                     sounds[snd].pan = pan_arg;
-                    sub_800C34C0(sounds[snd].vol, (int16_t)pan_arg, &left, &right, sounds[snd].mode);
+                    GetVolumesFromPan(sounds[snd].vol, (int16_t)pan_arg, &left, &right, sounds[snd].mode);
                     for (i = 0; i < sounds[snd].voices; i++) {
                         voice = (int16_t)GetVoiceFromField(sounds[snd].voice_field, i);
                         GetVoiceVolume(gVabBlock[sounds[snd].vab], sounds[snd].prog, i, left, right, &vl, &vr);
@@ -2633,7 +2633,7 @@ void SetMasterVolume(int32_t which, int16_t volume)
     extern SfMasterUnderscore *sfMasterUnderscore __asm__("gPlayingMIDIUnderscore");
     extern SfMasterBlock *sfMasterBanks[16] __asm__("gVabBlock");
     extern int16_t sfMasterLevels[] __asm__("SfHalf_80116858");
-    extern void sub_800C4AC4(void);
+    extern void RemoveMasterVolumeFades(void);
     extern void AdjustRunningMusicVol(void);
     extern void sfMasterSetSound(SfMasterBlock *, int16_t, int16_t, int16_t, int16_t) __asm__("SetSoundVol");
     int16_t left, right, xa_volume;
@@ -2642,7 +2642,7 @@ void SetMasterVolume(int32_t which, int16_t volume)
 
     if (gDucking != 0 && gDucking != 3 && which != 2) {
         if (gDucking == 2)
-            sub_800C4AC4();
+            RemoveMasterVolumeFades();
         gDucking = 0;
         SetMasterVolume(0, gPreDuckSFXVol);
         SetMasterVolume(1, gPreDuckMusicVol);
@@ -2656,7 +2656,7 @@ void SetMasterVolume(int32_t which, int16_t volume)
         xa_volume = gLastXAVol * 60 / 100;
         if (xa_volume >= 128)
             xa_volume = 127;
-        sub_800C34C0(xa_volume, gLastXAPan, &left, &right, which);
+        GetVolumesFromPan(xa_volume, gLastXAPan, &left, &right, which);
         SsSetSerialVol(0, left, right);
     }
     for (i = 0; i < 16; i++) {
@@ -2685,7 +2685,7 @@ void SetMasterVolume(int32_t which, int16_t volume)
 #pragma warning(disable: 4244) /* narrowing stores mirror the original byte and halfword writes */
 #endif
 
-/* 0x800C3ADC: DoSoundTick (prototype snddrv.c DoSoundTick (SIPHON.MAP); inventory entry was unidentified_code_800C3ADC). Per-tick sound event processor: walks gSEvent (pitch glide 0, pan 2/3, volume 4, stop 9, MIDI underscore volume 10, movie volume 11, retail master-volume fades 12/13 through SetMasterVolume with gDucking = 3 around the call), fires the VAB-transfer callback, then (retail) calls sub_800C60D8 and, while ducked (gDucking 1) with no XA playing, starts the two master-volume restore fades to gPreDuckSFXVol / gPreDuckMusicVol (step 1 every 40 / d ticks, or d / 40 per tick; on failure restores at once), then the user XA callback. Retail also skips to the next event (not to the end) while a delayed event counts down. The prototype body is otherwise taken as-is (gotos, FadeDownMovieSound's divisor-variable form for the fade setup). Clean C (publisher round 10: the natural SfHalf_80116858[ev->kind - 12] became assemblable when tools/maspsx_adapter.py accepted indexed small-extern operands; the duplicate_alias view used by the r14C delivery is gone). Overlap: the view starts at SfWord_80116840 and is read at +24/+26 = SfHalf_80116858[0..1]. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/snddrv.c, used with the author's permission) as orientation. PS1-only. */
+/* 0x800C3ADC: DoSoundTick (prototype snddrv.c DoSoundTick (SIPHON.MAP); inventory entry was unidentified_code_800C3ADC). Per-tick sound event processor: walks gSEvent (pitch glide 0, pan 2/3, volume 4, stop 9, MIDI underscore volume 10, movie volume 11, retail master-volume fades 12/13 through SetMasterVolume with gDucking = 3 around the call), fires the VAB-transfer callback, then (retail) calls MuteSerialVolumeAfterXA and, while ducked (gDucking 1) with no XA playing, starts the two master-volume restore fades to gPreDuckSFXVol / gPreDuckMusicVol (step 1 every 40 / d ticks, or d / 40 per tick; on failure restores at once), then the user XA callback. Retail also skips to the next event (not to the end) while a delayed event counts down. The prototype body is otherwise taken as-is (gotos, FadeDownMovieSound's divisor-variable form for the fade setup). Clean C (publisher round 10: the natural SfHalf_80116858[ev->kind - 12] became assemblable when tools/maspsx_adapter.py accepted indexed small-extern operands; the duplicate_alias view used by the r14C delivery is gone). Overlap: the view starts at SfWord_80116840 and is read at +24/+26 = SfHalf_80116858[0..1]. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/snddrv.c, used with the author's permission) as orientation. PS1-only. */
 #ifdef SF_PS1_MATCHING
 void DoSoundTick(void)
 {
@@ -2710,7 +2710,7 @@ void DoSoundTick(void)
     extern void sfStChangePitch_(int16_t voice, int16_t vab, int16_t prog, int16_t tone, int16_t a, int16_t b, int16_t c) __asm__("SsUtChangePitch");
     extern void sfStStopSound_(SfStBlock *block, int16_t id) __asm__("StopSound");
     extern int16_t sfStAddPan_(int16_t pan, int16_t step) __asm__("AddPan");
-    extern void sfStVolumes_(int16_t vol, int16_t pan, int16_t *left, int16_t *right, uint8_t which) __asm__("sub_800C34C0");
+    extern void sfStVolumes_(int16_t vol, int16_t pan, int16_t *left, int16_t *right, uint8_t which) __asm__("GetVolumesFromPan");
     extern void sfStSeqSetVol_(int16_t seq, int16_t l, int16_t r) __asm__("SsSeqSetVol");
     extern void sfStSepSetVol_(int16_t seq, int16_t sep, int16_t l, int16_t r) __asm__("sub_800F7AFC");
     extern void sfStLoopVol_(SfStEntry *s, int16_t l, int16_t r) __asm__("SetLoopingVolume");
@@ -2723,7 +2723,7 @@ void DoSoundTick(void)
     extern int16_t sfStVABComplete_(void) __asm__("SoundRegisterVABComplete");
     extern int32_t sfStPlayingXA_(void) __asm__("PlayingXA");
     extern int32_t sfStXAPos_(void) __asm__("GetXAPos");
-    extern void sfStXATick_(void) __asm__("sub_800C60D8");
+    extern void sfStXATick_(void) __asm__("MuteSerialVolumeAfterXA");
     SfStEvent *ev;
     SfStEntry *sounds;
     int16_t left, right;
@@ -3039,8 +3039,8 @@ int32_t RemoveSoundEvent(void *event)
 
 
 /* SF1 unit: claude_main_r1 part 16 of 29 */
-/* 0x800C4AC4: sub_800C4AC4 (retail inventory name). Walks the gSEvent sound-event list and removes every event of kind 12 or 13 with RemoveSoundEvent. Match-main round 2, reconstructed from the US retail executable. */
-void sub_800C4AC4(void)
+/* 0x800C4AC4: RemoveMasterVolumeFades (retail inventory name). Walks the gSEvent sound-event list and removes every event of kind 12 or 13 with RemoveSoundEvent. Match-main round 2, reconstructed from the US retail executable. */
+void RemoveMasterVolumeFades(void)
 {
     uint8_t *event = (uint8_t *)gSEvent;
 
@@ -3091,7 +3091,7 @@ int32_t SoundSeqCallback(int16_t access, int16_t seq, int16_t data)
     extern void SsSepPlay(int16_t access, int16_t sep, int8_t mode, int16_t repeats);
     extern void sub_800F7AFC(int16_t access, int16_t sep, int16_t left, int16_t right);
     extern void SsChannelMute(int16_t access, int16_t sep, int32_t mask);
-    extern void sub_800C34C0(int32_t volume, int32_t pan, int16_t *left, int16_t *right, int32_t mode);
+    extern void GetVolumesFromPan(int32_t volume, int32_t pan, int16_t *left, int16_t *right, int32_t mode);
     int16_t left;
     int16_t right;
     int32_t i;
@@ -3323,7 +3323,7 @@ int32_t SoundSeqCallback(int16_t access, int16_t seq, int16_t data)
         if (SfByte_8010DF8C[seq] == 0) {
             SfHalf_80116420 = 0;
             SsSepStop(access, seq);
-            sub_800C34C0(((int16_t *)&sf_midi_volume_pan_view)[0], ((int16_t *)&sf_midi_volume_pan_view)[1], &left, &right, 1);
+            GetVolumesFromPan(((int16_t *)&sf_midi_volume_pan_view)[0], ((int16_t *)&sf_midi_volume_pan_view)[1], &left, &right, 1);
             sub_800F7AFC(access, SfByte_80116868[data - 16] - 1, left, right);
             SsSepPlay(access, SfByte_80116868[data - 16] - 1, 1, 0);
             if (SfByte_80116422 != 0) {
@@ -3384,7 +3384,7 @@ int32_t SoundSeqCallback(int16_t access, int16_t seq, int16_t data)
         if (SfByte_8010DF8C[seq] == 0) {
             SfHalf_80116420 = 0;
             SsSepStop(access, seq);
-            sub_800C34C0(((int16_t *)&sf_midi_volume_pan_view)[0], ((int16_t *)&sf_midi_volume_pan_view)[1], &left, &right, 1);
+            GetVolumesFromPan(((int16_t *)&sf_midi_volume_pan_view)[0], ((int16_t *)&sf_midi_volume_pan_view)[1], &left, &right, 1);
             sub_800F7AFC(access, data + (int16_t)(SfByte_80116423 * 16 - 64), left, right);
             SsSepPlay(access, data + (int16_t)(SfByte_80116423 * 16 - 64), 1, 0);
             SfByte_80116423 = 0;
@@ -3555,8 +3555,8 @@ uint8_t sub_800C5E3C(int32_t set)
 
 
 /* SF1 unit: claude_main_r3 part 5 of 35 */
-/* 0x800C60D8: sub_800C60D8 (inventory boundary unidentified_code_800C60D8). When the serial (CD audio) volume flag SfWord_8011643C is set, mutes it with SsSetSerialVol(0, 0, 0) and clears the flag. Match-main round 3, reconstructed from the US retail executable. */
-void sub_800C60D8(void)
+/* 0x800C60D8: MuteSerialVolumeAfterXA (inventory boundary unidentified_code_800C60D8). When the serial (CD audio) volume flag SfWord_8011643C is set, mutes it with SsSetSerialVol(0, 0, 0) and clears the flag. Match-main round 3, reconstructed from the US retail executable. */
+void MuteSerialVolumeAfterXA(void)
 {
     extern int32_t SfWord_8011643C;
 
@@ -3605,7 +3605,7 @@ uint8_t *CDLongToPos(uint32_t sector, uint8_t *position)
 
 
 /* SF1 unit: egs_misc_b part 26 of 28 */
-void sub_800C6264(void)
+void ResetXARequestQueue(void)
 {
     int32_t offset;
 

@@ -107,14 +107,14 @@ uint32 sub_800D837C()
     {
         if ((uint8)SF_DRAFT_PTR(uint8, 0x80122659u)[v7] == 128)
         {
-            sub_800D7AEC(sf_draft_guest_address(v2), sf_draft_guest_address(v6), v0);
-            sub_800D7AEC(sf_draft_guest_address(&SF_DRAFT_PTR(uint32, 0x801224B4u)[v3]), sf_draft_guest_address(((uint8 *)(&SF_DRAFT_PTR(uint32, 0x8012265Cu)[1]) + v7 + 2)), v0);
-            sub_800D7AEC(sf_draft_guest_address(&SF_DRAFT_PTR(uint32, 0x801224F0u)[v3]), sf_draft_guest_address(((uint8 *)(&SF_DRAFT_PTR(uint32, 0x8012265Cu)[3]) + v7 + 2)), v0);
-            sub_800D7AEC(sf_draft_guest_address(v5), sf_draft_guest_address(v4), v0);
+            EGSDeviceControllerDecodePacket(sf_draft_guest_address(v2), sf_draft_guest_address(v6), v0);
+            EGSDeviceControllerDecodePacket(sf_draft_guest_address(&SF_DRAFT_PTR(uint32, 0x801224B4u)[v3]), sf_draft_guest_address(((uint8 *)(&SF_DRAFT_PTR(uint32, 0x8012265Cu)[1]) + v7 + 2)), v0);
+            EGSDeviceControllerDecodePacket(sf_draft_guest_address(&SF_DRAFT_PTR(uint32, 0x801224F0u)[v3]), sf_draft_guest_address(((uint8 *)(&SF_DRAFT_PTR(uint32, 0x8012265Cu)[3]) + v7 + 2)), v0);
+            EGSDeviceControllerDecodePacket(sf_draft_guest_address(v5), sf_draft_guest_address(v4), v0);
         }
         else
         {
-            sub_800D7AEC(sf_draft_guest_address(v2), sf_draft_guest_address(((uint8 *)(&SF_DRAFT_PTR(uint8, 0x80122658u)[v7]))), v0);
+            EGSDeviceControllerDecodePacket(sf_draft_guest_address(v2), sf_draft_guest_address(((uint8 *)(&SF_DRAFT_PTR(uint8, 0x80122658u)[v7]))), v0);
             SF_DRAFT_PTR(uint8, 0x80122401u)[v1] = 0;
             SF_DRAFT_PTR(uint8, 0x8012243Du)[v1] = 0;
             SF_DRAFT_PTR(uint8, 0x80122479u)[v1] = 0;
@@ -352,7 +352,7 @@ sint32 sub_80045554(sint32 a1, sint32 a2)
     return result;
 }
 
-sint32 sub_80087528(sint32 a1)
+sint32 TextRecolorString(sint32 a1)
 {
     FUNCTION_MARKER(0x80087528u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -488,7 +488,7 @@ sint32 sub_8002A634(sint16 a1, sint16 a2)
     return *SF_DRAFT_PTR(_DWORD, (76 * a1 + (*SF_DRAFT_PTR(uint32, SF_ADDR_gameObjectsInfo)) + 52));
 }
 
-BOOL sub_800156DC(uint32 a1, uint32 a2)
+BOOL SysCopyMessageQueue(uint32 a1, uint32 a2)
 {
     FUNCTION_MARKER(0x800156DCu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -625,7 +625,7 @@ sint32 sf_EGSDisplayTransformWorldPointToScreen(sint32 a1, sint32 a2, uint32 a3)
     return 1;
 }
 
-sint32 sub_8003CED0(uint32 a1)
+sint32 InterfacePlaceRadarBomb(uint32 a1)
 {
     FUNCTION_MARKER(0x8003CED0u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -810,7 +810,7 @@ LABEL_10:
     return sub_80081E20(v2);
 }
 
-sint32 sub_800287AC(sint32 a1, sint32 a2, sint32 a3)
+sint32 CASSelectSequence(sint32 a1, sint32 a2, sint32 a3)
 {
     FUNCTION_MARKER(0x800287ACu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -847,7 +847,7 @@ sint32 sub_800287AC(sint32 a1, sint32 a2, sint32 a3)
     return v4 != -1 ? v4 : 0;
 }
 
-sint32 sub_800356CC(sint32 a1)
+sint32 JoystickGobjShouldCollideWithEdges(sint32 a1)
 {
     FUNCTION_MARKER(0x800356CCu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -866,7 +866,7 @@ sint32 sub_800356CC(sint32 a1)
         v4 = *((uint8 *)v3 + 8);
         if (v4 == 4 || (v5 = *v3, (v5 & 0x1000) != 0) || v4 == 10 || (v5 & 0x8000) != 0 || v4 == 12 || (result = 0, v4 == 2))
         {
-            v6 = sub_8003566C(a1);
+            v6 = JoystickGobjIsInFastWalkBack(a1);
             result = 0;
             if (!v6)
             {
@@ -1137,7 +1137,7 @@ uint32 sf_KillAllEventsForSound(sint32 a1, sint16 a2)
     return sf_draft_guest_address(result);
 }
 
-BOOL sub_800283E0(sint32 a1, uint32 a2, uint32 a3)
+BOOL CASRuleCheckFlags(sint32 a1, uint32 a2, uint32 a3)
 {
     FUNCTION_MARKER(0x800283E0u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */

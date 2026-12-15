@@ -21,7 +21,7 @@ sint32 sub_8013E8F4(void)
     return 0;
 }
 
-uint32 sub_800834D8(void)
+uint32 TextExpirePersistentStrings(void)
 {
     FUNCTION_MARKER(0x800834D8u, "SCUS_942.40");
     uint32 flag = sub_80016160() & 0xFFu;

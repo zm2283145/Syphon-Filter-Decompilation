@@ -21,7 +21,7 @@ from matching_config import read_config
 MANIFEST = json.loads((ROOT / 'config/recovered_functions.json').read_text())
 FUNCTIONS = {f['name']: f for f in MANIFEST['functions']}
 MATCHING = read_config(ROOT / 'config/ps1_matching.json')
-ENTRY_NAMES = ['sub_8001C780', 'GameCameraSetModeDefault', 'GameCameraActivate', 'GameCameraActivateAndDisplay']
+ENTRY_NAMES = ['GameCameraRequestModeBit', 'GameCameraSetModeDefault', 'GameCameraActivate', 'GameCameraActivateAndDisplay']
 
 
 @pytest.mark.parametrize('build_name', ['prototype-1998-11-11', 'retail-1.0', 'retail-1.1'])
@@ -42,8 +42,8 @@ def test_requested_modes_and_real_default_chains(request, sandbox, psx_globals, 
     addresses = {n: int(s[symbol_key], 16) for n, s in symbols.items() if s.get(symbol_key) is not None}
     guest_addresses = {n: int(s['address'], 16) for n, s in symbols.items()}
     externals = {f['name']: f for f in MATCHING['external_functions']}
-    apply_entry = int(externals['sub_8001B584'][symbol_key], 16)
-    finish_entry = int(FUNCTIONS['sub_8001C838'][key], 16)
+    apply_entry = int(externals['GameCameraApplyMode'][symbol_key], 16)
+    finish_entry = int(FUNCTIONS['GameCameraRequestJoystickMode'][key], 16)
     caller, entry = FUNCTIONS[name], int(FUNCTIONS[name][key], 16)
 
     def original(fn):
@@ -70,7 +70,7 @@ def test_requested_modes_and_real_default_chains(request, sandbox, psx_globals, 
     native.sf_test_mode_event_field.argtypes = [ctypes.c_uint32, ctypes.c_uint32]
     native.sf_test_mode_event_field.restype = ctypes.c_uint32
     function = getattr(native, name if implementation == 'native_layout' else 'sf_' + name)
-    if name == 'sub_8001C780':
+    if name == 'GameCameraRequestModeBit':
         function.argtypes = ([ctypes.c_int32, ctypes.c_uint8, ctypes.c_void_p, ctypes.c_void_p]
                              if implementation == 'native_layout' else
                              [ctypes.c_int32, ctypes.c_int8, ctypes.c_int32, ctypes.c_uint32])
@@ -124,7 +124,7 @@ def test_requested_modes_and_real_default_chains(request, sandbox, psx_globals, 
         guest_output = output if context_offset is None else guest_addresses['sf_game_camera_control'] + context_offset
         native_output = output if context_offset is None else control_pointer + context_offset
         ignored_arg = unused if case % 2 else 0xdeadbeef
-        args = ([mode, enabled, ignored_arg, original_output] if name == 'sub_8001C780' else
+        args = ([mode, enabled, ignored_arg, original_output] if name == 'GameCameraRequestModeBit' else
                 [enabled, object_arg, option] if name == 'GameCameraSetModeDefault' else [enabled, object_arg])
         final = []
         expected, expected_memory = execute(original(caller), entry, args, data.copy(), base,
@@ -147,14 +147,14 @@ def test_requested_modes_and_real_default_chains(request, sandbox, psx_globals, 
             dispatcher = native.sf_recovered_callbacks
             dispatcher.argtypes = [ctypes.c_uint32, ctypes.c_uint32, ctypes.POINTER(ctypes.c_uint32), ctypes.POINTER(ctypes.c_uint32)]
             dispatcher.restype = ctypes.c_int32
-            guest_args = [mode, enabled, ignored_arg, guest_output] if name == 'sub_8001C780' else args
+            guest_args = [mode, enabled, ignored_arg, guest_output] if name == 'GameCameraRequestModeBit' else args
             arguments = (ctypes.c_uint32 * len(args))(*guest_args)
             result = ctypes.c_uint32(0xdeadbeef)
             assert dispatcher(int(caller['retail'], 16), len(args), arguments, ctypes.byref(result)) == 1
             actual = result.value
         else:
             native_args = ([mode, enabled, ignored_arg, native_output if implementation == 'native_layout' else guest_output]
-                           if name == 'sub_8001C780' else args)
+                           if name == 'GameCameraRequestModeBit' else args)
             actual = function(*native_args) & 0xffffffff
         assert actual == expected, (name, build_name, implementation, case)
         assert ctypes.string_at(base, observable_size) == expected_memory[:observable_size]
@@ -191,9 +191,9 @@ def test_prototype_and_retail_priority_limits_differ(native, prototype_native, s
         control = library.sf_test_camera_control_address()
         ctypes.c_uint32.from_address(control + 0x64).value = 1 << 16
         ctypes.c_uint32.from_address(control + 0x78).value = table
-        library.sub_8001C780.argtypes = [ctypes.c_int32, ctypes.c_uint8, ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint32)]
-        library.sub_8001C780.restype = ctypes.c_int32
+        library.GameCameraRequestModeBit.argtypes = [ctypes.c_int32, ctypes.c_uint8, ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint32)]
+        library.GameCameraRequestModeBit.restype = ctypes.c_int32
         output = ctypes.c_uint32(0xdeadbeef)
-        assert library.sub_8001C780(0, 1, None, ctypes.byref(output)) == expected
+        assert library.GameCameraRequestModeBit(0, 1, None, ctypes.byref(output)) == expected
         assert output.value == (0x13579bdf if expected else 0xdeadbeef)
         assert ctypes.c_uint32.from_address(control + 0x64).value == (1 << 16) | 1

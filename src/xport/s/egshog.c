@@ -39,7 +39,7 @@ uint32 sub_80017DD4();
 uint32 sub_80017E18();
 uint32 sub_80080750();
 void sub_800C78C8(void);
-void sub_800D85A8(uint32 index);
+void EGSDeviceVibrateStopInterrupt(uint32 index);
 
 void sf_draft_missing_gte_800D5680_1(sint32 *output1, sint32 *output2, sint32 *output3);
 /* TODO Resolve external dependency signatures */
@@ -66,7 +66,7 @@ extern sint32 sf_SpuSetReverb(sint32 enabled);
 #include "game_draft.h"
 uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
 /* TODO Resolve exact missing SDK declarations and adapters */
-extern uint32 sub_80086540(uint16 item, uint32 delay);
+extern uint32 TextExtendStringExpiry(uint16 item, uint32 delay);
 
 extern uint32 sf_memcpy();
 extern uint32 sf_CdControlF();
@@ -88,7 +88,7 @@ void sf_draft_missing_gte_800D1898_1(sint32 *output1);
 void sf_draft_missing_gte_800D1898_2(sint32 *output1);
 void sf_draft_missing_gte_800D3CB4_1(sint32 input1, sint32 *output2);
 /* TODO Resolve external dependency signatures */
-void sub_80016DA0(uint32 entity);
+void GameObjectApplyStartOffset(uint32 entity);
 
 uint32 sf_InterfaceCountdownAbort();
 uint32 sub_8004027C();

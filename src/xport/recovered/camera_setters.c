@@ -1,6 +1,6 @@
 #include "game_draft.h"
 
-sint32 sf_sub_8001902C(uint32 channel, sint32 scratch_argument)
+sint32 sf_CameraMoveSetVectorClamped(uint32 channel, sint32 scratch_argument)
 {
 
     uint32 matrix[8];
@@ -37,12 +37,12 @@ sint32 sf_sub_8001902C(uint32 channel, sint32 scratch_argument)
         }
     }
     if ((*SF_DRAFT_PTR(volatile uint8, (s + 0x2cu))) == 1u)
-        result = (uint8)sf_sub_800196E4((c), (s + 0x1cu));
+        result = (uint8)sf_CameraMoveSnapToTarget((c), (s + 0x1cu));
     return result;
 
 }
 
-sint32 sf_sub_800191F0(uint32 channel, sint32 scratch_argument)
+sint32 sf_CameraMoveSetAngleClamped(uint32 channel, sint32 scratch_argument)
 {
 
     uint32 c = channel, s = (uint32)scratch_argument, position;
@@ -62,24 +62,24 @@ sint32 sf_sub_800191F0(uint32 channel, sint32 scratch_argument)
             }
             (*SF_DRAFT_PTR(volatile uint32, (s + 8u + 4u*axis)) = (uint32)((uint32)value));
             if ((uint32)value != (*SF_DRAFT_PTR(volatile uint32, (c + 0x3cu + 4u*axis)))) {
-                sf_sub_80019630((value), (c + 0x3cu + 4u*axis));
+                sf_CameraWrapAngle((value), (c + 0x3cu + 4u*axis));
                 position = c + 0x0cu + 4u*axis;
                 position_value = (sint32)(*SF_DRAFT_PTR(volatile uint32, (position)));
-                sf_sub_80019630((position_value), (position));
+                sf_CameraWrapAngle((position_value), (position));
                 position_value = (sint32)(*SF_DRAFT_PTR(volatile uint32, (position)));
                 orientation_value = (sint32)(*SF_DRAFT_PTR(volatile uint32, (c + 0x3cu + 4u*axis)));
-                sf_sub_800196AC((position_value), (orientation_value), (position));
+                sf_CameraUnwrapAngleNear((position_value), (orientation_value), (position));
             }
             (*SF_DRAFT_PTR(volatile uint32, (c + 0x8cu + 4u*axis)) = (uint32)(1u));
         }
     }
     if ((*SF_DRAFT_PTR(volatile uint8, (s + 0x2cu))) == 1u)
-        result = (uint8)sf_sub_800196E4((c), (s + 0x1cu));
+        result = (uint8)sf_CameraMoveSnapToTarget((c), (s + 0x1cu));
     return result;
 
 }
 
-sint32 sf_sub_800193EC(uint32 channel, uint32 scratch_argument)
+sint32 sf_CameraMoveSetAngleFromDirection(uint32 channel, uint32 scratch_argument)
 {
 
     uint32 matrix[8], direction[4];
@@ -115,6 +115,6 @@ sint32 sf_sub_800193EC(uint32 channel, uint32 scratch_argument)
             (*SF_DRAFT_PTR(volatile uint32, (s + 8u + 4u*axis)) = (uint32)(input_word - reference_word));
         }
     }
-    return (uint8)sf_sub_800191F0((c), (sint32)(s));
+    return (uint8)sf_CameraMoveSetAngleClamped((c), (sint32)(s));
 
 }

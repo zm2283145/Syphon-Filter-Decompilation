@@ -15,7 +15,7 @@ void *CaveApplyClass111(void *object, uint32 mode)
 {
     void *found = iObjectFindNearbyLight(object, 111);
     if (found != 0)
-        sub_8002C2E8(found, object, mode & 255);
+        ObjectLightSetAlive(found, object, mode & 255);
     return found;
 }
 
@@ -183,7 +183,7 @@ void CaveHandleObjectTransition(int16_t id)
     extern void ObjectTeleportPlayer(int16_t, int32_t);
     extern void sf_cave_transition_timer(int32_t);
     extern void LevelObjectiveComplete(int16_t);
-    extern void sub_80017ED8(int32_t objective, int32_t quipFrom);
+    extern void LevelObjectiveAdd(int32_t objective, int32_t quipFrom);
     extern uint16_t TextStatusMessage(char *, int32_t);
     extern void SysSoundSetChaseExciteLevel(int32_t);
     int32_t type = id == 666 ? 666 : sf_cave_transition_definitions[sf_cave_transition_records[id].definition].type;
@@ -200,7 +200,7 @@ void CaveHandleObjectTransition(int16_t id)
     } else {
         uint16_t message;
         sf_cave_transition_records[sf_cave_transition_guard].runtime->flags &= ~2u;
-        sub_80017ED8(2, -1);
+        LevelObjectiveAdd(2, -1);
         if (sf_cave_transition_objectives)
             sf_cave_transition_objectives->flags &= ~4u;
         LevelObjectiveComplete(1);
@@ -1064,7 +1064,7 @@ void CaveTimerCallback(void)
     extern void sf_cvtimer_CaveIgniteObjects(void);
     extern void sf_cvtimer_CaveFadeFires(sint32 a);
     extern void sf_cvtimer_SysPostMessage(sint32 id, sint32 type, sint32 from, sint32 to, sint32 a, sint32 b, sint32 c, sint32 d);
-    extern uint8 sf_cvtimer_sub_8008BEA0(sint16 id);
+    extern uint8 sf_cvtimer_PickupIsUseMsgActive(sint16 id);
     extern void sf_cvtimer_PickupRemoveUseMsg(sint16 id);
     extern void sf_cvtimer_LevelMissionFailed(sint32 a, sint32 msg, sint32 b);
     extern void sf_cvtimer_SysExeTickQueueTimer(void (*fn)(void), sint32 ticks, sint32 a);
@@ -1107,7 +1107,7 @@ void CaveTimerCallback(void)
             sf_cvtimer_SysPostMessage(10, 4, sf_cvtimer_silo_80149E60, sf_cvtimer_silo_80149E60, 0, 0, 0, 0);
             sf_cvtimer_done_80149E68 = 1;
             if (sf_cvtimer_objectives_8011699C == 0 || !(sf_cvtimer_objectives_8011699C->done_10 & 1)) {
-                if (sf_cvtimer_sub_8008BEA0(gobj->id_02)) {
+                if (sf_cvtimer_PickupIsUseMsgActive(gobj->id_02)) {
                     sf_cvtimer_PickupRemoveUseMsg(gobj->id_02);
                     sf_cvtimer_SysPostMessage(25, 5, gobj->id_02, sf_cvtimer_player_80116AB0, 0, 0, 0, 0);
                 }

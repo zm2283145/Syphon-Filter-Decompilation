@@ -1753,9 +1753,9 @@
       "size": 328,
       "target_sha256": "2408a427f7ac71921560eb539762ef8a30314a0deb71408db5d6c3252b808dfe",
       "native_source": "src/overlays/title.c",
-      "native_body_sha256": "93f1e889bc779630c2f088875c8f9ebfad203036730a82b3b213e2a12c3a1039",
+      "native_body_sha256": "7cc7b3df3a7d539fec1223a916fb5231535feee95c796d960f57a601c40eccc9",
       "guest_source": "src/xport/overlays/title/counterparts.c",
-      "guest_body_sha256": "b90f3d29cc2523956ef5673654b3e03896624d41fc6f232b3f3f6b206515f60e",
+      "guest_body_sha256": "501bc00bb5c5d79c0a2b554f4ecdc03aff7c5a820be06e001aacf78987b3c17e",
       "compiler": "gcc-2.7.2-psx",
       "compiler_extra_flags": [],
       "assembler_flags": [],
@@ -1805,11 +1805,11 @@
       ],
       "external_functions": [
         {
-          "name": "sub_80092FF8",
+          "name": "SaveBuildMemoryCardBlock",
           "address": "0x80092ff8"
         },
         {
-          "name": "sub_800932AC",
+          "name": "SaveGetMemoryCardBlock",
           "address": "0x800932ac"
         },
         {
@@ -1993,9 +1993,9 @@
       "size": 48,
       "target_sha256": "08379bf8073ae62bcc45a136279843ce73dcde1945c5e35237143bba5c9f5bee",
       "native_source": "src/overlays/title.c",
-      "native_body_sha256": "2d942f250efd9d8e9a50b92ac99bc215fd70f81f7fd6307e9a9c3c2833843def",
+      "native_body_sha256": "f150232f918f1d4b50caefa3961747f0a649b5181ce3c7e2c134d3a0401d4cc3",
       "guest_source": "src/xport/overlays/title/leaves.c",
-      "guest_body_sha256": "92ea102fb07edd5cbb83a808885201f80eba53c115fe399fbcde0955cca67442",
+      "guest_body_sha256": "d0562f54532843edd62e2dec893bb055c97a828ee041213317c191a5a73e8b9c",
       "compiler": "gcc-2.7.2-cdk",
       "compiler_extra_flags": [],
       "assembler_flags": [],
@@ -2018,11 +2018,11 @@
           "address": "0x80016094"
         },
         {
-          "name": "sub_800CA750",
+          "name": "EGSDisplayFadeClear",
           "address": "0x800ca750"
         },
         {
-          "name": "sf_sub_800CA750",
+          "name": "sf_EGSDisplayFadeClear",
           "address": "0x800ca750"
         }
       ]

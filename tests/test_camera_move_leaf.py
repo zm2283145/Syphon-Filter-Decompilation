@@ -24,7 +24,7 @@ FUNCTIONS = {f['name']: f for f in MANIFEST['functions']}
 
 @pytest.mark.parametrize('build_name', ['prototype-1998-11-11', 'retail-1.0', 'retail-1.1'])
 @pytest.mark.parametrize('implementation', ['native_layout', 'xport_bridge', 'xport_dispatch'])
-@pytest.mark.parametrize('name', ['sub_80018CFC', 'sub_80018D68'])
+@pytest.mark.parametrize('name', ['CameraMoveReadValue', 'CameraMoveWriteValue'])
 def test_movement_leaf_against_original(native, sandbox, build_name, implementation, name):
     path = ROOT / 'analysis' / build_name / 'extracted/SCUS_942.40'
     if not path.exists():
@@ -80,7 +80,7 @@ def test_movement_leaf_against_original(native, sandbox, build_name, implementat
         def write(address, value, width=4):
             log.append(('write', address, width))
             model[address-base:address-base+width] = (value & ((1 << (8*width))-1)).to_bytes(width, 'little')
-        if name == 'sub_80018CFC':
+        if name == 'CameraMoveReadValue':
             if mode == 0:
                 write(scratch+8, read(value))
             elif mode < 3:

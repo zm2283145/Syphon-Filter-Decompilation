@@ -69,9 +69,9 @@ void FileCloseFog(void)
 
 
 /* SF1 unit: claude_main_r5 part 15 of 17 */
-/* 0x800DEC7C: sub_800DEC7C (prototype MAP name EGSFileOpenFog; UnfilteredSyphon egsfile.c). Closes the old fog file, opens the named one into gFogFilePtr, reads its first 2048-byte sector into a stack buffer (asserting egsfile.c line 132 on a short read), copies the 100-word header to fogHeader and records its CD sector. gFogFilePtr is used through a scalar alias (the header declares an array); --absolute-la as retail takes its address with lui/addiu. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+/* 0x800DEC7C: EGSFileOpenFog (prototype MAP name EGSFileOpenFog; UnfilteredSyphon egsfile.c). Closes the old fog file, opens the named one into gFogFilePtr, reads its first 2048-byte sector into a stack buffer (asserting egsfile.c line 132 on a short read), copies the 100-word header to fogHeader and records its CD sector. gFogFilePtr is used through a scalar alias (the header declares an array); --absolute-la as retail takes its address with lui/addiu. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_800DEC7C(char *name)
+int32_t EGSFileOpenFog(char *name)
 {
     typedef struct SfFogHeader {
         uint8_t pad00[8];

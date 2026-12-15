@@ -95,7 +95,7 @@ void sub_8014F400(uint32 entity)
     w_u8(entity, r_u8(entity) & 0xBFu);
 }
 
-void sub_8002AD54(uint32 event_address)
+void EFFECTS2ObjDispatch(uint32 event_address)
 {
     uint32 owner, table, entity, definition, kind, output, node, position[3], effect;
     sint32 identity, type;
@@ -193,7 +193,7 @@ void sub_8015037C(uint32 entity, sint32 type)
         w_u16(state + 8u, 0x7FFFu);
     }
     if (!(type == 28 || type == 122 || type == 36 || type == 123 || type == 121 || type == 124 || type == 106))
-        sub_80032784((sint32)entity, (sint32)0x8012C8B0u, 0, 0u);
+        TargetInitGobj((sint32)entity, (sint32)0x8012C8B0u, 0, 0u);
     sub_8014E748(entity, 32, 32, 16);
     if (type == 65 || type == 106 || type == 58)
         w_u32(entity + 4u, 0xFFFFFFFFu);
@@ -234,7 +234,7 @@ void sub_800912A4(uint32 event_address)
         case 10:
         CHECK_TYPE_65:
             if (type == 65)
-                sub_8002AD54(event_address);
+                EFFECTS2ObjDispatch(event_address);
             return;
         case 18:
             if (type == 65)
@@ -533,7 +533,7 @@ void sub_8014F04C(uint32 entity, sint32 type)
     }
     if (type == 113 || type == 118)
     {
-        sub_80032784((sint32)entity, (sint32)0x8012C8B0u, 0, 0);
+        TargetInitGobj((sint32)entity, (sint32)0x8012C8B0u, 0, 0);
         w_u8(entity + 32u, r_u8(entity + 32u) | 0x10u);
     }
     model = r_u32(entity + 8u);
@@ -561,7 +561,7 @@ void sub_8014F04C(uint32 entity, sint32 type)
     }
 }
 
-void sub_8008EDEC(uint32 event_address)
+void DOORObjDispatch(uint32 event_address)
 {
     uint32 owner, table, entity, row, model, state, other, flags, secondary, kind, output, value;
     uint32 position[4], other_position[4], first_path[3], second_path[3];
@@ -1164,8 +1164,8 @@ uint32 sf_subway_80148ED0(void)
     saved = r_u32(0x8011699Cu);
     if (r_u32(saved + 24u) == 0u)
     {
-        sub_80017ED8(0u, 0xFFFFFFFFu);
-        sub_80017ED8(4u, 0xFFFFFFFFu);
+        LevelObjectiveAdd(0u, 0xFFFFFFFFu);
+        LevelObjectiveAdd(4u, 0xFFFFFFFFu);
         saved = r_u32(0x8011699Cu);
         if (saved)
         {
@@ -1521,7 +1521,7 @@ void sub_8015050C(sint16 entity_index)
     }
 }
 
-sint32 sub_8006C874(uint32 entity_index)
+sint32 iSndGetLevelQuip(uint32 entity_index)
 {
     FUNCTION_MARKER(0x8006C874u, "SCUS_942.40");
     uint32 table;
@@ -1576,7 +1576,7 @@ sint32 sub_8006C874(uint32 entity_index)
 uint32 sub_8006C9A0(uint32 expected_type, uint32 entity_index)
 {
     FUNCTION_MARKER(0x8006C9A0u, "SCUS_942.40");
-    return (uint32)sub_8006C874(entity_index) == expected_type;
+    return (uint32)iSndGetLevelQuip(entity_index) == expected_type;
 }
 
 uint32 sf_ObjectUpdateAmbientObjectSetting(uint32 entity_index, sint32 expected_type)

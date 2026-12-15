@@ -17,7 +17,7 @@ uint32_t PlayerJumpCASAnimCB(int16_t index, uint32_t first, uint32_t second, uin
 /* SF1 unit: demo_map_matches part 251 of 270 */
 #ifdef SF_PS1_MATCHING
 /* US retail animation callback at 0x80024654. Its table entries share one guarded three-byte reset. */
-void sub_80024654(int16_t id)
+void PlayerResetJumpPhase(int16_t id)
 {
     typedef struct {
         uint8_t unused[29];
@@ -67,7 +67,7 @@ void sub_800246C0(uint8_t *object, uint32_t mode)
     extern const int32_t D_80010B44[5];
     extern JumpPhase D_80115E2C;
     extern void SysPlaySong(int32_t group, int32_t id, uint8_t *object, int32_t flags);
-    extern void sub_8006E6A8(uint8_t *object, int32_t radius, int32_t grabRadius,
+    extern void CollisionGobjPlaneContactTest(uint8_t *object, int32_t radius, int32_t grabRadius,
                              SfGbVec *direction, SfGbVec *origin, SfGbVec *axis,
                              uint8_t *foot, uint8_t *head, SfGbVec *offset);
 #define SF_JUMP_MOVE (*(uint8_t **)(object + 12))
@@ -112,7 +112,7 @@ void sub_800246C0(uint8_t *object, uint32_t mode)
         line.start = start;
         line.dir = *(SfGbVec *)(kinematics + 156);
         __builtin_memcpy(&direction, D_80010B44, sizeof(direction));
-        sub_8006E6A8(object, 48, 4, &direction,
+        CollisionGobjPlaneContactTest(object, 48, 4, &direction,
                      (SfGbVec *)(*(uint8_t **)(SF_JUMP_MOVE + 408) + 124),
                      (SfGbVec *)(*(uint8_t **)(SF_JUMP_MOVE + 408) + 140),
                      0, 0, &offset);
@@ -290,9 +290,9 @@ void PlayerOpenDoorCASAnimCB(int16_t gobj, int32_t event)
 
 
 /* SF1 unit: demo_map_matches part 136 of 270 */
-/* 0x80024FFC: sub_80024FFC (authored name; the prototype counterpart func_80026B84 (player.c) is unnamed in the prototype SIPHON.MAP). Player use-object fix-up: when the camera reference is a model type 119 object it snaps the game camera to that object's position, then looks the player at the use target (or at its animation frame position with y negated while the target's runtime is still animating) unless the player's NPC state is 9. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80024FFC: PlayerUseObjectLook (authored name; the prototype counterpart func_80026B84 (player.c) is unnamed in the prototype SIPHON.MAP). Player use-object fix-up: when the camera reference is a model type 119 object it snaps the game camera to that object's position, then looks the player at the use target (or at its animation frame position with y negated while the target's runtime is still animating) unless the player's NPC state is 9. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_80024FFC(void *object, void *used, int32_t slot, int32_t camera)
+void PlayerUseObjectLook(void *object, void *used, int32_t slot, int32_t camera)
 {
     typedef struct SfPuV3 { int32_t x, y, z; } SfPuV3;
     typedef struct SfPuFrame { uint8_t unknown_00[20]; SfPuV3 pos; } SfPuFrame;
@@ -348,7 +348,7 @@ void sub_80024FFC(void *object, void *used, int32_t slot, int32_t camera)
 
 
 /* SF1 unit: demo_map_matches part 183 of 270 */
-/* 0x80025204: PlayerUseCAS (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). CAS action handler for the player's use button. Action 0x22 starts a use: a queued XA radio call (without the edge flag) clears the queue, drops the contact message, enters letterbox mode, disables the joystick and requests actions 0x23 and 0x5C; otherwise the use-info type picks the door, switch, pickup (sub_8008CDE4), console or terminal action, posting a use message to the target where needed. With nothing started and the sniper idle it falls back to the edge-grab (0x17) or idle (0x4F) action. Completion actions post the use message, take pickups (PickupObjectTake, sub_80090CDC) or simply finish. On completion for the joystick-controlled object it hands control to the used object's camera, teleporting through intermediate objects (16-bit id) and calling sub_80024FFC, or restores the normal camera (GameCameraSetModeSnapToWall). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80025204: PlayerUseCAS (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). CAS action handler for the player's use button. Action 0x22 starts a use: a queued XA radio call (without the edge flag) clears the queue, drops the contact message, enters letterbox mode, disables the joystick and requests actions 0x23 and 0x5C; otherwise the use-info type picks the door, switch, pickup (sub_8008CDE4), console or terminal action, posting a use message to the target where needed. With nothing started and the sniper idle it falls back to the edge-grab (0x17) or idle (0x4F) action. Completion actions post the use message, take pickups (PickupObjectTake, sub_80090CDC) or simply finish. On completion for the joystick-controlled object it hands control to the used object's camera, teleporting through intermediate objects (16-bit id) and calling PlayerUseObjectLook, or restores the normal camera (GameCameraSetModeSnapToWall). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
 void PlayerUseCAS(int16_t id, int32_t action)
 {
@@ -379,7 +379,7 @@ void PlayerUseCAS(int16_t id, int32_t action)
     extern uint8_t sfUcEdge(void *gobj, int32_t edge, uint8_t take) __asm__("sub_8008B164");
     extern void sfUcTeleport(int16_t id, int32_t mode) __asm__("ObjectTeleportPlayer");
     extern int32_t sfUcMatchRef(int32_t id, int32_t type) __asm__("ObjectInvisibleMatchToRefID");
-    extern void sub_80024FFC(void *object, void *used, void *slot, int32_t camera);
+    extern void PlayerUseObjectLook(void *object, void *used, void *slot, int32_t camera);
     extern void sfUcDirOff(int32_t id, int32_t mode) __asm__("JoystickDirInputDeactivate");
     extern uint8_t sfUcCamMode(int32_t mode) __asm__("GameCameraCheckMode");
     extern void sfUcBehind(void) __asm__("GameCameraRequestGetBehind");
@@ -511,10 +511,10 @@ void PlayerUseCAS(int16_t id, int32_t action)
                     camera = sfUcInfos[camera].refId;
                 }
                 if (camera != 666 && sfUcModels[sfUcInfos[camera].model].type == 0x77) {
-                    sub_80024FFC(gobj, used, SfData_801193F0, camera);
+                    PlayerUseObjectLook(gobj, used, SfData_801193F0, camera);
                 }
             } else if (used->npcState == 2) {
-                sub_80024FFC(gobj, used, SfData_801193F0, sfUcMatchRef(used->id, 0x77));
+                PlayerUseObjectLook(gobj, used, SfData_801193F0, sfUcMatchRef(used->id, 0x77));
             }
             sfUcDirOff(-1, 0);
         } else {
@@ -530,7 +530,7 @@ void PlayerUseCAS(int16_t id, int32_t action)
 
 
 /* SF1 unit: counterpart_matches part 97 of 127 */
-/* 0x800258B4: PlayerChangeWpnCAS (prototype and demo MAP name). Weapon-change action callback: releases an active taser on the player (sub_80046A74, demo MAP WeaponTaser), then for the holster action (37) clears the weapon selection (InterfaceWeaponSelect), drops the flashlight (sub_80024190), swaps the weapon model and requests the draw action for the weapon hold type (38, 39, 40 or 41; the kind-21 weapon also drives its owner action 43 and relights the flashlight). For the sniper exit action (52) it leaves sniper mode when it is on, clears the zoom state and reselects the weapon. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x800258B4: PlayerChangeWpnCAS (prototype and demo MAP name). Weapon-change action callback: releases an active taser on the player (WeaponTaser, demo MAP WeaponTaser), then for the holster action (37) clears the weapon selection (InterfaceWeaponSelect), drops the flashlight (sub_80024190), swaps the weapon model and requests the draw action for the weapon hold type (38, 39, 40 or 41; the kind-21 weapon also drives its owner action 43 and relights the flashlight). For the sniper exit action (52) it leaves sniper mode when it is on, clears the zoom state and reselects the weapon. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void PlayerChangeWpnCAS(int16_t id, int32_t action)
 {
     typedef struct SfWpnGobj { uint8_t pad_0[2]; int16_t owner; uint8_t pad_4[12]; uint32_t *flags; } SfWpnGobj;
@@ -556,7 +556,7 @@ void PlayerChangeWpnCAS(int16_t id, int32_t action)
     extern int16_t particleTaserState;
     extern int32_t gPlayerFlashlight;
     extern int32_t SfWord_80127DA0;
-    extern void sub_80046A74(SfWpnGobj *obj, int32_t arg);
+    extern void WeaponTaser(SfWpnGobj *obj, int32_t arg);
     extern uint8_t SniperSetMode(uint8_t on);
     extern void InterfaceWeaponSelect(uint8_t held, int32_t dir);
     extern void sub_80024190(int32_t on);
@@ -572,7 +572,7 @@ void PlayerChangeWpnCAS(int16_t id, int32_t action)
 
     if ((obj->owner != gPlayerOffset ? SF_WPN_INDEX(SF_WPN_RECORD(obj->owner)) : SF_WPN_CURRENT) == 14
         && id == gPlayerOffset && particleTaserState != 0) {
-        sub_80046A74(obj, 0);
+        WeaponTaser(obj, 0);
     }
     if (action != 37) {
         if (action == 52) {
@@ -731,9 +731,9 @@ void PlayerShootCASAnimCB(int16_t id)
 #pragma warning(disable: 4244) /* narrowing stores mirror the original byte and halfword writes */
 #endif
 
-/* 0x80025DFC: sub_80025DFC (counterpart of the prototype SIPHON.MAP iPlayerShoot, player.c; inventory name kept). Player fire button: action 7 (pressed) starts a grenade throw, uses the flashlight/level object/key items, raises the weapon or plays the shoot animation outside sniper mode, fires the taser, and when the weapon's fire delay has passed fires a round (gun flash, sniper or target shot with distance-dependent near/far damage and the hit callback SfWord_80116B0C, consecutive-hit count, fired callback) or reloads / clicks empty, posting message 7 when a burst completes; action 8 (released) toggles the flashlight, stops the taser, lowers weapon 18, throws a primed grenade or reports a short burst. Retail differs from the prototype: weapon 18 requests CAS 61 outside sniper mode 4, hold animations are 59/60, no health test before damage, and the release path checks CAS flags 0x1001400/0x800. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+/* 0x80025DFC: iPlayerShoot (counterpart of the prototype SIPHON.MAP iPlayerShoot, player.c; inventory name kept). Player fire button: action 7 (pressed) starts a grenade throw, uses the flashlight/level object/key items, raises the weapon or plays the shoot animation outside sniper mode, fires the taser, and when the weapon's fire delay has passed fires a round (gun flash, sniper or target shot with distance-dependent near/far damage and the hit callback SfWord_80116B0C, consecutive-hit count, fired callback) or reloads / clicks empty, posting message 7 when a burst completes; action 8 (released) toggles the flashlight, stops the taser, lowers weapon 18, throws a primed grenade or reports a short burst. Retail differs from the prototype: weapon 18 requests CAS 61 outside sniper mode 4, hold animations are 59/60, no health test before damage, and the release path checks CAS flags 0x1001400/0x800. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-void sub_80025DFC(uint8_t *gobjPtr, int32_t action)
+void iPlayerShoot(uint8_t *gobjPtr, int32_t action)
 {
     typedef struct SfPsVec {
         int32_t vx, vy, vz, pad;
@@ -813,14 +813,14 @@ void sub_80025DFC(uint8_t *gobjPtr, int32_t action)
     extern void (*SfWord_80116B0C)(int16_t id, int32_t bones);
     extern void WeaponGetRounds(int32_t weapon, int32_t *rounds, int32_t *clips);
     extern void CASRequestAction(int16_t id, int32_t action);
-    extern void sub_80090490(void);
+    extern void PickupCheckWeaponUseArea(void);
     extern void UseKey(void);
     extern void PlayerShootCASAnimCB(int16_t id, int32_t a, int32_t b);
-    extern void sub_80046A74(SfPsGobj *gobj, int32_t on);
+    extern void WeaponTaser(SfPsGobj *gobj, int32_t on);
     extern uint8_t sfPsIsTime(uint32_t tick, uint32_t delay) __asm__("GameSysIsTime");
     extern void WeaponSubRound(SfPsGobj *gobj);
     extern void SniperShoot(void);
-    extern int32_t sub_8003352C(void *gobj, int32_t canHit, int32_t c);
+    extern int32_t TargetResolveShot(void *gobj, int32_t canHit, int32_t c);
     extern int32_t WeaponGetDeathAction(int32_t weapon);
     extern void DamageGOBJ(int32_t from, int32_t by, int32_t to, int32_t damage, int32_t kind);
     extern void WeaponDoFiredCallback(int32_t id, int32_t weapon);
@@ -844,7 +844,7 @@ void sub_80025DFC(uint8_t *gobjPtr, int32_t action)
         && ((gobj->cas->flags & 0x1080000)
             || (gobj->cas->active == 8 && (!(gobj->cas->flags & 0x200000) || SF_PS_GRENADE(weapon))))) {
         if (action == 8) {
-            sub_80046A74(gobj, 0);
+            WeaponTaser(gobj, 0);
         }
         return;
     }
@@ -868,7 +868,7 @@ void sub_80025DFC(uint8_t *gobjPtr, int32_t action)
             return;
         }
         if ((uint32_t)(weapon - 0x18) < 2) {
-            sub_80090490();
+            PickupCheckWeaponUseArea();
             return;
         }
         if (weapon == 0x17) {
@@ -892,7 +892,7 @@ void sub_80025DFC(uint8_t *gobjPtr, int32_t action)
             }
         }
         if (weapon == 14 && particleTaserState != 3) {
-            sub_80046A74(gobj, 1);
+            WeaponTaser(gobj, 1);
             return;
         }
         if ((uint32_t)(SF_PS_FIRE_MODE(weapon) - 1) < 2) {
@@ -912,7 +912,7 @@ void sub_80025DFC(uint8_t *gobjPtr, int32_t action)
                 EGSAnimGunFlash2((SfGunFlashOwner *)gobj->anim, 3, sfPsWeapons[gCurrentWeapon].flash);
                 if (gSniperMode != 0) {
                     SniperShoot();
-                } else if (sub_8003352C(gobj, 1, 0)) {
+                } else if (TargetResolveShot(gobj, 1, 0)) {
                     SfPsVec pos;
                     int32_t dist;
 
@@ -965,7 +965,7 @@ void sub_80025DFC(uint8_t *gobjPtr, int32_t action)
             }
         }
         if (weapon == 14) {
-            sub_80046A74(gobj, 0);
+            WeaponTaser(gobj, 0);
             return;
         }
         if (weapon == 0x12) {
@@ -1002,7 +1002,7 @@ void sub_80025DFC(uint8_t *gobjPtr, int32_t action)
 /* SF1 unit: demo_map_matches part 262 of 270 */
 #ifdef SF_PS1_MATCHING
 /* US retail 0x80026608: table callback that selects the target, lift and charge. */
-void sub_80026608(int16_t id)
+void PlayerReleaseGrenade(int16_t id)
 {
     typedef struct {
         int16_t target;
@@ -1025,7 +1025,7 @@ void sub_80026608(int16_t id)
     extern uint32_t gSniperMode;
     extern int32_t grenadePos[];
     extern void *SniperGetTarget(int32_t *);
-    extern void sub_80027584(ThrowObject *, ThrowObject *, int32_t, int32_t, void *);
+    extern void WeaponThrowGrenade(ThrowObject *, ThrowObject *, int32_t, int32_t, void *);
     ThrowObject *target = 0;
     int32_t strength = 1351;
     int32_t lift = 0;
@@ -1074,15 +1074,15 @@ void sub_80026608(int16_t id)
         shouldThrow = 1;
     }
     if (shouldThrow)
-        sub_80027584(thrower, target, strength, lift, position);
+        WeaponThrowGrenade(thrower, target, strength, lift, position);
 }
 #endif
 
 
 /* SF1 unit: claude_main_r7_forced part 9 of 10 */
-/* 0x80026808: sub_80026808 (counterpart of the prototype SIPHON.MAP iWeaponGrenadeCB, player.c; inventory name kept). Per-tick grenade update: after 60 ticks deletes the animation and sets off a gas cloud (kind 0x14, sub_8006AE14) or an explosion for the thrower, then removes the object; otherwise steps the flight, casts a line of sight 19 units ahead and, when it moved, damages a hit window or bounces off what it hit (friction on the tangential part scaled by the normal/velocity fuzzy-length ratio, restitution on the normal part, a bounce sound above 12.8 units, gas grenades go off at once); then emits the fuse particles and requeues itself through EGSDisplayQueueInterrupt. The prototype's static inline helpers (GrenadeSwap, GrenadeFuzzyLength, GrenadeDot, GrenadeFixDiv) are shared from sf/main_a_inline.h as SfGrenade*. FORCED (block_barrier): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+/* 0x80026808: iWeaponGrenadeCB (counterpart of the prototype SIPHON.MAP iWeaponGrenadeCB, player.c; inventory name kept). Per-tick grenade update: after 60 ticks deletes the animation and sets off a gas cloud (kind 0x14, DamageGasCloudStart) or an explosion for the thrower, then removes the object; otherwise steps the flight, casts a line of sight 19 units ahead and, when it moved, damages a hit window or bounces off what it hit (friction on the tangential part scaled by the normal/velocity fuzzy-length ratio, restitution on the normal part, a bounce sound above 12.8 units, gas grenades go off at once); then emits the fuse particles and requeues itself through EGSDisplayQueueInterrupt. The prototype's static inline helpers (GrenadeSwap, GrenadeFuzzyLength, GrenadeDot, GrenadeFixDiv) are shared from sf/main_a_inline.h as SfGrenade*. FORCED (block_barrier): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-void sub_80026808(uint8_t *grenadePtr)
+void iWeaponGrenadeCB(uint8_t *grenadePtr)
 {
     typedef SfGrenadeVec SfGrVec;
     typedef struct SfGrMove {
@@ -1148,7 +1148,7 @@ void sub_80026808(uint8_t *grenadePtr)
     extern int32_t losWindowCount;
     extern SfGrGobj *losWindowArray[];
     extern SfGrHit *losHitsSorted[];
-    extern void sub_8006AE14(int32_t id, SfGrVec *pos, int32_t active);
+    extern void DamageGasCloudStart(int32_t id, SfGrVec *pos, int32_t active);
     extern void DamageExplosion(int32_t id, SfGrVec *pos, int32_t active);
     extern void MovementRemoveGobj(SfGrGobj *gobj);
     extern uint8_t _LOSPoint2PointCollide(SfGrRequest *req);
@@ -1189,7 +1189,7 @@ void sub_80026808(uint8_t *grenadePtr)
         pos = grenade->move->pos;
         thrower = grenade == mGrenadeGobj[0] ? gPlayerOffset : npcGrenadeThrowerID;
         if (kind == 0x14) {
-            sub_8006AE14(thrower, &pos, 1);
+            DamageGasCloudStart(thrower, &pos, 1);
         } else {
             DamageExplosion(thrower, &pos, 1);
         }
@@ -1297,7 +1297,7 @@ void sub_80026808(uint8_t *grenadePtr)
         }
     }
     ParticleFuse(&pos);
-    EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)sub_80026808, 1, (uint32_t)(uintptr_t)grenadePtr);
+    EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)iWeaponGrenadeCB, 1, (uint32_t)(uintptr_t)grenadePtr);
 #undef grenade
 #undef SF_GR_FIX
 }
@@ -1305,9 +1305,9 @@ void sub_80026808(uint8_t *grenadePtr)
 
 
 /* SF1 unit: claude_main_r16_forced part 2 of 3 */
-/* 0x80027094: sub_80027094 (retail-only weapon arc helper called by sub_80027584, the prototype WeaponThrowGrenade). Ballistic launch velocity from from to to: flat distance by EGSMath_VectorModulus, straight up (sqrt(2 g dy)) when the distance is 0, else the pitch from the XZ-plane angle plus the scaled pitch argument clamped to minAngle..1023; a flat shot solves the speed directly, otherwise tan = sin/cos and t = g d^2 / (2 (dy - d tan)) (split into two forms for large d), vy = sqrt(t tan^2) with the sign of tan and speed = vy / tan; the velocity is the flat direction times speed with vy. Each arm of the distance test writes the whole div/mul/mul/sqrt chain: retail cross-jumps their tails. FORCED (shaping_local x3: aim.t, the arc frame grouping, the unread arc.zero store; the last two flagged by the publisher): the temporary t lives in the address-taken angle struct (aim.t) so every intermediate is stored to the frame as in retail; a plain local t gives 224/316 (local/proto/cand/r16c05.c). Borderline (listed): the duplicated chain in both arms. PS1-only. */
+/* 0x80027094: WeaponCalcGrenadeArc (retail-only weapon arc helper called by WeaponThrowGrenade, the prototype WeaponThrowGrenade). Ballistic launch velocity from from to to: flat distance by EGSMath_VectorModulus, straight up (sqrt(2 g dy)) when the distance is 0, else the pitch from the XZ-plane angle plus the scaled pitch argument clamped to minAngle..1023; a flat shot solves the speed directly, otherwise tan = sin/cos and t = g d^2 / (2 (dy - d tan)) (split into two forms for large d), vy = sqrt(t tan^2) with the sign of tan and speed = vy / tan; the velocity is the flat direction times speed with vy. Each arm of the distance test writes the whole div/mul/mul/sqrt chain: retail cross-jumps their tails. FORCED (shaping_local x3: aim.t, the arc frame grouping, the unread arc.zero store; the last two flagged by the publisher): the temporary t lives in the address-taken angle struct (aim.t) so every intermediate is stored to the frame as in retail; a plain local t gives 224/316 (local/proto/cand/r16c05.c). Borderline (listed): the duplicated chain in both arms. PS1-only. */
 #ifdef SF_PS1_MATCHING
-void sub_80027094(void *fromPoint, void *toPoint, int32_t pitch, int32_t minAngle, void *velocity)
+void WeaponCalcGrenadeArc(void *fromPoint, void *toPoint, int32_t pitch, int32_t minAngle, void *velocity)
 {
     typedef struct SfGaVec { int32_t vx, vy, vz, pad; } SfGaVec;
     typedef struct SfGaArc { int32_t dist; int32_t dy; int32_t zero; int32_t pad0C; int32_t speed; int32_t vy; int32_t pad18[2]; } SfGaArc;
@@ -1419,9 +1419,9 @@ void sub_80027094(void *fromPoint, void *toPoint, int32_t pitch, int32_t minAngl
 
 
 /* SF1 unit: claude_main_r13 part 3 of 3 */
-/* 0x80027584: sub_80027584 (prototype player.c WeaponThrowGrenade (SIPHON.MAP); placeholder name kept because demo_map_matches.c calls it by this name). Throws a grenade from the thrower's hand (anim frame 8): with no target and no aim point the direction is the thrower's facing (frame 0, reversed under CAS flag 0x2000000), and retail re-derives it from the facing yaw (ratan2) and the pitch argument (pitch << 10 rounded >> 12, YXZ rotation, column 2), at fixed speed 0x40000 plus the thrower's velocity; otherwise the destination is the aim point or the target's position (move +0x10C, randomised by the spread argument) and retail hands the arc to the new helper sub_80027094(from, to, pitch, -1024, &vel). Then resets and launches the grenade (MovementGobjReset, launch position/velocity, MovementAddGobj), shows it and queues sub_80026808. The parameter casts are written as #define views of the void * parameters (round-4 technique). Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/player.c, used with the author's permission) as orientation. PS1-only. */
+/* 0x80027584: WeaponThrowGrenade (prototype player.c WeaponThrowGrenade (SIPHON.MAP); placeholder name kept because demo_map_matches.c calls it by this name). Throws a grenade from the thrower's hand (anim frame 8): with no target and no aim point the direction is the thrower's facing (frame 0, reversed under CAS flag 0x2000000), and retail re-derives it from the facing yaw (ratan2) and the pitch argument (pitch << 10 rounded >> 12, YXZ rotation, column 2), at fixed speed 0x40000 plus the thrower's velocity; otherwise the destination is the aim point or the target's position (move +0x10C, randomised by the spread argument) and retail hands the arc to the new helper WeaponCalcGrenadeArc(from, to, pitch, -1024, &vel). Then resets and launches the grenade (MovementGobjReset, launch position/velocity, MovementAddGobj), shows it and queues iWeaponGrenadeCB. The parameter casts are written as #define views of the void * parameters (round-4 technique). Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/player.c, used with the author's permission) as orientation. PS1-only. */
 #ifdef SF_PS1_MATCHING
-void sub_80027584(void *thrower, void *victim, int32_t pitch, int32_t power, void *aimAt)
+void WeaponThrowGrenade(void *thrower, void *victim, int32_t pitch, int32_t power, void *aimAt)
 {
     typedef struct SfWgVec { int32_t vx, vy, vz, pad; } SfWgVec;
     typedef struct SfWgFrame { int16_t m[3][3]; int16_t pad; int32_t x, y, z; } SfWgFrame;
@@ -1435,12 +1435,12 @@ void sub_80027584(void *thrower, void *victim, int32_t pitch, int32_t power, voi
     extern SfWgGobj *mGrenadeGobj[2];
     extern void **sfWgCamera_ __asm__("gCamera");
     extern SfWgMatrix *sfWgRotMatrixYXZ_(SfWgAngles *r, SfWgMatrix *m) __asm__("RotMatrixYXZ");
-    extern void sfWgArc_(SfWgVec *from, SfWgVec *to, int32_t pitch, int32_t gravity, SfWgVec *vel) __asm__("sub_80027094");
+    extern void sfWgArc_(SfWgVec *from, SfWgVec *to, int32_t pitch, int32_t gravity, SfWgVec *vel) __asm__("WeaponCalcGrenadeArc");
     extern void sfWgReset_(SfWgGobj *gobj, SfWgVec *vel) __asm__("MovementGobjReset");
     extern void sfWgAdd_(SfWgGobj *gobj) __asm__("MovementAddGobj");
     extern void sfWgAddAnim_(void *display, SfWgAnim *anim) __asm__("EGSDisplayAddAnim");
     extern void sfWgQueue_(void (*callback)(), int32_t delay, SfWgGobj *arg) __asm__("EGSDisplayQueueInterrupt");
-    extern void sub_80026808();
+    extern void iWeaponGrenadeCB();
 #define gobj ((SfWgGobj *)thrower)
 #define target ((SfWgGobj *)victim)
 #define aim ((SfWgVec *)aimAt)
@@ -1535,7 +1535,7 @@ void sub_80027584(void *thrower, void *victim, int32_t pitch, int32_t power, voi
     display = *sfWgCamera_;
     grenade->flags1 = 0;
     sfWgAddAnim_(display, grenade->anim);
-    sfWgQueue_(sub_80026808, 1, grenade);
+    sfWgQueue_(iWeaponGrenadeCB, 1, grenade);
     grenade->active = 0;
 #undef gobj
 #undef target
@@ -1555,9 +1555,9 @@ void PlayerChangeSniperWpnCAS(int16_t index)
 
 
 /* SF1 unit: demo_map_matches part 124 of 270 */
-/* 0x80027AB8: sub_80027AB8 (address-order counterpart of PlayerReloadCAS in the prototype and demo SIPHON.MAP files (demo 0x8002923C, between PlayerChangeSniperWpnCAS and PlayerReinit); kept under its existing data-table name, and retail adds a mode argument and the mode-100 sound path). Starts a reload for a game object's weapon: for mode 100 plays the reload sound CAS callback; otherwise, outside sniper modes 2 and 3, reloads (WeaponReload) and requests CAS action 5 when ready, then action 0x3E, or 0x55 for the manual-reload weapons 6, 7 and 16. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80027AB8: PlayerReloadCAS (address-order counterpart of PlayerReloadCAS in the prototype and demo SIPHON.MAP files (demo 0x8002923C, between PlayerChangeSniperWpnCAS and PlayerReinit); kept under its existing data-table name, and retail adds a mode argument and the mode-100 sound path). Starts a reload for a game object's weapon: for mode 100 plays the reload sound CAS callback; otherwise, outside sniper modes 2 and 3, reloads (WeaponReload) and requests CAS action 5 when ready, then action 0x3E, or 0x55 for the manual-reload weapons 6, 7 and 16. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_80027AB8(int16_t id, int32_t mode)
+void PlayerReloadCAS(int16_t id, int32_t mode)
 {
     typedef struct SfRlCasState {
         uint8_t opaque00[60];
@@ -1615,7 +1615,7 @@ void sub_80027AB8(int16_t id, int32_t mode)
 
 
 /* SF1 unit: claude_main_r4 part 16 of 19 */
-/* 0x80027C4C: PlayerReinit (prototype MAP name; UnfilteredSyphon player.c). Restores the player's health 150 and armour 600, re-adds the start weapons (pistol ammo x3, weapon 13, taser 99, weapon 21; weapon 18 from level 15 on), re-inits the CAS, selects and re-attaches the pistol, updates the weapon icon (sub_80040294) and, unless SfByte_80116AF0 is set, preserves the player state (sub_80092590). Retail loads gObjPlayer before the stack prologue. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching; host builds keep their existing stand-in, if any. */
+/* 0x80027C4C: PlayerReinit (prototype MAP name; UnfilteredSyphon player.c). Restores the player's health 150 and armour 600, re-adds the start weapons (pistol ammo x3, weapon 13, taser 99, weapon 21; weapon 18 from level 15 on), re-inits the CAS, selects and re-attaches the pistol, updates the weapon icon (InterfaceRefreshWeaponIcon) and, unless SfByte_80116AF0 is set, preserves the player state (sub_80092590). Retail loads gObjPlayer before the stack prologue. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching; host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
 void PlayerReinit(void)
 {
@@ -1640,7 +1640,7 @@ void PlayerReinit(void)
     extern void WeaponAdd(int32_t weapon, int32_t ammo);
     extern void WeaponSelect(uint8_t *gobj, int32_t weapon, int32_t quiet);
     extern void WeaponReplace(uint8_t *gobj);
-    extern void sub_80040294(void);
+    extern void InterfaceRefreshWeaponIcon(void);
     extern void sub_80092590(void);
 
     ((SfPrObj *)gObjPlayer)->healthInfo->health = 150;
@@ -1655,7 +1655,7 @@ void PlayerReinit(void)
     PlayerCASInit(gObjPlayer, 1);
     WeaponSelect(gObjPlayer, 1, 1);
     WeaponReplace(gObjPlayer);
-    sub_80040294();
+    InterfaceRefreshWeaponIcon();
     if (!SfByte_80116AF0) {
         sub_80092590();
     }
@@ -1737,9 +1737,9 @@ void SYSCasInit(void)
 
 
 /* SF1 unit: demo_map_matches part 172 of 270 */
-/* 0x80027E50: sub_80027E50 (prototype counterpart func_80029298 (cas.c, static), unnamed in both MAPs). CAS animation event callback: clears the event bit in the action's animation header, runs the start hook on animation start, walks the action's event list for a matching frame event (0x04xxxxxx) or end event, re-arms the next frame event (or the first, when the sequence's terminal entry for the current blend mode is -1) and calls the event handler; then, if the action occupies a pending queue slot whose done-event matches, marks that slot done, records its set/request/sub, and on animation start requests the sequence's next action and queues a deferred start record, requesting CAS action 0x5B (0x5A in the prototype). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80027E50: CASAnimEventCB (prototype counterpart func_80029298 (cas.c, static), unnamed in both MAPs). CAS animation event callback: clears the event bit in the action's animation header, runs the start hook on animation start, walks the action's event list for a matching frame event (0x04xxxxxx) or end event, re-arms the next frame event (or the first, when the sequence's terminal entry for the current blend mode is -1) and calls the event handler; then, if the action occupies a pending queue slot whose done-event matches, marks that slot done, records its set/request/sub, and on animation start requests the sequence's next action and queues a deferred start record, requesting CAS action 0x5B (0x5A in the prototype). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_80027E50(int32_t unused, uint32_t event, void *infoArg)
+void CASAnimEventCB(int32_t unused, uint32_t event, void *infoArg)
 {
     typedef struct { uint8_t pad00[4]; uint8_t setId; } SfCeSet;
     typedef struct { int32_t id; int32_t action; uint8_t req0; uint8_t mode; uint8_t pad0A[2]; int32_t sub; SfCeSet *set; } SfCeInfo;
@@ -1756,7 +1756,7 @@ void sub_80027E50(int32_t unused, uint32_t event, void *infoArg)
     typedef struct { uint8_t pad00[52]; SfCeRt *runtime; uint8_t pad38[20]; } SfCeObjInfo;
     extern SfCeObjInfo *sfCeInfos __asm__("gameObjectsInfo");
     extern SfCeHA *SfCeGetHA(void *anim, int32_t action) __asm__("EGSDisplayGetHA");
-    extern void SfCeStart(SfCeRt *rt, int32_t action, int32_t flag) __asm__("sub_80028720");
+    extern void SfCeStart(SfCeRt *rt, int32_t action, int32_t flag) __asm__("CASSwapActionFlags");
     extern SfCeSeq *SfCeGetSeq(SfCeSet *set, int32_t mode, int32_t sub) __asm__("CASGetAnimSequence");
     extern void SfCeRequest(int32_t id, int32_t action) __asm__("CASRequestAction");
 #define info ((SfCeInfo *)infoArg)

@@ -2,13 +2,13 @@
 #ifdef SF_PS1_MATCHING
 /* US 0x8002C378. UseBeaconUpdate, November MAP 0x8008BCF0.
  * See MrSapps/UnfilteredSyphon 8950f27, src/main/pickup.c. Retail
- * delegates the light state change to sub_8002C2E8. */
+ * delegates the light state change to ObjectLightSetAlive. */
 #ifdef SF_PS1_MATCHING
 void UseBeaconUpdate(uint8_t *object)
 {
     typedef struct { uint8_t flags; uint8_t pad01[31]; uint32_t options; } BeaconSource;
     extern uint8_t *iObjectFindNearbyLight(uint8_t *, int32_t);
-    extern void sub_8002C2E8(uint8_t *, uint8_t *, uint8_t);
+    extern void ObjectLightSetAlive(uint8_t *, uint8_t *, uint8_t);
     BeaconSource *source = (BeaconSource *)object;
     uint8_t *light = iObjectFindNearbyLight(object, 111);
 
@@ -19,7 +19,7 @@ void UseBeaconUpdate(uint8_t *object)
             uint32_t active = source->flags & 0x20;
             on = active != 0;
         }
-        sub_8002C2E8(light, (uint8_t *)source, on);
+        ObjectLightSetAlive(light, (uint8_t *)source, on);
     }
 }
 #endif
@@ -211,7 +211,7 @@ void sub_80091D08(void *input)
 #pragma warning(disable: 4244) /* narrowing stores mirror the original byte and halfword writes */
 #endif
 
-/* 0x8002C3E8: LIGHTObjDispatch (prototype MAP name; UnfilteredSyphon object.c). Message dispatcher of light objects: flickering lamps 107/111 (message 10 countdown toggles ObjectSetLightState and the detail mesh), falling lamp 109 (damages nearby actives while falling, smokes every fourth tick, and on landing glass, fire, radius damage, camera shake and sounds), collision boxes on activate/deactivate (6/5), shooting and save/restore (20, 21, 26, 41, 42) and death (13). Retail differs from the prototype: landing also smokes and passes the landed flag to ParticleExplosion, activation of 107/111 calls sub_8002C264, and the falling lamp plays/stops songs and calls sub_8002AF78/sub_8002AFB4. The landing test is a GNU C nested inline helper in the matching build (retail inlined it); the explosion direction initializer is the existing .rdata object D_80010F24 (gcc emits it in .rdata, apart from the jump table). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8002C3E8: LIGHTObjDispatch (prototype MAP name; UnfilteredSyphon object.c). Message dispatcher of light objects: flickering lamps 107/111 (message 10 countdown toggles ObjectSetLightState and the detail mesh), falling lamp 109 (damages nearby actives while falling, smokes every fourth tick, and on landing glass, fire, radius damage, camera shake and sounds), collision boxes on activate/deactivate (6/5), shooting and save/restore (20, 21, 26, 41, 42) and death (13). Retail differs from the prototype: landing also smokes and passes the landed flag to ParticleExplosion, activation of 107/111 calls ObjectLightApplyState, and the falling lamp plays/stops songs and calls ObjectSmallFireSndStart/ObjectSmallFireSndStop. The landing test is a GNU C nested inline helper in the matching build (retail inlined it); the explosion direction initializer is the existing .rdata object D_80010F24 (gcc emits it in .rdata, apart from the jump table). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void LIGHTObjDispatch(uint8_t *message)
 {
     typedef struct SfLtVec {
@@ -308,13 +308,13 @@ void LIGHTObjDispatch(uint8_t *message)
     extern int32_t gExploShakeVector[];
     extern void DamageGOBJ(int32_t attacker, int32_t damage, int32_t id, int32_t kind, int32_t type);
     extern void ParticleGlassPoint(int32_t id, int32_t gobjId, SfLtVec *point);
-    extern void sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, uint32_t color, int32_t a4, int32_t a5, int32_t a6);
+    extern void ParticleFire(int32_t owner, int32_t *position, int32_t radius, uint32_t color, int32_t a4, int32_t a5, int32_t a6);
     extern int32_t DamageRadius(int32_t id, SfLtVec *pos, int32_t damage, int32_t inner, int32_t outer, int32_t kind, int32_t self);
     extern int32_t SysPlaySong(int32_t channel, int32_t song, void *gobj, int32_t flags);
     extern void ObjectSetLightState(uint8_t *gobj, int32_t on);
-    extern void sub_8002AF78(uint8_t *obj);
-    extern void sub_8002AFB4(uint8_t *obj);
-    extern void sub_8002C264(uint8_t *obj);
+    extern void ObjectSmallFireSndStart(uint8_t *obj);
+    extern void ObjectSmallFireSndStop(uint8_t *obj);
+    extern void ObjectLightApplyState(uint8_t *obj);
     extern void SfOvlEntry_8014FD78(uint8_t *obj, int32_t type);
 #ifdef SF_PS1_MATCHING
     /* GNU C nested helper: retail inlines the landing test (velocity within +-0x2000 on each axis). */
@@ -403,13 +403,13 @@ void LIGHTObjDispatch(uint8_t *message)
                 hit.z = obj->anim->frame->z;
                 hit.y = -hit.y;
                 ParticleGlassPoint(-1, obj->id, &hit);
-                sub_8004FBA0(-1, &hit.x, 4096, (uint32_t)-1, 0, 10, 30);
+                ParticleFire(-1, &hit.x, 4096, (uint32_t)-1, 0, 10, 30);
                 DamageRadius(-1, &hit, (SfWord_8010C5F8 >> 6) & 0x3FF, 320, 320, 17, 1);
                 GameCameraShakeStart(0, 5, 1, gExploShakeVector, 0, &hit.x);
                 obj->flags23 |= 2;
                 SysPlaySong(0, 1, (uint8_t *)obj, 0);
                 SysPlaySong(0, 4, (uint8_t *)obj, 0);
-                sub_8002AFB4((uint8_t *)obj);
+                ObjectSmallFireSndStop((uint8_t *)obj);
                 done = 1;
             }
             if (!done)
@@ -427,7 +427,7 @@ void LIGHTObjDispatch(uint8_t *message)
                 CobjAddCollisionBoxGobj((SfCollisionBoxOwner12 *)(void *)obj, 1, 0, 1, 1);
         }
         if (type == 107 || type == 111) {
-            sub_8002C264((uint8_t *)obj);
+            ObjectLightApplyState((uint8_t *)obj);
             if ((*(uint32_t *)obj & 0xC8) == 0x48 && obj->health->health > 0)
                 SysPostMessage(10, 4, obj->id, obj->id, 0, 0, 0, 0);
         }
@@ -501,7 +501,7 @@ void LIGHTObjDispatch(uint8_t *message)
                         obj->level = EGSDisplayGetAnimSector((uint32_t)(uintptr_t)obj->anim);
                         SysPlaySong(0, 0, (uint8_t *)obj, 0);
                         SysPlaySong(0, 4, (uint8_t *)obj, 0);
-                        sub_8002AF78((uint8_t *)obj);
+                        ObjectSmallFireSndStart((uint8_t *)obj);
                         SysPostMessage(10, 4, obj->id, obj->id, 0, 0, 0, 0);
                     }
                 } else {
@@ -608,8 +608,8 @@ SfMainBCallback UseSetSwitchCallback(SfMainBCallback callback)
 
 
 /* SF1 unit: claude_main_r1 part 24 of 29 */
-/* 0x8008BEA0: sub_8008BEA0 (retail inventory name). Returns 1 when an id other than -1 is held in one of the SfWord_8011683C six-byte slots at 0x80121758. Match-main round 2, reconstructed from the US retail executable. */
-int32_t sub_8008BEA0(int16_t id)
+/* 0x8008BEA0: PickupIsUseMsgActive (retail inventory name). Returns 1 when an id other than -1 is held in one of the SfWord_8011683C six-byte slots at 0x80121758. Match-main round 2, reconstructed from the US retail executable. */
+int32_t PickupIsUseMsgActive(int16_t id)
 {
     typedef struct SfPickSlot {
         int16_t kind;
@@ -631,9 +631,9 @@ int32_t sub_8008BEA0(int16_t id)
 
 
 /* SF1 unit: demo_map_matches part 84 of 270 */
-/* 0x8008BF10: sub_8008BF10 (authored name; counterpart unnamed in both MAPs). Removes use-message slot idx from the 6-byte message table SfHalf_80121758 by shifting the later entries down and decrementing the count SfWord_8011683C; counterpart of UnfilteredSyphon's static func_8008A550 (pickup.c). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8008BF10: PickupDeleteUseMsgSlot (authored name; counterpart unnamed in both MAPs). Removes use-message slot idx from the 6-byte message table SfHalf_80121758 by shifting the later entries down and decrementing the count SfWord_8011683C; counterpart of UnfilteredSyphon's static func_8008A550 (pickup.c). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_8008BF10(int32_t idx)
+void PickupDeleteUseMsgSlot(int32_t idx)
 {
     typedef struct SfUseMsg {
         uint16_t textId;
@@ -660,7 +660,7 @@ void sub_8008BF10(int32_t idx)
 /* SF1 unit: demo_map_matches part 239 of 270 */
 #ifdef SF_PS1_MATCHING
 /* Retail 0x8008BFEC: compacts the pending pickup table after removing a slot. */
-void sub_8008BFEC(int32_t index)
+void PickupDeletePendingSlot(int32_t index)
 {
     typedef struct {
         int16_t object_id;
@@ -707,7 +707,7 @@ void sub_8008BFEC(int32_t index)
  * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
  * used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_8008C10C(int32_t object_id, int32_t message_id, int32_t index)
+void PickupSetUseMsgText(int32_t object_id, int32_t message_id, int32_t index)
 {
     typedef union SfUseFlags { uint32_t word; struct { uint8_t flags0, flags1; int16_t id; } bytes; } SfUseFlags;
     typedef struct SfUseObject { SfUseFlags flags; uint8_t pad04[30]; uint8_t state; } SfUseObject;
@@ -722,7 +722,7 @@ void sub_8008C10C(int32_t object_id, int32_t message_id, int32_t index)
     extern SfUseString sfLockedString __asm__("SfLockedStringCallback");
     extern int32_t gPlayerFlashlight;
     extern char SfPickupEmptyUseText[];
-    extern char *sub_8008B5BC(int16_t message_id);
+    extern char *UseMsgGetItemText(int16_t message_id);
     extern uint32_t strlen(const char *text);
     extern uint16_t TextAddMarker(uint16_t object_id, char *text, int32_t ticks, void *sprites);
     char *text = 0;
@@ -751,7 +751,7 @@ void sub_8008C10C(int32_t object_id, int32_t message_id, int32_t index)
         text = SfPickupEmptyUseText;
     }
     if (!text)
-        text = sub_8008B5BC((int16_t)message_id);
+        text = UseMsgGetItemText((int16_t)message_id);
     sfUseRecords[index].text_id = strlen(text) ? TextAddMarker((uint16_t)object_id, text, -1, 0) : 65535;
 }
 #endif
@@ -769,7 +769,7 @@ void PickupAddUseMsg(int16_t object_id, int32_t message_id)
     extern int16_t SfData_80116830[];
     extern int32_t SfWord_8011683C;
     extern SfUseSlotView SfHalf_8012175A[];
-    extern void sub_8008C10C(int32_t object_id, int32_t message_id, int32_t index);
+    extern void PickupSetUseMsgText(int32_t object_id, int32_t message_id, int32_t index);
 
     if (SfScriptCamBusy) {
         int32_t queued;
@@ -789,7 +789,7 @@ void PickupAddUseMsg(int16_t object_id, int32_t message_id)
             int32_t slot = SfWord_8011683C;
             SfHalf_8012175A[slot].message_id = message_id;
             SfHalf_8012175A[slot].object_id = object_id;
-            sub_8008C10C(object_id, (int16_t)message_id, slot);
+            PickupSetUseMsgText(object_id, (int16_t)message_id, slot);
             SfWord_8011683C++;
         }
     }
@@ -817,11 +817,11 @@ void PickupRemoveUseMsg(int16_t id)
     extern uint32_t gameObjectsInfoWords[];
     extern uint32_t gameObjectsModelInfoWords[];
     extern void TextRemoveString(int32_t message);
-    extern void sub_8008BF10(int32_t index);
+    extern void PickupDeleteUseMsgSlot(int32_t index);
 #ifdef SF_PS1_MATCHING
-    extern void sub_8008BFEC(int32_t index);
+    extern void PickupDeletePendingSlot(int32_t index);
 #else
-    extern void sub_8008BFEC(int32_t index, int16_t id);
+    extern void PickupDeletePendingSlot(int32_t index, int16_t id);
 #endif
     int32_t i;
     int16_t kind;
@@ -831,7 +831,7 @@ void PickupRemoveUseMsg(int16_t id)
             if (SfHalf_80121758[i].message != 0xFFFF) {
                 TextRemoveString(SfHalf_80121758[i].message);
             }
-            sub_8008BF10(i);
+            PickupDeleteUseMsgSlot(i);
             break;
         }
     }
@@ -844,9 +844,9 @@ void PickupRemoveUseMsg(int16_t id)
         for (i = 0; i < SfWord_80116840; i++) {
             if (id == SfHalf_80121738[i].ref_id) {
 #ifdef SF_PS1_MATCHING
-                sub_8008BFEC(i);
+                PickupDeletePendingSlot(i);
 #else
-                sub_8008BFEC(i, id);
+                PickupDeletePendingSlot(i, id);
 #endif
                 break;
             }
@@ -894,7 +894,7 @@ void sub_8008C6A4(void)
 }
 #endif
 
-/* 0x8008C720: UseMsgUpdate4FlashlightChange (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Refreshes the use messages after a flashlight change: for each use-message record (textId, objId, msgId) whose object model type is a flashlight-dependent pickup (79, 87, 120-124; object 666 is treated as type 666), removes its text string when present and re-issues the message through sub_8008C10C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8008C720: UseMsgUpdate4FlashlightChange (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Refreshes the use messages after a flashlight change: for each use-message record (textId, objId, msgId) whose object model type is a flashlight-dependent pickup (79, 87, 120-124; object 666 is treated as type 666), removes its text string when present and re-issues the message through PickupSetUseMsgText. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
 void UseMsgUpdate4FlashlightChange(void)
 {
@@ -906,7 +906,7 @@ void UseMsgUpdate4FlashlightChange(void)
     extern SfUmInfo *sfUmInfos __asm__("gameObjectsInfo");
     extern SfUmModel *sfUmModels __asm__("gameObjectsModelInfo");
     extern void sfUmRemove(uint16_t id) __asm__("TextRemoveString");
-    extern void sub_8008C10C(int32_t objId, int32_t msgId, int32_t index);
+    extern void PickupSetUseMsgText(int32_t objId, int32_t msgId, int32_t index);
     int32_t i;
     int32_t type;
 
@@ -920,7 +920,7 @@ void UseMsgUpdate4FlashlightChange(void)
             if (sfUmUses[i].textId != 0xFFFF) {
                 sfUmRemove(sfUmUses[i].textId);
             }
-            sub_8008C10C(sfUmUses[i].objId, sfUmUses[i].msgId, i);
+            PickupSetUseMsgText(sfUmUses[i].objId, sfUmUses[i].msgId, i);
         }
     }
 }
@@ -980,7 +980,7 @@ void PickupObjectAddUseMsgs(uint8_t *obj, uint32_t id)
 #define sfPkWeapon ((struct SfPkWeaponInfo *)gWeaponInfo)
 #endif
     extern int16_t SfHalf_80116384[];
-    extern void sub_8008CC68(int32_t slot, int32_t category, int32_t item, uint32_t amount, int32_t flags);
+    extern void PickupObjectSet(int32_t slot, int32_t category, int32_t item, uint32_t amount, int32_t flags);
     int16_t ids[2];
     int32_t count;
 
@@ -997,13 +997,13 @@ void PickupObjectAddUseMsgs(uint8_t *obj, uint32_t id)
     if (ids[0] != 0) {
         PickupAddUseMsg(*(int16_t *)(obj + 2), SfHalf_80116384[ids[0]]);
     }
-    sub_8008CC68(*(int16_t *)(obj + 2), ids[0], ids[1], count, 1);
+    PickupObjectSet(*(int16_t *)(obj + 2), ids[0], ids[1], count, 1);
 }
 
 /* 0x80091C14: ObjectDetonateBomb (prototype and demo MAP name). Spawns the explosion at the bomb position, removes the bomb from the interface and use messages, zeroes its timer and shows its detail model. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void ObjectDetonateBomb(uint8_t *gobj)
 {
-    extern void sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, uint32_t color,
+    extern void ParticleFire(int32_t owner, int32_t *position, int32_t radius, uint32_t color,
                              int32_t a4, int32_t a5, int32_t a6);
     extern void InterfaceDeleteBomb(void);
     int32_t position[3];
@@ -1012,7 +1012,7 @@ void ObjectDetonateBomb(uint8_t *gobj)
     position[1] = *(int32_t *)(*(uint8_t **)(*(uint8_t **)(gobj + 8) + 12) + 24);
     position[2] = *(int32_t *)(*(uint8_t **)(*(uint8_t **)(gobj + 8) + 12) + 28);
     position[1] = -position[1];
-    sub_8004FBA0(-1, position, 5120, 0x203C5A14, 100, 0, 100);
+    ParticleFire(-1, position, 5120, 0x203C5A14, 100, 0, 100);
     InterfaceDeleteBomb();
     PickupRemoveUseMsg(*(int16_t *)(gobj + 2));
     if (*(int16_t *)(*(uint8_t **)(gobj + 24) + 8) > 0)
@@ -1023,9 +1023,9 @@ void ObjectDetonateBomb(uint8_t *gobj)
 
 
 /* SF1 unit: claude_main_r5 part 10 of 17 */
-/* 0x8008CC68: sub_8008CC68 (prototype MAP name PickupObjectSet, shape 1.000; UnfilteredSyphon pickup.c). Queues a pickup (object, armour, weapon, amount, message flag) in the four-entry table at SfHalf_80121738 while the player is alive. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+/* 0x8008CC68: PickupObjectSet (prototype MAP name PickupObjectSet, shape 1.000; UnfilteredSyphon pickup.c). Queues a pickup (object, armour, weapon, amount, message flag) in the four-entry table at SfHalf_80121738 while the player is alive. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-void sub_8008CC68(int16_t objId, uint8_t armor, uint8_t weapon, int16_t amount, uint8_t showMsg)
+void PickupObjectSet(int16_t objId, uint8_t armor, uint8_t weapon, int16_t amount, uint8_t showMsg)
 {
     typedef struct SfPsHealth {
         uint8_t pad00[8];
@@ -1102,9 +1102,9 @@ void UseObject(int16_t objId)
 
 
 /* SF1 unit: demo_map_matches part 99 of 270 */
-/* 0x8008CB5C: sub_8008CB5C (prototype and demo SIPHON.MAP name PickUpInventory (0x118 after UseObject in every build); already bound under this name for its callers). Takes an inventory pickup once: marks the object's taken bit (0x20), runs UseObject and, for a model with detail whose animation has detail flag 8 in state 11, removes its damage display and shows its detail definition. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8008CB5C: PickUpInventory (prototype and demo SIPHON.MAP name PickUpInventory (0x118 after UseObject in every build); already bound under this name for its callers). Takes an inventory pickup once: marks the object's taken bit (0x20), runs UseObject and, for a model with detail whose animation has detail flag 8 in state 11, removes its damage display and shows its detail definition. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_8008CB5C(int16_t id)
+void PickUpInventory(int16_t id)
 {
     typedef struct SfPuObject {
         uint8_t flags_00;
@@ -1148,12 +1148,12 @@ void sub_8008CB5C(int16_t id)
 /* SF1 unit: demo_map_matches part 207 of 270 */
 /* Retail 0x8008CD00, 228 bytes. Prototype MAP counterpart iPickupObjectTakenMsg at 0x8008B12C. Keep the address name used by existing callers. Reuses an active pickup message when its byte checksum agrees, extends its duration, and replaces it otherwise. The original returns before the separate prologue at 0x8008CDE4. Array names are authored address views. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_8008CD00(char *message, int32_t index)
+void PickupShowStatusMsg(char *message, int32_t index)
 {
     extern uint16_t SfHalf_80121764[];
     extern uint8_t SfByte_8012179C[];
     extern int32_t TextIsStringShowing(uint16_t handle);
-    extern void sub_80086540(uint16_t handle, int32_t duration);
+    extern void TextExtendStringExpiry(uint16_t handle, int32_t duration);
     extern void TextRemoveString(uint16_t handle);
     extern uint16_t TextStatusMessage(char *text, int32_t mode);
     extern uint32_t strlen(const char *text);
@@ -1161,7 +1161,7 @@ void sub_8008CD00(char *message, int32_t index)
 
     if (TextIsStringShowing(SfHalf_80121764[index])) {
         if (SfByte_8012179C[index] == (uint8_t)TextComputeChecksum((const uint8_t *)message)) {
-            sub_80086540(SfHalf_80121764[index], strlen(message) * 2 + 24);
+            TextExtendStringExpiry(SfHalf_80121764[index], strlen(message) * 2 + 24);
             show = 0;
         } else {
             TextRemoveString(SfHalf_80121764[index]);
@@ -1188,10 +1188,10 @@ int32_t PickupObjectIsNotMaxed(int32_t object_id)
     extern SfPickupInfo *sfPickupInfo __asm__("gameObjectsInfo");
     extern SfPickupObject *sfPickupPlayer __asm__("gObjPlayer");
     extern SfPickupWeapon sfPickupWeapons[] __asm__("gWeaponInfo");
-    extern uint8_t sub_800454C4(int32_t ammo_type);
+    extern uint8_t WeaponIsFull(int32_t ammo_type);
     extern void StringMaxedAmmoMsg(char *out, int32_t description, int32_t plural, int32_t bullets);
-    extern void sub_8008B8B0(char *out);
-    extern void sub_8008CD00(char *text, int32_t index);
+    extern void StringUndamagedFlakJacket(char *out);
+    extern void PickupShowStatusMsg(char *text, int32_t index);
     char armor_message[64];
     char ammo_message[64];
     int16_t armor;
@@ -1206,16 +1206,16 @@ int32_t PickupObjectIsNotMaxed(int32_t object_id)
     ammo_type = 1;
     if (weapon != 2)
         ammo_type = weapon;
-    if (ammo_type != 0 && sub_800454C4(ammo_type)) {
+    if (ammo_type != 0 && WeaponIsFull(ammo_type)) {
         StringMaxedAmmoMsg(ammo_message, sfPickupWeapons[weapon].description,
                           ammo_type != 19 && ammo_type != 20,
                           ammo_type != 6 && ammo_type != 7);
         not_maxed = 0;
-        sub_8008CD00(ammo_message, weapon);
+        PickupShowStatusMsg(ammo_message, weapon);
     }
     if (armor == 1 && sfPickupPlayer->health->armor >= 600) {
-        sub_8008B8B0(armor_message);
-        sub_8008CD00(armor_message, 26);
+        StringUndamagedFlakJacket(armor_message);
+        PickupShowStatusMsg(armor_message, 26);
         not_maxed = 0;
     }
     return not_maxed;
@@ -1242,7 +1242,7 @@ void sub_8008CF34(void)
 
 
 /* SF1 unit: counterpart_matches part 120 of 127 */
-/* 0x8008CF8C: PickupObjectTake (prototype and demo MAP name). Takes every pending pickup slot (automatic ones, or manual ones whose object is usable): adds new weapons or ammunition and their taken/maxed messages, flak jacket armor (+250 capped at 600, or a full 600 when the source object persists) and keycards (posting message 27 to the key owner), records inventory pickups for manual takes and removes consumed slots, then refreshes the slot list. Retail calls sub_8008BFEC with only the slot index. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8008CF8C: PickupObjectTake (prototype and demo MAP name). Takes every pending pickup slot (automatic ones, or manual ones whose object is usable): adds new weapons or ammunition and their taken/maxed messages, flak jacket armor (+250 capped at 600, or a full 600 when the source object persists) and keycards (posting message 27 to the key owner), records inventory pickups for manual takes and removes consumed slots, then refreshes the slot list. Retail calls PickupDeletePendingSlot with only the slot index. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 uint8_t PickupObjectTake(uint8_t manual)
 {
     struct SfPtSlot {
@@ -1289,11 +1289,11 @@ uint8_t PickupObjectTake(uint8_t manual)
     extern void SysPostMessage(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h);
     extern void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
     extern uint32_t TextStatusMessage(const char *text, int32_t duration);
-    extern uint8_t sub_800454C4(int32_t weapon);
-    extern void sub_8008B82C(char *buffer, int32_t count, int32_t item);
-    extern void sub_8008B8B0(char *buffer);
-    extern void sub_8008CD00(char *buffer, int32_t item);
-    extern void sub_8008CB5C(int32_t id);
+    extern uint8_t WeaponIsFull(int32_t weapon);
+    extern void StringTakeObjectMsg(char *buffer, int32_t count, int32_t item);
+    extern void StringUndamagedFlakJacket(char *buffer);
+    extern void PickupShowStatusMsg(char *buffer, int32_t item);
+    extern void PickUpInventory(int32_t id);
     extern void sub_8008CF34(int32_t mode);
 #ifdef SF_PS1_MATCHING
     extern struct SfPtSlot sfPtSlots[] __asm__("SfHalf_80121738");
@@ -1301,17 +1301,17 @@ uint8_t PickupObjectTake(uint8_t manual)
     extern struct SfPtObject *sfPtObjects[] __asm__("gameObjectsInfo");
 #define SF_PT_OBJECTS sfPtObjects[0]
     extern int16_t sfPtAddAmmo(int32_t weapon, int32_t ammo) __asm__("WeaponAddAmmo");
-    extern void sfPtRemove(int32_t index) __asm__("sub_8008BFEC");
+    extern void sfPtRemove(int32_t index) __asm__("PickupDeletePendingSlot");
 #else
     extern uint8_t gWeaponInfo[];
     extern SfLevelObjectRecord76 *gameObjectsInfo;
     extern void WeaponAddAmmo(int32_t weapon, int32_t ammo);
-    extern void sub_8008BFEC(int32_t index, int16_t id);
+    extern void PickupDeletePendingSlot(int32_t index, int16_t id);
 #define sfPtSlots ((struct SfPtSlot *)sf_draft_guest_ptr(0x80121738u))
 #define sfPtWeapons ((struct SfPtWeaponInfo *)(void *)gWeaponInfo)
 #define SF_PT_OBJECTS ((struct SfPtObject *)(void *)gameObjectsInfo)
 #define sfPtAddAmmo(weapon, ammo) (WeaponAddAmmo((weapon), (ammo)), (int16_t)0)
-#define sfPtRemove(index) sub_8008BFEC((index), 0)
+#define sfPtRemove(index) PickupDeletePendingSlot((index), 0)
 #endif
     char flak_msg[64];
     char taken_msg[64];
@@ -1359,7 +1359,7 @@ uint8_t PickupObjectTake(uint8_t manual)
                     if (SF_BIT_ARRAY_TEST(gWeaponsAvailable, weapon)) {
                         not_grenade = weapon != 19 && weapon != 20;
                         not_pistol = weapon != 6 && weapon != 7;
-                        if (!sub_800454C4(weapon)) {
+                        if (!WeaponIsFull(weapon)) {
                             added = sfPtAddAmmo(weapon, sfPtSlots[i].amount);
                             took = 1;
                             StringTakeAmmoMsg(taken_msg, added, sfPtWeapons[wpn].name, not_grenade, not_pistol);
@@ -1369,18 +1369,18 @@ uint8_t PickupObjectTake(uint8_t manual)
                     } else {
                         took = 1;
                         WeaponAdd(weapon, sfPtSlots[i].amount);
-                        sub_8008B82C(taken_msg, sfPtSlots[i].amount, sfPtWeapons[wpn].name);
+                        StringTakeObjectMsg(taken_msg, sfPtSlots[i].amount, sfPtWeapons[wpn].name);
                         if (weapon == 18) {
                             SysPlayXA(130, 0, 1);
                         }
                     }
-                    sub_8008CD00(taken_msg, wpn);
+                    PickupShowStatusMsg(taken_msg, wpn);
                 }
                 if (sfPtSlots[i].armor) switch (sfPtSlots[i].armor) {
                 case 1:
                     if ((*(struct SfPtHealth **)(gObjPlayer + 24))->armor < 600) {
                         armor_taken = 1;
-                        sub_8008B82C(flak_msg, 1, 24);
+                        StringTakeObjectMsg(flak_msg, 1, 24);
                         if (consumed) {
                             struct SfPtHealth *health = *(struct SfPtHealth **)(gObjPlayer + 24);
                             int32_t armor = health->armor;
@@ -1395,9 +1395,9 @@ uint8_t PickupObjectTake(uint8_t manual)
                             (*(struct SfPtHealth **)(gObjPlayer + 24))->armor = 600;
                         }
                     } else {
-                        sub_8008B8B0(flak_msg);
+                        StringUndamagedFlakJacket(flak_msg);
                     }
-                    sub_8008CD00(flak_msg, 26);
+                    PickupShowStatusMsg(flak_msg, 26);
                     break;
                 case 2:
                     if (sfPtSlots[i].ref_id == -1) {
@@ -1408,7 +1408,7 @@ uint8_t PickupObjectTake(uint8_t manual)
                         EGSDebugAssert(1, 0, SfPickupSourceFile, 886);
                     }
                     armor_taken = 1;
-                    sub_8008B82C(flak_msg, 1, 25);
+                    StringTakeObjectMsg(flak_msg, 1, 25);
                     WeaponAdd(23, 0);
                     if (key != -1) {
                         SysPostMessage(27, 5, sfPtSlots[i].ref_id, key, 0, 0, 0, 0);
@@ -1418,7 +1418,7 @@ uint8_t PickupObjectTake(uint8_t manual)
                 }
                 if (took || armor_taken) {
                     if (manual && slot->ref_id != -1) {
-                        sub_8008CB5C(slot->ref_id);
+                        PickUpInventory(slot->ref_id);
                     }
                     any = 1;
                     if (consumed) {
@@ -1445,21 +1445,21 @@ uint8_t PickupObjectTake(uint8_t manual)
 
 
 /* SF1 unit: claude_main_r3 part 30 of 35 */
-/* 0x8008D56C: sub_8008D56C (retail inventory name). Shows the locked-object string from SfLockedStringCallback as a status message, or extends the one already showing when its checksum matches. Match-main round 3, reconstructed from the US retail executable. */
-void sub_8008D56C(int16_t a, int16_t b)
+/* 0x8008D56C: PickupShowLockedMsg (retail inventory name). Shows the locked-object string from SfLockedStringCallback as a status message, or extends the one already showing when its checksum matches. Match-main round 3, reconstructed from the US retail executable. */
+void PickupShowLockedMsg(int16_t a, int16_t b)
 {
     extern uint16_t SfHalf_80116834;
     extern uint8_t SfByte_80116838;
     extern int32_t TextIsStringShowing(uint16_t handle);
     extern uint16_t TextStatusMessage(char *text, int32_t mode);
-    extern uint32_t sub_80086540(uint16_t marker, int32_t ticks);
+    extern uint32_t TextExtendStringExpiry(uint16_t marker, int32_t ticks);
     char *text = SfLockedStringCallback != 0 ? ((char *(*)(int16_t, int16_t))SfLockedStringCallback)(a, b) : 0;
     uint8_t show;
 
     if (text != 0) {
         show = 1;
         if (TextIsStringShowing(SfHalf_80116834) && SfByte_80116838 == (uint8_t)TextComputeChecksum((const uint8_t *)text)) {
-            sub_80086540(SfHalf_80116834, 60);
+            TextExtendStringExpiry(SfHalf_80116834, 60);
             show = 0;
         }
         if (show) {
@@ -1499,9 +1499,9 @@ int32_t UseKey(void)
 
 
 /* SF1 unit: claude_main_r4 part 7 of 19 */
-/* 0x8008D6E8: sub_8008D6E8 (prototype and demo MAP name KeyDroppedByNPC; UnfilteredSyphon pickup.c; kept under its existing binding name used by AUTOPICKUPObjDispatch). Drops the key referenced by a dying NPC: copies the NPC's third frame matrix into the key's level record, flattens it, normalises it, places it on the floor below the NPC, makes it the key's frame, clears the hidden detail bit and posts activation message 6. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail object layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+/* 0x8008D6E8: KeyDroppedByNPC (prototype and demo MAP name KeyDroppedByNPC; UnfilteredSyphon pickup.c; kept under its existing binding name used by AUTOPICKUPObjDispatch). Drops the key referenced by a dying NPC: copies the NPC's third frame matrix into the key's level record, flattens it, normalises it, places it on the floor below the NPC, makes it the key's frame, clears the hidden detail bit and posts activation message 6. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail object layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-void sub_8008D6E8(uint8_t *npcObj)
+void KeyDroppedByNPC(uint8_t *npcObj)
 {
     typedef struct SfKdMatrix {
         int16_t m[3][3];
@@ -1583,7 +1583,7 @@ void sub_8008D6E8(uint8_t *npcObj)
 
 
 /* SF1 unit: counterpart_matches part 115 of 127 */
-/* 0x8008D8F0: iKeyRestore (name from the SCUS-94362 demo SIPHON.MAP, sha256 a53e94af...853c, by order alignment: it sits 0xA0 before AUTOPICKUPObjDispatch and 0x208 after KeyDroppedByNPC/sub_8008D6E8 in both builds). Tick-timer callback for a restored key: when the object referenced by the key's level record has flag 0x10 the key is cleared of the taken bit 0x20, otherwise it is marked taken and the keycard counter SfWord_80116B20 (demo MAP gLevelKeycardsTaken) is incremented. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8008D8F0: iKeyRestore (name from the SCUS-94362 demo SIPHON.MAP, sha256 a53e94af...853c, by order alignment: it sits 0xA0 before AUTOPICKUPObjDispatch and 0x208 after KeyDroppedByNPC/KeyDroppedByNPC in both builds). Tick-timer callback for a restored key: when the object referenced by the key's level record has flag 0x10 the key is cleared of the taken bit 0x20, otherwise it is marked taken and the keycard counter SfWord_80116B20 (demo MAP gLevelKeycardsTaken) is incremented. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void iKeyRestore(uint8_t *obj)
 {
     typedef struct SfKeyInfo {
@@ -1605,7 +1605,7 @@ void iKeyRestore(uint8_t *obj)
     SfWord_80116B20++;
 }
 
-/* 0x8008D990: AUTOPICKUPObjDispatch (prototype and demo MAP name). Auto-pickup key dispatcher: message 10 collects the key when the player is within fuzzy distance 192 (PickupObjectSet/PickupObjectTake via sub_8008CC68/sub_8008CF8C, keycard count, optional key callback) or re-posts itself; 41 lets a dead carrier NPC drop it (sub_8008D6E8, demo MAP KeyDroppedByNPC) and saves its packed position (0x7FFF when not placed); 42 restores that position or queues iKeyRestore; 6/5 set and clear the active bit; 2 calls the overlay entry at 0x8014EDBC. The 41-entry jump table at 0x80012D58 is bound with its alignment word. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8008D990: AUTOPICKUPObjDispatch (prototype and demo MAP name). Auto-pickup key dispatcher: message 10 collects the key when the player is within fuzzy distance 192 (PickupObjectSet/PickupObjectTake via PickupObjectSet/sub_8008CF8C, keycard count, optional key callback) or re-posts itself; 41 lets a dead carrier NPC drop it (KeyDroppedByNPC, demo MAP KeyDroppedByNPC) and saves its packed position (0x7FFF when not placed); 42 restores that position or queues iKeyRestore; 6/5 set and clear the active bit; 2 calls the overlay entry at 0x8014EDBC. The 41-entry jump table at 0x80012D58 is bound with its alignment word. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void AUTOPICKUPObjDispatch(uint8_t *message)
 {
     typedef struct SfApuVec {
@@ -1662,10 +1662,10 @@ void AUTOPICKUPObjDispatch(uint8_t *message)
     extern uint8_t *gObjPlayer;
     extern uint32_t SfWord_80116B20;
     extern int32_t EGSGeometry_GetFuzzyDistancePoint2Point(uint32_t a1, uint32_t a2, uint32_t a3);
-    extern void sub_8008CC68(int32_t slot, int32_t category, int32_t item, uint32_t amount, int32_t flags);
+    extern void PickupObjectSet(int32_t slot, int32_t category, int32_t item, uint32_t amount, int32_t flags);
     extern uint8_t PickupObjectTake(uint8_t manual);
     extern uint8_t *ObjectMatchToRefIDByCatID(int16_t ref, int16_t category);
-    extern void sub_8008D6E8(SfApuObj *npc);
+    extern void KeyDroppedByNPC(SfApuObj *npc);
     extern void iKeyRestore(uint8_t *key);
     extern void SysExeTickQueueTimer(void *callback, int32_t ticks, int32_t data);
     extern int32_t EGSFrameSetOrientation(void *frame, void *relative, void *direction, int32_t roll);
@@ -1693,7 +1693,7 @@ void AUTOPICKUPObjDispatch(uint8_t *message)
             if (dist <= 192) {
                 key->flags = (key->flags & ~2) | 0x20;
                 key->anim->flags |= 8;
-                sub_8008CC68(key->id, 2, 0, 0, 0);
+                PickupObjectSet(key->id, 2, 0, 0, 0);
                 PickupObjectTake(0);
                 SfWord_80116B20++;
                 if (SfKeyCallback != 0) {
@@ -1714,7 +1714,7 @@ void AUTOPICKUPObjDispatch(uint8_t *message)
         if (ref != -1) {
             npc = (SfApuObj *)ObjectMatchToRefIDByCatID(ref, 2);
             if (key->id != npc->id && !(*(uint32_t *)key & 0x22) && npc->health->health <= 0) {
-                sub_8008D6E8(npc);
+                KeyDroppedByNPC(npc);
             }
         }
         if ((*(uint32_t *)key & 0x22) == 2) {
@@ -1812,7 +1812,7 @@ void sub_8008DE28(void *event_ptr)
     extern void (*sfComputerMovieDone)(int16_t) __asm__("gObjectMovieDoneCallback");
     extern void PickupRemoveUseMsg(int16_t);
     extern void sfComputerDestroy(void *, int32_t) __asm__("ObjectElectronicDestruction");
-    extern int32_t sub_8008BEA0(int16_t);
+    extern int32_t PickupIsUseMsgActive(int16_t);
     extern int32_t rand(void);
     extern int16_t SysPlaySong(int32_t, int32_t, int32_t, int32_t);
     extern void UseObject(int16_t);
@@ -1859,7 +1859,7 @@ void sub_8008DE28(void *event_ptr)
         if (!(obj->flags & 0x80)) {
             obj->flags |= 0x80;
             sfComputerDestroy(obj, event->source);
-            if (!(uint8_t)sub_8008BEA0(obj->id))
+            if (!(uint8_t)PickupIsUseMsgActive(obj->id))
                 break;
 remove_pickup:
             PickupRemoveUseMsg(obj->id);
@@ -1929,7 +1929,7 @@ uint32_t IsWideDoor(const uint8_t *gobj)
 
 #ifdef SF_PS1_MATCHING
 /* US retail 0x8008E280: update the pickup's facing flag against the selected actor. */
-void sub_8008E280(uint8_t *object, int32_t target)
+void DoorCheckToucherSide(uint8_t *object, int32_t target)
 {
     typedef struct Vec {
         int32_t x, y, z, pad;
@@ -2002,7 +2002,7 @@ void sub_8008E3BC(void *object)
 
 #ifdef SF_PS1_MATCHING
 /* Retail 0x8008E3F0: select object sound cues from two flag bytes and the level. */
-void sub_8008E3F0(uint8_t *object)
+void DoorStartMoveSnd(uint8_t *object)
 {
     extern int16_t gSysInfo;
     extern int16_t SysPlaySong(int32_t type, int32_t song, int32_t source, int32_t position);
@@ -2035,7 +2035,7 @@ void sub_8008E3F0(uint8_t *object)
 
 #ifdef SF_PS1_MATCHING
 /* Retail 0x8008E51C: stop or replace the active cue; level 8 only stops it. */
-void sub_8008E51C(uint8_t *object)
+void DoorStopMoveSnd(uint8_t *object)
 {
     extern int16_t gSysInfo;
     extern void SysStopSong(int32_t type, int32_t song);
@@ -2061,9 +2061,9 @@ void sub_8008E51C(uint8_t *object)
 
 
 /* SF1 unit: claude_main_r12 part 3 of 7 */
-/* 0x8008E5D4: sub_8008E5D4 (prototype pickup.c func_8008C3A4, a static with no MAP entry). Walks an elevator object's reference chain: a type-14 link triggers the end of level (sub_80017698(0), returns 1); other links except type 34 count as floors (three or more, a missing runtime or a different npcState end the walk with 0). Same as the prototype; the end-of-level exit is written before the loop (goto), as in the original layout. Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/pickup.c, used with the author's permission) as orientation. PS1-only. */
+/* 0x8008E5D4: DoorCheckElevatorExit (prototype pickup.c func_8008C3A4, a static with no MAP entry). Walks an elevator object's reference chain: a type-14 link triggers the end of level (sub_80017698(0), returns 1); other links except type 34 count as floors (three or more, a missing runtime or a different npcState end the walk with 0). Same as the prototype; the end-of-level exit is written before the loop (goto), as in the original layout. Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/pickup.c, used with the author's permission) as orientation. PS1-only. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_8008E5D4(SfFlGobj *obj)
+int32_t DoorCheckElevatorExit(SfFlGobj *obj)
 {
     extern SfFlInfo *sfInfo_ __asm__("gameObjectsInfo");
     extern SfFlModel *sfModel_ __asm__("gameObjectsModelInfo");
@@ -2095,12 +2095,12 @@ start:
 }
 #endif
 
-/* 0x8008F8B0: sub_8008F8B0 (prototype pickup.c func_8008C534, a static with no MAP entry). Elevator arrival: reads the object position (unused, as in the prototype), plays songs 0x15 and 0x11 on the object, sets flag bit 3 and hands the object and type to sub_8008F964. Same as the prototype. Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/pickup.c, used with the author's permission) as orientation. PS1-only: host builds keep their stub. */
+/* 0x8008F8B0: DoorLiftStart (prototype pickup.c func_8008C534, a static with no MAP entry). Elevator arrival: reads the object position (unused, as in the prototype), plays songs 0x15 and 0x11 on the object, sets flag bit 3 and hands the object and type to DoorLiftMoveUpdate. Same as the prototype. Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/pickup.c, used with the author's permission) as orientation. PS1-only: host builds keep their stub. */
 #ifdef SF_PS1_MATCHING
-void sub_8008F8B0(SfPkGobj *obj, int32_t type)
+void DoorLiftStart(SfPkGobj *obj, int32_t type)
 {
     extern void sfPlaySong_(int32_t, int32_t, int32_t, int32_t) __asm__("SysPlaySong");
-    extern void sub_8008F964(SfPkGobj *obj, int32_t type);
+    extern void DoorLiftMoveUpdate(SfPkGobj *obj, int32_t type);
     SfPkVec pos;
 
     pos.vx = obj->anim->frame->pos[0];
@@ -2110,7 +2110,7 @@ void sub_8008F8B0(SfPkGobj *obj, int32_t type)
     sfPlaySong_(0, 0x15, (int32_t)obj, 0);
     sfPlaySong_(0, 0x11, (int32_t)obj, 0);
     obj->flags0 |= 8;
-    sub_8008F964(obj, type);
+    DoorLiftMoveUpdate(obj, type);
 }
 #endif
 
@@ -2120,7 +2120,7 @@ void sub_8008F8B0(SfPkGobj *obj, int32_t type)
 
 #ifdef SF_PS1_MATCHING
 /* US retail 0x8008E764: advance pickup paths, rotations, and motion events. */
-void sub_8008E764(uint8_t *object, int32_t event)
+void DoorMoveUpdate(uint8_t *object, int32_t event)
 {
     typedef struct Vec {
         int32_t x, y, z, pad;
@@ -2158,9 +2158,9 @@ void sub_8008E764(uint8_t *object, int32_t event)
                            int32_t, int32_t, uint8_t *) __asm__("PathHandleEx");
     extern uint8_t wideDoor(Pickup *) __asm__("IsWideDoor");
     extern void rotateFrame(void *, const Vec *) __asm__("EGSFrameRotateLocalYXZ");
-    extern void movedCue(Pickup *) __asm__("sub_8008E51C");
-    extern void stoppedCue(Pickup *) __asm__("sub_8008E3F0");
-    extern int32_t triggerChain(Pickup *) __asm__("sub_8008E5D4");
+    extern void movedCue(Pickup *) __asm__("DoorStopMoveSnd");
+    extern void stoppedCue(Pickup *) __asm__("DoorStartMoveSnd");
+    extern int32_t triggerChain(Pickup *) __asm__("DoorCheckElevatorExit");
     extern void removeMotion(Pickup *) __asm__("MovementRemoveGobj");
     extern void post(uint8_t, uint8_t, int32_t, int32_t,
                      int32_t, int32_t, int32_t, int32_t) __asm__("sub_80015364");
@@ -2332,9 +2332,9 @@ repeat:
 #endif
 
 /* SF1 unit: claude_main_r14 part 3 of 3 */
-/* 0x8008EDEC: sub_8008EDEC (prototype pickup.c DOORObjDispatch (SIPHON.MAP); placeholder name kept because the object dispatch table data_data_801028_a4.c refers to it by this name). Door object message dispatcher (41-entry message table and a 121-entry door-type table, both in the rodata slot 0x80012EB0): 10 activate (sub_8008E764), 6/5 collision boxes, 26 touch (retail adds the lift-door path test: PathGetPoint 0/1 heights against the move direction, door and toucher heights, then flips the path point/direction and toggles type-7 flags), 13 damage, 18/19 use messages, 20/21/24 open (retail: type-126 doors also call sub_8008E3BC, linked doors are activated through sub_8008E764 with their own type, type 62 rotates and plays song 27), 27, 41 save state (retail tests flag 0x40 for the path point), 42 restore (retail: flag 8 clears into flag 1, path doors restore point/direction, other doors rotate +-0x400 by flag 2), 2 INIT overlay create 0x8014F04C. Prototype constructs taken as-is: GOBJ_TYPE (gameobj.h), the *(u32 *)gobj flag-word test (object.c form), the explicit memset of the rotation vector. NOTE: retail's door-type switch is a jump table over 6..126, which gcc only emits with at least 12 case labels; the prototype lists 11, so one extra label falling into the break group is required - written as case 7 (a door type this routine tests elsewhere); any unused value in range gives the same bytes. FORCED (dummy_case; publisher round 10 reclassification on the orchestrator ruling): see the FORCED comment at case 0x7. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/pickup.c, used with the author's permission) as orientation. PS1-only: host builds keep their xport definition. */
+/* 0x8008EDEC: DOORObjDispatch (prototype pickup.c DOORObjDispatch (SIPHON.MAP); placeholder name kept because the object dispatch table data_data_801028_a4.c refers to it by this name). Door object message dispatcher (41-entry message table and a 121-entry door-type table, both in the rodata slot 0x80012EB0): 10 activate (DoorMoveUpdate), 6/5 collision boxes, 26 touch (retail adds the lift-door path test: PathGetPoint 0/1 heights against the move direction, door and toucher heights, then flips the path point/direction and toggles type-7 flags), 13 damage, 18/19 use messages, 20/21/24 open (retail: type-126 doors also call sub_8008E3BC, linked doors are activated through DoorMoveUpdate with their own type, type 62 rotates and plays song 27), 27, 41 save state (retail tests flag 0x40 for the path point), 42 restore (retail: flag 8 clears into flag 1, path doors restore point/direction, other doors rotate +-0x400 by flag 2), 2 INIT overlay create 0x8014F04C. Prototype constructs taken as-is: GOBJ_TYPE (gameobj.h), the *(u32 *)gobj flag-word test (object.c form), the explicit memset of the rotation vector. NOTE: retail's door-type switch is a jump table over 6..126, which gcc only emits with at least 12 case labels; the prototype lists 11, so one extra label falling into the break group is required - written as case 7 (a door type this routine tests elsewhere); any unused value in range gives the same bytes. FORCED (dummy_case; publisher round 10 reclassification on the orchestrator ruling): see the FORCED comment at case 0x7. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/pickup.c, used with the author's permission) as orientation. PS1-only: host builds keep their xport definition. */
 #ifdef SF_PS1_MATCHING
-void sub_8008EDEC(void *msgArg)
+void DOORObjDispatch(void *msgArg)
 {
     typedef struct SfDoVec { int32_t vx, vy, vz, pad; } SfDoVec;
     typedef struct SfDoMsg { uint16_t id; uint16_t pad02; int32_t from; int32_t to; void *data[2]; } SfDoMsg;
@@ -2348,10 +2348,10 @@ void sub_8008EDEC(void *msgArg)
     extern SfDoInfo *sfDoInfo_ __asm__("gameObjectsInfo");
     extern SfDoModelInfo *sfDoModelInfo_ __asm__("gameObjectsModelInfo");
     extern int32_t sfDoPlayerOffset_ __asm__("gPlayerOffset");
-    extern void sfDoActivate_(SfDoGobj *door, int32_t type) __asm__("sub_8008E764");
-    extern void sfDoOpen_(SfDoGobj *door) __asm__("sub_8008E3F0");
+    extern void sfDoActivate_(SfDoGobj *door, int32_t type) __asm__("DoorMoveUpdate");
+    extern void sfDoOpen_(SfDoGobj *door) __asm__("DoorStartMoveSnd");
     extern void sfDoOpenSpecial_(SfDoGobj *door) __asm__("sub_8008E3BC");
-    extern void sfDoLink_(SfDoGobj *door, int32_t from) __asm__("sub_8008E280");
+    extern void sfDoLink_(SfDoGobj *door, int32_t from) __asm__("DoorCheckToucherSide");
     extern void sfDoCreate_(SfDoGobj *door, int32_t type) __asm__("SfOvlEntry_8014F04C");
     extern void sfDoAddBullet_(SfDoGobj *g, int32_t a, int32_t b, int32_t c) __asm__("CobjAddBulletCollisionBoxGobj");
     extern void sfDoAddBox_(SfDoGobj *g, int32_t a, int32_t b, int32_t c, int32_t d) __asm__("CobjAddCollisionBoxGobj");
@@ -2626,7 +2626,7 @@ void sub_8008EDEC(void *msgArg)
 
 #ifdef SF_PS1_MATCHING
 /* US retail 0x8008F964: advances the lift path and handles arrival notifications. */
-void sub_8008F964(uint8_t *object, int32_t event)
+void DoorLiftMoveUpdate(uint8_t *object, int32_t event)
 {
     typedef struct Runtime {
         uint8_t fields[356];
@@ -2757,9 +2757,9 @@ void ELEVATORObjDispatch(uint8_t *message)
     extern void UseObject(int32_t id);
     extern void SysPlayXA(int32_t track, int32_t a1, int32_t a2);
     extern void ELEVATORObjInit(uint8_t *gobj, int32_t type);
-    extern void sub_8008F964(uint8_t *gobj, int32_t type);
-    extern void sub_8008F8B0(uint8_t *gobj, int32_t type);
-    extern void sub_8008D56C(int32_t id, int32_t type);
+    extern void DoorLiftMoveUpdate(uint8_t *gobj, int32_t type);
+    extern void DoorLiftStart(uint8_t *gobj, int32_t type);
+    extern void PickupShowLockedMsg(int32_t id, int32_t type);
 #define SF_EL_RECORD(i) (&((SfElRecord *)(void *)gameObjectsInfo)[i])
 #define SF_EL_TYPE(i) ((i) != 666 ? ((SfElModel *)(void *)gameObjectsModelInfo)[SF_EL_RECORD(i)->model].type : 666)
 #define msg ((SfElMsg *)message)
@@ -2776,7 +2776,7 @@ void ELEVATORObjDispatch(uint8_t *message)
     switch (msg->id) {
     case 10:
         if (lift->move != 0 && *(int16_t *)(*(uint8_t **)(gObjPlayer + 24) + 8) > 0) {
-            sub_8008F964((uint8_t *)lift, type);
+            DoorLiftMoveUpdate((uint8_t *)lift, type);
         }
         break;
     case 6:
@@ -2832,10 +2832,10 @@ void ELEVATORObjDispatch(uint8_t *message)
         if (type != 13) {
             if (!(*(uint32_t *)lift & 0x18)
                 && !(uint8_t)PathObjectIsAtClosestPoint((uint8_t *)lift, (uint8_t *)SF_EL_RECORD(msg->from)->runtime, 0, 1, 0)) {
-                sub_8008F8B0((uint8_t *)lift, type);
+                DoorLiftStart((uint8_t *)lift, type);
             }
         } else if (!(*(uint32_t *)lift & 0xC)) {
-            sub_8008F8B0((uint8_t *)lift, 13);
+            DoorLiftStart((uint8_t *)lift, 13);
         }
         break;
     case 35:
@@ -2855,13 +2855,13 @@ void ELEVATORObjDispatch(uint8_t *message)
                     }
                     SysPostMessage(37, 5, lift->id, gPlayerOffset, 0, 0, 0, 0);
                     lift->flags |= 2;
-                    sub_8008F8B0((uint8_t *)lift, type);
+                    DoorLiftStart((uint8_t *)lift, type);
                 } else {
-                    sub_8008F8B0((uint8_t *)lift, type);
+                    DoorLiftStart((uint8_t *)lift, type);
                 }
             }
         } else {
-            sub_8008D56C(lift->id, type);
+            PickupShowLockedMsg(lift->id, type);
         }
         break;
     case 41:
@@ -2900,9 +2900,9 @@ void ELEVATORObjDispatch(uint8_t *message)
 
 
 /* SF1 unit: demo_map_matches part 128 of 270 */
-/* 0x80090490: sub_80090490 (authored name; pickup-area sibling of UseKey). Checks whether the player can use a pickup area with the current weapon. The weapon comes from gCurrentWeapon for the player object, otherwise from the object record byte at +36 or its 0x3000 flags (19 or 20). It scans the active use records for kind 3 and, if weapon 25 meets model class 92 or weapon 24 meets class 88, sends message 34 to the player (sub_80025204) and returns 1. Reconstructed from the US retail executable. */
+/* 0x80090490: PickupCheckWeaponUseArea (authored name; pickup-area sibling of UseKey). Checks whether the player can use a pickup area with the current weapon. The weapon comes from gCurrentWeapon for the player object, otherwise from the object record byte at +36 or its 0x3000 flags (19 or 20). It scans the active use records for kind 3 and, if weapon 25 meets model class 92 or weapon 24 meets class 88, sends message 34 to the player (sub_80025204) and returns 1. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_80090490(void)
+int32_t PickupCheckWeaponUseArea(void)
 {
     typedef struct SfUseRecord {
         int16_t ref_id;
@@ -3026,9 +3026,9 @@ void SWITCHObjDispatch(uint8_t *message)
     extern int32_t CobjRemoveBulletCollisionBoxGobj(void *gobj);
     extern void WeaponRemove(int32_t weapon);
     extern void ObjectRefMultiSYSPOSTMSG0(int16_t id, uint8_t type, uint8_t message);
-    extern void sub_8002AD54(uint8_t *message);
+    extern void EFFECTS2ObjDispatch(uint8_t *message);
     extern void sub_8002DE00(SfSwObj *sw, int32_t from);
-    extern void sub_8008D56C(int32_t id, int32_t type);
+    extern void PickupShowLockedMsg(int32_t id, int32_t type);
     extern void SfOvlEntry_8015037C(SfSwObj *sw, int16_t type);
 #ifdef SF_PS1_MATCHING
     extern SfSwInfo *sfSwInfos __asm__("gameObjectsInfo");
@@ -3060,7 +3060,7 @@ void SWITCHObjDispatch(uint8_t *message)
         CobjAddBulletCollisionBoxGobj(sw, 1, 0, 1);
         CobjAddCollisionBoxGobj((SfCollisionBoxOwner12 *)(void *)sw, 1, 0, 1, 0);
         if (type == 65) {
-            sub_8002AD54(message);
+            EFFECTS2ObjDispatch(message);
         }
         break;
     case 5:
@@ -3069,7 +3069,7 @@ void SWITCHObjDispatch(uint8_t *message)
         /* fall through */
     case 10:
         if (type == 65) {
-            sub_8002AD54(message);
+            EFFECTS2ObjDispatch(message);
         }
         break;
     case 18:
@@ -3201,7 +3201,7 @@ void SWITCHObjDispatch(uint8_t *message)
                 break;
             }
         } else {
-            sub_8008D56C(sw->id, type);
+            PickupShowLockedMsg(sw->id, type);
         }
         break;
     case 41:
@@ -3640,9 +3640,9 @@ void iSwitchReactivate(SfSwitch *sw)
 
 
 /* SF1 unit: demo_map_matches part 106 of 270 */
-/* 0x80091AEC: sub_80091AEC (prototype SIPHON.MAP name ObjectBombDamagedCallback; kept as sub_80091AEC because the PARK2 overlay binding declares a different return type). Bomb damaged callback: on the first hit of a model-type-46 bomb object it sets the bomb flag and plays XA 106 through SysPlayXA. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80091AEC: ObjectBombDamagedCallback (prototype SIPHON.MAP name ObjectBombDamagedCallback; kept as ObjectBombDamagedCallback because the PARK2 overlay binding declares a different return type). Bomb damaged callback: on the first hit of a model-type-46 bomb object it sets the bomb flag and plays XA 106 through SysPlayXA. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_80091AEC(int16_t id)
+void ObjectBombDamagedCallback(int16_t id)
 {
     typedef struct SfQrObject {
         uint8_t flags_00;
@@ -3671,9 +3671,9 @@ void sub_80091AEC(int16_t id)
 }
 #endif
 
-/* 0x80091B9C: sub_80091B9C (prototype SIPHON.MAP name ObjectBombDeath; already bound under this name for its callers). Bomb death: latches the death XA once, marks the bomb as detonated, posts the level failure through sub_80017970 once, then kills everyone around the player through DamageKillAllPeople (message 18). DamageKillAllPeople (retail 0x8006A398) is the prototype and demo SIPHON.MAP name of the call target: the prototype ObjectBombDeath makes the same call with 0x12, and the routine follows a DamageDestroyImmediately-sized span as in both MAPs. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80091B9C: ObjectBombDeath (prototype SIPHON.MAP name ObjectBombDeath; already bound under this name for its callers). Bomb death: latches the death XA once, marks the bomb as detonated, posts the level failure through sub_80017970 once, then kills everyone around the player through DamageKillAllPeople (message 18). DamageKillAllPeople (retail 0x8006A398) is the prototype and demo SIPHON.MAP name of the call target: the prototype ObjectBombDeath makes the same call with 0x12, and the routine follows a DamageDestroyImmediately-sized span as in both MAPs. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_80091B9C(int32_t reason, int32_t xa, int32_t secondary, int32_t id)
+void ObjectBombDeath(int32_t reason, int32_t xa, int32_t secondary, int32_t id)
 {
     extern uint8_t SfByte_80116848;
     extern uint8_t SfByte_80116960;

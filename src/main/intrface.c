@@ -138,7 +138,7 @@ void InterfaceSetup(void)
     extern uint8_t SfInterfaceAnimating;
     extern int32_t SfWeaponSelectHoldCount;
     extern void isGetResolution(uint16_t *w, uint16_t *h) __asm__("EGSDeviceGraphicsGetResolution");
-    extern void isCameraCreate(int32_t a, const SfIsVec *pos, int32_t b, void *view, int32_t c, int32_t d, int32_t e, void **out) __asm__("sub_800CB250");
+    extern void isCameraCreate(int32_t a, const SfIsVec *pos, int32_t b, void *view, int32_t c, int32_t d, int32_t e, void **out) __asm__("EGSCameraCreate");
     extern SfIsSprite *isSpriteGet(uint32_t id) __asm__("sf_ui_sprite_get");
     extern void isSuperSetXY(SfIsSprite *s, int32_t n, int32_t x, int32_t y) __asm__("SpriteSuperSetXY");
     extern void isMultiCreate(SfIsMulti *m, int32_t n, SfIsSprite *s) __asm__("sf_ui_multi_create");
@@ -150,7 +150,7 @@ void InterfaceSetup(void)
     extern void isPoly4F(void *p, int32_t c, int32_t xy0, int32_t xy1, int32_t xy2, int32_t xy3) __asm__("EGSDisplayBuildPoly4F");
     extern void isPoly3G(void *p, int32_t c0, int32_t xy0, int32_t xy1, int32_t xy2, int32_t c1, int32_t c2) __asm__("EGSDisplayBuildPoly3G");
     extern void isPoly4G(void *p, int32_t c0, int32_t xy0, int32_t xy1, int32_t xy2, int32_t xy3, int32_t r, int32_t g, int32_t b) __asm__("EGSDisplayBuildPoly4G");
-    extern void isSniperInit(void) __asm__("sub_8002F568");
+    extern void isSniperInit(void) __asm__("ObjectAimModeReset");
     extern void isSpriteInitTemporary(void) __asm__("SpriteInitTemporary");
     extern void isTextInit(void *sprites, int32_t n) __asm__("sub_800848D4");
     extern uint16_t isTextAdd(char *fmt, void *sprites, int32_t x, int32_t y) __asm__("TextAddPersistentString");
@@ -345,9 +345,9 @@ void InterfaceSetup(void)
 
 
 /* SF1 unit: demo_map_matches part 95 of 270 */
-/* 0x8003BD80: sub_8003BD80 (authored name; counterpart unnamed in both MAPs). Cycles the six radar NPC arrow primitives on gSystemTick modulo 6: adds the current slot's arrow to the interface window when its radar word is at least 3686 and it is not yet listed, and deletes listed arrows other than the current and previous slots. Reconstructed from the US retail executable. */
+/* 0x8003BD80: InterfaceCycleRadarArrows (authored name; counterpart unnamed in both MAPs). Cycles the six radar NPC arrow primitives on gSystemTick modulo 6: adds the current slot's arrow to the interface window when its radar word is at least 3686 and it is not yet listed, and deletes listed arrows other than the current and previous slots. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-void sub_8003BD80(void)
+void InterfaceCycleRadarArrows(void)
 {
     extern uint32_t gSystemTick; extern void *gInterfaceWindow; extern int32_t SfRadarNpcWords[]; extern uint32_t SfRadarNpcArrowPolys[6][12]; extern int32_t EGSDisplayDeletePoly(SfDisplayView *view, uint32_t *poly);
     uint32_t *poly;
@@ -372,9 +372,9 @@ void sub_8003BD80(void)
 
 
 /* SF1 unit: claude_main_r7_forced part 7 of 10 */
-/* 0x8003BE84: sub_8003BE84 (counterpart of the prototype interface.c func_8003C4F8, unnamed in SIPHON.MAP). Radar NPC blip colour: stores the slot's threat level, maps it to red/yellow/green (negative = 0xFA6464), steps the blip colour toward it by at most 10 per channel (the prototype's inline iStepColor over the two colours' addresses) and, when the slot holds the player's current target in target mode, blends the player marker colour toward 0x503028 with rcos(gSystemTick). FORCED (shaping_local): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+/* 0x8003BE84: InterfaceUpdateRadarBlipColor (counterpart of the prototype interface.c func_8003C4F8, unnamed in SIPHON.MAP). Radar NPC blip colour: stores the slot's threat level, maps it to red/yellow/green (negative = 0xFA6464), steps the blip colour toward it by at most 10 per channel (the prototype's inline iStepColor over the two colours' addresses) and, when the slot holds the player's current target in target mode, blends the player marker colour toward 0x503028 with rcos(gSystemTick). FORCED (shaping_local): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-void sub_8003BE84(int32_t slot, int32_t level)
+void InterfaceUpdateRadarBlipColor(int32_t slot, int32_t level)
 {
     typedef struct SfRbPoly {
         uint8_t tag[12];
@@ -482,9 +482,9 @@ void sub_8003BE84(int32_t slot, int32_t level)
 #pragma warning(disable: 4244) /* narrowing stores mirror the original byte and halfword writes */
 #endif
 
-/* 0x8003E2D4: sub_8003E2D4 (prototype interface.c func_8003E894, a static with no MAP entry). Radar heading marks: rotates the player's flat facing by the radar matrix (ApplyMatrixLV), builds the player arrow (SfInterfaceChasePoly) from it through the radar centre offset, and places up to two compass letter quads (SfRadarBlipPolys) from the heading table SfCompassRects, parking the unused one. Same as the prototype. FORCED (shaping_local): FORCED: the radar point helper SfRdRadarXY (main_a_inline.h) keeps the prototype's never-referenced 8-byte leftover block, which only reserves retail's frame bytes; best natural 253/259 (frame only). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/interface.c, used with the author's permission) as orientation. PS1-only. */
+/* 0x8003E2D4: InterfacePlaceRadarHeading (prototype interface.c func_8003E894, a static with no MAP entry). Radar heading marks: rotates the player's flat facing by the radar matrix (ApplyMatrixLV), builds the player arrow (SfInterfaceChasePoly) from it through the radar centre offset, and places up to two compass letter quads (SfRadarBlipPolys) from the heading table SfCompassRects, parking the unused one. Same as the prototype. FORCED (shaping_local): FORCED: the radar point helper SfRdRadarXY (main_a_inline.h) keeps the prototype's never-referenced 8-byte leftover block, which only reserves retail's frame bytes; best natural 253/259 (frame only). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/interface.c, used with the author's permission) as orientation. PS1-only. */
 #ifdef SF_PS1_MATCHING
-void sub_8003E2D4(SfRdMatrix *m)
+void InterfacePlaceRadarHeading(SfRdMatrix *m)
 {
     extern SfRdGobj *sfPlayer_ __asm__("gObjPlayer");
     extern SfRdPolyG3 sfChasePoly_ __asm__("SfInterfaceChasePoly");
@@ -558,9 +558,9 @@ void sub_8003E2D4(SfRdMatrix *m)
 }
 #endif
 
-/* 0x800410D0: sub_800410D0 (prototype interface.c func_8004146C, a static with no MAP entry). Radar zoom animation step: hides the target cursor when the mode shows no radar; steps the zoom level (sub_80040B50) and at its ends removes/adds the radar and its gauge lines; then lays out the radar frame quads, centre arrow and grid lines for the level, the gauge lines from the meter origins and the weapon icons and rounds/countdown text. Same as the prototype. FORCED (shaping_local): FORCED: the radar point helper SfRdRadarXY (main_a_inline.h) keeps the prototype's never-referenced 8-byte leftover block; best natural 458/472 (frame only). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/interface.c, used with the author's permission) as orientation. PS1-only. */
+/* 0x800410D0: InterfaceModeRadarAnimate (prototype interface.c func_8004146C, a static with no MAP entry). Radar zoom animation step: hides the target cursor when the mode shows no radar; steps the zoom level (InterfaceStepAnimLevel) and at its ends removes/adds the radar and its gauge lines; then lays out the radar frame quads, centre arrow and grid lines for the level, the gauge lines from the meter origins and the weapon icons and rounds/countdown text. Same as the prototype. FORCED (shaping_local): FORCED: the radar point helper SfRdRadarXY (main_a_inline.h) keeps the prototype's never-referenced 8-byte leftover block; best natural 458/472 (frame only). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/interface.c, used with the author's permission) as orientation. PS1-only. */
 #ifdef SF_PS1_MATCHING
-uint8_t sub_800410D0(uint8_t active)
+uint8_t InterfaceModeRadarAnimate(uint8_t active)
 {
     extern int32_t sfMode_ __asm__("SfInterfaceMode");
     extern const uint8_t sfModeShown_[] __asm__("SfInterfaceModeShown");
@@ -578,8 +578,8 @@ uint8_t sub_800410D0(uint8_t active)
     extern void iDeleteTargetCursor(void);
     extern void iInterfaceRadarRemove(void);
     extern void iInterfaceRadarAdd(void);
-    extern uint8_t sub_80040B50(uint8_t active, int32_t *level);
-    extern void sub_80040FDC(SfRdLine *lines, int32_t n, int32_t color, int32_t semi);
+    extern uint8_t InterfaceStepAnimLevel(uint8_t active, int32_t *level);
+    extern void InterfaceInitLinePolys(SfRdLine *lines, int32_t n, int32_t color, int32_t semi);
     extern void sfDeletePoly_(void *window, void *poly) __asm__("EGSDisplayDeletePoly");
     extern void sfSetMultiXY_(SfRdMulti *multi, int32_t x, int32_t y) __asm__("SpriteSetMultiXY");
     extern void sfMoveString_(uint16_t id, int32_t x, int32_t y) __asm__("TextMoveString");
@@ -598,7 +598,7 @@ uint8_t sub_800410D0(uint8_t active)
         return 0;
     }
     level = &sfSteps_[1];
-    if (!sub_80040B50(active, level)) {
+    if (!InterfaceStepAnimLevel(active, level)) {
         return 0;
     }
     lvl = *level;
@@ -620,7 +620,7 @@ uint8_t sub_800410D0(uint8_t active)
         if (sfRadarOn_) {
             iInterfaceRadarAdd();
         }
-        sub_80040FDC(sfLinesB_, 4, 0xE77E6B, 1);
+        InterfaceInitLinePolys(sfLinesB_, 4, 0xE77E6B, 1);
     }
 
     w = lvl * 2;
@@ -681,9 +681,9 @@ uint8_t sub_800410D0(uint8_t active)
 }
 #endif
 
-/* 0x8003C0B0: sub_8003C0B0 (prototype interface.c func_8003C724, a static with no MAP entry). Places an NPC's radar blip: clamps the radar position to the current zoom extent, sets the four corners of the NPC box (eight when the NPC is the player's target in target mode, the extra four on the target box) through the radar centre offset, and for an NPC whose word is at least 0xE66 builds the direction arrow from the bearing +-0xAA clipped to the radar edge. Same as the prototype; the corner switch uses the retail jump table at 0x80011CD8 (rodata slot). FORCED (shaping_local): FORCED: the radar point helper SfRdRadarXY (main_a_inline.h) keeps the prototype's never-referenced 8-byte leftover block; best natural 337/410. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/interface.c, used with the author's permission) as orientation. PS1-only. */
+/* 0x8003C0B0: InterfacePlaceRadarBlip (prototype interface.c func_8003C724, a static with no MAP entry). Places an NPC's radar blip: clamps the radar position to the current zoom extent, sets the four corners of the NPC box (eight when the NPC is the player's target in target mode, the extra four on the target box) through the radar centre offset, and for an NPC whose word is at least 0xE66 builds the direction arrow from the bearing +-0xAA clipped to the radar edge. Same as the prototype; the corner switch uses the retail jump table at 0x80011CD8 (rodata slot). FORCED (shaping_local): FORCED: the radar point helper SfRdRadarXY (main_a_inline.h) keeps the prototype's never-referenced 8-byte leftover block; best natural 337/410. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/interface.c, used with the author's permission) as orientation. PS1-only. */
 #ifdef SF_PS1_MATCHING
-void sub_8003C0B0(int32_t slot, SfRdVec *pos)
+void InterfacePlaceRadarBlip(int32_t slot, SfRdVec *pos)
 {
     extern int32_t sfSteps_[] __asm__("SfInterfaceModeSteps");
     extern SfRdPGobj *sfPlayer_ __asm__("gObjPlayer");
@@ -1094,9 +1094,9 @@ void InterfaceAddBomb(int32_t index)
 
 
 /* SF1 unit: claude_main_r7_forced part 5 of 10 */
-/* 0x8003CED0: sub_8003CED0 (counterpart of the prototype interface.c func_8003D53C, unnamed in SIPHON.MAP). Places the radar bomb marker: inside the radar range (|x| < 24, |y| < 20) it pulses the colour with gSystemTick, offsets the point to the radar centre (-153, 80) and places mBombPoly through InterfacePlaceQuad with the point passed as one packed word; otherwise it parks the quad off screen. FORCED (shaping_local): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+/* 0x8003CED0: InterfacePlaceRadarBomb (counterpart of the prototype interface.c func_8003D53C, unnamed in SIPHON.MAP). Places the radar bomb marker: inside the radar range (|x| < 24, |y| < 20) it pulses the colour with gSystemTick, offsets the point to the radar centre (-153, 80) and places mBombPoly through InterfacePlaceQuad with the point passed as one packed word; otherwise it parks the quad off screen. FORCED (shaping_local): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-void sub_8003CED0(int32_t *pos)
+void InterfacePlaceRadarBomb(int32_t *pos)
 {
     typedef union SfBpPoint {
         struct {
@@ -1182,7 +1182,7 @@ void InterfaceAddNPC(int32_t index)
  * 8950f27 interface.c:func_8003D76C. FORCED: block_barrier and four matrix
  * self-copies in SfRdRadarScale, shaping_local translation self-copies
  * and box snapshot, duplicate_alias packed delta view in SfRdXYAdd. */
-void sub_8003D100(void)
+void InterfaceRadarUpdate(void)
 {
     typedef struct { int32_t x, y, z; } Move;
     typedef struct { int16_t id; uint8_t pad2[210]; int32_t threat; } Target;
@@ -1226,11 +1226,11 @@ void sub_8003D100(void)
     extern void sfRdApply(SfRdMat *m, SfRdVec *a, SfRdVec *b) __asm__("ApplyMatrixLV");
     extern void sfRdAddPoly(int32_t w, SfRdPoly4 *p) __asm__("EGSDisplayAddPoly");
     extern void sfRdDeletePoly(int32_t w, SfRdPoly4 *p) __asm__("EGSDisplayDeletePoly");
-    extern void sub_8003E2D4(SfRdMat *m);
-    extern void sub_8003C0B0(int32_t i, SfRdVec *pos);
-    extern void sub_8003BE84(int32_t i, int32_t level);
-    extern void sub_8003CED0(SfRdVec *pos);
-    extern void sub_8003BD80(void);
+    extern void InterfacePlaceRadarHeading(SfRdMat *m);
+    extern void InterfacePlaceRadarBlip(int32_t i, SfRdVec *pos);
+    extern void InterfaceUpdateRadarBlipColor(int32_t i, int32_t level);
+    extern void InterfacePlaceRadarBomb(SfRdVec *pos);
+    extern void InterfaceCycleRadarArrows(void);
     SfRdVec pos;
     SfRdMat m, scale;
     SfRdPoly4 *box;
@@ -1261,7 +1261,7 @@ void sub_8003D100(void)
     m.t.x = m.t.x;
     m.t.y = m.t.y;
     m.t.z = m.t.z;
-    sub_8003E2D4(&m);
+    InterfacePlaceRadarHeading(&m);
     sfRdMul(&scale, &m, &m);
     base = sfRdBlips;
     for (i = 0; i < 6; i++) {
@@ -1301,12 +1301,12 @@ void sub_8003D100(void)
         pos.vy = obj->move->y - (uint32_t)sfRdPlayer->move->y;
         pos.vz = obj->move->z - (uint32_t)sfRdPlayer->move->z;
         sfRdApply(&m, &pos, &pos);
-        sub_8003C0B0(i, &pos);
+        InterfacePlaceRadarBlip(i, &pos);
         if (type == 53 || type == 101) {
-            sub_8003BE84(i, -1);
+            InterfaceUpdateRadarBlipColor(i, -1);
             sfRdLevels[i] = level;
         } else {
-            sub_8003BE84(i, level);
+            InterfaceUpdateRadarBlipColor(i, level);
         }
         SfWord_8011668C = EGSMathFIXMul(SfWord_8011668C, 0x1000 - level);
         if (box->link == 0) {
@@ -1331,20 +1331,20 @@ void sub_8003D100(void)
             pos.vy = sfRdBomb.vy - (uint32_t)sfRdPlayer->move->y;
             pos.vz = sfRdBomb.vz - (uint32_t)sfRdPlayer->move->z;
             sfRdApply(&m, &pos, &pos);
-            sub_8003CED0(&pos);
+            InterfacePlaceRadarBomb(&pos);
         } else {
-            sub_8003CED0(0);
+            InterfacePlaceRadarBomb(0);
         }
     }
-    sub_8003BD80();
+    InterfaceCycleRadarArrows();
 }
 #endif
 
 
 /* SF1 unit: demo_map_matches part 131 of 270 */
-/* 0x8003F2F0: sub_8003F2F0 (authored name; the prototype counterpart func_8003F8A0 (interface.c) is unnamed in the prototype SIPHON.MAP). Computes the target-cursor anchor for the object held in the player's record (runtime pointer at record offset 52): in states 1 and 2 it blends animation frames 0 and 13 3:1 with y negated, otherwise it copies the object's move position. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8003F2F0: InterfaceGetTargetCursorAnchor (authored name; the prototype counterpart func_8003F8A0 (interface.c) is unnamed in the prototype SIPHON.MAP). Computes the target-cursor anchor for the object held in the player's record (runtime pointer at record offset 52): in states 1 and 2 it blends animation frames 0 and 13 3:1 with y negated, otherwise it copies the object's move position. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_8003F2F0(void *output)
+void InterfaceGetTargetCursorAnchor(void *output)
 {
     typedef struct SfVec32 { int32_t vx, vy, vz, pad; } SfVec32;
     typedef struct SfFrame { uint8_t unknown_00[20]; int32_t vx, vy, vz; } SfFrame;
@@ -1372,9 +1372,9 @@ void sub_8003F2F0(void *output)
 }
 #endif
 
-/* 0x8003D99C: sub_8003D99C (authored name; the prototype counterpart func_8003DF74 (interface.c) is unnamed in the prototype SIPHON.MAP). Grows or shrinks one radar line polygon pair (SfRadarLinePolysC) toward its target width from the point table at 0x80011B7C, resetting both lines to 0x04000400 when done. Returns 1 once the line has finished. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8003D99C: InterfaceAnimateRadarLine (authored name; the prototype counterpart func_8003DF74 (interface.c) is unnamed in the prototype SIPHON.MAP). Grows or shrinks one radar line polygon pair (SfRadarLinePolysC) toward its target width from the point table at 0x80011B7C, resetting both lines to 0x04000400 when done. Returns 1 once the line has finished. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_8003D99C(int32_t index, uint8_t grow)
+int32_t InterfaceAnimateRadarLine(int32_t index, uint8_t grow)
 {
     typedef struct SfIfacePoint { int16_t x; int16_t y; } SfIfacePoint;
     typedef struct SfIfaceLinePoly { uint32_t pad_0[4]; uint32_t xy0; uint32_t xy1; } SfIfaceLinePoly;
@@ -1431,9 +1431,9 @@ int32_t sub_8003D99C(int32_t index, uint8_t grow)
 
 
 /* SF1 unit: demo_map_matches part 146 of 270 */
-/* 0x8003E984: sub_8003E984 (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_8003EF48 (interface.c) is unnamed in the prototype SIPHON.MAP). Target cursor line layout: ages the trailing cursor lines (or clears the middle trail when not fresh), then sizes the reticle from the camera height over the target depth and the cursor scale and lays out the twelve crosshair and bracket lines around the screen point, setting their depth from the target depth clamped to at least 1. Hides the lines when the target is behind the view. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8003E984: InterfaceLayoutLargeTargetCursor (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_8003EF48 (interface.c) is unnamed in the prototype SIPHON.MAP). Target cursor line layout: ages the trailing cursor lines (or clears the middle trail when not fresh), then sizes the reticle from the camera height over the target depth and the cursor scale and lays out the twelve crosshair and bracket lines around the screen point, setting their depth from the target depth clamped to at least 1. Hides the lines when the target is behind the view. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_8003E984(int32_t *scr, int32_t fresh)
+void InterfaceLayoutLargeTargetCursor(int32_t *scr, int32_t fresh)
 {
     typedef struct SfTcLine { int32_t link; int32_t depth; uint32_t tag; int32_t color; int32_t xy0; int32_t xy1; } SfTcLine;
     typedef struct SfTcView { int32_t pad0; uint16_t h; } SfTcView;
@@ -1528,7 +1528,7 @@ void sub_8003E984(int32_t *scr, int32_t fresh)
  * also uses two shaping slots and an empty output-pointer constraint.
  * Each 36-byte polygon starts four words before its first coordinate. */
 #ifdef SF_PS1_MATCHING
-void sub_8003DB64(void)
+void InterfaceMetersUpdate(void)
 {
     SfRdColor from, to;
     typedef struct { uint8_t reserved[6]; int16_t armor, health; } Vital;
@@ -1550,7 +1550,7 @@ void sub_8003DB64(void)
     extern int32_t TextReplaceString(uint16_t, char *);
     extern void TextRemoveString(uint16_t);
     extern void TextSetStringIntensity(uint16_t, uint8_t, uint8_t, uint8_t);
-    extern int32_t sub_8003D99C(int32_t, uint8_t);
+    extern int32_t InterfaceAnimateRadarLine(int32_t, uint8_t);
     char *text = 0;
     int32_t health, armor, armorShown, healthShown, level;
     uint16_t str;
@@ -1604,7 +1604,7 @@ void sub_8003DB64(void)
         TextRemoveString(SfRadarTextIds[0]);
         SfRadarTextIds[0] = 0xffff;
     }
-    sub_8003D99C(0, SfInterfaceModeShown[SfInterfaceMode] == 0);
+    InterfaceAnimateRadarLine(0, SfInterfaceModeShown[SfInterfaceMode] == 0);
     if (armor != armorShown) {
         int32_t carry;
         step = armor < armorShown - 5 ? armorShown - 5 : armor;
@@ -1676,7 +1676,7 @@ void sub_8003DB64(void)
         TextRemoveString(str);
         SfRadarTextIds[1] = 0xffff;
     }
-    sub_8003D99C(1, level != -1);
+    InterfaceAnimateRadarLine(1, level != -1);
     if (level < 0)
         level = 0;
     if (level != targetShown) {
@@ -1732,7 +1732,7 @@ void sub_8003DB64(void)
         TextRemoveString(str);
         SfRadarTextIds[2] = 0xffff;
     }
-    sub_8003D99C(2, level);
+    InterfaceAnimateRadarLine(2, level);
     if (level != shown) {
         int16_t top, bottom;
         level = level < shown - 5 ? shown - 5 : level;
@@ -1758,15 +1758,15 @@ void sub_8003DB64(void)
 
 
 /* SF1 unit: demo_map_matches part 190 of 270 */
-/* 0x8003E6E0: sub_8003E6E0 (authored name; counterpart unnamed in both MAPs). Builds the target-cursor line polygons once (returns 0 if already built): adds the 36 (large) or 30 (small) line primitives to the camera display list, colours the four line groups green (0x40FF40, 0x1EC01E, 0x19A019, 0x148014) through sub_80040FDC and records the cursor size (1 or 2) in the halfword at 0x801169EE. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8003E6E0: InterfaceCreateTargetCursor (authored name; counterpart unnamed in both MAPs). Builds the target-cursor line polygons once (returns 0 if already built): adds the 36 (large) or 30 (small) line primitives to the camera display list, colours the four line groups green (0x40FF40, 0x1EC01E, 0x19A019, 0x148014) through InterfaceInitLinePolys and records the cursor size (1 or 2) in the halfword at 0x801169EE. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_8003E6E0(uint8_t big)
+int32_t InterfaceCreateTargetCursor(uint8_t big)
 {
     typedef struct SfTcAddLine { uint32_t tag; uint32_t rest[5]; } SfTcAddLine;
     extern SfTcAddLine sfTcAddLines[36] __asm__("SfTargetCursorPolys");
     extern void **sfTcAddCamera __asm__("gCamera");
     extern int16_t SfHalf_801169EE;
-    extern uint8_t *sub_80040FDC(uint8_t *lines, int32_t count, uint32_t color, int32_t semi);
+    extern uint8_t *InterfaceInitLinePolys(uint8_t *lines, int32_t count, uint32_t color, int32_t semi);
     void *cam = *sfTcAddCamera;
     SfTcAddLine *line;
     int32_t i;
@@ -1780,10 +1780,10 @@ int32_t sub_8003E6E0(uint8_t big)
                 EGSDisplayAddPoly(cam, (uint32_t *)line);
             }
         }
-        sub_80040FDC((uint8_t *)&sfTcAddLines[0], 12, 0x40FF40, 0);
-        sub_80040FDC((uint8_t *)&sfTcAddLines[12], 8, 0x1EC01E, 0);
-        sub_80040FDC((uint8_t *)&sfTcAddLines[20], 8, 0x19A019, 0);
-        sub_80040FDC((uint8_t *)&sfTcAddLines[28], 8, 0x148014, 0);
+        InterfaceInitLinePolys((uint8_t *)&sfTcAddLines[0], 12, 0x40FF40, 0);
+        InterfaceInitLinePolys((uint8_t *)&sfTcAddLines[12], 8, 0x1EC01E, 0);
+        InterfaceInitLinePolys((uint8_t *)&sfTcAddLines[20], 8, 0x19A019, 0);
+        InterfaceInitLinePolys((uint8_t *)&sfTcAddLines[28], 8, 0x148014, 0);
         SfHalf_801169EE = 1;
     } else {
         for (i = 0, line = sfTcAddLines; i < 30; i++, line++) {
@@ -1791,10 +1791,10 @@ int32_t sub_8003E6E0(uint8_t big)
                 EGSDisplayAddPoly(cam, (uint32_t *)line);
             }
         }
-        sub_80040FDC((uint8_t *)&sfTcAddLines[0], 12, 0x40FF40, 0);
-        sub_80040FDC((uint8_t *)&sfTcAddLines[12], 6, 0x1EC01E, 0);
-        sub_80040FDC((uint8_t *)&sfTcAddLines[18], 6, 0x19A019, 0);
-        sub_80040FDC((uint8_t *)&sfTcAddLines[24], 6, 0x148014, 0);
+        InterfaceInitLinePolys((uint8_t *)&sfTcAddLines[0], 12, 0x40FF40, 0);
+        InterfaceInitLinePolys((uint8_t *)&sfTcAddLines[12], 6, 0x1EC01E, 0);
+        InterfaceInitLinePolys((uint8_t *)&sfTcAddLines[18], 6, 0x19A019, 0);
+        InterfaceInitLinePolys((uint8_t *)&sfTcAddLines[24], 6, 0x148014, 0);
         SfHalf_801169EE = 2;
     }
     return 1;
@@ -1844,8 +1844,8 @@ void iAnimateDirectionSprites(int32_t frame)
 
 
 /* SF1 unit: claude_main_r2 part 3 of 8 */
-/* 0x8003E908: sub_8003E908 (retail inventory name). Adjusts the target-cursor counter by delta (deleting the cursor when it drops to zero, capping growth at 4) and returns it. Match-main round 2, reconstructed from the US retail executable. */
-int32_t sub_8003E908(int32_t delta)
+/* 0x8003E908: InterfaceAdjustTargetCursorCount (retail inventory name). Adjusts the target-cursor counter by delta (deleting the cursor when it drops to zero, capping growth at 4) and returns it. Match-main round 2, reconstructed from the US retail executable. */
+int32_t InterfaceAdjustTargetCursorCount(int32_t delta)
 {
     extern int32_t SfTargetCursorActive;
     extern void iDeleteTargetCursor(void);
@@ -1871,7 +1871,7 @@ int32_t sub_8003E908(int32_t delta)
  * The frame shares its drawing lists with the scope; wait for them to clear
  * before starting a new transition. */
 #ifdef SF_PS1_MATCHING
-uint8_t sub_800426A0(uint8_t active)
+uint8_t InterfaceModeNightvisionAnimate(uint8_t active)
 {
     typedef struct {
         uint32_t attribute;
@@ -1917,8 +1917,8 @@ uint8_t sub_800426A0(uint8_t active)
     extern IfaceLine SfTargetCursorPolys[], SfRadarLinePolysC[];
     extern IfacePoly4 SfSniperBarPolys[];
     extern IfacePolyF3 SfSniperArrowPolys[];
-    extern uint8_t sub_80040B50(uint8_t, long *);
-    extern void sub_80040FDC(IfaceLine *, int32_t, int32_t, int32_t);
+    extern uint8_t InterfaceStepAnimLevel(uint8_t, long *);
+    extern void InterfaceInitLinePolys(IfaceLine *, int32_t, int32_t, int32_t);
 #define SF_IR_SEMI(t) ((t)->bytes.code |= 2)
 #define XY16(x, y) ((uint16_t)(x) | ((uint32_t)(uint16_t)(y) << 16))
 #define XY32(x, y) (((x) & 65535) | ((uint32_t)(y) << 16))
@@ -1954,7 +1954,7 @@ uint8_t sub_800426A0(uint8_t active)
         }
     }
     level = &gMultiTextures[76];
-    if (!sub_80040B50(active, level))
+    if (!InterfaceStepAnimLevel(active, level))
         return 0;
     lvl = *level;
     if (lvl < 0 && !active) {
@@ -2002,7 +2002,7 @@ uint8_t sub_800426A0(uint8_t active)
             SF_IR_SEMI(&SfSniperBarPolys[i].tag);
             EGSDisplayAddPoly(gInterfaceWindow, (uint32_t *)&SfSniperBarPolys[i]);
         }
-        sub_80040FDC(SfTargetCursorPolys, 18, 0x106010, 1);
+        InterfaceInitLinePolys(SfTargetCursorPolys, 18, 0x106010, 1);
         for (i = 0; i < 2; i++) {
             SF_IR_SEMI(&SfSniperArrowPolys[i].tag);
             EGSDisplayAddPoly(gInterfaceWindow, (uint32_t *)&SfSniperArrowPolys[i]);
@@ -2093,7 +2093,7 @@ uint8_t sub_800426A0(uint8_t active)
  * 76bbd94 InterfaceTargetCursorDrawSmall and the project's cursor draft.
  * Retail takes a model-size bias and clamps all twelve foreground depths. */
 #ifdef SF_PS1_MATCHING
-void sub_8003EE3C(SfTcVec *scr, int32_t fresh, int32_t bias)
+void InterfaceLayoutSmallTargetCursor(SfTcVec *scr, int32_t fresh, int32_t bias)
 {
     typedef struct { int32_t link, depth; uint32_t tag, color, xy0, xy1; } CursorLine;
     typedef struct { int32_t pad0; uint16_t projection; } CursorView;
@@ -2178,7 +2178,7 @@ void sub_8003EE3C(SfTcVec *scr, int32_t fresh, int32_t bias)
  * MrSapps/UnfilteredSyphon 76bbd94 InterfaceModeScopeAnimate. The two rulers
  * share the cursor line array with the crosshairs and the text connector. */
 #ifdef SF_PS1_MATCHING
-uint8_t sub_80041830(uint8_t active)
+uint8_t InterfaceModeScopeAnimate(uint8_t active)
 {
     typedef struct {
         uint32_t attribute;
@@ -2221,8 +2221,8 @@ uint8_t sub_80041830(uint8_t active)
     extern IfaceLine SfTargetCursorPolys[];
     extern IfacePoly4 SfSniperBarPolys[];
     extern IfacePolyF3 SfSniperArrowPolys[];
-    extern uint8_t sub_80040B50(uint8_t, long *);
-    extern uint8_t *sub_80040FDC(uint8_t *, int32_t, uint32_t, int32_t);
+    extern uint8_t InterfaceStepAnimLevel(uint8_t, long *);
+    extern uint8_t *InterfaceInitLinePolys(uint8_t *, int32_t, uint32_t, int32_t);
     extern void iAnimateDirectionSprites(int32_t);
     extern void iDestroyDirectionSprites(void);
     extern uint8_t gSpareTextWindow;
@@ -2244,7 +2244,7 @@ uint8_t sub_80041830(uint8_t active)
         return SfInterfaceMode == 2;
     }
     level = &gMultiTextures[75];
-    if (!sub_80040B50(active, level)) {
+    if (!InterfaceStepAnimLevel(active, level)) {
         return 0;
     }
     lvl = *level;
@@ -2283,7 +2283,7 @@ uint8_t sub_80041830(uint8_t active)
             setup->y = 0;
             setup->x = 0;
             setup->link = (int32_t)sf_multi_list_add(&gInterfaceWindow->sprites_90, (SfMultiRecord44 *)setup);
-            sub_80040FDC((uint8_t *)SfTargetCursorPolys, 26, 0x40FF40, 1);
+            InterfaceInitLinePolys((uint8_t *)SfTargetCursorPolys, 26, 0x40FF40, 1);
             for (i = 0; i < 14; i++) {
                 Packet *tag = &SfSniperBarPolys[i].tag;
                 SfSniperBarPolys[i].tag.words.color = 0x2840FF40;
@@ -2530,9 +2530,9 @@ uint8_t sub_80041830(uint8_t active)
 /* FORCED: shaping_local (publisher classification, round 8) - the per-component store goes through the AUTHORED static inline
    SfTcClampAxis (include/sf/main_a_inline.h), which has no evidence in the original program; it only reproduces retail's
    cursor reloads (plain stores: 67/97). The row is counted as forced C, not clean. */
-/* 0x8003F4B0: sub_8003F4B0 (prototype interface.c func_8003FA60, a static with no MAP entry; called by the target cursor update). Keeps a target cursor point within 320 units of the cursor position: when SquareRoot0 of the offset is larger it scales each component back to 320 along the same direction. Same as the prototype. FORCED (shaping_local, see the note above); the per-component store is a small authored static inline helper (SfTcClampAxis, include/sf/main_a_inline.h), as the stores through a pointer parameter give the retail order (plain member stores let gcc interleave the cursor reloads: 67/97). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/interface.c, used with the author's permission) as orientation. PS1-only. */
+/* 0x8003F4B0: InterfaceClampTargetCursorPoint (prototype interface.c func_8003FA60, a static with no MAP entry; called by the target cursor update). Keeps a target cursor point within 320 units of the cursor position: when SquareRoot0 of the offset is larger it scales each component back to 320 along the same direction. Same as the prototype. FORCED (shaping_local, see the note above); the per-component store is a small authored static inline helper (SfTcClampAxis, include/sf/main_a_inline.h), as the stores through a pointer parameter give the retail order (plain member stores let gcc interleave the cursor reloads: 67/97). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/interface.c, used with the author's permission) as orientation. PS1-only. */
 #ifdef SF_PS1_MATCHING
-void sub_8003F4B0(SfTcVec *pos)
+void InterfaceClampTargetCursorPoint(SfTcVec *pos)
 {
     extern int16_t sfCursorX_ __asm__("mTargetCursorPosition");
     extern int16_t sfCursorY_ __asm__("SfHalf_801169EA");
@@ -2564,9 +2564,9 @@ void sub_8003F4B0(SfTcVec *pos)
 #pragma warning(disable: 4244) /* narrowing stores mirror the original byte and halfword writes */
 #endif
 
-/* 0x8003F634: sub_8003F634 (prototype interface.c func_8003FBE4, a static with no MAP entry; called by InterfaceUpdate). Target cursor update: targeting comes from the player's target id (target mode only); retail adds the sniper-cursor condition (sniper mode 1 and the player not in CAS state 8, or in state 8 with CAS flag 0x200000 and holding neither weapon 19 nor 20, using the prototype cobj.c HMDLOS_WEAPON form of the weapon lookup with the player's own weapon from gCurrentWeapon). While a cursor is wanted and the player lives it creates/switches the cursor (sub_8003E6E0 / iDeleteTargetCursor), aims it at the target (sub_8003F2F0) or at SniperGetTarget (retail: one call that also returns the sniper target id), clamps it (sub_8003F4B0) and marks it fresh when it moved more than 16 units; otherwise it fades it (sub_8003E908(-1)) and keeps the last position. Then projects the point and lays the cursor out (sub_8003E984 for mode 1; mode 2 = retail sub_8003EE3C with a size from sub_800D0028 of the sniper target's model, 0 without one) and recolours the twelve cursor lines with a random flicker. The recolour loop is the prototype's byte-offset loop (i = 0x108 down to 0 by 0x18 over the colour words, taken as-is). Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/interface.c, used with the author's permission) as orientation. PS1-only: host builds keep their xport definition. */
+/* 0x8003F634: InterfaceUpdateTargetCursor (prototype interface.c func_8003FBE4, a static with no MAP entry; called by InterfaceUpdate). Target cursor update: targeting comes from the player's target id (target mode only); retail adds the sniper-cursor condition (sniper mode 1 and the player not in CAS state 8, or in state 8 with CAS flag 0x200000 and holding neither weapon 19 nor 20, using the prototype cobj.c HMDLOS_WEAPON form of the weapon lookup with the player's own weapon from gCurrentWeapon). While a cursor is wanted and the player lives it creates/switches the cursor (InterfaceCreateTargetCursor / iDeleteTargetCursor), aims it at the target (InterfaceGetTargetCursorAnchor) or at SniperGetTarget (retail: one call that also returns the sniper target id), clamps it (InterfaceClampTargetCursorPoint) and marks it fresh when it moved more than 16 units; otherwise it fades it (InterfaceAdjustTargetCursorCount(-1)) and keeps the last position. Then projects the point and lays the cursor out (InterfaceLayoutLargeTargetCursor for mode 1; mode 2 = retail InterfaceLayoutSmallTargetCursor with a size from sub_800D0028 of the sniper target's model, 0 without one) and recolours the twelve cursor lines with a random flicker. The recolour loop is the prototype's byte-offset loop (i = 0x108 down to 0 by 0x18 over the colour words, taken as-is). Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/interface.c, used with the author's permission) as orientation. PS1-only: host builds keep their xport definition. */
 #ifdef SF_PS1_MATCHING
-void sub_8003F634(void)
+void InterfaceUpdateTargetCursor(void)
 {
     typedef struct SfTuCas { uint32_t flags; uint8_t pad04[4]; uint8_t active; } SfTuCas;
     typedef struct SfTuTarget { int16_t targetId; } SfTuTarget;
@@ -2596,15 +2596,15 @@ void sub_8003F634(void)
     extern int32_t sfTuCursorScale_ __asm__("SfTargetCursorActive");
     extern void **sfTuCamera_ __asm__("gCamera");
     extern SfTuLine sfTuLines_[36] __asm__("SfTargetCursorPolys");
-    extern void sub_8003E6E0(int32_t targeting);
+    extern void InterfaceCreateTargetCursor(int32_t targeting);
     extern void iDeleteTargetCursor(void);
-    extern int32_t sub_8003E908(int32_t step);
-    extern void sub_8003F2F0(SfTcVec *pos);
+    extern int32_t InterfaceAdjustTargetCursorCount(int32_t step);
+    extern void InterfaceGetTargetCursorAnchor(SfTcVec *pos);
     extern SfTcVec *sfTuSniperTarget_(int32_t *id) __asm__("SniperGetTarget");
     extern void sfTuToScreen_(SfTcVec *in, void *display, SfTcVec *out) __asm__("EGSDisplayTransformWorldPointToScreen");
-    extern void sub_8003E984(SfTcVec *pos, int32_t fresh);
-    extern void sub_8003F4B0(SfTcVec *pos);
-    extern void sub_8003EE3C(SfTcVec *pos, int32_t fresh, int32_t size);
+    extern void InterfaceLayoutLargeTargetCursor(SfTcVec *pos, int32_t fresh);
+    extern void InterfaceClampTargetCursorPoint(SfTcVec *pos);
+    extern void InterfaceLayoutSmallTargetCursor(SfTcVec *pos, int32_t fresh, int32_t size);
     SfTcVec pos;
     SfTcVec *aim;
     int32_t targeting = 0;
@@ -2628,20 +2628,20 @@ void sub_8003F634(void)
     targetId = -1;
     if ((targeting || sniper) && sfTuPlayer_->healthInfo->health > 0) {
         if ((targeting || sniper) && sfTuCursorMode_ == 0) {
-            sub_8003E6E0(targeting);
+            InterfaceCreateTargetCursor(targeting);
         } else if (targeting) {
             if (sfTuCursorMode_ == 2) {
                 iDeleteTargetCursor();
-                sub_8003E6E0(1);
+                InterfaceCreateTargetCursor(1);
             }
         } else if (sfTuCursorMode_ == 1) {
             iDeleteTargetCursor();
-            sub_8003E6E0(0);
+            InterfaceCreateTargetCursor(0);
         }
         if (sfTuCursorMode_) {
-            sub_8003E908(1);
+            InterfaceAdjustTargetCursorCount(1);
             if (targeting) {
-                sub_8003F2F0(&pos);
+                InterfaceGetTargetCursorAnchor(&pos);
             } else {
                 aim = sfTuSniperTarget_(&targetId);
                 pos.vx = aim->vx;
@@ -2649,7 +2649,7 @@ void sub_8003F634(void)
                 pos.vz = aim->vz;
             }
             if (targeting && sfTuCursorScale_ >= 4) {
-                sub_8003F4B0(&pos);
+                InterfaceClampTargetCursorPoint(&pos);
             }
             if ((uint32_t)(pos.vx - sfTuCursorX_ + 16) < 33 && (uint32_t)(pos.vy - sfTuCursorY_ + 16) < 33 &&
                 (uint32_t)(pos.vz - sfTuCursorZ_ + 16) < 33) {
@@ -2664,7 +2664,7 @@ void sub_8003F634(void)
             }
         }
     } else {
-        if (!sub_8003E908(-1)) {
+        if (!InterfaceAdjustTargetCursorCount(-1)) {
             return;
         }
         fresh = 1;
@@ -2676,9 +2676,9 @@ void sub_8003F634(void)
     pos.vy = -pos.vy;
     if (sfTuCursorMode_) {
         if (sfTuCursorMode_ == 1) {
-            sub_8003E984(&pos, fresh);
+            InterfaceLayoutLargeTargetCursor(&pos, fresh);
         } else {
-            sub_8003EE3C(&pos, fresh, targetId < 0 ? 0 : (int16_t)sub_800D0028(sfTuInfo_[targetId].runtime->hmd));
+            InterfaceLayoutSmallTargetCursor(&pos, fresh, targetId < 0 ? 0 : (int16_t)sub_800D0028(sfTuInfo_[targetId].runtime->hmd));
         }
         r = rand() & 0x1F;
         c = ((r + 0x21) << 16) | ((r | 0xE0) << 8) | (r + 0x21) | 0x40000000;
@@ -2708,14 +2708,14 @@ void InterfaceUpdate(void)
     extern void NPCLosCheck(void);
     extern void NPCAim(void);
     extern void SniperUpdate(void);
-    extern void sub_8003F634(void);
-    extern void sub_8003D100(void);
+    extern void InterfaceUpdateTargetCursor(void);
+    extern void InterfaceRadarUpdate(void);
     extern void WeaponUpdate(void);
     extern uint8_t InterfaceAnimate(void);
-    extern void sub_80044870(void);
+    extern void InterfaceUpdateScopeFlicker(void);
     extern void iInterfaceDoSniffer(void);
-    extern void sub_80044900(void);
-    extern void sub_8003DB64(void);
+    extern void InterfaceAddRandomSnifferText(void);
+    extern void InterfaceMetersUpdate(void);
     extern void SysPostMessage(int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t);
 
     if (!gInEOLState) {
@@ -2724,10 +2724,10 @@ void InterfaceUpdate(void)
     }
     SniperUpdate();
     if (SfInterfaceMode == 1) {
-        SF_SPAD_CALL0(sub_8003F634);
+        SF_SPAD_CALL0(InterfaceUpdateTargetCursor);
     }
     if (sf_lower_radar_enabled_byte && SfRadarFramePolys[0][0])
-        sub_8003D100();
+        InterfaceRadarUpdate();
     WeaponUpdate();
     if (SfInterfaceAnimating) {
         InterfaceAnimate();
@@ -2743,22 +2743,22 @@ void InterfaceUpdate(void)
             break;
         case 2:
         case 3:
-            sub_80044870();
+            InterfaceUpdateScopeFlicker();
             break;
         case 5:
             iInterfaceDoSniffer();
-            sub_80044900();
+            InterfaceAddRandomSnifferText();
             break;
         }
-        sub_8003DB64();
+        InterfaceMetersUpdate();
     }
     SysPostMessage(14, 4, 0xFFFE, 0xFFFE, 0, 0, 0, 0);
 }
 #endif
 
-/* 0x80044870: sub_80044870 (prototype counterpart func_800454B8 (interface.c), unnamed in both MAPs). Interface idle flicker: while the interface mode is 2 or 3, a 1-in-16 random roll sets the flicker counter at 0x80116670 to a random value 0..5, otherwise the counter counts down to zero. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80044870: InterfaceUpdateScopeFlicker (prototype counterpart func_800454B8 (interface.c), unnamed in both MAPs). Interface idle flicker: while the interface mode is 2 or 3, a 1-in-16 random roll sets the flicker counter at 0x80116670 to a random value 0..5, otherwise the counter counts down to zero. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_80044870(void)
+void InterfaceUpdateScopeFlicker(void)
 {
     extern int rand(void);
     extern int32_t SfInterfaceMode;
@@ -3031,8 +3031,8 @@ int16_t InterfaceCountdownGet(void)
 
 
 /* SF1 unit: claude_main_r3 part 20 of 35 */
-/* 0x80040294: sub_80040294 (retail inventory name). Hides the shown weapon icon, makes the current weapon the shown one, shows its icon and updates the weapon display. Match-main round 3, reconstructed from the US retail executable. */
-void sub_80040294(void)
+/* 0x80040294: InterfaceRefreshWeaponIcon (retail inventory name). Hides the shown weapon icon, makes the current weapon the shown one, shows its icon and updates the weapon display. Match-main round 3, reconstructed from the US retail executable. */
+void InterfaceRefreshWeaponIcon(void)
 {
     extern int32_t SfWeaponShownWeapon;
     extern void *gInterfaceWindow;
@@ -3050,7 +3050,7 @@ void sub_80040294(void)
 /* SF1 unit: interface */
 #include "sf/recovered.h"
 
-void sub_80040328(uint32_t weapon)
+void InterfaceBuildWeaponStrip(uint32_t weapon)
 {
 #ifndef SF_PROTOTYPE_19981111
     static const char filename[16] = "s/intrface.c";
@@ -3112,9 +3112,9 @@ void sub_80040328(uint32_t weapon)
 }
 
 /* SF1 unit: demo_map_matches part 69 of 270 */
-/* 0x800404D0: sub_800404D0 (authored name; counterpart unnamed in both MAPs). Tears down the seven weapon-strip sprite groups: hides each in the interface window, disposes of its temporary sprites and destroys the group. Reconstructed from the US retail executable. */
+/* 0x800404D0: InterfaceDestroyWeaponStrip (authored name; counterpart unnamed in both MAPs). Tears down the seven weapon-strip sprite groups: hides each in the interface window, disposes of its temporary sprites and destroys the group. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-void sub_800404D0(void)
+void InterfaceDestroyWeaponStrip(void)
 {
     extern SfSpriteMulti SfWeaponStripMultis[];
     extern void *gInterfaceWindow;
@@ -3132,21 +3132,21 @@ void sub_800404D0(void)
 /* SF1 unit: demo_map_matches part 233 of 270 */
 #ifdef SF_PS1_MATCHING
 /* Retail 0x80040548: rebuild the seven-group weapon strip for a selection step. */
-void sub_80040548(int32_t weapon, int32_t direction)
+void InterfaceScrollWeaponStrip(int32_t weapon, int32_t direction)
 {
-    extern void sub_800404D0(void);
+    extern void InterfaceDestroyWeaponStrip(void);
     extern int32_t WeaponGetNextID(int32_t weapon);
     extern int32_t WeaponGetPreviousID(int32_t weapon);
     extern SfSpriteMulti SfWeaponStripMultis[];
     SfSpriteMulti *group;
     int32_t i;
 
-    sub_800404D0();
+    InterfaceDestroyWeaponStrip();
     if (direction > 0)
         weapon = WeaponGetNextID(weapon);
     else
         weapon = WeaponGetPreviousID(weapon);
-    sub_80040328(weapon);
+    InterfaceBuildWeaponStrip(weapon);
     for (i = 0, group = SfWeaponStripMultis; i < 7; i++, group++) {
         int32_t strip_slot = i - 3;
         SpriteSetMultiXY(group, (strip_slot + direction) * 98, -80);
@@ -3180,8 +3180,8 @@ void InterfaceWeaponSelect(uint8_t held, int32_t dir)
     extern int32_t WeaponReload(int32_t weapon);
     extern void CASRequestAction(int32_t id, int32_t action);
     extern int32_t TextReplaceString(uint16_t id, char *text);
-    extern void sub_80040548(int32_t weapon, int32_t dir);
-    extern void sub_800404D0(void);
+    extern void InterfaceScrollWeaponStrip(int32_t weapon, int32_t dir);
+    extern void InterfaceDestroyWeaponStrip(void);
     int32_t weapon;
     int32_t step;
     int32_t i;
@@ -3231,7 +3231,7 @@ void InterfaceWeaponSelect(uint8_t held, int32_t dir)
                 EGSDisplayAddPoly((SfDisplayView *)gInterfaceWindow, &SfWeaponSelectLines[6]);
                 weapon = gCurrentWeapon[0];
                 SpriteHideMulti((uint32_t)(uintptr_t)gInterfaceWindow, &SfWeaponIconMultis[sf_ui_weapon_view[weapon << 5]]);
-                sub_80040328(weapon);
+                InterfaceBuildWeaponStrip(weapon);
                 SfWeaponRoundsStringId = TextReplaceString(SfWeaponRoundsStringId, SfWeaponSelectBlankText);
             }
             x = SfWeaponStripMultis[3].x;
@@ -3250,7 +3250,7 @@ void InterfaceWeaponSelect(uint8_t held, int32_t dir)
                     sf_ui_multi_set_xy(&sf_ui_groups[i], SfWeaponStripMultis[i].x - step, -80);
             }
             if (dir != 0) {
-                sub_80040548(gCurrentWeapon[0], dir);
+                InterfaceScrollWeaponStrip(gCurrentWeapon[0], dir);
                 for (i = dir; i > 0; i--)
                     WeaponSelect(gObjPlayer, 27, 1);
                 for (; i < 0; i++)
@@ -3258,7 +3258,7 @@ void InterfaceWeaponSelect(uint8_t held, int32_t dir)
             }
         } else if (SfWeaponSelectHoldCount > 0) {
             sprite = sf_ui_weapon_view[gCurrentWeapon[0] << 5];
-            sub_800404D0();
+            InterfaceDestroyWeaponStrip();
             EGSDisplayDeletePoly((SfDisplayView *)gInterfaceWindow, &SfWeaponSelectBoxes[0]);
             EGSDisplayDeletePoly((SfDisplayView *)gInterfaceWindow, &SfWeaponSelectBoxes[9]);
             EGSDisplayDeletePoly((SfDisplayView *)gInterfaceWindow, &SfWeaponSelectLines[0]);
@@ -3291,7 +3291,7 @@ done:
 /* SF1 unit: demo_map_matches part 229 of 270 */
 /* Retail 0x80040B50: report 0 at the upper limit even when the step stores 13. */
 #ifdef SF_PS1_MATCHING
-uint8_t sub_80040B50(uint8_t up, long *value)
+uint8_t InterfaceStepAnimLevel(uint8_t up, long *value)
 {
     if (up) {
         if (*value >= 13)
@@ -3422,9 +3422,9 @@ void iDestroyDirectionSprites(void)
 
 
 /* SF1 unit: demo_map_matches part 91 of 270 */
-/* 0x80040FDC: sub_80040FDC (authored name; counterpart unnamed in both MAPs). Initialises `count` 24-byte flat line primitives: builds each with EGSDisplayBuildLineF in the colour tagged 0x40, sets or clears the semi-transparency bit from `semi`, and adds primitives whose tag word is still zero to the interface window's display list; returns the array. Reconstructed from the US retail executable. */
+/* 0x80040FDC: InterfaceInitLinePolys (authored name; counterpart unnamed in both MAPs). Initialises `count` 24-byte flat line primitives: builds each with EGSDisplayBuildLineF in the colour tagged 0x40, sets or clears the semi-transparency bit from `semi`, and adds primitives whose tag word is still zero to the interface window's display list; returns the array. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-uint8_t *sub_80040FDC(uint8_t *lines, int32_t count, uint32_t color, int32_t semi)
+uint8_t *InterfaceInitLinePolys(uint8_t *lines, int32_t count, uint32_t color, int32_t semi)
 {
     typedef struct SfLineSlot { uint32_t tag; uint8_t pad4[11]; uint8_t flags; uint8_t pad16[8]; } SfLineSlot;
     extern int32_t EGSDisplayBuildLineF(uint32_t a1, int32_t a2, int32_t a3, int32_t a4);
@@ -3449,9 +3449,9 @@ uint8_t *sub_80040FDC(uint8_t *lines, int32_t count, uint32_t color, int32_t sem
 
 
 /* SF1 unit: demo_map_matches part 179 of 270 */
-/* 0x8004308C: sub_8004308C (prototype counterpart func_80043B04 (interface menu code), unnamed in both MAPs). Menu sweep and tick lines for interface mode 4. With the level word (gMultiTextures[77]) negative it returns early while any of the six cursor lines is linked; without the sweep quads it unlinks all 36 cursor lines once and returns. Otherwise it steps the level through sub_80040B50 and rescales the old and new level to sweep (30/12), tick (26/12) and mark (2x) positions. Clamped levels build the reset cursor lines or return early. The active path links and colours the sweep quads with their edge lines, a highlighted leading quad and edges, the per-range cursor lines through a fall-through switch on the new sweep position, the horizontal progress line and the tick, rule and mark lines; the inactive path unlinks the same sets in reverse and repositions the remaining cursor lines. Calls sub_8003D100 when the radar frame is linked. Returns 1, or the early-exit results above. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8004308C: InterfaceModeMenuAnimate (prototype counterpart func_80043B04 (interface menu code), unnamed in both MAPs). Menu sweep and tick lines for interface mode 4. With the level word (gMultiTextures[77]) negative it returns early while any of the six cursor lines is linked; without the sweep quads it unlinks all 36 cursor lines once and returns. Otherwise it steps the level through InterfaceStepAnimLevel and rescales the old and new level to sweep (30/12), tick (26/12) and mark (2x) positions. Clamped levels build the reset cursor lines or return early. The active path links and colours the sweep quads with their edge lines, a highlighted leading quad and edges, the per-range cursor lines through a fall-through switch on the new sweep position, the horizontal progress line and the tick, rule and mark lines; the inactive path unlinks the same sets in reverse and repositions the remaining cursor lines. Calls InterfaceRadarUpdate when the radar frame is linked. Returns 1, or the early-exit results above. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-uint8_t sub_8004308C(uint8_t active)
+uint8_t InterfaceModeMenuAnimate(uint8_t active)
 {
     typedef struct SfMnLine { uint32_t tag; int32_t depth; uint32_t w8; union { uint32_t w; uint8_t c[4]; } color; int32_t xy0; int32_t xy1; } SfMnLine;
     typedef struct SfMnQuad { uint32_t tag; int32_t depth; uint32_t w8; union { uint32_t w; uint8_t c[4]; } color; int32_t xy[4]; uint32_t w32; } SfMnQuad;
@@ -3463,8 +3463,8 @@ uint8_t sub_8004308C(uint8_t active)
     extern const int32_t SfMenuSweepQuads[];
     extern int32_t SfInterfaceMode;
     extern void *gInterfaceWindow;
-    extern uint8_t sub_80040B50(uint8_t up, long *value);
-    extern void sub_8003D100(void);
+    extern uint8_t InterfaceStepAnimLevel(uint8_t up, long *value);
+    extern void InterfaceRadarUpdate(void);
     extern int32_t sfMnAdd(void *win, void *prim) __asm__("EGSDisplayAddPoly");
     extern int32_t sfMnDelete(void *win, void *prim) __asm__("EGSDisplayDeletePoly");
     extern void sfMnLineF(SfMnLine *l, int32_t color, int32_t xy0, int32_t xy1) __asm__("EGSDisplayBuildLineF");
@@ -3513,7 +3513,7 @@ uint8_t sub_8004308C(uint8_t active)
     }
     level = &gMultiTextures[77];
     lvl = *level;
-    if (!sub_80040B50(active, level)) {
+    if (!InterfaceStepAnimLevel(active, level)) {
         return 0;
     }
     from = lvl * 30 / 12;
@@ -3545,7 +3545,7 @@ uint8_t sub_8004308C(uint8_t active)
         return !active;
     }
     if (SfRadarFramePolys[0] != 0) {
-        sub_8003D100();
+        InterfaceRadarUpdate();
     }
 
     if (active) {
@@ -3831,9 +3831,9 @@ uint8_t sub_8004308C(uint8_t active)
 
 
 /* SF1 unit: demo_map_matches part 176 of 270 */
-/* 0x80044008: sub_80044008 (prototype counterpart func_80044AC0 (interface.c), unnamed in both MAPs). Sniffer/infrared targeting overlay step: returns whether the interface mode is 5 when the zoom level (gMultiTextures word 78) is negative and the cursor lines are already linked; otherwise steps the level through sub_80040B50 and, on change, opens or closes the spare text window (three strings from SfSnifferSpareStrings), switches infrared, radar colours and the cue song when entering level 0 or leaving below it, adding or removing the 28 cursor lines, then lays out the cross-hair, bracket and corner lines in SfTargetCursorPolys for the new level; returns 1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80044008: InterfaceModeInfraredAnimate (prototype counterpart func_80044AC0 (interface.c), unnamed in both MAPs). Sniffer/infrared targeting overlay step: returns whether the interface mode is 5 when the zoom level (gMultiTextures word 78) is negative and the cursor lines are already linked; otherwise steps the level through InterfaceStepAnimLevel and, on change, opens or closes the spare text window (three strings from SfSnifferSpareStrings), switches infrared, radar colours and the cue song when entering level 0 or leaving below it, adding or removing the 28 cursor lines, then lays out the cross-hair, bracket and corner lines in SfTargetCursorPolys for the new level; returns 1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-uint8_t sub_80044008(uint8_t active)
+uint8_t InterfaceModeInfraredAnimate(uint8_t active)
 {
     typedef struct SfCursorLine { uint32_t tag; uint32_t w4; uint32_t w8; uint32_t w12; uint32_t xy0; uint32_t xy1; } SfCursorLine;
     extern long gMultiTextures[];
@@ -3843,7 +3843,7 @@ uint8_t sub_80044008(uint8_t active)
     extern int32_t SfInterfaceMode;
     extern void *gInterfaceWindow;
     extern SfInfraredPacket **sfIfCamera __asm__("gCamera");
-    extern uint8_t sub_80040B50(uint8_t up, long *value);
+    extern uint8_t InterfaceStepAnimLevel(uint8_t up, long *value);
     extern void SysPlaySong(int32_t song, int32_t channel, int32_t first, int32_t second);
     extern void TextRemoveWindowNow(uint8_t index);
     extern uint16_t TextAddString(uint8_t window, char *text, int32_t time, int32_t flags);
@@ -3859,7 +3859,7 @@ uint8_t sub_80044008(uint8_t active)
         return SfInterfaceMode == 5;
     }
     level = &gMultiTextures[78];
-    if (!sub_80040B50(active, level)) {
+    if (!InterfaceStepAnimLevel(active, level)) {
         return 0;
     }
     lvl = *level;
@@ -3980,15 +3980,15 @@ uint8_t sub_80044008(uint8_t active)
 
 
 /* SF1 unit: demo_map_matches part 67 of 270 */
-/* 0x80044780: sub_80044780 (authored name; counterpart unnamed in both MAPs). Steps gMultiTextures word 79 (0x8010C37C, inside the demo-MAP gMultiTextures span) up or down through sub_80040B50 and, when it changed, forwards the new value to the overlay entry at 0x8014E1B8; returns its byte result, or 0 when nothing changed. Reconstructed from the US retail executable. */
+/* 0x80044780: sub_80044780 (authored name; counterpart unnamed in both MAPs). Steps gMultiTextures word 79 (0x8010C37C, inside the demo-MAP gMultiTextures span) up or down through InterfaceStepAnimLevel and, when it changed, forwards the new value to the overlay entry at 0x8014E1B8; returns its byte result, or 0 when nothing changed. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
 uint8_t sub_80044780(uint8_t up)
 {
     extern long gMultiTextures[];
-    extern uint8_t sub_80040B50(uint8_t up, long *value);
+    extern uint8_t InterfaceStepAnimLevel(uint8_t up, long *value);
     extern uint8_t SfOvlEntry_8014E1B8(uint8_t up, long value);
 
-    if (!sub_80040B50(up, &gMultiTextures[79])) {
+    if (!InterfaceStepAnimLevel(up, &gMultiTextures[79])) {
         return 0;
     }
     return SfOvlEntry_8014E1B8(up, gMultiTextures[79]);
@@ -4000,10 +4000,10 @@ uint8_t sub_80044780(uint8_t up)
 uint8_t sub_800447E4(uint8_t up)
 {
     extern long gMultiTextures[];
-    extern uint8_t sub_80040B50(uint8_t up, long *value);
+    extern uint8_t InterfaceStepAnimLevel(uint8_t up, long *value);
     extern uint8_t SfOvlEntry_80146DE8(uint8_t up, long value);
 
-    if (!sub_80040B50(up, &gMultiTextures[80])) {
+    if (!InterfaceStepAnimLevel(up, &gMultiTextures[80])) {
         return 0;
     }
     return SfOvlEntry_80146DE8(up, gMultiTextures[80]);
@@ -4030,8 +4030,8 @@ int32_t InterfaceSetMode(int32_t mode)
 
 
 /* SF1 unit: claude_main_r1 part 23 of 29 */
-/* 0x80044900: sub_80044900 (retail inventory name). When the spare text window is open and the random tick matches gSystemTick, adds one of four random strings from the table at 0x8010DE90 for 20 ticks. Match-main round 2, reconstructed from the US retail executable. */
-void sub_80044900(void)
+/* 0x80044900: InterfaceAddRandomSnifferText (retail inventory name). When the spare text window is open and the random tick matches gSystemTick, adds one of four random strings from the table at 0x8010DE90 for 20 ticks. Match-main round 2, reconstructed from the US retail executable. */
+void InterfaceAddRandomSnifferText(void)
 {
     extern uint8_t gSpareTextWindow;
     extern int32_t gSystemTick;
@@ -4381,7 +4381,7 @@ void WeaponUpdate(void)
     extern uint8_t *SfWeaponPickupInfo[];
     extern uint8_t SfWeaponPickupFrames[];
     extern uint8_t gWeaponInfo[];
-    extern void sub_8008CC68(int32_t slot, int32_t category, int32_t item, uint32_t amount, int32_t flags);
+    extern void PickupObjectSet(int32_t slot, int32_t category, int32_t item, uint32_t amount, int32_t flags);
     extern uint8_t PickupObjectTake(uint8_t manual);
     extern int32_t EGSDisplayDeleteAnim(uint8_t *display, uint8_t *animation);
     int32_t i;
@@ -4413,7 +4413,7 @@ void WeaponUpdate(void)
                         amount = 0;
                     }
                     if (item != 15) {
-                        sub_8008CC68(-1, category, item, amount, 0);
+                        PickupObjectSet(-1, category, item, amount, 0);
                         if (PickupObjectTake(0)) {
                             SfWeaponPickupList[i] = (uint32_t)-1;
                             EGSDisplayDeleteAnim((uint8_t *)(uintptr_t)*(uint32_t *)gCamera, (uint8_t *)anim);

@@ -828,7 +828,7 @@ int32_t GameSysFuzzyDistPt2Pt(const int32_t *left, const int32_t *right)
  * MrSapps/UnfilteredSyphon 8950f27 gtegeo.c GobjCollideLoop.
  * FORCED: empty barriers and a volatile origin store preserve ray setup;
  * the bounds alias, hit slots and explicit record offsets preserve US layout. */
-void sub_80079AFC(void *gobj)
+void GobjCollideLoop(void *gobj)
 {
     typedef union { uint32_t v[4]; int32_t xyz[4]; } Vec;
     typedef struct { Vec lo, hi; } Bounds;
@@ -1041,9 +1041,9 @@ void sub_80079AFC(void *gobj)
 /* match-main round 17: FORCED rows (one routine per commit). Reconstructed from US retail SCUS_942.40. */
 #include "sf/recovered.h"
 
-/* 0x8007A49C: sub_8007A49C (retail successor of the reconstruction's animate.c func_80079950, simple-mode aim tracking). Turns the spine, head and arms of a character towards slot->aimPoint, smoothing the angles kept in gobj->runtime->aim (per-limb ticks, previous root/spine angles in extra[]), with recoil and hit reactions (hit dots negated in action 8), one-handed upper arm/forearm/hand and two-handed hand/wrist chains. FORCED (27 constructs): asm_barrier x1 (after crouched = 0), block_barrier x5 (four empty/temp-only nesting levels and a (void)0 statement end), shaping_local x20 (15 AnimUse address-takes, 1 AnimSetS32 pointer store, 4 unused padding vectors), spelled_arithmetic x1 (the zero recoil kick pair); all reproduce gcc 2.7.2 temp-slot layout or scheduling (natural best 2570/3790 aligned words, local/proto/cand/r17n01.c). Types and helpers in include/sf/main_a_inline.h. PS1-only. */
+/* 0x8007A49C: AnimateAimLimbsAtPoint (retail successor of the reconstruction's animate.c func_80079950, simple-mode aim tracking). Turns the spine, head and arms of a character towards slot->aimPoint, smoothing the angles kept in gobj->runtime->aim (per-limb ticks, previous root/spine angles in extra[]), with recoil and hit reactions (hit dots negated in action 8), one-handed upper arm/forearm/hand and two-handed hand/wrist chains. FORCED (27 constructs): asm_barrier x1 (after crouched = 0), block_barrier x5 (four empty/temp-only nesting levels and a (void)0 statement end), shaping_local x20 (15 AnimUse address-takes, 1 AnimSetS32 pointer store, 4 unused padding vectors), spelled_arithmetic x1 (the zero recoil kick pair); all reproduce gcc 2.7.2 temp-slot layout or scheduling (natural best 2570/3790 aligned words, local/proto/cand/r17n01.c). Types and helpers in include/sf/main_a_inline.h. PS1-only. */
 #ifdef SF_PS1_MATCHING
-void sub_8007A49C(AnimSlot *slot) {
+void AnimateAimLimbsAtPoint(AnimSlot *slot) {
     AnimVec targetAng;
     AnimVec step;
     AnimVec rest;
@@ -1708,9 +1708,9 @@ void sub_8007A49C(AnimSlot *slot) {
 }
 #endif
 
-/* 0x8007F650: sub_8007F650 (retail successor of the reconstruction's animate.c func_8007E650, aim-mode pose helper). AnimateProcess sets slot->unk00 to its paused flag and calls this for non-zero slot modes. When paused, it applies recoil and hit kicks to the spine and head bones and stores the clamped aim angle in slot->aimAngle. Otherwise it rotates the aiming arm bone (11 one-handed, 8 two-handed) to that stored angle and updates the frame hierarchy. FORCED (4 constructs): block_barrier x1 (six empty loop levels around the aimAngle store), shaping_local x2 (the two-word facing array and an unused 16-byte vector), spelled_arithmetic x1 (the negate-twice recoil and hit kicks). Each is marked below. Natural best 535/542 words. A later cleanup should replace them. Types and helpers in include/sf/main_a_inline.h. PS1-only. */
+/* 0x8007F650: AnimateAimArmPose (retail successor of the reconstruction's animate.c func_8007E650, aim-mode pose helper). AnimateProcess sets slot->unk00 to its paused flag and calls this for non-zero slot modes. When paused, it applies recoil and hit kicks to the spine and head bones and stores the clamped aim angle in slot->aimAngle. Otherwise it rotates the aiming arm bone (11 one-handed, 8 two-handed) to that stored angle and updates the frame hierarchy. FORCED (4 constructs): block_barrier x1 (six empty loop levels around the aimAngle store), shaping_local x2 (the two-word facing array and an unused 16-byte vector), spelled_arithmetic x1 (the negate-twice recoil and hit kicks). Each is marked below. Natural best 535/542 words. A later cleanup should replace them. Types and helpers in include/sf/main_a_inline.h. PS1-only. */
 #ifdef SF_PS1_MATCHING
-void sub_8007F650(AnimSlot *slot) {
+void AnimateAimArmPose(AnimSlot *slot) {
     AnimVec spineOfs;
     AnimVec headOfs;
     AnimVec forward;
@@ -1921,7 +1921,7 @@ void sub_8007F650(AnimSlot *slot) {
  * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
  * used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-uint8_t sub_8007DFD4(void *record)
+uint8_t AnimateSelectAimMode(void *record)
 {
     typedef struct SfAimClass { uint8_t opaque00[36]; uint32_t flags24; uint8_t opaque28[36]; } SfAimClass;
     typedef struct SfAimCharState { uint32_t flags; uint8_t opaque04[4]; uint8_t action,weaponPose; } SfAimCharState;
@@ -1973,9 +1973,9 @@ void AnimateProcess(uint8_t paused)
 {
     extern AnimSlot SfAnimateSlots[];
     extern uint8_t SfAnimateAimRequests[];
-    extern uint8_t sub_8007DFD4(void *slot);
-    extern void sub_8007A49C(AnimSlot *slot);
-    extern void sub_8007F650(AnimSlot *slot);
+    extern uint8_t AnimateSelectAimMode(void *slot);
+    extern void AnimateAimLimbsAtPoint(AnimSlot *slot);
+    extern void AnimateAimArmPose(AnimSlot *slot);
     extern void PlayerEdgeGrabWithLeftHand(uint8_t *gobj);
     int32_t i;
     AnimGobj *gobj;
@@ -1996,16 +1996,16 @@ void AnimateProcess(uint8_t paused)
                     sfAn_LOSGetGobjLOSTestPoint((void *)SfAnimateSlots[i].aimPoint.vx,
                         (AnimVec *)((uintptr_t)SfAnimateAimRequests + 12 + i * sizeof(AnimSlot)));
                 }
-                if (sub_8007DFD4(slot) == one) {
+                if (AnimateSelectAimMode(slot) == one) {
                     if (SfAnimateSlots[i].mode == 0) {
                         if (p && !(SfAnimateSlots[i].gobj->state->flags & 0x20000)) {
-                            sub_8007A49C(slot);
+                            AnimateAimLimbsAtPoint(slot);
                             if (gobj->state->action == 8)
                                 PlayerEdgeGrabWithLeftHand((uint8_t *)SfAnimateSlots[i].gobj);
                         }
                     } else {
                         SfAnimateSlots[i].unk00 = paused;
-                        SF_SPAD_CALL1(sub_8007F650, slot);
+                        SF_SPAD_CALL1(AnimateAimArmPose, slot);
                     }
                 }
             }
@@ -2015,10 +2015,10 @@ void AnimateProcess(uint8_t paused)
                 goto timers;
             if (SfAnimateSlots[i].mode == 0) {
                 if (p)
-                    sub_8007A49C(slot);
+                    AnimateAimLimbsAtPoint(slot);
             } else {
                 SfAnimateSlots[i].unk00 = paused;
-                SF_SPAD_CALL1(sub_8007F650, slot);
+                SF_SPAD_CALL1(AnimateAimArmPose, slot);
             }
         }
 timers:
@@ -2042,7 +2042,7 @@ timers:
 
 /* SF1 unit: demo_map_matches part 256 of 270 */
 #ifdef SF_PS1_MATCHING
-void sub_8007E6A8(void)
+void AnimateDeactivateAllSlots(void)
 {
     extern uint8_t SfAnimateSlots[7 * 96];
     int32_t offset;
@@ -2376,9 +2376,9 @@ uint32_t iAnimateFrameRestoreLocalMatrix(uint8_t *frame, SfTransformMatrix *save
 
 
 /* SF1 unit: demo_map_matches part 153 of 270 */
-/* 0x8007EFD0: sub_8007EFD0 (placeholder name kept because existing drafts bind it by this name; the prototype SIPHON.MAP names the counterpart AnimateGobjElectrocute (animate.c)). Electrocution animation: on first use saves the local matrices of three body frames, then each tick restores them, applies small random X/Y/Z rotation jitter to each frame (scaled by the effect intensity), rebuilds the frame matrices and updates the hierarchy; when the effect ends it restores the saved matrices and clears the active state. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8007EFD0: AnimateGobjElectrocute (placeholder name kept because existing drafts bind it by this name; the prototype SIPHON.MAP names the counterpart AnimateGobjElectrocute (animate.c)). Electrocution animation: on first use saves the local matrices of three body frames, then each tick restores them, applies small random X/Y/Z rotation jitter to each frame (scaled by the effect intensity), rebuilds the frame matrices and updates the hierarchy; when the effect ends it restores the saved matrices and clears the active state. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_8007EFD0(void *gobjArg)
+void AnimateGobjElectrocute(void *gobjArg)
 {
     typedef struct SfAeMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfAeMat;
     typedef struct SfAeVec { int32_t vx, vy, vz, pad; } SfAeVec;

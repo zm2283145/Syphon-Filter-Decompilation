@@ -3,7 +3,7 @@
 __declspec(noreturn) void sf_draft_unbound_stack_field(uint32 function, uint32 offset);
 uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
 
-sint32 sub_8003E984(uint32 a1, sint32 a2)
+sint32 InterfaceLayoutLargeTargetCursor(uint32 a1, sint32 a2)
 {
     FUNCTION_MARKER(0x8003E984u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -142,7 +142,7 @@ sint32 sub_8003E984(uint32 a1, sint32 a2)
     return result;
 }
 
-void sub_80088FB4(sint32 a1)
+void FriendlyLinkConnectedEdges(sint32 a1)
 {
     FUNCTION_MARKER(0x80088FB4u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -204,11 +204,11 @@ void sub_80088FB4(sint32 a1)
                 {
                     goto LABEL_28;
                 }
-                v14 = sub_80088EFC(sf_draft_guest_address(v7), sf_draft_guest_address(v7 + 4));
-                v15 = sub_80088EFC(sf_draft_guest_address(v5), sf_draft_guest_address(v7));
+                v14 = FriendlyApproxDistance3D(sf_draft_guest_address(v7), sf_draft_guest_address(v7 + 4));
+                v15 = FriendlyApproxDistance3D(sf_draft_guest_address(v5), sf_draft_guest_address(v7));
                 v8 = 0;
-                v16 = sub_80088EFC(sf_draft_guest_address(v5), sf_draft_guest_address(v7 + 4));
-                if (v14 + 40 >= v15 + v16 || (v15 = sub_80088EFC(sf_draft_guest_address(v5 + 4), sf_draft_guest_address(v7)), v16 = sub_80088EFC(sf_draft_guest_address(v5 + 4), sf_draft_guest_address(v7 + 4)), v14 + 40 >= v15 + v16))
+                v16 = FriendlyApproxDistance3D(sf_draft_guest_address(v5), sf_draft_guest_address(v7 + 4));
+                if (v14 + 40 >= v15 + v16 || (v15 = FriendlyApproxDistance3D(sf_draft_guest_address(v5 + 4), sf_draft_guest_address(v7)), v16 = FriendlyApproxDistance3D(sf_draft_guest_address(v5 + 4), sf_draft_guest_address(v7 + 4)), v14 + 40 >= v15 + v16))
                 {
                     v8 = 1;
                 }
@@ -502,7 +502,7 @@ sint32 sub_80076C58(uint32 a1, sint8 a2, uint8 a3)
     return result;
 }
 
-uint32 sub_800C9140(sint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9, sint8 a10)
+uint32 EGSDisplaySortFogScrim(sint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9, sint8 a10)
 {
     FUNCTION_MARKER(0x800C9140u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -673,7 +673,7 @@ uint32 sub_800C9140(sint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9, sint8
     return result;
 }
 
-uint32 sub_800869EC(sint32 a1)
+uint32 TextAnimateWindowStrings(sint32 a1)
 {
     FUNCTION_MARKER(0x800869ECu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -746,10 +746,10 @@ uint32 sub_800869EC(sint32 a1)
                     sf_EGSDisplaySetupTransformWorldToScreen(v22[0]);
                     v12 = v7;
                 }
-                if (sub_80083DF8(v12, v4))
+                if (TextPlaceObjectLabel(v12, v4))
                     ++v4;
                 else
-                    sub_80084620(v4);
+                    TextDeleteWindowLines(v4);
                 v3 = 0;
             }
             v13 = *SF_DRAFT_PTR(_DWORD, (v7 + 8));
@@ -771,11 +771,11 @@ uint32 sub_800869EC(sint32 a1)
                         }
                         else
                         {
-                            sub_80087528(v7);
+                            TextRecolorString(v7);
                             v3 = 0;
                         }
                     }
-                    else if ((uint8)sub_80087208(v7))
+                    else if ((uint8)TextRevealString(v7))
                     {
                         v3 = 0;
                     }
@@ -811,7 +811,7 @@ uint32 sub_800869EC(sint32 a1)
                     }
                     continue;
                 }
-                sub_80087194(v7);
+                TextFadeStringList(v7);
                 v3 = 0;
             }
         }
@@ -977,7 +977,7 @@ sint32 sub_800830AC(uint32 a1)
     return result;
 }
 
-sint32 sub_8008836C(sint32 a1, uint32 a2, uint32 a3, uint32 a4, uint32 a9)
+sint32 FriendlyGobjProbeFloor(sint32 a1, uint32 a2, uint32 a3, uint32 a4, uint32 a9)
 {
     uint32 entity = (uint32)a1, node, body, transform, polygon, vertex;
     sint32 point[4], *packet, count, i, limit, height, difference;
@@ -1067,7 +1067,7 @@ sint32 sub_8008836C(sint32 a1, uint32 a2, uint32 a3, uint32 a4, uint32 a9)
                     vertex = r_u32(polygon + 20u + 4u * (uint32)i);
                     packet[3u + 4u * (uint32)i] = r_s16(vertex + 4u);
                 }
-                sub_80088290(sf_draft_guest_address(point), sf_draft_guest_address(packet), sf_draft_guest_address(polygon_flag));
+                FriendlyPointInPolygonXZ(sf_draft_guest_address(point), sf_draft_guest_address(packet), sf_draft_guest_address(polygon_flag));
                 if (*polygon_flag)
                 {
                     if (count < 3)
@@ -1098,7 +1098,7 @@ sint32 sub_8008836C(sint32 a1, uint32 a2, uint32 a3, uint32 a4, uint32 a9)
     return 1;
 }
 
-BOOL sub_8003E2D4(uint32 a1)
+BOOL InterfacePlaceRadarHeading(uint32 a1)
 {
     FUNCTION_MARKER(0x8003E2D4u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -1240,7 +1240,7 @@ BOOL sub_8003E2D4(uint32 a1)
     return result;
 }
 
-sint32 sub_80031F2C(sint32 a1, sint32 a2, uint8 mode)
+sint32 TargetCheckCandidateVisible(sint32 a1, sint32 a2, uint8 mode)
 {
     FUNCTION_MARKER(0x80031F2Cu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */

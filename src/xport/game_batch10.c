@@ -213,7 +213,7 @@ random_route:
     return selected;
 }
 
-sint32 sub_800410D0(uint32 a1)
+sint32 InterfaceModeRadarAnimate(uint32 a1)
 {
     FUNCTION_MARKER(0x800410D0u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -282,7 +282,7 @@ sint32 sub_800410D0(uint32 a1)
             return 0;
         }
     }
-    if (!(uint8)sub_80040B50(v2, sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x8010C368u)))))
+    if (!(uint8)InterfaceStepAnimLevel(v2, sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x8010C368u)))))
         return 0;
     v5 = (*SF_DRAFT_PTR(uint32, 0x8010C368u));
     if (v2)
@@ -291,7 +291,7 @@ sint32 sub_800410D0(uint32 a1)
         {
             if (*SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 687)))
                 sf_iInterfaceRadarAdd();
-            sub_80040FDC((sint32)0x8011BC70u, 4, 15171179, 1);
+            InterfaceInitLinePolys((sint32)0x8011BC70u, 4, 15171179, 1);
         }
     }
     else
@@ -1245,7 +1245,7 @@ void sub_80091D08(sint32 a1)
     }
 }
 
-uint32 sub_80038E1C(uint32 a1)
+uint32 JoystickGobjTurn(uint32 a1)
 {
     struct
     {

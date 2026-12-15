@@ -12,7 +12,7 @@ uint32 sf_CaveApplyClass111(uint32 object, uint32 mode)
 {
     uint32 found = sf_iObjectFindNearbyLight(object, 111);
     if (found != 0)
-        sf_sub_8002C2E8(found, object, mode & 255);
+        sf_ObjectLightSetAlive(found, object, mode & 255);
     return found;
 }
 

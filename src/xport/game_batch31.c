@@ -8,7 +8,7 @@ void sf_draft_missing_gte_800D1898_1(sint32 *output1);
 void sf_draft_missing_gte_800D1898_2(sint32 *output1);
 void sf_draft_missing_gte_800D3CB4_1(sint32 input1, sint32 *output2);
 /* TODO Resolve external dependency signatures */
-void sub_80016DA0(uint32 entity);
+void GameObjectApplyStartOffset(uint32 entity);
 
 uint32 sf_InterfaceCountdownAbort();
 uint32 sub_8004027C();
@@ -19,7 +19,7 @@ uint32 sub_800EAC44();
 uint32 sf_SysEnqIntRP();
 uint32 sf_SysDeqIntRP();
 
-void sub_80087DA0(void)
+void CollisionInitFakeFacePool(void)
 {
     FUNCTION_MARKER(0x80087DA0u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -340,7 +340,7 @@ sint32 sub_80029CC4(uint32 a1)
     return result;
 }
 
-/* sub_800DEC7C moved unchanged to s/egsfile.c; direct compiled assertion path. */
+/* EGSFileOpenFog moved unchanged to s/egsfile.c; direct compiled assertion path. */
 
 sint32 sub_80030EEC(sint32 a1)
 {
@@ -457,7 +457,7 @@ sint32 sf_MovementBasicInfoReset(uint32 a1, uint32 a2)
     return result;
 }
 
-uint32 sub_8002833C(sint32 a1, sint32 a2, sint32 a3, sint32 a4)
+uint32 CASSequenceCanStart(sint32 a1, sint32 a2, sint32 a3, sint32 a4)
 {
     uint8 *state = SF_DRAFT_PTR(uint8, (uint32)a3);
     FUNCTION_MARKER(0x8002833Cu, "SCUS_942.40");
@@ -742,7 +742,7 @@ sint32 sf_EGSDisplayAddAnim(sint32 a1, sint32 a2)
     return 0;
 }
 
-uint32 sub_80034964(void)
+uint32 JoystickLoadConfig6Defaults(void)
 {
     FUNCTION_MARKER(0x80034964u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -777,7 +777,7 @@ uint32 sub_80034964(void)
         v1[5] = v8;
         v1 += 6;
     } while (v0 < 9);
-    return sub_80034734(6);
+    return JoystickClearExtraBindings(6);
 }
 
 sint32 sf_EGSMathFIXDiv(sint32 a1, uint32 a2)
@@ -832,7 +832,7 @@ uint32 sub_80086254(uint32 a1, sint32 a2)
     else
         flags &= 0xB7u;
     w_u8(object + 20u, (uint8)flags);
-    return (uint32)sub_800835C8((sint32)object);
+    return (uint32)TextAlignStringLines((sint32)object);
 }
 
 void sf_StreamVramPage(sint32 a1, sint32 a2)
@@ -849,7 +849,7 @@ void sf_StreamVramPage(sint32 a1, sint32 a2)
 
 
 
-sint32 sub_80040294(void)
+sint32 InterfaceRefreshWeaponIcon(void)
 {
     FUNCTION_MARKER(0x80040294u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -885,7 +885,7 @@ sint32 sub_80059F4C(uint32 a1)
     return result;
 }
 
-sint32 sub_800CA780(uint32 a1, uint32 a2, sint32 a3)
+sint32 EGSDisplayFadeStart(uint32 a1, uint32 a2, sint32 a3)
 {
     FUNCTION_MARKER(0x800CA780u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -1104,13 +1104,13 @@ sint32 sf_GameSysProcessMoveRequests(void)
     do
     {
         uint32 offset = (uint32)(sint32)(sint16)index * 4u;
-        sub_80016DA0(r_u32(0x80118330u + offset));
+        GameObjectApplyStartOffset(r_u32(0x80118330u + offset));
         ++index;
     } while ((sint16)index < r_s16(0x80115CB2u));
     return (sint32)(index << 16);
 }
 
-sint32 sub_8008CC68(uint32 a1, uint32 a2, uint32 a3, uint32 a4, uint32 a9)
+sint32 PickupObjectSet(uint32 a1, uint32 a2, uint32 a3, uint32 a4, uint32 a9)
 {
     FUNCTION_MARKER(0x8008CC68u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -1275,7 +1275,7 @@ uint32 sub_80055D14(uint32 a1)
 
 
 
-uint32 sub_80094820(uint32 a1)
+uint32 ShadowDeletePolys(uint32 a1)
 {
     FUNCTION_MARKER(0x80094820u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */

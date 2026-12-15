@@ -75,7 +75,7 @@ uint32 sub_80017DD4();
 uint32 sub_80017E18();
 uint32 sub_80080750();
 void sub_800C78C8(void);
-void sub_800D85A8(uint32 index);
+void EGSDeviceVibrateStopInterrupt(uint32 index);
 
 void sf_draft_missing_gte_800D5680_1(sint32 *output1, sint32 *output2, sint32 *output3);
 /* TODO Resolve external dependency signatures */
@@ -280,10 +280,10 @@ sint32 sf_EGSFileClose(sint32 a1)
  * Moved from game_batch51.c; upstream implementation remains unverified. */
 /* Verified canonical sf_EGSFileRewind is retained in recovered/main_b_guest.c. */
 
-/* sub_800DEC7C: direct original assertion filename/line ownership of
+/* EGSFileOpenFog: direct original assertion filename/line ownership of
  * s/egsfile.c; moved unchanged from game_batch31.c.
  * Original function/local/type names remain unknown; C behavior is unverified. */
-sint32 sub_800DEC7C(sint32 a1)
+sint32 EGSFileOpenFog(sint32 a1)
 {
     FUNCTION_MARKER(0x800DEC7Cu, "SCUS_942.40");
     uint32 header[512], transferred, handle, sector;

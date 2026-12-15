@@ -273,7 +273,7 @@ int32_t EGSAnimHMDCreate(void *model, int32_t animations, int32_t unused, uint8_
     } SfHmdAnim;
     extern SfHmdBoxCorner SfHmdDefaultBoxMin;
     extern SfHmdBoxCorner SfHmdDefaultBoxMax;
-    extern void sub_800CBF44(SfHmdAnim *anim, void *model, int32_t animations, int32_t link);
+    extern void EGSAnimHMDLink(SfHmdAnim *anim, void *model, int32_t animations, int32_t link);
     SfHmdAnim *anim;
     SfHmdState *hmd;
     SfHmdMaster *master;
@@ -305,7 +305,7 @@ int32_t EGSAnimHMDCreate(void *model, int32_t animations, int32_t unused, uint8_
     hmd->rotation[0] = 0;
     hmd->word0 = 0;
     anim->hmd = hmd;
-    sub_800CBF44(anim, model, animations, link);
+    EGSAnimHMDLink(anim, model, animations, link);
     *out = anim;
     return 0;
 }

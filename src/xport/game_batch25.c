@@ -26,7 +26,7 @@ void sf_draft_missing_gte_800D39D8_7(sint32 input1, sint32 input2, sint32 input3
 void sf_draft_missing_gte_800D5824_1(sint32 *output1, sint32 *output2, sint32 *output3);
 void sf_draft_missing_gte_800D5824_2(sint32 *output1, sint32 *output2, sint32 *output3);
 /* TODO Resolve external dependency signatures */
-uint32 sub_80086540(uint16 item, uint32 delay);
+uint32 TextExtendStringExpiry(uint16 item, uint32 delay);
 void sub_800C67CC(uint32 object, sint32 identity);
 uint32 sub_800C6AC0();
 uint32 sf_EGSDisplayPointSourceOn(uint32 slot);
@@ -34,7 +34,7 @@ uint32 sf_EGSDisplayPointSourceOff(uint32 slot);
 
 /* sub_800288BC moved unchanged to s/cas.c; direct compiled assertion path. */
 
-uint32 sub_8003129C(sint32 a1)
+uint32 TargetUpdateAimSway(sint32 a1)
 {
     uint32 actor = (uint32)a1;
     uint32 control, table, target, result;
@@ -192,11 +192,11 @@ void sub_8006B618(void)
     sub_80015850(SF_DRAFT_PTR(const char, 0x8001218Cu), sf_draft_guest_address(&v7), 0);
     if (v7 && v6)
     {
-        (*SF_DRAFT_PTR(uint32, 0x8011E8B4u)) = sub_800BED04(v6, v7);
+        (*SF_DRAFT_PTR(uint32, 0x8011E8B4u)) = SoundRegisterVABWhole(v6, v7);
         while (!(sub_800BF02C() << 16))
             ;
     }
-    sub_800BF2A0(3, 5);
+    SetupAllLoaded(3, 5);
     sf_EGSMemSetHeap(v3);
 }
 
@@ -411,7 +411,7 @@ sint32 sub_80055D90(void)
     return (sint32)result;
 }
 
-sint32 sub_8001E710(uint32 output_address)
+sint32 GameCameraSetLookAhead(uint32 output_address)
 {
     uint32 *output = SF_DRAFT_PTR(uint32, output_address);
     uint32 camera = r_u32(SF_ADDR_gCamera);
@@ -880,7 +880,7 @@ uint32 sub_800297A8(sint32 a1)
 
 /* sf_EGSFileOpen moved to s/egsfile.c. */
 
-sint32 sub_80066D74(sint32 a1)
+sint32 NPCDamagedByPC(sint32 a1)
 {
     FUNCTION_MARKER(0x80066D74u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -929,7 +929,7 @@ sint32 sub_80066D74(sint32 a1)
     return sub_80059FCC(v5, 2, 0, 1);
 }
 
-sint32 sub_8003D99C(sint32 a1, uint32 a2)
+sint32 InterfaceAnimateRadarLine(sint32 a1, uint32 a2)
 {
     FUNCTION_MARKER(0x8003D99Cu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -994,7 +994,7 @@ sint32 sub_8003D99C(sint32 a1, uint32 a2)
     return result;
 }
 
-sint32 sub_8001A7AC(uint32 a1)
+sint32 CameraSpringStepScalar(uint32 a1)
 {
     FUNCTION_MARKER(0x8001A7ACu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -1146,7 +1146,7 @@ sint32 sub_80032A1C(uint32 a1, sint32 a2)
                     if (**(__int16 **)(v3 + 20) >= 0)
                         return sub_80086018(*(uint16 *)(SF_DRAFT_GP + 578));
                     else
-                        return sub_80086540(*(uint16 *)(SF_DRAFT_GP + 578), 40);
+                        return TextExtendStringExpiry(*(uint16 *)(SF_DRAFT_GP + 578), 40);
                 }
                 else
                 {
@@ -1459,7 +1459,7 @@ sint32 sub_80051530(sint32 a1, uint32 a2, sint32 a3, sint32 a4)
     return v9;
 }
 
-uint32 sub_80035C04(uint32 a1)
+uint32 JoystickReloadDirDefaults(uint32 a1)
 {
     FUNCTION_MARKER(0x80035C04u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */

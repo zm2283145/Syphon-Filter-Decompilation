@@ -5,11 +5,11 @@
  * pointers name their original targets (address-based names where unknown). */
 extern char sub_80030CB8[];
 extern char sub_80030CC0[];
-extern char sub_80030CC8[];
+extern char SniperCameraSetup[];
 
 long gExploDir[221] = {
     0x00000000, 0xfffff000, 0x00000000, 0x00000000, (long)sub_80030CB8, (long)sub_80030CC0,
-    (long)sub_80030CC8, 0x00000000, 0x00000001, 0x00000000, 0xffffffff, 0xffffffff,
+    (long)SniperCameraSetup, 0x00000000, 0x00000001, 0x00000000, 0xffffffff, 0xffffffff,
     0xffffffff, 0xffffffff, 0x00000000, 0x00000001, 0x00000002, 0xffffffff,
     0xffffffff, 0xffffffff, 0xffffffff, 0x00000000, 0x00000001, 0x00000000,
     0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0x00000000, 0x00000001,

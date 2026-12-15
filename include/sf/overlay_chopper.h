@@ -142,7 +142,7 @@ static __inline uint32 sf_chopper_call8(uint32 target, uint32 argc, uint32 a, ui
 /* Call boundaries: MAIN inventory / prototype SIPHON.MAP names. */
 #ifdef SF_PS1_MATCHING
 extern void sub_8006C620(sint32 object, sint32 a, sint32 b);
-extern void sub_80017ED8(sint32 a, sint32 b);
+extern void LevelObjectiveAdd(sint32 a, sint32 b);
 extern void LevelObjectiveComplete(sint32 objective);
 #else
 uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
@@ -162,8 +162,8 @@ static __inline uint32 sf_chopper_b3_call8(uint32 target, uint32 argc, uint32 a,
 #ifndef sub_8006C620
 #define sub_8006C620(object, a, b) ((void)sf_chopper_b3_call8(0x8006C620u, 3u, (uint32)(object), (uint32)(a), (uint32)(b), 0u, 0u, 0u, 0u, 0u))
 #endif
-#ifndef sub_80017ED8
-#define sub_80017ED8(a, b) ((void)sf_chopper_b3_call8(0x80017ED8u, 2u, (uint32)(a), (uint32)(b), 0u, 0u, 0u, 0u, 0u, 0u))
+#ifndef LevelObjectiveAdd
+#define LevelObjectiveAdd(a, b) ((void)sf_chopper_b3_call8(0x80017ED8u, 2u, (uint32)(a), (uint32)(b), 0u, 0u, 0u, 0u, 0u, 0u))
 #endif
 #ifndef LevelObjectiveComplete
 #define LevelObjectiveComplete(objective) ((void)sf_chopper_b3_call8(0x80017C24u, 1u, (uint32)(objective), 0u, 0u, 0u, 0u, 0u, 0u, 0u))

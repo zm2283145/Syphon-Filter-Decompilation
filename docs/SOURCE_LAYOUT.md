@@ -74,6 +74,17 @@ Four units wrapped many functions in one `#ifdef SF_PS1_MATCHING` block:
 were split so that each function has its own guard. The preprocessor output is the same and
 every function body is unchanged.
 
+## Function names
+
+Matched functions use their prototype MAP name when the correspondence is proven. Otherwise
+they keep an address placeholder (`sub_8001xxxx`) until there is evidence for a better name.
+`config/symbol_updates_batch11.json` records 336 later names. Each entry gives its origin:
+`prototype_correspondence` or `reconstructed_from_behavior`. It also records a confidence and
+the evidence, so a reconstructed name can be replaced if a better source appears. Apply a
+manifest with `python tools/apply_function_renames.py <manifest>`; `--check` confirms that no
+old name remains. The tool also renames aliases that embed the name, such as `sf_<name>`.
+Pinned source and body hashes and the progress reports must then be refreshed and verified.
+
 ## Adding a match
 
 1. Put the function in the module that owns its address. Add it to an existing unit, or start

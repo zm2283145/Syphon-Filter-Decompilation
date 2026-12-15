@@ -23,8 +23,8 @@ MANIFEST = json.loads((ROOT / 'config/recovered_functions.json').read_text())
 META = {
     'CameraSetLeadFrame': (0x80018804, 0x80018444, 136, 136, 'lead'),
     'CameraSetWatchFrame': (0x8001888c, 0x800184cc, 136, 136, 'watch'),
-    'sub_80019D60': (0x80019d60, 0x800197d4, 92, 96, 'lead'),
-    'sub_80019DBC': (0x80019dbc, 0x80019834, 92, 96, 'watch'),
+    'CameraUpdateLeadPosition': (0x80019d60, 0x800197d4, 92, 96, 'lead'),
+    'CameraUpdateWatchPosition': (0x80019dbc, 0x80019834, 92, 96, 'watch'),
 }
 
 
@@ -57,11 +57,11 @@ def test_camera_frame_against_original(request, sandbox, build_name, implementat
     side = META[name][4]
     frame_offset, offset_offset = (0x98, 0x10c) if side == 'lead' else (0x124, 0x198)
     setter = name.startswith('CameraSet')
-    reset_name = 'sub_80019D60' if side == 'lead' else 'sub_80019DBC'
+    reset_name = 'CameraUpdateLeadPosition' if side == 'lead' else 'CameraUpdateWatchPosition'
     reset_entry, reset_code = original(reset_name)
     regions = {reset_entry: reset_code} if setter else {}
     if position_callee == 'real':
-        regions.update(dict(original(symbol) for symbol in ['sub_80019A3C', 'EGSMath_VectorINTtoFIX']))
+        regions.update(dict(original(symbol) for symbol in ['CameraUpdatePositionState', 'EGSMath_VectorINTtoFIX']))
     transform_entry = 0x800d74e0 if prototype else 0x80019b94
     copy_entry = 0x8001967c if prototype else 0x80019a3c
     orientation_entry = 0x800d6350 if prototype else 0x800dc730

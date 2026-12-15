@@ -9,7 +9,7 @@ uint32 sub_80040F04(uint32 phase);
 uint32 sf_DamageShowFlakJacketMsg();
 void sf_LOSSetupGTEBoth(uint32 input, uint32 output);
 uint32 sub_80079228(uint32 object, uint32 owner, sint32 slot, uint8 flag);
-uint32 sub_8007EFD0(uint32 entity);
+uint32 AnimateGobjElectrocute(uint32 entity);
 uint32 sf_TextSetWindowMini(uint8 index, uint8 enabled);
 uint32 sf_ApplyRotMatrix(uint32 input, uint32 output);
 
@@ -18,7 +18,7 @@ static uint32 sf_41830_pack_y(sint32 value)
     return (uint32)value << 16;
 }
 
-uint32 sub_80041830(uint32 a1)
+uint32 InterfaceModeScopeAnimate(uint32 a1)
 {
     FUNCTION_MARKER(0x80041830u, "SCUS_942.40");
     /* Native C translation; original equivalence remains unverified */
@@ -154,7 +154,7 @@ uint32 sub_80041830(uint32 a1)
         if (SF_DRAFT_PTR(uint32, 0x8011C138u)[0])
             return *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 724)) == 2;
     }
-    if (!(uint8)sub_80040B50(v2, sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x8010C36Cu)))))
+    if (!(uint8)InterfaceStepAnimLevel(v2, sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x8010C36Cu)))))
         return 0;
     v5 = (*SF_DRAFT_PTR(uint32, 0x8010C36Cu));
     if (v2)
@@ -179,7 +179,7 @@ uint32 sub_80041830(uint32 a1)
             *((_WORD *)v28 + 3) = 0;
             *((_WORD *)v28 + 2) = 0;
             v28[10] = sf_EGSListAdd((uint32)v31 + 144u, sf_draft_guest_address(v28));
-            sub_80040FDC((sint32)0x8011C138u, 26, 4259648, 1);
+            InterfaceInitLinePolys((sint32)0x8011C138u, 26, 4259648, 1);
             do
             {
                 SF_DRAFT_PTR(uint32, 0x8011C4A4u)[v29] = 675348288;
@@ -569,7 +569,7 @@ static sint32 sf_93ac0_signed_scale(sint32 value, uint32 shift)
     return (sint32)(0u - (uint32)(magnitude >> shift));
 }
 
-sint32 sub_80093AC0(sint32 a1, uint32 a2, uint32 a3, sint32 a4)
+sint32 ShadowCalculateFootprint(sint32 a1, uint32 a2, uint32 a3, sint32 a4)
 {
     union
     {
@@ -1082,7 +1082,7 @@ void sub_80068770(sint32 a1, sint32 a2, uint32 a3, sint32 a4, sint32 a9, sint32 
         v20 = a2 << 16;
         if (*SF_DRAFT_PTR(_BYTE, (v17 + 34)) != 2)
             goto LABEL_5;
-        sub_80066D74((__int16)a1);
+        NPCDamagedByPC((__int16)a1);
     }
     v20 = a2 << 16;
 LABEL_5:
@@ -1353,7 +1353,7 @@ LABEL_39:
                     sub_8007EB38(v52, sf_draft_guest_address(&v65), v53);
                     goto LABEL_115;
                 }
-                sub_8007EFD0(v17);
+                AnimateGobjElectrocute(v17);
             }
         }
     LABEL_115:
@@ -1374,7 +1374,7 @@ LABEL_39:
     }
 }
 
-void sub_80079AFC(sint32 a1)
+void GobjCollideLoop(sint32 a1)
 {
     FUNCTION_MARKER(0x80079AFCu, "SCUS_942.40");
     /* Unverified native translation from the complete original handler */

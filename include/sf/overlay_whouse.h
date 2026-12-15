@@ -24,7 +24,7 @@ extern sint32 sf_whouse_word_80148514;
 /* Call boundaries: MAIN inventory names. */
 #ifdef SF_PS1_MATCHING
 extern sint32 sub_8006BC98(sint32 a1, uint32 a2, sint32 a3, uint32 a4);
-extern uint32 sub_8006D6E0(uint32 first, uint32 second);
+extern uint32 SysSoundQueueExciteSong(uint32 first, uint32 second);
 extern sint32 sub_8006BE10(sint32 a1, sint32 a2);
 #else
 uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
@@ -40,8 +40,8 @@ static __inline uint32 sf_whouse_call4(uint32 target, uint32 argc, uint32 a, uin
 #ifndef sub_8006BC98
 #define sub_8006BC98(a1, a2, a3, a4) ((sint32)sf_whouse_call4(0x8006BC98u, 4u, (uint32)(a1), (uint32)(a2), (uint32)(a3), (uint32)(a4)))
 #endif
-#ifndef sub_8006D6E0
-#define sub_8006D6E0(first, second) ((uint32)sf_whouse_call4(0x8006D6E0u, 2u, (uint32)(first), (uint32)(second), 0u, 0u))
+#ifndef SysSoundQueueExciteSong
+#define SysSoundQueueExciteSong(first, second) ((uint32)sf_whouse_call4(0x8006D6E0u, 2u, (uint32)(first), (uint32)(second), 0u, 0u))
 #endif
 #ifndef sub_8006BE10
 #define sub_8006BE10(a1, a2) ((sint32)sf_whouse_call4(0x8006BE10u, 2u, (uint32)(a1), (uint32)(a2), 0u, 0u))
@@ -123,7 +123,7 @@ extern uint8 *gObjectives;
 /* Call boundary: MAIN inventory name. */
 #ifdef SF_PS1_MATCHING
 extern void sub_8006C620(sint32 object, sint32 a, sint32 b);
-extern void sub_80017BB0(void);
+extern void LevelReportMissionFailed(void);
 extern void ObjectDoMovieEx(void *movie, sint32 mode, sint32 a, sint32 b);
 extern void StringObjectiveObjectsRemaining2(void *text, sint32 a, sint32 b, void *format, sint32 c, sint32 d);
 #else
@@ -144,8 +144,8 @@ static __inline uint32 sf_whouse_b2_call8(uint32 target, uint32 argc, uint32 a, 
 #ifndef sub_8006C620
 #define sub_8006C620(object, a, b) ((void)sf_whouse_b2_call8(0x8006C620u, 3u, (uint32)(object), (uint32)(a), (uint32)(b), 0u, 0u, 0u, 0u, 0u))
 #endif
-#ifndef sub_80017BB0
-#define sub_80017BB0() ((void)sf_whouse_b2_call8(0x80017BB0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u))
+#ifndef LevelReportMissionFailed
+#define LevelReportMissionFailed() ((void)sf_whouse_b2_call8(0x80017BB0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u))
 #endif
 #ifndef ObjectDoMovieEx
 #define ObjectDoMovieEx(movie, mode, a, b) ((void)sf_whouse_b2_call8(0x8002A2A0u, 4u, (uint32)(uintptr_t)(movie), (uint32)(mode), (uint32)(a), (uint32)(b), 0u, 0u, 0u, 0u))

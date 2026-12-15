@@ -32,7 +32,7 @@ void sf_draft_missing_gte_800D2168_7(sint32 input1, sint32 input2, sint32 input3
 void sf_draft_missing_gte_800D2168_8(sint32 input1, sint32 input2);
 void sf_draft_missing_gte_800D2168_9(sint32 *output1, sint32 *output2, sint32 *output3, sint32 input4, sint32 input5);
 /* TODO Resolve external dependency signatures */
-uint32 sub_80087E74();
+uint32 CollisionGobjAddFakeFace();
 sint32 sub_800FDF94(uint32 header, sint16 bank, uint32 spu_base);
 sint32 sub_800FE3E4(uint32 source, uint16 bank);
 sint32 sub_800FE594(uint32 source, uint32 bytes, sint16 bank);
@@ -44,7 +44,7 @@ uint32 sub_80017DD4();
 uint32 sub_80017E18();
 uint32 sub_80080750();
 void sub_800C78C8(void);
-void sub_800D85A8(uint32 index);
+void EGSDeviceVibrateStopInterrupt(uint32 index);
 
 void sf_draft_missing_gte_800D5680_1(sint32 *output1, sint32 *output2, sint32 *output3);
 /* TODO Resolve external dependency signatures */

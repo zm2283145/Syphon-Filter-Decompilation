@@ -82,7 +82,7 @@ sint32 sf_Museum2ObjectiveCheck(void)
         sub_8006C620(0x34, 0, 1);
         return 1;
     }
-    sub_80017BB0();
+    LevelReportMissionFailed();
     return 0;
 }
 

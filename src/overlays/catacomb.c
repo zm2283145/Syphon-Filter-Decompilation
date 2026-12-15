@@ -107,7 +107,7 @@ sint32 CatacombObjectivesDone(void)
             }
         }
     }
-    sub_80017BB0();
+    LevelReportMissionFailed();
     return 0;
 }
 
@@ -226,8 +226,8 @@ void CatacombGuardReleased(sint16 index)
         sub_8003B020((sint32)(uintptr_t)CatacombGuardActivate);
         object = *(uint8 **)((uint8 *)SF_LEVEL_INVISIBLE_OBJECT(sf_catacomb_half_80116AAE) + 0x34);
         object[0x23] &= 0xFD;
-        sub_80017ED8(1, -1);
-        sub_80017ED8(2, -1);
+        LevelObjectiveAdd(1, -1);
+        LevelObjectiveAdd(2, -1);
         if (gObjectives)
             *(sint32 *)(gObjectives + 0x24) = (*(sint32 *)(gObjectives + 0x24) | 4) & ~1;
         LevelObjectiveComplete(0);
@@ -268,7 +268,7 @@ void CatacombPostDoorMessages(sint32 mode)
     } else {
         if (sf_catacomb_objectives_8011699C) {
             if (!(sf_catacomb_objectives_8011699C->flags_18 & 1))
-                sub_80017ED8(0, -1);
+                LevelObjectiveAdd(0, -1);
             sf_catacomb_objectives_8011699C->completed_10 |= 1;
             if (sf_catacomb_objectives_8011699C) {
                 sf_catacomb_objectives_8011699C->flags_18 |= 2;

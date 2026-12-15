@@ -25,7 +25,7 @@ void SubwayExitCallback(void);                    /* authored; SUBWAY 0x80148AC0
 void SysPlayXA(sint32 track, sint32 entity, sint32 force);
 void LevelObjectiveComplete(sint32 objective);
 void sub_8003B030(void);
-void sub_800CA750(void);
+void EGSDisplayFadeClear(void);
 void SysStatePop(void);
 void sub_80016568(void *window);
 sint16 sf_SubwayObjectiveResult(sint32 objective);
@@ -33,7 +33,7 @@ void sf_SubwayExitCallback(void);
 void sf_SysPlayXA(sint32 track, sint32 entity, sint32 force);
 void sf_LevelObjectiveComplete(sint32 objective);
 void sf_sub_8003B030(void);
-void sf_sub_800CA750(void);
+void sf_EGSDisplayFadeClear(void);
 void sf_SysStatePop(void);
 void sf_sub_80016568(uint32 window);
 #define SF_SUBWAY_EXIT_WINDOW_GUEST ((uint32)SubwayExitWindow)

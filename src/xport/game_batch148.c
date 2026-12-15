@@ -26,13 +26,13 @@ uint32 sub_8001D0AC(uint8 enabled, uint32 property, uint32 position, uint32 payl
     }
     sf_EGSFrameSetPosition(0x801191C8u, 0, (sint32)position);
     w_u32(0x801191A0u, 0x801191C8u);
-    result = (uint32)sf_sub_8001C780(10, (sint8)active, (sint32)sf_draft_guest_address(&local_flag), sf_draft_guest_address(&selected));
+    result = (uint32)sf_GameCameraRequestModeBit(10, (sint8)active, (sint32)sf_draft_guest_address(&local_flag), sf_draft_guest_address(&selected));
     if ((uint8)result == 1u)
-        sf_sub_8001B584((sint32)selected, active, (sint8)local_flag);
-    return (uint32)sf_sub_8001C838(10, (sint8)active);
+        sf_GameCameraApplyMode((sint32)selected, active, (sint8)local_flag);
+    return (uint32)sf_GameCameraRequestJoystickMode(10, (sint8)active);
 }
 
-uint32 sub_800CDBC8(uint32 primitive, sint32 depth)
+uint32 EGSDisplayFogPrimColor(uint32 primitive, sint32 depth)
 {
     uint32 configuration, minimum, maximum, width, remaining, result, product, red, green, blue;
     uint32 shift;
@@ -134,7 +134,7 @@ uint32 sub_8004D134(uint32 entity, uint32 output)
 
 
 
-void sub_8002E230(uint32 entity)
+void ObjectFireOn(uint32 entity)
 {
     uint32 flags, model, x, y, z, dx, dy, dz;
     sint32 axis_x, axis_y, axis_z, position[3];
@@ -159,10 +159,10 @@ void sub_8002E230(uint32 entity)
     position[1] = (sint32)(y - dy - 48u);
     position[2] = (sint32)(z - dz);
     sub_8004FD20(r_s16(entity + 2u), sf_draft_guest_address(position), 1024, 0);
-    sub_8002AF78((sint32)entity);
+    ObjectSmallFireSndStart((sint32)entity);
 }
 
-uint32 sub_8002E13C(uint32 entity)
+uint32 ObjectShowDamageFire(uint32 entity)
 {
     uint32 model, x, y, z, dx, dy, dz;
     sint32 axis_x, axis_y, axis_z, position[3];
@@ -281,7 +281,7 @@ uint32 sub_8005C470(uint32 entity)
     return 6u;
 }
 
-uint32 sub_80020A8C(uint32 kind, uint32 coordinates, uint32 payload)
+uint32 GameCameraAddRequest(uint32 kind, uint32 coordinates, uint32 payload)
 {
     uint32 slot = payload, index, first, second, third, fourth, node;
     FUNCTION_MARKER(0x80020A8Cu, "SCUS_942.40");
@@ -299,7 +299,7 @@ uint32 sub_80020A8C(uint32 kind, uint32 coordinates, uint32 payload)
             }
         }
     }
-    if (!slot || sub_800208F4(kind, coordinates, payload))
+    if (!slot || GameCameraFindRequest(kind, coordinates, payload))
         return 0u;
     w_u32(slot, kind);
     first = sf_character_event_read(coordinates, 4u);
@@ -321,13 +321,13 @@ uint32 sub_80020990(uint32 enabled, uint32 kind, uint32 coordinates, uint32 payl
     FUNCTION_MARKER(0x80020990u, "SCUS_942.40");
     if (sf_character_event_read(enabled, 1u))
     {
-        result = sub_80020A8C(kind, coordinates, payload);
+        result = GameCameraAddRequest(kind, coordinates, payload);
         if ((uint8)result)
             goto inserted;
         if (sf_character_event_read(enabled, 1u))
             return 0u;
     }
-    if (!(uint8)sub_80020B70(kind, coordinates, payload))
+    if (!(uint8)GameCameraRemoveRequest(kind, coordinates, payload))
         return 0u;
 inserted:
     if (!sf_character_event_read(enabled, 1u))
@@ -346,7 +346,7 @@ inserted:
     return 1u;
 }
 
-uint32 sub_8008BF10(sint32 index)
+uint32 PickupDeleteUseMsgSlot(sint32 index)
 {
     uint32 count, current = (uint32)index, source, destination, value, offset;
     FUNCTION_MARKER(0x8008BF10u, "SCUS_942.40");
@@ -404,7 +404,7 @@ uint32 sub_8008BBCC(void)
     return r_u16(SF_DRAFT_GP + 1804u);
 }
 
-uint32 sub_80030CC8(uint32 object)
+uint32 SniperCameraSetup(uint32 object)
 {
     uint32 first, second, third, fourth, target, source, transform, group;
     FUNCTION_MARKER(0x80030CC8u, "SCUS_942.40");
@@ -442,7 +442,7 @@ uint32 sub_80030CC8(uint32 object)
     return 1u;
 }
 
-sint32 sub_80029FD4(uint32 queue, sint32 channel, sint32 unused, uint32 entity)
+sint32 ObjectAmbientSndRemove(uint32 queue, sint32 channel, sint32 unused, uint32 entity)
 {
     uint32 count, index = 0u, scan, source, destination, value;
     sint32 identity;
@@ -483,7 +483,7 @@ sint32 sub_80029FD4(uint32 queue, sint32 channel, sint32 unused, uint32 entity)
     return 0;
 }
 
-sint32 sub_80088EFC(uint32 first, uint32 second)
+sint32 FriendlyApproxDistance3D(uint32 first, uint32 second)
 {
     uint32 left, right, x, y, z, temporary, sum;
     FUNCTION_MARKER(0x80088EFCu, "SCUS_942.40");
@@ -663,7 +663,7 @@ uint32 sub_80088E58(uint32 unused, uint32 owner, uint32 bounds, uint8 force)
     return result;
 }
 
-uint32 sub_80056698(sint32 entity)
+uint32 NPCPlayNextQuipXA(sint32 entity)
 {
     uint32 table, object, state, result, cursor;
     sint32 animation;
@@ -685,7 +685,7 @@ uint32 sub_80056698(sint32 entity)
     return result;
 }
 
-uint32 sub_8008B5BC(sint16 item)
+uint32 UseMsgGetItemText(sint16 item)
 {
     uint32 name, flag, suffix, format;
     FUNCTION_MARKER(0x8008B5BCu, "SCUS_942.40");
@@ -706,19 +706,19 @@ sint32 sub_8001CDAC(uint8 enabled, uint32 entity, uint32 other, uint8 flag)
 {
     uint32 payload;
     FUNCTION_MARKER(0x8001CDACu, "SCUS_942.40");
-    if ((uint8)sf_sub_8001C780(5, (sint8)enabled, (sint32)sf_draft_guest_address(&flag), sf_draft_guest_address(&payload)) == 1u)
+    if ((uint8)sf_GameCameraRequestModeBit(5, (sint8)enabled, (sint32)sf_draft_guest_address(&flag), sf_draft_guest_address(&payload)) == 1u)
     {
         if (entity)
             w_u32(0x80119194u, entity);
         if (other)
             w_u32(0x80119198u, other);
-        sf_sub_8001B584((sint32)payload, enabled, (sint8)flag);
+        sf_GameCameraApplyMode((sint32)payload, enabled, (sint8)flag);
     }
-    sf_sub_8001C838(5, (sint8)enabled);
+    sf_GameCameraRequestJoystickMode(5, (sint8)enabled);
     return 1;
 }
 
-uint32 sub_80044870(void)
+uint32 InterfaceUpdateScopeFlicker(void)
 {
     sint32 count, random;
     uint32 mode, result;
@@ -746,13 +746,13 @@ sint32 sf_GameCameraSetModeHead(uint8 enabled, uint32 context, uint8 mode)
 {
     uint32 payload;
     FUNCTION_MARKER(0x8001CEF0u, "SCUS_942.40");
-    if ((uint8)sf_sub_8001C780(7, (sint8)enabled, (sint32)sf_draft_guest_address(&mode), sf_draft_guest_address(&payload)) == 1u)
+    if ((uint8)sf_GameCameraRequestModeBit(7, (sint8)enabled, (sint32)sf_draft_guest_address(&mode), sf_draft_guest_address(&payload)) == 1u)
     {
         if (context)
             w_u32(0x80119194u, context);
-        sf_sub_8001B584((sint32)payload, enabled, (sint8)mode);
+        sf_GameCameraApplyMode((sint32)payload, enabled, (sint8)mode);
     }
-    sf_sub_8001C838(7, (sint8)enabled);
+    sf_GameCameraRequestJoystickMode(7, (sint8)enabled);
     return 1;
 }
 
@@ -760,13 +760,13 @@ sint32 sf_GameCameraSetModeStrafe(uint8 enabled, uint32 context, uint8 mode)
 {
     uint32 payload;
     FUNCTION_MARKER(0x8001CF84u, "SCUS_942.40");
-    if ((uint8)sf_sub_8001C780(8, (sint8)enabled, (sint32)sf_draft_guest_address(&mode), sf_draft_guest_address(&payload)) == 1u)
+    if ((uint8)sf_GameCameraRequestModeBit(8, (sint8)enabled, (sint32)sf_draft_guest_address(&mode), sf_draft_guest_address(&payload)) == 1u)
     {
         if (context)
             w_u32(0x80119194u, context);
-        sf_sub_8001B584((sint32)payload, enabled, (sint8)mode);
+        sf_GameCameraApplyMode((sint32)payload, enabled, (sint8)mode);
     }
-    sf_sub_8001C838(8, (sint8)enabled);
+    sf_GameCameraRequestJoystickMode(8, (sint8)enabled);
     return 1;
 }
 
@@ -824,7 +824,7 @@ sint32 sub_80048A70(sint32 object)
     return 1;
 }
 
-uint32 sub_800208F4(uint32 kind, uint32 coordinates, uint32 payload)
+uint32 GameCameraFindRequest(uint32 kind, uint32 coordinates, uint32 payload)
 {
     uint32 node, object, left, right;
     FUNCTION_MARKER(0x800208F4u, "SCUS_942.40");
@@ -901,7 +901,7 @@ uint32 sub_8005C96C(sint32 owner, sint32 index)
     return sf_draft_call(target, 1u, &argument);
 }
 
-sint32 sub_80084620(sint32 first)
+sint32 TextDeleteWindowLines(sint32 first)
 {
     uint32 index, packet, ordering;
     FUNCTION_MARKER(0x80084620u, "SCUS_942.40");
@@ -938,7 +938,7 @@ sint32 sub_800E2274(uint32 vector, uint32 matrix, uint32 output)
     return 0;
 }
 
-uint32 sub_80086540(uint16 item, uint32 delay)
+uint32 TextExtendStringExpiry(uint16 item, uint32 delay)
 {
     uint32 object, clock, deadline, sum;
     FUNCTION_MARKER(0x80086540u, "SCUS_942.40");
@@ -951,12 +951,12 @@ uint32 sub_80086540(uint16 item, uint32 delay)
     if (sum >= deadline)
     {
         w_u32(object + 8u, sum < clock ? 0xFFFFFFFFu : sum);
-        sub_800834D8();
+        TextExpirePersistentStrings();
     }
     return r_u32(object + 8u);
 }
 
-void sub_80082E40(void)
+void StreamWaitVramSwap(void)
 {
     uint32 blocked, node, descriptor;
     FUNCTION_MARKER(0x80082E40u, "SCUS_942.40");
@@ -1001,7 +1001,7 @@ sint32 sub_80084B58(uint32 record)
     return 1;
 }
 
-sint32 sub_8004D044(void)
+sint32 ParticleTaserRandomizeColor(void)
 {
     uint32 index, object, identity, random;
     FUNCTION_MARKER(0x8004D044u, "SCUS_942.40");
@@ -1041,7 +1041,7 @@ uint32 sf_iDestroyDirectionSprites(void)
     return result;
 }
 
-sint32 sub_800454C4(uint32 index)
+sint32 WeaponIsFull(uint32 index)
 {
     uint32 count, flags, counters, first, second;
     FUNCTION_MARKER(0x800454C4u, "SCUS_942.40");
@@ -1205,7 +1205,7 @@ uint32 sf_EGSDisplayPointSourceOff(uint32 slot)
     return 1u;
 }
 
-sint32 sub_8002E344(uint32 object)
+sint32 ObjectFireOff(uint32 object)
 {
     uint32 flags, result, identity;
     FUNCTION_MARKER(0x8002E344u, "SCUS_942.40");
@@ -1216,18 +1216,18 @@ sint32 sub_8002E344(uint32 object)
         identity = (uint32)(sint32)r_s16(object + 2u);
         w_u8(object, (uint8)result);
         sf_ParticleFireHide((sint16)identity);
-        result = (uint32)sub_8002AFB4((sint32)object);
+        result = (uint32)ObjectSmallFireSndStop((sint32)object);
     }
     return (sint32)result;
 }
 
 /* sf_NPCPathDeltaToAction moved to s/npc.c. */
 
-sint32 sub_80020B70(uint32 first, uint32 second, uint32 third)
+sint32 GameCameraRemoveRequest(uint32 first, uint32 second, uint32 third)
 {
     uint32 node;
     FUNCTION_MARKER(0x80020B70u, "SCUS_942.40");
-    node = sub_800208F4(first, second, third);
+    node = GameCameraFindRequest(first, second, third);
     if (!node)
         return 0;
     sf_EGSListRemove(0x80119398u, node);
@@ -1237,7 +1237,7 @@ sint32 sub_80020B70(uint32 first, uint32 second, uint32 third)
 
 /* Verified canonical sf_EGSCollideGetUntransformedBox is retained in recovered/main_b_guest.c. */
 
-uint32 sub_8002062C(uint32 output)
+uint32 GameCameraGetLeadDistance(uint32 output)
 {
     uint32 mode, table, index, objects, result;
     FUNCTION_MARKER(0x8002062Cu, "SCUS_942.40");
@@ -1250,7 +1250,7 @@ uint32 sub_8002062C(uint32 output)
     return result;
 }
 
-sint32 sub_80052448(sint32 value)
+sint32 ParticleRangeMask(sint32 value)
 {
     uint32 magnitude = (uint32)value;
     FUNCTION_MARKER(0x80052448u, "SCUS_942.40");
@@ -1297,7 +1297,7 @@ sint32 sub_80029F34(sint32 channel, uint32 object)
     return (sint32)result;
 }
 
-sint32 sub_8002EAF8(uint32 entity)
+sint32 ObjectUprightFrameMatrix(uint32 entity)
 {
     uint32 matrix;
     FUNCTION_MARKER(0x8002EAF8u, "SCUS_942.40");
@@ -1323,7 +1323,7 @@ sint32 sf_AddFaceToFaceList(uint32 object, uint32 node)
     return 1;
 }
 
-sint32 sub_8002F598(void)
+sint32 ObjectAimModeGetHighest(void)
 {
     uint32 flags;
     sint32 index = 2;
@@ -1338,11 +1338,11 @@ sint32 sub_8002F598(void)
     return index;
 }
 
-uint32 sub_800329A4(sint32 object)
+uint32 TargetPickOrKeepCurrent(sint32 object)
 {
     sint32 result;
     FUNCTION_MARKER(0x800329A4u, "SCUS_942.40");
-    result = sub_80032340(object);
+    result = TargetPickForGobj(object);
     if (result == -1)
         result = r_s16(r_u32((uint32)object + 20u));
     return (uint32)result;
@@ -1390,13 +1390,13 @@ uint32 sub_80017EA4(void)
     return sf_draft_call(0x8008BCACu, 1u, &queue);
 }
 
-sint32 sub_8002AFB4(sint32 entity)
+sint32 ObjectSmallFireSndStop(sint32 entity)
 {
     uint32 result;
     FUNCTION_MARKER(0x8002AFB4u, "SCUS_942.40");
     result = r_u8(0x8011692Cu);
     if (!result)
-        result = (uint32)sub_80029FD4(0x8010B694u, 2, 29, (uint32)entity);
+        result = (uint32)ObjectAmbientSndRemove(0x8010B694u, 2, 29, (uint32)entity);
     return (sint32)result;
 }
 
@@ -1462,7 +1462,7 @@ void sf_JoystickDeactivateMenu(sint8 value)
     SF_UPSTREAM_W8(SF_UPSTREAM_JOYSTICK_MENU_STATE_ADDR, (uint8)value);
 }
 
-void sub_800D85A8(uint32 index)
+void EGSDeviceVibrateStopInterrupt(uint32 index)
 {
     FUNCTION_MARKER(0x800D85A8u, "SCUS_942.40");
     w_u8(0x80116888u + index, 0u);
@@ -1478,13 +1478,13 @@ void sf_JoystickDirInputDeactivate(uint32 value, sint8 flag)
 uint32 sub_8008A3BC(sint32 owner, uint32 state)
 {
     FUNCTION_MARKER(0x8008A3BCu, "SCUS_942.40");
-    return (uint32)sub_80089684(owner, state, state + 216u);
+    return (uint32)FriendlyGobjSelectGroupEdge(owner, state, state + 216u);
 }
 
 uint32 sub_8008A3FC(sint32 owner, uint32 state)
 {
     FUNCTION_MARKER(0x8008A3FCu, "SCUS_942.40");
-    return (uint32)sub_80089684(owner, state, state + 432u);
+    return (uint32)FriendlyGobjSelectGroupEdge(owner, state, state + 432u);
 }
 
 void sub_8004D114(uint32 unused, sint32 value)

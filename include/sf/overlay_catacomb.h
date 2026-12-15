@@ -95,7 +95,7 @@ static __inline uint32 sf_catacomb_call8(uint32 target, uint32 argc, uint32 a, u
 /* Call boundaries: MAIN inventory names. */
 #ifdef SF_PS1_MATCHING
 extern void sub_8006C620(sint32 a, uint8 *object, sint32 c);
-extern void sub_80017BB0(void);
+extern void LevelReportMissionFailed(void);
 #else
 uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
 static __inline uint32 sf_catacomb_b3_call8(uint32 target, uint32 argc, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f, uint32 g, uint32 h)
@@ -114,8 +114,8 @@ static __inline uint32 sf_catacomb_b3_call8(uint32 target, uint32 argc, uint32 a
 #ifndef sub_8006C620
 #define sub_8006C620(a, object, c) ((void)sf_catacomb_b3_call8(0x8006C620u, 3u, (uint32)(a), (uint32)(uintptr_t)(object), (uint32)(c), 0u, 0u, 0u, 0u, 0u))
 #endif
-#ifndef sub_80017BB0
-#define sub_80017BB0() ((void)sf_catacomb_b3_call8(0x80017BB0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u))
+#ifndef LevelReportMissionFailed
+#define LevelReportMissionFailed() ((void)sf_catacomb_b3_call8(0x80017BB0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u))
 #endif
 #endif
 
@@ -306,11 +306,11 @@ extern sint32 sf_catacomb_word_80116AB0;
 #endif
 #endif
 
-/* Call boundaries: prototype SIPHON.MAP LevelObjectiveComplete; sub_80082044/sub_8002CFAC/sub_80017ED8 have no MAP counterpart. */
+/* Call boundaries: prototype SIPHON.MAP LevelObjectiveComplete; sub_80082044/sub_8002CFAC/LevelObjectiveAdd have no MAP counterpart. */
 #ifdef SF_PS1_MATCHING
 extern sint32 sub_80082044(void *name);
 extern void sub_8002CFAC(sint16 a, sint32 b);
-extern void sub_80017ED8(sint32 a, sint32 b);
+extern void LevelObjectiveAdd(sint32 a, sint32 b);
 extern void LevelObjectiveComplete(sint32 objective);
 #else
 uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
@@ -333,8 +333,8 @@ static __inline uint32 sf_catacomb_b7_call8(uint32 target, uint32 argc, uint32 a
 #ifndef sub_8002CFAC
 #define sub_8002CFAC(a, b) ((void)sf_catacomb_b7_call8(0x8002CFACu, 2u, (uint32)(a), (uint32)(b), 0u, 0u, 0u, 0u, 0u, 0u))
 #endif
-#ifndef sub_80017ED8
-#define sub_80017ED8(a, b) ((void)sf_catacomb_b7_call8(0x80017ED8u, 2u, (uint32)(a), (uint32)(b), 0u, 0u, 0u, 0u, 0u, 0u))
+#ifndef LevelObjectiveAdd
+#define LevelObjectiveAdd(a, b) ((void)sf_catacomb_b7_call8(0x80017ED8u, 2u, (uint32)(a), (uint32)(b), 0u, 0u, 0u, 0u, 0u, 0u))
 #endif
 #ifndef LevelObjectiveComplete
 #define LevelObjectiveComplete(objective) ((void)sf_catacomb_b7_call8(0x80017C24u, 1u, (uint32)(objective), 0u, 0u, 0u, 0u, 0u, 0u, 0u))

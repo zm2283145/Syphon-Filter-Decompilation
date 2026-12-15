@@ -55,12 +55,12 @@ typedef struct SfJoyControllerView {
     extern int32_t gJoyMap[9];
     extern int32_t D_8010BF48[];
     extern int32_t D_8010BFB8[];
-    extern void sub_8003477C(void);
-    extern void sub_80034810(void);
-    extern void sub_80034870(void);
-    extern void sub_800348D0(void);
-    extern void sub_80034964(void);
-    extern void sub_800349F8(void);
+    extern void JoystickLoadConfig0Defaults(void);
+    extern void JoystickCopyConfig0To1(void);
+    extern void JoystickCopyConfig0To3(void);
+    extern void JoystickLoadConfig2Defaults(void);
+    extern void JoystickLoadConfig6Defaults(void);
+    extern void JoystickCopyConfig0To7(void);
     extern int32_t GameSysJoystickSetMode(int32_t mode);
     SfJoyControllerView *ctl = &SfJoyController_8010BB3C;
     SfJoyMoveView *move;
@@ -73,12 +73,12 @@ typedef struct SfJoyControllerView {
     }
     ctl->initialized = 1;
     D_80115EB4 = -1;
-    sub_8003477C();
-    sub_80034810();
-    sub_80034870();
-    sub_800348D0();
-    sub_80034964();
-    sub_800349F8();
+    JoystickLoadConfig0Defaults();
+    JoystickCopyConfig0To1();
+    JoystickCopyConfig0To3();
+    JoystickLoadConfig2Defaults();
+    JoystickLoadConfig6Defaults();
+    JoystickCopyConfig0To7();
     GameSysJoystickSetMode(0);
     SfJoyController_8010BB3C.btns = mJoyBtnInfo;
     for (i = 0, btn = ctl->move.button; i < 9; i++) {
@@ -195,9 +195,9 @@ void GameSysJoystick(void)
     extern void SysStopMovie(void);
     extern void PlayerConfirmOrders(void);
     extern SfGjGobj *GameCameraGetPrimaryGobj_(void) __asm__("GameCameraGetPrimaryGobj");
-    extern void sub_80038AB4(SfGjController *joy, SfGjPad *pad);
-    extern void sub_80039410(SfGjController *joy);
-    extern void sub_800346D0(void);
+    extern void JoystickUpdateController(SfGjController *joy, SfGjPad *pad);
+    extern void JoystickUpdateWeaponSelect(SfGjController *joy);
+    extern void JoystickRequestBindingAction(void);
     extern void EGSDisplayQueueInterrupt_(void (*cb)(void), int32_t delay, void *arg) __asm__("EGSDisplayQueueInterrupt");
     extern void CASRequestAction_(int32_t id, int32_t action) __asm__("CASRequestAction");
     extern void SysStatePush(int32_t state);
@@ -273,7 +273,7 @@ void GameSysJoystick(void)
             SfJoyController_8010BB3C.prevButtons = buttons;
         }
     }
-    sub_80038AB4(&SfJoyController_8010BB3C, pad);
+    JoystickUpdateController(&SfJoyController_8010BB3C, pad);
     if (SfJoyController_8010BB3C.mode == 5 || SfJoyController_8010BB3C.deactivated) {
         return;
     }
@@ -297,7 +297,7 @@ void GameSysJoystick(void)
             if (btn->holdDelay == 0 || btn->holdCount >= btn->holdDelay) {
                 if (btn->relTicks != 0) {
                     btn->relTicks = btn->relTicks < 0 ? -btn->relTicks : btn->relTicks;
-                    EGSDisplayQueueInterrupt_(sub_800346D0, btn->relTicks, &SfJoyController_8010BB3C.btns[i]);
+                    EGSDisplayQueueInterrupt_(JoystickRequestBindingAction, btn->relTicks, &SfJoyController_8010BB3C.btns[i]);
                 } else {
                     CASRequestAction_(gobj->id, btn->releaseAction);
                 }
@@ -306,7 +306,7 @@ void GameSysJoystick(void)
         }
     }
     if (SfJoyController_8010BB3C.mode == 6) {
-        sub_80039410(&SfJoyController_8010BB3C);
+        JoystickUpdateWeaponSelect(&SfJoyController_8010BB3C);
     }
     if (SfJoyController_8010BB3C.mode != 5) {
         if (((SF_BIT_ARRAY_TEST(&buttons, 11) && !SF_BIT_ARRAY_TEST(&SfJoyController_8010BB3C.prevButtons, 11) && !gSniperMode)
@@ -425,9 +425,9 @@ int32_t JoystickGobjIsInPureStrafe(uint8_t *gobj)
 #pragma warning(disable: 4244) /* narrowing stores mirror the original byte and halfword writes */
 #endif
 
-/* 0x800355EC: sub_800355EC (prototype MAP name JoystickGobjIsInPureNonRollingStrafe, paired by opcode shape; UnfilteredSyphon joystick.c). True when JoystickGobjIsInPureStrafe holds and the CAS state is not 9 (roll). JoystickGobjIsInPureStrafe is declared with the prototype's byte return, as retail masks the result. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+/* 0x800355EC: JoystickGobjIsInPureNonRollingStrafe (prototype MAP name JoystickGobjIsInPureNonRollingStrafe, paired by opcode shape; UnfilteredSyphon joystick.c). True when JoystickGobjIsInPureStrafe holds and the CAS state is not 9 (roll). JoystickGobjIsInPureStrafe is declared with the prototype's byte return, as retail masks the result. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-uint8_t sub_800355EC(uint8_t *gobj)
+uint8_t JoystickGobjIsInPureNonRollingStrafe(uint8_t *gobj)
 {
     typedef struct SfNrCas {
         uint8_t pad00[8];
@@ -461,9 +461,9 @@ BOOL JoystickGobjIsInFullRetreat(sint32 a1)
 
 
 /* SF1 unit: claude_main_r5 part 8 of 17 */
-/* 0x8003566C: sub_8003566C (prototype MAP name JoystickGobjIsInFastWalkBack; UnfilteredSyphon joystick.c). True for the joystick-controlled object in CAS state 1 while JoystickGobjIsInFullRetreat holds; retail drops the prototype's walk-key test. JoystickGobjIsInFullRetreat is called through an alias declared with the prototype's byte return (retail masks the result; the header declares an int). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+/* 0x8003566C: JoystickGobjIsInFastWalkBack (prototype MAP name JoystickGobjIsInFastWalkBack; UnfilteredSyphon joystick.c). True for the joystick-controlled object in CAS state 1 while JoystickGobjIsInFullRetreat holds; retail drops the prototype's walk-key test. JoystickGobjIsInFullRetreat is called through an alias declared with the prototype's byte return (retail masks the result; the header declares an int). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-uint8_t sub_8003566C(uint8_t *gobjPtr)
+uint8_t JoystickGobjIsInFastWalkBack(uint8_t *gobjPtr)
 {
     typedef struct SfJfCas {
         uint8_t pad00[8];
@@ -487,9 +487,9 @@ uint8_t sub_8003566C(uint8_t *gobjPtr)
 }
 #endif
 
-/* 0x800356CC: sub_800356CC (prototype MAP name JoystickGobjShouldCollideWithEdges; UnfilteredSyphon joystick.c; SF2/SF3 twins on claude/sf2- and sf3-match-main). For the joystick-controlled object in CAS states 4/10/12/2 or with CAS flags 0x1000/0x8000: no edge collision while fast-walking back (sub_8003566C), while movement flag 0x100 is set with vertical velocity above -94662, with flag 0x80000, or in CAS states 9 and 6. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+/* 0x800356CC: JoystickGobjShouldCollideWithEdges (prototype MAP name JoystickGobjShouldCollideWithEdges; UnfilteredSyphon joystick.c; SF2/SF3 twins on claude/sf2- and sf3-match-main). For the joystick-controlled object in CAS states 4/10/12/2 or with CAS flags 0x1000/0x8000: no edge collision while fast-walking back (JoystickGobjIsInFastWalkBack), while movement flag 0x100 is set with vertical velocity above -94662, with flag 0x80000, or in CAS states 9 and 6. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-uint8_t sub_800356CC(uint8_t *gobjPtr)
+uint8_t JoystickGobjShouldCollideWithEdges(uint8_t *gobjPtr)
 {
     typedef struct SfJeCas {
         uint32_t flags;
@@ -510,7 +510,7 @@ uint8_t sub_800356CC(uint8_t *gobjPtr)
         SfJeCas *cas;
     } SfJeGobj;
     extern int32_t gCASJoystickGobjID;
-    extern uint8_t sub_8003566C(uint8_t *gobj);
+    extern uint8_t JoystickGobjIsInFastWalkBack(uint8_t *gobj);
 #define gobj ((SfJeGobj *)gobjPtr)
     SfJeMove *move;
     uint8_t state;
@@ -524,7 +524,7 @@ uint8_t sub_800356CC(uint8_t *gobjPtr)
         state != 12 && state != 2) {
         return 0;
     }
-    if (sub_8003566C(gobjPtr)) {
+    if (JoystickGobjIsInFastWalkBack(gobjPtr)) {
         return 0;
     }
     move = gobj->move;
@@ -544,9 +544,9 @@ uint8_t sub_800356CC(uint8_t *gobjPtr)
 }
 #endif
 
-/* 0x800357CC: sub_800357CC (prototype static function at 0x8003642C, UnfilteredSyphon joystick.c func_8003642C, paired by content). Updates a two-button input: samples both bits of the pad bit array (address may be unaligned) while SfWeaponSelectHoldCount is negative, otherwise clears them, and sets the state to 1 (first pressed), 2 (second pressed) or 0. The bit test is the prototype's JoyTestBit inline, written as a statement-expression macro. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+/* 0x800357CC: JoystickUpdateButtonPair (prototype static function at 0x8003642C, UnfilteredSyphon joystick.c func_8003642C, paired by content). Updates a two-button input: samples both bits of the pad bit array (address may be unaligned) while SfWeaponSelectHoldCount is negative, otherwise clears them, and sets the state to 1 (first pressed), 2 (second pressed) or 0. The bit test is the prototype's JoyTestBit inline, written as a statement-expression macro. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-void sub_800357CC(uint8_t *inputPtr, uint32_t *pad)
+void JoystickUpdateButtonPair(uint8_t *inputPtr, uint32_t *pad)
 {
     typedef struct SfJiInput {
         uint8_t pad00[21];
@@ -608,9 +608,9 @@ void sub_800357CC(uint8_t *inputPtr, uint32_t *pad)
 
 
 /* SF1 unit: demo_map_matches part 139 of 270 */
-/* 0x800358DC: sub_800358DC (authored name; the prototype counterpart func_80036520 (joystick.c) is unnamed in the prototype SIPHON.MAP). Converts a stick vector to an XZ direction: analog input gets a dead zone below 56, normalisation at 127 and linear scaling in between; digital input yields 8-way unit components (2896 on diagonals, 4096 otherwise). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x800358DC: JoystickStickToDirection (authored name; the prototype counterpart func_80036520 (joystick.c) is unnamed in the prototype SIPHON.MAP). Converts a stick vector to an XZ direction: analog input gets a dead zone below 56, normalisation at 127 and linear scaling in between; digital input yields 8-way unit components (2896 on diagonals, 4096 otherwise). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_800358DC(void *stick, uint8_t analog, void *direction)
+void JoystickStickToDirection(void *stick, uint8_t analog, void *direction)
 {
     typedef struct SfJsV4 { int32_t x, y, z, pad; } SfJsV4;
     extern void sfJsModulus(SfJsV4 *v, int32_t *len) __asm__("EGSMath_VectorModulus");
@@ -652,9 +652,9 @@ void sub_800358DC(void *stick, uint8_t analog, void *direction)
 
 
 /* SF1 unit: demo_map_matches part 86 of 270 */
-/* 0x80035B24: sub_80035B24 (authored name; counterpart unnamed in both MAPs). Per-tick update of a four-slot input record (28-byte slots at +96): re-tests the pending flag at +368 against the three slot words, clears all slot words and the word at +24 when JoystickIsDirInputDeactivated reports directional input deactivated, and counts the timer at +364 down to zero. Reconstructed from the US retail executable. */
+/* 0x80035B24: JoystickUpdateDirSlots (authored name; counterpart unnamed in both MAPs). Per-tick update of a four-slot input record (28-byte slots at +96): re-tests the pending flag at +368 against the three slot words, clears all slot words and the word at +24 when JoystickIsDirInputDeactivated reports directional input deactivated, and counts the timer at +364 down to zero. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-void sub_80035B24(uint8_t *obj)
+void JoystickUpdateDirSlots(uint8_t *obj)
 {
     typedef struct Slot {
         int32_t pad0[2];
@@ -693,9 +693,9 @@ void sub_80035B24(uint8_t *obj)
 
 
 /* SF1 unit: demo_map_matches part 111 of 270 */
-/* 0x80035C04: sub_80035C04 (authored name; counterpart is an unnamed static joystick helper in the prototype (UnfilteredSyphon joystick.c func_80036848)). Reloads the four joystick direction slots from the default set selected by the camera mode (GameCameraGetMode): each slot's two words are refreshed from the defaults unless bit 5 of the word is set. The bit test is the prototype's JoyTestBit inline, written as a statement-expression macro. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80035C04: JoystickReloadDirDefaults (authored name; counterpart is an unnamed static joystick helper in the prototype (UnfilteredSyphon joystick.c func_80036848)). Reloads the four joystick direction slots from the default set selected by the camera mode (GameCameraGetMode): each slot's two words are refreshed from the defaults unless bit 5 of the word is set. The bit test is the prototype's JoyTestBit inline, written as a statement-expression macro. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_80035C04(uint8_t *joyPtr)
+void JoystickReloadDirDefaults(uint8_t *joyPtr)
 {
     typedef struct { int32_t keep0; int32_t keep1; int32_t pad08[4]; int32_t type; } SfJoyDirSlot;
     typedef struct { int32_t value0; int32_t value1; } SfJoyDirDefault;
@@ -759,7 +759,7 @@ void sub_80035C04(uint8_t *joyPtr)
 /* 0x80035D58: update joystick mode. FORCED: offset_arithmetic and a
  * shaping_local hold the object record address across the empty asm_barrier.
  * Retail clears bit 5 on the stack copies but tests the original buttons. */
-void sub_80035D58(void *arg)
+void JoystickUpdateInputState(void *arg)
 {
     typedef struct SfJmMode { uint8_t pad00[8]; uint8_t mode; } SfJmMode;
     typedef struct SfJmGobj { uint8_t pad00[16]; SfJmMode *cas; } SfJmGobj;
@@ -845,9 +845,9 @@ void sub_80035F44(uint8_t *camera)
 
 
 /* SF1 unit: demo_map_matches part 142 of 270 */
-/* 0x80035F4C: sub_80035F4C (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_800369AC (joystick.c) is unnamed in the prototype SIPHON.MAP). Joystick local/world vector transform: builds a yaw-only basis from the camera frame matrix (choosing the X or Z axis by tilt) and transforms a vector from camera-local to world space or back, returning zero for a zero XZ input. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80035F4C: JoystickTransformCameraVector (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_800369AC (joystick.c) is unnamed in the prototype SIPHON.MAP). Joystick local/world vector transform: builds a yaw-only basis from the camera frame matrix (choosing the X or Z axis by tilt) and transforms a vector from camera-local to world space or back, returning zero for a zero XZ input. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_80035F4C(SfTransformVector4 *local, SfTransformVector4 *world, uint8_t toWorld)
+void JoystickTransformCameraVector(SfTransformVector4 *local, SfTransformVector4 *world, uint8_t toWorld)
 {
     typedef struct SfJsVec { int32_t vx, vy, vz, pad; } SfJsVec;
     typedef struct SfJsMatrix { int16_t m[3][3]; int32_t t[3]; } SfJsMatrix;
@@ -926,9 +926,9 @@ void sub_80035F4C(SfTransformVector4 *local, SfTransformVector4 *world, uint8_t 
 
 
 /* SF1 unit: demo_map_matches part 178 of 270 */
-/* 0x800362C4: sub_800362C4 (prototype counterpart func_80036D24 (joystick.c), unnamed in both MAPs). Joystick movement step for the CAS joystick object: inlines the next-angle step (rounded rotation deltas added to the current rotation, wrapped to +/-2048) and the angle-to-matrix conversion to get the facing vector; with direction input disabled registers a zero movement of type 5. Otherwise maps the stick vector to world space through sub_80035F4C, handles the look modes (3, or 4 without input) by zeroing movement for types 5, 8 and 9 or steering from the animation frame, and then picks movement type 5, 6 or 7 from camera mode 8, the collision mode, the CAS action, the facing dot product, the first-person camera window and the aim-state transitions, demoting to 5 on edge flag 8. Registers the movement, requests CAS action 4, stores speed and input and updates the run counter. Returns 1, or 0 without a runtime object, movement or controller. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x800362C4: JoystickUpdateMovement (prototype counterpart func_80036D24 (joystick.c), unnamed in both MAPs). Joystick movement step for the CAS joystick object: inlines the next-angle step (rounded rotation deltas added to the current rotation, wrapped to +/-2048) and the angle-to-matrix conversion to get the facing vector; with direction input disabled registers a zero movement of type 5. Otherwise maps the stick vector to world space through JoystickTransformCameraVector, handles the look modes (3, or 4 without input) by zeroing movement for types 5, 8 and 9 or steering from the animation frame, and then picks movement type 5, 6 or 7 from camera mode 8, the collision mode, the CAS action, the facing dot product, the first-person camera window and the aim-state transitions, demoting to 5 on edge flag 8. Registers the movement, requests CAS action 4, stores speed and input and updates the run counter. Returns 1, or 0 without a runtime object, movement or controller. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_800362C4(void *joyArg)
+int32_t JoystickUpdateMovement(void *joyArg)
 {
     typedef struct SfJtVec { int32_t x, y, z, w; } SfJtVec;
     typedef struct SfJtRot { int16_t x, y, z, w; } SfJtRot;
@@ -949,7 +949,7 @@ int32_t sub_800362C4(void *joyArg)
     extern uint8_t sfJtCamMode(int32_t mode) __asm__("GameCameraCheckMode");
     extern uint8_t sfJtNoDir(void) __asm__("JoystickIsDirInputDeactivated");
     extern int32_t sfJtRegister(SfJtObj *gobj, SfJtVec *world, int32_t type) __asm__("MovementGobjRegisterCharacterMovement");
-    extern void sub_80035F4C(SfJtVec *in, SfJtVec *out, int32_t mode);
+    extern void JoystickTransformCameraVector(SfJtVec *in, SfJtVec *out, int32_t mode);
 #define joy ((SfJtJoy *)joyArg)
 #define SF_FIX_INT(v) ((v) >= 0 ? (v) >> 12 : -(-(v) >> 12))
 #define SF_WRAP(a) if ((a) > 2048) (a) -= 4096; else if ((a) < -2048) (a) += 4096
@@ -1020,7 +1020,7 @@ int32_t sub_800362C4(void *joyArg)
     }
     local = stick->unit;
     if (stick->unit.x != 0 || stick->unit.y != 0 || stick->unit.z != 0) {
-        sub_80035F4C(&stick->unit, &world, 1);
+        JoystickTransformCameraVector(&stick->unit, &world, 1);
         speed = stick->len;
     } else {
         speed = 0;
@@ -1043,7 +1043,7 @@ int32_t sub_800362C4(void *joyArg)
             world.y = gobj->anim->mat->m[1][2];
             world.z = gobj->anim->mat->m[2][2];
             world.y = -world.y;
-            sub_80035F4C(&local, &world, 0);
+            JoystickTransformCameraVector(&local, &world, 0);
         }
         kind = type;
     } else if (sfJtCamMode(8)) {
@@ -1115,7 +1115,7 @@ int32_t sub_800362C4(void *joyArg)
  * speed spill and folded state test. block_barrier separates the first two
  * mode flags. offset_arithmetic uses the retail stick and camera access views.
  * spelled_arithmetic keeps signed fixed-point truncation and wrap explicit. */
-int32_t sub_80036A1C(void *controller)
+int32_t JoystickUpdateLook(void *controller)
 {
     typedef struct {
         int32_t word[4];
@@ -1160,7 +1160,7 @@ int32_t sub_80036A1C(void *controller)
     int adjusted;
     int lateral;
     /* Only X, Y and Z are fields. CameraAccessMoveInfo(3, 6, 1) consumes
-     * three words through sub_800195D8, with X and Y enabled here.
+     * three words through CameraMoveAddAngle, with X and Y enabled here.
      * The 16-byte PS1 copy includes padding, never a fourth input. */
     typedef struct {
         int32_t axis[3];
@@ -1694,9 +1694,9 @@ int32_t sub_80036A1C(void *controller)
 
 
 /* SF1 unit: claude_main_r15_forced part 2 of 3 */
-/* 0x80038098: sub_80038098 (counterpart of the prototype joystick.c func_80038720, static, no MAP name; inventory name kept). Aim-stick state machine: retail keeps the 'still' test (type 5 or 8/9) but no longer uses it (both stick limits are +-0x0A49), tests only camera mode 0 and the CAS action 1/2, steps the turn counter while it stays above -3.0 (double compare) and falls back to state 1 instead of the CAS-flag / state-3 branches. FORCED (1 construct, asm_barrier): an empty asm statement uses 'still' so the dead test survives as in retail (without it gcc deletes the test and the type load: 492 B, 29/134). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/joystick.c, used with the author's permission) as orientation. PS1-only. */
+/* 0x80038098: JoystickUpdateAimState (counterpart of the prototype joystick.c func_80038720, static, no MAP name; inventory name kept). Aim-stick state machine: retail keeps the 'still' test (type 5 or 8/9) but no longer uses it (both stick limits are +-0x0A49), tests only camera mode 0 and the CAS action 1/2, steps the turn counter while it stays above -3.0 (double compare) and falls back to state 1 instead of the CAS-flag / state-3 branches. FORCED (1 construct, asm_barrier): an empty asm statement uses 'still' so the dead test survives as in retail (without it gcc deletes the test and the type load: 492 B, 29/134). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/joystick.c, used with the author's permission) as orientation. PS1-only. */
 #ifdef SF_PS1_MATCHING
-void sub_80038098(void *joystick)
+void JoystickUpdateAimState(void *joystick)
 {
     typedef struct SfJaVec { int32_t vx, vy, vz, pad; } SfJaVec;
     typedef struct SfJaStick { SfJaVec dir; SfJaVec unit; uint8_t pad20[20]; int32_t turn; uint8_t pad38[4]; } SfJaStick;
@@ -1771,9 +1771,9 @@ out:
 
 
 /* SF1 unit: claude_main_r16_forced part 3 of 3 */
-/* 0x800382B0: sub_800382B0 (prototype joystick.c func_800389E0, joystick facing control for the CAS joystick gobj). Builds the camera forward and right vectors from the camera yaw, cancels actions 5/7 while any stick is deflected, then picks the turn direction: clear, keep, face forward, follow the velocity, or strafe left/right per the side mode, with the strafe turn type 8/9 set from the strafe stick in the first-person camera; aim state 3 forces action 7 and forward facing, aim state >= 2 halves the default camera distance. FORCED (3 constructs): register_hint x2 (joy in $19, move in $20; natural best 482/513 local/proto/cand/r16d03.c) and shaping_local (the JoyGobjIsStill split into SfJpTurnIsStill/SfJpCasIsStill with an int8_t flag, include/sf/main_a_inline.h; the prototype single uint8_t helper gives 472/513 r13b05). PS1-only. */
+/* 0x800382B0: JoystickUpdateFacing (prototype joystick.c func_800389E0, joystick facing control for the CAS joystick gobj). Builds the camera forward and right vectors from the camera yaw, cancels actions 5/7 while any stick is deflected, then picks the turn direction: clear, keep, face forward, follow the velocity, or strafe left/right per the side mode, with the strafe turn type 8/9 set from the strafe stick in the first-person camera; aim state 3 forces action 7 and forward facing, aim state >= 2 halves the default camera distance. FORCED (3 constructs): register_hint x2 (joy in $19, move in $20; natural best 482/513 local/proto/cand/r16d03.c) and shaping_local (the JoyGobjIsStill split into SfJpTurnIsStill/SfJpCasIsStill with an int8_t flag, include/sf/main_a_inline.h; the prototype single uint8_t helper gives 472/513 r13b05). PS1-only. */
 #ifdef SF_PS1_MATCHING
-void sub_800382B0(void *joystick)
+void JoystickUpdateFacing(void *joystick)
 {
     typedef struct SfJpStick { SfJpVec dir; SfJpVec unit; uint8_t pad20[28]; } SfJpStick;
     typedef struct SfJpJoy { uint8_t pad000[100]; SfJpStick sticks[3]; uint8_t pad118[68]; uint32_t aimState; uint8_t pad160[4]; int32_t sideMode; int32_t camMode; } SfJpJoy;
@@ -1785,7 +1785,7 @@ void sub_800382B0(void *joystick)
     extern uint8_t sfCheckMode_(int32_t mode) __asm__("GameCameraCheckMode");
     extern uint8_t sfCheckJoyMode_(int32_t mode) __asm__("GameCameraCheckJoystickMode");
     extern SfJpGobj *sfPrimary_(void) __asm__("GameCameraGetPrimaryGobj");
-    extern void sfDefaultDistance_(int32_t *dist) __asm__("sub_8002062C");
+    extern void sfDefaultDistance_(int32_t *dist) __asm__("GameCameraGetLeadDistance");
     extern void sfMoveInfo_(SfJpCamera *camera, int32_t op, int32_t index, int32_t arg) __asm__("CameraAccessMoveInfo");
     /* FORCED: register_hint x2 - joy in $19 and move in $20 as retail; without them gcc swaps joy/strafe/move/action
        (natural best 482/513 r16d03, 472/513 with uint8_t still r13b05). */
@@ -1912,26 +1912,26 @@ done:
 #endif
 
 /* SF1 unit: demo_map_matches part 171 of 270 */
-/* 0x80038AB4: sub_80038AB4 (prototype counterpart func_8003915C (joystick.c, static), unnamed in both MAPs). Joystick controller update: latches button A from the pad bit array, refreshes the pad state (sub_800357CC), clears the four stick outputs, converts the d-pad (and, when analog is present, both analog sticks) into the four direction sources, maps each source's X/Z bit masks onto the stick outputs (a source with both bits set claims both axes), normalises each stick and clamps its length to 0x1000, then runs the six per-controller update passes. Retail drops the prototype's button-B latch. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80038AB4: JoystickUpdateController (prototype counterpart func_8003915C (joystick.c, static), unnamed in both MAPs). Joystick controller update: latches button A from the pad bit array, refreshes the pad state (JoystickUpdateButtonPair), clears the four stick outputs, converts the d-pad (and, when analog is present, both analog sticks) into the four direction sources, maps each source's X/Z bit masks onto the stick outputs (a source with both bits set claims both axes), normalises each stick and clamps its length to 0x1000, then runs the six per-controller update passes. Retail drops the prototype's button-B latch. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_80038AB4(void *joyArg, uint8_t *pad)
+void JoystickUpdateController(void *joyArg, uint8_t *pad)
 {
     typedef struct { int32_t vx, vy, vz, pad; } SfJpVec;
     typedef struct { uint32_t xbits; uint32_t zbits; int32_t x; int32_t y; int32_t z; uint8_t pad14[8]; } SfJpDir;
     typedef struct { SfJpVec dir; SfJpVec unit; int32_t len; int32_t srcX; int32_t srcZ; uint8_t pad2C[16]; } SfJpStick;
     typedef struct { uint8_t pad00[20]; uint8_t downA; uint8_t pad15[3]; int32_t mode; int32_t bitA; uint8_t pad20[64]; SfJpDir *dirs; SfJpStick sticks[4]; } SfJpJoy;
-    extern void SfJp_sub_800357CC(void *joy, void *pad) __asm__("sub_800357CC");
-    extern void SfJp_sub_800358DC(void *src, int32_t flag, void *dst) __asm__("sub_800358DC");
-    extern void SfJp_sub_80035B24(void *joy) __asm__("sub_80035B24");
-    extern void SfJp_sub_80035C04(void *joy) __asm__("sub_80035C04");
+    extern void SfJp_JoystickUpdateButtonPair(void *joy, void *pad) __asm__("JoystickUpdateButtonPair");
+    extern void SfJp_JoystickStickToDirection(void *src, int32_t flag, void *dst) __asm__("JoystickStickToDirection");
+    extern void SfJp_JoystickUpdateDirSlots(void *joy) __asm__("JoystickUpdateDirSlots");
+    extern void SfJp_JoystickReloadDirDefaults(void *joy) __asm__("JoystickReloadDirDefaults");
     extern void SfJp_EGSMath_VectorModulus(SfJpVec *v, int32_t *len) __asm__("EGSMath_VectorModulus");
     extern void SfJp_GTEMath_VectorNormal(SfJpVec *v, SfJpVec *out) __asm__("GTEMath_VectorNormal");
-    extern void SfJp_sub_80035D58(void *joy) __asm__("sub_80035D58");
+    extern void SfJp_JoystickUpdateInputState(void *joy) __asm__("JoystickUpdateInputState");
     extern void SfJp_sub_80035F44(void *joy) __asm__("sub_80035F44");
-    extern void SfJp_sub_80038098(void *joy) __asm__("sub_80038098");
-    extern void SfJp_sub_800362C4(void *joy) __asm__("sub_800362C4");
-    extern void SfJp_sub_80036A1C(void *joy) __asm__("sub_80036A1C");
-    extern void SfJp_sub_800382B0(void *joy) __asm__("sub_800382B0");
+    extern void SfJp_JoystickUpdateAimState(void *joy) __asm__("JoystickUpdateAimState");
+    extern void SfJp_JoystickUpdateMovement(void *joy) __asm__("JoystickUpdateMovement");
+    extern void SfJp_JoystickUpdateLook(void *joy) __asm__("JoystickUpdateLook");
+    extern void SfJp_JoystickUpdateFacing(void *joy) __asm__("JoystickUpdateFacing");
 #define joy ((SfJpJoy *)joyArg)
     SfJpDir *dirs = joy->dirs;
     SfJpStick *sticks = joy->sticks;
@@ -1970,7 +1970,7 @@ void sub_80038AB4(void *joyArg, uint8_t *pad)
     }
 
     joy->downA = sfJpTest(pad + 4, joy->bitA);
-    SfJp_sub_800357CC(joy, pad);
+    SfJp_JoystickUpdateButtonPair(joy, pad);
     for (i = 0; i < 4; i++) {
         sticks[i].dir.vx = 0;
         sticks[i].dir.vy = 0;
@@ -1978,7 +1978,7 @@ void sub_80038AB4(void *joyArg, uint8_t *pad)
         sticks[i].srcZ = -1;
         sticks[i].srcX = -1;
     }
-    SfJp_sub_800358DC(pad + 0xC, 0, &dirs[2].x);
+    SfJp_JoystickStickToDirection(pad + 0xC, 0, &dirs[2].x);
     if (joy->mode == 1) {
         dirs[3].x = 0x1000;
     } else if (joy->mode == 2) {
@@ -1989,8 +1989,8 @@ void sub_80038AB4(void *joyArg, uint8_t *pad)
     dirs[3].y = 0;
     dirs[3].z = 0;
     if (pad[2]) {
-        SfJp_sub_800358DC(pad + 0x1C, 1, &dirs[1].x);
-        SfJp_sub_800358DC(pad + 0x2C, 1, &dirs[0].x);
+        SfJp_JoystickStickToDirection(pad + 0x1C, 1, &dirs[1].x);
+        SfJp_JoystickStickToDirection(pad + 0x2C, 1, &dirs[0].x);
     } else {
         dirs[1].x = 0;
         dirs[1].y = 0;
@@ -1999,8 +1999,8 @@ void sub_80038AB4(void *joyArg, uint8_t *pad)
         dirs[0].y = 0;
         dirs[0].z = 0;
     }
-    SfJp_sub_80035B24(joy);
-    SfJp_sub_80035C04(joy);
+    SfJp_JoystickUpdateDirSlots(joy);
+    SfJp_JoystickReloadDirDefaults(joy);
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 4; j++) {
             xbit = sfJpMask((uint8_t *)&dirs[i].xbits, j);
@@ -2032,21 +2032,21 @@ void sub_80038AB4(void *joyArg, uint8_t *pad)
             sticks[i].dir = sticks[i].unit;
         }
     }
-    SfJp_sub_80035D58(joy);
+    SfJp_JoystickUpdateInputState(joy);
     SfJp_sub_80035F44(joy);
-    SfJp_sub_80038098(joy);
-    SfJp_sub_800362C4(joy);
-    SfJp_sub_80036A1C(joy);
-    SfJp_sub_800382B0(joy);
+    SfJp_JoystickUpdateAimState(joy);
+    SfJp_JoystickUpdateMovement(joy);
+    SfJp_JoystickUpdateLook(joy);
+    SfJp_JoystickUpdateFacing(joy);
 #undef joy
 }
 #endif
 
 
 /* SF1 unit: claude_main_r15 part 2 of 2 */
-/* 0x80038E1C: sub_80038E1C (counterpart of the prototype SIPHON.MAP JoystickGobjTurn, joystick.c; inventory name kept because src/xport host drafts reference it). Turns the joystick character toward its movement direction (returned in out): turn speeds, the predicted YXZ angle from the angular velocity, the forward vector, the arctangent heading, EGSGeometry_AngleInterpolate, the active-9 / strafe big-turn handling, then the yaw push into move->unkF0 (still: (6v + 10s) / 22; camera mode 0: / 20, or (retail) / 28 while the strafe mode word SfWord_8010BCA0 is set; else / 32). Retail differences: the strafe test reads SfWord_8010BCA0 == 2 or 3 directly (prototype called JoystickGobjIsInPureStrafe), only camera mode 0 is tested, and the still test drops the CAS flag. The prototype's static inline helpers are shared in include/sf/main_a_inline.h (SfJoyAngleToMatrixYXZ, SfJoyAngleToForward, SfJoyArctan, SfJoyGobjIsStill). Borderline (please screen): SfJoyGobjIsStill is the prototype JoyGobjIsStill minus its CAS-flag test (retail semantics; retail copies its result with a move, so it was an inline there too); written without a helper the routine is 1520 B, 256/381 (local/proto/cand/r15d03.c). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/joystick.c, used with the author's permission) as orientation. PS1-only. */
+/* 0x80038E1C: JoystickGobjTurn (counterpart of the prototype SIPHON.MAP JoystickGobjTurn, joystick.c; inventory name kept because src/xport host drafts reference it). Turns the joystick character toward its movement direction (returned in out): turn speeds, the predicted YXZ angle from the angular velocity, the forward vector, the arctangent heading, EGSGeometry_AngleInterpolate, the active-9 / strafe big-turn handling, then the yaw push into move->unkF0 (still: (6v + 10s) / 22; camera mode 0: / 20, or (retail) / 28 while the strafe mode word SfWord_8010BCA0 is set; else / 32). Retail differences: the strafe test reads SfWord_8010BCA0 == 2 or 3 directly (prototype called JoystickGobjIsInPureStrafe), only camera mode 0 is tested, and the still test drops the CAS flag. The prototype's static inline helpers are shared in include/sf/main_a_inline.h (SfJoyAngleToMatrixYXZ, SfJoyAngleToForward, SfJoyArctan, SfJoyGobjIsStill). Borderline (please screen): SfJoyGobjIsStill is the prototype JoyGobjIsStill minus its CAS-flag test (retail semantics; retail copies its result with a move, so it was an inline there too); written without a helper the routine is 1520 B, 256/381 (local/proto/cand/r15d03.c). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/joystick.c, used with the author's permission) as orientation. PS1-only. */
 #ifdef SF_PS1_MATCHING
-void sub_80038E1C(void *outArg)
+void JoystickGobjTurn(void *outArg)
 {
     typedef struct SfJtInfo { uint8_t pad00[0x34]; SfJtGobj *runtime; uint8_t pad38[20]; } SfJtInfo;
     extern SfJtInfo *sfInfo_ __asm__("gameObjectsInfo");
@@ -2148,7 +2148,7 @@ void sub_80038E1C(void *outArg)
 /* SF1 unit: demo_map_matches part 249 of 270 */
 /* US retail 0x80039410: samples the weapon-select buttons and passes the held state and direction to InterfaceWeaponSelect. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_80039410(const uint8_t *input)
+int32_t JoystickUpdateWeaponSelect(const uint8_t *input)
 {
     typedef struct {
         uint8_t unused[40];

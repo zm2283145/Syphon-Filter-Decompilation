@@ -139,13 +139,13 @@ void TextRemoveString(int32_t id)
 {
     extern SfAddress SfTextLookupStringHandle(uint16_t handle);
     extern void sub_80086050(SfAddress text);
-    extern void sub_800834D8(void);
+    extern void TextExpirePersistentStrings(void);
     SfAddress text;
 
     text = SfTextLookupStringHandle(id);
     if (text != 0) {
         sub_80086050(text);
-        sub_800834D8();
+        TextExpirePersistentStrings();
     }
 }
 
@@ -153,12 +153,12 @@ void TextRemoveString(int32_t id)
 void TextMoveString(int32_t id, int32_t a, int32_t b)
 {
     extern SfAddress SfTextLookupStringHandle(uint16_t handle);
-    extern void sub_80083750(SfAddress text, int32_t a, int32_t b);
+    extern void TextMoveStringChain(SfAddress text, int32_t a, int32_t b);
     SfAddress text;
 
     text = SfTextLookupStringHandle(id);
     if (text != 0) {
-        sub_80083750(text, a, b);
+        TextMoveStringChain(text, a, b);
     }
 }
 
@@ -166,7 +166,7 @@ void TextMoveString(int32_t id, int32_t a, int32_t b)
 void TextSetStringJustification(int32_t id, int32_t mode)
 {
     extern SfAddress SfTextLookupStringHandle(uint16_t handle);
-    extern void sub_800835C8(uint8_t *text);
+    extern void TextAlignStringLines(uint8_t *text);
     uint8_t *text;
 
     text = (uint8_t *)(uintptr_t)SfTextLookupStringHandle(id);
@@ -180,7 +180,7 @@ void TextSetStringJustification(int32_t id, int32_t mode)
     } else {
         text[20] &= 0xB7;
     }
-    sub_800835C8(text);
+    TextAlignStringLines(text);
 }
 
 
@@ -213,7 +213,7 @@ int32_t TextRemoveWindowNow(uint32_t index)
 {
     extern uint8_t SfTextWindows[];
     extern void iTextDeleteString(void *string);
-    extern void sub_800834D8(void);
+    extern void TextExpirePersistentStrings(void);
     typedef struct Window {
         uint32_t flags;
         uint8_t opaque_04[12];
@@ -232,7 +232,7 @@ int32_t TextRemoveWindowNow(uint32_t index)
         EGSListRemove(&window->strings, window->strings);
     }
     window->flags = 0;
-    sub_800834D8();
+    TextExpirePersistentStrings();
     return 1;
 }
 
@@ -310,7 +310,7 @@ uint32 TextSetWindowColor(uint8 index, sint8 red, sint8 green, sint8 blue)
 
 
 /* SF1 unit: demo_map_matches part 200 of 270 */
-/* 0x80084E18: TextActivateAllWindows (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Shows or hides the sprites of all text windows and the marker list, then either resets the ten line endpoints or, when activating, calls sub_800834D8. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80084E18: TextActivateAllWindows (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Shows or hides the sprites of all text windows and the marker list, then either resets the ten line endpoints or, when activating, calls TextExpirePersistentStrings. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
 void TextActivateAllWindows(uint8_t active)
 {
@@ -323,7 +323,7 @@ void TextActivateAllWindows(uint8_t active)
     extern SfTaNode *SfTextMarkerListAddr;
     extern SfDisplayView *gTextCamera;
     extern SfTaLine SfTextLines[10];
-    extern void sub_800834D8(void);
+    extern void TextExpirePersistentStrings(void);
     SfTaWindow *w;
     SfTaNode *node;
     SfTaString *s;
@@ -369,7 +369,7 @@ void TextActivateAllWindows(uint8_t active)
             SfTextLines[i].xy0 = 0x4000400;
         }
     } else {
-        sub_800834D8();
+        TextExpirePersistentStrings();
     }
 }
 #endif
@@ -404,8 +404,8 @@ uint16_t TextAddString(uint8_t window, char *text, int32_t ticks, void *glyphs)
     extern uint16_t sfTaBuild(SfTaWindow *w, char *text, int32_t ticks, void *glyphs, int16_t *x, int16_t *y) __asm__("sub_8008507C");
     extern SfTaString *sfTaLookup(uint16_t id) __asm__("SfTextLookupStringHandle");
     extern void sfTaAppend(void *list, void *after, void *node) __asm__("EGSListAddToEnd");
-    extern void sfTaRefresh(SfTaString *s) __asm__("sub_800835C8");
-    extern void sfTaCommit(void) __asm__("sub_800834D8");
+    extern void sfTaRefresh(SfTaString *s) __asm__("TextAlignStringLines");
+    extern void sfTaCommit(void) __asm__("TextExpirePersistentStrings");
     SfTaWindow *w;
     SfTaString *s;
     int16_t x;
@@ -453,7 +453,7 @@ uint16_t TextAddStringMulti(uint8_t window, int32_t count, char **texts, int32_t
     extern uint16_t sfTmBuild(SfTmWindow *w, char *text, int32_t ticks, SfTmGlyph *glyphs, int16_t *x, int16_t *y) __asm__("sub_8008507C");
     extern SfTmString *sfTmLookup(uint16_t id) __asm__("SfTextLookupStringHandle");
     extern void sfTmAppend(void *list, void *after, void *node) __asm__("EGSListAddToEnd");
-    extern void sfTmRefresh(SfTmString *s) __asm__("sub_800835C8");
+    extern void sfTmRefresh(SfTmString *s) __asm__("TextAlignStringLines");
     extern void sfTmRemove(SfTmString *s) __asm__("sub_80086050");
     SfTmWindow *w;
     SfTmString *s;
@@ -535,7 +535,7 @@ uint16_t TextAddStringMulti(uint8_t window, int32_t count, char **texts, int32_t
 }
 #endif
 
-/* 0x8008507C: iTextAddStringCommon (demo SIPHON.MAP name at Textstrlen+0x58, the same offset as in US retail; not in the prototype MAP, whose counterpart 0x80083F1C is unnamed). Common string builder behind TextAddString, TextAddStringMulti and TextAddPersistentString. Rejects zero-sized windows and in-use caller glyph sets, claims the next free string record (40 slots, wrapping) and a run of glyph slots (120, scanning back for live nodes and retrying once from 0), stamps start/end ticks, then lays out each character: spaces, tabs (25-pixel stops), carriage returns and newlines move the pen, `%` escapes go through sub_8008798C, other characters through sub_800876F0 with per-word wrapping against the window width and a height check that drops the string. Records length, line count, checksum-based flags and returns the record index, or 0xFFFF. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8008507C: iTextAddStringCommon (demo SIPHON.MAP name at Textstrlen+0x58, the same offset as in US retail; not in the prototype MAP, whose counterpart 0x80083F1C is unnamed). Common string builder behind TextAddString, TextAddStringMulti and TextAddPersistentString. Rejects zero-sized windows and in-use caller glyph sets, claims the next free string record (40 slots, wrapping) and a run of glyph slots (120, scanning back for live nodes and retrying once from 0), stamps start/end ticks, then lays out each character: spaces, tabs (25-pixel stops), carriage returns and newlines move the pen, `%` escapes go through TextGetButtonIconGlyph, other characters through TextGetGlyphIndex with per-word wrapping against the window width and a height check that drops the string. Records length, line count, checksum-based flags and returns the record index, or 0xFFFF. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
 uint16_t iTextAddStringCommon(void *w, char *text, int32_t ticks, void *sprites, int16_t *x, int16_t *y)
 {
@@ -554,8 +554,8 @@ uint16_t iTextAddStringCommon(void *w, char *text, int32_t ticks, void *sprites,
     extern uint8_t *sfTbCamera __asm__("gTextCamera");
     extern int32_t sfTbStrlen(char *text) __asm__("Textstrlen");
     extern void *sfTbListAdd(void *list, void *data) __asm__("EGSListAdd");
-    extern int32_t sfTbEscape(char *text, SfTbGlyph *glyph) __asm__("sub_8008798C");
-    extern uint8_t sfTbGlyph(uint8_t c, SfTbGlyph *glyph, uint8_t mini) __asm__("sub_800876F0");
+    extern int32_t sfTbEscape(char *text, SfTbGlyph *glyph) __asm__("TextGetButtonIconGlyph");
+    extern uint8_t sfTbGlyph(uint8_t c, SfTbGlyph *glyph, uint8_t mini) __asm__("TextGetGlyphIndex");
     extern void sfTbDelete(SfTbString *s) __asm__("iTextDeleteString");
     SfTbString *s;
     SfTbGlyph *ch;
@@ -763,12 +763,12 @@ uint16_t iTextAddStringCommon(void *w, char *text, int32_t ticks, void *sprites,
    US retail executable and verified byte-exact against it. PS1-only: host builds
    keep their existing stand-ins (tools/host_compat). */
 
-/* 0x80085E04: TextAddPersistentString (prototype MAP name; counterpart 0x80084D4C). Adds a persistent string to text window 0 (no timeout) through sub_8008507C, then refreshes the text state (sub_800834D8), links the string record into the persistent multi-list at SfWord_801160D8 and clears bit 7 of its flag byte. Returns the string id, or 0xFFFF when no sprite set is given or the add fails. The demo SIPHON.MAP aligns this slot with TextStatusMessage, but the body is the prototype TextAddPersistentString; the name follows the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80085E04: TextAddPersistentString (prototype MAP name; counterpart 0x80084D4C). Adds a persistent string to text window 0 (no timeout) through sub_8008507C, then refreshes the text state (TextExpirePersistentStrings), links the string record into the persistent multi-list at SfWord_801160D8 and clears bit 7 of its flag byte. Returns the string id, or 0xFFFF when no sprite set is given or the add fails. The demo SIPHON.MAP aligns this slot with TextStatusMessage, but the body is the prototype TextAddPersistentString; the name follows the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
 uint16_t TextAddPersistentString(char *str, void *sprites, int16_t x, int16_t y)
 {
     extern uint32_t sub_8008507C(int32_t window, char *str, int32_t ticks, void *sprites, int16_t *x, int16_t *y);
-    extern void sub_800834D8(void);
+    extern void TextExpirePersistentStrings(void);
     extern uint32_t SfWord_801160D8[];
     uint16_t id;
 
@@ -776,7 +776,7 @@ uint16_t TextAddPersistentString(char *str, void *sprites, int16_t x, int16_t y)
         return 0xFFFF;
     id = sub_8008507C(0, str, -1, sprites, &x, &y);
     if (id != 0xFFFF) {
-        sub_800834D8();
+        TextExpirePersistentStrings();
         sf_multi_list_add(SfWord_801160D8, (SfMultiRecord44 *)SfTextLookupStringHandle(id));
         ((uint8_t *)SfTextLookupStringHandle(id))[20] &= 0x7F;
     }
@@ -861,8 +861,8 @@ uint16_t TextAddMarker(uint16_t marker, char *str, int32_t ticks, void *sprites)
 #define sfMarkerList (&SfWord_801160D8)
 #endif
     extern uint32_t sub_8008507C(uint8_t *window, char *str, int32_t ticks, void *sprites, int16_t *x, int16_t *y);
-    extern void sub_800834D8(void);
-    extern void sub_800835C8(uint8_t *string);
+    extern void TextExpirePersistentStrings(void);
+    extern void TextAlignStringLines(uint8_t *string);
     uint32_t *node;
     uint8_t *s;
     int16_t x;
@@ -887,10 +887,10 @@ uint16_t TextAddMarker(uint16_t marker, char *str, int32_t ticks, void *sprites)
     id = sub_8008507C(0, str, ticks, sprites, &x, &y);
     if (id != 0xFFFF) {
         s = (uint8_t *)(uintptr_t)SfTextLookupStringHandle(id);
-        sub_800834D8();
+        TextExpirePersistentStrings();
         EGSListAdd(sfMarkerList, (uint32_t)(uintptr_t)s);
         s[20] = (s[20] & 0x7F) | 2;
-        sub_800835C8(s);
+        TextAlignStringLines(s);
         *(uint16_t *)(s + 22) = marker;
         s[16] = 224;
         s[17] = 224;
@@ -1131,8 +1131,8 @@ int16_t *TextStringRect(uint16_t id, int32_t all)
 
 
 /* SF1 unit: claude_main_r2 part 4 of 8 */
-/* 0x80086540: sub_80086540 (retail inventory name). Extends a text string's expiry tick to gSystemTick + ticks (saturating at -1 on wrap) and returns it. Match-main round 2, reconstructed from the US retail executable. */
-uint32_t sub_80086540(uint16_t marker, int32_t ticks)
+/* 0x80086540: TextExtendStringExpiry (retail inventory name). Extends a text string's expiry tick to gSystemTick + ticks (saturating at -1 on wrap) and returns it. Match-main round 2, reconstructed from the US retail executable. */
+uint32_t TextExtendStringExpiry(uint16_t marker, int32_t ticks)
 {
 #ifdef SF_PS1_MATCHING
     extern uint32_t gSystemTick;
@@ -1140,7 +1140,7 @@ uint32_t sub_80086540(uint16_t marker, int32_t ticks)
 #else
 #define SF_R2_TICK gSystemTick[0]
 #endif
-    extern void sub_800834D8(void);
+    extern void TextExpirePersistentStrings(void);
     uint8_t *text = (uint8_t *)(uintptr_t)SfTextLookupStringHandle(marker);
     uint32_t end;
 
@@ -1152,7 +1152,7 @@ uint32_t sub_80086540(uint16_t marker, int32_t ticks)
             *(uint32_t *)(text + 8) = (uint32_t)-1;
         else
             *(uint32_t *)(text + 8) = end;
-        sub_800834D8();
+        TextExpirePersistentStrings();
     }
     return *(uint32_t *)(text + 8);
 #undef SF_R2_TICK
@@ -1178,7 +1178,7 @@ uint32_t TextComputeChecksum(const uint8_t *text)
 
 /* SF1 unit: demo_map_matches part 258 of 270 */
 #ifdef SF_PS1_MATCHING
-void sub_800865EC(uint32_t panel)
+void TextFitWindowBackdrop(uint32_t panel)
 {
     typedef struct {
         uint8_t *text;
@@ -1235,7 +1235,7 @@ void sub_800865EC(uint32_t panel)
 
 
 /* SF1 unit: demo_map_matches part 194 of 270 */
-/* 0x80086830: TextUpdate (prototype and demo SIPHON.MAP name at the aligned position). Per-tick text-window update: refreshes each of the seven active text windows through sub_800869EC (closing panels through sub_800865EC when a window reports done), drops the backdrop polygon when no window remains, posts the text-idle message while the game is playing, and re-arms itself as a display interrupt for the next tick interval. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80086830: TextUpdate (prototype and demo SIPHON.MAP name at the aligned position). Per-tick text-window update: refreshes each of the seven active text windows through TextAnimateWindowStrings (closing panels through TextFitWindowBackdrop when a window reports done), drops the backdrop polygon when no window remains, posts the text-idle message while the game is playing, and re-arms itself as a display interrupt for the next tick interval. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
 void TextUpdate(void)
 {
@@ -1250,8 +1250,8 @@ void TextUpdate(void)
     extern SfDisplayView *sfTuCamera __asm__("gTextCamera");
     extern SfTuWindow sfTuWindows[7] __asm__("sf_upstream_text_windows");
     extern uint32_t sfTuBackdrop[] __asm__("SfTextBackdropPoly");
-    extern uint32_t sub_800869EC(SfTuWindow *window);
-    extern void sub_800865EC(uint32_t panel);
+    extern uint32_t TextAnimateWindowStrings(SfTuWindow *window);
+    extern void TextFitWindowBackdrop(uint32_t panel);
     uint32_t next;
     uint32_t t;
     uint8_t i;
@@ -1263,18 +1263,18 @@ void TextUpdate(void)
         w = sfTuWindows;
         for (i = 0; i < 7; i++, w++) {
             if (w->flags != 0) {
-                t = sub_800869EC(w);
+                t = TextAnimateWindowStrings(w);
                 if (t < next) {
                     next = t;
                 }
             }
         }
-        t = sub_800869EC(0);
+        t = TextAnimateWindowStrings(0);
         if (t < next) {
             next = t;
         }
         if ((sfTuWindows[6].flags & 2) && sfTuWindows[6].panel != 0) {
-            sub_800865EC(sfTuWindows[6].panel);
+            TextFitWindowBackdrop(sfTuWindows[6].panel);
         } else if (sfTuBackdrop[0] != 0) {
             EGSDisplayDeletePoly(sfTuCamera, sfTuBackdrop);
         }
@@ -1297,9 +1297,9 @@ void TextUpdate(void)
 
 
 /* SF1 unit: claude_main_r14_forced part 2 of 2 */
-/* 0x800869EC: sub_800869EC (prototype text.c func_800857B8, a static with no MAP entry; called by TextUpdate). String animator of a text window (or of the marker list): keeps flag-0x10 strings alive (endTick < 0xFFFFFFFF, retail sltu $at form), scrolls the window's strings by the accumulated shift (window 6 scrolls down), places pointer-text labels (flag 2, sub_80083DF8 / sub_80084620), fades out and deletes expired strings (6 or 8 fade steps, shift by line height, unlinks the node, removes an empty window), else reveals (sub_80087208) or recolours (sub_80087528) and returns the earliest end tick. Prototype constructs taken as-is: the reveal assignment inside the condition and the 24-bit colour compare through u32 views. FORCED (register_hint, 2 constructs): node and shift are pinned to s4/s5 with local register asm variables; the prototype reached the same allocation with a permuter FAKE dead use of node, which gives 259/278 on retail; natural best 262/278 (r13a02: node/shift registers swapped, every other word exact). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/text.c, used with the author's permission) as orientation. PS1-only. */
+/* 0x800869EC: TextAnimateWindowStrings (prototype text.c func_800857B8, a static with no MAP entry; called by TextUpdate). String animator of a text window (or of the marker list): keeps flag-0x10 strings alive (endTick < 0xFFFFFFFF, retail sltu $at form), scrolls the window's strings by the accumulated shift (window 6 scrolls down), places pointer-text labels (flag 2, TextPlaceObjectLabel / TextDeleteWindowLines), fades out and deletes expired strings (6 or 8 fade steps, shift by line height, unlinks the node, removes an empty window), else reveals (TextRevealString) or recolours (TextRecolorString) and returns the earliest end tick. Prototype constructs taken as-is: the reveal assignment inside the condition and the 24-bit colour compare through u32 views. FORCED (register_hint, 2 constructs): node and shift are pinned to s4/s5 with local register asm variables; the prototype reached the same allocation with a permuter FAKE dead use of node, which gives 259/278 on retail; natural best 262/278 (r13a02: node/shift registers swapped, every other word exact). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/text.c, used with the author's permission) as orientation. PS1-only. */
 #ifdef SF_PS1_MATCHING
-uint32_t sub_800869EC(void *window)
+uint32_t TextAnimateWindowStrings(void *window)
 {
     typedef struct SfTwNode { struct SfTwString *data; uint8_t pad04[4]; struct SfTwNode *next; } SfTwNode;
     typedef struct SfTwChar { uint8_t pad00[6]; uint16_t y; uint8_t pad08[12]; uint8_t r, g, b; uint8_t pad17[21]; } SfTwChar;
@@ -1319,13 +1319,13 @@ uint32_t sub_800869EC(void *window)
     extern uint32_t gSystemTick;
     extern SfTwWindow sf_upstream_text_windows_[7] __asm__("sf_upstream_text_windows");
     extern SfTwNode *textStrings_ __asm__("SfTextMarkerListAddr");
-    extern int32_t sub_80083DF8(SfTwString *s, int32_t count);
-    extern void sub_80084620(int32_t count);
+    extern int32_t TextPlaceObjectLabel(SfTwString *s, int32_t count);
+    extern void TextDeleteWindowLines(int32_t count);
     extern void iTextDeleteString(void *string);
     extern int32_t iTextRemoveWindow(void *window);
-    extern void sub_80087194(void *s);
-    extern uint8_t sub_80087208(void *s);
-    extern void sub_80087528(void *s);
+    extern void TextFadeStringList(void *s);
+    extern uint8_t TextRevealString(void *s);
+    extern void TextRecolorString(void *s);
     SfTwWindow *w = window;
     register SfTwNode *node __asm__("$20"); /* FORCED: register_hint (retail keeps node in s4; prototype text.c used a permuter FAKE dead use of node instead) */
     SfTwNode *dead;
@@ -1373,10 +1373,10 @@ uint32_t sub_800869EC(void *window)
                     CameraGetDisplay(gCamera, &display);
                     EGSDisplaySetupTransformWorldToScreen((SfWorldCamera2 *)display);
                 }
-                if (sub_80083DF8(s, count)) {
+                if (TextPlaceObjectLabel(s, count)) {
                     count++;
                 } else {
-                    sub_80084620(count);
+                    TextDeleteWindowLines(count);
                 }
                 next = 0;
             }
@@ -1410,19 +1410,19 @@ uint32_t sub_800869EC(void *window)
                     }
                     continue;
                 }
-                sub_80087194(s);
+                TextFadeStringList(s);
                 next = 0;
             } else {
                 for (; s != NULL; s = s->next) {
                     speed = (s->flags & 2) ? 1 : s->speed;
                     if (gSystemTick <= s->startTick + (reveal = (s->length << 12) / speed + 8)) {
-                        if (sub_80087208(s)) {
+                        if (TextRevealString(s)) {
                             next = 0;
                         }
                     } else {
                         last = &s->chars[s->length - 1];
                         if ((*(uint32_t *)&s->r & 0xFFFFFF) != (*(uint32_t *)&last->r & 0xFFFFFF)) {
-                            sub_80087528(s);
+                            TextRecolorString(s);
                             next = 0;
                         } else if (s->endTick < next) {
                             next = s->endTick;
@@ -1450,14 +1450,14 @@ uint32_t sub_800869EC(void *window)
 /* 0x80086E44: TextSetStringIntensity (SIPHON.MAP name, already bound here). Sets the RGB intensity bytes of a text string by handle and refreshes the text state. Match-main round 2, reconstructed from the US retail executable. */
 void TextSetStringIntensity(uint16_t id, uint8_t r, uint8_t g, uint8_t b)
 {
-    extern void sub_800834D8(void);
+    extern void TextExpirePersistentStrings(void);
     uint8_t *text = (uint8_t *)(uintptr_t)SfTextLookupStringHandle(id);
 
     if (text != 0) {
         text[16] = r;
         text[17] = g;
         text[18] = b;
-        sub_800834D8();
+        TextExpirePersistentStrings();
     }
 }
 
@@ -1472,7 +1472,7 @@ void TextSetStringIntensity(uint16_t id, uint8_t r, uint8_t g, uint8_t b)
 #pragma warning(disable: 4244) /* narrowing stores mirror the original byte and halfword writes */
 #endif
 
-/* 0x80086EA0: TextReplaceString (prototype SIPHON.MAP name, text.c; the existing external binding becomes this definition). Swaps new text into a live string while keeping its position: looks the string up by handle (retail calls SfTextLookupStringHandle where the prototype indexes the table inline), returns 0xFFFF when it is missing, expired or has no characters; lays the characters out (space +4, tab +25, newline back to the first x one line down, %-escapes through sub_8008798C, glyphs through sub_800876F0), deletes surplus sprites, adds and colours missing ones (retail no longer re-stores y there), refreshes the string (sub_800835C8), stores the byte checksum and returns checksum << 8 | handle byte. FORCED (asm_barrier): one empty asm taking the spilled handle and the low checksum byte reproduces retail's order at the return (handle reload and shift before the serial byte store); best natural form 186/189 (the (uint16_t) return cast without the barrier). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/text.c, used with the author's permission) as orientation; Copilot draft round188-text-replace.c compared. PS1-only: the body builds only for PS1 matching; the host keeps its draft stand-in (moved to tools/host_compat/main_b_calls.c). */
+/* 0x80086EA0: TextReplaceString (prototype SIPHON.MAP name, text.c; the existing external binding becomes this definition). Swaps new text into a live string while keeping its position: looks the string up by handle (retail calls SfTextLookupStringHandle where the prototype indexes the table inline), returns 0xFFFF when it is missing, expired or has no characters; lays the characters out (space +4, tab +25, newline back to the first x one line down, %-escapes through TextGetButtonIconGlyph, glyphs through TextGetGlyphIndex), deletes surplus sprites, adds and colours missing ones (retail no longer re-stores y there), refreshes the string (TextAlignStringLines), stores the byte checksum and returns checksum << 8 | handle byte. FORCED (asm_barrier): one empty asm taking the spilled handle and the low checksum byte reproduces retail's order at the return (handle reload and shift before the serial byte store); best natural form 186/189 (the (uint16_t) return cast without the barrier). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/text.c, used with the author's permission) as orientation; Copilot draft round188-text-replace.c compared. PS1-only: the body builds only for PS1 matching; the host keeps its draft stand-in (moved to tools/host_compat/main_b_calls.c). */
 #ifdef SF_PS1_MATCHING
 int32_t TextReplaceString(uint16_t id, char *str)
 {
@@ -1500,9 +1500,9 @@ int32_t TextReplaceString(uint16_t id, char *str)
     extern uint32_t gSystemTick;
     extern uint8_t *gTextCamera;
     extern int32_t strlen(const char *);
-    extern int32_t sub_8008798C(char *, SfTrChar *);
-    extern uint8_t sub_800876F0(int32_t, SfTrChar *, int32_t);
-    extern void sub_800835C8(SfTrString *);
+    extern int32_t TextGetButtonIconGlyph(char *, SfTrChar *);
+    extern uint8_t TextGetGlyphIndex(int32_t, SfTrChar *, int32_t);
+    extern void TextAlignStringLines(SfTrString *);
     SfTrString *s;
     SfTrChar *ch;
     int32_t x;
@@ -1543,12 +1543,12 @@ int32_t TextReplaceString(uint16_t id, char *str)
                 ch->y = y;
                 if (c == '%') {
                     i++;
-                    x += sub_8008798C(&str[i], ch);
+                    x += TextGetButtonIconGlyph(&str[i], ch);
                     if (str[i] == 'l' || str[i] == 'r' || str[i] == 's') {
                         i++;
                     }
                 } else {
-                    x += sub_800876F0(c, ch, s->flags >> 7);
+                    x += TextGetGlyphIndex(c, ch, s->flags >> 7);
                 }
                 n++;
                 ch++;
@@ -1578,7 +1578,7 @@ int32_t TextReplaceString(uint16_t id, char *str)
         ch->scaley = 0x1000;
         s->length++;
     }
-    sub_800835C8(s);
+    TextAlignStringLines(s);
     {
         int32_t t = sum & 0xFF;
         /* FORCED: empty asm barrier taking the spilled id and the low sum byte. Retail reloads id (lhu 16(sp)) and
@@ -1593,8 +1593,8 @@ int32_t TextReplaceString(uint16_t id, char *str)
 #endif
 
 /* SF1 unit: claude_main_r1 part 26 of 29 */
-/* 0x80087194: sub_80087194 (retail inventory name). Fades every glyph colour of every text string in a list by a quarter. Match-main round 2, reconstructed from the US retail executable. */
-void sub_80087194(uint8_t *list)
+/* 0x80087194: TextFadeStringList (retail inventory name). Fades every glyph colour of every text string in a list by a quarter. Match-main round 2, reconstructed from the US retail executable. */
+void TextFadeStringList(uint8_t *list)
 {
     typedef struct SfFadeGlyph {
         uint8_t pad00[20];
@@ -1628,9 +1628,9 @@ void sub_80087194(uint8_t *list)
 
 
 /* SF1 unit: demo_map_matches part 143 of 270 */
-/* 0x80087208: sub_80087208 (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_80085F98 (text.c) is unnamed in the prototype SIPHON.MAP). Typewriter text reveal: advances the visible character count from the start tick and speed, plays the reveal blip (SysPlaySong 5 with channel 3 in system state 7, otherwise 4) once per tick, flashes the leading characters white and fades every shown character toward the string colour. Returns 1 while the string is still changing. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80087208: TextRevealString (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_80085F98 (text.c) is unnamed in the prototype SIPHON.MAP). Typewriter text reveal: advances the visible character count from the start tick and speed, plays the reveal blip (SysPlaySong 5 with channel 3 in system state 7, otherwise 4) once per tick, flashes the leading characters white and fades every shown character toward the string colour. Returns 1 while the string is still changing. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_80087208(void *arg)
+int32_t TextRevealString(void *arg)
 {
     typedef struct SfTextChar { uint8_t pad0[20]; uint8_t r, g, b; uint8_t pad23[21]; } SfTextChar;
     typedef struct SfTextStr {
@@ -1740,9 +1740,9 @@ int32_t sub_80087208(void *arg)
 #pragma warning(disable: 4210) /* block-scope declarations */
 #endif
 
-/* 0x80087528: sub_80087528 (prototype text.c func_800862B0, a static with no MAP entry; called by sub_800869EC). String recolour: moves each character's colour 1/8 of the way towards the string's colour, at least one step per channel. The prototype body is taken as-is (dr = s->r; dr -= ch->r; dr /= 8 per channel); the string record is viewed through a block-scope struct #define over the parameter (borderline, same convention as earlier MAIN rows). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/text.c, used with the author's permission) as orientation. PS1-only. */
+/* 0x80087528: TextRecolorString (prototype text.c func_800862B0, a static with no MAP entry; called by TextAnimateWindowStrings). String recolour: moves each character's colour 1/8 of the way towards the string's colour, at least one step per channel. The prototype body is taken as-is (dr = s->r; dr -= ch->r; dr /= 8 per channel); the string record is viewed through a block-scope struct #define over the parameter (borderline, same convention as earlier MAIN rows). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/text.c, used with the author's permission) as orientation. PS1-only. */
 #ifdef SF_PS1_MATCHING
-void sub_80087528(void *arg)
+void TextRecolorString(void *arg)
 {
     typedef struct SfTfCell { uint8_t pad00[20]; uint8_t r, g, b; uint8_t pad17[21]; } SfTfCell;
     typedef struct SfTfText { SfTfCell *cells; uint8_t pad04[8]; uint16_t count; uint8_t pad0E[2]; uint8_t r, g, b; } SfTfText;
@@ -1832,9 +1832,9 @@ void iTextDeleteString(void *string)
 
 
 /* SF1 unit: demo_map_matches part 140 of 270 */
-/* 0x800876F0: sub_800876F0 (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_80086474 (text.c) is unnamed in the prototype SIPHON.MAP). Text glyph lookup: maps a character code to its glyph index for the normal or mini font, using the upper-case, lower-case, digit and punctuation glyph tables through two switch jump tables. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x800876F0: TextGetGlyphIndex (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_80086474 (text.c) is unnamed in the prototype SIPHON.MAP). Text glyph lookup: maps a character code to its glyph index for the normal or mini font, using the upper-case, lower-case, digit and punctuation glyph tables through two switch jump tables. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-uint8_t sub_800876F0(uint8_t c, uint8_t *chPtr, uint8_t mini)
+uint8_t TextGetGlyphIndex(uint8_t c, uint8_t *chPtr, uint8_t mini)
 {
     typedef struct SfTextGlyphChar {
         uint8_t opaque00[8];
@@ -1968,9 +1968,9 @@ uint8_t sub_800876F0(uint8_t c, uint8_t *chPtr, uint8_t mini)
 
 
 /* SF1 unit: demo_map_matches part 119 of 270 */
-/* 0x8008798C: sub_8008798C (authored name; counterpart is an unnamed static text helper in the prototype (UnfilteredSyphon text.c func_80086710)). Looks up a controller-button icon glyph for a text escape code ('c'/'o', 'sq'/'se'/'st', 'x', 't', 'l1'/'l2', 'r1'/'r2') in the SfTextIconGlyphs u/v/width triples, fills the character's width, height 8 and texture u/v, and returns the advance (width + 2), or 0 for an unknown code. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8008798C: TextGetButtonIconGlyph (authored name; counterpart is an unnamed static text helper in the prototype (UnfilteredSyphon text.c func_80086710)). Looks up a controller-button icon glyph for a text escape code ('c'/'o', 'sq'/'se'/'st', 'x', 't', 'l1'/'l2', 'r1'/'r2') in the SfTextIconGlyphs u/v/width triples, fills the character's width, height 8 and texture u/v, and returns the advance (width + 2), or 0 for an unknown code. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_8008798C(uint8_t *str, uint8_t *chPtr)
+int32_t TextGetButtonIconGlyph(uint8_t *str, uint8_t *chPtr)
 {
     typedef struct SfTextIconChar {
         uint8_t opaque00[8];
@@ -2049,7 +2049,7 @@ int32_t sub_8008798C(uint8_t *str, uint8_t *chPtr)
 
 
 /* SF1 unit: demo_map_matches part 150 of 270 */
-/* 0x80087B10: FriendlyInit (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Friendly collision box setup: builds the eight box corner vertices and the six box faces (vertex indices, face flags and face normals) used for friendly-fire tests, then hands the box to sub_80087DA0. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80087B10: FriendlyInit (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Friendly collision box setup: builds the eight box corner vertices and the six box faces (vertex indices, face flags and face normals) used for friendly-fire tests, then hands the box to CollisionInitFakeFacePool. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
 void FriendlyInit(void)
 {
@@ -2065,7 +2065,7 @@ void FriendlyInit(void)
     extern SfFiVertex sfFiVerts[][2][2][2] __asm__("mCollisionBoxVertices");
     extern uint8_t sfFiFlags[][3][2] __asm__("mCollisionBoxFaceFlags");
     extern SfFiFace sfFiFaces[][3][2] __asm__("mCollisionBoxFaces");
-    extern void sfFiFinish(void) __asm__("sub_80087DA0");
+    extern void sfFiFinish(void) __asm__("CollisionInitFakeFacePool");
     SfFiVertex *quad[4];
     int32_t box;
     int32_t axis;
@@ -2120,9 +2120,9 @@ void FriendlyInit(void)
 
 
 /* SF1 unit: demo_map_matches part 79 of 270 */
-/* 0x80087DA0: sub_80087DA0 (authored name; counterpart unnamed in both MAPs). Initialises the 30-entry collision fake-face pool that follows mCollisionFakeFacePool: links each face to its four zeroed vertices, its zeroed normal and its cleared flag byte, then calls CollisionClearFakeFaces. Reconstructed from the US retail executable. */
+/* 0x80087DA0: CollisionInitFakeFacePool (authored name; counterpart unnamed in both MAPs). Initialises the 30-entry collision fake-face pool that follows mCollisionFakeFacePool: links each face to its four zeroed vertices, its zeroed normal and its cleared flag byte, then calls CollisionClearFakeFaces. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-void sub_80087DA0(void)
+void CollisionInitFakeFacePool(void)
 {
     typedef struct FakeVert {
         int16_t x;
@@ -2183,9 +2183,9 @@ void CollisionClearFakeFaces(void)
 
 
 /* SF1 unit: demo_map_matches part 113 of 270 */
-/* 0x80087E74: sub_80087E74 (prototype and demo SIPHON.MAP name CollisionGobjAddFakeFace (prototype 0x80086BF8, demo 0x8008ABCC); kept as sub_80087E74 because existing callers bind it under this name). Adds a fake collision face to a game object's face list: takes the next of the 30 mCollisionFakeFacePool faces, copies the polygon's vertices and normal, stores the flags byte, clears the face's bit halfword and sets its bit 15 (SfCobjBitSet), then links the face at the head of the object's anim face list. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80087E74: CollisionGobjAddFakeFace (prototype and demo SIPHON.MAP name CollisionGobjAddFakeFace (prototype 0x80086BF8, demo 0x8008ABCC); kept as CollisionGobjAddFakeFace because existing callers bind it under this name). Adds a fake collision face to a game object's face list: takes the next of the 30 mCollisionFakeFacePool faces, copies the polygon's vertices and normal, stores the flags byte, clears the face's bit halfword and sets its bit 15 (SfCobjBitSet), then links the face at the head of the object's anim face list. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_80087E74(uint8_t *gobjPtr, uint8_t *polyPtr, uint8_t flags)
+void CollisionGobjAddFakeFace(uint8_t *gobjPtr, uint8_t *polyPtr, uint8_t flags)
 {
     typedef struct { int16_t x; int16_t y; int16_t z; } FakeVertex;
     typedef struct {
@@ -2290,7 +2290,7 @@ void CollisionNegateYValues(SfYSource *source, uint8_t mode)
 /* SF1 unit: demo_map_matches part 244 of 270 */
 #ifdef SF_PS1_MATCHING
 /* US retail 0x80088154: dispatches proximity and hit queries for a friendly object. */
-int32_t sub_80088154(void *gobj)
+int32_t FriendlyGobjQueryHotBoxes(void *gobj)
 {
     typedef struct {
         int32_t x, y, z, w;
@@ -2316,7 +2316,7 @@ int32_t sub_80088154(void *gobj)
     extern int32_t FriendlyGobjGetReferenceY(uint8_t *gobj, uint8_t use_move);
     extern int32_t CobjHandleHotBoxXZ(uint8_t **node, void *query, uint8_t *hit);
     extern int32_t CobjHandleHotBox(void *node, void *query, uint8_t *hit);
-    extern int32_t sub_80075B08(SfHotboxRequest *request);
+    extern int32_t CobjLoop(SfHotboxRequest *request);
     SfHotboxPoint point = **(SfHotboxPoint **)((uint8_t *)gobj + 12);
     SfHotboxRequest request;
 
@@ -2332,7 +2332,7 @@ int32_t sub_80088154(void *gobj)
     request.hit.point = point;
     request.hit.self = gobj;
     request.hit.radius = 2560;
-    sub_80075B08(&request);
+    CobjLoop(&request);
     return 0;
 }
 #endif
@@ -2341,15 +2341,15 @@ int32_t sub_80088154(void *gobj)
 /* SF1 unit: egs_misc_b part 22 of 28 */
 int32_t sub_80088244(void *gobj)
 {
-    SF_SPAD_CALL1(sub_80079AFC, gobj);
+    SF_SPAD_CALL1(GobjCollideLoop, gobj);
     return 0;
 }
 
 
 /* SF1 unit: demo_map_matches part 83 of 270 */
-/* 0x80088290: sub_80088290 (authored name; counterpart unnamed in both MAPs). Point-in-convex-polygon test in the x/z plane: for each edge computes the edge normal and the point offset and returns 0 (clearing the inside flag) when the point lies outside; returns 1 otherwise. Reconstructed from the US retail executable. */
+/* 0x80088290: FriendlyPointInPolygonXZ (authored name; counterpart unnamed in both MAPs). Point-in-convex-polygon test in the x/z plane: for each edge computes the edge normal and the point offset and returns 0 (clearing the inside flag) when the point lies outside; returns 1 otherwise. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_80088290(void *point, void *polygon, uint8_t *inside)
+int32_t FriendlyPointInPolygonXZ(void *point, void *polygon, uint8_t *inside)
 {
     typedef struct Vec {
         int32_t vx;
@@ -2389,9 +2389,9 @@ int32_t sub_80088290(void *point, void *polygon, uint8_t *inside)
 
 
 /* SF1 unit: demo_map_matches part 168 of 270 */
-/* 0x8008836C: sub_8008836C (prototype counterpart func_80087088 (friendly.c, static), unnamed in both MAPs). Friendly ground probe: from the object's position plus its ride box offset (lowered by the box height) walks the animation face list, skips faces whose normal Y is at most 0x800, keeps faces with a vertex at or below 64 units above the probe, tests the probe against each such polygon (sub_80088290) and projects it onto the face along Y; the nearest hit no more than 63 units above becomes the floor (written to the move's floor Y and the out pointers). Returns 1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8008836C: FriendlyGobjProbeFloor (prototype counterpart func_80087088 (friendly.c, static), unnamed in both MAPs). Friendly ground probe: from the object's position plus its ride box offset (lowered by the box height) walks the animation face list, skips faces whose normal Y is at most 0x800, keeps faces with a vertex at or below 64 units above the probe, tests the probe against each such polygon (FriendlyPointInPolygonXZ) and projects it onto the face along Y; the nearest hit no more than 63 units above becomes the floor (written to the move's floor Y and the out pointers). Returns 1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_8008836C(void *gobjArg, uint8_t *found, void **face, int32_t *floorY, int32_t *dist)
+int32_t FriendlyGobjProbeFloor(void *gobjArg, uint8_t *found, void **face, int32_t *floorY, int32_t *dist)
 {
     typedef struct { int32_t vx, vy, vz, pad; } SfFgVec;
     typedef struct { int16_t x, y, z; } SfFgVert;
@@ -2403,7 +2403,7 @@ int32_t sub_8008836C(void *gobjArg, uint8_t *found, void **face, int32_t *floorY
     typedef struct { SfFgVec pos; uint8_t pad10[252]; SfFgVec prev; uint8_t pad11C[16]; int32_t floorY; uint8_t pad130[112]; SfFgRide *ride; } SfFgMove;
     typedef struct { uint8_t pad00[40]; SfFgFaceNode *faces; } SfFgAnim;
     typedef struct { uint8_t pad00[8]; SfFgAnim *anim; SfFgMove *move; } SfFgGobj;
-    extern void sub_80088290(SfFgVec *pos, SfFgPoly *poly, uint8_t *near);
+    extern void FriendlyPointInPolygonXZ(SfFgVec *pos, SfFgPoly *poly, uint8_t *near);
     extern void EGSGeometryINT_PointProjectOnFacePlaneAlongY(SfFgVec *pos, SfFgPoly *poly, uint8_t *hit, int32_t *y);
 #define gobj ((SfFgGobj *)gobjArg)
     SfFgVec pos;
@@ -2465,7 +2465,7 @@ int32_t sub_8008836C(void *gobjArg, uint8_t *found, void **face, int32_t *floorY
                 (&poly.v[i])->vz = cf->verts[i]->z;
             }
             pp = &poly;
-            sub_80088290(&pos, pp, &near);
+            FriendlyPointInPolygonXZ(&pos, pp, &near);
             if (near) {
                 EGSGeometryINT_PointProjectOnFacePlaneAlongY(&pos, pp, &hit, &y);
                 d = pos.vy - y;
@@ -2486,9 +2486,9 @@ int32_t sub_8008836C(void *gobjArg, uint8_t *found, void **face, int32_t *floorY
 
 
 /* SF1 unit: demo_map_matches part 174 of 270 */
-/* 0x80088770: sub_80088770 (prototype counterpart func_800874C0 (friendly.c, static), unnamed in both MAPs). Friendly ground snap: clears the snapped/airborne flag pair for ride kind 1 (or as flags 4 and 0x100000 dictate), probes the floor (sub_8008836C), stores the found face on the ride, sets or clears bit 7 of the animation byte at +11 for face kind 3, copies the face point and normal into the movement and rebuilds the shadow projection matrix (sub_8009498C), then marks the object grounded when the face is within 64 units and flatter than 0xB50 (or flag 4 is set) for non-kind-1 rides outside flag 0x100000, and airborne when no face is within 64 units. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80088770: FriendlyGobjSnapToFloor (prototype counterpart func_800874C0 (friendly.c, static), unnamed in both MAPs). Friendly ground snap: clears the snapped/airborne flag pair for ride kind 1 (or as flags 4 and 0x100000 dictate), probes the floor (FriendlyGobjProbeFloor), stores the found face on the ride, sets or clears bit 7 of the animation byte at +11 for face kind 3, copies the face point and normal into the movement and rebuilds the shadow projection matrix (sub_8009498C), then marks the object grounded when the face is within 64 units and flatter than 0xB50 (or flag 4 is set) for non-kind-1 rides outside flag 0x100000, and airborne when no face is within 64 units. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_80088770(void *gobjArg)
+void FriendlyGobjSnapToFloor(void *gobjArg)
 {
     typedef struct { int32_t vx, vy, vz, pad; } SfFgVec;
     typedef struct { int32_t kind; uint8_t pad04[4]; int16_t *normal; uint8_t pad0C[2]; int16_t slope; uint8_t pad10[4]; int16_t *point; } SfFgFace;
@@ -2497,7 +2497,7 @@ void sub_80088770(void *gobjArg)
     typedef struct { uint8_t pad00[320]; SfFgVec groundPoint; SfFgVec groundNormal; uint8_t pad160[52]; uint32_t flags; SfFgEdge *edge; uint8_t pad19C[4]; SfFgRide *ride; } SfFgMove;
     typedef struct { uint8_t pad00[11]; uint8_t flagB; } SfFgAnim;
     typedef struct { uint8_t pad00[8]; SfFgAnim *anim; SfFgMove *move; } SfFgObj;
-    extern int32_t SfFgProbe(void *gobj, uint8_t *found, SfFgFace **face, int32_t *floorY, int32_t *dist) __asm__("sub_8008836C");
+    extern int32_t SfFgProbe(void *gobj, uint8_t *found, SfFgFace **face, int32_t *floorY, int32_t *dist) __asm__("FriendlyGobjProbeFloor");
     extern uint8_t SfFgShadowMatrix(SfFgVec *normal, void *matrix) __asm__("sub_8009498C");
 #define gobj ((SfFgObj *)gobjArg)
     uint8_t found;
@@ -2703,9 +2703,9 @@ void sub_80088E58(int32_t unused, uint8_t *list, uint8_t *item, uint8_t force)
    Reconstructed from US retail SCUS_942.40. */
 #include "sf/recovered.h"
 
-/* 0x80088EFC: sub_80088EFC (retail-only, no prototype MAP name). Fast 3D distance estimate between two int32 vectors: per-axis deltas (kept in a stack record) and their absolute values, the largest absolute component plus a quarter of the other two. FORCED (asm_barrier, 2 constructs): two empty asm statements after the delta.x and delta.y stores keep retail's store-before-abs order (the abs is gcc's single-insn bgez/move/negu template). Natural form 32/46 words; either barrier alone 37/46 / 36/46. The UnfilteredSyphon reconstruction writes the same abs block as inline asm (gamecam.c shake). PS1-only. */
+/* 0x80088EFC: FriendlyApproxDistance3D (retail-only, no prototype MAP name). Fast 3D distance estimate between two int32 vectors: per-axis deltas (kept in a stack record) and their absolute values, the largest absolute component plus a quarter of the other two. FORCED (asm_barrier, 2 constructs): two empty asm statements after the delta.x and delta.y stores keep retail's store-before-abs order (the abs is gcc's single-insn bgez/move/negu template). Natural form 32/46 words; either barrier alone 37/46 / 36/46. The UnfilteredSyphon reconstruction writes the same abs block as inline asm (gamecam.c shake). PS1-only. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_80088EFC(const int32_t *left, const int32_t *right)
+int32_t FriendlyApproxDistance3D(const int32_t *left, const int32_t *right)
 {
     typedef struct {
         int32_t x, y, z;
@@ -2744,7 +2744,7 @@ int32_t sub_80088EFC(const int32_t *left, const int32_t *right)
 #ifdef SF_PS1_MATCHING
 /* US retail 0x80088FB4: joins nearby friendly-edge rows with aligned normals. */
 #ifdef SF_PS1_MATCHING
-void sub_80088FB4(void *context)
+void FriendlyLinkConnectedEdges(void *context)
 {
     typedef struct { int32_t x, y, z, pad; } Vec;
     typedef struct Row {
@@ -2760,7 +2760,7 @@ void sub_80088FB4(void *context)
         Row rows[32];
         int32_t rowsUsed;
     } EdgeState;
-    extern int32_t approxDistance(const Vec *, const Vec *) __asm__("sub_80088EFC");
+    extern int32_t approxDistance(const Vec *, const Vec *) __asm__("FriendlyApproxDistance3D");
     extern void exactDistance(const Vec *, const Vec *, int32_t *)
         __asm__("EGSGeometryINT_GetDistancePointToPoint");
     EdgeState *state = context;
@@ -2841,7 +2841,7 @@ void sub_80088FB4(void *context)
 #ifdef SF_PS1_MATCHING
 #ifdef SF_PS1_MATCHING
 /* US retail 0x8008AD30: initializes the friendly-edge cache and runs the requested group once. */
-void sub_8008AD30(void *object, int32_t edge)
+void FriendlyGobjPrepareEdgeGroup(void *object, int32_t edge)
 {
     typedef struct Vec { int32_t x, y, z, pad; } Vec;
     typedef struct ShortExtent {
@@ -2896,8 +2896,8 @@ void sub_8008AD30(void *object, int32_t edge)
     } Scratch;
     extern Scratch sf_edge_scratch __asm__("SfFriendlyEdges_8010D038");
     extern int32_t FriendlyGobjGetReferenceY(uint8_t *, uint8_t);
-    extern void sub_80088FB4(void *);
-    extern void sub_80089440(void *, void *, void *);
+    extern void FriendlyLinkConnectedEdges(void *);
+    extern void FriendlyClassifyEdgeFace(void *, void *, void *);
     extern void sf_edge_case_3(Actor *, Scratch *) __asm__("sub_8008A31C");
     extern void sf_edge_case_4(Actor *, Scratch *) __asm__("nullsub_9");
     extern void sf_edge_case_5(Actor *, Scratch *) __asm__("sub_8008A3BC");
@@ -2932,7 +2932,7 @@ void sub_8008AD30(void *object, int32_t edge)
         scratch->travel.y = SF_TRUNCATE_TRAVEL(scratch->travel.y);
         scratch->travel.z = SF_TRUNCATE_TRAVEL(scratch->travel.z);
 #undef SF_TRUNCATE_TRAVEL
-        sub_80088FB4(scratch);
+        FriendlyLinkConnectedEdges(scratch);
         scratch->slots[0].ready = 0;
         scratch->slots[1].ready = 0;
         scratch->slots[2].ready = 0;
@@ -2944,7 +2944,7 @@ void sub_8008AD30(void *object, int32_t edge)
         scratch->slots[3].count = 0;
         scratch->slots[4].count = 0;
         for (i = 0; i < scratch->face_count; ++i)
-            sub_80089440(object, scratch, &scratch->faces[i]);
+            FriendlyClassifyEdgeFace(object, scratch, &scratch->faces[i]);
     }
 
     switch (edge) {
@@ -2986,9 +2986,9 @@ void sub_8008AD30(void *object, int32_t edge)
 
 
 /* SF1 unit: demo_map_matches part 135 of 270 */
-/* 0x80089440: sub_80089440 (authored name; the prototype counterpart func_80087C28 (friendly.c) is unnamed in the prototype SIPHON.MAP). Classifies a found collision face by its height span relative to the reference Y and the vertical velocity, adding it to one of five 16-entry face groups and recording its mid height; returns when the target group is full. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80089440: FriendlyClassifyEdgeFace (authored name; the prototype counterpart func_80087C28 (friendly.c) is unnamed in the prototype SIPHON.MAP). Classifies a found collision face by its height span relative to the reference Y and the vertical velocity, adding it to one of five 16-entry face groups and recording its mid height; returns when the target group is full. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_80089440(void *context, void *collect, void *found)
+void FriendlyClassifyEdgeFace(void *context, void *collect, void *found)
 {
     typedef struct SfFcFace { int32_t unknown_00; int32_t y0; uint8_t unknown_08[12]; int32_t y1; uint8_t unknown_18[40]; int32_t mid; uint8_t unknown_44[8]; uint32_t kind; } SfFcFace;
     typedef struct SfFcGroup { int32_t count; SfFcFace *faces[16]; uint8_t unknown_44[40]; } SfFcGroup;
@@ -3080,7 +3080,7 @@ int32_t iFriendlySolveForYOn2dLine(int32_t x1, int32_t y1, int32_t dx, int32_t d
  * collect up to 32 distinct oriented edges, and classify five 0x6C-byte face groups.
  * Retail also clears the move flags and derives solidity from the object type and flags. */
 #ifdef SF_PS1_MATCHING
-void sub_8008A41C(void *gobjv)
+void FriendlyGobjCollectEdges(void *gobjv)
 {
     typedef struct EmVec {
         int32_t vx, vy, vz, pad;
@@ -3172,7 +3172,7 @@ void sub_8008A41C(void *gobjv)
     extern EmCollect SfFriendlyEdges_8010D038;
     extern int32_t FriendlyGobjGetReferenceY(EmGobj *gobj, uint8_t useMove);
     extern void sub_80088E58(EmGobj *gobj, EmCollect *c, EmFound *found, uint8_t flag);
-    extern void sub_8008A0AC(EmGobj *gobj, EmCollect *c, uint8_t flag);
+    extern void FriendlyGobjAddEdgeWalls(EmGobj *gobj, EmCollect *c, uint8_t flag);
 #define EM_CLEAR(bit)                                \
     if (bit) {                                       \
         gobj->move->flags194 &= ~(1 << (bit));       \
@@ -3305,24 +3305,24 @@ void sub_8008A41C(void *gobjv)
     for (i = 0; i < c->foundCount; i++) {
         sub_80088E58(gobj, c, &c->found[i], solid);
     }
-    sub_8008A0AC(gobj, c, solid);
+    FriendlyGobjAddEdgeWalls(gobj, c, solid);
 #undef EM_CLEAR
 #undef EM_WHOLE
 }
 #endif
 
 /* US 0x80089684, friendly edge selection (Claude ef6). All four wrappers
- * dispatch for side effects in sub_8008AD30; no result is consumed.
+ * dispatch for side effects in FriendlyGobjPrepareEdgeGroup; no result is consumed.
  * FORCED: shaping_local. The per-item threshold update is dead, but removing
  * it adds a word. The dot helpers use addressable outputs, and the second
  * pass reuses its probe for the selected segment's endpoints. */
 #ifdef SF_PS1_MATCHING
-void sub_80089684(SfEfGobj *gobj, SfEfCollect *c, SfEfGroup *g)
+void FriendlyGobjSelectGroupEdge(SfEfGobj *gobj, SfEfCollect *c, SfEfGroup *g)
 {
     typedef SfEfVec Vec;
     typedef SfEfEdge Edge;
     extern Vec SfFriendlyScratch_8010DDBC;
-    extern void sub_8006E6A8(void *gobj, int32_t probe, int32_t height, void *offset, void *pos, void *dir,
+    extern void CollisionGobjPlaneContactTest(void *gobj, int32_t probe, int32_t height, void *offset, void *pos, void *dir,
                              uint8_t *left, uint8_t *right, void *push);
     SfEfLine edge;
     int32_t facing;
@@ -3459,7 +3459,7 @@ void sub_80089684(SfEfGobj *gobj, SfEfCollect *c, SfEfGroup *g)
             best->dir.y = probe.dir.y - probe.start.y;
             best->dir.z = probe.dir.z - probe.start.z;
             gobj->move->flags194 |= 1 << g->flagBit;
-            sub_8006E6A8(gobj, g->probe, (gobj->type->flags & 2) ? 24 : 12, &SfFriendlyScratch_8010DDBC, &best->a, &best->dir,
+            CollisionGobjPlaneContactTest(gobj, g->probe, (gobj->type->flags & 2) ? 24 : 12, &SfFriendlyScratch_8010DDBC, &best->a, &best->dir,
                          &left, &right, 0);
             if (left) {
                 best->left = 0;
@@ -3492,20 +3492,20 @@ void sub_80089684(SfEfGobj *gobj, SfEfCollect *c, SfEfGroup *g)
  * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
  * used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_8008A0AC(void *object, void *collector, uint8_t high)
+void FriendlyGobjAddEdgeWalls(void *object, void *collector, uint8_t high)
 {
     typedef struct SfEdgeVector { int32_t x, y, z, pad; } SfEdgeVector;
     typedef struct SfEdgeFace { SfEdgeVector a, b, unknown20, normal; } SfEdgeFace;
     typedef struct SfEdgeCollector { uint8_t pad00[36]; int32_t count; SfEdgeFace *faces[16]; } SfEdgeCollector;
     typedef struct SfEdgePolygon { int32_t count; SfEdgeVector vertices[4]; int32_t nx, ny, nz, unknown50; } SfEdgePolygon;
-    extern uint8_t sub_800356CC(void *object);
-    extern void sub_80087E74(uint8_t *, uint8_t *, uint8_t);
+    extern uint8_t JoystickGobjShouldCollideWithEdges(void *object);
+    extern void CollisionGobjAddFakeFace(uint8_t *, uint8_t *, uint8_t);
     SfEdgePolygon polygon;
     SfEdgeVector a, b, normal, offset;
     SfEdgeFace **edges;
     int32_t i, count;
 
-    if (sub_800356CC(object)) {
+    if (JoystickGobjShouldCollideWithEdges(object)) {
         count = ((SfEdgeCollector *)collector)->count;
         polygon.count = 4;
         edges = ((SfEdgeCollector *)collector)->faces;
@@ -3531,7 +3531,7 @@ void sub_8008A0AC(void *object, void *collector, uint8_t high)
             polygon.nx = -normal.x;
             polygon.ny = -normal.y;
             polygon.nz = -normal.z;
-            sub_80087E74(object, (uint8_t *)&polygon, 0);
+            CollisionGobjAddFakeFace(object, (uint8_t *)&polygon, 0);
         }
     }
 }
@@ -3539,7 +3539,7 @@ void sub_8008A0AC(void *object, void *collector, uint8_t high)
 
 
 /* SF1 unit: demo_map_matches part 72 of 270 */
-/* 0x8008A31C: sub_8008A31C (authored name; counterpart unnamed in both MAPs). Moves items whose state word (+76) is below 2 to the end of the list and shrinks its count, then calls sub_80089684 with the list as both list and target. Reconstructed from the US retail executable. */
+/* 0x8008A31C: sub_8008A31C (authored name; counterpart unnamed in both MAPs). Moves items whose state word (+76) is below 2 to the end of the list and shrinks its count, then calls FriendlyGobjSelectGroupEdge with the list as both list and target. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
 void sub_8008A31C(void *object, void *arg)
 {
@@ -3555,7 +3555,7 @@ void sub_8008A31C(void *object, void *arg)
             list->count--;
         }
     }
-    sub_80089684(object, (SfEfCollect *)list, list);
+    FriendlyGobjSelectGroupEdge(object, (SfEfCollect *)list, list);
 }
 #endif
 
@@ -3573,7 +3573,7 @@ void nullsub_10(void)
 void sub_8008A3BC(void *object, void *scratch)
 {
     SfEfCollect *c = scratch;
-    sub_80089684(object, c, &c->groups[2]);
+    FriendlyGobjSelectGroupEdge(object, c, &c->groups[2]);
 }
 #endif
 
@@ -3581,7 +3581,7 @@ void sub_8008A3BC(void *object, void *scratch)
 void sub_8008A3DC(void *object, void *scratch)
 {
     SfEfCollect *c = scratch;
-    sub_80089684(object, c, &c->groups[3]);
+    FriendlyGobjSelectGroupEdge(object, c, &c->groups[3]);
 }
 #endif
 
@@ -3589,7 +3589,7 @@ void sub_8008A3DC(void *object, void *scratch)
 void sub_8008A3FC(void *object, void *scratch)
 {
     SfEfCollect *c = scratch;
-    sub_80089684(object, c, &c->groups[4]);
+    FriendlyGobjSelectGroupEdge(object, c, &c->groups[4]);
 }
 #endif
 

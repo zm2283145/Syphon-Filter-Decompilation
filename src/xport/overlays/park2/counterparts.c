@@ -27,7 +27,7 @@ void sf_Park2TriggerLinkedBlast(void *object, int32_t attacker)
     extern void sf_park2_blast_freeze(void *, int32_t);
     extern void CASRequestAction(int32_t, int32_t);
     extern void SysStopXA(void);
-    extern void sub_8006CB74(void *, uint8_t *);
+    extern void SoundPlayRandomXAFromTable(void *, uint8_t *);
     Object *linked;
     int16_t linked_id = sf_park2_blast_objects_80115CCC[((Object *)object)->id].linked_id;
 
@@ -41,7 +41,7 @@ void sf_Park2TriggerLinkedBlast(void *object, int32_t attacker)
     CASRequestAction(linked_id, 14);
     if (!sf_park2_blast_mission_failed_80116B24)
         SysStopXA();
-    sub_8006CB74(D_PARK2_80148DFC, (uint8_t *)linked);
+    SoundPlayRandomXAFromTable(D_PARK2_80148DFC, (uint8_t *)linked);
 }
 
 /* PARK2 0x80147630; indexed texture loop from MrSapps/UnfilteredSyphon 76bbd940. */
@@ -131,8 +131,8 @@ void sf_Park2RetireFireSegment(int32_t segment, SfVector3 *position, SfDisplayVi
     extern void *ParticleFireShow(int16_t, void *, int32_t, int32_t);
     extern uint32_t EGSDisplayPointSourceOn(uint32_t);
     extern uint32_t EGSDisplayPointSourceOff(uint32_t);
-    extern void sub_8002AFB4(int);
-    extern void sub_8002AF78(int);
+    extern void ObjectSmallFireSndStop(int);
+    extern void ObjectSmallFireSndStart(int);
     int32_t fire;
 
     if ((segment & 7) == 0) {
@@ -167,14 +167,14 @@ void sf_Park2RetireFireSegment(int32_t segment, SfVector3 *position, SfDisplayVi
                 effect = sf_park2_fire_effect_slot + sf_park2_fire_effect_first;
                 runtime = sf_park2_fire_objects[effect].runtime;
                 if (runtime->active)
-                    sub_8002AFB4((int)(uintptr_t)runtime);
+                    ObjectSmallFireSndStop((int)(uintptr_t)runtime);
                 runtime->word08 = 0;
                 sf_park2_fire_objects[effect].pos.x = position->word[0];
                 sf_park2_fire_objects[effect].pos.y = position->word[1] + 96u;
                 sf_park2_fire_objects[effect].pos.z = position->word[2];
                 runtime->active = 1;
                 runtime->flags |= 0x40;
-                sub_8002AF78((int)(uintptr_t)runtime);
+                ObjectSmallFireSndStart((int)(uintptr_t)runtime);
             } else {
                 *key = 0;
             }

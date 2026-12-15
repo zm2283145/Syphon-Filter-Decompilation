@@ -36,7 +36,7 @@ void SubwayCompleteObjective(sint16 objective)
 void SubwayShutdown(void)
 {
     sub_8003B030();
-    sub_800CA750();
+    EGSDisplayFadeClear();
     SysStatePop();
     sub_80016568(SubwayExitWindow);
     SubwayExitHook = SubwayExitCallback;
@@ -123,7 +123,7 @@ void SubwayPrepareExitMovie(int16_t id)
     extern const char *D_SUBWAY_80149858[33];
     extern char sf_subway_exit_stall_name[];
     extern char *strcpy(char *, const char *);
-    extern void sub_80017ED8(int32_t, int32_t);
+    extern void LevelObjectiveAdd(int32_t, int32_t);
     extern uint16_t ObjectDoQuip(int32_t);
     extern void SysStall(char *, int32_t, void (*)(void));
     extern void SubwayShutdown(void);
@@ -145,7 +145,7 @@ void SubwayPrepareExitMovie(int16_t id)
             sf_subway_exit_flags[0].switchUsed = 1;
             objective = 2;
         }
-        sub_80017ED8(objective, id);
+        LevelObjectiveAdd(objective, id);
         return;
     quip:
         ObjectDoQuip(id);
@@ -526,14 +526,14 @@ sint32 SubwayExitCheck(void)
     extern uint8 sf_subway_mission_failed_80116B24;
     extern struct SfSwObjectives *sf_subway_gObjectives_8011699C;
     extern void sf_subway_SysPlayXA(sint32 track, sint32 entity, sint32 force);
-    extern void sf_subway_sub_80017BB0(void);
+    extern void sf_subway_LevelReportMissionFailed(void);
 #define SF_SW_DONE(n) (sf_subway_gObjectives_8011699C != 0 ? (sf_subway_gObjectives_8011699C->completed_10 & (1 << (n))) : 0)
 
     if (!sf_subway_mission_failed_80116B24 && SF_SW_DONE(1) && SF_SW_DONE(0) && SF_SW_DONE(3)) {
         sf_subway_SysPlayXA(0x10F, 0, 1);
         return 1;
     }
-    sf_subway_sub_80017BB0();
+    sf_subway_LevelReportMissionFailed();
     return 0;
 #undef SF_SW_DONE
 }

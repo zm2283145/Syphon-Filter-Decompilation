@@ -439,7 +439,7 @@ LABEL_31:
         *SF_DRAFT_PTR(_DWORD, (v3 + 1028)) = 0;
         if (result)
         {
-            result = sub_80082724();
+            result = StreamSynchronous();
             *SF_DRAFT_PTR(_BYTE, (v76 + 1056)) = 0;
         }
     }
@@ -454,7 +454,7 @@ static sint32 sf_5de18_negative_shift12(sint32 value)
     return (sint32)(0u - (uint32)(magnitude >> 12));
 }
 
-sint32 sub_8005DE18(sint32 a1)
+sint32 NPCIQEveryFrame(sint32 a1)
 {
     FUNCTION_MARKER(0x8005DE18u, "SCUS_942.40");
     int v1 = SF_DRAFT_GP;
@@ -1059,7 +1059,7 @@ static uint32 sf_d0058_read_candidate(SfModelRenderCandidateView *view,
     return (uint32)first | ((uint32)second << 16);
 }
 
-sint32 sub_800D0058(sint32 a1, uint32 a2, sint32 a3)
+sint32 SortHMDs(sint32 a1, uint32 a2, sint32 a3)
 {
     int *native_a2 = SF_DRAFT_PTR(int, a2);
     FUNCTION_MARKER(0x800D0058u, "SCUS_942.40");

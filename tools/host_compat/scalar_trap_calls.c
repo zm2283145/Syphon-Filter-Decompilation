@@ -42,12 +42,12 @@ static void invoke(uint32 which,uint32 implementation,sint32 first,sint32 second
     }
     if(implementation==0u){
         if(which==0u)*result=(uint32)EGSMath_ValueModulus(first,second,SF_DRAFT_PTR(sint32,output));
-        else if(which==1u)sub_80019630(first,SF_DRAFT_PTR(uint32,output));
-        else sub_800196AC(first,second,SF_DRAFT_PTR(uint32,output));
+        else if(which==1u)CameraWrapAngle(first,SF_DRAFT_PTR(uint32,output));
+        else CameraUnwrapAngleNear(first,second,SF_DRAFT_PTR(uint32,output));
     }else if(implementation==1u){
         if(which==0u)*result=(uint32)sf_EGSMath_ValueModulus(first,second,output);
-        else if(which==1u)sf_sub_80019630(first,output);
-        else sf_sub_800196AC(first,second,output);
+        else if(which==1u)sf_CameraWrapAngle(first,output);
+        else sf_CameraUnwrapAngleNear(first,second,output);
     }else{
         args[0]=(uint32)first;
         if(which==1u){args[1]=output;target=0x80019630u;}

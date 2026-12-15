@@ -1,6 +1,6 @@
 #include "game_draft.h"
 #include <stdlib.h>
-void sf_sub_80019630(sint32 value,uint32 output)
+void sf_CameraWrapAngle(sint32 value,uint32 output)
 {
     uint32 magnitude=value<0?0u-(uint32)value:(uint32)value;
     FUNCTION_MARKER(0x80019630u,"SCUS_942.40");
@@ -10,7 +10,7 @@ void sf_sub_80019630(sint32 value,uint32 output)
     else if(value<-2048)value=(sint32)((uint32)value+4096u);
     *SF_DRAFT_PTR(volatile uint32,output)=(uint32)value;
 }
-void sf_sub_800196AC(sint32 position,sint32 orientation,uint32 output)
+void sf_CameraUnwrapAngleNear(sint32 position,sint32 orientation,uint32 output)
 {
     sint32 difference=(sint32)((uint32)position-(uint32)orientation);
     uint32 value;

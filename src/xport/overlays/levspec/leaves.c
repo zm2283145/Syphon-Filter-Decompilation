@@ -59,7 +59,7 @@ sint32 sf_LevspecObjectivesDone(void)
             }
         }
     }
-    sub_80017BB0();
+    LevelReportMissionFailed();
     return 0;
 }
 

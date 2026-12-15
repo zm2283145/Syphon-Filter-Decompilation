@@ -2,9 +2,9 @@
 #include "game_draft.h"
 uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
 /* TODO Resolve exact missing SDK declarations and adapters */
-extern uint32 sub_800329A4();
+extern uint32 TargetPickOrKeepCurrent();
 
-uint32 sub_80014FF8(void)
+uint32 SysExecute(void)
 {
     uint32 mode, timer, object, count, index, record, code, target, table, entity;
     uint32 word, callback_argument;
@@ -47,8 +47,8 @@ uint32 sub_80014FF8(void)
             sf_EGSDisplayAddAnim((sint32)0x8012D698u, (sint32)object);
             w_u32(0x80115C94u, 1u);
         }
-        sub_80016994();
-        sub_800156DC(0x80116C68u, 0x8011775Cu);
+        SysExeTickUpdateTimers();
+        SysCopyMessageQueue(0x80116C68u, 0x8011775Cu);
         count = r_u32(0x8011775Cu);
         for (index = 0u; (sint32)index < (sint32)count; ++index)
         {
@@ -89,10 +89,10 @@ uint32 sub_80014FF8(void)
     }
     sf_MovementUpdateBeforeDisplay();
     sf_ShadowProcess();
-    return sub_8001AF64();
+    return CameraSaveAndScaleDisplays();
 }
 
-sint32 sub_8001B224(uint32 a1, uint32 a2)
+sint32 CameraMapMoveToView(uint32 a1, uint32 a2)
 {
     FUNCTION_MARKER(0x8001B224u, "SCUS_942.40");
     sint32 *input = SF_DRAFT_PTR(sint32, a1);
@@ -172,7 +172,7 @@ sint32 sub_8001B224(uint32 a1, uint32 a2)
 
 // FUNCTION_MARKER 0x80020258u 0x80020258
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80020258(void)
+sint32 GameCameraClampCollision(void)
 {
     FUNCTION_MARKER(0x80020258u, "SCUS_942.40");
     uint32 camera = r_u32(SF_ADDR_gCamera);
@@ -245,7 +245,7 @@ sint32 sub_80020258(void)
         normal[0] = (sint16)matrix[1];
         normal[1] = (sint16)z;
         normal[2] = ((sint16 *)matrix)[8];
-        if ((uint8)sub_800959EC(sf_draft_guest_address(origin), sf_draft_guest_address(displacement), sf_draft_guest_address(normal), sf_draft_guest_address(position)))
+        if ((uint8)GameCamCollide(sf_draft_guest_address(origin), sf_draft_guest_address(displacement), sf_draft_guest_address(normal), sf_draft_guest_address(position)))
             w_u8(0x80119219u, 1);
     }
     else
@@ -412,7 +412,7 @@ uint32 sub_8003320C(sint32 a1, sint32 a2)
             }
         }
         if (v6 < 0)
-            LOWORD(v6) = sub_80032340(a1);
+            LOWORD(v6) = TargetPickForGobj(a1);
         *v3 = v6;
     }
     else
@@ -421,7 +421,7 @@ uint32 sub_8003320C(sint32 a1, sint32 a2)
         {
             if (a2 == 1)
             {
-                v9 = sub_800329A4(a1);
+                v9 = TargetPickOrKeepCurrent(a1);
                 v10 = *((_DWORD *)v3 + 1);
                 *v3 = v9;
                 *((_DWORD *)v3 + 1) = v10 | 8;
@@ -434,12 +434,12 @@ uint32 sub_8003320C(sint32 a1, sint32 a2)
         }
         else if ((*SF_DRAFT_PTR(uint8, 0x80116B7Cu)) && v4 >= 0)
         {
-            if (!(uint8)sub_80031F2C(a1, *v3, 0))
+            if (!(uint8)TargetCheckCandidateVisible(a1, *v3, 0))
                 *v3 = -1;
         }
         else
         {
-            *v3 = sub_80032340(a1);
+            *v3 = TargetPickForGobj(a1);
         }
         if ((*SF_DRAFT_PTR(uint32, SF_ADDR_gCurrentWeapon)) == 18 || (*SF_DRAFT_PTR(uint32, SF_ADDR_gCurrentWeapon)) == 21 && !(*SF_DRAFT_PTR(uint32, 0x8012F9B8u)))
         {
@@ -447,7 +447,7 @@ uint32 sub_8003320C(sint32 a1, sint32 a2)
         }
         else if ((*SF_DRAFT_PTR(_DWORD, r_u32((a1 + 16))) & 0x2000000) == 0 && !(*SF_DRAFT_PTR(uint32, 0x8012F9B8u)))
         {
-            if (*SF_DRAFT_PTR(__int16, r_u32((a1 + 20))) >= 0 && (uint8)sub_80031F2C(a1, *v3, 0))
+            if (*SF_DRAFT_PTR(__int16, r_u32((a1 + 20))) >= 0 && (uint8)TargetCheckCandidateVisible(a1, *v3, 0))
             {
                 sf_CASRequestAction(*SF_DRAFT_PTR(__int16, (a1 + 2)), 43);
             }
@@ -459,17 +459,17 @@ uint32 sub_8003320C(sint32 a1, sint32 a2)
                 (*SF_DRAFT_PTR(uint8, 0x80116B7Cu)) = 0;
             }
         }
-        sub_80031E7C();
+        TargetCameraWatchTarget();
     }
     result = *v3;
     if (result != v4)
-        return sub_80031918(sf_draft_guest_address(v3));
+        return TargetResetRecord(sf_draft_guest_address(v3));
     return result;
 }
 
 // FUNCTION_MARKER 0x8006F8C0u 0x8006f8c0
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_8006F8C0(sint32 a1)
+sint32 CollisionGobjClassifyLanding(sint32 a1)
 {
     FUNCTION_MARKER(0x8006F8C0u, "SCUS_942.40");
     int v2;

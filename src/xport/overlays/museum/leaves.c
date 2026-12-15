@@ -17,7 +17,7 @@ void sf_MuseumStopSong12(void)
 sint32 sf_MuseumMissionNotFailed(void)
 {
     if (*SF_DRAFT_PTR(uint8, SF_MUSEUM_MISSION_FAILED_ADDRESS)) {
-        sf_sub_80017BB0();
+        sf_LevelReportMissionFailed();
         return 0;
     }
     return 1;

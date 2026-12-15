@@ -199,7 +199,7 @@ static __inline uint32 sf_museum2_b3_call8(uint32 target, uint32 argc, uint32 a,
 
 /* Call boundaries: MAIN inventory names; Museum2Routine_* authored. */
 #ifdef SF_PS1_MATCHING
-extern void sub_80017BB0(void);
+extern void LevelReportMissionFailed(void);
 extern void sub_80061328(sint16 id);
 extern void CASRequestAction(sint16 id, sint32 action);
 extern void LevelObjectiveComplete(sint32 objective);
@@ -220,8 +220,8 @@ static __inline uint32 sf_museum2_b4_call8(uint32 target, uint32 argc, uint32 a,
     words[7] = h;
     return sf_draft_call(target, argc, words);
 }
-#ifndef sub_80017BB0
-#define sub_80017BB0() ((void)sf_museum2_b4_call8(0x80017BB0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u))
+#ifndef LevelReportMissionFailed
+#define LevelReportMissionFailed() ((void)sf_museum2_b4_call8(0x80017BB0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u))
 #endif
 #ifndef sub_80061328
 #define sub_80061328(id) ((void)sf_museum2_b4_call8(0x80061328u, 1u, (uint32)(id), 0u, 0u, 0u, 0u, 0u, 0u, 0u))

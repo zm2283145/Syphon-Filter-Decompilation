@@ -13,7 +13,7 @@ sys.path[:0]=[str(REPO/'tools'),str(REPO/'tests')]
 from compare_builds import exe_info
 from mips_leaf import execute
 MANIFEST=json.loads((REPO/'config/recovered_functions.json').read_text())
-SETTERS=['sub_8001902C','sub_800191F0','sub_800193EC']
+SETTERS=['CameraMoveSetVectorClamped','CameraMoveSetAngleClamped','CameraMoveSetAngleFromDirection']
 RETAIL=[0x8001902c,0x800191f0,0x800193ec,0x800196e4,0x800e2338]
 PROTO=[0x80018c6c,0x80018e30,0x8001902c,0x80019324,0x800dbec0]
 SIZES=[452,508,356,132,40]
@@ -91,8 +91,8 @@ def initial_case(name,index,base,size,rng):
     flags=[0,1,2,4,8,16,32,3,12,24,63][index%11]
     if index>=768:
         reference=1
-        if name=='sub_8001902C':frame=0
-        if name=='sub_800193EC' and offset in [0x134,0x130,0x12c]:
+        if name=='CameraMoveSetVectorClamped':frame=0
+        if name=='CameraMoveSetAngleFromDirection' and offset in [0x134,0x130,0x12c]:
             masks[(0x13c-offset-8)//4]=0
     memory=bytearray(rng.randbytes(size))
     for i in range(3):
@@ -104,7 +104,7 @@ def initial_case(name,index,base,size,rng):
         put(memory,base,packet+8,0);put(memory,base,packet+16,0)
     put(memory,base,packet+20,EDGES[(index+3)%7])
     put(memory,base,packet+0x2c,[0,1,2,255][index%4],1)
-    put(memory,base,owner+4,1 if name=='sub_8001902C' else 2)
+    put(memory,base,owner+4,1 if name=='CameraMoveSetVectorClamped' else 2)
     put(memory,base,owner+0x13c,base+0x1800 if reference else 0)
     put(memory,base,owner+0x140,base+0x1900 if frame else 0)
     put(memory,base,base+0x1900,0x12340000+(index&0xffff))

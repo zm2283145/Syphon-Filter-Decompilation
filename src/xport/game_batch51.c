@@ -23,9 +23,9 @@ sint32 sub_800164AC(void)
         sf_SysSetMusicExciteLevel(1);
     }
     (*SF_DRAFT_PTR(uint8, 0x8013D558u)) = 1;
-    sub_800CA618();
+    EGSDisplayResetBuffers();
     sub_800D7A28((*SF_DRAFT_PTR(uint16, 0x8013D540u)), (*SF_DRAFT_PTR(uint16, 0x8013D542u)));
-    sub_800CA750();
+    EGSDisplayFadeClear();
     sf_EGSDisplayAddMovie((*SF_DRAFT_PTR(uint32, r_u32(SF_ADDR_gCamera))));
     return sub_800C2D4C();
 }
@@ -135,7 +135,7 @@ void sub_80049D20(void)
             (*SF_DRAFT_PTR(uint32, 0x1F800000)) = sf_draft_guest_address(v4);
             sf_EGSFrameUpdateHierarchy(*SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (i + 8)) + 12)));
             (*SF_DRAFT_PTR(uint32, 0x1F800000)) = sf_draft_guest_address(v4);
-            sub_80048B0C(i);
+            MovementUpdateBodyHeights(i);
             sub_8008B44C(i);
         }
     }
@@ -221,13 +221,13 @@ uint32 sub_80084C30(unsigned __int8 a1)
         sf_EGSListRemove(channel + 16u, node);
     }
     w_u32(channel, 0u);
-    sub_800834D8();
+    TextExpirePersistentStrings();
     return 1u;
 }
 
 // FUNCTION_MARKER 0x8003477Cu 0x8003477c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_8003477C(void)
+sint32 JoystickLoadConfig0Defaults(void)
 {
     FUNCTION_MARKER(0x8003477Cu, "SCUS_942.40");
     unsigned int v0;
@@ -260,12 +260,12 @@ sint32 sub_8003477C(void)
         v1[5] = v8;
         v1 += 6;
     } while (v0 < 9);
-    return sub_80034734(0);
+    return JoystickClearExtraBindings(0);
 }
 
 // FUNCTION_MARKER 0x800348D0u 0x800348d0
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_800348D0(void)
+sint32 JoystickLoadConfig2Defaults(void)
 {
     uint32 index, source, destination, first, second, third, fourth;
     FUNCTION_MARKER(0x800348D0u, "SCUS_942.40");
@@ -286,7 +286,7 @@ sint32 sub_800348D0(void)
         w_u32(destination + 16u, first);
         w_u32(destination + 20u, second);
     }
-    return sub_80034734(2);
+    return JoystickClearExtraBindings(2);
 }
 
 // FUNCTION_MARKER 0x800DCEDCu 0x800dcedc
@@ -387,7 +387,7 @@ uint32 sub_8003E87C(void)
 
 // FUNCTION_MARKER 0x80016994u 0x80016994
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-void sub_80016994(void)
+void SysExeTickUpdateTimers(void)
 {
     FUNCTION_MARKER(0x80016994u, "SCUS_942.40");
     uint32 node = r_u32(0x80116990u);
@@ -460,7 +460,7 @@ sint32 sf_CDPosToLong(uint32 a1)
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 // FUNCTION_MARKER 0x80029E70u 0x80029e70
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80029E70(void)
+sint32 ObjectResetCallbacksAndSounds(void)
 {
     FUNCTION_MARKER(0x80029E70u, "SCUS_942.40");
     int v0 = SF_DRAFT_GP;

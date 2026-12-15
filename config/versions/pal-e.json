@@ -510,15 +510,15 @@
         "selection": "unique_full_normalized_window",
         "dependencies": [
           "sf_game_camera_control",
-          "sub_8001B584",
-          "sub_8001C780",
-          "sub_8001C838"
+          "GameCameraApplyMode",
+          "GameCameraRequestModeBit",
+          "GameCameraRequestJoystickMode"
         ],
         "status": "independent exact C proof required in build ledger"
       }
     },
     {
-      "name": "sub_8001C780",
+      "name": "GameCameraRequestModeBit",
       "address": "0x8001cd08",
       "size": 184,
       "target_sha256": "66ad54a41d7f2ad0c0c5d687d8c0145baa834dbcd7504583601412b035639db9",
@@ -534,7 +534,7 @@
       }
     },
     {
-      "name": "sub_8001C838",
+      "name": "GameCameraRequestJoystickMode",
       "address": "0x8001cdc0",
       "size": 280,
       "target_sha256": "a245b3e4b64d2a6139b37eea0c30042bb2b35db8c6eb3e636256ba3bd596c08a",
@@ -561,7 +561,7 @@
         "source_target_sha256": "18b31fd0be23a07a9a01019862e2e6adb5a06b3ce46563cb9e063c4fc722f47b",
         "selection": "unique_full_normalized_window",
         "dependencies": [
-          "sub_80018A70"
+          "CameraMoveChannelAccess"
         ],
         "status": "independent exact C proof required in build ledger"
       }
@@ -576,13 +576,13 @@
         "source_target_sha256": "2a37525fbae6c859c76985e258585db075ac72620c3dfee62531608dc4d08f44",
         "selection": "unique_full_normalized_window",
         "dependencies": [
-          "sub_80018CFC"
+          "CameraMoveReadValue"
         ],
         "status": "independent exact C proof required in build ledger"
       }
     },
     {
-      "name": "sub_80018C0C",
+      "name": "CameraMoveAccessValue",
       "address": "0x80019194",
       "size": 96,
       "target_sha256": "f8579ddbf56eec8e67169a1c4ad6e3c43088f6d5bc736aeb53eaeff4465a8e4b",
@@ -591,14 +591,14 @@
         "source_target_sha256": "80f56bbfc50c05395932e83d805bbfbf8d2f141ed23aab5e752326f14e3e0ca1",
         "selection": "unique_full_normalized_window",
         "dependencies": [
-          "sub_80018CFC",
-          "sub_80018D68"
+          "CameraMoveReadValue",
+          "CameraMoveWriteValue"
         ],
         "status": "independent exact C proof required in build ledger"
       }
     },
     {
-      "name": "sub_80018CFC",
+      "name": "CameraMoveReadValue",
       "address": "0x80019284",
       "size": 108,
       "target_sha256": "961c108e1889ae6f22f5bdfbc50d67f10a73112cfc0ef84e07b86aa98677928f",
@@ -611,7 +611,7 @@
       }
     },
     {
-      "name": "sub_80018D68",
+      "name": "CameraMoveWriteValue",
       "address": "0x800192f0",
       "size": 272,
       "target_sha256": "c36fdd2d838e20264f8aaee6dfe25d899846c042e7936532c034b0df5faaa112",
@@ -634,16 +634,16 @@
         "source_target_sha256": "c6969a7318cacef1dc783e543cdfe441efe9a4adecc7be7110c4d7f0b82d0fcc",
         "selection": "unique_full_normalized_window",
         "dependencies": [
-          "sub_80018CFC",
-          "sub_80018E78",
-          "sub_80018EF4",
-          "sub_80018F3C"
+          "CameraMoveReadValue",
+          "CameraMoveSetTarget",
+          "CameraMoveSetDirection",
+          "CameraMoveAddTarget"
         ],
         "status": "independent exact C proof required in build ledger"
       }
     },
     {
-      "name": "sub_80018E78",
+      "name": "CameraMoveSetTarget",
       "address": "0x80019400",
       "size": 124,
       "target_sha256": "84307e5e899fdceab454b22da341090467af597a6f469ed4aea6f2ba29c54108",
@@ -652,15 +652,15 @@
         "source_target_sha256": "507624d06480facf81d90d6b5dc7f8ecb8b1d2ef7cb6229ac96e6d760a6432a7",
         "selection": "unique_actual_reference_target_disambiguates_full_normalized_window",
         "dependencies": [
-          "sub_80018FB8",
-          "sub_8001902C",
-          "sub_800191F0"
+          "CameraMoveSetScalarClamped",
+          "CameraMoveSetVectorClamped",
+          "CameraMoveSetAngleClamped"
         ],
         "status": "independent exact C proof required in build ledger"
       }
     },
     {
-      "name": "sub_80018EF4",
+      "name": "CameraMoveSetDirection",
       "address": "0x8001947c",
       "size": 72,
       "target_sha256": "fdd9cc322996514ac331db7a33124b38a432c35e225eb9b17c02ea5be64da09c",
@@ -669,13 +669,13 @@
         "source_target_sha256": "e396a403dac0ff17b3f13b35470ed68957530a05abe286e025578d1adbd40e89",
         "selection": "unique_full_normalized_window",
         "dependencies": [
-          "sub_800193EC"
+          "CameraMoveSetAngleFromDirection"
         ],
         "status": "independent exact C proof required in build ledger"
       }
     },
     {
-      "name": "sub_80018F3C",
+      "name": "CameraMoveAddTarget",
       "address": "0x800194c4",
       "size": 124,
       "target_sha256": "82bca5a0f8161adf5ea2ab85aa8d8940e6b2e5e1d616fc01c33376ec2d06895a",
@@ -684,15 +684,15 @@
         "source_target_sha256": "c8749c4398d95647e3946e69a356a56896070272fe2a322948d6b4a634b1bb4f",
         "selection": "unique_actual_reference_target_disambiguates_full_normalized_window",
         "dependencies": [
-          "sub_80019550",
-          "sub_80019580",
-          "sub_800195D8"
+          "CameraMoveAddScalar",
+          "CameraMoveAddVector",
+          "CameraMoveAddAngle"
         ],
         "status": "independent exact C proof required in build ledger"
       }
     },
     {
-      "name": "sub_80018FB8",
+      "name": "CameraMoveSetScalarClamped",
       "address": "0x80019540",
       "size": 116,
       "target_sha256": "87eb016ba3a9c5620d5329f06ba18742c8f388596d0375a4e31948049ecd7250",
@@ -702,13 +702,13 @@
         "source_target_sha256": "fd3cb4f537c13b17ccdd587138ee8ad8e98f27c5f138617303d61982d75fb694",
         "selection": "unique_full_normalized_window",
         "dependencies": [
-          "sub_800196E4"
+          "CameraMoveSnapToTarget"
         ],
         "status": "independent exact C proof required in build ledger"
       }
     },
     {
-      "name": "sub_80019550",
+      "name": "CameraMoveAddScalar",
       "address": "0x80019ad8",
       "size": 48,
       "target_sha256": "443018e0929c78dba6293aa141ef7771e6275a39581b71a43bcb2b0eee7097d8",
@@ -717,13 +717,13 @@
         "source_target_sha256": "443ac2550f307c945dd4e38d9b2ed45c7cf0592fe541fab6a952e884909043d0",
         "selection": "unique_full_normalized_window",
         "dependencies": [
-          "sub_80018FB8"
+          "CameraMoveSetScalarClamped"
         ],
         "status": "independent exact C proof required in build ledger"
       }
     },
     {
-      "name": "sub_80019580",
+      "name": "CameraMoveAddVector",
       "address": "0x80019b08",
       "size": 88,
       "target_sha256": "ad6b4e7d66000254a41f8077c4721e02d8c68b2536693640fc779551a7ef8565",
@@ -732,13 +732,13 @@
         "source_target_sha256": "6a8c0f7442c168ae63317125f6e69255e69b32fa6f0e2927a62fc4e15d4b5ffa",
         "selection": "unique_actual_reference_target_disambiguates_full_normalized_window",
         "dependencies": [
-          "sub_8001902C"
+          "CameraMoveSetVectorClamped"
         ],
         "status": "independent exact C proof required in build ledger"
       }
     },
     {
-      "name": "sub_800195D8",
+      "name": "CameraMoveAddAngle",
       "address": "0x80019b60",
       "size": 88,
       "target_sha256": "525ad35799b7f2d2805bc7081bff00b38b67b222b1603f9d94d5c9ff06cfe060",
@@ -747,13 +747,13 @@
         "source_target_sha256": "31171635eb53cc56b3843304c862afbc5fe656d53d6f0dec920567310d8b6a15",
         "selection": "unique_actual_reference_target_disambiguates_full_normalized_window",
         "dependencies": [
-          "sub_800191F0"
+          "CameraMoveSetAngleClamped"
         ],
         "status": "independent exact C proof required in build ledger"
       }
     },
     {
-      "name": "sub_800196E4",
+      "name": "CameraMoveSnapToTarget",
       "address": "0x80019c6c",
       "size": 132,
       "target_sha256": "8104b93301bbdb704407be15a0156d6fb43fb666aa618984b456e3afa7218a92",
@@ -776,7 +776,7 @@
         "source_target_sha256": "8dd0e0499c6bc6004b8d8e17f67b1b42f6a6c38985fce6286e767a733a6931cd",
         "selection": "unique_full_normalized_window",
         "dependencies": [
-          "sub_80019D60"
+          "CameraUpdateLeadPosition"
         ],
         "status": "independent exact C proof required in build ledger"
       }
@@ -791,13 +791,13 @@
         "source_target_sha256": "068e5996f06b79ae901d83b6065a39c0dcff36275f22f66a4b7103a41d18af36",
         "selection": "unique_full_normalized_window",
         "dependencies": [
-          "sub_80019DBC"
+          "CameraUpdateWatchPosition"
         ],
         "status": "independent exact C proof required in build ledger"
       }
     },
     {
-      "name": "sub_80019D60",
+      "name": "CameraUpdateLeadPosition",
       "address": "0x8001a2e8",
       "size": 92,
       "target_sha256": "907448ad67bae2ab114eba9f59525e18777d8a71e69699afd95ea9fe6a02ed56",
@@ -807,14 +807,14 @@
         "selection": "unique_full_normalized_window",
         "dependencies": [
           "EGSFrameGetOrientation",
-          "sub_80019A3C",
-          "sub_80019B94"
+          "CameraUpdatePositionState",
+          "CameraTransformPointLevel"
         ],
         "status": "independent exact C proof required in build ledger"
       }
     },
     {
-      "name": "sub_80019DBC",
+      "name": "CameraUpdateWatchPosition",
       "address": "0x8001a344",
       "size": 92,
       "target_sha256": "17b152729901554ac498d6af224b445fe4c8f3669d9507a425eb86bd38216f61",
@@ -824,14 +824,14 @@
         "selection": "unique_full_normalized_window",
         "dependencies": [
           "EGSFrameGetOrientation",
-          "sub_80019A3C",
-          "sub_80019B94"
+          "CameraUpdatePositionState",
+          "CameraTransformPointLevel"
         ],
         "status": "independent exact C proof required in build ledger"
       }
     },
     {
-      "name": "sub_80019A3C",
+      "name": "CameraUpdatePositionState",
       "address": "0x80019fc4",
       "size": 344,
       "target_sha256": "5cc79130721ac2e61e824fcd642b8a4465cf091eaa1f3063c9103ebaa2ab397c",
@@ -930,7 +930,7 @@
       }
     },
     {
-      "name": "sub_8001902C",
+      "name": "CameraMoveSetVectorClamped",
       "address": "0x800195b4",
       "size": 452,
       "compiler": "gcc-2.7.2-psx",
@@ -943,13 +943,13 @@
         "dependencies": [
           "EGSFrameGetMatrix",
           "EGSGeometry_ReverseTransformVector",
-          "sub_800196E4"
+          "CameraMoveSnapToTarget"
         ],
         "status": "independent exact C proof required in build ledger"
       }
     },
     {
-      "name": "sub_800191F0",
+      "name": "CameraMoveSetAngleClamped",
       "address": "0x80019778",
       "size": 508,
       "compiler": "gcc-2.7.2-psx",
@@ -960,15 +960,15 @@
         "source_target_sha256": "0a0856f5667397119f6e4e00952e196195cac17a53cd89f11933621812e982ab",
         "selection": "unique_full_normalized_window",
         "dependencies": [
-          "sub_80019630",
-          "sub_800196AC",
-          "sub_800196E4"
+          "CameraWrapAngle",
+          "CameraUnwrapAngleNear",
+          "CameraMoveSnapToTarget"
         ],
         "status": "independent exact C proof required in build ledger"
       }
     },
     {
-      "name": "sub_800193EC",
+      "name": "CameraMoveSetAngleFromDirection",
       "address": "0x80019974",
       "size": 356,
       "compiler": "gcc-2.7.2-psx",
@@ -983,7 +983,7 @@
           "EGSGeometryFIX_VectorGetAngleFromXZPlane",
           "EGSGeometry_ReverseTransformVector",
           "EGSGeometry_VectorGetXZAngleFromZAxis",
-          "sub_800191F0"
+          "CameraMoveSetAngleClamped"
         ],
         "status": "independent exact C proof required in build ledger"
       }
@@ -1075,7 +1075,7 @@
       }
     },
     {
-      "name": "sub_80019630",
+      "name": "CameraWrapAngle",
       "address": "0x80019bb8",
       "size": 124,
       "target_sha256": "5b3b378ab7f711e0392e18971b10cb8f89e8e538f922d96ba65bbdbcbc0cc40a",
@@ -1091,7 +1091,7 @@
       }
     },
     {
-      "name": "sub_800196AC",
+      "name": "CameraUnwrapAngleNear",
       "address": "0x80019c34",
       "size": 56,
       "target_sha256": "60656b371f2397c1c55452009fafb8d673363cece81f21570c2ee214aac2b024",
@@ -1105,7 +1105,7 @@
       }
     },
     {
-      "name": "sub_80019B94",
+      "name": "CameraTransformPointLevel",
       "address": "0x8001a11c",
       "size": 460,
       "compiler": "gcc-2.7.2-cdk",
@@ -3367,7 +3367,7 @@
   ],
   "external_functions": [
     {
-      "name": "sub_8001B584",
+      "name": "GameCameraApplyMode",
       "address": "0x8001bb0c",
       "prototype": "0x8001B000",
       "size": 4604,
@@ -3486,7 +3486,7 @@
               },
               {
                 "kind": "jump",
-                "function": "sub_80019B94",
+                "function": "CameraTransformPointLevel",
                 "instruction_offset": 364
               }
             ]
@@ -3749,7 +3749,7 @@
             "proofs": [
               {
                 "kind": "jump",
-                "function": "sub_80019B94",
+                "function": "CameraTransformPointLevel",
                 "instruction_offset": 228
               }
             ]
@@ -3777,7 +3777,7 @@
               },
               {
                 "kind": "jump",
-                "function": "sub_80019B94",
+                "function": "CameraTransformPointLevel",
                 "instruction_offset": 364
               }
             ]
@@ -4526,12 +4526,12 @@
             "proofs": [
               {
                 "kind": "jump",
-                "function": "sub_8001C838",
+                "function": "GameCameraRequestJoystickMode",
                 "instruction_offset": 120
               },
               {
                 "kind": "jump",
-                "function": "sub_8001C838",
+                "function": "GameCameraRequestJoystickMode",
                 "instruction_offset": 232
               }
             ]
@@ -4540,7 +4540,7 @@
       }
     },
     {
-      "name": "sub_80018A70",
+      "name": "CameraMoveChannelAccess",
       "address": "0x80018ff8",
       "size": 348,
       "target_sha256": "c89d155720fd322687ad0c48eb770e91412edd91b0689a76803751c0f75dd4f9",

@@ -206,9 +206,9 @@ int32_t StreamLock(void)
 
 
 /* SF1 unit: claude_main_r4 part 15 of 19 */
-/* 0x80082724: sub_80082724 (prototype MAP name StreamSynchronous; UnfilteredSyphon stream.c; kept under its existing binding name). Clears stream flag bit 0, then services stream requests (CheckStreamRequests twice per pass) until the active request list (gStreamReqListPause while the system state word is set, else gStreamReqListRun) is empty. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching; host builds keep their existing stand-in, if any. */
+/* 0x80082724: StreamSynchronous (prototype MAP name StreamSynchronous; UnfilteredSyphon stream.c; kept under its existing binding name). Clears stream flag bit 0, then services stream requests (CheckStreamRequests twice per pass) until the active request list (gStreamReqListPause while the system state word is set, else gStreamReqListRun) is empty. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching; host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-void sub_80082724(void)
+void StreamSynchronous(void)
 {
     extern uint16_t SfStreamFlags;
     extern int32_t sfSsState[] __asm__("gSystemStateWords");
@@ -463,8 +463,8 @@ void PauseTerrainStream(void)
 
 
 /* SF1 unit: claude_main_r3 part 10 of 35 */
-/* 0x80082E40: sub_80082E40 (retail inventory name). Unless terrain streaming is paused, pushes system state 6 and, when the current stream request is a VramSwap request, services stream requests until it completes. Match-main round 3, reconstructed from the US retail executable. */
-void sub_80082E40(void)
+/* 0x80082E40: StreamWaitVramSwap (retail inventory name). Unless terrain streaming is paused, pushes system state 6 and, when the current stream request is a VramSwap request, services stream requests until it completes. Match-main round 3, reconstructed from the US retail executable. */
+void StreamWaitVramSwap(void)
 {
     typedef struct SfVsTask {
         uint8_t pad00[16];

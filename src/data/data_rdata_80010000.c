@@ -423,11 +423,11 @@ extern char D_800D862C[];
 extern char D_800D8664[];
 extern char D_800D8674[];
 extern char D_800D8678[];
-extern char sub_800410D0[];
-extern char sub_80041830[];
-extern char sub_800426A0[];
-extern char sub_8004308C[];
-extern char sub_80044008[];
+extern char InterfaceModeRadarAnimate[];
+extern char InterfaceModeScopeAnimate[];
+extern char InterfaceModeNightvisionAnimate[];
+extern char InterfaceModeMenuAnimate[];
+extern char InterfaceModeInfraredAnimate[];
 extern char sub_80044780[];
 extern char sub_800447E4[];
 
@@ -1549,7 +1549,7 @@ const long D_80011B7C[4] = {
     0xffa2ff52, 0xffc0ff52, 0xffb1ff52, 0x00000000
 };
 const long D_80011B8C[9] = {
-    (long)sub_800410D0, (long)sub_80041830, (long)sub_800426A0, (long)sub_8004308C, (long)sub_80044008, (long)sub_80044780,
+    (long)InterfaceModeRadarAnimate, (long)InterfaceModeScopeAnimate, (long)InterfaceModeNightvisionAnimate, (long)InterfaceModeMenuAnimate, (long)InterfaceModeInfraredAnimate, (long)sub_80044780,
     (long)sub_800447E4, 0x00000001, 0x01010001
 };
 const long D_80011BB0[62] = {

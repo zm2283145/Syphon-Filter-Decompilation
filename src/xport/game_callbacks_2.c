@@ -8,9 +8,9 @@ sint32 sf_MovementUpdateAfterDisplay(void);
 sint32 sf_MovementUpdateBeforeDisplay(void);
 sint32 sub_8004A18C(sint32 a1, uint32 a2, sint32 a3);
 sint32 sub_8004A240(sint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9, sint32 a10);
-sint32 sub_8004A55C(sint32 a1, sint32 a2);
-sint32 sub_8004AE84(sint32 a1);
-uint32 sub_8004B20C(sint32 a1, uint32 a2);
+sint32 MovementUpdateActions(sint32 a1, sint32 a2);
+sint32 MovementIntegrateVelocity(sint32 a1);
+uint32 MovementTurnTowardVelocity(sint32 a1, uint32 a2);
 sint32 sub_8004B57C(sint16 a1);
 sint32 sf_MovementGobjMoveCAS(sint16 a1);
 sint32 sub_8004BAA8(sint32 a1, sint32 a2);
@@ -26,7 +26,7 @@ sint32 sf_ParticleInitLifeColor(sint32 a1, uint32 a2);
 sint32 sf_ParticleInitLifeColorFade(sint32 A0, sint32 a2);
 sint32 sub_8004C7B0(sint32 a1, sint32 a2);
 sint32 sub_8004CD24(sint32 a1, sint32 a2);
-sint32 sub_8004D044(void);
+sint32 ParticleTaserRandomizeColor(void);
 sint32 sub_8004D0CC(void);
 void sub_8004D114(uint32 unused, sint32 value);
 uint32 sub_8004D134(uint32 entity, uint32 output);
@@ -51,7 +51,7 @@ sint32 sub_80051530(sint32 a1, uint32 a2, sint32 a3, sint32 a4);
 sint32 sub_80051878(sint32 a1, sint32 a2, uint32 a3);
 uint32 sf_particleGlassTexture(uint32 packet, sint32 x0, sint32 y0, sint32 x1, sint32 y1, sint32 x2, sint32 y2);
 uint32 sf_ParticleBuildGlass(uint32 packet, uint32 start, uint32 delta, uint32 end, sint32 kind, uint32 textured);
-sint32 sub_80052448(sint32 value);
+sint32 ParticleRangeMask(sint32 value);
 sint32 sub_80052480(sint32 a1, sint32 a2, uint32 a3, uint32 a4, uint32 fallbackvector);
 sint32 sub_80052EF8(sint32 a1, sint32 a2, uint32 a3, uint32 a4);
 sint32 sub_800536C0(uint32 effect);
@@ -69,10 +69,10 @@ sint32 sf_ParticleUpdate(void);
 sint32 sub_80055F60(uint32 entry_flag);
 sint32 sf_NPCInitData(void);
 sint32 sub_80056588(void);
-uint32 sub_80056698(sint32 entity);
+uint32 NPCPlayNextQuipXA(sint32 entity);
 sint32 sub_80056740(sint32 a1, sint32 a2);
 sint32 sub_80056994(sint32 a1);
-uint32 sub_80056F8C(sint32 identity);
+uint32 NPCPickNPCTarget(sint32 identity);
 sint32 sub_80057BB4(sint32 a1, sint32 a2, sint32 a3, sint32 a4);
 sint32 sub_80057DD4(sint8 a1, sint32 a2);
 void sub_80057EF0(sint32 a1, sint32 a2, sint32 a3, sint16 a4);
@@ -112,7 +112,7 @@ sint32 sub_8005C9E4(sint32 a1, sint32 a2, sint32 a3);
 sint32 sub_8005D088(sint32 a1);
 sint32 sub_8005D5B0(sint32 a1);
 uint32 sub_8005DC08(uint32 entity, uint32 direction);
-sint32 sub_8005DE18(sint32 a1);
+sint32 NPCIQEveryFrame(sint32 a1);
 sint32 sub_8005EC90(sint32 a1);
 sint32 sub_8005EE00(void);
 sint32 sub_8005EEA4(sint32 a1);
@@ -135,7 +135,7 @@ sint32 sub_80061F78(sint32 a1, sint32 a2);
 sint32 sub_80062220(sint32 a1);
 void sf_LOSOverride(uint32 a1);
 sint32 sub_80062918(sint32 a1);
-sint32 sub_80062BC0(sint32 a1);
+sint32 NPCLosUpdateOtherStuff(sint32 a1);
 sint32 sub_800630C0(sint32 a1, sint32 a2);
 sint32 sub_800638E4(void);
 sint32 sf_NPCLosToPCProcess(sint32 a1, sint32 a2);
@@ -150,7 +150,7 @@ uint32 sub_80065FA0(sint32 identity);
 uint32 sub_80066848(sint16 identity);
 void sf_NPCCopKilledWashington(sint16 id, sint16 by, sint32 ref, sint32 objective, sint32 objective2);
 void sub_80066B10(sint32 identity, sint16 partner, sint32 entity_index, sint32 first_flag, sint16 second_flag, sint32 selector);
-sint32 sub_80066D74(sint32 a1);
+sint32 NPCDamagedByPC(sint32 a1);
 sint32 sf_NPCCombatModeCallback(sint32 a1);
 sint32 sf_NPCSetCopDeactivateCallback(sint32 a1);
 sint32 sf_NPCSetInteractEnteredRangeCallback(sint32 a1);
@@ -188,34 +188,34 @@ sint32 sub_8006BE10(sint32 a1, sint32 a2);
 sint32 sub_8006BF1C(void);
 void sf_SysSetSongVolPan(sint32 mode, uint32 channel, sint32 entity, sint32 left, sint16 right);
 uint32 sub_8006C0BC(sint32 mode, uint32 channel, sint32 entity, uint32 left_output, uint32 right_output);
-sint32 sub_8006C0E8(sint32 a1, uint32 a2, uint32 a3, uint32 a4);
+sint32 SysPlaySongVolPanPitch(sint32 a1, uint32 a2, uint32 a3, uint32 a4);
 sint32 sub_8006C12C(unsigned __int8 a1);
 sint32 sf_SysSoundIsXAPlaying(void);
-sint32 sub_8006C328(sint32 a1);
+sint32 SysSoundStopXAInRange(sint32 a1);
 sint32 sub_8006C440(void);
 sint32 sub_8006C5F0(void);
 sint32 sub_8006C620(uint32 a1, sint32 a2, sint32 a3);
 sint32 sub_8006C7CC(void);
-sint32 sub_8006C824(void);
-sint32 sub_8006C874(uint32 entity_index);
+sint32 SysSoundResetXARequests(void);
+sint32 iSndGetLevelQuip(uint32 entity_index);
 uint32 sub_8006C9A0(uint32 expected_type, uint32 entity_index);
 uint32 sub_8006C9D4(sint32 mode, sint32 entity_index);
 sint32 sub_8006CA74(sint32 request, sint32 entity);
 sint32 sub_8006CB54(uint32 data);
-sint32 sub_8006CB74(uint32 data, sint32 parameter);
+sint32 SoundPlayRandomXAFromTable(uint32 data, sint32 parameter);
 sint32 sf_SysPlayWpnSnd(sint32 a1, sint32 a2, sint32 a3, sint32 a4);
 sint32 sf_SysSetMusicExciteLevel(unsigned __int8 a1);
 sint32 sf_SysUpdateMusicExciteLevel(sint32 a1);
 sint32 sub_8006CFBC(sint32 a1);
 void sub_8006D37C(void);
 sint32 sf_SysSoundSetShootingExciteLevel(void);
-sint32 sub_8006D408(sint32 a1);
-sint32 sub_8006D610(sint32 a1);
-uint32 sub_8006D6E0(uint32 first, uint32 second);
-sint32 sub_8006D708(sint32 a1);
+sint32 SysSoundScheduleExciteSong(sint32 a1);
+sint32 SysSoundUpdate(sint32 a1);
+uint32 SysSoundQueueExciteSong(uint32 first, uint32 second);
+sint32 CollisionGobjUpdatePushMotion(sint32 a1);
 void sub_8006DA20(sint32 a1, sint32 a2);
-sint32 sub_8006DAE0(sint32 a1);
-sint32 sub_8006DDEC(sint32 a1, uint32 a2);
+sint32 CollisionGobjUpdateDetectorFollow(sint32 a1);
+sint32 CollisionGobjSetHandDetector(sint32 a1, uint32 a2);
 sint32 sub_8006E064(void);
 sint32 sub_8006E084(sint32 a1, uint32 a2);
 sint32 sub_8006E0B8(sint32 a1, uint32 a2);
@@ -244,15 +244,15 @@ sint32 sf_callbacks_page_2(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8004A55Cu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_8004A55C((sint32)args[0], (sint32)args[1]);
+        *result = (uint32)MovementUpdateActions((sint32)args[0], (sint32)args[1]);
         return 1;
     case 0x8004AE84u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8004AE84((sint32)args[0]);
+        *result = (uint32)MovementIntegrateVelocity((sint32)args[0]);
         return 1;
     case 0x8004B20Cu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_8004B20C((sint32)args[0], (uint32)args[1]);
+        *result = (uint32)MovementTurnTowardVelocity((sint32)args[0], (uint32)args[1]);
         return 1;
     case 0x8004B57Cu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -330,7 +330,7 @@ sint32 sf_callbacks_page_2(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sub_8004CD24((sint32)args[0], (sint32)args[1]);
         return 1;
     case 0x8004D044u:
-        *result = (uint32)sub_8004D044();
+        *result = (uint32)ParticleTaserRandomizeColor();
         return 1;
     case 0x8004D0CCu:
         *result = (uint32)sub_8004D0CC();
@@ -428,7 +428,7 @@ sint32 sf_callbacks_page_2(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80052448u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80052448((sint32)args[0]);
+        *result = (uint32)ParticleRangeMask((sint32)args[0]);
         return 1;
     case 0x80052480u:
         if (argc < 5u) sf_callback_arity_error(target, 5u, argc);
@@ -493,7 +493,7 @@ sint32 sf_callbacks_page_2(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80056698u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80056698((sint32)args[0]);
+        *result = (uint32)NPCPlayNextQuipXA((sint32)args[0]);
         return 1;
     case 0x80056740u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -505,7 +505,7 @@ sint32 sf_callbacks_page_2(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80056F8Cu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80056F8C((sint32)args[0]);
+        *result = (uint32)NPCPickNPCTarget((sint32)args[0]);
         return 1;
     case 0x80057BB4u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
@@ -662,7 +662,7 @@ sint32 sf_callbacks_page_2(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8005DE18u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8005DE18((sint32)args[0]);
+        *result = (uint32)NPCIQEveryFrame((sint32)args[0]);
         return 1;
     case 0x8005EC90u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -737,7 +737,7 @@ sint32 sf_callbacks_page_2(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80062BC0u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80062BC0((sint32)args[0]);
+        *result = (uint32)NPCLosUpdateOtherStuff((sint32)args[0]);
         return 1;
     case 0x800630C0u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -797,7 +797,7 @@ sint32 sf_callbacks_page_2(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80066D74u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80066D74((sint32)args[0]);
+        *result = (uint32)NPCDamagedByPC((sint32)args[0]);
         return 1;
     case 0x800671ACu:
         *result = (uint32)sub_800671AC();
@@ -921,7 +921,7 @@ sint32 sf_callbacks_page_2(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8006C0E8u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
-        *result = (uint32)sub_8006C0E8((sint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3]);
+        *result = (uint32)SysPlaySongVolPanPitch((sint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3]);
         return 1;
     case 0x8006C12Cu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -932,7 +932,7 @@ sint32 sf_callbacks_page_2(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8006C328u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8006C328((sint32)args[0]);
+        *result = (uint32)SysSoundStopXAInRange((sint32)args[0]);
         return 1;
     case 0x8006C440u:
         *result = (uint32)sub_8006C440();
@@ -948,11 +948,11 @@ sint32 sf_callbacks_page_2(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sub_8006C7CC();
         return 1;
     case 0x8006C824u:
-        *result = (uint32)sub_8006C824();
+        *result = (uint32)SysSoundResetXARequests();
         return 1;
     case 0x8006C874u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8006C874((uint32)args[0]);
+        *result = (uint32)iSndGetLevelQuip((uint32)args[0]);
         return 1;
     case 0x8006C9A0u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -972,7 +972,7 @@ sint32 sf_callbacks_page_2(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8006CB74u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_8006CB74((uint32)args[0], (sint32)args[1]);
+        *result = (uint32)SoundPlayRandomXAFromTable((uint32)args[0], (sint32)args[1]);
         return 1;
     case 0x8006CE48u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
@@ -998,19 +998,19 @@ sint32 sf_callbacks_page_2(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8006D408u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8006D408((sint32)args[0]);
+        *result = (uint32)SysSoundScheduleExciteSong((sint32)args[0]);
         return 1;
     case 0x8006D610u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8006D610((sint32)args[0]);
+        *result = (uint32)SysSoundUpdate((sint32)args[0]);
         return 1;
     case 0x8006D6E0u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_8006D6E0((uint32)args[0], (uint32)args[1]);
+        *result = (uint32)SysSoundQueueExciteSong((uint32)args[0], (uint32)args[1]);
         return 1;
     case 0x8006D708u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8006D708((sint32)args[0]);
+        *result = (uint32)CollisionGobjUpdatePushMotion((sint32)args[0]);
         return 1;
     case 0x8006DA20u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -1018,11 +1018,11 @@ sint32 sf_callbacks_page_2(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8006DAE0u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8006DAE0((sint32)args[0]);
+        *result = (uint32)CollisionGobjUpdateDetectorFollow((sint32)args[0]);
         return 1;
     case 0x8006DDECu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_8006DDEC((sint32)args[0], (uint32)args[1]);
+        *result = (uint32)CollisionGobjSetHandDetector((sint32)args[0], (uint32)args[1]);
         return 1;
     case 0x8006E064u:
         *result = (uint32)sub_8006E064();

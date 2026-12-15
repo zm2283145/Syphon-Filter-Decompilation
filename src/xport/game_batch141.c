@@ -84,5 +84,5 @@ sint32 sub_80153D88(uint32 record, uint32 output)
     w_u16(0x80116A98u, 0u);
     w_u16(0x80116A9Au, 0xFFFFu);
     w_u8(0x801169C0u, 0u);
-    return sub_8006C824();
+    return SysSoundResetXARequests();
 }

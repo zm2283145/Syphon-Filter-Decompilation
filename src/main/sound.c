@@ -159,17 +159,17 @@ void SysInitSound(int32_t name, int32_t arg1)
     extern char *sfSisStrcpy(char *d, char *s) __asm__("strcpy");
     extern int32_t sfSisStrlen(char *s) __asm__("strlen");
     extern int32_t sfSisStrcmp(char *a, char *b) __asm__("strcmp");
-    extern int32_t sfSisVab(void *vh, void *vb) __asm__("sub_800BED04");
+    extern int32_t sfSisVab(void *vh, void *vb) __asm__("SoundRegisterVABWhole");
     extern int16_t sfSisVabDone(void) __asm__("SoundRegisterVABComplete");
     extern void sfSisFree(void *p) __asm__("EGSMemFree");
     extern void sfSisMidi(void *p) __asm__("SoundRegisterMIDI");
-    extern void sfSisLoaded(int32_t a, int32_t b) __asm__("sub_800BF2A0");
+    extern void sfSisLoaded(int32_t a, int32_t b) __asm__("SetupAllLoaded");
     extern void sfSisReverbOn(void) __asm__("ReverbOn");
     extern void sfSisFootsteps(void) __asm__("SoundSetupFootsteps");
     extern void sfSisMaster(int32_t ch, int32_t vol) __asm__("SetMasterVolume");
     extern void sfSisStereo(int32_t mode) __asm__("SetStereoMode");
     extern void sfSisExcite(int32_t level) __asm__("SysSetMusicExciteLevel");
-    extern void sfSisFinish(void) __asm__("sub_8006C824");
+    extern void sfSisFinish(void) __asm__("SysSoundResetXARequests");
     char buf[32];
     void **hog;
     void *vb;
@@ -264,9 +264,9 @@ void SysInitMenuSoundBank(void)
     extern int32_t sfImsXA __asm__("SfWord_801167F8");
     extern int32_t sfImsLoad(void *name, void **out, int32_t flags) __asm__("SysLoadData");
     extern int32_t sfImsRegisterXA(void *xh) __asm__("SoundRegisterXA");
-    extern int32_t sfImsRegisterVAB(void *vh, void *vb) __asm__("sub_800BED04");
+    extern int32_t sfImsRegisterVAB(void *vh, void *vb) __asm__("SoundRegisterVABWhole");
     extern int16_t sfImsVABComplete(void) __asm__("SoundRegisterVABComplete");
-    extern void sfImsSetupAllLoaded(int32_t a, int32_t b) __asm__("sub_800BF2A0");
+    extern void sfImsSetupAllLoaded(int32_t a, int32_t b) __asm__("SetupAllLoaded");
     extern void *sfImsGetHeap(void) __asm__("EGSMemGetHeap");
     extern void sfImsSetHeap(void *heap) __asm__("EGSMemSetHeap");
     void *xh;
@@ -630,14 +630,14 @@ void SysSoundGetSongVolPan(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint3
 /* 0x8006CB54: same instruction shape as Syphon Filter 2 (SCUS-94451) CobjForceExitFromHotboxesInActiveSectors at 0x800983E8. Name aligned by prototype SIPHON.MAP (order) only; the demo MAP count disagrees, so it stays uncertain. */
 void SysSoundPlayRandXA(uint8_t *table)
 {
-    extern void sub_8006CB74(void *table, uint8_t *source);
-    sub_8006CB74(table, 0);
+    extern void SoundPlayRandomXAFromTable(void *table, uint8_t *source);
+    SoundPlayRandomXAFromTable(table, 0);
 }
 
 
 /* SF1 unit: claude_main_r1 part 11 of 29 */
-/* 0x8006C0E8: sub_8006C0E8 (retail inventory name). Plays song handle SfSongHandles[song] with PlaySoundVolPan and halfword volume, pan and pitch. Reconstructed from the US retail executable. */
-void sub_8006C0E8(int32_t song, int16_t vol, int16_t pan, int16_t pitch)
+/* 0x8006C0E8: SysPlaySongVolPanPitch (retail inventory name). Plays song handle SfSongHandles[song] with PlaySoundVolPan and halfword volume, pan and pitch. Reconstructed from the US retail executable. */
+void SysPlaySongVolPanPitch(int32_t song, int16_t vol, int16_t pan, int16_t pitch)
 {
     extern int32_t SfSongHandles[];
     extern void PlaySoundVolPan(int32_t handle, int32_t vol, int32_t pan, int32_t pitch);
@@ -647,19 +647,19 @@ void sub_8006C0E8(int32_t song, int16_t vol, int16_t pan, int16_t pitch)
 
 
 /* SF1 unit: claude_main_r2 part 6 of 8 */
-/* 0x8006C12C: sub_8006C12C (retail inventory name). Stops the excite song when one is set, then calls sub_800C0A78 and sub_800C1B54 with the low byte of channel. The callee 0x8006BE10 is the existing MAIN binding sf_lower_stop_song_request (prototype SysStopSong). Match-main round 2, reconstructed from the US retail executable. */
+/* 0x8006C12C: sub_8006C12C (retail inventory name). Stops the excite song when one is set, then calls PauseMusicUnderscore and sub_800C1B54 with the low byte of channel. The callee 0x8006BE10 is the existing MAIN binding sf_lower_stop_song_request (prototype SysStopSong). Match-main round 2, reconstructed from the US retail executable. */
 void sub_8006C12C(int32_t channel)
 {
     extern int32_t SfWord_8011680C;
     extern int32_t SfSoundExciteSongChannel;
     extern int32_t SfSoundExciteSongId;
     extern uint32_t sf_lower_stop_song_request(uint32_t kind, uint32_t channel);
-    extern void sub_800C0A78(int32_t channel);
+    extern void PauseMusicUnderscore(int32_t channel);
     extern void sub_800C1B54(int32_t channel);
 
     if (SfWord_8011680C != -1)
         sf_lower_stop_song_request(SfSoundExciteSongChannel, SfSoundExciteSongId);
-    sub_800C0A78(channel & 0xFF);
+    PauseMusicUnderscore(channel & 0xFF);
     sub_800C1B54(channel & 0xFF);
 }
 
@@ -696,9 +696,9 @@ void SndSysCheckXADoneCallback(void *player)
 }
 #endif
 
-/* 0x8006C204: sub_8006C204 (authored name; unnamed static inside the demo SIPHON.MAP SndSysCheckXADoneCallback span). Plays the next XA track of a player's sequence through SysPlayXA, advances the sequence index and, while tracks remain, queues SndSysCheckXADoneCallback after 20 ticks. Reconstructed from the US retail executable. */
+/* 0x8006C204: SysSoundPlayNextXAInString (authored name; unnamed static inside the demo SIPHON.MAP SndSysCheckXADoneCallback span). Plays the next XA track of a player's sequence through SysPlayXA, advances the sequence index and, while tracks remain, queues SndSysCheckXADoneCallback after 20 ticks. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-void sub_8006C204(void *player)
+void SysSoundPlayNextXAInString(void *player)
 {
     typedef struct SfXaSequence {
         uint8_t (*ready)(void);
@@ -721,9 +721,9 @@ void sub_8006C204(void *player)
 }
 #endif
 
-/* 0x8006C280: sub_8006C280 (authored name; unnamed static inside the demo SIPHON.MAP SndSysCheckXADoneCallback span). Waits for an XA sequence's optional ready callback and then queues sub_8006C204 for the next tick. Reconstructed from the US retail executable. */
+/* 0x8006C280: SysSoundContinueXAString (authored name; unnamed static inside the demo SIPHON.MAP SndSysCheckXADoneCallback span). Waits for an XA sequence's optional ready callback and then queues SysSoundPlayNextXAInString for the next tick. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-void sub_8006C280(void *player)
+void SysSoundContinueXAString(void *player)
 {
     typedef struct SfXaSequence {
         uint8_t (*ready)(void);
@@ -735,16 +735,16 @@ void sub_8006C280(void *player)
         void (*callback)(void *player);
         SfXaSequence *sequence;
     } SfXaPlayer;
-    extern void sub_8006C204(void *player);
+    extern void SysSoundPlayNextXAInString(void *player);
     uint8_t (*ready)(void) = ((SfXaPlayer *)player)->sequence->ready;
 
     if (ready == NULL || ready()) {
-        SysExeTickQueueTimer(sub_8006C204, 1, (int32_t)player);
+        SysExeTickQueueTimer(SysSoundPlayNextXAInString, 1, (int32_t)player);
     }
 }
 #endif
 
-/* 0x8006C2E4: sub_8006C2E4 (authored name kept because overlay bindings already call it; the demo SIPHON.MAP names the aligned routine SysSoundStartXAString (demo 0x8006CE28), uncertain). Starts an XA sequence: stops current XA, sets the player's callback to sub_8006C280, rewinds the sequence index and runs sub_8006C280. Reconstructed from the US retail executable. */
+/* 0x8006C2E4: sub_8006C2E4 (authored name kept because overlay bindings already call it; the demo SIPHON.MAP names the aligned routine SysSoundStartXAString (demo 0x8006CE28), uncertain). Starts an XA sequence: stops current XA, sets the player's callback to SysSoundContinueXAString, rewinds the sequence index and runs SysSoundContinueXAString. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
 void sub_8006C2E4(void *player)
 {
@@ -759,20 +759,20 @@ void sub_8006C2E4(void *player)
         SfXaSequence *sequence;
     } SfXaPlayer;
     extern void SysStopXA(void);
-    extern void sub_8006C280(void *player);
+    extern void SysSoundContinueXAString(void *player);
 
     SysStopXA();
-    ((SfXaPlayer *)player)->callback = sub_8006C280;
+    ((SfXaPlayer *)player)->callback = SysSoundContinueXAString;
     ((SfXaPlayer *)player)->sequence->index = 0;
-    sub_8006C280(player);
+    SysSoundContinueXAString(player);
 }
 #endif
 
 
 /* SF1 unit: demo_map_matches part 105 of 270 */
-/* 0x8006C328: sub_8006C328 (authored name; already bound under this name for its callers). Selects a sector window for one of twelve XA stream states and, when an XA stream is playing (PlayingXA) with its current sector inside that window, stops it through SysStopXA. Reconstructed from the US retail executable. */
+/* 0x8006C328: SysSoundStopXAInRange (authored name; already bound under this name for its callers). Selects a sector window for one of twelve XA stream states and, when an XA stream is playing (PlayingXA) with its current sector inside that window, stops it through SysStopXA. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-void sub_8006C328(uint32_t index)
+void SysSoundStopXAInRange(uint32_t index)
 {
     typedef struct SfXaState { int32_t request; int32_t word4; int16_t sector; } SfXaState;
     extern int32_t SfWord_80128DA0;
@@ -857,7 +857,7 @@ void iSndXACB(void)
     extern void UnprepareXA(void);
     extern void UnpauseTerrainStream(void);
     extern void iSndCalcVolPan(int32_t type, int32_t song, void *source, void *position, int16_t *vol, int16_t *pan);
-    extern void sub_800C1234(int32_t handle, int32_t track, int32_t vol, int32_t pan);
+    extern void SetXAVolumePan(int32_t handle, int32_t track, int32_t vol, int32_t pan);
     extern void SysPlayXA(int32_t track, void *source, int32_t queue);
     SfXaRequest *req = &SfXaRequest_80128DA0;
     void *src;
@@ -877,7 +877,7 @@ void iSndXACB(void)
         } else {
             if (SfXaRequest_80128DA0.id != -1 && SfXaRequest_80128DA0.track != -1) {
                 iSndCalcVolPan(4, -1, sfXqObjs[SfXaRequest_80128DA0.id].runtime, 0, &vol, &pan);
-                sub_800C1234(SfWord_801167F8, SfXaRequest_80128DA0.track, vol, pan);
+                SetXAVolumePan(SfWord_801167F8, SfXaRequest_80128DA0.track, vol, pan);
             }
             req->state = -1;
             EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)iSndXACB, 1, 0xE0C00000);
@@ -982,8 +982,8 @@ void iSndQueueXACB(void)
 
 
 /* SF1 unit: claude_main_r1 part 14 of 29 */
-/* 0x8006C824: sub_8006C824 (retail inventory name). Resets the current XA request (word 0x80128DA0, halfwords 0x80128DA4..A8) and the queued XA request (sf_engine_xa_queue_word, SfQueuedXaFieldB0..B4) to -1. Match-main round 2, reconstructed from the US retail executable. */
-void sub_8006C824(void)
+/* 0x8006C824: SysSoundResetXARequests (retail inventory name). Resets the current XA request (word 0x80128DA0, halfwords 0x80128DA4..A8) and the queued XA request (sf_engine_xa_queue_word, SfQueuedXaFieldB0..B4) to -1. Match-main round 2, reconstructed from the US retail executable. */
+void SysSoundResetXARequests(void)
 {
     extern int32_t SfWord_80128DA0;
     extern int16_t SfHalf_80128DA4;
@@ -1022,9 +1022,9 @@ void SysStopXA(void)
 
 
 /* SF1 unit: demo_map_matches part 107 of 270 */
-/* 0x8006C874: sub_8006C874 (demo SIPHON.MAP name iSndGetLevelQuip at the aligned position (not in the prototype MAP); kept as sub_8006C874 because existing callers bind it under this name). Returns the XA quip track for a level-relative track number: picks one of ten per-level-group int16 track tables by gSysInfo and returns entry track-1, or 177 when the level has no table. Reconstructed from the US retail executable. */
+/* 0x8006C874: iSndGetLevelQuip (demo SIPHON.MAP name iSndGetLevelQuip at the aligned position (not in the prototype MAP); kept as iSndGetLevelQuip because existing callers bind it under this name). Returns the XA quip track for a level-relative track number: picks one of ten per-level-group int16 track tables by gSysInfo and returns entry track-1, or 177 when the level has no table. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_8006C874(int32_t song, int32_t track)
+int32_t iSndGetLevelQuip(int32_t song, int32_t track)
 {
     extern int16_t gSysInfo;
     extern int16_t SfQuipTrack_8010CE90[];
@@ -1069,27 +1069,27 @@ int32_t sub_8006C874(int32_t song, int32_t track)
 /* 0x8006C9A0: SysSoundIsThisRightQuip (demo MAP name only; same 52-byte size and slot after iSndGetLevelQuip). Tests whether the level quip lookup returns the expected id. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 int32_t SysSoundIsThisRightQuip(int32_t a, int32_t expected, int32_t b)
 {
-    extern int32_t sub_8006C874(int32_t a, int32_t b);
+    extern int32_t iSndGetLevelQuip(int32_t a, int32_t b);
 
-    return sub_8006C874(a, b) == expected;
+    return iSndGetLevelQuip(a, b) == expected;
 }
 
 
 /* SF1 unit: demo_map_matches part 68 of 270 */
-/* 0x8006C9D4: SysSoundQueueXA (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Queues an XA track: resolves the track through sub_8006C874 unless the song is -1, resets the queued XA state words and schedules iSndQueueXACB through EGSDisplayQueueInterrupt after 100 ticks. Reconstructed from the US retail executable. */
+/* 0x8006C9D4: SysSoundQueueXA (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Queues an XA track: resolves the track through iSndGetLevelQuip unless the song is -1, resets the queued XA state words and schedules iSndQueueXACB through EGSDisplayQueueInterrupt after 100 ticks. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
 void SysSoundQueueXA(int32_t song, int32_t track)
 {
     extern int16_t SfQueuedXaFieldB0;
     extern int16_t SfQueuedXaFieldB2;
     extern int16_t SfQueuedXaFieldB4;
-    extern int32_t sub_8006C874(int32_t song, int32_t track);
+    extern int32_t iSndGetLevelQuip(int32_t song, int32_t track);
     extern void iSndQueueXACB(void);
 
     if (song == -1) {
         SfQueuedXaFieldB4 = track;
     } else {
-        SfQueuedXaFieldB4 = sub_8006C874(song, track);
+        SfQueuedXaFieldB4 = iSndGetLevelQuip(song, track);
     }
     SF_ENGINE_XA_QUEUE_WORD = 0xfffffffdu;
     SfQueuedXaFieldB0 = -1;
@@ -1169,7 +1169,7 @@ void SysSoundPlayRandTimeLimitedNoRepeatGobjXA(void *table, void *gobj)
 /* US 0x8006CB74: game_batch66.c and MrSapps/UnfilteredSyphon 8950f27 sound.c
    (used with permission). Retail considers only the first four IDs. */
 #ifdef SF_PS1_MATCHING
-void sub_8006CB74(void *input, uint8_t *source)
+void SoundPlayRandomXAFromTable(void *input, uint8_t *source)
 {
     typedef struct {
         uint32_t used;
@@ -1199,17 +1199,17 @@ void sub_8006CB74(void *input, uint8_t *source)
 }
 #endif
 
-/* 0x8006CC94: SysSoundPlayRandTimeLimitedGobjXA (demo SIPHON.MAP name; not in the prototype MAP, so the name rests on demo address-order alignment only). When no XA is playing and the table's interval has elapsed since its last play tick, plays a random line through sub_8006CB74 and records the next allowed tick. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8006CC94: SysSoundPlayRandTimeLimitedGobjXA (demo SIPHON.MAP name; not in the prototype MAP, so the name rests on demo address-order alignment only). When no XA is playing and the table's interval has elapsed since its last play tick, plays a random line through SoundPlayRandomXAFromTable and records the next allowed tick. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
 void SysSoundPlayRandTimeLimitedGobjXA(void *table, void *gobj)
 {
     typedef struct { uint32_t used; int16_t ids[32]; uint32_t next; uint32_t interval; } SfRandGobjXA;
     SfRandGobjXA *p = table;
-    extern void sub_8006CB74(void *table, uint8_t *gobj);
+    extern void SoundPlayRandomXAFromTable(void *table, uint8_t *gobj);
     extern uint32_t gExeTick;
 
     if ((uint8_t)SysSoundIsXAPlaying() == 0 && gExeTick > p->next) {
-        sub_8006CB74(p, gobj);
+        SoundPlayRandomXAFromTable(p, gobj);
         p->next = gExeTick + p->interval;
     }
 }
@@ -1217,7 +1217,7 @@ void SysSoundPlayRandTimeLimitedGobjXA(void *table, void *gobj)
 
 
 /* SF1 unit: demo_map_matches part 23 of 270 */
-/* 0x8006CD78: SoundPlayXACASAnimCB (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). CAS animation callback: on event 86 for an NPC of type 11 in sniper mode, plays a random XA line through sub_8006CB74 at most once every 61 ticks. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8006CD78: SoundPlayXACASAnimCB (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). CAS animation callback: on event 86 for an NPC of type 11 in sniper mode, plays a random XA line through SoundPlayRandomXAFromTable at most once every 61 ticks. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
 void SoundPlayXACASAnimCB(int16_t id, int32_t event)
 {
@@ -1230,7 +1230,7 @@ void SoundPlayXACASAnimCB(int16_t id, int32_t event)
     extern int32_t sfXaExeTick __asm__("gExeTick");
     extern int32_t SfWord_80116048;
     extern uint8_t SfData_8010CFD4[];
-    extern void sub_8006CB74(void *table, uint8_t *gobj);
+    extern void SoundPlayRandomXAFromTable(void *table, uint8_t *gobj);
     uint8_t *gobj;
     uint8_t *npc;
 
@@ -1239,7 +1239,7 @@ void SoundPlayXACASAnimCB(int16_t id, int32_t event)
         npc = *(uint8_t **)(gobj + 28);
         if (npc != NULL && npc[82] == 11 && sfXaSniperMode != 0
             && abs(SfWord_80116048 - sfXaExeTick) > 60) {
-            sub_8006CB74(SfData_8010CFD4, gobj);
+            SoundPlayRandomXAFromTable(SfData_8010CFD4, gobj);
             SfWord_80116048 = sfXaExeTick;
         }
     }
@@ -1471,9 +1471,9 @@ void SfSoundRequestExcite(void)
 
 
 /* SF1 unit: demo_map_matches part 199 of 270 */
-/* 0x8006D408: sub_8006D408 (authored name; retail-only routine with no counterpart in either MAP). Retail-only excite-song random scheduler: stops or plays the excite song, may queue SfSoundPlayExciteSong in the title state after tick 150, then picks the next random delay and toggles the scheduler state byte. Reconstructed from the US retail executable. */
+/* 0x8006D408: SysSoundScheduleExciteSong (authored name; retail-only routine with no counterpart in either MAP). Retail-only excite-song random scheduler: stops or plays the excite song, may queue SfSoundPlayExciteSong in the title state after tick 150, then picks the next random delay and toggles the scheduler state byte. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-void sub_8006D408(void)
+void SysSoundScheduleExciteSong(void)
 {
     extern uint8_t SfByte_80116818;
     extern int32_t SfSoundExciteSongChannel;
@@ -1525,8 +1525,8 @@ void sub_8006D408(void)
 
 
 /* SF1 unit: claude_main_r3 part 33 of 35 */
-/* 0x8006D610: sub_8006D610 (retail inventory name). Per-frame sound update: processes the threat music, reapplies the volume/pan of the active song slots and calls sub_8006D408 when its timer has elapsed. Match-main round 3, reconstructed from the US retail executable. */
-void sub_8006D610(void)
+/* 0x8006D610: SysSoundUpdate (retail inventory name). Per-frame sound update: processes the threat music, reapplies the volume/pan of the active song slots and calls SysSoundScheduleExciteSong when its timer has elapsed. Match-main round 3, reconstructed from the US retail executable. */
+void SysSoundUpdate(void)
 {
     typedef struct SfSgSlot {
         int32_t bank;
@@ -1545,7 +1545,7 @@ void sub_8006D610(void)
 #define SF_SG_SLOTS ((SfSgSlot *)(void *)SfData_8011E8C8)
 #endif
     extern void SoundProcessThreat(void);
-    extern void sub_8006D408(void);
+    extern void SysSoundScheduleExciteSong(void);
     int32_t i;
 
     SoundProcessThreat();
@@ -1556,14 +1556,14 @@ void sub_8006D610(void)
         }
     }
     if (SfWord_8011680C != (uint32_t)-1 && SfWord_8011680C < gSystemTick[0] - SfWord_80116808)
-        sub_8006D408();
+        SysSoundScheduleExciteSong();
 #undef SF_SG_SLOTS
 }
 
 
 /* SF1 unit: claude_main_r1 part 5 of 29 */
-/* 0x8006D6E0: sub_8006D6E0 (retail inventory name; no MAP name applied). Queues an excite song: stores the channel and song id, clears the played flag, sets a 60-tick delay and records gSystemTick (called by WHOUSE with 0, 0x18). Reconstructed from the US retail executable. */
-void sub_8006D6E0(int32_t channel, int32_t song)
+/* 0x8006D6E0: SysSoundQueueExciteSong (retail inventory name; no MAP name applied). Queues an excite song: stores the channel and song id, clears the played flag, sets a 60-tick delay and records gSystemTick (called by WHOUSE with 0, 0x18). Reconstructed from the US retail executable. */
+void SysSoundQueueExciteSong(int32_t channel, int32_t song)
 {
     extern int32_t SfSoundExciteSongChannel;
     extern int32_t SfSoundExciteSongId;
@@ -1581,17 +1581,17 @@ void sub_8006D6E0(int32_t channel, int32_t song)
 
 
 /* SF1 unit: claude_main_r12 part 5 of 7 */
-/* 0x8006D708: sub_8006D708 (prototype collision.c func_8006D9F4, a static with no MAP entry). Per-frame update of a pushing/held collision object: refreshes the collision state (sub_8006DAE0, sub_8006DDEC), runs the detector motion of the current (in mode 3) and secondary detectors, updates velocity and (retail: only when the anim flag 2 is set) movement, re-selects the push detector in mode 3, then offsets the active detector (SfCdActiveDetector: the grab detector, else the current one) by the object position/delta and, for the grab detector, collects contacts with sub_80096A90 and applies the push correction. Retail differs from the prototype in the callee split, the movement-update condition and the contact routine. Clean C (the prototype's never-set blocked flag stays). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/collision.c, used with the author's permission) as orientation. PS1-only: host builds keep their stub. */
+/* 0x8006D708: CollisionGobjUpdatePushMotion (prototype collision.c func_8006D9F4, a static with no MAP entry). Per-frame update of a pushing/held collision object: refreshes the collision state (CollisionGobjUpdateDetectorFollow, CollisionGobjSetHandDetector), runs the detector motion of the current (in mode 3) and secondary detectors, updates velocity and (retail: only when the anim flag 2 is set) movement, re-selects the push detector in mode 3, then offsets the active detector (SfCdActiveDetector: the grab detector, else the current one) by the object position/delta and, for the grab detector, collects contacts with CollisionDetectorCollideFaces and applies the push correction. Retail differs from the prototype in the callee split, the movement-update condition and the contact routine. Clean C (the prototype's never-set blocked flag stays). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/collision.c, used with the author's permission) as orientation. PS1-only: host builds keep their stub. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_8006D708(SfCdGobj *obj)
+int32_t CollisionGobjUpdatePushMotion(SfCdGobj *obj)
 {
-    extern void sub_8006DAE0(SfCdGobj *);
-    extern void sub_8006DDEC(SfCdGobj *, int32_t);
+    extern void CollisionGobjUpdateDetectorFollow(SfCdGobj *);
+    extern void CollisionGobjSetHandDetector(SfCdGobj *, int32_t);
     extern void sfDetMotion_(SfCdGobj *, int32_t, SfCdDet *, void *, int32_t, SfCdVec *) __asm__("CollisionPhysicsGobj_DetectorMotion");
     extern void sfUpdVel_(SfCdGobj *, int32_t, int32_t) __asm__("MovementGobjUpdateVelocity");
     extern void sfUpdMove_(SfCdGobj *, int32_t, int32_t) __asm__("MovementGobjUpdateMovement");
     extern void sfSetPush_(SfCdGobj *, int32_t) __asm__("SfSelectLinkedEntry");
-    extern void sub_80096A90(SfCdGobj *, SfCdDet *, int32_t, void *, int32_t *);
+    extern void CollisionDetectorCollideFaces(SfCdGobj *, SfCdDet *, int32_t, void *, int32_t *);
     SfCdVec pos;
     SfCdVec delta;
     SfCdInfo *info;
@@ -1600,8 +1600,8 @@ int32_t sub_8006D708(SfCdGobj *obj)
     uint8_t blocked = 0;
 
     info = obj->move->coll;
-    sub_8006DAE0(obj);
-    sub_8006DDEC(obj, 1);
+    CollisionGobjUpdateDetectorFollow(obj);
+    CollisionGobjSetHandDetector(obj, 1);
     det = info->unk20;
     if (det != NULL && obj->move->coll->mode == 3) {
         sfDetMotion_(obj, 0, det, det->records, det->unk16C, &info->unk3C);
@@ -1621,7 +1621,7 @@ int32_t sub_8006D708(SfCdGobj *obj)
         info->unk20 = info->push;
         sfSetPush_(obj, 0);
     }
-    sub_8006DDEC(obj, 0);
+    CollisionGobjSetHandDetector(obj, 0);
     pos = obj->move->curPos;
     delta = obj->move->nextDelta;
     det = SfCdActiveDetector(info);
@@ -1640,7 +1640,7 @@ int32_t sub_8006D708(SfCdGobj *obj)
             det->unk16C = 0;
             cur->unk16C = 0;
         } else {
-            sub_80096A90(obj, det, 0x7FFFFFFF, cur->records, &cur->unk16C);
+            CollisionDetectorCollideFaces(obj, det, 0x7FFFFFFF, cur->records, &cur->unk16C);
         }
         if (cur->unk16C != 0 && !blocked) {
             delta.vx += det->unk15C.vx;
@@ -1718,9 +1718,9 @@ void SfSelectLinkedEntry(const void * actor_view, int32_t mode)
 
 
 /* SF1 unit: demo_map_matches part 144 of 270 */
-/* 0x8006DAE0: sub_8006DAE0 (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_8006DDB4 (collision.c) is unnamed in the prototype SIPHON.MAP). Collision detector follow update: transforms each attached detector's offset through its frame (or the object's animation frame), stores the object-relative position in the detector's movement info, and in mode 3 limits the follow detector's step to 16 units. Returns 1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8006DAE0: CollisionGobjUpdateDetectorFollow (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_8006DDB4 (collision.c) is unnamed in the prototype SIPHON.MAP). Collision detector follow update: transforms each attached detector's offset through its frame (or the object's animation frame), stores the object-relative position in the detector's movement info, and in mode 3 limits the follow detector's step to 16 units. Returns 1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_8006DAE0(void *arg)
+int32_t CollisionGobjUpdateDetectorFollow(void *arg)
 {
     typedef struct SfCdVec { int32_t vx, vy, vz, pad; } SfCdVec;
     typedef struct SfCdDet {
@@ -1816,9 +1816,9 @@ int32_t sub_8006DAE0(void *arg)
 
 
 /* SF1 unit: claude_main_r7_forced part 4 of 10 */
-/* 0x8006DDEC: sub_8006DDEC (counterpart of the prototype collision.c func_8006E0BC, unnamed in SIPHON.MAP). Attaches or detaches an object's hand-held collision detector at the CAS hip motion: attach (1) restores the saved detector, moves it to the hip height in the object frame, sets the carry velocity from the hip offsets (reversed or doubled while retreating), copies the floor detector's records, makes it the floor detector and sets its three flags; detach (0, no hip motion) saves it and re-bases it on the floor detector. Both paths store the object height above its lowest point. Retail drops the prototype's walk-key test and sets the flags to 1. FORCED (shaping_local): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+/* 0x8006DDEC: CollisionGobjSetHandDetector (counterpart of the prototype collision.c func_8006E0BC, unnamed in SIPHON.MAP). Attaches or detaches an object's hand-held collision detector at the CAS hip motion: attach (1) restores the saved detector, moves it to the hip height in the object frame, sets the carry velocity from the hip offsets (reversed or doubled while retreating), copies the floor detector's records, makes it the floor detector and sets its three flags; detach (0, no hip motion) saves it and re-bases it on the floor detector. Both paths store the object height above its lowest point. Retail drops the prototype's walk-key test and sets the flags to 1. FORCED (shaping_local): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_8006DDEC(uint8_t *gobjPtr, uint8_t attach)
+int32_t CollisionGobjSetHandDetector(uint8_t *gobjPtr, uint8_t attach)
 {
     typedef struct SfHdVec {
         int32_t vx, vy, vz, pad;

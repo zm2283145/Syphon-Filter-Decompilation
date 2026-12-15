@@ -21,7 +21,7 @@ from matching_config import read_config
 MANIFEST = json.loads((ROOT / 'config/recovered_functions.json').read_text())
 FUNCTIONS = {f['name']: f for f in MANIFEST['functions']}
 MATCHING = read_config(ROOT / 'config/ps1_matching.json')
-ENTRIES = ['GameSysJoystickSetMode', 'sub_8001C838', 'GameCameraSetModeDefault',
+ENTRIES = ['GameSysJoystickSetMode', 'GameCameraRequestJoystickMode', 'GameCameraSetModeDefault',
            'GameCameraActivate', 'GameCameraActivateAndDisplay',
            'GameSysJoystickGetMode', 'GameCameraGetMode', 'GameCameraGetAction']
 GETTERS = {'GameSysJoystickGetMode', 'GameCameraGetMode', 'GameCameraGetAction'}
@@ -44,7 +44,7 @@ def test_joystick_and_full_camera_chains(request, sandbox, psx_globals, build_na
     addresses = {n: int(s[symbol_key], 16) for n, s in symbols.items() if s.get(symbol_key) is not None}
     guest_addresses = {n: int(s['address'], 16) for n, s in symbols.items()}
     caller = FUNCTIONS[name]
-    apply_fn = next(f for f in MATCHING['external_functions'] if f['name'] == 'sub_8001B584')
+    apply_fn = next(f for f in MATCHING['external_functions'] if f['name'] == 'GameCameraApplyMode')
     apply_entry = int(apply_fn[symbol_key], 16)
     stride, state_offset = (28, 0x14) if prototype else (24, 0x10)
     config_stride, table_size = 16 * stride, 8 * 16 * stride
@@ -57,7 +57,7 @@ def test_joystick_and_full_camera_chains(request, sandbox, psx_globals, build_na
         return image['data'][offset:offset+fn['size']]
 
     regions = {int(FUNCTIONS[n][key], 16): original(FUNCTIONS[n]) for n in ENTRIES +
-               ['sub_8001C780', 'CameraActivate', 'CameraDisplay', 'GameCameraDisplay'] if n != name}
+               ['GameCameraRequestModeBit', 'CameraActivate', 'CameraDisplay', 'GameCameraDisplay'] if n != name}
     base, size = sandbox
     camera, other_camera, display, other_display, contexts, priorities, joystick_modes = [base+o for o in [0x100, 0x400, 0x800, 0x1000, 0x2000, 0x2100, 0x2200]]
     stack_top, observable_size = base+size-16, size-0x100
@@ -76,7 +76,7 @@ def test_joystick_and_full_camera_chains(request, sandbox, psx_globals, build_na
     function = getattr(native, name if implementation == 'native_layout' else 'sf_' + name)
     function.argtypes = ([] if name in GETTERS else [ctypes.c_int32] if name == 'GameSysJoystickSetMode' else
                          [ctypes.c_int32, ctypes.c_uint8 if implementation == 'native_layout' else ctypes.c_int8]
-                         if name == 'sub_8001C838' else [ctypes.c_uint8, ctypes.c_uint32, ctypes.c_int8]
+                         if name == 'GameCameraRequestJoystickMode' else [ctypes.c_uint8, ctypes.c_uint32, ctypes.c_int8]
                          if name == 'GameCameraSetModeDefault' else [ctypes.c_uint8, ctypes.c_uint32])
     function.restype = ctypes.c_uint32
     rng = random.Random(name + 'real_joystick')
@@ -146,7 +146,7 @@ def test_joystick_and_full_camera_chains(request, sandbox, psx_globals, build_na
             return apply_result
 
         args = ([] if name in GETTERS else [new_mode] if name == 'GameSysJoystickSetMode' else
-                [request_mode, enabled] if name == 'sub_8001C838' else
+                [request_mode, enabled] if name == 'GameCameraRequestJoystickMode' else
                 [enabled, object_arg, option] if name == 'GameCameraSetModeDefault' else [enabled, object_arg])
         final = []
         expected, expected_memory = execute(original(caller), int(caller[key], 16), args, data.copy(), base,

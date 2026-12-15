@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
-sint32 sub_80031858(sint32 a1);
+sint32 TargetUpdateAimModifier(sint32 a1);
 
 sint32 sub_80045C04(sint32 a1)
 {
@@ -58,9 +58,9 @@ sint32 sub_80045C04(sint32 a1)
     return sf_EGSDisplayDeleteAnim((sint32)context, object);
 }
 
-/* sub_80032784 moved unchanged to s/target.c; direct compiled assertion path. */
+/* TargetInitGobj moved unchanged to s/target.c; direct compiled assertion path. */
 
-sint32 sub_80039410(sint32 a1)
+sint32 JoystickUpdateWeaponSelect(sint32 a1)
 {
     FUNCTION_MARKER(0x80039410u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -153,7 +153,7 @@ sint32 sub_80039410(sint32 a1)
     return 1;
 }
 
-sint32 sub_8001FB0C(uint32 a1)
+sint32 GameCameraApplyView(uint32 a1)
 {
     uint32 entity, transform, base_x, base_y, base_z;
     uint32 target_x, target_y, target_z, components[2];
@@ -220,8 +220,8 @@ sint32 sub_8001FB0C(uint32 a1)
     delta[1] = (sint32)(target_y - base_y);
     delta[2] = (sint32)(target_z - base_z);
     sf_EGSFrameSetOrientation(transform, 0, sf_draft_guest_address(delta), 0);
-    sub_8001F1B8();
-    sub_80022120();
+    GameCameraApplyShake();
+    GameCameraUpdateScrim();
     return 1;
 }
 
@@ -295,7 +295,7 @@ sint32 sf_CollisionDetectorInitParams(uint32 a1, uint32 a2, sint32 a3)
 
 
 
-sint32 sub_800952A4(uint32 a1, uint32 a2, sint32 a3)
+sint32 CollisionPointInsideEdges(uint32 a1, uint32 a2, sint32 a3)
 {
     FUNCTION_MARKER(0x800952A4u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -651,7 +651,7 @@ uint32 sub_8008634C(uint32 a1, sint32 a2)
     return (*SF_DRAFT_PTR(uint32, 0x80116820u));
 }
 
-sint32 sub_8003F2F0(uint32 a1)
+sint32 InterfaceGetTargetCursorAnchor(uint32 a1)
 {
     FUNCTION_MARKER(0x8003F2F0u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -754,19 +754,19 @@ uint32 sub_80086830()
         {
             if (*v3)
             {
-                v5 = sub_800869EC(sf_draft_guest_address(v3));
+                v5 = TextAnimateWindowStrings(sf_draft_guest_address(v3));
                 if (v5 < v1)
                     v1 = v5;
             }
             ++v4;
             v3 += 5;
         } while ((uint8)v4 < 7u);
-        v6 = sub_800869EC(0);
+        v6 = TextAnimateWindowStrings(0);
         if (v6 < v1)
             v1 = v6;
         if (((*SF_DRAFT_PTR(uint32, 0x80120F70u)) & 2) != 0 && (*SF_DRAFT_PTR(uint32, 0x80120F80u)))
         {
-            sub_800865EC(sf_draft_guest_address(SF_DRAFT_PTR(int *, (*SF_DRAFT_PTR(uint32, 0x80120F80u)))));
+            TextFitWindowBackdrop(sf_draft_guest_address(SF_DRAFT_PTR(int *, (*SF_DRAFT_PTR(uint32, 0x80120F80u)))));
         }
         else if ((*SF_DRAFT_PTR(uint32, 0x80121074u)))
         {
@@ -857,7 +857,7 @@ BOOL sub_8004BEDC(sint32 a1, sint32 a2, sint32 a3, sint32 a4)
     return result;
 }
 
-BOOL sub_800DB244(uint32 a1, uint32 a2)
+BOOL EGSMathINT_SolveLinear2VectorEquationForParameters(uint32 a1, uint32 a2)
 {
     FUNCTION_MARKER(0x800DB244u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -1060,11 +1060,11 @@ sint32 sub_8006075C(sint32 a1)
         {
             if (*SF_DRAFT_PTR(__int16, (*SF_DRAFT_PTR(_DWORD, (a1 + 24)) + 8)) > 0 && *SF_DRAFT_PTR(__int16, (a1 + 2)) != (*SF_DRAFT_PTR(uint16, 0x801169A0u)))
             {
-                sub_8005DE18(a1);
+                NPCIQEveryFrame(a1);
                 sub_80062220(a1);
                 v4 = *SF_DRAFT_PTR(__int16, (a1 + 2));
                 if (v4 != 666 && *SF_DRAFT_PTR(_WORD, (20 * *SF_DRAFT_PTR(_DWORD, (76 * v4 + (*SF_DRAFT_PTR(uint32, SF_ADDR_gameObjectsInfo)))) + (*SF_DRAFT_PTR(uint32, SF_ADDR_gameObjectsModelInfo)))) == 92)
-                    sub_80066F90(a1);
+                    NPCUpdateUseMsgRange(a1);
             }
             if ((*SF_DRAFT_PTR(_DWORD, (v2 + 32)) & 4) != 0)
                 sub_80058BC0(*SF_DRAFT_PTR(__int16, (a1 + 2)));
@@ -1080,7 +1080,7 @@ sint32 sub_8006075C(sint32 a1)
     return result;
 }
 
-sint32 sub_80027AB8(sint16 a1, sint32 a2)
+sint32 PlayerReloadCAS(sint16 a1, sint32 a2)
 {
     FUNCTION_MARKER(0x80027AB8u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -1140,7 +1140,7 @@ sint32 sub_80027AB8(sint16 a1, sint32 a2)
     return result;
 }
 
-sint32 sub_8003E6E0(sint8 a1)
+sint32 InterfaceCreateTargetCursor(sint8 a1)
 {
     uint32 camera, first, object, slot, index, total;
     FUNCTION_MARKER(0x8003E6E0u, "SCUS_942.40");
@@ -1157,19 +1157,19 @@ sint32 sub_8003E6E0(sint8 a1)
             sf_EGSDisplayAddPoly(object, slot);
         slot += 24u;
     }
-    sub_80040FDC(0x8011C138u, 12, 0x40FF40u, 0);
+    InterfaceInitLinePolys(0x8011C138u, 12, 0x40FF40u, 0);
     if ((uint8)a1)
     {
-        sub_80040FDC(0x8011C258u, 8, 0x1EC01Eu, 0);
-        sub_80040FDC(0x8011C318u, 8, 0x19A019u, 0);
-        sub_80040FDC(0x8011C3D8u, 8, 0x148014u, 0);
+        InterfaceInitLinePolys(0x8011C258u, 8, 0x1EC01Eu, 0);
+        InterfaceInitLinePolys(0x8011C318u, 8, 0x19A019u, 0);
+        InterfaceInitLinePolys(0x8011C3D8u, 8, 0x148014u, 0);
         w_u16(0x801169EEu, 1u);
     }
     else
     {
-        sub_80040FDC(0x8011C258u, 6, 0x1EC01Eu, 0);
-        sub_80040FDC(0x8011C2E8u, 6, 0x19A019u, 0);
-        sub_80040FDC(0x8011C378u, 6, 0x148014u, 0);
+        InterfaceInitLinePolys(0x8011C258u, 6, 0x1EC01Eu, 0);
+        InterfaceInitLinePolys(0x8011C2E8u, 6, 0x19A019u, 0);
+        InterfaceInitLinePolys(0x8011C378u, 6, 0x148014u, 0);
         w_u16(0x801169EEu, 2u);
     }
     return 1;

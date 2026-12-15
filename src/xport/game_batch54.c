@@ -29,7 +29,7 @@ sint32 sf_UseBeaconUpdate(sint32 object)
         on = 0;
         if ((*SF_DRAFT_PTR(_DWORD, (object + 32)) & 0xA000000) == 0)
             on = (*SF_DRAFT_PTR(_BYTE, object) & 0x20) != 0;
-        return sub_8002C2E8(light, object, on);
+        return ObjectLightSetAlive(light, object, on);
     }
     return light;
 }
@@ -38,7 +38,7 @@ sint32 sf_UseBeaconUpdate(sint32 object)
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 // FUNCTION_MARKER 0x80087194u 0x80087194
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-void sub_80087194(sint32 a1)
+void TextFadeStringList(sint32 a1)
 {
     FUNCTION_MARKER(0x80087194u, "SCUS_942.40");
     int i;
@@ -162,7 +162,7 @@ sint32 sub_8001B51C(void)
     {
         v6[0] = v1[192];
     }
-    return sub_8001B224(sf_draft_guest_address(v6), sf_draft_guest_address(SF_DRAFT_PTR(uint32, 0x8011921Cu)));
+    return CameraMapMoveToView(sf_draft_guest_address(v6), sf_draft_guest_address(SF_DRAFT_PTR(uint32, 0x8011921Cu)));
 }
 
 // FUNCTION_MARKER 0x800BF09Cu 0x800bf09c
@@ -216,7 +216,7 @@ sint32 sub_800447E4(unsigned __int8 a1)
     int v1;
 
     v1 = a1;
-    if ((uint8)sub_80040B50(a1, sf_draft_guest_address(SF_DRAFT_PTR(uint32, 0x8010C380u))))
+    if ((uint8)InterfaceStepAnimLevel(a1, sf_draft_guest_address(SF_DRAFT_PTR(uint32, 0x8010C380u))))
         return (uint8)sf_draft_call((uint32)(0x80146DE8u), 2u, (const uint32[]){v1, (*SF_DRAFT_PTR(uint32, 0x8010C380u))});
     else
         return 0;
@@ -307,7 +307,7 @@ uint32 sub_80086E44(unsigned __int16 a1, sint8 a2, sint8 a3, sint8 a4)
         *((uint8 *)result + 16) = a2;
         *((uint8 *)result + 17) = a3;
         *((uint8 *)result + 18) = a4;
-        return sub_800834D8();
+        return TextExpirePersistentStrings();
     }
     return sf_draft_guest_address(result);
 }
@@ -318,7 +318,7 @@ uint32 sub_80086E44(unsigned __int16 a1, sint8 a2, sint8 a3, sint8 a4)
 
 // FUNCTION_MARKER 0x80034870u 0x80034870
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80034870(void)
+sint32 JoystickCopyConfig0To3(void)
 {
     FUNCTION_MARKER(0x80034870u, "SCUS_942.40");
     int v0;
@@ -402,7 +402,7 @@ sint32 sub_80049854(void)
 
 // FUNCTION_MARKER 0x80016B98u 0x80016b98
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-uint32 sub_80016B98(void)
+uint32 GameReactivateTerrain(void)
 {
     FUNCTION_MARKER(0x80016B98u, "SCUS_942.40");
     /* TODO Scratchpad switching omitted; retain semantic call order */

@@ -427,7 +427,7 @@ void sub_8006784C(sint32 a1, sint32 a2, sint32 a3, uint32 a4, uint32 a9)
     }
 }
 
-void sub_8002337C(uint32 a1)
+void PLAYERObjDispatch(uint32 a1)
 {
     int v30;
     int v62;
@@ -497,7 +497,7 @@ void sub_8002337C(uint32 a1)
                 v7 = 3;
             else
                 v7 = 1;
-            sub_80032784(v4, 0, v7, 1);
+            TargetInitGobj(v4, 0, v7, 1);
             *SF_DRAFT_PTR(_WORD, (*SF_DRAFT_PTR(_DWORD, (v4 + 20)) + 2)) = 2;
             *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (v4 + 20)) + 180)) = 4;
             *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (v4 + 20)) + 184)) = 0;
@@ -537,18 +537,18 @@ void sub_8002337C(uint32 a1)
             }
             return;
         case 7:
-            sub_80025DFC(v4, 7, v6);
+            iPlayerShoot(v4, 7, v6);
             return;
         case 8:
-            sub_80025DFC(v4, 8, v6);
+            iPlayerShoot(v4, 8, v6);
             return;
         case 10:
-            sub_8006D610(v4);
+            SysSoundUpdate(v4);
             sf_CASRequestAction((*SF_DRAFT_PTR(__int16, (v4 + 2))), 2);
             if (*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 448)))
             {
                 if ((*SF_DRAFT_PTR(uint16, 0x80116AE6u)))
-                    sub_80046A74(v4, 0);
+                    WeaponTaser(v4, 0);
                 *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 448)) = 1;
                 sub_800D85BC(1, 80, 3);
             }
@@ -719,7 +719,7 @@ void sub_8002337C(uint32 a1)
             {
                 sf_JoystickDeactivateMenu(1);
                 sub_800405F4(0, 0);
-                sub_80046A74(v4, 0);
+                WeaponTaser(v4, 0);
             }
             return;
         case 20:
@@ -756,7 +756,7 @@ void sub_8002337C(uint32 a1)
             }
             return;
         case 32:
-            sub_80017904();
+            LevelFailIfNotEnding();
             return;
         case 37:
             v13 = (*SF_DRAFT_PTR(uint32, SF_ADDR_gSniperMode)) == 0;
@@ -782,7 +782,7 @@ void sub_8002337C(uint32 a1)
             if (!(*SF_DRAFT_PTR(uint32, SF_ADDR_gSniperMode)))
             {
                 if ((*SF_DRAFT_PTR(uint16, 0x80116AE6u)))
-                    sub_80046A74(v4, 0);
+                    WeaponTaser(v4, 0);
                 sf_CASRequestAction((*SF_DRAFT_PTR(__int16, (v4 + 2))), 46);
             }
             return;
@@ -851,7 +851,7 @@ void sub_8002337C(uint32 a1)
     }
 }
 
-sint32 sub_800959EC(uint32 a1, uint32 a2, uint32 a3, uint32 a4)
+sint32 GameCamCollide(uint32 a1, uint32 a2, uint32 a3, uint32 a4)
 {
     FUNCTION_MARKER(0x800959ECu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -1041,7 +1041,7 @@ sint32 sub_800959EC(uint32 a1, uint32 a2, uint32 a3, uint32 a4)
         v22 = collision_record[1] + collision_record[4];
     LABEL_23:
         v26 = 0;
-        sub_80094DEC(sf_draft_guest_address(collision_record), v20, v21, v22, sf_draft_guest_address(&collision_record[5]), v61, v62, sf_draft_guest_address(bounds_output));
+        CollisionBuildSweepBounds(sf_draft_guest_address(collision_record), v20, v21, v22, sf_draft_guest_address(&collision_record[5]), v61, v62, sf_draft_guest_address(bounds_output));
         do
         {
             if (v26)
@@ -1216,7 +1216,7 @@ sint32 sub_800959EC(uint32 a1, uint32 a2, uint32 a3, uint32 a4)
                         }
                         collision_record[11] = 32 * v50;
                     }
-                    sub_80096A30(sf_draft_guest_address(&collision_record[0]));
+                    CollisionTestFaceContact(sf_draft_guest_address(&collision_record[0]));
                     if (((uint8 *)collision_record)[56] == 1)
                     {
                         v52 = SF_DRAFT_PTR(_DWORD, collision_record[9]);
@@ -1387,7 +1387,7 @@ void sub_8002C3E8(sint32 a1)
             }
             if (v4 == 107 || v4 == 111)
             {
-                sub_8002C264(sf_draft_guest_address(SF_DRAFT_PTR(uint8, v2)));
+                ObjectLightApplyState(sf_draft_guest_address(SF_DRAFT_PTR(uint8, v2)));
                 if ((*SF_DRAFT_PTR(_DWORD, v2) & 0xC8) == 72 && *SF_DRAFT_PTR(__int16, (*SF_DRAFT_PTR(_DWORD, (v2 + 24)) + 8)) > 0)
                     goto LABEL_85;
             }
@@ -1482,7 +1482,7 @@ void sub_8002C3E8(sint32 a1)
                         *SF_DRAFT_PTR(_BYTE, (v2 + 35)) |= 2u;
                         sub_8006BC98(0, 1, v2, 0);
                         sub_8006BC98(0, 4, v2, 0);
-                        sub_8002AFB4(v2);
+                        ObjectSmallFireSndStop(v2);
                         v18 = 1;
                     }
                 }
@@ -1602,7 +1602,7 @@ void sub_8002C3E8(sint32 a1)
                     *SF_DRAFT_PTR(_DWORD, (v2 + 4)) = sf_EGSDisplayGetAnimSector(*SF_DRAFT_PTR(_DWORD, (v2 + 8)));
                     sub_8006BC98(0, 0, v2, 0);
                     sub_8006BC98(0, 4, v2, 0);
-                    sub_8002AF78(v2);
+                    ObjectSmallFireSndStart(v2);
                 LABEL_85:
                     sub_80015364(0xAu, 4u, (*SF_DRAFT_PTR(__int16, (v2 + 2))), (*SF_DRAFT_PTR(__int16, (v2 + 2))), 0, 0, 0, 0);
                 }

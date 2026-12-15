@@ -232,14 +232,14 @@ sint32 sf_ParkExitCheck(void)
     extern uint8 sf_park_mission_failed_80116B24;
     extern struct SfPkObjectives *sf_park_gObjectives_8011699C;
     extern void sf_park_SysPlayXA(sint16 track, const void *entity, sint32 force);
-    extern void sf_park_sub_80017BB0(void);
+    extern void sf_park_LevelReportMissionFailed(void);
 
 #define SF_PK_DONE(n) (sf_park_gObjectives_8011699C != 0 ? (sf_park_gObjectives_8011699C->completed_10 & (1 << (n))) : 0)
     if (!sf_park_mission_failed_80116B24 && SF_PK_DONE(0) && SF_PK_DONE(1) && SF_PK_DONE(3)) {
         sf_park_SysPlayXA(0x4B, 0, 1);
         return 1;
     }
-    sf_park_sub_80017BB0();
+    sf_park_LevelReportMissionFailed();
     return 0;
 #undef SF_PK_DONE
 }

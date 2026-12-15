@@ -10,13 +10,13 @@
 void iObjectDoMovieEx(void)
 {
     extern void sfMovieInterfaceOff(void) __asm__("InterfaceForceOff");
-    extern void sub_800CA750(void);
+    extern void EGSDisplayFadeClear(void);
     extern void sfMoviePop(void) __asm__("SysStatePop");
     extern void sfMoviePlay(void *) __asm__("SysPlayMovie");
     extern uint8_t gObjectMovieInfo[148];
     extern uint8_t SfByte_80116925;
     sfMovieInterfaceOff();
-    sub_800CA750();
+    EGSDisplayFadeClear();
     sfMoviePop();
     sfMoviePlay(gObjectMovieInfo);
     SfByte_80116925=1;
@@ -341,9 +341,9 @@ void SfNullObjDispatch(void)
 
 
 /* SF1 unit: claude_main_r6_forced part 3 of 4 */
-/* 0x8002AAEC: sub_8002AAEC (no prototype MAP name). Freezes an object's animation: saves its rate (low half) and id (high half) as the argument of SfObjectRestoreAnimRateCB, queued with EGSDisplayQueueInterrupt after delay ticks, and sets the rate to 0x7FFF. Retail leaves the runtime pointer in a3, which the 3-argument callee ignores. FORCED (register_hint): see the comment in the body. */
+/* 0x8002AAEC: ObjectFreezeAnim (no prototype MAP name). Freezes an object's animation: saves its rate (low half) and id (high half) as the argument of SfObjectRestoreAnimRateCB, queued with EGSDisplayQueueInterrupt after delay ticks, and sets the rate to 0x7FFF. Retail leaves the runtime pointer in a3, which the 3-argument callee ignores. FORCED (register_hint): see the comment in the body. */
 #ifdef SF_PS1_MATCHING
-void sub_8002AAEC(uint8_t *objPtr, int32_t delay)
+void ObjectFreezeAnim(uint8_t *objPtr, int32_t delay)
 {
     typedef struct SfArRuntime {
         uint8_t pad00[8];
@@ -477,9 +477,9 @@ void EFFECTSObjDispatch(uint8_t *message)
 
 
 /* SF1 unit: demo_map_matches part 205 of 270 */
-/* 0x8002AD54: sub_8002AD54 (authored name kept because the routine is referenced from the object dispatch data table; its prototype and demo SIPHON.MAP counterpart at the aligned position is EFFECTS2ObjDispatch). Effects object message dispatcher (switch on the message id through a 41-entry jump table): spark shower with a random colour from the spark table, start and stop of the object song, get and set of the object value and the overlay call for message 2. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8002AD54: EFFECTS2ObjDispatch (authored name kept because the routine is referenced from the object dispatch data table; its prototype and demo SIPHON.MAP counterpart at the aligned position is EFFECTS2ObjDispatch). Effects object message dispatcher (switch on the message id through a 41-entry jump table): spark shower with a random colour from the spark table, start and stop of the object song, get and set of the object value and the overlay call for message 2. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_8002AD54(void *arg)
+void EFFECTS2ObjDispatch(void *arg)
 {
     typedef struct SfE2Vec { int32_t x, y, z, pad; } SfE2Vec;
     typedef struct SfE2Frame { uint8_t pad00[20]; int32_t x, y, z; } SfE2Frame;
@@ -537,30 +537,30 @@ void sub_8002AD54(void *arg)
 
 /* SF1 unit: game_shape_ports part 6 of 14 */
 /* 0x8002AF78: same instruction shape as Syphon Filter 2 (SCUS-94451) ObjectSmallFireSndStart at 0x80047460. Retail name unknown. */
-void sub_8002AF78(int object)
+void ObjectSmallFireSndStart(int object)
 {
     extern unsigned char SfByte_8011692C;
     extern char SfByte_8010B694[];
-    extern void sub_80029F74(char *, int, int, int);
+    extern void ObjectAmbientSndAdd(char *, int, int, int);
     if (!SfByte_8011692C)
-        sub_80029F74(SfByte_8010B694, 2, 29, object);
+        ObjectAmbientSndAdd(SfByte_8010B694, 2, 29, object);
 }
 
 /* 0x8002AFB4: same instruction shape as Syphon Filter 2 (SCUS-94451) ObjectSmallFireSndStart at 0x80047460. Retail name unknown. */
-void sub_8002AFB4(int object)
+void ObjectSmallFireSndStop(int object)
 {
     extern unsigned char SfByte_8011692C;
     extern char SfByte_8010B694[];
-    extern void sub_80029FD4(char *, int, int, int);
+    extern void ObjectAmbientSndRemove(char *, int, int, int);
     if (!SfByte_8011692C)
-        sub_80029FD4(SfByte_8010B694, 2, 29, object);
+        ObjectAmbientSndRemove(SfByte_8010B694, 2, 29, object);
 }
 
 
 /* SF1 unit: demo_map_matches part 247 of 270 */
 /* US retail 0x8002AFF0: dispatches events for fire-effect objects. */
 #ifdef SF_PS1_MATCHING
-void sub_8002AFF0(void *event)
+void ObjectFireDispatch(void *event)
 {
     typedef struct {
         int32_t x, y, z, pad;
@@ -593,8 +593,8 @@ void sub_8002AFF0(void *event)
     extern uint32_t sfEffectPlayerOffset __asm__("gPlayerOffset");
     extern void *ParticleFireShow(int16_t, void *, int32_t, int32_t);
     extern void ParticleFireHide(int16_t);
-    extern void sub_8002AF78(void *);
-    extern void sub_8002AFB4(void *);
+    extern void ObjectSmallFireSndStart(void *);
+    extern void ObjectSmallFireSndStop(void *);
     extern void SfInitFireObject_8014F5CC(void *, int32_t);
     extern void SysPostMessage(int32_t, int32_t, int32_t, int32_t,
                                int32_t, int32_t, int32_t, int32_t);
@@ -621,14 +621,14 @@ void sub_8002AFF0(void *event)
         default: return;
         }
         ParticleFireShow(obj->id, &pos, size, type);
-        sub_8002AF78(obj);
+        ObjectSmallFireSndStart(obj);
         break;
     case 5:
         CobjRemoveCollisionBoxGobj((SfCollisionBoxOwner12 *)obj);
         obj->flags &= ~0x40;
         if (class_id == 48 || class_id == 37 || class_id == 39 || class_id == 90) {
             ParticleFireHide(obj->id);
-            sub_8002AFB4(obj);
+            ObjectSmallFireSndStop(obj);
         }
         break;
     case 26:
@@ -711,7 +711,7 @@ void GLASSObjDispatch(void *message)
     extern int32_t CobjAddBulletCollisionBoxGobj(void *gobj, uint8_t kind, int32_t box, uint8_t enabled);
     extern int32_t CobjRemoveBulletCollisionBoxGobj(void *gobj);
     extern void DamageGOBJ(int16_t from, int16_t by, int16_t to, int16_t amount, int16_t type);
-    extern void sub_8006AE14(int32_t from, void *pos, uint8_t arg);
+    extern void DamageGasCloudStart(int32_t from, void *pos, uint8_t arg);
     extern void SfOvlEntry_8014F818(SfGlassObj *obj, int32_t type);
 #define msg ((SfGlassMsg *)message)
     SfGlassObj *obj = sfGlassInfos[msg->to].runtime;
@@ -791,7 +791,7 @@ void GLASSObjDispatch(void *message)
                 pos.y = obj->anim->frame->y;
                 pos.z = obj->anim->frame->z;
                 pos.y = -pos.y;
-                sub_8006AE14(msg->from, &pos, 0);
+                DamageGasCloudStart(msg->from, &pos, 0);
             }
         }
         break;
@@ -824,10 +824,10 @@ void LASERObjDispatch(void *message)
     extern SfLaserInfo *sfLaserInfos __asm__("gameObjectsInfo");
     extern SfLaserObj *sfLaserPlayer __asm__("gObjPlayer");
     extern uint8_t D_8010B6D4[];
-    extern void sub_80029F74(uint8_t *timer, int32_t a, int32_t b, SfLaserObj *obj);
-    extern void sub_80029FD4(uint8_t *timer, int32_t a, int32_t b, uint8_t *obj);
-    extern void sub_8002DDBC(SfLaserObj *obj);
-    extern void sub_8006A330(SfLaserObj *player, SfLaserObj *obj, int32_t kind);
+    extern void ObjectAmbientSndAdd(uint8_t *timer, int32_t a, int32_t b, SfLaserObj *obj);
+    extern void ObjectAmbientSndRemove(uint8_t *timer, int32_t a, int32_t b, uint8_t *obj);
+    extern void ObjectPlayShockSnd(SfLaserObj *obj);
+    extern void DamageKillGobjWithKind(SfLaserObj *player, SfLaserObj *obj, int32_t kind);
     extern void SfOvlEntry_8014FCA0(SfLaserObj *obj);
     SfLaserObj *obj = sfLaserInfos[((SfLaserMsg *)message)->to].runtime;
 
@@ -836,11 +836,11 @@ void LASERObjDispatch(void *message)
         if (obj->healthInfo->health > 0) {
             CobjAddCollisionBoxGobj((SfCollisionBoxOwner12 *)obj, 1, 0, 0, 1);
             obj->flags0 = (obj->flags0 & 0x7F) | 0x40;
-            sub_80029F74(D_8010B6D4, 0, 31, obj);
+            ObjectAmbientSndAdd(D_8010B6D4, 0, 31, obj);
         }
         break;
     case 5:
-        sub_80029FD4(D_8010B6D4, 0, 31, (uint8_t *)obj);
+        ObjectAmbientSndRemove(D_8010B6D4, 0, 31, (uint8_t *)obj);
         if (obj->healthInfo->health > 0) {
             CobjRemoveCollisionBoxGobj((SfCollisionBoxOwner12 *)obj);
             obj->flags0 &= ~0x40;
@@ -848,8 +848,8 @@ void LASERObjDispatch(void *message)
         break;
     case 26:
         if (obj->healthInfo->health > 0 && sfLaserPlayer->healthInfo->health > 0) {
-            sub_8002DDBC(sfLaserPlayer);
-            sub_8006A330(sfLaserPlayer, obj, 89);
+            ObjectPlayShockSnd(sfLaserPlayer);
+            DamageKillGobjWithKind(sfLaserPlayer, obj, 89);
         }
         break;
     case 42:
@@ -1169,8 +1169,8 @@ uint8_t *iObjectFindNearbyLight(uint8_t *gobjPtr, int32_t type)
 
 
 /* SF1 unit: claude_main_r2 part 2 of 8 */
-/* 0x8002C264: sub_8002C264 (retail inventory name). Switches a light object on (flag bit 3 set: clears the dead bit, light on, active) or off. Match-main round 2, reconstructed from the US retail executable. */
-void sub_8002C264(uint8_t *obj)
+/* 0x8002C264: ObjectLightApplyState (retail inventory name). Switches a light object on (flag bit 3 set: clears the dead bit, light on, active) or off. Match-main round 2, reconstructed from the US retail executable. */
+void ObjectLightApplyState(uint8_t *obj)
 {
     extern void ObjectSetLightState(uint8_t *gobj, int32_t on);
 
@@ -1187,8 +1187,8 @@ void sub_8002C264(uint8_t *obj)
 
 
 /* SF1 unit: claude_main_r3 part 16 of 35 */
-/* 0x8002C2E8: sub_8002C2E8 (retail inventory name). Revives (health = max, alive) or kills (health -1) a light object and switches it with sub_8002C264 when the other object is active or its state word is set. Match-main round 3, reconstructed from the US retail executable. */
-void sub_8002C2E8(uint8_t *obj, uint8_t *other, uint8_t on)
+/* 0x8002C2E8: ObjectLightSetAlive (retail inventory name). Revives (health = max, alive) or kills (health -1) a light object and switches it with ObjectLightApplyState when the other object is active or its state word is set. Match-main round 3, reconstructed from the US retail executable. */
+void ObjectLightSetAlive(uint8_t *obj, uint8_t *other, uint8_t on)
 {
     typedef struct SfLsHealth {
         uint8_t pad00[6];
@@ -1202,7 +1202,7 @@ void sub_8002C2E8(uint8_t *obj, uint8_t *other, uint8_t on)
         uint8_t pad0c[12];
         SfLsHealth *health;
     } SfLsObj;
-    extern void sub_8002C264(uint8_t *obj);
+    extern void ObjectLightApplyState(uint8_t *obj);
     SfLsObj *o = (SfLsObj *)obj;
     SfLsObj *p = (SfLsObj *)other;
 
@@ -1214,7 +1214,7 @@ void sub_8002C2E8(uint8_t *obj, uint8_t *other, uint8_t on)
         o->health->health = -1;
     }
     if ((p->flags & 0x40) || *p->state != 0)
-        sub_8002C264(obj);
+        ObjectLightApplyState(obj);
 }
 
 
@@ -1228,7 +1228,7 @@ void sub_8002C2E8(uint8_t *obj, uint8_t *other, uint8_t on)
 #pragma warning(disable: 4244) /* narrowing stores mirror the original byte and halfword writes */
 #endif
 
-/* 0x8002CE64: ROTATINGObjDispatch (prototype MAP name; UnfilteredSyphon object.c). Message dispatcher of rotating objects: activation (6) adds the bullet collision box and movement with a constant rotation velocity 0x2AAAAA about z and registers the object in the timer record D_8010B714 through sub_80029F74; deactivation (5) removes them through sub_80029FD4; message 2 calls overlay code 0x801502F0. Retail adds the timer-record calls and the active flag 0x40 to the prototype. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8002CE64: ROTATINGObjDispatch (prototype MAP name; UnfilteredSyphon object.c). Message dispatcher of rotating objects: activation (6) adds the bullet collision box and movement with a constant rotation velocity 0x2AAAAA about z and registers the object in the timer record D_8010B714 through ObjectAmbientSndAdd; deactivation (5) removes them through ObjectAmbientSndRemove; message 2 calls overlay code 0x801502F0. Retail adds the timer-record calls and the active flag 0x40 to the prototype. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void ROTATINGObjDispatch(uint8_t *message)
 {
     typedef struct SfRtVec {
@@ -1267,8 +1267,8 @@ void ROTATINGObjDispatch(uint8_t *message)
     static int32_t sfRtTimer[16];
 #define SF_RT_INFOS ((SfRtInfo *)(void *)gameObjectsInfo)
 #endif
-    extern void sub_80029F74(uint8_t *timer, int32_t a, int32_t b, uint8_t *obj);
-    extern void sub_80029FD4(uint8_t *timer, int32_t a, int32_t b, uint8_t *obj);
+    extern void ObjectAmbientSndAdd(uint8_t *timer, int32_t a, int32_t b, uint8_t *obj);
+    extern void ObjectAmbientSndRemove(uint8_t *timer, int32_t a, int32_t b, uint8_t *obj);
     extern void SfOvlEntry_801502F0(uint8_t *obj);
 #define SF_RT_MSG ((SfRtMsg *)(void *)message)
     SfRtObj *obj = SF_RT_INFOS[SF_RT_MSG->to].runtime;
@@ -1283,13 +1283,13 @@ void ROTATINGObjDispatch(uint8_t *message)
         rotVel.x = 0;
         rotVel.z = 0x2AAAAA;
         obj->move->rotVel = rotVel;
-        sub_80029F74((uint8_t *)sfRtTimer, 0, 15, (uint8_t *)obj);
+        ObjectAmbientSndAdd((uint8_t *)sfRtTimer, 0, 15, (uint8_t *)obj);
         obj->flags |= 0x40;
         break;
     case 5:
         CobjRemoveBulletCollisionBoxGobj(obj);
         MovementRemoveGobj((uint8_t *)obj);
-        sub_80029FD4((uint8_t *)sfRtTimer, 0, 15, (uint8_t *)obj);
+        ObjectAmbientSndRemove((uint8_t *)sfRtTimer, 0, 15, (uint8_t *)obj);
         obj->flags &= ~0x40;
         break;
     case 2:
@@ -1651,8 +1651,8 @@ uint32_t iElectronicStopShockSnd(uint32_t channel)
 
 
 /* SF1 unit: claude_main_r3 part 6 of 35 */
-/* 0x8002DDBC: sub_8002DDBC (inventory boundary unidentified_code_8002DDBC). Plays song 24 on channel 1 for an object and queues iElectronicStopShockSnd ten ticks later with the song handle. Match-main round 3, reconstructed from the US retail executable. */
-void sub_8002DDBC(uint8_t *gobj)
+/* 0x8002DDBC: ObjectPlayShockSnd (inventory boundary unidentified_code_8002DDBC). Plays song 24 on channel 1 for an object and queues iElectronicStopShockSnd ten ticks later with the song handle. Match-main round 3, reconstructed from the US retail executable. */
+void ObjectPlayShockSnd(uint8_t *gobj)
 {
     extern int32_t SysPlaySong(int32_t channel, int32_t song, void *gobj, int32_t flags);
 
@@ -1678,7 +1678,7 @@ void ObjectElectronicDestruction(void *object)
     extern SfElectronicVector gExploDir;
     extern void sfElectronicSmoke(int32_t, SfElectronicVector *, SfElectronicVector *, int32_t, int32_t) __asm__("ParticleSmoke");
     extern void sfElectronicShow(SfElectronicAnim *) __asm__("EGSAnimShowDetailDef");
-    extern void sub_8002DDBC(void *);
+    extern void ObjectPlayShockSnd(void *);
     SfElectronicObject *gobj=object;
     SfElectronicVector pos;
     pos.x=gobj->anim->frame->x;
@@ -1687,7 +1687,7 @@ void ObjectElectronicDestruction(void *object)
     pos.y=-pos.y;
     sfElectronicSmoke(-1,&pos,&gExploDir,1433,1);
     if (gobj->anim->flags&8) sfElectronicShow(gobj->anim);
-    sub_8002DDBC(gobj);
+    ObjectPlayShockSnd(gobj);
 }
 #endif
 
@@ -1702,7 +1702,7 @@ void ObjectElectronicDestruction(void *object)
  * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
  * used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_8002DEB8(void *object,int16_t type,int32_t from,uint8_t *intact)
+void ObjectExplodeAndLaunch(void *object,int16_t type,int32_t from,uint8_t *intact)
 {
     typedef struct SfExplodeVector { int32_t x, y, z, pad; } SfExplodeVector;
     typedef struct SfExplodeFrame { uint8_t opaque00[20]; int32_t x, y, z; } SfExplodeFrame;
@@ -1745,9 +1745,9 @@ void sub_8002DEB8(void *object,int16_t type,int32_t from,uint8_t *intact)
 
 
 /* SF1 unit: demo_map_matches part 90 of 270 */
-/* 0x8002E13C: sub_8002E13C (authored name; counterpart unnamed in both MAPs). Takes an object's frame translation and the third column of its rotation (both with y negated), steps 192 units back along that axis with EGSMathFIXMul, raises the point by 48 and uses it with the object's id to show fire through ParticleFireShow (1024, 1). Reconstructed from the US retail executable. */
+/* 0x8002E13C: ObjectShowDamageFire (authored name; counterpart unnamed in both MAPs). Takes an object's frame translation and the third column of its rotation (both with y negated), steps 192 units back along that axis with EGSMathFIXMul, raises the point by 48 and uses it with the object's id to show fire through ParticleFireShow (1024, 1). Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-void sub_8002E13C(uint8_t *obj)
+void ObjectShowDamageFire(uint8_t *obj)
 {
     typedef struct SfLookVec4 { int32_t vx, vy, vz, pad; } SfLookVec4;
     typedef struct SfLookMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfLookMat;
@@ -1781,15 +1781,15 @@ void sub_8002E13C(uint8_t *obj)
 
 
 /* SF1 unit: demo_map_matches part 104 of 270 */
-/* 0x8002E230: sub_8002E230 (authored name; already bound under this name for its callers). Shows fire once (flag bit 1): derives the same y-inverted, offset frame point as sub_8002E13C, calls ParticleFireShow with the object's id (1024, 0), then refreshes the object through sub_8002AF78. Reconstructed from the US retail executable. */
+/* 0x8002E230: ObjectFireOn (authored name; already bound under this name for its callers). Shows fire once (flag bit 1): derives the same y-inverted, offset frame point as ObjectShowDamageFire, calls ParticleFireShow with the object's id (1024, 0), then refreshes the object through ObjectSmallFireSndStart. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-void sub_8002E230(uint8_t *obj)
+void ObjectFireOn(uint8_t *obj)
 {
     typedef struct SfLookVec4 { int32_t vx, vy, vz, pad; } SfLookVec4;
     typedef struct SfLookMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfLookMat;
     extern int32_t EGSMathFIXMul(int32_t a, int32_t b);
     extern void *ParticleFireShow(int16_t id, void *pos, int32_t size, int32_t type);
-    extern void sub_8002AF78(uint8_t *obj);
+    extern void ObjectSmallFireSndStart(uint8_t *obj);
     SfLookVec4 scaled;
     SfLookVec4 pos;
     SfLookVec4 out;
@@ -1815,31 +1815,31 @@ void sub_8002E230(uint8_t *obj)
         out.vz = pos.vz - scaled.vz;
         out.vy -= 48;
         ParticleFireShow(*(int16_t *)(obj + 2), &out, 1024, 0);
-        sub_8002AF78(obj);
+        ObjectSmallFireSndStart(obj);
     }
 }
 #endif
 
 
 /* SF1 unit: claude_main_r1 part 9 of 29 */
-/* 0x8002E344: sub_8002E344 (retail inventory name). Clears object flag bit 1, hides its fire particle (ParticleFireHide on the object id) and calls sub_8002AFB4. Reconstructed from the US retail executable. */
-void sub_8002E344(uint8_t *obj)
+/* 0x8002E344: ObjectFireOff (retail inventory name). Clears object flag bit 1, hides its fire particle (ParticleFireHide on the object id) and calls ObjectSmallFireSndStop. Reconstructed from the US retail executable. */
+void ObjectFireOff(uint8_t *obj)
 {
     extern void ParticleFireHide(int32_t id);
-    extern void sub_8002AFB4(uint8_t *obj);
+    extern void ObjectSmallFireSndStop(uint8_t *obj);
 
     if (obj[0] & 2) {
         obj[0] &= ~2;
         ParticleFireHide(*(int16_t *)(obj + 2));
-        sub_8002AFB4(obj);
+        ObjectSmallFireSndStop(obj);
     }
 }
 
 
 /* SF1 unit: demo_map_matches part 132 of 270 */
-/* 0x8002E390: sub_8002E390 (authored name; the prototype counterpart func_8002CFC4 (object.c) is unnamed in the prototype SIPHON.MAP). Sets an object's state and propagates it to the linked reference object: posts message 20/5 when the reference is flagged, and when the new state is higher marks the reference, kills model type 52 references for state 0, records the attacker and applies DamageGOBJ type 15. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8002E390: ObjectSetStateAndRef (authored name; the prototype counterpart func_8002CFC4 (object.c) is unnamed in the prototype SIPHON.MAP). Sets an object's state and propagates it to the linked reference object: posts message 20/5 when the reference is flagged, and when the new state is higher marks the reference, kills model type 52 references for state 0, records the attacker and applies DamageGOBJ type 15. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_8002E390(void *object, uint32_t state)
+void ObjectSetStateAndRef(void *object, uint32_t state)
 {
     typedef struct SfLsHealth { uint8_t unknown_00[4]; int16_t lastAttacker; uint8_t unknown_06[2]; int16_t health; uint8_t unknown_0A[2]; int16_t unknown_0C; } SfLsHealth;
     typedef struct SfLsAnim { uint8_t unknown_00[10]; uint8_t flags; } SfLsAnim;
@@ -1884,9 +1884,9 @@ void sub_8002E390(void *object, uint32_t state)
 
 
 /* SF1 unit: demo_map_matches part 125 of 270 */
-/* 0x8002E55C: sub_8002E55C (authored name already used by existing callers; counterpart is an unnamed static in the prototype (UnfilteredSyphon object.c func_8002D190)). Updates a two-part object's damage state from its armor: state 2 below a third, 1 below two thirds, else 0. It copies the health between the type-0x2C main part and its 0x38 part (ObjectMatchToRefID or the linked record), stores a changed state in both parts and, on leaving state 0, starts the damage effect (sub_8002E13C). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8002E55C: ObjectUpdateDamageState (authored name already used by existing callers; counterpart is an unnamed static in the prototype (UnfilteredSyphon object.c func_8002D190)). Updates a two-part object's damage state from its armor: state 2 below a third, 1 below two thirds, else 0. It copies the health between the type-0x2C main part and its 0x38 part (ObjectMatchToRefID or the linked record), stores a changed state in both parts and, on leaving state 0, starts the damage effect (ObjectShowDamageFire). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_8002E55C(void *gobj, int16_t type)
+void ObjectUpdateDamageState(void *gobj, int16_t type)
 {
     typedef struct SfDsHealth {
         uint8_t opaque00[6];
@@ -1915,7 +1915,7 @@ void sub_8002E55C(void *gobj, int16_t type)
         uint8_t opaque0C[12];
         SfDsHealth *health;
     } SfDsGobj;
-    extern void sub_8002E13C(SfDsGobj *gobj);
+    extern void ObjectShowDamageFire(SfDsGobj *gobj);
     SfDsHealth *armor = ((SfDsGobj *)gobj)->health;
     int32_t state;
     int32_t old;
@@ -1958,7 +1958,7 @@ void sub_8002E55C(void *gobj, int16_t type)
         dir[2] = frame->m8;
         dir[1] = -dir[1];
         if (old == 0) {
-            sub_8002E13C(main);
+            ObjectShowDamageFire(main);
         }
     }
 }
@@ -1966,9 +1966,9 @@ void sub_8002E55C(void *gobj, int16_t type)
 
 
 /* SF1 unit: demo_map_matches part 170 of 270 */
-/* 0x8002E6F4: sub_8002E6F4 (prototype counterpart func_8002D328 (object.c, static), unnamed in both MAPs). Object explosion kick: when a two-part breakable object (main object plus its refId-linked part, message type 0x2C selecting which half was hit) blows up, copies the hit half's health to the other half and flags both, hides any fire on the main object, puts both halves in state 3 (sub_8002E390), spawns two ParticleExplosion bursts 0xC0 units either side of the object's forward axis, applies DamageExplosion from the attacker at the object position, hands the main object to MovementAddGobj, flags it, removes and ignores bullet holes on the main, part and linked objects, then adds a random entry from a static eight-entry {upward velocity, spin} table (retail rodata 0x80010F34) to its velocity and rotational velocity and posts message 10 subtype 4. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8002E6F4: ObjectExplodeTwoPart (prototype counterpart func_8002D328 (object.c, static), unnamed in both MAPs). Object explosion kick: when a two-part breakable object (main object plus its refId-linked part, message type 0x2C selecting which half was hit) blows up, copies the hit half's health to the other half and flags both, hides any fire on the main object, puts both halves in state 3 (ObjectSetStateAndRef), spawns two ParticleExplosion bursts 0xC0 units either side of the object's forward axis, applies DamageExplosion from the attacker at the object position, hands the main object to MovementAddGobj, flags it, removes and ignores bullet holes on the main, part and linked objects, then adds a random entry from a static eight-entry {upward velocity, spin} table (retail rodata 0x80010F34) to its velocity and rotational velocity and posts message 10 subtype 4. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_8002E6F4(void *gobjArg, int16_t type, int32_t from)
+void ObjectExplodeTwoPart(void *gobjArg, int16_t type, int32_t from)
 {
     typedef struct { int32_t vx, vy, vz, pad; } SfOkVec;
     typedef struct { int16_t m[3][3]; int16_t pad12; int32_t pos[3]; } SfOkFrame;
@@ -1982,7 +1982,7 @@ void sub_8002E6F4(void *gobjArg, int16_t type, int32_t from)
     extern SfOkVec sfOkExploDir __asm__("gExploDir");
     extern SfOkGobj *SfOkObjectMatchToRefID(int32_t id, int32_t ref) __asm__("ObjectMatchToRefID");
     extern void SfOkParticleFireHide(int32_t id) __asm__("ParticleFireHide");
-    extern void SfOkSetState(SfOkGobj *gobj, int32_t state) __asm__("sub_8002E390");
+    extern void SfOkSetState(SfOkGobj *gobj, int32_t state) __asm__("ObjectSetStateAndRef");
     extern int32_t EGSMathFIXMul(int32_t a, int32_t b);
     extern void SfOkParticleExplosion(int32_t id, SfOkVec *at, SfOkVec *dir, int32_t scale, int32_t flags) __asm__("ParticleExplosion");
     extern void SfOkDamageExplosion(int32_t from, void *pos, uint8_t flags) __asm__("DamageExplosion");
@@ -2066,8 +2066,8 @@ void sub_8002E6F4(void *gobjArg, int16_t type, int32_t from)
 
 
 /* SF1 unit: claude_main_r1 part 3 of 29 */
-/* 0x8002EAF8: sub_8002EAF8 (retail inventory name; no MAP name applied). Clears the off-axis terms m[0][1], m[2][1], m[1][0] and m[1][2] of the object frame matrix and renormalises it in place (MatrixNormal_0). Reconstructed from the US retail executable. */
-void sub_8002EAF8(uint8_t *gobj)
+/* 0x8002EAF8: ObjectUprightFrameMatrix (retail inventory name; no MAP name applied). Clears the off-axis terms m[0][1], m[2][1], m[1][0] and m[1][2] of the object frame matrix and renormalises it in place (MatrixNormal_0). Reconstructed from the US retail executable. */
+void ObjectUprightFrameMatrix(uint8_t *gobj)
 {
     int16_t *m;
 
@@ -2079,8 +2079,8 @@ void sub_8002EAF8(uint8_t *gobj)
     MatrixNormal_0(m, m);
 }
 
-/* 0x8002F568: sub_8002F568 (retail inventory name; no MAP name applied). Resets a block of small-data state: -1 / 0xFFFF markers, three cleared words, sniper mode off and a set byte flag. Reconstructed from the US retail executable. */
-void sub_8002F568(void)
+/* 0x8002F568: ObjectAimModeReset (retail inventory name; no MAP name applied). Resets a block of small-data state: -1 / 0xFFFF markers, three cleared words, sniper mode off and a set byte flag. Reconstructed from the US retail executable. */
+void ObjectAimModeReset(void)
 {
     extern int32_t SfWord_8011664C;
     extern uint16_t SfHalf_80115E98;
@@ -2098,8 +2098,8 @@ void sub_8002F568(void)
     SfByte_80116925 = 1;
 }
 
-/* 0x8002F598: sub_8002F598 (retail inventory name; no MAP name applied). Returns the highest set bit index (2..0) of the small-data mask word 0x80116654, or -1 when none of the low three bits is set. Reconstructed from the US retail executable. */
-int32_t sub_8002F598(void)
+/* 0x8002F598: ObjectAimModeGetHighest (retail inventory name; no MAP name applied). Returns the highest set bit index (2..0) of the small-data mask word 0x80116654, or -1 when none of the low three bits is set. Reconstructed from the US retail executable. */
+int32_t ObjectAimModeGetHighest(void)
 {
     extern int32_t SfWord_80116654;
     int32_t i;
@@ -2207,19 +2207,19 @@ void TGTObjDispatch(uint8_t *message)
     extern void ParticleExplosion(int32_t shooter, SfTgVec *pos, SfTgVec *dir, int32_t size, int32_t flags);
     extern int32_t MovementRemoveGobj(uint8_t *gobj);
     extern void SysSoundGetSongVolPan(int32_t a, int32_t b, void *gobj, int16_t *vol, int16_t *pan);
-    extern void sub_8006C0E8(int32_t a, int32_t b, int16_t vol, int16_t pan);
+    extern void SysPlaySongVolPanPitch(int32_t a, int32_t b, int16_t vol, int16_t pan);
     extern void EGSGeometry_GetFuzzyXZDistancePoint2Point(SfTgVec *a, SfTgVec *b, int32_t *dist);
     extern uint8_t *ObjectMatchToRefID(int16_t refID, int16_t type);
-    extern void sub_8002E230(SfTgObj *obj);
-    extern void sub_8002E344(SfTgObj *obj);
-    extern void sub_8002EAF8(SfTgObj *obj);
+    extern void ObjectFireOn(SfTgObj *obj);
+    extern void ObjectFireOff(SfTgObj *obj);
+    extern void ObjectUprightFrameMatrix(SfTgObj *obj);
     extern int32_t CobjAddBulletCollisionBoxGobj(void *gobj, uint8_t kind, int32_t box, uint8_t enabled);
     extern int32_t CobjRemoveBulletCollisionBoxGobj(void *gobj);
-    extern void sub_8006A330(SfTgObj *player, SfTgObj *obj, int32_t kind);
+    extern void DamageKillGobjWithKind(SfTgObj *player, SfTgObj *obj, int32_t kind);
     extern void sub_8002DE00(void *obj, int32_t from);
-    extern void sub_8002DEB8(SfTgObj *obj, int32_t type, int32_t from, uint8_t *intact);
-    extern void sub_8002E6F4(SfTgObj *obj, int32_t type, int32_t from);
-    extern void sub_8002E55C(SfTgObj *obj, int32_t type);
+    extern void ObjectExplodeAndLaunch(SfTgObj *obj, int32_t type, int32_t from, uint8_t *intact);
+    extern void ObjectExplodeTwoPart(SfTgObj *obj, int32_t type, int32_t from);
+    extern void ObjectUpdateDamageState(SfTgObj *obj, int32_t type);
     extern void SfOvlEntry_801468D8(SfTgObj *obj);
     extern void SfOvlEntry_80146958(SfTgObj *obj, int32_t from);
     extern void SfOvlEntry_80150C64(SfTgObj *obj, int32_t type);
@@ -2278,7 +2278,7 @@ void TGTObjDispatch(uint8_t *message)
                     speed = move->vel.y;
                     SysSoundGetSongVolPan(0, 1, obj, &vol, &pan);
                     vol = (vol * (speed >> 9)) >> 7;
-                    sub_8006C0E8(0, 1, vol, pan);
+                    SysPlaySongVolPanPitch(0, 1, vol, pan);
                 }
                 if (SfByte_80116B70) {
                     at = sfTgPlayerObj->move->pos;
@@ -2300,13 +2300,13 @@ void TGTObjDispatch(uint8_t *message)
                     }
                     MovementRemoveGobj((uint8_t *)obj);
                     obj->flags &= ~8;
-                    sub_8002E230(obj);
-                    sub_8002EAF8(obj);
+                    ObjectFireOn(obj);
+                    ObjectUprightFrameMatrix(obj);
                     done = 1;
                     if (ref->id != obj->id)
-                        sub_8002EAF8(ref);
+                        ObjectUprightFrameMatrix(ref);
                     if (other != 0)
-                        sub_8002EAF8(other);
+                        ObjectUprightFrameMatrix(other);
                 }
             }
             if (!done)
@@ -2316,7 +2316,7 @@ void TGTObjDispatch(uint8_t *message)
     case 6:
         obj->flags |= 0x40;
         if ((*(uint32_t *)obj & 0x88) == 0x80 && type == 44) {
-            sub_8002E230(obj);
+            ObjectFireOn(obj);
             SysPostMessage(10, 4, obj->id, obj->id, 0, 0, 0, 0);
         }
         CobjAddBulletCollisionBoxGobj(obj, 1, 0, 0);
@@ -2325,7 +2325,7 @@ void TGTObjDispatch(uint8_t *message)
     case 5:
         obj->flags &= ~0x40;
         if ((*(uint32_t *)obj & 0x88) == 0x80 && type == 44)
-            sub_8002E344(obj);
+            ObjectFireOff(obj);
         CobjRemoveBulletCollisionBoxGobj(obj);
         CobjRemoveCollisionBoxGobj((SfCollisionBoxOwner12 *)(void *)obj);
         break;
@@ -2334,7 +2334,7 @@ void TGTObjDispatch(uint8_t *message)
             SfByte_80116B70 = 0;
             if (gPlayerOnFireFlag)
                 gPlayerOnFireFlag = 2;
-            sub_8006A330(sfTgPlayerObj, obj, 17);
+            DamageKillGobjWithKind(sfTgPlayerObj, obj, 17);
         }
         break;
     case 13:
@@ -2346,10 +2346,10 @@ void TGTObjDispatch(uint8_t *message)
                     intact = 0;
                     sub_8002DE00(obj, SF_TG_MSG->from);
                 } else if (type == 33 || type == 102 || type == 103 || type == 61) {
-                    sub_8002DEB8(obj, type, SF_TG_MSG->from, &intact);
+                    ObjectExplodeAndLaunch(obj, type, SF_TG_MSG->from, &intact);
                 } else if (type == 44 || type == 56) {
                     intact = 0;
-                    sub_8002E6F4(obj, type, SF_TG_MSG->from);
+                    ObjectExplodeTwoPart(obj, type, SF_TG_MSG->from);
                 } else {
                     if (type == 66) {
                         rid = sfTgInfos[obj->id].refId;
@@ -2370,7 +2370,7 @@ void TGTObjDispatch(uint8_t *message)
             }
         } else {
             if (type == 44 || type == 56)
-                sub_8002E55C(obj, type);
+                ObjectUpdateDamageState(obj, type);
             else if (type != 33 && !(type == 102 || type == 103))
                 DamageGOBJHierarchy(obj->id, SF_TG_MSG->from);
             if (type == 66 && obj->health->health != 32767)
@@ -2405,7 +2405,7 @@ void TGTObjDispatch(uint8_t *message)
  * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
  * used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_8002F5D8(int32_t mode)
+void ObjectAimModeEnter(int32_t mode)
 {
     enum { SF_AIM_NONE = -1 };
     typedef struct SfAimCamera { uint32_t display; uint8_t pad004[3352]; uint32_t saved_view; uint8_t padD20[32]; uint8_t pending; } SfAimCamera;
@@ -2420,7 +2420,7 @@ void sub_8002F5D8(int32_t mode)
     extern uint32_t sfAimSavedView __asm__("SfSniperViewFov");
     extern uint32_t sfAimSavedCameraView __asm__("SfSniperViewFovTarget");
     extern uint32_t SfWord_80116654;
-    extern int32_t sub_8002F598(void);
+    extern int32_t ObjectAimModeGetHighest(void);
     extern void sfAimTarget(int32_t on, int32_t object, int32_t flags) __asm__("GameCameraSetModeTarget");
     extern void sfAimHead(int32_t on, int32_t object, int32_t flags) __asm__("GameCameraSetModeHead");
     extern void sfAimStrafe(int32_t on, int32_t object, int32_t flags) __asm__("GameCameraSetModeStrafe");
@@ -2430,7 +2430,7 @@ void sub_8002F5D8(int32_t mode)
     extern void sfAimLoad(int32_t unused, int32_t buffered) __asm__("SysLoadTextureCacheOverlay");
     extern void InterfaceSetMode(int32_t mode);
 
-    if (sub_8002F598() < mode) {
+    if (ObjectAimModeGetHighest() < mode) {
         switch (mode) {
         case 0:
             sfAimTarget(1, 0, 0);
@@ -2487,7 +2487,7 @@ void sub_8002F5D8(int32_t mode)
  * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
  * used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_8002F804(void)
+void ObjectAimModeExit(void)
 {
     enum { SF_AIM_NONE = -1 };
     typedef struct SfAimQuad { int32_t word[4]; } SfAimQuad;
@@ -2502,15 +2502,15 @@ void sub_8002F804(void)
     extern int32_t sfAimSavedView __asm__("SfSniperViewFov");
     extern int32_t sfAimSavedCameraView __asm__("SfSniperViewFovTarget");
     extern uint32_t SfWord_80116654;
-    extern int32_t sub_8002F598(void);
-    extern void sub_8002F5D8(int32_t mode);
+    extern int32_t ObjectAimModeGetHighest(void);
+    extern void ObjectAimModeEnter(int32_t mode);
     extern void sfAimTarget(int32_t on, int32_t object, int32_t flags) __asm__("GameCameraSetModeTarget");
     extern void sfAimHead(int32_t on, int32_t object, int32_t flags) __asm__("GameCameraSetModeHead");
     extern void sfAimStrafe(int32_t on, int32_t object, int32_t flags) __asm__("GameCameraSetModeStrafe");
     extern uint8_t sfAimCheck(int32_t mode) __asm__("GameCameraCheckMode");
     extern void sfAimAdd(uint32_t display, SfAimExitAnimation *animation) __asm__("EGSDisplayAddAnim");
     extern void InterfaceSetMode(int32_t mode);
-    int32_t mode = sub_8002F598();
+    int32_t mode = ObjectAimModeGetHighest();
     uint8_t changed = 0;
 
     switch (mode) {
@@ -2550,17 +2550,17 @@ void sub_8002F804(void)
         InterfaceSetMode(1);
     if (changed)
         SfWord_80116654 &= ~(1u << mode);
-    mode = sub_8002F598();
+    mode = ObjectAimModeGetHighest();
     if (mode >= 0) {
         SfWord_80116654 &= ~(1u << mode);
-        sub_8002F5D8(mode);
+        ObjectAimModeEnter(mode);
     }
 }
 #endif
 
 
 /* SF1 unit: counterpart_matches part 69 of 127 */
-/* 0x8002FA48: SniperSetMode (prototype and demo MAP name). Enters scope mode 2 for the sniper weapons (12, 13, 18) when the player is not in state 8, otherwise mode 1 (mode 0 for weapons 19 and 20); clears the mode when switched off. Returns whether sniper mode is active. The retail body adds a call to sub_80082E40 on the scope path. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8002FA48: SniperSetMode (prototype and demo MAP name). Enters scope mode 2 for the sniper weapons (12, 13, 18) when the player is not in state 8, otherwise mode 1 (mode 0 for weapons 19 and 20); clears the mode when switched off. Returns whether sniper mode is active. The retail body adds a call to StreamWaitVramSwap on the scope path. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 uint8_t SniperSetMode(uint8_t on)
 {
     extern int32_t gCurrentWeapon[];
@@ -2569,24 +2569,24 @@ uint8_t SniperSetMode(uint8_t on)
 #else
 #define sfSniperPlayer (&gObjPlayer)
 #endif
-    extern void sub_80082E40(void);
-    extern void sub_8002F5D8(int32_t mode);
-    extern void sub_8002F804(void);
+    extern void StreamWaitVramSwap(void);
+    extern void ObjectAimModeEnter(int32_t mode);
+    extern void ObjectAimModeExit(void);
     int32_t mode;
 
     if (on == 1) {
         if ((gCurrentWeapon[0] == 12 || gCurrentWeapon[0] == 13 || gCurrentWeapon[0] == 18)
             && *(*(uint8_t **)(sfSniperPlayer[0] + 16) + 8) != 8) {
-            sub_80082E40();
+            StreamWaitVramSwap();
             mode = 2;
         } else {
             mode = 1;
             if (gCurrentWeapon[0] == 19 || gCurrentWeapon[0] == 20)
                 mode = 0;
         }
-        sub_8002F5D8(mode);
+        ObjectAimModeEnter(mode);
     } else {
-        sub_8002F804();
+        ObjectAimModeExit();
     }
     return gSniperMode != 0;
 }

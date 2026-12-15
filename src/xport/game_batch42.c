@@ -209,12 +209,12 @@ uint32 sub_80034A58(void)
         w_u8(0x8010BCBCu, 1);
     w_u8(0x8010BB3Cu, 1);
     w_u32(0x80115EB4u, 0xFFFFFFFFu);
-    sub_8003477C();
-    sub_80034810();
-    sub_80034870();
-    sub_800348D0();
-    sub_80034964();
-    sub_800349F8();
+    JoystickLoadConfig0Defaults();
+    JoystickCopyConfig0To1();
+    JoystickCopyConfig0To3();
+    JoystickLoadConfig2Defaults();
+    JoystickLoadConfig6Defaults();
+    JoystickCopyConfig0To7();
     sf_GameSysJoystickSetMode(0);
     w_u32(0x8010BB48u, 0x80128E90u);
     for (index = 0; index < 9u; ++index)
@@ -295,7 +295,7 @@ sint32 sub_80045E24(sint32 a1, sint32 a2, sint32 a3)
 LABEL_13:
     if (!a3)
     {
-        sub_80040294();
+        InterfaceRefreshWeaponIcon();
         sub_800463D0(v5);
         sf_CASRequestAction(*SF_DRAFT_PTR(__int16, (a1 + 2)), 37);
     }

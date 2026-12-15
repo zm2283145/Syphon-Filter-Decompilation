@@ -1,5 +1,5 @@
 /* SF1 unit: claude_main_r4 part 14 of 19 */
-/* 0x80018014: CameraInit (prototype MAP name; UnfilteredSyphon camera.c). Clears a 3400-byte camera, applies defaults (position D_80102D70, angle D_80102D80, params D_80102D90, fov 0x2AA, priority gDefaultDisplayPriority), creates the display camera through sub_800CB250 (EGSCameraCreate) with the next id from SfCameraInitHalfword unless one is given, sets the self motion, lead/watch frames, mode and field-of-view access, and optionally activates and shows it; returns 0 without camera or view. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail object layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+/* 0x80018014: CameraInit (prototype MAP name; UnfilteredSyphon camera.c). Clears a 3400-byte camera, applies defaults (position D_80102D70, angle D_80102D80, params D_80102D90, fov 0x2AA, priority gDefaultDisplayPriority), creates the display camera through EGSCameraCreate (EGSCameraCreate) with the next id from SfCameraInitHalfword unless one is given, sets the self motion, lead/watch frames, mode and field-of-view access, and optionally activates and shows it; returns 0 without camera or view. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail object layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
 uint8_t CameraInit(uint8_t *camPtr, uint8_t *display, SfOffset4 *pos, SfOffset4 *angle, int32_t fov, void *view, uint8_t priority, int32_t a7, uint8_t *mode, uint8_t *params, uint8_t activate, uint8_t show)
 {
@@ -37,7 +37,7 @@ uint8_t CameraInit(uint8_t *camPtr, uint8_t *display, SfOffset4 *pos, SfOffset4 
     extern uint8_t D_80102D90[];
     extern uint8_t gDefaultDisplayPriority;
     extern uint16_t sfCiNextId __asm__("SfCameraInitHalfword");
-    extern int32_t sub_800CB250(int32_t a0, void *pos, int32_t dist, void *view, int32_t priority, int32_t a5, int32_t a6, void *cam);
+    extern int32_t EGSCameraCreate(int32_t a0, void *pos, int32_t dist, void *view, int32_t priority, int32_t a5, int32_t a6, void *cam);
     extern uint8_t CameraSetMode(uint8_t *cam, uint8_t *mode, uint8_t *info);
 #define cam ((SfCiCam *)camPtr)
     uint8_t ret = 1;
@@ -66,7 +66,7 @@ uint8_t CameraInit(uint8_t *camPtr, uint8_t *display, SfOffset4 *pos, SfOffset4 
         }
         EGSDisplayProjectionAngleToDistance(fov, (int32_t *)&dist);
         if (display == 0) {
-            sub_800CB250(0, pos, dist, view, priority, 11, a7, cam);
+            EGSCameraCreate(0, pos, dist, view, priority, 11, a7, cam);
             id = sfCiNextId;
             next = id + 1;
             cam->display->id = (int16_t)id;
@@ -377,7 +377,7 @@ void CameraSetLeadFrame(SfCamera *camera, SfAddress frame, const SfOffset4 *offs
             camera->lead_offset.word[3]=fourth;
 #endif
         }
-        sub_80019D60(camera);
+        CameraUpdateLeadPosition(camera);
         camera->lead_state_ac.word[0]=0;
         camera->lead_state_ac.word[1]=0;
         camera->lead_state_ac.word[2]=0;
@@ -408,7 +408,7 @@ void CameraSetWatchFrame(SfCamera *camera, SfAddress frame, const SfOffset4 *off
             camera->watch_offset.word[3]=fourth;
 #endif
         }
-        sub_80019DBC(camera);
+        CameraUpdateWatchPosition(camera);
         camera->watch_state_138.word[0]=0;
         camera->watch_state_138.word[1]=0;
         camera->watch_state_138.word[2]=0;
@@ -424,30 +424,30 @@ void CameraSetWatchFrame(SfCamera *camera, SfAddress frame, const SfOffset4 *off
     }
 }
 
-void sub_80019D60(SfCamera *camera)
+void CameraUpdateLeadPosition(SfCamera *camera)
 {
     SfOffset4 position;
     if (camera->lead_frame != 0) {
 #ifdef SF_PROTOTYPE_19981111
         EGSFrameTransformPoint((const SfVector3 *)&camera->lead_offset, camera->lead_frame, 0, (SfVector3 *)&position);
 #else
-        sub_80019B94(&camera->lead_offset, camera->lead_frame, &position);
+        CameraTransformPointLevel(&camera->lead_offset, camera->lead_frame, &position);
 #endif
-        sub_80019A3C((SfPositionState *)&camera->lead_position_9c, &position, 1);
+        CameraUpdatePositionState((SfPositionState *)&camera->lead_position_9c, &position, 1);
         EGSFrameGetOrientation(camera->lead_frame, 0, (SfVector3 *)&camera->lead_orientation_fc);
     }
 }
 
-void sub_80019DBC(SfCamera *camera)
+void CameraUpdateWatchPosition(SfCamera *camera)
 {
     SfOffset4 position;
     if (camera->watch_frame != 0) {
 #ifdef SF_PROTOTYPE_19981111
         EGSFrameTransformPoint((const SfVector3 *)&camera->watch_offset, camera->watch_frame, 0, (SfVector3 *)&position);
 #else
-        sub_80019B94(&camera->watch_offset, camera->watch_frame, &position);
+        CameraTransformPointLevel(&camera->watch_offset, camera->watch_frame, &position);
 #endif
-        sub_80019A3C((SfPositionState *)&camera->watch_position_128, &position, 1);
+        CameraUpdatePositionState((SfPositionState *)&camera->watch_position_128, &position, 1);
         EGSFrameGetOrientation(camera->watch_frame, 0, (SfVector3 *)&camera->watch_orientation_188);
     }
 }
@@ -467,7 +467,7 @@ int32_t CameraAccessMoveInfo(SfCamera *camera, int32_t command, int32_t index, i
 #endif
     if (channel != NULL) {
         if (channel->active == 1)
-            result = (uint8_t)sub_80018A70(command, channel, operation,
+            result = (uint8_t)CameraMoveChannelAccess(command, channel, operation,
                 (SfCameraMoveScratch *)(uintptr_t)((SfAddress)(uintptr_t)camera + 3348u));
         else
             result = 0;
@@ -476,12 +476,12 @@ int32_t CameraAccessMoveInfo(SfCamera *camera, int32_t command, int32_t index, i
     return result;
 }
 
-int32_t sub_80018A70(int32_t command, SfCameraMoveChannel *channel, int32_t operation, SfCameraMoveScratch *scratch)
+int32_t CameraMoveChannelAccess(int32_t command, SfCameraMoveChannel *channel, int32_t operation, SfCameraMoveScratch *scratch)
 {
     uint8_t result;
     switch (operation) {
     case 0:
-        result = (uint8_t)sub_80018C0C(command, &channel->value_0c, NULL, channel->word_04, scratch);
+        result = (uint8_t)CameraMoveAccessValue(command, &channel->value_0c, NULL, channel->word_04, scratch);
         if (command == 1) {
             channel->state_1c.word[0] = 0;
             channel->state_1c.word[1] = 0;
@@ -495,19 +495,19 @@ int32_t sub_80018A70(int32_t command, SfCameraMoveChannel *channel, int32_t oper
         result = (uint8_t)sub_80018C6C(command, channel, scratch);
         break;
     case 2:
-        result = (uint8_t)sub_80018C0C(command, &channel->value_9c, &channel->auxiliary_bc, channel->word_04, scratch);
+        result = (uint8_t)CameraMoveAccessValue(command, &channel->value_9c, &channel->auxiliary_bc, channel->word_04, scratch);
         break;
     case 3:
-        result = (uint8_t)sub_80018C0C(command, &channel->value_ac, &channel->auxiliary_cc, channel->word_04, scratch);
+        result = (uint8_t)CameraMoveAccessValue(command, &channel->value_ac, &channel->auxiliary_cc, channel->word_04, scratch);
         break;
     case 4:
-        result = (uint8_t)sub_80018C0C(command, &channel->value_dc, &channel->auxiliary_10c, channel->word_04, scratch);
+        result = (uint8_t)CameraMoveAccessValue(command, &channel->value_dc, &channel->auxiliary_10c, channel->word_04, scratch);
         break;
     case 5:
-        result = (uint8_t)sub_80018C0C(command, &channel->value_ec, &channel->auxiliary_11c, channel->word_04, scratch);
+        result = (uint8_t)CameraMoveAccessValue(command, &channel->value_ec, &channel->auxiliary_11c, channel->word_04, scratch);
         break;
     case 6:
-        result = (uint8_t)sub_80018C0C(command, &channel->value_fc, &channel->auxiliary_12c, channel->word_04, scratch);
+        result = (uint8_t)CameraMoveAccessValue(command, &channel->value_fc, &channel->auxiliary_12c, channel->word_04, scratch);
         break;
     case 7:
         result = (uint8_t)sub_80018BCC(command, &channel->value_8c, NULL, channel->word_04, scratch);
@@ -523,21 +523,21 @@ int32_t sub_80018BCC(int32_t command, SfOffset4 *value, SfOffset4 *auxiliary, ui
 {
     uint8_t result;
     if (command == 0)
-        result = (uint8_t)sub_80018CFC(value, auxiliary, word, scratch);
+        result = (uint8_t)CameraMoveReadValue(value, auxiliary, word, scratch);
     else
         result = 0;
     return result;
 }
 
-int32_t sub_80018C0C(int32_t command, SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch)
+int32_t CameraMoveAccessValue(int32_t command, SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch)
 {
     uint8_t result;
     switch (command) {
     case 0:
-        result = (uint8_t)sub_80018CFC(value, auxiliary, word, scratch);
+        result = (uint8_t)CameraMoveReadValue(value, auxiliary, word, scratch);
         break;
     case 1:
-        result = (uint8_t)sub_80018D68(value, auxiliary, word, scratch);
+        result = (uint8_t)CameraMoveWriteValue(value, auxiliary, word, scratch);
         break;
     default:
         result = 0;
@@ -547,7 +547,7 @@ int32_t sub_80018C0C(int32_t command, SfOffset4 *value, SfOffset4 *auxiliary, ui
 }
 
 
-int32_t sub_80018CFC(SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch)
+int32_t CameraMoveReadValue(SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch)
 {
     uint8_t result = 1;
     (void)auxiliary;
@@ -571,7 +571,7 @@ int32_t sub_80018CFC(SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCa
     return result;
 }
 
-int32_t sub_80018D68(SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch)
+int32_t CameraMoveWriteValue(SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch)
 {
     uint8_t result = 1;
     if (word == 0) {
@@ -636,16 +636,16 @@ int32_t sub_80018C6C(int32_t command, SfCameraMoveChannel *channel, SfCameraMove
     uint8_t result;
     switch ((uint32_t)command) {
     case 0:
-        result = (uint8_t)sub_80018CFC((SfOffset4 *)channel->unknown_3c, NULL, channel->word_04, scratch);
+        result = (uint8_t)CameraMoveReadValue((SfOffset4 *)channel->unknown_3c, NULL, channel->word_04, scratch);
         break;
     case 1:
-        result = (uint8_t)sub_80018E78(channel, scratch);
+        result = (uint8_t)CameraMoveSetTarget(channel, scratch);
         break;
     case 2:
-        result = (uint8_t)sub_80018EF4(channel, scratch);
+        result = (uint8_t)CameraMoveSetDirection(channel, scratch);
         break;
     case 3:
-        result = (uint8_t)sub_80018F3C(channel, scratch);
+        result = (uint8_t)CameraMoveAddTarget(channel, scratch);
         break;
     default:
         result = 0;
@@ -654,18 +654,18 @@ int32_t sub_80018C6C(int32_t command, SfCameraMoveChannel *channel, SfCameraMove
     return result;
 }
 
-int32_t sub_80018E78(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
+int32_t CameraMoveSetTarget(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
 {
     uint8_t result = 1;
     switch (channel->word_04) {
     case 0:
-        sub_80018FB8(channel, scratch);
+        CameraMoveSetScalarClamped(channel, scratch);
         break;
     case 1:
-        sub_8001902C(channel, scratch);
+        CameraMoveSetVectorClamped(channel, scratch);
         break;
     case 2:
-        sub_800191F0(channel, scratch);
+        CameraMoveSetAngleClamped(channel, scratch);
         break;
     default:
         result = 0;
@@ -674,28 +674,28 @@ int32_t sub_80018E78(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
     return result;
 }
 
-int32_t sub_80018EF4(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
+int32_t CameraMoveSetDirection(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
 {
     uint8_t result = 1;
     if (channel->word_04 == 2)
-        sub_800193EC(channel, scratch);
+        CameraMoveSetAngleFromDirection(channel, scratch);
     else
         result = 0;
     return result;
 }
 
-int32_t sub_80018F3C(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
+int32_t CameraMoveAddTarget(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
 {
     uint8_t result = 1;
     switch (channel->word_04) {
     case 0:
-        sub_80019550(channel, scratch);
+        CameraMoveAddScalar(channel, scratch);
         break;
     case 1:
-        sub_80019580(channel, scratch);
+        CameraMoveAddVector(channel, scratch);
         break;
     case 2:
-        sub_800195D8(channel, scratch);
+        CameraMoveAddAngle(channel, scratch);
         break;
     default:
         result = 0;
@@ -704,7 +704,7 @@ int32_t sub_80018F3C(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
     return result;
 }
 
-int32_t sub_80018FB8(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
+int32_t CameraMoveSetScalarClamped(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
 {
     int32_t input;
     int32_t value;
@@ -721,17 +721,17 @@ int32_t sub_80018FB8(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
     ((SfOffset4 *)channel->unknown_3c)->word[0] = (uint32_t)value;
     channel->value_8c.word[0] = 1;
     if (scratch->enabled_2c == 1)
-        result = sub_800196E4(channel, NULL);
+        result = CameraMoveSnapToTarget(channel, NULL);
     return (uint8_t)result;
 }
 
-int32_t sub_80019550(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
+int32_t CameraMoveAddScalar(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
 {
     scratch->packet_08.word[0] += ((SfOffset4 *)channel->unknown_3c)->word[0];
-    return (uint8_t)sub_80018FB8(channel, scratch);
+    return (uint8_t)CameraMoveSetScalarClamped(channel, scratch);
 }
 
-int32_t sub_80019580(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
+int32_t CameraMoveAddVector(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
 {
 #ifdef SF_PS1_MATCHING
     scratch->packet_08.word[0] += ((SfOffset4 *)channel->unknown_3c)->word[0];
@@ -746,10 +746,10 @@ int32_t sub_80019580(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
     packet[1] += current[1];
     packet[2] += current[2];
 #endif
-    return (uint8_t)sub_8001902C(channel, scratch);
+    return (uint8_t)CameraMoveSetVectorClamped(channel, scratch);
 }
 
-int32_t sub_800195D8(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
+int32_t CameraMoveAddAngle(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
 {
 #ifdef SF_PS1_MATCHING
     scratch->packet_08.word[0] += ((SfOffset4 *)channel->unknown_3c)->word[0];
@@ -762,10 +762,10 @@ int32_t sub_800195D8(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
     packet[1] += current[1];
     packet[2] += current[2];
 #endif
-    return (uint8_t)sub_800191F0(channel, scratch);
+    return (uint8_t)CameraMoveSetAngleClamped(channel, scratch);
 }
 
-int32_t sub_800196E4(SfCameraMoveChannel *channel, SfOffset4 *components)
+int32_t CameraMoveSnapToTarget(SfCameraMoveChannel *channel, SfOffset4 *components)
 {
     uint8_t result = 1;
     SfOffset4 *orientation = (SfOffset4 *)channel->unknown_3c;
@@ -797,14 +797,14 @@ int32_t sub_800196E4(SfCameraMoveChannel *channel, SfOffset4 *components)
 #define REVERSE(v,m,o) EGSGeometry_ReverseTransformVector((SfOffset4 *)(uintptr_t)(v), (m), (SfOffset4 *)(uintptr_t)(o))
 #define PITCH(v,o) EGSGeometryFIX_VectorGetAngleFromXZPlane((SfOffset4 *)(v), (uint32_t *)(uintptr_t)(o))
 #define YAW(v,o) EGSGeometry_VectorGetXZAngleFromZAxis((SfOffset4 *)(v), (uint32_t *)(uintptr_t)(o))
-#define NORMALIZE(v,o) sub_80019630((v), (uint32_t *)(uintptr_t)(o))
-#define DELTA(p,v,o) sub_800196AC((p), (v), (uint32_t *)(uintptr_t)(o))
-#define SYNC(c,m) sub_800196E4((SfCameraMoveChannel *)(uintptr_t)(c), (SfOffset4 *)(uintptr_t)(m))
-#define ANGULAR(c,s) sub_800191F0((SfCameraMoveChannel *)(uintptr_t)(c), (SfCameraMoveScratch *)(uintptr_t)(s))
+#define NORMALIZE(v,o) CameraWrapAngle((v), (uint32_t *)(uintptr_t)(o))
+#define DELTA(p,v,o) CameraUnwrapAngleNear((p), (v), (uint32_t *)(uintptr_t)(o))
+#define SYNC(c,m) CameraMoveSnapToTarget((SfCameraMoveChannel *)(uintptr_t)(c), (SfOffset4 *)(uintptr_t)(m))
+#define ANGULAR(c,s) CameraMoveSetAngleClamped((SfCameraMoveChannel *)(uintptr_t)(c), (SfCameraMoveScratch *)(uintptr_t)(s))
 
 #endif
 
-int32_t sub_8001902C(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
+int32_t CameraMoveSetVectorClamped(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
 {
 #ifdef SF_PS1_MATCHING
 
@@ -860,7 +860,7 @@ int32_t sub_8001902C(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
         scratch->packet_08.word[2] -= ((SfOffset4 *)(uintptr_t)((SfAddress *)channel->unknown_13c)[0])->word[2];
     }
     if (scratch->enabled_2c == 1)
-        result = (uint8_t)sub_800196E4(channel, &scratch->components_1c);
+        result = (uint8_t)CameraMoveSnapToTarget(channel, &scratch->components_1c);
     return result;
 
 #else
@@ -904,7 +904,7 @@ int32_t sub_8001902C(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
 #endif
 }
 
-int32_t sub_800191F0(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
+int32_t CameraMoveSetAngleClamped(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
 {
 #ifdef SF_PS1_MATCHING
 
@@ -923,10 +923,10 @@ int32_t sub_800191F0(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
         }
         scratch->packet_08.word[0] = (uint32_t)value;
         if ((uint32_t)value != ((SfOffset4 *)channel->unknown_3c)->word[0]) {
-            sub_80019630(value, &((SfOffset4 *)channel->unknown_3c)->word[0]);
+            CameraWrapAngle(value, &((SfOffset4 *)channel->unknown_3c)->word[0]);
             position = &channel->value_0c.word[0];
-            sub_80019630((int32_t)*position, position);
-            sub_800196AC((int32_t)*position, (int32_t)((SfOffset4 *)channel->unknown_3c)->word[0], position);
+            CameraWrapAngle((int32_t)*position, position);
+            CameraUnwrapAngleNear((int32_t)*position, (int32_t)((SfOffset4 *)channel->unknown_3c)->word[0], position);
         }
         channel->value_8c.word[0] = 1;
     }
@@ -942,10 +942,10 @@ int32_t sub_800191F0(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
         }
         scratch->packet_08.word[1] = (uint32_t)value;
         if ((uint32_t)value != ((SfOffset4 *)channel->unknown_3c)->word[1]) {
-            sub_80019630(value, &((SfOffset4 *)channel->unknown_3c)->word[1]);
+            CameraWrapAngle(value, &((SfOffset4 *)channel->unknown_3c)->word[1]);
             position = &channel->value_0c.word[1];
-            sub_80019630((int32_t)*position, position);
-            sub_800196AC((int32_t)*position, (int32_t)((SfOffset4 *)channel->unknown_3c)->word[1], position);
+            CameraWrapAngle((int32_t)*position, position);
+            CameraUnwrapAngleNear((int32_t)*position, (int32_t)((SfOffset4 *)channel->unknown_3c)->word[1], position);
         }
         channel->value_8c.word[1] = 1;
     }
@@ -961,15 +961,15 @@ int32_t sub_800191F0(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
         }
         scratch->packet_08.word[2] = (uint32_t)value;
         if ((uint32_t)value != ((SfOffset4 *)channel->unknown_3c)->word[2]) {
-            sub_80019630(value, &((SfOffset4 *)channel->unknown_3c)->word[2]);
+            CameraWrapAngle(value, &((SfOffset4 *)channel->unknown_3c)->word[2]);
             position = &channel->value_0c.word[2];
-            sub_80019630((int32_t)*position, position);
-            sub_800196AC((int32_t)*position, (int32_t)((SfOffset4 *)channel->unknown_3c)->word[2], position);
+            CameraWrapAngle((int32_t)*position, position);
+            CameraUnwrapAngleNear((int32_t)*position, (int32_t)((SfOffset4 *)channel->unknown_3c)->word[2], position);
         }
         channel->value_8c.word[2] = 1;
     }
     if (scratch->enabled_2c == 1)
-        result = (uint8_t)sub_800196E4(channel, &scratch->components_1c);
+        result = (uint8_t)CameraMoveSnapToTarget(channel, &scratch->components_1c);
     return result;
 
 #else
@@ -1008,7 +1008,7 @@ int32_t sub_800191F0(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
 #endif
 }
 
-int32_t sub_800193EC(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
+int32_t CameraMoveSetAngleFromDirection(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
 {
 #ifdef SF_PS1_MATCHING
 
@@ -1034,7 +1034,7 @@ int32_t sub_800193EC(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
         scratch->packet_08.word[1] -= ((SfOffset4 *)(uintptr_t)((SfAddress *)channel->unknown_13c)[0])->word[1];
         scratch->packet_08.word[2] -= ((SfOffset4 *)(uintptr_t)((SfAddress *)channel->unknown_13c)[0])->word[2];
     }
-    return (uint8_t)sub_800191F0(channel, scratch);
+    return (uint8_t)CameraMoveSetAngleClamped(channel, scratch);
 
 #else
 
@@ -1083,7 +1083,7 @@ int abs(int value);
 
 /* The inspected callers ignore v0. These authored void declarations avoid
  * assigning meaning to incidental register contents on return. */
-void sub_80019630(int32_t value, uint32_t *output)
+void CameraWrapAngle(int32_t value, uint32_t *output)
 {
 #ifdef SF_PS1_MATCHING
     if (abs(value) > 4096)
@@ -1100,7 +1100,7 @@ void sub_80019630(int32_t value, uint32_t *output)
     *output = (uint32_t)value;
 }
 
-void sub_800196AC(int32_t position, int32_t orientation, uint32_t *output)
+void CameraUnwrapAngleNear(int32_t position, int32_t orientation, uint32_t *output)
 {
     int32_t difference = (int32_t)((uint32_t)position - (uint32_t)orientation);
     if (difference > 2048)
@@ -1113,12 +1113,12 @@ void sub_800196AC(int32_t position, int32_t orientation, uint32_t *output)
 
 
 /* SF1 unit: demo_map_matches part 103 of 270 */
-/* 0x80019768: SfCameraAccessInfo (authored name; already bound under this name for its callers). Reads or writes one camera info field by access kind through sub_8001987C (word fields) and sub_800198CC (vector fields); kinds 4-6 apply only when the info matches the current record and kind 8 only when it does not. Returns 1 on success, 0 when the info is empty (for kinds other than 0) or the kind is unsupported. Reconstructed from the US retail executable. */
+/* 0x80019768: SfCameraAccessInfo (authored name; already bound under this name for its callers). Reads or writes one camera info field by access kind through CameraSaveRestoreWord (word fields) and CameraSaveRestoreVector (vector fields); kinds 4-6 apply only when the info matches the current record and kind 8 only when it does not. Returns 1 on success, 0 when the info is empty (for kinds other than 0) or the kind is unsupported. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
 int32_t SfCameraAccessInfo(int32_t frame, uint8_t *info, int32_t access, uint8_t *current)
 {
-    extern int32_t sub_8001987C(int32_t mode, int32_t *value, uint8_t flag, int32_t *save);
-    extern int32_t sub_800198CC(int32_t mode, uint8_t *vector, int32_t flag, uint8_t *record);
+    extern int32_t CameraSaveRestoreWord(int32_t mode, int32_t *value, uint8_t flag, int32_t *save);
+    extern int32_t CameraSaveRestoreVector(int32_t mode, uint8_t *vector, int32_t flag, uint8_t *record);
     int32_t *value = (int32_t *)info;
     int32_t *save = (int32_t *)current;
     int32_t ok = 1;
@@ -1126,41 +1126,41 @@ int32_t SfCameraAccessInfo(int32_t frame, uint8_t *info, int32_t access, uint8_t
     if (*value != 0 || access == 0) {
         switch (access) {
         case 0:
-            sub_8001987C(frame, value, 0, save);
+            CameraSaveRestoreWord(frame, value, 0, save);
             break;
         case 1:
-            sub_800198CC(frame, (uint8_t *)(value + 1), 0, (uint8_t *)save);
+            CameraSaveRestoreVector(frame, (uint8_t *)(value + 1), 0, (uint8_t *)save);
             break;
         case 2:
-            sub_800198CC(frame, (uint8_t *)(value + 5), 0, (uint8_t *)save);
+            CameraSaveRestoreVector(frame, (uint8_t *)(value + 5), 0, (uint8_t *)save);
             break;
         case 3:
-            sub_800198CC(frame, (uint8_t *)(value + 9), 0, (uint8_t *)save);
+            CameraSaveRestoreVector(frame, (uint8_t *)(value + 9), 0, (uint8_t *)save);
             break;
         case 7:
-            sub_800198CC(frame, (uint8_t *)(value + 25), 0, (uint8_t *)save);
+            CameraSaveRestoreVector(frame, (uint8_t *)(value + 25), 0, (uint8_t *)save);
             break;
         case 9:
-            sub_8001987C(frame, value + 33, 1, save);
+            CameraSaveRestoreWord(frame, value + 33, 1, save);
             break;
         default:
             if (*value == *save) {
                 switch (access) {
                 case 4:
-                    sub_800198CC(frame, (uint8_t *)(value + 13), 0, (uint8_t *)save);
+                    CameraSaveRestoreVector(frame, (uint8_t *)(value + 13), 0, (uint8_t *)save);
                     break;
                 case 5:
-                    sub_800198CC(frame, (uint8_t *)(value + 17), 0, (uint8_t *)save);
+                    CameraSaveRestoreVector(frame, (uint8_t *)(value + 17), 0, (uint8_t *)save);
                     break;
                 case 6:
-                    sub_800198CC(frame, (uint8_t *)(value + 21), 0, (uint8_t *)save);
+                    CameraSaveRestoreVector(frame, (uint8_t *)(value + 21), 0, (uint8_t *)save);
                     break;
                 default:
                     ok = 0;
                     break;
                 }
             } else if (access == 8) {
-                sub_800198CC(frame, (uint8_t *)(value + 29), 0, (uint8_t *)save);
+                CameraSaveRestoreVector(frame, (uint8_t *)(value + 29), 0, (uint8_t *)save);
             } else {
                 ok = 0;
             }
@@ -1175,9 +1175,9 @@ int32_t SfCameraAccessInfo(int32_t frame, uint8_t *info, int32_t access, uint8_t
 
 
 /* SF1 unit: demo_map_matches part 66 of 270 */
-/* 0x8001987C: sub_8001987C (authored name; counterpart unnamed in both MAPs). Two-mode save/restore helper: mode 0 records a word and its address into the save pair, mode 1 restores the saved word when the flag equals the mode; returns 1 on success and 0 otherwise. Reconstructed from the US retail executable. */
+/* 0x8001987C: CameraSaveRestoreWord (authored name; counterpart unnamed in both MAPs). Two-mode save/restore helper: mode 0 records a word and its address into the save pair, mode 1 restores the saved word when the flag equals the mode; returns 1 on success and 0 otherwise. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_8001987C(int32_t mode, int32_t *value, uint8_t flag, int32_t *save)
+int32_t CameraSaveRestoreWord(int32_t mode, int32_t *value, uint8_t flag, int32_t *save)
 {
     uint8_t ok = 1;
 
@@ -1203,8 +1203,8 @@ int32_t sub_8001987C(int32_t mode, int32_t *value, uint8_t flag, int32_t *save)
 
 
 /* SF1 unit: claude_main_r3 part 13 of 35 */
-/* 0x800198CC: sub_800198CC (retail inventory name). Mode 0 saves a 16-byte vector and its source pointer in a record; mode 1 restores it when the flag byte is 1; returns 0 for other modes or a cleared flag. Match-main round 3, reconstructed from the US retail executable. */
-int32_t sub_800198CC(int32_t mode, uint8_t *vector, int32_t flag, uint8_t *record)
+/* 0x800198CC: CameraSaveRestoreVector (retail inventory name). Mode 0 saves a 16-byte vector and its source pointer in a record; mode 1 restores it when the flag byte is 1; returns 0 for other modes or a cleared flag. Match-main round 3, reconstructed from the US retail executable. */
+int32_t CameraSaveRestoreVector(int32_t mode, uint8_t *vector, int32_t flag, uint8_t *record)
 {
     typedef struct SfVrVec {
         int32_t x;
@@ -1240,18 +1240,18 @@ int32_t sub_800198CC(int32_t mode, uint8_t *vector, int32_t flag, uint8_t *recor
 
 
 /* SF1 unit: demo_map_matches part 88 of 270 */
-/* 0x80019954: sub_80019954 (authored name; counterpart unnamed in both MAPs). Per-camera update: runs sub_80019D60 and sub_80019DBC on the scratchpad stack, the camera's vtable entry +4, sub_80019F24 on the scratchpad stack, vtable entry +8, then sub_80019E18 on the scratchpad stack. Reconstructed from the US retail executable. */
+/* 0x80019954: CameraUpdateInstance (authored name; counterpart unnamed in both MAPs). Per-camera update: runs CameraUpdateLeadPosition and CameraUpdateWatchPosition on the scratchpad stack, the camera's vtable entry +4, CameraUpdateMoves on the scratchpad stack, vtable entry +8, then CameraUpdateFrameTracker on the scratchpad stack. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-void sub_80019954(SfCamera *camera)
+void CameraUpdateInstance(SfCamera *camera)
 {
     typedef void (*SfCameraFn)(SfCamera *camera);
 
-    SF_SPAD_CALL1(sub_80019D60, camera);
-    SF_SPAD_CALL1(sub_80019DBC, camera);
+    SF_SPAD_CALL1(CameraUpdateLeadPosition, camera);
+    SF_SPAD_CALL1(CameraUpdateWatchPosition, camera);
     (*(SfCameraFn *)(*(uint8_t **)((uint8_t *)camera + 8) + 4))(camera);
-    SF_SPAD_CALL1(sub_80019F24, camera);
+    SF_SPAD_CALL1(CameraUpdateMoves, camera);
     (*(SfCameraFn *)(*(uint8_t **)((uint8_t *)camera + 8) + 8))(camera);
-    SF_SPAD_CALL1(sub_80019E18, camera);
+    SF_SPAD_CALL1(CameraUpdateFrameTracker, camera);
     SF_LOAD_DELAY();
 }
 #endif
@@ -1260,7 +1260,7 @@ void sub_80019954(SfCamera *camera)
 /* SF1 unit: position part 1 of 2 */
 #include "sf/recovered.h"
 
-void sub_80019A3C(SfPositionState *state, const SfOffset4 *input, uint8_t vector)
+void CameraUpdatePositionState(SfPositionState *state, const SfOffset4 *input, uint8_t vector)
 {
     SfOffset4 previous_value, previous_velocity;
     if (!vector) {
@@ -1306,7 +1306,7 @@ void sub_80019A3C(SfPositionState *state, const SfOffset4 *input, uint8_t vector
 /* SF1 unit: transform */
 #include "sf/recovered.h"
 
-uint32_t sub_80019B94(const SfOffset4 *point, uintptr_t frame_address, SfOffset4 *output)
+uint32_t CameraTransformPointLevel(const SfOffset4 *point, uintptr_t frame_address, SfOffset4 *output)
 {
     static const SfTransformVector4 up_source = {0, 4096, 0, 0};
     const SfTransformMatrix *frame=(const SfTransformMatrix *)frame_address;
@@ -1368,9 +1368,9 @@ uint32_t sub_80019B94(const SfOffset4 *point, uintptr_t frame_address, SfOffset4
 }
 
 /* SF1 unit: demo_map_matches part 98 of 270 */
-/* 0x80019E18: sub_80019E18 (authored name; counterpart unnamed in both MAPs). Updates a camera frame tracker: copies the frame translation (y negated) into the tracked position, derives pitch and yaw from the frame's local Z axis and, when the local Y axis points down, flips both by half a turn before updating the tracked angles. Reconstructed from the US retail executable. */
+/* 0x80019E18: CameraUpdateFrameTracker (authored name; counterpart unnamed in both MAPs). Updates a camera frame tracker: copies the frame translation (y negated) into the tracked position, derives pitch and yaw from the frame's local Z axis and, when the local Y axis points down, flips both by half a turn before updating the tracked angles. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-void sub_80019E18(void *object)
+void CameraUpdateFrameTracker(void *object)
 {
     typedef struct SfFrameTrackerView {
         uint8_t unknown_00[12];
@@ -1388,7 +1388,7 @@ void sub_80019E18(void *object)
     position.word[1] = tracker->frame_0c[6];
     position.word[2] = tracker->frame_0c[7];
     position.word[1] = -position.word[1];
-    sub_80019A3C(&tracker->position_10, &position, 1);
+    CameraUpdatePositionState(&tracker->position_10, &position, 1);
     EGSFrameGetLocalZ((SfMatrix32 *)tracker->frame_0c, 0, (SfVector3 *)&tracker->forward_70);
     EGSGeometryFIX_VectorGetAngleFromXZPlane(&tracker->forward_70, &angles.word[0]);
     EGSGeometry_VectorGetXZAngleFromZAxis(&tracker->forward_70, &angles.word[1]);
@@ -1404,15 +1404,15 @@ void sub_80019E18(void *object)
         else
             angles.word[1] += 2048;
     }
-    sub_80019A3C(&tracker->angles_40, &angles, 1);
+    CameraUpdatePositionState(&tracker->angles_40, &angles, 1);
 }
 #endif
 
 
 /* SF1 unit: demo_map_matches part 118 of 270 */
-/* 0x80019F24: sub_80019F24 (authored name; counterpart is an unnamed static camera helper in the prototype (UnfilteredSyphon camera.c func_800199A0)). Updates the camera's nine 324-byte move records at camera+432, stepping each active move through sub_80019A3C and sub_8001A0A4. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80019F24: CameraUpdateMoves (authored name; counterpart is an unnamed static camera helper in the prototype (UnfilteredSyphon camera.c func_800199A0)). Updates the camera's nine 324-byte move records at camera+432, stepping each active move through CameraUpdatePositionState and CameraMoveStepSpring. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-uint8_t sub_80019F24(uint8_t *cameraPtr)
+uint8_t CameraUpdateMoves(uint8_t *cameraPtr)
 {
     typedef struct SfCamMoveVec3 {
         int32_t x;
@@ -1447,8 +1447,8 @@ uint8_t sub_80019F24(uint8_t *cameraPtr)
         uint8_t opaque000[432];
         SfCameraMove move[9];
     } SfCameraMoves;
-    extern void sfCameraMoveMotion(uint8_t *motion, SfCamMoveVec3 *value, int32_t full) __asm__("sub_80019A3C");
-    extern void sfCameraMoveStep(SfCameraMove *move) __asm__("sub_8001A0A4");
+    extern void sfCameraMoveMotion(uint8_t *motion, SfCamMoveVec3 *value, int32_t full) __asm__("CameraUpdatePositionState");
+    extern void sfCameraMoveStep(SfCameraMove *move) __asm__("CameraMoveStepSpring");
     SfCameraMoves *cam = (SfCameraMoves *)cameraPtr;
     uint8_t ret = 1;
     int32_t i;
@@ -1495,9 +1495,9 @@ uint8_t sub_80019F24(uint8_t *cameraPtr)
 
 
 /* SF1 unit: demo_map_matches part 155 of 270 */
-/* 0x8001A0A4: sub_8001A0A4 (placeholder name kept; the prototype counterpart func_80019B20 (camera.c) is unnamed in the prototype SIPHON.MAP). Camera move step: when the move is active, runs the per-component spring integrator (sub_8001A7AC) on X only, on all three vector components through sub_8001ABE4 or sub_8001A924 (the latter followed by a Y spring), or on X/Y/Z separately, depending on the move mode, copying value/velocity/acceleration through the shared spring scratch blocks. Returns 0 for an unknown mode. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8001A0A4: CameraMoveStepSpring (placeholder name kept; the prototype counterpart func_80019B20 (camera.c) is unnamed in the prototype SIPHON.MAP). Camera move step: when the move is active, runs the per-component spring integrator (CameraSpringStepScalar) on X only, on all three vector components through CameraSpringStepVector or CameraSpringStepXZ (the latter followed by a Y spring), or on X/Y/Z separately, depending on the move mode, copying value/velocity/acceleration through the shared spring scratch blocks. Returns 0 for an unknown mode. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-uint8_t sub_8001A0A4(void *moveArg)
+uint8_t CameraMoveStepSpring(void *moveArg)
 {
     typedef struct SfCamVec4 { int32_t vx, vy, vz, pad; } SfCamVec4;
     typedef struct SfCamSpringScalarT {
@@ -1520,9 +1520,9 @@ uint8_t sub_8001A0A4(void *moveArg)
     } SfCamMoveInfo;
     extern SfCamSpringScalarT SfCamSpringScalar;
     extern SfCamSpringVectorT SfCamSpringVector;
-    void sub_8001A7AC(SfCamSpringScalarT *);
-    void sub_8001ABE4(SfCamSpringVectorT *);
-    void sub_8001A924(SfCamSpringVectorT *);
+    void CameraSpringStepScalar(SfCamSpringScalarT *);
+    void CameraSpringStepVector(SfCamSpringVectorT *);
+    void CameraSpringStepXZ(SfCamSpringVectorT *);
     SfCamMoveInfo *move = moveArg;
     uint8_t ret = 1;
 
@@ -1537,7 +1537,7 @@ uint8_t sub_8001A0A4(void *moveArg)
             SfCamSpringScalar.maxVel = move->limit[0].vx;
             SfCamSpringScalar.maxAccel = move->limit[1].vx;
             SfCamSpringScalar.gain = move->limit[2].vx;
-            sub_8001A7AC(&SfCamSpringScalar);
+            CameraSpringStepScalar(&SfCamSpringScalar);
             move->value.vx = SfCamSpringScalar.value;
             move->vel.vx = SfCamSpringScalar.vel;
             move->accel.vx = SfCamSpringScalar.accel;
@@ -1553,7 +1553,7 @@ uint8_t sub_8001A0A4(void *moveArg)
                 SfCamSpringVector.maxVel = move->limit[0].vx;
                 SfCamSpringVector.maxAccel = move->limit[1].vx;
                 SfCamSpringVector.gain = move->limit[2].vx;
-                sub_8001ABE4(&SfCamSpringVector);
+                CameraSpringStepVector(&SfCamSpringVector);
                 move->value = SfCamSpringVector.value;
                 move->vel = SfCamSpringVector.vel;
                 move->accel = SfCamSpringVector.accel;
@@ -1568,7 +1568,7 @@ uint8_t sub_8001A0A4(void *moveArg)
                 SfCamSpringVector.maxVel = move->limit[0].vx;
                 SfCamSpringVector.maxAccel = move->limit[1].vx;
                 SfCamSpringVector.gain = move->limit[2].vx;
-                sub_8001A924(&SfCamSpringVector);
+                CameraSpringStepXZ(&SfCamSpringVector);
                 move->value = SfCamSpringVector.value;
                 move->vel = SfCamSpringVector.vel;
                 move->accel = SfCamSpringVector.accel;
@@ -1581,7 +1581,7 @@ uint8_t sub_8001A0A4(void *moveArg)
                 SfCamSpringScalar.maxVel = move->limit[0].vy;
                 SfCamSpringScalar.maxAccel = move->limit[1].vy;
                 SfCamSpringScalar.gain = move->limit[2].vy;
-                sub_8001A7AC(&SfCamSpringScalar);
+                CameraSpringStepScalar(&SfCamSpringScalar);
                 move->value.vy = SfCamSpringScalar.value;
                 move->vel.vy = SfCamSpringScalar.vel;
                 move->accel.vy = SfCamSpringScalar.accel;
@@ -1596,7 +1596,7 @@ uint8_t sub_8001A0A4(void *moveArg)
                 SfCamSpringScalar.maxVel = move->limit[0].vx;
                 SfCamSpringScalar.maxAccel = move->limit[1].vx;
                 SfCamSpringScalar.gain = move->limit[2].vx;
-                sub_8001A7AC(&SfCamSpringScalar);
+                CameraSpringStepScalar(&SfCamSpringScalar);
                 move->value.vx = SfCamSpringScalar.value;
                 move->vel.vx = SfCamSpringScalar.vel;
                 move->accel.vx = SfCamSpringScalar.accel;
@@ -1609,7 +1609,7 @@ uint8_t sub_8001A0A4(void *moveArg)
                 SfCamSpringScalar.maxVel = move->limit[0].vy;
                 SfCamSpringScalar.maxAccel = move->limit[1].vy;
                 SfCamSpringScalar.gain = move->limit[2].vy;
-                sub_8001A7AC(&SfCamSpringScalar);
+                CameraSpringStepScalar(&SfCamSpringScalar);
                 move->value.vy = SfCamSpringScalar.value;
                 move->vel.vy = SfCamSpringScalar.vel;
                 move->accel.vy = SfCamSpringScalar.accel;
@@ -1622,7 +1622,7 @@ uint8_t sub_8001A0A4(void *moveArg)
                 SfCamSpringScalar.maxVel = move->limit[0].vz;
                 SfCamSpringScalar.maxAccel = move->limit[1].vz;
                 SfCamSpringScalar.gain = move->limit[2].vz;
-                sub_8001A7AC(&SfCamSpringScalar);
+                CameraSpringStepScalar(&SfCamSpringScalar);
                 move->value.vz = SfCamSpringScalar.value;
                 move->vel.vz = SfCamSpringScalar.vel;
                 move->accel.vz = SfCamSpringScalar.accel;
@@ -1639,9 +1639,9 @@ uint8_t sub_8001A0A4(void *moveArg)
 
 
 /* SF1 unit: claude_main_r7_forced part 6 of 10 */
-/* 0x8001A7AC: sub_8001A7AC (counterpart of the prototype camera.c func_8001A228, unnamed in SIPHON.MAP). Scalar camera spring step: unless at rest, the wanted velocity is the target offset times the gain, the acceleration toward it is clamped to maxAccel, the velocity is cut at zero or at the wanted value and clamped to maxVel, and the value moves by the velocity rounded away from zero from 20.12. The clamps are the prototype's two inline helpers, written as block macros over the locals' addresses. FORCED (shaping_local): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+/* 0x8001A7AC: CameraSpringStepScalar (counterpart of the prototype camera.c func_8001A228, unnamed in SIPHON.MAP). Scalar camera spring step: unless at rest, the wanted velocity is the target offset times the gain, the acceleration toward it is clamped to maxAccel, the velocity is cut at zero or at the wanted value and clamped to maxVel, and the value moves by the velocity rounded away from zero from 20.12. The clamps are the prototype's two inline helpers, written as block macros over the locals' addresses. FORCED (shaping_local): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-void sub_8001A7AC(int32_t *springPtr)
+void CameraSpringStepScalar(int32_t *springPtr)
 {
     typedef struct SfCsSpring {
         int32_t value;
@@ -1718,9 +1718,9 @@ void sub_8001A7AC(int32_t *springPtr)
 
 
 /* SF1 unit: demo_map_matches part 115 of 270 */
-/* 0x8001A924: sub_8001A924 (authored name; counterpart is an unnamed static camera spring helper in the prototype (UnfilteredSyphon camera.c func_8001A3A0)). Steps a camera XZ vector spring: projects target offset, velocity and acceleration onto the XZ direction to the target, runs the scalar spring step (sub_8001A7AC), and writes back the new velocity, acceleration and the rounded 20.12 position step. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8001A924: CameraSpringStepXZ (authored name; counterpart is an unnamed static camera spring helper in the prototype (UnfilteredSyphon camera.c func_8001A3A0)). Steps a camera XZ vector spring: projects target offset, velocity and acceleration onto the XZ direction to the target, runs the scalar spring step (CameraSpringStepScalar), and writes back the new velocity, acceleration and the rounded 20.12 position step. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_8001A924(uint8_t *springPtr)
+void CameraSpringStepXZ(uint8_t *springPtr)
 {
     typedef struct { int32_t vx; int32_t vy; int32_t vz; int32_t pad; } SfSpringVec32;
     typedef struct {
@@ -1744,7 +1744,7 @@ void sub_8001A924(uint8_t *springPtr)
         int32_t maxAccel;
         int32_t gain;
     } SfCameraSpringVec;
-    extern void sfCameraSpringStep(SfCameraSpring *spring) __asm__("sub_8001A7AC");
+    extern void sfCameraSpringStep(SfCameraSpring *spring) __asm__("CameraSpringStepScalar");
     auto inline int32_t sfSpringRound(int32_t x)
     {
         x = x >= 0 ? x + 0xFFF : x - 0xFFF;
@@ -1796,9 +1796,9 @@ void sub_8001A924(uint8_t *springPtr)
 }
 #endif
 
-/* 0x8001ABE4: sub_8001ABE4 (authored name; counterpart is an unnamed static camera spring helper in the prototype (UnfilteredSyphon camera.c func_8001A660)). Steps a camera 3D vector spring: the full XYZ form of sub_8001A924, projecting onto the unit direction to the target, running the scalar spring step (sub_8001A7AC) and applying the rounded velocity to the value. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8001ABE4: CameraSpringStepVector (authored name; counterpart is an unnamed static camera spring helper in the prototype (UnfilteredSyphon camera.c func_8001A660)). Steps a camera 3D vector spring: the full XYZ form of CameraSpringStepXZ, projecting onto the unit direction to the target, running the scalar spring step (CameraSpringStepScalar) and applying the rounded velocity to the value. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_8001ABE4(uint8_t *springPtr)
+void CameraSpringStepVector(uint8_t *springPtr)
 {
     typedef struct { int32_t vx; int32_t vy; int32_t vz; int32_t pad; } SfSpringVec32;
     typedef struct {
@@ -1822,7 +1822,7 @@ void sub_8001ABE4(uint8_t *springPtr)
         int32_t maxAccel;
         int32_t gain;
     } SfCameraSpringVec;
-    extern void sfCameraSpringStep(SfCameraSpring *spring) __asm__("sub_8001A7AC");
+    extern void sfCameraSpringStep(SfCameraSpring *spring) __asm__("CameraSpringStepScalar");
     auto inline int32_t sfSpringRound(int32_t x)
     {
         x = x >= 0 ? x + 0xFFF : x - 0xFFF;
@@ -1877,9 +1877,9 @@ void sub_8001ABE4(uint8_t *springPtr)
 
 
 /* SF1 unit: claude_main_r5 part 4 of 17 */
-/* 0x8001AF64: sub_8001AF64 (prototype MAP name CameraUpdateBeforeDisplay, paired by opcode shape; UnfilteredSyphon camera.c; the existing binding of that name sits on the restoring twin at 0x8001B040). Saves the display frame matrix and projection of both cameras into gCameraOriginalMatrices/gCameraOriginalProjections, then rescales each active camera with iCameraScale. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+/* 0x8001AF64: CameraSaveAndScaleDisplays (prototype MAP name CameraUpdateBeforeDisplay, paired by opcode shape; UnfilteredSyphon camera.c; the existing binding of that name sits on the restoring twin at 0x8001B040). Saves the display frame matrix and projection of both cameras into gCameraOriginalMatrices/gCameraOriginalProjections, then rescales each active camera with iCameraScale. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_8001AF64(void)
+int32_t CameraSaveAndScaleDisplays(void)
 {
     extern uint32_t gCameraOriginalMatrices[16];
     extern int32_t gCameraOriginalProjections[2];
@@ -1909,7 +1909,7 @@ int32_t CameraUpdateBeforeDisplay(void)
 {
     extern uint32_t gCameraOriginalMatrices[16];
     extern int32_t gCameraOriginalProjections[2];
-    extern void sub_80019954(SfAddress camera);
+    extern void CameraUpdateInstance(SfAddress camera);
     int32_t i;
 
     for (i = 0; i < 2; i++) {
@@ -1921,7 +1921,7 @@ int32_t CameraUpdateBeforeDisplay(void)
     }
     for (i = 0; i < 2; i++) {
         if (gCameraList[i] != 0)
-            sub_80019954(gCameraList[i]);
+            CameraUpdateInstance(gCameraList[i]);
     }
     return 1;
 }
@@ -1958,9 +1958,9 @@ int32_t iCameraScale(uint32_t *camera)
 
 
 /* SF1 unit: demo_map_matches part 148 of 270 */
-/* 0x8001B224: sub_8001B224 (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_8001ACA0 (gamecam.c) is unnamed in the prototype SIPHON.MAP). Game camera relative move: builds the camera's level forward vector (from the view matrix, or from the target angle while a cut is pending), derives the side vector and maps the input x/y/z move onto side, up and forward axes. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8001B224: CameraMapMoveToView (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_8001ACA0 (gamecam.c) is unnamed in the prototype SIPHON.MAP). Game camera relative move: builds the camera's level forward vector (from the view matrix, or from the target angle while a cut is pending), derives the side vector and maps the input x/y/z move onto side, up and forward axes. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_8001B224(void *vArg, void *outArg)
+void CameraMapMoveToView(void *vArg, void *outArg)
 {
     typedef struct SfGcrVec { int32_t vx, vy, vz, pad; } SfGcrVec;
     typedef struct SfGcrMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfGcrMat;
@@ -2037,7 +2037,7 @@ void sub_8001B224(void *vArg, void *outArg)
 
 
 /* SF1 unit: claude_main_r1 part 22 of 29 */
-/* 0x8001B51C: sub_8001B51C (retail inventory name). Copies the camera target (only its x when camera mode word 760 is zero) and passes it with the record at 0x8011921C to sub_8001B224. Match-main round 2, reconstructed from the US retail executable. */
+/* 0x8001B51C: sub_8001B51C (retail inventory name). Copies the camera target (only its x when camera mode word 760 is zero) and passes it with the record at 0x8011921C to CameraMapMoveToView. Match-main round 2, reconstructed from the US retail executable. */
 void sub_8001B51C(void)
 {
     typedef struct SfCamVec {
@@ -2053,14 +2053,14 @@ void sub_8001B51C(void)
         SfCamVec target;
     } SfCamView;
     extern uint32_t SfData_8011921C;
-    extern void sub_8001B224(SfCamVec *point, void *out);
+    extern void CameraMapMoveToView(SfCamVec *point, void *out);
     SfCamVec point;
 
     if (((SfCamView *)gCamera)->mode == 0)
         point.x = ((SfCamView *)gCamera)->target.x;
     else
         point = ((SfCamView *)gCamera)->target;
-    sub_8001B224(&point, &SfData_8011921C);
+    CameraMapMoveToView(&point, &SfData_8011921C);
 }
 
 
@@ -2075,7 +2075,7 @@ void sub_8001B51C(void)
  * speed packet and separate mask copies. offset_arithmetic copies the
  * yaw lane at byte four. spelled_arithmetic keeps the original fixed
  * point gain rounding and signed pitch comparison. */
-int32_t sub_8001B584(uint32_t mode, uint8_t on, uint8_t cut)
+int32_t GameCameraApplyMode(uint32_t mode, uint8_t on, uint8_t cut)
 {
     typedef struct {
         int32_t vx, vy, vz, w;
@@ -2557,7 +2557,7 @@ int32_t sub_8001B584(uint32_t mode, uint8_t on, uint8_t cut)
 
 
 /* SF1 unit: camera_calls part 3 of 7 */
-int32_t sub_8001C780(int32_t mode, uint8_t enabled, uint8_t *unused_option, uint32_t *context)
+int32_t GameCameraRequestModeBit(int32_t mode, uint8_t enabled, uint8_t *unused_option, uint32_t *context)
 {
     int32_t highest;
     (void)unused_option;
@@ -2582,7 +2582,7 @@ int32_t sub_8001C780(int32_t mode, uint8_t enabled, uint8_t *unused_option, uint
 /* SF1 unit: camera_calls part 1 of 7 */
 #include "sf/recovered.h"
 
-int32_t sub_8001C838(int32_t mode, uint8_t enabled)
+int32_t GameCameraRequestJoystickMode(int32_t mode, uint8_t enabled)
 {
     int32_t priority = ((int32_t *)(uintptr_t)sf_game_camera_control.joystick_priorities_7c)[mode];
     int32_t highest;

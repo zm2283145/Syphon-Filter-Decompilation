@@ -20,7 +20,7 @@ from compare_builds import exe_info
 from mips_leaf import execute
 
 ENTRIES = {
-    'sub_80019A3C': dict(retail=0x80019a3c, prototype=0x8001967c, size=344, argc=3),
+    'CameraUpdatePositionState': dict(retail=0x80019a3c, prototype=0x8001967c, size=344, argc=3),
     'EGSMath_VectorINTtoFIX': dict(retail=0x800d94c8, prototype=0x800d3084, size=56, argc=2),
 }
 HASHES = {
@@ -47,13 +47,13 @@ def test_position_against_original(request, sandbox, build_name, implementation,
     code = image['data'][entry-image['load']:entry-image['load']+metadata['size']]
     helper = ENTRIES['EGSMath_VectorINTtoFIX'][key]
     helper_code = image['data'][helper-image['load']:helper-image['load']+56]
-    regions = {helper: helper_code} if name == 'sub_80019A3C' else {}
+    regions = {helper: helper_code} if name == 'CameraUpdatePositionState' else {}
     fn = getattr(library, name if implementation == 'native_layout' else 'sf_' + name)
     fn.argtypes = ([ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint8]
-                   if name == 'sub_80019A3C' else [ctypes.c_void_p]*2)
+                   if name == 'CameraUpdatePositionState' else [ctypes.c_void_p]*2)
     if implementation != 'native_layout':
         fn.argtypes = [ctypes.c_uint32]*metadata['argc']
-    returns_value = name != 'sub_80019A3C' or implementation != 'native_layout'
+    returns_value = name != 'CameraUpdatePositionState' or implementation != 'native_layout'
     fn.restype = ctypes.c_uint32 if returns_value else None
     dispatcher = library.sf_recovered_callbacks
     dispatcher.argtypes = [ctypes.c_uint32, ctypes.c_uint32,
@@ -65,7 +65,7 @@ def test_position_against_original(request, sandbox, build_name, implementation,
     rng = random.Random(name + 'position_integration')
     flags = [0, 1, 2, 127, 128, 255, 256, 257, 0xffffffff, 0x80000000, 0x10000, 0xffffff00]
     values = [0, 1, 0xffffffff, 0x80000000, 0x7fffffff, 0xfffff000, 0x100000, 0x7ffff000]
-    count = 4096 if name == 'sub_80019A3C' else 2048
+    count = 4096 if name == 'CameraUpdatePositionState' else 2048
     for case in range(count):
         initial = bytearray(rng.randbytes(size))
         offsets = list(range(-32, 65, 4))
@@ -74,7 +74,7 @@ def test_position_against_original(request, sandbox, build_name, implementation,
         if case % 3 == 0:
             for i in range(12):
                 struct.pack_into('<I', initial, state-base+4*i, values[(case//3+i) % len(values)])
-        if name == 'sub_80019A3C':
+        if name == 'CameraUpdatePositionState':
             args = [state, input_pointer, flag]
             stack_pointer = stack
         else:
@@ -100,7 +100,7 @@ def test_position_against_original(request, sandbox, build_name, implementation,
         if returns_value:
             assert actual == expected, detail
         actual_memory = ctypes.string_at(base, size)
-        if name == 'sub_80019A3C':
+        if name == 'CameraUpdatePositionState':
             # Original snapshots/saved registers reside on its private stack.
             # Native C has a separate host stack; compare all caller memory.
             left, right = stack-base-56, stack-base
@@ -145,7 +145,7 @@ def test_position_against_original(request, sandbox, build_name, implementation,
                 result = (read(state+16+4*i)-old_velocity[i]) & 0xffffffff
                 write(state+32+4*i, result)
             assert expected == result, detail
-        if name == 'sub_80019A3C':
+        if name == 'CameraUpdatePositionState':
             observed = [access for access in accesses if not stack-56 <= access[1] < stack]
             left, right = stack-base-56, stack-base
             assert model[:left] == after[:left] and model[right:] == after[right:], detail

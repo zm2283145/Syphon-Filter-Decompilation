@@ -174,9 +174,9 @@ int32_t CollisionGobjGetMode(uint8_t *gobj, int32_t *mode)
 
 
 /* SF1 unit: claude_main_r15_forced part 3 of 3 */
-/* 0x8006E6A8: sub_8006E6A8 (retail-only collision.c helper, no prototype counterpart; inventory name kept). Plane test of a character's foot and head points against a contact plane: the foot point is the object's root (or, while the CAS action is 8, bone 8 with bone 2 as the head point and the grab radius instead of the radius), each offset by ofs with Y negated; the plane normal is normalised (GTEMath_VectorNormal), the foot is tested against the plane through pos and the head against the plane through pos + dir; each hit sets its flag and the push vector to the normal scaled by the penetration, the push is halved when both hit, and the flags are stored when their pointers are set. Called by sub_8006ED44 (grab follow) and sub_80089684. FORCED (1 construct, shaping_local): an authored inline dot helper (the prototype friendly.c FriendlyDot form, result by address) keeps dist in the frame so it is reloaded after each EGSMathFIXMul call as in retail; the plain dot expression keeps it in a register (1192 B, 174/302, local/proto/cand/r15e02.c). Reconstructed from US retail SCUS_942.40 (fresh C). PS1-only. */
+/* 0x8006E6A8: CollisionGobjPlaneContactTest (retail-only collision.c helper, no prototype counterpart; inventory name kept). Plane test of a character's foot and head points against a contact plane: the foot point is the object's root (or, while the CAS action is 8, bone 8 with bone 2 as the head point and the grab radius instead of the radius), each offset by ofs with Y negated; the plane normal is normalised (GTEMath_VectorNormal), the foot is tested against the plane through pos and the head against the plane through pos + dir; each hit sets its flag and the push vector to the normal scaled by the penetration, the push is halved when both hit, and the flags are stored when their pointers are set. Called by CollisionGobjUpdateModeGrab (grab follow) and FriendlyGobjSelectGroupEdge. FORCED (1 construct, shaping_local): an authored inline dot helper (the prototype friendly.c FriendlyDot form, result by address) keeps dist in the frame so it is reloaded after each EGSMathFIXMul call as in retail; the plain dot expression keeps it in a register (1192 B, 174/302, local/proto/cand/r15e02.c). Reconstructed from US retail SCUS_942.40 (fresh C). PS1-only. */
 #ifdef SF_PS1_MATCHING
-void sub_8006E6A8(void *gobjArg, int32_t radius, int32_t grabRadius, void *ofsArg, void *posArg, void *dirArg, uint8_t *hitFoot, uint8_t *hitHead, void *pushArg)
+void CollisionGobjPlaneContactTest(void *gobjArg, int32_t radius, int32_t grabRadius, void *ofsArg, void *posArg, void *dirArg, uint8_t *hitFoot, uint8_t *hitHead, void *pushArg)
 {
     typedef struct SfCvVec { int32_t vx, vy, vz, pad; } SfCvVec;
     typedef struct SfCvFrame { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfCvFrame;
@@ -288,7 +288,7 @@ void sub_8006E6A8(void *gobjArg, int32_t radius, int32_t grabRadius, void *ofsAr
 /* SF1 unit: demo_map_matches part 238 of 270 */
 #ifdef SF_PS1_MATCHING
 /* Retail 0x8006EC64: installs or releases grab movement mode 1. */
-uint8_t sub_8006EC64(uint8_t *object, void *probe)
+uint8_t CollisionGobjSetModeGrab(uint8_t *object, void *probe)
 {
     typedef struct {
         int32_t current;
@@ -298,12 +298,12 @@ uint8_t sub_8006EC64(uint8_t *object, void *probe)
         uint8_t reserved[416];
         SfGrabMode *grab_mode;
     } SfGrabMovement;
-    extern uint8_t sub_8006EB60(uint8_t *object, void *probe);
+    extern uint8_t CollisionGobjAttachGrabProbe(uint8_t *object, void *probe);
 #define SF_GRAB_MOVEMENT (*(SfGrabMovement **)(object + 12))
 
     if (!object || !SF_GRAB_MOVEMENT || !SF_GRAB_MOVEMENT->grab_mode)
         return 0;
-    if (sub_8006EB60(object, probe) == 0)
+    if (CollisionGobjAttachGrabProbe(object, probe) == 0)
         return 0;
 
     if (probe == 0) {
@@ -324,7 +324,7 @@ uint8_t sub_8006EC64(uint8_t *object, void *probe)
 
 #ifdef SF_PS1_MATCHING
 /* Retail 0x8006EB60: attaches a grab probe, preserving state for the same slot. */
-uint8_t sub_8006EB60(uint8_t *object, void *probe_arg)
+uint8_t CollisionGobjAttachGrabProbe(uint8_t *object, void *probe_arg)
 {
     typedef struct {
         int32_t words[4];
@@ -390,14 +390,14 @@ uint8_t sub_8006EB60(uint8_t *object, void *probe_arg)
 
 
 /* SF1 unit: claude_main_r12 part 6 of 7 */
-/* 0x8006ED44: sub_8006ED44 (prototype collision.c func_8006EABC, a static with no MAP entry). Grab mode update: refreshes the collision state, places the grab detector at the object, ends the grab after its duration (sub_8006EC64) and otherwise (retail additions) calls the grab callback on the first tick, records the grabbed bone position as target and start once, adds the frame-transformed offset, optionally follows a moving target through sub_8006E6A8, moves the start point toward the target (halved while the CAS action is 8, else clipped to length 11) and pushes the object by 3/4 of the remaining bone offset; the tick count saturates. Retail differs from the prototype in these additions (the prototype adds the clipped delta directly). Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/collision.c, used with the author's permission) as orientation. PS1-only. */
+/* 0x8006ED44: CollisionGobjUpdateModeGrab (prototype collision.c func_8006EABC, a static with no MAP entry). Grab mode update: refreshes the collision state, places the grab detector at the object, ends the grab after its duration (CollisionGobjSetModeGrab) and otherwise (retail additions) calls the grab callback on the first tick, records the grabbed bone position as target and start once, adds the frame-transformed offset, optionally follows a moving target through CollisionGobjPlaneContactTest, moves the start point toward the target (halved while the CAS action is 8, else clipped to length 11) and pushes the object by 3/4 of the remaining bone offset; the tick count saturates. Retail differs from the prototype in these additions (the prototype adds the clipped delta directly). Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/collision.c, used with the author's permission) as orientation. PS1-only. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_8006ED44(SfGbGobj *obj)
+int32_t CollisionGobjUpdateModeGrab(SfGbGobj *obj)
 {
-    extern void sub_8006DAE0(SfGbGobj *);
-    extern void sub_8006DDEC(SfGbGobj *, int32_t);
-    extern int32_t sub_8006EC64(SfGbGobj *, SfGbGrab *);
-    extern void sub_8006E6A8(SfGbGobj *, int32_t, int32_t, SfGbVec *, SfGbVec *, SfGbVec *, int32_t, int32_t, SfGbVec *);
+    extern void CollisionGobjUpdateDetectorFollow(SfGbGobj *);
+    extern void CollisionGobjSetHandDetector(SfGbGobj *, int32_t);
+    extern int32_t CollisionGobjSetModeGrab(SfGbGobj *, SfGbGrab *);
+    extern void CollisionGobjPlaneContactTest(SfGbGobj *, int32_t, int32_t, SfGbVec *, SfGbVec *, SfGbVec *, int32_t, int32_t, SfGbVec *);
     extern void sfBasicReset_(void *, void *) __asm__("MovementBasicInfoReset");
     extern void sfFrameVec_(SfGbVec *, SfGbFrame *, void *, SfGbVec *) __asm__("EGSFrameTransformVector");
     extern void sfClip_(SfGbVec *, int32_t, SfGbVec *) __asm__("EGSMathINT_VectorClipToLength");
@@ -416,9 +416,9 @@ int32_t sub_8006ED44(SfGbGobj *obj)
     if (obj->move->coll == NULL) {
         return 0;
     }
-    sub_8006DAE0(obj);
-    sub_8006DDEC(obj, 1);
-    sub_8006DDEC(obj, 0);
+    CollisionGobjUpdateDetectorFollow(obj);
+    CollisionGobjSetHandDetector(obj, 1);
+    CollisionGobjSetHandDetector(obj, 0);
     obj->move->coll->hold->unk13C.vx = obj->move->curPos.vx + obj->move->coll->hold->curPos.vx;
     obj->move->coll->hold->unk13C.vy = obj->move->curPos.vy + obj->move->coll->hold->curPos.vy;
     obj->move->coll->hold->unk13C.vz = obj->move->curPos.vz + obj->move->coll->hold->curPos.vz;
@@ -427,7 +427,7 @@ int32_t sub_8006ED44(SfGbGobj *obj)
         return 0;
     }
     if (grab->duration >= 0 && grab->ticks >= grab->duration) {
-        sub_8006EC64(obj, NULL);
+        CollisionGobjSetModeGrab(obj, NULL);
         return 1;
     }
     if (grab->ticks == 0 && grab->callback != NULL) {
@@ -455,7 +455,7 @@ int32_t sub_8006ED44(SfGbGobj *obj)
         t.vx = grab->target.vx - fpos.vx;
         t.vy = grab->target.vy - fpos.vy;
         t.vz = grab->target.vz - fpos.vz;
-        sub_8006E6A8(obj, 32, 4, &t, &obj->move->aux->a, &obj->move->aux->b, 0, 0, &r);
+        CollisionGobjPlaneContactTest(obj, 32, 4, &t, &obj->move->aux->a, &obj->move->aux->b, 0, 0, &r);
         grab->target.vx += r.vx;
         grab->target.vy += r.vy;
         grab->target.vz += r.vz;
@@ -496,7 +496,7 @@ int32_t sub_8006ED44(SfGbGobj *obj)
  * (MrSapps/UnfilteredSyphon 8950f27, collision.c). FORCED: shaping_local
  * cross pair and X/Z snapshots in sfGrabProject, separate height copy,
  * and const Y-factor views to schedule the two vector scales. */
-void sub_8006F288(uint8_t *actor, void *probe)
+void CollisionGobjEdgeGrabCallback(uint8_t *actor, void *probe)
 {
     typedef struct {
         SfGbGrab grab;
@@ -614,11 +614,11 @@ void sub_8006F288(uint8_t *actor, void *probe)
 /* Retail 0x8006F818, prototype MAP 0x8006EECC. */
 int32_t CollisionGobjSetModeEdgeGrab(uint8_t *object, void *probe)
 {
-    extern uint8_t sub_8006EC64(uint8_t *object, void *probe);
-    extern void sub_8006F288(uint8_t *object, void *probe);
+    extern uint8_t CollisionGobjSetModeGrab(uint8_t *object, void *probe);
+    extern void CollisionGobjEdgeGrabCallback(uint8_t *object, void *probe);
 
-    sub_8006EC64(object, probe);
-    *(uint32_t *)((uint8_t *)probe + 32) = (uint32_t)(uintptr_t)sub_8006F288;
+    CollisionGobjSetModeGrab(object, probe);
+    *(uint32_t *)((uint8_t *)probe + 32) = (uint32_t)(uintptr_t)CollisionGobjEdgeGrabCallback;
     *(void **)((uint8_t *)probe + 36) = probe;
     return 1;
 }
@@ -628,29 +628,29 @@ int32_t CollisionGobjSetModeEdgeGrab(uint8_t *object, void *probe)
 /* Retail 0x8006F854, prototype MAP 0x8006F450. */
 void CollisionGobjReleaseModeGrabCAS(int16_t id, int32_t message)
 {
-    extern uint8_t sub_8006EC64(uint8_t *object, void *probe);
+    extern uint8_t CollisionGobjSetModeGrab(uint8_t *object, void *probe);
 
     (void)message;
-    sub_8006EC64(*(uint8_t **)((uint8_t *)&gameObjectsInfo[id] + 52), 0);
+    CollisionGobjSetModeGrab(*(uint8_t **)((uint8_t *)&gameObjectsInfo[id] + 52), 0);
 }
 #endif
 
 
 /* SF1 unit: game_shape_ports part 12 of 14 */
-int32_t sub_8006D708(void);
+int32_t CollisionGobjUpdatePushMotion(void);
 
 /* 0x8006F8A0: same instruction shape as Syphon Filter 2 (SCUS-94451) CollisionInit at 0x8008F824. Retail name unknown. */
-int32_t sub_8006F8A0(void)
+int32_t CollisionGobjUpdateModePush(void)
 {
-    sub_8006D708();
+    CollisionGobjUpdatePushMotion();
     return 1;
 }
 
 
 /* SF1 unit: demo_map_matches part 177 of 270 */
-/* 0x8006F8C0: sub_8006F8C0 (prototype counterpart func_8006F4BC (collision.c), unnamed in both MAPs). Post-collision fall classifier called by CollisionGobjBasicUpdate_Human: clears collision flags 0x200, 0x400, 0x800 and 0x200000, then from the previous flags, the drop below the character ground height (zero while grabbing or with no ground) and the vertical velocity marks a landing (0x400 when bit 0x100000 is set, otherwise 0x200000 plus 0x200 for drops over 0x510) when bit 9 was set or a drop over 704 follows a fall without bit 19; otherwise, for a fall or a vertical speed below -0x11F9A, sets 0x800 for drops over 0x120 while supported or grabbing, or 0x200000 when not; finally resets the ground height to the lowest point when supported, grabbing or without ground. Returns 1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8006F8C0: CollisionGobjClassifyLanding (prototype counterpart func_8006F4BC (collision.c), unnamed in both MAPs). Post-collision fall classifier called by CollisionGobjBasicUpdate_Human: clears collision flags 0x200, 0x400, 0x800 and 0x200000, then from the previous flags, the drop below the character ground height (zero while grabbing or with no ground) and the vertical velocity marks a landing (0x400 when bit 0x100000 is set, otherwise 0x200000 plus 0x200 for drops over 0x510) when bit 9 was set or a drop over 704 follows a fall without bit 19; otherwise, for a fall or a vertical speed below -0x11F9A, sets 0x800 for drops over 0x120 while supported or grabbing, or 0x200000 when not; finally resets the ground height to the lowest point when supported, grabbing or without ground. Returns 1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_8006F8C0(void *objArg)
+int32_t CollisionGobjClassifyLanding(void *objArg)
 {
     typedef struct SfCcVec { int32_t vx, vy, vz, pad; } SfCcVec;
     typedef struct SfCcGrab { int32_t state; } SfCcGrab;
@@ -752,9 +752,9 @@ void sub_8006FB70(uint8_t *obj, int32_t speed)
 }
 
 /* SF1 unit: demo_map_matches part 159 of 270 */
-/* 0x8006FC48: sub_8006FC48 (prototype counterpart func_8006F810 (collision.c), unnamed in both MAPs). Collision bounce response: for NPC states 1 and 2 adds the negated current Y velocity to the pending acceleration; otherwise, when collision flag 4 is set, scales the pending velocity plus acceleration by the damping factor (0x1000 = none, 0 = stop) and the boost factor (0x1000 = double), then subtracts it from the pending acceleration. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8006FC48: CollisionGobjApplyBounce (prototype counterpart func_8006F810 (collision.c), unnamed in both MAPs). Collision bounce response: for NPC states 1 and 2 adds the negated current Y velocity to the pending acceleration; otherwise, when collision flag 4 is set, scales the pending velocity plus acceleration by the damping factor (0x1000 = none, 0 = stop) and the boost factor (0x1000 = double), then subtracts it from the pending acceleration. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_8006FC48(uint8_t *gobj)
+void CollisionGobjApplyBounce(uint8_t *gobj)
 {
     typedef struct SfCbVec { int32_t vx, vy, vz, pad; } SfCbVec;
     typedef struct SfCbMove {
@@ -826,7 +826,7 @@ void sub_8006FC48(uint8_t *gobj)
 
 
 /* SF1 unit: counterpart_matches part 99 of 127 */
-/* 0x8006FED0: CollisionGobjBasicUpdate_Human (prototype and demo MAP name). Floor and wall collision for human characters: clamps the pending move against the floor (using the hip motion of the current animation frame), derives the ground normal from two edge samples (OuterProduct0) and refreshes the shadow matrix (sub_8009498C), applies slope push, bounce and friction to the acceleration, then runs the position/velocity/movement updates and the post-collision helpers sub_8006F8C0 and sub_8006FB70. The zero quad is the 16-byte constant at 0x800122B4. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8006FED0: CollisionGobjBasicUpdate_Human (prototype and demo MAP name). Floor and wall collision for human characters: clamps the pending move against the floor (using the hip motion of the current animation frame), derives the ground normal from two edge samples (OuterProduct0) and refreshes the shadow matrix (sub_8009498C), applies slope push, bounce and friction to the acceleration, then runs the position/velocity/movement updates and the post-collision helpers CollisionGobjClassifyLanding and sub_8006FB70. The zero quad is the 16-byte constant at 0x800122B4. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void CollisionGobjBasicUpdate_Human(uint8_t *gobj)
 {
     typedef struct SfHumQuad { int32_t x; int32_t y; int32_t z; int32_t w; } SfHumQuad;
@@ -884,9 +884,9 @@ void CollisionGobjBasicUpdate_Human(uint8_t *gobj)
     extern int32_t MovementGobjUpdatePosition(uint8_t *gobj, int32_t first, int32_t second);
     extern int32_t MovementGobjUpdateVelocity(const void *gobj, uint32_t first, uint32_t second);
     extern int32_t sub_8009498C(void *normal, void *matrix);
-    extern void sub_8006F8C0(uint8_t *gobj);
+    extern void CollisionGobjClassifyLanding(uint8_t *gobj);
     extern void sub_8006FB70(uint8_t *gobj, int32_t height);
-    extern void sub_8006FC48(uint8_t *gobj);
+    extern void CollisionGobjApplyBounce(uint8_t *gobj);
     SfHumQuad pos;
     SfHumQuad push;
     SfHumQuad e0;
@@ -1166,9 +1166,9 @@ void CollisionGobjBasicUpdate_Human(uint8_t *gobj)
                     y = e0.y + p.y * (dl.z - e0.z) / p.z;
                 }
                 SF_HUM_MOVE->height_12c = y;
-                sub_8006F8C0(gobj);
+                CollisionGobjClassifyLanding(gobj);
                 sub_8006FB70(gobj, h);
-                sub_8006FC48(gobj);
+                CollisionGobjApplyBounce(gobj);
             }
         }
     }
@@ -1218,7 +1218,7 @@ void CollisionGobjBasicUpdate_NonHuman(uint8_t *gobj)
     extern const SfCollisionBasicQuad SfCollisionZeroQuad;
     extern int32_t MovementGobjUpdatePosition(uint8_t *gobj, int32_t first, int32_t second);
     extern int32_t MovementGobjUpdateVelocity(const void *gobj, uint32_t first, uint32_t second);
-    extern void sub_8006FC48(uint8_t *gobj);
+    extern void CollisionGobjApplyBounce(uint8_t *gobj);
     SfCollisionBasicQuad push;
     SfCollisionBasicQuad base;
     SfCollisionBasicQuad v;
@@ -1286,16 +1286,16 @@ void CollisionGobjBasicUpdate_NonHuman(uint8_t *gobj)
     MovementGobjUpdatePosition(gobj, 1, 0);
     MovementGobjUpdateVelocity(gobj, 1, 0);
     MovementGobjUpdateMovement((int32_t)(uintptr_t)gobj, 1, 0);
-    sub_8006FC48(gobj);
+    CollisionGobjApplyBounce(gobj);
 #undef SF_COLL_BASIC_MOVE
 #undef SF_COLL_BASIC_FIX
 }
 
 
 /* SF1 unit: demo_map_matches part 202 of 270 */
-/* 0x80071384: sub_80071384 (authored name; retail-only routine with no counterpart in either MAP). Retail-only physics step for a moving object: clears the transient move flags, runs the mode-1 or mode-3 integrator, resets the state accumulators, applies any pending push vector (12-bit scaled) to the position, then updates movement and collision. Reconstructed from the US retail executable. */
+/* 0x80071384: CollisionGobjPhysicsStep (authored name; retail-only routine with no counterpart in either MAP). Retail-only physics step for a moving object: clears the transient move flags, runs the mode-1 or mode-3 integrator, resets the state accumulators, applies any pending push vector (12-bit scaled) to the position, then updates movement and collision. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_80071384(void *arg)
+int32_t CollisionGobjPhysicsStep(void *arg)
 {
     typedef struct SfPhState {
         int32_t mode;
@@ -1321,11 +1321,11 @@ int32_t sub_80071384(void *arg)
     } SfPhMove;
     typedef struct SfPhInfo { uint8_t pad00[10]; uint8_t flags; } SfPhInfo;
     typedef struct SfPhObj { uint8_t pad00[8]; SfPhInfo *info; SfPhMove *move; } SfPhObj;
-    extern void sub_8006ED44(SfPhObj *obj);
-    extern void sub_8006F8A0(SfPhObj *obj);
-    extern void sub_8006F8C0(SfPhObj *obj);
+    extern void CollisionGobjUpdateModeGrab(SfPhObj *obj);
+    extern void CollisionGobjUpdateModePush(SfPhObj *obj);
+    extern void CollisionGobjClassifyLanding(SfPhObj *obj);
     extern int32_t MovementGobjUpdatePosition(SfPhObj *obj, int32_t a, int32_t b);
-    extern void sub_8006FC48(SfPhObj *obj);
+    extern void CollisionGobjApplyBounce(SfPhObj *obj);
     SfPhObj *obj = (SfPhObj *)arg;
     SfPhState *state;
     int32_t *push;
@@ -1338,15 +1338,15 @@ int32_t sub_80071384(void *arg)
     obj->move->flags &= ~2;
     switch (obj->move->state->mode) {
     case 1:
-        sub_8006ED44(obj);
+        CollisionGobjUpdateModeGrab(obj);
         break;
     case 3:
-        sub_8006F8A0(obj);
+        CollisionGobjUpdateModePush(obj);
         break;
     default:
         return 0;
     }
-    sub_8006F8C0(obj);
+    CollisionGobjClassifyLanding(obj);
     state = obj->move->state;
     state->a = 0;
     state->b = 0;
@@ -1370,16 +1370,16 @@ int32_t sub_80071384(void *arg)
     if ((obj->info->flags & 2) || obj->move->state->mode == 1) {
         MovementGobjUpdatePosition(obj, 1, 0);
     }
-    sub_8006FC48(obj);
+    CollisionGobjApplyBounce(obj);
     return 1;
 }
 #endif
 
 
 /* SF1 unit: claude_main_r7_forced part 8 of 10 */
-/* 0x80072274: sub_80072274 (counterpart of the prototype collision.c func_80071E04, unnamed in SIPHON.MAP). Momentum exchange between an object and the object it touches: mass-scales both velocities, writes the relative velocity, and returns in the last argument the object's mass-scaled acceleration minus the change toward the shared velocity (the mass-weighted mean when the other object has mass, its velocity otherwise, zero without one). FORCED (shaping_local): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+/* 0x80072274: CollisionGobjExchangeMomentum (counterpart of the prototype collision.c func_80071E04, unnamed in SIPHON.MAP). Momentum exchange between an object and the object it touches: mass-scales both velocities, writes the relative velocity, and returns in the last argument the object's mass-scaled acceleration minus the change toward the shared velocity (the mass-weighted mean when the other object has mass, its velocity otherwise, zero without one). FORCED (shaping_local): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_80072274(void *aPtr, void *bPtr, void *relPtr, void *outPtr)
+int32_t CollisionGobjExchangeMomentum(void *aPtr, void *bPtr, void *relPtr, void *outPtr)
 {
     typedef struct SfRmVec {
         int32_t vx, vy, vz, pad;
@@ -1485,9 +1485,9 @@ int32_t sub_80072274(void *aPtr, void *bPtr, void *relPtr, void *outPtr)
 }
 #endif
 
-/* 0x8007265C: sub_8007265C (counterpart of the prototype collision.c func_800721EC, the detector drive; unnamed in SIPHON.MAP). For the detector the object stands on: builds the drive force from the object's facing (or copies the stored drive when not attached), derives the velocity by the mass, adds the floor detector's next and current velocity on the unlocked axes (projected on the facing or its right when one axis is locked), clamps upward components, and in pure strafe removes the camera-right component of both. Retail adds the attached test (info+28) and reads the axis locks from info+29..31. FORCED (shaping_local, duplicate_alias): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+/* 0x8007265C: CollisionGobjDetectorDrive (counterpart of the prototype collision.c func_800721EC, the detector drive; unnamed in SIPHON.MAP). For the detector the object stands on: builds the drive force from the object's facing (or copies the stored drive when not attached), derives the velocity by the mass, adds the floor detector's next and current velocity on the unlocked axes (projected on the facing or its right when one axis is locked), clamps upward components, and in pure strafe removes the camera-right component of both. Retail adds the attached test (info+28) and reads the axis locks from info+29..31. FORCED (shaping_local, duplicate_alias): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_8007265C(uint8_t *gobjPtr, void *det, void *velPtr, void *outPtr)
+int32_t CollisionGobjDetectorDrive(uint8_t *gobjPtr, void *det, void *velPtr, void *outPtr)
 {
     typedef struct SfDmVec {
         int32_t vx, vy, vz, pad;

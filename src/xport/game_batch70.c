@@ -9,7 +9,7 @@ typedef union sf_7A49C_object
     uint8 b[32];
 } sf_7A49C_object;
 
-sint32 sub_8007A49C(sint32 a1)
+sint32 AnimateAimLimbsAtPoint(sint32 a1)
 {
     FUNCTION_MARKER(0x8007A49Cu, "SCUS_942.40");
     uint32 v2;

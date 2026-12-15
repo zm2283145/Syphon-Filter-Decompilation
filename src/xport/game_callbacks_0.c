@@ -6,11 +6,11 @@ void sf_callback_image_error(uint32 target, const char *image);
 uint32 sf_main(void);
 void sub_800145B4(void);
 sint32 sub_80014B3C(void);
-sint32 sub_80014D24(uint32 a1);
+sint32 SysChangeLevel(uint32 a1);
 uint32 sub_80014D6C(uint32 requested_phase);
-uint32 sub_80014FF8(void);
+uint32 SysExecute(void);
 uint32 sub_80015364(uint32 a1, uint32 a2, sint32 a3, sint32 a4, sint32 a9, sint32 a10, sint32 a11, sint32 a12);
-BOOL sub_800156DC(uint32 a1, uint32 a2);
+BOOL SysCopyMessageQueue(uint32 a1, uint32 a2);
 uint32 sub_80015850(const char *filename, uint32 destination_slot_guest, uint32 size);
 uint32 sub_80015A00(const char *filename, uint32 destination, uint32 buffered);
 void sf_SysLoadTextureCacheOverlay(const char *filename, uint32 buffered);
@@ -19,21 +19,21 @@ void sub_80016020(uint32 a1);
 void sub_80016094(void);
 uint32 sub_80016160(void);
 sint32 sub_80016184(sint8 a1);
-sint32 sub_8001625C(void);
+sint32 SysResetLetterBox(void);
 uint32 sub_8001629C(void);
 sint32 sub_800164AC(void);
 uint32 sub_80016568(uint32 a1);
 uint32 sub_800167EC(void);
 void sub_80016834(sint32 a1, sint32 a2, sint32 a3);
-void sub_80016994(void);
+void SysExeTickUpdateTimers(void);
 sint32 sub_80016A14(sint32 a1);
 void sub_80016A58(void);
 sint32 sub_80016A64(sint32 a1);
 sint32 sf_GameSysIsTime(sint32 a1, uint32 a2);
 uint32 sub_80016AFC(void);
-uint32 sub_80016B98(void);
+uint32 GameReactivateTerrain(void);
 uint32 sub_80016D34(uint32 entity);
-void sub_80016DA0(uint32 entity);
+void GameObjectApplyStartOffset(uint32 entity);
 sint32 sf_GameSysProcessMoveRequests(void);
 sint32 sub_80016EDC(void);
 void sub_80016F88(void);
@@ -49,13 +49,13 @@ uint32 sub_8001746C(uint32 value);
 uint32 sub_8001747C(uint32 value);
 sint32 sub_80017530(uint32 text, sint32 width);
 sint32 sub_80017778(void);
-sint32 sub_80017844(void);
-void sub_80017890(void);
-void sub_80017904(void);
+sint32 LevelRequestRestart(void);
+void LevelShowFailureAndRestart(void);
+void LevelFailIfNotEnding(void);
 sint32 sf_LevelAddingObjectiveInstruction(void);
 uint32 sub_80017D7C(uint32 callback);
 uint32 sub_80017EA4(void);
-void sub_80017ED8(uint32 a1, uint32 a2);
+void LevelObjectiveAdd(uint32 a1, uint32 a2);
 void sub_80017FE4(uint32 a1);
 void sub_80018008(void);
 sint32 sf_CameraInit(uint32 a1, uint32 a2, uint32 a3, uint32 a4, sint32 a9, sint32 a10, sint32 a11, sint32 a12, sint32 a13, uint32 a14, uint32 a15, uint32 a16);
@@ -64,23 +64,23 @@ BOOL sf_CameraSetMode(sint32 a1, sint32 a2, sint32 a3);
 
 sint32 sub_800189FC(sint32 a1, sint32 a2, sint32 a3, sint32 a4);
 sint32 sub_80019768(sint32 a1, uint32 a2, sint32 a3, uint32 a4);
-sint32 sub_8001987C(sint32 a1, uint32 a2, sint8 a3, uint32 a4);
-sint32 sub_800198CC(sint32 a1, uint32 a2, sint8 a3, uint32 a4);
-sint32 sub_80019954(sint32 a1);
+sint32 CameraSaveRestoreWord(sint32 a1, uint32 a2, sint8 a3, uint32 a4);
+sint32 CameraSaveRestoreVector(sint32 a1, uint32 a2, sint8 a3, uint32 a4);
+sint32 CameraUpdateInstance(sint32 a1);
 
 
-sint32 sub_80019E18(uint32 a1);
-sint32 sub_80019F24(sint32 a1);
-sint32 sub_8001A0A4(sint32 a1);
-sint32 sub_8001A7AC(uint32 a1);
-sint32 sub_8001A924(uint32 a1);
-sint32 sub_8001ABE4(uint32 a1);
-sint32 sub_8001AF64(void);
+sint32 CameraUpdateFrameTracker(uint32 a1);
+sint32 CameraUpdateMoves(sint32 a1);
+sint32 CameraMoveStepSpring(sint32 a1);
+sint32 CameraSpringStepScalar(uint32 a1);
+sint32 CameraSpringStepXZ(uint32 a1);
+sint32 CameraSpringStepVector(uint32 a1);
+sint32 CameraSaveAndScaleDisplays(void);
 sint32 sub_8001B040(void);
 sint32 sub_8001B120(uint32 a1);
-sint32 sub_8001B224(uint32 a1, uint32 a2);
+sint32 CameraMapMoveToView(uint32 a1, uint32 a2);
 sint32 sub_8001B51C(void);
-sint32 sf_sub_8001B584(sint32 a1, sint32 a2, sint8 a3);
+sint32 sf_GameCameraApplyMode(sint32 a1, sint32 a2, sint8 a3);
 sint32 sub_8001C960(sint32 a1);
 sint32 sub_8001C978(void);
 void sub_8001C9C8(sint32 a1);
@@ -101,32 +101,32 @@ sint32 sub_8001D5AC(void);
 sint32 sub_8001D924(uint32 a1);
 sint32 sub_8001D9A4(void);
 sint32 sub_8001E314(void);
-sint32 sub_8001E350(void);
-sint32 sub_8001E710(uint32 output_address);
-sint32 sub_8001E8A4(void);
-sint32 sub_8001EE00(void);
-sint32 sub_8001F1B8(void);
-sint32 sub_8001FB0C(uint32 a1);
+sint32 GameCameraPlaceOrbit(void);
+sint32 GameCameraSetLookAhead(uint32 output_address);
+sint32 GameCameraSnapToTargets(void);
+sint32 GameCameraUpdateCallback(void);
+sint32 GameCameraApplyShake(void);
+sint32 GameCameraApplyView(uint32 a1);
 sint32 sub_8001FCC4(void);
-sint32 sub_80020258(void);
+sint32 GameCameraClampCollision(void);
 uint32 sub_80020514(sint32 a1, uint32 a2);
 uint32 sub_80020578(sint32 a1, uint32 a2);
-uint32 sub_8002062C(uint32 output);
+uint32 GameCameraGetLeadDistance(uint32 output);
 sint32 sf_GameCameraGetPrimaryGobj(void);
 void sf_GameCameraShakeStart(uint32 slot, sint32 priority, sint32 type, uint32 payload, uint32 external_transform, uint32 position);
-uint32 sub_800208F4(uint32 kind, uint32 coordinates, uint32 payload);
+uint32 GameCameraFindRequest(uint32 kind, uint32 coordinates, uint32 payload);
 uint32 sub_80020990(uint32 enabled, uint32 kind, uint32 coordinates, uint32 payload);
-uint32 sub_80020A8C(uint32 kind, uint32 coordinates, uint32 payload);
-sint32 sub_80020B70(uint32 first, uint32 second, uint32 third);
-uint32 sub_80020BC0(uint32 entity);
-uint32 sub_80020F48(uint32 source, uint32 follower);
+uint32 GameCameraAddRequest(uint32 kind, uint32 coordinates, uint32 payload);
+sint32 GameCameraRemoveRequest(uint32 first, uint32 second, uint32 third);
+uint32 GameCameraFollowPlayerPath(uint32 entity);
+uint32 GameCameraTrackPathPair(uint32 source, uint32 follower);
 void sf_GameCamCheckScriptCamDoneCallback(uint32 arg0);
 void sub_8002134C(uint32 a1);
 sint32 sub_80021B68(uint32 a1, uint32 a2, sint32 a3);
 uint32 sf_iScrimRemoveVRAMScroll(void);
 uint32 sf_GameCameraSetScrimOnFlag(uint8 enabled);
 uint32 sub_800220D4(uint32 mode);
-sint32 sub_80022120(void);
+sint32 GameCameraUpdateScrim(void);
 sint32 sub_8002234C(uint32 resource);
 void sub_800223BC(uint32 mode);
 void sub_800223CC(uint32 mode);
@@ -139,7 +139,7 @@ uint32 sub_80022D10(uint32 entity, uint32 request, uint32 mode, uint8 pingpong, 
 uint32 sub_80023130(uint32 entity, uint32 request, uint32 mode, uint32 complete_output, uint32 changed_output);
 sint32 sf_PlayerCASInit(sint32 a1, sint32 a2);
 sint32 sub_800232E0(uint32 a1, sint32 a2);
-void sub_8002337C(uint32 a1);
+void PLAYERObjDispatch(uint32 a1);
 void sub_80024278(uint32 value);
 uint32 sub_80024284(sint16 identity);
 sint32 sub_800243FC(sint16 a1, sint32 a2, sint32 a3, uint8 a4);
@@ -150,40 +150,40 @@ sint32 sub_800258B4(sint32 a1, sint32 a2, sint32 a3);
 sint32 sub_80025B90(sint16 a1, sint32 a2);
 sint32 sub_80025C04(void);
 sint32 sf_PlayerShootCASAnimCB(uint32 a1);
-void sub_80025DFC(sint32 a1, sint32 a2, sint32 a3);
+void iPlayerShoot(sint32 a1, sint32 a2, sint32 a3);
 sint32 sf_PlayerChangeSniperWpnCAS(sint16 identity);
-sint32 sub_80027AB8(sint16 a1, sint32 a2);
+sint32 PlayerReloadCAS(sint16 a1, sint32 a2);
 void sf_PlayerReinit(void);
 sint32 sub_80027C54(sint32 a1);
 sint32 sf_PlayerConfirmOrders(void);
 sint32 sub_80027DCC(void);
 uint32 sub_80027DF8(void);
 uint32 sub_80027E2C(void);
-sint32 sub_80027E50(sint32 a1, sint32 a2, sint32 a3);
+sint32 CASAnimEventCB(sint32 a1, sint32 a2, sint32 a3);
 uint32 sf_CASGetAnimSequence(sint32 a1, sint32 a2, sint32 a3);
-uint32 sub_8002833C(sint32 a1, sint32 a2, sint32 a3, sint32 a4);
-BOOL sub_800283E0(sint32 a1, uint32 a2, uint32 a3);
+uint32 CASSequenceCanStart(sint32 a1, sint32 a2, sint32 a3, sint32 a4);
+BOOL CASRuleCheckFlags(sint32 a1, uint32 a2, uint32 a3);
 uint32 sub_800284C8(sint32 a1, uint32 a2, uint32 a3, sint32 a4);
-sint32 sub_80028720(sint32 a1, sint32 a2, sint32 a3);
-sint32 sub_800287AC(sint32 a1, sint32 a2, sint32 a3);
+sint32 CASSwapActionFlags(sint32 a1, sint32 a2, sint32 a3);
+sint32 CASSelectSequence(sint32 a1, sint32 a2, sint32 a3);
 sint32 sub_800288BC(sint32 a1, sint32 a2, sint32 a3, sint32 a4);
 sint32 sf_CASReset(sint32 a1);
 uint32 sub_80028C7C(sint32 a1);
 sint32 sub_80028F04(uint32 a1, sint32 a2);
 sint32 sf_CASRequestAction(sint32 a1, sint32 a2);
-sint32 sub_80029048(sint32 a1, sint32 a2, uint32 a3, sint32 a4);
+sint32 CASStartSequence(sint32 a1, sint32 a2, uint32 a3, sint32 a4);
 uint32 sub_800297A8(sint32 a1);
 sint32 sub_80029924(sint32 a1, uint32 a2);
 sint32 sub_80029CC4(uint32 a1);
 void sf_CASProcess(void);
 void sub_80029E40(void);
 sint32 sub_80029E48(sint32 a1);
-sint32 sub_80029E70(void);
+sint32 ObjectResetCallbacksAndSounds(void);
 sint32 sub_80029EF4(sint32 channel, uint32 event, uint32 object);
 sint32 sub_80029F34(sint32 channel, uint32 object);
-void sub_80029F74(uint32 queue, uint32 channel, uint32 event, uint32 entity);
-sint32 sub_80029FD4(uint32 queue, sint32 channel, sint32 unused, uint32 entity);
-void sub_8002A0A4(uint32 queue);
+void ObjectAmbientSndAdd(uint32 queue, uint32 channel, uint32 event, uint32 entity);
+sint32 ObjectAmbientSndRemove(uint32 queue, sint32 channel, sint32 unused, uint32 entity);
+void ObjectAmbientSndTick(uint32 queue);
 sint32 sub_8002A3F4(sint32 a1);
 sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint32 *result)
 {
@@ -199,14 +199,14 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80014D24u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80014D24((uint32)args[0]);
+        *result = (uint32)SysChangeLevel((uint32)args[0]);
         return 1;
     case 0x80014D6Cu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
         *result = (uint32)sub_80014D6C((uint32)args[0]);
         return 1;
     case 0x80014FF8u:
-        *result = (uint32)sub_80014FF8();
+        *result = (uint32)SysExecute();
         return 1;
     case 0x80015364u:
         if (argc < 8u) sf_callback_arity_error(target, 8u, argc);
@@ -214,7 +214,7 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800156DCu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800156DC((uint32)args[0], (uint32)args[1]);
+        *result = (uint32)SysCopyMessageQueue((uint32)args[0], (uint32)args[1]);
         return 1;
     case 0x80015850u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
@@ -247,7 +247,7 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sub_80016184((sint8)args[0]);
         return 1;
     case 0x8001625Cu:
-        *result = (uint32)sub_8001625C();
+        *result = (uint32)SysResetLetterBox();
         return 1;
     case 0x8001629Cu:
         *result = (uint32)sub_8001629C();
@@ -267,7 +267,7 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         sub_80016834((sint32)args[0], (sint32)args[1], (sint32)args[2]); *result = 0;
         return 1;
     case 0x80016994u:
-        sub_80016994(); *result = 0;
+        SysExeTickUpdateTimers(); *result = 0;
         return 1;
     case 0x80016A14u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -288,7 +288,7 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sub_80016AFC();
         return 1;
     case 0x80016B98u:
-        *result = (uint32)sub_80016B98();
+        *result = (uint32)GameReactivateTerrain();
         return 1;
     case 0x80016D34u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -296,7 +296,7 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80016DA0u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        sub_80016DA0((uint32)args[0]); *result = 0;
+        GameObjectApplyStartOffset((uint32)args[0]); *result = 0;
         return 1;
     case 0x80016E68u:
         *result = (uint32)sf_GameSysProcessMoveRequests();
@@ -349,13 +349,13 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sub_80017778();
         return 1;
     case 0x80017844u:
-        *result = (uint32)sub_80017844();
+        *result = (uint32)LevelRequestRestart();
         return 1;
     case 0x80017890u:
-        sub_80017890(); *result = 0;
+        LevelShowFailureAndRestart(); *result = 0;
         return 1;
     case 0x80017904u:
-        sub_80017904(); *result = 0;
+        LevelFailIfNotEnding(); *result = 0;
         return 1;
     case 0x80017D78u:
         *result = (uint32)sf_LevelAddingObjectiveInstruction();
@@ -369,7 +369,7 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80017ED8u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        sub_80017ED8((uint32)args[0], (uint32)args[1]); *result = 0;
+        LevelObjectiveAdd((uint32)args[0], (uint32)args[1]); *result = 0;
         return 1;
     case 0x80017FE4u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -424,11 +424,11 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80018A70u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
-        *result = (uint32)sf_sub_80018A70((sint32)args[0], (uint32)args[1], (sint32)args[2], (sint32)args[3]);
+        *result = (uint32)sf_CameraMoveChannelAccess((sint32)args[0], (uint32)args[1], (sint32)args[2], (sint32)args[3]);
         return 1;
     case 0x80018C0Cu:
         if (argc < 5u) sf_callback_arity_error(target, 5u, argc);
-        *result = (uint32)sf_sub_80018C0C((sint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3], (sint32)args[4]);
+        *result = (uint32)sf_CameraMoveAccessValue((sint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3], (sint32)args[4]);
         return 1;
     case 0x80018C6Cu:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
@@ -436,19 +436,19 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80018D68u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
-        *result = (uint32)sf_sub_80018D68((uint32)args[0], (uint32)args[1], (uint32)args[2], (sint32)args[3]);
+        *result = (uint32)sf_CameraMoveWriteValue((uint32)args[0], (uint32)args[1], (uint32)args[2], (sint32)args[3]);
         return 1;
     case 0x80018E78u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sf_sub_80018E78((sint32)args[0], (uint32)args[1]);
+        *result = (uint32)sf_CameraMoveSetTarget((sint32)args[0], (uint32)args[1]);
         return 1;
     case 0x80018F3Cu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sf_sub_80018F3C((sint32)args[0], (uint32)args[1]);
+        *result = (uint32)sf_CameraMoveAddTarget((sint32)args[0], (uint32)args[1]);
         return 1;
     case 0x80018FB8u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sf_sub_80018FB8((uint32)args[0], (sint32)args[1]);
+        *result = (uint32)sf_CameraMoveSetScalarClamped((uint32)args[0], (sint32)args[1]);
         return 1;
     case 0x8001902Cu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -458,11 +458,11 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80019550u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sf_sub_80019550((uint32)args[0], (uint32)args[1]);
+        *result = (uint32)sf_CameraMoveAddScalar((uint32)args[0], (uint32)args[1]);
         return 1;
     case 0x800195D8u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sf_sub_800195D8((uint32)args[0], (uint32)args[1]);
+        *result = (uint32)sf_CameraMoveAddAngle((uint32)args[0], (uint32)args[1]);
         return 1;
     case 0x80019630u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -472,7 +472,7 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800196E4u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sf_sub_800196E4((uint32)args[0], (uint32)args[1]);
+        *result = (uint32)sf_CameraMoveSnapToTarget((uint32)args[0], (uint32)args[1]);
         return 1;
     case 0x80019768u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
@@ -480,54 +480,54 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8001987Cu:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
-        *result = (uint32)sub_8001987C((sint32)args[0], (uint32)args[1], (sint8)args[2], (uint32)args[3]);
+        *result = (uint32)CameraSaveRestoreWord((sint32)args[0], (uint32)args[1], (sint8)args[2], (uint32)args[3]);
         return 1;
     case 0x800198CCu:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
-        *result = (uint32)sub_800198CC((sint32)args[0], (uint32)args[1], (sint8)args[2], (uint32)args[3]);
+        *result = (uint32)CameraSaveRestoreVector((sint32)args[0], (uint32)args[1], (sint8)args[2], (uint32)args[3]);
         return 1;
     case 0x80019954u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80019954((sint32)args[0]);
+        *result = (uint32)CameraUpdateInstance((sint32)args[0]);
         return 1;
     case 0x80019A3Cu:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sf_sub_80019A3C((uint32)args[0], (uint32)args[1], (sint8)args[2]);
+        *result = (uint32)sf_CameraUpdatePositionState((uint32)args[0], (uint32)args[1], (sint8)args[2]);
         return 1;
     case 0x80019D60u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        sf_sub_80019D60((uint32)args[0]); *result = 0;
+        sf_CameraUpdateLeadPosition((uint32)args[0]); *result = 0;
         return 1;
     case 0x80019DBCu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        sf_sub_80019DBC((sint32)args[0]); *result = 0;
+        sf_CameraUpdateWatchPosition((sint32)args[0]); *result = 0;
         return 1;
     case 0x80019E18u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80019E18((uint32)args[0]);
+        *result = (uint32)CameraUpdateFrameTracker((uint32)args[0]);
         return 1;
     case 0x80019F24u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80019F24((sint32)args[0]);
+        *result = (uint32)CameraUpdateMoves((sint32)args[0]);
         return 1;
     case 0x8001A0A4u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8001A0A4((sint32)args[0]);
+        *result = (uint32)CameraMoveStepSpring((sint32)args[0]);
         return 1;
     case 0x8001A7ACu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8001A7AC((uint32)args[0]);
+        *result = (uint32)CameraSpringStepScalar((uint32)args[0]);
         return 1;
     case 0x8001A924u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8001A924((uint32)args[0]);
+        *result = (uint32)CameraSpringStepXZ((uint32)args[0]);
         return 1;
     case 0x8001ABE4u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8001ABE4((uint32)args[0]);
+        *result = (uint32)CameraSpringStepVector((uint32)args[0]);
         return 1;
     case 0x8001AF64u:
-        *result = (uint32)sub_8001AF64();
+        *result = (uint32)CameraSaveAndScaleDisplays();
         return 1;
     case 0x8001B040u:
         *result = (uint32)sub_8001B040();
@@ -538,22 +538,22 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8001B224u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_8001B224((uint32)args[0], (uint32)args[1]);
+        *result = (uint32)CameraMapMoveToView((uint32)args[0], (uint32)args[1]);
         return 1;
     case 0x8001B51Cu:
         *result = (uint32)sub_8001B51C();
         return 1;
     case 0x8001B584u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sf_sub_8001B584((sint32)args[0], (sint32)args[1], (sint8)args[2]);
+        *result = (uint32)sf_GameCameraApplyMode((sint32)args[0], (sint32)args[1], (sint8)args[2]);
         return 1;
     case 0x8001C780u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
-        *result = (uint32)sf_sub_8001C780((sint32)args[0], (sint8)args[1], (sint32)args[2], (uint32)args[3]);
+        *result = (uint32)sf_GameCameraRequestModeBit((sint32)args[0], (sint8)args[1], (sint32)args[2], (uint32)args[3]);
         return 1;
     case 0x8001C838u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sf_sub_8001C838((sint32)args[0], (sint8)args[1]);
+        *result = (uint32)sf_GameCameraRequestJoystickMode((sint32)args[0], (sint8)args[1]);
         return 1;
     case 0x8001C950u:
         *result = (uint32)sf_GameCameraGetMode();
@@ -641,24 +641,24 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sub_8001E314();
         return 1;
     case 0x8001E350u:
-        *result = (uint32)sub_8001E350();
+        *result = (uint32)GameCameraPlaceOrbit();
         return 1;
     case 0x8001E710u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8001E710((uint32)args[0]);
+        *result = (uint32)GameCameraSetLookAhead((uint32)args[0]);
         return 1;
     case 0x8001E8A4u:
-        *result = (uint32)sub_8001E8A4();
+        *result = (uint32)GameCameraSnapToTargets();
         return 1;
     case 0x8001EE00u:
-        *result = (uint32)sub_8001EE00();
+        *result = (uint32)GameCameraUpdateCallback();
         return 1;
     case 0x8001F1B8u:
-        *result = (uint32)sub_8001F1B8();
+        *result = (uint32)GameCameraApplyShake();
         return 1;
     case 0x8001FB0Cu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8001FB0C((uint32)args[0]);
+        *result = (uint32)GameCameraApplyView((uint32)args[0]);
         return 1;
     case 0x8001FCC4u:
         *result = (uint32)sub_8001FCC4();
@@ -682,7 +682,7 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
     case 0x80020210u:
         return 1;
     case 0x80020258u:
-        *result = (uint32)sub_80020258();
+        *result = (uint32)GameCameraClampCollision();
         return 1;
     case 0x80020514u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -694,7 +694,7 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8002062Cu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8002062C((uint32)args[0]);
+        *result = (uint32)GameCameraGetLeadDistance((uint32)args[0]);
         return 1;
     case 0x80020714u:
         *result = (uint32)sf_GameCameraGetPrimaryGobj();
@@ -705,7 +705,7 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800208F4u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_800208F4((uint32)args[0], (uint32)args[1], (uint32)args[2]);
+        *result = (uint32)GameCameraFindRequest((uint32)args[0], (uint32)args[1], (uint32)args[2]);
         return 1;
     case 0x80020990u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
@@ -713,19 +713,19 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80020A8Cu:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_80020A8C((uint32)args[0], (uint32)args[1], (uint32)args[2]);
+        *result = (uint32)GameCameraAddRequest((uint32)args[0], (uint32)args[1], (uint32)args[2]);
         return 1;
     case 0x80020B70u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_80020B70((uint32)args[0], (uint32)args[1], (uint32)args[2]);
+        *result = (uint32)GameCameraRemoveRequest((uint32)args[0], (uint32)args[1], (uint32)args[2]);
         return 1;
     case 0x80020BC0u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80020BC0((uint32)args[0]);
+        *result = (uint32)GameCameraFollowPlayerPath((uint32)args[0]);
         return 1;
     case 0x80020F48u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_80020F48((uint32)args[0], (uint32)args[1]);
+        *result = (uint32)GameCameraTrackPathPair((uint32)args[0], (uint32)args[1]);
         return 1;
     case 0x800212E4u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -751,7 +751,7 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sub_800220D4((uint32)args[0]);
         return 1;
     case 0x80022120u:
-        *result = (uint32)sub_80022120();
+        *result = (uint32)GameCameraUpdateScrim();
         return 1;
     case 0x8002234Cu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -807,7 +807,7 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8002337Cu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        sub_8002337C((uint32)args[0]); *result = 0;
+        PLAYERObjDispatch((uint32)args[0]); *result = 0;
         return 1;
     case 0x80024278u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -850,7 +850,7 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80025DFCu:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        sub_80025DFC((sint32)args[0], (sint32)args[1], (sint32)args[2]); *result = 0;
+        iPlayerShoot((sint32)args[0], (sint32)args[1], (sint32)args[2]); *result = 0;
         return 1;
     case 0x80027A4Cu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -858,7 +858,7 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80027AB8u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_80027AB8((sint16)args[0], (sint32)args[1]);
+        *result = (uint32)PlayerReloadCAS((sint16)args[0], (sint32)args[1]);
         return 1;
     case 0x80027C4Cu:
         sf_PlayerReinit(); *result = 0;
@@ -881,7 +881,7 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80027E50u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_80027E50((sint32)args[0], (sint32)args[1], (sint32)args[2]);
+        *result = (uint32)CASAnimEventCB((sint32)args[0], (sint32)args[1], (sint32)args[2]);
         return 1;
     case 0x800282C4u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
@@ -889,11 +889,11 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8002833Cu:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
-        *result = (uint32)sub_8002833C((sint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3]);
+        *result = (uint32)CASSequenceCanStart((sint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3]);
         return 1;
     case 0x800283E0u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_800283E0((sint32)args[0], (uint32)args[1], (uint32)args[2]);
+        *result = (uint32)CASRuleCheckFlags((sint32)args[0], (uint32)args[1], (uint32)args[2]);
         return 1;
     case 0x800284C8u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
@@ -901,11 +901,11 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80028720u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_80028720((sint32)args[0], (sint32)args[1], (sint32)args[2]);
+        *result = (uint32)CASSwapActionFlags((sint32)args[0], (sint32)args[1], (sint32)args[2]);
         return 1;
     case 0x800287ACu:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_800287AC((sint32)args[0], (sint32)args[1], (sint32)args[2]);
+        *result = (uint32)CASSelectSequence((sint32)args[0], (sint32)args[1], (sint32)args[2]);
         return 1;
     case 0x800288BCu:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
@@ -929,7 +929,7 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80029048u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
-        *result = (uint32)sub_80029048((sint32)args[0], (sint32)args[1], (uint32)args[2], (sint32)args[3]);
+        *result = (uint32)CASStartSequence((sint32)args[0], (sint32)args[1], (uint32)args[2], (sint32)args[3]);
         return 1;
     case 0x800297A8u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -954,7 +954,7 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sub_80029E48((sint32)args[0]);
         return 1;
     case 0x80029E70u:
-        *result = (uint32)sub_80029E70();
+        *result = (uint32)ObjectResetCallbacksAndSounds();
         return 1;
     case 0x80029EF4u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
@@ -966,15 +966,15 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80029F74u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
-        sub_80029F74((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3]); *result = 0;
+        ObjectAmbientSndAdd((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3]); *result = 0;
         return 1;
     case 0x80029FD4u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
-        *result = (uint32)sub_80029FD4((uint32)args[0], (sint32)args[1], (sint32)args[2], (uint32)args[3]);
+        *result = (uint32)ObjectAmbientSndRemove((uint32)args[0], (sint32)args[1], (sint32)args[2], (uint32)args[3]);
         return 1;
     case 0x8002A0A4u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        sub_8002A0A4((uint32)args[0]); *result = 0;
+        ObjectAmbientSndTick((uint32)args[0]); *result = 0;
         return 1;
     case 0x8002A3F4u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);

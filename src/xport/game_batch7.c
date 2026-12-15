@@ -6,8 +6,8 @@ uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
 sint32 sub_80017530(uint32 text, sint32 width);
 uint32 sub_80017698();
 uint32 sub_8001D1F0(uint8 enabled, uint32 entity, uint32 other, uint8 flag);
-uint32 sub_80020BC0(uint32 entity);
-uint32 sub_80020F48(uint32 source, uint32 follower);
+uint32 GameCameraFollowPlayerPath(uint32 entity);
+uint32 GameCameraTrackPathPair(uint32 source, uint32 follower);
 uint32 sub_80023130(uint32 entity, uint32 request, uint32 mode, uint32 complete_output, uint32 changed_output);
 uint32 sub_8002CFAC();
 uint32 sf_ObjectDoQuip(sint32 entity);
@@ -27,7 +27,7 @@ uint32 sub_800F8794();
 uint32 sf_SsUtKeyOffV();
 sint32 sub_800FED54(uint32 voice, sint32 bank_program, sint16 note);
 
-sint32 sub_800426A0(uint32 a1)
+sint32 InterfaceModeNightvisionAnimate(uint32 a1)
 {
     FUNCTION_MARKER(0x800426A0u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -131,7 +131,7 @@ sint32 sub_800426A0(uint32 a1)
     if ((*SF_DRAFT_PTR(uint32, 0x8010C370u)) >= 0)
     {
     LABEL_12:
-        if (!(uint8)sub_80040B50(a1, sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x8010C370u)))))
+        if (!(uint8)InterfaceStepAnimLevel(a1, sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x8010C370u)))))
             return 0;
         v11 = (*SF_DRAFT_PTR(uint32, 0x8010C370u));
         if ((*SF_DRAFT_PTR(uint32, 0x8010C370u)) >= 0)
@@ -383,7 +383,7 @@ sint32 sub_800426A0(uint32 a1)
                 sf_EGSDisplayAddPoly((*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3376))), sf_draft_guest_address(v44));
                 v44 = v41;
             } while (v40 < 16);
-            sub_80040FDC(((*SF_DRAFT_PTR(uint32, 0x8011C138u))), 18, 1073168, 1);
+            InterfaceInitLinePolys(((*SF_DRAFT_PTR(uint32, 0x8011C138u))), 18, 1073168, 1);
             v46 = 0;
             v47 = SF_DRAFT_PTR(int, 0x8011C840u);
             v48 = SF_DRAFT_PTR(int, 0x8011C848u);
@@ -452,7 +452,7 @@ sint32 sub_800426A0(uint32 a1)
     return *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 724)) == 3;
 }
 
-sint32 sub_8007F650(uint32 a1)
+sint32 AnimateAimArmPose(uint32 a1)
 {
     uint32 actor, object, active, mode, enabled, node, result, amount, dot, publication_padding, translation;
     uint32 first[3], second[3], baseline[3], orientation[3];
@@ -609,7 +609,7 @@ sint32 sub_8007F650(uint32 a1)
     return sf_EGSFrameUpdateHierarchy((sint32)r_u32(r_u32(actor + 8u) + 12u));
 }
 
-sint32 sub_8008A41C(uint32 a1)
+sint32 FriendlyGobjCollectEdges(uint32 a1)
 {
     FUNCTION_MARKER(0x8008A41Cu, "SCUS_942.40");
     static const uint32 mask_words[15] = {0x8010D038u, 0x8010D040u, 0x8010D03Cu, 0x8010D0A4u, 0x8010D0ACu, 0x8010D0A8u, 0x8010D110u, 0x8010D118u, 0x8010D114u, 0x8010D17Cu, 0x8010D184u, 0x8010D180u, 0x8010D1E8u, 0x8010D1F0u, 0x8010D1ECu};
@@ -773,7 +773,7 @@ sint32 sub_8008A41C(uint32 a1)
             body += 88u;
         } while ((sint32)index < (sint32)r_u32(0x8010DDB8u));
     }
-    return sub_8008A0AC((sint32)a1, (sint32)0x8010D038u, flags);
+    return FriendlyGobjAddEdgeWalls((sint32)a1, (sint32)0x8010D038u, flags);
 }
 
 void sub_8002D58C(sint32 a1)
@@ -1195,7 +1195,7 @@ void sub_8002134C(uint32 a1)
     if (!r_u8(entity))
     {
         sf_FriendlyPreparePlayerAndCameraFaceListsBeforeUse(0);
-        sub_80020BC0(entity);
+        GameCameraFollowPlayerPath(entity);
         sf_FriendlyRevertPlayerAndCameraFaceListsAfterUse();
     }
     if (r_s16(r_u32(entity + 24u) + 8u) > 0)
@@ -1212,7 +1212,7 @@ void sub_8002134C(uint32 a1)
             other = r_u32(owner_root + 76u * parent_index + 52u);
             final_mode = 0u;
             if (other && r_u32(other + 12u))
-                sub_80020F48(entity, other);
+                GameCameraTrackPathPair(entity, other);
         }
     }
     for (group = 0u; group < 4u; ++group)
@@ -1387,7 +1387,7 @@ sint32 sub_800BFC68(sint32 a1, sint32 a2, uint32 a3, uint32 a4)
     {
         case 0:
             v23 = 24 * (__int16)a2 + v9;
-            sub_800C34C0(r_u8((uint32)(v23 + 9)), (*SF_DRAFT_PTR(__int16, (v23 + 10))), sf_draft_guest_address(&v48), sf_draft_guest_address(v49), (sint16)r_u8(v23 + 18u));
+            GetVolumesFromPan(r_u8((uint32)(v23 + 9)), (*SF_DRAFT_PTR(__int16, (v23 + 10))), sf_draft_guest_address(&v48), sf_draft_guest_address(v49), (sint16)r_u8(v23 + 18u));
             if (v48 || (v24 = (sint32)((uint32)v7 << 16), v49[0]))
             {
                 sf_EnterCriticalSection();
@@ -1402,7 +1402,7 @@ sint32 sub_800BFC68(sint32 a1, sint32 a2, uint32 a3, uint32 a4)
             result = -1;
             if (*SF_DRAFT_PTR(char, (v40 + 16)) != -1)
                 return result;
-            sub_800C34C0(r_u8((uint32)(v40 + 9)), (*SF_DRAFT_PTR(__int16, (v40 + 10))), sf_draft_guest_address(&v48), sf_draft_guest_address(v49), (sint16)r_u8(v40 + 18u));
+            GetVolumesFromPan(r_u8((uint32)(v40 + 9)), (*SF_DRAFT_PTR(__int16, (v40 + 10))), sf_draft_guest_address(&v48), sf_draft_guest_address(v49), (sint16)r_u8(v40 + 18u));
             v41 = 0;
             sf_EnterCriticalSection();
             *SF_DRAFT_PTR(_DWORD, (v40 + 20)) = sf_SsVoKeyOn((r_u8((uint32)(v40 + 2)) << 8) | r_u8((uint32)(v40 + 5)), (r_u8((uint32)(v40 + 7)) << 8) | r_u8((uint32)(v40 + 8)), 1, 1);
@@ -1435,7 +1435,7 @@ sint32 sub_800BFC68(sint32 a1, sint32 a2, uint32 a3, uint32 a4)
             v46 = 24 * (__int16)a2 + v9;
             if (*SF_DRAFT_PTR(_BYTE, (v46 + 3)) == 99)
                 goto LABEL_59;
-            sub_800C34C0(r_u8((uint32)(v46 + 9)), (*SF_DRAFT_PTR(__int16, (v46 + 10))), sf_draft_guest_address(&v48), sf_draft_guest_address(v49), (sint16)r_u8(v46 + 18u));
+            GetVolumesFromPan(r_u8((uint32)(v46 + 9)), (*SF_DRAFT_PTR(__int16, (v46 + 10))), sf_draft_guest_address(&v48), sf_draft_guest_address(v49), (sint16)r_u8(v46 + 18u));
             if (!v48 && !v49[0])
                 goto LABEL_59;
             sf_StopSound(a1, (__int16)a2);
@@ -1461,7 +1461,7 @@ sint32 sub_800BFC68(sint32 a1, sint32 a2, uint32 a3, uint32 a4)
             goto LABEL_60;
         case 0xE:
             v25 = 24 * (__int16)a2 + v9;
-            sub_800C34C0(r_u8((uint32)(v25 + 9)), (*SF_DRAFT_PTR(__int16, (v25 + 10))), sf_draft_guest_address(&v48), sf_draft_guest_address(v49), (sint16)r_u8(v25 + 18u));
+            GetVolumesFromPan(r_u8((uint32)(v25 + 9)), (*SF_DRAFT_PTR(__int16, (v25 + 10))), sf_draft_guest_address(&v48), sf_draft_guest_address(v49), (sint16)r_u8(v25 + 18u));
             if (!v48)
             {
                 v24 = (sint32)((uint32)v7 << 16);

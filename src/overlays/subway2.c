@@ -119,7 +119,7 @@ void Subway2ObjectHit(sint16 index, sint16 other)
             sub_80066B08(index, other, *(sint16 *)((uint8 *)SF_LEVEL_INVISIBLE_OBJECT(index) + 0x30), 0, 1);
     } else if (cls == 0x2E) {
         if (!(flags[1] & 0x80))
-            sub_80091B9C(1, 0x6B, 0);
+            ObjectBombDeath(1, 0x6B, 0);
     } else if (cls == 0x58) {
         if ((flags[0] & 0x20) && sf_subway2_byte_801478C0)
             sf_subway2_func_80146930();
@@ -162,7 +162,7 @@ void Subway2FinishBombCountdown(void)
     extern Object *sf_subway2_agent_801478B4;
     extern void ObjectBigExplosionFX(int16_t, int32_t *, int32_t, int32_t, int32_t);
     extern void DamageExplosion(int32_t, void *, uint8_t);
-    extern void sub_80066934(int32_t);
+    extern void NPCActivateGobj(int32_t);
     extern void SysPlayXA(int32_t, void *, int32_t);
     extern void InterfaceCountdownAbort(void);
     int32_t position[4];
@@ -184,7 +184,7 @@ void Subway2FinishBombCountdown(void)
     id = sf_subway2_half_801478B8;
     ObjectBigExplosionFX(id, position, 6144, 5, 10);
     DamageExplosion(id, position, 0);
-    sub_80066934(sf_subway2_agent_801478B4->id);
+    NPCActivateGobj(sf_subway2_agent_801478B4->id);
     SysPlayXA(115, 0, 1);
     InterfaceCountdownAbort();
     sf_subway2_byte_801478C0 = 0;

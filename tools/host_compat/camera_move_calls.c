@@ -49,14 +49,14 @@ static void mutate_words(uint32 value, uint32 auxiliary, uint32 scratch)
     }
 }
 
-int32_t sub_80018CFC(SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch)
+int32_t CameraMoveReadValue(SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch)
 {
     record(1, (uint32)(uintptr_t)value, (uint32)(uintptr_t)auxiliary, word, (uint32)(uintptr_t)scratch);
     mutate_words((uint32)(uintptr_t)value, (uint32)(uintptr_t)auxiliary, (uint32)(uintptr_t)scratch);
     return (int32_t)results[0];
 }
 
-int32_t sub_80018D68(SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch)
+int32_t CameraMoveWriteValue(SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch)
 {
     record(2, (uint32)(uintptr_t)value, (uint32)(uintptr_t)auxiliary, word, (uint32)(uintptr_t)scratch);
     mutate_words((uint32)(uintptr_t)value, (uint32)(uintptr_t)auxiliary, (uint32)(uintptr_t)scratch);
@@ -71,15 +71,15 @@ int32_t sub_80018C6C(int32_t command, SfCameraMoveChannel *channel, SfCameraMove
     return (int32_t)results[2];
 }
 
-sint32 sf_sub_80018CFC(uint32 value, sint32 auxiliary, uint32 word, uint32 scratch)
+sint32 sf_CameraMoveReadValue(uint32 value, sint32 auxiliary, uint32 word, uint32 scratch)
 {
-    return sub_80018CFC((SfOffset4 *)(uintptr_t)value, (SfOffset4 *)(uintptr_t)(uint32)auxiliary, word,
+    return CameraMoveReadValue((SfOffset4 *)(uintptr_t)value, (SfOffset4 *)(uintptr_t)(uint32)auxiliary, word,
                       (SfCameraMoveScratch *)(uintptr_t)scratch);
 }
 
-sint32 sf_sub_80018D68(uint32 value, uint32 auxiliary, uint32 word, sint32 scratch)
+sint32 sf_CameraMoveWriteValue(uint32 value, uint32 auxiliary, uint32 word, sint32 scratch)
 {
-    return sub_80018D68((SfOffset4 *)(uintptr_t)value, (SfOffset4 *)(uintptr_t)auxiliary, word,
+    return CameraMoveWriteValue((SfOffset4 *)(uintptr_t)value, (SfOffset4 *)(uintptr_t)auxiliary, word,
                       (SfCameraMoveScratch *)(uintptr_t)(uint32)scratch);
 }
 

@@ -140,8 +140,8 @@ void NPCInit(void)
 
 
 /* SF1 unit: claude_main_r3 part 23 of 35 */
-/* 0x80056698: sub_80056698 (retail inventory name). Plays the next of four XA quips (rotating byte counter) for an object whose mode is below 2 and marks its state. Match-main round 3, reconstructed from the US retail executable. */
-void sub_80056698(int32_t id)
+/* 0x80056698: NPCPlayNextQuipXA (retail inventory name). Plays the next of four XA quips (rotating byte counter) for an object whose mode is below 2 and marks its state. Match-main round 3, reconstructed from the US retail executable. */
+void NPCPlayNextQuipXA(int32_t id)
 {
     typedef struct SfXqState {
         uint8_t pad00[32];
@@ -644,7 +644,7 @@ void NPCSetChaseStopFlag(int32_t id, int32_t stop)
 /* NPCPickNPCTarget. FORCED: shaping_local keeps the signed strafe snapshot
  * and mask live together, and the flat normal uses a full XYZ difference.
  * The empty asm_barrier preserves the second strafe read on the fallback path. */
-int32_t sub_80056F8C(int32_t self)
+int32_t NPCPickNPCTarget(int32_t self)
 {
     typedef struct SfNpTarget { int16_t targetId; int16_t pad02; uint32_t flags; uint8_t pad08[80]; int16_t unk58; int16_t unk5A; int16_t unk5C; } SfNpTarget;
     typedef struct SfNpHealth { uint8_t pad00[8]; int16_t health; } SfNpHealth;
@@ -2400,8 +2400,8 @@ int32_t NPCViewConeCheck(uint8_t *obj)
 
 
 /* SF1 unit: claude_main_r3 part 2 of 35 */
-/* 0x8005A67C: sub_8005A67C (inventory boundary unidentified_code_8005A67C). Sets SfNpcDebugNoDamageFlag. Match-main round 3, reconstructed from the US retail executable. */
-void sub_8005A67C(int32_t value)
+/* 0x8005A67C: NPCSetDebugNoDamage (inventory boundary unidentified_code_8005A67C). Sets SfNpcDebugNoDamageFlag. Match-main round 3, reconstructed from the US retail executable. */
+void NPCSetDebugNoDamage(int32_t value)
 {
     extern int32_t SfNpcDebugNoDamageFlag;
 
@@ -2564,7 +2564,7 @@ void NPCDoDamage(void *obj_view)
     extern void NPCPlayRandXA(void *obj, int32_t kind);
     extern void SysPlayXA(int32_t xa, void *obj, int32_t arg);
     extern void SysStopXA(void);
-    extern void sub_8006C328(int32_t state);
+    extern void SysSoundStopXAInRange(int32_t state);
     extern void SysPlaySong(int32_t type, int32_t song, void *source, int32_t variant);
     extern int rand(void);
 #define obj ((SfNdGobj *)obj_view)
@@ -2620,7 +2620,7 @@ void NPCDoDamage(void *obj_view)
         if ((npc->flags & 2) && npc->xaState == 12) {
             SysStopXA();
         } else {
-            sub_8006C328(npc->xaState);
+            SysSoundStopXAInRange(npc->xaState);
         }
     } else if (npc->xaState != 3) {
         if (obj->health->type == 18) {
@@ -2858,7 +2858,7 @@ void NPCShoot(uint8_t * npc)
 /* SF1 unit: demo_map_matches part 4 of 270 */
 /* US retail 0x8005B238: selects an action neighbor or the first link. */
 #ifdef SF_PS1_MATCHING
-int32_t *sub_8005B238(void *points, void *object)
+int32_t *NPCGetRouteDestination(void *points, void *object)
 {
     typedef struct {
         int16_t x, y, z;
@@ -3057,7 +3057,7 @@ void NPCDropPickupStuff(int32_t id)
     extern uint16_t SfHalf_80116926;
     extern void sfDpsReplace(uint8_t *gobj) __asm__("WeaponReplace");
     extern void sfDpsDrop(uint8_t *gobj, int32_t flag) __asm__("WeaponDrop");
-    extern void sfDpsKeyDrop(uint8_t *gobj) __asm__("sub_8008D6E8");
+    extern void sfDpsKeyDrop(uint8_t *gobj) __asm__("KeyDroppedByNPC");
 #define SF_DPS_REC(g) (sfDpsInfos + *(int16_t *)((g) + 2) * 76)
 #define SF_DPS_ATT(r) ((r)[36] != 0 ? (r)[36] \
     : ((*(uint32_t *)((r) + 36) & 0x3000) == 0x1000 ? 19 \
@@ -4329,9 +4329,9 @@ int32_t NPCKill(int32_t id, int32_t killer, int32_t arg)
     extern void sfNkSeen(SfNkGobj *obj, int32_t a, int32_t b) __asm__("NPCSetLOSFirstSeen");
     extern void sfNkCasAction(int32_t id, int32_t action) __asm__("CASRequestAction");
     extern int32_t sfNkRand(void) __asm__("rand");
-    extern void sfNkMoveTo(SfNkMove *move, SfNkVec *to, int32_t a, int32_t b, int32_t c) __asm__("sub_80027094");
+    extern void sfNkMoveTo(SfNkMove *move, SfNkVec *to, int32_t a, int32_t b, int32_t c) __asm__("WeaponCalcGrenadeArc");
     extern void sfNkDamage(int32_t from, int32_t by, int32_t to, int16_t damage, int16_t action) __asm__("DamageGOBJ");
-    extern void sfNkFall(int32_t id) __asm__("sub_80056698");
+    extern void sfNkFall(int32_t id) __asm__("NPCPlayNextQuipXA");
     extern void sfNkNormal(SfNkVec *in, SfNkVec *out) __asm__("GTEMath_VectorNormal");
     extern void sfNkDist(SfNkVec *from, SfNkVec *to, int32_t *out) __asm__("EGSGeometry_GetFuzzyDistancePoint2Point");
     extern void sfNkRemoveBox(SfNkGobj *obj) __asm__("CobjRemoveCollisionBoxGobj");
@@ -4540,9 +4540,9 @@ int32_t NPCFaceDirection(uint8_t *gobj, int32_t *target)
 /* match-main round 18: FORCED rows (one routine per commit). Reconstructed from US retail SCUS_942.40. */
 #include "sf/recovered.h"
 
-/* 0x8005DE18: sub_8005DE18 = NPCIQEveryFrame (SYPHON.MAP prototype name; retail successor of the reconstruction's npc.c NPCIQEveryFrame). Per-frame NPC thinking: retail-only timer bytes (0x53/0x54/0x4C, the casAction 62 hold at 0x55) and the random XA chatter (NPCPlayRandXA every other tick parity, voice 9 excepted while flag 0x100), the awareness footstep sound (skipped for model type 92), the point-action script runner (timer 0x7FFF = one-shot doPointAction, step advance, shoot flag 0x8000), the path walker (point reached -> initPointAction, NPCRethinkNextPoint on 0x200000, NPCPickNextPoint + path controller from/to, kneel/turn actions on matching point kinds), then the movement request: NPCFaceDirection (0x1000), mode 5 chase towards the target object or the last seen position (retail adds the model-53 level 0/3 fixed goals) or the facing/normalised move direction with CAS action 72 and the retail XA line when the voice byte is 2, CASRequestAction(id, 4) and the breath particles through the level overlay (level 9 uses its own entry). FORCED (1 construct, shaping_local): a single-use temporary for the model-type test in the chase block; the plain macro test is 3 words short (natural best local/proto/cand/r18n01.c, 923/926 words). Borderline (kept): single __asm__ alias names for gameObjectsInfo/pathInfo/SfNpcViewOrigin/GTEMath_VectorNormal/EGSGeometryFIX_VectorGetAngleFromXZPlane typed locally (as in rounds 11-17); the npc+0x50 word is a union of the word and its bytes because retail tests it with a 0xFF00FF mask. Structured after the reconstruction (flag bits and the NPC layout moved in retail). PS1-only. */
+/* 0x8005DE18: NPCIQEveryFrame = NPCIQEveryFrame (SYPHON.MAP prototype name; retail successor of the reconstruction's npc.c NPCIQEveryFrame). Per-frame NPC thinking: retail-only timer bytes (0x53/0x54/0x4C, the casAction 62 hold at 0x55) and the random XA chatter (NPCPlayRandXA every other tick parity, voice 9 excepted while flag 0x100), the awareness footstep sound (skipped for model type 92), the point-action script runner (timer 0x7FFF = one-shot doPointAction, step advance, shoot flag 0x8000), the path walker (point reached -> initPointAction, NPCRethinkNextPoint on 0x200000, NPCPickNextPoint + path controller from/to, kneel/turn actions on matching point kinds), then the movement request: NPCFaceDirection (0x1000), mode 5 chase towards the target object or the last seen position (retail adds the model-53 level 0/3 fixed goals) or the facing/normalised move direction with CAS action 72 and the retail XA line when the voice byte is 2, CASRequestAction(id, 4) and the breath particles through the level overlay (level 9 uses its own entry). FORCED (1 construct, shaping_local): a single-use temporary for the model-type test in the chase block; the plain macro test is 3 words short (natural best local/proto/cand/r18n01.c, 923/926 words). Borderline (kept): single __asm__ alias names for gameObjectsInfo/pathInfo/SfNpcViewOrigin/GTEMath_VectorNormal/EGSGeometryFIX_VectorGetAngleFromXZPlane typed locally (as in rounds 11-17); the npc+0x50 word is a union of the word and its bytes because retail tests it with a 0xFF00FF mask. Structured after the reconstruction (flag bits and the NPC layout moved in retail). PS1-only. */
 #ifdef SF_PS1_MATCHING
-void sub_8005DE18(uint8_t *gobj)
+void NPCIQEveryFrame(uint8_t *gobj)
 {
     typedef struct SfIqVec { int32_t vx, vy, vz, pad; } SfIqVec;
     typedef struct SfIqStep { int16_t kind; uint16_t duration; int16_t randMask; uint16_t moveMode; int16_t shoot; } SfIqStep;
@@ -5493,9 +5493,9 @@ void NPCDoAction(uint8_t *gobj)
 #define SF_NDA_ORIGIN (*(SfNdaVec *)(void *)sf_host_npc_view_origin())
 #endif
     extern int32_t LevelGetPathInfo(int32_t index, int32_t *first, int32_t *second);
-    extern void sub_8005DE18(uint8_t *gobj);
+    extern void NPCIQEveryFrame(uint8_t *gobj);
     extern void sub_80062220(uint8_t *gobj);
-    extern void sub_80066F90(uint8_t *gobj);
+    extern void NPCUpdateUseMsgRange(uint8_t *gobj);
     extern void sub_80058BC0(int32_t id);
 #ifndef SF_PS1_MATCHING
     extern SfLevelObjectRecord76 *gameObjectsInfo;
@@ -5511,11 +5511,11 @@ void NPCDoAction(uint8_t *gobj)
     SF_NDA_ORIGIN.vy = -SF_NDA_ORIGIN.vy;
     if (npc != 0 && (*(uint32_t *)(npc + 32) & 0x200)) {
         if ((*(int16_t **)(gobj + 24))[4] > 0 && *(int16_t *)(gobj + 2) != SF_NDA_TASER) {
-            sub_8005DE18(gobj);
+            NPCIQEveryFrame(gobj);
             sub_80062220(gobj);
             if (*(int16_t *)(gobj + 2) != 666
                 && gameObjectsModelInfo[gameObjectsInfo[*(int16_t *)(gobj + 2)].definition_00].class_00 == 92) {
-                sub_80066F90(gobj);
+                NPCUpdateUseMsgRange(gobj);
             }
         }
         if (*(uint32_t *)(npc + 32) & 4) {
@@ -5700,9 +5700,9 @@ void LOSOverride(int32_t * vector)
 
 
 /* SF1 unit: claude_main_r8 part 2 of 2 */
-/* 0x80062BC0: sub_80062BC0 (counterpart of the prototype SIPHON.MAP NPCLosUpdateOtherStuff, npc.c; inventory name kept). Per-object NPC update: copies the player position to pcPos; for the player refreshes the fogged-out visibility and activation distances (level 3, 7 and 10 overrides), counts active NPCs, runs the generators outside level 9 and clears the strafe target when it died or stopped attacking; for an NPC copies its position to SfNpcViewOrigin and, while alive, measures the path-point and player distances, updates the view-cone bit (cleared while the player is invisible) and runs NPCIQ, otherwise contacts the living and drops its pickups when the player comes within 160 (or when its collision flag 0x100000 is set), stopping its sound loop; then TargetCalcProb, the attention refresh for aware NPCs, TargetSetThreatLevel and the level alert generator delay. The drop is written as nested tests with the drop code in both arms (the compiler cross-jumps the shared tail). Started from a Copilot draft (sol-local round203) with names fixed; reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching; host builds keep their existing stand-in, if any. */
+/* 0x80062BC0: NPCLosUpdateOtherStuff (counterpart of the prototype SIPHON.MAP NPCLosUpdateOtherStuff, npc.c; inventory name kept). Per-object NPC update: copies the player position to pcPos; for the player refreshes the fogged-out visibility and activation distances (level 3, 7 and 10 overrides), counts active NPCs, runs the generators outside level 9 and clears the strafe target when it died or stopped attacking; for an NPC copies its position to SfNpcViewOrigin and, while alive, measures the path-point and player distances, updates the view-cone bit (cleared while the player is invisible) and runs NPCIQ, otherwise contacts the living and drops its pickups when the player comes within 160 (or when its collision flag 0x100000 is set), stopping its sound loop; then TargetCalcProb, the attention refresh for aware NPCs, TargetSetThreatLevel and the level alert generator delay. The drop is written as nested tests with the drop code in both arms (the compiler cross-jumps the shared tail). Started from a Copilot draft (sol-local round203) with names fixed; reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching; host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-void sub_80062BC0(int32_t index)
+void NPCLosUpdateOtherStuff(int32_t index)
 {
     typedef struct { int32_t x, y, z, pad; } Vector;
     typedef struct { uint8_t reserved[8]; int16_t health; } Health;
@@ -5764,7 +5764,7 @@ void sub_80062BC0(int32_t index)
     extern int32_t NPCViewConeCheck(Actor *);
     extern void NPCIQ(Actor *);
     extern void NPCDropPickupStuff(int16_t);
-    extern void sub_8006C328(uint8_t);
+    extern void SysSoundStopXAInRange(uint8_t);
     extern void TargetCalcProb(int32_t);
     extern void TargetSetThreatLevel(int32_t);
 
@@ -5837,14 +5837,14 @@ void sub_80062BC0(int32_t index)
                 if (distance < 160) {
                 NPCDropPickupStuff(npc->id);
                 if ((int32_t)npc->brain->flags < 0) {
-                    sub_8006C328(brain->sound);
+                    SysSoundStopXAInRange(brain->sound);
                     npc->brain->flags &= 0x7fffffffu;
                 }
                 }
             } else if (npc->transform->flags & 0x100000) {
                 NPCDropPickupStuff(npc->id);
                 if ((int32_t)npc->brain->flags < 0) {
-                    sub_8006C328(brain->sound);
+                    SysSoundStopXAInRange(brain->sound);
                     npc->brain->flags &= 0x7fffffffu;
                 }
             }
@@ -5931,7 +5931,7 @@ void NPCInitSlot(void *objArg, int32_t slot)
     extern int32_t SfNpcSlotTimers[];
     extern uint8_t niSlotFlags[] __asm__("SfBytes_8011678C");
     extern SfNiPoint *niPath __asm__("pathInfo");
-    extern void niTargetInit(void *obj, SfNiTarget *target, int32_t a, int32_t b) __asm__("sub_80032784");
+    extern void niTargetInit(void *obj, SfNiTarget *target, int32_t a, int32_t b) __asm__("TargetInitGobj");
     extern void niMoveInit(void *obj, int32_t a, int32_t b, int32_t c, int32_t d) __asm__("MovementGobjInit");
     extern void niMoveInitCas(void *obj, int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f) __asm__("MovementGobjInitCAS");
     extern void niPhysicsInit(void *obj, int32_t a, int32_t b) __asm__("PhysicsGobjBasicInit");
@@ -6203,7 +6203,7 @@ registerActor:
 #pragma warning(disable: 4244) /* narrowing stores mirror the original byte and halfword writes */
 #endif
 
-/* 0x80065FA0: NPCDeactivate (prototype SIPHON.MAP name, npc.c; FORCED match, see the FORCED: comment at the hostage test; the existing external binding becomes this definition). Takes an active NPC out of play: clears the pop-remove id (retail also records the generator id and tick), drops it from the radar, and for generated NPCs (id >= SfHalf_801168C4) clears the object word at +0x2C and, while alive, re-arms its generator (enables a stopped one or marks it pending) and bumps the generator population; when the linked object is a class-28 (hostage) model and the NPC is dead calls sub_8008D6E8; then the prototype sequence (display cache off, movement, weapon drop, collision boxes, LOS, NPC list, fire hide, dead-body flag, hostage deactivation), the cop deactivate callback (retail drops the prototype type test), clears target bit 0, drops the player target lock and the strafe/flee ids, and returns NPCGetNumActive(). FORCED (shaping_local): the hostage test reads the 0/1 flag through an (int16_t) cast that only steers codegen (gives the retail move; best natural form 119/258). The second link lookup uses its own block-scope link variable (reusing ref shifts the registers). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/npc.c, used with the author's permission) as orientation; Copilot draft round153-npc-deactivate.c compared. PS1-only: the body builds only for PS1 matching; host builds keep their existing binding. */
+/* 0x80065FA0: NPCDeactivate (prototype SIPHON.MAP name, npc.c; FORCED match, see the FORCED: comment at the hostage test; the existing external binding becomes this definition). Takes an active NPC out of play: clears the pop-remove id (retail also records the generator id and tick), drops it from the radar, and for generated NPCs (id >= SfHalf_801168C4) clears the object word at +0x2C and, while alive, re-arms its generator (enables a stopped one or marks it pending) and bumps the generator population; when the linked object is a class-28 (hostage) model and the NPC is dead calls KeyDroppedByNPC; then the prototype sequence (display cache off, movement, weapon drop, collision boxes, LOS, NPC list, fire hide, dead-body flag, hostage deactivation), the cop deactivate callback (retail drops the prototype type test), clears target bit 0, drops the player target lock and the strafe/flee ids, and returns NPCGetNumActive(). FORCED (shaping_local): the hostage test reads the 0/1 flag through an (int16_t) cast that only steers codegen (gives the retail move; best natural form 119/258). The second link lookup uses its own block-scope link variable (reusing ref shifts the registers). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/npc.c, used with the author's permission) as orientation; Copilot draft round153-npc-deactivate.c compared. PS1-only: the body builds only for PS1 matching; host builds keep their existing binding. */
 #ifdef SF_PS1_MATCHING
 int32_t NPCDeactivate(int32_t id)
 {
@@ -6238,7 +6238,7 @@ int32_t NPCDeactivate(int32_t id)
     extern int32_t gNpcAllOnRadarFlag;
     extern void InterfaceRemoveNPC(int32_t id);
     extern uint32_t NPCEnableGenerator(uint32_t index);
-    extern void sub_8008D6E8(SfNdGobj *obj);
+    extern void KeyDroppedByNPC(SfNdGobj *obj);
     extern void EGSDisplayHMDCache_(void *anim, int32_t on) __asm__("EGSDisplayHMDCache");
     extern void MovementRemoveGobj_(SfNdGobj *obj) __asm__("MovementRemoveGobj");
     extern void WeaponDrop_(SfNdGobj *obj, int32_t mode) __asm__("WeaponDrop");
@@ -6290,7 +6290,7 @@ int32_t NPCDeactivate(int32_t id)
             }
             /* FORCED: (shaping_local) the (int16_t) cast on the 0/1 hostage flag only steers codegen: it gives the retail sltiu $5 + move $2,$5 test (int16_t/uint8_t/char/uint16_t declarations, if-assigned and ternary forms and an int16_t inline helper all give 116/259 or worse; plain int32_t gives 119/258). */
             if ((int16_t)hostage && obj->healthInfo->health <= 0) {
-                sub_8008D6E8(obj);
+                KeyDroppedByNPC(obj);
             }
             EGSDisplayHMDCache_(obj->anim, 0);
             MovementRemoveGobj_(obj);
@@ -6455,7 +6455,7 @@ void NPCRestore(int32_t id, uint8_t resumeMode, int32_t savedFlags, uint8_t path
 
 /* SF1 unit: demo_map_matches part 257 of 270 */
 #ifdef SF_PS1_MATCHING
-int32_t sub_80066768(int32_t id)
+int32_t NPCAllocSlot(int32_t id)
 {
     typedef struct { uint8_t bytes[216]; } NpcTargetSlot;
     typedef struct { uint8_t bytes[424]; } NpcMoveSlot;
@@ -6492,7 +6492,7 @@ int32_t sub_80066768(int32_t id)
 #endif
 
 #ifdef SF_PS1_MATCHING
-void sub_8006682C(int32_t id, int32_t slot)
+void NPCFreeSlot(int32_t id, int32_t slot)
 {
     extern int32_t npcList[];
 
@@ -6521,9 +6521,9 @@ void sub_80066848(int16_t id)
 }
 #endif
 
-/* 0x80066934: sub_80066934 (authored name; no symbol between NPCCopDeactivateWashingtonCallback and NPCHazmatStart in the demo SIPHON.MAP, so likely an unnamed static). Reactivates a game object: clears bit 2 of flags byte 23, calls GSActivateGameObject(object, *gCamera, 0) and then sets bit 0. A new function start split from the 364-byte inventory entry at 0x80066848. Reconstructed from the US retail executable. */
+/* 0x80066934: NPCActivateGobj (authored name; no symbol between NPCCopDeactivateWashingtonCallback and NPCHazmatStart in the demo SIPHON.MAP, so likely an unnamed static). Reactivates a game object: clears bit 2 of flags byte 23, calls GSActivateGameObject(object, *gCamera, 0) and then sets bit 0. A new function start split from the 364-byte inventory entry at 0x80066848. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-void sub_80066934(int32_t id)
+void NPCActivateGobj(int32_t id)
 {
     typedef struct SfNhsObj { uint8_t pad00[35]; uint8_t flags23; } SfNhsObj;
     typedef struct SfNhsInfo { uint8_t pad00[52]; SfNhsObj *runtime; uint8_t pad38[20]; } SfNhsInfo;
@@ -6550,9 +6550,9 @@ void sub_800669B4(int32_t id)
 }
 #endif
 
-/* 0x800669F4: sub_800669F4 (authored name already used by existing callers; counterpart is an unnamed static in the prototype (UnfilteredSyphon npc.c func_80065F5C)). Stops a hazmat NPC (sub_800669B4) and, if it still has health, destroys it immediately (DamageDestroyImmediately). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x800669F4: NPCHazmatStopAndDestroy (authored name already used by existing callers; counterpart is an unnamed static in the prototype (UnfilteredSyphon npc.c func_80065F5C)). Stops a hazmat NPC (sub_800669B4) and, if it still has health, destroys it immediately (DamageDestroyImmediately). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_800669F4(int32_t id, int32_t by)
+void NPCHazmatStopAndDestroy(int32_t id, int32_t by)
 {
     typedef struct SfHzHealth {
         uint8_t opaque00[8];
@@ -6616,7 +6616,7 @@ void NPCCopKilledWashington(int16_t id, int16_t by, int32_t ref, int32_t objecti
 #define gLevelInnocentsKilled SfNpcInnocentKills
 #endif
     extern uint32_t gameObjectsModelInfoWords[];
-    extern void sub_800669F4(int16_t id, int16_t by);
+    extern void NPCHazmatStopAndDestroy(int16_t id, int16_t by);
     extern int32_t SysSoundIsXAPlaying(void);
     extern void SysStopXA(void);
     extern void sub_80017970(int16_t objective, int32_t message, int32_t mode);
@@ -6631,7 +6631,7 @@ void NPCCopKilledWashington(int16_t id, int16_t by, int32_t ref, int32_t objecti
                 if (ref != -1) {
                     if (!(((uint8_t *)(uintptr_t)*(uint32_t *)((uint8_t *)&gameObjectsInfo[ref] + 52))[1] & 0x80) && ref != 666
                         && *(int16_t *)((uint8_t *)(uintptr_t)gameObjectsModelInfoWords[0] + gameObjectsInfo[ref].definition_00 * 20) == 46) {
-                        sub_800669F4(id, by);
+                        NPCHazmatStopAndDestroy(id, by);
                         if (gObjectives != 0)
                             gObjectives[5] |= 1 << objective2;
                     }
@@ -6647,16 +6647,16 @@ void NPCCopKilledWashington(int16_t id, int16_t by, int32_t ref, int32_t objecti
             && (gObjectives == 0 || !(gObjectives[5] & (1 << objective2)))) {
             if ((uint8_t)SysSoundIsXAPlaying())
                 SysStopXA();
-            sub_800669F4(id, by);
+            NPCHazmatStopAndDestroy(id, by);
             sub_80017970(objective2, 100, 1);
         }
     }
 }
 
 /* SF1 unit: demo_map_matches part 123 of 270 */
-/* 0x80066D74: sub_80066D74 (address-order counterpart of NPCDamagedByPC in the prototype and demo SIPHON.MAP files (demo 0x80067B78); kept under its existing caller name, and extended in retail). Handles an NPC being damaged by the player: unless on level 14, for an NPC with flag 1 it sets the hit-non-target flag for model classes other than 53/76/92 and, for class 53, either flags its death or plays one of the 342/346 XA pain lines with a random pitch; finally raises the NPC's awareness (NPCSetAwarenessLevel). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80066D74: NPCDamagedByPC (address-order counterpart of NPCDamagedByPC in the prototype and demo SIPHON.MAP files (demo 0x80067B78); kept under its existing caller name, and extended in retail). Handles an NPC being damaged by the player: unless on level 14, for an NPC with flag 1 it sets the hit-non-target flag for model classes other than 53/76/92 and, for class 53, either flags its death or plays one of the 342/346 XA pain lines with a random pitch; finally raises the NPC's awareness (NPCSetAwarenessLevel). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_80066D74(int32_t id)
+void NPCDamagedByPC(int32_t id)
 {
     typedef struct SfNdHealth {
         uint8_t opaque00[8];
@@ -6723,9 +6723,9 @@ int32_t NPCGetCamera(int32_t id)
 
 
 /* SF1 unit: demo_map_matches part 203 of 270 */
-/* 0x80066F90: sub_80066F90 (authored name; the prototype counterpart func_800664F8 (npc.c) is unnamed in the prototype SIPHON.MAP). NPC use-message proximity update: for an NPC with a use message, compares the fuzzy distance to the player with the message range, adds or removes the pickup use message, toggles the in-range flag bit and posts the entered, exited or other callback message. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80066F90: NPCUpdateUseMsgRange (authored name; the prototype counterpart func_800664F8 (npc.c) is unnamed in the prototype SIPHON.MAP). NPC use-message proximity update: for an NPC with a use message, compares the fuzzy distance to the player with the message range, adds or removes the pickup use message, toggles the in-range flag bit and posts the entered, exited or other callback message. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_80066F90(void *arg)
+void NPCUpdateUseMsgRange(void *arg)
 {
     typedef struct SfNpVec { int32_t x, y, z, pad; } SfNpVec;
     typedef struct SfNpFrame { uint8_t pad00[20]; int32_t x, y, z; } SfNpFrame;

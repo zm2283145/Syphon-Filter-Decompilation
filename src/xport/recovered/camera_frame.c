@@ -16,7 +16,7 @@ void sf_CameraSetLeadFrame(uint32 camera, uint32 frame, uint32 offset)
             *SF_DRAFT_PTR(uint32, camera + 0x114u) = z;
             *SF_DRAFT_PTR(uint32, camera + 0x118u) = fourth;
         }
-        sf_sub_80019D60(camera);
+        sf_CameraUpdateLeadPosition(camera);
         *SF_DRAFT_PTR(uint32, camera + 0xacu) = 0;
         *SF_DRAFT_PTR(uint32, camera + 0xb0u) = 0;
         *SF_DRAFT_PTR(uint32, camera + 0xb4u) = 0;
@@ -47,7 +47,7 @@ void sf_CameraSetWatchFrame(uint32 camera, uint32 frame, uint32 offset)
             *SF_DRAFT_PTR(uint32, camera + 0x1a0u) = z;
             *SF_DRAFT_PTR(uint32, camera + 0x1a4u) = fourth;
         }
-        sf_sub_80019DBC(camera);
+        sf_CameraUpdateWatchPosition(camera);
         *SF_DRAFT_PTR(uint32, camera + 0x138u) = 0;
         *SF_DRAFT_PTR(uint32, camera + 0x13cu) = 0;
         *SF_DRAFT_PTR(uint32, camera + 0x140u) = 0;
@@ -63,7 +63,7 @@ void sf_CameraSetWatchFrame(uint32 camera, uint32 frame, uint32 offset)
     }
 }
 
-void sf_sub_80019D60(uint32 camera)
+void sf_CameraUpdateLeadPosition(uint32 camera)
 {
     uint32 position[4];
     FUNCTION_MARKER(0x80019D60u, "SCUS_942.40");
@@ -72,14 +72,14 @@ void sf_sub_80019D60(uint32 camera)
 #ifdef SF_PROTOTYPE_19981111
         sf_EGSFrameTransformPoint((sint32)(camera + 0x10cu), *SF_DRAFT_PTR(uint32, camera + 0x98u), 0u, temporary);
 #else
-        sf_sub_80019B94((sint32)(camera + 0x10cu), (sint32)*SF_DRAFT_PTR(uint32, camera + 0x98u), temporary);
+        sf_CameraTransformPointLevel((sint32)(camera + 0x10cu), (sint32)*SF_DRAFT_PTR(uint32, camera + 0x98u), temporary);
 #endif
-        sf_sub_80019A3C(camera + 0x9cu, temporary, 1);
+        sf_CameraUpdatePositionState(camera + 0x9cu, temporary, 1);
         sf_EGSFrameGetOrientation(*SF_DRAFT_PTR(uint32, camera + 0x98u), 0u, camera + 0xfcu);
     }
 }
 
-void sf_sub_80019DBC(uint32 camera)
+void sf_CameraUpdateWatchPosition(uint32 camera)
 {
     uint32 position[4];
     FUNCTION_MARKER(0x80019DBCu, "SCUS_942.40");
@@ -88,9 +88,9 @@ void sf_sub_80019DBC(uint32 camera)
 #ifdef SF_PROTOTYPE_19981111
         sf_EGSFrameTransformPoint((sint32)(camera + 0x198u), *SF_DRAFT_PTR(uint32, camera + 0x124u), 0u, temporary);
 #else
-        sf_sub_80019B94((sint32)(camera + 0x198u), (sint32)*SF_DRAFT_PTR(uint32, camera + 0x124u), temporary);
+        sf_CameraTransformPointLevel((sint32)(camera + 0x198u), (sint32)*SF_DRAFT_PTR(uint32, camera + 0x124u), temporary);
 #endif
-        sf_sub_80019A3C(camera + 0x128u, temporary, 1);
+        sf_CameraUpdatePositionState(camera + 0x128u, temporary, 1);
         sf_EGSFrameGetOrientation(*SF_DRAFT_PTR(uint32, camera + 0x124u), 0u, camera + 0x188u);
     }
 }

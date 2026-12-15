@@ -16,7 +16,7 @@ void sf_CatacombPostDoorMessages(sint32 mode)
     } else {
         if (sf_catacomb_objectives_8011699C) {
             if (!(sf_catacomb_objectives_8011699C->flags_18 & 1))
-                sub_80017ED8(0, -1);
+                LevelObjectiveAdd(0, -1);
             sf_catacomb_objectives_8011699C->completed_10 |= 1;
             if (sf_catacomb_objectives_8011699C) {
                 sf_catacomb_objectives_8011699C->flags_18 |= 2;

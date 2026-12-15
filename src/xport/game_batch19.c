@@ -31,12 +31,12 @@ void sf_draft_missing_gte_800D2168_7(sint32 input1, sint32 input2, sint32 input3
 void sf_draft_missing_gte_800D2168_8(sint32 input1, sint32 input2);
 void sf_draft_missing_gte_800D2168_9(sint32 *output1, sint32 *output2, sint32 *output3, sint32 input4, sint32 input5);
 /* TODO Resolve external dependency signatures */
-uint32 sub_80087E74();
+uint32 CollisionGobjAddFakeFace();
 sint32 sub_800FDF94(uint32 header, sint16 bank, uint32 spu_base);
 sint32 sub_800FE3E4(uint32 source, uint16 bank);
 sint32 sub_800FE594(uint32 source, uint32 bytes, sint16 bank);
 
-void sub_80088770(sint32 a1)
+void FriendlyGobjSnapToFloor(sint32 a1)
 {
     uint32 entity = (uint32)a1;
     uint32 body, state, flags, geometry, contact_polygon, auxiliary, route;
@@ -69,7 +69,7 @@ void sub_80088770(sint32 a1)
         if (flags & 0x100000u)
             w_u32(body + 404u, flags & ~0x80000u);
     }
-    sub_8008836C(a1, sf_draft_guest_address(&contact_flag), sf_draft_guest_address(&contact_polygon), sf_draft_guest_address(&auxiliary), sf_draft_guest_address(&distance));
+    FriendlyGobjProbeFloor(a1, sf_draft_guest_address(&contact_flag), sf_draft_guest_address(&contact_polygon), sf_draft_guest_address(&auxiliary), sf_draft_guest_address(&distance));
     body = r_u32(entity + 12u);
     state = r_u32(body + 416u);
     w_u32(state + 60u, contact_polygon);
@@ -146,7 +146,7 @@ void sub_80088770(sint32 a1)
 
 /* sub_8006B2D4 moved unchanged to s/sound.c; direct compiled assertion path. */
 
-sint32 sub_80087208(uint32 a1)
+sint32 TextRevealString(uint32 a1)
 {
     FUNCTION_MARKER(0x80087208u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -679,7 +679,7 @@ sint32 sub_8008012C(sint32 a1, sint32 a2, uint32 a3)
     return (sint32)allocated;
 }
 
-sint32 sub_8001A924(uint32 a1)
+sint32 CameraSpringStepXZ(uint32 a1)
 {
     FUNCTION_MARKER(0x8001A924u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -746,7 +746,7 @@ sint32 sub_8001A924(uint32 a1)
             motion.v31 = a1_view[24];
             motion.v32 = a1_view[25];
             motion.v33 = a1_view[26];
-            sub_8001A7AC(sf_draft_guest_address(&motion.v27));
+            CameraSpringStepScalar(sf_draft_guest_address(&motion.v27));
             v24 = sf_EGSMathFIXMul((normalized.v22[0]), motion.v28);
             v25 = normalized.v22[1];
             v26 = sf_EGSMathFIXMul(normalized.v23, motion.v28);
@@ -956,7 +956,7 @@ sint32 sf_CameraInit(uint32 a1, uint32 a2, uint32 a3, uint32 a4, sint32 a9, sint
 
 /* sf_WeaponGetTip moved to s/weapon.c. */
 
-sint32 sub_8008A0AC(sint32 a1, sint32 a2, uint32 a3)
+sint32 FriendlyGobjAddEdgeWalls(sint32 a1, sint32 a2, uint32 a3)
 {
     FUNCTION_MARKER(0x8008A0ACu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -1003,7 +1003,7 @@ sint32 sub_8008A0AC(sint32 a1, sint32 a2, uint32 a3)
     int v45;
     int v46;
 
-    result = (uint8)sub_800356CC(a1);
+    result = (uint8)JoystickGobjShouldCollideWithEdges(a1);
     v7 = 0;
     if (result)
     {
@@ -1076,7 +1076,7 @@ sint32 sub_8008A0AC(sint32 a1, sint32 a2, uint32 a3)
                 v29 = -v40;
                 v31 = -v42;
                 v30 = -v41;
-                sub_80087E74(a1, v21, 0);
+                CollisionGobjAddFakeFace(a1, v21, 0);
                 result = v7 < v8;
             } while (v7 < v8);
         }
@@ -1200,7 +1200,7 @@ uint32 sub_80093540(void)
     return 0;
 }
 
-uint32 sub_800BED9C(uint32 a1, sint32 a2, sint32 a3)
+uint32 SoundRegisterVABPartly(uint32 a1, sint32 a2, sint32 a3)
 {
     FUNCTION_MARKER(0x800BED9Cu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -1346,7 +1346,7 @@ uint32 sub_800BED9C(uint32 a1, sint32 a2, sint32 a3)
     return sf_draft_guest_address(result);
 }
 
-sint32 sub_8006DDEC(sint32 a1, uint32 a2)
+sint32 CollisionGobjSetHandDetector(sint32 a1, uint32 a2)
 {
     FUNCTION_MARKER(0x8006DDECu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */

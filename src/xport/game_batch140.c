@@ -14,7 +14,7 @@ sint32 sub_8014EE38(uint32 record, sint32 kind)
     w_u8(record, flags & 0x16u);
     w_u8(record, kind == 5 ? (flags & 0x16u) | 0x10u : flags & 6u);
     w_u8(record + 32u, r_u8(record + 32u) | 0x80u);
-    sub_80032784((sint32)record, (sint32)0x8012C8B0u, 0, 0u);
+    TargetInitGobj((sint32)record, (sint32)0x8012C8B0u, 0, 0u);
     w_u32(record + 16u, 0u);
     return sub_8014EB54(record);
 }

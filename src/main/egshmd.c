@@ -119,7 +119,7 @@ int32_t sub_800D0028(uint8_t *object)
  * Retail restores sp at 0x800D0B7C; the other two DoSortHMD arms jump to the nop at 0x800D0B80.
  * The point-source slot at +8 holds the object pointer used for the self comparison. */
 #ifdef SF_PS1_MATCHING
-void sub_800D0058(SfHmdCamera *camera, SfHmdList *list, int otIndex)
+void SortHMDs(SfHmdCamera *camera, SfHmdList *list, int otIndex)
 {
     extern uint32_t sfH_gTerrainFog __asm__("gTerrainFog");
     extern int32_t gFogFlag;

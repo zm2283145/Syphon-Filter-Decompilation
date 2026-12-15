@@ -45,7 +45,7 @@ def test_interface_original_contract(request,sandbox,psx_globals,build_name,impl
     library.sf_test_interface_errors.argtypes=[]
     library.sf_test_interface_errors.restype=ctypes.c_uint32
     native_addresses=[library.sf_test_interface_global(i) for i in range(4)]
-    function=getattr(library,'sub_80040328' if implementation=='native_layout' else 'sf_sub_80040328')
+    function=getattr(library,'InterfaceBuildWeaponStrip' if implementation=='native_layout' else 'sf_InterfaceBuildWeaponStrip')
     function.argtypes=[ctypes.c_uint32]
     function.restype=None if implementation=='native_layout' else ctypes.c_uint32
     dispatcher=library.sf_recovered_callbacks

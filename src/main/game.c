@@ -33,7 +33,7 @@ void GameSysTableHook(void)
    shape with already matched routines of the same engine (see tools/sweep_clone.py). */
 
 /* 0x80016B14: same instruction shape as Syphon Filter 2 (SCUS-94451) FuzzyXZDistancePoint2Point at 0x800113B4. Retail name unknown. */
-int sub_80016B14(int *left, int *right)
+int GameFuzzyXZDistancePoint2Point(int *left, int *right)
 {
     int x = left[0] - right[0];
     int z;
@@ -61,9 +61,9 @@ int sub_80016B14(int *left, int *right)
 
 
 /* SF1 unit: demo_map_matches part 127 of 270 */
-/* 0x80016B98: sub_80016B98 (authored name; counterpart is an unnamed static in the prototype (UnfilteredSyphon game.c func_80016690)). Re-activates the level terrain on the scratchpad stack (TerrainUpdateActivation), services stream requests and posts level message 17. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80016B98: GameReactivateTerrain (authored name; counterpart is an unnamed static in the prototype (UnfilteredSyphon game.c func_80016690)). Re-activates the level terrain on the scratchpad stack (TerrainUpdateActivation), services stream requests and posts level message 17. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_80016B98(void)
+void GameReactivateTerrain(void)
 {
     SF_SPAD_STACK_ENTER();
     TerrainUpdateActivation(0);
@@ -90,7 +90,7 @@ void GameSysEOL(void)
     extern SfEolPlayer *sfEolPlayer __asm__("gObjPlayer");
     extern int32_t SfWord_801169CC;
     extern int32_t SfWord_80116A0C;
-    extern void sub_80014D24(int32_t level);
+    extern void SysChangeLevel(int32_t level);
     extern void sub_80092590(void);
     extern void InterfaceForceOff(void);
     extern void EGSDisplayStopLevel(void);
@@ -103,7 +103,7 @@ void GameSysEOL(void)
             sfEolPlayer->health->armor = SfWord_80116A0C;
         }
         sfEolLevel[0]++;
-        sub_80014D24(sfEolLevel[0]);
+        SysChangeLevel(sfEolLevel[0]);
         sub_80092590();
         SysSaveScreen();
         return;
@@ -154,9 +154,9 @@ void GameSysRequestMove(uint32_t gobj)
 
 
 /* SF1 unit: demo_map_matches part 80 of 270 */
-/* 0x80016DA0: sub_80016DA0 (authored name; counterpart unnamed in both MAPs). Moves a frame to an object's start position plus its extra offset: returns at once when the extra record is missing or its offset is zero, otherwise copies the position, negates y, adds the offset and applies it with EGSFrameSetPosition. Reconstructed from the US retail executable. */
+/* 0x80016DA0: GameObjectApplyStartOffset (authored name; counterpart unnamed in both MAPs). Moves a frame to an object's start position plus its extra offset: returns at once when the extra record is missing or its offset is zero, otherwise copies the position, negates y, adds the offset and applies it with EGSFrameSetPosition. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-void sub_80016DA0(void *arg)
+void GameObjectApplyStartOffset(void *arg)
 {
     typedef struct Vec {
         int32_t x;

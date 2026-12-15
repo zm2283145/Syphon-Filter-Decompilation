@@ -75,9 +75,9 @@ void sf_native_cd_printf_text(uint32 format_address);
 void sf_native_cd_printf_error(uint32 format_address, uint32 command_name_address, uint32 status, uint32 code);
 void sf_native_cd_printf_interrupt(uint32 format_address, uint32 interrupt);
 sint32 CdInit(void);
-uint32 sub_80014FF8();
+uint32 SysExecute();
 uint32 sub_80015364(uint32 a1, uint32 a2, sint32 a3, sint32 a4, sint32 a9, sint32 a10, sint32 a11, sint32 a12);
-uint32 sub_80015DC8();
+uint32 SysMovieTransitionTick();
 void sub_80016020(uint32 a1);
 void sub_80016094(void);
 uint32 sub_80016160();
@@ -91,7 +91,7 @@ uint32 sub_800489EC();
 uint32 sub_800489F8(sint32 a1);
 sint32 sub_80048A70(sint32 a1);
 uint32 sub_80080930(uint8 a1);
-uint32 sub_80082724();
+uint32 StreamSynchronous();
 uint32 sub_8008294C(unsigned __int8 a1);
 uint32 sub_80082DE0();
 void sf_UnpauseTerrainStream(void);
@@ -101,7 +101,7 @@ uint32 sub_80086830();
 uint32 sub_80086E44(unsigned __int16 a1, sint8 a2, sint8 a3, sint8 a4);
 uint32 sub_80086EA0(uint32 a1, uint32 a2);
 uint32 sub_80093540();
-uint32 sub_800C973C(uint32 a1, sint32 a2);
+uint32 EGSDisplaySort(uint32 a1, sint32 a2);
 uint32 sf_EGSDisplayMalloc(sint32 a1);
 uint32 sub_800CCB40();
 uint32 sf_EGSDisplayNoSort();
@@ -169,7 +169,7 @@ initialize:
                 break;
             case 0u:
             case 5u:
-                sub_80014FF8();
+                SysExecute();
                 {
                     uint32 count = r_u32(0x801163B4u);
                     uint32 object = r_u32(SF_ADDR_gObjPlayer);
@@ -189,7 +189,7 @@ initialize:
                     else
                     {
                         w_u32(SF_ADDR_gSystemState, 0u);
-                        sub_80082724();
+                        StreamSynchronous();
                         w_u32(SF_ADDR_gSystemState, phase);
                     }
                 }
@@ -248,7 +248,7 @@ initialize:
                 sub_80048A70(r_u32(SF_ADDR_gObjPlayer));
                 w_u16(0x8012D97Au, r_u16(0x8012D97Au) & 0xFFFEu);
                 sub_8008294C(0u);
-                sub_80015DC8();
+                SysMovieTransitionTick();
                 break;
             default:
                 break;
@@ -274,7 +274,7 @@ initialize:
             uint32 wait = 0x7FFFFFFFu;
             if (ready == 0u)
                 wait = r_u32(SF_ADDR_gExeTick);
-            sub_800C973C(ready == 0u, wait);
+            EGSDisplaySort(ready == 0u, wait);
         }
         else
         {

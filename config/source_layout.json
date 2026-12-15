@@ -19,7 +19,7 @@
   ],
   "function_attributions": [
     {
-      "guest_name": "sf_sub_80040328",
+      "guest_name": "sf_InterfaceBuildWeaponStrip",
       "original_function_name": null,
       "prototype_address": "0x8004072C",
       "retail_address": "0x80040328",
@@ -47,14 +47,14 @@
         "source_line": 2847
       },
       "current_guest": {
-        "identifier": "sf_sub_80040328",
+        "identifier": "sf_InterfaceBuildWeaponStrip",
         "sf_prefixed_adapter_exists": true,
         "definitions": [
           {
             "path": "src/xport/s/intrface.c",
             "line": 8,
             "status": "authored native/guest/dispatch reconstruction",
-            "declaration": "sint32 sf_sub_80040328(uint32 weapon)"
+            "declaration": "sint32 sf_InterfaceBuildWeaponStrip(uint32 weapon)"
           }
         ],
         "fallback_macros": []
@@ -62,7 +62,7 @@
       "implementation_verification": "native, guest32 and production dispatch against original instructions under explicit dependency contracts",
       "matching_verification": "exact retail PS1 C and compiler-generated filename data; exact prototype C without filename data",
       "count_toward_matching": true,
-      "previous_guest_name": "sub_80040328",
+      "previous_guest_name": "InterfaceBuildWeaponStrip",
       "original_name_status": "unknown",
       "prototype_identity_evidence": "Paired original code and ABI; original name unavailable",
       "reconstruction_batch": "config/reconstruction_batch15.json"
@@ -493,7 +493,7 @@
       "original_name_status": "unknown"
     },
     {
-      "guest_name": "sub_80032784",
+      "guest_name": "TargetInitGobj",
       "original_function_name": null,
       "retail_address": "0x80032784",
       "source_path": "s/target.c",
@@ -522,8 +522,8 @@
           {
             "path": "src/xport/s/target.c",
             "previous_path": "src/xport/game_batch26.c",
-            "body_sha256": "087bd82557a6de8aa599892fccd29e864d3b7dc5b2b9a7d3ad22b2f9aea6772e",
-            "current_body_sha256": "087bd82557a6de8aa599892fccd29e864d3b7dc5b2b9a7d3ad22b2f9aea6772e"
+            "body_sha256": "2ed1265997627a02df6dcdaafa8a1dad1bf44e2303fc2f4b5285ede3a9894473",
+            "current_body_sha256": "2ed1265997627a02df6dcdaafa8a1dad1bf44e2303fc2f4b5285ede3a9894473"
           }
         ]
       },
@@ -661,7 +661,7 @@
             "path": "src/xport/s/sound.c",
             "previous_path": "src/xport/game_batch19.c",
             "body_sha256": "9f4d473cdb6c51917485e8b84660281fa5e4fdd6a99d70708bc79fe44d84c12d",
-            "current_body_sha256": "72783f1d5589ff8b594731649b8f4ce46a5f5baddcdcddbb609d8270fee01223"
+            "current_body_sha256": "f133321fcf6d6b84d744e5f5af0f176b61a196086192ee6008f3179c21821eab"
           }
         ]
       },
@@ -900,8 +900,8 @@
           {
             "path": "src/xport/s/text.c",
             "previous_path": "src/xport/game_native_untranslated.c",
-            "body_sha256": "1f60316f593340a1e8208a01f4502c4b47a5ea9ad60aa15e713bff9d3f3fd216",
-            "current_body_sha256": "1f60316f593340a1e8208a01f4502c4b47a5ea9ad60aa15e713bff9d3f3fd216"
+            "body_sha256": "46b7032a774843511ca4b7ca83ea4053525c95def45d0ecd685c7ce019374574",
+            "current_body_sha256": "46b7032a774843511ca4b7ca83ea4053525c95def45d0ecd685c7ce019374574"
           }
         ]
       },
@@ -1009,7 +1009,7 @@
       "original_name_status": "unknown"
     },
     {
-      "guest_name": "sub_800DEC7C",
+      "guest_name": "EGSFileOpenFog",
       "original_function_name": null,
       "retail_address": "0x800dec7c",
       "source_path": "s/egsfile.c",
@@ -1039,7 +1039,7 @@
             "path": "src/xport/s/egsfile.c",
             "previous_path": "src/xport/game_batch31.c",
             "body_sha256": "7b33dd0dc68d13eff4fa9de0146b88e1ba3df100d25eba7e17eaefd6e09e2fd6",
-            "current_body_sha256": "20c2b14e28dde228c5aa920e897112a88ab7c86f669fa3863f2c622735e44b94"
+            "current_body_sha256": "4a2bba40783141129efd5125c0dddd315ca66aea0cc21bcaf2c65cd14e711167"
           }
         ]
       },

@@ -703,9 +703,9 @@ sint32 sub_8006FED0(sint32 a1)
                     v98 = (sint32)((uint32)route_start[1] + (uint32)v102);
                 }
                 w_u32((r_u32(((uint32)a1 + 12)) + 300), (uint32)(v98));
-                sub_8006F8C0(a1);
+                CollisionGobjClassifyLanding(a1);
                 sub_8006FB70(a1, v164);
-                return sub_8006FC48(a1);
+                return CollisionGobjApplyBounce(a1);
             }
         }
     }
@@ -904,7 +904,7 @@ sint32 sub_800C4B1C(sint16 a1, sint32 a2, sint32 a3)
                 }
                 *SF_DRAFT_PTR(_WORD, (v3 + 1976)) = 0;
                 sf_SsSepStop(a1, (__int16)a2);
-                sub_800C34C0(*SF_DRAFT_PTR(_WORD, (v46 + 1972)), *SF_DRAFT_PTR(_WORD, (v46 + 1974)), sf_draft_guest_address(&v71), sf_draft_guest_address((uint16 *)&v71 + 1), 1);
+                GetVolumesFromPan(*SF_DRAFT_PTR(_WORD, (v46 + 1972)), *SF_DRAFT_PTR(_WORD, (v46 + 1974)), sf_draft_guest_address(&v71), sf_draft_guest_address((uint16 *)&v71 + 1), 1);
                 sub_800F7AFC(a1, (sint32)r_u8(0x80116858u + (uint32)(sint32)v6) - 1, (__int16)v71, SHIWORD(v71));
                 sf_SsSepPlay(a1, (sint32)r_u8(0x80116858u + (uint32)(sint32)v6) - 1, 1, 0);
                 if (!*SF_DRAFT_PTR(_BYTE, (v3 + 1978)))
@@ -1034,7 +1034,7 @@ sint32 sub_800C4B1C(sint16 a1, sint32 a2, sint32 a3)
                 }
                 *SF_DRAFT_PTR(_WORD, (v3 + 1976)) = 0;
                 sf_SsSepStop(a1, (__int16)a2);
-                sub_800C34C0(*SF_DRAFT_PTR(_WORD, (v59 + 1972)), *SF_DRAFT_PTR(_WORD, (v59 + 1974)), sf_draft_guest_address(&v71), sf_draft_guest_address((uint16 *)&v71 + 1), 1);
+                GetVolumesFromPan(*SF_DRAFT_PTR(_WORD, (v59 + 1972)), *SF_DRAFT_PTR(_WORD, (v59 + 1974)), sf_draft_guest_address(&v71), sf_draft_guest_address((uint16 *)&v71 + 1), 1);
                 sub_800F7AFC(a1, (__int16)(v6 + 16 * *SF_DRAFT_PTR(uint8, (v60 + 1979)) - 64), (__int16)v71, SHIWORD(v71));
                 sf_SsSepPlay(a1, (__int16)(v6 + 16 * *SF_DRAFT_PTR(uint8, (v61 + 1979)) - 64), 1, 0);
                 v62 = *SF_DRAFT_PTR(uint8, (v3 + 1978));

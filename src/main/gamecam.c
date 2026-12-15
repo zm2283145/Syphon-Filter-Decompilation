@@ -56,12 +56,12 @@ int32_t GameCameraSetModeDefault(uint8_t enabled, SfAddress object, int8_t optio
 {
     uint8_t checked_option = (uint8_t)option;
     uint32_t context;
-    if ((uint8_t)sub_8001C780(0, enabled, &checked_option, &context) == 1) {
+    if ((uint8_t)GameCameraRequestModeBit(0, enabled, &checked_option, &context) == 1) {
         if (object != 0)
             sf_game_camera_control.activation_object = object;
-        sub_8001B584(context, enabled, checked_option);
+        GameCameraApplyMode(context, enabled, checked_option);
     }
-    sub_8001C838(0, enabled);
+    GameCameraRequestJoystickMode(0, enabled);
     return 1;
 }
 
@@ -73,12 +73,12 @@ int32_t GameCameraSetModeFixedDirection(uint8_t enabled, SfAddress object, int8_
     uint8_t checked_option = (uint8_t)option;
     uint32_t context;
     int32_t mode = 1;
-    if ((uint8_t)sub_8001C780(1, enabled, &checked_option, &context) == mode) {
+    if ((uint8_t)GameCameraRequestModeBit(1, enabled, &checked_option, &context) == mode) {
         if (object != 0)
             sf_game_camera_control.activation_object = object;
-        sub_8001B584(context, enabled, checked_option);
+        GameCameraApplyMode(context, enabled, checked_option);
     }
-    sub_8001C838(mode, enabled);
+    GameCameraRequestJoystickMode(mode, enabled);
     return 1;
 }
 
@@ -89,14 +89,14 @@ int32_t GameCameraSetModeFollowAndWatch(uint8_t enabled, SfAddress object, SfAdd
 {
     uint8_t checked_option = (uint8_t)option;
     uint32_t context;
-    if ((uint8_t)sub_8001C780(2, enabled, &checked_option, &context) == 1) {
+    if ((uint8_t)GameCameraRequestModeBit(2, enabled, &checked_option, &context) == 1) {
         if (object != 0)
             sf_game_camera_control.activation_object = object;
         if (watch != 0)
             *(SfAddress *)sf_game_camera_control.unknown_04 = watch;
-        sub_8001B584(context, enabled, checked_option);
+        GameCameraApplyMode(context, enabled, checked_option);
     }
-    sub_8001C838(2, enabled);
+    GameCameraRequestJoystickMode(2, enabled);
     return 1;
 }
 
@@ -105,14 +105,14 @@ int32_t GameCameraSetModeHang(uint8_t enabled, SfAddress object, SfAddress watch
 {
     uint8_t checked_option = (uint8_t)option;
     uint32_t context;
-    if ((uint8_t)sub_8001C780(5, enabled, &checked_option, &context) == 1) {
+    if ((uint8_t)GameCameraRequestModeBit(5, enabled, &checked_option, &context) == 1) {
         if (object != 0)
             sf_game_camera_control.activation_object = object;
         if (watch != 0)
             *(SfAddress *)sf_game_camera_control.unknown_04 = watch;
-        sub_8001B584(context, enabled, checked_option);
+        GameCameraApplyMode(context, enabled, checked_option);
     }
-    sub_8001C838(5, enabled);
+    GameCameraRequestJoystickMode(5, enabled);
     return 1;
 }
 
@@ -123,12 +123,12 @@ int32_t GameCameraSetModeGetBehind(uint8_t enabled, SfAddress object, int8_t opt
 {
     uint8_t checked_option = (uint8_t)option;
     uint32_t context;
-    if ((uint8_t)sub_8001C780(3, enabled, &checked_option, &context) == 1) {
+    if ((uint8_t)GameCameraRequestModeBit(3, enabled, &checked_option, &context) == 1) {
         if (object != 0)
             sf_game_camera_control.activation_object = object;
-        sub_8001B584(context, enabled, checked_option);
+        GameCameraApplyMode(context, enabled, checked_option);
     }
-    sub_8001C838(3, enabled);
+    GameCameraRequestJoystickMode(3, enabled);
     return 1;
 }
 
@@ -137,12 +137,12 @@ int32_t GameCameraSetModeWaist(uint8_t enabled, SfAddress object, int8_t option)
 {
     uint8_t checked_option = (uint8_t)option;
     uint32_t context;
-    if ((uint8_t)sub_8001C780(6, enabled, &checked_option, &context) == 1) {
+    if ((uint8_t)GameCameraRequestModeBit(6, enabled, &checked_option, &context) == 1) {
         if (object != 0)
             sf_game_camera_control.activation_object = object;
-        sub_8001B584(context, enabled, checked_option);
+        GameCameraApplyMode(context, enabled, checked_option);
     }
-    sub_8001C838(6, enabled);
+    GameCameraRequestJoystickMode(6, enabled);
     return 1;
 }
 
@@ -151,12 +151,12 @@ int32_t GameCameraSetModeHead(uint8_t enabled, SfAddress object, int8_t option)
 {
     uint8_t checked_option = (uint8_t)option;
     uint32_t context;
-    if ((uint8_t)sub_8001C780(7, enabled, &checked_option, &context) == 1) {
+    if ((uint8_t)GameCameraRequestModeBit(7, enabled, &checked_option, &context) == 1) {
         if (object != 0)
             sf_game_camera_control.activation_object = object;
-        sub_8001B584(context, enabled, checked_option);
+        GameCameraApplyMode(context, enabled, checked_option);
     }
-    sub_8001C838(7, enabled);
+    GameCameraRequestJoystickMode(7, enabled);
     return 1;
 }
 
@@ -183,9 +183,9 @@ int32_t GameCameraSetModeSnapToWall(uint8_t enabled, SfAddress object, SfVector3
             EGSFrameSetPosition((SfFrame *)(sf_game_camera_control.unknown_04 + 48), 0, &wall);
         }
         *(SfFrame **)(sf_game_camera_control.unknown_04 + 8) = (SfFrame *)(sf_game_camera_control.unknown_04 + 48);
-        if ((uint8_t)sub_8001C780(mode, enabled, &checked_option, &context) == 1)
-            sub_8001B584(context, enabled, checked_option);
-        sub_8001C838(mode, enabled);
+        if ((uint8_t)GameCameraRequestModeBit(mode, enabled, &checked_option, &context) == 1)
+            GameCameraApplyMode(context, enabled, checked_option);
+        GameCameraRequestJoystickMode(mode, enabled);
     }
     return 1;
 }
@@ -197,12 +197,12 @@ int32_t GameCameraSetModeStrafe(uint8_t enabled, SfAddress object, int8_t option
 {
     uint8_t checked_option = (uint8_t)option;
     uint32_t context;
-    if ((uint8_t)sub_8001C780(8, enabled, &checked_option, &context) == 1) {
+    if ((uint8_t)GameCameraRequestModeBit(8, enabled, &checked_option, &context) == 1) {
         if (object != 0)
             sf_game_camera_control.activation_object = object;
-        sub_8001B584(context, enabled, checked_option);
+        GameCameraApplyMode(context, enabled, checked_option);
     }
-    sub_8001C838(8, enabled);
+    GameCameraRequestJoystickMode(8, enabled);
     return 1;
 }
 
@@ -211,12 +211,12 @@ int32_t GameCameraSetModeTarget(uint8_t enabled, SfAddress object, int8_t option
 {
     uint8_t checked_option = (uint8_t)option;
     uint32_t context;
-    if ((uint8_t)sub_8001C780(9, enabled, &checked_option, &context) == 1) {
+    if ((uint8_t)GameCameraRequestModeBit(9, enabled, &checked_option, &context) == 1) {
         if (object != 0)
             sf_game_camera_control.activation_object = object;
-        sub_8001B584(context, enabled, checked_option);
+        GameCameraApplyMode(context, enabled, checked_option);
     }
-    sub_8001C838(9, enabled);
+    GameCameraRequestJoystickMode(9, enabled);
     return 1;
 }
 
@@ -227,14 +227,14 @@ void GameCameraSetModeRail(uint8_t enabled, SfAddress object, SfAddress watch, i
 {
     uint8_t checked_option = (uint8_t)option;
     uint32_t context;
-    if ((uint8_t)sub_8001C780(11, enabled, &checked_option, &context) == 1) {
+    if ((uint8_t)GameCameraRequestModeBit(11, enabled, &checked_option, &context) == 1) {
         if (object != 0)
             sf_game_camera_control.activation_object = object;
         if (watch != 0)
             *(SfAddress *)sf_game_camera_control.unknown_04 = watch;
-        sub_8001B584(context, enabled, checked_option);
+        GameCameraApplyMode(context, enabled, checked_option);
     }
-    sub_8001C838(11, enabled);
+    GameCameraRequestJoystickMode(11, enabled);
 }
 
 /* GameCameraSetModeFirstPerson: retail 0x8001D0AC, 324 bytes; prototype 0x8001CB28 (SIPHON.MAP). */
@@ -258,9 +258,9 @@ void GameCameraSetModeFirstPerson(uint8_t enabled, SfAddress object, SfVector3 *
             EGSFrameSetPosition((SfFrame *)(sf_game_camera_control.unknown_04 + 48), 0, &wall);
         }
         *(SfFrame **)(sf_game_camera_control.unknown_04 + 8) = (SfFrame *)(sf_game_camera_control.unknown_04 + 48);
-        if ((uint8_t)sub_8001C780(mode, enabled, &checked_option, &context) == 1)
-            sub_8001B584(context, enabled, checked_option);
-        sub_8001C838(mode, enabled);
+        if ((uint8_t)GameCameraRequestModeBit(mode, enabled, &checked_option, &context) == 1)
+            GameCameraApplyMode(context, enabled, checked_option);
+        GameCameraRequestJoystickMode(mode, enabled);
     }
 }
 
@@ -286,9 +286,9 @@ void SfGameCameraModeConfigure(int32_t mode, int32_t kind, int32_t a2, int32_t a
 }
 #endif
 
-/* 0x8002062C: sub_8002062C (authored name; counterpart unnamed in both MAPs). Reads the lead-entry distance (+0x40) selected by the current camera mode's lead index into *out, through the lead and mode tables held in the camera control words at +0x70 and +0x74. Reconstructed from the US retail executable. */
+/* 0x8002062C: GameCameraGetLeadDistance (authored name; counterpart unnamed in both MAPs). Reads the lead-entry distance (+0x40) selected by the current camera mode's lead index into *out, through the lead and mode tables held in the camera control words at +0x70 and +0x74. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-void sub_8002062C(int32_t *out)
+void GameCameraGetLeadDistance(int32_t *out)
 {
     typedef struct LeadVec {
         int32_t x;
@@ -315,9 +315,9 @@ void sub_8002062C(int32_t *out)
 }
 #endif
 
-/* 0x80020684: sub_80020684 (authored name; counterpart unnamed in both MAPs). Sets the lead-entry distance (+0x40) selected by camera mode `mode` to `value` (counterpart of sub_8002062C). Reconstructed from the US retail executable. */
+/* 0x80020684: GameCameraSetLeadDistance (authored name; counterpart unnamed in both MAPs). Sets the lead-entry distance (+0x40) selected by camera mode `mode` to `value` (counterpart of GameCameraGetLeadDistance). Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-void sub_80020684(int32_t mode, int32_t value)
+void GameCameraSetLeadDistance(int32_t mode, int32_t value)
 {
     typedef struct LeadVec {
         int32_t x;
@@ -384,9 +384,9 @@ void GameCameraSetMode(int32_t mode, int32_t kind, int32_t a2, int32_t a3, SfVec
     if (kind == 2 && (uint8_t)SfGameCameraModeRequest(&enabled, mode, position, extra) == 0)
         return;
     SfGameCameraModeConfigure(((SfAddress *)(uintptr_t)sf_game_camera_control.mode_contexts_78)[mode], kind, a2, a3, position, a5, (uint8_t)option);
-    if ((uint8_t)sub_8001C780(mode, enabled, (uint8_t *)&option, &context) == 1)
-        sub_8001B584(context, enabled, (uint8_t)option);
-    sub_8001C838(mode, enabled);
+    if ((uint8_t)GameCameraRequestModeBit(mode, enabled, (uint8_t *)&option, &context) == 1)
+        GameCameraApplyMode(context, enabled, (uint8_t)option);
+    GameCameraRequestJoystickMode(mode, enabled);
 }
 
 
@@ -701,9 +701,9 @@ void sub_8001E314(void)
 
 
 /* SF1 unit: demo_map_matches part 145 of 270 */
-/* 0x8001E350: sub_8001E350 (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_8001E218 (gamecam.c) is unnamed in the prototype SIPHON.MAP). Game camera orbit placement: derives the view direction from the camera angle, backs the eye off by the camera distance from the offset focus point, and in camera-control mode 1 steps the eye at most 16 units toward the position target before storing eye, unit scale and the move info. When the distance mode is non-zero it copies the whole 16-byte distance record into a 4-byte local, as the retail code does. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8001E350: GameCameraPlaceOrbit (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_8001E218 (gamecam.c) is unnamed in the prototype SIPHON.MAP). Game camera orbit placement: derives the view direction from the camera angle, backs the eye off by the camera distance from the offset focus point, and in camera-control mode 1 steps the eye at most 16 units toward the position target before storing eye, unit scale and the move info. When the distance mode is non-zero it copies the whole 16-byte distance record into a 4-byte local, as the retail code does. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_8001E350(void)
+int32_t GameCameraPlaceOrbit(void)
 {
     typedef struct SfGcVec { int32_t vx, vy, vz, pad; } SfGcVec;
     typedef struct SfGcSVec { int16_t vx, vy, vz, pad; } SfGcSVec;
@@ -828,9 +828,9 @@ int32_t sub_8001E350(void)
 }
 #endif
 
-/* 0x8001E8A4: sub_8001E8A4 (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_8001E76C (gamecam.c) is unnamed in the prototype SIPHON.MAP). Game camera cut: fetches the camera move info, snaps every camera parameter (position, look, eye, distance, angle, roll and field of view) straight to its target, refreshes the watch point and orbit placement, resets the move target and scale, then rebuilds the view on the scratchpad stack. Keeps the retail 16-byte copies into the 4-byte distance and field-of-view slots. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8001E8A4: GameCameraSnapToTargets (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_8001E76C (gamecam.c) is unnamed in the prototype SIPHON.MAP). Game camera cut: fetches the camera move info, snaps every camera parameter (position, look, eye, distance, angle, roll and field of view) straight to its target, refreshes the watch point and orbit placement, resets the move target and scale, then rebuilds the view on the scratchpad stack. Keeps the retail 16-byte copies into the 4-byte distance and field-of-view slots. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_8001E8A4(void)
+void GameCameraSnapToTargets(void)
 {
     typedef struct SfCcVec { int32_t vx, vy, vz, pad; } SfCcVec;
     typedef struct SfCcParam { int32_t mode; uint8_t pad4[52]; SfCcVec target; } SfCcParam;
@@ -857,12 +857,12 @@ void sub_8001E8A4(void)
     } SfCcCamera;
     extern SfCcCamera *sfCcCamera __asm__("gCamera");
     extern void sfCcMoveInfo(SfCcCamera *, int32_t, int32_t, int32_t) __asm__("CameraAccessMoveInfo");
-    extern int32_t sfCcOrbit(int32_t) __asm__("sub_8001E350");
-    extern void sfCcWatch(SfCcVec *) __asm__("sub_8001E710");
+    extern int32_t sfCcOrbit(int32_t) __asm__("GameCameraPlaceOrbit");
+    extern void sfCcWatch(SfCcVec *) __asm__("GameCameraSetLookAhead");
     extern void sub_8001D9A4(void);
     extern void sub_8001E314(void);
     extern void sub_8001B51C(void);
-    extern void sub_80020258(void);
+    extern void GameCameraClampCollision(void);
     SfCcVec pos;
     SfCcVec look;
     SfCcVec angle;
@@ -939,7 +939,7 @@ void sub_8001E8A4(void)
     sfCcCamera->moveTarget = watch;
     sfCcCamera->moveScale = ones;
     sfCcMoveInfo(sfCcCamera, 1, 2, 0);
-    SF_SPAD_CALL0(sub_80020258);
+    SF_SPAD_CALL0(GameCameraClampCollision);
     if (sfCcCamera->eye.mode == 0) {
         eye.vx = sfCcCamera->eye.target.vx;
     } else {
@@ -963,9 +963,9 @@ void sub_8001E8A4(void)
 
 
 /* SF1 unit: demo_map_matches part 121 of 270 */
-/* 0x8001E710: sub_8001E710 (authored name; counterpart is an unnamed static game-camera helper in the prototype (UnfilteredSyphon gamecam.c func_8001E5D8)). Computes a camera look target 0x2C0 units ahead of the camera position along its angle (EGSGeometry_VectorRotateYXZ), stores it with the SfGameCamTargetScale vector in the camera, clears the look flag and selects camera move 2 (CameraAccessMoveInfo); returns 1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8001E710: GameCameraSetLookAhead (authored name; counterpart is an unnamed static game-camera helper in the prototype (UnfilteredSyphon gamecam.c func_8001E5D8)). Computes a camera look target 0x2C0 units ahead of the camera position along its angle (EGSGeometry_VectorRotateYXZ), stores it with the SfGameCamTargetScale vector in the camera, clears the look flag and selects camera move 2 (CameraAccessMoveInfo); returns 1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_8001E710(int32_t *out)
+int32_t GameCameraSetLookAhead(int32_t *out)
 {
     typedef struct SfGcuVec {
         int32_t vx;
@@ -1028,9 +1028,9 @@ int32_t sub_8001E710(int32_t *out)
  * FORCED: dummy_argument (retail clears a0 for the orbit call), volatile and
  * shaping_local (the saved -1; a plain scalar produces 948 B instead of 952).
  * Only the stack switch is original inline asm. Command 1 consumes XYZ, not
- * the fourth word of either packet (sub_80018D68). */
+ * the fourth word of either packet (CameraMoveWriteValue). */
 #ifdef SF_PS1_MATCHING
-int32_t sub_8001EE00(void)
+int32_t GameCameraUpdateCallback(void)
 {
     typedef struct SfCeVec { int32_t vx, vy, vz; int32_t : 32; } SfCeVec;
     typedef struct SfCeCamera {
@@ -1041,14 +1041,14 @@ int32_t sub_8001EE00(void)
         uint8_t moveReset;
     } SfCeCamera;
     extern SfCeCamera *sfCeCamera __asm__("gCamera");
-    extern int32_t sfCeOrbit(int32_t) __asm__("sub_8001E350");
-    extern int32_t sub_8001E710(int32_t *);
+    extern int32_t sfCeOrbit(int32_t) __asm__("GameCameraPlaceOrbit");
+    extern int32_t GameCameraSetLookAhead(int32_t *);
     extern SfCeVec SfGameCamTargetScale;
-    extern void sub_8001E8A4(void);
+    extern void GameCameraSnapToTargets(void);
     extern void sub_8001D9A4(void);
     extern void sub_8001E314(void);
     extern void sub_8001B51C(void);
-    extern int32_t sub_80020258(void);
+    extern int32_t GameCameraClampCollision(void);
     extern uint8_t SfByte_8011921A;
     extern int32_t SfGameCameraAction;
     extern int32_t SfWord_801191EC;
@@ -1056,15 +1056,15 @@ int32_t sub_8001EE00(void)
     int32_t pos[4];
 
     if (SfByte_8011921A == 1) {
-        sub_8001E8A4();
+        GameCameraSnapToTargets();
     } else {
         sub_8001D9A4();
         sub_8001E314();
         sub_8001B51C();
         sfCeOrbit(0);
-        sub_8001E710(pos);
+        GameCameraSetLookAhead(pos);
         SF_SPAD_STACK_ENTER();
-        sub_80020258();
+        GameCameraClampCollision();
         SF_SPAD_STACK_LEAVE();
     }
     if (SfGameCameraAction == 7 && SfWord_801191EC == 0) {
@@ -1121,10 +1121,10 @@ int32_t sub_8001EE00(void)
 #ifdef SF_PS1_MATCHING
 /* US 0x8001F1B8. Adapted from MrSapps/UnfilteredSyphon 8950f27, gamecam.c
  * func_8001EF10 (with permission), and the team's game_batch12.c. The distance
- * block uses the C magnitude idiom from sub_80088EFC, not prototype assembly.
+ * block uses the C magnitude idiom from FriendlyApproxDistance3D, not prototype assembly.
  * FORCED: shaping_local (vector slots and snapshots), volatile Y loads,
  * asm_barrier (keep eyeX live), spelled_arithmetic (vibration scale). */
-void sub_8001F1B8(void)
+void GameCameraApplyShake(void)
 {
     typedef struct { int32_t vx, vy, vz, pad; } SfShakeVec;
     typedef struct {
@@ -1340,9 +1340,9 @@ void sub_8001F1B8(void)
 #endif
 
 /* SF1 unit: demo_map_matches part 133 of 270 */
-/* 0x8001FB0C: sub_8001FB0C (authored name; the prototype counterpart func_8001F864 (gamecam.c) is unnamed in the prototype SIPHON.MAP). Applies a game-camera setup: projection angle, frame position from the eye vector and orientation toward the watch point, then runs sub_8001F1B8 and sub_80022120. Like the original, the non-scalar field-of-view path stores a 16-byte block into the 4-byte local, overrunning the saved-register slots. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8001FB0C: GameCameraApplyView (authored name; the prototype counterpart func_8001F864 (gamecam.c) is unnamed in the prototype SIPHON.MAP). Applies a game-camera setup: projection angle, frame position from the eye vector and orientation toward the watch point, then runs GameCameraApplyShake and GameCameraUpdateScrim. Like the original, the non-scalar field-of-view path stores a 16-byte block into the 4-byte local, overrunning the saved-register slots. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_8001FB0C(void *camera)
+int32_t GameCameraApplyView(void *camera)
 {
     typedef struct SfGcV4 { int32_t vx, vy, vz, pad; } SfGcV4;
     typedef struct SfGcCam {
@@ -1359,8 +1359,8 @@ int32_t sub_8001FB0C(void *camera)
     extern int32_t sfGcSetAngle(uint8_t **display, int32_t angle) __asm__("EGSCameraSetProjectionAngle");
     extern int32_t sfGcSetPos(uint8_t *frame, int32_t relative, SfGcV4 *pos) __asm__("EGSFrameSetPosition");
     extern int32_t sfGcSetDir(uint8_t *frame, int32_t relative, SfGcV4 *dir, int32_t up) __asm__("EGSFrameSetOrientation");
-    extern void sfGcA(void) __asm__("sub_8001F1B8");
-    extern void sfGcB(void) __asm__("sub_80022120");
+    extern void sfGcA(void) __asm__("GameCameraApplyShake");
+    extern void sfGcB(void) __asm__("GameCameraUpdateScrim");
     SfGcCam *cam = camera;
     SfGcV4 pos;
     SfGcV4 eye;
@@ -1494,9 +1494,9 @@ void GameCameraSetTransitionTime(int32_t time)
 /* match-main round 16: FORCED rows (one routine per commit). Reconstructed from US retail SCUS_942.40. */
 #include "sf/recovered.h"
 
-/* 0x80020258: sub_80020258 (prototype gamecam.c func_80021BA4, camera collision clamp). Reads the camera position target, and when collision is on and the mode allows it, takes the frame info, offsets the eye by 64 while the primary's CAS action is 8, casts from the eye along the angle's forward vector (sub_800959EC) and records the hit in unk085; then stores the clamped position and a unit scale and commits move info 3. FORCED (1 construct, asm_barrier): an empty asm after the cur copy keeps retail's sfGc_.primary load below the copy stores (natural 50/175, local/proto/cand/r15f01.c). PS1-only. */
+/* 0x80020258: GameCameraClampCollision (prototype gamecam.c func_80021BA4, camera collision clamp). Reads the camera position target, and when collision is on and the mode allows it, takes the frame info, offsets the eye by 64 while the primary's CAS action is 8, casts from the eye along the angle's forward vector (GameCamCollide) and records the hit in unk085; then stores the clamped position and a unit scale and commits move info 3. FORCED (1 construct, asm_barrier): an empty asm after the cur copy keeps retail's sfGc_.primary load below the copy stores (natural 50/175, local/proto/cand/r15f01.c). PS1-only. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_80020258(void)
+int32_t GameCameraClampCollision(void)
 {
     typedef struct SfGcParam { int32_t mode; uint8_t pad04[52]; SfJtVec target; } SfGcParam;
     typedef struct SfGcCamera {
@@ -1523,7 +1523,7 @@ int32_t sub_80020258(void)
     extern SfGcState sfGc_ __asm__("sf_game_camera_control");
     extern void sfFrameInfo_(SfGcCamera *camera, int32_t frame, int32_t which, int32_t arg) __asm__("CameraAccessFrameInfo");
     extern void sfMoveInfo_(SfGcCamera *camera, int32_t op, int32_t index, int32_t arg) __asm__("CameraAccessMoveInfo");
-    extern uint8_t sfCollide_(SfJtVec *from, SfJtVec *delta, SfJtVec *dir, SfJtVec *pos) __asm__("sub_800959EC");
+    extern uint8_t sfCollide_(SfJtVec *from, SfJtVec *delta, SfJtVec *dir, SfJtVec *pos) __asm__("GameCamCollide");
     SfJtVec cur;
     SfJtVec pos;
     SfJtVec d;
@@ -1791,9 +1791,9 @@ void GameCameraSetScrimFR(uint8_t fr)
 }
 #endif
 
-/* 0x800208F4: sub_800208F4 (authored name; counterpart unnamed in both MAPs). Searches the inventory node list at 0x80119398 for a node whose entry is the given entry or, when no entry is given, whose id and three key words match; returns the node or 0. Reconstructed from the US retail executable. */
+/* 0x800208F4: GameCameraFindRequest (authored name; counterpart unnamed in both MAPs). Searches the inventory node list at 0x80119398 for a node whose entry is the given entry or, when no entry is given, whose id and three key words match; returns the node or 0. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-void *sub_800208F4(int32_t id, int32_t *key, void *entry)
+void *GameCameraFindRequest(int32_t id, int32_t *key, void *entry)
 {
     typedef struct SfInvKey { int32_t id; int32_t key[3]; } SfInvKey;
     typedef struct SfInvNode { SfInvKey *entry; int32_t pad_04; struct SfInvNode *next; } SfInvNode;
@@ -1816,16 +1816,16 @@ void *sub_800208F4(int32_t id, int32_t *key, void *entry)
 
 
 /* SF1 unit: demo_map_matches part 92 of 270 */
-/* 0x80020990: SfGameCameraModeRequest (authored name; counterpart unnamed in both MAPs). Requests camera mode `mode`: when enabled it asks sub_80020A8C, otherwise sub_80020B70; on success while still disabled it walks the request list at SfData_80119398 and sets *enabled when an entry for `mode` exists. Returns 1 on success, 0 otherwise. Reconstructed from the US retail executable. */
+/* 0x80020990: SfGameCameraModeRequest (authored name; counterpart unnamed in both MAPs). Requests camera mode `mode`: when enabled it asks GameCameraAddRequest, otherwise GameCameraRemoveRequest; on success while still disabled it walks the request list at SfData_80119398 and sets *enabled when an entry for `mode` exists. Returns 1 on success, 0 otherwise. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
 int32_t SfGameCameraModeRequest(uint8_t *enabled, int32_t mode, SfVector3 *position, int32_t extra)
 {
-    extern uint8_t sub_80020A8C(int32_t mode, SfVector3 *position, int32_t extra);
-    extern uint8_t sub_80020B70(int32_t mode, SfVector3 *position, int32_t extra);
+    extern uint8_t GameCameraAddRequest(int32_t mode, SfVector3 *position, int32_t extra);
+    extern uint8_t GameCameraRemoveRequest(int32_t mode, SfVector3 *position, int32_t extra);
     extern int32_t **SfCameraRequestList[] __asm__("SfData_80119398");
     int32_t **node;
 
-    if ((*enabled && sub_80020A8C(mode, position, extra)) || (!*enabled && sub_80020B70(mode, position, extra))) {
+    if ((*enabled && GameCameraAddRequest(mode, position, extra)) || (!*enabled && GameCameraRemoveRequest(mode, position, extra))) {
         if (!*enabled) {
             for (node = SfCameraRequestList[0]; node != 0; node = (int32_t **)node[2]) {
                 if (**node == mode) {
@@ -1842,15 +1842,15 @@ int32_t SfGameCameraModeRequest(uint8_t *enabled, int32_t mode, SfVector3 *posit
 
 
 /* SF1 unit: demo_map_matches part 147 of 270 */
-/* 0x80020A8C: sub_80020A8C (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_80022414 (gamecam.c) is unnamed in the prototype SIPHON.MAP). Game camera request add: looks for an existing request with the same mode in the camera request table; when none is found it takes the first free slot, copies the mode and the four-word position into it and links it into the request list. Returns whether a slot was used. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80020A8C: GameCameraAddRequest (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_80022414 (gamecam.c) is unnamed in the prototype SIPHON.MAP). Game camera request add: looks for an existing request with the same mode in the camera request table; when none is found it takes the first free slot, copies the mode and the four-word position into it and links it into the request list. Returns whether a slot was used. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-uint8_t sub_80020A8C(int32_t mode, int32_t *pos, void *slot)
+uint8_t GameCameraAddRequest(int32_t mode, int32_t *pos, void *slot)
 {
     typedef struct SfInvPos { int32_t w[4]; } SfInvPos;
     typedef struct SfInvSlot { int32_t mode; SfInvPos pos; } SfInvSlot;
     typedef struct SfInvTable { void *list; SfInvSlot slots[4]; } SfInvTable;
     extern SfInvTable sfInvTable __asm__("SfData_80119398");
-    extern void *sfInvFind(int32_t, int32_t *, void *) __asm__("sub_800208F4");
+    extern void *sfInvFind(int32_t, int32_t *, void *) __asm__("GameCameraFindRequest");
     extern void *sfInvListAdd(void *, void *) __asm__("EGSListAdd");
     SfInvSlot *use = 0;
     SfInvSlot *s;
@@ -1882,9 +1882,9 @@ uint8_t sub_80020A8C(int32_t mode, int32_t *pos, void *slot)
 }
 #endif
 
-/* 0x80020BC0: sub_80020BC0 (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_80022548 (gamecam.c) is unnamed in the prototype SIPHON.MAP). Game camera path follow: places the camera behind the joystick player from the active view (lead, offset, angle and distance), rotating the offset by the view angle plus the player's heading, clips the back vector against the level, and snaps the camera to the nearest point of the player's level path when the player has one. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80020BC0: GameCameraFollowPlayerPath (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_80022548 (gamecam.c) is unnamed in the prototype SIPHON.MAP). Game camera path follow: places the camera behind the joystick player from the active view (lead, offset, angle and distance), rotating the offset by the view angle plus the player's heading, clips the back vector against the level, and snaps the camera to the nearest point of the player's level path when the player has one. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_80020BC0(void *camArg)
+void GameCameraFollowPlayerPath(void *camArg)
 {
     typedef struct SfGcVec { int32_t vx, vy, vz, pad; } SfGcVec;
     typedef struct SfGcSVec { int16_t vx, vy, vz, pad; } SfGcSVec;
@@ -1904,7 +1904,7 @@ void sub_80020BC0(void *camArg)
     extern void sfGcRotYXZ(SfGcSVec *, SfGcMat *) __asm__("RotMatrixYXZ");
     extern void sfGcApply(SfGcMat *, SfGcVec *, SfGcVec *) __asm__("ApplyMatrixLV");
     extern void sfGcNormal(SfGcVec *, SfGcVec *) __asm__("GTEMath_VectorNormal");
-    extern void sfGcClip(SfGcVec *, SfGcVec *, SfGcVec *, SfGcVec *) __asm__("sub_800959EC");
+    extern void sfGcClip(SfGcVec *, SfGcVec *, SfGcVec *, SfGcVec *) __asm__("GameCamCollide");
     extern void sfGcPathInfo(int32_t, int32_t *, SfGcPath **) __asm__("LevelGetPathInfo");
     auto inline void angleMatrix(SfGcSVec *sv, SfGcVec *a, SfGcMat *mm);
     auto inline void angleMatrix(SfGcSVec *sv, SfGcVec *a, SfGcMat *mm)
@@ -2007,9 +2007,9 @@ void sub_80020BC0(void *camArg)
 }
 #endif
 
-/* 0x80020F48: sub_80020F48 (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_800228D0 (gamecam.c) is unnamed in the prototype SIPHON.MAP). Game camera path track: finds the eye object's current path segment, measures how far the eye has moved along it, and moves the watch object to the same fraction of its matching path segment through a pending move request. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80020F48: GameCameraTrackPathPair (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_800228D0 (gamecam.c) is unnamed in the prototype SIPHON.MAP). Game camera path track: finds the eye object's current path segment, measures how far the eye has moved along it, and moves the watch object to the same fraction of its matching path segment through a pending move request. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_80020F48(void *eyeArg, void *watchArg)
+void GameCameraTrackPathPair(void *eyeArg, void *watchArg)
 {
     typedef struct SfGpVec { int32_t vx, vy, vz, pad; } SfGpVec;
     typedef struct SfGpFrame { int32_t pad00[5]; int32_t pos[3]; } SfGpFrame;
@@ -2097,14 +2097,14 @@ void sub_80020F48(void *eyeArg, void *watchArg)
 
 
 /* SF1 unit: claude_main_r1 part 12 of 29 */
-/* 0x80020B70: sub_80020B70 (retail inventory name). Takes an entry from sub_800208F4, unlinks it from the list at 0x80119398 with EGSListRemove and marks its first word -1; returns 1, or 0 when none is available. Reconstructed from the US retail executable. */
-int32_t sub_80020B70(void)
+/* 0x80020B70: GameCameraRemoveRequest (retail inventory name). Takes an entry from GameCameraFindRequest, unlinks it from the list at 0x80119398 with EGSListRemove and marks its first word -1; returns 1, or 0 when none is available. Reconstructed from the US retail executable. */
+int32_t GameCameraRemoveRequest(void)
 {
-    extern int32_t **sub_800208F4(void);
+    extern int32_t **GameCameraFindRequest(void);
     extern uint32_t SfData_80119398[];
     int32_t **node;
 
-    node = sub_800208F4();
+    node = GameCameraFindRequest();
     if (node == 0) {
         return 0;
     }
@@ -2206,8 +2206,8 @@ void CAMERAObjDispatch(uint8_t *message)
     extern const char *SfWord_8011634C;
     extern void sub_8008C5E0(void);
     extern void sub_8008C6A4(void);
-    extern void sub_80020BC0(SfCamObj *gobj);
-    extern void sub_80020F48(SfCamObj *gobj, SfCamObj *target);
+    extern void GameCameraFollowPlayerPath(SfCamObj *gobj);
+    extern void GameCameraTrackPathPair(SfCamObj *gobj, SfCamObj *target);
     extern void SfOvlEntry_8015389C(SfCamObj *gobj, int32_t mode);
     extern void GameSysSetLetterBoxMode(int32_t mode);
     extern void SysPostMessage(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h);
@@ -2336,7 +2336,7 @@ void CAMERAObjDispatch(uint8_t *message)
         path.reachedEnd = 0;
         if (gobj->scripted == 0) {
             FriendlyPreparePlayerAndCameraFaceListsBeforeUse(0);
-            SF_SPAD_CALL1(sub_80020BC0, gobj);
+            SF_SPAD_CALL1(GameCameraFollowPlayerPath, gobj);
             FriendlyRevertPlayerAndCameraFaceListsAfterUse();
         }
         if (gobj->health->health <= 0) {
@@ -2349,7 +2349,7 @@ void CAMERAObjDispatch(uint8_t *message)
             if (ref != -1) {
                 target = SF_CAM_INFOS[ref].runtime;
                 if (target != 0 && target->move != 0) {
-                    sub_80020F48(gobj, target);
+                    GameCameraTrackPathPair(gobj, target);
                 }
             }
             behind = 0;
@@ -2637,9 +2637,9 @@ void GameCameraSetScrimScrollRate(int32_t rate)
 
 
 /* SF1 unit: demo_map_matches part 206 of 270 */
-/* 0x80022120: sub_80022120 (authored name; the prototype counterpart func_80023D70 (gamecam.c) is unnamed in the prototype SIPHON.MAP and the demo MAP has no symbol at the aligned position). Scrim update: while the scrim is on, places the scrim frame 32 units along the camera's view axis from the camera position; when a scroll rate is pending, adds (negative rate) or deletes (positive rate) the 13 scrim polys on the camera display and flips the rate sign. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80022120: GameCameraUpdateScrim (authored name; the prototype counterpart func_80023D70 (gamecam.c) is unnamed in the prototype SIPHON.MAP and the demo MAP has no symbol at the aligned position). Scrim update: while the scrim is on, places the scrim frame 32 units along the camera's view axis from the camera position; when a scroll rate is pending, adds (negative rate) or deletes (positive rate) the 13 scrim polys on the camera display and flips the rate sign. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_80022120(void)
+void GameCameraUpdateScrim(void)
 {
     typedef struct SfScAnim { uint8_t pad00[12]; uint32_t frame; } SfScAnim;
     typedef struct SfScView { SfScAnim *anim; int32_t rate; uint8_t on; } SfScView;

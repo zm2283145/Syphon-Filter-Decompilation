@@ -385,9 +385,9 @@ int32_t EGSMath_VectorScaleDownByPowerOf2(const int32_t *input, int32_t shift, i
 
 
 /* SF1 unit: claude_main_r5 part 12 of 17 */
-/* 0x800D9C90: sub_800D9C90 (prototype MAP name EGSMathFIX_VectorScaleForMultiplication, shape 1.000; UnfilteredSyphon egsmath.c). Rescales a vector by its largest absolute component so products fit: <<8 up to 0x1000, <<2 up to 0x40000, >>4 up to 0x1000000, else >>11. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+/* 0x800D9C90: EGSMathFIX_VectorScaleForMultiplication (prototype MAP name EGSMathFIX_VectorScaleForMultiplication, shape 1.000; UnfilteredSyphon egsmath.c). Rescales a vector by its largest absolute component so products fit: <<8 up to 0x1000, <<2 up to 0x40000, >>4 up to 0x1000000, else >>11. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_800D9C90(int32_t *inPtr, int32_t *outPtr)
+int32_t EGSMathFIX_VectorScaleForMultiplication(int32_t *inPtr, int32_t *outPtr)
 {
     typedef struct SfVsVec {
         int32_t vx, vy, vz, pad;
@@ -751,9 +751,9 @@ uint32_t sf_math_linear3_provider(uint32_t *coefficients, uint32_t forwarded_wor
 #endif
 
 /* SF1 unit: claude_main_r5 part 9 of 17 */
-/* 0x800DB244: sub_800DB244 (prototype MAP name EGSMathINT_SolveLinear2VectorEquationForParameters; ported from the SF2 claude/sf2-match-main twin with SF1 retail's nested MAX). Solves v2 = s*v0 + t*v1: takes the cross product of the first two vectors, drops the coordinate of its largest absolute component and passes the remaining two rows to EGSMathINT_Solve2LinearEquationsIn2Unknowns. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+/* 0x800DB244: EGSMathINT_SolveLinear2VectorEquationForParameters (prototype MAP name EGSMathINT_SolveLinear2VectorEquationForParameters; ported from the SF2 claude/sf2-match-main twin with SF1 retail's nested MAX). Solves v2 = s*v0 + t*v1: takes the cross product of the first two vectors, drops the coordinate of its largest absolute component and passes the remaining two rows to EGSMathINT_Solve2LinearEquationsIn2Unknowns. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_800DB244(int32_t *input, uint32_t *output)
+int32_t EGSMathINT_SolveLinear2VectorEquationForParameters(int32_t *input, uint32_t *output)
 {
     extern void OuterProduct0(int32_t *a, int32_t *b, int32_t *out);
 #define ABS(x) ((x) >= 0 ? (x) : -(x))

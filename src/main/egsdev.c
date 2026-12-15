@@ -86,7 +86,7 @@ int32_t EGSDeviceGraphicsSetResolution(int32_t width, int32_t height)
     return EGSDeviceGraphicsReInit(width, height, SfGraphicsColorMode);
 }
 
-void sub_800D85A8(int32_t index)
+void EGSDeviceVibrateStopInterrupt(int32_t index)
 {
     SfByteFlags[index] = 0;
 }
@@ -218,8 +218,8 @@ int32_t EGSDeviceUnhang(void)
 }
 
 /* SF1 unit: counterpart_matches part 101 of 127 */
-/* 0x800D7AEC: sub_800D7AEC (no MAP symbol; the counterpart list pairs it with EGSDeviceControllerInit, but that routine is at 0x800D7AAC). Static pad-packet decoder called by EGSDeviceControllerPoll for each device slot: copies status, type, active-high buttons and stick bytes, arms the DualShock actuators when the pad reports state 6, derives the digital direction vector from the d-pad bits (cancelling opposing presses), and for analog pad types fills both stick vectors and promotes a stick deflection beyond 96 to a d-pad bit when no d-pad direction is held. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. The bit helpers are GNU nested inline functions on the PS1 build (the repo convention for routines whose helpers retail inlined). */
-void sub_800D7AEC(void *device, uint8_t *packet, int32_t port)
+/* 0x800D7AEC: EGSDeviceControllerDecodePacket (no MAP symbol; the counterpart list pairs it with EGSDeviceControllerInit, but that routine is at 0x800D7AAC). Static pad-packet decoder called by EGSDeviceControllerPoll for each device slot: copies status, type, active-high buttons and stick bytes, arms the DualShock actuators when the pad reports state 6, derives the digital direction vector from the d-pad bits (cancelling opposing presses), and for analog pad types fills both stick vectors and promotes a stick deflection beyond 96 to a d-pad bit when no d-pad direction is held. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. The bit helpers are GNU nested inline functions on the PS1 build (the repo convention for routines whose helpers retail inlined). */
+void EGSDeviceControllerDecodePacket(void *device, uint8_t *packet, int32_t port)
 {
     typedef struct SfPadAxis {
         int32_t x;
@@ -411,17 +411,17 @@ int32_t EGSDeviceControllerPoll(void)
     } SfPadDevice;
     extern SfPadDevice SfData_80122478[8];
     extern uint8_t SfData_80122658[2][34];
-    extern void sub_800D7AEC(void *device, uint8_t *packet, int32_t port);
+    extern void EGSDeviceControllerDecodePacket(void *device, uint8_t *packet, int32_t port);
     int32_t port;
 
     for (port = 0; port < 2; port++) {
         if (SfData_80122658[port][1] == 0x80) {
-            sub_800D7AEC(&SfData_80122478[port * 4 + 0], &SfData_80122658[port][2], port);
-            sub_800D7AEC(&SfData_80122478[port * 4 + 1], &SfData_80122658[port][10], port);
-            sub_800D7AEC(&SfData_80122478[port * 4 + 2], &SfData_80122658[port][18], port);
-            sub_800D7AEC(&SfData_80122478[port * 4 + 3], &SfData_80122658[port][26], port);
+            EGSDeviceControllerDecodePacket(&SfData_80122478[port * 4 + 0], &SfData_80122658[port][2], port);
+            EGSDeviceControllerDecodePacket(&SfData_80122478[port * 4 + 1], &SfData_80122658[port][10], port);
+            EGSDeviceControllerDecodePacket(&SfData_80122478[port * 4 + 2], &SfData_80122658[port][18], port);
+            EGSDeviceControllerDecodePacket(&SfData_80122478[port * 4 + 3], &SfData_80122658[port][26], port);
         } else {
-            sub_800D7AEC(&SfData_80122478[port * 4 + 0], &SfData_80122658[port][0], port);
+            EGSDeviceControllerDecodePacket(&SfData_80122478[port * 4 + 0], &SfData_80122658[port][0], port);
             SfData_80122478[port * 4 + 1].present = 0;
             SfData_80122478[port * 4 + 2].present = 0;
             SfData_80122478[port * 4 + 3].present = 0;
@@ -461,13 +461,13 @@ int32_t EGSDeviceControllerVibrate(int32_t command, int32_t value, int32_t ticks
             } else {
                 SfByteFlags[command] = 0;
             }
-            EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)sub_800D85A8, (uint8_t)ticks, command);
+            EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)EGSDeviceVibrateStopInterrupt, (uint8_t)ticks, command);
         }
         break;
     case 1:
         if (sfControllerInitFlag) {
             SfByteFlags[command] = value;
-            EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)sub_800D85A8, (uint8_t)ticks, command);
+            EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)EGSDeviceVibrateStopInterrupt, (uint8_t)ticks, command);
         }
         break;
     case 3:

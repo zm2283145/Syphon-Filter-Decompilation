@@ -164,7 +164,7 @@ void * LevelSetEOLCallback(void * callback)
 }
 
 /* Legacy API name. This US setter at 0x8001746C changes the movie callback
- * read by sub_8001748C. The objective provider is one word later and its
+ * read by LevelDoEOLMovie. The objective provider is one word later and its
  * setter is sub_8001747C. Keep this API and its address paired. */
 void * LevelSetObjectiveInstructionsCallback(void * callback)
 {
@@ -211,9 +211,9 @@ int32_t sub_8001747C(int32_t value)
 }
 #endif
 
-/* 0x8001748C: sub_8001748C (prototype MAP name LevelDoEOLMovie; UnfilteredSyphon level.c; kept under its existing binding name). Pops the system state, runs the optional callback D_80115CC0, formats the end-of-level movie path from gLevelNames[level] and plays it (320x240, half size 40, true colour, done message 33 to 0xFFFE/0xFFFE). Retail adds the callback to the prototype. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching; host builds keep their existing stand-in, if any. */
+/* 0x8001748C: LevelDoEOLMovie (prototype MAP name LevelDoEOLMovie; UnfilteredSyphon level.c; kept under its existing binding name). Pops the system state, runs the optional callback D_80115CC0, formats the end-of-level movie path from gLevelNames[level] and plays it (320x240, half size 40, true colour, done message 33 to 0xFFFE/0xFFFE). Retail adds the callback to the prototype. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching; host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-void sub_8001748C(int32_t movie)
+void LevelDoEOLMovie(int32_t movie)
 {
     typedef struct SfEolInfo {
         char name[128];
@@ -273,27 +273,27 @@ int32_t LevelMissionCtrMsg(char *msg, int32_t ticks)
     return ticks;
 }
 
-/* 0x800175C8: Static callback inside the demo MAP span of LevelMissionCtrMsg (no MAP symbol). Requeues itself while XA audio plays; then stops the song on level 19 and calls sub_8001748C(0) (LevelDoEOLMovie by demo MAP order; unconfirmed). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
-void sub_800175C8(void)
+/* 0x800175C8: Static callback inside the demo MAP span of LevelMissionCtrMsg (no MAP symbol). Requeues itself while XA audio plays; then stops the song on level 19 and calls LevelDoEOLMovie(0) (LevelDoEOLMovie by demo MAP order; unconfirmed). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void LevelEOLMovieWaitXA(void)
 {
     extern int32_t SysSoundIsXAPlaying(void);
     extern void EGSDisplayQueueInterrupt(uint32_t callback, int32_t delay, uint32_t argument);
     extern uint32_t sf_lower_stop_song_request(uint32_t kind, uint32_t channel);
-    extern void sub_8001748C(int32_t movie);
+    extern void LevelDoEOLMovie(int32_t movie);
     extern uint16_t gSysInfo[];
 
     if ((uint8_t)SysSoundIsXAPlaying()) {
-        EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)sub_800175C8, 1, 0xE0C00000u);
+        EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)LevelEOLMovieWaitXA, 1, 0xE0C00000u);
         return;
     }
     if ((int16_t)gSysInfo[0] == 19) {
         sf_lower_stop_song_request(3, 0);
     }
-    sub_8001748C(0);
+    LevelDoEOLMovie(0);
 }
 
-/* 0x80017630: Static helper inside the demo MAP span of LevelMissionCtrMsg (no MAP symbol). When the player is alive it raises the end-of-level flag, pushes system state 5 and queues sub_800175C8; otherwise it restarts the level. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
-void sub_80017630(void)
+/* 0x80017630: Static helper inside the demo MAP span of LevelMissionCtrMsg (no MAP symbol). When the player is alive it raises the end-of-level flag, pushes system state 5 and queues LevelEOLMovieWaitXA; otherwise it restarts the level. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void LevelEOLFadeDone(void)
 {
     extern uint8_t *gObjPlayer;
 #ifdef SF_PS1_MATCHING
@@ -305,20 +305,20 @@ void sub_80017630(void)
 #endif
     extern void SysStatePush(int32_t state);
     extern void EGSDisplayQueueInterrupt(uint32_t callback, int32_t delay, uint32_t argument);
-    extern void sub_800175C8(void);
+    extern void LevelEOLMovieWaitXA(void);
     extern void LevelDoRestart(void);
 
     if (*(int16_t *)(*(uint8_t **)(gObjPlayer + 24) + 8) > 0) {
         gInEOLState = 1;
         SysStatePush(5);
-        EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)sub_800175C8, 1, 0xE0C00000u);
+        EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)LevelEOLMovieWaitXA, 1, 0xE0C00000u);
     } else {
         LevelDoRestart();
     }
 }
 
 /* SF1 unit: demo_map_matches part 85 of 270 */
-/* 0x80017698: sub_80017698 (prototype SIPHON.MAP name LevelDoEOL; UnfilteredSyphon level.c; kept under its existing binding name sub_80017698 because overlay sources call it by that name). LevelDoEOL: unless already ending, asks the optional SfLevelEOLCallback (skipped when forced), then sets both end-of-level flags, resets the interface mode, saves the player's health and armour, stops controller vibration, deactivates the joystick menu, marks the EOL fade started and fades out into sub_80017630; returns 1 when started. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80017698: sub_80017698 (prototype SIPHON.MAP name LevelDoEOL; UnfilteredSyphon level.c; kept under its existing binding name sub_80017698 because overlay sources call it by that name). LevelDoEOL: unless already ending, asks the optional SfLevelEOLCallback (skipped when forced), then sets both end-of-level flags, resets the interface mode, saves the player's health and armour, stops controller vibration, deactivates the joystick menu, marks the EOL fade started and fades out into LevelEOLFadeDone; returns 1 when started. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
 int32_t sub_80017698(uint8_t force)
 {
@@ -338,8 +338,8 @@ int32_t sub_80017698(uint8_t force)
     extern int32_t SfWord_801169CC;
     extern int32_t SfWord_80116A0C;
     extern SfEolObj *sfEolPlayer __asm__("gObjPlayer");
-    extern void sub_80017630(void);
-    extern void sub_800CA780(int32_t a, int32_t b, void (*callback)(void));
+    extern void LevelEOLFadeDone(void);
+    extern void EGSDisplayFadeStart(int32_t a, int32_t b, void (*callback)(void));
 
     if (force || SfLevelEOLCallback == 0 || SfLevelEOLCallback()) {
         if (!SfByte_80115CC9 && !SfByte_80115CC8) {
@@ -351,7 +351,7 @@ int32_t sub_80017698(uint8_t force)
             EGSDeviceControllerVibrate(2, 0, 0);
             JoystickDeactivateMenu(1);
             SfByte_80116B25 = 1;
-            sub_800CA780(1, 4, sub_80017630);
+            EGSDisplayFadeStart(1, 4, LevelEOLFadeDone);
             return 1;
         }
     }
@@ -384,8 +384,8 @@ void LevelZoom2(uint8_t *level)
 
 
 /* SF1 unit: claude_main_r3 part 8 of 35 */
-/* 0x800177CC: sub_800177CC (retail inventory name). When zoom entry index of the level data (16-byte entries from offset 12) is nonzero, queues LevelZoom2 with it, cuts the camera behind the player and returns 1; else returns 0. Match-main round 3, reconstructed from the US retail executable. */
-int32_t sub_800177CC(int32_t index)
+/* 0x800177CC: LevelStartZoom (retail inventory name). When zoom entry index of the level data (16-byte entries from offset 12) is nonzero, queues LevelZoom2 with it, cuts the camera behind the player and returns 1; else returns 0. Match-main round 3, reconstructed from the US retail executable. */
+int32_t LevelStartZoom(int32_t index)
 {
     typedef struct SfLvZoom {
         int32_t a;
@@ -417,44 +417,44 @@ int32_t sub_800177CC(int32_t index)
 
 
 /* SF1 unit: claude_main_r1 part 8 of 29 */
-/* 0x80017844: sub_80017844 (retail inventory name). One-shot restart request: sets the small-data latch, deletes the bomb marker, resets the interface mode and queues LevelDoRestart through sub_800CA780(1, 8, LevelDoRestart). Reconstructed from the US retail executable. */
-void sub_80017844(int32_t unused)
+/* 0x80017844: LevelRequestRestart (retail inventory name). One-shot restart request: sets the small-data latch, deletes the bomb marker, resets the interface mode and queues LevelDoRestart through EGSDisplayFadeStart(1, 8, LevelDoRestart). Reconstructed from the US retail executable. */
+void LevelRequestRestart(int32_t unused)
 {
     extern uint8_t SfByte_80115CCA;
     extern void InterfaceDeleteBomb(void);
     extern void InterfaceSetMode(int32_t mode);
     extern void LevelDoRestart(void);
-    extern void sub_800CA780(int32_t a, int32_t b, void (*callback)(void));
+    extern void EGSDisplayFadeStart(int32_t a, int32_t b, void (*callback)(void));
 
     (void)unused;
     if (SfByte_80115CCA == 0) {
         SfByte_80115CCA = 1;
         InterfaceDeleteBomb();
         InterfaceSetMode(0);
-        sub_800CA780(1, 8, LevelDoRestart);
+        EGSDisplayFadeStart(1, 8, LevelDoRestart);
     }
 }
 
 
 /* SF1 unit: claude_main_r1 part 25 of 29 */
-/* 0x80017890: sub_80017890 (retail inventory name). One-shot: shows the pending mission message (unless suppressed) for twice its length plus 224 ticks, calls sub_80017844(0) and queues sub_8001793C. Match-main round 2, reconstructed from the US retail executable. */
-void sub_80017890(void)
+/* 0x80017890: LevelShowFailureAndRestart (retail inventory name). One-shot: shows the pending mission message (unless suppressed) for twice its length plus 224 ticks, calls LevelRequestRestart(0) and queues LevelRestartTimerCallback. Match-main round 2, reconstructed from the US retail executable. */
+void LevelShowFailureAndRestart(void)
 {
     extern uint8_t SfByte_80115CC8;
     extern uint8_t SfByte_80115CC9;
     extern char *SfWord_801162DC;
     extern size_t strlen(const char *s);
     extern int32_t LevelMissionCtrMsg(char *msg, int32_t ticks);
-    extern void sub_80017844(int32_t a);
-    extern void sub_8001793C(void);
+    extern void LevelRequestRestart(int32_t a);
+    extern void LevelRestartTimerCallback(void);
     extern void SysExeTickQueueTimer(void *callback, int32_t ticks, int32_t data);
 
     if (SfByte_80115CC9 == 0) {
         SfByte_80115CC9 = 1;
         if (SfByte_80115CC8 == 0)
             LevelMissionCtrMsg(SfWord_801162DC, (int32_t)strlen(SfWord_801162DC) * 2 + 224);
-        sub_80017844(0);
-        SysExeTickQueueTimer((void *)(uintptr_t)sub_8001793C, 0, 0);
+        LevelRequestRestart(0);
+        SysExeTickQueueTimer((void *)(uintptr_t)LevelRestartTimerCallback, 0, 0);
     }
 }
 
@@ -463,24 +463,24 @@ void sub_80017890(void)
 /* Retail 0x80017904, 56 bytes. Calls the existing game-over handler only while both message latches are clear. The function name remains authored.
  * Reconstructed from US retail. */
 #ifdef SF_PS1_MATCHING
-void sub_80017904(void)
+void LevelFailIfNotEnding(void)
 {
     extern uint8_t SfByte_80115CC8;
     extern uint8_t SfByte_80115CC9;
-    extern void sub_80017890(void);
+    extern void LevelShowFailureAndRestart(void);
     if (!SfByte_80115CC9 && !SfByte_80115CC8)
-        sub_80017890();
+        LevelShowFailureAndRestart();
 }
 #endif
 
 /* Retail 0x8001793C, 52 bytes. Timer callback that disables menu input and forwards its argument to the existing restart request. The argument is forwarded unchanged and its original name is unknown.
  * Reconstructed from US retail. */
 #ifdef SF_PS1_MATCHING
-void sub_8001793C(int32_t argument)
+void LevelRestartTimerCallback(int32_t argument)
 {
-    extern void sub_80017844(int32_t argument);
+    extern void LevelRequestRestart(int32_t argument);
     JoystickDeactivateMenu(1);
-    sub_80017844(argument);
+    LevelRequestRestart(argument);
 }
 #endif
 
@@ -505,7 +505,7 @@ void LevelMissionFailed(int16_t reason, int32_t xa, uint8_t secondary)
     extern void sfMissionPlayXA(int32_t track, int32_t entity, int32_t force) __asm__("SysPlayXA");
     extern void StringObjectiveMsg(char *buffer, int16_t reason, uint8_t secondary, int32_t complete);
     extern int32_t LevelMissionCtrMsg(char *message, int32_t ticks);
-    extern void sub_8001793C(int32_t argument);
+    extern void LevelRestartTimerCallback(int32_t argument);
     char message[32];
 
     if (sfMissionPlayer->health->health <= 0)
@@ -542,7 +542,7 @@ void LevelMissionFailed(int16_t reason, int32_t xa, uint8_t secondary)
         mNextTickAllowMsgMissionFailed = sfMissionTick + LevelMissionCtrMsg(message, 200) + 16;
         SetNextTickAllowMsgLongText(mNextTickAllowMsgMissionFailed);
     }
-    SysExeTickQueueTimer((void *)(uintptr_t)sub_8001793C, 200, 0);
+    SysExeTickQueueTimer((void *)(uintptr_t)LevelRestartTimerCallback, 200, 0);
 }
 #endif
 
@@ -569,7 +569,7 @@ void LevelObjectivesIncomplete(const char * message)
 /* SF1 unit: demo_map_matches part 246 of 270 */
 #ifdef SF_PS1_MATCHING
 /* US retail 0x80017BB0: reports a mission failure, with a level-specific voice cue. */
-void sub_80017BB0(void)
+void LevelReportMissionFailed(void)
 {
     extern uint8_t SfByte_80116B24;
     extern uint16_t sfMissionLevel __asm__("gSysInfo");
@@ -619,7 +619,7 @@ void LevelObjectiveComplete(int16_t objective)
     extern char *sfObjectiveReminder __asm__("SfWord_801162E0");
     extern uint8_t SfByte_80116B24;
     extern uint32_t gExeTick;
-    extern void sub_80017ED8(int32_t objective, int32_t source);
+    extern void LevelObjectiveAdd(int32_t objective, int32_t source);
     extern void StringObjectiveMsg(char *msg, int32_t objective, uint32_t primary, uint32_t secondary);
     extern uint32_t TextStatusMessage(const char *msg, int32_t ticks);
     extern int32_t LevelMissionCtrMsg(char *msg, int32_t ticks);
@@ -631,7 +631,7 @@ void LevelObjectiveComplete(int16_t objective)
         if (sfObjectiveStatus) {
             uint32_t mask = 1U << objective;
             if (!(sfObjectiveStatus->reported & mask))
-                sub_80017ED8(objective, -1);
+                LevelObjectiveAdd(objective, -1);
             sfObjectiveStatus->notified |= mask;
         }
         StringObjectiveMsg(message, objective, 1, 1);
@@ -720,9 +720,9 @@ void LevelRemoveContactMeiXingMsgForAddingObjectiveMsg(void)
 
 
 /* SF1 unit: demo_map_matches part 97 of 270 */
-/* 0x80017ED8: sub_80017ED8 (prototype and demo SIPHON.MAP name LevelObjectiveAdd; already bound under this name for its callers). Adds objective `objective` to the NPC objective state: when its bit is not yet set in words 6 and 7 it sets both and, at most once per gExeTick, plays the optional quip (clearing any pending Mei-Xing contact message first) or queues the delayed contact or objective message timer. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80017ED8: LevelObjectiveAdd (prototype and demo SIPHON.MAP name LevelObjectiveAdd; already bound under this name for its callers). Adds objective `objective` to the NPC objective state: when its bit is not yet set in words 6 and 7 it sets both and, at most once per gExeTick, plays the optional quip (clearing any pending Mei-Xing contact message first) or queues the delayed contact or objective message timer. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_80017ED8(int32_t objective, int32_t quipFrom)
+void LevelObjectiveAdd(int32_t objective, int32_t quipFrom)
 {
     extern uint32_t *SfNpcObjectiveState;
     extern uint32_t mLastTickAddedObjectives;

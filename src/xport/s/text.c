@@ -44,11 +44,11 @@ sint32 sub_80085EB0(uint16 a1, uint32 a2, sint32 a3, sint32 a4)
     if (item == 65535u)
         return item;
     object = sub_80083584(item);
-    sub_800834D8();
+    TextExpirePersistentStrings();
     sf_EGSListAdd(0x801160D8u, (sint32)object);
     flags = r_u8(object + 20u);
     w_u8(object + 20u, (flags & 127u) | 2u);
-    sub_800835C8((sint32)object);
+    TextAlignStringLines((sint32)object);
     w_u16(object + 22u, a1);
     w_u8(object + 16u, 224u);
     w_u8(object + 17u, 224u);

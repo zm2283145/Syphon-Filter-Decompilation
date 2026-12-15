@@ -160,7 +160,7 @@ sint32 sub_80049ACC(void)
     return result;
 }
 
-sint32 sub_80040B50(uint32 a1, uint32 a2)
+sint32 InterfaceStepAnimLevel(uint32 a1, uint32 a2)
 {
     FUNCTION_MARKER(0x80040B50u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -243,7 +243,7 @@ uint32 sub_80086208(uint32 a1, uint32 a2, uint32 a3)
 
     result = SF_DRAFT_PTR(int, sub_80083584(a1));
     if (result)
-        return sub_80083750(sf_draft_guest_address(result), a2, a3);
+        return TextMoveStringChain(sf_draft_guest_address(result), a2, a3);
     return sf_draft_guest_address(result);
 }
 
@@ -309,7 +309,7 @@ sint32 sub_80100F64(sint32 a1)
     return sf__padSioRW(a1, -2);
 }
 
-sint32 sub_80014D24(uint32 a1)
+sint32 SysChangeLevel(uint32 a1)
 {
     FUNCTION_MARKER(0x80014D24u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -370,7 +370,7 @@ sint32 sub_80088244(sint32 a1)
     int vars0;
 
     (*SF_DRAFT_PTR(uint32, 0x1F800000)) = sf_draft_guest_address(&vars0);
-    sub_80079AFC(a1);
+    GobjCollideLoop(a1);
     return 0;
 }
 
@@ -420,7 +420,7 @@ sint32 sub_80076990(uint32 a1)
     return sub_80076630(sf_draft_guest_address(a1_view + 12), sf_draft_guest_address(a1_view), ((a1_view[10] & 0x8000) != 0 ? 0x29A : 0), 0);
 }
 
-sint32 sub_8006C0E8(sint32 a1, uint32 a2, uint32 a3, uint32 a4)
+sint32 SysPlaySongVolPanPitch(sint32 a1, uint32 a2, uint32 a3, uint32 a4)
 {
     FUNCTION_MARKER(0x8006C0E8u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -477,7 +477,7 @@ sint32 sf_SsInit(void)
     return sf__SsInit();
 }
 
-uint32 sub_80031918(sint32 a1)
+uint32 TargetResetRecord(sint32 a1)
 {
     FUNCTION_MARKER(0x80031918u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */

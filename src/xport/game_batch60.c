@@ -19,7 +19,7 @@ uint32 sub_800CA718(void)
 
     *SF_DRAFT_PTR(_WORD, (v0 + 2160)) = 1;
     *SF_DRAFT_PTR(_WORD, (v0 + 2162)) = 255;
-    sub_800CA618();
+    EGSDisplayResetBuffers();
     return sub_800CA6EC();
 }
 
@@ -115,7 +115,7 @@ sint32 sub_8006725C(sint32 a1, sint32 a2)
 
 // FUNCTION_MARKER 0x800CA750u 0x800ca750
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-uint32 sub_800CA750(void)
+uint32 EGSDisplayFadeClear(void)
 {
     FUNCTION_MARKER(0x800CA750u, "SCUS_942.40");
     int v0 = SF_DRAFT_GP;
@@ -167,7 +167,7 @@ uint32 sf_EGSDisplayAddMovie(uint32 display)
 
 // FUNCTION_MARKER 0x800C6264u 0x800c6264
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-uint32 sub_800C6264(void)
+uint32 ResetXARequestQueue(void)
 {
     FUNCTION_MARKER(0x800C6264u, "SCUS_942.40");
     int v0 = SF_DRAFT_GP;
@@ -242,10 +242,10 @@ sint32 sub_800CCDA8(void)
 
 // FUNCTION_MARKER 0x800BED04u 0x800bed04
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_800BED04(sint32 a1, sint32 a2)
+sint32 SoundRegisterVABWhole(sint32 a1, sint32 a2)
 {
     FUNCTION_MARKER(0x800BED04u, "SCUS_942.40");
-    return sub_800BED9C(a1, a2, 0);
+    return SoundRegisterVABPartly(a1, a2, 0);
 }
 
 // FUNCTION_MARKER 0x8006CF48u 0x8006cf48

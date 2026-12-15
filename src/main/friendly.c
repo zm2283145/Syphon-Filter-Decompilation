@@ -23,7 +23,7 @@ uint8_t sub_8008B164(void *object, int32_t edge, uint8_t take)
         SfEdgeOutput *output;
     } SfEdgeMovement;
     extern SfEdgeSlot SfFriendlyEdges_8010D038[];
-    extern void sub_8008AD30(void *object, int32_t edge);
+    extern void FriendlyGobjPrepareEdgeGroup(void *object, int32_t edge);
 #define SF_EDGE_MOVEMENT (*(SfEdgeMovement **)((uint8_t *)object + 12))
     SfFoundEdge *found = 0;
     int32_t mode = 0;
@@ -40,7 +40,7 @@ uint8_t sub_8008B164(void *object, int32_t edge, uint8_t take)
     } else if (edge == 6) {
         mode = 3;
     }
-    sub_8008AD30(object, edge);
+    FriendlyGobjPrepareEdgeGroup(object, edge);
     /* The retail caller contract requires a live object and movement state here. */
     movement = SF_EDGE_MOVEMENT;
     if (!(movement->edges & (1U << edge)))
@@ -110,7 +110,7 @@ void FriendlyGobjUnNegateFaceListYs(void *object)
 void sub_8008B410(void *object)
 {
     SF_SPAD_STACK_ENTER();
-    sub_8008A41C(object);
+    FriendlyGobjCollectEdges(object);
     SF_SPAD_STACK_LEAVE_WAIT();
 }
 
@@ -118,8 +118,8 @@ void sub_8008B410(void *object)
 /* SF1 unit: egs_misc_b part 23 of 28 */
 void sub_8008B44C(void *gobj)
 {
-    sub_80088154(gobj);
-    SF_SPAD_CALL1(sub_80088770, gobj);
+    FriendlyGobjQueryHotBoxes(gobj);
+    SF_SPAD_CALL1(FriendlyGobjSnapToFloor, gobj);
     SF_SPAD_CALL1(nullsub_10, gobj);
     SF_SPAD_CALL0_WAIT(sub_80087E64);
 }
@@ -149,8 +149,8 @@ void FriendlyRevertPlayerAndCameraFaceListsAfterUse(void)
 
 
 /* SF1 unit: claude_main_r1 part 29 of 29 */
-/* 0x8008B5BC: sub_8008B5BC (retail inventory name). Returns the use message of an item; for items 18 and 19 formats it with the plural suffix by the gWeaponInfo[19]/[20] count byte into the shared buffer SfData_80121718. Match-main round 3 (kept in this unit, where gWeaponInfo has no host array bound), reconstructed from the US retail executable. */
-char *sub_8008B5BC(int16_t item)
+/* 0x8008B5BC: UseMsgGetItemText (retail inventory name). Returns the use message of an item; for items 18 and 19 formats it with the plural suffix by the gWeaponInfo[19]/[20] count byte into the shared buffer SfData_80121718. Match-main round 3 (kept in this unit, where gWeaponInfo has no host array bound), reconstructed from the US retail executable. */
+char *UseMsgGetItemText(int16_t item)
 {
     typedef struct SfAmInfo {
         uint8_t pad00[10];

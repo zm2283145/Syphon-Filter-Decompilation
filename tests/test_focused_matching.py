@@ -28,5 +28,5 @@ int Unrelated(void) { /* Child(); */ const char *s="Parent()"; return 0; }
 
 def test_current_position_helper_includes_real_frame_callers():
     selected = affected_functions(call_graph(ROOT), ['EGSMath_VectorINTtoFIX'])
-    assert {'EGSMath_VectorINTtoFIX', 'sub_80019A3C', 'sub_80019D60', 'sub_80019DBC',
+    assert {'EGSMath_VectorINTtoFIX', 'CameraUpdatePositionState', 'CameraUpdateLeadPosition', 'CameraUpdateWatchPosition',
             'CameraSetLeadFrame', 'CameraSetWatchFrame'} <= set(selected)

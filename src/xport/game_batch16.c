@@ -7,7 +7,7 @@ uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
 
 /* TODO Resolve external dependency signatures */
 
-sint32 sub_80072274(sint32 a1, sint32 a2, uint32 a3, uint32 a4)
+sint32 CollisionGobjExchangeMomentum(sint32 a1, sint32 a2, uint32 a3, uint32 a4)
 {
     FUNCTION_MARKER(0x80072274u, "SCUS_942.40");
     /* TODO Unverified native translation; output fourth words are branch dependent */
@@ -461,7 +461,7 @@ sint32 sub_80045F84(sint32 a1, uint32 a2)
     return result;
 }
 
-sint32 sub_8001E350(void)
+sint32 GameCameraPlaceOrbit(void)
 {
     union
     {
@@ -572,23 +572,23 @@ sint32 sub_8001E350(void)
     return 1;
 }
 
-sint32 sub_8001EE00(void)
+sint32 GameCameraUpdateCallback(void)
 {
     uint32 camera, timer, index, event;
     uint32 position[4], orientation[4], alternate[4], neutral[4];
     uint32 output[4] = {0};
     FUNCTION_MARKER(0x8001EE00u, "SCUS_942.40");
     if (r_u8(0x8011921Au) == 1u)
-        sub_8001E8A4();
+        GameCameraSnapToTargets();
     else
     {
         sub_8001D9A4();
         sub_8001E314();
         sub_8001B51C();
-        sub_8001E350();
+        GameCameraPlaceOrbit();
         /* Native fourth-word padding follows the reviewed XYZ request contract */
-        sub_8001E710(sf_draft_guest_address(output));
-        sub_80020258();
+        GameCameraSetLookAhead(sf_draft_guest_address(output));
+        GameCameraClampCollision();
     }
     if (r_u32(0x801191F4u) == 7u && r_u32(0x801191ECu) == 0u)
     {
@@ -655,7 +655,7 @@ sint32 sub_800654F4(sint32 a1, sint32 a2)
 
     FUNCTION_MARKER(0x800654F4u, "SCUS_942.40");
     w_u8(r_u32(object + 28u) + 77u, (uint8)slot);
-    sub_80032784(a1, (sint32)(0x8011CF28u + 216u * slot), 2, 2);
+    TargetInitGobj(a1, (sint32)(0x8011CF28u + 216u * slot), 2, 2);
     w_u16(r_u32(object + 20u) + 2u, 1);
     w_u32(r_u32(object + 20u) + 180u, 0);
     w_u32(r_u32(object + 20u) + 184u, 0);
@@ -786,7 +786,7 @@ sint32 sub_80029924(sint32 a1, uint32 a2)
                     v10 = SF_DRAFT_PTR(_DWORD, (uint32)v9 + 44u * (uint32)v5);
                     v11 = SF_DRAFT_PTR(_BYTE, (v8 + 8));
                     if (v10[6])
-                        v7 = sub_800287AC(a1, sf_draft_guest_address(v10), v8 + 8);
+                        v7 = CASSelectSequence(a1, sf_draft_guest_address(v10), v8 + 8);
                     *SF_DRAFT_PTR(_DWORD, v4) = -1;
                     v12 = 0;
                     v13 = v4;
@@ -812,9 +812,9 @@ sint32 sub_80029924(sint32 a1, uint32 a2)
                     }
                     *SF_DRAFT_PTR(_DWORD, v4) = v12;
                 LABEL_13:
-                    if ((uint8)sub_800283E0(a1, sf_draft_guest_address(v10), sf_draft_guest_address(v11)))
+                    if ((uint8)CASRuleCheckFlags(a1, sf_draft_guest_address(v10), sf_draft_guest_address(v11)))
                     {
-                        sub_80029048(a1, sf_draft_guest_address(v10), sf_draft_guest_address(v11), v7);
+                        CASStartSequence(a1, sf_draft_guest_address(v10), sf_draft_guest_address(v11), v7);
                         sub_800284C8(a1, sf_draft_guest_address(v10), sf_draft_guest_address(v11), v7);
                         if (!v25 || *SF_DRAFT_PTR(_DWORD, v4) == -1 || *SF_DRAFT_PTR(_DWORD, (4 * *SF_DRAFT_PTR(_DWORD, v4) + v4 + 16)) != 1)
                         {
@@ -874,7 +874,7 @@ sint32 sub_80029924(sint32 a1, uint32 a2)
     return result;
 }
 
-sint32 sub_80032340(sint32 a1)
+sint32 TargetPickForGobj(sint32 a1)
 {
     FUNCTION_MARKER(0x80032340u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -907,7 +907,7 @@ sint32 sub_80032340(sint32 a1)
         v6 = *SF_DRAFT_PTR(_DWORD, (a1 + 28));
         v2 = (*SF_DRAFT_PTR(uint32, SF_ADDR_gPlayerOffset));
         if (v6 && (*SF_DRAFT_PTR(_DWORD, (v6 + 32)) & 1) != 0 || (*SF_DRAFT_PTR(_DWORD, (v6 + 32)) & 0x100000) != 0 && (*SF_DRAFT_PTR(uint16, SF_ADDR_gSysInfo)) == 13)
-            v2 = sub_80056F8C(*SF_DRAFT_PTR(__int16, (a1 + 2)));
+            v2 = NPCPickNPCTarget(*SF_DRAFT_PTR(__int16, (a1 + 2)));
     }
     else
     {
@@ -952,7 +952,7 @@ sint32 sub_80032340(sint32 a1)
                         v16 = *SF_DRAFT_PTR(__int16, (v13 + 2));
                         if (v16 != *SF_DRAFT_PTR(__int16, (a1 + 2)) && (!(*SF_DRAFT_PTR(uint8, 0x80116B7Cu)) || v16 != **(__int16 **)(a1 + 20)))
                         {
-                            v17 = (uint8)sub_80031F2C(a1, v16, 1);
+                            v17 = (uint8)TargetCheckCandidateVisible(a1, v16, 1);
                             if (v17 != 1)
                                 goto LABEL_43;
                             if ((*SF_DRAFT_PTR(uint8, 0x80116B7Cu)) && (*SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (v13 + 20)) + 4)) & 0x10) == 0)
@@ -1009,7 +1009,7 @@ sint32 sub_80032340(sint32 a1)
     return v2;
 }
 
-sint32 sub_80035F4C(uint32 a1, uint32 a2, uint32 a3)
+sint32 JoystickTransformCameraVector(uint32 a1, uint32 a2, uint32 a3)
 {
     uint32 *source = SF_DRAFT_PTR(uint32, a1);
     uint32 *direction = SF_DRAFT_PTR(uint32, a2);
@@ -1415,7 +1415,7 @@ static uint32 sf_input_vector_bit(uint32 address, uint32 bit)
     return r_u32(word) & (1u << (adjusted & 31u));
 }
 
-void sub_80038AB4(sint32 a1, sint32 a2)
+void JoystickUpdateController(sint32 a1, sint32 a2)
 {
     FUNCTION_MARKER(0x80038AB4u, "SCUS_942.40");
     uint32 state = (uint32)a1, pad = (uint32)a2;
@@ -1425,7 +1425,7 @@ void sub_80038AB4(sint32 a1, sint32 a2)
     uint32 source, destination, row, column, first, second, both, mode;
     uint32 values[4];
     w_u8(state + 20u, sf_input_vector_bit(pad + 4u, bit) != 0u);
-    sub_800357CC(a1, a2);
+    JoystickUpdateButtonPair(a1, a2);
     destination = vectors;
     for (row = 0; row < 4u; ++row, destination += 60u)
     {
@@ -1435,15 +1435,15 @@ void sub_80038AB4(sint32 a1, sint32 a2)
         w_u32(destination + 40u, 0xFFFFFFFFu);
         w_u32(destination + 36u, 0xFFFFFFFFu);
     }
-    sub_800358DC(pad + 12u, 0, table + 64u);
+    JoystickStickToDirection(pad + 12u, 0, table + 64u);
     mode = r_u32(state + 24u);
     w_u32(table + 92u, mode == 1u ? 4096u : mode == 2u ? (uint32)-4096 : 0u);
     w_u32(table + 96u, 0);
     w_u32(table + 100u, 0);
     if (r_u8(pad + 2u))
     {
-        sub_800358DC(pad + 28u, 1, table + 36u);
-        sub_800358DC(pad + 44u, 1, table + 8u);
+        JoystickStickToDirection(pad + 28u, 1, table + 36u);
+        JoystickStickToDirection(pad + 44u, 1, table + 8u);
     }
     else
     {
@@ -1454,8 +1454,8 @@ void sub_80038AB4(sint32 a1, sint32 a2)
         w_u32(table + 12u, 0);
         w_u32(table + 16u, 0);
     }
-    sub_80035B24(a1);
-    sub_80035C04(state);
+    JoystickUpdateDirSlots(a1);
+    JoystickReloadDirDefaults(state);
     source = table;
     for (row = 0; row < 4u; ++row, source += 28u)
     {
@@ -1500,15 +1500,15 @@ void sub_80038AB4(sint32 a1, sint32 a2)
         }
         destination += 60u;
     } while ((sint32)destination < (sint32)(vectors + 240u));
-    sub_80035D58(state);
+    JoystickUpdateInputState(state);
     sub_80035F44(a1);
-    sub_80038098(state);
-    sub_800362C4(state);
-    sub_80036A1C(a1);
-    sub_800382B0(state);
+    JoystickUpdateAimState(state);
+    JoystickUpdateMovement(state);
+    JoystickUpdateLook(a1);
+    JoystickUpdateFacing(state);
 }
 
-sint32 sub_80075B08(uint32 a1)
+sint32 CobjLoop(uint32 a1)
 {
     FUNCTION_MARKER(0x80075B08u, "SCUS_942.40");
     sint32 group_index = -3;

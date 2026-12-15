@@ -35,7 +35,7 @@ static void transform(const SfOffset4 *offset,SfAddress frame,SfOffset4 *positio
 
 
 #ifdef SF_FRAME_COPY_CONTRACT_TEST
-void sub_80019A3C(SfPositionState *state,const SfOffset4 *input,uint8_t enabled)
+void CameraUpdatePositionState(SfPositionState *state,const SfOffset4 *input,uint8_t enabled)
 {
     SfOffset4 *position = &state->value_00;
     uint32 i;
@@ -47,9 +47,9 @@ void sub_80019A3C(SfPositionState *state,const SfOffset4 *input,uint8_t enabled)
 
 
 #ifdef SF_FRAME_COPY_CONTRACT_TEST
-sint32 sf_sub_80019A3C(uint32 position,uint32 input,uint32 vector)
+sint32 sf_CameraUpdatePositionState(uint32 position,uint32 input,uint32 vector)
 {
-    sub_80019A3C(SF_DRAFT_PTR(SfPositionState,position),SF_DRAFT_PTR(SfOffset4,input),(uint8_t)vector);
+    CameraUpdatePositionState(SF_DRAFT_PTR(SfPositionState,position),SF_DRAFT_PTR(SfOffset4,input),(uint8_t)vector);
     return 0x13579bdf;
 }
 #endif
@@ -89,14 +89,14 @@ sint32 sf_EGSFrameGetOrientation(uint32 frame,uint32 relative,uint32 orientation
 /* Replace only the two old unguarded transform stubs in camera_frame_calls.c.
  * Its existing record()/transform() helpers remain in that host-only file. */
 #ifdef SF_FRAME_SDK_CONTRACT_TEST
-uint32_t sub_80019B94(const SfOffset4 *offset, uintptr_t frame, SfOffset4 *position)
+uint32_t CameraTransformPointLevel(const SfOffset4 *offset, uintptr_t frame, SfOffset4 *position)
 {
     record(1,(uintptr_t)offset,frame,(uintptr_t)position,0,offset);
     transform(offset,(SfAddress)frame,position);
     return 0xdeadbeefu;
 }
-sint32 sf_sub_80019B94(sint32 offset, sint32 frame, uint32 position)
+sint32 sf_CameraTransformPointLevel(sint32 offset, sint32 frame, uint32 position)
 {
-    return (sint32)sub_80019B94(SF_DRAFT_PTR(SfOffset4,(uint32)offset),(uint32)frame,SF_DRAFT_PTR(SfOffset4,position));
+    return (sint32)CameraTransformPointLevel(SF_DRAFT_PTR(SfOffset4,(uint32)offset),(uint32)frame,SF_DRAFT_PTR(SfOffset4,position));
 }
 #endif

@@ -13,7 +13,7 @@ sint32 sub_80147924(void)
     w_u8(0x8014A810u, (uint8)sf_TextAddWindow(0u - 106u, 0u - 38u, 204u, 79u));
     w_u8(0x8014A811u, (uint8)sf_TextAddWindow(0u, 0u - 22u, 98u, 63u));
     sub_800CA718();
-    sub_800CA780(0xFFFFFFFFu, 51u, 0);
+    EGSDisplayFadeStart(0xFFFFFFFFu, 51u, 0);
     w_u32(0x8014A8ECu, 0u);
     /* TODO Original callee export unavailable; preserve exact no-argument transfer */
     sf_draft_call(0x8013F52Cu, 0u, NULL);

@@ -1,0 +1,3767 @@
+{
+ "schema_version": 1,
+ "scope": "SF1 cleanup: descriptive names for matched US MAIN functions that kept sub_ placeholders. prototype_correspondence names come from the prototype or demo MAP via the cited function; reconstructed_from_behavior names describe what the matched body does and are not original identifiers. Names were reviewed against each body, its callers and its header comment. No matching credit from renaming.",
+ "source_reference": "MrSapps/UnfilteredSyphon 8950f27 (prototype orientation, used with the author's permission)",
+ "renamed_unique_addresses": 336,
+ "renamed_definition_count": 336,
+ "function_definitions_preserved": true,
+ "entries": [
+  {
+   "old_name": "sub_80014D24",
+   "new_name": "SysChangeLevel",
+   "retail_address": "0x80014D24",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/main.c"
+   ],
+   "identity_evidence": "MENU overlay imports 0x80014D24 as SysChangeLevel; clamps level (<21), SysHalt(4), stores gSysInfo[0]; called by end-of-level and save load.",
+   "original_symbol": "SysChangeLevel"
+  },
+  {
+   "old_name": "sub_80014FF8",
+   "new_name": "SysExecute",
+   "retail_address": "0x80014FF8",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/main.c"
+   ],
+   "identity_evidence": "Counterpart of SIPHON.MAP SysExecute (system.c); one game frame update called by MainLoop.",
+   "original_symbol": "SysExecute"
+  },
+  {
+   "old_name": "sub_800156DC",
+   "new_name": "SysCopyMessageQueue",
+   "retail_address": "0x800156DC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/system.c"
+   ],
+   "identity_evidence": "Copies queued system messages from one message queue to another; called from the main loop."
+  },
+  {
+   "old_name": "sub_80015DC8",
+   "new_name": "SysMovieTransitionTick",
+   "retail_address": "0x80015DC8",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/system.c"
+   ],
+   "identity_evidence": "Per-frame movie transition: counts frames, fades, loads overlay, then calls pending callback."
+  },
+  {
+   "old_name": "sub_8001625C",
+   "new_name": "SysResetLetterBox",
+   "retail_address": "0x8001625C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/system.c"
+   ],
+   "identity_evidence": "Calls GameSysSetLetterBoxMode(0) unless radio/camera conditions block it; queued as a delayed callback."
+  },
+  {
+   "old_name": "sub_80016994",
+   "new_name": "SysExeTickUpdateTimers",
+   "retail_address": "0x80016994",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/system.c"
+   ],
+   "identity_evidence": "Decrements exe-tick timers, unlinks expired ones and runs their callbacks; called from main.c each tick."
+  },
+  {
+   "old_name": "sub_80016B14",
+   "new_name": "GameFuzzyXZDistancePoint2Point",
+   "retail_address": "0x80016B14",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/game.c"
+   ],
+   "identity_evidence": "Body identical to FuzzyXZDistancePoint2Point (egsdisp.c) and SF2 twin: octagonal approximation of XZ distance between two points; game.c copy."
+  },
+  {
+   "old_name": "sub_80016B98",
+   "new_name": "GameReactivateTerrain",
+   "retail_address": "0x80016B98",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/game.c"
+   ],
+   "identity_evidence": "Level message 17 handler (data table): TerrainUpdateActivation on scratchpad stack, CheckStreamRequests, reposts message 17."
+  },
+  {
+   "old_name": "sub_80016DA0",
+   "new_name": "GameObjectApplyStartOffset",
+   "retail_address": "0x80016DA0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/game.c"
+   ],
+   "identity_evidence": "Moves an object's frame to its position plus extra-record offset via EGSFrameSetPosition when the offset is non-zero."
+  },
+  {
+   "old_name": "sub_8001748C",
+   "new_name": "LevelDoEOLMovie",
+   "retail_address": "0x8001748C",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/level.c"
+   ],
+   "identity_evidence": "Prototype MAP name per comment; pops state, runs optional callback, plays the end-of-level movie for the level.",
+   "original_symbol": "LevelDoEOLMovie"
+  },
+  {
+   "old_name": "sub_800175C8",
+   "new_name": "LevelEOLMovieWaitXA",
+   "retail_address": "0x800175C8",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/level.c"
+   ],
+   "identity_evidence": "Requeues itself while XA audio plays, then stops the song on level 19 and plays the EOL movie (sub_8001748C)."
+  },
+  {
+   "old_name": "sub_80017630",
+   "new_name": "LevelEOLFadeDone",
+   "retail_address": "0x80017630",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/level.c"
+   ],
+   "identity_evidence": "End-of-level fade completion callback, set by sub_80017698; restarts instead when the player is dead."
+  },
+  {
+   "old_name": "sub_800177CC",
+   "new_name": "LevelStartZoom",
+   "retail_address": "0x800177CC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/level.c"
+   ],
+   "identity_evidence": "Queues the level zoom and cuts the camera behind the player."
+  },
+  {
+   "old_name": "sub_80017844",
+   "new_name": "LevelRequestRestart",
+   "retail_address": "0x80017844",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/level.c"
+   ],
+   "identity_evidence": "One-shot latch requesting a level restart."
+  },
+  {
+   "old_name": "sub_80017890",
+   "new_name": "LevelShowFailureAndRestart",
+   "retail_address": "0x80017890",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/level.c"
+   ],
+   "identity_evidence": "Shows the mission failure message then requests a restart."
+  },
+  {
+   "old_name": "sub_80017904",
+   "new_name": "LevelFailIfNotEnding",
+   "retail_address": "0x80017904",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/level.c"
+   ],
+   "identity_evidence": "Calls sub_80017890 only when both end-of-level latches are clear."
+  },
+  {
+   "old_name": "sub_8001793C",
+   "new_name": "LevelRestartTimerCallback",
+   "retail_address": "0x8001793C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/level.c"
+   ],
+   "identity_evidence": "Timer callback that disables the menu and requests a level restart."
+  },
+  {
+   "old_name": "sub_80017BB0",
+   "new_name": "LevelReportMissionFailed",
+   "retail_address": "0x80017BB0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/level.c"
+   ],
+   "identity_evidence": "Reports mission failure with a voice cue."
+  },
+  {
+   "old_name": "sub_80017ED8",
+   "new_name": "LevelObjectiveAdd",
+   "retail_address": "0x80017ED8",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/level.c"
+   ],
+   "identity_evidence": "Prototype and demo MAP name per comment; sets objective bits and plays quip or queues objective message.",
+   "original_symbol": "LevelObjectiveAdd"
+  },
+  {
+   "old_name": "sub_80018A70",
+   "new_name": "CameraMoveChannelAccess",
+   "retail_address": "0x80018A70",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Dispatches operation 0-7 on one camera move channel; called from CameraAccessMoveInfo."
+  },
+  {
+   "old_name": "sub_80018C0C",
+   "new_name": "CameraMoveAccessValue",
+   "retail_address": "0x80018C0C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Command 0 reads the channel value (sub_80018CFC), command 1 writes it back (sub_80018D68); under CameraAccessMoveInfo dispatch."
+  },
+  {
+   "old_name": "sub_80018CFC",
+   "new_name": "CameraMoveReadValue",
+   "retail_address": "0x80018CFC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Copies a move channel value (one word or four) into scratch and records the source pointer; read path of CameraAccessMoveInfo."
+  },
+  {
+   "old_name": "sub_80018D68",
+   "new_name": "CameraMoveWriteValue",
+   "retail_address": "0x80018D68",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Writes scratch back into the move channel value per component mask, also updating the auxiliary copy; write path of CameraAccessMoveInfo."
+  },
+  {
+   "old_name": "sub_80018E78",
+   "new_name": "CameraMoveSetTarget",
+   "retail_address": "0x80018E78",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Set dispatcher by channel type: scalar sub_80018FB8, vector sub_8001902C, angle sub_800191F0."
+  },
+  {
+   "old_name": "sub_80018EF4",
+   "new_name": "CameraMoveSetDirection",
+   "retail_address": "0x80018EF4",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "For angle channels only, sets the target from a direction vector via sub_800193EC."
+  },
+  {
+   "old_name": "sub_80018F3C",
+   "new_name": "CameraMoveAddTarget",
+   "retail_address": "0x80018F3C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Add dispatcher by channel type: calls sub_80019550, sub_80019580 or sub_800195D8."
+  },
+  {
+   "old_name": "sub_80018FB8",
+   "new_name": "CameraMoveSetScalarClamped",
+   "retail_address": "0x80018FB8",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Clamps a scalar to the channel min/max, stores it as target and marks the channel changed."
+  },
+  {
+   "old_name": "sub_8001902C",
+   "new_name": "CameraMoveSetVectorClamped",
+   "retail_address": "0x8001902C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Vector form: converts to frame-relative space minus reference, clamps per component, stores target and marks changed."
+  },
+  {
+   "old_name": "sub_800191F0",
+   "new_name": "CameraMoveSetAngleClamped",
+   "retail_address": "0x800191F0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Angle form: wraps and clamps pitch/yaw components into limits, stores target and marks changed."
+  },
+  {
+   "old_name": "sub_800193EC",
+   "new_name": "CameraMoveSetAngleFromDirection",
+   "retail_address": "0x800193EC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Converts a direction vector to pitch/yaw angles, then sets them through sub_800191F0."
+  },
+  {
+   "old_name": "sub_80019550",
+   "new_name": "CameraMoveAddScalar",
+   "retail_address": "0x80019550",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Adds the current scalar value to the input, then sets it through sub_80018FB8."
+  },
+  {
+   "old_name": "sub_80019580",
+   "new_name": "CameraMoveAddVector",
+   "retail_address": "0x80019580",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Adds the current vector value to the input, then sets it through sub_8001902C."
+  },
+  {
+   "old_name": "sub_800195D8",
+   "new_name": "CameraMoveAddAngle",
+   "retail_address": "0x800195D8",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Adds the current angle value to the input, then sets it through sub_800191F0."
+  },
+  {
+   "old_name": "sub_80019630",
+   "new_name": "CameraWrapAngle",
+   "retail_address": "0x80019630",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Wraps an angle into the signed half-turn range modulo 4096."
+  },
+  {
+   "old_name": "sub_800196AC",
+   "new_name": "CameraUnwrapAngleNear",
+   "retail_address": "0x800196AC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Adjusts an angle by whole turns so it lies within half a turn of a reference orientation."
+  },
+  {
+   "old_name": "sub_800196E4",
+   "new_name": "CameraMoveSnapToTarget",
+   "retail_address": "0x800196E4",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Copies the channel target into the current value (+0x10) for each masked component."
+  },
+  {
+   "old_name": "sub_8001987C",
+   "new_name": "CameraSaveRestoreWord",
+   "retail_address": "0x8001987C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Mode 0 saves a word and its address; mode 1 restores it when the flag matches; used by SfCameraAccessInfo."
+  },
+  {
+   "old_name": "sub_800198CC",
+   "new_name": "CameraSaveRestoreVector",
+   "retail_address": "0x800198CC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "16-byte vector form of sub_8001987C save/restore; used by SfCameraAccessInfo."
+  },
+  {
+   "old_name": "sub_80019954",
+   "new_name": "CameraUpdateInstance",
+   "retail_address": "0x80019954",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Per-camera update: lead and watch positions, vtable callbacks, move records, frame tracker; called from CameraUpdateBeforeDisplay."
+  },
+  {
+   "old_name": "sub_80019A3C",
+   "new_name": "CameraUpdatePositionState",
+   "retail_address": "0x80019A3C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Updates value, velocity and acceleration state from a new input sample; used by lead/watch position updates."
+  },
+  {
+   "old_name": "sub_80019B94",
+   "new_name": "CameraTransformPointLevel",
+   "retail_address": "0x80019B94",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Transforms a point through a yaw-only (level) frame basis plus translation."
+  },
+  {
+   "old_name": "sub_80019D60",
+   "new_name": "CameraUpdateLeadPosition",
+   "retail_address": "0x80019D60",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Transforms lead_offset through lead_frame, updates lead position state and orientation; called by CameraSetLeadFrame and per-camera update sub_80019954."
+  },
+  {
+   "old_name": "sub_80019DBC",
+   "new_name": "CameraUpdateWatchPosition",
+   "retail_address": "0x80019DBC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Watch-frame twin of the lead update: transforms the watch offset and updates watch position state; called by CameraSetWatchFrame and sub_80019954."
+  },
+  {
+   "old_name": "sub_80019E18",
+   "new_name": "CameraUpdateFrameTracker",
+   "retail_address": "0x80019E18",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Updates the camera frame tracker position and angles; called from sub_80019954."
+  },
+  {
+   "old_name": "sub_80019F24",
+   "new_name": "CameraUpdateMoves",
+   "retail_address": "0x80019F24",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Steps the nine camera move records each frame; called from sub_80019954."
+  },
+  {
+   "old_name": "sub_8001A0A4",
+   "new_name": "CameraMoveStepSpring",
+   "retail_address": "0x8001A0A4",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Per-move spring step dispatching to scalar, XZ and vector spring integrators; called from sub_80019F24."
+  },
+  {
+   "old_name": "sub_8001A7AC",
+   "new_name": "CameraSpringStepScalar",
+   "retail_address": "0x8001A7AC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Scalar spring/damper integration step for a camera move record; called from sub_8001A0A4."
+  },
+  {
+   "old_name": "sub_8001A924",
+   "new_name": "CameraSpringStepXZ",
+   "retail_address": "0x8001A924",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "XZ-plane vector spring/damper integration step for a camera move record; called from sub_8001A0A4."
+  },
+  {
+   "old_name": "sub_8001ABE4",
+   "new_name": "CameraSpringStepVector",
+   "retail_address": "0x8001ABE4",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "3D vector spring/damper integration step for a camera move record; called from sub_8001A0A4."
+  },
+  {
+   "old_name": "sub_8001AF64",
+   "new_name": "CameraSaveAndScaleDisplays",
+   "retail_address": "0x8001AF64",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Saves camera matrices and projections then applies display scaling; twin of CameraUpdateBeforeDisplay (that name already bound at 0x8001B040)."
+  },
+  {
+   "old_name": "sub_8001B224",
+   "new_name": "CameraMapMoveToView",
+   "retail_address": "0x8001B224",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Maps an x/y/z move input onto the camera side, up and forward axes and applies it to the target record."
+  },
+  {
+   "old_name": "sub_8001B584",
+   "new_name": "GameCameraApplyMode",
+   "retail_address": "0x8001B584",
+   "name_origin": "prototype_correspondence",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Comment: reconstruction using prototype GameCameraApplyMode (gamecam.c); body applies a game camera mode to move springs.",
+   "original_symbol": "GameCameraApplyMode"
+  },
+  {
+   "old_name": "sub_8001C780",
+   "new_name": "GameCameraRequestModeBit",
+   "retail_address": "0x8001C780",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Sets/clears a mode bit in the requested camera mode mask and returns whether that mode has highest priority."
+  },
+  {
+   "old_name": "sub_8001C838",
+   "new_name": "GameCameraRequestJoystickMode",
+   "retail_address": "0x8001C838",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/camera.c"
+   ],
+   "identity_evidence": "Updates joystick-mode request bits and sets the joystick mode to the highest-priority request (default 5)."
+  },
+  {
+   "old_name": "sub_8001E350",
+   "new_name": "GameCameraPlaceOrbit",
+   "retail_address": "0x8001E350",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/gamecam.c"
+   ],
+   "identity_evidence": "Places the camera on an orbit around the target from yaw/pitch/distance parameters."
+  },
+  {
+   "old_name": "sub_8001E710",
+   "new_name": "GameCameraSetLookAhead",
+   "retail_address": "0x8001E710",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/gamecam.c"
+   ],
+   "identity_evidence": "Sets the look target 0x2C0 units ahead of the followed object."
+  },
+  {
+   "old_name": "sub_8001E8A4",
+   "new_name": "GameCameraSnapToTargets",
+   "retail_address": "0x8001E8A4",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/gamecam.c"
+   ],
+   "identity_evidence": "Camera cut: snaps every camera move parameter to its target."
+  },
+  {
+   "old_name": "sub_8001EE00",
+   "new_name": "GameCameraUpdateCallback",
+   "retail_address": "0x8001EE00",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/gamecam.c"
+   ],
+   "identity_evidence": "Camera update callback: cut or full mode update, plus action 7 overrides."
+  },
+  {
+   "old_name": "sub_8001F1B8",
+   "new_name": "GameCameraApplyShake",
+   "retail_address": "0x8001F1B8",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/gamecam.c"
+   ],
+   "identity_evidence": "Builds camera shake from the pulse list using rand and controller vibration."
+  },
+  {
+   "old_name": "sub_8001FB0C",
+   "new_name": "GameCameraApplyView",
+   "retail_address": "0x8001FB0C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/gamecam.c"
+   ],
+   "identity_evidence": "Applies field of view, position and orientation to the camera, then shake and scrim."
+  },
+  {
+   "old_name": "sub_80020258",
+   "new_name": "GameCameraClampCollision",
+   "retail_address": "0x80020258",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/gamecam.c"
+   ],
+   "identity_evidence": "Clamps the camera position against level collision."
+  },
+  {
+   "old_name": "sub_8002062C",
+   "new_name": "GameCameraGetLeadDistance",
+   "retail_address": "0x8002062C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/gamecam.c"
+   ],
+   "identity_evidence": "Returns the lead distance entry for the current camera mode."
+  },
+  {
+   "old_name": "sub_80020684",
+   "new_name": "GameCameraSetLeadDistance",
+   "retail_address": "0x80020684",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/gamecam.c"
+   ],
+   "identity_evidence": "Stores the lead distance entry for a given camera mode."
+  },
+  {
+   "old_name": "sub_800208F4",
+   "new_name": "GameCameraFindRequest",
+   "retail_address": "0x800208F4",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/gamecam.c"
+   ],
+   "identity_evidence": "Finds a camera mode request node by entry or by id and key; used by SfGameCameraModeRequest."
+  },
+  {
+   "old_name": "sub_80020A8C",
+   "new_name": "GameCameraAddRequest",
+   "retail_address": "0x80020A8C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/gamecam.c"
+   ],
+   "identity_evidence": "Adds a camera mode request node to the list; called from SfGameCameraModeRequest."
+  },
+  {
+   "old_name": "sub_80020B70",
+   "new_name": "GameCameraRemoveRequest",
+   "retail_address": "0x80020B70",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/gamecam.c"
+   ],
+   "identity_evidence": "Removes a camera mode request node from the list; called from SfGameCameraModeRequest."
+  },
+  {
+   "old_name": "sub_80020BC0",
+   "new_name": "GameCameraFollowPlayerPath",
+   "retail_address": "0x80020BC0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/gamecam.c"
+   ],
+   "identity_evidence": "Path-follow camera mode positioning the camera behind the player along a path."
+  },
+  {
+   "old_name": "sub_80020F48",
+   "new_name": "GameCameraTrackPathPair",
+   "retail_address": "0x80020F48",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/gamecam.c"
+   ],
+   "identity_evidence": "Makes the watch object follow the eye path fraction along a paired path."
+  },
+  {
+   "old_name": "sub_80022120",
+   "new_name": "GameCameraUpdateScrim",
+   "retail_address": "0x80022120",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/gamecam.c"
+   ],
+   "identity_evidence": "Updates the camera scrim (screen overlay fade) state."
+  },
+  {
+   "old_name": "sub_8002337C",
+   "new_name": "PLAYERObjDispatch",
+   "retail_address": "0x8002337C",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/playcas.c"
+   ],
+   "identity_evidence": "Prototype player.c PLAYERObjDispatch; 43-entry player object message dispatcher in the dispatch table.",
+   "original_symbol": "PLAYERObjDispatch"
+  },
+  {
+   "old_name": "sub_80024654",
+   "new_name": "PlayerResetJumpPhase",
+   "retail_address": "0x80024654",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/player.c"
+   ],
+   "identity_evidence": "Resets the player jump phase state."
+  },
+  {
+   "old_name": "sub_80024FFC",
+   "new_name": "PlayerUseObjectLook",
+   "retail_address": "0x80024FFC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/player.c"
+   ],
+   "identity_evidence": "Points the player/camera at a used object; called by PlayerUseCAS."
+  },
+  {
+   "old_name": "sub_80025DFC",
+   "new_name": "iPlayerShoot",
+   "retail_address": "0x80025DFC",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/player.c"
+   ],
+   "identity_evidence": "Counterpart of prototype SIPHON.MAP iPlayerShoot; player fire button handler.",
+   "original_symbol": "iPlayerShoot"
+  },
+  {
+   "old_name": "sub_80026608",
+   "new_name": "PlayerReleaseGrenade",
+   "retail_address": "0x80026608",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/player.c"
+   ],
+   "identity_evidence": "Releases the held grenade for the player."
+  },
+  {
+   "old_name": "sub_80026808",
+   "new_name": "iWeaponGrenadeCB",
+   "retail_address": "0x80026808",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/player.c"
+   ],
+   "identity_evidence": "Counterpart of prototype iWeaponGrenadeCB; per-tick grenade update that explodes after 60 ticks.",
+   "original_symbol": "iWeaponGrenadeCB"
+  },
+  {
+   "old_name": "sub_80027094",
+   "new_name": "WeaponCalcGrenadeArc",
+   "retail_address": "0x80027094",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/player.c"
+   ],
+   "identity_evidence": "Computes the grenade throw trajectory arc."
+  },
+  {
+   "old_name": "sub_80027584",
+   "new_name": "WeaponThrowGrenade",
+   "retail_address": "0x80027584",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/player.c"
+   ],
+   "identity_evidence": "Prototype player.c WeaponThrowGrenade; throws a grenade from the thrower hand.",
+   "original_symbol": "WeaponThrowGrenade"
+  },
+  {
+   "old_name": "sub_80027AB8",
+   "new_name": "PlayerReloadCAS",
+   "retail_address": "0x80027AB8",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/player.c"
+   ],
+   "identity_evidence": "Address-order counterpart of prototype/demo PlayerReloadCAS between PlayerChangeSniperWpnCAS and PlayerReinit.",
+   "original_symbol": "PlayerReloadCAS"
+  },
+  {
+   "old_name": "sub_80027E50",
+   "new_name": "CASAnimEventCB",
+   "retail_address": "0x80027E50",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/player.c"
+   ],
+   "identity_evidence": "CAS animation event callback dispatching per-frame events."
+  },
+  {
+   "old_name": "sub_8002833C",
+   "new_name": "CASSequenceCanStart",
+   "retail_address": "0x8002833C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/cas.c"
+   ],
+   "identity_evidence": "Returns 0 when the current queue slot is in state 2 or the sequence flags hit the block mask; called by sub_80029048 before starting a sequence."
+  },
+  {
+   "old_name": "sub_800283E0",
+   "new_name": "CASRuleCheckFlags",
+   "retail_address": "0x800283E0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/cas.c"
+   ],
+   "identity_evidence": "Tests a CAS rule against state flags using mask, required and forbidden fields; returns pass/fail to the sequence selector."
+  },
+  {
+   "old_name": "sub_80028720",
+   "new_name": "CASSwapActionFlags",
+   "retail_address": "0x80028720",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/cas.c"
+   ],
+   "identity_evidence": "Clears an entry clear-mask from the CAS flag words then sets its set-mask."
+  },
+  {
+   "old_name": "sub_800287AC",
+   "new_name": "CASSelectSequence",
+   "retail_address": "0x800287AC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/cas.c"
+   ],
+   "identity_evidence": "Scans enabled sequences and returns the sub-index with lowest priority value for the requested action."
+  },
+  {
+   "old_name": "sub_80029048",
+   "new_name": "CASStartSequence",
+   "retail_address": "0x80029048",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/cas.c"
+   ],
+   "identity_evidence": "After the can-start check, selects a sequence and queues its actions in the CAS queue slots."
+  },
+  {
+   "old_name": "sub_80029E70",
+   "new_name": "ObjectResetCallbacksAndSounds",
+   "retail_address": "0x80029E70",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/cas.c"
+   ],
+   "identity_evidence": "Clears object callback pointers and ambient sound slots; called from overlay/level init code."
+  },
+  {
+   "old_name": "sub_80029F74",
+   "new_name": "ObjectAmbientSndAdd",
+   "retail_address": "0x80029F74",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/cas.c"
+   ],
+   "identity_evidence": "Adds an object id to the ambient-sound slot list."
+  },
+  {
+   "old_name": "sub_80029FD4",
+   "new_name": "ObjectAmbientSndRemove",
+   "retail_address": "0x80029FD4",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/cas.c"
+   ],
+   "identity_evidence": "Removes an object from the ambient-sound list, stopping its song."
+  },
+  {
+   "old_name": "sub_8002A0A4",
+   "new_name": "ObjectAmbientSndTick",
+   "retail_address": "0x8002A0A4",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/cas.c"
+   ],
+   "identity_evidence": "Timer tick: starts/stops each ambient object song by distance 960 to the player and requeues itself every 5 ticks."
+  },
+  {
+   "old_name": "sub_8002AAEC",
+   "new_name": "ObjectFreezeAnim",
+   "retail_address": "0x8002AAEC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/object.c"
+   ],
+   "identity_evidence": "Stops an object animation by zeroing its anim rate."
+  },
+  {
+   "old_name": "sub_8002AD54",
+   "new_name": "EFFECTS2ObjDispatch",
+   "retail_address": "0x8002AD54",
+   "name_origin": "prototype_correspondence",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/object.c"
+   ],
+   "identity_evidence": "Aligned prototype/demo MAP counterpart EFFECTS2ObjDispatch; effects object message dispatcher in the dispatch table.",
+   "original_symbol": "EFFECTS2ObjDispatch"
+  },
+  {
+   "old_name": "sub_8002AF78",
+   "new_name": "ObjectSmallFireSndStart",
+   "retail_address": "0x8002AF78",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/object.c"
+   ],
+   "identity_evidence": "Starts the small-fire looping sound; called after ParticleFireShow."
+  },
+  {
+   "old_name": "sub_8002AFB4",
+   "new_name": "ObjectSmallFireSndStop",
+   "retail_address": "0x8002AFB4",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/object.c"
+   ],
+   "identity_evidence": "Stops the small-fire sound; called after ParticleFireHide."
+  },
+  {
+   "old_name": "sub_8002AFF0",
+   "new_name": "ObjectFireDispatch",
+   "retail_address": "0x8002AFF0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/object.c"
+   ],
+   "identity_evidence": "Fire object message dispatcher showing/hiding fire per class from a data table."
+  },
+  {
+   "old_name": "sub_8002C264",
+   "new_name": "ObjectLightApplyState",
+   "retail_address": "0x8002C264",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/object.c"
+   ],
+   "identity_evidence": "Applies a light object on/off state to its sector lighting."
+  },
+  {
+   "old_name": "sub_8002C2E8",
+   "new_name": "ObjectLightSetAlive",
+   "retail_address": "0x8002C2E8",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/object.c"
+   ],
+   "identity_evidence": "Marks a light object alive/destroyed and updates its state."
+  },
+  {
+   "old_name": "sub_8002DDBC",
+   "new_name": "ObjectPlayShockSnd",
+   "retail_address": "0x8002DDBC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/object.c"
+   ],
+   "identity_evidence": "Plays the electric shock sound and queues iElectronicStopShockSnd; called by laser and electronic objects."
+  },
+  {
+   "old_name": "sub_8002DEB8",
+   "new_name": "ObjectExplodeAndLaunch",
+   "retail_address": "0x8002DEB8",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/object.c"
+   ],
+   "identity_evidence": "Explodes an object and launches it/pieces from the damage source; called by TGTObjDispatch."
+  },
+  {
+   "old_name": "sub_8002E13C",
+   "new_name": "ObjectShowDamageFire",
+   "retail_address": "0x8002E13C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/object.c"
+   ],
+   "identity_evidence": "Shows fire particles on a damaged object."
+  },
+  {
+   "old_name": "sub_8002E230",
+   "new_name": "ObjectFireOn",
+   "retail_address": "0x8002E230",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/object.c"
+   ],
+   "identity_evidence": "Turns on an object fire effect and sound."
+  },
+  {
+   "old_name": "sub_8002E344",
+   "new_name": "ObjectFireOff",
+   "retail_address": "0x8002E344",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/object.c"
+   ],
+   "identity_evidence": "Turns off an object fire effect and sound."
+  },
+  {
+   "old_name": "sub_8002E390",
+   "new_name": "ObjectSetStateAndRef",
+   "retail_address": "0x8002E390",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/object.c"
+   ],
+   "identity_evidence": "Sets an object state and refreshes its referenced objects."
+  },
+  {
+   "old_name": "sub_8002E55C",
+   "new_name": "ObjectUpdateDamageState",
+   "retail_address": "0x8002E55C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/object.c"
+   ],
+   "identity_evidence": "Updates an object damage stage from its health."
+  },
+  {
+   "old_name": "sub_8002E6F4",
+   "new_name": "ObjectExplodeTwoPart",
+   "retail_address": "0x8002E6F4",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/object.c"
+   ],
+   "identity_evidence": "Two-stage object explosion (first blast then secondary)."
+  },
+  {
+   "old_name": "sub_8002EAF8",
+   "new_name": "ObjectUprightFrameMatrix",
+   "retail_address": "0x8002EAF8",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/object.c"
+   ],
+   "identity_evidence": "Builds an upright orientation matrix for an object frame."
+  },
+  {
+   "old_name": "sub_8002F568",
+   "new_name": "ObjectAimModeReset",
+   "retail_address": "0x8002F568",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/object.c"
+   ],
+   "identity_evidence": "Resets the aim camera mode stack."
+  },
+  {
+   "old_name": "sub_8002F598",
+   "new_name": "ObjectAimModeGetHighest",
+   "retail_address": "0x8002F598",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/object.c"
+   ],
+   "identity_evidence": "Returns the highest active aim camera mode."
+  },
+  {
+   "old_name": "sub_8002F5D8",
+   "new_name": "ObjectAimModeEnter",
+   "retail_address": "0x8002F5D8",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/object.c"
+   ],
+   "identity_evidence": "Enters target/head/strafe-sniper aim camera mode."
+  },
+  {
+   "old_name": "sub_8002F804",
+   "new_name": "ObjectAimModeExit",
+   "retail_address": "0x8002F804",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/object.c"
+   ],
+   "identity_evidence": "Exits an aim camera mode, restoring the previous one."
+  },
+  {
+   "old_name": "sub_80030CC8",
+   "new_name": "SniperCameraSetup",
+   "retail_address": "0x80030CC8",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/sniper.c"
+   ],
+   "identity_evidence": "Sets up the sniper camera."
+  },
+  {
+   "old_name": "sub_80030DA8",
+   "new_name": "TargetUpdateLinkRange",
+   "retail_address": "0x80030DA8",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/sniper.c"
+   ],
+   "identity_evidence": "Target action handler 0 installed by TargetInitGobj; updates linked target range."
+  },
+  {
+   "old_name": "sub_8003129C",
+   "new_name": "TargetUpdateAimSway",
+   "retail_address": "0x8003129C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/sniper.c"
+   ],
+   "identity_evidence": "Target action handler updating aim sway."
+  },
+  {
+   "old_name": "sub_80031488",
+   "new_name": "TargetCalcAimScore",
+   "retail_address": "0x80031488",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/sniper.c"
+   ],
+   "identity_evidence": "Target action handler computing an aim score."
+  },
+  {
+   "old_name": "sub_80031858",
+   "new_name": "TargetUpdateAimModifier",
+   "retail_address": "0x80031858",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/sniper.c"
+   ],
+   "identity_evidence": "Target extra handler updating the aim modifier."
+  },
+  {
+   "old_name": "sub_80031918",
+   "new_name": "TargetResetRecord",
+   "retail_address": "0x80031918",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/sniper.c"
+   ],
+   "identity_evidence": "Resets a target record fields."
+  },
+  {
+   "old_name": "sub_80031E7C",
+   "new_name": "TargetCameraWatchTarget",
+   "retail_address": "0x80031E7C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/sniper.c"
+   ],
+   "identity_evidence": "Points the camera at the current target and sets joystick mode 6."
+  },
+  {
+   "old_name": "sub_80031F2C",
+   "new_name": "TargetCheckCandidateVisible",
+   "retail_address": "0x80031F2C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/sniper.c"
+   ],
+   "identity_evidence": "Rejects inactive/hidden targets, then view-cone tests the candidate from the object (camera basis for the player); used by TargetPickForGobj and target.c."
+  },
+  {
+   "old_name": "sub_80032340",
+   "new_name": "TargetPickForGobj",
+   "retail_address": "0x80032340",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/sniper.c"
+   ],
+   "identity_evidence": "Picks a target for an object: player or NPC target for NPCs, else taser target or nearest visible NPC."
+  },
+  {
+   "old_name": "sub_80032730",
+   "new_name": "TargetResetLevelState",
+   "retail_address": "0x80032730",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/sniper.c"
+   ],
+   "identity_evidence": "Clears the eight target CAS slots and pending flags and loads the level target setting into the profile table."
+  },
+  {
+   "old_name": "sub_80032784",
+   "new_name": "TargetInitGobj",
+   "retail_address": "0x80032784",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/sniper.c"
+   ],
+   "identity_evidence": "Header: prototype counterpart TargetInitGobj; allocates/initialises the target record, profile and action handlers. INIT overlay config binds this name to 0x80032784.",
+   "original_symbol": "TargetInitGobj"
+  },
+  {
+   "old_name": "sub_800329A4",
+   "new_name": "TargetPickOrKeepCurrent",
+   "retail_address": "0x800329A4",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/sniper.c"
+   ],
+   "identity_evidence": "Returns TargetPickForGobj result, or the current target id when none is found; SF2 TargetAcquireNext shape."
+  },
+  {
+   "old_name": "sub_8003352C",
+   "new_name": "TargetResolveShot",
+   "retail_address": "0x8003352C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/target.c"
+   ],
+   "identity_evidence": "Applies a fired shot: recoil, damage to target or victim, bullet holes/terrain on miss; called by the player shoot code."
+  },
+  {
+   "old_name": "sub_800340AC",
+   "new_name": "TargetPickSurfacePoint",
+   "retail_address": "0x800340AC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/target.c"
+   ],
+   "identity_evidence": "Picks a random (eye-facing) polygon and returns a random point and normal on it."
+  },
+  {
+   "old_name": "sub_800346D0",
+   "new_name": "JoystickRequestBindingAction",
+   "retail_address": "0x800346D0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/target.c"
+   ],
+   "identity_evidence": "Requests a binding record CAS action for the joystick object when its count is positive."
+  },
+  {
+   "old_name": "sub_80034734",
+   "new_name": "JoystickClearExtraBindings",
+   "retail_address": "0x80034734",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/target.c"
+   ],
+   "identity_evidence": "Clears joystick bindings 9..15 of one pad configuration in mJoyBtnInfo."
+  },
+  {
+   "old_name": "sub_8003477C",
+   "new_name": "JoystickLoadConfig0Defaults",
+   "retail_address": "0x8003477C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/target.c"
+   ],
+   "identity_evidence": "Loads configuration 0 bindings 0..8 from the default table through gJoyMap, then clears 9..15."
+  },
+  {
+   "old_name": "sub_80034810",
+   "new_name": "JoystickCopyConfig0To1",
+   "retail_address": "0x80034810",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/target.c"
+   ],
+   "identity_evidence": "Copies all 16 mJoyBtnInfo bindings of configuration 0 to configuration 1."
+  },
+  {
+   "old_name": "sub_80034870",
+   "new_name": "JoystickCopyConfig0To3",
+   "retail_address": "0x80034870",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/target.c"
+   ],
+   "identity_evidence": "Copies all 16 mJoyBtnInfo bindings of configuration 0 to configuration 3."
+  },
+  {
+   "old_name": "sub_800348D0",
+   "new_name": "JoystickLoadConfig2Defaults",
+   "retail_address": "0x800348D0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/target.c"
+   ],
+   "identity_evidence": "Loads configuration 2 bindings 0..8 from defaults through gJoyMap, then clears 9..15."
+  },
+  {
+   "old_name": "sub_80034964",
+   "new_name": "JoystickLoadConfig6Defaults",
+   "retail_address": "0x80034964",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/target.c"
+   ],
+   "identity_evidence": "Loads configuration 6 bindings 0..8 from defaults through gJoyMap, then clears 9..15."
+  },
+  {
+   "old_name": "sub_800349F8",
+   "new_name": "JoystickCopyConfig0To7",
+   "retail_address": "0x800349F8",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/target.c"
+   ],
+   "identity_evidence": "Copies all 16 mJoyBtnInfo bindings of configuration 0 to configuration 7."
+  },
+  {
+   "old_name": "sub_800355EC",
+   "new_name": "JoystickGobjIsInPureNonRollingStrafe",
+   "retail_address": "0x800355EC",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/joystick.c"
+   ],
+   "identity_evidence": "Prototype MAP name per comment; true when JoystickGobjIsInPureStrafe holds and CAS state is not 9 (roll).",
+   "original_symbol": "JoystickGobjIsInPureNonRollingStrafe"
+  },
+  {
+   "old_name": "sub_8003566C",
+   "new_name": "JoystickGobjIsInFastWalkBack",
+   "retail_address": "0x8003566C",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/joystick.c"
+   ],
+   "identity_evidence": "Prototype MAP name per comment; CAS state 1 and JoystickGobjIsInFullRetreat.",
+   "original_symbol": "JoystickGobjIsInFastWalkBack"
+  },
+  {
+   "old_name": "sub_800356CC",
+   "new_name": "JoystickGobjShouldCollideWithEdges",
+   "retail_address": "0x800356CC",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/joystick.c"
+   ],
+   "identity_evidence": "Prototype MAP name per comment; decides edge collision from CAS state, movement flags and fast walk back.",
+   "original_symbol": "JoystickGobjShouldCollideWithEdges"
+  },
+  {
+   "old_name": "sub_800357CC",
+   "new_name": "JoystickUpdateButtonPair",
+   "retail_address": "0x800357CC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/joystick.c"
+   ],
+   "identity_evidence": "Updates a two-button input state from controller buttons."
+  },
+  {
+   "old_name": "sub_800358DC",
+   "new_name": "JoystickStickToDirection",
+   "retail_address": "0x800358DC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/joystick.c"
+   ],
+   "identity_evidence": "Converts analog stick input into an XZ direction vector."
+  },
+  {
+   "old_name": "sub_80035B24",
+   "new_name": "JoystickUpdateDirSlots",
+   "retail_address": "0x80035B24",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/joystick.c"
+   ],
+   "identity_evidence": "Per-tick reset of direction slots and their timer."
+  },
+  {
+   "old_name": "sub_80035C04",
+   "new_name": "JoystickReloadDirDefaults",
+   "retail_address": "0x80035C04",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/joystick.c"
+   ],
+   "identity_evidence": "Reloads joystick direction defaults according to camera mode."
+  },
+  {
+   "old_name": "sub_80035D58",
+   "new_name": "JoystickUpdateInputState",
+   "retail_address": "0x80035D58",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/joystick.c"
+   ],
+   "identity_evidence": "Advances the joystick input state machine (states 0-3)."
+  },
+  {
+   "old_name": "sub_80035F4C",
+   "new_name": "JoystickTransformCameraVector",
+   "retail_address": "0x80035F4C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/joystick.c"
+   ],
+   "identity_evidence": "Transforms a vector between camera-local and world space."
+  },
+  {
+   "old_name": "sub_800362C4",
+   "new_name": "JoystickUpdateMovement",
+   "retail_address": "0x800362C4",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/joystick.c"
+   ],
+   "identity_evidence": "Joystick movement step for the controlled character."
+  },
+  {
+   "old_name": "sub_80036A1C",
+   "new_name": "JoystickUpdateLook",
+   "retail_address": "0x80036A1C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/joystick.c"
+   ],
+   "identity_evidence": "Joystick look handling and camera update."
+  },
+  {
+   "old_name": "sub_80038098",
+   "new_name": "JoystickUpdateAimState",
+   "retail_address": "0x80038098",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/joystick.c"
+   ],
+   "identity_evidence": "Joystick aim state machine."
+  },
+  {
+   "old_name": "sub_800382B0",
+   "new_name": "JoystickUpdateFacing",
+   "retail_address": "0x800382B0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/joystick.c"
+   ],
+   "identity_evidence": "Joystick facing control for the controlled character."
+  },
+  {
+   "old_name": "sub_80038AB4",
+   "new_name": "JoystickUpdateController",
+   "retail_address": "0x80038AB4",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/joystick.c"
+   ],
+   "identity_evidence": "Per-frame joystick controller update; called from GameSysJoystick."
+  },
+  {
+   "old_name": "sub_80038E1C",
+   "new_name": "JoystickGobjTurn",
+   "retail_address": "0x80038E1C",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/joystick.c"
+   ],
+   "identity_evidence": "Comment: counterpart of prototype MAP JoystickGobjTurn; turns the joystick character toward movement direction.",
+   "original_symbol": "JoystickGobjTurn"
+  },
+  {
+   "old_name": "sub_80039410",
+   "new_name": "JoystickUpdateWeaponSelect",
+   "retail_address": "0x80039410",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/joystick.c"
+   ],
+   "identity_evidence": "Handles weapon-select controller input."
+  },
+  {
+   "old_name": "sub_8003BD80",
+   "new_name": "InterfaceCycleRadarArrows",
+   "retail_address": "0x8003BD80",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "Cycles through radar NPC slots each tick, adding or removing radar arrow polys; called by radar update sub_8003D100."
+  },
+  {
+   "old_name": "sub_8003BE84",
+   "new_name": "InterfaceUpdateRadarBlipColor",
+   "retail_address": "0x8003BE84",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "Steps a radar blip's colour toward the colour for its threat level; called per slot by radar update sub_8003D100."
+  },
+  {
+   "old_name": "sub_8003C0B0",
+   "new_name": "InterfacePlaceRadarBlip",
+   "retail_address": "0x8003C0B0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "Clamps an NPC's radar-space position, sets blip box corners (target box too) and direction arrow; called per slot by radar update sub_8003D100."
+  },
+  {
+   "old_name": "sub_8003CED0",
+   "new_name": "InterfacePlaceRadarBomb",
+   "retail_address": "0x8003CED0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "Places pulsing mBombPoly at the bomb's radar position via InterfacePlaceQuad or parks it off screen; called by sub_8003D100 when viral radar is on."
+  },
+  {
+   "old_name": "sub_8003D100",
+   "new_name": "InterfaceRadarUpdate",
+   "retail_address": "0x8003D100",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "Builds radar matrix from camera, places six NPC blips with threat colours, player target marker, bomb and arrows; called by InterfaceUpdate when radar enabled."
+  },
+  {
+   "old_name": "sub_8003D99C",
+   "new_name": "InterfaceAnimateRadarLine",
+   "retail_address": "0x8003D99C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "Grows/shrinks one radar line polygon pair toward target width, returns 1 when finished; called with indices 0-2 from radar/meter layout code."
+  },
+  {
+   "old_name": "sub_8003DB64",
+   "new_name": "InterfaceMetersUpdate",
+   "retail_address": "0x8003DB64",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "Header cites UnfilteredSyphon InterfaceMetersUpdate; body updates HUD health/armor meters; called by InterfaceUpdate each non-animating frame.",
+   "original_symbol": "InterfaceMetersUpdate"
+  },
+  {
+   "old_name": "sub_8003E2D4",
+   "new_name": "InterfacePlaceRadarHeading",
+   "retail_address": "0x8003E2D4",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "Rotates player facing by radar matrix, builds player arrow and places compass letter quads; called by radar update sub_8003D100."
+  },
+  {
+   "old_name": "sub_8003E6E0",
+   "new_name": "InterfaceCreateTargetCursor",
+   "retail_address": "0x8003E6E0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "If not built, adds 36 or 30 cursor line polys to camera list, colours four groups via sub_80040FDC, records size; called by target cursor update."
+  },
+  {
+   "old_name": "sub_8003E908",
+   "new_name": "InterfaceAdjustTargetCursorCount",
+   "retail_address": "0x8003E908",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "Adds delta to SfTargetCursorActive, caps at 4, calls iDeleteTargetCursor at zero, returns count; called with +1/-1 by target cursor update."
+  },
+  {
+   "old_name": "sub_8003E984",
+   "new_name": "InterfaceLayoutLargeTargetCursor",
+   "retail_address": "0x8003E984",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "Ages trailing cursor lines and lays out 12 crosshair/bracket lines around the screen point; target cursor update calls it when cursor size SfHalf_801169EE is 1 (36-line cursor)."
+  },
+  {
+   "old_name": "sub_8003EE3C",
+   "new_name": "InterfaceLayoutSmallTargetCursor",
+   "retail_address": "0x8003EE3C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "Same crosshair layout using 30 lines with depth bias; target cursor update calls it when cursor size SfHalf_801169EE is 2 (30-line cursor built by sub_8003E6E0)."
+  },
+  {
+   "old_name": "sub_8003F2F0",
+   "new_name": "InterfaceGetTargetCursorAnchor",
+   "retail_address": "0x8003F2F0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "Writes the cursor anchor point for the player's held object (blended anim frames or move position); called by target cursor update sub_8003F634."
+  },
+  {
+   "old_name": "sub_8003F4B0",
+   "new_name": "InterfaceClampTargetCursorPoint",
+   "retail_address": "0x8003F4B0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "Clamps a target-cursor point to a maximum distance from the cursor position; called by target cursor update sub_8003F634."
+  },
+  {
+   "old_name": "sub_8003F634",
+   "new_name": "InterfaceUpdateTargetCursor",
+   "retail_address": "0x8003F634",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "Decides targeting/sniper cursor, creates/deletes cursor, tracks target point and lays out cursor lines; called by InterfaceUpdate in mode 1."
+  },
+  {
+   "old_name": "sub_80040294",
+   "new_name": "InterfaceRefreshWeaponIcon",
+   "retail_address": "0x80040294",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "Hides the shown weapon icon and shows the current weapon's icon; called by player.c, save.c and weapon.c."
+  },
+  {
+   "old_name": "sub_80040328",
+   "new_name": "InterfaceBuildWeaponStrip",
+   "retail_address": "0x80040328",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "Builds seven weapon sprite groups centred on the current weapon for the selection strip; weapon selection code calls it."
+  },
+  {
+   "old_name": "sub_800404D0",
+   "new_name": "InterfaceDestroyWeaponStrip",
+   "retail_address": "0x800404D0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "Hides, frees and destroys the seven weapon-strip sprite groups; called before rebuilding the strip and on selection close."
+  },
+  {
+   "old_name": "sub_80040548",
+   "new_name": "InterfaceScrollWeaponStrip",
+   "retail_address": "0x80040548",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "Destroys strip, rebuilds it around next/previous weapon and offsets groups by direction*98; called with dir in weapon selection."
+  },
+  {
+   "old_name": "sub_80040B50",
+   "new_name": "InterfaceStepAnimLevel",
+   "retail_address": "0x80040B50",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "Steps an animation level value one unit toward its 0..13 range, returning whether it changed; used by all interface mode animators."
+  },
+  {
+   "old_name": "sub_80040FDC",
+   "new_name": "InterfaceInitLinePolys",
+   "retail_address": "0x80040FDC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "Builds a run of flat-coloured line primitives and adds them to the display list; used by cursor and radar line setup."
+  },
+  {
+   "old_name": "sub_800410D0",
+   "new_name": "InterfaceModeRadarAnimate",
+   "retail_address": "0x800410D0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "Entry 0 of mode-animator table D_80011B8C (scope/nightvision siblings are InterfaceModeScopeAnimate/NightvisionAnimate); steps radar zoom level and lays out radar frame, grid and gauges."
+  },
+  {
+   "old_name": "sub_80041830",
+   "new_name": "InterfaceModeScopeAnimate",
+   "retail_address": "0x80041830",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "Header cites UnfilteredSyphon InterfaceModeScopeAnimate; entry 1 (mode 2) of mode-animator table, set by InterfaceSetMode(2) for sniper weapon 13.",
+   "original_symbol": "InterfaceModeScopeAnimate"
+  },
+  {
+   "old_name": "sub_800426A0",
+   "new_name": "InterfaceModeNightvisionAnimate",
+   "retail_address": "0x800426A0",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "Header cites UnfilteredSyphon InterfaceModeNightvisionAnimate; entry 2 (mode 3) of mode-animator table, set by InterfaceSetMode(3) for weapon 12.",
+   "original_symbol": "InterfaceModeNightvisionAnimate"
+  },
+  {
+   "old_name": "sub_8004308C",
+   "new_name": "InterfaceModeMenuAnimate",
+   "retail_address": "0x8004308C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "Entry for mode 4 in mode-animator table D_80011B8C; overlays/menu.c sets mode 4; steps level and lays out menu lines."
+  },
+  {
+   "old_name": "sub_80044008",
+   "new_name": "InterfaceModeInfraredAnimate",
+   "retail_address": "0x80044008",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "Entry for mode 5 in mode-animator table D_80011B8C; mode 5 is set for weapon 18 (object.c); steps level and lays out overlay."
+  },
+  {
+   "old_name": "sub_80044870",
+   "new_name": "InterfaceUpdateScopeFlicker",
+   "retail_address": "0x80044870",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "Randomly sets or counts down a scope/nightvision flicker counter; InterfaceUpdate runs it in modes 2 and 3."
+  },
+  {
+   "old_name": "sub_80044900",
+   "new_name": "InterfaceAddRandomSnifferText",
+   "retail_address": "0x80044900",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/intrface.c"
+   ],
+   "identity_evidence": "When spare text window open and random tick matches, adds one of four random strings for 20 ticks; called by InterfaceUpdate in mode 5 after iInterfaceDoSniffer."
+  },
+  {
+   "old_name": "sub_800454C4",
+   "new_name": "WeaponIsFull",
+   "retail_address": "0x800454C4",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/weapon.c"
+   ],
+   "identity_evidence": "Returns whether loaded plus carried rounds reach clip capacity; pickup.c uses it."
+  },
+  {
+   "old_name": "sub_80046A74",
+   "new_name": "WeaponTaser",
+   "retail_address": "0x80046A74",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/weapon.c"
+   ],
+   "identity_evidence": "Prototype weapon.c WeaponTaser (SIPHON.MAP); taser fire, arc and shock handling.",
+   "original_symbol": "WeaponTaser"
+  },
+  {
+   "old_name": "sub_80048B0C",
+   "new_name": "MovementUpdateBodyHeights",
+   "retail_address": "0x80048B0C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/movement.c"
+   ],
+   "identity_evidence": "Computes lower and upper body heights from bone frames."
+  },
+  {
+   "old_name": "sub_8004A55C",
+   "new_name": "MovementUpdateActions",
+   "retail_address": "0x8004A55C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/movement.c"
+   ],
+   "identity_evidence": "Movement actions, turning and shadow handling for iMovementUpdate5."
+  },
+  {
+   "old_name": "sub_8004AE84",
+   "new_name": "MovementIntegrateVelocity",
+   "retail_address": "0x8004AE84",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/movement.c"
+   ],
+   "identity_evidence": "Integrates velocity into position with clamping."
+  },
+  {
+   "old_name": "sub_8004B20C",
+   "new_name": "MovementTurnTowardVelocity",
+   "retail_address": "0x8004B20C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/movement.c"
+   ],
+   "identity_evidence": "Turns the object by joystick input or toward its velocity direction."
+  },
+  {
+   "old_name": "sub_8004D044",
+   "new_name": "ParticleTaserRandomizeColor",
+   "retail_address": "0x8004D044",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/particle.c"
+   ],
+   "identity_evidence": "Gives the four taser particle groups a random green-based colour word; called by weapon taser code at tick 45."
+  },
+  {
+   "old_name": "sub_8004FBA0",
+   "new_name": "ParticleFire",
+   "retail_address": "0x8004FBA0",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/particle.c"
+   ],
+   "identity_evidence": "Inventory/prototype MAP ParticleFire; seeds smoke colour and spawns type-2 burst via iParticleExplosion with clamped fade colour.",
+   "original_symbol": "ParticleFire"
+  },
+  {
+   "old_name": "sub_80050AB0",
+   "new_name": "ParticleFireWaveDeath",
+   "retail_address": "0x80050AB0",
+   "name_origin": "prototype_correspondence",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/particle.c"
+   ],
+   "identity_evidence": "Comment ties it to prototype ParticleFireWaveDeath; once per particleFireWaveFlag spawns fire bursts in front of the camera.",
+   "original_symbol": "ParticleFireWaveDeath"
+  },
+  {
+   "old_name": "sub_800520B0",
+   "new_name": "ParticleBuildGlass",
+   "retail_address": "0x800520B0",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/particle.c"
+   ],
+   "identity_evidence": "Inventory/SIPHON.MAP ParticleBuildGlass; builds glass shard corners (angle, radius, depth) with optional texture; called by glass pane routines.",
+   "original_symbol": "ParticleBuildGlass"
+  },
+  {
+   "old_name": "sub_80052448",
+   "new_name": "ParticleRangeMask",
+   "retail_address": "0x80052448",
+   "name_origin": "prototype_correspondence",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/particle.c"
+   ],
+   "identity_evidence": "Compared with upstream particle.c ParticleRangeMask; returns 0x7fffffff for non-zero extent else 0; used for pane particle sizes.",
+   "original_symbol": "ParticleRangeMask"
+  },
+  {
+   "old_name": "sub_80056698",
+   "new_name": "NPCPlayNextQuipXA",
+   "retail_address": "0x80056698",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/npc.c"
+   ],
+   "identity_evidence": "Plays the next queued NPC quip XA track and advances the quip index."
+  },
+  {
+   "old_name": "sub_80056F8C",
+   "new_name": "NPCPickNPCTarget",
+   "retail_address": "0x80056F8C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/npc.c"
+   ],
+   "identity_evidence": "Chooses another NPC as target for an NPC; TargetPickForGobj calls it for NPCs with target-NPC flags."
+  },
+  {
+   "old_name": "sub_8005A67C",
+   "new_name": "NPCSetDebugNoDamage",
+   "retail_address": "0x8005A67C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/npc.c"
+   ],
+   "identity_evidence": "Sets the debug no-damage flag for NPCs."
+  },
+  {
+   "old_name": "sub_8005B238",
+   "new_name": "NPCGetRouteDestination",
+   "retail_address": "0x8005B238",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/npc.c"
+   ],
+   "identity_evidence": "Returns the destination point of the NPC current route from the points table."
+  },
+  {
+   "old_name": "sub_8005DE18",
+   "new_name": "NPCIQEveryFrame",
+   "retail_address": "0x8005DE18",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/npc.c"
+   ],
+   "identity_evidence": "Header cites SYPHON.MAP NPCIQEveryFrame; body is per-frame NPC thinking with timers and random XA chatter.",
+   "original_symbol": "NPCIQEveryFrame"
+  },
+  {
+   "old_name": "sub_80062BC0",
+   "new_name": "NPCLosUpdateOtherStuff",
+   "retail_address": "0x80062BC0",
+   "name_origin": "prototype_correspondence",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/npc.c"
+   ],
+   "identity_evidence": "Counterpart of prototype NPCLosUpdateOtherStuff; per-object update of player position, visibility and activation distances.",
+   "original_symbol": "NPCLosUpdateOtherStuff"
+  },
+  {
+   "old_name": "sub_80066768",
+   "new_name": "NPCAllocSlot",
+   "retail_address": "0x80066768",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/npc.c"
+   ],
+   "identity_evidence": "Finds a free entry in the NPC list and stores the object id."
+  },
+  {
+   "old_name": "sub_8006682C",
+   "new_name": "NPCFreeSlot",
+   "retail_address": "0x8006682C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/npc.c"
+   ],
+   "identity_evidence": "Clears an NPC list entry."
+  },
+  {
+   "old_name": "sub_80066934",
+   "new_name": "NPCActivateGobj",
+   "retail_address": "0x80066934",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/npc.c"
+   ],
+   "identity_evidence": "Clears flag bit, calls GSActivateGameObject with the camera, then sets activation bit; used by overlays."
+  },
+  {
+   "old_name": "sub_800669F4",
+   "new_name": "NPCHazmatStopAndDestroy",
+   "retail_address": "0x800669F4",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/npc.c"
+   ],
+   "identity_evidence": "Stops a hazmat NPC like NPCHazmatStop and then destroys/deactivates the object."
+  },
+  {
+   "old_name": "sub_80066D74",
+   "new_name": "NPCDamagedByPC",
+   "retail_address": "0x80066D74",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/npc.c"
+   ],
+   "identity_evidence": "Address-order counterpart of prototype/demo NPCDamagedByPC; handles player damage to an NPC.",
+   "original_symbol": "NPCDamagedByPC"
+  },
+  {
+   "old_name": "sub_80066F90",
+   "new_name": "NPCUpdateUseMsgRange",
+   "retail_address": "0x80066F90",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/npc.c"
+   ],
+   "identity_evidence": "Adds or removes an NPC use message depending on player range."
+  },
+  {
+   "old_name": "sub_8006A330",
+   "new_name": "DamageKillGobjWithKind",
+   "retail_address": "0x8006A330",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/damage.c"
+   ],
+   "identity_evidence": "Sets a game object death kind and attacker, then requests CAS action 14 (death)."
+  },
+  {
+   "old_name": "sub_8006ACEC",
+   "new_name": "DamageGasCloudTick",
+   "retail_address": "0x8006ACEC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/damage.c"
+   ],
+   "identity_evidence": "Per-tick update of a damage cloud: shrinking DamageRadius plus explosion/fire particles until expiry."
+  },
+  {
+   "old_name": "sub_8006AE14",
+   "new_name": "DamageGasCloudStart",
+   "retail_address": "0x8006AE14",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/damage.c"
+   ],
+   "identity_evidence": "Starts the cloud record and timer; iWeaponGrenadeCB calls it for gas grenade kind 0x14."
+  },
+  {
+   "old_name": "sub_8006C0E8",
+   "new_name": "SysPlaySongVolPanPitch",
+   "retail_address": "0x8006C0E8",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/sound.c"
+   ],
+   "identity_evidence": "Plays a song handle with given volume, pan and pitch via PlaySoundVolPan; object.c caller."
+  },
+  {
+   "old_name": "sub_8006C204",
+   "new_name": "SysSoundPlayNextXAInString",
+   "retail_address": "0x8006C204",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/sound.c"
+   ],
+   "identity_evidence": "Plays the XA string's next track, advances its index and queues a done-check callback while tracks remain."
+  },
+  {
+   "old_name": "sub_8006C280",
+   "new_name": "SysSoundContinueXAString",
+   "retail_address": "0x8006C280",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/sound.c"
+   ],
+   "identity_evidence": "Waits for the XA sequence's optional ready callback, then queues sub_8006C204 next tick; installed as player callback by sub_8006C2E4."
+  },
+  {
+   "old_name": "sub_8006C328",
+   "new_name": "SysSoundStopXAInRange",
+   "retail_address": "0x8006C328",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/sound.c"
+   ],
+   "identity_evidence": "Stops the playing XA when its sector lies inside the range for a given XA state; called by npc.c."
+  },
+  {
+   "old_name": "sub_8006C824",
+   "new_name": "SysSoundResetXARequests",
+   "retail_address": "0x8006C824",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/sound.c"
+   ],
+   "identity_evidence": "Sets the current and queued XA request fields to -1."
+  },
+  {
+   "old_name": "sub_8006C874",
+   "new_name": "iSndGetLevelQuip",
+   "retail_address": "0x8006C874",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/sound.c"
+   ],
+   "identity_evidence": "Demo SIPHON.MAP aligned name; returns level XA quip track from per-level tables; called by SysSoundIsThisRightQuip. Name appears only in comments.",
+   "original_symbol": "iSndGetLevelQuip"
+  },
+  {
+   "old_name": "sub_8006CB74",
+   "new_name": "SoundPlayRandomXAFromTable",
+   "retail_address": "0x8006CB74",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/sound.c"
+   ],
+   "identity_evidence": "Picks and plays a random XA entry from a table; called by SysSoundPlayRandXA, SysSoundPlayRandTimeLimitedGobjXA, SoundPlayXACASAnimCB and park2 overlay."
+  },
+  {
+   "old_name": "sub_8006D408",
+   "new_name": "SysSoundScheduleExciteSong",
+   "retail_address": "0x8006D408",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/sound.c"
+   ],
+   "identity_evidence": "Plays or stops the excite song and schedules the next random delay; called from sub_8006D610 when its timer elapses."
+  },
+  {
+   "old_name": "sub_8006D610",
+   "new_name": "SysSoundUpdate",
+   "retail_address": "0x8006D610",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/sound.c"
+   ],
+   "identity_evidence": "Per-frame sound update: processes threat, reapplies active song volume/pan, runs excite-song scheduler when due."
+  },
+  {
+   "old_name": "sub_8006D6E0",
+   "new_name": "SysSoundQueueExciteSong",
+   "retail_address": "0x8006D6E0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/sound.c"
+   ],
+   "identity_evidence": "Records excite song channel and id and sets a delay from gSystemTick; called by an overlay."
+  },
+  {
+   "old_name": "sub_8006D708",
+   "new_name": "CollisionGobjUpdatePushMotion",
+   "retail_address": "0x8006D708",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/sound.c"
+   ],
+   "identity_evidence": "Updates a collision gobj's push motion from its movement state; called by collision gobj update code."
+  },
+  {
+   "old_name": "sub_8006DAE0",
+   "new_name": "CollisionGobjUpdateDetectorFollow",
+   "retail_address": "0x8006DAE0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/sound.c"
+   ],
+   "identity_evidence": "Updates attached collision detectors to follow the object's frames; called by collision gobj updates."
+  },
+  {
+   "old_name": "sub_8006DDEC",
+   "new_name": "CollisionGobjSetHandDetector",
+   "retail_address": "0x8006DDEC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/sound.c"
+   ],
+   "identity_evidence": "Attaches (1) or detaches (0) an object's hand collision detector; called with 1 and 0 by collision gobj updates."
+  },
+  {
+   "old_name": "sub_8006E6A8",
+   "new_name": "CollisionGobjPlaneContactTest",
+   "retail_address": "0x8006E6A8",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/collision.c"
+   ],
+   "identity_evidence": "Tests a character's foot and head points against a contact plane, setting hit flags and penetration push vector; called by grab update, player.c and text.c."
+  },
+  {
+   "old_name": "sub_8006EB60",
+   "new_name": "CollisionGobjAttachGrabProbe",
+   "retail_address": "0x8006EB60",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/collision.c"
+   ],
+   "identity_evidence": "Stores a grab probe in the object's grab mode, choosing slot (<15) and inheriting state from previous probe in same slot; only caller sub_8006EC64."
+  },
+  {
+   "old_name": "sub_8006EC64",
+   "new_name": "CollisionGobjSetModeGrab",
+   "retail_address": "0x8006EC64",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/collision.c"
+   ],
+   "identity_evidence": "Attaches grab probe then sets grab mode 1 saving previous mode, or restores previous mode for NULL probe; called by SetModeEdgeGrab and ReleaseModeGrabCAS."
+  },
+  {
+   "old_name": "sub_8006ED44",
+   "new_name": "CollisionGobjUpdateModeGrab",
+   "retail_address": "0x8006ED44",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/collision.c"
+   ],
+   "identity_evidence": "Mode-1 branch of physics step: refreshes collision, places grab detector, ends grab after duration, moves toward grab target and pushes object."
+  },
+  {
+   "old_name": "sub_8006F288",
+   "new_name": "CollisionGobjEdgeGrabCallback",
+   "retail_address": "0x8006F288",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/collision.c"
+   ],
+   "identity_evidence": "Installed as probe callback by CollisionGobjSetModeEdgeGrab; computes edge normal/grab point and positions/orients the grabbing frame on first tick."
+  },
+  {
+   "old_name": "sub_8006F8A0",
+   "new_name": "CollisionGobjUpdateModePush",
+   "retail_address": "0x8006F8A0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/collision.c"
+   ],
+   "identity_evidence": "Mode-3 branch of physics step sub_80071384; calls sub_8006D708 (pushing/held object per-frame update) and returns 1."
+  },
+  {
+   "old_name": "sub_8006F8C0",
+   "new_name": "CollisionGobjClassifyLanding",
+   "retail_address": "0x8006F8C0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/collision.c"
+   ],
+   "identity_evidence": "Clears landing flags then sets landing/fall flags from drop height and vertical velocity; called by CollisionGobjBasicUpdate_Human and physics step."
+  },
+  {
+   "old_name": "sub_8006FC48",
+   "new_name": "CollisionGobjApplyBounce",
+   "retail_address": "0x8006FC48",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/collision.c"
+   ],
+   "identity_evidence": "Collision bounce response: cancels Y velocity for NPC states 1/2, else on flag 4 subtracts damped/boosted velocity from pending acceleration; called by three collision updates."
+  },
+  {
+   "old_name": "sub_80071384",
+   "new_name": "CollisionGobjPhysicsStep",
+   "retail_address": "0x80071384",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/collision.c"
+   ],
+   "identity_evidence": "Clears move flags, dispatches mode 1/3 update, resets accumulators, applies push vector to position and updates movement/collision; called from movement.c."
+  },
+  {
+   "old_name": "sub_80072274",
+   "new_name": "CollisionGobjExchangeMomentum",
+   "retail_address": "0x80072274",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/collision.c"
+   ],
+   "identity_evidence": "Mass-scales velocities of an object and the touched object, writes relative velocity and returns acceleration toward shared velocity; called from cobj.c contact response."
+  },
+  {
+   "old_name": "sub_8007265C",
+   "new_name": "CollisionGobjDetectorDrive",
+   "retail_address": "0x8007265C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/collision.c"
+   ],
+   "identity_evidence": "Prototype detector drive counterpart: builds drive force from facing, derives velocity by mass, adds floor detector velocity on unlocked axes; called from cobj.c."
+  },
+  {
+   "old_name": "sub_800732D8",
+   "new_name": "CobjContactNormalPush",
+   "retail_address": "0x800732D8",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/cobj.c"
+   ],
+   "identity_evidence": "Sums contact normals with Y above physics minimum and adds each scaled by -0xCCCC (or normalised) to the output push vector; called from cobj.c contact response."
+  },
+  {
+   "old_name": "sub_80075B08",
+   "new_name": "CobjLoop",
+   "retail_address": "0x80075B08",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/cobj.c"
+   ],
+   "identity_evidence": "SIPHON.MAP CobjLoop, same 888-byte size; runs collision query over dummy sectors, own sector and neighbour list with filters and node callbacks.",
+   "original_symbol": "CobjLoop"
+  },
+  {
+   "old_name": "sub_80075E80",
+   "new_name": "CobjHotboxSweepGabeSector",
+   "retail_address": "0x80075E80",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/cobj.c"
+   ],
+   "identity_evidence": "Builds HotboxCallback node and invokes it (kind 4) for every hot rotated box (flag 0x10, bit 9) in gGabeSector; called by SfTerrainZoomToSector before sector change."
+  },
+  {
+   "old_name": "sub_80079AFC",
+   "new_name": "GobjCollideLoop",
+   "retail_address": "0x80079AFC",
+   "name_origin": "prototype_correspondence",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/gtegeo.c"
+   ],
+   "identity_evidence": "Upstream gtegeo.c GobjCollideLoop counterpart; LOS ray setup and rotated-box collision of an object against actors.",
+   "original_symbol": "GobjCollideLoop"
+  },
+  {
+   "old_name": "sub_8007A49C",
+   "new_name": "AnimateAimLimbsAtPoint",
+   "retail_address": "0x8007A49C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/gtegeo.c"
+   ],
+   "identity_evidence": "Turns spine, head and arms toward slot aimPoint with smoothing, recoil and hit reactions; mode-0 path of AnimateProcess."
+  },
+  {
+   "old_name": "sub_8007DFD4",
+   "new_name": "AnimateSelectAimMode",
+   "retail_address": "0x8007DFD4",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/gtegeo.c"
+   ],
+   "identity_evidence": "Chooses aim type and two-handedness from action, weapon class and pose, returns 1 when aiming applies; gate in AnimateProcess."
+  },
+  {
+   "old_name": "sub_8007E6A8",
+   "new_name": "AnimateDeactivateAllSlots",
+   "retail_address": "0x8007E6A8",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/gtegeo.c"
+   ],
+   "identity_evidence": "Clears the active byte (offset 1) of all seven SfAnimateSlots entries."
+  },
+  {
+   "old_name": "sub_8007EFD0",
+   "new_name": "AnimateGobjElectrocute",
+   "retail_address": "0x8007EFD0",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/gtegeo.c"
+   ],
+   "identity_evidence": "SIPHON.MAP AnimateGobjElectrocute; saves/restores three bone matrices and applies random rotation jitter; weapon.c binds it as sfWtElectrocute_.",
+   "original_symbol": "AnimateGobjElectrocute"
+  },
+  {
+   "old_name": "sub_8007F650",
+   "new_name": "AnimateAimArmPose",
+   "retail_address": "0x8007F650",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/gtegeo.c"
+   ],
+   "identity_evidence": "Non-zero-mode aim pose: when paused applies recoil/hit kicks and stores aim angle, else rotates aiming arm bone to it; called by AnimateProcess."
+  },
+  {
+   "old_name": "sub_80082724",
+   "new_name": "StreamSynchronous",
+   "retail_address": "0x80082724",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/stream.c"
+   ],
+   "identity_evidence": "Prototype MAP name in header; services CheckStreamRequests until active request list empty; many callers. Name appears only in comments.",
+   "original_symbol": "StreamSynchronous"
+  },
+  {
+   "old_name": "sub_80082E40",
+   "new_name": "StreamWaitVramSwap",
+   "retail_address": "0x80082E40",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/stream.c"
+   ],
+   "identity_evidence": "Pushes stream state 6 and loops CheckStreamRequests while the current request is a VramSwap."
+  },
+  {
+   "old_name": "sub_800834D8",
+   "new_name": "TextExpirePersistentStrings",
+   "retail_address": "0x800834D8",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/hotbox.c"
+   ],
+   "identity_evidence": "Deletes expired persistent text strings; called from many text.c entry points."
+  },
+  {
+   "old_name": "sub_800835C8",
+   "new_name": "TextAlignStringLines",
+   "retail_address": "0x800835C8",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/hotbox.c"
+   ],
+   "identity_evidence": "Aligns the lines of a text string by justification against its width."
+  },
+  {
+   "old_name": "sub_80083750",
+   "new_name": "TextMoveStringChain",
+   "retail_address": "0x80083750",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/hotbox.c"
+   ],
+   "identity_evidence": "Offsets every string segment in a linked chain by dx/dy."
+  },
+  {
+   "old_name": "sub_80083800",
+   "new_name": "TextClipSegmentX",
+   "retail_address": "0x80083800",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/hotbox.c"
+   ],
+   "identity_evidence": "Clips a text segment horizontally to the window bounds."
+  },
+  {
+   "old_name": "sub_8008398C",
+   "new_name": "TextClipSegmentY",
+   "retail_address": "0x8008398C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/hotbox.c"
+   ],
+   "identity_evidence": "Clips a text segment vertically to the window bounds."
+  },
+  {
+   "old_name": "sub_80083B1C",
+   "new_name": "TextClipSegmentToWindow",
+   "retail_address": "0x80083B1C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/hotbox.c"
+   ],
+   "identity_evidence": "Applies X and Y clipping of a segment to its text window."
+  },
+  {
+   "old_name": "sub_80083DF8",
+   "new_name": "TextPlaceObjectLabel",
+   "retail_address": "0x80083DF8",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/hotbox.c"
+   ],
+   "identity_evidence": "Positions a text string at a projected object location; text.c caller draws it when this returns nonzero."
+  },
+  {
+   "old_name": "sub_80084620",
+   "new_name": "TextDeleteWindowLines",
+   "retail_address": "0x80084620",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/hotbox.c"
+   ],
+   "identity_evidence": "Deletes the string lines owned by a text window."
+  },
+  {
+   "old_name": "sub_80086540",
+   "new_name": "TextExtendStringExpiry",
+   "retail_address": "0x80086540",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "Sets a text string's expiry to gSystemTick plus ticks and returns it; callers keep messages on screen longer."
+  },
+  {
+   "old_name": "sub_800865EC",
+   "new_name": "TextFitWindowBackdrop",
+   "retail_address": "0x800865EC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "Fits SfTextBackdropPoly around window 6's strings; called by TextUpdate."
+  },
+  {
+   "old_name": "sub_800869EC",
+   "new_name": "TextAnimateWindowStrings",
+   "retail_address": "0x800869EC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "Per text window: scrolls, fades, reveals, recolours and deletes expired strings; called per window by TextUpdate."
+  },
+  {
+   "old_name": "sub_80087194",
+   "new_name": "TextFadeStringList",
+   "retail_address": "0x80087194",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "Fades the glyph colours of every string in a list; called by the text window animator."
+  },
+  {
+   "old_name": "sub_80087208",
+   "new_name": "TextRevealString",
+   "retail_address": "0x80087208",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "Typewriter reveal: advances visible characters by speed, returns 1 while changing; called by sub_800869EC."
+  },
+  {
+   "old_name": "sub_80087528",
+   "new_name": "TextRecolorString",
+   "retail_address": "0x80087528",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "Moves each character's colour toward the string colour; called by sub_800869EC."
+  },
+  {
+   "old_name": "sub_800876F0",
+   "new_name": "TextGetGlyphIndex",
+   "retail_address": "0x800876F0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "Maps a character code to a font glyph index via lookup tables."
+  },
+  {
+   "old_name": "sub_8008798C",
+   "new_name": "TextGetButtonIconGlyph",
+   "retail_address": "0x8008798C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "Looks up a controller-button icon glyph for an escape code and fills its size/uv."
+  },
+  {
+   "old_name": "sub_80087DA0",
+   "new_name": "CollisionInitFakeFacePool",
+   "retail_address": "0x80087DA0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "Initialises the fake-face pool links, then clears the fake faces."
+  },
+  {
+   "old_name": "sub_80087E74",
+   "new_name": "CollisionGobjAddFakeFace",
+   "retail_address": "0x80087E74",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "Prototype and demo MAP name per header; takes pool face, copies polygon, links into object face list; caller sub_8008A0AC. Name appears only in comments.",
+   "original_symbol": "CollisionGobjAddFakeFace"
+  },
+  {
+   "old_name": "sub_80088154",
+   "new_name": "FriendlyGobjQueryHotBoxes",
+   "retail_address": "0x80088154",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "Builds a hotbox query request near the object and runs it; called by friendly gobj update."
+  },
+  {
+   "old_name": "sub_80088290",
+   "new_name": "FriendlyPointInPolygonXZ",
+   "retail_address": "0x80088290",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "Tests whether a point lies inside a convex polygon in x/z using edge normals; used by floor probe sub_8008836C."
+  },
+  {
+   "old_name": "sub_8008836C",
+   "new_name": "FriendlyGobjProbeFloor",
+   "retail_address": "0x8008836C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "Walks the object's faces for the nearest upward floor under a probe point; called by sub_80088770."
+  },
+  {
+   "old_name": "sub_80088770",
+   "new_name": "FriendlyGobjSnapToFloor",
+   "retail_address": "0x80088770",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "Probes the floor, stores face/point/normal in movement and marks the object grounded."
+  },
+  {
+   "old_name": "sub_80088EFC",
+   "new_name": "FriendlyApproxDistance3D",
+   "retail_address": "0x80088EFC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "Approximate 3D distance: largest axis delta plus a fraction of the others; used by edge linker sub_80088FB4."
+  },
+  {
+   "old_name": "sub_80088FB4",
+   "new_name": "FriendlyLinkConnectedEdges",
+   "retail_address": "0x80088FB4",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "Links collected edges whose ends touch and directions align into shared chains; called by sub_8008AD30."
+  },
+  {
+   "old_name": "sub_80089440",
+   "new_name": "FriendlyClassifyEdgeFace",
+   "retail_address": "0x80089440",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "Classifies a face into one of five edge groups by height span and reference Y; called per face."
+  },
+  {
+   "old_name": "sub_80089684",
+   "new_name": "FriendlyGobjSelectGroupEdge",
+   "retail_address": "0x80089684",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "Filters an edge group by facing/distance and selects the best edge, setting movement flags."
+  },
+  {
+   "old_name": "sub_8008A0AC",
+   "new_name": "FriendlyGobjAddEdgeWalls",
+   "retail_address": "0x8008A0AC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "Builds wall polygons 384 or 64 units high from collected edges and adds them with the fake-face adder."
+  },
+  {
+   "old_name": "sub_8008A41C",
+   "new_name": "FriendlyGobjCollectEdges",
+   "retail_address": "0x8008A41C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "Collects distinct oriented edges near the object and classifies them into groups."
+  },
+  {
+   "old_name": "sub_8008AD30",
+   "new_name": "FriendlyGobjPrepareEdgeGroup",
+   "retail_address": "0x8008AD30",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "Snapshots movement, links and classifies edges, then runs the requested edge group's selector."
+  },
+  {
+   "old_name": "sub_8008B5BC",
+   "new_name": "UseMsgGetItemText",
+   "retail_address": "0x8008B5BC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/friendly.c"
+   ],
+   "identity_evidence": "Returns gUseMsgs text for an item, formatting plural forms for items 18/19."
+  },
+  {
+   "old_name": "sub_8008B82C",
+   "new_name": "StringTakeObjectMsg",
+   "retail_address": "0x8008B82C",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/strings.c"
+   ],
+   "identity_evidence": "Prototype MAP name per header; formats take-object message with plural; pickup.c item pickup. Not a code identifier.",
+   "original_symbol": "StringTakeObjectMsg"
+  },
+  {
+   "old_name": "sub_8008B8B0",
+   "new_name": "StringUndamagedFlakJacket",
+   "retail_address": "0x8008B8B0",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/strings.c"
+   ],
+   "identity_evidence": "Prototype MAP name per header; formats message 24 into buffer; pickup.c flak jacket/armor messages. Not a code identifier.",
+   "original_symbol": "StringUndamagedFlakJacket"
+  },
+  {
+   "old_name": "sub_8008BEA0",
+   "new_name": "PickupIsUseMsgActive",
+   "retail_address": "0x8008BEA0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/pickup.c"
+   ],
+   "identity_evidence": "Returns whether a use-message slot is active."
+  },
+  {
+   "old_name": "sub_8008BF10",
+   "new_name": "PickupDeleteUseMsgSlot",
+   "retail_address": "0x8008BF10",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/pickup.c"
+   ],
+   "identity_evidence": "Deletes a use-message slot and its text."
+  },
+  {
+   "old_name": "sub_8008BFEC",
+   "new_name": "PickupDeletePendingSlot",
+   "retail_address": "0x8008BFEC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/pickup.c"
+   ],
+   "identity_evidence": "Deletes a pending use-message slot."
+  },
+  {
+   "old_name": "sub_8008C10C",
+   "new_name": "PickupSetUseMsgText",
+   "retail_address": "0x8008C10C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/pickup.c"
+   ],
+   "identity_evidence": "Sets the displayed text of a use message."
+  },
+  {
+   "old_name": "sub_8008CB5C",
+   "new_name": "PickUpInventory",
+   "retail_address": "0x8008CB5C",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/pickup.c"
+   ],
+   "identity_evidence": "Prototype/demo MAP name PickUpInventory; marks taken bit 0x20 and runs UseObject.",
+   "original_symbol": "PickUpInventory"
+  },
+  {
+   "old_name": "sub_8008CC68",
+   "new_name": "PickupObjectSet",
+   "retail_address": "0x8008CC68",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/pickup.c"
+   ],
+   "identity_evidence": "Prototype MAP name PickupObjectSet (shape 1.000); queues a pickup in the four-entry table while the player is alive.",
+   "original_symbol": "PickupObjectSet"
+  },
+  {
+   "old_name": "sub_8008CD00",
+   "new_name": "PickupShowStatusMsg",
+   "retail_address": "0x8008CD00",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/pickup.c"
+   ],
+   "identity_evidence": "Shows a pickup status message string."
+  },
+  {
+   "old_name": "sub_8008D56C",
+   "new_name": "PickupShowLockedMsg",
+   "retail_address": "0x8008D56C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/pickup.c"
+   ],
+   "identity_evidence": "Shows the locked message for a locked object."
+  },
+  {
+   "old_name": "sub_8008D6E8",
+   "new_name": "KeyDroppedByNPC",
+   "retail_address": "0x8008D6E8",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/pickup.c"
+   ],
+   "identity_evidence": "Prototype name KeyDroppedByNPC; body drops a key object at the NPC that carried it. Inventory lists it at 0x8008D6E8.",
+   "original_symbol": "KeyDroppedByNPC"
+  },
+  {
+   "old_name": "sub_8008E280",
+   "new_name": "DoorCheckToucherSide",
+   "retail_address": "0x8008E280",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/pickup.c"
+   ],
+   "identity_evidence": "Determines which side of a door the touching object is on."
+  },
+  {
+   "old_name": "sub_8008E3F0",
+   "new_name": "DoorStartMoveSnd",
+   "retail_address": "0x8008E3F0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/pickup.c"
+   ],
+   "identity_evidence": "Starts the door movement sound."
+  },
+  {
+   "old_name": "sub_8008E51C",
+   "new_name": "DoorStopMoveSnd",
+   "retail_address": "0x8008E51C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/pickup.c"
+   ],
+   "identity_evidence": "Stops the door movement sound."
+  },
+  {
+   "old_name": "sub_8008E5D4",
+   "new_name": "DoorCheckElevatorExit",
+   "retail_address": "0x8008E5D4",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/pickup.c"
+   ],
+   "identity_evidence": "Checks whether the player may exit an elevator door."
+  },
+  {
+   "old_name": "sub_8008E764",
+   "new_name": "DoorMoveUpdate",
+   "retail_address": "0x8008E764",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/pickup.c"
+   ],
+   "identity_evidence": "Per-tick door movement update."
+  },
+  {
+   "old_name": "sub_8008EDEC",
+   "new_name": "DOORObjDispatch",
+   "retail_address": "0x8008EDEC",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/pickup.c"
+   ],
+   "identity_evidence": "Prototype pickup.c DOORObjDispatch; door object message dispatcher in the object dispatch table.",
+   "original_symbol": "DOORObjDispatch"
+  },
+  {
+   "old_name": "sub_8008F8B0",
+   "new_name": "DoorLiftStart",
+   "retail_address": "0x8008F8B0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/pickup.c"
+   ],
+   "identity_evidence": "Starts a lift/elevator door movement."
+  },
+  {
+   "old_name": "sub_8008F964",
+   "new_name": "DoorLiftMoveUpdate",
+   "retail_address": "0x8008F964",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/pickup.c"
+   ],
+   "identity_evidence": "Per-tick lift door movement update."
+  },
+  {
+   "old_name": "sub_80090490",
+   "new_name": "PickupCheckWeaponUseArea",
+   "retail_address": "0x80090490",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/pickup.c"
+   ],
+   "identity_evidence": "Checks the player is in range/area to use a weapon pickup."
+  },
+  {
+   "old_name": "sub_80091AEC",
+   "new_name": "ObjectBombDamagedCallback",
+   "retail_address": "0x80091AEC",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/pickup.c"
+   ],
+   "identity_evidence": "Prototype SIPHON.MAP name; bomb damaged callback for model-type-46 bomb objects. PARK2 macro already maps this name to 0x80091AEC.",
+   "original_symbol": "ObjectBombDamagedCallback"
+  },
+  {
+   "old_name": "sub_80091B9C",
+   "new_name": "ObjectBombDeath",
+   "retail_address": "0x80091B9C",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/pickup.c"
+   ],
+   "identity_evidence": "Prototype SIPHON.MAP name; bomb death posts level failure and kills everyone.",
+   "original_symbol": "ObjectBombDeath"
+  },
+  {
+   "old_name": "sub_800924D0",
+   "new_name": "SaveCopyGameStateToSOL",
+   "retail_address": "0x800924D0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/save.c"
+   ],
+   "identity_evidence": "Copies saved game state (health, weapons, slots) into the SOL state; called by SaveMemoryCardLoaded."
+  },
+  {
+   "old_name": "sub_80092FF8",
+   "new_name": "SaveBuildMemoryCardBlock",
+   "retail_address": "0x80092FF8",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/save.c"
+   ],
+   "identity_evidence": "Fills the memory-card save block and its checksums; title overlay calls it just before writing the card."
+  },
+  {
+   "old_name": "sub_800932AC",
+   "new_name": "SaveGetMemoryCardBlock",
+   "retail_address": "0x800932AC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/save.c"
+   ],
+   "identity_evidence": "Returns the memory-card save block pointer and size; title overlay uses them to write the card file."
+  },
+  {
+   "old_name": "sub_800937DC",
+   "new_name": "ShadowGetIntensity",
+   "retail_address": "0x800937DC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/shadow.c"
+   ],
+   "identity_evidence": "Computes shadow intensity/colour from the object bounding box."
+  },
+  {
+   "old_name": "sub_800938CC",
+   "new_name": "ShadowBuildPolys",
+   "retail_address": "0x800938CC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/shadow.c"
+   ],
+   "identity_evidence": "Builds the shadow polygons from centre, points and colour."
+  },
+  {
+   "old_name": "sub_80093AC0",
+   "new_name": "ShadowCalculateFootprint",
+   "retail_address": "0x80093AC0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/shadow.c"
+   ],
+   "identity_evidence": "Calculates the shadow footprint points around the object centre."
+  },
+  {
+   "old_name": "sub_80094668",
+   "new_name": "ShadowUpdateObject",
+   "retail_address": "0x80094668",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/shadow.c"
+   ],
+   "identity_evidence": "Per-object shadow update for a shadow packet; called from ShadowProcess."
+  },
+  {
+   "old_name": "sub_80094820",
+   "new_name": "ShadowDeletePolys",
+   "retail_address": "0x80094820",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/shadow.c"
+   ],
+   "identity_evidence": "Deletes the polygons held by a shadow packet."
+  },
+  {
+   "old_name": "sub_80094DEC",
+   "new_name": "CollisionBuildSweepBounds",
+   "retail_address": "0x80094DEC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/shadow.c"
+   ],
+   "identity_evidence": "Builds the bounding box of a swept movement for collision tests."
+  },
+  {
+   "old_name": "sub_800952A4",
+   "new_name": "CollisionPointInsideEdges",
+   "retail_address": "0x800952A4",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/shadow.c"
+   ],
+   "identity_evidence": "Tests whether a point lies inside a polygon edge list within a margin."
+  },
+  {
+   "old_name": "sub_80095464",
+   "new_name": "CollisionPointInFace",
+   "retail_address": "0x80095464",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/shadow.c"
+   ],
+   "identity_evidence": "Point-in-face test by projecting on the dominant normal axis, with margin."
+  },
+  {
+   "old_name": "sub_800959EC",
+   "new_name": "GameCamCollide",
+   "retail_address": "0x800959EC",
+   "name_origin": "prototype_correspondence",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/shadow.c"
+   ],
+   "identity_evidence": "Comment: two-pass camera collision adapted from prototype GameCamCollide (gamecam.c).",
+   "original_symbol": "GameCamCollide"
+  },
+  {
+   "old_name": "sub_80096708",
+   "new_name": "CollisionTestPlaneContact",
+   "retail_address": "0x80096708",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/shadow.c"
+   ],
+   "identity_evidence": "Tests a detector record for contact with a face plane."
+  },
+  {
+   "old_name": "sub_80096A30",
+   "new_name": "CollisionTestFaceContact",
+   "retail_address": "0x80096A30",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/shadow.c"
+   ],
+   "identity_evidence": "Runs plane test, then face test, then segment test for a contact."
+  },
+  {
+   "old_name": "sub_80096A90",
+   "new_name": "CollisionDetectorCollideFaces",
+   "retail_address": "0x80096A90",
+   "name_origin": "prototype_correspondence",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/shadow.c"
+   ],
+   "identity_evidence": "Classifies and resolves detector contacts against the face list; comment compares it with prototype CollisionDetectorCollideFaces.",
+   "original_symbol": "CollisionDetectorCollideFaces"
+  },
+  {
+   "old_name": "sub_80097ED8",
+   "new_name": "CollisionCopyPolygonPoints",
+   "retail_address": "0x80097ED8",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/shadow.c"
+   ],
+   "identity_evidence": "Copies polygon count, halfword points and centre into a 32-bit point record and marks it valid; called by sub_80096A90."
+  },
+  {
+   "old_name": "sub_800BED04",
+   "new_name": "SoundRegisterVABWhole",
+   "retail_address": "0x800BED04",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/snddrv.c"
+   ],
+   "identity_evidence": "Calls SoundRegisterVABPartly(header, body, 0); size 0 selects whole SsVabTransBody transfer instead of a partial one."
+  },
+  {
+   "old_name": "sub_800BED24",
+   "new_name": "SoundRegisterVABContinue",
+   "retail_address": "0x800BED24",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/snddrv.c"
+   ],
+   "identity_evidence": "Prototype MAP name per header; continues partial VAB body transfer with SsVabTransBodyPartly. Name appears only in comments.",
+   "original_symbol": "SoundRegisterVABContinue"
+  },
+  {
+   "old_name": "sub_800BED9C",
+   "new_name": "SoundRegisterVABPartly",
+   "retail_address": "0x800BED9C",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/snddrv.c"
+   ],
+   "identity_evidence": "Prototype MAP name in header; opens VAB header in slot 8-15 and transfers body whole or partly. Name appears only in comments.",
+   "original_symbol": "SoundRegisterVABPartly"
+  },
+  {
+   "old_name": "sub_800BF2A0",
+   "new_name": "SetupAllLoaded",
+   "retail_address": "0x800BF2A0",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/snddrv.c"
+   ],
+   "identity_evidence": "Prototype MAP name (shape 1.000) in header; resolves every registered sound bank, then ReverbSet. Name appears only in comments.",
+   "original_symbol": "SetupAllLoaded"
+  },
+  {
+   "old_name": "sub_800C0A78",
+   "new_name": "PauseMusicUnderscore",
+   "retail_address": "0x800C0A78",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/snddrv.c"
+   ],
+   "identity_evidence": "Demo MAP name in header; pauses/replays playing underscore SEPs; called by SysPauseSound binding and snddrv. Name appears only in comments.",
+   "original_symbol": "PauseMusicUnderscore"
+  },
+  {
+   "old_name": "sub_800C0EB0",
+   "new_name": "SetMusicUnderscoreVol",
+   "retail_address": "0x800C0EB0",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/snddrv.c"
+   ],
+   "identity_evidence": "Prototype MAP name in header; sets/fades underscore volume via AdjustRunningMusicVol or type-10 SoundEvent. Name appears only in comments.",
+   "original_symbol": "SetMusicUnderscoreVol"
+  },
+  {
+   "old_name": "sub_800C1234",
+   "new_name": "SetXAVolumePan",
+   "retail_address": "0x800C1234",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/snddrv.c"
+   ],
+   "identity_evidence": "Stores XA volume/pan, converts with GetVolumesFromPan and applies serial volume; called from sound.c XA playback."
+  },
+  {
+   "old_name": "sub_800C34C0",
+   "new_name": "GetVolumesFromPan",
+   "retail_address": "0x800C34C0",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/snddrv.c"
+   ],
+   "identity_evidence": "Demo MAP name in header; converts volume and 0-359 pan into left/right levels; many SetSoundVol/pan callers. Name appears only in comments.",
+   "original_symbol": "GetVolumesFromPan"
+  },
+  {
+   "old_name": "sub_800C4AC4",
+   "new_name": "RemoveMasterVolumeFades",
+   "retail_address": "0x800C4AC4",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/snddrv.c"
+   ],
+   "identity_evidence": "Removes gSEvent kinds 12/13 (DoSoundTick master-volume fades); SetMasterVolume calls it when undoing ducking state 2."
+  },
+  {
+   "old_name": "sub_800C60D8",
+   "new_name": "MuteSerialVolumeAfterXA",
+   "retail_address": "0x800C60D8",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/snddrv.c"
+   ],
+   "identity_evidence": "When the XA-ended flag is set, zeroes serial volume and clears the flag; called from DoSoundTick."
+  },
+  {
+   "old_name": "sub_800C6264",
+   "new_name": "ResetXARequestQueue",
+   "retail_address": "0x800C6264",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/snddrv.c"
+   ],
+   "identity_evidence": "Zeroes eight 12-byte XA request records and resets both queue pointers to the start; called by PrepareXA, StopXA and XA ready callback."
+  },
+  {
+   "old_name": "sub_800C84F4",
+   "new_name": "iEGSDisplaySort",
+   "retail_address": "0x800C84F4",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/egsdisp.c"
+   ],
+   "identity_evidence": "Counterpart of SIPHON.MAP iEGSDisplaySort; sorts one camera's sprites, HMD/EMD/Gs objects and lines into packets; called per camera by sub_800C973C.",
+   "original_symbol": "iEGSDisplaySort"
+  },
+  {
+   "old_name": "sub_800C9140",
+   "new_name": "EGSDisplaySortFogScrim",
+   "retail_address": "0x800C9140",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/egsdisp.c"
+   ],
+   "identity_evidence": "Retail counterpart of SF2/SF3 EGSDisplaySortFogScrim: builds scrim matrix, sorts fog (EGSDisplaySortFog) and tpage packets; called twice by display sort.",
+   "original_symbol": "EGSDisplaySortFogScrim"
+  },
+  {
+   "old_name": "sub_800C9714",
+   "new_name": "EGSDisplayFlashlightOffInterrupt",
+   "retail_address": "0x800C9714",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/egsdisp.c"
+   ],
+   "identity_evidence": "Display interrupt calling EGSDisplayFlashlightOff on SfInterruptFlashlight; scheduled from the display sort (FogFlashlightOff_ alias)."
+  },
+  {
+   "old_name": "sub_800C973C",
+   "new_name": "EGSDisplaySort",
+   "retail_address": "0x800C973C",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/egsdisp.c"
+   ],
+   "identity_evidence": "Counterpart of SIPHON.MAP EGSDisplaySort (SF2/SF3 twins): per-frame lights, interrupts, flashlights, camera loop calling iEGSDisplaySort.",
+   "original_symbol": "EGSDisplaySort"
+  },
+  {
+   "old_name": "sub_800CA618",
+   "new_name": "EGSDisplayResetBuffers",
+   "retail_address": "0x800CA618",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/egsdisp.c"
+   ],
+   "identity_evidence": "DrawSync, ResetGraph and clears/swaps both display buffers, then clears gamma and main ordering tables; called by EGSDisplayFadeFull and system.c."
+  },
+  {
+   "old_name": "sub_800CA750",
+   "new_name": "EGSDisplayFadeClear",
+   "retail_address": "0x800CA750",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/egsdisp.c"
+   ],
+   "identity_evidence": "Zeroes fade step, sets fade level to ambient, runs pending fade callback; called by movie start, sub_80015CA0 and subway overlay."
+  },
+  {
+   "old_name": "sub_800CA780",
+   "new_name": "EGSDisplayFadeStart",
+   "retail_address": "0x800CA780",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/egsdisp.c"
+   ],
+   "identity_evidence": "Runs any pending fade callback, sets fade step a*b (b 1..255) and installs new callback; called by level restart and stall fade code."
+  },
+  {
+   "old_name": "sub_800CB250",
+   "new_name": "EGSCameraCreate",
+   "retail_address": "0x800CB250",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/egsdisp.c"
+   ],
+   "identity_evidence": "Inventory/upstream EGSCameraCreate at this address; allocates camera slot from gCameraID, creates frame, initialises view, projection and lists.",
+   "original_symbol": "EGSCameraCreate"
+  },
+  {
+   "old_name": "sub_800CBF44",
+   "new_name": "EGSAnimHMDLink",
+   "retail_address": "0x800CBF44",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/egsdisp.c"
+   ],
+   "identity_evidence": "SIPHON.MAP/inventory EGSAnimHMDLink; binds HMD data to animation model, allocates per-copy frames and links block frames to parents.",
+   "original_symbol": "EGSAnimHMDLink"
+  },
+  {
+   "old_name": "sub_800CDB54",
+   "new_name": "EGSDisplaySetFrameInterval",
+   "retail_address": "0x800CDB54",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/egsdisp.c"
+   ],
+   "identity_evidence": "Stores SfHalf_80116484, the VSync count the display loop waits per frame (default 3, aliased gFrameRate_ in egsdisp.c)."
+  },
+  {
+   "old_name": "sub_800CDBC8",
+   "new_name": "EGSDisplayFogPrimColor",
+   "retail_address": "0x800CDBC8",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/egsdisp.c"
+   ],
+   "identity_evidence": "When gFogFlag set, scales primitive RGB by remaining distance to far fog plane (black beyond); called by particle sprite sorting."
+  },
+  {
+   "old_name": "sub_800D0058",
+   "new_name": "SortHMDs",
+   "retail_address": "0x800D0058",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/egshmd.c"
+   ],
+   "identity_evidence": "Prototype egshmd.c SortHMDs (SF3 twin); sorts HMD objects for camera; called from iEGSDisplaySort counterpart.",
+   "original_symbol": "SortHMDs"
+  },
+  {
+   "old_name": "sub_800D7AEC",
+   "new_name": "EGSDeviceControllerDecodePacket",
+   "retail_address": "0x800D7AEC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/egsdev.c"
+   ],
+   "identity_evidence": "Decodes one pad packet into a device slot: buttons, sticks, d-pad vector, actuator arming; called per slot by EGSDeviceControllerPoll."
+  },
+  {
+   "old_name": "sub_800D85A8",
+   "new_name": "EGSDeviceVibrateStopInterrupt",
+   "retail_address": "0x800D85A8",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/egsdev.c"
+   ],
+   "identity_evidence": "Clears actuator byte SfByteFlags[index]; queued via EGSDisplayQueueInterrupt by EGSDeviceControllerVibrate as the timed motor stop."
+  },
+  {
+   "old_name": "sub_800D9C90",
+   "new_name": "EGSMathFIX_VectorScaleForMultiplication",
+   "retail_address": "0x800D9C90",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/egsmath.c"
+   ],
+   "identity_evidence": "Prototype MAP name (shape 1.000); rescales vector by largest component magnitude so FIX products fit.",
+   "original_symbol": "EGSMathFIX_VectorScaleForMultiplication"
+  },
+  {
+   "old_name": "sub_800DB244",
+   "new_name": "EGSMathINT_SolveLinear2VectorEquationForParameters",
+   "retail_address": "0x800DB244",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/egsmath.c"
+   ],
+   "identity_evidence": "Prototype MAP name; solves v2 = s*v0 + t*v1 via cross product and EGSMathINT_Solve2LinearEquationsIn2Unknowns.",
+   "original_symbol": "EGSMathINT_SolveLinear2VectorEquationForParameters"
+  },
+  {
+   "old_name": "sub_800DDBDC",
+   "new_name": "EGSDebugSetAssertCallback",
+   "retail_address": "0x800DDBDC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "medium",
+   "origin_files": [
+    "src/main/egsframe.c"
+   ],
+   "identity_evidence": "Stores the given function into D_801165D4, the assert callback pointer EGSDebugAssert calls (egsdebug.c sfAssertCallback)."
+  },
+  {
+   "old_name": "sub_800DEC7C",
+   "new_name": "EGSFileOpenFog",
+   "retail_address": "0x800DEC7C",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/egsfile.c"
+   ],
+   "identity_evidence": "Prototype MAP EGSFileOpenFog; closes old fog file, opens named one, reads first sector and copies 100-word fogHeader.",
+   "original_symbol": "EGSFileOpenFog"
+  },
+  {
+   "old_name": "sub_800E154C",
+   "new_name": "EGSGeometryFIX_VectorSplitAlongAxis",
+   "retail_address": "0x800E154C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/egsgeom.c"
+   ],
+   "identity_evidence": "Splits a vector into component along a unit vector (FIX dot times unit) and the perpendicular remainder; returns 0."
+  },
+  {
+   "old_name": "sub_800E19F0",
+   "new_name": "EGSGeometry_VectorAlignAlongPlane",
+   "retail_address": "0x800E19F0",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/egsgeom.c"
+   ],
+   "identity_evidence": "Prototype/demo SIPHON.MAP name; removes normal component, normalises remainder and rescales to input length.",
+   "original_symbol": "EGSGeometry_VectorAlignAlongPlane"
+  },
+  {
+   "old_name": "sub_800E1B60",
+   "new_name": "EGSGeometryFIX_PlaneGetUnitUphillGradient",
+   "retail_address": "0x800E1B60",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/egsgeom.c"
+   ],
+   "identity_evidence": "Prototype MAP name by opcode shape; computes unit uphill gradient of plane from unit normal.",
+   "original_symbol": "EGSGeometryFIX_PlaneGetUnitUphillGradient"
+  },
+  {
+   "old_name": "sub_800E1C18",
+   "new_name": "EGSGeometryINT_PlaneGetY",
+   "retail_address": "0x800E1C18",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/egsgeom.c"
+   ],
+   "identity_evidence": "SIPHON.MAP EGSGeometryINT_PlaneGetY; plane height at point XZ by Cramer's rule, returns 7 when degenerate.",
+   "original_symbol": "EGSGeometryINT_PlaneGetY"
+  }
+ ]
+}

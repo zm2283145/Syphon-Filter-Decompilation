@@ -12,7 +12,7 @@ uint32 sf_ObjectRefMultiSYSPOSTMSG0();
 uint32 sub_8002DE00();
 uint32 sf_ParticleUpdateGrenadeLauncher();
 uint32 sub_8006AAF0(sint32 identity, uint32 position, uint8 enabled);
-uint32 sub_8008BEA0();
+uint32 PickupIsUseMsgActive();
 uint32 sub_8008C358(sint16 identity, sint16 event);
 uint32 sub_8008C464(sint16 identity);
 uint32 sub_8008C928(uint32 entity, uint8 flags);
@@ -73,7 +73,7 @@ static void sf_1e8a4_orientation(void)
     /* Orientation padding is not consumed by camera channels */
 }
 
-sint32 sub_8001E8A4(void)
+sint32 GameCameraSnapToTargets(void)
 {
     uint32 camera, complete, x;
     uint32 position[4], output_position[4];
@@ -108,7 +108,7 @@ sint32 sub_8001E8A4(void)
     sf_1e8a4_orientation();
     sf_CameraAccessMoveInfo(r_u32(SF_ADDR_gCamera), 1, 1, 0);
     sub_8001B51C();
-    sub_8001E350();
+    GameCameraPlaceOrbit();
 
     complete = sf_1e8a4_snapshot(0x1B4u, 0x1ECu, position);
     sf_1e8a4_publish(position, complete, 0u);
@@ -116,7 +116,7 @@ sint32 sub_8001E8A4(void)
     sf_CameraAccessMoveInfo(r_u32(SF_ADDR_gCamera), 1, 0, 0);
     output_position[3] = r_u32(r_u32(SF_ADDR_gCamera) + 0xD28u);
     /* Keep the existing unused XYZ padding through output publication */
-    sub_8001E710(sf_draft_guest_address(output_position));
+    GameCameraSetLookAhead(sf_draft_guest_address(output_position));
     sf_1e8a4_publish(output_position, 1u, 2u);
     sf_1e8a4_orientation();
     camera = r_u32(SF_ADDR_gCamera);
@@ -126,7 +126,7 @@ sint32 sub_8001E8A4(void)
     sf_1e8a4_publish(output_position, 1u, 2u);
     sf_1e8a4_orientation();
     sf_CameraAccessMoveInfo(r_u32(SF_ADDR_gCamera), 1, 2, 0);
-    sub_80020258();
+    GameCameraClampCollision();
 
     complete = sf_1e8a4_snapshot(0x580u, 0x5B8u, position);
     sf_1e8a4_publish(position, complete, 3u);
@@ -147,7 +147,7 @@ sint32 sub_8001E8A4(void)
     return sf_CameraAccessMoveInfo(camera, 1, 8, 0);
 }
 
-sint32 sub_800BF2A0(uint32 a1, uint32 a2)
+sint32 SetupAllLoaded(uint32 a1, uint32 a2)
 {
     FUNCTION_MARKER(0x800BF2A0u, "SCUS_942.40");
     /* TODO Unverified native translation */
@@ -1357,7 +1357,7 @@ void sub_8008DE28(sint32 a1)
             {
                 *v2 |= 0x80u;
                 sub_8002DE00(sf_draft_guest_address(v2));
-                if ((uint8)sub_8008BEA0(*((sint16 *)v2 + 1)))
+                if ((uint8)PickupIsUseMsgActive(*((sint16 *)v2 + 1)))
                 {
                 LABEL_19:
                     sub_8008C464(*((__int16 *)v2 + 1));

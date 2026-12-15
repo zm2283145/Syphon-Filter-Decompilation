@@ -3,7 +3,7 @@
 __declspec(noreturn) void sf_draft_unbound_stack_field(uint32 function, uint32 offset);
 #include "game_draft.h"
 /* TODO Resolve exact missing SDK declarations and adapters */
-extern uint32 sub_8006E6A8(uint32 object, sint32 count, sint32 stride, uint32 data, uint32 first, uint32 second, uint32 flag1, uint32 flag2, uint32 optional);
+extern uint32 CollisionGobjPlaneContactTest(uint32 object, sint32 count, sint32 stride, uint32 data, uint32 first, uint32 second, uint32 flag1, uint32 flag2, uint32 optional);
 extern sint32 sub_80089624(sint32, sint32, sint32, sint32, sint32);
 extern uint32 sf_EGSMathINT_SolveLinear3VectorEquationForParameters(uint32 input, uint32 output);
 extern uint32 sub_800EA904(sint32 value);
@@ -335,7 +335,7 @@ LABEL_52:
         w_u32(0x8011E960u, (uint32)(sf_EGSMathFIXDiv(projected[0], v116)));
         w_u32(0x8011E964u, (uint32)(sf_EGSMathFIXDiv(projected[1], v116)));
         w_u32(0x8011E968u, (uint32)(sf_EGSMathFIXDiv(projected[2], v116)));
-        sub_800DB244(0x8011E940u, 0x8011E980u);
+        EGSMathINT_SolveLinear2VectorEquationForParameters(0x8011E940u, 0x8011E980u);
         v14 = (sint32)r_u32(0x8011E984u);
         v15 = (sint32)r_u32(0x8011E980u);
         v65 = sf_EGSMathFIXDiv(v14, v15);
@@ -475,7 +475,7 @@ LABEL_52:
 
 // FUNCTION_MARKER 0x80089684u 0x80089684
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80089684(sint32 a1, uint32 a2, uint32 a3)
+sint32 FriendlyGobjSelectGroupEdge(sint32 a1, uint32 a2, uint32 a3)
 {
     _DWORD *native_a2 = SF_DRAFT_PTR(_DWORD, a2);
     _DWORD *native_a3 = SF_DRAFT_PTR(_DWORD, a3);
@@ -797,7 +797,7 @@ sint32 sub_80089684(sint32 a1, uint32 a2, uint32 a3)
         v39 = 12;
         if ((*SF_DRAFT_PTR(_DWORD, r_u32((a1 + 16))) & 2) != 0)
             v39 = 24;
-        sub_8006E6A8((uint32)a1, (sint32)native_a3[7], v39, 0x8010DDBCu, (uint32)v7, (uint32)v7 + 32u, sf_draft_guest_address(&v99), sf_draft_guest_address(v100), 0u);
+        CollisionGobjPlaneContactTest((uint32)a1, (sint32)native_a3[7], v39, 0x8010DDBCu, (uint32)v7, (uint32)v7 + 32u, sf_draft_guest_address(&v99), sf_draft_guest_address(v100), 0u);
         if (v99)
         {
             *SF_DRAFT_PTR(_BYTE, (v7 + 72)) = 0;
@@ -1367,7 +1367,7 @@ static sint32 sf_1f1b8_half_negative(sint32 value)
     return (sint32)(0u - (uint32)(magnitude >> 1));
 }
 
-sint32 sub_8001F1B8(void)
+sint32 GameCameraApplyShake(void)
 {
     FUNCTION_MARKER(0x8001F1B8u, "SCUS_942.40");
     int v0 = SF_DRAFT_GP;

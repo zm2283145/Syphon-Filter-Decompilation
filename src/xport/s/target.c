@@ -20,10 +20,10 @@ void sf_TargetClear(uint32 owner)
     *SF_DRAFT_PTR(uint32, target + 0xb0u) = value;
 }
 
-/* sub_80032784: direct original assertion filename/line ownership of
+/* TargetInitGobj: direct original assertion filename/line ownership of
  * s/target.c; moved unchanged from game_batch26.c.
  * Original function/local/type names remain unknown; C behavior is unverified. */
-sint32 sub_80032784(sint32 a1, sint32 a2, sint32 a3, uint8 a4)
+sint32 TargetInitGobj(sint32 a1, sint32 a2, sint32 a3, uint8 a4)
 {
     FUNCTION_MARKER(0x80032784u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */

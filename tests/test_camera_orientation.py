@@ -20,8 +20,8 @@ from mips_leaf import execute
 
 MANIFEST = json.loads((ROOT / 'config/recovered_functions.json').read_text())
 FUNCTIONS = {f['name']: f for f in MANIFEST['functions']}
-NAMES = ['sub_80018C6C', 'sub_80018E78', 'sub_80018EF4', 'sub_80018F3C',
-         'sub_80018FB8', 'sub_80019550', 'sub_80019580', 'sub_800195D8', 'sub_800196E4']
+NAMES = ['sub_80018C6C', 'CameraMoveSetTarget', 'CameraMoveSetDirection', 'CameraMoveAddTarget',
+         'CameraMoveSetScalarClamped', 'CameraMoveAddScalar', 'CameraMoveAddVector', 'CameraMoveAddAngle', 'CameraMoveSnapToTarget']
 VALUES = [0, 1, 2, 0x7fffffff, 0x80000000, 0xffffffff, 0x12345678]
 
 
@@ -43,11 +43,11 @@ def test_orientation_chain_against_original(orientation_contract_native, sandbox
         offset = entry-image['load']
         return entry, image['data'][offset:offset+metadata.get('prototype_size', metadata['size'])]
     entry, code = original(name)
-    regions = dict(original(n) for n in [*NAMES, 'sub_80018CFC'])
+    regions = dict(original(n) for n in [*NAMES, 'CameraMoveReadValue'])
     # These setters are now reconstructed, while this separate caller profile
     # deliberately replaces them with arbitrary response/mutation contracts.
     bindings = {symbol: int(FUNCTIONS[symbol][key], 16) for symbol in
-                ['sub_8001902C', 'sub_800191F0', 'sub_800193EC']}
+                ['CameraMoveSetVectorClamped', 'CameraMoveSetAngleClamped', 'CameraMoveSetAngleFromDirection']}
     base, size = sandbox
     channel = base+0x100
     stack_top = base+size-0x40
@@ -87,7 +87,7 @@ def test_orientation_chain_against_original(orientation_contract_native, sandbox
     extra = (([0, 1, 2, 3, 0xffffffff][i // 24 % 5], [0, 1, 255][i // 5 % 3],
               overlap_offsets[i % len(overlap_offsets)], [0xffffff01, 0x100, 0xffffffff][i % 3],
               i % 7, [0, 1, 2, 3, 4, 0xffffffff][i // 5 % 6],
-              component_offsets[i % len(component_offsets)] if name == 'sub_800196E4' else None)
+              component_offsets[i % len(component_offsets)] if name == 'CameraMoveSnapToTarget' else None)
              for i in range(256))
     cases = itertools.chain(((*case, None) for case in cases), extra)
     rng = random.Random(name+'orientation_chain')
@@ -111,7 +111,7 @@ def test_orientation_chain_against_original(orientation_contract_native, sandbox
                 for i in range(3):
                     put(components+4*i, [1, 1, 2, 0xffffffff][(variant+i) % 4])
         args = ([command, channel, scratch] if name == 'sub_80018C6C' else
-                [channel, components if name == 'sub_800196E4' else scratch])
+                [channel, components if name == 'CameraMoveSnapToTarget' else scratch])
         events = []
         def hook(kind):
             def invoke(arguments, memory, memory_base):
@@ -122,7 +122,7 @@ def test_orientation_chain_against_original(orientation_contract_native, sandbox
                 return response
             return invoke
         hooks = {bindings[symbol]: hook(kind) for kind, symbol in enumerate(
-                 ['sub_8001902C', 'sub_800191F0', 'sub_800193EC'], 1)}
+                 ['CameraMoveSetVectorClamped', 'CameraMoveSetAngleClamped', 'CameraMoveSetAngleFromDirection'], 1)}
         registers = []
         expected, after = execute(code, entry, args, initial.copy(), base, max_steps=1024,
                                   code_regions=regions, hooks=hooks, stack_pointer=stack_top,

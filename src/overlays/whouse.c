@@ -31,7 +31,7 @@ uint8 *WhouseSelectData(sint32 object, sint16 code)
 void WhouseStartGenerators(void)
 {
     sub_8006BC98(0, 7, 0, 0);
-    sub_8006D6E0(0, 0x18);
+    SysSoundQueueExciteSong(0, 0x18);
 }
 
 /* Authored name; no prototype MAP counterpart. */
@@ -68,7 +68,7 @@ sint32 WhouseObjectiveFlag4(void)
         sub_8006C620(0x84, 0, 1);
         return 1;
     }
-    sub_80017BB0();
+    LevelReportMissionFailed();
     return 0;
 }
 
@@ -83,7 +83,7 @@ sint32 WhouseObjectiveFlags5(void)
             }
         }
     }
-    sub_80017BB0();
+    LevelReportMissionFailed();
     return 0;
 }
 
@@ -217,7 +217,7 @@ void WhouseCountdownExpired(void)
     extern void GameCameraShakeStart(uint8 *shake, sint32 magnitude, sint32 duration,
                                      sint32 *amplitude, uint8 *frame, sint32 *position);
     extern void EGSDisplaySetFlashTime(sint32 time);
-    extern void sf_whouse_sub_80050AB0(void);
+    extern void sf_whouse_ParticleFireWaveDeath(void);
     extern void DamageKillAllPeople(sint32 by, sint16 kind);
 
     if (sf_whouse_countdown_player->health_18->health_08 > 0)
@@ -226,7 +226,7 @@ void WhouseCountdownExpired(void)
         LevelMissionFailed(0, -1, 0);
     GameCameraShakeStart(0, 5, 1, gExploShakeVector, 0, 0);
     EGSDisplaySetFlashTime(10);
-    sf_whouse_sub_80050AB0();
+    sf_whouse_ParticleFireWaveDeath();
     DamageKillAllPeople(sf_whouse_countdown_player_id, 17);
 }
 
@@ -353,7 +353,7 @@ void WhouseLevelAlert(sint32 mode)
     extern sint16 sf_whouse_gDefaultLevelDmgFX;
     extern void sf_whouse_npcSetLevelAlert(void);
     extern void sf_whouse_SaveObjectivesNTimersReinit(void *objectives, sint32 *timer);
-    extern void sf_whouse_sub_80017ED8(sint32 a, sint32 b);
+    extern void sf_whouse_LevelObjectiveAdd(sint32 a, sint32 b);
     extern sint32 sf_whouse_InterfaceCountdownGet(void);
     extern void sf_whouse_InterfaceStartCountdownAfterGameCam(sint32 seconds, sint32 a, void (*done)());
     extern void sf_whouse_LevelSetObjectiveInstructionsCallback(void (*cb)());
@@ -366,7 +366,7 @@ void WhouseLevelAlert(sint32 mode)
     sf_whouse_npcSetLevelAlert();
     sf_whouse_SaveObjectivesNTimersReinit(sf_whouse_data_80148518, 0);
     if (sf_whouse_objectives_8011699C->done_18 == 0) {
-        sf_whouse_sub_80017ED8(0, -1);
+        sf_whouse_LevelObjectiveAdd(0, -1);
         if (sf_whouse_objectives_8011699C != 0) {
             count = sf_whouse_objectives_8011699C->count_08;
             for (i = 0; i < count; i++) {

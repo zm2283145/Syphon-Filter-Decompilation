@@ -20,7 +20,7 @@ from mips_leaf import execute
 MANIFEST = json.loads((ROOT / 'config/recovered_functions.json').read_text())
 FUNCTIONS = {f['name']: f for f in MANIFEST['functions']}
 MATCHING = json.loads((ROOT / 'config/ps1_matching.json').read_text())
-NAMES = ['CameraAccessMoveInfo', 'sub_80018A70', 'sub_80018BCC', 'sub_80018C0C']
+NAMES = ['CameraAccessMoveInfo', 'CameraMoveChannelAccess', 'sub_80018BCC', 'CameraMoveAccessValue']
 
 
 @pytest.mark.parametrize('build_name', ['prototype-1998-11-11', 'retail-1.0', 'retail-1.1'])
@@ -36,7 +36,7 @@ def test_movement_commands_against_original(move_contract_native, sandbox, build
     assert image['sha256'] == MANIFEST['prototype_exe_sha256' if prototype else 'retail_exe_sha256']
     key, symbol_key = ('prototype', 'prototype') if prototype else ('retail', 'address')
     caller, entry = FUNCTIONS[name], int(FUNCTIONS[name][key], 16)
-    dependency_names = ['sub_80018CFC', 'sub_80018D68', 'sub_80018C6C']
+    dependency_names = ['CameraMoveReadValue', 'CameraMoveWriteValue', 'sub_80018C6C']
     bindings = {f['name']: f for f in MATCHING['external_functions']}
     bindings.update({f['name']: dict(f, prototype=FUNCTIONS[f['name']]['prototype'])
                      for f in MATCHING['functions'] if f['name'] in dependency_names})
@@ -64,12 +64,12 @@ def test_movement_commands_against_original(move_contract_native, sandbox, build
         function.argtypes = ([ctypes.c_void_p, ctypes.c_int32, ctypes.c_int32, ctypes.c_int32]
                              if name == 'CameraAccessMoveInfo' else
                              [ctypes.c_int32, ctypes.c_void_p, ctypes.c_int32, ctypes.c_void_p]
-                             if name == 'sub_80018A70' else
+                             if name == 'CameraMoveChannelAccess' else
                              [ctypes.c_int32, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint32, ctypes.c_void_p])
     else:
         function.argtypes = ([ctypes.c_int32]*4 if name == 'CameraAccessMoveInfo' else
                              [ctypes.c_int32, ctypes.c_uint32, ctypes.c_int32, ctypes.c_uint32]
-                             if name == 'sub_80018A70' else
+                             if name == 'CameraMoveChannelAccess' else
                              [ctypes.c_int32, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint32])
     function.restype = ctypes.c_uint32
     rng = random.Random(name + 'movement_commands')
@@ -121,11 +121,11 @@ def test_movement_commands_against_original(move_contract_native, sandbox, build
                 mutation(memory, arguments[0], arguments[1], arguments[3])
             return configured_results[kind]
 
-        hooks = {dependencies['sub_80018CFC']: lambda a, m, b: dependency(1, a, m),
-                 dependencies['sub_80018D68']: lambda a, m, b: dependency(2, a, m),
+        hooks = {dependencies['CameraMoveReadValue']: lambda a, m, b: dependency(1, a, m),
+                 dependencies['CameraMoveWriteValue']: lambda a, m, b: dependency(2, a, m),
                  dependencies['sub_80018C6C']: lambda a, m, b: dependency(3, a, m)}
         args = ([owner, command, index, operation] if name == 'CameraAccessMoveInfo' else
-                [command, channel, operation, scratch] if name == 'sub_80018A70' else
+                [command, channel, operation, scratch] if name == 'CameraMoveChannelAccess' else
                 [command, value, aux, word, scratch])
         final = []
         expected, expected_memory = execute(original(caller), entry, args, data.copy(), base,
@@ -157,10 +157,10 @@ def test_native_five_argument_wrapper_preserves_pointer_and_return_byte(move_con
     native.sf_test_configure_move_callees.argtypes = [ctypes.c_uint32]*5
     native.sf_test_move_event_arg.argtypes = [ctypes.c_uint32, ctypes.c_uint32]
     native.sf_test_move_event_arg.restype = ctypes.c_uint32
-    native.sub_80018C0C.argtypes = [ctypes.c_int32, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint32, ctypes.c_void_p]
-    native.sub_80018C0C.restype = ctypes.c_uint32
+    native.CameraMoveAccessValue.argtypes = [ctypes.c_int32, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint32, ctypes.c_void_p]
+    native.CameraMoveAccessValue.restype = ctypes.c_uint32
     native.sf_test_configure_move_callees(0xffffff01, 0, 0, 0, 0)
-    assert native.sub_80018C0C(0, base+0x100, base+0x200, 0x87654321, base+0x300) == 1
+    assert native.CameraMoveAccessValue(0, base+0x100, base+0x200, 0x87654321, base+0x300) == 1
     assert tuple(native.sf_test_move_event_arg(0, i) for i in range(5)) == (1, base+0x100, base+0x200, 0x87654321, base+0x300)
     dispatcher = native.sf_recovered_callbacks
     dispatcher.argtypes = [ctypes.c_uint32, ctypes.c_uint32, ctypes.POINTER(ctypes.c_uint32), ctypes.POINTER(ctypes.c_uint32)]

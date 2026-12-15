@@ -57,9 +57,9 @@ void NPCActionDoneCAS(int16_t id, int32_t action)
 #pragma warning(disable: 4244) /* narrowing stores mirror the original byte and halfword writes */
 #endif
 
-/* 0x8002337C: sub_8002337C (prototype player.c PLAYERObjDispatch (SIPHON.MAP); placeholder name kept because the object dispatch table data_data_801028_a4.c refers to it by this name). Player object message dispatcher, 43-entry jump table at 0x80010B58: 2 create (INIT overlay entry 0x80153D88 = prototype func_80025A98, target init, CAS init from the held weapon's hold type, sniper camera, hang marker), 10 update (retail adds the taser-hit rumble, skips the sniper HMD animation for weapons 19/20, and toggles the weapon model's flag 8 from CAS flag 0x100 and the hold type), 11 sniper toggle (retail adds the taser/stream/sniper-allowed tests), 30 (retail skips weapon 18 and weapon 21 without the flashlight), 20-25/35/36 use info, 7/8 shoot, 32 game over, 13 damage rumble and fire (retail damage values and the death hand-off to the menu), 26 push, 37/38 elevator ride (retail rumble and flags), 40, 43/44 radio (retail camera offset/up block). Prototype constructs taken as-is: GOBJINFO_NPC_WEAPON (damage.c) and GOBJ_TYPE (gameobj.h) macros, the msg+4 halfword-target load. The format string and the two camera vectors are compiler-generated .rodata placed before another function's 20-byte constant (0x80010B44, used by sub_800246C0) while the jump table comes after it: the row declares two rodata_slots (literals 0x80010B14/48, jump table 0x80010B58/172). FORCED (spelled_arithmetic, offset_arithmetic; publisher round 10 reclassification): the spelled-out rand() % 5 and the msg+4 byte-offset load are steering forms that the UnfilteredSyphon reconstruction itself annotates as such (player.c lines 596/614); the plain forms (r % 5, msg->from) do not match. See the FORCED comments in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/player.c, used with the author's permission) as orientation; SF3 PLAYERObjDispatch twin consulted. PS1-only: host builds keep their xport definition. */
+/* 0x8002337C: PLAYERObjDispatch (prototype player.c PLAYERObjDispatch (SIPHON.MAP); placeholder name kept because the object dispatch table data_data_801028_a4.c refers to it by this name). Player object message dispatcher, 43-entry jump table at 0x80010B58: 2 create (INIT overlay entry 0x80153D88 = prototype func_80025A98, target init, CAS init from the held weapon's hold type, sniper camera, hang marker), 10 update (retail adds the taser-hit rumble, skips the sniper HMD animation for weapons 19/20, and toggles the weapon model's flag 8 from CAS flag 0x100 and the hold type), 11 sniper toggle (retail adds the taser/stream/sniper-allowed tests), 30 (retail skips weapon 18 and weapon 21 without the flashlight), 20-25/35/36 use info, 7/8 shoot, 32 game over, 13 damage rumble and fire (retail damage values and the death hand-off to the menu), 26 push, 37/38 elevator ride (retail rumble and flags), 40, 43/44 radio (retail camera offset/up block). Prototype constructs taken as-is: GOBJINFO_NPC_WEAPON (damage.c) and GOBJ_TYPE (gameobj.h) macros, the msg+4 halfword-target load. The format string and the two camera vectors are compiler-generated .rodata placed before another function's 20-byte constant (0x80010B44, used by sub_800246C0) while the jump table comes after it: the row declares two rodata_slots (literals 0x80010B14/48, jump table 0x80010B58/172). FORCED (spelled_arithmetic, offset_arithmetic; publisher round 10 reclassification): the spelled-out rand() % 5 and the msg+4 byte-offset load are steering forms that the UnfilteredSyphon reconstruction itself annotates as such (player.c lines 596/614); the plain forms (r % 5, msg->from) do not match. See the FORCED comments in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/player.c, used with the author's permission) as orientation; SF3 PLAYERObjDispatch twin consulted. PS1-only: host builds keep their xport definition. */
 #ifdef SF_PS1_MATCHING
-void sub_8002337C(void *msgArg)
+void PLAYERObjDispatch(void *msgArg)
 {
     typedef struct SfPoMsg { uint16_t id; uint16_t pad02; int32_t from; int32_t to; } SfPoMsg;
     typedef struct SfPoVec { int32_t vx, vy, vz, pad; } SfPoVec;
@@ -98,7 +98,7 @@ void sub_8002337C(void *msgArg)
     extern uint8_t sfPoShootReleased_ __asm__("mShootInfo");
     extern SfPoCamera *sfPoCamera_ __asm__("gCamera");
     extern void sfPoCreate_(SfPoGobj *gobj, void **frame, SfPoMove *move) __asm__("SfOvlEntry_80153D88");
-    extern void sfPoTargetInit_(SfPoGobj *gobj, void *a, int32_t b, int32_t c) __asm__("sub_80032784");
+    extern void sfPoTargetInit_(SfPoGobj *gobj, void *a, int32_t b, int32_t c) __asm__("TargetInitGobj");
     extern void sfPoCASInit_(SfPoGobj *gobj, int32_t hold) __asm__("PlayerCASInit");
     extern void sfPoSniperSetupCamera_(void) __asm__("SniperSetupCamera");
     extern void sfPoCAS_(int32_t id, int32_t action) __asm__("CASRequestAction");
@@ -106,8 +106,8 @@ void sub_8002337C(void *msgArg)
     extern int sfPoSprintf_(char *buf, char *fmt, ...) __asm__("sprintf");
     extern void sfPoTextAddMarker_(uint16_t id, char *text, int32_t time, int32_t flags) __asm__("TextAddMarker");
     extern void sfPoUnhang_(void) __asm__("EGSDeviceUnhang");
-    extern void sfPoThreat_(SfPoGobj *gobj) __asm__("sub_8006D610");
-    extern void sfPoTaser_(SfPoGobj *gobj, int32_t on) __asm__("sub_80046A74");
+    extern void sfPoThreat_(SfPoGobj *gobj) __asm__("SysSoundUpdate");
+    extern void sfPoTaser_(SfPoGobj *gobj, int32_t on) __asm__("WeaponTaser");
     extern void sfPoVibrate_(int32_t port, int32_t a, int32_t b) __asm__("EGSDeviceControllerVibrate");
     extern void sfPoAnimateHMD_(SfPoAnim *anim) __asm__("EGSDisplayAnimateHMD");
     extern void sfPoAnimate_(SfPoGobj *gobj, int32_t a, int32_t b) __asm__("AnimateGobj");
@@ -115,8 +115,8 @@ void sub_8002337C(void *msgArg)
     extern uint8_t *sfPoWeaponAnim_(SfPoGobj *gobj) __asm__("SfWeaponPlayerValue_800456AC");
     extern void sfPoCamTarget_(int32_t a, int32_t b, int32_t c, int32_t d) __asm__("GameCameraSetModeFollowAndWatch");
     extern void sfPoSniperSetMode_(int32_t mode) __asm__("SniperSetMode");
-    extern void sfPoShoot_(SfPoGobj *gobj, int32_t action) __asm__("sub_80025DFC");
-    extern void sfPoGameOver_(int32_t a) __asm__("sub_80017904");
+    extern void sfPoShoot_(SfPoGobj *gobj, int32_t action) __asm__("iPlayerShoot");
+    extern void sfPoGameOver_(int32_t a) __asm__("LevelFailIfNotEnding");
     extern int sfPoRand_(void) __asm__("rand");
     extern void sfPoFireMove_(int32_t id) __asm__("NPCPutFireOnNPCMove");
     extern void sfPoFireShow_(int32_t id) __asm__("NPCPutFireOnNPCShow");
@@ -474,7 +474,7 @@ void PlayerFootCB(int16_t id, int32_t arg1, int32_t arg2, uint8_t right)
     extern void sfPfcSplash(int32_t right) __asm__("SfOvlEntry_80148804");
     extern void sfPfcPlaySong(int32_t a, int32_t snd, void *gobj, int32_t d) __asm__("SysPlaySong");
     extern void sfPfcGetVolPan(int32_t a, int32_t snd, void *gobj, int16_t *vol, int16_t *pan) __asm__("SysSoundGetSongVolPan");
-    extern void sfPfcPlayVolPan(int32_t a, int32_t snd, int32_t vol, int32_t pan) __asm__("sub_8006C0E8");
+    extern void sfPfcPlayVolPan(int32_t a, int32_t snd, int32_t vol, int32_t pan) __asm__("SysPlaySongVolPanPitch");
     extern void *sfPfcFootTex(int32_t left) __asm__("SpriteFootFxTextureGet");
     extern void sfPfcFootprint(void *frame, void *tex, SfPfcPos *pos) __asm__("EGSDisplayRegisterFootprint");
     uint8_t *gobj = *(uint8_t **)(sfPfcInfos + id * 76 + 52);

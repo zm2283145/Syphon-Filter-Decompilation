@@ -6,41 +6,41 @@ void sub_80091D08(sint32 a1);
 void sf_SaveObjectivesNTimersClear(void);
 void sf_SaveObjectivesNTimersReinit(uint32 a1, uint32 a2);
 sint32 sub_80092590(void);
-sint32 sub_800932AC(uint32 address, uint32 count, uint32 flags);
+sint32 SaveGetMemoryCardBlock(uint32 address, uint32 count, uint32 flags);
 uint32 sub_80093530(void);
 uint32 sub_80093540(void);
-sint32 sub_800937DC(sint32 a1, uint32 a2);
-sint32 sub_800938CC(sint32 a1, sint32 a2, uint32 a3, sint32 a4, uint32 a5);
-sint32 sub_80093AC0(sint32 a1, uint32 a2, uint32 a3, sint32 a4);
-sint32 sub_80094668(sint32 a1, sint32 a2, sint32 a3);
-uint32 sub_80094820(uint32 a1);
+sint32 ShadowGetIntensity(sint32 a1, uint32 a2);
+sint32 ShadowBuildPolys(sint32 a1, sint32 a2, uint32 a3, sint32 a4, uint32 a5);
+sint32 ShadowCalculateFootprint(sint32 a1, uint32 a2, uint32 a3, sint32 a4);
+sint32 ShadowUpdateObject(sint32 a1, sint32 a2, sint32 a3);
+uint32 ShadowDeletePolys(uint32 a1);
 sint32 sf_ShadowProcess(void);
 sint32 sf_ShadowCalculateProjectionMatrix(uint32 a1, sint32 a2);
 sint32 sf_ShadowRequestDraw(sint32 a1);
-sint32 sub_80094DEC(uint32 a1, sint32 a2, sint32 a3, sint32 a4, uint32 a9, sint32 a10, sint32 a11, uint32 a12);
+sint32 CollisionBuildSweepBounds(uint32 a1, sint32 a2, sint32 a3, sint32 a4, uint32 a9, sint32 a10, sint32 a11, uint32 a12);
 sint32 sub_800950C4(uint32 a1);
-sint32 sub_800952A4(uint32 a1, uint32 a2, sint32 a3);
-sint32 sub_80095464(uint32 a1, uint32 a2, sint32 a3);
-sint32 sub_800959EC(uint32 a1, uint32 a2, uint32 a3, uint32 a4);
-sint32 sub_80096708(sint32 a1);
-sint32 sub_80096A30(sint32 a1);
-sint32 sub_80096A90(sint32 a1, uint32 a2, sint32 a3, sint32 a4, uint32 a9);
-sint32 sub_80097ED8(sint32 a1, sint32 a2);
+sint32 CollisionPointInsideEdges(uint32 a1, uint32 a2, sint32 a3);
+sint32 CollisionPointInFace(uint32 a1, uint32 a2, sint32 a3);
+sint32 GameCamCollide(uint32 a1, uint32 a2, uint32 a3, uint32 a4);
+sint32 CollisionTestPlaneContact(sint32 a1);
+sint32 CollisionTestFaceContact(sint32 a1);
+sint32 CollisionDetectorCollideFaces(sint32 a1, uint32 a2, sint32 a3, sint32 a4, uint32 a9);
+sint32 CollisionCopyPolygonPoints(sint32 a1, sint32 a2);
 uint32 sub_80097F98(uint32 actor);
 sint32 sub_800BEB64(sint32 enabled);
-sint32 sub_800BED04(sint32 a1, sint32 a2);
-uint32 sub_800BED9C(uint32 a1, sint32 a2, sint32 a3);
+sint32 SoundRegisterVABWhole(sint32 a1, sint32 a2);
+uint32 SoundRegisterVABPartly(uint32 a1, sint32 a2, sint32 a3);
 sint32 sub_800BF02C(void);
 sint32 sub_800BF09C(sint32 a1);
 sint32 sf_SoundRegisterMIDI(sint32 a1);
-sint32 sub_800BF2A0(uint32 a1, uint32 a2);
+sint32 SetupAllLoaded(uint32 a1, uint32 a2);
 sint32 sub_800BFC68(sint32 a1, sint32 a2, uint32 a3, uint32 a4);
 sint32 sub_800C04A4(sint32 a1, sint16 a2, sint16 a3, sint16 a4, sint16 a9, sint32 a10, sint32 a11);
 sint32 sf_PlayMusicUnderscoreVolPan(sint32 a1, uint32 a2, uint32 a3, uint32 a4);
-void sub_800C0A78(sint32 a1);
+void PauseMusicUnderscore(sint32 a1);
 void sf_StopMusicUnderscore(void);
 void sf_AdjustRunningMusicVol(void);
-sint32 sub_800C1234(sint32 a1, sint32 a2, sint16 a3, sint16 a4);
+sint32 SetXAVolumePan(sint32 a1, sint32 a2, sint16 a3, sint16 a4);
 void sub_800C12E4(sint32 a1, sint16 a2, sint32 a3, sint16 a4, sint32 a9);
 sint32 sf_GetSoundVol(sint32 a1, uint32 a2, sint32 a3);
 sint32 sub_800C1B54(sint32 a1);
@@ -63,7 +63,7 @@ sint32 sub_800C3074(void);
 sint32 sf_SetLoopingVolume(sint32 a1, sint16 a2, sint16 a3);
 sint32 sf_GetVoiceVolume(sint32 a1, sint32 a2, sint32 a3, sint16 a4, sint16 a9, uint32 a10, uint32 a11);
 sint32 sf_GetVoiceFromField(sint32 a1, uint32 a2);
-sint32 sub_800C34C0(sint16 a1, sint16 a2, uint32 a3, uint32 a4, sint16 a9);
+sint32 GetVolumesFromPan(sint16 a1, sint16 a2, uint32 a3, uint32 a4, sint16 a9);
 sint32 sub_800C3814(sint32 a1, sint16 a2);
 sint32 sf_SetStereoMode(sint16 a1);
 uint32 sf_FindSoundEvent(sint16 a1, sint32 a2, sint16 a3);
@@ -82,7 +82,7 @@ sint32 sf_StopXA(void);
 sint32 sub_800C60B4(void);
 sint32 sf_CDPosToLong(uint32 a1);
 uint32 sf_CDLongToPos(sint32 a1, uint32 a2);
-uint32 sub_800C6264(void);
+uint32 ResetXARequestQueue(void);
 uint32 sub_800C6298(sint32 a1);
 sint32 sf_iXAPlayAt(uint8 a1, sint32 a2);
 void sub_800C6510(sint32 a1, uint32 initial_palette, sint32 accumulator);
@@ -122,21 +122,21 @@ void sf_EGSDisplayRegisterSectorFaceCollisionArray(sint32 a1);
 sint32 sf_EGSDisplayFindSectorWithLight(uint32 object, sint32 identity);
 void sf_EGSDisplayRunTextureAnimations(void);
 uint32 sf_a_prim(uint32 a1, uint32 a2);
-sint32 sub_800C84F4(sint32 a1, sint8 a2);
+sint32 iEGSDisplaySort(sint32 a1, sint8 a2);
 sint32 sf_EGSDisplayQueueInterrupt(sint32 a1, sint32 a2, sint32 a3);
 void sf_EGSDisplayCheckInterruptQueue(uint8 a1);
 sint32 sf_EGSDisplaySetupTransformLocalToScreen(sint32 a1, sint32 a2);
 void sf_EGSDisplaySetupTransformWorldToScreen(sint32 a1);
 uint32 sub_800C8EE8(sint32 a1);
-uint32 sub_800C9140(sint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9, sint8 a10);
+uint32 EGSDisplaySortFogScrim(sint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9, sint8 a10);
 sint32 sub_800C956C(sint8 a1);
 sint32 sub_800C964C(void);
-uint32 sub_800C973C(uint32 a1, sint32 a2);
-sint32 sub_800CA618(void);
+uint32 EGSDisplaySort(uint32 a1, sint32 a2);
+sint32 EGSDisplayResetBuffers(void);
 uint32 sub_800CA6EC(void);
 uint32 sub_800CA718(void);
-uint32 sub_800CA750(void);
-sint32 sub_800CA780(uint32 a1, uint32 a2, sint32 a3);
+uint32 EGSDisplayFadeClear(void);
+sint32 EGSDisplayFadeStart(uint32 a1, uint32 a2, sint32 a3);
 sint32 sub_800CA7FC(void);
 sint32 sf_EGSDisplayProjectionAngleToDistance(sint32 a1, uint32 a2);
 sint32 sf_EGSCameraSetProjectionAngle(sint32 a1, sint32 a2);
@@ -196,7 +196,7 @@ sint32 sf_EGSDisplayTextOverMovies(sint8 a1);
 sint32 sf_EGSDisplayGetFuzzyFoggedOutDistance(void);
 uint32 sf_EGSDisplayRegisterFogScrim(uint32 callback);
 uint32 sf_EGSDisplayNoSort(void);
-uint32 sub_800CDBC8(uint32 primitive, sint32 depth);
+uint32 EGSDisplayFogPrimColor(uint32 primitive, sint32 depth);
 sint32 sub_800CDE88(sint32 a1, uint32 a2, sint32 a3);
 void sub_800CEDA4(uint32 A0);
 uint32 sub_800CF06C(sint32 maximum_depth, sint32 horizontal_limit);
@@ -210,7 +210,7 @@ sint32 sf_egsDisplaySetupDamage(sint32 a1, sint32 a2);
 void sf_DoSortHMD(uint32 a1, sint32 a2, sint32 a3, sint32 a4);
 sint32 sub_800D0000(void);
 sint32 sub_800D0028(sint32 a1);
-sint32 sub_800D0058(sint32 a1, uint32 a2, sint32 a3);
+sint32 SortHMDs(sint32 a1, uint32 a2, sint32 a3);
 void sf_EGSDisplayRegisterInfraredModel(uint32 model);
 uint32 sf_EGSDisplayAnimateHMD(uint32 arg0);
 sint32 sf_EGSDisplayHAnimate(sint32 a1, sint32 a2, sint8 a3);
@@ -239,7 +239,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800932ACu:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_800932AC((uint32)args[0], (uint32)args[1], (uint32)args[2]);
+        *result = (uint32)SaveGetMemoryCardBlock((uint32)args[0], (uint32)args[1], (uint32)args[2]);
         return 1;
     case 0x80093530u:
         *result = (uint32)sub_80093530();
@@ -249,23 +249,23 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800937DCu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800937DC((sint32)args[0], (uint32)args[1]);
+        *result = (uint32)ShadowGetIntensity((sint32)args[0], (uint32)args[1]);
         return 1;
     case 0x800938CCu:
         if (argc < 5u) sf_callback_arity_error(target, 5u, argc);
-        *result = (uint32)sub_800938CC((sint32)args[0], (sint32)args[1], (uint32)args[2], (sint32)args[3], (uint32)args[4]);
+        *result = (uint32)ShadowBuildPolys((sint32)args[0], (sint32)args[1], (uint32)args[2], (sint32)args[3], (uint32)args[4]);
         return 1;
     case 0x80093AC0u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
-        *result = (uint32)sub_80093AC0((sint32)args[0], (uint32)args[1], (uint32)args[2], (sint32)args[3]);
+        *result = (uint32)ShadowCalculateFootprint((sint32)args[0], (uint32)args[1], (uint32)args[2], (sint32)args[3]);
         return 1;
     case 0x80094668u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_80094668((sint32)args[0], (sint32)args[1], (sint32)args[2]);
+        *result = (uint32)ShadowUpdateObject((sint32)args[0], (sint32)args[1], (sint32)args[2]);
         return 1;
     case 0x80094820u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80094820((uint32)args[0]);
+        *result = (uint32)ShadowDeletePolys((uint32)args[0]);
         return 1;
     case 0x80094888u:
         *result = (uint32)sf_ShadowProcess();
@@ -280,7 +280,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80094DECu:
         if (argc < 8u) sf_callback_arity_error(target, 8u, argc);
-        *result = (uint32)sub_80094DEC((uint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3], (uint32)args[4], (sint32)args[5], (sint32)args[6], (uint32)args[7]);
+        *result = (uint32)CollisionBuildSweepBounds((uint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3], (uint32)args[4], (sint32)args[5], (sint32)args[6], (uint32)args[7]);
         return 1;
     case 0x800950C4u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -288,31 +288,31 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800952A4u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_800952A4((uint32)args[0], (uint32)args[1], (sint32)args[2]);
+        *result = (uint32)CollisionPointInsideEdges((uint32)args[0], (uint32)args[1], (sint32)args[2]);
         return 1;
     case 0x80095464u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_80095464((uint32)args[0], (uint32)args[1], (sint32)args[2]);
+        *result = (uint32)CollisionPointInFace((uint32)args[0], (uint32)args[1], (sint32)args[2]);
         return 1;
     case 0x800959ECu:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
-        *result = (uint32)sub_800959EC((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3]);
+        *result = (uint32)GameCamCollide((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3]);
         return 1;
     case 0x80096708u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80096708((sint32)args[0]);
+        *result = (uint32)CollisionTestPlaneContact((sint32)args[0]);
         return 1;
     case 0x80096A30u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80096A30((sint32)args[0]);
+        *result = (uint32)CollisionTestFaceContact((sint32)args[0]);
         return 1;
     case 0x80096A90u:
         if (argc < 5u) sf_callback_arity_error(target, 5u, argc);
-        *result = (uint32)sub_80096A90((sint32)args[0], (uint32)args[1], (sint32)args[2], (sint32)args[3], (uint32)args[4]);
+        *result = (uint32)CollisionDetectorCollideFaces((sint32)args[0], (uint32)args[1], (sint32)args[2], (sint32)args[3], (uint32)args[4]);
         return 1;
     case 0x80097ED8u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_80097ED8((sint32)args[0], (sint32)args[1]);
+        *result = (uint32)CollisionCopyPolygonPoints((sint32)args[0], (sint32)args[1]);
         return 1;
     case 0x80097F98u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -324,11 +324,11 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800BED04u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800BED04((sint32)args[0], (sint32)args[1]);
+        *result = (uint32)SoundRegisterVABWhole((sint32)args[0], (sint32)args[1]);
         return 1;
     case 0x800BED9Cu:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_800BED9C((uint32)args[0], (sint32)args[1], (sint32)args[2]);
+        *result = (uint32)SoundRegisterVABPartly((uint32)args[0], (sint32)args[1], (sint32)args[2]);
         return 1;
     case 0x800BF02Cu:
         *result = (uint32)sub_800BF02C();
@@ -343,7 +343,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800BF2A0u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800BF2A0((uint32)args[0], (uint32)args[1]);
+        *result = (uint32)SetupAllLoaded((uint32)args[0], (uint32)args[1]);
         return 1;
     case 0x800BFC68u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
@@ -359,7 +359,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800C0A78u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        sub_800C0A78((sint32)args[0]); *result = 0;
+        PauseMusicUnderscore((sint32)args[0]); *result = 0;
         return 1;
     case 0x800C0C74u:
         sf_StopMusicUnderscore(); *result = 0;
@@ -369,7 +369,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800C1234u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
-        *result = (uint32)sub_800C1234((sint32)args[0], (sint32)args[1], (sint16)args[2], (sint16)args[3]);
+        *result = (uint32)SetXAVolumePan((sint32)args[0], (sint32)args[1], (sint16)args[2], (sint16)args[3]);
         return 1;
     case 0x800C12E4u:
         if (argc < 5u) sf_callback_arity_error(target, 5u, argc);
@@ -456,7 +456,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800C34C0u:
         if (argc < 5u) sf_callback_arity_error(target, 5u, argc);
-        *result = (uint32)sub_800C34C0((sint16)args[0], (sint16)args[1], (uint32)args[2], (uint32)args[3], (sint16)args[4]);
+        *result = (uint32)GetVolumesFromPan((sint16)args[0], (sint16)args[1], (uint32)args[2], (uint32)args[3], (sint16)args[4]);
         return 1;
     case 0x800C3814u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -520,7 +520,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sf_CDLongToPos((sint32)args[0], (uint32)args[1]);
         return 1;
     case 0x800C6264u:
-        *result = (uint32)sub_800C6264();
+        *result = (uint32)ResetXARequestQueue();
         return 1;
     case 0x800C6298u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -677,7 +677,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800C84F4u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800C84F4((sint32)args[0], (sint8)args[1]);
+        *result = (uint32)iEGSDisplaySort((sint32)args[0], (sint8)args[1]);
         return 1;
     case 0x800C8A9Cu:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
@@ -701,7 +701,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800C9140u:
         if (argc < 6u) sf_callback_arity_error(target, 6u, argc);
-        *result = (uint32)sub_800C9140((sint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3], (sint32)args[4], (sint8)args[5]);
+        *result = (uint32)EGSDisplaySortFogScrim((sint32)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3], (sint32)args[4], (sint8)args[5]);
         return 1;
     case 0x800C956Cu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -712,10 +712,10 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800C973Cu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800C973C((uint32)args[0], (sint32)args[1]);
+        *result = (uint32)EGSDisplaySort((uint32)args[0], (sint32)args[1]);
         return 1;
     case 0x800CA618u:
-        *result = (uint32)sub_800CA618();
+        *result = (uint32)EGSDisplayResetBuffers();
         return 1;
     case 0x800CA6ECu:
         *result = (uint32)sub_800CA6EC();
@@ -724,11 +724,11 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sub_800CA718();
         return 1;
     case 0x800CA750u:
-        *result = (uint32)sub_800CA750();
+        *result = (uint32)EGSDisplayFadeClear();
         return 1;
     case 0x800CA780u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_800CA780((uint32)args[0], (uint32)args[1], (sint32)args[2]);
+        *result = (uint32)EGSDisplayFadeStart((uint32)args[0], (uint32)args[1], (sint32)args[2]);
         return 1;
     case 0x800CA7FCu:
         *result = (uint32)sub_800CA7FC();
@@ -965,7 +965,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800CDBC8u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_800CDBC8((uint32)args[0], (sint32)args[1]);
+        *result = (uint32)EGSDisplayFogPrimColor((uint32)args[0], (sint32)args[1]);
         return 1;
     case 0x800CDE88u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
@@ -1019,7 +1019,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800D0058u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_800D0058((sint32)args[0], (uint32)args[1], (sint32)args[2]);
+        *result = (uint32)SortHMDs((sint32)args[0], (uint32)args[1], (sint32)args[2]);
         return 1;
     case 0x800D0D90u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);

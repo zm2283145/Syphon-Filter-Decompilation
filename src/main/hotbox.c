@@ -142,8 +142,8 @@ int32_t HotboxCallback(void *eventArg)
 
 
 /* SF1 unit: claude_main_r3 part 24 of 35 */
-/* 0x800834D8: sub_800834D8 (retail inventory name). When the persistent-string expiry tick is due (or the system is not playing), cancels the pending sub_80086830 interrupt, posts message 31 and re-arms the tick. Match-main round 3, reconstructed from the US retail executable. */
-void sub_800834D8(void)
+/* 0x800834D8: TextExpirePersistentStrings (retail inventory name). When the persistent-string expiry tick is due (or the system is not playing), cancels the pending sub_80086830 interrupt, posts message 31 and re-arms the tick. Match-main round 3, reconstructed from the US retail executable. */
+void TextExpirePersistentStrings(void)
 {
     extern uint32_t gSystemTick[];
     extern uint32_t SfWord_80116828;
@@ -175,9 +175,9 @@ SfAddress SfTextLookupStringHandle(uint16_t handle)
 
 
 /* SF1 unit: demo_map_matches part 120 of 270 */
-/* 0x800835C8: sub_800835C8 (authored name; counterpart is an unnamed static text helper in the prototype (UnfilteredSyphon text.c func_80082CE8)). Re-aligns a text string's 44-byte characters line by line: for each run of increasing x, shifts the run so it is right-aligned (flag 0x40), centred (flag 8) or left-aligned to the string's x offset. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x800835C8: TextAlignStringLines (authored name; counterpart is an unnamed static text helper in the prototype (UnfilteredSyphon text.c func_80082CE8)). Re-aligns a text string's 44-byte characters line by line: for each run of increasing x, shifts the run so it is right-aligned (flag 0x40), centred (flag 8) or left-aligned to the string's x offset. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_800835C8(uint8_t *string)
+void TextAlignStringLines(uint8_t *string)
 {
     typedef struct SfTextChar {
         uint8_t opaque00[4];
@@ -223,8 +223,8 @@ void sub_800835C8(uint8_t *string)
 
 
 /* SF1 unit: claude_main_r3 part 26 of 35 */
-/* 0x80083750: sub_80083750 (retail inventory name). Moves a text string chain: stores the new x through sub_800835C8, sets the first sprite y and shifts the other sprites of every string in the chain by the same delta. Match-main round 3, reconstructed from the US retail executable. */
-void sub_80083750(uint8_t *text, int32_t x, int32_t y)
+/* 0x80083750: TextMoveStringChain (retail inventory name). Moves a text string chain: stores the new x through TextAlignStringLines, sets the first sprite y and shifts the other sprites of every string in the chain by the same delta. Match-main round 3, reconstructed from the US retail executable. */
+void TextMoveStringChain(uint8_t *text, int32_t x, int32_t y)
 {
     typedef struct SfTmSprite {
         uint8_t pad00[6];
@@ -239,14 +239,14 @@ void sub_80083750(uint8_t *text, int32_t x, int32_t y)
         uint8_t pad10[8];
         struct SfTmText *next;
     } SfTmText;
-    extern void sub_800835C8(uint8_t *text, int32_t x);
+    extern void TextAlignStringLines(uint8_t *text, int32_t x);
     SfTmText *t = (SfTmText *)text;
     int32_t delta;
     int32_t i;
 
     t->x = x;
     delta = y - t->sprites->y;
-    sub_800835C8(text, x);
+    TextAlignStringLines(text, x);
     t->sprites->y = y;
     for (; t != 0; t = t->next)
         for (i = 1; i < t->count; i++)
@@ -255,9 +255,9 @@ void sub_80083750(uint8_t *text, int32_t x, int32_t y)
 
 
 /* SF1 unit: demo_map_matches part 122 of 270 */
-/* 0x80083800: sub_80083800 (authored name; retail-only routine, absent from both MAPs). Clips a two-endpoint screen segment against the text window's horizontal bounds (x 134 and -150): rejects it when both endpoints lie outside the same bound or outside the -88..72 y range, otherwise slides each outside endpoint along the segment onto the bound; returns 1 if anything remains visible. Reconstructed from the US retail executable. */
+/* 0x80083800: TextClipSegmentX (authored name; retail-only routine, absent from both MAPs). Clips a two-endpoint screen segment against the text window's horizontal bounds (x 134 and -150): rejects it when both endpoints lie outside the same bound or outside the -88..72 y range, otherwise slides each outside endpoint along the segment onto the bound; returns 1 if anything remains visible. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_80083800(int32_t *p0, int32_t *p1, int32_t *delta, int32_t *codes)
+int32_t TextClipSegmentX(int32_t *p0, int32_t *p1, int32_t *delta, int32_t *codes)
 {
     int32_t dx = 0;
     int32_t dy = 0;
@@ -296,9 +296,9 @@ int32_t sub_80083800(int32_t *p0, int32_t *p1, int32_t *delta, int32_t *codes)
 }
 #endif
 
-/* 0x8008398C: sub_8008398C (authored name; retail-only routine, absent from both MAPs). Vertical twin of sub_80083800: clips the segment against y 72 and -88 (rejecting it outside the -150..134 x range) and slides each outside endpoint onto the bound; returns 1 if anything remains visible. Reconstructed from the US retail executable. */
+/* 0x8008398C: TextClipSegmentY (authored name; retail-only routine, absent from both MAPs). Vertical twin of TextClipSegmentX: clips the segment against y 72 and -88 (rejecting it outside the -150..134 x range) and slides each outside endpoint onto the bound; returns 1 if anything remains visible. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_8008398C(int32_t *p0, int32_t *p1, int32_t *delta, int32_t *codes)
+int32_t TextClipSegmentY(int32_t *p0, int32_t *p1, int32_t *delta, int32_t *codes)
 {
     int32_t dy = 0;
     int32_t dx = 0;
@@ -351,10 +351,10 @@ int32_t sub_8008398C(int32_t *p0, int32_t *p1, int32_t *delta, int32_t *codes)
  * unknown. Reconstructed independently from the US retail executable.
  * The native draft implementation remains unchanged. */
 #ifdef SF_PS1_MATCHING
-void sub_80083B1C(int32_t *first, int32_t *second)
+void TextClipSegmentToWindow(int32_t *first, int32_t *second)
 {
-    extern int32_t sub_80083800(int32_t *, int32_t *, int32_t *, int32_t *);
-    extern int32_t sub_8008398C(int32_t *, int32_t *, int32_t *, int32_t *);
+    extern int32_t TextClipSegmentX(int32_t *, int32_t *, int32_t *, int32_t *);
+    extern int32_t TextClipSegmentY(int32_t *, int32_t *, int32_t *, int32_t *);
     int32_t delta[4]; /* Only the three observed coordinate differences are written. */
     int32_t flags[2] = { 0, 0 };
     int32_t i;
@@ -374,7 +374,7 @@ void sub_80083B1C(int32_t *first, int32_t *second)
     if ((flags[0] & flags[1]) != 0) {
         switch (flags[0] & flags[1]) {
         case 4:
-            sub_80083800(first, second, delta, flags);
+            TextClipSegmentX(first, second, delta, flags);
             if (first[1]<second[1]) {
                 first[1]=second[1];
                 first[0]=second[0];
@@ -385,7 +385,7 @@ void sub_80083B1C(int32_t *first, int32_t *second)
             }
             return;
         case 8:
-            sub_80083800(first, second, delta, flags);
+            TextClipSegmentX(first, second, delta, flags);
             if (first[1]>second[1]) {
                 first[1]=second[1];
                 first[0]=second[0];
@@ -396,7 +396,7 @@ void sub_80083B1C(int32_t *first, int32_t *second)
             }
             return;
         case 1:
-            sub_8008398C(first, second, delta, flags);
+            TextClipSegmentY(first, second, delta, flags);
             if (first[0]<second[0]) {
                 first[1]=second[1];
                 first[0]=second[0];
@@ -407,7 +407,7 @@ void sub_80083B1C(int32_t *first, int32_t *second)
             }
             return;
         case 2:
-            sub_8008398C(first, second, delta, flags);
+            TextClipSegmentY(first, second, delta, flags);
             if (first[0]>second[0]) {
                 first[1]=second[1];
                 first[0]=second[0];
@@ -420,16 +420,16 @@ void sub_80083B1C(int32_t *first, int32_t *second)
         default: break;
         }
     }
-    sub_80083800(first, second, delta, flags);
-    sub_8008398C(first, second, delta, flags);
+    TextClipSegmentX(first, second, delta, flags);
+    TextClipSegmentY(first, second, delta, flags);
 }
 #endif
 
 
 /* SF1 unit: claude_main_r13 part 2 of 3 */
-/* 0x80083DF8: sub_80083DF8 (prototype text.c func_80082F20, a static with no MAP entry; called by sub_800869EC for strings with flag 2). Places a pointer-text label on an object: projects the object's anchor (NPCs in state 2: the head bone and the frame position nudged by the frame up column / 128, hidden (sub_80086050) and 0 returned when the NPC has no marker flag 0x200; other modelled objects: the box centre bottom and top through the anim frame, then shifted by the frame position; objects without a model: the record position), clips the two points (sub_80083B1C), clamps the label to the screen, right-justifies it past x 142 with a shortened pointer (flag 0x40), and while the string is live lays out and links the two pointer lines in SfTextLines (unlinks them off-screen, extending a young string's end tick), then moves the string (sub_80083750). Retail returns endTick > gSystemTick. Two prototype constructs are taken as-is: the record address written gobj->id * sizeof + (uint32_t)gameObjectsInfo (natural &gameObjectsInfo[id]: 521/522, addu operand order) and the line pair test through l1 = &line[1], l1[-1].tag (plain line[0]: 453/522). Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/text.c, used with the author's permission) as orientation. PS1-only: host builds keep their xport definition. */
+/* 0x80083DF8: TextPlaceObjectLabel (prototype text.c func_80082F20, a static with no MAP entry; called by TextAnimateWindowStrings for strings with flag 2). Places a pointer-text label on an object: projects the object's anchor (NPCs in state 2: the head bone and the frame position nudged by the frame up column / 128, hidden (sub_80086050) and 0 returned when the NPC has no marker flag 0x200; other modelled objects: the box centre bottom and top through the anim frame, then shifted by the frame position; objects without a model: the record position), clips the two points (TextClipSegmentToWindow), clamps the label to the screen, right-justifies it past x 142 with a shortened pointer (flag 0x40), and while the string is live lays out and links the two pointer lines in SfTextLines (unlinks them off-screen, extending a young string's end tick), then moves the string (TextMoveStringChain). Retail returns endTick > gSystemTick. Two prototype constructs are taken as-is: the record address written gobj->id * sizeof + (uint32_t)gameObjectsInfo (natural &gameObjectsInfo[id]: 521/522, addu operand order) and the line pair test through l1 = &line[1], l1[-1].tag (plain line[0]: 453/522). Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/text.c, used with the author's permission) as orientation. PS1-only: host builds keep their xport definition. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_80083DF8(void *string, int32_t index)
+int32_t TextPlaceObjectLabel(void *string, int32_t index)
 {
     typedef struct SfTpVec { int32_t vx, vy, vz, pad; } SfTpVec;
     typedef struct SfTpChar { uint8_t pad00[4]; int16_t x; uint8_t pad06[2]; uint16_t w; uint8_t pad0A[10]; uint8_t r, g, b; uint8_t pad17[21]; } SfTpChar;
@@ -465,10 +465,10 @@ int32_t sub_80083DF8(void *string, int32_t index)
     extern void sfTpGetDisplay_(void *camera, void **display) __asm__("CameraGetDisplay");
     extern void sfTpSetup_(void *display) __asm__("EGSDisplaySetupTransformWorldToScreen");
     extern void sfTpToScreen_(SfTpVec *in, SfTpVec *out) __asm__("EGSDisplayTransformWorldToScreen");
-    extern void sfTpClip_(SfTpVec *a, SfTpVec *b) __asm__("sub_80083B1C");
+    extern void sfTpClip_(SfTpVec *a, SfTpVec *b) __asm__("TextClipSegmentToWindow");
     extern void sfTpAddPoly_(void *camera, SfTpLine *poly) __asm__("EGSDisplayAddPoly");
     extern void sfTpDeletePoly_(void *camera, SfTpLine *poly) __asm__("EGSDisplayDeletePoly");
-    extern void sfTpPlace_(SfTpString *s, int32_t x, int32_t y) __asm__("sub_80083750");
+    extern void sfTpPlace_(SfTpString *s, int32_t x, int32_t y) __asm__("TextMoveStringChain");
 #define HALF(x) ((x) >= 0 ? (x) >> 1 : -(-(x) >> 1))
     SfTpString *s = string;
     SfTpVec pos;
@@ -629,9 +629,9 @@ int32_t sub_80083DF8(void *string, int32_t index)
 
 
 /* SF1 unit: demo_map_matches part 70 of 270 */
-/* 0x80084620: sub_80084620 (authored name; counterpart unnamed in both MAPs). Deletes the display polys of the text lines from window*2 up to line 10 from the text camera. Reconstructed from the US retail executable. */
+/* 0x80084620: TextDeleteWindowLines (authored name; counterpart unnamed in both MAPs). Deletes the display polys of the text lines from window*2 up to line 10 from the text camera. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-void sub_80084620(int32_t window)
+void TextDeleteWindowLines(int32_t window)
 {
     typedef struct SfTxtLine { uint32_t tag; uint8_t pad_4[20]; } SfTxtLine;
     extern SfTxtLine SfTextLines[];
@@ -691,7 +691,7 @@ void TextInitialize(int32_t createCamera)
     extern int32_t SfWord_801160D0;
     extern int16_t SfHalf_801160D4;
     extern int32_t SfWord_80116828;
-    extern int32_t sub_800CB250(int32_t a0, SfTxtParams *params, int32_t a2, void *view, int32_t a4, int32_t a5, int32_t a6, void **camera);
+    extern int32_t EGSCameraCreate(int32_t a0, SfTxtParams *params, int32_t a2, void *view, int32_t a4, int32_t a5, int32_t a6, void **camera);
     extern void sub_800848D4(uint8_t *sprites, int32_t count);
     SfTxtParams params = SfTextCameraParamsInit;
     SfTxtWindow *w;
@@ -701,7 +701,7 @@ void TextInitialize(int32_t createCamera)
     w = (SfTxtWindow *)SfTextWindows;
     s = (SfTxtString *)SF_TIN_RECORDS;
     if (createCamera) {
-        sub_800CB250(0, &params, 1, &SfTextCameraView, 4, 2, 0, SF_TIN_CAMERA_ADDRESS);
+        EGSCameraCreate(0, &params, 1, &SfTextCameraView, 4, 2, 0, SF_TIN_CAMERA_ADDRESS);
         ((uint16_t *)gTextCamera)[3] |= 1;
     }
     SfWord_801160D0 = 0;

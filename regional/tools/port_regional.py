@@ -25,7 +25,7 @@ from matching import source_bodies
 US_CONFIG = ROOT / 'config/ps1_matching.json'
 US_EXE = ROOT / 'analysis/retail-1.0/extracted/SCUS_942.40'
 # Bodies whose only regional difference is an assertion line selected by SF_INTRFACE_LINE.
-LINE_VARIANTS = {'sub_80040328', 'iSetupDirectionSprites'}
+LINE_VARIANTS = {'InterfaceBuildWeaponStrip', 'iSetupDirectionSprites'}
 H = lambda value: int(value, 16)
 
 

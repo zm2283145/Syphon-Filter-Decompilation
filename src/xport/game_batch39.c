@@ -108,7 +108,7 @@ sint32 sf_EGSDisplaySortFog(uint32 a1, sint32 a2)
 
 // FUNCTION_MARKER 0x80094668u 0x80094668
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80094668(sint32 a1, sint32 a2, sint32 a3)
+sint32 ShadowUpdateObject(sint32 a1, sint32 a2, sint32 a3)
 {
     FUNCTION_MARKER(0x80094668u, "SCUS_942.40");
     int v6;
@@ -137,9 +137,9 @@ sint32 sub_80094668(sint32 a1, sint32 a2, sint32 a3)
     if (!a1)
         return 0;
     v6 = *SF_DRAFT_PTR(_DWORD, (a1 + 12));
-    if (!v6 || !*SF_DRAFT_PTR(_DWORD, (v6 + 408)) || !(uint8)sub_80093AC0(a1, sf_draft_guest_address(v19), sf_draft_guest_address(v26), a3))
+    if (!v6 || !*SF_DRAFT_PTR(_DWORD, (v6 + 408)) || !(uint8)ShadowCalculateFootprint(a1, sf_draft_guest_address(v19), sf_draft_guest_address(v26), a3))
         return 0;
-    v7 = (uint8)sub_800937DC(a1, sf_draft_guest_address(v28)) == 0;
+    v7 = (uint8)ShadowGetIntensity(a1, sf_draft_guest_address(v28)) == 0;
     result = 0;
     if (v7)
         return result;
@@ -176,7 +176,7 @@ sint32 sub_80094668(sint32 a1, sint32 a2, sint32 a3)
             v18 += 4;
         } while (v16 < a3);
     }
-    sub_800938CC(a2, sf_draft_guest_address(v24), sf_draft_guest_address(v27), a3, sf_draft_guest_address(v28));
+    ShadowBuildPolys(a2, sf_draft_guest_address(v24), sf_draft_guest_address(v27), a3, sf_draft_guest_address(v28));
     return 1;
 }
 
@@ -347,7 +347,7 @@ void sub_80049E1C(void)
 
 // FUNCTION_MARKER 0x8008798Cu 0x8008798c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_8008798C(uint32 a1, sint32 a2)
+sint32 TextGetButtonIconGlyph(uint32 a1, sint32 a2)
 {
     FUNCTION_MARKER(0x8008798Cu, "SCUS_942.40");
     uint32 icon = 0u;
@@ -618,7 +618,7 @@ sint32 sub_8006C440(void)
             if ((*SF_DRAFT_PTR(sint16, 0x80128DA6u)) != -1 && (*SF_DRAFT_PTR(sint16, 0x80128DA8u)) != -1)
             {
                 sub_8006B90C(4, 0xFFFFFFFF, *SF_DRAFT_PTR(_DWORD, (76 * (*SF_DRAFT_PTR(sint16, 0x80128DA6u)) + (*SF_DRAFT_PTR(uint32, SF_ADDR_gameObjectsInfo)) + 52)), 0, sf_draft_guest_address(&volume_pan[0]), sf_draft_guest_address(&volume_pan[1]));
-                sub_800C1234(*SF_DRAFT_PTR(_DWORD, (v1 + 2960)), (*SF_DRAFT_PTR(sint16, 0x80128DA8u)), volume_pan[0], volume_pan[1]);
+                SetXAVolumePan(*SF_DRAFT_PTR(_DWORD, (v1 + 2960)), (*SF_DRAFT_PTR(sint16, 0x80128DA8u)), volume_pan[0], volume_pan[1]);
             }
             (*SF_DRAFT_PTR(uint32, 0x80128DA0u)) = -1;
             return sf_EGSDisplayQueueInterrupt(0x8006C440u, 1, -524288000);
@@ -749,7 +749,7 @@ void sf_DoSortHMD(uint32 a1, sint32 a2, sint32 a3, sint32 a4)
 
 // FUNCTION_MARKER 0x80019F24u 0x80019f24
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80019F24(sint32 a1)
+sint32 CameraUpdateMoves(sint32 a1)
 {
     FUNCTION_MARKER(0x80019F24u, "SCUS_942.40");
     int v2;
@@ -771,8 +771,8 @@ sint32 sub_80019F24(sint32 a1)
         if (a1 + v3 && *SF_DRAFT_PTR(_BYTE, v4) == 1)
         {
             v5 = *SF_DRAFT_PTR(_DWORD, (v4 + 4)) != 0;
-            sf_sub_80019A3C(sf_draft_guest_address(SF_DRAFT_PTR(int, (v4 + 92))), sf_draft_guest_address(SF_DRAFT_PTR(int, (v4 + 60))), *SF_DRAFT_PTR(_DWORD, (v4 + 4)) != 0);
-            sub_8001A0A4(a1 + v3);
+            sf_CameraUpdatePositionState(sf_draft_guest_address(SF_DRAFT_PTR(int, (v4 + 92))), sf_draft_guest_address(SF_DRAFT_PTR(int, (v4 + 60))), *SF_DRAFT_PTR(_DWORD, (v4 + 4)) != 0);
+            CameraMoveStepSpring(a1 + v3);
             if (v5)
             {
                 if (*SF_DRAFT_PTR(_DWORD, (v4 + 140)))
@@ -820,7 +820,7 @@ sint32 sub_80019F24(sint32 a1)
 
 // FUNCTION_MARKER 0x800835C8u 0x800835c8
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_800835C8(sint32 a1)
+sint32 TextAlignStringLines(sint32 a1)
 {
     FUNCTION_MARKER(0x800835C8u, "SCUS_942.40");
     unsigned int v2;
@@ -928,21 +928,21 @@ void sub_80015E80(uint32 a1, sint32 a2)
             if (a2)
             {
                 sub_8006C7CC();
-                sub_80082724();
+                StreamSynchronous();
                 v3 = (*SF_DRAFT_PTR(uint32, 0x80115CD4u));
                 *SF_DRAFT_PTR(_DWORD, (v4 + 24)) = 0;
                 if (v3)
                 {
                     (*SF_DRAFT_PTR(uint32, SF_ADDR_gObjPlayer)) = 0;
                     sub_800CCABC();
-                    sub_800CA618();
+                    EGSDisplayResetBuffers();
                     sf_DrawSync(0);
                 }
                 sub_80015A00(SF_DRAFT_PTR(const char, 0x80010090u), 0x80146630u, 1);
                 sf_SysLoadTextureCacheOverlay(SF_DRAFT_PTR(const char, 0x80010050u), 0);
                 if ((*SF_DRAFT_PTR(uint32, 0x80115CD4u)))
                 {
-                    sub_800CA618();
+                    EGSDisplayResetBuffers();
                     sf_EGSMemSetHeap((*SF_DRAFT_PTR(uint32, 0x80115CD4u)));
                     sub_800CDB80();
                     v5 = sf_EGSMemAvail();
@@ -1066,7 +1066,7 @@ sint32 sf_LOSVerifyHits(sint32 a1)
     return result;
 }
 
-/* sf_sub_80018A70 moved to recovered/camera_move.c. */
+/* sf_CameraMoveChannelAccess moved to recovered/camera_move.c. */
 // FUNCTION_MARKER 0x8008582Cu 0x8008582c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 sint32 sub_8008582C(unsigned __int8 a1, uint32 a2, sint32 a3, sint32 a4)
@@ -1103,18 +1103,18 @@ sint32 sub_8008582C(unsigned __int8 a1, uint32 a2, sint32 a3, sint32 a4)
     }
     else
     {
-        sub_800834D8();
+        TextExpirePersistentStrings();
         return item;
     }
     w_u16(object + 14u, (uint16)((uint32)offset + (uint32)adjustment));
-    sub_800835C8((sint32)object);
-    sub_800834D8();
+    TextAlignStringLines((sint32)object);
+    TextExpirePersistentStrings();
     return item;
 }
 
 // FUNCTION_MARKER 0x8003F4B0u 0x8003f4b0
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_8003F4B0(uint32 a1)
+sint32 InterfaceClampTargetCursorPoint(uint32 a1)
 {
     _DWORD *native_a1 = SF_DRAFT_PTR(_DWORD, a1);
     FUNCTION_MARKER(0x8003F4B0u, "SCUS_942.40");

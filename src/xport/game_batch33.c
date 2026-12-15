@@ -53,7 +53,7 @@ sint32 sub_800258B4(sint32 a1, sint32 a2, sint32 a3)
     {
         v10 = *SF_DRAFT_PTR(_DWORD, (76 * (__int16)a1 + (*SF_DRAFT_PTR(uint32, SF_ADDR_gameObjectsInfo)) + 52));
         if ((*SF_DRAFT_PTR(uint16, 0x80116AE6u)))
-            sub_80046A74(v10, 0);
+            WeaponTaser(v10, 0);
     }
 LABEL_10:
     result = 52;
@@ -451,7 +451,7 @@ void sub_8006AFD8(void)
 
 // FUNCTION_MARKER 0x800876F0u 0x800876f0
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_800876F0(unsigned __int8 a1, sint32 a2, sint8 a3)
+sint32 TextGetGlyphIndex(unsigned __int8 a1, sint32 a2, sint8 a3)
 {
     FUNCTION_MARKER(0x800876F0u, "SCUS_942.40");
     int *v3;
@@ -1027,7 +1027,7 @@ void sub_80087B10(void)
             }
         }
     }
-    sub_80087DA0();
+    CollisionInitFakeFacePool();
 }
 
 // FUNCTION_MARKER 0x8004BBB0u 0x8004bbb0
@@ -1274,7 +1274,7 @@ sint32 sf_EGSDisplayPointColor(sint32 a1, sint32 a2)
 
 // FUNCTION_MARKER 0x80048B0Cu 0x80048b0c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80048B0C(sint32 a1)
+sint32 MovementUpdateBodyHeights(sint32 a1)
 {
     FUNCTION_MARKER(0x80048B0Cu, "SCUS_942.40");
     int v2;

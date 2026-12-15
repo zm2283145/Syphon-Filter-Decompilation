@@ -157,10 +157,10 @@ void ChopperDestroyObjective(sint16 id)
     sf_chopper_byte_8014AFDA = 1;
     if (gObjectives) {
         if (!(*(sint32 *)(gObjectives + 0x18) & 1))
-            sub_80017ED8(0, -1);
+            LevelObjectiveAdd(0, -1);
         *(sint32 *)(gObjectives + 0x10) |= 1;
     }
-    sub_80017ED8(1, -1);
+    LevelObjectiveAdd(1, -1);
     LevelObjectiveComplete(0);
 }
 

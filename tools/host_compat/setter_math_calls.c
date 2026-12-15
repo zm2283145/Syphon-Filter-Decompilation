@@ -73,21 +73,21 @@ int32_t EGSGeometry_VectorGetXZAngleFromZAxis(SfOffset4 *input,uint32_t *output)
 }
 #endif
 #ifdef SF_SETTER_MATH_CONTRACT_TEST
-void sub_80019630(int32_t value,uint32_t *output)
+void CameraWrapAngle(int32_t value,uint32_t *output)
 {
     uint32 a=(uint32)value;
     record(5,a,(uintptr_t)output,0);
     *(volatile uint32_t *)output=((a<<3)|(a>>29))^0x13243546u^seed;
     if(flags&8u)G32(packet+0x24u)+=1u;
 }
-void sub_800196AC(int32_t position,int32_t orientation,uint32_t *output)
+void CameraUnwrapAngleNear(int32_t position,int32_t orientation,uint32_t *output)
 {
     record(6,(uint32)position,(uint32)orientation,(uintptr_t)output);
     *(volatile uint32_t *)output=(uint32)position-(uint32)orientation+0x12456789u+seed;
     if(flags&16u)G8(packet+0x2cu)=(uint8)(seed&1u);
 }
-void sf_sub_80019630(sint32 value,uint32 output)
-{sub_80019630(value,SF_DRAFT_PTR(uint32,output));}
-void sf_sub_800196AC(sint32 position,sint32 orientation,uint32 output)
-{sub_800196AC(position,orientation,SF_DRAFT_PTR(uint32,output));}
+void sf_CameraWrapAngle(sint32 value,uint32 output)
+{CameraWrapAngle(value,SF_DRAFT_PTR(uint32,output));}
+void sf_CameraUnwrapAngleNear(sint32 position,sint32 orientation,uint32 output)
+{CameraUnwrapAngleNear(position,orientation,SF_DRAFT_PTR(uint32,output));}
 #endif

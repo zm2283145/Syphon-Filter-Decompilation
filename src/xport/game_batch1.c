@@ -10,7 +10,7 @@ void sf_draft_missing_gte_800CDE88_5(sint32 input1, sint32 input2, sint32 input3
 uint32 sf_BillboardAnimate();
 uint32 sub_800CDE04();
 
-sint32 sub_80096A90(sint32 a1, uint32 a2, sint32 a3, sint32 a4, uint32 a9)
+sint32 CollisionDetectorCollideFaces(sint32 a1, uint32 a2, sint32 a3, sint32 a4, uint32 a9)
 {
     FUNCTION_MARKER(0x80096A90u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -248,7 +248,7 @@ sint32 sub_80096A90(sint32 a1, uint32 a2, sint32 a3, sint32 a4, uint32 a9)
     else
         v96 = v19;
     v29 = v164;
-    sub_80094DEC(sf_draft_guest_address(a2_view + 79), v28, v99, v105, sf_draft_guest_address(motion_vectors), v95, v96, sf_draft_guest_address(bounds));
+    CollisionBuildSweepBounds(sf_draft_guest_address(a2_view + 79), v28, v99, v105, sf_draft_guest_address(motion_vectors), v95, v96, sf_draft_guest_address(bounds));
     v30 = v177;
     contact[10] = 19648;
     contact[12] = 26208;
@@ -386,7 +386,7 @@ sint32 sub_80096A90(sint32 a1, uint32 a2, sint32 a3, sint32 a4, uint32 a9)
                             contact[1] = motion_vectors[5];
                             contact[2] = motion_vectors[6];
                             contact[3] = motion_vectors[7];
-                            sub_80096A30(sf_draft_guest_address(contact));
+                            CollisionTestFaceContact(sf_draft_guest_address(contact));
                             v45 = v176;
                             v30 = v177;
                         }
@@ -414,7 +414,7 @@ sint32 sub_80096A90(sint32 a1, uint32 a2, sint32 a3, sint32 a4, uint32 a9)
                         contact[1] = motion_vectors[9];
                         contact[2] = motion_vectors[10];
                         contact[3] = motion_vectors[11];
-                        sub_80096A30(sf_draft_guest_address(contact));
+                        CollisionTestFaceContact(sf_draft_guest_address(contact));
                         v30 = v177;
                         v45 = v176;
                     }
@@ -598,7 +598,7 @@ sint32 sub_80096A90(sint32 a1, uint32 a2, sint32 a3, sint32 a4, uint32 a9)
                                             v87 = r_u32(4u * *v30 + (uint32)v162);
                                             v176 = v45;
                                             v177 = v30;
-                                            sub_80097ED8(v46 + 8, v87);
+                                            CollisionCopyPolygonPoints(v46 + 8, v87);
                                             v45 = v176;
                                             v30 = v177;
                                             if (v56 >= 0 && v56 != 666 && ((v88 = *SF_DRAFT_PTR(__int16, (20 * *SF_DRAFT_PTR(_DWORD, (76 * v56 + (*SF_DRAFT_PTR(uint32, SF_ADDR_gameObjectsInfo)))) + (*SF_DRAFT_PTR(uint32, SF_ADDR_gameObjectsModelInfo)))), v88 == 15) || v88 == 67))

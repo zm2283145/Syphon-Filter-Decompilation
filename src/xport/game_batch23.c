@@ -88,7 +88,7 @@ uint32 sub_80030FA4(sint32 a1)
     return result;
 }
 
-sint32 sub_8006FC48(sint32 a1)
+sint32 CollisionGobjApplyBounce(sint32 a1)
 {
     FUNCTION_MARKER(0x8006FC48u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -414,7 +414,7 @@ void sf_EGSDisplaySetAlternateViewpoint(uint32 a1)
     sf_EGSDisplaySetupGTE(sf_draft_guest_address((uint16 *)(&(*SF_DRAFT_PTR(uint32, SF_ADDR_gEGSIdentityMatrix)))));
 }
 
-sint32 sub_800C34C0(sint16 a1, sint16 a2, uint32 a3, uint32 a4, sint16 a9)
+sint32 GetVolumesFromPan(sint16 a1, sint16 a2, uint32 a3, uint32 a4, sint16 a9)
 {
     FUNCTION_MARKER(0x800C34C0u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -513,7 +513,7 @@ sint32 sub_800C3814(sint32 a1, sint16 a2)
     if (state != 0u && state != 3u && a1 != 2)
     {
         if (state == 2u)
-            sub_800C4AC4();
+            RemoveMasterVolumeFades();
         {
             sint16 volume = (sint16)r_u16(SF_DRAFT_GP + 0xE44u);
             w_u32(SF_DRAFT_GP + 0x7ACu, 0u);
@@ -541,7 +541,7 @@ sint32 sub_800C3814(sint32 a1, sint16 a2)
         uint32 right_output = sf_draft_guest_address(&right);
         if ((sint16)scaled >= 128)
             scaled = 127;
-        sub_800C34C0((sint16)scaled, (sint16)r_u16(SF_DRAFT_GP + 0x7A2u), left_output, right_output, 2);
+        GetVolumesFromPan((sint16)scaled, (sint16)r_u16(SF_DRAFT_GP + 0x7A2u), left_output, right_output, 2);
         sf_SsSetSerialVol(0, left, right);
     }
     for (slot = SF_ADDR_gVabBlock; slot < 0x801311F0u; slot += 4u)
@@ -1019,7 +1019,7 @@ uint32 sub_800C8EE8(sint32 a1)
     return result;
 }
 
-sint32 sub_800358DC(uint32 a1, sint8 a2, uint32 a3)
+sint32 JoystickStickToDirection(uint32 a1, sint8 a2, uint32 a3)
 {
     volatile uint32 *input = SF_DRAFT_PTR(uint32, a1);
     volatile uint32 *output = SF_DRAFT_PTR(uint32, a3);
@@ -1084,7 +1084,7 @@ sint32 sub_800358DC(uint32 a1, sint8 a2, uint32 a3)
     return quotients[2];
 }
 
-uint32 sub_800865EC(uint32 a1)
+uint32 TextFitWindowBackdrop(uint32 a1)
 {
     FUNCTION_MARKER(0x800865ECu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -1172,7 +1172,7 @@ sint32 sub_8004B57C(sint16 a1)
     route = r_u32(body + 408u);
     if (!route)
         return 0;
-    sub_8004B20C((sint32)actor, sf_draft_guest_address(output));
+    MovementTurnTowardVelocity((sint32)actor, sf_draft_guest_address(output));
     next = r_u32(route + 64u);
     if (next - 6u < 2u)
     {
@@ -1297,7 +1297,7 @@ sint32 sub_80060500(sint32 a1)
     return result;
 }
 
-sint32 sub_800732D8(sint32 a1, sint32 a2, sint32 a3, uint32 a4)
+sint32 CobjContactNormalPush(sint32 a1, sint32 a2, sint32 a3, uint32 a4)
 {
     volatile uint32 *items = SF_DRAFT_PTR(uint32, (uint32)a2);
     uint32 *output = SF_DRAFT_PTR(uint32, a4);
@@ -1332,7 +1332,7 @@ sint32 sub_800732D8(sint32 a1, sint32 a2, sint32 a3, uint32 a4)
         sf_EGSMath_VectorModulus(sf_draft_guest_address(sum), sf_draft_guest_address(&length));
         if (length == 0)
         {
-            fprintf(stderr, "Original sub_800732D8 BREAK7 zero vector length\n");
+            fprintf(stderr, "Original CobjContactNormalPush BREAK7 zero vector length\n");
             abort();
         }
         factor = (uint32)(214745088 / length);
@@ -1358,7 +1358,7 @@ sint32 sub_800732D8(sint32 a1, sint32 a2, sint32 a3, uint32 a4)
     return result;
 }
 
-sint32 sub_80022120(void)
+sint32 GameCameraUpdateScrim(void)
 {
     FUNCTION_MARKER(0x80022120u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -1546,7 +1546,7 @@ LABEL_17:
     return result;
 }
 
-sint32 sub_80071384(uint32 a1)
+sint32 CollisionGobjPhysicsStep(uint32 a1)
 {
     FUNCTION_MARKER(0x80071384u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -1573,16 +1573,16 @@ sint32 sub_80071384(uint32 a1)
     v4 = *SF_DRAFT_PTR(_DWORD, *SF_DRAFT_PTR(uint32, (a1_view[3] + 416)));
     if (v4 == 1)
     {
-        sub_8006ED44(sf_draft_guest_address(a1_view));
+        CollisionGobjUpdateModeGrab(sf_draft_guest_address(a1_view));
     }
     else
     {
         result = 0;
         if (v4 != 3)
             return result;
-        sub_8006F8A0(sf_draft_guest_address(a1_view));
+        CollisionGobjUpdateModePush(sf_draft_guest_address(a1_view));
     }
-    sub_8006F8C0(sf_draft_guest_address(a1_view));
+    CollisionGobjClassifyLanding(sf_draft_guest_address(a1_view));
     v5 = *SF_DRAFT_PTR(_DWORD, (a1_view[3] + 416));
     *SF_DRAFT_PTR(_DWORD, (v5 + 12)) = 0;
     *SF_DRAFT_PTR(_DWORD, (v5 + 16)) = 0;
@@ -1609,7 +1609,7 @@ sint32 sub_80071384(uint32 a1)
     }
     if ((*SF_DRAFT_PTR(_BYTE, (a1_view[2] + 10)) & 2) != 0 || *SF_DRAFT_PTR(_DWORD, *SF_DRAFT_PTR(uint32, (a1_view[3] + 416))) == 1)
         sf_MovementGobjUpdatePosition(sf_draft_guest_address(a1_view), 1, 0);
-    sub_8006FC48(sf_draft_guest_address(a1_view));
+    CollisionGobjApplyBounce(sf_draft_guest_address(a1_view));
     return 1;
 }
 
@@ -1649,7 +1649,7 @@ sint32 sub_800243FC(sint16 a1, sint32 a2, sint32 a3, uint8 a4)
             {
                 sub_8006C0BC(0, v15, v5, sf_draft_guest_address(&callback_left), sf_draft_guest_address(&callback_right));
                 callback_left = (sint16)(callback_left >> 1);
-                sub_8006C0E8(0, v15, (uint32)(sint32)callback_left, (uint32)(sint32)callback_right);
+                SysPlaySongVolPanPitch(0, v15, (uint32)(sint32)callback_left, (uint32)(sint32)callback_right);
             }
             else
             {

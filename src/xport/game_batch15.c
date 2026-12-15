@@ -4,12 +4,12 @@ __declspec(noreturn) void sf_draft_unbound_stack_field(uint32 function, uint32 o
 #include "game_draft.h"
 /* TODO Resolve exact missing SDK declarations and adapters */
 extern uint32 sub_80017FF0();
-extern uint32 sub_8002062C();
+extern uint32 GameCameraGetLeadDistance();
 extern uint32 sub_80024190();
 extern uint32 sub_80030684();
 
 extern uint32 sub_8008D634();
-extern uint32 sub_80090490();
+extern uint32 PickupCheckWeaponUseArea();
 
 /* TODO Integrate guest pointer and missing SDK adapters before use */
 
@@ -274,7 +274,7 @@ sint32 sub_8003B320(void)
     sf_EGSDisplayBuildPoly3G(0x8011B33Cu, 16696516, 0, 0, 0, 7690302, 7690302);
     (*SF_DRAFT_PTR(uint32, 0x8011B33Cu)) = 0;
     *SF_DRAFT_PTR(_DWORD, (v44 + 2572)) = 0;
-    sub_8002F568();
+    ObjectAimModeReset();
     sf_SpriteInitTemporary();
     v45[650] = 0x7FFFFFFF;
     v45[651] = 0x7FFFFFFF;
@@ -417,7 +417,7 @@ static void sf_382b0_publish_direction(uint32 state, const uint32 vector[3], uin
     w_u32(state + 56u, *padding);
 }
 
-void sub_800382B0(uint32 a1)
+void JoystickUpdateFacing(uint32 a1)
 {
     uint32 first = a1 + 100u, second = a1 + 160u, third = a1 + 220u;
     uint32 owner_index, owner_root, entity, body, state, flags_address, flags;
@@ -603,7 +603,7 @@ finish:
     }
     if (r_u32(a1 + 348u) >= 2u && (active || (uint8)sub_8001C960(2)))
     {
-        sub_8002062C(sf_draft_guest_address(&distance));
+        GameCameraGetLeadDistance(sf_draft_guest_address(&distance));
         half_distance = distance >> 1;
         if (distance < 0)
             half_distance = (sint32)(0u - (uint32)((sint32)(0u - (uint32)distance) >> 1));
@@ -891,7 +891,7 @@ static sint32 sf_362c4_angle(uint32 value)
     return (sint32)value;
 }
 
-sint32 sub_800362C4(uint32 a1)
+sint32 JoystickUpdateMovement(uint32 a1)
 {
     uint32 owner_index, entity, body, state, old_mode, mode, speed;
     uint32 value, kind, action, input_mode, transform, index, stop, gate;
@@ -955,7 +955,7 @@ sint32 sub_800362C4(uint32 a1)
         movement[index] = (sint32)r_u32(a1 + 116u + 4u * index);
     if (r_u32(a1 + 116u) || r_u32(a1 + 120u) || r_u32(a1 + 124u))
     {
-        sub_80035F4C(a1 + 116u, sf_draft_guest_address(direction), 1u);
+        JoystickTransformCameraVector(a1 + 116u, sf_draft_guest_address(direction), 1u);
         speed = r_u32(a1 + 132u);
     }
     else
@@ -981,7 +981,7 @@ sint32 sub_800362C4(uint32 a1)
             value = (uint32)(sint32)(sint16)r_u16(r_u32(r_u32(entity + 8u) + 12u) + 16u);
             direction[1] = (sint32)(0u - (uint32)direction[1]);
             direction[2] = (sint32)value;
-            sub_80035F4C(sf_draft_guest_address(movement), sf_draft_guest_address(direction), 0u);
+            JoystickTransformCameraVector(sf_draft_guest_address(movement), sf_draft_guest_address(direction), 0u);
         }
         mode = old_mode;
         goto publish;
@@ -1062,7 +1062,7 @@ publish:
 
 // FUNCTION_MARKER 0x80025DFCu 0x80025dfc
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-void sub_80025DFC(sint32 a1, sint32 a2, sint32 a3)
+void iPlayerShoot(sint32 a1, sint32 a2, sint32 a3)
 {
     FUNCTION_MARKER(0x80025DFCu, "SCUS_942.40");
     int v4;
@@ -1169,7 +1169,7 @@ void sub_80025DFC(sint32 a1, sint32 a2, sint32 a3)
         {
             v11 = a1;
         LABEL_87:
-            sub_80046A74(v11, 0);
+            WeaponTaser(v11, 0);
             return;
         }
         if (v7 == 18)
@@ -1240,7 +1240,7 @@ void sub_80025DFC(sint32 a1, sint32 a2, sint32 a3)
     }
     if (v13 < 2)
     {
-        sub_80090490();
+        PickupCheckWeaponUseArea();
         return;
     }
     if (v7 == 23)
@@ -1273,7 +1273,7 @@ void sub_80025DFC(sint32 a1, sint32 a2, sint32 a3)
     {
         if ((*SF_DRAFT_PTR(uint16, 0x80116AE6u)) != 3)
         {
-            sub_80046A74(a1, 1);
+            WeaponTaser(a1, 1);
             return;
         }
         v18 = 112;
@@ -1317,7 +1317,7 @@ LABEL_50:
                 }
                 else
                 {
-                    v26 = sub_8003352C(a1, 1) == 0;
+                    v26 = TargetResolveShot(a1, 1) == 0;
                     v25 = v7 - 19;
                     if (v26)
                     {

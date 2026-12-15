@@ -8,20 +8,20 @@ sint32 sf_CollisionDetectorInitParams(uint32 a1, uint32 a2, sint32 a3);
 sint32 sf_CollisionDetectorCreate(uint32 a1, uint32 a2, sint32 a3);
 sint32 sub_8006E4FC(sint32 a1, sint32 a2);
 sint32 sf_CollisionDetectorAddToList(sint32 a1, sint32 a2, uint32 a3);
-sint32 sub_8006F8A0(sint32 a1);
-sint32 sub_8006F8C0(sint32 a1);
+sint32 CollisionGobjUpdateModePush(sint32 a1);
+sint32 CollisionGobjClassifyLanding(sint32 a1);
 sint32 sub_8006FB70(sint32 a1, sint32 a2);
-sint32 sub_8006FC48(sint32 a1);
+sint32 CollisionGobjApplyBounce(sint32 a1);
 sint32 sub_8006FED0(sint32 a1);
 uint32 sub_80070F74(uint32 entity);
-sint32 sub_80071384(uint32 a1);
+sint32 CollisionGobjPhysicsStep(uint32 a1);
 sint32 sub_8007159C(uint32 a1, uint32 a2, uint32 a3, uint32 a4, uint32 a9, uint32 a10);
-sint32 sub_80072274(sint32 a1, sint32 a2, uint32 a3, uint32 a4);
-sint32 sub_8007265C(sint32 a1, sint32 a2, uint32 a3, uint32 a4);
+sint32 CollisionGobjExchangeMomentum(sint32 a1, sint32 a2, uint32 a3, uint32 a4);
+sint32 CollisionGobjDetectorDrive(sint32 a1, sint32 a2, uint32 a3, uint32 a4);
 sint32 sub_80072F84(uint32 a1, sint32 a2, sint32 a3, uint32 a4, uint32 a9, uint32 a10);
 sint32 sf_iCollisionPhysicsFaceGetFrictionForceValue(sint32 a1, uint32 a2);
 sint32 sf_iCollisionPhysicsGetKineticFrictionForce(uint32 a1, sint32 a2, uint32 a3);
-sint32 sub_800732D8(sint32 a1, sint32 a2, sint32 a3, uint32 a4);
+sint32 CobjContactNormalPush(sint32 a1, sint32 a2, sint32 a3, uint32 a4);
 sint32 sub_800734E4(sint32 a1, sint32 a2, uint32 a3, sint32 a4, sint32 a9, uint32 a10);
 sint32 sub_80073B28(sint32 a1, uint32 a2);
 sint32 sub_80073B78(uint32 a1, uint32 a2);
@@ -35,7 +35,7 @@ sint32 sub_80073E20(sint32 object);
 sint32 sub_80073E48(void);
 sint32 sub_80074D08(sint32 a1, sint32 a2, uint32 a3);
 sint32 sf_CobjHandleHotBox(uint32 a1, uint32 a2, uint32 a3);
-sint32 sub_80075B08(uint32 a1);
+sint32 CobjLoop(uint32 a1);
 sint32 sub_80075F98(sint32 a1);
 sint32 sub_80076380(void);
 sint32 sub_80076630(sint32 a1, uint32 a2, sint32 a3, sint8 a4);
@@ -59,11 +59,11 @@ sint32 sf_LOSVerifyHits(sint32 a1);
 sint32 sf_AddFaceToFaceList(uint32 object, uint32 node);
 uint32 sub_80079228(uint32 object, uint32 owner, sint32 slot, uint8 flag);
 sint32 sub_80079A70(uint32 a1, uint32 a2);
-void sub_80079AFC(sint32 a1);
-sint32 sub_8007A49C(sint32 a1);
-sint32 sub_8007DFD4(sint32 a1);
+void GobjCollideLoop(sint32 a1);
+sint32 AnimateAimLimbsAtPoint(sint32 a1);
+sint32 AnimateSelectAimMode(sint32 a1);
 BOOL sub_8007E314(uint8 a1);
-sint32 sub_8007E6A8(void);
+sint32 AnimateDeactivateAllSlots(void);
 sint32 sub_8007E6CC(sint32 a1, uint32 a2);
 sint32 sub_8007E848(sint32 a1, uint32 a2, uint32 a3, uint32 a4);
 sint32 sub_8007EAA8(sint32 a1, uint8 a2);
@@ -71,8 +71,8 @@ sint32 sub_8007EB38(sint32 a1, uint32 a2, sint8 a3);
 sint32 sub_8007EC08(sint32 a1, sint8 a2, sint8 a3);
 sint32 sub_8007EC58(uint32 object, uint32 output);
 uint32 sub_8007ED18(uint32 object, uint32 input, uint32 output);
-uint32 sub_8007EFD0(uint32 entity);
-sint32 sub_8007F650(uint32 a1);
+uint32 AnimateGobjElectrocute(uint32 entity);
+sint32 AnimateAimArmPose(uint32 a1);
 sint32 sub_8007FEC8(sint32 a1);
 sint32 sub_8007FFD0(uint32 a1, uint32 a2);
 sint32 sub_8008005C(void);
@@ -97,22 +97,22 @@ sint32 sub_80082234(uint32 resource, uint32 object);
 uint32 sub_80082358(void);
 uint32 sub_800823B0(sint32 a1, sint32 a2, sint32 a3, uint32 a4, sint32 a9, sint32 a10);
 sint32 sf_StreamLock(void);
-uint32 sub_80082724(void);
+uint32 StreamSynchronous(void);
 uint32 sub_8008294C(unsigned __int8 a1);
 uint32 sub_80082DE0(void);
-void sub_80082E40(void);
+void StreamWaitVramSwap(void);
 void sf_UnpauseTerrainStream(void);
 uint32 sf_HotboxInit(sint32 a1);
 sint32 sub_800830AC(uint32 a1);
-uint32 sub_800834D8(void);
+uint32 TextExpirePersistentStrings(void);
 uint32 sub_80083584(uint32 a1);
-sint32 sub_800835C8(sint32 a1);
-sint32 sub_80083750(sint32 a1, sint16 a2, sint16 a3);
-uint32 sub_80083800(uint32 first, uint32 second, uint32 slope, uint32 flags);
-uint32 sub_8008398C(uint32 first, uint32 second, uint32 slope, uint32 flags);
-uint32 sub_80083B1C(uint32 first, uint32 second);
-sint32 sub_80083DF8(sint32 a1, sint32 a2);
-sint32 sub_80084620(sint32 first);
+sint32 TextAlignStringLines(sint32 a1);
+sint32 TextMoveStringChain(sint32 a1, sint16 a2, sint16 a3);
+uint32 TextClipSegmentX(uint32 first, uint32 second, uint32 slope, uint32 flags);
+uint32 TextClipSegmentY(uint32 first, uint32 second, uint32 slope, uint32 flags);
+uint32 TextClipSegmentToWindow(uint32 first, uint32 second);
+sint32 TextPlaceObjectLabel(sint32 a1, sint32 a2);
+sint32 TextDeleteWindowLines(sint32 first);
 sint32 sub_80084698(sint32 a1);
 sint32 sf_TextSpriteInitialize(uint32 a1, sint32 a2);
 sint32 sf_TextAddWindow(uint32 a1, uint32 a2, uint32 a3, uint32 a4);
@@ -136,42 +136,42 @@ uint32 sub_80086208(uint32 a1, uint32 a2, uint32 a3);
 uint32 sub_80086254(uint32 a1, sint32 a2);
 sint32 sub_800862DC(uint16 a1, sint32 a2);
 uint32 sub_8008634C(uint32 a1, sint32 a2);
-uint32 sub_80086540(uint16 item, uint32 delay);
-uint32 sub_800865EC(uint32 a1);
+uint32 TextExtendStringExpiry(uint16 item, uint32 delay);
+uint32 TextFitWindowBackdrop(uint32 a1);
 uint32 sub_80086830(void);
-uint32 sub_800869EC(sint32 a1);
+uint32 TextAnimateWindowStrings(sint32 a1);
 uint32 sub_80086E44(unsigned __int16 a1, sint8 a2, sint8 a3, sint8 a4);
 uint32 sub_80086EA0(uint32 a1, uint32 a2);
-void sub_80087194(sint32 a1);
-sint32 sub_80087208(uint32 a1);
-sint32 sub_80087528(sint32 a1);
+void TextFadeStringList(sint32 a1);
+sint32 TextRevealString(uint32 a1);
+sint32 TextRecolorString(sint32 a1);
 void sub_80087660(sint32 a1);
-sint32 sub_800876F0(unsigned __int8 a1, sint32 a2, sint8 a3);
-sint32 sub_8008798C(uint32 a1, sint32 a2);
+sint32 TextGetGlyphIndex(unsigned __int8 a1, sint32 a2, sint8 a3);
+sint32 TextGetButtonIconGlyph(uint32 a1, sint32 a2);
 void sub_80087B10(void);
-void sub_80087DA0(void);
+void CollisionInitFakeFacePool(void);
 void sub_80087E64(void);
 sint32 sub_80087FE4(sint32 a1, sint8 a2);
-sint32 sub_80088154(sint32 a1);
+sint32 FriendlyGobjQueryHotBoxes(sint32 a1);
 sint32 sub_80088244(sint32 a1);
-sint32 sub_80088290(uint32 a1, uint32 a2, uint32 a3);
-sint32 sub_8008836C(sint32 a1, uint32 a2, uint32 a3, uint32 a4, uint32 a9);
-void sub_80088770(sint32 a1);
+sint32 FriendlyPointInPolygonXZ(uint32 a1, uint32 a2, uint32 a3);
+sint32 FriendlyGobjProbeFloor(sint32 a1, uint32 a2, uint32 a3, uint32 a4, uint32 a9);
+void FriendlyGobjSnapToFloor(sint32 a1);
 sint32 sub_80088ACC(sint32 a1, uint8 a2);
 uint32 sub_80088E58(uint32 unused, uint32 owner, uint32 bounds, uint8 force);
-sint32 sub_80088EFC(uint32 first, uint32 second);
-void sub_80088FB4(sint32 a1);
-uint32 sub_80089440(uint32 unused, uint32 buckets, uint32 bounds);
+sint32 FriendlyApproxDistance3D(uint32 first, uint32 second);
+void FriendlyLinkConnectedEdges(sint32 a1);
+uint32 FriendlyClassifyEdgeFace(uint32 unused, uint32 buckets, uint32 bounds);
 sint32 sub_80089624(sint32 origin, sint32 value, sint32 divisor, sint32 slope, sint32 boundary);
-sint32 sub_80089684(sint32 a1, uint32 a2, uint32 a3);
-sint32 sub_8008A0AC(sint32 a1, sint32 a2, uint32 a3);
+sint32 FriendlyGobjSelectGroupEdge(sint32 a1, uint32 a2, uint32 a3);
+sint32 FriendlyGobjAddEdgeWalls(sint32 a1, sint32 a2, uint32 a3);
 sint32 sub_8008A31C(sint32 a1, uint32 a2);
 void sub_8008A3B4(void);
 uint32 sub_8008A3BC(sint32 owner, uint32 state);
 sint32 sub_8008A3DC(sint32 a1, uint32 a2);
 uint32 sub_8008A3FC(sint32 owner, uint32 state);
-sint32 sub_8008A41C(uint32 a1);
-void sub_8008AD30(sint32 a1, sint32 a2);
+sint32 FriendlyGobjCollectEdges(uint32 a1);
+void FriendlyGobjPrepareEdgeGroup(sint32 a1, sint32 a2);
 sint32 sub_8008B164(sint32 a1, sint32 a2, sint8 a3);
 sint32 sf_FriendlyGobjNegateFaceListYs(sint32 a1);
 sint32 sf_FriendlyGobjUnNegateFaceListYs(sint32 a1);
@@ -180,7 +180,7 @@ sint32 sub_8008B410(uint32 a1);
 void sub_8008B44C(sint32 a1);
 sint32 sf_FriendlyPreparePlayerAndCameraFaceListsBeforeUse(uint32 a1);
 sint32 sf_FriendlyRevertPlayerAndCameraFaceListsAfterUse(void);
-uint32 sub_8008B5BC(sint16 item);
+uint32 UseMsgGetItemText(sint16 item);
 uint32 sub_8008B668(sint16 item, uint8 flag, uint8 flag2);
 sint32 sf_StringTakeAmmoMsg(uint32 output, sint16 count, sint16 item, uint8 flag, uint8 flag2);
 sint32 sf_StringTakeObjectMsg(sint32 a1, sint32 a2, sint32 a3);
@@ -190,31 +190,31 @@ uint32 sub_8008BBCC(void);
 sint32 sub_8008BD14(void);
 sint32 sub_8008BE80(sint32 a1);
 sint32 sub_8008BE90(sint32 a1);
-uint32 sub_8008BF10(sint32 index);
-sint32 sub_8008BFEC(sint32 a1);
-uint32 sub_8008C10C(sint32 identity, sint16 message, sint32 slot);
+uint32 PickupDeleteUseMsgSlot(sint32 index);
+sint32 PickupDeletePendingSlot(sint32 a1);
+uint32 PickupSetUseMsgText(sint32 identity, sint16 message, sint32 slot);
 uint32 sub_8008C358(sint16 identity, sint16 event);
 uint32 sub_8008C464(sint16 identity);
 uint32 sub_8008C5E0(void);
 void sub_8008C6A4(void);
 uint32 sf_PickupGetData(uint32 record);
 uint32 sub_8008C928(uint32 entity, uint8 flags);
-sint32 sub_8008CC68(uint32 a1, uint32 a2, uint32 a3, uint32 a4, uint32 a9);
-sint32 sub_8008CD00(uint32 a1, sint32 a2);
+sint32 PickupObjectSet(uint32 a1, uint32 a2, uint32 a3, uint32 a4, uint32 a9);
+sint32 PickupShowStatusMsg(uint32 a1, sint32 a2);
 sint32 sub_8008CF34(void);
 sint32 sub_8008CF8C(sint8 a1);
 sint32 sub_8008D624(sint32 a1);
 sint32 sub_8008DE18(sint32 a1);
 void sub_8008DE28(sint32 a1);
 uint32 sf_IsWideDoor(uint32 entity);
-void sub_8008EDEC(uint32 event_address);
+void DOORObjDispatch(uint32 event_address);
 void sub_8008FD64(uint32 event_address);
 sint32 sub_80090614(sint32 a1);
 void sub_80090624(uint32 event_address);
 void sub_80090D88(sint32 a1);
 sint32 sub_80091220(sint32 a1);
 void sub_800912A4(uint32 event_address);
-sint32 sub_80091AEC(sint16 entity);
+sint32 ObjectBombDamagedCallback(sint16 entity);
 sint32 sub_80091AF0(sint16 a1, sint32 status);
 sint32 sub_80091CF8(sint32 a1);
 sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint32 *result)
@@ -246,11 +246,11 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8006F8A0u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8006F8A0((sint32)args[0]);
+        *result = (uint32)CollisionGobjUpdateModePush((sint32)args[0]);
         return 1;
     case 0x8006F8C0u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8006F8C0((sint32)args[0]);
+        *result = (uint32)CollisionGobjClassifyLanding((sint32)args[0]);
         return 1;
     case 0x8006FB70u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -258,7 +258,7 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8006FC48u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8006FC48((sint32)args[0]);
+        *result = (uint32)CollisionGobjApplyBounce((sint32)args[0]);
         return 1;
     case 0x8006FED0u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -270,7 +270,7 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80071384u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80071384((uint32)args[0]);
+        *result = (uint32)CollisionGobjPhysicsStep((uint32)args[0]);
         return 1;
     case 0x8007159Cu:
         if (argc < 6u) sf_callback_arity_error(target, 6u, argc);
@@ -278,11 +278,11 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80072274u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
-        *result = (uint32)sub_80072274((sint32)args[0], (sint32)args[1], (uint32)args[2], (uint32)args[3]);
+        *result = (uint32)CollisionGobjExchangeMomentum((sint32)args[0], (sint32)args[1], (uint32)args[2], (uint32)args[3]);
         return 1;
     case 0x8007265Cu:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
-        *result = (uint32)sub_8007265C((sint32)args[0], (sint32)args[1], (uint32)args[2], (uint32)args[3]);
+        *result = (uint32)CollisionGobjDetectorDrive((sint32)args[0], (sint32)args[1], (uint32)args[2], (uint32)args[3]);
         return 1;
     case 0x80072F84u:
         if (argc < 6u) sf_callback_arity_error(target, 6u, argc);
@@ -298,7 +298,7 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800732D8u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
-        *result = (uint32)sub_800732D8((sint32)args[0], (sint32)args[1], (sint32)args[2], (uint32)args[3]);
+        *result = (uint32)CobjContactNormalPush((sint32)args[0], (sint32)args[1], (sint32)args[2], (uint32)args[3]);
         return 1;
     case 0x800734E4u:
         if (argc < 6u) sf_callback_arity_error(target, 6u, argc);
@@ -353,7 +353,7 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80075B08u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80075B08((uint32)args[0]);
+        *result = (uint32)CobjLoop((uint32)args[0]);
         return 1;
     case 0x80075F98u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -447,22 +447,22 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80079AFCu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        sub_80079AFC((sint32)args[0]); *result = 0;
+        GobjCollideLoop((sint32)args[0]); *result = 0;
         return 1;
     case 0x8007A49Cu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8007A49C((sint32)args[0]);
+        *result = (uint32)AnimateAimLimbsAtPoint((sint32)args[0]);
         return 1;
     case 0x8007DFD4u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8007DFD4((sint32)args[0]);
+        *result = (uint32)AnimateSelectAimMode((sint32)args[0]);
         return 1;
     case 0x8007E314u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
         *result = (uint32)sub_8007E314((uint8)args[0]);
         return 1;
     case 0x8007E6A8u:
-        *result = (uint32)sub_8007E6A8();
+        *result = (uint32)AnimateDeactivateAllSlots();
         return 1;
     case 0x8007E6CCu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -494,11 +494,11 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8007EFD0u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8007EFD0((uint32)args[0]);
+        *result = (uint32)AnimateGobjElectrocute((uint32)args[0]);
         return 1;
     case 0x8007F650u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8007F650((uint32)args[0]);
+        *result = (uint32)AnimateAimArmPose((uint32)args[0]);
         return 1;
     case 0x8007FEC8u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -592,7 +592,7 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sf_StreamLock();
         return 1;
     case 0x80082724u:
-        *result = (uint32)sub_80082724();
+        *result = (uint32)StreamSynchronous();
         return 1;
     case 0x800828A4u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -606,7 +606,7 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sub_80082DE0();
         return 1;
     case 0x80082E40u:
-        sub_80082E40(); *result = 0;
+        StreamWaitVramSwap(); *result = 0;
         return 1;
     case 0x80082EC0u:
         sf_UnpauseTerrainStream(); *result = 0;
@@ -625,7 +625,7 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sub_800830AC((uint32)args[0]);
         return 1;
     case 0x800834D8u:
-        *result = (uint32)sub_800834D8();
+        *result = (uint32)TextExpirePersistentStrings();
         return 1;
     case 0x80083584u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -633,31 +633,31 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800835C8u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_800835C8((sint32)args[0]);
+        *result = (uint32)TextAlignStringLines((sint32)args[0]);
         return 1;
     case 0x80083750u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_80083750((sint32)args[0], (sint16)args[1], (sint16)args[2]);
+        *result = (uint32)TextMoveStringChain((sint32)args[0], (sint16)args[1], (sint16)args[2]);
         return 1;
     case 0x80083800u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
-        *result = (uint32)sub_80083800((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3]);
+        *result = (uint32)TextClipSegmentX((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3]);
         return 1;
     case 0x8008398Cu:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
-        *result = (uint32)sub_8008398C((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3]);
+        *result = (uint32)TextClipSegmentY((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3]);
         return 1;
     case 0x80083B1Cu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_80083B1C((uint32)args[0], (uint32)args[1]);
+        *result = (uint32)TextClipSegmentToWindow((uint32)args[0], (uint32)args[1]);
         return 1;
     case 0x80083DF8u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_80083DF8((sint32)args[0], (sint32)args[1]);
+        *result = (uint32)TextPlaceObjectLabel((sint32)args[0], (sint32)args[1]);
         return 1;
     case 0x80084620u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80084620((sint32)args[0]);
+        *result = (uint32)TextDeleteWindowLines((sint32)args[0]);
         return 1;
     case 0x80084698u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -753,7 +753,7 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80086540u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_80086540((uint16)args[0], (uint32)args[1]);
+        *result = (uint32)TextExtendStringExpiry((uint16)args[0], (uint32)args[1]);
         return 1;
     case 0x800865BCu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -761,14 +761,14 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800865ECu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_800865EC((uint32)args[0]);
+        *result = (uint32)TextFitWindowBackdrop((uint32)args[0]);
         return 1;
     case 0x80086830u:
         *result = (uint32)sub_80086830();
         return 1;
     case 0x800869ECu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_800869EC((sint32)args[0]);
+        *result = (uint32)TextAnimateWindowStrings((sint32)args[0]);
         return 1;
     case 0x80086E44u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
@@ -780,15 +780,15 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80087194u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        sub_80087194((sint32)args[0]); *result = 0;
+        TextFadeStringList((sint32)args[0]); *result = 0;
         return 1;
     case 0x80087208u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80087208((uint32)args[0]);
+        *result = (uint32)TextRevealString((uint32)args[0]);
         return 1;
     case 0x80087528u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80087528((sint32)args[0]);
+        *result = (uint32)TextRecolorString((sint32)args[0]);
         return 1;
     case 0x80087660u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -796,17 +796,17 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x800876F0u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_800876F0((unsigned __int8)args[0], (sint32)args[1], (sint8)args[2]);
+        *result = (uint32)TextGetGlyphIndex((unsigned __int8)args[0], (sint32)args[1], (sint8)args[2]);
         return 1;
     case 0x8008798Cu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_8008798C((uint32)args[0], (sint32)args[1]);
+        *result = (uint32)TextGetButtonIconGlyph((uint32)args[0], (sint32)args[1]);
         return 1;
     case 0x80087B10u:
         sub_80087B10(); *result = 0;
         return 1;
     case 0x80087DA0u:
-        sub_80087DA0(); *result = 0;
+        CollisionInitFakeFacePool(); *result = 0;
         return 1;
     case 0x80087E64u:
         sub_80087E64(); *result = 0;
@@ -817,7 +817,7 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80088154u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80088154((sint32)args[0]);
+        *result = (uint32)FriendlyGobjQueryHotBoxes((sint32)args[0]);
         return 1;
     case 0x80088244u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -825,15 +825,15 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80088290u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_80088290((uint32)args[0], (uint32)args[1], (uint32)args[2]);
+        *result = (uint32)FriendlyPointInPolygonXZ((uint32)args[0], (uint32)args[1], (uint32)args[2]);
         return 1;
     case 0x8008836Cu:
         if (argc < 5u) sf_callback_arity_error(target, 5u, argc);
-        *result = (uint32)sub_8008836C((sint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3], (uint32)args[4]);
+        *result = (uint32)FriendlyGobjProbeFloor((sint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3], (uint32)args[4]);
         return 1;
     case 0x80088770u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        sub_80088770((sint32)args[0]); *result = 0;
+        FriendlyGobjSnapToFloor((sint32)args[0]); *result = 0;
         return 1;
     case 0x80088ACCu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -845,15 +845,15 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80088EFCu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_80088EFC((uint32)args[0], (uint32)args[1]);
+        *result = (uint32)FriendlyApproxDistance3D((uint32)args[0], (uint32)args[1]);
         return 1;
     case 0x80088FB4u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        sub_80088FB4((sint32)args[0]); *result = 0;
+        FriendlyLinkConnectedEdges((sint32)args[0]); *result = 0;
         return 1;
     case 0x80089440u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_80089440((uint32)args[0], (uint32)args[1], (uint32)args[2]);
+        *result = (uint32)FriendlyClassifyEdgeFace((uint32)args[0], (uint32)args[1], (uint32)args[2]);
         return 1;
     case 0x80089624u:
         if (argc < 5u) sf_callback_arity_error(target, 5u, argc);
@@ -861,11 +861,11 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80089684u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_80089684((sint32)args[0], (uint32)args[1], (uint32)args[2]);
+        *result = (uint32)FriendlyGobjSelectGroupEdge((sint32)args[0], (uint32)args[1], (uint32)args[2]);
         return 1;
     case 0x8008A0ACu:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_8008A0AC((sint32)args[0], (sint32)args[1], (uint32)args[2]);
+        *result = (uint32)FriendlyGobjAddEdgeWalls((sint32)args[0], (sint32)args[1], (uint32)args[2]);
         return 1;
     case 0x8008A31Cu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -888,11 +888,11 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8008A41Cu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8008A41C((uint32)args[0]);
+        *result = (uint32)FriendlyGobjCollectEdges((uint32)args[0]);
         return 1;
     case 0x8008AD30u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        sub_8008AD30((sint32)args[0], (sint32)args[1]); *result = 0;
+        FriendlyGobjPrepareEdgeGroup((sint32)args[0], (sint32)args[1]); *result = 0;
         return 1;
     case 0x8008B164u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
@@ -927,7 +927,7 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8008B5BCu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8008B5BC((sint16)args[0]);
+        *result = (uint32)UseMsgGetItemText((sint16)args[0]);
         return 1;
     case 0x8008B668u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
@@ -964,15 +964,15 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8008BF10u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8008BF10((sint32)args[0]);
+        *result = (uint32)PickupDeleteUseMsgSlot((sint32)args[0]);
         return 1;
     case 0x8008BFECu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8008BFEC((sint32)args[0]);
+        *result = (uint32)PickupDeletePendingSlot((sint32)args[0]);
         return 1;
     case 0x8008C10Cu:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_8008C10C((sint32)args[0], (sint16)args[1], (sint32)args[2]);
+        *result = (uint32)PickupSetUseMsgText((sint32)args[0], (sint16)args[1], (sint32)args[2]);
         return 1;
     case 0x8008C358u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -1002,11 +1002,11 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8008CC68u:
         if (argc < 5u) sf_callback_arity_error(target, 5u, argc);
-        *result = (uint32)sub_8008CC68((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3], (uint32)args[4]);
+        *result = (uint32)PickupObjectSet((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint32)args[3], (uint32)args[4]);
         return 1;
     case 0x8008CD00u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_8008CD00((uint32)args[0], (sint32)args[1]);
+        *result = (uint32)PickupShowStatusMsg((uint32)args[0], (sint32)args[1]);
         return 1;
     case 0x8008CF34u:
         *result = (uint32)sub_8008CF34();
@@ -1033,7 +1033,7 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8008EDECu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        sub_8008EDEC((uint32)args[0]); *result = 0;
+        DOORObjDispatch((uint32)args[0]); *result = 0;
         return 1;
     case 0x8008FD64u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -1061,7 +1061,7 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80091AECu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80091AEC((sint16)args[0]);
+        *result = (uint32)ObjectBombDamagedCallback((sint16)args[0]);
         return 1;
     case 0x80091AF0u:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);

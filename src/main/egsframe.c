@@ -1064,7 +1064,7 @@ int32_t EGSDebugPrinter(char *fmt, ...)
 /* SF1 unit: demo_map_matches part 232 of 270 */
 #ifdef SF_PS1_MATCHING
 /* Retail 0x800DDBDC: install the callback used by EGSDebugAssert. */
-void sub_800DDBDC(void (*callback)(void))
+void EGSDebugSetAssertCallback(void (*callback)(void))
 {
     extern void (*sfAssertCallback)(void) __asm__("D_801165D4");
 

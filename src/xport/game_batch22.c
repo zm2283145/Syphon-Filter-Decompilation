@@ -387,7 +387,7 @@ sint32 sub_800C04A4(sint32 a1, sint16 a2, sint16 a3, sint16 a4, sint16 a9, sint3
     v17 = 60 * a3 / 100;
     if (v17 >= 128)
         LOWORD(v17) = 127;
-    sub_800C34C0((__int16)v17, a4, sf_draft_guest_address(&v27), sf_draft_guest_address(v28), 2);
+    GetVolumesFromPan((__int16)v17, a4, sf_draft_guest_address(&v27), sf_draft_guest_address(v28), 2);
     if (a11)
     {
         v19 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 1964));
@@ -856,7 +856,7 @@ sint32 sub_80084698(sint32 a1)
     return result;
 }
 
-sint32 sub_80038098(uint32 a1)
+sint32 JoystickUpdateAimState(uint32 a1)
 {
     FUNCTION_MARKER(0x80038098u, "SCUS_942.40");
     uint32 index = r_u32(SF_ADDR_gCASJoystickGobjID);
@@ -1185,7 +1185,7 @@ sint32 sub_800950C4(uint32 a1)
     return (sint32)delta_y;
 }
 
-sint32 sub_800938CC(sint32 a1, sint32 a2, uint32 a3, sint32 a4, uint32 a5)
+sint32 ShadowBuildPolys(sint32 a1, sint32 a2, uint32 a3, sint32 a4, uint32 a5)
 {
     FUNCTION_MARKER(0x800938CCu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -1268,7 +1268,7 @@ sint32 sub_80048D58(sint32 a1)
     flags = r_u8(object + 34u);
     body = r_u32(object + 12u);
     if (flags - 1u < 2u)
-        return sub_80048B0C(a1);
+        return MovementUpdateBodyHeights(a1);
     if (r_u8(body + 265u) != 3u)
         return 3;
     source = r_u32(r_u32(object + 8u) + 12u);
@@ -1309,7 +1309,7 @@ sint32 sub_80048D58(sint32 a1)
     return best[0];
 }
 
-sint32 sub_8006D408(sint32 a1)
+sint32 SysSoundScheduleExciteSong(sint32 a1)
 {
     FUNCTION_MARKER(0x8006D408u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -1402,7 +1402,7 @@ void sub_80049B24(void)
             if (r_u8(motion + 265u))
             {
                 if (r_u32(motion + 416u))
-                    sub_80071384((sint32)actor);
+                    CollisionGobjPhysicsStep((sint32)actor);
                 else if ((uint32)r_u8(actor + 34u) - 1u >= 2u)
                     sub_80070F74(actor);
                 else

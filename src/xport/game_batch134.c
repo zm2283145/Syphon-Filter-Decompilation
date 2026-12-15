@@ -49,7 +49,7 @@ sint32 sub_80056588(void)
     return -1;
 }
 
-uint32 sub_80032730(void)
+uint32 TargetResetLevelState(void)
 {
     uint32 index, result;
     FUNCTION_MARKER(0x80032730u, "SCUS_942.40.DEP");

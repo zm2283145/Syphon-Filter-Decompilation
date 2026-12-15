@@ -383,21 +383,21 @@ int32_t EGSFrameLookAt(void *frame, void *target, void *a2);
 #include "sf/psx_inline.h"
 typedef void (*SfMainBCallback)(void);
 #ifndef SF_PS1_MATCHING
-int32_t sub_80089684(int32_t a0, int32_t a1, int32_t a2);
+int32_t FriendlyGobjSelectGroupEdge(int32_t a0, int32_t a1, int32_t a2);
 #endif
 int32_t sub_80088244(); /* unprototyped: FriendlyGobjCollectGameObjectBoxFaces passes its a0 through */
 #ifdef SF_PS1_MATCHING
-int32_t sub_80088154(void *gobj);
+int32_t FriendlyGobjQueryHotBoxes(void *gobj);
 #else
-void sub_80088154(void *gobj);
+void FriendlyGobjQueryHotBoxes(void *gobj);
 #endif
-void sub_80088770(void *gobj); /* called only from scratchpad call macros */
+void FriendlyGobjSnapToFloor(void *gobj); /* called only from scratchpad call macros */
 void sub_80087E64(void);
-void sub_80079AFC(void *gobj);
+void GobjCollideLoop(void *gobj);
 void sub_8008B44C(void *gobj);
 int32_t sub_80087FE4(int32_t gobj, int8_t negate);
-void sub_8008A41C(void *object);
-int32_t sub_800BED9C(int32_t a0, int32_t a1, int32_t a2);
+void FriendlyGobjCollectEdges(void *object);
+int32_t SoundRegisterVABPartly(int32_t a0, int32_t a1, int32_t a2);
 int32_t EGSDeviceGraphicsReInit(int32_t width, int32_t height, int32_t mode);
 typedef struct SfMatrix32Words { int32_t w[8]; } SfMatrix32Words;
 typedef struct SfHierFrame { SfMatrix32Words matrix; struct SfHierNode *node; } SfHierFrame;
@@ -439,10 +439,10 @@ SfMainBCallback UseSetComputerCallback(SfMainBCallback callback);
 SfMainBCallback UseSetSwitchCallback(SfMainBCallback callback);
 int32_t SaveIsPlayerVirginal(void);
 uint32_t ShadowRequestDraw(uint32_t shadow);
-int32_t sub_800BED04(int32_t a0, int32_t a1);
+int32_t SoundRegisterVABWhole(int32_t a0, int32_t a1);
 void sub_800CA6EC(void);
 int32_t EGSDeviceGraphicsSetResolution(int32_t width, int32_t height);
-void sub_800D85A8(int32_t index);
+void EGSDeviceVibrateStopInterrupt(int32_t index);
 int32_t EGSFrameUpdateNode(void);
 void sub_800DF43C(int32_t error);
 
@@ -460,9 +460,9 @@ extern uint8_t gAmbientLightBytes[] __asm__("gAmbientLight");
 #else
 #define gAmbientLightBytes ((uint8_t *)&gAmbientLight)
 #endif
-void sub_800CA750(void);
+void EGSDisplayFadeClear(void);
 int32_t sub_800D0028(uint8_t *object);
-void sub_800C6264(void);
+void ResetXARequestQueue(void);
 /* main-b batch 7 (port of the SF2/SF3 match) */
 int32_t EGSCollideGetTransformedBox(uint8_t *gobj, uint32_t unused, void *box);
 /* main-b batch 8 (ports of SF2/SF3 shared-engine matches) */
@@ -499,8 +499,8 @@ typedef struct SfShadowNode { uint32_t object; uint32_t unknown_04; struct SfSha
 typedef struct SfShadowPacket { uint8_t data[192]; } SfShadowPacket; /* AUTHORED layout */
 extern SfShadowPacket mShadowPool[6];
 extern uint32_t mShadowTexture[];
-uint8_t sub_80094668(uint32_t object, SfShadowPacket *packet, int32_t mode);
-void sub_80094820(SfShadowPacket *packet);
+uint8_t ShadowUpdateObject(uint32_t object, SfShadowPacket *packet, int32_t mode);
+void ShadowDeletePolys(SfShadowPacket *packet);
 void ShadowProcess(void);
 void EGSDisplayQueueInterrupt(uint32_t callback, int32_t delay, uint32_t argument);
 void EGSDisplayHAnimate(uint8_t *display, uint8_t *object, int32_t a2);
@@ -778,7 +778,7 @@ static inline void sfVectorDotFIX(const int32_t *a, const int32_t *b, int32_t *o
     *out = EGSMathFIXMul(a[0], b[0]) + EGSMathFIXMul(a[1], b[1]) + EGSMathFIXMul(a[2], b[2]);
 }
 #ifdef SF_PS1_MATCHING
-/* Friendly edge group and probe views for sub_80089684. */
+/* Friendly edge group and probe views for FriendlyGobjSelectGroupEdge. */
 typedef struct SfEfVec {
     int32_t x, y, z, pad;
 } SfEfVec;
@@ -926,7 +926,7 @@ static inline void sfEfSwap(int32_t *a, int32_t *b)
     *b = t;
 }
 
-void sub_80089684(SfEfGobj *gobj, SfEfCollect *c, SfEfGroup *g);
+void FriendlyGobjSelectGroupEdge(SfEfGobj *gobj, SfEfCollect *c, SfEfGroup *g);
 #endif
 int32_t EGSGeometry_VectorProjectOnUnitVector(const int32_t *vector, SfFixVector3 *unit, SfFixVector3 *output);
 int32_t EGSMathFIX_VectorModulus(int32_t *v, int32_t *out);
@@ -1126,9 +1126,9 @@ SfSoundEvent *NewSoundEvent(int16_t type, int32_t sound, int16_t index);
 SfSoundEvent *GetUnusedEvent(void);
 void GetVoiceVolume(uint32_t vab, int16_t program, int16_t tone, int16_t volume, int16_t pan, int16_t *left, int16_t *right);
 void SsUtSetDetVVol(int16_t voice, int16_t left, int16_t right);
-void sub_800C34C0(int32_t volume, int32_t pan, int16_t *left, int16_t *right, int32_t mode);
+void GetVolumesFromPan(int32_t volume, int32_t pan, int16_t *left, int16_t *right, int32_t mode);
 void sub_800F7AFC(int16_t seq, int16_t sep, int16_t left, int16_t right);
-void sub_800C0A78(int32_t muted);
+void PauseMusicUnderscore(int32_t muted);
 int16_t sub_800BFC68(void *block, int16_t id, int32_t volume, int16_t pan);
 int32_t EGSAnimShowDetailDef(SfAnimDetail *detail);
 extern const char SfEgsanimSourceFile[]; /* AUTHORED: "s/egsanim.c" assert file string */

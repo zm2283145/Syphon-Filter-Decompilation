@@ -20,7 +20,7 @@ void MuseumStopSong12(void)
 sint32 MuseumMissionNotFailed(void)
 {
     if (gMissionFailed) {
-        sub_80017BB0();
+        LevelReportMissionFailed();
         return 0;
     }
     return 1;
@@ -211,7 +211,7 @@ void MuseumGuardSurrender(sint16 id)
     extern void sf_museum_GameCameraRequestCutToBehind(void);
     extern void MuseumReleaseMoverAndClearCallbacks(void);
     extern void sf_museum_SysPlayXA(sint32 track, sint32 a, sint32 b);
-    extern void sf_museum_sub_80017ED8(sint32 a, sint32 b);
+    extern void sf_museum_LevelObjectiveAdd(sint32 a, sint32 b);
     extern void sf_museum_LevelObjectiveComplete(sint32 objective);
     extern void sf_museum_cb_80146944();
 
@@ -220,7 +220,7 @@ void MuseumGuardSurrender(sint16 id)
     sf_museum_GameCameraRequestCutToBehind();
     MuseumReleaseMoverAndClearCallbacks();
     sf_museum_SysPlayXA(0x39, 0, 1);
-    sf_museum_sub_80017ED8(2, -1);
+    sf_museum_LevelObjectiveAdd(2, -1);
     if (sf_museum_objectives_8011699C != 0) {
         sf_museum_objectives_8011699C->flags_24 &= ~1;
     }
@@ -264,7 +264,7 @@ void MuseumUseLevSpecObj(sint16 id)
     extern char *sf_museum_text_801162E0;
     extern void sf_museum_sub_8006C9D4(sint32 a, sint32 b);
     extern void sf_museum_sub_8008BBCC(void);
-    extern void sf_museum_sub_80017ED8(sint32 a, sint32 b);
+    extern void sf_museum_LevelObjectiveAdd(sint32 a, sint32 b);
     extern sint32 sf_museum_strlen(char *text);
     extern void sf_museum_sub_80017530(char *text, sint32 width);
     extern void sf_museum_sub_80092808(void);
@@ -274,7 +274,7 @@ void MuseumUseLevSpecObj(sint16 id)
         sf_museum_sub_8006C9D4(-1, 0x2E);
         sf_museum_sub_8008BBCC();
         sf_museum_lock_xa_80147D34 = 1;
-        sf_museum_sub_80017ED8(1, -1);
+        sf_museum_LevelObjectiveAdd(1, -1);
     }
     if (sf_museum_word_80116B2C != sf_museum_word_80116B20) {
         if (!sf_museum_byte_80116B24 && sf_museum_gObjPlayer_80116B9C->health_18->value_08 > 0 && sf_museum_gObjPlayer_80116B9C->state_10->mode_08 != 6) {

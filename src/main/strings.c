@@ -57,8 +57,8 @@ void StringMaxedAmmoMsg(char *buffer, int16_t item, uint8_t named, uint8_t plura
 
 
 /* SF1 unit: claude_main_r3 part 12 of 35 */
-/* 0x8008B8B0: sub_8008B8B0 (existing binding name; prototype MAP StringUndamagedFlakJacket, UnfilteredSyphon strings.c). Formats use message 24 into the buffer. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
-void sub_8008B8B0(char *buffer)
+/* 0x8008B8B0: StringUndamagedFlakJacket (existing binding name; prototype MAP StringUndamagedFlakJacket, UnfilteredSyphon strings.c). Formats use message 24 into the buffer. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void StringUndamagedFlakJacket(char *buffer)
 {
     extern char *gUseMsgs[];
     extern const char *SfWord_80116158;
@@ -70,8 +70,8 @@ void sub_8008B8B0(char *buffer)
 #endif
 }
 
-/* 0x8008B82C: sub_8008B82C (existing binding name; prototype MAP StringTakeObjectMsg, UnfilteredSyphon strings.c). Formats the take-object message with the plural suffix for items 18 and 19 when count is not 1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
-void sub_8008B82C(char *buffer, int32_t count, int16_t id)
+/* 0x8008B82C: StringTakeObjectMsg (existing binding name; prototype MAP StringTakeObjectMsg, UnfilteredSyphon strings.c). Formats the take-object message with the plural suffix for items 18 and 19 when count is not 1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void StringTakeObjectMsg(char *buffer, int32_t count, int16_t id)
 {
     extern char *gUseMsgs[];
     extern const char *SfWord_8011614C;

@@ -121,7 +121,7 @@ void SniperCheckHits(int32_t weapon)
     extern uint8_t gWeaponInfo[];
 #define sfSchWeapon ((SfSchWeapon *)(void *)gWeaponInfo)
 #endif
-    extern void sub_80086540(uint16_t marker, int32_t ticks);
+    extern void TextExtendStringExpiry(uint16_t marker, int32_t ticks);
     int32_t count = losSortedCount[0];
     int32_t i;
     uint8_t *hit;
@@ -161,7 +161,7 @@ void SniperCheckHits(int32_t weapon)
                 if (SfHalf_80115E98 == 0xFFFF) {
                     SfHalf_80115E98 = TextAddMarker((uint16_t)id, gHeadShotMsg[0], 8, 0);
                 } else {
-                    sub_80086540(SfHalf_80115E98, 8);
+                    TextExtendStringExpiry(SfHalf_80115E98, 8);
                 }
                 *(uint32_t *)(*(uint8_t **)(obj + 20) + 212) |= 0x8000;
             }
@@ -436,7 +436,7 @@ void SniperShoot(void)
     extern void sfSsGrenade(int32_t id, SfSsVec *at) __asm__("ParticleGrenadeLauncher");
     extern void sfSsTracer(void *gobj, SfSsVec *at, int32_t mode) __asm__("ParticleTracer");
     extern void sfSsExplode(int32_t id, void *at, uint8_t mode) __asm__("DamageExplosion");
-    extern void sfSsGas(int32_t id, void *at, uint8_t mode) __asm__("sub_8006AE14");
+    extern void sfSsGas(int32_t id, void *at, uint8_t mode) __asm__("DamageGasCloudStart");
     extern void sfSsHitWall(int32_t id, SfSsVec *at, SfSsVec *normal, int32_t color) __asm__("ParticleHitWall");
     extern void sfSsSound(int32_t kind, int32_t id, void *move, int32_t range) __asm__("NPCSoundGobj");
     extern void sfSsDistance(SfSsVec *a, SfSsVec *b, int32_t *out) __asm__("EGSGeometry_GetFuzzyDistancePoint2Point");
@@ -575,9 +575,9 @@ int32_t SfTargetCameraReturnTrueB(void)
 
 
 /* SF1 unit: demo_map_matches part 134 of 270 */
-/* 0x80030CC8: sub_80030CC8 (authored name; the prototype counterpart func_80031A0C (sniper.c) is unnamed in the prototype SIPHON.MAP). Sniper-camera setup: sets the projection angle, refreshes the frame info through CameraAccessFrameInfo and copies the optional 36-byte view matrix into the display frame. Like the original, the non-scalar projection path stores a 16-byte block into the 8-byte local, overrunning the saved-register slots. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80030CC8: SniperCameraSetup (authored name; the prototype counterpart func_80031A0C (sniper.c) is unnamed in the prototype SIPHON.MAP). Sniper-camera setup: sets the projection angle, refreshes the frame info through CameraAccessFrameInfo and copies the optional 36-byte view matrix into the display frame. Like the original, the non-scalar projection path stores a 16-byte block into the 8-byte local, overrunning the saved-register slots. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_80030CC8(void *camera)
+int32_t SniperCameraSetup(void *camera)
 {
     typedef struct SfSnQuad { int32_t w[4]; } SfSnQuad;
     typedef struct SfSnMatrix { int32_t w[9]; } SfSnMatrix;
@@ -610,9 +610,9 @@ int32_t sub_80030CC8(void *camera)
 
 
 /* SF1 unit: demo_map_matches part 110 of 270 */
-/* 0x80030DA8: sub_80030DA8 (authored name; counterpart unnamed in both MAPs). Updates a linked object's range level: takes the cached range when either side is the player's type-2 object, otherwise the fuzzy XZ distance from the object to the linked object's frame position (Y negated) through EGSGeometry_GetFuzzyXZDistancePoint2Point, and stores (reference - distance) >> 5. Reconstructed from the US retail executable. */
+/* 0x80030DA8: TargetUpdateLinkRange (authored name; counterpart unnamed in both MAPs). Updates a linked object's range level: takes the cached range when either side is the player's type-2 object, otherwise the fuzzy XZ distance from the object to the linked object's frame position (Y negated) through EGSGeometry_GetFuzzyXZDistancePoint2Point, and stores (reference - distance) >> 5. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-void sub_80030DA8(uint8_t *objPtr)
+void TargetUpdateLinkRange(uint8_t *objPtr)
 {
     typedef struct { uint8_t pad[20]; int32_t vx, vy, vz; } SfRangeFrame;
     typedef struct { uint8_t pad[12]; SfRangeFrame *frame; } SfRangeAnim;
@@ -768,9 +768,9 @@ void sub_80030FA4(void *actor)
 
 
 /* SF1 unit: demo_map_matches part 198 of 270 */
-/* 0x8003129C: sub_8003129C (authored name; retail-only routine with no counterpart in either MAP). Retail-only aim/sway timer update: for the player, re-arms the start tick when the aim mode bit changes and ramps the aim by rate times elapsed ticks (capped); for other objects, sets the sway from the runtime flags or decays it with the level sway rate. Reconstructed from the US retail executable. */
+/* 0x8003129C: TargetUpdateAimSway (authored name; retail-only routine with no counterpart in either MAP). Retail-only aim/sway timer update: for the player, re-arms the start tick when the aim mode bit changes and ramps the aim by rate times elapsed ticks (capped); for other objects, sets the sway from the runtime flags or decays it with the level sway rate. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-void sub_8003129C(void *arg)
+void TargetUpdateAimSway(void *arg)
 {
     typedef struct SfAmLimits { uint8_t pad00[20]; int16_t rate; int16_t max; uint8_t pad18[8]; int16_t low; int16_t high; } SfAmLimits;
     typedef struct SfAmMove {
@@ -849,9 +849,9 @@ void sub_8003129C(void *arg)
 
 
 /* SF1 unit: claude_main_r12 part 7 of 7 */
-/* 0x80031488: sub_80031488 (prototype target.c func_80031F6C, a static with no MAP entry). Aim/facing score of a target pair: the angle between the shooter's heading and the bearing to the target (folded to 0..0x800; NPC shooters report it to NPCPickAimer); for the player the angle score (bonus inside 0x71, penalty past 0x400, -3000 past 0x4B0 with a kind-2 weapon); otherwise the facing score (-5000 for the radio-silenced player target, from the head-to-head bearing when the target's CAS flag 8 is set, else 0). Retail differs from the prototype in taking the target position from its frame and in testing the CAS pointer before its flags. The weapon lookup is the prototype ACT_WEAPON macro written out. Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/target.c, used with the author's permission) as orientation. PS1-only. */
+/* 0x80031488: TargetCalcAimScore (prototype target.c func_80031F6C, a static with no MAP entry). Aim/facing score of a target pair: the angle between the shooter's heading and the bearing to the target (folded to 0..0x800; NPC shooters report it to NPCPickAimer); for the player the angle score (bonus inside 0x71, penalty past 0x400, -3000 past 0x4B0 with a kind-2 weapon); otherwise the facing score (-5000 for the radio-silenced player target, from the head-to-head bearing when the target's CAS flag 8 is set, else 0). Retail differs from the prototype in taking the target position from its frame and in testing the CAS pointer before its flags. The weapon lookup is the prototype ACT_WEAPON macro written out. Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/target.c, used with the author's permission) as orientation. PS1-only. */
 #ifdef SF_PS1_MATCHING
-void sub_80031488(SfAvGobj *rt)
+void TargetCalcAimScore(SfAvGobj *rt)
 {
     extern SfAvInfo *sfInfo_ __asm__("gameObjectsInfo");
     extern int32_t sfPlayer_ __asm__("gPlayerOffset");
@@ -948,7 +948,7 @@ void sub_80031488(SfAvGobj *rt)
  * target.c func_80032304). FORCED: the shaping_local current and tied
  * asm_barrier keep the profile reload available across the modifier store
  * but defer the maximum read until after that store. */
-void sub_80031858(void *actor)
+void TargetUpdateAimModifier(void *actor)
 {
     typedef struct {
         uint8_t reserved_00[8];
@@ -999,8 +999,8 @@ void sub_80031858(void *actor)
 
 
 /* SF1 unit: claude_main_r1 part 4 of 29 */
-/* 0x80031918: sub_80031918 (retail inventory name; no MAP name applied). Resets a targeting record (called twice by TargetCalcProb): index -1, cleared flags/counters, 0x80000000 sentinel and the current gExeTick. Reconstructed from the US retail executable. */
-void sub_80031918(uint8_t *obj)
+/* 0x80031918: TargetResetRecord (retail inventory name; no MAP name applied). Resets a targeting record (called twice by TargetCalcProb): index -1, cleared flags/counters, 0x80000000 sentinel and the current gExeTick. Reconstructed from the US retail executable. */
+void TargetResetRecord(uint8_t *obj)
 {
     extern int32_t gExeTick;
     int32_t tick;
@@ -1018,7 +1018,7 @@ void sub_80031918(uint8_t *obj)
 
 
 /* SF1 unit: counterpart_matches part 98 of 127 */
-/* 0x8003194C: TargetCalcProb (prototype and demo MAP name). Recomputes the hit probability of a character target: dropping the target (sub_80031918) when the character is dead or tased, clearing the 15 modifier slots and running the target modifier callbacks up to the first empty one, applying a darkness penalty against small dim targets (-20 for the player without the flashlight, -40 otherwise), adding the weapon accuracy and all modifiers, clamping at 0 and giving the player a floor of 15 in target mode with a kind-1 weapon. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8003194C: TargetCalcProb (prototype and demo MAP name). Recomputes the hit probability of a character target: dropping the target (TargetResetRecord) when the character is dead or tased, clearing the 15 modifier slots and running the target modifier callbacks up to the first empty one, applying a darkness penalty against small dim targets (-20 for the player without the flashlight, -40 otherwise), adding the weapon accuracy and all modifiers, clamping at 0 and giving the player a floor of 15 in target mode with a kind-1 weapon. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void TargetCalcProb(int32_t id)
 {
     typedef struct SfProbTarget {
@@ -1061,7 +1061,7 @@ void TargetCalcProb(int32_t id)
     extern int32_t gPlayerOffset;
     extern int32_t gPlayerFlashlight;
     extern uint8_t SfByte_80116B7C;
-    extern void sub_80031918(SfProbTarget *target);
+    extern void TargetResetRecord(SfProbTarget *target);
     SfProbGobj *obj = *(SfProbGobj **)(SF_PROB_RECORD(id) + 52);
     SfProbTarget *target = obj->target;
     SfProbGobj *other;
@@ -1069,12 +1069,12 @@ void TargetCalcProb(int32_t id)
     int16_t i;
 
     if (obj->health->health <= 0 || sfProbTaser == id) {
-        sub_80031918(target);
+        TargetResetRecord(target);
         target->id = -1;
         return;
     }
     if (target->id < 0) {
-        sub_80031918(target);
+        TargetResetRecord(target);
         return;
     }
     other = *(SfProbGobj **)(SF_PROB_RECORD(target->id) + 52);
@@ -1172,8 +1172,8 @@ void TargetSetThreatLevel(int32_t id)
 
 
 /* SF1 unit: claude_main_r3 part 25 of 35 */
-/* 0x80031E7C: sub_80031E7C (retail inventory name). Points the game camera at the player target object (follow and watch) when SfByte_80116B7C is set and the player has a target, else resets it; restores joystick mode 6 when it was active. Match-main round 3, reconstructed from the US retail executable. */
-void sub_80031E7C(void)
+/* 0x80031E7C: TargetCameraWatchTarget (retail inventory name). Points the game camera at the player target object (follow and watch) when SfByte_80116B7C is set and the player has a target, else resets it; restores joystick mode 6 when it was active. Match-main round 3, reconstructed from the US retail executable. */
+void TargetCameraWatchTarget(void)
 {
     typedef struct SfCwTarget {
         int16_t id;
@@ -1217,7 +1217,7 @@ void sub_80031E7C(void)
 
 #ifdef SF_PS1_MATCHING
 /* US retail 0x80031F2C: validates a target and checks the player's view cone. */
-uint8_t sub_80031F2C(void *object, int32_t id, int32_t narrow)
+uint8_t TargetCheckCandidateVisible(void *object, int32_t id, int32_t narrow)
 {
     typedef struct TargetCameraMatrix {
         int16_t m[3][3];
@@ -1362,9 +1362,9 @@ done:
 #pragma warning(disable: 4244) /* narrowing stores mirror the original byte and halfword writes */
 #endif
 
-/* 0x80032340: sub_80032340 (counterpart of the prototype target.c func_80032E24, static, no MAP name; inventory name kept). Picks a target for a game object: NPC-controlled objects (state 2) take the player, or NPCPickNPCTarget (sub_80056F8C) when their NPC flags hold 1 or (retail) 0x100000 while gSysInfo is 13 (the retail test reads the NPC record without the NULL check, as compiled); otherwise the taser target, else the nearest targetable NPC from the NPC list (fully visible within gActivationDistance first, else partly visible in target mode within 32000 (retail)). Retail additions: the player also skips objects rejected by the SfWord_801169BC filter callback, and in target mode the current target is skipped. Borderline (ordinary C): the GOBJ_TYPE macro written out, the prototype's (int16_t) distance compares on the u16 best/alternate distances, FIRST_NPC/NEXT_NPC as block-local macros. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/target.c, used with the author's permission) as orientation. PS1-only: the host keeps its stand-in. */
+/* 0x80032340: TargetPickForGobj (counterpart of the prototype target.c func_80032E24, static, no MAP name; inventory name kept). Picks a target for a game object: NPC-controlled objects (state 2) take the player, or NPCPickNPCTarget (NPCPickNPCTarget) when their NPC flags hold 1 or (retail) 0x100000 while gSysInfo is 13 (the retail test reads the NPC record without the NULL check, as compiled); otherwise the taser target, else the nearest targetable NPC from the NPC list (fully visible within gActivationDistance first, else partly visible in target mode within 32000 (retail)). Retail additions: the player also skips objects rejected by the SfWord_801169BC filter callback, and in target mode the current target is skipped. Borderline (ordinary C): the GOBJ_TYPE macro written out, the prototype's (int16_t) distance compares on the u16 best/alternate distances, FIRST_NPC/NEXT_NPC as block-local macros. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/target.c, used with the author's permission) as orientation. PS1-only: the host keeps its stand-in. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_80032340(void *rtArg)
+int32_t TargetPickForGobj(void *rtArg)
 {
     typedef struct SfTpTarget { int16_t targetId; int16_t pad02; uint32_t flags; } SfTpTarget;
     typedef struct SfTpHealth { uint8_t pad00[8]; int16_t health; } SfTpHealth;
@@ -1382,8 +1382,8 @@ int32_t sub_80032340(void *rtArg)
     extern int16_t sfSysInfo_ __asm__("gSysInfo");
     extern uint8_t sfTargetModeFlag_ __asm__("SfByte_80116B7C");
     extern uint8_t (*sfTargetFilter_)(int32_t id) __asm__("SfWord_801169BC");
-    extern int32_t sfPickNPCTarget_(int32_t id) __asm__("sub_80056F8C");
-    extern uint8_t sfVisible_(SfTpRt *rt, int32_t id, int32_t wide) __asm__("sub_80031F2C");
+    extern int32_t sfPickNPCTarget_(int32_t id) __asm__("NPCPickNPCTarget");
+    extern uint8_t sfVisible_(SfTpRt *rt, int32_t id, int32_t wide) __asm__("TargetCheckCandidateVisible");
 #define rt ((SfTpRt *)rtArg)
 #define FIRST_NPC(id)                       \
     {                                       \
@@ -1480,7 +1480,7 @@ int32_t sub_80032340(void *rtArg)
 /* SF1 unit: demo_map_matches part 255 of 270 */
 #ifdef SF_PS1_MATCHING
 /* US retail target-state reset at 0x80032730. */
-void sub_80032730(void)
+void TargetResetLevelState(void)
 {
     typedef struct { int16_t id; uint16_t pad; uint32_t tick; } ResetTargetSlot;
     typedef struct { uint8_t gap[76]; uint16_t targetSetting; } ResetTargetLevel;
@@ -1505,9 +1505,9 @@ void sub_80032730(void)
 
 
 /* SF1 unit: demo_map_matches part 138 of 270 */
-/* 0x80032784: sub_80032784 (placeholder name kept because src/xport host callers reference sub_80032784; the prototype counterpart is TargetInitGobj (target.c) in the prototype SIPHON.MAP). Initialises a game object's target record (allocating 216 bytes when none is supplied): clears the 15-entry history, selects the 54-byte profile for the target kind, installs the kind's five action handlers and resets the target ids, timers and flags. Retail stores 0x80000000 at +168 and also resets the id at +92, unlike the prototype. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80032784: TargetInitGobj (placeholder name kept because src/xport host callers reference TargetInitGobj; the prototype counterpart is TargetInitGobj (target.c) in the prototype SIPHON.MAP). Initialises a game object's target record (allocating 216 bytes when none is supplied): clears the 15-entry history, selects the 54-byte profile for the target kind, installs the kind's five action handlers and resets the target ids, timers and flags. Retail stores 0x80000000 at +168 and also resets the id at +92, unlike the prototype. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_80032784(void *object, void *info, int32_t kind, uint8_t reaction)
+void TargetInitGobj(void *object, void *info, int32_t kind, uint8_t reaction)
 {
     typedef void (*SfTgAction)(void);
     typedef struct SfTgInfo {
@@ -1547,12 +1547,12 @@ void sub_80032784(void *object, void *info, int32_t kind, uint8_t reaction)
     extern int32_t sfTgTick __asm__("gExeTick");
     extern void *sfTgAlloc(int32_t size) __asm__("EGSMemMalloc");
     extern void sfTgAssert(int32_t enabled, int32_t code, char *file, int32_t line) __asm__("EGSDebugAssert");
-    extern void sfTgA(void) __asm__("sub_80030DA8");
+    extern void sfTgA(void) __asm__("TargetUpdateLinkRange");
     extern void sfTgB(void) __asm__("sub_80030EEC");
     extern void sfTgC(void) __asm__("sub_80030FA4");
-    extern void sfTgD(void) __asm__("sub_8003129C");
-    extern void sfTgE(void) __asm__("sub_80031488");
-    extern void sfTgF(void) __asm__("sub_80031858");
+    extern void sfTgD(void) __asm__("TargetUpdateAimSway");
+    extern void sfTgE(void) __asm__("TargetCalcAimScore");
+    extern void sfTgF(void) __asm__("TargetUpdateAimModifier");
     SfTgInfo *target = info;
     int32_t i;
 
@@ -1618,10 +1618,10 @@ void sub_80032784(void *object, void *info, int32_t kind, uint8_t reaction)
 
 /* SF1 unit: game_shape_ports part 7 of 14 */
 /* 0x800329A4: same instruction shape as Syphon Filter 2 (SCUS-94451) TargetAcquireNext at 0x8004CEE4. Retail name unknown. */
-int sub_800329A4(char *target)
+int TargetPickOrKeepCurrent(char *target)
 {
-    extern int sub_80032340(char *);
-    int found = sub_80032340(target);
+    extern int TargetPickForGobj(char *);
+    int found = TargetPickForGobj(target);
     if (found == -1)
         return **(short **)(target + 0x14);
     return found;

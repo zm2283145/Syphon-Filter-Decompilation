@@ -7,16 +7,16 @@ uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
 
 
 
-sint32 sub_80096A30(sint32 a1)
+sint32 CollisionTestFaceContact(sint32 a1)
 {
     FUNCTION_MARKER(0x80096A30u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
     int result;
-    sub_80096708(a1);
+    CollisionTestPlaneContact(a1);
     result = *SF_DRAFT_PTR(uint8, (a1 + 56));
     if (*SF_DRAFT_PTR(_BYTE, (a1 + 56)))
     {
-        LOBYTE(result) = sub_80095464(sf_draft_guest_address(SF_DRAFT_PTR(int, (a1 + 68))), sf_draft_guest_address(SF_DRAFT_PTR(int, *SF_DRAFT_PTR(uint32, (a1 + 36)))), *SF_DRAFT_PTR(_DWORD, (a1 + 48)));
+        LOBYTE(result) = CollisionPointInFace(sf_draft_guest_address(SF_DRAFT_PTR(int, (a1 + 68))), sf_draft_guest_address(SF_DRAFT_PTR(int, *SF_DRAFT_PTR(uint32, (a1 + 36)))), *SF_DRAFT_PTR(_DWORD, (a1 + 48)));
         *SF_DRAFT_PTR(_BYTE, (a1 + 56)) = result;
         result = (uint8)result;
         if ((_BYTE)result)
@@ -49,7 +49,7 @@ sint32 sub_8006590C(sint32 actor)
     return sub_800654F4(actor, slot);
 }
 
-BOOL sub_800349F8(void)
+BOOL JoystickCopyConfig0To7(void)
 {
     uint32 index, source, destination, first, second, third, fourth;
     FUNCTION_MARKER(0x800349F8u, "SCUS_942.40");
@@ -169,7 +169,7 @@ void sub_800D5624(uint32 scratch, sint16 output[4])
     output[3] = depths[3];
 }
 
-BOOL sub_8003566C(sint32 a1)
+BOOL JoystickGobjIsInFastWalkBack(sint32 a1)
 {
     FUNCTION_MARKER(0x8003566Cu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -278,7 +278,7 @@ sint32 sub_80022940(sint32 a1)
 
 
 
-sint32 sub_8001987C(sint32 a1, uint32 a2, sint8 a3, uint32 a4)
+sint32 CameraSaveRestoreWord(sint32 a1, uint32 a2, sint8 a3, uint32 a4)
 {
     FUNCTION_MARKER(0x8001987Cu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -549,7 +549,7 @@ sint32 sf_EGSDisplaySetFogColor(uint32 a1, uint32 a2)
     return 0;
 }
 
-sint32 sub_8006C824(void)
+sint32 SysSoundResetXARequests(void)
 {
     FUNCTION_MARKER(0x8006C824u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -587,7 +587,7 @@ sint32 sub_800C2FF4(void)
     return result;
 }
 
-sint32 sub_8002F568(void)
+sint32 ObjectAimModeReset(void)
 {
     FUNCTION_MARKER(0x8002F568u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -614,7 +614,7 @@ sint32 sub_8008B410(uint32 a1)
     _DWORD *a1_view = SF_DRAFT_PTR(_DWORD, a1);
     int v2;
     (*SF_DRAFT_PTR(uint32, 0x1F800000)) = sf_draft_guest_address(&v2);
-    return sub_8008A41C(sf_draft_guest_address(a1_view));
+    return FriendlyGobjCollectEdges(sf_draft_guest_address(a1_view));
 }
 
 sint32 sf_EGSDisplayBuildLineG(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 a9)
@@ -705,7 +705,7 @@ sint32 sub_8008A3DC(sint32 a1, uint32 a2)
     FUNCTION_MARKER(0x8008A3DCu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
     _DWORD *a2_view = SF_DRAFT_PTR(_DWORD, a2);
-    return sub_80089684(a1, sf_draft_guest_address(a2_view), sf_draft_guest_address(a2_view + 81));
+    return FriendlyGobjSelectGroupEdge(a1, sf_draft_guest_address(a2_view), sf_draft_guest_address(a2_view + 81));
 }
 
 void sf_SpuInit(void)
@@ -723,11 +723,11 @@ sint32 sf_SysSoundIsXAPlaying(void)
     return (uint8)sub_800C60B4();
 }
 
-sint32 sub_8006F8A0(sint32 a1)
+sint32 CollisionGobjUpdateModePush(sint32 a1)
 {
     FUNCTION_MARKER(0x8006F8A0u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    sub_8006D708(a1);
+    CollisionGobjUpdatePushMotion(a1);
     return 1;
 }
 

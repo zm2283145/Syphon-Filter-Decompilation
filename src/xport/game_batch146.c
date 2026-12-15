@@ -91,7 +91,7 @@ void sub_80150C64(uint32 entity, sint32 type)
     FUNCTION_MARKER(0x80150C64u, "INIT.OVL");
     sub_8014C94C(r_s16(entity + 2u), 0u);
     w_u8(entity + 34u, 3u);
-    sub_80032784((sint32)entity, (sint32)0x8012C8B0u, 0, 0);
+    TargetInitGobj((sint32)entity, (sint32)0x8012C8B0u, 0, 0);
     flags = r_u8(entity);
     w_u32(entity + 16u, 0u);
     w_u8(entity, flags & 0x37u);
@@ -258,10 +258,10 @@ void sub_8014FA84(uint32 entity, sint32 type)
         case 88:
             model = r_u32(entity + 8u);
             w_u8(model + 8u, r_u8(model + 8u) | 8u);
-            sub_80032784((sint32)entity, (sint32)0x8012C8B0u, 0, 0);
+            TargetInitGobj((sint32)entity, (sint32)0x8012C8B0u, 0, 0);
             return;
         case 100:
-            sub_80032784((sint32)entity, (sint32)0x8012C8B0u, 0, 0);
+            TargetInitGobj((sint32)entity, (sint32)0x8012C8B0u, 0, 0);
             if (r_u32(entity + 12u) == 0u)
             {
                 model = r_u32(entity + 8u);
@@ -276,7 +276,7 @@ void sub_8014FA84(uint32 entity, sint32 type)
             return;
         case 108:
             sf_draft_call(0x8014E804u, 4u, (uint32[]){entity, 386u, 3783u, 389u});
-            sub_80032784((sint32)entity, (sint32)0x8012C8B0u, 0, 0);
+            TargetInitGobj((sint32)entity, (sint32)0x8012C8B0u, 0, 0);
             model = r_u32(entity + 8u);
             w_u8(model + 10u, r_u8(model + 10u) | 0x20u);
             node = r_u32(r_u32(entity + 8u) + 16u);
@@ -345,7 +345,7 @@ void sub_8014F818(uint32 entity, sint32 type)
     secondary_flags = r_u8(entity + 32u);
     w_u8(entity + 32u, flags != 0u ? secondary_flags | 0x80u : secondary_flags & 0x7Fu);
     if (type != 86)
-        sub_80032784((sint32)entity, (sint32)0x8012C8B0u, 0, 0);
+        TargetInitGobj((sint32)entity, (sint32)0x8012C8B0u, 0, 0);
     else
     {
         if (r_s16(SF_ADDR_gSysInfo) != 6)
@@ -609,7 +609,7 @@ void sub_8002EB38(uint32 event_address)
         case 5:
             w_u8(entity, r_u8(entity) & 0xBFu);
             if ((r_u32(entity) & 0x88u) == 0x80u && type == 44)
-                sub_8002E344(entity);
+                ObjectFireOff(entity);
             sub_80073DF8((sint32)entity);
             sf_CobjRemoveCollisionBoxGobj((sint32)entity);
             return;
@@ -617,7 +617,7 @@ void sub_8002EB38(uint32 event_address)
             w_u8(entity, r_u8(entity) | 0x40u);
             if ((r_u32(entity) & 0x88u) == 0x80u && type == 44)
             {
-                sub_8002E230(entity);
+                ObjectFireOn(entity);
                 identity = r_s16(entity + 2u);
                 sub_80015364(10u, 4u, identity, identity, 0, 0, 0, 0);
             }
@@ -672,7 +672,7 @@ void sub_8002EB38(uint32 event_address)
                     sint32 scale = r_s32(state + 36u);
                     sub_8006C0BC(0, 1u, (sint32)entity, sf_draft_guest_address(&left), sf_draft_guest_address(&right));
                     left = (sint16)((sint32)((uint32)(sint32)left * (uint32)(scale >> 9)) >> 7);
-                    sub_8006C0E8(0, 1u, (uint32)(sint32)left, (uint32)(sint32)right);
+                    SysPlaySongVolPanPitch(0, 1u, (uint32)(sint32)left, (uint32)(sint32)right);
                 }
                 if (r_u8(0x80116B70u) != 0u)
                 {
@@ -710,14 +710,14 @@ void sub_8002EB38(uint32 event_address)
                     }
                     sub_80048A70((sint32)entity);
                     w_u8(entity, r_u8(entity) & 0xF7u);
-                    sub_8002E230(entity);
-                    sub_8002EAF8(entity);
+                    ObjectFireOn(entity);
+                    ObjectUprightFrameMatrix(entity);
                     parent_identity = r_s16(replacement + 2u);
                     identity = r_s16(entity + 2u);
                     if (parent_identity != identity)
-                        sub_8002EAF8(replacement);
+                        ObjectUprightFrameMatrix(replacement);
                     if (parent != 0u)
-                        sub_8002EAF8(parent);
+                        ObjectUprightFrameMatrix(parent);
                     finished = 1;
                 }
             }
@@ -804,7 +804,7 @@ void sub_8002EB38(uint32 event_address)
     }
 }
 
-void sub_8002AFF0(uint32 event_address)
+void ObjectFireDispatch(uint32 event_address)
 {
     uint32 table, owner, entity, kind, node, flags, position[3], magnitude, mode;
     sint32 identity, type;
@@ -826,7 +826,7 @@ void sub_8002AFF0(uint32 event_address)
             if (type == 48 || type == 37 || type == 39 || type == 90)
             {
                 sf_ParticleFireHide(r_s16(entity + 2u));
-                sub_8002AFB4((sint32)entity);
+                ObjectSmallFireSndStop((sint32)entity);
             }
             return;
         case 6:
@@ -851,7 +851,7 @@ void sub_8002AFF0(uint32 event_address)
             else
                 return;
             sub_8004FD20(r_s16(entity + 2u), sf_draft_guest_address(position), (sint32)magnitude, (sint32)mode);
-            sub_8002AF78((sint32)entity);
+            ObjectSmallFireSndStart((sint32)entity);
             return;
         case 26:
             if (r_s16(r_u32(r_u32(SF_ADDR_gObjPlayer) + 24u) + 8u) > 0 && r_u8(0x801169C0u) == 0u)
@@ -1273,7 +1273,7 @@ uint32 sub_800686F4(uint32 value)
     return previous;
 }
 
-uint32 sub_8006D6E0(uint32 first, uint32 second)
+uint32 SysSoundQueueExciteSong(uint32 first, uint32 second)
 {
     uint32 timestamp;
     FUNCTION_MARKER(0x8006D6E0u, "SCUS_942.40");
@@ -1533,7 +1533,7 @@ sint32 sub_8014E0CC(sint32 phase)
     sub_8001745C(0u);
     sub_8001746C(0u);
     sub_8001747C(0u);
-    sub_80029E70();
+    ObjectResetCallbacksAndSounds();
     sub_80046A54(0u);
     sub_80046A64(0u);
     level = r_s16(SF_ADDR_gSysInfo);
@@ -1573,7 +1573,7 @@ void sf_PlayerReinit(void)
     sf_PlayerCASInit((sint32)r_u32(SF_ADDR_gObjPlayer), 1);
     sub_80045E24((sint32)r_u32(SF_ADDR_gObjPlayer), 1, 1);
     sub_80045C04((sint32)r_u32(SF_ADDR_gObjPlayer));
-    sub_80040294();
+    InterfaceRefreshWeaponIcon();
     if (r_u8(0x80116AF0u) == 0u)
         sub_80092590();
 }
@@ -1672,7 +1672,7 @@ sint32 sub_801537AC(void)
     return sub_80015364(17u, 0u, 65534, 65534, 0, 0, 0, 0);
 }
 
-sint32 sub_8007E6A8(void)
+sint32 AnimateDeactivateAllSlots(void)
 {
     sint32 offset;
     FUNCTION_MARKER(0x8007E6A8u, "SCUS_942.40.DEP");
@@ -1949,7 +1949,7 @@ sint32 sub_8014FD78(uint32 record, sint32 kind)
             break;
     }
     if (kind != 111)
-        return sub_80032784((sint32)record, (sint32)0x8012C8B0u, 0, 0u);
+        return TargetInitGobj((sint32)record, (sint32)0x8012C8B0u, 0, 0u);
     parameter = r_u32(record + 24u);
     w_u16(parameter + 6u, 0x7FFFu);
     w_u16(parameter + 8u, 0x7FFFu);

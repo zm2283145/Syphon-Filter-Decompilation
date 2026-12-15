@@ -33,7 +33,7 @@ Load-delay nop (orchestrator ruling 2026-12-13): SF_LOAD_DELAY() outside the gra
 load_delay_asm and "load_delay_sites" (one retail address per use; each must be a nop when the retail executable is present).
 
 Pane extent (owner approval 2026-12-15): gte_lzc_asm permits one existing SF_GTE_LZC invocation at
-0x80052460 in sub_80052448 only. It is counted as forced C and has no effect on the grandfather list.
+0x80052460 in ParticleRangeMask only. It is counted as forced C and has no effect on the grandfather list.
 
 Usage: python tools/audit_forced_matches.py [--list]
 """
@@ -172,7 +172,7 @@ def check_pane_lzc(row, variants, scope):
     """Only the forced US pane extent helper may use this one four-instruction GTE site."""
     name = row['name']
     required = {'asm_barrier', 'register_hint', 'spelled_arithmetic', 'gte_lzc_asm'}
-    if (scope != 'MAIN' or name != 'sub_80052448' or row.get('address') != '0x80052448'
+    if (scope != 'MAIN' or name != 'ParticleRangeMask' or row.get('address') != '0x80052448'
             or row.get('size') != 56 or row.get('gte_lzc_range') != ['0x80052460', '0x80052470']
             or row.get('target_sha256') != '7e00c4388b182f20bd3651d33e56d9c36b62eb1d4b3dcde74f6ae07add4a27e2'
             or not isinstance(row.get('forced_match'), list)

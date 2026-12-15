@@ -16,7 +16,7 @@ void TitleShutdown(void)
 {
     sub_801486A8();
     SysStatePop();
-    sub_800CA750();
+    EGSDisplayFadeClear();
 }
 
 void TitleEnterMode8(sint32 enable)
@@ -157,8 +157,8 @@ void TitleWriteSaveSlot(int32_t confirmed)
     extern struct TitleSummary sf_title_slot_records_8014B470;
     extern char sf_title_save_name_80146D10[];
     extern char sf_title_text_80146D04[];
-    extern void sub_80092FF8(void);
-    extern void sub_800932AC(uint32_t **block, uint32_t *size, uint32_t *word);
+    extern void SaveBuildMemoryCardBlock(void);
+    extern void SaveGetMemoryCardBlock(uint32_t **block, uint32_t *size, uint32_t *word);
     extern int32_t sf_title_MemCardSync(int32_t mode, int32_t *command, int32_t *result);
     extern int32_t sf_title_MemCardWriteFile(int32_t channel, char *name, uint8_t *data, int32_t offset, int32_t bytes);
     extern void TitleQueueMode10(void);
@@ -169,8 +169,8 @@ void TitleWriteSaveSlot(int32_t confirmed)
     int32_t offset, slot;
 
     if (confirmed) {
-        sub_80092FF8();
-        sub_800932AC(&data, &bytes, &ticks);
+        SaveBuildMemoryCardBlock();
+        SaveGetMemoryCardBlock(&data, &bytes, &ticks);
         offset = bytes * sf_title_slot_8014A808 + 640;
         sf_title_MemCardSync(0, 0, 0);
         if (!sf_title_MemCardWriteFile(0, sf_title_save_name_80146D10, (uint8_t *)data, offset, bytes))

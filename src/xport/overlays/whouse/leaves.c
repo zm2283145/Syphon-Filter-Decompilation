@@ -30,7 +30,7 @@ uint8 *sf_WhouseSelectData(sint32 object, sint16 code)
 void sf_WhouseStartGenerators(void)
 {
     sub_8006BC98(0, 7, 0, 0);
-    sub_8006D6E0(0, 0x18);
+    SysSoundQueueExciteSong(0, 0x18);
 }
 
 /* Authored name; no prototype MAP counterpart. */
@@ -67,7 +67,7 @@ sint32 sf_WhouseObjectiveFlag4(void)
         sub_8006C620(0x84, 0, 1);
         return 1;
     }
-    sub_80017BB0();
+    LevelReportMissionFailed();
     return 0;
 }
 
@@ -82,7 +82,7 @@ sint32 sf_WhouseObjectiveFlags5(void)
             }
         }
     }
-    sub_80017BB0();
+    LevelReportMissionFailed();
     return 0;
 }
 

@@ -147,8 +147,8 @@ static __inline uint32 sf_park2_b4_call8(uint32 target, uint32 argc, uint32 a, u
 #ifdef SF_PS1_MATCHING
 extern void sub_8006C620(sint32 object, sint32 a, sint32 b);
 extern void sub_8006C7CC(void);
-extern void sub_8006CB74(void *data, uint8 *boss);
-extern void sub_80017ED8(sint32 a, sint32 b);
+extern void SoundPlayRandomXAFromTable(void *data, uint8 *boss);
+extern void LevelObjectiveAdd(sint32 a, sint32 b);
 extern void sub_80017698(sint32 a);
 #else
 uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
@@ -171,11 +171,11 @@ static __inline uint32 sf_park2_b5_call8(uint32 target, uint32 argc, uint32 a, u
 #ifndef sub_8006C7CC
 #define sub_8006C7CC() ((void)sf_park2_b5_call8(0x8006C7CCu, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u))
 #endif
-#ifndef sub_8006CB74
-#define sub_8006CB74(data, boss) ((void)sf_park2_b5_call8(0x8006CB74u, 2u, (uint32)(uintptr_t)(data), (uint32)(uintptr_t)(boss), 0u, 0u, 0u, 0u, 0u, 0u))
+#ifndef SoundPlayRandomXAFromTable
+#define SoundPlayRandomXAFromTable(data, boss) ((void)sf_park2_b5_call8(0x8006CB74u, 2u, (uint32)(uintptr_t)(data), (uint32)(uintptr_t)(boss), 0u, 0u, 0u, 0u, 0u, 0u))
 #endif
-#ifndef sub_80017ED8
-#define sub_80017ED8(a, b) ((void)sf_park2_b5_call8(0x80017ED8u, 2u, (uint32)(a), (uint32)(b), 0u, 0u, 0u, 0u, 0u, 0u))
+#ifndef LevelObjectiveAdd
+#define LevelObjectiveAdd(a, b) ((void)sf_park2_b5_call8(0x80017ED8u, 2u, (uint32)(a), (uint32)(b), 0u, 0u, 0u, 0u, 0u, 0u))
 #endif
 #ifndef sub_80017698
 #define sub_80017698(a) ((void)sf_park2_b5_call8(0x80017698u, 1u, (uint32)(a), 0u, 0u, 0u, 0u, 0u, 0u, 0u))

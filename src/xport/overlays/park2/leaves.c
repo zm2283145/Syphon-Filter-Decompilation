@@ -86,12 +86,12 @@ void sf_Park2ObjectTrigger(sint16 id)
         return;
     if (!sf_park2_byte_80116B24 && (uint8)SysSoundIsXAPlaying())
         sub_8006C7CC();
-    sub_8006CB74(sf_park2_data_80148DB8, sf_park2_boss);
+    SoundPlayRandomXAFromTable(sf_park2_data_80148DB8, sf_park2_boss);
     if (sf_park2_byte_80116B24)
         return;
     if (gObjectives) {
         if (!(*(sint32 *)(gObjectives + 0x18) & 1))
-            sub_80017ED8(0, -1);
+            LevelObjectiveAdd(0, -1);
         *(sint32 *)(gObjectives + 0x10) |= 1;
     }
     sub_80017698(0);

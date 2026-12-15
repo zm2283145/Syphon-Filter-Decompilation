@@ -18,13 +18,13 @@ int16_t * CASGetAnimSequence(uint8_t * obj, int32_t action, int32_t variant)
 
 
 /* SF1 unit: demo_map_matches part 158 of 270 */
-/* US 0x8002833C. CAS sequence eligibility, called by sub_80029048.
+/* US 0x8002833C. CAS sequence eligibility, called by CASStartSequence.
  * The November routine at 0x80029794 is unnamed in the MAP. See
  * func_80029794 in MrSapps/UnfilteredSyphon 8950f27, src/main/cas.c.
  * A completed slot blocks lookup. The sequence's block mask applies
  * only when at least one bit of its required mask is present. */
 #ifdef SF_PS1_MATCHING
-uint8_t sub_8002833C(void *context, void *setArg, const uint8_t *req, int32_t sub)
+uint8_t CASSequenceCanStart(void *context, void *setArg, const uint8_t *req, int32_t sub)
 {
     typedef struct { int32_t current; int32_t action[3]; int32_t state[3]; } Slots;
     typedef struct { int32_t pad00[2]; Slots slots; } Queue;
@@ -46,9 +46,9 @@ uint8_t sub_8002833C(void *context, void *setArg, const uint8_t *req, int32_t su
 }
 #endif
 
-/* 0x800283E0: sub_800283E0 (prototype counterpart func_80029838 (cas.c), unnamed in both MAPs). CAS rule gate: returns 1 when the queue's current slot is already in state 2; otherwise returns 0 when the rule's state mask excludes the requested state, when the rule forbids every flag (-1) and any CAS flag is set, when a required flag is missing, or when a forbidden flag is set, and 1 otherwise. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x800283E0: CASRuleCheckFlags (prototype counterpart func_80029838 (cas.c), unnamed in both MAPs). CAS rule gate: returns 1 when the queue's current slot is already in state 2; otherwise returns 0 when the rule's state mask excludes the requested state, when the rule forbids every flag (-1) and any CAS flag is set, when a required flag is missing, or when a forbidden flag is set, and 1 otherwise. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-uint8_t sub_800283E0(uint8_t *gobj, uint8_t *rule, uint8_t *req)
+uint8_t CASRuleCheckFlags(uint8_t *gobj, uint8_t *rule, uint8_t *req)
 {
     typedef struct SfCrSlots { int32_t current; int32_t action[3]; int32_t state[3]; } SfCrSlots;
     typedef struct SfCrQueue { int32_t pad00[2]; SfCrSlots slots; } SfCrQueue;
@@ -155,8 +155,8 @@ void sub_800284C8(void *object, void *set, uint8_t *request, int32_t sub)
 
 
 /* SF1 unit: claude_main_r3 part 15 of 35 */
-/* 0x80028720: sub_80028720 (retail inventory name). Clears the two mask words of the entry clear and sets those of entry set (32-byte table) in an object state. Match-main round 3, reconstructed from the US retail executable. */
-void sub_80028720(uint8_t *obj, int32_t clear, int32_t set)
+/* 0x80028720: CASSwapActionFlags (retail inventory name). Clears the two mask words of the entry clear and sets those of entry set (32-byte table) in an object state. Match-main round 3, reconstructed from the US retail executable. */
+void CASSwapActionFlags(uint8_t *obj, int32_t clear, int32_t set)
 {
     typedef struct SfMkEntry {
         uint32_t pad00;
@@ -190,9 +190,9 @@ void sub_80028720(uint8_t *obj, int32_t clear, int32_t set)
 
 
 /* SF1 unit: demo_map_matches part 101 of 270 */
-/* 0x800287AC: sub_800287AC (authored name; counterpart is an unnamed static CAS helper in the prototype). Selects the CAS sequence for a request: among the set's sequences whose sub-index bit is enabled in the runtime CAS mask, whose action matches the request (or is unrestricted) and which are not empty placeholders, returns the sub-index of the lowest priority value (later entries win ties), or 0 when none qualifies. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x800287AC: CASSelectSequence (authored name; counterpart is an unnamed static CAS helper in the prototype). Selects the CAS sequence for a request: among the set's sequences whose sub-index bit is enabled in the runtime CAS mask, whose action matches the request (or is unrestricted) and which are not empty placeholders, returns the sub-index of the lowest priority value (later entries win ties), or 0 when none qualifies. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_800287AC(uint8_t *runtime, uint8_t *set, uint8_t *request)
+int32_t CASSelectSequence(uint8_t *runtime, uint8_t *set, uint8_t *request)
 {
     typedef struct SfCasSequence {
         int16_t action_00;
@@ -528,9 +528,9 @@ void CASRequestDelay(int16_t id, uint32_t time)
 
 
 /* SF1 unit: demo_map_matches part 175 of 270 */
-/* 0x80029048: sub_80029048 (prototype counterpart func_8002A4A0 (cas.c, static), unnamed in both MAPs). CAS sequence start: looks up the requested animation sequence, applies its active/mode bytes, and for an empty sequence requests its follow-on action and queues a deferred start record; otherwise, once the action table and sub_8002833C allow it (and the object has an animation or is the player), walks the base, upper (0x4000) and lower (0x8000) layers, stopping a mismatched hierarchical animation, starting the new one with a 20-frame blend, carrying the other layer's animation across, claiming a free event slot for done events, and installing sub_80027E50 as the layer's event handler with the combined event mask; finally re-animates and refreshes the hierarchy when bit 0x10 of the animation flags asks for it. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80029048: CASStartSequence (prototype counterpart func_8002A4A0 (cas.c, static), unnamed in both MAPs). CAS sequence start: looks up the requested animation sequence, applies its active/mode bytes, and for an empty sequence requests its follow-on action and queues a deferred start record; otherwise, once the action table and CASSequenceCanStart allow it (and the object has an animation or is the player), walks the base, upper (0x4000) and lower (0x8000) layers, stopping a mismatched hierarchical animation, starting the new one with a 20-frame blend, carrying the other layer's animation across, claiming a free event slot for done events, and installing CASAnimEventCB as the layer's event handler with the combined event mask; finally re-animates and refreshes the hierarchy when bit 0x10 of the animation flags asks for it. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_80029048(void *rtArg, void *set, uint8_t *req, int32_t sub)
+void CASStartSequence(void *rtArg, void *set, uint8_t *req, int32_t sub)
 {
     typedef struct { uint8_t pad00[4]; uint8_t needFlags2; uint8_t blockFlags2; uint8_t actions[3]; int8_t frames[3]; uint8_t pad0C; uint8_t active; uint8_t mode; uint8_t nextAction; void *onStart; uint8_t startMsg; } SfCsSeq;
     typedef struct { int32_t id; int32_t action; uint8_t req0; uint8_t mode; uint8_t pad0A[2]; int32_t sub; void *set; } SfCsEvt;
@@ -545,14 +545,14 @@ void sub_80029048(void *rtArg, void *set, uint8_t *req, int32_t sub)
     extern int32_t sfCsPlayer __asm__("gPlayerOffset");
     extern SfCsSeq *sfCsSequence(void *, int32_t, int32_t) __asm__("CASGetAnimSequence");
     extern void sfCsRequest(int32_t, int32_t) __asm__("CASRequestAction");
-    extern uint8_t sfCsPrepare(SfCsRt *, void *, uint8_t *, int32_t) __asm__("sub_8002833C");
-    extern void sfCsEvents(SfCsRt *, int32_t, int32_t) __asm__("sub_80028720");
+    extern uint8_t sfCsPrepare(SfCsRt *, void *, uint8_t *, int32_t) __asm__("CASSequenceCanStart");
+    extern void sfCsEvents(SfCsRt *, int32_t, int32_t) __asm__("CASSwapActionFlags");
     extern SfCsHa *sfCsGetHa(SfCsAnim *, int32_t) __asm__("EGSDisplayGetHAWithType");
     extern void sfCsHaStop(SfCsAnim *, int32_t) __asm__("EGSDisplayHAStop");
     extern void sfCsHaStart(SfCsAnim *, int32_t, int32_t, int32_t, int32_t) __asm__("EGSDisplayHAStart3");
     extern void sfCsAnimate(SfCsAnim *) __asm__("EGSDisplayAnimateHMD");
     extern void sfCsHierarchy(void *) __asm__("EGSFrameUpdateHierarchy");
-    extern void sfCsCallback(void) __asm__("sub_80027E50");
+    extern void sfCsCallback(void) __asm__("CASAnimEventCB");
 #define rt ((SfCsRt *)rtArg)
     uint8_t r[2];
     int16_t idx;
@@ -822,10 +822,10 @@ void SfCASNotify_80029924(void *rtArg, void *list)
     typedef struct SfCqRt { int16_t pad00; int16_t id; uint8_t pad04[12]; SfCqCas *cas; } SfCqRt;
     typedef struct SfCqList { uint8_t count; uint8_t pad01[3]; int32_t *items; } SfCqList;
     extern uint8_t sfCqPending[] __asm__("SfByte_80119440");
-    extern int32_t sfCqSelect(SfCqRt *, SfCqSet *, uint8_t *) __asm__("sub_800287AC");
+    extern int32_t sfCqSelect(SfCqRt *, SfCqSet *, uint8_t *) __asm__("CASSelectSequence");
     extern SfCqSeq *sfCqSequence(SfCqSet *, int32_t, int32_t) __asm__("CASGetAnimSequence");
-    extern uint8_t sfCqReady(SfCqRt *, SfCqSet *, uint8_t *) __asm__("sub_800283E0");
-    extern void sfCqStop(SfCqRt *, SfCqSet *, uint8_t *, int32_t) __asm__("sub_80029048");
+    extern uint8_t sfCqReady(SfCqRt *, SfCqSet *, uint8_t *) __asm__("CASRuleCheckFlags");
+    extern void sfCqStop(SfCqRt *, SfCqSet *, uint8_t *, int32_t) __asm__("CASStartSequence");
     extern void sfCqStart(SfCqRt *, SfCqSet *, uint8_t *, int32_t) __asm__("sub_800284C8");
     extern void sfCqPost(uint8_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t) __asm__("SysPostMessage");
     SfCqRt *rt = rtArg;
@@ -974,8 +974,8 @@ void ObjectTextureAnimationsHack(void)
 
 
 /* SF1 unit: claude_main_r3 part 11 of 35 */
-/* 0x80029E70: sub_80029E70 (retail inventory name). Clears the six object callbacks, sets SfByte_80116B70, clears SfWord_80116640 and initialises the three object sound blocks (0x8010B694, D_8010B6D4, D_8010B714). Match-main round 3, reconstructed from the US retail executable. */
-void sub_80029E70(void)
+/* 0x80029E70: ObjectResetCallbacksAndSounds (retail inventory name). Clears the six object callbacks, sets SfByte_80116B70, clears SfWord_80116640 and initialises the three object sound blocks (0x8010B694, D_8010B6D4, D_8010B714). Match-main round 3, reconstructed from the US retail executable. */
+void ObjectResetCallbacksAndSounds(void)
 {
     extern uint8_t SfByte_80116B70;
     extern int32_t SfWord_80116640;
@@ -1026,10 +1026,10 @@ uint32_t SfObjectStopSong(uint32_t kind, uint8_t *gobj)
 
 
 /* SF1 unit: claude_main_r1 part 18 of 29 */
-/* 0x80029F74: sub_80029F74 (retail inventory name). Stores two parameters in a 12-slot timer record, appends the object id when a slot is free and queues sub_8002A0A4 for the next tick. Match-main round 2, reconstructed from the US retail executable. */
-void sub_80029F74(uint8_t *timer, int32_t a, int32_t b, uint8_t *obj)
+/* 0x80029F74: ObjectAmbientSndAdd (retail inventory name). Stores two parameters in a 12-slot timer record, appends the object id when a slot is free and queues ObjectAmbientSndTick for the next tick. Match-main round 2, reconstructed from the US retail executable. */
+void ObjectAmbientSndAdd(uint8_t *timer, int32_t a, int32_t b, uint8_t *obj)
 {
-    extern void sub_8002A0A4(void);
+    extern void ObjectAmbientSndTick(void);
     extern void SysExeTickQueueTimer(void *callback, int32_t ticks, int32_t data);
     int32_t n = *(int32_t *)(timer + 4);
 
@@ -1038,15 +1038,15 @@ void sub_80029F74(uint8_t *timer, int32_t a, int32_t b, uint8_t *obj)
     if (n != 12) {
         *(int32_t *)(timer + 8 + n * 4) = *(int16_t *)(obj + 2);
         (*(int32_t *)(timer + 4))++;
-        SysExeTickQueueTimer((void *)(uintptr_t)sub_8002A0A4, 1, (int32_t)(uintptr_t)timer);
+        SysExeTickQueueTimer((void *)(uintptr_t)ObjectAmbientSndTick, 1, (int32_t)(uintptr_t)timer);
     }
 }
 
 
 /* SF1 unit: demo_map_matches part 81 of 270 */
-/* 0x80029FD4: sub_80029FD4 (authored name; counterpart unnamed in both MAPs). Removes an object's entry from a tick-timer record (the counterpart of sub_80029F74): finds the entry, shifts the rest down, decrements the count and stops the object's song through SfObjectStopSong when its song bits are set. Reconstructed from the US retail executable. */
+/* 0x80029FD4: ObjectAmbientSndRemove (authored name; counterpart unnamed in both MAPs). Removes an object's entry from a tick-timer record (the counterpart of ObjectAmbientSndAdd): finds the entry, shifts the rest down, decrements the count and stops the object's song through SfObjectStopSong when its song bits are set. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-void sub_80029FD4(uint8_t *timer, int32_t a, int32_t b, uint8_t *obj)
+void ObjectAmbientSndRemove(uint8_t *timer, int32_t a, int32_t b, uint8_t *obj)
 {
     extern uint32_t SfObjectStopSong(uint32_t kind, uint8_t *gobj);
     int32_t n;
@@ -1080,7 +1080,7 @@ void sub_80029FD4(uint8_t *timer, int32_t a, int32_t b, uint8_t *obj)
  * are authored views; no independent Data credit. Reconstructed from US retail
  * with the existing project's native draft as orientation. Native unchanged. */
 #ifdef SF_PS1_MATCHING
-void sub_8002A0A4(void *record)
+void ObjectAmbientSndTick(void *record)
 {
     typedef struct SfAmbVec { int32_t x,y,z,pad; } SfAmbVec;
     typedef struct SfAmbObject { uint8_t flags,flags01; uint8_t opaque02[10]; SfAmbVec *position; } SfAmbObject;
@@ -1110,7 +1110,7 @@ void sub_8002A0A4(void *record)
             if((object->flags&64) && distance<960 && !(object->flags01&127)) sfAmbStart(timer->channel,timer->song,object);
             if(distance>960 && (object->flags01&127)) sfAmbStop(timer->channel,object);
         }
-        sfAmbQueue(sub_8002A0A4,5,timer);
+        sfAmbQueue(ObjectAmbientSndTick,5,timer);
     }
 }
 #endif

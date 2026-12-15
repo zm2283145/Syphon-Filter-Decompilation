@@ -250,21 +250,21 @@ def build(stub_activation=False, stub_default_mode=False, prototype=False,
         numeric_traps = True
     if stub_activation:
         stub_default_mode = True
-    stubbed = ({'CameraActivate'} if stub_activation else set()) | ({'GameCameraSetModeDefault'} if stub_default_mode else set()) | ({'sub_8001C838'} if stub_finish_mode else set())
+    stubbed = ({'CameraActivate'} if stub_activation else set()) | ({'GameCameraSetModeDefault'} if stub_default_mode else set()) | ({'GameCameraRequestJoystickMode'} if stub_finish_mode else set())
     stubbed |= set(matrix_profile['stubbed'])
     if stub_move_leaves:
-        stubbed |= {'sub_80018CFC', 'sub_80018D68', 'sub_80018C6C'}
+        stubbed |= {'CameraMoveReadValue', 'CameraMoveWriteValue', 'sub_80018C6C'}
     if stub_frame_copy:
-        stubbed.add('sub_80019A3C')
+        stubbed.add('CameraUpdatePositionState')
         stub_frame_sdk = True
     if stub_frame_sdk:
-        stubbed |= {'EGSFrameGetOrientation', 'sub_80019B94'}
+        stubbed |= {'EGSFrameGetOrientation', 'CameraTransformPointLevel'}
     if stub_transform_point or stub_frame_sdk:
         stubbed.add('EGSFrameTransformPoint')
     if stub_setter_math:
-        stubbed |= {'sub_80019630', 'sub_800196AC', 'EGSGeometryFIX_VectorGetAngleFromXZPlane', 'EGSGeometry_VectorGetXZAngleFromZAxis'}
+        stubbed |= {'CameraWrapAngle', 'CameraUnwrapAngleNear', 'EGSGeometryFIX_VectorGetAngleFromXZPlane', 'EGSGeometry_VectorGetXZAngleFromZAxis'}
     if stub_orientation_setters:
-        stubbed |= {'sub_8001902C', 'sub_800191F0', 'sub_800193EC'}
+        stubbed |= {'CameraMoveSetVectorClamped', 'CameraMoveSetAngleClamped', 'CameraMoveSetAngleFromDirection'}
     if stub_frame_positions:
         stubbed |= {'EGSFrameGetPosition','EGSFrameSetPosition'}
     if stub_axes_rotation:

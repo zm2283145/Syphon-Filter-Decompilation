@@ -1,7 +1,7 @@
 #include "symbol_addresses.h"
 #include "game_draft.h"
 #include <stdlib.h>
-uint32 sub_800C9714();
+uint32 EGSDisplayFlashlightOffInterrupt();
 
 __declspec(noreturn) sint32 sf_draft_missing_callback_i32(uint32 target);
 __declspec(noreturn) void sf_draft_missing_callback_void(uint32 target);
@@ -38,7 +38,7 @@ sint32 sf_GsSetFlatLight(sint32 light, uint32 descriptor);
 sint32 sf_GsSetLightMode(sint32 mode);
 void sf_GsSetFogParam(uint32 descriptor);
 
-uint32 sub_800C973C(uint32 a1, sint32 a2)
+uint32 EGSDisplaySort(uint32 a1, sint32 a2)
 {
     FUNCTION_MARKER(0x800C973Cu, "SCUS_942.40");
 
@@ -441,7 +441,7 @@ uint32 sub_800C973C(uint32 a1, sint32 a2)
                     }
                     sub_800D1910((16 * *((uint8 *)v30 + 224)), (16 * *((uint8 *)v30 + 225)), (16 * *((uint8 *)v30 + 226)));
                     if ((*((_WORD *)v30 + 3) & 1) != 0)
-                        sub_800C84F4(sf_draft_guest_address(&SF_DRAFT_PTR(uint32, 0x8012D698u)[v29]), v123);
+                        iEGSDisplaySort(sf_draft_guest_address(&SF_DRAFT_PTR(uint32, 0x8012D698u)[v29]), v123);
                 }
             }
             --v28;
@@ -462,14 +462,14 @@ uint32 sub_800C973C(uint32 a1, sint32 a2)
             v70 = *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3600)) + 36));
             v69 = SF_DRAFT_PTR(int, r_u32(SF_DRAFT_GP + 3600u));
         }
-        sub_800C9140(v69[7], v70, v69[5], 0, (sint32)sf_draft_guest_address(v65), 0);
+        EGSDisplaySortFogScrim(v69[7], v70, v69[5], 0, (sint32)sf_draft_guest_address(v65), 0);
         v71 = *SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3600));
         if (*SF_DRAFT_PTR(_DWORD, (v71 + 44)) && *SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 2036)))
         {
             *SF_DRAFT_PTR(_BYTE, (SF_DRAFT_GP + 2036)) = 0;
             if (!v68 || (v72 = *SF_DRAFT_PTR(_DWORD, (v71 + 48))) == 0)
                 v72 = *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 3600)) + 44));
-            sub_800C9140(r_u32(r_u32(SF_DRAFT_GP + 3600u) + 32u), v72, 4, 2047, (sint32)(0x8013D560u + 20u * (uint32)r_s16(SF_DRAFT_GP + 0x7FAu)), 1);
+            EGSDisplaySortFogScrim(r_u32(r_u32(SF_DRAFT_GP + 3600u) + 32u), v72, 4, 2047, (sint32)(0x8013D560u + 20u * (uint32)r_s16(SF_DRAFT_GP + 0x7FAu)), 1);
             sf_EGSDisplayFlashlightInit(0x80135DB8u);
             sf_EGSDisplayFlashlightFrame(0x80135DB8u, (SF_DRAFT_PTR(uint32, 0x8012D698u)[0]), 0);
             v74 = sf_rand();
@@ -939,13 +939,13 @@ uint32 sub_80086EA0(uint32 a1, uint32 a2)
                         *v13 = (v9);
                         if (v16 == 37)
                         {
-                            v8 += sub_8008798C(sf_draft_guest_address(++i), v6);
+                            v8 += TextGetButtonIconGlyph(sf_draft_guest_address(++i), v6);
                             if (*i == 108 || (unsigned int)(uint8)*i - 114 < 2)
                                 ++i;
                         }
                         else
                         {
-                            v8 += (uint8)sub_800876F0(v16, v6, *SF_DRAFT_PTR(uint8, v4 + 20) >> 7);
+                            v8 += (uint8)TextGetGlyphIndex(v16, v6, *SF_DRAFT_PTR(uint8, v4 + 20) >> 7);
                         }
                         ++v3;
                         v13 += 22;
@@ -998,7 +998,7 @@ uint32 sub_80086EA0(uint32 a1, uint32 a2)
             *SF_DRAFT_PTR(_WORD, (v4 + 12)) = v18;
         } while ((uint16)v18 < v3);
     }
-    sub_800835C8(v4);
+    TextAlignStringLines(v4);
     *SF_DRAFT_PTR(_BYTE, (v4 + 21)) = v5;
     return (v5 << 8) | v22;
 }
@@ -1078,7 +1078,7 @@ uint32 sub_80086018(uint32 a1)
     if (result)
     {
         sub_80086050(sf_draft_guest_address(result));
-        return sub_800834D8();
+        return TextExpirePersistentStrings();
     }
     return sf_draft_guest_address(result);
 }

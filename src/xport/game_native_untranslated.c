@@ -4,8 +4,8 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-void sub_80017890(void);
-sint32 sub_80017844(void);
+void LevelShowFailureAndRestart(void);
+sint32 LevelRequestRestart(void);
 uint32 sf_InterfaceDeleteBomb(void);
 uint32 sf_TextSetWindowJustification(uint8 window, sint32 mode);
 uint32 sub_800861AC(uint16 item, uint8 enabled);
@@ -148,7 +148,7 @@ sint32 sub_80017778(void)
     return sub_80016184(3);
 }
 
-sint32 sub_8001625C(void)
+sint32 SysResetLetterBox(void)
 {
     sint32 result;
     FUNCTION_MARKER(0x8001625Cu, "SCUS_942.40");
@@ -237,13 +237,13 @@ sint32 sub_80015CF0(uint32 a1, sint32 a2, sint32 a3)
     abort();
 }
 
-uint32 sub_80015DC8(void)
+uint32 SysMovieTransitionTick(void)
 {
-    fprintf(stderr, "Untranslated native boundary sub_80015DC8 (SCUS_942.40)\n");
+    fprintf(stderr, "Untranslated native boundary SysMovieTransitionTick (SCUS_942.40)\n");
     abort();
 }
 
-void sub_80016DA0(uint32 entity)
+void GameObjectApplyStartOffset(uint32 entity)
 {
     uint32 body, model, x, y, z;
     sint32 position[3];
@@ -286,14 +286,14 @@ uint32 sub_80017698(void)
     abort();
 }
 
-void sub_80017904(void)
+void LevelFailIfNotEnding(void)
 {
     FUNCTION_MARKER(0x80017904u, "SCUS_942.40");
     if (!r_u8(0x80115CC9u) && !r_u8(0x80115CC8u))
-        sub_80017890();
+        LevelShowFailureAndRestart();
 }
 
-void sub_80017890(void)
+void LevelShowFailureAndRestart(void)
 {
     uint8 active;
     FUNCTION_MARKER(0x80017890u, "SCUS_942.40");
@@ -306,11 +306,11 @@ void sub_80017890(void)
         uint32 length = (uint32)sf_strlen(r_u32(0x801162DCu));
         sub_80017530(r_u32(0x801162DCu), (sint32)((length << 1) + 224u));
     }
-    sub_80017844();
+    LevelRequestRestart();
     sub_80016834((sint32)0x8001793Cu, 0, 0);
 }
 
-sint32 sub_80017844(void)
+sint32 LevelRequestRestart(void)
 {
     uint8 active;
     FUNCTION_MARKER(0x80017844u, "SCUS_942.40");
@@ -320,7 +320,7 @@ sint32 sub_80017844(void)
     w_u8(0x80115CCAu, 1u);
     sf_InterfaceDeleteBomb();
     sub_80044848(0);
-    return sub_800CA780(1u, 8u, (sint32)0x80017778u);
+    return EGSDisplayFadeStart(1u, 8u, (sint32)0x80017778u);
 }
 
 uint32 sub_80017FF0(void)
@@ -365,10 +365,10 @@ sint32 sub_8001CC64(uint8 a1, sint32 a2, uint32 a3, sint32 a4, sint8 a9)
     }
     sf_EGSFrameSetPosition(0x801191C8u, 0, (sint32)a3);
     w_u32(0x801191A0u, 0x801191C8u);
-    result = (uint32)sf_sub_8001C780(4, (sint8)active, (sint32)sf_draft_guest_address(&flag), sf_draft_guest_address(&selected));
+    result = (uint32)sf_GameCameraRequestModeBit(4, (sint8)active, (sint32)sf_draft_guest_address(&flag), sf_draft_guest_address(&selected));
     if ((uint8)result == 1u)
-        sf_sub_8001B584((sint32)selected, active, (sint8)flag);
-    sf_sub_8001C838(4, (sint8)active);
+        sf_GameCameraApplyMode((sint32)selected, active, (sint8)flag);
+    sf_GameCameraRequestJoystickMode(4, (sint8)active);
     return 1;
 }
 
@@ -376,15 +376,15 @@ uint32 sub_8001D1F0(uint8 enabled, uint32 entity, uint32 other, uint8 flag)
 {
     sint32 camera_mode;
     FUNCTION_MARKER(0x8001D1F0u, "SCUS_942.40");
-    if ((uint8)sf_sub_8001C780(11, (sint8)enabled, (sint32)sf_draft_guest_address(&flag), sf_draft_guest_address(&camera_mode)) == 1u)
+    if ((uint8)sf_GameCameraRequestModeBit(11, (sint8)enabled, (sint32)sf_draft_guest_address(&flag), sf_draft_guest_address(&camera_mode)) == 1u)
     {
         if (entity)
             w_u32(0x80119194u, entity);
         if (other)
             w_u32(0x80119198u, other);
-        sf_sub_8001B584(camera_mode, enabled, (sint8)flag);
+        sf_GameCameraApplyMode(camera_mode, enabled, (sint8)flag);
     }
-    return (uint32)sf_sub_8001C838(11, (sint8)enabled);
+    return (uint32)sf_GameCameraRequestJoystickMode(11, (sint8)enabled);
 }
 
 
@@ -465,7 +465,7 @@ void sf_GameCameraShakeStart(uint32 slot, sint32 priority, sint32 type, uint32 p
     }
 }
 
-uint32 sub_80020BC0(uint32 entity)
+uint32 GameCameraFollowPlayerPath(uint32 entity)
 {
     uint32 result, owner, model, camera, body, linked, record, table, offset;
     uint32 auxiliary, vertices = 0u;
@@ -530,7 +530,7 @@ uint32 sub_80020BC0(uint32 entity)
     /* TODO Original fourth words are unwritten; native vector padding is zero */
     start[3] = 0;
     endpoint[3] = 0;
-    sub_800959EC(sf_draft_guest_address(start), sf_draft_guest_address(displacement), sf_draft_guest_address(direction), sf_draft_guest_address(endpoint));
+    GameCamCollide(sf_draft_guest_address(start), sf_draft_guest_address(displacement), sf_draft_guest_address(direction), sf_draft_guest_address(endpoint));
     sf_LevelGetPathInfo(r_s16(entity + 2u), sf_draft_guest_address(&auxiliary), sf_draft_guest_address(&vertices));
     if (vertices)
     {
@@ -572,7 +572,7 @@ uint32 sub_80020BC0(uint32 entity)
     return result;
 }
 
-uint32 sub_80020F48(uint32 source, uint32 follower)
+uint32 GameCameraTrackPathPair(uint32 source, uint32 follower)
 {
     uint32 body, x, y, z;
     sint32 current = 0, previous = 0, count, distance, length, index, product;
@@ -721,9 +721,9 @@ void sub_80024C8C(sint32 a1)
     abort();
 }
 
-sint32 sub_80027094(uint32 a1, uint32 a2, sint32 a3, sint32 a4, uint32 output)
+sint32 WeaponCalcGrenadeArc(uint32 a1, uint32 a2, sint32 a3, sint32 a4, uint32 output)
 {
-    fprintf(stderr, "Untranslated native boundary sub_80027094 (SCUS_942.40)\n");
+    fprintf(stderr, "Untranslated native boundary WeaponCalcGrenadeArc (SCUS_942.40)\n");
     abort();
 }
 
@@ -733,11 +733,11 @@ uint32 sf_ObjectRefMultiSYSPOSTMSG0(void)
     abort();
 }
 
-void sub_8002AF78(sint32 entity)
+void ObjectSmallFireSndStart(sint32 entity)
 {
     FUNCTION_MARKER(0x8002AF78u, "SCUS_942.40");
     if (!r_u8(0x8011692Cu))
-        sub_80029F74(0x8010B694u, 2u, 29u, (uint32)entity);
+        ObjectAmbientSndAdd(0x8010B694u, 2u, 29u, (uint32)entity);
 }
 
 sint32 sub_8002BA08(sint32 a1, sint32 a2)
@@ -829,9 +829,9 @@ sint32 sub_8002BA08(sint32 a1, sint32 a2)
     }
 }
 
-sint32 sub_8002C264(uint32 a1)
+sint32 ObjectLightApplyState(uint32 a1)
 {
-    fprintf(stderr, "Untranslated native boundary sub_8002C264 (SCUS_942.40)\n");
+    fprintf(stderr, "Untranslated native boundary ObjectLightApplyState (SCUS_942.40)\n");
     abort();
 }
 
@@ -1277,7 +1277,7 @@ uint32 sf_InterfaceDeleteBomb(void)
     return 0x04000400u;
 }
 
-uint32 sub_8003EE3C(const sint32 *position, sint32 changed, sint32 kind)
+uint32 InterfaceLayoutSmallTargetCursor(const sint32 *position, sint32 changed, sint32 kind)
 {
     uint32 packet, first, second, depth, scale_bits, x, y;
     sint32 index, distance, scale, horizontal, product, vertical, half, quarter, sixth, result;
@@ -1434,15 +1434,15 @@ uint32 sub_8004027C(void)
 
 
 
-uint32 sub_800404D0(void)
+uint32 InterfaceDestroyWeaponStrip(void)
 {
-    fprintf(stderr, "Untranslated native boundary sub_800404D0 (SCUS_942.40)\n");
+    fprintf(stderr, "Untranslated native boundary InterfaceDestroyWeaponStrip (SCUS_942.40)\n");
     abort();
 }
 
-uint32 sub_80040548(void)
+uint32 InterfaceScrollWeaponStrip(void)
 {
-    fprintf(stderr, "Untranslated native boundary sub_80040548 (SCUS_942.40)\n");
+    fprintf(stderr, "Untranslated native boundary InterfaceScrollWeaponStrip (SCUS_942.40)\n");
     abort();
 }
 
@@ -1475,9 +1475,9 @@ uint32 sub_80040F04(uint32 phase)
     return 0u;
 }
 
-uint32 sub_80044900(void)
+uint32 InterfaceAddRandomSnifferText(void)
 {
-    fprintf(stderr, "Untranslated native boundary sub_80044900 (SCUS_942.40)\n");
+    fprintf(stderr, "Untranslated native boundary InterfaceAddRandomSnifferText (SCUS_942.40)\n");
     abort();
 }
 
@@ -1682,7 +1682,7 @@ static sint32 sf_46a74_scale(uint32 distance)
     return scale >= 129 ? 128 : scale;
 }
 
-void sub_80046A74(sint32 a1, sint8 a2)
+void WeaponTaser(sint32 a1, sint8 a2)
 {
     uint32 actor = (uint32)a1, release = 0u, target = 0u, point, state, model, callback;
     uint32 flags, index, position[4], target_position[4], direction[4], rotated[4];
@@ -1741,7 +1741,7 @@ void sub_80046A74(sint32 a1, sint8 a2)
             }
             sub_8004D114(target, slot);
             sub_8004D278(point);
-            sub_80066D74(r_s16(SF_DRAFT_GP + 3384u));
+            NPCDamagedByPC(r_s16(SF_DRAFT_GP + 3384u));
             model = r_u32(SF_ADDR_gObjPlayer);
             callback = r_u32(SF_DRAFT_GP + 812u);
             w_u16(r_u32(model + 20u), (uint16)candidate);
@@ -1895,20 +1895,20 @@ candidate_hits:
     {
         converted = sf___floatsidf((sint32)next_counter);
         if (!sub_800FEDD4((uint32)converted, (uint32)(converted >> 32), 0u, 0x40468000u))
-            sub_8004D044();
+            ParticleTaserRandomizeColor();
     }
     else
     {
         sub_8005898C(r_s16(SF_DRAFT_GP + 3384u));
         sub_80057EF0(1, r_s16(SF_DRAFT_GP + 3384u), 0, 16000);
-        sub_80056698(r_s16(SF_DRAFT_GP + 3384u));
+        NPCPlayNextQuipXA(r_s16(SF_DRAFT_GP + 3384u));
     }
     if (r_s16(SF_DRAFT_GP + 860u) == -1)
     {
         point = (uint32)sub_8006BC98(1, 25, (sint32)sf_46a74_entity(r_s16(SF_DRAFT_GP + 3384u)), 0);
         w_u16(SF_DRAFT_GP + 860u, (uint16)point);
     }
-    sub_8007EFD0(sf_46a74_entity(r_s16(SF_DRAFT_GP + 3384u)));
+    AnimateGobjElectrocute(sf_46a74_entity(r_s16(SF_DRAFT_GP + 3384u)));
     state = r_u32(actor + 20u);
     if (r_s16(state + 90u) != r_s16(SF_DRAFT_GP + 3384u) || (r_u32(state + 4u) & 2u))
         goto finish_update;
@@ -2229,7 +2229,7 @@ sint32 sub_8004F6DC(sint32 a1, uint32 a2, sint32 a3, sint32 a4, sint32 a9)
 
 uint32 sf_ParticleFire(sint32 a1, uint32 a2, sint32 a3, sint32 a4, sint32 a9, sint32 a10, sint32 a11)
 {
-    fprintf(stderr, "Untranslated native boundary sub_8004FBA0 (SCUS_942.40)\n");
+    fprintf(stderr, "Untranslated native boundary ParticleFire (SCUS_942.40)\n");
     abort();
 }
 
@@ -2514,9 +2514,9 @@ sint32 sub_80052480(sint32 a1, sint32 a2, uint32 a3, uint32 a4, uint32 fallbackv
     dz = sf_character_event_read(a4 + 8u, 4u) - sf_character_event_read(a3 + 8u, 4u);
     if ((sint32)dz < 0)
         dz = 0u - dz;
-    extent[0] = (uint32)sub_80052448((sint32)dx);
-    extent[1] = (uint32)sub_80052448((sint32)dy);
-    extent[2] = (uint32)sub_80052448((sint32)dz);
+    extent[0] = (uint32)ParticleRangeMask((sint32)dx);
+    extent[1] = (uint32)ParticleRangeMask((sint32)dy);
+    extent[2] = (uint32)ParticleRangeMask((sint32)dz);
     midpoint[0] = (uint32)((sint32)(sf_character_event_read(a3, 4u) + sf_character_event_read(a4, 4u)) >> 1);
     midpoint[1] = (uint32)((sint32)(sf_character_event_read(a3 + 4u, 4u) + sf_character_event_read(a4 + 4u, 4u)) >> 1);
     midpoint[2] = (uint32)((sint32)(sf_character_event_read(a3 + 8u, 4u) + sf_character_event_read(a4 + 8u, 4u)) >> 1);
@@ -2713,9 +2713,9 @@ sint32 sub_80052EF8(sint32 a1, sint32 a2, uint32 a3, uint32 a4)
         dy = 0u - dy;
     if ((sint32)dz < 0)
         dz = 0u - dz;
-    extent[0] = (uint32)sub_80052448((sint32)dx);
-    extent[1] = (uint32)sub_80052448((sint32)dy);
-    extent[2] = (uint32)sub_80052448((sint32)dz);
+    extent[0] = (uint32)ParticleRangeMask((sint32)dx);
+    extent[1] = (uint32)ParticleRangeMask((sint32)dy);
+    extent[2] = (uint32)ParticleRangeMask((sint32)dz);
     midpoint[0] = (uint32)((sint32)(sf_character_event_read(a3, 4u) + sf_character_event_read(a4, 4u)) >> 1);
     midpoint[1] = (uint32)((sint32)(sf_character_event_read(a3 + 4u, 4u) + sf_character_event_read(a4 + 4u, 4u)) >> 1);
     midpoint[2] = (uint32)((sint32)(sf_character_event_read(a3 + 8u, 4u) + sf_character_event_read(a4 + 8u, 4u)) >> 1);
@@ -2881,7 +2881,7 @@ static void sf_target_position_80056F8C(uint32 body, uint32 *position)
     position[3] = r_u32(body + 12u);
 }
 
-uint32 sub_80056F8C(sint32 identity)
+uint32 NPCPickNPCTarget(sint32 identity)
 {
     uint32 table, actor, control, state, other, other_state, flags, value;
     uint32 position[4], candidate_position[4], distance, product, increment;
@@ -3749,9 +3749,9 @@ uint32 sub_800669B4(void)
     abort();
 }
 
-void sub_80066F90(sint32 a1)
+void NPCUpdateUseMsgRange(sint32 a1)
 {
-    fprintf(stderr, "Untranslated native boundary sub_80066F90 (SCUS_942.40)\n");
+    fprintf(stderr, "Untranslated native boundary NPCUpdateUseMsgRange (SCUS_942.40)\n");
     abort();
 }
 
@@ -4018,7 +4018,7 @@ void sf_SysSetSongVolPan(sint32 mode, uint32 channel, sint32 entity, sint32 left
     sub_800C12E4((sint32)sequence, (sint16)channel, output[0], 0, 0);
 }
 
-sint32 sub_8006C328(sint32 a1)
+sint32 SysSoundStopXAInRange(sint32 a1)
 {
     static const sint16 ranges[12][2] = {
         {386, 475}, {386, 475}, {316, 381}, {206, 217},
@@ -4054,7 +4054,7 @@ uint32 sub_8006C9D4(sint32 mode, sint32 entity_index)
     if (mode == -1)
         w_u16(0x80128DB4u, (uint16)entity_index);
     else
-        w_u16(0x80128DB4u, (uint16)sub_8006C874((uint32)entity_index));
+        w_u16(0x80128DB4u, (uint16)iSndGetLevelQuip((uint32)entity_index));
     w_u32(0x80128DACu, 0xFFFFFFFDu);
     w_u16(0x80128DB0u, 0xFFFFu);
     w_u16(0x80128DB2u, 0xFFFFu);
@@ -4089,15 +4089,15 @@ sint32 sf_SysPlayWpnSnd(sint32 a1, sint32 a2, sint32 a3, sint32 a4)
     return (sint32)sf_draft_call(0x800C2234u, 5u, arguments);
 }
 
-uint32 sub_8006E6A8(uint32 a0, sint32 a1, sint32 a2, uint32 a3, uint32 extra0, uint32 extra1, uint32 extra2, uint32 extra3, uint32 extra4)
+uint32 CollisionGobjPlaneContactTest(uint32 a0, sint32 a1, sint32 a2, uint32 a3, uint32 extra0, uint32 extra1, uint32 extra2, uint32 extra3, uint32 extra4)
 {
-    fprintf(stderr, "Untranslated native boundary sub_8006E6A8 (SCUS_942.40)\n");
+    fprintf(stderr, "Untranslated native boundary CollisionGobjPlaneContactTest (SCUS_942.40)\n");
     abort();
 }
 
-sint32 sub_8006ED44(uint32 a1)
+sint32 CollisionGobjUpdateModeGrab(uint32 a1)
 {
-    fprintf(stderr, "Untranslated native boundary sub_8006ED44 (SCUS_942.40)\n");
+    fprintf(stderr, "Untranslated native boundary CollisionGobjUpdateModeGrab (SCUS_942.40)\n");
     abort();
 }
 
@@ -4186,7 +4186,7 @@ finish:
     sf_MovementGobjUpdatePosition((sint32)entity, 1, 0);
     sf_MovementGobjUpdateVelocity((sint32)entity, 1, 0);
     sf_MovementGobjUpdateMovement((sint32)entity, 1, 0);
-    return (uint32)sub_8006FC48((sint32)entity);
+    return (uint32)CollisionGobjApplyBounce((sint32)entity);
 }
 
 uint32 sub_80079228(uint32 object, uint32 owner, sint32 slot, uint8 flag)
@@ -4299,7 +4299,7 @@ uint32 sub_80079228(uint32 object, uint32 owner, sint32 slot, uint8 flag)
     return 1u;
 }
 
-uint32 sub_8007EFD0(uint32 entity)
+uint32 AnimateGobjElectrocute(uint32 entity)
 {
     struct { uint16 basis[10]; uint32 translation[3]; } matrices[2];
     uint32 body, result, source, slot, index, offset, value, node;
@@ -4386,7 +4386,7 @@ static sint32 sf_83df8_divide(sint32 numerator, sint32 denominator)
     return numerator / denominator;
 }
 
-sint32 sub_80083DF8(sint32 a1, sint32 a2)
+sint32 TextPlaceObjectLabel(sint32 a1, sint32 a2)
 {
     uint32 record = (uint32)a1, entity, state, table, definition, packet;
     uint32 first[3], second[3], centre[3], node, bounds, transform;
@@ -4495,7 +4495,7 @@ projected:
         row = definition + 44u * r_u16(record + 12u);
         width = r_s16(row - 40u) + (sint32)r_u16(row - 36u) - r_s16(definition + 4u);
         if (first[0] != second[0] || first[1] != second[1])
-            sub_80083B1C(sf_draft_guest_address(first), sf_draft_guest_address(second));
+            TextClipSegmentToWindow(sf_draft_guest_address(first), sf_draft_guest_address(second));
         if (special)
         {
             centre[0] = first[0];
@@ -4555,7 +4555,7 @@ projected:
         }
         label_y += 8u;
     }
-    sub_80083750(a1, (sint16)label_x, (sint16)(0u - label_y));
+    TextMoveStringChain(a1, (sint16)label_x, (sint16)(0u - label_y));
     return r_u32(SF_ADDR_gSystemTick) < r_u32(record + 8u);
 }
 
@@ -4596,13 +4596,13 @@ uint32 sub_800861AC(uint16 item, uint8 enabled)
 
 /* sub_80085EB0 moved unchanged to s/text.c; direct compiled assertion path. */
 
-uint32 sub_80087E74(void)
+uint32 CollisionGobjAddFakeFace(void)
 {
-    fprintf(stderr, "Untranslated native boundary sub_80087E74 (SCUS_942.40)\n");
+    fprintf(stderr, "Untranslated native boundary CollisionGobjAddFakeFace (SCUS_942.40)\n");
     abort();
 }
 
-uint32 sub_80089440(uint32 unused, uint32 buckets, uint32 bounds)
+uint32 FriendlyClassifyEdgeFace(uint32 unused, uint32 buckets, uint32 bounds)
 {
     uint32 first, second, origin, midpoint, centre, lower, upper, threshold;
     uint32 count, offset, result, slot;
@@ -4690,13 +4690,13 @@ uint32 sub_8008B7C8(void)
 
 uint32 sf_StringUndamagedFlakJacket(void)
 {
-    fprintf(stderr, "Untranslated native boundary sub_8008B8B0 (SCUS_942.40)\n");
+    fprintf(stderr, "Untranslated native boundary StringUndamagedFlakJacket (SCUS_942.40)\n");
     abort();
 }
 
-uint32 sub_8008BEA0(void)
+uint32 PickupIsUseMsgActive(void)
 {
-    fprintf(stderr, "Untranslated native boundary sub_8008BEA0 (SCUS_942.40)\n");
+    fprintf(stderr, "Untranslated native boundary PickupIsUseMsgActive (SCUS_942.40)\n");
     abort();
 }
 
@@ -4755,7 +4755,7 @@ uint32 sub_8008C464(sint16 identity)
                 item = r_u16(0x80121758u + 6u * index);
                 if (item != 0xFFFFu)
                     sub_80086018(item);
-                sub_8008BF10((sint32)index);
+                PickupDeleteUseMsgSlot((sint32)index);
                 break;
             }
             count = r_u32(SF_DRAFT_GP + 3028u);
@@ -4785,7 +4785,7 @@ uint32 sub_8008C464(sint16 identity)
     do
     {
         if (r_s16(0x80121738u + 8u * index) == identity)
-            return (uint32)sub_8008BFEC((sint32)index);
+            return (uint32)PickupDeletePendingSlot((sint32)index);
         ++index;
         result = (sint32)index < (sint32)count;
     } while (result);
@@ -4870,7 +4870,7 @@ uint32 sub_8008C928(uint32 entity, uint8 flags)
         sub_8008C358(identity, event);
     }
     identity = r_s16(entity + 2u);
-    return (uint32)sub_8008CC68((uint32)(sint32)identity, (uint32)(sint32)first, (uint32)(sint32)second, delay, 1u);
+    return (uint32)PickupObjectSet((uint32)(sint32)identity, (uint32)(sint32)first, (uint32)(sint32)second, delay, 1u);
 }
 
 uint32 sub_8008CA44(void)
@@ -4879,9 +4879,9 @@ uint32 sub_8008CA44(void)
     abort();
 }
 
-uint32 sub_8008CB5C(void)
+uint32 PickUpInventory(void)
 {
-    fprintf(stderr, "Untranslated native boundary sub_8008CB5C (SCUS_942.40)\n");
+    fprintf(stderr, "Untranslated native boundary PickUpInventory (SCUS_942.40)\n");
     abort();
 }
 
@@ -4893,13 +4893,13 @@ uint32 sub_8008D634(void)
 
 uint32 sf_KeyDroppedByNPC(void)
 {
-    fprintf(stderr, "Untranslated native boundary sub_8008D6E8 (SCUS_942.40)\n");
+    fprintf(stderr, "Untranslated native boundary KeyDroppedByNPC (SCUS_942.40)\n");
     abort();
 }
 
-uint32 sub_80090490(void)
+uint32 PickupCheckWeaponUseArea(void)
 {
-    fprintf(stderr, "Untranslated native boundary sub_80090490 (SCUS_942.40)\n");
+    fprintf(stderr, "Untranslated native boundary PickupCheckWeaponUseArea (SCUS_942.40)\n");
     abort();
 }
 
@@ -4958,7 +4958,7 @@ void sf_AdjustRunningMusicVol(void)
     volume = r_u8(record + 9u);
     pan = r_s16(record + 10u);
     bank = r_u8(record + 18u);
-    sub_800C34C0((sint16)volume, pan, sf_draft_guest_address(&left), sf_draft_guest_address(&right), (sint16)bank);
+    GetVolumesFromPan((sint16)volume, pan, sf_draft_guest_address(&left), sf_draft_guest_address(&right), (sint16)bank);
     selected = r_s16(SF_ADDR_gUnderscoreID);
     sequence = r_u32(SF_ADDR_gPlayingMIDIUnderscore);
     record = sequence + 24u * (uint32)selected;
@@ -4982,7 +4982,7 @@ void sf_AdjustRunningMusicVol(void)
             } while ((sint32)index < count);
         }
     }
-    sub_800C0A78(!left && !right);
+    PauseMusicUnderscore(!left && !right);
 }
 
 uint32 sf_NewSoundEvent(sint16 a1, sint32 a2, sint16 a3)
@@ -4991,9 +4991,9 @@ uint32 sf_NewSoundEvent(sint16 a1, sint32 a2, sint16 a3)
     abort();
 }
 
-void sub_800C4AC4(void)
+void RemoveMasterVolumeFades(void)
 {
-    fprintf(stderr, "Untranslated native boundary sub_800C4AC4 (SCUS_942.40)\n");
+    fprintf(stderr, "Untranslated native boundary RemoveMasterVolumeFades (SCUS_942.40)\n");
     abort();
 }
 
@@ -5520,15 +5520,15 @@ sint32 sf_GameCameraSetMode(sint32 kind, sint32 a1, sint32 a2, sint32 a3, sint32
     }
     index = r_u32(r_u32(0x8011920Cu) + 4u * (uint32)kind);
     sub_8001D29C(index, (uint32)a1, (uint32)a2, (uint32)a3, (uint32)extra16, (uint32)extra20, flags[1]);
-    result = (uint32)sf_sub_8001C780(kind, (sint8)flags[0], (sint32)sf_draft_guest_address(flags + 1), sf_draft_guest_address(&selected));
+    result = (uint32)sf_GameCameraRequestModeBit(kind, (sint8)flags[0], (sint32)sf_draft_guest_address(flags + 1), sf_draft_guest_address(&selected));
     if ((uint8)result == 1u)
-        sf_sub_8001B584((sint32)selected, flags[0], (sint8)flags[1]);
-    return sf_sub_8001C838(kind, (sint8)flags[0]);
+        sf_GameCameraApplyMode((sint32)selected, flags[0], (sint8)flags[1]);
+    return sf_GameCameraRequestJoystickMode(kind, (sint8)flags[0]);
 }
 
-uint32 sub_800C9714(void)
+uint32 EGSDisplayFlashlightOffInterrupt(void)
 {
-    fprintf(stderr, "Untranslated native boundary sub_800C9714 (SCUS_942.40)\n");
+    fprintf(stderr, "Untranslated native boundary EGSDisplayFlashlightOffInterrupt (SCUS_942.40)\n");
     abort();
 }
 
@@ -6023,7 +6023,7 @@ uint32 sub_8004F378(sint32 unused, uint32 position, sint32 kind, sint32 mode, si
     return effect;
 }
 
-void sub_80029F74(uint32 queue, uint32 channel, uint32 event, uint32 entity)
+void ObjectAmbientSndAdd(uint32 queue, uint32 channel, uint32 event, uint32 entity)
 {
     uint32 count;
     sint32 identity;
@@ -6041,7 +6041,7 @@ void sub_80029F74(uint32 queue, uint32 channel, uint32 event, uint32 entity)
     }
 }
 
-void sub_8002A0A4(uint32 queue)
+void ObjectAmbientSndTick(uint32 queue)
 {
     uint32 origin[4], point[3], distance, source, table, identity, entity, row, channel, event;
     sint32 count, index;

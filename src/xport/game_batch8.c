@@ -2,7 +2,7 @@
 #include "game_draft.h"
 __declspec(noreturn) void sf_draft_unbound_stack_field(uint32 function, uint32 offset);
 
-sint32 sub_8003352C(sint32 a1, uint8 a2)
+sint32 TargetResolveShot(sint32 a1, uint8 a2)
 {
     sint32 hit_flags;
     FUNCTION_MARKER(0x8003352Cu, "SCUS_942.40");
@@ -348,7 +348,7 @@ sint32 sub_8003352C(sint32 a1, uint8 a2)
     }
     if ((*SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (a1 + 20)) + 4)) & 2) != 0 && *v5 == (*SF_DRAFT_PTR(uint32, SF_ADDR_gPlayerOffset)))
     {
-        v47 = (uint8)sub_800340AC(v3, sf_draft_guest_address(&v68), sf_draft_guest_address(&v68), sf_draft_guest_address(&v83)) != 1;
+        v47 = (uint8)TargetPickSurfacePoint(v3, sf_draft_guest_address(&v68), sf_draft_guest_address(&v68), sf_draft_guest_address(&v83)) != 1;
         result = 0;
         if (!v47)
         {
@@ -531,7 +531,7 @@ sint32 sub_8006090C(sint32 a1, sint32 a2, sint32 a3)
                 v28[24] = v30;
                 v28[25] = v31;
                 destination[1] = (sint32)((uint32)destination[1] + 64u);
-                sub_80027094(sf_draft_guest_address(SF_DRAFT_PTR(_DWORD, *SF_DRAFT_PTR(uint32, (v6 + 12)))), sf_draft_guest_address(&destination[0]), 1351, 170, a3);
+                WeaponCalcGrenadeArc(sf_draft_guest_address(SF_DRAFT_PTR(_DWORD, *SF_DRAFT_PTR(uint32, (v6 + 12)))), sf_draft_guest_address(&destination[0]), 1351, 170, a3);
                 destination[1] = (sint32)((uint32)destination[1] - 64u);
                 *SF_DRAFT_PTR(_WORD, (v7 + 50)) = destination[1];
                 *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (v6 + 12)) + 300)) = destination[1];
@@ -570,7 +570,7 @@ sint32 sub_8006090C(sint32 a1, sint32 a2, sint32 a3)
                 {
                     v41 = *SF_DRAFT_PTR(__int16, (v6 + 2));
                     if (v41 != r_s16(0x801169A0u) && (sint32)((uint32)origin[1] - (uint32)destination[1]) >= 1281)
-                        sub_80056698(v41);
+                        NPCPlayNextQuipXA(v41);
                 }
             }
         }
@@ -653,7 +653,7 @@ sint32 sub_8006090C(sint32 a1, sint32 a2, sint32 a3)
                     v61[24] = v63;
                     v61[25] = v64;
                     route_target[1] = (sint32)((uint32)route_target[1] + 64u);
-                    sub_80027094(sf_draft_guest_address(SF_DRAFT_PTR(_DWORD, *SF_DRAFT_PTR(uint32, (v6 + 12)))), sf_draft_guest_address(&route_target[0]), 1351, 170, a3);
+                    WeaponCalcGrenadeArc(sf_draft_guest_address(SF_DRAFT_PTR(_DWORD, *SF_DRAFT_PTR(uint32, (v6 + 12)))), sf_draft_guest_address(&route_target[0]), 1351, 170, a3);
                     route_target[1] = (sint32)((uint32)route_target[1] - 64u);
                     v65 = *SF_DRAFT_PTR(_DWORD, (76u * (uint32)(sint32)*SF_DRAFT_PTR(__int16, (v6 + 2)) + (*SF_DRAFT_PTR(uint32, SF_ADDR_gameObjectsInfo)) + 48));
                     v10 = 17;
@@ -997,7 +997,7 @@ LABEL_39:
     return result;
 }
 
-sint32 sub_8007265C(sint32 a1, sint32 a2, uint32 a3, uint32 a4)
+sint32 CollisionGobjDetectorDrive(sint32 a1, sint32 a2, uint32 a3, uint32 a4)
 {
     FUNCTION_MARKER(0x8007265Cu, "SCUS_942.40");
     /* TODO Unverified native translation; fourth output words remain conditional */
@@ -1380,7 +1380,7 @@ LABEL_38:
     return result;
 }
 
-sint32 sub_800D7AEC(sint32 a1, uint32 a2, sint32 a3)
+sint32 EGSDeviceControllerDecodePacket(sint32 a1, uint32 a2, sint32 a3)
 {
     FUNCTION_MARKER(0x800D7AECu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */

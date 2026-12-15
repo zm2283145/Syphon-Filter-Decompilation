@@ -47,14 +47,14 @@ extern char D_801537AC[];
 extern char EFFECTSObjDispatch[];
 extern char GENObjDispatch[];
 extern char InterfaceCountdownUpdate[];
-extern char sub_80016B98[];
+extern char GameReactivateTerrain[];
 extern char sub_8001D5A4[];
-extern char sub_8001EE00[];
-extern char sub_8001FB0C[];
+extern char GameCameraUpdateCallback[];
+extern char GameCameraApplyView[];
 extern char sub_8002134C[];
-extern char sub_8002337C[];
-extern char sub_8002AD54[];
-extern char sub_8002AFF0[];
+extern char PLAYERObjDispatch[];
+extern char EFFECTS2ObjDispatch[];
+extern char ObjectFireDispatch[];
 extern char sub_8002B38C[];
 extern char sub_8002C3E8[];
 extern char sub_8002D58C[];
@@ -65,7 +65,7 @@ extern char sub_8005EC90[];
 extern char sub_80061874[];
 extern char sub_80086830[];
 extern char sub_8008DE28[];
-extern char sub_8008EDEC[];
+extern char DOORObjDispatch[];
 extern char sub_8008FD64[];
 extern char sub_80090624[];
 extern char sub_80090D88[];
@@ -73,28 +73,28 @@ extern char sub_800912A4[];
 extern char sub_80091D08[];
 
 long D_801028A4[128] = {
-    (long)sub_8002337C, (long)sub_80061874, (long)sub_80061874, (long)D_8014A738, (long)sub_8008DE28, (long)sub_8008DE28,
-    (long)sub_8008EDEC, (long)sub_8008EDEC, (long)sub_8002134C, (long)sub_8002134C, (long)sub_8008EDEC, (long)sub_8008FD64,
-    (long)sub_8008FD64, (long)sub_8008FD64, (long)sub_8002D58C, (long)D_8014960C, (long)sub_8002AFF0, (long)GENObjDispatch,
+    (long)PLAYERObjDispatch, (long)sub_80061874, (long)sub_80061874, (long)D_8014A738, (long)sub_8008DE28, (long)sub_8008DE28,
+    (long)DOORObjDispatch, (long)DOORObjDispatch, (long)sub_8002134C, (long)sub_8002134C, (long)DOORObjDispatch, (long)sub_8008FD64,
+    (long)sub_8008FD64, (long)sub_8008FD64, (long)sub_8002D58C, (long)D_8014960C, (long)ObjectFireDispatch, (long)GENObjDispatch,
     (long)D_8002B820, (long)sub_8002C3E8, (long)sub_8002C3E8, (long)sub_8002C3E8, (long)D_80149A64, (long)D_80147E68,
     (long)sub_8002D58C, (long)GENObjDispatch, (long)sub_80090624, (long)sub_800912A4, (long)sub_800912A4, (long)sub_800912A4,
     (long)D_80147144, (long)D_80146F10, (long)sub_8002B38C, (long)sub_8002EB38, (long)sub_8002D58C, (long)sub_8002C3E8,
-    (long)sub_800912A4, (long)sub_8002AFF0, 0x00000000, (long)sub_8002AFF0, (long)sub_8002C3E8, (long)D_8002AB2C,
-    (long)sub_8005EC90, 0x00000000, (long)sub_8002EB38, (long)sub_8002B38C, (long)sub_80091D08, (long)sub_8002AD54,
-    (long)sub_8002AFF0, (long)sub_8002C3E8, 0x00000000, (long)sub_8002C3E8, (long)sub_8002C3E8, (long)sub_80061874,
-    (long)EFFECTSObjDispatch, (long)sub_8002B38C, (long)sub_8002EB38, (long)sub_8002AD54, (long)sub_800912A4, (long)sub_8008EDEC,
-    (long)D_80147004, (long)sub_8002EB38, (long)sub_8008EDEC, (long)D_8002CE64, (long)sub_8008FD64, (long)sub_800912A4,
+    (long)sub_800912A4, (long)ObjectFireDispatch, 0x00000000, (long)ObjectFireDispatch, (long)sub_8002C3E8, (long)D_8002AB2C,
+    (long)sub_8005EC90, 0x00000000, (long)sub_8002EB38, (long)sub_8002B38C, (long)sub_80091D08, (long)EFFECTS2ObjDispatch,
+    (long)ObjectFireDispatch, (long)sub_8002C3E8, 0x00000000, (long)sub_8002C3E8, (long)sub_8002C3E8, (long)sub_80061874,
+    (long)EFFECTSObjDispatch, (long)sub_8002B38C, (long)sub_8002EB38, (long)EFFECTS2ObjDispatch, (long)sub_800912A4, (long)DOORObjDispatch,
+    (long)D_80147004, (long)sub_8002EB38, (long)DOORObjDispatch, (long)D_8002CE64, (long)sub_8008FD64, (long)sub_800912A4,
     (long)sub_8002EB38, (long)D_8014797C, 0x00000000, (long)sub_8002EB38, (long)sub_8002C3E8, (long)sub_8002C3E8,
-    (long)sub_8002C3E8, (long)sub_8008EDEC, (long)sub_8002EB38, (long)sub_8002EB38, (long)sub_80061874, (long)sub_8002B38C,
+    (long)sub_8002C3E8, (long)DOORObjDispatch, (long)sub_8002EB38, (long)sub_8002EB38, (long)sub_80061874, (long)sub_8002B38C,
     (long)GENObjDispatch, (long)sub_80090D88, (long)sub_80090D88, (long)sub_8002B38C, (long)sub_8002B38C, (long)EFFECTSObjDispatch,
-    (long)sub_8008EDEC, (long)sub_8002B38C, (long)sub_8002B38C, (long)sub_80090624, (long)sub_80090624, (long)sub_80091D08,
-    (long)sub_8002AFF0, (long)sub_8002AD54, (long)sub_80061874, (long)sub_8002D58C, (long)sub_8002C3E8, (long)sub_8002D58C,
-    (long)sub_8008EDEC, (long)sub_8008EDEC, (long)sub_8002EB38, (long)D_8008D990, (long)sub_80090624, (long)sub_80061874,
+    (long)DOORObjDispatch, (long)sub_8002B38C, (long)sub_8002B38C, (long)sub_80090624, (long)sub_80090624, (long)sub_80091D08,
+    (long)ObjectFireDispatch, (long)EFFECTS2ObjDispatch, (long)sub_80061874, (long)sub_8002D58C, (long)sub_8002C3E8, (long)sub_8002D58C,
+    (long)DOORObjDispatch, (long)DOORObjDispatch, (long)sub_8002EB38, (long)D_8008D990, (long)sub_80090624, (long)sub_80061874,
     (long)sub_8002EB38, (long)sub_8002EB38, (long)sub_8002D58C, (long)sub_8002D58C, (long)sub_800912A4, (long)sub_8002C3E8,
-    (long)sub_80090624, (long)sub_8002C3E8, (long)D_80149790, (long)sub_8002C3E8, (long)sub_8002B38C, (long)sub_8008EDEC,
-    (long)D_801478C8, (long)sub_8002D58C, (long)sub_8002D58C, (long)EFFECTSObjDispatch, (long)sub_8008EDEC, (long)sub_8002D58C,
+    (long)sub_80090624, (long)sub_8002C3E8, (long)D_80149790, (long)sub_8002C3E8, (long)sub_8002B38C, (long)DOORObjDispatch,
+    (long)D_801478C8, (long)sub_8002D58C, (long)sub_8002D58C, (long)EFFECTSObjDispatch, (long)DOORObjDispatch, (long)sub_8002D58C,
     (long)sub_8008FD64, (long)sub_800912A4, (long)sub_800912A4, (long)sub_800912A4, (long)sub_800912A4, (long)D_8014A098,
-    (long)sub_8008EDEC, (long)sub_8002D58C
+    (long)DOORObjDispatch, (long)sub_8002D58C
 };
 long D_80102AA4[7] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
@@ -119,7 +119,7 @@ long D_80102AF4[138] = {
     0x0000000a, 0x00000000, 0x00000000, 0x0000000b, 0x00000000, 0x00000000,
     0x0000000c, 0x00000000, 0x00000000, 0x0000000d, 0x00000000, 0x00000000,
     0x0000000e, (long)sub_8003FB0C, 0x00000000, 0x0000000f, (long)InterfaceCountdownUpdate, 0x00000000,
-    0x00000010, (long)sub_80055F5C, 0x00000000, 0x00000011, (long)sub_80016B98, 0x00000000,
+    0x00000010, (long)sub_80055F5C, 0x00000000, 0x00000011, (long)GameReactivateTerrain, 0x00000000,
     0x00000012, 0x00000000, 0x00000000, 0x00000013, 0x00000000, 0x00000000,
     0x00000014, 0x00000000, 0x00000000, 0x00000015, 0x00000000, 0x00000000,
     0x00000016, 0x00000000, 0x00000000, 0x00000017, 0x00000000, 0x00000000,
@@ -312,7 +312,7 @@ long D_80103B44[13] = {
     0x00000005
 };
 long D_80103B78[66] = {
-    (long)sub_8001D5A4, (long)sub_8001EE00, (long)sub_8001FB0C, 0x00000001, 0x00000001, 0x00000001,
+    (long)sub_8001D5A4, (long)GameCameraUpdateCallback, (long)GameCameraApplyView, 0x00000001, 0x00000001, 0x00000001,
     0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0x00000001, 0x00000001,
     0x00000002, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0x00000001,
     0x00000001, 0x00000000, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff,

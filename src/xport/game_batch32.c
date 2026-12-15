@@ -5,7 +5,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-sint32 sub_80088290(uint32 a1, uint32 a2, uint32 a3)
+sint32 FriendlyPointInPolygonXZ(uint32 a1, uint32 a2, uint32 a3)
 {
     FUNCTION_MARKER(0x80088290u, "SCUS_942.40");
     volatile uint32 *point = SF_DRAFT_PTR(uint32, a1);
@@ -67,7 +67,7 @@ sint32 sub_8001B040(void)
     {
         entry = r_u32(0x80115D74u + 4u * index);
         if (entry)
-            sub_80019954(entry);
+            CameraUpdateInstance(entry);
     }
     return 1;
 }
@@ -157,7 +157,7 @@ sint32 sub_80027C54(sint32 a1)
     sf_PlayerCASInit((*SF_DRAFT_PTR(uint32, SF_ADDR_gObjPlayer)), 1);
     sub_80045E24((*SF_DRAFT_PTR(uint32, SF_ADDR_gObjPlayer)), 1, 1);
     sub_80045C04((*SF_DRAFT_PTR(uint32, SF_ADDR_gObjPlayer)));
-    sub_80040294();
+    InterfaceRefreshWeaponIcon();
     result = (uint8)(*SF_DRAFT_PTR(uint8, 0x80116AF0u));
     if (!(*SF_DRAFT_PTR(uint8, 0x80116AF0u)))
         return sub_80092590();
@@ -219,7 +219,7 @@ sint32 sub_80073B78(uint32 a1, uint32 a2)
     return 1;
 }
 
-sint32 sub_8006D610(sint32 a1)
+sint32 SysSoundUpdate(sint32 a1)
 {
     FUNCTION_MARKER(0x8006D610u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -251,14 +251,14 @@ sint32 sub_8006D610(sint32 a1)
         v7 = v1[744];
         result = v5 < (*SF_DRAFT_PTR(uint32, SF_ADDR_gSystemTick)) - v7;
         if (v5 < (*SF_DRAFT_PTR(uint32, SF_ADDR_gSystemTick)) - v7)
-            return sub_8006D408(v5);
+            return SysSoundScheduleExciteSong(v5);
     }
     return result;
 }
 
 /* Accepted implementation has its single owner in recovered/frame_local_axes.c. */
 
-sint32 sub_80083750(sint32 a1, sint16 a2, sint16 a3)
+sint32 TextMoveStringChain(sint32 a1, sint16 a2, sint16 a3)
 {
     FUNCTION_MARKER(0x80083750u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -272,7 +272,7 @@ sint32 sub_80083750(sint32 a1, sint16 a2, sint16 a3)
     v4 = *SF_DRAFT_PTR(_DWORD, a1);
     *SF_DRAFT_PTR(_WORD, (a1 + 14)) = a2;
     v6 = a3 - *SF_DRAFT_PTR(_WORD, (v4 + 6));
-    sub_800835C8(a1);
+    TextAlignStringLines(a1);
     result = *SF_DRAFT_PTR(_DWORD, v3);
     for (*SF_DRAFT_PTR(_WORD, (*SF_DRAFT_PTR(_DWORD, v3) + 6)) = a3; v3; v3 = *SF_DRAFT_PTR(_DWORD, (v3 + 24)))
     {
@@ -348,7 +348,7 @@ sint32 sub_80069980(sint16 a1)
 
 /* sf_CASProcess moved to s/cas.c. */
 
-sint32 sub_800C1234(sint32 a1, sint32 a2, sint16 a3, sint16 a4)
+sint32 SetXAVolumePan(sint32 a1, sint32 a2, sint16 a3, sint16 a4)
 {
     FUNCTION_MARKER(0x800C1234u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -363,7 +363,7 @@ sint32 sub_800C1234(sint32 a1, sint32 a2, sint16 a3, sint16 a4)
     v6 = v5 << 16;
     if (v5 >= 128)
         v6 = 8323072;
-    sub_800C34C0(v6 >> 16, a4, sf_draft_guest_address(&v8), sf_draft_guest_address(v9), 2);
+    GetVolumesFromPan(v6 >> 16, a4, sf_draft_guest_address(&v8), sf_draft_guest_address(v9), 2);
     if (v8)
         return sf_SsSetSerialVol(0, v8, v9[0]);
     result = v9[0];
@@ -591,7 +591,7 @@ sint32 sub_8008A31C(sint32 a1, uint32 a2)
             ++v4;
         } while (v3 < v2);
     }
-    return sub_80089684(a1, sf_draft_guest_address(a2_view), sf_draft_guest_address(a2_view));
+    return FriendlyGobjSelectGroupEdge(a1, sf_draft_guest_address(a2_view), sf_draft_guest_address(a2_view));
 }
 
 sint32 sub_80016184(sint8 a1)
@@ -655,7 +655,7 @@ sint32 sub_80085794(sint32 a1, uint32 a2, uint32 a3)
     return horizontal;
 }
 
-sint32 sub_80028720(sint32 a1, sint32 a2, sint32 a3)
+sint32 CASSwapActionFlags(sint32 a1, sint32 a2, sint32 a3)
 {
     FUNCTION_MARKER(0x80028720u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -685,7 +685,7 @@ sint32 sub_80028720(sint32 a1, sint32 a2, sint32 a3)
     return result;
 }
 
-sint32 sub_8002C2E8(sint32 a1, sint32 a2, sint8 a3)
+sint32 ObjectLightSetAlive(sint32 a1, sint32 a2, sint8 a3)
 {
     FUNCTION_MARKER(0x8002C2E8u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -703,10 +703,10 @@ sint32 sub_8002C2E8(sint32 a1, sint32 a2, sint8 a3)
         *SF_DRAFT_PTR(_WORD, (v3 + 8)) = -1;
     }
     if ((*SF_DRAFT_PTR(_BYTE, a2) & 0x40) != 0)
-        return sub_8002C264(sf_draft_guest_address(SF_DRAFT_PTR(uint8, a1)));
+        return ObjectLightApplyState(sf_draft_guest_address(SF_DRAFT_PTR(uint8, a1)));
     result = *SF_DRAFT_PTR(_DWORD, *SF_DRAFT_PTR(uint32, (a2 + 8)));
     if (result)
-        return sub_8002C264(sf_draft_guest_address(SF_DRAFT_PTR(uint8, a1)));
+        return ObjectLightApplyState(sf_draft_guest_address(SF_DRAFT_PTR(uint8, a1)));
     return result;
 }
 
@@ -757,7 +757,7 @@ sint32 sub_800CFC08(void)
     return 24576;
 }
 
-sint32 sub_800198CC(sint32 a1, uint32 a2, sint8 a3, uint32 a4)
+sint32 CameraSaveRestoreVector(sint32 a1, uint32 a2, sint8 a3, uint32 a4)
 {
     FUNCTION_MARKER(0x800198CCu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -952,7 +952,7 @@ sint32 sub_80016A64(sint32 a1)
     return result;
 }
 
-sint32 sub_8003E908(sint32 a1)
+sint32 InterfaceAdjustTargetCursorCount(sint32 a1)
 {
     FUNCTION_MARKER(0x8003E908u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -1145,9 +1145,9 @@ void sub_8008B44C(sint32 a1)
     FUNCTION_MARKER(0x8008B44Cu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
     _BYTE v2[16];
-    sub_80088154(a1);
+    FriendlyGobjQueryHotBoxes(a1);
     (*SF_DRAFT_PTR(uint32, 0x1F800000)) = sf_draft_guest_address(v2);
-    sub_80088770(a1);
+    FriendlyGobjSnapToFloor(a1);
     (*SF_DRAFT_PTR(uint32, 0x1F800000)) = sf_draft_guest_address(v2);
     nullsub_10();
     (*SF_DRAFT_PTR(uint32, 0x1F800000)) = sf_draft_guest_address(v2);
@@ -1170,7 +1170,7 @@ sint32 sf_InterfaceSetRadarWorldRadius(sint32 a1)
     return vertical;
 }
 
-uint32 sub_80082724()
+uint32 StreamSynchronous()
 {
     FUNCTION_MARKER(0x80082724u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -1244,7 +1244,7 @@ sint32 sub_80044780(uint8 a1)
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
     int v1;
     v1 = a1;
-    if ((uint8)sub_80040B50(a1, sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x8010C37Cu)))))
+    if ((uint8)InterfaceStepAnimLevel(a1, sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x8010C37Cu)))))
         return (uint8)sub_8014E1B8(v1, (*SF_DRAFT_PTR(uint32, 0x8010C37Cu)));
     else
         return 0;

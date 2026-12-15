@@ -4,7 +4,7 @@
   "file_sha256": "48a06d35166d6c99fbb53da2618495b73be6a7438f24cdbcfd00a8bd33aeab9c",
   "load_address": "0x80146630",
   "header": "include/sf/overlay_levspec.h",
-  "header_sha256": "4cc45a54413bfa97f76ad9746ff183e201e7db5ff6e5d61db48b8c00de837416",
+  "header_sha256": "dbdf1d403d39538a3736087c0bf655f3fbcfc23c3e29a61b9f7cf6e36072f854",
   "functions": [
     {
       "name": "LevspecObjectiveCount1",
@@ -219,9 +219,9 @@
       "size": 96,
       "target_sha256": "1f916985c189f7c796c034f39baf347304e6bdec1efcfa8b8b3b80ecc6998278",
       "native_source": "src/overlays/levspec.c",
-      "native_body_sha256": "f72000eb967356147f2ca848378b3300e59a9141ad5b996fb78d58a334efcc92",
+      "native_body_sha256": "eb513716a9ea9e8b99cbd09ed98a063b1ce4b386bec2115c9ed6b84ffd9d7e05",
       "guest_source": "src/xport/overlays/levspec/leaves.c",
-      "guest_body_sha256": "3eeabcdcab9e04d9fa2463f04752d12d798f6efeb609d49452fa1be73a196924",
+      "guest_body_sha256": "288a706ee7ee0a0391fff7177b3eb87c86e82d1fe1b2e7c3c562fc6fb43f50c3",
       "compiler": "gcc-2.7.2-psx",
       "compiler_extra_flags": [],
       "assembler_flags": [],
@@ -241,7 +241,7 @@
       ],
       "external_functions": [
         {
-          "name": "sub_80017BB0",
+          "name": "LevelReportMissionFailed",
           "address": "0x80017bb0"
         }
       ]
@@ -553,9 +553,9 @@
       "size": 876,
       "target_sha256": "ad95cfe6f140eea3380a1e0fa3c77a595e30cd52a541c525aa205fb1f56fefe5",
       "native_source": "src/overlays/levspec.c",
-      "native_body_sha256": "97176def6713f38f9d9a3edc96649193a92c404401970680c52cdb1441a2782e",
+      "native_body_sha256": "4faaf3babe8fd0c3d2085c83c095b7c045bf9ecde276e4b85840436e609ba6ad",
       "guest_source": "src/xport/overlays/levspec/counterparts.c",
-      "guest_body_sha256": "57f57f56c359cf0df386934e2f6627a6e97e86b7e0e9e75f7cd9094e5edc26ba",
+      "guest_body_sha256": "057a315f516a05752db692fbc58d6ad187e8b4429210f1d878e6c9791dd3c893",
       "compiler": "gcc-2.7.2-psx",
       "compiler_extra_flags": [],
       "assembler_flags": [],
@@ -657,7 +657,7 @@
           "address": "0x80092308"
         },
         {
-          "name": "sub_80017ED8",
+          "name": "LevelObjectiveAdd",
           "address": "0x80017ed8"
         },
         {

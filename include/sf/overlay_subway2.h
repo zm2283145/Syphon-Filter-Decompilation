@@ -209,7 +209,7 @@ extern void sf_subway2_func_80146930(void);
  * Its local binding keeps the narrower link value supplied here. */
 #ifdef SF_PS1_MATCHING
 extern void sub_80066B08(sint16 index, sint16 other, sint16 link, sint32 d, sint32 e);
-extern void sub_80091B9C(sint32 a, sint32 b, sint32 c);
+extern void ObjectBombDeath(sint32 a, sint32 b, sint32 c);
 extern void sf_subway2_func_80146930(void);
 #else
 uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
@@ -229,8 +229,8 @@ static __inline uint32 sf_subway2_b5_call8(uint32 target, uint32 argc, uint32 a,
 #ifndef sub_80066B08
 #define sub_80066B08(index, other, link, d, e) ((void)sf_subway2_b5_call8(0x80066B08u, 5u, (uint32)(index), (uint32)(other), (uint32)(link), (uint32)(d), (uint32)(e), 0u, 0u, 0u))
 #endif
-#ifndef sub_80091B9C
-#define sub_80091B9C(a, b, c) ((void)sf_subway2_b5_call8(0x80091B9Cu, 3u, (uint32)(a), (uint32)(b), (uint32)(c), 0u, 0u, 0u, 0u, 0u))
+#ifndef ObjectBombDeath
+#define ObjectBombDeath(a, b, c) ((void)sf_subway2_b5_call8(0x80091B9Cu, 3u, (uint32)(a), (uint32)(b), (uint32)(c), 0u, 0u, 0u, 0u, 0u))
 #endif
 #ifndef sf_subway2_func_80146930
 #define sf_subway2_func_80146930() ((void)sf_subway2_b5_call8(0x80146930u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u))

@@ -54,9 +54,9 @@ void ShadowInit(void)
 
 
 /* SF1 unit: claude_main_r12 part 4 of 7 */
-/* 0x800937DC: sub_800937DC (prototype shadow.c func_800915DC, a static with no MAP entry). Shadow intensity of an object whose model has flag 0x400000: the largest bounding box extent / 16 clamped to 0..255 into the three colour bytes (returns 1), else 0. Same as the prototype (its MAX/MIN macros). Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/shadow.c, used with the author's permission) as orientation. PS1-only. */
+/* 0x800937DC: ShadowGetIntensity (prototype shadow.c func_800915DC, a static with no MAP entry). Shadow intensity of an object whose model has flag 0x400000: the largest bounding box extent / 16 clamped to 0..255 into the three colour bytes (returns 1), else 0. Same as the prototype (its MAX/MIN macros). Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/shadow.c, used with the author's permission) as orientation. PS1-only. */
 #ifdef SF_PS1_MATCHING
-uint8_t sub_800937DC(SfShObj *obj, uint8_t *rgb)
+uint8_t ShadowGetIntensity(SfShObj *obj, uint8_t *rgb)
 {
     SfShBox *box;
     int32_t level;
@@ -78,9 +78,9 @@ uint8_t sub_800937DC(SfShObj *obj, uint8_t *rgb)
 
 
 /* SF1 unit: demo_map_matches part 161 of 270 */
-/* 0x800938CC: sub_800938CC (prototype counterpart func_800916CC (shadow.c), unnamed in both MAPs). Shadow texture poly build: loads the shadow texture record, then for each active shadow-packet entry transforms its corner vertices to screen space through the camera, builds a flat textured quad with the entry's depth and adds it to the display list, deleting the poly when the entry is flagged hidden. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x800938CC: ShadowBuildPolys (prototype counterpart func_800916CC (shadow.c), unnamed in both MAPs). Shadow texture poly build: loads the shadow texture record, then for each active shadow-packet entry transforms its corner vertices to screen space through the camera, builds a flat textured quad with the entry's depth and adds it to the display list, deleting the poly when the entry is flagged hidden. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_800938CC(uint8_t *shadow, int32_t *center, int32_t *points, int32_t count, uint8_t *rgb)
+void ShadowBuildPolys(uint8_t *shadow, int32_t *center, int32_t *points, int32_t count, uint8_t *rgb)
 {
     typedef struct SfShTexImage {
         uint32_t *tim;
@@ -150,9 +150,9 @@ void sub_800938CC(uint8_t *shadow, int32_t *center, int32_t *points, int32_t cou
 }
 #endif
 
-/* 0x80094668: sub_80094668 (prototype counterpart func_80092468 (shadow.c), unnamed in both MAPs; the name stays sub_ because existing callers declare it). Shadow packet update for one object: rejects objects outside the camera (or sniper camera when sniper mode is active) range, computes the object's ground shadow placement and corners through sub_80093AC0 and sub_800937DC, then emits the textured shadow polys through sub_800938CC; returns nonzero when a shadow was produced. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80094668: ShadowUpdateObject (prototype counterpart func_80092468 (shadow.c), unnamed in both MAPs; the name stays sub_ because existing callers declare it). Shadow packet update for one object: rejects objects outside the camera (or sniper camera when sniper mode is active) range, computes the object's ground shadow placement and corners through ShadowCalculateFootprint and ShadowGetIntensity, then emits the textured shadow polys through ShadowBuildPolys; returns nonzero when a shadow was produced. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-uint8_t sub_80094668(uint32_t object, SfShadowPacket *packet, int32_t mode)
+uint8_t ShadowUpdateObject(uint32_t object, SfShadowPacket *packet, int32_t mode)
 {
     typedef struct SfSdVec {
         int32_t vx;
@@ -176,9 +176,9 @@ uint8_t sub_80094668(uint32_t object, SfShadowPacket *packet, int32_t mode)
         uint8_t pad00[12];
         SfSdState *state;
     } SfSdObj;
-    extern uint8_t SfSdOutline(SfSdObj *obj, SfSdVec *center, SfSdVec *points, int32_t count) __asm__("sub_80093AC0");
-    extern uint8_t SfSdColour(SfSdObj *obj, uint8_t *rgb) __asm__("sub_800937DC");
-    extern void SfSdDraw(SfShadowPacket *shadow, SfSdVec *center, SfSdVec *points, int32_t count, uint8_t *rgb) __asm__("sub_800938CC");
+    extern uint8_t SfSdOutline(SfSdObj *obj, SfSdVec *center, SfSdVec *points, int32_t count) __asm__("ShadowCalculateFootprint");
+    extern uint8_t SfSdColour(SfSdObj *obj, uint8_t *rgb) __asm__("ShadowGetIntensity");
+    extern void SfSdDraw(SfShadowPacket *shadow, SfSdVec *center, SfSdVec *points, int32_t count, uint8_t *rgb) __asm__("ShadowBuildPolys");
     extern void SfSdSetup(void *camera, void *matrix) __asm__("EGSDisplaySetupTransformLocalToScreen");
     extern void SfSdProject(SfSdVec *in, SfSdVec *out) __asm__("EGSDisplayTransformWorldToScreen");
     extern int32_t SfSdSniperMode __asm__("gSniperMode");
@@ -224,9 +224,9 @@ uint8_t sub_80094668(uint32_t object, SfShadowPacket *packet, int32_t mode)
 
 
 /* SF1 unit: demo_map_matches part 163 of 270 */
-/* 0x80093AC0: sub_80093AC0 (prototype counterpart func_800918C0 (shadow.c), unnamed in both MAPs; the name stays sub_ because existing callers declare it). Character shadow footprint: for character objects with a shadow-casting model, builds a ground-aligned basis from the object's facing, measures the extent of five key bones in that basis to get a bounding rectangle, then writes the footprint centre and 4, 6 or 8 corner points (mirrored through the centre) in world space; returns 1, or 0 for non-characters, hidden models or an unsupported corner count. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80093AC0: ShadowCalculateFootprint (prototype counterpart func_800918C0 (shadow.c), unnamed in both MAPs; the name stays sub_ because existing callers declare it). Character shadow footprint: for character objects with a shadow-casting model, builds a ground-aligned basis from the object's facing, measures the extent of five key bones in that basis to get a bounding rectangle, then writes the footprint centre and 4, 6 or 8 corner points (mirrored through the centre) in world space; returns 1, or 0 for non-characters, hidden models or an unsupported corner count. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-uint8_t sub_80093AC0(void *objArg, void *centerArg, void *pointsArg, int32_t count)
+uint8_t ShadowCalculateFootprint(void *objArg, void *centerArg, void *pointsArg, int32_t count)
 {
     typedef struct SfOlVec {
         int32_t vx;
@@ -485,7 +485,7 @@ uint8_t sub_80093AC0(void *objArg, void *centerArg, void *pointsArg, int32_t cou
 
 /* SF1 unit: counterpart_matches part 65 of 127 */
 /* 0x80094820: Shadow pool helper with no MAP symbol (the prototype ShadowInit covers this span). Deletes the four display polys of a shadow packet. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
-void sub_80094820(SfShadowPacket *packet)
+void ShadowDeletePolys(SfShadowPacket *packet)
 {
     int32_t i;
     uint32_t *poly;
@@ -533,7 +533,7 @@ void ShadowProcess(void)
         packet = mShadowPool;
         do {
             next = node->next;
-            if (count < 6 && sub_80094668(node->object, packet, 4)) {
+            if (count < 6 && ShadowUpdateObject(node->object, packet, 4)) {
                 packet++;
                 count++;
             }
@@ -542,7 +542,7 @@ void ShadowProcess(void)
         } while (node != 0);
     }
     for (; count < 6; count++)
-        sub_80094820(&mShadowPool[count]);
+        ShadowDeletePolys(&mShadowPool[count]);
 }
 
 
@@ -623,9 +623,9 @@ uint8_t sub_8009498C(void *normalArg, void *outArg)
 
 
 /* SF1 unit: demo_map_matches part 197 of 270 */
-/* 0x80094DEC: sub_80094DEC (authored name; retail-only routine with no counterpart in either MAP). Retail-only movement bounding box: builds the min/max corners from the start position, the movement vector (clamped to 0 on each side) and the XZ/Y spreads, using round-toward-zero 12-bit fixed-point scaling, offset by the radius on X/Z and by the low/high Y bounds. Reconstructed from the US retail executable. */
+/* 0x80094DEC: CollisionBuildSweepBounds (authored name; retail-only routine with no counterpart in either MAP). Retail-only movement bounding box: builds the min/max corners from the start position, the movement vector (clamped to 0 on each side) and the XZ/Y spreads, using round-toward-zero 12-bit fixed-point scaling, offset by the radius on X/Z and by the low/high Y bounds. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-void sub_80094DEC(int32_t *pos, int32_t radius, int32_t low_y, int32_t high_y,
+void CollisionBuildSweepBounds(int32_t *pos, int32_t radius, int32_t low_y, int32_t high_y,
                   int32_t *move, int32_t spread_xz, int32_t spread_y, int32_t *box)
 {
 #define SF_BOX_FIX12(x) ((x) >= 0 ? (x) >> 12 : -(-(x) >> 12))
@@ -649,7 +649,7 @@ void sub_80094DEC(int32_t *pos, int32_t radius, int32_t low_y, int32_t high_y,
 #pragma warning(disable: 4210) /* block-scope declarations */
 #endif
 
-/* 0x800950C4: sub_800950C4 (authored name; called by sub_80096A30 when byte 56 stays set). Motion segment setup for an object state: when the limit reaches the duration, start/end points along the shape's direction (EGSMathFIXMul by duration - elapsed + offset and by duration) and their difference; otherwise the per-tick motion (EGSMathFIXDiv of motion by duration) scaled by elapsed - offset, start = step - motion, end = start, difference zero. offset = state->offset * 4096. The state is viewed through a block-scope struct #define over the byte pointer parameter (borderline, same convention as earlier MAIN rows). FORCED (shaping_local, 2 locals): the first FIXDiv result is held in a temporary and motion[1] is loaded before the scaled.x store, so the store fills the second FIXDiv call's delay slot like retail. Natural best 117/120 words (match-main r10c19, only that store slot differs). PS1-only. */
+/* 0x800950C4: sub_800950C4 (authored name; called by CollisionTestFaceContact when byte 56 stays set). Motion segment setup for an object state: when the limit reaches the duration, start/end points along the shape's direction (EGSMathFIXMul by duration - elapsed + offset and by duration) and their difference; otherwise the per-tick motion (EGSMathFIXDiv of motion by duration) scaled by elapsed - offset, start = step - motion, end = start, difference zero. offset = state->offset * 4096. The state is viewed through a block-scope struct #define over the byte pointer parameter (borderline, same convention as earlier MAIN rows). FORCED (shaping_local, 2 locals): the first FIXDiv result is held in a temporary and motion[1] is loaded before the scaled.x store, so the store fills the second FIXDiv call's delay slot like retail. Natural best 117/120 words (match-main r10c19, only that store slot differs). PS1-only. */
 #ifdef SF_PS1_MATCHING
 void sub_800950C4(uint8_t *object)
 {
@@ -726,9 +726,9 @@ void sub_800950C4(uint8_t *object)
 
 
 /* SF1 unit: demo_map_matches part 195 of 270 */
-/* 0x800952A4: sub_800952A4 (authored name; retail-only routine with no counterpart in either MAP). Retail-only polygon edge test: walks the polygon edges and returns 0 as soon as the point lies outside an edge by more than the scaled margin (dot product against the octagonal-approximated edge length), otherwise 1. Reconstructed from the US retail executable. */
+/* 0x800952A4: CollisionPointInsideEdges (authored name; retail-only routine with no counterpart in either MAP). Retail-only polygon edge test: walks the polygon edges and returns 0 as soon as the point lies outside an edge by more than the scaled margin (dot product against the octagonal-approximated edge length), otherwise 1. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_800952A4(int32_t *pos, void *edges, int32_t margin)
+int32_t CollisionPointInsideEdges(int32_t *pos, void *edges, int32_t margin)
 {
     typedef struct SfEdgePoint {
         int32_t count;
@@ -804,9 +804,9 @@ int32_t sub_800952A4(int32_t *pos, void *edges, int32_t margin)
 #pragma warning(disable: 4210) /* block-scope declarations */
 #endif
 
-/* 0x80095464: sub_80095464 (retail-only, no prototype MAP name; next to the shadow code). Point-in-face test: projects the face onto the plane of the dominant axis of its normal (largest of abs(normal) via MAX), takes the point's two other coordinates in whole units (rounded toward zero; the leading one negated when the normal points the positive way, with the edge differences flipped to keep the winding) and the vertex offsets from vertex 0, then returns sub_800952A4(probe, projected, margin). Written fresh from the retail disassembly (Copilot draft round193-polygon-projection.c scored 4/354): abs() is the libc builtin (gcc expand_abs gives retail's move/negu pattern), MAX/WHOLE/REVERSE are block-local macros. FORCED (shaping_local, 1 construct): an unused 8-byte local only gives retail's 128-byte frame; natural form 350/354 words (frame 120). PS1-only. */
+/* 0x80095464: CollisionPointInFace (retail-only, no prototype MAP name; next to the shadow code). Point-in-face test: projects the face onto the plane of the dominant axis of its normal (largest of abs(normal) via MAX), takes the point's two other coordinates in whole units (rounded toward zero; the leading one negated when the normal points the positive way, with the edge differences flipped to keep the winding) and the vertex offsets from vertex 0, then returns CollisionPointInsideEdges(probe, projected, margin). Written fresh from the retail disassembly (Copilot draft round193-polygon-projection.c scored 4/354): abs() is the libc builtin (gcc expand_abs gives retail's move/negu pattern), MAX/WHOLE/REVERSE are block-local macros. FORCED (shaping_local, 1 construct): an unused 8-byte local only gives retail's 128-byte frame; natural form 350/354 words (frame 120). PS1-only. */
 #ifdef SF_PS1_MATCHING
-uint8_t sub_80095464(int32_t *point, void *faceArg, int32_t margin)
+uint8_t CollisionPointInFace(int32_t *point, void *faceArg, int32_t margin)
 {
     typedef struct SfPpVertex {
         int16_t x, y, z;
@@ -822,7 +822,7 @@ uint8_t sub_80095464(int32_t *point, void *faceArg, int32_t margin)
         int32_t count, x, y, z;
     } SfPpPoint;
     extern int abs(int);
-    extern int32_t sub_800952A4(int32_t *probe, SfPpPoint *points, int32_t margin);
+    extern int32_t CollisionPointInsideEdges(int32_t *probe, SfPpPoint *points, int32_t margin);
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
 #define WHOLE(v) ((v) >= 0 ? (v) >> 12 : -(-(v) >> 12))
 #define REVERSE(v) ((v) >= 0 ? -((v) >> 12) : -(v) >> 12)
@@ -903,7 +903,7 @@ uint8_t sub_80095464(int32_t *point, void *faceArg, int32_t margin)
             }
         }
     }
-    return sub_800952A4(probe, projected, margin);
+    return CollisionPointInsideEdges(probe, projected, margin);
 #undef MAX
 #undef WHOLE
 #undef REVERSE
@@ -919,7 +919,7 @@ uint8_t sub_80095464(int32_t *point, void *faceArg, int32_t margin)
  * shaping_local preserves the dot spill, bounds result and spread comparison.
  * volatile repeats each edge pointer read. offset_arithmetic covers the
  * pre-test owner fetch. spelled_arithmetic preserves wrapping and Q12 shifts. */
-uint8_t sub_800959EC(int32_t *start, int32_t *step, int32_t *direction, int32_t *end)
+uint8_t GameCamCollide(int32_t *start, int32_t *step, int32_t *direction, int32_t *end)
 {
     typedef struct {
         int32_t v[3];
@@ -966,8 +966,8 @@ uint8_t sub_800959EC(int32_t *start, int32_t *step, int32_t *direction, int32_t 
     extern const Vector D_800135C4;
     extern int32_t gCASJoystickGobjID;
     extern int32_t SfGameCameraGetModeWord5C(void);
-    extern void sub_80094DEC(int32_t *, int32_t, int32_t, int32_t, int32_t *, int32_t, int32_t, int32_t *);
-    extern void sub_80096A30(uint8_t *);
+    extern void CollisionBuildSweepBounds(int32_t *, int32_t, int32_t, int32_t, int32_t *, int32_t, int32_t, int32_t *);
+    extern void CollisionTestFaceContact(uint8_t *);
     Vector normal_step;
     Clip clip;
     int32_t bounds[8];
@@ -1018,7 +1018,7 @@ uint8_t sub_800959EC(int32_t *start, int32_t *step, int32_t *direction, int32_t 
                 spread = CMAX(CABS(clip.limit), CABS(clip.scale));
             else
                 spread = CABS(clip.bias);
-            sub_80094DEC(clip.position.v, clip.radius, (uint32_t)clip.position.v[1] - clip.radius,
+            CollisionBuildSweepBounds(clip.position.v, clip.radius, (uint32_t)clip.position.v[1] - clip.radius,
                          (uint32_t)clip.position.v[1] + clip.radius, clip.movement.v, spread, spread, bounds);
         } else {
             clip.position = *(const Vector *)end;
@@ -1031,7 +1031,7 @@ uint8_t sub_800959EC(int32_t *start, int32_t *step, int32_t *direction, int32_t 
             clip.movement.v[2] = 0;
             clip.slide_limit = 0;
             spread = 0x20000;
-            sub_80094DEC(clip.position.v, clip.radius, (uint32_t)clip.position.v[1] - clip.radius,
+            CollisionBuildSweepBounds(clip.position.v, clip.radius, (uint32_t)clip.position.v[1] - clip.radius,
                          (uint32_t)clip.position.v[1] + clip.radius, clip.movement.v, spread, spread, bounds);
         }
         for (list = 0; list < 2; ++list) {
@@ -1104,7 +1104,7 @@ uint8_t sub_800959EC(int32_t *start, int32_t *step, int32_t *direction, int32_t 
                     dot = (int32_t)(0u - (uint32_t)dot);
                     clip.limit = 32 * Q12(3723 * (ANGLE(dot) + 409));
                 }
-                sub_80096A30((uint8_t *)&clip);
+                CollisionTestFaceContact((uint8_t *)&clip);
                 /* Reject nonzero edge lengths below 24. */
                 if (clip.hit == 1) {
                     for (j = 0; j < clip.face->vertices; ++j) {
@@ -1177,7 +1177,7 @@ uint8_t sub_800959EC(int32_t *start, int32_t *step, int32_t *direction, int32_t 
 /* SF1 unit: demo_map_matches part 250 of 270 */
 /* US retail 0x80096708: checks a movement segment against a plane and records the corrected contact offset. */
 #ifdef SF_PS1_MATCHING
-void sub_80096708(uint8_t *record)
+void CollisionTestPlaneContact(uint8_t *record)
 {
     typedef struct { int32_t x, y, z, pad; } SfPlaneVector;
     typedef struct {
@@ -1263,16 +1263,16 @@ void sub_80096708(uint8_t *record)
 
 
 /* SF1 unit: claude_main_r1 part 20 of 29 */
-/* 0x80096A30: sub_80096A30 (retail inventory name). Updates an object with sub_80096708, then while its byte 56 is set re-evaluates it with sub_80095464 and calls sub_800950C4 when it stays set. Match-main round 2, reconstructed from the US retail executable. */
-void sub_80096A30(uint8_t *obj)
+/* 0x80096A30: CollisionTestFaceContact (retail inventory name). Updates an object with CollisionTestPlaneContact, then while its byte 56 is set re-evaluates it with CollisionPointInFace and calls sub_800950C4 when it stays set. Match-main round 2, reconstructed from the US retail executable. */
+void CollisionTestFaceContact(uint8_t *obj)
 {
-    extern void sub_80096708(uint8_t *obj);
-    extern uint8_t sub_80095464(uint8_t *a, int32_t b, int32_t c);
+    extern void CollisionTestPlaneContact(uint8_t *obj);
+    extern uint8_t CollisionPointInFace(uint8_t *a, int32_t b, int32_t c);
     extern void sub_800950C4(uint8_t *obj);
 
-    sub_80096708(obj);
+    CollisionTestPlaneContact(obj);
     if (obj[56]) {
-        obj[56] = sub_80095464(obj + 68, *(int32_t *)(obj + 36), *(int32_t *)(obj + 48));
+        obj[56] = CollisionPointInFace(obj + 68, *(int32_t *)(obj + 36), *(int32_t *)(obj + 48));
         if (obj[56])
             sub_800950C4(obj);
     }
@@ -1291,7 +1291,7 @@ void sub_80096A30(uint8_t *obj)
  * volatile keeps the first hit read after the probe. offset_arithmetic
  * locates packed flag words and owner records. spelled_arithmetic keeps
  * the retail fixed-point scaling and sign handling. */
-void sub_80096A90(SfCdGobj *actor_input, SfCdDet *detector_input, int32_t correction_limit, void *slots_input,
+void CollisionDetectorCollideFaces(SfCdGobj *actor_input, SfCdDet *detector_input, int32_t correction_limit, void *slots_input,
                   int32_t *count)
 {
     typedef struct {
@@ -1351,8 +1351,8 @@ void sub_80096A90(SfCdGobj *actor_input, SfCdDet *detector_input, int32_t correc
         Polygon *polygon;
     } Collision;
     extern void *sub_80097F98(void *);
-    extern void sub_80094DEC(int32_t *, int32_t, int32_t, int32_t, int32_t *, int32_t, int32_t, int32_t *);
-    extern void sub_80096A30(uint8_t *);
+    extern void CollisionBuildSweepBounds(int32_t *, int32_t, int32_t, int32_t, int32_t *, int32_t, int32_t, int32_t *);
+    extern void CollisionTestFaceContact(uint8_t *);
     register Detector *detector __asm__("$23") = (Detector *)(void *)detector_input;
     Vector lo, hi;
     union {
@@ -1396,7 +1396,7 @@ void sub_80096A90(SfCdGobj *actor_input, SfCdDet *detector_input, int32_t correc
     int32_t solidBit;
     SfFlInfo *owner;
     extern void sub_80015364(uint8_t, uint8_t, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t);
-    extern void sub_80097ED8(uint8_t *, uint8_t *);
+    extern void CollisionCopyPolygonPoints(uint8_t *, uint8_t *);
     int32_t modelClass;
     int32_t actorId;
     int32_t objectId;
@@ -1521,7 +1521,7 @@ void sub_80096A90(SfCdGobj *actor_input, SfCdDet *detector_input, int32_t correc
         radius = radB;
 
     preferTop = spreadB < spreadT;
-    sub_80094DEC(origin, radius, lo.y, hi.y, motion.words, (preferTop == 0 ? spreadB : spreadT),
+    CollisionBuildSweepBounds(origin, radius, lo.y, hi.y, motion.words, (preferTop == 0 ? spreadB : spreadT),
                  (preferTop == 0 ? spreadB : spreadT), bounds);
 
     record.upper_limit = 19648;
@@ -1625,7 +1625,7 @@ void sub_80096A90(SfCdGobj *actor_input, SfCdDet *detector_input, int32_t correc
                             record.lower_limit = scaleB;
                             record.clearance = radB;
 
-                            sub_80096A30((uint8_t *)&record);
+                            CollisionTestFaceContact((uint8_t *)&record);
                             __asm__ volatile("" : : "m"(record.hit));
                         }
                     } else if ((face->polygon.embedded.xyz.flags & 4) != 0 && slope < 2048) {
@@ -1642,7 +1642,7 @@ void sub_80096A90(SfCdGobj *actor_input, SfCdDet *detector_input, int32_t correc
                         __asm__("" : : "m"(record.tolerance));
                         record.clearance = radT;
 
-                        sub_80096A30((uint8_t *)&record);
+                        CollisionTestFaceContact((uint8_t *)&record);
                     }
                     if (record.hit) {
                         ownerIndex = (int32_t)(((uint32_t)poly->embedded.xyz.flags << 18) >> 22) - 1;
@@ -1803,7 +1803,7 @@ void sub_80096A90(SfCdGobj *actor_input, SfCdDet *detector_input, int32_t correc
                                             onWall = 1;
                                         if (collect == one && (int32_t)*count < 15) {
                                             output = slots[*count];
-                                            sub_80097ED8((uint8_t *)poly, (uint8_t *)output);
+                                            CollisionCopyPolygonPoints((uint8_t *)poly, (uint8_t *)output);
                                             if (ownerIndex >= 0 && ownerIndex != 666 &&
                                                 ((contactClass = gameObjectsModelInfo[gameObjectsInfo[ownerIndex]
                                                                                           .definition_00]
@@ -1874,8 +1874,8 @@ void sub_80096A90(SfCdGobj *actor_input, SfCdDet *detector_input, int32_t correc
 
 
 /* SF1 unit: claude_main_r3 part 31 of 35 */
-/* 0x80097ED8: sub_80097ED8 (retail inventory name). Copies a polygon (count, up to four halfword points and a centre) into a 32-bit point record and marks it valid. Match-main round 3, reconstructed from the US retail executable. */
-void sub_80097ED8(uint8_t *src, uint8_t *dst)
+/* 0x80097ED8: CollisionCopyPolygonPoints (retail inventory name). Copies a polygon (count, up to four halfword points and a centre) into a 32-bit point record and marks it valid. Match-main round 3, reconstructed from the US retail executable. */
+void CollisionCopyPolygonPoints(uint8_t *src, uint8_t *dst)
 {
     typedef struct SfPcIn {
         int32_t count;

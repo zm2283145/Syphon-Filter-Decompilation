@@ -4,7 +4,7 @@
   "file_sha256": "b7e15fa9ed72496f3a5785b9538403e588b81ac4b02518140cbce61612be6290",
   "load_address": "0x80146630",
   "header": "include/sf/overlay_whouse.h",
-  "header_sha256": "ac1aaf43fb785efd937532ae6a7103c557688648189d1bec0a4b4c9c6dbd363f",
+  "header_sha256": "574cf1873e21b6e32c09682e8c88de825764401cf3cff65822fe1cf7080dbf02",
   "functions": [
     {
       "name": "WhouseCountdownExpired",
@@ -13,9 +13,9 @@
       "size": 164,
       "target_sha256": "d6ab168b4e02e58c1f77e9896e2216508a88694c51104d5d7dd3c187fef30fca",
       "native_source": "src/overlays/whouse.c",
-      "native_body_sha256": "694e2067af9cc474536e21eaef4745bc052d9190fe36457153238c6b468343a9",
+      "native_body_sha256": "fc4eb5d6728b86bfd52482e1ae63624ccd8ca40cac04eb165963fab70dd8d5f1",
       "guest_source": "src/xport/overlays/whouse/counterparts.c",
-      "guest_body_sha256": "c55ae66d65ed3bbae1feda7349740a1b30aa7ef8723910b34ac76afba6cc2f47",
+      "guest_body_sha256": "eb522fdf6d78e2661ffc1595071c718473ac4d8994b291b9595a07529e1d2d3f",
       "compiler": "gcc-2.7.2-psx",
       "compiler_extra_flags": [],
       "assembler_flags": [],
@@ -65,7 +65,7 @@
           "address": "0x800cc790"
         },
         {
-          "name": "sf_whouse_sub_80050AB0",
+          "name": "sf_whouse_ParticleFireWaveDeath",
           "address": "0x80050ab0"
         },
         {
@@ -81,9 +81,9 @@
       "size": 56,
       "target_sha256": "f2382f202b8be88d5d8444519013a60d664dc4d98911c2785955216394118d3f",
       "native_source": "src/overlays/whouse.c",
-      "native_body_sha256": "cbd4b63877642cf781d5dd5e2dae87fcce7d63496f5d861d2288bc34e2b6a932",
+      "native_body_sha256": "f585befe8bef51991b7151639a83f00f9854ad833257a5e7c66bff7808d06550",
       "guest_source": "src/xport/overlays/whouse/leaves.c",
-      "guest_body_sha256": "09e7078d92158ec7723c33ffa8e23a93e130a580730d779aed67f8b1c3b171f5",
+      "guest_body_sha256": "a86f5543a512b8b9b60e2e5d84600a5ee8fee1436c71bbd14e3b5ba8b4387e62",
       "compiler": "gcc-2.7.2-psx",
       "compiler_extra_flags": [],
       "assembler_flags": [],
@@ -94,7 +94,7 @@
           "address": "0x8006bc98"
         },
         {
-          "name": "sub_8006D6E0",
+          "name": "SysSoundQueueExciteSong",
           "address": "0x8006d6e0"
         }
       ]
@@ -127,9 +127,9 @@
       "size": 364,
       "target_sha256": "91548bd2cd501449de8e98e551111f1744906763266bcd3f9eee36b741ebf5e6",
       "native_source": "src/overlays/whouse.c",
-      "native_body_sha256": "5647197c08254441de6a6292ad9ea76e979ba92aa5ff41f2c3ba20cf05dafa9d",
+      "native_body_sha256": "0dfaac5abfe0b77a0f2fa0c8fe55d4935c738962e20b898565d73df7829b1c1b",
       "guest_source": "src/xport/overlays/whouse/counterparts.c",
-      "guest_body_sha256": "2ecc4141bdfa17a3014b78c90b21d019b2a2cec83e4ccb67e020be185e4cdf3a",
+      "guest_body_sha256": "6d3177360b3a1f69563328fa79e9ebea74df57e3b4975f7dbddef3c79378c55a",
       "compiler": "gcc-2.7.2-psx",
       "compiler_extra_flags": [],
       "assembler_flags": [],
@@ -181,7 +181,7 @@
           "address": "0x80092308"
         },
         {
-          "name": "sf_whouse_sub_80017ED8",
+          "name": "sf_whouse_LevelObjectiveAdd",
           "address": "0x80017ed8"
         },
         {
@@ -369,9 +369,9 @@
       "size": 96,
       "target_sha256": "58fe44deb8dd9dfaa78ca8df559f1a6f83aba440e740b5e5302af3b39c1c0e77",
       "native_source": "src/overlays/whouse.c",
-      "native_body_sha256": "4a9426fefe589074b1f16a00e624111f0800bf89d8d9f1b6bd72441ebbb3d531",
+      "native_body_sha256": "53fc82dd536c129cc62c5f884d131a760ea741196f8819654da150e1041e7f3e",
       "guest_source": "src/xport/overlays/whouse/leaves.c",
-      "guest_body_sha256": "3c555006e2838e0870b1f5d44b592575514589ba6c228556048d061129b9f525",
+      "guest_body_sha256": "8956b4b4d55ab56ad9361a7cc83e033a42c6420bfb63861460efff264fb9634f",
       "compiler": "gcc-2.7.2-psx",
       "compiler_extra_flags": [],
       "assembler_flags": [],
@@ -391,7 +391,7 @@
       ],
       "external_functions": [
         {
-          "name": "sub_80017BB0",
+          "name": "LevelReportMissionFailed",
           "address": "0x80017bb0"
         }
       ]
@@ -985,9 +985,9 @@
       "size": 88,
       "target_sha256": "b3ad86e7d229b0dbf5d8ee12a6e7180f3a3ab3ff3e19fca3b2a5dc79db6a53b8",
       "native_source": "src/overlays/whouse.c",
-      "native_body_sha256": "24d210f9b67432649c3f34c120b7ac40b6cefb73ce590bafb61d4d59f4949ed8",
+      "native_body_sha256": "f2cdb68e84a0e02bcfa462ab9d8e65ebe09bc9c5990370f983dec4bf25c1c756",
       "guest_source": "src/xport/overlays/whouse/leaves.c",
-      "guest_body_sha256": "b2f71fb236fd028691e643da77268046f87efe1f2b57e7fc211c4d9444d8be78",
+      "guest_body_sha256": "cda884f403ee21693dabeb84fa8fd128584be30e3de1c9ae6f95e31be6722e13",
       "compiler": "gcc-2.7.2-psx",
       "compiler_extra_flags": [],
       "assembler_flags": [],
@@ -1005,7 +1005,7 @@
           "address": "0x8006c620"
         },
         {
-          "name": "sub_80017BB0",
+          "name": "LevelReportMissionFailed",
           "address": "0x80017bb0"
         }
       ]

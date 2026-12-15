@@ -27,7 +27,7 @@ void sf_Subway2FinishBombCountdown(void)
     extern Object *sf_subway2_agent_801478B4;
     extern void ObjectBigExplosionFX(int16_t, int32_t *, int32_t, int32_t, int32_t);
     extern void DamageExplosion(int32_t, void *, uint8_t);
-    extern void sub_80066934(int32_t);
+    extern void NPCActivateGobj(int32_t);
     extern void SysPlayXA(int32_t, void *, int32_t);
     extern void InterfaceCountdownAbort(void);
     int32_t position[4];
@@ -49,7 +49,7 @@ void sf_Subway2FinishBombCountdown(void)
     id = sf_subway2_half_801478B8;
     ObjectBigExplosionFX(id, position, 6144, 5, 10);
     DamageExplosion(id, position, 0);
-    sub_80066934(sf_subway2_agent_801478B4->id);
+    NPCActivateGobj(sf_subway2_agent_801478B4->id);
     SysPlayXA(115, 0, 1);
     InterfaceCountdownAbort();
     sf_subway2_byte_801478C0 = 0;

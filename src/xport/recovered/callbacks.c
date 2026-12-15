@@ -360,23 +360,23 @@ sint32 sf_recovered_callbacks(uint32 target, uint32 argc, const uint32 *args, ui
         return 1;
     case 0x80019B94u:
         if (argc < 3u || args == NULL) return -3;
-        *result = (uint32)sf_sub_80019B94((sint32)args[0], (sint32)args[1], args[2]);
+        *result = (uint32)sf_CameraTransformPointLevel((sint32)args[0], (sint32)args[1], args[2]);
         return 1;
 #endif
 
 case 0x80019630u:
     if(argc<2u || args==NULL)return -2;
-    sf_sub_80019630((sint32)args[0],args[1]);*result=0u;return 1;
+    sf_CameraWrapAngle((sint32)args[0],args[1]);*result=0u;return 1;
 case 0x800196ACu:
     if(argc<3u || args==NULL)return -3;
-    sf_sub_800196AC((sint32)args[0],(sint32)args[1],args[2]);*result=0u;return 1;
+    sf_CameraUnwrapAngleNear((sint32)args[0],(sint32)args[1],args[2]);*result=0u;return 1;
 case 0x800D92F0u:
     if(argc<3u || args==NULL)return -3;
     *result=(uint32)sf_EGSMath_ValueModulus((sint32)args[0],(sint32)args[1],args[2]);return 1;
 
     case 0x80040328u:
         if (argc < 1u || args == NULL) return -1;
-        *result = (uint32)sf_sub_80040328(args[0]);
+        *result = (uint32)sf_InterfaceBuildWeaponStrip(args[0]);
         return 1;
 
     case 0x80040BA8u:
@@ -386,15 +386,15 @@ case 0x800D92F0u:
 
     case 0x8001902Cu:
         if (argc < 2u || args == NULL) return -2;
-        *result = (uint32)sf_sub_8001902C(args[0], (sint32)args[1]);
+        *result = (uint32)sf_CameraMoveSetVectorClamped(args[0], (sint32)args[1]);
         return 1;
     case 0x800191F0u:
         if (argc < 2u || args == NULL) return -2;
-        *result = (uint32)sf_sub_800191F0(args[0], (sint32)args[1]);
+        *result = (uint32)sf_CameraMoveSetAngleClamped(args[0], (sint32)args[1]);
         return 1;
     case 0x800193ECu:
         if (argc < 2u || args == NULL) return -2;
-        *result = (uint32)sf_sub_800193EC(args[0], args[1]);
+        *result = (uint32)sf_CameraMoveSetAngleFromDirection(args[0], args[1]);
         return 1;
 
     case 0x800E0C00u:
@@ -443,7 +443,7 @@ case 0x800D92F0u:
 
     case 0x80019A3Cu:
         if (argc < 3u || args == NULL) return -3;
-        *result = (uint32)sf_sub_80019A3C(args[0], args[1], args[2]);
+        *result = (uint32)sf_CameraUpdatePositionState(args[0], args[1], args[2]);
         return 1;
     case 0x800D94C8u:
         if (argc < 2u || args == NULL) return -2;
@@ -462,12 +462,12 @@ case 0x800D92F0u:
         return 1;
     case 0x80019d60u:
         if (argc < 1u || args == NULL) return -1;
-        sf_sub_80019D60(args[0]);
+        sf_CameraUpdateLeadPosition(args[0]);
         *result = 0u;
         return 1;
     case 0x80019dbcu:
         if (argc < 1u || args == NULL) return -1;
-        sf_sub_80019DBC(args[0]);
+        sf_CameraUpdateWatchPosition(args[0]);
         *result = 0u;
         return 1;
 
@@ -477,44 +477,44 @@ case 0x800D92F0u:
         return 1;
     case 0x80018E78u:
         if (argc < 2u || args == NULL) return -2;
-        *result = (uint32)sf_sub_80018E78(args[0], args[1]);
+        *result = (uint32)sf_CameraMoveSetTarget(args[0], args[1]);
         return 1;
     case 0x80018EF4u:
         if (argc < 2u || args == NULL) return -2;
-        *result = (uint32)sf_sub_80018EF4(args[0], args[1]);
+        *result = (uint32)sf_CameraMoveSetDirection(args[0], args[1]);
         return 1;
     case 0x80018F3Cu:
         if (argc < 2u || args == NULL) return -2;
-        *result = (uint32)sf_sub_80018F3C(args[0], args[1]);
+        *result = (uint32)sf_CameraMoveAddTarget(args[0], args[1]);
         return 1;
     case 0x80018FB8u:
         if (argc < 2u || args == NULL) return -2;
-        *result = (uint32)sf_sub_80018FB8(args[0], args[1]);
+        *result = (uint32)sf_CameraMoveSetScalarClamped(args[0], args[1]);
         return 1;
     case 0x80019550u:
         if (argc < 2u || args == NULL) return -2;
-        *result = (uint32)sf_sub_80019550(args[0], args[1]);
+        *result = (uint32)sf_CameraMoveAddScalar(args[0], args[1]);
         return 1;
     case 0x80019580u:
         if (argc < 2u || args == NULL) return -2;
-        *result = (uint32)sf_sub_80019580(args[0], args[1]);
+        *result = (uint32)sf_CameraMoveAddVector(args[0], args[1]);
         return 1;
     case 0x800195D8u:
         if (argc < 2u || args == NULL) return -2;
-        *result = (uint32)sf_sub_800195D8(args[0], args[1]);
+        *result = (uint32)sf_CameraMoveAddAngle(args[0], args[1]);
         return 1;
     case 0x800196E4u:
         if (argc < 2u || args == NULL) return -2;
-        *result = (uint32)sf_sub_800196E4(args[0], args[1]);
+        *result = (uint32)sf_CameraMoveSnapToTarget(args[0], args[1]);
         return 1;
 
     case 0x80018CFCu:
         if (argc < 4u || args == NULL) return -4;
-        *result = (uint32)sf_sub_80018CFC(args[0], (sint32)args[1], args[2], args[3]);
+        *result = (uint32)sf_CameraMoveReadValue(args[0], (sint32)args[1], args[2], args[3]);
         return 1;
     case 0x80018D68u:
         if (argc < 4u || args == NULL) return -4;
-        *result = (uint32)sf_sub_80018D68(args[0], args[1], args[2], (sint32)args[3]);
+        *result = (uint32)sf_CameraMoveWriteValue(args[0], args[1], args[2], (sint32)args[3]);
         return 1;
     case 0x80018994u:
         if (argc < 4u || args == NULL) return -4;
@@ -522,7 +522,7 @@ case 0x800D92F0u:
         return 1;
     case 0x80018A70u:
         if (argc < 4u || args == NULL) return -4;
-        *result = (uint32)sf_sub_80018A70((sint32)args[0], args[1], (sint32)args[2], args[3]);
+        *result = (uint32)sf_CameraMoveChannelAccess((sint32)args[0], args[1], (sint32)args[2], args[3]);
         return 1;
     case 0x80018BCCu:
         if (argc < 5u || args == NULL) return -5;
@@ -530,7 +530,7 @@ case 0x800D92F0u:
         return 1;
     case 0x80018C0Cu:
         if (argc < 5u || args == NULL) return -5;
-        *result = (uint32)sf_sub_80018C0C((sint32)args[0], args[1], args[2], args[3], args[4]);
+        *result = (uint32)sf_CameraMoveAccessValue((sint32)args[0], args[1], args[2], args[3], args[4]);
         return 1;
     case 0x8003545Cu:
         if (argc < 1u || args == NULL) return -1;
@@ -538,7 +538,7 @@ case 0x800D92F0u:
         return 1;
     case 0x8001C838u:
         if (argc < 2u || args == NULL) return -2;
-        *result = (uint32)sf_sub_8001C838((sint32)args[0], (sint8)args[1]);
+        *result = (uint32)sf_GameCameraRequestJoystickMode((sint32)args[0], (sint8)args[1]);
         return 1;
     case 0x800354D8u:
         *result = (uint32)sf_GameSysJoystickGetMode();
@@ -551,7 +551,7 @@ case 0x800D92F0u:
         return 1;
     case 0x8001C780u:
         if (argc < 4u || args == NULL) return -4;
-        *result = (uint32)sf_sub_8001C780((sint32)args[0], (sint8)args[1], (sint32)args[2], args[3]);
+        *result = (uint32)sf_GameCameraRequestModeBit((sint32)args[0], (sint8)args[1], (sint32)args[2], args[3]);
         return 1;
     case 0x8001C9F0u:
         if (argc < 3u || args == NULL) return -3;
@@ -2374,7 +2374,7 @@ case 0x800D9DE4u:
         return 1;
     case 0x800BED04u:
         if (argc < 2u || args == NULL) return -2;
-        { uint32 value = (uint32)sf_sub_800BED04((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
+        { uint32 value = (uint32)sf_SoundRegisterVABWhole((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
         return 1;
     case 0x800CA6ECu:
         sf_sub_800CA6EC();
@@ -2386,7 +2386,7 @@ case 0x800D9DE4u:
         return 1;
     case 0x800D85A8u:
         if (argc < 1u || args == NULL) return -1;
-        sf_sub_800D85A8((sint32)args[0]);
+        sf_EGSDeviceVibrateStopInterrupt((sint32)args[0]);
         if (result) *result = 0u;
         return 1;
     case 0x800DB9C0u:
@@ -2406,7 +2406,7 @@ case 0x800D9DE4u:
         if (result) *result = 0u;
         return 1;
     case 0x800CA750u:
-        sf_sub_800CA750();
+        sf_EGSDisplayFadeClear();
         if (result) *result = 0u;
         return 1;
     case 0x800D0028u:
@@ -2414,7 +2414,7 @@ case 0x800D9DE4u:
         { uint32 value = (uint32)sf_sub_800D0028((sint32)args[0]); if (result) *result = value; }
         return 1;
     case 0x800C6264u:
-        sf_sub_800C6264();
+        sf_ResetXARequestQueue();
         if (result) *result = 0u;
         return 1;
     case 0x800DEAE8u:

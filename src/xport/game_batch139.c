@@ -16,7 +16,7 @@ uint32 sub_80150E9C(uint32 record, sint32 kind)
     w_u8(record + 1u, secondary & 0x7Fu);
     if (kind == 46)
     {
-        sub_80032784((sint32)record, (sint32)0x8012C8B0u, 0, 0u);
+        TargetInitGobj((sint32)record, (sint32)0x8012C8B0u, 0, 0u);
         w_u8(r_u32(record + 8u) + 9u, 64u);
         w_u8(record + 32u, r_u8(record + 32u) | 0x80u);
     }

@@ -3,7 +3,7 @@
 #include "sf/upstream_reuse_ram.h"
 uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
 /* TODO Resolve exact missing SDK declarations and adapters */
-extern uint32 sub_80086540(uint16 item, uint32 delay);
+extern uint32 TextExtendStringExpiry(uint16 item, uint32 delay);
 
 extern uint32 sf_memcpy();
 extern uint32 sf_CdControlF();
@@ -220,7 +220,7 @@ sint32 sf_MovementBasicInfoUpdate(uint32 a1, uint32 a2)
 
 // FUNCTION_MARKER 0x8008CD00u 0x8008cd00
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_8008CD00(uint32 a1, sint32 a2)
+sint32 PickupShowStatusMsg(uint32 a1, sint32 a2)
 {
     char *native_a1 = SF_DRAFT_PTR(char, a1);
     FUNCTION_MARKER(0x8008CD00u, "SCUS_942.40");
@@ -237,7 +237,7 @@ sint32 sub_8008CD00(uint32 a1, sint32 a2)
         if ((uint8)SF_DRAFT_PTR(uint8, 0x8012179Cu)[a2] == (uint8)sf_TextComputeChecksum(sf_draft_guest_address(native_a1)))
         {
             v7 = sf_strlen(sf_draft_guest_address(native_a1));
-            sub_80086540(*v4, 2 * v7 + 24);
+            TextExtendStringExpiry(*v4, 2 * v7 + 24);
             LOBYTE(result) = 0;
         }
         else
@@ -294,7 +294,7 @@ uint32 sf_CDLongToPos(sint32 a1, uint32 a2)
 
 // FUNCTION_MARKER 0x8008BFECu 0x8008bfec
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_8008BFEC(sint32 a1)
+sint32 PickupDeletePendingSlot(sint32 a1)
 {
     FUNCTION_MARKER(0x8008BFECu, "SCUS_942.40");
     int v1 = SF_DRAFT_GP;
@@ -438,7 +438,7 @@ sint32 sf_ReverbSet(sint16 a1, sint16 a2)
 
 // FUNCTION_MARKER 0x80097ED8u 0x80097ed8
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80097ED8(sint32 a1, sint32 a2)
+sint32 CollisionCopyPolygonPoints(sint32 a1, sint32 a2)
 {
     FUNCTION_MARKER(0x80097ED8u, "SCUS_942.40");
     int v2;
@@ -478,21 +478,21 @@ sint32 sub_80097ED8(sint32 a1, sint32 a2)
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 // FUNCTION_MARKER 0x80019954u 0x80019954
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80019954(sint32 a1)
+sint32 CameraUpdateInstance(sint32 a1)
 {
     FUNCTION_MARKER(0x80019954u, "SCUS_942.40");
     uint32 context = (uint32)a1;
     uint32 args[1], target;
-    sf_sub_80019D60(a1);
-    sf_sub_80019DBC(a1);
+    sf_CameraUpdateLeadPosition(a1);
+    sf_CameraUpdateWatchPosition(a1);
     target = r_u32(r_u32(context + 8u) + 4u);
     args[0] = context;
     sf_draft_call(target, 1u, args);
-    sub_80019F24(a1);
+    CameraUpdateMoves(a1);
     target = r_u32(r_u32(context + 8u) + 8u);
     args[0] = context;
     sf_draft_call(target, 1u, args);
-    return sub_80019E18(a1);
+    return CameraUpdateFrameTracker(a1);
 }
 
 // FUNCTION_MARKER 0x8001CB20u 0x8001cb20
@@ -504,19 +504,19 @@ sint32 sub_8001CB20(unsigned __int8 a1, sint32 a2, sint32 a3, sint8 a4)
     int v9;
 
     v8[0] = a4;
-    if ((uint8)sf_sub_8001C780(2, a1, sf_draft_guest_address(v8), sf_draft_guest_address(&v9)) == 1)
+    if ((uint8)sf_GameCameraRequestModeBit(2, a1, sf_draft_guest_address(v8), sf_draft_guest_address(&v9)) == 1)
     {
         if (a2)
             (*SF_DRAFT_PTR(uint32, 0x80119194u)) = a2;
         if (a3)
             (*SF_DRAFT_PTR(uint32, 0x80119198u)) = a3;
-        sf_sub_8001B584(v9, a1, v8[0]);
+        sf_GameCameraApplyMode(v9, a1, v8[0]);
     }
-    sf_sub_8001C838(2, a1);
+    sf_GameCameraRequestJoystickMode(2, a1);
     return 1;
 }
 
-/* sf_sub_8001C780 moved to recovered/camera.c; original name unavailable. */
+/* sf_GameCameraRequestModeBit moved to recovered/camera.c; original name unavailable. */
 /* Geometry operation preserves canonical SDK state */
 extern void sf_draft_geometry_8004C654_stage1(sint32 input1, sint32 *output2);
 
@@ -544,7 +544,7 @@ sint32 sub_80085E04(uint32 a1, sint32 a2, sint16 a3, sint16 a4)
     result = v6;
     if (v6 != 0xFFFF)
     {
-        sub_800834D8();
+        TextExpirePersistentStrings();
         v5 = sub_80083584(v6);
         sf_EGSListAdd(0x801160D8u, v5);
         v7 = SF_DRAFT_PTR(int, sub_80083584(v6));
@@ -654,7 +654,7 @@ sint32 sf_InterfaceAnimate(void)
             *SF_DRAFT_PTR(_DWORD, (v0 + 3356)) = v6;
         }
     }
-    sub_8003DB64();
+    InterfaceMetersUpdate();
     return v1;
 }
 
@@ -662,7 +662,7 @@ sint32 sf_InterfaceAnimate(void)
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 // FUNCTION_MARKER 0x80031E7Cu 0x80031e7c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80031E7C(void)
+sint32 TargetCameraWatchTarget(void)
 {
     FUNCTION_MARKER(0x80031E7Cu, "SCUS_942.40");
     int v0;
@@ -697,13 +697,13 @@ sint32 sf_GameCameraSetModeFixedDirection(unsigned __int8 a1, sint32 a2, sint8 a
     int v7;
 
     v6[0] = a3;
-    if ((uint8)sf_sub_8001C780(1, a1, sf_draft_guest_address(v6), sf_draft_guest_address(&v7)) == 1)
+    if ((uint8)sf_GameCameraRequestModeBit(1, a1, sf_draft_guest_address(v6), sf_draft_guest_address(&v7)) == 1)
     {
         if (a2)
             (*SF_DRAFT_PTR(uint32, 0x80119194u)) = a2;
-        sf_sub_8001B584(v7, a1, v6[0]);
+        sf_GameCameraApplyMode(v7, a1, v6[0]);
     }
-    sf_sub_8001C838(1, a1);
+    sf_GameCameraRequestJoystickMode(1, a1);
     return 1;
 }
 

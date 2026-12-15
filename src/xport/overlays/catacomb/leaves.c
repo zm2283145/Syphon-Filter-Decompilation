@@ -102,7 +102,7 @@ sint32 sf_CatacombObjectivesDone(void)
             }
         }
     }
-    sub_80017BB0();
+    LevelReportMissionFailed();
     return 0;
 }
 
@@ -221,8 +221,8 @@ void sf_CatacombGuardReleased(sint16 index)
         sub_8003B020((sint32)(uintptr_t)CatacombGuardActivate);
         object = *(uint8 **)((uint8 *)SF_LEVEL_INVISIBLE_OBJECT(sf_catacomb_half_80116AAE) + 0x34);
         object[0x23] &= 0xFD;
-        sub_80017ED8(1, -1);
-        sub_80017ED8(2, -1);
+        LevelObjectiveAdd(1, -1);
+        LevelObjectiveAdd(2, -1);
         if (gObjectives)
             *(sint32 *)(gObjectives + 0x24) = (*(sint32 *)(gObjectives + 0x24) | 4) & ~1;
         LevelObjectiveComplete(0);

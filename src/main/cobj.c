@@ -35,9 +35,9 @@ int32_t iCollisionPhysicsGetKineticFrictionForce(int32_t * velocity, int32_t fri
 
 
 /* SF1 unit: demo_map_matches part 137 of 270 */
-/* 0x800732D8: sub_800732D8 (authored name; the prototype counterpart func_80072E34 (cobj.c) is unnamed in the prototype SIPHON.MAP). Collision push-out: sums the contact normals whose Y is at least the physics minimum, then adds each qualifying normal scaled by -0xCCCC (or by 0x0CCCC000 / |sum| when there are several) to the output vector. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x800732D8: CobjContactNormalPush (authored name; the prototype counterpart func_80072E34 (cobj.c) is unnamed in the prototype SIPHON.MAP). Collision push-out: sums the contact normals whose Y is at least the physics minimum, then adds each qualifying normal scaled by -0xCCCC (or by 0x0CCCC000 / |sum| when there are several) to the output vector. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_800732D8(void *physics, void **contacts, int32_t count, void *out)
+void CobjContactNormalPush(void *physics, void **contacts, int32_t count, void *out)
 {
     typedef struct SfCcV4 { int32_t x, y, z, pad; } SfCcV4;
     typedef struct SfCcV3 { int32_t x, y, z; } SfCcV3;
@@ -105,14 +105,14 @@ int32_t CollisionPhysicsGobj_DetectorMotion(void *self, void *other, void *physA
     typedef struct { uint8_t pad0[0x10]; int32_t noProject; uint8_t pad14[0x18]; void *hold; } SfDmColl;
     typedef struct { uint8_t pad0[0x1A0]; SfDmColl *coll; } SfDmMove;
     typedef struct { uint8_t pad0[12]; SfDmMove *move; } SfDmGobj;
-    extern void sub_80072274(void *self, void *other, SfDmVec *a, SfDmVec *b);
-    extern void sub_8007265C(void *self, void *phys, SfDmVec *a, SfDmVec *b);
+    extern void CollisionGobjExchangeMomentum(void *self, void *other, SfDmVec *a, SfDmVec *b);
+    extern void CollisionGobjDetectorDrive(void *self, void *phys, SfDmVec *a, SfDmVec *b);
     extern void sub_8007159C(SfDmVec *v, SfDmVec *proj, SfDmVec *axis, int32_t *limit, SfDmContact **hits, int32_t *count);
     extern void iCollisionPhysicsVectorProjectOnFaces(SfDmVec *v, SfDmContact **hits, int32_t count, SfDmVec *axis, SfDmVec *out, int32_t *len);
     extern int32_t EGSMathFIXMul(int32_t a, int32_t b);
     extern int32_t iCollisionPhysicsFaceGetFrictionForceValue(uint8_t *contact, int32_t *out);
     extern int32_t iCollisionPhysicsGetKineticFrictionForce(SfDmVec *v, int32_t force, SfDmVec *out);
-    extern void sub_800732D8(SfDmPhys *phys, SfDmContact **hits, int32_t count, SfDmVec *force);
+    extern void CobjContactNormalPush(SfDmPhys *phys, SfDmContact **hits, int32_t count, SfDmVec *force);
     extern void PhysicsGobjRegisterForce(void *gobj, SfDmVec *force);
 #define phys ((SfDmPhys *)physArg)
 #define hits ((SfDmContact **)contactsArg)
@@ -137,8 +137,8 @@ int32_t CollisionPhysicsGobj_DetectorMotion(void *self, void *other, void *physA
     coll = ((SfDmGobj *)self)->move->coll;
     if (count == 0)
         return 1;
-    sub_80072274(self, other, &a, &b);
-    sub_8007265C(self, phys, &c, &d);
+    CollisionGobjExchangeMomentum(self, other, &a, &b);
+    CollisionGobjDetectorDrive(self, phys, &c, &d);
     if (coll->hold == NULL) {
         a.x += c.x; a.y += c.y; a.z += c.z;
         b.x += d.x; b.y += d.y; b.z += d.z;
@@ -207,7 +207,7 @@ int32_t CollisionPhysicsGobj_DetectorMotion(void *self, void *other, void *physA
         force.x = -e.x; force.y = -e.y; force.z = -e.z;
     }
     if (coll->noProject == 0)
-        sub_800732D8(phys, hits, count, &force);
+        CobjContactNormalPush(phys, hits, count, &force);
     PhysicsGobjRegisterForce(self, &force);
     if (other != NULL) {
         force.x = -force.x; force.y = -force.y; force.z = -force.z;
@@ -1149,9 +1149,9 @@ int32_t CobjHandleHotBox(void *node_view, void *query_view, uint8_t *hit)
 #pragma warning(disable: 4210) /* block-scope declarations */
 #endif
 
-/* 0x80075B08: sub_80075B08 = CobjLoop (SIPHON.MAP prototype CobjLoop 0x8007567C, same 888-byte size; the address name is kept because existing callers bind sub_80075B08). Runs a collision query over the two dummy sectors (game objects, rotated boxes), the query's own sector and its neighbour list in the level data: optional sector filter, then for kinds 0/4 of a terrain sector the sector's rotated boxes (kind 0: boxes with flag bit 0; kind 4: hot boxes, flag 0x10, callback HotboxCallback, inside flag = bit 9), otherwise the sector's object list for the kind; node filter + callback on enter/leave, stop on first hit when asked. Written fresh from the retail disassembly with the SF3 CobjLoop (SF3 recovered cobj_loop.c) as the structural model, without SF3's bit arrays and scratchpad call. Header byte-pointer globals (gLevData, gTerrSector, dummy sectors) are read through block-scope struct types (borderline, ordinary typed access). PS1-only. */
+/* 0x80075B08: CobjLoop = CobjLoop (SIPHON.MAP prototype CobjLoop 0x8007567C, same 888-byte size; the address name is kept because existing callers bind CobjLoop). Runs a collision query over the two dummy sectors (game objects, rotated boxes), the query's own sector and its neighbour list in the level data: optional sector filter, then for kinds 0/4 of a terrain sector the sector's rotated boxes (kind 0: boxes with flag bit 0; kind 4: hot boxes, flag 0x10, callback HotboxCallback, inside flag = bit 9), otherwise the sector's object list for the kind; node filter + callback on enter/leave, stop on first hit when asked. Written fresh from the retail disassembly with the SF3 CobjLoop (SF3 recovered cobj_loop.c) as the structural model, without SF3's bit arrays and scratchpad call. Header byte-pointer globals (gLevData, gTerrSector, dummy sectors) are read through block-scope struct types (borderline, ordinary typed access). PS1-only. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_80075B08(void *qv)
+int32_t CobjLoop(void *qv)
 {
     typedef struct CobjNode {
         void *box;
@@ -1311,9 +1311,9 @@ int32_t sub_80075B08(void *qv)
 
 
 /* SF1 unit: demo_map_matches part 182 of 270 */
-/* 0x80075E80: sub_80075E80 (authored name; retail-only routine with no prototype counterpart). Hotbox sweep for the player's current sector (gGabeSector, skipped for sector 0): builds a collision node bound to HotboxCallback, fetches the sector's rotated boxes and invokes the node callback with kind 4 for every box carrying flag 0x10 and hot bit 9, recording that bit in the node. Retail-only, with no prototype counterpart. Returns 1. Reconstructed from the US retail executable. */
+/* 0x80075E80: CobjHotboxSweepGabeSector (authored name; retail-only routine with no prototype counterpart). Hotbox sweep for the player's current sector (gGabeSector, skipped for sector 0): builds a collision node bound to HotboxCallback, fetches the sector's rotated boxes and invokes the node callback with kind 4 for every box carrying flag 0x10 and hot bit 9, recording that bit in the node. Retail-only, with no prototype counterpart. Returns 1. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_80075E80(void)
+int32_t CobjHotboxSweepGabeSector(void)
 {
     typedef struct SfHbNode { void *gobj; uint8_t type; uint8_t unk05; uint8_t flags; uint8_t pooled; uint8_t unk08; uint8_t pad9[3]; int32_t (*callback)(struct SfHbNode *node, int32_t kind, int32_t arg); struct SfHbNode *next; } SfHbNode;
     typedef struct SfHbSector { void *model; uint8_t pad4[56]; } SfHbSector;

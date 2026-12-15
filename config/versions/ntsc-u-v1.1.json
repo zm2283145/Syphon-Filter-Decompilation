@@ -229,7 +229,7 @@
       "compiler": "gcc-2.7.2-psx"
     },
     {
-      "name": "sub_8001C780",
+      "name": "GameCameraRequestModeBit",
       "address": "0x8001C780",
       "size": 184,
       "target_sha256": "13246520e31ccbbdf9ba29221fe222443089654cf71021bca494dfcb1a14158a",
@@ -243,7 +243,7 @@
       "compiler": "gcc-2.7.2-psx"
     },
     {
-      "name": "sub_8001C838",
+      "name": "GameCameraRequestJoystickMode",
       "address": "0x8001C838",
       "size": 280,
       "target_sha256": "f1f71b6d897f0bc535525a36394b5eb52424df5af0d76fc40075316423332cc3",
@@ -275,7 +275,7 @@
       "compiler": "gcc-2.7.2-psx"
     },
     {
-      "name": "sub_80018A70",
+      "name": "CameraMoveChannelAccess",
       "address": "0x80018A70",
       "size": 348,
       "target_sha256": "c89d155720fd322687ad0c48eb770e91412edd91b0689a76803751c0f75dd4f9",
@@ -295,19 +295,19 @@
       "target_sha256": "2a37525fbae6c859c76985e258585db075ac72620c3dfee62531608dc4d08f44"
     },
     {
-      "name": "sub_80018C0C",
+      "name": "CameraMoveAccessValue",
       "address": "0x80018C0C",
       "size": 96,
       "target_sha256": "80f56bbfc50c05395932e83d805bbfbf8d2f141ed23aab5e752326f14e3e0ca1"
     },
     {
-      "name": "sub_80018CFC",
+      "name": "CameraMoveReadValue",
       "address": "0x80018CFC",
       "size": 108,
       "target_sha256": "d0ab732c22b797b8e2552d82dd1acb6172eb5e324ed7cee756060cc9f28c6dfa"
     },
     {
-      "name": "sub_80018D68",
+      "name": "CameraMoveWriteValue",
       "address": "0x80018D68",
       "size": 272,
       "target_sha256": "fef0a3b922d9b96dae274b805bfea1c6970396904738ccd7fcba334c79c352d0"
@@ -320,50 +320,50 @@
       "compiler": "gcc-2.7.2-psx"
     },
     {
-      "name": "sub_80018E78",
+      "name": "CameraMoveSetTarget",
       "address": "0x80018E78",
       "size": 124,
       "target_sha256": "507624d06480facf81d90d6b5dc7f8ecb8b1d2ef7cb6229ac96e6d760a6432a7"
     },
     {
-      "name": "sub_80018EF4",
+      "name": "CameraMoveSetDirection",
       "address": "0x80018EF4",
       "size": 72,
       "target_sha256": "e396a403dac0ff17b3f13b35470ed68957530a05abe286e025578d1adbd40e89"
     },
     {
-      "name": "sub_80018F3C",
+      "name": "CameraMoveAddTarget",
       "address": "0x80018F3C",
       "size": 124,
       "target_sha256": "c8749c4398d95647e3946e69a356a56896070272fe2a322948d6b4a634b1bb4f"
     },
     {
-      "name": "sub_80018FB8",
+      "name": "CameraMoveSetScalarClamped",
       "address": "0x80018FB8",
       "size": 116,
       "target_sha256": "fd3cb4f537c13b17ccdd587138ee8ad8e98f27c5f138617303d61982d75fb694",
       "compiler": "gcc-2.7.2-psx"
     },
     {
-      "name": "sub_80019550",
+      "name": "CameraMoveAddScalar",
       "address": "0x80019550",
       "size": 48,
       "target_sha256": "443ac2550f307c945dd4e38d9b2ed45c7cf0592fe541fab6a952e884909043d0"
     },
     {
-      "name": "sub_80019580",
+      "name": "CameraMoveAddVector",
       "address": "0x80019580",
       "size": 88,
       "target_sha256": "6a8c0f7442c168ae63317125f6e69255e69b32fa6f0e2927a62fc4e15d4b5ffa"
     },
     {
-      "name": "sub_800195D8",
+      "name": "CameraMoveAddAngle",
       "address": "0x800195D8",
       "size": 88,
       "target_sha256": "31171635eb53cc56b3843304c862afbc5fe656d53d6f0dec920567310d8b6a15"
     },
     {
-      "name": "sub_800196E4",
+      "name": "CameraMoveSnapToTarget",
       "address": "0x800196E4",
       "size": 132,
       "target_sha256": "9c63792a32bbeb4559af22c8526a6b939505e31b3ed690d8ddb9dc5f870f1db9",
@@ -382,19 +382,19 @@
       "target_sha256": "068e5996f06b79ae901d83b6065a39c0dcff36275f22f66a4b7103a41d18af36"
     },
     {
-      "name": "sub_80019D60",
+      "name": "CameraUpdateLeadPosition",
       "address": "0x80019D60",
       "size": 92,
       "target_sha256": "bb3c8eff286b9e80502b42eaff1f657ea54d0ce64b0873c29c2cbea54c5c48fc"
     },
     {
-      "name": "sub_80019DBC",
+      "name": "CameraUpdateWatchPosition",
       "address": "0x80019DBC",
       "size": 92,
       "target_sha256": "4d3704ae156a37758d192168f421c48913efca8510275810e2039240abbe0580"
     },
     {
-      "name": "sub_80019A3C",
+      "name": "CameraUpdatePositionState",
       "address": "0x80019A3C",
       "size": 344,
       "target_sha256": "2bbabcb510b3739e8d0844979aad3c5f99259d7b0375ac562f355ef34ff33340"
@@ -439,7 +439,7 @@
       "prototype": "0x800D5600"
     },
     {
-      "name": "sub_8001902C",
+      "name": "CameraMoveSetVectorClamped",
       "address": "0x8001902C",
       "size": 452,
       "compiler": "gcc-2.7.2-psx",
@@ -447,7 +447,7 @@
       "prototype_target_sha256": "d71089f3a6d8f14309a751a32c88f9dda0be9df19c47e8b76d01aee172640792"
     },
     {
-      "name": "sub_800191F0",
+      "name": "CameraMoveSetAngleClamped",
       "address": "0x800191F0",
       "size": 508,
       "compiler": "gcc-2.7.2-psx",
@@ -455,7 +455,7 @@
       "prototype_target_sha256": "2fbfd53439d2bff1ed6e210317e075812a34687578868a87138110e42b9882f7"
     },
     {
-      "name": "sub_800193EC",
+      "name": "CameraMoveSetAngleFromDirection",
       "address": "0x800193EC",
       "size": 356,
       "compiler": "gcc-2.7.2-psx",
@@ -511,7 +511,7 @@
       "prototype_target_sha256": "3830bc7e33357c5550476e6c66b968f00fada5d4c479bbde2d869afde8f96dc4"
     },
     {
-      "name": "sub_80040328",
+      "name": "InterfaceBuildWeaponStrip",
       "address": "0x80040328",
       "size": 424,
       "target_sha256": "d718ab32f10f4ec58d036edec9d669f484d9f4d2e3d8f9bf08c169071eb83090",
@@ -557,21 +557,21 @@
       "prototype_target_sha256": "a59e1efd57888de0083e2518d29e307e644da27d320716e89951da531877de84"
     },
     {
-      "name": "sub_80019630",
+      "name": "CameraWrapAngle",
       "address": "0x80019630",
       "size": 124,
       "target_sha256": "082b93f6eca25ee3027e133ac0decea420b3e2691b36c900a63e456cae55be02",
       "prototype_target_sha256": "55ec9b3c8fab253664dd77bcfbece948477c3be11ba301a785b524230922ba6f"
     },
     {
-      "name": "sub_800196AC",
+      "name": "CameraUnwrapAngleNear",
       "address": "0x800196AC",
       "size": 56,
       "target_sha256": "86d9b86e0a61eb8f29ad5c47b2b0dd05921255d26980a35ed669c10a79bd45c3",
       "prototype_target_sha256": "3b3bf9ad1b69bf3c6e2f65e71930c2add052d6e29402544109a0631bc075e6d7"
     },
     {
-      "name": "sub_80019B94",
+      "name": "CameraTransformPointLevel",
       "address": "0x80019B94",
       "size": 460,
       "compiler": "gcc-2.7.2-cdk",
@@ -2337,7 +2337,7 @@
       "identity_evidence": "Own complete88B caller JAL64 entries and independently fingerprinted closed native providers. Actual3100 and prototype2700 genuinely differ; entry reference only, no same-body/algorithm, provider C, original type or ABI claim."
     },
     {
-      "name": "sub_8001B584",
+      "name": "GameCameraApplyMode",
       "address": "0x8001B584",
       "prototype": "0x8001B000",
       "size": 4604,

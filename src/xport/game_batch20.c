@@ -2,7 +2,7 @@
 #include "game_draft.h"
 uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
 
-sint32 sub_8004AE84(sint32 a1)
+sint32 MovementIntegrateVelocity(sint32 a1)
 {
     FUNCTION_MARKER(0x8004AE84u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -786,7 +786,7 @@ BOOL sf_CameraSetMode(sint32 a1, sint32 a2, sint32 a3)
     return v26;
 }
 
-sint32 sub_8006DAE0(sint32 a1)
+sint32 CollisionGobjUpdateDetectorFollow(sint32 a1)
 {
     FUNCTION_MARKER(0x8006DAE0u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -864,7 +864,7 @@ sint32 sub_8006DAE0(sint32 a1)
     return result;
 }
 
-sint32 sub_8006D708(sint32 a1)
+sint32 CollisionGobjUpdatePushMotion(sint32 a1)
 {
     FUNCTION_MARKER(0x8006D708u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -889,8 +889,8 @@ sint32 sub_8006D708(sint32 a1)
     int v20;
     int v21;
     v2 = SF_DRAFT_PTR(_DWORD, *SF_DRAFT_PTR(uint32, (*SF_DRAFT_PTR(_DWORD, (a1 + 12)) + 416)));
-    sub_8006DAE0(a1);
-    sub_8006DDEC(a1, 1);
+    CollisionGobjUpdateDetectorFollow(a1);
+    CollisionGobjSetHandDetector(a1, 1);
     v3 = v2[9];
     if (v3 && *SF_DRAFT_PTR(_DWORD, *SF_DRAFT_PTR(uint32, (*SF_DRAFT_PTR(_DWORD, (a1 + 12)) + 416))) == 3)
         sub_800734E4(a1, 0, v3, *SF_DRAFT_PTR(_DWORD, (v3 + 368)), *SF_DRAFT_PTR(sint32, v3 + 364), sf_draft_guest_address(v2 + 16));
@@ -914,7 +914,7 @@ sint32 sub_8006D708(sint32 a1)
         sub_8006DA20(v5, 0);
         v5 = a1;
     }
-    sub_8006DDEC(v5, 0);
+    CollisionGobjSetHandDetector(v5, 0);
     v7 = SF_DRAFT_PTR(int, *SF_DRAFT_PTR(uint32, (a1 + 12)));
     v15 = *v7;
     v16 = v7[1];
@@ -942,7 +942,7 @@ sint32 sub_8006D708(sint32 a1)
         v8[85] = v20 + v11;
         if (v8 == SF_DRAFT_PTR(_DWORD, v2[11]))
         {
-            sub_80096A90(a1, sf_draft_guest_address(v8), 0x7FFFFFFF, *SF_DRAFT_PTR(_DWORD, (v9 + 368)), (uint32)v9 + 364);
+            CollisionDetectorCollideFaces(a1, sf_draft_guest_address(v8), 0x7FFFFFFF, *SF_DRAFT_PTR(_DWORD, (v9 + 368)), (uint32)v9 + 364);
         }
         else
         {
@@ -1084,7 +1084,7 @@ BOOL sub_8007E314(uint8 a1)
                 goto after_effect;
             if (r_u32(record + 20u) == 1u)
                 sf_LOSGetGobjLOSTestPoint(r_u32(record + 24u), record + 24u);
-            if ((uint8)sub_8007DFD4((sint32)record) != 1u)
+            if ((uint8)AnimateSelectAimMode((sint32)record) != 1u)
                 goto after_effect;
             if (r_u8(record + 8u))
                 goto emit;
@@ -1092,7 +1092,7 @@ BOOL sub_8007E314(uint8 a1)
             {
                 if (!(r_u32(r_u32(r_u32(record + 4u) + 16u)) & 0x20000u))
                 {
-                    sub_8007A49C((sint32)record);
+                    AnimateAimLimbsAtPoint((sint32)record);
                     if (r_u8(r_u32(entity + 16u) + 8u) == 8u)
                         sub_80024C8C(r_u32(record + 4u));
                 }
@@ -1108,12 +1108,12 @@ BOOL sub_8007E314(uint8 a1)
             {
             emit:
                 w_u8(record, a1);
-                sub_8007F650(record);
+                AnimateAimArmPose(record);
                 goto after_effect;
             }
             if (a1)
             {
-                sub_8007A49C((sint32)record);
+                AnimateAimLimbsAtPoint((sint32)record);
                 goto after_effect;
             }
         }
@@ -1235,7 +1235,7 @@ sint32 sf_iObjectFindNearbyLight(sint32 a1, sint32 a2)
     return 0;
 }
 
-sint32 sub_80094DEC(uint32 a1, sint32 a2, sint32 a3, sint32 a4, uint32 a9, sint32 a10, sint32 a11, uint32 a12)
+sint32 CollisionBuildSweepBounds(uint32 a1, sint32 a2, sint32 a3, sint32 a4, uint32 a9, sint32 a10, sint32 a11, uint32 a12)
 {
     FUNCTION_MARKER(0x80094DECu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */

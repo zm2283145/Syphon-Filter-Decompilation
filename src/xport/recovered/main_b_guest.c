@@ -1446,7 +1446,7 @@ sint32 sf_ShadowRequestDraw(sint32 a1)
     return (sint32)sf_draft_call(0x800DE5E0u, 2u, arguments);
 }
 
-sint32 sf_sub_800BED04(sint32 a0, sint32 a1)
+sint32 sf_SoundRegisterVABWhole(sint32 a0, sint32 a1)
 {
     uint32 arguments[3];
 
@@ -1479,7 +1479,7 @@ sint32 sf_EGSDeviceGraphicsSetResolution(sint32 width, sint32 height)
     return (sint32)sf_draft_call(0x800D7854u, 3u, arguments);
 }
 
-void sf_sub_800D85A8(sint32 index)
+void sf_EGSDeviceVibrateStopInterrupt(sint32 index)
 {
     FUNCTION_MARKER(0x800D85A8u, "SCUS_942.40");
     *SF_DRAFT_PTR(uint8, 0x80116888u + (uint32)index) = 0u;
@@ -1522,7 +1522,7 @@ void sf_sub_8008B44C(sint32 a1)
     (void)sf_draft_call(0x80087E64u, 0u, NULL);
 }
 
-void sf_sub_800CA750(void)
+void sf_EGSDisplayFadeClear(void)
 {
     FUNCTION_MARKER(0x800CA750u, "SCUS_942.40");
     *SF_DRAFT_PTR(uint16, 0x801164D8u) = 0u;
@@ -1540,7 +1540,7 @@ sint32 sf_sub_800D0028(sint32 a1)
     return (sint32)(sint16)(value - 20);
 }
 
-void sf_sub_800C6264(void)
+void sf_ResetXARequestQueue(void)
 {
     sint32 offset;
 

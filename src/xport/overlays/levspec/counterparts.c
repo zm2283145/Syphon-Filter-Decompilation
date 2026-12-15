@@ -22,7 +22,7 @@ void sf_iChurchInit(void)
     extern uint8 gWeaponsAvailable[];
     extern sint16 gDefaultLevelDmgFX;
     extern void SaveObjectivesNTimersReinit(struct SfLsObjectiveTexts *objectives, sint32 mode);
-    extern void sub_80017ED8(sint32 objective, sint32 value);
+    extern void LevelObjectiveAdd(sint32 objective, sint32 value);
     extern void DamageSetDestroyedCallback(void *callback);
     extern void LevelSetEOLCallback(void *callback);
     extern void ObjectSetSpecialObjectCallback(void *callback);
@@ -48,10 +48,10 @@ void sf_iChurchInit(void)
     sf_levspec_objectives_80147608.texts_04[2] = sf_levspec_text_80130130;
     SaveObjectivesNTimersReinit(&sf_levspec_objectives_80147608, 0);
     if (SF_LS_OBJ->loaded_18 == 0) {
-        sub_80017ED8(0, -1);
-        sub_80017ED8(1, -1);
-        sub_80017ED8(2, -1);
-        sub_80017ED8(3, -1);
+        LevelObjectiveAdd(0, -1);
+        LevelObjectiveAdd(1, -1);
+        LevelObjectiveAdd(2, -1);
+        LevelObjectiveAdd(3, -1);
         if (gObjectives != 0) {
             count = SF_LS_OBJ->count_08;
             for (bit = 0; bit < count; bit++) {

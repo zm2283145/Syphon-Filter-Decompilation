@@ -17,7 +17,7 @@
       "name": "SfInitFireObject_8014F5CC",
       "address": "0x8014F5CC",
       "size": 4,
-      "identity_evidence": "US INIT overlay FIREObjInit entry called by sub_8002AFF0. Authored MAIN address binding only; no Data or overlay code credit."
+      "identity_evidence": "US INIT overlay FIREObjInit entry called by ObjectFireDispatch. Authored MAIN address binding only; no Data or overlay code credit."
     },
     {
       "name": "SfOvlEntry_80150E9C",
@@ -98,14 +98,14 @@
       "address": "0x800120B4",
       "size": 16,
       "access_width": 4,
-      "identity_evidence": "Authored template access view: copied to the particle vector in sub_8006AE14. No Data credit."
+      "identity_evidence": "Authored template access view: copied to the particle vector in DamageGasCloudStart. No Data credit."
     },
     {
       "name": "SfEffectState_8011E880",
       "address": "0x8011E880",
       "size": 28,
       "access_width": 4,
-      "identity_evidence": "Authored state access view: position, object ID, remaining duration, and variant passed to the timer by sub_8006AE14. No Data credit."
+      "identity_evidence": "Authored state access view: position, object ID, remaining duration, and variant passed to the timer by DamageGasCloudStart. No Data credit."
     },
     {
       "name": "SfEffectConfig_8010C618",
@@ -1867,7 +1867,7 @@
       "address": "0x80115CC0",
       "size": 4,
       "access_width": 4,
-      "status": "Legacy host name. US movie callback read by sub_8001748C. Access view only, no Data credit."
+      "status": "Legacy host name. US movie callback read by LevelDoEOLMovie. Access view only, no Data credit."
     },
     {
       "name": "gObjectMovieDoneCallback",
@@ -4032,7 +4032,7 @@
       "address": "0x800101D0",
       "size": 16,
       "access_width": 4,
-      "identity_evidence": "Existing zero vector used by the camera helpers. US sub_8001B584 copies all four words twice from 0x800101D0 at 0x8001B5E4 and 0x8001B604. Retain the legacy binding name. No Data credit.",
+      "identity_evidence": "Existing zero vector used by the camera helpers. US GameCameraApplyMode copies all four words twice from 0x800101D0 at 0x8001B5E4 and 0x8001B604. Retain the legacy binding name. No Data credit.",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -5027,7 +5027,7 @@
       "address": "0x801168D8",
       "size": 1,
       "access_width": 1,
-      "status": "MAP name gInEOLState. Retain the shared linker binding. InterfaceUpdate tests the flag before NPCLosCheck and NPCAim. Retail sub_80017630 sets it before pushing state 5. Access view only, no Data credit.",
+      "status": "MAP name gInEOLState. Retain the shared linker binding. InterfaceUpdate tests the flag before NPCLosCheck and NPCAim. Retail LevelEOLFadeDone sets it before pushing state 5. Access view only, no Data credit.",
       "prototype": "0x80110248"
     },
     {
@@ -5480,7 +5480,7 @@
       "address": "0x80116564",
       "size": 6,
       "access_width": 1,
-      "status": "AUTHORED name: no SIPHON.MAP symbol; DualShock actuator alignment table passed to PadSetActAlign by sub_800D7AEC. Access view only; no Data matching credit."
+      "status": "AUTHORED name: no SIPHON.MAP symbol; DualShock actuator alignment table passed to PadSetActAlign by EGSDeviceControllerDecodePacket. Access view only; no Data matching credit."
     },
     {
       "name": "SfParticleViewMatrixRef",
@@ -5871,7 +5871,7 @@
       "address": "0x8010B760",
       "size": 1,
       "access_width": 1,
-      "identity_evidence": "US retail address passed as the unused second argument to PathHandleEx by sub_8008F964",
+      "identity_evidence": "US retail address passed as the unused second argument to PathHandleEx by DoorLiftMoveUpdate",
       "inferred_type": "Address-only binding; no original declaration, allocation or Data matching claim"
     },
     {
@@ -5879,7 +5879,7 @@
       "address": "0x8010DEBC",
       "size": 16,
       "access_width": 4,
-      "identity_evidence": "Four aligned words copied by the US retail pickup motion event at sub_8008E764",
+      "identity_evidence": "Four aligned words copied by the US retail pickup motion event at DoorMoveUpdate",
       "inferred_type": "Access view only; no original declaration, allocation or Data matching claim"
     },
     {
@@ -6053,28 +6053,28 @@
       "name": "SfWord_80116648",
       "address": "0x80116648",
       "size": 4,
-      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): word cleared by sub_8002F568",
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): word cleared by ObjectAimModeReset",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfWord_8011664C",
       "address": "0x8011664C",
       "size": 4,
-      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): word set to -1 by sub_8002F568",
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): word set to -1 by ObjectAimModeReset",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfWord_80116650",
       "address": "0x80116650",
       "size": 4,
-      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): word cleared by sub_8002F568",
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): word cleared by ObjectAimModeReset",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfWord_80116654",
       "address": "0x80116654",
       "size": 4,
-      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): bit mask cleared by sub_8002F568 and scanned by sub_8002F598",
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): bit mask cleared by ObjectAimModeReset and scanned by ObjectAimModeGetHighest",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -6082,21 +6082,21 @@
       "address": "0x80116925",
       "size": 1,
       "access_width": 1,
-      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): byte flag set to 1 by sub_8002F568",
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): byte flag set to 1 by ObjectAimModeReset",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfWord_80116808",
       "address": "0x80116808",
       "size": 4,
-      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): excite-song start tick stored by sub_8006D6E0",
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): excite-song start tick stored by SysSoundQueueExciteSong",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfWord_8011680C",
       "address": "0x8011680C",
       "size": 4,
-      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): excite-song delay (60) stored by sub_8006D6E0",
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): excite-song delay (60) stored by SysSoundQueueExciteSong",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -6104,7 +6104,7 @@
       "address": "0x80116818",
       "size": 1,
       "access_width": 1,
-      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): excite-song flag cleared by sub_8006D6E0",
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): excite-song flag cleared by SysSoundQueueExciteSong",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -6297,7 +6297,7 @@
       "address": "0x801163B1",
       "size": 1,
       "access_width": 1,
-      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): byte cleared by sub_80014D24 when the level is set",
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): byte cleared by SysChangeLevel when the level is set",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -6305,14 +6305,14 @@
       "address": "0x80115CCA",
       "size": 1,
       "access_width": 1,
-      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): one-shot restart latch of sub_80017844 (gp-relative)",
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): one-shot restart latch of LevelRequestRestart (gp-relative)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfData_80119398",
       "address": "0x80119398",
       "size": 4,
-      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): list head passed to EGSListRemove by sub_80020B70 (address only)",
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): list head passed to EGSListRemove by GameCameraRemoveRequest (address only)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -6335,7 +6335,7 @@
       "address": "0x80128DA0",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): current XA request word set to -1 by SysStopXA and sub_8006C824, beside the queued XA word 0x80128DAC",
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): current XA request word set to -1 by SysStopXA and SysSoundResetXARequests, beside the queued XA word 0x80128DAC",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -6343,7 +6343,7 @@
       "address": "0x80128DA4",
       "size": 2,
       "access_width": 2,
-      "identity_evidence": "Authored name; retail address binding only (match-main): current XA request halfword reset to -1 by SysStopXA and sub_8006C824",
+      "identity_evidence": "Authored name; retail address binding only (match-main): current XA request halfword reset to -1 by SysStopXA and SysSoundResetXARequests",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -6351,7 +6351,7 @@
       "address": "0x80128DA6",
       "size": 2,
       "access_width": 2,
-      "identity_evidence": "Authored name; retail address binding only (match-main): current XA request halfword reset to -1 by SysStopXA and sub_8006C824",
+      "identity_evidence": "Authored name; retail address binding only (match-main): current XA request halfword reset to -1 by SysStopXA and SysSoundResetXARequests",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -6359,21 +6359,21 @@
       "address": "0x80128DA8",
       "size": 2,
       "access_width": 2,
-      "identity_evidence": "Authored name; retail address binding only (match-main): current XA request halfword reset to -1 by SysStopXA and sub_8006C824",
+      "identity_evidence": "Authored name; retail address binding only (match-main): current XA request halfword reset to -1 by SysStopXA and SysSoundResetXARequests",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfData_8011921C",
       "address": "0x8011921C",
       "size": 4,
-      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): record whose address sub_8001B51C passes to sub_8001B224",
+      "identity_evidence": "Authored name (no SIPHON.MAP counterpart); retail address binding only (match-main): record whose address sub_8001B51C passes to CameraMapMoveToView",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfData_8010DE90",
       "address": "0x8010DE90",
       "size": 32,
-      "identity_evidence": "Authored view of D_8010DE90. sub_80044900 indexes words 0-3 and sub_80041830 reads words 4-7. Words 8-10 have the separate SfSnifferSpareStrings view.",
+      "identity_evidence": "Authored view of D_8010DE90. InterfaceAddRandomSnifferText indexes words 0-3 and InterfaceModeScopeAnimate reads words 4-7. Words 8-10 have the separate SfSnifferSpareStrings view.",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -6381,7 +6381,7 @@
       "address": "0x80115CC8",
       "size": 1,
       "access_width": 1,
-      "identity_evidence": "Authored name; retail address binding only (match-main): small-data byte that suppresses the mission message in sub_80017890",
+      "identity_evidence": "Authored name; retail address binding only (match-main): small-data byte that suppresses the mission message in LevelShowFailureAndRestart",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -6389,7 +6389,7 @@
       "address": "0x80115CC9",
       "size": 1,
       "access_width": 1,
-      "identity_evidence": "Authored name; retail address binding only (match-main): one-shot latch byte set by sub_80017890",
+      "identity_evidence": "Authored name; retail address binding only (match-main): one-shot latch byte set by LevelShowFailureAndRestart",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -6397,7 +6397,7 @@
       "address": "0x801162DC",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "Authored name; retail address binding only (match-main): message string pointer shown by sub_80017890",
+      "identity_evidence": "Authored name; retail address binding only (match-main): message string pointer shown by LevelShowFailureAndRestart",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -6426,7 +6426,7 @@
       "name": "D_8010B714",
       "address": "0x8010B714",
       "size": 64,
-      "identity_evidence": "Existing .data object D_8010B714 (src/data/data_data_801097_d4.c owns the data): object sound/timer record passed to sub_80029F74/sub_80029FD4 by ROTATINGObjDispatch and to ObjectSoundBlockInit by sub_80029E70",
+      "identity_evidence": "Existing .data object D_8010B714 (src/data/data_data_801097_d4.c owns the data): object sound/timer record passed to ObjectAmbientSndAdd/ObjectAmbientSndRemove by ROTATINGObjDispatch and to ObjectSoundBlockInit by ObjectResetCallbacksAndSounds",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -6440,7 +6440,7 @@
       "name": "D_8010B6D4",
       "address": "0x8010B6D4",
       "size": 64,
-      "identity_evidence": "Existing .data object D_8010B6D4 (src/data/data_data_801097_d4.c owns the data): second object sound block initialised by sub_80029E70",
+      "identity_evidence": "Existing .data object D_8010B6D4 (src/data/data_data_801097_d4.c owns the data): second object sound block initialised by ObjectResetCallbacksAndSounds",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -6448,7 +6448,7 @@
       "address": "0x80116640",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "Authored name; retail address binding only (match-main): gp word cleared by sub_80029E70",
+      "identity_evidence": "Authored name; retail address binding only (match-main): gp word cleared by ObjectResetCallbacksAndSounds",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -6471,21 +6471,21 @@
       "name": "D_8010BCC0",
       "address": "0x8010BCC0",
       "size": 216,
-      "identity_evidence": "Existing .data object D_8010BCC0 (src/data/data_data_8010_bb18.c owns the data): nine 24-byte default joystick bindings copied by sub_8003477C",
+      "identity_evidence": "Existing .data object D_8010BCC0 (src/data/data_data_8010_bb18.c owns the data): nine 24-byte default joystick bindings copied by JoystickLoadConfig0Defaults",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "D_8010BD98",
       "address": "0x8010BD98",
       "size": 216,
-      "identity_evidence": "Existing .data object D_8010BD98 (src/data/data_data_8010_bb18.c owns the data): nine 24-byte default joystick bindings copied by sub_800348D0",
+      "identity_evidence": "Existing .data object D_8010BD98 (src/data/data_data_8010_bb18.c owns the data): nine 24-byte default joystick bindings copied by JoystickLoadConfig2Defaults",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "D_8010BE70",
       "address": "0x8010BE70",
       "size": 216,
-      "identity_evidence": "Existing .data object D_8010BE70 (src/data/data_data_8010_bb18.c owns the data): nine 24-byte default joystick bindings copied by sub_80034964",
+      "identity_evidence": "Existing .data object D_8010BE70 (src/data/data_data_8010_bb18.c owns the data): nine 24-byte default joystick bindings copied by JoystickLoadConfig6Defaults",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -6525,7 +6525,7 @@
       "address": "0x80116778",
       "size": 1,
       "access_width": 1,
-      "identity_evidence": "Authored name; retail address binding only (match-main): rotating quip counter of sub_80056698",
+      "identity_evidence": "Authored name; retail address binding only (match-main): rotating quip counter of NPCPlayNextQuipXA",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -6533,14 +6533,14 @@
       "address": "0x8010CB1C",
       "size": 8,
       "access_width": 2,
-      "identity_evidence": "Authored name; retail address binding only (match-main): four XA track numbers indexed by the quip counter in sub_80056698",
+      "identity_evidence": "Authored name; retail address binding only (match-main): four XA track numbers indexed by the quip counter in NPCPlayNextQuipXA",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfData_80121718",
       "address": "0x80121718",
       "size": 4,
-      "identity_evidence": "Authored name; retail address binding only (match-main): shared message buffer filled by sub_8008B5BC and sub_8008B668",
+      "identity_evidence": "Authored name; retail address binding only (match-main): shared message buffer filled by UseMsgGetItemText and sub_8008B668",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -6548,14 +6548,14 @@
       "address": "0x80116164",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "Authored name; retail address binding only (match-main): format string pointer of sub_8008B5BC",
+      "identity_evidence": "Authored name; retail address binding only (match-main): format string pointer of UseMsgGetItemText",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfData_8011E8C8",
       "address": "0x8011E8C8",
       "size": 120,
-      "identity_evidence": "Authored name; retail address binding only (match-main): ten 12-byte song volume/pan slots reset by SysStopAllSongs and replayed by sub_8006D610",
+      "identity_evidence": "Authored name; retail address binding only (match-main): ten 12-byte song volume/pan slots reset by SysStopAllSongs and replayed by SysSoundUpdate",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -6563,7 +6563,7 @@
       "address": "0x80116804",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "Authored name; retail address binding only (match-main): song slots active word cleared by SysStopAllSongs and tested by sub_8006D610",
+      "identity_evidence": "Authored name; retail address binding only (match-main): song slots active word cleared by SysStopAllSongs and tested by SysSoundUpdate",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -6571,7 +6571,7 @@
       "address": "0x80116940",
       "size": 1,
       "access_width": 1,
-      "identity_evidence": "Authored name; retail address binding only (match-main): fade-done flag of sub_80015DC8",
+      "identity_evidence": "Authored name; retail address binding only (match-main): fade-done flag of SysMovieTransitionTick",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -6579,14 +6579,14 @@
       "address": "0x801169F0",
       "size": 1,
       "access_width": 1,
-      "identity_evidence": "Authored name; retail address binding only (match-main): overlay-loaded flag of sub_80015DC8",
+      "identity_evidence": "Authored name; retail address binding only (match-main): overlay-loaded flag of SysMovieTransitionTick",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfData_8013C720",
       "address": "0x8013C720",
       "size": 4,
-      "identity_evidence": "Authored name; retail address binding only (match-main): overlay name buffer passed to SysLoadOverlay by sub_80015DC8",
+      "identity_evidence": "Authored name; retail address binding only (match-main): overlay name buffer passed to SysLoadOverlay by SysMovieTransitionTick",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -6594,7 +6594,7 @@
       "address": "0x80116978",
       "size": 2,
       "access_width": 2,
-      "identity_evidence": "Authored name; retail address binding only (match-main): frame counter of sub_80015DC8",
+      "identity_evidence": "Authored name; retail address binding only (match-main): frame counter of SysMovieTransitionTick",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -6602,7 +6602,7 @@
       "address": "0x80116B04",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "Authored name; retail address binding only (match-main): completion callback called by sub_80015DC8",
+      "identity_evidence": "Authored name; retail address binding only (match-main): completion callback called by SysMovieTransitionTick",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -6688,14 +6688,14 @@
     },
     {
       "size": 4,
-      "identity_evidence": "Existing .sdata object D_80115CC0 (src/data owns the data; also bound as SfLevelObjectiveInstructionsCallback): optional callback run by sub_8001748C (gp+88)",
+      "identity_evidence": "Existing .sdata object D_80115CC0 (src/data owns the data; also bound as SfLevelObjectiveInstructionsCallback): optional callback run by LevelDoEOLMovie (gp+88)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
       "address": "0x80115CC0",
       "name": "D_80115CC0"
     },
     {
       "size": 4,
-      "identity_evidence": "Existing .sdata object D_80115D68 (src/data owns the data): end-of-level movie path format passed to sprintf by sub_8001748C",
+      "identity_evidence": "Existing .sdata object D_80115D68 (src/data owns the data): end-of-level movie path format passed to sprintf by LevelDoEOLMovie",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim",
       "address": "0x80115D68",
       "name": "D_80115D68"
@@ -7024,7 +7024,7 @@
       "address": "0x8010CFD4",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "Neutral name; random XA table passed to sub_8006CB74 by SoundPlayXACASAnimCB",
+      "identity_evidence": "Neutral name; random XA table passed to SoundPlayRandomXAFromTable by SoundPlayXACASAnimCB",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7564,14 +7564,14 @@
       "name": "SfData_8012CD3C",
       "address": "0x8012CD3C",
       "size": 2280,
-      "identity_evidence": "Authored name; collision fake-face pool after the mCollisionFakeFacePool count (30 faces of 44 bytes, then 30x4 vertices of 8 bytes) initialised by sub_80087DA0",
+      "identity_evidence": "Authored name; collision fake-face pool after the mCollisionFakeFacePool count (30 faces of 44 bytes, then 30x4 vertices of 8 bytes) initialised by CollisionInitFakeFacePool",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfData_8012D624",
       "address": "0x8012D624",
       "size": 30,
-      "identity_evidence": "Authored name; per-face flag bytes of the collision fake-face pool, cleared by sub_80087DA0",
+      "identity_evidence": "Authored name; per-face flag bytes of the collision fake-face pool, cleared by CollisionInitFakeFacePool",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7635,7 +7635,7 @@
       "address": "0x80116B08",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "prototype SIPHON.MAP name (read and written by LevelObjectiveAdd, retail sub_80017ED8); the gExeTick of the last objective added",
+      "identity_evidence": "prototype SIPHON.MAP name (read and written by LevelObjectiveAdd, retail LevelObjectiveAdd); the gExeTick of the last objective added",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7731,7 +7731,7 @@
       "address": "0x8010CE90",
       "size": 76,
       "access_width": 2,
-      "identity_evidence": "Authored name; per-level-group XA quip track table read by sub_8006C874 (retail 0x8006C874)",
+      "identity_evidence": "Authored name; per-level-group XA quip track table read by iSndGetLevelQuip (retail 0x8006C874)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7739,7 +7739,7 @@
       "address": "0x8010CEDC",
       "size": 52,
       "access_width": 2,
-      "identity_evidence": "Authored name; per-level-group XA quip track table read by sub_8006C874 (retail 0x8006C874)",
+      "identity_evidence": "Authored name; per-level-group XA quip track table read by iSndGetLevelQuip (retail 0x8006C874)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7747,7 +7747,7 @@
       "address": "0x8010CF10",
       "size": 44,
       "access_width": 2,
-      "identity_evidence": "Authored name; per-level-group XA quip track table read by sub_8006C874 (retail 0x8006C874)",
+      "identity_evidence": "Authored name; per-level-group XA quip track table read by iSndGetLevelQuip (retail 0x8006C874)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7755,7 +7755,7 @@
       "address": "0x8010CF3C",
       "size": 36,
       "access_width": 2,
-      "identity_evidence": "Authored name; per-level-group XA quip track table read by sub_8006C874 (retail 0x8006C874)",
+      "identity_evidence": "Authored name; per-level-group XA quip track table read by iSndGetLevelQuip (retail 0x8006C874)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7763,7 +7763,7 @@
       "address": "0x8010CF60",
       "size": 12,
       "access_width": 2,
-      "identity_evidence": "Authored name; per-level-group XA quip track table read by sub_8006C874 (retail 0x8006C874)",
+      "identity_evidence": "Authored name; per-level-group XA quip track table read by iSndGetLevelQuip (retail 0x8006C874)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7771,7 +7771,7 @@
       "address": "0x8010CF6C",
       "size": 16,
       "access_width": 2,
-      "identity_evidence": "Authored name; per-level-group XA quip track table read by sub_8006C874 (retail 0x8006C874)",
+      "identity_evidence": "Authored name; per-level-group XA quip track table read by iSndGetLevelQuip (retail 0x8006C874)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7779,7 +7779,7 @@
       "address": "0x8010CF7C",
       "size": 20,
       "access_width": 2,
-      "identity_evidence": "Authored name; per-level-group XA quip track table read by sub_8006C874 (retail 0x8006C874)",
+      "identity_evidence": "Authored name; per-level-group XA quip track table read by iSndGetLevelQuip (retail 0x8006C874)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7787,7 +7787,7 @@
       "address": "0x8010CF90",
       "size": 8,
       "access_width": 2,
-      "identity_evidence": "Authored name; per-level-group XA quip track table read by sub_8006C874 (retail 0x8006C874)",
+      "identity_evidence": "Authored name; per-level-group XA quip track table read by iSndGetLevelQuip (retail 0x8006C874)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7795,7 +7795,7 @@
       "address": "0x8010CF98",
       "size": 24,
       "access_width": 2,
-      "identity_evidence": "Authored name; per-level-group XA quip track table read by sub_8006C874 (retail 0x8006C874)",
+      "identity_evidence": "Authored name; per-level-group XA quip track table read by iSndGetLevelQuip (retail 0x8006C874)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7803,7 +7803,7 @@
       "address": "0x8010CFB0",
       "size": 36,
       "access_width": 2,
-      "identity_evidence": "Authored name; per-level-group XA quip track table read by sub_8006C874 (retail 0x8006C874)",
+      "identity_evidence": "Authored name; per-level-group XA quip track table read by iSndGetLevelQuip (retail 0x8006C874)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7811,7 +7811,7 @@
       "address": "0x80116450",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "prototype and demo SIPHON.MAP name (prototype 0x8010FDAC); fog enable flag read by sub_800CDBC8 (retail 0x800CDBC8)",
+      "identity_evidence": "prototype and demo SIPHON.MAP name (prototype 0x8010FDAC); fog enable flag read by EGSDisplayFogPrimColor (retail 0x800CDBC8)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7826,7 +7826,7 @@
       "address": "0x800124B8",
       "size": 36,
       "access_width": 1,
-      "identity_evidence": "Authored name; twelve u/v/width byte triples for the controller-button text icons read by sub_8008798C. Authored access view only; no original declaration, allocation or data matching claim",
+      "identity_evidence": "Authored name; twelve u/v/width byte triples for the controller-button text icons read by TextGetButtonIconGlyph. Authored access view only; no original declaration, allocation or data matching claim",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7834,7 +7834,7 @@
       "address": "0x800101C0",
       "size": 16,
       "access_width": 4,
-      "identity_evidence": "Authored name; the 16-byte vector sub_8001E710 copies into the camera with its look target. Authored access view only; no original declaration, allocation or data matching claim",
+      "identity_evidence": "Authored name; the 16-byte vector GameCameraSetLookAhead copies into the camera with its look target. Authored access view only; no original declaration, allocation or data matching claim",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7848,7 +7848,7 @@
       "name": "SfData_80011B7C",
       "address": "0x80011B7C",
       "size": 16,
-      "identity_evidence": "Read-only table of four int16 x,y radar line points indexed by sub_8003D99C (lui/addiu 0x80011B7C in US retail).",
+      "identity_evidence": "Read-only table of four int16 x,y radar line points indexed by InterfaceAnimateRadarLine (lui/addiu 0x80011B7C in US retail).",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7856,7 +7856,7 @@
       "address": "0x80011434",
       "size": 12,
       "access_width": 1,
-      "identity_evidence": "Authored name; the s/target.c source-file string passed to EGSDebugAssert by sub_80032784 (lui/addiu 0x80011434 in US retail).",
+      "identity_evidence": "Authored name; the s/target.c source-file string passed to EGSDebugAssert by TargetInitGobj (lui/addiu 0x80011434 in US retail).",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7871,7 +7871,7 @@
       "address": "0x8010BA1A",
       "size": 216,
       "access_width": 1,
-      "identity_evidence": "Authored name; per-kind 54-byte target profile table indexed by sub_80032784 (lui/addiu 0x8010BA1A in US retail).",
+      "identity_evidence": "Authored name; per-kind 54-byte target profile table indexed by TargetInitGobj (lui/addiu 0x8010BA1A in US retail).",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7879,7 +7879,7 @@
       "address": "0x80012388",
       "size": 78,
       "access_width": 1,
-      "identity_evidence": "Authored name; byte glyph-index table read by sub_800876F0 (lui/addiu 0x80012388 in US retail).",
+      "identity_evidence": "Authored name; byte glyph-index table read by TextGetGlyphIndex (lui/addiu 0x80012388 in US retail).",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7887,7 +7887,7 @@
       "address": "0x800123D8",
       "size": 78,
       "access_width": 1,
-      "identity_evidence": "Authored name; byte glyph-index table read by sub_800876F0 (lui/addiu 0x800123D8 in US retail).",
+      "identity_evidence": "Authored name; byte glyph-index table read by TextGetGlyphIndex (lui/addiu 0x800123D8 in US retail).",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7895,7 +7895,7 @@
       "address": "0x80012428",
       "size": 30,
       "access_width": 1,
-      "identity_evidence": "Authored name; byte glyph-index table read by sub_800876F0 (lui/addiu 0x80012428 in US retail).",
+      "identity_evidence": "Authored name; byte glyph-index table read by TextGetGlyphIndex (lui/addiu 0x80012428 in US retail).",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7903,7 +7903,7 @@
       "address": "0x80012448",
       "size": 78,
       "access_width": 1,
-      "identity_evidence": "Authored name; byte glyph-index table read by sub_800876F0 (lui/addiu 0x80012448 in US retail).",
+      "identity_evidence": "Authored name; byte glyph-index table read by TextGetGlyphIndex (lui/addiu 0x80012448 in US retail).",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7911,7 +7911,7 @@
       "address": "0x80012498",
       "size": 30,
       "access_width": 1,
-      "identity_evidence": "Authored name; byte glyph-index table read by sub_800876F0 (lui/addiu 0x80012498 in US retail).",
+      "identity_evidence": "Authored name; byte glyph-index table read by TextGetGlyphIndex (lui/addiu 0x80012498 in US retail).",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7919,21 +7919,21 @@
       "address": "0x801160DC",
       "size": 76,
       "access_width": 1,
-      "identity_evidence": "Authored name; byte glyph-index table read by sub_800876F0 (lui/addiu 0x801160DC in US retail).",
+      "identity_evidence": "Authored name; byte glyph-index table read by TextGetGlyphIndex (lui/addiu 0x801160DC in US retail).",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfTextRevealSoundTick",
       "address": "0x80116134",
       "size": 4,
-      "identity_evidence": "Authored name; gp-relative word (gp+1228) holding the system tick of the last text reveal blip, read and written by sub_80087208 in US retail.",
+      "identity_evidence": "Authored name; gp-relative word (gp+1228) holding the system tick of the last text reveal blip, read and written by TextRevealString in US retail.",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfGameCamViews",
       "address": "0x80119204",
       "size": 4,
-      "identity_evidence": "Game camera view table pointer read by sub_80020BC0 (US retail lw at 0x80119204).",
+      "identity_evidence": "Game camera view table pointer read by GameCameraFollowPlayerPath (US retail lw at 0x80119204).",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7941,7 +7941,7 @@
       "address": "0x8011921A",
       "size": 1,
       "access_width": 1,
-      "identity_evidence": "Game camera cut-pending byte read by sub_8001B224 (US retail lbu at 0x8011921A).",
+      "identity_evidence": "Game camera cut-pending byte read by CameraMapMoveToView (US retail lbu at 0x8011921A).",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7983,56 +7983,56 @@
       "name": "SfAnimateElecSaved0",
       "address": "0x8011F298",
       "size": 32,
-      "identity_evidence": "Authored name; retail address binding only: first saved electrocution frame matrix (32 B MATRIX) that sub_8007EFD0 accesses as its own lui/addiu symbol (animate.c .bss)",
+      "identity_evidence": "Authored name; retail address binding only: first saved electrocution frame matrix (32 B MATRIX) that AnimateGobjElectrocute accesses as its own lui/addiu symbol (animate.c .bss)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfAnimateElecSaved1",
       "address": "0x8011F2B8",
       "size": 32,
-      "identity_evidence": "Authored name; retail address binding only: second saved electrocution frame matrix (32 B MATRIX) that sub_8007EFD0 accesses as its own lui/addiu symbol (animate.c .bss)",
+      "identity_evidence": "Authored name; retail address binding only: second saved electrocution frame matrix (32 B MATRIX) that AnimateGobjElectrocute accesses as its own lui/addiu symbol (animate.c .bss)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfAnimateElecSaved2",
       "address": "0x8011F2D8",
       "size": 32,
-      "identity_evidence": "Authored name; retail address binding only: third saved electrocution frame matrix (32 B MATRIX) that sub_8007EFD0 accesses as its own lui/addiu symbol (animate.c .bss)",
+      "identity_evidence": "Authored name; retail address binding only: third saved electrocution frame matrix (32 B MATRIX) that AnimateGobjElectrocute accesses as its own lui/addiu symbol (animate.c .bss)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfAnimateElecCurrent0",
       "address": "0x8011F2F8",
       "size": 32,
-      "identity_evidence": "Authored name; retail address binding only: first working electrocution frame matrix (32 B MATRIX) that sub_8007EFD0 accesses as its own lui/addiu symbol (animate.c .bss)",
+      "identity_evidence": "Authored name; retail address binding only: first working electrocution frame matrix (32 B MATRIX) that AnimateGobjElectrocute accesses as its own lui/addiu symbol (animate.c .bss)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfAnimateElecCurrent1",
       "address": "0x8011F318",
       "size": 32,
-      "identity_evidence": "Authored name; retail address binding only: second working electrocution frame matrix (32 B MATRIX) that sub_8007EFD0 accesses as its own lui/addiu symbol (animate.c .bss)",
+      "identity_evidence": "Authored name; retail address binding only: second working electrocution frame matrix (32 B MATRIX) that AnimateGobjElectrocute accesses as its own lui/addiu symbol (animate.c .bss)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfAnimateElecCurrent2",
       "address": "0x8011F338",
       "size": 32,
-      "identity_evidence": "Authored name; retail address binding only: third working electrocution frame matrix (32 B MATRIX) that sub_8007EFD0 accesses as its own lui/addiu symbol (animate.c .bss)",
+      "identity_evidence": "Authored name; retail address binding only: third working electrocution frame matrix (32 B MATRIX) that AnimateGobjElectrocute accesses as its own lui/addiu symbol (animate.c .bss)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfCamSpringScalar",
       "address": "0x801183A8",
       "size": 36,
-      "identity_evidence": "Authored name; retail address binding only: the 9-word scalar spring scratch block that sub_8001A0A4 fills before calling sub_8001A7AC (camera.c .bss)",
+      "identity_evidence": "Authored name; retail address binding only: the 9-word scalar spring scratch block that CameraMoveStepSpring fills before calling CameraSpringStepScalar (camera.c .bss)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfCamSpringVector",
       "address": "0x801183CC",
       "size": 108,
-      "identity_evidence": "Authored name; retail address binding only: the 108-byte vector spring scratch block that sub_8001A0A4 fills before calling sub_8001ABE4 or sub_8001A924 (camera.c .bss)",
+      "identity_evidence": "Authored name; retail address binding only: the 108-byte vector spring scratch block that CameraMoveStepSpring fills before calling CameraSpringStepVector or CameraSpringStepXZ (camera.c .bss)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -8053,7 +8053,7 @@
       "name": "SfWord_80116670",
       "address": "0x80116670",
       "size": 4,
-      "identity_evidence": "Authored name; interface flicker counter stepped by sub_80044870",
+      "identity_evidence": "Authored name; interface flicker counter stepped by InterfaceUpdateScopeFlicker",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -8124,7 +8124,7 @@
       "address": "0x8010DEB0",
       "size": 12,
       "access_width": 4,
-      "identity_evidence": "Three string pointers read by sub_80044008 (retail 0x80044008) for the spare text window; authored placeholder name, prototype counterpart gStringSnifferSpareText and its two follow-on strings",
+      "identity_evidence": "Three string pointers read by InterfaceModeInfraredAnimate (retail 0x80044008) for the spare text window; authored placeholder name, prototype counterpart gStringSnifferSpareText and its two follow-on strings",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -8132,7 +8132,7 @@
       "address": "0x80011450",
       "size": 16,
       "access_width": 4,
-      "identity_evidence": "US retail read-only 16-byte zero vector copied as the default world movement vector by sub_800362C4; authored name",
+      "identity_evidence": "US retail read-only 16-byte zero vector copied as the default world movement vector by JoystickUpdateMovement; authored name",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -8140,7 +8140,7 @@
       "address": "0x80115F34",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "US retail gp-relative word read by sub_8004308C as the pointer to the 31 menu sweep quads (36-byte stride; entry 30 is the backdrop quad); authored name",
+      "identity_evidence": "US retail gp-relative word read by InterfaceModeMenuAnimate as the pointer to the 31 menu sweep quads (36-byte stride; entry 30 is the backdrop quad); authored name",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -8148,7 +8148,7 @@
       "address": "0x80115F38",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "US retail gp-relative word read by sub_8004308C as the pointer to the menu sweep line array (24-byte stride; quad edges from 0, ticks from 60, rules from 86, marks from 112); authored name",
+      "identity_evidence": "US retail gp-relative word read by InterfaceModeMenuAnimate as the pointer to the menu sweep line array (24-byte stride; quad edges from 0, ticks from 60, rules from 86, marks from 112); authored name",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -8156,7 +8156,7 @@
       "address": "0x80011BB0",
       "size": 248,
       "access_width": 4,
-      "identity_evidence": "US retail read-only table of packed XY words read by sub_8004308C as the sweep quad corners (two words per step, four words per quad); authored name",
+      "identity_evidence": "US retail read-only table of packed XY words read by InterfaceModeMenuAnimate as the sweep quad corners (two words per step, four words per quad); authored name",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -8216,7 +8216,7 @@
       "name": "SfData_801193F0",
       "address": "0x801193F0",
       "size": 24,
-      "identity_evidence": "US retail camera hand-off record whose address PlayerUseCAS passes to sub_80024FFC and GameCameraSetModeSnapToWall; size bounded by the next owned symbol (SfCasHipTable), layout unverified; authored view",
+      "identity_evidence": "US retail camera hand-off record whose address PlayerUseCAS passes to PlayerUseObjectLook and GameCameraSetModeSnapToWall; size bounded by the next owned symbol (SfCasHipTable), layout unverified; authored view",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -8285,7 +8285,7 @@
       "address": "0x801169EE",
       "size": 2,
       "access_width": 2,
-      "identity_evidence": "Target-cursor halfword read by sub_8003E6E0; authored name, retail address binding only",
+      "identity_evidence": "Target-cursor halfword read by InterfaceCreateTargetCursor; authored name, retail address binding only",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -8338,7 +8338,7 @@
       "address": "0x80116668",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "Aim mode bit remembered by sub_8003129C; authored name, retail address binding only",
+      "identity_evidence": "Aim mode bit remembered by TargetUpdateAimSway; authored name, retail address binding only",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -8369,14 +8369,14 @@
       "address": "0x8010B754",
       "size": 8,
       "access_width": 4,
-      "identity_evidence": "Spark colour pair table read by sub_8002AD54; authored name, retail address binding only",
+      "identity_evidence": "Spark colour pair table read by EFFECTS2ObjDispatch; authored name, retail address binding only",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfOvlEntry_8014F400",
       "address": "0x8014F400",
       "size": 4,
-      "identity_evidence": "Authored name; overlay code outside the main text called by sub_8002AD54 for message 2, bound as a symbol",
+      "identity_evidence": "Authored name; overlay code outside the main text called by EFFECTS2ObjDispatch for message 2, bound as a symbol",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -8392,7 +8392,7 @@
       "address": "0x80116380",
       "size": 1,
       "access_width": 1,
-      "identity_evidence": "Authored name. Two branches of sub_8008C10C take this address before testing the string length. The executable begins this view with a zero byte. No Data matching credit.",
+      "identity_evidence": "Authored name. Two branches of PickupSetUseMsgText take this address before testing the string length. The executable begins this view with a zero byte. No Data matching credit.",
       "inferred_type": "Minimum char-array access view. Original variable name and full allocation extent unknown."
     },
     {
@@ -8506,7 +8506,7 @@
       "name": "mShootInfo",
       "address": "0x80127D98",
       "size": 12,
-      "identity_evidence": "Prototype SIPHON.MAP mShootInfo (0x80127CC8): fire-button state of player.c (released byte, burst count, last shot tick) read and written by sub_80025DFC (iPlayerShoot counterpart); its tick word is also the existing access view SfWord_80127DA0",
+      "identity_evidence": "Prototype SIPHON.MAP mShootInfo (0x80127CC8): fire-button state of player.c (released byte, burst count, last shot tick) read and written by iPlayerShoot (iPlayerShoot counterpart); its tick word is also the existing access view SfWord_80127DA0",
       "inferred_type": "Access view (released u8, burst s32, lastTick u32); no Data matching credit"
     },
     {
@@ -8522,7 +8522,7 @@
       "address": "0x80116B54",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "Prototype SIPHON.MAP gActivationDistance (0x80110468): the prototype NPCLosUpdateOtherStuff stores EGSDisplayGetFuzzyFoggedOutDistance() to both npcVisibilityDistance and gActivationDistance; sub_80062BC0 (its US counterpart) stores the same value to npcVisibilityDistance (0x801169D0) and to this word, then widens it for levels 3, 7 and 10",
+      "identity_evidence": "Prototype SIPHON.MAP gActivationDistance (0x80110468): the prototype NPCLosUpdateOtherStuff stores EGSDisplayGetFuzzyFoggedOutDistance() to both npcVisibilityDistance and gActivationDistance; NPCLosUpdateOtherStuff (its US counterpart) stores the same value to npcVisibilityDistance (0x801169D0) and to this word, then widens it for levels 3, 7 and 10",
       "inferred_type": "int32_t activation distance; no Data matching credit"
     },
     {
@@ -8773,7 +8773,7 @@
       "name": "SfOvlEntry_80153D88",
       "address": "0x80153D88",
       "size": 4,
-      "identity_evidence": "Authored name; INIT overlay code outside the main text called by PLAYERObjDispatch (sub_8002337C) message 2 with (gobj, &frame, move) (prototype player.c func_80025A98, the player create), bound as a symbol (as SfOvlEntry_8014EDBC)",
+      "identity_evidence": "Authored name; INIT overlay code outside the main text called by PLAYERObjDispatch (PLAYERObjDispatch) message 2 with (gobj, &frame, move) (prototype player.c func_80025A98, the player create), bound as a symbol (as SfOvlEntry_8014EDBC)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -8781,28 +8781,28 @@
       "address": "0x80115E24",
       "size": 1,
       "access_width": 1,
-      "identity_evidence": "gp+444 byte: prototype player.c D_8010F7A8 (push flag), set by sub_8002337C message 26 and cleared by message 10"
+      "identity_evidence": "gp+444 byte: prototype player.c D_8010F7A8 (push flag), set by PLAYERObjDispatch message 26 and cleared by message 10"
     },
     {
       "name": "SfWord_80115E28",
       "address": "0x80115E28",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "gp+448 word: retail taser-hit flag of sub_8002337C (cleared on create, tested on update, set/cleared by the elevator messages)"
+      "identity_evidence": "gp+448 word: retail taser-hit flag of PLAYERObjDispatch (cleared on create, tested on update, set/cleared by the elevator messages)"
     },
     {
       "name": "SfByte_80116B32",
       "address": "0x80116B32",
       "size": 1,
       "access_width": 1,
-      "identity_evidence": "Retail elevator-ride byte set by sub_8002337C message 37 and cleared by message 38"
+      "identity_evidence": "Retail elevator-ride byte set by PLAYERObjDispatch message 37 and cleared by message 38"
     },
     {
       "name": "SfTaserCameraSlot",
       "address": "0x8011C968",
       "size": 20,
       "access_width": 4,
-      "identity_evidence": "Authored name; camera slot passed by sub_80046A74 (WeaponTaser) to GameCameraSetModeFirstPerson (prototype weapon.c D_80118A78 taser close-up slot)",
+      "identity_evidence": "Authored name; camera slot passed by WeaponTaser (WeaponTaser) to GameCameraSetModeFirstPerson (prototype weapon.c D_80118A78 taser close-up slot)",
       "inferred_type": "Authored access view only; no data matching claim"
     },
     {
@@ -8810,76 +8810,76 @@
       "address": "0x80115FC4",
       "size": 2,
       "access_width": 2,
-      "identity_evidence": "gp+860 halfword: prototype weapon.c D_8010F92E (taser song handle) in sub_80046A74"
+      "identity_evidence": "gp+860 halfword: prototype weapon.c D_8010F92E (taser song handle) in WeaponTaser"
     },
     {
       "name": "SfWord_80115FC8",
       "address": "0x80115FC8",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "gp+864 word: prototype weapon.c D_8010F930 (taser tick counter) in sub_80046A74"
+      "identity_evidence": "gp+864 word: prototype weapon.c D_8010F930 (taser tick counter) in WeaponTaser"
     },
     {
       "name": "SfByte_80116A74",
       "address": "0x80116A74",
       "size": 1,
       "access_width": 1,
-      "identity_evidence": "gp+3596 byte: prototype weapon.c D_80110028 (trigger released) in sub_80046A74"
+      "identity_evidence": "gp+3596 byte: prototype weapon.c D_80110028 (trigger released) in WeaponTaser"
     },
     {
       "name": "SfOvlEntry_8014F04C",
       "address": "0x8014F04C",
       "size": 4,
-      "identity_evidence": "Authored name; INIT overlay code outside the main text called by DOORObjDispatch (sub_8008EDEC) message 2 with the door and its type (prototype pickup.c func_80148440), bound as a symbol (as SfOvlEntry_8014EDBC)",
+      "identity_evidence": "Authored name; INIT overlay code outside the main text called by DOORObjDispatch (DOORObjDispatch) message 2 with the door and its type (prototype pickup.c func_80148440), bound as a symbol (as SfOvlEntry_8014EDBC)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "gFLArray",
       "address": "0x8012FD08",
       "size": 512,
-      "identity_evidence": "SIPHON.MAP gFLArray (prototype egsdisp.c flashlight entry table, 16-byte entries); filled by sub_800C973C (EGSDisplaySort counterpart). Extent unknown (512 is the access view size)",
+      "identity_evidence": "SIPHON.MAP gFLArray (prototype egsdisp.c flashlight entry table, 16-byte entries); filled by EGSDisplaySort (EGSDisplaySort counterpart). Extent unknown (512 is the access view size)",
       "inferred_type": "Authored access view only; no data matching claim"
     },
     {
       "name": "GsIDMATRIX2",
       "address": "0x80130EE0",
       "size": 32,
-      "identity_evidence": "SIPHON.MAP GsIDMATRIX2; copied into gGabeView.view by sub_800C973C when the Gabe view is reset (prototype egsdisp.c EGSDisplaySort)",
+      "identity_evidence": "SIPHON.MAP GsIDMATRIX2; copied into gGabeView.view by EGSDisplaySort when the Gabe view is reset (prototype egsdisp.c EGSDisplaySort)",
       "inferred_type": "Authored access view only; no data matching claim"
     },
     {
       "name": "gGabeView",
       "address": "0x801311F0",
       "size": 36,
-      "identity_evidence": "SIPHON.MAP gGabeView (GsRVIEW-like: matrix + super); overlaps SfData_801311F0. Used by sub_800C973C (prototype egsdisp.c EGSDisplaySort)",
+      "identity_evidence": "SIPHON.MAP gGabeView (GsRVIEW-like: matrix + super); overlaps SfData_801311F0. Used by EGSDisplaySort (prototype egsdisp.c EGSDisplaySort)",
       "inferred_type": "Authored access view only; no data matching claim"
     },
     {
       "name": "gPCGouraudLight",
       "address": "0x8013C628",
       "size": 16,
-      "identity_evidence": "SIPHON.MAP gPCGouraudLight; OuterProduct12 output and GsSetFlatLight(1) vector in sub_800C973C (prototype egsdisp.c EGSDisplaySort)",
+      "identity_evidence": "SIPHON.MAP gPCGouraudLight; OuterProduct12 output and GsSetFlatLight(1) vector in EGSDisplaySort (prototype egsdisp.c EGSDisplaySort)",
       "inferred_type": "Authored access view only; no data matching claim"
     },
     {
       "name": "gFoo",
       "address": "0x8010E00C",
       "size": 16,
-      "identity_evidence": "SIPHON.MAP gFoo (prototype egsdisp.c .data VECTOR {0,-0xFFF,0,0}); GsSetFlatLight(0/2) vector in sub_800C973C",
+      "identity_evidence": "SIPHON.MAP gFoo (prototype egsdisp.c .data VECTOR {0,-0xFFF,0,0}); GsSetFlatLight(0/2) vector in EGSDisplaySort",
       "inferred_type": "Authored access view only; no data matching claim"
     },
     {
       "name": "gCameraWSMatrix",
       "address": "0x8013C688",
       "size": 32,
-      "identity_evidence": "SIPHON.MAP gCameraWSMatrix; GsWSMATRIX copy in sub_800C973C (prototype egsdisp.c EGSDisplaySort)",
+      "identity_evidence": "SIPHON.MAP gCameraWSMatrix; GsWSMATRIX copy in EGSDisplaySort (prototype egsdisp.c EGSDisplaySort)",
       "inferred_type": "Authored access view only; no data matching claim"
     },
     {
       "name": "SfIrImageTags",
       "address": "0x8010E198",
       "size": 12,
-      "identity_evidence": "Authored name; three tag words stored into the infrared image packets by sub_800C973C (prototype egsdisp.c EGSDisplaySort D_80107B1C[i - 1])",
+      "identity_evidence": "Authored name; three tag words stored into the infrared image packets by EGSDisplaySort (prototype egsdisp.c EGSDisplaySort D_80107B1C[i - 1])",
       "inferred_type": "Authored access view only; no data matching claim"
     },
     {
@@ -8887,7 +8887,7 @@
       "address": "0x801164F8",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "Gabe-view reset flag read and cleared by sub_800C973C (prototype egsdisp.c static D_8010FE44)",
+      "identity_evidence": "Gabe-view reset flag read and cleared by EGSDisplaySort (prototype egsdisp.c static D_8010FE44)",
       "inferred_type": "Authored access view only; no data matching claim"
     },
     {
@@ -8895,7 +8895,7 @@
       "address": "0x801164FC",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "Last VSync(-1) count kept by sub_800C973C for the frame-rate wait (prototype egsdisp.c static D_8010FE48)",
+      "identity_evidence": "Last VSync(-1) count kept by EGSDisplaySort for the frame-rate wait (prototype egsdisp.c static D_8010FE48)",
       "inferred_type": "Authored access view only; no data matching claim"
     },
     {
@@ -8903,7 +8903,7 @@
       "address": "0x80116974",
       "size": 2,
       "access_width": 2,
-      "identity_evidence": "Head-flashlight entry index (-1 when none) written by sub_800C973C (retail addition; SF3 twin D_80122238)",
+      "identity_evidence": "Head-flashlight entry index (-1 when none) written by EGSDisplaySort (retail addition; SF3 twin D_80122238)",
       "inferred_type": "Authored access view only; no data matching claim"
     },
     {
@@ -8911,7 +8911,7 @@
       "address": "0x80116A58",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "Flashlight entry count (SIPHON.MAP gFLCount) maintained by sub_800C973C",
+      "identity_evidence": "Flashlight entry count (SIPHON.MAP gFLCount) maintained by EGSDisplaySort",
       "inferred_type": "Authored access view only; no data matching claim"
     },
     {
@@ -8919,7 +8919,7 @@
       "address": "0x80116A90",
       "size": 1,
       "access_width": 1,
-      "identity_evidence": "Run flag (SIPHON.MAP gRunFlag) set from the run argument by sub_800C973C",
+      "identity_evidence": "Run flag (SIPHON.MAP gRunFlag) set from the run argument by EGSDisplaySort",
       "inferred_type": "Authored access view only; no data matching claim"
     },
     {
@@ -8927,7 +8927,7 @@
       "address": "0x8010BB54",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "Strafe side (1 left / 2 right) word of the joystick controller block (SfJoyController_8010BB3C + 0x18) read by sub_80038E1C (prototype joystick.c JoystickGobjTurn D_801056F8 test)",
+      "identity_evidence": "Strafe side (1 left / 2 right) word of the joystick controller block (SfJoyController_8010BB3C + 0x18) read by JoystickGobjTurn (prototype joystick.c JoystickGobjTurn D_801056F8 test)",
       "inferred_type": "Authored access view only; no data matching claim"
     },
     {
@@ -8935,7 +8935,7 @@
       "address": "0x80012330",
       "size": 16,
       "access_width": 4,
-      "identity_evidence": "Constant zero AnimVec {0,0,0,0} in MAIN rodata copied into spineAim by sub_8007A49C (reconstruction animate.c D_8001232C/zero vector)",
+      "identity_evidence": "Constant zero AnimVec {0,0,0,0} in MAIN rodata copied into spineAim by AnimateAimLimbsAtPoint (reconstruction animate.c D_8001232C/zero vector)",
       "inferred_type": "Authored access view only; no data matching claim"
     },
     {
@@ -8963,7 +8963,7 @@
       "address": "0x80116554",
       "size": 7,
       "access_width": 1,
-      "identity_evidence": "Authored name; 7-byte message copied into gErrorString by SortHMDs (sub_800D0058) when an infrared image overflows 8000 bytes",
+      "identity_evidence": "Authored name; 7-byte message copied into gErrorString by SortHMDs (SortHMDs) when an infrared image overflows 8000 bytes",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -8971,7 +8971,7 @@
       "address": "0x8011654C",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "Authored name; count of point-source candidate objects collected by SortHMDs (sub_800D0058)",
+      "identity_evidence": "Authored name; count of point-source candidate objects collected by SortHMDs (SortHMDs)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -8979,7 +8979,7 @@
       "address": "0x8012D724",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "Authored name; sniper-mode sort list head used by SortHMDs (sub_800D0058) instead of the passed list (SF3 contactList)",
+      "identity_evidence": "Authored name; sniper-mode sort list head used by SortHMDs (SortHMDs) instead of the passed list (SF3 contactList)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -8987,7 +8987,7 @@
       "address": "0x80116550",
       "size": 1,
       "access_width": 1,
-      "identity_evidence": "Authored name; request flag that makes SortHMDs (sub_800D0058) call InitImages and clears it",
+      "identity_evidence": "Authored name; request flag that makes SortHMDs (SortHMDs) call InitImages and clears it",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -8995,7 +8995,7 @@
       "address": "0x80116528",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "Authored name; on-screen depth of the self object stored by SortHMDs (sub_800D0058)",
+      "identity_evidence": "Authored name; on-screen depth of the self object stored by SortHMDs (SortHMDs)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -9003,7 +9003,7 @@
       "address": "0x80116530",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "Authored name; fog/near brightening amount (1536 default) set per object by SortHMDs (sub_800D0058)",
+      "identity_evidence": "Authored name; fog/near brightening amount (1536 default) set per object by SortHMDs (SortHMDs)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -9011,21 +9011,21 @@
       "address": "0x8011652C",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "Authored name; infrared image packet limit (base + 8000) set by SortHMDs (sub_800D0058)",
+      "identity_evidence": "Authored name; infrared image packet limit (base + 8000) set by SortHMDs (SortHMDs)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfData_8010E01C",
       "address": "0x8010E01C",
       "size": 16,
-      "identity_evidence": "Authored name; flat light vector passed to GsSetFlatLight(1) for non-self HMD models by SortHMDs (sub_800D0058)",
+      "identity_evidence": "Authored name; flat light vector passed to GsSetFlatLight(1) for non-self HMD models by SortHMDs (SortHMDs)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfData_8012FCA8",
       "address": "0x8012FCA8",
       "size": 24,
-      "identity_evidence": "Authored name; point-source candidate object list (up to six) filled by SortHMDs (sub_800D0058)",
+      "identity_evidence": "Authored name; point-source candidate object list (up to six) filled by SortHMDs (SortHMDs)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -9033,21 +9033,21 @@
       "address": "0x801191EC",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "Camera mode tested by sub_8001EE00 alongside SfGameCameraAction; access view only."
+      "identity_evidence": "Camera mode tested by GameCameraUpdateCallback alongside SfGameCameraAction; access view only."
     },
     {
       "name": "SfWord_80119394",
       "address": "0x80119394",
       "size": 4,
       "access_width": 4,
-      "identity_evidence": "Signed countdown decremented by sub_8001EE00; only the first word is accessed."
+      "identity_evidence": "Signed countdown decremented by GameCameraUpdateCallback; only the first word is accessed."
     },
     {
       "name": "SfFriendlyScratch_8010DDBC",
       "address": "0x8010DDBC",
       "size": 16,
       "access_width": 4,
-      "identity_evidence": "Offset vector passed to sub_8006E6A8 by sub_80089684. View of the start of D_8010DDBC; no new Data."
+      "identity_evidence": "Offset vector passed to CollisionGobjPlaneContactTest by FriendlyGobjSelectGroupEdge. View of the start of D_8010DDBC; no new Data."
     },
     {
       "name": "SfWord_8010C390",
@@ -9075,14 +9075,14 @@
       "address": "0x80115F68",
       "size": 6,
       "access_width": 2,
-      "identity_evidence": "Third radar matrix row in sub_8003D100; three halfwords of D_80115F68, not new Data."
+      "identity_evidence": "Third radar matrix row in InterfaceRadarUpdate; three halfwords of D_80115F68, not new Data."
     },
     {
       "name": "SfRadarScaleOffset",
       "address": "0x80011CB8",
       "size": 12,
       "access_width": 4,
-      "identity_evidence": "Radar matrix translation in sub_8003D100. Same allocation as D_80011CB8, not new Data."
+      "identity_evidence": "Radar matrix translation in InterfaceRadarUpdate. Same allocation as D_80011CB8, not new Data."
     },
     {
       "name": "SfWord_8011668C",
@@ -9117,14 +9117,14 @@
       "address": "0x80011CA8",
       "size": 16,
       "access_width": 4,
-      "identity_evidence": "InterfaceSetup: D_80011CA8 copied into the position passed to sub_800CB250. Access view only."
+      "identity_evidence": "InterfaceSetup: D_80011CA8 copied into the position passed to EGSCameraCreate. Access view only."
     },
     {
       "name": "SfInterfaceCameraView",
       "address": "0x80115F58",
       "size": 8,
       "access_width": 2,
-      "identity_evidence": "InterfaceSetup: D_80115F58 passed as the camera view to sub_800CB250. Access view only."
+      "identity_evidence": "InterfaceSetup: D_80115F58 passed as the camera view to EGSCameraCreate. Access view only."
     },
     {
       "name": "SfInterfaceBackdrop",
@@ -9264,42 +9264,42 @@
       "address": "0x80011440",
       "size": 16,
       "access_width": 4,
-      "identity_evidence": "Existing MAIN .rdata object in src/data/data_rdata_80010000.c. sub_80036A1C copies the three-component mask with four word loads. Access only."
+      "identity_evidence": "Existing MAIN .rdata object in src/data/data_rdata_80010000.c. JoystickUpdateLook copies the three-component mask with four word loads. Access only."
     },
     {
       "name": "D_80011460",
       "address": "0x80011460",
       "size": 16,
       "access_width": 4,
-      "identity_evidence": "Existing MAIN .rdata object in src/data/data_rdata_80010000.c. sub_80036A1C copies the camera angle minimum with four word loads. Access only."
+      "identity_evidence": "Existing MAIN .rdata object in src/data/data_rdata_80010000.c. JoystickUpdateLook copies the camera angle minimum with four word loads. Access only."
     },
     {
       "name": "D_80011470",
       "address": "0x80011470",
       "size": 16,
       "access_width": 4,
-      "identity_evidence": "Existing MAIN .rdata object in src/data/data_rdata_80010000.c. sub_80036A1C copies the turn-state camera limits with four word loads. Access only."
+      "identity_evidence": "Existing MAIN .rdata object in src/data/data_rdata_80010000.c. JoystickUpdateLook copies the turn-state camera limits with four word loads. Access only."
     },
     {
       "name": "D_80011480",
       "address": "0x80011480",
       "size": 16,
       "access_width": 4,
-      "identity_evidence": "Existing MAIN .rdata object in src/data/data_rdata_80010000.c. sub_80036A1C copies the fixed-point limit multipliers with four word loads. Access only."
+      "identity_evidence": "Existing MAIN .rdata object in src/data/data_rdata_80010000.c. JoystickUpdateLook copies the fixed-point limit multipliers with four word loads. Access only."
     },
     {
       "name": "D_800135C4",
       "address": "0x800135C4",
       "size": 16,
       "access_width": 4,
-      "identity_evidence": "Existing MAIN .rdata object in src/data/data_rdata_80010000.c. sub_800959EC initializes the camera shift and its two extrema with four word loads each. Access only."
+      "identity_evidence": "Existing MAIN .rdata object in src/data/data_rdata_80010000.c. GameCamCollide initializes the camera shift and its two extrema with four word loads each. Access only."
     },
     {
       "name": "SfGameCamGainScale",
       "address": "0x800101E0",
       "size": 16,
       "access_width": 4,
-      "identity_evidence": "US sub_8001B584 loads the 16-byte vector at 0x8001C184 and scales the three positive eye spring gains by its fixed-point coefficients. Authored access view only. No Data credit."
+      "identity_evidence": "US GameCameraApplyMode loads the 16-byte vector at 0x8001C184 and scales the three positive eye spring gains by its fixed-point coefficients. Authored access view only. No Data credit."
     }
   ]
 }

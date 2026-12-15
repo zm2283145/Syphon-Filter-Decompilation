@@ -27,11 +27,11 @@ extern sint32 gPlayerOffset;
 extern uint8 gMissionFailed;
 extern sint16 gLevelSpecificNpcID;
 void MuseumNpcInteraction(sint16 event); /* authored; MUSEUM 0x80146A78 */
-void sub_80017BB0(void);
+void LevelReportMissionFailed(void);
 void SysPlaySong(sint32 song, sint32 channel, sint32 first, sint32 second);
 void SysStopSong(sint32 kind, sint32 channel);
 void sf_MuseumNpcInteraction(sint16 event);
-void sf_sub_80017BB0(void);
+void sf_LevelReportMissionFailed(void);
 extern SfWeaponInfo32 gWeaponInfo[];
 extern uint8 MuseumMovieData[];   /* authored */
 void SysExeTickQueueTimer(void (*callback)(sint16), sint32 ticks, sint32 argument);

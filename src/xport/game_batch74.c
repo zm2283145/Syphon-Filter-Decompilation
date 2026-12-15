@@ -24,7 +24,7 @@ static sint32 sf_3C0B0_scale(sint32 value)
     return product >> 12;
 }
 
-void sub_8003C0B0(sint32 index, uint32 position)
+void InterfacePlaceRadarBlip(sint32 index, uint32 position)
 {
     FUNCTION_MARKER(0x8003C0B0u, "SCUS_942.40");
     sint32 ticks = r_s32(0x8010C368u);

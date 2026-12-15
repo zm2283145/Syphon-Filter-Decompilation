@@ -311,8 +311,8 @@ sint32 sub_800734E4(sint32 a1, sint32 a2, uint32 a3, sint32 a4, sint32 a9, uint3
     v62 = r_u32(r_u32((uint32)a1 + 12u) + 416u);
     if (!a9)
         return 1;
-    sub_80072274(a1, v61, sf_draft_guest_address(&position0[0]), sf_draft_guest_address(&position1[0]));
-    sub_8007265C(a1, a3, sf_draft_guest_address(&offset0[0]), sf_draft_guest_address(&offset1[0]));
+    CollisionGobjExchangeMomentum(a1, v61, sf_draft_guest_address(&position0[0]), sf_draft_guest_address(&position1[0]));
+    CollisionGobjDetectorDrive(a1, a3, sf_draft_guest_address(&offset0[0]), sf_draft_guest_address(&offset1[0]));
     if (r_u32(v62 + 44u))
     {
         position0[1] = (sint32)((uint32)position0[1] + (uint32)offset0[1]);
@@ -490,7 +490,7 @@ sint32 sub_800734E4(sint32 a1, sint32 a2, uint32 a3, sint32 a4, sint32 a9, uint3
     v31 = a1;
     if (!r_u32(v62 + 16u))
     {
-        sub_800732D8(a3, a4, a9, sf_draft_guest_address(response));
+        CobjContactNormalPush(a3, a4, a9, sf_draft_guest_address(response));
         v31 = a1;
     }
     sf_PhysicsGobjRegisterForce(v31, sf_draft_guest_address(response));
@@ -508,7 +508,7 @@ sint32 sub_800734E4(sint32 a1, sint32 a2, uint32 a3, sint32 a4, sint32 a9, uint3
 
 // FUNCTION_MARKER 0x80044008u 0x80044008
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80044008(unsigned __int8 a1)
+sint32 InterfaceModeInfraredAnimate(unsigned __int8 a1)
 {
     FUNCTION_MARKER(0x80044008u, "SCUS_942.40");
     int v1 = SF_DRAFT_GP;
@@ -570,7 +570,7 @@ sint32 sub_80044008(unsigned __int8 a1)
         if (SF_DRAFT_PTR(uint32, 0x8011C138u)[0])
             return *SF_DRAFT_PTR(_DWORD, (v1 + 724)) == 5;
     }
-    v5 = (uint8)sub_80040B50(v3, sf_draft_guest_address(SF_DRAFT_PTR(uint32, 0x8010C378u))) == 0;
+    v5 = (uint8)InterfaceStepAnimLevel(v3, sf_draft_guest_address(SF_DRAFT_PTR(uint32, 0x8010C378u))) == 0;
     result = 0;
     if (!v5)
     {
@@ -1234,7 +1234,7 @@ sint32 sub_80077278(sint32 A0, sint32 a2, uint32 a3, sint32 a4)
 
 // FUNCTION_MARKER 0x80095464u 0x80095464
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80095464(uint32 a1, uint32 a2, sint32 a3)
+sint32 CollisionPointInFace(uint32 a1, uint32 a2, sint32 a3)
 {
     int *native_a1 = SF_DRAFT_PTR(int, a1);
     int *native_a2 = SF_DRAFT_PTR(int, a2);
@@ -1529,5 +1529,5 @@ LABEL_14:
             } while (v45 < *native_a2);
         }
     }
-    return (uint8)sub_800952A4(sf_draft_guest_address(&projected[0]), sf_draft_guest_address(&polygon[0]), a3);
+    return (uint8)CollisionPointInsideEdges(sf_draft_guest_address(&projected[0]), sf_draft_guest_address(&polygon[0]), a3);
 }

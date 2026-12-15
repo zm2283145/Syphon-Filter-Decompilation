@@ -702,9 +702,9 @@ void DamageGobjCAS2(int16_t id, int16_t from, int16_t by, int32_t amount, int32_
     extern SfDgc2Vec SfDamageBlastOrigin;
     extern void *SfDamageDamagedCallback;
     extern uint32_t sf_lower_damage_destroy_hook_word;
-    extern void sub_80066D74(int32_t id);
+    extern void NPCDamagedByPC(int32_t id);
     extern int32_t sub_8006090C(int32_t id, int32_t from, SfDgc2Vec *dir);
-    extern void sub_8007EFD0(SfDgc2Obj *gobj);
+    extern void AnimateGobjElectrocute(SfDgc2Obj *gobj);
     extern void DamageShowObjectBulletHole(int16_t id, int32_t *pos, int32_t *normal);
     extern void iDamageShowParticle(int32_t index, int32_t a1, int32_t effect, int32_t *pos, int32_t *dir);
     extern void DamageShowFlakJacketMsg(int16_t id);
@@ -736,7 +736,7 @@ void DamageGobjCAS2(int16_t id, int16_t from, int16_t by, int32_t amount, int32_
     void (*cb)(int32_t, int32_t);
 
     if (from == gPlayerOffset && gobj->state == 2) {
-        sub_80066D74(id);
+        NPCDamagedByPC(id);
     }
 #define SF_DGC2_REC(i) (((SfDgc2Info *)gameObjectsInfo)[i])
 #define SF_DGC2_WEAPON(r) (*(uint8_t *)&(r).flags != 0 ? *(uint8_t *)&(r).flags \
@@ -872,7 +872,7 @@ void DamageGobjCAS2(int16_t id, int16_t from, int16_t by, int32_t amount, int32_
                         if (hit_dir.x != 0 || hit_dir.y != 0 || hit_dir.z != 0) {
                             AnimateGobjRequestHit(gobj, &hit_dir, 0);
                         } else {
-                            sub_8007EFD0(gobj);
+                            AnimateGobjElectrocute(gobj);
                         }
                     }
                 } else if (hit_dir.x != 0 || hit_dir.y != 0 || hit_dir.z != 0) {
@@ -1353,9 +1353,9 @@ uint32_t DamageDestroyImmediately(int32_t reason, int32_t index)
 }
 
 /* SF1 unit: demo_map_matches part 189 of 270 */
-/* 0x8006A330: sub_8006A330 (authored name; retail-only helper with no counterpart in either MAP). Retail-only kill helper used by DamageKillAllPeople and other kill paths: stores the damage kind in the object's health block, clears its +4 halfword, records the attacker id, sums the two health halfwords into +12 and requests CAS action 14 through DamageGobjCAS. Reconstructed from the US retail executable. */
+/* 0x8006A330: DamageKillGobjWithKind (authored name; retail-only helper with no counterpart in either MAP). Retail-only kill helper used by DamageKillAllPeople and other kill paths: stores the damage kind in the object's health block, clears its +4 halfword, records the attacker id, sums the two health halfwords into +12 and requests CAS action 14 through DamageGobjCAS. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-void sub_8006A330(void *object, void *by, int16_t kind)
+void DamageKillGobjWithKind(void *object, void *by, int16_t kind)
 {
     typedef struct SfDkHealth { uint8_t pad00[4]; int16_t h04; uint16_t h06; uint16_t h08; uint16_t h0A; uint16_t h0C; int16_t kind; } SfDkHealth;
     typedef struct SfDkObj { uint8_t pad00[2]; int16_t id; uint8_t pad04[20]; SfDkHealth *health; } SfDkObj;
@@ -1370,7 +1370,7 @@ void sub_8006A330(void *object, void *by, int16_t kind)
 }
 #endif
 
-/* 0x8006A398: DamageKillAllPeople (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Kills every active object in the level: for each game-object runtime in state 1 or 2, destroys it immediately when it is a state-2 object whose NPC byte +77 is -1, otherwise kills it through sub_8006A330 with the attacker runtime and damage kind; then sets NPCEndActivationFlag. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8006A398: DamageKillAllPeople (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Kills every active object in the level: for each game-object runtime in state 1 or 2, destroys it immediately when it is a state-2 object whose NPC byte +77 is -1, otherwise kills it through DamageKillGobjWithKind with the attacker runtime and damage kind; then sets NPCEndActivationFlag. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
 void DamageKillAllPeople(int32_t by, int16_t kind)
 {
@@ -1381,7 +1381,7 @@ void DamageKillAllPeople(int32_t by, int16_t kind)
     extern int32_t sfDkCount __asm__("gLevelGameObjCount");
     extern uint8_t sfDkEnd __asm__("NPCEndActivationFlag");
     extern uint32_t DamageDestroyImmediately(int32_t reason, int32_t index);
-    extern void sub_8006A330(void *object, void *by, int16_t kind);
+    extern void DamageKillGobjWithKind(void *object, void *by, int16_t kind);
     SfDkObj *obj;
     int32_t i;
 
@@ -1391,7 +1391,7 @@ void DamageKillAllPeople(int32_t by, int16_t kind)
             if (obj->state == 2 && obj->npc->b4D == -1) {
                 DamageDestroyImmediately(by, i);
             } else {
-                sub_8006A330(obj, sfDkInfos[by].runtime, kind);
+                DamageKillGobjWithKind(obj, sfDkInfos[by].runtime, kind);
             }
         }
     }
@@ -1612,7 +1612,7 @@ void DamageExplosion(int32_t id, void *position, uint8_t fired)
                                int32_t inner, int32_t outer, int32_t kind, int32_t self);
     extern void ParticleExplosion(int32_t id, int32_t *position, int32_t *direction,
                                   int32_t size, int32_t count);
-    extern void sub_8004FBA0(int32_t id, int32_t *position, int32_t radius, uint32_t color,
+    extern void ParticleFire(int32_t id, int32_t *position, int32_t radius, uint32_t color,
                             int32_t a4, int32_t a5, int32_t a6);
     extern void GameCameraShakeStart(uint8_t *shake, int32_t magnitude, int32_t duration,
                                     int32_t *amplitude, uint8_t *frame, int32_t *position);
@@ -1641,7 +1641,7 @@ void DamageExplosion(int32_t id, void *position, uint8_t fired)
     else
         ParticleExplosion(-1, position, &direction.x, 4096, apply);
     if (damaged > 0)
-        sub_8004FBA0(-1, position, 4096, (uint32_t)-1, 0, 50, 75);
+        ParticleFire(-1, position, 4096, (uint32_t)-1, 0, 50, 75);
     GameCameraShakeStart(0, 5, 1, &shake.x, 0, position);
     if (fired) {
         int32_t player = gPlayerOffset;
@@ -1655,7 +1655,7 @@ void DamageExplosion(int32_t id, void *position, uint8_t fired)
 /* SF1 unit: demo_map_matches part 240 of 270 */
 #ifdef SF_PS1_MATCHING
 /* Retail 0x8006ACEC: advances the timed gas effect and clears its flag at expiry. */
-void sub_8006ACEC(void *argument)
+void DamageGasCloudTick(void *argument)
 {
     typedef struct {
         int32_t position[4];
@@ -1685,7 +1685,7 @@ void sub_8006ACEC(void *argument)
             delay = effect->remaining;
             effect->remaining = 0;
         }
-        SysExeTickQueueTimer((void *)sub_8006ACEC, delay, (int32_t)(uintptr_t)effect);
+        SysExeTickQueueTimer((void *)DamageGasCloudTick, delay, (int32_t)(uintptr_t)effect);
     } else if (effect->variant) {
         int32_t id = effect->object_id;
         int32_t player = gPlayerOffset;
@@ -1697,7 +1697,7 @@ void sub_8006ACEC(void *argument)
 
 #ifdef SF_PS1_MATCHING
 /* Retail 0x8006AE14: starts the gas effect and schedules its first tick. */
-void sub_8006AE14(int32_t object_id, void *position, uint8_t variant)
+void DamageGasCloudStart(int32_t object_id, void *position, uint8_t variant)
 {
     typedef struct {
         int32_t x, y, z, w;
@@ -1721,9 +1721,9 @@ void sub_8006AE14(int32_t object_id, void *position, uint8_t variant)
                                        int32_t size, int32_t big) __asm__("ParticleExplosion");
     extern uint8_t *sfEffectFire(int32_t owner, void *position, int32_t radius,
                                   int32_t color, int32_t red, int32_t green,
-                                  int32_t blue) __asm__("sub_8004FBA0");
+                                  int32_t blue) __asm__("ParticleFire");
     extern void SysExeTickQueueTimer(void *callback, int32_t delay, int32_t data);
-    extern void sub_8006ACEC(void *argument);
+    extern void DamageGasCloudTick(void *argument);
     SfEffectVector initial;
     SfEffectVector *location = position;
 
@@ -1740,7 +1740,7 @@ void sub_8006AE14(int32_t object_id, void *position, uint8_t variant)
     SfEffectState_8011E880.object_id = object_id;
     SfEffectState_8011E880.remaining = 195;
     SfEffectState_8011E880.variant = variant;
-    SysExeTickQueueTimer((void *)sub_8006ACEC, 5, (int32_t)(uintptr_t)&SfEffectState_8011E880);
+    SysExeTickQueueTimer((void *)DamageGasCloudTick, 5, (int32_t)(uintptr_t)&SfEffectState_8011E880);
 }
 #endif
 

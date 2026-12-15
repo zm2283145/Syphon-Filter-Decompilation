@@ -41,7 +41,7 @@ def test_transform_original(request,sandbox,build_name,implementation,memory_spa
         for offset in [0,4,0x100,caller_size-1]:
             assert library.sf_draft_guest_ptr(canonical+offset)==physical+offset
     native=implementation=='native_layout'
-    function=getattr(library,'sub_80019B94' if native else 'sf_sub_80019B94')
+    function=getattr(library,'CameraTransformPointLevel' if native else 'sf_CameraTransformPointLevel')
     function.argtypes=[ctypes.c_void_p,ctypes.c_size_t,ctypes.c_void_p] if native else [ctypes.c_int32,ctypes.c_int32,ctypes.c_uint32]
     function.restype=ctypes.c_uint32
     dispatcher=library.sf_recovered_callbacks

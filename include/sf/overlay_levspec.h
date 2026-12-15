@@ -84,7 +84,7 @@ extern uint8 *gObjectives;
 extern uint32 TextStatusMessage(sint32 text, sint32 mode);
 extern void ObjectRefMultiSYSPOSTMSG0(sint16 id, sint32 message, sint32 count);
 extern void StringObjectiveObjectsRemaining2(void *text, sint32 a, sint32 b, void *format, sint32 c, sint32 d);
-extern void sub_80017BB0(void);
+extern void LevelReportMissionFailed(void);
 #else
 uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
 static __inline uint32 sf_levspec_call8(uint32 target, uint32 argc, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f, uint32 g, uint32 h)
@@ -109,8 +109,8 @@ static __inline uint32 sf_levspec_call8(uint32 target, uint32 argc, uint32 a, ui
 #ifndef StringObjectiveObjectsRemaining2
 #define StringObjectiveObjectsRemaining2(text, a, b, format, c, d) ((void)sf_levspec_call8(0x8008BAB8u, 6u, (uint32)(uintptr_t)(text), (uint32)(a), (uint32)(b), (uint32)(uintptr_t)(format), (uint32)(c), (uint32)(d), 0u, 0u))
 #endif
-#ifndef sub_80017BB0
-#define sub_80017BB0() ((void)sf_levspec_call8(0x80017BB0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u))
+#ifndef LevelReportMissionFailed
+#define LevelReportMissionFailed() ((void)sf_levspec_call8(0x80017BB0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u))
 #endif
 #endif
 

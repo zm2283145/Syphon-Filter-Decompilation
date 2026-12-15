@@ -2,7 +2,7 @@
 
 /* Retail-only wrapper; no prototype same-wrapper entry is established.
  * Matrix/vector padding stays unspecified and is not consumed by its contracts. */
-sint32 sf_sub_80019B94(sint32 point, sint32 frame, uint32 output)
+sint32 sf_CameraTransformPointLevel(sint32 point, sint32 frame, uint32 output)
 {
     FUNCTION_MARKER(0x80019B94u, "SCUS_942.40");
     uint16 reflected[9];

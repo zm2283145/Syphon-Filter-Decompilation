@@ -75,9 +75,9 @@ void sub_80015364(uint8_t id,uint8_t priority,int32_t from,int32_t to,int32_t d0
 
 
 /* SF1 unit: demo_map_matches part 38 of 270 */
-/* 0x800156DC: sub_800156DC (authored name; counterpart unnamed in both MAPs). Copies queued system messages from one queue to another in priority order, skipping messages already copied; split from the inventory span by its own return (prototype counterpart unnamed in both MAPs). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x800156DC: SysCopyMessageQueue (authored name; counterpart unnamed in both MAPs). Copies queued system messages from one queue to another in priority order, skipping messages already copied; split from the inventory span by its own return (prototype counterpart unnamed in both MAPs). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_800156DC(void *src, void *dst)
+void SysCopyMessageQueue(void *src, void *dst)
 {
     typedef struct SfSmqMsg { uint16_t id; uint16_t priority; uint32_t data[6]; } SfSmqMsg;
     typedef struct SfSmqQueue { int32_t count; SfSmqMsg msgs[100]; } SfSmqQueue;
@@ -308,16 +308,16 @@ void SysLoadTextureCacheOverlay(const char * name, uint32_t flags)
 
 
 /* SF1 unit: demo_map_matches part 16 of 270 */
-/* 0x80015CA0: sub_80015CA0 (generic name). Forces the interface off, calls sub_800CA750 and pops the system state. Unnamed in both MAPs (static in the prototype, at 0x8001593C), so the generic name is kept. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80015CA0: sub_80015CA0 (generic name). Forces the interface off, calls EGSDisplayFadeClear and pops the system state. Unnamed in both MAPs (static in the prototype, at 0x8001593C), so the generic name is kept. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
 void sub_80015CA0(void)
 {
     extern void InterfaceForceOff(void);
-    extern void sub_800CA750(void);
+    extern void EGSDisplayFadeClear(void);
     extern void SysStatePop(void);
 
     InterfaceForceOff();
-    sub_800CA750();
+    EGSDisplayFadeClear();
     SysStatePop();
 }
 #endif
@@ -390,7 +390,7 @@ void SysStall(char *overlay, int32_t mode, void (*callback)(void))
     extern char SfData_80115CA0[];
     extern uint16_t SfStreamFlags;
     extern void SysStopXA(void);
-    extern void sub_800CA780(int32_t a, int32_t b, void (*callback)(void));
+    extern void EGSDisplayFadeStart(int32_t a, int32_t b, void (*callback)(void));
     extern int sprintf(char *buf, const char *fmt, ...);
     extern char *strcpy(char *dst, const char *src);
     extern void SysStreamTextureCacheOverlay(char *name, void (*callback)(uint32_t));
@@ -404,7 +404,7 @@ void SysStall(char *overlay, int32_t mode, void (*callback)(void))
     SfWord_80116B04 = callback;
     SfHalf_80116978 = 0;
     GameSysSetLetterBoxMode(3);
-    sub_800CA780(1, mode, StallFadeCallback);
+    EGSDisplayFadeStart(1, mode, StallFadeCallback);
     SysStopXA();
     SfStreamFlags &= ~1;
     if (overlay) {
@@ -419,8 +419,8 @@ void SysStall(char *overlay, int32_t mode, void (*callback)(void))
 
 
 /* SF1 unit: claude_main_r3 part 29 of 35 */
-/* 0x80015DC8: sub_80015DC8 (retail inventory name). Movie-transition tick: counts frames, fades the display after 30, loads the overlay named in SfData_8013C720 after 75, and calls the pending callback once both stages are done. Match-main round 3, reconstructed from the US retail executable. */
-void sub_80015DC8(void)
+/* 0x80015DC8: SysMovieTransitionTick (retail inventory name). Movie-transition tick: counts frames, fades the display after 30, loads the overlay named in SfData_8013C720 after 75, and calls the pending callback once both stages are done. Match-main round 3, reconstructed from the US retail executable. */
+void SysMovieTransitionTick(void)
 {
     extern int16_t SfHalf_80116978;
     extern uint8_t SfByte_80116940;
@@ -463,9 +463,9 @@ void SfSysStateApply(int32_t state, int32_t push)
     extern void UnpauseTerrainStream(void);
     extern void PauseTerrainStream(void);
     extern void SysStopXA(void);
-    extern void sub_80082724(void);
+    extern void StreamSynchronous(void);
     extern void EGSDisplayStopLevel(void);
-    extern void sub_800CA618(void);
+    extern void EGSDisplayResetBuffers(void);
     extern int32_t DrawSync(int32_t mode);
     extern int32_t SysLoadOverlay(const char *name, void *base, uint8_t flags);
     extern void SysLoadTextureCacheOverlay(const char *name, uint32_t flags);
@@ -492,18 +492,18 @@ void SfSysStateApply(int32_t state, int32_t push)
     case 4:
         if (push) {
             SysStopXA();
-            sub_80082724();
+            StreamSynchronous();
             SfWord_80115C80 = 0;
             if (SfWord_80115CD4) {
                 gObjPlayer = 0;
                 EGSDisplayStopLevel();
-                sub_800CA618();
+                EGSDisplayResetBuffers();
                 DrawSync(0);
             }
             SysLoadOverlay(SfStateOverlayName_80010090, SfStateOverlayBase_80146630, 1);
             SysLoadTextureCacheOverlay(SfData_80010050, 0);
             if (SfWord_80115CD4) {
-                sub_800CA618();
+                EGSDisplayResetBuffers();
                 EGSMemSetHeap(SfWord_80115CD4);
                 EGSDisplayResetOTs();
                 EGSDisplayMalloc(EGSMemAvail());
@@ -652,8 +652,8 @@ uint8_t SysGetMovieStatus(void)
 
 
 /* SF1 unit: claude_main_r1 part 2 of 29 */
-/* 0x8001625C: sub_8001625C (retail inventory name; no MAP name applied). Letterbox reset: unless the radio flag is set or the game camera is in mode 11, switches the letterbox mode off (GameSysSetLetterBoxMode(0)). Reconstructed from the US retail executable. */
-void sub_8001625C(void)
+/* 0x8001625C: SysResetLetterBox (retail inventory name; no MAP name applied). Letterbox reset: unless the radio flag is set or the game camera is in mode 11, switches the letterbox mode off (GameSysSetLetterBoxMode(0)). Reconstructed from the US retail executable. */
+void SysResetLetterBox(void)
 {
     extern uint8_t gPlayerRadioFlag;
     extern int32_t GameCameraGetMode(void);
@@ -683,13 +683,13 @@ void SysStopMovie(void)
     extern int32_t SysSoundGetMasterVolume(int32_t channel);
     extern void SysSoundSetMasterVolume(int32_t channel, int32_t volume);
     extern void SysStatePop(void);
-    extern void sub_800CA618(void);
+    extern void EGSDisplayResetBuffers(void);
     extern void StreamVramPage(int32_t page, int32_t mode);
-    extern void sub_80082724(void);
+    extern void StreamSynchronous(void);
     extern void GameSysSetLetterBoxMode(int32_t mode);
     extern void EGSDisplayFadeFull(void);
-    extern void sub_800CA780(int32_t a, int32_t b, void (*cb)(void));
-    extern void sub_8001625C(void);
+    extern void EGSDisplayFadeStart(int32_t a, int32_t b, void (*cb)(void));
+    extern void SysResetLetterBox(void);
     extern void GameSysEOL(void);
     int32_t volume;
     int32_t i;
@@ -710,14 +710,14 @@ void SysStopMovie(void)
         SysStatePop();
     }
     if (SfMovieStatus) {
-        sub_800CA618();
+        EGSDisplayResetBuffers();
         if (gSystemState != 4 && sfSmInfo.doneMsg != 33) {
             for (i = 0; i < 12; i++) {
                 if (sfSmPageMap[sfSmPages[i]]) {
                     StreamVramPage(sfSmPages[i], 0);
                 }
             }
-            sub_80082724();
+            StreamSynchronous();
         }
     }
     if (gSystemState != 4) {
@@ -725,7 +725,7 @@ void SysStopMovie(void)
         DrawSync(0);
         EGSDisplayFadeFull();
         DrawSync(0);
-        sub_800CA780(-1, 7, sub_8001625C);
+        EGSDisplayFadeStart(-1, 7, SysResetLetterBox);
     }
     SfMovieStatus = 0;
     if (sfSmInfo.doneMsg != 0) {
@@ -736,7 +736,7 @@ void SysStopMovie(void)
         }
     }
     SysSoundSetMasterVolume(2, volume);
-    sub_800CA618();
+    EGSDisplayResetBuffers();
     if (sfSmDoneCallback != 0) {
         void (*cb)(void) = sfSmDoneCallback;
 
@@ -755,7 +755,7 @@ void SysPlayMovieCB(void)
     extern uint8_t sf_upstream_heap_boundary[];
     extern void EGSDeviceControllerVibrate(int32_t port, int32_t small, int32_t large);
     extern void SysStatePush(int32_t state);
-    extern void sub_800CA618(void);
+    extern void EGSDisplayResetBuffers(void);
 #ifdef SF_PS1_MATCHING
     extern int32_t sfMovieState __asm__("sf_stream_system_state");
     extern uint32_t *sfMovieCamera[] __asm__("gCamera");
@@ -780,9 +780,9 @@ void SysPlayMovieCB(void)
         SysSetMusicExciteLevel(1);
     }
     sfMovieStatus[0] = 1;
-    sub_800CA618();
+    EGSDisplayResetBuffers();
     EGSDeviceGraphicsSetResolution(gMovieInfo[0], gMovieInfo[1]);
-    sub_800CA750();
+    EGSDisplayFadeClear();
     sfAddMovie(SF_MOVIE_DISPLAY, 1);
     PrepareMovieSound();
 }
@@ -971,8 +971,8 @@ int32_t SysExeTickGetTimerTicks(int32_t id)
 
 
 /* SF1 unit: claude_main_r3 part 9 of 35 */
-/* 0x80016994: sub_80016994 (retail inventory name). Ticks the exeTickTimerList timers: decrements each timer and, when it expires, clears its callback, unlinks the node and calls the callback with its argument. The list head is read gp-relative but its address is passed absolute (--absolute-la). Match-main round 3, reconstructed from the US retail executable. */
-void sub_80016994(void)
+/* 0x80016994: SysExeTickUpdateTimers (retail inventory name). Ticks the exeTickTimerList timers: decrements each timer and, when it expires, clears its callback, unlinks the node and calls the callback with its argument. The list head is read gp-relative but its address is passed absolute (--absolute-la). Match-main round 3, reconstructed from the US retail executable. */
+void SysExeTickUpdateTimers(void)
 {
     typedef struct SfTkTimer {
         void (*callback)(int32_t arg);

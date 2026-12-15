@@ -9,7 +9,7 @@ sint32 sf_GameSysJoystick(void)
     return sub_80034C30((sint32)r_u32(SF_ADDR_gCASJoystickGobjID));
 }
 
-sint32 sub_80091AEC(sint16 entity)
+sint32 ObjectBombDamagedCallback(sint16 entity)
 {
     return sub_80091AF0(entity, r_u8(SF_DRAFT_GP + 0xBDCu));
 }
@@ -50,7 +50,7 @@ sint32 sub_8006CA74(sint32 request, sint32 entity)
     return 1;
 }
 
-sint32 sub_8006CB74(uint32 data, sint32 parameter)
+sint32 SoundPlayRandomXAFromTable(uint32 data, sint32 parameter)
 {
     uint32 choices[4];
     uint32 count = 0u;
@@ -81,7 +81,7 @@ sint32 sub_8006CB74(uint32 data, sint32 parameter)
 sint32 sub_8006CB54(uint32 data)
 {
     FUNCTION_MARKER(0x8006CB54u, "SCUS_942.40");
-    return sub_8006CB74(data, 0);
+    return SoundPlayRandomXAFromTable(data, 0);
 }
 
 /* sf_PlayerConfirmOrders moved to s/player.c. */
@@ -134,7 +134,7 @@ sint32 sf_native_get_table(sint32 *address, sint32 *count, uint32 *flags)
     return result;
 }
 
-sint32 sub_800932AC(uint32 address, uint32 count, uint32 flags)
+sint32 SaveGetMemoryCardBlock(uint32 address, uint32 count, uint32 flags)
 {
     FUNCTION_MARKER(0x800932ACu, "SCUS_942.40.DEP");
     return sf_native_get_table(SF_DRAFT_PTR(sint32, address), SF_DRAFT_PTR(sint32, count), flags ? SF_DRAFT_PTR(uint32, flags) : NULL);

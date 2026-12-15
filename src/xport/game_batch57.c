@@ -18,7 +18,7 @@ sint32 sub_8006C12C(unsigned __int8 a1)
 
     if (v1[745] != -1)
         sub_8006BE10(v1[746], v1[747]);
-    sub_800C0A78(a1);
+    PauseMusicUnderscore(a1);
     return sub_800C1B54(a1);
 }
 
@@ -63,7 +63,7 @@ sint32 sub_80049DCC(void)
         result = *SF_DRAFT_PTR(_DWORD, (i + 16));
         v3 = *SF_DRAFT_PTR(_DWORD, (i + 12));
         if (result)
-            result = sub_8004A55C(i, *SF_DRAFT_PTR(_DWORD, (i + 12)));
+            result = MovementUpdateActions(i, *SF_DRAFT_PTR(_DWORD, (i + 12)));
     }
     return result;
 }
@@ -152,7 +152,7 @@ void sf_InterfaceStartCountdownAfterGameCam(sint16 a1, sint16 a2, sint32 a3)
 
 // FUNCTION_MARKER 0x80034734u 0x80034734
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80034734(sint32 a1)
+sint32 JoystickClearExtraBindings(sint32 a1)
 {
     FUNCTION_MARKER(0x80034734u, "SCUS_942.40");
     unsigned int v1;

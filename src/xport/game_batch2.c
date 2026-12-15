@@ -116,7 +116,7 @@ static sint32 sf_36a1c_motion_scale(uint32 object, sint32 scale, bool retain_sca
     return (sint32)((uint32)(product / 4096) << 12);
 }
 
-sint32 sub_80036A1C(sint32 a1)
+sint32 JoystickUpdateLook(sint32 a1)
 {
     uint32 entry_index, entry_table, entry_literal[4], entry_camera, counter_word, mode_word;
     FUNCTION_MARKER(0x80036A1Cu, "SCUS_942.40");
@@ -759,7 +759,7 @@ LABEL_202:
     return 1;
 }
 
-sint32 sub_8004308C(uint8 a1)
+sint32 InterfaceModeMenuAnimate(uint8 a1)
 {
     FUNCTION_MARKER(0x8004308Cu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -867,7 +867,7 @@ sint32 sub_8004308C(uint8 a1)
             return a1;
         }
         v9 = (*SF_DRAFT_PTR(uint32, 0x8010C374u));
-        if (!(uint8)sub_80040B50(a1, sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x8010C374u)))))
+        if (!(uint8)InterfaceStepAnimLevel(a1, sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x8010C374u)))))
             return 0;
         v11 = 30 * v9 / 12;
         v12 = 30 * (*SF_DRAFT_PTR(uint32, 0x8010C374u)) / 12;
@@ -905,7 +905,7 @@ sint32 sub_8004308C(uint8 a1)
         v16 = a1;
         if (SF_DRAFT_PTR(uint32, 0x8011BB44u)[0])
         {
-            sub_8003D100();
+            InterfaceRadarUpdate();
             v16 = a1;
         }
         if (v16)

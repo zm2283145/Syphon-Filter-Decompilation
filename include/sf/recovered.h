@@ -272,29 +272,29 @@ SF_API int32_t CameraSetDisplayPriority(const SfCamera *camera, uint32_t priorit
 /* Authored call ABI; unnamed dependencies remain unintegrated. */
 SF_API void CameraSetLeadFrame(SfCamera *camera, SfAddress frame, const SfOffset4 *offset);
 SF_API void CameraSetWatchFrame(SfCamera *camera, SfAddress frame, const SfOffset4 *offset);
-SF_API void sub_80019D60(SfCamera *camera);
-SF_API void sub_80019DBC(SfCamera *camera);
-SF_API void sub_80019A3C(SfPositionState *state, const SfOffset4 *input, uint8_t vector);
+SF_API void CameraUpdateLeadPosition(SfCamera *camera);
+SF_API void CameraUpdateWatchPosition(SfCamera *camera);
+SF_API void CameraUpdatePositionState(SfPositionState *state, const SfOffset4 *input, uint8_t vector);
 SF_API void CameraSetLeadFrameOffset(SfCamera *camera, const SfOffset4 *offset);
 SF_API void CameraSetWatchFrameOffset(SfCamera *camera, const SfOffset4 *offset);
 SF_API int32_t CameraSetParent(SfCamera *camera, const SfParentLink *parent);
 SF_API int32_t CameraAccessMoveInfo(SfCamera *camera, int32_t command, int32_t index, int32_t operation);
-SF_API int32_t sub_80018A70(int32_t command, SfCameraMoveChannel *channel, int32_t operation, SfCameraMoveScratch *scratch);
+SF_API int32_t CameraMoveChannelAccess(int32_t command, SfCameraMoveChannel *channel, int32_t operation, SfCameraMoveScratch *scratch);
 SF_API int32_t sub_80018BCC(int32_t command, SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch);
-SF_API int32_t sub_80018C0C(int32_t command, SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch);
+SF_API int32_t CameraMoveAccessValue(int32_t command, SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch);
 /* Address-based internal names; original identifiers are unavailable. */
 SF_API int32_t sub_80018C6C(int32_t command, SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
-SF_API int32_t sub_80018E78(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
-SF_API int32_t sub_80018EF4(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
-SF_API int32_t sub_80018F3C(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
-SF_API int32_t sub_80018FB8(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
-SF_API int32_t sub_80019550(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
-SF_API int32_t sub_80019580(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
-SF_API int32_t sub_800195D8(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
-SF_API int32_t sub_800196E4(SfCameraMoveChannel *channel, SfOffset4 *components);
+SF_API int32_t CameraMoveSetTarget(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
+SF_API int32_t CameraMoveSetDirection(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
+SF_API int32_t CameraMoveAddTarget(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
+SF_API int32_t CameraMoveSetScalarClamped(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
+SF_API int32_t CameraMoveAddScalar(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
+SF_API int32_t CameraMoveAddVector(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
+SF_API int32_t CameraMoveAddAngle(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
+SF_API int32_t CameraMoveSnapToTarget(SfCameraMoveChannel *channel, SfOffset4 *components);
 /* Explicit unverified setters, not counted as reconstructed code. */
-SF_API int32_t sub_80018CFC(SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch);
-SF_API int32_t sub_80018D68(SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch);
+SF_API int32_t CameraMoveReadValue(SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch);
+SF_API int32_t CameraMoveWriteValue(SfOffset4 *value, SfOffset4 *auxiliary, uint32_t word, SfCameraMoveScratch *scratch);
 SF_API int32_t EGSTextureSetSpriteDimensions(SfSprite *sprite, uint32_t width, uint32_t height);
 SF_API int32_t EGSTextureSetSpriteTransparency(SfSprite *sprite, uint32_t mode);
 SF_API int32_t EGSAnimGetFrame(const SfAnim *animation, SfAddress *frame);
@@ -360,9 +360,9 @@ SF_API int32_t GameCameraActivateAndDisplay(uint8_t enabled, SfAddress object);
 SF_API int32_t GameCameraSetModeDefault(uint8_t enabled, SfAddress object, int8_t option);
 /* Original name unavailable. Address-based name retained for this internal
  * requested-mode selector; the third argument is unused in both known builds. */
-SF_API int32_t sub_8001C780(int32_t mode, uint8_t enabled, uint8_t *unused_option, uint32_t *context);
-int32_t sub_8001B584(uint32_t context, uint8_t enabled, uint8_t option);
-SF_API int32_t sub_8001C838(int32_t mode, uint8_t enabled);
+SF_API int32_t GameCameraRequestModeBit(int32_t mode, uint8_t enabled, uint8_t *unused_option, uint32_t *context);
+int32_t GameCameraApplyMode(uint32_t context, uint8_t enabled, uint8_t option);
+SF_API int32_t GameCameraRequestJoystickMode(int32_t mode, uint8_t enabled);
 SF_API int32_t GameCameraGetMode(void);
 SF_API int32_t GameCameraGetAction(void);
 
@@ -419,15 +419,15 @@ SF_API void JoystickSetDirectionalInputType(uint32_t index, uint32_t value);
 #endif
 
 
-SF_API int32_t sub_8001902C(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
-SF_API int32_t sub_800191F0(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
-SF_API int32_t sub_800193EC(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
+SF_API int32_t CameraMoveSetVectorClamped(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
+SF_API int32_t CameraMoveSetAngleClamped(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
+SF_API int32_t CameraMoveSetAngleFromDirection(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch);
 SF_API int32_t EGSFrameGetMatrix(SfAddress frame, SfAddress relative, uint32_t *matrix);
 SF_API int32_t EGSGeometry_ReverseTransformVector(SfOffset4 *input, uint32_t *matrix, SfOffset4 *output);
 SF_API int32_t EGSGeometryFIX_VectorGetAngleFromXZPlane(SfOffset4 *input, uint32_t *output);
 SF_API int32_t EGSGeometry_VectorGetXZAngleFromZAxis(SfOffset4 *input, uint32_t *output);
-SF_API void sub_80019630(int32_t value, uint32_t *output);
-SF_API void sub_800196AC(int32_t position, int32_t orientation, uint32_t *output);
+SF_API void CameraWrapAngle(int32_t value, uint32_t *output);
+SF_API void CameraUnwrapAngleNear(int32_t position, int32_t orientation, uint32_t *output);
 SfOffset4 *ApplyTransposeMatrixLV(uint32_t *matrix, SfOffset4 *input, SfOffset4 *output);
 SF_API int32_t EGSGeometryFIX_VectorGetAngleFromXZPlane(SfOffset4 *input,uint32_t *output);
 SF_API int32_t EGSGeometry_VectorGetXZAngleFromZAxis(SfOffset4 *input,uint32_t *output);
@@ -455,7 +455,7 @@ void sf_ui_assert(uint8_t failed, const char *message, const char *filename, int
 int32_t sf_ui_multi_create(SfUiMulti *multi, int32_t count, uint32_t *sprites);
 int32_t sf_ui_multi_show(uint32_t window, SfUiMulti *multi);
 int32_t sf_ui_multi_set_xy(SfUiMulti *multi, int32_t x, int32_t y);
-SF_API void sub_80040328(uint32_t weapon);
+SF_API void InterfaceBuildWeaponStrip(uint32_t weapon);
 
 typedef union SfUiDirectionSprite {
     uint32_t word[11];
@@ -488,7 +488,7 @@ typedef struct SfTransformMatrix { int16_t m[3][3]; int16_t pad; uint32_t t[3]; 
 uint32_t sf_transform_normalize(SfTransformVector4 *input, SfTransformVector4 *output);
 uint32_t sf_transform_apply_matrix(const SfTransformMatrix *matrix, const SfOffset4 *point, SfOffset4 *output);
 /* Replace the previous void/SfAddress contract declaration, do not duplicate it. */
-SF_API uint32_t sub_80019B94(const SfOffset4 *point, uintptr_t frame_address, SfOffset4 *output);
+SF_API uint32_t CameraTransformPointLevel(const SfOffset4 *point, uintptr_t frame_address, SfOffset4 *output);
 
 #ifndef SF_PS1_MATCHING
 _Static_assert(sizeof(SfTransformMatrix)==32 && offsetof(SfTransformMatrix,t)==20,"transform matrix view");

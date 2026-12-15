@@ -303,30 +303,30 @@ SfMainBCallback SfPendingDisplayCallback;
 int32_t SfGraphicsColorMode;
 uint8_t SfByteFlags[256];
 void (*SfFileCallback)(int32_t error);
-int32_t sub_80089684(int32_t a0, int32_t a1, int32_t a2) { (void)a0; (void)a1; (void)a2; main_b_calls++; return 0; }
+int32_t FriendlyGobjSelectGroupEdge(int32_t a0, int32_t a1, int32_t a2) { (void)a0; (void)a1; (void)a2; main_b_calls++; return 0; }
 /* Keep the host integer-address boundary; the PS1 edge dispatcher uses pointers. */
 int32_t sub_8008A3BC(int32_t a0, int32_t a1)
 {
-    return sub_80089684(a0, a1, a1 + 216);
+    return FriendlyGobjSelectGroupEdge(a0, a1, a1 + 216);
 }
 
 int32_t sub_8008A3DC(int32_t a0, int32_t a1)
 {
-    return sub_80089684(a0, a1, a1 + 324);
+    return FriendlyGobjSelectGroupEdge(a0, a1, a1 + 324);
 }
 
 int32_t sub_8008A3FC(int32_t a0, int32_t a1)
 {
-    return sub_80089684(a0, a1, a1 + 432);
+    return FriendlyGobjSelectGroupEdge(a0, a1, a1 + 432);
 }
 
-void sub_8008A41C(void *object) { (void)object; main_b_calls++; }
+void FriendlyGobjCollectEdges(void *object) { (void)object; main_b_calls++; }
 
 /* Batch B5 host stubs (scratchpad-call callees). */
-void sub_80088154(void *gobj) { (void)gobj; main_b_calls++; }
-void sub_80088770(void *gobj) { (void)gobj; main_b_calls++; }
+void FriendlyGobjQueryHotBoxes(void *gobj) { (void)gobj; main_b_calls++; }
+void FriendlyGobjSnapToFloor(void *gobj) { (void)gobj; main_b_calls++; }
 void sub_80087E64(void) { main_b_calls++; }
-void sub_80079AFC(void *gobj) { (void)gobj; main_b_calls++; }
+void GobjCollideLoop(void *gobj) { (void)gobj; main_b_calls++; }
 
 /* Batch B6 host storage. */
 int16_t SfHalf_801164D8;
@@ -354,7 +354,7 @@ int32_t ClearImage(SfClearRect *rect, int32_t r, int32_t g, int32_t b) { (void)r
 int32_t LoadImage(SfClearRect *rect, uint32_t *pixels) { (void)rect; (void)pixels; main_b_calls++; return 0; }
 SfShadowPacket mShadowPool[6];
 uint32_t mShadowTexture[128];
-uint8_t sub_80094668(uint32_t object, SfShadowPacket *packet, int32_t mode) { (void)object; (void)packet; (void)mode; main_b_calls++; return 0; }
+uint8_t ShadowUpdateObject(uint32_t object, SfShadowPacket *packet, int32_t mode) { (void)object; (void)packet; (void)mode; main_b_calls++; return 0; }
 void EGSDisplayHAnimate(uint8_t *display, uint8_t *object, int32_t a2) { (void)display; (void)object; (void)a2; main_b_calls++; }
 int32_t EGSDisplayGetSectorBox(int16_t *definition, int32_t *box) { (void)definition; (void)box; main_b_calls++; return 0; }
 
@@ -369,10 +369,10 @@ int32_t mCurWeaponAnimIdx;
 uint32_t mPointSrcLights[8];
 char taserTargetBone;
 void *SfCobjInfoUnusedListAddr;
-void sub_80029FD4(char *name, int a1, int a2, int a3) { (void)name; (void)a1; (void)a2; (void)a3; main_b_calls++; }
-int sub_80032340(char *target) { (void)target; main_b_calls++; return 0; }
-void sub_8006CB74(uint8_t *gobj, int32_t all) { (void)gobj; (void)all; main_b_calls++; }
-int32_t sub_8006D708(void) { main_b_calls++; return 0; }
+void ObjectAmbientSndRemove(char *name, int a1, int a2, int a3) { (void)name; (void)a1; (void)a2; (void)a3; main_b_calls++; }
+int TargetPickForGobj(char *target) { (void)target; main_b_calls++; return 0; }
+void SoundPlayRandomXAFromTable(uint8_t *gobj, int32_t all) { (void)gobj; (void)all; main_b_calls++; }
+int32_t CollisionGobjUpdatePushMotion(void) { main_b_calls++; return 0; }
 /* Counterpart reconstruction host storage and stubs. */
 int32_t SfWord_801163E8;
 uint32_t SfWord_801163EC;
@@ -385,7 +385,7 @@ int16_t SsVabTransCompleted(int16_t immediate) { (void)immediate; main_b_calls++
 int32_t EGSFileOpenPC(int32_t a0, const char *name, uint32_t *file) { (void)a0; (void)name; (void)file; main_b_calls++; return 1; }
 int32_t SfWord_8011683C;
 int16_t SfHalf_8012175A[3 * 64];
-void sub_800D9C90(int32_t *in, int32_t *out) { (void)in; (void)out; main_b_calls++; }
+void EGSMathFIX_VectorScaleForMultiplication(int32_t *in, int32_t *out) { (void)in; (void)out; main_b_calls++; }
 void sub_80025204(int16_t player, int32_t message) { (void)player; (void)message; main_b_calls++; }
 int32_t SfWord_80116840;
 uint8_t SfHalf_80121758[6 * 64];
@@ -397,8 +397,8 @@ int16_t SfHalf_80116858[3];
 uint8_t SfData_8012D698[3 * 256];
 void *sf_host_display_cameras(void);
 void *sf_host_display_cameras(void) { return SfData_8012D698; }
-void sub_8008BF10(int32_t index) { (void)index; main_b_calls++; }
-void sub_8008BFEC(int32_t index, int16_t id) { (void)index; (void)id; main_b_calls++; }
+void PickupDeleteUseMsgSlot(int32_t index) { (void)index; main_b_calls++; }
+void PickupDeletePendingSlot(int32_t index, int16_t id) { (void)index; (void)id; main_b_calls++; }
 void sub_800F6324(void) { main_b_calls++; }
 void SsInit(void) { main_b_calls++; }
 void SsSetTableSize(uint8_t *table, int16_t s_max, int16_t t_max) { (void)table; (void)s_max; (void)t_max; main_b_calls++; }
@@ -427,12 +427,12 @@ uint32_t SfData_80122830[200]; /* 50 slots at host pointer width */
 const char SfCasSourceFile[8] = "s/cas.c";
 void sub_8005FBCC(uint8_t *npc) { (void)npc; main_b_calls++; }
 uint8_t SfAnimateAimRequests[96 * 16];
-void sub_8008CC68(int32_t slot, int32_t category, int32_t item, uint32_t amount, int32_t flags) { (void)slot; (void)category; (void)item; (void)amount; (void)flags; main_b_calls++; }
+void PickupObjectSet(int32_t slot, int32_t category, int32_t item, uint32_t amount, int32_t flags) { (void)slot; (void)category; (void)item; (void)amount; (void)flags; main_b_calls++; }
 void sub_80076C58(void *ctx, int32_t mode, int32_t flags) { (void)ctx; (void)mode; (void)flags; main_b_calls++; }
 void EGSDisplaySectorLight(uint32_t sector, int32_t light, uint8_t on) { (void)sector; (void)light; (void)on; main_b_calls++; }
 void EGSDisplayKillAnimatedLight(uint32_t sector, int32_t light) { (void)sector; (void)light; main_b_calls++; }
 const int32_t SfCollisionZeroQuad[4] = { 0, 0, 0, 0 };
-void sub_8006FC48(uint8_t *gobj) { (void)gobj; main_b_calls++; }
+void CollisionGobjApplyBounce(uint8_t *gobj) { (void)gobj; main_b_calls++; }
 void GsSortClear(int32_t red, int32_t green, int32_t blue, void *ot) { (void)red; (void)green; (void)blue; (void)ot; main_b_calls++; }
 uint8_t SfParticleFloorCounts[21];
 int16_t SfParticleFloorHeights[21][7];
@@ -458,11 +458,11 @@ int32_t PathSetPositionToPoint(void *actor, uint32_t point) { (void)actor; (void
 uint32_t SfSpriteInterfaceNames[64];
 struct { uint8_t r, g, b, pad; } SfSpriteInterfaceColor;
 struct { int32_t x, y, z, pad; } SfHmdDefaultBoxMin, SfHmdDefaultBoxMax;
-void sub_800CBF44(void *anim, void *model, int32_t animations, int32_t link) { (void)anim; (void)model; (void)animations; (void)link; main_b_calls++; }
+void EGSAnimHMDLink(void *anim, void *model, int32_t animations, int32_t link) { (void)anim; (void)model; (void)animations; (void)link; main_b_calls++; }
 /* Counterpart round 14 host storage and stubs. */
 uint32_t *SfNpcObjectiveState;
 int32_t SfNpcInnocentKills;
-void sub_800669F4(int16_t id, int16_t by) { (void)id; (void)by; main_b_calls++; }
+void NPCHazmatStopAndDestroy(int16_t id, int16_t by) { (void)id; (void)by; main_b_calls++; }
 void sub_80017970(int16_t objective, int32_t message, int32_t mode) { (void)objective; (void)message; (void)mode; main_b_calls++; }
 /* Counterpart round 15 host storage and stubs. */
 uint32_t losHitCount;
@@ -476,7 +476,7 @@ uint16_t SfRadarTextIds[3];
 uint16_t SfWeaponRoundsStringId;
 uint8_t SfCasHipTableDirty;
 uint8_t SfCasHipTable[14][4];
-void sub_80071384(uint8_t *gobj) { (void)gobj; main_b_calls++; }
+void CollisionGobjPhysicsStep(uint8_t *gobj) { (void)gobj; main_b_calls++; }
 uint32_t LOSCalculateZ(int32_t x, int32_t y, int32_t z) { (void)x; (void)y; (void)z; main_b_calls++; return 0; }
 
 /* Counterpart round 16 host storage and stubs. */
@@ -487,7 +487,7 @@ int16_t SfParticleActiveCount;
 int32_t SfParticleGlowPhase;
 int32_t SfParticleGlowCount;
 int16_t SfCameraHeightAbs;
-uint32_t sub_800CDBC8(uint32_t primitive, int32_t depth) { (void)primitive; (void)depth; main_b_calls++; return 0; }
+uint32_t EGSDisplayFogPrimColor(uint32_t primitive, int32_t depth) { (void)primitive; (void)depth; main_b_calls++; return 0; }
 int32_t LOSGeometry_GetIntersectLine2AnimFacePlane(void *ray, void *face, void *point, void *normal)
 {
     (void)ray; (void)face; (void)point; (void)normal; main_b_calls++; return 0;
@@ -544,9 +544,9 @@ uint16_t TextAddString(uint8_t window, char *text, int32_t time, int32_t flags)
     return 0;
 }
 
-void sub_8005DE18(uint8_t *gobj) { (void)gobj; main_b_calls++; }
+void NPCIQEveryFrame(uint8_t *gobj) { (void)gobj; main_b_calls++; }
 void sub_80062220(uint8_t *gobj) { (void)gobj; main_b_calls++; }
-void sub_80066F90(uint8_t *gobj) { (void)gobj; main_b_calls++; }
+void NPCUpdateUseMsgRange(uint8_t *gobj) { (void)gobj; main_b_calls++; }
 void sub_80058BC0(int32_t id) { (void)id; main_b_calls++; }
 /* SysInit (0x80014D6C) host stand-ins. */
 uint8_t sf_upstream_heap_boundary[4];
@@ -563,18 +563,18 @@ int16_t SfHalf_801165CA[1];
 int16_t SfHalf_801168C4;
 int16_t SfHalf_80116A92;
 void sub_8003B030(void) { main_b_calls++; }
-int32_t sub_8006C874(int32_t a, int32_t b) { (void)a; (void)b; main_b_calls++; return 0; }
+int32_t iSndGetLevelQuip(int32_t a, int32_t b) { (void)a; (void)b; main_b_calls++; return 0; }
 void sub_80086050(uint32_t text) { (void)text; main_b_calls++; }
-void sub_800835C8(uint8_t *text) { (void)text; main_b_calls++; }
+void TextAlignStringLines(uint8_t *text) { (void)text; main_b_calls++; }
 
 /* Round 26 stand-ins. */
 int16_t gMovieInfo[12];
 uint8_t SfByte_8011691C;
 int16_t SfHalf_80116384[64];
-void sub_80019954(SfAddress camera) { (void)camera; main_b_calls++; }
-void sub_8002F5D8(int32_t mode) { (void)mode; main_b_calls++; }
-void sub_8002F804(void) { main_b_calls++; }
-void sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, uint32_t color, int32_t a4, int32_t a5, int32_t a6)
+void CameraUpdateInstance(SfAddress camera) { (void)camera; main_b_calls++; }
+void ObjectAimModeEnter(int32_t mode) { (void)mode; main_b_calls++; }
+void ObjectAimModeExit(void) { main_b_calls++; }
+void ParticleFire(int32_t owner, int32_t *position, int32_t radius, uint32_t color, int32_t a4, int32_t a5, int32_t a6)
 {
     (void)owner;
     (void)position;
@@ -607,8 +607,8 @@ void SsSepPlay(int16_t seq, int16_t sep, int8_t mode, int16_t count) { (void)seq
 void UseObject(int32_t id) { (void)id; main_b_calls++; }
 void SysPlayXA(int32_t track, int32_t a1, int32_t a2) { (void)track; (void)a1; (void)a2; main_b_calls++; }
 void ELEVATORObjInit(uint8_t *gobj, int32_t type) { (void)gobj; (void)type; main_b_calls++; }
-void sub_8008F964(uint8_t *gobj, int32_t type) { (void)gobj; (void)type; main_b_calls++; }
-void sub_8008F8B0(uint8_t *gobj, int32_t type) { (void)gobj; (void)type; main_b_calls++; }
+void DoorLiftMoveUpdate(uint8_t *gobj, int32_t type) { (void)gobj; (void)type; main_b_calls++; }
+void DoorLiftStart(uint8_t *gobj, int32_t type) { (void)gobj; (void)type; main_b_calls++; }
 
 /* Round 40 stand-ins */
 static int32_t sf_host_tracer_vecs[2][4];
@@ -632,12 +632,12 @@ void PadSetAct(int32_t port, uint8_t *table, int32_t len) { (void)port; (void)ta
 uint8_t SfByte_80116868[8];
 void OuterProduct0(void *a, void *b, void *out) { (void)a; (void)b; (void)out; main_b_calls++; }
 int32_t sub_8009498C(void *normal, void *matrix) { (void)normal; (void)matrix; main_b_calls++; return 0; }
-void sub_8006F8C0(uint8_t *gobj) { (void)gobj; main_b_calls++; }
+void CollisionGobjClassifyLanding(uint8_t *gobj) { (void)gobj; main_b_calls++; }
 
 /* Round 36 stand-ins */
 uint8_t SfByte_80116B7C;
 int32_t SfWord_80127DA0;
-void sub_80046A74(void *obj, int32_t arg) { (void)obj; (void)arg; main_b_calls++; }
+void WeaponTaser(void *obj, int32_t arg) { (void)obj; (void)arg; main_b_calls++; }
 void sub_80024190(int32_t on) { (void)on; main_b_calls++; }
 
 /* Round 35 stand-ins */
@@ -698,8 +698,8 @@ uint32_t SfTextSprites[1320];
 int32_t SfWord_801160D0;
 int16_t SfHalf_801160D4;
 int32_t SfWord_80116828;
-void sub_800924D0(void) {}
-int32_t sub_800CB250(int32_t a0, void *params, int32_t a2, void *view, int32_t a4, int32_t a5, int32_t a6, void **camera) { (void)a0; (void)params; (void)a2; (void)view; (void)a4; (void)a5; (void)a6; (void)camera; return 0; }
+void SaveCopyGameStateToSOL(void) {}
+int32_t EGSCameraCreate(int32_t a0, void *params, int32_t a2, void *view, int32_t a4, int32_t a5, int32_t a6, void **camera) { (void)a0; (void)params; (void)a2; (void)view; (void)a4; (void)a5; (void)a6; (void)camera; return 0; }
 void sub_800848D4(uint8_t *sprites, int32_t count) { (void)sprites; (void)count; }
 /* Round 30 stand-ins */
 struct { int16_t x, y, w, h; } SfTextStringRectBox;
@@ -749,7 +749,7 @@ uint32_t sub_8008507C(uint8_t *window, char *str, int32_t ticks, void *sprites, 
     main_b_calls++;
     return 0xFFFFu;
 }
-void sub_8001748C(int32_t movie) { (void)movie; main_b_calls++; }
+void LevelDoEOLMovie(int32_t movie) { (void)movie; main_b_calls++; }
 
 /* Round 35 stand-in kept last: earlier helpers use 'bone' as a parameter name. */
 uint8_t bone[4][4];
@@ -778,20 +778,20 @@ void sub_800CD35C(void *frame) { (void)frame; main_b_calls++; }
 void EGSDisplayLOSSectorPolys(int32_t sector, uint8_t steep, uint8_t arg2) { (void)sector; (void)steep; (void)arg2; main_b_calls++; }
 
 /* Round 53 stand-ins */
-void sub_8008D6E8(void *npc) { (void)npc; main_b_calls++; }
+void KeyDroppedByNPC(void *npc) { (void)npc; main_b_calls++; }
 void SfOvlEntry_8014EDBC(void *key) { (void)key; main_b_calls++; }
 
 /* Round 54 stand-ins */
-void sub_80066D74(int32_t id) { (void)id; main_b_calls++; }
+void NPCDamagedByPC(int32_t id) { (void)id; main_b_calls++; }
 int32_t sub_8006090C(int32_t id, int32_t from, void *dir) { (void)id; (void)from; (void)dir; main_b_calls++; return 0; }
-void sub_8007EFD0(void *gobj) { (void)gobj; main_b_calls++; }
+void AnimateGobjElectrocute(void *gobj) { (void)gobj; main_b_calls++; }
 uint32_t SfDamageHitPoint[4];
 uint32_t SfDamageBlastOrigin[4];
 uint8_t SfByte_801168D1;
 
 /* Round 55 stand-ins */
-void sub_80040548(int32_t weapon, int32_t dir) { (void)weapon; (void)dir; main_b_calls++; }
-void sub_800404D0(void) { main_b_calls++; }
+void InterfaceScrollWeaponStrip(int32_t weapon, int32_t dir) { (void)weapon; (void)dir; main_b_calls++; }
+void InterfaceDestroyWeaponStrip(void) { main_b_calls++; }
 uint8_t SfLosQuickLength;
 int32_t SfWeaponSelectHoldCount;
 int32_t SfWeaponSelectSavedJoyMode;
@@ -812,8 +812,8 @@ int32_t SfData_80116660[1];
 
 /* Round 58 stand-ins */
 const char SfPickupSourceFile[11] = "s/pickup.c";
-void sub_8008CD00(char *buffer, int32_t item) { (void)buffer; (void)item; main_b_calls++; }
-void sub_8008CB5C(int32_t id) { (void)id; main_b_calls++; }
+void PickupShowStatusMsg(char *buffer, int32_t item) { (void)buffer; (void)item; main_b_calls++; }
+void PickUpInventory(int32_t id) { (void)id; main_b_calls++; }
 
 /* Round 59 stand-ins */
 int32_t SfNpcIqMidGoal[4];
@@ -824,11 +824,11 @@ uint8_t SfByte_80116961;
 uint8_t SfByte_80116AF0;
 void (*SfWord_80116B34)(void);
 const char *SfWord_8011634C;
-void sub_80020BC0(void *gobj) { (void)gobj; main_b_calls++; }
-void sub_80020F48(void *gobj, void *target) { (void)gobj; (void)target; main_b_calls++; }
+void GameCameraFollowPlayerPath(void *gobj) { (void)gobj; main_b_calls++; }
+void GameCameraTrackPathPair(void *gobj, void *target) { (void)gobj; (void)target; main_b_calls++; }
 void sub_8008C6A4(void) { main_b_calls++; }
 void SfOvlEntry_8015389C(void *gobj, int32_t mode) { (void)gobj; (void)mode; main_b_calls++; }
-void sub_8002AD54(uint8_t *message) { (void)message; main_b_calls++; }
+void EFFECTS2ObjDispatch(uint8_t *message) { (void)message; main_b_calls++; }
 void sub_8002DE00(void *gobj, int32_t from) { (void)gobj; (void)from; main_b_calls++; }
 void SfOvlEntry_8015037C(void *gobj, int16_t type) { (void)gobj; (void)type; main_b_calls++; }
 void SfOvlEntry_80148BD4(void *obj) { (void)obj; main_b_calls++; }
@@ -848,8 +848,8 @@ int16_t SfHalf_80116774;
 uint16_t SfHalf_8011644E;
 void EGSDisplaySortDamage(SfDamagePoly *poly, int32_t flag, uint32_t ot, uint8_t *verts) { (void)poly; (void)flag; (void)ot; (void)verts; main_b_calls++; }
 int32_t iegsDisplay_800CF5AC(int32_t texture, void *out) { (void)texture; (void)out; main_b_calls++; return 1; }
-void sub_800520B0(void *particle, void *pos, void *edge, void *center, int32_t plane, int32_t textured) { (void)particle; (void)pos; (void)edge; (void)center; (void)plane; (void)textured; main_b_calls++; }
-int32_t sub_80052448(int32_t extent) { main_b_calls++; return extent; }
+void ParticleBuildGlass(void *particle, void *pos, void *edge, void *center, int32_t plane, int32_t textured) { (void)particle; (void)pos; (void)edge; (void)center; (void)plane; (void)textured; main_b_calls++; }
+int32_t ParticleRangeMask(int32_t extent) { main_b_calls++; return extent; }
 void ParticleGlassPaneCeiling(int32_t id, int32_t gobjId, void *min, void *max) { (void)id; (void)gobjId; (void)min; (void)max; main_b_calls++; }
 void ParticleGlassPoint(int32_t id, int32_t gobjId, void *point) { (void)id; (void)gobjId; (void)point; main_b_calls++; }
 int32_t SfWord_80116648;
@@ -894,29 +894,29 @@ int32_t GsSwapDispBuff(void) { main_b_calls++; return 0; }
 int32_t SetDispMask(void) { main_b_calls++; return 0; }
 int32_t SetDrawArea(void) { main_b_calls++; return 0; }
 int32_t SsChannelMute(void) { main_b_calls++; return 0; }
-int32_t sub_8002DEB8(void) { main_b_calls++; return 0; }
-int32_t sub_8002E230(void) { main_b_calls++; return 0; }
-int32_t sub_8002E55C(void) { main_b_calls++; return 0; }
-int32_t sub_8002E6F4(void) { main_b_calls++; return 0; }
-int32_t sub_8006A330(void) { main_b_calls++; return 0; }
+int32_t ObjectExplodeAndLaunch(void) { main_b_calls++; return 0; }
+int32_t ObjectFireOn(void) { main_b_calls++; return 0; }
+int32_t ObjectUpdateDamageState(void) { main_b_calls++; return 0; }
+int32_t ObjectExplodeTwoPart(void) { main_b_calls++; return 0; }
+int32_t DamageKillGobjWithKind(void) { main_b_calls++; return 0; }
 int32_t sub_800E9C14(void) { main_b_calls++; return 0; }
 uint8_t SfByte_801163B1;
 uint8_t SfByte_80115CCA;
 uint32_t SfData_80119398[1];
 int32_t SfWord_8010BCA0;
-int32_t **sub_800208F4(void) { main_b_calls++; return 0; }
+int32_t **GameCameraFindRequest(void) { main_b_calls++; return 0; }
 int32_t SfWord_80128DA0;
 int16_t SfHalf_80128DA4;
 int16_t SfHalf_80128DA6;
 int16_t SfHalf_80128DA8;
-void sub_8002A0A4(void) { main_b_calls++; }
-void sub_80096708(uint8_t *obj) { (void)obj; main_b_calls++; }
-uint8_t sub_80095464(uint8_t *a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; return 0; }
+void ObjectAmbientSndTick(void) { main_b_calls++; }
+void CollisionTestPlaneContact(uint8_t *obj) { (void)obj; main_b_calls++; }
+uint8_t CollisionPointInFace(uint8_t *a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; return 0; }
 void sub_800950C4(uint8_t *obj) { (void)obj; main_b_calls++; }
-void sub_8001B224(void *point, void *out) { (void)point; (void)out; main_b_calls++; }
+void CameraMapMoveToView(void *point, void *out) { (void)point; (void)out; main_b_calls++; }
 uint32_t SfData_8011921C;
 char *SfData_8010DE90[4];
-void sub_8001793C(void) { main_b_calls++; }
+void LevelRestartTimerCallback(void) { main_b_calls++; }
 uint8_t SfByte_80115CC8;
 uint8_t SfByte_80115CC9;
 char *SfWord_801162DC;
@@ -946,7 +946,7 @@ char SfData_8013C720[32];
 int16_t SfHalf_80116978;
 SfMainBCallback SfWord_80116B04;
 int16_t SfData_80116830[2];
-void sub_8006D408(void) { main_b_calls++; }
+void SysSoundScheduleExciteSong(void) { main_b_calls++; }
 /* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/egsdisp.c). */
 void EGSDisplayRegisterDamage(void * a0, void * a1, void * a2, void * a3, void * a4)
 {
@@ -985,7 +985,7 @@ void WeaponAddAmmo(int32_t a0, int32_t a1)
     (void)sf_draft_call(0x80045554u, 2u, args);
 }
 /* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/stream.c). */
-void sub_80082724(void)
+void StreamSynchronous(void)
 {
     (void)sf_draft_call(0x80082724u, 0u, NULL);
 }
@@ -1245,7 +1245,7 @@ void NPCInitSlot(uint8_t *gobj, int32_t slot)
     (void)sf_draft_call(0x800654F4u, 2u, args);
 }
 /* Host draft stand-in moved from main_a_retail_state.c: the matched retail body is PS1-only (src/main/cobj.c). */
-void sub_80075E80(void)
+void CobjHotboxSweepGabeSector(void)
 {
     (void)sf_draft_call(0x80075E80u, 0u, NULL);
 }
@@ -1275,7 +1275,7 @@ void MovementWorldRelative(int16_t id, void *arg)
 }
 
 /* Existing host forwarding contract for the recovered PS1 height helper. */
-void sub_80048B0C(uint8_t *gobj)
+void MovementUpdateBodyHeights(uint8_t *gobj)
 {
     uint32_t args[1];
     args[0] = (uint32_t)(uintptr_t)gobj;
@@ -1327,7 +1327,7 @@ uint8_t sub_8008B164(uint8_t *gobj, int32_t a, int32_t b)
 }
 
 /* Preserve the existing void host forwarding ABI for these PS1 routines. */
-SF_API void sub_8004A55C(uint8_t *gobj, uint8_t *cm)
+SF_API void MovementUpdateActions(uint8_t *gobj, uint8_t *cm)
 {
     uint32_t args[2];
     args[0] = (uint32_t)(uintptr_t)gobj;

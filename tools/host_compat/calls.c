@@ -148,26 +148,26 @@ static void record_mode_dependency(uint32 event, uint32 first, uint8 enabled, ui
     }
 }
 
-int32_t sub_8001B584(uint32_t context, uint8_t enabled, uint8_t option)
+int32_t GameCameraApplyMode(uint32_t context, uint8_t enabled, uint8_t option)
 {
     record_mode_dependency(1, context, enabled, option, 0);
     return (int32_t)mode_apply_result;
 }
 
-sint32 sf_sub_8001B584(sint32 context, sint32 enabled, sint8 option)
+sint32 sf_GameCameraApplyMode(sint32 context, sint32 enabled, sint8 option)
 {
     record_mode_dependency(1, (uint32)context, (uint8)enabled, (uint8)option, 1);
     return (sint32)mode_apply_result;
 }
 
 #ifdef SF_FINISH_MODE_CONTRACT_TEST
-int32_t sub_8001C838(int32_t mode, uint8_t enabled)
+int32_t GameCameraRequestJoystickMode(int32_t mode, uint8_t enabled)
 {
     record_mode_dependency(2, (uint32)mode, enabled, 0, 0);
     return (int32_t)mode_finish_result;
 }
 
-sint32 sf_sub_8001C838(sint32 mode, sint8 enabled)
+sint32 sf_GameCameraRequestJoystickMode(sint32 mode, sint8 enabled)
 {
     record_mode_dependency(2, (uint32)mode, (uint8)enabled, 0, 1);
     return (sint32)mode_finish_result;

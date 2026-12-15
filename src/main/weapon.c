@@ -47,8 +47,8 @@ void WeaponSpecialUse(int32_t weapon)
 
 
 /* SF1 unit: claude_main_r3 part 18 of 35 */
-/* 0x800454C4: sub_800454C4 (retail inventory name). Returns whether a weapon is full: with a clip size, compares the loaded plus carried rounds against clip * (extra clips + 1), else the carried rounds against the clip. Match-main round 3, reconstructed from the US retail executable. */
-int32_t sub_800454C4(int32_t weapon)
+/* 0x800454C4: WeaponIsFull (retail inventory name). Returns whether a weapon is full: with a clip size, compares the loaded plus carried rounds against clip * (extra clips + 1), else the carried rounds against the clip. Match-main round 3, reconstructed from the US retail executable. */
+int32_t WeaponIsFull(int32_t weapon)
 {
     typedef struct SfWpInfo {
         uint8_t pad00[9];
@@ -415,7 +415,7 @@ void WeaponSelect(uint8_t *gobj, int32_t weapon, int32_t quiet)
 #define SF_SEL_OBJS ((uint8_t *)gameObjectsInfo)
 #endif
     extern uint8_t *SfWord_8012B8A0[];
-    extern void sub_80040294(void);
+    extern void InterfaceRefreshWeaponIcon(void);
     extern int32_t WeaponGetPreviousID(int32_t weapon);
     extern int32_t WeaponGetNextID(int32_t weapon);
     extern int32_t WeaponReload(int32_t weapon);
@@ -440,7 +440,7 @@ void WeaponSelect(uint8_t *gobj, int32_t weapon, int32_t quiet)
             sfSelCurWeapon = weapon;
         }
         if (!quiet) {
-            sub_80040294();
+            InterfaceRefreshWeaponIcon();
             WeaponReload(weapon);
             CASRequestAction(*(int16_t *)(gobj + 2), 37);
         }
@@ -796,9 +796,9 @@ void * WeaponSetTaserHitNpcCallback(void * callback)
 
 
 /* SF1 unit: claude_main_r14 part 2 of 3 */
-/* 0x80046A74: sub_80046A74 (prototype weapon.c WeaponTaser (SIPHON.MAP); placeholder name kept because the existing callers bind it by this name). The taser: on fire picks the target (sniper hit with its bone bits, retail only while no victim is held and with the 0x7FFF/health tests, or the aim target with the retail range field), starts ParticleTaser, damages struck windows (weapon 14 near damage); while the arc holds (state 2, victim NPC flag 0x200) it shocks the victim (action 0x51, fire/sound/burn when the tick counter passes 30.0, sub_8004D044 at 45.0: retail compares the counter as a double), drives the first-person/hang camera modes with a distance-scaled offset (MAX2(MIN(dist * 3 / 4, 128), 16)) and electrocutes; on release or loss (retail stop flag) it restores the camera, retracts, finishes the victim (0x7FFF damage once the counter reaches 30.0) and stops the song. Prototype constructs taken as-is: GOBJ_TYPE (gameobj.h), MIN and MAX2 (gamecam.c), the bone loop. The camera flags are read as gCameraArray[0].flags through a struct view (as the SF2 twin). Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/weapon.c, used with the author's permission) as orientation; SF2/SF3 WeaponTaser twins consulted. PS1-only: host builds keep their existing definition. */
+/* 0x80046A74: WeaponTaser (prototype weapon.c WeaponTaser (SIPHON.MAP); placeholder name kept because the existing callers bind it by this name). The taser: on fire picks the target (sniper hit with its bone bits, retail only while no victim is held and with the 0x7FFF/health tests, or the aim target with the retail range field), starts ParticleTaser, damages struck windows (weapon 14 near damage); while the arc holds (state 2, victim NPC flag 0x200) it shocks the victim (action 0x51, fire/sound/burn when the tick counter passes 30.0, ParticleTaserRandomizeColor at 45.0: retail compares the counter as a double), drives the first-person/hang camera modes with a distance-scaled offset (MAX2(MIN(dist * 3 / 4, 128), 16)) and electrocutes; on release or loss (retail stop flag) it restores the camera, retracts, finishes the victim (0x7FFF damage once the counter reaches 30.0) and stops the song. Prototype constructs taken as-is: GOBJ_TYPE (gameobj.h), MIN and MAX2 (gamecam.c), the bone loop. The camera flags are read as gCameraArray[0].flags through a struct view (as the SF2 twin). Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/weapon.c, used with the author's permission) as orientation; SF2/SF3 WeaponTaser twins consulted. PS1-only: host builds keep their existing definition. */
 #ifdef SF_PS1_MATCHING
-void sub_80046A74(void *gobjArg, uint8_t fire)
+void WeaponTaser(void *gobjArg, uint8_t fire)
 {
     typedef struct SfWtVec { int32_t vx, vy, vz, pad; } SfWtVec;
     typedef struct SfWtCas { uint32_t flags; uint32_t flags2; uint8_t state; } SfWtCas;
@@ -833,7 +833,7 @@ void sub_80046A74(void *gobjArg, uint8_t fire)
     extern void sfWtSetTarget_(SfWtGobj *target, int32_t bone) __asm__("ParticleTaserSetTarget");
     extern void sfWtParticle_(SfWtVec *aim) __asm__("ParticleTaser");
     extern void sfWtRetract_(void) __asm__("ParticleTaserRetract");
-    extern void sfWtDamagedByPC_(int32_t id) __asm__("sub_80066D74");
+    extern void sfWtDamagedByPC_(int32_t id) __asm__("NPCDamagedByPC");
     extern void sfWtFlak_(int32_t id) __asm__("DamageShowFlakJacketMsg");
     extern void sfWtDamage_(int16_t from, int16_t by, int16_t to, int16_t amount, int16_t type) __asm__("DamageGOBJ");
     extern int32_t sfWtPlaySong_(int32_t a, int32_t song, void *gobj, int32_t d) __asm__("SysPlaySong");
@@ -852,9 +852,9 @@ void sub_80046A74(void *gobjArg, uint8_t fire)
     extern void sfWtGetBehind_(void) __asm__("GameCameraRequestGetBehind");
     extern int sfWtRand_(void) __asm__("rand");
     extern void sfWtFireShow_(int32_t id) __asm__("NPCPutFireOnNPCShow");
-    extern void sfWtBurn_(int32_t id) __asm__("sub_80056698");
-    extern void sfWtTaserEnd_(void) __asm__("sub_8004D044");
-    extern void sfWtElectrocute_(SfWtGobj *gobj) __asm__("sub_8007EFD0");
+    extern void sfWtBurn_(int32_t id) __asm__("NPCPlayNextQuipXA");
+    extern void sfWtTaserEnd_(void) __asm__("ParticleTaserRandomizeColor");
+    extern void sfWtElectrocute_(SfWtGobj *gobj) __asm__("AnimateGobjElectrocute");
 /* prototype gameobj.h GOBJ_TYPE and gamecam.c MIN / MAX2, as-is */
 #define SF_WT_TYPE(id) ((id) != 0x29A ? sfWtModelInfo_[sfWtInfo_[id].modelIndex].type : 0x29A)
 #define MIN(a, b) ((a) > (b) ? (b) : (a))

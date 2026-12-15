@@ -4,7 +4,7 @@
   "file_sha256": "d1904bf0ecf7bf7d2711cc275b8aef6d6cc5ec76bca8969a444757f79c6b50d9",
   "load_address": "0x80146630",
   "header": "include/sf/overlay_cave.h",
-  "header_sha256": "ac0f70a9adbbb70bae637ed2dac0b5f1e895eed72ef311bdbd816fff53e5bcf3",
+  "header_sha256": "44a99b655f091690a4e1a1642f0048ad829102e22bdd8d42aa71bbe5cf219658",
   "functions": [
     {
       "name": "CaveStartFallingChain",
@@ -121,9 +121,9 @@
       "size": 92,
       "target_sha256": "923fdd8774119e84d9442d3d41dcfed3f860dfab6f1a57bfc15e63af7b154ead",
       "native_source": "src/overlays/cave.c",
-      "native_body_sha256": "d34f64b535df37e9b240b7aa1a4bfc7f5a4b81229b57a7e2ae3f9a250ae4515d",
+      "native_body_sha256": "4441e1dbae57cdbdb38cc341eb0be4585b78205d0dacde5fcc51242090aa98f2",
       "guest_source": "src/xport/overlays/cave/leaves.c",
-      "guest_body_sha256": "609f8fcdc3a875684eee3acedb6f2ee12744d0d11a932f94eec34e6fb2711147",
+      "guest_body_sha256": "b1f8d5a8035617b69c11e8acf368041053c5214452cbec0bc1d87ee248bcb5cc",
       "compiler": "gcc-2.7.2-cdk",
       "compiler_extra_flags": [],
       "assembler_flags": [],
@@ -138,11 +138,11 @@
           "address": "0x8002bf74"
         },
         {
-          "name": "sub_8002C2E8",
+          "name": "ObjectLightSetAlive",
           "address": "0x8002c2e8"
         },
         {
-          "name": "sf_sub_8002C2E8",
+          "name": "sf_ObjectLightSetAlive",
           "address": "0x8002c2e8"
         }
       ]
@@ -1128,9 +1128,9 @@
       "size": 776,
       "target_sha256": "89ebd07af575d35e239844c6ffb1110c99152d4db28e20c87aae47adc74824a3",
       "native_source": "src/overlays/cave.c",
-      "native_body_sha256": "61e3a500c465166c8e20d7e437c26e89397579c5043fe7a3e96927074ca420bb",
+      "native_body_sha256": "adc3e520f6492892e452cba5854ae526a2aab43a012938d3053bd4ef3824f10f",
       "guest_source": "src/xport/overlays/cave/counterparts.c",
-      "guest_body_sha256": "c0ea2e6db719c651d3c4c4037bcfa141000cd939f1861313313bbb684c516b57",
+      "guest_body_sha256": "4bd31c0b983c3298ab377d44d909c93c31983d615666c7ac5afeecdc7db77801",
       "compiler": "gcc-2.7.2-psx",
       "compiler_extra_flags": [],
       "assembler_flags": [],
@@ -1226,7 +1226,7 @@
           "address": "0x80015364"
         },
         {
-          "name": "sf_cvtimer_sub_8008BEA0",
+          "name": "sf_cvtimer_PickupIsUseMsgActive",
           "address": "0x8008bea0"
         },
         {
@@ -1822,9 +1822,9 @@
       "size": 424,
       "target_sha256": "477a8a4bea96fedb550729e68b1a44f466ed33d96cf9ad9649af211a3aff7ec1",
       "native_source": "src/overlays/cave.c",
-      "native_body_sha256": "285176c1d046177cd0cff7190894400da5c4279e7b35d4c75b57939a8250ef7c",
+      "native_body_sha256": "7d2309f7368cf652dacd30f305f2b608c16be0ed8871bd7b32cd3f69e0a99678",
       "guest_source": "src/xport/overlays/cave/counterparts.c",
-      "guest_body_sha256": "8f53a44ed790c2d536862f488c1f06b14c67f317cb04269f14a957a20e30bc0e",
+      "guest_body_sha256": "bd975c2977bd37a3fdd85efae704d058c12d924e12333dae2b0f7b44cfc6bb25",
       "compiler": "gcc-2.7.2-psx",
       "compiler_extra_flags": [],
       "assembler_flags": [],
@@ -1902,7 +1902,7 @@
           "address": "0x80017c24"
         },
         {
-          "name": "sub_80017ED8",
+          "name": "LevelObjectiveAdd",
           "address": "0x80017ed8"
         },
         {

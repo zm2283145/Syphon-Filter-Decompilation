@@ -9,7 +9,7 @@ sint32 sf_EGSMath_VectorINTtoFIX(uint32 input, uint32 output)
     return 0;
 }
 
-sint32 sf_sub_80019A3C(uint32 state, uint32 input, uint32 vector)
+sint32 sf_CameraUpdatePositionState(uint32 state, uint32 input, uint32 vector)
 {
     uint32 old_x, old_velocity_x, result;
     FUNCTION_MARKER(0x80019A3Cu, "SCUS_942.40");

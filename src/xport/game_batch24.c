@@ -3,10 +3,10 @@
 uint32 sf_draft_call(uint32 target, uint32 argc, const uint32 *args);
 /* TODO Resolve exact missing SDK declarations and adapters */
 extern uint32 sf_SniperGetTarget(uint32 output);
-extern uint32 sub_8003EE3C(const sint32 *position, sint32 changed, sint32 kind);
+extern uint32 InterfaceLayoutSmallTargetCursor(const sint32 *position, sint32 changed, sint32 kind);
 extern uint32 sub_80057B14();
 
-extern uint32 sub_80089440(uint32 unused, uint32 buckets, uint32 bounds);
+extern uint32 FriendlyClassifyEdgeFace(uint32 unused, uint32 buckets, uint32 bounds);
 extern uint32 sub_8008A3BC(sint32 owner, uint32 state);
 extern uint32 sub_8008A3FC(sint32 owner, uint32 state);
 extern uint32 sub_8008C464(sint16 identity);
@@ -278,7 +278,7 @@ sint32 sub_800CA7FC(void)
 
 // FUNCTION_MARKER 0x80027E50u 0x80027e50
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80027E50(sint32 a1, sint32 a2, sint32 a3)
+sint32 CASAnimEventCB(sint32 a1, sint32 a2, sint32 a3)
 {
     FUNCTION_MARKER(0x80027E50u, "SCUS_942.40");
     int v4;
@@ -332,7 +332,7 @@ sint32 sub_80027E50(sint32 a1, sint32 a2, sint32 a3)
         goto LABEL_28;
     }
     if (a2 == 0x80000000)
-        sub_80028720(v31, v7, -1);
+        CASSwapActionFlags(v31, v7, -1);
     v10 = 0;
     if (!v9)
         goto LABEL_28;
@@ -446,7 +446,7 @@ LABEL_33:
 
 // FUNCTION_MARKER 0x8003F634u 0x8003f634
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_8003F634(void)
+sint32 InterfaceUpdateTargetCursor(void)
 {
     uint32 active = 0u, enabled = 0u, changed = 0u;
     uint32 entity, descriptor, owner_root, row, state_byte, state_bits;
@@ -515,11 +515,11 @@ process:
     {
         mode = r_s16(0x801169EEu);
         if (mode == 0)
-            sub_8003E6E0((sint8)active);
+            InterfaceCreateTargetCursor((sint8)active);
         else if (mode == (active ? 2 : 1))
         {
             sub_8003E87C();
-            sub_8003E6E0((sint8)active);
+            InterfaceCreateTargetCursor((sint8)active);
         }
         mode = r_s16(0x801169EEu);
         if (!mode)
@@ -527,9 +527,9 @@ process:
             sf_native_reticle_position_input(position);
             goto transform_position;
         }
-        sub_8003E908(1);
+        InterfaceAdjustTargetCursorCount(1);
         if (active)
-            sub_8003F2F0(sf_draft_guest_address(position));
+            InterfaceGetTargetCursorAnchor(sf_draft_guest_address(position));
         else
         {
             source = sf_SniperGetTarget(sf_draft_guest_address(&target));
@@ -538,7 +538,7 @@ process:
             position[2] = r_s32(source + 8u);
         }
         if (active && r_s32(0x80116674u) >= 4)
-            sub_8003F4B0(sf_draft_guest_address(position));
+            InterfaceClampTargetCursorPoint(sf_draft_guest_address(position));
         if ((uint32)position[0] - (uint32)(sint32)r_s16(0x801169E8u) + 16u >= 33u || (uint32)position[1] - (uint32)(sint32)r_s16(0x801169EAu) + 16u >= 33u || (uint32)position[2] - (uint32)(sint32)r_s16(0x801169ECu) + 16u >= 33u)
         {
             w_u16(0x801169E8u, (uint16)position[0]);
@@ -551,7 +551,7 @@ process:
     }
     else
     {
-        result = sub_8003E908(-1);
+        result = InterfaceAdjustTargetCursorCount(-1);
         changed = 1u;
         if (!result)
             return result;
@@ -568,7 +568,7 @@ transform_position:
     if (!mode)
         return result;
     if (mode == 1)
-        sub_8003E984(sf_draft_guest_address(position), changed);
+        InterfaceLayoutLargeTargetCursor(sf_draft_guest_address(position), changed);
     else
     {
         kind = 0;
@@ -578,7 +578,7 @@ transform_position:
             object = r_u32(owner_root + 76u * (uint32)target + 52u);
             kind = (sint16)sub_800D0028(r_u32(object + 8u));
         }
-        sub_8003EE3C(position, (sint32)changed, kind);
+        InterfaceLayoutSmallTargetCursor(position, (sint32)changed, kind);
     }
     random = (uint32)sf_rand() & 31u;
     colour = ((random + 33u) << 16) | ((random | 0xE0u) << 8) | (random + 33u) | 0x40000000u;
@@ -1010,7 +1010,7 @@ void sub_800D2424(uint32 a1, sint32 a2, sint32 a3, sint32 a4)
 
 // FUNCTION_MARKER 0x8008AD30u 0x8008ad30
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-void sub_8008AD30(sint32 a1, sint32 a2)
+void FriendlyGobjPrepareEdgeGroup(sint32 a1, sint32 a2)
 {
     FUNCTION_MARKER(0x8008AD30u, "SCUS_942.40");
     int *v4;
@@ -1072,7 +1072,7 @@ void sub_8008AD30(sint32 a1, sint32 a2)
         else
             v12 = (sint32)(*SF_DRAFT_PTR(uint32, 0x8010D280u)) >> 12;
         (*SF_DRAFT_PTR(uint32, 0x8010D280u)) = v12;
-        sub_80088FB4((int)(*SF_DRAFT_PTR(uint32, 0x8010D038u)));
+        FriendlyLinkConnectedEdges((int)(*SF_DRAFT_PTR(uint32, 0x8010D038u)));
         v13 = 0;
         LOBYTE(SF_DRAFT_PTR(uint32, 0x8010D044u)[5]) = 0;
         LOBYTE(SF_DRAFT_PTR(uint32, 0x8010D0B0u)[5]) = 0;
@@ -1089,7 +1089,7 @@ void sub_8008AD30(sint32 a1, sint32 a2)
             v14 = 160;
             do
             {
-                sub_80089440(a1, (*SF_DRAFT_PTR(uint32, 0x8010D038u)), SF_DRAFT_PTR(uint32, 0x8010D038u)[v14]);
+                FriendlyClassifyEdgeFace(a1, (*SF_DRAFT_PTR(uint32, 0x8010D038u)), SF_DRAFT_PTR(uint32, 0x8010D038u)[v14]);
                 ++v13;
                 v14 += 22;
             } while (v13 < (*SF_DRAFT_PTR(sint32, 0x8010DDB8u)));
@@ -1252,7 +1252,7 @@ sint32 sub_80061410(sint32 a1)
     }
     else
     {
-        return sub_8006C328(*SF_DRAFT_PTR(uint8, (v4 + 82)));
+        return SysSoundStopXAInRange(*SF_DRAFT_PTR(uint8, (v4 + 82)));
     }
     return result;
 }

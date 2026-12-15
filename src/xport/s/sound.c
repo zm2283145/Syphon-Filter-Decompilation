@@ -46,7 +46,7 @@ void sub_8006B2D4(sint32 a1, sint32 a2)
                 bank = 2u;
             else if (sf_strcmp(part_name, 0x80012180u) == 0)
                 bank = 3u;
-            result = (uint32)sub_800BED04((sint32)record[0], (sint32)part);
+            result = (uint32)SoundRegisterVABWhole((sint32)record[0], (sint32)part);
             w_u32(0x8011E8A0u + 4u * bank, result);
             spins = 0u;
             for (;;)
@@ -76,7 +76,7 @@ void sub_8006B2D4(sint32 a1, sint32 a2)
     }
     else
         w_u32(SF_DRAFT_GP + 2952u, 0u);
-    sub_800BF2A0(3u, 5u);
+    SetupAllLoaded(3u, 5u);
     sf_ReverbOn();
     w_u8(SF_DRAFT_GP + 956u, 1u);
     w_u8(SF_DRAFT_GP + 2964u, 0u);
@@ -96,5 +96,5 @@ void sub_8006B2D4(sint32 a1, sint32 a2)
     sub_800C3814(2, (sint8)r_u8(SF_DRAFT_GP + 954u));
     sf_SetStereoMode(r_u8(SF_DRAFT_GP + 955u));
     sf_SysSetMusicExciteLevel(1);
-    sub_8006C824();
+    SysSoundResetXARequests();
 }

@@ -36,7 +36,7 @@ int32_t SavePlayerPreserve(void)
     extern uint8_t sfPreserveLevel[] __asm__("mLevelData");
     extern int16_t sfPreserveCurrentLevel __asm__("gSysInfo");
     extern uint32_t sfPreserveTick __asm__("gExeTick");
-    extern void sfPreserveInitLevel(void) __asm__("sub_800924D0");
+    extern void sfPreserveInitLevel(void) __asm__("SaveCopyGameStateToSOL");
     extern int32_t sfPreserveWeapon __asm__("gCurrentWeapon");
     extern uint32_t sfPreserveAvailable __asm__("gWeaponsAvailable");
     int32_t i;
@@ -90,7 +90,7 @@ int32_t SavePlayerRestore(void)
     extern void sfRestoreReplace(SfRestoreObject *) __asm__("WeaponReplace");
     extern void sfRestoreCas(SfRestoreObject *, int32_t) __asm__("PlayerCASInit");
     extern void sub_800923F8(int32_t weapon);
-    extern void sub_80040294(void);
+    extern void InterfaceRefreshWeaponIcon(void);
     int32_t i;
 
     sfRestorePlayer->health->health = sfRestoreState.health;
@@ -107,7 +107,7 @@ int32_t SavePlayerRestore(void)
                     : sfRestoreInfo[sfRestorePlayer->id].weapon.bits.kind == 2 ? 20 : 0))
             : sfRestoreWeapon].cas);
     sub_800923F8(sfRestoreState.weapon);
-    sub_80040294();
+    InterfaceRefreshWeaponIcon();
     return 1;
 }
 #endif
@@ -209,7 +209,7 @@ void SaveReturnToSOL(void)
  * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
  * used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_800924D0(void)
+void SaveCopyGameStateToSOL(void)
 {
     typedef struct SfSolSlot { uint8_t bytes[4]; } SfSolSlot;
     typedef struct SfSolBits { uint32_t level : 8, weapon : 8, radar : 1, flight : 1, highest : 5, rest : 9; } SfSolBits;
@@ -491,7 +491,7 @@ int32_t SaveRestoreContinue(void)
 /* SF1 unit: demo_map_matches part 252 of 270 */
 #ifdef SF_PS1_MATCHING
 /* US retail save-block accessor at 0x800932AC. */
-void sub_800932AC(uint32_t **block, uint32_t *size, uint32_t *word)
+void SaveGetMemoryCardBlock(uint32_t **block, uint32_t *size, uint32_t *word)
 {
     extern uint32_t SfSaveBlockView[64];
     *block = SfSaveBlockView;
@@ -503,7 +503,7 @@ void sub_800932AC(uint32_t **block, uint32_t *size, uint32_t *word)
 
 #ifdef SF_PS1_MATCHING
 /* US retail save-block writer at 0x80092FF8. */
-void sub_80092FF8(void)
+void SaveBuildMemoryCardBlock(void)
 {
     typedef struct { uint8_t b[4]; } SaveSlot;
     typedef struct {
@@ -612,8 +612,8 @@ int32_t SaveMemoryCardLoaded(void)
     extern int32_t gJoyMap[];
     extern uint8_t SfByte_801168D0;
     extern int32_t SfWord_801163B4;
-    extern void sub_800924D0(void);
-    extern void sub_80014D24(int32_t level);
+    extern void SaveCopyGameStateToSOL(void);
+    extern void SysChangeLevel(int32_t level);
     extern void JoystickSetFlightControls(int32_t on);
     extern void SysSoundSetMasterVolume(int32_t channel, int32_t volume);
     extern void SysSoundSetStereoFlag(int32_t on);
@@ -661,8 +661,8 @@ int32_t SaveMemoryCardLoaded(void)
     SfByte_801168D0 = sfSaveBits[0].flag30;
     SfScreenOffset.x = SF_SAVE->screen[0];
     SfScreenOffset.y = SF_SAVE->screen[1];
-    sub_800924D0();
-    sub_80014D24(sfSaveBits[0].level);
+    SaveCopyGameStateToSOL();
+    SysChangeLevel(sfSaveBits[0].level);
     SfWord_801163B4 = SF_SAVE->unk80;
     return 1;
 #undef SF_SAVE

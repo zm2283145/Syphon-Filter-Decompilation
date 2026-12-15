@@ -439,7 +439,7 @@ int32_t MovementRemoveGobj(uint8_t *gobj)
  * allocation extents. Reconstructed from US retail with MrSapps/UnfilteredSyphon
  * (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_80048B0C(void *argument)
+int32_t MovementUpdateBodyHeights(void *argument)
 {
     typedef struct SfHeightVector { int32_t x, y, z, pad; } SfHeightVector;
     typedef struct SfHeightFrame { uint8_t pad00[20]; int32_t x, y, z; } SfHeightFrame;
@@ -495,10 +495,10 @@ int32_t sub_80048B0C(void *argument)
 /* SF1 unit: counterpart_matches part 86 of 127 */
 #undef SF_PAL_BLOCK
 
-/* 0x80048D58: iMovementGobjUpdateExtendedBodyInfo (AUTHORED name from the SF2 SYPHON.MAP; unnamed func_800498A4 in the prototype MAP, which iMovementUpdate1_2 inlines). Delegates object kinds 1-2 to sub_80048B0C; for movement mode 3 it builds the Y-mirrored animation matrix, takes the Y-flipped animation box, expands it to eight box points and stores the lowest point at movement+268. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80048D58: iMovementGobjUpdateExtendedBodyInfo (AUTHORED name from the SF2 SYPHON.MAP; unnamed func_800498A4 in the prototype MAP, which iMovementUpdate1_2 inlines). Delegates object kinds 1-2 to MovementUpdateBodyHeights; for movement mode 3 it builds the Y-mirrored animation matrix, takes the Y-flipped animation box, expands it to eight box points and stores the lowest point at movement+268. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void iMovementGobjUpdateExtendedBodyInfo(uint8_t *gobj)
 {
-    extern void sub_80048B0C(uint8_t *gobj);
+    extern void MovementUpdateBodyHeights(uint8_t *gobj);
     typedef struct { int16_t m[9]; int16_t pad; int32_t t[3]; } SfLowMatrix;
     typedef struct { int16_t x, y, z, w; } SfLowPoint;
     typedef struct { int32_t x, y, z, w; } SfLowVec;
@@ -513,7 +513,7 @@ void iMovementGobjUpdateExtendedBodyInfo(uint8_t *gobj)
     int32_t i;
 
     if ((uint8_t)(gobj[34] - 1) < 2) {
-        sub_80048B0C(gobj);
+        MovementUpdateBodyHeights(gobj);
         return;
     }
     if (move[265] != 3) {
@@ -652,7 +652,7 @@ void iMovementUpdate4(void)
 {
     extern uint8_t *SfMovementInitWord;
     extern void EGSFrameUpdateHierarchy(void *frame);
-    extern void sub_80048B0C(uint8_t *gobj);
+    extern void MovementUpdateBodyHeights(uint8_t *gobj);
     uint8_t *gobj;
     uint8_t *cm;
     for (gobj = SfMovementInitWord; gobj != 0; gobj = *(uint8_t **)(cm + 420)) {
@@ -662,7 +662,7 @@ void iMovementUpdate4(void)
             EGSFrameUpdateHierarchy(*(void **)(*(uint8_t **)(gobj + 8) + 12));
             SF_SPAD_STACK_LEAVE();
             SF_SPAD_STACK_ENTER();
-            sub_80048B0C(gobj);
+            MovementUpdateBodyHeights(gobj);
             SF_SPAD_STACK_LEAVE();
             sub_8008B44C(gobj);
         }
@@ -806,12 +806,12 @@ void iMovementUpdate7(void)
 }
 
 /* 0x800498B4: iMovementUpdate1_2 (prototype MAP name). For each movement object,
-   refreshes humans via sub_80048B0C; for collision mode 3, finds the lowest of
+   refreshes humans via MovementUpdateBodyHeights; for collision mode 3, finds the lowest of
    the eight Y-mirrored bounding-box corners and caches it in the movement block. */
 void iMovementUpdate1_2(void)
 {
     extern uint8_t *SfMovementInitWord;
-    extern void sub_80048B0C(uint8_t *gobj);
+    extern void MovementUpdateBodyHeights(uint8_t *gobj);
     typedef struct { int16_t m[9]; int16_t pad; int32_t t[3]; } SfLowMatrix;
     typedef struct { int16_t x, y, z, w; } SfLowPoint;
     typedef struct { int32_t x, y, z, w; } SfLowVec;
@@ -833,7 +833,7 @@ void iMovementUpdate1_2(void)
 
             box = bp.box;
             if ((uint8_t)(gobj[34] - 1) < 2) {
-                sub_80048B0C(gobj);
+                MovementUpdateBodyHeights(gobj);
             } else if (move[265] == 3) {
                 low = &lowest;
                 src = *(SfLowMatrix **)(*(uint8_t **)(gobj + 8) + 12);
@@ -892,7 +892,7 @@ void iMovementUpdate3(void)
 #endif
     extern int32_t PhysicsGobjUpdate(uint8_t *gobj);
     extern void CollisionGobjBasicUpdate_Human(uint8_t *gobj);
-    extern void sub_80071384(uint8_t *gobj);
+    extern void CollisionGobjPhysicsStep(uint8_t *gobj);
     uint8_t *gobj;
     uint8_t *move;
     uint8_t *anim;
@@ -910,7 +910,7 @@ void iMovementUpdate3(void)
                     else
                         CollisionGobjBasicUpdate_NonHuman(gobj);
                 } else {
-                    sub_80071384(gobj);
+                    CollisionGobjPhysicsStep(gobj);
                 }
             } else {
                 MovementGobjUpdatePosition(gobj, 1, 0);
@@ -949,16 +949,16 @@ void iMovementUpdate5(void)
 {
     extern uint8_t *SfMovementInitWord;
 #ifdef SF_PS1_MATCHING
-    extern int32_t sub_8004A55C(uint8_t *gobj, uint8_t *cm);
+    extern int32_t MovementUpdateActions(uint8_t *gobj, uint8_t *cm);
 #else
-    extern void sub_8004A55C(uint8_t *gobj, uint8_t *cm);
+    extern void MovementUpdateActions(uint8_t *gobj, uint8_t *cm);
 #endif
     uint8_t *gobj;
     uint8_t *cm;
     for (gobj = SfMovementInitWord; gobj != 0; gobj = *(uint8_t **)(cm + 420)) {
         cm = *(uint8_t **)(gobj + 12);
         if (*(int32_t *)(gobj + 16) != 0)
-            sub_8004A55C(gobj, cm);
+            MovementUpdateActions(gobj, cm);
     }
 }
 
@@ -1123,14 +1123,14 @@ int32_t MovementGobjInitCAS(void *actor, int32_t arg1, int32_t arg2, int32_t arg
  * Based on Claude's retail v62r and MrSapps/UnfilteredSyphon 8950f27 movement.c.
  * FORCED: shaping_local mask and block_barrier in sfFeHolding schedule the
  * model flag check. sfFeTurnTowards keeps the mode assignment in both arms. */
-int32_t sub_8004A55C(uint8_t *obj, uint8_t *ctl)
+int32_t MovementUpdateActions(uint8_t *obj, uint8_t *ctl)
 {
     extern int32_t gPlayerOffset;
     extern int32_t gCASJoystickGobjID;
     extern void sfFeRequest(int32_t id, int32_t action) __asm__("CASRequestAction");
     extern int32_t sfFeJoyMode(void) __asm__("GameSysJoystickGetMode");
     extern uint8_t sfFeFoundEdge(void *gobj, int32_t edge, uint8_t take) __asm__("sub_8008B164");
-    extern void sfFeBank(uint8_t *gobj) __asm__("sub_8004AE84");
+    extern void sfFeBank(uint8_t *gobj) __asm__("MovementIntegrateVelocity");
     extern uint32_t sfFeShadow(uint32_t shadow) __asm__("ShadowRequestDraw");
     SfFeGobj *gobj = (SfFeGobj *)obj;
     uint32_t flags = gobj->move->edgeFlags;
@@ -1301,9 +1301,9 @@ int32_t MovementCharacterRelative(int16_t id, int32_t arg1)
 
 
 /* SF1 unit: demo_map_matches part 141 of 270 */
-/* 0x8004B20C: sub_8004B20C (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_8004BC70 (movement.c) is unnamed in the prototype SIPHON.MAP). Joystick-driven character turn and move: converts the stick through sub_80038E1C, takes the heading with ratan2, interpolates the object's facing toward it and scales the forward velocity by the stick magnitude. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8004B20C: MovementTurnTowardVelocity (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_8004BC70 (movement.c) is unnamed in the prototype SIPHON.MAP). Joystick-driven character turn and move: converts the stick through JoystickGobjTurn, takes the heading with ratan2, interpolates the object's facing toward it and scales the forward velocity by the stick magnitude. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_8004B20C(uint8_t *gobj, int32_t *out)
+void MovementTurnTowardVelocity(uint8_t *gobj, int32_t *out)
 {
     typedef struct SfMvVec { int32_t vx, vy, vz, pad; } SfMvVec;
     typedef struct SfMvCharMove {
@@ -1341,7 +1341,7 @@ void sub_8004B20C(uint8_t *gobj, int32_t *out)
     } SfMvObjectInfo;
     extern SfMvObjectInfo *sfMvObjects __asm__("gameObjectsInfo");
     extern int32_t sfMvJoystickId __asm__("gCASJoystickGobjID");
-    extern void sfMvJoystickTurn(int32_t *out) __asm__("sub_80038E1C");
+    extern void sfMvJoystickTurn(int32_t *out) __asm__("JoystickGobjTurn");
     auto inline void sfMvArctan(int32_t x, int32_t z, int32_t *result);
     auto inline void sfMvArctan(int32_t x, int32_t z, int32_t *result)
     {
@@ -1413,9 +1413,9 @@ void sub_8004B20C(uint8_t *gobj, int32_t *out)
 }
 #endif
 
-/* 0x8004AE84: sub_8004AE84 (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_8004B8E8 (movement.c) is unnamed in the prototype SIPHON.MAP). Movement integration step: adds the translation and rotation velocities to the object's position and rotation, clamping each delta component to the configured limits and recording edge flags. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8004AE84: MovementIntegrateVelocity (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_8004B8E8 (movement.c) is unnamed in the prototype SIPHON.MAP). Movement integration step: adds the translation and rotation velocities to the object's position and rotation, clamping each delta component to the configured limits and recording edge flags. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_8004AE84(uint8_t *gobj)
+void MovementIntegrateVelocity(uint8_t *gobj)
 {
     typedef struct SfMvVec { int32_t vx, vy, vz, pad; } SfMvVec;
     typedef struct SfMvInfo {
@@ -1508,7 +1508,7 @@ void sub_8004AE84(uint8_t *gobj)
 
 
 /* SF1 unit: demo_map_matches part 208 of 270 */
-/* Retail 0x8004B57C. Prototype SIPHON.MAP names MovementWorldRelative at 0x8004BFE0. Updates facing through sub_8004B20C, handles transitions between moving and stationary character states, and requests the resulting CAS actions. The retail secondary CAS flags and player forward-input check are recovered from retail instructions. Local record types describe reviewed offsets with authored field names. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* Retail 0x8004B57C. Prototype SIPHON.MAP names MovementWorldRelative at 0x8004BFE0. Updates facing through MovementTurnTowardVelocity, handles transitions between moving and stationary character states, and requests the resulting CAS actions. The retail secondary CAS flags and player forward-input check are recovered from retail instructions. Local record types describe reviewed offsets with authored field names. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
 int32_t MovementWorldRelative(int16_t id, int32_t argument)
 {
@@ -1521,7 +1521,7 @@ int32_t MovementWorldRelative(int16_t id, int32_t argument)
     extern SfMwInfo *sfMwInfo __asm__("gameObjectsInfo");
     extern int32_t sfMwPlayer __asm__("gPlayerOffset");
     extern int32_t sfMwJoystick __asm__("gCASJoystickGobjID");
-    extern void sfMwTurn(SfMwObject *object, SfMwVec *direction) __asm__("sub_8004B20C");
+    extern void sfMwTurn(SfMwObject *object, SfMwVec *direction) __asm__("MovementTurnTowardVelocity");
     SfMwObject *object = sfMwInfo[id].runtime;
     SfMwChar *character;
     SfMwVec direction;

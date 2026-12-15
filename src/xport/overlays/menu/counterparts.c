@@ -68,7 +68,7 @@ sint32 sf_MenuEnableCheat(void)
     extern sint32 npcPCInvisibleFlag;
     extern void sf_MenuColorToggleText(void *item, sint32 enabled, sint32 frame);
     extern sint16 SysPlaySong(sint32 type, sint32 song, sint32 source, sint32 position);
-    extern void sub_8005A67C(sint32 value);
+    extern void NPCSetDebugNoDamage(sint32 value);
     extern void NPCPutAllOnRadar(sint32 on);
     struct MenuItem *item = &sf_menu_cheat_items_80145E9C[sf_menu_cursor_80145DA4];
 
@@ -78,7 +78,7 @@ sint32 sf_MenuEnableCheat(void)
     SysPlaySong(5, 2, 0, 0);
     switch (sf_menu_cursor_80145DA4) {
     case 4:
-        sub_8005A67C(0);
+        NPCSetDebugNoDamage(0);
         break;
     case 10:
         NPCPutAllOnRadar(1);
@@ -107,7 +107,7 @@ sint32 sf_MenuDisableCheat(void)
     extern sint32 npcPCInvisibleFlag;
     extern void sf_MenuColorToggleText(void *item, sint32 enabled, sint32 frame);
     extern sint16 SysPlaySong(sint32 type, sint32 song, sint32 source, sint32 position);
-    extern void sub_8005A67C(sint32 value);
+    extern void NPCSetDebugNoDamage(sint32 value);
     extern void NPCPutAllOnRadar(sint32 on);
     struct MenuItem *item = &sf_menu_cheat_items_80145E9C[sf_menu_cursor_80145DA4];
 
@@ -117,7 +117,7 @@ sint32 sf_MenuDisableCheat(void)
     SysPlaySong(5, 2, 0, 0);
     switch (sf_menu_cursor_80145DA4) {
     case 4:
-        sub_8005A67C(1);
+        NPCSetDebugNoDamage(1);
         break;
     case 10:
         NPCPutAllOnRadar(0);
@@ -514,7 +514,7 @@ void sf_MenuApplyCheatCode(sint32 action)
     extern void WeaponUnlimitedAmmo(void);
     extern void sf_MenuSwitchTo(sint32 menu);
     extern void SysPlayXA(sint32 track, void *source, sint32 queue);
-    extern sint32 sub_800177CC(sint32 index);
+    extern sint32 LevelStartZoom(sint32 index);
 
     switch (action) {
     case 0:
@@ -552,7 +552,7 @@ void sf_MenuApplyCheatCode(sint32 action)
             distance = 0;
         }
         if (distance < 160) {
-            sub_800177CC(0);
+            LevelStartZoom(0);
             cue = 169;
         } else {
 default_cue:
@@ -1230,11 +1230,11 @@ void sf_MenuRefreshObjectiveSprites(void)
 {
     extern sint16 sf_menu_sprite_state_80145DAA;
     extern sint16 sf_menu_sprite_page_80145DA8;
-    extern void sub_80082724(void);
+    extern void StreamSynchronous(void);
 
     if (sf_menu_sprite_state_80145DAA == 0) {
         sf_menu_sprite_page_80145DA8 = -1;
-        sub_80082724();
+        StreamSynchronous();
         if (sf_menu_sprite_state_80145DAA != 0)
             sf_menu_sprite_page_80145DA8 = 6;
     }
@@ -1731,7 +1731,7 @@ void sf_MenuSelectDebugOption(void)
     extern uint8 gMissionFailed;
     extern sint32 gPlayerOffset;
     extern void sf_MenuPushMenu(sint32 menu);
-    extern sint32 sub_800177CC(sint32 index);
+    extern sint32 LevelStartZoom(sint32 index);
     extern void CASReset(sint32 index);
     extern void WeaponUnlimitedAmmo(void);
     extern sint32 sub_80017698(uint8 force);
@@ -1743,11 +1743,11 @@ void sf_MenuSelectDebugOption(void)
         sf_MenuPushMenu(2);
         break;
     case 1:
-        sub_800177CC(0);
+        LevelStartZoom(0);
         sf_sub_80145418();
         break;
     case 2:
-        sub_800177CC(1);
+        LevelStartZoom(1);
         sf_sub_80145418();
         break;
     case 3:
@@ -1955,7 +1955,7 @@ void sf_MenuWeaponSelectAsk(void)
     extern sint32 sf_menu_cursor_80145DA4;
     extern struct SfMoMenuItem sf_menu_objective_items_80145DAC[16];
     extern uint16 sf_menu_objective_ids_80146408[36];
-    extern void sub_80082724(void);
+    extern void StreamSynchronous(void);
     extern void MenuShowMessage(char *msg, uint32 type, sint32 cursor, void (*done)(sint32 yes));
     extern void MenuWeaponSelectConfirm(sint32 yes);
     extern uint8 sf_MenuPlayerReady(void);
@@ -1965,7 +1965,7 @@ void sf_MenuWeaponSelectAsk(void)
     for (i = 0; i < 26; i++) {
         do {
             if (((char **)sf_menu_strings_80146460)[i] < sf_menu_strings_80146460 || ((char **)sf_menu_strings_80146460)[i] > sf_menu_strings_80146460 + 0xF000) {
-                sub_80082724();
+                StreamSynchronous();
             }
         } while (0);
     }
@@ -2036,13 +2036,13 @@ void sf_MenuWeaponsRemove(void)
     extern struct SfMoPoly36 *sf_menu_polys_80146484;
     extern struct SfMoPolyPair *sf_menu_poly_pairs_80146488;
     extern uint16 sf_menu_objective_ids_80146408[36];
-    extern void sub_80082724(void);
+    extern void StreamSynchronous(void);
     extern void TextRemoveString(uint16 id);
     sint32 i;
 
     if (sf_menu_sprite_state_80145DAA == 0) {
         sf_menu_sprite_page_80145DA8 = -1;
-        sub_80082724();
+        StreamSynchronous();
         if (sf_menu_sprite_state_80145DAA != 0) {
             sf_menu_sprite_page_80145DA8 = 7;
         }
@@ -2979,7 +2979,7 @@ void sf_MenuSetScaledFrameBounds(sint32 x, sint32 y, sint32 w, sint32 h)
 #endif
 }
 
-/* MENU 0x801407D8; name MenuMapRefresh (already used for this address by the credited MenuMapUpdatePlayerArrow row); prototype counterpart func_8013A744 (MrSapps/UnfilteredSyphon menu.c, orientation; retail decides). Map page refresh: without the map sprites it defers to sub_80082724; cursor 0x7F resets the map and the paired cursor; otherwise moves the paired cursor, shows the map that holds the selected objective (or the player) and removes the position title, else keeps the previous selection's map and shows or replaces the position title; then places the objective markers of the shown map (highlighting the selected one) or the player marker. Retail adds the sprite-state gate and the previous-map fallback. */
+/* MENU 0x801407D8; name MenuMapRefresh (already used for this address by the credited MenuMapUpdatePlayerArrow row); prototype counterpart func_8013A744 (MrSapps/UnfilteredSyphon menu.c, orientation; retail decides). Map page refresh: without the map sprites it defers to StreamSynchronous; cursor 0x7F resets the map and the paired cursor; otherwise moves the paired cursor, shows the map that holds the selected objective (or the player) and removes the position title, else keeps the previous selection's map and shows or replaces the position title; then places the objective markers of the shown map (highlighting the selected one) or the player marker. Retail adds the sprite-state gate and the previous-map fallback. */
 void sf_MenuMapRefresh(sint32 cursor)
 {
     struct MenuItem { sint32 count; char **strings; uint16 *textIds; };
@@ -3006,7 +3006,7 @@ void sf_MenuMapRefresh(sint32 cursor)
     extern char *sf_mmap_text_80145D84;
     extern uint8 *sf_menu_strings_80146454;
     extern struct SfMmPair *sf_menu_poly_pairs_80146488;
-    extern void sub_80082724(void);
+    extern void StreamSynchronous(void);
     extern void MenuMovePairedItemCursor(sint32 cursor);
     extern void MenuWeaponsRemove(void);
     extern void TextRemoveString(uint16 id);
@@ -3026,7 +3026,7 @@ void sf_MenuMapRefresh(sint32 cursor)
     uint8 *chars;
 
     if (sf_menu_sprite_state_80145DAA == 0) {
-        sub_80082724();
+        StreamSynchronous();
         return;
     }
     if (sf_mmap_count_801462AF == 0) {

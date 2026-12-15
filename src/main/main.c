@@ -56,12 +56,12 @@ void MainLoop(void)
     extern void SysInit(uint8_t mode);
     extern void EGSDeviceControllerPoll(void);
     extern void SysStopMovie(void);
-    extern void sub_80014FF8(void);
+    extern void SysExecute(void);
     extern int32_t MovementAddGobj_(uint8_t *gobj) __asm__("MovementAddGobj");
     extern int32_t MovementRemoveGobj_(uint8_t *gobj) __asm__("MovementRemoveGobj");
     extern void SfOvlEntry_80149CF4(void);
     extern void MenuExecute(void);
-    extern void sub_80082724(void);
+    extern void StreamSynchronous(void);
     extern void CheckStreamRequests(uint8_t noStart);
     extern uint16_t TextReplaceString_(uint16_t id, char *text) __asm__("TextReplaceString");
     extern void TextRemoveString_(int32_t id) __asm__("TextRemoveString");
@@ -71,9 +71,9 @@ void MainLoop(void)
     extern int32_t SysLoadData_(const char *name, void **buf, int32_t size) __asm__("SysLoadData");
     extern void TextUpdate(void);
     extern void TextSetStringIntensity_(uint16_t id, uint8_t r, uint8_t g, uint8_t b) __asm__("TextSetStringIntensity");
-    extern void sub_80015DC8(void);
+    extern void SysMovieTransitionTick(void);
     extern uint8_t SfSysStateIsPlaying_80016160(void);
-    extern void sub_800C973C(int32_t draw, uint32_t tick);
+    extern void EGSDisplaySort(int32_t draw, uint32_t tick);
 #define SF_ML_ABS(v) ({ int32_t v_ = (v); if (v_ < 0) { v_ = -v_; } v_; })
     /* FORCED: shaping_local - halted holds the constant 2 shared by the halt and loop state tests only so the prologue loads it into $s2 before the overlay base, as retail does. Natural attempts: literal 2 / a #define (349/354, only the prologue order of li 2 vs the overlay base differs), the overlay base assigned after the first loop (310/354), at the top of the outer loop or after the flag clears (349/354). Best natural 349/354. */
     int32_t halted = 2;
@@ -119,7 +119,7 @@ void MainLoop(void)
                 break;
             case 0:
             case 5:
-                sub_80014FF8();
+                SysExecute();
                 SfWord_801163B4++;
                 MovementAddGobj_(gObjPlayer);
                 break;
@@ -131,7 +131,7 @@ void MainLoop(void)
                 state = SfSysState_;
                 if (state != 7) {
                     SfSysState_ = 0;
-                    sub_80082724();
+                    StreamSynchronous();
                     SfSysState_ = state;
                 } else {
                     CheckStreamRequests(0);
@@ -168,7 +168,7 @@ void MainLoop(void)
                 MovementRemoveGobj_(gObjPlayer);
                 SfStreamFlags &= ~1;
                 CheckStreamRequests(0);
-                sub_80015DC8();
+                SysMovieTransitionTick();
                 break;
             }
             y = SfScreenOffset.y;
@@ -183,7 +183,7 @@ void MainLoop(void)
             SfMultiOrigin_.y = y + ((int16_t)h >> 1);
             if (SfWord_80115C6C == SfSysState_) {
                 paused = SfSysStateIsPlaying_80016160();
-                sub_800C973C(paused == 0, paused ? 0x7FFFFFFF : gExeTick);
+                EGSDisplaySort(paused == 0, paused ? 0x7FFFFFFF : gExeTick);
             } else {
                 EGSDisplayNoSort();
                 if (SfSysState_ != 6) {
@@ -265,8 +265,8 @@ void iSysCloseWindows(void)
 
 
 /* SF1 unit: claude_main_r1 part 6 of 29 */
-/* 0x80014D24: sub_80014D24 (retail inventory name). Sets the level number (gSysInfo[0]), forcing 0 when it is 21 or more, after clearing byte 0x801163B1 and calling SysHalt(4). Reconstructed from the US retail executable. */
-void sub_80014D24(uint32_t level)
+/* 0x80014D24: SysChangeLevel (retail inventory name). Sets the level number (gSysInfo[0]), forcing 0 when it is 21 or more, after clearing byte 0x801163B1 and calling SysHalt(4). Reconstructed from the US retail executable. */
+void SysChangeLevel(uint32_t level)
 {
     extern uint16_t gSysInfo[];
     extern uint8_t SfByte_801163B1;
@@ -413,9 +413,9 @@ void CopyMsgToSysQueue(void * message)
 
 
 /* SF1 unit: claude_main_r9 part 2 of 2 */
-/* 0x80014FF8: sub_80014FF8 (counterpart of the prototype SIPHON.MAP SysExecute, system.c; the existing external binding sub_80014FF8 used by MainLoop becomes this definition; inventory name kept). One game frame: bumps gExeTick, prepares the face lists, runs the camera lead/watch update, the level message 4 post and the move requests on the scratchpad stack, clears the move requests, reverts the face lists and runs CAS; in system states 0 and 5 it also restores the text buffer for 60 frames after the player animation is re-added to the camera (retail-only, unless sniper mode), drains the message queue (global, level and per-object dispatch) and shows the debug windows (iSysDisplayWindows, split out of the prototype body); then the before-display updates, the shadow pass and the camera before-display update on the scratchpad stack. ORIGINAL INLINE ASM: the scratchpad stack switches are SF_SPAD_STACK_ENTER/SF_SPAD_STACK_LEAVE (include/sf/psx_inline.h; C cannot move $sp), the last restore SF_SPAD_STACK_LEAVE_WAIT because the epilogue reads $sp next; every call between them is ordinary C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching; host builds keep their existing stand-in, if any. */
+/* 0x80014FF8: SysExecute (counterpart of the prototype SIPHON.MAP SysExecute, system.c; the existing external binding SysExecute used by MainLoop becomes this definition; inventory name kept). One game frame: bumps gExeTick, prepares the face lists, runs the camera lead/watch update, the level message 4 post and the move requests on the scratchpad stack, clears the move requests, reverts the face lists and runs CAS; in system states 0 and 5 it also restores the text buffer for 60 frames after the player animation is re-added to the camera (retail-only, unless sniper mode), drains the message queue (global, level and per-object dispatch) and shows the debug windows (iSysDisplayWindows, split out of the prototype body); then the before-display updates, the shadow pass and the camera before-display update on the scratchpad stack. ORIGINAL INLINE ASM: the scratchpad stack switches are SF_SPAD_STACK_ENTER/SF_SPAD_STACK_LEAVE (include/sf/psx_inline.h; C cannot move $sp), the last restore SF_SPAD_STACK_LEAVE_WAIT because the epilogue reads $sp next; every call between them is ordinary C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching; host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-void sub_80014FF8(void)
+void SysExecute(void)
 {
     typedef struct SfSeMsg { uint16_t id; uint8_t pad02[6]; int32_t to; uint8_t pad0c[16]; } SfSeMsg;
     typedef struct SfSeQueue { int32_t count; SfSeMsg msgs[100]; } SfSeQueue;
@@ -451,12 +451,12 @@ void sub_80014FF8(void)
     extern void FriendlyRevert_(void) __asm__("FriendlyRevertPlayerAndCameraFaceListsAfterUse");
     extern void CASProcess_(void) __asm__("CASProcess");
     extern void EGSDisplayAddAnim_(void *camera, SfSeAnim *anim) __asm__("EGSDisplayAddAnim");
-    extern void sub_80016994(void);
-    extern void sub_800156DC(SfSeQueue *from, SfSeQueue *to);
+    extern void SysExeTickUpdateTimers(void);
+    extern void SysCopyMessageQueue(SfSeQueue *from, SfSeQueue *to);
     extern void iSysDisplayWindows_(void) __asm__("iSysDisplayWindows");
     extern void MovementUpdateBeforeDisplay_(void) __asm__("MovementUpdateBeforeDisplay");
     extern void ShadowProcess_(void) __asm__("ShadowProcess");
-    extern void sub_8001AF64(void);
+    extern void CameraSaveAndScaleDisplays(void);
     SfSeAnim *anim;
     SfSeMsg *msg;
     SfSeHandler fn;
@@ -496,9 +496,9 @@ void sub_80014FF8(void)
             EGSDisplayAddAnim_(gCameraArray_, anim);
             D_80115C94 = 1;
         }
-        sub_80016994();
+        SysExeTickUpdateTimers();
         queue = &SfSysMessageQueueNext_;
-        sub_800156DC(&SfSysMessageQueue_, queue);
+        SysCopyMessageQueue(&SfSysMessageQueue_, queue);
         n = queue->count;
         for (i = 0; i < n; i++) {
             table = gDispatchFunctions_;
@@ -531,7 +531,7 @@ void sub_80014FF8(void)
     ShadowProcess_();
     SF_SPAD_STACK_LEAVE();
     SF_SPAD_STACK_ENTER();
-    sub_8001AF64();
+    CameraSaveAndScaleDisplays();
     SF_SPAD_STACK_LEAVE_WAIT();
 }
 #endif

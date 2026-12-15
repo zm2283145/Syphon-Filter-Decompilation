@@ -449,13 +449,13 @@ sint32 sf_BaseextExitCheck(void)
 {
     struct SfBxObjectives { uint8 opaque00[16]; sint32 completed_10; };
     extern struct SfBxObjectives *sf_baseext_gObjectives_8011699C;
-    extern void sf_baseext_sub_80017BB0(void);
+    extern void sf_baseext_LevelReportMissionFailed(void);
 #define SF_BX_DONE(n) (sf_baseext_gObjectives_8011699C != 0 ? (sf_baseext_gObjectives_8011699C->completed_10 & (1 << (n))) : 0)
 
     if (!gMissionFailed && SF_BX_DONE(0) && SF_BX_DONE(1) && SF_BX_DONE(2)) {
         return 1;
     }
-    sf_baseext_sub_80017BB0();
+    sf_baseext_LevelReportMissionFailed();
     return 0;
 #undef SF_BX_DONE
 }
@@ -466,12 +466,12 @@ void sf_BaseextLightTrigger(sint32 id)
     struct SfBxHealth { uint8 opaque00[8]; sint16 health_08; };
     struct SfBxRuntime { uint8 flags_00; uint8 opaque01[23]; struct SfBxHealth *health_18; };
     extern struct SfBxRuntime *sf_baseext_iObjectFindNearbyLight(sint32 id, sint32 cls);
-    extern void sf_baseext_sub_8002C2E8(struct SfBxRuntime *rt, sint32 id, sint32 mode);
+    extern void sf_baseext_ObjectLightSetAlive(struct SfBxRuntime *rt, sint32 id, sint32 mode);
     struct SfBxRuntime *rt;
 
     rt = sf_baseext_iObjectFindNearbyLight(id, 0x6B);
     if (rt != 0 && rt->health_18->health_08 > 0 && (rt->flags_00 & 8)) {
-        sf_baseext_sub_8002C2E8(rt, id, 0);
+        sf_baseext_ObjectLightSetAlive(rt, id, 0);
     }
 }
 
@@ -809,7 +809,7 @@ void sf_BaseextAlarmSwitch(void *object)
     extern void sf_baseext_PathHandleEx(void *object, sint32 a, sint32 b, sint32 c, sint32 d, sint32 e, uint8 *done);
     extern void sf_baseext_SysPlaySong(sint32 a, sint32 b, void *object, sint32 d);
     extern void sf_baseext_StopSong(sint32 a, sint32 b);
-    extern uint8 sf_baseext_sub_8008BEA0(sint16 id);
+    extern uint8 sf_baseext_PickupIsUseMsgActive(sint16 id);
     extern void BaseextAlarmStart(void *gobj);
     struct SfBeSwitch *sw;
     uint8 done;
@@ -822,7 +822,7 @@ void sf_BaseextAlarmSwitch(void *object)
         return;
     }
     sw->flags_00 &= 0xE7;
-    if ((sw->flags_00 & 0x40) && !sf_baseext_sub_8008BEA0(sw->id_02)) {
+    if ((sw->flags_00 & 0x40) && !sf_baseext_PickupIsUseMsgActive(sw->id_02)) {
         sf_baseext_SysPostMessage(0x12, 5, sw->id_02, sw->id_02, 0, 0, 0, 0);
     }
     sf_baseext_StopSong(0, 11);

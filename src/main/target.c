@@ -11,7 +11,7 @@ void TargetAcquireCAS(int16_t id, int32_t message)
     extern char *D_80116314[2];
     extern void TargetAcquire(void *gobj, int32_t mode);
     extern int32_t TextIsStringShowing(uint16_t id);
-    extern uint32_t sub_80086540(uint16_t marker, int32_t ticks);
+    extern uint32_t TextExtendStringExpiry(uint16_t marker, int32_t ticks);
     extern void TextRemoveString(int32_t id);
     extern uint16_t TextStatusMessage(char *text, int32_t mode);
     extern void CASRequestAction(int32_t id, int32_t action);
@@ -32,7 +32,7 @@ void TargetAcquireCAS(int16_t id, int32_t message)
         if (wasTargeting) {
             if (TextIsStringShowing(SfHalf_80115EAA)) {
                 if (gobj->target->id < 0)
-                    sub_80086540(SfHalf_80115EAA, 40);
+                    TextExtendStringExpiry(SfHalf_80115EAA, 40);
                 else
                     TextRemoveString(SfHalf_80115EAA);
             } else if (gobj->target->id < 0) {
@@ -269,7 +269,7 @@ void TargetSetCAS(int16_t id, int32_t action)
 
 
 /* SF1 unit: demo_map_matches part 180 of 270 */
-/* 0x8003320C: TargetAcquire (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Acquire or drop a target for a game object. NPC-controlled objects (state 2) with control flag 0x1000000 take their reference object when it still has health and is either the special object 666 or not of model class 55; otherwise sub_80032340 picks one. Player objects keep, re-validate (sub_80031F2C), pick (mode 0 or no target), cycle (mode 1, sub_800329A4, sets target flag 8) or drop (mode 2) the target. Weapons 18 and 21 (without the flashlight) request CAS action 45; otherwise, unless the CAS flags hold 0x2000000 or the flashlight is on, a valid target requests action 43 and an invalid one clears the target, requests action 45 (except mode 2) and clears the targeting-mode byte. Player objects then update the target camera (sub_80031E7C); any change of target id calls sub_80031918. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8003320C: TargetAcquire (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Acquire or drop a target for a game object. NPC-controlled objects (state 2) with control flag 0x1000000 take their reference object when it still has health and is either the special object 666 or not of model class 55; otherwise TargetPickForGobj picks one. Player objects keep, re-validate (TargetCheckCandidateVisible), pick (mode 0 or no target), cycle (mode 1, TargetPickOrKeepCurrent, sets target flag 8) or drop (mode 2) the target. Weapons 18 and 21 (without the flashlight) request CAS action 45; otherwise, unless the CAS flags hold 0x2000000 or the flashlight is on, a valid target requests action 43 and an invalid one clears the target, requests action 45 (except mode 2) and clears the targeting-mode byte. Player objects then update the target camera (TargetCameraWatchTarget); any change of target id calls TargetResetRecord. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
 void TargetAcquire(void *rtArg, int32_t mode)
 {
@@ -285,12 +285,12 @@ void TargetAcquire(void *rtArg, int32_t mode)
     extern int32_t gCurrentWeapon;
     extern int32_t gPlayerFlashlight;
     extern uint8_t SfByte_80116B7C;
-    extern int32_t taPickTarget(SfTaRt *rt) __asm__("sub_80032340");
-    extern uint8_t taStillValid(SfTaRt *rt, int32_t id, int32_t arg) __asm__("sub_80031F2C");
-    extern int32_t taNextTarget(SfTaRt *rt) __asm__("sub_800329A4");
+    extern int32_t taPickTarget(SfTaRt *rt) __asm__("TargetPickForGobj");
+    extern uint8_t taStillValid(SfTaRt *rt, int32_t id, int32_t arg) __asm__("TargetCheckCandidateVisible");
+    extern int32_t taNextTarget(SfTaRt *rt) __asm__("TargetPickOrKeepCurrent");
     extern void taCasRequest(int32_t id, int32_t action) __asm__("CASRequestAction");
-    extern void taCameraUpdate(void) __asm__("sub_80031E7C");
-    extern void taTargetChanged(SfTaTarget *target) __asm__("sub_80031918");
+    extern void taCameraUpdate(void) __asm__("TargetCameraWatchTarget");
+    extern void taTargetChanged(SfTaTarget *target) __asm__("TargetResetRecord");
 #define rt ((SfTaRt *)rtArg)
     SfTaTarget *target;
     int32_t prev;
@@ -379,7 +379,7 @@ void TargetClear(const SfTargetOwner *owner)
  * FORCED: asm_barrier keeps the object live at entry and separates the shared
  * miss exit. The byte conversion and unused target direction are shaping_local.
  * The retail NPCDoNoDamage stub ignores the supplied ID (dummy_argument). */
-int32_t sub_8003352C(void *object, int32_t input, int32_t unused)
+int32_t TargetResolveShot(void *object, int32_t input, int32_t unused)
 {
     typedef struct SfTsVec { int32_t x, y, z; uint32_t : 32; } SfTsVec;
     typedef struct SfTsFrame { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfTsFrame;
@@ -420,7 +420,7 @@ int32_t sub_8003352C(void *object, int32_t input, int32_t unused)
     extern void sfTsTerrain(int32_t id, int32_t *at, int32_t *normal, int32_t *dir, int32_t fx) __asm__("DamageTerrain");
     extern int32_t sfTsNoDamage(int32_t id) __asm__("NPCDoNoDamage");
     extern int32_t sfTsRand(void) __asm__("rand");
-    extern uint8_t sfTsMissPoint(void *t, int32_t *from, int32_t *to, int32_t *out) __asm__("sub_800340AC");
+    extern uint8_t sfTsMissPoint(void *t, int32_t *from, int32_t *to, int32_t *out) __asm__("TargetPickSurfacePoint");
     SfTsObj *rt = object;
     SfTsVec muzzle;
     SfTsVec me;
@@ -627,9 +627,9 @@ done:
 
 
 /* SF1 unit: demo_map_matches part 166 of 270 */
-/* 0x800340AC: sub_800340AC (prototype counterpart func_80034D24 (target.c), unnamed in both MAPs). Target surface sampler: picks a random polygon from the object's animation polygon list; when an eye point is given, walks the list from there until it finds a sized polygon (data word-aligned, flag byte bit 0x40 clear) facing the eye. For the chosen polygon it returns a random point (vertex 0 plus random 12-bit fractions of each edge toward the other vertices, Y negated) and its Y-negated normal. Returns 1 when a polygon was chosen, else 0. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x800340AC: TargetPickSurfacePoint (prototype counterpart func_80034D24 (target.c), unnamed in both MAPs). Target surface sampler: picks a random polygon from the object's animation polygon list; when an eye point is given, walks the list from there until it finds a sized polygon (data word-aligned, flag byte bit 0x40 clear) facing the eye. For the chosen polygon it returns a random point (vertex 0 plus random 12-bit fractions of each edge toward the other vertices, Y negated) and its Y-negated normal. Returns 1 when a polygon was chosen, else 0. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-uint8_t sub_800340AC(void *objArg, int32_t *eye, int32_t *point, int32_t *normal)
+uint8_t TargetPickSurfacePoint(void *objArg, int32_t *eye, int32_t *point, int32_t *normal)
 {
     typedef struct { int16_t x, y, z, w; } SfTpSVec;
     typedef struct {
@@ -809,8 +809,8 @@ int32_t TargetViewConeCheck(int32_t id, SfFixVector3 *from, SfFixVector3 *dir, i
 
 
 /* SF1 unit: claude_main_r3 part 7 of 35 */
-/* 0x800346D0: sub_800346D0 (retail inventory name). Requests the CAS action of a record (word 4) for the joystick-controlled object when the record count (halfword 20) is positive. Match-main round 3, reconstructed from the US retail executable. */
-void sub_800346D0(uint8_t *action)
+/* 0x800346D0: JoystickRequestBindingAction (retail inventory name). Requests the CAS action of a record (word 4) for the joystick-controlled object when the record count (halfword 20) is positive. Match-main round 3, reconstructed from the US retail executable. */
+void JoystickRequestBindingAction(uint8_t *action)
 {
     typedef struct SfCjObj {
         uint8_t pad00[2];
@@ -839,8 +839,8 @@ void sub_800346D0(uint8_t *action)
 
 
 /* SF1 unit: claude_main_r1 part 10 of 29 */
-/* 0x80034734: sub_80034734 (retail inventory name). Clears joystick bindings 9..15 of one pad in mJoyBtnInfo. Reconstructed from the US retail executable. */
-void sub_80034734(int32_t pad)
+/* 0x80034734: JoystickClearExtraBindings (retail inventory name). Clears joystick bindings 9..15 of one pad in mJoyBtnInfo. Reconstructed from the US retail executable. */
+void JoystickClearExtraBindings(int32_t pad)
 {
     uint32_t i;
     uint8_t *binding;
@@ -857,11 +857,11 @@ void sub_80034734(int32_t pad)
 
 
 /* SF1 unit: claude_main_r3 part 17 of 35 */
-/* 0x8003477C: sub_8003477C (retail inventory name). Loads joystick configuration 0 bindings 0..8 from the default table D_8010BCC0 through gJoyMap, then clears bindings 9..15 with sub_80034734. Match-main round 3, reconstructed from the US retail executable. */
-void sub_8003477C(void)
+/* 0x8003477C: JoystickLoadConfig0Defaults (retail inventory name). Loads joystick configuration 0 bindings 0..8 from the default table D_8010BCC0 through gJoyMap, then clears bindings 9..15 with JoystickClearExtraBindings. Match-main round 3, reconstructed from the US retail executable. */
+void JoystickLoadConfig0Defaults(void)
 {
     extern uint32_t gJoyMap[];
-    extern void sub_80034734(int32_t pad);
+    extern void JoystickClearExtraBindings(int32_t pad);
 #ifdef SF_PS1_MATCHING
     extern SfJoystickBinding sfJbDefaults[] __asm__("D_8010BCC0");
 #else
@@ -871,14 +871,14 @@ void sub_8003477C(void)
 
     for (i = 0; i < 9; i++)
         mJoyBtnInfo[0][i] = sfJbDefaults[gJoyMap[i]];
-    sub_80034734(0);
+    JoystickClearExtraBindings(0);
 }
 
-/* 0x800348D0: sub_800348D0 (retail inventory name). Loads joystick configuration 2 bindings 0..8 from the default table D_8010BD98 through gJoyMap, then clears bindings 9..15. Match-main round 3, reconstructed from the US retail executable. */
-void sub_800348D0(void)
+/* 0x800348D0: JoystickLoadConfig2Defaults (retail inventory name). Loads joystick configuration 2 bindings 0..8 from the default table D_8010BD98 through gJoyMap, then clears bindings 9..15. Match-main round 3, reconstructed from the US retail executable. */
+void JoystickLoadConfig2Defaults(void)
 {
     extern uint32_t gJoyMap[];
-    extern void sub_80034734(int32_t pad);
+    extern void JoystickClearExtraBindings(int32_t pad);
 #ifdef SF_PS1_MATCHING
     extern SfJoystickBinding sfJbDefaults[] __asm__("D_8010BD98");
 #else
@@ -888,14 +888,14 @@ void sub_800348D0(void)
 
     for (i = 0; i < 9; i++)
         mJoyBtnInfo[2][i] = sfJbDefaults[gJoyMap[i]];
-    sub_80034734(2);
+    JoystickClearExtraBindings(2);
 }
 
-/* 0x80034964: sub_80034964 (retail inventory name). Loads joystick configuration 6 bindings 0..8 from the default table D_8010BE70 through gJoyMap, then clears bindings 9..15. Match-main round 3, reconstructed from the US retail executable. */
-void sub_80034964(void)
+/* 0x80034964: JoystickLoadConfig6Defaults (retail inventory name). Loads joystick configuration 6 bindings 0..8 from the default table D_8010BE70 through gJoyMap, then clears bindings 9..15. Match-main round 3, reconstructed from the US retail executable. */
+void JoystickLoadConfig6Defaults(void)
 {
     extern uint32_t gJoyMap[];
-    extern void sub_80034734(int32_t pad);
+    extern void JoystickClearExtraBindings(int32_t pad);
 #ifdef SF_PS1_MATCHING
     extern SfJoystickBinding sfJbDefaults[] __asm__("D_8010BE70");
 #else
@@ -905,13 +905,13 @@ void sub_80034964(void)
 
     for (i = 0; i < 9; i++)
         mJoyBtnInfo[6][i] = sfJbDefaults[gJoyMap[i]];
-    sub_80034734(6);
+    JoystickClearExtraBindings(6);
 }
 
 
 /* SF1 unit: claude_main_r1 part 19 of 29 */
-/* 0x80034810: sub_80034810 (retail inventory name). Copies the 16 default joystick bindings (mJoyBtnInfo configuration 0) to configuration 1. Match-main round 2, reconstructed from the US retail executable. */
-void sub_80034810(void)
+/* 0x80034810: JoystickCopyConfig0To1 (retail inventory name). Copies the 16 default joystick bindings (mJoyBtnInfo configuration 0) to configuration 1. Match-main round 2, reconstructed from the US retail executable. */
+void JoystickCopyConfig0To1(void)
 {
     int32_t i;
 
@@ -919,8 +919,8 @@ void sub_80034810(void)
         mJoyBtnInfo[1][i] = mJoyBtnInfo[0][i];
 }
 
-/* 0x80034870: sub_80034870 (retail inventory name). Copies the 16 default joystick bindings (mJoyBtnInfo configuration 0) to configuration 3. Match-main round 2, reconstructed from the US retail executable. */
-void sub_80034870(void)
+/* 0x80034870: JoystickCopyConfig0To3 (retail inventory name). Copies the 16 default joystick bindings (mJoyBtnInfo configuration 0) to configuration 3. Match-main round 2, reconstructed from the US retail executable. */
+void JoystickCopyConfig0To3(void)
 {
     int32_t i;
 
@@ -928,8 +928,8 @@ void sub_80034870(void)
         mJoyBtnInfo[3][i] = mJoyBtnInfo[0][i];
 }
 
-/* 0x800349F8: sub_800349F8 (retail inventory name). Copies the 16 default joystick bindings (mJoyBtnInfo configuration 0) to configuration 7. Match-main round 2, reconstructed from the US retail executable. */
-void sub_800349F8(void)
+/* 0x800349F8: JoystickCopyConfig0To7 (retail inventory name). Copies the 16 default joystick bindings (mJoyBtnInfo configuration 0) to configuration 7. Match-main round 2, reconstructed from the US retail executable. */
+void JoystickCopyConfig0To7(void)
 {
     int32_t i;
 

@@ -114,7 +114,7 @@ sint32 sub_8006E150(sint32 a1, uint32 a2)
 
 // FUNCTION_MARKER 0x80030DA8u 0x80030da8
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80030DA8(sint32 a1)
+sint32 TargetUpdateLinkRange(sint32 a1)
 {
     uint32 actor = (uint32)a1;
     uint32 control, target, state;
@@ -212,7 +212,7 @@ sint32 sub_80019768(sint32 a1, uint32 a2, sint32 a3, uint32 a4)
     switch (a3)
     {
         case 0:
-            sub_8001987C(a1, a2, 0, a4);
+            CameraSaveRestoreWord(a1, a2, 0, a4);
             return 1;
         case 1:
             v5 = native_a2 + 1;
@@ -227,7 +227,7 @@ sint32 sub_80019768(sint32 a1, uint32 a2, sint32 a3, uint32 a4)
             v5 = native_a2 + 25;
             goto LABEL_19;
         case 9:
-            sub_8001987C(a1, a2 + 132u, 1, a4);
+            CameraSaveRestoreWord(a1, a2 + 132u, 1, a4);
             return 1;
         default:
             if (*native_a2 == *native_a4)
@@ -256,7 +256,7 @@ sint32 sub_80019768(sint32 a1, uint32 a2, sint32 a3, uint32 a4)
                     return 0;
             }
         LABEL_19:
-            sub_800198CC(a1, sf_draft_guest_address(v5), 0, a4);
+            CameraSaveRestoreVector(a1, sf_draft_guest_address(v5), 0, a4);
             result = 1;
             break;
     }
@@ -452,7 +452,7 @@ sint32 sub_8001B120(uint32 a1)
 
 // FUNCTION_MARKER 0x800E0E88u 0x800e0e88
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-/* sf_sub_8001C838 moved to recovered/camera.c; original name unavailable. */
+/* sf_GameCameraRequestJoystickMode moved to recovered/camera.c; original name unavailable. */
 // FUNCTION_MARKER 0x800E0A8Cu 0x800e0a8c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
 // FUNCTION_MARKER 0x80057DD4u 0x80057dd4
@@ -518,7 +518,7 @@ LABEL_7:
 
 // FUNCTION_MARKER 0x80088154u 0x80088154
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80088154(sint32 a1)
+sint32 FriendlyGobjQueryHotBoxes(sint32 a1)
 {
     FUNCTION_MARKER(0x80088154u, "SCUS_942.40");
     uint32 body = r_u32((uint32)a1 + 12u);
@@ -548,7 +548,7 @@ sint32 sub_80088154(sint32 a1)
     query[43] = position[3];
     query[44] = (uint32)a1;
     query[45] = 2560;
-    sub_80075B08(sf_draft_guest_address(query));
+    CobjLoop(sf_draft_guest_address(query));
     return 0;
 }
 

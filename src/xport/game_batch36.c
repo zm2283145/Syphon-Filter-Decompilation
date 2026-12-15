@@ -53,7 +53,7 @@ sint32 sub_8008B164(sint32 a1, sint32 a2, sint8 a3)
             v6 = 3;
             break;
     }
-    sub_8008AD30(a1, v4);
+    FriendlyGobjPrepareEdgeGroup(a1, v4);
     v8 = *SF_DRAFT_PTR(_DWORD, (a1 + 12));
     if ((*SF_DRAFT_PTR(_DWORD, (v8 + 404)) & (1 << v4)) == 0 || !a1)
         return 0;
@@ -328,7 +328,7 @@ sint32 sub_800498B4(void)
     {
         body = r_u32(node + 12u);
         if ((uint32)r_u8(node + 34u) - 1u < 2u)
-            result = sub_80048B0C(node);
+            result = MovementUpdateBodyHeights(node);
         else
         {
             result = 3;
@@ -389,7 +389,7 @@ sint32 sub_800498B4(void)
 
 // FUNCTION_MARKER 0x8003BE84u 0x8003be84
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_8003BE84(sint32 a1, sint32 a2)
+sint32 InterfaceUpdateRadarBlipColor(sint32 a1, sint32 a2)
 {
     uint32 packet = 0x8011B904u + 36u * (uint32)a1;
     uint32 colour, previous, component, old_component, index, weight, result, sum;
@@ -474,7 +474,7 @@ uint32 sub_800C6298(sint32 event)
                 {
                     sf_CdControlF(9, 0u);
                     w_u32(SF_DRAFT_GP + 1988u, 0u);
-                    return sub_800C6264();
+                    return ResetXARequestQueue();
                 }
                 cue = r_u32(SF_DRAFT_GP + 3080u);
                 w_u32(SF_DRAFT_GP + 3092u, 64u);
@@ -527,7 +527,7 @@ uint32 sub_800C6298(sint32 event)
         {
             sf_CdControlF(9, 0u);
             w_u32(SF_DRAFT_GP + 1988u, 0u);
-            result = sub_800C6264();
+            result = ResetXARequestQueue();
             w_u16(SF_DRAFT_GP + 2000u, 0u);
         }
     }
@@ -868,7 +868,7 @@ LABEL_20:
 
 // FUNCTION_MARKER 0x800C0A78u 0x800c0a78
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-void sub_800C0A78(sint32 a1)
+void PauseMusicUnderscore(sint32 a1)
 {
     FUNCTION_MARKER(0x800C0A78u, "SCUS_942.40");
     int v1 = SF_DRAFT_GP;
@@ -1007,7 +1007,7 @@ sint32 sub_80045138(void)
             v10 = v18 ? (uint8)SF_DRAFT_PTR(uint8, 0x8010C38Fu)[32 * v18] : 0;
             if (v18 != 15)
             {
-                sub_8008CC68(0xFFFFFFFFu, v17, v18, v10, 0);
+                PickupObjectSet(0xFFFFFFFFu, v17, v18, v10, 0);
                 if ((uint8)sub_8008CF8C(0))
                 {
                     v11 = SF_DRAFT_PTR(int, SF_ADDR_gCamera);
@@ -1055,7 +1055,7 @@ uint32 sub_8001629C(void)
         sub_80016094();
     if ((*SF_DRAFT_PTR(uint8, 0x8013D558u)))
     {
-        sub_800CA618();
+        EGSDisplayResetBuffers();
         if (*SF_DRAFT_PTR(_DWORD, (v2 + 16)) == 4)
             goto LABEL_13;
         if ((*SF_DRAFT_PTR(uint8, 0x8013D549u)) != 33)
@@ -1066,7 +1066,7 @@ uint32 sub_8001629C(void)
                 if (SF_DRAFT_PTR(uint8, 0x80127CA8u)[v4])
                     sf_StreamVramPage(v4, 0);
             }
-            sub_80082724();
+            StreamSynchronous();
         }
     }
     if (*SF_DRAFT_PTR(_DWORD, (v2 + 16)) != 4)
@@ -1075,7 +1075,7 @@ uint32 sub_8001629C(void)
         sf_DrawSync(0);
         sub_800CA718();
         sf_DrawSync(0);
-        sub_800CA780(-1, 7, 0x8001625Cu);
+        EGSDisplayFadeStart(-1, 7, 0x8001625Cu);
     }
 LABEL_13:
     (*SF_DRAFT_PTR(uint8, 0x8013D558u)) = 0;
@@ -1087,7 +1087,7 @@ LABEL_13:
             sub_80015364((*SF_DRAFT_PTR(uint8, 0x8013D549u)), 3u, (*SF_DRAFT_PTR(uint32, 0x8013D54Cu)), (*SF_DRAFT_PTR(uint32, 0x8013D550u)), 0, 0, 0, 0);
     }
     sub_8006B824(2, v0);
-    sub_800CA618();
+    EGSDisplayResetBuffers();
     result = r_u32(v5 + 24);
     if (result)
     {
@@ -1099,7 +1099,7 @@ LABEL_13:
 
 // FUNCTION_MARKER 0x80035D58u 0x80035d58
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80035D58(uint32 a1)
+sint32 JoystickUpdateInputState(uint32 a1)
 {
     _DWORD *native_a1 = SF_DRAFT_PTR(_DWORD, a1);
     FUNCTION_MARKER(0x80035D58u, "SCUS_942.40");

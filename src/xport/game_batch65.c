@@ -76,7 +76,7 @@ sint32 sub_80149CF4(void)
                         (*SF_DRAFT_PTR(uint8, 0x80116AF0u)) = 1;
                         sub_800D85BC(4, 0, 0);
                         v4 = *SF_DRAFT_PTR(_DWORD, (4 * (*SF_DRAFT_PTR(uint32, 0x80116B8Cu))++ - 2146345420));
-                        sub_80014D24(v4);
+                        SysChangeLevel(v4);
                         result = 2;
                         if ((*SF_DRAFT_PTR(uint32, 0x80116B8Cu)) == 2)
                             (*SF_DRAFT_PTR(uint32, 0x80116B8Cu)) = 0;
@@ -84,7 +84,7 @@ sint32 sub_80149CF4(void)
                 }
                 else if ((*SF_DRAFT_PTR(uint32, 0x8014A8B0u)) == 8)
                 {
-                    result = sub_80014D24(0);
+                    result = SysChangeLevel(0);
                     (*SF_DRAFT_PTR(uint32, 0x801163B4u)) = 0;
                 }
             }

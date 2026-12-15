@@ -13,7 +13,7 @@ void sf_TitleShutdown(void)
 {
     sf_sub_801486A8();
     sf_SysStatePop();
-    sf_sub_800CA750();
+    sf_EGSDisplayFadeClear();
 }
 
 void sf_TitleEnterMode8(sint32 enable)

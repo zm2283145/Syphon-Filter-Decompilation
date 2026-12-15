@@ -1,13 +1,13 @@
 #include "symbol_addresses.h"
 #include "game_draft.h"
 /* TODO Resolve exact missing SDK declarations and adapters */
-extern uint32 sub_800404D0();
-extern uint32 sub_80040548();
-extern sint32 sub_800454C4(uint32 index);
+extern uint32 InterfaceDestroyWeaponStrip();
+extern uint32 InterfaceScrollWeaponStrip();
+extern sint32 WeaponIsFull(uint32 index);
 extern sint32 sf_StringTakeAmmoMsg(uint32 output, sint16 count, sint16 item, uint8 flag, uint8 flag2);
 extern uint32 sub_8008B7C8();
 extern uint32 sf_StringUndamagedFlakJacket();
-extern uint32 sub_8008CB5C();
+extern uint32 PickUpInventory();
 
 /* TODO Integrate guest pointer and missing SDK adapters before use */
 
@@ -102,7 +102,7 @@ sint32 sub_8008CF8C(sint8 a1)
                 }
                 if ((v16[v17 >> 5] & (1 << (v17 & 0x1F))) != 0)
                 {
-                    if (sub_800454C4(v15))
+                    if (WeaponIsFull(v15))
                     {
                         sub_8008B7C8(sf_draft_guest_address(v30), SF_DRAFT_PTR(uint16, 0x8010C39Cu)[16 * v14], (unsigned int)(v15 - 19) >= 2, (unsigned int)(v15 - 6) >= 2);
                     }
@@ -122,7 +122,7 @@ sint32 sub_8008CF8C(sint8 a1)
                     if (v15 == 18)
                         sub_8006C620(130, 0, 1);
                 }
-                sub_8008CD00(sf_draft_guest_address(v30), v14);
+                PickupShowStatusMsg(sf_draft_guest_address(v30), v14);
             }
             v20 = (uint8)SF_DRAFT_PTR(uint8, 0x8012173Au)[v7 * 2];
             if (SF_DRAFT_PTR(uint8, 0x8012173Au)[v7 * 2])
@@ -150,7 +150,7 @@ sint32 sub_8008CF8C(sint8 a1)
                             *SF_DRAFT_PTR(_WORD, (*SF_DRAFT_PTR(_DWORD, ((*SF_DRAFT_PTR(uint32, SF_ADDR_gObjPlayer)) + 24)) + 6)) = 600;
                         }
                     }
-                    sub_8008CD00(sf_draft_guest_address((char *)v29), 26);
+                    PickupShowStatusMsg(sf_draft_guest_address((char *)v29), 26);
                 }
                 else if (v20 == 2)
                 {
@@ -176,7 +176,7 @@ sint32 sub_8008CF8C(sint8 a1)
                 {
                     v25 = *v6;
                     if (v25 != -1)
-                        sub_8008CB5C(v25);
+                        PickUpInventory(v25);
                 }
                 v33 = 1;
                 if (!v13)
@@ -185,7 +185,7 @@ sint32 sub_8008CF8C(sint8 a1)
                 v24 = v13;
             }
             if (v24)
-                sub_8008BFEC(v5);
+                PickupDeletePendingSlot(v5);
         LABEL_59:
             v6 -= 4;
             --v5;
@@ -720,7 +720,7 @@ sint32 sub_800405F4(unsigned __int8 a1, sint32 a2)
         if (v15 <= 0)
             goto LABEL_38;
         v34 = (uint8)SF_DRAFT_PTR(uint8, 0x8010C3ACu)[32 * (*SF_DRAFT_PTR(uint32, SF_ADDR_gCurrentWeapon)) - 32];
-        sub_800404D0();
+        InterfaceDestroyWeaponStrip();
         sf_EGSDisplayDeletePoly(*SF_DRAFT_PTR(_DWORD, (v35 + 3376)), (*SF_DRAFT_PTR(uint32, 0x8011C878u)));
         sf_EGSDisplayDeletePoly(*SF_DRAFT_PTR(_DWORD, (v36 + 3376)), (*SF_DRAFT_PTR(uint32, 0x8011C89Cu)));
         sf_EGSDisplayDeletePoly(*SF_DRAFT_PTR(_DWORD, (v37 + 3376)), (*SF_DRAFT_PTR(uint32, 0x8011C8C0u)));
@@ -743,7 +743,7 @@ sint32 sub_800405F4(unsigned __int8 a1, sint32 a2)
         sf_EGSDisplayAddPoly(*SF_DRAFT_PTR(_DWORD, (v20 + 3376)), (*SF_DRAFT_PTR(uint32, 0x8011C8D8u)));
         v21 = (*SF_DRAFT_PTR(uint32, SF_ADDR_gCurrentWeapon));
         sf_SpriteHideMulti(*SF_DRAFT_PTR(_DWORD, (v22 + 3376)), (int)SF_DRAFT_PTR(uint32, 0x8011B38Cu)[3 * (uint8)SF_DRAFT_PTR(uint8, 0x8010C38Cu)[32 * (*SF_DRAFT_PTR(uint32, SF_ADDR_gCurrentWeapon))]]);
-        sf_sub_80040328(v21);
+        sf_InterfaceBuildWeaponStrip(v21);
         v24 = sub_80086EA0(*SF_DRAFT_PTR(uint16, (v23 + 696)), (*SF_DRAFT_PTR(uint8, 0x80115F7Cu)));
         *SF_DRAFT_PTR(_WORD, (v2 + 696)) = v24;
     }
@@ -780,7 +780,7 @@ sint32 sub_800405F4(unsigned __int8 a1, sint32 a2)
     if (a2)
     {
         v33 = a2;
-        sub_80040548((*SF_DRAFT_PTR(uint32, SF_ADDR_gCurrentWeapon)), a2);
+        InterfaceScrollWeaponStrip((*SF_DRAFT_PTR(uint32, SF_ADDR_gCurrentWeapon)), a2);
         if (a2 > 0)
         {
             do

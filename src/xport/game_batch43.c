@@ -3,7 +3,7 @@
 
 /* TODO Resolve external dependency signatures */
 
-uint32 sub_80034810(void)
+uint32 JoystickCopyConfig0To1(void)
 {
     FUNCTION_MARKER(0x80034810u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */

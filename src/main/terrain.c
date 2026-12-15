@@ -195,7 +195,7 @@ int32_t FindSectorInNewMap(int16_t sector, uint8_t * map, uint8_t flag)
 #pragma warning(disable: 4210) /* block-scope declarations */
 #endif
 
-/* 0x80080930: TerrainUpdateActivation (prototype SIPHON.MAP 0x80080130, 3848 B there). Per frame: picks the player's sector (forced: the camera sector after clearing the face-collision counts; otherwise the sector with the most collision faces, with the runner-up taken when the player stands in its model box), deactivates the old neighbourhood (FindSectorInNewMap) and activates the new one, then walks the neighbour list activating/deactivating objects by fuzzy distance (every other object on alternate frames, remembering the sector anim on each object anim), faces billboard objects (flags 8/0x20) to the camera, and finally services the SH request list (add/delete display anims with the 6/5 messages and NPCActivationOK). Retail differences from the prototype: no sniper camera, no CheckStreamRequests, the object-anim sector store, the id range checks in the request loop, sub_80082724 when forced. Written from the reconstruction's terrain.c version with the SF3 port as reference; the neighbour walk is a for(;;) loop and the neighbour/activation sector anims are separate block locals (both visible in the retail register allocation). The never-set reset flag test is real retail code (move $2,$0; bnez). Clean C; block-scope struct types over the header globals (existing __asm__ view convention). PS1-only. */
+/* 0x80080930: TerrainUpdateActivation (prototype SIPHON.MAP 0x80080130, 3848 B there). Per frame: picks the player's sector (forced: the camera sector after clearing the face-collision counts; otherwise the sector with the most collision faces, with the runner-up taken when the player stands in its model box), deactivates the old neighbourhood (FindSectorInNewMap) and activates the new one, then walks the neighbour list activating/deactivating objects by fuzzy distance (every other object on alternate frames, remembering the sector anim on each object anim), faces billboard objects (flags 8/0x20) to the camera, and finally services the SH request list (add/delete display anims with the 6/5 messages and NPCActivationOK). Retail differences from the prototype: no sniper camera, no CheckStreamRequests, the object-anim sector store, the id range checks in the request loop, StreamSynchronous when forced. Written from the reconstruction's terrain.c version with the SF3 port as reference; the neighbour walk is a for(;;) loop and the neighbour/activation sector anims are separate block locals (both visible in the retail register allocation). The never-set reset flag test is real retail code (move $2,$0; bnez). Clean C; block-scope struct types over the header globals (existing __asm__ view convention). PS1-only. */
 #ifdef SF_PS1_MATCHING
 void TerrainUpdateActivation(uint8_t force)
 {
@@ -291,7 +291,7 @@ void TerrainUpdateActivation(uint8_t force)
     extern void SHReq(int32_t id, uint8_t active);
     extern int32_t GameSysFuzzyDistPt2Pt(TuVec *a, TuVec *b);
     extern int32_t NPCActivationOK(int32_t id);
-    extern void sub_80082724(void);
+    extern void StreamSynchronous(void);
 #define TU_FRAME(rt) ((rt)->anim->frame)
 #define TU_CAM_FRAME ((*tuCamera_)->frame)
 #define TU_IN_BOX(model, x, z) ((x) >= (model)->box[0] && (x) < (model)->box[4] && (z) >= (model)->box[2] && (z) < (model)->box[6])
@@ -599,7 +599,7 @@ void TerrainUpdateActivation(uint8_t force)
     }
     gSHCount = 0;
     if (SfByte_80116088) {
-        sub_80082724();
+        StreamSynchronous();
         SfByte_80116088 = 0;
     }
 #undef TU_FRAME
@@ -949,22 +949,22 @@ void SfTerrainZoomToSector(int32_t sector)
     extern uint16_t SfStreamFlags;
     extern const char SfTerrainSourceFile[];
     extern void SniperSetMode(int32_t mode);
-    extern void sub_80075E80(void);
+    extern void CobjHotboxSweepGabeSector(void);
     extern void DeactivateCurrentTerrain(void);
     extern void TerrainUpdateActivation(uint8_t flag);
-    extern void sub_80082724(void);
+    extern void StreamSynchronous(void);
     extern void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
     if (sector >= *(int32_t *)(gLevData + 136))
         EGSDebugAssert(1, 0, SfTerrainSourceFile, 1213);
     SniperSetMode(0);
     SfStreamFlags &= ~1;
     if (gGabeSector != sector) {
-        sub_80075E80();
+        CobjHotboxSweepGabeSector();
         DeactivateCurrentTerrain();
         gGabeSector = (int16_t)sector;
         TerrainUpdateActivation(1);
     }
-    sub_80082724();
+    StreamSynchronous();
 }
 
 /* TerrainZoom: retail 0x80082178, 92 bytes; prototype 0x80081A18 (SIPHON.MAP). */

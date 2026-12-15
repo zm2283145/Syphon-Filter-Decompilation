@@ -193,7 +193,7 @@ int32_t EGSGeometryINT_GetDistancePoint2Line(int32_t *point, int32_t *line, int3
 /* 0x800E06B8 */
 int32_t EGSGeometry_GetOrientationPoint2Plane(int32_t *point, int32_t *plane, int32_t *side)
 {
-    extern void sub_800D9C90(int32_t *in, int32_t *out);
+    extern void EGSMathFIX_VectorScaleForMultiplication(int32_t *in, int32_t *out);
     int32_t delta[4];
     int32_t normal[4];
     int32_t scaled[4];
@@ -203,8 +203,8 @@ int32_t EGSGeometry_GetOrientationPoint2Plane(int32_t *point, int32_t *plane, in
     delta[0] = point[0] - plane[0];
     delta[1] = point[1] - plane[1];
     delta[2] = point[2] - plane[2];
-    sub_800D9C90(delta, scaled);
-    sub_800D9C90(plane + 4, normal);
+    EGSMathFIX_VectorScaleForMultiplication(delta, scaled);
+    EGSMathFIX_VectorScaleForMultiplication(plane + 4, normal);
     dot = EGSMathFIXMul(scaled[0], normal[0]) + EGSMathFIXMul(scaled[1], normal[1]) + EGSMathFIXMul(scaled[2], normal[2]);
     *side = dot;
     if (dot != 0) {
@@ -240,7 +240,7 @@ int32_t EGSGeometryFIX_VectorReflect(int32_t *vector, void *plane_normal, int32_
 /* 0x800E1D6C */
 int32_t EGSGeometry_FaceGetNonUnitNormal(SfNormalFace *normal_face)
 {
-    extern void sub_800D9C90(int32_t *in, int32_t *out);
+    extern void EGSMathFIX_VectorScaleForMultiplication(int32_t *in, int32_t *out);
     extern void OuterProduct12(void *a, void *b, void *c);
     uint8_t *face = (uint8_t *)normal_face;
     int32_t *v0 = (int32_t *)(face + 4);
@@ -259,8 +259,8 @@ int32_t EGSGeometry_FaceGetNonUnitNormal(SfNormalFace *normal_face)
         edge_b[0] = v0[0] - v1[0];
         edge_b[1] = v0[1] - v1[1];
         edge_b[2] = v0[2] - v1[2];
-        sub_800D9C90(edge_a, scaled_a);
-        sub_800D9C90(edge_b, scaled_b);
+        EGSMathFIX_VectorScaleForMultiplication(edge_a, scaled_a);
+        EGSMathFIX_VectorScaleForMultiplication(edge_b, scaled_b);
         OuterProduct12(scaled_a, scaled_b, face + 0x44);
         face[0x54] = 0;
         result = 0;
@@ -872,9 +872,9 @@ int32_t EGSGeometry_AngleInterpolate(int32_t from, int32_t to, int32_t step, uin
 
 
 /* SF1 unit: demo_map_matches part 96 of 270 */
-/* 0x800E154C: sub_800E154C (authored name; counterpart unnamed in both MAPs). Splits a 3-vector into its component along a unit vector (the FIX dot product times the unit vector, via sfVectorDotFIX and EGSMathFIXMul) and the remaining component across it; returns 0. Reconstructed from the US retail executable. */
+/* 0x800E154C: EGSGeometryFIX_VectorSplitAlongAxis (authored name; counterpart unnamed in both MAPs). Splits a 3-vector into its component along a unit vector (the FIX dot product times the unit vector, via sfVectorDotFIX and EGSMathFIXMul) and the remaining component across it; returns 0. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_800E154C(int32_t *vector, SfFixVector3 *unit, SfFixVector3 *along, SfFixVector3 *across)
+int32_t EGSGeometryFIX_VectorSplitAlongAxis(int32_t *vector, SfFixVector3 *unit, SfFixVector3 *along, SfFixVector3 *across)
 {
     int32_t dot;
 
@@ -934,9 +934,9 @@ int32_t EGSGeometryFIX_VectorProjectOnPlaneAlongY(int32_t *point, int32_t *norma
 
 
 /* SF1 unit: demo_map_matches part 114 of 270 */
-/* 0x800E19F0: sub_800E19F0 (prototype and demo SIPHON.MAP name EGSGeometry_VectorAlignAlongPlane (prototype 0x800DB578, demo 0x800E0D10); kept as sub_800E19F0 because existing callers bind it under this name). Aligns a vector along a plane: removes the component along the unit normal (FIX dot product via sfVectorDotFIX), returns 1 with a zero output when nothing remains, otherwise normalises the remainder (GTEMath_VectorNormal) and rescales it to the input's length (EGSMath_VectorModulus); returns 0. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x800E19F0: EGSGeometry_VectorAlignAlongPlane (prototype and demo SIPHON.MAP name EGSGeometry_VectorAlignAlongPlane (prototype 0x800DB578, demo 0x800E0D10); kept as EGSGeometry_VectorAlignAlongPlane because existing callers bind it under this name). Aligns a vector along a plane: removes the component along the unit normal (FIX dot product via sfVectorDotFIX), returns 1 with a zero output when nothing remains, otherwise normalises the remainder (GTEMath_VectorNormal) and rescales it to the input's length (EGSMath_VectorModulus); returns 0. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_800E19F0(int32_t *vector, SfFixVector3 *normal, int32_t *output)
+int32_t EGSGeometry_VectorAlignAlongPlane(int32_t *vector, SfFixVector3 *normal, int32_t *output)
 {
     int32_t d[4];
     int32_t proj[4];
@@ -968,9 +968,9 @@ int32_t sub_800E19F0(int32_t *vector, SfFixVector3 *normal, int32_t *output)
 
 
 /* SF1 unit: claude_main_r5 part 3 of 17 */
-/* 0x800E1B60: sub_800E1B60 (prototype MAP name EGSGeometryFIX_PlaneGetUnitUphillGradient, paired by opcode shape; UnfilteredSyphon egsgeom.c). Unit uphill gradient of a plane from its unit normal: y = sqrt(1 - ny*ny), x and z = -n.x*ny / y and -n.z*ny / y (zero when y is 0). EGSMathFIX_ValueMultiply is the prototype's product-into-local helper, written as a local macro. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+/* 0x800E1B60: EGSGeometryFIX_PlaneGetUnitUphillGradient (prototype MAP name EGSGeometryFIX_PlaneGetUnitUphillGradient, paired by opcode shape; UnfilteredSyphon egsgeom.c). Unit uphill gradient of a plane from its unit normal: y = sqrt(1 - ny*ny), x and z = -n.x*ny / y and -n.z*ny / y (zero when y is 0). EGSMathFIX_ValueMultiply is the prototype's product-into-local helper, written as a local macro. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_800E1B60(int32_t *normal, int32_t *out)
+int32_t EGSGeometryFIX_PlaneGetUnitUphillGradient(int32_t *normal, int32_t *out)
 {
     extern int32_t EGSMathFIXDiv(int32_t a, int32_t b);
 #define EGSMathFIX_ValueMultiply(a, b, r) (*(r) = EGSMathFIXMul((a), (b)))
@@ -1001,9 +1001,9 @@ int32_t sub_800E1B60(int32_t *normal, int32_t *out)
    its MrSapps/UnfilteredSyphon prototype counterpart where one exists. */
 #include "sf/recovered.h"
 
-/* 0x800E1C18: sub_800E1C18 (prototype SIPHON.MAP name EGSGeometryINT_PlaneGetY; UnfilteredSyphon egsgeom.c). Height of the plane given by an origin and two edge vectors at the XZ position of a point (Cramer's rule): det = ax*bz - az*bx; returns 7 and the point's own y when det is 0, else y = oy + (ay*u + by*v) / det and returns 0. Plain C, the prototype body as written, with the vectors typed as SfFixVector3 (x, y, z). --expand-div for the checked division. Previously HELD (2026-12-06) as a sealed closure, not for any steering construct. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/egsgeom.c, used with the author's permission) as orientation. PS1-only. */
+/* 0x800E1C18: EGSGeometryINT_PlaneGetY (prototype SIPHON.MAP name EGSGeometryINT_PlaneGetY; UnfilteredSyphon egsgeom.c). Height of the plane given by an origin and two edge vectors at the XZ position of a point (Cramer's rule): det = ax*bz - az*bx; returns 7 and the point's own y when det is 0, else y = oy + (ay*u + by*v) / det and returns 0. Plain C, the prototype body as written, with the vectors typed as SfFixVector3 (x, y, z). --expand-div for the checked division. Previously HELD (2026-12-06) as a sealed closure, not for any steering construct. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/egsgeom.c, used with the author's permission) as orientation. PS1-only. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_800E1C18(SfFixVector3 *origin, SfFixVector3 *e0, SfFixVector3 *e1, SfFixVector3 *p, int32_t *y)
+int32_t EGSGeometryINT_PlaneGetY(SfFixVector3 *origin, SfFixVector3 *e0, SfFixVector3 *e1, SfFixVector3 *p, int32_t *y)
 {
     int32_t ox = origin->x, oy = origin->y, oz = origin->z;
     int32_t ax = e0->x, ay = e0->y, az = e0->z;

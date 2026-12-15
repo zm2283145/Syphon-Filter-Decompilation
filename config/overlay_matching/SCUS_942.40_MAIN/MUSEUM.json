@@ -4,7 +4,7 @@
   "file_sha256": "48d19d4878481d58a42dd2b5cf5713596375aa1d7b5f656862b7015ec17bb3e0",
   "load_address": "0x80146630",
   "header": "include/sf/overlay_museum.h",
-  "header_sha256": "4c84dd94245698c4c69606a7ccecd46c5e03b50695e089d090c56fe57e425f6d",
+  "header_sha256": "95ba14b0981d3ecbe5cb547f7f1b7c1db4fbb4bdf0569e87dfa818c3a0dcee54",
   "functions": [
     {
       "name": "MuseumReleaseMoverAndClearCallbacks",
@@ -291,9 +291,9 @@
       "size": 56,
       "target_sha256": "00737b5c0bd0b6e4bc7e85354e3f345ddf1e799d8479a9c3dbc754fbde0367ce",
       "native_source": "src/overlays/museum.c",
-      "native_body_sha256": "814f773a71ba3555271355ee0cdf04da4c606ad8a0b7390080c3cbc94b12c569",
+      "native_body_sha256": "1df8089ec1bab8093fa896668539bdbb5fd10b31f368f377135646fe731f867b",
       "guest_source": "src/xport/overlays/museum/leaves.c",
-      "guest_body_sha256": "6273a23ec9d12b3b6931bda3c82f214618886754bde8f6d10631c145eafbda7f",
+      "guest_body_sha256": "19fcb78cba7e7dcc0f97d64ea4dbc58dda6dd13c50b680c723c44be05db983bd",
       "compiler": "gcc-2.7.2-cdk",
       "compiler_extra_flags": [],
       "assembler_flags": [],
@@ -307,11 +307,11 @@
       ],
       "external_functions": [
         {
-          "name": "sub_80017BB0",
+          "name": "LevelReportMissionFailed",
           "address": "0x80017bb0"
         },
         {
-          "name": "sf_sub_80017BB0",
+          "name": "sf_LevelReportMissionFailed",
           "address": "0x80017bb0"
         }
       ]
@@ -476,9 +476,9 @@
       "size": 208,
       "target_sha256": "e0d16333f33837ed0345567153cce3525ea0128ee7ea3bb8f0b28f91efb741e1",
       "native_source": "src/overlays/museum.c",
-      "native_body_sha256": "1c5022bfab8b25d280b7fd8a22d63f8b3801d931dbc3cfe890132eb3cf749ac7",
+      "native_body_sha256": "b4547ef7b24ad8f587d81bd9fe97bbd60c1e301119e4f32a8581f2ccd3f476ba",
       "guest_source": "src/xport/overlays/museum/counterparts.c",
-      "guest_body_sha256": "068b1ba6b4d494b3f0f4d1981e268ee6799b388e77ce0fb1a46fa81184ecc260",
+      "guest_body_sha256": "b376570a6faf171c073730509ad8226b9ad4f80638564ad89854a2b2144e986d",
       "compiler": "gcc-2.7.2-psx",
       "compiler_extra_flags": [],
       "assembler_flags": [],
@@ -524,7 +524,7 @@
           "address": "0x8006c620"
         },
         {
-          "name": "sf_museum_sub_80017ED8",
+          "name": "sf_museum_LevelObjectiveAdd",
           "address": "0x80017ed8"
         },
         {
@@ -654,9 +654,9 @@
       "size": 324,
       "target_sha256": "18692e26f26200f04b36117c10fd0435c54e8bc75913d6be3f7313b170c08ead",
       "native_source": "src/overlays/museum.c",
-      "native_body_sha256": "55090258356c5511c1b9f27f27934f29a060038c0265de0083840222023f380b",
+      "native_body_sha256": "78d71ce1653fff3569859145fee3990d33548ae0a8460b75cda52395fa482b77",
       "guest_source": "src/xport/overlays/museum/counterparts.c",
-      "guest_body_sha256": "bfaa8837e1fa2c8bd6da2032efe47e5e0f53bdbcf04682a4ed65e3302a5e5598",
+      "guest_body_sha256": "4919528cfb806b7e5f6792ddfc482642fd0216fda5a25d4c6695d6c695e4b79e",
       "compiler": "gcc-2.7.2-psx",
       "compiler_extra_flags": [],
       "assembler_flags": [],
@@ -720,7 +720,7 @@
           "address": "0x8008bbcc"
         },
         {
-          "name": "sf_museum_sub_80017ED8",
+          "name": "sf_museum_LevelObjectiveAdd",
           "address": "0x80017ed8"
         },
         {

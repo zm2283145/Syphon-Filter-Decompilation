@@ -1,7 +1,7 @@
 #include "symbol_addresses.h"
 #include "game_draft.h"
 
-sint32 sub_8001A0A4(sint32 a1)
+sint32 CameraMoveStepSpring(sint32 a1)
 {
     FUNCTION_MARKER(0x8001A0A4u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -97,7 +97,7 @@ sint32 sub_8001A0A4(sint32 a1)
                 (*SF_DRAFT_PTR(uint32, 0x8011842Cu)) = *SF_DRAFT_PTR(_DWORD, (a1 + 220));
                 (*SF_DRAFT_PTR(uint32, 0x80118430u)) = *SF_DRAFT_PTR(_DWORD, (a1 + 236));
                 (*SF_DRAFT_PTR(uint32, 0x80118434u)) = *SF_DRAFT_PTR(_DWORD, (a1 + 252));
-                sub_8001A924(sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x801183CCu))));
+                CameraSpringStepXZ(sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x801183CCu))));
                 v38 = (*SF_DRAFT_PTR(uint32, 0x801183D0u));
                 v39 = (*SF_DRAFT_PTR(uint32, 0x801183D4u));
                 v40 = (*SF_DRAFT_PTR(uint32, 0x801183D8u));
@@ -126,7 +126,7 @@ sint32 sub_8001A0A4(sint32 a1)
                 (*SF_DRAFT_PTR(uint32, 0x801183C0u)) = *SF_DRAFT_PTR(_DWORD, (a1 + 224));
                 (*SF_DRAFT_PTR(uint32, 0x801183C4u)) = *SF_DRAFT_PTR(_DWORD, (a1 + 240));
                 (*SF_DRAFT_PTR(uint32, 0x801183C8u)) = *SF_DRAFT_PTR(_DWORD, (a1 + 256));
-                sub_8001A7AC(sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x801183A8u))));
+                CameraSpringStepScalar(sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x801183A8u))));
                 *SF_DRAFT_PTR(_DWORD, (a1 + 16)) = (*SF_DRAFT_PTR(uint32, 0x801183A8u));
                 *SF_DRAFT_PTR(_DWORD, (a1 + 32)) = (*SF_DRAFT_PTR(uint32, 0x801183ACu));
                 *SF_DRAFT_PTR(_DWORD, (a1 + 48)) = (*SF_DRAFT_PTR(uint32, 0x801183B0u));
@@ -144,7 +144,7 @@ sint32 sub_8001A0A4(sint32 a1)
                     (*SF_DRAFT_PTR(uint32, 0x801183C0u)) = *SF_DRAFT_PTR(_DWORD, (a1 + 220));
                     (*SF_DRAFT_PTR(uint32, 0x801183C4u)) = *SF_DRAFT_PTR(_DWORD, (a1 + 236));
                     (*SF_DRAFT_PTR(uint32, 0x801183C8u)) = *SF_DRAFT_PTR(_DWORD, (a1 + 252));
-                    sub_8001A7AC(sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x801183A8u))));
+                    CameraSpringStepScalar(sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x801183A8u))));
                     v45 = *SF_DRAFT_PTR(_DWORD, (a1 + 16));
                     *SF_DRAFT_PTR(_DWORD, (a1 + 12)) = (*SF_DRAFT_PTR(uint32, 0x801183A8u));
                     *SF_DRAFT_PTR(_DWORD, (a1 + 28)) = (*SF_DRAFT_PTR(uint32, 0x801183ACu));
@@ -158,7 +158,7 @@ sint32 sub_8001A0A4(sint32 a1)
                     (*SF_DRAFT_PTR(uint32, 0x801183C0u)) = *SF_DRAFT_PTR(_DWORD, (a1 + 224));
                     (*SF_DRAFT_PTR(uint32, 0x801183C4u)) = *SF_DRAFT_PTR(_DWORD, (a1 + 240));
                     (*SF_DRAFT_PTR(uint32, 0x801183C8u)) = *SF_DRAFT_PTR(_DWORD, (a1 + 256));
-                    sub_8001A7AC(sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x801183A8u))));
+                    CameraSpringStepScalar(sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x801183A8u))));
                     v46 = *SF_DRAFT_PTR(_DWORD, (a1 + 20));
                     *SF_DRAFT_PTR(_DWORD, (a1 + 16)) = (*SF_DRAFT_PTR(uint32, 0x801183A8u));
                     *SF_DRAFT_PTR(_DWORD, (a1 + 32)) = (*SF_DRAFT_PTR(uint32, 0x801183ACu));
@@ -172,7 +172,7 @@ sint32 sub_8001A0A4(sint32 a1)
                     (*SF_DRAFT_PTR(uint32, 0x801183C0u)) = *SF_DRAFT_PTR(_DWORD, (a1 + 228));
                     (*SF_DRAFT_PTR(uint32, 0x801183C4u)) = *SF_DRAFT_PTR(_DWORD, (a1 + 244));
                     (*SF_DRAFT_PTR(uint32, 0x801183C8u)) = *SF_DRAFT_PTR(_DWORD, (a1 + 260));
-                    sub_8001A7AC(sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x801183A8u))));
+                    CameraSpringStepScalar(sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x801183A8u))));
                     *SF_DRAFT_PTR(_DWORD, (a1 + 20)) = (*SF_DRAFT_PTR(uint32, 0x801183A8u));
                     *SF_DRAFT_PTR(_DWORD, (a1 + 36)) = (*SF_DRAFT_PTR(uint32, 0x801183ACu));
                     *SF_DRAFT_PTR(_DWORD, (a1 + 52)) = (*SF_DRAFT_PTR(uint32, 0x801183B0u));
@@ -226,7 +226,7 @@ sint32 sub_8001A0A4(sint32 a1)
                     (*SF_DRAFT_PTR(uint32, 0x8011842Cu)) = *SF_DRAFT_PTR(_DWORD, (a1 + 220));
                     (*SF_DRAFT_PTR(uint32, 0x80118430u)) = *SF_DRAFT_PTR(_DWORD, (a1 + 236));
                     (*SF_DRAFT_PTR(uint32, 0x80118434u)) = *SF_DRAFT_PTR(_DWORD, (a1 + 252));
-                    sub_8001ABE4(sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x801183CCu))));
+                    CameraSpringStepVector(sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x801183CCu))));
                     v17 = (*SF_DRAFT_PTR(uint32, 0x801183D0u));
                     v18 = (*SF_DRAFT_PTR(uint32, 0x801183D4u));
                     v19 = (*SF_DRAFT_PTR(uint32, 0x801183D8u));
@@ -262,7 +262,7 @@ sint32 sub_8001A0A4(sint32 a1)
             (*SF_DRAFT_PTR(uint32, 0x801183C0u)) = *SF_DRAFT_PTR(_DWORD, (a1 + 220));
             (*SF_DRAFT_PTR(uint32, 0x801183C4u)) = *SF_DRAFT_PTR(_DWORD, (a1 + 236));
             (*SF_DRAFT_PTR(uint32, 0x801183C8u)) = *SF_DRAFT_PTR(_DWORD, (a1 + 252));
-            sub_8001A7AC(sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x801183A8u))));
+            CameraSpringStepScalar(sf_draft_guest_address(&(*SF_DRAFT_PTR(uint32, 0x801183A8u))));
             *SF_DRAFT_PTR(_DWORD, (a1 + 12)) = (*SF_DRAFT_PTR(uint32, 0x801183A8u));
             *SF_DRAFT_PTR(_DWORD, (a1 + 28)) = (*SF_DRAFT_PTR(uint32, 0x801183ACu));
             *SF_DRAFT_PTR(_DWORD, (a1 + 44)) = (*SF_DRAFT_PTR(uint32, 0x801183B0u));
@@ -790,7 +790,7 @@ void sub_800C12E4(sint32 a1, sint16 a2, sint32 a3, sint16 a4, sint32 a9)
             pan = r_s16(record + 10u);
             bank = r_u8(record + 18u);
             w_u8(record + 9u, (uint8)desired);
-            sub_800C34C0((sint16)(uint8)desired, pan, sf_draft_guest_address(&left), sf_draft_guest_address(&right), (sint16)bank);
+            GetVolumesFromPan((sint16)(uint8)desired, pan, sf_draft_guest_address(&left), sf_draft_guest_address(&right), (sint16)bank);
             sf_SetLoopingVolume((sint32)record, left, right);
             if (special != 0u)
                 sf_StopSound(a1, a2);
@@ -809,7 +809,7 @@ void sub_800C12E4(sint32 a1, sint16 a2, sint32 a3, sint16 a4, sint32 a9)
                 pan = r_s16(record + 10u);
                 bank = r_u8(record + 18u);
                 w_u8(record + 9u, (uint8)desired);
-                sub_800C34C0((sint16)(uint8)desired, pan, sf_draft_guest_address(&left), sf_draft_guest_address(&right), (sint16)bank);
+                GetVolumesFromPan((sint16)(uint8)desired, pan, sf_draft_guest_address(&left), sf_draft_guest_address(&right), (sint16)bank);
                 sf_SetLoopingVolume((sint32)record, left, right);
                 sf_RemoveSoundEvent((sint32)task_address);
                 if (special != 0u)
@@ -1057,7 +1057,7 @@ LABEL_53:
     return sub_8005F090();
 }
 
-sint32 sub_8004A55C(sint32 a1, sint32 a2)
+sint32 MovementUpdateActions(sint32 a1, sint32 a2)
 {
     FUNCTION_MARKER(0x8004A55Cu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -1202,7 +1202,7 @@ LABEL_46:
             sf_CASRequestAction((*SF_DRAFT_PTR(__int16, (a1 + 2))), 94);
         }
     }
-    sub_8004AE84(a1);
+    MovementIntegrateVelocity(a1);
     if (*SF_DRAFT_PTR(__int16, (a1 + 2)) == (*SF_DRAFT_PTR(uint32, SF_ADDR_gCASJoystickGobjID)))
     {
         v21 = *SF_DRAFT_PTR(_DWORD, (a1 + 16));
@@ -1249,7 +1249,7 @@ LABEL_46:
     return result;
 }
 
-sint32 sub_800C84F4(sint32 a1, sint8 a2)
+sint32 iEGSDisplaySort(sint32 a1, sint8 a2)
 {
     FUNCTION_MARKER(0x800C84F4u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -1339,7 +1339,7 @@ LABEL_17:
         if (!*SF_DRAFT_PTR(_BYTE, (a1 + 9)))
             sub_800CC214(*SF_DRAFT_PTR(_DWORD, (a1 + 156)));
         if (v33)
-            sub_800D0058(a1, v10, (*SF_DRAFT_PTR(__int16, (SF_DRAFT_GP + 2042))));
+            SortHMDs(a1, v10, (*SF_DRAFT_PTR(__int16, (SF_DRAFT_GP + 2042))));
         v17 = a1;
         if (!*SF_DRAFT_PTR(_BYTE, (a1 + 9)))
         {
@@ -1412,7 +1412,7 @@ LABEL_59:
     return 0;
 }
 
-sint32 sub_80062BC0(sint32 a1)
+sint32 NPCLosUpdateOtherStuff(sint32 a1)
 {
     FUNCTION_MARKER(0x80062BC0u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -1532,7 +1532,7 @@ sint32 sub_80062BC0(sint32 a1)
             sub_80062918((*SF_DRAFT_PTR(__int16, (v14 + 2))));
             if (*SF_DRAFT_PTR(int, (*SF_DRAFT_PTR(_DWORD, (v14 + 28)) + 32)) < 0)
             {
-                sub_8006C328(*SF_DRAFT_PTR(uint8, (v16 + 82)));
+                SysSoundStopXAInRange(*SF_DRAFT_PTR(uint8, (v16 + 82)));
                 *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (v14 + 28)) + 32)) &= ~0x80000000;
             }
         }

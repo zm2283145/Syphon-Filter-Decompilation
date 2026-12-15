@@ -6,7 +6,7 @@ uint32 sub_80017DD4();
 uint32 sub_80017E18();
 uint32 sub_80080750();
 void sub_800C78C8(void);
-void sub_800D85A8(uint32 index);
+void EGSDeviceVibrateStopInterrupt(uint32 index);
 
 void sf_draft_missing_gte_800D5680_1(sint32 *output1, sint32 *output2, sint32 *output3);
 /* TODO Resolve external dependency signatures */
@@ -361,7 +361,7 @@ sint32 sub_800D5680(uint32 record_base)
     return maximum - minimum >= 206;
 }
 
-sint32 sub_80019E18(uint32 a1)
+sint32 CameraUpdateFrameTracker(uint32 a1)
 {
     FUNCTION_MARKER(0x80019E18u, "SCUS_942.40");
     uint32 position[3];
@@ -369,7 +369,7 @@ sint32 sub_80019E18(uint32 a1)
     position[0] = r_u32(r_u32(a1 + 12u) + 20u);
     position[1] = 0u - r_u32(r_u32(a1 + 12u) + 24u);
     position[2] = r_u32(r_u32(a1 + 12u) + 28u);
-    sf_sub_80019A3C(a1 + 16u, sf_draft_guest_address(position), 1);
+    sf_CameraUpdatePositionState(a1 + 16u, sf_draft_guest_address(position), 1);
     sf_EGSFrameGetLocalZ(r_u32(a1 + 12u), 0, a1 + 112u);
     sf_EGSGeometryFIX_VectorGetAngleFromXZPlane(a1 + 112u, sf_draft_guest_address(angles));
     sf_EGSGeometry_VectorGetXZAngleFromZAxis(a1 + 112u, sf_draft_guest_address(angles + 1));
@@ -380,7 +380,7 @@ sint32 sub_80019E18(uint32 a1)
         angles[0] = (sint32)((uint32)(angles[0] < 0 ? -2048 : 2048) - (uint32)angles[0]);
         angles[1] = (sint32)((uint32)angles[1] + (angles[1] < 0 ? 2048u : (uint32)-2048));
     }
-    return sf_sub_80019A3C(a1 + 64u, sf_draft_guest_address(angles), 1);
+    return sf_CameraUpdatePositionState(a1 + 64u, sf_draft_guest_address(angles), 1);
 }
 
 void sf_native_cancel_request(void);
@@ -469,7 +469,7 @@ sint32 sf_EGSAnimSimpleCreate(uint32 a1, sint32 a2, sint32 a3, sint32 a4)
     return 0;
 }
 
-sint32 sub_800357CC(sint32 a1, sint32 a2)
+sint32 JoystickUpdateButtonPair(sint32 a1, sint32 a2)
 {
     FUNCTION_MARKER(0x800357CCu, "SCUS_942.40");
     uint32 state = (uint32)a1;
@@ -590,7 +590,7 @@ sint32 sf_ShadowProcess(void)
         if (count < 6u)
         {
             uint32 object = r_u32(node);
-            if ((uint8)sub_80094668((sint32)object, (sint32)packet, 4))
+            if ((uint8)ShadowUpdateObject((sint32)object, (sint32)packet, 4))
             {
                 packet += 192u;
                 ++count;
@@ -604,14 +604,14 @@ sint32 sf_ShadowProcess(void)
     packet = 0x8012B8A8u + 192u * count;
     do
     {
-        sub_80094820((sint32)packet);
+        ShadowDeletePolys((sint32)packet);
         ++count;
         packet += 192u;
     } while (count < 6u);
     return 0;
 }
 
-void sub_80017ED8(uint32 a1, uint32 a2)
+void LevelObjectiveAdd(uint32 a1, uint32 a2)
 {
     uint32 object, flags, bit, previous_stamp, stamp, callback;
     uint16 item;
@@ -684,7 +684,7 @@ sint32 sub_80085D04(uint32 text, sint32 duration)
     return handle;
 }
 
-uint32 sub_8003BD80(void)
+uint32 InterfaceCycleRadarArrows(void)
 {
     FUNCTION_MARKER(0x8003BD80u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -727,7 +727,7 @@ uint32 sub_8003BD80(void)
     return result;
 }
 
-sint32 sub_80040FDC(sint32 a1, sint32 a2, sint32 a3, sint32 a4)
+sint32 InterfaceInitLinePolys(sint32 a1, sint32 a2, sint32 a3, sint32 a4)
 {
     FUNCTION_MARKER(0x80040FDCu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -844,7 +844,7 @@ sint32 sub_80025C04(void)
     return result;
 }
 
-sint32 sub_800937DC(sint32 a1, uint32 a2)
+sint32 ShadowGetIntensity(sint32 a1, uint32 a2)
 {
     FUNCTION_MARKER(0x800937DCu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -934,7 +934,7 @@ sint32 sub_8002FB1C(void)
 
 /* sf_PlayerShootCASAnimCB moved to s/player.c. */
 
-sint32 sub_80035B24(sint32 a1)
+sint32 JoystickUpdateDirSlots(sint32 a1)
 {
     FUNCTION_MARKER(0x80035B24u, "SCUS_942.40");
     uint32 state = (uint32)a1;
@@ -1148,7 +1148,7 @@ uint32 sub_8003B030()
     return result;
 }
 
-sint32 sub_8001AF64(void)
+sint32 CameraSaveAndScaleDisplays(void)
 {
     FUNCTION_MARKER(0x8001AF64u, "SCUS_942.40");
     uint32 index;
@@ -1175,7 +1175,7 @@ sint32 sub_8001AF64(void)
     return 1;
 }
 
-sint32 sub_800CA618(void)
+sint32 EGSDisplayResetBuffers(void)
 {
     FUNCTION_MARKER(0x800CA618u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */

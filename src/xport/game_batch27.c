@@ -185,7 +185,7 @@ static uint32 sf_control_offset_80031488(sint32 identity, sint32 player)
     return kind == 0x1000u ? 608u : (kind == 0x2000u ? 640u : 0u);
 }
 
-sint32 sub_80031488(sint32 a1)
+sint32 TargetCalcAimScore(sint32 a1)
 {
     uint32 actor = (uint32)a1;
     uint32 control, target, body, position_address, player, offset, result;
@@ -257,7 +257,7 @@ sint32 sub_80031488(sint32 a1)
     return (sint32)result;
 }
 
-sint32 sub_800340AC(sint32 a1, uint32 a2, uint32 a3, uint32 a4)
+sint32 TargetPickSurfacePoint(sint32 a1, uint32 a2, uint32 a3, uint32 a4)
 {
     const volatile uint32 *point = a2 != 0u ? SF_DRAFT_PTR(uint32, a2) : NULL;
     volatile uint32 *position = SF_DRAFT_PTR(uint32, a3);
@@ -278,7 +278,7 @@ sint32 sub_800340AC(sint32 a1, uint32 a2, uint32 a3, uint32 a4)
     random = sf_rand();
     if (count == 0xFFFFFFFFu && (uint32)random == 0x80000000u)
     {
-        fprintf(stderr, "Original BREAK6 polygon selection at sub_800340AC\n");
+        fprintf(stderr, "Original BREAK6 polygon selection at TargetPickSurfacePoint\n");
         abort();
     }
     remainder = random % (sint32)count;
@@ -376,7 +376,7 @@ static sint32 sf_1abe4_motion_step(sint32 velocity)
     return (sint32)(0u - (uint32)((sint32)(0u - (uint32)adjusted) >> 12));
 }
 
-sint32 sub_8001ABE4(uint32 a1)
+sint32 CameraSpringStepVector(uint32 a1)
 {
     uint32 axis, current, target, first, second, third, updated;
     sint32 displacement[3], direction[3], velocity[3], motion[9];
@@ -420,7 +420,7 @@ sint32 sub_8001ABE4(uint32 a1)
         motion[6] = r_s32(a1 + 96u);
         motion[7] = r_s32(a1 + 100u);
         motion[8] = r_s32(a1 + 104u);
-        sub_8001A7AC(sf_draft_guest_address(motion));
+        CameraSpringStepScalar(sf_draft_guest_address(motion));
         velocity[0] = sf_EGSMathFIXMul(direction[0], motion[1]);
         velocity[1] = sf_EGSMathFIXMul(direction[1], motion[1]);
         velocity[2] = sf_EGSMathFIXMul(direction[2], motion[1]);
@@ -735,13 +735,13 @@ uint32 sub_8003194C(sint32 a1)
     control = r_u32(actor + 20u);
     if ((sint32)result <= 0 || r_s16(0x801169A0u) == a1)
     {
-        sub_80031918((sint32)control);
+        TargetResetRecord((sint32)control);
         w_u16(control, 0xFFFFu);
         return 0xFFFFFFFFu;
     }
     target_id = r_s16(control);
     if (target_id < 0)
-        return sub_80031918((sint32)control);
+        return TargetResetRecord((sint32)control);
     target = r_u32(table + 76u * (uint32)target_id + 52u);
     for (i = 0; i < 15u; ++i)
         w_u16(control + 52u + 2u * i, 0);
@@ -965,7 +965,7 @@ static sint32 sf_actor_turn_wrap_8004B20C(sint32 value)
     return value;
 }
 
-uint32 sub_8004B20C(sint32 a1, uint32 a2)
+uint32 MovementTurnTowardVelocity(sint32 a1, uint32 a2)
 {
     FUNCTION_MARKER(0x8004B20Cu, "SCUS_942.40");
     uint32 actor = (uint32)a1, body = r_u32(actor + 12u);
@@ -976,7 +976,7 @@ uint32 sub_8004B20C(sint32 a1, uint32 a2)
     if ((r_u32(body + 404u) & 0x104u) != 4u)
         return result;
     if (actor == r_u32(r_u32(SF_ADDR_gameObjectsInfo) + 76u * r_u32(SF_ADDR_gCASJoystickGobjID) + 52u))
-        return sub_80038E1C(a2);
+        return JoystickGobjTurn(a2);
     result = r_u32(route + 24u);
     {
         uint32 y = r_u32(route + 28u), z = r_u32(route + 32u), fourth = r_u32(route + 36u);
@@ -1042,7 +1042,7 @@ uint32 sub_8004B20C(sint32 a1, uint32 a2)
 
 // FUNCTION_MARKER 0x80096708u 0x80096708
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_80096708(sint32 a1)
+sint32 CollisionTestPlaneContact(sint32 a1)
 {
     FUNCTION_MARKER(0x80096708u, "SCUS_942.40");
     int v2;
@@ -1249,7 +1249,7 @@ sint32 sub_800D6C14(sint32 a1, sint32 a2, sint32 a3)
 
 // FUNCTION_MARKER 0x8007DFD4u 0x8007dfd4
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_8007DFD4(sint32 a1)
+sint32 AnimateSelectAimMode(sint32 a1)
 {
     FUNCTION_MARKER(0x8007DFD4u, "SCUS_942.40");
     int v1;

@@ -131,7 +131,7 @@ void InitUpdateModeSixLines(int16_t offset)
 void InitResetLevelDispatch(int32_t phase)
 {
     extern int32_t sub_8001747C(int32_t value);
-    extern void sub_80029E70(void);
+    extern void ObjectResetCallbacksAndSounds(void);
     extern int16_t sf_init_sys_info_80130C88[], sf_init_word_80116A20;
     extern uint8_t sf_init_byte_80116A91, sf_init_byte_80115CC8, sf_init_byte_80115CC9;
     extern uint8_t sf_init_byte_80115CCA, sf_init_byte_80116A3C, sf_init_byte_8011692C;
@@ -145,7 +145,7 @@ void InitResetLevelDispatch(int32_t phase)
     LevelSetEOLCallback(0);
     LevelSetObjectiveInstructionsCallback(0);
     sub_8001747C(0);
-    sub_80029E70();
+    ObjectResetCallbacksAndSounds();
     WeaponSetWeaponFiredCallback(0);
     WeaponSetTaserHitNpcCallback(0);
     sf_init_byte_80116A91 = 0;
@@ -3217,7 +3217,7 @@ void PlayerInit(void *object, sint32 *frame)
     extern void sf_iplinit_EGSDisplayFlashlightFrame(void *light, void *frame, sint32 a);
     extern void sf_iplinit_EGSDisplayFlashlightParams(void *light, sint32 r, sint32 g, sint32 b);
     extern void sf_iplinit_PlayerSetFlashlightChangeStateCallback(void *callback);
-    extern void sf_iplinit_sub_8006C824(sint32 level);
+    extern void sf_iplinit_SysSoundResetXARequests(sint32 level);
 #define rt ((struct SfIpGobj *)object)
     struct SfIpMatrix m;
     struct SfIpVec pos;
@@ -3318,7 +3318,7 @@ void PlayerInit(void *object, sint32 *frame)
     mUseInfo = 0;
     sf_iplinit_target_80116A9A = -1;
     gPlayerOnFireFlag = 0;
-    sf_iplinit_sub_8006C824(level);
+    sf_iplinit_SysSoundResetXARequests(level);
 #undef rt
 }
 

@@ -219,7 +219,7 @@ def test_load_delay_asm_is_a_declared_forced_construct_on_a_retail_nop():
 
 def test_pane_lzc_only_at_approved_main_site(tmp_path, monkeypatch):
     cfg = json.loads((ROOT / 'config/ps1_matching.json').read_text())
-    row, = (r for r in cfg['functions'] if r['name'] == 'sub_80052448')
+    row, = (r for r in cfg['functions'] if r['name'] == 'ParticleRangeMask')
     units = audit.source_units.units(ROOT)
     body, lead = audit.bodies_in([units['demo_map_matches']])[row['name']][0]
 

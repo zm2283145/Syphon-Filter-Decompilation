@@ -998,7 +998,7 @@ void ParticleDisplayPolyWorld(uint8_t *group)
  * adapted from MrSapps/UnfilteredSyphon (upstream 8950f27, used with the
  * author's permission) and re-derived against US retail, which halves the
  * flicker height, scales it by the camera height word and applies the
- * depth-fog helper sub_800CDBC8 under group flag 0x200000. The inline
+ * depth-fog helper EGSDisplayFogPrimColor under group flag 0x200000. The inline
  * origin helpers (GNU nested inline functions on the PS1 build) keep gcc 2.7's
  * loop pass from hoisting the origin address. */
 void ParticleDisplayPolyFlat4(uint8_t *group)
@@ -1056,7 +1056,7 @@ void ParticleDisplayPolyFlat4(uint8_t *group)
     extern void ParticleFree(void *owner, void *particle, int32_t prev, int32_t index);
     extern void EGSDisplayTransformWorldToScreen(const void *world, int32_t *screen);
     extern int32_t rcos(int32_t angle);
-    extern uint32_t sub_800CDBC8(uint32_t primitive, int32_t depth);
+    extern uint32_t EGSDisplayFogPrimColor(uint32_t primitive, int32_t depth);
     SfGlowVec screen;
     SfAddress display[2];
     SfGlowVec pos;
@@ -1184,7 +1184,7 @@ void ParticleDisplayPolyFlat4(uint8_t *group)
                 sprite->b = ((uint16_t *)&q->color)[1];
             }
             if (*(uint32_t *)(group + 4) & 0x200000)
-                sub_800CDBC8((uint32_t)(uintptr_t)sprite, screen.z);
+                EGSDisplayFogPrimColor((uint32_t)(uintptr_t)sprite, screen.z);
         }
         prev = i;
     next:
@@ -1350,8 +1350,8 @@ int32_t ParticleDamageDelay(int32_t id, int32_t *target)
 
 
 /* SF1 unit: claude_main_r3 part 14 of 35 */
-/* 0x8004D044: sub_8004D044 (retail inventory name). Gives the four taser particle groups (gTaserGobjID | i<<12 | 0x4000) a random colour word 0x8000FF00 | (rand()&31)<<16. Match-main round 3, reconstructed from the US retail executable. */
-void sub_8004D044(void)
+/* 0x8004D044: ParticleTaserRandomizeColor (retail inventory name). Gives the four taser particle groups (gTaserGobjID | i<<12 | 0x4000) a random colour word 0x8000FF00 | (rand()&31)<<16. Match-main round 3, reconstructed from the US retail executable. */
+void ParticleTaserRandomizeColor(void)
 {
     extern int16_t gTaserGobjID;
     extern void *ParticleFindGroup(int32_t id);
@@ -3191,9 +3191,9 @@ void ParticleSmoke(int32_t x, int32_t y, int32_t unused, int32_t scale, int32_t 
 
 
 /* SF1 unit: claude_main_r4 part 2 of 19 */
-/* 0x8004FBA0: sub_8004FBA0 (prototype MAP name ParticleFire; UnfilteredSyphon particle.c; kept under its existing binding name used by LIGHTObjDispatch and the counterpart callers). Seeds the smoke life colour (grey 0x808080 for a negative colour), sets gParticleSmokeSize 16 and spawns a type-2 burst through iParticleExplosion (owner, position, radius; flag 1 unless both red and green are zero); a created group gets the fade word 0x80000000 | r<<16 | g<<8 | b with each channel clamped to 254. Returns the group. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail object layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+/* 0x8004FBA0: ParticleFire (prototype MAP name ParticleFire; UnfilteredSyphon particle.c; kept under its existing binding name used by LIGHTObjDispatch and the counterpart callers). Seeds the smoke life colour (grey 0x808080 for a negative colour), sets gParticleSmokeSize 16 and spawns a type-2 burst through iParticleExplosion (owner, position, radius; flag 1 unless both red and green are zero); a created group gets the fade word 0x80000000 | r<<16 | g<<8 | b with each channel clamped to 254. Returns the group. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail object layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-uint8_t *sub_8004FBA0(int32_t owner, int32_t *position, int32_t radius, int32_t color, int32_t red, int32_t green, int32_t blue)
+uint8_t *ParticleFire(int32_t owner, int32_t *position, int32_t radius, int32_t color, int32_t red, int32_t green, int32_t blue)
 {
     typedef struct SfPfGroup {
         uint32_t fade;
@@ -3630,7 +3630,7 @@ void ParticleGrenadeLauncher(int32_t id, int32_t *target)
  * CameraGetDisplay supplies the camera, whose first field points to the frame.
  * The fourth word of each XYZ vector is padding, not a velocity component. */
 #ifdef SF_PS1_MATCHING
-void sub_80050AB0(void)
+void ParticleFireWaveDeath(void)
 {
     typedef struct SfFwVec { int32_t vx, vy, vz; uint32_t : 32; } SfFwVec;
     typedef struct SfFwMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfFwMat;
@@ -4380,9 +4380,9 @@ void particleGlassTexture(uint8_t *polyPtr, int32_t x0, int32_t y0, int32_t x1, 
 
 
 /* SF1 unit: demo_map_matches part 151 of 270 */
-/* 0x800520B0: sub_800520B0 (placeholder name kept because ParticleGlassPaneWall and ParticleGlassPaneCeiling bind it by this name; the prototype SIPHON.MAP names the counterpart ParticleBuildGlass (particle.c)). Glass shard build: places a shard at the centroid-weighted point of the pane corner, edge and centre vectors, scales the third corner by a random 8..23/8 factor, optionally textures the shard polygon (particleGlassTexture), and stores each corner as angle (ratan2), radius (SquareRoot0) and depth in the XY plane (type 3) or ZY plane (type 6), clearing the spin. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x800520B0: ParticleBuildGlass (placeholder name kept because ParticleGlassPaneWall and ParticleGlassPaneCeiling bind it by this name; the prototype SIPHON.MAP names the counterpart ParticleBuildGlass (particle.c)). Glass shard build: places a shard at the centroid-weighted point of the pane corner, edge and centre vectors, scales the third corner by a random 8..23/8 factor, optionally textures the shard polygon (particleGlassTexture), and stores each corner as angle (ratan2), radius (SquareRoot0) and depth in the XY plane (type 3) or ZY plane (type 6), clearing the spin. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_800520B0(void *shardArg, void *aArg, void *bArg, void *cArg, int32_t plane, int32_t textured)
+void ParticleBuildGlass(void *shardArg, void *aArg, void *bArg, void *cArg, int32_t plane, int32_t textured)
 {
     typedef struct SfPbgVec { int32_t vx, vy, vz, pad; } SfPbgVec;
     typedef struct SfPbgShard { int32_t pos[3]; uint8_t pad0c[28]; uint8_t poly[40]; int16_t corner[3][3]; int16_t spin; } SfPbgShard;
@@ -4457,7 +4457,7 @@ void sub_800520B0(void *shardArg, void *aArg, void *bArg, void *cArg, int32_t pl
  * extent and the initial return value live. spelled_arithmetic preserves
  * the nontrapping negate even for INT_MIN. gte_lzc_asm covers only the
  * approved SF_GTE_LZC at 0x80052460 through 0x8005246F. */
-int32_t sub_80052448(int32_t extent)
+int32_t ParticleRangeMask(int32_t extent)
 {
     register int32_t leadingBits __asm__("$3");
     int32_t result = 0;
@@ -4476,7 +4476,7 @@ int32_t sub_80052448(int32_t extent)
 #endif
 
 /* SF1 unit: counterpart_matches part 124 of 127 */
-/* 0x80052480: ParticleGlassPaneWall (prototype MAP name; counterpart 0x80052DC8). Shatters a glass pane: optionally binds the model texture (tpage, clut and texture window halfs at gp+2792..2828), builds the emitter plane from the pane extents, pushes away from the shooter unless the pane is a fixed class-49 object, spawns the shard group and two dust puffs, then seeds the pane edge shards through sub_800520B0 with a random fall speed and spin. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80052480: ParticleGlassPaneWall (prototype MAP name; counterpart 0x80052DC8). Shatters a glass pane: optionally binds the model texture (tpage, clut and texture window halfs at gp+2792..2828), builds the emitter plane from the pane extents, pushes away from the shooter unless the pane is a fixed class-49 object, spawns the shard group and two dust puffs, then seeds the pane edge shards through ParticleBuildGlass with a random fall speed and spin. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 uint8_t *ParticleGlassPaneWall(int32_t shooter, uint8_t *obj, int32_t *min, int32_t *max, int32_t *dir)
 {
     typedef struct SfPaneVec
@@ -4534,8 +4534,8 @@ uint8_t *ParticleGlassPaneWall(int32_t shooter, uint8_t *obj, int32_t *min, int3
     extern int rand(void);
     extern int32_t iegsDisplay_800CF5AC(int32_t texture, void *out);
     extern int32_t ParticleFindFloor(int32_t y);
-    extern int32_t sub_80052448(int32_t extent);
-    extern void sub_800520B0(void *particle, void *pos, void *edge, void *center, int32_t plane, int32_t textured);
+    extern int32_t ParticleRangeMask(int32_t extent);
+    extern void ParticleBuildGlass(void *particle, void *pos, void *edge, void *center, int32_t plane, int32_t textured);
     extern void ParticleInitEmitterXZPlane(int32_t *p1, int32_t *p2, int32_t *size);
     extern void ParticleInitEmitterMask(const int32_t *origin, const int32_t *mask);
     extern void ParticleInitAngle(int32_t x, int32_t y, int32_t z);
@@ -4599,9 +4599,9 @@ uint8_t *ParticleGlassPaneWall(int32_t shooter, uint8_t *obj, int32_t *min, int3
         floor = ParticleFindFloor(floor);
     }
     dz = abs(max[2] - min[2]);
-    size.x = sub_80052448(dx);
-    size.y = sub_80052448(dy);
-    size.z = sub_80052448(dz);
+    size.x = ParticleRangeMask(dx);
+    size.y = ParticleRangeMask(dy);
+    size.z = ParticleRangeMask(dz);
     center.x = (min[0] + max[0]) >> 1;
     center.y = (min[1] + max[1]) >> 1;
     center.z = (min[2] + max[2]) >> 1;
@@ -4700,7 +4700,7 @@ uint8_t *ParticleGlassPaneWall(int32_t shooter, uint8_t *obj, int32_t *min, int3
             edge.x = 0;
             edge.z = 0;
             edge.y = r * stepY >> 4;
-            sub_800520B0(p, &pos, &edge, &center, plane, textured);
+            ParticleBuildGlass(p, &pos, &edge, &center, plane, textured);
             p->vel_y = ((rand() & 0xF) + 1) << 11;
             s = spin >> (r & 1);
             p->spin = s;
@@ -4710,7 +4710,7 @@ uint8_t *ParticleGlassPaneWall(int32_t shooter, uint8_t *obj, int32_t *min, int3
             p = &SF_PANE_POOL[i];
             pos.x = max[0];
             pos.z = max[2];
-            sub_800520B0(p, &pos, &edge, &center, plane, textured);
+            ParticleBuildGlass(p, &pos, &edge, &center, plane, textured);
             pos.y += stepY;
             p->spin = s;
             i = SF_PANE_POOL[i].next;
@@ -4728,7 +4728,7 @@ uint8_t *ParticleGlassPaneWall(int32_t shooter, uint8_t *obj, int32_t *min, int3
             edge.y = 0;
             edge.x = r * stepX >> 4;
             edge.z = r * stepZ >> 4;
-            sub_800520B0(p, &pos, &edge, &center, plane, textured);
+            ParticleBuildGlass(p, &pos, &edge, &center, plane, textured);
             p->vel_y = ((rand() & 0xF) + 1) << 11;
             s2 = spin >> (r & 1);
             p->spin = s2;
@@ -4737,7 +4737,7 @@ uint8_t *ParticleGlassPaneWall(int32_t shooter, uint8_t *obj, int32_t *min, int3
             if (i < 0)
                 return g;
             p = &SF_PANE_POOL[i];
-            sub_800520B0(p, &pos, &edge, &center, plane, textured);
+            ParticleBuildGlass(p, &pos, &edge, &center, plane, textured);
             pos.x += stepX;
             pos.z += stepZ;
             p->spin = s2;
@@ -4753,7 +4753,7 @@ uint8_t *ParticleGlassPaneWall(int32_t shooter, uint8_t *obj, int32_t *min, int3
 
 
 /* SF1 unit: claude_main_r5 part 13 of 17 */
-/* 0x80052EF8: ParticleGlassPaneCeiling (prototype MAP name, shape 0.998; UnfilteredSyphon particle.c). Shatters a ceiling glass pane: floor from the object's path (or ParticleFindFloor), texture mode for object type 0x56, a falling-shard group of 2*(rows+cols) particles plus two dust groups when the pool has room, then builds rows x cols shard pairs with sub_800520B0 (prototype ParticleBuildGlass). SF1 retail uses update types 3/9 and its own wind constants. --expand-div for the checked divisions. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+/* 0x80052EF8: ParticleGlassPaneCeiling (prototype MAP name, shape 0.998; UnfilteredSyphon particle.c). Shatters a ceiling glass pane: floor from the object's path (or ParticleFindFloor), texture mode for object type 0x56, a falling-shard group of 2*(rows+cols) particles plus two dust groups when the pool has room, then builds rows x cols shard pairs with ParticleBuildGlass (prototype ParticleBuildGlass). SF1 retail uses update types 3/9 and its own wind constants. --expand-div for the checked divisions. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
 uint8_t *ParticleGlassPaneCeiling(int32_t unused, int32_t id, int32_t *minPtr, int32_t *maxPtr)
 {
@@ -4791,13 +4791,13 @@ uint8_t *ParticleGlassPaneCeiling(int32_t unused, int32_t id, int32_t *minPtr, i
     } SfGcGroup;
     extern int32_t LevelGetPathInfo(int32_t id, int32_t *velocity, SfGcPath **path);
     extern int32_t ParticleFindFloor(int32_t y);
-    extern int32_t sub_80052448(int32_t value);
+    extern int32_t ParticleRangeMask(int32_t value);
     extern void ParticleInitEmitterMask(SfGcVec *origin, SfGcVec *mask);
     extern void ParticleInitAngle(int32_t angle, int32_t a1, int32_t a2);
     extern void ParticleInitLifeColor(int32_t life, int32_t color);
     extern SfGcGroup *ParticlePoolAllocate(int32_t count, void *owner);
     extern void ParticleStart(SfGcGroup *group, int32_t count);
-    extern void sub_800520B0(SfGcParticle *p, SfGcVec *pos, SfGcVec *edge, SfGcVec *center, int32_t type, int32_t textured);
+    extern void ParticleBuildGlass(SfGcParticle *p, SfGcVec *pos, SfGcVec *edge, SfGcVec *center, int32_t type, int32_t textured);
     extern int rand(void);
     extern int16_t SfHalf_80116768;
     extern int16_t SfHalf_8011676C;
@@ -4847,9 +4847,9 @@ uint8_t *ParticleGlassPaneCeiling(int32_t unused, int32_t id, int32_t *minPtr, i
     dx = __builtin_abs(max->vx - min->vx);
     dy = __builtin_abs(max->vy - min->vy);
     dz = __builtin_abs(max->vz - min->vz);
-    size.vx = sub_80052448(dx);
-    size.vy = sub_80052448(dy);
-    size.vz = sub_80052448(dz);
+    size.vx = ParticleRangeMask(dx);
+    size.vy = ParticleRangeMask(dy);
+    size.vz = ParticleRangeMask(dz);
     center.vx = (min->vx + max->vx) >> 1;
     center.vy = (min->vy + max->vy) >> 1;
     center.vz = (min->vz + max->vz) >> 1;
@@ -4915,7 +4915,7 @@ uint8_t *ParticleGlassPaneCeiling(int32_t unused, int32_t id, int32_t *minPtr, i
             edge.vz = 0;
             edge.vx = r * stepX >> 4;
             edge.vy = r * stepY >> 4;
-            sub_800520B0(p, &pos, &edge, &center, 3, textured);
+            ParticleBuildGlass(p, &pos, &edge, &center, 3, textured);
             p->velY = ((rand() & 0xF) + 1) << 11;
             s = spin >> (r & 1);
             p->spin = s;
@@ -4925,7 +4925,7 @@ uint8_t *ParticleGlassPaneCeiling(int32_t unused, int32_t id, int32_t *minPtr, i
                 return (uint8_t *)g;
             }
             p = &SfParticlePool[i];
-            sub_800520B0(p, &pos, &edge, &center, 3, textured);
+            ParticleBuildGlass(p, &pos, &edge, &center, 3, textured);
             pos.vx += stepX;
             pos.vy += stepY;
             p->velY = ((rand() & 0xF) + 1) << 11;
@@ -4946,7 +4946,7 @@ uint8_t *ParticleGlassPaneCeiling(int32_t unused, int32_t id, int32_t *minPtr, i
             edge.vx = 0;
             edge.vy = r * stepY >> 4;
             edge.vz = r * stepZ >> 4;
-            sub_800520B0(p, &pos, &edge, &center, 6, textured);
+            ParticleBuildGlass(p, &pos, &edge, &center, 6, textured);
             p->velY = ((rand() & 0xF) + 1) << 11;
             s2 = spin >> (r & 1);
             p->spin = s2;
@@ -4956,7 +4956,7 @@ uint8_t *ParticleGlassPaneCeiling(int32_t unused, int32_t id, int32_t *minPtr, i
                 return (uint8_t *)g;
             }
             p = &SfParticlePool[i];
-            sub_800520B0(p, &pos, &edge, &center, 6, textured);
+            ParticleBuildGlass(p, &pos, &edge, &center, 6, textured);
             pos.vy += stepY;
             pos.vz += stepZ;
             p->velY = ((rand() & 0xF) + 1) << 11;

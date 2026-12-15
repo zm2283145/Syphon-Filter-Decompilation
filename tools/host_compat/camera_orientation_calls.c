@@ -30,12 +30,12 @@ static sint32 record(uint32 kind, uint32 channel, uint32 scratch)
     return (sint32)response;
 }
 
-int32_t sub_8001902C(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
+int32_t CameraMoveSetVectorClamped(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
 { return record(1, (uint32)(uintptr_t)channel, (uint32)(uintptr_t)scratch); }
-int32_t sub_800191F0(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
+int32_t CameraMoveSetAngleClamped(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
 { return record(2, (uint32)(uintptr_t)channel, (uint32)(uintptr_t)scratch); }
-int32_t sub_800193EC(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
+int32_t CameraMoveSetAngleFromDirection(SfCameraMoveChannel *channel, SfCameraMoveScratch *scratch)
 { return record(3, (uint32)(uintptr_t)channel, (uint32)(uintptr_t)scratch); }
-sint32 sf_sub_8001902C(uint32 channel, sint32 scratch) { return record(1, channel, (uint32)scratch); }
-sint32 sf_sub_800191F0(uint32 channel, sint32 scratch) { return record(2, channel, (uint32)scratch); }
-sint32 sf_sub_800193EC(uint32 channel, uint32 scratch) { return record(3, channel, scratch); }
+sint32 sf_CameraMoveSetVectorClamped(uint32 channel, sint32 scratch) { return record(1, channel, (uint32)scratch); }
+sint32 sf_CameraMoveSetAngleClamped(uint32 channel, sint32 scratch) { return record(2, channel, (uint32)scratch); }
+sint32 sf_CameraMoveSetAngleFromDirection(uint32 channel, uint32 scratch) { return record(3, channel, scratch); }

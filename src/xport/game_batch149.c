@@ -127,7 +127,7 @@ void sf_SetSoundNote(uint32 owner, sint16 channel, sint16 desired, sint16 durati
     w_u16(task + 16u, (uint16)packed);
 }
 
-void sub_8002E6F4(uint32 entity, sint16 type, sint32 source)
+void ObjectExplodeTwoPart(uint32 entity, sint16 type, sint32 source)
 {
     uint32 origin[3], position[3], delta[3], first, second, table, value;
     uint32 source_health, target_health, state, sample, impulse, spin;
@@ -163,7 +163,7 @@ void sub_8002E6F4(uint32 entity, sint16 type, sint32 source)
     if (r_u32(first + 4u))
         sf_ParticleFireHide(r_s16(first + 2u));
     w_u32(second + 4u, 3u);
-    sub_8002E390(first, 3u);
+    ObjectSetStateAndRef(first, 3u);
     axes[0] = r_s16(r_u32(r_u32(first + 8u) + 12u) + 4u);
     axes[1] = r_s16(r_u32(r_u32(first + 8u) + 12u) + 10u);
     axes[2] = r_s16(r_u32(r_u32(first + 8u) + 12u) + 16u);
@@ -305,7 +305,7 @@ uint32 sub_80017D7C(uint32 callback)
 
 /* sf_ParticleBuildGlass moved to s/particle.c. */
 
-uint32 sub_80083B1C(uint32 first, uint32 second)
+uint32 TextClipSegmentToWindow(uint32 first, uint32 second)
 {
     uint32 flags[2] = {0u, 0u}, delta[3], point, index, shared, a, b, result, delta_token, flags_token;
     FUNCTION_MARKER(0x80083B1Cu, "SCUS_942.40");
@@ -330,7 +330,7 @@ uint32 sub_80083B1C(uint32 first, uint32 second)
     flags_token = sf_draft_guest_address(flags);
     if (shared == 1u || shared == 2u)
     {
-        sub_8008398C(first, second, delta_token, flags_token);
+        TextClipSegmentY(first, second, delta_token, flags_token);
         a = sf_character_event_read(first, 4);
         b = sf_character_event_read(second, 4);
         if (shared == 1u ? (sint32)a < (sint32)b : (sint32)b < (sint32)a)
@@ -348,7 +348,7 @@ uint32 sub_80083B1C(uint32 first, uint32 second)
     }
     if (shared == 4u || shared == 8u)
     {
-        sub_80083800(first, second, delta_token, flags_token);
+        TextClipSegmentX(first, second, delta_token, flags_token);
         a = sf_character_event_read(first + 4u, 4);
         b = sf_character_event_read(second + 4u, 4);
         if (shared == 4u ? (sint32)a < (sint32)b : (sint32)b < (sint32)a)
@@ -362,8 +362,8 @@ uint32 sub_80083B1C(uint32 first, uint32 second)
         sf_character_event_write(second + 4u, a, 4);
         goto copy_second_x;
     }
-    sub_80083800(first, second, delta_token, flags_token);
-    return sub_8008398C(first, second, delta_token, flags_token);
+    TextClipSegmentX(first, second, delta_token, flags_token);
+    return TextClipSegmentY(first, second, delta_token, flags_token);
 copy_first_x:
     result = sf_character_event_read(second, 4);
     sf_character_event_write(first, result, 4);
@@ -427,7 +427,7 @@ void sub_800C1CE0(uint32 owner, sint16 channel, sint16 desired, sint16 duration,
             volume = r_u8(record + 9u);
             bank = r_u8(record + 18u);
             w_u16(record + 10u, (uint16)desired);
-            sub_800C34C0((sint16)volume, desired, sf_draft_guest_address(&left), sf_draft_guest_address(&right), (sint16)bank);
+            GetVolumesFromPan((sint16)volume, desired, sf_draft_guest_address(&left), sf_draft_guest_address(&right), (sint16)bank);
             if (r_s8(record + 16u) <= 0)
                 return;
             index = 0u;
@@ -1094,7 +1094,7 @@ uint32 sub_8002FD18(sint32 phase)
                             w_u16(SF_DRAFT_GP + 560u, (uint16)result);
                         }
                         else
-                            sub_80086540((uint16)message, 8u);
+                            TextExtendStringExpiry((uint16)message, 8u);
                         state = r_u32(entity + 20u);
                         flags = r_u32(state + 212u);
                         w_u32(state + 212u, flags | 0x8000u);
@@ -1116,12 +1116,12 @@ uint32 sub_8002FD18(sint32 phase)
     }
 }
 
-uint32 sub_8002F5D8(sint32 mode)
+uint32 ObjectAimModeEnter(sint32 mode)
 {
     uint32 phase, camera, state, first, second, setting, saved, model, flags, result;
     uint32 args[3] = {1u, 0u, 0u};
     FUNCTION_MARKER(0x8002F5D8u, "SCUS_942.40");
-    if (sub_8002F598() < mode)
+    if (ObjectAimModeGetHighest() < mode)
     {
         if (!mode)
         {
@@ -1203,13 +1203,13 @@ uint32 sub_8002F5D8(sint32 mode)
     return result;
 }
 
-sint32 sub_8002F804(void)
+sint32 ObjectAimModeExit(void)
 {
     sint32 mode, next;
     uint32 changed = 0u, state, camera, model, position, phase, first, second, third, fourth, flags;
     uint32 args[3] = {0u, 0u, 0u};
     FUNCTION_MARKER(0x8002F804u, "SCUS_942.40");
-    mode = sub_8002F598();
+    mode = ObjectAimModeGetHighest();
     if (mode == 0)
     {
         /* TODO Link the unrecorded state-reset handler */
@@ -1280,12 +1280,12 @@ sint32 sub_8002F804(void)
         flags = r_u32(SF_DRAFT_GP + 2540u);
         w_u32(SF_DRAFT_GP + 2540u, flags & ~(1u << ((uint32)mode & 31u)));
     }
-    next = sub_8002F598();
+    next = ObjectAimModeGetHighest();
     if (next >= 0)
     {
         flags = r_u32(SF_DRAFT_GP + 2540u);
         w_u32(SF_DRAFT_GP + 2540u, flags & ~(1u << ((uint32)next & 31u)));
-        return (sint32)sub_8002F5D8(next);
+        return (sint32)ObjectAimModeEnter(next);
     }
     return next;
 }
@@ -1340,7 +1340,7 @@ uint32 sf_particleGlassTexture(uint32 packet, sint32 x0, sint32 y0, sint32 x1, s
     return result;
 }
 
-uint32 sub_8008C10C(sint32 identity, sint16 message, sint32 slot)
+uint32 PickupSetUseMsgText(sint32 identity, sint16 message, sint32 slot)
 {
     uint32 table, record, entity, type_index, types, kind, text = 0u, callback, args[2], result;
     sint32 type;
@@ -1394,7 +1394,7 @@ uint32 sub_8008C10C(sint32 identity, sint16 message, sint32 slot)
         }
     }
     if (!text)
-        text = sub_8008B5BC(message);
+        text = UseMsgGetItemText(message);
     result = 65535u;
     if (sf_strlen(text))
         result = sub_80085EB0((uint16)identity, text, -1, 0);
@@ -1580,7 +1580,7 @@ uint32 sub_80050258(sint16 identity, uint32 position, sint32 size)
     }
 }
 
-uint32 sub_8002E390(uint32 entity, uint32 value)
+uint32 ObjectSetStateAndRef(uint32 entity, uint32 value)
 {
     uint32 identity, model, table, linked, related, type, types, state, flags, other;
     sint32 source_id, related_id, health;
@@ -1629,7 +1629,7 @@ uint32 sub_8002E390(uint32 entity, uint32 value)
     return (uint32)sub_80069CB0(-1, source_id, related_id, (sint16)health, 15);
 }
 
-uint32 sub_8002E55C(uint32 entity, sint16 type)
+uint32 ObjectUpdateDamageState(uint32 entity, sint16 type)
 {
     uint32 health, related, counterpart = entity, table, linked, source, destination, previous, model, result;
     sint32 maximum, current, state;
@@ -1670,7 +1670,7 @@ uint32 sub_8002E55C(uint32 entity, sint16 type)
         result = 0u - (uint32)(sint32)r_s16(model + 10u);
         r_s16(model + 16u);
         if (!previous)
-            return sub_8002E13C(related);
+            return ObjectShowDamageFire(related);
     }
     return result;
 }
@@ -1686,7 +1686,7 @@ uint32 sf_native_clip_quotient(uint32 product, uint32 divisor)
 
 /* sf_ParticleInitEmitterXZPlane moved to s/particle.c. */
 
-uint32 sub_80083800(uint32 first, uint32 second, uint32 slope, uint32 flags)
+uint32 TextClipSegmentX(uint32 first, uint32 second, uint32 slope, uint32 flags)
 {
     uint32 cursor = flags, point, other, denominator, x, y, product;
     uint32 dx = 0u, dy = 0u;
@@ -1735,7 +1735,7 @@ uint32 sub_80083800(uint32 first, uint32 second, uint32 slope, uint32 flags)
     return 1u;
 }
 
-uint32 sub_8008398C(uint32 first, uint32 second, uint32 slope, uint32 flags)
+uint32 TextClipSegmentY(uint32 first, uint32 second, uint32 slope, uint32 flags)
 {
     uint32 cursor = flags, point, other, denominator, x, y, product;
     uint32 dy = 0u, dx = 0u;
@@ -2066,7 +2066,7 @@ uint32 sub_800540DC(uint32 effect)
         }
         previous = current;
         if (r_u32(effect + 4u) & 0x200000u)
-            sub_800CDBC8(primitive, (sint32)projected[2]);
+            EGSDisplayFogPrimColor(primitive, (sint32)projected[2]);
 next_sprite:
         current = r_s16(record + 38u);
         result = (uint32)current << 1;

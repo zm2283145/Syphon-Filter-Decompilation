@@ -55,9 +55,9 @@ uint32 sub_8003FB14(uint32 incoming_v0)
     }
     sf_SniperUpdate();
     if (r_u32(SF_DRAFT_GP + 0x2D4u) == 1u)
-        sub_8003F634();
+        InterfaceUpdateTargetCursor();
     if (r_u8(SF_DRAFT_GP + 0x2AFu) != 0u && r_u32(0x8011BB44u) != 0u)
-        sub_8003D100();
+        InterfaceRadarUpdate();
     sub_80045138();
     if (r_u8(SF_DRAFT_GP + 0xA40u) != 0u)
         sf_InterfaceAnimate();
@@ -65,13 +65,13 @@ uint32 sub_8003FB14(uint32 incoming_v0)
     {
         phase = r_u32(SF_DRAFT_GP + 0x2D4u);
         if (phase == 2u || phase == 3u)
-            sub_80044870();
+            InterfaceUpdateScopeFlicker();
         else if (phase == 5u)
         {
             sub_80044E68();
-            sub_80044900();
+            InterfaceAddRandomSnifferText();
         }
-        sub_8003DB64();
+        InterfaceMetersUpdate();
     }
     return sub_80015364(14u, 4u, 0xFFFE, 0xFFFE, 0, 0, 0, 0);
 }

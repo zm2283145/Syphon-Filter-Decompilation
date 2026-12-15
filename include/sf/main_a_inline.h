@@ -208,7 +208,7 @@ typedef struct SfBombPoly { uint32_t tag; int32_t code; uint32_t opaque_08[2]; u
 
 #ifdef SF_PS1_MATCHING
 /* Grenade bounce helpers of the prototype player.c (GrenadeSwap, GrenadeFuzzyLength, GrenadeDot, GrenadeFixDiv),
- * static inlines in the original unit; shared here so the PS1 matching unit of sub_80026808 (iWeaponGrenadeCB)
+ * static inlines in the original unit; shared here so the PS1 matching unit of iWeaponGrenadeCB (iWeaponGrenadeCB)
  * can inline them as the original did (their locals take reusable inline stack slots). AUTHORED names. */
 typedef struct SfGrenadeVec { int32_t vx, vy, vz, pad; } SfGrenadeVec;
 int32_t EGSMathFIXDiv(int32_t a, int32_t b);
@@ -262,11 +262,11 @@ static __inline uint8_t SfDamageGobjBlocksBlast(void *gobj)
 
 #ifdef SF_PS1_MATCHING
 /* Views and helpers of four small round-12 rows (claude_main_r12.c), file-scope in the original units: AUTHORED names.
- * sub_8003F4B0 (prototype interface.c func_8003FA60): the per-component clamp store is a static inline taking the
- * component address. sub_800937DC (prototype shadow.c func_800915DC): the prototype MAX/MIN macros. sub_8008E5D4 and
- * sub_8008F8B0 (prototype pickup.c func_8008C3A4, func_8008C534): object views. */
+ * InterfaceClampTargetCursorPoint (prototype interface.c func_8003FA60): the per-component clamp store is a static inline taking the
+ * component address. ShadowGetIntensity (prototype shadow.c func_800915DC): the prototype MAX/MIN macros. DoorCheckElevatorExit and
+ * DoorLiftStart (prototype pickup.c func_8008C3A4, func_8008C534): object views. */
 typedef struct SfTcVec { int32_t vx, vy, vz, pad; } SfTcVec;
-/* FORCED: shaping_local - authored helper used only to steer codegen (sub_8003F4B0 is a forced row). */
+/* FORCED: shaping_local - authored helper used only to steer codegen (InterfaceClampTargetCursorPoint is a forced row). */
 static __inline void SfTcClampAxis(int32_t *p, int32_t center, int32_t d, int32_t dist)
 {
     *p = center + d * 320 / dist;
@@ -289,7 +289,7 @@ typedef struct SfPkVec { int32_t vx, vy, vz, pad; } SfPkVec;
 #endif
 
 #ifdef SF_PS1_MATCHING
-/* Views of the collision grab routines sub_8006D708 and sub_8006ED44 (claude_main_r12.c; prototype collision.c func_8006D9F4,
+/* Views of the collision grab routines CollisionGobjUpdatePushMotion and CollisionGobjUpdateModeGrab (claude_main_r12.c; prototype collision.c func_8006D9F4,
  * func_8006EABC): AUTHORED names. SfCdActiveDetector is the prototype's static inline CollisionInfoActiveDetector (the
  * grab detector, else the current one); SF_GB_HALVE is the prototype HALVE macro. */
 typedef struct SfCdVec { int32_t vx, vy, vz, pad; } SfCdVec;
@@ -327,7 +327,7 @@ typedef struct SfGbGobj { uint8_t opaque_00[8]; SfGbAnim *anim; SfGbMove *move; 
 #endif
 
 #ifdef SF_PS1_MATCHING
-/* Views of sub_80031488 (claude_main_r12.c; prototype target.c func_80031F6C): AUTHORED names. */
+/* Views of TargetCalcAimScore (claude_main_r12.c; prototype target.c func_80031F6C): AUTHORED names. */
 typedef struct SfAvVec { int32_t vx, vy, vz, pad; } SfAvVec;
 typedef struct SfAvTarget { int16_t targetId; uint8_t opaque_02[52]; int16_t facing; int16_t angleScore; } SfAvTarget;
 typedef struct SfAvFrame { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfAvFrame;
@@ -340,7 +340,7 @@ typedef struct SfAvWeapon { uint8_t opaque_00[12]; uint32_t unk0 : 3; uint32_t k
 #endif
 
 #ifdef SF_PS1_MATCHING
-/* Radar views and helpers of the FORCED round-12 rows sub_8003E2D4, sub_800410D0, sub_8003C0B0 (claude_main_r12_forced.c; prototype interface.c func_8003E894, func_8004146C, func_8003C724): AUTHORED names. SfRdRadarXY is the prototype's static inline iRadarXY with its leftover block (FORCED, see below), SfRdPointAdd its iPointAdd, SfRdLevelScale its iLevelScale, SF_RD_XY/SF_RD_FIX12 its XY/FIX12 macros. */
+/* Radar views and helpers of the FORCED round-12 rows InterfacePlaceRadarHeading, InterfaceModeRadarAnimate, InterfacePlaceRadarBlip (claude_main_r12_forced.c; prototype interface.c func_8003E894, func_8004146C, func_8003C724): AUTHORED names. SfRdRadarXY is the prototype's static inline iRadarXY with its leftover block (FORCED, see below), SfRdPointAdd its iPointAdd, SfRdLevelScale its iLevelScale, SF_RD_XY/SF_RD_FIX12 its XY/FIX12 macros. */
 typedef struct SfRdPoint { int16_t vx, vy; } SfRdPoint;
 typedef union SfRdPointW { int32_t w; SfRdPoint p; } SfRdPointW;
 typedef struct SfRdRect { int16_t x, y, w, h; } SfRdRect;
@@ -363,7 +363,7 @@ typedef struct SfRdT3 { int32_t x, y, z; } SfRdT3;
 typedef struct SfRdMat { SfRdRows rows; int16_t : 16; SfRdT3 t; } SfRdMat;
 typedef union SfRdColor { uint8_t c[4]; uint32_t w; } SfRdColor;
 
-/* FORCED: sub_8003DB64 uses two color-sized shaping slots for the inlined
+/* FORCED: InterfaceMetersUpdate uses two color-sized shaping slots for the inlined
  * argument area and an empty constraint to keep the output pointer live.
  * Passing both colors by value at both sites grows the second frame offset. */
 static inline uint32_t sfBlendHud(SfRdColor *from, SfRdColor *to, int32_t weight)
@@ -489,7 +489,7 @@ typedef struct SfRdPGobj { uint8_t opaque_00[20]; SfRdTarget *target; } SfRdPGob
 
 #ifdef SF_PS1_MATCHING
 /* Joystick turn helpers of the prototype joystick.c (JoyAngleToMatrixYXZ, JoyAngleToForward, JoyArctan,
- * JoyGobjIsStill), static inlines in the original unit; shared here so the PS1 matching unit of sub_80038E1C
+ * JoyGobjIsStill), static inlines in the original unit; shared here so the PS1 matching unit of JoystickGobjTurn
  * (prototype JoystickGobjTurn) inlines them as the original did (their locals take the inline stack slots, the
  * arctangent result lives in memory, the still result is copied). SfJoyGobjIsStill has the retail test (type 5, 8
  * or 9; the prototype also tested CAS flag 2). AUTHORED names. */
@@ -544,7 +544,7 @@ static __inline uint8_t SfJoyGobjIsStill(SfJtGobj *gobj)
 }
 #endif
 #ifdef SF_PS1_MATCHING
-/* Joystick helpers for the PS1 matching unit of sub_800382B0 (prototype joystick.c func_800389E0): the prototype
+/* Joystick helpers for the PS1 matching unit of JoystickUpdateFacing (prototype joystick.c func_800389E0): the prototype
  * JoyAngleToMatrixYXZ / JoyAngleToForward again over the unit's own vector types, and JoyGobjIsStill split the way
  * retail inlines it (turn type 5/8/9 test, then CAS flag bit 1, each result copied).
  * FORCED: shaping_local - the split into SfJpTurnIsStill / SfJpCasIsStill and the int8_t still flag are authored to
@@ -612,7 +612,7 @@ static __inline int32_t SfJpGobjIsStill(SfJpGobj *gobj)
 }
 #endif
 #ifdef SF_PS1_MATCHING
-/* Aim-tracking types and helpers for the PS1 matching unit of sub_8007A49C (retail successor of the reconstruction's
+/* Aim-tracking types and helpers for the PS1 matching unit of AnimateAimLimbsAtPoint (retail successor of the reconstruction's
  * animate.c func_80079950): the unit's own vector/matrix/slot views, angle macros and small inline helpers; library
  * routines are declared as sfAn_* asm-label aliases over these types. FORCED constructs in this block (counted in the
  * row's marker): AnimUse (address taken only for gcc 2.7.2 temp-slot promotion), AnimSetS32 (pointer store) and the
@@ -1007,7 +1007,7 @@ static __inline void AnimUse(AnimVec *v) {
  */
 #endif
 #ifdef SF_PS1_MATCHING
-/* SortHMDs (sub_800D0058, egshmd.c) record views: HMD object, its info/position, the HMD sort list, the camera,
+/* SortHMDs (SortHMDs, egshmd.c) record views: HMD object, its info/position, the HMD sort list, the camera,
  * ordering tables, infrared images and the point-source slots. SfColorMax clamps a light colour component. */
 typedef struct SfHmdPos { uint8_t pad0[4]; int16_t r, g, b; int16_t level; uint8_t pad12[6]; int16_t fade; } SfHmdPos;
 typedef struct SfHmdInfo { uint8_t pad0[32]; uint32_t *hmd; uint32_t *hmdNear; uint32_t flags; } SfHmdInfo;

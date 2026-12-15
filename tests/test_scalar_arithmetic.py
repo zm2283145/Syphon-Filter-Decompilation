@@ -11,7 +11,7 @@ REPO=next(p for p in [HERE,*HERE.parents] if (p/'config/recovered_functions.json
 sys.path[:0]=[str(REPO/'tools'),str(REPO/'tests')]
 from compare_builds import exe_info
 MANIFEST=json.loads((REPO/'config/recovered_functions.json').read_text())
-NAMES=['EGSMath_ValueModulus','sub_80019630','sub_800196AC']
+NAMES=['EGSMath_ValueModulus','CameraWrapAngle','CameraUnwrapAngleNear']
 RETAIL=[0x800d92f0,0x80019630,0x800196ac];PROTO=[0x800d2e08,0x80019270,0x800192ec];SIZES=[132,124,56]
 IMPLEMENTATIONS=['native_layout','xport_bridge','xport_dispatch']
 INTMIN=-0x80000000;INTMAX=0x7fffffff

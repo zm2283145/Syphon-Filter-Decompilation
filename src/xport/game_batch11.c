@@ -1,9 +1,9 @@
 #include "symbol_addresses.h"
 #include "game_draft.h"
 sint32 sub_80034C00(void);
-sint32 sub_800346D0(sint32 a1);
+sint32 JoystickRequestBindingAction(sint32 a1);
 
-BOOL sub_8003D100(void)
+BOOL InterfaceRadarUpdate(void)
 {
     sint32 position_output[3];
     uint32 matrix_output[8];
@@ -99,7 +99,7 @@ BOOL sub_8003D100(void)
     ((sint16 *)matrix_output)[4] = 4096;
     sf_MatrixNormal_0(sf_draft_guest_address(&((sint16 *)matrix_output)[0]), sf_draft_guest_address(&((sint16 *)matrix_output)[0]));
     sf_TransposeMatrix(sf_draft_guest_address(&((sint16 *)matrix_output)[0]), sf_draft_guest_address(&((sint16 *)matrix_output)[0]));
-    sub_8003E2D4(sf_draft_guest_address(&((sint16 *)matrix_output)[0]));
+    InterfacePlaceRadarHeading(sf_draft_guest_address(&((sint16 *)matrix_output)[0]));
     sf_MulMatrix0(sf_draft_guest_address(v43), sf_draft_guest_address(&((sint16 *)matrix_output)[0]), sf_draft_guest_address(&((sint16 *)matrix_output)[0]));
     do
     {
@@ -168,15 +168,15 @@ BOOL sub_8003D100(void)
             position_output[1] = *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (v14 + 12)) + 4)) - *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, ((*SF_DRAFT_PTR(uint32, SF_ADDR_gObjPlayer)) + 12)) + 4));
             position_output[2] = *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (v14 + 12)) + 8)) - *SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, ((*SF_DRAFT_PTR(uint32, SF_ADDR_gObjPlayer)) + 12)) + 8));
             sf_ApplyMatrixLV(sf_draft_guest_address(&((sint16 *)matrix_output)[0]), sf_draft_guest_address(&position_output[0]), sf_draft_guest_address(&position_output[0]));
-            sub_8003C0B0(v3, sf_draft_guest_address(position_output));
+            InterfacePlaceRadarBlip(v3, sf_draft_guest_address(position_output));
             if (v15 == 53 || v15 == 101)
             {
-                sub_8003BE84(v3, -1);
+                InterfaceUpdateRadarBlipColor(v3, -1);
                 SF_DRAFT_PTR(uint32, 0x8011BB2Cu)[v3] = v18;
             }
             else
             {
-                sub_8003BE84(v3, v18);
+                InterfaceUpdateRadarBlipColor(v3, v18);
             }
             v20 = sf_EGSMathFIXMul(*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 2596)), 4096 - v18);
             v21 = *v4;
@@ -234,9 +234,9 @@ BOOL sub_8003D100(void)
         {
             v26 = 0;
         }
-        sub_8003CED0(sf_draft_guest_address(v26));
+        InterfacePlaceRadarBomb(sf_draft_guest_address(v26));
     }
-    return sub_8003BD80();
+    return InterfaceCycleRadarArrows();
 }
 
 sint32 sub_80034C30(sint32 entity_index)
@@ -340,7 +340,7 @@ sint32 sub_80034C30(sint32 entity_index)
                 w_u16(0x8010BB4Eu, buttons);
         }
     }
-    sub_80038AB4(0x8010BB3Cu, pad);
+    JoystickUpdateController(0x8010BB3Cu, pad);
     result = 5u;
     if (r_u32(0x8010BB40u) == 5u)
         return (sint32)result;
@@ -395,7 +395,7 @@ sint32 sub_80034C30(sint32 entity_index)
     result = r_u32(0x8010BB40u);
     if (result == 6u)
     {
-        sub_80039410(0x8010BB3Cu);
+        JoystickUpdateWeaponSelect(0x8010BB3Cu);
         result = r_u32(0x8010BB40u);
     }
     if (result != 5u)
@@ -574,7 +574,7 @@ sint32 sub_800630C0(sint32 a1, sint32 a2)
                             }
                         }
                     }
-                    v30 = sub_8003352C(v27, 0);
+                    v30 = TargetResolveShot(v27, 0);
                     if ((*SF_DRAFT_PTR(_DWORD, (v5 + 32)) & 0x4000000) == 0 && *SF_DRAFT_PTR(_BYTE, (v5 + 82)) == 5 && (sf_rand() & 1) == 0)
                     {
                         v32 = sf_rand();
@@ -718,7 +718,7 @@ sint32 sub_800630C0(sint32 a1, sint32 a2)
     return result;
 }
 
-sint32 sub_80029048(sint32 a1, sint32 a2, uint32 a3, sint32 a4)
+sint32 CASStartSequence(sint32 a1, sint32 a2, uint32 a3, sint32 a4)
 {
     FUNCTION_MARKER(0x80029048u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -806,7 +806,7 @@ sint32 sub_80029048(sint32 a1, sint32 a2, uint32 a3, sint32 a4)
     }
     if (!v43)
         return result;
-    result = sub_8002833C(a1, v39, sf_draft_guest_address(&state_copy[0]), v40);
+    result = CASSequenceCanStart(a1, v39, sf_draft_guest_address(&state_copy[0]), v40);
     if (!result)
         return result;
     v16 = 0;
@@ -894,7 +894,7 @@ sint32 sub_80029048(sint32 a1, sint32 a2, uint32 a3, sint32 a4)
                                 v26 = 32 * v24 + v43;
                                 if (*SF_DRAFT_PTR(_BYTE, v26))
                                 {
-                                    sub_80028720(a1, -1, v24);
+                                    CASSwapActionFlags(a1, -1, v24);
                                     if (*SF_DRAFT_PTR(_DWORD, (v26 + 24)))
                                     {
                                         v27 = v11;
@@ -1232,7 +1232,7 @@ sint32 sub_8008507C(sint32 a1, uint32 a2, sint32 a3, sint32 a4, uint32 a9, uint3
                     v45 = (uint8)*v12;
                     if (v45 == 37)
                     {
-                        *a9_view += sub_8008798C(sf_draft_guest_address(++v12), v35);
+                        *a9_view += TextGetButtonIconGlyph(sf_draft_guest_address(++v12), v35);
                         v46 = (uint8)*v12;
                         if (v46 == 114 || v46 == 108 || v46 == 115)
                             ++v12;
@@ -1242,7 +1242,7 @@ sint32 sub_8008507C(sint32 a1, uint32 a2, sint32 a3, sint32 a4, uint32 a9, uint3
                         v47 = 0;
                         if (a1)
                             v47 = (*SF_DRAFT_PTR(_DWORD, a1) & 0x10) != 0;
-                        *a9_view += (uint8)sub_800876F0(v45, v35, v47);
+                        *a9_view += (uint8)TextGetGlyphIndex(v45, v35, v47);
                     }
                     v37 += 11;
                     v35 += 44;
@@ -1324,7 +1324,7 @@ sint32 sub_8008507C(sint32 a1, uint32 a2, sint32 a3, sint32 a4, uint32 a9, uint3
     }
 }
 
-sint32 sub_8003DB64(void)
+sint32 InterfaceMetersUpdate(void)
 {
     FUNCTION_MARKER(0x8003DB64u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -1439,7 +1439,7 @@ sint32 sub_8003DB64(void)
         *SF_DRAFT_PTR(_WORD, (SF_DRAFT_GP + 680)) = v14;
     }
 LABEL_22:
-    sub_8003D99C(0, (SF_DRAFT_PTR(uint8, 0x80011BA8u)[*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 724))] == 0));
+    InterfaceAnimateRadarLine(0, (SF_DRAFT_PTR(uint8, 0x80011BA8u)[*SF_DRAFT_PTR(_DWORD, (SF_DRAFT_GP + 724))] == 0));
     if (v5 == v12)
     {
         v21 = v5;
@@ -1514,7 +1514,7 @@ LABEL_22:
         sub_80086018(v28);
         *SF_DRAFT_PTR(_WORD, (SF_DRAFT_GP + 682)) = -1;
     }
-    sub_8003D99C(1, v24 != -1);
+    InterfaceAnimateRadarLine(1, v24 != -1);
     if (v24 < 0)
         v24 = 0;
     if (v24 != v29)
@@ -1589,7 +1589,7 @@ LABEL_69:
         sub_80086018(*SF_DRAFT_PTR(uint16, (SF_DRAFT_GP + 684)));
         *SF_DRAFT_PTR(_WORD, (SF_DRAFT_GP + 684)) = -1;
     }
-    sub_8003D99C(2, v36);
+    InterfaceAnimateRadarLine(2, v36);
     if (v36 != v44)
     {
         v49 = v44 - 5;

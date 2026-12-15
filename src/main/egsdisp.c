@@ -1125,9 +1125,9 @@ void EGSDisplayRegisterFootprint(uint8_t *footprint, int texture, int sector)
 
 
 /* SF1 unit: claude_main_r9_forced part 2 of 3 */
-/* 0x800C84F4: sub_800C84F4 (counterpart of the prototype SIPHON.MAP iEGSDisplaySort, egsdisp.c; inventory name kept). Sorts one camera: clears the sort counters, sets gPacketAreaEnd from the draw buffer packet area, skips the sprite and polygon lists before the second display frame or for camera 0 while the stream flag is set (retail), sorts the sprites (fast sprites for camera 1, otherwise a texture-page packet plus GsSortSprite), runs the point-source setup, HMD, EMD and Gs sorters (the Gs sorter on the scratchpad stack), sorts the line list, then copies the polygon packets into the packet area with the malformed-primitive check, clamping the OT depth and adding a texture-page packet for semi-transparent primitives (retail: whenever the primitive is flagged 0x02000000 in its code word). No video-mode border box in this revision. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching; host builds keep their existing stand-in, if any. */
+/* 0x800C84F4: iEGSDisplaySort (counterpart of the prototype SIPHON.MAP iEGSDisplaySort, egsdisp.c; inventory name kept). Sorts one camera: clears the sort counters, sets gPacketAreaEnd from the draw buffer packet area, skips the sprite and polygon lists before the second display frame or for camera 0 while the stream flag is set (retail), sorts the sprites (fast sprites for camera 1, otherwise a texture-page packet plus GsSortSprite), runs the point-source setup, HMD, EMD and Gs sorters (the Gs sorter on the scratchpad stack), sorts the line list, then copies the polygon packets into the packet area with the malformed-primitive check, clamping the OT depth and adding a texture-page packet for semi-transparent primitives (retail: whenever the primitive is flagged 0x02000000 in its code word). No video-mode border box in this revision. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching; host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_800C84F4(void *cameraArg, uint8_t sortHMDs)
+int32_t iEGSDisplaySort(void *cameraArg, uint8_t sortHMDs)
 {
     typedef struct SfDsNode { void *data; uint8_t pad04[4]; struct SfDsNode *next; } SfDsNode;
     typedef struct SfDsCamera {
@@ -1169,7 +1169,7 @@ int32_t sub_800C84F4(void *cameraArg, uint8_t sortHMDs)
     extern void a_prim_(uint32_t *ot, void *prim) __asm__("a_prim");
     extern void InitPointSources_(void *anim) __asm__("InitPointSources");
     extern void FinalizePointSources_(void) __asm__("FinalizePointSources");
-    extern void sub_800D0058(SfDsCamera *camera, SfDsNode *anims, int32_t buffer);
+    extern void SortHMDs(SfDsCamera *camera, SfDsNode *anims, int32_t buffer);
     extern void sub_800D3100(SfDsCamera *camera, SfDsNode *anims, int32_t buffer);
     extern void sub_800CDE88(SfDsCamera *camera, SfDsNode *anims, uint16_t buffer);
     extern void EGSMiscMemcpy_(void *dst, void *src, int32_t words) __asm__("EGSMiscMemcpy");
@@ -1231,7 +1231,7 @@ int32_t sub_800C84F4(void *cameraArg, uint8_t sortHMDs)
             InitPointSources_(camera->refAnim);
         }
         if (sortHMDs) {
-            sub_800D0058(camera, anims, gSortBuffer);
+            SortHMDs(camera, anims, gSortBuffer);
         }
         if (camera->index == 0) {
             FinalizePointSources_();
@@ -1673,9 +1673,9 @@ int32_t EGSDisplayRegisterHMDDamage(void *anim, int32_t bone, int32_t *in, int32
 }
 
 /* SF1 unit: claude_mainb_r15 part 2 of 2 */
-/* 0x800C9140: sub_800C9140 = retail EGSDisplaySortFogScrim (6 arguments; called twice from sub_800C973C/EGSDisplaySort; SF2/SF3 have a shorter 784-byte EGSDisplaySortFogScrim). Sets camera 0's projection and view (counter cleared, view matrix copied from the camera frame), builds the scrim matrix at the camera position (height optionally rescaled about the fog base height, rounded toward zero), stores primitive class/flags/depth into the fog record, flips the Y axis of the matrix, then sorts the fog (EGSDisplaySortFog) and adds a draw-mode tpage packet; unless mode 4, also a full-screen semi-transparent TILE in the fog colour (infrared camera: green channel = brightest fog channel, via MAX) and a SetDrawMode packet with the fog's blend rate. Written fresh from the retail disassembly (the Copilot draft round192-render-fog-scrim.c scored 88/270). FORCED (publisher r11, delivered clean): duplicate_alias - the camera frame pointer is read through two views (local CAMERA for the matrix copy, header gCameraArray.frame_00 for the position); the delivered dead store 'pos.y = y; pos.y = y + base' was rewritten as 'pos.y = y; pos.y += base' (exact; without the first store 266/267). Borderline (ordinary C): block-scope CAMERA/FOG/OT macros view the header-typed gCameraArray prefix, the int32 header gFogInfo and the void* OT parameter through local struct types; the post-call camera-position reads use the header's gCameraArray.frame_00 (SfAddress) cast to SfMatrix32*; MAX is a block-local macro. PS1-only. */
+/* 0x800C9140: EGSDisplaySortFogScrim = retail EGSDisplaySortFogScrim (6 arguments; called twice from EGSDisplaySort/EGSDisplaySort; SF2/SF3 have a shorter 784-byte EGSDisplaySortFogScrim). Sets camera 0's projection and view (counter cleared, view matrix copied from the camera frame), builds the scrim matrix at the camera position (height optionally rescaled about the fog base height, rounded toward zero), stores primitive class/flags/depth into the fog record, flips the Y axis of the matrix, then sorts the fog (EGSDisplaySortFog) and adds a draw-mode tpage packet; unless mode 4, also a full-screen semi-transparent TILE in the fog colour (infrared camera: green channel = brightest fog channel, via MAX) and a SetDrawMode packet with the fog's blend rate. Written fresh from the retail disassembly (the Copilot draft round192-render-fog-scrim.c scored 88/270). FORCED (publisher r11, delivered clean): duplicate_alias - the camera frame pointer is read through two views (local CAMERA for the matrix copy, header gCameraArray.frame_00 for the position); the delivered dead store 'pos.y = y; pos.y = y + base' was rewritten as 'pos.y = y; pos.y += base' (exact; without the first store 266/267). Borderline (ordinary C): block-scope CAMERA/FOG/OT macros view the header-typed gCameraArray prefix, the int32 header gFogInfo and the void* OT parameter through local struct types; the post-call camera-position reads use the header's gCameraArray.frame_00 (SfAddress) cast to SfMatrix32*; MAX is a block-local macro. PS1-only. */
 #ifdef SF_PS1_MATCHING
-void sub_800C9140(uint32_t primitiveClass, uint32_t flags, int32_t mode, int32_t depth, void *otArg,
+void EGSDisplaySortFogScrim(uint32_t primitiveClass, uint32_t flags, int32_t mode, int32_t depth, void *otArg,
                   uint8_t useCameraHeight)
 {
     typedef struct SfFsCamera {
@@ -1876,7 +1876,7 @@ void EGSDisplaySubdividePolys(void)
 /* SF1 unit: demo_map_matches part 231 of 270 */
 #ifdef SF_PS1_MATCHING
 /* Retail 0x800C9714: display interrupt that turns off the scheduled flashlight. */
-void sub_800C9714(void)
+void EGSDisplayFlashlightOffInterrupt(void)
 {
     extern uint8_t SfInterruptFlashlight[];
     extern uint32_t sfInterruptFlashlightOff(uint32_t slot) __asm__("EGSDisplayFlashlightOff");
@@ -1897,9 +1897,9 @@ void sub_800C9714(void)
 #pragma warning(disable: 4244) /* narrowing stores mirror the original byte and halfword writes */
 #endif
 
-/* 0x800C973C: sub_800C973C (counterpart of the prototype SIPHON.MAP EGSDisplaySort, egsdisp.c; inventory name kept; SF2/SF3 twins EGSDisplaySort). Per-frame display sort: retail stream mode (with three or more cameras the packet area of draw buffer 1 shrinks or grows by 8188 bytes when SfStreamFlags bit 0 changes, asserting against the OT tag, then DrawSync), frame counters, the player gouraud light (OuterProduct12 + three GsSetFlatLight), interrupt queue, work base, flashlight entry list with the retail head index, texture animations, Gabe view reset, the camera loop (now from the last camera down; camera frames copied only for active cameras; OT clear only for active cameras; iEGSDisplaySort gets the tick), gamma OT clear and fade (now also in the first 8 ticks), fog scrim pair with the random fog flashlight (sub_800C9140 = the 6-argument retail EGSDisplaySortFogScrim), EGSDisplaySubdividePolys on the scratchpad stack, packet load, buffer swap, infrared image re-link (depth clamp, tag, AddPrim below 8189), movie path, frame-rate wait, and (retail) the stream overload fallback (PlayerRollSndCASAnimCB, clear the stream bit, DrawSync) instead of EGSDeviceRender. ORIGINAL INLINE ASM: scratchpad stack switch (SF_SPAD_STACK_ENTER/LEAVE) around the EGSDisplaySubdividePolys call, words 0x800CA290-0x800CA2A0 and 0x800CA2A8-0x800CA2B0 (the call itself is C). FORCED (3 constructs, the same three the publisher flagged in SF3's EGSDisplaySort twin): duplicate-alias local lv for the image record, the prototype's temporary-plus-recomputed angle ternary, and the gFLArray[n].angle store beside the e pointer (each removal test in its comment; best natural form 216/951 words, 3800 B). Borderline (kept as ordinary C): image start/end/mark typed int32_t (retail compares them signed), the if + do/while form of the image loop (the for form leaves the alias copy in a filled delay slot), static const up vector (its own rodata, 0x800138B0/16). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/egsdisp.c, used with the author's permission) as orientation. PS1-only. */
+/* 0x800C973C: EGSDisplaySort (counterpart of the prototype SIPHON.MAP EGSDisplaySort, egsdisp.c; inventory name kept; SF2/SF3 twins EGSDisplaySort). Per-frame display sort: retail stream mode (with three or more cameras the packet area of draw buffer 1 shrinks or grows by 8188 bytes when SfStreamFlags bit 0 changes, asserting against the OT tag, then DrawSync), frame counters, the player gouraud light (OuterProduct12 + three GsSetFlatLight), interrupt queue, work base, flashlight entry list with the retail head index, texture animations, Gabe view reset, the camera loop (now from the last camera down; camera frames copied only for active cameras; OT clear only for active cameras; iEGSDisplaySort gets the tick), gamma OT clear and fade (now also in the first 8 ticks), fog scrim pair with the random fog flashlight (EGSDisplaySortFogScrim = the 6-argument retail EGSDisplaySortFogScrim), EGSDisplaySubdividePolys on the scratchpad stack, packet load, buffer swap, infrared image re-link (depth clamp, tag, AddPrim below 8189), movie path, frame-rate wait, and (retail) the stream overload fallback (PlayerRollSndCASAnimCB, clear the stream bit, DrawSync) instead of EGSDeviceRender. ORIGINAL INLINE ASM: scratchpad stack switch (SF_SPAD_STACK_ENTER/LEAVE) around the EGSDisplaySubdividePolys call, words 0x800CA290-0x800CA2A0 and 0x800CA2A8-0x800CA2B0 (the call itself is C). FORCED (3 constructs, the same three the publisher flagged in SF3's EGSDisplaySort twin): duplicate-alias local lv for the image record, the prototype's temporary-plus-recomputed angle ternary, and the gFLArray[n].angle store beside the e pointer (each removal test in its comment; best natural form 216/951 words, 3800 B). Borderline (kept as ordinary C): image start/end/mark typed int32_t (retail compares them signed), the if + do/while form of the image loop (the for form leaves the alias copy in a filled delay slot), static const up vector (its own rodata, 0x800138B0/16). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/egsdisp.c, used with the author's permission) as orientation. PS1-only. */
 #ifdef SF_PS1_MATCHING
-int32_t sub_800C973C(uint8_t run, int32_t tick)
+int32_t EGSDisplaySort(uint8_t run, int32_t tick)
 {
     typedef struct SfEdVec { int32_t vx, vy, vz, pad; } SfEdVec;
     typedef struct SfEdMat { int16_t m[3][3]; int16_t pad; int32_t t[3]; } SfEdMat;
@@ -1988,10 +1988,10 @@ int32_t sub_800C973C(uint8_t run, int32_t tick)
     extern void GsInitCoordinate2_(void *super, SfEdCoord *base) __asm__("GsInitCoordinate2");
     extern void GsSetLightMode_(int32_t mode) __asm__("GsSetLightMode");
     extern void GsSetFogParam_(void *fog) __asm__("GsSetFogParam");
-    extern int32_t iEGSDisplaySort_(SfEdCam *camera, uint8_t sortHMDs, int32_t tick) __asm__("sub_800C84F4");
+    extern int32_t iEGSDisplaySort_(SfEdCam *camera, uint8_t sortHMDs, int32_t tick) __asm__("iEGSDisplaySort");
     extern void EGSDisplaySortFade_(SfEdOt *ot) __asm__("EGSDisplaySortFade");
-    extern void EGSDisplaySortFogScrim_(int32_t a, int32_t b, int32_t c, int32_t d, SfEdOt *ot, int32_t flag) __asm__("sub_800C9140");
-    extern void FogFlashlightOff_(void) __asm__("sub_800C9714");
+    extern void EGSDisplaySortFogScrim_(int32_t a, int32_t b, int32_t c, int32_t d, SfEdOt *ot, int32_t flag) __asm__("EGSDisplaySortFogScrim");
+    extern void FogFlashlightOff_(void) __asm__("EGSDisplayFlashlightOffInterrupt");
     extern void EGSDisplayFlashlightInit_(uint32_t *light) __asm__("EGSDisplayFlashlightInit");
     extern void EGSDisplayFlashlightFrame_(uint32_t *light, SfEdFrame *frame, int32_t z) __asm__("EGSDisplayFlashlightFrame");
     extern void EGSDisplayFlashlightParams_(uint32_t *light, int32_t a, int32_t b, int32_t c) __asm__("EGSDisplayFlashlightParams");
@@ -2301,8 +2301,8 @@ int32_t sub_800C973C(uint8_t run, int32_t tick)
 
 
 /* SF1 unit: claude_main_r3 part 34 of 35 */
-/* 0x800CA618: sub_800CA618 (retail inventory name). Resets the graphics system and both display buffers and clears the gamma and main ordering tables. Match-main round 3, reconstructed from the US retail executable. */
-void sub_800CA618(void)
+/* 0x800CA618: EGSDisplayResetBuffers (retail inventory name). Resets the graphics system and both display buffers and clears the gamma and main ordering tables. Match-main round 3, reconstructed from the US retail executable. */
+void EGSDisplayResetBuffers(void)
 {
     extern SfOrderingTable SfDisplayGammaOts[];
     extern void GsSwapDispBuff(void);
@@ -2339,11 +2339,11 @@ void sub_800CA6EC(void)
 /* 0x800CA718: EGSDisplayFadeFull (prototype and demo MAP name; the demo map gives the same 56-byte size after DoFadeCallback). Sets the full fade level and applies it. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void EGSDisplayFadeFull(void)
 {
-    extern void sub_800CA618(void);
+    extern void EGSDisplayResetBuffers(void);
 
     SfHalf_801164D8 = 1;
     SfHalf_801164DA = 255;
-    sub_800CA618();
+    EGSDisplayResetBuffers();
     sub_800CA6EC();
 }
 
@@ -2397,7 +2397,7 @@ void EGSDisplayReinitCameras(void)
 
 
 /* SF1 unit: egs_misc_b part 24 of 28 */
-void sub_800CA750(void)
+void EGSDisplayFadeClear(void)
 {
     SfHalf_801164D8 = 0;
     SfHalf_801164DA = gAmbientLightBytes[0];
@@ -2406,8 +2406,8 @@ void sub_800CA750(void)
 
 
 /* SF1 unit: claude_main_r2 part 5 of 8 */
-/* 0x800CA780: sub_800CA780 (retail inventory name). Runs the pending display callback, stores a*b (b limited to 1..255, else 0) as its delay and installs the new callback; returns 1. Match-main round 2, reconstructed from the US retail executable. */
-int32_t sub_800CA780(int32_t a, int32_t b, void (*callback)(void))
+/* 0x800CA780: EGSDisplayFadeStart (retail inventory name). Runs the pending display callback, stores a*b (b limited to 1..255, else 0) as its delay and installs the new callback; returns 1. Match-main round 2, reconstructed from the US retail executable. */
+int32_t EGSDisplayFadeStart(int32_t a, int32_t b, void (*callback)(void))
 {
     extern void (*SfPendingDisplayCallback)(void);
     extern int16_t SfHalf_801164D8;
@@ -2837,7 +2837,7 @@ void EGSDisplayInitBillboardAnimation(uint8_t *billboard, int16_t *frames, int32
  * signed halfword slot. offset_arithmetic uses the 244-byte camera
  * stride. dummy_argument reflects the ignored second argument of
  * EGSFrameCreate. */
-int32_t sub_800CB250(SfFrame *parent, SfVector3 *posPtr, uint16_t dist, void *region, uint16_t priority,
+int32_t EGSCameraCreate(SfFrame *parent, SfVector3 *posPtr, uint16_t dist, void *region, uint16_t priority,
                      uint8_t otShift, int32_t unused, void **out)
 {
     typedef struct SfCcCamera {
@@ -2975,7 +2975,7 @@ uint32_t EGSDisplayFlashlightOff(uint32_t slot)
 }
 
 /* 0x800CDB54: same instruction shape as Syphon Filter 2 (SCUS-94451) ssXAAttenuate at 0x800B2694. Retail name unknown. */
-void sub_800CDB54(uint32_t value)
+void EGSDisplaySetFrameInterval(uint32_t value)
 {
     extern int16_t SfHalf_80116484;
     SfHalf_80116484 = value;
@@ -3200,9 +3200,9 @@ int32_t EGSFrameLinkParent(SfFrame *frame, SfFrame *parent)
 }
 
 /* SF1 unit: demo_map_matches part 160 of 270 */
-/* 0x800CBF44: sub_800CBF44 (prototype SIPHON.MAP EGSAnimHMDLink (egsdisp.c); the name stays sub_ because existing callers declare it). HMD model link: binds the HMD data to the animation's model (flag 0x400000) and, for a single instance or an uncached multi-copy model, allocates the cache list and per-copy frame and rotation tables, creates one frame per HMD block from the block's rotation and translation, then links each frame to its parent block's frame or to the animation root. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x800CBF44: EGSAnimHMDLink (prototype SIPHON.MAP EGSAnimHMDLink (egsdisp.c); the name stays sub_ because existing callers declare it). HMD model link: binds the HMD data to the animation's model (flag 0x400000) and, for a single instance or an uncached multi-copy model, allocates the cache list and per-copy frame and rotation tables, creates one frame per HMD block from the block's rotation and translation, then links each frame to its parent block's frame or to the animation root. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_800CBF44(uint8_t *anim, uint8_t *hmdData, void *anims, int32_t copies)
+void EGSAnimHMDLink(uint8_t *anim, uint8_t *hmdData, void *anims, int32_t copies)
 {
     typedef struct SfHlMtx { int16_t r[3][3]; int16_t pad; int32_t t[3]; } SfHlMtx;
     typedef struct SfHlCache { int32_t count; uint8_t *slots; } SfHlCache;
@@ -3477,7 +3477,7 @@ void EGSDisplayStopLevel(void)
     for (i = 0; i < 3; i++) {
         EGSDisplayFlushCamera((SfDisplayView *)&SF_STOP_CAMERAS[i]);
     }
-    sub_800CA750();
+    EGSDisplayFadeClear();
 #undef SF_STOP_CAMERAS
 #undef SF_STOP_TEXANIM
 #undef SF_STOP_FLASHLIGHT
@@ -3840,9 +3840,9 @@ void iEGSDisplayToLetterbox(void (*callback)(void))
 }
 
 /* SF1 unit: demo_map_matches part 109 of 270 */
-/* 0x800CDBC8: sub_800CDBC8 (authored name; already bound under this name for its callers). Depth-fogs a primitive colour: when gFogFlag is set and the depth lies past the near fog distance from gTerrainFog, scales the RGB bytes at +20..+22 by the remaining distance to the far fog plane (clearing them at or beyond it). Reconstructed from the US retail executable. */
+/* 0x800CDBC8: EGSDisplayFogPrimColor (authored name; already bound under this name for its callers). Depth-fogs a primitive colour: when gFogFlag is set and the depth lies past the near fog distance from gTerrainFog, scales the RGB bytes at +20..+22 by the remaining distance to the far fog plane (clearing them at or beyond it). Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-void sub_800CDBC8(uint8_t *prim, int32_t depth)
+void EGSDisplayFogPrimColor(uint8_t *prim, int32_t depth)
 {
     extern int32_t gFogFlag;
     int32_t fogNear = gTerrainFog & 0xFFFF;

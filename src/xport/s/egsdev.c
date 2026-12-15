@@ -27,7 +27,7 @@ void sf_draft_missing_gte_800D1898_1(sint32 *output1);
 void sf_draft_missing_gte_800D1898_2(sint32 *output1);
 void sf_draft_missing_gte_800D3CB4_1(sint32 input1, sint32 *output2);
 /* TODO Resolve external dependency signatures */
-void sub_80016DA0(uint32 entity);
+void GameObjectApplyStartOffset(uint32 entity);
 
 uint32 sf_InterfaceCountdownAbort();
 uint32 sub_8004027C();
