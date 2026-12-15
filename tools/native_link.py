@@ -261,12 +261,34 @@ def cd_result(units, targets):
     return base, ('MAIN', 'CD_sync', 0x234, 'cdResult')
 
 
+def xa_header(units, targets):
+    """CdGetSector forwards the destination and 16-word block count to DMA channel 3."""
+    code = {u.name: u for u in units if u.bank == 'MAIN' and u.code}
+    high, low, dest, _, call, count = struct.unpack_from('<6I', targets['MAIN', 'SfXAReadyCallback'], 0x190)
+    wrapper, = struct.unpack_from('<I', targets['MAIN', 'CdGetSector'], 8)
+    transfer = targets['MAIN', 'CD_getsector']
+    base = address_pair(high, low)
+    if (high >> 16 != 0x3c10 or low >> 16 != 0x2610 or dest != 0x02002021 or count != 0x24050010
+            or base != code['SfXAReadyCallback'].bindings['SfXASectorHeader_80122388']
+            or not BSS_START <= base <= BSS_END - 64
+            or call != 0x0c000000 | ((code['CdGetSector'].start >> 2) & 0x3ffffff)
+            or wrapper != 0x0c000000 | ((code['CD_getsector'].start >> 2) & 0x3ffffff)
+            or address_pair(*struct.unpack_from('<II', transfer, 0x5c)) != 0x80114fc0
+            or address_pair(*struct.unpack_from('<II', transfer, 0x70)) != 0x80114fc4
+            or struct.unpack_from('<II', transfer, 0x68) != (0xac440000, 0x3c020001)
+            or struct.unpack_from('<II', transfer, 0x78) != (0x00a22825, 0xac650000)
+            or struct.unpack_from('<II', targets['MAIN', 'D_80114FA0'], 32) != (0x1f8010b0, 0x1f8010b4)):
+        raise ValueError('Unexpected XA sector transfer')
+    return base, ('MAIN', 'SfXAReadyCallback', 0x1a0, 'SfXASectorHeader_80122388')
+
+
 def add_storage(units, targets, folder, gp, sdk):
     # Merge overlapping views, not gaps. A witnessed field is not evidence for
     # the rest of its containing structure or for initialized data credit.
     camera, witness = camera_word(targets, gp)
     result, copy = cd_result(units, targets)
-    spans = {(camera, 4): witness, (result, 8): copy}
+    header, transfer = xa_header(units, targets)
+    spans = {(camera, 4): witness, (result, 8): copy, (header, 64): transfer}
     sdk_bindings = {}
     for name, addr, size, proof in sdk:
         if size is not None:
