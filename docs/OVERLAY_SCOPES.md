@@ -76,8 +76,8 @@ be named. `absolute_symbols` names evidenced link-time constants (non-zero,
 word-aligned, below 0x00200000) that retail loads with `la`; they can never
 name RAM or code.
 
-US 1.0 MOVIE has 4,512 bytes of verified game Code and 11,376 bytes of
-independently linked SDK Code, or 15,888 of 16,800 bytes. Its 4,668 Data
+US 1.0 MOVIE has 4,512 bytes of verified game Code and 12,288 bytes of
+independently linked SDK Code, or all 16,800 bytes. Its 4,668 Data
 bytes are separately matched. US v1.1 retains its independent 4,228-byte
 MOVIE Code proof without SDK credit. Report spans are not a function census.
 
@@ -107,15 +107,32 @@ the same bank.
 
 #### US 1.0 MOVIE SDK reporting
 
-Run `python tools/verify_movie_sdk.py` with the original US bank and
-`SF_PSYQ_LIB` pointing to the pinned 4.3 LIB directory. Unlike the masked
-placement audit, this links the nine whole objects above **without reading
-relocation values from retail**. It resolves 299 jumps, 314 HI/LO pairs and
+Run `python tools/verify_movie_sdk.py` with the original US bank,
+`SF_PSYQ_LIB` pointing to the pinned 4.3 LIB directory and `SF_PSYQ_LIB_42`
+pointing to the pinned 4.2 LIB directory (default: the sibling `4.2/LIB`).
+Unlike the masked placement audit, this links the nine whole objects above
+and the 4.2 `VLC_C` object **without reading relocation values from retail**.
+For the nine 4.3 objects it resolves 299 jumps, 314 HI/LO pairs and
 32 absolute table entries from object expressions, MAIN exports and explicit
 address bindings, then compares all `.text` and `.rdata` bytes against the
 authenticated bank. Mutable data and BSS are address bindings only.
 
-The nine objects contribute **11,264** of their 11,280 linked `.text`
+The MPEG decoder at `0x8013F150`–`0x8013F4E0` is the PsyQ 4.2 `VLC_C`
+object from `LIBPRESS.LIB` (dated 1998-01-21, 81,950 bytes, SHA256
+`318ecc3ce69cebdc934434335f7ad77f1763999b00270b8c1ea9f1f7dec792b4`), taken
+from the archive.org item `psyq-420.7z`. Its 912-byte `.text` has 12 HI16/LO16
+relocations, all against its own `.data`, and no external references. Its
+placement follows from link order alone: `.text` starts where BUILD's ends and
+ends at LIBMCRD; its 48-byte `.data` starts where BUILD's ends (`0x8014299C`)
+and ends at LIBMCRD's (`0x801429CC`). The 4.2 `LIBPRESS` and `BUILD` objects are
+identical to 4.3, so only `VLC_C` comes from 4.2. PsyQ 4.3, 4.4 and the
+[4.5 comparison archive](https://github.com/FoxdieTeam/psyq_sdk/tree/c2ef6aec5823c6ca3a2ceef4ee370495e92fa4d2/psyq_4.5/lib)
+have a 16-byte-shorter `VLC_C` that does not set COP0 Status bit 17, and match
+only 207 of 224 relocation-masked words. The 4.2 archive, like the 4.3 and 4.4
+archives, is a private checksum-pinned input and is never committed or
+redistributed.
+
+The ten objects contribute **12,176** of their 12,192 linked `.text`
 bytes. The last 16 bytes of END are verified but outside Code. The only
 exception to the 64-byte minimum is the seven 16-byte LIBCARD services
 at `0x80140E50`–`0x80140E90` and `0x80141760`–`0x80141790` (ends exclusive):
@@ -125,17 +142,12 @@ an export at offset zero and unique, exact, unpatched text at its assigned
 address in the authenticated bank. The generic placement audit is unchanged.
 
 `tools/matching.py` builds separate objdiff bases from these linked objects.
-The `movie_sdk` ledger records the 16 allocation fingerprints, independently
+The `movie_sdk` ledger records the 17 allocation fingerprints, independently
 of the game compiler ledger. ROM-free CI reproduces the manifest and checks
 the partition and report, not the private archives. The `overlay_sdk` category
 is a subset of `overlay_movie` and `overlays`, never additional bytes. Its
 symbols denote allocations, not individual recovered game functions. These
 units earn no Data, functional or linked-completion credit.
-
-The 912 bytes at `0x8013F150` before LIBMCRD remain unmatched. PsyQ 4.3,
-4.4 and the [4.5 comparison archive](https://github.com/FoxdieTeam/psyq_sdk/tree/c2ef6aec5823c6ca3a2ceef4ee370495e92fa4d2/psyq_4.5/lib)
-each match only 207 of 224 relocation-masked `VLC_C` words. The standalone
-4.5 VLC objects have the same text and relocations as the archive.
 
 A successful private probe alone does not change reported progress. Recovered
 data likewise needs an authored,
@@ -189,7 +201,7 @@ namespace guards without game inputs or compiler downloads.
 
 Both supplied US builds independently authenticate these identical overlay files.
 Code/Data values below are supported bytes. US 1.0 matches 191,372 game
-and 11,376 SDK Code bytes out of 203,660, plus all 54,464 supported Data
+and 12,288 SDK Code bytes out of 203,660, plus all 54,464 supported Data
 bytes. Mission scopes are minima, not complete bank inventories.
 The other retail versions retain their independent main-executable category.
 Regional whole-file differences and aliases are tracked separately in

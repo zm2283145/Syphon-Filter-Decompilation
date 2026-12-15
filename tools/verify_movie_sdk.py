@@ -1,4 +1,11 @@
-"""Independently link US MOVIE's whole PsyQ 4.3 modules. No game C or Data credit."""
+"""Independently link US MOVIE's whole PsyQ SDK modules. No game C or Data credit.
+
+Most modules come from the PsyQ 4.3 libraries in SF_PSYQ_LIB. The MPEG VLC
+decoder (VLC_C) is the PsyQ 4.2 build, which is 16 bytes larger than the 4.3
+one, so it comes from the pinned 4.2 LIBPRESS.LIB in SF_PSYQ_LIB_42 (default:
+the sibling 4.2/LIB directory). SDK archives are private inputs and are never
+committed.
+"""
 import hashlib
 import json
 import os
@@ -15,12 +22,17 @@ ARCHIVES = {
     'LIBPRESS': 'ce8f46913cab0febbf1fbdf733f9ce257bab4d5571eff5ccee91e6cd3f7dfba5',
     'LIBMCRD': '1f685d332f37419689039969718798d761b50d63e6301b1b32e7e5fec4348abd',
     'LIBCARD': '15023bb311815e16a10aeb6378271a4ae1fe5d77b52693774fff2f44d07dfb05',
+    # PsyQ 4.2 LIBPRESS.LIB (1998-01-21), from archive.org item psyq-420.7z.
+    'LIBPRESS42': '318ecc3ce69cebdc934434335f7ad77f1763999b00270b8c1ea9f1f7dec792b4',
 }
+# Archive key -> (file name, SDK version directory).
+ARCHIVE_FILES = {'LIBPRESS42': ('LIBPRESS.LIB', '4.2')}
 
 # Archive, object, .text base, other section bindings (not additional Data).
 MODULES = (
     ('LIBPRESS', 'LIBPRESS', 0x8013E9D0, {'.rdata': 0x8013D640, '.data': 0x80141A3C}),
     ('LIBPRESS', 'BUILD', 0x8013F060, {'.data': 0x80141B8C}),
+    ('LIBPRESS42', 'VLC_C', 0x8013F150, {'.data': 0x8014299C}),
     ('LIBMCRD', 'LIBMCRD', 0x8013F4E0, {'.rdata': 0x8013D690, '.data': 0x801429CC, '.bss': 0x80142A24}),
     ('LIBCARD', 'CARD', 0x80140E90, {}),
     ('LIBMCRD', 'USERFUNC', 0x80140ED0, {'.rdata': 0x8013D810, '.data': 0x801429EC, '.bss': 0x80142A94}),
@@ -52,6 +64,7 @@ MOVIE_SHA256 = 'cea353514219ffa9784215af6cb2cda7cbd3e0f9acc68ac1930a6b935aa531ab
 TEXT = {
     'LIBPRESS:LIBPRESS': (1680, 'eb6350a4d0bc263804a95a78f9051aa6f99789d8badfb1881002ea1a2eb3670c'),
     'LIBPRESS:BUILD': (240, '518dcb01899a77bad21906b97c5a43238421535e879c973119645fe243a1ea93'),
+    'LIBPRESS42:VLC_C': (912, 'bd04b55126c201db97c93cf3aa8ed6529b8257d48d90efc26f1baaf76bd96292'),
     'LIBMCRD:LIBMCRD': (6512, 'c8a544ebc61dbd0354737486e19b7fd6c218d737e4335569487c4698a5816af9'),
     'LIBCARD:C171': (16, '11dcfe43209fc9bb5923bffe17270c11ea219ad0e3451eab2b6a33aa4ac963f7'),
     'LIBCARD:C172': (16, 'a08dc303c2f49e952b8fea94de48c9c9394ad5224d2bed02f3eca73eda4b7dba'),
@@ -152,6 +165,14 @@ def scoped_bytes(spans, code, functions):
     return total
 
 
+def archive_path(archive, lib_dir):
+    if archive not in ARCHIVE_FILES:
+        return lib_dir / (archive + '.LIB')
+    name, version = ARCHIVE_FILES[archive]
+    directory = os.environ.get('SF_PSYQ_LIB_' + version.replace('.', ''))
+    return Path(directory or lib_dir.parent.parent / version / 'LIB') / name
+
+
 def link_movie(config, raw, lib_dir, root=ROOT):
     if hashlib.sha256(raw).hexdigest() != MOVIE_SHA256:
         raise ValueError('Wrong US MOVIE bank')
@@ -163,9 +184,9 @@ def link_movie(config, raw, lib_dir, root=ROOT):
             raise ValueError(f"Conflicting MAIN binding: {row['symbol']}")
     objects = {}
     for archive, digest in ARCHIVES.items():
-        data = (lib_dir / (archive + '.LIB')).read_bytes()
+        data = archive_path(archive, lib_dir).read_bytes()
         if hashlib.sha256(data).hexdigest() != digest:
-            raise ValueError(f'Wrong PsyQ 4.3 archive: {archive}')
+            raise ValueError(f'Wrong PsyQ archive: {archive}')
         for module in parse_lib(data):
             objects[archive, module.name] = module.obj
     for archive, name, address, _ in MODULES:
@@ -215,7 +236,7 @@ def validate_scope(rows, scope, movie):
     end = start + region['size']
     spans = [(int(r['address'], 16), int(r['address'], 16) + r['size'], r['module']) for r in rows]
     count = scoped_bytes(spans, (start, end), movie['functions'])
-    if (start, end) != (0x8013D830, 0x801419D0) or count != 11376 or not service_spans().issubset(spans):
+    if (start, end) != (0x8013D830, 0x801419D0) or count != 12288 or not service_spans().issubset(spans):
         raise ValueError('Wrong MOVIE SDK coverage')
     cursor = start
     remaining = region['size'] - count
@@ -225,14 +246,15 @@ def validate_scope(rows, scope, movie):
             raise ValueError(f"Invalid MOVIE source range: {fn['name']}")
         cursor = address + fn['size']
         remaining -= fn['size']
-    if remaining != 912:
+    if remaining:
         raise ValueError('Unexpected MOVIE gap')
     return spans, count, remaining
 
 
 if __name__ == '__main__':
     if not os.environ.get('SF_PSYQ_LIB'):
-        raise SystemExit('Set SF_PSYQ_LIB to the PsyQ 4.3 LIB directory')
+        raise SystemExit('Set SF_PSYQ_LIB to the PsyQ 4.3 LIB directory '
+                         '(and SF_PSYQ_LIB_42 unless 4.2/LIB is its sibling)')
     config = json.loads((ROOT / 'config/ps1_matching.json').read_text())
     scopes = json.loads((ROOT / 'config/overlay_scopes.json').read_text())['versions'][config['version']]
     scope = next(s for s in scopes if s['id'] == 'MOVIE')

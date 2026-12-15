@@ -118,11 +118,11 @@ def test_us_movie_sdk_partitions_only_the_previous_unknown_code():
             (u['recovered'] and 'overlay_sdk' not in overlay_categories(u))] == [
                 u for u in old if u['bank'] != 'MOVIE' or u['kind'] == 'data' or u['recovered']]
     sdk = [u for u in units if 'overlay_sdk' in overlay_categories(u)]
-    assert len(sdk) == 16 and sum(u['size'] for u in sdk) == 11376
+    assert len(sdk) == 17 and sum(u['size'] for u in sdk) == 12288
     assert all(overlay_categories(u) == ['overlays', 'overlay_movie', 'overlay_sdk'] for u in sdk)
     assert max(u['address'] + u['size'] for u in sdk) == 0x801419D0
     assert [(u['address'], u['size']) for u in units if u['bank'] == 'MOVIE'
-            and u['kind'] == 'code' and not u['recovered']] == [(0x8013F150, 912)]
+            and u['kind'] == 'code' and not u['recovered']] == []
     with pytest.raises(ValueError, match='coverage'):
         split_range_units(scopes, game, rows[:-1])
     with pytest.raises(ValueError, match='Overlapping'):

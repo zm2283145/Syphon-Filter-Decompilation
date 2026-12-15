@@ -12,11 +12,11 @@ Current US 1.0 main-core coverage: **797,812 / 817,752 bytes (97.56%)**,
 including hand-written assembly and verified SDK objects.
 The two supplied US builds also report separate Code/Data categories for all
 18 overlays; mission categories explicitly contain partial supported scopes.
-US 1.0 matches **202,748 / 203,660 supported overlay Code bytes (99.55%)**:
-191,372 game bytes and 11,376 linked MOVIE SDK bytes. `overlay_sdk` is a
+US 1.0 matches **203,660 / 203,660 supported overlay Code bytes (100%)**:
+191,372 game bytes and 12,288 linked MOVIE SDK bytes. `overlay_sdk` is a
 subset, not additional credit. All 54,464 supported overlay Data bytes match.
 Across MAIN and supported overlays, the [US aggregate](https://bytematch.dev/zm2283145/SyphonFilter-xport/SCUS_942.40_MAIN?category=)
-matches **1,000,560 / 1,021,412 Code bytes (97.96%)** and **153,640 / 153,640 Data bytes (100%)**.
+matches **1,001,472 / 1,021,412 Code bytes (98.05%)** and **153,640 / 153,640 Data bytes (100%)**.
 See [overlay scope inventory and limits](docs/OVERLAY_SCOPES.md).
 The primary US entry also tracks `main_data` (the executable's initialized
 .rdata/.data/.sdata plus 104 bytes inside .text, **99,176 / 99,176 bytes**
@@ -296,7 +296,8 @@ retained in `config/source_migration.json`.
 
 Supply the retail executable and overlay banks locally. Set `SF_PSYQ_LIB` to
 the PsyQ 4.3 LIB directory and `SF_PSYQ_LIB_44` to the 4.4 LIB directory for
-MAIN's CDREAD exception. Install WSL Ubuntu with `cpp` and
+MAIN's CDREAD exception. MOVIE's VLC decoder needs the pinned PsyQ 4.2
+`LIBPRESS.LIB` in `SF_PSYQ_LIB_42` (default: the sibling `4.2/LIB`). Install WSL Ubuntu with `cpp` and
 `binutils-mipsel-linux-gnu` (or use native Linux), then run:
 
 ```sh

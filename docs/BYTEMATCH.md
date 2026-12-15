@@ -22,10 +22,10 @@ Boundary evidence and hashes are in `config/ps1_matching.json`.
 
 The primary US 1.0 report includes `overlays` and 18 individual
 `overlay_*` bank categories, each with independent Code/Data measures. The
-additional `overlay_sdk` category labels 11,376 bytes of linked PsyQ 4.3
-objects already counted in MOVIE and `overlays`. The US 1.0 game-source
-ledger remains at 191,372 bytes. The combined 202,748/203,660 Code bytes
-exclude END alignment and leave the 912-byte decoder unmatched. Mission-bank
+additional `overlay_sdk` category labels 12,288 bytes of linked PsyQ 4.3
+and 4.2 objects already counted in MOVIE and `overlays`. The US 1.0 game-source
+ledger remains at 191,372 bytes. The combined 203,660/203,660 Code bytes
+exclude END alignment. Mission-bank
 categories are explicitly partial supported scopes; their unknown complements
 remain excluded and documented. See [overlay scope inventory](OVERLAY_SCOPES.md).
 The seven supplemental CI artifacts, including the US v1.1 identity alias,
