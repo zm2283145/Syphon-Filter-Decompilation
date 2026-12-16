@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.13_MAIN",
  "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
- "verified_us_commit": "3efcd107442adef6d5fdc9b0f5ecbb8a34a2ca5e",
+ "verified_us_commit": "4adbeeec7e9d35d76b81a2cbae942e7aa3803133",
  "functions": [
   {
    "name": "ReverbOn",
@@ -26019,6 +26019,61 @@
    "assembler_flags": [
     "--expand-div"
    ]
+  },
+  {
+   "name": "ObjectFreezeAnim",
+   "address": "0x8002b370",
+   "us_address": "0x8002AAEC",
+   "size": 64,
+   "target_sha256": "9c655685f1a20eee0451637d5dd4e83da4cd9d3dc92f066080547204e1d6c1c0",
+   "source_path": "src/main/object.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round32-000.json",
+    "sha256": "269373fc14250229379334728e8304f79aa8d1d92eb1406dab4b7a33541152bc"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "forced_match": [
+    "register_hint"
+   ]
+  },
+  {
+   "name": "SfNullObjDispatch",
+   "address": "0x8002b3b0",
+   "us_address": "0x8002AB2C",
+   "size": 8,
+   "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "source_path": "src/main/object.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round32-000.json",
+    "sha256": "f5209b946e9bc5a62e48be6a22abd22416c2b0c4bd7fcf9186d80fc3557c21f6"
+   },
+   "compiler": "gcc-2.7.2-psx"
+  },
+  {
+   "name": "EFFECTSObjDispatch",
+   "address": "0x8002b3b8",
+   "us_address": "0x8002AB34",
+   "size": 544,
+   "target_sha256": "d7414bdc83c94a1488966557efad2cc6ee15a963e39555218e8f1820f38cf166",
+   "source_path": "src/main/object.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round32-000.json",
+    "sha256": "2883329e008c031cd0e8b128848e1d75bf1b0e4adc52970926449c043feed31d"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+   ],
+   "forced_match": [
+    "dummy_argument",
+    "duplicate_alias"
+   ]
   }
  ],
  "external_functions": [
@@ -32994,10 +33049,24 @@
    "address": "0x801171b8",
    "size": 4,
    "identity_evidence": "AUTHORED minimum initialized pointer view: named US C initializer and R_MIPS_32 relocation to the independently placed full32B identity view; original compiler symbols are zero-size STT_NOTYPE, not allocation extents. Unique268B retained-filename interval, one aligned serialized pointer across both matrix copies in each original, retained neighboring scalar objects and named source/candidate GP loads. Only first18 matrix bytes are read by these C comparisons; no allocation or Data claim."
+  },
+  {
+   "name": "SfWord_80116640",
+   "address": "0x80117230",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "AUTHORED minimum word view, not an original allocation: independently closed callback/sound reset root stores zero at +72; independently bracketed effects dispatch has six accesses to the same GP word, increments at +412, decrements at +484 and clamps to zero at +508. All seven named US object relocations, full ELF texts and both originals authenticated. No initialized Data credit."
+  },
+  {
+   "name": "SfOvlEntry_8014F344",
+   "address": "0x8015006c",
+   "size": 4,
+   "inferred_type": "Authored opaque code-entry address view only; not a data allocation or reconstructed provider",
+   "identity_evidence": "INIT-specific opaque call-slot binding for EFFECTSObjDispatch message 2 at +520 only. Named US JAL relocation and full object/ELF; original dispatch-table entries 54/83/117 independently anchored by retained sub_80015364; actual SysLoadOverlay INIT filename/destination/mode and MAIN-to-ENTER original route; entire hashed INIT files; unique closed DOOR760/EFFECTS188/Reset68/ELEVATOR392 interval plus shared LevelCreateGOBJ804 and retained EFFECTS2ObjDispatch +520 Reset call. No all-bank slot equivalence, runtime residency, provider C, Data or overlay-denominator claim."
   }
  ],
- "verified_functions": 1486,
- "verified_bytes": 498344,
+ "verified_functions": 1489,
+ "verified_bytes": 498960,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -33417,6 +33486,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round31-000.json",
      "sha256": "d190c57c2469253eee67aa0801a70a9e37bb3bf5e58dd114c3869f0cfe19f3b8"
+    }
+   ]
+  },
+  {
+   "round": "round32",
+   "published_us_pin": "4adbeeec7e9d35d76b81a2cbae942e7aa3803133",
+   "functions": 3,
+   "regional_verification_bytes": 616,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round32-000.json",
+     "sha256": "8b689125cbdec43924127a99aba551462ea2610a6efeeeab84ac065d2c6e53c8"
     }
    ]
   }

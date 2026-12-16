@@ -258,6 +258,29 @@ because this shared analyzer is an input; non-Italian matching credit and
 native US outputs are unchanged. Joystick, effects bank-context, particle,
 sprite-color and music candidates remain excluded from this increment.
 
+Round32 adds three Italian effects counterparts and 616 verification bytes,
+zero unique C/Data: `ObjectFreezeAnim`64, `SfNullObjDispatch`8 and
+`EFFECTSObjDispatch`544. The complete unique original bracket between two
+retained C neighbors resolves the repeated empty body. Named US relocations,
+complete linked objects, original dispatch-table entries 54/83/117 and the
+actual INIT loader route independently establish the counter word and opaque
+call entry. Each root passes two fresh whole-C links. `ObjectFreezeAnim`
+retains its `register_hint` classification; `EFFECTSObjDispatch` retains
+`dummy_argument` and `duplicate_alias`. No instruction-emitting ASM is added.
+
+The new four-byte counter view is supported by its actual clear, increment,
+decrement and clamp accesses. The separate 132-byte callback/sound reset
+routine supplies closed original context only: three other bindings remain
+unsupported, so it receives no C credit. The opaque entry is specific to the
+original INIT physical call slot used by effects message 2, not proof of
+all-bank equivalence or runtime residency. Complete hashed INIT originals,
+their independently closed neighboring routines and the retained reset call
+establish that limited identity; none receives provider C, ASM or Data credit
+or expands the supported-overlay denominator. Joystick, its initializer,
+the loader/queue candidates, particles, sprite color and music remain
+uncredited. No shared source or analyzer changes are required, so all other
+versions' complete reports and provenances remain unchanged.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
