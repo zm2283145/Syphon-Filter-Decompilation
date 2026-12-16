@@ -492,6 +492,16 @@ def test_wider_access_cannot_use_partial_bss():
 
 
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_bone_facing_assembly_relocates_both_halves_of_the_light_pointer(tmp_path):
+    u = unit('EGSDisplayFindHMDBoneNormalFacing', 0x800d2bf0)
+    u.row.update(size=484, asm_source='src/asm/egs_display_find_hmd_bone_normal_facing.s')
+    joint.symbolic_assembly([u], tmp_path)
+    refs = joint.inspect(u, tmp_path / 'facing.o')
+    assert {ref for ref in refs if ref[0] == 'SfFlatLightOff'} == {
+        ('SfFlatLightOff', 5, 0), ('SfFlatLightOff', 6, 0)}
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
 def test_edge_minimum_must_pair_with_signed_upper_limit(tmp_path):
     u = unit('D_8010D118', 0x8010d118, False)
     u.row['size'] = 12

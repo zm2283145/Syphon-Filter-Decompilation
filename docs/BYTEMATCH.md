@@ -989,6 +989,11 @@ and the free flag at offset 28. The table does not supply the overlay base.
 12. The linker checks the mask, branch and read-modify-write sequence
 before treating `0x80000000` as a flag rather than an address.
 
+Both bone-facing assembly routines now relocate the second argument of
+their final `GsSetFlatLight` call against the existing 16-byte
+`SfFlatLightOff` object. This does not claim any following bytes or count
+the assembly routines as C.
+
 For a relocated base the linker follows straight-line integer instructions
 to actual loads and stores. Only the accessed fields count as storage. The
 scan stops at a control transfer, unknown instruction or base overwrite.

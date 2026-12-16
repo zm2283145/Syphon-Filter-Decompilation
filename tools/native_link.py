@@ -933,21 +933,24 @@ def assemble_data(units, folder):
 
 
 def symbolic_assembly(units, folder):
-    """Use the same table references as LOSVectorNormal and PsyQ RotMatrixYXZ."""
+    """Relocate reviewed assembly operands against their native data owners."""
+    light = ('SfFlatLightOff', 'lui\t$a1, 0x800d', 'addiu\t$a1, $a1, 11220', 1)
     pairs = {
-        'GTEMath_VectorNormal': ('SQRT+420', 'lh\t$t5, -164($at)', 1),
-        'EGSRotMatYXZ': ('rcossin_tbl', 'lw\t$t9, 1016($at)', 6),
+        'GTEMath_VectorNormal': ('SQRT+420', 'lui\t$at, 0x8011', 'lh\t$t5, -164($at)', 1),
+        'EGSRotMatYXZ': ('rcossin_tbl', 'lui\t$at, 0x8011', 'lw\t$t9, 1016($at)', 6),
+        'EGSDisplayFindHMDBoneNormalFacing': light,
+        'EGSDisplayFindAnimBoneVertexNearAndFacing': light,
     }
     for key, u in enumerate(units):
         if u.name not in pairs or not u.row.get('asm_source'):
             continue
-        expr, load, count = pairs[u.name]
+        expr, hi, low, count = pairs[u.name]
         source = (matching.ROOT / matching.asm_source_path(u.row)).read_text()
-        hi = 'lui\t$at, 0x8011'
-        if source.count(hi) != count or source.count(load) != count:
-            raise ValueError('Unexpected table reference layout: ' + u.name)
-        source = source.replace(hi, f'lui\t$at, %hi({expr})')
-        source = source.replace(load, load.split(',')[0] + f', %lo({expr})($at)')
+        if source.count(hi) != count or source.count(low) != count:
+            raise ValueError('Unexpected assembly reference layout: ' + u.name)
+        source = source.replace(hi, hi.rsplit(',', 1)[0] + f', %hi({expr})')
+        suffix = '($at)' if low.endswith('($at)') else ''
+        source = source.replace(low, low.rsplit(',', 1)[0] + f', %lo({expr})' + suffix)
         u.path = folder / f'{key}.o'
         subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', u.path],
                        input=source.encode(), check=True)
