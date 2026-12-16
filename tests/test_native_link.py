@@ -210,6 +210,20 @@ def test_file_and_callback_searches_must_match_initialization():
         next(pools)
 
 
+def test_pause_replay_witness_requires_a_zero_start_and_only_proves_one_byte():
+    raw = bytearray(0x170)
+    struct.pack_into('<I', raw, 0x5c, 0xaf80076c)
+    struct.pack_into('<9I', raw, 0xd0, 0x8f83076c, 0xaf820768, 0x3c018013, 0x00230821,
+                     0xa0300d08, 0x8f82076c, 0x87830764, 0x24420001, 0xaf82076c)
+    struct.pack_into('<10I', raw, 0x148, 0x0c038fcd, 0x00008021, 0x8f82076c, 0, 0x18400012,
+                     0, 0x87830764, 0x3c018013, 0x00300821, 0x90250d08)
+    targets = {('MAIN', 'PauseMusicUnderscore'): raw}
+    assert next(joint.indexed_fields(targets))[:2] == (0x80130d08, 1)
+    struct.pack_into('<I', raw, 0x14c, 0x24100001)
+    with pytest.raises(ValueError, match='PauseMusicUnderscore'):
+        next(joint.indexed_fields(targets))
+
+
 def test_polygon_clear_must_cover_the_last_record_seen_by_removal():
     init = bytearray(struct.pack('<8I', 59 * 56 | 0x24020000, 0x3c018013, 0x00220821,
                                  0xac20e150, 0x2442ffc8, 0x0441fffb, 0, 0xaf80086c))

@@ -427,6 +427,25 @@ def file_animation_storage(targets):
     yield 0x8011f358, 7 * 96, ('MAIN', name, 0xc, 'SfAnimateSlots')
 
 
+def indexed_fields(targets):
+    """Witness individual indexed accesses without filling structure gaps."""
+    name = 'PauseMusicUnderscore'
+    check_storage_words(targets, 'MAIN', name, 0x5c, 0xaf80076c)
+    check_storage_words(targets, 'MAIN', name, 0xd0, 0x8f83076c, 0xaf820768, 0x3c018013,
+                        0x00230821, 0xa0300d08, 0x8f82076c, 0x87830764, 0x24420001, 0xaf82076c)
+    check_storage_words(targets, 'MAIN', name, 0x148, 0x0c038fcd, 0x00008021, 0x8f82076c, 0,
+                        0x18400012, 0, 0x87830764, 0x3c018013, 0x00300821, 0x90250d08)
+    # The count comes from the MIDI descriptor. Only index zero is established.
+    yield 0x80130d08, 1, ('MAIN', name, 0x16c, 'SfByte_80130D08')
+
+    for name in ('iEGSDisplayToLetterbox', 'iEGSDisplayFromLetterbox'):
+        check_storage_words(targets, 'MAIN', name, 0x10, 0x00004021, 0x00003821, 0x3c018013,
+                            0x00270821, 0x8c24d6a4)
+        check_storage_words(targets, 'MAIN', name, 0x98, 0x25080001, 0x29020003, 0x1440ffdd, 0x24e700f4)
+    for i in range(3):
+        yield 0x8012d6a4 + i * 244, 4, ('MAIN', name, 0x20, 'SfData_8012D698')
+
+
 def collision_parameters(targets):
     # The solver receives s0 as output and preserves it. After the call
     # the caller loads params[0] through s0 and params[1] by relocation.
@@ -702,7 +721,7 @@ def add_storage(units, targets, folder, gp, sdk):
     header, transfer = xa_header(units, targets)
     spans = {(camera, 4): witness, (result, 8): copy, (header, 64): transfer}
     for evidence in (player_storage, sprite_storage, display_storage, request_storage, message_storage,
-                     polygon_storage, file_animation_storage, collision_parameters):
+                     polygon_storage, file_animation_storage, indexed_fields, collision_parameters):
         for addr, size, proof in evidence(targets):
             spans[addr, size] = proof
     sdk_bindings = {}

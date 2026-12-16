@@ -963,6 +963,11 @@ seven-slot array in 96-byte steps. Its comparison uses the end address plus
 written by `EGSDisplayBuildPoly4F`, not just the four coordinate words.
 These are startup-cleared storage, not initialized data.
 
+`PauseMusicUnderscore` stores and replays sequence numbers starting at index
+zero. Only that first byte is counted as storage; the sequence count varies
+by MIDI descriptor. Both letterbox loops read three rectangle pointers, 244
+bytes apart. Those reads establish three words, not the intervening fields.
+
 For a relocated base the linker follows straight-line integer instructions
 to actual loads and stores. Only the accessed fields count as storage. The
 scan stops at a control transfer, unknown instruction or base overwrite.
