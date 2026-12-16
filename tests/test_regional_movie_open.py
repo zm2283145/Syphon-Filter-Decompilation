@@ -82,6 +82,7 @@ def test_movie_open_requires_whole_root_bindings_original_effects_and_complete_C
 
 
 def test_main_binding_address_hex_case_does_not_change_identity(monkeypatch):
+    expected = track.tracking()['matched_code_bytes_added']
     proof = copy.deepcopy(track.read_json(ROOT / track.OPEN))
     for row in proof['counterparts']:
         for provider in row['callee_contexts']:
@@ -89,7 +90,8 @@ def test_main_binding_address_hex_case_does_not_change_identity(monkeypatch):
                 provider['address'] = '0x' + provider['address'][2:].upper()
     original = track.read_json
     monkeypatch.setattr(track, 'read_json', lambda path: proof if Path(path) == ROOT / track.OPEN else original(path))
-    assert track.tracking()['matched_code_bytes_added'] == 9456
+    assert expected > 0
+    assert track.tracking()['matched_code_bytes_added'] == expected
 
 
 @pytest.mark.parametrize('missing', [False, True])
