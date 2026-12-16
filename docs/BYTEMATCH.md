@@ -1015,6 +1015,12 @@ first three position coordinates and first count have fixed addresses.
 The five-car stride does not establish either array's capacity or justify
 claiming the fourth word of the position.
 
+`MenuBuildItems` clears 35 halfwords backwards from `0x8014644C`
+through `0x80146408`, excluding the title ID at `0x8014644E`.
+CHOPPER, SUBWAY and SUBWAY3 pass fixed bank-local pointers to
+`EGSDisplayFlashlightInit`. MAIN writes all eight words, including
+the last in the return delay slot.
+
 `GameCameraScrimInit` builds thirteen eight-byte rectangles in resident
 storage. `NPCInitTerrainGenerator` uses the same GP-relative halfword
 that `NPCInit` resets at `0x801169BA`; the two bytes before it are not

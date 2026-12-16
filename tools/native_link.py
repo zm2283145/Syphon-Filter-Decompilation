@@ -542,7 +542,12 @@ def overlay_target_storage(targets):
         yield addr, size, (bank, caller, call, symbol)
 
 
-def menu_stack_storage(targets):
+def menu_storage(targets):
+    name = 'MenuBuildItems'
+    check_storage_words(targets, 'MENU', name, 0x44, 0x3403ffff, 0x24110022, 0x3c028014,
+                        0x2442644c, 0xa4430000, 0x2631ffff, 0x0621fffd, 0x2442fffe)
+    yield 0x80146408, 35 * 2, ('MENU', name, 0x54, 'sf_mitems_ids_80146408')
+
     # The tenth source read reaches the separately witnessed word at 0x801464b0.
     name = 'MenuPushMenu'
     check_storage_words(targets, 'MENU', name, 0x1c, 0x00003021, 0x24c50001, 0x00051040,
@@ -550,6 +555,25 @@ def menu_stack_storage(targets):
                         0xa024649c, 0x3c018014, 0x00220821, 0x9022649d, 0x00a03021,
                         0x3c018014, 0x00230821, 0xa022649d, 0x28c2000a, 0x1440ffee, 0)
     yield 0x8014649c, 10 * 2, ('MENU', name, 0x40, 'sf_menu_stack_8014649C')
+
+
+def flashlight_storage(targets):
+    check_storage_words(targets, 'MAIN', 'EGSDisplayFlashlightInit', 0, 0x3c0300ff, 0x3463ffff,
+                        0x24020050, 0xac82000c, 0x2402000e, 0xac820010, 0x24020006, 0xac800000,
+                        0xac800008, 0xac800004, 0xac820014, 0xac800018, 0x03e00008, 0xac83001c)
+    for bank, name, addr, symbol in (
+            ('CHOPPER', 'ChopperBeginAttackRun', 0x8014ba84, 'sf_chopper_light_8014BA84'),
+            ('SUBWAY', 'SubwayFlashlightSetup', 0x80149a54, 'sf_subway_light_80149A54'),
+            ('SUBWAY3', 'Subway3FlashlightInit', 0x80148c24, 'Subway3Flashlight')):
+        if bank == 'CHOPPER':
+            call = 0x4d0
+            check_storage_words(targets, bank, name, call - 8, 0x3c108015, 0x2610ba84,
+                                0x0c0335b6, 0x02002021)
+        else:
+            call = 0x3c
+            check_storage_words(targets, bank, name, call - 20, 0x3c108015, 0x26100000 | (addr & 0xffff),
+                                0xafb10014, 0x8fb10040, 0xafbf0028, 0x0c0335b6, 0x02002021)
+        yield addr, 32, (bank, name, call, symbol)
 
 
 def subway3_train_storage(targets):
@@ -587,7 +611,7 @@ def subway3_train_storage(targets):
 
 
 def overlay_storage(targets, bounds):
-    for evidence in (overlay_target_storage, menu_stack_storage, subway3_train_storage):
+    for evidence in (overlay_target_storage, menu_storage, subway3_train_storage, flashlight_storage):
         for addr, size, proof in evidence(targets):
             bank = proof[0]
             if not bounds.get(bank) or not bounds[bank][0] <= addr <= bounds[bank][1] - size:

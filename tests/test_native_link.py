@@ -324,6 +324,18 @@ def test_overlay_target_needs_the_static_argument_and_full_bank_extent(monkeypat
         next(joint.overlay_storage(targets, bounds))
 
 
+def test_menu_reset_excludes_the_separate_title_id():
+    code = bytearray(0x64)
+    struct.pack_into('<8I', code, 0x44, 0x3403ffff, 0x24110022, 0x3c028014, 0x2442644c,
+                     0xa4430000, 0x2631ffff, 0x0621fffd, 0x2442fffe)
+    targets = {('MENU', 'MenuBuildItems'): code}
+    start, size, _ = next(joint.menu_storage(targets))
+    assert (start, start + size) == (0x80146408, 0x8014644e)
+    code[0x60] = 0xfc
+    with pytest.raises(ValueError, match='MenuBuildItems'):
+        next(joint.menu_storage(targets))
+
+
 def test_free_list_terminator_must_be_in_the_last_initialized_node():
     init = bytearray(0x94)
     struct.pack_into('<11I', init, 4, 0x00001821, 0x3c028012, 0x24422a94, 0x2445ffe8, 0x00402021,
