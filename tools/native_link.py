@@ -411,6 +411,31 @@ def display_storage(targets):
     yield 0x8011c138, 36 * 24, ('MAIN', name, 0x864, 'SfTargetCursorPolys')
 
 
+def list_storage(targets):
+    """Check both ends of the free list and the circular damage slot search."""
+    def check(name, offset, *words):
+        check_storage_words(targets, 'MAIN', name, offset, *words)
+
+    name = 'EGSListInit'
+    check(name, 4, 0x00001821, 0x3c028012, 0x24422a94, 0x2445ffe8, 0x00402021,
+          0x286227cc, 0x10400006, 0, 0x3c018012, 0x00230821, 0xac242a90)
+    check(name, 0x38, 0x3c018012, 0x00230821, 0xac202a90, 0x10600006, 0,
+          0x3c018012, 0x00230821, 0xac252a8c)
+    check(name, 0x60, 0x3c018012, 0xac202a8c, 0x3c018012, 0x00230821, 0xac202a88,
+          0x2463000c, 0x24a5000c, 0x286227d8, 0x1440ffe5, 0x2484000c, 0x3c028012,
+          0x24422a88, 0xaf820990)
+    yield 0x80122a88, 850 * 12, ('MAIN', name, 0x70, 'SfData_80122A88')
+
+    name = 'iDamagePacketAlloc'
+    check(name, 0, 0x24020010, 0x93830b78, 0x93850b7c, 0x14620014, 0x00003021,
+          0x3c068012, 0x24c6e680, 0x24020010, 0x3c018012, 0xa022e69d)
+    check(name, 0x3c, 0x3c028012, 0x2442e680, 0x93830b78, 0x00823021, 0xa3850b7c, 0xa0c3001d)
+    check(name, 0x60, 0x00001821, 0x00052140, 0x24a50001, 0x28a20010, 0x14400003,
+          0x24840020, 0x00002021, 0x00002821, 0x3c018012, 0x00240821, 0x9022e69c,
+          0, 0x1040ffea, 0x24630001, 0x28620010, 0x1440fff3)
+    yield 0x8011e680, 16 * 32, ('MAIN', name, 0x88, 'SfDamagePacketList')
+
+
 def stream_request_storage(targets):
     name = 'InitStreamRequests'
     check_storage_words(targets, 'MAIN', name, 0, 0x00002021, 0x2405ffff, 0x00001821)
@@ -838,7 +863,7 @@ def add_storage(units, targets, folder, gp, sdk):
     for evidence in (player_storage, sprite_storage, display_storage, request_storage, message_storage,
                      polygon_storage, file_animation_storage, indexed_fields, hip_motion_storage,
                      collision_box_storage, fake_face_storage, collision_parameters, stream_request_storage,
-                     los_hit_storage):
+                     los_hit_storage, list_storage):
         for addr, size, proof in evidence(targets):
             spans[addr, size] = proof
     sdk_bindings = {}

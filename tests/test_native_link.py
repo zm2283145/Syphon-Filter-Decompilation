@@ -259,6 +259,22 @@ def test_hip_motion_stores_leave_every_fourth_byte_unclaimed():
         list(joint.hip_motion_storage(targets))
 
 
+def test_free_list_terminator_must_be_in_the_last_initialized_node():
+    init = bytearray(0x94)
+    struct.pack_into('<11I', init, 4, 0x00001821, 0x3c028012, 0x24422a94, 0x2445ffe8, 0x00402021,
+                     0x286227cc, 0x10400006, 0, 0x3c018012, 0x00230821, 0xac242a90)
+    struct.pack_into('<8I', init, 0x38, 0x3c018012, 0x00230821, 0xac202a90, 0x10600006, 0,
+                     0x3c018012, 0x00230821, 0xac252a8c)
+    struct.pack_into('<13I', init, 0x60, 0x3c018012, 0xac202a8c, 0x3c018012, 0x00230821,
+                     0xac202a88, 0x2463000c, 0x24a5000c, 0x286227d8, 0x1440ffe5, 0x2484000c,
+                     0x3c028012, 0x24422a88, 0xaf820990)
+    targets = {('MAIN', 'EGSListInit'): init}
+    assert next(joint.list_storage(targets))[:2] == (0x80122a88, 10200)
+    init[0x18] += 12
+    with pytest.raises(ValueError, match='EGSListInit'):
+        next(joint.list_storage(targets))
+
+
 def test_stream_request_allocator_must_read_the_initialized_free_flag():
     init = bytearray(0x50)
     alloc = bytearray(0xd8)

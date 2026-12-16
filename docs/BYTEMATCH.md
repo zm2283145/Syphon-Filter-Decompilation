@@ -985,6 +985,10 @@ cursor lines. The packet writers confirm the last word of each packet.
 `InitStreamRequests` and `StreamRequest` agree on thirty 36-byte slots
 and the free flag at offset 28. The table does not supply the overlay base.
 
+`EGSListInit` initializes 850 twelve-byte nodes, clearing the first previous
+pointer and the last next pointer. The damage packet allocator wraps its
+index at 16 and checks the used byte at offset 28 in each 32-byte slot.
+
 `SetupAllLoaded` tests and sets bit 31 of the sound count at bank offset
 12. The linker checks the mask, branch and read-modify-write sequence
 before treating `0x80000000` as a flag rather than an address.
