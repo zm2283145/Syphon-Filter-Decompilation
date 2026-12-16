@@ -421,6 +421,30 @@ checks the actual ELF artifacts, and includes only the verified entries in
 credit fail instead of silently publishing a core-only or successful empty
 overlay result. No regional overlay job becomes a US retail gate.
 
+The next MOVIE increment reuses the same published US92 C for `MovieClose`92.
+`regional/overlays/prove_movie_close.py generate` authenticates each full
+executable, core, startup GP and original bank independently. Each actual entry
+comes from the already-proven MovieOpen caller's three original JALs and named
+C object relocations. The unique complete92-byte root has a closed return and
+delay slot, individually decoded file/open views and five provider bindings.
+`verify-originals` repeats those original checks without compiling.
+
+Six original cases per release cover closed, ordinary/noncanonical open flags,
+file-word preservation, exact provider order/arguments and ignored opaque
+provider return values. MoviePause108, StUnSetRing128 and the already-pinned
+DCT SDK windows are original context only. EGSFileClose retains its existing
+MAIN binding; all five providers remain opaque ABI seams in these cases.
+The preceding76 and following128 windows receive no regional function-identity,
+extent or implementation credit. Minimum RAM views do not establish Data,
+allocation capacity or whole-overlay linkage.
+
+Six complete native/guest Close counterparts add **552 regional verification
+bytes, zero unique C**. Supported overlays become **INIT444 plus MOVIE740:
+1,184 CodeB/seven functions per release**. Core matches/denominators, every
+earlier overlay unit, REV1 alias and US acceptance remain unchanged. The
+source-only increment and its regenerated reports await the sole publisher;
+local verification is not remote integration.
+
 ## CI: regional jobs manual-only (2026-12-13)
 
 Regional jobs manual-only since 2026-12-13 by owner decision; re-enable by restoring the push trigger.

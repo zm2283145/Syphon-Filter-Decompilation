@@ -527,6 +527,153 @@ def open_evidence(root, files, versions, sector_scopes):
     return proof, result
 
 
+CLOSE = 'regional/overlays/close.json'
+
+
+def close_evidence(root, files, versions, open_scopes):
+    proof = read_json(root / CLOSE)
+    baseline = proof['baseline']
+    unit = read_json(root / 'config/overlay_matching/SCUS_942.40_MAIN/MOVIE.json')
+    fn = next(f for f in unit['functions'] if f['name'] == 'MovieClose')
+    graph = baseline['source_graph']
+    if (proof['schema_version'] != 1 or proof['compiler_cache_enabled'] is not False
+            or not re.fullmatch(r'[0-9a-f]{40}', proof['published_us_commit'])
+            or proof['movie_open_context_sha256'] != sha((root / OPEN).read_bytes())
+            or baseline['function'] != fn or fn['size'] != 92 or fn.get('forced_match') or fn.get('rodata')
+            or baseline['file_sha256'] != files[BASELINE]['BIN/MOVIE.OVL']['sha256']
+            or any(baseline[k] != unit[k] for k in ('header', 'header_sha256'))
+            or sha((root / baseline['header']).read_bytes()) != baseline['header_sha256']
+            or graph['original_reachable_paths_closed'] is not True
+            or graph['checked_reachable_end_exclusive'] != 92 or graph['return_offsets'] != [84]
+            or any(graph[k] for k in ('unknown_transfers', 'external_tail_transfers', 'unknown_interior_offsets',
+                                      'trailing_context_bytes_not_assigned_to_code'))
+            or not HASH.fullmatch(baseline['normalized_sha256'])):
+        raise ValueError('MovieClose evidence differs from its complete canonical source/closed original root')
+    from overlay_matching import _profile, source_body
+    for kind, symbol, folder in [('native', fn['name'], 'src/overlays'), ('guest', fn['guest_name'], 'src/xport')]:
+        if sha(source_body(root, fn[kind + '_source'], symbol, folder).encode()) != fn[kind + '_body_sha256']:
+            raise ValueError('MovieClose canonical source body changed')
+    expected_effects = []
+    for flag, file_value, provider_result in [(0, 0, 0), (0, 0x12345678, 0), (1, 0, 0),
+                                            (2, 0x12345678, 0), (255, 0x87654321, 0), (1, 0x12345678, 17)]:
+        calls = [dict(name=name, arguments=args) for name, args in [
+            ('MoviePause', []), ('StUnSetRing', []), ('DecDCTReset', [0]),
+            ('DecDCToutCallback', [0]), ('EGSFileClose', ['sf_movie_file'])]] if flag else []
+        expected_effects.append(dict(opened_flag=flag, file_value=file_value, opaque_provider_result=provider_result,
+                                    result=0, opaque_provider_calls=calls, only_open_byte_cleared=True,
+                                    file_word_and_neighbors_preserved=True))
+    if baseline['source_effects'] != expected_effects:
+        raise ValueError('MovieClose original effects omit a case or weaken provider order/arguments/neighbor checks')
+    registry = {v['build']: v for v in versions}
+    result = {}
+    for row in proof['counterparts']:
+        version = registry.get(row['build'])
+        if version is None or row['build'] in result:
+            raise ValueError('Duplicate or unknown MovieClose image')
+        context = open_scopes[row['build']]
+        bound = next(c for c in context['external_functions'] if c['name'] == fn['name'])
+        if (any(row[k] != context[k] for k in ('version', 'build', 'executable_sha256', 'core_sha256',
+                                              'startup_gp', 'file_sha256', 'file_size', 'load_address'))
+                or row['bank'] != 'MOVIE' or row['name'] != fn['name'] or row['size'] != 92
+                or int(row['address'], 16) != int(bound['address'], 16)
+                or int(row['address'], 16) != int(row['load_address'], 16) + row['file_offset']
+                or not 0 <= row['file_offset'] < row['file_offset'] + 92 <= row['file_size']
+                or not HASH.fullmatch(row['target_sha256']) or row['normalized_sha256'] != baseline['normalized_sha256']
+                or row['original_graph'] != graph or row['original_effects'] != expected_effects
+                or row['progress_credit'] != 0
+                or row['scope'] != 'only_this_closed_92_byte_MOVIE_function_not_providers_or_whole_bank'
+                or any(type(row[k]) is not int or not 0 <= row[k] <= 92
+                       for k in ('aligned_equal_code_bytes', 'aligned_different_code_bytes'))
+                or row['aligned_equal_code_bytes'] + row['aligned_different_code_bytes'] != 92):
+            raise ValueError('MovieClose lacks its independently bound complete original effects and closed92 scope')
+        calls = [ref['offset'] for ref in context['original_operand_pairs']
+                 if ref['kind'] == 'jump' and int(ref['source_address'], 16) == int(fn['address'], 16)]
+        caller = row['caller']
+        if (not calls or any(caller[k] != context[k] for k in ('name', 'address', 'size'))
+                or caller['sha256'] != context['target_sha256'] or caller['genuine_named_call_offsets'] != calls
+                or not HASH.fullmatch(caller['object_sha256'])):
+            raise ValueError('MovieClose lacks its complete named MovieOpen C caller and genuine original JALs')
+        mapping = {}
+        for ref in row['original_operand_pairs']:
+            old, new = int(ref['source_address'], 16), int(ref['target_address'], 16)
+            if (ref['kind'] not in ('absolute', 'indexed_absolute', 'gp', 'jump')
+                    or type(ref['offset']) is not int or ref['offset'] % 4 or not 0 <= ref['offset'] < 92
+                    or not 0x80010000 <= old < 0x80200000 or not 0x80010000 <= new < 0x80200000
+                    or old in mapping and mapping[old] != new):
+                raise ValueError('MovieClose decoded source operand is invalid or inconsistent')
+            mapping[old] = new
+        for field, expected in [('global_symbols', fn['global_symbols']), ('external_functions', fn['external_functions'])]:
+            if len(row[field]) != len(expected):
+                raise ValueError('MovieClose minimum RAM views or provider bindings are incomplete')
+            for item, source in zip(row[field], expected, strict=True):
+                address = int(item['address'], 16)
+                if (any(item.get(k) != value for k, value in source.items() if k != 'address')
+                        or mapping.get(int(source['address'], 16)) != address
+                        or field == 'global_symbols' and address % source['access_width']):
+                    raise ValueError('MovieClose RAM/provider binding differs from an individually decoded source operand')
+                if field == 'global_symbols':
+                    view = next(g for g in context['global_symbols'] if g['name'] == item['name'])
+                    if item != view:
+                        raise ValueError('MovieClose minimum RAM view differs from the independently proven MovieOpen view')
+        providers = row['callee_contexts']
+        if [c['name'] for c in providers] != [c['name'] for c in fn['external_functions']]:
+            raise ValueError('MovieClose opaque provider contexts are incomplete')
+        ledger = read_json(root / 'regional/functions' / (version['version'] + '.json'))
+        for provider, binding in zip(providers, row['external_functions'], strict=True):
+            name = provider['name']
+            if int(provider['address'], 16) != int(binding['address'], 16) or provider['code_credit'] != 0:
+                raise ValueError('MovieClose provider context grants false code credit or uses another binding')
+            if name == 'EGSFileClose':
+                known = next(f for f in ledger['functions'] if f['name'] == name)
+                if provider['kind'] != 'existing_MAIN_binding' or int(provider['address'], 16) != int(known['address'], 16):
+                    raise ValueError('MovieClose MAIN provider is not its independently matched ledger binding')
+                continue
+            if (provider['kind'] != 'opaque_original_provider_context' or provider['function_extent_certified'] is not False
+                    or not HASH.fullmatch(provider['source_sha256']) or not HASH.fullmatch(provider['target_sha256'])
+                    or provider['original_graph']['original_reachable_paths_closed'] is not True):
+                raise ValueError('MovieClose opaque SDK/local context claims an implementation or function extent')
+            if name in ('DecDCTReset', 'DecDCToutCallback'):
+                sdk = next(c for c in context['callee_contexts'] if c['name'] == name)
+                if (provider['checked_window_size'] != sdk['checked_window_size']
+                        or provider['source_sha256'] != sdk['source_window_sha256']
+                        or provider['target_sha256'] != sdk['target_window_sha256']
+                        or provider['original_graph'] != sdk['native_graph']
+                        or provider['original_operand_pairs'] != sdk['original_operand_pairs']):
+                    raise ValueError('MovieClose SDK context differs from the already-proven MovieOpen context')
+            elif name == 'MoviePause':
+                original = next(f for f in unit['functions'] if f['name'] == name)
+                if provider['checked_window_size'] != original['size'] or provider['source_sha256'] != original['target_sha256']:
+                    raise ValueError('MovieClose local provider is not its complete original source context')
+            elif provider['checked_window_size'] != 128:
+                raise ValueError('MovieClose StUnSetRing checked original context differs')
+        neighbors = row['adjacent_contexts']
+        if [n['name'] for n in neighbors] != ['MovieUnpause', 'EGSMovieWaitTillFinishDrawFrame']:
+            raise ValueError('MovieClose original neighboring contexts are incomplete')
+        for neighbor, at in zip(neighbors, [int(row['address'], 16) - 76, int(row['address'], 16) + 92], strict=True):
+            original = next(f for f in unit['functions'] if f['name'] == neighbor['name'])
+            if (int(neighbor['address'], 16) != at or neighbor['checked_window_size'] != original['size']
+                    or neighbor['source_sha256'] != original['target_sha256'] or not HASH.fullmatch(neighbor['target_sha256'])
+                    or neighbor['function_identity_and_extent_certified'] is not False or neighbor['code_credit'] != 0):
+                raise ValueError('MovieClose adjacent context grants unsupported identity, extent or code credit')
+        if set(row['compiled']) != {'native', 'guest'}:
+            raise ValueError('MovieClose lacks both complete C variants')
+        for kind, compiled in row['compiled'].items():
+            if (compiled['exact'] is not True or compiled['compiled_size'] != 92
+                    or compiled['compiled_sha256'] != row['target_sha256']
+                    or compiled['body_sha256'] != fn[kind + '_body_sha256']
+                    or compiled['header_sha256'] != baseline['header_sha256'] or compiled['header'] != baseline['header']
+                    or compiled['profile'] != _profile(dict(version, preprocessor_defines=[version['preprocessor_define']]), fn)
+                    or compiled['source'] != fn[kind + '_source']
+                    or compiled['symbol'] != (fn['name'] if kind == 'native' else fn['guest_name'])
+                    or any(not HASH.fullmatch(compiled[k]) for k in ('linked_artifact_sha256', 'base_artifact_sha256',
+                                                                    'preprocessed_sha256', 'linker_sha256'))):
+                raise ValueError('MovieClose complete canonical native/guest C proof differs')
+        result[row['build']] = row
+    if set(result) != set(registry):
+        raise ValueError('MovieClose proof omits a regional image')
+    return proof, result
+
+
 def tracking(root=ROOT):
     root = Path(root)
     inventory = read_json(root / INVENTORY)
@@ -545,6 +692,9 @@ def tracking(root=ROOT):
         scopes[build].append(proof)
     opened, open_scopes = open_evidence(root, files, regions, sector_scopes)
     for build, proof in open_scopes.items():
+        scopes[build].append(proof)
+    closed, close_scopes = close_evidence(root, files, regions, open_scopes)
+    for build, proof in close_scopes.items():
         scopes[build].append(proof)
     rows = []
     for version in regions:
@@ -580,7 +730,7 @@ def tracking(root=ROOT):
                                   remainder='unmapped_not_a_whole_bank_code_comparison'),
             data_differences=None, padding_differences=None,
             exact_c_counterparts=[dict(name=proof['name'], size=proof['size'],
-                                       evidence=OPEN if proof['name'] == 'MovieOpen'
+                                       evidence=CLOSE if proof['name'] == 'MovieClose' else OPEN if proof['name'] == 'MovieOpen'
                                        else SECTOR if proof['name'] == sector['baseline']['function']['name']
                                        else MOVIE if proof['bank'] == 'MOVIE' else EVIDENCE,
                                        status='native_and_guest_whole_C_exact_canonical_report_pending_publication') for proof in proofs],
@@ -588,7 +738,7 @@ def tracking(root=ROOT):
     return dict(
         schema_version=1,
         status='whole_file_differences_and_bounded_native_scopes_tracked_for_canonical_reports',
-        inputs={path: sha((root / path).read_bytes()) for path in (INVENTORY, REGISTRY, EVIDENCE, MOVIE, SECTOR, OPEN)},
+        inputs={path: sha((root / path).read_bytes()) for path in (INVENTORY, REGISTRY, EVIDENCE, MOVIE, SECTOR, OPEN, CLOSE)},
         baseline=BASELINE,
         us_file_alias_groups=[
             dict(path=path, size=row['size'], sha256=row['sha256'],
@@ -617,7 +767,12 @@ def tracking(root=ROOT):
                     us_reference_commit=opened['published_us_commit'],
                     regional_instances=[dict(build=r['build'], address=r['address'])
                                         for r in open_scopes.values() if r['target_sha256'] == fingerprint])
-               for fingerprint in sorted({r['target_sha256'] for r in open_scopes.values()})],
+               for fingerprint in sorted({r['target_sha256'] for r in open_scopes.values()})]
+            + [dict(bank='MOVIE', name='MovieClose', size=92, sha256=fingerprint,
+                    us_reference_commit=closed['published_us_commit'],
+                    regional_instances=[dict(build=r['build'], address=r['address'])
+                                        for r in close_scopes.values() if r['target_sha256'] == fingerprint])
+               for fingerprint in sorted({r['target_sha256'] for r in close_scopes.values()})],
         independently_exact_counterpart_bytes=sum(p['size'] for proofs in scopes.values() for p in proofs),
         matched_code_bytes_added=sum(p['size'] for proofs in scopes.values() for p in proofs),
         matched_data_bytes_added=0, unique_reconstructed_bytes_added=0,
