@@ -99,6 +99,34 @@ unfinished probes. Discovery leads, variant callers, original SDK algorithms
 and unmapped code receive no inferred credit. These results are a local
 source-only handoff until the sole SF1 integrator publishes them.
 
+The following bounded increment uses the same published canonical source on
+regional parent `d521ac855470604a396d9677f208cb1112941b7c`. It adds
+`JoystickTransformCameraVector`888 and
+`EGSFrameRotationMatrixOrthonormalizeYXZ`104 in each release:
+**12 counterparts/5,952 regional verification bytes, zero unique C or Data**.
+
+The joystick entry follows the complete exact8-byte C neighbor. Its exclusive
+end is independently reached by the real `JoystickUpdateController`872
+caller's named `R_MIPS_26` relocation to `JoystickUpdateMovement`. The original
+following variant has a closed1,936-byte checked context with reachable calls
+back to the candidate at824 and1068; the certified US caller instead calls at
+820 and1064. That variant remains context only, not compiled equivalence or
+an independently certified1,936-byte function size. Only its entry is added to
+the inventory; its implementation and remaining7,868-byte interval remain
+unmatched. The existing PSX compiler and
+`--absolute-externs=gCamera` flag are retained.
+
+The frame body has two isolated normalized104-byte hits in each core. Only
+one fills the independently compiled `EGSFrameSetMatrix` to
+`EGSFrameRotationMatrixOrthonormalize` bracket and calls the previously
+verified324-byte YXZ math routine at both44 and72. The entire bracket is
+unique. The frame uses its own ordinary CDK profile, not the math callee's
+PSX profile. Complete originals, all decoded named operands, two first whole-C
+links and two further fresh current links precede two complete seven-version
+report passes. All previous matched artifacts, core/overlay units, denominators
+and alias remain unchanged; only the exact old zero-credit spans are split.
+No exception, caller, provider, allocation or unmapped-code credit is inferred.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original

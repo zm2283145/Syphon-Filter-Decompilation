@@ -24584,6 +24584,36 @@
     "-G8",
     "--dont-force-G0"
    ]
+  },
+  {
+   "name": "JoystickTransformCameraVector",
+   "address": "0x80036804",
+   "us_address": "0x80035F4C",
+   "size": 888,
+   "source_path": "src/main/joystick.c",
+   "target_sha256": "1121a2d9bdabbe5a53e6659709f6566ad8c3d224c0c5fc9347e9133806f77807",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round21-000.json",
+    "sha256": "933dcbe6133cb1b237d9c2368077ea144805a93299d016b90436b6c192713c72"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gCamera"
+   ]
+  },
+  {
+   "name": "EGSFrameRotationMatrixOrthonormalizeYXZ",
+   "address": "0x800dcd90",
+   "us_address": "0x800DC610",
+   "size": 104,
+   "source_path": "src/main/egsframe.c",
+   "target_sha256": "00a4224da7b8afbb3bd84db1052e44122a165d84239b19b3526dd46b0fcd683d",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round21-000.json",
+    "sha256": "529569a39427edb5b3cb066e43d32658dfac4c9c470f90af8b945a7628754081"
+   }
   }
  ],
  "external_functions": [
@@ -31460,8 +31490,8 @@
    "access_width": 4
   }
  ],
- "verified_functions": 1403,
- "verified_bytes": 466460,
+ "verified_functions": 1405,
+ "verified_bytes": 467452,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -31744,6 +31774,20 @@
     {
      "path": "regional/proofs/SCES_019.12_MAIN/round20-001.json",
      "sha256": "a734434a5b050afa2b3684ca60d5b4fcd1bf2192254baca95116c0e20243ecab"
+    }
+   ]
+  },
+  {
+   "round": "round21",
+   "published_us_pin": "60573aa477ebdad4cda371e8539e40c91b1f8a4a",
+   "functions": 2,
+   "regional_verification_bytes": 992,
+   "unique_C_bytes": 0,
+   "first_compiler_receipt_sha256": "66863a6e4970a9b3c5daf3ad43865937634a5dfcb1cf095e85b1844e4bdfab5c",
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.12_MAIN/round21-000.json",
+     "sha256": "c346113c834cb8e759b825974c21444de7d5ffd78a338ea89b167897b983a3a2"
     }
    ]
   }

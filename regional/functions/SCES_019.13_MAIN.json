@@ -24687,6 +24687,36 @@
     "-G8",
     "--dont-force-G0"
    ]
+  },
+  {
+   "name": "JoystickTransformCameraVector",
+   "address": "0x800367d0",
+   "us_address": "0x80035F4C",
+   "size": 888,
+   "source_path": "src/main/joystick.c",
+   "target_sha256": "a389a28e02b30083fc6672710ecf896fbdb8d7df6007792afb1eb8a74deb9b7a",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round21-000.json",
+    "sha256": "dbe5f9152ecaeed072d98d1c49076968793f072ab066d97d29b40f9bd79a621e"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gCamera"
+   ]
+  },
+  {
+   "name": "EGSFrameRotationMatrixOrthonormalizeYXZ",
+   "address": "0x800dd130",
+   "us_address": "0x800DC610",
+   "size": 104,
+   "source_path": "src/main/egsframe.c",
+   "target_sha256": "e8231dd7b3f9c569bb3084b1658dd087adffaa5c0a6bede177a2a4641d2fe3f4",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round21-000.json",
+    "sha256": "3512d35cc17c174f1311a364c928eb261e86f2b915a3554e426272d3c45ba973"
+   }
   }
  ],
  "external_functions": [
@@ -31532,8 +31562,8 @@
    "access_width": 4
   }
  ],
- "verified_functions": 1402,
- "verified_bytes": 467052,
+ "verified_functions": 1404,
+ "verified_bytes": 468044,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -31810,6 +31840,20 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round20-001.json",
      "sha256": "84cb122a489babafbfdb7e2f97f8623c540c07ed444e2c8c166e5dde8bbc7787"
+    }
+   ]
+  },
+  {
+   "round": "round21",
+   "published_us_pin": "60573aa477ebdad4cda371e8539e40c91b1f8a4a",
+   "functions": 2,
+   "regional_verification_bytes": 992,
+   "unique_C_bytes": 0,
+   "first_compiler_receipt_sha256": "66863a6e4970a9b3c5daf3ad43865937634a5dfcb1cf095e85b1844e4bdfab5c",
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round21-000.json",
+     "sha256": "f012f9c921037f9eed9eb22f76d2f3f2a05c63bf50f794b9d7747e4666e497c1"
     }
    ]
   }

@@ -24687,6 +24687,36 @@
     "-G8",
     "--dont-force-G0"
    ]
+  },
+  {
+   "name": "JoystickTransformCameraVector",
+   "address": "0x800368c8",
+   "us_address": "0x80035F4C",
+   "size": 888,
+   "source_path": "src/main/joystick.c",
+   "target_sha256": "d049a8d290568d1c4f9977c1944cccdedd25d9c6034b4cebfd58df32c3bad569",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.14_MAIN/round21-000.json",
+    "sha256": "31215bc3e8a7bb9ab11ce320f21a1d4ad0139ccf950fd0713fed8f60a7e5bc63"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gCamera"
+   ]
+  },
+  {
+   "name": "EGSFrameRotationMatrixOrthonormalizeYXZ",
+   "address": "0x800dd228",
+   "us_address": "0x800DC610",
+   "size": 104,
+   "source_path": "src/main/egsframe.c",
+   "target_sha256": "a0a1f60b53c947a422af104d269550866ac0301ce54728d7dec208bbf1913af1",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.14_MAIN/round21-000.json",
+    "sha256": "22d2e043d0fcb47e56846e265c33e826df4e2fc4c953b14e4db0963152956e33"
+   }
   }
  ],
  "external_functions": [
@@ -31532,8 +31562,8 @@
    "access_width": 4
   }
  ],
- "verified_functions": 1402,
- "verified_bytes": 467052,
+ "verified_functions": 1404,
+ "verified_bytes": 468044,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -31810,6 +31840,20 @@
     {
      "path": "regional/proofs/SCES_019.14_MAIN/round20-001.json",
      "sha256": "11386fe049afe6d7a384eea0e37650713838629da1dba534b189da9cd9beef43"
+    }
+   ]
+  },
+  {
+   "round": "round21",
+   "published_us_pin": "60573aa477ebdad4cda371e8539e40c91b1f8a4a",
+   "functions": 2,
+   "regional_verification_bytes": 992,
+   "unique_C_bytes": 0,
+   "first_compiler_receipt_sha256": "66863a6e4970a9b3c5daf3ad43865937634a5dfcb1cf095e85b1844e4bdfab5c",
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.14_MAIN/round21-000.json",
+     "sha256": "63edd74f49813f01ea188b5baa3120b939397637da537e912963459dc002227c"
     }
    ]
   }
