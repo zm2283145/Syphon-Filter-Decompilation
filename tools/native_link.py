@@ -51,6 +51,21 @@ class Unit:
         return self.row['name']
 
 
+def overlay_storage_bounds(scope, entry, image):
+    """Only the reviewed zero tail of this authenticated bank can back BSS."""
+    excluded = entry.get('excluded', [])
+    if not excluded:
+        return None
+    tail, = excluded
+    start = integer(tail['file_offset'])
+    end = start + integer(tail['size'])
+    load = integer(scope['load_address'])
+    if (load < BSS_END or not 0 <= start < end == len(image) or any(image[start:end])
+            or matching.sha(image[start:end]) != tail['sha256']):
+        raise ValueError('Invalid overlay storage tail: ' + scope['id'])
+    return load + start, load + end
+
+
 def inventory(config, build):
     image = (matching.ROOT / 'analysis/retail-1.0/extracted/SCUS_942.40').read_bytes()
     if matching.sha(image) != config['original_executable_sha256']:
@@ -61,6 +76,8 @@ def inventory(config, build):
     overlays = load_overlay_data(config, scopes, authenticate=True)
     originals = {s['id']: (integer(s['load_address']), (matching.ROOT / s['input']).read_bytes())
                  for s in scopes}
+    scopes = [dict(s, storage_bounds=overlay_storage_bounds(
+        s, overlays['banks'][s['id']], originals[s['id']][1])) for s in scopes]
     bindings = {r['name']: integer(r['address']) for key in ('functions', 'global_symbols', 'external_functions')
                 for r in config.get(key, [])}
     units = [Unit('MAIN', f, build / f['name'] / 'function.o', True, bindings) for f in config['functions']]
@@ -188,7 +205,7 @@ def field_accesses(raw, offset, base, relocations):
             break
 
 
-def observed_storage(unit, raw, gp):
+def observed_storage(unit, raw, gp, bank_bounds=None):
     """Witness only direct, in-bounds retail loads/stores, never guessed array sizes."""
     elf = read_elf(unit.path)
     text = next(s['data'] for s in elf['sections'] if s['name'] == '.text')
@@ -240,7 +257,13 @@ def observed_storage(unit, raw, gp):
                 yield start, 32, (unit.bank, unit.name, site + 4, name)
     for off, (name, kind) in relocations.items():
         base = unit.bindings.get(name)
-        if not base or not BSS_START <= base < BSS_END or kind not in (6, 7):
+        if not base or kind not in (6, 7):
+            continue
+        if BSS_START <= base < BSS_END:
+            lower, upper = BSS_START, BSS_END
+        elif unit.bank != 'MAIN' and bank_bounds and bank_bounds[0] <= base < bank_bounds[1]:
+            lower, upper = bank_bounds
+        else:
             continue
         word, = struct.unpack_from('<I', raw, off)
         src, = struct.unpack_from('<I', text, off)
@@ -270,7 +293,7 @@ def observed_storage(unit, raw, gp):
             continue
         for delta, size in accesses:
             field = addr + delta
-            if field % size == 0 and BSS_START <= field <= BSS_END - size:
+            if field % size == 0 and lower <= field <= upper - size:
                 yield field, size, (unit.bank, unit.name, off, name)
 
 
@@ -964,13 +987,15 @@ def xa_header(units, targets):
     return base, ('MAIN', 'SfXAReadyCallback', 0x1a0, 'SfXASectorHeader_80122388')
 
 
-def add_storage(units, targets, folder, gp, sdk):
+def add_storage(units, targets, folder, gp, sdk, scopes):
     # Merge overlapping views, not gaps. A witnessed field is not evidence for
     # the rest of its containing structure or for initialized data credit.
     camera, witness = camera_word(targets, gp)
     result, copy = cd_result(units, targets)
     header, transfer = xa_header(units, targets)
     spans = {(camera, 4): witness, (result, 8): copy, (header, 64): transfer}
+    bounds = {s['id']: s['storage_bounds'] for s in scopes}
+    bank_spans = defaultdict(dict)
     for evidence in (player_storage, sprite_storage, display_storage, request_storage, message_storage,
                      polygon_storage, file_animation_storage, indexed_fields, hip_motion_storage,
                      collision_box_storage, fake_face_storage, collision_parameters, stream_request_storage,
@@ -997,8 +1022,16 @@ def add_storage(units, targets, folder, gp, sdk):
             if unit.bank == 'MAIN' and unit.name == 'SoundSeqCallback':
                 for addr, size, proof in midi_storage(unit, targets):
                     spans.setdefault((addr, size), proof)
-            for addr, size, proof in observed_storage(unit, targets[unit.bank, unit.name], gp):
-                spans.setdefault((addr, size), proof)
+            raw = targets[unit.bank, unit.name]
+            for addr, size, proof in observed_storage(unit, raw, gp, bounds.get(unit.bank)):
+                owner = spans if addr < BSS_END else bank_spans[unit.bank]
+                owner.setdefault((addr, size), proof)
+    emit_storage(units, folder, 'MAIN', spans)
+    for bank, fields in bank_spans.items():
+        emit_storage(units, folder, bank, fields)
+
+
+def emit_storage(units, folder, bank, spans):
     end = 0
     for (addr, size), proof in sorted(spans.items(), key=lambda pair: (pair[0][0], -pair[0][1])):
         if addr < end:
@@ -1006,12 +1039,12 @@ def add_storage(units, targets, folder, gp, sdk):
                 raise ValueError('Partially overlapping storage evidence')
             continue
         end = addr + size
-        name = f'__sf_bss_{addr:08x}'
+        name = f'__sf_bss_{addr:08x}' if bank == 'MAIN' else f'__sf_bss_{bank}_{addr:08x}'
         path = folder / f'{len(units)}.o'
         asm = f'.bss\n.globl {name}\n.type {name},@object\n{name}:\n.space {size}\n.size {name},.-{name}\n'
         subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', path], input=asm.encode(), check=True)
         row = dict(name=name, address=addr, size=size, witness=proof)
-        units.append(Unit('MAIN', row, path, False, {}, storage=True))
+        units.append(Unit(bank, row, path, False, {}, storage=True))
 
 
 def share_data_bindings(group):
@@ -1845,7 +1878,7 @@ def joint_link(config, build, units, targets, scopes):
     symbolic_assembly(units, folder)
     pool_literals(units, folder, targets)
     excluded, peers, sdk = assemble_sdk(units, folder, targets)
-    add_storage(units, targets, folder, integer(config['global_pointer']), sdk)
+    add_storage(units, targets, folder, integer(config['global_pointer']), sdk, scopes)
     reassemble_memory(units, folder, config)
     imports, report = {}, {}
     for key, unit in enumerate(units):

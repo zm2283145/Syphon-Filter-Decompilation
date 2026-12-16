@@ -574,6 +574,35 @@ def test_jump_table_requires_every_word_to_target_its_own_code():
     assert not joint.local_table(elf, 2, 1, 8)
 
 
+def test_overlay_storage_requires_a_reviewed_zero_tail():
+    scope = dict(id='MENU', load_address=0x8013d630)
+    tail = dict(file_offset=4, size=4, sha256=matching.sha(bytes(4)))
+    image = b'DATA' + bytes(4)
+    assert joint.overlay_storage_bounds(scope, {}, image) is None
+    assert joint.overlay_storage_bounds(scope, dict(excluded=[tail]), image) == (0x8013d634, 0x8013d638)
+    for bad in (image + bytes(4), image[:-1] + b'x'):
+        with pytest.raises(ValueError, match='MENU'):
+            joint.overlay_storage_bounds(scope, dict(excluded=[tail]), bad)
+
+
+def test_overlay_access_needs_its_own_bank_and_complete_field(monkeypatch):
+    u = unit('reader', 0x80140000, field=0x80149000)
+    elf = dict(symbols=[dict(name='field')], sections=[
+        dict(name='.text', data=struct.pack('<II', 0x3c020000, 0x8c430004)),
+        dict(name='.rel.text', data=struct.pack('<IIII', 0, 5, 4, 6))])
+    monkeypatch.setattr(joint, 'read_elf', lambda path: elf)
+    raw = struct.pack('<II', 0x3c028015, 0x8c439004)
+    bounds = (0x80149000, 0x80149008)
+    assert not list(joint.observed_storage(u, raw, 0, bounds))
+    u.bank = 'TITLE'
+    assert not list(joint.observed_storage(u, raw, 0))
+    assert not list(joint.observed_storage(u, raw, 0, (bounds[0], bounds[1] - 1)))
+    assert list(joint.observed_storage(u, raw, 0, bounds)) == [
+        (0x80149004, 4, ('TITLE', 'reader', 4, 'field'))]
+    u.bindings['field'] = None
+    assert not list(joint.observed_storage(u, raw, 0, bounds))
+
+
 def test_storage_witness_is_a_direct_retail_access_not_a_declared_extent(monkeypatch):
     u = unit('reader', 0x80010000, field=0x80119000)
     elf = dict(symbols=[dict(name='field')], sections=[

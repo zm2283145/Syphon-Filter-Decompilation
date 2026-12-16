@@ -954,6 +954,13 @@ paired LUI access or a verified indexed queue, array or pointer extent. They
 give no initialized data credit; 75,733 such bytes are excluded from the data
 count.
 
+Each overlay can also supply its own NOBITS fields. The linker checks the
+reviewed excluded tail against the authenticated bank image, requires it
+to be zero through the end of the file, and verifies that each relocated
+access fits inside that tail. Equal addresses in different banks do not
+share storage. These fields give no initialized data credit and cannot
+satisfy MAIN imports.
+
 The joint link checks five 20-byte file slots, five 16-byte callback slots
 and fourteen 172-byte animation slots against both the backward initialization
 stores and the forward free-slot searches. `AnimateProcess` walks a separate
