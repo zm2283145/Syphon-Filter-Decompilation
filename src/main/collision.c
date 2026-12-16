@@ -4,6 +4,455 @@
 int32_t SfNegatedYCount;
 SfYValue *SfNegatedYValues[400];
 
+/* SF1 unit: claude_main_r12 part 5 of 7 */
+/* 0x8006D708: CollisionGobjUpdatePushMotion (prototype collision.c func_8006D9F4, a static with no MAP entry). Per-frame update of a pushing/held collision object: refreshes the collision state (CollisionGobjUpdateDetectorFollow, CollisionGobjSetHandDetector), runs the detector motion of the current (in mode 3) and secondary detectors, updates velocity and (retail: only when the anim flag 2 is set) movement, re-selects the push detector in mode 3, then offsets the active detector (SfCdActiveDetector: the grab detector, else the current one) by the object position/delta and, for the grab detector, collects contacts with CollisionDetectorCollideFaces and applies the push correction. Retail differs from the prototype in the callee split, the movement-update condition and the contact routine. Clean C (the prototype's never-set blocked flag stays). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/collision.c, used with the author's permission) as orientation. PS1-only: host builds keep their stub. */
+#ifdef SF_PS1_MATCHING
+int32_t CollisionGobjUpdatePushMotion(SfCdGobj *obj)
+{
+    extern void CollisionGobjUpdateDetectorFollow(SfCdGobj *);
+    extern void CollisionGobjSetHandDetector(SfCdGobj *, int32_t);
+    extern void sfDetMotion_(SfCdGobj *, int32_t, SfCdDet *, void *, int32_t, SfCdVec *) __asm__("CollisionPhysicsGobj_DetectorMotion");
+    extern void sfUpdVel_(SfCdGobj *, int32_t, int32_t) __asm__("MovementGobjUpdateVelocity");
+    extern void sfUpdMove_(SfCdGobj *, int32_t, int32_t) __asm__("MovementGobjUpdateMovement");
+    extern void sfSetPush_(SfCdGobj *, int32_t) __asm__("SfSelectLinkedEntry");
+    extern void CollisionDetectorCollideFaces(SfCdGobj *, SfCdDet *, int32_t, void *, int32_t *);
+    SfCdVec pos;
+    SfCdVec delta;
+    SfCdInfo *info;
+    SfCdDet *det;
+    SfCdDet *cur;
+    uint8_t blocked = 0;
+
+    info = obj->move->coll;
+    CollisionGobjUpdateDetectorFollow(obj);
+    CollisionGobjSetHandDetector(obj, 1);
+    det = info->unk20;
+    if (det != NULL && obj->move->coll->mode == 3) {
+        sfDetMotion_(obj, 0, det, det->records, det->unk16C, &info->unk3C);
+    }
+    det = info->unk30;
+    if (det != NULL) {
+        sfDetMotion_(obj, 0, det, det->records, det->unk16C, &info->unk3C);
+    }
+    sfUpdVel_(obj, 1, 0);
+    if (obj->anim->flags0A & 2) {
+        sfUpdMove_(obj, 1, 0);
+    }
+    if (obj->move->coll->mode == 3) {
+        if (info->push == NULL) {
+            sfSetPush_(obj, -1);
+        }
+        info->unk20 = info->push;
+        sfSetPush_(obj, 0);
+    }
+    CollisionGobjSetHandDetector(obj, 0);
+    pos = obj->move->curPos;
+    delta = obj->move->nextDelta;
+    det = SfCdActiveDetector(info);
+    cur = info->unk20;
+    if (det != NULL) {
+        det->unk13C.vx = pos.vx + det->curPos.vx;
+        det->unk13C.vy = pos.vy + det->curPos.vy;
+        det->unk13C.vz = pos.vz + det->curPos.vz;
+        det->unk14C.vx = delta.vx + det->nextDelta.vx;
+        det->unk14C.vy = delta.vy + det->nextDelta.vy;
+        det->unk14C.vz = delta.vz + det->nextDelta.vz;
+        det->unk15C.vx = 0;
+        det->unk15C.vy = 0;
+        det->unk15C.vz = 0;
+        if (det != info->hold) {
+            det->unk16C = 0;
+            cur->unk16C = 0;
+        } else {
+            CollisionDetectorCollideFaces(obj, det, 0x7FFFFFFF, cur->records, &cur->unk16C);
+        }
+        if (cur->unk16C != 0 && !blocked) {
+            delta.vx += det->unk15C.vx;
+            delta.vy += det->unk15C.vy;
+            delta.vz += det->unk15C.vz;
+            obj->move->nextDelta = delta;
+        }
+    }
+    return 1;
+}
+#endif
+
+
+/* SF1 unit: main_a_retail part 8 of 278 */
+/* SfSelectLinkedEntry: retail 0x8006DA20, 192 bytes; no prototype map counterpart (authored name). */
+void SfSelectLinkedEntry(const void * actor_view, int32_t mode)
+{
+    typedef struct Entry {
+        uint8_t opaque_00[20];
+        uint32_t previous_14;
+        uint8_t opaque_18[40];
+        uint32_t current_40;
+        uint8_t opaque_44[304];
+        struct Entry *next;
+    } Entry;
+    typedef struct State {
+        uint8_t opaque_00[40];
+        Entry *selected;
+        uint8_t opaque_2c[12];
+        Entry *head;
+    } State;
+    typedef struct Control {
+        uint8_t opaque_00[416];
+        State *selection;
+    } Control;
+    typedef struct Actor {
+        uint8_t opaque_00[12];
+        Control *control;
+    } Actor;
+    const Actor *actor = (const Actor *)actor_view;
+    Control *control;
+    State *state;
+    Entry *cursor;
+    if (actor == 0)
+        return;
+    control = actor->control;
+    if (control == 0)
+        return;
+    state = control->selection;
+    if (state == 0)
+        return;
+    if (mode < 0) {
+        int32_t best = 0x7fffffff;
+        cursor = state->head;
+        while (cursor != 0) {
+            int32_t score = (int32_t)(cursor->current_40 - cursor->previous_14);
+            if (score < best) {
+                best = score;
+                state->selected = cursor;
+            }
+            cursor = cursor->next;
+        }
+    } else if (mode == 0) {
+        state->selected = 0;
+    } else {
+        int32_t ordinal = 1;
+        cursor = state->head;
+        while (ordinal != mode && cursor != 0) {
+            ++ordinal;
+            cursor = cursor->next;
+        }
+        state->selected = cursor;
+    }
+}
+
+
+/* SF1 unit: demo_map_matches part 144 of 270 */
+/* 0x8006DAE0: CollisionGobjUpdateDetectorFollow (placeholder name kept because src/xport host drafts reference it; the prototype counterpart func_8006DDB4 (collision.c) is unnamed in the prototype SIPHON.MAP). Collision detector follow update: transforms each attached detector's offset through its frame (or the object's animation frame), stores the object-relative position in the detector's movement info, and in mode 3 limits the follow detector's step to 16 units. Returns 1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+int32_t CollisionGobjUpdateDetectorFollow(void *arg)
+{
+    typedef struct SfCdDet {
+        void *frame;
+        SfGteVector offset;
+        uint8_t pad20[40];
+        SfGteVector cur;
+        uint8_t pad76[48];
+        SfGteVector next;
+        SfGteVector delta;
+        uint8_t pad156[216];
+        struct SfCdDet *link;
+    } SfCdDet;
+    typedef struct SfCdInfo {
+        int32_t mode;
+        uint8_t pad4[32];
+        SfCdDet *follow;
+        uint8_t pad40[12];
+        SfCdDet *anim;
+        SfCdDet *push;
+    } SfCdInfo;
+    typedef struct SfCdRuntime { SfGteVector pos; uint8_t pad16[400]; SfCdInfo *info; } SfCdRuntime;
+    typedef struct SfCdAnim { uint8_t pad0[12]; void *frame; } SfCdAnim;
+    typedef struct SfCdObj { uint8_t pad0[8]; SfCdAnim *anim; SfCdRuntime *rt; } SfCdObj;
+    extern const SfGteVector sfCdZero __asm__("SfCollisionZeroQuad");
+    extern void sfCdTransform(SfGteVector *, void *, void *, SfGteVector *) __asm__("EGSFrameTransformPoint");
+    extern void sfCdUpdateCurrent(SfGteVector *) __asm__("MovementBasicInfoUpdateCurrent");
+    extern void sfCdUpdate(SfGteVector *, SfGteVector *) __asm__("MovementBasicInfoUpdate");
+    extern void sfCdModulus(SfGteVector *, int32_t *) __asm__("EGSMath_VectorModulus");
+    extern void sfCdScale(SfGteVector *, int32_t, SfGteVector *) __asm__("EGSMathINT_VectorScaleToLength");
+    SfCdObj *obj = (SfCdObj *)arg;
+    SfGteVector pos;
+    SfGteVector off = sfCdZero;
+    SfGteVector world;
+    SfGteVector rel;
+    SfGteVector d;
+    int32_t len;
+    SfCdInfo *info;
+    SfCdDet *det;
+
+    info = obj->rt->info;
+    pos = obj->rt->pos;
+    det = info->follow;
+    if (det != NULL) {
+        sfCdTransform(&det->offset, det->frame, NULL, &world);
+        rel.vx = world.vx - pos.vx;
+        rel.vy = world.vy - pos.vy;
+        rel.vz = world.vz - pos.vz;
+        rel.vx += off.vx;
+        rel.vy += off.vy;
+        rel.vz += off.vz;
+        sfCdUpdateCurrent(&det->cur);
+        sfCdUpdate(&det->cur, &rel);
+        if (obj->rt->info->mode == 3) {
+            d.vx = det->next.vx - det->cur.vx;
+            d.vy = det->next.vy - det->cur.vy;
+            d.vz = det->next.vz - det->cur.vz;
+            sfCdModulus(&d, &len);
+            if (len > 16) {
+                sfCdScale(&det->delta, 16, &d);
+            }
+            rel.vx = det->cur.vx + d.vx;
+            rel.vy = det->cur.vy + d.vy;
+            rel.vz = det->cur.vz + d.vz;
+            sfCdUpdate(&det->cur, &rel);
+        }
+    }
+    det = info->anim;
+    if (det != NULL) {
+        sfCdTransform(&det->offset, obj->anim->frame, NULL, &world);
+        rel.vx = world.vx - pos.vx;
+        rel.vy = world.vy - pos.vy;
+        rel.vz = world.vz - pos.vz;
+        sfCdUpdateCurrent(&det->cur);
+        sfCdUpdate(&det->cur, &rel);
+    }
+    for (det = info->push; det != NULL; det = det->link) {
+        if (det != info->follow) {
+            sfCdTransform(&det->offset, det->frame, NULL, &world);
+            rel.vx = world.vx - pos.vx;
+            rel.vy = world.vy - pos.vy;
+            rel.vz = world.vz - pos.vz;
+            rel.vx += off.vx;
+            rel.vy += off.vy;
+            rel.vz += off.vz;
+            sfCdUpdateCurrent(&det->cur);
+            sfCdUpdate(&det->cur, &rel);
+        }
+    }
+    return 1;
+}
+#endif
+
+
+/* SF1 unit: claude_main_r7_forced part 4 of 10 */
+/* 0x8006DDEC: CollisionGobjSetHandDetector (counterpart of the prototype collision.c func_8006E0BC, unnamed in SIPHON.MAP). Attaches or detaches an object's hand-held collision detector at the CAS hip motion: attach (1) restores the saved detector, moves it to the hip height in the object frame, sets the carry velocity from the hip offsets (reversed or doubled while retreating), copies the floor detector's records, makes it the floor detector and sets its three flags; detach (0, no hip motion) saves it and re-bases it on the floor detector. Both paths store the object height above its lowest point. Retail drops the prototype's walk-key test and sets the flags to 1. FORCED (shaping_local): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+int32_t CollisionGobjSetHandDetector(uint8_t *gobjPtr, uint8_t attach)
+{
+    typedef struct SfHdDet {
+        uint8_t pad00[20];
+        int32_t height;
+        int32_t base;
+        uint8_t pad1C[32];
+        uint32_t translation[17];
+        int32_t nextY;
+        uint8_t pad84[232];
+        int32_t count;
+        void **records;
+    } SfHdDet;
+    typedef struct SfHdInfo {
+        uint8_t pad00[12];
+        int32_t vx, vy, vz;
+        uint8_t pad18[5];
+        uint8_t flag1D, flag1E, flag1F;
+        uint8_t pad20[4];
+        SfHdDet *floor;
+        uint8_t pad28[4];
+        SfHdDet *hold;
+        SfHdDet *holdSaved;
+    } SfHdInfo;
+    typedef struct SfHdMove {
+        uint8_t pad00[272];
+        int32_t lowest[4];
+        int32_t top[4];
+        uint8_t pad130[112];
+        SfHdInfo *coll;
+    } SfHdMove;
+    typedef struct SfHdCas {
+        uint32_t flags;
+    } SfHdCas;
+    typedef struct SfHdAnim {
+        uint8_t pad00[12];
+        uint32_t frame;
+    } SfHdAnim;
+    typedef struct SfHdGobj {
+        uint8_t pad00[2];
+        int16_t id;
+        uint8_t pad04[4];
+        SfHdAnim *anim;
+        SfHdMove *move;
+        SfHdCas *cas;
+    } SfHdGobj;
+    extern int8_t *CASGetHipMotion(int16_t id);
+    extern uint8_t sfFullRetreat(uint8_t *gobj) __asm__("JoystickGobjIsInFullRetreat");
+#define gobj ((SfHdGobj *)gobjPtr)
+    SfGteVector v;
+    /* FORCED: unused1 and unused2 are never referenced; they only give the 88-byte frame retail reserves (v at sp+16,
+       the 32 bytes at sp+32..63 unreferenced), as the two unused locals of the prototype func_8006E0BC do. Without them the body is
+       identical but the frame is 64 bytes (best natural result 144/158 words, only the frame offsets differ). */
+    SfGteVector unused1;
+    int16_t unused2[4];
+    SfHdInfo *info;
+    SfHdDet *det;
+    int8_t *hip;
+    int32_t i;
+
+    info = gobj->move->coll;
+    hip = CASGetHipMotion(gobj->id);
+    if (hip != 0) {
+        if (attach == 1) {
+            if (info->hold == 0) {
+                info->hold = info->holdSaved;
+                info->holdSaved = 0;
+            }
+            det = info->hold;
+            if (det != 0) {
+                v.vx = 0;
+                v.vy = det->height - hip[1];
+                v.vz = 0;
+                EGSFrameTransformVector((SfVector3 *)&v, gobj->anim->frame, 0, (SfVector3 *)&v);
+                MovementBasicInfoUpdateCurrent((uint32_t)(uintptr_t)det->translation);
+                MovementBasicInfoUpdate(det->translation, (SfOffset4 *)&v);
+                info->vx = -(hip[0] << 12);
+                info->vy = 0;
+                info->vz = -(hip[2] << 12);
+                if (sfFullRetreat(gobjPtr)) {
+                    if (gobj->cas->flags & 0x100000) {
+                        info->vz = -info->vz;
+                    } else if (gobj->cas->flags & 4) {
+                        info->vz = -(info->vz * 2);
+                    }
+                }
+                if (info->floor != 0) {
+                    det->count = info->floor->count;
+                    for (i = 0; i < det->count; i++) {
+                        det->records[i] = info->floor->records[i];
+                    }
+                } else {
+                    det->count = 0;
+                }
+                info->floor = det;
+                info->flag1D = 1;
+                info->flag1E = 1;
+                info->flag1F = 1;
+                det->base = gobj->move->top[0] - gobj->move->lowest[0];
+            }
+        }
+    } else if (attach == 0) {
+        if (info->holdSaved == 0) {
+            info->holdSaved = info->hold;
+            info->hold = 0;
+        }
+        det = info->hold;
+        if (det != 0 && info->floor != 0) {
+            v.vx = 0;
+            v.vy = 0;
+            v.vz = 0;
+            v.vy = info->floor->nextY - info->floor->height + det->height;
+            MovementBasicInfoUpdateCurrent((uint32_t)(uintptr_t)det->translation);
+            MovementBasicInfoUpdate(det->translation, (SfOffset4 *)&v);
+            det->base = gobj->move->top[0] - gobj->move->lowest[0];
+        }
+    }
+    return 1;
+#undef gobj
+}
+#endif
+
+
+/* SF1 unit: main_a_retail part 149 of 278 */
+/* CollisionGobjGetInfo: retail 0x8006E084, 52 bytes; prototype 0x8006E39C (SIPHON.MAP). */
+uint8_t CollisionGobjGetInfo(void *gobj, uint8_t **info)
+{
+    uint8_t *collision;
+    if (gobj == 0)
+        return 0;
+    collision = *(uint8_t **)((uint8_t *)gobj + 12);
+    if (collision != 0) {
+        *info = *(uint8_t **)(collision + 416);
+        return 1;
+    }
+    return 0;
+}
+
+
+/* SF1 unit: main_a_retail part 171 of 278 */
+/* CollisionGobjSetMode: retail 0x8006E0B8, 32 bytes; prototype 0x8006E450 (SIPHON.MAP). */
+int32_t CollisionGobjSetMode(uint8_t *gobj, int32_t *mode)
+{
+    **(int32_t **)(*(uint8_t **)(gobj + 12) + 416) = *mode;
+    return 1;
+}
+
+
+/* SF1 unit: main_a_retail part 159 of 278 */
+/* CollisionGobjBasicInit: retail 0x8006E0D8, 120 bytes; prototype 0x8006E470 (SIPHON.MAP). */
+int32_t CollisionGobjBasicInit(uint8_t *gobj, int32_t mode, int32_t min_x, int32_t max_x, int32_t min_y, int32_t max_y)
+{
+    if (gobj == 0 || (gobj = *(uint8_t **)(gobj + 12)) == 0)
+        return 0;
+    gobj[265] = 2;
+    *(int32_t *)(gobj + 300) = mode;
+    if (min_x < 0)
+        min_x = 0;
+    if (max_x < 0)
+        max_x = 4096;
+    if (min_y < 0)
+        min_y = 0;
+    if (max_y < 0)
+        max_y = 4096;
+    *(int32_t *)(gobj + 304) = min_x;
+    *(int32_t *)(gobj + 308) = max_x;
+    *(int32_t *)(gobj + 312) = min_y;
+    *(int32_t *)(gobj + 316) = max_y;
+    *(int32_t *)(gobj + 404) = 0;
+    return 1;
+}
+
+
+/* SF1 unit: counterpart_matches part 71 of 127 */
+/* 0x8006E150: CollisionGobjInit (prototype and demo MAP name). Performs the basic collision setup, allocates and clears the 68-byte collision record and applies the requested mode; returns 0 on failure. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+int32_t CollisionGobjInit(uint8_t *gobj, int32_t mode)
+{
+    extern int32_t CollisionGobjBasicInit(uint8_t *gobj, int32_t mode, int32_t min_x, int32_t max_x, int32_t min_y, int32_t max_y);
+    extern int32_t CollisionGobjSetMode(uint8_t *gobj, int32_t *mode);
+    uint8_t *obj;
+    uint8_t *col;
+
+    if (gobj == 0 || *(uint8_t **)(gobj + 12) == 0) {
+        return 0;
+    }
+    CollisionGobjBasicInit(gobj, (int32_t)0x80000001, -1, -1, -1, -1);
+    obj = *(uint8_t **)(gobj + 12);
+    col = EGSMemMalloc(68);
+    *(uint8_t **)(obj + 416) = col;
+    if (col == 0) {
+        return 0;
+    }
+    *(int32_t *)(*(uint8_t **)(obj + 416) + 8) = 0;
+    *(int32_t *)(*(uint8_t **)(obj + 416) + 12) = 0;
+    *(int32_t *)(*(uint8_t **)(obj + 416) + 16) = 0;
+    *(int32_t *)(*(uint8_t **)(obj + 416) + 20) = 0;
+    (*(uint8_t **)(obj + 416))[28] = 1;
+    (*(uint8_t **)(obj + 416))[29] = 0;
+    (*(uint8_t **)(obj + 416))[30] = 0;
+    (*(uint8_t **)(obj + 416))[31] = 0;
+    *(int32_t *)(*(uint8_t **)(obj + 416) + 36) = 0;
+    *(int32_t *)(*(uint8_t **)(obj + 416) + 40) = 0;
+    *(int32_t *)(*(uint8_t **)(obj + 416) + 44) = 0;
+    *(int32_t *)(*(uint8_t **)(obj + 416) + 52) = 0;
+    *(int32_t *)(*(uint8_t **)(obj + 416) + 56) = 0;
+    *(int32_t *)(*(uint8_t **)(obj + 416) + 60) = 0;
+    (*(uint8_t **)(obj + 416))[64] = 0;
+    CollisionGobjSetMode(gobj, (int32_t *)(uintptr_t)mode);
+    return 1;
+}
+
+
 /* SF1 unit: main_a_retail part 239 of 278 */
 /* CollisionDetectorInitParams: retail 0x8006E28C, 428 bytes; prototype 0x8006E5F4 (SIPHON.MAP). */
 int32_t CollisionDetectorInitParams(void * detector_view, const void * params_view, const void * gobj)

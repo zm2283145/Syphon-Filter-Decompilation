@@ -83,28 +83,3 @@ uint32_t EGSMemGetHeap(void)
 }
 
 
-/* SF1 unit: counterpart_matches part 6 of 127 */
-/* 0x800DE504: links the 850-node pool into the free list. */
-void EGSListInit(void)
-{
-    extern SfListAddNode32 SfData_80122A88[];
-    int32_t i;
-
-    sf_list_state.count = 0;
-    for (i = 0; i < 850; i++) {
-        if (i < 849) {
-            SfData_80122A88[i].next = (uint32_t)(uintptr_t)&SfData_80122A88[i + 1];
-        } else {
-            SfData_80122A88[i].next = 0;
-        }
-        if (i != 0) {
-            SfData_80122A88[i].previous = (uint32_t)(uintptr_t)&SfData_80122A88[i - 1];
-        } else {
-            SfData_80122A88[i].previous = 0;
-        }
-        SfData_80122A88[i].value = 0;
-    }
-    sf_list_state.free_head = (uint32_t)(uintptr_t)SfData_80122A88;
-}
-
-

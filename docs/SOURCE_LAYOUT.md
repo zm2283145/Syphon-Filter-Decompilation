@@ -65,11 +65,21 @@ xport history rather than module ownership.
 The 366 boundary placements are not proven. They follow address order only. If evidence
 shows a function belongs to the next module, move it with its unit marker.
 
-Two boundaries have since been corrected. The ten routines from `TextExpirePersistentStrings`
+The ten routines from `TextExpirePersistentStrings`
 through `TextInitialize` moved from `hotbox.c` to `text.c`. The 26 routines from `FriendlyInit`
 through the group 4 edge selector moved from `text.c` to `friendly.c`. The prototype text
 label and Friendly floor helpers anchor these groups. The fake-face pool and Y transforms
 sit with their Friendly callers for readability, not as a claim about their original source file.
+
+Other boundary corrections keep complete marker blocks together:
+
+| From | To | Evidence |
+|---|---|---|
+| `physics.c` | `path.c` | The three `PathGet` accessors share `SfPathSourceFile` assertions and read `LevelGetPathInfo`. |
+| `target.c` | `joystick.c` | `GameSysJoystickInit` loads and copies the button tables; the joystick interrupt uses the binding callback. |
+| `sound.c` | `collision.c` | The prototype collision helper at `0x8006D9F4` corresponds to `CollisionGobjUpdatePushMotion`, which calls the detector helpers. `CollisionInit` stays in a mixed block with `SysSoundSetMasterVolume`. |
+| `strings.c` | `pickup.c` | `PickupInitData` resets the pickup slots and registers the use-message callbacks beside it. |
+| `egsmem.c` | `egsmisc.c` | `EGSListInit` builds the free list consumed by `EGSListAdd` and `EGSListAddToEnd`. |
 
 The split between `camera.c` and `gamecam.c` follows prototype names, but the original owner
 of some camera routines is still unresolved (`config/source_layout.json`).

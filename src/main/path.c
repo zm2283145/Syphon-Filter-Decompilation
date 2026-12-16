@@ -1,3 +1,47 @@
+/* SF1 unit: main_a_retail part 177 of 278 */
+/* PathGetVelocity: retail 0x80022940, 84 bytes; prototype 0x8002463C (SIPHON.MAP). */
+int32_t PathGetVelocity(int16_t *path)
+{
+    extern const char SfPathSourceFile[];
+    extern void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
+    int32_t velocity;
+    int32_t info = 0;
+    if ((uint8_t)LevelGetPathInfo(path[1], &velocity, &info) != 1)
+        EGSDebugAssert(1, 0, SfPathSourceFile, 284);
+    return velocity;
+}
+
+/* PathGetNumPoints: retail 0x80022994, 92 bytes; prototype 0x80024690 (SIPHON.MAP). */
+int32_t PathGetNumPoints(int16_t *path)
+{
+    extern const char SfPathSourceFile[];
+    extern void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
+    int32_t velocity;
+    int32_t info = 0;
+    if ((uint8_t)LevelGetPathInfo(path[1], &velocity, &info) != 1)
+        EGSDebugAssert(1, 0, SfPathSourceFile, 307);
+    return *(int32_t *)(uintptr_t)info;
+}
+
+/* PathGetPoint: retail 0x800229F0, 184 bytes; prototype 0x800246EC (SIPHON.MAP). */
+void PathGetPoint(void *path, int32_t index, int32_t *point)
+{
+    typedef struct { int16_t x, y, z, pad; } SfPathPoint;
+    typedef struct { int32_t count; SfPathPoint *points; } SfPathInfo;
+    extern const char SfPathSourceFile[];
+    extern void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
+    int32_t velocity;
+    int32_t info = 0;
+    SfPathInfo *p;
+    if ((uint8_t)LevelGetPathInfo(((int16_t *)path)[1], &velocity, &info) != 1)
+        EGSDebugAssert(1, 0, SfPathSourceFile, 329);
+    p = (SfPathInfo *)(uintptr_t)info;
+    point[0] = p->points[index].x;
+    point[1] = p->points[index].y;
+    point[2] = p->points[index].z;
+}
+
+
 /* SF1 unit: path_point */
 #include "sf/path_point.h"
 
