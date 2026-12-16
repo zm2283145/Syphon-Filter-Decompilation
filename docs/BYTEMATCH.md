@@ -1080,6 +1080,9 @@ The builder writes offsets 4 through 32 and `EGSDisplayAddPoly` sets
 the first word. The highlight view starts eight bytes into this polygon.
 `ShadowInit` clears just one word in each of 24 polygon slots and fills
 the 16 by 32 halfword texture uploaded by `ShadowProcess`.
+`HMDInitOT` sets the length and table pointer of 24 ordering-table
+headers at a 20-byte stride; `GsClearOt` then writes their offset, point
+and tag words, so each 20-byte header is fully accessed.
 `EGSDisplaySortFade` initializes two 16-byte tiles and two 12-byte
 draw modes and updates both packet tags in the ordering table.
 

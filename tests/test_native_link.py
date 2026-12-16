@@ -501,6 +501,22 @@ def test_fake_face_vertices_must_start_after_the_thirty_faces():
         list(joint.fake_face_storage(targets))
 
 
+def test_hmd_ordering_tables_need_the_stride_and_the_clear_tail():
+    init = bytearray(0x94)
+    struct.pack_into('<8I', init, 0x18, 0x3c118013, 0x2631ee58, 0xafb00010, 0x00008021,
+                     0xafbf0020, 0x3c018013, 0x00300821, 0xac33ee58)
+    struct.pack_into('<10I', init, 0x48, 0x3c018013, 0x00300821, 0xac22ee5c, 0x0c03a711,
+                     0x02203021, 0x26310014, 0x26520001, 0x2a420018, 0x1440fff0, 0x26100014)
+    clear = bytearray(0x38)
+    for offset, word in ((0x10, 0xacc40008), (0x20, 0xacc5000c), (0x34, 0xacc20010)):
+        struct.pack_into('<I', clear, offset, word)
+    targets = {('MAIN', 'HMDInitOT'): init, ('MAIN', 'GsClearOt'): clear}
+    assert [span[:2] for span in joint.hmd_ot_storage(targets)] == [(0x8012ee58, 480)]
+    clear[0x34] = 0x0c
+    with pytest.raises(ValueError, match='GsClearOt'):
+        list(joint.hmd_ot_storage(targets))
+
+
 def test_polygon_clear_must_cover_the_last_record_seen_by_removal():
     init = bytearray(struct.pack('<8I', 59 * 56 | 0x24020000, 0x3c018013, 0x00220821,
                                  0xac20e150, 0x2442ffc8, 0x0441fffb, 0, 0xaf80086c))

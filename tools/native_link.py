@@ -1046,6 +1046,21 @@ def shadow_storage(targets):
     yield 0x8013c190, 32 * 16 * 2, ('MAIN', name, 0x254, 'mShadowTexture')
 
 
+def hmd_ot_storage(targets):
+    # HMDInitOT sets length and org on 24 records at a 20-byte stride, then
+    # GsClearOt writes offset, point and tag, so each whole record is touched.
+    name = 'HMDInitOT'
+    check_storage_words(targets, 'MAIN', name, 0x18, 0x3c118013, 0x2631ee58, 0xafb00010,
+                        0x00008021, 0xafbf0020, 0x3c018013, 0x00300821, 0xac33ee58)
+    check_storage_words(targets, 'MAIN', name, 0x48, 0x3c018013, 0x00300821, 0xac22ee5c,
+                        0x0c03a711, 0x02203021, 0x26310014, 0x26520001, 0x2a420018,
+                        0x1440fff0, 0x26100014)
+    check_storage_words(targets, 'MAIN', 'GsClearOt', 0x10, 0xacc40008)
+    check_storage_words(targets, 'MAIN', 'GsClearOt', 0x20, 0xacc5000c)
+    check_storage_words(targets, 'MAIN', 'GsClearOt', 0x34, 0xacc20010)
+    yield 0x8012ee58, 24 * 20, ('MAIN', name, 0x34, 'hmdOtbl')
+
+
 def fade_storage(targets):
     name = 'EGSDisplaySortFade'
     check_storage_words(targets, 'MAIN', name, 0x64, 0x24040001, 0x00008821, 0x00009021,
@@ -1345,7 +1360,7 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
                      polygon_storage, file_animation_storage, indexed_fields, hip_motion_storage,
                      collision_box_storage, fake_face_storage, collision_parameters, stream_request_storage,
                      los_hit_storage, list_storage, target_storage, scrim_rectangles, interface_storage,
-                     strip_storage, controller_storage, save_header_storage, shadow_storage, fade_storage,
+                     strip_storage, controller_storage, save_header_storage, shadow_storage, hmd_ot_storage, fade_storage,
                      sequence_storage, animated_texture_storage):
         for addr, size, proof in evidence(targets):
             spans[addr, size] = proof
