@@ -8,7 +8,7 @@ Prototype MAP names and existing prototype proofs remain useful reference
 evidence, but a prototype counterpart, byte match or runtime/API qualification
 is not required for retail acceptance. Existing certified regional and prototype
 support is retained, not inferred for new retail-only routines.
-Current US 1.0 main-core coverage: **808,756 / 817,724 bytes (98.90%)**,
+Current US 1.0 main-core coverage: **817,724 / 817,724 bytes (100%)**,
 including hand-written assembly and verified SDK objects.
 The two supplied US builds also report separate Code/Data categories for all
 18 overlays; mission categories explicitly contain partial supported scopes.
@@ -16,7 +16,7 @@ US 1.0 matches **203,660 / 203,660 supported overlay Code bytes (100%)**:
 191,372 game bytes and 12,288 linked MOVIE SDK bytes. `overlay_sdk` is a
 subset, not additional credit. All 54,464 supported overlay Data bytes match.
 Across MAIN and supported overlays, the [US aggregate](https://bytematch.dev/zm2283145/SyphonFilter-xport/SCUS_942.40_MAIN?category=)
-matches **1,012,416 / 1,021,384 Code bytes (99.12%)** and **153,656 / 153,656 Data bytes (100%)**.
+matches **1,021,384 / 1,021,384 Code bytes (100%)** and **153,656 / 153,656 Data bytes (100%)**.
 See [overlay scope inventory and limits](docs/OVERLAY_SCOPES.md).
 The primary US entry also tracks `main_data` (the executable's initialized
 .rdata/.data/.sdata plus 120 bytes inside .text, **99,192 / 99,192 bytes**
@@ -33,16 +33,16 @@ Each has independent fingerprints, regional linker bindings and a CI report.
 Supplemental rows below retain their last certified totals; they are not new
 retail-publication prerequisites or additional unique reconstruction credit.
 
-| Supplied build | Tracker version | Exact C routines | Main-core exact bytes |
+| Supplied build | Tracker version | Matched main-core functions | Main-core exact bytes |
 | --- | --- | ---: | ---: |
-| US supplied base | `SCUS_942.40_MAIN` | 1,739 | 808,756 / 817,724 (98.90%, including assembly and SDK) |
-| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 239 | 22,540 / 975,656 (2.3102%) |
-| Japan | `SLPS_022.16_MAIN` | 189 | 18,292 / 975,968 (1.8742%) |
-| PAL English | `SCES_019.10_MAIN` | 187 | 18,200 / 977,116 (1.8626%) |
-| PAL French | `SCES_019.11_MAIN` | 188 | 18,220 / 975,400 (1.8680%) |
-| PAL German | `SCES_019.12_MAIN` | 188 | 18,220 / 975,372 (1.8680%) |
-| PAL Italian | `SCES_019.13_MAIN` | 187 | 18,200 / 976,424 (1.8639%) |
-| PAL Spanish | `SCES_019.14_MAIN` | 187 | 18,200 / 976,424 (1.8639%) |
+| US supplied base | `SCUS_942.40_MAIN` | 2,356 / 2,356 | 817,724 / 817,724 (100%, including assembly and SDK) |
+| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 389 / 2,006 | 48,500 / 817,856 (5.93%) |
+| Japan | `SLPS_022.16_MAIN` | 1,423 / 2,081 | 477,756 / 818,168 (58.39%) |
+| PAL English | `SCES_019.10_MAIN` | 1,416 / 2,084 | 469,668 / 819,316 (57.32%) |
+| PAL French | `SCES_019.11_MAIN` | 1,406 / 2,081 | 468,456 / 817,600 (57.30%) |
+| PAL German | `SCES_019.12_MAIN` | 1,405 / 2,081 | 467,452 / 817,572 (57.18%) |
+| PAL Italian | `SCES_019.13_MAIN` | 1,404 / 2,082 | 468,044 / 818,624 (57.17%) |
+| PAL Spanish | `SCES_019.14_MAIN` | 1,404 / 2,082 | 468,044 / 818,624 (57.17%) |
 
 The US v1.1 entry is an explicit whole-executable identity alias of the supplied
 base inputs. Shared version totals are not additional unique reconstruction
