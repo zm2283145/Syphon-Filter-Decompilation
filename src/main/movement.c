@@ -1,3 +1,100 @@
+/* SF1 unit: main_a_retail part 75 of 278 */
+/* MovementGobjSetOrientation: retail 0x80047EC8, 172 bytes; prototype 0x80048A04 (SIPHON.MAP). */
+int32_t MovementGobjSetOrientation(uint8_t * gobj, SfOffset4 * direction, int32_t roll)
+{
+    extern void EGSFrameSetOrientation(void *frame, int32_t mode, void *direction, int32_t roll);
+    uint8_t *movement;
+    if (gobj == 0)
+        return 0;
+    movement = *(uint8_t **)(gobj + 12);
+    if (movement == 0) {
+        EGSFrameSetOrientation(*(void **)(*(uint8_t **)(gobj + 8) + 12), 0, direction, roll);
+    } else {
+        EGSGeometryFIX_VectorGetAngleFromXZPlane(direction, (uint32_t *)(movement + 192));
+        *(int32_t *)(*(uint8_t **)(gobj + 12) + 196) = ratan2((int32_t)direction->word[0], (int32_t)direction->word[2]);
+        *(int32_t *)(*(uint8_t **)(gobj + 12) + 200) = roll;
+    }
+    return 1;
+}
+
+
+/* SF1 unit: main_a_retail part 61 of 278 */
+/* MovementGobjLookAtGobj: retail 0x80047F74, 68 bytes; prototype 0x80048AB0 (SIPHON.MAP). */
+int32_t MovementGobjLookAtGobj(void * gobj, uint8_t * target, int32_t speed)
+{
+    extern int32_t MovementGobjLookAtFrame(uint8_t *gobj, int32_t *frame, int32_t speed);
+    if (gobj == 0 || target == 0)
+        return 0;
+    MovementGobjLookAtFrame((uint8_t *)gobj, *(int32_t **)(*(uint8_t **)(target + 8) + 12), speed);
+    return 1;
+}
+
+/* MovementGobjLookAtAnim: retail 0x80047FB8, 60 bytes; prototype 0x80048AF4 (SIPHON.MAP). */
+int32_t MovementGobjLookAtAnim(void * gobj, uint8_t * anim, int32_t speed)
+{
+    extern int32_t MovementGobjLookAtFrame(uint8_t *gobj, int32_t *frame, int32_t speed);
+    if (gobj == 0 || anim == 0)
+        return 0;
+    MovementGobjLookAtFrame((uint8_t *)gobj, *(int32_t **)(anim + 12), speed);
+    return 1;
+}
+
+
+/* SF1 unit: main_a_retail part 90 of 278 */
+/* MovementGobjLookAtFrame: retail 0x80047FF4, 276 bytes; prototype 0x80048B30 (SIPHON.MAP). */
+int32_t MovementGobjLookAtFrame(uint8_t * gobj, int32_t * frame, int32_t speed)
+{
+    SfOffset4 position;
+    SfOffset4 target;
+    SfOffset4 delta;
+    uint8_t *movement;
+    if (gobj == 0 || frame == 0)
+        return 0;
+    movement = *(uint8_t **)(gobj + 12);
+    if (movement == 0) {
+        EGSFrameLookAt(*(void **)(*(uint8_t **)(gobj + 8) + 12), frame, (void *)(uintptr_t)speed);
+    } else {
+    position = *(SfOffset4 *)movement;
+    target.word[0] = frame[5];
+    target.word[1] = frame[6];
+    target.word[2] = frame[7];
+    target.word[1] = (uint32_t)-(int32_t)target.word[1];
+    delta.word[0] = target.word[0] - position.word[0];
+    delta.word[1] = target.word[1] - position.word[1];
+    delta.word[2] = target.word[2] - position.word[2];
+    EGSGeometryFIX_VectorGetAngleFromXZPlane(&delta, (uint32_t *)(*(uint8_t **)(gobj + 12) + 192));
+    *(int32_t *)(*(uint8_t **)(gobj + 12) + 196) = ratan2(delta.word[0], delta.word[2]);
+    *(int32_t *)(*(uint8_t **)(gobj + 12) + 200) = speed;
+    }
+    return 1;
+}
+
+
+/* SF1 unit: main_a_retail part 88 of 278 */
+/* MovementGobjLookAtPoint: retail 0x80048108, 264 bytes; prototype 0x80048C44 (SIPHON.MAP). */
+int32_t MovementGobjLookAtPoint(uint8_t * gobj, int32_t * point, int32_t speed)
+{
+    SfOffset4 position;
+    SfOffset4 delta;
+    uint8_t *movement;
+    if (gobj == 0)
+        return 0;
+    movement = *(uint8_t **)(gobj + 12);
+    if (movement == 0) {
+        EGSFrameLookAtPoint(*(void **)(*(uint8_t **)(gobj + 8) + 12), (void *)0, point, (void *)(uintptr_t)speed);
+    } else {
+    position = *(SfOffset4 *)movement;
+    delta.word[0] = point[0] - position.word[0];
+    delta.word[1] = point[1] - position.word[1];
+    delta.word[2] = point[2] - position.word[2];
+    EGSGeometryFIX_VectorGetAngleFromXZPlane(&delta, (uint32_t *)(*(uint8_t **)(gobj + 12) + 192));
+    *(int32_t *)(*(uint8_t **)(gobj + 12) + 196) = ratan2(delta.word[0], delta.word[2]);
+    *(int32_t *)(*(uint8_t **)(gobj + 12) + 200) = speed;
+    }
+    return 1;
+}
+
+
 /* SF1 unit: main_a_retail part 30 of 278 */
 /* MovementGobjGetPosition: retail 0x80048210, 168 bytes; prototype 0x80048D4C (SIPHON.MAP). */
 int32_t MovementGobjGetPosition(const void * gobj_view, int32_t * out)

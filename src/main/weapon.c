@@ -1,3 +1,72 @@
+/* SF1 unit: counterpart_matches part 25 of 127 */
+/* 0x80045138: WeaponUpdate (prototype MAP name). Shows dropped weapon pickups
+   while their sector is visible and lets the player collect them within 192
+   units. Built without --dont-force-G0, so every global is lui-addressed. */
+void WeaponUpdate(void)
+{
+    typedef struct SfWeaponPickupAnim {
+        uint8_t opaque00[12];
+        uint32_t frame_0c;
+        uint8_t opaque10[6];
+        uint8_t pickup_16;
+    } SfWeaponPickupAnim;
+    typedef struct SfWeaponPickupVec {
+        int32_t w[4];
+    } SfWeaponPickupVec;
+    extern uint8_t *gTerrSector;
+    extern uint8_t *gObjPlayer;
+    extern uint32_t SfWeaponPickupList[];
+    extern uint8_t *SfWeaponPickupInfo[];
+    extern uint8_t SfWeaponPickupFrames[];
+    extern uint8_t gWeaponInfo[];
+    extern void PickupObjectSet(int32_t slot, int32_t category, int32_t item, uint32_t amount, int32_t flags);
+    extern uint8_t PickupObjectTake(uint8_t manual);
+    extern int32_t EGSDisplayDeleteAnim(uint8_t *display, uint8_t *animation);
+    int32_t i;
+
+    for (i = 0; i < 30; i++) {
+        SfWeaponPickupAnim *anim = (SfWeaponPickupAnim *)SfWeaponPickupInfo[i];
+        int32_t sector = (int32_t)SfWeaponPickupList[i];
+        if (sector >= 0) {
+            if (**(int32_t **)(gTerrSector + sector * 60) != 0) {
+                SfWeaponPickupVec pos;
+                int32_t dist;
+                int16_t category;
+                int16_t item;
+                uint8_t amount;
+
+                if (anim->frame_0c == 0) {
+                    anim->frame_0c = (uint32_t)(uintptr_t)(SfWeaponPickupFrames + i * 36);
+                    EGSDisplayAddAnim(*(uint32_t *)gCamera, (uint32_t)(uintptr_t)anim);
+                }
+                pos = *(SfWeaponPickupVec *)(uintptr_t)*(uint32_t *)(gObjPlayer + 12);
+                pos.w[1] = -pos.w[1];
+                EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)(uintptr_t)&pos,
+                    anim->frame_0c + 20, (uint32_t)(uintptr_t)&dist);
+                if (dist < 192) {
+                    PickupSetDataIDs(anim->pickup_16, (uint16_t *)&category, (uint16_t *)&item);
+                    if (item != 0) {
+                        amount = gWeaponInfo[item * 32 + 11];
+                    } else {
+                        amount = 0;
+                    }
+                    if (item != 15) {
+                        PickupObjectSet(-1, category, item, amount, 0);
+                        if (PickupObjectTake(0)) {
+                            SfWeaponPickupList[i] = (uint32_t)-1;
+                            EGSDisplayDeleteAnim((uint8_t *)(uintptr_t)*(uint32_t *)gCamera, (uint8_t *)anim);
+                        }
+                    }
+                }
+            } else if (anim->frame_0c != 0) {
+                anim->frame_0c = 0;
+                EGSDisplayDeleteAnim((uint8_t *)(uintptr_t)*(uint32_t *)gCamera, (uint8_t *)anim);
+            }
+        }
+    }
+}
+
+
 /* SF1 unit: main_a_retail part 104 of 278 */
 /* WeaponAdd: retail 0x8004532C, 120 bytes; prototype 0x800462C4 (SIPHON.MAP). */
 void WeaponAdd(int32_t weapon, int32_t ammo)
@@ -1277,101 +1346,4 @@ uint16_t WeaponMakeRoundsString(uint16_t textId, int32_t weapon)
     }
     return TextReplaceString(textId, buf);
 }
-
-/* SF1 unit: main_a_retail part 75 of 278 */
-/* MovementGobjSetOrientation: retail 0x80047EC8, 172 bytes; prototype 0x80048A04 (SIPHON.MAP). */
-int32_t MovementGobjSetOrientation(uint8_t * gobj, SfOffset4 * direction, int32_t roll)
-{
-    extern void EGSFrameSetOrientation(void *frame, int32_t mode, void *direction, int32_t roll);
-    uint8_t *movement;
-    if (gobj == 0)
-        return 0;
-    movement = *(uint8_t **)(gobj + 12);
-    if (movement == 0) {
-        EGSFrameSetOrientation(*(void **)(*(uint8_t **)(gobj + 8) + 12), 0, direction, roll);
-    } else {
-        EGSGeometryFIX_VectorGetAngleFromXZPlane(direction, (uint32_t *)(movement + 192));
-        *(int32_t *)(*(uint8_t **)(gobj + 12) + 196) = ratan2((int32_t)direction->word[0], (int32_t)direction->word[2]);
-        *(int32_t *)(*(uint8_t **)(gobj + 12) + 200) = roll;
-    }
-    return 1;
-}
-
-
-/* SF1 unit: main_a_retail part 61 of 278 */
-/* MovementGobjLookAtGobj: retail 0x80047F74, 68 bytes; prototype 0x80048AB0 (SIPHON.MAP). */
-int32_t MovementGobjLookAtGobj(void * gobj, uint8_t * target, int32_t speed)
-{
-    extern int32_t MovementGobjLookAtFrame(uint8_t *gobj, int32_t *frame, int32_t speed);
-    if (gobj == 0 || target == 0)
-        return 0;
-    MovementGobjLookAtFrame((uint8_t *)gobj, *(int32_t **)(*(uint8_t **)(target + 8) + 12), speed);
-    return 1;
-}
-
-/* MovementGobjLookAtAnim: retail 0x80047FB8, 60 bytes; prototype 0x80048AF4 (SIPHON.MAP). */
-int32_t MovementGobjLookAtAnim(void * gobj, uint8_t * anim, int32_t speed)
-{
-    extern int32_t MovementGobjLookAtFrame(uint8_t *gobj, int32_t *frame, int32_t speed);
-    if (gobj == 0 || anim == 0)
-        return 0;
-    MovementGobjLookAtFrame((uint8_t *)gobj, *(int32_t **)(anim + 12), speed);
-    return 1;
-}
-
-
-/* SF1 unit: main_a_retail part 90 of 278 */
-/* MovementGobjLookAtFrame: retail 0x80047FF4, 276 bytes; prototype 0x80048B30 (SIPHON.MAP). */
-int32_t MovementGobjLookAtFrame(uint8_t * gobj, int32_t * frame, int32_t speed)
-{
-    SfOffset4 position;
-    SfOffset4 target;
-    SfOffset4 delta;
-    uint8_t *movement;
-    if (gobj == 0 || frame == 0)
-        return 0;
-    movement = *(uint8_t **)(gobj + 12);
-    if (movement == 0) {
-        EGSFrameLookAt(*(void **)(*(uint8_t **)(gobj + 8) + 12), frame, (void *)(uintptr_t)speed);
-    } else {
-    position = *(SfOffset4 *)movement;
-    target.word[0] = frame[5];
-    target.word[1] = frame[6];
-    target.word[2] = frame[7];
-    target.word[1] = (uint32_t)-(int32_t)target.word[1];
-    delta.word[0] = target.word[0] - position.word[0];
-    delta.word[1] = target.word[1] - position.word[1];
-    delta.word[2] = target.word[2] - position.word[2];
-    EGSGeometryFIX_VectorGetAngleFromXZPlane(&delta, (uint32_t *)(*(uint8_t **)(gobj + 12) + 192));
-    *(int32_t *)(*(uint8_t **)(gobj + 12) + 196) = ratan2(delta.word[0], delta.word[2]);
-    *(int32_t *)(*(uint8_t **)(gobj + 12) + 200) = speed;
-    }
-    return 1;
-}
-
-
-/* SF1 unit: main_a_retail part 88 of 278 */
-/* MovementGobjLookAtPoint: retail 0x80048108, 264 bytes; prototype 0x80048C44 (SIPHON.MAP). */
-int32_t MovementGobjLookAtPoint(uint8_t * gobj, int32_t * point, int32_t speed)
-{
-    SfOffset4 position;
-    SfOffset4 delta;
-    uint8_t *movement;
-    if (gobj == 0)
-        return 0;
-    movement = *(uint8_t **)(gobj + 12);
-    if (movement == 0) {
-        EGSFrameLookAtPoint(*(void **)(*(uint8_t **)(gobj + 8) + 12), (void *)0, point, (void *)(uintptr_t)speed);
-    } else {
-    position = *(SfOffset4 *)movement;
-    delta.word[0] = point[0] - position.word[0];
-    delta.word[1] = point[1] - position.word[1];
-    delta.word[2] = point[2] - position.word[2];
-    EGSGeometryFIX_VectorGetAngleFromXZPlane(&delta, (uint32_t *)(*(uint8_t **)(gobj + 12) + 192));
-    *(int32_t *)(*(uint8_t **)(gobj + 12) + 196) = ratan2(delta.word[0], delta.word[2]);
-    *(int32_t *)(*(uint8_t **)(gobj + 12) + 200) = speed;
-    }
-    return 1;
-}
-
 

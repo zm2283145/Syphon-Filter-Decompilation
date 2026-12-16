@@ -406,7 +406,7 @@
   },
   {
    "name": "GameCameraRequestModeBit",
-   "source_path": "src/main/camera.c",
+   "source_path": "src/main/gamecam.c",
    "us_address": "0x8001C780",
    "address": "0x8001D004",
    "size": 184,
@@ -424,7 +424,7 @@
   },
   {
    "name": "GameCameraRequestJoystickMode",
-   "source_path": "src/main/camera.c",
+   "source_path": "src/main/gamecam.c",
    "us_address": "0x8001C838",
    "address": "0x8001D0BC",
    "size": 280,
@@ -3389,7 +3389,7 @@
   },
   {
    "name": "MovementGobjLookAtGobj",
-   "source_path": "src/main/weapon.c",
+   "source_path": "src/main/movement.c",
    "us_address": "0x80047F74",
    "address": "0x800488CC",
    "size": 68,
@@ -3397,7 +3397,7 @@
   },
   {
    "name": "MovementGobjLookAtAnim",
-   "source_path": "src/main/weapon.c",
+   "source_path": "src/main/movement.c",
    "us_address": "0x80047FB8",
    "address": "0x80048910",
    "size": 60,
@@ -3794,7 +3794,7 @@
     "--dont-force-G0",
     "--absolute-externs=gPlayerOffset,gameObjectsInfo,gameObjectsModelInfo,gExeTick,gSysInfo,gLevData,SfByte_801168D0,SfByte_801168D1"
    ],
-   "source_path": "src/main/sniper.c",
+   "source_path": "src/main/target.c",
    "us_address": "0x80030FA4"
   },
   {
@@ -3862,7 +3862,7 @@
     "--dont-force-G0",
     "--absolute-externs=gObjPlayer,gameObjectsInfo"
    ],
-   "source_path": "src/main/cas.c",
+   "source_path": "src/main/object.c",
    "us_address": "0x8002A0A4"
   },
   {
@@ -4901,7 +4901,7 @@
   },
   {
    "name": "TargetResetRecord",
-   "source_path": "src/main/sniper.c",
+   "source_path": "src/main/target.c",
    "us_address": "0x80031918",
    "address": "0x8003219c",
    "size": 52,
@@ -5789,7 +5789,7 @@
   },
   {
    "name": "SfObjectStartSong",
-   "source_path": "src/main/cas.c",
+   "source_path": "src/main/object.c",
    "us_address": "0x80029EF4",
    "address": "0x8002a778",
    "size": 64,
@@ -5828,7 +5828,7 @@
   },
   {
    "name": "SfObjectStopSong",
-   "source_path": "src/main/cas.c",
+   "source_path": "src/main/object.c",
    "us_address": "0x80029F34",
    "address": "0x8002a7b8",
    "size": 64,
@@ -6192,7 +6192,7 @@
   },
   {
    "name": "TargetPickOrKeepCurrent",
-   "source_path": "src/main/sniper.c",
+   "source_path": "src/main/target.c",
    "us_address": "0x800329A4",
    "address": "0x80033228",
    "size": 68,
@@ -8457,7 +8457,7 @@
   },
   {
    "name": "ObjectAmbientSndAdd",
-   "source_path": "src/main/cas.c",
+   "source_path": "src/main/object.c",
    "us_address": "0x80029F74",
    "address": "0x8002a7f8",
    "size": 96,
@@ -10158,7 +10158,7 @@
   },
   {
    "name": "SfTargetAcquireNoneInterrupt",
-   "source_path": "src/main/sniper.c",
+   "source_path": "src/main/target.c",
    "us_address": "0x800329E8",
    "address": "0x8003326c",
    "size": 52,
@@ -11862,7 +11862,7 @@
   },
   {
    "name": "SniperSetMode",
-   "source_path": "src/main/object.c",
+   "source_path": "src/main/sniper.c",
    "us_address": "0x8002FA48",
    "address": "0x800302cc",
    "size": 176,
@@ -11879,7 +11879,7 @@
   },
   {
    "name": "TargetCameraWatchTarget",
-   "source_path": "src/main/sniper.c",
+   "source_path": "src/main/target.c",
    "us_address": "0x80031E7C",
    "address": "0x80032700",
    "size": 176,
@@ -12105,7 +12105,7 @@
   },
   {
    "name": "sub_80030EEC",
-   "source_path": "src/main/sniper.c",
+   "source_path": "src/main/target.c",
    "us_address": "0x80030EEC",
    "address": "0x80031770",
    "size": 184,
@@ -12390,7 +12390,7 @@
   },
   {
    "name": "ObjectAmbientSndRemove",
-   "source_path": "src/main/cas.c",
+   "source_path": "src/main/object.c",
    "us_address": "0x80029FD4",
    "address": "0x8002a858",
    "size": 208,
@@ -13341,7 +13341,7 @@
   },
   {
    "name": "MovementGobjLookAtFrame",
-   "source_path": "src/main/weapon.c",
+   "source_path": "src/main/movement.c",
    "us_address": "0x80047FF4",
    "address": "0x8004894c",
    "size": 276,
@@ -13691,7 +13691,7 @@
   },
   {
    "name": "TargetUpdateLinkRange",
-   "source_path": "src/main/sniper.c",
+   "source_path": "src/main/target.c",
    "us_address": "0x80030DA8",
    "address": "0x8003162c",
    "size": 324,
@@ -13993,7 +13993,7 @@
   },
   {
    "name": "TargetSetThreatLevel",
-   "source_path": "src/main/sniper.c",
+   "source_path": "src/main/target.c",
    "us_address": "0x80031D00",
    "address": "0x80032584",
    "size": 380,
@@ -14621,7 +14621,7 @@
   },
   {
    "name": "TargetUpdateAimSway",
-   "source_path": "src/main/sniper.c",
+   "source_path": "src/main/target.c",
    "us_address": "0x8003129C",
    "address": "0x80031b20",
    "size": 492,
@@ -15664,7 +15664,7 @@
   },
   {
    "name": "TargetPickForGobj",
-   "source_path": "src/main/sniper.c",
+   "source_path": "src/main/target.c",
    "us_address": "0x80032340",
    "address": "0x80032bc4",
    "size": 1008,
@@ -15715,7 +15715,7 @@
   },
   {
    "name": "TargetCheckCandidateVisible",
-   "source_path": "src/main/sniper.c",
+   "source_path": "src/main/target.c",
    "us_address": "0x80031F2C",
    "address": "0x800327b0",
    "size": 1044,
@@ -15820,7 +15820,7 @@
   },
   {
    "name": "CASAnimEventCB",
-   "source_path": "src/main/player.c",
+   "source_path": "src/main/cas.c",
    "us_address": "0x80027E50",
    "address": "0x800286d4",
    "size": 1140,
@@ -19227,7 +19227,7 @@
   },
   {
    "name": "WeaponUpdate",
-   "source_path": "src/main/intrface.c",
+   "source_path": "src/main/weapon.c",
    "us_address": "0x80045138",
    "address": "0x80045a90",
    "size": 500,
@@ -19365,7 +19365,7 @@
   },
   {
    "name": "TargetInitGobj",
-   "source_path": "src/main/sniper.c",
+   "source_path": "src/main/target.c",
    "us_address": "0x80032784",
    "address": "0x80033008",
    "size": 544,
@@ -19837,7 +19837,7 @@
   },
   {
    "name": "TargetCalcProb",
-   "source_path": "src/main/sniper.c",
+   "source_path": "src/main/target.c",
    "us_address": "0x8003194C",
    "address": "0x800321d0",
    "size": 948,
@@ -19870,7 +19870,7 @@
   },
   {
    "name": "TargetCalcAimScore",
-   "source_path": "src/main/sniper.c",
+   "source_path": "src/main/target.c",
    "us_address": "0x80031488",
    "address": "0x80031d0c",
    "size": 976,
@@ -21283,7 +21283,7 @@
   },
   {
    "name": "TargetUpdateAimModifier",
-   "source_path": "src/main/sniper.c",
+   "source_path": "src/main/target.c",
    "us_address": "0x80031858",
    "address": "0x800320dc",
    "size": 192,

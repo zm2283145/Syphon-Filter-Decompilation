@@ -1,3 +1,152 @@
+/* SF1 unit: main_a_retail part 139 of 278 */
+/* ObjectTextureAnimationsHack: retail 0x80029E40, 8 bytes; prototype 0x8002B2B4 (SIPHON.MAP). */
+void ObjectTextureAnimationsHack(void)
+{
+}
+
+
+/* SF1 unit: claude_main_r3 part 11 of 35 */
+/* 0x80029E70: ObjectResetCallbacksAndSounds (retail inventory name). Clears the six object callbacks, sets SfByte_80116B70, clears SfWord_80116640 and initialises the three object sound blocks (0x8010B694, D_8010B6D4, D_8010B714). Match-main round 3, reconstructed from the US retail executable. */
+void ObjectResetCallbacksAndSounds(void)
+{
+    extern uint8_t SfByte_80116B70;
+    extern int32_t SfWord_80116640;
+#ifdef SF_PS1_MATCHING
+    extern uint32_t sfObSnd0[] __asm__("SfByte_8010B694");
+    extern uint32_t sfObSnd1[] __asm__("D_8010B6D4");
+    extern uint32_t sfObSnd2[] __asm__("D_8010B714");
+#else
+    static uint32_t sfObSnd0[16];
+    static uint32_t sfObSnd1[16];
+    static uint32_t sfObSnd2[16];
+#endif
+
+    ObjectSetMovieDoneCallback(0);
+    ObjectSetQuipObjectCallback(0);
+    ObjectSetSpecialObjectCallback(0);
+    ObjectSetSpecialAmbientCallback(0);
+    SfObjectSetCallback8002D56C(0);
+    SfObjectSetCallback8002D57C(0);
+    SfByte_80116B70 = 1;
+    SfWord_80116640 = 0;
+    ObjectSoundBlockInit(sfObSnd0);
+    ObjectSoundBlockInit(sfObSnd1);
+    ObjectSoundBlockInit(sfObSnd2);
+}
+
+
+/* SF1 unit: main_a_retail part 265 of 278 */
+/* SfObjectStartSong: authored name, retail 0x80029EF4. Stores the voice ID returned by SysPlaySong. */
+int32_t SfObjectStartSong(int32_t channel, int32_t song, uint8_t *gobj)
+{
+    extern int32_t SysPlaySong(int32_t channel, int32_t song, void *gobj, int32_t flags);
+    int32_t voice = SysPlaySong(channel, song, gobj, 0) & 0x7f;
+    gobj[1] = (uint8_t)((gobj[1] & 0x80) | voice);
+    return voice;
+}
+
+/* SfObjectStopSong: retail 0x80029F34, 64 bytes; AUTHORED name. */
+uint32_t SfObjectStopSong(uint32_t kind, uint8_t *gobj)
+{
+    extern uint32_t sf_lower_stop_song_request(uint32_t kind, uint32_t channel);
+    uint32_t remaining;
+    sf_lower_stop_song_request(kind, gobj[1] & 0x7f);
+    remaining = gobj[1] & 0x80;
+    gobj[1] = (uint8_t)remaining;
+    return remaining;
+}
+
+
+/* SF1 unit: claude_main_r1 part 18 of 29 */
+/* 0x80029F74: ObjectAmbientSndAdd (retail inventory name). Stores two parameters in a 12-slot timer record, appends the object id when a slot is free and queues ObjectAmbientSndTick for the next tick. Match-main round 2, reconstructed from the US retail executable. */
+void ObjectAmbientSndAdd(uint8_t *timer, int32_t a, int32_t b, uint8_t *obj)
+{
+    extern void ObjectAmbientSndTick(void);
+    extern void SysExeTickQueueTimer(void *callback, int32_t ticks, int32_t data);
+    int32_t n = *(int32_t *)(timer + 4);
+
+    *(int32_t *)(timer + 56) = a;
+    *(int32_t *)(timer + 60) = b;
+    if (n != 12) {
+        *(int32_t *)(timer + 8 + n * 4) = *(int16_t *)(obj + 2);
+        (*(int32_t *)(timer + 4))++;
+        SysExeTickQueueTimer((void *)(uintptr_t)ObjectAmbientSndTick, 1, (int32_t)(uintptr_t)timer);
+    }
+}
+
+
+/* SF1 unit: demo_map_matches part 81 of 270 */
+/* 0x80029FD4: ObjectAmbientSndRemove (authored name; counterpart unnamed in both MAPs). Removes an object's entry from a tick-timer record (the counterpart of ObjectAmbientSndAdd): finds the entry, shifts the rest down, decrements the count and stops the object's song through SfObjectStopSong when its song bits are set. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void ObjectAmbientSndRemove(uint8_t *timer, int32_t a, int32_t b, uint8_t *obj)
+{
+    extern uint32_t SfObjectStopSong(uint32_t kind, uint8_t *gobj);
+    int32_t n;
+    int32_t i;
+    int32_t j;
+
+    if (--*(int32_t *)(timer + 4) < 0)
+        *(int32_t *)(timer + 4) = 0;
+    n = *(int32_t *)(timer + 4);
+    for (i = 0; i < n; i++) {
+        if (*(int32_t *)(timer + 8 + i * 4) == *(int16_t *)(obj + 2))
+            break;
+    }
+    for (j = i + 1; i < n; i++, j++)
+        *(int32_t *)(timer + 8 + i * 4) = *(int32_t *)(timer + 8 + j * 4);
+    *(int32_t *)(timer + 8 + n * 4) = -1;
+    if (obj[1] & 0x7F)
+        SfObjectStopSong(a, obj);
+}
+#endif
+
+
+/* SF1 unit: demo_map_matches part 224 of 270 */
+/* Retail 0x8002A0A4, 432 bytes. Ambient-sound timer callback; original MAP
+ * name unknown, so its existing address name is retained. Copies the player's
+ * position, visits the saved object ids and starts eligible object sounds at
+ * distances below 960, stopping active ones only above 960. Equality leaves
+ * state unchanged. Runtime lookup uses the full id; position lookup narrows it
+ * to signed 16 bits. A nonzero count requeues the callback after five ticks,
+ * including negative counts which skip the loop. Local record/member names
+ * are authored views; no independent Data credit. Reconstructed from US retail
+ * with the existing project's native draft as orientation. Native unchanged. */
+#ifdef SF_PS1_MATCHING
+void ObjectAmbientSndTick(void *record)
+{
+    typedef struct SfAmbObject { uint8_t flags,flags01; uint8_t opaque02[10]; SfTransformVector4 *position; } SfAmbObject;
+    typedef struct SfAmbInfo { uint8_t opaque00[24]; int32_t x,y,z; uint8_t opaque24[16]; SfAmbObject *runtime; uint8_t opaque38[20]; } SfAmbInfo;
+    typedef struct SfAmbQueue { int32_t word00,count; int32_t ids[12]; int32_t channel,song; } SfAmbQueue;
+    extern SfAmbObject *sfAmbPlayer __asm__("gObjPlayer");
+    extern SfAmbInfo *sfAmbInfo __asm__("gameObjectsInfo");
+    extern void sfAmbDistance(SfTransformVector4 *,SfTransformVector4 *,int32_t *) __asm__("EGSGeometry_GetFuzzyXZDistancePoint2Point");
+    extern void sfAmbStart(int32_t,int32_t,SfAmbObject *) __asm__("SfObjectStartSong");
+    extern void sfAmbStop(int32_t,SfAmbObject *) __asm__("SfObjectStopSong");
+    extern void sfAmbQueue(void (*)(void *),int32_t,void *) __asm__("SysExeTickQueueTimer");
+    SfAmbQueue *timer=record;
+    SfTransformVector4 pos,player;
+    int32_t distance,count,i;
+    SfAmbObject *object;
+    int32_t id;
+    if(timer->count) {
+        player=*sfAmbPlayer->position;
+        count=timer->count;
+        for(i=0;i<count;i++) {
+            id=timer->ids[i];
+            object=sfAmbInfo[id].runtime;
+            pos.x=sfAmbInfo[(int16_t)id].x;
+            pos.y=sfAmbInfo[(int16_t)id].y;
+            pos.z=sfAmbInfo[(int16_t)id].z;
+            sfAmbDistance(&player,&pos,&distance);
+            if((object->flags&64) && distance<960 && !(object->flags01&127)) sfAmbStart(timer->channel,timer->song,object);
+            if(distance>960 && (object->flags01&127)) sfAmbStop(timer->channel,object);
+        }
+        sfAmbQueue(ObjectAmbientSndTick,5,timer);
+    }
+}
+#endif
+
+
 /* SF1 unit: demo_map_matches part 225 of 270 */
 /* Retail 0x8002A254, 76 bytes. iObjectDoMovieEx (prototype SIPHON.MAP at
  * 0x8002B328). Forces the interface off, performs the retail display callback,
@@ -2532,38 +2681,5 @@ void ObjectAimModeExit(void)
     }
 }
 #endif
-
-
-/* SF1 unit: counterpart_matches part 69 of 127 */
-/* 0x8002FA48: SniperSetMode (prototype and demo MAP name). Enters scope mode 2 for the sniper weapons (12, 13, 18) when the player is not in state 8, otherwise mode 1 (mode 0 for weapons 19 and 20); clears the mode when switched off. Returns whether sniper mode is active. The retail body adds a call to StreamWaitVramSwap on the scope path. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
-uint8_t SniperSetMode(uint8_t on)
-{
-    extern int32_t gCurrentWeapon[];
-#ifdef SF_PS1_MATCHING
-    extern uint8_t *sfSniperPlayer[] __asm__("gObjPlayer");
-#else
-#define sfSniperPlayer (&gObjPlayer)
-#endif
-    extern void StreamWaitVramSwap(void);
-    extern void ObjectAimModeEnter(int32_t mode);
-    extern void ObjectAimModeExit(void);
-    int32_t mode;
-
-    if (on == 1) {
-        if ((gCurrentWeapon[0] == 12 || gCurrentWeapon[0] == 13 || gCurrentWeapon[0] == 18)
-            && *(*(uint8_t **)(sfSniperPlayer[0] + 16) + 8) != 8) {
-            StreamWaitVramSwap();
-            mode = 2;
-        } else {
-            mode = 1;
-            if (gCurrentWeapon[0] == 19 || gCurrentWeapon[0] == 20)
-                mode = 0;
-        }
-        ObjectAimModeEnter(mode);
-    } else {
-        ObjectAimModeExit();
-    }
-    return gSniperMode != 0;
-}
 
 

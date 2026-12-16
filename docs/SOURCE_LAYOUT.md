@@ -80,9 +80,16 @@ Other boundary corrections keep complete marker blocks together:
 | `sound.c` | `collision.c` | The prototype collision helper at `0x8006D9F4` corresponds to `CollisionGobjUpdatePushMotion`, which calls the detector helpers. `CollisionInit` stays in a mixed block with `SysSoundSetMasterVolume`. |
 | `strings.c` | `pickup.c` | `PickupInitData` resets the pickup slots and registers the use-message callbacks beside it. |
 | `egsmem.c` | `egsmisc.c` | `EGSListInit` builds the free list consumed by `EGSListAdd` and `EGSListAddToEnd`. |
+| `player.c` | `cas.c` | `SYSCasInit` resets the CAS list and delay state. `CASAnimEventCB` has a static prototype counterpart in `cas.c`. |
+| `cas.c` | `object.c` | `ObjectTextureAnimationsHack` starts the object group. Object dispatchers use the callback and ambient sound helpers. |
+| `object.c` | `sniper.c` | `SniperSetMode` is named in both MAPs and controls scope mode. |
+| `sniper.c` | `target.c` | `TargetInitGobj` installs the scoring callbacks, including the prototype `target.c` helper at `0x80031F6C`. |
+| `intrface.c` | `weapon.c` | `WeaponUpdate` is the MAP-named dropped pickup update. |
+| `weapon.c` | `movement.c` | The five orientation and look-at routines operate on the movement state and frame. |
 
-The split between `camera.c` and `gamecam.c` follows prototype names, but the original owner
-of some camera routines is still unresolved (`config/source_layout.json`).
+`GameCameraRequestModeBit` and `GameCameraRequestJoystickMode` sit in `gamecam.c` with
+the mode setters that call them and read `sf_game_camera_control`. This grouping does not
+resolve the original file ownership of the camera routines (`config/source_layout.json`).
 
 ## Guard normalisation
 

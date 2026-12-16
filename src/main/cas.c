@@ -1,3 +1,152 @@
+/* SF1 unit: main_a_retail part 206 of 278 */
+/* SYSCasInit: retail 0x80027E2C, 36 bytes; prototype 0x80029274 (SIPHON.MAP). */
+void SYSCasInit(void)
+{
+    extern uint8_t SfCASNotifyData[16];
+    extern int16_t mCASDelayGobjID;
+    extern uint32_t mCASDelayTime;
+    extern uint32_t mCASDelayStartTime;
+#ifdef SF_PS1_MATCHING
+    extern uint32_t sfCASGobjListWord __asm__("mCASGobjList");
+#define SF_CAS_GOBJ_LIST sfCASGobjListWord
+#else
+#define SF_CAS_GOBJ_LIST mCASGobjList[0]
+#endif
+    *(uint32_t *)(SfCASNotifyData + 4) = 0;
+    SF_CAS_GOBJ_LIST = 0;
+    mCASDelayGobjID = -1;
+    mCASDelayTime = 0;
+    mCASDelayStartTime = 0;
+#undef SF_CAS_GOBJ_LIST
+}
+
+
+/* SF1 unit: demo_map_matches part 172 of 270 */
+/* 0x80027E50: CASAnimEventCB (prototype counterpart func_80029298 (cas.c, static), unnamed in both MAPs). CAS animation event callback: clears the event bit in the action's animation header, runs the start hook on animation start, walks the action's event list for a matching frame event (0x04xxxxxx) or end event, re-arms the next frame event (or the first, when the sequence's terminal entry for the current blend mode is -1) and calls the event handler; then, if the action occupies a pending queue slot whose done-event matches, marks that slot done, records its set/request/sub, and on animation start requests the sequence's next action and queues a deferred start record, requesting CAS action 0x5B (0x5A in the prototype). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+#ifdef SF_PS1_MATCHING
+void CASAnimEventCB(int32_t unused, uint32_t event, void *infoArg)
+{
+    typedef struct { uint8_t pad00[4]; uint8_t setId; } SfCeSet;
+    typedef struct { int32_t id; int32_t action; uint8_t req0; uint8_t mode; uint8_t pad0A[2]; int32_t sub; SfCeSet *set; } SfCeInfo;
+    typedef struct { uint8_t pad00[9]; int8_t ends[3]; uint8_t pad0C[3]; uint8_t nextAction; void *onStart; uint8_t startMsg; } SfCeSeq;
+    typedef struct { uint8_t pad00[32]; uint32_t eventMask; uint8_t pad24[4]; int32_t unk28; } SfCeHA;
+    typedef struct { int32_t code; void (*fn)(int32_t id, int32_t set, int32_t i); } SfCeEvent;
+    typedef struct { uint8_t pad00[4]; uint32_t event; } SfCeDone;
+    typedef struct { uint8_t hasEvents; uint8_t pad01[19]; SfCeDone done; SfCeEvent *events; } SfCeAction;
+    typedef struct { int32_t id; uint8_t pad04[4]; uint8_t req0; uint8_t mode; uint8_t pad0A[2]; int32_t sub; SfCeSet *set; } SfCeDeferred;
+    typedef struct { uint8_t pad00[4]; int32_t action[3]; int32_t state[3]; int32_t set[3]; uint8_t req[3][2]; uint8_t pad2E[2]; int32_t sub[3]; uint8_t pad3C[40]; int16_t numDeferred; uint8_t pad66[2]; SfCeDeferred deferred[1]; } SfCeSlots;
+    typedef struct { uint8_t pad00[8]; SfCeSlots slots; } SfCeQueue;
+    typedef struct { uint8_t pad00[12]; SfCeQueue *queue; uint8_t pad10[4]; SfCeAction *actionTable; } SfCeCas;
+    typedef struct { uint8_t pad00[2]; int16_t id; uint8_t pad04[4]; void *anim; uint8_t pad0C[4]; SfCeCas *cas; } SfCeRt;
+    typedef struct { uint8_t pad00[52]; SfCeRt *runtime; uint8_t pad38[20]; } SfCeObjInfo;
+    extern SfCeObjInfo *sfCeInfos __asm__("gameObjectsInfo");
+    extern SfCeHA *SfCeGetHA(void *anim, int32_t action) __asm__("EGSDisplayGetHA");
+    extern void SfCeStart(SfCeRt *rt, int32_t action, int32_t flag) __asm__("CASSwapActionFlags");
+    extern SfCeSeq *SfCeGetSeq(SfCeSet *set, int32_t mode, int32_t sub) __asm__("CASGetAnimSequence");
+    extern void SfCeRequest(int32_t id, int32_t action) __asm__("CASRequestAction");
+#define info ((SfCeInfo *)infoArg)
+    int32_t slot;
+    SfCeRt *rt;
+    SfCeHA *ha;
+    SfCeSlots *t;
+    SfCeAction *action;
+    SfCeDone *done;
+    SfCeEvent *events;
+    SfCeSeq *seq;
+    int32_t i;
+    int32_t j;
+    int32_t hit;
+    uint8_t found;
+
+    rt = sfCeInfos[info->id].runtime;
+    ha = SfCeGetHA(rt->anim, info->action);
+    ha->eventMask &= ~event;
+    slot = -1;
+    t = &rt->cas->queue->slots;
+    action = rt->cas->actionTable;
+    if (action == NULL) {
+        return;
+    }
+    action = &action[info->action];
+    done = &action->done;
+    events = action->events;
+    if (action->hasEvents) {
+        if (event == 0x80000000) {
+            SfCeStart(rt, info->action, -1);
+        }
+        if (events != NULL) {
+            i = 0;
+            hit = -1;
+            found = 0;
+            if (events->code != -1) {
+                do {
+                    uint32_t kind = event & 0xFFFF0000;
+                    int32_t code = event & 0xFF;
+
+                    if ((event & 0xFFFF0000) == 0x04000000 && (event & 0xFF) == events[i].code) {
+                        found = 1;
+                        if (events[i + 1].code != -1) {
+                            hit = i + 1;
+                        } else {
+                            SfCeSeq *s = SfCeGetSeq(info->set, info->mode, info->sub);
+                            if ((ha->unk28 == 0x8000 && s->ends[0] == -1)
+                                || (ha->unk28 == 0x4000 && s->ends[1] == -1) || s->ends[2] == -1) {
+                                hit = 0;
+                            }
+                        }
+                        if (hit != -1) {
+                            uint32_t m = ha->eventMask & ~0xFF;
+                            int32_t c = events[hit].code | 0x04000000;
+                            ha->eventMask = m | c;
+                        }
+                    } else if ((event & 0xFFFF0000) == 0x80000000 && events[i].code == -1) {
+                        found = 1;
+                    }
+                    if (found) {
+                        events[i].fn(rt->id, info->set->setId, i);
+                        break;
+                    }
+                    i++;
+                } while (events[i].code != -1);
+            }
+        }
+    }
+    for (j = 0; j < 3; j++) {
+        if (t->action[j] != 0xFF && t->action[j] == info->action) {
+            slot = j;
+            break;
+        }
+    }
+    if (slot != -1 && t->state[slot] == 1 && (event & 0xFFFF0000) == done->event) {
+        t->state[slot] = 2;
+        t->set[slot] = info->set->setId;
+        t->req[slot][0] = info->req0;
+        t->req[slot][1] = info->mode;
+        t->sub[slot] = info->sub;
+        SfCeRequest(rt->id, 0x5B);
+    }
+    if (event == 0x80000000) {
+        seq = SfCeGetSeq(info->set, info->mode, info->sub);
+        if (seq->nextAction != 0) {
+            SfCeRequest(rt->id, seq->nextAction);
+        }
+        if (seq->onStart != NULL || seq->startMsg != 0) {
+            int32_t n = t->numDeferred;
+
+            t->deferred[n].id = info->id;
+            t->deferred[n].req0 = info->req0;
+            t->deferred[n].mode = info->mode;
+            t->deferred[n].sub = info->sub;
+            t->deferred[n].set = info->set;
+            t->numDeferred++;
+            SfCeRequest(rt->id, 0x5B);
+        }
+    }
+#undef info
+}
+#endif
+
+
 /* SF1 unit: main_a_retail part 125 of 278 */
 /* CASGetAnimSequence: retail 0x800282C4, 120 bytes; prototype 0x8002971C (SIPHON.MAP). */
 int16_t * CASGetAnimSequence(uint8_t * obj, int32_t action, int32_t variant)
@@ -964,154 +1113,5 @@ void CASProcess(void)
         }
     }
 }
-
-
-/* SF1 unit: main_a_retail part 139 of 278 */
-/* ObjectTextureAnimationsHack: retail 0x80029E40, 8 bytes; prototype 0x8002B2B4 (SIPHON.MAP). */
-void ObjectTextureAnimationsHack(void)
-{
-}
-
-
-/* SF1 unit: claude_main_r3 part 11 of 35 */
-/* 0x80029E70: ObjectResetCallbacksAndSounds (retail inventory name). Clears the six object callbacks, sets SfByte_80116B70, clears SfWord_80116640 and initialises the three object sound blocks (0x8010B694, D_8010B6D4, D_8010B714). Match-main round 3, reconstructed from the US retail executable. */
-void ObjectResetCallbacksAndSounds(void)
-{
-    extern uint8_t SfByte_80116B70;
-    extern int32_t SfWord_80116640;
-#ifdef SF_PS1_MATCHING
-    extern uint32_t sfObSnd0[] __asm__("SfByte_8010B694");
-    extern uint32_t sfObSnd1[] __asm__("D_8010B6D4");
-    extern uint32_t sfObSnd2[] __asm__("D_8010B714");
-#else
-    static uint32_t sfObSnd0[16];
-    static uint32_t sfObSnd1[16];
-    static uint32_t sfObSnd2[16];
-#endif
-
-    ObjectSetMovieDoneCallback(0);
-    ObjectSetQuipObjectCallback(0);
-    ObjectSetSpecialObjectCallback(0);
-    ObjectSetSpecialAmbientCallback(0);
-    SfObjectSetCallback8002D56C(0);
-    SfObjectSetCallback8002D57C(0);
-    SfByte_80116B70 = 1;
-    SfWord_80116640 = 0;
-    ObjectSoundBlockInit(sfObSnd0);
-    ObjectSoundBlockInit(sfObSnd1);
-    ObjectSoundBlockInit(sfObSnd2);
-}
-
-
-/* SF1 unit: main_a_retail part 265 of 278 */
-/* SfObjectStartSong: authored name, retail 0x80029EF4. Stores the voice ID returned by SysPlaySong. */
-int32_t SfObjectStartSong(int32_t channel, int32_t song, uint8_t *gobj)
-{
-    extern int32_t SysPlaySong(int32_t channel, int32_t song, void *gobj, int32_t flags);
-    int32_t voice = SysPlaySong(channel, song, gobj, 0) & 0x7f;
-    gobj[1] = (uint8_t)((gobj[1] & 0x80) | voice);
-    return voice;
-}
-
-/* SfObjectStopSong: retail 0x80029F34, 64 bytes; AUTHORED name. */
-uint32_t SfObjectStopSong(uint32_t kind, uint8_t *gobj)
-{
-    extern uint32_t sf_lower_stop_song_request(uint32_t kind, uint32_t channel);
-    uint32_t remaining;
-    sf_lower_stop_song_request(kind, gobj[1] & 0x7f);
-    remaining = gobj[1] & 0x80;
-    gobj[1] = (uint8_t)remaining;
-    return remaining;
-}
-
-
-/* SF1 unit: claude_main_r1 part 18 of 29 */
-/* 0x80029F74: ObjectAmbientSndAdd (retail inventory name). Stores two parameters in a 12-slot timer record, appends the object id when a slot is free and queues ObjectAmbientSndTick for the next tick. Match-main round 2, reconstructed from the US retail executable. */
-void ObjectAmbientSndAdd(uint8_t *timer, int32_t a, int32_t b, uint8_t *obj)
-{
-    extern void ObjectAmbientSndTick(void);
-    extern void SysExeTickQueueTimer(void *callback, int32_t ticks, int32_t data);
-    int32_t n = *(int32_t *)(timer + 4);
-
-    *(int32_t *)(timer + 56) = a;
-    *(int32_t *)(timer + 60) = b;
-    if (n != 12) {
-        *(int32_t *)(timer + 8 + n * 4) = *(int16_t *)(obj + 2);
-        (*(int32_t *)(timer + 4))++;
-        SysExeTickQueueTimer((void *)(uintptr_t)ObjectAmbientSndTick, 1, (int32_t)(uintptr_t)timer);
-    }
-}
-
-
-/* SF1 unit: demo_map_matches part 81 of 270 */
-/* 0x80029FD4: ObjectAmbientSndRemove (authored name; counterpart unnamed in both MAPs). Removes an object's entry from a tick-timer record (the counterpart of ObjectAmbientSndAdd): finds the entry, shifts the rest down, decrements the count and stops the object's song through SfObjectStopSong when its song bits are set. Reconstructed from the US retail executable. */
-#ifdef SF_PS1_MATCHING
-void ObjectAmbientSndRemove(uint8_t *timer, int32_t a, int32_t b, uint8_t *obj)
-{
-    extern uint32_t SfObjectStopSong(uint32_t kind, uint8_t *gobj);
-    int32_t n;
-    int32_t i;
-    int32_t j;
-
-    if (--*(int32_t *)(timer + 4) < 0)
-        *(int32_t *)(timer + 4) = 0;
-    n = *(int32_t *)(timer + 4);
-    for (i = 0; i < n; i++) {
-        if (*(int32_t *)(timer + 8 + i * 4) == *(int16_t *)(obj + 2))
-            break;
-    }
-    for (j = i + 1; i < n; i++, j++)
-        *(int32_t *)(timer + 8 + i * 4) = *(int32_t *)(timer + 8 + j * 4);
-    *(int32_t *)(timer + 8 + n * 4) = -1;
-    if (obj[1] & 0x7F)
-        SfObjectStopSong(a, obj);
-}
-#endif
-
-
-/* SF1 unit: demo_map_matches part 224 of 270 */
-/* Retail 0x8002A0A4, 432 bytes. Ambient-sound timer callback; original MAP
- * name unknown, so its existing address name is retained. Copies the player's
- * position, visits the saved object ids and starts eligible object sounds at
- * distances below 960, stopping active ones only above 960. Equality leaves
- * state unchanged. Runtime lookup uses the full id; position lookup narrows it
- * to signed 16 bits. A nonzero count requeues the callback after five ticks,
- * including negative counts which skip the loop. Local record/member names
- * are authored views; no independent Data credit. Reconstructed from US retail
- * with the existing project's native draft as orientation. Native unchanged. */
-#ifdef SF_PS1_MATCHING
-void ObjectAmbientSndTick(void *record)
-{
-    typedef struct SfAmbObject { uint8_t flags,flags01; uint8_t opaque02[10]; SfTransformVector4 *position; } SfAmbObject;
-    typedef struct SfAmbInfo { uint8_t opaque00[24]; int32_t x,y,z; uint8_t opaque24[16]; SfAmbObject *runtime; uint8_t opaque38[20]; } SfAmbInfo;
-    typedef struct SfAmbQueue { int32_t word00,count; int32_t ids[12]; int32_t channel,song; } SfAmbQueue;
-    extern SfAmbObject *sfAmbPlayer __asm__("gObjPlayer");
-    extern SfAmbInfo *sfAmbInfo __asm__("gameObjectsInfo");
-    extern void sfAmbDistance(SfTransformVector4 *,SfTransformVector4 *,int32_t *) __asm__("EGSGeometry_GetFuzzyXZDistancePoint2Point");
-    extern void sfAmbStart(int32_t,int32_t,SfAmbObject *) __asm__("SfObjectStartSong");
-    extern void sfAmbStop(int32_t,SfAmbObject *) __asm__("SfObjectStopSong");
-    extern void sfAmbQueue(void (*)(void *),int32_t,void *) __asm__("SysExeTickQueueTimer");
-    SfAmbQueue *timer=record;
-    SfTransformVector4 pos,player;
-    int32_t distance,count,i;
-    SfAmbObject *object;
-    int32_t id;
-    if(timer->count) {
-        player=*sfAmbPlayer->position;
-        count=timer->count;
-        for(i=0;i<count;i++) {
-            id=timer->ids[i];
-            object=sfAmbInfo[id].runtime;
-            pos.x=sfAmbInfo[(int16_t)id].x;
-            pos.y=sfAmbInfo[(int16_t)id].y;
-            pos.z=sfAmbInfo[(int16_t)id].z;
-            sfAmbDistance(&player,&pos,&distance);
-            if((object->flags&64) && distance<960 && !(object->flags01&127)) sfAmbStart(timer->channel,timer->song,object);
-            if(distance>960 && (object->flags01&127)) sfAmbStop(timer->channel,object);
-        }
-        sfAmbQueue(ObjectAmbientSndTick,5,timer);
-    }
-}
-#endif
 
 

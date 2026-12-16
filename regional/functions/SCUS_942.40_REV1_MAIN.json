@@ -406,7 +406,7 @@
   },
   {
    "name": "GameCameraRequestModeBit",
-   "source_path": "src/main/camera.c",
+   "source_path": "src/main/gamecam.c",
    "us_address": "0x8001C780",
    "address": "0x8001C780",
    "size": 184,
@@ -424,7 +424,7 @@
   },
   {
    "name": "GameCameraRequestJoystickMode",
-   "source_path": "src/main/camera.c",
+   "source_path": "src/main/gamecam.c",
    "us_address": "0x8001C838",
    "address": "0x8001C838",
    "size": 280,
@@ -3416,7 +3416,7 @@
   },
   {
    "name": "MovementGobjLookAtGobj",
-   "source_path": "src/main/weapon.c",
+   "source_path": "src/main/movement.c",
    "us_address": "0x80047F74",
    "address": "0x80047F74",
    "size": 68,
@@ -3424,7 +3424,7 @@
   },
   {
    "name": "MovementGobjLookAtAnim",
-   "source_path": "src/main/weapon.c",
+   "source_path": "src/main/movement.c",
    "us_address": "0x80047FB8",
    "address": "0x80047FB8",
    "size": 60,
@@ -3967,7 +3967,7 @@
     "--absolute-externs=gPlayerOffset,gameObjectsInfo,gameObjectsModelInfo,gExeTick,gSysInfo,gLevData,SfByte_801168D0,SfByte_801168D1"
    ],
    "us_address": "0x80030FA4",
-   "source_path": "src/main/sniper.c"
+   "source_path": "src/main/target.c"
   },
   {
    "name": "MovementGobjInitCAS",
@@ -4035,7 +4035,7 @@
     "--absolute-externs=gObjPlayer,gameObjectsInfo"
    ],
    "us_address": "0x8002A0A4",
-   "source_path": "src/main/cas.c"
+   "source_path": "src/main/object.c"
   },
   {
    "name": "iObjectDoMovieEx",
