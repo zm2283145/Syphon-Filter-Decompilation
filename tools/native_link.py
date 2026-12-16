@@ -406,6 +406,11 @@ def display_storage(targets):
           0xacc5000c, 0x8cc50000, 0x00831804, 0x00431021, 0x2442fffc, 0xacc20010)
     yield 0x8012cd10, 2 * 20, ('MAIN', name, 0x98, 'SfDisplayGammaOts')
 
+    name = 'EGSDisplayFlashlightOffInterrupt'
+    check(name, 8, 0x3c048013, 0x24845db8, 0x0c0335e4, 0)
+    check('EGSDisplayFlashlightOff', 8, 0x00808021, 0xafbf0014, 0x8e050000)
+    yield 0x80135db8, 4, ('MAIN', name, 0x10, 'SfInterruptFlashlight')
+
     name = 'TextInitialize'
     check(name, 0x17c, 0x3c048012, 0x2484f5f8, 0x0c021235, 0x24050078)
     check('TextSpriteInitialize', 8, 0x00809021, 0xafb1001c, 0x24b1ffff)
@@ -709,9 +714,50 @@ def shake_storage(targets):
         yield addr, 68, ('CAVE', caller, call, label)
 
 
+def objective_text_storage(targets):
+    # The helper forwards a0 and a1 unchanged. Each format begins with a
+    # literal, so sprintf writes the first byte regardless of the counters.
+    check_storage_words(targets, 'MAIN', 'StringObjectiveObjectsRemaining2', 0,
+                        0x27bdffe0, 0x00c04021, 0x8fa60034, 0x8fa30030, 0x00e04821, 0xafbf0018,
+                        0x10660002, 0x00c01021, 0x00c33023, 0x3c078011, 0x24e76140, 0x10c20002,
+                        0x24020001, 0x01003821, 0x10c20005, 0, 0x3c028011, 0x24426378, 0x08022ec5,
+                        0xafa20010, 0x3c028011, 0x24426140, 0xafa20010, 0x0c03b249, 0xafa90014)
+    check_storage_words(targets, 'MAIN', 'sprintf', 0x14, 0x0080a021)
+    check_storage_words(targets, 'MAIN', 'sprintf', 0x44, 0x80a50000, 0, 0x10a001ff, 0x00009021,
+                        0x2417002d, 0x2416002b, 0x24150020, 0x24130030, 0x24020025, 0x14a201ca, 0x02921021)
+    check_storage_words(targets, 'MAIN', 'sprintf', 0x794, 0xa0450000)
+    for bank, name, addr, symbol, pointer, low, fmt in (
+            ('BASEEXT', 'BaseextObjectivesRemainingA', 0x8014b954, 'BaseextRemainingTextA',
+             'BaseextRemainingWordsA', 0xaeac, 0x80146d84),
+            ('BASEEXT', 'BaseextObjectivesRemainingB', 0x8014b994, 'BaseextRemainingTextB',
+             'BaseextRemainingWordsB', 0xaeb0, 0x80146dac),
+            ('LEVSPEC', 'LevspecObjectiveCount1', 0x80147630, 'sf_levspec_text_80147630',
+             'D_LEVSPEC_801475EC', 0x75ec, 0x80146a90),
+            ('LEVSPEC', 'LevspecObjectiveCount2', 0x80147670, 'sf_levspec_text_80147670',
+             'D_LEVSPEC_801475F0', 0x75f0, 0x80146ab8),
+            ('PARK', 'ParkObjectivesRemaining', 0x80149da0, 'ParkRemainingText',
+             'D_PARK_80148BC8', 0x8bc8, 0x8014693c)):
+        check_storage_words(targets, bank, pointer, 0, fmt)
+        if targets[bank, f'D_{bank}_{fmt:08X}'][:1] in (b'', b'\0', b'%'):
+            raise ValueError('Missing objective literal: ' + name)
+        high = (addr + 0x8000) >> 16
+        if bank == 'PARK':
+            call = 0x64
+            check_storage_words(targets, bank, name, 8, 0x3c058015, 0x8ca50000 | low)
+            check_storage_words(targets, bank, name, 0x58, 0x3c048015, 0x24849da0, 0xafa20010,
+                                0x0c022eae, 0xafa30014)
+        else:
+            call = 0x3c
+            check_storage_words(targets, bank, name, 4, 0x3c040000 | high, 0x24840000 | (addr & 0xffff))
+            check_storage_words(targets, bank, name, 0x1c, 0x3c050000 | high, 0x8ca50000 | low)
+            check_storage_words(targets, bank, name, call, 0x0c022eae, 0xafa30014)
+        yield addr, 1, (bank, name, call, symbol)
+
+
 def overlay_storage(targets, bounds):
     for evidence in (overlay_target_storage, menu_storage, train_storage, flashlight_storage,
-                     park2_normal_storage, title_poly_storage, title_sprite_storage, shake_storage):
+                     park2_normal_storage, title_poly_storage, title_sprite_storage, shake_storage,
+                     objective_text_storage):
         for addr, size, proof in evidence(targets):
             bank = proof[0]
             if not bounds.get(bank) or not bounds[bank][0] <= addr <= bounds[bank][1] - size:

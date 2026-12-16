@@ -961,6 +961,13 @@ The joint assembler resolves direct numeric loads and stores only when
 the entire field has a provider in the caller's own bank. MOVIE's loop
 flag byte and stream sector word use separate initialized C objects.
 
+BASEEXT, LEVSPEC and PARK pass five buffers to
+`StringObjectiveObjectsRemaining2`. Each format starts with a literal
+that `sprintf` writes to the first byte. The link claims only that byte
+in each bank, not the distance to the next buffer. The resident
+flashlight interrupt passes a pointer whose first word
+`EGSDisplayFlashlightOff` reads.
+
 Run `python3 tools/native_link.py --prioritize` to write
 `local/build/ps1/joint/priorities.json` alongside the verified report.
 `singles` ranks hypothetical fixes by additional code bytes. `bundles`
