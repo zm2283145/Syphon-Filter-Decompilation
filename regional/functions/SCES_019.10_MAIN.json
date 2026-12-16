@@ -22439,6 +22439,23 @@
     "manifest": "regional/proofs/SCES_019.10_MAIN/round16-000.json",
     "sha256": "205a6d9d69d05db8d80942eb01745319a1ac8acdc41df23bc402ea6002a9f6f2"
    }
+  },
+  {
+   "name": "EGSDeviceGraphicsGetColorMode",
+   "source_path": "src/main/egsdev.c",
+   "us_address": "0x800D7A14",
+   "address": "0x800d817c",
+   "size": 20,
+   "target_sha256": "b5904f79b043af18af3c8a464d7337eb529ee898df2bbeaaa460df75208e7b2e",
+   "compiler": "gcc-2.7.2-cdk",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.10_MAIN/round17-000.json",
+    "sha256": "95557eb120fe76ed409790c036cf69f4f649297cd450f7ba0976a1da499ed666"
+   }
   }
  ],
  "external_functions": [
@@ -29289,8 +29306,8 @@
    "access_width": 4
   }
  ],
- "verified_functions": 1249,
- "verified_bytes": 445404,
+ "verified_functions": 1250,
+ "verified_bytes": 445424,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -29507,6 +29524,20 @@
     {
      "path": "regional/proofs/SCES_019.10_MAIN/round16-000.json",
      "sha256": "14c0f4cbbaad46803374d862f3cf773bfd54e11208b217e60fa6136cad57e35b"
+    }
+   ]
+  },
+  {
+   "published_us_pin": "d479fdd27824f0bda5fdea85497fcdb5817bfdae",
+   "round": "round17",
+   "functions": 1,
+   "regional_verification_bytes": 20,
+   "unique_C_bytes": 0,
+   "first_compiler_receipt_sha256": "a5e45d60b08c8b4fc1be7a6269912495cbb20f6e0fc8aa800fc983e33f056306",
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.10_MAIN/round17-000.json",
+     "sha256": "2b3884c29fe32ee229d937197ea549d9985d86261c5c661f8fc9842419ceff9a"
     }
    ]
   }

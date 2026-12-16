@@ -1,0 +1,112 @@
+{
+ "schema_version": 1,
+ "version": "SCES_019.12_MAIN",
+ "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
+ "published_us_pin": "d479fdd27824f0bda5fdea85497fcdb5817bfdae",
+ "functions": [
+  {
+   "name": "EGSDeviceGraphicsGetColorMode",
+   "proof": {
+    "published_us_pin": "d479fdd27824f0bda5fdea85497fcdb5817bfdae",
+    "round": "round17",
+    "source_body_sha256": "ac1572348a675cb8b0759e20422f5a39d7f271cde979d62a5449e6a1242b44bc",
+    "preprocessed_sha256": "c87321595be3cfe7cfa2b087aaa5c4cfda5a02366cb6b60f06cc25360e6bd3e5",
+    "first_linked_artifact_sha256": "c5cf4918ca8034e4658d69edd89a20d59ccaabe10828164c314ca52c304437d6",
+    "full_function_sha256": "2d0654b7cf20522d835857ce43a74fa2972d8b29a748e4a50556e73e40a16df4",
+    "candidate_count": 1,
+    "caller": {
+     "name": "MovieOpen",
+     "address": "0x8013ea54",
+     "size": 596,
+     "target_sha256": "3c50d403e08338d02c7bbd41e181c0686c4f9a5841a169cd44b8cfe5efbbfef3",
+     "genuine_jal": "0x8013eb8c",
+     "native_complete_C": {
+      "symbol": "MovieOpen",
+      "source": "src/overlays/movie.c",
+      "body_sha256": "32c505e4b225ae990386338c18cf2344816741737c8a749f7b5d2e76178333dd",
+      "header": "include/sf/overlay_movie.h",
+      "header_sha256": "e03daff1727478c5345f17d72c1e5e0ea2a3b06851a3cc138f7fb5c233c785b7",
+      "profile": {
+       "compiler": "gcc-2.7.2-psx",
+       "compiler_flags": [
+        "-quiet",
+        "-O2",
+        "-G8",
+        "-mips1",
+        "-mcpu=3000",
+        "-msoft-float"
+       ],
+       "assembler_version": "2.77",
+       "assembler_flags": [],
+       "defines": [
+        "-DSF_PS1_MATCHING",
+        "-DSF_VERSION_PAL_G"
+       ]
+      },
+      "compiled_size": 596,
+      "compiled_sha256": "3c50d403e08338d02c7bbd41e181c0686c4f9a5841a169cd44b8cfe5efbbfef3",
+      "exact": true,
+      "preprocessed_sha256": "6216b8332b026b7841cd592a2362de5f0a3a6ad5ac0fc734a99eb8c904e01b71",
+      "linker_sha256": "a4ff8943e3c5c44feb0fba0785d8af6de6134b4a50ca5e31b1a38458c70fccf1",
+      "linked_artifact": "local/catchup/movie-open-candidates/SCES_019.12_MAIN/overlay-matching/MOVIE/MovieOpen/native/function.elf",
+      "linked_artifact_sha256": "e1fbda5535e9f831a828f3b197a799055cf7f6154d0f55eda57434c269f18651",
+      "base_artifact": "local/catchup/movie-open-candidates/SCES_019.12_MAIN/overlay-matching/MOVIE/MovieOpen/native/base.elf",
+      "base_artifact_sha256": "a1e4a10f2ce3d6108f3a5bc82db7c9baa5ce15bee4e2105962d7678dd42f2945"
+     }
+    },
+    "reference_pairs": [
+     {
+      "instruction_offset": 0,
+      "kind": "gp",
+      "source_address": "0x8011656c",
+      "target_address": "0x80116d50"
+     }
+    ],
+    "original_effects": [
+     {
+      "value": 0,
+      "return_value": 0,
+      "neighboring_bytes_preserved": true
+     },
+     {
+      "value": 1,
+      "return_value": 0,
+      "neighboring_bytes_preserved": true
+     },
+     {
+      "value": 2,
+      "return_value": 0,
+      "neighboring_bytes_preserved": true
+     },
+     {
+      "value": 2147483648,
+      "return_value": 0,
+      "neighboring_bytes_preserved": true
+     },
+     {
+      "value": 4294967295,
+      "return_value": 0,
+      "neighboring_bytes_preserved": true
+     }
+    ],
+    "independent_original": {
+     "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
+     "core_sha256": "c1aa4bd54c1280d27bbf68a66de6fcfc6a53b360200799e51473ea80e5f9fd6d",
+     "startup_gp": "0x80116550",
+     "entry": "0x800d8194",
+     "exclusive_end": "0x800d81a8",
+     "closed_tail_sha256": "207819bf4ebe30789debac4affc1a07c833e14f530eef04dc87a6cf369209b43"
+    },
+    "minimum_global_views": [
+     {
+      "name": "SfGraphicsColorMode",
+      "address": "0x80116d50",
+      "size": 4,
+      "kind": "global"
+     }
+    ],
+    "scope": "Actual native overlay caller and complete original context, original word effects and entire unchanged linked published C; no caller, SDK, Data, allocation or unique C credit."
+   }
+  }
+ ]
+}

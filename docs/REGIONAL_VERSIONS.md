@@ -63,6 +63,20 @@ Large new rounds keep complete proofs in version-scoped files under
 Ledger references authenticate both the manifest and each complete function
 proof; regional report provenance includes those files. This does not split,
 prune or replace the historical `config/regional_shared_source.json` ledger.
+The MOVIE dependency increment records the existing published
+`EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
+**120 additional regional verification bytes, zero unique C**. Each original
+entry is reached by the actual caller-bound `MovieOpen` transfer, with the
+complete native caller C retained as context, not separate credit. The
+original closed 20-byte root, following inventory boundary, decoded minimum
+RAM word and five original store/neighbor-preservation cases per release are
+independently checked. The unchanged native C uses the original period
+compiler and full linked artifacts; normal fresh regional compiler/report
+gates still apply. No SDK, caller, Data/padding or allocation credit is added.
+`MovieOpen`596 native/guest candidates and its indexed callback contexts remain
+uncredited until their remaining independent scope/binding requirements close.
+These source-only regional results remain unpublished until the sole
+integrator incorporates them and refreshes the final reports.
 Large generated reports use compact JSON without dropping units or measures;
 the same source-only file limit still applies.
 Source-only batches go to the sole SF1 publisher for report freeze and main
