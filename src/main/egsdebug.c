@@ -1,3 +1,43 @@
+/* SF1 unit: egs_setters_b part 2 of 12 */
+int32_t EGSDebugInit(int32_t flag)
+{
+    gEGSDebugFlag = (uint8_t)flag;
+    return 0;
+}
+
+
+/* SF1 unit: claude_main_r6_forced part 2 of 4 */
+/* 0x800DDB94: EGSDebugPrinter (prototype MAP name; UnfilteredSyphon egsdebug.c). printf's its format only on a dev kit (stack pointer in the high half, tested with bgez $29) when gEGSDebugFlag is 1; returns 0. FORCED (register_hint, asm_barrier): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+#ifdef SF_PS1_MATCHING
+int32_t EGSDebugPrinter(char *fmt, ...)
+{
+    extern int printf(const char *fmt, ...);
+    /* FORCED: sp is read through a $29 register variable (the dev-kit test: retail branches on bgez $29) and an
+       empty asm statement before the test keeps the bgez after the ra save with a nop delay slot as in retail.
+       Without the barrier gcc hoists the branch above the save (68 bytes, 5/18 words). */
+    register int32_t sp __asm__("$29");
+
+    __asm__("");
+    if (sp < 0 && gEGSDebugFlag == 1) {
+        printf(fmt);
+    }
+    return 0;
+}
+#endif
+
+
+/* SF1 unit: demo_map_matches part 232 of 270 */
+#ifdef SF_PS1_MATCHING
+/* Retail 0x800DDBDC: install the callback used by EGSDebugAssert. */
+void EGSDebugSetAssertCallback(void (*callback)(void))
+{
+    extern void (*sfAssertCallback)(void) __asm__("D_801165D4");
+
+    sfAssertCallback = callback;
+}
+#endif
+
+
 /* SF1 unit: publisher_r11_debug_assert */
 /* Publisher round 11 (2026-12-13): EGSDebugAssert, integrated by the publisher from matcher B's exact candidate
    (agents/claude-match-ovl/local/mainB/cand/a11.c; evidence agents/_wip/claude-match-ovl/ASM-EVIDENCE.md section 2 and

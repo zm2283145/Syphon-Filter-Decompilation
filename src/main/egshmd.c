@@ -713,36 +713,3 @@ void *FindFreeCallback(void)
 }
 
 
-/* SF1 unit: egs_device_b part 1 of 3 */
-#include "sf/recovered.h"
-
-/* Retail MAIN 0x800D769C EGSDeviceRender (prototype SIPHON.MAP 0x800D0EFC).
- * Per-frame counters and the frame-rate sample: gGlobalFrameCounter is the
- * SIPHON.MAP name; the other frame globals are statics in the SF1 map and
- * carry the identically laid out SF2 SYPHON.MAP names (gSystemCounter,
- * gLastFrameCount, gFrameCounter, gFrameTickCount). gFrameTicks (the 100-entry
- * clock history) is authored. Matches with gcc-2.7.2-psx -fno-schedule-insns:
- * the volatile clock word is read after the history store, as written. */
-
-void EGSDeviceRender(void)
-{
-    uint32_t elapsed;
-
-    gFrameCounter++;
-    gFrameTickCount++;
-    gGlobalFrameCounter++;
-    if (gFrameTickCount == 100)
-        gFrameTickCount = 0;
-    gFrameTicks[gFrameTickCount] = sf_clock_opaque_word0;
-    elapsed = sf_clock_opaque_word0 - gSystemCounter;
-    if (GetVideoMode() ? elapsed >= 50 : elapsed >= 60) {
-        uint32_t now = sf_clock_opaque_word0;
-        int32_t count = gFrameCounter;
-        gFrameCounter = 0;
-        gSystemCounter = now;
-        gLastFrameCount = count;
-    }
-    EGSDisplayDraw();
-}
-
-

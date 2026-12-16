@@ -88,6 +88,10 @@ Other boundary corrections keep complete marker blocks together:
 | `weapon.c` | `movement.c` | The five orientation and look-at routines operate on the movement state and frame. |
 | `friendly.c` | `pickup.c` | `PickupSetUseMsgText` calls `UseMsgGetItemText` for the item label. |
 | `friendly.c` | `strings.c` | `StringTakeAmmoMsg` and `StringMaxedAmmoMsg` both call `StringGetAmmoKind`. |
+| `egsframe.c` | `egsdebug.c` | `EGSDebugPrinter` has a prototype `egsdebug.c` counterpart. Initialization and callback registration set the flag and callback read by `EGSDebugAssert`. |
+| `egshmd.c` | `egsdev.c` | The MAP-named `EGSDeviceRender` samples frame timing by video mode and calls `EGSDisplayDraw`. |
+| `los.c` | `intrface.c` | The interface uses the level-specific NPC callback. `InterfaceForceOff` resets the interface mode, radar lines and slide rows. |
+| `npc.c` | `damage.c` | `iDamagePacketAlloc` and `iDamagePacketFree` manage the packet list used by the gas cloud and `DamagePacketUpdate`. |
 
 `GameCameraRequestModeBit` and `GameCameraRequestJoystickMode` sit in `gamecam.c` with
 the mode setters that call them and read `sf_game_camera_control`. This grouping does not

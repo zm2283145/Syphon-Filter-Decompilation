@@ -1,3 +1,55 @@
+/* SF1 unit: game_shape_ports part 10 of 14 */
+/* 0x800671AC: same instruction shape as Syphon Filter 2 (SCUS-94451) iDamagePacketAlloc at 0x80087A58. Retail name unknown. */
+uint8_t *iDamagePacketAlloc(void)
+{
+    extern struct SfDamagePacketView {
+        uint8_t pad_00[0x1c];
+        uint8_t used_1c;
+        uint8_t next_1d;
+        uint8_t pad_1e[2];
+    } SfDamagePacketList[];
+    extern uint8_t SfDamageInitByte_801167E0;
+    extern uint8_t SfDamageInitByte_801167E4;
+    int32_t index = SfDamageInitByte_801167E4;
+    struct SfDamagePacketView *packet = 0;
+    int32_t i;
+    if (SfDamageInitByte_801167E0 == 16) {
+        packet = &SfDamagePacketList[0];
+        SfDamagePacketList[0].next_1d = 16;
+        SfDamageInitByte_801167E0 = 0;
+        SfDamageInitByte_801167E4 = 1;
+    } else {
+        for (i = 0; i < 16; i++) {
+            index++;
+            if (index >= 16) {
+                index = 0;
+            }
+            if (SfDamagePacketList[index].used_1c == 0) {
+                packet = &SfDamagePacketList[index];
+                SfDamageInitByte_801167E4 = index;
+                packet->next_1d = SfDamageInitByte_801167E0;
+                SfDamageInitByte_801167E0 = index;
+                break;
+            }
+        }
+    }
+    return (uint8_t *)packet;
+}
+
+
+/* SF1 unit: main_a_retail part 253 of 278 */
+/* iDamagePacketFree: retail 0x8006725C, 56 bytes; AUTHORED name. */
+void iDamagePacketFree(uint8_t *packet, int32_t prev)
+{
+    extern uint8_t SfDamageInitByte_801167E0;
+    extern uint8_t SfDamagePacketList[];
+    if (prev != 16)
+        SfDamagePacketList[prev * 32 + 29] = packet[29];
+    else
+        SfDamageInitByte_801167E0 = packet[29];
+}
+
+
 /* SF1 unit: main_a_retail part 254 of 278 */
 /* DamagePacketUpdate: retail 0x80067294, 436 bytes; prototype 0x800667FC (SIPHON.MAP). */
 void DamagePacketUpdate(void)
