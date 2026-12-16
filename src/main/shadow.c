@@ -523,9 +523,9 @@ void ShadowProcess(void)
 
 
 /* SF1 unit: demo_map_matches part 152 of 270 */
-/* 0x8009498C: sub_8009498C (placeholder name kept because CollisionGobjBasicUpdate_Human binds it by this name; the prototype SIPHON.MAP names the counterpart ShadowCalculateProjectionMatrix (shadow.c)). Shadow projection matrix: projects the X and Z unit axes (scaled down by 32) onto the ground plane through the given normal along Y, scales them back up, clamps each to length 0x7E66 when a component is out of range, and writes the X/Y/Z axes and a zero translation into the output matrix. Returns whether both projections succeeded. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8009498C: ShadowCalculateProjectionMatrix (prototype SIPHON.MAP name, shadow.c). Projects the X and Z unit axes (scaled down by 32) onto the ground plane through the given normal along Y, scales them back up, clamps each to length 0x7E66 when a component is out of range, and writes the X/Y/Z axes and a zero translation into the output matrix. Returns whether both projections succeeded. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-uint8_t sub_8009498C(void *normalArg, void *outArg)
+uint8_t ShadowCalculateProjectionMatrix(void *normalArg, void *outArg)
 {
     typedef struct SfScpPlane { SfGteVector point; SfGteVector normal; } SfScpPlane;
     extern const SfGteVector sfScpAxisY __asm__("D_80013554");

@@ -7,8 +7,8 @@ extern uint32 InterfaceLayoutSmallTargetCursor(const sint32 *position, sint32 ch
 extern uint32 sub_80057B14();
 
 extern uint32 FriendlyClassifyEdgeFace(uint32 unused, uint32 buckets, uint32 bounds);
-extern uint32 sub_8008A3BC(sint32 owner, uint32 state);
-extern uint32 sub_8008A3FC(sint32 owner, uint32 state);
+extern uint32 FriendlyGobjSelectEdgeGroup2(sint32 owner, uint32 state);
+extern uint32 FriendlyGobjSelectEdgeGroup4(sint32 owner, uint32 state);
 extern uint32 sub_8008C464(sint16 identity);
 extern sint32 sf_EGSMathFIX_VectorScaleToLength();
 
@@ -1101,7 +1101,7 @@ void FriendlyGobjPrepareEdgeGroup(sint32 a1, sint32 a2)
             if (!LOBYTE(SF_DRAFT_PTR(uint32, 0x8010D044u)[5]))
             {
                 LOBYTE(SF_DRAFT_PTR(uint32, 0x8010D044u)[5]) = 1;
-                sub_8008A31C(a1, (*SF_DRAFT_PTR(uint32, 0x8010D038u)));
+                FriendlyGobjFilterAndSelectGroup0(a1, (*SF_DRAFT_PTR(uint32, 0x8010D038u)));
             }
             break;
         case 4:
@@ -1115,21 +1115,21 @@ void FriendlyGobjPrepareEdgeGroup(sint32 a1, sint32 a2)
             if (!LOBYTE(SF_DRAFT_PTR(uint32, 0x8010D11Cu)[5]))
             {
                 LOBYTE(SF_DRAFT_PTR(uint32, 0x8010D11Cu)[5]) = 1;
-                sub_8008A3BC(a1, (*SF_DRAFT_PTR(uint32, 0x8010D038u)));
+                FriendlyGobjSelectEdgeGroup2(a1, (*SF_DRAFT_PTR(uint32, 0x8010D038u)));
             }
             break;
         case 6:
             if (!LOBYTE(SF_DRAFT_PTR(uint32, 0x8010D180u)[7]))
             {
                 LOBYTE(SF_DRAFT_PTR(uint32, 0x8010D180u)[7]) = 1;
-                sub_8008A3DC(a1, (*SF_DRAFT_PTR(uint32, 0x8010D038u)));
+                FriendlyGobjSelectEdgeGroup3(a1, (*SF_DRAFT_PTR(uint32, 0x8010D038u)));
             }
             break;
         case 7:
             if (!LOBYTE(SF_DRAFT_PTR(uint32, 0x8010D1E8u)[8]))
             {
                 LOBYTE(SF_DRAFT_PTR(uint32, 0x8010D1E8u)[8]) = 1;
-                sub_8008A3FC(a1, (*SF_DRAFT_PTR(uint32, 0x8010D038u)));
+                FriendlyGobjSelectEdgeGroup4(a1, (*SF_DRAFT_PTR(uint32, 0x8010D038u)));
             }
             break;
         default:

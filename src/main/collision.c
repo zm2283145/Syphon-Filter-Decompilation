@@ -822,7 +822,7 @@ void CollisionGobjApplyBounce(uint8_t *gobj)
 
 
 /* SF1 unit: counterpart_matches part 99 of 127 */
-/* 0x8006FED0: CollisionGobjBasicUpdate_Human (prototype and demo MAP name). Floor and wall collision for human characters: clamps the pending move against the floor (using the hip motion of the current animation frame), derives the ground normal from two edge samples (OuterProduct0) and refreshes the shadow matrix (sub_8009498C), applies slope push, bounce and friction to the acceleration, then runs the position/velocity/movement updates and the post-collision helpers CollisionGobjClassifyLanding and sub_8006FB70. The zero quad is the 16-byte constant at 0x800122B4. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8006FED0: CollisionGobjBasicUpdate_Human (prototype and demo MAP name). Floor and wall collision for human characters: clamps the pending move against the floor (using the hip motion of the current animation frame), derives the ground normal from two edge samples (OuterProduct0) and refreshes the shadow matrix (ShadowCalculateProjectionMatrix), applies slope push, bounce and friction to the acceleration, then runs the position/velocity/movement updates and the post-collision helpers CollisionGobjClassifyLanding and sub_8006FB70. The zero quad is the 16-byte constant at 0x800122B4. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void CollisionGobjBasicUpdate_Human(uint8_t *gobj)
 {
     typedef struct SfHumQuad { int32_t x; int32_t y; int32_t z; int32_t w; } SfHumQuad;
@@ -879,7 +879,7 @@ void CollisionGobjBasicUpdate_Human(uint8_t *gobj)
     extern int32_t EGSMathFIXDiv(int32_t a, int32_t b);
     extern int32_t MovementGobjUpdatePosition(uint8_t *gobj, int32_t first, int32_t second);
     extern int32_t MovementGobjUpdateVelocity(const void *gobj, uint32_t first, uint32_t second);
-    extern int32_t sub_8009498C(void *normal, void *matrix);
+    extern int32_t ShadowCalculateProjectionMatrix(void *normal, void *matrix);
     extern void CollisionGobjClassifyLanding(uint8_t *gobj);
     extern void sub_8006FB70(uint8_t *gobj, int32_t height);
     extern void CollisionGobjApplyBounce(uint8_t *gobj);
@@ -964,7 +964,7 @@ void CollisionGobjBasicUpdate_Human(uint8_t *gobj)
             chr->len_068 = len;
             chr->dir_06c = dir;
             chr->dirty_044 = 0;
-            chr->shadow_ok_134 = sub_8009498C(&nrm, chr->shadow_138);
+            chr->shadow_ok_134 = ShadowCalculateProjectionMatrix(&nrm, chr->shadow_138);
         } else {
             base = move->edge_base_140;
             nrm = move->edge_normal_150;

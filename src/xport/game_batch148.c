@@ -616,7 +616,7 @@ sint32 sub_80050D1C(sint32 unused, uint32 point, sint32 direction, sint32 colour
 
 /* sf_ParticleNPCFireFade moved to s/particle.c. */
 
-uint32 sub_80088E58(uint32 unused, uint32 owner, uint32 bounds, uint8 force)
+uint32 FriendlyAddEdgeInHeightRange(uint32 unused, uint32 owner, uint32 bounds, uint8 force)
 {
     uint32 first, second, camera_y, midpoint, offset, low, high, result, count;
     FUNCTION_MARKER(0x80088E58u, "SCUS_942.40");
@@ -989,7 +989,7 @@ sint32 sub_80084B58(uint32 record)
         do
         {
             item = r_u32(node);
-            sub_80086050(item);
+            TextExpireStringChain(item);
             node = r_u32(node + 8u);
         } while (node);
     }
@@ -1475,13 +1475,13 @@ void sf_JoystickDirInputDeactivate(uint32 value, sint8 flag)
     *SF_DRAFT_PTR(uint8, SF_UPSTREAM_DIR_INPUT_STATE_ADDR + 4u) = (uint8)flag;
 }
 
-uint32 sub_8008A3BC(sint32 owner, uint32 state)
+uint32 FriendlyGobjSelectEdgeGroup2(sint32 owner, uint32 state)
 {
     FUNCTION_MARKER(0x8008A3BCu, "SCUS_942.40");
     return (uint32)FriendlyGobjSelectGroupEdge(owner, state, state + 216u);
 }
 
-uint32 sub_8008A3FC(sint32 owner, uint32 state)
+uint32 FriendlyGobjSelectEdgeGroup4(sint32 owner, uint32 state)
 {
     FUNCTION_MARKER(0x8008A3FCu, "SCUS_942.40");
     return (uint32)FriendlyGobjSelectGroupEdge(owner, state, state + 432u);

@@ -370,7 +370,7 @@ sint32 sub_80030EEC(sint32 a1)
     return (sint32)result;
 }
 
-void sub_80086050(uint32 head)
+void TextExpireStringChain(uint32 head)
 {
     FUNCTION_MARKER(0x80086050u, "SCUS_942.40");
     uint32 row, offset, index, value, deadline, current;

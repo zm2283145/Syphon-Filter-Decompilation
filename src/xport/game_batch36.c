@@ -17,7 +17,7 @@ extern uint32 sf_SsSepReplay();
 
 // FUNCTION_MARKER 0x8008B164u 0x8008b164
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_8008B164(sint32 a1, sint32 a2, sint8 a3)
+sint32 FriendlyGobjGetFoundEdge(sint32 a1, sint32 a2, sint8 a3)
 {
     FUNCTION_MARKER(0x8008B164u, "SCUS_942.40");
     int v4;

@@ -14,7 +14,7 @@ uint32 sf_ObjectDoQuip(sint32 entity);
 uint32 sf_iDestroyDirectionSprites(void);
 uint32 sub_80040F04(uint32 phase);
 uint32 sub_8006C9D4(sint32 mode, sint32 entity_index);
-uint32 sub_80088E58(uint32 unused, uint32 owner, uint32 bounds, uint8 force);
+uint32 FriendlyAddEdgeInHeightRange(uint32 unused, uint32 owner, uint32 bounds, uint8 force);
 uint32 sub_8008C5E0();
 void sub_8008C6A4(void);
 uint32 sub_80092808();
@@ -768,7 +768,7 @@ sint32 FriendlyGobjCollectEdges(uint32 a1)
         body = 0x8010D2B8u;
         do
         {
-            sub_80088E58((sint32)a1, (sint32)0x8010D038u, body, (uint8)flags);
+            FriendlyAddEdgeInHeightRange((sint32)a1, (sint32)0x8010D038u, body, (uint8)flags);
             ++index;
             body += 88u;
         } while ((sint32)index < (sint32)r_u32(0x8010DDB8u));

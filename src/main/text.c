@@ -1,7 +1,614 @@
-/* SF1 unit: claude_main_r6 part 2 of 2 */
-/* 0x800848D4: sub_800848D4 (prototype MAP name TextSpriteInitialize; the address name is kept for its matched callers; UnfilteredSyphon text.c). Initialises count 44-byte text glyph sprites (attribute, 8-pixel height, texture page 13, CLUT 0x300/0x1E3, unit scale, cleared links) and marks each semi-transparent through EGSTextureSetSpriteTransparency. Walking the byte pointer parameter itself (no typed local copy) gives retail's 48-byte frame without the upstream draft's unused local. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in. */
+/* SF1 unit: claude_main_r3 part 24 of 35 */
+/* 0x800834D8: TextExpirePersistentStrings (retail inventory name). When the persistent-string expiry tick is due (or the system is not playing), cancels the pending sub_80086830 interrupt, posts message 31 and re-arms the tick. Match-main round 3, reconstructed from the US retail executable. */
+void TextExpirePersistentStrings(void)
+{
+    extern uint32_t gSystemTick[];
+    extern uint32_t SfWord_80116828;
+    extern void sub_80086830(void);
+    int32_t playing = (uint8_t)SfSysStateIsPlaying_80016160();
+    uint32_t tick = gSystemTick[0];
+    uint32_t next = SfWord_80116828;
+
+    if ((tick + 1 < next && !playing) || next < tick) {
+        if (SfWord_80116828 != (uint32_t)-1)
+            EGSDisplayQueueInterrupt((uint32_t)(uintptr_t)sub_80086830, 0, 0);
+        SysPostMessage(31, 4, 0xFFFE, 0xFFFE, 0, 0, 0, 0);
+        SfWord_80116828 = gSystemTick[0] + 1;
+    }
+}
+
+
+/* SF1 unit: text part 2 of 3 */
+/* US 1.0 tests the generation before checking the slot limit. */
+SfAddress SfTextLookupStringHandle(uint16_t handle)
+{
+    int32_t slot = (uint8_t)handle;
+    int32_t generation = handle >> 8;
+    SfAddress record = SF_TEXT_RECORD_BASE + 28 * slot;
+    if (generation != SF_TEXT_BYTE(record + 21))
+        return 0;
+    return slot < 40 ? record : 0;
+}
+
+
+/* SF1 unit: demo_map_matches part 120 of 270 */
+/* 0x800835C8: TextAlignStringLines (authored name; counterpart is an unnamed static text helper in the prototype (UnfilteredSyphon text.c func_80082CE8)). Re-aligns a text string's 44-byte characters line by line: for each run of increasing x, shifts the run so it is right-aligned (flag 0x40), centred (flag 8) or left-aligned to the string's x offset. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_800848D4(uint8_t *spritesPtr, int32_t count)
+void TextAlignStringLines(uint8_t *string)
+{
+    typedef struct SfTextChar {
+        uint8_t opaque00[4];
+        int16_t x;
+        uint8_t opaque06[2];
+        uint16_t w;
+        uint8_t opaque0a[34];
+    } SfTextChar;
+    typedef struct SfTextString {
+        SfTextChar *chars;
+        uint8_t opaque04[8];
+        uint16_t length;
+        int16_t xOffset;
+        uint8_t opaque10[4];
+        uint8_t flags;
+    } SfTextString;
+    SfTextString *text = (SfTextString *)string;
+    SfTextChar *start = text->chars;
+    SfTextChar *end;
+    int32_t offset;
+
+    for (end = start; start < &text->chars[text->length]; end++) {
+        while (end[1].x > end->x && end < &text->chars[text->length - 1]) {
+            end++;
+        }
+        if (text->flags & 0x40) {
+            offset = text->xOffset - (end->x + end->w);
+        } else if (text->flags & 8) {
+            offset = text->xOffset - (((end->x + end->w) - start->x) / 2 + start->x);
+        } else {
+            offset = text->xOffset - start->x;
+        }
+        if (offset != 0) {
+            for (; start <= end; start++) {
+                start->x += offset;
+            }
+        } else {
+            start = end + 1;
+        }
+    }
+}
+#endif
+
+
+/* SF1 unit: claude_main_r3 part 26 of 35 */
+/* 0x80083750: TextMoveStringChain (retail inventory name). Moves a text string chain: stores the new x through TextAlignStringLines, sets the first sprite y and shifts the other sprites of every string in the chain by the same delta. Match-main round 3, reconstructed from the US retail executable. */
+void TextMoveStringChain(uint8_t *text, int32_t x, int32_t y)
+{
+    typedef struct SfTmSprite {
+        uint8_t pad00[6];
+        int16_t y;
+        uint8_t pad08[36];
+    } SfTmSprite;
+    typedef struct SfTmText {
+        SfTmSprite *sprites;
+        uint8_t pad04[8];
+        uint16_t count;
+        int16_t x;
+        uint8_t pad10[8];
+        struct SfTmText *next;
+    } SfTmText;
+    extern void TextAlignStringLines(uint8_t *text, int32_t x);
+    SfTmText *t = (SfTmText *)text;
+    int32_t delta;
+    int32_t i;
+
+    t->x = x;
+    delta = y - t->sprites->y;
+    TextAlignStringLines(text, x);
+    t->sprites->y = y;
+    for (; t != 0; t = t->next)
+        for (i = 1; i < t->count; i++)
+            t->sprites[i].y += delta;
+}
+
+
+/* SF1 unit: demo_map_matches part 122 of 270 */
+/* 0x80083800: TextClipSegmentX (authored name; retail-only routine, absent from both MAPs). Clips a two-endpoint screen segment against the text window's horizontal bounds (x 134 and -150): rejects it when both endpoints lie outside the same bound or outside the -88..72 y range, otherwise slides each outside endpoint along the segment onto the bound; returns 1 if anything remains visible. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+int32_t TextClipSegmentX(int32_t *p0, int32_t *p1, int32_t *delta, int32_t *codes)
+{
+    int32_t dx = 0;
+    int32_t dy = 0;
+    int32_t i;
+    int32_t *p;
+    int32_t j;
+
+    for (i = 0; i < 2; i++) {
+        p = p1;
+        if (i == 0) {
+            p = p0;
+        }
+        j = !i;
+        if (delta[0] == 0) {
+            continue;
+        }
+        if ((codes[i] & 2) && !(codes[j] & 2)) {
+            dx = p[0] - 134;
+            dy = delta[1] * dx / delta[0];
+            p[0] -= dx;
+            p[1] -= dy;
+        }
+        if ((codes[i] & 1) && !(codes[j] & 1)) {
+            dx = p[0] + 150;
+            dy = delta[1] * dx / delta[0];
+            p[0] -= dx;
+            p[1] -= dy;
+        }
+        if (p[1] < -88 || p[1] > 72) {
+            p[0] += dx;
+            p[1] += dy;
+            return 0;
+        }
+    }
+    return 1;
+}
+#endif
+
+/* 0x8008398C: TextClipSegmentY (authored name; retail-only routine, absent from both MAPs). Vertical twin of TextClipSegmentX: clips the segment against y 72 and -88 (rejecting it outside the -150..134 x range) and slides each outside endpoint onto the bound; returns 1 if anything remains visible. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+int32_t TextClipSegmentY(int32_t *p0, int32_t *p1, int32_t *delta, int32_t *codes)
+{
+    int32_t dy = 0;
+    int32_t dx = 0;
+    int32_t i;
+    int32_t *p;
+    int32_t j;
+
+    for (i = 0; i < 2; i++) {
+        p = p1;
+        if (i == 0) {
+            p = p0;
+        }
+        j = !i;
+        if (delta[1] == 0) {
+            continue;
+        }
+        if ((codes[i] & 8) && !(codes[j] & 8)) {
+            dy = p[1] - 72;
+            dx = delta[0] * dy / delta[1];
+            p[0] -= dx;
+            p[1] -= dy;
+        }
+        if ((codes[i] & 4) && !(codes[j] & 4)) {
+            dy = p[1] + 88;
+            dx = delta[0] * dy / delta[1];
+            p[0] -= dx;
+            p[1] -= dy;
+        }
+        if (p[0] < -150 || p[0] > 134) {
+            p[0] += dx;
+            p[1] += dy;
+            return 0;
+        }
+    }
+    return 1;
+}
+#endif
+
+
+/* SF1 unit: demo_map_matches part 219 of 270 */
+/* Retail 0x80083B1C, 732 bytes. Screen-segment clipping coordinator, kept
+ * under its authored address name because no original MAP identity is known.
+ * Builds two endpoint outcodes for x -150..134 and y -88..72. It computes
+ * the three coordinate differences, calls the existing clipping helpers and,
+ * for a single shared outside edge, collapses the two screen endpoints in
+ * the original order. Zero or unhandled shared masks run both helpers; their
+ * return values are intentionally ignored. Only x/y are copied on collapse.
+ * The four-word difference vector retains its unwritten fourth component.
+ * Local names and vector views are authored; original source attribution is
+ * unknown. Reconstructed independently from the US retail executable.
+ * The native draft implementation remains unchanged. */
+#ifdef SF_PS1_MATCHING
+void TextClipSegmentToWindow(int32_t *first, int32_t *second)
+{
+    extern int32_t TextClipSegmentX(int32_t *, int32_t *, int32_t *, int32_t *);
+    extern int32_t TextClipSegmentY(int32_t *, int32_t *, int32_t *, int32_t *);
+    int32_t delta[4]; /* Only the three observed coordinate differences are written. */
+    int32_t flags[2] = { 0, 0 };
+    int32_t i;
+    int32_t *point;
+    for (i = 0; i < 2; i++) {
+        point = second;
+        if (i == 0) point = first;
+        if (point[0] > 134) flags[i] |= 2;
+        if (point[0] < -150) flags[i] |= 1;
+        if (point[1] > 72) flags[i] |= 8;
+        if (point[1] < -88) flags[i] |= 4;
+    }
+    if (!flags[0] && !flags[1]) return;
+    delta[0] = first[0]-second[0];
+    delta[1] = first[1]-second[1];
+    delta[2] = first[2]-second[2];
+    if ((flags[0] & flags[1]) != 0) {
+        switch (flags[0] & flags[1]) {
+        case 4:
+            TextClipSegmentX(first, second, delta, flags);
+            if (first[1]<second[1]) {
+                first[1]=second[1];
+                first[0]=second[0];
+            }
+            else if (first[1]>second[1]) {
+                second[1]=first[1];
+                second[0]=first[0];
+            }
+            return;
+        case 8:
+            TextClipSegmentX(first, second, delta, flags);
+            if (first[1]>second[1]) {
+                first[1]=second[1];
+                first[0]=second[0];
+            }
+            else if (first[1]<second[1]) {
+                second[1]=first[1];
+                second[0]=first[0];
+            }
+            return;
+        case 1:
+            TextClipSegmentY(first, second, delta, flags);
+            if (first[0]<second[0]) {
+                first[1]=second[1];
+                first[0]=second[0];
+            }
+            else if (first[0]>second[0]) {
+                second[1]=first[1];
+                second[0]=first[0];
+            }
+            return;
+        case 2:
+            TextClipSegmentY(first, second, delta, flags);
+            if (first[0]>second[0]) {
+                first[1]=second[1];
+                first[0]=second[0];
+            }
+            else if (first[0]<second[0]) {
+                second[1]=first[1];
+                second[0]=first[0];
+            }
+            return;
+        default: break;
+        }
+    }
+    TextClipSegmentX(first, second, delta, flags);
+    TextClipSegmentY(first, second, delta, flags);
+}
+#endif
+
+
+/* SF1 unit: claude_main_r13 part 2 of 3 */
+/* 0x80083DF8: TextPlaceObjectLabel (prototype text.c func_80082F20, a static with no MAP entry; called by TextAnimateWindowStrings for strings with flag 2). Places a pointer-text label on an object: projects the object's anchor (NPCs in state 2: the head bone and the frame position nudged by the frame up column / 128, hidden (TextExpireStringChain) and 0 returned when the NPC has no marker flag 0x200; other modelled objects: the box centre bottom and top through the anim frame, then shifted by the frame position; objects without a model: the record position), clips the two points (TextClipSegmentToWindow), clamps the label to the screen, right-justifies it past x 142 with a shortened pointer (flag 0x40), and while the string is live lays out and links the two pointer lines in SfTextLines (unlinks them off-screen, extending a young string's end tick), then moves the string (TextMoveStringChain). Retail returns endTick > gSystemTick. Two prototype constructs are taken as-is: the record address written gobj->id * sizeof + (uint32_t)gameObjectsInfo (natural &gameObjectsInfo[id]: 521/522, addu operand order) and the line pair test through l1 = &line[1], l1[-1].tag (plain line[0]: 453/522). Clean C. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, src/main/text.c, used with the author's permission) as orientation. PS1-only: host builds keep their xport definition. */
+#ifdef SF_PS1_MATCHING
+int32_t TextPlaceObjectLabel(void *string, int32_t index)
+{
+    typedef struct SfTpChar { uint8_t pad00[4]; int16_t x; uint8_t pad06[2]; uint16_t w; uint8_t pad0A[10]; uint8_t r, g, b; uint8_t pad17[21]; } SfTpChar;
+    typedef struct SfTpString {
+        SfTpChar *chars;
+        uint32_t startTick;
+        uint32_t endTick;
+        uint16_t length;
+        uint8_t pad0E[6];
+        uint8_t flags;
+        uint8_t pad15;
+        uint16_t speed;
+    } SfTpString;
+    typedef struct SfTpLine { int32_t tag; uint8_t pad04[8]; uint32_t color; uint32_t xy0; uint32_t xy1; } SfTpLine;
+    typedef struct SfTpFrame { int16_t m[3][3]; int16_t pad; int32_t x, y, z; } SfTpFrame;
+    typedef struct SfTpBone { uint8_t pad00[20]; int32_t x, y, z; } SfTpBone;
+    typedef struct SfTpSkel { SfTpFrame *frame; uint8_t pad04[52]; SfTpBone *head; } SfTpSkel;
+    typedef struct SfTpModel { SfGteVector min; SfGteVector max; } SfTpModel;
+    typedef struct SfTpAnim { int32_t active; uint8_t pad04[8]; SfTpBone *frame; SfTpModel *model; uint8_t pad14[4]; SfTpSkel *skel; } SfTpAnim;
+    typedef struct SfTpNpc { uint8_t pad00[32]; uint32_t flags; } SfTpNpc;
+    typedef struct SfTpGobj { uint8_t pad00[2]; int16_t id; uint8_t pad04[4]; SfTpAnim *anim; uint8_t pad0C[16]; SfTpNpc *npc; uint8_t pad20[2]; uint8_t npcState; } SfTpGobj;
+    typedef struct SfTpInfo { int32_t model; uint8_t pad04[20]; int32_t t[3]; uint8_t pad24[16]; SfTpGobj *runtime; uint8_t pad38[20]; } SfTpInfo;
+    typedef struct SfTpModelData { uint8_t hasModel; } SfTpModelData;
+    typedef struct SfTpModelInfo { uint8_t pad00[4]; SfTpModelData *data; uint8_t pad08[12]; } SfTpModelInfo;
+    extern SfTpInfo *sfTpInfo_ __asm__("gameObjectsInfo");
+    extern SfTpModelInfo *sfTpModelInfo_ __asm__("gameObjectsModelInfo");
+    extern SfTpLine sfTpLines_[] __asm__("SfTextLines");
+    extern uint32_t gSystemTick;
+    extern void *sfTpCamera_ __asm__("gCamera");
+    extern void *sfTpTextCamera_ __asm__("gTextCamera");
+    extern void sfTpHide_(SfTpString *s) __asm__("TextExpireStringChain");
+    extern void sfTpTransform_(SfGteVector *in, SfTpBone *frame, int32_t relative, SfGteVector *out) __asm__("EGSFrameTransformVector");
+    extern void sfTpGetDisplay_(void *camera, void **display) __asm__("CameraGetDisplay");
+    extern void sfTpSetup_(void *display) __asm__("EGSDisplaySetupTransformWorldToScreen");
+    extern void sfTpToScreen_(SfGteVector *in, SfGteVector *out) __asm__("EGSDisplayTransformWorldToScreen");
+    extern void sfTpClip_(SfGteVector *a, SfGteVector *b) __asm__("TextClipSegmentToWindow");
+    extern void sfTpAddPoly_(void *camera, SfTpLine *poly) __asm__("EGSDisplayAddPoly");
+    extern void sfTpDeletePoly_(void *camera, SfTpLine *poly) __asm__("EGSDisplayDeletePoly");
+    extern void sfTpPlace_(SfTpString *s, int32_t x, int32_t y) __asm__("TextMoveStringChain");
+#define HALF(x) ((x) >= 0 ? (x) >> 1 : -(-(x) >> 1))
+    SfTpString *s = string;
+    SfGteVector pos;
+    SfGteVector head;
+    SfGteVector mid;
+    SfGteVector at;
+    void *display;
+    SfTpChar *chars;
+    SfTpGobj *gobj;
+    SfTpFrame *frame;
+    SfTpModel *model;
+    SfTpInfo *info;
+    SfTpLine *line;
+    int32_t bone;
+    int32_t width;
+    int32_t arrow;
+    int32_t x;
+    int32_t t;
+    uint32_t color;
+
+    bone = 0;
+    chars = s->chars;
+    gobj = sfTpInfo_[s->speed].runtime;
+    line = &sfTpLines_[index * 2];
+    info = (SfTpInfo *)(gobj->id * sizeof(SfTpInfo) + (uint32_t)sfTpInfo_);
+    if (sfTpModelInfo_[info->model].data->hasModel) {
+        if (gobj->npcState == 2) {
+            if (!(gobj->npc->flags & 0x200)) {
+                if (s->endTick > gSystemTick) {
+                    sfTpHide_(s);
+                }
+                return 0;
+            }
+            head.vx = gobj->anim->skel->head->x;
+            head.vy = gobj->anim->skel->head->y;
+            head.vz = gobj->anim->skel->head->z;
+            head.vy = -head.vy;
+            frame = gobj->anim->skel->frame;
+            pos.vx = frame->x;
+            pos.vy = frame->y;
+            pos.vz = frame->z;
+            pos.vy = -pos.vy;
+            pos.vx -= frame->m[0][1] / 128;
+            pos.vy += frame->m[1][1] / 128;
+            pos.vz -= frame->m[2][1] / 128;
+            bone = 1;
+        } else {
+            if (gobj->anim->active == 0) {
+                return 0;
+            }
+            model = gobj->anim->model;
+            pos.vx = head.vx = (model->min.vx + model->max.vx) / 2;
+            pos.vy = -model->min.vy;
+            head.vy = -model->max.vy;
+            pos.vz = head.vz = (model->min.vz + model->max.vz) / 2;
+            sfTpTransform_(&pos, gobj->anim->frame, 0, &pos);
+            sfTpTransform_(&head, gobj->anim->frame, 0, &head);
+            sfTpGetDisplay_(sfTpCamera_, &display);
+            sfTpSetup_(display);
+            mid.vx = gobj->anim->frame->x;
+            mid.vy = gobj->anim->frame->y;
+            mid.vz = gobj->anim->frame->z;
+            mid.vy = -mid.vy;
+            pos.vx = mid.vx + pos.vx;
+            pos.vy = mid.vy + pos.vy;
+            pos.vz = mid.vz + pos.vz;
+            head.vx = mid.vx + head.vx;
+            head.vy = mid.vy + head.vy;
+            head.vz = mid.vz + head.vz;
+        }
+        sfTpToScreen_(&pos, &pos);
+        sfTpToScreen_(&head, &head);
+    } else {
+        pos.vx = info->t[0];
+        pos.vy = info->t[1];
+        pos.vz = info->t[2];
+        sfTpToScreen_(&pos, &pos);
+        head.vx = pos.vx;
+        head.vy = pos.vy;
+        head.vz = pos.vz;
+    }
+    if (pos.vz > 0 || head.vz > 0) {
+        pos.vz = head.vz = head.vz < pos.vz ? pos.vz : head.vz;
+        width = chars[s->length - 1].x + chars[s->length - 1].w - chars[0].x;
+        if (pos.vx != head.vx || pos.vy != head.vy) {
+            sfTpClip_(&pos, &head);
+        }
+        if (bone) {
+            mid.vx = pos.vx;
+            mid.vy = pos.vy;
+            mid.vz = pos.vz;
+        } else {
+            mid.vx = pos.vx + head.vx;
+            mid.vy = pos.vy + head.vy;
+            mid.vz = pos.vz + head.vz;
+            mid.vx = HALF(mid.vx);
+            mid.vy = HALF(mid.vy);
+            mid.vz = HALF(mid.vz);
+        }
+        at.vy = mid.vy + 8;
+        at.vy = at.vy < -80 ? -80 : at.vy;
+        at.vy = at.vy <= 80 ? at.vy : 80;
+        if (mid.vx + (t = width + 8) > 142) {
+            x = 150 - mid.vx;
+            arrow = x * 6 / (width + 16);
+            at.vx = 142;
+            if (arrow < 0) {
+                arrow = 0;
+            }
+            x = width * x / (width + 16);
+            if (x < 0) {
+                x = 0;
+            }
+            x = 142 - x;
+            s->flags |= 0x40;
+        } else {
+            s->flags &= ~0x40;
+            if (mid.vx + 8 < -142) {
+                at.vx = -142;
+            } else {
+                at.vx = mid.vx + 8;
+            }
+            x = at.vx;
+            arrow = 6;
+        }
+        if (s->endTick > gSystemTick) {
+            line[0].xy0 = (uint16_t)mid.vx | (-mid.vy << 16);
+            line[0].xy1 = (x & 0xFFFF) | (-at.vy << 16);
+            line[1].xy0 = ((x + arrow) & 0xFFFF) | (-at.vy << 16);
+            line[1].xy1 = ((x - (6 - arrow)) & 0xFFFF) | (-at.vy << 16);
+            color = ((chars[0].b << 16) + (chars[0].g << 8) + chars[0].r) | 0x40000000;
+            line[1].color = color;
+            line[0].color = color;
+            {
+                SfTpLine *l1 = &line[1];
+                if (l1[-1].tag == 0) {
+                    sfTpAddPoly_(sfTpTextCamera_, &line[0]);
+                    sfTpAddPoly_(sfTpTextCamera_, l1);
+                }
+            }
+        }
+        at.vy += 8;
+    } else {
+        if (gSystemTick - s->startTick < 100 && s->endTick < 0xFFFFFFFF) {
+            s->endTick++;
+        }
+        at.vy = 300;
+        if (line[0].tag != 0) {
+            sfTpDeletePoly_(sfTpTextCamera_, &line[0]);
+            sfTpDeletePoly_(sfTpTextCamera_, &line[1]);
+        }
+    }
+    sfTpPlace_(s, at.vx, -at.vy);
+    return s->endTick > gSystemTick;
+#undef HALF
+}
+#endif
+
+
+/* SF1 unit: demo_map_matches part 70 of 270 */
+/* 0x80084620: TextDeleteWindowLines (authored name; counterpart unnamed in both MAPs). Deletes the display polys of the text lines from window*2 up to line 10 from the text camera. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+void TextDeleteWindowLines(int32_t window)
+{
+    typedef struct SfTxtLine { uint32_t tag; uint8_t pad_4[20]; } SfTxtLine;
+    extern SfTxtLine SfTextLines[];
+    extern void *gTextCamera;
+    int32_t i = window * 2;
+    SfTxtLine *line = &SfTextLines[i];
+
+    for (; i < 10; i++, line++) {
+        if (line->tag) {
+            EGSDisplayDeletePoly(gTextCamera, &line->tag);
+        }
+    }
+}
+#endif
+
+
+/* SF1 unit: counterpart_matches part 89 of 127 */
+/* 0x80084698: TextInitialize (prototype and demo MAP name). Optionally creates the text camera, resets the six text windows and the spare window, clears the 40 text string records and the marker list, initialises the 120 text sprites, builds the ten text lines and the retail-only backdrop polygon. Defined void here (retail leaves 3 in v0); the shared declaration still says int32_t. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+void TextInitialize(int32_t createCamera)
+{
+    typedef struct SfTxtParams { int32_t v[4]; } SfTxtParams;
+    typedef struct SfTxtWindow {
+        uint32_t flags;
+        uint8_t r, g, b;
+        int8_t yAdjust;
+        int16_t x, y, w, h;
+        void *strings;
+    } SfTxtWindow;
+    typedef struct SfTxtString {
+        void *chars;
+        int32_t startTick;
+        int32_t endTick;
+        uint16_t length;
+        uint8_t pad_e[6];
+        uint8_t flags;
+        uint8_t pad_15[3];
+        void *next;
+    } SfTxtString;
+    typedef struct SfTxtLine { uint32_t tag; uint8_t pad_4[20]; } SfTxtLine;
+    typedef struct SfTxtPoly { uint32_t tag; int32_t mode; } SfTxtPoly;
+    extern SfTxtParams SfTextCameraParamsInit;
+    extern uint8_t SfTextCameraView;
+    extern void *gTextCamera;
+#ifdef SF_PS1_MATCHING
+    extern void *SfTextCameraAddress[];
+#define SF_TIN_CAMERA_ADDRESS SfTextCameraAddress
+#define SF_TIN_RECORDS sf_text_string_records
+#else
+#define SF_TIN_CAMERA_ADDRESS (&gTextCamera)
+#define SF_TIN_RECORDS ((uint8_t *)sf_draft_guest_ptr(SF_TEXT_RECORD_BASE))
+#endif
+    extern SfTxtLine SfTextLines[];
+    extern SfTxtPoly SfTextBackdropPoly[];
+    extern uint8_t SfTextSprites[];
+    extern uint8_t SfTextWindows[];
+    extern uint32_t SfWord_801160D8;
+    extern int32_t SfWord_801160D0;
+    extern int16_t SfHalf_801160D4;
+    extern int32_t SfWord_80116828;
+    extern int32_t EGSCameraCreate(int32_t a0, SfTxtParams *params, int32_t a2, void *view, int32_t a4, int32_t a5, int32_t a6, void **camera);
+    extern void TextSpriteInitialize(uint8_t *sprites, int32_t count);
+    SfTxtParams params = SfTextCameraParamsInit;
+    SfTxtWindow *w;
+    SfTxtString *s;
+    int32_t i;
+
+    w = (SfTxtWindow *)SfTextWindows;
+    s = (SfTxtString *)SF_TIN_RECORDS;
+    if (createCamera) {
+        EGSCameraCreate(0, &params, 1, &SfTextCameraView, 4, 2, 0, SF_TIN_CAMERA_ADDRESS);
+        ((uint16_t *)gTextCamera)[3] |= 1;
+    }
+    SfWord_801160D0 = 0;
+    SfHalf_801160D4 = 0;
+    SfWord_80116828 = -1;
+    for (i = 0; i < 6; i++, w++) {
+        w->y = 0;
+        w->x = 0;
+        w->h = 0;
+        w->w = 0;
+        w->strings = 0;
+        w->flags = 0;
+        w->b = 0x80;
+        w->g = 0x80;
+        w->r = 0x80;
+        w->yAdjust = 0;
+    }
+    w->x = -0x7A;
+    w->y = 0x5A;
+    w->w = 0xD2;
+    w->h = 0x3C;
+    w->strings = 0;
+    w->b = 0x80;
+    w->g = 0x80;
+    w->r = 0x80;
+    w->yAdjust = 0;
+    w[1].strings = 0;
+    w->flags |= 4;
+    for (i = 0; i < 40; i++, s++) {
+        s->length = 0;
+        s->endTick = 0;
+        s->startTick = 0;
+        s->chars = 0;
+        s->next = 0;
+        s->flags = 0;
+    }
+    SfWord_801160D8 = 0;
+    TextSpriteInitialize(SfTextSprites, 120);
+    for (i = 0; i < 10; i++) {
+        EGSDisplayBuildLineF((uint32_t)(uintptr_t)&SfTextLines[i], 0, 0x4000400, 0x4000400);
+        SfTextLines[i].tag = 0;
+    }
+    EGSDisplayBuildPoly4F((uint32_t)(uintptr_t)SfTextBackdropPoly, 0x503028, 0x4000400, 0x4000400, 0x4000400, 0x4000400);
+    SfTextBackdropPoly[0].tag = 0;
+    SfTextBackdropPoly[0].mode = 3;
+}
+
+/* SF1 unit: claude_main_r6 part 2 of 2 */
+/* 0x800848D4: TextSpriteInitialize (prototype MAP name and US INIT import; UnfilteredSyphon text.c). Initialises count 44-byte text glyph sprites (attribute, 8-pixel height, texture page 13, CLUT 0x300/0x1E3, unit scale, cleared links) and marks each semi-transparent through EGSTextureSetSpriteTransparency. Walking the byte pointer parameter itself (no typed local copy) gives retail's 48-byte frame without the upstream draft's unused local. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in. */
+#ifdef SF_PS1_MATCHING
+void TextSpriteInitialize(uint8_t *spritesPtr, int32_t count)
 {
     typedef struct SfTsChar {
         uint32_t attribute;
@@ -111,7 +718,7 @@ uint8_t TextAddWindow(int16_t x, int16_t y, int16_t width, int16_t height)
 int32_t iTextRemoveWindow(uint32_t *window)
 {
     extern uint8_t SfTextWindows[];
-    extern void sub_80086050(SfAddress text);
+    extern void TextExpireStringChain(SfAddress text);
     typedef struct SfTextNode {
         SfAddress text;
         uint32_t unknown_04;
@@ -125,7 +732,7 @@ int32_t iTextRemoveWindow(uint32_t *window)
     if (window[4] != 0) {
         node = (SfTextNode *)(uintptr_t)window[4];
         while (node != 0) {
-            sub_80086050(node->text);
+            TextExpireStringChain(node->text);
             node = node->next;
         }
     } else {
@@ -138,13 +745,13 @@ int32_t iTextRemoveWindow(uint32_t *window)
 void TextRemoveString(int32_t id)
 {
     extern SfAddress SfTextLookupStringHandle(uint16_t handle);
-    extern void sub_80086050(SfAddress text);
+    extern void TextExpireStringChain(SfAddress text);
     extern void TextExpirePersistentStrings(void);
     SfAddress text;
 
     text = SfTextLookupStringHandle(id);
     if (text != 0) {
-        sub_80086050(text);
+        TextExpireStringChain(text);
         TextExpirePersistentStrings();
     }
 }
@@ -454,7 +1061,7 @@ uint16_t TextAddStringMulti(uint8_t window, int32_t count, char **texts, int32_t
     extern SfTmString *sfTmLookup(uint16_t id) __asm__("SfTextLookupStringHandle");
     extern void sfTmAppend(void *list, void *after, void *node) __asm__("EGSListAddToEnd");
     extern void sfTmRefresh(SfTmString *s) __asm__("TextAlignStringLines");
-    extern void sfTmRemove(SfTmString *s) __asm__("sub_80086050");
+    extern void sfTmRemove(SfTmString *s) __asm__("TextExpireStringChain");
     SfTmWindow *w;
     SfTmString *s;
     SfTmString *t;
@@ -901,9 +1508,9 @@ uint16_t TextAddMarker(uint16_t marker, char *str, int32_t ticks, void *sprites)
 
 
 /* SF1 unit: demo_map_matches part 11 of 270 */
-/* 0x80086050: sub_80086050 (generic name). Walks a linked list of on-screen text strings; for each string copies every character's r/g/b from the preceding character and clamps the string's timer to gSystemTick. The demo-order alignment places TextRemoveString here, but the body does not remove anything, so the generic name is kept. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80086050: TextExpireStringChain (authored name). Walks a linked list of on-screen text strings; for each string copies every character's r/g/b from the preceding character and clamps the string's timer to gSystemTick. The demo-order alignment suggests TextRemoveString, but that US routine calls this one. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_80086050(void *list)
+void TextExpireStringChain(void *list)
 {
     typedef struct {
         uint8_t pad[20];
@@ -2044,1531 +2651,6 @@ int32_t TextGetButtonIconGlyph(uint8_t *str, uint8_t *chPtr)
         return w + 2;
     }
     return 0;
-}
-#endif
-
-
-/* SF1 unit: demo_map_matches part 150 of 270 */
-/* 0x80087B10: FriendlyInit (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Friendly collision box setup: builds the eight box corner vertices and the six box faces (vertex indices, face flags and face normals) used for friendly-fire tests, then hands the box to CollisionInitFakeFacePool. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
-#ifdef SF_PS1_MATCHING
-void FriendlyInit(void)
-{
-    typedef struct SfFiVertex { int16_t x, y, z, pad; } SfFiVertex;
-    typedef struct SfFiFace {
-        uint8_t head[8];
-        int32_t count;
-        uint8_t *flags;
-        SfFiVertex *normalPtr;
-        SfFiVertex normal;
-        SfFiVertex *verts[4];
-    } SfFiFace;
-    extern SfFiVertex sfFiVerts[][2][2][2] __asm__("mCollisionBoxVertices");
-    extern uint8_t sfFiFlags[][3][2] __asm__("mCollisionBoxFaceFlags");
-    extern SfFiFace sfFiFaces[][3][2] __asm__("mCollisionBoxFaces");
-    extern void sfFiFinish(void) __asm__("CollisionInitFakeFacePool");
-    SfFiVertex *quad[4];
-    int32_t box;
-    int32_t axis;
-    int32_t side;
-
-    for (box = 0; box < 10; box++) {
-        for (axis = 0; axis < 3; axis++) {
-            for (side = 0; side < 2; side++) {
-                switch (axis) {
-                case 0:
-                    quad[0] = &sfFiVerts[box][side][0][0];
-                    quad[1] = &sfFiVerts[box][side][0][1];
-                    quad[2] = &sfFiVerts[box][side][1][1];
-                    quad[3] = &sfFiVerts[box][side][1][0];
-                    break;
-                case 1:
-                    quad[0] = &sfFiVerts[box][0][side][0];
-                    quad[1] = &sfFiVerts[box][1][side][0];
-                    quad[2] = &sfFiVerts[box][1][side][1];
-                    quad[3] = &sfFiVerts[box][0][side][1];
-                    break;
-                case 2:
-                    quad[0] = &sfFiVerts[box][0][0][side];
-                    quad[1] = &sfFiVerts[box][0][1][side];
-                    quad[2] = &sfFiVerts[box][1][1][side];
-                    quad[3] = &sfFiVerts[box][1][0][side];
-                    break;
-                }
-                sfFiFaces[box][axis][side].count = 4;
-                switch (side) {
-                case 0:
-                    sfFiFaces[box][axis][side].verts[0] = quad[0];
-                    sfFiFaces[box][axis][side].verts[1] = quad[1];
-                    sfFiFaces[box][axis][side].verts[2] = quad[2];
-                    sfFiFaces[box][axis][side].verts[3] = quad[3];
-                    break;
-                case 1:
-                    sfFiFaces[box][axis][side].verts[0] = quad[0];
-                    sfFiFaces[box][axis][side].verts[1] = quad[3];
-                    sfFiFaces[box][axis][side].verts[2] = quad[2];
-                    sfFiFaces[box][axis][side].verts[3] = quad[1];
-                    break;
-                }
-                sfFiFaces[box][axis][side].flags = &sfFiFlags[box][axis][side];
-                sfFiFaces[box][axis][side].normalPtr = &sfFiFaces[box][axis][side].normal;
-            }
-        }
-    }
-    sfFiFinish();
-}
-#endif
-
-
-/* SF1 unit: demo_map_matches part 79 of 270 */
-/* 0x80087DA0: CollisionInitFakeFacePool (authored name; counterpart unnamed in both MAPs). Initialises the 30-entry collision fake-face pool that follows mCollisionFakeFacePool: links each face to its four zeroed vertices, its zeroed normal and its cleared flag byte, then calls CollisionClearFakeFaces. Reconstructed from the US retail executable. */
-#ifdef SF_PS1_MATCHING
-void CollisionInitFakeFacePool(void)
-{
-    typedef struct FakeVert {
-        int16_t x;
-        int16_t y;
-        int16_t z;
-        int16_t pad;
-    } FakeVert;
-    typedef struct FakeFace {
-        int32_t unk00;
-        int32_t unk04;
-        int32_t unk08;
-        uint8_t *flag;
-        FakeVert *normal;
-        FakeVert normal_data;
-        FakeVert *verts[4];
-    } FakeFace;
-    typedef struct FakeFacePool {
-        FakeFace faces[30];
-        FakeVert verts[30][4];
-    } FakeFacePool;
-    extern FakeFacePool SfData_8012CD3C;
-    extern uint8_t SfData_8012D624[30];
-    extern void CollisionClearFakeFaces(void);
-    FakeFace *face;
-    int32_t i;
-    int32_t j;
-
-    for (i = 0; i < 30; i++) {
-        face = &SfData_8012CD3C.faces[i];
-        face->unk08 = 0;
-        for (j = 0; j < 4; j++) {
-            face->verts[j] = &SfData_8012CD3C.verts[i][j];
-            ((FakeVert *)SfData_8012CD3C.verts + i * 4)[j].x = 0;
-            ((FakeVert *)SfData_8012CD3C.verts + i * 4)[j].y = 0;
-            ((FakeVert *)SfData_8012CD3C.verts + i * 4)[j].z = 0;
-        }
-        face->normal = &face->normal_data;
-        face->normal_data.x = 0;
-        face->normal_data.y = 0;
-        face->normal_data.z = 0;
-        face->flag = &SfData_8012D624[i];
-        SfData_8012D624[i] = 0;
-        face->unk00 = 0;
-        face->unk04 = 0;
-    }
-    CollisionClearFakeFaces();
-}
-#endif
-
-
-/* SF1 unit: main_a_retail part 16 of 278 */
-/* CollisionClearFakeFaces: retail 0x80087E64, 16 bytes; prototype 0x80086BE8 (SIPHON.MAP). */
-void CollisionClearFakeFaces(void)
-{
-    extern int32_t mCollisionFakeFacePool;
-    mCollisionFakeFacePool = 0;
-}
-
-
-/* SF1 unit: demo_map_matches part 113 of 270 */
-/* 0x80087E74: CollisionGobjAddFakeFace (prototype and demo SIPHON.MAP name CollisionGobjAddFakeFace (prototype 0x80086BF8, demo 0x8008ABCC); kept as CollisionGobjAddFakeFace because existing callers bind it under this name). Adds a fake collision face to a game object's face list: takes the next of the 30 mCollisionFakeFacePool faces, copies the polygon's vertices and normal, stores the flags byte, clears the face's bit halfword and sets its bit 15 (SfCobjBitSet), then links the face at the head of the object's anim face list. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
-#ifdef SF_PS1_MATCHING
-void CollisionGobjAddFakeFace(uint8_t *gobjPtr, uint8_t *polyPtr, uint8_t flags)
-{
-    typedef struct { int16_t x; int16_t y; int16_t z; } FakeVertex;
-    typedef struct {
-        int32_t count;
-        uint8_t *flags;
-        int16_t *normalPtr;
-        int16_t normal[3];
-        uint16_t bits;
-        FakeVertex *verts[4];
-    } FakeCollisionFace;
-    typedef struct FakeFace {
-        struct FakeFace *prev;
-        struct FakeFace *next;
-        FakeCollisionFace face;
-    } FakeFace;
-    typedef struct { int32_t count; FakeFace faces[30]; } FakeFacePool;
-    typedef struct { int32_t count; SfGteVector v[4]; int32_t nx; int32_t ny; int32_t nz; } FriendlyPoly;
-    extern FakeFacePool sfFakeFacePool __asm__("mCollisionFakeFacePool");
-    FriendlyPoly *poly = (FriendlyPoly *)polyPtr;
-    FakeFace *f;
-    FakeCollisionFace *face;
-    uint8_t *anim;
-    int32_t i;
-
-    if (sfFakeFacePool.count < 30) {
-        f = &sfFakeFacePool.faces[sfFakeFacePool.count];
-        face = &f->face;
-        face->count = poly->count;
-        for (i = 0; i < poly->count; i++) {
-            face->verts[i]->x = poly->v[i].vx;
-            face->verts[i]->y = poly->v[i].vy;
-            face->verts[i]->z = poly->v[i].vz;
-        }
-        face->normal[0] = poly->nx;
-        face->normal[1] = poly->ny;
-        face->normal[2] = poly->nz;
-        face->normalPtr = face->normal;
-        *face->flags = flags;
-        f->face.bits = 0;
-        SfCobjBitSet(&f->face.bits, 15);
-        f->prev = NULL;
-        anim = *(uint8_t **)(gobjPtr + 8);
-        f->next = *(FakeFace **)(anim + 40);
-        anim = *(uint8_t **)(gobjPtr + 8);
-        *(FakeFace **)(anim + 40) = f;
-        if (f->next != NULL) {
-            f->next->prev = f;
-        }
-        sfFakeFacePool.count++;
-    }
-}
-#endif
-
-
-/* SF1 unit: collision_y */
-#include "sf/collision_face_y.h"
-
-void CollisionNegateYValues(SfYSource *source, uint8_t mode)
-{
-    SfYFaceList *node = source->model->first;
-    int32_t i, j;
-
-    if (mode == 1) {
-        int32_t count = SfNegatedYCount;
-
-        for (i = 0; i < count; ++i)
-            SfNegatedYValues[i]->y = (uint16_t)-SfNegatedYValues[i]->y;
-        SfNegatedYCount = 0;
-        while (node) {
-            node->value->y = (uint16_t)-node->value->y;
-            node = node->next;
-        }
-        return;
-    }
-
-    while (node) {
-        int32_t count = node->member_count;
-
-        for (i = 0; i < count; ++i) {
-            SfYValue *value = node->members[i];
-
-            for (j = 0; j < SfNegatedYCount; ++j) {
-                if (SfNegatedYValues[j] == value)
-                    break;
-            }
-            if (j >= SfNegatedYCount) {
-                int32_t slot = SfNegatedYCount;
-
-                if (slot >= 400)
-                    return;
-                SfNegatedYCount = slot + 1;
-                value->y = (uint16_t)-value->y;
-                SfNegatedYValues[slot] = value;
-            }
-        }
-        node->value->y = (uint16_t)-node->value->y;
-        node = node->next;
-    }
-}
-
-/* SF1 unit: demo_map_matches part 244 of 270 */
-#ifdef SF_PS1_MATCHING
-/* US retail 0x80088154: dispatches proximity and hit queries for a friendly object. */
-int32_t FriendlyGobjQueryHotBoxes(void *gobj)
-{
-    typedef struct {
-        int32_t x, y, z, w;
-    } SfHotboxPoint;
-    typedef struct {
-        union {
-            int32_t (*xz)(uint8_t **node, void *query, uint8_t *hit);
-            int32_t (*box)(void *node, void *query, uint8_t *hit);
-        } test;
-        uint8_t opaque04[4];
-        SfHotboxPoint point;
-        void *self;
-        int32_t radius;
-        uint8_t opaque20[108];
-    } SfHotboxQuery;
-    typedef struct {
-        int16_t sector;
-        int32_t type;
-        uint8_t flags;
-        SfHotboxQuery proximity, hit;
-    } SfHotboxRequest;
-    extern int16_t gGabeSector;
-    extern int32_t FriendlyGobjGetReferenceY(uint8_t *gobj, uint8_t use_move);
-    extern int32_t CobjHandleHotBoxXZ(uint8_t **node, void *query, uint8_t *hit);
-    extern int32_t CobjHandleHotBox(void *node, void *query, uint8_t *hit);
-    extern int32_t CobjLoop(SfHotboxRequest *request);
-    SfHotboxPoint point = **(SfHotboxPoint **)((uint8_t *)gobj + 12);
-    SfHotboxRequest request;
-
-    point.y = FriendlyGobjGetReferenceY(gobj, 1) + 105;
-    request.sector = gGabeSector;
-    request.type = 4;
-    request.flags = 0;
-    request.proximity.test.xz = CobjHandleHotBoxXZ;
-    request.proximity.point = point;
-    request.proximity.self = gobj;
-    request.proximity.radius = 9600;
-    request.hit.test.box = CobjHandleHotBox;
-    request.hit.point = point;
-    request.hit.self = gobj;
-    request.hit.radius = 2560;
-    CobjLoop(&request);
-    return 0;
-}
-#endif
-
-
-/* SF1 unit: egs_misc_b part 22 of 28 */
-int32_t sub_80088244(void *gobj)
-{
-    SF_SPAD_CALL1(GobjCollideLoop, gobj);
-    return 0;
-}
-
-
-/* SF1 unit: demo_map_matches part 83 of 270 */
-/* 0x80088290: FriendlyPointInPolygonXZ (authored name; counterpart unnamed in both MAPs). Point-in-convex-polygon test in the x/z plane: for each edge computes the edge normal and the point offset and returns 0 (clearing the inside flag) when the point lies outside; returns 1 otherwise. Reconstructed from the US retail executable. */
-#ifdef SF_PS1_MATCHING
-int32_t FriendlyPointInPolygonXZ(void *point, void *polygon, uint8_t *inside)
-{
-    typedef struct Poly {
-        int32_t count;
-        SfGteVector v[1];
-    } Poly;
-    SfGteVector n;
-    SfGteVector r;
-    int32_t d[2];
-    int32_t i;
-    int32_t j;
-
-    *inside = 1;
-    for (i = 0; i < ((Poly *)polygon)->count; i++) {
-        if (i + 1 == ((Poly *)polygon)->count)
-            j = 0;
-        else
-            j = i + 1;
-        n.vx = ((Poly *)polygon)->v[i].vz - ((Poly *)polygon)->v[j].vz;
-        n.vz = ((Poly *)polygon)->v[j].vx - ((Poly *)polygon)->v[i].vx;
-        r.vx = ((SfGteVector *)point)->vx - ((Poly *)polygon)->v[i].vx;
-        r.vz = ((SfGteVector *)point)->vz - ((Poly *)polygon)->v[i].vz;
-        d[0] = r.vx * n.vx + r.vz * n.vz;
-        if (d[0] > 0) {
-            *inside = 0;
-            break;
-        }
-    }
-    return 1;
-}
-#endif
-
-
-/* SF1 unit: demo_map_matches part 168 of 270 */
-/* 0x8008836C: FriendlyGobjProbeFloor (prototype counterpart func_80087088 (friendly.c, static), unnamed in both MAPs). Friendly ground probe: from the object's position plus its ride box offset (lowered by the box height) walks the animation face list, skips faces whose normal Y is at most 0x800, keeps faces with a vertex at or below 64 units above the probe, tests the probe against each such polygon (FriendlyPointInPolygonXZ) and projects it onto the face along Y; the nearest hit no more than 63 units above becomes the floor (written to the move's floor Y and the out pointers). Returns 1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
-#ifdef SF_PS1_MATCHING
-int32_t FriendlyGobjProbeFloor(void *gobjArg, uint8_t *found, void **face, int32_t *floorY, int32_t *dist)
-{
-    typedef struct { int16_t x, y, z; } SfFgVert;
-    typedef struct { int32_t count; int32_t pad04; int16_t *normal; int32_t pad0C[2]; SfFgVert *verts[4]; } SfFgFace;
-    typedef struct SfFgFaceNode { int32_t pad00; struct SfFgFaceNode *next; SfFgFace face; } SfFgFaceNode;
-    typedef struct { int32_t count; SfGteVector v[4]; int32_t nx, ny, nz; int32_t pad50; } SfFgPoly;
-    typedef struct { uint8_t pad00[20]; int32_t height; uint8_t pad18[36]; int32_t ox, oy, oz; } SfFgBox;
-    typedef struct { uint8_t pad00[44]; SfFgBox *box; } SfFgRide;
-    typedef struct { SfGteVector pos; uint8_t pad10[252]; SfGteVector prev; uint8_t pad11C[16]; int32_t floorY; uint8_t pad130[112]; SfFgRide *ride; } SfFgMove;
-    typedef struct { uint8_t pad00[40]; SfFgFaceNode *faces; } SfFgAnim;
-    typedef struct { uint8_t pad00[8]; SfFgAnim *anim; SfFgMove *move; } SfFgGobj;
-    extern void FriendlyPointInPolygonXZ(SfGteVector *pos, SfFgPoly *poly, uint8_t *near);
-    extern void EGSGeometryINT_PointProjectOnFacePlaneAlongY(SfGteVector *pos, SfFgPoly *poly, uint8_t *hit, int32_t *y);
-#define gobj ((SfFgGobj *)gobjArg)
-    SfGteVector pos;
-    SfFgPoly poly;
-    uint8_t near;
-    uint8_t hit;
-    int32_t y;
-    SfFgFaceNode *f;
-    SfFgFace *cf;
-    int32_t top;
-    int32_t d;
-    int32_t i;
-    SfFgPoly *pp;
-
-    f = gobj->anim->faces;
-    pos = gobj->move->prev;
-    pos.vy -= 9;
-    pos = gobj->move->pos;
-    pos.vx += gobj->move->ride->box->ox;
-    pos.vy += gobj->move->ride->box->oy;
-    pos.vz += gobj->move->ride->box->oz;
-    pos.vy -= gobj->move->ride->box->height;
-    gobj->move->floorY = 0x80000001;
-    top = pos.vy + 0x40;
-    *found = 0;
-    *face = NULL;
-    *dist = 0x7FFFFFFF;
-    for (; f != NULL; f = f->next) {
-        cf = &f->face;
-        if (cf->normal[1] <= 0x800)
-            continue;
-        switch (cf->count) {
-        case 3:
-            near = 0;
-            if (!(top < cf->verts[0]->y && top < cf->verts[1]->y && top < cf->verts[2]->y))
-                near = 1;
-            break;
-        case 4:
-            near = 0;
-            if (!(top < cf->verts[0]->y && top < cf->verts[1]->y && top < cf->verts[2]->y &&
-                  top < cf->verts[3]->y))
-                near = 1;
-            break;
-        default:
-            near = 0;
-            for (i = 0; i < cf->count; i++) {
-                if (top >= cf->verts[i]->y) {
-                    near = 1;
-                    break;
-                }
-            }
-            break;
-        }
-        if (near) {
-            poly.count = cf->count;
-            for (i = 0; i < poly.count; i++) {
-                (&poly.v[i])->vx = cf->verts[i]->x;
-                (&poly.v[i])->vy = cf->verts[i]->y;
-                (&poly.v[i])->vz = cf->verts[i]->z;
-            }
-            pp = &poly;
-            FriendlyPointInPolygonXZ(&pos, pp, &near);
-            if (near) {
-                EGSGeometryINT_PointProjectOnFacePlaneAlongY(&pos, pp, &hit, &y);
-                d = pos.vy - y;
-                if (hit && d >= -0x3F && d < *dist) {
-                    gobj->move->floorY = y;
-                    *found = 1;
-                    *face = cf;
-                    *floorY = y;
-                    *dist = d;
-                }
-            }
-        }
-    }
-    return 1;
-#undef gobj
-}
-#endif
-
-
-/* SF1 unit: demo_map_matches part 174 of 270 */
-/* 0x80088770: FriendlyGobjSnapToFloor (prototype counterpart func_800874C0 (friendly.c, static), unnamed in both MAPs). Friendly ground snap: clears the snapped/airborne flag pair for ride kind 1 (or as flags 4 and 0x100000 dictate), probes the floor (FriendlyGobjProbeFloor), stores the found face on the ride, sets or clears bit 7 of the animation byte at +11 for face kind 3, copies the face point and normal into the movement and rebuilds the shadow projection matrix (sub_8009498C), then marks the object grounded when the face is within 64 units and flatter than 0xB50 (or flag 4 is set) for non-kind-1 rides outside flag 0x100000, and airborne when no face is within 64 units. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
-#ifdef SF_PS1_MATCHING
-void FriendlyGobjSnapToFloor(void *gobjArg)
-{
-    typedef struct { int32_t kind; uint8_t pad04[4]; int16_t *normal; uint8_t pad0C[2]; int16_t slope; uint8_t pad10[4]; int16_t *point; } SfFgFace;
-    typedef struct { int32_t kind; uint8_t pad04[56]; SfFgFace *ground; } SfFgRide;
-    typedef struct { uint8_t pad00[308]; uint8_t shadowOk; uint8_t pad135[3]; uint8_t shadowMatrix[32]; } SfFgEdge;
-    typedef struct { uint8_t pad00[320]; SfGteVector groundPoint; SfGteVector groundNormal; uint8_t pad160[52]; uint32_t flags; SfFgEdge *edge; uint8_t pad19C[4]; SfFgRide *ride; } SfFgMove;
-    typedef struct { uint8_t pad00[11]; uint8_t flagB; } SfFgAnim;
-    typedef struct { uint8_t pad00[8]; SfFgAnim *anim; SfFgMove *move; } SfFgObj;
-    extern int32_t SfFgProbe(void *gobj, uint8_t *found, SfFgFace **face, int32_t *floorY, int32_t *dist) __asm__("FriendlyGobjProbeFloor");
-    extern uint8_t SfFgShadowMatrix(SfGteVector *normal, void *matrix) __asm__("sub_8009498C");
-#define gobj ((SfFgObj *)gobjArg)
-    uint8_t found;
-    SfFgFace *face;
-    int32_t floorY;
-    int32_t dist;
-
-    if (gobj == 0 || gobj->move == 0 || gobj->move->ride == 0) {
-        return;
-    }
-    if (gobj->move->ride->kind == 1) {
-        gobj->move->flags &= ~0x100;
-        gobj->move->flags &= ~0x80000;
-    } else {
-        if (gobj->move->flags & 4) {
-            gobj->move->flags &= ~0x100;
-        }
-        if (gobj->move->flags & 0x100000) {
-            gobj->move->flags &= ~0x80000;
-        }
-    }
-    SfFgProbe(gobj, &found, &face, &floorY, &dist);
-    gobj->move->ride->ground = face;
-    if (face != 0 && face->kind == 3) {
-        gobj->anim->flagB |= 0x80;
-    } else {
-        gobj->anim->flagB &= 0x7F;
-    }
-    if (face != 0) {
-        SfGteVector point;
-        SfGteVector normal;
-        SfFgMove *move;
-
-        point.vx = face->point[0];
-        point.vy = face->point[1];
-        point.vz = face->point[2];
-        normal.vx = face->normal[0];
-        normal.vy = face->normal[1];
-        normal.vz = face->normal[2];
-        move = gobj->move;
-        move->groundPoint = point;
-        move->groundNormal = normal;
-        gobj->move->edge->shadowOk = SfFgShadowMatrix(&normal, gobj->move->edge->shadowMatrix);
-    } else {
-        gobj->move->edge->shadowOk = 0;
-    }
-    if (((found && dist <= 0x40 && face->slope < 0xB50) || (gobj->move->flags & 4)) &&
-        gobj->move->ride->kind != 1 && !(gobj->move->flags & 0x100000)) {
-        gobj->move->flags &= ~0x100;
-        gobj->move->flags |= 0x80000;
-    } else if (!found || dist > 0x40) {
-        if (gobj->move->ride->kind != 1 && !(gobj->move->flags & 4)) {
-            gobj->move->flags |= 0x100;
-            gobj->move->flags &= ~0x80000;
-        }
-    }
-#undef gobj
-}
-#endif
-
-
-/* SF1 unit: demo_map_matches part 157 of 270 */
-/* 0x80088ACC: FriendlyGobjGetReferenceY (prototype SIPHON.MAP name (friendly.c), at the aligned position). Friendly reference height: for an object in CAS state 8 returns the negated Y of the ridden target bone (bone 8 or 2, when riding type 1 with the 0x400000 model flag) or of bone 8, less 212; otherwise returns the movement floor Y, or the stored reference Y less 9 (or the position Y less 105) when the object is jumping, climbing, off the floor by more than 64 or riding. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
-#ifdef SF_PS1_MATCHING
-int32_t FriendlyGobjGetReferenceY(uint8_t *gobj, uint8_t useMove)
-{
-    typedef struct SfFrFrame { uint8_t pad00[20]; int32_t t[3]; } SfFrFrame;
-    typedef struct SfFrModel { uint8_t pad00[40]; uint32_t flags; } SfFrModel;
-    typedef struct SfFrAnim {
-        uint8_t pad00[8];
-        uint8_t flags;
-        uint8_t pad09[7];
-        SfFrModel *model;
-        uint8_t pad14[4];
-        SfFrFrame **frames;
-    } SfFrAnim;
-    typedef struct SfFrTarget { uint8_t pad00[60]; int32_t bone; } SfFrTarget;
-    typedef struct SfFrRide { int32_t type; uint8_t pad04[4]; SfFrTarget *target; } SfFrRide;
-    typedef struct SfFrMove {
-        SfGteVector pos;
-        uint8_t pad10[252];
-        SfGteVector ref;
-        uint8_t pad11c[16];
-        int32_t floorY;
-        uint8_t pad130[100];
-        uint32_t flags;
-        uint8_t pad198[8];
-        SfFrRide *ride;
-    } SfFrMove;
-    typedef struct SfFrCas { uint32_t flags; uint8_t pad04[4]; uint8_t active; } SfFrCas;
-    typedef struct SfFrGobj {
-        uint8_t pad00[8];
-        SfFrAnim *anim;
-        SfFrMove *move;
-        SfFrCas *cas;
-        uint8_t pad14[14];
-        uint8_t npcState;
-    } SfFrGobj;
-#define SF_G ((SfFrGobj *)gobj)
-    SfGteVector a;
-    SfGteVector b;
-    SfGteVector c;
-    SfFrRide *ride;
-    SfFrAnim *anim;
-    int32_t floorY;
-
-    ride = 0;
-    if (SF_G != 0 && SF_G->move != 0) {
-        if (SF_G->move->ride != 0) {
-            ride = SF_G->move->ride;
-        }
-    }
-    if (SF_G->cas->active == 8) {
-        if ((uint8_t)(SF_G->npcState - 1) < 2 && ((anim = SF_G->anim)->model->flags & 0x400000) &&
-            !(anim->flags & 0x10) && SF_G->move != 0 && ride != 0 && ride->type == 1 &&
-            ride->target != 0 && (ride->target->bone == 8 || ride->target->bone == 2)) {
-            a.vx = anim->frames[ride->target->bone]->t[0];
-            a.vy = SF_G->anim->frames[ride->target->bone]->t[1];
-            a.vz = SF_G->anim->frames[ride->target->bone]->t[2];
-            a.vy = -a.vy;
-            return a.vy - 212;
-        }
-        b.vx = SF_G->anim->frames[8]->t[0];
-        b.vy = SF_G->anim->frames[8]->t[1];
-        b.vz = SF_G->anim->frames[8]->t[2];
-        b.vy = -b.vy;
-        c.vx = SF_G->anim->frames[8]->t[0];
-        c.vy = SF_G->anim->frames[8]->t[1];
-        c.vz = SF_G->anim->frames[8]->t[2];
-        c.vy = -c.vy;
-        if (b.vy < c.vy) {
-            return c.vy - 212;
-        }
-        return b.vy - 212;
-    }
-    floorY = SF_G->move->floorY;
-    a = SF_G->move->ref;
-    a.vy -= 9;
-    if ((SF_G->cas->flags & 0x9000) || SF_G->cas->active == 4 || SF_G->cas->active == 10 ||
-        (SF_G->cas->flags & 0x800000) || (SF_G->move->flags & 0x100) ||
-        floorY == (int32_t)0x80000001 || a.vy - floorY > 64 || (ride != 0 && ride->type == 1)) {
-        if (useMove) {
-            return a.vy;
-        }
-        b = SF_G->move->pos;
-        return b.vy - 105;
-    }
-    return floorY;
-#undef SF_G
-}
-#endif
-
-
-/* SF1 unit: claude_main_r3 part 22 of 35 */
-/* 0x80088E58: sub_80088E58 (retail inventory name). Adds an item to a 16-entry depth list when its span relative to the list base is in view (near edge below 33, far edge at least -48 or forced) and stores its rounded midpoint depth. Match-main round 3, reconstructed from the US retail executable. */
-void sub_80088E58(int32_t unused, uint8_t *list, uint8_t *item, uint8_t force)
-{
-    typedef struct SfSpItem {
-        uint8_t pad00[4];
-        int32_t a;
-        uint8_t pad08[12];
-        int32_t b;
-        uint8_t pad18[40];
-        int32_t depth;
-    } SfSpItem;
-    typedef struct SfSpList {
-        uint8_t pad00[36];
-        int32_t count;
-        SfSpItem *items[139];
-        int32_t base;
-    } SfSpList;
-    SfSpList *l = (SfSpList *)list;
-    SfSpItem *it = (SfSpItem *)item;
-    int32_t base = l->base;
-    int32_t sum = it->a + it->b;
-    int32_t depth = (sum >= 0 ? sum >> 1 : -(-sum >> 1)) - base;
-    int32_t lo;
-    int32_t hi;
-    int32_t n;
-
-    (void)unused;
-    if (it->a < it->b) {
-        lo = it->a - base;
-        hi = it->b - base;
-    } else {
-        lo = it->b - base;
-        hi = it->a - base;
-    }
-    if (lo < 33 && (hi >= -48 || force)) {
-        n = l->count;
-        if (n < 16) {
-            l->count = n + 1;
-            l->items[n] = it;
-            it->depth = depth;
-        }
-    }
-}
-
-
-/* SF1 unit: claude_mainb_r14_forced */
-/* Claude SF1 matcher B round 14 (2026-12-13): FORCED MAIN matches (forced_match rows; every steering construct is marked FORCED).
-   Reconstructed from US retail SCUS_942.40. */
-#include "sf/recovered.h"
-
-/* 0x80088EFC: FriendlyApproxDistance3D (retail-only, no prototype MAP name). Fast 3D distance estimate between two int32 vectors: per-axis deltas (kept in a stack record) and their absolute values, the largest absolute component plus a quarter of the other two. FORCED (asm_barrier, 2 constructs): two empty asm statements after the delta.x and delta.y stores keep retail's store-before-abs order (the abs is gcc's single-insn bgez/move/negu template). Natural form 32/46 words; either barrier alone 37/46 / 36/46. The UnfilteredSyphon reconstruction writes the same abs block as inline asm (gamecam.c shake). PS1-only. */
-#ifdef SF_PS1_MATCHING
-int32_t FriendlyApproxDistance3D(const int32_t *left, const int32_t *right)
-{
-    typedef struct {
-        int32_t x, y, z;
-    } SfDistanceVector;
-    SfDistanceVector delta;
-    SfDistanceVector distance;
-    int32_t largest;
-    extern int32_t abs(int32_t value);
-
-    /* FORCED: asm_barrier - the two empty asm statements pin each delta store ahead of its abs (retail stores delta.x/delta.y
-     * before the next loads); without them sched moves the stores after the abs template. Natural form (same statements, no
-     * barriers): 32/46 words; with only the first barrier 37/46, only the second 36/46. */
-    delta.x = left[0] - right[0];
-    __asm__("");
-    distance.x = abs(delta.x);
-    delta.y = left[1] - right[1];
-    __asm__("");
-    distance.y = abs(delta.y);
-    distance.z = abs(delta.z = left[2] - right[2]);
-
-    if (distance.x < distance.y) {
-        largest = distance.x;
-        distance.x = distance.y;
-        distance.y = largest;
-    }
-    if (distance.x < distance.z) {
-        largest = distance.x;
-        distance.x = distance.z;
-        distance.z = largest;
-    }
-    return distance.x + ((distance.y + distance.z) >> 2);
-}
-#endif
-
-/* SF1 unit: demo_map_matches part 242 of 270 */
-#ifdef SF_PS1_MATCHING
-/* US retail 0x80088FB4: joins nearby friendly-edge rows with aligned normals. */
-#ifdef SF_PS1_MATCHING
-void FriendlyLinkConnectedEdges(void *context)
-{
-    typedef struct Row {
-        SfTransformVector4 end[2];
-        uint8_t reserved20[16];
-        SfTransformVector4 facing;
-        uint8_t reserved40[12];
-        int32_t group;
-        struct Row *root, *next;
-    } Row;
-    typedef struct {
-        uint8_t reserved00[640];
-        Row rows[32];
-        int32_t rowsUsed;
-    } EdgeState;
-    extern int32_t approxDistance(const SfTransformVector4 *, const SfTransformVector4 *) __asm__("FriendlyApproxDistance3D");
-    extern void exactDistance(const SfTransformVector4 *, const SfTransformVector4 *, int32_t *)
-        __asm__("EGSGeometryINT_GetDistancePointToPoint");
-    EdgeState *state = context;
-    Row *rows = state->rows;
-    int32_t count = state->rowsUsed;
-    int32_t i, j;
-
-#define SF_EDGE_NEAR(a, b) ((uint32_t)(a) - (uint32_t)(b) + 8u < 17u)
-#define SF_EDGE_SAME(a, b) (SF_EDGE_NEAR((a).x, (b).x) && \
-                            SF_EDGE_NEAR((a).y, (b).y) && \
-                            SF_EDGE_NEAR((a).z, (b).z))
-    for (i = 0; i < count; ++i) {
-        rows[i].root = &rows[i];
-        rows[i].next = 0;
-    }
-    for (i = 0; i < count; ++i) {
-        Row *left = &rows[i];
-        for (j = i + 1; j < count; ++j) {
-            Row *right = &rows[j];
-            int32_t measures[4];
-            uint8_t connects;
-            if (left->root == right->root || left->group != right->group)
-                continue;
-            if (SF_EDGE_SAME(left->end[0], right->end[0]) ||
-                SF_EDGE_SAME(left->end[0], right->end[1]) ||
-                SF_EDGE_SAME(left->end[1], right->end[0]) ||
-                SF_EDGE_SAME(left->end[1], right->end[1])) {
-                connects = 1;
-            } else {
-                measures[0] = approxDistance(&right->end[0], &right->end[1]);
-                measures[1] = approxDistance(&left->end[0], &right->end[0]);
-                measures[2] = approxDistance(&left->end[0], &right->end[1]);
-                connects = 0;
-                if (measures[1] + measures[2] > measures[0] + 40) {
-                    measures[1] = approxDistance(&left->end[1], &right->end[0]);
-                    measures[2] = approxDistance(&left->end[1], &right->end[1]);
-                }
-                if (measures[1] + measures[2] <= measures[0] + 40)
-                    connects = 1;
-                if (!connects)
-                    continue;
-
-                connects = 0;
-                exactDistance(&right->end[0], &right->end[1], &measures[0]);
-                exactDistance(&left->end[0], &right->end[0], &measures[1]);
-                exactDistance(&left->end[0], &right->end[1], &measures[2]);
-                if (measures[1] + measures[2] > measures[0] + 8) {
-                    exactDistance(&left->end[1], &right->end[0], &measures[1]);
-                    exactDistance(&left->end[1], &right->end[1], &measures[2]);
-                }
-                if (measures[1] + measures[2] <= measures[0] + 8)
-                    connects = 1;
-            }
-            if (connects) {
-                int32_t x = EGSMathFIXMul(left->facing.x, right->facing.x);
-                int32_t y = EGSMathFIXMul(left->facing.y, right->facing.y);
-                int32_t z = EGSMathFIXMul(left->facing.z, right->facing.z);
-                measures[3] = x + y + z;
-                connects = measures[3] >= 3974;
-                if (connects) {
-                    Row *tail = left->root;
-                    Row *row;
-                    while (tail->next)
-                        tail = tail->next;
-                    tail->next = right->root;
-                    for (row = right->root; row; row = row->next)
-                        row->root = left->root;
-                }
-            }
-        }
-    }
-#undef SF_EDGE_SAME
-#undef SF_EDGE_NEAR
-}
-#endif
-#endif
-
-#ifdef SF_PS1_MATCHING
-#ifdef SF_PS1_MATCHING
-/* US retail 0x8008AD30: initializes the friendly-edge cache and runs the requested group once. */
-void FriendlyGobjPrepareEdgeGroup(void *object, int32_t edge)
-{
-    typedef struct ShortExtent {
-        uint8_t pad_00[4];
-        int16_t x;
-        uint8_t pad_06[4];
-        int16_t y;
-        uint8_t pad_0c[4];
-        int16_t z;
-    } ShortExtent;
-    typedef struct ModelPoint {
-        uint8_t pad_00[20];
-        SfTransformVector4 position;
-    } ModelPoint;
-    typedef struct Pose {
-        uint8_t pad_00[8];
-        const ModelPoint *secondary;
-        uint8_t pad_0c[20];
-        const ModelPoint *primary;
-    } Pose;
-    typedef struct RenderInfo {
-        uint8_t pad_00[12];
-        const ShortExtent *extent;
-        uint8_t pad_10[8];
-        const Pose *pose;
-    } RenderInfo;
-    typedef struct Motion {
-        SfTransformVector4 position;
-        uint8_t pad_10[80];
-        SfTransformVector4 offset, velocity;
-    } Motion;
-    typedef struct Actor {
-        uint8_t pad_00[8];
-        const RenderInfo *render;
-        const Motion *motion;
-    } Actor;
-    typedef struct Slot {
-        uint8_t pad_00[32];
-        uint8_t ready;
-        uint8_t pad_21[3];
-        int32_t count;
-        uint8_t pad_28[68];
-    } Slot;
-    typedef struct FoundFace { uint8_t bytes[88]; } FoundFace;
-    typedef struct Scratch {
-        Slot slots[5];
-        uint8_t collected;
-        uint8_t pad_21d[3];
-        SfTransformVector4 origin, extent, travel, reference, primary, secondary;
-        FoundFace faces[32];
-        int32_t face_count;
-    } Scratch;
-    extern Scratch sf_edge_scratch __asm__("SfFriendlyEdges_8010D038");
-    extern int32_t FriendlyGobjGetReferenceY(uint8_t *, uint8_t);
-    extern void FriendlyLinkConnectedEdges(void *);
-    extern void FriendlyClassifyEdgeFace(void *, void *, void *);
-    extern void sf_edge_case_3(Actor *, Scratch *) __asm__("sub_8008A31C");
-    extern void sf_edge_case_4(Actor *, Scratch *) __asm__("nullsub_9");
-    extern void sf_edge_case_5(Actor *, Scratch *) __asm__("sub_8008A3BC");
-    extern void sf_edge_case_6(Actor *, Scratch *) __asm__("sub_8008A3DC");
-    extern void sf_edge_case_7(Actor *, Scratch *) __asm__("sub_8008A3FC");
-    Scratch *scratch = &sf_edge_scratch;
-#define SF_EDGE_ACTOR ((Actor *)object)
-
-    if (!scratch->collected) {
-        int32_t i;
-        scratch->collected = 1;
-        scratch->origin = SF_EDGE_ACTOR->motion->position;
-        scratch->primary.x = SF_EDGE_ACTOR->render->pose->primary->position.x;
-        scratch->primary.y = SF_EDGE_ACTOR->render->pose->primary->position.y;
-        scratch->primary.z = SF_EDGE_ACTOR->render->pose->primary->position.z;
-        scratch->primary.y = -scratch->primary.y;
-        scratch->secondary.x = SF_EDGE_ACTOR->render->pose->secondary->position.x;
-        scratch->secondary.y = SF_EDGE_ACTOR->render->pose->secondary->position.y;
-        scratch->secondary.z = SF_EDGE_ACTOR->render->pose->secondary->position.z;
-        scratch->secondary.y = -scratch->secondary.y;
-        scratch->reference = scratch->origin;
-        scratch->reference.y = FriendlyGobjGetReferenceY((uint8_t *)object, 0);
-        scratch->extent.x = SF_EDGE_ACTOR->render->extent->x;
-        scratch->extent.y = SF_EDGE_ACTOR->render->extent->y;
-        scratch->extent.z = SF_EDGE_ACTOR->render->extent->z;
-        scratch->extent.y = -scratch->extent.y;
-        scratch->travel.x = SF_EDGE_ACTOR->motion->offset.x + SF_EDGE_ACTOR->motion->velocity.x;
-        scratch->travel.y = SF_EDGE_ACTOR->motion->offset.y + SF_EDGE_ACTOR->motion->velocity.y;
-        scratch->travel.z = SF_EDGE_ACTOR->motion->offset.z + SF_EDGE_ACTOR->motion->velocity.z;
-#define SF_TRUNCATE_TRAVEL(n) ((n) >= 0 ? (n) >> 12 : -(-(n) >> 12))
-        scratch->travel.x = SF_TRUNCATE_TRAVEL(scratch->travel.x);
-        scratch->travel.y = SF_TRUNCATE_TRAVEL(scratch->travel.y);
-        scratch->travel.z = SF_TRUNCATE_TRAVEL(scratch->travel.z);
-#undef SF_TRUNCATE_TRAVEL
-        FriendlyLinkConnectedEdges(scratch);
-        scratch->slots[0].ready = 0;
-        scratch->slots[1].ready = 0;
-        scratch->slots[2].ready = 0;
-        scratch->slots[3].ready = 0;
-        scratch->slots[4].ready = 0;
-        scratch->slots[0].count = 0;
-        scratch->slots[1].count = 0;
-        scratch->slots[2].count = 0;
-        scratch->slots[3].count = 0;
-        scratch->slots[4].count = 0;
-        for (i = 0; i < scratch->face_count; ++i)
-            FriendlyClassifyEdgeFace(object, scratch, &scratch->faces[i]);
-    }
-
-    switch (edge) {
-    case 3:
-        if (!scratch->slots[0].ready) {
-            scratch->slots[0].ready = 1;
-            sf_edge_case_3(object, scratch);
-        }
-        break;
-    case 4:
-        if (!scratch->slots[1].ready) {
-            scratch->slots[1].ready = 1;
-            sf_edge_case_4(object, scratch);
-        }
-        break;
-    case 5:
-        if (!scratch->slots[2].ready) {
-            scratch->slots[2].ready = 1;
-            sf_edge_case_5(object, scratch);
-        }
-        break;
-    case 6:
-        if (!scratch->slots[3].ready) {
-            scratch->slots[3].ready = 1;
-            sf_edge_case_6(object, scratch);
-        }
-        break;
-    case 7:
-        if (!scratch->slots[4].ready) {
-            scratch->slots[4].ready = 1;
-            sf_edge_case_7(object, scratch);
-        }
-        break;
-    }
-#undef SF_EDGE_ACTOR
-}
-#endif
-#endif
-
-
-/* SF1 unit: demo_map_matches part 135 of 270 */
-/* 0x80089440: FriendlyClassifyEdgeFace (authored name; the prototype counterpart func_80087C28 (friendly.c) is unnamed in the prototype SIPHON.MAP). Classifies a found collision face by its height span relative to the reference Y and the vertical velocity, adding it to one of five 16-entry face groups and recording its mid height; returns when the target group is full. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
-#ifdef SF_PS1_MATCHING
-void FriendlyClassifyEdgeFace(void *context, void *collect, void *found)
-{
-    typedef struct SfFcFace { int32_t unknown_00; int32_t y0; uint8_t unknown_08[12]; int32_t y1; uint8_t unknown_18[40]; int32_t mid; uint8_t unknown_44[8]; uint32_t kind; } SfFcFace;
-    typedef struct SfFcGroup { int32_t count; SfFcFace *faces[16]; uint8_t unknown_44[40]; } SfFcGroup;
-    typedef struct SfFcCollect { uint8_t unknown_000[36]; SfFcGroup groups[5]; uint8_t unknown_240[4]; int32_t vy; uint8_t unknown_248[12]; int32_t refY; } SfFcCollect;
-    SfFcCollect *c = collect;
-    SfFcFace *face = found;
-    int32_t ref;
-    int32_t mid;
-    int32_t sum;
-    int32_t lo;
-    int32_t hi;
-
-    ref = c->refY;
-    sum = face->y0 + face->y1;
-    if (sum >= 0) {
-        mid = (sum >> 1) - ref;
-    } else {
-        mid = -(-sum >> 1) - ref;
-    }
-    if (face->y0 < face->y1) {
-        lo = face->y0 - ref;
-        hi = face->y1 - ref;
-    } else {
-        lo = face->y1 - ref;
-        hi = face->y0 - ref;
-    }
-    if (face->kind >= 3 && ((c->vy >= 0 && hi >= 200 && lo <= c->vy + 224) || (hi >= c->vy + 200 && lo <= 224))) {
-        if (c->groups[3].count >= 16) {
-            return;
-        }
-        c->groups[3].faces[c->groups[3].count++] = face;
-        face->mid = mid;
-    } else if (face->kind >= 2 && lo < 80) {
-        if (lo <= 32 && hi >= -48) {
-            if (c->groups[0].count >= 16) {
-                return;
-            }
-            c->groups[0].faces[c->groups[0].count++] = face;
-            face->mid = mid;
-        }
-        if (c->groups[1].count >= 16) {
-            return;
-        }
-        c->groups[1].faces[c->groups[1].count++] = face;
-        face->mid = mid;
-    } else if (face->kind >= 2 && hi >= 80 && lo <= 200) {
-        if (c->groups[2].count >= 16) {
-            return;
-        }
-        c->groups[2].faces[c->groups[2].count++] = face;
-        face->mid = mid;
-    } else if (face->kind >= 3 && hi >= 224 && lo <= 416) {
-        if (c->groups[4].count >= 16) {
-            return;
-        }
-        c->groups[4].faces[c->groups[4].count++] = face;
-        face->mid = mid;
-    }
-}
-#endif
-
-
-/* SF1 unit: egs_ports_b part 1 of 10 */
-#include "sf/recovered.h"
-#ifdef _MSC_VER
-#pragma warning(disable: 4244) /* int32_t to int16_t stores mirror the original narrowing */
-#endif
-
-/* Retail MAIN engine routines shared with Syphon Filter 2/3 (main-b batch 8).
- * Bodies ported from the byte-exact SF2/SF3 reconstructions and re-verified
- * against SF1 retail. Function names come from the prototype SIPHON.MAP;
- * iFriendlySolveForYOn2dLine and iEGSFrameUpdateHierarchyAbove are static in
- * the SF1 map and carry the SF2/SF3 SYPHON.MAP names. */
-
-int32_t iFriendlySolveForYOn2dLine(int32_t x1, int32_t y1, int32_t dx, int32_t dy, int32_t x)
-{
-    int32_t delta = x - x1;
-
-    if (dx != 0) {
-        return y1 + dy * delta / dx;
-    }
-    return 0;
-}
-
-
-/* SF1 unit: claude_mainb_r16 part 2 of 2 */
-/* 0x8008A41C: retail form of the prototype friendly.c edge collector func_80088EE4; no MAP name.
- * sub_8008B410 forwards the object through the scratchpad stack switch. Snapshot its movement,
- * collect up to 32 distinct oriented edges, and classify five 0x6C-byte face groups.
- * Retail also clears the move flags and derives solidity from the object type and flags. */
-#ifdef SF_PS1_MATCHING
-void FriendlyGobjCollectEdges(void *gobjv)
-{
-    typedef struct EmVertex {
-        int16_t x, y, z, pad;
-    } EmVertex;
-    typedef struct EmFace {
-        int32_t count;
-        uint8_t *flags;
-        int16_t *normalPtr;
-        int16_t normal[3];
-        int16_t pad;
-        EmVertex *verts[4];
-    } EmFace;
-    typedef struct EmFakeFace {
-        struct EmFakeFace *prev;
-        struct EmFakeFace *next;
-        EmFace face;
-    } EmFakeFace;
-    typedef struct EmFound {
-        SfGteVector p0;
-        SfGteVector p1;
-        SfGteVector delta;
-        SfGteVector normal;
-        int32_t midY;
-        int32_t facing;
-        uint8_t left, right, pad4A[2];
-        uint32_t kind;
-        uint8_t pad50[8];
-    } EmFound;
-    typedef struct EmGroup {
-        int32_t flagBit;
-        int32_t leftBit;
-        int32_t rightBit;
-        int32_t facingMin, facingMax, distMin, distMax;
-        int32_t unk1C, unk20;
-        int32_t count;
-        EmFound *faces[16];
-        EmFound *best;
-    } EmGroup;
-    typedef struct EmCollect {
-        EmGroup groups[5];
-        uint8_t unk21C;
-        uint8_t pad21D[3];
-        SfGteVector pos;
-        int32_t dir[3];
-        uint8_t pad23C[4];
-        int32_t vel[3];
-        uint8_t pad24C[4];
-        SfGteVector ref;
-        SfGteVector head;
-        SfGteVector chest;
-        EmFound found[32];
-        int32_t foundCount;
-    } EmCollect;
-    typedef struct EmAnim {
-        uint8_t pad00[12];
-        SfGteMatrix *frame;
-        uint8_t pad10[8];
-        SfGteMatrix **frames;
-        uint8_t pad1C[12];
-        EmFakeFace *faceList;
-    } EmAnim;
-    typedef struct EmMove {
-        SfGteVector pos;
-        uint8_t pad010[0x50];
-        SfGteVector unk60;
-        SfGteVector unk70;
-        uint8_t pad080[0x114];
-        uint32_t flags194;
-    } EmMove;
-    typedef struct EmType {
-        uint32_t flags;
-        uint8_t pad04[4];
-        uint8_t kind;
-    } EmType;
-    typedef struct EmGobj {
-        uint8_t pad00[8];
-        EmAnim *anim;
-        EmMove *move;
-        EmType *type;
-    } EmGobj;
-    extern EmCollect SfFriendlyEdges_8010D038;
-    extern int32_t FriendlyGobjGetReferenceY(EmGobj *gobj, uint8_t useMove);
-    extern void sub_80088E58(EmGobj *gobj, EmCollect *c, EmFound *found, uint8_t flag);
-    extern void FriendlyGobjAddEdgeWalls(EmGobj *gobj, EmCollect *c, uint8_t flag);
-#define EM_CLEAR(bit)                                \
-    if (bit) {                                       \
-        gobj->move->flags194 &= ~(1 << (bit));       \
-    }
-#define EM_WHOLE(v) ((v) >= 0 ? (v) >> 12 : -(-(v) >> 12))
-    EmGobj *gobj = gobjv;
-    EmCollect *c = &SfFriendlyEdges_8010D038;
-    EmFakeFace *f;
-    EmFace *cf;
-    EmFound *found;
-    EmVertex **verts;
-    SfGteVector normal;
-    SfGteVector v;
-    uint8_t *edgeFlags;
-    uint8_t flags;
-    uint8_t solid;
-    int32_t n, i, j, k;
-
-    c->unk21C = 0;
-    c->foundCount = 0;
-    EM_CLEAR(c->groups[0].flagBit);
-    EM_CLEAR(c->groups[0].rightBit);
-    EM_CLEAR(c->groups[0].leftBit);
-    EM_CLEAR(c->groups[1].flagBit);
-    EM_CLEAR(c->groups[1].rightBit);
-    EM_CLEAR(c->groups[1].leftBit);
-    EM_CLEAR(c->groups[2].flagBit);
-    EM_CLEAR(c->groups[2].rightBit);
-    EM_CLEAR(c->groups[2].leftBit);
-    EM_CLEAR(c->groups[3].flagBit);
-    EM_CLEAR(c->groups[3].rightBit);
-    EM_CLEAR(c->groups[3].leftBit);
-    EM_CLEAR(c->groups[4].flagBit);
-    EM_CLEAR(c->groups[4].rightBit);
-    EM_CLEAR(c->groups[4].leftBit);
-    c->pos = gobj->move->pos;
-    c->head.vx = gobj->anim->frames[8]->t[0];
-    c->head.vy = gobj->anim->frames[8]->t[1];
-    c->head.vz = gobj->anim->frames[8]->t[2];
-    c->head.vy = -c->head.vy;
-    c->chest.vx = gobj->anim->frames[2]->t[0];
-    c->chest.vy = gobj->anim->frames[2]->t[1];
-    c->chest.vz = gobj->anim->frames[2]->t[2];
-    c->chest.vy = -c->chest.vy;
-    c->ref = c->pos;
-    c->ref.vy = FriendlyGobjGetReferenceY(gobj, 0);
-    c->dir[0] = gobj->anim->frame->m[0][2];
-    c->dir[1] = gobj->anim->frame->m[1][2];
-    c->dir[2] = gobj->anim->frame->m[2][2];
-    c->dir[1] = -c->dir[1];
-    c->vel[0] = gobj->move->unk60.vx + gobj->move->unk70.vx;
-    c->vel[1] = gobj->move->unk60.vy + gobj->move->unk70.vy;
-    c->vel[2] = gobj->move->unk60.vz + gobj->move->unk70.vz;
-    c->vel[0] = EM_WHOLE(c->vel[0]);
-    c->vel[1] = EM_WHOLE(c->vel[1]);
-    c->vel[2] = EM_WHOLE(c->vel[2]);
-    for (f = gobj->anim->faceList; f != NULL; f = f->next) {
-        flags = *f->face.flags;
-        cf = &f->face;
-        if (flags == 0) {
-            continue;
-        }
-        if (f->face.count == 4) {
-            edgeFlags = f->face.flags - 1;
-        } else {
-            edgeFlags = f->face.flags - 12;
-        }
-        if (*edgeFlags & 8) {
-            continue;
-        }
-        n = cf->count;
-        normal.vx = cf->normalPtr[0];
-        normal.vy = cf->normalPtr[1];
-        normal.vz = cf->normalPtr[2];
-        verts = cf->verts;
-        for (i = 0; i < n; i++) {
-            if (!((flags >> (i * 2)) & 3)) {
-                continue;
-            }
-            if (c->foundCount >= 32) {
-                return;
-            }
-            found = &c->found[c->foundCount];
-            k = i + 1;
-            if (k == n) {
-                k = 0;
-            }
-            if (normal.vy > 0x800) {
-                found->p0.vx = verts[i]->x;
-                found->p0.vy = verts[i]->y;
-                found->p0.vz = verts[i]->z;
-                found->p1.vx = verts[k]->x;
-                found->p1.vy = verts[k]->y;
-                found->p1.vz = verts[k]->z;
-            } else {
-                found->p0.vx = verts[k]->x;
-                found->p0.vy = verts[k]->y;
-                found->p0.vz = verts[k]->z;
-                found->p1.vx = verts[i]->x;
-                found->p1.vy = verts[i]->y;
-                found->p1.vz = verts[i]->z;
-            }
-            found->delta.vx = found->p1.vx - found->p0.vx;
-            found->delta.vy = found->p1.vy - found->p0.vy;
-            found->delta.vz = found->p1.vz - found->p0.vz;
-            for (j = 0; j < c->foundCount; j++) {
-                if (c->found[j].p0.vx == found->p0.vx && c->found[j].p0.vy == found->p0.vy &&
-                    c->found[j].p0.vz == found->p0.vz && c->found[j].p1.vx == found->p1.vx &&
-                    c->found[j].p1.vy == found->p1.vy && c->found[j].p1.vz == found->p1.vz) {
-                    break;
-                }
-            }
-            if (j < c->foundCount) {
-                continue;
-            }
-            v.vx = -found->delta.vz;
-            v.vy = 0;
-            v.vz = found->delta.vx;
-            GTEMath_VectorNormal((uint32_t)&v, (uint32_t)&found->normal);
-            found->kind = (flags >> (i * 2)) & 3;
-            c->foundCount++;
-        }
-    }
-    solid = 0;
-    if (gobj->type->kind == 4 || (gobj->type->flags & 0x1000) || gobj->type->kind == 10 ||
-        (gobj->type->flags & 0x8000) || gobj->type->kind == 12) {
-        solid = 1;
-    }
-    c->groups[0].count = 0;
-    for (i = 0; i < c->foundCount; i++) {
-        sub_80088E58(gobj, c, &c->found[i], solid);
-    }
-    FriendlyGobjAddEdgeWalls(gobj, c, solid);
-#undef EM_CLEAR
-#undef EM_WHOLE
-}
-#endif
-
-/* US 0x80089684, friendly edge selection (Claude ef6). All four wrappers
- * dispatch for side effects in FriendlyGobjPrepareEdgeGroup; no result is consumed.
- * FORCED: shaping_local. The per-item threshold update is dead, but removing
- * it adds a word. The dot helpers use addressable outputs, and the second
- * pass reuses its probe for the selected segment's endpoints. */
-#ifdef SF_PS1_MATCHING
-void FriendlyGobjSelectGroupEdge(SfEfGobj *gobj, SfEfCollect *c, SfEfGroup *g)
-{
-    typedef SfEfVec Vec;
-    typedef SfEfEdge Edge;
-    extern Vec SfFriendlyScratch_8010DDBC;
-    extern void CollisionGobjPlaneContactTest(void *gobj, int32_t probe, int32_t height, void *offset, void *pos, void *dir,
-                             uint8_t *left, uint8_t *right, void *push);
-    SfEfLine edge;
-    int32_t facing;
-    int32_t dist;
-    uint8_t hit;
-    uint8_t left, right;
-    int32_t index = 0;
-    Edge *best;
-    Edge *e;
-    Edge *it;
-    uint32_t pass;
-#define DROP()                                                                \
-    {                                                                         \
-        Edge *t = g->items[index];                                            \
-        g->items[index] = g->items[g->count - 1];                             \
-        g->items[g->count - 1] = t;                                           \
-        g->count--;                                                           \
-    }
-#define SOLVE(u, v, t) iFriendlySolveForYOn2dLine(best->a.u, best->a.v, best->dir.u, best->dir.v, t)
-
-    best = 0;
-    for (; index < g->count;) {
-        e = g->items[index];
-        sfEfDotWhole(&c->dir, &e->normal, &facing);
-        if (facing < g->dotMin || facing > g->dotMax) {
-            DROP();
-            continue;
-        }
-        e->dot = facing;
-        edge.start = e->a;
-        edge.dir = e->normal;
-        dist = sfEfPlaneDist(&c->pos, &edge.start, &edge.dir);
-        if (dist < g->distMin || dist > g->distMax) {
-            DROP();
-            continue;
-        }
-        index++;
-    }
-    {
-        SfEfLine probe;
-
-        for (pass = 0; !best && pass < 2; pass++) {
-            for (index = 0; index < g->count; index++) {
-                int32_t threshold = 0x7fffffff;
-
-                e = g->items[index];
-                edge.start = e->a;
-                edge.dir = e->dir;
-                if (!pass) {
-                    probe.start = c->pos;
-                    probe.dir = e->normal;
-                    sfEfSegment(&probe, &edge, &hit, 0);
-                } else {
-                    Vec offset;
-
-                    offset.x = e->normal.z;
-                    offset.y = 0;
-                    offset.z = -e->normal.x;
-                    offset.x = EGSMathFIXMul(offset.x, 40);
-                    offset.y = EGSMathFIXMul(offset.y, 40);
-                    offset.z = EGSMathFIXMul(offset.z, 40);
-                    probe.start.x = c->pos.x - offset.x;
-                    probe.start.y = c->pos.y - offset.y;
-                    probe.start.z = c->pos.z - offset.z;
-                    probe.dir = e->normal;
-                    sfEfSegment(&probe, &edge, &hit, 0);
-                    if (!hit) {
-                        probe.start.x = c->pos.x + offset.x;
-                        probe.start.y = c->pos.y + offset.y;
-                        probe.start.z = c->pos.z + offset.z;
-                        sfEfSegment(&probe, &edge, &hit, 0);
-                    }
-                }
-                if (hit && (!best || e->dot < threshold)) {
-                    best = e;
-                    threshold = e->dot;
-                }
-            }
-        }
-        gobj->move->flags194 &= ~(1 << g->flagBit);
-        gobj->move->flags194 &= ~(1 << g->leftBit);
-        gobj->move->flags194 &= ~(1 << g->rightBit);
-        g->best = best;
-        if (best) {
-            Vec size;
-            int32_t low, high;
-
-            size.x = abs(best->dir.x);
-            size.y = abs(best->dir.y);
-            size.z = abs(best->dir.z);
-            low = 0x7fffffff;
-            high = -0x7fffffff;
-            for (it = best->head; it; it = it->next) {
-                int32_t a, b;
-
-                if (size.x > size.z) {
-                    a = it->a.x;
-                    b = it->b.x;
-                } else {
-                    a = it->a.z;
-                    b = it->b.z;
-                }
-                if (a < low)
-                    low = a;
-                if (b < low)
-                    low = b;
-                if (a > high)
-                    high = a;
-                if (b > high)
-                    high = b;
-            }
-            if (size.x > size.z) {
-                if (best->dir.x < 0)
-                    sfEfSwap(&low, &high);
-                probe.start.x = low;
-                probe.start.y = SOLVE(x, y, low);
-                probe.start.z = SOLVE(x, z, low);
-                probe.dir.x = high;
-                probe.dir.y = SOLVE(x, y, high);
-                probe.dir.z = SOLVE(x, z, high);
-            } else {
-                if (best->dir.z < 0)
-                    sfEfSwap(&low, &high);
-                probe.start.x = SOLVE(z, x, low);
-                probe.start.y = SOLVE(z, y, low);
-                probe.start.z = low;
-                probe.dir.x = SOLVE(z, x, high);
-                probe.dir.y = SOLVE(z, y, high);
-                probe.dir.z = high;
-            }
-            best->a = probe.start;
-            best->b = probe.dir;
-            best->dir.x = probe.dir.x - probe.start.x;
-            best->dir.y = probe.dir.y - probe.start.y;
-            best->dir.z = probe.dir.z - probe.start.z;
-            gobj->move->flags194 |= 1 << g->flagBit;
-            CollisionGobjPlaneContactTest(gobj, g->probe, (gobj->type->flags & 2) ? 24 : 12, &SfFriendlyScratch_8010DDBC, &best->a, &best->dir,
-                         &left, &right, 0);
-            if (left) {
-                best->left = 0;
-            } else {
-                best->left = 1;
-                gobj->move->flags194 |= 1 << g->leftBit;
-            }
-            if (right) {
-                best->right = 0;
-            } else {
-                best->right = 1;
-                gobj->move->flags194 |= 1 << g->rightBit;
-            }
-        }
-    }
-#undef DROP
-#undef SOLVE
-}
-#endif
-
-/* SF1 unit: demo_map_matches part 214 of 270 */
-/* Retail 0x8008A0AC, 624 bytes. Builds four-vertex collision walls
- * from collected edges, offsetting each endpoint eight fixed-point units
- * along its normal. Retail selects a 384- or 64-unit wall height from the
- * third argument. Corresponds to prototype friendly.c's unnamed 0x80088BAC
- * helper, whose height is always 64. The collector's retail count and face
- * array are at +36/+40. The 84-byte polygon follows the prototype access
- * layout, including its unknown final word; no independent Data credit.
- * Original helper and local field names remain unknown.
- * Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27,
- * used with the author's permission) as orientation. */
-#ifdef SF_PS1_MATCHING
-void FriendlyGobjAddEdgeWalls(void *object, void *collector, uint8_t high)
-{
-    typedef struct SfEdgeFace { SfTransformVector4 a, b, unknown20, normal; } SfEdgeFace;
-    typedef struct SfEdgeCollector { uint8_t pad00[36]; int32_t count; SfEdgeFace *faces[16]; } SfEdgeCollector;
-    typedef struct SfEdgePolygon { int32_t count; SfTransformVector4 vertices[4]; int32_t nx, ny, nz, unknown50; } SfEdgePolygon;
-    extern uint8_t JoystickGobjShouldCollideWithEdges(void *object);
-    extern void CollisionGobjAddFakeFace(uint8_t *, uint8_t *, uint8_t);
-    SfEdgePolygon polygon;
-    SfTransformVector4 a, b, normal, offset;
-    SfEdgeFace **edges;
-    int32_t i, count;
-
-    if (JoystickGobjShouldCollideWithEdges(object)) {
-        count = ((SfEdgeCollector *)collector)->count;
-        polygon.count = 4;
-        edges = ((SfEdgeCollector *)collector)->faces;
-        for (i = 0; i < count; i++) {
-            a = edges[i]->a;
-            b = edges[i]->b;
-            normal = edges[i]->normal;
-            offset.x = EGSMathFIXMul(normal.x, 8);
-            offset.y = EGSMathFIXMul(normal.y, 8);
-            offset.z = EGSMathFIXMul(normal.z, 8);
-            a.x += offset.x;
-            a.y += offset.y;
-            a.z += offset.z;
-            b.x += offset.x;
-            b.y += offset.y;
-            b.z += offset.z;
-            polygon.vertices[0] = b;
-            polygon.vertices[1] = a;
-            polygon.vertices[2] = a;
-            polygon.vertices[3] = b;
-            polygon.vertices[2].y += high ? 384 : 64;
-            polygon.vertices[3].y += high ? 384 : 64;
-            polygon.nx = -normal.x;
-            polygon.ny = -normal.y;
-            polygon.nz = -normal.z;
-            CollisionGobjAddFakeFace(object, (uint8_t *)&polygon, 0);
-        }
-    }
-}
-#endif
-
-
-/* SF1 unit: demo_map_matches part 72 of 270 */
-/* 0x8008A31C: sub_8008A31C (authored name; counterpart unnamed in both MAPs). Moves items whose state word (+76) is below 2 to the end of the list and shrinks its count, then calls FriendlyGobjSelectGroupEdge with the list as both list and target. Reconstructed from the US retail executable. */
-#ifdef SF_PS1_MATCHING
-void sub_8008A31C(void *object, void *arg)
-{
-    SfEfGroup *list = arg;
-    SfEfEdge *item;
-    int32_t i;
-
-    for (i = 0; i < list->count; i++) {
-        item = list->items[i];
-        if (item->kind < 2) {
-            list->items[i] = list->items[list->count - 1];
-            list->items[list->count - 1] = item;
-            list->count--;
-        }
-    }
-    FriendlyGobjSelectGroupEdge(object, (SfEfCollect *)list, list);
-}
-#endif
-
-
-/* SF1 unit: egs_misc_b part 12 of 28 */
-void nullsub_9(void)
-{
-}
-
-void nullsub_10(void)
-{
-}
-
-#ifdef SF_PS1_MATCHING
-void sub_8008A3BC(void *object, void *scratch)
-{
-    SfEfCollect *c = scratch;
-    FriendlyGobjSelectGroupEdge(object, c, &c->groups[2]);
-}
-#endif
-
-#ifdef SF_PS1_MATCHING
-void sub_8008A3DC(void *object, void *scratch)
-{
-    SfEfCollect *c = scratch;
-    FriendlyGobjSelectGroupEdge(object, c, &c->groups[3]);
-}
-#endif
-
-#ifdef SF_PS1_MATCHING
-void sub_8008A3FC(void *object, void *scratch)
-{
-    SfEfCollect *c = scratch;
-    FriendlyGobjSelectGroupEdge(object, c, &c->groups[4]);
 }
 #endif
 

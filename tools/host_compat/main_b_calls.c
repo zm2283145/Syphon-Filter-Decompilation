@@ -305,17 +305,17 @@ uint8_t SfByteFlags[256];
 void (*SfFileCallback)(int32_t error);
 int32_t FriendlyGobjSelectGroupEdge(int32_t a0, int32_t a1, int32_t a2) { (void)a0; (void)a1; (void)a2; main_b_calls++; return 0; }
 /* Keep the host integer-address boundary; the PS1 edge dispatcher uses pointers. */
-int32_t sub_8008A3BC(int32_t a0, int32_t a1)
+int32_t FriendlyGobjSelectEdgeGroup2(int32_t a0, int32_t a1)
 {
     return FriendlyGobjSelectGroupEdge(a0, a1, a1 + 216);
 }
 
-int32_t sub_8008A3DC(int32_t a0, int32_t a1)
+int32_t FriendlyGobjSelectEdgeGroup3(int32_t a0, int32_t a1)
 {
     return FriendlyGobjSelectGroupEdge(a0, a1, a1 + 324);
 }
 
-int32_t sub_8008A3FC(int32_t a0, int32_t a1)
+int32_t FriendlyGobjSelectEdgeGroup4(int32_t a0, int32_t a1)
 {
     return FriendlyGobjSelectGroupEdge(a0, a1, a1 + 432);
 }
@@ -564,7 +564,7 @@ int16_t SfHalf_801168C4;
 int16_t SfHalf_80116A92;
 void sub_8003B030(void) { main_b_calls++; }
 int32_t iSndGetLevelQuip(int32_t a, int32_t b) { (void)a; (void)b; main_b_calls++; return 0; }
-void sub_80086050(uint32_t text) { (void)text; main_b_calls++; }
+void TextExpireStringChain(uint32_t text) { (void)text; main_b_calls++; }
 void TextAlignStringLines(uint8_t *text) { (void)text; main_b_calls++; }
 
 /* Round 26 stand-ins. */
@@ -631,7 +631,7 @@ void PadSetAct(int32_t port, uint8_t *table, int32_t len) { (void)port; (void)ta
 /* Round 37 stand-ins */
 uint8_t SfByte_80116868[8];
 void OuterProduct0(void *a, void *b, void *out) { (void)a; (void)b; (void)out; main_b_calls++; }
-int32_t sub_8009498C(void *normal, void *matrix) { (void)normal; (void)matrix; main_b_calls++; return 0; }
+int32_t ShadowCalculateProjectionMatrix(void *normal, void *matrix) { (void)normal; (void)matrix; main_b_calls++; return 0; }
 void CollisionGobjClassifyLanding(uint8_t *gobj) { (void)gobj; main_b_calls++; }
 
 /* Round 36 stand-ins */
@@ -700,7 +700,7 @@ int16_t SfHalf_801160D4;
 int32_t SfWord_80116828;
 void SaveCopyGameStateToSOL(void) {}
 int32_t EGSCameraCreate(int32_t a0, void *params, int32_t a2, void *view, int32_t a4, int32_t a5, int32_t a6, void **camera) { (void)a0; (void)params; (void)a2; (void)view; (void)a4; (void)a5; (void)a6; (void)camera; return 0; }
-void sub_800848D4(uint8_t *sprites, int32_t count) { (void)sprites; (void)count; }
+void TextSpriteInitialize(uint8_t *sprites, int32_t count) { (void)sprites; (void)count; }
 /* Round 30 stand-ins */
 struct { int16_t x, y, w, h; } SfTextStringRectBox;
 
@@ -1317,7 +1317,7 @@ void SfSysStateApply(int32_t state, int32_t push)
     (void)sf_draft_call(0x80015E80u, 2u, args);
 }
 
-uint8_t sub_8008B164(uint8_t *gobj, int32_t a, int32_t b)
+uint8_t FriendlyGobjGetFoundEdge(uint8_t *gobj, int32_t a, int32_t b)
 {
     uint32_t args[3];
     args[0] = (uint32_t)(uintptr_t)gobj;

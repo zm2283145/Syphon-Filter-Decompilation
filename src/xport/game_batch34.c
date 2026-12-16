@@ -155,7 +155,7 @@ sint32 sub_80049ACC(void)
         v2 = *SF_DRAFT_PTR(_DWORD, (i + 12));
         result = *SF_DRAFT_PTR(_DWORD, (v2 + 416));
         if (result)
-            result = sub_8008B410(i);
+            result = FriendlyGobjCollectEdgesOnScratchpad(i);
     }
     return result;
 }
@@ -362,7 +362,7 @@ uint32 sub_80083584(uint32 handle)
 
 /* sf_NPCInitData moved to s/npc.c. */
 
-sint32 sub_80088244(sint32 a1)
+sint32 FriendlyGobjRunCollideLoopOnScratchpad(sint32 a1)
 {
     FUNCTION_MARKER(0x80088244u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */

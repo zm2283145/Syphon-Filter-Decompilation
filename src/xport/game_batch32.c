@@ -564,7 +564,7 @@ sint32 sub_8006B868(void)
 
 /* sf_NPCLosToPCProcess moved to s/npc.c. */
 
-sint32 sub_8008A31C(sint32 a1, uint32 a2)
+sint32 FriendlyGobjFilterAndSelectGroup0(sint32 a1, uint32 a2)
 {
     FUNCTION_MARKER(0x8008A31Cu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -1140,7 +1140,7 @@ sint32 sub_800862DC(uint16 handle, sint32 include_chain)
     return (sint32)sf_TextStringLength(handle, include_chain);
 }
 
-void sub_8008B44C(sint32 a1)
+void FriendlyGobjQueryAndSnapToFloor(sint32 a1)
 {
     FUNCTION_MARKER(0x8008B44Cu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */

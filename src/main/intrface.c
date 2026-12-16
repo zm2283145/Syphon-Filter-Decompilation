@@ -151,7 +151,7 @@ void InterfaceSetup(void)
     extern void isPoly4G(void *p, int32_t c0, int32_t xy0, int32_t xy1, int32_t xy2, int32_t xy3, int32_t r, int32_t g, int32_t b) __asm__("EGSDisplayBuildPoly4G");
     extern void isSniperInit(void) __asm__("ObjectAimModeReset");
     extern void isSpriteInitTemporary(void) __asm__("SpriteInitTemporary");
-    extern void isTextInit(void *sprites, int32_t n) __asm__("sub_800848D4");
+    extern void isTextInit(void *sprites, int32_t n) __asm__("TextSpriteInitialize");
     extern uint16_t isTextAdd(char *fmt, void *sprites, int32_t x, int32_t y) __asm__("TextAddPersistentString");
     extern uint16_t isTextReplace(uint16_t id, char *text) __asm__("TextReplaceString");
     extern void isTextIntensity(uint16_t id, int32_t r, int32_t g, int32_t b) __asm__("TextSetStringIntensity");

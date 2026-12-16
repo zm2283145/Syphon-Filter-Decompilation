@@ -623,7 +623,7 @@ sint32 sub_8004BAA8(sint32 a1, sint32 a2)
         result = sf_GameSysJoystickGetMode();
         if (result != 6)
         {
-            result = (uint8)sub_8008B164(v4, 3, 1);
+            result = (uint8)FriendlyGobjGetFoundEdge(v4, 3, 1);
             v7 = v3;
             if (result)
             {

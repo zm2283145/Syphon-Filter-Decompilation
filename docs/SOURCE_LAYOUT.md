@@ -65,6 +65,12 @@ xport history rather than module ownership.
 The 366 boundary placements are not proven. They follow address order only. If evidence
 shows a function belongs to the next module, move it with its unit marker.
 
+Two boundaries have since been corrected. The ten routines from `TextExpirePersistentStrings`
+through `TextInitialize` moved from `hotbox.c` to `text.c`. The 26 routines from `FriendlyInit`
+through the group 4 edge selector moved from `text.c` to `friendly.c`. The prototype text
+label and Friendly floor helpers anchor these groups. The fake-face pool and Y transforms
+sit with their Friendly callers for readability, not as a claim about their original source file.
+
 The split between `camera.c` and `gamecam.c` follows prototype names, but the original owner
 of some camera routines is still unresolved (`config/source_layout.json`).
 
@@ -84,6 +90,9 @@ they keep an address placeholder (`sub_8001xxxx`) until there is evidence for a 
 the evidence, so a reconstructed name can be replaced if a better source appears. Apply a
 manifest with `python tools/apply_function_renames.py <manifest>`; `--check` confirms that no
 old name remains. The tool also renames aliases that embed the name, such as `sf_<name>`.
+`config/function_name_updates_batch2.json` records three prototype names (`TextSpriteInitialize`,
+`FriendlyGobjGetFoundEdge` and `ShadowCalculateProjectionMatrix`) and nine descriptive names
+inferred from the text and Friendly callers and bodies.
 Pinned source and body hashes and the progress reports must then be refreshed and verified.
 
 ## Shared layouts

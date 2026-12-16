@@ -376,7 +376,7 @@ void PlayerUseCAS(int16_t id, int32_t action)
     extern uint8_t sub_8008CDE4(int32_t id);
     extern uint8_t sfUcTake(int32_t mode) __asm__("PickupObjectTake");
     extern void sub_80090CDC(int32_t action);
-    extern uint8_t sfUcEdge(void *gobj, int32_t edge, uint8_t take) __asm__("sub_8008B164");
+    extern uint8_t sfUcEdge(void *gobj, int32_t edge, uint8_t take) __asm__("FriendlyGobjGetFoundEdge");
     extern void sfUcTeleport(int16_t id, int32_t mode) __asm__("ObjectTeleportPlayer");
     extern int32_t sfUcMatchRef(int32_t id, int32_t type) __asm__("ObjectInvisibleMatchToRefID");
     extern void PlayerUseObjectLook(void *object, void *used, void *slot, int32_t camera);

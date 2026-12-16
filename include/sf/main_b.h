@@ -385,7 +385,7 @@ typedef void (*SfMainBCallback)(void);
 #ifndef SF_PS1_MATCHING
 int32_t FriendlyGobjSelectGroupEdge(int32_t a0, int32_t a1, int32_t a2);
 #endif
-int32_t sub_80088244(); /* unprototyped: FriendlyGobjCollectGameObjectBoxFaces passes its a0 through */
+int32_t FriendlyGobjRunCollideLoopOnScratchpad(); /* unprototyped: FriendlyGobjCollectGameObjectBoxFaces passes its a0 through */
 #ifdef SF_PS1_MATCHING
 int32_t FriendlyGobjQueryHotBoxes(void *gobj);
 #else
@@ -394,7 +394,7 @@ void FriendlyGobjQueryHotBoxes(void *gobj);
 void FriendlyGobjSnapToFloor(void *gobj); /* called only from scratchpad call macros */
 void sub_80087E64(void);
 void GobjCollideLoop(void *gobj);
-void sub_8008B44C(void *gobj);
+void FriendlyGobjQueryAndSnapToFloor(void *gobj);
 int32_t sub_80087FE4(int32_t gobj, int8_t negate);
 void FriendlyGobjCollectEdges(void *object);
 int32_t SoundRegisterVABPartly(int32_t a0, int32_t a1, int32_t a2);
@@ -419,17 +419,17 @@ extern void (*SfFileCallback)(int32_t error); /* AUTHORED name */
 void nullsub_9(void);
 void nullsub_10(void);
 #ifdef SF_PS1_MATCHING
-void sub_8008A3BC(void *object, void *scratch);
-void sub_8008A3DC(void *object, void *scratch);
-void sub_8008A3FC(void *object, void *scratch);
+void FriendlyGobjSelectEdgeGroup2(void *object, void *scratch);
+void FriendlyGobjSelectEdgeGroup3(void *object, void *scratch);
+void FriendlyGobjSelectEdgeGroup4(void *object, void *scratch);
 #else
-int32_t sub_8008A3BC(int32_t a0, int32_t a1);
-int32_t sub_8008A3DC(int32_t a0, int32_t a1);
-int32_t sub_8008A3FC(int32_t a0, int32_t a1);
+int32_t FriendlyGobjSelectEdgeGroup2(int32_t a0, int32_t a1);
+int32_t FriendlyGobjSelectEdgeGroup3(int32_t a0, int32_t a1);
+int32_t FriendlyGobjSelectEdgeGroup4(int32_t a0, int32_t a1);
 #endif
 void FriendlyGobjCollectGameObjectBoxFaces(void *object);
 void FriendlyGobjNegateFaceListYs(void *object);
-void sub_8008B410(void *object);
+void FriendlyGobjCollectEdgesOnScratchpad(void *object);
 SfMainBCallback SetLockedStringCallback(SfMainBCallback callback);
 SfMainBCallback SetUseStringCallback(SfMainBCallback callback);
 SfMainBCallback PickupSetKeyCallback(SfMainBCallback callback);

@@ -2311,15 +2311,15 @@ case 0x800D9DE4u:
         return 1;
     case 0x8008A3BCu:
         if (argc < 2u || args == NULL) return -2;
-        { uint32 value = (uint32)sf_sub_8008A3BC((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
+        { uint32 value = (uint32)sf_FriendlyGobjSelectEdgeGroup2((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
         return 1;
     case 0x8008A3DCu:
         if (argc < 2u || args == NULL) return -2;
-        { uint32 value = (uint32)sf_sub_8008A3DC((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
+        { uint32 value = (uint32)sf_FriendlyGobjSelectEdgeGroup3((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
         return 1;
     case 0x8008A3FCu:
         if (argc < 2u || args == NULL) return -2;
-        { uint32 value = (uint32)sf_sub_8008A3FC((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
+        { uint32 value = (uint32)sf_FriendlyGobjSelectEdgeGroup4((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
         return 1;
     case 0x8008B3F0u:
         sf_FriendlyGobjCollectGameObjectBoxFaces();
@@ -2334,7 +2334,7 @@ case 0x800D9DE4u:
         { uint32 value = (uint32)sf_FriendlyGobjUnNegateFaceListYs((sint32)args[0]); if (result) *result = value; }
         return 1;
     case 0x8008B410u:
-        sf_sub_8008B410();
+        sf_FriendlyGobjCollectEdgesOnScratchpad();
         if (result) *result = 0u;
         return 1;
     case 0x8008BE80u:
@@ -2398,11 +2398,11 @@ case 0x800D9DE4u:
         return 1;
     case 0x80088244u:
         if (argc < 1u || args == NULL) return -1;
-        { uint32 value = (uint32)sf_sub_80088244((sint32)args[0]); if (result) *result = value; }
+        { uint32 value = (uint32)sf_FriendlyGobjRunCollideLoopOnScratchpad((sint32)args[0]); if (result) *result = value; }
         return 1;
     case 0x8008B44Cu:
         if (argc < 1u || args == NULL) return -1;
-        sf_sub_8008B44C((sint32)args[0]);
+        sf_FriendlyGobjQueryAndSnapToFloor((sint32)args[0]);
         if (result) *result = 0u;
         return 1;
     case 0x800CA750u:

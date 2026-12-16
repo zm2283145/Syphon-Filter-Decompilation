@@ -1,0 +1,145 @@
+{
+ "schema_version": 1,
+ "scope": "US MAIN text, Friendly collision and shadow projection. Group numbers are zero-based scratch slots, not edge IDs. No new matching credit.",
+ "source_reference": "MrSapps/UnfilteredSyphon 8950f27 (prototype orientation, used with the author's permission)",
+ "renamed_unique_addresses": 12,
+ "renamed_definition_count": 12,
+ "function_definitions_preserved": true,
+ "entries": [
+  {
+   "old_name": "sub_800848D4",
+   "new_name": "TextSpriteInitialize",
+   "retail_address": "0x800848D4",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "Prototype text.c MAP name. INIT imports this exact US address; TextInitialize passes 120 sprites and the demo passes five. Sets up 44-byte glyph sprites and their transparency.",
+   "original_symbol": "TextSpriteInitialize"
+  },
+  {
+   "old_name": "sub_80086050",
+   "new_name": "TextExpireStringChain",
+   "retail_address": "0x80086050",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "TextRemoveString and iTextRemoveWindow pass their string chains here. Propagates the first glyph color and clamps future timers to gSystemTick without unlinking strings. Not the demo-order TextRemoveString."
+  },
+  {
+   "old_name": "sub_80088244",
+   "new_name": "FriendlyGobjRunCollideLoopOnScratchpad",
+   "retail_address": "0x80088244",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "FriendlyGobjCollectGameObjectBoxFaces passes its object to this scratchpad wrapper for GobjCollideLoop. Returns zero."
+  },
+  {
+   "old_name": "sub_80088E58",
+   "new_name": "FriendlyAddEdgeInHeightRange",
+   "retail_address": "0x80088E58",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "FriendlyGobjCollectEdges passes each found edge and its solid flag. Tests the Y span against the reference height, appends at most 16 entries and stores the relative midpoint."
+  },
+  {
+   "old_name": "sub_8008A31C",
+   "new_name": "FriendlyGobjFilterAndSelectGroup0",
+   "retail_address": "0x8008A31C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "FriendlyGobjPrepareEdgeGroup case 3 marks slot 0 ready. Removes entries with state below 2 and passes the scratch base as the first group to FriendlyGobjSelectGroupEdge. Unnamed in both MAPs."
+  },
+  {
+   "old_name": "sub_8008A3BC",
+   "new_name": "FriendlyGobjSelectEdgeGroup2",
+   "retail_address": "0x8008A3BC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "FriendlyGobjPrepareEdgeGroup case 5 marks slot 2 ready and calls this wrapper with the collector. It passes groups[2] to FriendlyGobjSelectGroupEdge."
+  },
+  {
+   "old_name": "sub_8008A3DC",
+   "new_name": "FriendlyGobjSelectEdgeGroup3",
+   "retail_address": "0x8008A3DC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "FriendlyGobjPrepareEdgeGroup case 6 marks slot 3 ready and calls this wrapper with the collector. It passes groups[3] to FriendlyGobjSelectGroupEdge."
+  },
+  {
+   "old_name": "sub_8008A3FC",
+   "new_name": "FriendlyGobjSelectEdgeGroup4",
+   "retail_address": "0x8008A3FC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/text.c"
+   ],
+   "identity_evidence": "FriendlyGobjPrepareEdgeGroup case 7 marks slot 4 ready and calls this wrapper with the collector. It passes groups[4] to FriendlyGobjSelectGroupEdge."
+  },
+  {
+   "old_name": "sub_8008B164",
+   "new_name": "FriendlyGobjGetFoundEdge",
+   "retail_address": "0x8008B164",
+   "name_origin": "prototype_correspondence",
+   "original_symbol": "FriendlyGobjGetFoundEdge",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/friendly.c"
+   ],
+   "identity_evidence": "US inventory pairs this with SIPHON.MAP 0x80089888 via MovementGobjCrouchCAS at +0x7C, the five-way selector and three 16-byte vector copies. US MovementCharacterRelative requests edges 15 and 14 with take set."
+  },
+  {
+   "old_name": "sub_8008B410",
+   "new_name": "FriendlyGobjCollectEdgesOnScratchpad",
+   "retail_address": "0x8008B410",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/friendly.c"
+   ],
+   "identity_evidence": "The movement update passes its object to this wrapper, which switches stacks around FriendlyGobjCollectEdges and waits on return."
+  },
+  {
+   "old_name": "sub_8008B44C",
+   "new_name": "FriendlyGobjQueryAndSnapToFloor",
+   "retail_address": "0x8008B44C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/friendly.c"
+   ],
+   "identity_evidence": "The movement update passes its object here for FriendlyGobjQueryHotBoxes followed by scratchpad calls to FriendlyGobjSnapToFloor, nullsub_10 and the fake-face reset."
+  },
+  {
+   "old_name": "sub_8009498C",
+   "new_name": "ShadowCalculateProjectionMatrix",
+   "retail_address": "0x8009498C",
+   "name_origin": "prototype_correspondence",
+   "original_symbol": "ShadowCalculateProjectionMatrix",
+   "confidence": "high",
+   "origin_files": [
+    "src/main/shadow.c"
+   ],
+   "identity_evidence": "Prototype shadow.c SIPHON.MAP name and US inventory relocation correspondence. CollisionGobjBasicUpdate_Human and FriendlyGobjSnapToFloor pass a ground normal and output matrix. Projects the X and Z axes along Y and returns projection success."
+  }
+ ]
+}

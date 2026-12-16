@@ -504,7 +504,7 @@ sint32 ObjectAimModeReset(void)
 
 /* Verified canonical sf_FriendlyGobjNegateFaceListYs is retained in recovered/main_b_guest.c. */
 
-sint32 sub_8008B410(uint32 a1)
+sint32 FriendlyGobjCollectEdgesOnScratchpad(uint32 a1)
 {
     FUNCTION_MARKER(0x8008B410u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -563,7 +563,7 @@ uint32 sub_80027E2C()
     return result;
 }
 
-sint32 sub_8008A3DC(sint32 a1, uint32 a2)
+sint32 FriendlyGobjSelectEdgeGroup3(sint32 a1, uint32 a2)
 {
     FUNCTION_MARKER(0x8008A3DCu, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
@@ -585,7 +585,7 @@ sint32 sub_8008B3F0(sint32 a1)
 {
     FUNCTION_MARKER(0x8008B3F0u, "SCUS_942.40");
     /* TODO Unverified draft; resolve guest adapters and inferred layouts */
-    return sub_80088244(a1);
+    return FriendlyGobjRunCollideLoopOnScratchpad(a1);
 }
 
 sint32 sub_8006E0B8(sint32 a1, uint32 a2)

@@ -4417,7 +4417,7 @@ sint32 TextPlaceObjectLabel(sint32 a1, sint32 a2)
         if (!(r_u32(r_u32(entity + 28u) + 32u) & 0x200u))
         {
             if (r_u32(SF_ADDR_gSystemTick) < r_u32(record + 8u))
-                sub_80086050(a1);
+                TextExpireStringChain(a1);
             return 0;
         }
         second[0] = r_u32(r_u32(r_u32(r_u32(entity + 8u) + 24u) + 56u) + 20u);

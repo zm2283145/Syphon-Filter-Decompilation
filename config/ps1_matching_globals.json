@@ -65,7 +65,7 @@
       "address": "0x8010D038",
       "size": 540,
       "access_width": 4,
-      "identity_evidence": "Minimum span for five 108-byte slots read by sub_8008B164; address view only, no Data credit."
+      "identity_evidence": "Minimum span for five 108-byte slots read by FriendlyGobjGetFoundEdge; address view only, no Data credit."
     },
     {
       "name": "SfWord_80115CD4",
@@ -8017,35 +8017,35 @@
       "name": "D_80013554",
       "address": "0x80013554",
       "size": 16,
-      "identity_evidence": "Existing .rdata object D_80013554 (src/data/data_rdata_80010000.c owns the data): the unit Y axis vector that sub_8009498C copies with four lw/sw from lui/addiu 0x80013554 (gcc aggregate initializer constant in the shadow.c .rdata)",
+      "identity_evidence": "Existing .rdata object D_80013554 (src/data/data_rdata_80010000.c owns the data): the unit Y axis vector that ShadowCalculateProjectionMatrix copies with four lw/sw from lui/addiu 0x80013554 (gcc aggregate initializer constant in the shadow.c .rdata)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "D_80013564",
       "address": "0x80013564",
       "size": 16,
-      "identity_evidence": "Existing .rdata object D_80013564 (src/data/data_rdata_80010000.c owns the data): the unit X axis vector that sub_8009498C copies with four lw/sw from lui/addiu 0x80013564 (gcc aggregate initializer constant in the shadow.c .rdata)",
+      "identity_evidence": "Existing .rdata object D_80013564 (src/data/data_rdata_80010000.c owns the data): the unit X axis vector that ShadowCalculateProjectionMatrix copies with four lw/sw from lui/addiu 0x80013564 (gcc aggregate initializer constant in the shadow.c .rdata)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "D_80013574",
       "address": "0x80013574",
       "size": 16,
-      "identity_evidence": "Existing .rdata object D_80013574 (src/data/data_rdata_80010000.c owns the data): the unit Z axis vector that sub_8009498C copies with four lw/sw from lui/addiu 0x80013574 (gcc aggregate initializer constant in the shadow.c .rdata)",
+      "identity_evidence": "Existing .rdata object D_80013574 (src/data/data_rdata_80010000.c owns the data): the unit Z axis vector that ShadowCalculateProjectionMatrix copies with four lw/sw from lui/addiu 0x80013574 (gcc aggregate initializer constant in the shadow.c .rdata)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "D_80013584",
       "address": "0x80013584",
       "size": 16,
-      "identity_evidence": "Existing .rdata object D_80013584 (src/data/data_rdata_80010000.c owns the data): the zero translation vector that sub_8009498C copies with four lw/sw from lui/addiu 0x80013584 (gcc aggregate initializer constant in the shadow.c .rdata)",
+      "identity_evidence": "Existing .rdata object D_80013584 (src/data/data_rdata_80010000.c owns the data): the zero translation vector that ShadowCalculateProjectionMatrix copies with four lw/sw from lui/addiu 0x80013584 (gcc aggregate initializer constant in the shadow.c .rdata)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "D_80013594",
       "address": "0x80013594",
       "size": 48,
-      "identity_evidence": "Existing .rdata object D_80013594 (src/data/data_rdata_80010000.c owns the data): its first 32 bytes are the zero ground plane (point and normal) that sub_8009498C copies with eight lw/sw from lui/addiu 0x80013594 (gcc aggregate constant in the shadow.c .rdata)",
+      "identity_evidence": "Existing .rdata object D_80013594 (src/data/data_rdata_80010000.c owns the data): its first 32 bytes are the zero ground plane (point and normal) that ShadowCalculateProjectionMatrix copies with eight lw/sw from lui/addiu 0x80013594 (gcc aggregate constant in the shadow.c .rdata)",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -8391,7 +8391,7 @@
       "name": "SfData_80118250",
       "address": "0x80118250",
       "size": 64,
-      "identity_evidence": "Demo overlay sprite block passed to sub_800848D4 and TextAddString by iSysDisplayWindows; authored name, retail address binding only",
+      "identity_evidence": "Demo overlay sprite block passed to TextSpriteInitialize and TextAddString by iSysDisplayWindows; authored name, retail address binding only",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -9214,7 +9214,7 @@
       "address": "0x8011BED0",
       "size": 264,
       "access_width": 4,
-      "identity_evidence": "InterfaceSetup: Six 44-byte text sprites initialized by sub_800848D4. Access view only."
+      "identity_evidence": "InterfaceSetup: Six 44-byte text sprites initialized by TextSpriteInitialize. Access view only."
     },
     {
       "name": "SfWeaponRoundsFormat",
@@ -9235,7 +9235,7 @@
       "address": "0x8011B530",
       "size": 836,
       "access_width": 4,
-      "identity_evidence": "InterfaceSetup: 19 text sprites initialized by sub_800848D4. The SfInterfaceSlideRows span extends 16 bytes into this view. Access view only."
+      "identity_evidence": "InterfaceSetup: 19 text sprites initialized by TextSpriteInitialize. The SfInterfaceSlideRows span extends 16 bytes into this view. Access view only."
     },
     {
       "name": "SfInterfaceBoxPolys",

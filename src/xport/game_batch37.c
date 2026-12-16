@@ -1077,7 +1077,7 @@ uint32 sub_80086018(uint32 a1)
     result = SF_DRAFT_PTR(int, sub_80083584(a1));
     if (result)
     {
-        sub_80086050(sf_draft_guest_address(result));
+        TextExpireStringChain(sf_draft_guest_address(result));
         return TextExpirePersistentStrings();
     }
     return sf_draft_guest_address(result);

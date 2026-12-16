@@ -1300,7 +1300,7 @@ void sf_nullsub_10(void)
     FUNCTION_MARKER(0x8008AD28u, "SCUS_942.40");
 }
 
-sint32 sf_sub_8008A3BC(sint32 a0, sint32 a1)
+sint32 sf_FriendlyGobjSelectEdgeGroup2(sint32 a0, sint32 a1)
 {
     uint32 arguments[3];
 
@@ -1311,7 +1311,7 @@ sint32 sf_sub_8008A3BC(sint32 a0, sint32 a1)
     return (sint32)sf_draft_call(0x80089684u, 3u, arguments);
 }
 
-sint32 sf_sub_8008A3DC(sint32 a0, sint32 a1)
+sint32 sf_FriendlyGobjSelectEdgeGroup3(sint32 a0, sint32 a1)
 {
     uint32 arguments[3];
 
@@ -1322,7 +1322,7 @@ sint32 sf_sub_8008A3DC(sint32 a0, sint32 a1)
     return (sint32)sf_draft_call(0x80089684u, 3u, arguments);
 }
 
-sint32 sf_sub_8008A3FC(sint32 a0, sint32 a1)
+sint32 sf_FriendlyGobjSelectEdgeGroup4(sint32 a0, sint32 a1)
 {
     uint32 arguments[3];
 
@@ -1361,7 +1361,7 @@ sint32 sf_FriendlyGobjUnNegateFaceListYs(sint32 a1)
     return 0;
 }
 
-void sf_sub_8008B410(void)
+void sf_FriendlyGobjCollectEdgesOnScratchpad(void)
 {
     FUNCTION_MARKER(0x8008B410u, "SCUS_942.40");
     (void)sf_draft_call(0x8008A41Cu, 0u, NULL);
@@ -1500,7 +1500,7 @@ void sf_sub_800DF43C(void)
         (void)sf_draft_call(callback, 0u, NULL);
 }
 
-sint32 sf_sub_80088244(sint32 a1)
+sint32 sf_FriendlyGobjRunCollideLoopOnScratchpad(sint32 a1)
 {
     uint32 arguments[1];
 
@@ -1510,7 +1510,7 @@ sint32 sf_sub_80088244(sint32 a1)
     return 0;
 }
 
-void sf_sub_8008B44C(sint32 a1)
+void sf_FriendlyGobjQueryAndSnapToFloor(sint32 a1)
 {
     uint32 arguments[1];
 

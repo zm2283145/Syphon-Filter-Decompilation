@@ -216,7 +216,7 @@ void iSysDisplayWindows(void)
     extern char sfDemoBlank[] __asm__("SfData_80115C70");
     extern char sfDemoText[] __asm__("SfData_80115C8C");
     extern uint8_t sfDemoSprites[] __asm__("SfData_80118250");
-    extern void sub_800848D4(uint8_t *sprites, int32_t count);
+    extern void TextSpriteInitialize(uint8_t *sprites, int32_t count);
     extern int32_t TextAddString(uint8_t window, char *text, int32_t slot, uint8_t *sprites);
     extern int32_t rand(void);
 
@@ -225,7 +225,7 @@ void iSysDisplayWindows(void)
 
         if (SfDemoWindowId == 255) {
             SfDemoWindowId = TextAddWindow(-20, -90, 50, 45);
-            sub_800848D4(sfDemoSprites, 5);
+            TextSpriteInitialize(sfDemoSprites, 5);
             sfDemoTextId = TextAddString(SfDemoWindowId, text, -1, sfDemoSprites);
             TextSetStringIntensity(sfDemoTextId, 255, 96, 160);
         } else {

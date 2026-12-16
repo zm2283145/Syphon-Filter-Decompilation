@@ -662,7 +662,7 @@ void iMovementUpdate4(void)
             SF_SPAD_STACK_ENTER();
             MovementUpdateBodyHeights(gobj);
             SF_SPAD_STACK_LEAVE();
-            sub_8008B44C(gobj);
+            FriendlyGobjQueryAndSnapToFloor(gobj);
         }
     }
 }
@@ -713,7 +713,7 @@ void iMovementUpdate2(void)
     for (gobj = SfMovementInitWord; gobj != 0; gobj = *(uint8_t **)(cm + 420)) {
         cm = *(uint8_t **)(gobj + 12);
         if (*(int32_t *)(cm + 416) != 0)
-            sub_8008B410(gobj);
+            FriendlyGobjCollectEdgesOnScratchpad(gobj);
     }
 }
 
@@ -1126,7 +1126,7 @@ int32_t MovementUpdateActions(uint8_t *obj, uint8_t *ctl)
     extern int32_t gCASJoystickGobjID;
     extern void sfFeRequest(int32_t id, int32_t action) __asm__("CASRequestAction");
     extern int32_t sfFeJoyMode(void) __asm__("GameSysJoystickGetMode");
-    extern uint8_t sfFeFoundEdge(void *gobj, int32_t edge, uint8_t take) __asm__("sub_8008B164");
+    extern uint8_t sfFeFoundEdge(void *gobj, int32_t edge, uint8_t take) __asm__("FriendlyGobjGetFoundEdge");
     extern void sfFeBank(uint8_t *gobj) __asm__("MovementIntegrateVelocity");
     extern uint32_t sfFeShadow(uint32_t shadow) __asm__("ShadowRequestDraw");
     SfFeGobj *gobj = (SfFeGobj *)obj;
@@ -1240,7 +1240,7 @@ void MovementGobjTeleport_ByXZLookAtPoint(uint8_t *gobj, SfTransformVector4 *pos
 
 
 /* SF1 unit: demo_map_matches part 204 of 270 */
-/* 0x8004AC64: MovementCharacterRelative (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Character-relative movement input: maps the directional request onto the object's facing and edge state (retail queries the edge bits through sub_8008B164) and requests the matching walk, turn or step action through CASRequestAction. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8004AC64: MovementCharacterRelative (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Character-relative movement input: maps the directional request onto the object's facing and edge state (retail queries the edge bits through FriendlyGobjGetFoundEdge) and requests the matching walk, turn or step action through CASRequestAction. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
 int32_t MovementCharacterRelative(int16_t id, int32_t arg1)
 {
@@ -1250,7 +1250,7 @@ int32_t MovementCharacterRelative(int16_t id, int32_t arg1)
     typedef struct SfMcObj { uint8_t pad00[2]; int16_t id; uint8_t pad04[8]; SfMcMove *move; SfMcCas *cas; } SfMcObj;
     typedef struct SfMcInfo { uint8_t pad00[52]; SfMcObj *runtime; uint8_t pad38[20]; } SfMcInfo;
     extern SfMcInfo *sfMcInfo __asm__("gameObjectsInfo");
-    extern uint8_t sub_8008B164(void *gobj, int32_t edge, uint8_t take);
+    extern uint8_t FriendlyGobjGetFoundEdge(void *gobj, int32_t edge, uint8_t take);
     SfMcObj *gobj = sfMcInfo[id].runtime;
     SfMcChar *cm;
     SfTransformVector4 input;
@@ -1276,7 +1276,7 @@ int32_t MovementCharacterRelative(int16_t id, int32_t arg1)
         }
     } else if (input.x < 0) {
         if (gobj->cas->active == 8) {
-            if (sub_8008B164(gobj, 15, 1)) {
+            if (FriendlyGobjGetFoundEdge(gobj, 15, 1)) {
                 CASRequestAction(gobj->id, 29);
             } else {
                 CASRequestAction(gobj->id, 31);
@@ -1284,7 +1284,7 @@ int32_t MovementCharacterRelative(int16_t id, int32_t arg1)
         }
     } else if (input.x > 0) {
         if (gobj->cas->active == 8) {
-            if (sub_8008B164(gobj, 14, 1)) {
+            if (FriendlyGobjGetFoundEdge(gobj, 14, 1)) {
                 CASRequestAction(gobj->id, 30);
             } else {
                 CASRequestAction(gobj->id, 31);
@@ -1583,7 +1583,7 @@ void MovementGobjJumpCAS(int32_t id)
 {
     typedef struct SfMjcVec { int32_t x; int32_t y; int32_t z; int32_t w; } SfMjcVec;
     extern uint8_t *sfMjcInfos __asm__("gameObjectsInfo");
-    extern uint8_t sfMjcFoundEdge(void *gobj, int32_t edge, uint8_t take) __asm__("sub_8008B164");
+    extern uint8_t sfMjcFoundEdge(void *gobj, int32_t edge, uint8_t take) __asm__("FriendlyGobjGetFoundEdge");
     extern void sfMjcRequest(int32_t id, int32_t action) __asm__("CASRequestAction");
     uint8_t *gobj = *(uint8_t **)(sfMjcInfos + (int16_t)id * 76 + 52);
     uint32_t action = 0;
@@ -1648,16 +1648,16 @@ void MovementGobjJumpCAS(int32_t id)
 void MovementGobjCrouchCAS(int16_t id, int32_t action)
 {
 #ifdef SF_PS1_MATCHING
-    extern uint8_t sub_8008B164(void *gobj, int32_t edge, uint8_t take);
+    extern uint8_t FriendlyGobjGetFoundEdge(void *gobj, int32_t edge, uint8_t take);
 #else
-    extern uint8_t sub_8008B164(uint8_t *gobj, int32_t a, int32_t b);
+    extern uint8_t FriendlyGobjGetFoundEdge(uint8_t *gobj, int32_t a, int32_t b);
 #endif
     uint8_t *gobj = *(uint8_t **)((uint8_t *)&gameObjectsInfo[id] + 52);
     int32_t state;
 
     if (action == 78) {
         if ((*(uint32_t **)(gobj + 16))[0] & 0x2) {
-            if (GameSysJoystickGetMode() != 6 && sub_8008B164(gobj, 3, 1))
+            if (GameSysJoystickGetMode() != 6 && FriendlyGobjGetFoundEdge(gobj, 3, 1))
                 CASRequestAction(id, 27);
         } else if (!((*(uint32_t **)(gobj + 16))[0] & 0x100000)) {
             CASRequestAction(id, 11);

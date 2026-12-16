@@ -129,7 +129,7 @@ sint32 sub_80085D04(uint32 text, sint32 duration);
 sint32 sub_80085E04(uint32 a1, sint32 a2, sint16 a3, sint16 a4);
 sint32 sub_80085EB0(uint16 a1, uint32 a2, sint32 a3, sint32 a4);
 uint32 sub_80086018(uint32 a1);
-void sub_80086050(uint32 head);
+void TextExpireStringChain(uint32 head);
 sint32 sub_80086104(uint32 a1);
 uint32 sub_800861AC(uint16 item, uint8 enabled);
 uint32 sub_80086208(uint32 a1, uint32 a2, uint32 a3);
@@ -153,31 +153,31 @@ void CollisionInitFakeFacePool(void);
 void sub_80087E64(void);
 sint32 sub_80087FE4(sint32 a1, sint8 a2);
 sint32 FriendlyGobjQueryHotBoxes(sint32 a1);
-sint32 sub_80088244(sint32 a1);
+sint32 FriendlyGobjRunCollideLoopOnScratchpad(sint32 a1);
 sint32 FriendlyPointInPolygonXZ(uint32 a1, uint32 a2, uint32 a3);
 sint32 FriendlyGobjProbeFloor(sint32 a1, uint32 a2, uint32 a3, uint32 a4, uint32 a9);
 void FriendlyGobjSnapToFloor(sint32 a1);
 sint32 sub_80088ACC(sint32 a1, uint8 a2);
-uint32 sub_80088E58(uint32 unused, uint32 owner, uint32 bounds, uint8 force);
+uint32 FriendlyAddEdgeInHeightRange(uint32 unused, uint32 owner, uint32 bounds, uint8 force);
 sint32 FriendlyApproxDistance3D(uint32 first, uint32 second);
 void FriendlyLinkConnectedEdges(sint32 a1);
 uint32 FriendlyClassifyEdgeFace(uint32 unused, uint32 buckets, uint32 bounds);
 sint32 sub_80089624(sint32 origin, sint32 value, sint32 divisor, sint32 slope, sint32 boundary);
 sint32 FriendlyGobjSelectGroupEdge(sint32 a1, uint32 a2, uint32 a3);
 sint32 FriendlyGobjAddEdgeWalls(sint32 a1, sint32 a2, uint32 a3);
-sint32 sub_8008A31C(sint32 a1, uint32 a2);
+sint32 FriendlyGobjFilterAndSelectGroup0(sint32 a1, uint32 a2);
 void sub_8008A3B4(void);
-uint32 sub_8008A3BC(sint32 owner, uint32 state);
-sint32 sub_8008A3DC(sint32 a1, uint32 a2);
-uint32 sub_8008A3FC(sint32 owner, uint32 state);
+uint32 FriendlyGobjSelectEdgeGroup2(sint32 owner, uint32 state);
+sint32 FriendlyGobjSelectEdgeGroup3(sint32 a1, uint32 a2);
+uint32 FriendlyGobjSelectEdgeGroup4(sint32 owner, uint32 state);
 sint32 FriendlyGobjCollectEdges(uint32 a1);
 void FriendlyGobjPrepareEdgeGroup(sint32 a1, sint32 a2);
-sint32 sub_8008B164(sint32 a1, sint32 a2, sint8 a3);
+sint32 FriendlyGobjGetFoundEdge(sint32 a1, sint32 a2, sint8 a3);
 sint32 sf_FriendlyGobjNegateFaceListYs(sint32 a1);
 sint32 sf_FriendlyGobjUnNegateFaceListYs(sint32 a1);
 sint32 sub_8008B3F0(sint32 a1);
-sint32 sub_8008B410(uint32 a1);
-void sub_8008B44C(sint32 a1);
+sint32 FriendlyGobjCollectEdgesOnScratchpad(uint32 a1);
+void FriendlyGobjQueryAndSnapToFloor(sint32 a1);
 sint32 sf_FriendlyPreparePlayerAndCameraFaceListsBeforeUse(uint32 a1);
 sint32 sf_FriendlyRevertPlayerAndCameraFaceListsAfterUse(void);
 uint32 UseMsgGetItemText(sint16 item);
@@ -725,7 +725,7 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80086050u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        sub_80086050((uint32)args[0]); *result = 0;
+        TextExpireStringChain((uint32)args[0]); *result = 0;
         return 1;
     case 0x80086104u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -821,7 +821,7 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80088244u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80088244((sint32)args[0]);
+        *result = (uint32)FriendlyGobjRunCollideLoopOnScratchpad((sint32)args[0]);
         return 1;
     case 0x80088290u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
@@ -841,7 +841,7 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80088E58u:
         if (argc < 4u) sf_callback_arity_error(target, 4u, argc);
-        *result = (uint32)sub_80088E58((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint8)args[3]);
+        *result = (uint32)FriendlyAddEdgeInHeightRange((uint32)args[0], (uint32)args[1], (uint32)args[2], (uint8)args[3]);
         return 1;
     case 0x80088EFCu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
@@ -869,22 +869,22 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8008A31Cu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_8008A31C((sint32)args[0], (uint32)args[1]);
+        *result = (uint32)FriendlyGobjFilterAndSelectGroup0((sint32)args[0], (uint32)args[1]);
         return 1;
     case 0x8008A3B4u:
         sub_8008A3B4(); *result = 0;
         return 1;
     case 0x8008A3BCu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_8008A3BC((sint32)args[0], (uint32)args[1]);
+        *result = (uint32)FriendlyGobjSelectEdgeGroup2((sint32)args[0], (uint32)args[1]);
         return 1;
     case 0x8008A3DCu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_8008A3DC((sint32)args[0], (uint32)args[1]);
+        *result = (uint32)FriendlyGobjSelectEdgeGroup3((sint32)args[0], (uint32)args[1]);
         return 1;
     case 0x8008A3FCu:
         if (argc < 2u) sf_callback_arity_error(target, 2u, argc);
-        *result = (uint32)sub_8008A3FC((sint32)args[0], (uint32)args[1]);
+        *result = (uint32)FriendlyGobjSelectEdgeGroup4((sint32)args[0], (uint32)args[1]);
         return 1;
     case 0x8008A41Cu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -896,7 +896,7 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8008B164u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_8008B164((sint32)args[0], (sint32)args[1], (sint8)args[2]);
+        *result = (uint32)FriendlyGobjGetFoundEdge((sint32)args[0], (sint32)args[1], (sint8)args[2]);
         return 1;
     case 0x8008B378u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
@@ -912,11 +912,11 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8008B410u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_8008B410((uint32)args[0]);
+        *result = (uint32)FriendlyGobjCollectEdgesOnScratchpad((uint32)args[0]);
         return 1;
     case 0x8008B44Cu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        sub_8008B44C((sint32)args[0]); *result = 0;
+        FriendlyGobjQueryAndSnapToFloor((sint32)args[0]); *result = 0;
         return 1;
     case 0x8008B4E0u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);

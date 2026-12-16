@@ -2160,11 +2160,11 @@ void sub_80025204(sint32 actor, sint32 event)
             sf_CASRequestAction(identity, 35);
             if (!r_s16(0x80116AE6u))
             {
-                value = (uint8)sub_8008B164((sint32)object, 5, 0);
+                value = (uint8)FriendlyGobjGetFoundEdge((sint32)object, 5, 0);
                 if (!value)
-                    value = (uint8)sub_8008B164((sint32)object, 6, 0);
+                    value = (uint8)FriendlyGobjGetFoundEdge((sint32)object, 6, 0);
                 if (!value)
-                    value = (uint8)sub_8008B164((sint32)object, 7, 0);
+                    value = (uint8)FriendlyGobjGetFoundEdge((sint32)object, 7, 0);
                 if (value && !r_u32(SF_ADDR_gSniperMode))
                     sf_CASRequestAction(identity, 23);
                 else

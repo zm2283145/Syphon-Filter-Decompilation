@@ -136,7 +136,7 @@ void sub_80049D20(void)
             sf_EGSFrameUpdateHierarchy(*SF_DRAFT_PTR(_DWORD, (*SF_DRAFT_PTR(_DWORD, (i + 8)) + 12)));
             (*SF_DRAFT_PTR(uint32, 0x1F800000)) = sf_draft_guest_address(v4);
             MovementUpdateBodyHeights(i);
-            sub_8008B44C(i);
+            FriendlyGobjQueryAndSnapToFloor(i);
         }
     }
     return;
