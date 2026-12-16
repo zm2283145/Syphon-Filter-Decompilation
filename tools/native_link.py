@@ -650,9 +650,47 @@ def title_poly_storage(targets):
     yield 0x8014b064, 36, ('TITLE', name, 0xd0, 'sf_title_poly_8014B064')
 
 
+def title_sprite_storage(targets):
+    name = 'TitleLoadMenuSprites'
+    check_storage_words(targets, 'TITLE', name, 0x7c, 0x00008821, 0x0000a021, 0x27b20018)
+    check_storage_words(targets, 'TITLE', name, 0x11c, 0x27a40018, 0x3c108015, 0x2610b4f0,
+                        0x02908021, 0x02002821, 0xafa00010, 0x0c037848, 0xafa00014, 0x02002021,
+                        0x24050001, 0x2694002c, 0x26730004, 0x93a20048, 0x93a30049, 0x93a6004a,
+                        0x26310001, 0xa0820014, 0xa0830015, 0x0c0378c7, 0xa0860016, 0x2a220004,
+                        0x1440ffcc, 0)
+    check_storage_words(targets, 'MAIN', 'EGSTextureCreateSprite', 0x20, 0x00a08821)
+    check_storage_words(targets, 'MAIN', 'EGSTextureCreateSprite', 0x78, 0x00108600, 0xae300000)
+    for index in range(4):
+        yield 0x8014b4f0 + index * 44, 4, ('TITLE', name, 0x134, 'sf_tlspr_sprites_8014B4F0')
+
+
+def shake_storage(targets):
+    # A non-null a0 selects the caller's slot instead of the resident five-slot pool.
+    name = 'GameCameraShakeStart'
+    check_storage_words(targets, 'MAIN', name, 0x40, 0x10800003, 0x00008021, 0x080081f1, 0x00808021)
+    check_storage_words(targets, 'MAIN', name, 0x90, 0x25080001, 0x29020005, 0x1440fff0, 0x24840044,
+                        0x24020001, 0xa2020000, 0xae050004, 0xae090008)
+    check_storage_words(targets, 'MAIN', name, 0xe0, 0x10c00014, 0x26040020, 0x8e020040)
+    for bank, caller, call, addr, params, label in (
+            ('SUBWAY', 'TRAINObjDispatch', 0x370, 0x80149a94, 0x98dc, 'sf_swtrain_shake_80149A94'),
+            ('SUBWAY3', 'TRAIN3ObjDispatch', 0x310, 0x80148c64, 0x8b5c, 'sf_s3train_shake_80148C64')):
+        check_storage_words(targets, bank, caller, call - 0x48, 0x3c048015, 0x24840000 | (addr & 0xffff),
+                            0x00031080, 0x00431021, 0x00021080, 0x00431023, 0x3c038011, 0x8c635ccc,
+                            0x00021080, 0x00431021, 0x8c420034, 0x2405ffff, 0x8c420008, 0x24060001,
+                            0x8c42000c, 0x3c078015, 0x24e70000 | params, 0xafa00014, 0x0c0081c9, 0xafa20010)
+        yield addr, 68, (bank, caller, call, label)
+    for caller, call, addr, params, label in (
+            ('CaveSiloCharge', 0xbc, 0x80149db0, 0x9d58, 'sf_cave_shake_80149DB0'),
+            ('FALLINGObjDispatch', 0x41c, 0x80149df4, 0x9d68, 'sf_cvfall_shake_80149DF4')):
+        check_storage_words(targets, 'CAVE', caller, call - 0x1c, 0x3c048015, 0x24840000 | (addr & 0xffff),
+                            0x2405ffff, 0x24060001, 0x3c078015, 0x24e70000 | params,
+                            0xafa00010, 0x0c0081c9, 0xafa00014)
+        yield addr, 68, ('CAVE', caller, call, label)
+
+
 def overlay_storage(targets, bounds):
     for evidence in (overlay_target_storage, menu_storage, train_storage, flashlight_storage,
-                     park2_normal_storage, title_poly_storage):
+                     park2_normal_storage, title_poly_storage, title_sprite_storage, shake_storage):
         for addr, size, proof in evidence(targets):
             bank = proof[0]
             if not bounds.get(bank) or not bounds[bank][0] <= addr <= bounds[bank][1] - size:
@@ -954,6 +992,41 @@ def fade_storage(targets):
     yield 0x801223e8, 2 * 12, ('MAIN', name, 0xf8, 'SfFadeModes')
 
 
+def sequence_storage(targets):
+    # Two sequence tables, each with sixteen 176-byte tracks. The last store
+    # reaches the end of the stride; this is not the SDK's table of pointers.
+    check_storage_words(targets, 'MAIN', 'SetupSound', 0x14, 0x3c048013, 0x24842be0, 0x24050002,
+                        0xaf90079c, 0x0c03dd81, 0x24060010)
+    name = 'SsSetTableSize'
+    check_storage_words(targets, 'MAIN', name, 0, 0x00a04821, 0x3c018014, 0xa425c188, 0x00052c00,
+                        0x00052c03, 0x3c018014, 0xa426c5aa, 0x18a00012, 0x00003821, 0x00061400,
+                        0x00024403, 0x3c068014, 0x24c6b8c8, 0x00001821, 0x00031040, 0x00431021,
+                        0x00021080, 0x00431023, 0x00021100, 0x00821021, 0xacc20000, 0x24c60004,
+                        0x24e70001, 0x00e5102a, 0x1440fff5, 0x00681821)
+    check_storage_words(targets, 'MAIN', name, 0xc4, 0x3c098014, 0x2529b8c8, 0x3c028014, 0x8442c5aa,
+                        0, 0x18400047, 0x00003021, 0x01202821, 0x00002021)
+    check_storage_words(targets, 'MAIN', name, 0x168, 0x8ca20000, 0, 0x00821021, 0xac4000ac)
+    check_storage_words(targets, 'MAIN', name, 0x1cc, 0x24c60001, 0x00821021, 0xa448005c,
+                        0x8ca30000, 0x3c028014, 0x8442c5aa, 0x00831821, 0x248400b0, 0x00c2102a,
+                        0x1440ffbd, 0xa468005e, 0x3c028014, 0x8442c188, 0x24e70001, 0x00e2102a,
+                        0x1440ffb0, 0x25290004)
+    yield 0x80132be0, 2 * 16 * 176, ('MAIN', 'SetupSound', 0x24, 'SfData_80132BE0')
+
+
+def animated_texture_storage(targets):
+    # Only the first slot's coordinates follow from the initial head and counter.
+    check_storage_words(targets, 'MAIN', 'D_801165E0', 0, 0)
+    check_storage_words(targets, 'MAIN', 'D_801165E4', 0, 0)
+    name = 'EGSTextureCreateAnimated'
+    check_storage_words(targets, 'MAIN', name, 0x60, 0x8f910978, 0, 0x1220003a, 0)
+    check_storage_words(targets, 'MAIN', name, 0x154, 0x9784097c, 0, 0x00041400, 0x00021403,
+                        0x00021840, 0x00621821, 0x00031880, 0x3c028012, 0x24422830, 0x24840001,
+                        0xa784097c, 0x00042400, 0x00042403, 0x28840032, 0x14800007, 0x00628021)
+    check_storage_words(targets, 'MAIN', name, 0x1ac, 0x1200000b, 0x00001021, 0x96420000,
+                        0, 0xa6020000, 0x96420002, 0xa2000004, 0xae000008, 0xaf900978, 0xa6020002)
+    yield 0x80122830, 4, ('MAIN', name, 0x1bc, 'SfData_80122830')
+
+
 def controller_storage(targets):
     name = 'EGSDeviceControllerGetStatus'
     check_storage_words(targets, 'MAIN', name, 4, 0x2c820008, 0x14400009, 0xafbf0010)
@@ -1196,7 +1269,8 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
                      polygon_storage, file_animation_storage, indexed_fields, hip_motion_storage,
                      collision_box_storage, fake_face_storage, collision_parameters, stream_request_storage,
                      los_hit_storage, list_storage, target_storage, scrim_rectangles, interface_storage,
-                     strip_storage, controller_storage, save_header_storage, shadow_storage, fade_storage):
+                     strip_storage, controller_storage, save_header_storage, shadow_storage, fade_storage,
+                     sequence_storage, animated_texture_storage):
         for addr, size, proof in evidence(targets):
             spans[addr, size] = proof
     sdk_bindings = {}

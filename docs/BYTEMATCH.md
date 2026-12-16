@@ -1050,6 +1050,17 @@ the 16 by 32 halfword texture uploaded by `ShadowProcess`.
 `EGSDisplaySortFade` initializes two 16-byte tiles and two 12-byte
 draw modes and updates both packet tags in the ordering table.
 
+`SetupSound` passes two sequences and sixteen tracks to `SsSetTableSize`.
+The SDK advances by 176 bytes and writes the last word of each track.
+The initial empty texture list and zero counter witness only the first
+animated slot's coordinates. TITLE creates four sprites at 44-byte
+intervals; the constructor supplies the first word of each.
+
+`GameCameraShakeStart` uses the caller's non-null slot or searches a
+resident pool with a 68-byte stride. It reads a word at offset 64.
+SUBWAY and SUBWAY3 each supply one fixed slot, and CAVE supplies two
+adjacent slots. Their storage stays in their respective overlay images.
+
 `GameCameraScrimInit` builds thirteen eight-byte rectangles in resident
 storage. `NPCInitTerrainGenerator` uses the same GP-relative halfword
 that `NPCInit` resets at `0x801169BA`; the two bytes before it are not
