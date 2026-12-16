@@ -405,6 +405,24 @@ def test_wider_access_cannot_use_partial_bss():
     assert joint.close({0: u, 1: storage}, {0: {('ref', 7, 0)}, 1: set()})[0] == [1]
 
 
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_edge_minimum_must_pair_with_signed_upper_limit(tmp_path):
+    u = unit('D_8010D118', 0x8010d118, False)
+    u.row['size'] = 12
+    for upper in (-2048, 2048):
+        source = tmp_path / 'edge.s'
+        source.write_text(f'.globl {u.name}\n{u.name}:\n.word 13\n.word D_80000001\n.word {upper}\n'
+                          '.globl other\nother:\n.word 0, 0\n')
+        other = unit('other', 0x8010d124, False)
+        u.path = other.path = source
+        joint.assemble_data([u, other], tmp_path)
+        if upper == -2048:
+            assert joint.inspect(u, tmp_path / 'edge.o') == set()
+        else:
+            with pytest.raises(ValueError, match='paired friendly'):
+                joint.inspect(u, tmp_path / 'edge.o')
+
+
 def test_address_formation_needs_a_real_dereference(monkeypatch):
     u = unit('reader', 0x80010000, array=0x80119000)
     elf = dict(symbols=[dict(name='array')], sections=[

@@ -955,6 +955,11 @@ forward free-slot searches. The radar bomb packet uses the 36-byte extent
 written by `EGSDisplayBuildPoly4F`, not just the four coordinate words.
 These are startup-cleared storage, not initialized data.
 
+`FriendlyGobjSelectGroupEdge` compares the dot product with signed bounds at
+group offsets 12 and 16. In the joint link the four `-2147483647` minima in
+the 108-byte groups are integers, not imports from `0x80000001`. Each must
+pair with `-2048` at the next word, even across the split data labels.
+
 `PLAYERObjDispatch` stays out of the joint link. The INIT `PlayerInit` it
 dispatches to is linked only in a separate INIT call probe: there the compiler
 JAL at `0x8002340C` and its delay slot relink to the 1,172-byte `PlayerInit` at

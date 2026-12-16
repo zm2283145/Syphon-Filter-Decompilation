@@ -693,6 +693,22 @@ def share_data_bindings(group):
         unit.bindings = bindings.copy()
 
 
+EDGE_GROUP_LABELS = {'D_8010D0AC', 'D_8010D118', 'D_8010D17C'}
+
+
+def edge_limits(unit, asm):
+    """The five 108-byte groups cross compiler label boundaries."""
+    # FriendlyGobjSelectGroupEdge +0xb0/+0xc4 uses signed SLT on dotMin
+    # and dotMax at +12/+16. Groups 1..4 use [-INT_MAX, -2048].
+    offsets = [0x8010d038 + row * 108 + 12 - unit.start for row in range(1, 5)]
+    limits = {off: 0x80000001 for off in offsets if 0 <= off < unit.size}
+    asm, count = re.subn(r'(?m)^\s*\.word\s+D_80000001$', '\t.word -2147483647', asm)
+    if not limits or count != len(limits):
+        raise ValueError('Unexpected friendly edge limits: ' + unit.name)
+    unit.numeric = limits
+    return asm
+
+
 def assemble_data(units, folder):
     """Separate cc1 label blocks so an unresolved table cannot hide its neighbors."""
     groups = defaultdict(dict)
@@ -713,6 +729,8 @@ def assemble_data(units, folder):
                 raise ValueError('Missing compiler label: ' + name)
             unit.path = folder / f'{key}.o'
             asm = f'.data\n.globl {name}\n' + body[body.index(label):]
+            if unit.bank == 'MAIN' and name in EDGE_GROUP_LABELS:
+                asm = edge_limits(unit, asm)
             if unit.bank == 'MAIN' and name == 'D_80102F48':
                 # GameCameraApplyMode reads angleMin and angleMax from
                 # thirteen 168-byte views. The signed limits are not imports.
@@ -1102,6 +1120,10 @@ def inspect(unit, output):
     if section['type'] != 1 or section['name'] not in (('.text',) if unit.code else ('.data', '.sdata', '.rdata', '.rodata')):
         return 'unsupported storage'
     content = section['data']
+    if unit.bank == 'MAIN' and unit.name in EDGE_GROUP_LABELS:
+        if any(off + 8 > len(content) or struct.unpack_from('<II', content, off) != (value, 0xfffff800)
+               for off, value in unit.numeric.items()):
+            raise ValueError('Unexpected paired friendly edge limits: ' + unit.name)
     if unit.name == 'D_80102F48' and unit.bank == 'MAIN':
         if any(struct.unpack_from('<I', content, off)[0] != value or
                struct.unpack_from('<I', content, off + 16)[0] != 0x7fffffff
