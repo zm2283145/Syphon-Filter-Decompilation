@@ -1504,13 +1504,16 @@ def terrain_counter(source, bindings):
 
 def reassemble_memory(units, folder, config):
     # Collect witnesses before this pass so a new alias cannot prove its own storage.
-    owners = [(u.start, u.start + u.size) for u in units if not u.code and u.bank == 'MAIN']
+    owners = defaultdict(list)
+    for u in units:
+        if not u.code:
+            owners[u.bank].append((u.start, u.start + u.size))
     for k, unit in enumerate(units):
-        if (not unit.code or unit.bank != 'MAIN' or unit.row.get('library') or unit.row.get('asm_source')
+        if (not unit.code or unit.row.get('library') or unit.row.get('asm_source')
                 or unit.row.get('rodata') or unit.row.get('rodata_slots')):
             continue
-        source, refs = symbolic_memory(unit.path.with_suffix('.s').read_text(), owners)
-        if unit.name == 'NPCInitTerrainGenerator':
+        source, refs = symbolic_memory(unit.path.with_suffix('.s').read_text(), owners[unit.bank])
+        if unit.bank == 'MAIN' and unit.name == 'NPCInitTerrainGenerator':
             source = terrain_counter(source, unit.bindings)
         elif not refs:
             continue

@@ -957,6 +957,10 @@ initializer differs from retail, so it does not supply data. The three
 bit-31 commands write through the MDEC control pointer at `0x80141B80`;
 they are not MAIN addresses. Decoder text counts as SDK, not recovered C.
 
+The joint assembler resolves direct numeric loads and stores only when
+the entire field has a provider in the caller's own bank. MOVIE's loop
+flag byte and stream sector word use separate initialized C objects.
+
 Run `python3 tools/native_link.py --prioritize` to write
 `local/build/ps1/joint/priorities.json` alongside the verified report.
 `singles` ranks hypothetical fixes by additional code bytes. `bundles`
