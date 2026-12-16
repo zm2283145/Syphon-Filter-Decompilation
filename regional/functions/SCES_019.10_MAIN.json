@@ -2575,7 +2575,7 @@
   },
   {
    "name": "CollisionNegateYValues",
-   "source_path": "src/main/text.c",
+   "source_path": "src/main/friendly.c",
    "us_address": "0x80087FE4",
    "address": "0x80088778",
    "size": 368,
@@ -2836,7 +2836,7 @@
   },
   {
    "name": "CollisionClearFakeFaces",
-   "source_path": "src/main/text.c",
+   "source_path": "src/main/friendly.c",
    "us_address": "0x80087E64",
    "address": "0x800885F8",
    "size": 16,
@@ -3650,7 +3650,7 @@
     "-G8",
     "--dont-force-G0"
    ],
-   "source_path": "src/main/text.c",
+   "source_path": "src/main/friendly.c",
    "us_address": "0x8008A0AC"
   },
   {
@@ -5625,7 +5625,7 @@
    }
   },
   {
-   "name": "sub_8008B410",
+   "name": "FriendlyGobjCollectEdgesOnScratchpad",
    "source_path": "src/main/friendly.c",
    "us_address": "0x8008B410",
    "address": "0x8008bba4",
@@ -6163,7 +6163,7 @@
   },
   {
    "name": "SfTextLookupStringHandle",
-   "source_path": "src/main/hotbox.c",
+   "source_path": "src/main/text.c",
    "us_address": "0x80083584",
    "address": "0x80083bec",
    "size": 68,
@@ -8680,7 +8680,7 @@
   },
   {
    "name": "iFriendlySolveForYOn2dLine",
-   "source_path": "src/main/text.c",
+   "source_path": "src/main/friendly.c",
    "us_address": "0x80089624",
    "address": "0x80089db8",
    "size": 96,
@@ -9930,14 +9930,14 @@
   },
   {
    "name": "nullsub_10",
-   "source_path": "src/main/text.c",
+   "source_path": "src/main/friendly.c",
    "us_address": "0x8008AD28",
    "address": "0x8008b4bc",
    "size": 8,
    "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
    "counterpart_proof": {
     "manifest": "regional/proofs/SCES_019.10_MAIN/round2-000.json",
-    "sha256": "5455ec546082010f704136006ee341dddc60ac873b01f25fe4802e0b4b7101ae"
+    "sha256": "6eda5a6116fc37aa54c23e0b2ddb0f064db82f9504802a5ce2a9b3406b4ff827"
    }
   },
   {
@@ -11311,7 +11311,7 @@
    }
   },
   {
-   "name": "sub_8008B44C",
+   "name": "FriendlyGobjQueryAndSnapToFloor",
    "source_path": "src/main/friendly.c",
    "us_address": "0x8008B44C",
    "address": "0x8008bbe0",
@@ -11685,8 +11685,8 @@
    }
   },
   {
-   "name": "sub_80088E58",
-   "source_path": "src/main/text.c",
+   "name": "FriendlyAddEdgeInHeightRange",
+   "source_path": "src/main/friendly.c",
    "us_address": "0x80088E58",
    "address": "0x800895ec",
    "size": 164,
@@ -11830,7 +11830,7 @@
   },
   {
    "name": "TextExpirePersistentStrings",
-   "source_path": "src/main/hotbox.c",
+   "source_path": "src/main/text.c",
    "us_address": "0x800834D8",
    "address": "0x80083b40",
    "size": 172,
@@ -11967,7 +11967,7 @@
   },
   {
    "name": "TextMoveStringChain",
-   "source_path": "src/main/hotbox.c",
+   "source_path": "src/main/text.c",
    "us_address": "0x80083750",
    "address": "0x80083db8",
    "size": 176,
@@ -12035,7 +12035,7 @@
    }
   },
   {
-   "name": "sub_80086050",
+   "name": "TextExpireStringChain",
    "source_path": "src/main/text.c",
    "us_address": "0x80086050",
    "address": "0x800867bc",
@@ -12201,7 +12201,7 @@
    "compiler": "gcc-2.7.2-psx",
    "counterpart_proof": {
     "manifest": "regional/proofs/SCES_019.10_MAIN/round2-001.json",
-    "sha256": "6ee88dc9751e60ad46be50ec13b78a01815442a4679176a04160ccb1b0f3fe87"
+    "sha256": "480f0ad1f5e0779b8884cc44f5db4fc57e3794e2e51707ca957489de28003206"
    }
   },
   {
@@ -12326,7 +12326,7 @@
    }
   },
   {
-   "name": "sub_800848D4",
+   "name": "TextSpriteInitialize",
    "source_path": "src/main/text.c",
    "us_address": "0x800848D4",
    "address": "0x80084f3c",
@@ -12603,7 +12603,7 @@
   },
   {
    "name": "FriendlyPointInPolygonXZ",
-   "source_path": "src/main/text.c",
+   "source_path": "src/main/friendly.c",
    "us_address": "0x80088290",
    "address": "0x80088a24",
    "size": 220,
@@ -12984,7 +12984,7 @@
   },
   {
    "name": "FriendlyGobjQueryHotBoxes",
-   "source_path": "src/main/text.c",
+   "source_path": "src/main/friendly.c",
    "us_address": "0x80088154",
    "address": "0x800888e8",
    "size": 240,
@@ -12995,7 +12995,7 @@
    ],
    "counterpart_proof": {
     "manifest": "regional/proofs/SCES_019.10_MAIN/round2-002.json",
-    "sha256": "2de643ab9c3f89da1034120ae2bcc03790f2a7984384c8178fd1bba6cfe86d51"
+    "sha256": "9a4d0f85aa63f0f84808a989ef72eae30b202ea937a657aa93bf8160e1ad9ad9"
    }
   },
   {
@@ -13994,7 +13994,7 @@
   },
   {
    "name": "CollisionGobjAddFakeFace",
-   "source_path": "src/main/text.c",
+   "source_path": "src/main/friendly.c",
    "us_address": "0x80087E74",
    "address": "0x80088608",
    "size": 368,
@@ -14142,7 +14142,7 @@
   },
   {
    "name": "TextAlignStringLines",
-   "source_path": "src/main/hotbox.c",
+   "source_path": "src/main/text.c",
    "us_address": "0x800835C8",
    "address": "0x80083c30",
    "size": 392,
@@ -15494,7 +15494,7 @@
   },
   {
    "name": "FriendlyGobjSnapToFloor",
-   "source_path": "src/main/text.c",
+   "source_path": "src/main/friendly.c",
    "us_address": "0x80088770",
    "address": "0x80088f04",
    "size": 860,
@@ -15506,7 +15506,7 @@
    ],
    "counterpart_proof": {
     "manifest": "regional/proofs/SCES_019.10_MAIN/round2-003.json",
-    "sha256": "3efe8f410773a16dfdda6f84ef3c882d69d3551ce726692addb5a1cd25e64dea"
+    "sha256": "04b790d10828cf1021fc42ca7cb5aa39ebc1d0162f3e6b19e9533198f21721f5"
    }
   },
   {
@@ -15647,7 +15647,7 @@
   },
   {
    "name": "FriendlyGobjGetReferenceY",
-   "source_path": "src/main/text.c",
+   "source_path": "src/main/friendly.c",
    "us_address": "0x80088ACC",
    "address": "0x80089260",
    "size": 908,
@@ -15769,7 +15769,7 @@
   },
   {
    "name": "FriendlyGobjProbeFloor",
-   "source_path": "src/main/text.c",
+   "source_path": "src/main/friendly.c",
    "us_address": "0x8008836C",
    "address": "0x80088b00",
    "size": 1028,
@@ -15871,7 +15871,7 @@
    }
   },
   {
-   "name": "sub_8009498C",
+   "name": "ShadowCalculateProjectionMatrix",
    "source_path": "src/main/shadow.c",
    "us_address": "0x8009498C",
    "address": "0x80094f3c",
@@ -16278,7 +16278,7 @@
   },
   {
    "name": "FriendlyGobjCollectEdges",
-   "source_path": "src/main/text.c",
+   "source_path": "src/main/friendly.c",
    "us_address": "0x8008A41C",
    "address": "0x8008abb0",
    "size": 2316,
@@ -16290,7 +16290,7 @@
    ],
    "counterpart_proof": {
     "manifest": "regional/proofs/SCES_019.10_MAIN/round2-004.json",
-    "sha256": "83e7b9b8043d0920dacbce493553ee5a105bfe14a1840197df8d9c3716d00bc7"
+    "sha256": "98bac524ffc8543586bde53507a69261b1c44e76b833c259dad7cfb2d6e7166b"
    }
   },
   {
@@ -16355,7 +16355,7 @@
   },
   {
    "name": "nullsub_9",
-   "source_path": "src/main/text.c",
+   "source_path": "src/main/friendly.c",
    "us_address": "0x8008A3B4",
    "address": "0x8008ab48",
    "size": 8,
@@ -16600,8 +16600,8 @@
    }
   },
   {
-   "name": "sub_8008A3BC",
-   "source_path": "src/main/text.c",
+   "name": "FriendlyGobjSelectEdgeGroup2",
+   "source_path": "src/main/friendly.c",
    "us_address": "0x8008A3BC",
    "address": "0x8008ab50",
    "size": 32,
@@ -16612,8 +16612,8 @@
    }
   },
   {
-   "name": "sub_8008A3DC",
-   "source_path": "src/main/text.c",
+   "name": "FriendlyGobjSelectEdgeGroup3",
+   "source_path": "src/main/friendly.c",
    "us_address": "0x8008A3DC",
    "address": "0x8008ab70",
    "size": 32,
@@ -16624,8 +16624,8 @@
    }
   },
   {
-   "name": "sub_8008A3FC",
-   "source_path": "src/main/text.c",
+   "name": "FriendlyGobjSelectEdgeGroup4",
+   "source_path": "src/main/friendly.c",
    "us_address": "0x8008A3FC",
    "address": "0x8008ab90",
    "size": 32,
@@ -17753,8 +17753,8 @@
    }
   },
   {
-   "name": "sub_8008A31C",
-   "source_path": "src/main/text.c",
+   "name": "FriendlyGobjFilterAndSelectGroup0",
+   "source_path": "src/main/friendly.c",
    "us_address": "0x8008A31C",
    "address": "0x8008aab0",
    "size": 152,
@@ -18114,7 +18114,7 @@
   },
   {
    "name": "CollisionInitFakeFacePool",
-   "source_path": "src/main/text.c",
+   "source_path": "src/main/friendly.c",
    "us_address": "0x80087DA0",
    "address": "0x80088534",
    "size": 196,
@@ -19309,7 +19309,7 @@
   },
   {
    "name": "FriendlyClassifyEdgeFace",
-   "source_path": "src/main/text.c",
+   "source_path": "src/main/friendly.c",
    "us_address": "0x80089440",
    "address": "0x80089bd4",
    "size": 484,
@@ -20129,7 +20129,7 @@
   },
   {
    "name": "FriendlyLinkConnectedEdges",
-   "source_path": "src/main/text.c",
+   "source_path": "src/main/friendly.c",
    "us_address": "0x80088FB4",
    "address": "0x80089748",
    "size": 1164,
@@ -20774,7 +20774,7 @@
    }
   },
   {
-   "name": "sub_8008B164",
+   "name": "FriendlyGobjGetFoundEdge",
    "source_path": "src/main/friendly.c",
    "us_address": "0x8008B164",
    "address": "0x8008b8f8",
@@ -20888,7 +20888,7 @@
   },
   {
    "name": "FriendlyGobjPrepareEdgeGroup",
-   "source_path": "src/main/text.c",
+   "source_path": "src/main/friendly.c",
    "us_address": "0x8008AD30",
    "address": "0x8008b4c4",
    "size": 1076,
@@ -20910,7 +20910,7 @@
    },
    "counterpart_proof": {
     "manifest": "regional/proofs/SCES_019.10_MAIN/round4-000.json",
-    "sha256": "a9e6d7f0b7b39aa2c42009043eb608a34b5b63f29ace51dea7a1f10a3655638e"
+    "sha256": "c08df6d253ba26011a09b3d6797b42fcd97c50b741c0159ffd7a427099c9ac2e"
    }
   },
   {
@@ -21238,15 +21238,15 @@
    }
   },
   {
-   "name": "sub_80088244",
-   "source_path": "src/main/text.c",
+   "name": "FriendlyGobjRunCollideLoopOnScratchpad",
+   "source_path": "src/main/friendly.c",
    "us_address": "0x80088244",
    "address": "0x800889d8",
    "size": 76,
    "target_sha256": "9045de51eff029ffb1942227b7abe64629169e84156e917bd774d06061a8eb43",
    "counterpart_proof": {
     "manifest": "regional/proofs/SCES_019.10_MAIN/round8-000.json",
-    "sha256": "f8175713956b0a01b28db35ad71db335a8477d95dd53838283fdeb0e9d5ce661"
+    "sha256": "c626f0a771ec758714f9a0cc119385c103955b2e5c7f128c7d904cea690a946f"
    }
   },
   {
@@ -21310,7 +21310,7 @@
   },
   {
    "name": "FriendlyInit",
-   "source_path": "src/main/text.c",
+   "source_path": "src/main/friendly.c",
    "us_address": "0x80087B10",
    "address": "0x800882a4",
    "size": 656,
@@ -21380,7 +21380,7 @@
   },
   {
    "name": "FriendlyApproxDistance3D",
-   "source_path": "src/main/text.c",
+   "source_path": "src/main/friendly.c",
    "us_address": "0x80088EFC",
    "address": "0x80089690",
    "size": 184,
@@ -21635,7 +21635,7 @@
    ],
    "counterpart_proof": {
     "manifest": "regional/proofs/SCES_019.10_MAIN/round9-000.json",
-    "sha256": "441b88b0973f3d90963fece3c72548940d2c66340b100379c4f9bc11e699aed2"
+    "sha256": "c3b22d62bac3ccf3e9c6567c8003bd8ef6154b5d513e29f67e851442ad85aede"
    }
   },
   {
@@ -22127,12 +22127,12 @@
    ],
    "counterpart_proof": {
     "manifest": "regional/proofs/SCES_019.10_MAIN/round9-000.json",
-    "sha256": "789f569ad92937f0389f69c5c3112f20a36dd446e12b42052cb46351958a0a80"
+    "sha256": "3ba41c1d2dfacffe261108a6d05a2392b3eadc9085d48198b0f78a67d7e89e7c"
    }
   },
   {
    "name": "FriendlyGobjSelectGroupEdge",
-   "source_path": "src/main/text.c",
+   "source_path": "src/main/friendly.c",
    "us_address": "0x80089684",
    "address": "0x80089e18",
    "size": 2600,
@@ -22147,7 +22147,7 @@
    ],
    "counterpart_proof": {
     "manifest": "regional/proofs/SCES_019.10_MAIN/round9-000.json",
-    "sha256": "e4146d9a723fb3e8536e36599f03f4676edcb5e096ac0e3b9a8b7d3be3091524"
+    "sha256": "23a1773423044131a1abbe67e2824f3a6ebfd9470e2fd4f52abf72062942bd44"
    }
   },
   {
@@ -22968,7 +22968,7 @@
    "address": "0x800294C4"
   },
   {
-   "name": "sub_8008B164",
+   "name": "FriendlyGobjGetFoundEdge",
    "address": "0x8008B8F8"
   },
   {
@@ -23184,7 +23184,7 @@
    "address": "0x8001750c"
   },
   {
-   "name": "sub_80086050",
+   "name": "TextExpireStringChain",
    "address": "0x800867bc"
   },
   {
@@ -23364,7 +23364,7 @@
    "address": "0x8006dd64"
   },
   {
-   "name": "sub_80088244",
+   "name": "FriendlyGobjRunCollideLoopOnScratchpad",
    "address": "0x800889d8"
   },
   {
@@ -29381,23 +29381,23 @@
    "proof_manifests": [
     {
      "path": "regional/proofs/SCES_019.10_MAIN/round2-000.json",
-     "sha256": "6d6cf7faef6af7360d6ad392d5734f8f71254e03e36266b256f19c37305c5d1e"
+     "sha256": "fa999f0ee9d12d436192287cd0c64f9088c95461006a71278fd0b22f4360dc66"
     },
     {
      "path": "regional/proofs/SCES_019.10_MAIN/round2-001.json",
-     "sha256": "3e206fded840a928dda1f1883a42f64dbd97ca883d2d126c3313c4f5a4b567e3"
+     "sha256": "be08d9250d248f7adb983291aea7e09ab295f9a5350e9a66b8604aa67b4dbe28"
     },
     {
      "path": "regional/proofs/SCES_019.10_MAIN/round2-002.json",
-     "sha256": "d992411d3e616177778f60286e6de786eab7c307aeaa4c0208e31b348c5b817d"
+     "sha256": "963f164a17ff50b2d33448592b746764382f8916dcbcebcbe7f09bd234d2d57f"
     },
     {
      "path": "regional/proofs/SCES_019.10_MAIN/round2-003.json",
-     "sha256": "760c623386d1f98dd84524e1066ee1a1cb817e24a80f963eeaa612f6ebbff5ba"
+     "sha256": "6298f435c8b17c5f2d1a4675a46fad90335288124d6a5c34ee44cc03a2c784bd"
     },
     {
      "path": "regional/proofs/SCES_019.10_MAIN/round2-004.json",
-     "sha256": "73a353d2e96b5807c0888a740b82a1c9fa99441ba7111173b351ac2d28f84ad9"
+     "sha256": "557ba170ea0896e0fffcff4c18ae9d974833fe24399b8f29efabaa50eac360e9"
     }
    ]
   },
@@ -29411,7 +29411,7 @@
    "proof_manifests": [
     {
      "path": "regional/proofs/SCES_019.10_MAIN/round3-000.json",
-     "sha256": "7568cec921d0ea3a4c82ef354cfede71a7704c33ed79ad05ecb5b09e41a92bc8"
+     "sha256": "40105516e8eb328c00530e6f394f5f397e32b726045e72326e602c1dce7a5101"
     },
     {
      "path": "regional/proofs/SCES_019.10_MAIN/round3-001.json",
@@ -29433,7 +29433,7 @@
    "proof_manifests": [
     {
      "path": "regional/proofs/SCES_019.10_MAIN/round4-000.json",
-     "sha256": "9b79aa6bbf2c5de8a01555fdfde525d915795dbaf14b1f4b1723207f5930540e"
+     "sha256": "8bb45e59acb87664545f10beeee6fc438d758aa92b8af953baaa640ff51ed8df"
     }
    ]
   },
@@ -29483,7 +29483,7 @@
    "proof_manifests": [
     {
      "path": "regional/proofs/SCES_019.10_MAIN/round8-000.json",
-     "sha256": "6ef6c3c5b2e9d8916040fdf710a658214364570d2f63080e0cb197dbb568d507"
+     "sha256": "bc2a3915dd8562db19a1007984b6405a4d7828a6a89908f921ad62ee46cf2061"
     }
    ]
   },
@@ -29497,7 +29497,7 @@
    "proof_manifests": [
     {
      "path": "regional/proofs/SCES_019.10_MAIN/round9-000.json",
-     "sha256": "d480386dca1ad166adb10bc7aa5aa5f409dede4c3c7ecd91c4004cb2a94661d2"
+     "sha256": "e247a191ec79615c072bce88d2d77292efe6b6f0f721e0b187382bb939f11926"
     }
    ]
   },

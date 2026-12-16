@@ -387,9 +387,9 @@ def display_storage(targets):
 
     name = 'TextInitialize'
     check(name, 0x17c, 0x3c048012, 0x2484f5f8, 0x0c021235, 0x24050078)
-    check('sub_800848D4', 8, 0x00809021, 0xafb1001c, 0x24b1ffff)
-    check('sub_800848D4', 0x30, 0x24900028, 0x24020008, 0xae540000)
-    check('sub_800848D4', 0x88, 0xae000000, 0x2610002c, 0x2631ffff, 0x2402ffff, 0x1622ffe6, 0x2652002c)
+    check('TextSpriteInitialize', 8, 0x00809021, 0xafb1001c, 0x24b1ffff)
+    check('TextSpriteInitialize', 0x30, 0x24900028, 0x24020008, 0xae540000)
+    check('TextSpriteInitialize', 0x88, 0xae000000, 0x2610002c, 0x2631ffff, 0x2402ffff, 0x1622ffe6, 0x2652002c)
     yield 0x8011f5f8, 120 * 44, ('MAIN', name, 0x184, 'SfTextSprites')
 
     # Six ordinary windows and one special window. The eighth iteration
