@@ -985,6 +985,10 @@ cursor lines. The packet writers confirm the last word of each packet.
 `InitStreamRequests` and `StreamRequest` agree on thirty 36-byte slots
 and the free flag at offset 28. The table does not supply the overlay base.
 
+`SetupAllLoaded` tests and sets bit 31 of the sound count at bank offset
+12. The linker checks the mask, branch and read-modify-write sequence
+before treating `0x80000000` as a flag rather than an address.
+
 For a relocated base the linker follows straight-line integer instructions
 to actual loads and stores. Only the accessed fields count as storage. The
 scan stops at a control transfer, unknown instruction or base overwrite.

@@ -1173,6 +1173,11 @@ def math_high_bit(name, content, offset):
 # Each entry pairs a reviewed high-bit producer with its consuming
 # instructions. Branches matter: a delay-slot LUI can feed a distant test.
 NUMERIC_USES = {
+    # Test and set the resolved bit in the bank's numSounds word.
+    'SetupAllLoaded': {
+        0x54: (0x3c028000, {0x50: 0x8c43000c, 0x58: 0x00621024, 0x5c: 0x1440002c, 0x64: 0x307500ff}),
+        0x510: (0x3c048000, {0x50c: 0x8c43000c, 0x514: 0x00641825, 0x518: 0xac43000c}),
+    },
     # HA stop notification, CAS event comparisons and sequence flags.
     'EGSDisplayHAStop': {0x4c: (0x3c058000, {0x34: 0x8e02001c, 0x44: 0x8e060024, 0x48: 0x0040f809})},
     'CASAnimEventCB': {

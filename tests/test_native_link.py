@@ -337,6 +337,14 @@ def test_particle_fade_jump_must_reach_the_low_half_before_the_store():
     assert not joint.state_sentinel('ParticleFireShow', text, 0x170)
 
 
+def test_sound_bank_flag_must_update_the_same_count_word():
+    text = bytearray(0x51c)
+    struct.pack_into('<4I', text, 0x50c, 0x8c43000c, 0x3c048000, 0x00641825, 0xac43000c)
+    assert joint.state_sentinel('SetupAllLoaded', text, 0x510)
+    text[0x518] += 4
+    assert not joint.state_sentinel('SetupAllLoaded', text, 0x510)
+
+
 def test_delay_slot_event_requires_branch_to_the_comparison():
     text = bytearray(0x204)
     struct.pack_into('<II', text, 0x138, 0x16e70031, 0x3c028000)
