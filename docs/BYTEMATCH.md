@@ -925,15 +925,15 @@ ELF per module and compares the linked bytes with authenticated retail. These
 are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
-After the twentieth link batch, a clean `python3 tools/native_link.py` run
+After the thirty-second link batch, a clean `python3 tools/native_link.py` run
 matched all 19 final ELFs and the separate INIT call probe with retail, with
 no providers lost from the earlier link:
 
 | Scope | Functions | Code bytes | Initialized data bytes |
 |---|---|---|---|
-| MAIN | 1,973 | 549,784 | 80,264 |
-| Overlays | 208 | 49,148 | 45,728 |
-| Total | 2,181 | 598,932 | 125,992 |
+| MAIN | 1,992 | 557,320 | 80,264 |
+| Overlays | 257 | 63,292 | 46,056 |
+| Total | 2,249 | 620,612 | 126,320 |
 
 These counts need the private PsyQ libraries, so CI does not reproduce
 them and no CI artifact carries them.
