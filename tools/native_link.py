@@ -518,11 +518,7 @@ def scrim_rectangles(targets):
     yield 0x8012f950, 13 * 8, ('INIT', name, 0x24c, 'sf_iscrim_rects_8012F950')
 
 
-def target_storage(targets):
-    # INIT passes the resident record instead of taking the allocation branch.
-    caller = 'InitConfigureSwitchObject'
-    check_storage_words(targets, 'INIT', caller, 0x4c, 0x3c058013, 0x24a5c8b0, 0x00003021,
-                        0x0c00c9e1, 0x00003821)
+def target_record_size(targets):
     name = 'TargetInitGobj'
     check_storage_words(targets, 'MAIN', name, 0x10, 0x00a08021)
     check_storage_words(targets, 'MAIN', name, 0x24, 0x1600000b, 0xafbf0020, 0x0c037905,
@@ -530,7 +526,81 @@ def target_storage(targets):
     check_storage_words(targets, 'MAIN', name, 0x54, 0xae500014)
     check_storage_words(targets, 'MAIN', name, 0x1bc, 0xae0000d4)
     check_storage_words(targets, 'MAIN', name, 0x1dc, 0xa6020000)
-    yield 0x8012c8b0, 216, ('INIT', caller, 0x58, 'sf_init_target_8012C8B0')
+    return 216
+
+
+def overlay_target_storage(targets):
+    size = target_record_size(targets)
+    for bank, caller, call, addr, kind, delay, symbol in (
+            ('BASEEXT', 'ALERTLIGHTObjDispatch', 0x1e4, 0x8014b9d4, 12, 0xa2220022, 'sf_bxal_target_8014B9D4'),
+            ('BASEEXT', 'SPOTLIGHTObjDispatch', 0x4f0, 0x8014b9d4, 12, 0xa2420022, 'sf_bxsp_target_8014B9D4'),
+            ('MUSEUM', 'TGTMUSEUMObjDispatch', 0x1c0, 0x80147c58, 3, 0xa2020022, 'sf_mplane_target_80147C58'),
+            ('MUSEUM2', 'TGTMUSEUM2ObjDispatch', 0x1b4, 0x80147c54, 10, 0xa2020022, 'sf_m2win_target_80147C54')):
+        check_storage_words(targets, bank, caller, call - 20, 0x3c050000 | ((addr + 0x8000) >> 16),
+                            0x24a50000 | (addr & 0xffff), 0x00003021, 0x00003821,
+                            0x24020000 | kind, 0x0c00c9e1, delay)
+        yield addr, size, (bank, caller, call, symbol)
+
+
+def menu_stack_storage(targets):
+    # The tenth source read reaches the separately witnessed word at 0x801464b0.
+    name = 'MenuPushMenu'
+    check_storage_words(targets, 'MENU', name, 0x1c, 0x00003021, 0x24c50001, 0x00051040,
+                        0x3c018014, 0x00220821, 0x9024649c, 0x00061840, 0x3c018014, 0x00230821,
+                        0xa024649c, 0x3c018014, 0x00220821, 0x9022649d, 0x00a03021,
+                        0x3c018014, 0x00230821, 0xa022649d, 0x28c2000a, 0x1440ffee, 0)
+    yield 0x8014649c, 10 * 2, ('MENU', name, 0x40, 'sf_menu_stack_8014649C')
+
+
+def subway3_train_storage(targets):
+    # The reset precedes the train scan. Only the first iteration is statically
+    # located; the five-car stride is not proof of the number of cars or trains.
+    bank = 'SUBWAY3'
+    check_storage_words(targets, bank, 'iSubway3Init', 0x48, 0x0c051a52, 0xa1020000, 0x00002021,
+                        0x3c038015, 0x24638cd0, 0x90620000, 0x24050018, 0x34420010,
+                        0x304200df, 0x0c01af84, 0xa0620000)
+    check_storage_words(targets, bank, 'Subway3FlashlightInit', 0x58, 0x3c048015, 0x24848cd0,
+                        0x90830000, 0x24020028, 0x3c018015, 0xac228c3c, 0x3c018015,
+                        0xac348cac, 0x3c018015, 0xac358cb0, 0x306300ec, 0xa0830000)
+    check_storage_words(targets, bank, 'iSubway3Init', 0x1e0, 0x2402ffff, 0x14620005,
+                        0x240501ae, 0x0c051a7e, 0x2631004c)
+    name = 'Subway3BuildTrain'
+    check_storage_words(targets, bank, name, 8, 0x00005021, 0x3c028015, 0x24428cd0, 0x00404821,
+                        0x3c0f8015, 0x25ef8cb4, 0x3c0c8015, 0x258c8b84, 0x91220000, 0x240e0007,
+                        0x304200f3, 0xa1220000)
+    check_storage_words(targets, bank, name, 0x60, 0x91230000, 0x95040002, 0x30630003,
+                        0x00031080, 0x00431021, 0x00021040, 0x004f1021, 0x000a1840, 0x00621821,
+                        0xa4640000, 0x91230000, 0x000a2100, 0x30630003, 0x00031080, 0x00431021,
+                        0x8d030008, 0x00021100, 0x8c63000c, 0x00441021, 0x8c630014, 0x004c1021, 0xac430000)
+    check_storage_words(targets, bank, name, 0xb8, 0x91230000, 0x00005821, 0x30630003,
+                        0x00031080, 0x00431021, 0x8d030008, 0x00021100, 0x8c63000c, 0x00441021,
+                        0x8c630018, 0x004c1021, 0xac430004, 0x91230000, 0x00003821, 0x30630003,
+                        0x00031080, 0x00431021, 0x8d030008, 0x00021100, 0x8c63000c, 0x00441021,
+                        0x8c63001c, 0x004c1021, 0xac430008)
+    check_storage_words(targets, bank, name, 0x200, 0x316200ff, 0x1440ff96, 0x254a0001,
+                        0x3c048015, 0x24848cd0, 0x90820000, 0, 0x30420003, 0x3c018015,
+                        0x00220821, 0xa02a8ccc, 0x90830000, 0, 0x30620003, 0x24420001,
+                        0x30420003, 0x306300fc, 0x00621825, 0xa0830000)
+    yield 0x80148cb4, 2, (bank, name, 0x84, 'sf_subway3_car_ids_80148CB4')
+    yield 0x80148b84, 12, (bank, name, 0xb4, 'sf_subway3_car_pos_80148B84')
+    yield 0x80148ccc, 1, (bank, name, 0x228, 'sf_subway3_car_counts_80148CCC')
+
+
+def overlay_storage(targets, bounds):
+    for evidence in (overlay_target_storage, menu_stack_storage, subway3_train_storage):
+        for addr, size, proof in evidence(targets):
+            bank = proof[0]
+            if not bounds.get(bank) or not bounds[bank][0] <= addr <= bounds[bank][1] - size:
+                raise ValueError('Storage outside zero tail: ' + bank)
+            yield addr, size, proof
+
+
+def target_storage(targets):
+    # INIT passes the resident record instead of taking the allocation branch.
+    caller = 'InitConfigureSwitchObject'
+    check_storage_words(targets, 'INIT', caller, 0x4c, 0x3c058013, 0x24a5c8b0, 0x00003021,
+                        0x0c00c9e1, 0x00003821)
+    yield 0x8012c8b0, target_record_size(targets), ('INIT', caller, 0x58, 'sf_init_target_8012C8B0')
 
     name = 'TargetResetLevelState'
     check_storage_words(targets, 'MAIN', name, 0, 0x2404ffff, 0x24030038)
@@ -996,6 +1066,8 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
     spans = {(camera, 4): witness, (result, 8): copy, (header, 64): transfer}
     bounds = {s['id']: s['storage_bounds'] for s in scopes}
     bank_spans = defaultdict(dict)
+    for addr, size, proof in overlay_storage(targets, bounds):
+        bank_spans[proof[0]].setdefault((addr, size), proof)
     for evidence in (player_storage, sprite_storage, display_storage, request_storage, message_storage,
                      polygon_storage, file_animation_storage, indexed_fields, hip_motion_storage,
                      collision_box_storage, fake_face_storage, collision_parameters, stream_request_storage,

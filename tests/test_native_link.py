@@ -309,6 +309,21 @@ def test_init_target_argument_requires_the_matching_main_record_extent():
         next(joint.target_storage(targets))
 
 
+def test_overlay_target_needs_the_static_argument_and_full_bank_extent(monkeypatch):
+    monkeypatch.setattr(joint, 'target_record_size', lambda targets: 216)
+    code = bytearray(0x1ec)
+    struct.pack_into('<7I', code, 0x1d0, 0x3c058015, 0x24a5b9d4, 0x00003021, 0x00003821,
+                     0x2402000c, 0x0c00c9e1, 0xa2220022)
+    targets = {('BASEEXT', 'ALERTLIGHTObjDispatch'): code}
+    bounds = {'BASEEXT': (0x8014b954, 0x8014baac)}
+    assert next(joint.overlay_storage(targets, bounds))[:2] == (0x8014b9d4, 216)
+    with pytest.raises(ValueError, match='BASEEXT'):
+        next(joint.overlay_storage(targets, {'BASEEXT': (0x8014b954, 0x8014baab)}))
+    code[0x1d4] += 4
+    with pytest.raises(ValueError, match='ALERTLIGHTObjDispatch'):
+        next(joint.overlay_storage(targets, bounds))
+
+
 def test_free_list_terminator_must_be_in_the_last_initialized_node():
     init = bytearray(0x94)
     struct.pack_into('<11I', init, 4, 0x00001821, 0x3c028012, 0x24422a94, 0x2445ffe8, 0x00402021,

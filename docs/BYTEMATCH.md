@@ -1002,6 +1002,19 @@ offsets 0 and 212 on the shared path. The separate eight CAS slots at
 `0x8012C860` have matching reset and search loops. Neither span includes
 the SDK storage between them.
 
+BASEEXT's alert and spot lights both pass `0x8014B9D4` to the same
+constructor. MUSEUM and MUSEUM2 pass `0x80147C58` and `0x80147C54`,
+respectively. Each 216-byte record must fit its own bank's zero tail.
+CHOPPER passes a pointer loaded at runtime, not a fixed record address.
+
+`MenuPushMenu` shifts ten two-byte entries. Only the destinations count
+as stack storage: the last read reaches the word reset by `MenuResetState`.
+In SUBWAY3 the flashlight initializer clears the train index before the
+object scan. `Subway3BuildTrain` starts at car zero, so the first ID,
+first three position coordinates and first count have fixed addresses.
+The five-car stride does not establish either array's capacity or justify
+claiming the fourth word of the position.
+
 `GameCameraScrimInit` builds thirteen eight-byte rectangles in resident
 storage. `NPCInitTerrainGenerator` uses the same GP-relative halfword
 that `NPCInit` resets at `0x801169BA`; the two bytes before it are not
