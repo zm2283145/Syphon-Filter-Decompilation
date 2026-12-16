@@ -125,7 +125,7 @@ void PLAYERObjDispatch(void *msgArg)
     extern void sfPoJoyDeactivate_(void) __asm__("JoystickDeactivate");
     extern void sfPoJoyActivate_(void) __asm__("JoystickActivate");
     extern void sfPoCamElevator_(int32_t on, int32_t a, int32_t b) __asm__("GameCameraSetModeGetBehind");
-    extern void sfPoCamDeath_(int32_t on, int32_t a, SfPoGobj *gobj, int32_t b, void *c, void *d, void *e, int32_t f) __asm__("sub_8001D494");
+    extern void sfPoCamDeath_(int32_t on, int32_t a, SfPoGobj *gobj, int32_t b, void *c, void *d, void *e, int32_t f) __asm__("GameCameraSetModeDeath");
     extern void sfPoCamMoveInfo_(SfPoCamera *cam, int32_t a, int32_t b, int32_t c) __asm__("CameraAccessMoveInfo");
     extern void sfPoQueuedXA_(int32_t id, int32_t gobj) __asm__("SysSoundPlayQueuedXA");
     extern SfPoGobj *sfPoPrimary_(void) __asm__("GameCameraGetPrimaryGobj");

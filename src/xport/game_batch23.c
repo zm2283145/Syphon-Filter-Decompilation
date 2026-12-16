@@ -986,7 +986,7 @@ uint32 sub_800C8EE8(sint32 a1)
     fade = r_s16(SF_DRAFT_GP + 2162u);
     if ((fade == 255 && r_s16(SF_DRAFT_GP + 2160u) > 0) || (fade == floor && r_s16(SF_DRAFT_GP + 2160u) < 0))
     {
-        sub_800CA6EC();
+        DoFadeCallback();
         color = (uint8)r_s16(SF_DRAFT_GP + 2162u);
     }
     else

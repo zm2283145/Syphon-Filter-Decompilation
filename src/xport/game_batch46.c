@@ -41,7 +41,7 @@ uint32 TextExpirePersistentStrings(void)
     return current;
 }
 
-uint32 sub_800CA6EC(void)
+uint32 DoFadeCallback(void)
 {
     FUNCTION_MARKER(0x800CA6ECu, "SCUS_942.40");
     uint32 callback = r_u32(SF_DRAFT_GP + 0x878u);

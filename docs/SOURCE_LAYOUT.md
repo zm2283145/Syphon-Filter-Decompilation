@@ -110,6 +110,9 @@ old name remains. The tool also renames aliases that embed the name, such as `sf
 `config/function_name_updates_batch2.json` records three prototype names (`TextSpriteInitialize`,
 `FriendlyGobjGetFoundEdge` and `ShadowCalculateProjectionMatrix`) and nine descriptive names
 inferred from the text and Friendly callers and bodies.
+`config/function_name_updates_batch3.json` records the prototype and demo name
+`GameCameraSetModeDeath`, the demo name `DoFadeCallback`, and three names inferred from
+the state, camera and targeting code.
 Pinned source and body hashes and the progress reports must then be refreshed and verified.
 
 ## Shared layouts

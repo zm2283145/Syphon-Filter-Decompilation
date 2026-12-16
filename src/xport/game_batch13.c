@@ -107,7 +107,7 @@ sint32 GameCameraSnapToTargets(void)
     sf_1e8a4_publish(position, complete, 1u);
     sf_1e8a4_orientation();
     sf_CameraAccessMoveInfo(r_u32(SF_ADDR_gCamera), 1, 1, 0);
-    sub_8001B51C();
+    CameraMapTargetToView();
     GameCameraPlaceOrbit();
 
     complete = sf_1e8a4_snapshot(0x1B4u, 0x1ECu, position);
@@ -1539,7 +1539,7 @@ sint32 sub_80021B68(uint32 a1, uint32 a2, sint32 a3)
 LABEL_29:
     v19 = 1;
     if (v12)
-        sub_8001D494(1, v12, v6, 0, (sint32)sf_draft_guest_address(&position), (sint32)sf_draft_guest_address(&delta), (sint32)0x80118438u, position_valid);
+        GameCameraSetModeDeath(1, v12, v6, 0, (sint32)sf_draft_guest_address(&position), (sint32)sf_draft_guest_address(&delta), (sint32)0x80118438u, position_valid);
     if (a2 == 96)
         sub_80020224(0);
     if ((uint8)sf_SysSoundIsXAPlaying())

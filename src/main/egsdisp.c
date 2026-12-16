@@ -1533,7 +1533,7 @@ void EGSDisplaySortFade(uint32_t **ot)
 #define SfFadeModes ((SfSfMode *)sf_draft_guest_ptr(0x801223E8u))
 #endif
     extern void SetDrawMode(void *p, int dfe, int dtd, int tpage, void *tw);
-    extern void sub_800CA6EC(void);
+    extern void DoFadeCallback(void);
     uint32_t *otp = ot[1];
     SfSfTile *tile = &SfFadeTiles[SfDisplayBufferIndex];
     SfSfMode *mode = &SfFadeModes[SfDisplayBufferIndex];
@@ -1560,7 +1560,7 @@ void EGSDisplaySortFade(uint32_t **ot)
         }
     }
     if ((SfHalf_801164DA == 0xFF && SfHalf_801164D8 > 0) || (SfHalf_801164DA == ambient && SfHalf_801164D8 < 0)) {
-        sub_800CA6EC();
+        DoFadeCallback();
         c = SfHalf_801164DA;
     } else {
         SfHalf_801164DA += SfHalf_801164D8;
@@ -2322,7 +2322,7 @@ void EGSDisplayResetBuffers(void)
 
 
 /* SF1 unit: egs_misc_b part 18 of 28 */
-void sub_800CA6EC(void)
+void DoFadeCallback(void)
 {
     SfMainBCallback callback = SfPendingDisplayCallback;
     if (callback != 0) {
@@ -2341,7 +2341,7 @@ void EGSDisplayFadeFull(void)
     SfHalf_801164D8 = 1;
     SfHalf_801164DA = 255;
     EGSDisplayResetBuffers();
-    sub_800CA6EC();
+    DoFadeCallback();
 }
 
 /* 0x800CCB40: EGSDisplayReinitCameras (prototype and demo MAP name). Resets the camera, display-list, flash, point-source and fade state, clears the 12 display interrupts and reinitializes the damage and image tables. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
@@ -2398,7 +2398,7 @@ void EGSDisplayFadeClear(void)
 {
     SfHalf_801164D8 = 0;
     SfHalf_801164DA = gAmbientLightBytes[0];
-    sub_800CA6EC();
+    DoFadeCallback();
 }
 
 

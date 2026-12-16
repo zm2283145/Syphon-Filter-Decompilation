@@ -1457,7 +1457,7 @@ sint32 sf_SoundRegisterVABWhole(sint32 a0, sint32 a1)
     return (sint32)sf_draft_call(0x800BED9Cu, 3u, arguments);
 }
 
-void sf_sub_800CA6EC(void)
+void sf_DoFadeCallback(void)
 {
     uint32 callback = *SF_DRAFT_PTR(uint32, 0x801164E0u);
 

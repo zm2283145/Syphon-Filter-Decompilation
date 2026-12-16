@@ -795,7 +795,7 @@ void PLAYERObjDispatch(uint32 a1)
                         sf_CASRequestAction((*SF_DRAFT_PTR(__int16, (v4 + 2))), 13);
                     (*SF_DRAFT_PTR(uint8, 0x80116B7Cu)) = 0;
                     sub_8001CB20(0, 0, 0, 0);
-                    sub_8001D494(1, 9, v4, 0, 0, 0, 0, 0);
+                    GameCameraSetModeDeath(1, 9, v4, 0, 0, 0, 0, 0);
                     v66 = (*SF_DRAFT_PTR(uint32, 0x80010B24u));
                     v67 = (*SF_DRAFT_PTR(uint32, 0x80010B28u));
                     v68 = (*SF_DRAFT_PTR(uint32, 0x80010B2Cu));
@@ -835,7 +835,7 @@ void PLAYERObjDispatch(uint32 a1)
             }
             else
             {
-                sub_8001D494(0, 9, v4, 0, 0, 0, 0, 1);
+                GameCameraSetModeDeath(0, 9, v4, 0, 0, 0, 0, 1);
                 sf_GameCameraRequestGetBehind();
                 sf_GameSysSetLetterBoxMode(0);
                 sf_JoystickActivate();

@@ -137,7 +137,7 @@ sint32 sf_StringObjectiveObjectsRemaining2(uint32 output, uint32 format, uint32 
 /* sf_GameSysJoystickSetMode moved to recovered/joystick.c. */
 // FUNCTION_MARKER 0x8001B51Cu 0x8001b51c
 /* TODO Unverified semantic draft; resolve SDK and guest object adapters */
-sint32 sub_8001B51C(void)
+sint32 CameraMapTargetToView(void)
 {
     FUNCTION_MARKER(0x8001B51Cu, "SCUS_942.40");
     int v0 = SF_DRAFT_GP;

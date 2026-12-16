@@ -584,7 +584,7 @@ sint32 GameCameraUpdateCallback(void)
     {
         sub_8001D9A4();
         sub_8001E314();
-        sub_8001B51C();
+        CameraMapTargetToView();
         GameCameraPlaceOrbit();
         /* Native fourth-word padding follows the reviewed XYZ request contract */
         GameCameraSetLookAhead(sf_draft_guest_address(output));

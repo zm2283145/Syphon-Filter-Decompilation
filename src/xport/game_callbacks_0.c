@@ -79,7 +79,7 @@ sint32 CameraSaveAndScaleDisplays(void);
 sint32 sub_8001B040(void);
 sint32 sub_8001B120(uint32 a1);
 sint32 CameraMapMoveToView(uint32 a1, uint32 a2);
-sint32 sub_8001B51C(void);
+sint32 CameraMapTargetToView(void);
 sint32 sf_GameCameraApplyMode(sint32 a1, sint32 a2, sint8 a3);
 sint32 sub_8001C960(sint32 a1);
 sint32 sub_8001C978(void);
@@ -95,7 +95,7 @@ uint32 sub_8001D0AC(uint8 enabled, uint32 property, uint32 position, uint32 payl
 uint32 sub_8001D1F0(uint8 enabled, uint32 entity, uint32 other, uint8 flag);
 uint32 sub_8001D29C(uint32 index, uint32 value, uint32 optional_a, uint32 optional_b, uint32 first, uint32 second, uint8 flag);
 sint32 sf_GameCameraSetMode(sint32 kind, sint32 a1, sint32 a2, sint32 a3, sint32 extra16, sint32 extra20, sint32 extra24, uint8 mode, uint8 flag);
-sint32 sub_8001D494(uint8 mode, sint32 a1, sint32 a2, sint32 a3, sint32 extra16, sint32 extra20, sint32 extra24, uint8 flag28);
+sint32 GameCameraSetModeDeath(uint8 mode, sint32 a1, sint32 a2, sint32 a3, sint32 extra16, sint32 extra20, sint32 extra24, uint8 flag28);
 sint32 sub_8001D5A4(void);
 sint32 sub_8001D5AC(void);
 sint32 sub_8001D924(uint32 a1);
@@ -541,7 +541,7 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)CameraMapMoveToView((uint32)args[0], (uint32)args[1]);
         return 1;
     case 0x8001B51Cu:
-        *result = (uint32)sub_8001B51C();
+        *result = (uint32)CameraMapTargetToView();
         return 1;
     case 0x8001B584u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
@@ -622,7 +622,7 @@ sint32 sf_callbacks_page_0(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8001D494u:
         if (argc < 8u) sf_callback_arity_error(target, 8u, argc);
-        *result = (uint32)sub_8001D494((uint8)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3], (sint32)args[4], (sint32)args[5], (sint32)args[6], (uint8)args[7]);
+        *result = (uint32)GameCameraSetModeDeath((uint8)args[0], (sint32)args[1], (sint32)args[2], (sint32)args[3], (sint32)args[4], (sint32)args[5], (sint32)args[6], (uint8)args[7]);
         return 1;
     case 0x8001D5A4u:
         *result = (uint32)sub_8001D5A4();

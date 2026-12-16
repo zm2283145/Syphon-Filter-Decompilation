@@ -32,8 +32,8 @@ void TargetUpdateLinkRange(uint8_t *objPtr)
 
 
 /* SF1 unit: claude_main_r3 part 28 of 35 */
-/* 0x80030EEC: sub_80030EEC (retail inventory name). Copies the animation frame into an actor state (or clears it for non-player actors) depending on the player mode flags and the target mode. Match-main round 3, reconstructed from the US retail executable. */
-void sub_80030EEC(uint8_t *obj)
+/* 0x80030EEC: TargetUpdateAnimationFrame (authored name). Copies the animation frame into an actor state (or clears it for non-player actors) depending on the player mode flags and the target mode. Match-main round 3, reconstructed from the US retail executable. */
+void TargetUpdateAnimationFrame(uint8_t *obj)
 {
     typedef struct SfAwAnim {
         uint8_t pad00[44];
@@ -937,7 +937,7 @@ void TargetInitGobj(void *object, void *info, int32_t kind, uint8_t reaction)
     extern void *sfTgAlloc(int32_t size) __asm__("EGSMemMalloc");
     extern void sfTgAssert(int32_t enabled, int32_t code, char *file, int32_t line) __asm__("EGSDebugAssert");
     extern void sfTgA(void) __asm__("TargetUpdateLinkRange");
-    extern void sfTgB(void) __asm__("sub_80030EEC");
+    extern void sfTgB(void) __asm__("TargetUpdateAnimationFrame");
     extern void sfTgC(void) __asm__("sub_80030FA4");
     extern void sfTgD(void) __asm__("TargetUpdateAimSway");
     extern void sfTgE(void) __asm__("TargetCalcAimScore");

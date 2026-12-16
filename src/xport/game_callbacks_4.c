@@ -133,7 +133,7 @@ sint32 sub_800C956C(sint8 a1);
 sint32 sub_800C964C(void);
 uint32 EGSDisplaySort(uint32 a1, sint32 a2);
 sint32 EGSDisplayResetBuffers(void);
-uint32 sub_800CA6EC(void);
+uint32 DoFadeCallback(void);
 uint32 sub_800CA718(void);
 uint32 EGSDisplayFadeClear(void);
 sint32 EGSDisplayFadeStart(uint32 a1, uint32 a2, sint32 a3);
@@ -718,7 +718,7 @@ sint32 sf_callbacks_page_4(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)EGSDisplayResetBuffers();
         return 1;
     case 0x800CA6ECu:
-        *result = (uint32)sub_800CA6EC();
+        *result = (uint32)DoFadeCallback();
         return 1;
     case 0x800CA718u:
         *result = (uint32)sub_800CA718();

@@ -22,7 +22,7 @@ uint32 sub_8006C0BC(sint32 mode, uint32 channel, sint32 entity, uint32 left_outp
     return (uint32)sub_8006B90C(mode, channel, entity, 0u, left_output, right_output);
 }
 
-sint32 sub_8001D494(uint8 mode, sint32 a1, sint32 a2, sint32 a3, sint32 extra16, sint32 extra20, sint32 extra24, uint8 flag28)
+sint32 GameCameraSetModeDeath(uint8 mode, sint32 a1, sint32 a2, sint32 a3, sint32 extra16, sint32 extra20, sint32 extra24, uint8 flag28)
 {
     FUNCTION_MARKER(0x8001D494u, "SCUS_942.40");
     return sf_GameCameraSetMode(12, a1, a2, a3, extra16, extra20, extra24, mode, flag28);

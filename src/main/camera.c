@@ -2020,8 +2020,8 @@ void CameraMapMoveToView(void *vArg, void *outArg)
 
 
 /* SF1 unit: claude_main_r1 part 22 of 29 */
-/* 0x8001B51C: sub_8001B51C (retail inventory name). Copies the camera target (only its x when camera mode word 760 is zero) and passes it with the record at 0x8011921C to CameraMapMoveToView. Match-main round 2, reconstructed from the US retail executable. */
-void sub_8001B51C(void)
+/* 0x8001B51C: CameraMapTargetToView (authored name). Copies the camera target (only its x when camera mode word 760 is zero) and passes it with the record at 0x8011921C to CameraMapMoveToView. Match-main round 2, reconstructed from the US retail executable. */
+void CameraMapTargetToView(void)
 {
     typedef struct SfCamView {
         uint8_t pad000[760];

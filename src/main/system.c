@@ -308,9 +308,9 @@ void SysLoadTextureCacheOverlay(const char * name, uint32_t flags)
 
 
 /* SF1 unit: demo_map_matches part 16 of 270 */
-/* 0x80015CA0: sub_80015CA0 (generic name). Forces the interface off, calls EGSDisplayFadeClear and pops the system state. Unnamed in both MAPs (static in the prototype, at 0x8001593C), so the generic name is kept. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80015CA0: SysFinishStallCallback (authored name). Forces the interface off, calls EGSDisplayFadeClear and pops the system state. Unnamed in both MAPs (static in the prototype at 0x8001593C). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_80015CA0(void)
+void SysFinishStallCallback(void)
 {
     extern void InterfaceForceOff(void);
     extern void EGSDisplayFadeClear(void);
@@ -474,7 +474,7 @@ void SfSysStateApply(int32_t state, int32_t push)
     extern uint32_t EGSMemAvail(void);
     extern int32_t EGSDisplayMalloc(int32_t size);
     extern void SysStall(char *overlay, int32_t mode, void (*callback)(void));
-    extern void sub_80015CA0(void);
+    extern void SysFinishStallCallback(void);
     extern void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
 
     gSystemState = state;
@@ -516,7 +516,7 @@ void SfSysStateApply(int32_t state, int32_t push)
     case 7:
         if (push) {
             SfStreamFlags &= ~1;
-            SysStall(SfStateStallOverlay_80115CA8, 14, sub_80015CA0);
+            SysStall(SfStateStallOverlay_80115CA8, 14, SysFinishStallCallback);
         }
         break;
     case 8:

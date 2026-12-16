@@ -20,7 +20,7 @@ uint32 sub_800CA718(void)
     *SF_DRAFT_PTR(_WORD, (v0 + 2160)) = 1;
     *SF_DRAFT_PTR(_WORD, (v0 + 2162)) = 255;
     EGSDisplayResetBuffers();
-    return sub_800CA6EC();
+    return DoFadeCallback();
 }
 
 // FUNCTION_MARKER 0x800201A8u 0x800201a8
@@ -124,7 +124,7 @@ uint32 EGSDisplayFadeClear(void)
     v1 = r_u8(0x800D37F4u);
     *SF_DRAFT_PTR(_WORD, (v0 + 2160)) = 0;
     *SF_DRAFT_PTR(_WORD, (v0 + 2162)) = v1;
-    return sub_800CA6EC();
+    return DoFadeCallback();
 }
 
 // FUNCTION_MARKER 0x80040128u 0x80040128

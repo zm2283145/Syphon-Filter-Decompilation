@@ -1,0 +1,57 @@
+{
+ "schema_version": 1,
+ "scope": "US MAIN game camera, target animation and callbacks. Prototype correspondence includes the demo MAP. Behavior names are descriptive, not recovered originals. No matching credit.",
+ "source_reference": "MrSapps/UnfilteredSyphon 8950f27 (prototype orientation, used with the author's permission)",
+ "renamed_unique_addresses": 5,
+ "renamed_definition_count": 5,
+ "function_definitions_preserved": true,
+ "entries": [
+  {
+   "old_name": "sub_80015CA0",
+   "new_name": "SysFinishStallCallback",
+   "retail_address": "0x80015CA0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": ["src/main/system.c"],
+   "identity_evidence": "SfSysStateApply passes this callback to SysStall on state 7 push. It forces the interface off, clears the fade and pops the system state. Prototype static at 0x8001593C, unnamed in both MAPs."
+  },
+  {
+   "old_name": "sub_8001B51C",
+   "new_name": "CameraMapTargetToView",
+   "retail_address": "0x8001B51C",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": ["src/main/camera.c"],
+   "identity_evidence": "Game camera update and snap paths call this wrapper. It passes the camera target to CameraMapMoveToView with the output at 0x8011921C. Mode zero only initializes the X component."
+  },
+  {
+   "old_name": "sub_8001D494",
+   "new_name": "GameCameraSetModeDeath",
+   "retail_address": "0x8001D494",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": ["src/main/gamecam.c"],
+   "identity_evidence": "Prototype and demo SIPHON.MAP name immediately before GameCameraResetModeToDefault. GameCamDeathViewCASAnimCB invokes this wrapper with the death view; it forwards the arguments to GameCameraSetMode with mode 12.",
+   "original_symbol": "GameCameraSetModeDeath"
+  },
+  {
+   "old_name": "sub_80030EEC",
+   "new_name": "TargetUpdateAnimationFrame",
+   "retail_address": "0x80030EEC",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": ["src/main/target.c"],
+   "identity_evidence": "TargetInitGobj installs this in actions[1] for profiles 1 and 2. It updates the targeting state's frame from the animation for the player flag pair or target mode 2, clearing the non-player frame first."
+  },
+  {
+   "old_name": "sub_800CA6EC",
+   "new_name": "DoFadeCallback",
+   "retail_address": "0x800CA6EC",
+   "name_origin": "prototype_correspondence",
+   "confidence": "high",
+   "origin_files": ["src/main/egsdisp.c"],
+   "identity_evidence": "Demo MAP lists DoFadeCallback immediately before the 56-byte EGSDisplayFadeFull, as recorded at US 0x800CA718. Both FadeFull and FadeClear call this 44-byte routine. It clears the callback installed by EGSDisplayFadeStart before invoking it.",
+   "original_symbol": "DoFadeCallback"
+  }
+ ]
+}

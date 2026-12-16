@@ -342,7 +342,7 @@ sint32 sub_80029CC4(uint32 a1)
 
 /* EGSFileOpenFog moved unchanged to s/egsfile.c; direct compiled assertion path. */
 
-sint32 sub_80030EEC(sint32 a1)
+sint32 TargetUpdateAnimationFrame(sint32 a1)
 {
     uint32 actor = (uint32)a1;
     uint32 control, target, result;

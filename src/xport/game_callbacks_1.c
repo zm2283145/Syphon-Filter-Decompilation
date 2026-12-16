@@ -51,7 +51,7 @@ sint32 sub_80030CB8(void);
 sint32 sub_80030CC0(void);
 uint32 SniperCameraSetup(uint32 object);
 sint32 TargetUpdateLinkRange(sint32 a1);
-sint32 sub_80030EEC(sint32 a1);
+sint32 TargetUpdateAnimationFrame(sint32 a1);
 uint32 sub_80030FA4(sint32 a1);
 uint32 TargetUpdateAimSway(sint32 a1);
 sint32 TargetCalcAimScore(sint32 a1);
@@ -400,7 +400,7 @@ sint32 sf_callbacks_page_1(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x80030EECu:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);
-        *result = (uint32)sub_80030EEC((sint32)args[0]);
+        *result = (uint32)TargetUpdateAnimationFrame((sint32)args[0]);
         return 1;
     case 0x80030FA4u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);

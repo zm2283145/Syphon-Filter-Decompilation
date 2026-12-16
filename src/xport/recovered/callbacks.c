@@ -2377,7 +2377,7 @@ case 0x800D9DE4u:
         { uint32 value = (uint32)sf_SoundRegisterVABWhole((sint32)args[0], (sint32)args[1]); if (result) *result = value; }
         return 1;
     case 0x800CA6ECu:
-        sf_sub_800CA6EC();
+        sf_DoFadeCallback();
         if (result) *result = 0u;
         return 1;
     case 0x800D7A28u:

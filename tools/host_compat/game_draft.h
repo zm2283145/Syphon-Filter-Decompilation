@@ -671,7 +671,7 @@ uint32 sf_UseSetSwitchCallback(uint32 callback);
 sint32 sf_SaveIsPlayerVirginal(void);
 sint32 sf_ShadowRequestDraw(sint32 a1);
 sint32 sf_SoundRegisterVABWhole(sint32 a0, sint32 a1);
-void sf_sub_800CA6EC(void);
+void sf_DoFadeCallback(void);
 sint32 sf_EGSDeviceGraphicsSetResolution(sint32 width, sint32 height);
 void sf_EGSDeviceVibrateStopInterrupt(sint32 index);
 sint32 sf_EGSFrameUpdateNode(void);

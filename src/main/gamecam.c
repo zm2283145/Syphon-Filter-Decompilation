@@ -422,9 +422,9 @@ void GameCameraSetMode(int32_t mode, int32_t kind, int32_t a2, int32_t a3, SfVec
 
 
 /* SF1 unit: demo_map_matches part 100 of 270 */
-/* 0x8001D494: sub_8001D494 (prototype and demo SIPHON.MAP name GameCameraSetModeDeath (directly before GameCameraResetModeToDefault); already bound under this name for its callers). Selects the death camera mode (12) through GameCameraSetMode, passing the caller's arguments through with `enabled` and `option` as the trailing bytes. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8001D494: GameCameraSetModeDeath (prototype and demo SIPHON.MAP name, directly before GameCameraResetModeToDefault). Selects the death camera mode (12) through GameCameraSetMode, passing the caller's arguments through with `enabled` and `option` as the trailing bytes. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void sub_8001D494(uint8_t enabled, int32_t kind, int32_t a2, int32_t a3, SfVector3 *position, int32_t a5, int32_t extra, uint8_t option)
+void GameCameraSetModeDeath(uint8_t enabled, int32_t kind, int32_t a2, int32_t a3, SfVector3 *position, int32_t a5, int32_t extra, uint8_t option)
 {
     extern void GameCameraSetMode(int32_t mode, int32_t kind, int32_t a2, int32_t a3, SfVector3 *position, int32_t a5, int32_t extra, uint8_t enabled, uint8_t option);
 
@@ -883,7 +883,7 @@ void GameCameraSnapToTargets(void)
     extern void sfCcWatch(SfGteVector *) __asm__("GameCameraSetLookAhead");
     extern void sub_8001D9A4(void);
     extern void sub_8001E314(void);
-    extern void sub_8001B51C(void);
+    extern void CameraMapTargetToView(void);
     extern void GameCameraClampCollision(void);
     SfGteVector pos;
     SfGteVector look;
@@ -937,7 +937,7 @@ void GameCameraSnapToTargets(void)
     sfCcCamera->moveTarget = look;
     sfCcCamera->moveScale = ones;
     sfCcMoveInfo(sfCcCamera, 1, 1, 0);
-    sub_8001B51C();
+    CameraMapTargetToView();
     sfCcOrbit(0);
     if (sfCcCamera->pos.mode == 0) {
         pos.vx = sfCcCamera->pos.target.vx;
@@ -1063,7 +1063,7 @@ int32_t GameCameraUpdateCallback(void)
     extern void GameCameraSnapToTargets(void);
     extern void sub_8001D9A4(void);
     extern void sub_8001E314(void);
-    extern void sub_8001B51C(void);
+    extern void CameraMapTargetToView(void);
     extern int32_t GameCameraClampCollision(void);
     extern uint8_t SfByte_8011921A;
     extern int32_t SfGameCameraAction;
@@ -1076,7 +1076,7 @@ int32_t GameCameraUpdateCallback(void)
     } else {
         sub_8001D9A4();
         sub_8001E314();
-        sub_8001B51C();
+        CameraMapTargetToView();
         sfCeOrbit(0);
         GameCameraSetLookAhead(pos);
         SF_SPAD_STACK_ENTER();
@@ -2434,7 +2434,7 @@ void CAMERAObjDispatch(uint8_t *message)
 
 
 /* SF1 unit: counterpart_matches part 112 of 127 */
-/* 0x80021B68: GameCamDeathViewCASAnimCB (prototype MAP name). Player death-animation callback: letterboxes the screen, takes a randomised side-on view direction from the player facing and, for the retail death animations 15-18, 77, 81 and 96, may place a close death camera (sub_8001D494) looking back at the body. Retail adds animation 20 (forwarded to PlayerLandCASAnimCB, with a view unless the camera is in mode 12), takes the camera flag as a third argument, and either stops a playing XA, plays the forced track in SfWord_80116B4C, or picks a random quip from the D_80103E38, D_80103E7C or D_80103EC0 (prototype mQuipDeaths) tables. gameObjectsInfo, gPlayerOffset and SfWord_80116B4C are reached absolutely (--absolute-externs). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x80021B68: GameCamDeathViewCASAnimCB (prototype MAP name). Player death-animation callback: letterboxes the screen, takes a randomised side-on view direction from the player facing and, for the retail death animations 15-18, 77, 81 and 96, may place a close death camera (GameCameraSetModeDeath) looking back at the body. Retail adds animation 20 (forwarded to PlayerLandCASAnimCB, with a view unless the camera is in mode 12), takes the camera flag as a third argument, and either stops a playing XA, plays the forced track in SfWord_80116B4C, or picks a random quip from the D_80103E38, D_80103E7C or D_80103EC0 (prototype mQuipDeaths) tables. gameObjectsInfo, gPlayerOffset and SfWord_80116B4C are reached absolutely (--absolute-externs). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void GameCamDeathViewCASAnimCB(int16_t id, uint32_t anim, int32_t flag)
 {
     extern SfLevelObjectRecord76 *gameObjectsInfo;
@@ -2447,7 +2447,7 @@ void GameCamDeathViewCASAnimCB(int16_t id, uint32_t anim, int32_t flag)
     extern uint8_t D_80103E38[];
     extern uint8_t D_80103E7C[];
     extern uint8_t D_80103EC0[];
-    extern void sub_8001D494(int32_t mode, int32_t view, uint8_t *gobj, int32_t a3, SfTransformVector4 *eye, SfTransformVector4 *look,
+    extern void GameCameraSetModeDeath(int32_t mode, int32_t view, uint8_t *gobj, int32_t a3, SfTransformVector4 *eye, SfTransformVector4 *look,
                              uint8_t *slot, int32_t flag);
 #ifdef SF_PS1_MATCHING
     extern void PlayerLandCASAnimCB(int16_t id, int32_t anim, int32_t flag);
@@ -2543,7 +2543,7 @@ void GameCamDeathViewCASAnimCB(int16_t id, uint32_t anim, int32_t flag)
         break;
     }
     if (view != 0) {
-        sub_8001D494(1, view, gobj, 0, &eye, &look, SfData_80118438, flag);
+        GameCameraSetModeDeath(1, view, gobj, 0, &eye, &look, SfData_80118438, flag);
     }
     if (anim == 96) {
         GameCameraSetCollision(0);

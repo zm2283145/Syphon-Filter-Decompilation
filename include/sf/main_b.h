@@ -440,7 +440,7 @@ SfMainBCallback UseSetSwitchCallback(SfMainBCallback callback);
 int32_t SaveIsPlayerVirginal(void);
 uint32_t ShadowRequestDraw(uint32_t shadow);
 int32_t SoundRegisterVABWhole(int32_t a0, int32_t a1);
-void sub_800CA6EC(void);
+void DoFadeCallback(void);
 int32_t EGSDeviceGraphicsSetResolution(int32_t width, int32_t height);
 void EGSDeviceVibrateStopInterrupt(int32_t index);
 int32_t EGSFrameUpdateNode(void);
