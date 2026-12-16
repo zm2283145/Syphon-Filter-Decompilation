@@ -366,6 +366,26 @@ def display_storage(targets):
     yield 0x80121074, 36, ('MAIN', name, 0x208, 'SfTextBackdropPoly')
 
 
+def file_animation_storage(targets):
+    """Pair backward initialization stores with forward free-slot searches."""
+    name = 'FindFreeFile'
+    check_storage_words(targets, 'MAIN', name, 0x20, 0x24020050, 0x3c018012, 0x00220821,
+                        0xac235264, 0x2442ffec, 0x0441fffb, 0x00002821)
+    check_storage_words(targets, 'MAIN', name, 0x44, 0x3c048012, 0x24845260, 0x24830004, 0x8c620000)
+    check_storage_words(targets, 'MAIN', name, 0x68, 0x24840014, 0x24a50001, 0x28a20005, 0x1440fff6,
+                        0x24630014)
+    yield 0x80125260, 5 * 20, ('MAIN', name, 0x2c, 'gFileArray')
+
+    name = 'EGSHAnimationInit'
+    check_storage_words(targets, 'MAIN', name, 0, 0x240208bc, 0x3c018013, 0x00220821, 0xac20ae50,
+                        0x2442ff54, 0x0441fffb, 0)
+    check_storage_words(targets, 'MAIN', 'FindFreeHAnimation', 0, 0x00002021, 0x3c058013,
+                        0x24a5ae50, 0x00001821, 0x3c018013, 0x00230821, 0x8c22ae50)
+    check_storage_words(targets, 'MAIN', 'FindFreeHAnimation', 0x28, 0x24a500ac, 0x24840001,
+                        0x2882000e, 0x1440fff6, 0x246300ac)
+    yield 0x8012ae50, 14 * 172, ('MAIN', name, 0xc, 'gHAnimationArray')
+
+
 def polygon_storage(targets):
     """Cross-check the display record loops against the packet writers."""
     def check(name, offset, *words):
@@ -400,6 +420,12 @@ def polygon_storage(targets):
     yield 0x8011ba00, 6 * 2, ('MAIN', name, 0x4d4, 'SfRadarNpcIds')
     yield 0x8011ba0c, 6 * 48, ('MAIN', name, 0x524, 'SfRadarNpcArrowPolys')
     yield 0x8011bb2c, 6 * 4, ('MAIN', name, 0x534, 'SfRadarNpcWords')
+
+    # The same BuildPoly4F writes through +32, beyond the four XY words.
+    name = 'InterfaceViralRadarInit'
+    check(name, 0x10, 0x3c108013, 0x26105df8, 0x02002021)
+    check(name, 0x38, 0x0c031f3b, 0xafa20014, 0x02002821, 0x8f840d30, 0x24020002, 0xaca00000)
+    yield 0x80135df8, 36, ('MAIN', name, 0x38, 'mBombPoly')
 
 
 def message_storage(targets):
@@ -617,7 +643,7 @@ def add_storage(units, targets, folder, gp, sdk):
     header, transfer = xa_header(units, targets)
     spans = {(camera, 4): witness, (result, 8): copy, (header, 64): transfer}
     for evidence in (player_storage, sprite_storage, display_storage, request_storage, message_storage,
-                     polygon_storage):
+                     polygon_storage, file_animation_storage):
         for addr, size, proof in evidence(targets):
             spans[addr, size] = proof
     sdk_bindings = {}

@@ -949,6 +949,12 @@ paired LUI access or a verified indexed queue, array or pointer extent. They
 give no initialized data credit; 75,733 such bytes are excluded from the data
 count.
 
+The joint link also checks the five 20-byte file slots and fourteen 172-byte
+animation slots against both the backward initialization stores and the
+forward free-slot searches. The radar bomb packet uses the 36-byte extent
+written by `EGSDisplayBuildPoly4F`, not just the four coordinate words.
+These are startup-cleared storage, not initialized data.
+
 `PLAYERObjDispatch` stays out of the joint link. The INIT `PlayerInit` it
 dispatches to is linked only in a separate INIT call probe: there the compiler
 JAL at `0x8002340C` and its delay slot relink to the 1,172-byte `PlayerInit` at
