@@ -392,6 +392,37 @@ def display_storage(targets):
     check('EGSDisplayBuildPoly4F', 0x2c, 0xac820020, 0xac830018, 0x03e00008, 0xac85001c)
     yield 0x80121074, 36, ('MAIN', name, 0x208, 'SfTextBackdropPoly')
 
+    name = 'InterfaceSetup'
+    check(name, 0x290, 0x3c108012, 0x2610bbd4, 0x02002021)
+    check(name, 0x2b8, 0x0c031f2c, 0xafa20018)
+    check(name, 0x2f0, 0xae000000)
+    check('EGSDisplayBuildPoly3G', 0x2c, 0xac830020)
+    yield 0x8011bbd4, 36, ('MAIN', name, 0x2b8, 'SfRadarCenterPoly')
+    check(name, 0x2c0, 0x00009821, 0x24150002, 0x3c028012, 0x2442bbf8, 0x24520008,
+          0x00408821, 0x0000a021)
+    check(name, 0x300, 0x02202021)
+    check(name, 0x318, 0x0c032052, 0x34e70400, 0xae350004, 0x26310018, 0x92420007, 0x26730001)
+    check(name, 0x33c, 0x3c018012, 0x00340821, 0xac20bbf8, 0x2a620005, 0x1440ffec, 0x26940018)
+    yield 0x8011bbf8, 5 * 24, ('MAIN', name, 0x318, 'SfRadarLinePolys')
+    check(name, 0x834, 0x00009821, 0x3c028012, 0x2442c138, 0x24500008, 0x00409021,
+          0x00008821, 0x02402021)
+    check(name, 0x864, 0x0c032052, 0x34e70400, 0x26520018, 0x92020007, 0x26730001)
+    check(name, 0x884, 0x3c018012, 0x00310821, 0xac20c138, 0x2a620024, 0x1440ffed, 0x26310018)
+    yield 0x8011c138, 36 * 24, ('MAIN', name, 0x864, 'SfTargetCursorPolys')
+
+
+def stream_request_storage(targets):
+    name = 'InitStreamRequests'
+    check_storage_words(targets, 'MAIN', name, 0, 0x00002021, 0x2405ffff, 0x00001821)
+    check_storage_words(targets, 'MAIN', name, 0x28, 0x3c018013, 0x00230821, 0xac25bd44,
+                        0x3c018013, 0x00230821, 0xac24bd48, 0x24840001, 0x2882001e, 0x1440fff7, 0x24630024)
+    check_storage_words(targets, 'MAIN', 'StreamRequest', 0xac, 0x00004021, 0x00001821,
+                        0x3c018013, 0x00230821, 0x8c22bd44, 0, 0x1440ffda, 0x25080001,
+                        0x2902001e, 0x1440fff8, 0x24630024)
+    check_storage_words(targets, 'MAIN', 'StreamRequest', 0x30, 0x3c028013, 0x2442bd28,
+                        0x00628021, 0xae040000)
+    yield 0x8012bd28, 30 * 36, ('MAIN', name, 0x3c, 'SfStreamRequests')
+
 
 def file_animation_storage(targets):
     """Pair backward initialization stores with forward slot walks."""
@@ -781,7 +812,7 @@ def add_storage(units, targets, folder, gp, sdk):
     spans = {(camera, 4): witness, (result, 8): copy, (header, 64): transfer}
     for evidence in (player_storage, sprite_storage, display_storage, request_storage, message_storage,
                      polygon_storage, file_animation_storage, indexed_fields, hip_motion_storage,
-                     collision_box_storage, fake_face_storage, collision_parameters):
+                     collision_box_storage, fake_face_storage, collision_parameters, stream_request_storage):
         for addr, size, proof in evidence(targets):
             spans[addr, size] = proof
     sdk_bindings = {}

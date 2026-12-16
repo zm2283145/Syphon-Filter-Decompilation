@@ -980,6 +980,11 @@ and flag strides. `CollisionInitFakeFacePool` separately initializes thirty
 44-byte faces followed by four eight-byte vertices per face, with thirty
 flag bytes in a separate array.
 
+`InterfaceSetup` builds a 36-byte radar center, five radar lines and 36
+cursor lines. The packet writers confirm the last word of each packet.
+`InitStreamRequests` and `StreamRequest` agree on thirty 36-byte slots
+and the free flag at offset 28. The table does not supply the overlay base.
+
 For a relocated base the linker follows straight-line integer instructions
 to actual loads and stores. Only the accessed fields count as storage. The
 scan stops at a control transfer, unknown instruction or base overwrite.

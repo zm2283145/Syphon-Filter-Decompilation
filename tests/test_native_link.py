@@ -241,6 +241,22 @@ def test_hip_motion_stores_leave_every_fourth_byte_unclaimed():
         list(joint.hip_motion_storage(targets))
 
 
+def test_stream_request_allocator_must_read_the_initialized_free_flag():
+    init = bytearray(0x50)
+    alloc = bytearray(0xd8)
+    struct.pack_into('<3I', init, 0, 0x00002021, 0x2405ffff, 0x00001821)
+    struct.pack_into('<10I', init, 0x28, 0x3c018013, 0x00230821, 0xac25bd44, 0x3c018013,
+                     0x00230821, 0xac24bd48, 0x24840001, 0x2882001e, 0x1440fff7, 0x24630024)
+    struct.pack_into('<4I', alloc, 0x30, 0x3c028013, 0x2442bd28, 0x00628021, 0xae040000)
+    struct.pack_into('<11I', alloc, 0xac, 0x00004021, 0x00001821, 0x3c018013, 0x00230821,
+                     0x8c22bd44, 0, 0x1440ffda, 0x25080001, 0x2902001e, 0x1440fff8, 0x24630024)
+    targets = {('MAIN', 'InitStreamRequests'): init, ('MAIN', 'StreamRequest'): alloc}
+    assert next(joint.stream_request_storage(targets))[:2] == (0x8012bd28, 1080)
+    alloc[0xbc] += 4
+    with pytest.raises(ValueError, match='StreamRequest'):
+        next(joint.stream_request_storage(targets))
+
+
 def test_fake_face_vertices_must_start_after_the_thirty_faces():
     raw = bytearray(0xac)
     struct.pack_into('<8I', raw, 8, 0x00004821, 0x3c028013, 0x2442cd3c, 0x244b0528,
