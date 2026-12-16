@@ -9,6 +9,8 @@ import json
 from pathlib import Path
 import sys
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from overlay_inventory import UNIT_FOLDER, load_inventory, unit_file  # noqa: E402
@@ -56,17 +58,35 @@ def test_overlay_inventories_name_one_unit_file_per_bank():
     assert on_disk == named, sorted(on_disk ^ named)
 
 
-def test_unit_files_round_trip_and_must_be_named_by_id(tmp_path):
-    import pytest
+@pytest.mark.parametrize('prefix', ['config', 'regional'])
+def test_unit_files_round_trip_and_must_be_named_by_id(tmp_path, prefix):
     from overlay_inventory import inventory_digest, save_inventory
     catalog = dict(schema_version=1, versions=dict(V=[dict(id='A', functions=[dict(name='f')]), dict(id='B', functions=[])]))
-    save_inventory('config/inv.json', catalog, tmp_path)
-    assert json.loads((tmp_path / 'config/inv.json').read_text())['versions']['V'] == [
-        'config/overlay_matching/V/A.json', 'config/overlay_matching/V/B.json']
-    assert load_inventory('config/inv.json', tmp_path) == catalog
-    before = inventory_digest('config/inv.json', tmp_path)
-    (tmp_path / 'config/overlay_matching/V/B.json').write_text(json.dumps(dict(id='B', functions=[dict(name='g')])))
-    assert inventory_digest('config/inv.json', tmp_path) != before
-    (tmp_path / 'config/overlay_matching/V/B.json').write_text(json.dumps(dict(id='C', functions=[])))
+    inventory = prefix + '/inv.json'
+    save_inventory(inventory, catalog, tmp_path)
+    assert json.loads((tmp_path / inventory).read_text())['versions']['V'] == [
+        prefix + '/overlay_matching/V/A.json', prefix + '/overlay_matching/V/B.json']
+    assert load_inventory(inventory, tmp_path) == catalog
+    before = inventory_digest(inventory, tmp_path)
+    (tmp_path / prefix / 'overlay_matching/V/B.json').write_text(json.dumps(dict(id='B', functions=[dict(name='g')])))
+    assert inventory_digest(inventory, tmp_path) != before
+    (tmp_path / prefix / 'overlay_matching/V/B.json').write_text(json.dumps(dict(id='C', functions=[])))
     with pytest.raises(ValueError, match='must be'):
-        load_inventory('config/inv.json', tmp_path)
+        load_inventory(inventory, tmp_path)
+
+
+@pytest.mark.parametrize('inventory', ['local/inv.json', 'regional/../config/inv.json', '/regional/inv.json'])
+def test_regional_overlay_inventory_keeps_path_guards(tmp_path, inventory):
+    with pytest.raises(ValueError, match='[Uu]nsafe|outside'):
+        load_inventory(inventory, tmp_path)
+
+
+def test_regional_inventory_cannot_borrow_a_us_unit_file(tmp_path):
+    from overlay_inventory import save_inventory
+    catalog = dict(schema_version=1, versions=dict(V=[dict(id='A', functions=[])]))
+    save_inventory('config/inv.json', catalog, tmp_path)
+    (tmp_path / 'regional').mkdir()
+    (tmp_path / 'regional/inv.json').write_text(json.dumps(
+        dict(schema_version=1, versions=dict(V=['config/overlay_matching/V/A.json']))))
+    with pytest.raises(ValueError, match='must be regional'):
+        load_inventory('regional/inv.json', tmp_path)

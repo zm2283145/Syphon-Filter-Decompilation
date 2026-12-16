@@ -1,0 +1,150 @@
+{
+  "id": "CHOPPER",
+  "input": "analysis/pal-i/extracted/BIN/CHOPPER.OVL",
+  "file_sha256": "7a551359bbdc4bd4c9929b3094c21df33056625431774b19dc19788fea4b1281",
+  "load_address": "0x801472d8",
+  "header": "include/sf/overlay_chopper.h",
+  "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+  "functions": [
+    {
+      "name": "ChopperTargeting",
+      "guest_name": "sf_ChopperTargeting",
+      "address": "0x8014a788",
+      "size": 1120,
+      "target_sha256": "8cd84fe88d09e948bc3ec6bdf65b5cf7ccb941bff1efeb930f83fca988dc8667",
+      "native_source": "src/overlays/chopper.c",
+      "native_body_sha256": "d0604091b60fa4b81965c7a4a9a4e13402524e35422641761ecd039007b8e9c6",
+      "guest_source": "src/xport/overlays/chopper/counterparts.c",
+      "guest_body_sha256": "9448638dae700feb59a4da97fea62800118f90e4bed8a0cb193bdbf97121dfb0",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [],
+      "global_symbols": [
+        {
+          "name": "sf_chopper_object",
+          "address": "0x8014c748",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_chopper_target_8014BAD4",
+          "address": "0x8014c79c",
+          "size": 16,
+          "access_width": 4
+        },
+        {
+          "name": "sf_chopper_gun_base_8014BB04",
+          "address": "0x8014c7cc",
+          "size": 16,
+          "access_width": 4
+        },
+        {
+          "name": "sf_chopper_gun_dir_8014BB24",
+          "address": "0x8014c7ec",
+          "size": 16,
+          "access_width": 4
+        },
+        {
+          "name": "sf_chopper_gun_rot_8014BB34",
+          "address": "0x8014c7fc",
+          "size": 16,
+          "access_width": 4
+        },
+        {
+          "name": "sf_chopper_gun_heat_8014BB84",
+          "address": "0x8014c84c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_chopper_firing_8014AFCC",
+          "address": "0x8014bc94",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_chopper_byte_8014AFCD",
+          "address": "0x8014bc95",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_chopper_byte_8014AFD8",
+          "address": "0x8014bca0",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_chopper_close_8014AFD9",
+          "address": "0x8014bca1",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_chopper_byte_8014AFDB",
+          "address": "0x8014bca3",
+          "size": 1,
+          "access_width": 1
+        },
+        {
+          "name": "sf_chopper_damage_8014AFDC",
+          "address": "0x8014bca4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_chopper_word_8010C658",
+          "address": "0x8010d1b8",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "gameObjectsInfo",
+          "address": "0x801169a4",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_chopper_player_id_80116AB0",
+          "address": "0x8011768c",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_chopper_losBlocker_801168F0",
+          "address": "0x801174c8",
+          "size": 4,
+          "access_width": 4
+        },
+        {
+          "name": "sf_chopper_gObjPlayer_80116B9C",
+          "address": "0x80117774",
+          "size": 4,
+          "access_width": 4
+        }
+      ],
+      "external_functions": [
+        {
+          "name": "sf_chopper_LOSPoint2Point",
+          "address": "0x8003ad64"
+        },
+        {
+          "name": "sf_chopper_EGSMathFIXMul",
+          "address": "0x800c73e4"
+        },
+        {
+          "name": "sf_chopper_GTEMath_VectorNormal",
+          "address": "0x800c78a4"
+        },
+        {
+          "name": "sf_chopper_GetFuzzyDistancePoint2Point",
+          "address": "0x800e0e84"
+        },
+        {
+          "name": "sf_chopper_AngleToVectorYX",
+          "address": "0x800e1b08"
+        }
+      ]
+    }
+  ]
+}

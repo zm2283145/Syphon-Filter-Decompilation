@@ -17,15 +17,43 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+import struct
 
 from regional_lib import BUILD, ROOT, defines, ledger_for, load_versions, matching_config, sha, write_json
 from bootstrap_matching import bootstrap, linux_run
 from elf32 import function_bytes, read_elf, write_text_elf
-from matching import compiler_flags_for, linker_script, rodata_status, source_bodies
+from matching import check_overlay_call_sites, compiler_flags_for, linker_script, rodata_status, source_bodies
 from matching_cache import cache_key, remember, reusable, tool_fingerprints
 from probe_matching import ABSOLUTE_EXTERNS_FLAG
 
 ASSEMBLER_FLAGS = {'-G0', '-G8', '--dont-force-G0', '--expand-div', '--absolute-la'}
+
+
+def check_original_asm(fn, body, code=None):
+    from audit_forced_matches import bodies_in, check_original_inline_asm, inline_asm_uses
+    variants = bodies_in([body]).get(fn['name'], [])
+    uses = [u for source, _ in variants for u in inline_asm_uses(source)]
+    if not any(k in fn for k in ('original_inline_asm', 'original_inline_asm_ranges')) and not any(
+            u.startswith('SF_SPAD_STACK_') for u in uses):
+        return
+    errors = check_original_inline_asm(fn, variants, 'MAIN')
+    if errors:
+        raise ValueError('; '.join(errors))
+    if code is None or 'original_inline_asm' not in fn:
+        return
+    if fn['original_inline_asm'] != 'scratchpad_stack_switch':
+        raise ValueError('Regional original ASM needs independently checked instruction ranges')
+    enter = [(15, 0, 1, 0x1f80), (43, 1, 29, 0), (15, 0, 29, 0x1f80), (13, 29, 29, 0x3e0)]
+    leave = [(15, 0, 29, 0x1f80), (35, 29, 29, 0)]
+    patterns = {'SF_SPAD_STACK_ENTER': enter, 'SF_SPAD_STACK_LEAVE': leave,
+                'SF_SPAD_STACK_LEAVE_WAIT': leave + [(0, 0, 0, 0)]}
+    expected = [patterns[u.split('(')[0]] for u in uses if u.split('(')[0] in patterns]
+    first = int(fn['address'], 16)
+    ranges = [(int(a, 16) - first, int(b, 16) - first) for a, b in fn['original_inline_asm_ranges']]
+    actual = [[(word >> 26, word >> 21 & 31, word >> 16 & 31, word & 65535)
+               for word, in struct.iter_unpack('<I', code[a:b])] for a, b in ranges]
+    if actual != expected:
+        raise ValueError(fn['name'] + ': original ASM ranges differ from the declared stack switches')
 
 
 def relative(path):
@@ -53,6 +81,7 @@ def build_version(version, bodies, use_cache=True):
         source_path, body = bodies[name]
         if source_path != fn['source_path']:
             raise ValueError(f'{version["version"]}: {name} moved to {source_path}; update the regional ledger')
+        check_original_asm(fn, body)
         directory = build / name
         directory.mkdir(parents=True, exist_ok=True)
         source, pp, asm, obj, elf, script = [directory / ('function.' + s) for s in ['c', 'i', 's', 'o', 'elf', 'ld']]
@@ -80,6 +109,8 @@ def build_version(version, bodies, use_cache=True):
         if len(symbols) != 1 or symbols[0]['value'] != address:
             raise ValueError(f'{name}: linker moved the function from its regional address')
         code = function_bytes(elf, name)
+        check_overlay_call_sites(config, fn, code)
+        check_original_asm(fn, body, code)
         exact = len(code) == fn['size'] and sha(code) == fn['target_sha256']
         rodata = rodata_status(fn, linked['sections'])
         if exact and rodata and not rodata['exact']:

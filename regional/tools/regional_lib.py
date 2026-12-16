@@ -113,7 +113,7 @@ def defines(version):
 
 def matching_config(version, ledger):
     """A tools/matching.py-shaped configuration for spans, coverage and linking."""
-    return dict(version=version['version'], original_executable_sha256=version['executable_sha256'],
+    config = dict(version=version['version'], original_executable_sha256=version['executable_sha256'],
                 function_inventory=(INVENTORY / (version['version'] + '.json')).relative_to(ROOT).as_posix(),
                 text_start=version['text_start'], text_end_exclusive=version['text_end_exclusive'],
                 text_size=version['text_size'], text_sha256=version['text_sha256'],
@@ -121,17 +121,34 @@ def matching_config(version, ledger):
                 compiler_flags=version['compiler_flags'], assembler_version=version['assembler_version'],
                 functions=[{k: f[k] for k in ('name', 'address', 'size', 'target_sha256', 'rodata', 'compiler',
                                               'compiler_extra_flags', 'assembler_flags', 'forced_match',
-                                              'linker_sizes') if k in f}
+                                              'linker_sizes', 'overlay_calls', 'original_inline_asm',
+                                              'original_inline_asm_ranges') if k in f}
                            for f in ledger['functions']],
                 external_functions=ledger.get('external_functions', []),
                 global_symbols=ledger.get('global_symbols', []),
                 embedded_assets=version.get('embedded_assets', []))
+    for key in ('overlay_matching_inventory', 'overlay_scope_inventory'):
+        if key in version:
+            config[key] = version[key]
+    return config
 
 
 def digest_inputs(version_id):
     paths = [VERSIONS, FUNCTIONS / (version_id + '.json'), INVENTORY / (version_id + '.json')]
     version = load_versions([version_id])[0]
     paths += proof_manifests(version, read_json(FUNCTIONS / (version_id + '.json')))
+    for key in ('overlay_matching_inventory', 'overlay_scope_inventory'):
+        if key in version:
+            relative = Path(version[key])
+            if (relative.parts[:1] != ('regional',) or '..' in relative.parts
+                    or not (ROOT / relative).resolve().is_relative_to(REGIONAL.resolve())):
+                raise ValueError('Regional overlay registry must stay inside regional/')
+            paths.append(ROOT / relative)
+    if 'overlay_matching_inventory' in version:
+        from overlay_inventory import unit_files
+        paths += [ROOT / p for p in unit_files(version['overlay_matching_inventory'], ROOT)]
+        if any(not p.resolve().is_relative_to(REGIONAL.resolve()) for p in paths):
+            raise ValueError('Regional overlay registry must stay inside regional/')
     return paths + sorted((REGIONAL / 'tools').glob('*.py')) + sorted(
         p for p in (REGIONAL / 'overlays').iterdir() if p.suffix in {'.py', '.json'} and p.is_file())
 

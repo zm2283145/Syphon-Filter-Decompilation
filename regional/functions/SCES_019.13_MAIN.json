@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.13_MAIN",
  "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
- "verified_us_commit": "26554f80cb43ae738c0fe49dd898527504516953",
+ "verified_us_commit": "67389cc8704a9bced0b2e8167a00e10d3f19cf96",
  "functions": [
   {
    "name": "ReverbOn",
@@ -25003,6 +25003,53 @@
    "assembler_flags": [
     "--absolute-externs=SfHalf_80116858"
    ]
+  },
+  {
+   "name": "NPCLosCheck",
+   "address": "0x800644b4",
+   "size": 6552,
+   "target_sha256": "75038bbdc047668ca288a2acbafc87eacce72d5364827d762766a0ff29760ed5",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gCamera,gExeTick,gLevelGameObjCount,gObjPlayer,gPlayerOffset,gSysInfo,gameObjectsInfo,gameObjectsModelInfo,npcList,losHitsSorted,mLosOverride,losSortedCount,gPlayerRadioFlag"
+   ],
+   "prototype": "0x80063A9C",
+   "forced_match": [
+    "register_hint",
+    "asm_barrier",
+    "volatile",
+    "shaping_local",
+    "duplicate_alias",
+    "offset_arithmetic"
+   ],
+   "overlay_calls": [
+    {
+     "name": "ChopperTargeting",
+     "bank": "CHOPPER",
+     "call_sites": [
+      "0x800646e4"
+     ]
+    }
+   ],
+   "original_inline_asm": "scratchpad_stack_switch",
+   "original_inline_asm_ranges": [
+    [
+     "0x80065dd8",
+     "0x80065de8"
+    ],
+    [
+     "0x80065df4",
+     "0x80065dfc"
+    ]
+   ],
+   "us_address": "0x80063B5C",
+   "source_path": "src/main/npc.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round25-000.json",
+    "sha256": "fe595c913871ba8bfc965aa18a2e94207d6041f467bbe822dff9e52bc8efbb72"
+   }
   }
  ],
  "external_functions": [
@@ -31842,10 +31889,26 @@
    "address": "0x80103604",
    "size": 40,
    "access_width": 4
+  },
+  {
+   "name": "SfHalf_80116A06",
+   "address": "0x801175de",
+   "size": 2,
+   "access_width": 2,
+   "identity_evidence": "Authored name; NPC state cleared by NPCInit (retail 0x80056588)",
+   "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+  },
+  {
+   "name": "SfHalf_80116914",
+   "address": "0x801174ec",
+   "size": 2,
+   "access_width": 2,
+   "identity_evidence": "Authored name; NPC state cleared by NPCInit (retail 0x80056588)",
+   "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
   }
  ],
- "verified_functions": 1423,
- "verified_bytes": 472608,
+ "verified_functions": 1424,
+ "verified_bytes": 479160,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -32174,6 +32237,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round24-000.json",
      "sha256": "6452b7a1036f4fa04be610dc9ec96abf8b01237579b21cab42830ff5c8d6797e"
+    }
+   ]
+  },
+  {
+   "round": "round25",
+   "published_us_pin": "67389cc8704a9bced0b2e8167a00e10d3f19cf96",
+   "functions": 1,
+   "regional_verification_bytes": 6552,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round25-000.json",
+     "sha256": "c51b41cd4ff2679c8dedd49feb5ef67eea046b909f3fa12b24bbef037dd8b8f2"
     }
    ]
   }

@@ -121,6 +121,43 @@ def test_regional_linker_retains_declared_ram_label_distances():
         config, int(version['text_start'], 16))
 
 
+def test_regional_projection_preserves_original_asm_and_overlay_guard_metadata():
+    version = dict(VERSIONS[1], overlay_matching_inventory='regional/overlay_matching.json',
+                   overlay_scope_inventory='regional/overlay_scopes.json')
+    row = dict(name='Example', address=version['text_start'], size=24, target_sha256='b' * 64,
+               original_inline_asm='scratchpad_stack_switch',
+               original_inline_asm_ranges=[['0x80010000', '0x80010010'], ['0x80010010', '0x80010018']],
+               overlay_calls=[dict(name='BankEntry', bank='FIXTURE', call_sites=['0x80010004'])])
+    config = regional_lib.matching_config(version, dict(functions=[row]))
+    assert config['functions'] == [row]
+    assert config['overlay_matching_inventory'] == version['overlay_matching_inventory']
+    assert config['overlay_scope_inventory'] == version['overlay_scope_inventory']
+
+
+def test_regional_original_stack_switch_cannot_lose_or_move_its_classification():
+    import copy
+    import struct
+    from match_regional import check_original_asm
+    row = dict(name='Example', address='0x80010000', size=24,
+               original_inline_asm='scratchpad_stack_switch',
+               original_inline_asm_ranges=[['0x80010000', '0x80010010'], ['0x80010010', '0x80010018']])
+    body = 'void Example(void) { SF_SPAD_STACK_ENTER(); SF_SPAD_STACK_LEAVE(); }'
+    fields = [(15, 0, 1, 0x1f80), (43, 1, 29, 0), (15, 0, 29, 0x1f80), (13, 29, 29, 0x3e0),
+              (15, 0, 29, 0x1f80), (35, 29, 29, 0)]
+    code = b''.join(struct.pack('<I', op << 26 | rs << 21 | rt << 16 | immediate)
+                    for op, rs, rt, immediate in fields)
+    check_original_asm(row, body, code)
+    missing = {k: v for k, v in row.items() if not k.startswith('original_inline_asm')}
+    with pytest.raises(ValueError, match='without original_inline_asm'):
+        check_original_asm(missing, body, code)
+    moved = copy.deepcopy(row)
+    moved['original_inline_asm_ranges'][0][1] = '0x8001000C'
+    with pytest.raises(ValueError, match='ranges differ'):
+        check_original_asm(moved, body, code)
+    with pytest.raises(ValueError, match='ranges differ'):
+        check_original_asm(row, body, bytes(24))
+
+
 def test_regional_proofs_authenticate_scoped_full_function_fingerprints(tmp_path, monkeypatch):
     version, ledger, path = regional_proof_fixture(tmp_path, monkeypatch)
     assert regional_lib.proof_manifests(version, ledger) == [path]

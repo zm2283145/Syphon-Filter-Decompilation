@@ -58,8 +58,9 @@ def load_scopes(config, root=ROOT, authenticate=False):
         return []
     relative = _relative(inventory, 'scope inventory')
     path = root.joinpath(*relative.parts).resolve()
-    if not path.is_relative_to((root / 'config').resolve()) or path.suffix != '.json':
-        raise ValueError('Scope inventory must be JSON inside config/')
+    if (relative.parts[0] not in {'config', 'regional'}
+            or not path.is_relative_to((root / relative.parts[0]).resolve()) or path.suffix != '.json'):
+        raise ValueError('Scope inventory must be JSON inside config/ or regional/')
     catalog = json.loads(path.read_text(encoding='utf-8-sig'), object_pairs_hook=_unique)
     if catalog.get('schema_version') != 1 or catalog.get('default_category') != 'core':
         raise ValueError('Unsupported overlay scope inventory or default category')

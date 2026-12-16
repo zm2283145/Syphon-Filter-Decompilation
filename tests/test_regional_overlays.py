@@ -19,27 +19,48 @@ def test_published_inventory_tracks_every_region_bank_and_us_file_alias_separate
     assert all(g['versions'] == ['retail-1.0', 'retail-1.1', 'ntsc-u-v1.1-new'] for g in result['us_file_alias_groups'])
     assert len(result['us_file_alias_groups']) == 18
     for region in result['regions']:
+        italian = region['build'] == 'pal-i'
+        added = 1400 if italian else 0
         assert region['qualified_data_scopes'] == region['qualified_padding_scopes'] == []
         assert [(s['bank'], s['name'], s['size']) for s in region['qualified_code_scopes']] == [
             ('INIT', 'InitClearRecords', 68), ('INIT', 'ObjectMakeMinimumBox', 188), ('INIT', 'ObjectMakeMaximumBox', 188),
             ('MOVIE', 'MovieSetDoubleDecodeBuffers', 36), ('MOVIE', 'MovieSetStreamBufferNumSectors', 16),
             ('MOVIE', 'MovieOpen', 596), ('MOVIE', 'MovieClose', 92), ('MOVIE', 'MoviePause', 108),
-            ('MOVIE', 'MovieOutCallback', 284)]
+            ('MOVIE', 'MovieOutCallback', 284)] + (
+                [('INIT', 'LevelLoadData', 280), ('CHOPPER', 'ChopperTargeting', 1120)] if italian else [])
         assert region['data_differences'] is region['padding_differences'] is None
-        assert region['code_differences']['verified_identical_bytes'] + region['code_differences']['verified_different_bytes'] == 1576
-        assert 0 < region['code_differences']['verified_different_bytes'] <= 1132
-        assert len(region['exact_c_counterparts']) == 9
-        assert sum(f['unmapped_file_bytes'] for f in region['files']) + 1576 == region['total_file_bytes']
-        assert all(f['scope_status'] == ('partial_native_code_scope' if f['path'] in ('BIN/INIT.OVL', 'BIN/MOVIE.OVL') else 'unmapped')
+        assert region['code_differences']['verified_identical_bytes'] + region['code_differences']['verified_different_bytes'] == 1576 + added
+        assert 0 < region['code_differences']['verified_different_bytes'] <= 1132 + added
+        assert len(region['exact_c_counterparts']) == 9 + 2 * italian
+        assert sum(f['unmapped_file_bytes'] for f in region['files']) + 1576 + added == region['total_file_bytes']
+        banks = ('BIN/INIT.OVL', 'BIN/MOVIE.OVL') + (('BIN/CHOPPER.OVL',) if italian else ())
+        assert all(f['scope_status'] == ('partial_native_code_scope' if f['path'] in banks else 'unmapped')
                    and f['file_aliases'] == [] for f in region['files'])
         for file in region['files']:
             observation = file['byte_observations']
             assert observation['same_offset_equal_bytes'] + observation['same_offset_different_bytes'] + observation['target_only_tail_bytes'] == file['size']
-    assert {s['bank'] for s in result['distinct_qualified_code_contents']} == {'INIT', 'MOVIE'}
-    assert sum(len(s['regional_instances']) for s in result['distinct_qualified_code_contents']) == 54
-    assert result['independently_exact_counterpart_bytes'] == 9456
-    assert result['matched_code_bytes_added'] == 9456
+    assert {s['bank'] for s in result['distinct_qualified_code_contents']} == {'INIT', 'MOVIE', 'CHOPPER'}
+    assert sum(len(s['regional_instances']) for s in result['distinct_qualified_code_contents']) == 56
+    assert result['independently_exact_counterpart_bytes'] == 10856
+    assert result['matched_code_bytes_added'] == 10856
     assert result['matched_data_bytes_added'] == result['unique_reconstructed_bytes_added'] == 0
+
+
+@pytest.mark.parametrize('mutate,reason', [
+    (lambda p: p['entries'][1]['row']['compiled']['guest'].update(exact=False), 'canonical native/guest'),
+    (lambda p: p['entries'][1]['row'].update(file_offset=0), 'fingerprinted root'),
+    (lambda p: p['original_loader_effects']['cases'][0].update(loaded_bank_bytes_verified=False), 'loader paths'),
+    (lambda p: p['original_loader_effects']['cases'][1].update(overlay_provider_success=True), 'loader paths'),
+    (lambda p: p['original_loader_effects']['cases'][0]['actual_original_memcpy_arguments'][0].__setitem__(0, 0x80140000), 'loader paths'),
+    (lambda p: p['guarded_MAIN_caller'].update(target='0x80140000'), 'MAIN call'),
+])
+def test_italian_chopper_credit_rejects_wrong_banks_incomplete_C_and_unloaded_paths(monkeypatch, mutate, reason):
+    proof = copy.deepcopy(overlays.read_json(ROOT / overlays.LOS))
+    mutate(proof)
+    original = overlays.read_json
+    monkeypatch.setattr(overlays, 'read_json', lambda path: proof if Path(path) == ROOT / overlays.LOS else original(path))
+    with pytest.raises(ValueError, match=reason):
+        overlays.tracking()
 
 
 def fixture_inventory():

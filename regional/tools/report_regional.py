@@ -54,6 +54,10 @@ def summary(version, report, ledger):
     result = dict(version=version['version'], verified_us_commit=ledger.get('verified_us_commit'),
                 main_code_bytes=int(measures['total_code']), main_matched_bytes=matched,
                 matched_functions=len(exact), provisional_functions=int(measures.get('total_functions', 0)))
+    asm = [f for f in ledger['functions'] if f.get('original_inline_asm')]
+    if asm:
+        result.update(main_original_inline_asm_functions=len(asm), main_original_inline_asm_bytes=sum(
+            int(b, 16) - int(a, 16) for f in asm for a, b in f['original_inline_asm_ranges']))
     overlay = overlays.check(version, report)
     if (int(report['measures']['total_code']) != int(measures['total_code']) + (overlay or {}).get('overlay_code_bytes', 0)
             or int(report['measures'].get('matched_code', 0)) != matched + (overlay or {}).get('overlay_matched_bytes', 0)

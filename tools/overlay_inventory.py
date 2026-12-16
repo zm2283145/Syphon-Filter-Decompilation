@@ -10,6 +10,7 @@ name is its ``id``. Splitting per bank keeps every hand-maintained file far belo
 are added. ``load_inventory`` returns the expanded catalog (units inline), the shape every consumer reads.
 Inline unit objects are still accepted for small fixtures; the tracked inventories use unit files only
 (tests/test_overlay_matching_inventories.py).
+Regional inventories use the same schema and checks under regional/overlay_matching/.
 """
 import hashlib
 import json
@@ -39,14 +40,15 @@ def _config_path(root, value):
     if relative.is_absolute() or '..' in relative.parts or not relative.parts or relative.suffix != '.json':
         raise ValueError('Unsafe overlay matching path')
     path = Path(root).joinpath(*relative.parts).resolve()
-    if not path.is_relative_to((Path(root) / 'config').resolve()):
-        raise ValueError('Overlay matching path outside config')
+    if relative.parts[0] not in {'config', 'regional'} or not path.is_relative_to(
+            (Path(root) / relative.parts[0]).resolve()):
+        raise ValueError('Overlay matching path outside config or regional')
     return path
 
 
-def unit_file(version, unit_id):
+def unit_file(version, unit_id, prefix='config'):
     """Repository-relative path of the unit file of one bank of one version."""
-    return f'{UNIT_FOLDER}/{version}/{unit_id}.json'
+    return f'{prefix}/overlay_matching/{version}/{unit_id}.json'
 
 
 def _index(root, inventory):
@@ -79,8 +81,9 @@ def load_inventory(inventory, root=ROOT):
                     raise ValueError('Overlay matching unit file listed twice: ' + entry)
                 seen.add(entry)
                 unit = _read_json(_config_path(root, entry))
-                if not isinstance(unit, dict) or entry != unit_file(version, unit.get('id')):
-                    raise ValueError('Overlay matching unit file must be ' + UNIT_FOLDER + '/<version>/<id>.json: ' + entry)
+                folder = PurePosixPath(inventory).parts[0]
+                if not isinstance(unit, dict) or entry != unit_file(version, unit.get('id'), folder):
+                    raise ValueError('Overlay matching unit file must be ' + folder + '/overlay_matching/<version>/<id>.json: ' + entry)
                 units.append(unit)
             else:
                 units.append(entry)
@@ -109,7 +112,7 @@ def save_inventory(inventory, catalog, root=ROOT):
     for version, units in catalog['versions'].items():
         index['versions'][version] = []
         for unit in units:
-            relative = unit_file(version, unit['id'])
+            relative = unit_file(version, unit['id'], PurePosixPath(inventory).parts[0])
             path = _config_path(root, relative)
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(dump(unit), encoding='utf-8', newline='\n')

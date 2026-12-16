@@ -3,14 +3,15 @@
  "status": "whole_file_differences_and_bounded_native_scopes_tracked_for_canonical_reports",
  "inputs": {
   "config/regional_overlay_inventory.json": "860b26889b6b432c029e0da841f614c5a9ffc94c81e104a43911b8b42c810484",
-  "regional/versions.json": "7982f952c38dc4acbdb8f14f31336a694d606da910209738f16aeb6b7aff4062",
+  "regional/versions.json": "2a2963bd2541a61d9bf04954f41f4ed0399e945669b4fa53d27af1f45e371927",
   "regional/overlays/evidence.json": "718891ec6e08f568aa0541b31b10cdf9829c2f1738d817801acedb75e98f9d02",
   "regional/overlays/movie.json": "14628294c9af08691a519374d7ddfb9737e68ef0a106f3fdfbc12eee350182ad",
   "regional/overlays/sector.json": "8f115280aab1dc3d9bbebd91d3bb3902e10f1a3ef54c12916d8d49f104fceae6",
   "regional/overlays/open.json": "fd59d4121c055f8e820739d1588c0d8706085e0c3fad28ad7a60808b53b1c74b",
   "regional/overlays/close.json": "f632b0a17b588640aa3186289226aa6a3ef10c16be8a89a832cc2e44e0930d0d",
   "regional/overlays/pause.json": "169500e9ce4cd63b263fad70807b11c8ba1c45086bdc22f4021fe10d9fe010d6",
-  "regional/overlays/out.json": "f9a0b4f78be231a7c75f62cecb71e8e0afaa771d9416d5ebcf2fbb73792fb777"
+  "regional/overlays/out.json": "f9a0b4f78be231a7c75f62cecb71e8e0afaa771d9416d5ebcf2fbb73792fb777",
+  "regional/overlays/los.json": "1ec8416dd539547d03a5900bf26829c2661d92ddf69a751f35eb4ff9e2d1cadc"
  },
  "baseline": "retail-1.0",
  "us_file_alias_groups": [
@@ -2627,13 +2628,33 @@
      "target_sha256": "d97903164eda6d3980090b3d1ce1d35943145a01188b0691b3f6750968979345",
      "load_address": "0x8013e2d8",
      "scope": "only_this_closed_284_byte_MOVIE_function_not_SDK_or_hardware"
+    },
+    {
+     "bank": "INIT",
+     "name": "LevelLoadData",
+     "file_offset": 1940,
+     "address": "0x8014d504",
+     "size": 280,
+     "target_sha256": "65df7789b357e01f09dc8d5657bb172b447dd47a4d58de724a793650b7002ec8",
+     "load_address": "0x8014cd70",
+     "scope": "root_reviewed_whole_native_guest_C_original_loaded_bank"
+    },
+    {
+     "bank": "CHOPPER",
+     "name": "ChopperTargeting",
+     "file_offset": 13488,
+     "address": "0x8014a788",
+     "size": 1120,
+     "target_sha256": "8cd84fe88d09e948bc3ec6bdf65b5cf7ccb941bff1efeb930f83fca988dc8667",
+     "load_address": "0x801472d8",
+     "scope": "root_reviewed_whole_native_guest_C_original_loaded_bank"
     }
    ],
    "qualified_data_scopes": [],
    "qualified_padding_scopes": [],
    "code_differences": {
-    "verified_identical_bytes": 1408,
-    "verified_different_bytes": 168,
+    "verified_identical_bytes": 2676,
+    "verified_different_bytes": 300,
     "remainder": "unmapped_not_a_whole_bank_code_comparison"
    },
    "data_differences": null,
@@ -2691,6 +2712,18 @@
      "name": "MovieOutCallback",
      "size": 284,
      "evidence": "regional/overlays/out.json",
+     "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
+    },
+    {
+     "name": "LevelLoadData",
+     "size": 280,
+     "evidence": "regional/overlays/los.json",
+     "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
+    },
+    {
+     "name": "ChopperTargeting",
+     "size": 1120,
+     "evidence": "regional/overlays/los.json",
      "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
     }
    ],
@@ -2784,8 +2817,8 @@
       "baseline_observed_trailing_zero_bytes": 568,
       "target_observed_trailing_zero_bytes": 568
      },
-     "scope_status": "unmapped",
-     "unmapped_file_bytes": 22016
+     "scope_status": "partial_native_code_scope",
+     "unmapped_file_bytes": 20896
     },
     {
      "path": "BIN/INIT.OVL",
@@ -2808,7 +2841,7 @@
       "target_observed_trailing_zero_bytes": 2539
      },
      "scope_status": "partial_native_code_scope",
-     "unmapped_file_bytes": 36572
+     "unmapped_file_bytes": 36292
     },
     {
      "path": "BIN/LEVSPEC.OVL",
@@ -4262,17 +4295,43 @@
      "address": "0x8013e5e0"
     }
    ]
+  },
+  {
+   "bank": "INIT",
+   "name": "LevelLoadData",
+   "size": 280,
+   "sha256": "65df7789b357e01f09dc8d5657bb172b447dd47a4d58de724a793650b7002ec8",
+   "us_reference_commit": "67389cc8704a9bced0b2e8167a00e10d3f19cf96",
+   "regional_instances": [
+    {
+     "build": "pal-i",
+     "address": "0x8014d504"
+    }
+   ]
+  },
+  {
+   "bank": "CHOPPER",
+   "name": "ChopperTargeting",
+   "size": 1120,
+   "sha256": "8cd84fe88d09e948bc3ec6bdf65b5cf7ccb941bff1efeb930f83fca988dc8667",
+   "us_reference_commit": "67389cc8704a9bced0b2e8167a00e10d3f19cf96",
+   "regional_instances": [
+    {
+     "build": "pal-i",
+     "address": "0x8014a788"
+    }
+   ]
   }
  ],
- "independently_exact_counterpart_bytes": 9456,
- "matched_code_bytes_added": 9456,
+ "independently_exact_counterpart_bytes": 10856,
+ "matched_code_bytes_added": 10856,
  "matched_data_bytes_added": 0,
  "unique_reconstructed_bytes_added": 0,
  "publication_status": "local_report_change_pending_sole_integrator",
  "limits": [
   "File identities and supplied release labels come from the existing authenticated extraction inventory; this is not a new disc-revision certification.",
   "A different whole-file hash does not identify a code, data, padding, relocation or behavior change; null differences mean unknown, not zero.",
-  "Only the explicitly listed closed INIT and MOVIE routines have independent native loader/load-address/entry/context and complete linked native/guest C proof per region. All other file bytes stay unmapped.",
+  "Only the explicitly listed closed INIT and MOVIE routines, plus the Italian CHOPPER provider, have independent native loader/load-address/entry/context and complete linked native/guest C proof. All other file bytes stay unmapped.",
   "Verified equal/different code bytes compare authenticated corresponding complete roots, including genuine relocated RAM operands, not same-offset whole-bank guesses or changed algorithm claims.",
   "Byte-identical file aliases are not independent source reconstructions or proof of entries, load addresses, GP, globals, callees or ABI.",
   "The US scopes and published overlay C are references only; no US range, binding, compiler result or percentage transfers to another image.",

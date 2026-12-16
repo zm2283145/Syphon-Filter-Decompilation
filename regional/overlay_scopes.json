@@ -1,0 +1,43 @@
+{
+ "schema_version": 1,
+ "default_category": "core",
+ "versions": {
+  "SCES_019.13_MAIN": [
+   {
+    "id": "CHOPPER",
+    "category_id": "overlay_chopper",
+    "name": "CHOPPER: one independently loaded native root",
+    "input": "analysis/pal-i/extracted/BIN/CHOPPER.OVL",
+    "load_address": "0x801472d8",
+    "file_size": 22016,
+    "file_sha256": "7a551359bbdc4bd4c9929b3094c21df33056625431774b19dc19788fea4b1281",
+    "source_path": "src/overlays/chopper.c",
+    "scope_status": "root_reviewed_supported_native_partition",
+    "code": [
+     {
+      "file_offset": 13488,
+      "size": 1120,
+      "sha256": "8cd84fe88d09e948bc3ec6bdf65b5cf7ccb941bff1efeb930f83fca988dc8667",
+      "kind": "independently_loaded_ChopperTargeting_complete_C_root"
+     }
+    ],
+    "data": [],
+    "unclassified": [
+     {
+      "file_offset": 0,
+      "size": 13488,
+      "sha256": "bcc56f7015217ea667b84573dcea3f023e5a77d40600e59210f13854a6004936",
+      "kind": "unclassified_original_file_bytes"
+     },
+     {
+      "file_offset": 14608,
+      "size": 7408,
+      "sha256": "80679dc2a13c4d038862e562190f55d2efd740a2ce04d789cb4fd54a63fcc637",
+      "kind": "unclassified_original_file_bytes"
+     }
+    ]
+   }
+  ]
+ },
+ "pending_overlays": []
+}

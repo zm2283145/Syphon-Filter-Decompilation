@@ -1,0 +1,1268 @@
+{
+ "schema_version": 1,
+ "published_us_commit": "67389cc8704a9bced0b2e8167a00e10d3f19cf96",
+ "version": "SCES_019.13_MAIN",
+ "build": "pal-i",
+ "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+ "core_sha256": "3a38af34fb234a1b46f3e7790ad8b4521bca28616147c554b5e4d1d800cf261b",
+ "global_pointer": "0x80116944",
+ "entries": [
+  {
+   "row": {
+    "build": "pal-i",
+    "version": "SCES_019.13_MAIN",
+    "bank": "INIT",
+    "name": "LevelLoadData",
+    "address": "0x8014d504",
+    "size": 280,
+    "file_offset": 1940,
+    "file_sha256": "f2bc38472151c5af38e873cce118c55db7b2714f72b99b8415d545aa8b093f30",
+    "target_sha256": "65df7789b357e01f09dc8d5657bb172b447dd47a4d58de724a793650b7002ec8",
+    "load_address": "0x8014cd70",
+    "scope": "root_reviewed_whole_native_guest_C_original_loaded_bank",
+    "compiled": {
+     "native": {
+      "symbol": "LevelLoadData",
+      "source": "src/overlays/init.c",
+      "body_sha256": "d8426440919bb27c2cde5f631bea270b14379509e7d50fcb18012b6a7dfa0195",
+      "header": "include/sf/overlay_init.h",
+      "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+      "profile": {
+       "compiler": "gcc-2.7.2-psx",
+       "compiler_flags": [
+        "-quiet",
+        "-O2",
+        "-G8",
+        "-mips1",
+        "-mcpu=3000",
+        "-msoft-float"
+       ],
+       "assembler_version": "2.77",
+       "assembler_flags": [],
+       "defines": [
+        "-DSF_PS1_MATCHING",
+        "-DSF_VERSION_PAL_I"
+       ]
+      },
+      "compiled_size": 280,
+      "compiled_sha256": "65df7789b357e01f09dc8d5657bb172b447dd47a4d58de724a793650b7002ec8",
+      "exact": true,
+      "preprocessed_sha256": "67d94fbbbb016954ca702432950f806530f908e53e746228456ae07565bfaa9a",
+      "linker_sha256": "6a27d8cb108faa92a1cfe4c21e8cc9716b5c1c67f06944876a660c6fd92530c9",
+      "linked_artifact": "local/catchup/los-public/build/overlays/overlay-matching/INIT/LevelLoadData/native/function.elf",
+      "linked_artifact_sha256": "0da8db0942792f1b50261f67c0f6f5b0fca1cfd56c80b649d8076fa99919e0a3",
+      "base_artifact": "local/catchup/los-public/build/overlays/overlay-matching/INIT/LevelLoadData/native/base.elf",
+      "base_artifact_sha256": "8f7b49e76956e17776fff066cd77bc2121082d7ca79e6365603fdcd1b57cda89"
+     },
+     "guest": {
+      "symbol": "sf_LevelLoadData",
+      "source": "src/xport/overlays/init/counterparts.c",
+      "body_sha256": "24a2d91fdb2a68ffd6fde4660c16280a50e00ff0a438151ce5f5aaf268ba243c",
+      "header": "include/sf/overlay_init.h",
+      "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+      "profile": {
+       "compiler": "gcc-2.7.2-psx",
+       "compiler_flags": [
+        "-quiet",
+        "-O2",
+        "-G8",
+        "-mips1",
+        "-mcpu=3000",
+        "-msoft-float"
+       ],
+       "assembler_version": "2.77",
+       "assembler_flags": [],
+       "defines": [
+        "-DSF_PS1_MATCHING",
+        "-DSF_VERSION_PAL_I"
+       ]
+      },
+      "compiled_size": 280,
+      "compiled_sha256": "65df7789b357e01f09dc8d5657bb172b447dd47a4d58de724a793650b7002ec8",
+      "exact": true,
+      "preprocessed_sha256": "4c04002a6fc143b3a7a72c151cea071bff05366f09e83fefb2d962ef71006c1a",
+      "linker_sha256": "6a27d8cb108faa92a1cfe4c21e8cc9716b5c1c67f06944876a660c6fd92530c9",
+      "linked_artifact": "local/catchup/los-public/build/overlays/overlay-matching/INIT/LevelLoadData/guest/function.elf",
+      "linked_artifact_sha256": "4ee73ca93015f8b18bbd4fed1a8eb4a1034abbbbf260946eddb447c3f9103e52",
+      "base_artifact": "local/catchup/los-public/build/overlays/overlay-matching/INIT/LevelLoadData/guest/base.elf",
+      "base_artifact_sha256": "690c84c210ce5587a30a5f13e710ed8d020ed6fb8a6f408b969920ed70088d85"
+     }
+    },
+    "progress_credit": 0,
+    "aligned_equal_code_bytes": 248,
+    "aligned_different_code_bytes": 32,
+    "complete_original_root_verified": true,
+    "two_fresh_native_and_guest_pairs": true
+   },
+   "function": {
+    "name": "LevelLoadData",
+    "guest_name": "sf_LevelLoadData",
+    "address": "0x8014d504",
+    "size": 280,
+    "target_sha256": "65df7789b357e01f09dc8d5657bb172b447dd47a4d58de724a793650b7002ec8",
+    "native_source": "src/overlays/init.c",
+    "native_body_sha256": "d8426440919bb27c2cde5f631bea270b14379509e7d50fcb18012b6a7dfa0195",
+    "guest_source": "src/xport/overlays/init/counterparts.c",
+    "guest_body_sha256": "24a2d91fdb2a68ffd6fde4660c16280a50e00ff0a438151ce5f5aaf268ba243c",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gSysInfo",
+      "address": "0x80131930",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_init_gLevelNames",
+      "address": "0x8010387c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_init_text_8014C21C",
+      "address": "0x8014cee0",
+      "size": 12,
+      "access_width": 1
+     },
+     {
+      "name": "gLevData",
+      "address": "0x80117638",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_init_levdata_8012F148",
+      "address": "0x8012fe10",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_init_text_8014C22C",
+      "address": "0x8014cef0",
+      "size": 7,
+      "access_width": 1
+     },
+     {
+      "name": "sf_init_overlay_names_801545F4",
+      "address": "0x8015531c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_init_level_overlay_80146630",
+      "address": "0x801472d8",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_init_sprintf",
+      "address": "0x800ed5f4"
+     },
+     {
+      "name": "sf_init_SysLoadData",
+      "address": "0x800160c8"
+     },
+     {
+      "name": "SysLoadOverlay",
+      "address": "0x80016278"
+     },
+     {
+      "name": "EGSDisplaySetCollideXZ",
+      "address": "0x800cdf2c"
+     },
+     {
+      "name": "EGSDisplaySetCollideY",
+      "address": "0x800cdf3c"
+     }
+    ]
+   },
+   "header": "include/sf/overlay_init.h",
+   "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe"
+  },
+  {
+   "row": {
+    "build": "pal-i",
+    "version": "SCES_019.13_MAIN",
+    "bank": "CHOPPER",
+    "name": "ChopperTargeting",
+    "address": "0x8014a788",
+    "size": 1120,
+    "file_offset": 13488,
+    "file_sha256": "7a551359bbdc4bd4c9929b3094c21df33056625431774b19dc19788fea4b1281",
+    "target_sha256": "8cd84fe88d09e948bc3ec6bdf65b5cf7ccb941bff1efeb930f83fca988dc8667",
+    "load_address": "0x801472d8",
+    "scope": "root_reviewed_whole_native_guest_C_original_loaded_bank",
+    "compiled": {
+     "native": {
+      "symbol": "ChopperTargeting",
+      "source": "src/overlays/chopper.c",
+      "body_sha256": "d0604091b60fa4b81965c7a4a9a4e13402524e35422641761ecd039007b8e9c6",
+      "header": "include/sf/overlay_chopper.h",
+      "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+      "profile": {
+       "compiler": "gcc-2.7.2-psx",
+       "compiler_flags": [
+        "-quiet",
+        "-O2",
+        "-G8",
+        "-mips1",
+        "-mcpu=3000",
+        "-msoft-float"
+       ],
+       "assembler_version": "2.77",
+       "assembler_flags": [],
+       "defines": [
+        "-DSF_PS1_MATCHING",
+        "-DSF_VERSION_PAL_I"
+       ]
+      },
+      "compiled_size": 1120,
+      "compiled_sha256": "8cd84fe88d09e948bc3ec6bdf65b5cf7ccb941bff1efeb930f83fca988dc8667",
+      "exact": true,
+      "preprocessed_sha256": "06a03864cce6cdbe0f44931f3a687184c91e28721ee11a0a60f475529452000f",
+      "linker_sha256": "b9f418770a9d7d31155ceeb683b8f76849198589eae1817919f245731b179ac5",
+      "linked_artifact": "local/catchup/los-public/build/overlays/overlay-matching/CHOPPER/ChopperTargeting/native/function.elf",
+      "linked_artifact_sha256": "1f85426b5993b2515777c80ffd7581cfacacf6582419d1e584825914d84be9ac",
+      "base_artifact": "local/catchup/los-public/build/overlays/overlay-matching/CHOPPER/ChopperTargeting/native/base.elf",
+      "base_artifact_sha256": "1fa3222917c288fd276bf7453ee08e69b70d358f322176b72643dd9feed46b58"
+     },
+     "guest": {
+      "symbol": "sf_ChopperTargeting",
+      "source": "src/xport/overlays/chopper/counterparts.c",
+      "body_sha256": "9448638dae700feb59a4da97fea62800118f90e4bed8a0cb193bdbf97121dfb0",
+      "header": "include/sf/overlay_chopper.h",
+      "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+      "profile": {
+       "compiler": "gcc-2.7.2-psx",
+       "compiler_flags": [
+        "-quiet",
+        "-O2",
+        "-G8",
+        "-mips1",
+        "-mcpu=3000",
+        "-msoft-float"
+       ],
+       "assembler_version": "2.77",
+       "assembler_flags": [],
+       "defines": [
+        "-DSF_PS1_MATCHING",
+        "-DSF_VERSION_PAL_I"
+       ]
+      },
+      "compiled_size": 1120,
+      "compiled_sha256": "8cd84fe88d09e948bc3ec6bdf65b5cf7ccb941bff1efeb930f83fca988dc8667",
+      "exact": true,
+      "preprocessed_sha256": "3f59697364ed491336cb224f5dfbaf1932ceac8582e27fa54ca2fdccaf767f2c",
+      "linker_sha256": "b9f418770a9d7d31155ceeb683b8f76849198589eae1817919f245731b179ac5",
+      "linked_artifact": "local/catchup/los-public/build/overlays/overlay-matching/CHOPPER/ChopperTargeting/guest/function.elf",
+      "linked_artifact_sha256": "1e2bd026d24bd967d9dc3d12856e30158207b1bb9f5491b6becc87890f13a928",
+      "base_artifact": "local/catchup/los-public/build/overlays/overlay-matching/CHOPPER/ChopperTargeting/guest/base.elf",
+      "base_artifact_sha256": "fc09be245a6d74bee74b42a43d554d9664c19d4f529794fe2dea972eeccf9835"
+     }
+    },
+    "progress_credit": 0,
+    "aligned_equal_code_bytes": 1020,
+    "aligned_different_code_bytes": 100,
+    "complete_original_root_verified": true,
+    "two_fresh_native_and_guest_pairs": true
+   },
+   "function": {
+    "name": "ChopperTargeting",
+    "guest_name": "sf_ChopperTargeting",
+    "address": "0x8014a788",
+    "size": 1120,
+    "target_sha256": "8cd84fe88d09e948bc3ec6bdf65b5cf7ccb941bff1efeb930f83fca988dc8667",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "d0604091b60fa4b81965c7a4a9a4e13402524e35422641761ecd039007b8e9c6",
+    "guest_source": "src/xport/overlays/chopper/counterparts.c",
+    "guest_body_sha256": "9448638dae700feb59a4da97fea62800118f90e4bed8a0cb193bdbf97121dfb0",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_chopper_object",
+      "address": "0x8014c748",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_target_8014BAD4",
+      "address": "0x8014c79c",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_gun_base_8014BB04",
+      "address": "0x8014c7cc",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_gun_dir_8014BB24",
+      "address": "0x8014c7ec",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_gun_rot_8014BB34",
+      "address": "0x8014c7fc",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_gun_heat_8014BB84",
+      "address": "0x8014c84c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_firing_8014AFCC",
+      "address": "0x8014bc94",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_byte_8014AFCD",
+      "address": "0x8014bc95",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_byte_8014AFD8",
+      "address": "0x8014bca0",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_close_8014AFD9",
+      "address": "0x8014bca1",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_byte_8014AFDB",
+      "address": "0x8014bca3",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_damage_8014AFDC",
+      "address": "0x8014bca4",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_word_8010C658",
+      "address": "0x8010d1b8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x801169a4",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_player_id_80116AB0",
+      "address": "0x8011768c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_losBlocker_801168F0",
+      "address": "0x801174c8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_gObjPlayer_80116B9C",
+      "address": "0x80117774",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_chopper_LOSPoint2Point",
+      "address": "0x8003ad64"
+     },
+     {
+      "name": "sf_chopper_EGSMathFIXMul",
+      "address": "0x800c73e4"
+     },
+     {
+      "name": "sf_chopper_GTEMath_VectorNormal",
+      "address": "0x800c78a4"
+     },
+     {
+      "name": "sf_chopper_GetFuzzyDistancePoint2Point",
+      "address": "0x800e0e84"
+     },
+     {
+      "name": "sf_chopper_AngleToVectorYX",
+      "address": "0x800e1b08"
+     }
+    ]
+   },
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b"
+  }
+ ],
+ "original_loader_effects": {
+  "version": "SCES_019.13_MAIN",
+  "published_us_pin": "26554f80cb43ae738c0fe49dd898527504516953",
+  "independent_pair_receipt_sha256": "bae68cb31842298e65b76e57df78e744c5ec4bca8ff85dbf8a1095500543ea0f",
+  "cases": [
+   {
+    "level": 9,
+    "overlay_provider_success": true,
+    "actual_filenames": [
+     "\\CHOPPER\\CHOPPER.DAT;1",
+     "\\COMMON\\\\CHOPPER\\CHOPPER.DAT;1;1",
+     "\\CHOPPER\\\\CHOPPER\\CHOPPER.DAT;1;1",
+     "\\CHOPPER\\CHOPPER.DAT;1",
+     "\\COMMON\\\\CHOPPER\\CHOPPER.DAT;1;1",
+     "\\CHOPPER\\\\CHOPPER\\CHOPPER.DAT;1;1",
+     "\\CHOPPER\\CHOPPER.DAT;1",
+     "\\COMMON\\\\CHOPPER\\CHOPPER.DAT;1;1",
+     "\\CHOPPER\\\\CHOPPER\\CHOPPER.DAT;1;1",
+     "\\CHOPPER\\CHOPPER.DAT;1",
+     "\\COMMON\\\\CHOPPER\\CHOPPER.DAT;1;1",
+     "\\CHOPPER\\\\CHOPPER\\CHOPPER.DAT;1;1",
+     "\\CHOPPER\\CHOPPER.DAT;1",
+     "\\COMMON\\\\CHOPPER\\CHOPPER.DAT;1;1",
+     "\\CHOPPER\\\\CHOPPER\\CHOPPER.DAT;1;1",
+     "\\CHOPPER\\CHOPPER.DAT;1",
+     "\\COMMON\\\\CHOPPER\\CHOPPER.DAT;1;1",
+     "\\CHOPPER\\\\CHOPPER\\CHOPPER.DAT;1;1",
+     "\\BIN\\CHOPPER.OVL;1"
+    ],
+    "actual_original_loader_arguments": [
+     [
+      2149576664,
+      2148823768,
+      1
+     ]
+    ],
+    "actual_original_memcpy_arguments": [
+     [
+      2148823768,
+      2148786904,
+      5504
+     ]
+    ],
+    "actual_registered_end": [
+     "0x8014c8d8"
+    ],
+    "actual_bank_read": [
+     {
+      "destination": "0x8013e2d8",
+      "size": 22016,
+      "sha256": "7a551359bbdc4bd4c9929b3094c21df33056625431774b19dc19788fea4b1281"
+     }
+    ],
+    "loaded_bank_bytes_verified": true,
+    "failed_or_other_level_paths_acquire_no_bank_credit": false
+   },
+   {
+    "level": 9,
+    "overlay_provider_success": false,
+    "actual_filenames": [
+     "\\CHOPPER\\CHOPPER.DAT;1",
+     "\\COMMON\\\\CHOPPER\\CHOPPER.DAT;1;1",
+     "\\CHOPPER\\\\CHOPPER\\CHOPPER.DAT;1;1",
+     "\\CHOPPER\\CHOPPER.DAT;1",
+     "\\COMMON\\\\CHOPPER\\CHOPPER.DAT;1;1",
+     "\\CHOPPER\\\\CHOPPER\\CHOPPER.DAT;1;1",
+     "\\CHOPPER\\CHOPPER.DAT;1",
+     "\\COMMON\\\\CHOPPER\\CHOPPER.DAT;1;1",
+     "\\CHOPPER\\\\CHOPPER\\CHOPPER.DAT;1;1",
+     "\\CHOPPER\\CHOPPER.DAT;1",
+     "\\COMMON\\\\CHOPPER\\CHOPPER.DAT;1;1",
+     "\\CHOPPER\\\\CHOPPER\\CHOPPER.DAT;1;1",
+     "\\CHOPPER\\CHOPPER.DAT;1",
+     "\\COMMON\\\\CHOPPER\\CHOPPER.DAT;1;1",
+     "\\CHOPPER\\\\CHOPPER\\CHOPPER.DAT;1;1",
+     "\\CHOPPER\\CHOPPER.DAT;1",
+     "\\COMMON\\\\CHOPPER\\CHOPPER.DAT;1;1",
+     "\\CHOPPER\\\\CHOPPER\\CHOPPER.DAT;1;1",
+     "\\BIN\\CHOPPER.OVL;1",
+     "\\BIN\\CHOPPER.OVL;1",
+     "\\BIN\\CHOPPER.OVL;1",
+     "\\BIN\\CHOPPER.OVL;1",
+     "\\BIN\\CHOPPER.OVL;1",
+     "\\BIN\\CHOPPER.OVL;1"
+    ],
+    "actual_original_loader_arguments": [
+     [
+      2149576664,
+      2148823768,
+      1
+     ]
+    ],
+    "actual_original_memcpy_arguments": [],
+    "actual_registered_end": [],
+    "actual_bank_read": [],
+    "loaded_bank_bytes_verified": false,
+    "failed_or_other_level_paths_acquire_no_bank_credit": true
+   },
+   {
+    "level": 8,
+    "overlay_provider_success": false,
+    "actual_filenames": [
+     "\\BUNKER\\BUNKER.DAT;1",
+     "\\COMMON\\\\BUNKER\\BUNKER.DAT;1;1",
+     "\\BUNKER\\\\BUNKER\\BUNKER.DAT;1;1",
+     "\\BUNKER\\BUNKER.DAT;1",
+     "\\COMMON\\\\BUNKER\\BUNKER.DAT;1;1",
+     "\\BUNKER\\\\BUNKER\\BUNKER.DAT;1;1",
+     "\\BUNKER\\BUNKER.DAT;1",
+     "\\COMMON\\\\BUNKER\\BUNKER.DAT;1;1",
+     "\\BUNKER\\\\BUNKER\\BUNKER.DAT;1;1",
+     "\\BUNKER\\BUNKER.DAT;1",
+     "\\COMMON\\\\BUNKER\\BUNKER.DAT;1;1",
+     "\\BUNKER\\\\BUNKER\\BUNKER.DAT;1;1",
+     "\\BUNKER\\BUNKER.DAT;1",
+     "\\COMMON\\\\BUNKER\\BUNKER.DAT;1;1",
+     "\\BUNKER\\\\BUNKER\\BUNKER.DAT;1;1",
+     "\\BUNKER\\BUNKER.DAT;1",
+     "\\COMMON\\\\BUNKER\\BUNKER.DAT;1;1",
+     "\\BUNKER\\\\BUNKER\\BUNKER.DAT;1;1",
+     "\\BIN\\BASEEXT.OVL;1",
+     "\\BIN\\BASEEXT.OVL;1",
+     "\\BIN\\BASEEXT.OVL;1",
+     "\\BIN\\BASEEXT.OVL;1",
+     "\\BIN\\BASEEXT.OVL;1",
+     "\\BIN\\BASEEXT.OVL;1"
+    ],
+    "actual_original_loader_arguments": [
+     [
+      2149576664,
+      2148823768,
+      1
+     ]
+    ],
+    "actual_original_memcpy_arguments": [],
+    "actual_registered_end": [],
+    "actual_bank_read": [],
+    "loaded_bank_bytes_verified": false,
+    "failed_or_other_level_paths_acquire_no_bank_credit": true
+   }
+  ],
+  "actual_MAIN_to_ENTER_suffix": {
+   "address": "0x80015754",
+   "size": 124,
+   "sha256": "0ab4f53b518d30177cebdb337ab2d401c70be023ed616ea2425a459c665731db",
+   "original_ENTER_entry": "0x8014e4d4"
+  },
+  "actual_INIT_incoming_LevelLoadData_site": "0x8014e600",
+  "original_contexts_executed": [
+   {
+    "name": "SysLoadData",
+    "address": "0x800160c8",
+    "size": 432,
+    "original_sha256": "2db22b56807b62ded743e87b6c4b06dbad382f369537a37fcc15452ea9f62570",
+    "source_US_function_sha256": "d3fac94165052de8618e1f4da3d025a1526e74572bc06ba5bda8f5d763e33112",
+    "claim": "Original execution context only; not new regional C credit."
+   },
+   {
+    "name": "EGSDisplaySetCollideXZ",
+    "address": "0x800cdf2c",
+    "size": 16,
+    "original_sha256": "1fb9bb2168491b1fbe285e25c913f9a2cdea14eaf936d76abf996fcc142607be",
+    "source_US_function_sha256": "c154d6e8480c9518a3feeb8f7c11e59821380ca96dd9ca126025ff1f282f1ea3",
+    "claim": "Original execution context only; not new regional C credit."
+   },
+   {
+    "name": "EGSDisplaySetCollideY",
+    "address": "0x800cdf3c",
+    "size": 12,
+    "original_sha256": "c98738ac3fc27f2ab13c7e3cfa9c2f2a16d9c5b08387ec072ee0ef4f59c85482",
+    "source_US_function_sha256": "e0e40eecce02a321a2af0d547a653b0feb333e74ce2ddb9b5fc79a6e60cc7c35",
+    "claim": "Original execution context only; not new regional C credit."
+   },
+   {
+    "name": "EGSMiscMemcpy",
+    "address": "0x800c74e0",
+    "size": 100,
+    "original_sha256": "56355dc16bf36eab106acab6b98865bd20e2c9ca50ff07575e639acba66f91ff",
+    "original_assembly_context_only": true,
+    "claim": "Original 100-byte assembly executes; no reconstruction or C credit."
+   }
+  ],
+  "minimum_MAIN_word": {
+   "address": "0x8010d1b8",
+   "size": 4,
+   "sha256": "6a1fd8b831c5b64767c574fc66b8699d36bb591c5d4c3dd577370e39a937e71a",
+   "unique_aligned_US_and_Italian_initialized_word": true,
+   "original_CHOPPER_two_named_C_loads": true,
+   "no_array_or_allocation_inference": true,
+   "Data_credit": 0
+  },
+  "limits": [
+   "Successful level-9 provider path only, not global bank residency or reachability.",
+   "SDK strings/file calls and overlay-end registration are explicit ABI provider seams.",
+   "Original SysLoadData/display/assembly memcpy are context execution, not new C credit.",
+   "No complete regional ENTEROverlay C or hardware/storage implementation claim.",
+   "Public original-ASM and overlay-call guards remain required before LOS credit."
+  ],
+  "certified": false,
+  "regional_credit": 0,
+  "unique_C_bytes_added": 0,
+  "unique_Data_bytes_added": 0
+ },
+ "original_bank_named_roles": {
+  "INIT": [
+   {
+    "offset": 12,
+    "object_relocation_type": 6,
+    "source_symbol": "gSysInfo",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x80130c88",
+    "original_regional_effective_address": "0x80131930",
+    "existing_MAIN_binding_aliases": [
+     "gSysInfo"
+    ]
+   },
+   {
+    "offset": 44,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_init_gLevelNames",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x80102d1c",
+    "original_regional_effective_address": "0x8010387c",
+    "existing_MAIN_binding_aliases": [
+     "gLevelNames"
+    ]
+   },
+   {
+    "offset": 52,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_init_text_8014C21C",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8014c21c",
+    "original_regional_effective_address": "0x8014cee0",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 56,
+    "object_relocation_type": 4,
+    "source_symbol": "sf_init_sprintf",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x800ec924",
+    "original_regional_effective_address": "0x800ed5f4",
+    "existing_MAIN_binding_aliases": [
+     "sprintf"
+    ]
+   },
+   {
+    "offset": 72,
+    "object_relocation_type": 6,
+    "source_symbol": "gLevData",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x80116a60",
+    "original_regional_effective_address": "0x80117638",
+    "existing_MAIN_binding_aliases": [
+     "gLevData"
+    ]
+   },
+   {
+    "offset": 80,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_init_levdata_8012F148",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8012f148",
+    "original_regional_effective_address": "0x8012fe10",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 88,
+    "object_relocation_type": 6,
+    "source_symbol": "gLevData",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x80116a60",
+    "original_regional_effective_address": "0x80117638",
+    "existing_MAIN_binding_aliases": [
+     "gLevData"
+    ]
+   },
+   {
+    "offset": 92,
+    "object_relocation_type": 4,
+    "source_symbol": "sf_init_SysLoadData",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x80015850",
+    "original_regional_effective_address": "0x800160c8",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 124,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_init_overlay_names_801545F4",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x801545f4",
+    "original_regional_effective_address": "0x8015531c",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 132,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_init_text_8014C22C",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8014c22c",
+    "original_regional_effective_address": "0x8014cef0",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 136,
+    "object_relocation_type": 4,
+    "source_symbol": "sf_init_sprintf",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x800ec924",
+    "original_regional_effective_address": "0x800ed5f4",
+    "existing_MAIN_binding_aliases": [
+     "sprintf"
+    ]
+   },
+   {
+    "offset": 152,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_init_level_overlay_80146630",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x80146630",
+    "original_regional_effective_address": "0x801472d8",
+    "existing_MAIN_binding_aliases": [
+     "SfStateOverlayBase_80146630"
+    ]
+   },
+   {
+    "offset": 156,
+    "object_relocation_type": 4,
+    "source_symbol": "SysLoadOverlay",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x80015a00",
+    "original_regional_effective_address": "0x80016278",
+    "existing_MAIN_binding_aliases": [
+     "SysLoadOverlay"
+    ]
+   },
+   {
+    "offset": 168,
+    "object_relocation_type": 6,
+    "source_symbol": "gLevData",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x80116a60",
+    "original_regional_effective_address": "0x80117638",
+    "existing_MAIN_binding_aliases": [
+     "gLevData"
+    ]
+   },
+   {
+    "offset": 184,
+    "object_relocation_type": 4,
+    "source_symbol": "EGSDisplaySetCollideXZ",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x800cd808",
+    "original_regional_effective_address": "0x800cdf2c",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 248,
+    "object_relocation_type": 4,
+    "source_symbol": "EGSDisplaySetCollideY",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x800cd818",
+    "original_regional_effective_address": "0x800cdf3c",
+    "existing_MAIN_binding_aliases": []
+   }
+  ],
+  "CHOPPER": [
+   {
+    "offset": 4,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_byte_8014AFCD",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8014afcd",
+    "original_regional_effective_address": "0x8014bc95",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 36,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_gun_heat_8014BB84",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8014bb84",
+    "original_regional_effective_address": "0x8014c84c",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 44,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_byte_8014AFDB",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8014afdb",
+    "original_regional_effective_address": "0x8014bca3",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 56,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_object",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8014ba80",
+    "original_regional_effective_address": "0x8014c748",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 64,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_player_id_80116AB0",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x80116ab0",
+    "original_regional_effective_address": "0x8011768c",
+    "existing_MAIN_binding_aliases": [
+     "gPlayerOffset",
+     "gPlayerOffsetWords"
+    ]
+   },
+   {
+    "offset": 72,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_firing_8014AFCC",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8014afcc",
+    "original_regional_effective_address": "0x8014bc94",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 100,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_byte_8014AFD8",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8014afd8",
+    "original_regional_effective_address": "0x8014bca0",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 112,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_byte_8014AFDB",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8014afdb",
+    "original_regional_effective_address": "0x8014bca3",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 124,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_damage_8014AFDC",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8014afdc",
+    "original_regional_effective_address": "0x8014bca4",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 140,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_gun_rot_8014BB34",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8014bb34",
+    "original_regional_effective_address": "0x8014c7fc",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 148,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_gun_dir_8014BB24",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8014bb24",
+    "original_regional_effective_address": "0x8014c7ec",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 164,
+    "object_relocation_type": 4,
+    "source_symbol": "sf_chopper_AngleToVectorYX",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x800e0fe8",
+    "original_regional_effective_address": "0x800e1b08",
+    "existing_MAIN_binding_aliases": [
+     "EGSGeometry_AngleToVectorYX"
+    ]
+   },
+   {
+    "offset": 176,
+    "object_relocation_type": 4,
+    "source_symbol": "sf_chopper_GTEMath_VectorNormal",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x800c720c",
+    "original_regional_effective_address": "0x800c78a4",
+    "existing_MAIN_binding_aliases": [
+     "sf_transform_normalize",
+     "GTEMath_VectorNormal",
+     "GTEMath_VectorNormal"
+    ]
+   },
+   {
+    "offset": 188,
+    "object_relocation_type": 4,
+    "role": "internal_control",
+    "root_relative_target": 204
+   },
+   {
+    "offset": 200,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_gun_dir_8014BB24",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8014bb24",
+    "original_regional_effective_address": "0x8014c7ec",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 204,
+    "object_relocation_type": 4,
+    "source_symbol": "sf_chopper_EGSMathFIXMul",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x800c6d4c",
+    "original_regional_effective_address": "0x800c73e4",
+    "existing_MAIN_binding_aliases": [
+     "EGSMathFIXMul"
+    ]
+   },
+   {
+    "offset": 216,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_gun_dir_8014BB24",
+    "authored_addend": 4,
+    "original_US_effective_address": "0x8014bb28",
+    "original_regional_effective_address": "0x8014c7f0",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 224,
+    "object_relocation_type": 4,
+    "source_symbol": "sf_chopper_EGSMathFIXMul",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x800c6d4c",
+    "original_regional_effective_address": "0x800c73e4",
+    "existing_MAIN_binding_aliases": [
+     "EGSMathFIXMul"
+    ]
+   },
+   {
+    "offset": 236,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_gun_dir_8014BB24",
+    "authored_addend": 8,
+    "original_US_effective_address": "0x8014bb2c",
+    "original_regional_effective_address": "0x8014c7f4",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 244,
+    "object_relocation_type": 4,
+    "source_symbol": "sf_chopper_EGSMathFIXMul",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x800c6d4c",
+    "original_regional_effective_address": "0x800c73e4",
+    "existing_MAIN_binding_aliases": [
+     "EGSMathFIXMul"
+    ]
+   },
+   {
+    "offset": 260,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_close_8014AFD9",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8014afd9",
+    "original_regional_effective_address": "0x8014bca1",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 280,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_gun_base_8014BB04",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8014bb04",
+    "original_regional_effective_address": "0x8014c7cc",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 308,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_gun_base_8014BB04",
+    "authored_addend": 4,
+    "original_US_effective_address": "0x8014bb08",
+    "original_regional_effective_address": "0x8014c7d0",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 316,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_gun_base_8014BB04",
+    "authored_addend": 8,
+    "original_US_effective_address": "0x8014bb0c",
+    "original_regional_effective_address": "0x8014c7d4",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 332,
+    "object_relocation_type": 4,
+    "role": "internal_control",
+    "root_relative_target": 384
+   },
+   {
+    "offset": 344,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_target_8014BAD4",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8014bad4",
+    "original_regional_effective_address": "0x8014c79c",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 392,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_object",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8014ba80",
+    "original_regional_effective_address": "0x8014c748",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 400,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_gun_base_8014BB04",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8014bb04",
+    "original_regional_effective_address": "0x8014c7cc",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 456,
+    "object_relocation_type": 4,
+    "source_symbol": "sf_chopper_LOSPoint2Point",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8003a3c8",
+    "original_regional_effective_address": "0x8003ad64",
+    "existing_MAIN_binding_aliases": [
+     "_LOSPoint2Point"
+    ]
+   },
+   {
+    "offset": 480,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_losBlocker_801168F0",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x801168f0",
+    "original_regional_effective_address": "0x801174c8",
+    "existing_MAIN_binding_aliases": [
+     "losBlocker"
+    ]
+   },
+   {
+    "offset": 584,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_losBlocker_801168F0",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x801168f0",
+    "original_regional_effective_address": "0x801174c8",
+    "existing_MAIN_binding_aliases": [
+     "losBlocker"
+    ]
+   },
+   {
+    "offset": 640,
+    "object_relocation_type": 6,
+    "source_symbol": "gameObjectsInfo",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x80115ccc",
+    "original_regional_effective_address": "0x801169a4",
+    "existing_MAIN_binding_aliases": [
+     "gameObjectsInfo",
+     "gameObjectsInfoWords"
+    ]
+   },
+   {
+    "offset": 704,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_word_8010C658",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8010c658",
+    "original_regional_effective_address": "0x8010d1b8",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 724,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_damage_8014AFDC",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8014afdc",
+    "original_regional_effective_address": "0x8014bca4",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 728,
+    "object_relocation_type": 4,
+    "role": "internal_control",
+    "root_relative_target": 1024
+   },
+   {
+    "offset": 740,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_byte_8014AFDB",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8014afdb",
+    "original_regional_effective_address": "0x8014bca3",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 744,
+    "object_relocation_type": 4,
+    "role": "internal_control",
+    "root_relative_target": 1024
+   },
+   {
+    "offset": 764,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_gObjPlayer_80116B9C",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x80116b9c",
+    "original_regional_effective_address": "0x80117774",
+    "existing_MAIN_binding_aliases": [
+     "gObjPlayer"
+    ]
+   },
+   {
+    "offset": 812,
+    "object_relocation_type": 4,
+    "source_symbol": "sf_chopper_GetFuzzyDistancePoint2Point",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x800e0364",
+    "original_regional_effective_address": "0x800e0e84",
+    "existing_MAIN_binding_aliases": [
+     "EGSGeometry_GetFuzzyDistancePoint2Point"
+    ]
+   },
+   {
+    "offset": 828,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_target_8014BAD4",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8014bad4",
+    "original_regional_effective_address": "0x8014c79c",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 832,
+    "object_relocation_type": 4,
+    "source_symbol": "sf_chopper_GetFuzzyDistancePoint2Point",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x800e0364",
+    "original_regional_effective_address": "0x800e0e84",
+    "existing_MAIN_binding_aliases": [
+     "EGSGeometry_GetFuzzyDistancePoint2Point"
+    ]
+   },
+   {
+    "offset": 844,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_byte_8014AFD8",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8014afd8",
+    "original_regional_effective_address": "0x8014bca0",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 904,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_word_8010C658",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8010c658",
+    "original_regional_effective_address": "0x8010d1b8",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 912,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_gObjPlayer_80116B9C",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x80116b9c",
+    "original_regional_effective_address": "0x80117774",
+    "existing_MAIN_binding_aliases": [
+     "gObjPlayer"
+    ]
+   },
+   {
+    "offset": 952,
+    "object_relocation_type": 4,
+    "role": "internal_control",
+    "root_relative_target": 720
+   },
+   {
+    "offset": 960,
+    "object_relocation_type": 4,
+    "role": "internal_control",
+    "root_relative_target": 720
+   },
+   {
+    "offset": 1016,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_byte_8014AFDB",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8014afdb",
+    "original_regional_effective_address": "0x8014bca3",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 1028,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_object",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8014ba80",
+    "original_regional_effective_address": "0x8014c748",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 1036,
+    "object_relocation_type": 6,
+    "source_symbol": "sf_chopper_byte_8014AFDB",
+    "authored_addend": 0,
+    "original_US_effective_address": "0x8014afdb",
+    "original_regional_effective_address": "0x8014bca3",
+    "existing_MAIN_binding_aliases": []
+   },
+   {
+    "offset": 1072,
+    "object_relocation_type": 4,
+    "role": "internal_control",
+    "root_relative_target": 1092
+   }
+  ]
+ },
+ "guarded_MAIN_caller": {
+  "name": "NPCLosCheck",
+  "address": "0x800644b4",
+  "size": 6552,
+  "target_sha256": "75038bbdc047668ca288a2acbafc87eacce72d5364827d762766a0ff29760ed5",
+  "call_sites": [
+   "0x800646e4"
+  ],
+  "target": "0x8014a788"
+ },
+ "unique_reconstructed_bytes_added": 0,
+ "Data_credit": 0,
+ "limits": [
+  "Italian only; no other release gains.",
+  "24 original scratchpad stack-switch ASM bytes retain their separate declared classification.",
+  "Controlled successful level9 provider path, not global bank residency or full ENTER equivalence.",
+  "SDK/file calls are explicit ABI seams; no new SDK, hardware, allocation or Data reconstruction.",
+  "Ordinary default-location rebuilds and complete publication/report gates remain required."
+ ]
+}

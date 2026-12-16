@@ -169,6 +169,20 @@ rejected wrong-offset layout. These are minimum authored access views, not
 original allocation or declaration claims. Other releases receive no new
 credit from this increment.
 
+The Italian LOS increment independently qualifies `NPCLosCheck` (6,552 bytes)
+through its complete original bracket, a real caller-local CHOPPER registry
+binding, and the original stack-switch checks. Its **24 original inline-ASM
+bytes remain declared and separately reported**; they are not new authored C.
+The actual successful level-9 buffered load and original memcpy establish
+the 1,120-byte `ChopperTargeting` provider at its real destination, with denied
+and other-level paths acquiring no bank credit. The complete 280-byte
+`LevelLoadData` and provider each reproduce the original in both native and
+guest C. This adds 7,952 Italian verification bytes, zero unique C/Data, and
+reduces only the explicitly qualified file bytes previously labelled
+unmapped. MAIN's 818,624-byte denominator and every other release's credit
+remain unchanged. Full ENTER equivalence, global bank residency, SDK/file
+providers and the remaining bank bytes are not claimed.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original

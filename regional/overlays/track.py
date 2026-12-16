@@ -980,6 +980,83 @@ def out_evidence(root, files, versions, open_scopes):
     return proof, result
 
 
+LOS = 'regional/overlays/los.json'
+
+
+def los_evidence(root, files, regions):
+    """Only the Italian bank acquired by the independently exercised loader."""
+    from overlay_matching import _profile
+    from overlay_inventory import load_inventory
+    from overlay_scopes import load_scopes
+    proof = read_json(root / LOS)
+    version = next(v for v in regions if v['build'] == 'pal-i')
+    if (proof.get('schema_version') != 1 or proof.get('version') != version['version']
+            or proof.get('build') != 'pal-i' or proof.get('executable_sha256') != version['executable_sha256']
+            or proof.get('core_sha256') != version['text_sha256']
+            or proof.get('global_pointer') != version['global_pointer']
+            or proof.get('unique_reconstructed_bytes_added') != 0 or proof.get('Data_credit') != 0
+            or not re.fullmatch(r'[0-9a-f]{40}', proof.get('published_us_commit', ''))):
+        raise ValueError('Italian LOS bank proof belongs to another release or gains false unique/Data credit')
+    entries = proof.get('entries')
+    if not isinstance(entries, list) or len(entries) != 2 or [
+            (e['row']['bank'], e['row']['name'], e['row']['size']) for e in entries] != [
+            ('INIT', 'LevelLoadData', 280), ('CHOPPER', 'ChopperTargeting', 1120)]:
+        raise ValueError('Italian LOS bank proof must retain both complete loader/provider roots')
+    for entry in entries:
+        row, fn = entry['row'], entry['function']
+        raw = files['pal-i']['BIN/' + row['bank'] + '.OVL']
+        if (row['version'] != version['version'] or row['build'] != 'pal-i'
+                or any(row[k] != fn[k] for k in ('name', 'address', 'size', 'target_sha256'))
+                or row['file_sha256'] != raw['sha256'] or not HASH.fullmatch(row['target_sha256'])
+                or int(row['address'], 16) != int(row['load_address'], 16) + row['file_offset']
+                or not 0 <= row['file_offset'] < row['file_offset'] + row['size'] <= raw['size']
+                or row['complete_original_root_verified'] is not True or row['two_fresh_native_and_guest_pairs'] is not True
+                or row['progress_credit'] != 0 or row['aligned_equal_code_bytes'] + row['aligned_different_code_bytes'] != row['size']
+                or min(row['aligned_equal_code_bytes'], row['aligned_different_code_bytes']) < 0
+                or set(row['compiled']) != {'native', 'guest'}
+                or sha((root / entry['header']).read_bytes()) != entry['header_sha256']):
+            raise ValueError('Italian LOS bank proof lacks a complete fingerprinted root')
+        for kind, compiled in row['compiled'].items():
+            if (compiled['exact'] is not True or compiled['compiled_size'] != row['size']
+                    or compiled['compiled_sha256'] != row['target_sha256']
+                    or compiled['body_sha256'] != fn[kind + '_body_sha256']
+                    or compiled['header_sha256'] != entry['header_sha256']
+                    or compiled['source'] != fn[kind + '_source']
+                    or compiled['symbol'] != (fn['name'] if kind == 'native' else fn['guest_name'])
+                    or compiled['profile'] != _profile(dict(version, preprocessor_defines=[version['preprocessor_define']]), fn)):
+                raise ValueError('Italian LOS bank proof lacks complete canonical native/guest C')
+    provider = entries[1]['row']
+    cases = proof['original_loader_effects']['cases']
+    if (len(cases) != 3 or [c['level'] for c in cases] != [9, 9, 8]
+            or cases[0]['loaded_bank_bytes_verified'] is not True
+            or cases[0]['overlay_provider_success'] is not True
+            or any(c['failed_or_other_level_paths_acquire_no_bank_credit'] is not True for c in cases[1:])
+            or any(c['overlay_provider_success'] is not False for c in cases[1:])
+            or cases[0]['actual_bank_read'][0]['sha256'] != provider['file_sha256']
+            or cases[0]['actual_bank_read'][0]['size'] != files['pal-i']['BIN/CHOPPER.OVL']['size']
+            or len(cases[0]['actual_original_memcpy_arguments']) != 1
+            or cases[0]['actual_original_memcpy_arguments'][0][0] != int(provider['load_address'], 16)
+            or cases[0]['actual_original_memcpy_arguments'][0][1] != int(cases[0]['actual_bank_read'][0]['destination'], 16)
+            or cases[0]['actual_original_memcpy_arguments'][0][2] * 4 != files['pal-i']['BIN/CHOPPER.OVL']['size']
+            or cases[0]['actual_registered_end'] != [hex(int(provider['load_address'], 16) + files['pal-i']['BIN/CHOPPER.OVL']['size'])]):
+        raise ValueError('Italian CHOPPER proof lacks its actual successful and denied loader paths')
+    caller = proof['guarded_MAIN_caller']
+    if (caller['name'] != 'NPCLosCheck' or caller['size'] != 6552 or not HASH.fullmatch(caller['target_sha256'])
+            or caller['call_sites'] != [hex(int(caller['address'], 16) + 560)] or caller['target'] != provider['address']):
+        raise ValueError('Italian CHOPPER proof lacks its independently guarded MAIN call')
+    config = dict(version, text_end_exclusive=version['text_end_exclusive'])
+    banks = load_inventory(version['overlay_matching_inventory'], root)['versions'][version['version']]
+    scopes = load_scopes(config, root)
+    if (len(banks) != 1 or banks[0]['id'] != 'CHOPPER' or banks[0]['functions'] != [entries[1]['function']]
+            or len(scopes) != 1 or scopes[0]['id'] != 'CHOPPER'
+            or scopes[0]['file_sha256'] != provider['file_sha256']
+            or scopes[0]['load_address'] != provider['load_address']
+            or [(r['file_offset'], r['size'], r['sha256']) for r in scopes[0]['code']] != [
+                (provider['file_offset'], 1120, provider['target_sha256'])]):
+        raise ValueError('Italian CHOPPER proof differs from its real reviewed binding registry')
+    return proof, entries
+
+
 def tracking(root=ROOT):
     root = Path(root)
     inventory = read_json(root / INVENTORY)
@@ -1008,6 +1085,13 @@ def tracking(root=ROOT):
     out, out_scopes = out_evidence(root, files, regions, open_scopes)
     for build, proof in out_scopes.items():
         scopes[build].append(proof)
+    los, los_entries = los_evidence(root, files, regions)
+    for entry in los_entries:
+        row = entry['row']
+        if any(p['bank'] == row['bank'] and p['file_offset'] < row['file_offset'] + row['size']
+               and row['file_offset'] < p['file_offset'] + p['size'] for p in scopes['pal-i']):
+            raise ValueError('Italian LOS bank root overlaps an already qualified scope')
+        scopes['pal-i'].append(row)
     rows = []
     for version in regions:
         name = version['build']
@@ -1042,7 +1126,8 @@ def tracking(root=ROOT):
                                   remainder='unmapped_not_a_whole_bank_code_comparison'),
             data_differences=None, padding_differences=None,
             exact_c_counterparts=[dict(name=proof['name'], size=proof['size'],
-                                       evidence=OUT if proof['name'] == 'MovieOutCallback' else PAUSE if proof['name'] == 'MoviePause'
+                                       evidence=LOS if proof['name'] in {'LevelLoadData', 'ChopperTargeting'}
+                                       else OUT if proof['name'] == 'MovieOutCallback' else PAUSE if proof['name'] == 'MoviePause'
                                        else CLOSE if proof['name'] == 'MovieClose' else OPEN if proof['name'] == 'MovieOpen'
                                        else SECTOR if proof['name'] == sector['baseline']['function']['name']
                                        else MOVIE if proof['bank'] == 'MOVIE' else EVIDENCE,
@@ -1051,7 +1136,7 @@ def tracking(root=ROOT):
     return dict(
         schema_version=1,
         status='whole_file_differences_and_bounded_native_scopes_tracked_for_canonical_reports',
-        inputs={path: sha((root / path).read_bytes()) for path in (INVENTORY, REGISTRY, EVIDENCE, MOVIE, SECTOR, OPEN, CLOSE, PAUSE, OUT)},
+        inputs={path: sha((root / path).read_bytes()) for path in (INVENTORY, REGISTRY, EVIDENCE, MOVIE, SECTOR, OPEN, CLOSE, PAUSE, OUT, LOS)},
         baseline=BASELINE,
         us_file_alias_groups=[
             dict(path=path, size=row['size'], sha256=row['sha256'],
@@ -1095,7 +1180,10 @@ def tracking(root=ROOT):
                     us_reference_commit=out['published_us_commit'],
                     regional_instances=[dict(build=r['build'], address=r['address'])
                                         for r in out_scopes.values() if r['target_sha256'] == fingerprint])
-               for fingerprint in sorted({r['target_sha256'] for r in out_scopes.values()})],
+               for fingerprint in sorted({r['target_sha256'] for r in out_scopes.values()})]
+            + [dict(bank=e['row']['bank'], name=e['row']['name'], size=e['row']['size'],
+                    sha256=e['row']['target_sha256'], us_reference_commit=los['published_us_commit'],
+                    regional_instances=[dict(build='pal-i', address=e['row']['address'])]) for e in los_entries],
         independently_exact_counterpart_bytes=sum(p['size'] for proofs in scopes.values() for p in proofs),
         matched_code_bytes_added=sum(p['size'] for proofs in scopes.values() for p in proofs),
         matched_data_bytes_added=0, unique_reconstructed_bytes_added=0,
@@ -1103,7 +1191,7 @@ def tracking(root=ROOT):
         limits=[
             'File identities and supplied release labels come from the existing authenticated extraction inventory; this is not a new disc-revision certification.',
             'A different whole-file hash does not identify a code, data, padding, relocation or behavior change; null differences mean unknown, not zero.',
-            'Only the explicitly listed closed INIT and MOVIE routines have independent native loader/load-address/entry/context and complete linked native/guest C proof per region. All other file bytes stay unmapped.',
+            'Only the explicitly listed closed INIT and MOVIE routines, plus the Italian CHOPPER provider, have independent native loader/load-address/entry/context and complete linked native/guest C proof. All other file bytes stay unmapped.',
             'Verified equal/different code bytes compare authenticated corresponding complete roots, including genuine relocated RAM operands, not same-offset whole-bank guesses or changed algorithm claims.',
             'Byte-identical file aliases are not independent source reconstructions or proof of entries, load addresses, GP, globals, callees or ABI.',
             'The US scopes and published overlay C are references only; no US range, binding, compiler result or percentage transfers to another image.',

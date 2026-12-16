@@ -104,6 +104,30 @@ def test_partition_authentication_excludes_gaps_and_pending_categories(fixture):
         load_scopes(config, root, authenticate=True)
 
 
+def test_regional_registry_uses_the_same_scope_and_call_site_guards(fixture, monkeypatch):
+    import matching
+    root, config, catalog, _ = fixture
+    (root / 'regional').mkdir()
+    write_json(root / 'regional/scopes.json', catalog)
+    config['overlay_scope_inventory'] = 'regional/scopes.json'
+    assert load_scopes(config, root, authenticate=True) == catalog['versions']['Fixture']
+    config['overlay_matching_inventory'] = 'regional/matching.json'
+    write_json(root / 'regional/matching.json', dict(schema_version=1, versions=dict(Fixture=[
+        dict(id='FIXTURE', functions=[dict(name='BankEntry', address='0x80140004', target_sha256='a' * 64)])])))
+    caller = config['functions'][0]
+    caller['overlay_calls'] = [dict(name='BankEntry', bank='FIXTURE', call_sites=['0x80010004'])]
+    monkeypatch.setattr(matching, 'ROOT', root)
+    assert matching.overlay_call_bindings(config, caller) == [('BankEntry', 0x80140004, [0x80010004])]
+    jal = (0x0c000000 | (0x80140004 >> 2 & 0x03ffffff)).to_bytes(4, 'little')
+    matching.check_overlay_call_sites(config, caller, bytes(4) + jal + bytes(8))
+    with pytest.raises(ValueError, match='declared call sites'):
+        matching.check_overlay_call_sites(config, caller, bytes(16))
+    catalog['versions']['Fixture'][0]['unclassified'][0]['sha256'] = '0' * 64
+    write_json(root / 'regional/scopes.json', catalog)
+    with pytest.raises(ValueError, match='range fingerprint'):
+        load_scopes(config, root, authenticate=True)
+
+
 @pytest.mark.parametrize('mutate,reason', [
     (lambda c: c['versions']['Fixture'][0]['code'][0].update(size=12), 'partition'),
     (lambda c: c['versions']['Fixture'][0]['data'][0].update(file_offset=12), 'partition'),
