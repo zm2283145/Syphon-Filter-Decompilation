@@ -35,8 +35,9 @@ load_delay_asm and "load_delay_sites" (one retail address per use; each must be 
 Pane extent (owner approval 2026-12-15): gte_lzc_asm permits one existing SF_GTE_LZC invocation at
 0x80052460 in ParticleRangeMask only. It is counted as forced C and has no effect on the grandfather list.
 
-Terrain shift (owner-approved PS1 SRAV semantics): srav_asm permits SF_SRAV only in the US terrain sorter
-sub_800D3100, once at each of its "srav_sites" (0x800D3170 and 0x800D32AC). It is counted as forced C.
+Variable shifts (owner-approved PS1 SRAV semantics): srav_asm permits SF_SRAV only in the US terrain sorter
+sub_800D3100, once at each of its "srav_sites" (0x800D3170 and 0x800D32AC), and in the US object sorter
+sub_800CDE88 (SortGs), once at 0x800CDF20 for the fog count. It is counted as forced C.
 
 Usage: python tools/audit_forced_matches.py [--list]
 """
@@ -78,8 +79,13 @@ class _EmptyAsm:
 VOCABULARY = {'register_hint', 'asm_barrier', 'block_barrier', 'shaping_local', 'volatile', 'duplicate_alias',
               'offset_arithmetic', 'dummy_argument', 'scratch_call_asm', 'spelled_arithmetic', 'dummy_case',
               'load_delay_asm', 'gte_lzc_asm', 'srav_asm'}
-# The terrain sorter's two variable shifts (owner-approved PS1 SRAV semantics for negative fog shifts).
-SRAV_SITES = ('0x800D3170', '0x800D32AC')
+# Owner-approved PS1 SRAV semantics for negative fog shifts: name -> (address, size, target sha256, sites).
+SRAV_ROWS = {
+    'sub_800D3100': ('0x800D3100', 1704, '5021f88a097caf910cc1cf8b045abd8a2bc91815ae4f303a299bbc686bfbb9f8',
+                     ('0x800D3170', '0x800D32AC')),
+    'sub_800CDE88': ('0x800CDE88', 3868, '9f5404521d501b34f5024f9ce82a4672ae20d6701ac1e91fe3ce31c227e859b3',
+                     ('0x800CDF20',)),
+}
 DETECTORS = {
     'asm_barrier': _EmptyAsm(),
     'register_hint': re.compile(r'\bregister\b[^;{}]*\b(?:__asm__|asm)\s*\(\s*"\$'),
@@ -206,31 +212,32 @@ def check_pane_lzc(row, variants, scope):
     return []
 
 
-def check_terrain_srav(row, variants, scope):
-    """Only the forced US terrain sorter may use SF_SRAV, once at each of its two approved retail sites."""
+def check_srav(row, variants, scope):
+    """Only the forced US terrain and object sorters may use SF_SRAV, once at each of their approved retail sites."""
     name = row['name']
-    if (scope != 'MAIN' or name != 'sub_800D3100' or row.get('address') != '0x800D3100'
-            or row.get('size') != 1704 or row.get('srav_sites') != list(SRAV_SITES)
-            or row.get('target_sha256') != '5021f88a097caf910cc1cf8b045abd8a2bc91815ae4f303a299bbc686bfbb9f8'
+    address, size, digest, sites = SRAV_ROWS.get(name, (None, None, None, ()))
+    if (scope != 'MAIN' or address is None or row.get('address') != address
+            or row.get('size') != size or row.get('srav_sites') != list(sites)
+            or row.get('target_sha256') != digest
             or not isinstance(row.get('forced_match'), list) or 'srav_asm' not in row['forced_match']
             or any(k in row for k in ('original_inline_asm', 'original_inline_asm_ranges', 'load_delay_sites',
                                       'gte_lzc_range', 'inline_helpers'))
             or {'scratch_call_asm', 'load_delay_asm', 'gte_lzc_asm'} & set(row['forced_match'])):
-        return [f'{name}: srav_asm requires the exact forced MAIN terrain row and its two srav_sites']
+        return [f'{name}: srav_asm requires an approved forced MAIN sorter row and its srav_sites']
     header = (ROOT / 'include/sf/psx_inline.h').read_text(encoding='utf-8')
     macro = asm_macros(header).get('SF_SRAV', '')
     if (asm_instructions(macro) != [['srav %0, %1, %2']]
             or macro != '#define SF_SRAV(out, value, amount) __asm__("srav %0, %1, %2" : "=r"(out) : "r"(value), "r"(amount))'):
         return [f'{name}: expected the single-instruction SF_SRAV template']
     if len(variants) != 1:
-        return [f'{name}: expected one terrain sorter body']
+        return [f'{name}: expected one sorter body']
     body = COMMENTS.sub(' ', variants[0][0])
-    if inline_asm_uses(body) != ['SF_SRAV('] * 2 or any(asm_instructions(body)):
-        return [f'{name}: only the two approved SF_SRAV uses are permitted']
+    if inline_asm_uses(body) != ['SF_SRAV('] * len(sites) or any(asm_instructions(body)):
+        return [f'{name}: only the {len(sites)} approved SF_SRAV uses are permitted']
     if RETAIL_EXE.is_file():
         image = RETAIL_EXE.read_bytes()
         base = int.from_bytes(image[0x18:0x1C], 'little')
-        for site in SRAV_SITES:
+        for site in sites:
             offset = 0x800 + int(site, 16) - base
             if offset < 0x800 or offset + 4 > len(image) or (int.from_bytes(image[offset:offset + 4], 'little') & 0xFC00003F) != 0x07:
                 return [f'{name}: retail word at {site} is not srav']
@@ -243,7 +250,7 @@ def check_original_inline_asm(row, variants, scope='OVERLAY'):
     if 'gte_lzc_range' in row or 'gte_lzc_asm' in (row.get('forced_match') or []):
         return check_pane_lzc(row, variants, scope)
     if 'srav_sites' in row or 'srav_asm' in (row.get('forced_match') or []):
-        return check_terrain_srav(row, variants, scope)
+        return check_srav(row, variants, scope)
     forced_call = 'scratch_call_asm' in (row.get('forced_match') or [])
     load_delay = 'load_delay_asm' in (row.get('forced_match') or [])
     uses = [u for body, _ in variants for u in inline_asm_uses(body)]

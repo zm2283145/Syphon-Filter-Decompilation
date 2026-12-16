@@ -901,9 +901,9 @@ final ELFs matched retail:
 
 | Scope | Functions | Code bytes | Initialized data bytes |
 |---|---|---|---|
-| MAIN | 1,205 | 262,184 | 69,348 |
-| Overlays | 114 | 20,768 | 44,596 |
-| Total | 1,319 | 282,952 | 113,944 |
+| MAIN | 1,736 | 416,156 | 78,624 |
+| Overlays | 145 | 24,788 | 44,596 |
+| Total | 1,881 | 440,944 | 123,220 |
 
 MAIN data includes 848 bytes of local switch tables. The counts exclude
 unowned storage, address-only imports, unresolved reference chains,
@@ -917,8 +917,16 @@ rcossin table references are linked symbolically in the joint-only input.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit; 32,096 such bytes are excluded from the data
+give no initialized data credit; 59,863 such bytes are excluded from the data
 count.
+
+`PLAYERObjDispatch` stays out of the joint link. The INIT `PlayerInit` it
+dispatches to is linked only in a separate INIT call probe: there the compiler
+JAL at `0x8002340C` and its delay slot relink to the 1,172-byte `PlayerInit` at
+`0x80153D88`. That probe gives no MAIN credit, and no normal image has the
+alias. `DamageGOBJ` also needs the PARK2-only provider at `0x80146A5C`.
+The US object sorter `sub_800CDE88` matches in the per-function build but is
+not yet part of this joint link.
 
 The SDK functions come from the private PsyQ 4.3 libraries named by
 `SF_PSYQ_LIB`. `tools/native_sdk.py` translates each archive object's
@@ -956,3 +964,28 @@ executable present it checks that both retail words are `srav`. All
 other rows keep their previous rules. Astra reconstructed the source;
 no external donor was used. There is no new data, overlay or regional
 credit.
+
+## US object sorter at 0x800CDE88
+
+The owner approved one more defined PS1 shift, for the object fog. This
+3,868-byte MAIN routine counts once as **forced C**. It matches the
+prototype `SortGs` in `egsdisp.c`; the inventory name `sub_800CDE88` is
+kept because `iEGSDisplaySort` declares it. It sorts each camera's
+animated objects: culling radius, flashlight cones, the GTE background
+colour for infrared, terrain lighting, fog or an attachment's light,
+the depth bias, then an HMD or GMD draw.
+
+`srav_asm` covers one `SF_SRAV` at `0x800CDF20`. It shifts
+`4096 - near fog` by the high half of `gTerrainFog` minus one. Both
+Museum records in `DLF.RFF` store zero there, so the count is -1, which
+the PS1 masks to 31 (far fog 5000 becomes 4999; the alternate 5625
+becomes 5624). A port must mask the count with 31. The other
+declarations (register hints, staging locals and typed aliases for the
+retail globals and calls) are disclosed in the source. The layouts the
+sorter reads are authored views in `include/sf/sort_gs.h`.
+`D_80116518`, the order-table base it saves, gains an access view only.
+
+The audit now pins each approved SRAV row by name, address, size,
+target hash and site list, so neither sorter's permission carries over
+to the other. Astra reconstructed the source; no external donor was
+used. There is no new data, overlay or regional credit.

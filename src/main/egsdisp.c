@@ -4277,3 +4277,422 @@ visible:
 #endif
 
 
+/* SF1 unit: sort_gs */
+#include "sf/recovered.h"
+#include "sf/psx_inline.h"
+/* 0x800CDE88: sub_800CDE88 (counterpart of the prototype SIPHON.MAP SortGs, egsdisp.c; inventory name kept
+ * because iEGSDisplaySort declares it). Sorts the animated objects of one camera into the view's order
+ * table. It works out the fog limits and the sector under the camera, builds the billboard rotation
+ * when the camera has objects, then for each drawable object picks a culling radius, adds the
+ * flashlight cones, sets the GTE background colour for infrared, terrain lighting, fog or attachment
+ * light, adjusts the depth bias and draws it as an HMD or GMD model.
+ * Reconstructed from US retail by the SF1 matching sessions; the prototype map gave the name and module.
+ * PS1-only: host builds never compile this body. */
+#ifdef SF_PS1_MATCHING
+void sub_800CDE88(SgCamera *camera, SgNode *anims, int32_t buffer)
+{
+    /* FORCED: srav_asm uses SF_SRAV only at 0x800CDF20 for the PS1 fog count.
+     * register_hint keeps the fog result and channel temporaries in v0,
+     * brightness in v1, red and green in a1/a3 and the light sum in s4.
+     * shaping_local stages the packed light, brightness, clamps and fog products.
+     * duplicate_alias uses local typed names for the retail globals and calls.
+     * The existing GTE background-color writes use gte_ldbkdir. */
+    extern int32_t D_80116518;
+    extern uint32_t sgTerrainFog_[] __asm__("gTerrainFog");
+    extern int32_t gFogFlag_[] __asm__("gFogFlag");
+    extern SgAnim *sgGabe_[] __asm__("sf_face_collision_animation_a");
+    extern uint8_t SfByte_80116A90_[] __asm__("SfByte_80116A90");
+    extern int32_t gInfraredColor_[] __asm__("gInfraredColor");
+    extern int32_t SfWord_80116540_[] __asm__("SfWord_80116540");
+    extern uint16_t SfStreamFlags_[] __asm__("SfStreamFlags");
+    extern SgAnim *SfWord_80116070_[] __asm__("SfWord_80116070");
+    extern int32_t SfWord_80116448_[] __asm__("SfWord_80116448");
+    extern SgMatrix *SfData_8012D698_[] __asm__("SfData_8012D698");
+    extern int32_t SfWord_80116A58_[] __asm__("SfWord_80116A58");
+    extern SgFlatLight gFLArray[];
+    extern int16_t SfHalf_80116974_[] __asm__("SfHalf_80116974");
+    extern int32_t SfWord_80116528_[] __asm__("SfWord_80116528");
+    extern int32_t SfWord_80116474_[] __asm__("SfWord_80116474");
+    extern uint32_t sgTicks_[] __asm__("dTicks");
+    extern int32_t SfWord_8012D724_[] __asm__("SfWord_8012D724");
+    extern SgOt sgOtbl[] __asm__("gOtbl");
+    extern SgAnim *sg_EGSDisplayGetPointSector(SgVector *point) __asm__("EGSDisplayGetPointSector");
+    extern void sg_GTEMath_VectorNormal(SgVector *in, SgVector *out) __asm__("GTEMath_VectorNormal");
+    extern void sg_EGSGeometry_UnitVectorToRotationMatrix(SgVector *unit, int32_t mode, SgMatrix *out) __asm__("EGSGeometry_UnitVectorToRotationMatrix");
+    extern void sg_EGSFrameSetRotationMatrix(SgFrame *frame, int32_t mode, SgMatrix *rot) __asm__("EGSFrameSetRotationMatrix");
+    extern int32_t sg_FuzzyXZDistancePoint2Point(SgVector *a, SgFlatLight *b) __asm__("FuzzyXZDistancePoint2Point");
+    extern int32_t sg_ratan2(int32_t y, int32_t x) __asm__("ratan2");
+    extern void sg_EGSDisplayTMDSetupGTE(SgFrame *frame) __asm__("EGSDisplayTMDSetupGTE");
+    extern int32_t sg_EGSDisplayTMDOnScreen(int32_t radius, int32_t nearClip) __asm__("EGSDisplayTMDOnScreen");
+    extern int32_t sg_EGSDisplayCalculateHMDTerrainLighting(void *terrain, uint8_t *anim, int16_t *out) __asm__("EGSDisplayCalculateHMDTerrainLighting");
+    extern int32_t sg_sub_800D0028(SgAnim *attached) __asm__("sub_800D0028");
+    extern void sg_BillboardAnimate(SgAnim *anim) __asm__("BillboardAnimate");
+    extern void sg_EGSFrameUpdateHierarchy(SgFrame *frame) __asm__("EGSFrameUpdateHierarchy");
+    extern void sg_EGSDisplayAnimateHMD(SgAnim *anim) __asm__("EGSDisplayAnimateHMD");
+    extern void sg_DoSortHMD(void *hmd, int32_t flags, int32_t ot, SgAnim *anim) __asm__("DoSortHMD");
+    extern void sg_EGSDisplaySortGMD(void *tmd, int32_t flags, int32_t ot, int32_t attr) __asm__("EGSDisplaySortGMD");
+    SgVector pos;
+    SgMatrix rot;
+    SgVector camPos;
+    SgMatrix view;
+    SgVector dir;
+    SgVector side;
+    union { SgVector normal; int16_t halves[8]; } n;
+    SgModel *model;
+    uint32_t mflags;
+    int32_t ot;
+    int32_t index;
+    int32_t fogNear;
+    int32_t fogFar;
+    int32_t fogRange;
+    int32_t fogOn;
+    SgAnim *gabe;
+    uint8_t run;
+    int32_t flags;
+    uint8_t sniffer;
+    uint8_t boost;
+    uint8_t sameSector;
+    int32_t sector;
+    SgAnim *player;
+    int32_t far;
+    int32_t range;
+    int8_t attr;
+    SgAnim *att;
+    int32_t angle;
+    SgMatrix *cam;
+    SgAnim *anim;
+    SgAnim *found;
+    SgFlatLight *light;
+    uint32_t fog = sgTerrainFog_[0];
+    int32_t playerSector;
+    int32_t shift;
+    int32_t radius, z, i, d, a, sh, v, lev, dist, bias, colour;
+    register int32_t r __asm__("$5");
+    register int32_t g __asm__("$7");
+    int32_t b;
+    register int32_t sum __asm__("$20");
+    int32_t sumG, sumB;
+    uint8_t wide;
+    int32_t phase;
+    int32_t inRange;
+    void *tmd;
+
+    fogNear = fog & 0xFFFF;
+    index = camera->index;
+    ot = sgOtbl[buffer].org;
+    if (index)
+        fogNear += fogNear >> 3;
+    /* Museum and Museum2 store zero in the high half, so the count is -1.
+     * PS1 SRAV uses only the low five bits (31). Shifting by -1 in C is undefined. */
+    shift = ((int32_t)fog >> 16) - 1;
+    sniffer = 0;
+    {
+        register int32_t scaled __asm__("$2");
+        SF_SRAV(scaled, 4096 - fogNear, shift);
+        fogFar = fogNear + scaled;
+    }
+    fogRange = fogFar - fogNear;
+    flags = camera->flags;
+    fogOn = gFogFlag_[0];
+    gabe = sgGabe_[0];
+    run = SfByte_80116A90_[0];
+    if (flags & 0x10)
+        sniffer = gInfraredColor_[0] == SfWord_80116540_[0];
+    boost = 0;
+    if (!index && !(flags & 0x10) && ((flags & 0x80) || (*(uint8_t *)SfStreamFlags_ & 1)))
+        boost = 1;
+    player = SfWord_80116070_[0];
+    playerSector = player->model->flags & 0x20000;
+    camPos.vx = camera->frame->t[0];
+    camPos.vy = camera->frame->t[1];
+    sameSector = 0;
+    camPos.vz = camera->frame->t[2];
+    camPos.vy = (int32_t)(0u-(uint32_t)camPos.vy);
+    found = sg_EGSDisplayGetPointSector(&camPos);
+    if (found)
+        sector = found->model->flags & 0x20000;
+    else
+        sector = 666;
+    if (sector == playerSector && sector != 666)
+        sameSector = 1;
+    if (SfWord_80116448_[0] < 9)
+        return;
+    D_80116518 = ot;
+    if (camera->anims) {
+        cam = SfData_8012D698_[0];
+        view.m[0][0] = cam->m[0][0];
+        view.m[0][1] = -cam->m[0][1];
+        view.m[0][2] = cam->m[0][2];
+        view.m[1][0] = -cam->m[1][0];
+        view.m[1][1] = cam->m[1][1];
+        view.m[1][2] = -cam->m[1][2];
+        view.m[2][0] = cam->m[2][0];
+        view.m[2][1] = -cam->m[2][1];
+        view.m[2][2] = cam->m[2][2];
+        view.t[0] = cam->t[0];
+        view.t[1] = (int32_t)(0u - (uint32_t)cam->t[1]);
+        view.t[2] = cam->t[2];
+        dir.vx = view.m[0][0];
+        dir.vy = view.m[1][0];
+        dir.vz = view.m[2][0];
+        dir.vx = -dir.vx;
+        dir.vy = -dir.vy;
+        dir.vz = -dir.vz;
+        dir.vy = 0;
+        sg_GTEMath_VectorNormal(&dir, &dir);
+        side.vy = 4096;
+        side.vx = (int32_t)(0u - (uint32_t)dir.vz);
+        side.vz = dir.vx;
+        sg_GTEMath_VectorNormal(&side, &n.normal);
+        sg_EGSGeometry_UnitVectorToRotationMatrix(&n.normal, 0, &rot);
+    }
+    while (anims) {
+        anim = anims->anim;
+        model = anim->model;
+        mflags = model->flags;
+        if (!(mflags & 0x6000000) || (anim->flags8 & 8))
+            goto next;
+        sum = 0;
+        sumG = 0;
+        sumB = 0;
+        far = fogFar;
+        range = fogRange;
+        attr = anim->attr;
+        att = 0;
+        if ((mflags & 0x400000) && (anim->flags10 & 0x40))
+            radius = 20000;
+        else if (boost)
+            radius = 900;
+        else if (mflags & 0x10000) {
+            radius = 2000;
+            if ((att = anim->u.attached) != 0)
+                radius = 4500;
+            else if (model->altTmd) {
+                if (!anim->frame->node) {
+
+                    anim->frame->matrix.m[0][0] = rot.m[0][0];
+                    anim->frame->matrix.m[0][1] = -rot.m[0][1];
+                    anim->frame->matrix.m[0][2] = rot.m[0][2];
+                    anim->frame->matrix.m[1][0] = -rot.m[1][0];
+                    anim->frame->matrix.m[1][1] = rot.m[1][1];
+                    anim->frame->matrix.m[1][2] = -rot.m[1][2];
+                    anim->frame->matrix.m[2][0] = rot.m[2][0];
+                    anim->frame->matrix.m[2][1] = -rot.m[2][1];
+                    anim->frame->matrix.m[2][2] = rot.m[2][2];
+                } else
+                    sg_EGSFrameSetRotationMatrix(anim->frame, 0, &rot);
+            }
+        } else
+            radius = 4500;
+        if (!(mflags & 0x100000)) {
+            for (i = 0; i < SfWord_80116A58_[0]; i++) {
+                uint32_t info;
+                light = &gFLArray[i];
+                info = light->u.info;
+                angle = (int16_t)info;
+                wide = info >> 31;
+                pos.vx = anim->frame->matrix.t[0];
+                pos.vy = anim->frame->matrix.t[1];
+                pos.vz = anim->frame->matrix.t[2];
+                pos.vy = (int32_t)(0u-(uint32_t)pos.vy);
+                d = sg_FuzzyXZDistancePoint2Point(&pos, light);
+                if (anim->owner && SfHalf_80116974_[0] != i && (anim->owner->model->flags & 0x100000))
+                    continue;
+                if (wide)
+                    inRange = d < 1281;
+                else
+                    inRange = d < 2081;
+                if (inRange) {
+                    pos.vx = (int32_t)((uint32_t)pos.vx - (uint32_t)light->x);
+                    pos.vy = (int32_t)((uint32_t)pos.vy - (uint32_t)light->y);
+                    pos.vz = (int32_t)((uint32_t)pos.vz - (uint32_t)light->z);
+                    a = (int32_t)((uint32_t)sg_ratan2(pos.vz, pos.vx) - (uint32_t)angle);
+                    if (a < 0)
+                        a += 4096;
+                    if (a >= 2049)
+                        a = (int32_t)(4096u - (uint32_t)a);
+                    if (a < 600) {
+                        sh = d >> 9;
+                        v = (int32_t)(600u - (uint32_t)a);
+                        if (sh < 2)
+                            sh = 2;
+                        v >>= sh;
+                        sum = (int32_t)((uint32_t)sum + (uint32_t)v);
+                        if (!wide) {
+                            sumG = (int32_t)((uint32_t)sumG + (uint32_t)v);
+                            sumB = (int32_t)((uint32_t)sumB + (uint32_t)v);
+                        } else {
+                            sum = v >> 2;
+                            sumG = (int32_t)((uint32_t)sumG + (uint32_t)(v >> 4));
+                            sumB = (int32_t)((uint32_t)sumB + (uint32_t)(v >> 4));
+                        }
+                    }
+                }
+            }
+        }
+        if (anim->attr & 0x80) {
+            far += far >> 1;
+            range = far - fogNear;
+        }
+        sg_EGSDisplayTMDSetupGTE(anim->frame);
+        if (anim->flags10 & 0x20)
+            z = sg_EGSDisplayTMDOnScreen(radius, 1024);
+        else
+            z = sg_EGSDisplayTMDOnScreen(radius, index ? 140 : 400);
+        if (!(anim->flags10 & 0x40) && (z == 0 || (fogOn && far < z)))
+            { anims = anims->next; continue; }
+        if (anim->attr & 0x10)
+            {
+                register int32_t level __asm__("$2") = anim->attr & 0xF;
+                r = level << 8;
+            }
+        else
+            r = 3072;
+        {
+            register int32_t brightness __asm__("$3");
+            int32_t clamped;
+            register uint32_t delta __asm__("$2") = (uint32_t)sum << 4;
+            brightness = (int32_t)((uint32_t)r + delta);
+            clamped = 4095;
+            if (brightness < 4096) clamped = brightness;
+            r = clamped;
+        }
+        if (flags & 0x10) {
+            r = 0;
+            g = 1023;
+            b = -(anim->flags11 >> 7) & 0x190;
+        } else if (anim->attr & 0x40) {
+            colour = anim->u.colour;
+            if (!colour) {
+                sg_EGSDisplayCalculateHMDTerrainLighting((void *)(uintptr_t)SfWord_8012D724_[0], (uint8_t *)anim, n.halves);
+                colour = ((uint32_t)(n.halves[0] >> 4) << 16) + ((uint32_t)(n.halves[1] >> 4) << 8) + (n.halves[2] >> 4);
+                anim->u.colour = colour;
+                if (!colour)
+                    anim->u.colour = 1;
+            }
+            lev = colour >> 16;
+            r = lev;
+            { register int32_t mid __asm__("$2") = colour >> 8; g = mid & 0xFF; }
+            b = colour & 0xFF;
+            if (sum != 0) {
+                {
+                    register int t __asm__("$2");
+                    if ((int32_t)((uint32_t)(int16_t)lev + (uint32_t)sum) > 255)
+                        t = 255;
+                    else
+                        t = (int32_t)((uint32_t)lev + (uint32_t)sum);
+                    r = t;
+                }
+                {
+                    register int t __asm__("$2");
+                    if ((int32_t)((uint32_t)(int16_t)g + (uint32_t)sumG) > 255)
+                        t = 255;
+                    else
+                        t = (int32_t)((uint32_t)g + (uint32_t)sumG);
+                    g = t;
+                }
+                {
+                    int t;
+                    if ((int32_t)((uint32_t)(int16_t)b + (uint32_t)sumB) > 255)
+                        t = 255;
+                    else
+                        t = (int32_t)((uint32_t)b + (uint32_t)sumB);
+                    b = t;
+                }
+            }
+            r = (int32_t)((uint32_t)r << 4);
+            g = (int32_t)((uint32_t)g << 4);
+            b = (int32_t)((uint32_t)b << 4);
+        } else {
+            b = r;
+            if (sum >= 31 && sumB < sum) {
+                register int32_t scaled __asm__("$2");
+                if ((r >> 6) < (sum > 255 ? 255 : sum)) {
+                    if (sum > 255) r = 4080; else r = (int32_t)((uint32_t)sum << 4);
+                } else {
+                    scaled = r >> 6;
+                    r = (int32_t)((uint32_t)scaled << 4);
+                }
+                b = 0;
+                g = 0;
+            } else
+                g = b;
+        }
+        if (fogOn && fogNear < z) {
+            int32_t red;
+            register int32_t channel __asm__("$2");
+            channel = (int16_t)r;
+            dist = (int32_t)((uint32_t)far - (uint32_t)z);
+            red = (int32_t)((uint32_t)channel * (uint32_t)dist) / range;
+            channel = (int16_t)g;
+            gte_ldbkdir(red, (int32_t)((uint32_t)channel * (uint32_t)dist) / range, (int32_t)((uint32_t)(int16_t)b * (uint32_t)dist) / range);
+        } else
+            gte_ldbkdir(r, g, b);
+        anim->flags10 &= 0x7F;
+        if (att) {
+            SgAnim *carrier = att;
+            SgLightColour *carrierLight = att->light;
+            if (!run || !att->object || (att == gabe && SfWord_80116528_[0] < 37)) {
+                anims = anims->next;
+                continue;
+            }
+            if (((flags & 0x10) || (SfStreamFlags_[0] & 1)) && att == gabe) {
+                anims = anims->next;
+                continue;
+            }
+            anim->flags10 = (anim->flags10 & 0xF) | (att->flags10 & 0xF0) | 0x80;
+            if (att->attr & 0x20)
+                attr |= 0x20;
+            if (!(flags & 0x10))
+                gte_ldbkdir(carrierLight->r, carrierLight->g, carrierLight->b);
+            bias = -48;
+            if (!(carrier->flags11 & 0x10))
+                bias = sg_sub_800D0028(carrier);
+            if (z < 60 && (int16_t)bias < 0)
+                bias = 0;
+        } else if (anim->bias == 1)
+            bias = (uint16_t)gabe->bias;
+        else {
+            bias = -10;
+            if ((mflags & 0x4000000) && (anim->flags11 & 1))
+                bias = -24;
+        }
+        if ((sameSector && anim->owner && sector != (anim->owner->model->flags & 0x20000))
+            || (SfWord_80116474_[0] == 8 && anim->owner == player && z >= 1251))
+            bias = (int32_t)((uint32_t)bias + 24u);
+        sgOtbl[buffer].org = (int32_t)((uint32_t)ot + ((uint32_t)(int16_t)bias << 2));
+        if (mflags & 0x10000000)
+            sg_BillboardAnimate(anim);
+        else if (!(mflags & 0x10000))
+            anim->bias = 0;
+        else if (anim->flags8 & 0x20)
+            sg_EGSFrameUpdateHierarchy(anim->frame);
+        if (mflags & 0x400000) {
+            sg_EGSDisplayAnimateHMD(anim);
+            sg_DoSortHMD(model->tmd, (uint32_t)camera->flags << 16, sgOtbl[buffer].org, anim);
+        } else {
+            tmd = (anim->flags10 & 4) ? model->altTmd : model->tmd;
+            if ((mflags & 0x10000) && !att && model->altTmd) {
+                int32_t intensity;
+                phase = sgTicks_[0] & 0xF;
+                if (phase >= 8)
+                    intensity = 4095 - (15 - phase) * 250;
+                else
+                    intensity = 4095 - phase * 250;
+                if (!(flags & 0x10))
+                    gte_ldbkdir(intensity, intensity, intensity);
+                tmd = model->altTmd;
+            }
+            if (boost)
+                gte_ldbkdir(300, 300, 300);
+            if (sniffer)
+                attr |= 0x20;
+            sg_EGSDisplaySortGMD(tmd, anim->flags10, sgOtbl[buffer].org, attr);
+        }
+        if ((int16_t)bias)
+            sgOtbl[buffer].org = ot;
+    next:
+        anims = anims->next;
+    }
+}
+#endif

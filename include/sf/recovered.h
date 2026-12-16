@@ -1399,4 +1399,5 @@ SF_API uint32_t InterfaceRadarTurnOn(void);
 #include "sf/main_a_inline.h"
 
 #include "sf/main_b.h"
+#include "sf/sort_gs.h"
 #endif

@@ -45,6 +45,27 @@
       "compiler": "gcc-2.7.2-psx"
     },
     {
+      "name": "sub_800CDE88",
+      "address": "0x800CDE88",
+      "size": 3868,
+      "target_sha256": "9f5404521d501b34f5024f9ce82a4672ae20d6701ac1e91fe3ce31c227e859b3",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--expand-div"
+      ],
+      "forced_match": [
+        "register_hint",
+        "shaping_local",
+        "duplicate_alias",
+        "srav_asm"
+      ],
+      "srav_sites": [
+        "0x800CDF20"
+      ]
+    },
+    {
       "name": "EGSMath_VectorModulus",
       "address": "0x800D9580",
       "prototype": "0x800D313C",
@@ -20790,11 +20811,6 @@
       "name": "SetDrawTPage",
       "address": "0x800E7F94",
       "identity_evidence": "PsyQ libgpu SetDrawTPage (config/sdk_functions.json); called by the US iEGSDisplaySort counterpart for semi-transparent primitives. Callee binding only."
-    },
-    {
-      "name": "sub_800CDE88",
-      "address": "0x800CDE88",
-      "identity_evidence": "Retail inventory start; counterpart of the prototype SIPHON.MAP SortGs (egsdisp.c), called by the US iEGSDisplaySort counterpart on the scratchpad stack with (camera, anims, gSortBuffer); body not reconstructed"
     },
     {
       "name": "__floatsidf",

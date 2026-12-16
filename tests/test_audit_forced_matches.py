@@ -266,6 +266,33 @@ def test_pane_lzc_only_at_approved_main_site(tmp_path, monkeypatch):
         header.write_text(bad)
         assert 'tied output' in check()[0]
 
+def test_sort_gs_srav_only_at_its_fog_site(tmp_path, monkeypatch):
+    cfg = json.loads((ROOT / 'config/ps1_matching.json').read_text())
+    row, = (r for r in cfg['functions'] if r['name'] == 'sub_800CDE88')
+    body, lead = audit.bodies_in([(ROOT / 'src/main/egsdisp.c').read_text(encoding='utf-8')])[row['name']][0]
+
+    def check(r=row, text=body):
+        return audit.check_original_inline_asm(r, [(text, lead)], 'MAIN')
+
+    assert not check()
+    assert body.count('SF_SRAV(') == 1
+    # The terrain sites, a second use or the terrain row's identity do not carry over.
+    assert check(dict(row, srav_sites=['0x800D3170', '0x800D32AC']))
+    assert check(dict(row, size=1704))
+    first = body.index('SF_SRAV(')
+    assert check(text=body[:first] + 'SF_SRAV(scaled, 1, 2); ' + body[first:])
+    image = tmp_path / 'image'
+    monkeypatch.setattr(audit, 'RETAIL_EXE', image)
+    data = bytearray(0x800 + 0x800CDF24 - 0x800CDE88)
+    data[0x18:0x1c] = (0x800CDE88).to_bytes(4, 'little')
+    image.write_bytes(data)
+    assert 'is not srav' in check()[0]
+    site = 0x800 + 0x800CDF20 - 0x800CDE88
+    data[site:site + 4] = (0x00621007).to_bytes(4, 'little')
+    image.write_bytes(data)
+    assert not check()
+
+
 def test_terrain_srav_only_at_approved_main_sites(tmp_path, monkeypatch):
     cfg = json.loads((ROOT / 'config/ps1_matching.json').read_text())
     row, = (r for r in cfg['functions'] if r['name'] == 'sub_800D3100')
@@ -304,7 +331,7 @@ def test_terrain_srav_only_at_approved_main_sites(tmp_path, monkeypatch):
     data[0x18:0x1c] = (0x800D3100).to_bytes(4, 'little')
     image.write_bytes(data)
     assert 'is not srav' in check()[0]
-    for site in audit.SRAV_SITES:
+    for site in audit.SRAV_ROWS['sub_800D3100'][3]:
         offset = 0x800 + int(site, 16) - 0x800D3100
         data[offset:offset + 4] = (0x00431007).to_bytes(4, 'little')
     image.write_bytes(data)
