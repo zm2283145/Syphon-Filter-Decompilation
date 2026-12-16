@@ -38,6 +38,70 @@ def test_returned_sdk_window_keeps_trailing_context_unassigned():
     assert graph['trailing_context_bytes_not_assigned_to_code'] == 4
 
 
+def signed_division_window():
+    return [4 << 21 | 5 << 16 | 26, 5 << 26 | 5 << 21 | 2, 0, 7 << 16 | 13,
+            9 << 26 | 1 << 16 | 0xffff, 5 << 26 | 5 << 21 | 1 << 16 | 4,
+            15 << 26 | 1 << 16 | 0x8000, 5 << 26 | 4 << 21 | 1 << 16 | 2,
+            0, 6 << 16 | 13, 2 << 11 | 18, 31 << 21 | 8, 0]
+
+
+@pytest.mark.parametrize('operation,kind', [(18, 'quotient'), (16, 'remainder')])
+def test_exact_compiler_division_exceptions_require_opt_in_and_remain_explicit(operation, kind):
+    words = signed_division_window()
+    words[10] = 2 << 11 | operation
+    data = struct.pack('<13I', *words)
+    assert not closure(data, 0x80020000)['original_reachable_paths_closed']
+    graph = closure(data, 0x80020000, compiler_division_guards=True)
+    assert graph['original_reachable_paths_closed'] and not graph['unknown_interior_offsets']
+    assert graph['checked_reachable_end_exclusive'] == len(data)
+    assert graph['return_offsets'] == [44]
+    assert graph['exception_exits'] == [
+        dict(offset=12, division_offset=0, break_code=7, kind='division_by_zero'),
+        dict(offset=36, division_offset=0, break_code=6, kind='signed_division_overflow')]
+    assert graph['compiler_signed_division_guards'][0]['result_offset'] == 40
+    assert graph['compiler_signed_division_guards'][0]['result_operation'] == kind
+
+
+@pytest.mark.parametrize('index,replacement', [
+    (1, 5 << 26 | 5 << 21 | 3),
+    (2, 1),
+    (3, 8 << 16 | 13),
+    (4, 9 << 26 | 1 << 16 | 0xfffe),
+    (5, 5 << 26 | 5 << 21 | 1 << 16 | 3),
+    (6, 15 << 26 | 1 << 16 | 0x7fff),
+    (7, 5 << 26 | 6 << 21 | 1 << 16 | 2),
+    (8, 9 << 26 | 2 << 16),
+    (9, 5 << 16 | 13),
+    (10, 2 << 11 | 17),
+])
+def test_incomplete_or_changed_compiler_division_guard_is_not_accepted(index, replacement):
+    words = signed_division_window()
+    words[index] = replacement
+    graph = closure(struct.pack('<13I', *words), 0x80020000, compiler_division_guards=True)
+    assert not graph['original_reachable_paths_closed']
+    assert 'unsupported_branch_or_exception' in {r['kind'] for r in graph['unknown_transfers']}
+
+
+@pytest.mark.parametrize('instruction,kind', [
+    (12, 'exception'), (7 << 16 | 13, 'exception'), (20 << 26, 'branch')])
+def test_division_opt_in_does_not_hide_unrelated_exceptions_or_unsupported_delays(instruction, kind):
+    for words, reason in (([instruction, 31 << 21 | 8, 0], 'unsupported_branch_or_exception'),
+                          ([31 << 21 | 8, instruction], f'unsupported_{kind}_in_delay_slot')):
+        graph = closure(struct.pack('<' + 'I' * len(words), *words), 0x80020000,
+                        compiler_division_guards=True)
+        assert not graph['original_reachable_paths_closed']
+        assert reason in {r['kind'] for r in graph['unknown_transfers']}
+
+
+def test_recognized_division_guard_does_not_certify_an_additional_break():
+    words = signed_division_window()
+    words.insert(11, 7 << 16 | 13)
+    graph = closure(struct.pack('<14I', *words), 0x80020000, compiler_division_guards=True)
+    assert not graph['original_reachable_paths_closed']
+    assert [exit['offset'] for exit in graph['exception_exits']] == [12, 36]
+    assert dict(kind='unsupported_branch_or_exception', offset=44) in graph['unknown_transfers']
+
+
 def test_indexed_signed_low_address_is_decoded_without_masking_constants():
     def fixture(high, low, constant=7):
         return struct.pack('<6I', 15 << 26 | 8 << 16 | high,

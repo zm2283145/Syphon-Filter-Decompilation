@@ -1,4 +1,4 @@
-"""Original MOVIE control and operand contexts, never SDK reconstruction credit."""
+"""Original control and operand contexts, never SDK reconstruction credit."""
 import struct
 
 from compare_builds import normalize
@@ -73,10 +73,45 @@ def compare_context(source, source_entry, source_gp, target, target_entry, targe
                     target_address=hex(br[i][1])) for i in sorted(ar)]
 
 
-def closure(data, address):
+def _signed_division_guards(words):
+    guards = []
+    for i in range(len(words) - 10):
+        dividend, divisor = words[i] >> 21 & 31, words[i] >> 16 & 31
+        result, operation = words[i + 10] >> 11 & 31, words[i + 10] & 63
+        if dividend < 2 or divisor < 2 or result == 0 or operation not in (16, 18):
+            continue
+        expected = (
+            dividend << 21 | divisor << 16 | 26,
+            5 << 26 | divisor << 21 | 2,
+            0, 7 << 16 | 13,
+            9 << 26 | 1 << 16 | 0xffff,
+            5 << 26 | divisor << 21 | 1 << 16 | 4,
+            15 << 26 | 1 << 16 | 0x8000,
+            5 << 26 | dividend << 21 | 1 << 16 | 2,
+            0, 6 << 16 | 13,
+            result << 11 | operation)
+        if tuple(words[i:i + 11]) == expected:
+            guards.append(dict(division_offset=4 * i, dividend_register=dividend,
+                               divisor_register=divisor, result_register=result,
+                               result_operation='quotient' if operation == 18 else 'remainder',
+                               zero_exception_offset=4 * (i + 3),
+                               overflow_exception_offset=4 * (i + 9), result_offset=4 * (i + 10)))
+    return guards
+
+
+def closure(data, address, *, compiler_division_guards=False):
     if not data or len(data) % 4:
         raise ValueError('Original graph requires a complete instruction window')
     words = struct.unpack('<' + 'I' * (len(data) // 4), data)
+    guards = _signed_division_guards(words) if compiler_division_guards else []
+    supported_exceptions = {}
+    for guard in guards:
+        for key, code, condition in (('zero_exception_offset', 7, 'division_by_zero'),
+                                     ('overflow_exception_offset', 6, 'signed_division_overflow')):
+            supported_exceptions[guard[key] // 4] = dict(
+                offset=guard[key], division_offset=guard['division_offset'],
+                break_code=code, kind=condition)
+    exceptions = []
     pending = [0]
     visited, delays, returns, tails, unknown = set(), set(), set(), [], []
     while pending:
@@ -89,6 +124,9 @@ def closure(data, address):
         visited.add(i)
         w = words[i]
         op, rs, funct = w >> 26, (w >> 21) & 31, w & 63
+        if i in supported_exceptions and supported_exceptions[i]['division_offset'] // 4 in visited:
+            exceptions.append(supported_exceptions[i])
+            continue
         if op in (20, 21, 22, 23) or (op == 1 and ((w >> 16) & 31) not in (0, 1)) or (op == 0 and funct in (12, 13)):
             unknown.append(dict(kind='unsupported_branch_or_exception', offset=i * 4))
             continue
@@ -100,6 +138,11 @@ def closure(data, address):
             delays.add(i + 1)
             delay = words[i + 1]
             dop, drs = delay >> 26, (delay >> 21) & 31
+            if compiler_division_guards and (dop in (20, 21, 22, 23)
+                                             or dop == 0 and (delay & 63) in (12, 13)):
+                kind = 'unsupported_exception_in_delay_slot' if dop == 0 else 'unsupported_branch_in_delay_slot'
+                unknown.append(dict(kind=kind, offset=(i + 1) * 4))
+                continue
             if dop in (1, 2, 3, 4, 5, 6, 7) or (dop == 0 and (delay & 63) in (8, 9)) or (dop in (16, 17, 18, 19) and drs == 8):
                 unknown.append(dict(kind='control_transfer_in_delay_slot', offset=(i + 1) * 4))
                 continue
@@ -124,9 +167,14 @@ def closure(data, address):
             pending.append(i + 1)
     included = visited | delays
     end = 4 * (max(included) + 1)
-    return dict(reachable_instruction_offsets=sorted(4 * i for i in visited),
-                delay_slot_offsets=sorted(4 * i for i in delays), return_offsets=sorted(returns),
-                checked_reachable_end_exclusive=end, unknown_transfers=unknown, external_tail_transfers=tails,
-                original_reachable_paths_closed=bool(returns) and not unknown and not tails,
-                unknown_interior_offsets=[4 * i for i in range(end // 4) if i not in included],
-                trailing_context_bytes_not_assigned_to_code=len(data) - end)
+    graph = dict(reachable_instruction_offsets=sorted(4 * i for i in visited),
+                 delay_slot_offsets=sorted(4 * i for i in delays), return_offsets=sorted(returns),
+                 checked_reachable_end_exclusive=end, unknown_transfers=unknown, external_tail_transfers=tails,
+                 original_reachable_paths_closed=bool(returns) and not unknown and not tails,
+                 unknown_interior_offsets=[4 * i for i in range(end // 4) if i not in included],
+                 trailing_context_bytes_not_assigned_to_code=len(data) - end)
+    if exceptions:
+        graph['exception_exits'] = sorted(exceptions, key=lambda e: e['offset'])
+        graph['compiler_signed_division_guards'] = [
+            g for g in guards if g['division_offset'] // 4 in visited]
+    return graph

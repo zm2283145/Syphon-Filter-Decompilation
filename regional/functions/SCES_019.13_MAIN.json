@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.13_MAIN",
  "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
- "verified_us_commit": "f5f559fe961a1944088cb5947f1a5a23f03a69dd",
+ "verified_us_commit": "3efcd107442adef6d5fdc9b0f5ecbb8a34a2ca5e",
  "functions": [
   {
    "name": "ReverbOn",
@@ -25759,6 +25759,266 @@
     "sha256": "443bdd98d33924206846455f6d33f7f4447ac764ed79750064c9ad8d3e8f4617"
    },
    "compiler": "gcc-2.7.2-psx"
+  },
+  {
+   "name": "EGSMath_VectorApplyMatrix",
+   "address": "0x800dab24",
+   "us_address": "0x800DA004",
+   "size": 124,
+   "target_sha256": "cbb2e4c9d02a8fc169ac1e52bb90e01b98047f814e5a7e188bc9aa1b56fc3863",
+   "source_path": "src/main/egsmath.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round31-000.json",
+    "sha256": "2e6e312509f35aaf333511583f695e76991a2eb66c1f57389338ed716ce342a8"
+   },
+   "compiler": "gcc-2.7.2-psx"
+  },
+  {
+   "name": "EGSMath_VectorApplyRotationMatrix",
+   "address": "0x800da9bc",
+   "us_address": "0x800D9E9C",
+   "size": 180,
+   "target_sha256": "8501543e0a79867fb5df356937d6238baa050bb1c4fdd1642c70615d13ee227d",
+   "source_path": "src/main/egsmath.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round31-000.json",
+    "sha256": "b7fe3963af7d749a26835e096ae995738a42bf6fba8f522a007ecfe06d794904"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "EGSMath_VectorApplyReverseRotationMatrix",
+   "address": "0x800daa70",
+   "us_address": "0x800D9F50",
+   "size": 180,
+   "target_sha256": "60ca3937098e6d745da0e5444abeec9838a8582d7d7ca8fb73c77ce9a9203357",
+   "source_path": "src/main/egsmath.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round31-000.json",
+    "sha256": "4065411a7beadceaa9a83a97be71dfad7a27585260eb185b98561f1a3687e940"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "SfTargetCameraReturnTrueA",
+   "address": "0x8003153c",
+   "us_address": "0x80030CB8",
+   "size": 8,
+   "target_sha256": "5ce5ad86d452c4d2422bd63e15223d5d6b3dfb77f224a88c1f476e9fb34e359d",
+   "source_path": "src/main/sniper.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round31-000.json",
+    "sha256": "a60872fbba8c10069ca0575498399d82b75960a244e715b577717b67ec1c015b"
+   },
+   "compiler": "gcc-2.7.2-psx"
+  },
+  {
+   "name": "SfTargetCameraReturnTrueB",
+   "address": "0x80031544",
+   "us_address": "0x80030CC0",
+   "size": 8,
+   "target_sha256": "5ce5ad86d452c4d2422bd63e15223d5d6b3dfb77f224a88c1f476e9fb34e359d",
+   "source_path": "src/main/sniper.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round31-000.json",
+    "sha256": "ecd16eb2de560d384e21b133578507b6ffe1082b548c8f79d6e459f2052e7bfc"
+   },
+   "compiler": "gcc-2.7.2-psx"
+  },
+  {
+   "name": "SniperCameraSetup",
+   "address": "0x8003154c",
+   "us_address": "0x80030CC8",
+   "size": 224,
+   "target_sha256": "ebfe3450113d3b973bee77c2710827514dd08638f9425ff617bd27b4a5d98648",
+   "source_path": "src/main/sniper.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round31-000.json",
+    "sha256": "34e276bc332d0d1c4c0b63310d42057f89f34fbe5e7af9c74bafafb3aa73f57c"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "EGSGeometry_FaceGetUnitNormal",
+   "address": "0x800e2838",
+   "us_address": "0x800E1D18",
+   "size": 84,
+   "target_sha256": "afd183fcca9b089dfc3f37277dc674a96a0461abb0dea8dce9f4ebba2e65789d",
+   "source_path": "src/main/egsgeom.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round31-000.json",
+    "sha256": "0d4204ef06e264e902b906c70c423ae78b53016c002a4bd50e3dfadd20b868f3"
+   }
+  },
+  {
+   "name": "EGSGeometryFIX_VectorProjectOnPlaneAlongY",
+   "address": "0x800e23d4",
+   "us_address": "0x800E18B4",
+   "size": 316,
+   "target_sha256": "a0e4512e46d15fe5e20519bfda75e0139c1432f0555fa2f362f00658410c42b0",
+   "source_path": "src/main/egsgeom.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round31-000.json",
+    "sha256": "c2603ec3c9f9b315ac58b5b45ac48b313af8eac61de536254843e33489261660"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "rodata": {
+    "address": "0x8001424c",
+    "size": 16,
+    "target_sha256": "babe6c808271fe64a7dfbbbace8ad2af8d06bc89875c721edee6af2831802c4a"
+   }
+  },
+  {
+   "name": "EGSGeometryFIX_PlaneGetUnitUphillGradient",
+   "address": "0x800e2680",
+   "us_address": "0x800E1B60",
+   "size": 184,
+   "target_sha256": "d812b29647fcfb9d3afebc0cde4415a99413c0748879b02615382d295487e1f1",
+   "source_path": "src/main/egsgeom.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round31-000.json",
+    "sha256": "3d79d28352c27e634d52ae1f471bccddb49f62a85fe97e9bdfcd4b71e2646797"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "EGSGeometry_VectorAlignAlongPlane",
+   "address": "0x800e2510",
+   "us_address": "0x800E19F0",
+   "size": 368,
+   "target_sha256": "f0a3aed6521c7f711aad43e482ed446f11daaa7ef16bd676faec1d5016239145",
+   "source_path": "src/main/egsgeom.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round31-000.json",
+    "sha256": "ebd0dccf9a342da4dbd838466beee25c57639d1adda16957a3f6429c9ea3209d"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "EGSGeometryINT_PlaneGetY",
+   "address": "0x800e2738",
+   "us_address": "0x800E1C18",
+   "size": 256,
+   "target_sha256": "13fd4872086197bee0b25515164309cebb3475cf5e9605c227b467e54fe6eb0f",
+   "source_path": "src/main/egsgeom.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round31-000.json",
+    "sha256": "72bb0a6ab408e56874bfec8cfa6b537a6fd502fa4c36e5c89c545e108ecadc3b"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--expand-div"
+   ]
+  },
+  {
+   "name": "EGSDisplayInitTextureAnimation",
+   "address": "0x800cced4",
+   "us_address": "0x800CC7C4",
+   "size": 180,
+   "target_sha256": "eb6a5c7c5060039782b8541ce594a94a7d9e6c31527500524f2a04a87486ee58",
+   "source_path": "src/main/egsdisp.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round31-000.json",
+    "sha256": "1784e1a753d8ee2f7bf4e39e3be981ee625fefbb39ea4bd8790e10cd0b3f979f"
+   },
+   "compiler": "gcc-2.7.2-cdk"
+  },
+  {
+   "name": "EGSDisplayRedFlashEffect",
+   "address": "0x800ccecc",
+   "us_address": "0x800CC7BC",
+   "size": 8,
+   "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "source_path": "src/main/egsdisp.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round31-000.json",
+    "sha256": "14dcd6188e03bbd80cf3b891610e303f4b9a95f39e6a5697b737676465d04cf1"
+   },
+   "compiler": "gcc-2.7.2-cdk"
+  },
+  {
+   "name": "EGSDisplayFlashEffect",
+   "address": "0x800cceb8",
+   "us_address": "0x800CC7A8",
+   "size": 20,
+   "target_sha256": "780fcdcfd8f238575a671cf040c8720ebedb80461a3c285b68f5c8bf010c6196",
+   "source_path": "src/main/egsdisp.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round31-000.json",
+    "sha256": "99c0300319d455a1d0e79c8d953750c2e941e1dc1d159f68de56478035bdb15c"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "EGSDisplayStartTextureAnimation",
+   "address": "0x800ccf88",
+   "us_address": "0x800CC878",
+   "size": 72,
+   "target_sha256": "76180b5bd357cdcdf58fe480f7b708018a35b17ecdda048b84bfef2f2d6ee4b2",
+   "source_path": "src/main/egsdisp.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round31-000.json",
+    "sha256": "b7895bcae92c62f30cc8fa4e5a7f7cac52fc7e77f8e08a72a6fa961e78f78212"
+   }
+  },
+  {
+   "name": "EGSDisplayStopTextureAnimation",
+   "address": "0x800ccfd0",
+   "us_address": "0x800CC8C0",
+   "size": 72,
+   "target_sha256": "c6ef18c3502bbd8b02acc8f3a121d12874a865bd75e402cb454266c7596dd940",
+   "source_path": "src/main/egsdisp.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round31-000.json",
+    "sha256": "e3e8fd53ff2600937b9ae99ffba5a5bcd0d6b4dd6609cc7173c9817a2065c72d"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "EGSDisplayInitBillboardAnimation",
+   "address": "0x800cd018",
+   "us_address": "0x800CC908",
+   "size": 304,
+   "target_sha256": "d4b66045a14d7cbabb54928c53d60e5194e8972995a405ba3268731ec0bd4d06",
+   "source_path": "src/main/egsdisp.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round31-000.json",
+    "sha256": "ab76dbb181b314c93aef370107196bc621630c85517040b616ef2b46521b37e5"
+   },
+   "compiler": "gcc-2.7.2-cdk",
+   "assembler_flags": [
+    "--expand-div"
+   ]
   }
  ],
  "external_functions": [
@@ -32728,10 +32988,16 @@
    "access_width": 4,
    "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit.",
    "identity_evidence": "AUTHORED linker view only: retained left +20 word and right saved-word identities bracket the observed first-node pointer; named US object +20, index1..114 and20-byte stride agree in both originals. Only passed-node access semantics claimed, not original allocation or Data."
+  },
+  {
+   "name": "pEGSMathIdentityMatrix",
+   "address": "0x801171b8",
+   "size": 4,
+   "identity_evidence": "AUTHORED minimum initialized pointer view: named US C initializer and R_MIPS_32 relocation to the independently placed full32B identity view; original compiler symbols are zero-size STT_NOTYPE, not allocation extents. Unique268B retained-filename interval, one aligned serialized pointer across both matrix copies in each original, retained neighboring scalar objects and named source/candidate GP loads. Only first18 matrix bytes are read by these C comparisons; no allocation or Data claim."
   }
  ],
- "verified_functions": 1469,
- "verified_bytes": 495756,
+ "verified_functions": 1486,
+ "verified_bytes": 498344,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -33138,6 +33404,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round30-000.json",
      "sha256": "ec07bee3718d4552d86a27a8296d98b94a2a31e2b1eed79665351a2836e9f98b"
+    }
+   ]
+  },
+  {
+   "round": "round31",
+   "published_us_pin": "3efcd107442adef6d5fdc9b0f5ecbb8a34a2ca5e",
+   "functions": 17,
+   "regional_verification_bytes": 2588,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round31-000.json",
+     "sha256": "d190c57c2469253eee67aa0801a70a9e37bb3bf5e58dd114c3869f0cfe19f3b8"
     }
    ]
   }

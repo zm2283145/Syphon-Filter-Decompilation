@@ -232,6 +232,32 @@ SDK family and unique diagnostic slots establish identity only, not additional
 C, ASM or Data credit. Particles, sprite color, music and the separate
 math/plane groups remain uncredited by this increment.
 
+Round31 adds seventeen Italian counterparts and 2,588 verification bytes,
+zero unique C/Data: three matrix-vector routines, three target-camera
+routines, five plane routines and the six-root flash/texture/billboard prefix.
+Complete original brackets, named bindings and two fresh whole-C links qualify
+each root; repeated short bodies retain their ambiguous discovery records.
+The identity-matrix dependency uses the unique serialized pointer across both
+matrix copies in each original. Its authored initialized views do not turn
+zero-size `STT_NOTYPE` symbols into original allocation extents.
+
+The plane constant is a complete 16-byte per-function readonly section,
+referenced through an unnamed `STT_SECTION` relocation and four word loads,
+not a newly named global. Seventeen aligned copies of the vector exist in
+each image. Its placement instead uses the unique complete 44-byte interval
+between independently named HOG and VSync diagnostic contexts. Those SDK
+contexts and readonly bytes receive no additional C, ASM or Data credit.
+
+`PlaneGetY` and `EGSDisplayInitBillboardAnimation` preserve their compiler
+division-error `BREAK` 7/6 instructions. An explicit opt-in control check
+recognizes only the complete signed-DIV quotient/remainder guard and records
+both exceptional exits alongside normal returns. It does not ignore traps,
+change ordinary control checks or accept unrelated exceptions or unsupported
+delay slots. Regional provenance is regenerated for all seven profiles
+because this shared analyzer is an input; non-Italian matching credit and
+native US outputs are unchanged. Joystick, effects bank-context, particle,
+sprite-color and music candidates remain excluded from this increment.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
