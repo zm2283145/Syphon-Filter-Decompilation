@@ -63,6 +63,42 @@ Large new rounds keep complete proofs in version-scoped files under
 Ledger references authenticate both the manifest and each complete function
 proof; regional report provenance includes those files. This does not split,
 prune or replace the historical `config/regional_shared_source.json` ledger.
+
+The canonical MAIN catch-up is freshly qualified against published
+`60573aa477ebdad4cda371e8539e40c91b1f8a4a`. All seven published baselines are
+rebuilt locally without C caches before adding credit; their existing complete
+C artifacts, report units, denominators, overlays and identity alias are
+retained. The older bulk leaves are historical research, not certificates for
+this source tree. Actual canonical names, paths, bodies and preprocessing are
+used, including `SysFinishStallCallback` and
+`ObjectTextureAnimationsHack` in `src/main/object.c`.
+
+Each release independently authenticates the full executable, core and startup
+GP, complete original entries/returns, named operands and both freshly compiled
+C neighbors. Entire anchored original windows must be unique. Every member of
+a contiguous group has its own closed original root and two complete exact C
+links before any member earns credit. Named field witnesses use freshly rebuilt
+canonical objects, HI16/LO16 relocations and actual original load/store sites;
+both pinned 32-bit compilers check the authored layouts and reject a wrong
+camera offset. These minimum views do not recover declarations or allocations.
+
+The 958 counterparts add **136,060 regional verification bytes, zero unique C
+or Data**: Italian, Spanish, French and German each add 159 routines/22,588B;
+English adds 162/23,080B and Japan adds 160/22,628B. All seven actual reports
+are generated and verified twice with two further fresh complete-C passes for
+the added roots. Same-path whole artifacts agree; only actual input-path
+metadata may differ between the earliest and final canonical links.
+Old matched core/overlay units remain identical, and only exact previously
+zero-credit intervals are split or renamed. Version-scoped manifests remain
+under the unchanged 1 MiB limit.
+
+The six `SetMusicUnderscoreVol` candidates remain uncredited because their
+complete control graphs contain unsupported exception paths. The additional
+frame-orthonormalization family and `MovieOutCallback` remain separate,
+unfinished probes. Discovery leads, variant callers, original SDK algorithms
+and unmapped code receive no inferred credit. These results are a local
+source-only handoff until the sole SF1 integrator publishes them.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
