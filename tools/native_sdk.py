@@ -126,8 +126,8 @@ def zero_buffer(units, targets, archives, group):
         unit.bindings = {**unit.bindings, '_spu_zerobuf': 0x801151e8}
 
 
-def section_owners(units, targets, base, expected):
-    owners = sorted((u.start, i) for i, u in enumerate(units) if not u.code and u.bank == 'MAIN'
+def section_owners(units, targets, base, expected, bank='MAIN'):
+    owners = sorted((u.start, i) for i, u in enumerate(units) if not u.code and not u.storage and u.bank == bank
                     and u.start < base + len(expected) and u.start + u.size > base)
     cursor = base
     for start, index in owners:
@@ -135,7 +135,7 @@ def section_owners(units, targets, base, expected):
         end = min(start + unit.size, base + len(expected))
         if start > cursor:
             return None
-        if targets['MAIN', unit.name][cursor-start:end-start] != expected[cursor-base:end-base]:
+        if targets[bank, unit.name][cursor-start:end-start] != expected[cursor-base:end-base]:
             raise ValueError('SDK data placement mismatch: ' + unit.name)
         cursor = end
     return owners if cursor == base + len(expected) else None

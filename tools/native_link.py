@@ -4,13 +4,15 @@ Rebuild from source, then link MAIN and each resident bank separately. The
 isolated links are not inputs. Only providers surviving transitive closure
 and the final ELF comparison appear in local/build/ps1/joint/report.json.
 Set SF_PSYQ_LIB to the 4.3 archive directory and optionally SF_PSYQ_LIB_44
-for CDREAD. SDK providers are code, not C recovery. Storage is never Data.
+for CDREAD and SF_PSYQ_LIB_42 for MOVIE's VLC_C (default: sibling SDKs).
+SDK providers are code, not C recovery. Storage is never Data.
 INIT-call.elf checks one uncredited MAIN call against the closed INIT set;
 it is not a resident provider or a second copy of the overlay's credit.
 """
 from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
+import os
 import re
 import struct
 import subprocess
@@ -18,7 +20,7 @@ import subprocess
 from elf32 import read_elf
 from main_data import extract, load_main_data
 import matching
-from native_sdk import assemble_sdk, assemble_text
+from native_sdk import assemble_sdk, assemble_text, section_owners, translate
 from overlay_data import load_overlay_data
 from overlay_matching import load_matching
 from overlay_scopes import integer, load_scopes
@@ -1791,6 +1793,20 @@ def state_sentinel(name, content, offset):
     return False
 
 
+def movie_reset_bit(unit, content, offset, imports):
+    """LIBPRESS writes bit 31 to MDEC control, not a pointer into MAIN."""
+    if (unit.bank != 'MOVIE' or unit.row.get('module') != 'LIBPRESS'
+            or unit.start != 0x8013ec6c or len(content) != 0x3f4
+            or ('__sf_movie_80141a3c', 6, 0x144) not in imports):
+        return False
+    if offset == 0x3c:
+        # The branch delay slot supplies v0 to the taken path's store.
+        return (struct.unpack_from('<4I', content, 0x38) == (0x10a2001b, 0x3c028000, 0x0800003e, 0)
+                and struct.unpack_from('<4I', content, 0xa8) == (0x3c030000, 0x8c630144, 0, 0xac620000))
+    return (offset in (0x50, 0x394) and struct.unpack_from('<4I', content, offset - 8)
+            == (0x3c030000, 0x8c630144, 0x3c028000, 0xac620000))
+
+
 def inspect(unit, output):
     """Keep original relocations; remove only assembler tail alignment from private copies."""
     elf = read_elf(unit.path)
@@ -1944,6 +1960,8 @@ def inspect(unit, output):
                     and struct.unpack_from('<I', content, offset + 4)[0] == 0xad020008):
                 continue
             if opcode == 15 and word & 0xffff == 0x8000 and spu_allocation_flag(unit.name, content, offset):
+                continue
+            if word == 0x3c028000 and movie_reset_bit(unit, content, offset, imports):
                 continue
             # VSync masks the field bit of the XOR; VM_SEQ multiplies by a reciprocal.
             if (unit.name == 'VSync' and offset == 0x108 and word == 0x3c048000
@@ -2214,6 +2232,71 @@ def init_dependencies(units, own, imports, closed, edges):
     return sorted(needed)
 
 
+def assemble_movie_press(config, scopes, units, targets, folder):
+    """Translate whole decoder modules; only the existing MOVIE C objects supply data."""
+    from psyq_lib import parse_lib
+    import verify_movie_sdk as movie
+
+    rows = {r['module']: r for r in movie.manifest(config)}
+    if not rows:
+        return
+    scope, = (s for s in scopes if s['id'] == 'MOVIE')
+    raw = (matching.ROOT / scope['input']).read_bytes()
+    if matching.sha(raw) != movie.MOVIE_SHA256:
+        raise ValueError('Wrong US MOVIE bank')
+    load = integer(scope['load_address'])
+    archives = {}
+    for archive, module, base, bindings in movie.MODULES:
+        if archive not in ('LIBPRESS', 'LIBPRESS42'):
+            continue
+        if archive not in archives:
+            data = movie.archive_path(archive, Path(os.environ['SF_PSYQ_LIB'])).read_bytes()
+            if matching.sha(data) != movie.ARCHIVES[archive]:
+                raise ValueError('Wrong MOVIE archive: ' + archive)
+            archives[archive] = parse_lib(data)
+        obj, = (m.obj for m in archives[archive] if m.name == module)
+        text, = (s for s in obj.sections.values() if s.name == '.text')
+        row = rows[archive + ':' + module]
+        size = len(text.data)
+        if (size != row['size'] or matching.sha(raw[base-load:base-load+size]) != row['target_sha256']
+                or any(not 0 <= p < size for p, _, _ in text.patches)):
+            raise ValueError('Invalid MOVIE decoder text: ' + module)
+        if module == 'LIBPRESS':
+            control = bindings['.data'] + 0x144 - load
+            if struct.unpack_from('<I', raw, control)[0] != 0x1f801824:
+                raise ValueError('Unexpected MDEC control pointer')
+        private, refs, peers = {}, {}, set()
+        for name, address in bindings.items():
+            section, = (s for s in obj.sections.values() if s.name == name)
+            # The retail data is not interchangeable with the archive's initializer.
+            start = address - load
+            owners = section_owners(units, targets, address, raw[start:start+len(section.data)], 'MOVIE')
+            if not owners:
+                raise ValueError('Incomplete MOVIE decoder data: ' + module)
+            peers.update(i for _, i in owners)
+            alias = f'__sf_movie_{address:08x}'
+            private[section.id] = alias, 0
+            refs[alias] = address
+        exports = sorted((off, name) for name, sid, off in obj.xdefs.values() if sid == text.id)
+        if not exports or exports[0][0] != 0:
+            raise ValueError('Missing MOVIE decoder entry: ' + module)
+        group = []
+        first = len(units)
+        peers.update(range(first, first + len(exports)))
+        for (off, name), end in zip(exports, [p for p, _ in exports[1:]] + [size]):
+            if not off < end <= size or off % 4:
+                raise ValueError('Invalid MOVIE decoder export: ' + name)
+            entry = dict(name=name, address=base + off, size=end - off, library=archive, module=module)
+            group.append(Unit('MOVIE', entry, None, True, refs, peers=peers.copy()))
+            targets['MOVIE', name] = raw[base-load+off:base-load+end]
+        for i, unit in enumerate(group, first):
+            result = translate(obj, text, group, unit, private)
+            if result is None:
+                raise ValueError('Unsupported MOVIE decoder relocation: ' + unit.name)
+            assemble_text(folder, i, unit, *result)
+        units.extend(group)
+
+
 def joint_link(config, build, units, targets, scopes, prioritize=False):
     folder = build / 'joint'
     folder.mkdir(exist_ok=True)
@@ -2223,6 +2306,7 @@ def joint_link(config, build, units, targets, scopes, prioritize=False):
     excluded, peers, sdk = assemble_sdk(units, folder, targets)
     add_storage(units, targets, folder, integer(config['global_pointer']), sdk, scopes)
     reassemble_memory(units, folder, config)
+    assemble_movie_press(config, scopes, units, targets, folder)
     imports, report = {}, {}
     for key, unit in enumerate(units):
         if key in excluded:

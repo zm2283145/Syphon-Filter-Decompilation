@@ -947,6 +947,16 @@ native owner of its data is linked. Padded switch tables and the SQRT and
 rcossin table references are linked symbolically in the joint-only input.
 `tests/test_native_link.py` covers these rules.
 
+MOVIE links the `.text` sections of PsyQ 4.3 LIBPRESS and BUILD and
+4.2 VLC_C from the pinned archives. Set `SF_PSYQ_LIB_42` if the 4.2
+`LIB` directory is not beside the other SDK versions. Export labels
+partition each module for relocation and reporting; they do not identify
+every internal routine. Each module requires all its text and the existing
+MOVIE C providers for its entire data ranges. The archive's LIBPRESS
+initializer differs from retail, so it does not supply data. The three
+bit-31 commands write through the MDEC control pointer at `0x80141B80`;
+they are not MAIN addresses. Decoder text counts as SDK, not recovered C.
+
 Run `python3 tools/native_link.py --prioritize` to write
 `local/build/ps1/joint/priorities.json` alongside the verified report.
 `singles` ranks hypothetical fixes by additional code bytes. `bundles`

@@ -15,6 +15,35 @@ def unit(name, addr, code=True, **bindings):
     return joint.Unit('MAIN', dict(name=name, address=addr, size=8), None, code, bindings)
 
 
+def test_movie_decoder_data_requires_contiguous_initialized_owners_in_its_bank():
+    units = [unit('first', 0x1000, False), unit('last', 0x1008, False)]
+    units[0].bank = 'MOVIE'
+    targets = {('MOVIE', 'first'): b'a' * 8, ('MOVIE', 'last'): b'b' * 8}
+    expected = b'a' * 8 + b'b' * 4
+    assert native_sdk.section_owners(units, targets, 0x1000, expected, 'MOVIE') is None
+    units[1].bank = 'MOVIE'
+    units[1].storage = True
+    assert native_sdk.section_owners(units, targets, 0x1000, expected, 'MOVIE') is None
+    units[1].storage = False
+    assert native_sdk.section_owners(units, targets, 0x1000, expected, 'MOVIE') == [(0x1000, 0), (0x1008, 1)]
+    with pytest.raises(ValueError, match='placement mismatch'):
+        native_sdk.section_owners(units, targets, 0x1000, expected[:-1] + b'c', 'MOVIE')
+
+
+def test_movie_reset_requires_the_control_pointer_and_the_taken_path_store():
+    decoder = unit('DecDCToutCallback', 0x8013ec6c)
+    decoder.bank = 'MOVIE'
+    decoder.row['module'] = 'LIBPRESS'
+    content = bytearray(0x3f4)
+    struct.pack_into('<4I', content, 0x38, 0x10a2001b, 0x3c028000, 0x0800003e, 0)
+    struct.pack_into('<4I', content, 0xa8, 0x3c030000, 0x8c630144, 0, 0xac620000)
+    imports = {('__sf_movie_80141a3c', 6, 0x144)}
+    assert joint.movie_reset_bit(decoder, content, 0x3c, imports)
+    assert not joint.movie_reset_bit(decoder, content, 0x3c, set())
+    content[0xb4] = 4
+    assert not joint.movie_reset_bit(decoder, content, 0x3c, imports)
+
+
 def test_closed_cycle_lost_when_an_import_has_no_provider():
     units = {0: unit('caller', 0x1000), 1: unit('callee', 0x2000, unknown=0x3000)}
     imports = {0: {('callee', 4, 0)}, 1: {('caller', 4, 0)}}
