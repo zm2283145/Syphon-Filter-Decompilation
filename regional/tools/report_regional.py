@@ -152,8 +152,12 @@ def verify(version):
     (out / 'report.json').write_bytes(raw)
     functional = [dict(name=f['name'], confidence='high') for f in ledger['functions'] if f['name'] in available]
     spec = overlays.scope(version)
-    if spec is not None and spec['row']['name'] in available:
-        functional.append(dict(name=spec['row']['name'], confidence='high'))
+    if spec is not None:
+        for entry in spec['entries']:
+            name = entry['row']['name']
+            if name not in available:
+                raise ValueError('Verified regional overlay lacks its report function: ' + name)
+            functional.append(dict(name=name, confidence='high'))
     write_json(out / 'functional.json', dict(functions=functional))
     print(f'{version["version"]}: verified regional report, {result["main_matched_bytes"]} / '
           f'{result["main_code_bytes"]} exact bytes', flush=True)

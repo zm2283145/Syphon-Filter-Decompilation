@@ -14,6 +14,7 @@ OUTPUT = 'regional/overlays/tracking.json'
 EVIDENCE = 'regional/overlays/evidence.json'
 MOVIE = 'regional/overlays/movie.json'
 SECTOR = 'regional/overlays/sector.json'
+OPEN = 'regional/overlays/open.json'
 BASELINE = 'retail-1.0'
 HASH = re.compile(r'[0-9a-f]{64}\Z')
 FILE = re.compile(r'BIN/[A-Z][A-Z0-9_]*\.OVL\Z')
@@ -391,6 +392,141 @@ def sector_evidence(root, files, versions, movie_scopes):
     return proof, result
 
 
+def open_evidence(root, files, versions, sector_scopes):
+    proof = read_json(root / OPEN)
+    baseline = proof['baseline']
+    unit = read_json(root / 'config/overlay_matching/SCUS_942.40_MAIN/MOVIE.json')
+    fn = next(f for f in unit['functions'] if f['name'] == 'MovieOpen')
+    graph = baseline['source_graph']
+    if (proof['schema_version'] != 1 or proof['compiler_cache_enabled'] is not False
+            or not re.fullmatch(r'[0-9a-f]{40}', proof['published_us_commit'])
+            or baseline['function'] != fn or fn['size'] != 596 or fn.get('forced_match') or fn.get('rodata')
+            or baseline['file_sha256'] != files[BASELINE]['BIN/MOVIE.OVL']['sha256']
+            or any(baseline[k] != unit[k] for k in ('header', 'header_sha256'))
+            or sha((root / baseline['header']).read_bytes()) != baseline['header_sha256']
+            or proof['sector_context_sha256'] != sha((root / SECTOR).read_bytes())
+            or graph['original_reachable_paths_closed'] is not True
+            or graph['checked_reachable_end_exclusive'] != 596
+            or any(graph[k] for k in ('unknown_transfers', 'external_tail_transfers', 'unknown_interior_offsets',
+                                      'trailing_context_bytes_not_assigned_to_code'))
+            or not HASH.fullmatch(baseline['normalized_sha256'])
+            or len(baseline['source_effects']) != 10):
+        raise ValueError('MovieOpen evidence differs from its complete canonical source/closed original root')
+    from overlay_matching import _profile, source_body
+    for kind, symbol, folder in [('native', fn['name'], 'src/overlays'), ('guest', fn['guest_name'], 'src/xport')]:
+        if sha(source_body(root, fn[kind + '_source'], symbol, folder).encode()) != fn[kind + '_body_sha256']:
+            raise ValueError('MovieOpen canonical source body changed')
+    registry = {v['build']: v for v in versions}
+    source_callees = {c['name']: c for c in fn['external_functions']}
+    result = {}
+    for row in proof['counterparts']:
+        version = registry.get(row['build'])
+        if version is None or row['build'] in result:
+            raise ValueError('Duplicate or unknown MovieOpen image')
+        context = sector_scopes[row['build']]
+        if (any(row[k] != context[k] for k in ('version', 'build', 'executable_sha256', 'core_sha256',
+                                              'startup_gp', 'file_sha256', 'file_size', 'load_address'))
+                or row['name'] != fn['name'] or row['bank'] != 'MOVIE' or row['size'] != 596
+                or row['file_offset'] != context['file_offset'] + 16
+                or int(row['address'], 16) != int(row['load_address'], 16) + row['file_offset']
+                or not row['file_offset'] < row['file_offset'] + 596 <= row['file_size']
+                or not HASH.fullmatch(row['target_sha256']) or row['normalized_sha256'] != baseline['normalized_sha256']
+                or not HASH.fullmatch(row['preceding_return_sha256'])
+                or row['original_graph'] != graph or row['original_effect_cases'] != 10
+                or row['original_effects'] != baseline['source_effects']
+                or row['original_color20_executed'] is not True or row['progress_credit'] != 0
+                or row['scope'] != 'only_this_closed_596_byte_MOVIE_function_not_whole_bank'
+                or any(type(row[k]) is not int or not 0 <= row[k] <= 596
+                       for k in ('aligned_equal_code_bytes', 'aligned_different_code_bytes'))
+                or row['aligned_equal_code_bytes'] + row['aligned_different_code_bytes'] != 596):
+            raise ValueError('MovieOpen scope lost its independent image/entry/complete original effects')
+        ledger = read_json(root / 'regional/functions' / (row['version'] + '.json'))
+        globals = {g['name']: g for g in ledger['global_symbols']}
+        core = next(f for f in ledger['functions'] if f['name'] == row['caller']['name'])
+        if (row['address'] != globals['MovieOpen']['address']
+                or row['caller']['name'] != context['caller']['name']
+                or any(row['caller'][k] != core[k] for k in ('address', 'size'))
+                or row['caller']['sha256'] != core['target_sha256']
+                or int(row['caller']['genuine_jal'], 16) % 4
+                or not int(core['address'], 16) <= int(row['caller']['genuine_jal'], 16) < int(core['address'], 16) + core['size']):
+            raise ValueError('MovieOpen lacks its actual complete named C caller')
+        following = next(f for f in unit['functions'] if int(f['address'], 16) == int(fn['address'], 16) + 596)
+        if (any(row['following_context'][k] != following[k] for k in ('name', 'size'))
+                or int(row['following_context']['address'], 16) != int(row['address'], 16) + 596
+                or not HASH.fullmatch(row['following_context']['sha256']) or row['following_context']['progress_credit'] != 0
+                or row['following_context']['identity_status'] != 'source_named_window_context_only'
+                or row['following_context']['function_extent_certified'] is not False):
+            raise ValueError('MovieOpen following context was expanded or credited')
+        views = row['global_symbols']
+        if (len(views) != len(fn['global_symbols'])
+                or [{k: v for k, v in g.items() if k != 'address'} for g in views]
+                != [{k: v for k, v in g.items() if k != 'address'} for g in fn['global_symbols']]
+                or any(int(g['address'], 16) % g['access_width']
+                       or not 0x80010000 <= int(g['address'], 16) <= 0x80200000 - g['size'] for g in views)
+                or next(g['address'] for g in views if g['name'] == 'sf_movie_ring_sectors')
+                != context['decoded_minimum_word_address']):
+            raise ValueError('MovieOpen RAM views differ from decoded fields and the existing sector word')
+        for old, view in zip(fn['global_symbols'], views, strict=True):
+            if not any(int(r['source_address'], 16) == int(old['address'], 16)
+                       and r['target_address'] == view['address'] for r in row['original_operand_pairs']):
+                raise ValueError('MovieOpen RAM view lacks its individually decoded source operand')
+        callees = row['external_functions']
+        providers = row['callee_contexts']
+        if ([c['name'] for c in callees] != list(source_callees)
+                or [c['name'] for c in providers] != list(source_callees)):
+            raise ValueError('MovieOpen omits a complete original provider binding')
+        for callee, provider in zip(callees, providers, strict=True):
+            if (int(provider['address'], 16) != int(callee['address'], 16) or provider['code_credit'] != 0
+                    or not any(int(r['source_address'], 16) == int(source_callees[callee['name']]['address'], 16)
+                               and r['target_address'] == callee['address'] for r in row['original_operand_pairs'])):
+                raise ValueError('MovieOpen provider lacks its actual operand or gained false code credit')
+            name = callee['name']
+            if name in {'StSetRing', 'StClearRing', 'StSetStream', 'DecDCTvlcBuild', 'DecDCTReset', 'DecDCToutCallback'}:
+                if provider['kind'] != 'opaque_SDK_context':
+                    raise ValueError('MovieOpen SDK provider was reclassified as a qualified binding')
+            elif int(unit['load_address'], 16) <= int(source_callees[name]['address'], 16) < int(unit['load_address'], 16) + files[BASELINE]['BIN/MOVIE.OVL']['size']:
+                published = next(f for f in unit['functions'] if f['name'] == name)
+                if (provider['kind'] != 'opaque_local_game_context' or provider['function_extent_certified'] is not False
+                        or provider['checked_window_size'] != published['size']
+                        or provider['source_window_sha256'] != published['target_sha256']
+                        or not HASH.fullmatch(provider['target_window_sha256'])):
+                    raise ValueError('MovieOpen local provider context gained unsupported scope')
+            else:
+                named = {f['name']: f for f in ledger['external_functions'] + ledger['functions']}
+                if (provider['kind'] != 'existing_MAIN_binding' or name not in named
+                        or int(provider['address'], 16) != int(named[name]['address'], 16)):
+                    raise ValueError('MovieOpen MAIN provider lacks its existing original binding')
+            if provider['kind'] == 'opaque_SDK_context':
+                a = provider['source_graph']
+                if (provider['native_graph'] != a or a['original_reachable_paths_closed'] is not True
+                        or any(a[k] for k in ('unknown_transfers', 'external_tail_transfers'))
+                        or a['checked_reachable_end_exclusive'] + a['trailing_context_bytes_not_assigned_to_code']
+                        != provider['checked_window_size'] or provider['function_extent_certified'] is not False
+                        or not HASH.fullmatch(provider['source_window_sha256']) or not HASH.fullmatch(provider['target_window_sha256'])
+                        or not any(r['offset'] == provider['genuine_root_call_offset'] and r['kind'] == 'jump'
+                                   and r['target_address'] == provider['address'] for r in row['original_operand_pairs'])):
+                    raise ValueError('MovieOpen SDK context lost its original control graph or gained extent credit')
+        if sum(c['kind'] == 'opaque_SDK_context' for c in providers) != 6:
+            raise ValueError('MovieOpen lacks all six opaque original SDK contexts')
+        if set(row['compiled']) != {'native', 'guest'}:
+            raise ValueError('MovieOpen lacks both complete C variants')
+        for kind, compiled in row['compiled'].items():
+            if (compiled['exact'] is not True or compiled['compiled_size'] != 596
+                    or compiled['compiled_sha256'] != row['target_sha256']
+                    or compiled['body_sha256'] != fn[kind + '_body_sha256']
+                    or compiled['header_sha256'] != baseline['header_sha256'] or compiled['header'] != baseline['header']
+                    or compiled['profile'] != _profile(dict(version, preprocessor_defines=[version['preprocessor_define']]), fn)
+                    or compiled['source'] != fn[kind + '_source']
+                    or compiled['symbol'] != (fn['name'] if kind == 'native' else fn['guest_name'])
+                    or any(not HASH.fullmatch(compiled[k]) for k in ('linked_artifact_sha256', 'base_artifact_sha256',
+                                                                    'preprocessed_sha256', 'linker_sha256'))):
+                raise ValueError('MovieOpen complete canonical native/guest C proof differs')
+        result[row['build']] = row
+    if set(result) != set(registry):
+        raise ValueError('MovieOpen proof omits a regional image')
+    return proof, result
+
+
 def tracking(root=ROOT):
     root = Path(root)
     inventory = read_json(root / INVENTORY)
@@ -406,6 +542,9 @@ def tracking(root=ROOT):
         scopes[build].append(proof)
     sector, sector_scopes = sector_evidence(root, files, regions, movie_scopes)
     for build, proof in sector_scopes.items():
+        scopes[build].append(proof)
+    opened, open_scopes = open_evidence(root, files, regions, sector_scopes)
+    for build, proof in open_scopes.items():
         scopes[build].append(proof)
     rows = []
     for version in regions:
@@ -441,14 +580,15 @@ def tracking(root=ROOT):
                                   remainder='unmapped_not_a_whole_bank_code_comparison'),
             data_differences=None, padding_differences=None,
             exact_c_counterparts=[dict(name=proof['name'], size=proof['size'],
-                                       evidence=SECTOR if proof['name'] == sector['baseline']['function']['name']
+                                       evidence=OPEN if proof['name'] == 'MovieOpen'
+                                       else SECTOR if proof['name'] == sector['baseline']['function']['name']
                                        else MOVIE if proof['bank'] == 'MOVIE' else EVIDENCE,
                                        status='native_and_guest_whole_C_exact_canonical_report_pending_publication') for proof in proofs],
             files=counterparts))
     return dict(
         schema_version=1,
         status='whole_file_differences_and_bounded_native_scopes_tracked_for_canonical_reports',
-        inputs={path: sha((root / path).read_bytes()) for path in (INVENTORY, REGISTRY, EVIDENCE, MOVIE, SECTOR)},
+        inputs={path: sha((root / path).read_bytes()) for path in (INVENTORY, REGISTRY, EVIDENCE, MOVIE, SECTOR, OPEN)},
         baseline=BASELINE,
         us_file_alias_groups=[
             dict(path=path, size=row['size'], sha256=row['sha256'],
@@ -472,7 +612,12 @@ def tracking(root=ROOT):
                     us_reference_commit=sector['published_us_commit'],
                     regional_instances=[dict(build=r['build'], address=r['address'])
                                         for r in sector_scopes.values() if r['target_sha256'] == fingerprint])
-               for fingerprint in sorted({r['target_sha256'] for r in sector_scopes.values()})],
+               for fingerprint in sorted({r['target_sha256'] for r in sector_scopes.values()})]
+            + [dict(bank='MOVIE', name='MovieOpen', size=596, sha256=fingerprint,
+                    us_reference_commit=opened['published_us_commit'],
+                    regional_instances=[dict(build=r['build'], address=r['address'])
+                                        for r in open_scopes.values() if r['target_sha256'] == fingerprint])
+               for fingerprint in sorted({r['target_sha256'] for r in open_scopes.values()})],
         independently_exact_counterpart_bytes=sum(p['size'] for proofs in scopes.values() for p in proofs),
         matched_code_bytes_added=sum(p['size'] for proofs in scopes.values() for p in proofs),
         matched_data_bytes_added=0, unique_reconstructed_bytes_added=0,

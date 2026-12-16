@@ -22,21 +22,22 @@ def test_published_inventory_tracks_every_region_bank_and_us_file_alias_separate
         assert region['qualified_data_scopes'] == region['qualified_padding_scopes'] == []
         assert [(s['bank'], s['name'], s['size']) for s in region['qualified_code_scopes']] == [
             ('INIT', 'InitClearRecords', 68), ('INIT', 'ObjectMakeMinimumBox', 188), ('INIT', 'ObjectMakeMaximumBox', 188),
-            ('MOVIE', 'MovieSetDoubleDecodeBuffers', 36), ('MOVIE', 'MovieSetStreamBufferNumSectors', 16)]
+            ('MOVIE', 'MovieSetDoubleDecodeBuffers', 36), ('MOVIE', 'MovieSetStreamBufferNumSectors', 16),
+            ('MOVIE', 'MovieOpen', 596)]
         assert region['data_differences'] is region['padding_differences'] is None
-        assert region['code_differences']['verified_identical_bytes'] + region['code_differences']['verified_different_bytes'] == 496
-        assert 0 < region['code_differences']['verified_different_bytes'] <= 52
-        assert len(region['exact_c_counterparts']) == 5
-        assert sum(f['unmapped_file_bytes'] for f in region['files']) + 496 == region['total_file_bytes']
+        assert region['code_differences']['verified_identical_bytes'] + region['code_differences']['verified_different_bytes'] == 1092
+        assert 0 < region['code_differences']['verified_different_bytes'] <= 648
+        assert len(region['exact_c_counterparts']) == 6
+        assert sum(f['unmapped_file_bytes'] for f in region['files']) + 1092 == region['total_file_bytes']
         assert all(f['scope_status'] == ('partial_native_code_scope' if f['path'] in ('BIN/INIT.OVL', 'BIN/MOVIE.OVL') else 'unmapped')
                    and f['file_aliases'] == [] for f in region['files'])
         for file in region['files']:
             observation = file['byte_observations']
             assert observation['same_offset_equal_bytes'] + observation['same_offset_different_bytes'] + observation['target_only_tail_bytes'] == file['size']
     assert {s['bank'] for s in result['distinct_qualified_code_contents']} == {'INIT', 'MOVIE'}
-    assert sum(len(s['regional_instances']) for s in result['distinct_qualified_code_contents']) == 30
-    assert result['independently_exact_counterpart_bytes'] == 2976
-    assert result['matched_code_bytes_added'] == 2976
+    assert sum(len(s['regional_instances']) for s in result['distinct_qualified_code_contents']) == 36
+    assert result['independently_exact_counterpart_bytes'] == 6552
+    assert result['matched_code_bytes_added'] == 6552
     assert result['matched_data_bytes_added'] == result['unique_reconstructed_bytes_added'] == 0
 
 
@@ -249,9 +250,9 @@ def test_canonical_overlay_summary_preserves_core_and_labels_the_unknown_remaind
     reporter, library, version, report = report_fixture()
     result = reporter.summary(version, report, library.ledger_for(version))
     assert result['main_matched_bytes'] == sum(f['size'] for f in library.ledger_for(version)['functions'])
-    assert result['overlay_code_bytes'] == result['overlay_matched_bytes'] == 496
-    assert result['overlay_matched_functions'] == 5
-    assert result['overlay_unmapped_file_bytes'] == 332736 - 496
+    assert result['overlay_code_bytes'] == result['overlay_matched_bytes'] == 1092
+    assert result['overlay_matched_functions'] == 6
+    assert result['overlay_unmapped_file_bytes'] == 332736 - 1092
     assert result['overlay_unknown_data_and_padding'] is True
     alias = next(v for v in library.load_versions() if v.get('identity_alias_of'))
     with pytest.raises(ValueError, match='Unqualified regional overlay'):

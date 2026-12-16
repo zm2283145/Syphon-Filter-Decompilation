@@ -73,8 +73,8 @@ RAM word and five original store/neighbor-preservation cases per release are
 independently checked. The unchanged native C uses the original period
 compiler and full linked artifacts; normal fresh regional compiler/report
 gates still apply. No SDK, caller, Data/padding or allocation credit is added.
-`MovieOpen`596 native/guest candidates and its indexed callback contexts remain
-uncredited until their remaining independent scope/binding requirements close.
+At this stage `MovieOpen`596 native/guest candidates and their indexed callback
+contexts had no report credit. The later scoped MovieOpen increment is below.
 New source-only regional results remain unpublished until the sole
 integrator incorporates them and refreshes the final reports.
 Round18 builds from published `b687f075c98d07e3175fb55f7c2d08cc2cf9dda4`
@@ -106,6 +106,52 @@ algorithms, Data, allocation capacity and the unmapped image remainder receive
 no new credit. The shared US acceptance scope and all previous core/overlay
 matches are retained. New report credit remains local until the sole
 integrator publishes the source-only leaf and refreshed reports.
+
+The MovieOpen follow-up uses published US commit
+`92a4b4939ba736988114693bd085208b28a06a00`. The reproducible
+`regional/overlays/prove_movie_open.py` generator verifies Italian first, then
+Spanish, French, German and English, and checks Japan separately. Each complete
+original596-byte root has the authenticated existing MOVIE loader route and
+`SysPlayMovie` caller, preceding sector16 return/delay slot, closed original
+control graph, and individually decoded global/callee operands. The following
+152-byte source-named MovieRewind window is context only: its original regional
+identity/extent and implementation receive no credit.
+
+Ten original MovieOpen cases per release check file-open and coordinate order,
+stream mode/end, close/error behavior and minimum-view neighboring memory.
+The already-certified original color20 implementation executes in these cases.
+Other game/file/assertion providers remain explicit opaque ABI seams. Six
+original SDK windows per release retain their full operand/control context,
+including unassigned interior or trailing bytes; their checked reachable
+closures are not complete SDK function extents or implementation credit.
+Twenty minimum RAM views establish no original declarations, initialized Data,
+allocation capacity or whole-bank partition.
+
+Both complete unchanged native and guest C variants compile with the existing
+period profile, without cache or private substitutions. Entire earliest,
+canonical-first, public-first and final ELF files remain preserved; first/final
+differences are limited to compiler input-path metadata. Four same-path fresh
+report rebuilds have identical complete overlay ELFs. All seven actual reports
+are generated and verified twice, retaining every published core/overlay unit.
+Unchanged regional core inputs and entire artifacts are qualified by the prior
+two fresh core passes; this overlay-only increment does not claim a new full
+core build. The intervening US-only flat-light data/comment change is preserved.
+
+Six MovieOpen counterparts add **3,576 regional verification bytes, zero unique
+C**. The supported report scope is now **INIT444 plus MOVIE648: 1,092 known
+CodeB and six C functions per release**, all matched. Alias scope, core
+denominators, US source and acceptance remain unchanged. SDK algorithms,
+following context, Data/padding and all unmapped file bytes stay uncredited.
+These results are a local source-only handoff until the sole integrator publishes
+them; no regional gain is claimed published merely because it was verified here.
+
+Reproduce the current originals and complete C candidates with
+`python regional/overlays/prove_movie_open.py generate --us-pin 92a4b4939ba736988114693bd085208b28a06a00`;
+recheck originals with
+`python regional/overlays/prove_movie_open.py verify-originals`.
+Then use the normal regional report generator/verifier to freshly rebuild the
+supported overlay scope. Missing original contexts, bindings or complete C
+artifacts fail rather than reducing the scope or inventing credit.
 Large generated reports use compact JSON without dropping units or measures;
 the same source-only file limit still applies.
 Source-only batches go to the sole SF1 publisher for report freeze and main
@@ -295,15 +341,15 @@ sector16 entry bound the 36-byte root. Its sole decoded RAM word uses the
 unchanged published native/guest C, independently compiled without cache.
 Five original word-store/neighbor-preservation cases per release also pass.
 
-The canonical report now has four overlay units: **INIT444 plus MOVIE36,
+At the first MOVIE increment the report had four overlay units: **INIT444 plus MOVIE36,
 480 known Code bytes per release**, all matched. MOVIE adds **216 regional
 verification bytes and zero unique C**. Its real relocated word operand is
 tracked as aligned differing code bytes, not falsely called raw-identical
 code or a changed algorithm. No word declaration, Data/padding, physical
 allocation or whole-bank scope is inferred. The following
 `MovieSetStreamBufferNumSectors`16 address variants are now selected by
-`SF_VERSION_*` in `include/sf/overlay_movie.h` (14c683ef) but remain
-uncredited until a fresh regional proof. Publication remains the
+`SF_VERSION_*` in `include/sf/overlay_movie.h` (14c683ef); the subsequent sector
+proof and MovieOpen increment are recorded above. Publication remains the
 sole integrator's responsibility; these results do not change US acceptance.
 
 Reproduce the MOVIE originals and first complete native/guest artifacts with
