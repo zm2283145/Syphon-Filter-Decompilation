@@ -458,6 +458,53 @@ def hip_motion_storage(targets):
         yield 0x80119408 + i * 4, 3, ('MAIN', name, 0x1a4, 'SfCasHipTable')
 
 
+def collision_box_storage(targets):
+    """FriendlyInit builds ten boxes; registration fills their vertices and flags."""
+    def check(name, offset, *words):
+        check_storage_words(targets, 'MAIN', name, offset, *words)
+
+    name = 'FriendlyInit'
+    check(name, 8, 0x00008821)
+    check(name, 0x18, 0x3c128013, 0x2652ca90)
+    check(name, 0x44, 0x00003021, 0x00115980, 0x2418002c, 0x00007021, 0x00002821)
+    check(name, 0x180, 0x3c018013, 0x00230821, 0xac220260)
+    check(name, 0x1d4, 0x2508002c, 0x3c038013, 0x24630238, 0x01e31821, 0x01431821,
+          0x006d1821, 0x25ad002c, 0x3c028013, 0x2442d648, 0x02621021, 0x02021021)
+    check(name, 0x210, 0x00240821, 0xac220244, 0x28a20002, 0x3c018013, 0x00240821,
+          0xac230248, 0x1440ff93, 0x24e70010, 0x27180058, 0x24c60001, 0x28c20003,
+          0x1440ff85, 0x25ce0058, 0x26100006, 0x27390108, 0x26310001, 0x2a22000a,
+          0x1440ff7b, 0x258c0040)
+    register = 'iCobjHandleCollisionBox_RegisterBox'
+    check(register, 0x3a0, 0x3c108013, 0x2610ca90)
+    check(register, 0x478, 0x01101821, 0xa4620000, 0x8fa200e4, 0, 0xa4620002,
+          0x8fa200e8, 0x15f30011, 0xa4620004)
+    check(register, 0x568, 0x24c60001, 0x28c20002, 0x1440ffc0, 0x25080008, 0x24e70001,
+          0x28e20002, 0x1440ffb5, 0x256b0010, 0x25ef0001, 0x29e20002, 0x1440ffae, 0x26310020)
+    check(register, 0x794, 0x3c1e8013, 0x27ded648, 0x00171040, 0x0057b021)
+    check(register, 0x7cc, 0x3c058013, 0x24a50238, 0x02452821, 0x02852821, 0xa2000000,
+          0x8fa40130, 0x0c01e47a, 0x00b12821, 0x2631002c, 0x26730001, 0x2a620002,
+          0x1440fff4, 0x26100001, 0x26b50001, 0x2aa20003, 0x1440ffe7, 0x26520058)
+    yield 0x8012ca90, 10 * 8 * 8, ('MAIN', register, 0x47c, 'mCollisionBoxVertices')
+    yield 0x80130238, 10 * 6 * 44, ('MAIN', name, 0x188, 'mCollisionBoxFaces')
+    yield 0x8012d648, 10 * 6, ('MAIN', register, 0x7dc, 'mCollisionBoxFaceFlags')
+
+
+def fake_face_storage(targets):
+    name = 'CollisionInitFakeFacePool'
+
+    def check(offset, *words):
+        check_storage_words(targets, 'MAIN', name, offset, *words)
+
+    check(8, 0x00004821, 0x3c028013, 0x2442cd3c, 0x244b0528, 0x00402021, 0xac800008,
+          0x00004021, 0x00093140)
+    check(0x40, 0x24e70008, 0xaca2001c, 0x24a50004, 0x25080001, 0x29020004,
+          0xa4600000, 0xa4600002, 0x1440fff5, 0xa4600004)
+    check(0x88, 0x3c018013, 0x00290821, 0xa020d624, 0xac800000, 0xac800004,
+          0x25290001, 0x2922001e, 0x1440ffdd, 0x2484002c)
+    yield 0x8012cd3c, 30 * (44 + 4 * 8), ('MAIN', name, 0x44, 'SfData_8012CD3C')
+    yield 0x8012d624, 30, ('MAIN', name, 0x90, 'SfData_8012D624')
+
+
 def collision_parameters(targets):
     # The solver receives s0 as output and preserves it. After the call
     # the caller loads params[0] through s0 and params[1] by relocation.
@@ -734,7 +781,7 @@ def add_storage(units, targets, folder, gp, sdk):
     spans = {(camera, 4): witness, (result, 8): copy, (header, 64): transfer}
     for evidence in (player_storage, sprite_storage, display_storage, request_storage, message_storage,
                      polygon_storage, file_animation_storage, indexed_fields, hip_motion_storage,
-                     collision_parameters):
+                     collision_box_storage, fake_face_storage, collision_parameters):
         for addr, size, proof in evidence(targets):
             spans[addr, size] = proof
     sdk_bindings = {}

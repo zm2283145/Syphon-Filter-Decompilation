@@ -974,6 +974,12 @@ subtracts four from the table address before adding the scaled frame number
 in the jump delay slot. This computes a return pointer, not a read before
 the table.
 
+`FriendlyInit` sets up ten collision boxes with eight vertices, six faces
+and six flag bytes each. The registration loops confirm the vertex, face
+and flag strides. `CollisionInitFakeFacePool` separately initializes thirty
+44-byte faces followed by four eight-byte vertices per face, with thirty
+flag bytes in a separate array.
+
 For a relocated base the linker follows straight-line integer instructions
 to actual loads and stores. Only the accessed fields count as storage. The
 scan stops at a control transfer, unknown instruction or base overwrite.

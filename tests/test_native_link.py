@@ -241,6 +241,22 @@ def test_hip_motion_stores_leave_every_fourth_byte_unclaimed():
         list(joint.hip_motion_storage(targets))
 
 
+def test_fake_face_vertices_must_start_after_the_thirty_faces():
+    raw = bytearray(0xac)
+    struct.pack_into('<8I', raw, 8, 0x00004821, 0x3c028013, 0x2442cd3c, 0x244b0528,
+                     0x00402021, 0xac800008, 0x00004021, 0x00093140)
+    struct.pack_into('<9I', raw, 0x40, 0x24e70008, 0xaca2001c, 0x24a50004, 0x25080001,
+                     0x29020004, 0xa4600000, 0xa4600002, 0x1440fff5, 0xa4600004)
+    struct.pack_into('<9I', raw, 0x88, 0x3c018013, 0x00290821, 0xa020d624, 0xac800000,
+                     0xac800004, 0x25290001, 0x2922001e, 0x1440ffdd, 0x2484002c)
+    targets = {('MAIN', 'CollisionInitFakeFacePool'): raw}
+    assert [span[:2] for span in joint.fake_face_storage(targets)] == [
+        (0x8012cd3c, 2280), (0x8012d624, 30)]
+    raw[0x14] -= 4
+    with pytest.raises(ValueError, match='CollisionInitFakeFacePool'):
+        list(joint.fake_face_storage(targets))
+
+
 def test_polygon_clear_must_cover_the_last_record_seen_by_removal():
     init = bytearray(struct.pack('<8I', 59 * 56 | 0x24020000, 0x3c018013, 0x00220821,
                                  0xac20e150, 0x2442ffc8, 0x0441fffb, 0, 0xaf80086c))
