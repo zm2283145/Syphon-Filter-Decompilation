@@ -955,6 +955,12 @@ forward free-slot searches. The radar bomb packet uses the 36-byte extent
 written by `EGSDisplayBuildPoly4F`, not just the four coordinate words.
 These are startup-cleared storage, not initialized data.
 
+For a relocated base the linker follows straight-line integer instructions
+to actual loads and stores. Only the accessed fields count as storage. The
+scan stops at a control transfer, unknown instruction or base overwrite.
+The collision solver's first output word has a separate check of the call
+and the caller's load through the saved register.
+
 `FriendlyGobjSelectGroupEdge` compares the dot product with signed bounds at
 group offsets 12 and 16. In the joint link the four `-2147483647` minima in
 the 108-byte groups are integers, not imports from `0x80000001`. Each must

@@ -435,6 +435,17 @@ def test_address_formation_needs_a_real_dereference(monkeypatch):
     assert list(joint.observed_storage(u, raw + struct.pack('<I', 0x8c430004), 0))[0][:2] == (0x80119004, 4)
 
 
+def test_field_accesses_stop_when_the_base_is_replaced_or_control_splits():
+    # Independent lw/subu, two stores, then replace the base with a loaded pointer.
+    raw = struct.pack('<7I', 0x26100000, 0x8e22000c, 0x00431023, 0xae020000,
+                      0xa6030004, 0x8e100008, 0xae020010)
+    assert list(joint.field_accesses(raw, 0, 16, {})) == [(0, 4), (4, 2), (8, 4)]
+    assert list(joint.field_accesses(raw, 0, 16, {12: ('other', 6)})) == [(4, 2), (8, 4)]
+    for stop in (0x0c000000, 0x10000002, 0x03e00008, 0x00438021, 0x26100004):
+        assert not list(joint.field_accesses(raw[:8] + struct.pack('<I', stop) + raw[12:], 0, 16, {}))
+    assert not list(joint.field_accesses(struct.pack('<I', 0x0c000000) + raw, 4, 16, {}))
+
+
 def test_camera_pointer_cannot_back_storage_outside_startup_clear():
     targets = {('MAIN', 'GameCameraSetModeSnapToWall'): bytes(0x68) + struct.pack('<III', 0x8f83011c, 0, 0x8c620000),
                ('MAIN', 'gCamera'): struct.pack('<I', joint.BSS_END)}

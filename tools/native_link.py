@@ -164,6 +164,30 @@ ARRAY_LOOPS = {
 }
 
 
+def field_accesses(raw, offset, base, relocations):
+    """Follow a formed base through straight-line stores, loads and integer arithmetic."""
+    if offset:
+        prior, = struct.unpack_from('<I', raw, offset - 4)
+        op = prior >> 26
+        if (op in range(1, 8) or (op == 0 and prior & 63 in (8, 9))
+                or (16 <= op <= 19 and prior >> 21 & 31 == 8)):
+            return  # The address itself is formed in a delay slot.
+    for site in range(offset + 4, len(raw) - 3, 4):
+        word, = struct.unpack_from('<I', raw, site)
+        op, src, dest = word >> 26, word >> 21 & 31, word >> 16 & 31
+        if op in WIDTH:
+            if src == base and site not in relocations:
+                yield signed_low(word), WIDTH[op]
+            if op >= 40:
+                continue
+        elif op == 0 and word & 63 in (0, 2, 3, 4, 6, 7, 33, 35, 36, 37, 38, 39, 42, 43):
+            dest = word >> 11 & 31
+        elif op not in (9, 10, 11, 12, 13, 14, 15):
+            break
+        if dest == base:
+            break
+
+
 def observed_storage(unit, raw, gp):
     """Witness only direct, in-bounds retail loads/stores, never guessed array sizes."""
     elf = read_elf(unit.path)
@@ -235,16 +259,19 @@ def observed_storage(unit, raw, gp):
             continue
         if addr != base + signed_low(src):
             continue
-        if word >> 26 == 9 and off + 8 <= len(raw) and off + 4 not in relocations:
-            # Address formation alone proves no storage. Require the next
-            # instruction to dereference the register just produced.
+        if word >> 26 == 9:
             dest = word >> 16 & 31
-            access, = struct.unpack_from('<I', raw, off + 4)
-            if dest and (access >> 21 & 31) == dest:
-                width = WIDTH.get(access >> 26)
-                addr += signed_low(access)
-        if width and addr % width == 0 and BSS_START <= addr <= BSS_END - width:
-            yield addr, width, (unit.bank, unit.name, off, name)
+            if not dest:
+                continue
+            accesses = field_accesses(raw, off, dest, relocations)
+        elif width:
+            accesses = [(0, width)]
+        else:
+            continue
+        for delta, size in accesses:
+            field = addr + delta
+            if field % size == 0 and BSS_START <= field <= BSS_END - size:
+                yield field, size, (unit.bank, unit.name, off, name)
 
 
 def joystick_rows(unit, raw, relocations):
@@ -384,6 +411,16 @@ def file_animation_storage(targets):
     check_storage_words(targets, 'MAIN', 'FindFreeHAnimation', 0x28, 0x24a500ac, 0x24840001,
                         0x2882000e, 0x1440fff6, 0x246300ac)
     yield 0x8012ae50, 14 * 172, ('MAIN', name, 0xc, 'gHAnimationArray')
+
+
+def collision_parameters(targets):
+    # The solver receives s0 as output and preserves it. After the call
+    # the caller loads params[0] through s0 and params[1] by relocation.
+    name = 'sub_8007159C'
+    check_storage_words(targets, 'MAIN', name, 0x6fc, 0x3c108012, 0x2610e980, 0x3c018012,
+                        0xac22e968, 0x0c036c91, 0x02002821, 0x3c048012, 0x8c84e984,
+                        0x8e050000, 0x0c031b64)
+    yield 0x8011e980, 4, ('MAIN', name, 0x71c, 'SfCollisionSolveParams_8011E980')
 
 
 def polygon_storage(targets):
@@ -643,7 +680,7 @@ def add_storage(units, targets, folder, gp, sdk):
     header, transfer = xa_header(units, targets)
     spans = {(camera, 4): witness, (result, 8): copy, (header, 64): transfer}
     for evidence in (player_storage, sprite_storage, display_storage, request_storage, message_storage,
-                     polygon_storage, file_animation_storage):
+                     polygon_storage, file_animation_storage, collision_parameters):
         for addr, size, proof in evidence(targets):
             spans[addr, size] = proof
     sdk_bindings = {}
