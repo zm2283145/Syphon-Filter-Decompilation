@@ -259,6 +259,22 @@ def test_hip_motion_stores_leave_every_fourth_byte_unclaimed():
         list(joint.hip_motion_storage(targets))
 
 
+def test_interface_sprite_getter_must_match_the_creation_stride():
+    setup = bytearray(0x118)
+    struct.pack_into('<3I', setup, 0x10, 0x00008821, 0xafb40060, 0x0000a021)
+    struct.pack_into('<9I', setup, 0x68, 0x3c028012, 0x244295d8, 0x02828021, 0x02002821,
+                     0x24060080, 0x24070080, 0xafa00010, 0x0c037848, 0xafa00014)
+    struct.pack_into('<I', setup, 0xbc, 0xa2020014)
+    struct.pack_into('<5I', setup, 0x104, 0x2694002c, 0x26310001, 0x2a220040, 0x1440ffc8, 0x26730004)
+    getter = bytearray(struct.pack('<9I', 0x00041040, 0x00441021, 0x00021080, 0x00441023,
+                                   0x00021080, 0x3c038012, 0x246395d8, 0x03e00008, 0x00431021))
+    targets = {('MAIN', 'SpriteSetupInterface'): setup, ('MAIN', 'SpriteGet'): getter}
+    assert next(joint.interface_storage(targets))[:2] == (0x801195d8, 2816)
+    getter[0x10] = 0x40
+    with pytest.raises(ValueError, match='SpriteGet'):
+        next(joint.interface_storage(targets))
+
+
 def test_init_target_argument_requires_the_matching_main_record_extent():
     init = bytearray(0x60)
     main = bytearray(0x1e0)

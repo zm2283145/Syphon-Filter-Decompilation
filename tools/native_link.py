@@ -411,6 +411,36 @@ def display_storage(targets):
     yield 0x8011c138, 36 * 24, ('MAIN', name, 0x864, 'SfTargetCursorPolys')
 
 
+def interface_storage(targets):
+    def check(name, offset, *words):
+        check_storage_words(targets, 'MAIN', name, offset, *words)
+
+    name = 'SpriteSetupInterface'
+    check(name, 0x10, 0x00008821, 0xafb40060, 0x0000a021)
+    check(name, 0x68, 0x3c028012, 0x244295d8, 0x02828021, 0x02002821, 0x24060080,
+          0x24070080, 0xafa00010, 0x0c037848, 0xafa00014)
+    check(name, 0xbc, 0xa2020014)
+    check(name, 0x104, 0x2694002c, 0x26310001, 0x2a220040, 0x1440ffc8, 0x26730004)
+    check('SpriteGet', 0, 0x00041040, 0x00441021, 0x00021080, 0x00441023, 0x00021080,
+          0x3c038012, 0x246395d8, 0x03e00008, 0x00431021)
+    yield 0x801195d8, 64 * 44, ('MAIN', name, 0xbc, 'sf_sprite_templates')
+
+    name = 'InterfaceHealthMeterTexture'
+    check(name, 0x20, 0x3c108012, 0x2610bcd0)
+    check(name, 0x50, 0x00002021, 0x24058000, 0x96030000, 0, 0x30627fff, 0x10400002,
+          0x00651025, 0xa6020000, 0x24840001, 0x28820100, 0x1440fff7, 0x26100002)
+    yield 0x8011bcd0, 256 * 2, ('MAIN', name, 0x58, 'SfHealthMeterClut')
+
+    name = 'InterfaceForceOff'
+    check(name, 0x54, 0x00002821, 0x3c060400, 0x34c60400, 0x3c048012, 0x2484b874, 0x00001821,
+          0xac860014, 0x24840018, 0x3c018012, 0x00230821, 0xac26b884, 0x24a50001, 0x28a20006,
+          0x1440fff8, 0x24630018)
+    check('InterfaceSetup', 0x788, 0x02f21021, 0x00028040, 0x02028021, 0x001080c0,
+          0x3c098012, 0x2529b874, 0x02098821, 0x02202021)
+    check('InterfaceSetup', 0x7bc, 0x0c032052)
+    yield 0x8011b874, 6 * 24, ('MAIN', name, 0x6c, 'SfRadarLinePolysC')
+
+
 def scrim_rectangles(targets):
     name = 'GameCameraScrimInit'
 
@@ -909,7 +939,7 @@ def add_storage(units, targets, folder, gp, sdk):
     for evidence in (player_storage, sprite_storage, display_storage, request_storage, message_storage,
                      polygon_storage, file_animation_storage, indexed_fields, hip_motion_storage,
                      collision_box_storage, fake_face_storage, collision_parameters, stream_request_storage,
-                     los_hit_storage, list_storage, target_storage, scrim_rectangles):
+                     los_hit_storage, list_storage, target_storage, scrim_rectangles, interface_storage):
         for addr, size, proof in evidence(targets):
             spans[addr, size] = proof
     sdk_bindings = {}

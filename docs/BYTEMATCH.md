@@ -1000,6 +1000,11 @@ storage. `NPCInitTerrainGenerator` uses the same GP-relative halfword
 that `NPCInit` resets at `0x801169BA`; the two bytes before it are not
 required or claimed by this reference.
 
+`SpriteSetupInterface` steps through 64 sprite templates with the same
+44-byte stride used by `SpriteGet`. The health meter masks 256 palette
+halfwords. `InterfaceForceOff` resets six 24-byte radar lines, a separate
+array from the five lines used by the radar frame.
+
 `SetupAllLoaded` tests and sets bit 31 of the sound count at bank offset
 12. The linker checks the mask, branch and read-modify-write sequence
 before treating `0x80000000` as a flag rather than an address.
