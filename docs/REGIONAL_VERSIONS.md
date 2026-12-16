@@ -219,6 +219,19 @@ The display neighbors and interval receive no additional C, ASM or Data
 credit. Both sprite roots remain uncredited because the proposed color
 object lacks an independent identity.
 
+Round30 adds eighteen Italian counterparts and 7,820 verification bytes,
+zero unique C/Data. Ten collision, text, NPC and objective roots use
+independently authenticated minimum fields and retained original neighbors.
+The text sound-tick view records the different US/Italian distances to its
+right neighbor; it does not infer a shared layout or padding. Five geometry
+roots require the complete four-member segment/line bracket and the separate
+reverse-ray caller, resolving repeated bodies without signature-only credit.
+Three display/texture roots use retained named camera-word accesses and the
+independently identified external `MoveImage` entry. Its five-entry original
+SDK family and unique diagnostic slots establish identity only, not additional
+C, ASM or Data credit. Particles, sprite color, music and the separate
+math/plane groups remain uncredited by this increment.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
