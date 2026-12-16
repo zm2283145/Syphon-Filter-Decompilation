@@ -329,6 +329,27 @@ passes the unchanged strict operand/boundary gate and two fresh whole-C
 links. No source, analyzer, SDK, Data, ASM, padding, allocation or overlay
 coverage is added.
 
+Round35 uses published `b290352dd81595ba976d644a9638a10b08f33b41` and
+independently qualifies Italian `LIGHTObjDispatch`2684 and
+`ROTATINGObjDispatch`328: **3,012 regional verification bytes, zero unique
+C or Data**. Both complete original roots fill the retained
+`UseBeaconUpdate` to `ObjectTeleportPlayer` bracket and pass two fresh
+whole-C links. The LIGHT switch proof checks all 41 serialized entries,
+the named US object relocations, the unsigned bound and every resolved
+original control-flow edge. The default analyzer still reports the
+indirect jump as unresolved; the separate authenticated table proof closes
+that specific graph without weakening the analyzer.
+
+The generated table owns only 164 bytes; its four compiler-alignment bytes
+remain uncredited. The vector is a minimum 16-byte address view in a unique
+92-byte initialized interval, not the source's overlapping fifth word or an
+original allocation. Two INIT-only code-entry views are established by the
+actual hashed loader/destination, named dispatch slots and complete original
+provider/neighbor contexts. These do not establish all-bank residency,
+provider C, Data or additional overlay coverage. The INIT assertion variants
+and `ObjectDoMovieEx` remain original context only. Full canonical regression,
+preservation and report-freeze gates remain required before publication.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original

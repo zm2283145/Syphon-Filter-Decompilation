@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.13_MAIN",
  "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
- "verified_us_commit": "8eebb014e3535b01525e4a014a6ccb8278742b5c",
+ "verified_us_commit": "b290352dd81595ba976d644a9638a10b08f33b41",
  "functions": [
   {
    "name": "ReverbOn",
@@ -26143,6 +26143,51 @@
     "-G8",
     "--dont-force-G0"
    ]
+  },
+  {
+   "name": "LIGHTObjDispatch",
+   "address": "0x8002cc6c",
+   "us_address": "0x8002C3E8",
+   "size": 2684,
+   "target_sha256": "eee0fe09fb22758e94280c3ccb6803bef68893976bde19ad432f967c0c9c9c74",
+   "source_path": "src/main/object.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round35-000.json",
+    "sha256": "3d332d0ec26720a6647ff1453df82372423474edeedbf67e0aa5373730647e84"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,objActivationList,gExeTick,SfWord_8010C5F8"
+   ],
+   "rodata": {
+    "address": "0x80011220",
+    "size": 164,
+    "target_sha256": "9909ffc75a5cb81509f2276380ede68b52d632c4a74b39b787c0a7bad293e295",
+    "unowned_alignment_pad": {
+     "bytes": 4,
+     "reason": "41-entry jump table (messages 2..42); gcc 2.7.2 rounds the emitted .rodata to 8 bytes with 4 zero bytes the slot does not own (user-approved pad rule, 2026-12-06)"
+    }
+   }
+  },
+  {
+   "name": "ROTATINGObjDispatch",
+   "address": "0x8002d6e8",
+   "us_address": "0x8002CE64",
+   "size": 328,
+   "target_sha256": "f8d7f69216878f8aa14e1739d34cdcb95f746d0ab20b50bcb188890b26f5cb2b",
+   "source_path": "src/main/object.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round35-000.json",
+    "sha256": "bd897cc4c06add5a3eff88ad7cfcf45c37be0b923c747fed6f32644aff5bdb34"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo"
+   ]
   }
  ],
  "external_functions": [
@@ -33204,10 +33249,31 @@
    "size": 64,
    "access_width": 4,
    "identity_evidence": "AUTHORED initialized address view: explicit canonical typed initializer in a unique complete228B interval, independently retained named anchors before/inside/after, full US data ELF and original bytes. Not an original allocation, inferred stride or Data credit."
+  },
+  {
+   "name": "D_80010F24",
+   "address": "0x80010f2c",
+   "size": 16,
+   "access_width": 4,
+   "identity_evidence": "AUTHORED minimum16B vector view in a unique92B initialized interval between a named original filename and retained complete64B rodata; the source long[5] overlaps the right object, and size-zero labels are not allocations. No Data credit."
+  },
+  {
+   "name": "SfOvlEntry_8014FD78",
+   "address": "0x80150aa0",
+   "size": 4,
+   "inferred_type": "Authored INIT-only opaque code-entry view, not a provider or data allocation",
+   "identity_evidence": "Named original MAIN dispatch-table identity and message2 call, actual hashed INIT loader/destination, unique complete closed original provider with both neighbors and native-US C. Physical INIT slot only; no provider C, Data or all-bank residency claim."
+  },
+  {
+   "name": "SfOvlEntry_801502F0",
+   "address": "0x80151018",
+   "size": 4,
+   "inferred_type": "Authored INIT-only opaque code-entry view, not a provider or data allocation",
+   "identity_evidence": "Named original MAIN dispatch-table identity and message2 call, actual hashed INIT loader/destination, unique complete closed original provider with both neighbors and native-US C. Physical INIT slot only; no provider C, Data or all-bank residency claim."
   }
  ],
- "verified_functions": 1493,
- "verified_bytes": 501696,
+ "verified_functions": 1495,
+ "verified_bytes": 504708,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -33666,6 +33732,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round34-000.json",
      "sha256": "cafe1b8842a94de0a78ab08348e8bc8f2451f4aeb36c9ac16f41d125e06c317a"
+    }
+   ]
+  },
+  {
+   "round": "round35",
+   "published_us_pin": "b290352dd81595ba976d644a9638a10b08f33b41",
+   "functions": 2,
+   "regional_verification_bytes": 3012,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round35-000.json",
+     "sha256": "5feee697175ff8ee6976fb488ded56fd8469f5053b21590cd0cbc8acac7db1b3"
     }
    ]
   }
