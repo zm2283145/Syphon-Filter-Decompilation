@@ -959,6 +959,13 @@ The estimates use the final closure pass and assume a rejected input
 could become available; its uninspected dependencies remain unknown.
 Only a new link and map comparison can establish gains.
 
+For a level's explicit `bank: INIT` entry calls, the overlay manifest
+checks co-residency and the target entry against the authenticated images.
+The joint link requires a zero-addend `R_MIPS_26` to a closed INIT
+function and includes its actual INIT dependencies in the level ELF.
+`init_imports` identifies those objects; only INIT counts their bytes.
+Unqualified calls and data references cannot use those extra providers.
+
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They

@@ -1981,9 +1981,15 @@ def close(units, imports, trace=None):
             edges[key].update(unit.peers)
         for name, kind, addend in sorted(imports[key]):
             address = unit.bindings.get(name)
+            peer = None
             if address is None and name in unit.bindings:
-                reject(key, name)
-                continue
+                if unit.bank not in ('MAIN', 'INIT') and unit.code and kind == 4 and not addend:
+                    peer = next((r for r in unit.row.get('external_functions', ())
+                                 if r['name'] == name and r.get('bank') == 'INIT'), None)
+                if peer is None:
+                    reject(key, name)
+                    continue
+                address = integer(peer['address'])
             if name in labels:
                 owner, value = labels[name]
                 if address is not None and address != value:
@@ -1998,6 +2004,9 @@ def close(units, imports, trace=None):
                     raise ValueError('Conflicting alias: ' + name)
                 value = address
             provider = units[owner]
+            if unit.bank not in ('MAIN', 'INIT') and (provider.bank == 'INIT') != (peer is not None):
+                reject(key, name, address)
+                continue
             target = owner
             internal = unit.row.get('library') and owner in unit.peers
             if kind == 4 and (not provider.code or (value + addend != provider.start and not internal)):
@@ -2059,8 +2068,16 @@ def select_providers(units, imports, trace=None):
     return keys, aliases, missing
 
 
-def link(folder, bank, units, imports, targets, gp, trace=None):
+def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=()):
     keys, aliases, missing = select_providers(units, imports, trace)
+    if borrowed:
+        # An excluded caller must not leave unused copies of INIT in the image.
+        clients = [k for k in keys if units[k].bank == bank]
+        needed = init_dependencies(units, clients, imports, set(borrowed), trace['edges'])
+        unused = set(borrowed) - set(needed)
+        keys = [k for k in keys if k not in unused]
+        used = {name for k in keys for name, _, _ in imports[k]}
+        aliases = {n: ref for n, ref in aliases.items() if n in used}
     if len(keys) < 2:
         raise ValueError('No joint link for ' + bank)
     lines = [f'_gp = {gp};', 'SECTIONS {']
@@ -2149,6 +2166,26 @@ def player_call(folder, units, keys, imports, targets, gp):
                 provider=f'{provider}.o', image='INIT-call.elf')
 
 
+def init_dependencies(units, own, imports, closed, edges):
+    """Include only real, previously linked INIT objects behind reviewed entry calls."""
+    entries = {units[k].start: k for k in closed if units[k].code}
+    todo = []
+    for k in own:
+        for ref in units[k].row.get('external_functions', ()):
+            if ref.get('bank') != 'INIT' or (ref['name'], 4, 0) not in imports[k]:
+                continue
+            entry = entries.get(integer(ref['address']))
+            if entry is not None:
+                todo.append(entry)
+    needed = set()
+    while todo:
+        k = todo.pop()
+        if k not in needed:
+            needed.add(k)
+            todo.extend(edges[k] & closed)
+    return sorted(needed)
+
+
 def joint_link(config, build, units, targets, scopes, prioritize=False):
     folder = build / 'joint'
     folder.mkdir(exist_ok=True)
@@ -2168,13 +2205,19 @@ def joint_link(config, build, units, targets, scopes, prioritize=False):
             excluded[key] = result
         else:
             imports[key] = result
-    main, traces = [], {}
+    main, traces, init = [], {}, set()
     for bank in ['MAIN', *(s['id'] for s in scopes)]:
         own = [k for k in imports if units[k].bank == bank]
-        keys, missing = link(folder, bank, {k: units[k] for k in main + own}, imports, targets,
-                             config['global_pointer'], trace=traces.setdefault(bank, {}) if prioritize else None)
+        borrowed = init_dependencies(units, own, imports, init, traces['INIT']['edges']) if init else []
+        trace = traces.setdefault(bank, {}) if prioritize or bank == 'INIT' or borrowed else None
+        keys, missing = link(folder, bank, {k: units[k] for k in main + borrowed + own}, imports, targets,
+                             config['global_pointer'], trace=trace, borrowed=borrowed)
+        if any(k in missing for k in borrowed):
+            raise ValueError('Lost co-resident INIT dependency: ' + bank)
         if bank == 'MAIN':
             main = keys
+        elif bank == 'INIT':
+            init = {k for k in keys if units[k].bank == 'INIT'}
         credited = [k for k in keys if units[k].bank == bank and not units[k].storage]
         selected = [units[k] for k in credited]
         excluded.update({k: 'missing provider: ' + n for k, n in missing.items()})
@@ -2195,6 +2238,9 @@ def joint_link(config, build, units, targets, scopes, prioritize=False):
                             excluded_padding={u.name: u.padding for u in selected if u.padding} |
                             {u.name + '.rodata': 4 for u in selected if u.table and u.table.get('excluded_tail')},
                             excluded={units[k].name: v for k, v in excluded.items() if units[k].bank == bank})
+        linked_init = [units[k].name for k in borrowed if k in keys]
+        if linked_init:
+            report[bank]['init_imports'] = linked_init
         if bank == 'INIT':
             report[bank]['uncredited_call'] = player_call(folder, units, keys, imports, targets,
                                                           config['global_pointer'])

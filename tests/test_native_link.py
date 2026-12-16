@@ -198,6 +198,26 @@ def test_alias_requires_resident_bytes_and_calls_require_code():
     assert joint.close(units, {0: {('record', 2, 0)}, 1: set()})[0] == [1]
 
 
+def test_level_calls_need_explicit_init_entry_and_its_closed_dependencies():
+    caller = unit('level', 0x1000, entry=None)
+    caller.bank = 'MUSEUM'
+    caller.row['external_functions'] = [dict(name='entry', address=0x2000, bank='INIT')]
+    units = {0: caller, 1: unit('constructor', 0x2000), 2: unit('text', 0x2100, False),
+             3: unit('unused', 0x2200)}
+    for k in (1, 2, 3):
+        units[k].bank = 'INIT'
+    imports = {0: {('entry', 4, 0)}, 1: {('text', 6, 0)}, 2: set(), 3: set()}
+    trace = {}
+    keys, _, _ = joint.select_providers({k: units[k] for k in (1, 2, 3)}, imports, trace)
+    assert joint.init_dependencies(units, [0], imports, set(keys), trace['edges']) == [1, 2]
+    assert joint.init_dependencies(units, [0], imports, {2, 3}, trace['edges']) == []
+    assert joint.close(units, imports)[1] == {'entry': (1, 0x2000)}
+    for ref in (('entry', 4, 4), ('entry', 6, 0), ('constructor', 4, 0), ('text', 6, 0)):
+        assert 0 not in joint.close(units, {**imports, 0: {ref}})[0]
+    units[1].bank = 'PARK2'
+    assert 0 not in joint.close(units, imports)[0]
+
+
 def test_map_cannot_substitute_an_object_at_the_same_address():
     units = {0: unit('a', 0x1000)}
     with pytest.raises(ValueError, match='provider'):
