@@ -217,6 +217,15 @@ def test_joystick_copy_does_not_claim_intermediate_configurations():
         list(joint.joystick_rows(u, raw, refs))
 
 
+def test_delay_slot_event_requires_branch_to_the_comparison():
+    text = bytearray(0x204)
+    struct.pack_into('<II', text, 0x138, 0x16e70031, 0x3c028000)
+    struct.pack_into('<I', text, 0x200, 0x16e20007)
+    assert joint.state_sentinel('CASAnimEventCB', text, 0x13c)
+    text[0x138] -= 1
+    assert not joint.state_sentinel('CASAnimEventCB', text, 0x13c)
+
+
 def test_target_flag_requires_the_reset_field_not_a_pointer_load():
     text = bytearray(0x30)
     struct.pack_into('<I', text, 0x10, 0x3c028000)

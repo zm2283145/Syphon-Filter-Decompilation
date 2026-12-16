@@ -843,11 +843,60 @@ def math_high_bit(name, content, offset):
     return False
 
 
+# Each entry pairs a reviewed high-bit producer with its consuming
+# instructions. Branches matter: a delay-slot LUI can feed a distant test.
+NUMERIC_USES = {
+    # HA stop notification, CAS event comparisons and sequence flags.
+    'EGSDisplayHAStop': {0x4c: (0x3c058000, {0x34: 0x8e02001c, 0x44: 0x8e060024, 0x48: 0x0040f809})},
+    'CASAnimEventCB': {
+        0xdc: (0x3c028000, {0xe0: 0x8fa80010, 0xe8: 0x15020004}),
+        0x13c: (0x3c028000, {0x138: 0x16e70031, 0x200: 0x16e20007}),
+        0x150: (0x3c028000, {0x14c: 0x1443002c, 0x200: 0x16e20007}),
+        0x2f4: (0x3c028000, {0x2f0: 0x1443001c, 0x364: 0x15020036}),
+        0x360: (0x3c028000, {0x35c: 0x8fa80010, 0x364: 0x15020036}),
+    },
+    'CASStartSequence': {
+        0x4a0: (0x3c028000, {0x49c: 0x10400032, 0x568: 0x02a2a825}),
+        0x564: (0x3c028000, {0x568: 0x02a2a825}),
+    },
+    'iWeaponAllocateAnim': {0x28: (0x3c0a8000, {0x48: 0x004a1024})},
+    # A missing floor has height -INT_MAX.
+    'FriendlyGobjGetReferenceY': {0x2fc: (0x3c028000, {0x300: 0x34420001, 0x304: 0x1122000a})},
+    'FriendlyGobjProbeFloor': {0x130: (0x3c058000, {0x138: 0x34a50001, 0x14c: 0xac45012c})},
+    'FriendlyGobjSelectGroupEdge': {0x64c: (0x3c038000, {0x664: 0x34630001, 0x670: 0xafa300a4})},
+    'CollisionGobjClassifyLanding': {
+        0xc8: (0x3c028000, {0xc4: 0x1100000e, 0xd8: 0x34420001, 0x100: 0x34420001, 0x104: 0x11220004}),
+        0xfc: (0x3c028000, {0x100: 0x34420001, 0x104: 0x11220004}),
+        0x278: (0x3c028000, {0x27c: 0x34420001, 0x280: 0x15220008}),
+    },
+    # Packed particle fade, color and sprite attributes.
+    'ParticleFire': {0xcc: (0x3c048000, {0xd0: 0x00441025, 0xd4: 0x00621825, 0xdc: 0x00621825, 0xe0: 0xaca30000})},
+    'ParticleFireShow': {0x174: (0x3c028000, {0x178: 0x34427f7f, 0x17c: 0xae220000})},
+    'ParticleNPCFireShow': {0xb4: (0x3c028000, {0xb0: 0x16830003, 0xc0: 0x3442ff00, 0xc8: 0xae020000})},
+    'ParticleFireWaveDeath': {0x214: (0x3c028000, {0x218: 0x3442ff00, 0x230: 0xad020000})},
+    'ParticleTaserRandomizeColor': {0x10: (0x3c128000, {0x14: 0x3652ff00, 0x54: 0x00521025, 0x58: 0xae020000})},
+    'ParticleExplosion': {
+        0xf4: (0x3c028000, {0xf8: 0x34420f00, 0x100: 0xae020000}),
+        0x3e4: (0x3c038000, {0x3e8: 0x346307ff, 0x404: 0xae030000}),
+    },
+    'ParticleUpdateExplosion': {
+        0x1cc: (0x3c028000, {0x1d0: 0x10820002, 0x1d4: 0x2482ffff, 0x1d8: 0xae820000}),
+        0x2d8: (0x3c028000, {0x2dc: 0xae820000}),
+        0x3f8: (0x3c028000, {0x3fc: 0x8e830000, 0x404: 0x14620007}),
+        0x8e0: (0x3c028000, {0x8e4: 0x00621825, 0x8e8: 0x00151600, 0x8f0: 0x00621825, 0x8f4: 0xae430000}),
+    },
+}
+
+
 def state_sentinel(name, content, offset):
     """Check consumers of signed floor limits, target reset flags and particle colors."""
     def word(at):
         return struct.unpack_from('<I', content, at)[0]
 
+    use = NUMERIC_USES.get(name, {}).get(offset)
+    if use:
+        producer, consumers = use
+        return word(offset) == producer and all(word(at) == expected for at, expected in consumers.items())
     if name in ('TargetResetRecord', 'TargetInitGobj'):
         site, store, instruction = ((0x10, 0x28, 0xac8200a8) if name == 'TargetResetRecord'
                                     else (0x18c, 0x190, 0xae0200a8))
@@ -985,7 +1034,8 @@ def inspect(unit, output):
                 continue
             # CollisionGobjBasicInit's floor argument is -INT_MAX.
             if (word == 0x3c058000 and (unit.name, offset) in (
-                    ('MovementGobjTeleport', 0x74), ('CollisionGobjInit', 0x30), ('PlayerInit', 0x2bc))
+                    ('MovementGobjTeleport', 0x74), ('CollisionGobjInit', 0x30), ('PlayerInit', 0x2bc),
+                    ('NPCInitSlot', 0x110))
                     and struct.unpack_from('<I', content, offset + 4)[0] == 0x34a50001
                     and (calls.get(offset + 0x1c) == 'sf_iplinit_CollisionGobjBasicInit'
                          if unit.name == 'PlayerInit' else calls.get(offset + 0x18) == 'CollisionGobjBasicInit')):
