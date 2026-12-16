@@ -170,6 +170,18 @@ def test_spu_queue_requires_both_halfword_indices():
     assert joint.spu_queue_index(text, 0xa0)
 
 
+def test_page_map_requires_both_bank_clears():
+    raw = bytearray(0x14c)
+    struct.pack_into('<9I', raw, 0x3c, 0x0000a021, 0x3c168012, 0x26d67ca8, 0x2411001f,
+                     0x26c2001f, 0xa0400000, 0x2631ffff, 0x0621fffd, 0x2442ffff)
+    struct.pack_into('<4I', raw, 0x13c, 0x26940020, 0x2a820040, 0x1440ffc0, 0x26d60020)
+    targets = {('INIT', 'InitStreaming'): raw}
+    assert next(joint.display_storage(targets))[:2] == (0x80127ca8, 64)
+    raw[0x140] = 32
+    with pytest.raises(ValueError, match='INIT InitStreaming'):
+        next(joint.display_storage(targets))
+
+
 def test_texture_rows_require_adjacent_storage_and_complete_name_tables():
     table = bytearray(60)
     targets = {('MAIN', 'gMultiTextures'): table}

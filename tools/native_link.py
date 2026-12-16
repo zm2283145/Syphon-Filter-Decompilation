@@ -268,12 +268,17 @@ def joystick_rows(unit, raw, relocations):
         yield addr, 384, (unit.bank, unit.name, 8, name)
 
 
+def check_storage_words(targets, bank, name, offset, *words):
+    raw = targets[bank, name]
+    if offset + 4 * len(words) > len(raw) or struct.unpack_from(f'<{len(words)}I', raw, offset) != words:
+        raise ValueError(f'Unexpected storage witness: {bank} {name}+{offset:#x}')
+
+
 def sprite_storage(targets):
     """INIT passes five 12-byte descriptors to the resident texture loader."""
     def check(name, offset, *words):
         bank = 'INIT' if name == 'InitLoadHogTextures' else 'MAIN'
-        if struct.unpack_from(f'<{len(words)}I', targets[bank, name], offset) != words:
-            raise ValueError('Unexpected sprite storage witness: ' + name)
+        check_storage_words(targets, bank, name, offset, *words)
 
     check('InitLoadHogTextures', 0xf4, 0x3c068011, 0x24c6c240, 0x0c00e78e, 0x24050005)
     check('SetupMultiTextures', 0x48, 0x02e09821, 0x86750000)
@@ -319,11 +324,52 @@ def texture_rows(targets):
         end = addr
 
 
+def display_storage(targets):
+    """Bound resident display arrays from their initialization loops and packet builders."""
+    def check(name, offset, *words):
+        bank = 'INIT' if name == 'InitStreaming' else 'MAIN'
+        check_storage_words(targets, bank, name, offset, *words)
+
+    check('InitStreaming', 0x3c, 0x0000a021, 0x3c168012, 0x26d67ca8, 0x2411001f,
+          0x26c2001f, 0xa0400000, 0x2631ffff, 0x0621fffd, 0x2442ffff)
+    check('InitStreaming', 0x13c, 0x26940020, 0x2a820040, 0x1440ffc0, 0x26d60020)
+    yield 0x80127ca8, 64, ('INIT', 'InitStreaming', 0x50, 'gTexturePageMap')
+
+    name = 'TextInitialize'
+    check(name, 0x17c, 0x3c048012, 0x2484f5f8, 0x0c021235, 0x24050078)
+    check('sub_800848D4', 8, 0x00809021, 0xafb1001c, 0x24b1ffff)
+    check('sub_800848D4', 0x30, 0x24900028, 0x24020008, 0xae540000)
+    check('sub_800848D4', 0x88, 0xae000000, 0x2610002c, 0x2631ffff, 0x2402ffff, 0x1622ffe6, 0x2652002c)
+    yield 0x8011f5f8, 120 * 44, ('MAIN', name, 0x184, 'SfTextSprites')
+
+    # Six ordinary windows and one special window. The eighth iteration
+    # of TextActivateAllWindows skips the array and uses a different list.
+    check(name, 0x40, 0x3c108012, 0x26100ef8)
+    check(name, 0xd4, 0xac600009, 0xae000000)
+    check(name, 0xec, 0x24630014, 0x2a220006, 0x1440fff2, 0x26100014)
+    check('TextActivateAllWindows', 0x10, 0x3c158012, 0x26b50ef8)
+    check('TextActivateAllWindows', 0x44, 0x2a820007, 0x1040000f)
+    check('TextActivateAllWindows', 0x64, 0x8eb30010)
+    check('TextActivateAllWindows', 0x180, 0x26b50014)
+    yield 0x80120ef8, 7 * 20, ('MAIN', name, 0xf8, 'SfTextWindows')
+
+    check(name, 0x18c, 0x00008821, 0x3c128012, 0x26520f84, 0x00008021, 0x02402021)
+    check(name, 0x1b0, 0x0c032052)
+    check(name, 0x1b8, 0x3c018012, 0x00300821, 0xac200f84, 0x26520018, 0x26310001,
+          0x2a22000a, 0x1440fff2, 0x26100018)
+    check('EGSDisplayBuildLineF', 0x20, 0xac870014)
+    yield 0x80120f84, 10 * 24, ('MAIN', name, 0x1b0, 'SfTextLines')
+    # BuildPoly4F also writes a trailing word at +32, past the four vertices.
+    check(name, 0x1e0, 0x3c108012, 0x26101074, 0x02002021)
+    check(name, 0x208, 0x0c031f3b, 0xafa20014, 0x24020003, 0xae000000)
+    check('EGSDisplayBuildPoly4F', 0x2c, 0xac820020, 0xac830018, 0x03e00008, 0xac85001c)
+    yield 0x80121074, 36, ('MAIN', name, 0x208, 'SfTextBackdropPoly')
+
+
 def player_storage(targets):
     """INIT fills resident buffers; no INIT text is imported into MAIN."""
     def check(bank, name, offset, *expected):
-        if struct.unpack_from(f'<{len(expected)}I', targets[bank, name], offset) != expected:
-            raise ValueError(f'Unexpected player storage witness: {name}+{offset:#x}')
+        check_storage_words(targets, bank, name, offset, *expected)
 
     # Three lists point at consecutive 144-byte hit records. Detector motion
     # follows the list at +368 and writes the vector at +88 in each record.
@@ -457,10 +503,9 @@ def add_storage(units, targets, folder, gp, sdk):
     result, copy = cd_result(units, targets)
     header, transfer = xa_header(units, targets)
     spans = {(camera, 4): witness, (result, 8): copy, (header, 64): transfer}
-    for addr, size, proof in player_storage(targets):
-        spans[addr, size] = proof
-    for addr, size, proof in sprite_storage(targets):
-        spans[addr, size] = proof
+    for evidence in (player_storage, sprite_storage, display_storage):
+        for addr, size, proof in evidence(targets):
+            spans[addr, size] = proof
     sdk_bindings = {}
     for name, addr, size, proof in sdk:
         if size is not None:
@@ -809,6 +854,8 @@ def state_sentinel(name, content, offset):
         return offset == site and word(site) == 0x3c028000 and word(store) == instruction
     if name == 'sub_80030FA4' and offset == 0x2d4:
         return word(offset) == 0x3c028000 and word(0x2e0) == 0x00821025 and word(0x2e4) == 0xaca200a8
+    if name == 'TextActivateAllWindows' and offset == 0x2c:
+        return word(offset) == 0x3c178000 and word(0x14c) == 0xae370028
     if name == 'ParticleSmokeFade' and offset == 0x3c:
         return struct.unpack_from('<III', content, offset) == (0x3c038000, 0x00431025, 0xae220000)
     if (name, offset) in (('ParticleFireFade', 0x54), ('ParticleNPCFireFade', 0x94)):
