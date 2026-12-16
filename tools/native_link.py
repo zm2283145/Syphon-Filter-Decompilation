@@ -610,8 +610,22 @@ def subway3_train_storage(targets):
     yield 0x80148ccc, 1, (bank, name, 0x228, 'sf_subway3_car_counts_80148CCC')
 
 
+def park2_normal_storage(targets):
+    # The ring wraps to slot zero. Its 16-byte stride does not establish a fourth coordinate.
+    name = 'Park2FireFlameSegment'
+    check_storage_words(targets, 'PARK2', name, 0x8b0, 0x3c028015, 0x8c42a3e8, 0, 0x24420001,
+                        0x3c018015, 0xac22a3e8, 0x28420048, 0x14400006, 0x02a01021, 0x3c018015, 0xac20a3e8)
+    check_storage_words(targets, 'PARK2', name, 0x3b0, 0x3c038015, 0x8c63a3e8, 0x8c42000c,
+                        0x3c058015, 0x8ca5a3fc, 0x8c42012c, 0x00031900, 0x3c018015, 0x00230821,
+                        0xac22a6a4, 0x3c028015, 0x2442b8c8, 0x00621821, 0x8ca20014, 0x8fa40034,
+                        0x8c420084, 0x00860018, 0xac620000, 0x8ca20014, 0, 0x8c420088, 0, 0xac620004,
+                        0x8ca20014, 0, 0x8c42008c, 0x000427c3, 0xac620008)
+    yield 0x8014b8c8, 12, ('PARK2', name, 0x3f4, 'sf_p2fs_normals_8014B8C8')
+
+
 def overlay_storage(targets, bounds):
-    for evidence in (overlay_target_storage, menu_storage, subway3_train_storage, flashlight_storage):
+    for evidence in (overlay_target_storage, menu_storage, subway3_train_storage, flashlight_storage,
+                     park2_normal_storage):
         for addr, size, proof in evidence(targets):
             bank = proof[0]
             if not bounds.get(bank) or not bounds[bank][0] <= addr <= bounds[bank][1] - size:

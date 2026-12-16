@@ -1032,6 +1032,11 @@ CHOPPER, SUBWAY and SUBWAY3 pass fixed bank-local pointers to
 `EGSDisplayFlashlightInit`. MAIN writes all eight words, including
 the last in the return delay slot.
 
+`Park2FireFlameSegment` resets its ring index to zero at 72 and stores
+three coordinates at offsets 0, 4 and 8. Only those 12 bytes at
+`0x8014B8C8` are required for the base relocation, not the padding or
+the full ring.
+
 `GameCameraScrimInit` builds thirteen eight-byte rectangles in resident
 storage. `NPCInitTerrainGenerator` uses the same GP-relative halfword
 that `NPCInit` resets at `0x801169BA`; the two bytes before it are not
