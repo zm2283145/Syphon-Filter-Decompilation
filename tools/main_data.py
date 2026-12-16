@@ -106,6 +106,9 @@ def load_main_data(config, root=ROOT, image=None):
         start = _int(section['address'])
         if not start <= address < address + size <= start + _int(section['size']):
             raise ValueError('Data object lies outside its section')
+    for row in spec.get('text_data', []):
+        if 'presumed_padding' in row:
+            check_presumed_padding(row)
     # Inline slots already passed noncode_ranges; never infer a new extent from a source.
     for row in spec.get('text_data', []):
         if 'source_path' in row:
@@ -142,6 +145,26 @@ def load_main_data(config, root=ROOT, image=None):
                 raise ValueError('Original main data fingerprint mismatch: ' + row['name'])
     return spec
 
+def check_presumed_padding(row):
+    """A text_data slot the owner chose to count as zero padding rather than data.
+
+    This is an accounting assumption, not proof of original alignment. The slot stays a
+    non-code range in .text and is still authenticated against retail, but it must be all
+    zero, has no source and leaves the Data denominator; reports show it separately.
+    """
+    reason = row['presumed_padding']
+    size = _int(row['size'])
+    if (not isinstance(reason, str) or not reason.strip() or 'source_path' in row
+            or size <= 0 or row['sha256'] != hashlib.sha256(bytes(size)).hexdigest()):
+        raise ValueError('Presumed padding must be a reasoned all-zero slot without source')
+
+
+def presumed_padding(spec):
+    """Text slots excluded from Data as presumed zero padding: [(name, address, size)]."""
+    return [(row['name'], _int(row['address']), _int(row['size']))
+            for row in (spec or {}).get('text_data', []) if 'presumed_padding' in row]
+
+
 def data_units(spec):
     """Partition every tracked section exactly once; one unit per data source file."""
     units = []
@@ -177,6 +200,8 @@ def data_units(spec):
         if cursor < end:
             units.append(gap(cursor, end))
     for row in spec.get('text_data', []):
+        if 'presumed_padding' in row:
+            continue
         address = _int(row['address'])
         source = row.get('source_path')
         unit = dict(name=f'main_data/text_data/{address:08X}', section='.data', kind='data',

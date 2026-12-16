@@ -123,6 +123,35 @@ def test_writable_text_words_transfer_bytes_to_unmatched_data(fixture):
         load_main_data(config, root, image)
 
 
+def test_presumed_padding_leaves_data_total_but_stays_authenticated(fixture):
+    from embedded_assets import core_code_size
+
+    root, config, _, image = fixture
+    config.update(text_size=64)
+    word = dict(size=4, sha256=sha(bytes(4)), evidence='fixture gap')
+    reason = 'owner counts these zero bytes as padding; not proven alignment'
+    config['text_data'] = [dict(word, name='gap', address='0x80010020', presumed_padding=reason),
+                           dict(word, name='state', address='0x80010024')]
+    spec = load_main_data(config, root, image)
+    units = data_units(spec)
+    assert 'main_data/text_data/80010020' not in {u['name'] for u in units}
+    assert check_data_report(data_report(units), spec)[:2] == (36, 0)
+    assert core_code_size(config) == 56
+    base = dict(word, name='gap', address='0x80010020', presumed_padding=reason)
+    for change in [dict(presumed_padding=' '), dict(source_path='src/data/table.c'),
+                   dict(sha256=sha(b'\1' + bytes(3)))]:
+        config['text_data'][0] = {**base, **change}
+        with pytest.raises(ValueError, match='Presumed padding'):
+            load_main_data(config, root)
+    config['text_data'][0] = base
+    altered = image[:0x820] + b'\1' + image[0x821:]
+    config['original_executable_sha256'] = sha(altered)
+    spec_path = root / 'config/main_data.json'
+    spec_path.write_text(json.dumps(dict(json.loads(spec_path.read_text()), original_executable_sha256=sha(altered))))
+    with pytest.raises(ValueError, match='fingerprint'):
+        load_main_data(config, root, altered)
+
+
 def test_inline_data_needs_its_own_compiled_placement(fixture):
     root, config, _, image = fixture
     (root / 'src/data/counter.c').write_text('int counter = 0;\n')

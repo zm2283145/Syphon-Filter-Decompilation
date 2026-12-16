@@ -16,13 +16,17 @@ US 1.0 matches **203,660 / 203,660 supported overlay Code bytes (100%)**:
 191,372 game bytes and 12,288 linked MOVIE SDK bytes. `overlay_sdk` is a
 subset, not additional credit. All 54,464 supported overlay Data bytes match.
 Across MAIN and supported overlays, the [US aggregate](https://bytematch.dev/zm2283145/SyphonFilter-xport/SCUS_942.40_MAIN?category=)
-matches **1,012,416 / 1,021,384 Code bytes (99.12%)** and **153,656 / 153,668 Data bytes (99.99%)**.
+matches **1,012,416 / 1,021,384 Code bytes (99.12%)** and **153,656 / 153,656 Data bytes (100%)**.
 See [overlay scope inventory and limits](docs/OVERLAY_SCOPES.md).
 The primary US entry also tracks `main_data` (the executable's initialized
-.rdata/.data/.sdata plus 132 bytes inside .text, **99,192 / 99,204 bytes**
-rebuilt exactly from `src/data/` C; the 12 unmatched bytes are opaque zero
-storage at `0x800D2BE4`) and `sdk` (main-core code from linked Sony PsyQ libraries,
-`0x800E3D80`-`0x801028A4`, also counted in `core`). See [ByteMatch](docs/BYTEMATCH.md).
+.rdata/.data/.sdata plus 120 bytes inside .text, **99,192 / 99,192 bytes**
+rebuilt exactly from `src/data/` C) and `sdk` (main-core code from linked Sony PsyQ libraries,
+`0x800E3D80`-`0x801028A4`, also counted in `core`). Twelve zero bytes at
+`0x800D2BE4` are counted as presumed padding by owner decision, so they are
+outside the Data total and earn no credit. This is an accounting assumption,
+not proof of alignment. Counting them as unmatched Data instead gives
+99,192 / 99,204 MAIN and 153,656 / 153,668 aggregate Data bytes.
+See [ByteMatch](docs/BYTEMATCH.md).
 See [matching build](docs/MATCHING.md) and [tracker setup](docs/BYTEMATCH.md).
 Eight retail build entries share this code under the same ByteMatch project.
 Each has independent fingerprints, regional linker bindings and a CI report.

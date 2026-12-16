@@ -168,17 +168,34 @@ delay slot ending `EGSDisplayPointColor` and the start of
 `EGSDisplayFindHMDBoneNormalFacing`. Two display routines pass only the start
 address to `GsSetFlatLight(2, ...)`. That routine reads 15 bytes, so the first
 16 bytes are tracked as `SfFlatLightOff`, a zero `GsF_LIGHT` built from
-`src/data/flat_light.c`. The remaining 12 bytes are tracked as
-`SfOpaqueZero_800D2BE4`, a target-only slot that earns no credit. The split
-is a modeling decision. It does not show that the original had two separate
-allocations. The same 28-byte extent appears in the US, JP, PAL and prototype
-builds while its alignment changes, so it is not alignment padding.
+`src/data/flat_light.c`. With its zero direction, the US `GsSetFlatLight`
+returns -1 before updating light 2, so the call does not turn the light
+off. The remaining 12 bytes are tracked as
+`SfPresumedPadding_800D2BE4` and counted as presumed padding (see below). The
+split is a modeling decision. It does not show that the original had two
+separate allocations. The same 28-byte extent appears in the US, JP, PAL and
+prototype builds while its alignment changes, so ordinary alignment does not
+explain it.
 
 Each of these 14 `text_data` slots retains its own report unit. A `source_path`
 opts the slot into the regular MAIN data compiler and linker. The label must
 match the slot's address, extent and fingerprint. In particular, the packed
 strings occupy 60 bytes, not the assembler's padded 64. A slot without a
 source remains target-only. Neither references nor alignment earn credit.
+
+### Presumed zero padding inside .text (user decision 2026-12-15)
+
+The owner chose to count the 12 zero bytes at `0x800D2BE4–0x800D2BEF` as
+padding "since its all zero". This is an accounting assumption. No evidence
+shows original alignment, allocation or that the bytes are unused. The
+`text_data` row carries `"presumed_padding": "<reason>"`. `tools/main_data.py`
+(`check_presumed_padding`) requires a non-empty reason, no `source_path` and a
+fingerprint equal to the SHA-256 of that many zero bytes. The slot remains a
+non-code range at its original address. It is still checked against retail
+with the other `text_data` slots, but it has no Data unit, so it is outside
+the Data total and earns no credit. With these bytes counted as unmatched
+Data instead, MAIN Data would be 99,192 / 99,204 and the US aggregate
+153,656 / 153,668. To reverse the decision, remove the field.
 
 ## Overlay switch tables
 
@@ -198,7 +215,7 @@ table is the eleven-entry MENU switch at `0x8013DDCC` in `D_MENU_8013DD90`.
 * `main_data` - the retail executable's initialized data: `.rdata`
   `0x80010000`-`0x8001457C` (17,788 bytes: strings, switch tables, constants),
   `.data` `0x801028A4`-`0x80115C68` (78,788 bytes) and `.sdata`
-  `0x80115C68`-`0x80116628` (2,496 bytes), 99,072 section bytes, plus the 104 text-section bytes above. Boundaries come
+  `0x80115C68`-`0x80116628` (2,496 bytes), 99,072 section bytes, plus 120 tracked text-section bytes above. Boundaries come
   from the core code end, the startup `gp` and the range `__SN_ENTRY_POINT`
   clears, cross-checked against the prototype map's section table. `.sbss`/`.bss`
   (zero-filled) and the overlay/asset-hog area after `0x8013D630` are listed as
@@ -207,8 +224,8 @@ table is the eleven-entry MENU switch at `0x8013DDCC` in `D_MENU_8013DD90`.
   PS1 compiler/assembler and linked at its original address with original symbol
   bindings, reproduces its fingerprinted bytes (`tools/main_data.py`); the
   ledger records each compiled object and CI recompiles it ROM-free.
-  `src/data/` now rebuilds 99,192 of 99,204 bytes, including the inline slots.
-  The 12 opaque zero bytes at `0x800D2BE4` are target-only and uncredited.
+  `src/data/` now rebuilds all 99,192 Data bytes, including the inline slots.
+  The 12 presumed-padding bytes at `0x800D2BE4` are outside this total.
   Named constant tables (EGS math,
   physics boxes, LIBGTE/LIBSPU tables) have typed sources; the rest is
   transcribed per object as 32-bit word arrays whose pointers name their
