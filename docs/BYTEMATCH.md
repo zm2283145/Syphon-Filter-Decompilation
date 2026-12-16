@@ -1000,6 +1000,11 @@ eight-byte records. `GTELOSFinish` writes the last word of an 80-byte hit
 before testing whether the index is below 19, so the hit pool also needs
 twenty entries. `LOSSortHits` confirms the 80-byte stride.
 
+`EGSDisplayLOSSectorPolys` increments two counters at offsets `0x108` and
+`0x10c` of the existing `EGSDisplaySectorOnScreen` assembly object. The
+loads and stores relocate against that owner. The eight bytes after its
+return delay slot are not credited a second time as initialized data.
+
 For a relocated base the linker follows straight-line integer instructions
 to actual loads and stores. Only the accessed fields count as storage. The
 scan stops at a control transfer, unknown instruction or base overwrite.

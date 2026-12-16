@@ -958,26 +958,45 @@ def assemble_data(units, folder):
                     unit.padding = unit.size - size
 
 
+def sector_counter_refs(source):
+    # The two writable words follow the return delay slot inside the existing
+    # assembly provider. Pair each LUI with its own load or store.
+    for offset in (0x108, 0x10c):
+        expr = f'EGSDisplaySectorOnScreen+{offset}'
+        for op, reg in (('lw', '$t0'), ('sw', '$at')):
+            pair = f'lui\t{reg}, 0x800d\n\t{op}\t$t0, {0x6b04 + offset}({reg})'
+            if source.count(pair) != 1:
+                raise ValueError('Unexpected sector counter reference: ' + expr)
+            source = source.replace(pair, f'lui\t{reg}, %hi({expr})\n\t{op}\t$t0, %lo({expr})({reg})')
+    return source
+
+
 def symbolic_assembly(units, folder):
     """Relocate reviewed assembly operands against their native data owners."""
     light = ('SfFlatLightOff', 'lui\t$a1, 0x800d', 'addiu\t$a1, $a1, 11220', 1)
     pairs = {
-        'GTEMath_VectorNormal': ('SQRT+420', 'lui\t$at, 0x8011', 'lh\t$t5, -164($at)', 1),
-        'EGSRotMatYXZ': ('rcossin_tbl', 'lui\t$at, 0x8011', 'lw\t$t9, 1016($at)', 6),
-        'EGSDisplayFindHMDBoneNormalFacing': light,
-        'EGSDisplayFindAnimBoneVertexNearAndFacing': light,
-        'LOSSetupGTE': ('GsWSMATRIX', 'lui\t$fp, 0x8013', 'addiu\t$fp, $fp, 3288', 1),
+        'GTEMath_VectorNormal': [('SQRT+420', 'lui\t$at, 0x8011', 'lh\t$t5, -164($at)', 1)],
+        'EGSRotMatYXZ': [('rcossin_tbl', 'lui\t$at, 0x8011', 'lw\t$t9, 1016($at)', 6)],
+        'EGSDisplayFindHMDBoneNormalFacing': [light],
+        'EGSDisplayFindAnimBoneVertexNearAndFacing': [light],
+        'LOSSetupGTE': [('GsWSMATRIX', 'lui\t$fp, 0x8013', 'addiu\t$fp, $fp, 3288', 1)],
+        'EGSDisplayLOSSectorPolys': [
+            ('losSectorHitCount', 'lui\t$t8, 0x8011', 'addiu\t$t8, $t8, 27192', 1),
+            ('losSectorHitArray', 'lui\t$t7, 0x8013', 'addiu\t$t7, $t7, -1016', 1),
+        ],
     }
     for key, u in enumerate(units):
         if u.name not in pairs or not u.row.get('asm_source'):
             continue
-        expr, hi, low, count = pairs[u.name]
         source = (matching.ROOT / matching.asm_source_path(u.row)).read_text()
-        if source.count(hi) != count or source.count(low) != count:
-            raise ValueError('Unexpected assembly reference layout: ' + u.name)
-        source = source.replace(hi, hi.rsplit(',', 1)[0] + f', %hi({expr})')
-        suffix = '($at)' if low.endswith('($at)') else ''
-        source = source.replace(low, low.rsplit(',', 1)[0] + f', %lo({expr})' + suffix)
+        if u.name == 'EGSDisplayLOSSectorPolys':
+            source = sector_counter_refs(source)
+        for expr, hi, low, count in pairs[u.name]:
+            if source.count(hi) != count or source.count(low) != count:
+                raise ValueError('Unexpected assembly reference layout: ' + u.name)
+            source = source.replace(hi, hi.rsplit(',', 1)[0] + f', %hi({expr})')
+            suffix = '($at)' if low.endswith('($at)') else ''
+            source = source.replace(low, low.rsplit(',', 1)[0] + f', %lo({expr})' + suffix)
         u.path = folder / f'{key}.o'
         subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', u.path],
                        input=(source.rstrip('\n') + '\n').encode(), check=True)

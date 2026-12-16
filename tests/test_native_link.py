@@ -438,6 +438,15 @@ def test_midi_bias_requires_register_index_and_correct_dispatch_case():
     assert not joint.midi_index(text, 0xb54, -16)
 
 
+def test_sector_counter_store_must_match_its_load():
+    source = (matching.ROOT / 'src/asm/egs_display_los_sector_polys.s').read_text()
+    result = joint.sector_counter_refs(source)
+    for offset in (264, 268):
+        assert result.count(f'%lo(EGSDisplaySectorOnScreen+{offset})') == 2
+    with pytest.raises(ValueError, match='sector counter'):
+        joint.sector_counter_refs(source.replace('27664($at)', '27660($at)'))
+
+
 def test_symbolic_memory_requires_whole_fields_and_leaves_arithmetic_alone():
     source = 'sb $0,-2146381788\nlw $2,-2146381788\nli $3,-2146381788\n'
     result, refs = joint.symbolic_memory(source, [(0x8010d024, 0x8010d025)])
