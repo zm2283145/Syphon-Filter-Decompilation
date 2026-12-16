@@ -22146,6 +22146,59 @@
     "manifest": "regional/proofs/SCES_019.12_MAIN/round14-000.json",
     "sha256": "360d1f944b28d65f612a2ac471edc633c45e21f47328dc19e95bdabd8614cfe5"
    }
+  },
+  {
+   "name": "EGSFrameUpdateNode",
+   "source_path": "src/main/egsframe.c",
+   "us_address": "0x800DB9C0",
+   "address": "0x800dc140",
+   "size": 32,
+   "target_sha256": "7d44293a057989f722efa0a8133efd68a38d597d921d21d4cf92ab6333a2ca7a",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round15-000.json",
+    "sha256": "bfd5b4df8b4f34117ced6b4f61c208f8499ebe34e61754a59d5c19c5640633dd"
+   }
+  },
+  {
+   "name": "EGSGeometry_VectorToRotationMatrix",
+   "source_path": "src/main/egsgeom.c",
+   "us_address": "0x800E1244",
+   "address": "0x800e19c4",
+   "size": 76,
+   "target_sha256": "8c95118c8af056c7ef0bffa8ace5f4288d8ef3356bc9e010f2764035ca1d980a",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round15-000.json",
+    "sha256": "76c61bc009a79d000414ccf1f014ce6e6b3e9e5d2f6cf94366f1ee2bc9839240"
+   }
+  },
+  {
+   "name": "EGSFrameRotationMatrixOrthonormalize",
+   "source_path": "src/main/egsframe.c",
+   "us_address": "0x800DC678",
+   "address": "0x800dcdf8",
+   "size": 104,
+   "target_sha256": "cf5a32c2182f0b4da7b7d00c04b4826f6e5421b25b1bbe03745812046f3e0fb2",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round15-000.json",
+    "sha256": "4d1c52ea159d040f13d4322fe334e4e955ca4bb85162ad7bb75ebbd68aacfd82"
+   }
+  },
+  {
+   "name": "iEGSFrameUpdateHierarchyAbove",
+   "source_path": "src/main/egsmath.c",
+   "us_address": "0x800DB41C",
+   "address": "0x800dbb9c",
+   "size": 316,
+   "target_sha256": "2ed51a68fdcfcc39f1764144b45fb7dd701e81ca88f59a631f69a99846fa9f96",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round16-000.json",
+    "sha256": "ea22cd0e0374ddc20ce44abd259ce273492292594f6ae03888a46d0d0fe37133"
+   }
   }
  ],
  "external_functions": [
@@ -23980,6 +24033,10 @@
   {
    "name": "EGSGeometry_VectorToRotationMatrix",
    "address": "0x800e19c4"
+  },
+  {
+   "name": "iEGSFrameUpdateHierarchyAbove",
+   "address": "0x800dbb9c"
   }
  ],
  "global_symbols": [
@@ -29004,8 +29061,8 @@
    "access_width": 4
   }
  ],
- "verified_functions": 1237,
- "verified_bytes": 443152,
+ "verified_functions": 1241,
+ "verified_bytes": 443680,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -29200,6 +29257,34 @@
     {
      "path": "regional/proofs/SCES_019.12_MAIN/round14-000.json",
      "sha256": "ab5f502a876c748c7405801e69bd5a5263354898a69245c41a209c9f405b6f60"
+    }
+   ]
+  },
+  {
+   "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
+   "round": "round15",
+   "functions": 3,
+   "regional_verification_bytes": 212,
+   "unique_C_bytes": 0,
+   "first_compiler_receipt_sha256": "0164034e934faa99a76152ea47250636063dec102a95247ab3016f102d03c31b",
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.12_MAIN/round15-000.json",
+     "sha256": "142085527c3cf29b81a437e4002e4aad017568b7e41c9ec481c5d4a94b766d40"
+    }
+   ]
+  },
+  {
+   "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
+   "round": "round16",
+   "functions": 1,
+   "regional_verification_bytes": 316,
+   "unique_C_bytes": 0,
+   "first_compiler_receipt_sha256": "deba3cb4589270e61363647a44323c5d5af97bbd1d99dede444c89eba5929df9",
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.12_MAIN/round16-000.json",
+     "sha256": "986b18c270013dc173d0b9a1aa082d48c4715a1b50af3c5c4dbebb9786556f81"
     }
    ]
   }
