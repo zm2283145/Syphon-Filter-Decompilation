@@ -1042,6 +1042,14 @@ eight and use a 60-byte stride. Only the individual status bytes are
 needed for their base label. `SaveBuildMemoryCardBlock` writes eight
 successive bytes at `0x801217C3`; the loop does not cover `0x801217CB`.
 
+`TitleSetupCardScreen` builds a 36-byte polygon at `0x8014B064`.
+The builder writes offsets 4 through 32 and `EGSDisplayAddPoly` sets
+the first word. The highlight view starts eight bytes into this polygon.
+`ShadowInit` clears just one word in each of 24 polygon slots and fills
+the 16 by 32 halfword texture uploaded by `ShadowProcess`.
+`EGSDisplaySortFade` initializes two 16-byte tiles and two 12-byte
+draw modes and updates both packet tags in the ordering table.
+
 `GameCameraScrimInit` builds thirteen eight-byte rectangles in resident
 storage. `NPCInitTerrainGenerator` uses the same GP-relative halfword
 that `NPCInit` resets at `0x801169BA`; the two bytes before it are not

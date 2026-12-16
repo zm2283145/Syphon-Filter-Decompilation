@@ -635,9 +635,24 @@ def park2_normal_storage(targets):
     yield 0x8014b8c8, 12, ('PARK2', name, 0x3f4, 'sf_p2fs_normals_8014B8C8')
 
 
+def title_poly_storage(targets):
+    name = 'TitleSetupCardScreen'
+    check_storage_words(targets, 'TITLE', name, 0xb0, 0x3c108015, 0x2610b064, 0x02002021,
+                        0x3c0500b4, 0x34a56450, 0x00003021, 0x00003821, 0xafa00010,
+                        0x0c031f3b, 0xafa00014, 0x3c048011, 0x8c846964, 0x3c028015, 0x9042b073,
+                        0x24030001, 0x3c018015, 0xac23b068, 0x34420002, 0x3c018015, 0xa022b073,
+                        0x0c031eec, 0x02002821)
+    check_storage_words(targets, 'MAIN', 'EGSDisplayBuildPoly4F', 0, 0x3c020500, 0xac820008,
+                        0x3c022800, 0x00a22825, 0xac800004, 0xac85000c, 0xac860010, 0xac870014,
+                        0x8fa30010, 0x8fa50014, 0x24020004, 0xac820020, 0xac830018, 0x03e00008, 0xac85001c)
+    check_storage_words(targets, 'MAIN', 'EGSDisplayAddPoly', 0x14, 0x1c400005, 0x00a08021,
+                        0x0c037978, 0x24840098, 0x08031ef8, 0xae020000, 0xae000000)
+    yield 0x8014b064, 36, ('TITLE', name, 0xd0, 'sf_title_poly_8014B064')
+
+
 def overlay_storage(targets, bounds):
     for evidence in (overlay_target_storage, menu_storage, train_storage, flashlight_storage,
-                     park2_normal_storage):
+                     park2_normal_storage, title_poly_storage):
         for addr, size, proof in evidence(targets):
             bank = proof[0]
             if not bounds.get(bank) or not bounds[bank][0] <= addr <= bounds[bank][1] - size:
@@ -900,6 +915,45 @@ def polygon_storage(targets):
     yield 0x80130d38, 13 * 32, ('MAIN', name, 0x34, 'mPMI')
 
 
+def shadow_storage(targets):
+    name = 'ShadowInit'
+    check_storage_words(targets, 'MAIN', name, 8, 0x00008821, 0x00001821)
+    check_storage_words(targets, 'MAIN', name, 0x28, 0x24100003, 0x24620090, 0x3c018013,
+                        0x00220821, 0xac20b8a8, 0x2610ffff, 0x0601fffb, 0x2442ffd0,
+                        0x26310001, 0x2a220006, 0x1440fff5, 0x246300c0, 0x00008821, 0x24121000,
+                        0x3c148014, 0x2694c190, 0x00008021, 0x02809821)
+    check_storage_words(targets, 'MAIN', name, 0x254, 0xa6620000, 0x26100001, 0x2a020010,
+                        0x1440ff83, 0x26730002, 0x26310001, 0x2a220020, 0x1440ff7d, 0x26940020)
+    check_storage_words(targets, 'MAIN', 'ShadowProcess', 4, 0x27a40010, 0x3c058014, 0x24a5c190,
+                        0x24020300, 0xa7a20010, 0x240200a0, 0xa7a20012, 0x24020010, 0xa7a20014, 0x24020020)
+    check_storage_words(targets, 'MAIN', 'ShadowProcess', 0x40, 0x0c0394ab, 0xa7a20016)
+    for index in range(6 * 4):
+        yield 0x8012b8a8 + index * 48, 4, ('MAIN', name, 0x38, 'mShadowPool')
+    yield 0x8013c190, 32 * 16 * 2, ('MAIN', name, 0x254, 'mShadowTexture')
+
+
+def fade_storage(targets):
+    name = 'EGSDisplaySortFade'
+    check_storage_words(targets, 'MAIN', name, 0x64, 0x24040001, 0x00008821, 0x00009021,
+                        0xa3800885, 0xa7930872, 0x24050002, 0x00003021, 0x00003821, 0x3c108012,
+                        0x261023e8, 0x02508021, 0x2652000c, 0x00114100, 0x26310001, 0x3c028012,
+                        0x244223c8, 0x01024021, 0x24020003, 0xa1020003, 0x24020060, 0xa1020007,
+                        0x91030007, 0x2402ff30, 0xa5020008, 0x2402ff78, 0xa502000a, 0x240201a0,
+                        0xa502000c, 0x24020110, 0xa502000e, 0x34630002, 0x0c039fc5, 0xa1030007,
+                        0x02002021, 0x00002821, 0x24060001, 0x3047ffff, 0x0c0397b5, 0xafa00010,
+                        0x2a220002, 0x1440ffdc, 0x24040001)
+    check_storage_words(targets, 'MAIN', 'SetDrawMode', 8, 0x00808021, 0x00a02021, 0x24020002,
+                        0x00c02821, 0xafb10014, 0x8fb10030, 0x30e6ffff, 0xafbf0018, 0x0c0398e4,
+                        0xa2020003, 0xae020004, 0x0c03993f, 0x02202021, 0xae020008)
+    # Both packet tags are read and rewritten when spliced into the ordering table.
+    check_storage_words(targets, 'MAIN', name, 0x1c8, 0x8e830000, 0x3c05ff00, 0xa2820004,
+                        0xa2820005, 0xa2820006, 0x8ea20000, 0x00651824, 0x00441024, 0x00621825,
+                        0xae830000, 0x8ea20000, 0x02841824, 0x00451024, 0x00431025, 0xaea20000,
+                        0x8ec30000, 0x00441024, 0x00651824, 0x00621825, 0xaec30000)
+    yield 0x801223c8, 2 * 16, ('MAIN', name, 0xac, 'SfFadeTiles')
+    yield 0x801223e8, 2 * 12, ('MAIN', name, 0xf8, 'SfFadeModes')
+
+
 def controller_storage(targets):
     name = 'EGSDeviceControllerGetStatus'
     check_storage_words(targets, 'MAIN', name, 4, 0x2c820008, 0x14400009, 0xafbf0010)
@@ -1142,7 +1196,7 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
                      polygon_storage, file_animation_storage, indexed_fields, hip_motion_storage,
                      collision_box_storage, fake_face_storage, collision_parameters, stream_request_storage,
                      los_hit_storage, list_storage, target_storage, scrim_rectangles, interface_storage,
-                     strip_storage, controller_storage, save_header_storage):
+                     strip_storage, controller_storage, save_header_storage, shadow_storage, fade_storage):
         for addr, size, proof in evidence(targets):
             spans[addr, size] = proof
     sdk_bindings = {}
