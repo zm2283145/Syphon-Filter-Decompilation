@@ -35,10 +35,10 @@ def test_assets_reduce_the_denominator_and_must_stay_inside_scope():
 def test_retail_pchan_and_inline_data_are_excluded_from_core_coverage():
     config = matching.load_config(ROOT / 'config/ps1_matching.json')
     assert embedded_asset_ranges(config) == [(0x800982FC, 0x800BEB64)]
-    assert core_code_size(config) == 975656 - 157800 - 12 - 8 - 84 == 817752
+    assert core_code_size(config) == 975656 - 157800 - 12 - 8 - 16 - 12 - 84 == 817724
     slots = matching.coverage(config)
     spans = matching.function_spans(config)
-    assert sum(s['size'] for s in slots) == sum(s['size'] for s in spans) == 817752
+    assert sum(s['size'] for s in slots) == sum(s['size'] for s in spans) == 817724
     for item in slots + spans:
         for first, end in noncode_ranges(config):
             assert item['address'] + item['size'] <= first or item['address'] >= end

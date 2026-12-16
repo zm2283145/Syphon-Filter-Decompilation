@@ -123,7 +123,7 @@ EGSDisplayFindHMDBoneNormalFacing:
 	sw	$v0, 12($a2)
 .LEGSDisplayFindHMDBoneNormalFacing_C5E8:
 	addu	$s0, $v0, $zero
-	lui	$a1, 0x800d		# a1 = 0x800D2BD4: the 28-byte light record kept in .text just before this routine
+	lui	$a1, 0x800d		# a1 = 0x800D2BD4: SfFlatLightOff, the zero GsF_LIGHT kept in .text before this routine
 	addiu	$a1, $a1, 11220
 	jal	GsSetFlatLight
 	addiu	$a0, $zero, 2

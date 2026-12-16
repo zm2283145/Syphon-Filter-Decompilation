@@ -161,7 +161,7 @@ EGSDisplayFindAnimBoneVertexNearAndFacing:
 	addu	$v0, $t4, $zero
 .LEGSDisplayFindAnimBoneVertexNearAndFacing_C860:
 	addu	$s0, $v0, $zero
-	lui	$a1, 0x800d		# a1 = 0x800D2BD4: the 28-byte light record kept in .text before EGSDisplayFindHMDBoneNormalFacing
+	lui	$a1, 0x800d		# a1 = 0x800D2BD4: SfFlatLightOff, the zero GsF_LIGHT kept in .text before EGSDisplayFindHMDBoneNormalFacing
 	addiu	$a1, $a1, 11220
 	jal	GsSetFlatLight
 	addiu	$a0, $zero, 2

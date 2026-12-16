@@ -20891,6 +20891,21 @@
       "evidence": "SIPHON.MAP 0x800C289C, between EGSFrameUpdateHierarchy and EGSEmergencyBreak at the same offsets as retail. EGSEmergencyBreak reloads ra from this word at 0x800C77E8."
     },
     {
+      "name": "SfFlatLightOff",
+      "source_path": "src/data/flat_light.c",
+      "address": "0x800D2BD4",
+      "size": 16,
+      "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "evidence": "Modeling decision for the 28 zero bytes between EGSDisplayPointColor's jr ra/nop at 0x800D2BCC and EGSDisplayFindHMDBoneNormalFacing at 0x800D2BF0. EGSDisplayFindAnimBoneVertexNearAndFacing and EGSDisplayFindHMDBoneNormalFacing pass only this start address as a1 to GsSetFlatLight(2, ...). GsSetFlatLight at 0x800E95D4 reads words at +0, +4 and +8 and bytes at +12, +13 and +14, so these 16 bytes are a zero GsF_LIGHT (direction and colour zero). This does not prove the original allocation size."
+    },
+    {
+      "name": "SfOpaqueZero_800D2BE4",
+      "address": "0x800D2BE4",
+      "size": 12,
+      "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+      "evidence": "Remaining 12 zero bytes of the same 28-byte gap, kept as opaque target-only data. No observed code reads or references 0x800D2BE4 to 0x800D2BEF. The fixed 28-byte extent recurs in every US, JP, PAL and prototype build while its alignment varies, so it is not alignment padding. Whether it belongs to the light record, separate data or unused storage is unknown."
+    },
+    {
       "name": "gSortInfo",
       "source_path": "src/data/sort_info.c",
       "address": "0x800D304C",

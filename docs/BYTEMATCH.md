@@ -15,7 +15,7 @@ its published history is preserved.
 
 The `core` category of `SCUS_942.40_MAIN` covers the supplied retail executable's main core
 `.text`, from `0x8001457C` to `0x801028A4` exclusive (975,656 bytes), minus
-the embedded HOG archive and 104 bytes of inline data, leaving 817,752 code bytes. Unknown code ranges remain in this
+the embedded HOG archive and 132 bytes of inline data, leaving 817,724 code bytes. Unknown code ranges remain in this
 category's denominator. Startup before this core
 and main-executable data remain outside it. This is not whole-game completion.
 Boundary evidence and hashes are in `config/ps1_matching.json`.
@@ -163,7 +163,18 @@ flashlight and ambient setters write into this block. The inventory tracks
 all seven slots as MAIN Data. Overlay references require an exact
 slot name and extent, and call bindings exclude both Data and embedded assets.
 
-Each of these 12 `text_data` slots retains its own report unit. A `source_path`
+The 28 zero bytes at `0x800D2BD4–0x800D2BF0` sit between the return and
+delay slot ending `EGSDisplayPointColor` and the start of
+`EGSDisplayFindHMDBoneNormalFacing`. Two display routines pass only the start
+address to `GsSetFlatLight(2, ...)`. That routine reads 15 bytes, so the first
+16 bytes are tracked as `SfFlatLightOff`, a zero `GsF_LIGHT` built from
+`src/data/flat_light.c`. The remaining 12 bytes are tracked as
+`SfOpaqueZero_800D2BE4`, a target-only slot that earns no credit. The split
+is a modeling decision. It does not show that the original had two separate
+allocations. The same 28-byte extent appears in the US, JP, PAL and prototype
+builds while its alignment changes, so it is not alignment padding.
+
+Each of these 14 `text_data` slots retains its own report unit. A `source_path`
 opts the slot into the regular MAIN data compiler and linker. The label must
 match the slot's address, extent and fingerprint. In particular, the packed
 strings occupy 60 bytes, not the assembler's padded 64. A slot without a
@@ -196,7 +207,8 @@ table is the eleven-entry MENU switch at `0x8013DDCC` in `D_MENU_8013DD90`.
   PS1 compiler/assembler and linked at its original address with original symbol
   bindings, reproduces its fingerprinted bytes (`tools/main_data.py`); the
   ledger records each compiled object and CI recompiles it ROM-free.
-  `src/data/` now rebuilds all 99,176 bytes, including the inline slots.
+  `src/data/` now rebuilds 99,192 of 99,204 bytes, including the inline slots.
+  The 12 opaque zero bytes at `0x800D2BE4` are target-only and uncredited.
   Named constant tables (EGS math,
   physics boxes, LIBGTE/LIBSPU tables) have typed sources; the rest is
   transcribed per object as 32-bit word arrays whose pointers name their
