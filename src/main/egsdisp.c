@@ -1012,7 +1012,7 @@ void EGSDisplayHMDCache(uint8_t *hmd, int32_t add)
     int32_t i;
 
     if (cache == 0)
-        EGSDebugAssert(1, 0, SfEgsdispSourceFile, 2485);
+        EGSDebugAssert(1, 0, SfEgsdispSourceFile, SF_EGSDISP_HMD_CACHE_MISSING_LINE);
     for (i = 0; i < cache->count; i++) {
         uint8_t *owner = cache->entries[i].owner;
         if (owner != 0 && !ValidateHMD(*(uint16_t *)(owner + 20) & 0x3FF))
@@ -1036,7 +1036,7 @@ void EGSDisplayHMDCache(uint8_t *hmd, int32_t add)
             return;
         }
     }
-    EGSDebugAssert(1, 0, SfEgsdispSourceFile, 2518);
+    EGSDebugAssert(1, 0, SfEgsdispSourceFile, SF_EGSDISP_HMD_CACHE_NO_ENTRY_LINE);
 }
 
 /* EGSDisplayMalloc (SIPHON.MAP; SF1 form of the SF2 match): allocate the sort info ((gHMDVertTriplets + 4) * 36

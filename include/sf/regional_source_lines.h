@@ -22,4 +22,15 @@
 #define SF_SYSTEM_STATE_POP_LINE 1547
 #define SF_EGSDEV_CONTROLLER_READ_LINE 692
 #endif
+
+/* The Italian executable's EGSDisplayHMDCache asserts ten lines later in
+ * egsdisp.c than US 1.0 (2485->2495, 2518->2528); the routine is otherwise
+ * identical. The other regional releases have not been checked yet. */
+#if defined(SF_VERSION_PAL_I)
+#define SF_EGSDISP_HMD_CACHE_MISSING_LINE 2495
+#define SF_EGSDISP_HMD_CACHE_NO_ENTRY_LINE 2528
+#else
+#define SF_EGSDISP_HMD_CACHE_MISSING_LINE 2485
+#define SF_EGSDISP_HMD_CACHE_NO_ENTRY_LINE 2518
+#endif
 #endif
