@@ -13,6 +13,7 @@ REGISTRY = 'regional/versions.json'
 OUTPUT = 'regional/overlays/tracking.json'
 EVIDENCE = 'regional/overlays/evidence.json'
 MOVIE = 'regional/overlays/movie.json'
+SECTOR = 'regional/overlays/sector.json'
 BASELINE = 'retail-1.0'
 HASH = re.compile(r'[0-9a-f]{64}\Z')
 FILE = re.compile(r'BIN/[A-Z][A-Z0-9_]*\.OVL\Z')
@@ -318,6 +319,78 @@ def movie_evidence(root, files, versions):
     return proof, result
 
 
+def sector_evidence(root, files, versions, movie_scopes):
+    proof = read_json(root / SECTOR)
+    baseline = proof['baseline']
+    unit = read_json(root / 'config/overlay_matching/SCUS_942.40_MAIN/MOVIE.json')
+    fn = next(f for f in unit['functions'] if f['name'] == 'MovieSetStreamBufferNumSectors')
+    if (proof['schema_version'] != 1 or proof['compiler_cache_enabled'] is not False
+            or not re.fullmatch(r'[0-9a-f]{40}', proof['published_us_commit'])
+            or baseline['function'] != fn or fn['size'] != 16
+            or any(fn.get(k) for k in ('global_symbols', 'external_functions', 'rodata', 'forced_match'))
+            or baseline['file_sha256'] != files[BASELINE]['BIN/MOVIE.OVL']['sha256']
+            or any(baseline[k] != unit[k] for k in ('header', 'header_sha256'))
+            or sha((root / baseline['header']).read_bytes()) != baseline['header_sha256']
+            or proof['movie_context_sha256'] != sha((root / MOVIE).read_bytes())
+            or not HASH.fullmatch(baseline['normalized_sha256'])):
+        raise ValueError('Sector evidence differs from its canonical source or original MOVIE context')
+    from overlay_matching import _profile, source_body
+    for kind, symbol, folder in [('native', fn['name'], 'src/overlays'), ('guest', fn['guest_name'], 'src/xport')]:
+        if sha(source_body(root, fn[kind + '_source'], symbol, folder).encode()) != fn[kind + '_body_sha256']:
+            raise ValueError('Sector canonical source body changed')
+    registry = {v['build']: v for v in versions}
+    result = {}
+    for row in proof['counterparts']:
+        version = registry.get(row['build'])
+        if version is None or row['build'] in result:
+            raise ValueError('Duplicate or unknown sector image')
+        context = movie_scopes[row['build']]
+        following = context['following_context']
+        if (any(row[k] != context[k] for k in ('version', 'build', 'executable_sha256', 'core_sha256',
+                                              'startup_gp', 'file_sha256', 'file_size', 'load_address'))
+                or row['name'] != fn['name'] or row['bank'] != 'MOVIE' or row['size'] != 16
+                or row['address'] != following['address'] or row['target_sha256'] != following['sha256']
+                or row['file_offset'] != context['file_offset'] + 36
+                or int(row['address'], 16) != int(row['load_address'], 16) + row['file_offset']
+                or not 0 <= row['file_offset'] < row['file_offset'] + 16 <= row['file_size']
+                or row['normalized_sha256'] != baseline['normalized_sha256']
+                or row['original_effect_cases'] != 4 or row['progress_credit'] != 0
+                or row['closed_return_offset'] != 8 or row['complete_delay_slot'] is not True
+                or row['scope'] != 'only_this_closed_16_byte_MOVIE_function_not_whole_bank'
+                or any(type(row[k]) is not int or not 0 <= row[k] <= 16
+                       for k in ('aligned_equal_code_bytes', 'aligned_different_code_bytes'))
+                or row['aligned_equal_code_bytes'] + row['aligned_different_code_bytes'] != 16):
+            raise ValueError('Sector scope lost its independent image/entry/closed return')
+        expected = dict(context['caller'], genuine_jal=following['genuine_jal'])
+        if row['caller'] != expected or row['preceding_context'] != dict(
+                name=context['name'], address=context['address'], size=36,
+                target_sha256=context['target_sha256']):
+            raise ValueError('Sector lacks its actual complete named C caller and preceding root')
+        word = int(row['decoded_minimum_word_address'], 16)
+        if word % 4 or not 0x80010000 <= word <= 0x801ffffc:
+            raise ValueError('Sector decoded binding is not one aligned minimum RAM word')
+        if set(row['compiled']) != {'native', 'guest'}:
+            raise ValueError('Sector lacks both complete C variants')
+        for kind, compiled in row['compiled'].items():
+            if (compiled['exact'] is not True or compiled['compiled_size'] != 16
+                    or compiled['compiled_sha256'] != row['target_sha256']
+                    or compiled['body_sha256'] != fn[kind + '_body_sha256']
+                    or compiled['header_sha256'] != baseline['header_sha256']
+                    or compiled['profile'] != _profile(
+                        dict(version, preprocessor_defines=[version['preprocessor_define']]), fn)
+                    or compiled['header'] != baseline['header']
+                    or any(not HASH.fullmatch(compiled[k]) for k in (
+                        'linked_artifact_sha256', 'base_artifact_sha256',
+                        'preprocessed_sha256', 'linker_sha256'))
+                    or compiled['source'] != fn[kind + '_source']
+                    or compiled['symbol'] != (fn['name'] if kind == 'native' else fn['guest_name'])):
+                raise ValueError('Sector complete canonical native/guest C proof differs')
+        result[row['build']] = row
+    if set(result) != set(registry):
+        raise ValueError('Sector proof omits a regional image')
+    return proof, result
+
+
 def tracking(root=ROOT):
     root = Path(root)
     inventory = read_json(root / INVENTORY)
@@ -330,6 +403,9 @@ def tracking(root=ROOT):
     evidence, observations, scopes = load_evidence(root, files, regions)
     movie, movie_scopes = movie_evidence(root, files, regions)
     for build, proof in movie_scopes.items():
+        scopes[build].append(proof)
+    sector, sector_scopes = sector_evidence(root, files, regions, movie_scopes)
+    for build, proof in sector_scopes.items():
         scopes[build].append(proof)
     rows = []
     for version in regions:
@@ -364,13 +440,15 @@ def tracking(root=ROOT):
                                   verified_different_bytes=sum(p.get('aligned_different_code_bytes', 0) for p in proofs),
                                   remainder='unmapped_not_a_whole_bank_code_comparison'),
             data_differences=None, padding_differences=None,
-            exact_c_counterparts=[dict(name=proof['name'], size=proof['size'], evidence=MOVIE if proof['bank'] == 'MOVIE' else EVIDENCE,
+            exact_c_counterparts=[dict(name=proof['name'], size=proof['size'],
+                                       evidence=SECTOR if proof['name'] == sector['baseline']['function']['name']
+                                       else MOVIE if proof['bank'] == 'MOVIE' else EVIDENCE,
                                        status='native_and_guest_whole_C_exact_canonical_report_pending_publication') for proof in proofs],
             files=counterparts))
     return dict(
         schema_version=1,
         status='whole_file_differences_and_bounded_native_scopes_tracked_for_canonical_reports',
-        inputs={path: sha((root / path).read_bytes()) for path in (INVENTORY, REGISTRY, EVIDENCE, MOVIE)},
+        inputs={path: sha((root / path).read_bytes()) for path in (INVENTORY, REGISTRY, EVIDENCE, MOVIE, SECTOR)},
         baseline=BASELINE,
         us_file_alias_groups=[
             dict(path=path, size=row['size'], sha256=row['sha256'],
@@ -389,7 +467,12 @@ def tracking(root=ROOT):
                     us_reference_commit=movie['published_us_commit'],
                     regional_instances=[dict(build=r['build'], address=r['address'])
                                         for r in movie_scopes.values() if r['target_sha256'] == fingerprint])
-               for fingerprint in sorted({r['target_sha256'] for r in movie_scopes.values()})],
+               for fingerprint in sorted({r['target_sha256'] for r in movie_scopes.values()})]
+            + [dict(bank='MOVIE', name=sector['baseline']['function']['name'], size=16, sha256=fingerprint,
+                    us_reference_commit=sector['published_us_commit'],
+                    regional_instances=[dict(build=r['build'], address=r['address'])
+                                        for r in sector_scopes.values() if r['target_sha256'] == fingerprint])
+               for fingerprint in sorted({r['target_sha256'] for r in sector_scopes.values()})],
         independently_exact_counterpart_bytes=sum(p['size'] for proofs in scopes.values() for p in proofs),
         matched_code_bytes_added=sum(p['size'] for proofs in scopes.values() for p in proofs),
         matched_data_bytes_added=0, unique_reconstructed_bytes_added=0,

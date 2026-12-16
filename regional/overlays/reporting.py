@@ -7,7 +7,7 @@ sys.path[:0] = [str(ROOT / 'tools'), str(Path(__file__).resolve().parent)]
 from elf32 import function_bytes, write_text_elf
 from matching_cache import tool_fingerprints
 import overlay_matching as compiler
-from track import EVIDENCE, MOVIE, read_json, sha, tracking
+from track import EVIDENCE, MOVIE, SECTOR, read_json, sha, tracking
 
 
 def scope(version):
@@ -29,6 +29,11 @@ def scope(version):
     entries.append(dict(row=row_movie, bank='MOVIE', header=movie['baseline']['header'],
                         header_sha256=movie['baseline']['header_sha256'],
                         function=dict(movie['baseline']['function'], global_symbols=row_movie['global_symbols'])))
+    sector = read_json(ROOT / SECTOR)
+    row_sector = next(r for r in sector['counterparts'] if r['version'] == version['version'])
+    entries.append(dict(row=row_sector, bank='MOVIE', header=sector['baseline']['header'],
+                        header_sha256=sector['baseline']['header_sha256'],
+                        function=sector['baseline']['function']))
     return dict(region=region, row=row, baseline=evidence['baseline'], entries=entries)
 
 
@@ -43,7 +48,7 @@ def categories(spec):
 
 
 def evidence_fingerprints():
-    return {path: sha((ROOT / path).read_bytes()) for path in (EVIDENCE, MOVIE)}
+    return {path: sha((ROOT / path).read_bytes()) for path in (EVIDENCE, MOVIE, SECTOR)}
 
 
 def rebuild(version, build):

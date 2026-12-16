@@ -91,8 +91,21 @@ original entries are missing from the provisional inventories. The unchanged
 report span guard rejects their 148/192-byte provisional spans rather than
 silently treating them as 96-byte functions. Missing boundary entries require
 independent original evidence; matching code alone does not supply it.
-Canonical native/guest sector16 candidates also remain outside report credit
-until their scoped proof and final reporting gates are integrated.
+
+The sector follow-up adds `MovieSetStreamBufferNumSectors`16 in all six
+releases: **96 additional regional verification bytes, zero unique C**.
+`python regional/overlays/prove_movie_sector.py verify-originals` reproduces
+the full authenticated MOVIE route, actual complete `SysPlayMovie` caller,
+preceding36-byte root, exclusive return/delay slot, decoded minimum RAM word
+and four original store/return/neighbor cases per release. Both complete
+canonical native/guest C variants use the published header and ordinary
+regional defines, without private address substitutions.
+The actual per-build generator reports INIT444 plus MOVIE52: **496 supported
+overlay CodeB and five C functions per release**. Other MOVIE roots, SDK
+algorithms, Data, allocation capacity and the unmapped image remainder receive
+no new credit. The shared US acceptance scope and all previous core/overlay
+matches are retained. New report credit remains local until the sole
+integrator publishes the source-only leaf and refreshed reports.
 Large generated reports use compact JSON without dropping units or measures;
 the same source-only file limit still applies.
 Source-only batches go to the sole SF1 publisher for report freeze and main
