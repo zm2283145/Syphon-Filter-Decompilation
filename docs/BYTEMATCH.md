@@ -995,6 +995,11 @@ offsets 0 and 212 on the shared path. The separate eight CAS slots at
 `0x8012C860` have matching reset and search loops. Neither span includes
 the SDK storage between them.
 
+`GameCameraScrimInit` builds thirteen eight-byte rectangles in resident
+storage. `NPCInitTerrainGenerator` uses the same GP-relative halfword
+that `NPCInit` resets at `0x801169BA`; the two bytes before it are not
+required or claimed by this reference.
+
 `SetupAllLoaded` tests and sets bit 31 of the sound count at bank offset
 12. The linker checks the mask, branch and read-modify-write sequence
 before treating `0x80000000` as a flag rather than an address.

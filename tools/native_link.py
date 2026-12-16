@@ -411,6 +411,25 @@ def display_storage(targets):
     yield 0x8011c138, 36 * 24, ('MAIN', name, 0x864, 'SfTargetCursorPolys')
 
 
+def scrim_rectangles(targets):
+    name = 'GameCameraScrimInit'
+
+    def check(offset, *words):
+        check_storage_words(targets, 'INIT', name, offset, *words)
+
+    check(0x84, 0x3c028013, 0x2442f950, 0x00409021)
+    check(0xbc, 0xa6480000)
+    check(0x184, 0x02602021, 0x02402821, 0x26520008, 0x26730020, 0x87a60020, 0x87a70022, 0x0c039ff1)
+    check(0x1b0, 0x26100001, 0x2a020006, 0x1440fff2, 0x26310020)
+    check(0x1c8, 0x3c058013, 0x24a5f980, 0x24100007)
+    check(0x204, 0xa4a30000, 0x3c018013, 0xa422f982, 0x0c039ff1)
+    check(0x220, 0x24030038)
+    check(0x244, 0x3c018013, 0x00230821, 0xa422f950, 0x97a20022, 0x26100001,
+          0x3c018013, 0x00230821, 0xa425f954, 0x3c018013, 0x00230821, 0xa424f956,
+          0x3c018013, 0x00230821, 0xa422f952, 0x2a02000d, 0x1440ffec, 0x24630008)
+    yield 0x8012f950, 13 * 8, ('INIT', name, 0x24c, 'sf_iscrim_rects_8012F950')
+
+
 def target_storage(targets):
     # INIT passes the resident record instead of taking the allocation branch.
     caller = 'InitConfigureSwitchObject'
@@ -890,7 +909,7 @@ def add_storage(units, targets, folder, gp, sdk):
     for evidence in (player_storage, sprite_storage, display_storage, request_storage, message_storage,
                      polygon_storage, file_animation_storage, indexed_fields, hip_motion_storage,
                      collision_box_storage, fake_face_storage, collision_parameters, stream_request_storage,
-                     los_hit_storage, list_storage, target_storage):
+                     los_hit_storage, list_storage, target_storage, scrim_rectangles):
         for addr, size, proof in evidence(targets):
             spans[addr, size] = proof
     sdk_bindings = {}
@@ -1073,6 +1092,17 @@ def symbolic_memory(source, owners):
     return DIRECT_MEMORY.sub(replace, source), refs
 
 
+def terrain_counter(source, bindings):
+    # NPCInit resets this halfword directly. The generator uses the upper
+    # half of a four-byte view whose lower half has no storage witness.
+    field = 'SfHalf_801169BA'
+    view = 'sf_npc_initialized_view'
+    if (bindings[field] != bindings[view] + 2 or source.count(f'.extern\t{view}, 4') != 1
+            or source.count(f'lhu\t$3,{view}+2') != 1 or source.count(f'sh\t$3,{view}+2') != 1):
+        raise ValueError('Unexpected terrain counter view')
+    return source.replace(f'.extern\t{view}, 4', f'.extern\t{field}, 2').replace(f'{view}+2', field)
+
+
 def reassemble_memory(units, folder, config):
     # Collect witnesses before this pass so a new alias cannot prove its own storage.
     owners = [(u.start, u.start + u.size) for u in units if not u.code and u.bank == 'MAIN']
@@ -1081,7 +1111,9 @@ def reassemble_memory(units, folder, config):
                 or unit.row.get('rodata') or unit.row.get('rodata_slots')):
             continue
         source, refs = symbolic_memory(unit.path.with_suffix('.s').read_text(), owners)
-        if not refs:
+        if unit.name == 'NPCInitTerrainGenerator':
+            source = terrain_counter(source, unit.bindings)
+        elif not refs:
             continue
         unit.path = folder / f'{k}.o'
         unit.bindings = {**unit.bindings, **refs}

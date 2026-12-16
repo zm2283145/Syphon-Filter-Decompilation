@@ -474,6 +474,16 @@ def test_midi_bias_requires_register_index_and_correct_dispatch_case():
     assert not joint.midi_index(text, 0xb54, -16)
 
 
+def test_terrain_counter_relocation_requires_the_same_halfword():
+    source = '.extern\tsf_npc_initialized_view, 4\nlhu\t$3,sf_npc_initialized_view+2\nsh\t$3,sf_npc_initialized_view+2\n'
+    bindings = {'sf_npc_initialized_view': 0x801169b8, 'SfHalf_801169BA': 0x801169ba}
+    assert joint.terrain_counter(source, bindings) == (
+        '.extern\tSfHalf_801169BA, 2\nlhu\t$3,SfHalf_801169BA\nsh\t$3,SfHalf_801169BA\n')
+    bindings['sf_npc_initialized_view'] += 2
+    with pytest.raises(ValueError, match='terrain counter'):
+        joint.terrain_counter(source, bindings)
+
+
 def test_sector_counter_store_must_match_its_load():
     source = (matching.ROOT / 'src/asm/egs_display_los_sector_polys.s').read_text()
     result = joint.sector_counter_refs(source)
