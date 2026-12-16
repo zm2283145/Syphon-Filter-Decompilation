@@ -366,6 +366,63 @@ def display_storage(targets):
     yield 0x80121074, 36, ('MAIN', name, 0x208, 'SfTextBackdropPoly')
 
 
+def request_storage(targets):
+    """Resident queues and parallel arrays, using the retail element counts."""
+    def check(name, offset, *words):
+        check_storage_words(targets, 'MAIN', name, offset, *words)
+
+    name = 'GameSysRequestMove'
+    check(name, 0, 0x8782004a)
+    check(name, 0x10, 0x2842001e, 0x14400007)
+    check(name, 0x2c, 0x0c03770d)
+    check(name, 0x34, 0x9782004a, 0, 0x24430001, 0x00021400, 0x00021383,
+          0xa783004a, 0x3c018012, 0x00220821, 0xac308330)
+    check('GameSysClearMoveRequests', 0x40, 0x3c098012, 0x25298330, 0x00081400, 0x00021383,
+          0x00491021, 0x8c430000)
+    yield 0x80118330, 30 * 4, ('MAIN', name, 0x54, 'SfMoveRequests')
+
+    name = 'PickupInitData'
+    check(name, 8, 0x00002021)
+    check(name, 0x14, 0x00001821, 0x3c018012, 0x00230821, 0xa4261758, 0x3c018012, 0x00230821,
+          0xa425175c, 0x3c018012, 0x00230821, 0xa425175a, 0x24840001, 0x28820002, 0x1440fff4, 0x24630006)
+    yield 0x80121758, 2 * 6, ('MAIN', name, 0x20, 'SfHalf_80121758')
+    check(name, 0x50, 0x00001821)
+    for off, store in [(0x5c, 0xa4241738), (0x68, 0xa020173a), (0x74, 0xa020173b),
+                       (0x80, 0xa420173c), (0x8c, 0xa420173e)]:
+        check(name, off - 8, 0x3c018012, 0x00230821, store)
+    check(name, 0x90, 0x24630008, 0x28620020, 0x1440ffee)
+    yield 0x80121738, 4 * 8, ('MAIN', name, 0x5c, 'SfHalf_80121738')
+    check(name, 0xa0, 0x00002021)
+    check(name, 0xb0, 0x3c038012, 0x24631764)
+    check(name, 0xcc, 0xa4650000, 0x3c018012, 0x00240821, 0xa020179c, 0x24840001,
+          0x2882001b, 0x1440fff9, 0x24630002)
+    yield 0x80121764, 27 * 2, ('MAIN', name, 0xcc, 'pickup halfwords')
+    yield 0x8012179c, 27, ('MAIN', name, 0xd8, 'pickup bytes')
+
+    # The same 30 indices select two word arrays and a 36-byte frame.
+    name = 'WeaponUpdate'
+    check(name, 8, 0x0000a021)
+    check(name, 0x10, 0x3c118013, 0x2631b828)
+    check(name, 0x1c, 0x00009821, 0xafb20038, 0x00009021)
+    check(name, 0x30, 0x8e230000, 0x3c018012, 0x00330821, 0x8c307ce8)
+    check(name, 0x84, 0x3c028012, 0x2442c97c)
+    check(name, 0x94, 0x02421021, 0xae02000c)
+    check(name, 0x1b8, 0x26310004, 0x26730004, 0x26940001, 0x2a82001e, 0x1440ff99, 0x26520024)
+    check('WeaponRestoreSaveInfo', 8, 0x0000a021, 0xafb3003c, 0x3c138013, 0x2673b828)
+    check('WeaponRestoreSaveInfo', 0x24, 0x0000a821)
+    check('WeaponRestoreSaveInfo', 0x50, 0x3c038012, 0x2463c97c, 0x86220000, 0x02a31821, 0xac620014)
+    check('WeaponRestoreSaveInfo', 0x78, 0xac62001c)
+    check('WeaponRestoreSaveInfo', 0x1c8, 0x2a82001e, 0x1440ff99, 0x26b50024)
+    yield 0x8012b828, 30 * 4, ('MAIN', name, 0x30, 'SfWeaponPickupList')
+    yield 0x80127ce8, 30 * 4, ('MAIN', name, 0x3c, 'SfWeaponPickupInfo')
+    yield 0x8011c97c, 30 * 36, ('MAIN', name, 0x94, 'SfWeaponPickupFrames')
+
+    name = 'ParticleNPCFireMove'
+    check(name, 0x54, 0x3c058012, 0x24a5ce38)
+    check(name, 0x68, 0xaca20000, 0xaca30004, 0xaca40008, 0x8e22000c, 0, 0xaca2000c)
+    yield 0x8011ce38, 16, ('MAIN', name, 0x68, 'SfFireLightPos')
+
+
 def player_storage(targets):
     """INIT fills resident buffers; no INIT text is imported into MAIN."""
     def check(bank, name, offset, *expected):
@@ -503,7 +560,7 @@ def add_storage(units, targets, folder, gp, sdk):
     result, copy = cd_result(units, targets)
     header, transfer = xa_header(units, targets)
     spans = {(camera, 4): witness, (result, 8): copy, (header, 64): transfer}
-    for evidence in (player_storage, sprite_storage, display_storage):
+    for evidence in (player_storage, sprite_storage, display_storage, request_storage):
         for addr, size, proof in evidence(targets):
             spans[addr, size] = proof
     sdk_bindings = {}
@@ -860,6 +917,10 @@ NUMERIC_USES = {
         0x564: (0x3c028000, {0x568: 0x02a2a825}),
     },
     'iWeaponAllocateAnim': {0x28: (0x3c0a8000, {0x48: 0x004a1024})},
+    'WeaponGetSaveInfo': {
+        0x18: (0x3c148000, {0x3c: 0x00941024}),
+        0x84: (0x3c098000, {0xac: 0x00691024}),
+    },
     # A missing floor has height -INT_MAX.
     'FriendlyGobjGetReferenceY': {0x2fc: (0x3c028000, {0x300: 0x34420001, 0x304: 0x1122000a})},
     'FriendlyGobjProbeFloor': {0x130: (0x3c058000, {0x138: 0x34a50001, 0x14c: 0xac45012c})},
@@ -871,7 +932,10 @@ NUMERIC_USES = {
     },
     # Packed particle fade, color and sprite attributes.
     'ParticleFire': {0xcc: (0x3c048000, {0xd0: 0x00441025, 0xd4: 0x00621825, 0xdc: 0x00621825, 0xe0: 0xaca30000})},
-    'ParticleFireShow': {0x174: (0x3c028000, {0x178: 0x34427f7f, 0x17c: 0xae220000})},
+    'ParticleFireShow': {
+        0x170: (0x3c02801f, {0x16c: 0x0800005e, 0x178: 0x34427f7f, 0x17c: 0xae220000}),
+        0x174: (0x3c028000, {0x178: 0x34427f7f, 0x17c: 0xae220000}),
+    },
     'ParticleNPCFireShow': {0xb4: (0x3c028000, {0xb0: 0x16830003, 0xc0: 0x3442ff00, 0xc8: 0xae020000})},
     'ParticleFireWaveDeath': {0x214: (0x3c028000, {0x218: 0x3442ff00, 0x230: 0xad020000})},
     'ParticleTaserRandomizeColor': {0x10: (0x3c128000, {0x14: 0x3652ff00, 0x54: 0x00521025, 0x58: 0xae020000})},
@@ -1030,7 +1094,11 @@ def inspect(unit, output):
             opcode = word >> 26
             if word == 0x3c018000 and divide_guard(content, offset):
                 continue
-            if opcode == 15 and word & 0xffff == 0x8000 and state_sentinel(unit.name, content, offset):
+            if opcode == 15 and word & 0xffff in (0x8000, 0x801f) and state_sentinel(unit.name, content, offset):
+                continue
+            if (unit.name == 'ParticleUpdateFireLight' and offset == 0xe8 and word == 0x3c028000
+                    and struct.unpack_from('<I', content, 0xec)[0] == 0x00c23025
+                    and calls.get(0x118) == 'EGSDisplayPointSourceParams'):
                 continue
             # CollisionGobjBasicInit's floor argument is -INT_MAX.
             if (word == 0x3c058000 and (unit.name, offset) in (

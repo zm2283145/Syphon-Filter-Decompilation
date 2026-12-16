@@ -217,6 +217,14 @@ def test_joystick_copy_does_not_claim_intermediate_configurations():
         list(joint.joystick_rows(u, raw, refs))
 
 
+def test_particle_fade_jump_must_reach_the_low_half_before_the_store():
+    text = bytearray(0x180)
+    struct.pack_into('<5I', text, 0x16c, 0x0800005e, 0x3c02801f, 0x3c028000, 0x34427f7f, 0xae220000)
+    assert joint.state_sentinel('ParticleFireShow', text, 0x170)
+    text[0x16c] += 1
+    assert not joint.state_sentinel('ParticleFireShow', text, 0x170)
+
+
 def test_delay_slot_event_requires_branch_to_the_comparison():
     text = bytearray(0x204)
     struct.pack_into('<II', text, 0x138, 0x16e70031, 0x3c028000)
