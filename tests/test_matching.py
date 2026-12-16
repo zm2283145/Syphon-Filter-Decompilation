@@ -339,10 +339,18 @@ def test_actual_report_cannot_promote_unknown_code_or_drop_denominator():
         check_report(reduced, config, ledger)
     promoted = copy.deepcopy(report)
     promoted['measures']['matched_code'] = str(int(report['measures']['matched_code']) + 4)
-    with pytest.raises(ValueError, match='raw-byte'):
+    complete = report['measures']['matched_code'] == report['measures']['total_code']
+    # With every byte matched, a promotion overruns the denominator before the raw-byte comparison.
+    with pytest.raises(ValueError, match='invalid objdiff code totals' if complete else 'raw-byte'):
         check_report(promoted, config, ledger)
+    misreported = copy.deepcopy(report)
+    misreported['measures']['matched_code'] = str(int(report['measures']['matched_code']) - 4)
+    with pytest.raises(ValueError, match='raw-byte'):
+        check_report(misreported, config, ledger)
     hidden = copy.deepcopy(report)
-    hidden['units'] = [u for u in hidden['units'] if not u['name'].startswith('core/__unrecovered')]
+    names = [u['name'] for u in hidden['units'] if u['name'].startswith('core/')]
+    dropped = next((n for n in names if n.startswith('core/__unrecovered')), names[0])
+    hidden['units'] = [u for u in hidden['units'] if u['name'] != dropped]
     with pytest.raises(ValueError, match='coverage'):
         check_report(hidden, config, ledger)
     wrong_census = copy.deepcopy(report)
