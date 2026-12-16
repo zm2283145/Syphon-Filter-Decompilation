@@ -896,14 +896,14 @@ ELF per module and compares the linked bytes with authenticated retail. These
 are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
-At 82a18fce, a link from a clean baseline matched all 19 final ELFs and the
+At b10752dd, a link from a clean baseline matched all 19 final ELFs and the
 separate INIT call probe with retail, with no losses from earlier links:
 
 | Scope | Functions | Code bytes | Initialized data bytes |
 |---|---|---|---|
-| MAIN | 1,829 | 470,892 | 78,948 |
+| MAIN | 1,840 | 475,240 | 78,980 |
 | Overlays | 153 | 28,616 | 44,596 |
-| Total | 1,982 | 499,508 | 123,544 |
+| Total | 1,993 | 503,856 | 123,576 |
 
 MAIN data includes 848 bytes of local switch tables. The counts exclude
 unowned storage, address-only imports, unresolved reference chains,
@@ -917,7 +917,7 @@ rcossin table references are linked symbolically in the joint-only input.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit; 71,837 such bytes are excluded from the data
+give no initialized data credit; 75,733 such bytes are excluded from the data
 count.
 
 `PLAYERObjDispatch` stays out of the joint link. The INIT `PlayerInit` it
