@@ -22319,6 +22319,23 @@
     "manifest": "regional/proofs/SCES_019.13_MAIN/round17-000.json",
     "sha256": "19e4575717d788a63e26692167cf99eb9e0e2d2a95159bf6ff20634719aab75f"
    }
+  },
+  {
+   "name": "SysStatePush",
+   "source_path": "src/main/system.c",
+   "us_address": "0x80016020",
+   "address": "0x80016898",
+   "size": 116,
+   "target_sha256": "448824a2b4b4a016a703f3d9957c39d8c1472df52e7c1c3a3c8f3c19b4bb34f5",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round18-000.json",
+    "sha256": "a0fcf172ba2506d016f534882d8263a02cd80f9079b246dcf891acf627c5cd7f"
+   }
   }
  ],
  "external_functions": [
@@ -23005,10 +23022,6 @@
   {
    "name": "GameSysSetLetterBoxMode",
    "address": "0x80017808"
-  },
-  {
-   "name": "SysStatePush",
-   "address": "0x80016898"
   },
   {
    "name": "sub_80086050",
@@ -24153,6 +24166,10 @@
   {
    "name": "iEGSFrameUpdateHierarchyAbove",
    "address": "0x800dbf3c"
+  },
+  {
+   "name": "SfSysStateApply",
+   "address": "0x800166f8"
   }
  ],
  "global_symbols": [
@@ -29148,10 +29165,28 @@
    "address": "0x800101e8",
    "size": 16,
    "access_width": 4
+  },
+  {
+   "name": "mSystemStateDepth",
+   "address": "0x80116950",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfSystemSourceFile",
+   "address": "0x800100a4",
+   "size": 12,
+   "access_width": 4
+  },
+  {
+   "name": "mSystemStateStack",
+   "address": "0x80103604",
+   "size": 40,
+   "access_width": 4
   }
  ],
- "verified_functions": 1241,
- "verified_bytes": 444292,
+ "verified_functions": 1242,
+ "verified_bytes": 444408,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -29382,6 +29417,20 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round17-000.json",
      "sha256": "38d4c8ed66f4494b6ebf1242c5e68834703d455180f8113d4eabacb90e06f50e"
+    }
+   ]
+  },
+  {
+   "published_us_pin": "b687f075c98d07e3175fb55f7c2d08cc2cf9dda4",
+   "round": "round18",
+   "functions": 1,
+   "regional_verification_bytes": 116,
+   "unique_C_bytes": 0,
+   "first_compiler_receipt_sha256": "4f28b70cc95d93f355474a613f32bf03d2722df5e4ed571136c6357954f24778",
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round18-000.json",
+     "sha256": "0a8d55c557e635d419c9390a8b7f85b920b2ecff3ea17a870d4e8e8a4558ac2a"
     }
    ]
   }

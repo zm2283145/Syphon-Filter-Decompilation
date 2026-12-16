@@ -1,0 +1,236 @@
+{
+ "schema_version": 1,
+ "version": "SCES_019.13_MAIN",
+ "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+ "published_us_pin": "b687f075c98d07e3175fb55f7c2d08cc2cf9dda4",
+ "functions": [
+  {
+   "name": "SysStatePush",
+   "proof": {
+    "published_us_pin": "b687f075c98d07e3175fb55f7c2d08cc2cf9dda4",
+    "round": "round18",
+    "source_body_sha256": "1c7da1805d24a726af3f09e14c0bed569f5e6b89fab3c31f5452c7a7c5dd6068",
+    "preprocessed_sha256": "e20eb16275bed4469ec07d06cd8fdf206a3238d6c21477ed90bbddf579059df7",
+    "first_linked_artifact_sha256": "0178abd6bd56a4242874aa172beb10ef7edf38a03a53b45c13a3eb4bcf74b239",
+    "full_function_sha256": "448824a2b4b4a016a703f3d9957c39d8c1472df52e7c1c3a3c8f3c19b4bb34f5",
+    "candidate_count": 1,
+    "caller": {
+     "us_address": "0x80016128",
+     "address": "0x800169a0",
+     "size": 56,
+     "us_sha256": "1bf15740d81ad9ea7cb9c8645e6a1556b78f40d1ea6ec59e00d41f6d7a598892",
+     "target_sha256": "52eeaf3e5c1762b13faa85cc57ddfedc0952d0a9079a7535917a9758ff21ceb3",
+     "named_C_anchor": {
+      "caller": "SysSaveScreen",
+      "regional_callsite": "0x800169b8",
+      "whole_caller_code_sha256": "52eeaf3e5c1762b13faa85cc57ddfedc0952d0a9079a7535917a9758ff21ceb3",
+      "caller_object_sha256": "15addebc7987a95961d698e3705d1fcae7f85513601a88fca57e238dbb762a5a",
+      "named_relocation": "SysStatePush"
+     },
+     "historical_whole_caller_sha256": "37bd004234d40efe8f7a4a0d8bb1a9d365856f503b8974e4abe0114fd6639623"
+    },
+    "reference_pairs": [
+     {
+      "instruction_offset": 0,
+      "kind": "gp",
+      "source_address": "0x80115c74",
+      "target_address": "0x80116950"
+     },
+     {
+      "instruction_offset": 40,
+      "kind": "absolute",
+      "source_address": "0x8001009c",
+      "target_address": "0x800100a4"
+     },
+     {
+      "instruction_offset": 44,
+      "kind": "jump",
+      "source_address": "0x800ddc34",
+      "target_address": "0x800de754"
+     },
+     {
+      "instruction_offset": 56,
+      "kind": "gp",
+      "source_address": "0x80115c74",
+      "target_address": "0x80116950"
+     },
+     {
+      "instruction_offset": 68,
+      "kind": "gp",
+      "source_address": "0x80115c74",
+      "target_address": "0x80116950"
+     },
+     {
+      "instruction_offset": 84,
+      "kind": "indexed_absolute",
+      "source_address": "0x80102aa4",
+      "target_address": "0x80103604"
+     },
+     {
+      "instruction_offset": 88,
+      "kind": "jump",
+      "source_address": "0x80015e80",
+      "target_address": "0x800166f8"
+     }
+    ],
+    "independent_original": {
+     "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+     "core_sha256": "3a38af34fb234a1b46f3e7790ad8b4521bca28616147c554b5e4d1d800cf261b",
+     "startup_gp": "0x80116944",
+     "entry": "0x80016898",
+     "exclusive_closed_C_end": "0x8001690c",
+     "next_known_inventory_entry": "0x8001690c",
+     "next_uncredited_context_bytes": 0,
+     "source_control_graph": {
+      "reachable_instruction_offsets": [
+       0,
+       4,
+       8,
+       12,
+       16,
+       20,
+       28,
+       32,
+       36,
+       40,
+       44,
+       52,
+       56,
+       60,
+       64,
+       68,
+       72,
+       76,
+       80,
+       84,
+       88,
+       96,
+       100,
+       104,
+       108
+      ],
+      "delay_slot_offsets": [
+       24,
+       48,
+       92,
+       112
+      ],
+      "return_offsets": [
+       108
+      ],
+      "checked_reachable_end_exclusive": 116,
+      "unknown_transfers": [],
+      "external_tail_transfers": [],
+      "original_reachable_paths_closed": true,
+      "unknown_interior_offsets": [],
+      "trailing_context_bytes_not_assigned_to_code": 0
+     },
+     "native_control_graph": {
+      "reachable_instruction_offsets": [
+       0,
+       4,
+       8,
+       12,
+       16,
+       20,
+       28,
+       32,
+       36,
+       40,
+       44,
+       52,
+       56,
+       60,
+       64,
+       68,
+       72,
+       76,
+       80,
+       84,
+       88,
+       96,
+       100,
+       104,
+       108
+      ],
+      "delay_slot_offsets": [
+       24,
+       48,
+       92,
+       112
+      ],
+      "return_offsets": [
+       108
+      ],
+      "checked_reachable_end_exclusive": 116,
+      "unknown_transfers": [],
+      "external_tail_transfers": [],
+      "original_reachable_paths_closed": true,
+      "unknown_interior_offsets": [],
+      "trailing_context_bytes_not_assigned_to_code": 0
+     },
+     "original_tail_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1"
+    },
+    "minimum_global_views": [
+     {
+      "name": "mSystemStateDepth",
+      "address": "0x80116950",
+      "size": 4,
+      "access_width": 4,
+      "kind": "global"
+     },
+     {
+      "name": "SfSystemSourceFile",
+      "address": "0x800100a4",
+      "size": 12,
+      "access_width": 4,
+      "kind": "global"
+     },
+     {
+      "name": "EGSDebugAssert",
+      "address": "0x800de754",
+      "kind": "function"
+     },
+     {
+      "name": "sf_ui_assert",
+      "address": "0x800de754",
+      "kind": "external"
+     },
+     {
+      "name": "sf_list_add_assert",
+      "address": "0x800de754",
+      "kind": "external"
+     },
+     {
+      "name": "sf_hog_open_assert",
+      "address": "0x800de754",
+      "kind": "external"
+     },
+     {
+      "name": "mSystemStateStack",
+      "address": "0x80103604",
+      "size": 40,
+      "access_width": 4,
+      "kind": "global"
+     },
+     {
+      "name": "SfSysStateApply",
+      "address": "0x800166f8",
+      "kind": "function"
+     }
+    ],
+    "canonical_source_commit": "14c683efe62dd4e04382224558867975536362a4",
+    "source_lines_header_sha256": "f3bbf487ee2925d417ca71a418b62a9b2666cb216b2b6535ab40188d0cd898c5",
+    "observed_assertion_line_arguments": [
+     {
+      "offset": 48,
+      "US_line": 1530,
+      "regional_line": 1527
+     }
+    ],
+    "private_literal_overrides": false,
+    "scope": "Complete original native return graph, actual original named C caller and complete version-selected canonical C; adjacent inventory gaps, caller, SDK, Data, allocation and unique C remain uncredited."
+   }
+  }
+ ]
+}

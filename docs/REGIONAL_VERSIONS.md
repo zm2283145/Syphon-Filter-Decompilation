@@ -75,8 +75,24 @@ compiler and full linked artifacts; normal fresh regional compiler/report
 gates still apply. No SDK, caller, Data/padding or allocation credit is added.
 `MovieOpen`596 native/guest candidates and its indexed callback contexts remain
 uncredited until their remaining independent scope/binding requirements close.
-These source-only regional results remain unpublished until the sole
+New source-only regional results remain unpublished until the sole
 integrator incorporates them and refreshes the final reports.
+Round18 builds from published `b687f075c98d07e3175fb55f7c2d08cc2cf9dda4`
+and its canonical version-selected assertion header. It adds only
+`SysStatePush`116 in Japan and all five PAL releases: **696 regional
+verification bytes, zero unique C**. Each original entry has its complete
+`SysSaveScreen` caller, closed return graph and exclusive next inventory entry;
+the complete canonical C passes without private line substitutions. The
+original assertion passes 1527 regionally and 1530 in US. State-apply and debug
+providers remain opaque, and modeled state establishes no allocation limits.
+`SysStatePop`96 and `EGSDeviceControllerRead`96 compile exactly from the same
+canonical source in all six releases, but remain uncredited: their next
+original entries are missing from the provisional inventories. The unchanged
+report span guard rejects their 148/192-byte provisional spans rather than
+silently treating them as 96-byte functions. Missing boundary entries require
+independent original evidence; matching code alone does not supply it.
+Canonical native/guest sector16 candidates also remain outside report credit
+until their scoped proof and final reporting gates are integrated.
 Large generated reports use compact JSON without dropping units or measures;
 the same source-only file limit still applies.
 Source-only batches go to the sole SF1 publisher for report freeze and main
