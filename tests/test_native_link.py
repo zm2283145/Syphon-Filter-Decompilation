@@ -182,6 +182,27 @@ def test_page_map_requires_both_bank_clears():
         next(joint.display_storage(targets))
 
 
+def test_polygon_clear_must_cover_the_last_record_seen_by_removal():
+    init = bytearray(struct.pack('<8I', 59 * 56 | 0x24020000, 0x3c018013, 0x00220821,
+                                 0xac20e150, 0x2442ffc8, 0x0441fffb, 0, 0xaf80086c))
+    register = bytearray(0x248)
+    struct.pack_into('<I', register, 4, 0x8f83086c)
+    struct.pack_into('<8I', register, 0x48, 0x24620001, 0xaf82086c, 0x000310c0, 0x00431023,
+                     0x000210c0, 0x3c038013, 0x2463e130, 0x00438821)
+    struct.pack_into('<I', register, 0x158, 0xae230034)
+    struct.pack_into('<I', register, 0x244, 0xa6220000)
+    remove = bytearray(0x3c)
+    struct.pack_into('<5I', remove, 0, 0x00002821, 0x00001821, 0x3c018013, 0x00230821, 0x8c22e154)
+    struct.pack_into('<7I', remove, 0x20, 0x3c018013, 0x00230821, 0xac20e150, 0x24a50001,
+                     0x28a2003c, 0x1440fff4, 0x24630038)
+    targets = {('MAIN', 'InitDamagePolys'): init, ('MAIN', 'EGSDisplayRegisterDamage'): register,
+               ('MAIN', 'EGSDisplayRemoveDamage'): remove}
+    assert next(joint.polygon_storage(targets))[:2] == (0x8012e130, 3360)
+    init[0] -= 56
+    with pytest.raises(ValueError, match='InitDamagePolys'):
+        next(joint.polygon_storage(targets))
+
+
 def test_texture_rows_require_adjacent_storage_and_complete_name_tables():
     table = bytearray(60)
     targets = {('MAIN', 'gMultiTextures'): table}

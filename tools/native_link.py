@@ -366,6 +366,42 @@ def display_storage(targets):
     yield 0x80121074, 36, ('MAIN', name, 0x208, 'SfTextBackdropPoly')
 
 
+def polygon_storage(targets):
+    """Cross-check the display record loops against the packet writers."""
+    def check(name, offset, *words):
+        check_storage_words(targets, 'MAIN', name, offset, *words)
+
+    name = 'EGSDisplayRegisterDamage'
+    check('InitDamagePolys', 0, 0x24020ce8, 0x3c018013, 0x00220821, 0xac20e150,
+          0x2442ffc8, 0x0441fffb, 0, 0xaf80086c)
+    check(name, 4, 0x8f83086c)
+    check(name, 0x48, 0x24620001, 0xaf82086c, 0x000310c0, 0x00431023, 0x000210c0,
+          0x3c038013, 0x2463e130, 0x00438821)
+    check(name, 0x158, 0xae230034)
+    check(name, 0x244, 0xa6220000)
+    check('EGSDisplayRemoveDamage', 0, 0x00002821, 0x00001821, 0x3c018013, 0x00230821, 0x8c22e154)
+    check('EGSDisplayRemoveDamage', 0x20, 0x3c018013, 0x00230821, 0xac20e150, 0x24a50001,
+          0x28a2003c, 0x1440fff4, 0x24630038)
+    yield 0x8012e130, 60 * 56, ('MAIN', name, 0x64, 'gDamagePolys')
+
+    name = 'InterfaceSetup'
+    check(name, 0x454, 0x00009821)
+    check(name, 0x464, 0x3c028012, 0x2442ba0c, 0x24520008, 0x00408821, 0x0000a821,
+          0x3c148012, 0x2694ba00, 0x00008021, 0x3c048012, 0x2484b904, 0x02042021)
+    check(name, 0x4a8, 0x0c031f3b, 0xafb60014, 0x02202021)
+    check(name, 0x4c8, 0x3c018012, 0x00300821, 0xac20b904, 0xa6820000)
+    check(name, 0x4e8, 0x0c031fb8)
+    check(name, 0x4f8, 0x26310030, 0x26940002, 0x26100024, 0x00131880, 0x92420007, 0x26730001)
+    check(name, 0x51c, 0x3c018012, 0x00350821, 0xac20ba0c, 0x2a620006, 0x3c018012,
+          0x00230821, 0xac20bb2c, 0x1440ffd2, 0x26b50030)
+    check('EGSDisplayBuildPoly4F', 0x2c, 0xac820020)
+    check('EGSDisplayBuildPoly4G', 0x38, 0xac82002c)
+    yield 0x8011b904, 6 * 36, ('MAIN', name, 0x4d0, 'SfRadarNpcBlipPolys')
+    yield 0x8011ba00, 6 * 2, ('MAIN', name, 0x4d4, 'SfRadarNpcIds')
+    yield 0x8011ba0c, 6 * 48, ('MAIN', name, 0x524, 'SfRadarNpcArrowPolys')
+    yield 0x8011bb2c, 6 * 4, ('MAIN', name, 0x534, 'SfRadarNpcWords')
+
+
 def message_storage(targets):
     """Only the longest witnessed %s%s result, not the gap to the next array."""
     name = 'UseMsgGetItemText'
@@ -580,7 +616,8 @@ def add_storage(units, targets, folder, gp, sdk):
     result, copy = cd_result(units, targets)
     header, transfer = xa_header(units, targets)
     spans = {(camera, 4): witness, (result, 8): copy, (header, 64): transfer}
-    for evidence in (player_storage, sprite_storage, display_storage, request_storage, message_storage):
+    for evidence in (player_storage, sprite_storage, display_storage, request_storage, message_storage,
+                     polygon_storage):
         for addr, size, proof in evidence(targets):
             spans[addr, size] = proof
     sdk_bindings = {}
