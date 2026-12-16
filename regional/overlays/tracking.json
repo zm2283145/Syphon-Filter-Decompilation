@@ -1,10 +1,10 @@
 {
  "schema_version": 1,
- "status": "whole_file_differences_and_six_bounded_INIT_scopes_tracked_for_canonical_reports",
+ "status": "whole_file_differences_and_bounded_INIT_scopes_tracked_for_canonical_reports",
  "inputs": {
   "config/regional_overlay_inventory.json": "860b26889b6b432c029e0da841f614c5a9ffc94c81e104a43911b8b42c810484",
   "regional/versions.json": "7982f952c38dc4acbdb8f14f31336a694d606da910209738f16aeb6b7aff4062",
-  "regional/overlays/evidence.json": "c29659caae9b32a855b570217c0d9bc661389c6bd78fe1c6d1e8cfb2d0166408"
+  "regional/overlays/evidence.json": "718891ec6e08f568aa0541b31b10cdf9829c2f1738d817801acedb75e98f9d02"
  },
  "baseline": "retail-1.0",
  "us_file_alias_groups": [
@@ -209,12 +209,32 @@
      "target_sha256": "58470da861b3d180ff240af19183807e5d6efe73981e3cedc838e310c52f0ebd",
      "load_address": "0x8014c750",
      "scope": "only_this_closed_68_byte_native_function_not_whole_INIT"
+    },
+    {
+     "bank": "INIT",
+     "name": "ObjectMakeMinimumBox",
+     "file_offset": 10340,
+     "address": "0x8014efb4",
+     "size": 188,
+     "target_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+     "load_address": "0x8014c750",
+     "scope": "only_this_closed_188_byte_native_function_not_whole_INIT"
+    },
+    {
+     "bank": "INIT",
+     "name": "ObjectMakeMaximumBox",
+     "file_offset": 10528,
+     "address": "0x8014f070",
+     "size": 188,
+     "target_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+     "load_address": "0x8014c750",
+     "scope": "only_this_closed_188_byte_native_function_not_whole_INIT"
     }
    ],
    "qualified_data_scopes": [],
    "qualified_padding_scopes": [],
    "code_differences": {
-    "verified_identical_bytes": 68,
+    "verified_identical_bytes": 444,
     "verified_different_bytes": 0,
     "remainder": "unmapped_not_a_whole_bank_code_comparison"
    },
@@ -224,6 +244,18 @@
     {
      "name": "InitClearRecords",
      "size": 68,
+     "evidence": "regional/overlays/evidence.json",
+     "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
+    },
+    {
+     "name": "ObjectMakeMinimumBox",
+     "size": 188,
+     "evidence": "regional/overlays/evidence.json",
+     "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
+    },
+    {
+     "name": "ObjectMakeMaximumBox",
+     "size": 188,
      "evidence": "regional/overlays/evidence.json",
      "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
     }
@@ -342,7 +374,7 @@
       "target_observed_trailing_zero_bytes": 23107
      },
      "scope_status": "partial_native_code_scope",
-     "unmapped_file_bytes": 57872
+     "unmapped_file_bytes": 57496
     },
     {
      "path": "BIN/LEVSPEC.OVL",
@@ -664,12 +696,32 @@
      "target_sha256": "58470da861b3d180ff240af19183807e5d6efe73981e3cedc838e310c52f0ebd",
      "load_address": "0x8014cc28",
      "scope": "only_this_closed_68_byte_native_function_not_whole_INIT"
+    },
+    {
+     "bank": "INIT",
+     "name": "ObjectMakeMinimumBox",
+     "file_offset": 9904,
+     "address": "0x8014f2d8",
+     "size": 188,
+     "target_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+     "load_address": "0x8014cc28",
+     "scope": "only_this_closed_188_byte_native_function_not_whole_INIT"
+    },
+    {
+     "bank": "INIT",
+     "name": "ObjectMakeMaximumBox",
+     "file_offset": 10092,
+     "address": "0x8014f394",
+     "size": 188,
+     "target_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+     "load_address": "0x8014cc28",
+     "scope": "only_this_closed_188_byte_native_function_not_whole_INIT"
     }
    ],
    "qualified_data_scopes": [],
    "qualified_padding_scopes": [],
    "code_differences": {
-    "verified_identical_bytes": 68,
+    "verified_identical_bytes": 444,
     "verified_different_bytes": 0,
     "remainder": "unmapped_not_a_whole_bank_code_comparison"
    },
@@ -679,6 +731,18 @@
     {
      "name": "InitClearRecords",
      "size": 68,
+     "evidence": "regional/overlays/evidence.json",
+     "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
+    },
+    {
+     "name": "ObjectMakeMinimumBox",
+     "size": 188,
+     "evidence": "regional/overlays/evidence.json",
+     "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
+    },
+    {
+     "name": "ObjectMakeMaximumBox",
+     "size": 188,
      "evidence": "regional/overlays/evidence.json",
      "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
     }
@@ -797,7 +861,7 @@
       "target_observed_trailing_zero_bytes": 2539
      },
      "scope_status": "partial_native_code_scope",
-     "unmapped_file_bytes": 36868
+     "unmapped_file_bytes": 36492
     },
     {
      "path": "BIN/LEVSPEC.OVL",
@@ -1119,12 +1183,32 @@
      "target_sha256": "58470da861b3d180ff240af19183807e5d6efe73981e3cedc838e310c52f0ebd",
      "load_address": "0x8014c7a8",
      "scope": "only_this_closed_68_byte_native_function_not_whole_INIT"
+    },
+    {
+     "bank": "INIT",
+     "name": "ObjectMakeMinimumBox",
+     "file_offset": 9984,
+     "address": "0x8014eea8",
+     "size": 188,
+     "target_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+     "load_address": "0x8014c7a8",
+     "scope": "only_this_closed_188_byte_native_function_not_whole_INIT"
+    },
+    {
+     "bank": "INIT",
+     "name": "ObjectMakeMaximumBox",
+     "file_offset": 10172,
+     "address": "0x8014ef64",
+     "size": 188,
+     "target_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+     "load_address": "0x8014c7a8",
+     "scope": "only_this_closed_188_byte_native_function_not_whole_INIT"
     }
    ],
    "qualified_data_scopes": [],
    "qualified_padding_scopes": [],
    "code_differences": {
-    "verified_identical_bytes": 68,
+    "verified_identical_bytes": 444,
     "verified_different_bytes": 0,
     "remainder": "unmapped_not_a_whole_bank_code_comparison"
    },
@@ -1134,6 +1218,18 @@
     {
      "name": "InitClearRecords",
      "size": 68,
+     "evidence": "regional/overlays/evidence.json",
+     "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
+    },
+    {
+     "name": "ObjectMakeMinimumBox",
+     "size": 188,
+     "evidence": "regional/overlays/evidence.json",
+     "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
+    },
+    {
+     "name": "ObjectMakeMaximumBox",
+     "size": 188,
      "evidence": "regional/overlays/evidence.json",
      "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
     }
@@ -1252,7 +1348,7 @@
       "target_observed_trailing_zero_bytes": 2539
      },
      "scope_status": "partial_native_code_scope",
-     "unmapped_file_bytes": 36948
+     "unmapped_file_bytes": 36572
     },
     {
      "path": "BIN/LEVSPEC.OVL",
@@ -1574,12 +1670,32 @@
      "target_sha256": "58470da861b3d180ff240af19183807e5d6efe73981e3cedc838e310c52f0ebd",
      "load_address": "0x8014c8d8",
      "scope": "only_this_closed_68_byte_native_function_not_whole_INIT"
+    },
+    {
+     "bank": "INIT",
+     "name": "ObjectMakeMinimumBox",
+     "file_offset": 9984,
+     "address": "0x8014efd8",
+     "size": 188,
+     "target_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+     "load_address": "0x8014c8d8",
+     "scope": "only_this_closed_188_byte_native_function_not_whole_INIT"
+    },
+    {
+     "bank": "INIT",
+     "name": "ObjectMakeMaximumBox",
+     "file_offset": 10172,
+     "address": "0x8014f094",
+     "size": 188,
+     "target_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+     "load_address": "0x8014c8d8",
+     "scope": "only_this_closed_188_byte_native_function_not_whole_INIT"
     }
    ],
    "qualified_data_scopes": [],
    "qualified_padding_scopes": [],
    "code_differences": {
-    "verified_identical_bytes": 68,
+    "verified_identical_bytes": 444,
     "verified_different_bytes": 0,
     "remainder": "unmapped_not_a_whole_bank_code_comparison"
    },
@@ -1589,6 +1705,18 @@
     {
      "name": "InitClearRecords",
      "size": 68,
+     "evidence": "regional/overlays/evidence.json",
+     "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
+    },
+    {
+     "name": "ObjectMakeMinimumBox",
+     "size": 188,
+     "evidence": "regional/overlays/evidence.json",
+     "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
+    },
+    {
+     "name": "ObjectMakeMaximumBox",
+     "size": 188,
      "evidence": "regional/overlays/evidence.json",
      "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
     }
@@ -1707,7 +1835,7 @@
       "target_observed_trailing_zero_bytes": 2539
      },
      "scope_status": "partial_native_code_scope",
-     "unmapped_file_bytes": 36948
+     "unmapped_file_bytes": 36572
     },
     {
      "path": "BIN/LEVSPEC.OVL",
@@ -2029,12 +2157,32 @@
      "target_sha256": "58470da861b3d180ff240af19183807e5d6efe73981e3cedc838e310c52f0ebd",
      "load_address": "0x8014cd70",
      "scope": "only_this_closed_68_byte_native_function_not_whole_INIT"
+    },
+    {
+     "bank": "INIT",
+     "name": "ObjectMakeMinimumBox",
+     "file_offset": 9984,
+     "address": "0x8014f470",
+     "size": 188,
+     "target_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+     "load_address": "0x8014cd70",
+     "scope": "only_this_closed_188_byte_native_function_not_whole_INIT"
+    },
+    {
+     "bank": "INIT",
+     "name": "ObjectMakeMaximumBox",
+     "file_offset": 10172,
+     "address": "0x8014f52c",
+     "size": 188,
+     "target_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+     "load_address": "0x8014cd70",
+     "scope": "only_this_closed_188_byte_native_function_not_whole_INIT"
     }
    ],
    "qualified_data_scopes": [],
    "qualified_padding_scopes": [],
    "code_differences": {
-    "verified_identical_bytes": 68,
+    "verified_identical_bytes": 444,
     "verified_different_bytes": 0,
     "remainder": "unmapped_not_a_whole_bank_code_comparison"
    },
@@ -2044,6 +2192,18 @@
     {
      "name": "InitClearRecords",
      "size": 68,
+     "evidence": "regional/overlays/evidence.json",
+     "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
+    },
+    {
+     "name": "ObjectMakeMinimumBox",
+     "size": 188,
+     "evidence": "regional/overlays/evidence.json",
+     "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
+    },
+    {
+     "name": "ObjectMakeMaximumBox",
+     "size": 188,
      "evidence": "regional/overlays/evidence.json",
      "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
     }
@@ -2162,7 +2322,7 @@
       "target_observed_trailing_zero_bytes": 2539
      },
      "scope_status": "partial_native_code_scope",
-     "unmapped_file_bytes": 36948
+     "unmapped_file_bytes": 36572
     },
     {
      "path": "BIN/LEVSPEC.OVL",
@@ -2484,12 +2644,32 @@
      "target_sha256": "58470da861b3d180ff240af19183807e5d6efe73981e3cedc838e310c52f0ebd",
      "load_address": "0x8014cdc8",
      "scope": "only_this_closed_68_byte_native_function_not_whole_INIT"
+    },
+    {
+     "bank": "INIT",
+     "name": "ObjectMakeMinimumBox",
+     "file_offset": 9984,
+     "address": "0x8014f4c8",
+     "size": 188,
+     "target_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+     "load_address": "0x8014cdc8",
+     "scope": "only_this_closed_188_byte_native_function_not_whole_INIT"
+    },
+    {
+     "bank": "INIT",
+     "name": "ObjectMakeMaximumBox",
+     "file_offset": 10172,
+     "address": "0x8014f584",
+     "size": 188,
+     "target_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+     "load_address": "0x8014cdc8",
+     "scope": "only_this_closed_188_byte_native_function_not_whole_INIT"
     }
    ],
    "qualified_data_scopes": [],
    "qualified_padding_scopes": [],
    "code_differences": {
-    "verified_identical_bytes": 68,
+    "verified_identical_bytes": 444,
     "verified_different_bytes": 0,
     "remainder": "unmapped_not_a_whole_bank_code_comparison"
    },
@@ -2499,6 +2679,18 @@
     {
      "name": "InitClearRecords",
      "size": 68,
+     "evidence": "regional/overlays/evidence.json",
+     "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
+    },
+    {
+     "name": "ObjectMakeMinimumBox",
+     "size": 188,
+     "evidence": "regional/overlays/evidence.json",
+     "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
+    },
+    {
+     "name": "ObjectMakeMaximumBox",
+     "size": 188,
      "evidence": "regional/overlays/evidence.json",
      "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
     }
@@ -2617,7 +2809,7 @@
       "target_observed_trailing_zero_bytes": 2539
      },
      "scope_status": "partial_native_code_scope",
-     "unmapped_file_bytes": 36948
+     "unmapped_file_bytes": 36572
     },
     {
      "path": "BIN/LEVSPEC.OVL",
@@ -2954,20 +3146,86 @@
      "address": "0x80151cf8"
     }
    ]
+  },
+  {
+   "bank": "INIT",
+   "name": "ObjectMakeMinimumBox",
+   "size": 188,
+   "sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+   "us_reference_commit": "d479fdd27824f0bda5fdea85497fcdb5817bfdae",
+   "regional_instances": [
+    {
+     "build": "ntsc-j",
+     "address": "0x8014efb4"
+    },
+    {
+     "build": "pal-e",
+     "address": "0x8014f2d8"
+    },
+    {
+     "build": "pal-f",
+     "address": "0x8014eea8"
+    },
+    {
+     "build": "pal-g",
+     "address": "0x8014efd8"
+    },
+    {
+     "build": "pal-i",
+     "address": "0x8014f470"
+    },
+    {
+     "build": "pal-s",
+     "address": "0x8014f4c8"
+    }
+   ]
+  },
+  {
+   "bank": "INIT",
+   "name": "ObjectMakeMaximumBox",
+   "size": 188,
+   "sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+   "us_reference_commit": "d479fdd27824f0bda5fdea85497fcdb5817bfdae",
+   "regional_instances": [
+    {
+     "build": "ntsc-j",
+     "address": "0x8014f070"
+    },
+    {
+     "build": "pal-e",
+     "address": "0x8014f394"
+    },
+    {
+     "build": "pal-f",
+     "address": "0x8014ef64"
+    },
+    {
+     "build": "pal-g",
+     "address": "0x8014f094"
+    },
+    {
+     "build": "pal-i",
+     "address": "0x8014f52c"
+    },
+    {
+     "build": "pal-s",
+     "address": "0x8014f584"
+    }
+   ]
   }
  ],
- "independently_exact_counterpart_bytes": 408,
- "matched_code_bytes_added": 408,
+ "independently_exact_counterpart_bytes": 2664,
+ "matched_code_bytes_added": 2664,
  "matched_data_bytes_added": 0,
  "unique_reconstructed_bytes_added": 0,
  "publication_status": "local_report_change_pending_sole_integrator",
  "limits": [
   "File identities and supplied release labels come from the existing authenticated extraction inventory; this is not a new disc-revision certification.",
   "A different whole-file hash does not identify a code, data, padding, relocation or behavior change; null differences mean unknown, not zero.",
-  "Only INIT InitClearRecords/68 has independent native loader/load-address/entry/context and complete linked native/guest C proof per region. All other file bytes stay unmapped.",
+  "Only the explicitly listed closed INIT routines have independent native loader/load-address/entry/context and complete linked native/guest C proof per region. All other file bytes stay unmapped.",
   "Byte-identical file aliases are not independent source reconstructions or proof of entries, load addresses, GP, globals, callees or ABI.",
   "The US scopes and published overlay C are references only; no US range, binding, compiler result or percentage transfers to another image.",
-  "Six independently exact 68-byte counterparts add 408 regional report bytes of one existing C body, not new unique C; remote publication remains separate.",
+  "Per-release verification bytes reuse existing US C bodies, not new unique C; remote publication remains separate.",
   "Prototype file differences remain in the original inventory; prototype qualification and regional backlog do not block US retail acceptance.",
   "Local --authenticate checks file fingerprints only, never promotes a native scope or changes progress reports."
  ]

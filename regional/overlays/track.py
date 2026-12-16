@@ -77,7 +77,7 @@ def inventory_files(inventory):
 
 def load_evidence(root, files, versions):
     evidence = read_json(root / EVIDENCE)
-    if evidence['schema_version'] != 1 or evidence['name'] != 'InitClearRecords' or evidence['compiler_cache_enabled'] is not False:
+    if evidence['schema_version'] not in (1, 2) or evidence['name'] != 'InitClearRecords' or evidence['compiler_cache_enabled'] is not False:
         raise ValueError('Unsupported bounded regional overlay evidence')
     expected = {(v['build'], path) for v in versions for path in files[v['build']]}
     observed = {}
@@ -142,7 +142,87 @@ def load_evidence(root, files, versions):
         scopes[row['build']] = row
     if set(scopes) != set(by_build):
         raise ValueError('Bounded native scope omits a regional image')
-    return evidence, observed, scopes
+    additional = additional_evidence(root, files, versions, evidence, scopes)
+    return evidence, observed, {build: [row] + additional[build] for build, row in scopes.items()}
+
+
+def additional_evidence(root, files, versions, evidence, original):
+    result = {v['build']: [] for v in versions}
+    if evidence['schema_version'] == 1:
+        if evidence.get('additional_functions') or evidence.get('additional_counterparts'):
+            raise ValueError('Additional overlay proof requires its versioned evidence')
+        return result
+    unit = read_json(root / 'config/overlay_matching/SCUS_942.40_MAIN/INIT.json')
+    published = {f['name']: f for f in unit['functions']}
+    functions = {f['name']: f for f in evidence['additional_functions']}
+    callers = {'ObjectMakeMinimumBox': ['GLASSObjInit', 'LIGHTObjInit', 'SWITCHObjInit'],
+               'ObjectMakeMaximumBox': ['INTERACTObjInit', 'LIGHTObjInit']}
+    if (set(functions) != set(callers) or len(evidence['additional_functions']) != 2
+            or not re.fullmatch(r'[0-9a-f]{40}', evidence['additional_published_us_commit'])
+            or unit['file_sha256'] != evidence['baseline']['file_sha256']
+            or unit['header'] != evidence['baseline']['header']
+            or unit['header_sha256'] != evidence['baseline']['header_sha256']):
+        raise ValueError('Additional overlay proof differs from its published INIT context')
+    from overlay_matching import source_body
+    for name, fn in functions.items():
+        if (fn != published[name] or fn['size'] != 188 or fn['global_symbols'] or fn['external_functions']
+                or fn.get('forced_match') or fn.get('rodata')):
+            raise ValueError('Additional overlay root is not the complete published dependency-free C')
+        for kind, symbol, folder in [('native', name, 'src/overlays'), ('guest', fn['guest_name'], 'src/xport')]:
+            if sha(source_body(root, fn[kind + '_source'], symbol, folder).encode()) != fn[kind + '_body_sha256']:
+                raise ValueError('Additional overlay source body changed')
+    by_build = {v['build']: v for v in versions}
+    for row in evidence['additional_counterparts']:
+        version = by_build.get(row['build'])
+        fn = functions.get(row['name'])
+        if version is None or fn is None:
+            raise ValueError('Additional overlay scope has an unknown build or function')
+        old = original[row['build']]
+        if (any(row[k] != old[k] for k in ('version', 'executable_sha256', 'core_sha256', 'startup_gp',
+                                           'bank', 'file_sha256', 'load_address'))
+                or row['size'] != fn['size'] or row['target_sha256'] != fn['target_sha256']
+                or int(row['address'], 16) != int(row['load_address'], 16) + row['file_offset']
+                or type(row['file_offset']) is not int or row['file_offset'] % 4
+                or not 8 <= row['file_offset'] < row['file_offset'] + row['size'] <= files[row['build']]['BIN/INIT.OVL']['size']
+                or row['complete_body_candidates'] != 1 or row['progress_credit'] != 0
+                or row['preceding_return_context_identical'] is not True
+                or not HASH.fullmatch(row['preceding_return_sha256'])
+                or set(row['compiled']) != {'native', 'guest'}):
+            raise ValueError('Additional native overlay scope lost its image/entry/boundary proof')
+        anchors = row['complete_caller_anchors']
+        if [a['name'] for a in anchors] != callers[row['name']]:
+            raise ValueError('Additional overlay scope lacks its complete independent callers')
+        for anchor in anchors:
+            caller = published[anchor['name']]
+            if (anchor['US_address'] != caller['address'] or anchor['US_sha256'] != caller['target_sha256']
+                    or anchor['size'] != caller['size'] or not HASH.fullmatch(anchor['target_sha256'])
+                    or anchor['unique_full_context'] is not True or anchor['internal_control_flow_preserved'] is not True
+                    or type(anchor['call_offset']) is not int or anchor['call_offset'] % 4
+                    or not 0 <= anchor['call_offset'] < caller['size']
+                    or int(anchor['callsite'], 16) != int(anchor['address'], 16) + anchor['call_offset']
+                    or anchor['genuine_jal_target'] != row['address']
+                    or not int(row['load_address'], 16) + 8 <= int(anchor['address'], 16)
+                    < int(anchor['address'], 16) + caller['size'] <= int(row['load_address'], 16) + files[row['build']]['BIN/INIT.OVL']['size']):
+                raise ValueError('Additional overlay caller lost its complete published source/transfer identity')
+            if sha(source_body(root, caller['native_source'], caller['name'], 'src/overlays').encode()) != caller['native_body_sha256']:
+                raise ValueError('Additional overlay published caller C changed')
+        for kind, compiled in row['compiled'].items():
+            if (compiled['exact'] is not True or compiled['compiled_size'] != fn['size']
+                    or compiled['compiled_sha256'] != fn['target_sha256']
+                    or compiled['body_sha256'] != fn[kind + '_body_sha256']
+                    or compiled['header_sha256'] != unit['header_sha256']
+                    or compiled['profile']['compiler'] != fn['compiler']
+                    or compiled['source'] != fn[kind + '_source']
+                    or compiled['symbol'] != (fn['name'] if kind == 'native' else fn['guest_name'])):
+                raise ValueError('Additional overlay whole native/guest compiler proof differs')
+        for other in [old] + result[row['build']]:
+            if (row['name'] == other['name'] or max(row['file_offset'], other['file_offset'])
+                    < min(row['file_offset'] + row['size'], other['file_offset'] + other['size'])):
+                raise ValueError('Additional overlay code scopes duplicate or overlap')
+        result[row['build']].append(row)
+    if any({row['name'] for row in rows} != set(functions) for rows in result.values()):
+        raise ValueError('Additional overlay proof omits a regional counterpart')
+    return result
 
 
 def tracking(root=ROOT):
@@ -164,7 +244,7 @@ def tracking(root=ROOT):
         for path, row in sorted(files[name].items()):
             original = baseline[path]
             identical = (row['size'], row['sha256']) == (original['size'], original['sha256'])
-            scoped = 68 if path == 'BIN/INIT.OVL' else 0
+            scoped = sum(p['size'] for p in scopes[name]) if path == 'BIN/INIT.OVL' else 0
             counterparts.append(dict(
                 path=path, size=row['size'], sha256=row['sha256'],
                 relation_to_us='identical_file' if identical else 'changed_file',
@@ -174,24 +254,25 @@ def tracking(root=ROOT):
                 byte_observations=observations[(name, path)],
                 scope_status='partial_native_code_scope' if scoped else 'unmapped',
                 unmapped_file_bytes=row['size'] - scoped))
-        proof = scopes[name]
+        proofs = scopes[name]
+        code_size = sum(p['size'] for p in proofs)
         rows.append(dict(
             build=name, version=version['version'], executable_sha256=version['executable_sha256'],
             overlay_count=len(counterparts),
             file_relations=dict(Counter(r['relation_to_us'] for r in counterparts)),
             total_file_bytes=sum(r['size'] for r in counterparts),
             qualified_code_scopes=[{k: proof[k] for k in ('bank', 'name', 'file_offset', 'address', 'size',
-                                                         'target_sha256', 'load_address', 'scope')}],
+                                                         'target_sha256', 'load_address', 'scope')} for proof in proofs],
             qualified_data_scopes=[], qualified_padding_scopes=[],
-            code_differences=dict(verified_identical_bytes=68, verified_different_bytes=0,
+            code_differences=dict(verified_identical_bytes=code_size, verified_different_bytes=0,
                                   remainder='unmapped_not_a_whole_bank_code_comparison'),
             data_differences=None, padding_differences=None,
-            exact_c_counterparts=[dict(name=proof['name'], size=68, evidence=EVIDENCE,
-                                       status='native_and_guest_whole_C_exact_canonical_report_pending_publication')],
+            exact_c_counterparts=[dict(name=proof['name'], size=proof['size'], evidence=EVIDENCE,
+                                       status='native_and_guest_whole_C_exact_canonical_report_pending_publication') for proof in proofs],
             files=counterparts))
     return dict(
         schema_version=1,
-        status='whole_file_differences_and_six_bounded_INIT_scopes_tracked_for_canonical_reports',
+        status='whole_file_differences_and_bounded_INIT_scopes_tracked_for_canonical_reports',
         inputs={path: sha((root / path).read_bytes()) for path in (INVENTORY, REGISTRY, EVIDENCE)},
         baseline=BASELINE,
         us_file_alias_groups=[
@@ -201,20 +282,23 @@ def tracking(root=ROOT):
             for path, row in sorted(baseline.items())],
         regions=rows,
         distinct_qualified_code_contents=[dict(
-            bank='INIT', name='InitClearRecords', size=68,
-            sha256=evidence['baseline']['function']['target_sha256'],
-            us_reference_commit=evidence['published_us_commit'],
-            regional_instances=[dict(build=r['build'], address=scopes[r['build']]['address']) for r in rows])],
-        independently_exact_counterpart_bytes=408,
-        matched_code_bytes_added=408, matched_data_bytes_added=0, unique_reconstructed_bytes_added=0,
+            bank='INIT', name=fn['name'], size=fn['size'], sha256=fn['target_sha256'],
+            us_reference_commit=evidence['published_us_commit'] if fn['name'] == evidence['name']
+            else evidence['additional_published_us_commit'],
+            regional_instances=[dict(build=r['build'], address=next(p['address'] for p in scopes[r['build']]
+                                                                    if p['name'] == fn['name'])) for r in rows])
+            for fn in [evidence['baseline']['function']] + evidence.get('additional_functions', [])],
+        independently_exact_counterpart_bytes=sum(r['code_differences']['verified_identical_bytes'] for r in rows),
+        matched_code_bytes_added=sum(r['code_differences']['verified_identical_bytes'] for r in rows),
+        matched_data_bytes_added=0, unique_reconstructed_bytes_added=0,
         publication_status='local_report_change_pending_sole_integrator',
         limits=[
             'File identities and supplied release labels come from the existing authenticated extraction inventory; this is not a new disc-revision certification.',
             'A different whole-file hash does not identify a code, data, padding, relocation or behavior change; null differences mean unknown, not zero.',
-            'Only INIT InitClearRecords/68 has independent native loader/load-address/entry/context and complete linked native/guest C proof per region. All other file bytes stay unmapped.',
+            'Only the explicitly listed closed INIT routines have independent native loader/load-address/entry/context and complete linked native/guest C proof per region. All other file bytes stay unmapped.',
             'Byte-identical file aliases are not independent source reconstructions or proof of entries, load addresses, GP, globals, callees or ABI.',
             'The US scopes and published overlay C are references only; no US range, binding, compiler result or percentage transfers to another image.',
-            'Six independently exact 68-byte counterparts add 408 regional report bytes of one existing C body, not new unique C; remote publication remains separate.',
+            'Per-release verification bytes reuse existing US C bodies, not new unique C; remote publication remains separate.',
             'Prototype file differences remain in the original inventory; prototype qualification and regional backlog do not block US retail acceptance.',
             'Local --authenticate checks file fingerprints only, never promotes a native scope or changes progress reports.',
         ])
@@ -253,7 +337,7 @@ def main():
             raise ValueError('Regional overlay tracking differs from its pinned inventory/registry')
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(1, str(error) + '\n')
-    print('Regional overlay tracking and six bounded INIT/68 proofs verified; report publication is separate.')
+    print('Regional overlay tracking and bounded INIT proofs verified; report publication is separate.')
 
 
 if __name__ == '__main__':

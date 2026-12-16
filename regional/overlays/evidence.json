@@ -1,5 +1,5 @@
 {
- "schema_version": 1,
+ "schema_version": 2,
  "published_us_commit": "05855ca5757cfd64f982bba6b055ae10ee32094b",
  "name": "InitClearRecords",
  "baseline": {
@@ -2676,7 +2676,11 @@
   "File-call hooks model opaque provider effects; two native loader executions per image establish the unbuffered destination route only.",
   "Seven bounded original-effect cases per image are not extra host-C proofs; record padding and word14 are preserved.",
   "Same-offset byte differences and observed zero suffixes are raw file observations, not code/data/padding classifications.",
-  "Exact native/guest compiler proofs are proposed regional counterparts, not generated report progress or publication."
+  "Exact native/guest compiler proofs are proposed regional counterparts, not generated report progress or publication.",
+  "Twelve additional INIT box counterparts have independently unique complete published-C caller context, actual JAL entry and unchanged preceding-return boundaries.",
+  "The existing independently verified INIT destination/loader and authenticated startup GP are reused, not inferred from a file address shift.",
+  "Only 444 closed native code bytes per region are supported. Caller contexts are not code credit; all other file bytes remain unmapped.",
+  "These twelve counterparts add 2256 per-region verification bytes and zero unique C; canonical reports and actual remote publication remain separate."
  ],
  "tools": {
   "toolchain_manifest_sha256": "e0789dd3ff8d317228b9a006f00024e103ee8d1aafdfb36f106ee9559f8083e6",
@@ -2692,5 +2696,4122 @@
    "maspsx_adapter.py": "fc99175353a12fb94ccbaaea635447e8ac073814c9d086a5cef8aad73b62e48d"
   }
  },
- "compiler_cache_enabled": false
+ "compiler_cache_enabled": false,
+ "additional_published_us_commit": "d479fdd27824f0bda5fdea85497fcdb5817bfdae",
+ "additional_functions": [
+  {
+   "name": "ObjectMakeMinimumBox",
+   "guest_name": "sf_ObjectMakeMinimumBox",
+   "address": "0x8014e748",
+   "size": 188,
+   "target_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+   "native_source": "src/overlays/init.c",
+   "native_body_sha256": "f3fb6a42775aa691dee693cb58e1843068c3ad4a72cd585856f9a71c996715d0",
+   "guest_source": "src/xport/overlays/init/counterparts.c",
+   "guest_body_sha256": "2a4df16b4e9923983af0ffee3422472808c0fd562993b8b6d9e5e5acb0ac4e75",
+   "compiler": "gcc-2.7.2-psx",
+   "compiler_extra_flags": [],
+   "assembler_flags": [],
+   "global_symbols": [],
+   "external_functions": []
+  },
+  {
+   "name": "ObjectMakeMaximumBox",
+   "guest_name": "sf_ObjectMakeMaximumBox",
+   "address": "0x8014e804",
+   "size": 188,
+   "target_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+   "native_source": "src/overlays/init.c",
+   "native_body_sha256": "ca41f03bf06d98b469f103028ecd3ad95cdb81e201b91ecb257c75f45160b6e0",
+   "guest_source": "src/xport/overlays/init/counterparts.c",
+   "guest_body_sha256": "09bf37024ee9690622640ba4344bbfb2ff3b83cd90618bc2078fdc97bcbbae62",
+   "compiler": "gcc-2.7.2-psx",
+   "compiler_extra_flags": [],
+   "assembler_flags": [],
+   "global_symbols": [],
+   "external_functions": []
+  }
+ ],
+ "additional_counterparts": [
+  {
+   "build": "ntsc-j",
+   "version": "SLPS_022.16_MAIN",
+   "executable_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
+   "core_sha256": "d9c8bde25fc3d05a385d94026cbeadca59aacb547fb69fe9da1762d5f30f1b78",
+   "startup_gp": "0x80116470",
+   "bank": "INIT",
+   "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
+   "load_address": "0x8014c750",
+   "name": "ObjectMakeMinimumBox",
+   "file_offset": 10340,
+   "address": "0x8014efb4",
+   "size": 188,
+   "target_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+   "preceding_return_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "preceding_return_context_identical": true,
+   "complete_body_candidates": 1,
+   "complete_caller_anchors": [
+    {
+     "name": "GLASSObjInit",
+     "US_address": "0x8014f818",
+     "address": "0x80150084",
+     "size": 620,
+     "US_sha256": "fe168c2bab01cef917ed1265da4c7a7c397ecbab2ae1947af16825f97e840e03",
+     "target_sha256": "15556505e810bc0f24d61327dcb96b184daf595207f5ef3db203d7b6cbe0b40c",
+     "normalized_sha256": "cb0f897bd545a6142e8f28e16c2c3b0c194aa61e6561a499b7fc718077edab43",
+     "call_offset": 588,
+     "callsite": "0x801502d0",
+     "genuine_jal_target": "0x8014efb4",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 28,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d004"
+      },
+      {
+       "instruction_offset": 112,
+       "kind": "jump",
+       "source_address": "0x80076990",
+       "target_address": "0x80076fec"
+      },
+      {
+       "instruction_offset": 216,
+       "kind": "jump",
+       "source_address": "0x8014f93c",
+       "target_address": "0x801501a8"
+      },
+      {
+       "instruction_offset": 328,
+       "kind": "jump",
+       "source_address": "0x8014f974",
+       "target_address": "0x801501e0"
+      },
+      {
+       "instruction_offset": 372,
+       "kind": "jump",
+       "source_address": "0x8014f9c4",
+       "target_address": "0x80150230"
+      },
+      {
+       "instruction_offset": 460,
+       "kind": "jump",
+       "source_address": "0x8014f9f8",
+       "target_address": "0x80150264"
+      },
+      {
+       "instruction_offset": 500,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012cfa8"
+      },
+      {
+       "instruction_offset": 508,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80032d10"
+      },
+      {
+       "instruction_offset": 516,
+       "kind": "jump",
+       "source_address": "0x8014fa5c",
+       "target_address": "0x801502c8"
+      },
+      {
+       "instruction_offset": 528,
+       "kind": "absolute",
+       "source_address": "0x80130c88",
+       "target_address": "0x80131360"
+      },
+      {
+       "instruction_offset": 588,
+       "kind": "jump",
+       "source_address": "0x8014e748",
+       "target_address": "0x8014efb4"
+      }
+     ]
+    },
+    {
+     "name": "LIGHTObjInit",
+     "US_address": "0x8014fd78",
+     "address": "0x801505e4",
+     "size": 976,
+     "US_sha256": "40cbfae9e85b08c21ebd7e01c8d2b02245eccccf53ca33875f56f401921c8892",
+     "target_sha256": "c0129dec5d9475477ceda19d804babde9bd9d7d43a5eb433b2f63f8e29a7563c",
+     "normalized_sha256": "b618df0ed506f883aedbd57da9ca3d9c13da168877daf32296867faae47517b9",
+     "call_offset": 336,
+     "callsite": "0x80150734",
+     "genuine_jal_target": "0x8014efb4",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 28,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d004"
+      },
+      {
+       "instruction_offset": 156,
+       "kind": "jump",
+       "source_address": "0x8015389c",
+       "target_address": "0x80154108"
+      },
+      {
+       "instruction_offset": 180,
+       "kind": "jump",
+       "source_address": "0x8014feb8",
+       "target_address": "0x80150724"
+      },
+      {
+       "instruction_offset": 336,
+       "kind": "jump",
+       "source_address": "0x8014e748",
+       "target_address": "0x8014efb4"
+      },
+      {
+       "instruction_offset": 428,
+       "kind": "jump",
+       "source_address": "0x8014e804",
+       "target_address": "0x8014f070"
+      },
+      {
+       "instruction_offset": 456,
+       "kind": "jump",
+       "source_address": "0x80022940",
+       "target_address": "0x80022ecc"
+      },
+      {
+       "instruction_offset": 480,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150964"
+      },
+      {
+       "instruction_offset": 628,
+       "kind": "absolute",
+       "source_address": "0x80130c88",
+       "target_address": "0x80131360"
+      },
+      {
+       "instruction_offset": 688,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150964"
+      },
+      {
+       "instruction_offset": 764,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150964"
+      },
+      {
+       "instruction_offset": 808,
+       "kind": "jump",
+       "source_address": "0x80048884",
+       "target_address": "0x80048ed8"
+      },
+      {
+       "instruction_offset": 824,
+       "kind": "jump",
+       "source_address": "0x800223e0",
+       "target_address": "0x8002296c"
+      },
+      {
+       "instruction_offset": 860,
+       "kind": "jump",
+       "source_address": "0x8006e0d8",
+       "target_address": "0x8006e734"
+      },
+      {
+       "instruction_offset": 868,
+       "kind": "jump",
+       "source_address": "0x801500fc",
+       "target_address": "0x80150968"
+      },
+      {
+       "instruction_offset": 912,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012cfa8"
+      },
+      {
+       "instruction_offset": 920,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80032d10"
+      },
+      {
+       "instruction_offset": 928,
+       "kind": "jump",
+       "source_address": "0x80150130",
+       "target_address": "0x8015099c"
+      }
+     ]
+    },
+    {
+     "name": "SWITCHObjInit",
+     "US_address": "0x8015037c",
+     "address": "0x80150be8",
+     "size": 400,
+     "US_sha256": "ad8d91f3355e522ecaaab746feb44b5bbfb1e7ab923cccfd7df783d8bf7f5223",
+     "target_sha256": "af57bdca69e7b2ddc0fb979723296f2b179f36705e06eea25f8ec2ce3e441f53",
+     "normalized_sha256": "6fdd6b21442c709282dd7213f20f01cba2947dadaf663bb23dbd6f3c3c6c4e71",
+     "call_offset": 316,
+     "callsite": "0x80150d24",
+     "genuine_jal_target": "0x8014efb4",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 36,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d004"
+      },
+      {
+       "instruction_offset": 76,
+       "kind": "jump",
+       "source_address": "0x801503e8",
+       "target_address": "0x80150c54"
+      },
+      {
+       "instruction_offset": 288,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012cfa8"
+      },
+      {
+       "instruction_offset": 296,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80032d10"
+      },
+      {
+       "instruction_offset": 316,
+       "kind": "jump",
+       "source_address": "0x8014e748",
+       "target_address": "0x8014efb4"
+      },
+      {
+       "instruction_offset": 352,
+       "kind": "jump",
+       "source_address": "0x8014eb54",
+       "target_address": "0x8014f3c0"
+      },
+      {
+       "instruction_offset": 360,
+       "kind": "jump",
+       "source_address": "0x801504f4",
+       "target_address": "0x80150d60"
+      }
+     ]
+    }
+   ],
+   "progress_credit": 0,
+   "scope": "only_this_closed_188_byte_native_function_not_whole_INIT",
+   "compiled": {
+    "native": {
+     "symbol": "ObjectMakeMinimumBox",
+     "source": "src/overlays/init.c",
+     "body_sha256": "f3fb6a42775aa691dee693cb58e1843068c3ad4a72cd585856f9a71c996715d0",
+     "header": "include/sf/overlay_init.h",
+     "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+     "profile": {
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_NTSC_J"
+      ]
+     },
+     "compiled_size": 188,
+     "compiled_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+     "exact": true,
+     "preprocessed_sha256": "b1b164a4381b9b0fe5219c1120df63d0754077f736887669e9ce61ad9173e375",
+     "linker_sha256": "f1d4cbe498d79de265c8327d41072f2889c5c815668d3ab369468f2055f5bc2b",
+     "linked_artifact": "local/build/regional-overlay-boxes/SLPS_022.16_MAIN/overlay-matching/INIT/ObjectMakeMinimumBox/native/function.elf",
+     "linked_artifact_sha256": "5590ccf16d228786ace02041d08745c49f46000efb76acfd968881aeaee31239",
+     "base_artifact": "local/build/regional-overlay-boxes/SLPS_022.16_MAIN/overlay-matching/INIT/ObjectMakeMinimumBox/native/base.elf",
+     "base_artifact_sha256": "58d094cc690e174884bcf1d1fd322cada8d25e662b813145ba959485cfd13f5d"
+    },
+    "guest": {
+     "symbol": "sf_ObjectMakeMinimumBox",
+     "source": "src/xport/overlays/init/counterparts.c",
+     "body_sha256": "2a4df16b4e9923983af0ffee3422472808c0fd562993b8b6d9e5e5acb0ac4e75",
+     "header": "include/sf/overlay_init.h",
+     "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+     "profile": {
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_NTSC_J"
+      ]
+     },
+     "compiled_size": 188,
+     "compiled_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+     "exact": true,
+     "preprocessed_sha256": "97ef08f4899bc52c043753ae4f2c60282c3648fb0d78dbd37621df548fda61c6",
+     "linker_sha256": "f1d4cbe498d79de265c8327d41072f2889c5c815668d3ab369468f2055f5bc2b",
+     "linked_artifact": "local/build/regional-overlay-boxes/SLPS_022.16_MAIN/overlay-matching/INIT/ObjectMakeMinimumBox/guest/function.elf",
+     "linked_artifact_sha256": "975c883e80356a16ada2170aa3c6ac2e9754ce40ef7e3b99e959546222ea6d90",
+     "base_artifact": "local/build/regional-overlay-boxes/SLPS_022.16_MAIN/overlay-matching/INIT/ObjectMakeMinimumBox/guest/base.elf",
+     "base_artifact_sha256": "7af15f12ef17efdb683a2b423e602cbf52d714956382113dfa63b77250027961"
+    }
+   }
+  },
+  {
+   "build": "ntsc-j",
+   "version": "SLPS_022.16_MAIN",
+   "executable_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
+   "core_sha256": "d9c8bde25fc3d05a385d94026cbeadca59aacb547fb69fe9da1762d5f30f1b78",
+   "startup_gp": "0x80116470",
+   "bank": "INIT",
+   "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
+   "load_address": "0x8014c750",
+   "name": "ObjectMakeMaximumBox",
+   "file_offset": 10528,
+   "address": "0x8014f070",
+   "size": 188,
+   "target_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+   "preceding_return_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "preceding_return_context_identical": true,
+   "complete_body_candidates": 1,
+   "complete_caller_anchors": [
+    {
+     "name": "INTERACTObjInit",
+     "US_address": "0x8014fa84",
+     "address": "0x801502f0",
+     "size": 540,
+     "US_sha256": "637f00cf812934fae2c78cd8b9f6222ec20ef1225aa5d308b025508ff05e6cf2",
+     "target_sha256": "78310b9ef15dc736c749fcf0314ba87ba6678a894d22c2853d7703742af93169",
+     "normalized_sha256": "4d42a534c93c0de22b3e5db21cb0d24738c18865fa134979edb5b52244f22dce",
+     "call_offset": 404,
+     "callsite": "0x80150484",
+     "genuine_jal_target": "0x8014f070",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 32,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d004"
+      },
+      {
+       "instruction_offset": 40,
+       "kind": "jump",
+       "source_address": "0x8014eb54",
+       "target_address": "0x8014f3c0"
+      },
+      {
+       "instruction_offset": 52,
+       "kind": "jump",
+       "source_address": "0x8015389c",
+       "target_address": "0x80154108"
+      },
+      {
+       "instruction_offset": 104,
+       "kind": "jump",
+       "source_address": "0x8014fb30",
+       "target_address": "0x8015039c"
+      },
+      {
+       "instruction_offset": 132,
+       "kind": "jump",
+       "source_address": "0x8014fb30",
+       "target_address": "0x8015039c"
+      },
+      {
+       "instruction_offset": 140,
+       "kind": "jump",
+       "source_address": "0x8014e8c0",
+       "target_address": "0x8014f12c"
+      },
+      {
+       "instruction_offset": 164,
+       "kind": "jump",
+       "source_address": "0x8014fb38",
+       "target_address": "0x801503a4"
+      },
+      {
+       "instruction_offset": 196,
+       "kind": "jump",
+       "source_address": "0x8014fc88",
+       "target_address": "0x801504f4"
+      },
+      {
+       "instruction_offset": 212,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012cfa8"
+      },
+      {
+       "instruction_offset": 236,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80032d10"
+      },
+      {
+       "instruction_offset": 244,
+       "kind": "jump",
+       "source_address": "0x8014fc88",
+       "target_address": "0x801504f4"
+      },
+      {
+       "instruction_offset": 260,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012cfa8"
+      },
+      {
+       "instruction_offset": 268,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80032d10"
+      },
+      {
+       "instruction_offset": 360,
+       "kind": "jump",
+       "source_address": "0x8014fc88",
+       "target_address": "0x801504f4"
+      },
+      {
+       "instruction_offset": 388,
+       "kind": "jump",
+       "source_address": "0x8014fc88",
+       "target_address": "0x801504f4"
+      },
+      {
+       "instruction_offset": 404,
+       "kind": "jump",
+       "source_address": "0x8014e804",
+       "target_address": "0x8014f070"
+      },
+      {
+       "instruction_offset": 420,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012cfa8"
+      },
+      {
+       "instruction_offset": 428,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80032d10"
+      }
+     ]
+    },
+    {
+     "name": "LIGHTObjInit",
+     "US_address": "0x8014fd78",
+     "address": "0x801505e4",
+     "size": 976,
+     "US_sha256": "40cbfae9e85b08c21ebd7e01c8d2b02245eccccf53ca33875f56f401921c8892",
+     "target_sha256": "c0129dec5d9475477ceda19d804babde9bd9d7d43a5eb433b2f63f8e29a7563c",
+     "normalized_sha256": "b618df0ed506f883aedbd57da9ca3d9c13da168877daf32296867faae47517b9",
+     "call_offset": 428,
+     "callsite": "0x80150790",
+     "genuine_jal_target": "0x8014f070",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 28,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d004"
+      },
+      {
+       "instruction_offset": 156,
+       "kind": "jump",
+       "source_address": "0x8015389c",
+       "target_address": "0x80154108"
+      },
+      {
+       "instruction_offset": 180,
+       "kind": "jump",
+       "source_address": "0x8014feb8",
+       "target_address": "0x80150724"
+      },
+      {
+       "instruction_offset": 336,
+       "kind": "jump",
+       "source_address": "0x8014e748",
+       "target_address": "0x8014efb4"
+      },
+      {
+       "instruction_offset": 428,
+       "kind": "jump",
+       "source_address": "0x8014e804",
+       "target_address": "0x8014f070"
+      },
+      {
+       "instruction_offset": 456,
+       "kind": "jump",
+       "source_address": "0x80022940",
+       "target_address": "0x80022ecc"
+      },
+      {
+       "instruction_offset": 480,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150964"
+      },
+      {
+       "instruction_offset": 628,
+       "kind": "absolute",
+       "source_address": "0x80130c88",
+       "target_address": "0x80131360"
+      },
+      {
+       "instruction_offset": 688,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150964"
+      },
+      {
+       "instruction_offset": 764,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150964"
+      },
+      {
+       "instruction_offset": 808,
+       "kind": "jump",
+       "source_address": "0x80048884",
+       "target_address": "0x80048ed8"
+      },
+      {
+       "instruction_offset": 824,
+       "kind": "jump",
+       "source_address": "0x800223e0",
+       "target_address": "0x8002296c"
+      },
+      {
+       "instruction_offset": 860,
+       "kind": "jump",
+       "source_address": "0x8006e0d8",
+       "target_address": "0x8006e734"
+      },
+      {
+       "instruction_offset": 868,
+       "kind": "jump",
+       "source_address": "0x801500fc",
+       "target_address": "0x80150968"
+      },
+      {
+       "instruction_offset": 912,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012cfa8"
+      },
+      {
+       "instruction_offset": 920,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80032d10"
+      },
+      {
+       "instruction_offset": 928,
+       "kind": "jump",
+       "source_address": "0x80150130",
+       "target_address": "0x8015099c"
+      }
+     ]
+    }
+   ],
+   "progress_credit": 0,
+   "scope": "only_this_closed_188_byte_native_function_not_whole_INIT",
+   "compiled": {
+    "native": {
+     "symbol": "ObjectMakeMaximumBox",
+     "source": "src/overlays/init.c",
+     "body_sha256": "ca41f03bf06d98b469f103028ecd3ad95cdb81e201b91ecb257c75f45160b6e0",
+     "header": "include/sf/overlay_init.h",
+     "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+     "profile": {
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_NTSC_J"
+      ]
+     },
+     "compiled_size": 188,
+     "compiled_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+     "exact": true,
+     "preprocessed_sha256": "9e9bbbafda2e90fdcfccf88b71e9401e13a284069607837798a367da2d7205bf",
+     "linker_sha256": "95c58c73b4ec8b98062c73079cb65196ded60b670e2c0653e4b6fe1ff56d3a67",
+     "linked_artifact": "local/build/regional-overlay-boxes/SLPS_022.16_MAIN/overlay-matching/INIT/ObjectMakeMaximumBox/native/function.elf",
+     "linked_artifact_sha256": "18d71c96273d9a137970a938fdcead771ace8920a80f9a166b42a13f4b5d2501",
+     "base_artifact": "local/build/regional-overlay-boxes/SLPS_022.16_MAIN/overlay-matching/INIT/ObjectMakeMaximumBox/native/base.elf",
+     "base_artifact_sha256": "f7b262af66aeee2412c4024dbf847a8a48b43c1f56d05bb7301d9c18b62a5446"
+    },
+    "guest": {
+     "symbol": "sf_ObjectMakeMaximumBox",
+     "source": "src/xport/overlays/init/counterparts.c",
+     "body_sha256": "09bf37024ee9690622640ba4344bbfb2ff3b83cd90618bc2078fdc97bcbbae62",
+     "header": "include/sf/overlay_init.h",
+     "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+     "profile": {
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_NTSC_J"
+      ]
+     },
+     "compiled_size": 188,
+     "compiled_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+     "exact": true,
+     "preprocessed_sha256": "63bf3e57178614ec99da9521f0f7e662d71337fe56be18bbedd2afb1c1e4d45f",
+     "linker_sha256": "95c58c73b4ec8b98062c73079cb65196ded60b670e2c0653e4b6fe1ff56d3a67",
+     "linked_artifact": "local/build/regional-overlay-boxes/SLPS_022.16_MAIN/overlay-matching/INIT/ObjectMakeMaximumBox/guest/function.elf",
+     "linked_artifact_sha256": "d0a40398478a69cfe6dcaecea7cae2219033c0de4ad86785d60d0f08fc28368b",
+     "base_artifact": "local/build/regional-overlay-boxes/SLPS_022.16_MAIN/overlay-matching/INIT/ObjectMakeMaximumBox/guest/base.elf",
+     "base_artifact_sha256": "05a41728f37d7ba0135eb9662e48dff89932ceb2fec4b158a30c8798fe23fd39"
+    }
+   }
+  },
+  {
+   "build": "pal-e",
+   "version": "SCES_019.10_MAIN",
+   "executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
+   "core_sha256": "488d59e911304133afe1c9488d72d539cb48fb923bb36bd1ebba9b74533305fe",
+   "startup_gp": "0x801168fc",
+   "bank": "INIT",
+   "file_sha256": "85e73e73c2b23ca4de1b075f9f7035beea3fc1027c98865f19a9826c27cb958b",
+   "load_address": "0x8014cc28",
+   "name": "ObjectMakeMinimumBox",
+   "file_offset": 9904,
+   "address": "0x8014f2d8",
+   "size": 188,
+   "target_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+   "preceding_return_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "preceding_return_context_identical": true,
+   "complete_body_candidates": 1,
+   "complete_caller_anchors": [
+    {
+     "name": "GLASSObjInit",
+     "US_address": "0x8014f818",
+     "address": "0x801503a8",
+     "size": 620,
+     "US_sha256": "fe168c2bab01cef917ed1265da4c7a7c397ecbab2ae1947af16825f97e840e03",
+     "target_sha256": "784af34f5963875e12a090e20f0e5151f407ec4fc7b6bd8b22543c51766de212",
+     "normalized_sha256": "cb0f897bd545a6142e8f28e16c2c3b0c194aa61e6561a499b7fc718077edab43",
+     "call_offset": 588,
+     "callsite": "0x801505f4",
+     "genuine_jal_target": "0x8014f2d8",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 28,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d4d4"
+      },
+      {
+       "instruction_offset": 112,
+       "kind": "jump",
+       "source_address": "0x80076990",
+       "target_address": "0x80076fec"
+      },
+      {
+       "instruction_offset": 216,
+       "kind": "jump",
+       "source_address": "0x8014f93c",
+       "target_address": "0x801504cc"
+      },
+      {
+       "instruction_offset": 328,
+       "kind": "jump",
+       "source_address": "0x8014f974",
+       "target_address": "0x80150504"
+      },
+      {
+       "instruction_offset": 372,
+       "kind": "jump",
+       "source_address": "0x8014f9c4",
+       "target_address": "0x80150554"
+      },
+      {
+       "instruction_offset": 460,
+       "kind": "jump",
+       "source_address": "0x8014f9f8",
+       "target_address": "0x80150588"
+      },
+      {
+       "instruction_offset": 500,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d458"
+      },
+      {
+       "instruction_offset": 508,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80032d0c"
+      },
+      {
+       "instruction_offset": 516,
+       "kind": "jump",
+       "source_address": "0x8014fa5c",
+       "target_address": "0x801505ec"
+      },
+      {
+       "instruction_offset": 528,
+       "kind": "absolute",
+       "source_address": "0x80130c88",
+       "target_address": "0x80131810"
+      },
+      {
+       "instruction_offset": 588,
+       "kind": "jump",
+       "source_address": "0x8014e748",
+       "target_address": "0x8014f2d8"
+      }
+     ]
+    },
+    {
+     "name": "LIGHTObjInit",
+     "US_address": "0x8014fd78",
+     "address": "0x80150908",
+     "size": 976,
+     "US_sha256": "40cbfae9e85b08c21ebd7e01c8d2b02245eccccf53ca33875f56f401921c8892",
+     "target_sha256": "14e4197a6e423c585b70bd8dc408004b842931a89e9478e4f4c16dbf81a8508d",
+     "normalized_sha256": "b618df0ed506f883aedbd57da9ca3d9c13da168877daf32296867faae47517b9",
+     "call_offset": 336,
+     "callsite": "0x80150a58",
+     "genuine_jal_target": "0x8014f2d8",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 28,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d4d4"
+      },
+      {
+       "instruction_offset": 156,
+       "kind": "jump",
+       "source_address": "0x8015389c",
+       "target_address": "0x8015442c"
+      },
+      {
+       "instruction_offset": 180,
+       "kind": "jump",
+       "source_address": "0x8014feb8",
+       "target_address": "0x80150a48"
+      },
+      {
+       "instruction_offset": 336,
+       "kind": "jump",
+       "source_address": "0x8014e748",
+       "target_address": "0x8014f2d8"
+      },
+      {
+       "instruction_offset": 428,
+       "kind": "jump",
+       "source_address": "0x8014e804",
+       "target_address": "0x8014f394"
+      },
+      {
+       "instruction_offset": 456,
+       "kind": "jump",
+       "source_address": "0x80022940",
+       "target_address": "0x80022ec8"
+      },
+      {
+       "instruction_offset": 480,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150c88"
+      },
+      {
+       "instruction_offset": 628,
+       "kind": "absolute",
+       "source_address": "0x80130c88",
+       "target_address": "0x80131810"
+      },
+      {
+       "instruction_offset": 688,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150c88"
+      },
+      {
+       "instruction_offset": 764,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150c88"
+      },
+      {
+       "instruction_offset": 808,
+       "kind": "jump",
+       "source_address": "0x80048884",
+       "target_address": "0x80048ee0"
+      },
+      {
+       "instruction_offset": 824,
+       "kind": "jump",
+       "source_address": "0x800223e0",
+       "target_address": "0x80022968"
+      },
+      {
+       "instruction_offset": 860,
+       "kind": "jump",
+       "source_address": "0x8006e0d8",
+       "target_address": "0x8006e734"
+      },
+      {
+       "instruction_offset": 868,
+       "kind": "jump",
+       "source_address": "0x801500fc",
+       "target_address": "0x80150c8c"
+      },
+      {
+       "instruction_offset": 912,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d458"
+      },
+      {
+       "instruction_offset": 920,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80032d0c"
+      },
+      {
+       "instruction_offset": 928,
+       "kind": "jump",
+       "source_address": "0x80150130",
+       "target_address": "0x80150cc0"
+      }
+     ]
+    },
+    {
+     "name": "SWITCHObjInit",
+     "US_address": "0x8015037c",
+     "address": "0x80150f0c",
+     "size": 400,
+     "US_sha256": "ad8d91f3355e522ecaaab746feb44b5bbfb1e7ab923cccfd7df783d8bf7f5223",
+     "target_sha256": "0a20dfe0a1b46df5d2e5bc1996ecbd34d8370a1f4f36709e63ad71c610a6bf91",
+     "normalized_sha256": "6fdd6b21442c709282dd7213f20f01cba2947dadaf663bb23dbd6f3c3c6c4e71",
+     "call_offset": 316,
+     "callsite": "0x80151048",
+     "genuine_jal_target": "0x8014f2d8",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 36,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d4d4"
+      },
+      {
+       "instruction_offset": 76,
+       "kind": "jump",
+       "source_address": "0x801503e8",
+       "target_address": "0x80150f78"
+      },
+      {
+       "instruction_offset": 288,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d458"
+      },
+      {
+       "instruction_offset": 296,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80032d0c"
+      },
+      {
+       "instruction_offset": 316,
+       "kind": "jump",
+       "source_address": "0x8014e748",
+       "target_address": "0x8014f2d8"
+      },
+      {
+       "instruction_offset": 352,
+       "kind": "jump",
+       "source_address": "0x8014eb54",
+       "target_address": "0x8014f6e4"
+      },
+      {
+       "instruction_offset": 360,
+       "kind": "jump",
+       "source_address": "0x801504f4",
+       "target_address": "0x80151084"
+      }
+     ]
+    }
+   ],
+   "progress_credit": 0,
+   "scope": "only_this_closed_188_byte_native_function_not_whole_INIT",
+   "compiled": {
+    "native": {
+     "symbol": "ObjectMakeMinimumBox",
+     "source": "src/overlays/init.c",
+     "body_sha256": "f3fb6a42775aa691dee693cb58e1843068c3ad4a72cd585856f9a71c996715d0",
+     "header": "include/sf/overlay_init.h",
+     "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+     "profile": {
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_E"
+      ]
+     },
+     "compiled_size": 188,
+     "compiled_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+     "exact": true,
+     "preprocessed_sha256": "b1b164a4381b9b0fe5219c1120df63d0754077f736887669e9ce61ad9173e375",
+     "linker_sha256": "c0685f6bf64e42d0d485e5d09eb7604c9a10b844e36d86c9483b80212652eee0",
+     "linked_artifact": "local/build/regional-overlay-boxes/SCES_019.10_MAIN/overlay-matching/INIT/ObjectMakeMinimumBox/native/function.elf",
+     "linked_artifact_sha256": "6ab305a6b3f771ec9f2dca2f1177ab933348a27a143192d710554efb465b18b1",
+     "base_artifact": "local/build/regional-overlay-boxes/SCES_019.10_MAIN/overlay-matching/INIT/ObjectMakeMinimumBox/native/base.elf",
+     "base_artifact_sha256": "ebe8eb0b13ded048707b9aa955d764f3bffa58411be5f89da9211359d3607561"
+    },
+    "guest": {
+     "symbol": "sf_ObjectMakeMinimumBox",
+     "source": "src/xport/overlays/init/counterparts.c",
+     "body_sha256": "2a4df16b4e9923983af0ffee3422472808c0fd562993b8b6d9e5e5acb0ac4e75",
+     "header": "include/sf/overlay_init.h",
+     "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+     "profile": {
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_E"
+      ]
+     },
+     "compiled_size": 188,
+     "compiled_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+     "exact": true,
+     "preprocessed_sha256": "97ef08f4899bc52c043753ae4f2c60282c3648fb0d78dbd37621df548fda61c6",
+     "linker_sha256": "c0685f6bf64e42d0d485e5d09eb7604c9a10b844e36d86c9483b80212652eee0",
+     "linked_artifact": "local/build/regional-overlay-boxes/SCES_019.10_MAIN/overlay-matching/INIT/ObjectMakeMinimumBox/guest/function.elf",
+     "linked_artifact_sha256": "6c8f01967e01044ad7494958261a1e96acc237e58909003790a8425d1f96e822",
+     "base_artifact": "local/build/regional-overlay-boxes/SCES_019.10_MAIN/overlay-matching/INIT/ObjectMakeMinimumBox/guest/base.elf",
+     "base_artifact_sha256": "aba730aeee5e07aecb48cae3245e2c0ff493ec4f266605c59297321e86e024ab"
+    }
+   }
+  },
+  {
+   "build": "pal-e",
+   "version": "SCES_019.10_MAIN",
+   "executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
+   "core_sha256": "488d59e911304133afe1c9488d72d539cb48fb923bb36bd1ebba9b74533305fe",
+   "startup_gp": "0x801168fc",
+   "bank": "INIT",
+   "file_sha256": "85e73e73c2b23ca4de1b075f9f7035beea3fc1027c98865f19a9826c27cb958b",
+   "load_address": "0x8014cc28",
+   "name": "ObjectMakeMaximumBox",
+   "file_offset": 10092,
+   "address": "0x8014f394",
+   "size": 188,
+   "target_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+   "preceding_return_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "preceding_return_context_identical": true,
+   "complete_body_candidates": 1,
+   "complete_caller_anchors": [
+    {
+     "name": "INTERACTObjInit",
+     "US_address": "0x8014fa84",
+     "address": "0x80150614",
+     "size": 540,
+     "US_sha256": "637f00cf812934fae2c78cd8b9f6222ec20ef1225aa5d308b025508ff05e6cf2",
+     "target_sha256": "4da4853a2b389afea6f6dccb469e00000661355f051c45ab000ff9dfa82d8111",
+     "normalized_sha256": "4d42a534c93c0de22b3e5db21cb0d24738c18865fa134979edb5b52244f22dce",
+     "call_offset": 404,
+     "callsite": "0x801507a8",
+     "genuine_jal_target": "0x8014f394",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 32,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d4d4"
+      },
+      {
+       "instruction_offset": 40,
+       "kind": "jump",
+       "source_address": "0x8014eb54",
+       "target_address": "0x8014f6e4"
+      },
+      {
+       "instruction_offset": 52,
+       "kind": "jump",
+       "source_address": "0x8015389c",
+       "target_address": "0x8015442c"
+      },
+      {
+       "instruction_offset": 104,
+       "kind": "jump",
+       "source_address": "0x8014fb30",
+       "target_address": "0x801506c0"
+      },
+      {
+       "instruction_offset": 132,
+       "kind": "jump",
+       "source_address": "0x8014fb30",
+       "target_address": "0x801506c0"
+      },
+      {
+       "instruction_offset": 140,
+       "kind": "jump",
+       "source_address": "0x8014e8c0",
+       "target_address": "0x8014f450"
+      },
+      {
+       "instruction_offset": 164,
+       "kind": "jump",
+       "source_address": "0x8014fb38",
+       "target_address": "0x801506c8"
+      },
+      {
+       "instruction_offset": 196,
+       "kind": "jump",
+       "source_address": "0x8014fc88",
+       "target_address": "0x80150818"
+      },
+      {
+       "instruction_offset": 212,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d458"
+      },
+      {
+       "instruction_offset": 236,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80032d0c"
+      },
+      {
+       "instruction_offset": 244,
+       "kind": "jump",
+       "source_address": "0x8014fc88",
+       "target_address": "0x80150818"
+      },
+      {
+       "instruction_offset": 260,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d458"
+      },
+      {
+       "instruction_offset": 268,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80032d0c"
+      },
+      {
+       "instruction_offset": 360,
+       "kind": "jump",
+       "source_address": "0x8014fc88",
+       "target_address": "0x80150818"
+      },
+      {
+       "instruction_offset": 388,
+       "kind": "jump",
+       "source_address": "0x8014fc88",
+       "target_address": "0x80150818"
+      },
+      {
+       "instruction_offset": 404,
+       "kind": "jump",
+       "source_address": "0x8014e804",
+       "target_address": "0x8014f394"
+      },
+      {
+       "instruction_offset": 420,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d458"
+      },
+      {
+       "instruction_offset": 428,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80032d0c"
+      }
+     ]
+    },
+    {
+     "name": "LIGHTObjInit",
+     "US_address": "0x8014fd78",
+     "address": "0x80150908",
+     "size": 976,
+     "US_sha256": "40cbfae9e85b08c21ebd7e01c8d2b02245eccccf53ca33875f56f401921c8892",
+     "target_sha256": "14e4197a6e423c585b70bd8dc408004b842931a89e9478e4f4c16dbf81a8508d",
+     "normalized_sha256": "b618df0ed506f883aedbd57da9ca3d9c13da168877daf32296867faae47517b9",
+     "call_offset": 428,
+     "callsite": "0x80150ab4",
+     "genuine_jal_target": "0x8014f394",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 28,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d4d4"
+      },
+      {
+       "instruction_offset": 156,
+       "kind": "jump",
+       "source_address": "0x8015389c",
+       "target_address": "0x8015442c"
+      },
+      {
+       "instruction_offset": 180,
+       "kind": "jump",
+       "source_address": "0x8014feb8",
+       "target_address": "0x80150a48"
+      },
+      {
+       "instruction_offset": 336,
+       "kind": "jump",
+       "source_address": "0x8014e748",
+       "target_address": "0x8014f2d8"
+      },
+      {
+       "instruction_offset": 428,
+       "kind": "jump",
+       "source_address": "0x8014e804",
+       "target_address": "0x8014f394"
+      },
+      {
+       "instruction_offset": 456,
+       "kind": "jump",
+       "source_address": "0x80022940",
+       "target_address": "0x80022ec8"
+      },
+      {
+       "instruction_offset": 480,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150c88"
+      },
+      {
+       "instruction_offset": 628,
+       "kind": "absolute",
+       "source_address": "0x80130c88",
+       "target_address": "0x80131810"
+      },
+      {
+       "instruction_offset": 688,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150c88"
+      },
+      {
+       "instruction_offset": 764,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150c88"
+      },
+      {
+       "instruction_offset": 808,
+       "kind": "jump",
+       "source_address": "0x80048884",
+       "target_address": "0x80048ee0"
+      },
+      {
+       "instruction_offset": 824,
+       "kind": "jump",
+       "source_address": "0x800223e0",
+       "target_address": "0x80022968"
+      },
+      {
+       "instruction_offset": 860,
+       "kind": "jump",
+       "source_address": "0x8006e0d8",
+       "target_address": "0x8006e734"
+      },
+      {
+       "instruction_offset": 868,
+       "kind": "jump",
+       "source_address": "0x801500fc",
+       "target_address": "0x80150c8c"
+      },
+      {
+       "instruction_offset": 912,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d458"
+      },
+      {
+       "instruction_offset": 920,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80032d0c"
+      },
+      {
+       "instruction_offset": 928,
+       "kind": "jump",
+       "source_address": "0x80150130",
+       "target_address": "0x80150cc0"
+      }
+     ]
+    }
+   ],
+   "progress_credit": 0,
+   "scope": "only_this_closed_188_byte_native_function_not_whole_INIT",
+   "compiled": {
+    "native": {
+     "symbol": "ObjectMakeMaximumBox",
+     "source": "src/overlays/init.c",
+     "body_sha256": "ca41f03bf06d98b469f103028ecd3ad95cdb81e201b91ecb257c75f45160b6e0",
+     "header": "include/sf/overlay_init.h",
+     "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+     "profile": {
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_E"
+      ]
+     },
+     "compiled_size": 188,
+     "compiled_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+     "exact": true,
+     "preprocessed_sha256": "9e9bbbafda2e90fdcfccf88b71e9401e13a284069607837798a367da2d7205bf",
+     "linker_sha256": "afdc36f99e3395853da158eda7e26906036995f35adcfd5154a1ce13860203ae",
+     "linked_artifact": "local/build/regional-overlay-boxes/SCES_019.10_MAIN/overlay-matching/INIT/ObjectMakeMaximumBox/native/function.elf",
+     "linked_artifact_sha256": "c03374b1e9970be7331bc76c09e48b07c88f8bbae5031b3c5cfa087d98e05c7c",
+     "base_artifact": "local/build/regional-overlay-boxes/SCES_019.10_MAIN/overlay-matching/INIT/ObjectMakeMaximumBox/native/base.elf",
+     "base_artifact_sha256": "7296226fb66ab284bedac975f65fcf991b009c201f2d424e072b5035026c241b"
+    },
+    "guest": {
+     "symbol": "sf_ObjectMakeMaximumBox",
+     "source": "src/xport/overlays/init/counterparts.c",
+     "body_sha256": "09bf37024ee9690622640ba4344bbfb2ff3b83cd90618bc2078fdc97bcbbae62",
+     "header": "include/sf/overlay_init.h",
+     "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+     "profile": {
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_E"
+      ]
+     },
+     "compiled_size": 188,
+     "compiled_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+     "exact": true,
+     "preprocessed_sha256": "63bf3e57178614ec99da9521f0f7e662d71337fe56be18bbedd2afb1c1e4d45f",
+     "linker_sha256": "afdc36f99e3395853da158eda7e26906036995f35adcfd5154a1ce13860203ae",
+     "linked_artifact": "local/build/regional-overlay-boxes/SCES_019.10_MAIN/overlay-matching/INIT/ObjectMakeMaximumBox/guest/function.elf",
+     "linked_artifact_sha256": "c9385ce8e45b42d1ce3617d245eb11e5689903247ac24b38e7aadb19976df6a6",
+     "base_artifact": "local/build/regional-overlay-boxes/SCES_019.10_MAIN/overlay-matching/INIT/ObjectMakeMaximumBox/guest/base.elf",
+     "base_artifact_sha256": "8a318fed3b34b2fe2adf757c5df9a684476242985c5db214ff4c77beb69d6d56"
+    }
+   }
+  },
+  {
+   "build": "pal-f",
+   "version": "SCES_019.11_MAIN",
+   "executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
+   "core_sha256": "c9127533e6602f28799691d8d86f9fe8f078d49d27081602e0d97f21a26a577c",
+   "startup_gp": "0x801164e0",
+   "bank": "INIT",
+   "file_sha256": "558ff476a54d418ff567b9248a581a0b122ac64407f063a2d819232b7e3c9d7f",
+   "load_address": "0x8014c7a8",
+   "name": "ObjectMakeMinimumBox",
+   "file_offset": 9984,
+   "address": "0x8014eea8",
+   "size": 188,
+   "target_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+   "preceding_return_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "preceding_return_context_identical": true,
+   "complete_body_candidates": 1,
+   "complete_caller_anchors": [
+    {
+     "name": "GLASSObjInit",
+     "US_address": "0x8014f818",
+     "address": "0x8014ff78",
+     "size": 620,
+     "US_sha256": "fe168c2bab01cef917ed1265da4c7a7c397ecbab2ae1947af16825f97e840e03",
+     "target_sha256": "9760050abe181bc614b76341f1c71b9dd700a4c764df08df061556f62446e68d",
+     "normalized_sha256": "cb0f897bd545a6142e8f28e16c2c3b0c194aa61e6561a499b7fc718077edab43",
+     "call_offset": 588,
+     "callsite": "0x801501c4",
+     "genuine_jal_target": "0x8014eea8",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 28,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d054"
+      },
+      {
+       "instruction_offset": 112,
+       "kind": "jump",
+       "source_address": "0x80076990",
+       "target_address": "0x80077298"
+      },
+      {
+       "instruction_offset": 216,
+       "kind": "jump",
+       "source_address": "0x8014f93c",
+       "target_address": "0x8015009c"
+      },
+      {
+       "instruction_offset": 328,
+       "kind": "jump",
+       "source_address": "0x8014f974",
+       "target_address": "0x801500d4"
+      },
+      {
+       "instruction_offset": 372,
+       "kind": "jump",
+       "source_address": "0x8014f9c4",
+       "target_address": "0x80150124"
+      },
+      {
+       "instruction_offset": 460,
+       "kind": "jump",
+       "source_address": "0x8014f9f8",
+       "target_address": "0x80150158"
+      },
+      {
+       "instruction_offset": 500,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012cfb0"
+      },
+      {
+       "instruction_offset": 508,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80032fb0"
+      },
+      {
+       "instruction_offset": 516,
+       "kind": "jump",
+       "source_address": "0x8014fa5c",
+       "target_address": "0x801501bc"
+      },
+      {
+       "instruction_offset": 528,
+       "kind": "absolute",
+       "source_address": "0x80130c88",
+       "target_address": "0x80131368"
+      },
+      {
+       "instruction_offset": 588,
+       "kind": "jump",
+       "source_address": "0x8014e748",
+       "target_address": "0x8014eea8"
+      }
+     ]
+    },
+    {
+     "name": "LIGHTObjInit",
+     "US_address": "0x8014fd78",
+     "address": "0x801504d8",
+     "size": 976,
+     "US_sha256": "40cbfae9e85b08c21ebd7e01c8d2b02245eccccf53ca33875f56f401921c8892",
+     "target_sha256": "7c64d54eba92bab856316863c3ab7906af121e0b0a3cdc89389607277b50ac70",
+     "normalized_sha256": "b618df0ed506f883aedbd57da9ca3d9c13da168877daf32296867faae47517b9",
+     "call_offset": 336,
+     "callsite": "0x80150628",
+     "genuine_jal_target": "0x8014eea8",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 28,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d054"
+      },
+      {
+       "instruction_offset": 156,
+       "kind": "jump",
+       "source_address": "0x8015389c",
+       "target_address": "0x80153ffc"
+      },
+      {
+       "instruction_offset": 180,
+       "kind": "jump",
+       "source_address": "0x8014feb8",
+       "target_address": "0x80150618"
+      },
+      {
+       "instruction_offset": 336,
+       "kind": "jump",
+       "source_address": "0x8014e748",
+       "target_address": "0x8014eea8"
+      },
+      {
+       "instruction_offset": 428,
+       "kind": "jump",
+       "source_address": "0x8014e804",
+       "target_address": "0x8014ef64"
+      },
+      {
+       "instruction_offset": 456,
+       "kind": "jump",
+       "source_address": "0x80022940",
+       "target_address": "0x8002316c"
+      },
+      {
+       "instruction_offset": 480,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150858"
+      },
+      {
+       "instruction_offset": 628,
+       "kind": "absolute",
+       "source_address": "0x80130c88",
+       "target_address": "0x80131368"
+      },
+      {
+       "instruction_offset": 688,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150858"
+      },
+      {
+       "instruction_offset": 764,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150858"
+      },
+      {
+       "instruction_offset": 808,
+       "kind": "jump",
+       "source_address": "0x80048884",
+       "target_address": "0x80049184"
+      },
+      {
+       "instruction_offset": 824,
+       "kind": "jump",
+       "source_address": "0x800223e0",
+       "target_address": "0x80022c0c"
+      },
+      {
+       "instruction_offset": 860,
+       "kind": "jump",
+       "source_address": "0x8006e0d8",
+       "target_address": "0x8006e9e0"
+      },
+      {
+       "instruction_offset": 868,
+       "kind": "jump",
+       "source_address": "0x801500fc",
+       "target_address": "0x8015085c"
+      },
+      {
+       "instruction_offset": 912,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012cfb0"
+      },
+      {
+       "instruction_offset": 920,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80032fb0"
+      },
+      {
+       "instruction_offset": 928,
+       "kind": "jump",
+       "source_address": "0x80150130",
+       "target_address": "0x80150890"
+      }
+     ]
+    },
+    {
+     "name": "SWITCHObjInit",
+     "US_address": "0x8015037c",
+     "address": "0x80150adc",
+     "size": 400,
+     "US_sha256": "ad8d91f3355e522ecaaab746feb44b5bbfb1e7ab923cccfd7df783d8bf7f5223",
+     "target_sha256": "e8238acb17ec4f779af525548439f8d1ba220d981cb6bfbec97c41f07821646c",
+     "normalized_sha256": "6fdd6b21442c709282dd7213f20f01cba2947dadaf663bb23dbd6f3c3c6c4e71",
+     "call_offset": 316,
+     "callsite": "0x80150c18",
+     "genuine_jal_target": "0x8014eea8",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 36,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d054"
+      },
+      {
+       "instruction_offset": 76,
+       "kind": "jump",
+       "source_address": "0x801503e8",
+       "target_address": "0x80150b48"
+      },
+      {
+       "instruction_offset": 288,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012cfb0"
+      },
+      {
+       "instruction_offset": 296,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80032fb0"
+      },
+      {
+       "instruction_offset": 316,
+       "kind": "jump",
+       "source_address": "0x8014e748",
+       "target_address": "0x8014eea8"
+      },
+      {
+       "instruction_offset": 352,
+       "kind": "jump",
+       "source_address": "0x8014eb54",
+       "target_address": "0x8014f2b4"
+      },
+      {
+       "instruction_offset": 360,
+       "kind": "jump",
+       "source_address": "0x801504f4",
+       "target_address": "0x80150c54"
+      }
+     ]
+    }
+   ],
+   "progress_credit": 0,
+   "scope": "only_this_closed_188_byte_native_function_not_whole_INIT",
+   "compiled": {
+    "native": {
+     "symbol": "ObjectMakeMinimumBox",
+     "source": "src/overlays/init.c",
+     "body_sha256": "f3fb6a42775aa691dee693cb58e1843068c3ad4a72cd585856f9a71c996715d0",
+     "header": "include/sf/overlay_init.h",
+     "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+     "profile": {
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_F"
+      ]
+     },
+     "compiled_size": 188,
+     "compiled_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+     "exact": true,
+     "preprocessed_sha256": "b1b164a4381b9b0fe5219c1120df63d0754077f736887669e9ce61ad9173e375",
+     "linker_sha256": "8e71c4c86a5407ac3b42d7c002ddb1bd09bb66f55a5c329e87bcb42200ea8f3a",
+     "linked_artifact": "local/build/regional-overlay-boxes/SCES_019.11_MAIN/overlay-matching/INIT/ObjectMakeMinimumBox/native/function.elf",
+     "linked_artifact_sha256": "2f8f25188969a220aa68fe45b2eda590296b188d8b048da4e84cf0297b96d8b8",
+     "base_artifact": "local/build/regional-overlay-boxes/SCES_019.11_MAIN/overlay-matching/INIT/ObjectMakeMinimumBox/native/base.elf",
+     "base_artifact_sha256": "27ebcd6eb184392e405e00a0d9e381c57bb325d69cb4d88952eaa23d687572e4"
+    },
+    "guest": {
+     "symbol": "sf_ObjectMakeMinimumBox",
+     "source": "src/xport/overlays/init/counterparts.c",
+     "body_sha256": "2a4df16b4e9923983af0ffee3422472808c0fd562993b8b6d9e5e5acb0ac4e75",
+     "header": "include/sf/overlay_init.h",
+     "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+     "profile": {
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_F"
+      ]
+     },
+     "compiled_size": 188,
+     "compiled_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+     "exact": true,
+     "preprocessed_sha256": "97ef08f4899bc52c043753ae4f2c60282c3648fb0d78dbd37621df548fda61c6",
+     "linker_sha256": "8e71c4c86a5407ac3b42d7c002ddb1bd09bb66f55a5c329e87bcb42200ea8f3a",
+     "linked_artifact": "local/build/regional-overlay-boxes/SCES_019.11_MAIN/overlay-matching/INIT/ObjectMakeMinimumBox/guest/function.elf",
+     "linked_artifact_sha256": "f3447af9ad2a212c4f1edd6bcce8d1a5be732b620e71453c8b839d7ed526b068",
+     "base_artifact": "local/build/regional-overlay-boxes/SCES_019.11_MAIN/overlay-matching/INIT/ObjectMakeMinimumBox/guest/base.elf",
+     "base_artifact_sha256": "9bf22c93b0597eeaea9709a6eca91e25253c0dd6932020007b43db904e9aca08"
+    }
+   }
+  },
+  {
+   "build": "pal-f",
+   "version": "SCES_019.11_MAIN",
+   "executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
+   "core_sha256": "c9127533e6602f28799691d8d86f9fe8f078d49d27081602e0d97f21a26a577c",
+   "startup_gp": "0x801164e0",
+   "bank": "INIT",
+   "file_sha256": "558ff476a54d418ff567b9248a581a0b122ac64407f063a2d819232b7e3c9d7f",
+   "load_address": "0x8014c7a8",
+   "name": "ObjectMakeMaximumBox",
+   "file_offset": 10172,
+   "address": "0x8014ef64",
+   "size": 188,
+   "target_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+   "preceding_return_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "preceding_return_context_identical": true,
+   "complete_body_candidates": 1,
+   "complete_caller_anchors": [
+    {
+     "name": "INTERACTObjInit",
+     "US_address": "0x8014fa84",
+     "address": "0x801501e4",
+     "size": 540,
+     "US_sha256": "637f00cf812934fae2c78cd8b9f6222ec20ef1225aa5d308b025508ff05e6cf2",
+     "target_sha256": "85f539c349e0e2ea8d9dc0759d26e5911f7b158aca3117d55a9fc117638a07bd",
+     "normalized_sha256": "4d42a534c93c0de22b3e5db21cb0d24738c18865fa134979edb5b52244f22dce",
+     "call_offset": 404,
+     "callsite": "0x80150378",
+     "genuine_jal_target": "0x8014ef64",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 32,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d054"
+      },
+      {
+       "instruction_offset": 40,
+       "kind": "jump",
+       "source_address": "0x8014eb54",
+       "target_address": "0x8014f2b4"
+      },
+      {
+       "instruction_offset": 52,
+       "kind": "jump",
+       "source_address": "0x8015389c",
+       "target_address": "0x80153ffc"
+      },
+      {
+       "instruction_offset": 104,
+       "kind": "jump",
+       "source_address": "0x8014fb30",
+       "target_address": "0x80150290"
+      },
+      {
+       "instruction_offset": 132,
+       "kind": "jump",
+       "source_address": "0x8014fb30",
+       "target_address": "0x80150290"
+      },
+      {
+       "instruction_offset": 140,
+       "kind": "jump",
+       "source_address": "0x8014e8c0",
+       "target_address": "0x8014f020"
+      },
+      {
+       "instruction_offset": 164,
+       "kind": "jump",
+       "source_address": "0x8014fb38",
+       "target_address": "0x80150298"
+      },
+      {
+       "instruction_offset": 196,
+       "kind": "jump",
+       "source_address": "0x8014fc88",
+       "target_address": "0x801503e8"
+      },
+      {
+       "instruction_offset": 212,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012cfb0"
+      },
+      {
+       "instruction_offset": 236,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80032fb0"
+      },
+      {
+       "instruction_offset": 244,
+       "kind": "jump",
+       "source_address": "0x8014fc88",
+       "target_address": "0x801503e8"
+      },
+      {
+       "instruction_offset": 260,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012cfb0"
+      },
+      {
+       "instruction_offset": 268,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80032fb0"
+      },
+      {
+       "instruction_offset": 360,
+       "kind": "jump",
+       "source_address": "0x8014fc88",
+       "target_address": "0x801503e8"
+      },
+      {
+       "instruction_offset": 388,
+       "kind": "jump",
+       "source_address": "0x8014fc88",
+       "target_address": "0x801503e8"
+      },
+      {
+       "instruction_offset": 404,
+       "kind": "jump",
+       "source_address": "0x8014e804",
+       "target_address": "0x8014ef64"
+      },
+      {
+       "instruction_offset": 420,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012cfb0"
+      },
+      {
+       "instruction_offset": 428,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80032fb0"
+      }
+     ]
+    },
+    {
+     "name": "LIGHTObjInit",
+     "US_address": "0x8014fd78",
+     "address": "0x801504d8",
+     "size": 976,
+     "US_sha256": "40cbfae9e85b08c21ebd7e01c8d2b02245eccccf53ca33875f56f401921c8892",
+     "target_sha256": "7c64d54eba92bab856316863c3ab7906af121e0b0a3cdc89389607277b50ac70",
+     "normalized_sha256": "b618df0ed506f883aedbd57da9ca3d9c13da168877daf32296867faae47517b9",
+     "call_offset": 428,
+     "callsite": "0x80150684",
+     "genuine_jal_target": "0x8014ef64",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 28,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d054"
+      },
+      {
+       "instruction_offset": 156,
+       "kind": "jump",
+       "source_address": "0x8015389c",
+       "target_address": "0x80153ffc"
+      },
+      {
+       "instruction_offset": 180,
+       "kind": "jump",
+       "source_address": "0x8014feb8",
+       "target_address": "0x80150618"
+      },
+      {
+       "instruction_offset": 336,
+       "kind": "jump",
+       "source_address": "0x8014e748",
+       "target_address": "0x8014eea8"
+      },
+      {
+       "instruction_offset": 428,
+       "kind": "jump",
+       "source_address": "0x8014e804",
+       "target_address": "0x8014ef64"
+      },
+      {
+       "instruction_offset": 456,
+       "kind": "jump",
+       "source_address": "0x80022940",
+       "target_address": "0x8002316c"
+      },
+      {
+       "instruction_offset": 480,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150858"
+      },
+      {
+       "instruction_offset": 628,
+       "kind": "absolute",
+       "source_address": "0x80130c88",
+       "target_address": "0x80131368"
+      },
+      {
+       "instruction_offset": 688,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150858"
+      },
+      {
+       "instruction_offset": 764,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150858"
+      },
+      {
+       "instruction_offset": 808,
+       "kind": "jump",
+       "source_address": "0x80048884",
+       "target_address": "0x80049184"
+      },
+      {
+       "instruction_offset": 824,
+       "kind": "jump",
+       "source_address": "0x800223e0",
+       "target_address": "0x80022c0c"
+      },
+      {
+       "instruction_offset": 860,
+       "kind": "jump",
+       "source_address": "0x8006e0d8",
+       "target_address": "0x8006e9e0"
+      },
+      {
+       "instruction_offset": 868,
+       "kind": "jump",
+       "source_address": "0x801500fc",
+       "target_address": "0x8015085c"
+      },
+      {
+       "instruction_offset": 912,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012cfb0"
+      },
+      {
+       "instruction_offset": 920,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80032fb0"
+      },
+      {
+       "instruction_offset": 928,
+       "kind": "jump",
+       "source_address": "0x80150130",
+       "target_address": "0x80150890"
+      }
+     ]
+    }
+   ],
+   "progress_credit": 0,
+   "scope": "only_this_closed_188_byte_native_function_not_whole_INIT",
+   "compiled": {
+    "native": {
+     "symbol": "ObjectMakeMaximumBox",
+     "source": "src/overlays/init.c",
+     "body_sha256": "ca41f03bf06d98b469f103028ecd3ad95cdb81e201b91ecb257c75f45160b6e0",
+     "header": "include/sf/overlay_init.h",
+     "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+     "profile": {
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_F"
+      ]
+     },
+     "compiled_size": 188,
+     "compiled_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+     "exact": true,
+     "preprocessed_sha256": "9e9bbbafda2e90fdcfccf88b71e9401e13a284069607837798a367da2d7205bf",
+     "linker_sha256": "add992a89a7930daa5c09c0b77e382989228ef052950cc495540c31ddf8c153d",
+     "linked_artifact": "local/build/regional-overlay-boxes/SCES_019.11_MAIN/overlay-matching/INIT/ObjectMakeMaximumBox/native/function.elf",
+     "linked_artifact_sha256": "20aab7c0baae9dbcf3566f199987486279a32a0cf33ee73860af5d95cc0a8b85",
+     "base_artifact": "local/build/regional-overlay-boxes/SCES_019.11_MAIN/overlay-matching/INIT/ObjectMakeMaximumBox/native/base.elf",
+     "base_artifact_sha256": "a88e379dc01ae0ed33607d639365c22a54b74d399e268f0ce0d84c7c97de2701"
+    },
+    "guest": {
+     "symbol": "sf_ObjectMakeMaximumBox",
+     "source": "src/xport/overlays/init/counterparts.c",
+     "body_sha256": "09bf37024ee9690622640ba4344bbfb2ff3b83cd90618bc2078fdc97bcbbae62",
+     "header": "include/sf/overlay_init.h",
+     "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+     "profile": {
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_F"
+      ]
+     },
+     "compiled_size": 188,
+     "compiled_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+     "exact": true,
+     "preprocessed_sha256": "63bf3e57178614ec99da9521f0f7e662d71337fe56be18bbedd2afb1c1e4d45f",
+     "linker_sha256": "add992a89a7930daa5c09c0b77e382989228ef052950cc495540c31ddf8c153d",
+     "linked_artifact": "local/build/regional-overlay-boxes/SCES_019.11_MAIN/overlay-matching/INIT/ObjectMakeMaximumBox/guest/function.elf",
+     "linked_artifact_sha256": "c20176a825fdbd0f71fc18668f213a50a183f51801d0f711d9ab4b2734b5e7de",
+     "base_artifact": "local/build/regional-overlay-boxes/SCES_019.11_MAIN/overlay-matching/INIT/ObjectMakeMaximumBox/guest/base.elf",
+     "base_artifact_sha256": "5853fb78d081d8e5c1feb5247a900fe25611b1d32d99e51c4c49d017c95dca3b"
+    }
+   }
+  },
+  {
+   "build": "pal-g",
+   "version": "SCES_019.12_MAIN",
+   "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
+   "core_sha256": "c1aa4bd54c1280d27bbf68a66de6fcfc6a53b360200799e51473ea80e5f9fd6d",
+   "startup_gp": "0x80116550",
+   "bank": "INIT",
+   "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
+   "load_address": "0x8014c8d8",
+   "name": "ObjectMakeMinimumBox",
+   "file_offset": 9984,
+   "address": "0x8014efd8",
+   "size": 188,
+   "target_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+   "preceding_return_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "preceding_return_context_identical": true,
+   "complete_body_candidates": 1,
+   "complete_caller_anchors": [
+    {
+     "name": "GLASSObjInit",
+     "US_address": "0x8014f818",
+     "address": "0x801500a8",
+     "size": 620,
+     "US_sha256": "fe168c2bab01cef917ed1265da4c7a7c397ecbab2ae1947af16825f97e840e03",
+     "target_sha256": "9f3d3a045d23a1d699244dddfd0137191ff234b1ada05973ba14caceec69739b",
+     "normalized_sha256": "cb0f897bd545a6142e8f28e16c2c3b0c194aa61e6561a499b7fc718077edab43",
+     "call_offset": 588,
+     "callsite": "0x801502f4",
+     "genuine_jal_target": "0x8014efd8",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 28,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d184"
+      },
+      {
+       "instruction_offset": 112,
+       "kind": "jump",
+       "source_address": "0x80076990",
+       "target_address": "0x80077308"
+      },
+      {
+       "instruction_offset": 216,
+       "kind": "jump",
+       "source_address": "0x8014f93c",
+       "target_address": "0x801501cc"
+      },
+      {
+       "instruction_offset": 328,
+       "kind": "jump",
+       "source_address": "0x8014f974",
+       "target_address": "0x80150204"
+      },
+      {
+       "instruction_offset": 372,
+       "kind": "jump",
+       "source_address": "0x8014f9c4",
+       "target_address": "0x80150254"
+      },
+      {
+       "instruction_offset": 460,
+       "kind": "jump",
+       "source_address": "0x8014f9f8",
+       "target_address": "0x80150288"
+      },
+      {
+       "instruction_offset": 500,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d098"
+      },
+      {
+       "instruction_offset": 508,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x8003303c"
+      },
+      {
+       "instruction_offset": 516,
+       "kind": "jump",
+       "source_address": "0x8014fa5c",
+       "target_address": "0x801502ec"
+      },
+      {
+       "instruction_offset": 528,
+       "kind": "absolute",
+       "source_address": "0x80130c88",
+       "target_address": "0x80131450"
+      },
+      {
+       "instruction_offset": 588,
+       "kind": "jump",
+       "source_address": "0x8014e748",
+       "target_address": "0x8014efd8"
+      }
+     ]
+    },
+    {
+     "name": "LIGHTObjInit",
+     "US_address": "0x8014fd78",
+     "address": "0x80150608",
+     "size": 976,
+     "US_sha256": "40cbfae9e85b08c21ebd7e01c8d2b02245eccccf53ca33875f56f401921c8892",
+     "target_sha256": "f4d0d255f2c23364a2165904b4fed50daeb76ec48d9c96b34239eaf32de2ae7c",
+     "normalized_sha256": "b618df0ed506f883aedbd57da9ca3d9c13da168877daf32296867faae47517b9",
+     "call_offset": 336,
+     "callsite": "0x80150758",
+     "genuine_jal_target": "0x8014efd8",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 28,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d184"
+      },
+      {
+       "instruction_offset": 156,
+       "kind": "jump",
+       "source_address": "0x8015389c",
+       "target_address": "0x8015412c"
+      },
+      {
+       "instruction_offset": 180,
+       "kind": "jump",
+       "source_address": "0x8014feb8",
+       "target_address": "0x80150748"
+      },
+      {
+       "instruction_offset": 336,
+       "kind": "jump",
+       "source_address": "0x8014e748",
+       "target_address": "0x8014efd8"
+      },
+      {
+       "instruction_offset": 428,
+       "kind": "jump",
+       "source_address": "0x8014e804",
+       "target_address": "0x8014f094"
+      },
+      {
+       "instruction_offset": 456,
+       "kind": "jump",
+       "source_address": "0x80022940",
+       "target_address": "0x800231f8"
+      },
+      {
+       "instruction_offset": 480,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150988"
+      },
+      {
+       "instruction_offset": 628,
+       "kind": "absolute",
+       "source_address": "0x80130c88",
+       "target_address": "0x80131450"
+      },
+      {
+       "instruction_offset": 688,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150988"
+      },
+      {
+       "instruction_offset": 764,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150988"
+      },
+      {
+       "instruction_offset": 808,
+       "kind": "jump",
+       "source_address": "0x80048884",
+       "target_address": "0x800491e8"
+      },
+      {
+       "instruction_offset": 824,
+       "kind": "jump",
+       "source_address": "0x800223e0",
+       "target_address": "0x80022c98"
+      },
+      {
+       "instruction_offset": 860,
+       "kind": "jump",
+       "source_address": "0x8006e0d8",
+       "target_address": "0x8006ea50"
+      },
+      {
+       "instruction_offset": 868,
+       "kind": "jump",
+       "source_address": "0x801500fc",
+       "target_address": "0x8015098c"
+      },
+      {
+       "instruction_offset": 912,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d098"
+      },
+      {
+       "instruction_offset": 920,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x8003303c"
+      },
+      {
+       "instruction_offset": 928,
+       "kind": "jump",
+       "source_address": "0x80150130",
+       "target_address": "0x801509c0"
+      }
+     ]
+    },
+    {
+     "name": "SWITCHObjInit",
+     "US_address": "0x8015037c",
+     "address": "0x80150c0c",
+     "size": 400,
+     "US_sha256": "ad8d91f3355e522ecaaab746feb44b5bbfb1e7ab923cccfd7df783d8bf7f5223",
+     "target_sha256": "bfc7d0eb34b1e9656750afb97fa39cefdf7af891d1d87036dfbc635139bc3704",
+     "normalized_sha256": "6fdd6b21442c709282dd7213f20f01cba2947dadaf663bb23dbd6f3c3c6c4e71",
+     "call_offset": 316,
+     "callsite": "0x80150d48",
+     "genuine_jal_target": "0x8014efd8",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 36,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d184"
+      },
+      {
+       "instruction_offset": 76,
+       "kind": "jump",
+       "source_address": "0x801503e8",
+       "target_address": "0x80150c78"
+      },
+      {
+       "instruction_offset": 288,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d098"
+      },
+      {
+       "instruction_offset": 296,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x8003303c"
+      },
+      {
+       "instruction_offset": 316,
+       "kind": "jump",
+       "source_address": "0x8014e748",
+       "target_address": "0x8014efd8"
+      },
+      {
+       "instruction_offset": 352,
+       "kind": "jump",
+       "source_address": "0x8014eb54",
+       "target_address": "0x8014f3e4"
+      },
+      {
+       "instruction_offset": 360,
+       "kind": "jump",
+       "source_address": "0x801504f4",
+       "target_address": "0x80150d84"
+      }
+     ]
+    }
+   ],
+   "progress_credit": 0,
+   "scope": "only_this_closed_188_byte_native_function_not_whole_INIT",
+   "compiled": {
+    "native": {
+     "symbol": "ObjectMakeMinimumBox",
+     "source": "src/overlays/init.c",
+     "body_sha256": "f3fb6a42775aa691dee693cb58e1843068c3ad4a72cd585856f9a71c996715d0",
+     "header": "include/sf/overlay_init.h",
+     "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+     "profile": {
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_G"
+      ]
+     },
+     "compiled_size": 188,
+     "compiled_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+     "exact": true,
+     "preprocessed_sha256": "b1b164a4381b9b0fe5219c1120df63d0754077f736887669e9ce61ad9173e375",
+     "linker_sha256": "db18e28d049e09914eb1df037dd4535e789a110a00b0fe7dc778fcd82e14b175",
+     "linked_artifact": "local/build/regional-overlay-boxes/SCES_019.12_MAIN/overlay-matching/INIT/ObjectMakeMinimumBox/native/function.elf",
+     "linked_artifact_sha256": "a94f461cbce198d21f073e866bc9f1c0d3d64c4a953d4bf601a9fd04d007ed5d",
+     "base_artifact": "local/build/regional-overlay-boxes/SCES_019.12_MAIN/overlay-matching/INIT/ObjectMakeMinimumBox/native/base.elf",
+     "base_artifact_sha256": "59dadcff789b6b174dafdd315b4ee61175f528ad5424b8f1e052950dc0a196e1"
+    },
+    "guest": {
+     "symbol": "sf_ObjectMakeMinimumBox",
+     "source": "src/xport/overlays/init/counterparts.c",
+     "body_sha256": "2a4df16b4e9923983af0ffee3422472808c0fd562993b8b6d9e5e5acb0ac4e75",
+     "header": "include/sf/overlay_init.h",
+     "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+     "profile": {
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_G"
+      ]
+     },
+     "compiled_size": 188,
+     "compiled_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+     "exact": true,
+     "preprocessed_sha256": "97ef08f4899bc52c043753ae4f2c60282c3648fb0d78dbd37621df548fda61c6",
+     "linker_sha256": "db18e28d049e09914eb1df037dd4535e789a110a00b0fe7dc778fcd82e14b175",
+     "linked_artifact": "local/build/regional-overlay-boxes/SCES_019.12_MAIN/overlay-matching/INIT/ObjectMakeMinimumBox/guest/function.elf",
+     "linked_artifact_sha256": "8cae7f5c91aea1b16e98988d11fab89074fe35fff8c8127b8240a712e08da509",
+     "base_artifact": "local/build/regional-overlay-boxes/SCES_019.12_MAIN/overlay-matching/INIT/ObjectMakeMinimumBox/guest/base.elf",
+     "base_artifact_sha256": "5b061f8c7436f6bf10961f4c981df0cea5b154f8a40cac7b43fba1b047f29abf"
+    }
+   }
+  },
+  {
+   "build": "pal-g",
+   "version": "SCES_019.12_MAIN",
+   "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
+   "core_sha256": "c1aa4bd54c1280d27bbf68a66de6fcfc6a53b360200799e51473ea80e5f9fd6d",
+   "startup_gp": "0x80116550",
+   "bank": "INIT",
+   "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
+   "load_address": "0x8014c8d8",
+   "name": "ObjectMakeMaximumBox",
+   "file_offset": 10172,
+   "address": "0x8014f094",
+   "size": 188,
+   "target_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+   "preceding_return_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "preceding_return_context_identical": true,
+   "complete_body_candidates": 1,
+   "complete_caller_anchors": [
+    {
+     "name": "INTERACTObjInit",
+     "US_address": "0x8014fa84",
+     "address": "0x80150314",
+     "size": 540,
+     "US_sha256": "637f00cf812934fae2c78cd8b9f6222ec20ef1225aa5d308b025508ff05e6cf2",
+     "target_sha256": "34542cc3d3dc55c772c24897a7c3bd74c6272a27302aa76bac62fad2b1736a53",
+     "normalized_sha256": "4d42a534c93c0de22b3e5db21cb0d24738c18865fa134979edb5b52244f22dce",
+     "call_offset": 404,
+     "callsite": "0x801504a8",
+     "genuine_jal_target": "0x8014f094",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 32,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d184"
+      },
+      {
+       "instruction_offset": 40,
+       "kind": "jump",
+       "source_address": "0x8014eb54",
+       "target_address": "0x8014f3e4"
+      },
+      {
+       "instruction_offset": 52,
+       "kind": "jump",
+       "source_address": "0x8015389c",
+       "target_address": "0x8015412c"
+      },
+      {
+       "instruction_offset": 104,
+       "kind": "jump",
+       "source_address": "0x8014fb30",
+       "target_address": "0x801503c0"
+      },
+      {
+       "instruction_offset": 132,
+       "kind": "jump",
+       "source_address": "0x8014fb30",
+       "target_address": "0x801503c0"
+      },
+      {
+       "instruction_offset": 140,
+       "kind": "jump",
+       "source_address": "0x8014e8c0",
+       "target_address": "0x8014f150"
+      },
+      {
+       "instruction_offset": 164,
+       "kind": "jump",
+       "source_address": "0x8014fb38",
+       "target_address": "0x801503c8"
+      },
+      {
+       "instruction_offset": 196,
+       "kind": "jump",
+       "source_address": "0x8014fc88",
+       "target_address": "0x80150518"
+      },
+      {
+       "instruction_offset": 212,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d098"
+      },
+      {
+       "instruction_offset": 236,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x8003303c"
+      },
+      {
+       "instruction_offset": 244,
+       "kind": "jump",
+       "source_address": "0x8014fc88",
+       "target_address": "0x80150518"
+      },
+      {
+       "instruction_offset": 260,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d098"
+      },
+      {
+       "instruction_offset": 268,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x8003303c"
+      },
+      {
+       "instruction_offset": 360,
+       "kind": "jump",
+       "source_address": "0x8014fc88",
+       "target_address": "0x80150518"
+      },
+      {
+       "instruction_offset": 388,
+       "kind": "jump",
+       "source_address": "0x8014fc88",
+       "target_address": "0x80150518"
+      },
+      {
+       "instruction_offset": 404,
+       "kind": "jump",
+       "source_address": "0x8014e804",
+       "target_address": "0x8014f094"
+      },
+      {
+       "instruction_offset": 420,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d098"
+      },
+      {
+       "instruction_offset": 428,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x8003303c"
+      }
+     ]
+    },
+    {
+     "name": "LIGHTObjInit",
+     "US_address": "0x8014fd78",
+     "address": "0x80150608",
+     "size": 976,
+     "US_sha256": "40cbfae9e85b08c21ebd7e01c8d2b02245eccccf53ca33875f56f401921c8892",
+     "target_sha256": "f4d0d255f2c23364a2165904b4fed50daeb76ec48d9c96b34239eaf32de2ae7c",
+     "normalized_sha256": "b618df0ed506f883aedbd57da9ca3d9c13da168877daf32296867faae47517b9",
+     "call_offset": 428,
+     "callsite": "0x801507b4",
+     "genuine_jal_target": "0x8014f094",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 28,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d184"
+      },
+      {
+       "instruction_offset": 156,
+       "kind": "jump",
+       "source_address": "0x8015389c",
+       "target_address": "0x8015412c"
+      },
+      {
+       "instruction_offset": 180,
+       "kind": "jump",
+       "source_address": "0x8014feb8",
+       "target_address": "0x80150748"
+      },
+      {
+       "instruction_offset": 336,
+       "kind": "jump",
+       "source_address": "0x8014e748",
+       "target_address": "0x8014efd8"
+      },
+      {
+       "instruction_offset": 428,
+       "kind": "jump",
+       "source_address": "0x8014e804",
+       "target_address": "0x8014f094"
+      },
+      {
+       "instruction_offset": 456,
+       "kind": "jump",
+       "source_address": "0x80022940",
+       "target_address": "0x800231f8"
+      },
+      {
+       "instruction_offset": 480,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150988"
+      },
+      {
+       "instruction_offset": 628,
+       "kind": "absolute",
+       "source_address": "0x80130c88",
+       "target_address": "0x80131450"
+      },
+      {
+       "instruction_offset": 688,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150988"
+      },
+      {
+       "instruction_offset": 764,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150988"
+      },
+      {
+       "instruction_offset": 808,
+       "kind": "jump",
+       "source_address": "0x80048884",
+       "target_address": "0x800491e8"
+      },
+      {
+       "instruction_offset": 824,
+       "kind": "jump",
+       "source_address": "0x800223e0",
+       "target_address": "0x80022c98"
+      },
+      {
+       "instruction_offset": 860,
+       "kind": "jump",
+       "source_address": "0x8006e0d8",
+       "target_address": "0x8006ea50"
+      },
+      {
+       "instruction_offset": 868,
+       "kind": "jump",
+       "source_address": "0x801500fc",
+       "target_address": "0x8015098c"
+      },
+      {
+       "instruction_offset": 912,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d098"
+      },
+      {
+       "instruction_offset": 920,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x8003303c"
+      },
+      {
+       "instruction_offset": 928,
+       "kind": "jump",
+       "source_address": "0x80150130",
+       "target_address": "0x801509c0"
+      }
+     ]
+    }
+   ],
+   "progress_credit": 0,
+   "scope": "only_this_closed_188_byte_native_function_not_whole_INIT",
+   "compiled": {
+    "native": {
+     "symbol": "ObjectMakeMaximumBox",
+     "source": "src/overlays/init.c",
+     "body_sha256": "ca41f03bf06d98b469f103028ecd3ad95cdb81e201b91ecb257c75f45160b6e0",
+     "header": "include/sf/overlay_init.h",
+     "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+     "profile": {
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_G"
+      ]
+     },
+     "compiled_size": 188,
+     "compiled_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+     "exact": true,
+     "preprocessed_sha256": "9e9bbbafda2e90fdcfccf88b71e9401e13a284069607837798a367da2d7205bf",
+     "linker_sha256": "9e3552159a6ee4698cbfed9dca01e43a1d62a67270b330511d149df39e8a8d31",
+     "linked_artifact": "local/build/regional-overlay-boxes/SCES_019.12_MAIN/overlay-matching/INIT/ObjectMakeMaximumBox/native/function.elf",
+     "linked_artifact_sha256": "f09b1719d947f8e42befb0664b74699a8f228e7c99eb904ac8e5eca6001f2922",
+     "base_artifact": "local/build/regional-overlay-boxes/SCES_019.12_MAIN/overlay-matching/INIT/ObjectMakeMaximumBox/native/base.elf",
+     "base_artifact_sha256": "4bbce46cb76430d19b34ea7f56bff63728a4b0de07a8fe8b46568688934338bf"
+    },
+    "guest": {
+     "symbol": "sf_ObjectMakeMaximumBox",
+     "source": "src/xport/overlays/init/counterparts.c",
+     "body_sha256": "09bf37024ee9690622640ba4344bbfb2ff3b83cd90618bc2078fdc97bcbbae62",
+     "header": "include/sf/overlay_init.h",
+     "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+     "profile": {
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_G"
+      ]
+     },
+     "compiled_size": 188,
+     "compiled_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+     "exact": true,
+     "preprocessed_sha256": "63bf3e57178614ec99da9521f0f7e662d71337fe56be18bbedd2afb1c1e4d45f",
+     "linker_sha256": "9e3552159a6ee4698cbfed9dca01e43a1d62a67270b330511d149df39e8a8d31",
+     "linked_artifact": "local/build/regional-overlay-boxes/SCES_019.12_MAIN/overlay-matching/INIT/ObjectMakeMaximumBox/guest/function.elf",
+     "linked_artifact_sha256": "4282b5873775d3b682fb894ea7efc39637e0812ae1de25246e76c39f8b50bdea",
+     "base_artifact": "local/build/regional-overlay-boxes/SCES_019.12_MAIN/overlay-matching/INIT/ObjectMakeMaximumBox/guest/base.elf",
+     "base_artifact_sha256": "ffe017befe24b0c66acf763766d0695b2947be9c8e38de25d7147e3e3b54faca"
+    }
+   }
+  },
+  {
+   "build": "pal-i",
+   "version": "SCES_019.13_MAIN",
+   "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+   "core_sha256": "3a38af34fb234a1b46f3e7790ad8b4521bca28616147c554b5e4d1d800cf261b",
+   "startup_gp": "0x80116944",
+   "bank": "INIT",
+   "file_sha256": "f2bc38472151c5af38e873cce118c55db7b2714f72b99b8415d545aa8b093f30",
+   "load_address": "0x8014cd70",
+   "name": "ObjectMakeMinimumBox",
+   "file_offset": 9984,
+   "address": "0x8014f470",
+   "size": 188,
+   "target_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+   "preceding_return_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "preceding_return_context_identical": true,
+   "complete_body_candidates": 1,
+   "complete_caller_anchors": [
+    {
+     "name": "GLASSObjInit",
+     "US_address": "0x8014f818",
+     "address": "0x80150540",
+     "size": 620,
+     "US_sha256": "fe168c2bab01cef917ed1265da4c7a7c397ecbab2ae1947af16825f97e840e03",
+     "target_sha256": "a4d77f1e09949822b73d48d645a684c742c2d58fccf0358f07ec3523186b590e",
+     "normalized_sha256": "cb0f897bd545a6142e8f28e16c2c3b0c194aa61e6561a499b7fc718077edab43",
+     "call_offset": 588,
+     "callsite": "0x8015078c",
+     "genuine_jal_target": "0x8014f470",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 28,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d61c"
+      },
+      {
+       "instruction_offset": 112,
+       "kind": "jump",
+       "source_address": "0x80076990",
+       "target_address": "0x800772f0"
+      },
+      {
+       "instruction_offset": 216,
+       "kind": "jump",
+       "source_address": "0x8014f93c",
+       "target_address": "0x80150664"
+      },
+      {
+       "instruction_offset": 328,
+       "kind": "jump",
+       "source_address": "0x8014f974",
+       "target_address": "0x8015069c"
+      },
+      {
+       "instruction_offset": 372,
+       "kind": "jump",
+       "source_address": "0x8014f9c4",
+       "target_address": "0x801506ec"
+      },
+      {
+       "instruction_offset": 460,
+       "kind": "jump",
+       "source_address": "0x8014f9f8",
+       "target_address": "0x80150720"
+      },
+      {
+       "instruction_offset": 500,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d578"
+      },
+      {
+       "instruction_offset": 508,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80033008"
+      },
+      {
+       "instruction_offset": 516,
+       "kind": "jump",
+       "source_address": "0x8014fa5c",
+       "target_address": "0x80150784"
+      },
+      {
+       "instruction_offset": 528,
+       "kind": "absolute",
+       "source_address": "0x80130c88",
+       "target_address": "0x80131930"
+      },
+      {
+       "instruction_offset": 588,
+       "kind": "jump",
+       "source_address": "0x8014e748",
+       "target_address": "0x8014f470"
+      }
+     ]
+    },
+    {
+     "name": "LIGHTObjInit",
+     "US_address": "0x8014fd78",
+     "address": "0x80150aa0",
+     "size": 976,
+     "US_sha256": "40cbfae9e85b08c21ebd7e01c8d2b02245eccccf53ca33875f56f401921c8892",
+     "target_sha256": "eb1cb76765ab11fb08febb81272bfaa6ffc6f3fdd86fdaed48d9322bdb1a75ce",
+     "normalized_sha256": "b618df0ed506f883aedbd57da9ca3d9c13da168877daf32296867faae47517b9",
+     "call_offset": 336,
+     "callsite": "0x80150bf0",
+     "genuine_jal_target": "0x8014f470",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 28,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d61c"
+      },
+      {
+       "instruction_offset": 156,
+       "kind": "jump",
+       "source_address": "0x8015389c",
+       "target_address": "0x801545c4"
+      },
+      {
+       "instruction_offset": 180,
+       "kind": "jump",
+       "source_address": "0x8014feb8",
+       "target_address": "0x80150be0"
+      },
+      {
+       "instruction_offset": 336,
+       "kind": "jump",
+       "source_address": "0x8014e748",
+       "target_address": "0x8014f470"
+      },
+      {
+       "instruction_offset": 428,
+       "kind": "jump",
+       "source_address": "0x8014e804",
+       "target_address": "0x8014f52c"
+      },
+      {
+       "instruction_offset": 456,
+       "kind": "jump",
+       "source_address": "0x80022940",
+       "target_address": "0x800231c4"
+      },
+      {
+       "instruction_offset": 480,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150e20"
+      },
+      {
+       "instruction_offset": 628,
+       "kind": "absolute",
+       "source_address": "0x80130c88",
+       "target_address": "0x80131930"
+      },
+      {
+       "instruction_offset": 688,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150e20"
+      },
+      {
+       "instruction_offset": 764,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150e20"
+      },
+      {
+       "instruction_offset": 808,
+       "kind": "jump",
+       "source_address": "0x80048884",
+       "target_address": "0x800491dc"
+      },
+      {
+       "instruction_offset": 824,
+       "kind": "jump",
+       "source_address": "0x800223e0",
+       "target_address": "0x80022c64"
+      },
+      {
+       "instruction_offset": 860,
+       "kind": "jump",
+       "source_address": "0x8006e0d8",
+       "target_address": "0x8006ea38"
+      },
+      {
+       "instruction_offset": 868,
+       "kind": "jump",
+       "source_address": "0x801500fc",
+       "target_address": "0x80150e24"
+      },
+      {
+       "instruction_offset": 912,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d578"
+      },
+      {
+       "instruction_offset": 920,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80033008"
+      },
+      {
+       "instruction_offset": 928,
+       "kind": "jump",
+       "source_address": "0x80150130",
+       "target_address": "0x80150e58"
+      }
+     ]
+    },
+    {
+     "name": "SWITCHObjInit",
+     "US_address": "0x8015037c",
+     "address": "0x801510a4",
+     "size": 400,
+     "US_sha256": "ad8d91f3355e522ecaaab746feb44b5bbfb1e7ab923cccfd7df783d8bf7f5223",
+     "target_sha256": "43659d972e50f420710eea7174a5b1343adbe471ac656375e35460a18a56e969",
+     "normalized_sha256": "6fdd6b21442c709282dd7213f20f01cba2947dadaf663bb23dbd6f3c3c6c4e71",
+     "call_offset": 316,
+     "callsite": "0x801511e0",
+     "genuine_jal_target": "0x8014f470",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 36,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d61c"
+      },
+      {
+       "instruction_offset": 76,
+       "kind": "jump",
+       "source_address": "0x801503e8",
+       "target_address": "0x80151110"
+      },
+      {
+       "instruction_offset": 288,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d578"
+      },
+      {
+       "instruction_offset": 296,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80033008"
+      },
+      {
+       "instruction_offset": 316,
+       "kind": "jump",
+       "source_address": "0x8014e748",
+       "target_address": "0x8014f470"
+      },
+      {
+       "instruction_offset": 352,
+       "kind": "jump",
+       "source_address": "0x8014eb54",
+       "target_address": "0x8014f87c"
+      },
+      {
+       "instruction_offset": 360,
+       "kind": "jump",
+       "source_address": "0x801504f4",
+       "target_address": "0x8015121c"
+      }
+     ]
+    }
+   ],
+   "progress_credit": 0,
+   "scope": "only_this_closed_188_byte_native_function_not_whole_INIT",
+   "compiled": {
+    "native": {
+     "symbol": "ObjectMakeMinimumBox",
+     "source": "src/overlays/init.c",
+     "body_sha256": "f3fb6a42775aa691dee693cb58e1843068c3ad4a72cd585856f9a71c996715d0",
+     "header": "include/sf/overlay_init.h",
+     "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+     "profile": {
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_I"
+      ]
+     },
+     "compiled_size": 188,
+     "compiled_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+     "exact": true,
+     "preprocessed_sha256": "b1b164a4381b9b0fe5219c1120df63d0754077f736887669e9ce61ad9173e375",
+     "linker_sha256": "ba99e06cc328086f5959842aba4c43ca1cffde43d222ee2385f100a9091b0ac3",
+     "linked_artifact": "local/build/regional-overlay-boxes/SCES_019.13_MAIN/overlay-matching/INIT/ObjectMakeMinimumBox/native/function.elf",
+     "linked_artifact_sha256": "bda9b9a0ac04a1e9a4356f53fcc62e9d9d2b9905de7f3a5d1190061d7c4f8e93",
+     "base_artifact": "local/build/regional-overlay-boxes/SCES_019.13_MAIN/overlay-matching/INIT/ObjectMakeMinimumBox/native/base.elf",
+     "base_artifact_sha256": "607f1c87f3a32e23456249b5074ba012f445259d71f1dfd36b61023c9be72d3c"
+    },
+    "guest": {
+     "symbol": "sf_ObjectMakeMinimumBox",
+     "source": "src/xport/overlays/init/counterparts.c",
+     "body_sha256": "2a4df16b4e9923983af0ffee3422472808c0fd562993b8b6d9e5e5acb0ac4e75",
+     "header": "include/sf/overlay_init.h",
+     "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+     "profile": {
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_I"
+      ]
+     },
+     "compiled_size": 188,
+     "compiled_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+     "exact": true,
+     "preprocessed_sha256": "97ef08f4899bc52c043753ae4f2c60282c3648fb0d78dbd37621df548fda61c6",
+     "linker_sha256": "ba99e06cc328086f5959842aba4c43ca1cffde43d222ee2385f100a9091b0ac3",
+     "linked_artifact": "local/build/regional-overlay-boxes/SCES_019.13_MAIN/overlay-matching/INIT/ObjectMakeMinimumBox/guest/function.elf",
+     "linked_artifact_sha256": "e658076c796dd1dc82ffe3cc5d7bd688fdc5bb33734288a6c6cef2cc76bef2f4",
+     "base_artifact": "local/build/regional-overlay-boxes/SCES_019.13_MAIN/overlay-matching/INIT/ObjectMakeMinimumBox/guest/base.elf",
+     "base_artifact_sha256": "b55d9db94f31b5f091f5c6de60cf6b1955dbedb9b6616f3489284c49bd2fd87f"
+    }
+   }
+  },
+  {
+   "build": "pal-i",
+   "version": "SCES_019.13_MAIN",
+   "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+   "core_sha256": "3a38af34fb234a1b46f3e7790ad8b4521bca28616147c554b5e4d1d800cf261b",
+   "startup_gp": "0x80116944",
+   "bank": "INIT",
+   "file_sha256": "f2bc38472151c5af38e873cce118c55db7b2714f72b99b8415d545aa8b093f30",
+   "load_address": "0x8014cd70",
+   "name": "ObjectMakeMaximumBox",
+   "file_offset": 10172,
+   "address": "0x8014f52c",
+   "size": 188,
+   "target_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+   "preceding_return_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "preceding_return_context_identical": true,
+   "complete_body_candidates": 1,
+   "complete_caller_anchors": [
+    {
+     "name": "INTERACTObjInit",
+     "US_address": "0x8014fa84",
+     "address": "0x801507ac",
+     "size": 540,
+     "US_sha256": "637f00cf812934fae2c78cd8b9f6222ec20ef1225aa5d308b025508ff05e6cf2",
+     "target_sha256": "1748ab32a3e00fbfbdecb8312a9db8b462ac2ea5a8b3a4027d8f4df9abae0914",
+     "normalized_sha256": "4d42a534c93c0de22b3e5db21cb0d24738c18865fa134979edb5b52244f22dce",
+     "call_offset": 404,
+     "callsite": "0x80150940",
+     "genuine_jal_target": "0x8014f52c",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 32,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d61c"
+      },
+      {
+       "instruction_offset": 40,
+       "kind": "jump",
+       "source_address": "0x8014eb54",
+       "target_address": "0x8014f87c"
+      },
+      {
+       "instruction_offset": 52,
+       "kind": "jump",
+       "source_address": "0x8015389c",
+       "target_address": "0x801545c4"
+      },
+      {
+       "instruction_offset": 104,
+       "kind": "jump",
+       "source_address": "0x8014fb30",
+       "target_address": "0x80150858"
+      },
+      {
+       "instruction_offset": 132,
+       "kind": "jump",
+       "source_address": "0x8014fb30",
+       "target_address": "0x80150858"
+      },
+      {
+       "instruction_offset": 140,
+       "kind": "jump",
+       "source_address": "0x8014e8c0",
+       "target_address": "0x8014f5e8"
+      },
+      {
+       "instruction_offset": 164,
+       "kind": "jump",
+       "source_address": "0x8014fb38",
+       "target_address": "0x80150860"
+      },
+      {
+       "instruction_offset": 196,
+       "kind": "jump",
+       "source_address": "0x8014fc88",
+       "target_address": "0x801509b0"
+      },
+      {
+       "instruction_offset": 212,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d578"
+      },
+      {
+       "instruction_offset": 236,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80033008"
+      },
+      {
+       "instruction_offset": 244,
+       "kind": "jump",
+       "source_address": "0x8014fc88",
+       "target_address": "0x801509b0"
+      },
+      {
+       "instruction_offset": 260,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d578"
+      },
+      {
+       "instruction_offset": 268,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80033008"
+      },
+      {
+       "instruction_offset": 360,
+       "kind": "jump",
+       "source_address": "0x8014fc88",
+       "target_address": "0x801509b0"
+      },
+      {
+       "instruction_offset": 388,
+       "kind": "jump",
+       "source_address": "0x8014fc88",
+       "target_address": "0x801509b0"
+      },
+      {
+       "instruction_offset": 404,
+       "kind": "jump",
+       "source_address": "0x8014e804",
+       "target_address": "0x8014f52c"
+      },
+      {
+       "instruction_offset": 420,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d578"
+      },
+      {
+       "instruction_offset": 428,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80033008"
+      }
+     ]
+    },
+    {
+     "name": "LIGHTObjInit",
+     "US_address": "0x8014fd78",
+     "address": "0x80150aa0",
+     "size": 976,
+     "US_sha256": "40cbfae9e85b08c21ebd7e01c8d2b02245eccccf53ca33875f56f401921c8892",
+     "target_sha256": "eb1cb76765ab11fb08febb81272bfaa6ffc6f3fdd86fdaed48d9322bdb1a75ce",
+     "normalized_sha256": "b618df0ed506f883aedbd57da9ca3d9c13da168877daf32296867faae47517b9",
+     "call_offset": 428,
+     "callsite": "0x80150c4c",
+     "genuine_jal_target": "0x8014f52c",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 28,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d61c"
+      },
+      {
+       "instruction_offset": 156,
+       "kind": "jump",
+       "source_address": "0x8015389c",
+       "target_address": "0x801545c4"
+      },
+      {
+       "instruction_offset": 180,
+       "kind": "jump",
+       "source_address": "0x8014feb8",
+       "target_address": "0x80150be0"
+      },
+      {
+       "instruction_offset": 336,
+       "kind": "jump",
+       "source_address": "0x8014e748",
+       "target_address": "0x8014f470"
+      },
+      {
+       "instruction_offset": 428,
+       "kind": "jump",
+       "source_address": "0x8014e804",
+       "target_address": "0x8014f52c"
+      },
+      {
+       "instruction_offset": 456,
+       "kind": "jump",
+       "source_address": "0x80022940",
+       "target_address": "0x800231c4"
+      },
+      {
+       "instruction_offset": 480,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150e20"
+      },
+      {
+       "instruction_offset": 628,
+       "kind": "absolute",
+       "source_address": "0x80130c88",
+       "target_address": "0x80131930"
+      },
+      {
+       "instruction_offset": 688,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150e20"
+      },
+      {
+       "instruction_offset": 764,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150e20"
+      },
+      {
+       "instruction_offset": 808,
+       "kind": "jump",
+       "source_address": "0x80048884",
+       "target_address": "0x800491dc"
+      },
+      {
+       "instruction_offset": 824,
+       "kind": "jump",
+       "source_address": "0x800223e0",
+       "target_address": "0x80022c64"
+      },
+      {
+       "instruction_offset": 860,
+       "kind": "jump",
+       "source_address": "0x8006e0d8",
+       "target_address": "0x8006ea38"
+      },
+      {
+       "instruction_offset": 868,
+       "kind": "jump",
+       "source_address": "0x801500fc",
+       "target_address": "0x80150e24"
+      },
+      {
+       "instruction_offset": 912,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d578"
+      },
+      {
+       "instruction_offset": 920,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80033008"
+      },
+      {
+       "instruction_offset": 928,
+       "kind": "jump",
+       "source_address": "0x80150130",
+       "target_address": "0x80150e58"
+      }
+     ]
+    }
+   ],
+   "progress_credit": 0,
+   "scope": "only_this_closed_188_byte_native_function_not_whole_INIT",
+   "compiled": {
+    "native": {
+     "symbol": "ObjectMakeMaximumBox",
+     "source": "src/overlays/init.c",
+     "body_sha256": "ca41f03bf06d98b469f103028ecd3ad95cdb81e201b91ecb257c75f45160b6e0",
+     "header": "include/sf/overlay_init.h",
+     "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+     "profile": {
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_I"
+      ]
+     },
+     "compiled_size": 188,
+     "compiled_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+     "exact": true,
+     "preprocessed_sha256": "9e9bbbafda2e90fdcfccf88b71e9401e13a284069607837798a367da2d7205bf",
+     "linker_sha256": "ded8dce86629f5c9a09ac2cb9a41fea602c78bad0963b7a6bd8c667933ecdbcc",
+     "linked_artifact": "local/build/regional-overlay-boxes/SCES_019.13_MAIN/overlay-matching/INIT/ObjectMakeMaximumBox/native/function.elf",
+     "linked_artifact_sha256": "0c4e7e40bddbbc803d54964e8f19ad2bbc27871b8387c4280c06a4e6109dd46c",
+     "base_artifact": "local/build/regional-overlay-boxes/SCES_019.13_MAIN/overlay-matching/INIT/ObjectMakeMaximumBox/native/base.elf",
+     "base_artifact_sha256": "551934403b95bac3447f9c768efc7c4d38e4a319c85e8822bb9480d04c1443cd"
+    },
+    "guest": {
+     "symbol": "sf_ObjectMakeMaximumBox",
+     "source": "src/xport/overlays/init/counterparts.c",
+     "body_sha256": "09bf37024ee9690622640ba4344bbfb2ff3b83cd90618bc2078fdc97bcbbae62",
+     "header": "include/sf/overlay_init.h",
+     "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+     "profile": {
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_I"
+      ]
+     },
+     "compiled_size": 188,
+     "compiled_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+     "exact": true,
+     "preprocessed_sha256": "63bf3e57178614ec99da9521f0f7e662d71337fe56be18bbedd2afb1c1e4d45f",
+     "linker_sha256": "ded8dce86629f5c9a09ac2cb9a41fea602c78bad0963b7a6bd8c667933ecdbcc",
+     "linked_artifact": "local/build/regional-overlay-boxes/SCES_019.13_MAIN/overlay-matching/INIT/ObjectMakeMaximumBox/guest/function.elf",
+     "linked_artifact_sha256": "cb35bc1e79277c39bb09286658c7c93004284dfbc893665d22a03a3fa0195acf",
+     "base_artifact": "local/build/regional-overlay-boxes/SCES_019.13_MAIN/overlay-matching/INIT/ObjectMakeMaximumBox/guest/base.elf",
+     "base_artifact_sha256": "3bd09a0aa382d9b8100966b2de7015ad697f3c384fe23e293d35e0a0e00c4980"
+    }
+   }
+  },
+  {
+   "build": "pal-s",
+   "version": "SCES_019.14_MAIN",
+   "executable_sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
+   "core_sha256": "32c209ef40ea92e5da5ef375d02c067731e227e2c100558769493c8023c01748",
+   "startup_gp": "0x80116a3c",
+   "bank": "INIT",
+   "file_sha256": "a8de022556754fc24c51299897e711f984000aca7006e4d1ac28187963f14893",
+   "load_address": "0x8014cdc8",
+   "name": "ObjectMakeMinimumBox",
+   "file_offset": 9984,
+   "address": "0x8014f4c8",
+   "size": 188,
+   "target_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+   "preceding_return_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "preceding_return_context_identical": true,
+   "complete_body_candidates": 1,
+   "complete_caller_anchors": [
+    {
+     "name": "GLASSObjInit",
+     "US_address": "0x8014f818",
+     "address": "0x80150598",
+     "size": 620,
+     "US_sha256": "fe168c2bab01cef917ed1265da4c7a7c397ecbab2ae1947af16825f97e840e03",
+     "target_sha256": "9c8702052683af62cb4de032b9e6bd89b0aba181d9322dbe2f8e9294c90f092d",
+     "normalized_sha256": "cb0f897bd545a6142e8f28e16c2c3b0c194aa61e6561a499b7fc718077edab43",
+     "call_offset": 588,
+     "callsite": "0x801507e4",
+     "genuine_jal_target": "0x8014f4c8",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 28,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d674"
+      },
+      {
+       "instruction_offset": 112,
+       "kind": "jump",
+       "source_address": "0x80076990",
+       "target_address": "0x800773e8"
+      },
+      {
+       "instruction_offset": 216,
+       "kind": "jump",
+       "source_address": "0x8014f93c",
+       "target_address": "0x801506bc"
+      },
+      {
+       "instruction_offset": 328,
+       "kind": "jump",
+       "source_address": "0x8014f974",
+       "target_address": "0x801506f4"
+      },
+      {
+       "instruction_offset": 372,
+       "kind": "jump",
+       "source_address": "0x8014f9c4",
+       "target_address": "0x80150744"
+      },
+      {
+       "instruction_offset": 460,
+       "kind": "jump",
+       "source_address": "0x8014f9f8",
+       "target_address": "0x80150778"
+      },
+      {
+       "instruction_offset": 500,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d5d0"
+      },
+      {
+       "instruction_offset": 508,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80033100"
+      },
+      {
+       "instruction_offset": 516,
+       "kind": "jump",
+       "source_address": "0x8014fa5c",
+       "target_address": "0x801507dc"
+      },
+      {
+       "instruction_offset": 528,
+       "kind": "absolute",
+       "source_address": "0x80130c88",
+       "target_address": "0x80131988"
+      },
+      {
+       "instruction_offset": 588,
+       "kind": "jump",
+       "source_address": "0x8014e748",
+       "target_address": "0x8014f4c8"
+      }
+     ]
+    },
+    {
+     "name": "LIGHTObjInit",
+     "US_address": "0x8014fd78",
+     "address": "0x80150af8",
+     "size": 976,
+     "US_sha256": "40cbfae9e85b08c21ebd7e01c8d2b02245eccccf53ca33875f56f401921c8892",
+     "target_sha256": "3ee387cdcd4e1777e25aad1e8160a25191abbd39f214956154b8163a5d7a68b2",
+     "normalized_sha256": "b618df0ed506f883aedbd57da9ca3d9c13da168877daf32296867faae47517b9",
+     "call_offset": 336,
+     "callsite": "0x80150c48",
+     "genuine_jal_target": "0x8014f4c8",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 28,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d674"
+      },
+      {
+       "instruction_offset": 156,
+       "kind": "jump",
+       "source_address": "0x8015389c",
+       "target_address": "0x8015461c"
+      },
+      {
+       "instruction_offset": 180,
+       "kind": "jump",
+       "source_address": "0x8014feb8",
+       "target_address": "0x80150c38"
+      },
+      {
+       "instruction_offset": 336,
+       "kind": "jump",
+       "source_address": "0x8014e748",
+       "target_address": "0x8014f4c8"
+      },
+      {
+       "instruction_offset": 428,
+       "kind": "jump",
+       "source_address": "0x8014e804",
+       "target_address": "0x8014f584"
+      },
+      {
+       "instruction_offset": 456,
+       "kind": "jump",
+       "source_address": "0x80022940",
+       "target_address": "0x800232bc"
+      },
+      {
+       "instruction_offset": 480,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150e78"
+      },
+      {
+       "instruction_offset": 628,
+       "kind": "absolute",
+       "source_address": "0x80130c88",
+       "target_address": "0x80131988"
+      },
+      {
+       "instruction_offset": 688,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150e78"
+      },
+      {
+       "instruction_offset": 764,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150e78"
+      },
+      {
+       "instruction_offset": 808,
+       "kind": "jump",
+       "source_address": "0x80048884",
+       "target_address": "0x800492d4"
+      },
+      {
+       "instruction_offset": 824,
+       "kind": "jump",
+       "source_address": "0x800223e0",
+       "target_address": "0x80022d5c"
+      },
+      {
+       "instruction_offset": 860,
+       "kind": "jump",
+       "source_address": "0x8006e0d8",
+       "target_address": "0x8006eb30"
+      },
+      {
+       "instruction_offset": 868,
+       "kind": "jump",
+       "source_address": "0x801500fc",
+       "target_address": "0x80150e7c"
+      },
+      {
+       "instruction_offset": 912,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d5d0"
+      },
+      {
+       "instruction_offset": 920,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80033100"
+      },
+      {
+       "instruction_offset": 928,
+       "kind": "jump",
+       "source_address": "0x80150130",
+       "target_address": "0x80150eb0"
+      }
+     ]
+    },
+    {
+     "name": "SWITCHObjInit",
+     "US_address": "0x8015037c",
+     "address": "0x801510fc",
+     "size": 400,
+     "US_sha256": "ad8d91f3355e522ecaaab746feb44b5bbfb1e7ab923cccfd7df783d8bf7f5223",
+     "target_sha256": "5d12606aa99764b43776ad471848aacd2651f6da8033e93192139e56da13b001",
+     "normalized_sha256": "6fdd6b21442c709282dd7213f20f01cba2947dadaf663bb23dbd6f3c3c6c4e71",
+     "call_offset": 316,
+     "callsite": "0x80151238",
+     "genuine_jal_target": "0x8014f4c8",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 36,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d674"
+      },
+      {
+       "instruction_offset": 76,
+       "kind": "jump",
+       "source_address": "0x801503e8",
+       "target_address": "0x80151168"
+      },
+      {
+       "instruction_offset": 288,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d5d0"
+      },
+      {
+       "instruction_offset": 296,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80033100"
+      },
+      {
+       "instruction_offset": 316,
+       "kind": "jump",
+       "source_address": "0x8014e748",
+       "target_address": "0x8014f4c8"
+      },
+      {
+       "instruction_offset": 352,
+       "kind": "jump",
+       "source_address": "0x8014eb54",
+       "target_address": "0x8014f8d4"
+      },
+      {
+       "instruction_offset": 360,
+       "kind": "jump",
+       "source_address": "0x801504f4",
+       "target_address": "0x80151274"
+      }
+     ]
+    }
+   ],
+   "progress_credit": 0,
+   "scope": "only_this_closed_188_byte_native_function_not_whole_INIT",
+   "compiled": {
+    "native": {
+     "symbol": "ObjectMakeMinimumBox",
+     "source": "src/overlays/init.c",
+     "body_sha256": "f3fb6a42775aa691dee693cb58e1843068c3ad4a72cd585856f9a71c996715d0",
+     "header": "include/sf/overlay_init.h",
+     "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+     "profile": {
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_S"
+      ]
+     },
+     "compiled_size": 188,
+     "compiled_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+     "exact": true,
+     "preprocessed_sha256": "b1b164a4381b9b0fe5219c1120df63d0754077f736887669e9ce61ad9173e375",
+     "linker_sha256": "d2e341326fec07f4d705b51dc5a0c934ca0dc258476b2c1c4c2502da5dee1a0b",
+     "linked_artifact": "local/build/regional-overlay-boxes/SCES_019.14_MAIN/overlay-matching/INIT/ObjectMakeMinimumBox/native/function.elf",
+     "linked_artifact_sha256": "5df8bd9148359e68850b8dbb1466e8bc78cdfbe5840349a176ae5eec94b88be6",
+     "base_artifact": "local/build/regional-overlay-boxes/SCES_019.14_MAIN/overlay-matching/INIT/ObjectMakeMinimumBox/native/base.elf",
+     "base_artifact_sha256": "4000d3ad8cb9b89f281a991ee43108b1d0b0dd43fda36811887dcdfb93d3600e"
+    },
+    "guest": {
+     "symbol": "sf_ObjectMakeMinimumBox",
+     "source": "src/xport/overlays/init/counterparts.c",
+     "body_sha256": "2a4df16b4e9923983af0ffee3422472808c0fd562993b8b6d9e5e5acb0ac4e75",
+     "header": "include/sf/overlay_init.h",
+     "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+     "profile": {
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_S"
+      ]
+     },
+     "compiled_size": 188,
+     "compiled_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+     "exact": true,
+     "preprocessed_sha256": "97ef08f4899bc52c043753ae4f2c60282c3648fb0d78dbd37621df548fda61c6",
+     "linker_sha256": "d2e341326fec07f4d705b51dc5a0c934ca0dc258476b2c1c4c2502da5dee1a0b",
+     "linked_artifact": "local/build/regional-overlay-boxes/SCES_019.14_MAIN/overlay-matching/INIT/ObjectMakeMinimumBox/guest/function.elf",
+     "linked_artifact_sha256": "45e780aa0a8170bfe1eec3ab626a6e28c663c16cdfb952099518612a6318894c",
+     "base_artifact": "local/build/regional-overlay-boxes/SCES_019.14_MAIN/overlay-matching/INIT/ObjectMakeMinimumBox/guest/base.elf",
+     "base_artifact_sha256": "6fa32f5d49294b825649c1c5836bdf09861fb1fb4084ae36e18c2624cea0061f"
+    }
+   }
+  },
+  {
+   "build": "pal-s",
+   "version": "SCES_019.14_MAIN",
+   "executable_sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
+   "core_sha256": "32c209ef40ea92e5da5ef375d02c067731e227e2c100558769493c8023c01748",
+   "startup_gp": "0x80116a3c",
+   "bank": "INIT",
+   "file_sha256": "a8de022556754fc24c51299897e711f984000aca7006e4d1ac28187963f14893",
+   "load_address": "0x8014cdc8",
+   "name": "ObjectMakeMaximumBox",
+   "file_offset": 10172,
+   "address": "0x8014f584",
+   "size": 188,
+   "target_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+   "preceding_return_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "preceding_return_context_identical": true,
+   "complete_body_candidates": 1,
+   "complete_caller_anchors": [
+    {
+     "name": "INTERACTObjInit",
+     "US_address": "0x8014fa84",
+     "address": "0x80150804",
+     "size": 540,
+     "US_sha256": "637f00cf812934fae2c78cd8b9f6222ec20ef1225aa5d308b025508ff05e6cf2",
+     "target_sha256": "205eef2aeed4637549e076589c98649e44f675d1f7a4416ce45379ce56d575b5",
+     "normalized_sha256": "4d42a534c93c0de22b3e5db21cb0d24738c18865fa134979edb5b52244f22dce",
+     "call_offset": 404,
+     "callsite": "0x80150998",
+     "genuine_jal_target": "0x8014f584",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 32,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d674"
+      },
+      {
+       "instruction_offset": 40,
+       "kind": "jump",
+       "source_address": "0x8014eb54",
+       "target_address": "0x8014f8d4"
+      },
+      {
+       "instruction_offset": 52,
+       "kind": "jump",
+       "source_address": "0x8015389c",
+       "target_address": "0x8015461c"
+      },
+      {
+       "instruction_offset": 104,
+       "kind": "jump",
+       "source_address": "0x8014fb30",
+       "target_address": "0x801508b0"
+      },
+      {
+       "instruction_offset": 132,
+       "kind": "jump",
+       "source_address": "0x8014fb30",
+       "target_address": "0x801508b0"
+      },
+      {
+       "instruction_offset": 140,
+       "kind": "jump",
+       "source_address": "0x8014e8c0",
+       "target_address": "0x8014f640"
+      },
+      {
+       "instruction_offset": 164,
+       "kind": "jump",
+       "source_address": "0x8014fb38",
+       "target_address": "0x801508b8"
+      },
+      {
+       "instruction_offset": 196,
+       "kind": "jump",
+       "source_address": "0x8014fc88",
+       "target_address": "0x80150a08"
+      },
+      {
+       "instruction_offset": 212,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d5d0"
+      },
+      {
+       "instruction_offset": 236,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80033100"
+      },
+      {
+       "instruction_offset": 244,
+       "kind": "jump",
+       "source_address": "0x8014fc88",
+       "target_address": "0x80150a08"
+      },
+      {
+       "instruction_offset": 260,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d5d0"
+      },
+      {
+       "instruction_offset": 268,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80033100"
+      },
+      {
+       "instruction_offset": 360,
+       "kind": "jump",
+       "source_address": "0x8014fc88",
+       "target_address": "0x80150a08"
+      },
+      {
+       "instruction_offset": 388,
+       "kind": "jump",
+       "source_address": "0x8014fc88",
+       "target_address": "0x80150a08"
+      },
+      {
+       "instruction_offset": 404,
+       "kind": "jump",
+       "source_address": "0x8014e804",
+       "target_address": "0x8014f584"
+      },
+      {
+       "instruction_offset": 420,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d5d0"
+      },
+      {
+       "instruction_offset": 428,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80033100"
+      }
+     ]
+    },
+    {
+     "name": "LIGHTObjInit",
+     "US_address": "0x8014fd78",
+     "address": "0x80150af8",
+     "size": 976,
+     "US_sha256": "40cbfae9e85b08c21ebd7e01c8d2b02245eccccf53ca33875f56f401921c8892",
+     "target_sha256": "3ee387cdcd4e1777e25aad1e8160a25191abbd39f214956154b8163a5d7a68b2",
+     "normalized_sha256": "b618df0ed506f883aedbd57da9ca3d9c13da168877daf32296867faae47517b9",
+     "call_offset": 428,
+     "callsite": "0x80150ca4",
+     "genuine_jal_target": "0x8014f584",
+     "unique_full_context": true,
+     "internal_control_flow_preserved": true,
+     "reference_pairs": [
+      {
+       "instruction_offset": 28,
+       "kind": "jump",
+       "source_address": "0x8014c94c",
+       "target_address": "0x8014d674"
+      },
+      {
+       "instruction_offset": 156,
+       "kind": "jump",
+       "source_address": "0x8015389c",
+       "target_address": "0x8015461c"
+      },
+      {
+       "instruction_offset": 180,
+       "kind": "jump",
+       "source_address": "0x8014feb8",
+       "target_address": "0x80150c38"
+      },
+      {
+       "instruction_offset": 336,
+       "kind": "jump",
+       "source_address": "0x8014e748",
+       "target_address": "0x8014f4c8"
+      },
+      {
+       "instruction_offset": 428,
+       "kind": "jump",
+       "source_address": "0x8014e804",
+       "target_address": "0x8014f584"
+      },
+      {
+       "instruction_offset": 456,
+       "kind": "jump",
+       "source_address": "0x80022940",
+       "target_address": "0x800232bc"
+      },
+      {
+       "instruction_offset": 480,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150e78"
+      },
+      {
+       "instruction_offset": 628,
+       "kind": "absolute",
+       "source_address": "0x80130c88",
+       "target_address": "0x80131988"
+      },
+      {
+       "instruction_offset": 688,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150e78"
+      },
+      {
+       "instruction_offset": 764,
+       "kind": "jump",
+       "source_address": "0x801500f8",
+       "target_address": "0x80150e78"
+      },
+      {
+       "instruction_offset": 808,
+       "kind": "jump",
+       "source_address": "0x80048884",
+       "target_address": "0x800492d4"
+      },
+      {
+       "instruction_offset": 824,
+       "kind": "jump",
+       "source_address": "0x800223e0",
+       "target_address": "0x80022d5c"
+      },
+      {
+       "instruction_offset": 860,
+       "kind": "jump",
+       "source_address": "0x8006e0d8",
+       "target_address": "0x8006eb30"
+      },
+      {
+       "instruction_offset": 868,
+       "kind": "jump",
+       "source_address": "0x801500fc",
+       "target_address": "0x80150e7c"
+      },
+      {
+       "instruction_offset": 912,
+       "kind": "absolute",
+       "source_address": "0x8012c8b0",
+       "target_address": "0x8012d5d0"
+      },
+      {
+       "instruction_offset": 920,
+       "kind": "jump",
+       "source_address": "0x80032784",
+       "target_address": "0x80033100"
+      },
+      {
+       "instruction_offset": 928,
+       "kind": "jump",
+       "source_address": "0x80150130",
+       "target_address": "0x80150eb0"
+      }
+     ]
+    }
+   ],
+   "progress_credit": 0,
+   "scope": "only_this_closed_188_byte_native_function_not_whole_INIT",
+   "compiled": {
+    "native": {
+     "symbol": "ObjectMakeMaximumBox",
+     "source": "src/overlays/init.c",
+     "body_sha256": "ca41f03bf06d98b469f103028ecd3ad95cdb81e201b91ecb257c75f45160b6e0",
+     "header": "include/sf/overlay_init.h",
+     "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+     "profile": {
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_S"
+      ]
+     },
+     "compiled_size": 188,
+     "compiled_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+     "exact": true,
+     "preprocessed_sha256": "9e9bbbafda2e90fdcfccf88b71e9401e13a284069607837798a367da2d7205bf",
+     "linker_sha256": "257109ce0ad0ce113e633b3e634a3a1cb0ed274c799cbd54c9a83af636079a61",
+     "linked_artifact": "local/build/regional-overlay-boxes/SCES_019.14_MAIN/overlay-matching/INIT/ObjectMakeMaximumBox/native/function.elf",
+     "linked_artifact_sha256": "50f7f251e0cb513fa3899e4c48fef8015e988346eac4093a3d189806f0cbf953",
+     "base_artifact": "local/build/regional-overlay-boxes/SCES_019.14_MAIN/overlay-matching/INIT/ObjectMakeMaximumBox/native/base.elf",
+     "base_artifact_sha256": "5ef4ede1a3d2e69f5670b6c2e5e9bc340354054f8a864950c4a2e4a1dc14b137"
+    },
+    "guest": {
+     "symbol": "sf_ObjectMakeMaximumBox",
+     "source": "src/xport/overlays/init/counterparts.c",
+     "body_sha256": "09bf37024ee9690622640ba4344bbfb2ff3b83cd90618bc2078fdc97bcbbae62",
+     "header": "include/sf/overlay_init.h",
+     "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+     "profile": {
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_S"
+      ]
+     },
+     "compiled_size": 188,
+     "compiled_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+     "exact": true,
+     "preprocessed_sha256": "63bf3e57178614ec99da9521f0f7e662d71337fe56be18bbedd2afb1c1e4d45f",
+     "linker_sha256": "257109ce0ad0ce113e633b3e634a3a1cb0ed274c799cbd54c9a83af636079a61",
+     "linked_artifact": "local/build/regional-overlay-boxes/SCES_019.14_MAIN/overlay-matching/INIT/ObjectMakeMaximumBox/guest/function.elf",
+     "linked_artifact_sha256": "26096143bd0a4c078f56a517987e42a22fbd7eb34a1513dfd6bf0562177768cb",
+     "base_artifact": "local/build/regional-overlay-boxes/SCES_019.14_MAIN/overlay-matching/INIT/ObjectMakeMaximumBox/guest/base.elf",
+     "base_artifact_sha256": "a96d0cad85f5310c5ebceace3c28c951e9e70aa9d7503119275bf30c0be02542"
+    }
+   }
+  }
+ ]
 }

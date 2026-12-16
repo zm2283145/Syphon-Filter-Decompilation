@@ -20,20 +20,21 @@ def test_published_inventory_tracks_every_region_bank_and_us_file_alias_separate
     assert len(result['us_file_alias_groups']) == 18
     for region in result['regions']:
         assert region['qualified_data_scopes'] == region['qualified_padding_scopes'] == []
-        assert [(s['bank'], s['name'], s['size']) for s in region['qualified_code_scopes']] == [('INIT', 'InitClearRecords', 68)]
+        assert [(s['bank'], s['name'], s['size']) for s in region['qualified_code_scopes']] == [
+            ('INIT', 'InitClearRecords', 68), ('INIT', 'ObjectMakeMinimumBox', 188), ('INIT', 'ObjectMakeMaximumBox', 188)]
         assert region['data_differences'] is region['padding_differences'] is None
-        assert region['code_differences']['verified_identical_bytes'] == 68
+        assert region['code_differences']['verified_identical_bytes'] == 444
         assert region['code_differences']['verified_different_bytes'] == 0
-        assert len(region['exact_c_counterparts']) == 1
-        assert sum(f['unmapped_file_bytes'] for f in region['files']) + 68 == region['total_file_bytes']
+        assert len(region['exact_c_counterparts']) == 3
+        assert sum(f['unmapped_file_bytes'] for f in region['files']) + 444 == region['total_file_bytes']
         assert all(f['scope_status'] == ('partial_native_code_scope' if f['path'] == 'BIN/INIT.OVL' else 'unmapped')
                    and f['file_aliases'] == [] for f in region['files'])
         for file in region['files']:
             observation = file['byte_observations']
             assert observation['same_offset_equal_bytes'] + observation['same_offset_different_bytes'] + observation['target_only_tail_bytes'] == file['size']
-    assert len(result['distinct_qualified_code_contents']) == 1
-    assert result['independently_exact_counterpart_bytes'] == 408
-    assert result['matched_code_bytes_added'] == 408
+    assert len(result['distinct_qualified_code_contents']) == 3
+    assert result['independently_exact_counterpart_bytes'] == 2664
+    assert result['matched_code_bytes_added'] == 2664
     assert result['matched_data_bytes_added'] == result['unique_reconstructed_bytes_added'] == 0
 
 
@@ -121,6 +122,31 @@ def test_tracking_rejects_missing_raw_evidence_or_false_whole_C_and_progress_cla
         overlays.tracking()
 
 
+def overlap_clear_records(evidence):
+    row = evidence['additional_counterparts'][0]
+    original = evidence['counterparts'][0]
+    row.update(file_offset=original['file_offset'], address=original['address'])
+    for anchor in row['complete_caller_anchors']:
+        anchor['genuine_jal_target'] = row['address']
+
+
+@pytest.mark.parametrize('mutate,match', [
+    (lambda e: e['additional_counterparts'].pop(), 'omits'),
+    (lambda e: e['additional_counterparts'][0]['compiled']['guest'].update(exact=False), 'compiler proof'),
+    (lambda e: e['additional_counterparts'][0]['complete_caller_anchors'][0].update(genuine_jal_target='0x80100000'), 'caller'),
+    (overlap_clear_records, 'overlap'),
+    (lambda e: e['additional_functions'][0].update(size=184), 'dependency-free'),
+])
+def test_additional_overlay_credit_requires_complete_nonoverlapping_roots_and_genuine_callers(monkeypatch, mutate, match):
+    evidence = copy.deepcopy(overlays.read_json(ROOT / overlays.EVIDENCE))
+    mutate(evidence)
+    original = overlays.read_json
+    monkeypatch.setattr(overlays, 'read_json',
+                        lambda path: evidence if Path(path) == ROOT / overlays.EVIDENCE else original(path))
+    with pytest.raises(ValueError, match=match):
+        overlays.tracking()
+
+
 def test_native_reference_normalization_preserves_branch_and_non_address_constants():
     import struct
     spec = importlib.util.spec_from_file_location('regional_overlay_proof', ROOT / 'regional/overlays/prove_init.py')
@@ -150,16 +176,20 @@ def report_fixture():
     report['units'] = [u for u in report['units'] if not u['name'].startswith('overlays/')]
     report['categories'] = [c for c in report['categories'] if c['id'] == 'core']
     report['measures'] = copy.deepcopy(report['categories'][0]['measures'])
-    code = dict(total_code='68', matched_code='68', total_functions=1, matched_functions=1)
     spec = report_regional.overlays.scope(version)
+    size = sum(e['row']['size'] for e in spec['entries'])
+    code = dict(total_code=str(size), matched_code=str(size), total_functions=len(spec['entries']),
+                matched_functions=len(spec['entries']))
     report['categories'] += [dict(c, measures=copy.deepcopy(code)) for c in report_regional.overlays.categories(spec)]
-    report['units'].append(dict(
-        name='overlays/INIT/InitClearRecords', measures=code, sections=[dict(name='.text', size='68')],
-        functions=[dict(name='InitClearRecords', size='68', fuzzy_match_percent=100)],
-        metadata=dict(source_path=spec['baseline']['function']['native_source'],
-                      progress_categories=['overlays', 'overlay_init'])))
+    for entry in spec['entries']:
+        row = entry['row']
+        measures = dict(total_code=str(row['size']), matched_code=str(row['size']), total_functions=1, matched_functions=1)
+        report['units'].append(dict(
+            name='overlays/INIT/' + row['name'], measures=measures, sections=[dict(name='.text', size=str(row['size']))],
+            functions=[dict(name=row['name'], size=str(row['size']), fuzzy_match_percent=100)],
+            metadata=dict(source_path=entry['function']['native_source'], progress_categories=['overlays', 'overlay_init'])))
     for key in ('total_code', 'matched_code'):
-        report['measures'][key] = str(int(report['measures'][key]) + 68)
+        report['measures'][key] = str(int(report['measures'][key]) + size)
     return report_regional, regional_lib, version, report
 
 
@@ -167,8 +197,9 @@ def test_canonical_overlay_summary_preserves_core_and_labels_the_unknown_remaind
     reporter, library, version, report = report_fixture()
     result = reporter.summary(version, report, library.ledger_for(version))
     assert result['main_matched_bytes'] == sum(f['size'] for f in library.ledger_for(version)['functions'])
-    assert result['overlay_code_bytes'] == result['overlay_matched_bytes'] == 68
-    assert result['overlay_unmapped_file_bytes'] == 332736 - 68
+    assert result['overlay_code_bytes'] == result['overlay_matched_bytes'] == 444
+    assert result['overlay_matched_functions'] == 3
+    assert result['overlay_unmapped_file_bytes'] == 332736 - 444
     assert result['overlay_unknown_data_and_padding'] is True
     alias = next(v for v in library.load_versions() if v.get('identity_alias_of'))
     with pytest.raises(ValueError, match='Unqualified regional overlay'):

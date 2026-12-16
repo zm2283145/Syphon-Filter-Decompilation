@@ -1,4 +1,4 @@
-"""Reproduce one published INIT counterpart; other regional overlay scopes stay unknown."""
+"""Reproduce bounded published INIT counterparts; other regional overlay scopes stay unknown."""
 import argparse
 import json
 from pathlib import Path
@@ -17,6 +17,8 @@ PIN = '05855ca5757cfd64f982bba6b055ae10ee32094b'
 LOCAL = ROOT / 'local/regions/verification/overlays-20261211'
 EVIDENCE = ROOT / 'regional/overlays/evidence.json'
 NAME = 'InitClearRecords'
+BOX_CALLERS = {'ObjectMakeMinimumBox': ['GLASSObjInit', 'LIGHTObjInit', 'SWITCHObjInit'],
+               'ObjectMakeMaximumBox': ['INTERACTObjInit', 'LIGHTObjInit']}
 
 
 def require(condition, message):
@@ -263,9 +265,125 @@ def compile_rows():
     write(LOCAL / 'compiled.json', proof)
 
 
+def research_boxes(proof):
+    import scan_regional_matching as scan
+    config = read_json(ROOT / 'config/ps1_matching.json')
+    unit = next(b for b in compiler.load_matching(config, ROOT, authenticate=True) if b['id'] == 'INIT')
+    published = {f['name']: f for f in unit['functions']}
+    source = dict(load=int(unit['load_address'], 16), data=(ROOT / unit['input']).read_bytes(),
+                  gp=exe_info(ROOT / 'analysis/retail-1.0/extracted/SCUS_942.40')['gp'])
+    require(sha(source['data']) == proof['baseline']['file_sha256']
+            and unit['header_sha256'] == proof['baseline']['header_sha256'], 'Published INIT box context changed')
+    rows = []
+    for region in proof['counterparts']:
+        raw = (ROOT / 'analysis' / region['build'] / 'extracted/BIN/INIT.OVL').read_bytes()
+        require(sha(raw) == region['file_sha256'], 'Original INIT changed during box research')
+        image = dict(load=int(region['load_address'], 16), data=raw, gp=int(region['startup_gp'], 16))
+        coarse = scan.coarse(raw)
+        for name, names in BOX_CALLERS.items():
+            fn = published[name]
+            require(fn['size'] == 188 and not fn['global_symbols'] and not fn['external_functions']
+                    and not fn.get('forced_match') and not fn.get('rodata'), 'Published box is not ordinary dependency-free C')
+            address = int(fn['address'], 16)
+            body = scan.block(source, address, fn['size'])
+            require(sha(body) == fn['target_sha256'], 'Published whole box body changed')
+            hits = [i for i in range(8, len(raw) - fn['size'] + 1, 4) if raw[i:i + fn['size']] == body]
+            require(len(hits) == 1, 'Whole box original is absent or ambiguous')
+            offset, anchors = hits[0], []
+            target = image['load'] + offset
+            boundary = scan.block(source, address - 8, 8)
+            require(words(boundary)[0] == 0x03e00008 and raw[offset - 8:offset] == boundary,
+                    'Box preceding closed-return boundary changed')
+            for caller_name in names:
+                caller = published[caller_name]
+                start = int(caller['address'], 16)
+                original = scan.block(source, start, caller['size'])
+                require(sha(original) == caller['target_sha256'], 'Complete published box caller changed')
+                candidates = scan.candidates(source, image, coarse, start, caller['size'],
+                                             image['load'] + 8, image['load'] + len(raw))
+                require(len(candidates) == 1, 'Complete box caller context is absent or ambiguous')
+                selected = candidates[0]
+                entry = int(selected['address'], 16)
+                native = scan.block(image, entry, caller['size'])
+                source_shape, source_refs = scan.normalize(original, source['gp'])
+                target_shape, target_refs = scan.normalize(native, image['gp'])
+                require(source_shape == target_shape and set(source_refs) == set(target_refs)
+                        and all(source_refs[k][0] == target_refs[k][0] for k in source_refs),
+                        'Box caller differs beyond genuine same-kind references')
+                require(all(target_refs[k][1] - entry == value - start for k, (kind, value) in source_refs.items()
+                            if kind == 'jump' and start <= value < start + caller['size']),
+                        'Box caller internal control-flow edge changed')
+                transfers = []
+                for i, word in enumerate(words(original)):
+                    if word >> 26 != 3 or (((start + i * 4 + 4) & 0xf0000000) | ((word & 0x3ffffff) << 2)) != address:
+                        continue
+                    native_word = words(native)[i]
+                    if native_word >> 26 == 3 and (((entry + i * 4 + 4) & 0xf0000000) | ((native_word & 0x3ffffff) << 2)) == target:
+                        transfers.append(i * 4)
+                require(len(transfers) == 1, 'Corresponding complete caller does not uniquely transfer to box entry')
+                call = transfers[0]
+                anchors.append(dict(name=caller_name, US_address=caller['address'], address=hex(entry),
+                                    size=caller['size'], US_sha256=sha(original), target_sha256=sha(native),
+                                    normalized_sha256=sha(source_shape), call_offset=call, callsite=hex(entry + call),
+                                    genuine_jal_target=hex(target), unique_full_context=True,
+                                    internal_control_flow_preserved=True,
+                                    reference_pairs=scan.reference_pairs(source_refs, target_refs)))
+            rows.append(dict(**{k: region[k] for k in ('build', 'version', 'executable_sha256', 'core_sha256',
+                                                       'startup_gp', 'bank', 'file_sha256', 'load_address')},
+                             name=name, file_offset=offset, address=hex(target), size=fn['size'],
+                             target_sha256=sha(body), preceding_return_sha256=sha(boundary),
+                             preceding_return_context_identical=True, complete_body_candidates=1,
+                             complete_caller_anchors=anchors, progress_credit=0,
+                             scope='only_this_closed_188_byte_native_function_not_whole_INIT'))
+    return unit, rows
+
+
+def compile_boxes(pin):
+    require(pin is not None and len(pin) == 40 and all(c in '0123456789abcdef' for c in pin),
+            'Catch-up requires the independently authenticated published US commit')
+    recorded = read_json(EVIDENCE)
+    fresh = research()
+    require(fresh['file_comparisons'] == recorded['file_comparisons']
+            and fresh['counterparts'] == [{k: v for k, v in row.items() if k != 'compiled'}
+                                         for row in recorded['counterparts']], 'Original INIT loader/68 proof changed')
+    unit, rows = research_boxes(fresh)
+    functions = {f['name']: f for f in unit['functions']}
+    versions = {v['version']: v for v in read_json(ROOT / REGISTRY)['versions']}
+    from matching_cache import tool_fingerprints
+    pins = compiler._stable_tools(ROOT, {functions[name]['compiler'] for name in BOX_CALLERS})
+    compiler._authenticate_tools(ROOT, pins)
+    tools = tool_fingerprints(ROOT, {functions[name]['compiler'] for name in BOX_CALLERS})
+    for row in rows:
+        version = versions[row['version']]
+        configured = dict(version=row['version'], global_pointer=row['startup_gp'], compiler=version['compiler'],
+                          compiler_flags=version['compiler_flags'], assembler_version=version['assembler_version'],
+                          preprocessor_defines=[version['preprocessor_define']])
+        fn = dict(functions[row['name']], address=row['address'])
+        domain = dict(load_address=row['load_address'], code=[dict(file_offset=row['file_offset'], size=row['size'])])
+        row['compiled'] = {kind: compiler._compile_variant(configured, unit, fn, kind,
+                            ROOT / 'local/build/regional-overlay-boxes' / row['version'], ROOT, tools, False, domain)
+                           for kind in ('native', 'guest')}
+        for kind, result in row['compiled'].items():
+            require(result['exact'] and sha(function_bytes(ROOT / result['linked_artifact'], result['symbol']))
+                    == row['target_sha256'], 'Complete regional box C differs: ' + kind)
+        print(row['version'], row['name'], 'whole188 native+guest exact; cache disabled', flush=True)
+    recorded.update(schema_version=2, additional_published_us_commit=pin,
+                    additional_functions=[functions[name] for name in BOX_CALLERS], additional_counterparts=rows)
+    for limit in [
+        'Twelve additional INIT box counterparts have independently unique complete published-C caller context, actual JAL entry and unchanged preceding-return boundaries.',
+        'The existing independently verified INIT destination/loader and authenticated startup GP are reused, not inferred from a file address shift.',
+        'Only 444 closed native code bytes per region are supported. Caller contexts are not code credit; all other file bytes remain unmapped.',
+        'These twelve counterparts add 2256 per-region verification bytes and zero unique C; canonical reports and actual remote publication remain separate.',
+    ]:
+        if limit not in recorded['limits']:
+            recorded['limits'].append(limit)
+    write(EVIDENCE, recorded)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['research', 'compile', 'export', 'verify-originals'])
+    parser.add_argument('mode', choices=['research', 'compile', 'export', 'verify-originals', 'catchup-boxes'])
+    parser.add_argument('--us-pin', help='independently authenticated published US commit for box catch-up')
     args = parser.parse_args()
     if args.mode == 'research':
         research()
@@ -273,18 +391,26 @@ def main():
         compile_rows()
     elif args.mode == 'export':
         proof = read_json(LOCAL / 'compiled.json')
+        require(not EVIDENCE.exists() or read_json(EVIDENCE)['schema_version'] == 1,
+                'Legacy export would discard additional box proofs; use catchup-boxes')
         native = research()
         require({k: v for k, v in proof.items() if k not in ('counterparts', 'tools', 'compiler_cache_enabled')}
                 == {k: v for k, v in native.items() if k != 'counterparts'}, 'Research snapshot changed before export')
         for row, original in zip(proof['counterparts'], native['counterparts'], strict=True):
             require({k: v for k, v in row.items() if k != 'compiled'} == original, 'Native proof changed before export')
         write(EVIDENCE, proof)
+    elif args.mode == 'catchup-boxes':
+        compile_boxes(args.us_pin)
     else:
         fresh = research()
         recorded = read_json(EVIDENCE)
         require(fresh['file_comparisons'] == recorded['file_comparisons']
                 and fresh['counterparts'] == [{k: v for k, v in row.items() if k != 'compiled'}
                                              for row in recorded['counterparts']], 'Original evidence no longer agrees')
+        if recorded['schema_version'] == 2:
+            _, boxes = research_boxes(fresh)
+            require(boxes == [{k: v for k, v in row.items() if k != 'compiled'}
+                              for row in recorded['additional_counterparts']], 'Original box evidence no longer agrees')
     print('Bounded overlay proof operation complete; no progress reports or core bindings changed.')
 
 
