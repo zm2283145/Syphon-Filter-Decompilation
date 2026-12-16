@@ -258,12 +258,13 @@ verification bytes and zero unique C**. Its real relocated word operand is
 tracked as aligned differing code bytes, not falsely called raw-identical
 code or a changed algorithm. No word declaration, Data/padding, physical
 allocation or whole-bank scope is inferred. The following
-`MovieSetStreamBufferNumSectors`16 address variants remain uncredited pending
-canonical shared-source changes and fresh proof. Publication remains the
+`MovieSetStreamBufferNumSectors`16 address variants are now selected by
+`SF_VERSION_*` in `include/sf/overlay_movie.h` (14c683ef) but remain
+uncredited until a fresh regional proof. Publication remains the
 sole integrator's responsibility; these results do not change US acceptance.
 
 Reproduce the MOVIE originals and first complete native/guest artifacts with
-`python regional/overlays/prove_movie.py generate --us-pin d479fdd27824f0bda5fdea85497fcdb5817bfdae`;
+`python regional/overlays/prove_movie.py generate --us-pin 14c683efe62dd4e04382224558867975536362a4`;
 recheck original contexts with
 `python regional/overlays/prove_movie.py verify-originals`. Use the canonical
 regional report verifier for subsequent fresh complete C rebuilds.
