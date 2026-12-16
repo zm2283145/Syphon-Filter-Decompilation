@@ -627,6 +627,31 @@ build. The Japanese and PAL builds moved to the `regional-manual` job, which run
 `workflow_dispatch`. To re-enable them on push, remove that job's `if:` line, or move its versions back
 into the `regional` matrix. No regional code, configuration or report was removed.
 
+## Find missing MAIN C candidates
+
+Use a clean published checkout and the full caller artifacts from
+`regional/tools/match_regional.py` (`function.o`, `cache.json` and `function.elf`).
+For example, to search Italian PAL without repeating a pending verification:
+
+```sh
+python tools/scan_regional_main.py --pin "$(git rev-parse HEAD)" --version SCES_019.13_MAIN --exclude ParticleRangeMask
+```
+
+Repeat `--exclude` for other pending names. Omit `--version` to search Italian,
+Spanish, French, German, English and Japanese separately. `--analysis` points
+to the extracted input tree and `--build` to the regional build directory.
+The pin checks checkout identity, not publication; use a commit on public main.
+
+`local/main-scan/<VERSION>.json` records the search, including conflicts and
+unresolved operands. `anchored.json` contains only leads for compiler review.
+The scanner checks complete US and regional image fingerprints and looks for
+matching windows between credited neighbors or at named caller relocations.
+A group must fill the gap between both neighbors with no missing bytes.
+Internal boundaries in a group are proposed, not credited inventory entries.
+The scan never derives bindings from a regional displacement, edits a ledger,
+or proves a match. Recheck each entry, operand and boundary before rebuilding
+the unchanged C with the pinned profile and the release's preprocessor switch.
+
 ## Build and inspect a version
 
 Extract your own disc archives under ignored `local/regions/`. The existing
