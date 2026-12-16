@@ -675,6 +675,7 @@ def close_evidence(root, files, versions, open_scopes):
 
 
 PAUSE = 'regional/overlays/pause.json'
+OUT = 'regional/overlays/out.json'
 
 
 def pause_evidence(root, files, versions, open_scopes, close_scopes):
@@ -810,6 +811,175 @@ def pause_evidence(root, files, versions, open_scopes, close_scopes):
     return proof, result
 
 
+def out_evidence(root, files, versions, open_scopes):
+    from overlay_matching import _profile, source_body
+    from prove_movie_out import CONTEXTS
+    proof = read_json(root / OUT)
+    baseline = proof['baseline']
+    unit = read_json(root / 'config/overlay_matching/SCUS_942.40_MAIN/MOVIE.json')
+    fn = next(f for f in unit['functions'] if f['name'] == 'MovieOutCallback')
+    graph = baseline['source_graph']
+    if (proof['schema_version'] != 1 or proof['compiler_cache_enabled'] is not False
+            or not re.fullmatch(r'[0-9a-f]{40}', proof['published_us_commit'])
+            or proof['movie_open_context_sha256'] != sha((root / OPEN).read_bytes())
+            or baseline['function'] != fn or fn['size'] != 284 or fn.get('rodata')
+            or fn['forced_match'] != ['asm_barrier', 'shaping_local']
+            or baseline['file_sha256'] != files[BASELINE]['BIN/MOVIE.OVL']['sha256']
+            or any(baseline[k] != unit[k] for k in ('header', 'header_sha256'))
+            or sha((root / baseline['header']).read_bytes()) != baseline['header_sha256']
+            or not HASH.fullmatch(baseline['normalized_sha256'])
+            or graph['original_reachable_paths_closed'] is not True
+            or graph['checked_reachable_end_exclusive'] != 284
+            or any(graph[k] for k in ('unknown_transfers', 'external_tail_transfers', 'unknown_interior_offsets',
+                                      'trailing_context_bytes_not_assigned_to_code'))):
+        raise ValueError('MovieOutCallback canonical declared-forced source or closed284 root changed')
+    for kind, symbol, folder in [('native', fn['name'], 'src/overlays'), ('guest', fn['guest_name'], 'src/xport')]:
+        if sha(source_body(root, fn[kind + '_source'], symbol, folder).encode()) != fn[kind + '_body_sha256']:
+            raise ValueError('MovieOutCallback canonical source body changed')
+    # Role-normalized receipts contain authored states and opaque calls, never original code.
+    for key, fingerprint in [
+            ('source_effects', 'b0109b3c406888574082a8619459211ce89970f20932987e8565126868670162'),
+            ('source_registration', '712ffcb78eb5fa44fa53a531f50c4410b264f556098f59e8a0322b1219842e5f')]:
+        if sha(json.dumps(baseline[key], sort_keys=True, separators=(',', ':')).encode()) != fingerprint:
+            raise ValueError('MovieOutCallback original ordered effects, registration or no-hardware scope changed')
+
+    def bindings(refs, size, source=None):
+        if source is not None and [{k: r[k] for k in r if k != 'target_address'} for r in refs] != [
+                {k: r[k] for k in r if k != 'target_address'} for r in source]:
+            raise ValueError('MovieOutCallback decoded operands omit or change a source role')
+        mapping = {}
+        for ref in refs:
+            old, new = int(ref['source_address'], 16), int(ref['target_address'], 16)
+            if (ref['kind'] not in ('absolute', 'indexed_absolute', 'gp', 'jump')
+                    or type(ref['offset']) is not int or ref['offset'] % 4 or not 0 <= ref['offset'] < size
+                    or not 0x80010000 <= old < 0x80200000 or not 0x80010000 <= new < 0x80200000
+                    or old in mapping and mapping[old] != new):
+                raise ValueError('MovieOutCallback decoded operands conflict or escape the checked window')
+            mapping[old] = new
+        return mapping
+
+    bindings(baseline['source_operand_pairs'], 284)
+    originals = baseline['registration_contexts']
+    if [(c['name'], int(c['address'], 16), c['checked_window_size'], c['bank']) for c in originals] != CONTEXTS:
+        raise ValueError('MovieOutCallback source SDK context set changed')
+    for c in originals:
+        if (c['source_address'] != c['address'] or c['source_sha256'] != c['target_sha256']
+                or not HASH.fullmatch(c['source_sha256']) or not HASH.fullmatch(c['normalized_sha256'])
+                or c['function_extent_certified'] is not False or c['code_credit'] != 0):
+            raise ValueError('MovieOutCallback source SDK context gains false extent/code credit')
+        bindings(c['original_operand_pairs'], c['checked_window_size'])
+    registry = {v['build']: v for v in versions}
+    result = {}
+    for row in proof['counterparts']:
+        version = registry.get(row['build'])
+        if version is None or row['build'] in result:
+            raise ValueError('Duplicate or unknown MovieOutCallback image')
+        context = open_scopes[row['build']]
+        bound = next(c for c in context['callee_contexts'] if c['name'] == fn['name'])
+        if (any(row[k] != context[k] for k in ('version', 'build', 'executable_sha256', 'core_sha256',
+                                              'startup_gp', 'file_sha256', 'file_size', 'load_address'))
+                or row['name'] != fn['name'] or row['bank'] != 'MOVIE' or row['size'] != 284
+                or int(row['address'], 16) != int(bound['address'], 16)
+                or int(row['address'], 16) != int(row['load_address'], 16) + row['file_offset']
+                or not 156 <= row['file_offset'] < row['file_offset'] + 284 <= row['file_size']
+                or row['target_sha256'] != bound['target_window_sha256']
+                or bound['source_window_sha256'] != fn['target_sha256']
+                or row['normalized_sha256'] != baseline['normalized_sha256'] or row['original_graph'] != graph
+                or row['declared_forced_constraints'] != fn['forced_match'] or row['progress_credit'] != 0
+                or row['scope'] != 'only_this_closed_284_byte_MOVIE_function_not_SDK_or_hardware'
+                or row['original_effects'] != baseline['source_effects']
+                or row['original_registration'] != baseline['source_registration']
+                or any(type(row[k]) is not int or not 0 <= row[k] <= 284
+                       for k in ('aligned_equal_code_bytes', 'aligned_different_code_bytes'))
+                or row['aligned_equal_code_bytes'] + row['aligned_different_code_bytes'] != 284):
+            raise ValueError('MovieOutCallback complete original effects, forced classification or registered284 scope changed')
+        caller = row['caller']
+        if (any(caller[k] != context[k] for k in ('name', 'address', 'size'))
+                or caller['sha256'] != context['target_sha256'] or not HASH.fullmatch(caller['object_sha256'])
+                or caller['callback_named_relocations'] != [[508, 'R_MIPS_HI16'], [512, 'R_MIPS_LO16']]
+                or caller['provider_named_JAL_offsets'] != [516]):
+            raise ValueError('MovieOutCallback lacks named MovieOpen C registration relocations')
+        mapping = bindings(row['original_operand_pairs'], 284, baseline['source_operand_pairs'])
+        for field in ('global_symbols', 'external_functions'):
+            if len(row[field]) != len(fn[field]):
+                raise ValueError('MovieOutCallback minimum RAM/provider bindings are incomplete')
+            for item, source in zip(row[field], fn[field], strict=True):
+                old, new = int(source['address'], 16), int(item['address'], 16)
+                if (any(item.get(k) != value for k, value in source.items() if k != 'address')
+                        or mapping.get(old) != new
+                        or field == 'global_symbols' and (new % source['access_width'] or any(
+                            target != new + at - old for at, target in mapping.items() if old <= at < old + source['size']))):
+                    raise ValueError('MovieOutCallback minimum RAM/provider operands or subfields changed')
+                known = next((g for g in context['global_symbols'] if g['name'] == item['name']), None)
+                if field == 'global_symbols' and known is not None and item != known:
+                    raise ValueError('MovieOutCallback minimum RAM view differs from independent MovieOpen')
+        if len(row['registration_contexts']) != len(originals):
+            raise ValueError('MovieOutCallback SDK registration context omitted')
+        sdk_map = {}
+        for c, source in zip(row['registration_contexts'], originals, strict=True):
+            if (any(c[k] != source[k] for k in ('name', 'source_address', 'bank', 'checked_window_size',
+                                                'source_sha256', 'normalized_sha256', 'original_graph'))
+                    or not HASH.fullmatch(c['target_sha256']) or int(c['address'], 16) % 4
+                    or c['function_extent_certified'] is not False or c['code_credit'] != 0):
+                raise ValueError('MovieOutCallback SDK context changed or claims false extent/code credit')
+            decoded = bindings(c['original_operand_pairs'], c['checked_window_size'], source['original_operand_pairs'])
+            decoded[int(c['source_address'], 16)] = int(c['address'], 16)
+            if any(old in sdk_map and sdk_map[old] != new for old, new in decoded.items()):
+                raise ValueError('MovieOutCallback cross-context SDK bindings conflict')
+            sdk_map.update(decoded)
+        if (int(row['dispatch_pointer_address'], 16) != sdk_map[0x8010f338]
+                or not 0x80010000 <= int(row['dispatch_table_address'], 16) < 0x80200000
+                or int(row['dispatch_table_address'], 16) % 4 or row['initial_DMA_slot'] != 0
+                or int(row['original_initializer_entry'], 16) != sdk_map[0x800e4318]):
+            raise ValueError('MovieOutCallback real null-table initialization binding changed')
+        ledger = read_json(root / 'regional/functions' / (version['version'] + '.json'))
+        if len(row['provider_contexts']) != len(fn['external_functions']):
+            raise ValueError('MovieOutCallback opaque provider context omitted')
+        for provider, external in zip(row['provider_contexts'], row['external_functions'], strict=True):
+            if (provider['name'] != external['name'] or provider['address'] != external['address']
+                    or provider['code_credit'] != 0):
+                raise ValueError('MovieOutCallback opaque provider gains unrelated binding or code credit')
+            if provider['kind'] == 'existing_MAIN_binding':
+                known = next(f for f in ledger['functions'] if f['name'] == provider['name'])
+                if int(known['address'], 16) != int(provider['address'], 16):
+                    raise ValueError('MovieOutCallback existing MAIN provider binding changed')
+            elif (provider['kind'] != 'opaque_original_context' or provider['function_extent_certified'] is not False
+                  or not HASH.fullmatch(provider['source_sha256']) or not HASH.fullmatch(provider['target_sha256'])):
+                raise ValueError('MovieOutCallback opaque provider gains false extent/code credit')
+            if provider['kind'] == 'opaque_original_context':
+                bindings(provider['original_operand_pairs'], provider['checked_window_size'])
+        neighbors = row['adjacent_contexts']
+        if len(neighbors) != 2:
+            raise ValueError('MovieOutCallback adjacent original context omitted')
+        for neighbor, name, at in zip(neighbors, ['MovieStartDecode', 'MovieReadFrame'],
+                                     [int(row['address'], 16)-156, int(row['address'], 16)+284], strict=True):
+            original = next(f for f in unit['functions'] if f['name'] == name)
+            if (neighbor['name'] != name or int(neighbor['address'], 16) != at
+                    or neighbor['checked_window_size'] != original['size']
+                    or neighbor['source_sha256'] != original['target_sha256']
+                    or not HASH.fullmatch(neighbor['target_sha256'])
+                    or neighbor['function_identity_and_extent_certified'] is not False or neighbor['code_credit'] != 0):
+                raise ValueError('MovieOutCallback adjacent context gains false identity, extent or code credit')
+            bindings(neighbor['original_operand_pairs'], neighbor['checked_window_size'])
+        if set(row['compiled']) != {'native', 'guest'}:
+            raise ValueError('MovieOutCallback lacks both complete C variants')
+        for kind, compiled in row['compiled'].items():
+            if (compiled['exact'] is not True or compiled['compiled_size'] != 284
+                    or compiled['compiled_sha256'] != row['target_sha256']
+                    or compiled['body_sha256'] != fn[kind + '_body_sha256']
+                    or compiled['header_sha256'] != baseline['header_sha256'] or compiled['header'] != baseline['header']
+                    or compiled['profile'] != _profile(dict(version, preprocessor_defines=[version['preprocessor_define']]), fn)
+                    or compiled['source'] != fn[kind + '_source']
+                    or compiled['symbol'] != (fn['name'] if kind == 'native' else fn['guest_name'])
+                    or any(not HASH.fullmatch(compiled[k]) for k in ('linked_artifact_sha256', 'base_artifact_sha256',
+                                                                    'preprocessed_sha256', 'linker_sha256'))):
+                raise ValueError('MovieOutCallback complete canonical native/guest C proof changed')
+        result[row['build']] = row
+    if set(result) != set(registry):
+        raise ValueError('MovieOutCallback proof omits a regional image')
+    return proof, result
+
+
 def tracking(root=ROOT):
     root = Path(root)
     inventory = read_json(root / INVENTORY)
@@ -834,6 +1004,9 @@ def tracking(root=ROOT):
         scopes[build].append(proof)
     paused, pause_scopes = pause_evidence(root, files, regions, open_scopes, close_scopes)
     for build, proof in pause_scopes.items():
+        scopes[build].append(proof)
+    out, out_scopes = out_evidence(root, files, regions, open_scopes)
+    for build, proof in out_scopes.items():
         scopes[build].append(proof)
     rows = []
     for version in regions:
@@ -869,7 +1042,7 @@ def tracking(root=ROOT):
                                   remainder='unmapped_not_a_whole_bank_code_comparison'),
             data_differences=None, padding_differences=None,
             exact_c_counterparts=[dict(name=proof['name'], size=proof['size'],
-                                       evidence=PAUSE if proof['name'] == 'MoviePause'
+                                       evidence=OUT if proof['name'] == 'MovieOutCallback' else PAUSE if proof['name'] == 'MoviePause'
                                        else CLOSE if proof['name'] == 'MovieClose' else OPEN if proof['name'] == 'MovieOpen'
                                        else SECTOR if proof['name'] == sector['baseline']['function']['name']
                                        else MOVIE if proof['bank'] == 'MOVIE' else EVIDENCE,
@@ -878,7 +1051,7 @@ def tracking(root=ROOT):
     return dict(
         schema_version=1,
         status='whole_file_differences_and_bounded_native_scopes_tracked_for_canonical_reports',
-        inputs={path: sha((root / path).read_bytes()) for path in (INVENTORY, REGISTRY, EVIDENCE, MOVIE, SECTOR, OPEN, CLOSE, PAUSE)},
+        inputs={path: sha((root / path).read_bytes()) for path in (INVENTORY, REGISTRY, EVIDENCE, MOVIE, SECTOR, OPEN, CLOSE, PAUSE, OUT)},
         baseline=BASELINE,
         us_file_alias_groups=[
             dict(path=path, size=row['size'], sha256=row['sha256'],
@@ -917,7 +1090,12 @@ def tracking(root=ROOT):
                     us_reference_commit=paused['published_us_commit'],
                     regional_instances=[dict(build=r['build'], address=r['address'])
                                         for r in pause_scopes.values() if r['target_sha256'] == fingerprint])
-               for fingerprint in sorted({r['target_sha256'] for r in pause_scopes.values()})],
+               for fingerprint in sorted({r['target_sha256'] for r in pause_scopes.values()})]
+            + [dict(bank='MOVIE', name='MovieOutCallback', size=284, sha256=fingerprint,
+                    us_reference_commit=out['published_us_commit'],
+                    regional_instances=[dict(build=r['build'], address=r['address'])
+                                        for r in out_scopes.values() if r['target_sha256'] == fingerprint])
+               for fingerprint in sorted({r['target_sha256'] for r in out_scopes.values()})],
         independently_exact_counterpart_bytes=sum(p['size'] for proofs in scopes.values() for p in proofs),
         matched_code_bytes_added=sum(p['size'] for proofs in scopes.values() for p in proofs),
         matched_data_bytes_added=0, unique_reconstructed_bytes_added=0,

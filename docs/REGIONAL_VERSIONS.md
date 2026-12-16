@@ -534,6 +534,34 @@ allocation capacity or fully linked overlay/native image is claimed. Final
 report provenance is regenerated on the local source-only tree; only the
 sole publisher's actual canonical integration makes it published.
 
+`regional/overlays/prove_movie_out.py generate` and `verify-originals` add the
+registered `MovieOutCallback`284 counterpart. Each independently hashed original
+image/core/GP/bank supplies a unique closed284 root. The exact596-byte MovieOpen
+C caller supplies named callback HI16/LO16 relocations at508/512 and the actual
+DecDCToutCallback JAL at516. All eight minimum typed RAM views, their subfields
+and four callees are independently decoded; overlapping MovieOpen views agree.
+
+The original ResetCallback initializer executes its real DMA initializer and
+eight-slot clear loop, then stores the returned real setter into the initially
+null dispatch-table slot. Real DecDCToutCallback/DMACallback/setter execution
+covers registration, same-pointer no-write, replacement, unregister and
+reregistration. Other SDK calls are explicit opaque ABI seams. Register checks
+record original word-write operands only: **no interrupt delivery, hardware
+behavior or W1C emulation is claimed**. The separately executed callback's eleven
+cases cover mode/flag combinations, signed threshold equality and overflow,
+both valid buffer indices, halfword wrapping, provider mutations, ordered
+visible effects and preserved neighboring bytes. Incidental V0 values do not
+become a void callback return contract.
+
+This remains **declared-forced C**, retaining US `asm_barrier` and `shaping_local`;
+it is not new clean C. Eight SDK windows and both adjacent game contexts receive
+no new identity, extent or implementation credit. Six complete native/guest
+counterparts add **1,704 regional verification bytes, zero unique C/Data**.
+Supported overlays become **INIT444 plus MOVIE1,132: 1,576 CodeB/nine functions
+per release**. All earlier core/overlay units and core denominators remain
+unchanged; REV1 gains no overlay scope. Publication still requires sole-integrator
+integration and current seven-report provenance.
+
 ## CI: regional jobs manual-only (2026-12-13)
 
 Regional jobs manual-only since 2026-12-13 by owner decision; re-enable by restoring the push trigger.

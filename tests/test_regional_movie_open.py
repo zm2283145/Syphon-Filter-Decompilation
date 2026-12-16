@@ -89,7 +89,7 @@ def test_main_binding_address_hex_case_does_not_change_identity(monkeypatch):
                 provider['address'] = '0x' + provider['address'][2:].upper()
     original = track.read_json
     monkeypatch.setattr(track, 'read_json', lambda path: proof if Path(path) == ROOT / track.OPEN else original(path))
-    assert track.tracking()['matched_code_bytes_added'] == 7752
+    assert track.tracking()['matched_code_bytes_added'] == 9456
 
 
 @pytest.mark.parametrize('missing', [False, True])

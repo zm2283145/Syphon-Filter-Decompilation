@@ -9,7 +9,8 @@
   "regional/overlays/sector.json": "8f115280aab1dc3d9bbebd91d3bb3902e10f1a3ef54c12916d8d49f104fceae6",
   "regional/overlays/open.json": "fd59d4121c055f8e820739d1588c0d8706085e0c3fad28ad7a60808b53b1c74b",
   "regional/overlays/close.json": "f632b0a17b588640aa3186289226aa6a3ef10c16be8a89a832cc2e44e0930d0d",
-  "regional/overlays/pause.json": "169500e9ce4cd63b263fad70807b11c8ba1c45086bdc22f4021fe10d9fe010d6"
+  "regional/overlays/pause.json": "169500e9ce4cd63b263fad70807b11c8ba1c45086bdc22f4021fe10d9fe010d6",
+  "regional/overlays/out.json": "f9a0b4f78be231a7c75f62cecb71e8e0afaa771d9416d5ebcf2fbb73792fb777"
  },
  "baseline": "retail-1.0",
  "us_file_alias_groups": [
@@ -284,13 +285,23 @@
      "target_sha256": "d31b61cf5bec9b55eafb750dc52064d1d0c4912c0ef338fc9cdd8bc7da010a56",
      "load_address": "0x8013dd08",
      "scope": "only_this_closed_108_byte_MOVIE_function_not_providers_or_whole_bank"
+    },
+    {
+     "bank": "MOVIE",
+     "name": "MovieOutCallback",
+     "file_offset": 2544,
+     "address": "0x8013e6f8",
+     "size": 284,
+     "target_sha256": "2ae5c2b2f690bf6fec09ab2f6d64fa8aed4be111086d5d5633c3d2dd0634d03e",
+     "load_address": "0x8013dd08",
+     "scope": "only_this_closed_284_byte_MOVIE_function_not_SDK_or_hardware"
     }
    ],
    "qualified_data_scopes": [],
    "qualified_padding_scopes": [],
    "code_differences": {
-    "verified_identical_bytes": 1166,
-    "verified_different_bytes": 126,
+    "verified_identical_bytes": 1408,
+    "verified_different_bytes": 168,
     "remainder": "unmapped_not_a_whole_bank_code_comparison"
    },
    "data_differences": null,
@@ -342,6 +353,12 @@
      "name": "MoviePause",
      "size": 108,
      "evidence": "regional/overlays/pause.json",
+     "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
+    },
+    {
+     "name": "MovieOutCallback",
+     "size": 284,
+     "evidence": "regional/overlays/out.json",
      "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
     }
    ],
@@ -528,7 +545,7 @@
       "target_observed_trailing_zero_bytes": 1064
      },
      "scope_status": "partial_native_code_scope",
-     "unmapped_file_bytes": 25848
+     "unmapped_file_bytes": 25564
     },
     {
      "path": "BIN/MUSEUM.OVL",
@@ -851,13 +868,23 @@
      "target_sha256": "59504f8d54886a26cf72bb5b9d5be9de6738847f12e95d34d64fb841c8bbbb50",
      "load_address": "0x8013e1b8",
      "scope": "only_this_closed_108_byte_MOVIE_function_not_providers_or_whole_bank"
+    },
+    {
+     "bank": "MOVIE",
+     "name": "MovieOutCallback",
+     "file_offset": 2256,
+     "address": "0x8013ea88",
+     "size": 284,
+     "target_sha256": "30742b6e855544bf9ad6c9a39728536a950e29437cc593a8c857d02a6246e61d",
+     "load_address": "0x8013e1b8",
+     "scope": "only_this_closed_284_byte_MOVIE_function_not_SDK_or_hardware"
     }
    ],
    "qualified_data_scopes": [],
    "qualified_padding_scopes": [],
    "code_differences": {
-    "verified_identical_bytes": 1166,
-    "verified_different_bytes": 126,
+    "verified_identical_bytes": 1408,
+    "verified_different_bytes": 168,
     "remainder": "unmapped_not_a_whole_bank_code_comparison"
    },
    "data_differences": null,
@@ -909,6 +936,12 @@
      "name": "MoviePause",
      "size": 108,
      "evidence": "regional/overlays/pause.json",
+     "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
+    },
+    {
+     "name": "MovieOutCallback",
+     "size": 284,
+     "evidence": "regional/overlays/out.json",
      "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
     }
    ],
@@ -1095,7 +1128,7 @@
       "target_observed_trailing_zero_bytes": 325
      },
      "scope_status": "partial_native_code_scope",
-     "unmapped_file_bytes": 20936
+     "unmapped_file_bytes": 20652
     },
     {
      "path": "BIN/MUSEUM.OVL",
@@ -1418,13 +1451,23 @@
      "target_sha256": "151e6ce7aee2b630d3b8c8ab286ed2487ccf2a6934d12f9b03836a30dff21abb",
      "load_address": "0x8013dd10",
      "scope": "only_this_closed_108_byte_MOVIE_function_not_providers_or_whole_bank"
+    },
+    {
+     "bank": "MOVIE",
+     "name": "MovieOutCallback",
+     "file_offset": 2256,
+     "address": "0x8013e5e0",
+     "size": 284,
+     "target_sha256": "df992352f2489428b55a33ee6d4c193e21b4aa85eaf22473d812a3b80e7cd199",
+     "load_address": "0x8013dd10",
+     "scope": "only_this_closed_284_byte_MOVIE_function_not_SDK_or_hardware"
     }
    ],
    "qualified_data_scopes": [],
    "qualified_padding_scopes": [],
    "code_differences": {
-    "verified_identical_bytes": 1166,
-    "verified_different_bytes": 126,
+    "verified_identical_bytes": 1410,
+    "verified_different_bytes": 166,
     "remainder": "unmapped_not_a_whole_bank_code_comparison"
    },
    "data_differences": null,
@@ -1476,6 +1519,12 @@
      "name": "MoviePause",
      "size": 108,
      "evidence": "regional/overlays/pause.json",
+     "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
+    },
+    {
+     "name": "MovieOutCallback",
+     "size": 284,
+     "evidence": "regional/overlays/out.json",
      "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
     }
    ],
@@ -1662,7 +1711,7 @@
       "target_observed_trailing_zero_bytes": 325
      },
      "scope_status": "partial_native_code_scope",
-     "unmapped_file_bytes": 20936
+     "unmapped_file_bytes": 20652
     },
     {
      "path": "BIN/MUSEUM.OVL",
@@ -1985,13 +2034,23 @@
      "target_sha256": "280d844cfdb15f61dae7f70236a2f05fba72bc0065966334bbf7a4c8fb030cd2",
      "load_address": "0x8013ddf8",
      "scope": "only_this_closed_108_byte_MOVIE_function_not_providers_or_whole_bank"
+    },
+    {
+     "bank": "MOVIE",
+     "name": "MovieOutCallback",
+     "file_offset": 2256,
+     "address": "0x8013e6c8",
+     "size": 284,
+     "target_sha256": "8b7400a0101f939bd290f880e613b29142301be2fd4d62ff1391953db17758b4",
+     "load_address": "0x8013ddf8",
+     "scope": "only_this_closed_284_byte_MOVIE_function_not_SDK_or_hardware"
     }
    ],
    "qualified_data_scopes": [],
    "qualified_padding_scopes": [],
    "code_differences": {
-    "verified_identical_bytes": 1166,
-    "verified_different_bytes": 126,
+    "verified_identical_bytes": 1408,
+    "verified_different_bytes": 168,
     "remainder": "unmapped_not_a_whole_bank_code_comparison"
    },
    "data_differences": null,
@@ -2043,6 +2102,12 @@
      "name": "MoviePause",
      "size": 108,
      "evidence": "regional/overlays/pause.json",
+     "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
+    },
+    {
+     "name": "MovieOutCallback",
+     "size": 284,
+     "evidence": "regional/overlays/out.json",
      "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
     }
    ],
@@ -2229,7 +2294,7 @@
       "target_observed_trailing_zero_bytes": 325
      },
      "scope_status": "partial_native_code_scope",
-     "unmapped_file_bytes": 20936
+     "unmapped_file_bytes": 20652
     },
     {
      "path": "BIN/MUSEUM.OVL",
@@ -2552,13 +2617,23 @@
      "target_sha256": "08761d1cf27b94185b1e9b98d727bdc6ef599c004e5be59a9fe7a5b962d238bd",
      "load_address": "0x8013e2d8",
      "scope": "only_this_closed_108_byte_MOVIE_function_not_providers_or_whole_bank"
+    },
+    {
+     "bank": "MOVIE",
+     "name": "MovieOutCallback",
+     "file_offset": 2256,
+     "address": "0x8013eba8",
+     "size": 284,
+     "target_sha256": "d97903164eda6d3980090b3d1ce1d35943145a01188b0691b3f6750968979345",
+     "load_address": "0x8013e2d8",
+     "scope": "only_this_closed_284_byte_MOVIE_function_not_SDK_or_hardware"
     }
    ],
    "qualified_data_scopes": [],
    "qualified_padding_scopes": [],
    "code_differences": {
-    "verified_identical_bytes": 1166,
-    "verified_different_bytes": 126,
+    "verified_identical_bytes": 1408,
+    "verified_different_bytes": 168,
     "remainder": "unmapped_not_a_whole_bank_code_comparison"
    },
    "data_differences": null,
@@ -2610,6 +2685,12 @@
      "name": "MoviePause",
      "size": 108,
      "evidence": "regional/overlays/pause.json",
+     "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
+    },
+    {
+     "name": "MovieOutCallback",
+     "size": 284,
+     "evidence": "regional/overlays/out.json",
      "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
     }
    ],
@@ -2796,7 +2877,7 @@
       "target_observed_trailing_zero_bytes": 325
      },
      "scope_status": "partial_native_code_scope",
-     "unmapped_file_bytes": 20936
+     "unmapped_file_bytes": 20652
     },
     {
      "path": "BIN/MUSEUM.OVL",
@@ -3119,13 +3200,23 @@
      "target_sha256": "20a9122ad170923096048b98ddfa248263ac9f7de2ab54baade63d70e39d3482",
      "load_address": "0x8013e330",
      "scope": "only_this_closed_108_byte_MOVIE_function_not_providers_or_whole_bank"
+    },
+    {
+     "bank": "MOVIE",
+     "name": "MovieOutCallback",
+     "file_offset": 2256,
+     "address": "0x8013ec00",
+     "size": 284,
+     "target_sha256": "cadbafd2c58f5b49e415b832b86ab306bdb7940bdcb2ac9d85ecd7119c8a4ac9",
+     "load_address": "0x8013e330",
+     "scope": "only_this_closed_284_byte_MOVIE_function_not_SDK_or_hardware"
     }
    ],
    "qualified_data_scopes": [],
    "qualified_padding_scopes": [],
    "code_differences": {
-    "verified_identical_bytes": 1206,
-    "verified_different_bytes": 86,
+    "verified_identical_bytes": 1462,
+    "verified_different_bytes": 114,
     "remainder": "unmapped_not_a_whole_bank_code_comparison"
    },
    "data_differences": null,
@@ -3177,6 +3268,12 @@
      "name": "MoviePause",
      "size": 108,
      "evidence": "regional/overlays/pause.json",
+     "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
+    },
+    {
+     "name": "MovieOutCallback",
+     "size": 284,
+     "evidence": "regional/overlays/out.json",
      "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
     }
    ],
@@ -3363,7 +3460,7 @@
       "target_observed_trailing_zero_bytes": 325
      },
      "scope_status": "partial_native_code_scope",
-     "unmapped_file_bytes": 20936
+     "unmapped_file_bytes": 20652
     },
     {
      "path": "BIN/MUSEUM.OVL",
@@ -4087,10 +4184,88 @@
      "address": "0x8013f034"
     }
    ]
+  },
+  {
+   "bank": "MOVIE",
+   "name": "MovieOutCallback",
+   "size": 284,
+   "sha256": "2ae5c2b2f690bf6fec09ab2f6d64fa8aed4be111086d5d5633c3d2dd0634d03e",
+   "us_reference_commit": "60573aa477ebdad4cda371e8539e40c91b1f8a4a",
+   "regional_instances": [
+    {
+     "build": "ntsc-j",
+     "address": "0x8013e6f8"
+    }
+   ]
+  },
+  {
+   "bank": "MOVIE",
+   "name": "MovieOutCallback",
+   "size": 284,
+   "sha256": "30742b6e855544bf9ad6c9a39728536a950e29437cc593a8c857d02a6246e61d",
+   "us_reference_commit": "60573aa477ebdad4cda371e8539e40c91b1f8a4a",
+   "regional_instances": [
+    {
+     "build": "pal-e",
+     "address": "0x8013ea88"
+    }
+   ]
+  },
+  {
+   "bank": "MOVIE",
+   "name": "MovieOutCallback",
+   "size": 284,
+   "sha256": "8b7400a0101f939bd290f880e613b29142301be2fd4d62ff1391953db17758b4",
+   "us_reference_commit": "60573aa477ebdad4cda371e8539e40c91b1f8a4a",
+   "regional_instances": [
+    {
+     "build": "pal-g",
+     "address": "0x8013e6c8"
+    }
+   ]
+  },
+  {
+   "bank": "MOVIE",
+   "name": "MovieOutCallback",
+   "size": 284,
+   "sha256": "cadbafd2c58f5b49e415b832b86ab306bdb7940bdcb2ac9d85ecd7119c8a4ac9",
+   "us_reference_commit": "60573aa477ebdad4cda371e8539e40c91b1f8a4a",
+   "regional_instances": [
+    {
+     "build": "pal-s",
+     "address": "0x8013ec00"
+    }
+   ]
+  },
+  {
+   "bank": "MOVIE",
+   "name": "MovieOutCallback",
+   "size": 284,
+   "sha256": "d97903164eda6d3980090b3d1ce1d35943145a01188b0691b3f6750968979345",
+   "us_reference_commit": "60573aa477ebdad4cda371e8539e40c91b1f8a4a",
+   "regional_instances": [
+    {
+     "build": "pal-i",
+     "address": "0x8013eba8"
+    }
+   ]
+  },
+  {
+   "bank": "MOVIE",
+   "name": "MovieOutCallback",
+   "size": 284,
+   "sha256": "df992352f2489428b55a33ee6d4c193e21b4aa85eaf22473d812a3b80e7cd199",
+   "us_reference_commit": "60573aa477ebdad4cda371e8539e40c91b1f8a4a",
+   "regional_instances": [
+    {
+     "build": "pal-f",
+     "address": "0x8013e5e0"
+    }
+   ]
   }
  ],
- "independently_exact_counterpart_bytes": 7752,
- "matched_code_bytes_added": 7752,
+ "independently_exact_counterpart_bytes": 9456,
+ "matched_code_bytes_added": 9456,
  "matched_data_bytes_added": 0,
  "unique_reconstructed_bytes_added": 0,
  "publication_status": "local_report_change_pending_sole_integrator",
