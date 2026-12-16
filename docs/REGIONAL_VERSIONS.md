@@ -445,6 +445,31 @@ earlier overlay unit, REV1 alias and US acceptance remain unchanged. The
 source-only increment and its regenerated reports await the sole publisher;
 local verification is not remote integration.
 
+The subsequent `MoviePause`108 increment is reproduced by
+`regional/overlays/prove_movie_pause.py generate` and `verify-originals`.
+Each full original image/core/GP/bank is independently authenticated. The
+complete unique108-byte entry comes from the already-proven MovieClose92
+original JAL and named C object relocation, not from adjacency or an address
+shift. Three individually decoded minimum RAM views agree with MovieOpen.
+The preceding128 and following76 original contexts receive no regional
+function-identity, extent or implementation credit; the following window ends
+at the independently qualified MovieClose entry.
+
+Seven original cases per release cover closed/open and noncanonical paused
+flags, stream-end words, provider order/arguments, ignored provider results and
+preserved neighboring minimum-view bytes. Both providers remain opaque ABI
+seams in these cases. StSetMask's original32-byte SDK window has28 reachable
+bytes and4 unassigned context bytes: neither is new SDK code or function-extent
+credit. EGSFileStreamPause retains only its independently matched MAIN binding.
+
+Six complete native/guest Pause counterparts add **648 regional verification
+bytes, zero unique C**. Supported overlays become **INIT444 plus MOVIE848:
+1,292 CodeB/eight functions per release**. All earlier core/overlay units,
+core denominators, REV1 and US behavior remain unchanged. No initialized Data,
+allocation capacity or fully linked overlay/native image is claimed. Final
+report provenance is regenerated on the local source-only tree; only the
+sole publisher's actual canonical integration makes it published.
+
 ## CI: regional jobs manual-only (2026-12-13)
 
 Regional jobs manual-only since 2026-12-13 by owner decision; re-enable by restoring the push trigger.
