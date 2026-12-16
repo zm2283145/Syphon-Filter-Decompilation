@@ -24737,6 +24737,272 @@
    "forced_match": [
     "register_hint"
    ]
+  },
+  {
+   "name": "GetSoundVolByID",
+   "address": "0x800c2130",
+   "us_address": "0x800C1A98",
+   "size": 96,
+   "target_sha256": "7e6d77ce2ea3742c2a810d7f8dcb3e54afc27c794a512197f62f0bc2b3e81005",
+   "source_path": "src/main/snddrv.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round24-000.json",
+    "sha256": "f72d34ea78aea2ae81ffef4055d4eaacea403527a44205ef0d4bc49a9a6c51f7"
+   },
+   "compiler": "gcc-2.7.2-cdk"
+  },
+  {
+   "name": "GetSoundVolByNum",
+   "address": "0x800c2190",
+   "us_address": "0x800C1AF8",
+   "size": 92,
+   "target_sha256": "6591e623fc12d73d9a1f14b50e38fa6d52cdaf354ca6cb5e4dae6bb0dadfd953",
+   "source_path": "src/main/snddrv.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round24-000.json",
+    "sha256": "5e9c9945c235bcc78db90dbdc903a8073654c6f812bd84b8238bb176d5fbe859"
+   },
+   "compiler": "gcc-2.7.2-psx"
+  },
+  {
+   "name": "GetSoundNoteByID",
+   "address": "0x800c2edc",
+   "us_address": "0x800C2844",
+   "size": 96,
+   "target_sha256": "6133ff8b00fa231cd99f1f0e88e0e3cd931c08ad91f4653bfcb231bd1c649871",
+   "source_path": "src/main/snddrv.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round24-000.json",
+    "sha256": "591ab619b5568440168d6f6cf121d577780ca9031c193af9f122720653549a46"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "GetSoundNoteByNum",
+   "address": "0x800c2f3c",
+   "us_address": "0x800C28A4",
+   "size": 92,
+   "target_sha256": "dabbf240eafe0d601fe31efc59b322244164d47c76684d4d936a57f61c7e5d53",
+   "source_path": "src/main/snddrv.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round24-000.json",
+    "sha256": "2626233cf6dbefa1327fa55deb958d2ae51a173eb194b1049e9a8b99fcb47905"
+   },
+   "compiler": "gcc-2.7.2-psx"
+  },
+  {
+   "name": "StopSoundByID",
+   "address": "0x800c30c0",
+   "us_address": "0x800C2A28",
+   "size": 60,
+   "target_sha256": "8a439dd7146b8c7960e8bc3154b810a98b1a7089d6782562afd859919b05b9a0",
+   "source_path": "src/main/snddrv.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round24-000.json",
+    "sha256": "fc9d9ba690326c4a630b03990935e50b719685f13e6338917bc944d8ca9c18b3"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "StopSoundByNum",
+   "address": "0x800c30fc",
+   "us_address": "0x800C2A64",
+   "size": 68,
+   "target_sha256": "7688b27da0e71fdbeeedaf15d8f3244b0fd256270beb09d1695b031b2ae17990",
+   "source_path": "src/main/snddrv.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round24-000.json",
+    "sha256": "4455e9ee5ba693b5742f10a470cf30b81b762009571fafe38d50463b0d4394ec"
+   },
+   "compiler": "gcc-2.7.2-psx"
+  },
+  {
+   "name": "StopAllSoundsInBlockByID",
+   "address": "0x800c31b0",
+   "us_address": "0x800C2B18",
+   "size": 48,
+   "target_sha256": "7a14ff7a2834867ba3bbc964f8765736b597d8e9379cfe55de07f5af28df464f",
+   "source_path": "src/main/snddrv.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round24-000.json",
+    "sha256": "5298a6e59c1ac28a6fbcf94eee78fd67dd510f9c8fec9982c336e472f345961a"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "StopAllSoundsInBlockByNum",
+   "address": "0x800c31e0",
+   "us_address": "0x800C2B48",
+   "size": 60,
+   "target_sha256": "76d122893ff10b94b69f4d2446e698ebb608416309e2cd2b27073c48144a848c",
+   "source_path": "src/main/snddrv.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round24-000.json",
+    "sha256": "aaf601a43ead7428b67050fea8d693df3e8f2d1228d4c62657c116901be6d929"
+   },
+   "compiler": "gcc-2.7.2-psx"
+  },
+  {
+   "name": "WeaponGetSaveInfo",
+   "address": "0x80048228",
+   "us_address": "0x800478D0",
+   "size": 316,
+   "target_sha256": "0d176261f146ec5f9635908c565248cc17b80b972149cd9c2c02d932f8ae3712",
+   "source_path": "src/main/weapon.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round24-000.json",
+    "sha256": "6183ef13ad347c081b5535427859411daefd8db8936e73c4cf7e13b35835e0f2"
+   },
+   "compiler": "gcc-2.7.2-psx"
+  },
+  {
+   "name": "WeaponRestoreSaveInfo",
+   "address": "0x80048364",
+   "us_address": "0x80047A0C",
+   "size": 512,
+   "target_sha256": "057ec1d8bcbe7aacd94077425eacf645cb69ecbe8b382cb358f018b863d604cb",
+   "source_path": "src/main/weapon.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round24-000.json",
+    "sha256": "dd26e027e2aa839af285ec85d0d0c4bd5b894c2ef02ae4a14f9d9b37da451a95"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "WeaponUnlimitedAmmo",
+   "address": "0x80048564",
+   "us_address": "0x80047C0C",
+   "size": 288,
+   "target_sha256": "6822a030bc81a2f6d65153ed081bb917b99b289adeb381e4e6e7594f71d326e6",
+   "source_path": "src/main/weapon.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round24-000.json",
+    "sha256": "56d25b55678fbc863eaf0980a64ac0b82e30e531eb8484bd90448146cb9690e4"
+   },
+   "compiler": "gcc-2.7.2-psx"
+  },
+  {
+   "name": "WeaponTorchCASAnimCB",
+   "address": "0x80048684",
+   "us_address": "0x80047D2C",
+   "size": 8,
+   "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "source_path": "src/main/weapon.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round24-000.json",
+    "sha256": "487bf1e12c58b4600966d37f5f69917d50e946011090f5baed9524105aa80608"
+   },
+   "compiler": "gcc-2.7.2-psx"
+  },
+  {
+   "name": "SetMIDIRegister",
+   "address": "0x800c6348",
+   "us_address": "0x800C5CB0",
+   "size": 64,
+   "target_sha256": "0f2a4325d766d1c719ca1b1f12b2487458dd12f6d6d8236287e6b7a522059d4b",
+   "source_path": "src/main/snddrv.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round24-000.json",
+    "sha256": "c47a4daf9676992a9a9e3c47baddda47951566d9acf95eaece2adc23698012eb"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "GetMIDIRegister",
+   "address": "0x800c6388",
+   "us_address": "0x800C5CF0",
+   "size": 20,
+   "target_sha256": "0e424b74ee995989053fac36d0de908d39dadb6f143cc1d306eeb745a1bd10b6",
+   "source_path": "src/main/snddrv.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round24-000.json",
+    "sha256": "7b13605050dc376d7852657768f5aff9c7b50fdb6beb5695d70dd0fdc58332fd"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "PlaySoundVolPanByID",
+   "address": "0x800c0a64",
+   "us_address": "0x800C03CC",
+   "size": 116,
+   "target_sha256": "3d3850991199777e74b5b9e20851dcda69b87ab54225e7a292d9d31bba8e1584",
+   "source_path": "src/main/snddrv.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round24-000.json",
+    "sha256": "ab25d95abad41f199de57f6fe4b4857e811851efeb705b57cc8f1ea10219d3e3"
+   },
+   "compiler": "gcc-2.7.2-psx"
+  },
+  {
+   "name": "PlaySoundVolPanByNum",
+   "address": "0x800c0ad8",
+   "us_address": "0x800C0440",
+   "size": 100,
+   "target_sha256": "7132b4f69c8405924ea0c2a6d328071ad1d1c535e3508ab7e644b6e3c49c17f2",
+   "source_path": "src/main/snddrv.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round24-000.json",
+    "sha256": "0c832eee852d792da6e9f6321221c4ec874bc1a4f3ed92950b4a53a2c59ebed9"
+   },
+   "compiler": "gcc-2.7.2-psx"
+  },
+  {
+   "name": "InitStreamRequests",
+   "address": "0x80082cb8",
+   "us_address": "0x80082358",
+   "size": 88,
+   "target_sha256": "86ddf4b87ba8320b85594ad6b8ce59b891e01562fd290a191b5127b2e3721975",
+   "source_path": "src/main/stream.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round24-000.json",
+    "sha256": "3e2df6d7f838e65f4bd8483faf9d640b1fc35ae08ae4b2c6dd70e708a8e75d0e"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gTextureCache,SfStreamRequests"
+   ]
+  },
+  {
+   "name": "GetMasterVolume",
+   "address": "0x800c3e94",
+   "us_address": "0x800C37FC",
+   "size": 24,
+   "target_sha256": "8319b3ea71fda80b674a9eed2258d4860ef1432ff430cd52a16adf1904552472",
+   "source_path": "src/main/snddrv.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round24-000.json",
+    "sha256": "72310e9154efa67c9803e8bac34de441fff7778b3d459147e38b49afc5d2470c"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "--absolute-externs=SfHalf_80116858"
+   ]
   }
  ],
  "external_functions": [
@@ -31578,8 +31844,8 @@
    "access_width": 4
   }
  ],
- "verified_functions": 1405,
- "verified_bytes": 470460,
+ "verified_functions": 1423,
+ "verified_bytes": 472608,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -31895,6 +32161,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round23-000.json",
      "sha256": "c1119291c2d4214d51bfb9e1e8a6b5f521194221398f23371572310ac5b61e7c"
+    }
+   ]
+  },
+  {
+   "round": "round24",
+   "published_us_pin": "26554f80cb43ae738c0fe49dd898527504516953",
+   "functions": 18,
+   "regional_verification_bytes": 2148,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round24-000.json",
+     "sha256": "6452b7a1036f4fa04be610dc9ec96abf8b01237579b21cab42830ff5c8d6797e"
     }
    ]
   }

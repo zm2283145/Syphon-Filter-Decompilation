@@ -159,6 +159,16 @@ no functions or bytes. The uncredited `GameCameraUpdateCallback`,
 cases remain outside this increment. Source-only regional handoffs are not
 published gains until incorporated by the sole SF1 integrator.
 
+The following Italian-only increment verifies eighteen existing US sound,
+MIDI, weapon-save and streaming routines: **2,148 regional verification
+bytes, zero unique C or Data**. The unchanged strict bracket and indexed-operand
+checks apply to every root. The weapon fields additionally retain independent
+named full-C witnesses; the streaming fields retain the original +28 witness,
+fresh named candidate +28/+32 objects, both pinned 32-bit layouts and a
+rejected wrong-offset layout. These are minimum authored access views, not
+original allocation or declaration claims. Other releases receive no new
+credit from this increment.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
