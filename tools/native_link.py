@@ -477,6 +477,31 @@ def indexed_fields(targets):
         yield 0x8012d6a4 + i * 244, 4, ('MAIN', name, 0x20, 'SfData_8012D698')
 
 
+def los_hit_storage(targets):
+    def check(name, offset, *words):
+        check_storage_words(targets, 'MAIN', name, offset, *words)
+
+    check('GTELOSLoop', 0x4c, 0xaf800dd0)
+    name = 'EGSDisplayLOSSectorPolys'
+    check(name, 0x2a0, 0x3c188011, 0x27186a38, 0x8f0e0000, 0x3c0f8013, 0x25effc08,
+          0x29c10014, 0x1020000c, 0x8e2c0000, 0x000e68c0)
+    check(name, 0x2d8, 0x01ed7820, 0xadf10000, 0xadf20004, 0x25ce0001, 0xaf0e0000)
+    check('GTELOSFinish', 0x50, 0x001410c0, 0x3c038013, 0x2463fc08, 0x00432821, 0x8cb00000)
+    check('GTELOSFinish', 0xc0, 0x8ca30004)
+    yield 0x8012fc08, 20 * 8, ('MAIN', name, 0x2dc, 'losSectorHitArray')
+
+    # The last slot is written even though the counter stops advancing at 19.
+    name = 'GTELOSFinish'
+    check('GTELOSLoop', 0x18c, 0xaf800d44)
+    check(name, 0x7c, 0x8f830d44)
+    check(name, 0x8c, 0x00031080, 0x00431021, 0x00021100, 0x3c038013, 0x2463c170, 0x00438821)
+    check(name, 0x1f8, 0x8f830d44, 0xae30004c, 0xae200008, 0x2c620013, 0x10400003,
+          0xae20000c, 0x24620001, 0xaf820d44)
+    check('LOSSortHits', 0x40, 0x3c108013, 0x2610c170, 0x8e040020)
+    check('LOSSortHits', 0x188, 0x26310001, 0x0222102b, 0x1440ffad, 0x26100050)
+    yield 0x8012c170, 20 * 80, ('MAIN', name, 0x1fc, 'losHitArray')
+
+
 def hip_motion_storage(targets):
     name = 'CASGetHipMotion'
     check_storage_words(targets, 'MAIN', name, 0x15c, 0x00008021, 0x3c039249, 0x34632493, 0x26140001)
@@ -812,7 +837,8 @@ def add_storage(units, targets, folder, gp, sdk):
     spans = {(camera, 4): witness, (result, 8): copy, (header, 64): transfer}
     for evidence in (player_storage, sprite_storage, display_storage, request_storage, message_storage,
                      polygon_storage, file_animation_storage, indexed_fields, hip_motion_storage,
-                     collision_box_storage, fake_face_storage, collision_parameters, stream_request_storage):
+                     collision_box_storage, fake_face_storage, collision_parameters, stream_request_storage,
+                     los_hit_storage):
         for addr, size, proof in evidence(targets):
             spans[addr, size] = proof
     sdk_bindings = {}
@@ -940,6 +966,7 @@ def symbolic_assembly(units, folder):
         'EGSRotMatYXZ': ('rcossin_tbl', 'lui\t$at, 0x8011', 'lw\t$t9, 1016($at)', 6),
         'EGSDisplayFindHMDBoneNormalFacing': light,
         'EGSDisplayFindAnimBoneVertexNearAndFacing': light,
+        'LOSSetupGTE': ('GsWSMATRIX', 'lui\t$fp, 0x8013', 'addiu\t$fp, $fp, 3288', 1),
     }
     for key, u in enumerate(units):
         if u.name not in pairs or not u.row.get('asm_source'):
@@ -953,7 +980,7 @@ def symbolic_assembly(units, folder):
         source = source.replace(low, low.rsplit(',', 1)[0] + f', %lo({expr})' + suffix)
         u.path = folder / f'{key}.o'
         subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', u.path],
-                       input=source.encode(), check=True)
+                       input=(source.rstrip('\n') + '\n').encode(), check=True)
 
 
 DIRECT_MEMORY = re.compile(r'(?m)^([ \t]*(lbu?|lhu?|lw|s[bhw])[ \t]+\$\d+,)(-214\d{7})[ \t]*$')

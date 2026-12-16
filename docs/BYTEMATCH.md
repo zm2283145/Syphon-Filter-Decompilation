@@ -994,6 +994,12 @@ their final `GsSetFlatLight` call against the existing 16-byte
 `SfFlatLightOff` object. This does not claim any following bytes or count
 the assembly routines as C.
 
+`LOSSetupGTE` relocates the world-to-screen matrix against the same
+`GsWSMATRIX` storage as `LOSSetupGTEBoth`. The sector loop accepts twenty
+eight-byte records. `GTELOSFinish` writes the last word of an 80-byte hit
+before testing whether the index is below 19, so the hit pool also needs
+twenty entries. `LOSSortHits` confirms the 80-byte stride.
+
 For a relocated base the linker follows straight-line integer instructions
 to actual loads and stores. Only the accessed fields count as storage. The
 scan stops at a control transfer, unknown instruction or base overwrite.

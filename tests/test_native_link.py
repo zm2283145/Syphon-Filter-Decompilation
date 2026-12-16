@@ -224,6 +224,24 @@ def test_pause_replay_witness_requires_a_zero_start_and_only_proves_one_byte():
         next(joint.indexed_fields(targets))
 
 
+def test_sector_hit_limit_must_match_the_two_word_stores():
+    loop = bytearray(0x50)
+    sector = bytearray(0x2ec)
+    finish = bytearray(0xc4)
+    struct.pack_into('<I', loop, 0x4c, 0xaf800dd0)
+    struct.pack_into('<9I', sector, 0x2a0, 0x3c188011, 0x27186a38, 0x8f0e0000, 0x3c0f8013,
+                     0x25effc08, 0x29c10014, 0x1020000c, 0x8e2c0000, 0x000e68c0)
+    struct.pack_into('<5I', sector, 0x2d8, 0x01ed7820, 0xadf10000, 0xadf20004, 0x25ce0001, 0xaf0e0000)
+    struct.pack_into('<5I', finish, 0x50, 0x001410c0, 0x3c038013, 0x2463fc08, 0x00432821, 0x8cb00000)
+    struct.pack_into('<I', finish, 0xc0, 0x8ca30004)
+    targets = {('MAIN', 'GTELOSLoop'): loop, ('MAIN', 'EGSDisplayLOSSectorPolys'): sector,
+               ('MAIN', 'GTELOSFinish'): finish}
+    assert next(joint.los_hit_storage(targets))[:2] == (0x8012fc08, 160)
+    sector[0x2b4] += 1
+    with pytest.raises(ValueError, match='EGSDisplayLOSSectorPolys'):
+        next(joint.los_hit_storage(targets))
+
+
 def test_hip_motion_stores_leave_every_fourth_byte_unclaimed():
     raw = bytearray(0x214)
     struct.pack_into('<4I', raw, 0x15c, 0x00008021, 0x3c039249, 0x34632493, 0x26140001)
