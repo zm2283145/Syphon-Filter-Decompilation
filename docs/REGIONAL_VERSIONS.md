@@ -308,6 +308,27 @@ only, as do `main`, `SysInit` and the joystick initializer. The new external
 All three credited roots pass two fresh whole-C links. No original
 allocation, padding, Data, additional ASM or overlay coverage is inferred.
 
+Round34 independently qualifies `ObjectResetCallbacksAndSounds`132 in
+Italian, adding 132 verification bytes and zero unique C/Data. Its complete
+closed original root lies between two retained C neighbors. Five explicit
+authored initializers form a unique identical 228-byte interval, anchored
+before, inside and after by retained named object/whole-ELF accesses.
+This places the two sound-record views independently; the second has ten
+standalone aligned occurrences and is not placed by stride alone. The period
+US data labels are `NOTYPE` with size zero: they establish addresses, not
+original allocation extents.
+
+The remaining byte view has named zero-addend reads and a clear in the
+original PLAYER/TGT dispatchers. Both complete retained brackets, all
+instruction slots and all three bounded switch graphs are checked, including
+76/43/41 serialized table entries and their US object relocations. Named
+retained dispatch-table access and matching original pointer roles establish
+reader identity. These readers, `NPCActionDoneCAS` and `ObjectAimModeReset`
+remain original context only, not additional C credit. The reset itself
+passes the unchanged strict operand/boundary gate and two fresh whole-C
+links. No source, analyzer, SDK, Data, ASM, padding, allocation or overlay
+coverage is added.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
