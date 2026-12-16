@@ -259,6 +259,26 @@ def test_hip_motion_stores_leave_every_fourth_byte_unclaimed():
         list(joint.hip_motion_storage(targets))
 
 
+def test_init_target_argument_requires_the_matching_main_record_extent():
+    init = bytearray(0x60)
+    main = bytearray(0x1e0)
+    struct.pack_into('<5I', init, 0x4c, 0x3c058013, 0x24a5c8b0, 0x00003021, 0x0c00c9e1, 0x00003821)
+    struct.pack_into('<I', main, 0x10, 0x00a08021)
+    struct.pack_into('<5I', main, 0x24, 0x1600000b, 0xafbf0020, 0x0c037905, 0x240400d8, 0x00408021)
+    struct.pack_into('<I', main, 0x54, 0xae500014)
+    struct.pack_into('<I', main, 0x1bc, 0xae0000d4)
+    struct.pack_into('<I', main, 0x1dc, 0xa6020000)
+    targets = {('INIT', 'InitConfigureSwitchObject'): init, ('MAIN', 'TargetInitGobj'): main}
+    assert next(joint.target_storage(targets))[:2] == (0x8012c8b0, 216)
+    main[0x30] -= 4
+    with pytest.raises(ValueError, match='TargetInitGobj'):
+        next(joint.target_storage(targets))
+    main[0x30] += 4
+    init[0x58] += 1
+    with pytest.raises(ValueError, match='InitConfigureSwitchObject'):
+        next(joint.target_storage(targets))
+
+
 def test_free_list_terminator_must_be_in_the_last_initialized_node():
     init = bytearray(0x94)
     struct.pack_into('<11I', init, 4, 0x00001821, 0x3c028012, 0x24422a94, 0x2445ffe8, 0x00402021,

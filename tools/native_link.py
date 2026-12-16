@@ -411,6 +411,33 @@ def display_storage(targets):
     yield 0x8011c138, 36 * 24, ('MAIN', name, 0x864, 'SfTargetCursorPolys')
 
 
+def target_storage(targets):
+    # INIT passes the resident record instead of taking the allocation branch.
+    caller = 'InitConfigureSwitchObject'
+    check_storage_words(targets, 'INIT', caller, 0x4c, 0x3c058013, 0x24a5c8b0, 0x00003021,
+                        0x0c00c9e1, 0x00003821)
+    name = 'TargetInitGobj'
+    check_storage_words(targets, 'MAIN', name, 0x10, 0x00a08021)
+    check_storage_words(targets, 'MAIN', name, 0x24, 0x1600000b, 0xafbf0020, 0x0c037905,
+                        0x240400d8, 0x00408021)
+    check_storage_words(targets, 'MAIN', name, 0x54, 0xae500014)
+    check_storage_words(targets, 'MAIN', name, 0x1bc, 0xae0000d4)
+    check_storage_words(targets, 'MAIN', name, 0x1dc, 0xa6020000)
+    yield 0x8012c8b0, 216, ('INIT', caller, 0x58, 'sf_init_target_8012C8B0')
+
+    name = 'TargetResetLevelState'
+    check_storage_words(targets, 'MAIN', name, 0, 0x2404ffff, 0x24030038)
+    check_storage_words(targets, 'MAIN', name, 0x14, 0x3c018013, 0x00230821, 0xa424c860,
+                        0x2463fff8, 0x0461fffb, 0)
+    check_storage_words(targets, 'MAIN', 'TargetSetCAS', 0x30, 0x3c038013, 0x2463c864,
+                        0x2466fffc, 0xafbf001c, 0x84c40000)
+    check_storage_words(targets, 'MAIN', 'TargetSetCAS', 0xe4, 0x24630008, 0x24a50001,
+                        0x28a20008, 0x1440ffd3, 0x24c60008)
+    check_storage_words(targets, 'MAIN', 'TargetSetCAS', 0x11c, 0x001110c0, 0x3c018013,
+                        0x00220821, 0xa432c860, 0x3c018013, 0x00220821, 0xac23c864)
+    yield 0x8012c860, 8 * 8, ('MAIN', name, 0x1c, 'SfTargetCasSlots')
+
+
 def list_storage(targets):
     """Check both ends of the free list and the circular damage slot search."""
     def check(name, offset, *words):
@@ -863,7 +890,7 @@ def add_storage(units, targets, folder, gp, sdk):
     for evidence in (player_storage, sprite_storage, display_storage, request_storage, message_storage,
                      polygon_storage, file_animation_storage, indexed_fields, hip_motion_storage,
                      collision_box_storage, fake_face_storage, collision_parameters, stream_request_storage,
-                     los_hit_storage, list_storage):
+                     los_hit_storage, list_storage, target_storage):
         for addr, size, proof in evidence(targets):
             spans[addr, size] = proof
     sdk_bindings = {}
