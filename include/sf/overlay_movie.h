@@ -4,7 +4,22 @@
 #include "sf/upstream_reuse_context.h"
 
 /* Minimum native-observed ordinary RAM word views, not original declarations. */
+/* The stream sector word sits at a different address in each regional MOVIE overlay. */
+#if defined(SF_VERSION_NTSC_J)
+#define SF_MOVIE_STREAM_SECTOR_WORD_ADDRESS 0x8014312Cu
+#elif defined(SF_VERSION_PAL_E)
+#define SF_MOVIE_STREAM_SECTOR_WORD_ADDRESS 0x8014259Cu
+#elif defined(SF_VERSION_PAL_F)
+#define SF_MOVIE_STREAM_SECTOR_WORD_ADDRESS 0x801420F4u
+#elif defined(SF_VERSION_PAL_G)
+#define SF_MOVIE_STREAM_SECTOR_WORD_ADDRESS 0x801421DCu
+#elif defined(SF_VERSION_PAL_I)
+#define SF_MOVIE_STREAM_SECTOR_WORD_ADDRESS 0x801426BCu
+#elif defined(SF_VERSION_PAL_S)
+#define SF_MOVIE_STREAM_SECTOR_WORD_ADDRESS 0x80142714u
+#else
 #define SF_MOVIE_STREAM_SECTOR_WORD_ADDRESS 0x80141A14u
+#endif
 #define SF_MOVIE_USER_INDEX_WORD_ADDRESS 0x801429ECu
 #define SF_MOVIE_EVENT_ERROR_WORD_ADDRESS 0x80142B08u
 #define SF_MOVIE_EVENT_ERROR_X_WORD_ADDRESS 0x80142B18u

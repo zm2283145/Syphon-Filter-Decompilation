@@ -159,7 +159,7 @@ int32_t EGSDeviceControllerRead(void *out_arg, uint32_t port)
         *out = &((ControllerState *)gControllerInfo)[port];
         return 0;
     }
-    EGSDebugAssert(1, 0, SfEgsdevSourceFile, 692);
+    EGSDebugAssert(1, 0, SfEgsdevSourceFile, SF_EGSDEV_CONTROLLER_READ_LINE);
     return 1;
 }
 

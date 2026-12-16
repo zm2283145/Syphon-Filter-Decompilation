@@ -544,7 +544,7 @@ void SysStatePush(int32_t state)
     extern void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
     extern void SfSysStateApply(int32_t state, int32_t push);
     if (mSystemStateDepth >= 10)
-        EGSDebugAssert(1, 0, SfSystemSourceFile, 1530);
+        EGSDebugAssert(1, 0, SfSystemSourceFile, SF_SYSTEM_STATE_PUSH_LINE);
     mSystemStateStack[++mSystemStateDepth] = state;
     SfSysStateApply(state, 1);
 }
@@ -558,7 +558,7 @@ void SysStatePop(void)
     extern void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
     extern void SfSysStateApply(int32_t state, int32_t push);
     if (mSystemStateDepth <= 0)
-        EGSDebugAssert(1, 0, SfSystemSourceFile, 1547);
+        EGSDebugAssert(1, 0, SfSystemSourceFile, SF_SYSTEM_STATE_POP_LINE);
     mSystemStateDepth--;
     SfSysStateApply(mSystemStateStack[mSystemStateDepth], 0);
 }

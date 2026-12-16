@@ -8,4 +8,18 @@
 #else
 #define SF_INTRFACE_LINE(n) (n)
 #endif
+
+/* The same releases pass different line numbers to three more assertions.
+ * system.c was three lines shorter before SysStatePush/SysStatePop, and
+ * egsdev.c 62 lines longer before EGSDeviceControllerRead; all six regional
+ * executables agree and the surrounding code is unchanged. */
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_S)
+#define SF_SYSTEM_STATE_PUSH_LINE 1527
+#define SF_SYSTEM_STATE_POP_LINE 1544
+#define SF_EGSDEV_CONTROLLER_READ_LINE 754
+#else
+#define SF_SYSTEM_STATE_PUSH_LINE 1530
+#define SF_SYSTEM_STATE_POP_LINE 1547
+#define SF_EGSDEV_CONTROLLER_READ_LINE 692
+#endif
 #endif
