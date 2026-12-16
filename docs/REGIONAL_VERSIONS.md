@@ -281,6 +281,33 @@ the loader/queue candidates, particles, sprite color and music remain
 uncredited. No shared source or analyzer changes are required, so all other
 versions' complete reports and provenances remain unchanged.
 
+Round33 adds three Italian counterparts and 2,604 verification bytes, zero
+unique C/Data: `SysFlushMsgQueue`72, `SysLoadData`432 and
+`GameSysJoystick`2100. The complete closed 504-byte queue/loader group lies
+between two retained C neighbors. Named objects, the independently closed
+original `SysExecute` caller and the retained copier's actual argument,
+count and ID accesses establish the distinct next-queue base and halfword
+ID fields, without deriving a second allocation from adjacency. The period
+compiler confirms 28-byte messages and a four-byte count prefix; a wrong
+32-byte layout is rejected. Both path formats have minimum complete
+13/9-byte NUL views, independently placed in a unique complete 64-byte
+interval by retained named movie/overlay callers, not string signatures alone.
+
+The joystick keeps its `offset_arithmetic` classification. Its authored
+controller-head view is only 20 bytes, not the US 384-byte view or an original
+allocation. Individual mode/button fields, the actual halfword timer
+increments and the complete index/timer interval are checked separately;
+the different US/Italian gaps beside the pending byte are not transferred.
+The demo-buffer pointer is established through the actual boot/main route,
+the explicitly variant frame-loop writer and the newly whole-C-verified
+loader. The 168-byte original SDK boot ends in `BREAK`1: its default graph
+remains not normally closed, with no analyzer change or SDK credit. The
+bounded frame-loop switch and closed `SysExecute` supply original context
+only, as do `main`, `SysInit` and the joystick initializer. The new external
+`srand` binding uses the complete BIOS trampoline family, not SDK C credit.
+All three credited roots pass two fresh whole-C links. No original
+allocation, padding, Data, additional ASM or overlay coverage is inferred.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original

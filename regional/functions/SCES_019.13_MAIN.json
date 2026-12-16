@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.13_MAIN",
  "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
- "verified_us_commit": "4adbeeec7e9d35d76b81a2cbae942e7aa3803133",
+ "verified_us_commit": "9a8b8696a5255e91d1c19f9596f10551249b7742",
  "functions": [
   {
    "name": "ReverbOn",
@@ -26074,6 +26074,58 @@
     "dummy_argument",
     "duplicate_alias"
    ]
+  },
+  {
+   "name": "SysFlushMsgQueue",
+   "address": "0x80016080",
+   "us_address": "0x80015808",
+   "size": 72,
+   "target_sha256": "4cba700ef73c71d347789ff50e04a4687949e74353a352a0b52f327ca8ecfab8",
+   "source_path": "src/main/system.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round33-000.json",
+    "sha256": "5b74d450855ad15c95f45d8159423742052f4d4a3d6b21564b6250df67215d25"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "SysLoadData",
+   "address": "0x800160c8",
+   "us_address": "0x80015850",
+   "size": 432,
+   "target_sha256": "2db22b56807b62ded743e87b6c4b06dbad382f369537a37fcc15452ea9f62570",
+   "source_path": "src/main/system.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round33-000.json",
+    "sha256": "754ec76973a94d69282d3f3b04a09e0045c93d1b5f57522f656712d29e4dbe5a"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": []
+  },
+  {
+   "name": "GameSysJoystick",
+   "address": "0x800354ac",
+   "us_address": "0x80034C28",
+   "size": 2100,
+   "target_sha256": "869d9dd9dc1822e09cd526614e7666ac627f7536c9fec408aa2abe75af20a1dc",
+   "source_path": "src/main/joystick.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round33-000.json",
+    "sha256": "70a5ac6a0c9ccd503adcfbd93bb3c210005be42b8a58d2ecb9d55050cdf908d2"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gCASJoystickGobjID,gameObjectsInfo,SfJoyController_8010BB3C,gSystemTick,SfByte_80116AF0,SfWord_801169C4,gObjPlayer,sf_stream_system_state,gPlayerRadioFlag,gSniperMode,gExeTick"
+   ],
+   "forced_match": [
+    "offset_arithmetic"
+   ]
   }
  ],
  "external_functions": [
@@ -27915,6 +27967,10 @@
    "name": "MoveImage",
    "address": "0x800e5ffc",
    "identity_evidence": "Independently named retained ClearImage/LoadImage object calls, complete contiguous five-entry original SDK family, and each unique full diagnostic slot establish the external MoveImage entry; no SDK C, assembly or Data credit."
+  },
+  {
+   "name": "srand",
+   "address": "0x800ed5d4"
   }
  ],
  "global_symbols": [
@@ -33063,10 +33119,57 @@
    "size": 4,
    "inferred_type": "Authored opaque code-entry address view only; not a data allocation or reconstructed provider",
    "identity_evidence": "INIT-specific opaque call-slot binding for EFFECTSObjDispatch message 2 at +520 only. Named US JAL relocation and full object/ELF; original dispatch-table entries 54/83/117 independently anchored by retained sub_80015364; actual SysLoadOverlay INIT filename/destination/mode and MAIN-to-ENTER original route; entire hashed INIT files; unique closed DOOR760/EFFECTS188/Reset68/ELEVATOR392 interval plus shared LevelCreateGOBJ804 and retained EFFECTS2ObjDispatch +520 Reset call. No all-bank slot equivalence, runtime residency, provider C, Data or overlay-denominator claim."
+  },
+  {
+   "name": "SfCommonPathFormat",
+   "address": "0x80010070",
+   "size": 13,
+   "access_width": 1,
+   "identity_evidence": "AUTHORED minimum complete NUL format; named US object/whole ELF and entire original loader; unique complete64B MOVIE-through-BIN interval independently placed by retained named SysPlayMovie and SysLoadOverlay objects/ELFs. No padding, original allocation or Data claim."
+  },
+  {
+   "name": "SfLevelPathFormat",
+   "address": "0x80010080",
+   "size": 9,
+   "access_width": 1,
+   "identity_evidence": "AUTHORED minimum complete NUL format; named US object/whole ELF and entire original loader; unique complete64B MOVIE-through-BIN interval independently placed by retained named SysPlayMovie and SysLoadOverlay objects/ELFs. No padding, original allocation or Data claim."
+  },
+  {
+   "name": "SfSysMessageQueueNext",
+   "address": "0x80118334",
+   "size": 2778,
+   "identity_evidence": "AUTHORED minimum count-plus-ID-scan window, NOT an original allocation: independently closed original SysExecute876 and actual bounded frame-loop caller, named US object +448/452; actual I copier a0=retained queue0 and a1=this distinct base, destination count write, subsequent count/ID scan. Flush100 halfword IDs at4+28*i (last ends2778), count at0. Do not infer this base or extent by adjacency; no Data credit. Existing queue0 minimum900 view is not an allocation boundary and remains unchanged."
+  },
+  {
+   "name": "SfJoyController_8010BB3C",
+   "address": "0x8010c69c",
+   "size": 20,
+   "identity_evidence": "AUTHORED minimum20B head view only, NOT the US384B view or an original allocation: separately bracketed Init424 names its base, initialized byte and zeroed deactivation/menu/previous-buttons fields. Retained SetMode names mode/base+4 and button pointer/base+12; Deactivate authenticates +16; DeactivateMenu uses a literal +17 (not a named relocation). Original final LW known mode+4 at +2040 then same-register SW previous-mode+8 at +2048 proves that single store; no independent previous-mode reader is claimed. All individual object addends and original addresses checked; no blanket layout shift or Data credit."
+  },
+  {
+   "name": "D_80115EB4",
+   "address": "0x80116b64",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "AUTHORED minimum demo-index word: named Init +56 reset to -1 and joystick index operations; complete identical unique44B initialized interval starts here and ends in independently retained weapon-select halfword. Retained pending byte precedes this start by eight bytes in US but two in Italian: seven versus one unowned intervening bytes, NOT a shared shift. No allocation or Data claim."
+  },
+  {
+   "name": "SfHalf_80115EDC",
+   "address": "0x80116b8c",
+   "size": 2,
+   "access_width": 2,
+   "identity_evidence": "AUTHORED minimum16-bit joystick timer, not a word/allocation: three actual LHU/ADDIU+1/SH sequences at +472/+480/+488, +620/+628/+636, +868/+876/+884; separately named US object relocations. Unique complete44B index/format/timer/retained weapon-select interval and both adjacent retained bindings place this halfword; no other reader or Data credit claimed."
+  },
+  {
+   "name": "SfWord_801169C4",
+   "address": "0x8011759c",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "AUTHORED minimum demo-buffer pointer: actual executable header entrypoints and complete normalized-equal168B SDK boot originals reach main at +156 and terminate exceptionally in exact BREAK1 at +164. Default graphs remain not normally closed; no SDK C credit. Full56B main wrappers reach the frame loop at +32, with an observed argument0-to-1 variant at +28, without binding/crediting their other three callees. Named whole US MainLoop object/ELF and original pointer operations at I+728/+784/+804; actual buffer=retained SfOverlayLoadBase+0x8000, its address and4096 passed to independently whole-C-qualified SysLoadData432 (not yet published). MainLoop remains an uncredited variant; no fixed offset mask, allocation or Data credit."
   }
  ],
- "verified_functions": 1489,
- "verified_bytes": 498960,
+ "verified_functions": 1492,
+ "verified_bytes": 501564,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -33499,6 +33602,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round32-000.json",
      "sha256": "8b689125cbdec43924127a99aba551462ea2610a6efeeeab84ac065d2c6e53c8"
+    }
+   ]
+  },
+  {
+   "round": "round33",
+   "published_us_pin": "9a8b8696a5255e91d1c19f9596f10551249b7742",
+   "functions": 3,
+   "regional_verification_bytes": 2604,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round33-000.json",
+     "sha256": "f0df3a41f755ebaaa1759184bc349a2a697ea41e9bbc6898df0c9b45a8653628"
     }
    ]
   }
