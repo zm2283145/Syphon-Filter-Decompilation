@@ -133,12 +133,24 @@ void JoystickCopyConfig0To7(void)
 #ifdef SF_PS1_MATCHING
 void GameSysJoystickInit(void)
 {
+/* One of the four 60-byte stick records (JoystickUpdateController's SfJpStick). */
 typedef struct SfJoyStickView {
+    uint8_t pad00[0x2C];
+    int32_t a;
+    int32_t b;
+    int32_t c;
+    uint8_t pad38[4];
+} SfJoyStickView;
+
+/* Retail walks the three words at record+0x2C with a 60-byte stride, so the
+   loop uses a window that starts there; the fourth window still ends inside
+   the movement block. */
+typedef struct SfJoyStickClearView {
     int32_t a;
     int32_t b;
     int32_t c;
     uint8_t rest[48];
-} SfJoyStickView;
+} SfJoyStickClearView;
 
 typedef struct SfJoyMoveView {
     uint8_t walk;
@@ -150,9 +162,7 @@ typedef struct SfJoyMoveView {
     uint8_t pad2C[0x48 - 0x2C];
     int32_t w48;
     void *dirs;
-    uint8_t pad50[0x7C - 0x50];
-    SfJoyStickView sticks[3];
-    uint8_t pad130[0x140 - 0x130];
+    SfJoyStickView sticks[4];
     void *dirDefaults;
     int32_t w144;
     int32_t w148;
@@ -194,7 +204,7 @@ typedef struct SfJoyControllerView {
     extern int32_t GameSysJoystickSetMode(int32_t mode);
     SfJoyControllerView *ctl = &SfJoyController_8010BB3C;
     SfJoyMoveView *move;
-    SfJoyStickView *st;
+    SfJoyStickClearView *st;
     int32_t *btn;
     int32_t i;
 
@@ -221,7 +231,7 @@ typedef struct SfJoyControllerView {
     SfJoyController_8010BB3C.move.b2 = 0;
     SfJoyController_8010BB3C.move.w4 = 0;
     SfJoyController_8010BB3C.move.dirs = D_8010BF48;
-    st = move->sticks;
+    st = (SfJoyStickClearView *)&move->sticks[0].a;
     for (i = 0; i < 4; i++) {
         st[i].a = 0;
         st[i].b = 0;
