@@ -173,6 +173,22 @@ def archive_path(archive, lib_dir):
     return Path(directory or lib_dir.parent.parent / version / 'LIB') / name
 
 
+def load_objects(lib_dir):
+    objects = {}
+    for archive, digest in ARCHIVES.items():
+        data = archive_path(archive, lib_dir).read_bytes()
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise ValueError(f'Wrong PsyQ archive: {archive}')
+        for module in parse_lib(data):
+            objects[archive, module.name] = module.obj
+    return objects
+
+
+def call_references(key, obj, text):
+    return {(key, off, obj.xrefs[e[1]]) for off, kind, e in text.patches
+            if kind == 0x4A and e[0] == 'sym'}
+
+
 def link_movie(config, raw, lib_dir, root=ROOT):
     if hashlib.sha256(raw).hexdigest() != MOVIE_SHA256:
         raise ValueError('Wrong US MOVIE bank')
@@ -182,13 +198,7 @@ def link_movie(config, raw, lib_dir, root=ROOT):
         address = int(row['address'], 16)
         if symbols.setdefault(row['symbol'], address) != address:
             raise ValueError(f"Conflicting MAIN binding: {row['symbol']}")
-    objects = {}
-    for archive, digest in ARCHIVES.items():
-        data = archive_path(archive, lib_dir).read_bytes()
-        if hashlib.sha256(data).hexdigest() != digest:
-            raise ValueError(f'Wrong PsyQ archive: {archive}')
-        for module in parse_lib(data):
-            objects[archive, module.name] = module.obj
+    objects = load_objects(lib_dir)
     for archive, name, address, _ in MODULES:
         obj = objects[archive, name]
         for symbol, sid, offset in obj.xdefs.values():
@@ -211,8 +221,7 @@ def link_movie(config, raw, lib_dir, root=ROOT):
                 raise ValueError(f'Linked {archive}:{name} {section.name} differs from US MOVIE')
             if section.name == '.text':
                 key = f'{archive}:{name}'
-                references.update((key, off, obj.xrefs[e[1]]) for off, kind, e in section.patches
-                                  if kind == 0x4A and e[0] == 'sym')
+                references.update(call_references(key, obj, section))
                 texts[key] = linked
     for module in CARD_SERVICES:
         texts['LIBCARD:' + module] = verify_service(raw, base, objects['LIBCARD', module], module, references)

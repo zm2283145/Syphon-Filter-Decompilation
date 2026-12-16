@@ -2281,9 +2281,8 @@ def init_dependencies(units, own, imports, closed, edges):
     return sorted(needed)
 
 
-def assemble_movie_press(config, scopes, units, targets, folder):
-    """Translate whole decoder modules; only the existing MOVIE C objects supply data."""
-    from psyq_lib import parse_lib
+def assemble_movie_sdk(config, scopes, units, targets, folder):
+    """Translate whole archive modules; only the existing MOVIE C objects supply data."""
     import verify_movie_sdk as movie
 
     rows = {r['module']: r for r in movie.manifest(config)}
@@ -2294,22 +2293,25 @@ def assemble_movie_press(config, scopes, units, targets, folder):
     if matching.sha(raw) != movie.MOVIE_SHA256:
         raise ValueError('Wrong US MOVIE bank')
     load = integer(scope['load_address'])
-    archives = {}
-    for archive, module, base, bindings in movie.MODULES:
-        if archive not in ('LIBPRESS', 'LIBPRESS42'):
+    objects = movie.load_objects(Path(os.environ['SF_PSYQ_LIB']))
+    references = set()
+    for key in {caller for caller, _ in movie.SERVICE_CALLS.values()}:
+        caller = objects[tuple(key.split(':'))]
+        text, = (s for s in caller.sections.values() if s.name == '.text')
+        references.update(movie.call_references(key, caller, text))
+    services = [('LIBCARD', name, movie.IMPORTS[symbol], {}) for name, symbol in movie.CARD_SERVICES.items()]
+    for archive, module, base, bindings in [*movie.MODULES, *services]:
+        if archive not in ('LIBPRESS', 'LIBPRESS42') and module != 'CARD' and module not in movie.CARD_SERVICES:
             continue
-        if archive not in archives:
-            data = movie.archive_path(archive, Path(os.environ['SF_PSYQ_LIB'])).read_bytes()
-            if matching.sha(data) != movie.ARCHIVES[archive]:
-                raise ValueError('Wrong MOVIE archive: ' + archive)
-            archives[archive] = parse_lib(data)
-        obj, = (m.obj for m in archives[archive] if m.name == module)
+        obj = objects[archive, module]
+        if module in movie.CARD_SERVICES:
+            movie.verify_service(raw, load, obj, module, references)
         text, = (s for s in obj.sections.values() if s.name == '.text')
         row = rows[archive + ':' + module]
         size = len(text.data)
         if (size != row['size'] or matching.sha(raw[base-load:base-load+size]) != row['target_sha256']
                 or any(not 0 <= p < size for p, _, _ in text.patches)):
-            raise ValueError('Invalid MOVIE decoder text: ' + module)
+            raise ValueError('Invalid MOVIE SDK text: ' + module)
         if module == 'LIBPRESS':
             control = bindings['.data'] + 0x144 - load
             if struct.unpack_from('<I', raw, control)[0] != 0x1f801824:
@@ -2321,27 +2323,27 @@ def assemble_movie_press(config, scopes, units, targets, folder):
             start = address - load
             owners = section_owners(units, targets, address, raw[start:start+len(section.data)], 'MOVIE')
             if not owners:
-                raise ValueError('Incomplete MOVIE decoder data: ' + module)
+                raise ValueError('Incomplete MOVIE SDK data: ' + module)
             peers.update(i for _, i in owners)
             alias = f'__sf_movie_{address:08x}'
             private[section.id] = alias, 0
             refs[alias] = address
         exports = sorted((off, name) for name, sid, off in obj.xdefs.values() if sid == text.id)
         if not exports or exports[0][0] != 0:
-            raise ValueError('Missing MOVIE decoder entry: ' + module)
+            raise ValueError('Missing MOVIE SDK entry: ' + module)
         group = []
         first = len(units)
         peers.update(range(first, first + len(exports)))
         for (off, name), end in zip(exports, [p for p, _ in exports[1:]] + [size]):
             if not off < end <= size or off % 4:
-                raise ValueError('Invalid MOVIE decoder export: ' + name)
+                raise ValueError('Invalid MOVIE SDK export: ' + name)
             entry = dict(name=name, address=base + off, size=end - off, library=archive, module=module)
             group.append(Unit('MOVIE', entry, None, True, refs, peers=peers.copy()))
             targets['MOVIE', name] = raw[base-load+off:base-load+end]
         for i, unit in enumerate(group, first):
             result = translate(obj, text, group, unit, private)
             if result is None:
-                raise ValueError('Unsupported MOVIE decoder relocation: ' + unit.name)
+                raise ValueError('Unsupported MOVIE SDK relocation: ' + unit.name)
             assemble_text(folder, i, unit, *result)
         units.extend(group)
 
@@ -2355,7 +2357,7 @@ def joint_link(config, build, units, targets, scopes, prioritize=False):
     excluded, peers, sdk = assemble_sdk(units, folder, targets)
     add_storage(units, targets, folder, integer(config['global_pointer']), sdk, scopes)
     reassemble_memory(units, folder, config)
-    assemble_movie_press(config, scopes, units, targets, folder)
+    assemble_movie_sdk(config, scopes, units, targets, folder)
     imports, report = {}, {}
     for key, unit in enumerate(units):
         if key in excluded:

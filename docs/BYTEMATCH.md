@@ -957,6 +957,11 @@ initializer differs from retail, so it does not supply data. The three
 bit-31 commands write through the MDEC control pointer at `0x80141B80`;
 they are not MAIN addresses. Decoder text counts as SDK, not recovered C.
 
+MOVIE also links LIBCARD's `CARD` object and seven service stubs.
+Each stub needs its archive export, a unique retail placement and the
+reviewed caller relocation. The caller evidence does not give those
+callers linked credit.
+
 The joint assembler resolves direct numeric loads and stores only when
 the entire field has a provider in the caller's own bank. MOVIE's loop
 flag byte and stream sector word use separate initialized C objects.
