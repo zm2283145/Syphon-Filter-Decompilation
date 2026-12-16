@@ -947,6 +947,18 @@ native owner of its data is linked. Padded switch tables and the SQRT and
 rcossin table references are linked symbolically in the joint-only input.
 `tests/test_native_link.py` covers these rules.
 
+Run `python3 tools/native_link.py --prioritize` to write
+`local/build/ps1/joint/priorities.json` alongside the verified report.
+`singles` ranks hypothetical fixes by additional code bytes. `bundles`
+groups complete sets of prerequisites by root count, then code bytes.
+Each estimate counts a function once per bank, including functions that
+need only a subset of the group. `still_blocked` counts affected code
+that needs other fixes. `reach` is transitive caller exposure, **not**
+additional credit. `cycles` lists mutually dependent providers.
+The estimates use the final closure pass and assume a rejected input
+could become available; its uninspected dependencies remain unknown.
+Only a new link and map comparison can establish gains.
+
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They

@@ -6,6 +6,7 @@ import pytest
 
 import matching
 import native_link as joint
+import native_priorities
 import native_sdk
 from psyq_lib import Module, Obj, Section, parse_obj
 
@@ -20,6 +21,56 @@ def test_closed_cycle_lost_when_an_import_has_no_provider():
     assert joint.close(units, imports)[0] == [0, 1]
     imports[1].add(('unknown', 7, 0))
     assert joint.close(units, imports) == ([], {}, {0: 'callee', 1: 'unknown'})
+
+
+def test_priority_counts_cycle_and_diamond_once_and_requires_both_roots():
+    units = [unit('a', 0x1000), unit('b', 0x2000), unit('caller', 0x3000),
+             unit('other', 0x4000), unit('table', 0x5000, False)]
+    imports = {0: {('b', 4, 0)}, 1: {('a', 4, 0), ('x', 6, 0)},
+               2: {('a', 4, 0), ('b', 4, 0), ('table', 6, 0)},
+               3: {('x', 6, 0), ('y', 6, 0)}, 4: {('y', 2, 0)}}
+    trace = {}
+    args = dict(enumerate(units)), imports
+    result = joint.select_providers(*args, trace)
+    assert result == joint.select_providers(*args)
+    report = {'MAIN': {'excluded': {units[k].name: n for k, n in result[2].items()}}}
+    ranked = native_priorities.rank(units, imports, report, {'MAIN': trace})
+    assert ranked['cycles'] == [['MAIN:a', 'MAIN:b']]
+    assert [(r['code'], r['still_blocked']) for r in ranked['singles']] == [(16, 16), (0, 16)]
+    assert ranked['bundles'][0]['code'] == 32
+
+
+def test_priority_keeps_displaced_table_dependency_behind_a_name_collision():
+    units = [unit('label', 0x1000, False), unit('data', 0x2000, False),
+             unit('table', 0x2008, False), unit('hook', 0x3000, label=0x2000),
+             unit('read', 0x4000, label=0x2000)]
+    imports = {0: set(), 1: set(), 2: {('callback', 2, 0)},
+               3: {('label', 6, 8)}, 4: {('label', 6, 0)}}
+    trace = {}
+    _, _, missing = joint.select_providers(dict(enumerate(units)), imports, trace)
+    report = {'MAIN': {'excluded': {units[k].name: n for k, n in missing.items()}}}
+    ranked = native_priorities.rank(units, imports, report, {'MAIN': trace})
+    assert ranked['singles'][0]['functions'] == ['MAIN:read']
+    assert ranked['bundles'][0]['functions'] == ['MAIN:hook', 'MAIN:read']
+
+
+def test_priority_follows_rejected_main_call_but_not_another_bank():
+    units = [unit('main', 0x1000, field=0x2000)]
+    imports = {0: {('field', 6, 0)}}
+    traces, report = {}, {}
+    for k, bank in enumerate(('MAIN', 'A', 'B')):
+        if k:
+            units.append(unit('caller', 0x3000, local=0x4000, alias=0x1000))
+            units[k].bank = bank
+            imports[k] = {('local', 6, 0), ('alias', 4, 0)}
+        traces[bank] = {}
+        _, _, missing = joint.select_providers({k: units[k]}, imports, traces[bank])
+        report[bank] = {'excluded': {units[k].name: missing[k]}}
+    ranked = native_priorities.rank(units, imports, report, traces)
+    assert ranked['singles'][0]['functions'] == ['MAIN:main']
+    assert ranked['singles'][0]['still_blocked'] == 16
+    assert [r['functions'] for r in ranked['bundles']] == [
+        ['A:caller', 'MAIN:main'], ['B:caller', 'MAIN:main']]
 
 
 def test_split_data_bindings_still_require_a_provider():

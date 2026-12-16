@@ -1779,7 +1779,7 @@ def inspect(unit, output):
     return imports
 
 
-def close(units, imports):
+def close(units, imports, trace=None):
     """Resolve aliases only inside an actual input span, then prune missing providers to a fixed point."""
     labels = {}
     spans = []
@@ -1792,25 +1792,33 @@ def close(units, imports):
     if any(a[1] > b[0] for a, b in zip(spans, spans[1:])):
         raise ValueError('Overlapping providers')
     edges, missing, aliases = defaultdict(set), {}, {}
+
+    def reject(key, name, address=None, displacement=0):
+        missing[key] = name
+        if trace is not None:
+            trace['failures'][key].add((name, address, displacement))
+
+    if trace is not None:
+        trace.update(edges=edges, failures=defaultdict(set))
     for key, unit in units.items():
         if not unit.peers <= units.keys():
-            missing[key] = 'incomplete section'
+            reject(key, 'incomplete section')
         else:
             edges[key].update(unit.peers)
         for name, kind, addend in sorted(imports[key]):
             address = unit.bindings.get(name)
             if address is None and name in unit.bindings:
-                missing[key] = name
+                reject(key, name)
                 continue
             if name in labels:
                 owner, value = labels[name]
                 if address is not None and address != value:
-                    missing[key] = name
+                    reject(key, name, address, addend)
                     continue
             else:
                 owner = next((k for lo, hi, k in spans if address is not None and lo <= address < hi), None)
                 if owner is None:
-                    missing[key] = name
+                    reject(key, name, address, addend)
                     continue
                 if aliases.setdefault(name, (owner, address)) != (owner, address):
                     raise ValueError('Conflicting alias: ' + name)
@@ -1819,7 +1827,7 @@ def close(units, imports):
             target = owner
             internal = unit.row.get('library') and owner in unit.peers
             if kind == 4 and (not provider.code or (value + addend != provider.start and not internal)):
-                missing[key] = name
+                reject(key, name, value + addend)
                 continue
             if not provider.start <= value + addend < provider.start + provider.size:
                 # An array's reviewed labels can split its storage. Require actual
@@ -1827,12 +1835,12 @@ def close(units, imports):
                 target = next((k for lo, hi, k in spans if lo <= value + addend < hi), None)
                 if (provider.code or target is None or units[target].code or
                         units[target].bank != provider.bank):
-                    missing[key] = name
+                    reject(key, name, value + addend)
                     continue
                 edges[key].add(target)
             if units[target].storage and value + addend + unit.widths.get((name, addend), 1) > (
                     units[target].start + units[target].size):
-                missing[key] = name
+                reject(key, name, value + addend)
                 continue
             edges[key].add(owner)
     active = set(units) - missing.keys()
@@ -1861,24 +1869,24 @@ def check_map(text, units, keys):
         raise ValueError('Link map provider or extent mismatch')
 
 
-def select_providers(units, imports):
+def select_providers(units, imports, trace=None):
     """Prefer a closed compiler switch table over a second data view of its words."""
-    keys, aliases, missing = close(units, imports)
+    keys, aliases, missing = close(units, imports, trace)
     tables = {k: (integer(units[k].table['address']), units[k].table['size'])
               for k in keys if units[k].table}
     duplicates = {k for k in keys if not units[k].code and not units[k].storage
                   and any(units[k].start < addr + size and addr < units[k].start + units[k].size
                           for addr, size in tables.values())}
     if duplicates:
-        keys, aliases, missing = close({k: u for k, u in units.items() if k not in duplicates}, imports)
+        keys, aliases, missing = close({k: u for k, u in units.items() if k not in duplicates}, imports, trace)
         if not tables.keys() <= set(keys):
             raise ValueError('Switch table depends on overlapping data')
         missing.update(dict.fromkeys(duplicates, 'overlapping compiler table'))
     return keys, aliases, missing
 
 
-def link(folder, bank, units, imports, targets, gp):
-    keys, aliases, missing = select_providers(units, imports)
+def link(folder, bank, units, imports, targets, gp, trace=None):
+    keys, aliases, missing = select_providers(units, imports, trace)
     if len(keys) < 2:
         raise ValueError('No joint link for ' + bank)
     lines = [f'_gp = {gp};', 'SECTIONS {']
@@ -1967,7 +1975,7 @@ def player_call(folder, units, keys, imports, targets, gp):
                 provider=f'{provider}.o', image='INIT-call.elf')
 
 
-def joint_link(config, build, units, targets, scopes):
+def joint_link(config, build, units, targets, scopes, prioritize=False):
     folder = build / 'joint'
     folder.mkdir(exist_ok=True)
     assemble_data(units, folder)
@@ -1986,11 +1994,11 @@ def joint_link(config, build, units, targets, scopes):
             excluded[key] = result
         else:
             imports[key] = result
-    main = []
+    main, traces = [], {}
     for bank in ['MAIN', *(s['id'] for s in scopes)]:
         own = [k for k in imports if units[k].bank == bank]
         keys, missing = link(folder, bank, {k: units[k] for k in main + own}, imports, targets,
-                             config['global_pointer'])
+                             config['global_pointer'], trace=traces.setdefault(bank, {}) if prioritize else None)
         if bank == 'MAIN':
             main = keys
         credited = [k for k in keys if units[k].bank == bank and not units[k].storage]
@@ -2017,11 +2025,18 @@ def joint_link(config, build, units, targets, scopes):
             report[bank]['uncredited_call'] = player_call(folder, units, keys, imports, targets,
                                                           config['global_pointer'])
     matching.write_json(folder / 'report.json', report)
+    if prioritize:
+        from native_priorities import rank
+        matching.write_json(folder / 'priorities.json', rank(units, imports, report, traces))
 
 
 if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--prioritize', action='store_true', help='write hypothetical closure groups to priorities.json')
+    args = parser.parse_args()
     config = matching.load_config(matching.ROOT / 'config/ps1_matching.json')
     build = matching.build_directory(config)
     inputs = inventory(config, build)
     matching.compile_slots(config, use_cache=False)
-    joint_link(config, build, *inputs)
+    joint_link(config, build, *inputs, prioritize=args.prioritize)
