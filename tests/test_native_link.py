@@ -388,6 +388,30 @@ def test_data_split_keeps_raw_address_out_of_closed_neighbor(tmp_path):
 
 @pytest.mark.skipif(not all(shutil.which('mipsel-linux-gnu-' + tool) for tool in ('as', 'ld')),
                     reason='requires matching binutils')
+def test_player_call_requires_init_and_unpatched_compiler_relocation(tmp_path):
+    caller = unit('PLAYERObjDispatch', 0x8002337c, SfOvlEntry_80153D88=0x80153d88)
+    callee = unit('PlayerInit', 0x80153d88)
+    callee.bank = 'INIT'
+    code = struct.pack('<II', 0x03e00008, 0)
+    native_sdk.assemble_text(tmp_path, 1, callee, code, [])
+    args = (tmp_path, [caller, callee], [1], {1: set()},
+            {('MAIN', caller.name): bytes(0x90) + struct.pack('<II', 0x0c054f62, 0x27a50020),
+             ('INIT', callee.name): code}, '0x80115c68')
+    for addend in (0, 1):
+        native_sdk.assemble_text(tmp_path, 0, caller, bytes(0x90) + struct.pack('<II', 0x0c000000 + addend, 0x27a50020),
+                                 ['.reloc PLAYERObjDispatch+144,R_MIPS_26,SfOvlEntry_80153D88'])
+        if not addend:
+            assert joint.player_call(*args)['provider'] == '1.o'
+        else:
+            with pytest.raises(ValueError, match='call relocation'):
+                joint.player_call(*args)
+    callee.bank = 'PARK2'
+    with pytest.raises(ValueError, match='closed INIT'):
+        joint.player_call(*args)
+
+
+@pytest.mark.skipif(not all(shutil.which('mipsel-linux-gnu-' + tool) for tool in ('as', 'ld')),
+                    reason='requires matching binutils')
 def test_real_joint_link_and_retail_mismatch(tmp_path):
     units = {0: unit('fn', 0x80010000), 1: unit('table', 0x80020000, False, entry=0x80010000)}
     sources = ['.text\n.globl fn\n.ent fn\nfn:\n.set noreorder\njr $ra\nnop\n.end fn\n',

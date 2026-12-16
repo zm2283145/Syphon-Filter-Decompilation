@@ -5,6 +5,8 @@ isolated links are not inputs. Only providers surviving transitive closure
 and the final ELF comparison appear in local/build/ps1/joint/report.json.
 Set SF_PSYQ_LIB to the 4.3 archive directory and optionally SF_PSYQ_LIB_44
 for CDREAD. SDK providers are code, not C recovery. Storage is never Data.
+INIT-call.elf checks one uncredited MAIN call against the closed INIT set;
+it is not a resident provider or a second copy of the overlay's credit.
 """
 from collections import defaultdict
 from dataclasses import dataclass, field
@@ -183,6 +185,19 @@ def observed_storage(unit, raw, gp):
                     or not BSS_START <= start <= BSS_END - count * stride):
                 raise ValueError('Unexpected indexed storage witness: ' + name)
             yield start, count * stride, (unit.bank, unit.name, lo, name)
+        if unit.name == 'CobjInit':
+            for site, name in [(0x44, 'gCobjDummySector_RotBox'), (0x70, 'gCobjDummySector_Gobj')]:
+                hi, lo = struct.unpack_from('<II', raw, site)
+                addr = address_pair(hi, lo)
+                if (relocations.get(site) != (name, 5) or relocations.get(site + 4) != (name, 6)
+                        or hi != 0x3c028013 or lo >> 16 != 0x2442 or addr != unit.bindings[name]
+                        or struct.unpack_from('<I', raw, site - 4)[0] != 0x24100004
+                        or struct.unpack_from('<II', raw, site + 8) != (0x24430038, 0xac400000)
+                        or struct.unpack_from('<4I', raw, site + 24) != (
+                            0xac600000, 0x2610ffff, 0x0601fffd, 0x2463fffc)):
+                    raise ValueError('Unexpected dummy sector clear')
+                yield addr, 4, (unit.bank, unit.name, site + 12, name)
+                yield addr + 40, 20, (unit.bank, unit.name, site + 24, name)
         if unit.name in ('JoystickCopyConfig0To1', 'JoystickCopyConfig0To3', 'JoystickCopyConfig0To7'):
             yield from joystick_rows(unit, raw, relocations)
         if unit.name == 'GameCameraInit':
@@ -251,6 +266,65 @@ def joystick_rows(unit, raw, relocations):
         raise ValueError('Unexpected joystick binding copy')
     for addr in (source, dest):
         yield addr, 384, (unit.bank, unit.name, 8, name)
+
+
+def player_storage(targets):
+    """INIT fills resident buffers; no INIT text is imported into MAIN."""
+    def check(bank, name, offset, *expected):
+        if struct.unpack_from(f'<{len(expected)}I', targets[bank, name], offset) != expected:
+            raise ValueError(f'Unexpected player storage witness: {name}+{offset:#x}')
+
+    # Three lists point at consecutive 144-byte hit records. Detector motion
+    # follows the list at +368 and writes the vector at +88 in each record.
+    name = 'InitPlayerCollision'
+    check('INIT', name, 0x10, 0x00004821, 0x3c088013, 0x25080038, 0x3c078013, 0x24e75378,
+          0x3c068013, 0x24c6fff8, 0x3c058013, 0x24a54b08, 0x3c048013, 0x2484ffb8, 0x3c038013, 0x24634298)
+    check('INIT', name, 0x6c, 0xac830000, 0xacc50000, 0xad070000, 0x25080004, 0x24e70090,
+          0x24c60004, 0x24a50090, 0x24840004, 0x25290001, 0x2922000f, 0x1440fff5, 0x24630090)
+    check('MAIN', 'CollisionDetectorInitParams', 0x17c, 0x8e230038, 0x24020001, 0xae000174, 0xae030170)
+    check('MAIN', 'CollisionGobjUpdatePushMotion', 0x80, 0x8e070170, 0x0c01cd39, 0x02003021)
+    check('MAIN', 'CollisionPhysicsGobj_DetectorMotion', 0x50, 0x00e0b021)
+    check('MAIN', 'CollisionPhysicsGobj_DetectorMotion', 0x284, 0x02c03821, 0x8ce20000)
+    check('MAIN', 'CollisionPhysicsGobj_DetectorMotion', 0x29c, 0xac430058, 0xac44005c, 0xac450060, 0xac460064)
+    for i in range(3):
+        yield 0x8012ffb8 + 64 * i, 15 * 4, ('INIT', name, 0x6c + i * 4, 'hit list')
+        yield 0x80134298 + 2160 * i, 15 * 144, ('INIT', name, 0x6c + i * 4, 'hit records')
+
+    name = 'PlayerInit'
+    check('INIT', name, 0xf4, 0x3c108013, 0x26105d88, 0x0c033582, 0x02002021)
+    check('INIT', name, 0x118, 0x0c033587, 0x02002021, 0x02002021)
+    check('INIT', name, 0x12c, 0x0c033589)
+    check('MAIN', 'EGSDisplayPointSourceInit', 0, 0xac800000, 0xac800008, 0xac80000c, 0x03e00008, 0xa4800016)
+    check('MAIN', 'EGSDisplayPointSourceFrame', 4, 0xac850004)
+    check('MAIN', 'EGSDisplayPointSourceParams', 0, 0xa4850016, 0x03e00008, 0xac86000c)
+    yield 0x80135d88, 16, ('INIT', name, 0xfc, 'point light')
+    yield 0x80135d9e, 2, ('INIT', name, 0x12c, 'point light range')
+    check('INIT', name, 0x78, 0x0000a021)
+    check('INIT', name, 0x1f0, 0x00149080)
+    check('INIT', name, 0x218, 0x3c108011, 0x26106a80, 0x02508021, 0x0c036d56, 0x02002021)
+    check('INIT', name, 0x248, 0x8e050000)
+    check('INIT', name, 0x2e4, 0x26940001)
+    check('INIT', name, 0x31c, 0x2a820002, 0x1440ffaf)
+    check('MAIN', 'EGSFrameCreate', 8, 0x00808021)
+    check('MAIN', 'EGSFrameCreate', 0x20, 0xae060000)
+    yield 0x80116a80, 8, ('INIT', name, 0x224, 'frame pointers')
+
+    # LevelLoadHMD passes &out[base+i] for each non-null file. Only claim
+    # the fixed list at base zero, not the level-dependent entries at 150.
+    name = 'LoadPlayerAnimations'
+    check('INIT', name, 0x10, 0x3c048011, 0x2484aa64, 0x3c058012, 0x24a57dc0, 0x08054e8e, 0x00003021)
+    check('INIT', name, 0x98, 0x0c005c6a, 0)
+    files = struct.unpack_from('<151I', targets['MAIN', 'gActionInfo'], 0x8010aa64 - 0x801097d4)
+    if not all(files[:-1]) or files[-1]:
+        raise ValueError('Unexpected animation file list')
+    check('MAIN', 'LevelLoadHMD', 8, 0x00a0a021)
+    check('MAIN', 'LevelLoadHMD', 0x10, 0x00c09821)
+    check('MAIN', 'LevelLoadHMD', 0x38, 0x8c820000, 0, 0x1040000d, 0x00008821)
+    check('MAIN', 'LevelLoadHMD', 0x50, 0x26100004, 0x02713021, 0x00063080, 0x02402021,
+          0x0c037f59, 0x02863021, 0x8e020000, 0, 0x1440fff6, 0x26310001)
+    check('MAIN', 'EGSHogGetBlockByName', 0x18, 0x00c0a021)
+    check('MAIN', 'EGSHogGetBlockByName', 0x120, 0xae830000)
+    yield 0x80127dc0, 150 * 4, ('INIT', name, 0x1c, 'animation outputs')
 
 
 def camera_word(targets, gp):
@@ -332,6 +406,8 @@ def add_storage(units, targets, folder, gp, sdk):
     result, copy = cd_result(units, targets)
     header, transfer = xa_header(units, targets)
     spans = {(camera, 4): witness, (result, 8): copy, (header, 64): transfer}
+    for addr, size, proof in player_storage(targets):
+        spans[addr, size] = proof
     sdk_bindings = {}
     for name, addr, size, proof in sdk:
         if size is not None:
@@ -678,6 +754,8 @@ def state_sentinel(name, content, offset):
         site, store, instruction = ((0x10, 0x28, 0xac8200a8) if name == 'TargetResetRecord'
                                     else (0x18c, 0x190, 0xae0200a8))
         return offset == site and word(site) == 0x3c028000 and word(store) == instruction
+    if name == 'sub_80030FA4' and offset == 0x2d4:
+        return word(offset) == 0x3c028000 and word(0x2e0) == 0x00821025 and word(0x2e4) == 0xaca200a8
     if name == 'ParticleSmokeFade' and offset == 0x3c:
         return struct.unpack_from('<III', content, offset) == (0x3c038000, 0x00431025, 0xae220000)
     if (name, offset) in (('ParticleFireFade', 0x54), ('ParticleNPCFireFade', 0x94)):
@@ -1014,6 +1092,42 @@ def link(folder, bank, units, imports, targets, gp):
     return keys, missing
 
 
+def player_call(folder, units, keys, imports, targets, gp):
+    """Relink only the compiler's JAL and delay slot, never the open dispatcher."""
+    caller, = (u for u in units if u.bank == 'MAIN' and u.name == 'PLAYERObjDispatch')
+    providers = [k for k in keys if units[k].bank == 'INIT' and units[k].name == 'PlayerInit' and units[k].code]
+    if len(providers) != 1 or any(units[k].bank not in ('MAIN', 'INIT') for k in keys):
+        raise ValueError('Expected a closed INIT PlayerInit provider')
+    provider = providers[0]
+    symbol = 'SfOvlEntry_80153D88'
+    site = 0x90
+    elf = read_elf(caller.path)
+    text, = (s for s in elf['sections'] if s['name'] == '.text')
+    rel, = (s for s in elf['sections'] if s['type'] == 9 and s['name'] == '.rel.text')
+    refs = [(off, info & 255, elf['symbols'][info >> 8]) for off, info in struct.iter_unpack('<II', rel['data'])
+            if site <= off < site + 8]
+    code = text['data'][site:site + 8]
+    if (elf['type'] != 1 or len(refs) != 1 or refs[0][:2] != (site, 4) or refs[0][2]['name'] != symbol
+            or refs[0][2]['section'] or refs[0][2]['value'] or caller.bindings[symbol] != units[provider].start
+            or struct.unpack('<II', code) != (0x0c000000, 0x27a50020)):
+        raise ValueError('Unexpected MAIN to INIT call relocation')
+    key = len(units)
+    probe = Unit('MAIN', dict(name='__sf_init_call', address=caller.start + site, size=8),
+                 folder / f'{key}.o', True, {symbol: units[provider].start})
+    assemble_text(folder, key, probe, code, [f'.reloc {probe.name},R_MIPS_26,{symbol}'])
+    if inspect(probe, probe.path) != {(symbol, 4, 0)}:
+        raise ValueError('Lost INIT call relocation')
+    selected = {k: units[k] for k in keys}
+    selected[key] = probe
+    expected = targets[caller.bank, caller.name][site:site + 8]
+    linked, missing = link(folder, 'INIT-call', selected, {**imports, key: {(symbol, 4, 0)}},
+                           {**targets, (probe.bank, probe.name): expected}, gp)
+    if missing or set(linked) != selected.keys():
+        raise ValueError('Incomplete INIT call proof')
+    return dict(caller=caller.name, address=hex(probe.start), callee=units[provider].name,
+                provider=f'{provider}.o', image='INIT-call.elf')
+
+
 def joint_link(config, build, units, targets, scopes):
     folder = build / 'joint'
     folder.mkdir(exist_ok=True)
@@ -1060,6 +1174,9 @@ def joint_link(config, build, units, targets, scopes):
                             excluded_padding={u.name: u.padding for u in selected if u.padding} |
                             {u.name + '.rodata': 4 for u in selected if u.table and u.table.get('excluded_tail')},
                             excluded={units[k].name: v for k, v in excluded.items() if units[k].bank == bank})
+        if bank == 'INIT':
+            report[bank]['uncredited_call'] = player_call(folder, units, keys, imports, targets,
+                                                          config['global_pointer'])
     matching.write_json(folder / 'report.json', report)
 
 
