@@ -366,6 +366,26 @@ def display_storage(targets):
     yield 0x80121074, 36, ('MAIN', name, 0x208, 'SfTextBackdropPoly')
 
 
+def message_storage(targets):
+    """Only the longest witnessed %s%s result, not the gap to the next array."""
+    name = 'UseMsgGetItemText'
+    check_storage_words(targets, 'MAIN', name, 0xc, 0x00041080, 0xafbf0014, 0xafb00010,
+                        0x3c018011, 0x00220821, 0x8c26de20, 0x24020012, 0x14820009, 0x24020013)
+    check_storage_words(targets, 'MAIN', name, 0x50, 0x14820011, 0x00c01021, 0x3c078011, 0x24e76140,
+                        0x3c108012, 0x26101718, 0x24030001, 0x3c028011, 0x9042c60e, 0x8f8504fc,
+                        0x10430003, 0, 0x3c078011, 0x24e76378, 0x0c03b249, 0x02002021, 0x02003021)
+    check_storage_words(targets, 'MAIN', 'sprintf', 0x14, 0x0080a021)
+    check_storage_words(targets, 'MAIN', 'sprintf', 0x84c, 0x02921021, 0xa0400000)
+    check_storage_words(targets, 'MAIN', 'D_80116164', 0, 0x8011615c)
+    check_storage_words(targets, 'MAIN', 'D_8010DE68', 4, 0x80012aac)
+    if (not targets['MAIN', 'D_8011615C'].startswith(b'%s%s\0')
+            or not targets['MAIN', 'D_80116378'].startswith(b's\0')
+            or not targets['MAIN', 'D_80116140'].startswith(b'\0')
+            or targets['MAIN', 'D_80012AAC'].find(b'\0') != 11):
+        raise ValueError('Unexpected item message format or length')
+    yield 0x80121718, 11 + 1 + 1, ('MAIN', name, 0x88, 'SfData_80121718')
+
+
 def request_storage(targets):
     """Resident queues and parallel arrays, using the retail element counts."""
     def check(name, offset, *words):
@@ -560,7 +580,7 @@ def add_storage(units, targets, folder, gp, sdk):
     result, copy = cd_result(units, targets)
     header, transfer = xa_header(units, targets)
     spans = {(camera, 4): witness, (result, 8): copy, (header, 64): transfer}
-    for evidence in (player_storage, sprite_storage, display_storage, request_storage):
+    for evidence in (player_storage, sprite_storage, display_storage, request_storage, message_storage):
         for addr, size, proof in evidence(targets):
             spans[addr, size] = proof
     sdk_bindings = {}
