@@ -1488,7 +1488,7 @@ uint16_t TextAddMarker(uint16_t marker, char *str, int32_t ticks, void *sprites)
         }
     }
     if (x >= 5) {
-        sf_ui_assert(1, 0, SfTextSourceFile, 2087);
+        sf_ui_assert(1, 0, SfTextSourceFile, SF_TEXT_ADD_MARKER_LINE);
     }
     x = 0;
     id = sub_8008507C(0, str, ticks, sprites, &x, &y);

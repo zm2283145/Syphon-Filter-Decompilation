@@ -946,7 +946,7 @@ void SysExeTickQueueTimer(void * callback, int32_t ticks, int32_t data)
         }
     }
     if (i >= 16)
-        EGSDebugAssert(1, 0, SfSystemSourceFile, 1967);
+        EGSDebugAssert(1, 0, SfSystemSourceFile, SF_SYSTEM_TICK_QUEUE_TIMER_LINE);
     tick->callback = (uint32_t)(uintptr_t)callback;
     tick->ticks = ticks;
     tick->data = data;

@@ -986,9 +986,9 @@ void *EGSDisplayPacketAreaMalloc(int32_t size)
     size = (size + 8) & ~7;
     half = size >> 1;
     if (gPacketAreaSize < half)
-        EGSDebugAssert(1, 0, SfEgsdispSourceFile, 2107);
+        EGSDebugAssert(1, 0, SfEgsdispSourceFile, SF_EGSDISP_PACKET_AREA_SIZE_LINE);
     if (gPacketAreaMallocSize != 0)
-        EGSDebugAssert(1, 0, SfEgsdispSourceFile, 2108);
+        EGSDebugAssert(1, 0, SfEgsdispSourceFile, SF_EGSDISP_PACKET_AREA_FULL_LINE);
     gPacketAreaMallocSize = half;
     gPacketAreaSize -= half;
     gPacketAreaSafeSize -= half;

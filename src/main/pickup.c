@@ -2421,7 +2421,7 @@ void DoorLiftMoveUpdate(uint8_t *object, int32_t event)
                                     &reached);
         }
         if (pathResult != 1) {
-            assertPath(1, 0, sourceFile, 2361);
+            assertPath(1, 0, sourceFile, SF_PICKUP_DOOR_LIFT_MOVE_LINE);
         }
         if (reached == 0) {
             post(10, 4, SF_LIFT->id, SF_LIFT->id, 0, 0, 0, 0);
