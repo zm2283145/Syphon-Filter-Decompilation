@@ -170,6 +170,25 @@ def test_spu_queue_requires_both_halfword_indices():
     assert joint.spu_queue_index(text, 0xa0)
 
 
+def test_texture_rows_require_adjacent_storage_and_complete_name_tables():
+    table = bytearray(60)
+    targets = {('MAIN', 'gMultiTextures'): table}
+    end = 0x8011aad0
+    for row, count in [(0, 6), (1, 16), (2, 12), (4, 8), (3, 16)]:
+        names = 0x8010c228 - row * 64
+        end -= 44 * count
+        struct.pack_into('<III', table, row * 12, count, names, end)
+        targets['MAIN', f'D_{names:08X}'] = bytes(count * 4)
+    assert sum(size for _, size, _ in joint.texture_rows(targets)) == 58 * 44
+    table[8] += 4
+    with pytest.raises(ValueError, match='multi-texture'):
+        list(joint.texture_rows(targets))
+    table[8] -= 4
+    targets['MAIN', 'D_8010C228'] = bytes(20)
+    with pytest.raises(ValueError, match='multi-texture'):
+        list(joint.texture_rows(targets))
+
+
 def test_joystick_copy_does_not_claim_intermediate_configurations():
     base = 0x80128e90
     u = unit('JoystickCopyConfig0To7', 0x800349f8, mJoyBtnInfo=base)

@@ -268,6 +268,57 @@ def joystick_rows(unit, raw, relocations):
         yield addr, 384, (unit.bank, unit.name, 8, name)
 
 
+def sprite_storage(targets):
+    """INIT passes five 12-byte descriptors to the resident texture loader."""
+    def check(name, offset, *words):
+        bank = 'INIT' if name == 'InitLoadHogTextures' else 'MAIN'
+        if struct.unpack_from(f'<{len(words)}I', targets[bank, name], offset) != words:
+            raise ValueError('Unexpected sprite storage witness: ' + name)
+
+    check('InitLoadHogTextures', 0xf4, 0x3c068011, 0x24c6c240, 0x0c00e78e, 0x24050005)
+    check('SetupMultiTextures', 0x48, 0x02e09821, 0x86750000)
+    check('SetupMultiTextures', 0x78, 0x90a20000, 0, 0x1040000f, 0, 0x8e460008, 0x03c02021,
+          0x0c00e5c6, 0x00d13021)
+    check('SetupMultiTextures', 0xc0, 0x26100001, 0x0215102a, 0x1440ffe6, 0x2631002c, 0x2673000c)
+    check('SetupMultiTextures', 0xe4, 0x0262102a, 0x1440ffd8)
+    check('SpriteInitTextureRam', 8, 0x00c08821, 0xafbf0018, 0x0c037f59)
+    check('SpriteInitTextureRam', 0x30, 0x0c037749, 0x02202021)
+    check('EGSTextureCreate', 0x44, 0xae000028)
+    check('SpriteCreateFootFx', 0x10, 0x3c108012, 0x2610aad0)
+    check('SpriteCreateFootFx', 0x20, 0x0c00e5c6, 0x02003021)
+    check('SpriteCreateFootFx', 0x30, 0x0c00e5c6, 0x2606002c)
+    # Entry zero is deliberately reserved: an empty name skips creation,
+    # and the getter returns NULL for index zero. The next array begins
+    # exactly six strides after the base used by both descriptor and getter.
+    check('BulletTextureGet', 0x24, 0x10600009, 0x00031040, 0x00431021, 0x00021080,
+          0x00431023, 0x00021080, 0x3c038012, 0x2463a9c8)
+    check('BulletTextureGet', 0x4c, 0x00001021)
+    check('D_8010C228', 0, 0x80115ee0)
+    if targets['MAIN', 'D_80115EE0'][0]:
+        raise ValueError('Expected empty sprite sentinel')
+    yield from texture_rows(targets)
+    yield 0x8011aad0, 88, ('MAIN', 'SpriteCreateFootFx', 0x34, 'sf_footfx_textures')
+    # Temporary sprite slots and their lengths are cleared in parallel.
+    check('SpriteInitTemporary', 0, 0x00002821, 0x2406ffff, 0x3c048012, 0x2484b260,
+          0x00001821, 0x3c018012, 0x00230821, 0xac20ab50, 0xac860000, 0x24840004,
+          0x24a50001, 0x28a2002a, 0x1440fff8, 0x2463002c)
+    yield 0x8011ab50 - 40, 42 * 44, ('MAIN', 'SpriteInitTemporary', 0x1c, 'sf_sprite_temporary')
+    yield 0x8011b260, 42 * 4, ('MAIN', 'SpriteInitTemporary', 0x20, 'sf_sprite_temporary_lengths')
+
+
+def texture_rows(targets):
+    table = targets['MAIN', 'gMultiTextures']
+    end = 0x8011aad0
+    for row in (0, 1, 2, 4, 3):
+        count, names, addr = struct.unpack_from('<III', table, row * 12)
+        if (count != (6, 16, 12, 16, 8)[row] or addr + 44 * count != end
+                or (row == 0 and names != 0x8010c228)
+                or len(targets['MAIN', f'D_{names:08X}']) != count * 4):
+            raise ValueError('Unexpected multi-texture layout')
+        yield addr, count * 44, ('MAIN', 'SetupMultiTextures', 0x94, f'gMultiTextures[{row}]')
+        end = addr
+
+
 def player_storage(targets):
     """INIT fills resident buffers; no INIT text is imported into MAIN."""
     def check(bank, name, offset, *expected):
@@ -407,6 +458,8 @@ def add_storage(units, targets, folder, gp, sdk):
     header, transfer = xa_header(units, targets)
     spans = {(camera, 4): witness, (result, 8): copy, (header, 64): transfer}
     for addr, size, proof in player_storage(targets):
+        spans[addr, size] = proof
+    for addr, size, proof in sprite_storage(targets):
         spans[addr, size] = proof
     sdk_bindings = {}
     for name, addr, size, proof in sdk:
