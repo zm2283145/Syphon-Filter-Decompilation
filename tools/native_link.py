@@ -385,6 +385,25 @@ def display_storage(targets):
     check('InitStreaming', 0x13c, 0x26940020, 0x2a820040, 0x1440ffc0, 0x26d60020)
     yield 0x80127ca8, 64, ('INIT', 'InitStreaming', 0x50, 'gTexturePageMap')
 
+    # The render counter wraps before the indexed word store.
+    check('D_80116584', 0, 0)
+    name = 'EGSDeviceRender'
+    check(name, 4, 0x8f83091c, 0x27bdffe8, 0xafbf0014, 0xafb00010, 0x24420001,
+          0xaf820914, 0x8f820918, 0x24630001, 0xaf83091c, 0x24420001, 0xaf820918,
+          0x24020064, 0x14620002, 0, 0xaf80091c, 0x8f82091c, 0x8f830c34, 0x00021080,
+          0x3c018012, 0x00220821, 0xac23269c)
+    yield 0x8012269c, 100 * 4, ('MAIN', name, 0x54, 'gFrameTicks')
+
+    # Each gamma OT has two caller-initialized words and three set by GsClearOt.
+    name = 'EGSDisplayInit'
+    check(name, 0x7c, 0x00009021, 0x24130002, 0x3c118013, 0x2631cd10, 0x00008021,
+          0x3c018013, 0x00300821, 0xac33cd10, 0x0c037905, 0x24040010, 0x00002021,
+          0x00002821, 0x3c018013, 0x00300821, 0xac22cd14, 0x0c03a711, 0x02203021,
+          0x26310014, 0x26520001, 0x2a420002, 0x1440fff0, 0x26100014)
+    check('GsClearOt', 0x10, 0xacc40008, 0x8cc40000, 0x8cc20004, 0x24030004,
+          0xacc5000c, 0x8cc50000, 0x00831804, 0x00431021, 0x2442fffc, 0xacc20010)
+    yield 0x8012cd10, 2 * 20, ('MAIN', name, 0x98, 'SfDisplayGammaOts')
+
     name = 'TextInitialize'
     check(name, 0x17c, 0x3c048012, 0x2484f5f8, 0x0c021235, 0x24050078)
     check('TextSpriteInitialize', 8, 0x00809021, 0xafb1001c, 0x24b1ffff)

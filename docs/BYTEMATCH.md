@@ -1063,6 +1063,11 @@ The initial empty texture list and zero counter witness only the first
 animated slot's coordinates. TITLE creates four sprites at 44-byte
 intervals; the constructor supplies the first word of each.
 
+`EGSDeviceRender` wraps the initially zero frame index at 100 before
+storing each four-byte tick. `EGSDisplayInit` initializes two gamma
+ordering tables at 20-byte intervals. It writes the first two words
+of each table and `GsClearOt` writes the remaining three.
+
 `GameCameraShakeStart` uses the caller's non-null slot or searches a
 resident pool with a 68-byte stride. It reads a word at offset 64.
 SUBWAY and SUBWAY3 each supply one fixed slot, and CAVE supplies two
