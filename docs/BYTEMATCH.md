@@ -925,16 +925,21 @@ ELF per module and compares the linked bytes with authenticated retail. These
 are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
-At b10752dd, a link from a clean baseline matched all 19 final ELFs and the
-separate INIT call probe with retail, with no losses from earlier links:
+After the third link batch (the 2026-12-16 report refresh), a clean
+`python3 tools/native_link.py` run matched all 19 final ELFs and the
+separate INIT call probe with retail, with no providers lost from the
+earlier link:
 
 | Scope | Functions | Code bytes | Initialized data bytes |
 |---|---|---|---|
-| MAIN | 1,840 | 475,240 | 78,980 |
+| MAIN | 1,882 | 501,856 | 79,872 |
 | Overlays | 153 | 28,616 | 44,596 |
-| Total | 1,993 | 503,856 | 123,576 |
+| Total | 2,035 | 530,472 | 124,468 |
 
-MAIN data includes 848 bytes of local switch tables. The counts exclude
+These counts need the private PsyQ libraries, so CI does not reproduce
+them and no CI artifact carries them.
+
+MAIN data includes local switch tables. The counts exclude
 unowned storage, address-only imports, unresolved reference chains,
 multi-section providers, unbacked literals and 36 bytes of assembler fill on
 three arrays. A data reference into displaced storage must have a linked
