@@ -224,6 +224,23 @@ def test_pause_replay_witness_requires_a_zero_start_and_only_proves_one_byte():
         next(joint.indexed_fields(targets))
 
 
+def test_hip_motion_stores_leave_every_fourth_byte_unclaimed():
+    raw = bytearray(0x214)
+    struct.pack_into('<4I', raw, 0x15c, 0x00008021, 0x3c039249, 0x34632493, 0x26140001)
+    struct.pack_into('<I', raw, 0x190, 0x00109880)
+    for offset, store in ((0x19c, 0xa0229408), (0x1d0, 0xa0229409), (0x1fc, 0xa023940a)):
+        struct.pack_into('<3I', raw, offset, 0x3c018012, 0x00330821, store)
+    struct.pack_into('<3I', raw, 0x208, 0x02808021, 0x2a02000e, 0x1440ffd4)
+    targets = {('MAIN', 'CASGetHipMotion'): raw}
+    spans = list(joint.hip_motion_storage(targets))
+    assert len(spans) == 14
+    assert spans[0][:2] == (0x80119408, 3)
+    assert spans[-1][:2] == (0x8011943c, 3)
+    raw[0x204] += 1
+    with pytest.raises(ValueError, match='CASGetHipMotion'):
+        list(joint.hip_motion_storage(targets))
+
+
 def test_polygon_clear_must_cover_the_last_record_seen_by_removal():
     init = bytearray(struct.pack('<8I', 59 * 56 | 0x24020000, 0x3c018013, 0x00220821,
                                  0xac20e150, 0x2442ffc8, 0x0441fffb, 0, 0xaf80086c))

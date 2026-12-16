@@ -446,6 +446,18 @@ def indexed_fields(targets):
         yield 0x8012d6a4 + i * 244, 4, ('MAIN', name, 0x20, 'SfData_8012D698')
 
 
+def hip_motion_storage(targets):
+    name = 'CASGetHipMotion'
+    check_storage_words(targets, 'MAIN', name, 0x15c, 0x00008021, 0x3c039249, 0x34632493, 0x26140001)
+    check_storage_words(targets, 'MAIN', name, 0x190, 0x00109880)
+    check_storage_words(targets, 'MAIN', name, 0x19c, 0x3c018012, 0x00330821, 0xa0229408)
+    check_storage_words(targets, 'MAIN', name, 0x1d0, 0x3c018012, 0x00330821, 0xa0229409)
+    check_storage_words(targets, 'MAIN', name, 0x1fc, 0x3c018012, 0x00330821, 0xa023940a,
+                        0x02808021, 0x2a02000e, 0x1440ffd4)
+    for i in range(14):
+        yield 0x80119408 + i * 4, 3, ('MAIN', name, 0x1a4, 'SfCasHipTable')
+
+
 def collision_parameters(targets):
     # The solver receives s0 as output and preserves it. After the call
     # the caller loads params[0] through s0 and params[1] by relocation.
@@ -721,7 +733,8 @@ def add_storage(units, targets, folder, gp, sdk):
     header, transfer = xa_header(units, targets)
     spans = {(camera, 4): witness, (result, 8): copy, (header, 64): transfer}
     for evidence in (player_storage, sprite_storage, display_storage, request_storage, message_storage,
-                     polygon_storage, file_animation_storage, indexed_fields, collision_parameters):
+                     polygon_storage, file_animation_storage, indexed_fields, hip_motion_storage,
+                     collision_parameters):
         for addr, size, proof in evidence(targets):
             spans[addr, size] = proof
     sdk_bindings = {}
@@ -1258,6 +1271,12 @@ def inspect(unit, output):
                     addend = 0
                 if (unit.name == 'SoundSeqCallback' and symbol['name'] == 'SfByte_80116868'
                         and kind == 6 and midi_index(content, offset, addend)):
+                    addend = 0
+                if (unit.name == 'CASGetHipMotion' and symbol['name'] == 'SfCasHipTable'
+                        and kind == 6 and offset == 0x224 and addend == -4
+                        and content[0x21c:0x230] == struct.pack(
+                            '<5I', 0x00151880, 0x3c020000, 0x2442fffc, 0x08000098, 0x00621021)):
+                    # Return base + 4 * (frame - 1); no load from base - 4.
                     addend = 0
                 if (unit.name == 'AnimateProcess' and symbol['name'] == 'SfAnimateSlots'
                         and kind == 6 and offset == 0x354 and addend == 7 * 96 + 12

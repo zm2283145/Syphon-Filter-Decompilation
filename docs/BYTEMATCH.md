@@ -968,6 +968,12 @@ zero. Only that first byte is counted as storage; the sequence count varies
 by MIDI descriptor. Both letterbox loops read three rectangle pointers, 244
 bytes apart. Those reads establish three words, not the intervening fields.
 
+`CASGetHipMotion` writes three bytes at each of fourteen four-byte strides.
+The joint link leaves the fourth byte of every entry unclaimed. The compiler
+subtracts four from the table address before adding the scaled frame number
+in the jump delay slot. This computes a return pointer, not a read before
+the table.
+
 For a relocated base the linker follows straight-line integer instructions
 to actual loads and stores. Only the accessed fields count as storage. The
 scan stops at a control transfer, unknown instruction or base overwrite.
