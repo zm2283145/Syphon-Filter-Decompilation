@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.13_MAIN",
  "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
- "verified_us_commit": "67389cc8704a9bced0b2e8167a00e10d3f19cf96",
+ "verified_us_commit": "d21c2a194444d8eaf34381b6f35cd0b19eb196ae",
  "functions": [
   {
    "name": "ReverbOn",
@@ -25050,6 +25050,442 @@
     "manifest": "regional/proofs/SCES_019.13_MAIN/round25-000.json",
     "sha256": "fe595c913871ba8bfc965aa18a2e94207d6041f467bbe822dff9e52bc8efbb72"
    }
+  },
+  {
+   "name": "EGSDisplayHMDCache",
+   "address": "0x800cc144",
+   "us_address": "0x800CBA34",
+   "size": 420,
+   "target_sha256": "6da946c7751928984cf69eb4f4f2a6cec542049349c718b62ef1f8cdf13962e9",
+   "source_path": "src/main/egsdisp.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round26-000.json",
+    "sha256": "85f46374abbd51d071f34748a75a3328460af0643b77d1f5ea6b88f5bfb0d556"
+   },
+   "compiler": "gcc-2.7.2-psx"
+  },
+  {
+   "name": "NPCActivate",
+   "address": "0x80066310",
+   "us_address": "0x800659B8",
+   "size": 1512,
+   "target_sha256": "1e2f791858c6dd8078fdc1b1f16ebd537997ff73328f0be76818bd45154933d7",
+   "source_path": "src/main/npc.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round26-000.json",
+    "sha256": "82716418480d8d4741abd896b2fd0b483a6c18e26d197336e38d05981907412b"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gNPCLevelAlertFlag,gLevelSpecificNpcID,gLevelSpecificNpcID2,gPlayerOffset"
+   ]
+  },
+  {
+   "name": "NPCDeactivate",
+   "address": "0x800668f8",
+   "us_address": "0x80065FA0",
+   "size": 1032,
+   "target_sha256": "2c0c92a1f37229be85c66fd1bdcc01d88929ae7913011ee8cb3756f804cc20be",
+   "source_path": "src/main/npc.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round26-000.json",
+    "sha256": "f4f678159b0a1e9e895e86fe6fbdaec7f5e387255aff98703c29b2449800f29f"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo,generatorInfo,gExeTick,gameObjectsModelInfo,gObjPlayer"
+   ],
+   "forced_match": [
+    "shaping_local"
+   ]
+  },
+  {
+   "name": "NPCRestore",
+   "address": "0x80066d00",
+   "us_address": "0x800663A8",
+   "size": 960,
+   "target_sha256": "aabb7dd14c590a7d4f4cecc1fe6a6a16392cd6a4303ca8e4678ddc453de4625c",
+   "source_path": "src/main/npc.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round26-000.json",
+    "sha256": "901c88afb773baa67c1d392e8305b498e0de73edfbac397f2288b7eab42b068b"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-la",
+    "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gObjPlayer,gExeTick,generatorInfo,gSysInfo"
+   ]
+  },
+  {
+   "name": "NPCAllocSlot",
+   "address": "0x800670c0",
+   "us_address": "0x80066768",
+   "size": 196,
+   "target_sha256": "390d96961def6f8f57de8dfedba1aa2d8e07d345b180007f09f61836665ea275",
+   "source_path": "src/main/npc.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round26-000.json",
+    "sha256": "0dd73e7cdbd749d53291d4dedbb6525b3994e63729e61347b992f90dc1351fab"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo,npcList"
+   ]
+  },
+  {
+   "name": "NPCFreeSlot",
+   "address": "0x80067184",
+   "us_address": "0x8006682C",
+   "size": 28,
+   "target_sha256": "5ea14b22be853f8171011830b1036a3e501ebc60261511884ed6b6f8dbba12be",
+   "source_path": "src/main/npc.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round26-000.json",
+    "sha256": "59fbb87d464a2b37f44cad2829dbaa428332d9b018c41868f3c69a19ae6094dd"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=npcList"
+   ]
+  },
+  {
+   "name": "sub_80066848",
+   "address": "0x800671a0",
+   "us_address": "0x80066848",
+   "size": 236,
+   "target_sha256": "c2f2a432e36c029077d319ed454f40168e43ae8994a4346936f4de66df51eba1",
+   "source_path": "src/main/npc.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round26-000.json",
+    "sha256": "3840d9d816983ba1da26519816ba582d396d4862bb1cbc66663447abab6a9c46"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+   ]
+  },
+  {
+   "name": "NPCActivateGobj",
+   "address": "0x8006728c",
+   "us_address": "0x80066934",
+   "size": 128,
+   "target_sha256": "33a45dc968104bac51f148803cca014ef6a136fb817acb819feb6b9dcb52f005",
+   "source_path": "src/main/npc.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round26-000.json",
+    "sha256": "f44e7b33d74aab4a5ea1517a3b20e3d905257c91ad5437f3fb82262dd4d6eef3"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo,gCamera"
+   ]
+  },
+  {
+   "name": "EGSHogOpenDirectoryOnly",
+   "address": "0x800e04bc",
+   "us_address": "0x800DF99C",
+   "size": 328,
+   "target_sha256": "e0a3266307194c2eb73d803a82851fbaf9fcb9c59d04fdd97a320c2a8c301d57",
+   "source_path": "src/main/egshog.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round27-000.json",
+    "sha256": "5e79bc501d2730b60e1c3159efd0803e1d31a33e981367b3d34698d8dae28baa"
+   },
+   "compiler": "gcc-2.7.2-psx"
+  },
+  {
+   "name": "EGSFileReadHogDirectory",
+   "address": "0x800e0cc0",
+   "us_address": "0x800E01A0",
+   "size": 128,
+   "target_sha256": "60d5a702773ff0d45b9c1ff1e5d755448a8f1098629776b160aa26100c79ee3e",
+   "source_path": "src/main/egshog.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round27-000.json",
+    "sha256": "42f0956887edf5ca7020af744f499f71115371c92accf5e7a3fdfad4f9fe6d38"
+   },
+   "compiler": "gcc-2.7.2-psx"
+  },
+  {
+   "name": "LevelSetupLights",
+   "address": "0x80017c08",
+   "us_address": "0x80017390",
+   "size": 92,
+   "target_sha256": "ece3c2abbcdbc2dbdfd357e9d0f382ba72251304575446340f27ffebe511dbfa",
+   "source_path": "src/main/level.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round27-000.json",
+    "sha256": "7f866643bbddbaf28345ea6dceb13cc416cab7fd45926156736e9833c4e57a54"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": []
+  },
+  {
+   "name": "LevelPlaySOLMovie",
+   "address": "0x80017c64",
+   "us_address": "0x800173EC",
+   "size": 112,
+   "target_sha256": "bfe8cd7b72d653edc5884ba80e757bddf437e47c43613220b0aa2e824ccb49af",
+   "source_path": "src/main/level.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round27-000.json",
+    "sha256": "74dd8e169fb0da174a8bf79acc3692e62942436c33c7ea9eae806d4a35edd9a6"
+   },
+   "compiler": "gcc-2.7.2-psx"
+  },
+  {
+   "name": "ObjectBigExplosionFX",
+   "address": "0x8002b22c",
+   "us_address": "0x8002A9A8",
+   "size": 268,
+   "target_sha256": "de88463ad824d660622922254e3866678ef8a320da9a61d5669392cee3f5abb2",
+   "source_path": "src/main/object.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round27-000.json",
+    "sha256": "7f71cbcf0a7a800cfccaf5327592da2d541e06acd64d24e831248aea41a7c941"
+   },
+   "compiler": "gcc-2.7.2-psx"
+  },
+  {
+   "name": "EGSAnimGetTransformedZ",
+   "address": "0x800d9bec",
+   "us_address": "0x800D90CC",
+   "size": 68,
+   "target_sha256": "104a8479c328893446f360e25b2397d79e29c4da1ee2a981a510c0689e315223",
+   "source_path": "src/main/egsanim.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round27-000.json",
+    "sha256": "7bf99f368ffcd7cfee9ca751bbc0629e03003a3dd0e1e16a669cad2826e445aa"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "EGSAnimHMDCreate",
+   "address": "0x800d9c30",
+   "us_address": "0x800D9110",
+   "size": 372,
+   "target_sha256": "ba7ee0eb5aa9bc676d7ce55c1aaec558fae9774ee2fce7060e2778af65eaca34",
+   "source_path": "src/main/egsanim.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round27-000.json",
+    "sha256": "2d0f2dca875232f96e6b6388291cda8dabd63575393f6ac0be4defc83a1b5252"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": []
+  },
+  {
+   "name": "sub_8006C12C",
+   "address": "0x8006ca8c",
+   "us_address": "0x8006C12C",
+   "size": 84,
+   "target_sha256": "fbea2f769c4cf854c059be28c7a2091bd25d9bb0c52f29a3bd2fb860fbf71fe7",
+   "source_path": "src/main/sound.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round27-000.json",
+    "sha256": "f809706ea69e94da39127312224593bff6500f29372c1c4ae448c8372e463b31"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "NPCThrowGrenade",
+   "address": "0x8005c4cc",
+   "us_address": "0x8005BB74",
+   "size": 832,
+   "target_sha256": "0b3cc0ac7f88ec93107dbb5d49fd393954ed702b6e4437816663922763979413",
+   "source_path": "src/main/npc.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round28-000.json",
+    "sha256": "963ad47ead7905846d7048416db9584a934822848314399fe7341f150ae064db"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo,gPlayerOffset,gCurrentWeapon,SfNpcGrenadeGobjs,grenadePos,pcPos,SfNpcViewOrigin,gExeTick,gWeaponInfo"
+   ]
+  },
+  {
+   "name": "NPCRollTowardPath",
+   "address": "0x8005c80c",
+   "us_address": "0x8005BEB4",
+   "size": 488,
+   "target_sha256": "6baca5d343f6eb6e677da8a526058ae4708e40ed9a1580a143182eb5179a97a3",
+   "source_path": "src/main/npc.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round28-000.json",
+    "sha256": "9f868ad79e2de30cf755e60dc0f299cac25c4eaa3f98198be7ebdfbfa7b114a0"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "NPCRollAwayFromPath",
+   "address": "0x8005c9f4",
+   "us_address": "0x8005C09C",
+   "size": 528,
+   "target_sha256": "24d3da6248b6f563931bb079de01c8eabb582c130641d3f486e0975eea49b69d",
+   "source_path": "src/main/npc.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round28-000.json",
+    "sha256": "9887565a1791dbfeadd983d36a0517f8f9aa00204f07b4b760b7ab16b047b74d"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "NPCDoAction",
+   "address": "0x800610b4",
+   "us_address": "0x8006075C",
+   "size": 432,
+   "target_sha256": "156926079ef0593bc7f0956eb1dfa5ef9989774f1c566327649de085be201ffb",
+   "source_path": "src/main/npc.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round28-000.json",
+    "sha256": "5ef4c726fb7e81253026422f42ced6d556d3b9eb03af3ecd0cf8f840ca9c02e6"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+   ]
+  },
+  {
+   "name": "WeaponSpecialUse",
+   "address": "0x80045db0",
+   "us_address": "0x80045458",
+   "size": 108,
+   "target_sha256": "3fba15f0437ea4c4ba3e1fac9bbb445f6893d22ed4f6f8f9b894dc6fb8662ae3",
+   "source_path": "src/main/weapon.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round29-000.json",
+    "sha256": "3d8956f6a5bb25561efa8feae68a5a605ca79f1de674b6226505e398636543e6"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "WeaponIsFull",
+   "address": "0x80045e1c",
+   "us_address": "0x800454C4",
+   "size": 144,
+   "target_sha256": "ea87046f00da96573e53cd772c3b02ab9c9960ab6adbf538f768fd429ea7de9c",
+   "source_path": "src/main/weapon.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round29-000.json",
+    "sha256": "277496481ef326404e561542701efe108c89c3990c7ebf12a0a8a821800d57ea"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "GetGroupMember",
+   "address": "0x800c6428",
+   "us_address": "0x800C5D90",
+   "size": 92,
+   "target_sha256": "041d24b1d9ad54f4dafc33a7db3ec573c800dc0bb896307d94e8efa39a9d306c",
+   "source_path": "src/main/snddrv.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round29-000.json",
+    "sha256": "22735315df5f56d85e4c66b375994235c16a6fabe905cd59d7de0d9a46528b19"
+   },
+   "compiler": "gcc-2.7.2-psx"
+  },
+  {
+   "name": "sub_800C5DEC",
+   "address": "0x800c6484",
+   "us_address": "0x800C5DEC",
+   "size": 80,
+   "target_sha256": "097c0828ad2ffa606ab1c1e60b889403d6fd85031269c8da9b4e9dc66dee8906",
+   "source_path": "src/main/snddrv.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round29-000.json",
+    "sha256": "56e81e7cae2c691a7554553888b0d5d8ee2a86f3ed4e320276c42338799a8901"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=SfData_80121FE8"
+   ]
+  },
+  {
+   "name": "sub_800C5E3C",
+   "address": "0x800c64d4",
+   "us_address": "0x800C5E3C",
+   "size": 40,
+   "target_sha256": "063441a6f807dee1681642bda4306f182e9d8164fe80785defe9d1cabdd719a9",
+   "source_path": "src/main/snddrv.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round29-000.json",
+    "sha256": "5960ea300bca8841b1f581847f4e58687ae141b6886f31e409a402809c20b6a3"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=SfData_80121FE8"
+   ]
+  },
+  {
+   "name": "EGSDisplaySetFlashlightFrame",
+   "address": "0x800cce5c",
+   "us_address": "0x800CC74C",
+   "size": 8,
+   "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "source_path": "src/main/egsdisp.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round29-000.json",
+    "sha256": "14a108bfb5541e485a9b29cba5cff879130e94d683dccfe1b5de75ba4f241c63"
+   },
+   "compiler": "gcc-2.7.2-cdk"
+  },
+  {
+   "name": "EGSDisplaySetFlashlightParameters",
+   "address": "0x800cce64",
+   "us_address": "0x800CC754",
+   "size": 60,
+   "target_sha256": "cc6f3afd974ce09065190e617eb13b6f4a4360b34eb6df7ff800ed3ae6bcb7b0",
+   "source_path": "src/main/egsdisp.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round29-000.json",
+    "sha256": "d05e406a1b35e229984fba7bb4031d132ca9c93d85c5c6af239c90ad4dadd971"
+   },
+   "compiler": "gcc-2.7.2-cdk"
   }
  ],
  "external_functions": [
@@ -26876,6 +27312,16 @@
   {
    "name": "SfSysStateApply",
    "address": "0x800166f8"
+  },
+  {
+   "name": "sub_800C1B54",
+   "address": "0x800c21ec",
+   "identity_evidence": "Exact existing verified root alias, not new function credit: PauseAllLoops"
+  },
+  {
+   "name": "sub_80062220",
+   "address": "0x80062b78",
+   "identity_evidence": "Exact existing verified root alias, not new function credit: NPCAimAll"
   }
  ],
  "global_symbols": [
@@ -31905,10 +32351,77 @@
    "access_width": 2,
    "identity_evidence": "Authored name; NPC state cleared by NPCInit (retail 0x80056588)",
    "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+  },
+  {
+   "name": "SfEgsdispSourceFile",
+   "address": "0x80014124",
+   "size": 12,
+   "identity_evidence": "AUTHORED minimum 12-byte s/egsdisp.c filename view; independently unique complete NUL-terminated bytes in both pinned originals; two named HI16/LO16 zero-addend pairs in US/Italian C objects. No original declaration, allocation or Data matching claim.",
+   "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+  },
+  {
+   "name": "SfEgsHogSourceName",
+   "address": "0x80014240",
+   "size": 12,
+   "status": "AUTHORED name: \"s/egshog.c\" assert filename view used by EGSHogOpenDirectoryOnly; bytes are owned by the EGSHogOpen_Common rodata entry, not a second allocation. Authored access view only; no original declaration, allocation or data matching claim.",
+   "identity_evidence": "AUTHORED minimum access view: independently unique entire initialized extent in both pinned originals; complete bracket, decoded operand roles and whole linked C required. No allocation/declaration or Data credit."
+  },
+  {
+   "name": "SfSOLMovieFormat",
+   "address": "0x80116a38",
+   "size": 8,
+   "access_width": 4,
+   "status": "AUTHORED name: no SIPHON.MAP symbol at the prototype counterpart. Access view only; no Data matching credit.",
+   "identity_evidence": "AUTHORED minimum access view: independently unique entire initialized extent in both pinned originals; complete bracket, decoded operand roles and whole linked C required. No allocation/declaration or Data credit."
+  },
+  {
+   "name": "gExploShakeVector",
+   "address": "0x8010c2d0",
+   "prototype": "0x801052FC",
+   "size": 16,
+   "access_width": 4,
+   "status": "SIPHON.MAP prototype name. Access view only; no Data matching credit.",
+   "identity_evidence": "AUTHORED minimum access view: independently unique entire initialized extent in both pinned originals; complete bracket, decoded operand roles and whole linked C required. No allocation/declaration or Data credit."
+  },
+  {
+   "name": "SfHmdDefaultBoxMin",
+   "address": "0x8010eea8",
+   "size": 16,
+   "identity_evidence": "AUTHORED minimum access view: independently unique entire initialized extent in both pinned originals; complete bracket, decoded operand roles and whole linked C required. No allocation/declaration or Data credit.",
+   "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+  },
+  {
+   "name": "SfHmdDefaultBoxMax",
+   "address": "0x8010eeb8",
+   "size": 16,
+   "identity_evidence": "AUTHORED minimum access view: independently unique entire initialized extent in both pinned originals; complete bracket, decoded operand roles and whole linked C required. No allocation/declaration or Data credit.",
+   "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+  },
+  {
+   "name": "SfByte_80121FEA",
+   "address": "0x80122cd2",
+   "size": 1,
+   "access_width": 1,
+   "identity_evidence": "AUTHORED one-byte access alias: retained SoundSeqCallback named SfData_80121FE8+2 at two independently authenticated object/original sites; complete52-byte-stride getter/writer C required. No original allocation/declaration or Data credit.",
+   "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+  },
+  {
+   "name": "gFlashlightShift",
+   "address": "0x800d3f0c",
+   "size": 4,
+   "identity_evidence": "AUTHORED four-byte access view at independently verified offset in the entire unique84-byte display interval: all seven slots, complete original neighbors, retained SortDamage left anchor and three named gFlashIntensity/gAmbientLight object sites authenticated. No original allocation/declaration, neighbor code, assembly or Data credit.",
+   "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
+  },
+  {
+   "name": "gFlashlightIntensity",
+   "address": "0x800d3f10",
+   "size": 4,
+   "identity_evidence": "AUTHORED four-byte access view at independently verified offset in the entire unique84-byte display interval: all seven slots, complete original neighbors, retained SortDamage left anchor and three named gFlashIntensity/gAmbientLight object sites authenticated. No original allocation/declaration, neighbor code, assembly or Data credit.",
+   "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
   }
  ],
- "verified_functions": 1424,
- "verified_bytes": 479160,
+ "verified_functions": 1451,
+ "verified_bytes": 487936,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -32250,6 +32763,58 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round25-000.json",
      "sha256": "c51b41cd4ff2679c8dedd49feb5ef67eea046b909f3fa12b24bbef037dd8b8f2"
+    }
+   ]
+  },
+  {
+   "round": "round26",
+   "published_us_pin": "d21c2a194444d8eaf34381b6f35cd0b19eb196ae",
+   "functions": 8,
+   "regional_verification_bytes": 4512,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round26-000.json",
+     "sha256": "c15d319d6a235e46765e60db628c050d9e3f2f553c549d079be66f237308b414"
+    }
+   ]
+  },
+  {
+   "round": "round27",
+   "published_us_pin": "d21c2a194444d8eaf34381b6f35cd0b19eb196ae",
+   "functions": 8,
+   "regional_verification_bytes": 1452,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round27-000.json",
+     "sha256": "00d91aa471409aa8b71455e03d238778df453e09ec673a0405c862b56baac6c6"
+    }
+   ]
+  },
+  {
+   "round": "round28",
+   "published_us_pin": "d21c2a194444d8eaf34381b6f35cd0b19eb196ae",
+   "functions": 4,
+   "regional_verification_bytes": 2280,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round28-000.json",
+     "sha256": "464fdb89c4492c0511870ba7ad3c6faef96f8c4344ad4a8c3729b0cea3801035"
+    }
+   ]
+  },
+  {
+   "round": "round29",
+   "published_us_pin": "d21c2a194444d8eaf34381b6f35cd0b19eb196ae",
+   "functions": 7,
+   "regional_verification_bytes": 532,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round29-000.json",
+     "sha256": "b2864d85c3b517bc823cac025b0b20161187a34b34b5533370b87c0585362905"
     }
    ]
   }

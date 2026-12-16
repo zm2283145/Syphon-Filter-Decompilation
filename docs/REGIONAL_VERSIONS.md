@@ -183,6 +183,42 @@ unmapped. MAIN's 818,624-byte denominator and every other release's credit
 remain unchanged. Full ENTER equivalence, global bank residency, SDK/file
 providers and the remaining bank bytes are not claimed.
 
+The following Italian-only HMD/NPC increment adds eight counterparts and
+4,512 verification bytes, with no new unique C or Data. The complete HMD
+root uses the published Italian assertion lines 2495/2528 instead of US
+2485/2518; these two semantic constants are checked explicitly, not hidden
+by normalization. Its unique complete filename and named object references
+are authenticated before qualifying the seven dependent NPC roots.
+`NPCDeactivate` retains its existing `shaping_local` forced-C classification.
+No instruction-emitting ASM, allocation or other-release credit is added.
+
+Eight further Italian HOG, SOL, explosion, HMD-animation and sound
+counterparts add 1,452 verification bytes, zero unique C/Data. Five complete
+initialized minimum views are independently unique in both originals; the
+sound alias resolves to the already-verified `PauseAllLoops` root. Complete
+brackets, indexed operand checks and fresh whole-C pairs remain required.
+The grenade/roll trio, `NPCDoAction` and operand-only proposals remain
+uncredited; their partial dependency evidence is not a match.
+
+The subsequent coordinate-field increment qualifies those four previously
+held grenade/roll/action roots, 2,280 verification bytes and zero unique
+C/Data. Independently authenticated retained objects name each coordinate
+field; the original grenade-position base, three stores and derived load
+are traced in both releases. Fresh candidate objects confirm every named
+HI16/LO16 addend before complete C links and original brackets pass.
+These are only minimum three-coordinate views, not allocation claims.
+
+Seven Italian weapon, sound-group and flashlight counterparts add 532
+verification bytes, zero unique C/Data. Retained named objects establish
+weapon fields and the sound byte alias at the existing group's base plus
+two. Flashlight placement requires all seven slots of the complete unique
+84-byte display interval, its original neighbors and three independently
+retained named accesses, not just the two words' byte signature. Complete
+brackets, indexed roles and two fresh whole-C links qualify each root.
+The display neighbors and interval receive no additional C, ASM or Data
+credit. Both sprite roots remain uncredited because the proposed color
+object lacks an independent identity.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original

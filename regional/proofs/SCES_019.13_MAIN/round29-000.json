@@ -1,0 +1,4902 @@
+{
+ "schema_version": 1,
+ "version": "SCES_019.13_MAIN",
+ "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+ "published_us_pin": "d21c2a194444d8eaf34381b6f35cd0b19eb196ae",
+ "functions": [
+  {
+   "name": "WeaponSpecialUse",
+   "proof": {
+    "name": "WeaponSpecialUse",
+    "address": "0x80045db0",
+    "us_address": "0x80045458",
+    "size": 108,
+    "target_sha256": "3fba15f0437ea4c4ba3e1fac9bbb445f6893d22ed4f6f8f9b894dc6fb8662ae3",
+    "source_path": "src/main/weapon.c",
+    "source_body_sha256": "a27bd76201e7d3c2a461a2a93a4b59675594b47bd5b0172e7ac072a2c67a1bb8",
+    "published_us_pin": "d21c2a194444d8eaf34381b6f35cd0b19eb196ae",
+    "normalized_sha256": "e11f82cd78de6495abc196e5456187f991df9fcd8d2beb34aad81949055302e3",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      52,
+      56,
+      60,
+      68,
+      72,
+      76,
+      84,
+      92,
+      96,
+      100
+     ],
+     "delay_slot_offsets": [
+      48,
+      64,
+      80,
+      88,
+      104
+     ],
+     "return_offsets": [
+      100
+     ],
+     "checked_reachable_end_exclusive": 108,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "original_anchors": [
+     {
+      "label": "previous",
+      "name": "WeaponRemove",
+      "address": "0x80045cfc",
+      "size": 180,
+      "target_sha256": "e1b9808f2c951eafb8d6489201b930beb2043fbdf1321a3c48c80881081ffc14",
+      "us_address": "0x800453A4",
+      "whole_linked_C_sha256": "c3301bc398c676746b9237c39a312a511bd1d381a78523ea678614983c8cd43a"
+     },
+     {
+      "label": "following",
+      "name": "WeaponAddAmmo",
+      "address": "0x80045eac",
+      "size": 344,
+      "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d",
+      "us_address": "0x80045554",
+      "whole_linked_C_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612"
+     }
+    ],
+    "unique_complete_anchored_window_count": 1,
+    "complete_anchored_window_sha256": "5152890c1afe2100be55269dfe930d3ea6bba251e1b7fa25e2afa3823b762025",
+    "reference_pairs": [
+     {
+      "offset": 16,
+      "kind": "absolute",
+      "source_address": "0x8012f0b0",
+      "target_address": "0x8012fd78",
+      "role": "minimum_address_view",
+      "symbols": [
+       "gWeaponState"
+      ]
+     },
+     {
+      "offset": 36,
+      "kind": "indexed_absolute",
+      "source_address": "0x8010c38d",
+      "target_address": "0x8010ceed",
+      "role": "typed_minimum_subfield_view",
+      "symbols": [
+       "gWeaponInfo"
+      ],
+      "named_subfield_view": {
+       "symbol": "gWeaponInfo",
+       "addend": 9,
+       "source_address": "0x8010c38d",
+       "target_address": "0x8010ceed",
+       "retained_named_field_witnesses": [
+        {
+         "name": "WeaponReload",
+         "symbol": "gWeaponInfo",
+         "addend": 9,
+         "hi": 44,
+         "lo": 52,
+         "operation": "LBU",
+         "US": {
+          "entry": "0x800463D0",
+          "base": "0x8010C384",
+          "effective": "0x8010c38d",
+          "target_sha256": "4a3de61b1976fdc012b886642d994431dccfe2db45cace0baba37538eeee68e0"
+         },
+         "I": {
+          "entry": "0x80046d28",
+          "base": "0x8010CEE4",
+          "effective": "0x8010ceed",
+          "target_sha256": "7a26da74f08b8e5cb429a291cc80373df9485daef32c4cd29bdd6afc0d46de82"
+         },
+         "object_sha256": "328c87c38012880172bbe14b3f0f6627ed3740effb710d79b3d2f6709f8d6d88",
+         "elf_sha256": "48c7911a5350b147b60439de3d8ae61ce534e9c5c6c7c2f3a0fe889092bcf845",
+         "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+        },
+        {
+         "name": "WeaponAddAmmo",
+         "symbol": "gWeaponInfo",
+         "addend": 9,
+         "hi": 40,
+         "lo": 48,
+         "operation": "LBU",
+         "US": {
+          "entry": "0x80045554",
+          "base": "0x8010C384",
+          "effective": "0x8010c38d",
+          "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+         },
+         "I": {
+          "entry": "0x80045eac",
+          "base": "0x8010CEE4",
+          "effective": "0x8010ceed",
+          "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+         },
+         "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+         "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+         "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+        },
+        {
+         "name": "WeaponAddAmmo",
+         "symbol": "gWeaponInfo",
+         "addend": 9,
+         "hi": 232,
+         "lo": 240,
+         "operation": "LBU",
+         "US": {
+          "entry": "0x80045554",
+          "base": "0x8010C384",
+          "effective": "0x8010c38d",
+          "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+         },
+         "I": {
+          "entry": "0x80045eac",
+          "base": "0x8010CEE4",
+          "effective": "0x8010ceed",
+          "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+         },
+         "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+         "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+         "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+        },
+        {
+         "name": "WeaponAddAmmo",
+         "symbol": "gWeaponInfo",
+         "addend": 12,
+         "hi": 64,
+         "lo": 72,
+         "operation": "LW",
+         "US": {
+          "entry": "0x80045554",
+          "base": "0x8010C384",
+          "effective": "0x8010c390",
+          "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+         },
+         "I": {
+          "entry": "0x80045eac",
+          "base": "0x8010CEE4",
+          "effective": "0x8010cef0",
+          "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+         },
+         "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+         "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+         "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+        }
+       ],
+       "no_original_allocation_declaration_or_Data_credit": true
+      }
+     },
+     {
+      "offset": 68,
+      "kind": "gp",
+      "source_address": "0x80115fb8",
+      "target_address": "0x80116c64",
+      "role": "minimum_address_view",
+      "symbols": [
+       "gCurrentWeapon"
+      ]
+     },
+     {
+      "offset": 84,
+      "kind": "jump",
+      "source_address": "0x8003fdd0",
+      "target_address": "0x8004076c",
+      "role": "callee",
+      "symbols": [
+       "InterfaceWeaponDisplayUpdate"
+      ]
+     }
+    ],
+    "original_executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+    "original_core_sha256": "3a38af34fb234a1b46f3e7790ad8b4521bca28616147c554b5e4d1d800cf261b",
+    "startup_gp": "0x80116944",
+    "source_supplier": "published_certified_C",
+    "code_classification": "published_C_no_new_assembly_approval",
+    "unique_C_bytes_added": 0,
+    "original_group_roots": [
+     {
+      "name": "WeaponSpecialUse",
+      "address": "0x80045db0",
+      "size": 108,
+      "target_sha256": "3fba15f0437ea4c4ba3e1fac9bbb445f6893d22ed4f6f8f9b894dc6fb8662ae3",
+      "us_address": "0x80045458",
+      "source_function_sha256": "276395e0b77cd977b44dc965616a5443bf5318030d26c4e84ca7b7958849f236",
+      "normalized_sha256": "e11f82cd78de6495abc196e5456187f991df9fcd8d2beb34aad81949055302e3",
+      "original_graph": {
+       "reachable_instruction_offsets": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        52,
+        56,
+        60,
+        68,
+        72,
+        76,
+        84,
+        92,
+        96,
+        100
+       ],
+       "delay_slot_offsets": [
+        48,
+        64,
+        80,
+        88,
+        104
+       ],
+       "return_offsets": [
+        100
+       ],
+       "checked_reachable_end_exclusive": 108,
+       "unknown_transfers": [],
+       "external_tail_transfers": [],
+       "original_reachable_paths_closed": true,
+       "unknown_interior_offsets": [],
+       "trailing_context_bytes_not_assigned_to_code": 0
+      },
+      "reference_pairs": [
+       {
+        "offset": 16,
+        "kind": "absolute",
+        "source_address": "0x8012f0b0",
+        "target_address": "0x8012fd78"
+       },
+       {
+        "offset": 36,
+        "kind": "indexed_absolute",
+        "source_address": "0x8010c38d",
+        "target_address": "0x8010ceed"
+       },
+       {
+        "offset": 68,
+        "kind": "gp",
+        "source_address": "0x80115fb8",
+        "target_address": "0x80116c64"
+       },
+       {
+        "offset": 84,
+        "kind": "jump",
+        "source_address": "0x8003fdd0",
+        "target_address": "0x8004076c"
+       }
+      ],
+      "named_subfield_views": [
+       {
+        "symbol": "gWeaponInfo",
+        "addend": 9,
+        "source_address": "0x8010c38d",
+        "target_address": "0x8010ceed",
+        "retained_named_field_witnesses": [
+         {
+          "name": "WeaponReload",
+          "symbol": "gWeaponInfo",
+          "addend": 9,
+          "hi": 44,
+          "lo": 52,
+          "operation": "LBU",
+          "US": {
+           "entry": "0x800463D0",
+           "base": "0x8010C384",
+           "effective": "0x8010c38d",
+           "target_sha256": "4a3de61b1976fdc012b886642d994431dccfe2db45cace0baba37538eeee68e0"
+          },
+          "I": {
+           "entry": "0x80046d28",
+           "base": "0x8010CEE4",
+           "effective": "0x8010ceed",
+           "target_sha256": "7a26da74f08b8e5cb429a291cc80373df9485daef32c4cd29bdd6afc0d46de82"
+          },
+          "object_sha256": "328c87c38012880172bbe14b3f0f6627ed3740effb710d79b3d2f6709f8d6d88",
+          "elf_sha256": "48c7911a5350b147b60439de3d8ae61ce534e9c5c6c7c2f3a0fe889092bcf845",
+          "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+         },
+         {
+          "name": "WeaponAddAmmo",
+          "symbol": "gWeaponInfo",
+          "addend": 9,
+          "hi": 40,
+          "lo": 48,
+          "operation": "LBU",
+          "US": {
+           "entry": "0x80045554",
+           "base": "0x8010C384",
+           "effective": "0x8010c38d",
+           "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+          },
+          "I": {
+           "entry": "0x80045eac",
+           "base": "0x8010CEE4",
+           "effective": "0x8010ceed",
+           "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+          },
+          "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+          "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+          "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+         },
+         {
+          "name": "WeaponAddAmmo",
+          "symbol": "gWeaponInfo",
+          "addend": 9,
+          "hi": 232,
+          "lo": 240,
+          "operation": "LBU",
+          "US": {
+           "entry": "0x80045554",
+           "base": "0x8010C384",
+           "effective": "0x8010c38d",
+           "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+          },
+          "I": {
+           "entry": "0x80045eac",
+           "base": "0x8010CEE4",
+           "effective": "0x8010ceed",
+           "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+          },
+          "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+          "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+          "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+         },
+         {
+          "name": "WeaponAddAmmo",
+          "symbol": "gWeaponInfo",
+          "addend": 12,
+          "hi": 64,
+          "lo": 72,
+          "operation": "LW",
+          "US": {
+           "entry": "0x80045554",
+           "base": "0x8010C384",
+           "effective": "0x8010c390",
+           "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+          },
+          "I": {
+           "entry": "0x80045eac",
+           "base": "0x8010CEE4",
+           "effective": "0x8010cef0",
+           "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+          },
+          "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+          "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+          "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+         }
+        ],
+        "no_original_allocation_declaration_or_Data_credit": true
+       }
+      ]
+     },
+     {
+      "name": "WeaponIsFull",
+      "address": "0x80045e1c",
+      "size": 144,
+      "target_sha256": "ea87046f00da96573e53cd772c3b02ab9c9960ab6adbf538f768fd429ea7de9c",
+      "us_address": "0x800454C4",
+      "source_function_sha256": "093abcfefce21482455b6edc93178961a4398ed29bc58396a666b4b2ac29ef76",
+      "normalized_sha256": "c2c6948ee5e7440924ba8c9ed2e1aafae5897a2964570bd63de73fe9976969d3",
+      "original_graph": {
+       "reachable_instruction_offsets": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64,
+        72,
+        76,
+        80,
+        84,
+        88,
+        92,
+        96,
+        100,
+        104,
+        112,
+        116,
+        120,
+        124,
+        132,
+        136
+       ],
+       "delay_slot_offsets": [
+        40,
+        68,
+        108,
+        128,
+        140
+       ],
+       "return_offsets": [
+        136
+       ],
+       "checked_reachable_end_exclusive": 144,
+       "unknown_transfers": [],
+       "external_tail_transfers": [],
+       "original_reachable_paths_closed": true,
+       "unknown_interior_offsets": [],
+       "trailing_context_bytes_not_assigned_to_code": 0
+      },
+      "reference_pairs": [
+       {
+        "offset": 8,
+        "kind": "absolute",
+        "source_address": "0x8012f0b0",
+        "target_address": "0x8012fd78"
+       },
+       {
+        "offset": 24,
+        "kind": "indexed_absolute",
+        "source_address": "0x8010c38d",
+        "target_address": "0x8010ceed"
+       },
+       {
+        "offset": 52,
+        "kind": "indexed_absolute",
+        "source_address": "0x8010c390",
+        "target_address": "0x8010cef0"
+       },
+       {
+        "offset": 104,
+        "kind": "jump",
+        "source_address": "0x8004554c",
+        "target_address": "0x80045ea4"
+       },
+       {
+        "offset": 124,
+        "kind": "jump",
+        "source_address": "0x8004554c",
+        "target_address": "0x80045ea4"
+       }
+      ],
+      "named_subfield_views": [
+       {
+        "symbol": "gWeaponInfo",
+        "addend": 9,
+        "source_address": "0x8010c38d",
+        "target_address": "0x8010ceed",
+        "retained_named_field_witnesses": [
+         {
+          "name": "WeaponReload",
+          "symbol": "gWeaponInfo",
+          "addend": 9,
+          "hi": 44,
+          "lo": 52,
+          "operation": "LBU",
+          "US": {
+           "entry": "0x800463D0",
+           "base": "0x8010C384",
+           "effective": "0x8010c38d",
+           "target_sha256": "4a3de61b1976fdc012b886642d994431dccfe2db45cace0baba37538eeee68e0"
+          },
+          "I": {
+           "entry": "0x80046d28",
+           "base": "0x8010CEE4",
+           "effective": "0x8010ceed",
+           "target_sha256": "7a26da74f08b8e5cb429a291cc80373df9485daef32c4cd29bdd6afc0d46de82"
+          },
+          "object_sha256": "328c87c38012880172bbe14b3f0f6627ed3740effb710d79b3d2f6709f8d6d88",
+          "elf_sha256": "48c7911a5350b147b60439de3d8ae61ce534e9c5c6c7c2f3a0fe889092bcf845",
+          "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+         },
+         {
+          "name": "WeaponAddAmmo",
+          "symbol": "gWeaponInfo",
+          "addend": 9,
+          "hi": 40,
+          "lo": 48,
+          "operation": "LBU",
+          "US": {
+           "entry": "0x80045554",
+           "base": "0x8010C384",
+           "effective": "0x8010c38d",
+           "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+          },
+          "I": {
+           "entry": "0x80045eac",
+           "base": "0x8010CEE4",
+           "effective": "0x8010ceed",
+           "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+          },
+          "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+          "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+          "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+         },
+         {
+          "name": "WeaponAddAmmo",
+          "symbol": "gWeaponInfo",
+          "addend": 9,
+          "hi": 232,
+          "lo": 240,
+          "operation": "LBU",
+          "US": {
+           "entry": "0x80045554",
+           "base": "0x8010C384",
+           "effective": "0x8010c38d",
+           "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+          },
+          "I": {
+           "entry": "0x80045eac",
+           "base": "0x8010CEE4",
+           "effective": "0x8010ceed",
+           "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+          },
+          "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+          "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+          "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+         },
+         {
+          "name": "WeaponAddAmmo",
+          "symbol": "gWeaponInfo",
+          "addend": 12,
+          "hi": 64,
+          "lo": 72,
+          "operation": "LW",
+          "US": {
+           "entry": "0x80045554",
+           "base": "0x8010C384",
+           "effective": "0x8010c390",
+           "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+          },
+          "I": {
+           "entry": "0x80045eac",
+           "base": "0x8010CEE4",
+           "effective": "0x8010cef0",
+           "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+          },
+          "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+          "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+          "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+         }
+        ],
+        "no_original_allocation_declaration_or_Data_credit": true
+       }
+      ]
+     }
+    ],
+    "group_internal_boundaries_independently_closed": true,
+    "named_subfield_views": [
+     {
+      "symbol": "gWeaponInfo",
+      "addend": 9,
+      "source_address": "0x8010c38d",
+      "target_address": "0x8010ceed",
+      "retained_named_field_witnesses": [
+       {
+        "name": "WeaponReload",
+        "symbol": "gWeaponInfo",
+        "addend": 9,
+        "hi": 44,
+        "lo": 52,
+        "operation": "LBU",
+        "US": {
+         "entry": "0x800463D0",
+         "base": "0x8010C384",
+         "effective": "0x8010c38d",
+         "target_sha256": "4a3de61b1976fdc012b886642d994431dccfe2db45cace0baba37538eeee68e0"
+        },
+        "I": {
+         "entry": "0x80046d28",
+         "base": "0x8010CEE4",
+         "effective": "0x8010ceed",
+         "target_sha256": "7a26da74f08b8e5cb429a291cc80373df9485daef32c4cd29bdd6afc0d46de82"
+        },
+        "object_sha256": "328c87c38012880172bbe14b3f0f6627ed3740effb710d79b3d2f6709f8d6d88",
+        "elf_sha256": "48c7911a5350b147b60439de3d8ae61ce534e9c5c6c7c2f3a0fe889092bcf845",
+        "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+       },
+       {
+        "name": "WeaponAddAmmo",
+        "symbol": "gWeaponInfo",
+        "addend": 9,
+        "hi": 40,
+        "lo": 48,
+        "operation": "LBU",
+        "US": {
+         "entry": "0x80045554",
+         "base": "0x8010C384",
+         "effective": "0x8010c38d",
+         "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+        },
+        "I": {
+         "entry": "0x80045eac",
+         "base": "0x8010CEE4",
+         "effective": "0x8010ceed",
+         "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+        },
+        "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+        "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+        "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+       },
+       {
+        "name": "WeaponAddAmmo",
+        "symbol": "gWeaponInfo",
+        "addend": 9,
+        "hi": 232,
+        "lo": 240,
+        "operation": "LBU",
+        "US": {
+         "entry": "0x80045554",
+         "base": "0x8010C384",
+         "effective": "0x8010c38d",
+         "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+        },
+        "I": {
+         "entry": "0x80045eac",
+         "base": "0x8010CEE4",
+         "effective": "0x8010ceed",
+         "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+        },
+        "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+        "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+        "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+       },
+       {
+        "name": "WeaponAddAmmo",
+        "symbol": "gWeaponInfo",
+        "addend": 12,
+        "hi": 64,
+        "lo": 72,
+        "operation": "LW",
+        "US": {
+         "entry": "0x80045554",
+         "base": "0x8010C384",
+         "effective": "0x8010c390",
+         "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+        },
+        "I": {
+         "entry": "0x80045eac",
+         "base": "0x8010CEE4",
+         "effective": "0x8010cef0",
+         "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+        },
+        "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+        "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+        "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+       }
+      ],
+      "no_original_allocation_declaration_or_Data_credit": true
+     }
+    ],
+    "first_linked_artifact_sha256": "46c602fc8586a7358d7fe8aeb809cffee3c823c524b5149693f77addc42419cf",
+    "second_linked_artifact_sha256": "46c602fc8586a7358d7fe8aeb809cffee3c823c524b5149693f77addc42419cf",
+    "preprocessed_sha256": "88c4ea1c6f9e419f0911f9cb0b0627679e6820a8bea91ea1c48df503ebe31b89",
+    "two_fresh_entire_ELFs_identical": true,
+    "all_candidate_named_field_and_alias_addends_verified": true,
+    "retained_named_field_witnesses": [
+     {
+      "name": "WeaponReload",
+      "symbol": "gWeaponInfo",
+      "addend": 9,
+      "hi": 44,
+      "lo": 52,
+      "operation": "LBU",
+      "US": {
+       "entry": "0x800463D0",
+       "base": "0x8010C384",
+       "effective": "0x8010c38d",
+       "target_sha256": "4a3de61b1976fdc012b886642d994431dccfe2db45cace0baba37538eeee68e0"
+      },
+      "I": {
+       "entry": "0x80046d28",
+       "base": "0x8010CEE4",
+       "effective": "0x8010ceed",
+       "target_sha256": "7a26da74f08b8e5cb429a291cc80373df9485daef32c4cd29bdd6afc0d46de82"
+      },
+      "object_sha256": "328c87c38012880172bbe14b3f0f6627ed3740effb710d79b3d2f6709f8d6d88",
+      "elf_sha256": "48c7911a5350b147b60439de3d8ae61ce534e9c5c6c7c2f3a0fe889092bcf845",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     },
+     {
+      "name": "WeaponAddAmmo",
+      "symbol": "gWeaponInfo",
+      "addend": 9,
+      "hi": 40,
+      "lo": 48,
+      "operation": "LBU",
+      "US": {
+       "entry": "0x80045554",
+       "base": "0x8010C384",
+       "effective": "0x8010c38d",
+       "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+      },
+      "I": {
+       "entry": "0x80045eac",
+       "base": "0x8010CEE4",
+       "effective": "0x8010ceed",
+       "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+      },
+      "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+      "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     },
+     {
+      "name": "WeaponAddAmmo",
+      "symbol": "gWeaponInfo",
+      "addend": 9,
+      "hi": 232,
+      "lo": 240,
+      "operation": "LBU",
+      "US": {
+       "entry": "0x80045554",
+       "base": "0x8010C384",
+       "effective": "0x8010c38d",
+       "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+      },
+      "I": {
+       "entry": "0x80045eac",
+       "base": "0x8010CEE4",
+       "effective": "0x8010ceed",
+       "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+      },
+      "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+      "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     },
+     {
+      "name": "WeaponAddAmmo",
+      "symbol": "gWeaponInfo",
+      "addend": 12,
+      "hi": 64,
+      "lo": 72,
+      "operation": "LW",
+      "US": {
+       "entry": "0x80045554",
+       "base": "0x8010C384",
+       "effective": "0x8010c390",
+       "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+      },
+      "I": {
+       "entry": "0x80045eac",
+       "base": "0x8010CEE4",
+       "effective": "0x8010cef0",
+       "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+      },
+      "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+      "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     },
+     {
+      "name": "SoundSeqCallback",
+      "symbol": "SfData_80121FE8",
+      "addend": 2,
+      "hi": 168,
+      "lo": 172,
+      "operation": "ADDIU",
+      "US": {
+       "entry": "0x800C4B1C",
+       "base": "0x80121FE8",
+       "effective": "0x80121fea",
+       "target_sha256": "41f5e4525d7f16df85ffe5a7426525f9e20898e60d43f139f369b715ea3664ea"
+      },
+      "I": {
+       "entry": "0x800c51b4",
+       "base": "0x80122cd0",
+       "effective": "0x80122cd2",
+       "target_sha256": "4060a8828c59b4d7b68557b6db993a986f6afab97bb1541552e50a66d090bdc7"
+      },
+      "object_sha256": "8554042fe6de28900bbcf842eb2fe4b3d8d2f1ab5b521a0b34adfab992f983ae",
+      "elf_sha256": "be9a2e7a6431ea060532334b983535002fe1b3c6b9186e81f8559a80902b6cec",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     },
+     {
+      "name": "SoundSeqCallback",
+      "symbol": "SfData_80121FE8",
+      "addend": 2,
+      "hi": 904,
+      "lo": 908,
+      "operation": "ADDIU",
+      "US": {
+       "entry": "0x800C4B1C",
+       "base": "0x80121FE8",
+       "effective": "0x80121fea",
+       "target_sha256": "41f5e4525d7f16df85ffe5a7426525f9e20898e60d43f139f369b715ea3664ea"
+      },
+      "I": {
+       "entry": "0x800c51b4",
+       "base": "0x80122cd0",
+       "effective": "0x80122cd2",
+       "target_sha256": "4060a8828c59b4d7b68557b6db993a986f6afab97bb1541552e50a66d090bdc7"
+      },
+      "object_sha256": "8554042fe6de28900bbcf842eb2fe4b3d8d2f1ab5b521a0b34adfab992f983ae",
+      "elf_sha256": "be9a2e7a6431ea060532334b983535002fe1b3c6b9186e81f8559a80902b6cec",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     }
+    ],
+    "no_original_allocation_declaration_or_Data_credit": true,
+    "round": "round29",
+    "full_function_sha256": "3fba15f0437ea4c4ba3e1fac9bbb445f6893d22ed4f6f8f9b894dc6fb8662ae3",
+    "original_executable_scope_authenticated": true,
+    "complete_source_bytes_independently_verified": true,
+    "proof_kind": "Italian_only_unique_complete_original_bracket_named_indexed_roles_two_whole_C_builds",
+    "unique_Data_bytes_added": 0,
+    "limits": [
+     "Existing certified US weapon/sound/display C only; no unique C or Data.",
+     "No emitted inline ASM in these seven roots; display neighbors remain uncredited.",
+     "Weapon subfields, sound +2 alias and independently placed display words are minimum views only; no allocation or Data claim.",
+     "Other regions paused under the Italian-first user direction."
+    ],
+    "historical_original_qualification": {
+     "published_us_pin": "6109d86327808f6272e083d2b690e6b6316e38f4",
+     "first_entire_artifact": "local/catchup/weapon-sound-6109/build/SCES_019.13_MAIN/WeaponSpecialUse/first-function.elf",
+     "second_entire_artifact": "local/catchup/weapon-sound-6109/build/SCES_019.13_MAIN/WeaponSpecialUse/function.elf",
+     "second_linked_artifact_sha256": "74ec1ce12397502dc33f36e0eaecb0978ccd29cd2d29ffcd3a280fadb8c4295f"
+    },
+    "actual_published_tree_compiler_profile_headers_and_whole_C_rechecked": true
+   }
+  },
+  {
+   "name": "WeaponIsFull",
+   "proof": {
+    "name": "WeaponIsFull",
+    "address": "0x80045e1c",
+    "us_address": "0x800454C4",
+    "size": 144,
+    "target_sha256": "ea87046f00da96573e53cd772c3b02ab9c9960ab6adbf538f768fd429ea7de9c",
+    "source_path": "src/main/weapon.c",
+    "source_body_sha256": "edab9c932db5e2b8d43dd060eb546ef3f4ab6756a51ebccd5e169988127db953",
+    "published_us_pin": "d21c2a194444d8eaf34381b6f35cd0b19eb196ae",
+    "normalized_sha256": "c2c6948ee5e7440924ba8c9ed2e1aafae5897a2964570bd63de73fe9976969d3",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      44,
+      48,
+      52,
+      56,
+      60,
+      64,
+      72,
+      76,
+      80,
+      84,
+      88,
+      92,
+      96,
+      100,
+      104,
+      112,
+      116,
+      120,
+      124,
+      132,
+      136
+     ],
+     "delay_slot_offsets": [
+      40,
+      68,
+      108,
+      128,
+      140
+     ],
+     "return_offsets": [
+      136
+     ],
+     "checked_reachable_end_exclusive": 144,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "original_anchors": [
+     {
+      "label": "previous",
+      "name": "WeaponRemove",
+      "address": "0x80045cfc",
+      "size": 180,
+      "target_sha256": "e1b9808f2c951eafb8d6489201b930beb2043fbdf1321a3c48c80881081ffc14",
+      "us_address": "0x800453A4",
+      "whole_linked_C_sha256": "c3301bc398c676746b9237c39a312a511bd1d381a78523ea678614983c8cd43a"
+     },
+     {
+      "label": "following",
+      "name": "WeaponAddAmmo",
+      "address": "0x80045eac",
+      "size": 344,
+      "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d",
+      "us_address": "0x80045554",
+      "whole_linked_C_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612"
+     }
+    ],
+    "unique_complete_anchored_window_count": 1,
+    "complete_anchored_window_sha256": "5152890c1afe2100be55269dfe930d3ea6bba251e1b7fa25e2afa3823b762025",
+    "reference_pairs": [
+     {
+      "offset": 8,
+      "kind": "absolute",
+      "source_address": "0x8012f0b0",
+      "target_address": "0x8012fd78",
+      "role": "minimum_address_view",
+      "symbols": [
+       "gWeaponState"
+      ]
+     },
+     {
+      "offset": 24,
+      "kind": "indexed_absolute",
+      "source_address": "0x8010c38d",
+      "target_address": "0x8010ceed",
+      "role": "typed_minimum_subfield_view",
+      "symbols": [
+       "gWeaponInfo"
+      ],
+      "named_subfield_view": {
+       "symbol": "gWeaponInfo",
+       "addend": 9,
+       "source_address": "0x8010c38d",
+       "target_address": "0x8010ceed",
+       "retained_named_field_witnesses": [
+        {
+         "name": "WeaponReload",
+         "symbol": "gWeaponInfo",
+         "addend": 9,
+         "hi": 44,
+         "lo": 52,
+         "operation": "LBU",
+         "US": {
+          "entry": "0x800463D0",
+          "base": "0x8010C384",
+          "effective": "0x8010c38d",
+          "target_sha256": "4a3de61b1976fdc012b886642d994431dccfe2db45cace0baba37538eeee68e0"
+         },
+         "I": {
+          "entry": "0x80046d28",
+          "base": "0x8010CEE4",
+          "effective": "0x8010ceed",
+          "target_sha256": "7a26da74f08b8e5cb429a291cc80373df9485daef32c4cd29bdd6afc0d46de82"
+         },
+         "object_sha256": "328c87c38012880172bbe14b3f0f6627ed3740effb710d79b3d2f6709f8d6d88",
+         "elf_sha256": "48c7911a5350b147b60439de3d8ae61ce534e9c5c6c7c2f3a0fe889092bcf845",
+         "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+        },
+        {
+         "name": "WeaponAddAmmo",
+         "symbol": "gWeaponInfo",
+         "addend": 9,
+         "hi": 40,
+         "lo": 48,
+         "operation": "LBU",
+         "US": {
+          "entry": "0x80045554",
+          "base": "0x8010C384",
+          "effective": "0x8010c38d",
+          "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+         },
+         "I": {
+          "entry": "0x80045eac",
+          "base": "0x8010CEE4",
+          "effective": "0x8010ceed",
+          "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+         },
+         "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+         "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+         "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+        },
+        {
+         "name": "WeaponAddAmmo",
+         "symbol": "gWeaponInfo",
+         "addend": 9,
+         "hi": 232,
+         "lo": 240,
+         "operation": "LBU",
+         "US": {
+          "entry": "0x80045554",
+          "base": "0x8010C384",
+          "effective": "0x8010c38d",
+          "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+         },
+         "I": {
+          "entry": "0x80045eac",
+          "base": "0x8010CEE4",
+          "effective": "0x8010ceed",
+          "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+         },
+         "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+         "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+         "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+        },
+        {
+         "name": "WeaponAddAmmo",
+         "symbol": "gWeaponInfo",
+         "addend": 12,
+         "hi": 64,
+         "lo": 72,
+         "operation": "LW",
+         "US": {
+          "entry": "0x80045554",
+          "base": "0x8010C384",
+          "effective": "0x8010c390",
+          "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+         },
+         "I": {
+          "entry": "0x80045eac",
+          "base": "0x8010CEE4",
+          "effective": "0x8010cef0",
+          "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+         },
+         "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+         "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+         "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+        }
+       ],
+       "no_original_allocation_declaration_or_Data_credit": true
+      }
+     },
+     {
+      "offset": 52,
+      "kind": "indexed_absolute",
+      "source_address": "0x8010c390",
+      "target_address": "0x8010cef0",
+      "role": "minimum_address_view",
+      "symbols": [
+       "SfWord_8010C390"
+      ]
+     },
+     {
+      "offset": 104,
+      "kind": "jump",
+      "source_address": "0x8004554c",
+      "target_address": "0x80045ea4",
+      "role": "internal_control",
+      "symbols": []
+     },
+     {
+      "offset": 124,
+      "kind": "jump",
+      "source_address": "0x8004554c",
+      "target_address": "0x80045ea4",
+      "role": "internal_control",
+      "symbols": []
+     }
+    ],
+    "original_executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+    "original_core_sha256": "3a38af34fb234a1b46f3e7790ad8b4521bca28616147c554b5e4d1d800cf261b",
+    "startup_gp": "0x80116944",
+    "source_supplier": "published_certified_C",
+    "code_classification": "published_C_no_new_assembly_approval",
+    "unique_C_bytes_added": 0,
+    "original_group_roots": [
+     {
+      "name": "WeaponSpecialUse",
+      "address": "0x80045db0",
+      "size": 108,
+      "target_sha256": "3fba15f0437ea4c4ba3e1fac9bbb445f6893d22ed4f6f8f9b894dc6fb8662ae3",
+      "us_address": "0x80045458",
+      "source_function_sha256": "276395e0b77cd977b44dc965616a5443bf5318030d26c4e84ca7b7958849f236",
+      "normalized_sha256": "e11f82cd78de6495abc196e5456187f991df9fcd8d2beb34aad81949055302e3",
+      "original_graph": {
+       "reachable_instruction_offsets": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        52,
+        56,
+        60,
+        68,
+        72,
+        76,
+        84,
+        92,
+        96,
+        100
+       ],
+       "delay_slot_offsets": [
+        48,
+        64,
+        80,
+        88,
+        104
+       ],
+       "return_offsets": [
+        100
+       ],
+       "checked_reachable_end_exclusive": 108,
+       "unknown_transfers": [],
+       "external_tail_transfers": [],
+       "original_reachable_paths_closed": true,
+       "unknown_interior_offsets": [],
+       "trailing_context_bytes_not_assigned_to_code": 0
+      },
+      "reference_pairs": [
+       {
+        "offset": 16,
+        "kind": "absolute",
+        "source_address": "0x8012f0b0",
+        "target_address": "0x8012fd78"
+       },
+       {
+        "offset": 36,
+        "kind": "indexed_absolute",
+        "source_address": "0x8010c38d",
+        "target_address": "0x8010ceed"
+       },
+       {
+        "offset": 68,
+        "kind": "gp",
+        "source_address": "0x80115fb8",
+        "target_address": "0x80116c64"
+       },
+       {
+        "offset": 84,
+        "kind": "jump",
+        "source_address": "0x8003fdd0",
+        "target_address": "0x8004076c"
+       }
+      ],
+      "named_subfield_views": [
+       {
+        "symbol": "gWeaponInfo",
+        "addend": 9,
+        "source_address": "0x8010c38d",
+        "target_address": "0x8010ceed",
+        "retained_named_field_witnesses": [
+         {
+          "name": "WeaponReload",
+          "symbol": "gWeaponInfo",
+          "addend": 9,
+          "hi": 44,
+          "lo": 52,
+          "operation": "LBU",
+          "US": {
+           "entry": "0x800463D0",
+           "base": "0x8010C384",
+           "effective": "0x8010c38d",
+           "target_sha256": "4a3de61b1976fdc012b886642d994431dccfe2db45cace0baba37538eeee68e0"
+          },
+          "I": {
+           "entry": "0x80046d28",
+           "base": "0x8010CEE4",
+           "effective": "0x8010ceed",
+           "target_sha256": "7a26da74f08b8e5cb429a291cc80373df9485daef32c4cd29bdd6afc0d46de82"
+          },
+          "object_sha256": "328c87c38012880172bbe14b3f0f6627ed3740effb710d79b3d2f6709f8d6d88",
+          "elf_sha256": "48c7911a5350b147b60439de3d8ae61ce534e9c5c6c7c2f3a0fe889092bcf845",
+          "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+         },
+         {
+          "name": "WeaponAddAmmo",
+          "symbol": "gWeaponInfo",
+          "addend": 9,
+          "hi": 40,
+          "lo": 48,
+          "operation": "LBU",
+          "US": {
+           "entry": "0x80045554",
+           "base": "0x8010C384",
+           "effective": "0x8010c38d",
+           "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+          },
+          "I": {
+           "entry": "0x80045eac",
+           "base": "0x8010CEE4",
+           "effective": "0x8010ceed",
+           "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+          },
+          "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+          "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+          "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+         },
+         {
+          "name": "WeaponAddAmmo",
+          "symbol": "gWeaponInfo",
+          "addend": 9,
+          "hi": 232,
+          "lo": 240,
+          "operation": "LBU",
+          "US": {
+           "entry": "0x80045554",
+           "base": "0x8010C384",
+           "effective": "0x8010c38d",
+           "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+          },
+          "I": {
+           "entry": "0x80045eac",
+           "base": "0x8010CEE4",
+           "effective": "0x8010ceed",
+           "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+          },
+          "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+          "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+          "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+         },
+         {
+          "name": "WeaponAddAmmo",
+          "symbol": "gWeaponInfo",
+          "addend": 12,
+          "hi": 64,
+          "lo": 72,
+          "operation": "LW",
+          "US": {
+           "entry": "0x80045554",
+           "base": "0x8010C384",
+           "effective": "0x8010c390",
+           "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+          },
+          "I": {
+           "entry": "0x80045eac",
+           "base": "0x8010CEE4",
+           "effective": "0x8010cef0",
+           "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+          },
+          "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+          "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+          "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+         }
+        ],
+        "no_original_allocation_declaration_or_Data_credit": true
+       }
+      ]
+     },
+     {
+      "name": "WeaponIsFull",
+      "address": "0x80045e1c",
+      "size": 144,
+      "target_sha256": "ea87046f00da96573e53cd772c3b02ab9c9960ab6adbf538f768fd429ea7de9c",
+      "us_address": "0x800454C4",
+      "source_function_sha256": "093abcfefce21482455b6edc93178961a4398ed29bc58396a666b4b2ac29ef76",
+      "normalized_sha256": "c2c6948ee5e7440924ba8c9ed2e1aafae5897a2964570bd63de73fe9976969d3",
+      "original_graph": {
+       "reachable_instruction_offsets": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64,
+        72,
+        76,
+        80,
+        84,
+        88,
+        92,
+        96,
+        100,
+        104,
+        112,
+        116,
+        120,
+        124,
+        132,
+        136
+       ],
+       "delay_slot_offsets": [
+        40,
+        68,
+        108,
+        128,
+        140
+       ],
+       "return_offsets": [
+        136
+       ],
+       "checked_reachable_end_exclusive": 144,
+       "unknown_transfers": [],
+       "external_tail_transfers": [],
+       "original_reachable_paths_closed": true,
+       "unknown_interior_offsets": [],
+       "trailing_context_bytes_not_assigned_to_code": 0
+      },
+      "reference_pairs": [
+       {
+        "offset": 8,
+        "kind": "absolute",
+        "source_address": "0x8012f0b0",
+        "target_address": "0x8012fd78"
+       },
+       {
+        "offset": 24,
+        "kind": "indexed_absolute",
+        "source_address": "0x8010c38d",
+        "target_address": "0x8010ceed"
+       },
+       {
+        "offset": 52,
+        "kind": "indexed_absolute",
+        "source_address": "0x8010c390",
+        "target_address": "0x8010cef0"
+       },
+       {
+        "offset": 104,
+        "kind": "jump",
+        "source_address": "0x8004554c",
+        "target_address": "0x80045ea4"
+       },
+       {
+        "offset": 124,
+        "kind": "jump",
+        "source_address": "0x8004554c",
+        "target_address": "0x80045ea4"
+       }
+      ],
+      "named_subfield_views": [
+       {
+        "symbol": "gWeaponInfo",
+        "addend": 9,
+        "source_address": "0x8010c38d",
+        "target_address": "0x8010ceed",
+        "retained_named_field_witnesses": [
+         {
+          "name": "WeaponReload",
+          "symbol": "gWeaponInfo",
+          "addend": 9,
+          "hi": 44,
+          "lo": 52,
+          "operation": "LBU",
+          "US": {
+           "entry": "0x800463D0",
+           "base": "0x8010C384",
+           "effective": "0x8010c38d",
+           "target_sha256": "4a3de61b1976fdc012b886642d994431dccfe2db45cace0baba37538eeee68e0"
+          },
+          "I": {
+           "entry": "0x80046d28",
+           "base": "0x8010CEE4",
+           "effective": "0x8010ceed",
+           "target_sha256": "7a26da74f08b8e5cb429a291cc80373df9485daef32c4cd29bdd6afc0d46de82"
+          },
+          "object_sha256": "328c87c38012880172bbe14b3f0f6627ed3740effb710d79b3d2f6709f8d6d88",
+          "elf_sha256": "48c7911a5350b147b60439de3d8ae61ce534e9c5c6c7c2f3a0fe889092bcf845",
+          "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+         },
+         {
+          "name": "WeaponAddAmmo",
+          "symbol": "gWeaponInfo",
+          "addend": 9,
+          "hi": 40,
+          "lo": 48,
+          "operation": "LBU",
+          "US": {
+           "entry": "0x80045554",
+           "base": "0x8010C384",
+           "effective": "0x8010c38d",
+           "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+          },
+          "I": {
+           "entry": "0x80045eac",
+           "base": "0x8010CEE4",
+           "effective": "0x8010ceed",
+           "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+          },
+          "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+          "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+          "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+         },
+         {
+          "name": "WeaponAddAmmo",
+          "symbol": "gWeaponInfo",
+          "addend": 9,
+          "hi": 232,
+          "lo": 240,
+          "operation": "LBU",
+          "US": {
+           "entry": "0x80045554",
+           "base": "0x8010C384",
+           "effective": "0x8010c38d",
+           "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+          },
+          "I": {
+           "entry": "0x80045eac",
+           "base": "0x8010CEE4",
+           "effective": "0x8010ceed",
+           "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+          },
+          "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+          "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+          "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+         },
+         {
+          "name": "WeaponAddAmmo",
+          "symbol": "gWeaponInfo",
+          "addend": 12,
+          "hi": 64,
+          "lo": 72,
+          "operation": "LW",
+          "US": {
+           "entry": "0x80045554",
+           "base": "0x8010C384",
+           "effective": "0x8010c390",
+           "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+          },
+          "I": {
+           "entry": "0x80045eac",
+           "base": "0x8010CEE4",
+           "effective": "0x8010cef0",
+           "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+          },
+          "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+          "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+          "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+         }
+        ],
+        "no_original_allocation_declaration_or_Data_credit": true
+       }
+      ]
+     }
+    ],
+    "group_internal_boundaries_independently_closed": true,
+    "named_subfield_views": [
+     {
+      "symbol": "gWeaponInfo",
+      "addend": 9,
+      "source_address": "0x8010c38d",
+      "target_address": "0x8010ceed",
+      "retained_named_field_witnesses": [
+       {
+        "name": "WeaponReload",
+        "symbol": "gWeaponInfo",
+        "addend": 9,
+        "hi": 44,
+        "lo": 52,
+        "operation": "LBU",
+        "US": {
+         "entry": "0x800463D0",
+         "base": "0x8010C384",
+         "effective": "0x8010c38d",
+         "target_sha256": "4a3de61b1976fdc012b886642d994431dccfe2db45cace0baba37538eeee68e0"
+        },
+        "I": {
+         "entry": "0x80046d28",
+         "base": "0x8010CEE4",
+         "effective": "0x8010ceed",
+         "target_sha256": "7a26da74f08b8e5cb429a291cc80373df9485daef32c4cd29bdd6afc0d46de82"
+        },
+        "object_sha256": "328c87c38012880172bbe14b3f0f6627ed3740effb710d79b3d2f6709f8d6d88",
+        "elf_sha256": "48c7911a5350b147b60439de3d8ae61ce534e9c5c6c7c2f3a0fe889092bcf845",
+        "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+       },
+       {
+        "name": "WeaponAddAmmo",
+        "symbol": "gWeaponInfo",
+        "addend": 9,
+        "hi": 40,
+        "lo": 48,
+        "operation": "LBU",
+        "US": {
+         "entry": "0x80045554",
+         "base": "0x8010C384",
+         "effective": "0x8010c38d",
+         "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+        },
+        "I": {
+         "entry": "0x80045eac",
+         "base": "0x8010CEE4",
+         "effective": "0x8010ceed",
+         "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+        },
+        "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+        "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+        "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+       },
+       {
+        "name": "WeaponAddAmmo",
+        "symbol": "gWeaponInfo",
+        "addend": 9,
+        "hi": 232,
+        "lo": 240,
+        "operation": "LBU",
+        "US": {
+         "entry": "0x80045554",
+         "base": "0x8010C384",
+         "effective": "0x8010c38d",
+         "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+        },
+        "I": {
+         "entry": "0x80045eac",
+         "base": "0x8010CEE4",
+         "effective": "0x8010ceed",
+         "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+        },
+        "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+        "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+        "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+       },
+       {
+        "name": "WeaponAddAmmo",
+        "symbol": "gWeaponInfo",
+        "addend": 12,
+        "hi": 64,
+        "lo": 72,
+        "operation": "LW",
+        "US": {
+         "entry": "0x80045554",
+         "base": "0x8010C384",
+         "effective": "0x8010c390",
+         "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+        },
+        "I": {
+         "entry": "0x80045eac",
+         "base": "0x8010CEE4",
+         "effective": "0x8010cef0",
+         "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+        },
+        "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+        "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+        "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+       }
+      ],
+      "no_original_allocation_declaration_or_Data_credit": true
+     }
+    ],
+    "first_linked_artifact_sha256": "5f6b82a78ebad6f9fc531f9444b7d33cf108c73779ce9fdc9c74611b543731a4",
+    "second_linked_artifact_sha256": "5f6b82a78ebad6f9fc531f9444b7d33cf108c73779ce9fdc9c74611b543731a4",
+    "preprocessed_sha256": "a695abf99c959ba6238cb934c3d57bf8adcb68df945787ce74daf56d923731d4",
+    "two_fresh_entire_ELFs_identical": true,
+    "all_candidate_named_field_and_alias_addends_verified": true,
+    "retained_named_field_witnesses": [
+     {
+      "name": "WeaponReload",
+      "symbol": "gWeaponInfo",
+      "addend": 9,
+      "hi": 44,
+      "lo": 52,
+      "operation": "LBU",
+      "US": {
+       "entry": "0x800463D0",
+       "base": "0x8010C384",
+       "effective": "0x8010c38d",
+       "target_sha256": "4a3de61b1976fdc012b886642d994431dccfe2db45cace0baba37538eeee68e0"
+      },
+      "I": {
+       "entry": "0x80046d28",
+       "base": "0x8010CEE4",
+       "effective": "0x8010ceed",
+       "target_sha256": "7a26da74f08b8e5cb429a291cc80373df9485daef32c4cd29bdd6afc0d46de82"
+      },
+      "object_sha256": "328c87c38012880172bbe14b3f0f6627ed3740effb710d79b3d2f6709f8d6d88",
+      "elf_sha256": "48c7911a5350b147b60439de3d8ae61ce534e9c5c6c7c2f3a0fe889092bcf845",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     },
+     {
+      "name": "WeaponAddAmmo",
+      "symbol": "gWeaponInfo",
+      "addend": 9,
+      "hi": 40,
+      "lo": 48,
+      "operation": "LBU",
+      "US": {
+       "entry": "0x80045554",
+       "base": "0x8010C384",
+       "effective": "0x8010c38d",
+       "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+      },
+      "I": {
+       "entry": "0x80045eac",
+       "base": "0x8010CEE4",
+       "effective": "0x8010ceed",
+       "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+      },
+      "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+      "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     },
+     {
+      "name": "WeaponAddAmmo",
+      "symbol": "gWeaponInfo",
+      "addend": 9,
+      "hi": 232,
+      "lo": 240,
+      "operation": "LBU",
+      "US": {
+       "entry": "0x80045554",
+       "base": "0x8010C384",
+       "effective": "0x8010c38d",
+       "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+      },
+      "I": {
+       "entry": "0x80045eac",
+       "base": "0x8010CEE4",
+       "effective": "0x8010ceed",
+       "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+      },
+      "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+      "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     },
+     {
+      "name": "WeaponAddAmmo",
+      "symbol": "gWeaponInfo",
+      "addend": 12,
+      "hi": 64,
+      "lo": 72,
+      "operation": "LW",
+      "US": {
+       "entry": "0x80045554",
+       "base": "0x8010C384",
+       "effective": "0x8010c390",
+       "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+      },
+      "I": {
+       "entry": "0x80045eac",
+       "base": "0x8010CEE4",
+       "effective": "0x8010cef0",
+       "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+      },
+      "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+      "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     },
+     {
+      "name": "SoundSeqCallback",
+      "symbol": "SfData_80121FE8",
+      "addend": 2,
+      "hi": 168,
+      "lo": 172,
+      "operation": "ADDIU",
+      "US": {
+       "entry": "0x800C4B1C",
+       "base": "0x80121FE8",
+       "effective": "0x80121fea",
+       "target_sha256": "41f5e4525d7f16df85ffe5a7426525f9e20898e60d43f139f369b715ea3664ea"
+      },
+      "I": {
+       "entry": "0x800c51b4",
+       "base": "0x80122cd0",
+       "effective": "0x80122cd2",
+       "target_sha256": "4060a8828c59b4d7b68557b6db993a986f6afab97bb1541552e50a66d090bdc7"
+      },
+      "object_sha256": "8554042fe6de28900bbcf842eb2fe4b3d8d2f1ab5b521a0b34adfab992f983ae",
+      "elf_sha256": "be9a2e7a6431ea060532334b983535002fe1b3c6b9186e81f8559a80902b6cec",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     },
+     {
+      "name": "SoundSeqCallback",
+      "symbol": "SfData_80121FE8",
+      "addend": 2,
+      "hi": 904,
+      "lo": 908,
+      "operation": "ADDIU",
+      "US": {
+       "entry": "0x800C4B1C",
+       "base": "0x80121FE8",
+       "effective": "0x80121fea",
+       "target_sha256": "41f5e4525d7f16df85ffe5a7426525f9e20898e60d43f139f369b715ea3664ea"
+      },
+      "I": {
+       "entry": "0x800c51b4",
+       "base": "0x80122cd0",
+       "effective": "0x80122cd2",
+       "target_sha256": "4060a8828c59b4d7b68557b6db993a986f6afab97bb1541552e50a66d090bdc7"
+      },
+      "object_sha256": "8554042fe6de28900bbcf842eb2fe4b3d8d2f1ab5b521a0b34adfab992f983ae",
+      "elf_sha256": "be9a2e7a6431ea060532334b983535002fe1b3c6b9186e81f8559a80902b6cec",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     }
+    ],
+    "no_original_allocation_declaration_or_Data_credit": true,
+    "round": "round29",
+    "full_function_sha256": "ea87046f00da96573e53cd772c3b02ab9c9960ab6adbf538f768fd429ea7de9c",
+    "original_executable_scope_authenticated": true,
+    "complete_source_bytes_independently_verified": true,
+    "proof_kind": "Italian_only_unique_complete_original_bracket_named_indexed_roles_two_whole_C_builds",
+    "unique_Data_bytes_added": 0,
+    "limits": [
+     "Existing certified US weapon/sound/display C only; no unique C or Data.",
+     "No emitted inline ASM in these seven roots; display neighbors remain uncredited.",
+     "Weapon subfields, sound +2 alias and independently placed display words are minimum views only; no allocation or Data claim.",
+     "Other regions paused under the Italian-first user direction."
+    ],
+    "historical_original_qualification": {
+     "published_us_pin": "6109d86327808f6272e083d2b690e6b6316e38f4",
+     "first_entire_artifact": "local/catchup/weapon-sound-6109/build/SCES_019.13_MAIN/WeaponIsFull/first-function.elf",
+     "second_entire_artifact": "local/catchup/weapon-sound-6109/build/SCES_019.13_MAIN/WeaponIsFull/function.elf",
+     "second_linked_artifact_sha256": "cf329b95ac44eb55449241f5b1155cd76c19445162797f5fdd73adac51715a60"
+    },
+    "actual_published_tree_compiler_profile_headers_and_whole_C_rechecked": true
+   }
+  },
+  {
+   "name": "GetGroupMember",
+   "proof": {
+    "name": "GetGroupMember",
+    "address": "0x800c6428",
+    "us_address": "0x800C5D90",
+    "size": 92,
+    "target_sha256": "041d24b1d9ad54f4dafc33a7db3ec573c800dc0bb896307d94e8efa39a9d306c",
+    "source_path": "src/main/snddrv.c",
+    "source_body_sha256": "5e4cf5825b810bfbe4755533b54cfad75a7c9b12f9a573f742e33857c71eacc6",
+    "published_us_pin": "d21c2a194444d8eaf34381b6f35cd0b19eb196ae",
+    "normalized_sha256": "b62ad24ad41a3cc8d4b10b6d21045162e5721dfa06e0bf39684e8f99b657ddb1",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60,
+      64,
+      68,
+      72,
+      76,
+      80,
+      84
+     ],
+     "delay_slot_offsets": [
+      88
+     ],
+     "return_offsets": [
+      84
+     ],
+     "checked_reachable_end_exclusive": 92,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "original_anchors": [
+     {
+      "label": "previous",
+      "name": "ResetMIDICallback",
+      "address": "0x800C6400",
+      "size": 40,
+      "target_sha256": "f665741d72322f0978193a49ce91f15a4ede8eedb1b3fa8fc162340a0a71a867",
+      "us_address": "0x800C5D68",
+      "whole_linked_C_sha256": "de559171e6742f8e8e815e1bc16c0e367f6fda24a7c6497e8ee46028337aeac3"
+     },
+     {
+      "label": "following",
+      "name": "PrepareXA",
+      "address": "0x800c64fc",
+      "size": 112,
+      "target_sha256": "f07a209505aeb97d3bf440f53a2431d99345a6d6b7bb124f4d28b818aa5cd82a",
+      "us_address": "0x800C5E64",
+      "whole_linked_C_sha256": "2b6f722c2ac0c60c6f214fb66dd48aa0da3121e79e0b1a9f1eaefd41c76129c4"
+     }
+    ],
+    "unique_complete_anchored_window_count": 1,
+    "complete_anchored_window_sha256": "f3015d836bb995b171704c8825cac9f4b9c6f734f7d4a05b9a83f9e445ff1596",
+    "reference_pairs": [
+     {
+      "offset": 24,
+      "kind": "absolute",
+      "source_address": "0x80121fea",
+      "target_address": "0x80122cd2",
+      "role": "minimum_address_view",
+      "symbols": [
+       "SfByte_80121FEA"
+      ]
+     }
+    ],
+    "original_executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+    "original_core_sha256": "3a38af34fb234a1b46f3e7790ad8b4521bca28616147c554b5e4d1d800cf261b",
+    "startup_gp": "0x80116944",
+    "source_supplier": "published_certified_C",
+    "code_classification": "published_C_no_new_assembly_approval",
+    "unique_C_bytes_added": 0,
+    "original_group_roots": [
+     {
+      "name": "GetGroupMember",
+      "address": "0x800c6428",
+      "size": 92,
+      "target_sha256": "041d24b1d9ad54f4dafc33a7db3ec573c800dc0bb896307d94e8efa39a9d306c",
+      "us_address": "0x800C5D90",
+      "source_function_sha256": "61d50c5c8a3fe00b2d8a4e9c317ce67720dd92740682548291e080801172cb4d",
+      "normalized_sha256": "b62ad24ad41a3cc8d4b10b6d21045162e5721dfa06e0bf39684e8f99b657ddb1",
+      "original_graph": {
+       "reachable_instruction_offsets": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64,
+        68,
+        72,
+        76,
+        80,
+        84
+       ],
+       "delay_slot_offsets": [
+        88
+       ],
+       "return_offsets": [
+        84
+       ],
+       "checked_reachable_end_exclusive": 92,
+       "unknown_transfers": [],
+       "external_tail_transfers": [],
+       "original_reachable_paths_closed": true,
+       "unknown_interior_offsets": [],
+       "trailing_context_bytes_not_assigned_to_code": 0
+      },
+      "reference_pairs": [
+       {
+        "offset": 24,
+        "kind": "absolute",
+        "source_address": "0x80121fea",
+        "target_address": "0x80122cd2"
+       }
+      ]
+     },
+     {
+      "name": "sub_800C5DEC",
+      "address": "0x800c6484",
+      "size": 80,
+      "target_sha256": "097c0828ad2ffa606ab1c1e60b889403d6fd85031269c8da9b4e9dc66dee8906",
+      "us_address": "0x800C5DEC",
+      "source_function_sha256": "f6ca93e40047a59d2844972d96aea610d4bcab2d937acf28bb6574810c9da21f",
+      "normalized_sha256": "ff36d262daabda93b95bf4c5277406a36642cc82827efbef662b030a76160e30",
+      "original_graph": {
+       "reachable_instruction_offsets": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64,
+        68,
+        72
+       ],
+       "delay_slot_offsets": [
+        76
+       ],
+       "return_offsets": [
+        72
+       ],
+       "checked_reachable_end_exclusive": 80,
+       "unknown_transfers": [],
+       "external_tail_transfers": [],
+       "original_reachable_paths_closed": true,
+       "unknown_interior_offsets": [],
+       "trailing_context_bytes_not_assigned_to_code": 0
+      },
+      "reference_pairs": [
+       {
+        "offset": 24,
+        "kind": "absolute",
+        "source_address": "0x80121fea",
+        "target_address": "0x80122cd2"
+       }
+      ]
+     },
+     {
+      "name": "sub_800C5E3C",
+      "address": "0x800c64d4",
+      "size": 40,
+      "target_sha256": "063441a6f807dee1681642bda4306f182e9d8164fe80785defe9d1cabdd719a9",
+      "us_address": "0x800C5E3C",
+      "source_function_sha256": "b7ed8e540d1ace2695b6d00879571157a8d8002c7ca2f3541b25cbaf75e0cba5",
+      "normalized_sha256": "6002d1b7e847ad7b4d8309155998bd1fab5cd2c6e3b722132eafc09a8b119f7c",
+      "original_graph": {
+       "reachable_instruction_offsets": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32
+       ],
+       "delay_slot_offsets": [
+        36
+       ],
+       "return_offsets": [
+        32
+       ],
+       "checked_reachable_end_exclusive": 40,
+       "unknown_transfers": [],
+       "external_tail_transfers": [],
+       "original_reachable_paths_closed": true,
+       "unknown_interior_offsets": [],
+       "trailing_context_bytes_not_assigned_to_code": 0
+      },
+      "reference_pairs": [
+       {
+        "offset": 28,
+        "kind": "indexed_absolute",
+        "source_address": "0x80121fe8",
+        "target_address": "0x80122cd0"
+       }
+      ]
+     }
+    ],
+    "group_internal_boundaries_independently_closed": true,
+    "first_linked_artifact_sha256": "3678926c629d1772d32f118c3cc5ea704a1ec692e2a0d3d1faf024fa94a5198f",
+    "second_linked_artifact_sha256": "3678926c629d1772d32f118c3cc5ea704a1ec692e2a0d3d1faf024fa94a5198f",
+    "preprocessed_sha256": "13bdd046fab5e95a1b1307ec6e5d6b8b334f0fb87239eb620d3b9529d4abe925",
+    "two_fresh_entire_ELFs_identical": true,
+    "all_candidate_named_field_and_alias_addends_verified": true,
+    "retained_named_field_witnesses": [
+     {
+      "name": "WeaponReload",
+      "symbol": "gWeaponInfo",
+      "addend": 9,
+      "hi": 44,
+      "lo": 52,
+      "operation": "LBU",
+      "US": {
+       "entry": "0x800463D0",
+       "base": "0x8010C384",
+       "effective": "0x8010c38d",
+       "target_sha256": "4a3de61b1976fdc012b886642d994431dccfe2db45cace0baba37538eeee68e0"
+      },
+      "I": {
+       "entry": "0x80046d28",
+       "base": "0x8010CEE4",
+       "effective": "0x8010ceed",
+       "target_sha256": "7a26da74f08b8e5cb429a291cc80373df9485daef32c4cd29bdd6afc0d46de82"
+      },
+      "object_sha256": "328c87c38012880172bbe14b3f0f6627ed3740effb710d79b3d2f6709f8d6d88",
+      "elf_sha256": "48c7911a5350b147b60439de3d8ae61ce534e9c5c6c7c2f3a0fe889092bcf845",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     },
+     {
+      "name": "WeaponAddAmmo",
+      "symbol": "gWeaponInfo",
+      "addend": 9,
+      "hi": 40,
+      "lo": 48,
+      "operation": "LBU",
+      "US": {
+       "entry": "0x80045554",
+       "base": "0x8010C384",
+       "effective": "0x8010c38d",
+       "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+      },
+      "I": {
+       "entry": "0x80045eac",
+       "base": "0x8010CEE4",
+       "effective": "0x8010ceed",
+       "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+      },
+      "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+      "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     },
+     {
+      "name": "WeaponAddAmmo",
+      "symbol": "gWeaponInfo",
+      "addend": 9,
+      "hi": 232,
+      "lo": 240,
+      "operation": "LBU",
+      "US": {
+       "entry": "0x80045554",
+       "base": "0x8010C384",
+       "effective": "0x8010c38d",
+       "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+      },
+      "I": {
+       "entry": "0x80045eac",
+       "base": "0x8010CEE4",
+       "effective": "0x8010ceed",
+       "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+      },
+      "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+      "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     },
+     {
+      "name": "WeaponAddAmmo",
+      "symbol": "gWeaponInfo",
+      "addend": 12,
+      "hi": 64,
+      "lo": 72,
+      "operation": "LW",
+      "US": {
+       "entry": "0x80045554",
+       "base": "0x8010C384",
+       "effective": "0x8010c390",
+       "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+      },
+      "I": {
+       "entry": "0x80045eac",
+       "base": "0x8010CEE4",
+       "effective": "0x8010cef0",
+       "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+      },
+      "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+      "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     },
+     {
+      "name": "SoundSeqCallback",
+      "symbol": "SfData_80121FE8",
+      "addend": 2,
+      "hi": 168,
+      "lo": 172,
+      "operation": "ADDIU",
+      "US": {
+       "entry": "0x800C4B1C",
+       "base": "0x80121FE8",
+       "effective": "0x80121fea",
+       "target_sha256": "41f5e4525d7f16df85ffe5a7426525f9e20898e60d43f139f369b715ea3664ea"
+      },
+      "I": {
+       "entry": "0x800c51b4",
+       "base": "0x80122cd0",
+       "effective": "0x80122cd2",
+       "target_sha256": "4060a8828c59b4d7b68557b6db993a986f6afab97bb1541552e50a66d090bdc7"
+      },
+      "object_sha256": "8554042fe6de28900bbcf842eb2fe4b3d8d2f1ab5b521a0b34adfab992f983ae",
+      "elf_sha256": "be9a2e7a6431ea060532334b983535002fe1b3c6b9186e81f8559a80902b6cec",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     },
+     {
+      "name": "SoundSeqCallback",
+      "symbol": "SfData_80121FE8",
+      "addend": 2,
+      "hi": 904,
+      "lo": 908,
+      "operation": "ADDIU",
+      "US": {
+       "entry": "0x800C4B1C",
+       "base": "0x80121FE8",
+       "effective": "0x80121fea",
+       "target_sha256": "41f5e4525d7f16df85ffe5a7426525f9e20898e60d43f139f369b715ea3664ea"
+      },
+      "I": {
+       "entry": "0x800c51b4",
+       "base": "0x80122cd0",
+       "effective": "0x80122cd2",
+       "target_sha256": "4060a8828c59b4d7b68557b6db993a986f6afab97bb1541552e50a66d090bdc7"
+      },
+      "object_sha256": "8554042fe6de28900bbcf842eb2fe4b3d8d2f1ab5b521a0b34adfab992f983ae",
+      "elf_sha256": "be9a2e7a6431ea060532334b983535002fe1b3c6b9186e81f8559a80902b6cec",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     }
+    ],
+    "no_original_allocation_declaration_or_Data_credit": true,
+    "round": "round29",
+    "full_function_sha256": "041d24b1d9ad54f4dafc33a7db3ec573c800dc0bb896307d94e8efa39a9d306c",
+    "original_executable_scope_authenticated": true,
+    "complete_source_bytes_independently_verified": true,
+    "proof_kind": "Italian_only_unique_complete_original_bracket_named_indexed_roles_two_whole_C_builds",
+    "unique_Data_bytes_added": 0,
+    "limits": [
+     "Existing certified US weapon/sound/display C only; no unique C or Data.",
+     "No emitted inline ASM in these seven roots; display neighbors remain uncredited.",
+     "Weapon subfields, sound +2 alias and independently placed display words are minimum views only; no allocation or Data claim.",
+     "Other regions paused under the Italian-first user direction."
+    ],
+    "historical_original_qualification": {
+     "published_us_pin": "6109d86327808f6272e083d2b690e6b6316e38f4",
+     "first_entire_artifact": "local/catchup/weapon-sound-6109/build/SCES_019.13_MAIN/GetGroupMember/first-function.elf",
+     "second_entire_artifact": "local/catchup/weapon-sound-6109/build/SCES_019.13_MAIN/GetGroupMember/function.elf",
+     "second_linked_artifact_sha256": "e106b2ad5361618ab3b1f0e3bdd118b836c21dc215d59e2b25b35ddd25939c85"
+    },
+    "actual_published_tree_compiler_profile_headers_and_whole_C_rechecked": true
+   }
+  },
+  {
+   "name": "sub_800C5DEC",
+   "proof": {
+    "name": "sub_800C5DEC",
+    "address": "0x800c6484",
+    "us_address": "0x800C5DEC",
+    "size": 80,
+    "target_sha256": "097c0828ad2ffa606ab1c1e60b889403d6fd85031269c8da9b4e9dc66dee8906",
+    "source_path": "src/main/snddrv.c",
+    "source_body_sha256": "6661a32f5c7a0c10372b77e135f6254b2ac29c80483921126996aed7571a5212",
+    "published_us_pin": "d21c2a194444d8eaf34381b6f35cd0b19eb196ae",
+    "normalized_sha256": "ff36d262daabda93b95bf4c5277406a36642cc82827efbef662b030a76160e30",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60,
+      64,
+      68,
+      72
+     ],
+     "delay_slot_offsets": [
+      76
+     ],
+     "return_offsets": [
+      72
+     ],
+     "checked_reachable_end_exclusive": 80,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "original_anchors": [
+     {
+      "label": "previous",
+      "name": "ResetMIDICallback",
+      "address": "0x800C6400",
+      "size": 40,
+      "target_sha256": "f665741d72322f0978193a49ce91f15a4ede8eedb1b3fa8fc162340a0a71a867",
+      "us_address": "0x800C5D68",
+      "whole_linked_C_sha256": "de559171e6742f8e8e815e1bc16c0e367f6fda24a7c6497e8ee46028337aeac3"
+     },
+     {
+      "label": "following",
+      "name": "PrepareXA",
+      "address": "0x800c64fc",
+      "size": 112,
+      "target_sha256": "f07a209505aeb97d3bf440f53a2431d99345a6d6b7bb124f4d28b818aa5cd82a",
+      "us_address": "0x800C5E64",
+      "whole_linked_C_sha256": "2b6f722c2ac0c60c6f214fb66dd48aa0da3121e79e0b1a9f1eaefd41c76129c4"
+     }
+    ],
+    "unique_complete_anchored_window_count": 1,
+    "complete_anchored_window_sha256": "f3015d836bb995b171704c8825cac9f4b9c6f734f7d4a05b9a83f9e445ff1596",
+    "reference_pairs": [
+     {
+      "offset": 24,
+      "kind": "absolute",
+      "source_address": "0x80121fea",
+      "target_address": "0x80122cd2",
+      "role": "minimum_address_view",
+      "symbols": [
+       "SfByte_80121FEA"
+      ]
+     }
+    ],
+    "original_executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+    "original_core_sha256": "3a38af34fb234a1b46f3e7790ad8b4521bca28616147c554b5e4d1d800cf261b",
+    "startup_gp": "0x80116944",
+    "source_supplier": "published_certified_C",
+    "code_classification": "published_C_no_new_assembly_approval",
+    "unique_C_bytes_added": 0,
+    "original_group_roots": [
+     {
+      "name": "GetGroupMember",
+      "address": "0x800c6428",
+      "size": 92,
+      "target_sha256": "041d24b1d9ad54f4dafc33a7db3ec573c800dc0bb896307d94e8efa39a9d306c",
+      "us_address": "0x800C5D90",
+      "source_function_sha256": "61d50c5c8a3fe00b2d8a4e9c317ce67720dd92740682548291e080801172cb4d",
+      "normalized_sha256": "b62ad24ad41a3cc8d4b10b6d21045162e5721dfa06e0bf39684e8f99b657ddb1",
+      "original_graph": {
+       "reachable_instruction_offsets": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64,
+        68,
+        72,
+        76,
+        80,
+        84
+       ],
+       "delay_slot_offsets": [
+        88
+       ],
+       "return_offsets": [
+        84
+       ],
+       "checked_reachable_end_exclusive": 92,
+       "unknown_transfers": [],
+       "external_tail_transfers": [],
+       "original_reachable_paths_closed": true,
+       "unknown_interior_offsets": [],
+       "trailing_context_bytes_not_assigned_to_code": 0
+      },
+      "reference_pairs": [
+       {
+        "offset": 24,
+        "kind": "absolute",
+        "source_address": "0x80121fea",
+        "target_address": "0x80122cd2"
+       }
+      ]
+     },
+     {
+      "name": "sub_800C5DEC",
+      "address": "0x800c6484",
+      "size": 80,
+      "target_sha256": "097c0828ad2ffa606ab1c1e60b889403d6fd85031269c8da9b4e9dc66dee8906",
+      "us_address": "0x800C5DEC",
+      "source_function_sha256": "f6ca93e40047a59d2844972d96aea610d4bcab2d937acf28bb6574810c9da21f",
+      "normalized_sha256": "ff36d262daabda93b95bf4c5277406a36642cc82827efbef662b030a76160e30",
+      "original_graph": {
+       "reachable_instruction_offsets": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64,
+        68,
+        72
+       ],
+       "delay_slot_offsets": [
+        76
+       ],
+       "return_offsets": [
+        72
+       ],
+       "checked_reachable_end_exclusive": 80,
+       "unknown_transfers": [],
+       "external_tail_transfers": [],
+       "original_reachable_paths_closed": true,
+       "unknown_interior_offsets": [],
+       "trailing_context_bytes_not_assigned_to_code": 0
+      },
+      "reference_pairs": [
+       {
+        "offset": 24,
+        "kind": "absolute",
+        "source_address": "0x80121fea",
+        "target_address": "0x80122cd2"
+       }
+      ]
+     },
+     {
+      "name": "sub_800C5E3C",
+      "address": "0x800c64d4",
+      "size": 40,
+      "target_sha256": "063441a6f807dee1681642bda4306f182e9d8164fe80785defe9d1cabdd719a9",
+      "us_address": "0x800C5E3C",
+      "source_function_sha256": "b7ed8e540d1ace2695b6d00879571157a8d8002c7ca2f3541b25cbaf75e0cba5",
+      "normalized_sha256": "6002d1b7e847ad7b4d8309155998bd1fab5cd2c6e3b722132eafc09a8b119f7c",
+      "original_graph": {
+       "reachable_instruction_offsets": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32
+       ],
+       "delay_slot_offsets": [
+        36
+       ],
+       "return_offsets": [
+        32
+       ],
+       "checked_reachable_end_exclusive": 40,
+       "unknown_transfers": [],
+       "external_tail_transfers": [],
+       "original_reachable_paths_closed": true,
+       "unknown_interior_offsets": [],
+       "trailing_context_bytes_not_assigned_to_code": 0
+      },
+      "reference_pairs": [
+       {
+        "offset": 28,
+        "kind": "indexed_absolute",
+        "source_address": "0x80121fe8",
+        "target_address": "0x80122cd0"
+       }
+      ]
+     }
+    ],
+    "group_internal_boundaries_independently_closed": true,
+    "first_linked_artifact_sha256": "38810791d58ce621f92c7ad265a3bd6e5fe20e0d1968cb914965b36d9df24d0b",
+    "second_linked_artifact_sha256": "38810791d58ce621f92c7ad265a3bd6e5fe20e0d1968cb914965b36d9df24d0b",
+    "preprocessed_sha256": "ea20f36a4e33c2225279b4c04a5e259184fc720d2059f31538489ddbb4b38d52",
+    "two_fresh_entire_ELFs_identical": true,
+    "all_candidate_named_field_and_alias_addends_verified": true,
+    "retained_named_field_witnesses": [
+     {
+      "name": "WeaponReload",
+      "symbol": "gWeaponInfo",
+      "addend": 9,
+      "hi": 44,
+      "lo": 52,
+      "operation": "LBU",
+      "US": {
+       "entry": "0x800463D0",
+       "base": "0x8010C384",
+       "effective": "0x8010c38d",
+       "target_sha256": "4a3de61b1976fdc012b886642d994431dccfe2db45cace0baba37538eeee68e0"
+      },
+      "I": {
+       "entry": "0x80046d28",
+       "base": "0x8010CEE4",
+       "effective": "0x8010ceed",
+       "target_sha256": "7a26da74f08b8e5cb429a291cc80373df9485daef32c4cd29bdd6afc0d46de82"
+      },
+      "object_sha256": "328c87c38012880172bbe14b3f0f6627ed3740effb710d79b3d2f6709f8d6d88",
+      "elf_sha256": "48c7911a5350b147b60439de3d8ae61ce534e9c5c6c7c2f3a0fe889092bcf845",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     },
+     {
+      "name": "WeaponAddAmmo",
+      "symbol": "gWeaponInfo",
+      "addend": 9,
+      "hi": 40,
+      "lo": 48,
+      "operation": "LBU",
+      "US": {
+       "entry": "0x80045554",
+       "base": "0x8010C384",
+       "effective": "0x8010c38d",
+       "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+      },
+      "I": {
+       "entry": "0x80045eac",
+       "base": "0x8010CEE4",
+       "effective": "0x8010ceed",
+       "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+      },
+      "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+      "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     },
+     {
+      "name": "WeaponAddAmmo",
+      "symbol": "gWeaponInfo",
+      "addend": 9,
+      "hi": 232,
+      "lo": 240,
+      "operation": "LBU",
+      "US": {
+       "entry": "0x80045554",
+       "base": "0x8010C384",
+       "effective": "0x8010c38d",
+       "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+      },
+      "I": {
+       "entry": "0x80045eac",
+       "base": "0x8010CEE4",
+       "effective": "0x8010ceed",
+       "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+      },
+      "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+      "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     },
+     {
+      "name": "WeaponAddAmmo",
+      "symbol": "gWeaponInfo",
+      "addend": 12,
+      "hi": 64,
+      "lo": 72,
+      "operation": "LW",
+      "US": {
+       "entry": "0x80045554",
+       "base": "0x8010C384",
+       "effective": "0x8010c390",
+       "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+      },
+      "I": {
+       "entry": "0x80045eac",
+       "base": "0x8010CEE4",
+       "effective": "0x8010cef0",
+       "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+      },
+      "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+      "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     },
+     {
+      "name": "SoundSeqCallback",
+      "symbol": "SfData_80121FE8",
+      "addend": 2,
+      "hi": 168,
+      "lo": 172,
+      "operation": "ADDIU",
+      "US": {
+       "entry": "0x800C4B1C",
+       "base": "0x80121FE8",
+       "effective": "0x80121fea",
+       "target_sha256": "41f5e4525d7f16df85ffe5a7426525f9e20898e60d43f139f369b715ea3664ea"
+      },
+      "I": {
+       "entry": "0x800c51b4",
+       "base": "0x80122cd0",
+       "effective": "0x80122cd2",
+       "target_sha256": "4060a8828c59b4d7b68557b6db993a986f6afab97bb1541552e50a66d090bdc7"
+      },
+      "object_sha256": "8554042fe6de28900bbcf842eb2fe4b3d8d2f1ab5b521a0b34adfab992f983ae",
+      "elf_sha256": "be9a2e7a6431ea060532334b983535002fe1b3c6b9186e81f8559a80902b6cec",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     },
+     {
+      "name": "SoundSeqCallback",
+      "symbol": "SfData_80121FE8",
+      "addend": 2,
+      "hi": 904,
+      "lo": 908,
+      "operation": "ADDIU",
+      "US": {
+       "entry": "0x800C4B1C",
+       "base": "0x80121FE8",
+       "effective": "0x80121fea",
+       "target_sha256": "41f5e4525d7f16df85ffe5a7426525f9e20898e60d43f139f369b715ea3664ea"
+      },
+      "I": {
+       "entry": "0x800c51b4",
+       "base": "0x80122cd0",
+       "effective": "0x80122cd2",
+       "target_sha256": "4060a8828c59b4d7b68557b6db993a986f6afab97bb1541552e50a66d090bdc7"
+      },
+      "object_sha256": "8554042fe6de28900bbcf842eb2fe4b3d8d2f1ab5b521a0b34adfab992f983ae",
+      "elf_sha256": "be9a2e7a6431ea060532334b983535002fe1b3c6b9186e81f8559a80902b6cec",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     }
+    ],
+    "no_original_allocation_declaration_or_Data_credit": true,
+    "round": "round29",
+    "full_function_sha256": "097c0828ad2ffa606ab1c1e60b889403d6fd85031269c8da9b4e9dc66dee8906",
+    "original_executable_scope_authenticated": true,
+    "complete_source_bytes_independently_verified": true,
+    "proof_kind": "Italian_only_unique_complete_original_bracket_named_indexed_roles_two_whole_C_builds",
+    "unique_Data_bytes_added": 0,
+    "limits": [
+     "Existing certified US weapon/sound/display C only; no unique C or Data.",
+     "No emitted inline ASM in these seven roots; display neighbors remain uncredited.",
+     "Weapon subfields, sound +2 alias and independently placed display words are minimum views only; no allocation or Data claim.",
+     "Other regions paused under the Italian-first user direction."
+    ],
+    "historical_original_qualification": {
+     "published_us_pin": "6109d86327808f6272e083d2b690e6b6316e38f4",
+     "first_entire_artifact": "local/catchup/weapon-sound-6109/build/SCES_019.13_MAIN/sub_800C5DEC/first-function.elf",
+     "second_entire_artifact": "local/catchup/weapon-sound-6109/build/SCES_019.13_MAIN/sub_800C5DEC/function.elf",
+     "second_linked_artifact_sha256": "d4def5beec61a3dc69502d70f6f4078668f8a66ad8ab67a853fc64073fe00c51"
+    },
+    "actual_published_tree_compiler_profile_headers_and_whole_C_rechecked": true
+   }
+  },
+  {
+   "name": "sub_800C5E3C",
+   "proof": {
+    "name": "sub_800C5E3C",
+    "address": "0x800c64d4",
+    "us_address": "0x800C5E3C",
+    "size": 40,
+    "target_sha256": "063441a6f807dee1681642bda4306f182e9d8164fe80785defe9d1cabdd719a9",
+    "source_path": "src/main/snddrv.c",
+    "source_body_sha256": "b8fd092e3bf35a0e7565ca2ea29333be1ebe38532c7df4a4d6f2dd35094bf981",
+    "published_us_pin": "d21c2a194444d8eaf34381b6f35cd0b19eb196ae",
+    "normalized_sha256": "6002d1b7e847ad7b4d8309155998bd1fab5cd2c6e3b722132eafc09a8b119f7c",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32
+     ],
+     "delay_slot_offsets": [
+      36
+     ],
+     "return_offsets": [
+      32
+     ],
+     "checked_reachable_end_exclusive": 40,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "original_anchors": [
+     {
+      "label": "previous",
+      "name": "ResetMIDICallback",
+      "address": "0x800C6400",
+      "size": 40,
+      "target_sha256": "f665741d72322f0978193a49ce91f15a4ede8eedb1b3fa8fc162340a0a71a867",
+      "us_address": "0x800C5D68",
+      "whole_linked_C_sha256": "de559171e6742f8e8e815e1bc16c0e367f6fda24a7c6497e8ee46028337aeac3"
+     },
+     {
+      "label": "following",
+      "name": "PrepareXA",
+      "address": "0x800c64fc",
+      "size": 112,
+      "target_sha256": "f07a209505aeb97d3bf440f53a2431d99345a6d6b7bb124f4d28b818aa5cd82a",
+      "us_address": "0x800C5E64",
+      "whole_linked_C_sha256": "2b6f722c2ac0c60c6f214fb66dd48aa0da3121e79e0b1a9f1eaefd41c76129c4"
+     }
+    ],
+    "unique_complete_anchored_window_count": 1,
+    "complete_anchored_window_sha256": "f3015d836bb995b171704c8825cac9f4b9c6f734f7d4a05b9a83f9e445ff1596",
+    "reference_pairs": [
+     {
+      "offset": 28,
+      "kind": "indexed_absolute",
+      "source_address": "0x80121fe8",
+      "target_address": "0x80122cd0",
+      "role": "minimum_address_view",
+      "symbols": [
+       "SfData_80121FE8"
+      ]
+     }
+    ],
+    "original_executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+    "original_core_sha256": "3a38af34fb234a1b46f3e7790ad8b4521bca28616147c554b5e4d1d800cf261b",
+    "startup_gp": "0x80116944",
+    "source_supplier": "published_certified_C",
+    "code_classification": "published_C_no_new_assembly_approval",
+    "unique_C_bytes_added": 0,
+    "original_group_roots": [
+     {
+      "name": "GetGroupMember",
+      "address": "0x800c6428",
+      "size": 92,
+      "target_sha256": "041d24b1d9ad54f4dafc33a7db3ec573c800dc0bb896307d94e8efa39a9d306c",
+      "us_address": "0x800C5D90",
+      "source_function_sha256": "61d50c5c8a3fe00b2d8a4e9c317ce67720dd92740682548291e080801172cb4d",
+      "normalized_sha256": "b62ad24ad41a3cc8d4b10b6d21045162e5721dfa06e0bf39684e8f99b657ddb1",
+      "original_graph": {
+       "reachable_instruction_offsets": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64,
+        68,
+        72,
+        76,
+        80,
+        84
+       ],
+       "delay_slot_offsets": [
+        88
+       ],
+       "return_offsets": [
+        84
+       ],
+       "checked_reachable_end_exclusive": 92,
+       "unknown_transfers": [],
+       "external_tail_transfers": [],
+       "original_reachable_paths_closed": true,
+       "unknown_interior_offsets": [],
+       "trailing_context_bytes_not_assigned_to_code": 0
+      },
+      "reference_pairs": [
+       {
+        "offset": 24,
+        "kind": "absolute",
+        "source_address": "0x80121fea",
+        "target_address": "0x80122cd2"
+       }
+      ]
+     },
+     {
+      "name": "sub_800C5DEC",
+      "address": "0x800c6484",
+      "size": 80,
+      "target_sha256": "097c0828ad2ffa606ab1c1e60b889403d6fd85031269c8da9b4e9dc66dee8906",
+      "us_address": "0x800C5DEC",
+      "source_function_sha256": "f6ca93e40047a59d2844972d96aea610d4bcab2d937acf28bb6574810c9da21f",
+      "normalized_sha256": "ff36d262daabda93b95bf4c5277406a36642cc82827efbef662b030a76160e30",
+      "original_graph": {
+       "reachable_instruction_offsets": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64,
+        68,
+        72
+       ],
+       "delay_slot_offsets": [
+        76
+       ],
+       "return_offsets": [
+        72
+       ],
+       "checked_reachable_end_exclusive": 80,
+       "unknown_transfers": [],
+       "external_tail_transfers": [],
+       "original_reachable_paths_closed": true,
+       "unknown_interior_offsets": [],
+       "trailing_context_bytes_not_assigned_to_code": 0
+      },
+      "reference_pairs": [
+       {
+        "offset": 24,
+        "kind": "absolute",
+        "source_address": "0x80121fea",
+        "target_address": "0x80122cd2"
+       }
+      ]
+     },
+     {
+      "name": "sub_800C5E3C",
+      "address": "0x800c64d4",
+      "size": 40,
+      "target_sha256": "063441a6f807dee1681642bda4306f182e9d8164fe80785defe9d1cabdd719a9",
+      "us_address": "0x800C5E3C",
+      "source_function_sha256": "b7ed8e540d1ace2695b6d00879571157a8d8002c7ca2f3541b25cbaf75e0cba5",
+      "normalized_sha256": "6002d1b7e847ad7b4d8309155998bd1fab5cd2c6e3b722132eafc09a8b119f7c",
+      "original_graph": {
+       "reachable_instruction_offsets": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32
+       ],
+       "delay_slot_offsets": [
+        36
+       ],
+       "return_offsets": [
+        32
+       ],
+       "checked_reachable_end_exclusive": 40,
+       "unknown_transfers": [],
+       "external_tail_transfers": [],
+       "original_reachable_paths_closed": true,
+       "unknown_interior_offsets": [],
+       "trailing_context_bytes_not_assigned_to_code": 0
+      },
+      "reference_pairs": [
+       {
+        "offset": 28,
+        "kind": "indexed_absolute",
+        "source_address": "0x80121fe8",
+        "target_address": "0x80122cd0"
+       }
+      ]
+     }
+    ],
+    "group_internal_boundaries_independently_closed": true,
+    "first_linked_artifact_sha256": "8b10411f3bc11750090b7e7788106fbf759ea4d5e7f9a45363619b92ede9b4c8",
+    "second_linked_artifact_sha256": "8b10411f3bc11750090b7e7788106fbf759ea4d5e7f9a45363619b92ede9b4c8",
+    "preprocessed_sha256": "ded8fee576d544e70d55904af205b7d9118d7d63daa1aad7053796f26e71828e",
+    "two_fresh_entire_ELFs_identical": true,
+    "all_candidate_named_field_and_alias_addends_verified": true,
+    "retained_named_field_witnesses": [
+     {
+      "name": "WeaponReload",
+      "symbol": "gWeaponInfo",
+      "addend": 9,
+      "hi": 44,
+      "lo": 52,
+      "operation": "LBU",
+      "US": {
+       "entry": "0x800463D0",
+       "base": "0x8010C384",
+       "effective": "0x8010c38d",
+       "target_sha256": "4a3de61b1976fdc012b886642d994431dccfe2db45cace0baba37538eeee68e0"
+      },
+      "I": {
+       "entry": "0x80046d28",
+       "base": "0x8010CEE4",
+       "effective": "0x8010ceed",
+       "target_sha256": "7a26da74f08b8e5cb429a291cc80373df9485daef32c4cd29bdd6afc0d46de82"
+      },
+      "object_sha256": "328c87c38012880172bbe14b3f0f6627ed3740effb710d79b3d2f6709f8d6d88",
+      "elf_sha256": "48c7911a5350b147b60439de3d8ae61ce534e9c5c6c7c2f3a0fe889092bcf845",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     },
+     {
+      "name": "WeaponAddAmmo",
+      "symbol": "gWeaponInfo",
+      "addend": 9,
+      "hi": 40,
+      "lo": 48,
+      "operation": "LBU",
+      "US": {
+       "entry": "0x80045554",
+       "base": "0x8010C384",
+       "effective": "0x8010c38d",
+       "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+      },
+      "I": {
+       "entry": "0x80045eac",
+       "base": "0x8010CEE4",
+       "effective": "0x8010ceed",
+       "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+      },
+      "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+      "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     },
+     {
+      "name": "WeaponAddAmmo",
+      "symbol": "gWeaponInfo",
+      "addend": 9,
+      "hi": 232,
+      "lo": 240,
+      "operation": "LBU",
+      "US": {
+       "entry": "0x80045554",
+       "base": "0x8010C384",
+       "effective": "0x8010c38d",
+       "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+      },
+      "I": {
+       "entry": "0x80045eac",
+       "base": "0x8010CEE4",
+       "effective": "0x8010ceed",
+       "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+      },
+      "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+      "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     },
+     {
+      "name": "WeaponAddAmmo",
+      "symbol": "gWeaponInfo",
+      "addend": 12,
+      "hi": 64,
+      "lo": 72,
+      "operation": "LW",
+      "US": {
+       "entry": "0x80045554",
+       "base": "0x8010C384",
+       "effective": "0x8010c390",
+       "target_sha256": "b21bb3682e951f1d236f2246cbec1feaaeba6b9bd459618f3c09a36f43361817"
+      },
+      "I": {
+       "entry": "0x80045eac",
+       "base": "0x8010CEE4",
+       "effective": "0x8010cef0",
+       "target_sha256": "61e25b6d9ce8210d3eb0b57d2b86ac5e5235719384f11fce25685713e96c5e0d"
+      },
+      "object_sha256": "2256ea0168d305ba1240d8977b3a988913a2537c63a20e7ebf284c8f3b9d83a1",
+      "elf_sha256": "ca0b70ebdb670ca97614a13323ab1083c472543d405d5fba1ed3226f535c0612",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     },
+     {
+      "name": "SoundSeqCallback",
+      "symbol": "SfData_80121FE8",
+      "addend": 2,
+      "hi": 168,
+      "lo": 172,
+      "operation": "ADDIU",
+      "US": {
+       "entry": "0x800C4B1C",
+       "base": "0x80121FE8",
+       "effective": "0x80121fea",
+       "target_sha256": "41f5e4525d7f16df85ffe5a7426525f9e20898e60d43f139f369b715ea3664ea"
+      },
+      "I": {
+       "entry": "0x800c51b4",
+       "base": "0x80122cd0",
+       "effective": "0x80122cd2",
+       "target_sha256": "4060a8828c59b4d7b68557b6db993a986f6afab97bb1541552e50a66d090bdc7"
+      },
+      "object_sha256": "8554042fe6de28900bbcf842eb2fe4b3d8d2f1ab5b521a0b34adfab992f983ae",
+      "elf_sha256": "be9a2e7a6431ea060532334b983535002fe1b3c6b9186e81f8559a80902b6cec",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     },
+     {
+      "name": "SoundSeqCallback",
+      "symbol": "SfData_80121FE8",
+      "addend": 2,
+      "hi": 904,
+      "lo": 908,
+      "operation": "ADDIU",
+      "US": {
+       "entry": "0x800C4B1C",
+       "base": "0x80121FE8",
+       "effective": "0x80121fea",
+       "target_sha256": "41f5e4525d7f16df85ffe5a7426525f9e20898e60d43f139f369b715ea3664ea"
+      },
+      "I": {
+       "entry": "0x800c51b4",
+       "base": "0x80122cd0",
+       "effective": "0x80122cd2",
+       "target_sha256": "4060a8828c59b4d7b68557b6db993a986f6afab97bb1541552e50a66d090bdc7"
+      },
+      "object_sha256": "8554042fe6de28900bbcf842eb2fe4b3d8d2f1ab5b521a0b34adfab992f983ae",
+      "elf_sha256": "be9a2e7a6431ea060532334b983535002fe1b3c6b9186e81f8559a80902b6cec",
+      "whole_retained_object_ELF_current_C_and_both_originals_authenticated": true
+     }
+    ],
+    "no_original_allocation_declaration_or_Data_credit": true,
+    "round": "round29",
+    "full_function_sha256": "063441a6f807dee1681642bda4306f182e9d8164fe80785defe9d1cabdd719a9",
+    "original_executable_scope_authenticated": true,
+    "complete_source_bytes_independently_verified": true,
+    "proof_kind": "Italian_only_unique_complete_original_bracket_named_indexed_roles_two_whole_C_builds",
+    "unique_Data_bytes_added": 0,
+    "limits": [
+     "Existing certified US weapon/sound/display C only; no unique C or Data.",
+     "No emitted inline ASM in these seven roots; display neighbors remain uncredited.",
+     "Weapon subfields, sound +2 alias and independently placed display words are minimum views only; no allocation or Data claim.",
+     "Other regions paused under the Italian-first user direction."
+    ],
+    "historical_original_qualification": {
+     "published_us_pin": "6109d86327808f6272e083d2b690e6b6316e38f4",
+     "first_entire_artifact": "local/catchup/weapon-sound-6109/build/SCES_019.13_MAIN/sub_800C5E3C/first-function.elf",
+     "second_entire_artifact": "local/catchup/weapon-sound-6109/build/SCES_019.13_MAIN/sub_800C5E3C/function.elf",
+     "second_linked_artifact_sha256": "d47c643d7df92e61815db4967a531c1ddd789ed73f25f8abffd224776edfabae"
+    },
+    "actual_published_tree_compiler_profile_headers_and_whole_C_rechecked": true
+   }
+  },
+  {
+   "name": "EGSDisplaySetFlashlightFrame",
+   "proof": {
+    "name": "EGSDisplaySetFlashlightFrame",
+    "address": "0x800cce5c",
+    "us_address": "0x800CC74C",
+    "size": 8,
+    "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+    "source_path": "src/main/egsdisp.c",
+    "source_body_sha256": "243bc86152bd4b5462dcc5d8c95196ae5ecef1bc005c2a8cfb9e29f14fa7edc4",
+    "published_us_pin": "d21c2a194444d8eaf34381b6f35cd0b19eb196ae",
+    "normalized_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0
+     ],
+     "delay_slot_offsets": [
+      4
+     ],
+     "return_offsets": [
+      0
+     ],
+     "checked_reachable_end_exclusive": 8,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "original_anchors": [
+     {
+      "label": "previous",
+      "name": "EGSDisplayRegisterFaceCollisionAnim",
+      "address": "0x800CCE3C",
+      "size": 32,
+      "target_sha256": "e6d8147413989f69125f1c82e277e09bbcfbaa97d2dafc3044c0cdef48ba4081",
+      "us_address": "0x800cc72c",
+      "whole_linked_C_sha256": "da6af47c21b6ade211da0ec8a5caab19fd49964a09403e39cef555f24c13ea9b"
+     },
+     {
+      "label": "following",
+      "name": "EGSDisplaySetFlashTime",
+      "address": "0x800ccea0",
+      "size": 24,
+      "target_sha256": "f43b53e10e5ae444cc7cc65cf7b09da6c485bb7c5456803e7be1bab918e7408c",
+      "us_address": "0x800CC790",
+      "whole_linked_C_sha256": "4cb84d0e3676aabfbae9e350e234de95924d0cebe7ac76f39d6bdfa25b9b3fa0"
+     }
+    ],
+    "unique_complete_anchored_window_count": 1,
+    "complete_anchored_window_sha256": "cdf1000310945a2f580e95c964da8ac72d406a9fc618fda1686569ee36db78b6",
+    "reference_pairs": [],
+    "original_executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+    "original_core_sha256": "3a38af34fb234a1b46f3e7790ad8b4521bca28616147c554b5e4d1d800cf261b",
+    "startup_gp": "0x80116944",
+    "source_supplier": "published_certified_C",
+    "code_classification": "published_C_no_new_assembly_approval",
+    "unique_C_bytes_added": 0,
+    "original_group_roots": [
+     {
+      "name": "EGSDisplaySetFlashlightFrame",
+      "address": "0x800cce5c",
+      "size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "us_address": "0x800CC74C",
+      "source_function_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "normalized_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "original_graph": {
+       "reachable_instruction_offsets": [
+        0
+       ],
+       "delay_slot_offsets": [
+        4
+       ],
+       "return_offsets": [
+        0
+       ],
+       "checked_reachable_end_exclusive": 8,
+       "unknown_transfers": [],
+       "external_tail_transfers": [],
+       "original_reachable_paths_closed": true,
+       "unknown_interior_offsets": [],
+       "trailing_context_bytes_not_assigned_to_code": 0
+      },
+      "reference_pairs": []
+     },
+     {
+      "name": "EGSDisplaySetFlashlightParameters",
+      "address": "0x800cce64",
+      "size": 60,
+      "target_sha256": "cc6f3afd974ce09065190e617eb13b6f4a4360b34eb6df7ff800ed3ae6bcb7b0",
+      "us_address": "0x800CC754",
+      "source_function_sha256": "eef2fae733ded932c7ea450af4d19633bf71d57b8791b0c45dfc3cbaa7acb41e",
+      "normalized_sha256": "55567aee00d9e45855dc89c4eb2648b9a5432ed682a123cc551493e668218e09",
+      "original_graph": {
+       "reachable_instruction_offsets": [
+        0,
+        4,
+        8,
+        12,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52
+       ],
+       "delay_slot_offsets": [
+        16,
+        56
+       ],
+       "return_offsets": [
+        52
+       ],
+       "checked_reachable_end_exclusive": 60,
+       "unknown_transfers": [],
+       "external_tail_transfers": [],
+       "original_reachable_paths_closed": true,
+       "unknown_interior_offsets": [],
+       "trailing_context_bytes_not_assigned_to_code": 0
+      },
+      "reference_pairs": [
+       {
+        "offset": 40,
+        "kind": "absolute",
+        "source_address": "0x800d37ec",
+        "target_address": "0x800d3f10"
+       },
+       {
+        "offset": 48,
+        "kind": "absolute",
+        "source_address": "0x800d37e8",
+        "target_address": "0x800d3f0c"
+       }
+      ]
+     }
+    ],
+    "group_internal_boundaries_independently_closed": true,
+    "first_linked_artifact_sha256": "b3497a5794261a038aa755df1d00b9abf88a9a7705279bfb0fc9510d9725a4b6",
+    "second_linked_artifact_sha256": "b3497a5794261a038aa755df1d00b9abf88a9a7705279bfb0fc9510d9725a4b6",
+    "preprocessed_sha256": "247b901de3b256fc166487358cdfc5e7f8a8d05add3942e4e395371532c35165",
+    "two_fresh_entire_ELFs_identical": true,
+    "display_block_sha256": "522843654b98a2b8742e189e52097323f8155610fe6b58c0c018163864ec3fe6",
+    "named_retained_placement_witnesses": [
+     {
+      "name": "EGSDisplaySetFlashTime",
+      "symbol": "gFlashIntensity",
+      "addend": 0,
+      "hi": 8,
+      "lo": 12,
+      "operation": "SW",
+      "US": {
+       "entry": "0x800CC790",
+       "base": "0x800D37F0",
+       "effective": "0x800d37f0",
+       "target_sha256": "b80a2f894518a0ea9be5eb73d8ceca1c3b69028d89be765dfcc966277a5bda9b"
+      },
+      "I": {
+       "entry": "0x800ccea0",
+       "base": "0x800d3f14",
+       "effective": "0x800d3f14",
+       "target_sha256": "f43b53e10e5ae444cc7cc65cf7b09da6c485bb7c5456803e7be1bab918e7408c"
+      },
+      "object_sha256": "9faa6784a993794fa367a8407b695426b3cc29a1e8727133c2a9027cdcfdde98",
+      "elf_sha256": "4cb84d0e3676aabfbae9e350e234de95924d0cebe7ac76f39d6bdfa25b9b3fa0",
+      "entire_retained_object_ELF_current_C_and_originals_authenticated": true
+     },
+     {
+      "name": "EGSDisplaySetAmbientLight",
+      "symbol": "gAmbientLight",
+      "addend": 0,
+      "hi": 16,
+      "lo": 20,
+      "operation": "SW",
+      "US": {
+       "entry": "0x800CD7E8",
+       "base": "0x800D37F4",
+       "effective": "0x800d37f4",
+       "target_sha256": "f4568c40fa38ff7e2266553ff9080bde978c138175fa967b80ae1af2992d8f45"
+      },
+      "I": {
+       "entry": "0x800CDF0C",
+       "base": "0x800D3F18",
+       "effective": "0x800d3f18",
+       "target_sha256": "98e868e0dc5528f563c99d114d9dcd7bfd725b354415f0a72e60361d8f9153cb"
+      },
+      "object_sha256": "32ee7b8c23f7532a021f0ae7a10b22a469a5a8661b6c7eaf2f2861aa39725bef",
+      "elf_sha256": "302f1a1352ea168e1f96e85a8e8ad21db5928c4dbbda1d78c0194bea08b7d3b5",
+      "entire_retained_object_ELF_current_C_and_originals_authenticated": true
+     },
+     {
+      "name": "EGSDisplayFadeClear",
+      "symbol": "gAmbientLight",
+      "addend": 0,
+      "hi": 0,
+      "lo": 4,
+      "operation": "LBU",
+      "US": {
+       "entry": "0x800CA750",
+       "base": "0x800D37F4",
+       "effective": "0x800d37f4",
+       "target_sha256": "6b2a58209d9a40afbb5881855c3963934720bde7417f13f6c087ee9fbbcbe957"
+      },
+      "I": {
+       "entry": "0x800cae88",
+       "base": "0x800D3F18",
+       "effective": "0x800d3f18",
+       "target_sha256": "cef7fd0ee9a2d2dd23c9be839856f4b6bde1b6d46e8f1f254fce831c46a7da18"
+      },
+      "object_sha256": "4f888853bfa83de9634f34310b8996dc64b659bc4ce1a1442034816c9bb675b5",
+      "elf_sha256": "ff3ace528bcf7717d281693922fe9b781e8407ef5d28013128461bd482d57ff4",
+      "entire_retained_object_ELF_current_C_and_originals_authenticated": true
+     }
+    ],
+    "no_allocation_neighbor_code_assembly_or_Data_credit": true,
+    "round": "round29",
+    "full_function_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+    "original_executable_scope_authenticated": true,
+    "complete_source_bytes_independently_verified": true,
+    "proof_kind": "Italian_only_unique_complete_original_bracket_named_indexed_roles_two_whole_C_builds",
+    "unique_Data_bytes_added": 0,
+    "limits": [
+     "Existing certified US weapon/sound/display C only; no unique C or Data.",
+     "No emitted inline ASM in these seven roots; display neighbors remain uncredited.",
+     "Weapon subfields, sound +2 alias and independently placed display words are minimum views only; no allocation or Data claim.",
+     "Other regions paused under the Italian-first user direction."
+    ],
+    "historical_original_qualification": {
+     "published_us_pin": "6109d86327808f6272e083d2b690e6b6316e38f4",
+     "first_entire_artifact": "local/catchup/flashlight-6109/build/SCES_019.13_MAIN/EGSDisplaySetFlashlightFrame/first-function.elf",
+     "second_entire_artifact": "local/catchup/flashlight-6109/build/SCES_019.13_MAIN/EGSDisplaySetFlashlightFrame/function.elf",
+     "second_linked_artifact_sha256": "9c184b14dd65bdf0102276fd68ba85df3258c5ba0df20192bc6b405e92402aab"
+    },
+    "actual_published_tree_compiler_profile_headers_and_whole_C_rechecked": true,
+    "independently_checked_original_neighbors": [
+     {
+      "us": {
+       "name": "sub_800D3100",
+       "address": "0x800D3100",
+       "size": 1704,
+       "target_sha256": "5021f88a097caf910cc1cf8b045abd8a2bc91815ae4f303a299bbc686bfbb9f8",
+       "compiler": "gcc-2.7.2-psx",
+       "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfStreamFlags,D_80116454,SfWord_80116928,SfWord_80116AE0,SfWord_80116070,SfWord_80116448,gFlashEffect,gFogFlag,gTerrainFog"
+       ],
+       "forced_match": [
+        "register_hint",
+        "asm_barrier",
+        "volatile",
+        "offset_arithmetic",
+        "shaping_local",
+        "duplicate_alias",
+        "srav_asm"
+       ],
+       "srav_sites": [
+        "0x800D3170",
+        "0x800D32AC"
+       ]
+      },
+      "italian": "0x800d3824",
+      "target_sha256": "ada6a3b45f53b65454d02696de16f3233510c78e83f369766feb50716d62a12e",
+      "raw_equal": false,
+      "normalized_sha256": "5e8e0e7d4db896ad82fc107ca59234b36f493673ba08518a57ab7d498b06ac4a",
+      "return_offset": 1696,
+      "independently_rechecked_original_graph": {
+       "reachable_instruction_offsets": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64,
+        68,
+        72,
+        76,
+        80,
+        88,
+        92,
+        96,
+        100,
+        104,
+        108,
+        112,
+        116,
+        120,
+        124,
+        128,
+        132,
+        136,
+        140,
+        144,
+        148,
+        152,
+        156,
+        160,
+        164,
+        168,
+        172,
+        176,
+        180,
+        184,
+        188,
+        192,
+        196,
+        200,
+        204,
+        208,
+        212,
+        216,
+        220,
+        224,
+        228,
+        232,
+        236,
+        240,
+        244,
+        248,
+        252,
+        256,
+        260,
+        268,
+        276,
+        280,
+        284,
+        288,
+        292,
+        296,
+        300,
+        304,
+        312,
+        316,
+        320,
+        328,
+        332,
+        336,
+        344,
+        348,
+        352,
+        356,
+        364,
+        368,
+        372,
+        376,
+        380,
+        388,
+        392,
+        400,
+        404,
+        408,
+        412,
+        416,
+        424,
+        428,
+        432,
+        440,
+        444,
+        448,
+        452,
+        456,
+        460,
+        464,
+        468,
+        472,
+        476,
+        480,
+        484,
+        488,
+        492,
+        496,
+        500,
+        504,
+        508,
+        512,
+        516,
+        524,
+        528,
+        532,
+        540,
+        544,
+        552,
+        560,
+        564,
+        568,
+        572,
+        576,
+        584,
+        588,
+        592,
+        596,
+        600,
+        604,
+        608,
+        612,
+        616,
+        620,
+        628,
+        632,
+        636,
+        644,
+        648,
+        652,
+        656,
+        660,
+        664,
+        668,
+        672,
+        676,
+        680,
+        684,
+        688,
+        692,
+        700,
+        704,
+        708,
+        712,
+        720,
+        724,
+        728,
+        732,
+        736,
+        740,
+        744,
+        748,
+        752,
+        756,
+        760,
+        764,
+        768,
+        776,
+        780,
+        784,
+        788,
+        796,
+        800,
+        804,
+        812,
+        816,
+        820,
+        824,
+        832,
+        836,
+        840,
+        848,
+        852,
+        856,
+        864,
+        868,
+        876,
+        880,
+        884,
+        892,
+        896,
+        900,
+        904,
+        912,
+        916,
+        920,
+        924,
+        928,
+        936,
+        940,
+        944,
+        948,
+        952,
+        960,
+        964,
+        968,
+        972,
+        976,
+        980,
+        988,
+        992,
+        996,
+        1000,
+        1004,
+        1008,
+        1012,
+        1016,
+        1020,
+        1028,
+        1032,
+        1036,
+        1040,
+        1044,
+        1052,
+        1056,
+        1060,
+        1064,
+        1068,
+        1072,
+        1076,
+        1080,
+        1084,
+        1088,
+        1092,
+        1100,
+        1104,
+        1108,
+        1112,
+        1116,
+        1124,
+        1128,
+        1132,
+        1136,
+        1140,
+        1144,
+        1148,
+        1152,
+        1156,
+        1160,
+        1168,
+        1172,
+        1180,
+        1184,
+        1188,
+        1192,
+        1196,
+        1200,
+        1204,
+        1212,
+        1220,
+        1224,
+        1232,
+        1240,
+        1248,
+        1252,
+        1256,
+        1264,
+        1268,
+        1276,
+        1280,
+        1284,
+        1288,
+        1296,
+        1300,
+        1304,
+        1308,
+        1312,
+        1316,
+        1320,
+        1324,
+        1328,
+        1332,
+        1340,
+        1344,
+        1348,
+        1352,
+        1356,
+        1360,
+        1364,
+        1368,
+        1372,
+        1376,
+        1384,
+        1392,
+        1396,
+        1400,
+        1404,
+        1408,
+        1412,
+        1420,
+        1424,
+        1432,
+        1436,
+        1444,
+        1448,
+        1452,
+        1456,
+        1460,
+        1468,
+        1472,
+        1476,
+        1480,
+        1484,
+        1488,
+        1492,
+        1496,
+        1504,
+        1508,
+        1512,
+        1516,
+        1520,
+        1524,
+        1528,
+        1532,
+        1536,
+        1544,
+        1548,
+        1552,
+        1560,
+        1564,
+        1568,
+        1576,
+        1580,
+        1584,
+        1592,
+        1596,
+        1600,
+        1604,
+        1612,
+        1620,
+        1624,
+        1628,
+        1632,
+        1640,
+        1644,
+        1652,
+        1656,
+        1660,
+        1664,
+        1668,
+        1672,
+        1676,
+        1680,
+        1684,
+        1688,
+        1692,
+        1696
+       ],
+       "delay_slot_offsets": [
+        84,
+        264,
+        272,
+        308,
+        324,
+        340,
+        360,
+        384,
+        396,
+        420,
+        436,
+        520,
+        536,
+        548,
+        556,
+        580,
+        624,
+        640,
+        696,
+        716,
+        772,
+        792,
+        808,
+        828,
+        844,
+        860,
+        872,
+        888,
+        908,
+        932,
+        956,
+        984,
+        1024,
+        1048,
+        1096,
+        1120,
+        1164,
+        1176,
+        1208,
+        1216,
+        1228,
+        1236,
+        1244,
+        1260,
+        1272,
+        1292,
+        1336,
+        1380,
+        1388,
+        1416,
+        1428,
+        1440,
+        1464,
+        1500,
+        1540,
+        1556,
+        1572,
+        1588,
+        1608,
+        1616,
+        1636,
+        1648,
+        1700
+       ],
+       "return_offsets": [
+        1696
+       ],
+       "checked_reachable_end_exclusive": 1704,
+       "unknown_transfers": [],
+       "external_tail_transfers": [],
+       "original_reachable_paths_closed": true,
+       "unknown_interior_offsets": [],
+       "trailing_context_bytes_not_assigned_to_code": 0
+      },
+      "placement_only_not_C_or_assembly_or_Data_credit": true
+     },
+     {
+      "us": {
+       "name": "EGSDisplaySetupGTENoLight",
+       "address": "0x800D37FC",
+       "size": 476,
+       "asm_source": "src/asm/egs_display_setup_gte_no_light.s",
+       "target_sha256": "857d49e266cc8fd40588092b8a3fcdb45404b1e8690e29f38a0f5e1855c6625b"
+      },
+      "italian": "0x800d3f20",
+      "target_sha256": "857d49e266cc8fd40588092b8a3fcdb45404b1e8690e29f38a0f5e1855c6625b",
+      "raw_equal": true,
+      "normalized_sha256": "857d49e266cc8fd40588092b8a3fcdb45404b1e8690e29f38a0f5e1855c6625b",
+      "return_offset": 468,
+      "independently_rechecked_original_graph": {
+       "reachable_instruction_offsets": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64,
+        68,
+        72,
+        76,
+        80,
+        84,
+        88,
+        92,
+        96,
+        100,
+        104,
+        108,
+        112,
+        116,
+        120,
+        124,
+        128,
+        132,
+        136,
+        140,
+        144,
+        148,
+        152,
+        156,
+        160,
+        164,
+        168,
+        172,
+        176,
+        180,
+        184,
+        188,
+        192,
+        196,
+        200,
+        204,
+        208,
+        212,
+        216,
+        220,
+        224,
+        228,
+        232,
+        236,
+        240,
+        244,
+        248,
+        252,
+        256,
+        260,
+        264,
+        268,
+        272,
+        276,
+        280,
+        284,
+        288,
+        292,
+        296,
+        300,
+        304,
+        308,
+        312,
+        316,
+        320,
+        324,
+        328,
+        332,
+        336,
+        340,
+        344,
+        348,
+        352,
+        356,
+        360,
+        364,
+        368,
+        372,
+        376,
+        380,
+        384,
+        388,
+        392,
+        396,
+        400,
+        404,
+        408,
+        412,
+        416,
+        420,
+        424,
+        428,
+        432,
+        436,
+        440,
+        444,
+        448,
+        452,
+        456,
+        460,
+        464,
+        468
+       ],
+       "delay_slot_offsets": [
+        472
+       ],
+       "return_offsets": [
+        468
+       ],
+       "checked_reachable_end_exclusive": 476,
+       "unknown_transfers": [],
+       "external_tail_transfers": [],
+       "original_reachable_paths_closed": true,
+       "unknown_interior_offsets": [],
+       "trailing_context_bytes_not_assigned_to_code": 0
+      },
+      "placement_only_not_C_or_assembly_or_Data_credit": true
+     }
+    ],
+    "display_data_interval_placement_only": {
+     "source_address": "0x800d37a8",
+     "target_address": "0x800d3ecc",
+     "size": 84,
+     "sha256": "522843654b98a2b8742e189e52097323f8155610fe6b58c0c018163864ec3fe6",
+     "all_seven_slots": [
+      {
+       "name": "lowColor",
+       "source_path": "src/data/low_color.c",
+       "address": "0x800D37A8",
+       "size": 4,
+       "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+       "evidence": "Prototype SIPHON.MAP 0x800CDAAC. Start of an identical 84-byte display data block after jr ra and its delay slot at 0x800D37A0.",
+       "italian": "0x800d3ecc",
+       "offset": 0
+      },
+      {
+       "name": "SfEgsEmdaStrings",
+       "source_path": "src/data/egs_emda.c",
+       "address": "0x800D37AC",
+       "size": 60,
+       "sha256": "dd0b334bc5baa06eefb0a99b00dbf82058000e04267a8db265e6ffab50a3edfd",
+       "evidence": "Authored group name. Three NUL-terminated diagnostic and file strings between lowColor and gFlashlightShift, identical to prototype 0x800CDAB0.",
+       "italian": "0x800d3ed0",
+       "offset": 4
+      },
+      {
+       "name": "gFlashlightShift",
+       "source_path": "src/data/display_defaults.c",
+       "address": "0x800D37E8",
+       "size": 4,
+       "sha256": "07ff8009033955c773aa19ed65ad883cd83f896d1cf9a628f5f1a1109f85eae8",
+       "evidence": "Prototype SIPHON.MAP 0x800CDAEC. EGSDisplaySetFlashlightParameters writes the packed shifts at 0x800CC784.",
+       "italian": "0x800d3f0c",
+       "offset": 64
+      },
+      {
+       "name": "gFlashlightIntensity",
+       "source_path": "src/data/display_defaults.c",
+       "address": "0x800D37EC",
+       "size": 4,
+       "sha256": "29374cfdd45d8433713bb3252954e48841401c4ee254a651cfffd2287f5360de",
+       "evidence": "Prototype SIPHON.MAP 0x800CDAF0. EGSDisplaySetFlashlightParameters writes the clamped value at 0x800CC77C.",
+       "italian": "0x800d3f10",
+       "offset": 68
+      },
+      {
+       "name": "gFlashIntensity",
+       "source_path": "src/data/display_defaults.c",
+       "address": "0x800D37F0",
+       "size": 4,
+       "sha256": "3f56473d402a3176f3cb8bbe1a85ae9805d876cb1a8398188774c6afc929cb8b",
+       "evidence": "Prototype SIPHON.MAP 0x800CDAF4. Stores at 0x800CC79C and 0x800CC7B0, load at 0x800D4968.",
+       "italian": "0x800d3f14",
+       "offset": 72
+      },
+      {
+       "name": "gAmbientLight",
+       "source_path": "src/data/display_defaults.c",
+       "address": "0x800D37F4",
+       "size": 4,
+       "sha256": "f62a189bbc9901b9bfe27e2299e8edb014560cdd50c0b2095f9b2608414736b5",
+       "evidence": "Prototype SIPHON.MAP 0x800CDAF8. EGSDisplaySetAmbientLight writes the packed word at 0x800CD7FC. MENU reads its high byte at 0x801411C4.",
+       "italian": "0x800d3f18",
+       "offset": 76
+      },
+      {
+       "name": "gCollidePolys",
+       "source_path": "src/data/display_defaults.c",
+       "address": "0x800D37F8",
+       "size": 4,
+       "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+       "evidence": "Prototype SIPHON.MAP 0x800CDAFC. Last word before the display setup prologue at 0x800D37FC, aligned with prototype 0x800CDB00.",
+       "italian": "0x800d3f1c",
+       "offset": 80
+      }
+     ],
+     "unique_in_each_authenticated_original": true,
+     "no_original_allocation_declaration_C_ASM_or_Data_credit": true
+    }
+   }
+  },
+  {
+   "name": "EGSDisplaySetFlashlightParameters",
+   "proof": {
+    "name": "EGSDisplaySetFlashlightParameters",
+    "address": "0x800cce64",
+    "us_address": "0x800CC754",
+    "size": 60,
+    "target_sha256": "cc6f3afd974ce09065190e617eb13b6f4a4360b34eb6df7ff800ed3ae6bcb7b0",
+    "source_path": "src/main/egsdisp.c",
+    "source_body_sha256": "1c94d4001f1f803fcc78fe2dd4787844493b7221d3a9dd29688e9b36c8702519",
+    "published_us_pin": "d21c2a194444d8eaf34381b6f35cd0b19eb196ae",
+    "normalized_sha256": "55567aee00d9e45855dc89c4eb2648b9a5432ed682a123cc551493e668218e09",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      12,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52
+     ],
+     "delay_slot_offsets": [
+      16,
+      56
+     ],
+     "return_offsets": [
+      52
+     ],
+     "checked_reachable_end_exclusive": 60,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "original_anchors": [
+     {
+      "label": "previous",
+      "name": "EGSDisplayRegisterFaceCollisionAnim",
+      "address": "0x800CCE3C",
+      "size": 32,
+      "target_sha256": "e6d8147413989f69125f1c82e277e09bbcfbaa97d2dafc3044c0cdef48ba4081",
+      "us_address": "0x800cc72c",
+      "whole_linked_C_sha256": "da6af47c21b6ade211da0ec8a5caab19fd49964a09403e39cef555f24c13ea9b"
+     },
+     {
+      "label": "following",
+      "name": "EGSDisplaySetFlashTime",
+      "address": "0x800ccea0",
+      "size": 24,
+      "target_sha256": "f43b53e10e5ae444cc7cc65cf7b09da6c485bb7c5456803e7be1bab918e7408c",
+      "us_address": "0x800CC790",
+      "whole_linked_C_sha256": "4cb84d0e3676aabfbae9e350e234de95924d0cebe7ac76f39d6bdfa25b9b3fa0"
+     }
+    ],
+    "unique_complete_anchored_window_count": 1,
+    "complete_anchored_window_sha256": "cdf1000310945a2f580e95c964da8ac72d406a9fc618fda1686569ee36db78b6",
+    "reference_pairs": [
+     {
+      "offset": 40,
+      "kind": "absolute",
+      "source_address": "0x800d37ec",
+      "target_address": "0x800d3f10",
+      "role": "minimum_address_view",
+      "symbols": [
+       "gFlashlightIntensity"
+      ]
+     },
+     {
+      "offset": 48,
+      "kind": "absolute",
+      "source_address": "0x800d37e8",
+      "target_address": "0x800d3f0c",
+      "role": "minimum_address_view",
+      "symbols": [
+       "gFlashlightShift"
+      ]
+     }
+    ],
+    "original_executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+    "original_core_sha256": "3a38af34fb234a1b46f3e7790ad8b4521bca28616147c554b5e4d1d800cf261b",
+    "startup_gp": "0x80116944",
+    "source_supplier": "published_certified_C",
+    "code_classification": "published_C_no_new_assembly_approval",
+    "unique_C_bytes_added": 0,
+    "original_group_roots": [
+     {
+      "name": "EGSDisplaySetFlashlightFrame",
+      "address": "0x800cce5c",
+      "size": 8,
+      "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "us_address": "0x800CC74C",
+      "source_function_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "normalized_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+      "original_graph": {
+       "reachable_instruction_offsets": [
+        0
+       ],
+       "delay_slot_offsets": [
+        4
+       ],
+       "return_offsets": [
+        0
+       ],
+       "checked_reachable_end_exclusive": 8,
+       "unknown_transfers": [],
+       "external_tail_transfers": [],
+       "original_reachable_paths_closed": true,
+       "unknown_interior_offsets": [],
+       "trailing_context_bytes_not_assigned_to_code": 0
+      },
+      "reference_pairs": []
+     },
+     {
+      "name": "EGSDisplaySetFlashlightParameters",
+      "address": "0x800cce64",
+      "size": 60,
+      "target_sha256": "cc6f3afd974ce09065190e617eb13b6f4a4360b34eb6df7ff800ed3ae6bcb7b0",
+      "us_address": "0x800CC754",
+      "source_function_sha256": "eef2fae733ded932c7ea450af4d19633bf71d57b8791b0c45dfc3cbaa7acb41e",
+      "normalized_sha256": "55567aee00d9e45855dc89c4eb2648b9a5432ed682a123cc551493e668218e09",
+      "original_graph": {
+       "reachable_instruction_offsets": [
+        0,
+        4,
+        8,
+        12,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52
+       ],
+       "delay_slot_offsets": [
+        16,
+        56
+       ],
+       "return_offsets": [
+        52
+       ],
+       "checked_reachable_end_exclusive": 60,
+       "unknown_transfers": [],
+       "external_tail_transfers": [],
+       "original_reachable_paths_closed": true,
+       "unknown_interior_offsets": [],
+       "trailing_context_bytes_not_assigned_to_code": 0
+      },
+      "reference_pairs": [
+       {
+        "offset": 40,
+        "kind": "absolute",
+        "source_address": "0x800d37ec",
+        "target_address": "0x800d3f10"
+       },
+       {
+        "offset": 48,
+        "kind": "absolute",
+        "source_address": "0x800d37e8",
+        "target_address": "0x800d3f0c"
+       }
+      ]
+     }
+    ],
+    "group_internal_boundaries_independently_closed": true,
+    "first_linked_artifact_sha256": "09cf7337ca67489e5a93b28ff38f9ece8b1c263c6dec1e6bfbc02c1eb7e32753",
+    "second_linked_artifact_sha256": "09cf7337ca67489e5a93b28ff38f9ece8b1c263c6dec1e6bfbc02c1eb7e32753",
+    "preprocessed_sha256": "026df568633cf5f6ca3e6ac6154bb144d211b689b75b0f9e8da6d7611026e259",
+    "two_fresh_entire_ELFs_identical": true,
+    "display_block_sha256": "522843654b98a2b8742e189e52097323f8155610fe6b58c0c018163864ec3fe6",
+    "named_retained_placement_witnesses": [
+     {
+      "name": "EGSDisplaySetFlashTime",
+      "symbol": "gFlashIntensity",
+      "addend": 0,
+      "hi": 8,
+      "lo": 12,
+      "operation": "SW",
+      "US": {
+       "entry": "0x800CC790",
+       "base": "0x800D37F0",
+       "effective": "0x800d37f0",
+       "target_sha256": "b80a2f894518a0ea9be5eb73d8ceca1c3b69028d89be765dfcc966277a5bda9b"
+      },
+      "I": {
+       "entry": "0x800ccea0",
+       "base": "0x800d3f14",
+       "effective": "0x800d3f14",
+       "target_sha256": "f43b53e10e5ae444cc7cc65cf7b09da6c485bb7c5456803e7be1bab918e7408c"
+      },
+      "object_sha256": "9faa6784a993794fa367a8407b695426b3cc29a1e8727133c2a9027cdcfdde98",
+      "elf_sha256": "4cb84d0e3676aabfbae9e350e234de95924d0cebe7ac76f39d6bdfa25b9b3fa0",
+      "entire_retained_object_ELF_current_C_and_originals_authenticated": true
+     },
+     {
+      "name": "EGSDisplaySetAmbientLight",
+      "symbol": "gAmbientLight",
+      "addend": 0,
+      "hi": 16,
+      "lo": 20,
+      "operation": "SW",
+      "US": {
+       "entry": "0x800CD7E8",
+       "base": "0x800D37F4",
+       "effective": "0x800d37f4",
+       "target_sha256": "f4568c40fa38ff7e2266553ff9080bde978c138175fa967b80ae1af2992d8f45"
+      },
+      "I": {
+       "entry": "0x800CDF0C",
+       "base": "0x800D3F18",
+       "effective": "0x800d3f18",
+       "target_sha256": "98e868e0dc5528f563c99d114d9dcd7bfd725b354415f0a72e60361d8f9153cb"
+      },
+      "object_sha256": "32ee7b8c23f7532a021f0ae7a10b22a469a5a8661b6c7eaf2f2861aa39725bef",
+      "elf_sha256": "302f1a1352ea168e1f96e85a8e8ad21db5928c4dbbda1d78c0194bea08b7d3b5",
+      "entire_retained_object_ELF_current_C_and_originals_authenticated": true
+     },
+     {
+      "name": "EGSDisplayFadeClear",
+      "symbol": "gAmbientLight",
+      "addend": 0,
+      "hi": 0,
+      "lo": 4,
+      "operation": "LBU",
+      "US": {
+       "entry": "0x800CA750",
+       "base": "0x800D37F4",
+       "effective": "0x800d37f4",
+       "target_sha256": "6b2a58209d9a40afbb5881855c3963934720bde7417f13f6c087ee9fbbcbe957"
+      },
+      "I": {
+       "entry": "0x800cae88",
+       "base": "0x800D3F18",
+       "effective": "0x800d3f18",
+       "target_sha256": "cef7fd0ee9a2d2dd23c9be839856f4b6bde1b6d46e8f1f254fce831c46a7da18"
+      },
+      "object_sha256": "4f888853bfa83de9634f34310b8996dc64b659bc4ce1a1442034816c9bb675b5",
+      "elf_sha256": "ff3ace528bcf7717d281693922fe9b781e8407ef5d28013128461bd482d57ff4",
+      "entire_retained_object_ELF_current_C_and_originals_authenticated": true
+     }
+    ],
+    "no_allocation_neighbor_code_assembly_or_Data_credit": true,
+    "round": "round29",
+    "full_function_sha256": "cc6f3afd974ce09065190e617eb13b6f4a4360b34eb6df7ff800ed3ae6bcb7b0",
+    "original_executable_scope_authenticated": true,
+    "complete_source_bytes_independently_verified": true,
+    "proof_kind": "Italian_only_unique_complete_original_bracket_named_indexed_roles_two_whole_C_builds",
+    "unique_Data_bytes_added": 0,
+    "limits": [
+     "Existing certified US weapon/sound/display C only; no unique C or Data.",
+     "No emitted inline ASM in these seven roots; display neighbors remain uncredited.",
+     "Weapon subfields, sound +2 alias and independently placed display words are minimum views only; no allocation or Data claim.",
+     "Other regions paused under the Italian-first user direction."
+    ],
+    "historical_original_qualification": {
+     "published_us_pin": "6109d86327808f6272e083d2b690e6b6316e38f4",
+     "first_entire_artifact": "local/catchup/flashlight-6109/build/SCES_019.13_MAIN/EGSDisplaySetFlashlightParameters/first-function.elf",
+     "second_entire_artifact": "local/catchup/flashlight-6109/build/SCES_019.13_MAIN/EGSDisplaySetFlashlightParameters/function.elf",
+     "second_linked_artifact_sha256": "4f17a7cd47a6d9aea26d94f6ffda15ac5c608c17621cf5d1041d8d78096c3c1c"
+    },
+    "actual_published_tree_compiler_profile_headers_and_whole_C_rechecked": true,
+    "independently_checked_original_neighbors": [
+     {
+      "us": {
+       "name": "sub_800D3100",
+       "address": "0x800D3100",
+       "size": 1704,
+       "target_sha256": "5021f88a097caf910cc1cf8b045abd8a2bc91815ae4f303a299bbc686bfbb9f8",
+       "compiler": "gcc-2.7.2-psx",
+       "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=SfStreamFlags,D_80116454,SfWord_80116928,SfWord_80116AE0,SfWord_80116070,SfWord_80116448,gFlashEffect,gFogFlag,gTerrainFog"
+       ],
+       "forced_match": [
+        "register_hint",
+        "asm_barrier",
+        "volatile",
+        "offset_arithmetic",
+        "shaping_local",
+        "duplicate_alias",
+        "srav_asm"
+       ],
+       "srav_sites": [
+        "0x800D3170",
+        "0x800D32AC"
+       ]
+      },
+      "italian": "0x800d3824",
+      "target_sha256": "ada6a3b45f53b65454d02696de16f3233510c78e83f369766feb50716d62a12e",
+      "raw_equal": false,
+      "normalized_sha256": "5e8e0e7d4db896ad82fc107ca59234b36f493673ba08518a57ab7d498b06ac4a",
+      "return_offset": 1696,
+      "independently_rechecked_original_graph": {
+       "reachable_instruction_offsets": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64,
+        68,
+        72,
+        76,
+        80,
+        88,
+        92,
+        96,
+        100,
+        104,
+        108,
+        112,
+        116,
+        120,
+        124,
+        128,
+        132,
+        136,
+        140,
+        144,
+        148,
+        152,
+        156,
+        160,
+        164,
+        168,
+        172,
+        176,
+        180,
+        184,
+        188,
+        192,
+        196,
+        200,
+        204,
+        208,
+        212,
+        216,
+        220,
+        224,
+        228,
+        232,
+        236,
+        240,
+        244,
+        248,
+        252,
+        256,
+        260,
+        268,
+        276,
+        280,
+        284,
+        288,
+        292,
+        296,
+        300,
+        304,
+        312,
+        316,
+        320,
+        328,
+        332,
+        336,
+        344,
+        348,
+        352,
+        356,
+        364,
+        368,
+        372,
+        376,
+        380,
+        388,
+        392,
+        400,
+        404,
+        408,
+        412,
+        416,
+        424,
+        428,
+        432,
+        440,
+        444,
+        448,
+        452,
+        456,
+        460,
+        464,
+        468,
+        472,
+        476,
+        480,
+        484,
+        488,
+        492,
+        496,
+        500,
+        504,
+        508,
+        512,
+        516,
+        524,
+        528,
+        532,
+        540,
+        544,
+        552,
+        560,
+        564,
+        568,
+        572,
+        576,
+        584,
+        588,
+        592,
+        596,
+        600,
+        604,
+        608,
+        612,
+        616,
+        620,
+        628,
+        632,
+        636,
+        644,
+        648,
+        652,
+        656,
+        660,
+        664,
+        668,
+        672,
+        676,
+        680,
+        684,
+        688,
+        692,
+        700,
+        704,
+        708,
+        712,
+        720,
+        724,
+        728,
+        732,
+        736,
+        740,
+        744,
+        748,
+        752,
+        756,
+        760,
+        764,
+        768,
+        776,
+        780,
+        784,
+        788,
+        796,
+        800,
+        804,
+        812,
+        816,
+        820,
+        824,
+        832,
+        836,
+        840,
+        848,
+        852,
+        856,
+        864,
+        868,
+        876,
+        880,
+        884,
+        892,
+        896,
+        900,
+        904,
+        912,
+        916,
+        920,
+        924,
+        928,
+        936,
+        940,
+        944,
+        948,
+        952,
+        960,
+        964,
+        968,
+        972,
+        976,
+        980,
+        988,
+        992,
+        996,
+        1000,
+        1004,
+        1008,
+        1012,
+        1016,
+        1020,
+        1028,
+        1032,
+        1036,
+        1040,
+        1044,
+        1052,
+        1056,
+        1060,
+        1064,
+        1068,
+        1072,
+        1076,
+        1080,
+        1084,
+        1088,
+        1092,
+        1100,
+        1104,
+        1108,
+        1112,
+        1116,
+        1124,
+        1128,
+        1132,
+        1136,
+        1140,
+        1144,
+        1148,
+        1152,
+        1156,
+        1160,
+        1168,
+        1172,
+        1180,
+        1184,
+        1188,
+        1192,
+        1196,
+        1200,
+        1204,
+        1212,
+        1220,
+        1224,
+        1232,
+        1240,
+        1248,
+        1252,
+        1256,
+        1264,
+        1268,
+        1276,
+        1280,
+        1284,
+        1288,
+        1296,
+        1300,
+        1304,
+        1308,
+        1312,
+        1316,
+        1320,
+        1324,
+        1328,
+        1332,
+        1340,
+        1344,
+        1348,
+        1352,
+        1356,
+        1360,
+        1364,
+        1368,
+        1372,
+        1376,
+        1384,
+        1392,
+        1396,
+        1400,
+        1404,
+        1408,
+        1412,
+        1420,
+        1424,
+        1432,
+        1436,
+        1444,
+        1448,
+        1452,
+        1456,
+        1460,
+        1468,
+        1472,
+        1476,
+        1480,
+        1484,
+        1488,
+        1492,
+        1496,
+        1504,
+        1508,
+        1512,
+        1516,
+        1520,
+        1524,
+        1528,
+        1532,
+        1536,
+        1544,
+        1548,
+        1552,
+        1560,
+        1564,
+        1568,
+        1576,
+        1580,
+        1584,
+        1592,
+        1596,
+        1600,
+        1604,
+        1612,
+        1620,
+        1624,
+        1628,
+        1632,
+        1640,
+        1644,
+        1652,
+        1656,
+        1660,
+        1664,
+        1668,
+        1672,
+        1676,
+        1680,
+        1684,
+        1688,
+        1692,
+        1696
+       ],
+       "delay_slot_offsets": [
+        84,
+        264,
+        272,
+        308,
+        324,
+        340,
+        360,
+        384,
+        396,
+        420,
+        436,
+        520,
+        536,
+        548,
+        556,
+        580,
+        624,
+        640,
+        696,
+        716,
+        772,
+        792,
+        808,
+        828,
+        844,
+        860,
+        872,
+        888,
+        908,
+        932,
+        956,
+        984,
+        1024,
+        1048,
+        1096,
+        1120,
+        1164,
+        1176,
+        1208,
+        1216,
+        1228,
+        1236,
+        1244,
+        1260,
+        1272,
+        1292,
+        1336,
+        1380,
+        1388,
+        1416,
+        1428,
+        1440,
+        1464,
+        1500,
+        1540,
+        1556,
+        1572,
+        1588,
+        1608,
+        1616,
+        1636,
+        1648,
+        1700
+       ],
+       "return_offsets": [
+        1696
+       ],
+       "checked_reachable_end_exclusive": 1704,
+       "unknown_transfers": [],
+       "external_tail_transfers": [],
+       "original_reachable_paths_closed": true,
+       "unknown_interior_offsets": [],
+       "trailing_context_bytes_not_assigned_to_code": 0
+      },
+      "placement_only_not_C_or_assembly_or_Data_credit": true
+     },
+     {
+      "us": {
+       "name": "EGSDisplaySetupGTENoLight",
+       "address": "0x800D37FC",
+       "size": 476,
+       "asm_source": "src/asm/egs_display_setup_gte_no_light.s",
+       "target_sha256": "857d49e266cc8fd40588092b8a3fcdb45404b1e8690e29f38a0f5e1855c6625b"
+      },
+      "italian": "0x800d3f20",
+      "target_sha256": "857d49e266cc8fd40588092b8a3fcdb45404b1e8690e29f38a0f5e1855c6625b",
+      "raw_equal": true,
+      "normalized_sha256": "857d49e266cc8fd40588092b8a3fcdb45404b1e8690e29f38a0f5e1855c6625b",
+      "return_offset": 468,
+      "independently_rechecked_original_graph": {
+       "reachable_instruction_offsets": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        60,
+        64,
+        68,
+        72,
+        76,
+        80,
+        84,
+        88,
+        92,
+        96,
+        100,
+        104,
+        108,
+        112,
+        116,
+        120,
+        124,
+        128,
+        132,
+        136,
+        140,
+        144,
+        148,
+        152,
+        156,
+        160,
+        164,
+        168,
+        172,
+        176,
+        180,
+        184,
+        188,
+        192,
+        196,
+        200,
+        204,
+        208,
+        212,
+        216,
+        220,
+        224,
+        228,
+        232,
+        236,
+        240,
+        244,
+        248,
+        252,
+        256,
+        260,
+        264,
+        268,
+        272,
+        276,
+        280,
+        284,
+        288,
+        292,
+        296,
+        300,
+        304,
+        308,
+        312,
+        316,
+        320,
+        324,
+        328,
+        332,
+        336,
+        340,
+        344,
+        348,
+        352,
+        356,
+        360,
+        364,
+        368,
+        372,
+        376,
+        380,
+        384,
+        388,
+        392,
+        396,
+        400,
+        404,
+        408,
+        412,
+        416,
+        420,
+        424,
+        428,
+        432,
+        436,
+        440,
+        444,
+        448,
+        452,
+        456,
+        460,
+        464,
+        468
+       ],
+       "delay_slot_offsets": [
+        472
+       ],
+       "return_offsets": [
+        468
+       ],
+       "checked_reachable_end_exclusive": 476,
+       "unknown_transfers": [],
+       "external_tail_transfers": [],
+       "original_reachable_paths_closed": true,
+       "unknown_interior_offsets": [],
+       "trailing_context_bytes_not_assigned_to_code": 0
+      },
+      "placement_only_not_C_or_assembly_or_Data_credit": true
+     }
+    ],
+    "display_data_interval_placement_only": {
+     "source_address": "0x800d37a8",
+     "target_address": "0x800d3ecc",
+     "size": 84,
+     "sha256": "522843654b98a2b8742e189e52097323f8155610fe6b58c0c018163864ec3fe6",
+     "all_seven_slots": [
+      {
+       "name": "lowColor",
+       "source_path": "src/data/low_color.c",
+       "address": "0x800D37A8",
+       "size": 4,
+       "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+       "evidence": "Prototype SIPHON.MAP 0x800CDAAC. Start of an identical 84-byte display data block after jr ra and its delay slot at 0x800D37A0.",
+       "italian": "0x800d3ecc",
+       "offset": 0
+      },
+      {
+       "name": "SfEgsEmdaStrings",
+       "source_path": "src/data/egs_emda.c",
+       "address": "0x800D37AC",
+       "size": 60,
+       "sha256": "dd0b334bc5baa06eefb0a99b00dbf82058000e04267a8db265e6ffab50a3edfd",
+       "evidence": "Authored group name. Three NUL-terminated diagnostic and file strings between lowColor and gFlashlightShift, identical to prototype 0x800CDAB0.",
+       "italian": "0x800d3ed0",
+       "offset": 4
+      },
+      {
+       "name": "gFlashlightShift",
+       "source_path": "src/data/display_defaults.c",
+       "address": "0x800D37E8",
+       "size": 4,
+       "sha256": "07ff8009033955c773aa19ed65ad883cd83f896d1cf9a628f5f1a1109f85eae8",
+       "evidence": "Prototype SIPHON.MAP 0x800CDAEC. EGSDisplaySetFlashlightParameters writes the packed shifts at 0x800CC784.",
+       "italian": "0x800d3f0c",
+       "offset": 64
+      },
+      {
+       "name": "gFlashlightIntensity",
+       "source_path": "src/data/display_defaults.c",
+       "address": "0x800D37EC",
+       "size": 4,
+       "sha256": "29374cfdd45d8433713bb3252954e48841401c4ee254a651cfffd2287f5360de",
+       "evidence": "Prototype SIPHON.MAP 0x800CDAF0. EGSDisplaySetFlashlightParameters writes the clamped value at 0x800CC77C.",
+       "italian": "0x800d3f10",
+       "offset": 68
+      },
+      {
+       "name": "gFlashIntensity",
+       "source_path": "src/data/display_defaults.c",
+       "address": "0x800D37F0",
+       "size": 4,
+       "sha256": "3f56473d402a3176f3cb8bbe1a85ae9805d876cb1a8398188774c6afc929cb8b",
+       "evidence": "Prototype SIPHON.MAP 0x800CDAF4. Stores at 0x800CC79C and 0x800CC7B0, load at 0x800D4968.",
+       "italian": "0x800d3f14",
+       "offset": 72
+      },
+      {
+       "name": "gAmbientLight",
+       "source_path": "src/data/display_defaults.c",
+       "address": "0x800D37F4",
+       "size": 4,
+       "sha256": "f62a189bbc9901b9bfe27e2299e8edb014560cdd50c0b2095f9b2608414736b5",
+       "evidence": "Prototype SIPHON.MAP 0x800CDAF8. EGSDisplaySetAmbientLight writes the packed word at 0x800CD7FC. MENU reads its high byte at 0x801411C4.",
+       "italian": "0x800d3f18",
+       "offset": 76
+      },
+      {
+       "name": "gCollidePolys",
+       "source_path": "src/data/display_defaults.c",
+       "address": "0x800D37F8",
+       "size": 4,
+       "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+       "evidence": "Prototype SIPHON.MAP 0x800CDAFC. Last word before the display setup prologue at 0x800D37FC, aligned with prototype 0x800CDB00.",
+       "italian": "0x800d3f1c",
+       "offset": 80
+      }
+     ],
+     "unique_in_each_authenticated_original": true,
+     "no_original_allocation_declaration_C_ASM_or_Data_credit": true
+    }
+   }
+  }
+ ]
+}
