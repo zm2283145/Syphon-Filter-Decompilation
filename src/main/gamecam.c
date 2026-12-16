@@ -2189,8 +2189,8 @@ void CAMERAObjDispatch(uint8_t *message)
     extern void (*SfWord_80116B34)(void);
     extern uint8_t SfByte_801168D0;
     extern const char *SfWord_8011634C;
-    extern void sub_8008C5E0(void);
-    extern void sub_8008C6A4(void);
+    extern void PickupSuspendUseMessages(void);
+    extern void PickupResumeUseMessages(void);
     extern void GameCameraFollowPlayerPath(SfCamObj *gobj);
     extern void GameCameraTrackPathPair(SfCamObj *gobj, SfCamObj *target);
     extern void SfOvlEntry_8015389C(SfCamObj *gobj, int32_t mode);
@@ -2277,7 +2277,7 @@ void CAMERAObjDispatch(uint8_t *message)
             break;
         }
         SF_CAM_BUSY = 1;
-        sub_8008C5E0();
+        PickupSuspendUseMessages();
         GameSysSetLetterBoxMode(2);
         if (SF_CAM_SNIPER != 0) {
             SF_CAM_ACTION(SF_CAM_PLAYER, 13);
@@ -2375,7 +2375,7 @@ void CAMERAObjDispatch(uint8_t *message)
             GameCameraRequestGetBehind();
             GameSysSetLetterBoxMode(0);
             SF_CAM_BUSY = 0;
-            sub_8008C6A4();
+            PickupResumeUseMessages();
             if (SfWord_80116B34 != 0) {
                 SfWord_80116B34();
             }

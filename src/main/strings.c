@@ -1,3 +1,36 @@
+/* SF1 unit: demo_map_matches part 76 of 270 */
+/* 0x8008B668: StringGetAmmoKind (authored name; counterpart unnamed in both MAPs). Formats the first weapon-name table entry into the shared buffer SfData_80121718 and returns the empty string, the ' shell' or ' bullet' suffix pointer, or the formatted buffer for item 20, by the two flag bytes. Reconstructed from the US retail executable. */
+#ifdef SF_PS1_MATCHING
+char *StringGetAmmoKind(int16_t id, uint8_t named, uint8_t shell)
+{
+    extern int sprintf(char *buffer, const char *format, ...);
+    extern const char *SfWord_80116164;
+    extern char SfData_80121718[];
+    extern char SfData_8011637C[];
+    extern char *SfWord_8010DE68[];
+    extern char *SfWord_8011617C;
+    extern char *SfWord_80116188;
+    extern char SfEmptyString[];
+    char *s;
+
+    sprintf(SfData_80121718, SfWord_80116164, SfData_8011637C, SfWord_8010DE68[0]);
+    if (named) {
+        if (shell) {
+            if (id != 20)
+                s = SfWord_8011617C;
+            else
+                s = SfData_80121718;
+        } else {
+            s = SfWord_80116188;
+        }
+    } else {
+        s = SfEmptyString;
+    }
+    return s;
+}
+#endif
+
+
 /* SF1 unit: pickup part 1 of 2 */
 #include "sf/main_a_retail.h"
 
@@ -11,7 +44,7 @@ int32_t StringTakeAmmoMsg(char *output, int16_t count, int16_t item, uint8_t nam
 #else
 #define SF_USE_SPRINTF6(out, format, a, b, c, d) sf_host_sprintf6(out, format, (uint32_t)(uintptr_t)(a), (uint32_t)(uintptr_t)(b), (uint32_t)(uintptr_t)(c), (uint32_t)(uintptr_t)(d))
 #endif
-    char *kind = sub_8008B668(item, named, plural);
+    char *kind = StringGetAmmoKind(item, named, plural);
 
     return SF_USE_SPRINTF6(output, SfTakeAmmoFormat, gUseMsgs[item], kind,
                            count != 1 ? SfPluralSuffix : SfEmptyString, SfTakenText);
@@ -51,7 +84,7 @@ void StringMaxedAmmoMsg(char *buffer, int16_t item, uint8_t named, uint8_t plura
 #define SF_MAXED_SPRINTF(out, format, a, b) sf_host_sprintf6(out, format, (uint32_t)(uintptr_t)(a), (uint32_t)(uintptr_t)(b), 0, 0)
 #endif
 
-    SF_MAXED_SPRINTF(buffer, SfWord_80116154, gUseMsgs[item], sub_8008B668(item, named, plural));
+    SF_MAXED_SPRINTF(buffer, SfWord_80116154, gUseMsgs[item], StringGetAmmoKind(item, named, plural));
 #undef SF_MAXED_SPRINTF
 }
 

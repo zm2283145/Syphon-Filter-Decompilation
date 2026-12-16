@@ -181,7 +181,7 @@ void FriendlyGobjQueryAndSnapToFloor(sint32 a1);
 sint32 sf_FriendlyPreparePlayerAndCameraFaceListsBeforeUse(uint32 a1);
 sint32 sf_FriendlyRevertPlayerAndCameraFaceListsAfterUse(void);
 uint32 UseMsgGetItemText(sint16 item);
-uint32 sub_8008B668(sint16 item, uint8 flag, uint8 flag2);
+uint32 StringGetAmmoKind(sint16 item, uint8 flag, uint8 flag2);
 sint32 sf_StringTakeAmmoMsg(uint32 output, sint16 count, sint16 item, uint8 flag, uint8 flag2);
 sint32 sf_StringTakeObjectMsg(sint32 a1, sint32 a2, sint32 a3);
 sint32 sf_StringObjectiveObjectsRemaining2(uint32 output, uint32 format, uint32 unit, uint32 detail, uint32 completed, uint32 total);
@@ -195,8 +195,8 @@ sint32 PickupDeletePendingSlot(sint32 a1);
 uint32 PickupSetUseMsgText(sint32 identity, sint16 message, sint32 slot);
 uint32 sub_8008C358(sint16 identity, sint16 event);
 uint32 sub_8008C464(sint16 identity);
-uint32 sub_8008C5E0(void);
-void sub_8008C6A4(void);
+uint32 PickupSuspendUseMessages(void);
+void PickupResumeUseMessages(void);
 uint32 sf_PickupGetData(uint32 record);
 uint32 sub_8008C928(uint32 entity, uint8 flags);
 sint32 PickupObjectSet(uint32 a1, uint32 a2, uint32 a3, uint32 a4, uint32 a9);
@@ -931,7 +931,7 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         return 1;
     case 0x8008B668u:
         if (argc < 3u) sf_callback_arity_error(target, 3u, argc);
-        *result = (uint32)sub_8008B668((sint16)args[0], (uint8)args[1], (uint8)args[2]);
+        *result = (uint32)StringGetAmmoKind((sint16)args[0], (uint8)args[1], (uint8)args[2]);
         return 1;
     case 0x8008B718u:
         if (argc < 5u) sf_callback_arity_error(target, 5u, argc);
@@ -983,10 +983,10 @@ sint32 sf_callbacks_page_3(uint32 target, uint32 argc, const uint32 *args, uint3
         *result = (uint32)sub_8008C464((sint16)args[0]);
         return 1;
     case 0x8008C5E0u:
-        *result = (uint32)sub_8008C5E0();
+        *result = (uint32)PickupSuspendUseMessages();
         return 1;
     case 0x8008C6A4u:
-        sub_8008C6A4(); *result = 0;
+        PickupResumeUseMessages(); *result = 0;
         return 1;
     case 0x8008C844u:
         if (argc < 1u) sf_callback_arity_error(target, 1u, argc);

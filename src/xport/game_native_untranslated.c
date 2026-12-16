@@ -4792,7 +4792,7 @@ uint32 sub_8008C464(sint16 identity)
     return result;
 }
 
-uint32 sub_8008C5E0(void)
+uint32 PickupSuspendUseMessages(void)
 {
     uint32 index = 0u, source = 0x8012175Au, destination = 0x80116830u;
     uint32 result;
@@ -4826,7 +4826,7 @@ uint32 sub_8008C5E0(void)
     return result;
 }
 
-void sub_8008C6A4(void)
+void PickupResumeUseMessages(void)
 {
     uint32 index;
     sint32 identity;

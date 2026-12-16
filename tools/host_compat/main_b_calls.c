@@ -250,7 +250,7 @@ void GetVoiceVolume(uint32_t vab, int16_t program, int16_t tone, int16_t volume,
 void SsUtSetDetVVol(int16_t voice, int16_t left, int16_t right) { (void)voice; (void)left; (void)right; main_b_calls++; }
 void sub_800F7AFC(int16_t seq, int16_t sep, int16_t left, int16_t right) { (void)seq; (void)sep; (void)left; (void)right; main_b_calls++; }
 int16_t sub_800BFC68(void *block, int16_t id, int32_t volume, int16_t pan) { (void)block; (void)id; (void)volume; (void)pan; main_b_calls++; return 0; }
-char *sub_8008B668(int16_t item, uint8_t named, uint8_t plural) { (void)item; (void)named; (void)plural; main_b_calls++; return SfEmptyString; }
+char *StringGetAmmoKind(int16_t item, uint8_t named, uint8_t plural) { (void)item; (void)named; (void)plural; main_b_calls++; return SfEmptyString; }
 int32_t EGSGeometry_GetBoundingBox(void *a, void *b, int32_t *box) { (void)a; (void)b; (void)box; main_b_calls++; return 0; }
 void *FindSoundEvent(int32_t a, int32_t b, int32_t c) { (void)a; (void)b; (void)c; main_b_calls++; return 0; }
 void SsSetSerialAttr(int8_t s, int8_t attr, int8_t mode) { (void)s; (void)attr; (void)mode; main_b_calls++; }
@@ -826,7 +826,7 @@ void (*SfWord_80116B34)(void);
 const char *SfWord_8011634C;
 void GameCameraFollowPlayerPath(void *gobj) { (void)gobj; main_b_calls++; }
 void GameCameraTrackPathPair(void *gobj, void *target) { (void)gobj; (void)target; main_b_calls++; }
-void sub_8008C6A4(void) { main_b_calls++; }
+void PickupResumeUseMessages(void) { main_b_calls++; }
 void SfOvlEntry_8015389C(void *gobj, int32_t mode) { (void)gobj; (void)mode; main_b_calls++; }
 void EFFECTS2ObjDispatch(uint8_t *message) { (void)message; main_b_calls++; }
 void sub_8002DE00(void *gobj, int32_t from) { (void)gobj; (void)from; main_b_calls++; }

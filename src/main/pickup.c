@@ -1,3 +1,43 @@
+/* SF1 unit: claude_main_r1 part 29 of 29 */
+/* 0x8008B5BC: UseMsgGetItemText (retail inventory name). Returns the use message of an item; for items 18 and 19 formats it with the plural suffix by the gWeaponInfo[19]/[20] count byte into the shared buffer SfData_80121718. Match-main round 3 (kept in this unit, where gWeaponInfo has no host array bound), reconstructed from the US retail executable. */
+char *UseMsgGetItemText(int16_t item)
+{
+    typedef struct SfAmInfo {
+        uint8_t pad00[10];
+        uint8_t count;
+        uint8_t pad0b[21];
+    } SfAmInfo;
+#ifdef SF_PS1_MATCHING
+    extern SfAmInfo sfAmInfo[] __asm__("gWeaponInfo");
+    extern int sprintf(char *buffer, const char *format, ...);
+#define SF_AM_INFO sfAmInfo
+#define SF_AM_COUNT(k) SF_AM_INFO[k].count
+#define SF_AM_SPRINTF(o, f, a, b) sprintf(o, f, a, b)
+#else
+    extern uint8_t gWeaponInfo[];
+    extern int sf_host_sprintf6(char *out, const char *format, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+#define SF_AM_INFO ((SfAmInfo *)(void *)gWeaponInfo)
+#define SF_AM_COUNT(k) SF_AM_INFO[k].count
+#define SF_AM_SPRINTF(o, f, a, b) sf_host_sprintf6(o, f, (uint32_t)(uintptr_t)(a), (uint32_t)(uintptr_t)(b), 0, 0)
+#endif
+    extern char *gUseMsgs[];
+    extern const char *SfWord_80116164;
+    extern char SfData_80121718[];
+    char *msg = gUseMsgs[item];
+
+    if (item == 18) {
+        SF_AM_SPRINTF(SfData_80121718, SfWord_80116164, msg, SF_AM_COUNT(19) != 1 ? SfPluralSuffix : SfEmptyString);
+        msg = SfData_80121718;
+    } else if (item == 19) {
+        SF_AM_SPRINTF(SfData_80121718, SfWord_80116164, msg, SF_AM_COUNT(20) != 1 ? SfPluralSuffix : SfEmptyString);
+        msg = SfData_80121718;
+    }
+    return msg;
+#undef SF_AM_INFO
+#undef SF_AM_COUNT
+#undef SF_AM_SPRINTF
+}
+
 /* SF1 unit: demo_map_matches part 254 of 270 */
 #ifdef SF_PS1_MATCHING
 /* US 0x8002C378. UseBeaconUpdate, November MAP 0x8008BCF0.
@@ -926,8 +966,8 @@ void PickupRemoveUseMsg(int16_t id)
 
 
 /* SF1 unit: claude_main_r3 part 32 of 35 */
-/* 0x8008C5E0: sub_8008C5E0 (retail inventory name). Republishes the queued requests: posts message 19 for each of the SfWord_8011683C entries of the 6-byte table, remembering their ids in SfData_80116830, and fills the rest of the two slots with -1. Match-main round 3, reconstructed from the US retail executable. */
-void sub_8008C5E0(void)
+/* 0x8008C5E0: PickupSuspendUseMessages (authored name). Requests removal with message 19 for each of the SfWord_8011683C entries of the 6-byte table, remembering their ids in SfData_80116830, and fills the rest of the two slots with -1. Match-main round 3, reconstructed from the US retail executable. */
+void PickupSuspendUseMessages(void)
 {
     typedef struct SfRqEntry {
         int16_t id;
@@ -948,9 +988,9 @@ void sub_8008C5E0(void)
 
 
 /* SF1 unit: demo_map_matches part 191 of 270 */
-/* 0x8008C6A4: sub_8008C6A4 (authored name; unnamed static between PickupRemoveUseMsg and UseMsgUpdate4FlashlightChange). Posts message 18/5 for each pending pickup id in the two-entry table at 0x80116830, stopping at the first -1. Reconstructed from the US retail executable. */
+/* 0x8008C6A4: PickupResumeUseMessages (authored name; unnamed static between PickupRemoveUseMsg and UseMsgUpdate4FlashlightChange). Posts message 18/5 for each pending pickup id in the two-entry table at 0x80116830, stopping at the first -1. Reconstructed from the US retail executable. */
 #ifdef SF_PS1_MATCHING
-void sub_8008C6A4(void)
+void PickupResumeUseMessages(void)
 {
     extern int16_t sfPkPostIds[2] __asm__("SfData_80116830");
     int32_t i;

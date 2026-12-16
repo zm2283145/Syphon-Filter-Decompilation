@@ -1222,7 +1222,7 @@ sint32 SaveGetMemoryCardBlock(uint32 address, uint32 count, uint32 flags);
 sint32 sub_801406FC(sint32 mode, uint32 event, uint32 value);
 sint32 sf_strlen(uint32 string);
 sint32 sf_StringTakeAmmoMsg(uint32 output, sint16 count, sint16 item, uint8 flag, uint8 flag2);
-uint32 sub_8008B668(sint16 item, uint8 flag, uint8 flag2);
+uint32 StringGetAmmoKind(sint16 item, uint8 flag, uint8 flag2);
 uint32 sf_strchr(uint32 string, sint32 character);
 uint32 sf_strrchr(uint32 string, sint32 character);
 uint32 CollisionGobjPlaneContactTest(uint32 a0, sint32 a1, sint32 a2, uint32 a3, uint32 extra0, uint32 extra1, uint32 extra2, uint32 extra3, uint32 extra4);
@@ -1669,7 +1669,7 @@ uint32 sub_80060334(void);
 uint32 sub_8005FBCC(uint32 actor);
 uint32 sf_GSDeactivateGameObject(uint32 actor);
 
-void sub_8008C6A4(void);
+void PickupResumeUseMessages(void);
 
 uint32 sf_EGSAnimGetBox(uint32 object, uint32 reserved, uint32 output);
 

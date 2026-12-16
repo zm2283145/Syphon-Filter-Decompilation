@@ -6601,7 +6601,7 @@
       "name": "SfData_80121718",
       "address": "0x80121718",
       "size": 4,
-      "identity_evidence": "Authored name; retail address binding only (match-main): shared message buffer filled by UseMsgGetItemText and sub_8008B668",
+      "identity_evidence": "Authored name; retail address binding only (match-main): shared message buffer filled by UseMsgGetItemText and StringGetAmmoKind",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -6670,7 +6670,7 @@
       "name": "SfData_80116830",
       "address": "0x80116830",
       "size": 4,
-      "identity_evidence": "Authored name; retail address binding only (match-main): two halfword request ids stored by sub_8008C5E0",
+      "identity_evidence": "Authored name; retail address binding only (match-main): two halfword request ids stored by PickupSuspendUseMessages",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
@@ -7605,28 +7605,28 @@
       "name": "SfData_8011637C",
       "address": "0x8011637C",
       "size": 2,
-      "identity_evidence": "Authored name; the \" \" separator string sub_8008B668 passes to sprintf",
+      "identity_evidence": "Authored name; the \" \" separator string StringGetAmmoKind passes to sprintf",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfWord_8010DE68",
       "address": "0x8010DE68",
       "size": 4,
-      "identity_evidence": "Authored name; first word of the weapon-name pointer table (points at \"Grenade\") read by sub_8008B668",
+      "identity_evidence": "Authored name; first word of the weapon-name pointer table (points at \"Grenade\") read by StringGetAmmoKind",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfWord_8011617C",
       "address": "0x8011617C",
       "size": 4,
-      "identity_evidence": "Authored name; pointer to the \" bullet\" suffix string returned by sub_8008B668",
+      "identity_evidence": "Authored name; pointer to the \" bullet\" suffix string returned by StringGetAmmoKind",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {
       "name": "SfWord_80116188",
       "address": "0x80116188",
       "size": 4,
-      "identity_evidence": "Authored name; pointer to the \" shell\" suffix string returned by sub_8008B668",
+      "identity_evidence": "Authored name; pointer to the \" shell\" suffix string returned by StringGetAmmoKind",
       "inferred_type": "Authored access view only; no original declaration, allocation or data matching claim"
     },
     {

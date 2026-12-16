@@ -15,12 +15,12 @@ sint32 sub_80089624(sint32 origin, sint32 value, sint32 divisor, sint32 slope, s
     return (sint32)((uint32)value + (uint32)(product / divisor));
 }
 
-extern uint32 sub_8008B668(sint16 item, uint8 flag, uint8 flag2);
+extern uint32 StringGetAmmoKind(sint16 item, uint8 flag, uint8 flag2);
 
 sint32 sf_StringTakeAmmoMsg(uint32 output, sint16 count, sint16 item, uint8 flag, uint8 flag2)
 {
     FUNCTION_MARKER(0x8008B718u, "SCUS_942.40");
-    uint32 category = sub_8008B668(item, flag, flag2);
+    uint32 category = StringGetAmmoKind(item, flag, flag2);
     uint32 count_label = count == 1 ? 0x80116140u : 0x80116378u;
     uint32 format = r_u32(SF_DRAFT_GP + 0x4E8u);
     uint32 suffix = r_u32(SF_DRAFT_GP + 0x508u);
@@ -28,7 +28,7 @@ sint32 sf_StringTakeAmmoMsg(uint32 output, sint16 count, sint16 item, uint8 flag
     return sub_800EC924(output, format, name, category, count_label, suffix);
 }
 
-uint32 sub_8008B668(sint16 item, uint8 flag, uint8 flag2)
+uint32 StringGetAmmoKind(sint16 item, uint8 flag, uint8 flag2)
 {
     uint32 format, name;
     FUNCTION_MARKER(0x8008B668u, "SCUS_942.40");

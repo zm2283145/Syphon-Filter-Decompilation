@@ -1,0 +1,36 @@
+{
+ "schema_version": 1,
+ "scope": "US MAIN item strings and pickup use messages. All names are descriptive, not recovered originals. No matching credit.",
+ "renamed_unique_addresses": 3,
+ "renamed_definition_count": 3,
+ "function_definitions_preserved": true,
+ "entries": [
+  {
+   "old_name": "sub_8008B668",
+   "new_name": "StringGetAmmoKind",
+   "retail_address": "0x8008B668",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": ["src/main/strings.c"],
+   "identity_evidence": "StringTakeAmmoMsg and StringMaxedAmmoMsg use this result after the item name. It selects an empty string, shell or bullet text, or the formatted item 20 buffer. The counterpart is unnamed in both MAPs."
+  },
+  {
+   "old_name": "sub_8008C5E0",
+   "new_name": "PickupSuspendUseMessages",
+   "retail_address": "0x8008C5E0",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": ["src/main/pickup.c"],
+   "identity_evidence": "CAMERAObjDispatch sets the busy flag and calls this before letterbox mode. It saves pickup IDs at 0x80116830 and posts message 19, which requests PickupRemoveUseMsg."
+  },
+  {
+   "old_name": "sub_8008C6A4",
+   "new_name": "PickupResumeUseMessages",
+   "retail_address": "0x8008C6A4",
+   "name_origin": "reconstructed_from_behavior",
+   "confidence": "high",
+   "origin_files": ["src/main/pickup.c"],
+   "identity_evidence": "CAMERAObjDispatch clears the busy flag before this call. It posts message 18 for the saved IDs at 0x80116830 up to the first -1. Pickup dispatch calls PickupAddUseMsg for eligible objects."
+  }
+ ]
+}

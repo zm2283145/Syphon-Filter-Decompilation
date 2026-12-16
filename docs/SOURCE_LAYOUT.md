@@ -86,6 +86,8 @@ Other boundary corrections keep complete marker blocks together:
 | `sniper.c` | `target.c` | `TargetInitGobj` installs the scoring callbacks, including the prototype `target.c` helper at `0x80031F6C`. |
 | `intrface.c` | `weapon.c` | `WeaponUpdate` is the MAP-named dropped pickup update. |
 | `weapon.c` | `movement.c` | The five orientation and look-at routines operate on the movement state and frame. |
+| `friendly.c` | `pickup.c` | `PickupSetUseMsgText` calls `UseMsgGetItemText` for the item label. |
+| `friendly.c` | `strings.c` | `StringTakeAmmoMsg` and `StringMaxedAmmoMsg` both call `StringGetAmmoKind`. |
 
 `GameCameraRequestModeBit` and `GameCameraRequestJoystickMode` sit in `gamecam.c` with
 the mode setters that call them and read `sf_game_camera_control`. This grouping does not
@@ -113,6 +115,9 @@ inferred from the text and Friendly callers and bodies.
 `config/function_name_updates_batch3.json` records the prototype and demo name
 `GameCameraSetModeDeath`, the demo name `DoFadeCallback`, and three names inferred from
 the state, camera and targeting code.
+`config/function_name_updates_batch4.json` records three inferred names: `StringGetAmmoKind`,
+`PickupSuspendUseMessages` and `PickupResumeUseMessages`. Camera dispatch saves pickup IDs
+and requests removal with message 19, then requests their return with message 18.
 Pinned source and body hashes and the progress reports must then be refreshed and verified.
 
 ## Shared layouts

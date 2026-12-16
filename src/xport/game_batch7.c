@@ -15,8 +15,8 @@ uint32 sf_iDestroyDirectionSprites(void);
 uint32 sub_80040F04(uint32 phase);
 uint32 sub_8006C9D4(sint32 mode, sint32 entity_index);
 uint32 FriendlyAddEdgeInHeightRange(uint32 unused, uint32 owner, uint32 bounds, uint8 force);
-uint32 sub_8008C5E0();
-void sub_8008C6A4(void);
+uint32 PickupSuspendUseMessages();
+void PickupResumeUseMessages(void);
 uint32 sub_80092808();
 uint32 sf_EGSDisplayInfraredOn();
 uint32 sf_EGSDisplayInfraredOff();
@@ -1129,7 +1129,7 @@ void sub_8002134C(uint32 a1)
         if (r_s16(r_u32(entity + 24u) + 8u) <= 0 || r_u8(0x80116AF0u))
             return;
         w_u32(0x801169E0u, 1u);
-        sub_8008C5E0();
+        PickupSuspendUseMessages();
         sf_GameSysSetLetterBoxMode(2);
         if (r_u32(SF_ADDR_gSniperMode))
             sf_CASRequestAction(r_u32(SF_ADDR_gPlayerOffset), 13);
@@ -1263,7 +1263,7 @@ finish_camera_comparison:
     sf_GameCameraRequestGetBehind();
     sf_GameSysSetLetterBoxMode(0);
     w_u32(0x801169E0u, 0u);
-    sub_8008C6A4();
+    PickupResumeUseMessages();
     callback = r_u32(0x80116B34u);
     if (callback)
         sf_draft_call(callback, 0u, NULL);

@@ -1136,7 +1136,7 @@ extern char SfEmptyString[];   /* AUTHORED: "" */
 extern char SfPluralSuffix[];  /* AUTHORED: "s" */
 extern char *SfTakeAmmoFormat; /* AUTHORED: StringTakeAmmoMsg format pointer */
 extern char *SfTakenText;      /* AUTHORED: StringTakeAmmoMsg trailing text pointer */
-char *sub_8008B668(int16_t item, uint8_t named, uint8_t plural);
+char *StringGetAmmoKind(int16_t item, uint8_t named, uint8_t plural);
 int32_t StringTakeAmmoMsg(char *output, int16_t count, int16_t item, uint8_t named, uint8_t plural);
 uint8_t PickupGetData(int16_t *pickup);
 #ifdef SF_PS1_MATCHING
