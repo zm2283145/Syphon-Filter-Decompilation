@@ -5,7 +5,7 @@ void debug(void)
 }
 
 
-/* SF1 unit: counterpart_matches part 90 of 127 */
+/* SF1 unit: counterpart_matches part 91 of 128 */
 #undef SF_TIN_CAMERA_ADDRESS
 #undef SF_TIN_RECORDS
 
@@ -577,7 +577,7 @@ void ParticleInitLifeColorFade(int32_t life, uint32_t color)
 }
 
 
-/* SF1 unit: counterpart_matches part 54 of 127 */
+/* SF1 unit: counterpart_matches part 55 of 128 */
 #undef SF_ISD_WIDTH
 #undef SF_ISD_HEIGHT
 #undef SF_ISD_FIRST
@@ -1419,7 +1419,7 @@ void ParticleTaserGetDestination(uint8_t *target, int32_t *out)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 51 of 127 */
+/* SF1 unit: counterpart_matches part 52 of 128 */
 /* 0x800546F0: ParticleUpdateGlass (prototype MAP name). Moves falling glass particles;
    particles that reach the floor spawn a small shard burst and are freed. */
 void ParticleUpdateGlass(uint8_t *group)
@@ -2293,7 +2293,7 @@ void ParticleUpdateTaser(uint8_t *unused)
 }
 #endif
 
-/* SF1 unit: counterpart_matches part 102 of 127 */
+/* SF1 unit: counterpart_matches part 103 of 128 */
 /* 0x800536C0: ParticleUpdateExplosion (prototype MAP name). Per-frame update for an explosion/fire particle group: steps the three-stage fade word (stage counters in bits 16-23, 8-15 and 0-7), hands the scene fire light to the group while its middle stage burns and releases it at the end, drifts moving groups toward the floor with a darkening smoke tint, respawns expired particles with a random lifetime around the group origin (camera-anchored, directional or radial velocity by group flags), selects the animation frame texture for each sprite, and integrates velocity with optional drag. The camera-anchored branch reads the view matrix through the pointer at 0x801166F8 (AUTHORED name SfParticleViewMatrixRef). Retail builds the frame division with the assembler divide checks (--expand-div). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void ParticleUpdateExplosion(uint8_t *group)
 {
@@ -2887,7 +2887,7 @@ void ParticleTracer(uint8_t *gobj, int32_t *target, int32_t unused)
 }
 
 
-/* SF1 unit: counterpart_matches part 110 of 127 */
+/* SF1 unit: counterpart_matches part 111 of 128 */
 /* 0x8004EC5C: ParticleHitGobj (prototype MAP name). Emits the 20-particle spark burst for a bullet hitting an object, along the impact normal, skipped for the player while scoped. Retail takes the side offset from sub_800D0028 for live objects, biases it by the camera facing for the player and widens the smoke size for objects. Non-player objects above the default particle floor that are not badly hurt add a heavier debris burst; the player instead adds a dust burst when in CAS state 2. gCamera and gPlayerOffset are reached absolutely (--absolute-externs). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 uint8_t *ParticleHitGobj(int32_t chain, int32_t id, const int32_t *pos, const int32_t *normal)
 {
@@ -3025,7 +3025,7 @@ uint8_t *ParticleHitGobj(int32_t chain, int32_t id, const int32_t *pos, const in
 }
 
 
-/* SF1 unit: counterpart_matches part 108 of 127 */
+/* SF1 unit: counterpart_matches part 109 of 128 */
 /* 0x8004F048: ParticleHitFlakJacket (prototype MAP name). Emits a spark burst off a hit object's flak jacket along the impact normal, skipped for the player while scoped. Retail takes the side offset from sub_800D0028 for live objects, biases it by the camera facing for the player, widens the smoke size for objects, and records the object id, type and side before the chain test; a dust burst follows when the object is in CAS state 2. gCamera is reached absolutely (--absolute-externs). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 uint8_t *ParticleHitFlakJacket(int32_t chain, int32_t id, const int32_t *pos, const int32_t *normal)
 {
@@ -3441,7 +3441,7 @@ void ParticleNPCFireFade(int32_t id)
 }
 
 
-/* SF1 unit: counterpart_matches part 84 of 127 */
+/* SF1 unit: counterpart_matches part 85 of 128 */
 #undef SF_ROUNDS_WEAPONS
 
 /* 0x80050584: ParticleNPCFireMove (prototype and demo MAP name). Finds the NPC fire particle group, mirrors the new position into the fire light when it owns it, moves every particle by a quarter of the group displacement, refreshes the light level from the owner animation and stores the new group position. Returns 1 when no group exists. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
@@ -3769,7 +3769,7 @@ uint8_t *ParticleHitChopper(int32_t unused, const SfOffset4 *point, const SfVect
 }
 
 
-/* SF1 unit: counterpart_matches part 36 of 127 */
+/* SF1 unit: counterpart_matches part 37 of 128 */
 /* 0x800511A0: ParticleFindFloor (prototype MAP name). Returns the first per-level floor height (minus 96) whose height-128 lies
    below y; levels 21+ use the default floor. */
 int32_t ParticleFindFloor(int32_t y)
@@ -4438,7 +4438,7 @@ int32_t ParticleRangeMask(int32_t extent)
 }
 #endif
 
-/* SF1 unit: counterpart_matches part 124 of 127 */
+/* SF1 unit: counterpart_matches part 125 of 128 */
 /* 0x80052480: ParticleGlassPaneWall (prototype MAP name; counterpart 0x80052DC8). Shatters a glass pane: optionally binds the model texture (tpage, clut and texture window halfs at gp+2792..2828), builds the emitter plane from the pane extents, pushes away from the shooter unless the pane is a fixed class-49 object, spawns the shard group and two dust puffs, then seeds the pane edge shards through ParticleBuildGlass with a random fall speed and spin. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 uint8_t *ParticleGlassPaneWall(int32_t shooter, uint8_t *obj, int32_t *min, int32_t *max, int32_t *dir)
 {

@@ -236,7 +236,7 @@ int32_t EGSAnimGetTransformedZ(SfAnimTransform *anim)
 }
 
 
-/* SF1 unit: counterpart_matches part 42 of 127 */
+/* SF1 unit: counterpart_matches part 43 of 128 */
 /* 0x800D9110: EGSAnimHMDCreate (prototype MAP name). Allocates an HMD animation and its state, binds the master animation with
    the default bounding box and links the model animations. */
 int32_t EGSAnimHMDCreate(void *model, int32_t animations, int32_t unused, uint8_t shaded, void **out, int32_t link)

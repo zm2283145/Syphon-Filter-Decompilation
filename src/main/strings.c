@@ -70,7 +70,7 @@ int32_t StringObjectiveObjectsRemaining2(char *output, const char *format, const
 }
 
 
-/* SF1 unit: counterpart_matches part 3 of 127 */
+/* SF1 unit: counterpart_matches part 3 of 128 */
 /* 0x8008B7C8 */
 void StringMaxedAmmoMsg(char *buffer, int16_t item, uint8_t named, uint8_t plural)
 {
@@ -120,7 +120,7 @@ void StringTakeObjectMsg(char *buffer, int32_t count, int16_t id)
 }
 
 
-/* SF1 unit: counterpart_matches part 38 of 127 */
+/* SF1 unit: counterpart_matches part 39 of 128 */
 /* 0x8008B8DC: StringObjectiveMsg (prototype MAP name). Formats the objective status line from two completion flags. */
 void StringObjectiveMsg(char *buffer, int32_t unused, uint32_t primary, uint32_t secondary)
 {

@@ -92,6 +92,12 @@ Other boundary corrections keep complete marker blocks together:
 | `egshmd.c` | `egsdev.c` | The MAP-named `EGSDeviceRender` samples frame timing by video mode and calls `EGSDisplayDraw`. |
 | `los.c` | `intrface.c` | The interface uses the level-specific NPC callback. `InterfaceForceOff` resets the interface mode, radar lines and slide rows. |
 | `npc.c` | `damage.c` | `iDamagePacketAlloc` and `iDamagePacketFree` manage the packet list used by the gas cloud and `DamagePacketUpdate`. |
+| `egshmd.c` | `egsdev.c` | `FindFreeCallback` allocates the counter callback slots for its only caller, `EGSDeviceCounterSetPeriodicCallback`. It sits directly before `EGSDeviceRender` in both MAPs. |
+| `pickup.c` | `object.c` | The prototype MAP places `LIGHTObjDispatch` among the object dispatchers (`LASERObjDispatch`, `ROTATINGObjDispatch`). Retail keeps it after `ObjectLightSetAlive`. |
+| `egsframe.c` | `egsdebug.c` | The prototype MAP places `DoAssertPrint` between `EGSDebugAssertCallback` and `EGSDebugAssert`. Retail keeps the same order. Part 5 of `counterpart_matches` was split so that it can move, and the later parts were renumbered; the unit text is unchanged. |
+
+`UseBeaconUpdate` stays in `pickup.c`. The prototype MAP lists it among the key and bomb use
+routines, but retail places it beside the object light code, so the two builds disagree.
 
 `GameCameraRequestModeBit` and `GameCameraRequestJoystickMode` sit in `gamecam.c` with
 the mode setters that call them and read `sf_game_camera_control`. This grouping does not

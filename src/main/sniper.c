@@ -1,4 +1,4 @@
-/* SF1 unit: counterpart_matches part 69 of 127 */
+/* SF1 unit: counterpart_matches part 70 of 128 */
 /* 0x8002FA48: SniperSetMode (prototype and demo MAP name). Enters scope mode 2 for the sniper weapons (12, 13, 18) when the player is not in state 8, otherwise mode 1 (mode 0 for weapons 19 and 20); clears the mode when switched off. Returns whether sniper mode is active. The retail body adds a call to StreamWaitVramSwap on the scope path. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 uint8_t SniperSetMode(uint8_t on)
 {
@@ -121,7 +121,7 @@ void * SniperGetTarget(int32_t * out)
 }
 
 
-/* SF1 unit: counterpart_matches part 92 of 127 */
+/* SF1 unit: counterpart_matches part 93 of 128 */
 #ifndef SF_PS1_MATCHING
 #undef sfRhCamera
 #undef SfGabeCacheAddress
@@ -210,7 +210,7 @@ void SniperCheckHits(int32_t weapon)
     }
 }
 
-/* SF1 unit: counterpart_matches part 119 of 127 */
+/* SF1 unit: counterpart_matches part 120 of 128 */
 /* 0x8002FF6C: SniperCheckLOS (prototype and demo MAP name). Casts the sniper line of sight for the frame. Outside the non-scope modes 2-4 it builds the view from the camera parameters (weapons 19 and 20 use the camera frame info and the scope eye, others the difference of the two camera parameter vectors and the camera matrix origin), runs _LOSPointAlongAngleDirectionYXZ and requests the aim; in modes 2-4 it casts along the camera forward axis with _LOSPointAlongDirection. It then runs SniperCheckHits, drops the head-shot marker when its text is gone or the head is no longer hit, records the blocker hit (position, normal, the whole hit and its material bits) and, new in retail, also drops the marker when the blocker object differs from the previous blocker, sets the no-hit flag when nothing blocks, and copies the LOS window list. SfWord_80115EA4 is sWindowCount by SCUS-94362 demo MAP (sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c) neighbourhood (gSniperBonesHit + 0x14 in both builds); the data transcription currently labels 0x80115EAC with that name, so the address name is kept here. sWindowArray follows the same demo MAP name. The SfSniper* names are authored aliases inside SfSniperData and the no-hit byte so retail's separate address forms are kept. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void SniperCheckLOS(void *gobj)
 {

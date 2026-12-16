@@ -137,7 +137,7 @@ void SysFlushMsgQueue(void)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 81 of 127 */
+/* SF1 unit: counterpart_matches part 82 of 128 */
 /* 0x80015850: SysLoadData (prototype and demo MAP name). Up to six tries: copies the name, opens it from \COMMON\ (or the current level directory while the game is playing, falling back to \COMMON\), allocates a buffer of the file size when none is supplied, reads the file and closes it. Returns the size read, or 0 after six failures. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 int32_t SysLoadData(const char *name, void **buf, int32_t size)
 {
@@ -209,7 +209,7 @@ retry:
 }
 
 
-/* SF1 unit: counterpart_matches part 77 of 127 */
+/* SF1 unit: counterpart_matches part 78 of 128 */
 #ifndef SF_PS1_MATCHING
 #undef gInEOLState
 #endif
@@ -747,7 +747,7 @@ void SysStopMovie(void)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 67 of 127 */
+/* SF1 unit: counterpart_matches part 68 of 128 */
 /* 0x800164AC: SysPlayMovieCB (prototype and demo MAP name). Movie start callback: stops pad vibration, reserves the movie heap from gMovieInfo, pushes the movie system state when not already streaming, switches to the movie resolution and adds the movie display. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void SysPlayMovieCB(void)
 {
@@ -788,7 +788,7 @@ void SysPlayMovieCB(void)
 }
 
 
-/* SF1 unit: counterpart_matches part 94 of 127 */
+/* SF1 unit: counterpart_matches part 95 of 128 */
 /* 0x80016568: SysPlayMovie (prototype and demo MAP name). Starts an FMV: hides movie text, releases the stream lock (stopping XA or cycling the terrain stream), loads MOVIE.OVL, sets the stream sector count, stops a movie already playing, builds the CD path (adding the MOVIES directory to bare names), copies the request into the movie state, sizes the decode heap for half or full size and opens the movie from the CD. On success it fades and starts playback through SysPlayMovieCB; on failure it clears the playing flag, fades, pops the movie system state and runs the stop routine. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void SysPlayMovie(uint8_t *info)
 {

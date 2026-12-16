@@ -1,4 +1,4 @@
-/* SF1 unit: counterpart_matches part 25 of 127 */
+/* SF1 unit: counterpart_matches part 26 of 128 */
 /* 0x80045138: WeaponUpdate (prototype MAP name). Shows dropped weapon pickups
    while their sector is visible and lets the player collect them within 192
    units. Built without --dont-force-G0, so every global is lui-addressed. */
@@ -377,7 +377,7 @@ uint8_t *iWeaponAllocateAnim(int32_t owner, int32_t *index)
 }
 
 
-/* SF1 unit: counterpart_matches part 26 of 127 */
+/* SF1 unit: counterpart_matches part 27 of 128 */
 /* 0x80045C04: WeaponReplace (prototype MAP name). Re-attaches an NPC's weapon
    animation for its current weapon, or releases the pickup slot when the
    weapon has no master animation. The incomplete-struct asm aliases give
@@ -454,7 +454,7 @@ void WeaponReplace(uint8_t *gobj)
 }
 
 
-/* SF1 unit: counterpart_matches part 74 of 127 */
+/* SF1 unit: counterpart_matches part 75 of 128 */
 /* 0x80045E24: WeaponSelect (prototype and demo MAP name). For the player, weapons 28 and 27 step to the previous or next weapon (skipping empty ones unless quiet), the choice becomes gCurrentWeapon and, unless quiet, the weapon is reloaded and CAS action 37 requested; the first selecting object is latched. The weapon is then stored in the object record. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void WeaponSelect(uint8_t *gobj, int32_t weapon, int32_t quiet)
 {
@@ -1289,7 +1289,7 @@ void WeaponTorchCASAnimCB(void)
 }
 
 
-/* SF1 unit: counterpart_matches part 83 of 127 */
+/* SF1 unit: counterpart_matches part 84 of 128 */
 #undef SF_IFO_FADE
 #undef SF_IFO_POLYS
 

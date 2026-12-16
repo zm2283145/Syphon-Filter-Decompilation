@@ -529,7 +529,7 @@ void PlayerUseCAS(int16_t id, int32_t action)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 97 of 127 */
+/* SF1 unit: counterpart_matches part 98 of 128 */
 /* 0x800258B4: PlayerChangeWpnCAS (prototype and demo MAP name). Weapon-change action callback: releases an active taser on the player (WeaponTaser, demo MAP WeaponTaser), then for the holster action (37) clears the weapon selection (InterfaceWeaponSelect), drops the flashlight (sub_80024190), swaps the weapon model and requests the draw action for the weapon hold type (38, 39, 40 or 41; the kind-21 weapon also drives its owner action 43 and relights the flashlight). For the sniper exit action (52) it leaves sniper mode when it is on, clears the zoom state and reselects the weapon. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void PlayerChangeWpnCAS(int16_t id, int32_t action)
 {
@@ -1692,7 +1692,7 @@ void sub_80027DCC(void)
 }
 #endif
 
-/* SF1 unit: counterpart_matches part 60 of 127 */
+/* SF1 unit: counterpart_matches part 61 of 128 */
 /* 0x80027DF8: PlayerRollSndCASAnimCB (demo MAP name only: the slot between PlayerFailMission and SYSCasInit). Requests CAS action 13 for the player while sniper mode is active. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void PlayerRollSndCASAnimCB(void)
 {

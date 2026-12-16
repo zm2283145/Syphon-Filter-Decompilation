@@ -254,7 +254,7 @@ void LevelDoEOLMovie(int32_t movie)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 76 of 127 */
+/* SF1 unit: counterpart_matches part 77 of 128 */
 /* 0x80017530: LevelMissionCtrMsg (prototype and demo MAP name). Opens the centred mission-message window, adds the string at full intensity with the typing noise and returns the display time. Retail takes the time from the caller instead of deriving it from the string length. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 int32_t LevelMissionCtrMsg(char *msg, int32_t ticks)
 {
@@ -360,7 +360,7 @@ int32_t sub_80017698(uint8_t force)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 59 of 127 */
+/* SF1 unit: counterpart_matches part 60 of 128 */
 /* 0x80017778: LevelDoRestart (prototype and demo MAP name: the slot before LevelZoom2 in both maps). Stops XA, runs the restart hook and halts in mode 3. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void LevelDoRestart(void)
 {

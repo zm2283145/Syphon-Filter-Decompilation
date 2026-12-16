@@ -110,7 +110,7 @@ int32_t PathObjectIsAtClosestPoint(uint8_t *path, uint8_t *object, int16_t first
 }
 
 
-/* SF1 unit: counterpart_matches part 31 of 127 */
+/* SF1 unit: counterpart_matches part 32 of 128 */
 /* 0x80022D10: PathHandleEx (prototype MAP name). Advances an object along its
    level path (one-way or ping-pong between first and last points), sets the
    pending move toward the current point and optionally faces along it. */

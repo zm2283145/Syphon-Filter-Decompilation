@@ -459,7 +459,7 @@ uint8_t ShadowCalculateFootprint(void *objArg, void *centerArg, void *pointsArg,
 #endif
 
 
-/* SF1 unit: counterpart_matches part 65 of 127 */
+/* SF1 unit: counterpart_matches part 66 of 128 */
 /* 0x80094820: Shadow pool helper with no MAP symbol (the prototype ShadowInit covers this span). Deletes the four display polys of a shadow packet. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void ShadowDeletePolys(SfShadowPacket *packet)
 {

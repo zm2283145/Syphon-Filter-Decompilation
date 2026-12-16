@@ -185,7 +185,7 @@ void SpriteRecenterMulti(SfSpriteMulti *multi)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 40 of 127 */
+/* SF1 unit: counterpart_matches part 41 of 128 */
 /* 0x80039CF4: SpriteSetupInterface (prototype MAP name). Loads the 64 interface sprite textures, creates their sprites, applies
    the interface tint and sets transparency (opaque for slots 44-58). */
 uint8_t SpriteSetupInterface(uint32_t archive)

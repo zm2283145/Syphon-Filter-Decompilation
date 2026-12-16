@@ -786,7 +786,7 @@ int32_t EGSFrameGetLocalAxes(SfAddress frame,SfAddress relative,SfVector3 *x_axi
     return 0;
 }
 
-/* SF1 unit: counterpart_matches part 5 of 127 */
+/* SF1 unit: counterpart_matches part 5 of 128 */
 /* 0x800DCC6C: transforms an axis into the frame's space and writes matrix column 0. */
 int32_t EGSFrameSetLocalX(uint8_t *frame, SfAddress reference, const SfVector3 *axis)
 {
@@ -867,28 +867,6 @@ int32_t EGSFrameSetLocalZ(uint8_t *frame, SfAddress reference, const SfVector3 *
     return result;
 }
 
-/* 0x800DDBE8 */
-void DoAssertPrint(const char *message, const char *file, int32_t line)
-{
-    extern const char SfText_8001397C[];
-    extern const char SfText_801165D8[];
-#ifdef SF_PS1_MATCHING
-    extern int printf(const char *format, ...);
-#define SF_ASSERT_PRINT2(format, a) printf(format, a)
-#define SF_ASSERT_PRINT3(format, a, b) printf(format, a, b)
-#else
-#define SF_ASSERT_PRINT2(format, a) ((void)(format), (void)(a))
-#define SF_ASSERT_PRINT3(format, a, b) ((void)(format), (void)(a), (void)(b))
-#endif
-
-    SF_ASSERT_PRINT3(SfText_8001397C, file, line);
-    if (message != 0) {
-        SF_ASSERT_PRINT2(SfText_801165D8, message);
-    }
-#undef SF_ASSERT_PRINT2
-#undef SF_ASSERT_PRINT3
-}
-
 
 /* SF1 unit: egs_frame_b part 16 of 24 */
 int32_t EGSFrameLookAt(void *frame, void *target, void *a2)
@@ -909,7 +887,7 @@ int32_t EGSFrameLookAt(void *frame, void *target, void *a2)
 }
 
 
-/* SF1 unit: counterpart_matches part 10 of 127 */
+/* SF1 unit: counterpart_matches part 11 of 128 */
 /* 0x800DD018 */
 int32_t EGSFrameLookAt_WithReferenceUpDirection(void *frame, void *target, SfRotVec *up, int32_t roll)
 {
@@ -969,7 +947,7 @@ int32_t EGSFrameLookAtPoint_WithReferenceUpDirection(void *frame, void *relative
 }
 
 
-/* SF1 unit: counterpart_matches part 19 of 127 */
+/* SF1 unit: counterpart_matches part 20 of 128 */
 /* 0x800DD5BC: EGSFrameScale (prototype MAP name). Scales each matrix column
    by the matching vector component, clamping to +/-32767. */
 int32_t EGSFrameScale(int16_t *matrix, int32_t *scale)

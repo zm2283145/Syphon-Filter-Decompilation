@@ -1064,7 +1064,7 @@ int32_t iSndGetLevelQuip(int32_t song, int32_t track)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 63 of 127 */
+/* SF1 unit: counterpart_matches part 64 of 128 */
 /* 0x8006C9A0: SysSoundIsThisRightQuip (demo MAP name only; same 52-byte size and slot after iSndGetLevelQuip). Tests whether the level quip lookup returns the expected id. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 int32_t SysSoundIsThisRightQuip(int32_t a, int32_t expected, int32_t b)
 {
@@ -1292,7 +1292,7 @@ sint32 SysUpdateMusicExciteLevel(sint32 a1)
 }
 
 
-/* SF1 unit: counterpart_matches part 106 of 127 */
+/* SF1 unit: counterpart_matches part 107 of 128 */
 /* 0x8006CFBC: SoundProcessThreat (prototype MAP name). Scans the active NPC list for the highest threat and the nearest threatening NPCs, then derives the music excite level from mExciteLevelModTable (threat tier base, per-rank distance weights over the divisor byte, chase level and the shooting bonus), clamped to 1..100. Retail masks the threat word with 0xFFFF3FFF, forces 2744 for NPCs with state flag 2, and adds SfSoundExciteChaseLevel. The table is read bytewise through an access alias; getNPCIndex is reached absolutely through an unsized alias, as retail does. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void SoundProcessThreat(uint8_t *player)
 {

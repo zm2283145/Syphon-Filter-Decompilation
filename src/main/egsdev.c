@@ -1,3 +1,23 @@
+/* SF1 unit: egs_setters_b part 4 of 12 */
+void *FindFreeCallback(void)
+{
+    int32_t index;
+
+    if (!gCallbacksInitialized) {
+        gCallbacksInitialized = 1;
+        for (index = 4; index >= 0; --index)
+            gCallbackArray[index][1] = 0xCACACACAu;
+    }
+    for (index = 0; index < 5; ++index) {
+        if (gCallbackArray[index][1] == 0xCACACACAu) {
+            gCallbackArray[index][1] = 0;
+            return gCallbackArray[index];
+        }
+    }
+    return 0;
+}
+
+
 /* SF1 unit: egs_device_b part 1 of 3 */
 #include "sf/recovered.h"
 
@@ -250,7 +270,7 @@ int32_t EGSDeviceUnhang(void)
     return lastCounterTickSort = lastCounterTick;
 }
 
-/* SF1 unit: counterpart_matches part 101 of 127 */
+/* SF1 unit: counterpart_matches part 102 of 128 */
 /* 0x800D7AEC: EGSDeviceControllerDecodePacket (no MAP symbol; the counterpart list pairs it with EGSDeviceControllerInit, but that routine is at 0x800D7AAC). Static pad-packet decoder called by EGSDeviceControllerPoll for each device slot: copies status, type, active-high buttons and stick bytes, arms the DualShock actuators when the pad reports state 6, derives the digital direction vector from the d-pad bits (cancelling opposing presses), and for analog pad types fills both stick vectors and promotes a stick deflection beyond 96 to a d-pad bit when no d-pad direction is held. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. The bit helpers are GNU nested inline functions on the PS1 build (the repo convention for routines whose helpers retail inlined). */
 void EGSDeviceControllerDecodePacket(void *device, uint8_t *packet, int32_t port)
 {
@@ -427,7 +447,7 @@ void EGSDeviceControllerDecodePacket(void *device, uint8_t *packet, int32_t port
 }
 
 
-/* SF1 unit: counterpart_matches part 15 of 127 */
+/* SF1 unit: counterpart_matches part 16 of 128 */
 /* 0x800D837C */
 int32_t EGSDeviceControllerPoll(void)
 {

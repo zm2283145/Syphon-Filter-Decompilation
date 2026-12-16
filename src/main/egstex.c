@@ -12,7 +12,7 @@ uint32_t EGSTextureCreate(SfSpriteRecord44 *texture)
     return 0;
 }
 
-/* SF1 unit: counterpart_matches part 20 of 127 */
+/* SF1 unit: counterpart_matches part 21 of 128 */
 /* 0x800DDD88: EGSTextureCreateAnimated (prototype MAP name). Links a texture to
    the shared animation slot for its size, allocating a new slot from the
    50-entry pool when none matches. */
@@ -112,7 +112,7 @@ int32_t EGSTextureLoad(uint8_t *texture)
 }
 
 
-/* SF1 unit: counterpart_matches part 8 of 127 */
+/* SF1 unit: counterpart_matches part 9 of 128 */
 /* 0x800DE058 */
 int32_t EGSTextureMove(uint8_t *texture)
 {

@@ -690,7 +690,7 @@ void DamageShowFlakJacketMsg(uint16_t id)
 }
 
 
-/* SF1 unit: counterpart_matches part 116 of 127 */
+/* SF1 unit: counterpart_matches part 117 of 128 */
 /* 0x80068770: DamageGobjCAS2 (prototype MAP name). Applies one hit: works out the shooter's weapon, shows the bullet hole and impact particle, switches the hit to flak-jacket damage (kind 23) when armour absorbs it, subtracts armour or health, and on a kill requests the death CAS action (with a random 101..106 variant for some hit types), pushes the body away from the shooter or the blast origin, and calls the destroy or damaged callback before posting message 13. Retail differs from the prototype in the weapon/flak tests, the alive check and the kill impulse. SfDamageBlastOrigin (0x80135D78) is an AUTHORED name. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void DamageGobjCAS2(int16_t id, int16_t from, int16_t by, int32_t amount, int32_t kind, int32_t aimed, int32_t *pos, int32_t *normal)
 {
@@ -1104,7 +1104,7 @@ void DamageGobjCAS(int16_t id, int32_t action)
 }
 
 
-/* SF1 unit: counterpart_matches part 56 of 127 */
+/* SF1 unit: counterpart_matches part 57 of 128 */
 /* 0x80069980: DamageDeathCAS (prototype MAP name). CAS death hook: marks
  * health -1, clears the player's armour and sniper mode, and re-shows the
  * detail model unless the state byte is 1 or 2. Reconstructed from US

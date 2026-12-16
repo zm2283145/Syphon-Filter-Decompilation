@@ -21,7 +21,7 @@ void LOSGetGobjLOSTestPoint(void * gobj_view, void * point)
 }
 
 
-/* SF1 unit: counterpart_matches part 111 of 127 */
+/* SF1 unit: counterpart_matches part 112 of 128 */
 /* 0x8003A3C8: _LOSPoint2Point (prototype MAP name). Point-to-point line-of-sight query: builds the segment context (origin, delta, midpoint, radius = half length + 0xF00) in the current gGabeSector, runs the collision walk (sub_80076C58, ignoring the source object when it is the 666 sentinel) and copies the hit flag, position, normal and info back to the request. Retail adds an optional window pass: WindowLOSLoop on the scratchpad stack, the window-hit flag from losWindowCount and a copy of dummyCobjInfo tagged with the first window object. The 16-byte stack slot below the context is unused in retail. gGabeSector is reached absolutely (--absolute-externs). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 int32_t _LOSPoint2Point(void *request)
 {
@@ -316,7 +316,7 @@ int32_t _LOSGobj2Gobj(void ** los)
 }
 
 
-/* SF1 unit: counterpart_matches part 30 of 127 */
+/* SF1 unit: counterpart_matches part 31 of 128 */
 /* 0x8003ACA0: _LOSPoint2PointCollide (prototype MAP name). Builds a line-of-sight
    context for the segment between two points, runs the LOS sweep
    (sub_80076C58) and copies the requested hit results back. Built without

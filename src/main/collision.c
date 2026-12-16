@@ -414,7 +414,7 @@ int32_t CollisionGobjBasicInit(uint8_t *gobj, int32_t mode, int32_t min_x, int32
 }
 
 
-/* SF1 unit: counterpart_matches part 71 of 127 */
+/* SF1 unit: counterpart_matches part 72 of 128 */
 /* 0x8006E150: CollisionGobjInit (prototype and demo MAP name). Performs the basic collision setup, allocates and clears the 68-byte collision record and applies the requested mode; returns 0 on failure. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 int32_t CollisionGobjInit(uint8_t *gobj, int32_t mode)
 {
@@ -1270,7 +1270,7 @@ void CollisionGobjApplyBounce(uint8_t *gobj)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 99 of 127 */
+/* SF1 unit: counterpart_matches part 100 of 128 */
 /* 0x8006FED0: CollisionGobjBasicUpdate_Human (prototype and demo MAP name). Floor and wall collision for human characters: clamps the pending move against the floor (using the hip motion of the current animation frame), derives the ground normal from two edge samples (OuterProduct0) and refreshes the shadow matrix (ShadowCalculateProjectionMatrix), applies slope push, bounce and friction to the acceleration, then runs the position/velocity/movement updates and the post-collision helpers CollisionGobjClassifyLanding and sub_8006FB70. The zero quad is the 16-byte constant at 0x800122B4. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void CollisionGobjBasicUpdate_Human(uint8_t *gobj)
 {
@@ -1626,7 +1626,7 @@ void CollisionGobjBasicUpdate_Human(uint8_t *gobj)
 }
 
 
-/* SF1 unit: counterpart_matches part 32 of 127 */
+/* SF1 unit: counterpart_matches part 33 of 128 */
 /* 0x80070F74: CollisionGobjBasicUpdate_NonHuman (prototype MAP name). Floor
    collision for non-human objects: pushes the pending move back above the
    floor height, flags ground contact, applies bounce and friction to the

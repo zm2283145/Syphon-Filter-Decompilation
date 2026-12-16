@@ -101,7 +101,7 @@ fail:
     EGSFileClose(&file);
     return 0;
 }
-/* SF1 unit: counterpart_matches part 7 of 127 */
+/* SF1 unit: counterpart_matches part 8 of 128 */
 /* 0x800DFBEC */
 int32_t EGSHogOpenPC(int32_t a0, const char *name, uint32_t unused_word, uint32_t *output)
 {

@@ -579,7 +579,7 @@ void SaveBuildMemoryCardBlock(void)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 88 of 127 */
+/* SF1 unit: counterpart_matches part 89 of 128 */
 /* 0x800932DC: SaveMemoryCardLoaded (prototype and demo MAP name). Verifies the additive and XOR checksums of the 0x100-byte memory-card save block, then restores the continue weapon state, health and armour, the joystick map, flight controls, ambient light, master volumes, stereo flag, screen offset and the retail-only flag and word, and changes to the saved level. Returns 0 on a checksum mismatch, otherwise 1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 int32_t SaveMemoryCardLoaded(void)
 {

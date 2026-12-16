@@ -161,7 +161,7 @@ sint32 EGSGeometry_GetFuzzyDistancePoint2Point(uint32 a1, uint32 a2, uint32 a3)
 }
 
 
-/* SF1 unit: counterpart_matches part 11 of 127 */
+/* SF1 unit: counterpart_matches part 12 of 128 */
 /* 0x800E03F8 */
 int32_t EGSGeometryINT_GetDistancePoint2Line(int32_t *point, int32_t *line, int32_t *distance)
 {
@@ -890,7 +890,7 @@ int32_t EGSGeometryFIX_VectorSplitAlongAxis(int32_t *vector, SfFixVector3 *unit,
 #endif
 
 
-/* SF1 unit: counterpart_matches part 17 of 127 */
+/* SF1 unit: counterpart_matches part 18 of 128 */
 /* 0x800E18B4 */
 int32_t EGSGeometryFIX_VectorProjectOnPlaneAlongY(int32_t *point, int32_t *normal, int32_t *out)
 {
@@ -1227,7 +1227,7 @@ int32_t EGSGeometry_GetBoundingBox(void *points, void *count, int32_t *result)
 }
 #endif
 
-/* SF1 unit: counterpart_matches part 33 of 127 */
+/* SF1 unit: counterpart_matches part 34 of 128 */
 /* 0x800E2E98: EGSGeometry_GetIntersectRaySegment2UnrotBox (prototype MAP name).
    Intersects a ray segment (origin + direction) with an axis-aligned box,
    returning the entry point and face normal of the first face hit. Built with

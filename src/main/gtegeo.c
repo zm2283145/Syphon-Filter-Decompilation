@@ -94,7 +94,7 @@ void GobjLOSLoop(void *query, int32_t type, int32_t flags)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 117 of 127 */
+/* SF1 unit: counterpart_matches part 118 of 128 */
 /* 0x80078254: iLOSGeometry_IsIntersectPoint2CoplanarAnimFace (prototype MAP name). Tests whether a point lying in an animated face's plane is inside the face: drops the normal's major axis to project the point and the face corners to 2D, then checks the point against each edge, using either the octagonal length estimate (when SfLosQuickLength, AUTHORED name for byte 0x80116061, is set) or EGSMath_VectorModulus for the edge length and the tolerance. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 uint8_t iLOSGeometry_IsIntersectPoint2CoplanarAnimFace(int32_t *point, void *face_view, int32_t tolerance)
 {
@@ -396,7 +396,7 @@ void LosTransformFaceToWorld(uint8_t *face, SfMatrix32 *matrix)
 }
 
 
-/* SF1 unit: counterpart_matches part 46 of 127 */
+/* SF1 unit: counterpart_matches part 47 of 128 */
 /* 0x80078DF4: LOSSortHits (prototype MAP name). Computes view depth for each LOS hit and
    insertion-sorts the hit pointers; retail also skips near static hits when
    the skip flag is set. */
@@ -546,7 +546,7 @@ sint32 AddFaceToFaceList(uint32 object, uint32 node)
 }
 
 
-/* SF1 unit: counterpart_matches part 126 of 127 */
+/* SF1 unit: counterpart_matches part 127 of 128 */
 /* 0x80079228: iCobjHandleCollisionBox_RegisterBox (prototype MAP name). Builds collision box `box` for a game object: flips the model bounds into world Y, projects the min/max extents onto the frame matrix axes with EGSMathFIXMul, writes the eight corner vertices and the six face normals (negated for the near face), stamps each face pad with the owner id (bits 4..13) and sets or clears bit 14 from the retail-only `solid` argument, then clears each face flag and adds the face to the owner with AddFaceToFaceList. The table names mCollisionBoxVertices, mCollisionBoxFaceFlags and mCollisionBoxFaces come from the SCUS-94362 demo MAP (sha256 a53e94afceadd6550cbad22605889bcebd757f0d6cddb5997599d3535799853c), aligned by role; their retail addresses differ. The owner and bit helpers (SfCobjBoxSetOwner, SfCobjBitSet, SfCobjBitClear in main_b.h) are inlined as retail does. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 int32_t iCobjHandleCollisionBox_RegisterBox(uint8_t *gobj_view, uint8_t *owner, int32_t box, uint8_t solid)
 {
@@ -2097,7 +2097,7 @@ int32_t SfAnimateGobjRecoilSlot(void *gobj, uint8_t *mode)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 28 of 127 */
+/* SF1 unit: counterpart_matches part 29 of 128 */
 /* 0x8007E848: AnimateGobjRequestAim (prototype MAP name). Fills the object's
    aim request with an explicit point, the target's LOS test point, or a point
    1600 units along its own facing. */

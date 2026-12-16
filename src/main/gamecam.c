@@ -722,6 +722,8 @@ void sub_8001D924(void *posPtr)
    it because the retail code contains it. This applies only to this routine and needs no audit waiver.
    FORCED (register_hint): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon
    (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body reads retail layouts. */
+#include "sf/recovered.h"
+
 #ifdef SF_PS1_MATCHING
 int32_t sub_8001D9A4(void)
 {
@@ -1755,7 +1757,7 @@ int32_t GameCameraClampCollision(void)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 35 of 127 */
+/* SF1 unit: counterpart_matches part 36 of 128 */
 /* 0x80020514: GameCameraModeGetDefaultLeadOffset (prototype MAP name). Copies the default lead offset vector for a camera mode: the mode table
    (60-byte entries) selects a lead-table entry (168-byte entries). */
 void GameCameraModeGetDefaultLeadOffset(int32_t mode, void *out)
@@ -2276,7 +2278,7 @@ void GameCamCheckScriptCamDoneCallback(void * callback)
 }
 
 
-/* SF1 unit: counterpart_matches part 122 of 127 */
+/* SF1 unit: counterpart_matches part 123 of 128 */
 /* 0x8002134C: CAMERAObjDispatch (prototype MAP name). Scripted-camera object messages:
    18 starts the cut (letterbox, optional XA quip, rail camera on the object), 10 runs
    the path until the camera settles and the quip ends, 19 ends it, 2 sets it up. */
@@ -2590,7 +2592,7 @@ void CAMERAObjDispatch(uint8_t *message)
 }
 
 
-/* SF1 unit: counterpart_matches part 112 of 127 */
+/* SF1 unit: counterpart_matches part 113 of 128 */
 /* 0x80021B68: GameCamDeathViewCASAnimCB (prototype MAP name). Player death-animation callback: letterboxes the screen, takes a randomised side-on view direction from the player facing and, for the retail death animations 15-18, 77, 81 and 96, may place a close death camera (GameCameraSetModeDeath) looking back at the body. Retail adds animation 20 (forwarded to PlayerLandCASAnimCB, with a view unless the camera is in mode 12), takes the camera flag as a third argument, and either stops a playing XA, plays the forced track in SfWord_80116B4C, or picks a random quip from the D_80103E38, D_80103E7C or D_80103EC0 (prototype mQuipDeaths) tables. gameObjectsInfo, gPlayerOffset and SfWord_80116B4C are reached absolutely (--absolute-externs). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void GameCamDeathViewCASAnimCB(int16_t id, uint32_t anim, int32_t flag)
 {

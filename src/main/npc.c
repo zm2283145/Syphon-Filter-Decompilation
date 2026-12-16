@@ -324,7 +324,7 @@ int32_t NPCActivationOK(int32_t id)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 93 of 127 */
+/* SF1 unit: counterpart_matches part 94 of 128 */
 #ifndef SF_PS1_MATCHING
 #undef sfSchWeapon
 #undef sfSchSorted
@@ -1076,7 +1076,7 @@ void NPCRegPCSound(int16_t id)
 }
 
 
-/* SF1 unit: counterpart_matches part 104 of 127 */
+/* SF1 unit: counterpart_matches part 105 of 128 */
 /* 0x8005805C: NPCGobjInit (prototype MAP name). Initialises an NPC game object: path start point and spawn position from pathInfo, armor for player-linked or flagged records, weapon reaction and CAS mode from gWeaponInfo, linked-object voice/flag rules, awareness level from record flags and the level-specific NPC IDs. Retail passes &pathInfo with an absolute lui/addiu (ASPSX 2.77 la), modelled by the adapter --absolute-la flag; gameObjectsInfo is reached absolutely (--absolute-externs). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void NPCGobjInit(uint8_t *gobj)
 {
@@ -1599,7 +1599,7 @@ void NPCDeadContactTheLiving(uint8_t *dead)
 }
 
 
-/* SF1 unit: counterpart_matches part 70 of 127 */
+/* SF1 unit: counterpart_matches part 71 of 128 */
 /* 0x80058FC0: npcRequestKneel (prototype and demo MAP name). Requests CAS action 10 (kneel) for an NPC that is idle, not already kneeling, not of model type 92 and allowed to move; returns 1 when requested. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 int32_t npcRequestKneel(uint8_t *gobj)
 {
@@ -1880,7 +1880,7 @@ int32_t NPCPickRandomPoint(uint8_t *points, int32_t current, int32_t previous)
 }
 
 
-/* SF1 unit: counterpart_matches part 121 of 127 */
+/* SF1 unit: counterpart_matches part 122 of 128 */
 /* 0x80059574: NPCPointIQ (prototype MAP name). Picks the NPC's next path point by
    ranking each linked point, and its own links, against the goal range. Grenade and
    scream alerts override the goal. */
@@ -2138,7 +2138,7 @@ void NPCRecordPlayerSighting(uint8_t *gobj)
 }
 
 
-/* SF1 unit: counterpart_matches part 52 of 127 */
+/* SF1 unit: counterpart_matches part 53 of 128 */
 /* 0x8005F834: NPCCheckGenerators (prototype and demo MAP name). Walks the player
    sector and its neighbours, alternating direction each spawn, and
    fires the first eligible generator. */
@@ -2716,7 +2716,7 @@ void NPCSetLOSFirstSeen(uint8_t *gobj, int32_t seen, int32_t arg)
 }
 
 
-/* SF1 unit: counterpart_matches part 109 of 127 */
+/* SF1 unit: counterpart_matches part 110 of 128 */
 /* 0x8005AE20: doShootingLogic (prototype MAP name). Decides whether an armed NPC (or the armed player object) fires this frame: it bails for dead targets, pending shot timers, kneel mode 1, level state 4, dead shooters and the stand-down timer; mode 2 always fires, a flagged NPC fires on a live player, and otherwise it fires when the target's victim is more than 640 units from the shared NPC view origin. A firing shooter leaves kneel, requests CAS action 43 and arms its shot timer with a burst multiplier (3 for burst weapons, else 1) times 1-4. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void doShootingLogic(uint8_t *obj, int32_t dist)
 {
@@ -3340,7 +3340,7 @@ void NPCRollAwayFromPath(uint8_t *obj)
 }
 
 
-/* SF1 unit: counterpart_matches part 27 of 127 */
+/* SF1 unit: counterpart_matches part 28 of 128 */
 /* 0x8005C2AC: NPCNavigateActionPath (prototype MAP name). Stops the NPC's
    forward drive once its facing no longer points toward its current action
    path point. */
@@ -4912,7 +4912,7 @@ void NPCGenDispatch(uint8_t *msg)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 62 of 127 */
+/* SF1 unit: counterpart_matches part 63 of 128 */
 /* 0x8005EE00: NPCFindGobjIDForGenerator (prototype and demo MAP name, placed by order after the NPCIQEveryFrame slot; the retail neighbourhood is merged, so the binding is probable rather than certain). Steps a 5-slot round-robin cursor and returns the id of the first generator object whose 0x200 flag is clear, or -1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 int32_t NPCFindGobjIDForGenerator(void)
 {
@@ -5061,7 +5061,7 @@ void NPCGetNumActive(void)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 107 of 127 */
+/* SF1 unit: counterpart_matches part 108 of 128 */
 /* 0x8005F204: NPCCreateGenerator (prototype and demo MAP name). Spawns a generator NPC into a gameObjectsInfo slot: records the path and model, chooses the spawn kind by level (level 14 rolls rand() between 6 and 8), and for side-0/side-1 generator types caps levels 0, 14 and 15 by the live per-side NPC counts before setting the path start, with retail-only level 15 kinds 16 and 10. Type 3 spawns an elite with 500 health. It then links the model animation, applies the per-level health from D_8010C898, initialises the NPC and activates it with the sniper camera when a scope weapon is up. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 int32_t NPCCreateGenerator(uint8_t *gen, int32_t id, int32_t path, int32_t variant)
 {
@@ -5377,7 +5377,7 @@ uint32_t NPCEnableGenerator(uint32_t index)
     return flags&0xc7ffu;
 }
 
-/* SF1 unit: counterpart_matches part 23 of 127 */
+/* SF1 unit: counterpart_matches part 24 of 128 */
 /* 0x80060334: NPCRemoveDead (prototype MAP name). Picks the highest-scoring dead
    NPC that is not the player's target and retires it (generated NPCs through
    sub_8005FBCC, others by flagging the object). */
@@ -5452,7 +5452,7 @@ void NPCRemoveDead(void)
 }
 
 
-/* SF1 unit: counterpart_matches part 55 of 127 */
+/* SF1 unit: counterpart_matches part 56 of 128 */
 /* 0x8006075C: NPCDoAction (prototype MAP name). Per-frame NPC action
  * step: refreshes the shared view origin from the model matrix, runs the
  * NPC action helpers for live, non-tasered NPCs, and ages the two NPC
@@ -5576,7 +5576,7 @@ void NPCDropGun(int32_t id)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 50 of 127 */
+/* SF1 unit: counterpart_matches part 51 of 128 */
 /* 0x80061F78: NPCPickAimer (prototype MAP name). Chooses which NPC may aim at the
    player this frame and sets or clears the in-range flag from the
    weapon range limit. */
@@ -6104,6 +6104,8 @@ int16_t GetSortOrder(uint8_t *anim)
 
 /* SF1 unit: npc_los */
 /* 0x80063B5C: NPCLosCheck (prototype SIPHON.MAP 0x80063A9C). Per-frame NPC line-of-sight scheduler called from InterfaceUpdate. It resumes the walk of the six npcList slots from the saved cursor and makes up to two passes. When gSysInfo holds 9, an NPC whose model type is 3 (the chopper) updates its radar entry from ChopperTargeting instead. NPCs outside the active HMD sector lose their sight flags. Otherwise it casts camera, point and direction rays (_LOSPoint2Point, _LOSPointAlongDirection) and records first sightings and kneel requests. It then runs the shooting schedule. Reconstructed from US retail. FORCED: register hints, empty asm barriers, volatile barriers, shaping locals, asm-label aliases of the globals and spelled-out offset arithmetic are needed to reproduce the retail register allocation and scheduling. */
+#include "sf/recovered.h"
+
 #ifdef SF_PS1_MATCHING
 void NPCLosCheck(void)
 {
@@ -7721,7 +7723,7 @@ void sub_80066A74(int16_t entity, int16_t id)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 43 of 127 */
+/* SF1 unit: counterpart_matches part 44 of 128 */
 /* 0x80066B08: NPCCopKilledWashington (prototype MAP 0x800660B8).
    See MrSapps/UnfilteredSyphon 8950f27, src/main/npc.c. Retail reads
    gPlayerOffset before stack setup. The three callers pass objective

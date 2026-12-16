@@ -240,344 +240,6 @@ void sub_80091D08(void *input)
 #endif
 
 
-/* SF1 unit: claude_main_r2 part 1 of 8 */
-/* Claude match-main round 2 (2026-12-06): MAIN routines reconstructed from US retail SCUS_942.40.
-   Kept in its own translation unit so block-scope views do not collide with claude_main_r1.c. */
-#include "sf/recovered.h"
-#include "sf/main_a_retail.h"
-#ifdef _MSC_VER
-#pragma warning(disable: 4210) /* block-scope declarations mirror the original unit */
-#pragma warning(disable: 4244) /* narrowing stores mirror the original byte and halfword writes */
-#endif
-
-/* 0x8002C3E8: LIGHTObjDispatch (prototype MAP name; UnfilteredSyphon object.c). Message dispatcher of light objects: flickering lamps 107/111 (message 10 countdown toggles ObjectSetLightState and the detail mesh), falling lamp 109 (damages nearby actives while falling, smokes every fourth tick, and on landing glass, fire, radius damage, camera shake and sounds), collision boxes on activate/deactivate (6/5), shooting and save/restore (20, 21, 26, 41, 42) and death (13). Retail differs from the prototype: landing also smokes and passes the landed flag to ParticleExplosion, activation of 107/111 calls ObjectLightApplyState, and the falling lamp plays/stops songs and calls ObjectSmallFireSndStart/ObjectSmallFireSndStop. The landing test is a GNU C nested inline helper in the matching build (retail inlined it); the explosion direction initializer is the existing .rdata object D_80010F24 (gcc emits it in .rdata, apart from the jump table). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
-void LIGHTObjDispatch(uint8_t *message)
-{
-    typedef struct SfLtFrame {
-        uint8_t pad00[20];
-        int32_t x;
-        int32_t y;
-        int32_t z;
-    } SfLtFrame;
-    typedef struct SfLtAnim {
-        uint8_t pad00[10];
-        uint8_t flags;
-        uint8_t pad0b;
-        SfLtFrame *frame;
-    } SfLtAnim;
-    typedef struct SfLtMove {
-        SfTransformVector4 pos;
-        uint8_t pad010[16];
-        int32_t velX;
-        int32_t velY;
-        int32_t velZ;
-        uint8_t pad02c[213];
-        uint8_t airborne;
-        uint8_t pad102[6];
-        uint8_t grounded;
-        uint8_t pad109[35];
-        int32_t floorY;
-        uint8_t pad130[100];
-        uint32_t collFlags;
-    } SfLtMove;
-    typedef struct SfLtHealth {
-        uint8_t pad00[6];
-        int16_t armor;
-        int16_t health;
-    } SfLtHealth;
-    typedef struct SfLtObj {
-        uint8_t flags;
-        uint8_t count;
-        int16_t id;
-        int32_t level;
-        SfLtAnim *anim;
-        SfLtMove *move;
-        uint8_t pad10[8];
-        SfLtHealth *health;
-        uint8_t pad1c[7];
-        uint8_t flags23;
-    } SfLtObj;
-    typedef struct SfLtInfo {
-        int32_t type;
-        uint8_t pad04[48];
-        SfLtObj *runtime;
-        uint8_t pad38[20];
-    } SfLtInfo;
-    typedef struct SfLtModel {
-        int16_t kind;
-        uint8_t pad02[18];
-    } SfLtModel;
-    typedef struct SfLtList {
-        int32_t count;
-        SfLtInfo **infos;
-    } SfLtList;
-    typedef struct SfLtMsg {
-        uint16_t id;
-        uint16_t priority;
-        int16_t from;
-        int16_t pad06;
-        int32_t to;
-        int32_t *data;
-    } SfLtMsg;
-#ifdef SF_PS1_MATCHING
-    extern SfLtInfo *sfLtInfos __asm__("gameObjectsInfo");
-    extern SfLtModel *sfLtModels __asm__("gameObjectsModelInfo");
-    extern SfLtList *sfLtActivation __asm__("objActivationList");
-    extern const SfTransformVector4 sfLtZeroDir __asm__("D_80010F24");
-#define SF_LT_INFOS sfLtInfos
-#define SF_LT_MODELS sfLtModels
-#define SF_LT_ACTIVATION sfLtActivation
-#define SF_LT_ZERO_DIR sfLtZeroDir
-#else
-    extern uint8_t *objActivationList;
-    static const SfTransformVector4 sfLtZeroDir = {0, 0, 0, 0};
-#define SF_LT_INFOS ((SfLtInfo *)(void *)gameObjectsInfo)
-#define SF_LT_MODELS ((SfLtModel *)(void *)gameObjectsModelInfo)
-#define SF_LT_ACTIVATION ((SfLtList *)(void *)objActivationList)
-#define SF_LT_ZERO_DIR sfLtZeroDir
-#endif
-    extern uint32_t gExeTick;
-    extern uint32_t SfWord_8010C5F8;
-    extern int32_t gExploShakeVector[];
-    extern void DamageGOBJ(int32_t attacker, int32_t damage, int32_t id, int32_t kind, int32_t type);
-    extern void ParticleGlassPoint(int32_t id, int32_t gobjId, SfTransformVector4 *point);
-    extern void ParticleFire(int32_t owner, int32_t *position, int32_t radius, uint32_t color, int32_t a4, int32_t a5, int32_t a6);
-    extern int32_t DamageRadius(int32_t id, SfTransformVector4 *pos, int32_t damage, int32_t inner, int32_t outer, int32_t kind, int32_t self);
-    extern int32_t SysPlaySong(int32_t channel, int32_t song, void *gobj, int32_t flags);
-    extern void ObjectSetLightState(uint8_t *gobj, int32_t on);
-    extern void ObjectSmallFireSndStart(uint8_t *obj);
-    extern void ObjectSmallFireSndStop(uint8_t *obj);
-    extern void ObjectLightApplyState(uint8_t *obj);
-    extern void SfOvlEntry_8014FD78(uint8_t *obj, int32_t type);
-#ifdef SF_PS1_MATCHING
-    /* GNU C nested helper: retail inlines the landing test (velocity within +-0x2000 on each axis). */
-    auto inline uint8_t sfLightHasLanded(SfLtMove *move);
-    inline uint8_t sfLightHasLanded(SfLtMove *move)
-    {
-        if ((move->grounded == 0 || !(move->collFlags & 0x100000)) && move->airborne != 0)
-            return 0;
-        if (move->velX < -8192 || move->velX > 8192)
-            return 0;
-        if (move->velY < -8192 || move->velY > 8192)
-            return 0;
-        if (move->velZ < -8192 || move->velZ > 8192)
-            return 0;
-        return 1;
-    }
-#else
-#define sfLightHasLanded(m) (!(((m)->grounded == 0 || !((m)->collFlags & 0x100000)) && (m)->airborne != 0) \
-    && (m)->velX >= -8192 && (m)->velX <= 8192 && (m)->velY >= -8192 && (m)->velY <= 8192 \
-    && (m)->velZ >= -8192 && (m)->velZ <= 8192)
-#endif
-#define SF_LT_MSG ((SfLtMsg *)(void *)message)
-    SfLtObj *obj = SF_LT_INFOS[SF_LT_MSG->to].runtime;
-    int32_t type = obj->id == 666 ? 666 : SF_LT_MODELS[SF_LT_INFOS[obj->id].type].kind;
-    SfTransformVector4 pos;
-    SfTransformVector4 other;
-    int32_t dist;
-    SfLtList *list;
-    int32_t i;
-    SfLtObj *it;
-    uint8_t done;
-    uint8_t landed;
-
-    switch (SF_LT_MSG->id) {
-    case 10:
-        if (type == 107 || type == 111) {
-            if ((*(uint32_t *)obj & 0xC8) == 0x48 && obj->health->health > 0) {
-                if (--obj->count == 0) {
-                    obj->count = obj->level;
-                    ObjectSetLightState((uint8_t *)obj, ((obj->flags >> 1) ^ 1) & 1);
-                    if (obj->anim->flags & 8) {
-                        if (!(obj->flags & 2))
-                            EGSAnimShowDetailDef((SfAnimDetail *)(void *)obj->anim);
-                        else
-                            EGSAnimHideDetailDef((SfAnimDetail *)(void *)obj->anim);
-                    }
-                }
-                SysPostMessage(10, 4, obj->id, obj->id, 0, 0, 0, 0);
-            }
-        } else if (type == 109) {
-            done = 0;
-            landed = sfLightHasLanded(obj->move);
-            pos = obj->move->pos;
-            list = &SF_LT_ACTIVATION[obj->level];
-            for (i = 0; i < list->count; i++) {
-                it = list->infos[i]->runtime;
-                if (it->health->health > 0) {
-                    other.x = it->anim->frame->x;
-                    other.y = it->anim->frame->y;
-                    other.z = it->anim->frame->z;
-                    other.y = -other.y;
-                    EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)(uintptr_t)&pos, (uint32_t)(uintptr_t)&other, (uint32_t)(uintptr_t)&dist);
-                    if (dist < 96)
-                        DamageGOBJ(-1, SF_LT_MSG->from, it->id, it->health->health, 17);
-                }
-            }
-            if ((gExeTick & 3) == (uint32_t)(obj->id & 3) || landed) {
-                SfTransformVector4 at;
-                SfTransformVector4 dir = SF_LT_ZERO_DIR;
-
-                at.x = obj->anim->frame->x;
-                at.y = obj->anim->frame->y;
-                at.z = obj->anim->frame->z;
-                at.y = -at.y;
-                ParticleExplosion(-1, &at.x, &dir.x, 2048, landed);
-            }
-            if (landed) {
-                SfTransformVector4 hit;
-
-                if (obj->flags & 2)
-                    ObjectSetLightState((uint8_t *)obj, 0);
-                obj->flags &= ~8;
-                MovementRemoveGobj((uint8_t *)obj);
-                hit.x = obj->anim->frame->x;
-                hit.y = obj->anim->frame->y;
-                hit.z = obj->anim->frame->z;
-                hit.y = -hit.y;
-                ParticleGlassPoint(-1, obj->id, &hit);
-                ParticleFire(-1, &hit.x, 4096, (uint32_t)-1, 0, 10, 30);
-                DamageRadius(-1, &hit, (SfWord_8010C5F8 >> 6) & 0x3FF, 320, 320, 17, 1);
-                GameCameraShakeStart(0, 5, 1, gExploShakeVector, 0, &hit.x);
-                obj->flags23 |= 2;
-                SysPlaySong(0, 1, (uint8_t *)obj, 0);
-                SysPlaySong(0, 4, (uint8_t *)obj, 0);
-                ObjectSmallFireSndStop((uint8_t *)obj);
-                done = 1;
-            }
-            if (!done)
-                SysPostMessage(10, 4, obj->id, obj->id, 0, 0, 0, 0);
-        }
-        break;
-    case 6:
-        obj->flags |= 0x40;
-        if (type != 111) {
-            if (type != 52)
-                CobjAddWindowGobj(obj, 1, 0, 0);
-            else
-                CobjAddBulletCollisionBoxGobj(obj, 1, 0, 0);
-            if (type == 94)
-                CobjAddCollisionBoxGobj((SfCollisionBoxOwner12 *)(void *)obj, 1, 0, 1, 1);
-        }
-        if (type == 107 || type == 111) {
-            ObjectLightApplyState((uint8_t *)obj);
-            if ((*(uint32_t *)obj & 0xC8) == 0x48 && obj->health->health > 0)
-                SysPostMessage(10, 4, obj->id, obj->id, 0, 0, 0, 0);
-        }
-        break;
-    case 5:
-        obj->flags &= ~0x40;
-        if (type != 111) {
-            if (type != 52)
-                CobjRemoveWindowGobj(obj);
-            else
-                CobjRemoveBulletCollisionBoxGobj(obj);
-            if (type == 94)
-                CobjRemoveCollisionBoxGobj((SfCollisionBoxOwner12 *)(void *)obj);
-        }
-        break;
-    case 20:
-    case 21:
-        if (obj->health->health > 0) {
-            if (obj->flags & 2)
-                ObjectSetLightState((uint8_t *)obj, 0);
-            if (type != 111) {
-                if (!(obj->flags & 2))
-                    DamageGOBJ(-1, SF_LT_MSG->from, obj->id, obj->health->health, 15);
-            } else {
-                obj->flags &= ~8;
-                if (obj->anim->flags & 8)
-                    EGSAnimShowDetailDef((SfAnimDetail *)(void *)obj->anim);
-            }
-        }
-        break;
-    case 26:
-        if (obj->health->health > 0 && type == 94)
-            DamageGOBJ(-1, SF_LT_MSG->from, obj->id, obj->health->health, 15);
-        break;
-    case 41:
-        if (obj->health->health > 0 && type == 107)
-            *SF_LT_MSG->data = obj->flags & 8;
-        break;
-    case 42:
-        if (obj->health->health > 0) {
-            if (type == 107) {
-                if (*SF_LT_MSG->data != 0) {
-                    obj->flags |= 8;
-                } else if (obj->anim->flags & 8) {
-                    ObjectSetLightState((uint8_t *)obj, 0);
-                    EGSAnimShowDetailDef((SfAnimDetail *)(void *)obj->anim);
-                }
-            }
-            break;
-        }
-        obj->count |= 0x80;
-        /* fall through */
-    case 13:
-        if (obj->health->health <= 0 && !(obj->flags & 0x80)) {
-            if (type != 52) {
-                obj->flags |= 0x80;
-                if (type != 109 || SF_LT_MSG->id != 13) {
-                    if (obj->flags & 2)
-                        ObjectSetLightState((uint8_t *)obj, 0);
-                }
-                if (type == 107)
-                    obj->flags &= ~8;
-                if (type == 109 && SF_LT_MSG->id != 42) {
-                    if (!(obj->flags & 8)) {
-                        SfTransformVector4 at;
-
-                        obj->flags |= 8;
-                        MovementAddGobj((uint8_t *)obj);
-                        PathGetPoint(obj, PathGetNumPoints((int16_t *)(void *)obj) - 1, &at.x);
-                        obj->move->floorY = at.y;
-                        obj->level = EGSDisplayGetAnimSector((uint32_t)(uintptr_t)obj->anim);
-                        SysPlaySong(0, 0, (uint8_t *)obj, 0);
-                        SysPlaySong(0, 4, (uint8_t *)obj, 0);
-                        ObjectSmallFireSndStart((uint8_t *)obj);
-                        SysPostMessage(10, 4, obj->id, obj->id, 0, 0, 0, 0);
-                    }
-                } else {
-                    obj->flags23 |= 2;
-                }
-            } else if (SF_LT_MSG->id != 42) {
-                if (obj->flags & 2)
-                    ObjectSetLightState((uint8_t *)obj, 0);
-                if (obj->level == 0) {
-                    obj->level = 1;
-                    if (obj->anim->flags & 8)
-                        EGSAnimShowDetailDef((SfAnimDetail *)(void *)obj->anim);
-                    if (obj->level == 0)
-                        obj->health->health = obj->health->armor;
-                    else
-                        obj->flags |= 0x80;
-                }
-            } else {
-                if (obj->flags & 2)
-                    ObjectSetLightState((uint8_t *)obj, 0);
-                obj->flags |= 0x80;
-                if (obj->anim->flags & 8)
-                    EGSAnimShowDetailDef((SfAnimDetail *)(void *)obj->anim);
-            }
-        } else {
-            obj->flags23 |= 2;
-        }
-        break;
-    case 2:
-        SfOvlEntry_8014FD78((uint8_t *)obj, type);
-        break;
-    }
-#undef SF_LT_MSG
-#undef SF_LT_INFOS
-#undef SF_LT_MODELS
-#undef SF_LT_ACTIVATION
-#undef SF_LT_ZERO_DIR
-#ifndef SF_PS1_MATCHING
-#undef sfLightHasLanded
-#endif
-}
-
-
 /* SF1 unit: text_display_state part 1 of 3 */
 #include "sf/recovered.h"
 
@@ -589,7 +251,7 @@ uint32_t SetNextTickAllowMsgLongText(uint32_t tick_word)
 }
 
 
-/* SF1 unit: counterpart_matches part 73 of 127 */
+/* SF1 unit: counterpart_matches part 74 of 128 */
 /* 0x8008BD14: PickupInitData (prototype and demo MAP name). Clears the two use-message slots, the four pickup slots and the 27-entry key table, zeroes the pickup counters, resyncs the long-text tick with gExeTick and clears the locked-string, use-string, key, switch, bomb, level-object and computer callbacks. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void PickupInitData(void)
 {
@@ -907,7 +569,7 @@ void PickupAddUseMsg(int16_t object_id, int32_t message_id)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 12 of 127 */
+/* SF1 unit: counterpart_matches part 13 of 128 */
 /* 0x8008C464: drops the use-message for a removed pickup and frees its key slot. */
 void PickupRemoveUseMsg(int16_t id)
 {
@@ -1069,7 +731,7 @@ uint32_t PickupSetDataIDs(uint32_t packed_id, uint16_t *category_id, uint16_t *i
     return item_bits & 0x3fu;
 }
 
-/* SF1 unit: counterpart_matches part 72 of 127 */
+/* SF1 unit: counterpart_matches part 73 of 128 */
 /* 0x8008C928: PickupObjectAddUseMsgs (prototype and demo MAP name). Adds the item and category use messages for a pickup and registers its ammunition count from gWeaponInfo. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void PickupObjectAddUseMsgs(uint8_t *obj, uint32_t id)
 {
@@ -1345,7 +1007,7 @@ void sub_8008CF34(void)
 }
 
 
-/* SF1 unit: counterpart_matches part 120 of 127 */
+/* SF1 unit: counterpart_matches part 121 of 128 */
 /* 0x8008CF8C: PickupObjectTake (prototype and demo MAP name). Takes every pending pickup slot (automatic ones, or manual ones whose object is usable): adds new weapons or ammunition and their taken/maxed messages, flak jacket armor (+250 capped at 600, or a full 600 when the source object persists) and keycards (posting message 27 to the key owner), records inventory pickups for manual takes and removes consumed slots, then refreshes the slot list. Retail calls PickupDeletePendingSlot with only the slot index. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 uint8_t PickupObjectTake(uint8_t manual)
 {
@@ -1574,7 +1236,7 @@ void PickupShowLockedMsg(int16_t a, int16_t b)
 }
 
 
-/* SF1 unit: counterpart_matches part 9 of 127 */
+/* SF1 unit: counterpart_matches part 10 of 128 */
 /* 0x8008D634 */
 int32_t UseKey(void)
 {
@@ -1681,7 +1343,7 @@ void KeyDroppedByNPC(uint8_t *npcObj)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 115 of 127 */
+/* SF1 unit: counterpart_matches part 116 of 128 */
 /* 0x8008D8F0: iKeyRestore (name from the SCUS-94362 demo SIPHON.MAP, sha256 a53e94af...853c, by order alignment: it sits 0xA0 before AUTOPICKUPObjDispatch and 0x208 after KeyDroppedByNPC/KeyDroppedByNPC in both builds). Tick-timer callback for a restored key: when the object referenced by the key's level record has flag 0x10 the key is cleared of the taken bit 0x20, otherwise it is marked taken and the keycard counter SfWord_80116B20 (demo MAP gLevelKeycardsTaken) is incremented. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void iKeyRestore(uint8_t *obj)
 {
@@ -2821,7 +2483,7 @@ void DoorLiftMoveUpdate(uint8_t *object, int32_t event)
 }
 #endif
 
-/* SF1 unit: counterpart_matches part 103 of 127 */
+/* SF1 unit: counterpart_matches part 104 of 128 */
 /* 0x8008FD64: ELEVATORObjDispatch (prototype MAP name). Message handler for elevator and lift objects: tick/use updates, collision box add/remove, player use prompts, rider-below reversal, lock text, the save/restore position messages (41/42) and init. Retail adds the type-13 XA cue (SysPlayXA 136). UseObject (0x8008CA44) and SysPlayXA (0x8006C620) are prototype SIPHON.MAP names of the paired call targets; ELEVATORObjInit is the overlay-resident init at 0x8014F444. The switch jump table is the 168-byte rodata slot at 0x80013140 (164-byte table plus retail zero padding). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void ELEVATORObjDispatch(uint8_t *message)
 {
@@ -3036,7 +2698,7 @@ int32_t PickupCheckWeaponUseArea(void)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 123 of 127 */
+/* SF1 unit: counterpart_matches part 124 of 128 */
 /* 0x800912A4: SWITCHObjDispatch (prototype MAP name). Switch/console object messages:
    collision setup and teardown, use-prompt enter/leave (18/19), activation by press or
    shot (13/20/39) with the optional computer callback and timed reactivation, save

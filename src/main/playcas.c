@@ -422,7 +422,7 @@ void PlayerSetFlashlightChangeStateCallback(uint32_t address)
 }
 
 
-/* SF1 unit: counterpart_matches part 78 of 127 */
+/* SF1 unit: counterpart_matches part 79 of 128 */
 /* 0x80024284: PlayerLandCASAnimCB (prototype and demo MAP name). Copies the ground position; for the player plays the footstep sound of the floor material (when there is a floor) and vibrates both pads, otherwise plays the default footstep; with footprint effect 2 it registers left and right footprints. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void PlayerLandCASAnimCB(int16_t id)
 {

@@ -38,6 +38,30 @@ void EGSDebugSetAssertCallback(void (*callback)(void))
 #endif
 
 
+/* SF1 unit: counterpart_matches part 6 of 128 */
+/* 0x800DDBE8 */
+void DoAssertPrint(const char *message, const char *file, int32_t line)
+{
+    extern const char SfText_8001397C[];
+    extern const char SfText_801165D8[];
+#ifdef SF_PS1_MATCHING
+    extern int printf(const char *format, ...);
+#define SF_ASSERT_PRINT2(format, a) printf(format, a)
+#define SF_ASSERT_PRINT3(format, a, b) printf(format, a, b)
+#else
+#define SF_ASSERT_PRINT2(format, a) ((void)(format), (void)(a))
+#define SF_ASSERT_PRINT3(format, a, b) ((void)(format), (void)(a), (void)(b))
+#endif
+
+    SF_ASSERT_PRINT3(SfText_8001397C, file, line);
+    if (message != 0) {
+        SF_ASSERT_PRINT2(SfText_801165D8, message);
+    }
+#undef SF_ASSERT_PRINT2
+#undef SF_ASSERT_PRINT3
+}
+
+
 /* SF1 unit: publisher_r11_debug_assert */
 /* Publisher round 11 (2026-12-13): EGSDebugAssert, integrated by the publisher from matcher B's exact candidate
    (agents/claude-match-ovl/local/mainB/cand/a11.c; evidence agents/_wip/claude-match-ovl/ASM-EVIDENCE.md section 2 and

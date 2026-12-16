@@ -9,7 +9,7 @@ void * InterfaceSetAddLevelSpecificNPCCallback(void * callback)
 }
 
 
-/* SF1 unit: counterpart_matches part 82 of 127 */
+/* SF1 unit: counterpart_matches part 83 of 128 */
 /* 0x8003B030: InterfaceForceOff (prototype and demo MAP name). Shortens every running interface fade timer (seven words at gMultiTextures+0x128, inside that MAP data span) to one tick, switches the interface mode to 0 and animates it twice, then parks the six radar line polygons off screen and snaps the four slide rows to their start positions. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void InterfaceForceOff(void)
 {
@@ -1033,7 +1033,7 @@ uint8_t InterfaceRadarIsOn(void)
 }
 
 
-/* SF1 unit: counterpart_matches part 47 of 127 */
+/* SF1 unit: counterpart_matches part 48 of 128 */
 #undef SF_LOS_SORTED
 
 /* 0x8003CA74: Authored name (the SIPHON.MAP slot here is misaligned). Sets the radar
@@ -2898,7 +2898,7 @@ void InterfaceHealthMeterTexture(uint8_t * texture)
 }
 
 
-/* SF1 unit: counterpart_matches part 61 of 127 */
+/* SF1 unit: counterpart_matches part 62 of 128 */
 /* 0x8003FDD0: InterfaceWeaponDisplayUpdate (prototype MAP name). Rebuilds the weapon rounds string for the current weapon. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void InterfaceWeaponDisplayUpdate(void)
 {
@@ -3221,7 +3221,7 @@ void InterfaceScrollWeaponStrip(int32_t weapon, int32_t direction)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 118 of 127 */
+/* SF1 unit: counterpart_matches part 119 of 128 */
 /* 0x800405F4: InterfaceWeaponSelect (prototype MAP name). Weapon-select strip handler: while the select button is held it saves the joystick mode, builds and shows the selection boxes and lines, hides the current weapon icon, scrolls the seven strip entries and steps the weapon with WeaponSelect; on release it removes the strip and either reselects, or reloads and requests the draw action (37) when the weapon was moved, then restores the joystick mode. The hold counter, saved mode, moved flag, shown weapon and strip/box/line/icon views are AUTHORED names; SfWeaponStripMultis is a second access view of sf_ui_groups. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void InterfaceWeaponSelect(uint8_t held, int32_t dir)
 {
@@ -4111,7 +4111,7 @@ void InterfaceAddRandomSnifferText(void)
 }
 
 
-/* SF1 unit: counterpart_matches part 53 of 127 */
+/* SF1 unit: counterpart_matches part 54 of 128 */
 /* 0x80044968: InterfaceSetSniperDoodads (prototype and demo MAP name). Positions the
    sniper-scope direction sprites from the view angle and pitch, updates
    the zoom bars in scope mode 3, and shows the target-lock, hit-part
@@ -4341,7 +4341,7 @@ void InterfaceSetSniperDoodads(int32_t angle, int32_t pitch, int32_t zoom)
 #undef SF_TIS_RECORDS
 }
 
-/* SF1 unit: counterpart_matches part 95 of 127 */
+/* SF1 unit: counterpart_matches part 96 of 128 */
 /* 0x80044E68: iInterfaceDoSniffer (prototype and demo MAP name). Bomb sniffer HUD update: projects the bomb position to the screen and derives a lock distance when it is near the centre, clamps it around the current bracket half-width, shows the sniffer-lock text (with noise) while locked and flashes the bracket colour, removes the text otherwise, recolours all 18 bracket lines (inside SfTargetCursorPolys) when the colour changes and slides the two bracket halves and their end caps by the change. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void iInterfaceDoSniffer(void)
 {

@@ -406,7 +406,7 @@ void TargetResetRecord(uint8_t *obj)
 }
 
 
-/* SF1 unit: counterpart_matches part 98 of 127 */
+/* SF1 unit: counterpart_matches part 99 of 128 */
 /* 0x8003194C: TargetCalcProb (prototype and demo MAP name). Recomputes the hit probability of a character target: dropping the target (TargetResetRecord) when the character is dead or tased, clearing the 15 modifier slots and running the target modifier callbacks up to the first empty one, applying a darkness penalty against small dim targets (-20 for the player without the flashlight, -40 otherwise), adding the weapon accuracy and all modifiers, clamping at 0 and giving the player a floor of 15 in target mode with a kind-1 weapon. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void TargetCalcProb(int32_t id)
 {
@@ -506,7 +506,7 @@ void TargetCalcProb(int32_t id)
 }
 
 
-/* SF1 unit: counterpart_matches part 79 of 127 */
+/* SF1 unit: counterpart_matches part 80 of 128 */
 /* 0x80031D00: TargetSetThreatLevel (prototype and demo MAP name). Clears the threat when the target id is unset or the owner cannot threaten (an unflagged object of neither 0x1000 nor 0x2000 kind, or the unarmed player); otherwise scales the visibility percentage to 0..4096 (1 for alerted NPCs). The 0xC000 flag bits are preserved only in sniper mode. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void TargetSetThreatLevel(int32_t id)
 {
@@ -1120,7 +1120,7 @@ void TargetAcquireNoneCAS(int16_t id, int32_t message)
 }
 
 
-/* SF1 unit: counterpart_matches part 113 of 127 */
+/* SF1 unit: counterpart_matches part 114 of 128 */
 /* 0x80032C24: TargetAimCAS (prototype MAP name). Aim callback for a character animation: skips the aim entirely for record kind 18 (and kind 21 while the flashlight is off), aims at the current target when it is a valid, live, unhidden object, and otherwise aims 10 units ahead along the joystick camera view (camera modes 0 and 2 only in retail) or the object's flattened facing. gameObjectsInfo, gPlayerFlashlight, SfByte_80116B7C and gCASJoystickGobjID are reached absolutely (--absolute-externs). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void TargetAimCAS(int16_t id)
 {
@@ -1233,7 +1233,7 @@ void TargetAimCAS(int16_t id)
 }
 
 
-/* SF1 unit: counterpart_matches part 80 of 127 */
+/* SF1 unit: counterpart_matches part 81 of 128 */
 /* 0x80033090: TargetSetCAS (prototype and demo MAP name). Keeps an 8-slot table of target ids and request ticks: action 43 records or refreshes a slot, 44 frees it and 45 requests CAS action 44 once the slot is over 60 ticks old (not for the player while the flashlight is on) or when no slot exists for a non-player. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void TargetSetCAS(int16_t id, int32_t action)
 {
@@ -1768,7 +1768,7 @@ uint8_t TargetPickSurfacePoint(void *objArg, int32_t *eye, int32_t *point, int32
 #endif
 
 
-/* SF1 unit: counterpart_matches part 96 of 127 */
+/* SF1 unit: counterpart_matches part 97 of 128 */
 /* 0x80034450: TargetViewConeCheck (prototype and demo MAP name). View-cone test from a position along a direction to a point: returns 0 beyond the range; otherwise compares the yaw to the point with the facing yaw (wrapped to +/-2048) and returns 1 inside half the field of view, or 2 for the player just outside it when holding a kind-1 weapon or closer than 641 and within 1024. For the player with a kind-2 weapon outside target mode it also checks the pitch against half the field of view and reports 0 when that fails. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 int32_t TargetViewConeCheck(int32_t id, SfFixVector3 *from, SfFixVector3 *dir, int32_t range, int32_t fov, SfFixVector3 *to)
 {

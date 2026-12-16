@@ -389,7 +389,7 @@ int32_t CASSelectSequence(uint8_t *runtime, uint8_t *set, uint8_t *request)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 24 of 127 */
+/* SF1 unit: counterpart_matches part 25 of 128 */
 /* 0x800288BC: CASInit (prototype MAP name). Counts each animation set's
    sequences, allocates the object's CAS state and request queue, and lazily
    allocates the shared notify list. */
@@ -524,7 +524,7 @@ void CASSetAnimFrame(int32_t id, int32_t anim, int32_t frame)
 }
 
 
-/* SF1 unit: counterpart_matches part 48 of 127 */
+/* SF1 unit: counterpart_matches part 49 of 128 */
 /* 0x80028C7C: CASGetHipMotion (prototype MAP name). Returns the hip-motion entry for the
    object animation frame, using a generated sway table for the default
    human hierarchy. */

@@ -1888,7 +1888,7 @@ int32_t CameraSaveAndScaleDisplays(void)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 68 of 127 */
+/* SF1 unit: counterpart_matches part 69 of 128 */
 /* 0x8001B040: CameraUpdateBeforeDisplay (prototype and demo MAP name). Restores the saved matrix and projection of both cameras, then refreshes each active camera. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 int32_t CameraUpdateBeforeDisplay(void)
 {

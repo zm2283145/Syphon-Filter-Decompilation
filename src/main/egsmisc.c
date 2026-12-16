@@ -1,4 +1,4 @@
-/* SF1 unit: counterpart_matches part 6 of 127 */
+/* SF1 unit: counterpart_matches part 7 of 128 */
 /* 0x800DE504: links the 850-node pool into the free list. */
 void EGSListInit(void)
 {

@@ -574,7 +574,7 @@ sint32 EGSDisplayBuildPoly4G(uint32 a1, sint32 a2, sint32 a3, sint32 a4, sint32 
 
 
 
-/* SF1 unit: counterpart_matches part 14 of 127 */
+/* SF1 unit: counterpart_matches part 15 of 128 */
 /* 0x800C7FB0: POLY_GT4 packet after a two-word link header; UVs from a texture record. */
 void EGSDisplayBuildPoly4GT(uint32_t *packet, uint32_t xy0, uint32_t xy1, uint32_t xy2, uint32_t xy3, uint32_t c0, uint32_t c1, uint32_t c2, uint32_t c3, uint8_t *tex, int32_t abr)
 {
@@ -1381,7 +1381,7 @@ int32_t FuzzyXZDistancePoint2Point(const int32_t *left, const int32_t *right)
 }
 
 
-/* SF1 unit: counterpart_matches part 4 of 127 */
+/* SF1 unit: counterpart_matches part 4 of 128 */
 /* 0x800C8E28 */
 void EGSDisplaySetupTransformFrameToScreen(uint8_t *camera, SfLocalScreenMatrix *m)
 {
@@ -1423,7 +1423,7 @@ void EGSDisplayToLetterbox(void (*callback)(void))
 }
 
 
-/* SF1 unit: counterpart_matches part 91 of 127 */
+/* SF1 unit: counterpart_matches part 92 of 128 */
 #ifndef SF_PS1_MATCHING
 #undef sfPpPool
 #endif
@@ -2332,7 +2332,7 @@ void DoFadeCallback(void)
 }
 
 
-/* SF1 unit: counterpart_matches part 66 of 127 */
+/* SF1 unit: counterpart_matches part 67 of 128 */
 /* 0x800CA718: EGSDisplayFadeFull (prototype and demo MAP name; the demo map gives the same 56-byte size after DoFadeCallback). Sets the full fade level and applies it. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void EGSDisplayFadeFull(void)
 {
@@ -2744,7 +2744,7 @@ void EGSDisplayTextOverMovies(uint8_t on)
     else
         gCameraArray.second_camera_flags_fa &= ~4;
 }
-/* SF1 unit: counterpart_matches part 16 of 127 */
+/* SF1 unit: counterpart_matches part 17 of 128 */
 /* 0x800CAED0 */
 int32_t EGSDisplayCameraMalloc(uint8_t *camera, int32_t packet_size)
 {
@@ -3432,7 +3432,7 @@ int32_t EGSDisplayStartTextureAnimation(SfTextureAnimation *animation)
 }
 
 
-/* SF1 unit: counterpart_matches part 21 of 127 */
+/* SF1 unit: counterpart_matches part 22 of 128 */
 /* 0x800CCABC: EGSDisplayStopLevel (prototype MAP name). Clears per-level
    display lists and state, then flushes the three cameras. */
 void EGSDisplayStopLevel(void)
@@ -3982,7 +3982,7 @@ int32_t EGSDisplayHMDInActiveSector(uint32_t hmd)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 41 of 127 */
+/* SF1 unit: counterpart_matches part 42 of 128 */
 /* 0x800CFA70: EGSDisplayHAInterpolate (prototype MAP name). Advances a hierarchical animation by the given step count while keeping
    the displayed pose, then swaps saved and current poses and rewinds. */
 void EGSDisplayHAInterpolate(void *anim_pointer, void *motion_pointer, int32_t steps)

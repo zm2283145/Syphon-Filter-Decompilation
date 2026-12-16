@@ -490,7 +490,7 @@ int32_t CobjInit(void)
 }
 
 
-/* SF1 unit: counterpart_matches part 34 of 127 */
+/* SF1 unit: counterpart_matches part 35 of 128 */
 /* 0x80073FC8: CobjHandleHotBoxLosXZ (prototype MAP name). Hot-box line of sight
    test in the XZ plane: rejects boxes outside the query radius/reach, moves the
    query segment into the box frame (inverse matrix for rotated boxes, origin
@@ -1688,7 +1688,7 @@ void InitBxv2(void *bxvArg, void *modelArg, int32_t pad, uint8_t raise)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 49 of 127 */
+/* SF1 unit: counterpart_matches part 50 of 128 */
 /* 0x800769CC: GTELOSFinish (prototype MAP name). Resolves the queued LOS sector hits
    against animated face planes and records the resulting hits; retail
    caps the hit count instead of asserting. */
@@ -1767,7 +1767,7 @@ void GTELOSFinish(void *query, uint8_t windows, uint8_t flags)
 }
 
 
-/* SF1 unit: counterpart_matches part 114 of 127 */
+/* SF1 unit: counterpart_matches part 115 of 128 */
 /* 0x80076C58: GTELOSLoop (prototype MAP name; callers in this file still use the configured alias sub_80076C58). Sector line-of-sight walk: normalises the ray direction, nudges the origin back along it when an ignore object is set (not the 666 sentinel) and windows are off, picks the projection, points the LOS frame along the ray, records the end point and its view-space Z, then, when that Z is nonzero, visits the query sector and each sector in its level link list, tests each active terrain model's bounds against both ray ends or its rotated box, and draws the hit sector's LOS polygons before finishing on the scratchpad stack. gLevData, gTerrSectorCount and gTerrSector are reached absolutely (--absolute-externs). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void GTELOSLoop(void *query, uint8_t windows, uint8_t arg2)
 {

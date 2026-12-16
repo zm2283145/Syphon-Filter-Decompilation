@@ -588,7 +588,7 @@ int32_t MovementUpdateBodyHeights(void *argument)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 86 of 127 */
+/* SF1 unit: counterpart_matches part 87 of 128 */
 #undef SF_PAL_BLOCK
 
 /* 0x80048D58: iMovementGobjUpdateExtendedBodyInfo (AUTHORED name from the SF2 SYPHON.MAP; unnamed func_800498A4 in the prototype MAP, which iMovementUpdate1_2 inlines). Delegates object kinds 1-2 to MovementUpdateBodyHeights; for movement mode 3 it builds the Y-mirrored animation matrix, takes the Y-flipped animation box, expands it to eight box points and stores the lowest point at movement+268. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
@@ -837,7 +837,7 @@ int32_t MovementGobjRegisterCharacterMovement(uint8_t *gobj, int32_t *movement, 
 }
 
 
-/* SF1 unit: counterpart_matches part 22 of 127 */
+/* SF1 unit: counterpart_matches part 23 of 128 */
 /* 0x80049E1C: iMovementUpdate7 (prototype MAP name). Counts consecutive frames a
    timed movement object has been settled (all velocities within +/-8192) and not
    held, and removes it from movement once the count reaches its limit. On PS1 the
@@ -966,7 +966,7 @@ void iMovementUpdate1_2(void)
 }
 
 
-/* SF1 unit: counterpart_matches part 45 of 127 */
+/* SF1 unit: counterpart_matches part 46 of 128 */
 /* 0x80049B24: iMovementUpdate3 (prototype MAP name). Per-frame movement pass over the
    movement list: runs human/non-human or full collision, then gravity and the
    position/velocity updates, or the physics update for physics-driven objects. */

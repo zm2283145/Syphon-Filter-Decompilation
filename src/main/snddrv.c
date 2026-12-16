@@ -1,4 +1,4 @@
-/* SF1 unit: counterpart_matches part 13 of 127 */
+/* SF1 unit: counterpart_matches part 14 of 128 */
 /* 0x800BEB64 */
 int32_t SetupSound(int32_t has_cd)
 {
@@ -79,7 +79,7 @@ uint8_t *SoundRegisterVABContinue(uint8_t *blockPtr, uint8_t *vb, uint32_t size)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 18 of 127 */
+/* SF1 unit: counterpart_matches part 19 of 128 */
 /* 0x800BFA30: ReleaseMIDI (demo MAP name). Stops and closes a loaded
    MIDI descriptor, then compacts the six-entry descriptor table. */
 void ReleaseMIDI(void *midi)
@@ -326,7 +326,7 @@ int32_t SoundRegisterVABPartly(int32_t a0, int32_t a1, int32_t a2)
 }
 
 
-/* SF1 unit: counterpart_matches part 2 of 127 */
+/* SF1 unit: counterpart_matches part 2 of 128 */
 /* 0x800BF02C */
 int16_t SoundRegisterVABComplete(void)
 {
@@ -1532,7 +1532,7 @@ void ReleaseAllSoundBlocks(void)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 105 of 127 */
+/* SF1 unit: counterpart_matches part 106 of 128 */
 /* 0x800BFC68: PlaySoundVolPan (prototype MAP name). Starts a sound-table entry at an explicit volume and pan: keyed voices go through SsVoKeyOn with per-voice ADSR and looping-volume bookkeeping, sequence and SEP entries through SsSeqSetVol and SsSeqPlay/SsSepPlay. Retail adds the seq==99 guard and a StopSound before sequence/SEP playback. The mode switch jump table is the 64-byte rodata slot at 0x800135D4 (60-byte table plus retail zero padding). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 int16_t PlaySoundVolPan(void *block, int16_t sound, int16_t vol, int16_t pan)
 {
@@ -1939,7 +1939,7 @@ void SetXAVolumePan(int32_t unused0, int32_t unused1, int16_t volume, int16_t pa
 #endif
 
 
-/* SF1 unit: counterpart_matches part 85 of 127 */
+/* SF1 unit: counterpart_matches part 86 of 128 */
 #undef SF_NFM_POOL
 #undef SF_NFM_OBJECTS
 
@@ -1996,7 +1996,7 @@ void PauseAllLoops(int32_t pause)
     }
 }
 
-/* SF1 unit: counterpart_matches part 125 of 127 */
+/* SF1 unit: counterpart_matches part 126 of 128 */
 /* 0x800C1CE0: SetSoundPan (prototype MAP name). Sets or ramps the pan of a sound-table entry: immediately for keyed voices through SsUtSetDetVVol, or as a timed sound event (GetPanChange/NewSoundEvent). Takes int16 sound/pan/duration/mode as retail does (shared header updated). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void SetSoundPan(int32_t block_arg, int16_t snd_arg, int16_t pan_arg, int16_t dir_arg, int16_t time_arg)
 {
@@ -2277,7 +2277,7 @@ void ReverbSet(int16_t type, int16_t depth)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 39 of 127 */
+/* SF1 unit: counterpart_matches part 40 of 128 */
 /* 0x800C2DB4: FadeDownMovieSound (prototype MAP name). Starts (or cancels, for rate 0) the movie sound fade event. */
 void FadeDownMovieSound(int32_t rate)
 {
@@ -3450,7 +3450,7 @@ int32_t SoundSeqCallback(int16_t access, int16_t seq, int16_t data)
 }
 
 
-/* SF1 unit: counterpart_matches part 100 of 127 */
+/* SF1 unit: counterpart_matches part 101 of 128 */
 /* 0x800C5CB0: SetMIDIRegister (prototype and demo MAP name). Stores a value clamped to 0..127 into the sequencer MIDI register table at 0x80116868. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void SetMIDIRegister(int32_t reg, int16_t value)
 {

@@ -504,7 +504,7 @@ void TextDeleteWindowLines(int32_t window)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 89 of 127 */
+/* SF1 unit: counterpart_matches part 90 of 128 */
 /* 0x80084698: TextInitialize (prototype and demo MAP name). Optionally creates the text camera, resets the six text windows and the spare window, clears the 40 text string records and the marker list, initialises the 120 text sprites, builds the ten text lines and the retail-only backdrop polygon. Defined void here (retail leaves 3 in v0); the shared declaration still says int32_t. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void TextInitialize(int32_t createCamera)
 {
@@ -713,7 +713,7 @@ uint8_t TextAddWindow(int16_t x, int16_t y, int16_t width, int16_t height)
 }
 
 
-/* SF1 unit: counterpart_matches part 64 of 127 */
+/* SF1 unit: counterpart_matches part 65 of 128 */
 /* 0x80084B58: iTextRemoveWindow (prototype and demo MAP name). Deletes every string attached to one of the first six text windows, or clears its active bit when it has none. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 int32_t iTextRemoveWindow(uint32_t *window)
 {
@@ -813,7 +813,7 @@ uint32_t TextRemoveWindow(uint32_t index)
 }
 
 
-/* SF1 unit: counterpart_matches part 37 of 127 */
+/* SF1 unit: counterpart_matches part 38 of 128 */
 /* 0x80084C30: TextRemoveWindowNow (prototype MAP name). Deletes every string attached to a text window, clears its flags and
    refreshes the window state. */
 int32_t TextRemoveWindowNow(uint32_t index)
@@ -1456,7 +1456,7 @@ uint16_t TextStatusMessage(char *msg, int32_t ticks)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 75 of 127 */
+/* SF1 unit: counterpart_matches part 76 of 128 */
 /* 0x80085EB0: TextAddMarker (prototype and demo MAP name). Refuses a marker that is already shown (asserting fewer than five markers), adds the string, links it into the marker list, flags it as a marker and tints it grey. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 uint16_t TextAddMarker(uint16_t marker, char *str, int32_t ticks, void *sprites)
 {
@@ -1542,7 +1542,7 @@ void TextExpireStringChain(void *list)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 57 of 127 */
+/* SF1 unit: counterpart_matches part 58 of 128 */
 /* 0x80086104: TextIsStringShowing (prototype MAP name). True while the
  * handle's serial still owns its text record and the record has not
  * expired. Reconstructed from US retail (no prototype +8 grace ticks) with
@@ -1660,7 +1660,7 @@ uint32_t TextStringLength(uint16_t handle, int32_t include_chain)
     return length;
 }
 
-/* SF1 unit: counterpart_matches part 87 of 127 */
+/* SF1 unit: counterpart_matches part 88 of 128 */
 /* 0x8008634C: SfTextStringRectOf (AUTHORED name; no SIPHON.MAP symbol, the prototype inlines it into TextStringRect). Measures the screen rectangle covered by a text string (all lines, or the first only) into the shared static box and returns its address. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 int16_t *SfTextStringRectOf(uint8_t *s, int32_t all)
 {

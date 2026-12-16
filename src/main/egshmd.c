@@ -663,7 +663,7 @@ void EGSDisplayHAnimate(uint8_t *hmd, uint8_t *objArg, int32_t a2)
 #endif
 
 
-/* SF1 unit: counterpart_matches part 127 of 127 */
+/* SF1 unit: counterpart_matches part 128 of 128 */
 /* 0x800D3050: SortDamage (prototype MAP name). Walks the 60 damage polys and sorts each active one into the current ordering table through EGSDisplaySortDamage, passing bit 4 of the current level's flags. Uses the existing SfData_8013D560 (GsOT header view of gOtbl) and SfFlags_8012D69E (244-byte level rows) bindings. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void SortDamage(int32_t buffer)
 {
@@ -692,24 +692,4 @@ void SortDamage(int32_t buffer)
 #undef SF_SD_LEVELS
 #undef SF_SD_OTBL
 }
-
-/* SF1 unit: egs_setters_b part 4 of 12 */
-void *FindFreeCallback(void)
-{
-    int32_t index;
-
-    if (!gCallbacksInitialized) {
-        gCallbacksInitialized = 1;
-        for (index = 4; index >= 0; --index)
-            gCallbackArray[index][1] = 0xCACACACAu;
-    }
-    for (index = 0; index < 5; ++index) {
-        if (gCallbackArray[index][1] == 0xCACACACAu) {
-            gCallbackArray[index][1] = 0;
-            return gCallbackArray[index];
-        }
-    }
-    return 0;
-}
-
 
