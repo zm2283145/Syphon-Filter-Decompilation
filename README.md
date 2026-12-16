@@ -41,7 +41,7 @@ retail-publication prerequisites or additional unique reconstruction credit.
 | PAL English | `SCES_019.10_MAIN` | 1,417 / 2,084 | 472,084 / 819,316 (57.62%) |
 | PAL French | `SCES_019.11_MAIN` | 1,407 / 2,081 | 470,872 / 817,600 (57.59%) |
 | PAL German | `SCES_019.12_MAIN` | 1,406 / 2,081 | 469,868 / 817,572 (57.47%) |
-| PAL Italian | `SCES_019.13_MAIN` | 1,489 / 2,082 | 498,960 / 818,624 (60.95%) |
+| PAL Italian | `SCES_019.13_MAIN` | 1,492 / 2,082 | 501,564 / 818,624 (61.27%) |
 | PAL Spanish | `SCES_019.14_MAIN` | 1,405 / 2,082 | 470,460 / 818,624 (57.47%) |
 
 The US v1.1 entry is an explicit whole-executable identity alias of the supplied
