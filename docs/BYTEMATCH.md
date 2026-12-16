@@ -954,9 +954,12 @@ paired LUI access or a verified indexed queue, array or pointer extent. They
 give no initialized data credit; 75,733 such bytes are excluded from the data
 count.
 
-The joint link also checks the five 20-byte file slots and fourteen 172-byte
-animation slots against both the backward initialization stores and the
-forward free-slot searches. The radar bomb packet uses the 36-byte extent
+The joint link checks five 20-byte file slots, five 16-byte callback slots
+and fourteen 172-byte animation slots against both the backward initialization
+stores and the forward free-slot searches. `AnimateProcess` walks a separate
+seven-slot array in 96-byte steps. Its comparison uses the end address plus
+12, not an eighth slot. The scrim update and removal loops both walk thirteen
+32-byte polygons. The radar bomb packet uses the 36-byte extent
 written by `EGSDisplayBuildPoly4F`, not just the four coordinate words.
 These are startup-cleared storage, not initialized data.
 

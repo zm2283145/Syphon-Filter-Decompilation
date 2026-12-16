@@ -182,17 +182,32 @@ def test_page_map_requires_both_bank_clears():
         next(joint.display_storage(targets))
 
 
-def test_file_search_must_step_over_the_same_five_slots_as_initialization():
+def test_file_and_callback_searches_must_match_initialization():
     raw = bytearray(0x7c)
     struct.pack_into('<7I', raw, 0x20, 0x24020050, 0x3c018012, 0x00220821, 0xac235264,
                      0x2442ffec, 0x0441fffb, 0x00002821)
     struct.pack_into('<4I', raw, 0x44, 0x3c048012, 0x24845260, 0x24830004, 0x8c620000)
     struct.pack_into('<5I', raw, 0x68, 0x24840014, 0x24a50001, 0x28a20005, 0x1440fff6, 0x24630014)
     targets = {('MAIN', 'FindFreeFile'): raw}
-    assert next(joint.file_animation_storage(targets))[:2] == (0x80125260, 100)
     raw[0x70] = 6
     with pytest.raises(ValueError, match='FindFreeFile'):
         next(joint.file_animation_storage(targets))
+    raw[0x70] = 5
+
+    raw = bytearray(0x7c)
+    struct.pack_into('<7I', raw, 0x20, 0x24020040, 0x3c018013, 0x00220821, 0xac2341e4,
+                     0x2442fff0, 0x0441fffb, 0x00002821)
+    struct.pack_into('<4I', raw, 0x44, 0x3c048013, 0x248441e0, 0x24830004, 0x8c620000)
+    struct.pack_into('<5I', raw, 0x68, 0x24840010, 0x24a50001, 0x28a20005, 0x1440fff6, 0x24630010)
+    targets['MAIN', 'FindFreeCallback'] = raw
+    pools = joint.file_animation_storage(targets)
+    assert next(pools)[:2] == (0x80125260, 100)
+    assert next(pools)[:2] == (0x801341e0, 80)
+    raw[0x78] = 20
+    pools = joint.file_animation_storage(targets)
+    next(pools)
+    with pytest.raises(ValueError, match='FindFreeCallback'):
+        next(pools)
 
 
 def test_polygon_clear_must_cover_the_last_record_seen_by_removal():

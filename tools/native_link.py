@@ -394,14 +394,18 @@ def display_storage(targets):
 
 
 def file_animation_storage(targets):
-    """Pair backward initialization stores with forward free-slot searches."""
-    name = 'FindFreeFile'
-    check_storage_words(targets, 'MAIN', name, 0x20, 0x24020050, 0x3c018012, 0x00220821,
-                        0xac235264, 0x2442ffec, 0x0441fffb, 0x00002821)
-    check_storage_words(targets, 'MAIN', name, 0x44, 0x3c048012, 0x24845260, 0x24830004, 0x8c620000)
-    check_storage_words(targets, 'MAIN', name, 0x68, 0x24840014, 0x24a50001, 0x28a20005, 0x1440fff6,
-                        0x24630014)
-    yield 0x80125260, 5 * 20, ('MAIN', name, 0x2c, 'gFileArray')
+    """Pair backward initialization stores with forward slot walks."""
+    for name, symbol, base, stride in [('FindFreeFile', 'gFileArray', 0x80125260, 20),
+                                       ('FindFreeCallback', 'gCallbackArray', 0x801341e0, 16)]:
+        hi, lo = base >> 16, base & 0xffff
+        check_storage_words(targets, 'MAIN', name, 0x20, 0x24020000 + 4 * stride, 0x3c010000 | hi,
+                            0x00220821, 0xac230004 + lo, 0x24420000 | (-stride & 0xffff),
+                            0x0441fffb, 0x00002821)
+        check_storage_words(targets, 'MAIN', name, 0x44, 0x3c040000 | hi, 0x24840000 | lo,
+                            0x24830004, 0x8c620000)
+        check_storage_words(targets, 'MAIN', name, 0x68, 0x24840000 + stride, 0x24a50001,
+                            0x28a20005, 0x1440fff6, 0x24630000 + stride)
+        yield base, 5 * stride, ('MAIN', name, 0x2c, symbol)
 
     name = 'EGSHAnimationInit'
     check_storage_words(targets, 'MAIN', name, 0, 0x240208bc, 0x3c018013, 0x00220821, 0xac20ae50,
@@ -411,6 +415,16 @@ def file_animation_storage(targets):
     check_storage_words(targets, 'MAIN', 'FindFreeHAnimation', 0x28, 0x24a500ac, 0x24840001,
                         0x2882000e, 0x1440fff6, 0x246300ac)
     yield 0x8012ae50, 14 * 172, ('MAIN', name, 0xc, 'gHAnimationArray')
+
+    name = 'AnimateDeactivateAllSlots'
+    check_storage_words(targets, 'MAIN', name, 0, 0x24020240, 0x3c018012, 0x00220821,
+                        0xa020f359, 0x2442ffa0, 0x0441fffb, 0)
+    check_storage_words(targets, 'MAIN', 'AnimateProcess', 0x18, 0x3c168012, 0x26d6f358,
+                        0xafb40020, 0x26d4000c)
+    check_storage_words(targets, 'MAIN', 'AnimateProcess', 0x44, 0x3c018012, 0x00300821, 0x9022f359)
+    check_storage_words(targets, 'MAIN', 'AnimateProcess', 0x348, 0x26940060, 0x26100060, 0x3c028012,
+                        0x2442f604, 0x0282102a, 0x1440ff39, 0x26730060)
+    yield 0x8011f358, 7 * 96, ('MAIN', name, 0xc, 'SfAnimateSlots')
 
 
 def collision_parameters(targets):
@@ -463,6 +477,14 @@ def polygon_storage(targets):
     check(name, 0x10, 0x3c108013, 0x26105df8, 0x02002021)
     check(name, 0x38, 0x0c031f3b, 0xafa20014, 0x02002821, 0x8f840d30, 0x24020002, 0xaca00000)
     yield 0x80135df8, 36, ('MAIN', name, 0x38, 'mBombPoly')
+
+    name = 'iScrimRemoveVRAMScroll'
+    check(name, 0x14, 0x3c108013, 0x26100d38, 0xafbf0020, 0x0c00610c, 0x00008821,
+          0x8fa40010, 0x02002821, 0x26100020, 0x0c031efe, 0x26310001, 0x2a22000d, 0x1440fff9, 0)
+    check('EGSDisplayDeletePoly', 8, 0x00a08021, 0x12000008, 0xafbf0014, 0x8e050000)
+    check('GameCameraUpdateScrim', 0x17c, 0x00008021, 0x3c118013, 0x26310d38, 0x8fa40030,
+          0x02202821, 0x26310020, 0x0c031eec, 0x26100001, 0x2a02000d, 0x1440fff9, 0)
+    yield 0x80130d38, 13 * 32, ('MAIN', name, 0x34, 'mPMI')
 
 
 def message_storage(targets):
@@ -1218,6 +1240,14 @@ def inspect(unit, output):
                 if (unit.name == 'SoundSeqCallback' and symbol['name'] == 'SfByte_80116868'
                         and kind == 6 and midi_index(content, offset, addend)):
                     addend = 0
+                if (unit.name == 'AnimateProcess' and symbol['name'] == 'SfAnimateSlots'
+                        and kind == 6 and offset == 0x354 and addend == 7 * 96 + 12
+                        and content[offset:offset + 16] == struct.pack(
+                            '<4I', 0x244202ac, 0x0282102a, 0x1440ff39, 0x26730060)):
+                    # Only the comparison uses the end address plus 12. Keep
+                    # the relocation intact; require the full slot pool.
+                    addend = 0
+                    unit.widths['SfAnimateSlots', 0] = 7 * 96
                 imports.add((symbol['name'], kind, addend))
                 if kind in (6, 7):
                     ref = symbol['name'], addend
