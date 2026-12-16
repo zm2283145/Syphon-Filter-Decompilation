@@ -1,0 +1,803 @@
+{
+ "schema_version": 1,
+ "baseline": {
+  "function": {
+   "name": "MovieSetDoubleDecodeBuffers",
+   "guest_name": "sf_MovieSetDoubleDecodeBuffers",
+   "address": "0x8013e258",
+   "size": 36,
+   "target_sha256": "5a6ea223c4b7e4cd69647cd63d578ac8bd088f24d1df9ec741814beaaa463d11",
+   "native_source": "src/overlays/movie.c",
+   "native_body_sha256": "843b49e74476d2e38c183233f8ce6edcacde7f42088883ba7e384a1a27f6f426",
+   "guest_source": "src/xport/overlays/movie/leaves.c",
+   "guest_body_sha256": "f21cd8449950becf8d109bb80f7de553d11adbf979652531ed823e5e623adabe",
+   "compiler": "gcc-2.7.2-cdk",
+   "compiler_extra_flags": [],
+   "assembler_flags": [],
+   "global_symbols": [
+    {
+     "name": "sf_movie_decode_buffer_count",
+     "address": "0x801419fc",
+     "size": 4,
+     "access_width": 4
+    }
+   ]
+  },
+  "header": "include/sf/overlay_movie.h",
+  "header_sha256": "e03daff1727478c5345f17d72c1e5e0ea2a3b06851a3cc138f7fb5c233c785b7",
+  "file_sha256": "cea353514219ffa9784215af6cb2cda7cbd3e0f9acc68ac1930a6b935aa531ab",
+  "normalized_sha256": "0a95f674ba7b5674da133dd53c57df04dd4660edd24decb02bce7bf43cf68c81"
+ },
+ "counterparts": [
+  {
+   "version": "SLPS_022.16_MAIN",
+   "build": "ntsc-j",
+   "executable_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
+   "core_sha256": "d9c8bde25fc3d05a385d94026cbeadca59aacb547fb69fe9da1762d5f30f1b78",
+   "startup_gp": "0x80116470",
+   "bank": "MOVIE",
+   "name": "MovieSetDoubleDecodeBuffers",
+   "file_sha256": "83154b0fe7c9ea2869c7f5e16ba6f44dc5ffd3f5b7ecf019a22ac2d4ec3a1d49",
+   "file_size": 26696,
+   "load_address": "0x8013dd08",
+   "file_offset": 3400,
+   "address": "0x8013ea50",
+   "size": 36,
+   "target_sha256": "b84a9a1bbaff3d334770c94ddb9035db7adf64b3119b755e96dc9fd2903cd8ab",
+   "normalized_sha256": "0a95f674ba7b5674da133dd53c57df04dd4660edd24decb02bce7bf43cf68c81",
+   "aligned_equal_code_bytes": 34,
+   "aligned_different_code_bytes": 2,
+   "filename_address": "0x80010050",
+   "cache_loader": {
+    "name": "SysLoadTextureCacheOverlay",
+    "address": "0x800160e8",
+    "size": 132,
+    "sha256": "c52f98e25b43080fe0e39c3105049a2a1e7fa1234cbbb6d99ec5ff4b41e5b53c",
+    "original_effect_cases": 1
+   },
+   "original_loader": {
+    "address": "0x80015f80",
+    "size": 360,
+    "sha256": "4336cb0f992dfc5334a0b114ada67e0c86796591af9f0d2558df5c7afbfced55",
+    "original_effect_cases": 2
+   },
+   "caller": {
+    "name": "SysPlayMovie",
+    "address": "0x80016ae8",
+    "size": 644,
+    "sha256": "d4f8a05a7abf267b6619795a1e0098d02275972ee3bc89ec5abb2dd42caae03c",
+    "genuine_jal": "0x80016c68"
+   },
+   "following_context": {
+    "name": "MovieSetStreamBufferNumSectors",
+    "address": "0x8013ea74",
+    "size": 16,
+    "sha256": "beb213d6d6e2e163852af0f85f6c865ba052301c959ee9a5c124ea6409cf840a",
+    "genuine_jal": "0x80016b84"
+   },
+   "preceding_return_sha256": "207819bf4ebe30789debac4affc1a07c833e14f530eef04dc87a6cf369209b43",
+   "global_symbols": [
+    {
+     "name": "sf_movie_decode_buffer_count",
+     "address": "0x80143114",
+     "size": 4,
+     "access_width": 4
+    }
+   ],
+   "original_effect_cases": 5,
+   "progress_credit": 0,
+   "scope": "only_this_closed_36_byte_MOVIE_function_not_whole_bank",
+   "compiled": {
+    "native": {
+     "symbol": "MovieSetDoubleDecodeBuffers",
+     "source": "src/overlays/movie.c",
+     "body_sha256": "843b49e74476d2e38c183233f8ce6edcacde7f42088883ba7e384a1a27f6f426",
+     "header": "include/sf/overlay_movie.h",
+     "header_sha256": "e03daff1727478c5345f17d72c1e5e0ea2a3b06851a3cc138f7fb5c233c785b7",
+     "profile": {
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_NTSC_J"
+      ]
+     },
+     "compiled_size": 36,
+     "compiled_sha256": "b84a9a1bbaff3d334770c94ddb9035db7adf64b3119b755e96dc9fd2903cd8ab",
+     "exact": true,
+     "preprocessed_sha256": "e20deea6b3f501373c1d898d1e3dbca5e1f1deeaecc0247f614ee44669926fad",
+     "linker_sha256": "8c764e01c449d163d7a4172cc3421e2bf3a8b953b1ccba0837eab0ded87d361a",
+     "linked_artifact": "local/build/regional-movie-first/SLPS_022.16_MAIN/overlay-matching/MOVIE/MovieSetDoubleDecodeBuffers/native/function.elf",
+     "linked_artifact_sha256": "4c27097db519aeeae6a4588b09063f329caf7050a9eb1af7f5fad98423464dfe",
+     "base_artifact": "local/build/regional-movie-first/SLPS_022.16_MAIN/overlay-matching/MOVIE/MovieSetDoubleDecodeBuffers/native/base.elf",
+     "base_artifact_sha256": "cec9fc96f12a448e8858ac100f67bec8c5972965a71d4e5866742fa346a1d0c2"
+    },
+    "guest": {
+     "symbol": "sf_MovieSetDoubleDecodeBuffers",
+     "source": "src/xport/overlays/movie/leaves.c",
+     "body_sha256": "f21cd8449950becf8d109bb80f7de553d11adbf979652531ed823e5e623adabe",
+     "header": "include/sf/overlay_movie.h",
+     "header_sha256": "e03daff1727478c5345f17d72c1e5e0ea2a3b06851a3cc138f7fb5c233c785b7",
+     "profile": {
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_NTSC_J"
+      ]
+     },
+     "compiled_size": 36,
+     "compiled_sha256": "b84a9a1bbaff3d334770c94ddb9035db7adf64b3119b755e96dc9fd2903cd8ab",
+     "exact": true,
+     "preprocessed_sha256": "0750e321b777d18ef6fa75bde33f2eb3861c4c189b0abdb8c6c44cd0af6b7fac",
+     "linker_sha256": "8c764e01c449d163d7a4172cc3421e2bf3a8b953b1ccba0837eab0ded87d361a",
+     "linked_artifact": "local/build/regional-movie-first/SLPS_022.16_MAIN/overlay-matching/MOVIE/MovieSetDoubleDecodeBuffers/guest/function.elf",
+     "linked_artifact_sha256": "d070d5ded8cec055d078e32f261af207b68af1d218e21895c170c3765606c625",
+     "base_artifact": "local/build/regional-movie-first/SLPS_022.16_MAIN/overlay-matching/MOVIE/MovieSetDoubleDecodeBuffers/guest/base.elf",
+     "base_artifact_sha256": "658ef81d6202a85fd19a63041e59b73633832ee99e79e3c01a41a77330039044"
+    }
+   }
+  },
+  {
+   "version": "SCES_019.10_MAIN",
+   "build": "pal-e",
+   "executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
+   "core_sha256": "488d59e911304133afe1c9488d72d539cb48fb923bb36bd1ebba9b74533305fe",
+   "startup_gp": "0x801168fc",
+   "bank": "MOVIE",
+   "name": "MovieSetDoubleDecodeBuffers",
+   "file_sha256": "312011e3742176a0a8924d3ea0a6f5938695efebb58574158eeab26006c9bf50",
+   "file_size": 21784,
+   "load_address": "0x8013e1b8",
+   "file_offset": 3112,
+   "address": "0x8013ede0",
+   "size": 36,
+   "target_sha256": "00becdf1078a6d47ed75315c0c2647a25a7c7ba706aed0559eae1f7587a0547b",
+   "normalized_sha256": "0a95f674ba7b5674da133dd53c57df04dd4660edd24decb02bce7bf43cf68c81",
+   "aligned_equal_code_bytes": 34,
+   "aligned_different_code_bytes": 2,
+   "filename_address": "0x80010058",
+   "cache_loader": {
+    "name": "SysLoadTextureCacheOverlay",
+    "address": "0x800160e4",
+    "size": 132,
+    "sha256": "111bba0971cc9f4fb86ee7f6dd4c84d971fc3659801aadf639da5eb0c2cdeec6",
+    "original_effect_cases": 1
+   },
+   "original_loader": {
+    "address": "0x80015f7c",
+    "size": 360,
+    "sha256": "98da88221ccf955d0a4a78886ab19926553a9225cd8f97d733f029b4e890a6e9",
+    "original_effect_cases": 2
+   },
+   "caller": {
+    "name": "SysPlayMovie",
+    "address": "0x80016ae4",
+    "size": 644,
+    "sha256": "2543cfc87ce9901355118de4111ce804554832e31d89ed6670ca7233b0d893ee",
+    "genuine_jal": "0x80016c64"
+   },
+   "following_context": {
+    "name": "MovieSetStreamBufferNumSectors",
+    "address": "0x8013ee04",
+    "size": 16,
+    "sha256": "2a4389907612961fcc344ee7f56b1dfa831cf7d6b246df409f2102d61b23369e",
+    "genuine_jal": "0x80016b80"
+   },
+   "preceding_return_sha256": "207819bf4ebe30789debac4affc1a07c833e14f530eef04dc87a6cf369209b43",
+   "global_symbols": [
+    {
+     "name": "sf_movie_decode_buffer_count",
+     "address": "0x80142584",
+     "size": 4,
+     "access_width": 4
+    }
+   ],
+   "original_effect_cases": 5,
+   "progress_credit": 0,
+   "scope": "only_this_closed_36_byte_MOVIE_function_not_whole_bank",
+   "compiled": {
+    "native": {
+     "symbol": "MovieSetDoubleDecodeBuffers",
+     "source": "src/overlays/movie.c",
+     "body_sha256": "843b49e74476d2e38c183233f8ce6edcacde7f42088883ba7e384a1a27f6f426",
+     "header": "include/sf/overlay_movie.h",
+     "header_sha256": "e03daff1727478c5345f17d72c1e5e0ea2a3b06851a3cc138f7fb5c233c785b7",
+     "profile": {
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_E"
+      ]
+     },
+     "compiled_size": 36,
+     "compiled_sha256": "00becdf1078a6d47ed75315c0c2647a25a7c7ba706aed0559eae1f7587a0547b",
+     "exact": true,
+     "preprocessed_sha256": "e20deea6b3f501373c1d898d1e3dbca5e1f1deeaecc0247f614ee44669926fad",
+     "linker_sha256": "12cb814cf033208eb7b6954e73455d243db929536d73cbee593a69f45795c6a9",
+     "linked_artifact": "local/build/regional-movie-first/SCES_019.10_MAIN/overlay-matching/MOVIE/MovieSetDoubleDecodeBuffers/native/function.elf",
+     "linked_artifact_sha256": "cb6feca0b693f373b89b1d86e0b7c5c8a8b7a59da27e6a4499c4a6e179e67489",
+     "base_artifact": "local/build/regional-movie-first/SCES_019.10_MAIN/overlay-matching/MOVIE/MovieSetDoubleDecodeBuffers/native/base.elf",
+     "base_artifact_sha256": "243c7a3f71d54857b0757d440a9d9ad537ef966aaa51b5d48b7d94559342ccac"
+    },
+    "guest": {
+     "symbol": "sf_MovieSetDoubleDecodeBuffers",
+     "source": "src/xport/overlays/movie/leaves.c",
+     "body_sha256": "f21cd8449950becf8d109bb80f7de553d11adbf979652531ed823e5e623adabe",
+     "header": "include/sf/overlay_movie.h",
+     "header_sha256": "e03daff1727478c5345f17d72c1e5e0ea2a3b06851a3cc138f7fb5c233c785b7",
+     "profile": {
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_E"
+      ]
+     },
+     "compiled_size": 36,
+     "compiled_sha256": "00becdf1078a6d47ed75315c0c2647a25a7c7ba706aed0559eae1f7587a0547b",
+     "exact": true,
+     "preprocessed_sha256": "0750e321b777d18ef6fa75bde33f2eb3861c4c189b0abdb8c6c44cd0af6b7fac",
+     "linker_sha256": "12cb814cf033208eb7b6954e73455d243db929536d73cbee593a69f45795c6a9",
+     "linked_artifact": "local/build/regional-movie-first/SCES_019.10_MAIN/overlay-matching/MOVIE/MovieSetDoubleDecodeBuffers/guest/function.elf",
+     "linked_artifact_sha256": "7f5cbd5765467d4ca384ab180c6b8c0ba60857c2b21cd85ca574526a4efeacae",
+     "base_artifact": "local/build/regional-movie-first/SCES_019.10_MAIN/overlay-matching/MOVIE/MovieSetDoubleDecodeBuffers/guest/base.elf",
+     "base_artifact_sha256": "4e69be5a28ebbc7d473082081faf4d9852eb4fa9aa4ba813048ee57b8b8942c1"
+    }
+   }
+  },
+  {
+   "version": "SCES_019.11_MAIN",
+   "build": "pal-f",
+   "executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
+   "core_sha256": "c9127533e6602f28799691d8d86f9fe8f078d49d27081602e0d97f21a26a577c",
+   "startup_gp": "0x801164e0",
+   "bank": "MOVIE",
+   "name": "MovieSetDoubleDecodeBuffers",
+   "file_sha256": "5c525974300d06d381c67f01082c43d4748db6c9e362a9de37318182f12090e9",
+   "file_size": 21784,
+   "load_address": "0x8013dd10",
+   "file_offset": 3112,
+   "address": "0x8013e938",
+   "size": 36,
+   "target_sha256": "e431e8fa0817b2d68b45f31e76c7b5d660b956656910075275d2e5a2fbb3212c",
+   "normalized_sha256": "0a95f674ba7b5674da133dd53c57df04dd4660edd24decb02bce7bf43cf68c81",
+   "aligned_equal_code_bytes": 34,
+   "aligned_different_code_bytes": 2,
+   "filename_address": "0x80010050",
+   "cache_loader": {
+    "name": "SysLoadTextureCacheOverlay",
+    "address": "0x80016388",
+    "size": 132,
+    "sha256": "c0fc603a83afa04463b2372cb0df9522d3ed3d53d1eabc025701412c2c29fb4e",
+    "original_effect_cases": 1
+   },
+   "original_loader": {
+    "address": "0x80016220",
+    "size": 360,
+    "sha256": "62f36a7079ed0f3b6d8883a3f0a64b4248b27d0428de18d950efcc41f52f8f31",
+    "original_effect_cases": 2
+   },
+   "caller": {
+    "name": "SysPlayMovie",
+    "address": "0x80016d88",
+    "size": 644,
+    "sha256": "d1ccbe54dc4832687ebe146af39d5d3d8f72d8831e8ccdc4cfd26653e75488a5",
+    "genuine_jal": "0x80016f08"
+   },
+   "following_context": {
+    "name": "MovieSetStreamBufferNumSectors",
+    "address": "0x8013e95c",
+    "size": 16,
+    "sha256": "f235bfbd856d25048540f1a174a1c21f67b1d80a9267e4440f31e1a4d757006b",
+    "genuine_jal": "0x80016e24"
+   },
+   "preceding_return_sha256": "207819bf4ebe30789debac4affc1a07c833e14f530eef04dc87a6cf369209b43",
+   "global_symbols": [
+    {
+     "name": "sf_movie_decode_buffer_count",
+     "address": "0x801420dc",
+     "size": 4,
+     "access_width": 4
+    }
+   ],
+   "original_effect_cases": 5,
+   "progress_credit": 0,
+   "scope": "only_this_closed_36_byte_MOVIE_function_not_whole_bank",
+   "compiled": {
+    "native": {
+     "symbol": "MovieSetDoubleDecodeBuffers",
+     "source": "src/overlays/movie.c",
+     "body_sha256": "843b49e74476d2e38c183233f8ce6edcacde7f42088883ba7e384a1a27f6f426",
+     "header": "include/sf/overlay_movie.h",
+     "header_sha256": "e03daff1727478c5345f17d72c1e5e0ea2a3b06851a3cc138f7fb5c233c785b7",
+     "profile": {
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_F"
+      ]
+     },
+     "compiled_size": 36,
+     "compiled_sha256": "e431e8fa0817b2d68b45f31e76c7b5d660b956656910075275d2e5a2fbb3212c",
+     "exact": true,
+     "preprocessed_sha256": "e20deea6b3f501373c1d898d1e3dbca5e1f1deeaecc0247f614ee44669926fad",
+     "linker_sha256": "e76d8ffcdc5dd41f08f9e482dbeda838e34828a32b9f4dfb3573977a9cfd179d",
+     "linked_artifact": "local/build/regional-movie-first/SCES_019.11_MAIN/overlay-matching/MOVIE/MovieSetDoubleDecodeBuffers/native/function.elf",
+     "linked_artifact_sha256": "f13057e8806ac4ad3bd6ef37bae23e2e8b5922bed0b232ef7e9a3eca7fcc7386",
+     "base_artifact": "local/build/regional-movie-first/SCES_019.11_MAIN/overlay-matching/MOVIE/MovieSetDoubleDecodeBuffers/native/base.elf",
+     "base_artifact_sha256": "73f45fbabd88ac4a6ccd23a1c769a029aaf5b3c5817827993dce7f4b534810e8"
+    },
+    "guest": {
+     "symbol": "sf_MovieSetDoubleDecodeBuffers",
+     "source": "src/xport/overlays/movie/leaves.c",
+     "body_sha256": "f21cd8449950becf8d109bb80f7de553d11adbf979652531ed823e5e623adabe",
+     "header": "include/sf/overlay_movie.h",
+     "header_sha256": "e03daff1727478c5345f17d72c1e5e0ea2a3b06851a3cc138f7fb5c233c785b7",
+     "profile": {
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_F"
+      ]
+     },
+     "compiled_size": 36,
+     "compiled_sha256": "e431e8fa0817b2d68b45f31e76c7b5d660b956656910075275d2e5a2fbb3212c",
+     "exact": true,
+     "preprocessed_sha256": "0750e321b777d18ef6fa75bde33f2eb3861c4c189b0abdb8c6c44cd0af6b7fac",
+     "linker_sha256": "e76d8ffcdc5dd41f08f9e482dbeda838e34828a32b9f4dfb3573977a9cfd179d",
+     "linked_artifact": "local/build/regional-movie-first/SCES_019.11_MAIN/overlay-matching/MOVIE/MovieSetDoubleDecodeBuffers/guest/function.elf",
+     "linked_artifact_sha256": "f3b133b415656bba68f5af2ac4d15cebdb4337ad6da6427c077a405ab58d0544",
+     "base_artifact": "local/build/regional-movie-first/SCES_019.11_MAIN/overlay-matching/MOVIE/MovieSetDoubleDecodeBuffers/guest/base.elf",
+     "base_artifact_sha256": "1fd1ae3e4ac2d20a575143f5538b9733d39424daf1c816ec6468094d66dd0e52"
+    }
+   }
+  },
+  {
+   "version": "SCES_019.12_MAIN",
+   "build": "pal-g",
+   "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
+   "core_sha256": "c1aa4bd54c1280d27bbf68a66de6fcfc6a53b360200799e51473ea80e5f9fd6d",
+   "startup_gp": "0x80116550",
+   "bank": "MOVIE",
+   "name": "MovieSetDoubleDecodeBuffers",
+   "file_sha256": "37dfc8167074641aeaa9a6666ab4754afdf473bd2190e684eaa6ad8cc55c5368",
+   "file_size": 21784,
+   "load_address": "0x8013ddf8",
+   "file_offset": 3112,
+   "address": "0x8013ea20",
+   "size": 36,
+   "target_sha256": "8a50dda99554d47a3f494a07ac8c322ed0457c850bae9f6e313818dfb2bb58a2",
+   "normalized_sha256": "0a95f674ba7b5674da133dd53c57df04dd4660edd24decb02bce7bf43cf68c81",
+   "aligned_equal_code_bytes": 34,
+   "aligned_different_code_bytes": 2,
+   "filename_address": "0x80010050",
+   "cache_loader": {
+    "name": "SysLoadTextureCacheOverlay",
+    "address": "0x80016414",
+    "size": 132,
+    "sha256": "d2422a254f765db0e52fff49bdbb8c007f45be4bed4c2cc5b30fb705d45cb8b7",
+    "original_effect_cases": 1
+   },
+   "original_loader": {
+    "address": "0x800162ac",
+    "size": 360,
+    "sha256": "738387454f69203d7940d136ad9c763749d36eff458c8b798a8ba69ef98e9f8a",
+    "original_effect_cases": 2
+   },
+   "caller": {
+    "name": "SysPlayMovie",
+    "address": "0x80016e14",
+    "size": 644,
+    "sha256": "e5aa0d75fd51d98877c9bd27417636d0bd2eb728e443cfcc5220134fbae1e3fe",
+    "genuine_jal": "0x80016f94"
+   },
+   "following_context": {
+    "name": "MovieSetStreamBufferNumSectors",
+    "address": "0x8013ea44",
+    "size": 16,
+    "sha256": "e7d4c6c16798eaa48895d389a7b338ee80e3f16fcd70c0b22c21420165edf177",
+    "genuine_jal": "0x80016eb0"
+   },
+   "preceding_return_sha256": "207819bf4ebe30789debac4affc1a07c833e14f530eef04dc87a6cf369209b43",
+   "global_symbols": [
+    {
+     "name": "sf_movie_decode_buffer_count",
+     "address": "0x801421c4",
+     "size": 4,
+     "access_width": 4
+    }
+   ],
+   "original_effect_cases": 5,
+   "progress_credit": 0,
+   "scope": "only_this_closed_36_byte_MOVIE_function_not_whole_bank",
+   "compiled": {
+    "native": {
+     "symbol": "MovieSetDoubleDecodeBuffers",
+     "source": "src/overlays/movie.c",
+     "body_sha256": "843b49e74476d2e38c183233f8ce6edcacde7f42088883ba7e384a1a27f6f426",
+     "header": "include/sf/overlay_movie.h",
+     "header_sha256": "e03daff1727478c5345f17d72c1e5e0ea2a3b06851a3cc138f7fb5c233c785b7",
+     "profile": {
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_G"
+      ]
+     },
+     "compiled_size": 36,
+     "compiled_sha256": "8a50dda99554d47a3f494a07ac8c322ed0457c850bae9f6e313818dfb2bb58a2",
+     "exact": true,
+     "preprocessed_sha256": "e20deea6b3f501373c1d898d1e3dbca5e1f1deeaecc0247f614ee44669926fad",
+     "linker_sha256": "d4a967a33f34b54e91558c2dc9060d3537af6008a3dd62227ba3e4bf8425d70d",
+     "linked_artifact": "local/build/regional-movie-first/SCES_019.12_MAIN/overlay-matching/MOVIE/MovieSetDoubleDecodeBuffers/native/function.elf",
+     "linked_artifact_sha256": "0932fed8abeee959a969a625fb6b6f49120c7b6c84ae68217be0a51d4a8e5ca5",
+     "base_artifact": "local/build/regional-movie-first/SCES_019.12_MAIN/overlay-matching/MOVIE/MovieSetDoubleDecodeBuffers/native/base.elf",
+     "base_artifact_sha256": "0e78b0d66181b84c71280c19d4597b3bfa2f8ba06ad244f7eef4cea12aaee5d9"
+    },
+    "guest": {
+     "symbol": "sf_MovieSetDoubleDecodeBuffers",
+     "source": "src/xport/overlays/movie/leaves.c",
+     "body_sha256": "f21cd8449950becf8d109bb80f7de553d11adbf979652531ed823e5e623adabe",
+     "header": "include/sf/overlay_movie.h",
+     "header_sha256": "e03daff1727478c5345f17d72c1e5e0ea2a3b06851a3cc138f7fb5c233c785b7",
+     "profile": {
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_G"
+      ]
+     },
+     "compiled_size": 36,
+     "compiled_sha256": "8a50dda99554d47a3f494a07ac8c322ed0457c850bae9f6e313818dfb2bb58a2",
+     "exact": true,
+     "preprocessed_sha256": "0750e321b777d18ef6fa75bde33f2eb3861c4c189b0abdb8c6c44cd0af6b7fac",
+     "linker_sha256": "d4a967a33f34b54e91558c2dc9060d3537af6008a3dd62227ba3e4bf8425d70d",
+     "linked_artifact": "local/build/regional-movie-first/SCES_019.12_MAIN/overlay-matching/MOVIE/MovieSetDoubleDecodeBuffers/guest/function.elf",
+     "linked_artifact_sha256": "7eae1fae7bdcf53797a345a867d65efcbdc16d49752769708a18aa025d06bfd8",
+     "base_artifact": "local/build/regional-movie-first/SCES_019.12_MAIN/overlay-matching/MOVIE/MovieSetDoubleDecodeBuffers/guest/base.elf",
+     "base_artifact_sha256": "3b0236e14c2b848cdc1fa691b4378cb5cb05b578260c5e3dffc1eaa5a6c0ec5c"
+    }
+   }
+  },
+  {
+   "version": "SCES_019.13_MAIN",
+   "build": "pal-i",
+   "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+   "core_sha256": "3a38af34fb234a1b46f3e7790ad8b4521bca28616147c554b5e4d1d800cf261b",
+   "startup_gp": "0x80116944",
+   "bank": "MOVIE",
+   "name": "MovieSetDoubleDecodeBuffers",
+   "file_sha256": "af4e62421408ea3fd286e2d7993f5a1c3b9216bb2a0af85ea272f539b95c9dab",
+   "file_size": 21784,
+   "load_address": "0x8013e2d8",
+   "file_offset": 3112,
+   "address": "0x8013ef00",
+   "size": 36,
+   "target_sha256": "a067ddbf1e7b9174fb19a99aee19e437c77324664135f75b7d38fb7906c1a880",
+   "normalized_sha256": "0a95f674ba7b5674da133dd53c57df04dd4660edd24decb02bce7bf43cf68c81",
+   "aligned_equal_code_bytes": 34,
+   "aligned_different_code_bytes": 2,
+   "filename_address": "0x80010058",
+   "cache_loader": {
+    "name": "SysLoadTextureCacheOverlay",
+    "address": "0x800163e0",
+    "size": 132,
+    "sha256": "45eb4dee2634936ec00854894d63be5ef987e15e4ddbc97270312188217c3694",
+    "original_effect_cases": 1
+   },
+   "original_loader": {
+    "address": "0x80016278",
+    "size": 360,
+    "sha256": "93d004662e8cca8e534080379d9430b18afebf4771d9320cc765452445533322",
+    "original_effect_cases": 2
+   },
+   "caller": {
+    "name": "SysPlayMovie",
+    "address": "0x80016de0",
+    "size": 644,
+    "sha256": "11a4a70e6dcea01d24ecfc0ae01641eddf16aec783d500e01da7e5ec3668ae62",
+    "genuine_jal": "0x80016f60"
+   },
+   "following_context": {
+    "name": "MovieSetStreamBufferNumSectors",
+    "address": "0x8013ef24",
+    "size": 16,
+    "sha256": "8549dc9735f50a59bc7e2c2259728fb07e072b48f9a7766e5fe45341216e3577",
+    "genuine_jal": "0x80016e7c"
+   },
+   "preceding_return_sha256": "207819bf4ebe30789debac4affc1a07c833e14f530eef04dc87a6cf369209b43",
+   "global_symbols": [
+    {
+     "name": "sf_movie_decode_buffer_count",
+     "address": "0x801426a4",
+     "size": 4,
+     "access_width": 4
+    }
+   ],
+   "original_effect_cases": 5,
+   "progress_credit": 0,
+   "scope": "only_this_closed_36_byte_MOVIE_function_not_whole_bank",
+   "compiled": {
+    "native": {
+     "symbol": "MovieSetDoubleDecodeBuffers",
+     "source": "src/overlays/movie.c",
+     "body_sha256": "843b49e74476d2e38c183233f8ce6edcacde7f42088883ba7e384a1a27f6f426",
+     "header": "include/sf/overlay_movie.h",
+     "header_sha256": "e03daff1727478c5345f17d72c1e5e0ea2a3b06851a3cc138f7fb5c233c785b7",
+     "profile": {
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_I"
+      ]
+     },
+     "compiled_size": 36,
+     "compiled_sha256": "a067ddbf1e7b9174fb19a99aee19e437c77324664135f75b7d38fb7906c1a880",
+     "exact": true,
+     "preprocessed_sha256": "e20deea6b3f501373c1d898d1e3dbca5e1f1deeaecc0247f614ee44669926fad",
+     "linker_sha256": "064a99e2c6371963f9c08bd12c634f051d06c68a13534b379393d01c8a91c189",
+     "linked_artifact": "local/build/regional-movie-first/SCES_019.13_MAIN/overlay-matching/MOVIE/MovieSetDoubleDecodeBuffers/native/function.elf",
+     "linked_artifact_sha256": "5d1eee3887478f78e599cd882304b3fdffebce2651fbb28fd1e6bbfc71285ffc",
+     "base_artifact": "local/build/regional-movie-first/SCES_019.13_MAIN/overlay-matching/MOVIE/MovieSetDoubleDecodeBuffers/native/base.elf",
+     "base_artifact_sha256": "e70cf2af9f068b69f1a3b4c734bbc36a2c4d3ec7005b696be1a74fca0bf23927"
+    },
+    "guest": {
+     "symbol": "sf_MovieSetDoubleDecodeBuffers",
+     "source": "src/xport/overlays/movie/leaves.c",
+     "body_sha256": "f21cd8449950becf8d109bb80f7de553d11adbf979652531ed823e5e623adabe",
+     "header": "include/sf/overlay_movie.h",
+     "header_sha256": "e03daff1727478c5345f17d72c1e5e0ea2a3b06851a3cc138f7fb5c233c785b7",
+     "profile": {
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_I"
+      ]
+     },
+     "compiled_size": 36,
+     "compiled_sha256": "a067ddbf1e7b9174fb19a99aee19e437c77324664135f75b7d38fb7906c1a880",
+     "exact": true,
+     "preprocessed_sha256": "0750e321b777d18ef6fa75bde33f2eb3861c4c189b0abdb8c6c44cd0af6b7fac",
+     "linker_sha256": "064a99e2c6371963f9c08bd12c634f051d06c68a13534b379393d01c8a91c189",
+     "linked_artifact": "local/build/regional-movie-first/SCES_019.13_MAIN/overlay-matching/MOVIE/MovieSetDoubleDecodeBuffers/guest/function.elf",
+     "linked_artifact_sha256": "b6fdbe2ca6fa151dfb85b6ce8c85cc3c0a06d0dd56318cb1016ad917f2ea8654",
+     "base_artifact": "local/build/regional-movie-first/SCES_019.13_MAIN/overlay-matching/MOVIE/MovieSetDoubleDecodeBuffers/guest/base.elf",
+     "base_artifact_sha256": "f1f13f8637b1d95dccf89c347eb319159ebbe15b27474f476997c2e8a87a9d96"
+    }
+   }
+  },
+  {
+   "version": "SCES_019.14_MAIN",
+   "build": "pal-s",
+   "executable_sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
+   "core_sha256": "32c209ef40ea92e5da5ef375d02c067731e227e2c100558769493c8023c01748",
+   "startup_gp": "0x80116a3c",
+   "bank": "MOVIE",
+   "name": "MovieSetDoubleDecodeBuffers",
+   "file_sha256": "9fce92651e2ba1e92f7dabec4158f32c56fe9ff66e96408a30f10cc05062434e",
+   "file_size": 21784,
+   "load_address": "0x8013e330",
+   "file_offset": 3112,
+   "address": "0x8013ef58",
+   "size": 36,
+   "target_sha256": "7b69b6179479eb420855dc815fa75a93fac057adc8b397f954e1d1f8600d38de",
+   "normalized_sha256": "0a95f674ba7b5674da133dd53c57df04dd4660edd24decb02bce7bf43cf68c81",
+   "aligned_equal_code_bytes": 35,
+   "aligned_different_code_bytes": 1,
+   "filename_address": "0x80010058",
+   "cache_loader": {
+    "name": "SysLoadTextureCacheOverlay",
+    "address": "0x800164d8",
+    "size": 132,
+    "sha256": "039da5ec9b2d0436ecb2d2795792f56350e26d9571303dd13bc2de94954f4fa8",
+    "original_effect_cases": 1
+   },
+   "original_loader": {
+    "address": "0x80016370",
+    "size": 360,
+    "sha256": "51c250d2a658c19113ab9cb1b9837835144570f7284e1d8ea813f3a4b6a7ee9e",
+    "original_effect_cases": 2
+   },
+   "caller": {
+    "name": "SysPlayMovie",
+    "address": "0x80016ed8",
+    "size": 644,
+    "sha256": "e2e005df3f2873eaae003b94c4508e192df54e7b85ad0d44ec45cd776c72e2a1",
+    "genuine_jal": "0x80017058"
+   },
+   "following_context": {
+    "name": "MovieSetStreamBufferNumSectors",
+    "address": "0x8013ef7c",
+    "size": 16,
+    "sha256": "f2b03d2815cf3419d3be8661727b8774d91166944ec72b3da1d4894f84b3b447",
+    "genuine_jal": "0x80016f74"
+   },
+   "preceding_return_sha256": "207819bf4ebe30789debac4affc1a07c833e14f530eef04dc87a6cf369209b43",
+   "global_symbols": [
+    {
+     "name": "sf_movie_decode_buffer_count",
+     "address": "0x801426fc",
+     "size": 4,
+     "access_width": 4
+    }
+   ],
+   "original_effect_cases": 5,
+   "progress_credit": 0,
+   "scope": "only_this_closed_36_byte_MOVIE_function_not_whole_bank",
+   "compiled": {
+    "native": {
+     "symbol": "MovieSetDoubleDecodeBuffers",
+     "source": "src/overlays/movie.c",
+     "body_sha256": "843b49e74476d2e38c183233f8ce6edcacde7f42088883ba7e384a1a27f6f426",
+     "header": "include/sf/overlay_movie.h",
+     "header_sha256": "e03daff1727478c5345f17d72c1e5e0ea2a3b06851a3cc138f7fb5c233c785b7",
+     "profile": {
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_S"
+      ]
+     },
+     "compiled_size": 36,
+     "compiled_sha256": "7b69b6179479eb420855dc815fa75a93fac057adc8b397f954e1d1f8600d38de",
+     "exact": true,
+     "preprocessed_sha256": "e20deea6b3f501373c1d898d1e3dbca5e1f1deeaecc0247f614ee44669926fad",
+     "linker_sha256": "317b19c4a268843725b97f83b617d9a782280a7fde1fdbac127e2f2f538179f8",
+     "linked_artifact": "local/build/regional-movie-first/SCES_019.14_MAIN/overlay-matching/MOVIE/MovieSetDoubleDecodeBuffers/native/function.elf",
+     "linked_artifact_sha256": "5e9464aa6e028577aeb416432b0ecd2c854d3c578339cdf45a244d736e82dce8",
+     "base_artifact": "local/build/regional-movie-first/SCES_019.14_MAIN/overlay-matching/MOVIE/MovieSetDoubleDecodeBuffers/native/base.elf",
+     "base_artifact_sha256": "a329c12382c07c9f6564de3c9300876a8cec1b289450e1c4bcb3cf836e650ba7"
+    },
+    "guest": {
+     "symbol": "sf_MovieSetDoubleDecodeBuffers",
+     "source": "src/xport/overlays/movie/leaves.c",
+     "body_sha256": "f21cd8449950becf8d109bb80f7de553d11adbf979652531ed823e5e623adabe",
+     "header": "include/sf/overlay_movie.h",
+     "header_sha256": "e03daff1727478c5345f17d72c1e5e0ea2a3b06851a3cc138f7fb5c233c785b7",
+     "profile": {
+      "compiler": "gcc-2.7.2-cdk",
+      "compiler_flags": [
+       "-quiet",
+       "-O2",
+       "-G8",
+       "-mips1",
+       "-mcpu=3000",
+       "-msoft-float"
+      ],
+      "assembler_version": "2.77",
+      "assembler_flags": [],
+      "defines": [
+       "-DSF_PS1_MATCHING",
+       "-DSF_VERSION_PAL_S"
+      ]
+     },
+     "compiled_size": 36,
+     "compiled_sha256": "7b69b6179479eb420855dc815fa75a93fac057adc8b397f954e1d1f8600d38de",
+     "exact": true,
+     "preprocessed_sha256": "0750e321b777d18ef6fa75bde33f2eb3861c4c189b0abdb8c6c44cd0af6b7fac",
+     "linker_sha256": "317b19c4a268843725b97f83b617d9a782280a7fde1fdbac127e2f2f538179f8",
+     "linked_artifact": "local/build/regional-movie-first/SCES_019.14_MAIN/overlay-matching/MOVIE/MovieSetDoubleDecodeBuffers/guest/function.elf",
+     "linked_artifact_sha256": "2f79109ab3fd4e19eb3f95121afacb337d4fee7892cb20f5da3ce1cc4124fbef",
+     "base_artifact": "local/build/regional-movie-first/SCES_019.14_MAIN/overlay-matching/MOVIE/MovieSetDoubleDecodeBuffers/guest/base.elf",
+     "base_artifact_sha256": "1fce326644fa2fbfa24a8b539799288b68b00d3aa9f3bd7672a8a53fdaec84af"
+    }
+   }
+  }
+ ],
+ "compiler_cache_enabled": false,
+ "limits": [
+  "Existing complete core C/opaque provider hooks establish the native MOVIE route, not provider algorithm credit.",
+  "One decoded ordinary RAM word is a minimum view, not original declarations, Data credit or allocation capacity.",
+  "Following sector16 is entry/context evidence only; its address variants remain uncredited.",
+  "All other MOVIE bytes and other bank scope remain unknown; US acceptance is unchanged."
+ ],
+ "published_us_commit": "d479fdd27824f0bda5fdea85497fcdb5817bfdae"
+}

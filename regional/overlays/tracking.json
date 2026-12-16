@@ -1,10 +1,11 @@
 {
  "schema_version": 1,
- "status": "whole_file_differences_and_bounded_INIT_scopes_tracked_for_canonical_reports",
+ "status": "whole_file_differences_and_bounded_native_scopes_tracked_for_canonical_reports",
  "inputs": {
   "config/regional_overlay_inventory.json": "860b26889b6b432c029e0da841f614c5a9ffc94c81e104a43911b8b42c810484",
   "regional/versions.json": "7982f952c38dc4acbdb8f14f31336a694d606da910209738f16aeb6b7aff4062",
-  "regional/overlays/evidence.json": "718891ec6e08f568aa0541b31b10cdf9829c2f1738d817801acedb75e98f9d02"
+  "regional/overlays/evidence.json": "718891ec6e08f568aa0541b31b10cdf9829c2f1738d817801acedb75e98f9d02",
+  "regional/overlays/movie.json": "44481e5392f8c297da09a4f4bbd58ab1beea3cf90127ee0601054c7262c2abfb"
  },
  "baseline": "retail-1.0",
  "us_file_alias_groups": [
@@ -229,13 +230,23 @@
      "target_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
      "load_address": "0x8014c750",
      "scope": "only_this_closed_188_byte_native_function_not_whole_INIT"
+    },
+    {
+     "bank": "MOVIE",
+     "name": "MovieSetDoubleDecodeBuffers",
+     "file_offset": 3400,
+     "address": "0x8013ea50",
+     "size": 36,
+     "target_sha256": "b84a9a1bbaff3d334770c94ddb9035db7adf64b3119b755e96dc9fd2903cd8ab",
+     "load_address": "0x8013dd08",
+     "scope": "only_this_closed_36_byte_MOVIE_function_not_whole_bank"
     }
    ],
    "qualified_data_scopes": [],
    "qualified_padding_scopes": [],
    "code_differences": {
-    "verified_identical_bytes": 444,
-    "verified_different_bytes": 0,
+    "verified_identical_bytes": 478,
+    "verified_different_bytes": 2,
     "remainder": "unmapped_not_a_whole_bank_code_comparison"
    },
    "data_differences": null,
@@ -257,6 +268,12 @@
      "name": "ObjectMakeMaximumBox",
      "size": 188,
      "evidence": "regional/overlays/evidence.json",
+     "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
+    },
+    {
+     "name": "MovieSetDoubleDecodeBuffers",
+     "size": 36,
+     "evidence": "regional/overlays/movie.json",
      "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
     }
    ],
@@ -442,8 +459,8 @@
       "baseline_observed_trailing_zero_bytes": 325,
       "target_observed_trailing_zero_bytes": 1064
      },
-     "scope_status": "unmapped",
-     "unmapped_file_bytes": 26696
+     "scope_status": "partial_native_code_scope",
+     "unmapped_file_bytes": 26660
     },
     {
      "path": "BIN/MUSEUM.OVL",
@@ -716,13 +733,23 @@
      "target_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
      "load_address": "0x8014cc28",
      "scope": "only_this_closed_188_byte_native_function_not_whole_INIT"
+    },
+    {
+     "bank": "MOVIE",
+     "name": "MovieSetDoubleDecodeBuffers",
+     "file_offset": 3112,
+     "address": "0x8013ede0",
+     "size": 36,
+     "target_sha256": "00becdf1078a6d47ed75315c0c2647a25a7c7ba706aed0559eae1f7587a0547b",
+     "load_address": "0x8013e1b8",
+     "scope": "only_this_closed_36_byte_MOVIE_function_not_whole_bank"
     }
    ],
    "qualified_data_scopes": [],
    "qualified_padding_scopes": [],
    "code_differences": {
-    "verified_identical_bytes": 444,
-    "verified_different_bytes": 0,
+    "verified_identical_bytes": 478,
+    "verified_different_bytes": 2,
     "remainder": "unmapped_not_a_whole_bank_code_comparison"
    },
    "data_differences": null,
@@ -744,6 +771,12 @@
      "name": "ObjectMakeMaximumBox",
      "size": 188,
      "evidence": "regional/overlays/evidence.json",
+     "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
+    },
+    {
+     "name": "MovieSetDoubleDecodeBuffers",
+     "size": 36,
+     "evidence": "regional/overlays/movie.json",
      "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
     }
    ],
@@ -929,8 +962,8 @@
       "baseline_observed_trailing_zero_bytes": 325,
       "target_observed_trailing_zero_bytes": 325
      },
-     "scope_status": "unmapped",
-     "unmapped_file_bytes": 21784
+     "scope_status": "partial_native_code_scope",
+     "unmapped_file_bytes": 21748
     },
     {
      "path": "BIN/MUSEUM.OVL",
@@ -1203,13 +1236,23 @@
      "target_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
      "load_address": "0x8014c7a8",
      "scope": "only_this_closed_188_byte_native_function_not_whole_INIT"
+    },
+    {
+     "bank": "MOVIE",
+     "name": "MovieSetDoubleDecodeBuffers",
+     "file_offset": 3112,
+     "address": "0x8013e938",
+     "size": 36,
+     "target_sha256": "e431e8fa0817b2d68b45f31e76c7b5d660b956656910075275d2e5a2fbb3212c",
+     "load_address": "0x8013dd10",
+     "scope": "only_this_closed_36_byte_MOVIE_function_not_whole_bank"
     }
    ],
    "qualified_data_scopes": [],
    "qualified_padding_scopes": [],
    "code_differences": {
-    "verified_identical_bytes": 444,
-    "verified_different_bytes": 0,
+    "verified_identical_bytes": 478,
+    "verified_different_bytes": 2,
     "remainder": "unmapped_not_a_whole_bank_code_comparison"
    },
    "data_differences": null,
@@ -1231,6 +1274,12 @@
      "name": "ObjectMakeMaximumBox",
      "size": 188,
      "evidence": "regional/overlays/evidence.json",
+     "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
+    },
+    {
+     "name": "MovieSetDoubleDecodeBuffers",
+     "size": 36,
+     "evidence": "regional/overlays/movie.json",
      "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
     }
    ],
@@ -1416,8 +1465,8 @@
       "baseline_observed_trailing_zero_bytes": 325,
       "target_observed_trailing_zero_bytes": 325
      },
-     "scope_status": "unmapped",
-     "unmapped_file_bytes": 21784
+     "scope_status": "partial_native_code_scope",
+     "unmapped_file_bytes": 21748
     },
     {
      "path": "BIN/MUSEUM.OVL",
@@ -1690,13 +1739,23 @@
      "target_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
      "load_address": "0x8014c8d8",
      "scope": "only_this_closed_188_byte_native_function_not_whole_INIT"
+    },
+    {
+     "bank": "MOVIE",
+     "name": "MovieSetDoubleDecodeBuffers",
+     "file_offset": 3112,
+     "address": "0x8013ea20",
+     "size": 36,
+     "target_sha256": "8a50dda99554d47a3f494a07ac8c322ed0457c850bae9f6e313818dfb2bb58a2",
+     "load_address": "0x8013ddf8",
+     "scope": "only_this_closed_36_byte_MOVIE_function_not_whole_bank"
     }
    ],
    "qualified_data_scopes": [],
    "qualified_padding_scopes": [],
    "code_differences": {
-    "verified_identical_bytes": 444,
-    "verified_different_bytes": 0,
+    "verified_identical_bytes": 478,
+    "verified_different_bytes": 2,
     "remainder": "unmapped_not_a_whole_bank_code_comparison"
    },
    "data_differences": null,
@@ -1718,6 +1777,12 @@
      "name": "ObjectMakeMaximumBox",
      "size": 188,
      "evidence": "regional/overlays/evidence.json",
+     "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
+    },
+    {
+     "name": "MovieSetDoubleDecodeBuffers",
+     "size": 36,
+     "evidence": "regional/overlays/movie.json",
      "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
     }
    ],
@@ -1903,8 +1968,8 @@
       "baseline_observed_trailing_zero_bytes": 325,
       "target_observed_trailing_zero_bytes": 325
      },
-     "scope_status": "unmapped",
-     "unmapped_file_bytes": 21784
+     "scope_status": "partial_native_code_scope",
+     "unmapped_file_bytes": 21748
     },
     {
      "path": "BIN/MUSEUM.OVL",
@@ -2177,13 +2242,23 @@
      "target_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
      "load_address": "0x8014cd70",
      "scope": "only_this_closed_188_byte_native_function_not_whole_INIT"
+    },
+    {
+     "bank": "MOVIE",
+     "name": "MovieSetDoubleDecodeBuffers",
+     "file_offset": 3112,
+     "address": "0x8013ef00",
+     "size": 36,
+     "target_sha256": "a067ddbf1e7b9174fb19a99aee19e437c77324664135f75b7d38fb7906c1a880",
+     "load_address": "0x8013e2d8",
+     "scope": "only_this_closed_36_byte_MOVIE_function_not_whole_bank"
     }
    ],
    "qualified_data_scopes": [],
    "qualified_padding_scopes": [],
    "code_differences": {
-    "verified_identical_bytes": 444,
-    "verified_different_bytes": 0,
+    "verified_identical_bytes": 478,
+    "verified_different_bytes": 2,
     "remainder": "unmapped_not_a_whole_bank_code_comparison"
    },
    "data_differences": null,
@@ -2205,6 +2280,12 @@
      "name": "ObjectMakeMaximumBox",
      "size": 188,
      "evidence": "regional/overlays/evidence.json",
+     "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
+    },
+    {
+     "name": "MovieSetDoubleDecodeBuffers",
+     "size": 36,
+     "evidence": "regional/overlays/movie.json",
      "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
     }
    ],
@@ -2390,8 +2471,8 @@
       "baseline_observed_trailing_zero_bytes": 325,
       "target_observed_trailing_zero_bytes": 325
      },
-     "scope_status": "unmapped",
-     "unmapped_file_bytes": 21784
+     "scope_status": "partial_native_code_scope",
+     "unmapped_file_bytes": 21748
     },
     {
      "path": "BIN/MUSEUM.OVL",
@@ -2664,13 +2745,23 @@
      "target_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
      "load_address": "0x8014cdc8",
      "scope": "only_this_closed_188_byte_native_function_not_whole_INIT"
+    },
+    {
+     "bank": "MOVIE",
+     "name": "MovieSetDoubleDecodeBuffers",
+     "file_offset": 3112,
+     "address": "0x8013ef58",
+     "size": 36,
+     "target_sha256": "7b69b6179479eb420855dc815fa75a93fac057adc8b397f954e1d1f8600d38de",
+     "load_address": "0x8013e330",
+     "scope": "only_this_closed_36_byte_MOVIE_function_not_whole_bank"
     }
    ],
    "qualified_data_scopes": [],
    "qualified_padding_scopes": [],
    "code_differences": {
-    "verified_identical_bytes": 444,
-    "verified_different_bytes": 0,
+    "verified_identical_bytes": 479,
+    "verified_different_bytes": 1,
     "remainder": "unmapped_not_a_whole_bank_code_comparison"
    },
    "data_differences": null,
@@ -2692,6 +2783,12 @@
      "name": "ObjectMakeMaximumBox",
      "size": 188,
      "evidence": "regional/overlays/evidence.json",
+     "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
+    },
+    {
+     "name": "MovieSetDoubleDecodeBuffers",
+     "size": 36,
+     "evidence": "regional/overlays/movie.json",
      "status": "native_and_guest_whole_C_exact_canonical_report_pending_publication"
     }
    ],
@@ -2877,8 +2974,8 @@
       "baseline_observed_trailing_zero_bytes": 325,
       "target_observed_trailing_zero_bytes": 325
      },
-     "scope_status": "unmapped",
-     "unmapped_file_bytes": 21784
+     "scope_status": "partial_native_code_scope",
+     "unmapped_file_bytes": 21748
     },
     {
      "path": "BIN/MUSEUM.OVL",
@@ -3212,17 +3309,96 @@
      "address": "0x8014f584"
     }
    ]
+  },
+  {
+   "bank": "MOVIE",
+   "name": "MovieSetDoubleDecodeBuffers",
+   "size": 36,
+   "sha256": "00becdf1078a6d47ed75315c0c2647a25a7c7ba706aed0559eae1f7587a0547b",
+   "us_reference_commit": "d479fdd27824f0bda5fdea85497fcdb5817bfdae",
+   "regional_instances": [
+    {
+     "build": "pal-e",
+     "address": "0x8013ede0"
+    }
+   ]
+  },
+  {
+   "bank": "MOVIE",
+   "name": "MovieSetDoubleDecodeBuffers",
+   "size": 36,
+   "sha256": "7b69b6179479eb420855dc815fa75a93fac057adc8b397f954e1d1f8600d38de",
+   "us_reference_commit": "d479fdd27824f0bda5fdea85497fcdb5817bfdae",
+   "regional_instances": [
+    {
+     "build": "pal-s",
+     "address": "0x8013ef58"
+    }
+   ]
+  },
+  {
+   "bank": "MOVIE",
+   "name": "MovieSetDoubleDecodeBuffers",
+   "size": 36,
+   "sha256": "8a50dda99554d47a3f494a07ac8c322ed0457c850bae9f6e313818dfb2bb58a2",
+   "us_reference_commit": "d479fdd27824f0bda5fdea85497fcdb5817bfdae",
+   "regional_instances": [
+    {
+     "build": "pal-g",
+     "address": "0x8013ea20"
+    }
+   ]
+  },
+  {
+   "bank": "MOVIE",
+   "name": "MovieSetDoubleDecodeBuffers",
+   "size": 36,
+   "sha256": "a067ddbf1e7b9174fb19a99aee19e437c77324664135f75b7d38fb7906c1a880",
+   "us_reference_commit": "d479fdd27824f0bda5fdea85497fcdb5817bfdae",
+   "regional_instances": [
+    {
+     "build": "pal-i",
+     "address": "0x8013ef00"
+    }
+   ]
+  },
+  {
+   "bank": "MOVIE",
+   "name": "MovieSetDoubleDecodeBuffers",
+   "size": 36,
+   "sha256": "b84a9a1bbaff3d334770c94ddb9035db7adf64b3119b755e96dc9fd2903cd8ab",
+   "us_reference_commit": "d479fdd27824f0bda5fdea85497fcdb5817bfdae",
+   "regional_instances": [
+    {
+     "build": "ntsc-j",
+     "address": "0x8013ea50"
+    }
+   ]
+  },
+  {
+   "bank": "MOVIE",
+   "name": "MovieSetDoubleDecodeBuffers",
+   "size": 36,
+   "sha256": "e431e8fa0817b2d68b45f31e76c7b5d660b956656910075275d2e5a2fbb3212c",
+   "us_reference_commit": "d479fdd27824f0bda5fdea85497fcdb5817bfdae",
+   "regional_instances": [
+    {
+     "build": "pal-f",
+     "address": "0x8013e938"
+    }
+   ]
   }
  ],
- "independently_exact_counterpart_bytes": 2664,
- "matched_code_bytes_added": 2664,
+ "independently_exact_counterpart_bytes": 2880,
+ "matched_code_bytes_added": 2880,
  "matched_data_bytes_added": 0,
  "unique_reconstructed_bytes_added": 0,
  "publication_status": "local_report_change_pending_sole_integrator",
  "limits": [
   "File identities and supplied release labels come from the existing authenticated extraction inventory; this is not a new disc-revision certification.",
   "A different whole-file hash does not identify a code, data, padding, relocation or behavior change; null differences mean unknown, not zero.",
-  "Only the explicitly listed closed INIT routines have independent native loader/load-address/entry/context and complete linked native/guest C proof per region. All other file bytes stay unmapped.",
+  "Only the explicitly listed closed INIT and MOVIE routines have independent native loader/load-address/entry/context and complete linked native/guest C proof per region. All other file bytes stay unmapped.",
+  "Verified equal/different code bytes compare authenticated corresponding complete roots, including genuine relocated RAM operands, not same-offset whole-bank guesses or changed algorithm claims.",
   "Byte-identical file aliases are not independent source reconstructions or proof of entries, load addresses, GP, globals, callees or ABI.",
   "The US scopes and published overlay C are references only; no US range, binding, compiler result or percentage transfers to another image.",
   "Per-release verification bytes reuse existing US C bodies, not new unique C; remote publication remains separate.",

@@ -241,6 +241,32 @@ INIT bank. Caller contexts are not additional code credit. Data/padding and
 all remaining file bytes stay unknown/unmapped. These are locally verified
 source-only handoff results until the sole integrator actually publishes them.
 No whole INIT partition or complete overlay code census is inferred.
+
+The MOVIE increment independently qualifies the already-published
+`MovieSetDoubleDecodeBuffers`36 body in all six releases. Each original
+`SysPlayMovie`644 caller and `SysLoadTextureCacheOverlay`132 cache-miss route
+is already complete exact core C. Executing the original cache/file loader
+with opaque provider hooks establishes the actual native filename and
+destination; genuine caller JALs, the closed preceding return and following
+sector16 entry bound the 36-byte root. Its sole decoded RAM word uses the
+unchanged published native/guest C, independently compiled without cache.
+Five original word-store/neighbor-preservation cases per release also pass.
+
+The canonical report now has four overlay units: **INIT444 plus MOVIE36,
+480 known Code bytes per release**, all matched. MOVIE adds **216 regional
+verification bytes and zero unique C**. Its real relocated word operand is
+tracked as aligned differing code bytes, not falsely called raw-identical
+code or a changed algorithm. No word declaration, Data/padding, physical
+allocation or whole-bank scope is inferred. The following
+`MovieSetStreamBufferNumSectors`16 address variants remain uncredited pending
+canonical shared-source changes and fresh proof. Publication remains the
+sole integrator's responsibility; these results do not change US acceptance.
+
+Reproduce the MOVIE originals and first complete native/guest artifacts with
+`python regional/overlays/prove_movie.py generate --us-pin d479fdd27824f0bda5fdea85497fcdb5817bfdae`;
+recheck original contexts with
+`python regional/overlays/prove_movie.py verify-originals`. Use the canonical
+regional report verifier for subsequent fresh complete C rebuilds.
 The three supplied US file sets form
 18 alias groups, not three independent reconstructions. Prototype file metadata
 remains in the original inventory.
@@ -377,11 +403,11 @@ Region-specific code is concentrated in a few areas:
 - Japan keeps a different SDK tail plus extra BIOS file-I/O thunks.
 - Overlays: all 18 retail overlays exist in every region and every Japanese/PAL
   whole-file fingerprint differs from US. The independently exact bounded
-  INIT counterparts are recorded above. Earlier approximate code-similarity,
+  INIT and MOVIE counterparts are recorded above. Earlier approximate code-similarity,
   Japanese MOVIE code-growth and INIT zero-fill observations are unqualified
   survey leads, not authenticated regional code/data/padding partitions or
   compiler proofs. The per-bank tracker leaves these classifications unknown
-  outside that bounded INIT scope until native loading/range evidence is reviewed.
+  outside those bounded native scopes until loading/range evidence is reviewed.
 
 Regional core denominators already include every region-only byte. Published
 US matches are reused in a region only after the same C is linked at that

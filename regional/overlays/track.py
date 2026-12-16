@@ -12,6 +12,7 @@ INVENTORY = 'config/regional_overlay_inventory.json'
 REGISTRY = 'regional/versions.json'
 OUTPUT = 'regional/overlays/tracking.json'
 EVIDENCE = 'regional/overlays/evidence.json'
+MOVIE = 'regional/overlays/movie.json'
 BASELINE = 'retail-1.0'
 HASH = re.compile(r'[0-9a-f]{64}\Z')
 FILE = re.compile(r'BIN/[A-Z][A-Z0-9_]*\.OVL\Z')
@@ -225,6 +226,98 @@ def additional_evidence(root, files, versions, evidence, original):
     return result
 
 
+def movie_evidence(root, files, versions):
+    proof = read_json(root / MOVIE)
+    baseline = proof['baseline']
+    unit = read_json(root / 'config/overlay_matching/SCUS_942.40_MAIN/MOVIE.json')
+    fn = next(f for f in unit['functions'] if f['name'] == 'MovieSetDoubleDecodeBuffers')
+    if (proof['schema_version'] != 1 or proof['compiler_cache_enabled'] is not False
+            or not re.fullmatch(r'[0-9a-f]{40}', proof['published_us_commit'])
+            or baseline['function'] != fn or fn['size'] != 36 or len(fn['global_symbols']) != 1
+            or fn.get('external_functions') or fn.get('forced_match') or fn.get('rodata')
+            or baseline['file_sha256'] != files[BASELINE]['BIN/MOVIE.OVL']['sha256']
+            or any(baseline[k] != unit[k] for k in ('header', 'header_sha256'))
+            or sha((root / baseline['header']).read_bytes()) != baseline['header_sha256']):
+        raise ValueError('MOVIE evidence differs from its bounded published source/context')
+    from overlay_matching import source_body
+    for kind, symbol, folder in [('native', fn['name'], 'src/overlays'), ('guest', fn['guest_name'], 'src/xport')]:
+        if sha(source_body(root, fn[kind + '_source'], symbol, folder).encode()) != fn[kind + '_body_sha256']:
+            raise ValueError('MOVIE source body changed')
+    registry = {v['build']: v for v in versions}
+    result = {}
+    original_loaders = {r['version']: r for r in read_json(root / EVIDENCE)['counterparts']}
+    for row in proof['counterparts']:
+        version = registry.get(row['build'])
+        if version is None or row['build'] in result:
+            raise ValueError('Duplicate or unknown MOVIE image')
+        if (row['version'] != version['version'] or row['executable_sha256'] != version['executable_sha256']
+                or row['core_sha256'] != version['text_sha256'] or row['startup_gp'] != version['global_pointer']
+                or row['name'] != fn['name'] or row['bank'] != 'MOVIE' or row['size'] != 36
+                or row['file_sha256'] != files[row['build']]['BIN/MOVIE.OVL']['sha256']
+                or row['file_size'] != files[row['build']]['BIN/MOVIE.OVL']['size']
+                or not HASH.fullmatch(row['target_sha256']) or row['normalized_sha256'] != baseline['normalized_sha256']
+                or type(row['file_offset']) is not int or row['file_offset'] % 4
+                or not 8 <= row['file_offset'] < row['file_offset'] + 52 <= row['file_size']
+                or int(row['address'], 16) != int(row['load_address'], 16) + row['file_offset']
+                or not 0x80010000 <= int(row['load_address'], 16)
+                < int(row['load_address'], 16) + row['file_size'] <= 0x80200000
+                or row['original_effect_cases'] != 5 or row['progress_credit'] != 0
+                or not HASH.fullmatch(row['preceding_return_sha256'])
+                or any(type(row[k]) is not int or not 0 <= row[k] <= 36
+                       for k in ('aligned_equal_code_bytes', 'aligned_different_code_bytes'))
+                or row['aligned_equal_code_bytes'] + row['aligned_different_code_bytes'] != 36):
+            raise ValueError('MOVIE scope lost its independent image/entry/closed boundary')
+        ledger = read_json(root / 'regional/functions' / (row['version'] + '.json'))
+        functions = {f['name']: f for f in ledger['functions']}
+        globals = {f['name']: f for f in ledger['global_symbols']}
+        if (row['address'] != globals[fn['name']]['address']
+                or row['load_address'] != globals['SfOverlayLoadBase']['address']
+                or row['filename_address'] != globals['SfData_80010050']['address']):
+            raise ValueError('MOVIE native route does not use its existing exact core bindings')
+        for key, name in [('caller', 'SysPlayMovie'), ('cache_loader', 'SysLoadTextureCacheOverlay')]:
+            context, core = row[key], functions[name]
+            if (context['name'] != name or context['address'] != core['address']
+                    or context['size'] != core['size'] or context['sha256'] != core['target_sha256']):
+                raise ValueError('MOVIE route lacks its complete published-C caller context')
+        call = int(row['caller']['genuine_jal'], 16)
+        if not int(row['caller']['address'], 16) <= call < int(row['caller']['address'], 16) + row['caller']['size'] or call % 4:
+            raise ValueError('MOVIE native caller transfer lies outside its complete C context')
+        loader = original_loaders[row['version']]['loader_reference']
+        if (row['cache_loader']['original_effect_cases'] != 1 or row['original_loader']['original_effect_cases'] != 2
+                or any(row['original_loader'][k] != loader[k] for k in ('address', 'size', 'sha256'))):
+            raise ValueError('MOVIE native destination/loader effects are missing')
+        following = row['following_context']
+        if (following['name'] != 'MovieSetStreamBufferNumSectors' or following['size'] != 16
+                or following['address'] != globals[following['name']]['address']
+                or int(following['address'], 16) != int(row['address'], 16) + 36
+                or not HASH.fullmatch(following['sha256'])
+                or int(following['genuine_jal'], 16) % 4
+                or not int(row['caller']['address'], 16) <= int(following['genuine_jal'], 16)
+                < int(row['caller']['address'], 16) + row['caller']['size']):
+            raise ValueError('MOVIE exclusive next entry/context is unproven')
+        word = row['global_symbols']
+        if (len(word) != 1 or {k: v for k, v in word[0].items() if k != 'address'}
+                != {k: v for k, v in fn['global_symbols'][0].items() if k != 'address'}
+                or word[0]['size'] != 4 or int(word[0]['address'], 16) % 4
+                or not 0x80010000 <= int(word[0]['address'], 16) <= 0x801ffffc):
+            raise ValueError('MOVIE binding is not its decoded minimum RAM word view')
+        if set(row['compiled']) != {'native', 'guest'}:
+            raise ValueError('MOVIE lacks both complete C variants')
+        for kind, compiled in row['compiled'].items():
+            if (compiled['exact'] is not True or compiled['compiled_size'] != 36
+                    or compiled['compiled_sha256'] != row['target_sha256']
+                    or compiled['body_sha256'] != fn[kind + '_body_sha256']
+                    or compiled['header_sha256'] != baseline['header_sha256']
+                    or compiled['profile']['compiler'] != fn['compiler']
+                    or compiled['source'] != fn[kind + '_source']
+                    or compiled['symbol'] != (fn['name'] if kind == 'native' else fn['guest_name'])):
+                raise ValueError('MOVIE complete canonical native/guest C proof differs')
+        result[row['build']] = row
+    if set(result) != set(registry):
+        raise ValueError('MOVIE proof omits a regional image')
+    return proof, result
+
+
 def tracking(root=ROOT):
     root = Path(root)
     inventory = read_json(root / INVENTORY)
@@ -235,6 +328,9 @@ def tracking(root=ROOT):
         raise ValueError('Duplicate regional build')
     baseline = files[BASELINE]
     evidence, observations, scopes = load_evidence(root, files, regions)
+    movie, movie_scopes = movie_evidence(root, files, regions)
+    for build, proof in movie_scopes.items():
+        scopes[build].append(proof)
     rows = []
     for version in regions:
         name = version['build']
@@ -244,7 +340,7 @@ def tracking(root=ROOT):
         for path, row in sorted(files[name].items()):
             original = baseline[path]
             identical = (row['size'], row['sha256']) == (original['size'], original['sha256'])
-            scoped = sum(p['size'] for p in scopes[name]) if path == 'BIN/INIT.OVL' else 0
+            scoped = sum(p['size'] for p in scopes[name] if path == 'BIN/' + p['bank'] + '.OVL')
             counterparts.append(dict(
                 path=path, size=row['size'], sha256=row['sha256'],
                 relation_to_us='identical_file' if identical else 'changed_file',
@@ -264,16 +360,17 @@ def tracking(root=ROOT):
             qualified_code_scopes=[{k: proof[k] for k in ('bank', 'name', 'file_offset', 'address', 'size',
                                                          'target_sha256', 'load_address', 'scope')} for proof in proofs],
             qualified_data_scopes=[], qualified_padding_scopes=[],
-            code_differences=dict(verified_identical_bytes=code_size, verified_different_bytes=0,
+            code_differences=dict(verified_identical_bytes=sum(p.get('aligned_equal_code_bytes', p['size']) for p in proofs),
+                                  verified_different_bytes=sum(p.get('aligned_different_code_bytes', 0) for p in proofs),
                                   remainder='unmapped_not_a_whole_bank_code_comparison'),
             data_differences=None, padding_differences=None,
-            exact_c_counterparts=[dict(name=proof['name'], size=proof['size'], evidence=EVIDENCE,
+            exact_c_counterparts=[dict(name=proof['name'], size=proof['size'], evidence=MOVIE if proof['bank'] == 'MOVIE' else EVIDENCE,
                                        status='native_and_guest_whole_C_exact_canonical_report_pending_publication') for proof in proofs],
             files=counterparts))
     return dict(
         schema_version=1,
-        status='whole_file_differences_and_bounded_INIT_scopes_tracked_for_canonical_reports',
-        inputs={path: sha((root / path).read_bytes()) for path in (INVENTORY, REGISTRY, EVIDENCE)},
+        status='whole_file_differences_and_bounded_native_scopes_tracked_for_canonical_reports',
+        inputs={path: sha((root / path).read_bytes()) for path in (INVENTORY, REGISTRY, EVIDENCE, MOVIE)},
         baseline=BASELINE,
         us_file_alias_groups=[
             dict(path=path, size=row['size'], sha256=row['sha256'],
@@ -287,15 +384,21 @@ def tracking(root=ROOT):
             else evidence['additional_published_us_commit'],
             regional_instances=[dict(build=r['build'], address=next(p['address'] for p in scopes[r['build']]
                                                                     if p['name'] == fn['name'])) for r in rows])
-            for fn in [evidence['baseline']['function']] + evidence.get('additional_functions', [])],
-        independently_exact_counterpart_bytes=sum(r['code_differences']['verified_identical_bytes'] for r in rows),
-        matched_code_bytes_added=sum(r['code_differences']['verified_identical_bytes'] for r in rows),
+            for fn in [evidence['baseline']['function']] + evidence.get('additional_functions', [])]
+            + [dict(bank='MOVIE', name=movie['baseline']['function']['name'], size=36, sha256=fingerprint,
+                    us_reference_commit=movie['published_us_commit'],
+                    regional_instances=[dict(build=r['build'], address=r['address'])
+                                        for r in movie_scopes.values() if r['target_sha256'] == fingerprint])
+               for fingerprint in sorted({r['target_sha256'] for r in movie_scopes.values()})],
+        independently_exact_counterpart_bytes=sum(p['size'] for proofs in scopes.values() for p in proofs),
+        matched_code_bytes_added=sum(p['size'] for proofs in scopes.values() for p in proofs),
         matched_data_bytes_added=0, unique_reconstructed_bytes_added=0,
         publication_status='local_report_change_pending_sole_integrator',
         limits=[
             'File identities and supplied release labels come from the existing authenticated extraction inventory; this is not a new disc-revision certification.',
             'A different whole-file hash does not identify a code, data, padding, relocation or behavior change; null differences mean unknown, not zero.',
-            'Only the explicitly listed closed INIT routines have independent native loader/load-address/entry/context and complete linked native/guest C proof per region. All other file bytes stay unmapped.',
+            'Only the explicitly listed closed INIT and MOVIE routines have independent native loader/load-address/entry/context and complete linked native/guest C proof per region. All other file bytes stay unmapped.',
+            'Verified equal/different code bytes compare authenticated corresponding complete roots, including genuine relocated RAM operands, not same-offset whole-bank guesses or changed algorithm claims.',
             'Byte-identical file aliases are not independent source reconstructions or proof of entries, load addresses, GP, globals, callees or ABI.',
             'The US scopes and published overlay C are references only; no US range, binding, compiler result or percentage transfers to another image.',
             'Per-release verification bytes reuse existing US C bodies, not new unique C; remote publication remains separate.',
