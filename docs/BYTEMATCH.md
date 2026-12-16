@@ -1020,8 +1020,8 @@ CHOPPER passes a pointer loaded at runtime, not a fixed record address.
 
 `MenuPushMenu` shifts ten two-byte entries. Only the destinations count
 as stack storage: the last read reaches the word reset by `MenuResetState`.
-In SUBWAY3 the flashlight initializer clears the train index before the
-object scan. `Subway3BuildTrain` starts at car zero, so the first ID,
+In SUBWAY and SUBWAY3 the flashlight initializer clears the train index
+before the object scan. Both train builders start at car zero, so the first ID,
 first three position coordinates and first count have fixed addresses.
 The five-car stride does not establish either array's capacity or justify
 claiming the fourth word of the position.
@@ -1036,6 +1036,11 @@ the last in the return delay slot.
 three coordinates at offsets 0, 4 and 8. Only those 12 bytes at
 `0x8014B8C8` are required for the base relocation, not the padding or
 the full ring.
+
+The controller reader and status accessor both check for ports below
+eight and use a 60-byte stride. Only the individual status bytes are
+needed for their base label. `SaveBuildMemoryCardBlock` writes eight
+successive bytes at `0x801217C3`; the loop does not cover `0x801217CB`.
 
 `GameCameraScrimInit` builds thirteen eight-byte rectangles in resident
 storage. `NPCInitTerrainGenerator` uses the same GP-relative halfword

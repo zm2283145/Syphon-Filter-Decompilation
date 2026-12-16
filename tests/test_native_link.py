@@ -387,6 +387,23 @@ def test_menu_reset_excludes_the_separate_title_id():
         next(joint.menu_storage(targets))
 
 
+def test_controller_status_does_not_own_the_gap_to_the_next_port():
+    read, status = bytearray(0x50), bytearray(0x50)
+    struct.pack_into('<3I', read, 4, 0x2ca20008, 0x14400009, 0xafbf0010)
+    struct.pack_into('<3I', status, 4, 0x2c820008, 0x14400009, 0xafbf0010)
+    struct.pack_into('<7I', read, 0x30, 0x00051100, 0x00451023, 0x00021080,
+                     0x3c038012, 0x24632478, 0x00431021, 0xac820000)
+    struct.pack_into('<8I', status, 0x30, 0x00041100, 0x00441023, 0x00021080,
+                     0x3c018012, 0x00220821, 0x90232478, 0x00001021, 0xa0a30000)
+    targets = {('MAIN', 'EGSDeviceControllerRead'): read, ('MAIN', 'EGSDeviceControllerGetStatus'): status}
+    fields = list(joint.controller_storage(targets))
+    assert len(fields) == 8 and fields[-1][:2] == (0x8012261c, 1)
+    assert sum(size for _, size, _ in fields) == 8
+    read[4] = 7
+    with pytest.raises(ValueError, match='EGSDeviceControllerRead'):
+        list(joint.controller_storage(targets))
+
+
 def test_free_list_terminator_must_be_in_the_last_initialized_node():
     init = bytearray(0x94)
     struct.pack_into('<11I', init, 4, 0x00001821, 0x3c028012, 0x24422a94, 0x2445ffe8, 0x00402021,

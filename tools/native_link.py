@@ -576,21 +576,32 @@ def flashlight_storage(targets):
         yield addr, 32, (bank, name, call, symbol)
 
 
-def subway3_train_storage(targets):
+def train_storage(targets):
     # The reset precedes the train scan. Only the first iteration is statically
     # located; the five-car stride is not proof of the number of cars or trains.
-    bank = 'SUBWAY3'
-    check_storage_words(targets, bank, 'iSubway3Init', 0x48, 0x0c051a52, 0xa1020000, 0x00002021,
+    check_storage_words(targets, 'SUBWAY3', 'iSubway3Init', 0x48, 0x0c051a52, 0xa1020000, 0x00002021,
                         0x3c038015, 0x24638cd0, 0x90620000, 0x24050018, 0x34420010,
                         0x304200df, 0x0c01af84, 0xa0620000)
-    check_storage_words(targets, bank, 'Subway3FlashlightInit', 0x58, 0x3c048015, 0x24848cd0,
+    check_storage_words(targets, 'SUBWAY3', 'Subway3FlashlightInit', 0x58, 0x3c048015, 0x24848cd0,
                         0x90830000, 0x24020028, 0x3c018015, 0xac228c3c, 0x3c018015,
                         0xac348cac, 0x3c018015, 0xac358cb0, 0x306300ec, 0xa0830000)
-    check_storage_words(targets, bank, 'iSubway3Init', 0x1e0, 0x2402ffff, 0x14620005,
+    check_storage_words(targets, 'SUBWAY3', 'iSubway3Init', 0x1e0, 0x2402ffff, 0x14620005,
                         0x240501ae, 0x0c051a7e, 0x2631004c)
-    name = 'Subway3BuildTrain'
-    check_storage_words(targets, bank, name, 8, 0x00005021, 0x3c028015, 0x24428cd0, 0x00404821,
-                        0x3c0f8015, 0x25ef8cb4, 0x3c0c8015, 0x258c8b84, 0x91220000, 0x240e0007,
+    check_storage_words(targets, 'SUBWAY', 'iSubwayInit', 0xe4, 0x0c051b3c, 0xafa20010)
+    check_storage_words(targets, 'SUBWAY', 'SubwayFlashlightSetup', 0x58, 0x3c048015, 0x24849b00,
+                        0x90830000, 0x24020028, 0x3c018015, 0xac229a6c, 0x3c018015,
+                        0xac349adc, 0x3c018015, 0xac359ae0, 0x306300ec, 0xa0830000)
+    check_storage_words(targets, 'SUBWAY', 'iSubwayInit', 0x420, 0x2402ffff, 0x14620005,
+                        0x2402001d, 0x0c051b68, 0x2631004c)
+    yield from first_train_fields(targets, 'SUBWAY3', 'Subway3BuildTrain', 0x8cd0, 0x8cb4, 0x8b84,
+                                  0x8ccc, 'sf_subway3_car_ids', 'sf_subway3_car_pos', 'sf_subway3_car_counts')
+    yield from first_train_fields(targets, 'SUBWAY', 'SubwayBuildTrain', 0x9b00, 0x9ae4, 0x99b4,
+                                  0x9afc, 'sf_subway_group_ids', 'sf_subway_group_pos', 'sf_subway_group_count')
+
+
+def first_train_fields(targets, bank, name, flags, ids, pos, count, id_label, pos_label, count_label):
+    check_storage_words(targets, bank, name, 8, 0x00005021, 0x3c028015, 0x24420000 | flags, 0x00404821,
+                        0x3c0f8015, 0x25ef0000 | ids, 0x3c0c8015, 0x258c0000 | pos, 0x91220000, 0x240e0007,
                         0x304200f3, 0xa1220000)
     check_storage_words(targets, bank, name, 0x60, 0x91230000, 0x95040002, 0x30630003,
                         0x00031080, 0x00431021, 0x00021040, 0x004f1021, 0x000a1840, 0x00621821,
@@ -602,12 +613,13 @@ def subway3_train_storage(targets):
                         0x00031080, 0x00431021, 0x8d030008, 0x00021100, 0x8c63000c, 0x00441021,
                         0x8c63001c, 0x004c1021, 0xac430008)
     check_storage_words(targets, bank, name, 0x200, 0x316200ff, 0x1440ff96, 0x254a0001,
-                        0x3c048015, 0x24848cd0, 0x90820000, 0, 0x30420003, 0x3c018015,
-                        0x00220821, 0xa02a8ccc, 0x90830000, 0, 0x30620003, 0x24420001,
+                        0x3c048015, 0x24840000 | flags, 0x90820000, 0, 0x30420003, 0x3c018015,
+                        0x00220821, 0xa02a0000 | count, 0x90830000, 0, 0x30620003, 0x24420001,
                         0x30420003, 0x306300fc, 0x00621825, 0xa0830000)
-    yield 0x80148cb4, 2, (bank, name, 0x84, 'sf_subway3_car_ids_80148CB4')
-    yield 0x80148b84, 12, (bank, name, 0xb4, 'sf_subway3_car_pos_80148B84')
-    yield 0x80148ccc, 1, (bank, name, 0x228, 'sf_subway3_car_counts_80148CCC')
+    for low, size, site, label in ((ids, 2, 0x84, id_label), (pos, 12, 0xb4, pos_label),
+                                   (count, 1, 0x228, count_label)):
+        addr = 0x80140000 | low
+        yield addr, size, (bank, name, site, f'{label}_{addr:08X}')
 
 
 def park2_normal_storage(targets):
@@ -624,7 +636,7 @@ def park2_normal_storage(targets):
 
 
 def overlay_storage(targets, bounds):
-    for evidence in (overlay_target_storage, menu_storage, subway3_train_storage, flashlight_storage,
+    for evidence in (overlay_target_storage, menu_storage, train_storage, flashlight_storage,
                      park2_normal_storage):
         for addr, size, proof in evidence(targets):
             bank = proof[0]
@@ -888,6 +900,26 @@ def polygon_storage(targets):
     yield 0x80130d38, 13 * 32, ('MAIN', name, 0x34, 'mPMI')
 
 
+def controller_storage(targets):
+    name = 'EGSDeviceControllerGetStatus'
+    check_storage_words(targets, 'MAIN', name, 4, 0x2c820008, 0x14400009, 0xafbf0010)
+    check_storage_words(targets, 'MAIN', name, 0x30, 0x00041100, 0x00441023, 0x00021080,
+                        0x3c018012, 0x00220821, 0x90232478, 0x00001021, 0xa0a30000)
+    check_storage_words(targets, 'MAIN', 'EGSDeviceControllerRead', 4, 0x2ca20008, 0x14400009, 0xafbf0010)
+    check_storage_words(targets, 'MAIN', 'EGSDeviceControllerRead', 0x30, 0x00051100, 0x00451023,
+                        0x00021080, 0x3c038012, 0x24632478, 0x00431021, 0xac820000)
+    for port in range(8):
+        yield 0x80122478 + port * 60, 1, ('MAIN', name, 0x44, 'gControllerInfo')
+
+
+def save_header_storage(targets):
+    name = 'SaveBuildMemoryCardBlock'
+    check_storage_words(targets, 'MAIN', name, 0x14, 0x00003021, 0x3c038011, 0x2463baf4,
+                        0xafbf001c, 0xafb20018, 0x8c620000, 0x3c018012, 0x00260821, 0xa02217c3,
+                        0x24c60001, 0x28c20008, 0x1440fff9, 0x24630004)
+    yield 0x801217c3, 8, ('MAIN', name, 0x34, 'SfSaveBlockView')
+
+
 def message_storage(targets):
     """Only the longest witnessed %s%s result, not the gap to the next array."""
     name = 'UseMsgGetItemText'
@@ -1110,7 +1142,7 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
                      polygon_storage, file_animation_storage, indexed_fields, hip_motion_storage,
                      collision_box_storage, fake_face_storage, collision_parameters, stream_request_storage,
                      los_hit_storage, list_storage, target_storage, scrim_rectangles, interface_storage,
-                     strip_storage):
+                     strip_storage, controller_storage, save_header_storage):
         for addr, size, proof in evidence(targets):
             spans[addr, size] = proof
     sdk_bindings = {}
