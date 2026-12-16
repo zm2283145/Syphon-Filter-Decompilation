@@ -127,6 +127,38 @@ report passes. All previous matched artifacts, core/overlay units, denominators
 and alias remain unchanged; only the exact old zero-credit spans are split.
 No exception, caller, provider, allocation or unmapped-code credit is inferred.
 
+The camera follow-up is rebuilt on published post-chain commit
+`26554f80cb43ae738c0fe49dd898527504516953`. It adds the existing
+`sub_8001D9A4` 2,416-byte routine in each release: **six counterparts/14,496
+regional verification bytes, zero unique C or Data**. Complete exact C
+neighbors, the actual `GameCameraSnapToTargets` named call, closed original
+roots and two fresh whole-C links independently establish each entry and end.
+All eighteen field loads have named HI16/LO16, original effective-address
+and pinned 32-bit layout witnesses for the authored control view's
+`unknown_04` +4 and `unknown_5c` +92 fields.
+
+Four provisional interior starts at `0x8001EAFC` are retired only because
+their sole apparent MAIN call sites lie inside the existing hash-authenticated
+PCHAN.HOG data, not code. The rejected entries and all producer locations
+remain in each affected inventory. The strict function-span guard is unchanged;
+this adds no Data credit and changes no denominator.
+
+The original channel 8 overflow and declared `register_hint` are preserved.
+Twelve actual regional type words are zero. The two direct MAIN initializer
+paths pass their individually decoded mode pointers through `CameraInit`
+into `CameraSetMode`, which copies mode+240 to camera+3028 on successful
+initialization. This is not a global unreachability guarantee: indirect calls,
+later writers and allocation capacity are not proved. `GameCameraInit` is
+original context only, including its two BREAK sites, not new C credit.
+
+The already-credited `GameCameraSnapToTargets` has genuinely rebuilt proofs
+for its current local callee return declaration; its old 60573aa4 hashes remain
+explicitly historical rather than being relabelled. Those six refreshes add
+no functions or bytes. The uncredited `GameCameraUpdateCallback`,
+`NPCLosCheck` scratchpad/CHOPPER requirements and all six music exception-path
+cases remain outside this increment. Source-only regional handoffs are not
+published gains until incorporated by the sole SF1 integrator.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original

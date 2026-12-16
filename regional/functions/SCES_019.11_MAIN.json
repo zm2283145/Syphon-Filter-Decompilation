@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.11_MAIN",
  "executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
- "verified_us_commit": "60573aa477ebdad4cda371e8539e40c91b1f8a4a",
+ "verified_us_commit": "26554f80cb43ae738c0fe49dd898527504516953",
  "functions": [
   {
    "name": "ReverbOn",
@@ -16418,8 +16418,8 @@
     "--dont-force-G0"
    ],
    "counterpart_proof": {
-    "manifest": "regional/proofs/SCES_019.11_MAIN/round2-004.json",
-    "sha256": "ed7cf2d3800e4863cf2084265db63775c066d7906bf5b6888809e18085237ae0"
+    "manifest": "regional/proofs/SCES_019.11_MAIN/round23-000.json",
+    "sha256": "ef54006a1a218a1237403f521b0a0b0804b372453f414ab937f9aabc13e4363f"
    }
   },
   {
@@ -24632,6 +24632,26 @@
     "manifest": "regional/proofs/SCES_019.11_MAIN/round21-000.json",
     "sha256": "9399eab8ff68c415fe686b5fd0ac7a87ccb2db971ab77bf78164f127850d9ba2"
    }
+  },
+  {
+   "name": "sub_8001D9A4",
+   "address": "0x8001e1d0",
+   "size": 2416,
+   "us_address": "0x8001D9A4",
+   "source_path": "src/main/gamecam.c",
+   "target_sha256": "b54b8de18a4131dbfef7f51c6bb07c73a4b49a6d323b38403bcdeaf18572bf1e",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.11_MAIN/round23-000.json",
+    "sha256": "d35f872ca0f97f0ff28a552820b8494dd336a5cf36b92d6c1374ab97a0a0328e"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "forced_match": [
+    "register_hint"
+   ]
   }
  ],
  "external_functions": [
@@ -26046,10 +26066,6 @@
   {
    "name": "CollisionGobjPlaneContactTest",
    "address": "0x8006efb0"
-  },
-  {
-   "name": "sub_8001D9A4",
-   "address": "0x8001e1d0"
   },
   {
    "name": "GameCameraClampCollision",
@@ -31504,8 +31520,8 @@
    "access_width": 4
   }
  ],
- "verified_functions": 1406,
- "verified_bytes": 468456,
+ "verified_functions": 1407,
+ "verified_bytes": 470872,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -31518,8 +31534,8 @@
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
    "round": "round2",
-   "functions": 438,
-   "regional_verification_bytes": 171796,
+   "functions": 437,
+   "regional_verification_bytes": 170424,
    "unique_C_bytes": 0,
    "first_compiler_receipt_sha256": "939d3e21e624b170d4096bcc8de07b6603592f38d84677b9ea10778e9ea41e27",
    "proof_manifests": [
@@ -31541,7 +31557,15 @@
     },
     {
      "path": "regional/proofs/SCES_019.11_MAIN/round2-004.json",
-     "sha256": "8123401785849f3ac18713aa8e99b464314d51a49e9b24784aff084082265952"
+     "sha256": "f8a6511aafb078ca9e9d4513aa0449f5813de4b9f118f6330281e2fa46e1de9c"
+    }
+   ],
+   "proofs_requalified_in_later_rounds": [
+    {
+     "name": "GameCameraSnapToTargets",
+     "size": 1372,
+     "round": "round23",
+     "published_us_pin": "26554f80cb43ae738c0fe49dd898527504516953"
     }
    ]
   },
@@ -31802,6 +31826,23 @@
     {
      "path": "regional/proofs/SCES_019.11_MAIN/round21-000.json",
      "sha256": "3036f11e94229780c8e84e2b003ae0c824534c6fdb743411bc3c361073fa1254"
+    }
+   ]
+  },
+  {
+   "round": "round23",
+   "published_us_pin": "26554f80cb43ae738c0fe49dd898527504516953",
+   "functions": 2,
+   "regional_verification_bytes": 3788,
+   "new_functions": 1,
+   "new_verification_bytes": 2416,
+   "refreshed_functions": 1,
+   "refreshed_bytes": 1372,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.11_MAIN/round23-000.json",
+     "sha256": "92bb54632984a5ebb4d9be2fc8dfbea321f41501ba3e87e343a22759fa981ed2"
     }
    ]
   }

@@ -1317,16 +1317,10 @@
   },
   {
    "address": "0x8001E1D0",
-   "name": "sub_8001E1D0",
+   "name": "sub_8001D9A4",
    "evidence": [
-    "direct_JAL_destination_candidate"
-   ]
-  },
-  {
-   "address": "0x8001EAFC",
-   "name": "sub_8001EAFC",
-   "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "named_complete_C_incoming_edge_and_two_sided_bracket_closed2416_original_then_two_current_whole_C_builds"
    ]
   },
   {
@@ -16083,6 +16077,32 @@
     "0x8009D414",
     "0x800A9408"
    ]
+  }
+ ],
+ "rejected_provisional_entries": [
+  {
+   "entry": {
+    "address": "0x8001EAFC",
+    "name": "sub_8001EAFC",
+    "evidence": [
+     "direct_JAL_destination_candidate"
+    ]
+   },
+   "reason": "All alleged direct MAIN JAL producers are data inside an existing hash-authenticated embedded asset.",
+   "all_aligned_MAIN_producers": [
+    {
+     "address": "0x800be4c0",
+     "embedded_asset": "PCHAN.HOG (embedded copy)",
+     "asset_sha256": "e98a5798d9b798bf368ded5bd24dfd2b51026201362c07e3e51cfb93fc43f8e8",
+     "asset_address": "0x80098930",
+     "asset_offset": 154512
+    }
+   ],
+   "independently_closed_camera_root": "0x8001e1d0",
+   "independently_closed_camera_size": 2416,
+   "camera_original_sha256": "b54b8de18a4131dbfef7f51c6bb07c73a4b49a6d323b38403bcdeaf18572bf1e",
+   "changed_denominator": false,
+   "Data_credit": 0
   }
  ]
 }
