@@ -1068,6 +1068,10 @@ storing each four-byte tick. `EGSDisplayInit` initializes two gamma
 ordering tables at 20-byte intervals. It writes the first two words
 of each table and `GsClearOt` writes the remaining three.
 
+`EGSFileOpenFog` copies 100 words into `fogHeader` at `0x80135BE8`.
+The linked `EGSMiscMemcpy` loop writes 25 groups of four words, so
+the header occupies 400 bytes, not the full 2,048-byte input sector.
+
 `GameCameraShakeStart` uses the caller's non-null slot or searches a
 resident pool with a 68-byte stride. It reads a word at offset 64.
 SUBWAY and SUBWAY3 each supply one fixed slot, and CAVE supplies two

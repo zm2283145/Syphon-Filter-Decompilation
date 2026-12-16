@@ -776,7 +776,7 @@ def stream_request_storage(targets):
 
 
 def file_animation_storage(targets):
-    """Pair backward initialization stores with forward slot walks."""
+    """Bound file and animation storage from copies and slot walks."""
     for name, symbol, base, stride in [('FindFreeFile', 'gFileArray', 0x80125260, 20),
                                        ('FindFreeCallback', 'gCallbackArray', 0x801341e0, 16)]:
         hi, lo = base >> 16, base & 0xffff
@@ -788,6 +788,15 @@ def file_animation_storage(targets):
         check_storage_words(targets, 'MAIN', name, 0x68, 0x24840000 + stride, 0x24a50001,
                             0x28a20005, 0x1440fff6, 0x24630000 + stride)
         yield base, 5 * stride, ('MAIN', name, 0x2c, symbol)
+
+    # The count is in words. Exactly 25 whole groups bypass the remainder loop.
+    check_storage_words(targets, 'MAIN', 'EGSFileOpenFog', 0x64, 0x3c108013, 0x26105be8,
+                        0x02002021, 0x27a50010, 0x0c031b92, 0x24060064)
+    check_storage_words(targets, 'MAIN', 'EGSMiscMemcpy', 0, 0x20c6fffc, 0x04c0000e, 0,
+                        0x8ca90000, 0x8caa0004, 0x8cab0008, 0x8cac000c, 0xac890000, 0xac8a0004,
+                        0xac8b0008, 0xac8c000c, 0x24840010, 0x14c0fff3, 0x24a50010, 0x03e00008,
+                        0x00001021)
+    yield 0x80135be8, 100 * 4, ('MAIN', 'EGSFileOpenFog', 0x74, 'fogHeader')
 
     name = 'EGSHAnimationInit'
     check_storage_words(targets, 'MAIN', name, 0, 0x240208bc, 0x3c018013, 0x00220821, 0xac20ae50,
