@@ -99,6 +99,33 @@ def test_linker_sizes_are_function_local_and_derived_from_ram_labels():
         linker_script(config, 0x80010100)
 
 
+
+def test_overlay_call_binding_is_caller_local_and_needs_declared_jal_sites():
+    from matching import check_overlay_call_sites
+    config = copy.deepcopy(read_config(ROOT / 'config/ps1_matching.json'))
+    caller = dict(name='FixtureCaller', address='0x80020100', size=16, target_sha256='0' * 64,
+                  overlay_calls=[dict(name='ChopperTargeting', bank='CHOPPER', call_sites=['0x80020104'])])
+    config['functions'] = [caller, dict(name='FixtureOther', address='0x80020200', size=4)]
+    config['external_functions'] = []
+    assert 'PROVIDE(ChopperTargeting = 0x80149AC0);' in linker_script(config, 0x80020100)
+    assert 'ChopperTargeting' not in linker_script(config, 0x80020200)
+    jal = (0x0C000000 | (0x80149AC0 >> 2) & 0x03FFFFFF).to_bytes(4, 'little')
+    check_overlay_call_sites(config, caller, bytes(4) + jal + bytes(8))
+    for code in [bytes(16), bytes(4) + jal + jal + bytes(4), jal + bytes(12)]:
+        with pytest.raises(ValueError, match='declared call sites'):
+            check_overlay_call_sites(config, caller, code)
+    good = caller['overlay_calls'][0]
+    for bad, reason in [(dict(bank='MENU'), 'reviewed overlay entry'), (dict(name='NoSuchEntry'), 'reviewed overlay entry'),
+                        (dict(call_sites=[]), 'reviewed overlay entry'), (dict(call_sites=['0x80020110']), 'outside the calling'),
+                        (dict(call_sites=['0x80020106']), 'outside the calling'), (dict(extra=1), 'Invalid overlay call')]:
+        caller['overlay_calls'] = [dict(good, **bad)]
+        with pytest.raises(ValueError, match=reason):
+            linker_script(config, 0x80020100)
+    caller['overlay_calls'] = [good]
+    config['external_functions'] = [dict(name='ChopperTargeting', address='0x80020300')]
+    with pytest.raises(ValueError, match='conflicts'):
+        linker_script(config, 0x80020100)
+
 def test_explicit_narrow_global_views_remain_separate_and_do_not_mutate_config():
     config = dict(text_start='0x80010000', text_end_exclusive='0x80020000',
                   functions=[dict(name='Caller', address='0x80010100')],

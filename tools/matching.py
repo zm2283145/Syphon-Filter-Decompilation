@@ -223,6 +223,11 @@ def linker_script(config, address):
             bindings[name] = bindings[limit] - bindings[first]
             assignments += f'\nPROVIDE({name} = {limit} - {first});'
     slots = rodata_slots(function)
+    for name, target, _ in overlay_call_bindings(config, function):
+        if name in bindings or name == '_gp':
+            raise ValueError('Overlay call binding conflicts with an original binding')
+        bindings[name] = target
+        assignments += f'\nPROVIDE({name} = 0x{target:08X});'
     section = ''
     for rodata in slots:
         target, size = int(rodata['address'], 16), rodata['size']
@@ -242,6 +247,63 @@ def linker_script(config, address):
 
 
 RODATA_SLOT_SECTION = '.rodata.sfslot'
+
+
+def overlay_call_bindings(config, function, root=None):
+    """Calls from one MAIN C row into a reviewed overlay entry: [(name, target, call_sites)].
+
+    The binding is emitted only in this row's own linker script, so no other unit can
+    link against it. The entry must be an overlay matching row of the named bank (its
+    address and retail fingerprint come from that row), it must lie inside that bank and
+    outside MAIN text, and every declared call site must be a word inside this row.
+    After linking, build_one requires the jal sites to the entry to equal those sites.
+    """
+    calls = function.get('overlay_calls')
+    if calls is None:
+        return []
+    from overlay_inventory import load_inventory
+    from overlay_scopes import integer, load_scopes
+    root = Path(root or ROOT)
+    if not isinstance(calls, list) or not calls or not config.get('overlay_matching_inventory'):
+        raise ValueError('Invalid overlay call binding')
+    units = {u['id']: u for u in load_inventory(config['overlay_matching_inventory'], root)['versions'][config['version']]}
+    scopes = {s['id']: s for s in load_scopes(config, root)}
+    start, end = int(config['text_start'], 16), int(config['text_end_exclusive'], 16)
+    first = int(function['address'], 16)
+    limit = first + function['size']
+    result, names = [], set()
+    for call in calls:
+        if not isinstance(call, dict) or set(call) != {'name', 'bank', 'call_sites'}:
+            raise ValueError('Invalid overlay call binding')
+        name, bank, sites = call['name'], call['bank'], call['call_sites']
+        unit, scope = units.get(bank), scopes.get(bank)
+        rows = [r for r in (unit or {}).get('functions', []) if r.get('name') == name]
+        if (not isinstance(name, str) or name in names or unit is None or scope is None or len(rows) != 1
+                or not isinstance(sites, list) or not sites or len(set(sites)) != len(sites)
+                or not all(isinstance(s, str) and re.fullmatch(r'0x[0-9A-Fa-f]{8}', s) for s in sites)):
+            raise ValueError('Overlay call binding needs a unique reviewed overlay entry and call sites')
+        target = integer(rows[0]['address'])
+        load = integer(scope['load_address'])
+        if (target % 4 or start <= target < end or not load <= target < load + integer(scope['file_size'])
+                or not re.fullmatch(r'[0-9a-f]{64}', rows[0].get('target_sha256', ''))):
+            raise ValueError('Overlay call target lies outside its reviewed bank')
+        addresses = sorted(int(s, 16) for s in sites)
+        if any(a % 4 or not first <= a < limit for a in addresses):
+            raise ValueError('Overlay call site lies outside the calling function')
+        names.add(name)
+        result.append((name, target, addresses))
+    return result
+
+
+def check_overlay_call_sites(config, function, code):
+    """Each overlay entry may be reached only by jal at the declared call sites."""
+    address = int(function['address'], 16)
+    for name, target, sites in overlay_call_bindings(config, function):
+        jal = 0x0C000000 | ((target >> 2) & 0x03FFFFFF)
+        found = [address + k for k in range(0, len(code) - 3, 4)
+                 if int.from_bytes(code[k:k + 4], 'little') == jal]
+        if found != sites:
+            raise ValueError(f'{function["name"]}: calls to {name} differ from the declared call sites')
 
 
 def rodata_slots(function):
@@ -443,6 +505,7 @@ def compile_slots(config, use_cache=True):
         if not code:
             raise ValueError(f'{name}: empty compiled function')
         compiled_sha = sha(code)
+        check_overlay_call_sites(config, fn, code)
         exact = len(code) == fn['size'] and compiled_sha == fn['target_sha256']
         rodata = rodata_status(fn, linked['sections'])
         if exact and rodata and not rodata['exact']:

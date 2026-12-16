@@ -13945,6 +13945,36 @@
       ]
     },
     {
+      "name": "NPCLosCheck",
+      "address": "0x80063B5C",
+      "size": 6552,
+      "target_sha256": "a60494a6be29d1344b339609fb9c72c5ac5140e2c4774385703a77ff6ec6cdb5",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCamera,gExeTick,gLevelGameObjCount,gObjPlayer,gPlayerOffset,gSysInfo,gameObjectsInfo,gameObjectsModelInfo,npcList,losHitsSorted,mLosOverride,losSortedCount,gPlayerRadioFlag"
+      ],
+      "prototype": "0x80063A9C",
+      "forced_match": [
+        "register_hint",
+        "asm_barrier",
+        "volatile",
+        "shaping_local",
+        "duplicate_alias",
+        "offset_arithmetic"
+      ],
+      "overlay_calls": [
+        {
+          "name": "ChopperTargeting",
+          "bank": "CHOPPER",
+          "call_sites": [
+            "0x80063D8C"
+          ]
+        }
+      ]
+    },
+    {
       "name": "CameraSaveRestoreWord",
       "address": "0x8001987C",
       "size": 80,
@@ -20063,11 +20093,6 @@
       "name": "EGSFrameSetOrientation",
       "address": "0x800DD0DC",
       "status": "SIPHON.MAP callee binding for main-a reconstructions; reference only, no matching credit."
-    },
-    {
-      "name": "NPCLosCheck",
-      "address": "0x80063B5C",
-      "status": "Prototype MAP 0x80063A9C. First call in the InterfaceUpdate pair skipped at end of level. Reference only, no extra matching credit."
     },
     {
       "name": "NPCAim",

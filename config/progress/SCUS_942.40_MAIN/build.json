@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "70389f8345d4da192951aafabbd72b01a47d3c30f5c672a89315760477982202",
+  "source_digest": "2a27aa3404434d4964767beedb44d7dab0af06701cff2e1455e255b1360d0984",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -20012,6 +20012,22 @@
       "exact": true
     },
     {
+      "name": "NPCLosCheck",
+      "source_path": "src/main/npc.c",
+      "compiler": "gcc-2.7.2-psx",
+      "compiler_extra_flags": [],
+      "assembler_flags": [
+        "-G8",
+        "--dont-force-G0",
+        "--absolute-externs=gCamera,gExeTick,gLevelGameObjCount,gObjPlayer,gPlayerOffset,gSysInfo,gameObjectsInfo,gameObjectsModelInfo,npcList,losHitsSorted,mLosOverride,losSortedCount,gPlayerRadioFlag"
+      ],
+      "address": "0x80063B5C",
+      "target_size": 6552,
+      "compiled_size": 6552,
+      "compiled_sha256": "a60494a6be29d1344b339609fb9c72c5ac5140e2c4774385703a77ff6ec6cdb5",
+      "exact": true
+    },
+    {
       "name": "CameraSaveRestoreWord",
       "source_path": "src/main/camera.c",
       "compiler": "gcc-2.7.2-psx",
@@ -26191,7 +26207,7 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "70389f8345d4da192951aafabbd72b01a47d3c30f5c672a89315760477982202",
+    "source_digest": "2a27aa3404434d4964767beedb44d7dab0af06701cff2e1455e255b1360d0984",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
@@ -61505,7 +61521,7 @@
       "maspsx_commit": "2ef6e9cdd32a08d63955bd1982cb07d2c9e912fc",
       "worker": {
         "overlay_matching.py": "7fb1965c53eb93e7f0d047251432c29d5afef17320a4384d5f809d8dc910b59f",
-        "matching.py": "1fc7f8829608eeab94072dd4d687fa4d27475f186ba1fa643d29931a3d6e1230",
+        "matching.py": "0517115fd512bd4bfd70c55ba730c20e597ee9befb78e587139486e298036766",
         "matching_cache.py": "2fe72a14c102cabbc36b9fd018f8c54592f9752682d3e45a592bedaf21853fca",
         "elf32.py": "9d7b9609bd332f61aceaf1bcf42b4a312b2a4837a5723bc0848b96f3820b9b2c",
         "maspsx_adapter.py": "6e98d42eb0b3123f8e24cb44ed6806116be1d2b276932734d25b60e5852dab11"

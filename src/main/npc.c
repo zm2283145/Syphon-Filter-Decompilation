@@ -6102,6 +6102,942 @@ int16_t GetSortOrder(uint8_t *anim)
 #endif
 
 
+/* SF1 unit: npc_los */
+/* 0x80063B5C: NPCLosCheck (prototype SIPHON.MAP 0x80063A9C). Per-frame NPC line-of-sight scheduler called from InterfaceUpdate. It resumes the walk of the six npcList slots from the saved cursor and makes up to two passes. When gSysInfo holds 9, an NPC whose model type is 3 (the chopper) updates its radar entry from ChopperTargeting instead. NPCs outside the active HMD sector lose their sight flags. Otherwise it casts camera, point and direction rays (_LOSPoint2Point, _LOSPointAlongDirection) and records first sightings and kneel requests. It then runs the shooting schedule. Reconstructed from US retail. FORCED: register hints, empty asm barriers, volatile barriers, shaping locals, asm-label aliases of the globals and spelled-out offset arithmetic are needed to reproduce the retail register allocation and scheduling. */
+#ifdef SF_PS1_MATCHING
+void NPCLosCheck(void)
+{
+#define r_u8(addr) (*(uint8_t *)(addr))
+#define w_u8(addr,v) (r_u8(addr)=(v))
+#define r_u16(addr) (*(uint16_t *)(addr))
+#define w_u16(addr,v) (r_u16(addr)=(v))
+#define r_s16(addr) (*(int16_t *)(addr))
+#define w_s16(addr,v) (r_s16(addr)=(v))
+#define r_u32(addr) (*(uint32_t *)(addr))
+#define w_u32(addr,v) (r_u32(addr)=(v))
+    extern uint32_t j_SfByte_80116961 __asm__("SfByte_80116961");
+#define LOS_ADDR_SfByte_80116961 ((uint32_t)&j_SfByte_80116961)
+    extern uint32_t j_SfHalf_80116914 __asm__("SfHalf_80116914");
+#define LOS_ADDR_SfHalf_80116914 ((uint32_t)&j_SfHalf_80116914)
+    extern uint32_t j_SfHalf_80116A06 __asm__("SfHalf_80116A06");
+#define LOS_ADDR_SfHalf_80116A06 ((uint32_t)&j_SfHalf_80116A06)
+    extern uint32_t j_gCamera __asm__("gCamera");
+#define LOS_ADDR_gCamera ((uint32_t)&j_gCamera)
+    extern uint32_t j_gExeTick __asm__("gExeTick");
+#define LOS_ADDR_gExeTick ((uint32_t)&j_gExeTick)
+    extern uint32_t j_gLevelGameObjCount __asm__("gLevelGameObjCount");
+#define LOS_ADDR_gLevelGameObjCount ((uint32_t)&j_gLevelGameObjCount)
+    extern uint32_t j_gObjPlayer __asm__("gObjPlayer");
+#define LOS_ADDR_gObjPlayer ((uint32_t)&j_gObjPlayer)
+    extern uint32_t j_gPlayerOffset __asm__("gPlayerOffset");
+#define LOS_ADDR_gPlayerOffset ((uint32_t)&j_gPlayerOffset)
+    extern uint32_t j_gPlayerRadioFlag __asm__("gPlayerRadioFlag");
+#define LOS_ADDR_gPlayerRadioFlag ((uint32_t)&j_gPlayerRadioFlag)
+    extern uint32_t j_gSysInfo __asm__("gSysInfo");
+#define LOS_ADDR_gSysInfo ((uint32_t)&j_gSysInfo)
+    extern uint32_t j_gameObjectsInfo __asm__("gameObjectsInfo");
+#define LOS_ADDR_gameObjectsInfo ((uint32_t)&j_gameObjectsInfo)
+    extern uint32_t j_gameObjectsModelInfo __asm__("gameObjectsModelInfo");
+#define LOS_ADDR_gameObjectsModelInfo ((uint32_t)&j_gameObjectsModelInfo)
+    extern uint32_t j_getNPCIndex __asm__("getNPCIndex");
+#define LOS_ADDR_getNPCIndex ((uint32_t)&j_getNPCIndex)
+    extern uint32_t j_losHitsSorted __asm__("losHitsSorted");
+#define LOS_ADDR_losHitsSorted ((uint32_t)&j_losHitsSorted)
+    extern uint32_t j_losSortedCount __asm__("losSortedCount");
+#define LOS_ADDR_losSortedCount ((uint32_t)&j_losSortedCount)
+    extern uint32_t j_mLosOverride __asm__("mLosOverride");
+#define LOS_ADDR_mLosOverride ((uint32_t)&j_mLosOverride)
+    extern uint32_t j_npcList __asm__("npcList");
+#define LOS_ADDR_npcList ((uint32_t)&j_npcList)
+    extern int32_t EGSDisplayHMDInActiveSector(uint32_t hmd);
+    extern int32_t EGSGeometry_GetFuzzyDistancePoint2Point(uint32_t a1, uint32_t a2, uint32_t a3);
+    extern int32_t GameCameraGetMode(void);
+    extern int32_t NPCLosToPCProcess(int32_t self, int32_t target);
+    extern int32_t _LOSPointAlongDirection(void *los_view);
+    extern int32_t _LOSPoint2Point(void *request);
+    extern void InterfaceRemoveNPC(int32_t index);
+    extern void InterfaceAddNPC(int32_t index);
+    extern int32_t npcRequestKneel(uint8_t *gobj);
+    extern int32_t npcRequestKneelRelease(uint8_t *obj);
+    extern void NPCSetLOSFirstSeen(uint8_t *gobj, int32_t seen, int32_t arg);
+    extern int32_t NPCDeactivateGenerated(uint8_t *obj);
+    extern void NPCLosUpdateOtherStuff(int32_t index);
+    extern void NPCDoShootingSchedule(void);
+    extern uint32_t HMDLOSLoop(uint8_t *gobj);
+    /* CHOPPER overlay entry 0x80149AC0, linked only for this row's call at 0x80063D8C (overlay_calls). */
+    extern void ChopperTargeting(int32_t *mode, uint8_t *active);
+    uint32_t entry_state, entry_index, entry_table, status_root, status_word, list_count;
+    uint32_t coordinate_root, target_root, camera_root;
+    int32_t selected_identity; int selected_player; uint32_t player_index;
+    typedef SfTransformVector4 LosXYZ;
+    struct { int32_t values[3]; } __attribute__((aligned(8))) direction;
+#define relative_vector direction.values
+    LosXYZ position;
+#define position_vector position
+    char v95[8];
+    LosXYZ camera_eye;
+#define camera_vector camera_eye
+    SfTransformVector4 v99;
+    union {
+        uint32_t point[13];
+        struct {
+            struct { uint32_t obj; uint8_t kind; uint8_t tail[15]; } hit;
+            LosXYZ alt __attribute__((aligned(8)));
+        } later;
+    } single;
+    char pass[8];
+#define v111 pass[0]
+    union {
+        uint32_t direction[13];
+        struct { LosXYZ alt; SfMatrix32 head; } later;
+    } initial;
+    char v126[8];
+    uint32_t result_request[13];
+    struct { char first, second; int distance; } outputs;
+#define v138 outputs.first
+#define v139 outputs.second
+#define v140 outputs.distance
+#define window single.later.hit
+#define point_request single.point
+#define alternate_origin single.later.alt
+#define alternate_endpoint initial.later.alt
+#define matrix_values initial.later.head.rotation
+#define initial_request initial.direction
+    uint32_t matrix_index;
+    uint8_t linked_object;
+
+    int v1;
+    int result;
+    __int16 v3;
+    int v4;
+    int v5;
+    uint32_t v6;
+    int v7;
+    int v8;
+    int v9;
+    uint8_t v10;
+    int v11;
+    uint32_t v12;
+    int v13;
+    int v14;
+    int v15;
+    int v16;
+    int v17;
+
+    int v19;
+    int v20;
+    int v21;
+    int v22;
+    uint32_t v23;
+    int v24;
+    int v25;
+    int v26;
+    int v27;
+    int v28;
+    int v32;
+    int v33;
+    int v34;
+    __int16 v35;
+    uint32_t v36;
+    int v37;
+    int v38;
+    int v39;
+    int v40;
+    uint32_t v41;
+    int v42;
+    int v43;
+    unsigned int v44;
+    int v45;
+    int v46;
+    int v47;
+    int v48;
+    int v49;
+    int v50;
+    int v51;
+    int v52;
+    int v53;
+    int v54;
+    int v55;
+    int v56;
+    int v57;
+    int v61;
+    unsigned int v62;
+    unsigned int v63;
+    int v64;
+    int v65;
+    int v66;
+    int v79;
+    int v80;
+    int v81;
+    int v82;
+    int v83;
+    char v84;
+    int v86;
+    char v87;
+    struct { int player; int passes __attribute__((aligned(8))); } state;
+
+    {
+        uint32_t tick = j_gExeTick;
+        register int retries __asm__("$22");
+        v1 = 0;
+        retries = 2;
+        state.passes = retries;
+        if (tick < 5u) return;
+    }
+
+    entry_index = r_u32(76u * r_u32(LOS_ADDR_gPlayerOffset) + r_u32(LOS_ADDR_gameObjectsInfo) + 52u);
+    __asm__("" : "=r"(entry_index) : "0"(entry_index));
+    state.player = (int32_t)entry_index;
+
+    while (1)
+    {
+        w_s16(LOS_ADDR_getNPCIndex, r_s16(LOS_ADDR_SfHalf_80116A06));
+        v5 = -1;
+        for (v4 = r_s16(LOS_ADDR_getNPCIndex); v4 < 6; ++v4) {
+            v5 = (int32_t)r_u32(LOS_ADDR_npcList + 4u * (uint32_t)v4);
+            if (v5 >= 0) {
+                w_s16(LOS_ADDR_getNPCIndex, v4 + 1);
+                break;
+            }
+        }
+        if (v5 < 0) {
+            w_s16(LOS_ADDR_getNPCIndex, 0); {register int remaining __asm__("$22")=state.passes; __asm__("" : "=r"(remaining) : "0"(remaining), "m"(r_s16(LOS_ADDR_getNPCIndex))); --remaining; __asm__("" : : "r"(remaining)); state.passes=remaining;}
+            if (state.passes == 0) {
+                w_s16(LOS_ADDR_SfHalf_80116A06, 0);
+                goto LABEL_201;
+            }
+            if (++r_s16(LOS_ADDR_SfHalf_80116914) > 0)
+                w_s16(LOS_ADDR_SfHalf_80116914, -1);
+            if ((uint32_t)v5 != r_u32(LOS_ADDR_gPlayerOffset)) {
+                v5 = (int32_t)r_u32(LOS_ADDR_gPlayerOffset);
+            } else {
+                for (v4 = 0; v4 < 6; ++v4) {
+                    v5 = (int32_t)r_u32(LOS_ADDR_npcList + 4u * (uint32_t)v4);
+                    if (v5 >= 0) {
+                        w_s16(LOS_ADDR_getNPCIndex, v4 + 1);
+                        break;
+                    }
+                }
+                if (v5 < 0) {
+                    w_s16(LOS_ADDR_getNPCIndex, 0);
+                    goto LABEL_201;
+                }
+            }
+        }
+        v7 = (int32_t)((uint32_t)v5 << 2);
+    LABEL_21:
+        v13 = (int32_t)r_u32(LOS_ADDR_gameObjectsInfo);
+        v14 = (int16_t)r_u16(LOS_ADDR_gSysInfo);
+        v15 = (int32_t)r_u32((uint32_t)v13 + 76u * (uint32_t)v5 + 52u);
+        w_u16((LOS_ADDR_SfHalf_80116A06), r_u16(LOS_ADDR_getNPCIndex));
+        if (v14 == 9)
+        {
+            v16 = (int16_t)r_u16((uint32_t)v15 + 2u);
+            if (v16 != 666)
+            {
+                entry_index = r_u32((uint32_t)v13 + 76u * (uint32_t)v16);
+                __asm__ ("" : "=r"(entry_index) : "0"(entry_index));
+
+            }
+            if (v16 != 666 && (int16_t)r_u16(20u * entry_index + r_u32(LOS_ADDR_gameObjectsModelInfo)) == 3)
+            {
+                v17 = (int32_t)r_u32((uint32_t)v15 + 20u);
+                v19 = (int32_t)(r_u32((uint32_t)v17 + 4u) >> 3);
+                ChopperTargeting((int32_t *)(v17 + 212u), (uint8_t *)v95);
+                v20 = (uint8_t)v95[0];
+                if ((v19 & 1) != v20)
+                {
+                    if (v20)
+                    {
+                        InterfaceAddNPC((int16_t)r_u16((uint32_t)v15 + 2u));
+                    }
+                    else if (r_u32((uint32_t)v15 + 28u))
+                    {
+                        InterfaceRemoveNPC((int16_t)r_u16((uint32_t)v15 + 2u));
+                    }
+                    { register uint32_t mask __asm__("$4")=~(1u<<3);
+    register uint32_t root __asm__("$5");
+    register uint32_t prior __asm__("$3");
+    uint32_t bit;
+    __asm__("" : : "r"(mask));
+    bit=(uint8_t)v95[0];
+    root=r_u32((uint32_t)v15+20u);
+
+    prior=r_u32(root+4u);
+
+    w_u32(root+4u,(prior & mask) | ((bit&1u)<<3)); }
+                    v20 = (uint8_t)v95[0];
+                }
+                if (!v20)
+                    { register int32_t missing __asm__("$2")=-1; { register uint32_t current __asm__("$22")=(uint32_t)state.player;__asm__("" : "=r"(current) : "0"(current), "r"(missing));w_s16(r_u32(current+20u),missing);} }
+                result = r_u16(LOS_ADDR_getNPCIndex);
+                w_u16((LOS_ADDR_SfHalf_80116A06), (uint16_t)result);
+                return;
+            }
+            if ((uint32_t)v5 != r_u32(LOS_ADDR_gPlayerOffset) && (r_u32(r_u32((uint32_t)v15 + 12u) + 404u) & 0x100000u) == 0u && (int16_t)r_u16((LOS_ADDR_SfHalf_80116914)) < 0)
+                goto LABEL_200;
+        }
+        if (!(uint8_t)EGSDisplayHMDInActiveSector(r_u32((uint32_t)v15 + 8u)))
+        {
+        r_u32(r_u32((uint32_t)v15 + 20u) + 4u) &= ~2u;
+        r_u32(r_u32((uint32_t)v15 + 20u) + 4u) &= ~16u;
+        r_u32(r_u32((uint32_t)v15 + 20u) + 4u) &= ~32u;
+        w_u16(r_u32((uint32_t)v15 + 28u) + 54u, 0u);
+        v21 = (int32_t)r_u32((uint32_t)v15 + 28u);
+        if ((r_u32((uint32_t)v21 + 32u) & 0x20u) == 0u)
+            goto LABEL_200;
+        if (r_u8((uint32_t)v21 + 79u) >= 0x51u)
+        {
+            NPCDeactivateGenerated((uint8_t *)v15);
+            goto LABEL_200;
+        }
+        if (!r_s16(LOS_ADDR_SfHalf_80116914))
+            goto LABEL_201;
+            goto LABEL_200;
+        }
+        {
+            if (v1) goto LABEL_201;
+            { int32_t phase=r_s16(LOS_ADDR_SfHalf_80116914); if (phase < 0)
+            {
+                v15 = (int32_t)r_u32(76u * (uint32_t)v5 + r_u32(LOS_ADDR_gameObjectsInfo) + 52u);
+                v23 = r_u32((uint32_t)v15 + 12u);
+                v99 = *(const SfTransformVector4 *)(v23 + 268u);
+                v99.y = (int32_t)((uint32_t)v99.y + 32u);
+                { register uint32_t camera __asm__("$4")=r_u32(LOS_ADDR_gCamera); __asm__("" : : "r"(camera)); status_root=camera; }
+
+                camera_vector.x = (int32_t)r_u32(r_u32(r_u32(status_root)) + 20u);
+                camera_vector.y = (int32_t)r_u32(r_u32(r_u32(status_root)) + 24u);
+                v27 = (int32_t)r_u32(r_u32(r_u32(status_root)) + 28u);
+                v28 = (int32_t)(0u - (uint32_t)camera_vector.y);
+                camera_vector.y = v28;
+                camera_vector.z = v27;
+                if ((r_u8(r_u32((uint32_t)v15 + 8u) + 11u) & 0x20u) == 0u)
+                    camera_vector.y = (int32_t)((uint32_t)v28 - 134u);
+                point_request[0] = (uint32_t)(&camera_vector);
+                point_request[2] = 666u;
+                point_request[1] = (uint32_t)(&v99);
+                point_request[3] = 0u;
+                point_request[7] = (uint32_t)(&v111);
+                point_request[8] = 0u;
+                point_request[9] = 0u;
+                point_request[10] = 0u;
+                point_request[11] = 0u;
+                point_request[12] = 0u;
+                _LOSPoint2Point(point_request);
+                v1 = 1;
+                if (!v111)
+                {
+                    register uint32_t v30 __asm__("$6");
+                    register int32_t v31 __asm__("$4");
+                    register uint32_t v29 __asm__("$5");
+                    register uint32_t count_initial __asm__("$2") = r_u32(LOS_ADDR_losSortedCount);
+                    __asm__ ("" : "=r"(count_initial) : "0"(count_initial));
+                    list_count = count_initial;
+                    v29 = 0;
+                    if (v29 < list_count)
+                    {
+                        register uint32_t infos __asm__("$8") = r_u32(LOS_ADDR_gameObjectsInfo);
+                        register uint32_t hitType __asm__("$9") = 2u;
+                        register uint32_t count __asm__("$7") = list_count;
+                        __asm__ ("" : "=r"(infos) : "0"(infos));
+                        entry_table = infos;
+                        __asm__ ("" : "=r"(count) : "0"(count));
+                        __asm__ ("" : "=r"(hitType) : "0"(hitType));
+
+                        v30 = LOS_ADDR_losHitsSorted; __asm__("" : : "r"(v30));
+                        do
+                        {
+                            v31 = (int32_t)r_u32(v30); __asm__("" : : "r"(v31));
+                            v32 = -1;
+                            if (v31 && r_u32((uint32_t)v31 + 8u) == 1u)
+                                v32 = r_u16(r_u32((uint32_t)v31 + 72u) + 20u) & 0x3FF;
+                            if (v32 < 0)
+                            {
+                                register uint32_t kind __asm__("$2") = r_u32((uint32_t)v31 + 8u);__asm__("" : : "r"(kind));status_word=kind;
+                                ++v29;
+                                if (status_word != hitType)
+                                    break;
+                            }
+                            else
+                            {
+                                if ((uint32_t)r_u8(r_u32(entry_table + 76u * (uint32_t)v32 + 52u) + 34u) - 1u >= 2u)
+                                    break;
+                                { register int32_t actorId __asm__("$2")=r_s16((uint32_t)v15 + 2u);__asm__("" : : "r"(actorId));entry_state=(uint32_t)actorId; }
+                                ++v29;
+                                if ((uint32_t)v32 == entry_state)
+                                {
+                                    v111 = 1;
+                                    break;
+                                }
+                            }
+                            v30 += 4u;
+                        } while (v29 < count);
+                    }
+                }
+                { register uint32_t mask __asm__("$4")=~(1u<<5);
+    register uint32_t root __asm__("$5");
+    register uint32_t prior __asm__("$3");
+    uint32_t bit;
+    __asm__("" : : "r"(mask));
+    bit=(uint8_t)v111;
+    root=r_u32((uint32_t)v15+20u);
+
+    prior=r_u32(root+4u);
+
+    w_u32(root+4u,(prior & mask) | ((bit&1u)<<5)); }
+                v33 = (int32_t)r_u32((uint32_t)v15 + 16u);
+                if ((r_u32((uint32_t)v33 + 4u) & 0x80u) != 0u || r_u8((uint32_t)v33 + 8u) == 8u || r_u8((LOS_ADDR_gPlayerRadioFlag)))
+                {
+                    v34 = (int32_t)r_u32((uint32_t)v15 + 8u);
+                    v35 = -16;
+                }
+                else
+                {
+                    v35 = GetSortOrder((uint8_t *)r_u32((uint32_t)v15 + 8u));
+                    v34 = (int32_t)r_u32((uint32_t)v15 + 8u);
+                }
+                w_u16((uint32_t)v34 + 22u, (uint16_t)v35);
+                if (!v111 && r_u32(r_u32(LOS_ADDR_losHitsSorted) + 4u) < 0x80u)
+                {
+                    entry_index = r_u32((uint32_t)v15 + 8u);
+                    w_u8(entry_index + 11u, r_u8(entry_index + 11u) & 0xBFu);
+                    if ((int16_t)r_u16(r_u32((uint32_t)v15 + 24u) + 8u) == -1)
+                    {
+                        entry_index = r_u32((uint32_t)v15 + 8u);
+                        w_u8(entry_index + 11u, r_u8(entry_index + 11u) & 0xDFu);
+                    }
+                    goto LABEL_200;
+                }
+                entry_index = r_u32((uint32_t)v15 + 8u);
+                w_u8(entry_index + 11u, r_u8(entry_index + 11u) | 0x40u);
+                if (!(r_u32(r_u32((uint32_t)v15 + 20u) + 4u) & 8u)
+                    && v111 && (uint32_t)v5 != r_u32(LOS_ADDR_gPlayerOffset)
+                    && (r_u8(r_u32((uint32_t)v15 + 8u) + 8u) & 0x40u))
+                {
+                    if ((int16_t)r_u16(r_u32((uint32_t)v15 + 24u) + 8u) <= 0)
+                        goto health_zero;
+                    if (GameCameraGetMode() != 11)
+                        NPCSetLOSFirstSeen((uint8_t *)v15, 1, 1);
+                }
+                if ((int16_t)r_u16(r_u32((uint32_t)v15 + 24u) + 8u) > 0)
+                    goto LABEL_200;
+            health_zero:
+                entry_index = r_u32((uint32_t)v15 + 8u);
+                w_u8(entry_index + 11u, r_u8(entry_index + 11u) | 0x20u);
+                goto LABEL_200;
+            }
+            v36 = 0;
+            if (phase) goto LABEL_200; }
+            v37 = (int16_t)r_u16(r_u32((uint32_t)v15 + 24u) + 8u);
+            v38 = 0;
+            v139 = 0;
+            v126[0] = 0;
+            if (v37 <= 0)
+            {
+                v39 = (int32_t)r_u32((uint32_t)v15 + 28u);
+                if (v39)
+                {
+                    if (!r_u8((uint32_t)v39 + 65u))
+                        goto LABEL_200;
+                }
+            }
+            v40 = (int32_t)r_u32(76u * (uint32_t)v5 + r_u32(LOS_ADDR_gameObjectsInfo) + 52u);
+            v41 = r_u32((uint32_t)v40 + 20u);
+
+            if ((uint32_t)v5 != r_u32(LOS_ADDR_gPlayerOffset))
+            {
+                v42 = (int32_t)r_u32((uint32_t)v40 + 28u);
+                v43 = (int32_t)r_u32((uint32_t)v42 + 32u);
+                { register uint32_t toggle __asm__("$5")=0x800000u;
+ __asm__("" : : "r"(toggle)); v44 = (v43 & toggle) == 0 ? v43 | toggle : v43 & 0xFF7FFFFF; }
+                w_u32((uint32_t)v42 + 32u, v44);
+                entry_state = (uint32_t)(int32_t)(int16_t)r_u16(r_u32((uint32_t)v40 + 20u));
+                if (entry_state != r_u32(LOS_ADDR_gPlayerOffset) && (uint32_t)v5 != (uint32_t)(int32_t)(int16_t)r_u16(r_u32(r_u32(LOS_ADDR_gObjPlayer) + 20u)) && (r_u32(r_u32((uint32_t)v40 + 28u) + 32u) & 0x800000u) != 0u)
+                {
+                    if (v5 != 666)
+                    {
+                        entry_index = r_u32(76u * (uint32_t)v5 + r_u32(LOS_ADDR_gameObjectsInfo));
+                        __asm__ ("" : "=r"(entry_index) : "0"(entry_index));
+                        v45 = (int16_t)r_u16(20u * entry_index + r_u32(LOS_ADDR_gameObjectsModelInfo));
+                    }
+                    else
+                        v45 = 666;
+                    if (v45 != 53 && v45 != 76 && v45 != 92)
+                        v38 = 1;
+                }
+            }
+
+            if (v38)
+            {
+                uint32_t stack_tmp;
+                position_vector.x = (int32_t)r_u32(r_u32(r_u32(r_u32((uint32_t)v40 + 8u) + 24u)) + 20u);
+                position_vector.y = (int32_t)r_u32(r_u32(r_u32(r_u32((uint32_t)v40 + 8u) + 24u)) + 24u);
+                stack_tmp = r_u32(r_u32((uint32_t)v40 + 8u) + 24u);
+                target_root = r_u32(LOS_ADDR_gObjPlayer);
+                stack_tmp = r_u32(stack_tmp);
+                v46 = (int32_t)r_u32(stack_tmp + 28u);
+                position_vector.y = (int32_t)(0u - (uint32_t)position_vector.y - 8u);
+                position_vector.z = v46;
+                {register int32_t coord __asm__("$6")=(int32_t)r_u32(r_u32(r_u32(r_u32(target_root + 8u) + 24u)) + 20u);  relative_vector[0]=coord;
+                relative_vector[1] = (int32_t)r_u32(r_u32(r_u32(r_u32(target_root + 8u) + 24u)) + 24u);
+                stack_tmp = r_u32(target_root + 8u);
+                __asm__("" : "=r"(coord) : "0"(coord), "m"(relative_vector[1]), "r"(stack_tmp));coord = (int32_t)((uint32_t)coord - (uint32_t)position_vector.x);
+                __asm__("" : "=r"(stack_tmp) : "0"(stack_tmp), "r"(coord));stack_tmp = r_u32(stack_tmp + 24u);
+                stack_tmp = r_u32(stack_tmp);
+
+                v47 = (int32_t)r_u32(stack_tmp + 28u);
+                relative_vector[1]=(int32_t)(0u-(uint32_t)relative_vector[1]-8u); relative_vector[2] = v47;
+                relative_vector[0] = coord;
+v47 = (int32_t)((uint32_t)v47 - (uint32_t)v46);
+                relative_vector[2] = v47;
+                __asm__ ("" : : "m"(direction));
+                }
+initial_request[0] = (uint32_t)(&position_vector);
+                initial_request[4] = (uint32_t)(relative_vector);
+                initial_request[6] = 6400u;
+                relative_vector[1] = (int32_t)((uint32_t)relative_vector[1] - (uint32_t)position_vector.y);
+                initial_request[2] = 0u;
+                initial_request[3] = 0u;
+                initial_request[7] = (uint32_t)(v126);
+                initial_request[8] = 0u;
+                initial_request[9] = 0u;
+                initial_request[10] = 0u;
+                initial_request[11] = 0u;
+                initial_request[12] = 0u;
+                _LOSPointAlongDirection(initial_request);
+                if (!(uint8_t)v126[0])
+                    v126[0] = (uint8_t)NPCLosToPCProcess(v5, r_u32(LOS_ADDR_gPlayerOffset));
+                if ((r_u32(v41 + 4u) & 8u) == 0u && (uint8_t)v126[0] && (uint32_t)v5 != r_u32(LOS_ADDR_gPlayerOffset) && (r_u8(r_u32((uint32_t)v40 + 8u) + 8u) & 0x40u) != 0u && (int16_t)r_u16(r_u32((uint32_t)v40 + 24u) + 8u) > 0)
+                {
+                    NPCSetLOSFirstSeen((uint8_t *)v40, 1, 1);
+                }
+                v1 = 1;
+                goto LABEL_187;
+            }
+            if ((uint32_t)v5 != r_u32(LOS_ADDR_gPlayerOffset) && (r_u32(r_u32((uint32_t)v40 + 20u) + 4u) & 8u) == 0u)
+            {
+                v48 = (int32_t)r_u32((uint32_t)v40 + 28u);
+
+                if ((r_u32((uint32_t)v48 + 32u) & 0x800000u) != 0u && !r_u8((uint32_t)v48 + 65u) && (int16_t)r_u16(r_u32((uint32_t)v40 + 24u) + 8u) > 0)
+                {
+                    { uint32_t src;src = r_u32(r_u32((uint32_t)v40 + 8u) + 24u);
+
+                    alternate_endpoint.x = (int32_t)r_u32(r_u32(src) + 20u);
+                    src = r_u32(r_u32((uint32_t)v40 + 8u) + 24u);
+                    alternate_endpoint.y = (int32_t)r_u32(r_u32(src) + 24u);
+                    src = r_u32(r_u32((uint32_t)v40 + 8u) + 24u);
+                    camera_root = r_u32(LOS_ADDR_gCamera);
+                    src = r_u32(src);
+                    v49 = (int32_t)r_u32(src + 28u);
+                    alternate_endpoint.y = (int32_t)(0u - (uint32_t)alternate_endpoint.y - 8u);
+                    alternate_endpoint.z = v49;
+                     }
+alternate_origin.x = (int32_t)r_u32(r_u32(r_u32(camera_root)) + 20u);
+                    alternate_origin.y = (int32_t)r_u32(r_u32(r_u32(camera_root)) + 24u);
+                    { uint32_t root=r_u32(camera_root);coordinate_root=root; }
+                    coordinate_root = r_u32(coordinate_root);
+
+                    { uint32_t cached=(int32_t)r_u32(coordinate_root + 28u);  v50=cached; }
+                    result_request[0] = (uint32_t)(&alternate_origin);
+                    result_request[1] = (uint32_t)(&alternate_endpoint);
+                    alternate_origin.y = (int32_t)(0u - (uint32_t)alternate_origin.y); result_request[2] = 0u;
+                    alternate_origin.z = v50;
+                    result_request[3] = (uint32_t)v40;
+                    result_request[7] = (uint32_t)(&v138);
+                    result_request[8] = 0u;
+                    result_request[9] = 0u;
+                    result_request[10] = 0u;
+                    result_request[11] = 0u;
+                    result_request[12] = 0u;
+                    _LOSPoint2Point(result_request);
+                    v1 = 1;
+                    if ((r_u32(r_u32((uint32_t)v40 + 20u) + 4u) & 8u) == 0u && (uint8_t)v138 && (r_u8(r_u32((uint32_t)v40 + 8u) + 8u) & 0x40u) != 0u && GameCameraGetMode() != 11)
+                    {
+                        NPCSetLOSFirstSeen((uint8_t *)v40, 1, 1);
+                    }
+                    goto LABEL_200;
+                }
+            }
+            v51 = (int16_t)r_u16(r_u32((uint32_t)v40 + 20u));
+            if (v51 >= 0)
+            {
+                uint32_t records = r_u32(LOS_ADDR_gameObjectsInfo);
+                v15 = (int32_t)r_u32(76u * (uint32_t)v51 + records + 52u);
+                if (v15)
+                {
+                    if ((r_u32(r_u32((uint32_t)v15 + 8u) + 24u) != 0u
+                            && r_u32(r_u32((uint32_t)v40 + 8u) + 24u) != 0u)
+                            || ((v52 = (int32_t)r_u32((uint32_t)v40 + 28u))
+                            && (r_u32((uint32_t)v52 + 32u) & 0x1000000u) != 0u
+                            && (uint32_t)(int16_t)r_u16((uint32_t)v15 + 2u)
+                               == r_u32(76u * (uint32_t)(int16_t)r_u16((uint32_t)v40 + 2u) + records + 48u)))
+                    {
+                        if ((uint32_t)(int16_t)r_u16((uint32_t)v15 + 2u) == r_u32(LOS_ADDR_gPlayerOffset) && r_u32((LOS_ADDR_mLosOverride+12u)))
+                        {
+                            relative_vector[0] = (int32_t)r_u32((LOS_ADDR_mLosOverride));
+                            relative_vector[1] = (int32_t)r_u32((LOS_ADDR_mLosOverride+4u));
+                            relative_vector[2] = (int32_t)r_u32((LOS_ADDR_mLosOverride+8u));
+                        }
+                        else
+                        {
+                            if ((uint32_t)r_u8((uint32_t)v15 + 34u) - 1u < 2u)
+                            {
+                                relative_vector[0] = (int32_t)r_u32(r_u32(r_u32(r_u32((uint32_t)v15 + 8u) + 24u)) + 20u);
+                                relative_vector[1] = (int32_t)r_u32(r_u32(r_u32(r_u32((uint32_t)v15 + 8u) + 24u)) + 24u);
+                                v53 = (int32_t)r_u32(r_u32(r_u32(r_u32((uint32_t)v15 + 8u) + 24u)) + 28u);
+                                v54 = (int32_t)(0u - (uint32_t)relative_vector[1] - 8u);
+                                relative_vector[1] = v54;
+                                relative_vector[2] = v53;
+                            }
+                            else
+                            {
+                                relative_vector[0] = (int32_t)r_u32(r_u32(r_u32((uint32_t)v15 + 8u) + 12u) + 20u);
+                                relative_vector[1] = (int32_t)r_u32(r_u32(r_u32((uint32_t)v15 + 8u) + 12u) + 24u);
+                                v53 = (int32_t)r_u32(r_u32(r_u32((uint32_t)v15 + 8u) + 12u) + 28u);
+                                v54 = (int32_t)(0u - (uint32_t)relative_vector[1]);
+                                relative_vector[1] = v54;
+                                relative_vector[2] = v53;
+                            }
+
+                        }
+                        position_vector.x = (int32_t)r_u32(r_u32(r_u32(r_u32((uint32_t)v40 + 8u) + 24u)) + 20u);
+                        position_vector.y = (int32_t)r_u32(r_u32(r_u32(r_u32((uint32_t)v40 + 8u) + 24u)) + 24u);
+                        {
+                            register uint32_t frame __asm__("$2") = r_u32(r_u32(r_u32((uint32_t)v40 + 8u) + 24u));
+                            __asm__ ("" : "=r"(frame) : "0"(frame), "r"(v1));
+                            coordinate_root = frame;
+                        }
+                        { register int32_t pz __asm__("$5"); v1 = 1;
+                        pz = (int32_t)r_u32(coordinate_root + 28u); __asm__ volatile("" : : "r"(pz), "m"(position_vector.y));
+                        __asm__ ("" : "=r"(pz) : "0"(pz), "m"(relative_vector[0]));
+                        relative_vector[0] = (int32_t)((uint32_t)relative_vector[0] - (uint32_t)position_vector.x);
+                        {int32_t dy = (int32_t)(0u - (uint32_t)position_vector.y); __asm__("" : "=r"(dy) : "0"(dy), "m"(relative_vector[0]));position_vector.y=(int32_t)((uint32_t)dy-8u);}
+                        __asm__("" : "=r"(pz) : "0"(pz), "m"(position_vector.y));position_vector.z = pz;
+                        relative_vector[1] = (int32_t)((uint32_t)relative_vector[1] - (uint32_t)position_vector.y);
+                        relative_vector[2] = (int32_t)((uint32_t)relative_vector[2] - (uint32_t)pz);
+}
+                    }
+                }
+            }
+            if (!v1)
+            {
+                v1 = 1;
+                if ((uint32_t)r_u8((uint32_t)v40 + 34u) - 1u < 2u)
+                {
+                    position_vector.x = (int32_t)r_u32(r_u32(r_u32(r_u32((uint32_t)v40 + 8u) + 24u)) + 20u);
+                    position_vector.y = (int32_t)r_u32(r_u32(r_u32(r_u32((uint32_t)v40 + 8u) + 24u)) + 24u);
+                    v56 = (int32_t)r_u32(r_u32(r_u32(r_u32((uint32_t)v40 + 8u) + 24u)) + 28u);
+                    position_vector.y = (int32_t)(0u - (uint32_t)position_vector.y - 8u);
+                    position_vector.z = v56;
+                    if ((uint32_t)(int16_t)r_u16((uint32_t)v40 + 2u) == r_u32(LOS_ADDR_gPlayerOffset) && (r_u32(r_u32((uint32_t)v40 + 16u)) & 0x2000000u) != 0u)
+                    {
+                        {register uint32_t view __asm__("$3")=r_u32(LOS_ADDR_gCamera);
+
+                        relative_vector[0] = (int16_t)r_u16(r_u32(r_u32(view)) + 4u);
+                        relative_vector[1] = (int16_t)r_u16(r_u32(r_u32(view)) + 10u);
+                        v57 = (int16_t)r_u16(r_u32(r_u32(view)) + 16u);
+                        __asm__("" : : "r"(view)); relative_vector[1] = 0;
+                        }
+goto LABEL_138;
+                    }
+                    if ((r_u32(r_u32((uint32_t)v40 + 16u)) & 0x1000120u) == 288u)
+                    {
+                        matrix_values[0] = r_u16(r_u32(r_u32(r_u32((uint32_t)v40 + 8u) + 24u) + 32u) + 0u);
+                        matrix_values[1] = (uint16_t)(0u - r_u16(r_u32(r_u32(r_u32((uint32_t)v40 + 8u) + 24u) + 32u) + 2u));
+                        matrix_values[2] = r_u16(r_u32(r_u32(r_u32((uint32_t)v40 + 8u) + 24u) + 32u) + 4u);
+                        matrix_values[3] = (uint16_t)(0u - r_u16(r_u32(r_u32(r_u32((uint32_t)v40 + 8u) + 24u) + 32u) + 6u));
+                        matrix_values[4] = r_u16(r_u32(r_u32(r_u32((uint32_t)v40 + 8u) + 24u) + 32u) + 8u);
+                        matrix_values[5] = (uint16_t)(0u - r_u16(r_u32(r_u32(r_u32((uint32_t)v40 + 8u) + 24u) + 32u) + 10u));
+                        matrix_values[6] = r_u16(r_u32(r_u32(r_u32((uint32_t)v40 + 8u) + 24u) + 32u) + 12u);
+                        matrix_values[7] = (uint16_t)(0u - r_u16(r_u32(r_u32(r_u32((uint32_t)v40 + 8u) + 24u) + 32u) + 14u));
+                        matrix_values[8] = r_u16(r_u32(r_u32(r_u32((uint32_t)v40 + 8u) + 24u) + 32u) + 16u);
+                        relative_vector[0] = (int32_t)(int16_t)matrix_values[1];
+                        relative_vector[1] = (int32_t)(int16_t)matrix_values[4];
+                        relative_vector[2] = (int32_t)(int16_t)matrix_values[7];
+                        relative_vector[0] = -relative_vector[0];
+                        relative_vector[1] = -relative_vector[1];
+                        relative_vector[2] = -relative_vector[2];
+                        goto LABEL_139;
+                    }
+                }
+                else
+                {
+                    position_vector.x = (int32_t)r_u32(r_u32(r_u32((uint32_t)v40 + 8u) + 12u) + 20u);
+                    position_vector.y = (int32_t)r_u32(r_u32(r_u32((uint32_t)v40 + 8u) + 12u) + 24u);
+                    v61 = (int32_t)r_u32(r_u32(r_u32((uint32_t)v40 + 8u) + 12u) + 28u);
+                    position_vector.y = (int32_t)(0u - (uint32_t)position_vector.y);
+                    position_vector.z = v61;
+                }
+                relative_vector[0] = (int16_t)r_u16(r_u32(r_u32((uint32_t)v40 + 8u) + 12u) + 4u);
+                relative_vector[1] = (int16_t)r_u16(r_u32(r_u32((uint32_t)v40 + 8u) + 12u) + 10u);
+                v57 = (int16_t)r_u16(r_u32(r_u32((uint32_t)v40 + 8u) + 12u) + 16u);
+                relative_vector[1] = (int32_t)(0u - (uint32_t)relative_vector[1]);
+            LABEL_138:
+                relative_vector[2] = v57;
+            LABEL_139:
+                v15 = 0;
+            }
+            /* Point tokens and query outputs use the ordinary native ABI */
+            result_request[0] = (uint32_t)(&position_vector);
+            result_request[4] = (uint32_t)(&relative_vector[0]);
+            result_request[6] = 6400u;
+            result_request[7] = (uint32_t)(v126);
+            result_request[8] = v41 + 100u;
+            result_request[9] = v41 + 132u;
+            result_request[11] = (uint32_t)(&v139);
+            result_request[2] = (uint32_t)v40;
+            result_request[3] = 0u;
+            result_request[10] = 0u;
+            result_request[12] = (uint32_t)&window;
+            /* The wrapper writes word1 and both consumers ignore word5 */
+            _LOSPointAlongDirection(result_request);
+            v62 = 0;
+            if (v62 >= r_u32(LOS_ADDR_losSortedCount))
+                goto LABEL_162;
+            while (1)
+            {
+                v64 = (int32_t)r_u32(LOS_ADDR_losHitsSorted + 4u*(uint32_t)v62);
+                v65 = -1;
+                if (v64 && r_u32((uint32_t)v64 + 8u) == 1u)
+                    v65 = r_u16(r_u32((uint32_t)v64 + 72u) + 20u) & 0x3FFu;
+                if (v65 != v5)
+                {
+                    v36 = (uint32_t)v64;
+                    if (v65 >= 0)
+                    {
+                        v66 = (int32_t)r_u32(76u * (uint32_t)v65 + r_u32(LOS_ADDR_gameObjectsInfo) + 52u);
+                        if (v15 && v65 == (int16_t)r_u16((uint32_t)v15 + 2u))
+                        {
+                            if ((uint32_t)r_u8((uint32_t)v66 + 34u) - 1u < 2u)
+                                HMDLOSLoop((uint8_t *)r_u32((uint32_t)v66 + 8u));
+                            *(SfTransformVector4 *)(v41 + 100u) = *(const SfTransformVector4 *)(v36 + 32u);
+                            *(SfTransformVector4 *)(v41 + 132u) = *(const SfTransformVector4 *)(v36 + 16u);
+                            v126[0] = 1;
+                            if ((uint32_t)v62 + 1u < r_u32(LOS_ADDR_losSortedCount))
+                                v36 = r_u32((LOS_ADDR_losHitsSorted+4u) + 4u * (uint32_t)v62);
+                            else
+                                v36 = 0;
+                            goto LABEL_162;
+                        }
+                        {
+                            register uint32_t kindNow __asm__("$2")=r_u8((uint32_t)v66+34u); register uint32_t typ __asm__("$22")=2u; __asm__("" : : "r"(kindNow)); __asm__("" : "=r"(typ) : "0"(typ)); if(kindNow==typ){
+if (HMDLOSLoop((uint8_t *)r_u32((uint32_t)v66 + 8u)))
+                            {
+                                LABEL_155:
+                                __asm__ volatile("" : : : "memory"); v126[0] = 0;
+                                goto LABEL_162;
+                            }
+                        }
+                        else
+                        {
+                            if (v65 == 666)
+                                goto LABEL_155;
+                            entry_index = r_u32(76u * (uint32_t)v65 + r_u32(LOS_ADDR_gameObjectsInfo));
+                            if ((int16_t)r_u16(20u * entry_index + r_u32(LOS_ADDR_gameObjectsModelInfo)) != 66)
+                            {
+                                v126[0] = 0;
+                                goto LABEL_162;
+                            }
+                        }
+                    }
+                    }
+                    else
+                    {
+                        register uint32_t hit __asm__("$2") = r_u32(v36+8u); register uint32_t typ __asm__("$22") = 2u; __asm__("" : : "r"(hit)); __asm__("" : "=r"(typ) : "0"(typ));
+                        if (hit != typ)
+                        {
+                            goto LABEL_155;
+                        }
+                        v36 = 0;
+                    }
+                }
+                v62 = (int32_t)((uint32_t)v62 + 1u);
+                if ((uint32_t)v62 >= r_u32(LOS_ADDR_losSortedCount))
+                    goto LABEL_162;
+            }
+                        LABEL_162:
+                            if (v36)
+                            {
+                                *(SfTransformVector4 *)(v41 + 116u) = *(const SfTransformVector4 *)(v36 + 32u);
+                                *(SfTransformVector4 *)(v41 + 148u) = *(const SfTransformVector4 *)(v36 + 16u);
+                                { int32_t tag = r_s16(r_u32(v36 + 76u) + 2u); __asm__("" : "=r"(tag) : "0"(tag)); w_u16(v41 + 96u, tag & 0x3F); }
+                                v79 = -1;
+                                if (r_u32(v36 + 8u) == 1u)
+                                    v79 = r_u16(r_u32(v36 + 72u) + 20u) & 0x3FFu;
+                                if (v79 >= 0 && v79 < (int32_t)r_u32(LOS_ADDR_gLevelGameObjCount))
+                                    w_s16(v41 + 92u, v79);
+                                else
+                                    w_s16(v41 + 92u, -1);
+                            }
+                            else
+                            {
+                                GTEMath_VectorNormal((uint32_t)(&relative_vector[0]), (uint32_t)(&relative_vector[0]));
+                                w_u32(v41 + 148u, (uint32_t)relative_vector[0]);
+                                w_u32(v41 + 152u, (uint32_t)relative_vector[1]);
+                                w_u32(v41 + 156u, (uint32_t)relative_vector[2]);
+                                w_u32(v41 + 116u, (uint32_t)position_vector.x + (uint32_t)relative_vector[0]);
+                                w_u32(v41 + 120u, (uint32_t)position_vector.y + (uint32_t)relative_vector[1]);
+                                v80 = position_vector.z;
+                                v81 = relative_vector[2];
+                                w_s16(v41 + 92u, -1);
+                                w_u16(v41 + 96u, 25u);
+                                w_u32(v41 + 124u, (uint32_t)v80 + (uint32_t)v81);
+                            }
+                            /* Port note: the no-target path through LABEL_139 sets v15 to 0 and can still reach the
+                             * v15 + 2 reads below. Retail has no check, so a PS1 reads the halfword at address 2,
+                             * which is main RAM used by the BIOS and has no memory protection. This is a possible
+                             * path, not an observed bug. A port needs an explicit check. */
+                            selected_identity = (*(int16_t *)((uintptr_t)(uint32_t)v15 + 2u));
+                            player_index = r_u32(LOS_ADDR_gPlayerOffset);
+                            if ((uint32_t)selected_identity == player_index)
+                            {
+                                if (r_u32((LOS_ADDR_mLosOverride+12u)))
+                                {
+                                    if (!v126[0])
+                                    {
+                                        EGSGeometry_GetFuzzyDistancePoint2Point((uint32_t)(&position_vector), v41 + 116, (uint32_t)(&v140));
+                                        if ((int16_t)r_u16(r_u32((uint32_t)v40 + 28u) + 44u) < v140)
+                                            v126[0] = 1;
+                                    }
+                                }
+                            }
+                            { register uint32_t mask __asm__("$4")=0xFFFFFFFDu; register uint32_t prior __asm__("$3"); __asm__("" : : "r"(mask)); prior=r_u32(v41 + 4u); __asm__("" : : "r"(prior)); w_u32(v41 + 4u, (prior & mask) | (((uint32_t)(uint8_t)v126[0] & 1u) << 1)); }
+
+
+                            { register uint32_t obj_id __asm__("$2") = *(uint16_t *)((uintptr_t)(uint32_t)v15 + 2u);register uint32_t seen __asm__("$3") = (uint8_t)v139; w_u16(v41 + 90u,obj_id); if (seen && window.kind == 2u) {
+                                w_u16(v41 + 94u, r_u16(window.obj + 2u));
+                            } else {
+                                w_s16(v41 + 94u, -1);
+                            }
+                            } __asm__ volatile("" : : : "memory");
+                            if ((uint32_t)(*(int16_t *)((uintptr_t)(uint32_t)v15 + 2u)) == r_u32(LOS_ADDR_gPlayerOffset))
+                            {
+                                if ((r_u32(r_u32((uint32_t)v40 + 20u) + 4u) & 8u) != 0u)
+                                    goto LABEL_185;
+                                if (!v126[0])
+                                    goto LABEL_186;
+                                if ((r_u8(r_u32((uint32_t)v40 + 8u) + 8u) & 0x40u) != 0u && (int16_t)r_u16(r_u32((uint32_t)v40 + 24u) + 8u) > 0)
+                                    NPCSetLOSFirstSeen((uint8_t *)v40, 1, 1);
+                            LABEL_185:
+                                if (!v126[0])
+                                LABEL_186:
+                                    v126[0] = (uint8_t)NPCLosToPCProcess(v5, r_u32(LOS_ADDR_gPlayerOffset));
+                            LABEL_187:
+                                { register uint32_t mask __asm__("$4")=~16u;
+   register uint32_t prior __asm__("$2");
+   register uint32_t seen __asm__("$3");
+   __asm__("" : : "r"(mask));
+   prior=r_u32(v41+4u);
+   seen=(uint8_t)v126[0];
+
+   w_u32(v41+4u,(prior & mask) | ((seen&1u)<<4)); }
+                            }
+                            else if ((uint32_t)(int16_t)r_u16((uint32_t)v40 + 2u) == r_u32(LOS_ADDR_gPlayerOffset))
+                            {
+
+                                if (v126[0])
+                                { v82 = (int16_t)r_u16(v41 + 92u);
+                                    if (v82 >= 0)
+                                    {
+                                        v83 = (int32_t)r_u32(76u * (uint32_t)v82 + r_u32(LOS_ADDR_gameObjectsInfo) + 52u);
+                                        if (r_u8((uint32_t)v83 + 34u) == 2u)
+                                        {
+                                            /* Port note: with v15 == 0 this loads the word at address 28 (0x1C) and then reads the
+                                             * byte 72 bytes past the pointer stored there. No path invariant rules this out: the
+                                             * no-target path reaches it when the querying object is the player and a visible hit
+                                             * has kind 2. Retail has no check; the PS1 result depends on what the BIOS keeps at 0x1C.
+                                             * This is a possible path, not an observed bug. A port must guard or model low RAM. */
+                                            if (r_u8(r_u32((uint32_t)v15 + 28u) + 72u))
+                                                npcRequestKneel((uint8_t *)v15);
+                                            if (r_u8(r_u32((uint32_t)v83 + 28u) + 72u))
+                                                npcRequestKneelRelease((uint8_t *)v83);
+                                        }
+                                    }
+                                }
+                                if (v15)
+                                {
+                                    v84 = v126[0];
+                                    if (!v126[0])
+                                    {
+                                        v84 = (uint8_t)NPCLosToPCProcess(r_u32(LOS_ADDR_gPlayerOffset), v5);
+                                        v126[0] = v84;
+                                    }
+                                    { register uint32_t mask __asm__("$4")=~(1u<<4);
+    register uint32_t root __asm__("$5");
+    register uint32_t prior __asm__("$3");
+    uint32_t bit;
+
+    bit=(uint8_t)v126[0]; __asm__("" : : "r"(mask), "r"(bit));
+    root=r_u32((uint32_t)v15+20u);
+
+    prior=r_u32(root+4u);
+
+    w_u32(root+4u,(prior & mask) | ((bit&1u)<<4)); }
+                                }
+                            }
+                            goto LABEL_200;
+        }
+    LABEL_200:
+        if (v1)
+            goto LABEL_201;
+    }
+    w_u16(LOS_ADDR_getNPCIndex, 0u);
+LABEL_201:
+    if (v5 >= 0)
+    {
+        SF_SPAD_STACK_ENTER();
+        {
+            register int actor __asm__("$4") = v5;
+            __asm__ ("" : "=r"(actor) : "0"(actor));
+            NPCLosUpdateOtherStuff(actor);
+        }
+        SF_SPAD_STACK_LEAVE();
+        if (r_u8(LOS_ADDR_SfByte_80116961))
+            --r_u8(LOS_ADDR_SfByte_80116961);
+    }
+    NPCDoShootingSchedule();
+}
+#undef r_u8
+#undef w_u8
+#undef r_u16
+#undef w_u16
+#undef r_s16
+#undef w_s16
+#undef r_u32
+#undef w_u32
+#undef LOS_ADDR_SfByte_80116961
+#undef LOS_ADDR_SfHalf_80116914
+#undef LOS_ADDR_SfHalf_80116A06
+#undef LOS_ADDR_gCamera
+#undef LOS_ADDR_gExeTick
+#undef LOS_ADDR_gLevelGameObjCount
+#undef LOS_ADDR_gObjPlayer
+#undef LOS_ADDR_gPlayerOffset
+#undef LOS_ADDR_gPlayerRadioFlag
+#undef LOS_ADDR_gSysInfo
+#undef LOS_ADDR_gameObjectsInfo
+#undef LOS_ADDR_gameObjectsModelInfo
+#undef LOS_ADDR_getNPCIndex
+#undef LOS_ADDR_losHitsSorted
+#undef LOS_ADDR_losSortedCount
+#undef LOS_ADDR_mLosOverride
+#undef LOS_ADDR_npcList
+#undef relative_vector
+#undef position_vector
+#undef camera_vector
+#undef v111
+#undef v138
+#undef v139
+#undef v140
+#undef window
+#undef point_request
+#undef alternate_origin
+#undef alternate_endpoint
+#undef matrix_values
+#undef initial_request
+#endif
+
+
 /* SF1 unit: demo_map_matches part 181 of 270 */
 /* 0x800654F4: NPCInitSlot (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Bind an NPC object to slot `slot`: target, movement and path-control records from the per-slot arrays, movement and CAS parameters (0x75C0, 0x18500, 0x1000, 0x333, 0x333), physics and collision defaults and a 160-frame slot timer. Loads the object's path (LevelGetPathInfo) and copies its next and current path points into the path controller. Retail adds a facing step: with NPC flag 0x20 at path point 0 it faces away from the first linked point (EGSFrameSetOrientation). Clears NPC flag 0x400, the NPC byte at +69 and the slot's flag byte. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING

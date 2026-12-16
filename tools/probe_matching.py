@@ -266,6 +266,8 @@ def prepare(args, root=ROOT):
     own = dict(name=args.name, address=f'0x{address:08X}', size=size)
     if 'linker_sizes' in specification:
         own['linker_sizes'] = specification['linker_sizes']
+    if 'overlay_calls' in specification:
+        own['overlay_calls'] = specification['overlay_calls']
     if rodata:
         own['rodata'] = rodata
     cfg['functions'] = [own] + [f for f in cfg.get('functions', []) if f['name'] != args.name]
