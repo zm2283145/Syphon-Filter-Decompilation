@@ -711,6 +711,163 @@ void sub_8001D924(void *posPtr)
 #endif
 
 
+/* SF1 unit: camera_fov */
+/* 0x8001D9A4: sub_8001D9A4 (prototype counterpart in UnfilteredSyphon gamecam.c GameCameraUpdateAngle; retail name unknown).
+   Game camera angle update: aims the camera from the eye frame toward the watch frame, eases the eye angle 1/256 of the way
+   toward its channel-6 goal, then limits the yaw and pitch error by a dead zone derived from the channel-8 field of view
+   and the current camera-control mode. Scripted modes 3 and 9 take the channel-6 goal directly.
+   Original bug kept: like GameCameraPlaceOrbit and GameCameraSnapToTargets, retail copies the whole 16-byte channel-8
+   goal into an 8-byte field-of-view local when channel 8 is not scalar. In this routine the extra bytes land on the saved
+   s0/s1 slots at 176/180(sp). Channel 8 is scalar in every US mode table, so retail never takes that copy; the C keeps
+   it because the retail code contains it. This applies only to this routine and needs no audit waiver.
+   FORCED (register_hint): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon
+   (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body reads retail layouts. */
+#ifdef SF_PS1_MATCHING
+int32_t sub_8001D9A4(void)
+{
+    /* Team camera draft plus MrSapps/UnfilteredSyphon,
+       gamecam.c GameCameraUpdateAngle, with the author's permission.
+       Channel 8 is scalar in the US retail tables. */
+    /* FORCED: register_hint keeps the inlined watch result in v0. */
+    typedef struct { int16_t id; int16_t reserved; uint32_t flags; } Ref;
+    typedef struct { uint8_t prefix[20]; Ref *reference; uint8_t body[10]; uint8_t state; } Actor;
+    extern void sub_8001D924(void *);
+    extern const SfOffset4 SfByte_800101D0;
+    SfOffset4 dir, angle, scale;
+    SfAddress frames[2];
+    SfOffset4 at, from, eye, diff, cur;
+    SfOffset4 delta;
+    uint32_t fov[2];
+    int32_t down, up;
+#define X(v) ((int32_t)(v).word[0])
+#define Y(v) ((int32_t)(v).word[1])
+#define Z(v) ((int32_t)(v).word[2])
+#define GET_FRAME(which,what) CameraAccessFrameInfo((uint8_t *)gCamera,0,(which),(what))
+#define GOAL(index) (*(const SfOffset4 *)gCamera->move_channels[index].unknown_3c)
+#define GET_FIRST(index,source,out) if(gCamera->move_channels[index].word_04==0){out.word[0]=source.word[0];}else out=source
+#define MODE sf_game_camera_control.mode_58
+#define SCRIPT (*(const int32_t *)sf_game_camera_control.unknown_5c)
+#define WRAP(axis) {diff.word[axis]=angle.word[axis]-eye.word[axis]; if((int32_t)diff.word[axis]>2048)diff.word[axis]-=4096;else if((int32_t)diff.word[axis]<-2048)diff.word[axis]+=4096;}
+#define ALIGN() { GET_FRAME(1,7);dir=gCamera->move_scratch.packet_08; angle.word[1]=sf_math_arctan_provider(dir.word[0],dir.word[2]); EGSGeometryINT_VectorGetAngleFromXZPlane((int32_t *)dir.word,(int32_t *)angle.word);angle.word[2]=0;}
+#define APPLY() {scale.word[0]=1;scale.word[1]=1;scale.word[2]=0;sub_8001D924(&angle);}
+    angle=SfByte_800101D0;
+    scale=SfByte_800101D0;
+    GET_FRAME(1,0);
+    frames[0]=gCamera->move_scratch.unknown_00;
+    GET_FRAME(2,0);
+    frames[1]=gCamera->move_scratch.unknown_00;
+    if(frames[1]){
+        if((uint8_t)GameCameraCheckMode(0) && sf_game_camera_control.action_60==5){
+            ALIGN();
+            APPLY();
+        } else if(MODE==0 || SCRIPT==3 || SCRIPT==1){
+            GET_FIRST(6,GOAL(6),angle);
+            APPLY();
+        } else if(frames[0]==frames[1]){
+            ALIGN();
+            APPLY();
+        } else {
+            GET_FRAME(2,1);
+            at=gCamera->move_scratch.packet_08;
+            if(!sf_game_camera_control.requested_cut_86){
+                GET_FIRST(3,GOAL(3),from);
+            }else{
+                GET_FRAME(1,1);
+                from=gCamera->move_scratch.packet_08;
+            }
+            dir.word[0]=at.word[0]-from.word[0];
+            dir.word[2]=at.word[2]-from.word[2];
+            dir.word[1]=at.word[1]-from.word[1];
+            angle.word[1]=sf_math_arctan_provider(dir.word[0],dir.word[2]);
+            EGSGeometryINT_VectorGetAngleFromXZPlane((int32_t *)dir.word,(int32_t *)angle.word);
+            angle.word[2]=0;
+            GET_FIRST(6,GOAL(6),eye);
+            GET_FIRST(6,gCamera->move_channels[6].value_0c,cur);
+            delta.word[0]=eye.word[0]-cur.word[0];
+            delta.word[1]=eye.word[1]-cur.word[1];
+            delta.word[2]=eye.word[2]-cur.word[2];
+            delta.word[0]=X(delta)/256;
+            delta.word[1]=Y(delta)/256;
+            delta.word[2]=Z(delta)/256;
+            eye.word[0]=cur.word[0]+delta.word[0];
+            eye.word[1]=cur.word[1]+delta.word[1];
+            eye.word[2]=cur.word[2]+delta.word[2];
+            WRAP(0);
+            WRAP(1);
+            WRAP(2);
+            /* Port note: retail stores the full 16-byte channel-8 goal at 168..183(sp), so its last
+             * eight bytes overwrite the saved s0/s1 slots at 176/180. That path is unreachable in
+             * retail: channel 8 has type 0 in both mode tables (0x80103B78, 0x8010B790) and CameraSetMode
+             * copies that zero into word_04 (camera+3028), so only the first word is copied. A port that enables
+             * channel 8 must give this copy a 16-byte destination. */
+            if(gCamera->move_channels[8].word_04==0) fov[0]=GOAL(8).word[0]; else *(SfOffset4 *)fov=GOAL(8);
+
+            if(MODE==4||MODE==11)up=0;
+            else if(MODE==12)up=(int32_t)(7u*(int32_t)fov[0])/50;
+            else if(MODE==2||MODE==5){
+                register int32_t result __asm__("$2");
+                {
+                    Actor *primary=(Actor *)sf_game_camera_control.activation_object;
+                    Actor *watch;
+                    int32_t locked=0;
+                    if(primary && primary->reference && primary->reference->id>=0 && (primary->reference->flags&2)
+                       && (watch=*(Actor **)sf_game_camera_control.unknown_04) && watch->state==2)
+                        { uint32_t hidden=watch->reference->flags&32; locked=hidden==0; }
+                    result=locked;
+                }
+                up = result ? 0:(int32_t)(3u*(int32_t)fov[0])/8;
+            }else up=0;
+            if(Y(diff)>=up)angle.word[1]=eye.word[1]+(diff.word[1]-up);
+            else if(Y(diff)<=-up)angle.word[1]=eye.word[1]+(diff.word[1]+up);
+            else angle.word[1]=eye.word[1];
+            if(MODE==11||MODE==12)down=up=0;
+            else if(MODE==5){
+                up=(int32_t)fov[0]/4;
+                down=(int32_t)(0u-(uint32_t)(int32_t)fov[0])/4;
+            }else{
+                int32_t neg=(int32_t)(0u-(uint32_t)(int32_t)fov[0]);
+                up=(int32_t)(3u*neg)/64;
+                down=neg/8;
+            }
+            if(X(diff)>=up){
+                angle.word[0]=eye.word[0]+(diff.word[0]-up);
+            } else if(X(diff)<=down){
+                angle.word[0]=eye.word[0]+(diff.word[0]-down);
+            } else angle.word[0]=eye.word[0];
+            scale.word[0]=1;scale.word[1]=1;scale.word[2]=0;
+        }
+        gCamera->move_scratch.packet_08=angle;
+    }else if(SCRIPT==3){
+        GET_FIRST(6,GOAL(6),angle);
+        scale.word[0]=1;scale.word[1]=1;scale.word[2]=0;
+        gCamera->move_scratch.packet_08=angle;
+    }else if(SCRIPT==9){
+        GET_FIRST(6,GOAL(6),angle);
+        angle.word[1]+=34;
+        GET_FIRST(7,gCamera->move_channels[7].value_0c,eye);
+        scale.word[0]=1;scale.word[1]=1;scale.word[2]=0;
+        angle.word[0]=eye.word[0];
+        gCamera->move_scratch.packet_08=angle;
+    }else return 1;
+    gCamera->move_scratch.components_1c=scale;
+    gCamera->move_scratch.enabled_2c=0;
+    CameraAccessMoveInfo(gCamera,1,6,1);
+    return 1;
+}
+#undef X
+#undef Y
+#undef Z
+#undef GET_FRAME
+#undef GOAL
+#undef GET_FIRST
+#undef MODE
+#undef SCRIPT
+#undef WRAP
+#undef ALIGN
+#undef APPLY
+#endif
+
+
 /* SF1 unit: game_shape_ports part 3 of 14 */
 /* 0x8001E314: same instruction shape as Syphon Filter 2 (SCUS-94451) iGameCameraUpdateTargetOffset at 0x80033F60. Retail name unknown. */
 void sub_8001E314(void)
@@ -881,7 +1038,7 @@ void GameCameraSnapToTargets(void)
     extern void sfCcMoveInfo(SfCcCamera *, int32_t, int32_t, int32_t) __asm__("CameraAccessMoveInfo");
     extern int32_t sfCcOrbit(int32_t) __asm__("GameCameraPlaceOrbit");
     extern void sfCcWatch(SfGteVector *) __asm__("GameCameraSetLookAhead");
-    extern void sub_8001D9A4(void);
+    extern int32_t sub_8001D9A4(void);
     extern void sub_8001E314(void);
     extern void CameraMapTargetToView(void);
     extern void GameCameraClampCollision(void);
@@ -1061,7 +1218,7 @@ int32_t GameCameraUpdateCallback(void)
     extern int32_t GameCameraSetLookAhead(int32_t *);
     extern SfCeVec SfGameCamTargetScale;
     extern void GameCameraSnapToTargets(void);
-    extern void sub_8001D9A4(void);
+    extern int32_t sub_8001D9A4(void);
     extern void sub_8001E314(void);
     extern void CameraMapTargetToView(void);
     extern int32_t GameCameraClampCollision(void);
