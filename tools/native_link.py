@@ -441,6 +441,41 @@ def interface_storage(targets):
     yield 0x8011b874, 6 * 24, ('MAIN', name, 0x6c, 'SfRadarLinePolysC')
 
 
+def strip_storage(targets):
+    def check(name, offset, *words):
+        check_storage_words(targets, 'MAIN', name, offset, *words)
+
+    # Creation skips icon zero; the position update walks all 23 entries.
+    name = 'InterfaceModeRadarAnimate'
+    check(name, 0x6a4, 0x00008821, 0x3c108012, 0x2610b38c)
+    check(name, 0x6c4, 0x02002021, 0x02402821, 0x0c00e62a, 0x02603021, 0x26310001,
+          0x2a220017, 0x1440fff9, 0x2610000c)
+    check('SpriteSetMultiXY', 4, 0x00803821, 0x84e20000, 0x00004021, 0x00a25823,
+          0x84e20002, 0x8ce30004, 0, 0x18600010, 0x00c25023, 0x00004821, 0x8ce40008)
+    yield 0x8011b38c, 23 * 12, ('MAIN', name, 0x6cc, 'SfWeaponIconMultis')
+
+    name = 'InterfaceBuildWeaponStrip'
+    check(name, 0x40, 0x00009021, 0x2415feda, 0x0000a021)
+    check(name, 0x128, 0x3c108012, 0x2610c8f0, 0x02908021, 0x02002021, 0x01602821, 0x0c00e5de)
+    check(name, 0x14c, 0x2694000c, 0x0c00e648, 0x26520001)
+    check(name, 0x174, 0x2a420007, 0x1440ffb4)
+    check('SpriteCreateMulti', 0x2c, 0xa6000002, 0xa6000000, 0xae110008, 0x12600016, 0xae130004)
+    check('InterfaceDestroyWeaponStrip', 0x10, 0x3c108012, 0x2610c8f0)
+    check('InterfaceDestroyWeaponStrip', 0x50, 0x2a420007, 0x1440fff3, 0x2610000c)
+    yield 0x8011c8f0, 7 * 12, ('MAIN', name, 0x13c, 'sf_ui_groups')
+
+    name = 'InterfaceWeaponSelect'
+    check(name, 0x158, 0x3c128012, 0x2652c8c0, 0x02402021)
+    check(name, 0x174, 0x0c032052, 0x34e700c8, 0x26530018, 0x02602021)
+    check(name, 0x198, 0x0c032052)
+    check(name, 0x1b0, 0x3c108012, 0x2610c878, 0x02002021)
+    check(name, 0x1d8, 0x0c031f3b)
+    check(name, 0x1f0, 0x26110024, 0x02202021)
+    check(name, 0x214, 0x0c031f3b)
+    yield 0x8011c8c0, 2 * 24, ('MAIN', name, 0x174, 'SfWeaponSelectLines')
+    yield 0x8011c878, 2 * 36, ('MAIN', name, 0x1d8, 'SfWeaponSelectBoxes')
+
+
 def scrim_rectangles(targets):
     name = 'GameCameraScrimInit'
 
@@ -939,7 +974,8 @@ def add_storage(units, targets, folder, gp, sdk):
     for evidence in (player_storage, sprite_storage, display_storage, request_storage, message_storage,
                      polygon_storage, file_animation_storage, indexed_fields, hip_motion_storage,
                      collision_box_storage, fake_face_storage, collision_parameters, stream_request_storage,
-                     los_hit_storage, list_storage, target_storage, scrim_rectangles, interface_storage):
+                     los_hit_storage, list_storage, target_storage, scrim_rectangles, interface_storage,
+                     strip_storage):
         for addr, size, proof in evidence(targets):
             spans[addr, size] = proof
     sdk_bindings = {}

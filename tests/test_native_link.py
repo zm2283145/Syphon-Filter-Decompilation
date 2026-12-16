@@ -259,6 +259,20 @@ def test_hip_motion_stores_leave_every_fourth_byte_unclaimed():
         list(joint.hip_motion_storage(targets))
 
 
+def test_icon_position_walk_must_include_icon_zero():
+    update = bytearray(0x6e4)
+    struct.pack_into('<3I', update, 0x6a4, 0x00008821, 0x3c108012, 0x2610b38c)
+    struct.pack_into('<8I', update, 0x6c4, 0x02002021, 0x02402821, 0x0c00e62a, 0x02603021,
+                     0x26310001, 0x2a220017, 0x1440fff9, 0x2610000c)
+    setter = struct.pack('<12I', 0, 0x00803821, 0x84e20000, 0x00004021, 0x00a25823, 0x84e20002,
+                         0x8ce30004, 0, 0x18600010, 0x00c25023, 0x00004821, 0x8ce40008)
+    targets = {('MAIN', 'InterfaceModeRadarAnimate'): update, ('MAIN', 'SpriteSetMultiXY'): setter}
+    assert next(joint.strip_storage(targets))[:2] == (0x8011b38c, 276)
+    update[0x6ac] += 12
+    with pytest.raises(ValueError, match='InterfaceModeRadarAnimate'):
+        next(joint.strip_storage(targets))
+
+
 def test_interface_sprite_getter_must_match_the_creation_stride():
     setup = bytearray(0x118)
     struct.pack_into('<3I', setup, 0x10, 0x00008821, 0xafb40060, 0x0000a021)

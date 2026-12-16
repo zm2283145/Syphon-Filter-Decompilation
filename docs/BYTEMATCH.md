@@ -1005,6 +1005,11 @@ required or claimed by this reference.
 halfwords. `InterfaceForceOff` resets six 24-byte radar lines, a separate
 array from the five lines used by the radar frame.
 
+The icon creation loop starts at index one, but the position update visits
+all 23 entries including zero. Building and removing the selection strip
+both use seven 12-byte entries. Two 24-byte lines and two 36-byte boxes
+precede those entries and have separate packet builder calls.
+
 `SetupAllLoaded` tests and sets bit 31 of the sound count at bank offset
 12. The linker checks the mask, branch and read-modify-write sequence
 before treating `0x80000000` as a flag rather than an address.
