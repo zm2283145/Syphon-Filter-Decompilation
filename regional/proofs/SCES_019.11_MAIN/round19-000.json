@@ -1,0 +1,213 @@
+{
+ "schema_version": 1,
+ "version": "SCES_019.11_MAIN",
+ "executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
+ "published_us_pin": "92a4b4939ba736988114693bd085208b28a06a00",
+ "functions": [
+  {
+   "name": "ParticleRangeMask",
+   "proof": {
+    "published_us_pin": "92a4b4939ba736988114693bd085208b28a06a00",
+    "round": "round19",
+    "source_body_sha256": "3a58dac743c07e6c3585adfdc12db4b9e9c4bf44f86429abb3d2162ccf268d42",
+    "preprocessed_sha256": "77c80db76985dbe6656c2ec6883117e84a0a83e51b12be55081c302e5921f003",
+    "first_linked_artifact_sha256": "38f21edb488b901b5b40800529919cd5bffd34ab9f9dbb77df6590ce87dd40ab",
+    "second_linked_artifact_sha256": "38f21edb488b901b5b40800529919cd5bffd34ab9f9dbb77df6590ce87dd40ab",
+    "two_fresh_whole_artifacts_identical": true,
+    "full_function_sha256": "7e00c4388b182f20bd3651d33e56d9c36b62eb1d4b3dcde74f6ae07add4a27e2",
+    "candidate_count": 1,
+    "callers": [
+     {
+      "name": "ParticleGlassPaneCeiling",
+      "address": "0x800537f8",
+      "size": 1992,
+      "sha256": "22f51ef23fd89fe56f58ad6988faba7f94710c9e927c2d971a891ab6804cb016",
+      "genuine_jals": [
+       "0x80053924",
+       "0x80053930",
+       "0x8005393c"
+      ],
+      "us_address": "0x80052EF8",
+      "object_sha256": "b82d0a3314e703c4b35f330ad5675902ebe3df0e1b6e761eb9ff13dcd1c522ef",
+      "whole_linked_artifact_sha256": "a4def83d47c6f1631935000bf6e7e960691a3696787471f84009c7fbd65a51ca",
+      "named_original_C_relocation": "ParticleRangeMask"
+     },
+     {
+      "name": "ParticleGlassPaneWall",
+      "address": "0x80052d80",
+      "size": 2680,
+      "sha256": "5d4b5f951ff2550682b90a1090eecf4a07b2828078451bf2c10d9b87e8af7c0b",
+      "genuine_jals": [
+       "0x80052f90",
+       "0x80052f9c",
+       "0x80052fa8"
+      ],
+      "us_address": "0x80052480",
+      "object_sha256": "61f0ece363bb8c092e9f531a8f836083a20816a2958b0ccbf97cc35a5a7dadb2",
+      "whole_linked_artifact_sha256": "944790454ab9bbf5f589cb0d8ed4c21abdff5dac9b6fd4fd3f758b9a600b60a6",
+      "named_original_C_relocation": "ParticleRangeMask"
+     }
+    ],
+    "reference_pairs": [],
+    "independent_original": {
+     "executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
+     "core_sha256": "c9127533e6602f28799691d8d86f9fe8f078d49d27081602e0d97f21a26a577c",
+     "startup_gp": "0x801164e0",
+     "entry": "0x80052d48",
+     "exclusive_closed_C_end": "0x80052d80",
+     "preceding_return_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+     "preceding_exact_C": {
+      "name": "ParticleBuildGlass",
+      "source_path": "src/main/particle.c",
+      "us_address": "0x800520B0",
+      "address": "0x800529b0",
+      "size": 920,
+      "target_sha256": "963ce98d351863d17862f52c61d83639b39df0a85748f1f4e0f78676d1344918",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+       "-G8",
+       "--dont-force-G0"
+      ],
+      "counterpart_proof": {
+       "manifest": "regional/proofs/SCES_019.11_MAIN/round3-001.json",
+       "sha256": "70d4995c20e0df84a01c8a9c5ee97d98c5cf46010befa0f3439f4fa5d524e098"
+      }
+     },
+     "following_exact_C": {
+      "name": "ParticleGlassPaneWall",
+      "source_path": "src/main/particle.c",
+      "us_address": "0x80052480",
+      "address": "0x80052d80",
+      "size": 2680,
+      "target_sha256": "5d4b5f951ff2550682b90a1090eecf4a07b2828078451bf2c10d9b87e8af7c0b",
+      "compiler": "gcc-2.7.2-psx",
+      "assembler_flags": [
+       "-G8",
+       "--dont-force-G0",
+       "--expand-div",
+       "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset"
+      ],
+      "rodata": {
+       "address": "0x80011f60",
+       "size": 16,
+       "target_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+      },
+      "counterpart_proof": {
+       "manifest": "regional/proofs/SCES_019.11_MAIN/round4-000.json",
+       "sha256": "c34edc8a57a61dd7057b6083127039a22d1a4d97c9085ff0d0cb355a67f8144b"
+      }
+     },
+     "native_control_graph": {
+      "reachable_instruction_offsets": [
+       0,
+       8,
+       12,
+       20,
+       24,
+       28,
+       32,
+       36,
+       40,
+       44,
+       48
+      ],
+      "delay_slot_offsets": [
+       4,
+       16,
+       52
+      ],
+      "return_offsets": [
+       48
+      ],
+      "checked_reachable_end_exclusive": 56,
+      "unknown_transfers": [],
+      "external_tail_transfers": [],
+      "original_reachable_paths_closed": true,
+      "unknown_interior_offsets": [],
+      "trailing_context_bytes_not_assigned_to_code": 0
+     },
+     "no_global_or_callee_operands": true
+    },
+    "original_effects": [
+     {
+      "extent": -2147483648,
+      "return_value": 0,
+      "memory_unchanged": true,
+      "original_GTE_transfer_executed": false
+     },
+     {
+      "extent": -2147483647,
+      "return_value": 2147483647,
+      "memory_unchanged": true,
+      "original_GTE_transfer_executed": true
+     },
+     {
+      "extent": -65536,
+      "return_value": 2147483647,
+      "memory_unchanged": true,
+      "original_GTE_transfer_executed": true
+     },
+     {
+      "extent": -1,
+      "return_value": 2147483647,
+      "memory_unchanged": true,
+      "original_GTE_transfer_executed": true
+     },
+     {
+      "extent": 0,
+      "return_value": 0,
+      "memory_unchanged": true,
+      "original_GTE_transfer_executed": false
+     },
+     {
+      "extent": 1,
+      "return_value": 2147483647,
+      "memory_unchanged": true,
+      "original_GTE_transfer_executed": true
+     },
+     {
+      "extent": 2,
+      "return_value": 2147483647,
+      "memory_unchanged": true,
+      "original_GTE_transfer_executed": true
+     },
+     {
+      "extent": 3,
+      "return_value": 2147483647,
+      "memory_unchanged": true,
+      "original_GTE_transfer_executed": true
+     },
+     {
+      "extent": 65536,
+      "return_value": 2147483647,
+      "memory_unchanged": true,
+      "original_GTE_transfer_executed": true
+     },
+     {
+      "extent": 2147483647,
+      "return_value": 2147483647,
+      "memory_unchanged": true,
+      "original_GTE_transfer_executed": true
+     }
+    ],
+    "forced_match": [
+     "register_hint",
+     "asm_barrier",
+     "spelled_arithmetic",
+     "gte_lzc_asm"
+    ],
+    "source_approved_GTE_range": [
+     "0x80052460",
+     "0x80052470"
+    ],
+    "same_source_GTE_instruction_offsets": [
+     24,
+     40
+    ],
+    "code_classification": "published_existing_declared_forced_C_not_clean_C",
+    "new_assembly_approvals": 0,
+    "unique_C_bytes_added": 0
+   }
+  }
+ ]
+}

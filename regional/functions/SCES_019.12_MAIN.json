@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.12_MAIN",
  "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
- "verified_us_commit": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
+ "verified_us_commit": "92a4b4939ba736988114693bd085208b28a06a00",
  "functions": [
   {
    "name": "ReverbOn",
@@ -22233,6 +22233,29 @@
     "manifest": "regional/proofs/SCES_019.12_MAIN/round18-000.json",
     "sha256": "26fe3baeeefe167506f7b147c0676e37b72d7761161b0bab759698d0452471b0"
    }
+  },
+  {
+   "name": "ParticleRangeMask",
+   "address": "0x80052db8",
+   "source_path": "src/main/particle.c",
+   "us_address": "0x80052448",
+   "size": 56,
+   "target_sha256": "7e00c4388b182f20bd3651d33e56d9c36b62eb1d4b3dcde74f6ae07add4a27e2",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "forced_match": [
+    "register_hint",
+    "asm_barrier",
+    "spelled_arithmetic",
+    "gte_lzc_asm"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round19-000.json",
+    "sha256": "f0db6c2708f62855bc4e81eb75dd9cf254ccea179e1284445a994bd1a1b27a14"
+   }
   }
  ],
  "external_functions": [
@@ -23895,10 +23918,6 @@
   {
    "name": "SysSoundStopXAInRange",
    "address": "0x8006cca0"
-  },
-  {
-   "name": "ParticleRangeMask",
-   "address": "0x80052db8"
   },
   {
    "name": "TargetResolveShot",
@@ -29113,8 +29132,8 @@
    "access_width": 4
   }
  ],
- "verified_functions": 1243,
- "verified_bytes": 443816,
+ "verified_functions": 1244,
+ "verified_bytes": 443872,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -29365,6 +29384,20 @@
     {
      "path": "regional/proofs/SCES_019.12_MAIN/round18-000.json",
      "sha256": "59094cae502b0d90f19c9e2cc99fe7ea2e4aade932f7659f7abc1a3f2b679def"
+    }
+   ]
+  },
+  {
+   "published_us_pin": "92a4b4939ba736988114693bd085208b28a06a00",
+   "round": "round19",
+   "functions": 1,
+   "regional_verification_bytes": 56,
+   "unique_C_bytes": 0,
+   "first_compiler_receipt_sha256": "146cb1b1c76d17793dda414614cba86a1de4a8f8a176193b6366485d9e9fabc4",
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.12_MAIN/round19-000.json",
+     "sha256": "dc9731c51a473fba07557a1309aea5c464824182de640ef9097d7bbb2c6cd854"
     }
    ]
   }

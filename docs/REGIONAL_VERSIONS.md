@@ -154,6 +154,26 @@ supported overlay scope. Missing original contexts, bindings or complete C
 artifacts fail rather than reducing the scope or inventing credit.
 Large generated reports use compact JSON without dropping units or measures;
 the same source-only file limit still applies.
+
+Round19 transfers the published92a4b493 `ParticleRangeMask`56 body to each
+Japanese/PAL core: **336 regional verification bytes, zero unique C**. Every
+original root is individually unique within its authenticated core, sits in an
+existing exact56-byte native inventory span, and is bounded by the already-exact
+`ParticleBuildGlass` and `ParticleGlassPaneWall` bodies. Two complete exact C
+callers per release supply six genuine JALs and corresponding named object
+relocations. Ten original interpreter cases per release check zero, positive,
+negative and INT_MIN behavior, execute the existing GTE leading-zero transfer
+where reached, and leave modeled memory unchanged.
+
+This is the same **declared-forced C, not clean C** as US: register hint, empty
+asm barrier, spelled nontrapping arithmetic and the already-approved16-byte
+GTE source fragment remain explicitly recorded. No source, assembly instruction
+or assembly approval is added. The six complete first/second regional links
+are bit-identical; full current per-version compiler/report gates remain the
+publication authority. Native span names are promoted without splitting or
+changing any old matched span, global or callee address. The supported
+MovieOpen/INIT scopes, old core matches, alias and US acceptance stay unchanged.
+No new Data, provider, allocation or whole-bank credit is inferred.
 Source-only batches go to the sole SF1 publisher for report freeze and main
 publication. Local verification is not GitHub synchronization, and regional
 backlog does not block US acceptance.
