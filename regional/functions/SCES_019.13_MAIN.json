@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.13_MAIN",
  "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
- "verified_us_commit": "d3cb89c153e0a8274b0194feafb5604b064d938b",
+ "verified_us_commit": "58bee3802e8d4c715c50bcbebc69a3830ad44dc0",
  "functions": [
   {
    "name": "ReverbOn",
@@ -22423,6 +22423,42 @@
    },
    "compiler": "gcc-2.7.2-psx",
    "assembler_flags": []
+  },
+  {
+   "name": "iSaveCreateContinue",
+   "address": "0x80092e68",
+   "us_address": "0x80092834",
+   "size": 1288,
+   "target_sha256": "ec1cf1f70a6ebca658ed3b8e5ceebc476dc8de5e21b920c1ac89532f61d6a961",
+   "source_path": "src/main/save.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round41-000.json",
+    "sha256": "47f7614fb38dc4f21954131eab3f7f4fa15561059fcca0d42075efdfc111be0d"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=SfByte_80116B24,gObjPlayer,SfNpcObjectiveState,gameObjectsInfo,generatorInfo,gExeTick,gLevData,gLevelGameObjCount,gGabeSector,gNPCGeneratorCount,SfContinueData,gSaveLevelData"
+   ]
+  },
+  {
+   "name": "SaveRestoreContinue",
+   "address": "0x80093370",
+   "us_address": "0x80092D3C",
+   "size": 700,
+   "target_sha256": "e5464ff1985d0aab13549b9b79297d4578952a33b465ddc95c3b990a3e477637",
+   "source_path": "src/main/save.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round41-000.json",
+    "sha256": "124ae4ec09c91dab741d58f36d817543d621339c55e295253dc6a781dcc9246a"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo,generatorInfo,gExeTick,gLevData,gLevelGameObjCount,gGabeSector,gNPCGeneratorCount,SfContinueData,gSaveLevelData"
+   ]
   }
  ],
  "external_functions": [
@@ -23857,10 +23893,6 @@
   {
    "name": "FriendlyGobjSelectGroupEdge",
    "address": "0x80089f00"
-  },
-  {
-   "name": "iSaveCreateContinue",
-   "address": "0x80092e68"
   },
   {
    "name": "sub_80049E1C",
@@ -29673,10 +29705,38 @@
    "size": 4,
    "inferred_type": "Authored minimum32-bit checkpoint-string-pointer access view, not an original allocation",
    "identity_evidence": "Actual named SPECIAL pointer loads agree with separately bracketed complete Italian344B ObjectiveComplete reads+280/+300 and eight ordered named calls; its localized pointer-path variant remains original-only, no Data credit."
+  },
+  {
+   "name": "SfSaveSourceFile",
+   "address": "0x80013cf4",
+   "size": 9,
+   "inferred_type": "Authored minimum 9B save access view, not an original allocation",
+   "identity_evidence": "Independently bounded complete Create1288 and Restore700 originals supply complementary named operands; retained queue, physical INIT240 caller/table and actual current US source suppliers authenticate roles; no Data credit."
+  },
+  {
+   "name": "gNPCGeneratorCount",
+   "address": "0x8011762c",
+   "size": 4,
+   "inferred_type": "Authored minimum 4B save access view, not an original allocation",
+   "identity_evidence": "Independently bounded complete Create1288 and Restore700 originals supply complementary named operands; retained queue, physical INIT240 caller/table and actual current US source suppliers authenticate roles; no Data credit."
+  },
+  {
+   "name": "SfContinueData",
+   "address": "0x801225a0",
+   "size": 1756,
+   "inferred_type": "Authored minimum 1756B save access view, not an original allocation",
+   "identity_evidence": "Independently bounded complete Create1288 and Restore700 originals supply complementary named operands; retained queue, physical INIT240 caller/table and actual current US source suppliers authenticate roles; no Data credit."
+  },
+  {
+   "name": "gSaveLevelData",
+   "address": "0x801176d4",
+   "size": 4,
+   "inferred_type": "Authored minimum 4B save access view, not an original allocation",
+   "identity_evidence": "Independently bounded complete Create1288 and Restore700 originals supply complementary named operands; retained queue, physical INIT240 caller/table and actual current US source suppliers authenticate roles; no Data credit."
   }
  ],
- "verified_functions": 1518,
- "verified_bytes": 517928,
+ "verified_functions": 1520,
+ "verified_bytes": 519916,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -30219,6 +30279,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round40-000.json",
      "sha256": "70c7593fa37fb32cbf4d724d0bbd43415cdb30f307817ccce548e3248029355e"
+    }
+   ]
+  },
+  {
+   "round": "round41",
+   "published_us_pin": "58bee3802e8d4c715c50bcbebc69a3830ad44dc0",
+   "functions": 2,
+   "regional_verification_bytes": 1988,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round41-000.json",
+     "sha256": "888727e2a324f4811a36b245e87510c61a480c1e68566b3eddbd8579fff56104"
     }
    ]
   }

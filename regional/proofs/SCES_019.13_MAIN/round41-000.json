@@ -1,0 +1,4205 @@
+{
+ "schema_version": 1,
+ "version": "SCES_019.13_MAIN",
+ "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+ "published_us_pin": "58bee3802e8d4c715c50bcbebc69a3830ad44dc0",
+ "common_evidence": {
+  "authenticated_executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+  "queue": {
+   "name": "SaveCreateContinue",
+   "regional": true,
+   "size": 44,
+   "address": "0x80092e3c",
+   "current_source_body_sha256": "17be63a4f49a3a3dc45e66175836c52f3d6006ac0b152faf9bfd8367688b9fef",
+   "complete_object_sha256": "81462c8ef5a1a17ba6248afb128ead8627cd91a20f0e9455ac9cbe595a7eb250",
+   "complete_ELF_sha256": "ea298c0b1e633b80a6a72af9113263102ec2ce68e9b366e5eb11a7cec4d62d48"
+  },
+  "actual_named_retained_queue_pointer": {
+   "offset": 12,
+   "kind": "absolute",
+   "source_address": "0x80092834",
+   "target_address": "0x80092e68"
+  },
+  "original_INIT_player_setup": {
+   "name": "InitLevelPlayerSetup",
+   "address": "0x801544d4",
+   "size": 240,
+   "original_sha256": "8858613f3095ba241e112df5fbd62929762549f0b50a96b567e828d5a9d833ca",
+   "current_native_body_sha256": "d9a7b90552611b2e55fee61395b0b4d8a41db25700ad96a839e0f418ee282453",
+   "current_native_ELF_sha256": "d36c6909f8b58c4034f09220e3f534141cb1e6e9fc364f39f96b12b88a2d24ca",
+   "normalized_sha256": "1687b45f24cc60e8d825400cb6bf3b5481ee38440bfd900516291554fc488ac8",
+   "actual_named_SaveRestoreContinue_call": {
+    "offset": 108,
+    "kind": "jump",
+    "source_address": "0x80092d3c",
+    "target_address": "0x80093370"
+   },
+   "reference_pairs": [
+    {
+     "offset": 8,
+     "kind": "jump",
+     "source_address": "0x80034a58",
+     "target_address": "0x800352dc"
+    },
+    {
+     "offset": 16,
+     "kind": "jump",
+     "source_address": "0x80153578",
+     "target_address": "0x801542a0"
+    },
+    {
+     "offset": 24,
+     "kind": "jump",
+     "source_address": "0x80093530",
+     "target_address": "0x80093bc8"
+    },
+    {
+     "offset": 48,
+     "kind": "absolute",
+     "source_address": "0x80116af0",
+     "target_address": "0x801176c8"
+    },
+    {
+     "offset": 64,
+     "kind": "jump",
+     "source_address": "0x800922b8",
+     "target_address": "0x800928ec"
+    },
+    {
+     "offset": 72,
+     "kind": "jump",
+     "source_address": "0x80027c4c",
+     "target_address": "0x800284d0"
+    },
+    {
+     "offset": 80,
+     "kind": "jump",
+     "source_address": "0x8015386c",
+     "target_address": "0x80154594"
+    },
+    {
+     "offset": 92,
+     "kind": "absolute",
+     "source_address": "0x801163b1",
+     "target_address": "0x80116f74"
+    },
+    {
+     "offset": 108,
+     "kind": "jump",
+     "source_address": "0x80092d3c",
+     "target_address": "0x80093370"
+    },
+    {
+     "offset": 116,
+     "kind": "jump",
+     "source_address": "0x8015386c",
+     "target_address": "0x80154594"
+    },
+    {
+     "offset": 124,
+     "kind": "jump",
+     "source_address": "0x800922b8",
+     "target_address": "0x800928ec"
+    },
+    {
+     "offset": 136,
+     "kind": "absolute",
+     "source_address": "0x80130c88",
+     "target_address": "0x80131930"
+    },
+    {
+     "offset": 164,
+     "kind": "indexed_absolute",
+     "source_address": "0x8014c4a0",
+     "target_address": "0x8014d170"
+    },
+    {
+     "offset": 180,
+     "kind": "jump",
+     "source_address": "0x8009268c",
+     "target_address": "0x80092cc0"
+    },
+    {
+     "offset": 216,
+     "kind": "jump",
+     "source_address": "0x80015364",
+     "target_address": "0x80015bdc"
+    }
+   ],
+   "call_roles": [
+    {
+     "offset": 8,
+     "kind": "jump",
+     "source_address": "0x80034a58",
+     "target_address": "0x800352dc",
+     "actual_US_native_symbol": "sf_iplay_GameSysJoystickInit",
+     "independently_retained_MAIN_names": []
+    },
+    {
+     "offset": 16,
+     "kind": "jump",
+     "source_address": "0x80153578",
+     "target_address": "0x801542a0",
+     "actual_US_native_symbol": "sf_iplay_func_80153578",
+     "independently_retained_MAIN_names": []
+    },
+    {
+     "offset": 24,
+     "kind": "jump",
+     "source_address": "0x80093530",
+     "target_address": "0x80093bc8",
+     "actual_US_native_symbol": "sf_iplay_SaveIsPlayerVirginal",
+     "independently_retained_MAIN_names": []
+    },
+    {
+     "offset": 64,
+     "kind": "jump",
+     "source_address": "0x800922b8",
+     "target_address": "0x800928ec",
+     "actual_US_native_symbol": "sf_iplay_SaveObjectivesNTimersClear",
+     "independently_retained_MAIN_names": [
+      "SaveObjectivesNTimersClear"
+     ]
+    },
+    {
+     "offset": 72,
+     "kind": "jump",
+     "source_address": "0x80027c4c",
+     "target_address": "0x800284d0",
+     "actual_US_native_symbol": "sf_iplay_PlayerReinit",
+     "independently_retained_MAIN_names": []
+    },
+    {
+     "offset": 80,
+     "kind": "jump",
+     "source_address": "0x8015386c",
+     "target_address": "0x80154594",
+     "actual_US_native_symbol": "",
+     "independently_retained_MAIN_names": []
+    },
+    {
+     "offset": 108,
+     "kind": "jump",
+     "source_address": "0x80092d3c",
+     "target_address": "0x80093370",
+     "actual_US_native_symbol": "sf_iplay_SaveRestoreContinue",
+     "independently_retained_MAIN_names": []
+    },
+    {
+     "offset": 116,
+     "kind": "jump",
+     "source_address": "0x8015386c",
+     "target_address": "0x80154594",
+     "actual_US_native_symbol": "",
+     "independently_retained_MAIN_names": []
+    },
+    {
+     "offset": 124,
+     "kind": "jump",
+     "source_address": "0x800922b8",
+     "target_address": "0x800928ec",
+     "actual_US_native_symbol": "sf_iplay_SaveObjectivesNTimersClear",
+     "independently_retained_MAIN_names": [
+      "SaveObjectivesNTimersClear"
+     ]
+    },
+    {
+     "offset": 180,
+     "kind": "jump",
+     "source_address": "0x8009268c",
+     "target_address": "0x80092cc0",
+     "actual_US_native_symbol": "sf_iplay_SavePlayerRestore",
+     "independently_retained_MAIN_names": [
+      "SavePlayerRestore"
+     ]
+    },
+    {
+     "offset": 216,
+     "kind": "jump",
+     "source_address": "0x80015364",
+     "target_address": "0x80015bdc",
+     "actual_US_native_symbol": "sf_iplay_SysPostMessage",
+     "independently_retained_MAIN_names": [
+      "sub_80015364",
+      "SysPostMessage"
+     ]
+    }
+   ],
+   "physical_INIT_loader": {
+    "us_file": "73cba2c6e1a4354c55ecaf5faa2bc3124b900149fcd51847c7b48bb75145e051",
+    "us_base": "0x8014c0a8",
+    "italian_file": "f2bc38472151c5af38e873cce118c55db7b2714f72b99b8415d545aa8b093f30",
+    "italian_base": "0x8014cd70",
+    "size": 37016,
+    "setup": {
+     "address": "0x80015754",
+     "size": 24,
+     "sha256": "c022c5d42e8bc51afbf4c773cf2a617369d30a763eda16453cf523b03f9124b1"
+    },
+    "filename": {
+     "address": "0x80010064",
+     "size": 9,
+     "sha256": "8604a959d7b84c38c0a7eb24031fe81ed8989680a3ed292a21bb2a11b62bc75f"
+    },
+    "loader": {
+     "address": "0x80016278",
+     "size": 360,
+     "sha256": "93d004662e8cca8e534080379d9430b18afebf4771d9320cc765452445533322",
+     "normalized_sha256": "900a6fb5e7017a681036e949998af74d2fef65db7fefd51beaab3d72a81a023f",
+     "actual_address_roles": [
+      {
+       "offset": 48,
+       "kind": "jal",
+       "target": "0x800e5c90"
+      },
+      {
+       "offset": 72,
+       "kind": "j",
+       "target": "0x800163b8"
+      },
+      {
+       "offset": 84,
+       "low_offset": 88,
+       "kind": "RAM_address_pair",
+       "target": "0x8001008c"
+      },
+      {
+       "offset": 92,
+       "kind": "jal",
+       "target": "0x800ed5f4"
+      },
+      {
+       "offset": 108,
+       "kind": "jal",
+       "target": "0x800dfa14"
+      },
+      {
+       "offset": 128,
+       "kind": "jal",
+       "target": "0x800dfc68"
+      },
+      {
+       "offset": 136,
+       "low_offset": 140,
+       "kind": "RAM_address_pair",
+       "target": "0x8013e2d8"
+      },
+      {
+       "offset": 168,
+       "kind": "jal",
+       "target": "0x800dfcb8"
+      },
+      {
+       "offset": 184,
+       "kind": "jal",
+       "target": "0x800dfed0"
+      },
+      {
+       "offset": 192,
+       "kind": "j",
+       "target": "0x800162b4"
+      },
+      {
+       "offset": 208,
+       "low_offset": 212,
+       "kind": "RAM_address_pair",
+       "target": "0x8014cd70"
+      },
+      {
+       "offset": 216,
+       "low_offset": 220,
+       "kind": "RAM_address_pair",
+       "target": "0x801472d8"
+      },
+      {
+       "offset": 268,
+       "low_offset": 272,
+       "kind": "RAM_address_pair",
+       "target": "0x8013e2d8"
+      },
+      {
+       "offset": 280,
+       "kind": "jal",
+       "target": "0x800c74e0"
+      },
+      {
+       "offset": 292,
+       "kind": "jal",
+       "target": "0x800deed4"
+      },
+      {
+       "offset": 300,
+       "low_offset": 304,
+       "kind": "RAM_address_pair",
+       "target": "0x8010362c"
+      },
+      {
+       "offset": 308,
+       "kind": "jal",
+       "target": "0x800dfed0"
+      }
+     ],
+     "original_effect_cases": 2
+    },
+    "suffix": {
+     "address": "0x80015754",
+     "size": 124,
+     "sha256": "0ab4f53b518d30177cebdb337ab2d401c70be023ed616ea2425a459c665731db",
+     "original_ENTER_entry": "0x8014e4d4"
+    }
+   },
+   "independently_authenticated_following_original": {
+    "name": "InitAttachObjectPath",
+    "us": "0x8015389c",
+    "italian": "0x801545c4",
+    "size": 260,
+    "full_US_native_ELF_sha256": "54c48e8e56b30ae9ecaedeb331d3413a21369be503c79b8c20819de5ac8283f3",
+    "us_original_sha256": "29d881898ce1c1c7f06d4d3d296bcb08238ce0e48bc95c77ac5eceacab0b9b7a",
+    "italian_original_sha256": "cb59db9a038aeab7ce6ebcf4b4ea3112350aa854bcbfa57eabd9ef6a39f1542d",
+    "explicit_semantic_variants": [
+     {
+      "offset": 88,
+      "operation": "ADDIU_constant",
+      "destination": 7,
+      "us_value": 2403,
+      "italian_value": 2509
+     },
+     {
+      "offset": 208,
+      "operation": "ADDIU_constant",
+      "destination": 7,
+      "us_value": 2435,
+      "italian_value": 2541
+     }
+    ],
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      40,
+      44,
+      48,
+      56,
+      60,
+      64,
+      72,
+      76,
+      80,
+      84,
+      92,
+      96,
+      100,
+      108,
+      112,
+      116,
+      124,
+      132,
+      136,
+      140,
+      144,
+      152,
+      160,
+      164,
+      168,
+      172,
+      180,
+      184,
+      192,
+      196,
+      200,
+      204,
+      212,
+      216,
+      220,
+      224,
+      228,
+      232,
+      236,
+      240,
+      244,
+      248,
+      252
+     ],
+     "delay_slot_offsets": [
+      36,
+      52,
+      68,
+      88,
+      104,
+      120,
+      128,
+      148,
+      156,
+      176,
+      188,
+      208,
+      256
+     ],
+     "return_offsets": [
+      252
+     ],
+     "checked_reachable_end_exclusive": 260,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "reference_pairs": [
+     {
+      "offset": 48,
+      "kind": "jump",
+      "source_address": "0x80017140",
+      "target_address": "0x800179b8"
+     },
+     {
+      "offset": 80,
+      "kind": "absolute",
+      "source_address": "0x8014c284",
+      "target_address": "0x8014cf48"
+     },
+     {
+      "offset": 84,
+      "kind": "jump",
+      "source_address": "0x800ddc34",
+      "target_address": "0x800de754"
+     },
+     {
+      "offset": 152,
+      "kind": "jump",
+      "source_address": "0x80153988",
+      "target_address": "0x801546b0"
+     },
+     {
+      "offset": 172,
+      "kind": "jump",
+      "source_address": "0x80016a64",
+      "target_address": "0x800172dc"
+     },
+     {
+      "offset": 200,
+      "kind": "absolute",
+      "source_address": "0x8014c284",
+      "target_address": "0x8014cf48"
+     },
+     {
+      "offset": 204,
+      "kind": "jump",
+      "source_address": "0x800ddc34",
+      "target_address": "0x800de754"
+     }
+    ],
+    "original_context_only_no_C_credit": true,
+    "independently_bound_reference_roles": [
+     {
+      "offset": 48,
+      "symbols": [
+       "LevelGetPathInfo"
+      ],
+      "target": "0x800179b8",
+      "scope": "independently retained MAIN binding"
+     },
+     {
+      "offset": 84,
+      "symbols": [
+       "EGSDebugAssert",
+       "sf_ui_assert",
+       "sf_list_add_assert",
+       "sf_hog_open_assert"
+      ],
+      "target": "0x800de754",
+      "scope": "independently retained MAIN binding"
+     },
+     {
+      "offset": 172,
+      "symbols": [
+       "GameSysInitMoveInfo"
+      ],
+      "target": "0x800172dc",
+      "scope": "independently retained MAIN binding"
+     },
+     {
+      "offset": 204,
+      "symbols": [
+       "EGSDebugAssert",
+       "sf_ui_assert",
+       "sf_list_add_assert",
+       "sf_hog_open_assert"
+      ],
+      "target": "0x800de754",
+      "scope": "independently retained MAIN binding"
+     }
+    ]
+   },
+   "default_graph": {
+    "reachable_instruction_offsets": [
+     0,
+     4,
+     8,
+     16,
+     24,
+     32,
+     36,
+     44,
+     48,
+     52,
+     56,
+     64,
+     72,
+     80,
+     88,
+     92,
+     96,
+     100,
+     108,
+     116,
+     124,
+     132,
+     136,
+     140,
+     144,
+     148,
+     156,
+     160,
+     164,
+     168,
+     172,
+     180,
+     188,
+     192,
+     196,
+     200,
+     204,
+     208,
+     212,
+     216,
+     224,
+     228,
+     232
+    ],
+    "delay_slot_offsets": [
+     12,
+     20,
+     28,
+     40,
+     60,
+     68,
+     76,
+     84,
+     104,
+     112,
+     120,
+     128,
+     152,
+     176,
+     184,
+     220,
+     236
+    ],
+    "return_offsets": [
+     232
+    ],
+    "checked_reachable_end_exclusive": 240,
+    "unknown_transfers": [
+     {
+      "kind": "indirect_non_return_transfer",
+      "offset": 172
+     }
+    ],
+    "external_tail_transfers": [],
+    "original_reachable_paths_closed": false,
+    "unknown_interior_offsets": [],
+    "trailing_context_bytes_not_assigned_to_code": 0
+   },
+   "table": {
+    "address": "0x8014d170",
+    "size": 60,
+    "sha256": "eec1bb98994d6de0c2dbb7ab0d6ce3319bbba690f784252e6653afb30e39caa1",
+    "destinations": [
+     72,
+     180,
+     180,
+     180,
+     180,
+     72,
+     180,
+     72,
+     180,
+     180,
+     180,
+     72,
+     180,
+     180,
+     72
+    ],
+    "R_MIPS_32_count": 15,
+    "unsigned_guard_offset": 144,
+    "indirect_offset": 172,
+    "independently_resolved_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      16,
+      24,
+      32,
+      36,
+      44,
+      48,
+      52,
+      56,
+      64,
+      72,
+      80,
+      88,
+      92,
+      96,
+      100,
+      108,
+      116,
+      124,
+      132,
+      136,
+      140,
+      144,
+      148,
+      156,
+      160,
+      164,
+      168,
+      172,
+      180,
+      188,
+      192,
+      196,
+      200,
+      204,
+      208,
+      212,
+      216,
+      224,
+      228,
+      232
+     ],
+     "delay_slot_offsets": [
+      12,
+      20,
+      28,
+      40,
+      60,
+      68,
+      76,
+      84,
+      104,
+      112,
+      120,
+      128,
+      152,
+      176,
+      184,
+      220,
+      236
+     ],
+     "return_offsets": [
+      232
+     ],
+     "checked_reachable_end_exclusive": 240,
+     "all_instruction_slots_covered": true,
+     "all_transfers_resolved_in_scope": true
+    },
+    "unowned_alignment_bytes": 4
+   },
+   "C_and_Data_credit": 0,
+   "limitations": "Original-only INIT setup caller and its15-entry table; no helper/provider C, residency or all-bank claim."
+  },
+  "roots": [
+   {
+    "name": "iSaveCreateContinue",
+    "address": "0x80092e68",
+    "size": 1288,
+    "original_sha256": "ec1cf1f70a6ebca658ed3b8e5ceebc476dc8de5e21b920c1ac89532f61d6a961",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      52,
+      56,
+      60,
+      64,
+      68,
+      72,
+      76,
+      80,
+      88,
+      96,
+      100,
+      104,
+      108,
+      112,
+      120,
+      124,
+      128,
+      132,
+      140,
+      144,
+      148,
+      152,
+      156,
+      164,
+      168,
+      172,
+      176,
+      184,
+      188,
+      192,
+      196,
+      200,
+      204,
+      208,
+      212,
+      216,
+      220,
+      224,
+      228,
+      232,
+      236,
+      240,
+      244,
+      248,
+      252,
+      256,
+      260,
+      264,
+      268,
+      272,
+      276,
+      280,
+      284,
+      288,
+      292,
+      296,
+      300,
+      304,
+      308,
+      312,
+      316,
+      320,
+      324,
+      328,
+      332,
+      336,
+      340,
+      344,
+      348,
+      352,
+      356,
+      360,
+      364,
+      368,
+      372,
+      380,
+      384,
+      388,
+      392,
+      396,
+      400,
+      408,
+      412,
+      416,
+      420,
+      428,
+      432,
+      436,
+      440,
+      444,
+      448,
+      452,
+      456,
+      460,
+      464,
+      468,
+      472,
+      476,
+      480,
+      484,
+      488,
+      492,
+      496,
+      500,
+      504,
+      508,
+      512,
+      520,
+      524,
+      528,
+      532,
+      536,
+      544,
+      552,
+      556,
+      560,
+      564,
+      568,
+      572,
+      576,
+      580,
+      584,
+      588,
+      592,
+      596,
+      600,
+      604,
+      608,
+      612,
+      616,
+      624,
+      628,
+      632,
+      636,
+      640,
+      644,
+      648,
+      652,
+      656,
+      660,
+      664,
+      668,
+      672,
+      680,
+      684,
+      688,
+      692,
+      696,
+      704,
+      712,
+      716,
+      720,
+      724,
+      728,
+      736,
+      740,
+      748,
+      752,
+      756,
+      760,
+      764,
+      768,
+      772,
+      776,
+      780,
+      784,
+      788,
+      792,
+      800,
+      804,
+      808,
+      816,
+      820,
+      824,
+      828,
+      832,
+      836,
+      840,
+      844,
+      848,
+      852,
+      856,
+      860,
+      864,
+      868,
+      872,
+      876,
+      880,
+      884,
+      888,
+      892,
+      896,
+      900,
+      904,
+      912,
+      916,
+      920,
+      928,
+      932,
+      936,
+      944,
+      948,
+      952,
+      956,
+      960,
+      964,
+      968,
+      972,
+      976,
+      980,
+      984,
+      988,
+      996,
+      1000,
+      1004,
+      1008,
+      1016,
+      1020,
+      1024,
+      1028,
+      1032,
+      1036,
+      1040,
+      1044,
+      1052,
+      1056,
+      1060,
+      1064,
+      1072,
+      1076,
+      1080,
+      1084,
+      1092,
+      1096,
+      1100,
+      1104,
+      1108,
+      1112,
+      1116,
+      1120,
+      1124,
+      1128,
+      1132,
+      1140,
+      1144,
+      1148,
+      1156,
+      1160,
+      1164,
+      1168,
+      1172,
+      1176,
+      1180,
+      1184,
+      1188,
+      1192,
+      1196,
+      1200,
+      1204,
+      1208,
+      1212,
+      1216,
+      1220,
+      1224,
+      1228,
+      1236,
+      1240,
+      1244,
+      1248,
+      1252,
+      1256,
+      1260,
+      1264,
+      1268,
+      1272,
+      1276,
+      1280
+     ],
+     "delay_slot_offsets": [
+      48,
+      84,
+      92,
+      116,
+      136,
+      160,
+      180,
+      376,
+      404,
+      424,
+      516,
+      540,
+      548,
+      620,
+      676,
+      700,
+      708,
+      732,
+      744,
+      796,
+      812,
+      908,
+      924,
+      940,
+      992,
+      1012,
+      1048,
+      1068,
+      1088,
+      1136,
+      1152,
+      1232,
+      1284
+     ],
+     "return_offsets": [
+      1280
+     ],
+     "checked_reachable_end_exclusive": 1288,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "current_US": {
+     "name": "iSaveCreateContinue",
+     "regional": false,
+     "size": 1288,
+     "address": "0x80092834",
+     "current_source_body_sha256": "db7cbf53d8bae561f86755e2634e39f33fbca164ee7393cfa3835132c0061392",
+     "complete_object_sha256": "68187586e71750ac400fe3864cce8ab0c52f0ede4a52296f46e00605702b31fa",
+     "complete_ELF_sha256": "7068d9917f9061437a4cbb39cb80e88359db79e31aa79f5c6871df093ced6619"
+    },
+    "actual_assertion_line_differences": [
+     {
+      "offset": 136,
+      "US": 351,
+      "Italian": 352
+     },
+     {
+      "offset": 180,
+      "US": 352,
+      "Italian": 353
+     },
+     {
+      "offset": 424,
+      "US": 366,
+      "Italian": 367
+     },
+     {
+      "offset": 700,
+      "US": 397,
+      "Italian": 398
+     }
+    ],
+    "ordinary_normalized_original_sha256": "aa40286f36e2856b1c2132763a0b00d2b3cd7df3d9e9daaaed1b52f49c6ed90a",
+    "assertion_annotated_role_only_normalized_sha256": "4773d5979263b6b80928fa510912b52943527c45652ce3fead9a56b8f5c2bb64",
+    "actual_named_operands": [
+     {
+      "offset": 4,
+      "kind": "absolute",
+      "source_address": "0x80116b24",
+      "target_address": "0x801176fc",
+      "actual_named_US_object_symbol": "SfByte_80116B24",
+      "addend": 0
+     },
+     {
+      "offset": 56,
+      "kind": "absolute",
+      "source_address": "0x80116b9c",
+      "target_address": "0x80117774",
+      "actual_named_US_object_symbol": "gObjPlayer",
+      "addend": 0
+     },
+     {
+      "offset": 88,
+      "kind": "jump",
+      "source_address": "0x80092590",
+      "target_address": "0x80092bc4",
+      "actual_named_US_object_symbol": "SavePlayerPreserve",
+      "addend": 0
+     },
+     {
+      "offset": 100,
+      "kind": "absolute",
+      "source_address": "0x80116a5c",
+      "target_address": "0x80117634",
+      "actual_named_US_object_symbol": "gLevelGameObjCount",
+      "addend": 0
+     },
+     {
+      "offset": 128,
+      "kind": "absolute",
+      "source_address": "0x80013494",
+      "target_address": "0x80013cf4",
+      "actual_named_US_object_symbol": "SfSaveSourceFile",
+      "addend": 0
+     },
+     {
+      "offset": 132,
+      "kind": "jump",
+      "source_address": "0x800ddc34",
+      "target_address": "0x800de754",
+      "actual_named_US_object_symbol": "EGSDebugAssert",
+      "addend": 0
+     },
+     {
+      "offset": 144,
+      "kind": "absolute",
+      "source_address": "0x80116a54",
+      "target_address": "0x8011762c",
+      "actual_named_US_object_symbol": "gNPCGeneratorCount",
+      "addend": 0
+     },
+     {
+      "offset": 172,
+      "kind": "absolute",
+      "source_address": "0x80013494",
+      "target_address": "0x80013cf4",
+      "actual_named_US_object_symbol": "SfSaveSourceFile",
+      "addend": 0
+     },
+     {
+      "offset": 176,
+      "kind": "jump",
+      "source_address": "0x800ddc34",
+      "target_address": "0x800de754",
+      "actual_named_US_object_symbol": "EGSDebugAssert",
+      "addend": 0
+     },
+     {
+      "offset": 188,
+      "kind": "absolute",
+      "source_address": "0x80116946",
+      "target_address": "0x8011751e",
+      "actual_named_US_object_symbol": "gGabeSector",
+      "addend": 0
+     },
+     {
+      "offset": 196,
+      "kind": "absolute",
+      "source_address": "0x80116a60",
+      "target_address": "0x80117638",
+      "actual_named_US_object_symbol": "gLevData",
+      "addend": 0
+     },
+     {
+      "offset": 204,
+      "kind": "absolute",
+      "source_address": "0x80116b9c",
+      "target_address": "0x80117774",
+      "actual_named_US_object_symbol": "gObjPlayer",
+      "addend": 0
+     },
+     {
+      "offset": 212,
+      "kind": "absolute",
+      "source_address": "0x801218b8",
+      "target_address": "0x801225a0",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 0
+     },
+     {
+      "offset": 244,
+      "kind": "absolute",
+      "source_address": "0x80121954",
+      "target_address": "0x8012263c",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 156
+     },
+     {
+      "offset": 272,
+      "kind": "absolute",
+      "source_address": "0x80121958",
+      "target_address": "0x80122640",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 160
+     },
+     {
+      "offset": 304,
+      "kind": "absolute",
+      "source_address": "0x80121958",
+      "target_address": "0x80122640",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 160
+     },
+     {
+      "offset": 312,
+      "kind": "absolute",
+      "source_address": "0x8012195c",
+      "target_address": "0x80122644",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 164
+     },
+     {
+      "offset": 324,
+      "kind": "absolute",
+      "source_address": "0x80116b9c",
+      "target_address": "0x80117774",
+      "actual_named_US_object_symbol": "gObjPlayer",
+      "addend": 0
+     },
+     {
+      "offset": 332,
+      "kind": "absolute",
+      "source_address": "0x80121964",
+      "target_address": "0x8012264c",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 172
+     },
+     {
+      "offset": 372,
+      "kind": "jump",
+      "source_address": "0x80088acc",
+      "target_address": "0x80089348",
+      "actual_named_US_object_symbol": "FriendlyGobjGetReferenceY",
+      "addend": 0
+     },
+     {
+      "offset": 384,
+      "kind": "absolute",
+      "source_address": "0x8011699c",
+      "target_address": "0x80117574",
+      "actual_named_US_object_symbol": "SfNpcObjectiveState",
+      "addend": 0
+     },
+     {
+      "offset": 396,
+      "kind": "absolute",
+      "source_address": "0x80121968",
+      "target_address": "0x80122650",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 176
+     },
+     {
+      "offset": 416,
+      "kind": "absolute",
+      "source_address": "0x80013494",
+      "target_address": "0x80013cf4",
+      "actual_named_US_object_symbol": "SfSaveSourceFile",
+      "addend": 0
+     },
+     {
+      "offset": 420,
+      "kind": "jump",
+      "source_address": "0x800ddc34",
+      "target_address": "0x800de754",
+      "actual_named_US_object_symbol": "EGSDebugAssert",
+      "addend": 0
+     },
+     {
+      "offset": 432,
+      "kind": "absolute",
+      "source_address": "0x8011699c",
+      "target_address": "0x80117574",
+      "actual_named_US_object_symbol": "SfNpcObjectiveState",
+      "addend": 0
+     },
+     {
+      "offset": 448,
+      "kind": "absolute",
+      "source_address": "0x80121930",
+      "target_address": "0x80122618",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 120
+     },
+     {
+      "offset": 460,
+      "kind": "absolute",
+      "source_address": "0x80121934",
+      "target_address": "0x8012261c",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 124
+     },
+     {
+      "offset": 472,
+      "kind": "absolute",
+      "source_address": "0x80121938",
+      "target_address": "0x80122620",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 128
+     },
+     {
+      "offset": 484,
+      "kind": "absolute",
+      "source_address": "0x8012193c",
+      "target_address": "0x80122624",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 132
+     },
+     {
+      "offset": 496,
+      "kind": "absolute",
+      "source_address": "0x80121940",
+      "target_address": "0x80122628",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 136
+     },
+     {
+      "offset": 508,
+      "kind": "absolute",
+      "source_address": "0x80121944",
+      "target_address": "0x8012262c",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 140
+     },
+     {
+      "offset": 512,
+      "kind": "jump",
+      "source_address": "0x80040288",
+      "target_address": "0x80040c24",
+      "actual_named_US_object_symbol": "InterfaceCountdownGet",
+      "addend": 0
+     },
+     {
+      "offset": 532,
+      "kind": "absolute",
+      "source_address": "0x80121948",
+      "target_address": "0x80122630",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 144
+     },
+     {
+      "offset": 556,
+      "kind": "absolute",
+      "source_address": "0x80121948",
+      "target_address": "0x80122630",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 144
+     },
+     {
+      "offset": 572,
+      "kind": "absolute",
+      "source_address": "0x80116a5c",
+      "target_address": "0x80117634",
+      "actual_named_US_object_symbol": "gLevelGameObjCount",
+      "addend": 0
+     },
+     {
+      "offset": 588,
+      "kind": "indexed_absolute",
+      "source_address": "0x80121a90",
+      "target_address": "0x80122778",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 472
+     },
+     {
+      "offset": 600,
+      "kind": "indexed_absolute",
+      "source_address": "0x80121a92",
+      "target_address": "0x8012277a",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 474
+     },
+     {
+      "offset": 612,
+      "kind": "indexed_absolute",
+      "source_address": "0x80121a94",
+      "target_address": "0x8012277c",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 476
+     },
+     {
+      "offset": 628,
+      "kind": "absolute",
+      "source_address": "0x80121a90",
+      "target_address": "0x80122778",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 472
+     },
+     {
+      "offset": 656,
+      "kind": "absolute",
+      "source_address": "0x80115ccc",
+      "target_address": "0x801169a4",
+      "actual_named_US_object_symbol": "gameObjectsInfo",
+      "addend": 0
+     },
+     {
+      "offset": 692,
+      "kind": "absolute",
+      "source_address": "0x80013494",
+      "target_address": "0x80013cf4",
+      "actual_named_US_object_symbol": "SfSaveSourceFile",
+      "addend": 0
+     },
+     {
+      "offset": 696,
+      "kind": "jump",
+      "source_address": "0x800ddc34",
+      "target_address": "0x800de754",
+      "actual_named_US_object_symbol": "EGSDebugAssert",
+      "addend": 0
+     },
+     {
+      "offset": 904,
+      "kind": "jump",
+      "source_address": "0x80015364",
+      "target_address": "0x80015bdc",
+      "actual_named_US_object_symbol": "SysPostMessage",
+      "addend": 0
+     },
+     {
+      "offset": 976,
+      "kind": "absolute",
+      "source_address": "0x80116a5c",
+      "target_address": "0x80117634",
+      "actual_named_US_object_symbol": "gLevelGameObjCount",
+      "addend": 0
+     },
+     {
+      "offset": 1028,
+      "kind": "absolute",
+      "source_address": "0x80121a90",
+      "target_address": "0x80122778",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 472
+     },
+     {
+      "offset": 1076,
+      "kind": "absolute",
+      "source_address": "0x80116a54",
+      "target_address": "0x8011762c",
+      "actual_named_US_object_symbol": "gNPCGeneratorCount",
+      "addend": 0
+     },
+     {
+      "offset": 1096,
+      "kind": "absolute",
+      "source_address": "0x80121978",
+      "target_address": "0x80122660",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 192
+     },
+     {
+      "offset": 1104,
+      "kind": "absolute",
+      "source_address": "0x80116adc",
+      "target_address": "0x801176b4",
+      "actual_named_US_object_symbol": "generatorInfo",
+      "addend": 0
+     },
+     {
+      "offset": 1144,
+      "kind": "absolute",
+      "source_address": "0x80121ea0",
+      "target_address": "0x80122b88",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 1512
+     },
+     {
+      "offset": 1148,
+      "kind": "jump",
+      "source_address": "0x800478d0",
+      "target_address": "0x80048228",
+      "actual_named_US_object_symbol": "WeaponGetSaveInfo",
+      "addend": 0
+     },
+     {
+      "offset": 1168,
+      "kind": "absolute",
+      "source_address": "0x80116a5c",
+      "target_address": "0x80117634",
+      "actual_named_US_object_symbol": "gLevelGameObjCount",
+      "addend": 0
+     },
+     {
+      "offset": 1176,
+      "kind": "absolute",
+      "source_address": "0x80116a54",
+      "target_address": "0x8011762c",
+      "actual_named_US_object_symbol": "gNPCGeneratorCount",
+      "addend": 0
+     },
+     {
+      "offset": 1184,
+      "kind": "absolute",
+      "source_address": "0x80116afc",
+      "target_address": "0x801176d4",
+      "actual_named_US_object_symbol": "gSaveLevelData",
+      "addend": 0
+     },
+     {
+      "offset": 1192,
+      "kind": "absolute",
+      "source_address": "0x801218bc",
+      "target_address": "0x801225a4",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 4
+     },
+     {
+      "offset": 1200,
+      "kind": "absolute",
+      "source_address": "0x801218ba",
+      "target_address": "0x801225a2",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 2
+     },
+     {
+      "offset": 1208,
+      "kind": "absolute",
+      "source_address": "0x801218be",
+      "target_address": "0x801225a6",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 6
+     },
+     {
+      "offset": 1240,
+      "kind": "gp",
+      "source_address": "0x801163b1",
+      "target_address": "0x80116f74",
+      "actual_named_US_object_symbol": "SfByte_801163B1",
+      "addend": 0
+     }
+    ],
+    "canonical_C_qualification": false,
+    "current_credit": 0
+   },
+   {
+    "name": "SaveRestoreContinue",
+    "address": "0x80093370",
+    "size": 700,
+    "original_sha256": "e5464ff1985d0aab13549b9b79297d4578952a33b465ddc95c3b990a3e477637",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      44,
+      52,
+      60,
+      64,
+      68,
+      72,
+      76,
+      80,
+      84,
+      92,
+      96,
+      100,
+      104,
+      112,
+      116,
+      120,
+      124,
+      128,
+      132,
+      140,
+      144,
+      148,
+      152,
+      160,
+      164,
+      168,
+      172,
+      176,
+      180,
+      184,
+      188,
+      192,
+      196,
+      200,
+      208,
+      216,
+      224,
+      228,
+      232,
+      236,
+      240,
+      244,
+      248,
+      256,
+      260,
+      264,
+      268,
+      272,
+      276,
+      280,
+      284,
+      288,
+      292,
+      300,
+      304,
+      308,
+      312,
+      320,
+      324,
+      328,
+      332,
+      336,
+      340,
+      344,
+      348,
+      352,
+      356,
+      360,
+      364,
+      368,
+      376,
+      380,
+      384,
+      388,
+      392,
+      396,
+      404,
+      408,
+      412,
+      416,
+      424,
+      428,
+      432,
+      436,
+      440,
+      448,
+      452,
+      456,
+      460,
+      464,
+      468,
+      472,
+      476,
+      480,
+      484,
+      492,
+      496,
+      500,
+      504,
+      508,
+      512,
+      516,
+      520,
+      528,
+      532,
+      536,
+      540,
+      544,
+      552,
+      556,
+      560,
+      564,
+      572,
+      576,
+      580,
+      584,
+      588,
+      592,
+      596,
+      600,
+      604,
+      608,
+      616,
+      620,
+      624,
+      628,
+      632,
+      636,
+      640,
+      644,
+      648,
+      652,
+      660,
+      664,
+      668,
+      672,
+      676,
+      680,
+      684,
+      688,
+      692
+     ],
+     "delay_slot_offsets": [
+      40,
+      48,
+      56,
+      88,
+      108,
+      136,
+      156,
+      204,
+      212,
+      220,
+      252,
+      296,
+      316,
+      372,
+      400,
+      420,
+      444,
+      488,
+      524,
+      548,
+      568,
+      612,
+      656,
+      696
+     ],
+     "return_offsets": [
+      692
+     ],
+     "checked_reachable_end_exclusive": 700,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "current_US": {
+     "name": "SaveRestoreContinue",
+     "regional": false,
+     "size": 700,
+     "address": "0x80092D3C",
+     "current_source_body_sha256": "07ea5e509ee6a9e75f5bc0b1b5d1ee7407b55894a94ad74f16bccdf4890d40cc",
+     "complete_object_sha256": "fc80fa23e86eb8565bb35b11139c0e391eee93ae41eff1892ea3c40f2cb58ea6",
+     "complete_ELF_sha256": "77370a8dc1350c9f71e689bc6d12eb56e1e1cb400a0425006f15024fdcfdacd3"
+    },
+    "actual_assertion_line_differences": [
+     {
+      "offset": 108,
+      "US": 513,
+      "Italian": 514
+     },
+     {
+      "offset": 156,
+      "US": 514,
+      "Italian": 515
+     },
+     {
+      "offset": 444,
+      "US": 547,
+      "Italian": 548
+     }
+    ],
+    "ordinary_normalized_original_sha256": "f088b69c08cf0d8037b66f0bcede151dbc805e8723559de028b84abdbaedb9c2",
+    "assertion_annotated_role_only_normalized_sha256": "3600802ead2850a7d83068ac86a253d9947c4779071eb5d092119038ac106613",
+    "actual_named_operands": [
+     {
+      "offset": 0,
+      "kind": "gp",
+      "source_address": "0x801163b1",
+      "target_address": "0x80116f74",
+      "actual_named_US_object_symbol": "SfByte_801163B1",
+      "addend": 0
+     },
+     {
+      "offset": 52,
+      "kind": "jump",
+      "source_address": "0x8009268c",
+      "target_address": "0x80092cc0",
+      "actual_named_US_object_symbol": "SavePlayerRestore",
+      "addend": 0
+     },
+     {
+      "offset": 64,
+      "kind": "absolute",
+      "source_address": "0x801218ba",
+      "target_address": "0x801225a2",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 2
+     },
+     {
+      "offset": 76,
+      "kind": "absolute",
+      "source_address": "0x80116a5c",
+      "target_address": "0x80117634",
+      "actual_named_US_object_symbol": "gLevelGameObjCount",
+      "addend": 0
+     },
+     {
+      "offset": 100,
+      "kind": "absolute",
+      "source_address": "0x80013494",
+      "target_address": "0x80013cf4",
+      "actual_named_US_object_symbol": "SfSaveSourceFile",
+      "addend": 0
+     },
+     {
+      "offset": 104,
+      "kind": "jump",
+      "source_address": "0x800ddc34",
+      "target_address": "0x800de754",
+      "actual_named_US_object_symbol": "EGSDebugAssert",
+      "addend": 0
+     },
+     {
+      "offset": 116,
+      "kind": "absolute",
+      "source_address": "0x801218be",
+      "target_address": "0x801225a6",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 6
+     },
+     {
+      "offset": 124,
+      "kind": "absolute",
+      "source_address": "0x80116a54",
+      "target_address": "0x8011762c",
+      "actual_named_US_object_symbol": "gNPCGeneratorCount",
+      "addend": 0
+     },
+     {
+      "offset": 148,
+      "kind": "absolute",
+      "source_address": "0x80013494",
+      "target_address": "0x80013cf4",
+      "actual_named_US_object_symbol": "SfSaveSourceFile",
+      "addend": 0
+     },
+     {
+      "offset": 152,
+      "kind": "jump",
+      "source_address": "0x800ddc34",
+      "target_address": "0x800de754",
+      "actual_named_US_object_symbol": "EGSDebugAssert",
+      "addend": 0
+     },
+     {
+      "offset": 164,
+      "kind": "absolute",
+      "source_address": "0x80116a60",
+      "target_address": "0x80117638",
+      "actual_named_US_object_symbol": "gLevData",
+      "addend": 0
+     },
+     {
+      "offset": 172,
+      "kind": "absolute",
+      "source_address": "0x801218b8",
+      "target_address": "0x801225a0",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 0
+     },
+     {
+      "offset": 188,
+      "kind": "absolute",
+      "source_address": "0x801218b8",
+      "target_address": "0x801225a0",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 0
+     },
+     {
+      "offset": 196,
+      "kind": "absolute",
+      "source_address": "0x80116946",
+      "target_address": "0x8011751e",
+      "actual_named_US_object_symbol": "gGabeSector",
+      "addend": 0
+     },
+     {
+      "offset": 200,
+      "kind": "jump",
+      "source_address": "0x800821d4",
+      "target_address": "0x80082b34",
+      "actual_named_US_object_symbol": "TerrainZoomAndOrient",
+      "addend": 0
+     },
+     {
+      "offset": 208,
+      "kind": "jump",
+      "source_address": "0x800201f0",
+      "target_address": "0x80020a74",
+      "actual_named_US_object_symbol": "GameCameraRequestCutToBehind",
+      "addend": 0
+     },
+     {
+      "offset": 216,
+      "kind": "jump",
+      "source_address": "0x80047a0c",
+      "target_address": "0x80048364",
+      "actual_named_US_object_symbol": "WeaponRestoreSaveInfo",
+      "addend": 0
+     },
+     {
+      "offset": 228,
+      "kind": "absolute",
+      "source_address": "0x80121950",
+      "target_address": "0x80122638",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 152
+     },
+     {
+      "offset": 236,
+      "kind": "absolute",
+      "source_address": "0x80116a5c",
+      "target_address": "0x80117634",
+      "actual_named_US_object_symbol": "gLevelGameObjCount",
+      "addend": 0
+     },
+     {
+      "offset": 244,
+      "kind": "absolute",
+      "source_address": "0x80116a88",
+      "target_address": "0x80117660",
+      "actual_named_US_object_symbol": "gExeTick",
+      "addend": 0
+     },
+     {
+      "offset": 272,
+      "kind": "absolute",
+      "source_address": "0x80115ccc",
+      "target_address": "0x801169a4",
+      "actual_named_US_object_symbol": "gameObjectsInfo",
+      "addend": 0
+     },
+     {
+      "offset": 304,
+      "kind": "absolute",
+      "source_address": "0x80121a40",
+      "target_address": "0x80122728",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 392
+     },
+     {
+      "offset": 436,
+      "kind": "absolute",
+      "source_address": "0x80013494",
+      "target_address": "0x80013cf4",
+      "actual_named_US_object_symbol": "SfSaveSourceFile",
+      "addend": 0
+     },
+     {
+      "offset": 440,
+      "kind": "jump",
+      "source_address": "0x800ddc34",
+      "target_address": "0x800de754",
+      "actual_named_US_object_symbol": "EGSDebugAssert",
+      "addend": 0
+     },
+     {
+      "offset": 520,
+      "kind": "jump",
+      "source_address": "0x80015364",
+      "target_address": "0x80015bdc",
+      "actual_named_US_object_symbol": "SysPostMessage",
+      "addend": 0
+     },
+     {
+      "offset": 532,
+      "kind": "absolute",
+      "source_address": "0x80116a5c",
+      "target_address": "0x80117634",
+      "actual_named_US_object_symbol": "gLevelGameObjCount",
+      "addend": 0
+     },
+     {
+      "offset": 556,
+      "kind": "absolute",
+      "source_address": "0x80116a54",
+      "target_address": "0x8011762c",
+      "actual_named_US_object_symbol": "gNPCGeneratorCount",
+      "addend": 0
+     },
+     {
+      "offset": 576,
+      "kind": "absolute",
+      "source_address": "0x80116adc",
+      "target_address": "0x801176b4",
+      "actual_named_US_object_symbol": "generatorInfo",
+      "addend": 0
+     },
+     {
+      "offset": 584,
+      "kind": "absolute",
+      "source_address": "0x80121978",
+      "target_address": "0x80122660",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 192
+     },
+     {
+      "offset": 624,
+      "kind": "absolute",
+      "source_address": "0x80116afc",
+      "target_address": "0x801176d4",
+      "actual_named_US_object_symbol": "gSaveLevelData",
+      "addend": 0
+     },
+     {
+      "offset": 632,
+      "kind": "absolute",
+      "source_address": "0x80121f90",
+      "target_address": "0x80122c78",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 1752
+     }
+    ],
+    "canonical_C_qualification": false,
+    "current_credit": 0
+   }
+  ],
+  "four_complementary_minimum_views": [
+   {
+    "name": "SfSaveSourceFile",
+    "address": "0x80013cf4",
+    "minimum_size": 9,
+    "independently_named_complementary_original_accesses": [
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 128,
+      "decoded_base": "0x80013cf4",
+      "addend": 0
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 172,
+      "decoded_base": "0x80013cf4",
+      "addend": 0
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 416,
+      "decoded_base": "0x80013cf4",
+      "addend": 0
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 692,
+      "decoded_base": "0x80013cf4",
+      "addend": 0
+     },
+     {
+      "root": "SaveRestoreContinue",
+      "offset": 100,
+      "decoded_base": "0x80013cf4",
+      "addend": 0
+     },
+     {
+      "root": "SaveRestoreContinue",
+      "offset": 148,
+      "decoded_base": "0x80013cf4",
+      "addend": 0
+     },
+     {
+      "root": "SaveRestoreContinue",
+      "offset": 436,
+      "decoded_base": "0x80013cf4",
+      "addend": 0
+     }
+    ],
+    "no_original_allocation_or_Data_credit": true
+   },
+   {
+    "name": "gNPCGeneratorCount",
+    "address": "0x8011762c",
+    "minimum_size": 4,
+    "independently_named_complementary_original_accesses": [
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 144,
+      "decoded_base": "0x8011762c",
+      "addend": 0
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 1076,
+      "decoded_base": "0x8011762c",
+      "addend": 0
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 1176,
+      "decoded_base": "0x8011762c",
+      "addend": 0
+     },
+     {
+      "root": "SaveRestoreContinue",
+      "offset": 124,
+      "decoded_base": "0x8011762c",
+      "addend": 0
+     },
+     {
+      "root": "SaveRestoreContinue",
+      "offset": 556,
+      "decoded_base": "0x8011762c",
+      "addend": 0
+     }
+    ],
+    "no_original_allocation_or_Data_credit": true
+   },
+   {
+    "name": "SfContinueData",
+    "address": "0x801225a0",
+    "minimum_size": 1756,
+    "independently_named_complementary_original_accesses": [
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 212,
+      "decoded_base": "0x801225a0",
+      "addend": 0
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 244,
+      "decoded_base": "0x801225a0",
+      "addend": 156
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 272,
+      "decoded_base": "0x801225a0",
+      "addend": 160
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 304,
+      "decoded_base": "0x801225a0",
+      "addend": 160
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 312,
+      "decoded_base": "0x801225a0",
+      "addend": 164
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 332,
+      "decoded_base": "0x801225a0",
+      "addend": 172
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 396,
+      "decoded_base": "0x801225a0",
+      "addend": 176
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 448,
+      "decoded_base": "0x801225a0",
+      "addend": 120
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 460,
+      "decoded_base": "0x801225a0",
+      "addend": 124
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 472,
+      "decoded_base": "0x801225a0",
+      "addend": 128
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 484,
+      "decoded_base": "0x801225a0",
+      "addend": 132
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 496,
+      "decoded_base": "0x801225a0",
+      "addend": 136
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 508,
+      "decoded_base": "0x801225a0",
+      "addend": 140
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 532,
+      "decoded_base": "0x801225a0",
+      "addend": 144
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 556,
+      "decoded_base": "0x801225a0",
+      "addend": 144
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 588,
+      "decoded_base": "0x801225a0",
+      "addend": 472
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 600,
+      "decoded_base": "0x801225a0",
+      "addend": 474
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 612,
+      "decoded_base": "0x801225a0",
+      "addend": 476
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 628,
+      "decoded_base": "0x801225a0",
+      "addend": 472
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 1028,
+      "decoded_base": "0x801225a0",
+      "addend": 472
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 1096,
+      "decoded_base": "0x801225a0",
+      "addend": 192
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 1144,
+      "decoded_base": "0x801225a0",
+      "addend": 1512
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 1192,
+      "decoded_base": "0x801225a0",
+      "addend": 4
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 1200,
+      "decoded_base": "0x801225a0",
+      "addend": 2
+     },
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 1208,
+      "decoded_base": "0x801225a0",
+      "addend": 6
+     },
+     {
+      "root": "SaveRestoreContinue",
+      "offset": 64,
+      "decoded_base": "0x801225a0",
+      "addend": 2
+     },
+     {
+      "root": "SaveRestoreContinue",
+      "offset": 116,
+      "decoded_base": "0x801225a0",
+      "addend": 6
+     },
+     {
+      "root": "SaveRestoreContinue",
+      "offset": 172,
+      "decoded_base": "0x801225a0",
+      "addend": 0
+     },
+     {
+      "root": "SaveRestoreContinue",
+      "offset": 188,
+      "decoded_base": "0x801225a0",
+      "addend": 0
+     },
+     {
+      "root": "SaveRestoreContinue",
+      "offset": 228,
+      "decoded_base": "0x801225a0",
+      "addend": 152
+     },
+     {
+      "root": "SaveRestoreContinue",
+      "offset": 304,
+      "decoded_base": "0x801225a0",
+      "addend": 392
+     },
+     {
+      "root": "SaveRestoreContinue",
+      "offset": 584,
+      "decoded_base": "0x801225a0",
+      "addend": 192
+     },
+     {
+      "root": "SaveRestoreContinue",
+      "offset": 632,
+      "decoded_base": "0x801225a0",
+      "addend": 1752
+     }
+    ],
+    "no_original_allocation_or_Data_credit": true
+   },
+   {
+    "name": "gSaveLevelData",
+    "address": "0x801176d4",
+    "minimum_size": 4,
+    "independently_named_complementary_original_accesses": [
+     {
+      "root": "iSaveCreateContinue",
+      "offset": 1184,
+      "decoded_base": "0x801176d4",
+      "addend": 0
+     },
+     {
+      "root": "SaveRestoreContinue",
+      "offset": 624,
+      "decoded_base": "0x801176d4",
+      "addend": 0
+     }
+    ],
+    "no_original_allocation_or_Data_credit": true
+   }
+  ],
+  "existing_independent_alias": {
+   "name": "SavePlayerPreserve",
+   "regional": true,
+   "size": 252,
+   "address": "0x80092BC4",
+   "current_source_body_sha256": "1bc212ec97557272c578223c0c15947890d824993be99ab98771c73daa8cf57c",
+   "complete_object_sha256": "3153e5881f1dbfd171d251330b8921aad32fed4578bea4544145a5b6679f7f97",
+   "complete_ELF_sha256": "bf206b38daf5863c9348d14e5ecd75d5338f7d1edbff477d6e875ea1d82e96a9"
+  },
+  "limits": [
+   "Original-only evidence; seven assertion constants still need the sole source owner's canonical pin.",
+   "No privately edited C or complete Italian C links, no report credit.",
+   "Minimum1756B continue view denotes accessed offsets, not an original allocation.",
+   "INIT setup and its helper/provider entries remain original-only and bank-scoped.",
+   "No all-bank, Data, unique C or residency claim."
+  ],
+  "following_original_boundary": {
+   "address": "0x8009362c",
+   "original_size": 744,
+   "US_size": 692,
+   "original_sha256": "7fcdc1ee7381702bfb31cad17241526c0067fccd2376a67d8fdbfa2f1f696345",
+   "original_graph": {
+    "reachable_instruction_offsets": [
+     0,
+     4,
+     8,
+     12,
+     16,
+     20,
+     24,
+     28,
+     32,
+     36,
+     40,
+     44,
+     48,
+     52,
+     56,
+     60,
+     64,
+     72,
+     76,
+     80,
+     84,
+     88,
+     92,
+     96,
+     100,
+     104,
+     108,
+     112,
+     116,
+     120,
+     124,
+     128,
+     132,
+     136,
+     140,
+     148,
+     152,
+     156,
+     160,
+     164,
+     168,
+     172,
+     176,
+     180,
+     184,
+     188,
+     192,
+     196,
+     200,
+     208,
+     212,
+     216,
+     220,
+     224,
+     228,
+     232,
+     236,
+     240,
+     244,
+     248,
+     252,
+     260,
+     264,
+     268,
+     272,
+     276,
+     280,
+     284,
+     288,
+     292,
+     296,
+     300,
+     304,
+     308,
+     312,
+     316,
+     320,
+     324,
+     328,
+     332,
+     336,
+     340,
+     344,
+     348,
+     352,
+     360,
+     364,
+     368,
+     372,
+     376,
+     380,
+     384,
+     388,
+     392,
+     396,
+     400,
+     408,
+     412,
+     416,
+     424,
+     428,
+     432,
+     440,
+     444,
+     448,
+     456,
+     460,
+     464,
+     468,
+     472,
+     476,
+     480,
+     484,
+     488,
+     492,
+     496,
+     500,
+     504,
+     508,
+     512,
+     516,
+     520,
+     524,
+     528,
+     532,
+     536,
+     540,
+     544,
+     548,
+     552,
+     556,
+     560,
+     564,
+     568,
+     572,
+     580,
+     584,
+     588,
+     592,
+     596,
+     600,
+     604,
+     608,
+     612,
+     616,
+     620,
+     624,
+     628,
+     632,
+     636,
+     640,
+     644,
+     648,
+     652,
+     656,
+     660,
+     664,
+     672,
+     676,
+     680,
+     684,
+     688,
+     692,
+     700,
+     704,
+     708,
+     712,
+     716,
+     720,
+     724,
+     728,
+     732,
+     736
+    ],
+    "delay_slot_offsets": [
+     68,
+     144,
+     204,
+     256,
+     356,
+     404,
+     420,
+     436,
+     452,
+     576,
+     668,
+     696,
+     740
+    ],
+    "return_offsets": [
+     736
+    ],
+    "checked_reachable_end_exclusive": 744,
+    "unknown_transfers": [],
+    "external_tail_transfers": [],
+    "original_reachable_paths_closed": true,
+    "unknown_interior_offsets": [],
+    "trailing_context_bytes_not_assigned_to_code": 0
+   },
+   "current_US": {
+    "name": "SaveBuildMemoryCardBlock",
+    "regional": false,
+    "size": 692,
+    "address": "0x80092FF8",
+    "current_source_body_sha256": "673a29edb1b33231cadfc527036d561668005d13be00b28be66946b1e8c1c76e",
+    "complete_object_sha256": "e815270ce908c27bce794a9210f3eb40866ac34261c564ffc77dc5cf3c862eee",
+    "complete_ELF_sha256": "768ba7e81f917b1cf5ae285ed32f0a17b5d5a4cc15d03e9af22aaab239ca885f"
+   },
+   "matching_first_268_original_role_bytes_sha256": "7e1f8b0a8c0308ea006ae9bb5df58bc32453b9be21734c4beaa1936d93b07bdd",
+   "original_prefix_reference_pairs": [
+    {
+     "offset": 28,
+     "kind": "absolute",
+     "source_address": "0x8010baf4",
+     "target_address": "0x8010c654"
+    },
+    {
+     "offset": 52,
+     "kind": "indexed_absolute",
+     "source_address": "0x801217c3",
+     "target_address": "0x801224ab"
+    },
+    {
+     "offset": 80,
+     "kind": "absolute",
+     "source_address": "0x801217cc",
+     "target_address": "0x801224b4"
+    },
+    {
+     "offset": 92,
+     "kind": "absolute",
+     "source_address": "0x801218c4",
+     "target_address": "0x801225ac"
+    },
+    {
+     "offset": 152,
+     "kind": "absolute",
+     "source_address": "0x80121974",
+     "target_address": "0x8012265c"
+    },
+    {
+     "offset": 160,
+     "kind": "absolute",
+     "source_address": "0x80121976",
+     "target_address": "0x8012265e"
+    },
+    {
+     "offset": 168,
+     "kind": "absolute",
+     "source_address": "0x801218c0",
+     "target_address": "0x801225a8"
+    },
+    {
+     "offset": 176,
+     "kind": "absolute",
+     "source_address": "0x801217b8",
+     "target_address": "0x801224a0"
+    },
+    {
+     "offset": 188,
+     "kind": "absolute",
+     "source_address": "0x801217ba",
+     "target_address": "0x801224a2"
+    },
+    {
+     "offset": 196,
+     "kind": "absolute",
+     "source_address": "0x801217bd",
+     "target_address": "0x801224a5"
+    },
+    {
+     "offset": 200,
+     "kind": "jump",
+     "source_address": "0x800396f8",
+     "target_address": "0x8003a094"
+    },
+    {
+     "offset": 228,
+     "kind": "absolute",
+     "source_address": "0x801217bc",
+     "target_address": "0x801224a4"
+    },
+    {
+     "offset": 248,
+     "kind": "absolute",
+     "source_address": "0x801217bc",
+     "target_address": "0x801224a4"
+    },
+    {
+     "offset": 252,
+     "kind": "jump",
+     "source_address": "0x8003ca68",
+     "target_address": "0x8003d404"
+    }
+   ],
+   "ordered_named_call_roles": [
+    {
+     "US_named_offset": 200,
+     "original_Italian_offset": 200,
+     "name": "JoystickGetFlightControls",
+     "target": "0x8003a094",
+     "independently_retained_MAIN": true
+    },
+    {
+     "US_named_offset": 252,
+     "original_Italian_offset": 252,
+     "name": "InterfaceRadarIsOn",
+     "target": "0x8003d404",
+     "independently_retained_MAIN": true
+    },
+    {
+     "US_named_offset": 344,
+     "original_Italian_offset": 400,
+     "name": "SysSoundGetMasterVolume",
+     "target": "0x8006c1b4",
+     "independently_retained_MAIN": true
+    },
+    {
+     "US_named_offset": 360,
+     "original_Italian_offset": 416,
+     "name": "SysSoundGetMasterVolume",
+     "target": "0x8006c1b4",
+     "independently_retained_MAIN": true
+    },
+    {
+     "US_named_offset": 376,
+     "original_Italian_offset": 432,
+     "name": "SysSoundGetMasterVolume",
+     "target": "0x8006c1b4",
+     "independently_retained_MAIN": true
+    },
+    {
+     "US_named_offset": 392,
+     "original_Italian_offset": 448,
+     "name": "SysSoundGetStereoFlag",
+     "target": "0x8006c178",
+     "independently_retained_MAIN": false
+    }
+   ],
+   "original_only_stereo_getter": {
+    "name": "SysSoundGetStereoFlag",
+    "address": "0x8006c178",
+    "size": 12,
+    "original_sha256": "85863df76b2a62fd6fe7e105a6002c0a6620baf7f5926bc8242eb3c451aaf957",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4
+     ],
+     "delay_slot_offsets": [
+      8
+     ],
+     "return_offsets": [
+      4
+     ],
+     "checked_reachable_end_exclusive": 12,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "normalized_sha256": "adddae01c21a2070058023033ebb9187f1dd563804d865d4c617c6665506a265",
+    "reference_pairs": [
+     {
+      "offset": 0,
+      "kind": "gp",
+      "source_address": "0x80116023",
+      "target_address": "0x80116cbb"
+     }
+    ],
+    "current_US": {
+     "name": "SysSoundGetStereoFlag",
+     "regional": false,
+     "size": 12,
+     "address": "0x8006B818",
+     "current_source_body_sha256": "f45709141b0f48abf8edab52481b6147dac6e92c4ce7616c887c6419e7707354",
+     "complete_object_sha256": "118396c7a453933e42443953cd74f4a43ebaf691fb4316a8d7d68ddf2f2a478f",
+     "complete_ELF_sha256": "4de67ffbf3c087b8a44a47ec3b52b7bc7a88d00b72b25a86d8903982f9cc3e02"
+    },
+    "following_retained_anchor": {
+     "name": "SysSoundSetMasterVolume",
+     "regional": true,
+     "size": 48,
+     "address": "0x8006C184",
+     "current_source_body_sha256": "0c4cd817c7f5b1422380a21b0a8a85a92e1d0962295bfbfd3b29387ad7a48c5c",
+     "complete_object_sha256": "6848cc078c42a08162cddc7664e04703a91469d83f863c4daa9acf9dad976301",
+     "complete_ELF_sha256": "16917540b7a4111b5da83a445d3873a75789f90fa3eb48611ee3d86dcc478a28"
+    },
+    "C_and_Data_credit": 0
+   },
+   "extra_original_only_opaque_call": {
+    "offset": 352,
+    "target": "0x800d8e0c",
+    "provider_C_credit": 0
+   },
+   "following_original_accessor": {
+    "address": "0x80093914",
+    "size": 48,
+    "original_sha256": "b9662fa99cea3fb5f44af4fd2627a061bc688eabec1f39d591911d76a84f8a9a",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      24,
+      28,
+      32,
+      36,
+      40
+     ],
+     "delay_slot_offsets": [
+      20,
+      44
+     ],
+     "return_offsets": [
+      40
+     ],
+     "checked_reachable_end_exclusive": 48,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "normalized_sha256": "ad446088bd117ade9521e913ab0bf911b61281cd4643e4363944136f8941281c",
+    "reference_pairs": [
+     {
+      "offset": 4,
+      "kind": "absolute",
+      "source_address": "0x801217b8",
+      "target_address": "0x801224a0"
+     },
+     {
+      "offset": 28,
+      "kind": "absolute",
+      "source_address": "0x80121838",
+      "target_address": "0x80122520"
+     }
+    ],
+    "current_US": {
+     "name": "SaveGetMemoryCardBlock",
+     "regional": false,
+     "size": 48,
+     "address": "0x800932AC",
+     "current_source_body_sha256": "0192e059e68a8026f9307229cb30005d882ccfcf49228a964c53ff83871b2dde",
+     "complete_object_sha256": "95f89eed064003c871cabe6430d8596fe48432a2cb7a81172c205b5abc43a04c",
+     "complete_ELF_sha256": "ce529a4ee2f95fa3db0e8198663099b45ccb6422d50fce28aa018fc432a3dbe0"
+    }
+   },
+   "inventory_entry": {
+    "name": "unidentified_code_8009362C",
+    "address": "0x8009362c",
+    "evidence": [
+     "independently_closed_original_after_SaveRestoreContinue_700",
+     "complete_original_744B_variant_six_named_roles_five_retained_original_stereo12_extra_opaque_call_accessor48_no_C_credit"
+    ]
+   },
+   "C_and_Data_credit": 0,
+   "limits": "The following Italian744B original is a real US692B variant, including an extra opaque helper. It supplies only the end boundary; no source or provider equivalence."
+  },
+  "role_receipt_limits_superseded_only_for_two_linked_roots": [
+   "Seven assertion constants now come from the actual published canonical pin, not private C or patched linked bytes.",
+   "Complete unmodified Italian original bodies are compared against ordinary full C links twice each.",
+   "Original-only INIT setup and all provider/table/helper contexts still receive no C, Data or residency credit.",
+   "Minimum views are accessed offsets only, not inferred original allocations."
+  ]
+ },
+ "functions": [
+  {
+   "name": "iSaveCreateContinue",
+   "proof": {
+    "name": "iSaveCreateContinue",
+    "address": "0x80092e68",
+    "us_address": "0x80092834",
+    "size": 1288,
+    "target_sha256": "ec1cf1f70a6ebca658ed3b8e5ceebc476dc8de5e21b920c1ac89532f61d6a961",
+    "source_path": "src/main/save.c",
+    "current_source_body_sha256": "db7cbf53d8bae561f86755e2634e39f33fbca164ee7393cfa3835132c0061392",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      52,
+      56,
+      60,
+      64,
+      68,
+      72,
+      76,
+      80,
+      88,
+      96,
+      100,
+      104,
+      108,
+      112,
+      120,
+      124,
+      128,
+      132,
+      140,
+      144,
+      148,
+      152,
+      156,
+      164,
+      168,
+      172,
+      176,
+      184,
+      188,
+      192,
+      196,
+      200,
+      204,
+      208,
+      212,
+      216,
+      220,
+      224,
+      228,
+      232,
+      236,
+      240,
+      244,
+      248,
+      252,
+      256,
+      260,
+      264,
+      268,
+      272,
+      276,
+      280,
+      284,
+      288,
+      292,
+      296,
+      300,
+      304,
+      308,
+      312,
+      316,
+      320,
+      324,
+      328,
+      332,
+      336,
+      340,
+      344,
+      348,
+      352,
+      356,
+      360,
+      364,
+      368,
+      372,
+      380,
+      384,
+      388,
+      392,
+      396,
+      400,
+      408,
+      412,
+      416,
+      420,
+      428,
+      432,
+      436,
+      440,
+      444,
+      448,
+      452,
+      456,
+      460,
+      464,
+      468,
+      472,
+      476,
+      480,
+      484,
+      488,
+      492,
+      496,
+      500,
+      504,
+      508,
+      512,
+      520,
+      524,
+      528,
+      532,
+      536,
+      544,
+      552,
+      556,
+      560,
+      564,
+      568,
+      572,
+      576,
+      580,
+      584,
+      588,
+      592,
+      596,
+      600,
+      604,
+      608,
+      612,
+      616,
+      624,
+      628,
+      632,
+      636,
+      640,
+      644,
+      648,
+      652,
+      656,
+      660,
+      664,
+      668,
+      672,
+      680,
+      684,
+      688,
+      692,
+      696,
+      704,
+      712,
+      716,
+      720,
+      724,
+      728,
+      736,
+      740,
+      748,
+      752,
+      756,
+      760,
+      764,
+      768,
+      772,
+      776,
+      780,
+      784,
+      788,
+      792,
+      800,
+      804,
+      808,
+      816,
+      820,
+      824,
+      828,
+      832,
+      836,
+      840,
+      844,
+      848,
+      852,
+      856,
+      860,
+      864,
+      868,
+      872,
+      876,
+      880,
+      884,
+      888,
+      892,
+      896,
+      900,
+      904,
+      912,
+      916,
+      920,
+      928,
+      932,
+      936,
+      944,
+      948,
+      952,
+      956,
+      960,
+      964,
+      968,
+      972,
+      976,
+      980,
+      984,
+      988,
+      996,
+      1000,
+      1004,
+      1008,
+      1016,
+      1020,
+      1024,
+      1028,
+      1032,
+      1036,
+      1040,
+      1044,
+      1052,
+      1056,
+      1060,
+      1064,
+      1072,
+      1076,
+      1080,
+      1084,
+      1092,
+      1096,
+      1100,
+      1104,
+      1108,
+      1112,
+      1116,
+      1120,
+      1124,
+      1128,
+      1132,
+      1140,
+      1144,
+      1148,
+      1156,
+      1160,
+      1164,
+      1168,
+      1172,
+      1176,
+      1180,
+      1184,
+      1188,
+      1192,
+      1196,
+      1200,
+      1204,
+      1208,
+      1212,
+      1216,
+      1220,
+      1224,
+      1228,
+      1236,
+      1240,
+      1244,
+      1248,
+      1252,
+      1256,
+      1260,
+      1264,
+      1268,
+      1272,
+      1276,
+      1280
+     ],
+     "delay_slot_offsets": [
+      48,
+      84,
+      92,
+      116,
+      136,
+      160,
+      180,
+      376,
+      404,
+      424,
+      516,
+      540,
+      548,
+      620,
+      676,
+      700,
+      708,
+      732,
+      744,
+      796,
+      812,
+      908,
+      924,
+      940,
+      992,
+      1012,
+      1048,
+      1068,
+      1088,
+      1136,
+      1152,
+      1232,
+      1284
+     ],
+     "return_offsets": [
+      1280
+     ],
+     "checked_reachable_end_exclusive": 1288,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "named_current_US_object_operands": [
+     {
+      "offset": 4,
+      "kind": "absolute",
+      "source_address": "0x80116b24",
+      "target_address": "0x801176fc",
+      "actual_named_US_object_symbol": "SfByte_80116B24",
+      "addend": 0
+     },
+     {
+      "offset": 56,
+      "kind": "absolute",
+      "source_address": "0x80116b9c",
+      "target_address": "0x80117774",
+      "actual_named_US_object_symbol": "gObjPlayer",
+      "addend": 0
+     },
+     {
+      "offset": 88,
+      "kind": "jump",
+      "source_address": "0x80092590",
+      "target_address": "0x80092bc4",
+      "actual_named_US_object_symbol": "SavePlayerPreserve",
+      "addend": 0
+     },
+     {
+      "offset": 100,
+      "kind": "absolute",
+      "source_address": "0x80116a5c",
+      "target_address": "0x80117634",
+      "actual_named_US_object_symbol": "gLevelGameObjCount",
+      "addend": 0
+     },
+     {
+      "offset": 128,
+      "kind": "absolute",
+      "source_address": "0x80013494",
+      "target_address": "0x80013cf4",
+      "actual_named_US_object_symbol": "SfSaveSourceFile",
+      "addend": 0
+     },
+     {
+      "offset": 132,
+      "kind": "jump",
+      "source_address": "0x800ddc34",
+      "target_address": "0x800de754",
+      "actual_named_US_object_symbol": "EGSDebugAssert",
+      "addend": 0
+     },
+     {
+      "offset": 144,
+      "kind": "absolute",
+      "source_address": "0x80116a54",
+      "target_address": "0x8011762c",
+      "actual_named_US_object_symbol": "gNPCGeneratorCount",
+      "addend": 0
+     },
+     {
+      "offset": 172,
+      "kind": "absolute",
+      "source_address": "0x80013494",
+      "target_address": "0x80013cf4",
+      "actual_named_US_object_symbol": "SfSaveSourceFile",
+      "addend": 0
+     },
+     {
+      "offset": 176,
+      "kind": "jump",
+      "source_address": "0x800ddc34",
+      "target_address": "0x800de754",
+      "actual_named_US_object_symbol": "EGSDebugAssert",
+      "addend": 0
+     },
+     {
+      "offset": 188,
+      "kind": "absolute",
+      "source_address": "0x80116946",
+      "target_address": "0x8011751e",
+      "actual_named_US_object_symbol": "gGabeSector",
+      "addend": 0
+     },
+     {
+      "offset": 196,
+      "kind": "absolute",
+      "source_address": "0x80116a60",
+      "target_address": "0x80117638",
+      "actual_named_US_object_symbol": "gLevData",
+      "addend": 0
+     },
+     {
+      "offset": 204,
+      "kind": "absolute",
+      "source_address": "0x80116b9c",
+      "target_address": "0x80117774",
+      "actual_named_US_object_symbol": "gObjPlayer",
+      "addend": 0
+     },
+     {
+      "offset": 212,
+      "kind": "absolute",
+      "source_address": "0x801218b8",
+      "target_address": "0x801225a0",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 0
+     },
+     {
+      "offset": 244,
+      "kind": "absolute",
+      "source_address": "0x80121954",
+      "target_address": "0x8012263c",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 156
+     },
+     {
+      "offset": 272,
+      "kind": "absolute",
+      "source_address": "0x80121958",
+      "target_address": "0x80122640",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 160
+     },
+     {
+      "offset": 304,
+      "kind": "absolute",
+      "source_address": "0x80121958",
+      "target_address": "0x80122640",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 160
+     },
+     {
+      "offset": 312,
+      "kind": "absolute",
+      "source_address": "0x8012195c",
+      "target_address": "0x80122644",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 164
+     },
+     {
+      "offset": 324,
+      "kind": "absolute",
+      "source_address": "0x80116b9c",
+      "target_address": "0x80117774",
+      "actual_named_US_object_symbol": "gObjPlayer",
+      "addend": 0
+     },
+     {
+      "offset": 332,
+      "kind": "absolute",
+      "source_address": "0x80121964",
+      "target_address": "0x8012264c",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 172
+     },
+     {
+      "offset": 372,
+      "kind": "jump",
+      "source_address": "0x80088acc",
+      "target_address": "0x80089348",
+      "actual_named_US_object_symbol": "FriendlyGobjGetReferenceY",
+      "addend": 0
+     },
+     {
+      "offset": 384,
+      "kind": "absolute",
+      "source_address": "0x8011699c",
+      "target_address": "0x80117574",
+      "actual_named_US_object_symbol": "SfNpcObjectiveState",
+      "addend": 0
+     },
+     {
+      "offset": 396,
+      "kind": "absolute",
+      "source_address": "0x80121968",
+      "target_address": "0x80122650",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 176
+     },
+     {
+      "offset": 416,
+      "kind": "absolute",
+      "source_address": "0x80013494",
+      "target_address": "0x80013cf4",
+      "actual_named_US_object_symbol": "SfSaveSourceFile",
+      "addend": 0
+     },
+     {
+      "offset": 420,
+      "kind": "jump",
+      "source_address": "0x800ddc34",
+      "target_address": "0x800de754",
+      "actual_named_US_object_symbol": "EGSDebugAssert",
+      "addend": 0
+     },
+     {
+      "offset": 432,
+      "kind": "absolute",
+      "source_address": "0x8011699c",
+      "target_address": "0x80117574",
+      "actual_named_US_object_symbol": "SfNpcObjectiveState",
+      "addend": 0
+     },
+     {
+      "offset": 448,
+      "kind": "absolute",
+      "source_address": "0x80121930",
+      "target_address": "0x80122618",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 120
+     },
+     {
+      "offset": 460,
+      "kind": "absolute",
+      "source_address": "0x80121934",
+      "target_address": "0x8012261c",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 124
+     },
+     {
+      "offset": 472,
+      "kind": "absolute",
+      "source_address": "0x80121938",
+      "target_address": "0x80122620",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 128
+     },
+     {
+      "offset": 484,
+      "kind": "absolute",
+      "source_address": "0x8012193c",
+      "target_address": "0x80122624",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 132
+     },
+     {
+      "offset": 496,
+      "kind": "absolute",
+      "source_address": "0x80121940",
+      "target_address": "0x80122628",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 136
+     },
+     {
+      "offset": 508,
+      "kind": "absolute",
+      "source_address": "0x80121944",
+      "target_address": "0x8012262c",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 140
+     },
+     {
+      "offset": 512,
+      "kind": "jump",
+      "source_address": "0x80040288",
+      "target_address": "0x80040c24",
+      "actual_named_US_object_symbol": "InterfaceCountdownGet",
+      "addend": 0
+     },
+     {
+      "offset": 532,
+      "kind": "absolute",
+      "source_address": "0x80121948",
+      "target_address": "0x80122630",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 144
+     },
+     {
+      "offset": 556,
+      "kind": "absolute",
+      "source_address": "0x80121948",
+      "target_address": "0x80122630",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 144
+     },
+     {
+      "offset": 572,
+      "kind": "absolute",
+      "source_address": "0x80116a5c",
+      "target_address": "0x80117634",
+      "actual_named_US_object_symbol": "gLevelGameObjCount",
+      "addend": 0
+     },
+     {
+      "offset": 588,
+      "kind": "indexed_absolute",
+      "source_address": "0x80121a90",
+      "target_address": "0x80122778",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 472
+     },
+     {
+      "offset": 600,
+      "kind": "indexed_absolute",
+      "source_address": "0x80121a92",
+      "target_address": "0x8012277a",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 474
+     },
+     {
+      "offset": 612,
+      "kind": "indexed_absolute",
+      "source_address": "0x80121a94",
+      "target_address": "0x8012277c",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 476
+     },
+     {
+      "offset": 628,
+      "kind": "absolute",
+      "source_address": "0x80121a90",
+      "target_address": "0x80122778",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 472
+     },
+     {
+      "offset": 656,
+      "kind": "absolute",
+      "source_address": "0x80115ccc",
+      "target_address": "0x801169a4",
+      "actual_named_US_object_symbol": "gameObjectsInfo",
+      "addend": 0
+     },
+     {
+      "offset": 692,
+      "kind": "absolute",
+      "source_address": "0x80013494",
+      "target_address": "0x80013cf4",
+      "actual_named_US_object_symbol": "SfSaveSourceFile",
+      "addend": 0
+     },
+     {
+      "offset": 696,
+      "kind": "jump",
+      "source_address": "0x800ddc34",
+      "target_address": "0x800de754",
+      "actual_named_US_object_symbol": "EGSDebugAssert",
+      "addend": 0
+     },
+     {
+      "offset": 904,
+      "kind": "jump",
+      "source_address": "0x80015364",
+      "target_address": "0x80015bdc",
+      "actual_named_US_object_symbol": "SysPostMessage",
+      "addend": 0
+     },
+     {
+      "offset": 976,
+      "kind": "absolute",
+      "source_address": "0x80116a5c",
+      "target_address": "0x80117634",
+      "actual_named_US_object_symbol": "gLevelGameObjCount",
+      "addend": 0
+     },
+     {
+      "offset": 1028,
+      "kind": "absolute",
+      "source_address": "0x80121a90",
+      "target_address": "0x80122778",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 472
+     },
+     {
+      "offset": 1076,
+      "kind": "absolute",
+      "source_address": "0x80116a54",
+      "target_address": "0x8011762c",
+      "actual_named_US_object_symbol": "gNPCGeneratorCount",
+      "addend": 0
+     },
+     {
+      "offset": 1096,
+      "kind": "absolute",
+      "source_address": "0x80121978",
+      "target_address": "0x80122660",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 192
+     },
+     {
+      "offset": 1104,
+      "kind": "absolute",
+      "source_address": "0x80116adc",
+      "target_address": "0x801176b4",
+      "actual_named_US_object_symbol": "generatorInfo",
+      "addend": 0
+     },
+     {
+      "offset": 1144,
+      "kind": "absolute",
+      "source_address": "0x80121ea0",
+      "target_address": "0x80122b88",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 1512
+     },
+     {
+      "offset": 1148,
+      "kind": "jump",
+      "source_address": "0x800478d0",
+      "target_address": "0x80048228",
+      "actual_named_US_object_symbol": "WeaponGetSaveInfo",
+      "addend": 0
+     },
+     {
+      "offset": 1168,
+      "kind": "absolute",
+      "source_address": "0x80116a5c",
+      "target_address": "0x80117634",
+      "actual_named_US_object_symbol": "gLevelGameObjCount",
+      "addend": 0
+     },
+     {
+      "offset": 1176,
+      "kind": "absolute",
+      "source_address": "0x80116a54",
+      "target_address": "0x8011762c",
+      "actual_named_US_object_symbol": "gNPCGeneratorCount",
+      "addend": 0
+     },
+     {
+      "offset": 1184,
+      "kind": "absolute",
+      "source_address": "0x80116afc",
+      "target_address": "0x801176d4",
+      "actual_named_US_object_symbol": "gSaveLevelData",
+      "addend": 0
+     },
+     {
+      "offset": 1192,
+      "kind": "absolute",
+      "source_address": "0x801218bc",
+      "target_address": "0x801225a4",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 4
+     },
+     {
+      "offset": 1200,
+      "kind": "absolute",
+      "source_address": "0x801218ba",
+      "target_address": "0x801225a2",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 2
+     },
+     {
+      "offset": 1208,
+      "kind": "absolute",
+      "source_address": "0x801218be",
+      "target_address": "0x801225a6",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 6
+     },
+     {
+      "offset": 1240,
+      "kind": "gp",
+      "source_address": "0x801163b1",
+      "target_address": "0x80116f74",
+      "actual_named_US_object_symbol": "SfByte_801163B1",
+      "addend": 0
+     }
+    ],
+    "canonical_version_selected_assertion_lines": [
+     {
+      "offset": 136,
+      "US": 351,
+      "Italian": 352
+     },
+     {
+      "offset": 180,
+      "US": 352,
+      "Italian": 353
+     },
+     {
+      "offset": 424,
+      "US": 366,
+      "Italian": 367
+     },
+     {
+      "offset": 700,
+      "US": 397,
+      "Italian": 398
+     }
+    ],
+    "current_US": {
+     "name": "iSaveCreateContinue",
+     "regional": false,
+     "size": 1288,
+     "address": "0x80092834",
+     "current_source_body_sha256": "db7cbf53d8bae561f86755e2634e39f33fbca164ee7393cfa3835132c0061392",
+     "complete_object_sha256": "68187586e71750ac400fe3864cce8ab0c52f0ede4a52296f46e00605702b31fa",
+     "complete_ELF_sha256": "7068d9917f9061437a4cbb39cb80e88359db79e31aa79f5c6871df093ced6619"
+    },
+    "first_linked_artifact_sha256": "67dee0b8ba850e905b87177f66616508e8e8f0c12fb3d8e035c1d2aa2de7fc70",
+    "second_linked_artifact_sha256": "67dee0b8ba850e905b87177f66616508e8e8f0c12fb3d8e035c1d2aa2de7fc70",
+    "preprocessed_sha256": "05b977e3771ebffc2689362fbe807d7e1017b1b0d2fd885a9775250121946d22",
+    "round": "round41",
+    "published_us_pin": "58bee3802e8d4c715c50bcbebc69a3830ad44dc0",
+    "full_function_sha256": "ec1cf1f70a6ebca658ed3b8e5ceebc476dc8de5e21b920c1ac89532f61d6a961",
+    "original_executable_scope_authenticated": true,
+    "complete_source_bytes_independently_verified": true,
+    "proof_kind": "Italian_only_independent_original_role_named_object_bindings_minimum_views_two_complete_canonical_C_links",
+    "common_original_role_evidence": "manifest.common_evidence",
+    "canonical_source_pin": "58bee3802e8d4c715c50bcbebc69a3830ad44dc0",
+    "unique_Data_bytes_added": 0,
+    "limits": [
+     "Published shared C and compiler profiles only; no authored-source changes or new unique C.",
+     "Four minimum filename/counter/continue/level views are not original allocations or Data credit.",
+     "Original INIT player setup owns60 table bytes from15 actual relocations; four alignment bytes remain unowned.",
+     "Original INIT240/table/helper entries remain original-only and bank-scoped, with no C/Data or residency credit.",
+     "Seven version-selected assertion constants use the published canonical header; complete originals are unmodified.",
+     "Continue1756B is a minimum access view, not an original allocation; all previously held contexts stay uncredited.",
+     "Established TextActivate decrement, joystick +92, countdown geometry and aim-reset holds remain."
+    ]
+   }
+  },
+  {
+   "name": "SaveRestoreContinue",
+   "proof": {
+    "name": "SaveRestoreContinue",
+    "address": "0x80093370",
+    "us_address": "0x80092D3C",
+    "size": 700,
+    "target_sha256": "e5464ff1985d0aab13549b9b79297d4578952a33b465ddc95c3b990a3e477637",
+    "source_path": "src/main/save.c",
+    "current_source_body_sha256": "07ea5e509ee6a9e75f5bc0b1b5d1ee7407b55894a94ad74f16bccdf4890d40cc",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      44,
+      52,
+      60,
+      64,
+      68,
+      72,
+      76,
+      80,
+      84,
+      92,
+      96,
+      100,
+      104,
+      112,
+      116,
+      120,
+      124,
+      128,
+      132,
+      140,
+      144,
+      148,
+      152,
+      160,
+      164,
+      168,
+      172,
+      176,
+      180,
+      184,
+      188,
+      192,
+      196,
+      200,
+      208,
+      216,
+      224,
+      228,
+      232,
+      236,
+      240,
+      244,
+      248,
+      256,
+      260,
+      264,
+      268,
+      272,
+      276,
+      280,
+      284,
+      288,
+      292,
+      300,
+      304,
+      308,
+      312,
+      320,
+      324,
+      328,
+      332,
+      336,
+      340,
+      344,
+      348,
+      352,
+      356,
+      360,
+      364,
+      368,
+      376,
+      380,
+      384,
+      388,
+      392,
+      396,
+      404,
+      408,
+      412,
+      416,
+      424,
+      428,
+      432,
+      436,
+      440,
+      448,
+      452,
+      456,
+      460,
+      464,
+      468,
+      472,
+      476,
+      480,
+      484,
+      492,
+      496,
+      500,
+      504,
+      508,
+      512,
+      516,
+      520,
+      528,
+      532,
+      536,
+      540,
+      544,
+      552,
+      556,
+      560,
+      564,
+      572,
+      576,
+      580,
+      584,
+      588,
+      592,
+      596,
+      600,
+      604,
+      608,
+      616,
+      620,
+      624,
+      628,
+      632,
+      636,
+      640,
+      644,
+      648,
+      652,
+      660,
+      664,
+      668,
+      672,
+      676,
+      680,
+      684,
+      688,
+      692
+     ],
+     "delay_slot_offsets": [
+      40,
+      48,
+      56,
+      88,
+      108,
+      136,
+      156,
+      204,
+      212,
+      220,
+      252,
+      296,
+      316,
+      372,
+      400,
+      420,
+      444,
+      488,
+      524,
+      548,
+      568,
+      612,
+      656,
+      696
+     ],
+     "return_offsets": [
+      692
+     ],
+     "checked_reachable_end_exclusive": 700,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "named_current_US_object_operands": [
+     {
+      "offset": 0,
+      "kind": "gp",
+      "source_address": "0x801163b1",
+      "target_address": "0x80116f74",
+      "actual_named_US_object_symbol": "SfByte_801163B1",
+      "addend": 0
+     },
+     {
+      "offset": 52,
+      "kind": "jump",
+      "source_address": "0x8009268c",
+      "target_address": "0x80092cc0",
+      "actual_named_US_object_symbol": "SavePlayerRestore",
+      "addend": 0
+     },
+     {
+      "offset": 64,
+      "kind": "absolute",
+      "source_address": "0x801218ba",
+      "target_address": "0x801225a2",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 2
+     },
+     {
+      "offset": 76,
+      "kind": "absolute",
+      "source_address": "0x80116a5c",
+      "target_address": "0x80117634",
+      "actual_named_US_object_symbol": "gLevelGameObjCount",
+      "addend": 0
+     },
+     {
+      "offset": 100,
+      "kind": "absolute",
+      "source_address": "0x80013494",
+      "target_address": "0x80013cf4",
+      "actual_named_US_object_symbol": "SfSaveSourceFile",
+      "addend": 0
+     },
+     {
+      "offset": 104,
+      "kind": "jump",
+      "source_address": "0x800ddc34",
+      "target_address": "0x800de754",
+      "actual_named_US_object_symbol": "EGSDebugAssert",
+      "addend": 0
+     },
+     {
+      "offset": 116,
+      "kind": "absolute",
+      "source_address": "0x801218be",
+      "target_address": "0x801225a6",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 6
+     },
+     {
+      "offset": 124,
+      "kind": "absolute",
+      "source_address": "0x80116a54",
+      "target_address": "0x8011762c",
+      "actual_named_US_object_symbol": "gNPCGeneratorCount",
+      "addend": 0
+     },
+     {
+      "offset": 148,
+      "kind": "absolute",
+      "source_address": "0x80013494",
+      "target_address": "0x80013cf4",
+      "actual_named_US_object_symbol": "SfSaveSourceFile",
+      "addend": 0
+     },
+     {
+      "offset": 152,
+      "kind": "jump",
+      "source_address": "0x800ddc34",
+      "target_address": "0x800de754",
+      "actual_named_US_object_symbol": "EGSDebugAssert",
+      "addend": 0
+     },
+     {
+      "offset": 164,
+      "kind": "absolute",
+      "source_address": "0x80116a60",
+      "target_address": "0x80117638",
+      "actual_named_US_object_symbol": "gLevData",
+      "addend": 0
+     },
+     {
+      "offset": 172,
+      "kind": "absolute",
+      "source_address": "0x801218b8",
+      "target_address": "0x801225a0",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 0
+     },
+     {
+      "offset": 188,
+      "kind": "absolute",
+      "source_address": "0x801218b8",
+      "target_address": "0x801225a0",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 0
+     },
+     {
+      "offset": 196,
+      "kind": "absolute",
+      "source_address": "0x80116946",
+      "target_address": "0x8011751e",
+      "actual_named_US_object_symbol": "gGabeSector",
+      "addend": 0
+     },
+     {
+      "offset": 200,
+      "kind": "jump",
+      "source_address": "0x800821d4",
+      "target_address": "0x80082b34",
+      "actual_named_US_object_symbol": "TerrainZoomAndOrient",
+      "addend": 0
+     },
+     {
+      "offset": 208,
+      "kind": "jump",
+      "source_address": "0x800201f0",
+      "target_address": "0x80020a74",
+      "actual_named_US_object_symbol": "GameCameraRequestCutToBehind",
+      "addend": 0
+     },
+     {
+      "offset": 216,
+      "kind": "jump",
+      "source_address": "0x80047a0c",
+      "target_address": "0x80048364",
+      "actual_named_US_object_symbol": "WeaponRestoreSaveInfo",
+      "addend": 0
+     },
+     {
+      "offset": 228,
+      "kind": "absolute",
+      "source_address": "0x80121950",
+      "target_address": "0x80122638",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 152
+     },
+     {
+      "offset": 236,
+      "kind": "absolute",
+      "source_address": "0x80116a5c",
+      "target_address": "0x80117634",
+      "actual_named_US_object_symbol": "gLevelGameObjCount",
+      "addend": 0
+     },
+     {
+      "offset": 244,
+      "kind": "absolute",
+      "source_address": "0x80116a88",
+      "target_address": "0x80117660",
+      "actual_named_US_object_symbol": "gExeTick",
+      "addend": 0
+     },
+     {
+      "offset": 272,
+      "kind": "absolute",
+      "source_address": "0x80115ccc",
+      "target_address": "0x801169a4",
+      "actual_named_US_object_symbol": "gameObjectsInfo",
+      "addend": 0
+     },
+     {
+      "offset": 304,
+      "kind": "absolute",
+      "source_address": "0x80121a40",
+      "target_address": "0x80122728",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 392
+     },
+     {
+      "offset": 436,
+      "kind": "absolute",
+      "source_address": "0x80013494",
+      "target_address": "0x80013cf4",
+      "actual_named_US_object_symbol": "SfSaveSourceFile",
+      "addend": 0
+     },
+     {
+      "offset": 440,
+      "kind": "jump",
+      "source_address": "0x800ddc34",
+      "target_address": "0x800de754",
+      "actual_named_US_object_symbol": "EGSDebugAssert",
+      "addend": 0
+     },
+     {
+      "offset": 520,
+      "kind": "jump",
+      "source_address": "0x80015364",
+      "target_address": "0x80015bdc",
+      "actual_named_US_object_symbol": "SysPostMessage",
+      "addend": 0
+     },
+     {
+      "offset": 532,
+      "kind": "absolute",
+      "source_address": "0x80116a5c",
+      "target_address": "0x80117634",
+      "actual_named_US_object_symbol": "gLevelGameObjCount",
+      "addend": 0
+     },
+     {
+      "offset": 556,
+      "kind": "absolute",
+      "source_address": "0x80116a54",
+      "target_address": "0x8011762c",
+      "actual_named_US_object_symbol": "gNPCGeneratorCount",
+      "addend": 0
+     },
+     {
+      "offset": 576,
+      "kind": "absolute",
+      "source_address": "0x80116adc",
+      "target_address": "0x801176b4",
+      "actual_named_US_object_symbol": "generatorInfo",
+      "addend": 0
+     },
+     {
+      "offset": 584,
+      "kind": "absolute",
+      "source_address": "0x80121978",
+      "target_address": "0x80122660",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 192
+     },
+     {
+      "offset": 624,
+      "kind": "absolute",
+      "source_address": "0x80116afc",
+      "target_address": "0x801176d4",
+      "actual_named_US_object_symbol": "gSaveLevelData",
+      "addend": 0
+     },
+     {
+      "offset": 632,
+      "kind": "absolute",
+      "source_address": "0x80121f90",
+      "target_address": "0x80122c78",
+      "actual_named_US_object_symbol": "SfContinueData",
+      "addend": 1752
+     }
+    ],
+    "canonical_version_selected_assertion_lines": [
+     {
+      "offset": 108,
+      "US": 513,
+      "Italian": 514
+     },
+     {
+      "offset": 156,
+      "US": 514,
+      "Italian": 515
+     },
+     {
+      "offset": 444,
+      "US": 547,
+      "Italian": 548
+     }
+    ],
+    "current_US": {
+     "name": "SaveRestoreContinue",
+     "regional": false,
+     "size": 700,
+     "address": "0x80092D3C",
+     "current_source_body_sha256": "07ea5e509ee6a9e75f5bc0b1b5d1ee7407b55894a94ad74f16bccdf4890d40cc",
+     "complete_object_sha256": "fc80fa23e86eb8565bb35b11139c0e391eee93ae41eff1892ea3c40f2cb58ea6",
+     "complete_ELF_sha256": "77370a8dc1350c9f71e689bc6d12eb56e1e1cb400a0425006f15024fdcfdacd3"
+    },
+    "first_linked_artifact_sha256": "79a7692fb5bcbf7cc68569d240bdc543c8545429b417bdea8498b19baeda5f82",
+    "second_linked_artifact_sha256": "79a7692fb5bcbf7cc68569d240bdc543c8545429b417bdea8498b19baeda5f82",
+    "preprocessed_sha256": "bfc765fcd91a88c82d62aeea638626dd555b879237362180ed15fd25932fd299",
+    "round": "round41",
+    "published_us_pin": "58bee3802e8d4c715c50bcbebc69a3830ad44dc0",
+    "full_function_sha256": "e5464ff1985d0aab13549b9b79297d4578952a33b465ddc95c3b990a3e477637",
+    "original_executable_scope_authenticated": true,
+    "complete_source_bytes_independently_verified": true,
+    "proof_kind": "Italian_only_independent_original_role_named_object_bindings_minimum_views_two_complete_canonical_C_links",
+    "common_original_role_evidence": "manifest.common_evidence",
+    "canonical_source_pin": "58bee3802e8d4c715c50bcbebc69a3830ad44dc0",
+    "unique_Data_bytes_added": 0,
+    "limits": [
+     "Published shared C and compiler profiles only; no authored-source changes or new unique C.",
+     "Four minimum filename/counter/continue/level views are not original allocations or Data credit.",
+     "Original INIT player setup owns60 table bytes from15 actual relocations; four alignment bytes remain unowned.",
+     "Original INIT240/table/helper entries remain original-only and bank-scoped, with no C/Data or residency credit.",
+     "Seven version-selected assertion constants use the published canonical header; complete originals are unmodified.",
+     "Continue1756B is a minimum access view, not an original allocation; all previously held contexts stay uncredited.",
+     "Established TextActivate decrement, joystick +92, countdown geometry and aim-reset holds remain."
+    ]
+   }
+  }
+ ]
+}

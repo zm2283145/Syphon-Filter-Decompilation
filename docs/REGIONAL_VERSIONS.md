@@ -543,6 +543,46 @@ final deterministic report passes remain required before publication.
 All previous text-decrement, joystick +92, countdown-geometry and aim-reset
 binding holds retain their exclusions.
 
+Round41 uses published `58bee3802e8d4c715c50bcbebc69a3830ad44dc0` and
+independently qualifies `iSaveCreateContinue`1288 and
+`SaveRestoreContinue`700: **1,988 regional verification bytes and zero
+unique C or Data**. The seven Italian assertion constants come from the
+published version-selected header, with US defaults preserved. Both ordinary
+complete C bodies pass two uncached links against the unmodified originals;
+the original-role comparison alone is not the matching proof.
+
+The retained 44-byte `SaveCreateContinue` queues the actual named create
+entry. The restore entry is the actual named call from the complete original
+240-byte INIT player-setup routine, independently bounded by the previously
+authenticated following INIT context. The physical INIT file and loader,
+current exact native US supplier, all 15 table relocations and destinations,
+unsigned guard and complete resolved graph establish that caller's role.
+Its four compiler alignment bytes remain unowned, and the INIT routine,
+table and helper/provider contexts receive no new C or Data credit.
+
+Four new minimum views cover the assertion filename, generator count,
+continue-point accesses and level-data word. Both independently identified
+complete originals supply named complementary reads and writes for each.
+The filename bytes are checked directly. The continue view's existing +8
+alias agrees with a separate retained save routine, but its 1,756-byte access
+extent does not establish an original allocation or Data reconstruction.
+No address or GP shift supplies a missing binding.
+
+The restore end boundary has a separate complete 744-byte original context
+and its following exact-shape 48-byte accessor. The 744-byte memory-card
+writer is a real variant of US 692 bytes: five retained ordered call roles,
+an independently bracketed original-only 12-byte stereo getter and an extra
+opaque helper are recorded explicitly. Only its entry supplies an uncredited
+inventory boundary; neither that variant, getter, accessor nor extra helper
+receives C, Data or provider-equivalence credit.
+
+Normal native regeneration and verification, the full Italian build, all six
+unaffected regional build/report/provenance checks, all 1,518 prior complete
+Italian artifacts and supported overlays, fixed denominators, and paired
+final deterministic report passes remain required before publication.
+All previous text-decrement, joystick +92, countdown-geometry and aim-reset
+binding holds retain their exclusions.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
