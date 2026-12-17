@@ -321,10 +321,10 @@ void iSaveCreateContinue(void)
     }
     sfPlayerPreserve_();
     if (sfObjCount_ >= 640) {
-        sfAssert_(1, 0, sfSaveFile_, 351);
+        sfAssert_(1, 0, sfSaveFile_, SF_SAVE_CREATE_CONTINUE_LINE_A);
     }
     if (gNPCGeneratorCount >= 100) {
-        sfAssert_(1, 0, sfSaveFile_, 352);
+        sfAssert_(1, 0, sfSaveFile_, SF_SAVE_CREATE_CONTINUE_LINE_B);
     }
     sfLevData_->sector = sfContinue_.sector = sfSector_;
     sfContinue_.orient[0] = sfPlayer_->anim->frame->m[0][2];
@@ -334,7 +334,7 @@ void iSaveCreateContinue(void)
     *(SfGteVector *)sfContinue_.position = *sfPlayer_->move;
     sfContinue_.position[1] = sfRefY_(sfPlayer_, 1) + 0x69;
     if (sfObjectives_ == NULL) {
-        sfAssert_(1, 0, sfSaveFile_, 366);
+        sfAssert_(1, 0, sfSaveFile_, SF_SAVE_CREATE_CONTINUE_LINE_C);
     }
     sfContinue_.objectives[0] = sfObjectives_->bits[0];
     sfContinue_.objectives[1] = sfObjectives_->bits[1];
@@ -353,7 +353,7 @@ void iSaveCreateContinue(void)
         obj = sfInfo_[i].runtime;
         entry = &sfContinue_.objects[saved];
         if (saved >= 0x82) {
-            sfAssert_(1, 0, sfSaveFile_, 397);
+            sfAssert_(1, 0, sfSaveFile_, SF_SAVE_CREATE_CONTINUE_LINE_D);
         }
         if (obj != NULL) {
             if (obj->healthInfo->health > 0) {
@@ -448,10 +448,10 @@ int32_t SaveRestoreContinue(void)
     }
     sfPlayerRestore_();
     if (sfContinue_.objCount != sfObjCount_) {
-        sfAssert_(1, 0, sfSaveFile_, 0x201);
+        sfAssert_(1, 0, sfSaveFile_, SF_SAVE_RESTORE_CONTINUE_LINE_A);
     }
     if (sfContinue_.generatorCount != gNPCGeneratorCount) {
-        sfAssert_(1, 0, sfSaveFile_, 0x202);
+        sfAssert_(1, 0, sfSaveFile_, SF_SAVE_RESTORE_CONTINUE_LINE_B);
     }
     sfSector_ = sfLevData_->sector = sfContinue_.sector;
     sfZoom_(sfContinue_.position, sfContinue_.orient, sfContinue_.sector);
@@ -468,7 +468,7 @@ int32_t SaveRestoreContinue(void)
         entry = &sfContinue_.objects[saved];
         if (entry->id == i) {
             if (saved >= sfContinue_.savedObjCount) {
-                sfAssert_(1, 0, sfSaveFile_, 0x223);
+                sfAssert_(1, 0, sfSaveFile_, SF_SAVE_RESTORE_CONTINUE_LINE_C);
             }
             sfPost_(0x2A, 5, 0xFFFE, entry->id, (int32_t)&entry->data1, (int32_t)&entry->data0, 0, 0);
             saved++;
