@@ -2484,7 +2484,7 @@ void DoorLiftMoveUpdate(uint8_t *object, int32_t event)
 #endif
 
 /* SF1 unit: counterpart_matches part 104 of 128 */
-/* 0x8008FD64: ELEVATORObjDispatch (prototype MAP name). Message handler for elevator and lift objects: tick/use updates, collision box add/remove, player use prompts, rider-below reversal, lock text, the save/restore position messages (41/42) and init. Retail adds the type-13 XA cue (SysPlayXA 136). UseObject (0x8008CA44) and SysPlayXA (0x8006C620) are prototype SIPHON.MAP names of the paired call targets; ELEVATORObjInit is the overlay-resident init at 0x8014F444. The switch jump table is the 168-byte rodata slot at 0x80013140 (164-byte table plus retail zero padding). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x8008FD64: ELEVATORObjDispatch (prototype MAP name). Message handler for elevator and lift objects: tick/use updates, collision box add/remove, player use prompts, rider-below reversal, lock text, the save/restore position messages (41/42) and init. Retail adds the type-13 XA cue (SysPlayXA 136). UseObject (0x8008CA44) and SysPlayXA (0x8006C620) are prototype SIPHON.MAP names of the paired call targets; ELEVATORObjInit is the overlay-resident init at 0x8014F444. The switch jump table is the 164-byte rodata slot at 0x80013140; the 4 zero bytes gcc adds after it are an unowned alignment pad. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void ELEVATORObjDispatch(uint8_t *message)
 {
     typedef struct SfElMove { uint8_t pad_000[356]; int32_t stop; uint8_t pad_168[4]; int32_t up; } SfElMove;

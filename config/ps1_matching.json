@@ -10817,8 +10817,12 @@
       "compiler": "gcc-2.7.2-psx",
       "rodata": {
         "address": "0x80013140",
-        "size": 168,
-        "target_sha256": "49f43b48498d3495665f5ff81b6b240cd55e3ba59ee37b52dc3a18d61f8ec12d"
+        "size": 164,
+        "target_sha256": "7c08bf560c56fcacf6783b50d3a4168948154a50c3a20a5159f63e02b78c9958",
+        "unowned_alignment_pad": {
+          "bytes": 4,
+          "reason": "41-entry jump table (164 bytes); gcc 2.7.2 rounds the emitted .rodata to 8 bytes with 4 zero bytes the slot does not own (user-approved pad rule, 2026-12-06)"
+        }
       }
     },
     {
