@@ -392,6 +392,39 @@ unaffected-version reports/provenances, all 1,495 prior complete Italian
 artifacts and supported overlays, fixed denominators, and the final
 deterministic report freeze remain mandatory before publication.
 
+Round37 uses published `657e64ee69f447ec164a583c1a0ebddfd108c117` and
+independently qualifies five Italian counterparts: `SysSetState`52,
+`ELEVATORObjDispatch`1836, `TextDeleteWindowLines`120, `Textstrlen`88 and
+`PickupShowStatusMsg`228. These add **2,324 regional verification bytes and
+zero unique C or Data**. Complete original boundaries, caller/neighbor roles,
+graphs and actual named-object operands are rechecked on that pin, followed
+by paired complete uncached links of the unchanged shared C.
+
+The elevator switch owns 164 bytes for its 41 independently resolved entries;
+the following four zero alignment bytes remain unowned. Its unknown indirect
+transfer is retained in the default analysis and closed separately against
+every original table target and the unsigned bounds check. The actual named
+MAIN call, authenticated INIT loader/file and original constructor bracket
+identify only a four-byte opaque INIT-specific provider entry. They establish
+neither provider C, Data, runtime residency nor all-bank equivalence.
+
+Three additional minimum views cover ten 24-byte text-line primitives,
+27 two-byte pickup-message handles and 27 checksum bytes. Their independently
+closed original initializers, retained callers/neighbors and actual named
+zero-addend operands agree with the new users. Original loops establish these
+access extents, not original allocation sizes; alignment gaps are unclaimed.
+`TextInitialize` and `PickupInitData` remain original-only context. The former
+has a genuine spare-window Y change from 90 to 95 and five unresolved views.
+`TextActivateAllWindows` remains excluded pending a US-exact source correction
+for its pointer bounds. The unresolved text-animation compiler shape and
+pickup-take regional differences also receive no credit.
+
+Normal US/REV1 generation and US verification, full Italian verification,
+unaffected-version reports/provenances, all 1,506 prior complete Italian
+artifacts and supported overlays, fixed denominators, and paired final
+deterministic report passes remain required before publication. The existing
+joystick +92, countdown geometry and aim-reset binding holds are unchanged.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original

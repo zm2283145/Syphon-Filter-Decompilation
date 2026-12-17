@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.13_MAIN",
  "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
- "verified_us_commit": "cf0d2334961383366e86c5678bbcf7b4fea12467",
+ "verified_us_commit": "657e64ee69f447ec164a583c1a0ebddfd108c117",
  "functions": [
   {
    "name": "ReverbOn",
@@ -26363,6 +26363,93 @@
     "-G8",
     "--dont-force-G0"
    ]
+  },
+  {
+   "name": "SysSetState",
+   "address": "0x8001696c",
+   "us_address": "0x800160F4",
+   "size": 52,
+   "target_sha256": "a03fec34802574904aab3d74a2aa8d9bde9913327638be37c2c4f7ab0e535ec7",
+   "source_path": "src/main/system.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round37-000.json",
+    "sha256": "f68f68661e391974420eb85fc31b0598b6c8b66c5cb5970c749de4356a644369"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "ELEVATORObjDispatch",
+   "address": "0x80090398",
+   "us_address": "0x8008FD64",
+   "size": 1836,
+   "target_sha256": "f6a726c46851b20a3f45ef058d04bfa23cef35f92ddfa426189b03a85bff0ae7",
+   "source_path": "src/main/pickup.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round37-000.json",
+    "sha256": "0d39ea252f063d3fb0649e20a33e71793ed20ba0b969d6d1ea163c0af50ae121"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "rodata": {
+    "address": "0x800139a0",
+    "size": 164,
+    "target_sha256": "994d2f2c1152a8f1d7fba54638773a85e3c9d74bce0be25ba3bd57bcfd4c7b9d",
+    "unowned_alignment_pad": {
+     "bytes": 4,
+     "reason": "41 genuine serialized switch entries; four zero section-end alignment bytes are unowned."
+    }
+   }
+  },
+  {
+   "name": "TextDeleteWindowLines",
+   "address": "0x80084f8c",
+   "us_address": "0x80084620",
+   "size": 120,
+   "target_sha256": "abaa7ce05415028ceccc327b34cba452d6588b7abdfa4f79c8bd7cdbe1e4209d",
+   "source_path": "src/main/text.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round37-000.json",
+    "sha256": "869ea95dec02f682ab6b58786657f16af808ee07231b1b60d3e4bdd04e9d5862"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "Textstrlen",
+   "address": "0x8008597c",
+   "us_address": "0x80085024",
+   "size": 88,
+   "target_sha256": "087885a9c468acba931e5a37379159a2521dc558da58723d1ba512122af8e33a",
+   "source_path": "src/main/text.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round37-000.json",
+    "sha256": "a91035674f9111f826b7985159ae17d852dcae64c7324c51492d50d9f3b84458"
+   },
+   "compiler": "gcc-2.7.2-cdk"
+  },
+  {
+   "name": "PickupShowStatusMsg",
+   "address": "0x8008d338",
+   "us_address": "0x8008CD00",
+   "size": 228,
+   "target_sha256": "e52d93da23d96521fbc2c04c314510b57003e69168175ece749217e599b3aa7b",
+   "source_path": "src/main/pickup.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round37-000.json",
+    "sha256": "acf5ca4c949c6fb258a3ea2e338b9a5aa56364731193d715427583458459dd76"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=SfHalf_80121764,SfByte_8012179C"
+   ]
   }
  ],
  "external_functions": [
@@ -33490,10 +33577,38 @@
    "size": 11,
    "access_width": 1,
    "identity_evidence": "AUTHORED minimum unique NUL-terminated s/pickup.c filename, named by entire current US Door object at+204 in the already independently closed/caller-qualified1024B original variant; not an original allocation or Data claim."
+  },
+  {
+   "name": "ELEVATORObjInit",
+   "address": "0x8015016c",
+   "size": 4,
+   "inferred_type": "Authored INIT-only opaque code-entry view, not a provider or data allocation",
+   "identity_evidence": "Actual named MAIN dispatch slot and message2 call, authenticated original INIT copy, unique closed 720B native-US/original-Italian three-constructor bracket and independently bound MAIN path callees. No provider C, Data, all-bank or residency claim."
+  },
+  {
+   "name": "SfTextLines",
+   "address": "0x80121c8c",
+   "size": 240,
+   "access_width": 4,
+   "identity_evidence": "AUTHORED minimum ten 24-byte line-primitive view. Independently named original TextInitialize is called by retained complete SysHalt and ends at retained TextSpriteInitialize. Its actual current US named zero-addend LA+404 and indexed tag SW+448 independently resolve this Italian base; actual named retained BuildLineF call+432 and unchanged original ten-record loop rechecked. Separately closed TextActivate original clears xy0/xy1 at offsets16/20 for all ten records. Initializer constant+272 and TextActivate source pointer issues remain uncredited. No BSS signature, original allocation or Data claim."
+  },
+  {
+   "name": "SfHalf_80121764",
+   "address": "0x8012244c",
+   "size": 54,
+   "access_width": 2,
+   "identity_evidence": "AUTHORED minimum 27-entry 16-bit message-handle view. Complete independently bounded original PickupInitData332 between two retained C anchors; unchanged original 27-iteration clear loop and actual current named US object operands independently resolve its base. Full original PickupShowStatusMsg228 starts immediately after retained PickupObjectSet and independently reads/writes the same named table with every indexed operand checked. Seven actual named initializer calls agree with separately authenticated retained complete C callees. No table padding, original allocation, initializer C or Data credit."
+  },
+  {
+   "name": "SfByte_8012179C",
+   "address": "0x80122484",
+   "size": 27,
+   "access_width": 1,
+   "identity_evidence": "AUTHORED minimum 27-entry 8-bit message-checksum view. Complete independently bounded original PickupInitData332 between two retained C anchors; unchanged original 27-iteration clear loop and actual current named US object operands independently resolve its base. Full original PickupShowStatusMsg228 starts immediately after retained PickupObjectSet and independently reads/writes the same named table with every indexed operand checked. Seven actual named initializer calls agree with separately authenticated retained complete C callees. No table padding, original allocation, initializer C or Data credit."
   }
  ],
- "verified_functions": 1506,
- "verified_bytes": 507568,
+ "verified_functions": 1511,
+ "verified_bytes": 509892,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -33978,6 +34093,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round36-000.json",
      "sha256": "4dc55a245f21ee8890e9e1fe6c0e6bea35fcd10e478ee11e70b7427863a2e364"
+    }
+   ]
+  },
+  {
+   "round": "round37",
+   "published_us_pin": "657e64ee69f447ec164a583c1a0ebddfd108c117",
+   "functions": 5,
+   "regional_verification_bytes": 2324,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round37-000.json",
+     "sha256": "ab456da85458e49848246d1a4bb3f34b347736b8b3a526d27a8e95cc706490be"
     }
    ]
   }
