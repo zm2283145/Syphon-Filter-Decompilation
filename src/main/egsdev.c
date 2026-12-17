@@ -225,7 +225,7 @@ int32_t EGSDeviceControllerGetStatus(uint32_t port, uint8_t *status)
         *status = ((ControllerState *)gControllerInfo)[port].data[0];
         return 0;
     }
-    EGSDebugAssert(1, 0, SfEgsdevSourceFile, 718);
+    EGSDebugAssert(1, 0, SfEgsdevSourceFile, SF_EGSDEV_CONTROLLER_GET_STATUS_LINE);
     return 1;
 }
 

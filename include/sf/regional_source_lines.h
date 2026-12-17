@@ -56,4 +56,11 @@
 #define SF_TEXT_ADD_MARKER_LINE 2087
 #define SF_PICKUP_DOOR_LIFT_MOVE_LINE 2361
 #endif
+
+/* EGSDeviceControllerGetStatus's invalid-port assert (egsdev.c 718->780). */
+#if defined(SF_VERSION_PAL_I)
+#define SF_EGSDEV_CONTROLLER_GET_STATUS_LINE 780
+#else
+#define SF_EGSDEV_CONTROLLER_GET_STATUS_LINE 718
+#endif
 #endif
