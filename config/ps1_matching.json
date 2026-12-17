@@ -11121,8 +11121,12 @@
       ],
       "rodata": {
         "address": "0x80013338",
-        "size": 168,
-        "target_sha256": "90adb0daa8fc4fcfb5a3b3c4f8981d9381f0904bf8dd4d143cfa56b132e846d3"
+        "size": 164,
+        "target_sha256": "6c77e1aaa4eaabccc3e4cc710320f2d0f79dce0f9506945a305eace8be42f873",
+        "unowned_alignment_pad": {
+          "bytes": 4,
+          "reason": "41-entry jump table (164 bytes); gcc 2.7.2 rounds the emitted .rodata to 8 bytes with 4 zero bytes the slot does not own (user-approved pad rule, 2026-12-06)"
+        }
       }
     },
     {

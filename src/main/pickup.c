@@ -2702,7 +2702,9 @@ int32_t PickupCheckWeaponUseArea(void)
 /* 0x800912A4: SWITCHObjDispatch (prototype MAP name). Switch/console object messages:
    collision setup and teardown, use-prompt enter/leave (18/19), activation by press or
    shot (13/20/39) with the optional computer callback and timed reactivation, save
-   (41) and restore (42) of the switch state, and overlay setup (2). */
+   (41) and restore (42) of the switch state, and overlay setup (2). The switch jump
+   table is the 164-byte rodata slot at 0x80013338; the 4 zero bytes gcc adds after it
+   are an unowned alignment pad. */
 void SWITCHObjDispatch(uint8_t *message)
 {
     typedef struct SfSwFrame {
