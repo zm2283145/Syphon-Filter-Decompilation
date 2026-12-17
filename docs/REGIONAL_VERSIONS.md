@@ -617,6 +617,38 @@ The writer744, loaded560, opaque helper and original INIT/table contexts
 receive no new C or Data credit. All previous text-decrement, joystick +92,
 countdown-geometry and aim-reset binding holds retain their exclusions.
 
+Round43 uses published `18c0d774dccc7e828ad58f8ec4313f881b69ed0a` and
+independently qualifies `SoundSetupFootsteps`764, `SetupAllLoaded`1396 and
+`ClearVABsResolvedFlag`24: **2,184 regional verification bytes and zero unique
+C or Data**. All three complete shared C bodies pass paired uncached links
+against their complete Italian originals, with actual named object operands
+and internal section relocations checked. No global or external views are
+added. `SetupAllLoaded` retains its published `shaping_local` classification.
+
+The footstep table owns 84 bytes: all 21 original destinations agree with the
+actual object relocation addends. Its unsigned level-below-21 guard, lack of
+entry bypasses and complete resolved control-flow graph are checked separately
+from the default analyzer's retained unknown indirect transfer. The compiler's
+four trailing alignment bytes remain unowned. Retained neighboring routines
+and the independently authenticated physical INIT/ENTER call identify both
+ends; the original-only sound initializer supplies an uncredited boundary.
+
+The provider roots retain their separate original boundaries. The complete
+original-only MIDI304 context ends at the 24-byte clear routine; its named
+initializer call and the clear routine's end identify `SetupAllLoaded`, which
+ends at retained `ReleaseAllSoundBlocks`. Physical INIT/ENTER caller roles,
+MIDI304, `SysInitSound`836, the genuine menu476 variant, unresolved SDK
+providers and two runtime pointer views receive no C, Data, allocation or
+residency credit. The initializer's Italian assertion macro does not by itself
+resolve its dependency holds.
+
+Normal native regeneration and verification, the full Italian build, all six
+unaffected regional build/report/provenance checks, all 1,525 prior complete
+Italian artifacts and supported overlays, fixed denominators, and paired
+final deterministic report passes remain required before publication.
+All previous text-decrement, joystick +92, countdown-geometry and aim-reset
+binding holds retain their exclusions.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original

@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.13_MAIN",
  "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
- "verified_us_commit": "c0728810842053e2ecfb2c1d62ad5f702c6ed362",
+ "verified_us_commit": "18c0d774dccc7e828ad58f8ec4313f881b69ed0a",
  "functions": [
   {
    "name": "ReverbOn",
@@ -22531,6 +22531,70 @@
     "manifest": "regional/proofs/SCES_019.13_MAIN/round42-000.json",
     "sha256": "27867b892fe2aba5c09f8c22d71aa557942b0615a23c4f1ae19e151d198b4066"
    }
+  },
+  {
+   "name": "SoundSetupFootsteps",
+   "address": "0x8006b930",
+   "us_address": "0x8006AFD8",
+   "size": 764,
+   "target_sha256": "ae6a5f3ff8baa2c29fc5f31d9b68d25c591029207e532562b1ea010e06a25213",
+   "source_path": "src/main/sound.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round43-000.json",
+    "sha256": "4b813ef2dc2c26faf7425122bcc56293f8dd216599e3d7ece525ff31e3e3004f"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gSysInfo,gSoundFootstep"
+   ],
+   "rodata": {
+    "address": "0x800121ec",
+    "size": 84,
+    "target_sha256": "dcef6f69c418187844dc6869058209b6fd71147d73d816dd08478e1dac96784f",
+    "unowned_alignment_pad": {
+     "bytes": 4,
+     "reason": "gcc 2.7.2 pads the 21-entry jump table (84 bytes) to 8-byte alignment; retail places the next item at +84 (same unowned alignment pad rule as the 41-entry precedent; credit stays at 84)"
+    }
+   }
+  },
+  {
+   "name": "SetupAllLoaded",
+   "address": "0x800bf938",
+   "us_address": "0x800BF2A0",
+   "size": 1396,
+   "target_sha256": "15fb9a0e57c56c5fc0ece2a5168742960d782ae01af5eda249a93e84aa62950c",
+   "source_path": "src/main/snddrv.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round43-000.json",
+    "sha256": "e4c39449862c3295460c17d038a1ec7093c40b3cf07233f785a17f460b61581c"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "forced_match": [
+    "shaping_local"
+   ]
+  },
+  {
+   "name": "ClearVABsResolvedFlag",
+   "address": "0x800bf920",
+   "us_address": "0x800BF288",
+   "size": 24,
+   "target_sha256": "0378d2ecd3d541d20f1683be1173cd4def83cfb4fa6dcda10c5dea0168bd1d33",
+   "source_path": "src/main/snddrv.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round43-000.json",
+    "sha256": "32c264156195451e03af4487918ebf894c86b601f5c4b1e17d8f05cf4bbe1499"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
   }
  ],
  "external_functions": [
@@ -29822,8 +29886,8 @@
    "identity_evidence": "Complete original-only writer744 and loaded560 supply independent actual named reads/writes through+252, with unchanged original operand regions and retained calls. Accessor48 returns the same pointer/count256; retained mLevelData+4 agrees. Variants remain C/Data-uncredited."
   }
  ],
- "verified_functions": 1525,
- "verified_bytes": 520120,
+ "verified_functions": 1528,
+ "verified_bytes": 522304,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -30392,6 +30456,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round42-000.json",
      "sha256": "f9a993ab88b0e41776fa164361c2a8c5fa2a2ef314742633ec3a0343b11ba8e4"
+    }
+   ]
+  },
+  {
+   "round": "round43",
+   "published_us_pin": "18c0d774dccc7e828ad58f8ec4313f881b69ed0a",
+   "functions": 3,
+   "regional_verification_bytes": 2184,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round43-000.json",
+     "sha256": "636d31c433b8ed39a3a4a580915ccf4756e055135ba06f81cdc394d4c2860f07"
     }
    ]
   }
