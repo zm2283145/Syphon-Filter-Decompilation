@@ -926,7 +926,10 @@ void TextActivateAllWindows(uint8_t active)
     typedef struct SfTaNode { SfTaString *data; uint8_t pad04[4]; struct SfTaNode *next; } SfTaNode;
     typedef struct SfTaWindow { uint32_t flags; uint8_t pad04[12]; SfTaNode *strings; } SfTaWindow;
     typedef struct SfTaLine { uint8_t pad00[16]; int32_t xy0; int32_t xy1; } SfTaLine;
-    extern SfTaWindow SfTextWindows[7];
+    /* Seven windows are used. The eighth pass reads only the marker list,
+       but the w++ step still forms a pointer to the eighth slot, so the
+       window count stays unspecified here instead of claiming [7]. */
+    extern SfTaWindow SfTextWindows[];
     extern SfTaNode *SfTextMarkerListAddr;
     extern SfDisplayView *gTextCamera;
     extern SfTaLine SfTextLines[10];
