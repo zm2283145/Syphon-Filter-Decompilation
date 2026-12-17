@@ -8377,9 +8377,10 @@
   },
   {
    "address": "0x8008c34c",
-   "name": "unidentified_code_8008C34C",
+   "name": "PickupInitData",
    "evidence": [
-    "unidentified_boundary_after_shared_C_function"
+    "unidentified_boundary_after_shared_C_function",
+    "complete_original_role_named_relocations_minimum_access_views_two_canonical_whole_C_links"
    ]
   },
   {
@@ -8771,9 +8772,24 @@
   },
   {
    "address": "0x800918d8",
-   "name": "unidentified_code_800918D8",
+   "name": "SWITCHObjDispatch",
    "evidence": [
-    "unidentified_boundary_after_shared_C_function"
+    "unidentified_boundary_after_shared_C_function",
+    "complete_original_role_named_relocations_minimum_access_views_two_canonical_whole_C_links"
+   ]
+  },
+  {
+   "name": "ObjectBombDamagedCallback",
+   "address": "0x80092120",
+   "evidence": [
+    "complete_original_role_named_relocations_minimum_access_views_two_canonical_whole_C_links"
+   ]
+  },
+  {
+   "name": "ObjectBombDeath",
+   "address": "0x800921d0",
+   "evidence": [
+    "independently_closed_original120B_bounded_by_new_callback_and_retained_detonation_C_no_C_credit"
    ]
   },
   {

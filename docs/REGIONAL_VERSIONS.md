@@ -425,6 +425,46 @@ artifacts and supported overlays, fixed denominators, and paired final
 deterministic report passes remain required before publication. The existing
 joystick +92, countdown geometry and aim-reset binding holds are unchanged.
 
+Round38 uses published `ba25e9f56a3f06bfad846b382102baf893e769a8` and
+independently qualifies `PickupInitData`332, `ObjectBombDamagedCallback`176
+and `SWITCHObjDispatch`2120: **2,628 regional verification bytes and zero
+unique C or Data**. The unchanged authored C passes two fresh complete
+uncached links per root after normal US/REV1 regeneration and verification.
+
+The pickup initializer's four remaining fields are minimum access views:
+one four-byte counter and three byte flags. Its actual named zero stores
+agree with separately identified original readers/writers. The bomb family
+has complete closed bodies between retained `iSwitchReactivate` and
+`ObjectDetonateBomb`, with retained `UseSetSwitchCallback` following.
+`ObjectBombDeath`120 supplies byte-flag context and a next-entry boundary,
+not C credit. No adjacency-based field placement or blanket GP shift is used.
+
+The counter reader is the localized Italian `StringInitMessages`104,
+identified by the actual named call in the authenticated original INIT
+`ENTEROverlay` and its closed body ending at the known contact-message
+entry. It selects localized pointers with a counter comparison against two;
+the US 160-byte function formats strings instead. Only their independently
+established role and actual word read support the minimum view. Neither
+source equivalence nor C credit is claimed for that regional variant.
+
+The switch owns 164 bytes for 41 original table entries, with four unowned
+zero alignment bytes. Its default unknown indirect transfer at +196 remains
+recorded; a separate check resolves every table target, proves the unsigned
+message bound has no bypass, and closes every instruction in both bodies.
+The existing retained `ObjectElectronicDestruction`184 supplies one named
+callee alias. The actual message-two call and the authenticated INIT file,
+loader and closed 400-byte `SWITCHObjInit` context identify only a four-byte
+opaque INIT-specific code-entry view. Provider C, allocations, Data,
+all-bank equivalence and runtime residency remain unclaimed.
+
+Normal native gates, full Italian verification, all six unaffected regional
+build/report/provenance checks, all 1,511 prior complete Italian artifacts
+and supported overlays, fixed denominators, and paired final report passes
+remain mandatory before publication. `TextActivateAllWindows` remains held:
+the incomplete extern fixes its declared window bound, but not the
+before-start pointer formed by its postdecrement condition. Other established
+regional variants and unresolved bindings retain their previous exclusions.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
