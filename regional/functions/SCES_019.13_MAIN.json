@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.13_MAIN",
  "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
- "verified_us_commit": "b290352dd81595ba976d644a9638a10b08f33b41",
+ "verified_us_commit": "cf0d2334961383366e86c5678bbcf7b4fea12467",
  "functions": [
   {
    "name": "ReverbOn",
@@ -26188,6 +26188,181 @@
     "--dont-force-G0",
     "--absolute-externs=gameObjectsInfo"
    ]
+  },
+  {
+   "name": "SysStatePop",
+   "address": "0x8001690c",
+   "us_address": "0x80016094",
+   "size": 96,
+   "target_sha256": "7580ecff6ac3a0a64fb2db0dd69a5fb2e0d8b032f77b4d192ab32be1efc678c0",
+   "source_path": "src/main/system.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round36-000.json",
+    "sha256": "de2101ef5dec41069cb1b8c0af3736d56a178beb1cab58e950364d325bb51dc3"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "SysExeTickQueueInit",
+   "address": "0x80017064",
+   "us_address": "0x800167EC",
+   "size": 72,
+   "target_sha256": "c9044efaf5374e6c41dede11a83b2efd21e5822baa83a35a86508d447a94af69",
+   "source_path": "src/main/system.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round36-000.json",
+    "sha256": "37783ad60ce06873c36002ab5d3265c127b3e1a68ebfa6852277afd347369145"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "SysExeTickGetTimerTicks",
+   "address": "0x800171c8",
+   "us_address": "0x80016950",
+   "size": 68,
+   "target_sha256": "1a4286df481a3bc3cc88eb24aaf327c9a19a521da9f784b6971e2f3f371e0196",
+   "source_path": "src/main/system.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round36-000.json",
+    "sha256": "6a95b3bbb57399149007a1dac448142fef65b9d7363fe148c37cc6bfaa2343ce"
+   },
+   "compiler": "gcc-2.7.2-psx"
+  },
+  {
+   "name": "EGSDeviceControllerPoll",
+   "address": "0x800d8bcc",
+   "us_address": "0x800D837C",
+   "size": 364,
+   "target_sha256": "168764bac13661d0b019074827fce232d0ec8cc0787308348be00b1301740eb9",
+   "source_path": "src/main/egsdev.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round36-000.json",
+    "sha256": "98724b4ddaf27af5429668fd7f4597e4eff8f181fecd7f82927f04edb752208d"
+   },
+   "compiler": "gcc-2.7.2-psx"
+  },
+  {
+   "name": "EGSDeviceControllerRead",
+   "address": "0x800d8d38",
+   "us_address": "0x800D84E8",
+   "size": 96,
+   "target_sha256": "04cad683269f8a7dacbde7d22936cf2ccbd6ace9ca519e769f49aec88aa4d7e6",
+   "source_path": "src/main/egsdev.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round36-000.json",
+    "sha256": "97ce624be208fb059e6a329b0031357eb7988b1b44bcde3c1f1e7f40d7cf8a7f"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "compiler_extra_flags": [
+    "-fno-schedule-insns"
+   ],
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "TextAddPersistentString",
+   "address": "0x800867b4",
+   "us_address": "0x80085E04",
+   "size": 172,
+   "target_sha256": "785bdf6ebaf27f1c389a77c6c9c6d39db6ec15203f3165c33230ee40437fc447",
+   "source_path": "src/main/text.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round36-000.json",
+    "sha256": "ac09ad57328791feb53fabc07ab4ba7ceeeb2b6c43723ac9683e47ee1857d80f"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": []
+  },
+  {
+   "name": "SysExeTickQueueTimer",
+   "address": "0x800170ac",
+   "us_address": "0x80016834",
+   "size": 284,
+   "target_sha256": "803b0cdaf9854e7cdf143305b76e95344384f8428b50bf5f9ae7505f497fe4ef",
+   "source_path": "src/main/system.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round36-000.json",
+    "sha256": "7e4594f3acb137160cd41f881e4adc9091ac5a5edee41bc272d3207f6e85e056"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "TextAddMarker",
+   "address": "0x80086860",
+   "us_address": "0x80085EB0",
+   "size": 360,
+   "target_sha256": "2356e6b6fedf0ea80ee5885acc0e71cd6efd071ac271a3a687ce93e59d6f777e",
+   "source_path": "src/main/text.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round36-000.json",
+    "sha256": "f8580da6736c2b3edba4d153f1d76ac54033b9947fccc9b6a999128aecac6c23"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "DoorLiftMoveUpdate",
+   "address": "0x8008ff98",
+   "us_address": "0x8008F964",
+   "size": 1024,
+   "target_sha256": "22bd44061225504ccac495dad136bb0906e7227d9f8576ecca11452d372220da",
+   "source_path": "src/main/pickup.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round36-000.json",
+    "sha256": "03757d39b89fa3581e982c02071677192387145be277de44357315c3b96f4e1a"
+   },
+   "compiler": "gcc-2.7.2-psx"
+  },
+  {
+   "name": "EGSDisplayPacketAreaMalloc",
+   "address": "0x800cb828",
+   "us_address": "0x800CB118",
+   "size": 228,
+   "target_sha256": "f3c1b55fe071e0bac670a1feeca281224009ba6804ef822d72b071130c9076a6",
+   "source_path": "src/main/egsdisp.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round36-000.json",
+    "sha256": "def08c994144ab2f27bce83b402199dda11c4ab42bd50f671f178a9226c31a41"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "EGSDeviceControllerGetStatus",
+   "address": "0x800d8d98",
+   "us_address": "0x800D8548",
+   "size": 96,
+   "target_sha256": "1e11c71a41d702f6a8f1dc38377aaa276b8bc57a03fa8e60743b91ab28227351",
+   "source_path": "src/main/egsdev.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round36-000.json",
+    "sha256": "4cb48044f7589944cb945f4bcde273bd808766f98d1e9c77fe6faee58418558e"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
   }
  ],
  "external_functions": [
@@ -26410,10 +26585,6 @@
   {
    "name": "StringReplaceContactMeiXingMsg",
    "address": "0x8008C2E4"
-  },
-  {
-   "name": "SysExeTickQueueTimer",
-   "address": "0x800170AC"
   },
   {
    "name": "SysPostMessage",
@@ -26704,10 +26875,6 @@
    "address": "0x800180BC"
   },
   {
-   "name": "TextAddMarker",
-   "address": "0x80086860"
-  },
-  {
    "name": "UseMsgGetItemText",
    "address": "0x8008BE38"
   },
@@ -26826,10 +26993,6 @@
   {
    "name": "EGSDisplayFadeClear",
    "address": "0x800CAE88"
-  },
-  {
-   "name": "SysStatePop",
-   "address": "0x8001690C"
   },
   {
    "name": "InterfaceForceOff",
@@ -27408,10 +27571,6 @@
    "address": "0x80087388"
   },
   {
-   "name": "EGSDeviceControllerRead",
-   "address": "0x800d8d38"
-  },
-  {
    "name": "InterfaceWeaponSelect",
    "address": "0x80040f90"
   },
@@ -27684,10 +27843,6 @@
    "address": "0x800d70fc"
   },
   {
-   "name": "DoorLiftMoveUpdate",
-   "address": "0x8008ff98"
-  },
-  {
    "name": "PlayerUseCAS",
    "address": "0x80025a88"
   },
@@ -27722,10 +27877,6 @@
   {
    "name": "sub_80049DCC",
    "address": "0x8004a724"
-  },
-  {
-   "name": "EGSDisplayPacketAreaMalloc",
-   "address": "0x800cb828"
   },
   {
    "name": "sub_8008C720",
@@ -33270,10 +33421,79 @@
    "size": 4,
    "inferred_type": "Authored INIT-only opaque code-entry view, not a provider or data allocation",
    "identity_evidence": "Named original MAIN dispatch-table identity and message2 call, actual hashed INIT loader/destination, unique complete closed original provider with both neighbors and native-US C. Physical INIT slot only; no provider C, Data or all-bank residency claim."
+  },
+  {
+   "name": "SfSysExeTickQueue",
+   "address": "0x80117780",
+   "size": 192,
+   "access_width": 4,
+   "identity_evidence": "AUTHORED minimum16x12-byte view, not an original allocation: independently closed unique1196-byte original timer family, actual16-iteration initializer stores fields0/4/8 and independent timer-id reader; current entire US named-object relocations at addends0/4/8. No Data credit."
+  },
+  {
+   "name": "SfEgsdevSourceFile",
+   "address": "0x8001413c",
+   "size": 11,
+   "identity_evidence": "AUTHORED minimum11-byte NUL-terminated s/egsdev.c view, independently unique in both authenticated originals, named Read/GetStatus US relocations in a complete retained3000B controller bracket; retained Vibrate20B rodata begins16B after its start. Remaining five intervening bytes unowned; no allocation or Data credit."
+  },
+  {
+   "name": "gControllerInfo",
+   "address": "0x8012316c",
+   "size": 476,
+   "access_width": 1,
+   "identity_evidence": "AUTHORED minimum476B strided access view only: independently bracketed Poll enumerates8 records with60B stride and named retained whole-C DecodePacket; its last accessed word is record+52 through+55. Read bounds port<8 and returns the same record; GetStatus reads byte0. Last record four trailing bytes not claimed; no BSS signature, original allocation or Data credit."
+  },
+  {
+   "name": "SfData_80122478",
+   "address": "0x8012316c",
+   "size": 476,
+   "access_width": 1,
+   "identity_evidence": "Same explicitly proven minimum476B controller access view as gControllerInfo, under the actual Poll object relocation name; not a separate allocation or Data claim."
+  },
+  {
+   "name": "SfData_80122658",
+   "address": "0x8012334c",
+   "size": 68,
+   "access_width": 1,
+   "identity_evidence": "AUTHORED minimum68B packet access view: complete closed Poll original has two34-strided rows and source offsets0/2/10/18/26, with retained named whole-C DecodePacket reading bytes0..7. Every named operand and physical decoder call checked; no adjacency-based placement, SDK-provider, original allocation or Data credit."
+  },
+  {
+   "name": "SfWord_801160D8",
+   "address": "0x80116d64",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "AUTHORED minimum marker/persistent-list head word. Named entire US TextInitialize GP zero-store and independently bounded complete original Italian initializer at retained SysHalt call and retained TextSpriteInitialize boundary; exact SW zero,gp address checked. Independent complete normalized TextAddPersistentString original passes the same named absolute address into EGSListAdd; separately closed TextAddMarker reads GP head and passes its absolute alias. Current US and retained caller/neighbor full C artifacts authenticated. No BSS signature/allocation/Data claim; TextInitialize remains an uncredited variant."
+  },
+  {
+   "name": "SfTextMarkerListAddr",
+   "address": "0x80116d64",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Explicit named absolute alias of the independently proved four-byte SfWord_801160D8 GP head, not a second allocation. Current entire US TextAddMarker object has distinct GP and absolute relocations; each regional effective operand is checked. No Data credit."
+  },
+  {
+   "name": "SfTextSourceFile",
+   "address": "0x800124e8",
+   "size": 9,
+   "access_width": 1,
+   "identity_evidence": "AUTHORED minimum unique NUL-terminated s/text.c filename in both full authenticated originals, actual named TextAddMarker US object pointer and independently closed original360B variant/callers. Remaining bytes of the US12B view unclaimed; no allocation or Data credit."
+  },
+  {
+   "name": "SfElevatorPathContext",
+   "address": "0x8010c2c0",
+   "size": 1,
+   "access_width": 1,
+   "identity_evidence": "AUTHORED address-only one-byte view inside explicit canonical typed D_8010B760 initializer at offset228 of independently unique260B initialized interval, bracketed by retained named sound/effect/vector C anchors and fresh entire US data object/ELF. Actual unused second argument to independently retained whole-C PathHandleEx; no dereference, allocation or Data claim."
+  },
+  {
+   "name": "SfPickupSourceFile",
+   "address": "0x800135a8",
+   "size": 11,
+   "access_width": 1,
+   "identity_evidence": "AUTHORED minimum unique NUL-terminated s/pickup.c filename, named by entire current US Door object at+204 in the already independently closed/caller-qualified1024B original variant; not an original allocation or Data claim."
   }
  ],
- "verified_functions": 1495,
- "verified_bytes": 504708,
+ "verified_functions": 1506,
+ "verified_bytes": 507568,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -33745,6 +33965,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round35-000.json",
      "sha256": "5feee697175ff8ee6976fb488ded56fd8469f5053b21590cd0cbc8acac7db1b3"
+    }
+   ]
+  },
+  {
+   "round": "round36",
+   "published_us_pin": "cf0d2334961383366e86c5678bbcf7b4fea12467",
+   "functions": 11,
+   "regional_verification_bytes": 2860,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round36-000.json",
+     "sha256": "4dc55a245f21ee8890e9e1fe6c0e6bea35fcd10e478ee11e70b7427863a2e364"
     }
    ]
   }

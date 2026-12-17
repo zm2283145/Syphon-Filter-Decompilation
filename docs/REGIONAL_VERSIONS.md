@@ -350,6 +350,48 @@ provider C, Data or additional overlay coverage. The INIT assertion variants
 and `ObjectDoMovieEx` remain original context only. Full canonical regression,
 preservation and report-freeze gates remain required before publication.
 
+Round36 uses published `cf0d2334961383366e86c5678bbcf7b4fea12467` and
+independently qualifies eleven Italian counterparts: `SysStatePop`96,
+`SysExeTickQueueInit`72, `SysExeTickGetTimerTicks`68,
+`SysExeTickQueueTimer`284, `EGSDeviceControllerPoll`364,
+`EGSDeviceControllerRead`96, `EGSDeviceControllerGetStatus`96,
+`TextAddPersistentString`172, `TextAddMarker`360, `DoorLiftMoveUpdate`1024
+and `EGSDisplayPacketAreaMalloc`228. These add **2,860 regional verification
+bytes and zero unique C or Data**. Every complete original root has its
+independently established role, closed graph and actual named-object
+bindings; every whole canonical C body passes two fresh uncached links.
+Assertion differences use only the published version-selected macros.
+
+Two next-entry boundaries split only previously zero-credit spans.
+`SysSetState` is identified by its complete original 52-byte body, actual
+named state-depth/stack/callee operands and retained surrounding routines.
+The first entry after `DoorLiftMoveUpdate` is independently selected by
+the corresponding `ELEVATORObjDispatch` table index from the retained
+dispatcher's actual named-table operand. Neither entry receives C credit,
+and the bounded pointer search establishes no dispatch-table allocation.
+
+The ten new minimum views claim neither original allocations nor Data.
+The timer view covers sixteen 12-byte entries. Controller records have
+60-byte stride but only 476 bytes of observed access: the last four bytes
+remain unclaimed. The packet view is 68 bytes, and the controller filename
+owns only its eleven NUL-terminated bytes, not the following five-byte gap.
+The text-list aliases identify one four-byte head, independently cleared
+by the original initializer and used by the persistent/marker paths; the
+text filename owns nine bytes, not the US twelve-byte view. The elevator
+context is an address-only byte in a unique typed 260-byte initialized
+interval with independent retained anchors; its callee does not read it.
+Period size-zero data labels establish placement, not allocation extents.
+
+The original countdown is an independently identified caller of the
+persistent-string routine, but its text x-coordinate changes from 50 to 58:
+it remains a genuine uncredited variant, not assertion metadata. The
+joystick initializer's +92 field, three aim-reset words, original-only
+initializers/dispatchers and SDK/INIT providers remain uncredited.
+Normal US/REV1 generation and US verification, full Italian verification,
+unaffected-version reports/provenances, all 1,495 prior complete Italian
+artifacts and supported overlays, fixed denominators, and the final
+deterministic report freeze remain mandatory before publication.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original

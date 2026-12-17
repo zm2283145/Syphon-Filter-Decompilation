@@ -1,0 +1,7013 @@
+{
+ "schema_version": 1,
+ "version": "SCES_019.13_MAIN",
+ "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+ "published_us_pin": "cf0d2334961383366e86c5678bbcf7b4fea12467",
+ "common_evidence": {
+  "historical_pin": "b290352dd81595ba976d644a9638a10b08f33b41",
+  "original_constant_contexts": [
+   {
+    "name": "EGSDeviceControllerRead",
+    "size": 96,
+    "us": "0x800d84e8",
+    "italian": "0x800d8d38",
+    "source_path": "src/main/egsdev.c",
+    "us_sha256": "ca683b3fe55e00132fa06fcec268323e750bf86495f93c9fb03d45f80ba9db4e",
+    "italian_sha256": "04cad683269f8a7dacbde7d22936cf2ccbd6ace9ca519e769f49aec88aa4d7e6",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      16,
+      20,
+      24,
+      28,
+      32,
+      40,
+      48,
+      52,
+      56,
+      60,
+      64,
+      68,
+      72,
+      76,
+      80,
+      84,
+      88
+     ],
+     "delay_slot_offsets": [
+      12,
+      36,
+      44,
+      92
+     ],
+     "return_offsets": [
+      88
+     ],
+     "checked_reachable_end_exclusive": 96,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "unique_constant_difference": {
+     "offset": 36,
+     "argument_register": "a3",
+     "role": "assertion source line",
+     "us_value": 692,
+     "italian_value": 754,
+     "US_named_callee": "EGSDebugAssert",
+     "us_physical_target": "0x800ddc34",
+     "italian_physical_target": "0x800de754",
+     "Italian_callee_independently_bound": true
+    },
+    "other_normalized_bytes_equal": true,
+    "original_published_caller_roles": [
+     {
+      "caller": "JoystickUpdateWeaponSelect",
+      "offset": 24,
+      "original_sha256": "cfd605f9b7c4348822223434d06b1f4966ffcbcf2e516cc7f3458822fa1fe231",
+      "original_target": "0x800d8d38",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     }
+    ],
+    "original_neighbor_roles": []
+   },
+   {
+    "name": "SysStatePop",
+    "size": 96,
+    "us": "0x80016094",
+    "italian": "0x8001690c",
+    "source_path": "src/main/system.c",
+    "us_sha256": "1540dcc25eee07406409f5226256ae27821f2462250e58073143991305c29fa1",
+    "italian_sha256": "7580ecff6ac3a0a64fb2db0dd69a5fb2e0d8b032f77b4d192ab32be1efc678c0",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      16,
+      20,
+      24,
+      28,
+      32,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60,
+      64,
+      68,
+      72,
+      80,
+      84,
+      88
+     ],
+     "delay_slot_offsets": [
+      12,
+      36,
+      76,
+      92
+     ],
+     "return_offsets": [
+      88
+     ],
+     "checked_reachable_end_exclusive": 96,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "unique_constant_difference": {
+     "offset": 36,
+     "argument_register": "a3",
+     "role": "assertion source line",
+     "us_value": 1547,
+     "italian_value": 1544,
+     "US_named_callee": "EGSDebugAssert",
+     "us_physical_target": "0x800ddc34",
+     "italian_physical_target": "0x800de754",
+     "Italian_callee_independently_bound": true
+    },
+    "other_normalized_bytes_equal": true,
+    "original_published_caller_roles": [
+     {
+      "caller": "SysFinishStallCallback",
+      "offset": 24,
+      "original_sha256": "79f6b6f37ee8b98fa68cd1cae1de5ca73fc5ffcedc64cccd98b27a1f48cfebc9",
+      "original_target": "0x8001690c",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     },
+     {
+      "caller": "SysPlayMovie",
+      "offset": 596,
+      "original_sha256": "11a4a70e6dcea01d24ecfc0ae01641eddf16aec783d500e01da7e5ec3668ae62",
+      "original_target": "0x8001690c",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     },
+     {
+      "caller": "LevelDoEOLMovie",
+      "offset": 8,
+      "original_sha256": "34580a48e4a9a76e5a3fdde91853544a4991d73fd19fce95de1733e53252d53f",
+      "original_target": "0x8001690c",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     },
+     {
+      "caller": "iObjectDoMovieEx",
+      "offset": 24,
+      "original_sha256": "78a639df33ff49ada64aa587ba43cea2def1e81f8830c83e4b6f6ead98061640",
+      "original_target": "0x8001690c",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     },
+     {
+      "caller": "iJoystickFadeCB",
+      "offset": 8,
+      "original_sha256": "58531326287e9f76316d1ba1590e794363988dfdb6ee2d1e0d09eaee22b23f74",
+      "original_target": "0x8001690c",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     }
+    ],
+    "original_neighbor_roles": [
+     {
+      "side": "previous",
+      "name": "SysStatePush",
+      "address": "0x80016898",
+      "size": 116,
+      "original_sha256": "448824a2b4b4a016a703f3d9957c39d8c1472df52e7c1c3a3c8f3c19b4bb34f5",
+      "full_C_ELF_not_rebuilt": true
+     }
+    ]
+   },
+   {
+    "name": "SysExeTickQueueTimer",
+    "size": 284,
+    "us": "0x80016834",
+    "italian": "0x800170ac",
+    "source_path": "src/main/system.c",
+    "us_sha256": "db34799dd1f40ba1711705ef0e25c6e3ac0aba73958b56e733919a9f6b350734",
+    "italian_sha256": "803b0cdaf9854e7cdf143305b76e95344384f8428b50bf5f9ae7505f497fe4ef",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      44,
+      48,
+      52,
+      56,
+      60,
+      68,
+      72,
+      76,
+      84,
+      92,
+      96,
+      100,
+      108,
+      116,
+      124,
+      128,
+      132,
+      140,
+      148,
+      152,
+      156,
+      160,
+      164,
+      168,
+      176,
+      180,
+      184,
+      192,
+      196,
+      204,
+      208,
+      212,
+      216,
+      224,
+      228,
+      232,
+      236,
+      240,
+      244,
+      252,
+      256,
+      260,
+      264,
+      268,
+      272,
+      276
+     ],
+     "delay_slot_offsets": [
+      40,
+      64,
+      80,
+      88,
+      104,
+      112,
+      120,
+      136,
+      144,
+      172,
+      188,
+      200,
+      220,
+      248,
+      280
+     ],
+     "return_offsets": [
+      276
+     ],
+     "checked_reachable_end_exclusive": 284,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "unique_constant_difference": {
+     "offset": 220,
+     "argument_register": "a3",
+     "role": "assertion source line",
+     "us_value": 1967,
+     "italian_value": 1968,
+     "US_named_callee": "EGSDebugAssert",
+     "us_physical_target": "0x800ddc34",
+     "italian_physical_target": "0x800de754",
+     "Italian_callee_independently_bound": true
+    },
+    "other_normalized_bytes_equal": true,
+    "original_published_caller_roles": [
+     {
+      "caller": "LevelShowFailureAndRestart",
+      "offset": 92,
+      "original_sha256": "244487ad86b67836378734f85b12357545a0276ce7c86133b0d96a4ac91c6464",
+      "original_target": "0x800170ac",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     },
+     {
+      "caller": "SfLevelContactDelayedCallback",
+      "offset": 32,
+      "original_sha256": "b58ca068b168e99c104aec6194c7200d97a9ee30e3a4e46e2a3771a2cc4a3c43",
+      "original_target": "0x800170ac",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     },
+     {
+      "caller": "LevelRemoveContactMeiXingMsgForRadio",
+      "offset": 44,
+      "original_sha256": "1b186b0d14fbe37f49ddc9bdef816a309ec438e099eda7c6171f8b7c26440188",
+      "original_target": "0x800170ac",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     },
+     {
+      "caller": "GameCamCheckScriptCamDoneCallback",
+      "offset": 56,
+      "original_sha256": "11d71802bbce0dc93de2c7cf95777395710e5bb4a9550ad0aad2e87154f95f3a",
+      "original_target": "0x800170ac",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     },
+     {
+      "caller": "ObjectAmbientSndAdd",
+      "offset": 72,
+      "original_sha256": "b24456c58f010dd57f3790b847024e4457ab8ba3fe663dff9df49b07ef96edc3",
+      "original_target": "0x800170ac",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     },
+     {
+      "caller": "ObjectAmbientSndTick",
+      "offset": 388,
+      "original_sha256": "88ae5b98b355cb57cb54a3df2c3f02e96dcf5e7c1cd2aec1720ad2049a9477ec",
+      "original_target": "0x800170ac",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     },
+     {
+      "caller": "ObjectPlayShockSnd",
+      "offset": 44,
+      "original_sha256": "b21a0f83b18c65eb16c5005ae3503acf9d0dfb9fedc648920d20595e19cebaf8",
+      "original_target": "0x800170ac",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     },
+     {
+      "caller": "InterfaceStartCountdownAfterGameCam",
+      "offset": 52,
+      "original_sha256": "4f8b80f7b295b4ce1ef1d59b4bcd82fff1600b369025c9206de2ca313fd8e9e3",
+      "original_target": "0x800170ac",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     },
+     {
+      "caller": "DamageGasCloudTick",
+      "offset": 200,
+      "original_sha256": "6d01bf7b0670c61fe9e00d8f8b6fa9959fad80dfeb07f92657b646671ee07bf9",
+      "original_target": "0x800170ac",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     },
+     {
+      "caller": "DamageGasCloudStart",
+      "offset": 316,
+      "original_sha256": "5f3dccdd5b39e4fdf9f4f74ef7b311a9172e74999bd3c9352ef6b18d840a258b",
+      "original_target": "0x800170ac",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     },
+     {
+      "caller": "SndSysCheckXADoneCallback",
+      "offset": 40,
+      "original_sha256": "277564a65f3d47f7b4f787001427ae49ecd2000415a6335071a3577f4ec61dee",
+      "original_target": "0x800170ac",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     },
+     {
+      "caller": "SysSoundPlayNextXAInString",
+      "offset": 92,
+      "original_sha256": "57b9b9c7308df19774f3b425fb0b1deeebddb8a27f92f0cc87edd00768cce441",
+      "original_target": "0x800170ac",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     },
+     {
+      "caller": "SysSoundContinueXAString",
+      "offset": 72,
+      "original_sha256": "cbb68f8183d4d9c19614c5165746a580aa11316bd8eae0d669a19dd2f5ea311d",
+      "original_target": "0x800170ac",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     },
+     {
+      "caller": "sub_80090CDC",
+      "offset": 148,
+      "original_sha256": "632e1811624f5192a9172a87eead7b7778a279adcb05e2fb062a23cddef45327",
+      "original_target": "0x800170ac",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     }
+    ],
+    "original_neighbor_roles": []
+   },
+   {
+    "name": "TextAddMarker",
+    "size": 360,
+    "us": "0x80085eb0",
+    "italian": "0x80086860",
+    "source_path": "src/main/text.c",
+    "us_sha256": "8266605abbd2d57680462e83d6971061e8593492a8725fb8508363440ad9cd08",
+    "italian_sha256": "2356e6b6fedf0ea80ee5885acc0e71cd6efd071ac271a3a687ce93e59d6f777e",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      64,
+      68,
+      72,
+      76,
+      80,
+      84,
+      88,
+      96,
+      100,
+      104,
+      112,
+      116,
+      120,
+      124,
+      128,
+      132,
+      136,
+      144,
+      148,
+      152,
+      156,
+      164,
+      168,
+      172,
+      176,
+      180,
+      188,
+      192,
+      196,
+      200,
+      204,
+      208,
+      212,
+      216,
+      220,
+      228,
+      232,
+      236,
+      244,
+      252,
+      260,
+      264,
+      268,
+      276,
+      280,
+      284,
+      288,
+      292,
+      300,
+      304,
+      308,
+      312,
+      316,
+      320,
+      324,
+      328,
+      332,
+      336,
+      340,
+      344,
+      348,
+      352
+     ],
+     "delay_slot_offsets": [
+      60,
+      92,
+      108,
+      140,
+      160,
+      184,
+      224,
+      240,
+      248,
+      256,
+      272,
+      296,
+      356
+     ],
+     "return_offsets": [
+      352
+     ],
+     "checked_reachable_end_exclusive": 360,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "unique_constant_difference": {
+     "offset": 184,
+     "argument_register": "a3",
+     "role": "assertion source line",
+     "us_value": 2087,
+     "italian_value": 2038,
+     "US_named_callee": "EGSDebugAssert",
+     "us_physical_target": "0x800ddc34",
+     "italian_physical_target": "0x800de754",
+     "Italian_callee_independently_bound": true
+    },
+    "other_normalized_bytes_equal": true,
+    "original_published_caller_roles": [
+     {
+      "caller": "SniperCheckHits",
+      "offset": 428,
+      "original_sha256": "4cf5b228ab9e032ef82fe20d7ffce7d652590303707e29ab5790d5aa21fb34aa",
+      "original_target": "0x80086860",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     },
+     {
+      "caller": "InterfaceAddNPC",
+      "offset": 124,
+      "original_sha256": "62e18e065313c12e633b1e9835f2bc2284e111235cf8f453e1d05d18653e7633",
+      "original_target": "0x80086860",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     },
+     {
+      "caller": "InterfaceAddNPC",
+      "offset": 204,
+      "original_sha256": "62e18e065313c12e633b1e9835f2bc2284e111235cf8f453e1d05d18653e7633",
+      "original_target": "0x80086860",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     },
+     {
+      "caller": "DamageShowFlakJacketMsg",
+      "offset": 56,
+      "original_sha256": "8948f88389dd966c604a8e24806d6afeb52f08130df4eb18122a0c1b778af98f",
+      "original_target": "0x80086860",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     },
+     {
+      "caller": "PickupSetUseMsgText",
+      "offset": 524,
+      "original_sha256": "6925115185daa40f043492a36cb81a8a5e3f9e50aa6a9e46d55e1498906b11c0",
+      "original_target": "0x80086860",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     }
+    ],
+    "original_neighbor_roles": [
+     {
+      "side": "following",
+      "name": "TextRemoveString",
+      "address": "0x800869c8",
+      "size": 56,
+      "original_sha256": "fe3e4668962d07379732f437d2838273da656125f40258730201fd73174b0bf9",
+      "full_C_ELF_not_rebuilt": true
+     }
+    ]
+   },
+   {
+    "name": "DoorLiftMoveUpdate",
+    "size": 1024,
+    "us": "0x8008f964",
+    "italian": "0x8008ff98",
+    "source_path": "src/main/pickup.c",
+    "us_sha256": "51a6fa22f1505a15eeba9aed27cdff573ee39e3da82721c578158f9c272fce4e",
+    "italian_sha256": "22bd44061225504ccac495dad136bb0906e7227d9f8576ecca11452d372220da",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      44,
+      48,
+      56,
+      60,
+      64,
+      68,
+      72,
+      76,
+      80,
+      84,
+      92,
+      96,
+      100,
+      104,
+      108,
+      116,
+      120,
+      124,
+      128,
+      136,
+      140,
+      144,
+      148,
+      152,
+      156,
+      160,
+      164,
+      168,
+      172,
+      180,
+      184,
+      188,
+      196,
+      200,
+      204,
+      208,
+      216,
+      220,
+      224,
+      232,
+      236,
+      240,
+      244,
+      248,
+      252,
+      256,
+      260,
+      268,
+      272,
+      276,
+      280,
+      284,
+      288,
+      292,
+      300,
+      304,
+      308,
+      312,
+      320,
+      324,
+      328,
+      332,
+      336,
+      340,
+      344,
+      348,
+      356,
+      360,
+      364,
+      368,
+      376,
+      380,
+      384,
+      388,
+      396,
+      404,
+      408,
+      412,
+      416,
+      420,
+      424,
+      428,
+      432,
+      440,
+      444,
+      448,
+      452,
+      460,
+      464,
+      468,
+      472,
+      476,
+      480,
+      484,
+      488,
+      496,
+      500,
+      504,
+      508,
+      512,
+      516,
+      524,
+      528,
+      536,
+      540,
+      544,
+      548,
+      556,
+      560,
+      568,
+      572,
+      576,
+      580,
+      584,
+      588,
+      596,
+      600,
+      604,
+      608,
+      612,
+      616,
+      620,
+      624,
+      628,
+      632,
+      636,
+      644,
+      652,
+      656,
+      660,
+      664,
+      668,
+      672,
+      676,
+      684,
+      688,
+      692,
+      696,
+      700,
+      704,
+      708,
+      712,
+      720,
+      724,
+      732,
+      736,
+      740,
+      748,
+      752,
+      756,
+      760,
+      768,
+      772,
+      776,
+      780,
+      784,
+      788,
+      792,
+      800,
+      804,
+      808,
+      812,
+      816,
+      820,
+      824,
+      828,
+      836,
+      840,
+      848,
+      852,
+      860,
+      868,
+      872,
+      876,
+      880,
+      888,
+      896,
+      900,
+      908,
+      916,
+      920,
+      924,
+      928,
+      932,
+      936,
+      940,
+      944,
+      948,
+      952,
+      960,
+      964,
+      968,
+      972,
+      976,
+      980,
+      984,
+      988,
+      996,
+      1000,
+      1004,
+      1008,
+      1012,
+      1016
+     ],
+     "delay_slot_offsets": [
+      40,
+      52,
+      88,
+      112,
+      132,
+      176,
+      192,
+      212,
+      228,
+      264,
+      296,
+      316,
+      352,
+      372,
+      392,
+      400,
+      436,
+      456,
+      492,
+      520,
+      532,
+      552,
+      564,
+      592,
+      640,
+      648,
+      680,
+      716,
+      728,
+      744,
+      764,
+      796,
+      832,
+      844,
+      856,
+      864,
+      884,
+      892,
+      904,
+      912,
+      956,
+      992,
+      1020
+     ],
+     "return_offsets": [
+      1016
+     ],
+     "checked_reachable_end_exclusive": 1024,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "unique_constant_difference": {
+     "offset": 212,
+     "argument_register": "a3",
+     "role": "assertion source line",
+     "us_value": 2361,
+     "italian_value": 2354,
+     "US_named_callee": "EGSDebugAssert",
+     "us_physical_target": "0x800ddc34",
+     "italian_physical_target": "0x800de754",
+     "Italian_callee_independently_bound": true
+    },
+    "other_normalized_bytes_equal": true,
+    "original_published_caller_roles": [
+     {
+      "caller": "DoorLiftStart",
+      "offset": 148,
+      "original_sha256": "369f1f4c9cdc2423387e269c12f6a64c857c85922d6f2b92cef669c9c234e208",
+      "original_target": "0x8008ff98",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     }
+    ],
+    "original_neighbor_roles": [
+     {
+      "side": "previous",
+      "name": "DoorLiftStart",
+      "address": "0x8008fee4",
+      "size": 180,
+      "original_sha256": "369f1f4c9cdc2423387e269c12f6a64c857c85922d6f2b92cef669c9c234e208",
+      "full_C_ELF_not_rebuilt": true
+     }
+    ]
+   },
+   {
+    "name": "InterfaceStartCountdown",
+    "size": 172,
+    "us": "0x800401a0",
+    "italian": "0x80040b3c",
+    "source_path": "src/main/intrface.c",
+    "us_sha256": "1e0899ecbf4a298971aa2c2d79d5a05b29aa7faee979d62364bd4b82732ae5ba",
+    "italian_sha256": "fbbfd7b325272d038875e460504e32d0d711bea681b400dbff5605ef10c90090",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60,
+      64,
+      68,
+      72,
+      76,
+      80,
+      88,
+      92,
+      96,
+      104,
+      108,
+      112,
+      116,
+      120,
+      124,
+      128,
+      132,
+      140,
+      148,
+      152,
+      156,
+      160,
+      164
+     ],
+     "delay_slot_offsets": [
+      84,
+      100,
+      136,
+      144,
+      168
+     ],
+     "return_offsets": [
+      164
+     ],
+     "checked_reachable_end_exclusive": 172,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "unique_constant_difference": {
+     "offset": 84,
+     "argument_register": "a3",
+     "role": "actual countdown text x coordinate",
+     "us_value": 50,
+     "italian_value": 58,
+     "US_named_callee": "TextAddPersistentString",
+     "us_physical_target": "0x80085e04",
+     "italian_physical_target": "0x800867b4",
+     "Italian_callee_independently_bound": false
+    },
+    "other_normalized_bytes_equal": true,
+    "original_published_caller_roles": [
+     {
+      "caller": "SfInterfaceCountdownStartCallback",
+      "offset": 20,
+      "original_sha256": "842d7e04b0448c981c4d8c26f9278a4bad9261ad8836aaa6cfe19a34f513292f",
+      "original_target": "0x80040b3c",
+      "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+     }
+    ],
+    "original_neighbor_roles": [
+     {
+      "side": "previous",
+      "name": "InterfaceStartCountdownAfterGameCam",
+      "address": "0x80040AF0",
+      "size": 76,
+      "original_sha256": "4f8b80f7b295b4ce1ef1d59b4bcd82fff1600b369025c9206de2ca313fd8e9e3",
+      "full_C_ELF_not_rebuilt": true
+     },
+     {
+      "side": "following",
+      "name": "InterfaceCountdownAbort",
+      "address": "0x80040BE8",
+      "size": 48,
+      "original_sha256": "f447b3a37e2c17c480764f4335511586c888c0972a4b55eb292d09d9f51d2206",
+      "full_C_ELF_not_rebuilt": true
+     }
+    ]
+   }
+  ],
+  "current_source_named_witnesses": [
+   {
+    "name": "EGSDeviceControllerRead",
+    "size": 96,
+    "current_US_root": {
+     "name": "EGSDeviceControllerRead",
+     "regional": false,
+     "size": 96,
+     "address": "0x800d84e8",
+     "original_and_linked_text_sha256": "ca683b3fe55e00132fa06fcec268323e750bf86495f93c9fb03d45f80ba9db4e",
+     "source_body_sha256": "48c35de921b983ad0e1eacd2fe5fdbcd966c8efe90f12926cdac52a337e26e4c",
+     "complete_object_sha256": "8d9c912a565a25b6e42e4a1ccaaa00d9ecf8d071214ecbb4153623860ee1a1fc",
+     "complete_ELF_sha256": "5e4049e1f62de811887d7f75dd223aebb6471f1bcc7a7079f04b6359de2cbeb8",
+     "preprocessed_sha256": "b258e3ae3a45faafe41d8d59e0504b9c958eace940f72ebf04c3f8227765d268"
+    },
+    "original_difference": {
+     "offset": 36,
+     "argument_register": "a3",
+     "role": "assertion source line",
+     "us_value": 692,
+     "italian_value": 754,
+     "US_named_callee": "EGSDebugAssert",
+     "us_physical_target": "0x800ddc34",
+     "italian_physical_target": "0x800de754",
+     "Italian_callee_independently_bound": true
+    },
+    "actual_US_callee_relocation": [
+     4,
+     "EGSDebugAssert"
+    ],
+    "US_callee_alias_bound_and_linked_to_original_address": "0x800ddc34",
+    "current_Italian_callers": [
+     {
+      "caller": "JoystickUpdateWeaponSelect",
+      "offset": 24,
+      "original_target": "0x800d8d38",
+      "current_named_relocation": [
+       4,
+       "EGSDeviceControllerRead"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "JoystickUpdateWeaponSelect",
+       "regional": true,
+       "size": 496,
+       "address": "0x80039dac",
+       "original_and_linked_text_sha256": "cfd605f9b7c4348822223434d06b1f4966ffcbcf2e516cc7f3458822fa1fe231",
+       "source_body_sha256": "97b7b1298754ca066ae1a677eb393a5e74a066dfae72d3738883dcd6253589a8",
+       "complete_object_sha256": "7c6cd9631e14a0a98024b84fd40508d671e601a9ff7a62879e3ba5a3df807f8d",
+       "complete_ELF_sha256": "9bcddd3ed05c82afe87c131456852b8b50aa774f0c1cdf42ef458d0725fbb35b",
+       "preprocessed_sha256": "9b44236590194c148e9194cf517a3dea8576b56b2436899b350e3a03b06a53f9"
+      }
+     }
+    ],
+    "current_Italian_anchors": [],
+    "still_unresolved_original_operands": [
+     {
+      "offset": 28,
+      "kind": "absolute",
+      "source_address": "0x800138dc",
+      "target_address": "0x8001413c",
+      "names": [
+       "SfEgsdevSourceFile"
+      ]
+     },
+     {
+      "offset": 64,
+      "kind": "absolute",
+      "source_address": "0x80122478",
+      "target_address": "0x8012316c",
+      "names": [
+       "gControllerInfo",
+       "SfData_80122478"
+      ]
+     }
+    ],
+    "Italian_root_not_compiled_or_credited": true
+   },
+   {
+    "name": "SysStatePop",
+    "size": 96,
+    "current_US_root": {
+     "name": "SysStatePop",
+     "regional": false,
+     "size": 96,
+     "address": "0x80016094",
+     "original_and_linked_text_sha256": "1540dcc25eee07406409f5226256ae27821f2462250e58073143991305c29fa1",
+     "source_body_sha256": "b3048eb4b04c3879489e63ac6d6cd4cb54ffe5516ff21d366db9d1b3f5db4233",
+     "complete_object_sha256": "e7168c38632168d080da0da9d6fac3a220ccfe158f010b14320a3955cb64e037",
+     "complete_ELF_sha256": "0eb64cb1e5df4b1a7612ef36920d60759e8b2670995b5695412c3a11ab4bd8f3",
+     "preprocessed_sha256": "6d5d49f850cbae73636da25403c16c47e8d474d953126b19bc43ebd09c0c5b5a"
+    },
+    "original_difference": {
+     "offset": 36,
+     "argument_register": "a3",
+     "role": "assertion source line",
+     "us_value": 1547,
+     "italian_value": 1544,
+     "US_named_callee": "EGSDebugAssert",
+     "us_physical_target": "0x800ddc34",
+     "italian_physical_target": "0x800de754",
+     "Italian_callee_independently_bound": true
+    },
+    "actual_US_callee_relocation": [
+     4,
+     "EGSDebugAssert"
+    ],
+    "US_callee_alias_bound_and_linked_to_original_address": "0x800ddc34",
+    "current_Italian_callers": [
+     {
+      "caller": "SysFinishStallCallback",
+      "offset": 24,
+      "original_target": "0x8001690c",
+      "current_named_relocation": [
+       4,
+       "SysStatePop"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "SysFinishStallCallback",
+       "regional": true,
+       "size": 48,
+       "address": "0x80016518",
+       "original_and_linked_text_sha256": "79f6b6f37ee8b98fa68cd1cae1de5ca73fc5ffcedc64cccd98b27a1f48cfebc9",
+       "source_body_sha256": "7668f52325e58a68a774cf5c74b2fa31597b1733ef7cc75e786f019ff6b5c21e",
+       "complete_object_sha256": "986355cb8958db97592024171d1e47835846cf1569e43d8a070487f83fc40a76",
+       "complete_ELF_sha256": "38fe66b9908a147f19c9fbb55955ebf23e9e870954abfbb5434b45142c7d36d6",
+       "preprocessed_sha256": "524f7ef5682d112692563aca5623be35c32a4d9135f5227280950bbc28947c50"
+      }
+     },
+     {
+      "caller": "SysPlayMovie",
+      "offset": 596,
+      "original_target": "0x8001690c",
+      "current_named_relocation": [
+       4,
+       "SysStatePop"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "SysPlayMovie",
+       "regional": true,
+       "size": 644,
+       "address": "0x80016de0",
+       "original_and_linked_text_sha256": "11a4a70e6dcea01d24ecfc0ae01641eddf16aec783d500e01da7e5ec3668ae62",
+       "source_body_sha256": "741203fe4b2656c8d60a0c7f3b77640cd890cfd3c048235844c64a238e467894",
+       "complete_object_sha256": "0dd5a61ef8de2b06d141a858f01eaed381687370918bf4a7d24425d63f4ed496",
+       "complete_ELF_sha256": "fc79b3343ca663647f1d992d401ff5b3ea223cd13828e936682118496ce19197",
+       "preprocessed_sha256": "f743be8c1c64b021add0d9d7bbb4a166010defffcbbf8d1bbec9473de59e0686"
+      }
+     },
+     {
+      "caller": "LevelDoEOLMovie",
+      "offset": 8,
+      "original_target": "0x8001690c",
+      "current_named_relocation": [
+       4,
+       "SysStatePop"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "LevelDoEOLMovie",
+       "regional": true,
+       "size": 164,
+       "address": "0x80017d04",
+       "original_and_linked_text_sha256": "34580a48e4a9a76e5a3fdde91853544a4991d73fd19fce95de1733e53252d53f",
+       "source_body_sha256": "ccc8e329702c3af9f3612040524d36e28796be09697796ae5285ac977da61f7a",
+       "complete_object_sha256": "d84d674e85664981ba12aef36d8ce8776b9cc9976fd36cbbf8c44e0cb3671ec7",
+       "complete_ELF_sha256": "0f592c58a14f2def4509067b104e3c1fb3763a367d9a867992f4a6016abe348e",
+       "preprocessed_sha256": "f5f8c21f92115447b28c2653485637f53c413c8d860dca2f00d4bf448fbade79"
+      }
+     },
+     {
+      "caller": "iObjectDoMovieEx",
+      "offset": 24,
+      "original_target": "0x8001690c",
+      "current_named_relocation": [
+       4,
+       "SysStatePop"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "iObjectDoMovieEx",
+       "regional": true,
+       "size": 76,
+       "address": "0x8002aad8",
+       "original_and_linked_text_sha256": "78a639df33ff49ada64aa587ba43cea2def1e81f8830c83e4b6f6ead98061640",
+       "source_body_sha256": "0cae5bbfbaf20d58df57faa83fdc5e386f7337c988627d752fe905fa9a2be45d",
+       "complete_object_sha256": "ea78c41d1bcef4ceaef37972b732a7ba86a2bb9e3fa2a46bfdc23d2afe57f9b0",
+       "complete_ELF_sha256": "1bd2031dff5f1056b2d79efe0043f1f8ba18f826717a3888f61abd88f9e7b1a5",
+       "preprocessed_sha256": "893aca063784d8862fbe3d4cc221ed5e093dd451b69f0b3e156d5cf8c469900e"
+      }
+     },
+     {
+      "caller": "iJoystickFadeCB",
+      "offset": 8,
+      "original_target": "0x8001690c",
+      "current_named_relocation": [
+       4,
+       "SysStatePop"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "iJoystickFadeCB",
+       "regional": true,
+       "size": 40,
+       "address": "0x80035484",
+       "original_and_linked_text_sha256": "58531326287e9f76316d1ba1590e794363988dfdb6ee2d1e0d09eaee22b23f74",
+       "source_body_sha256": "86f301a3d3536ecc4f9f41030e90cc46e3addf07fcb3436e0287cf8cecc2307f",
+       "complete_object_sha256": "963783e40c49493172d897edfb0ad837c62f9ea7e74223d71e24c6ffb88038f9",
+       "complete_ELF_sha256": "78328e60601fbfed287c44367b559c314bce66fc380c077e3b3e768ae3ba5d54",
+       "preprocessed_sha256": "a45a7939f4a282a7d00a3629e7a5d2c16670eea61d1da8ae51e18f4e3a854fe3"
+      }
+     }
+    ],
+    "current_Italian_anchors": [
+     {
+      "side": "previous",
+      "full_current_C_artifact": {
+       "name": "SysStatePush",
+       "regional": true,
+       "size": 116,
+       "address": "0x80016898",
+       "original_and_linked_text_sha256": "448824a2b4b4a016a703f3d9957c39d8c1472df52e7c1c3a3c8f3c19b4bb34f5",
+       "source_body_sha256": "1c7da1805d24a726af3f09e14c0bed569f5e6b89fab3c31f5452c7a7c5dd6068",
+       "complete_object_sha256": "a063d007fc92e22b57345ee4e5cb805163823b8e3b71cda3244d38eeebc039e2",
+       "complete_ELF_sha256": "69605202e333379c480af5589f60e27e9f8fb391007b062495613b085210366b",
+       "preprocessed_sha256": "711ef4efd1ad7d65f4c396cdfc3719c05147b6cb466f37845d7ac7239b92c8ae"
+      }
+     }
+    ],
+    "still_unresolved_original_operands": [],
+    "Italian_root_not_compiled_or_credited": true
+   },
+   {
+    "name": "SysExeTickQueueTimer",
+    "size": 284,
+    "current_US_root": {
+     "name": "SysExeTickQueueTimer",
+     "regional": false,
+     "size": 284,
+     "address": "0x80016834",
+     "original_and_linked_text_sha256": "db34799dd1f40ba1711705ef0e25c6e3ac0aba73958b56e733919a9f6b350734",
+     "source_body_sha256": "9d85acc7ca4de8120471620470f7ca4b48e8de487d276bd0ceefb3eab20b0e1b",
+     "complete_object_sha256": "f7d72ea05005bbd688c99a8dd42c6069c882f22bfbdfaa8bced369703204b1bb",
+     "complete_ELF_sha256": "fe9967de9e21d46a219bd59394df804190dce3a9f83fd055a39d1e37ad29785b",
+     "preprocessed_sha256": "6b88536e8342cbc33a95f8bb5b4782f230458c38abbe310bcb38f89ebc18a561"
+    },
+    "original_difference": {
+     "offset": 220,
+     "argument_register": "a3",
+     "role": "assertion source line",
+     "us_value": 1967,
+     "italian_value": 1968,
+     "US_named_callee": "EGSDebugAssert",
+     "us_physical_target": "0x800ddc34",
+     "italian_physical_target": "0x800de754",
+     "Italian_callee_independently_bound": true
+    },
+    "actual_US_callee_relocation": [
+     4,
+     "EGSDebugAssert"
+    ],
+    "US_callee_alias_bound_and_linked_to_original_address": "0x800ddc34",
+    "current_Italian_callers": [
+     {
+      "caller": "LevelShowFailureAndRestart",
+      "offset": 92,
+      "original_target": "0x800170ac",
+      "current_named_relocation": [
+       4,
+       "SysExeTickQueueTimer"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "LevelShowFailureAndRestart",
+       "regional": true,
+       "size": 116,
+       "address": "0x80018108",
+       "original_and_linked_text_sha256": "244487ad86b67836378734f85b12357545a0276ce7c86133b0d96a4ac91c6464",
+       "source_body_sha256": "0858a2e985d3f08a1ac4c84422825c9fddb845e7183a43f692b9dcc292726a6e",
+       "complete_object_sha256": "aa178eb4196b21eaabc9c3d3b5378c13da9695051271625ddf174c1b67c58e20",
+       "complete_ELF_sha256": "3923a096738e0079fa4f613d0ab97302be5c870836f5464914809063e7203bf7",
+       "preprocessed_sha256": "54fa13d2a46b92d40e37322e21c5a85690a7c1612c7bff30b2ed69d467abd1b6"
+      }
+     },
+     {
+      "caller": "SfLevelContactDelayedCallback",
+      "offset": 32,
+      "original_target": "0x800170ac",
+      "current_named_relocation": [
+       4,
+       "SysExeTickQueueTimer"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "SfLevelContactDelayedCallback",
+       "regional": true,
+       "size": 72,
+       "address": "0x8001869c",
+       "original_and_linked_text_sha256": "b58ca068b168e99c104aec6194c7200d97a9ee30e3a4e46e2a3771a2cc4a3c43",
+       "source_body_sha256": "3caf45fd519cb92a1840aa30a26927fbd26cfd990a2291023fb8fe097f2f9573",
+       "complete_object_sha256": "178daacd7b00363e2e6933d4d7dbaf2aa55ec84ac3bfce00d22223e4b277813a",
+       "complete_ELF_sha256": "dd978f68152eb93484d17fd8319420e92b3ecb77bc87931a6d080ffb855e2f7b",
+       "preprocessed_sha256": "b0c5a159907307797e4b0ebd4351223d010c8412d818808eb35ec4cfdd918e72"
+      }
+     },
+     {
+      "caller": "LevelRemoveContactMeiXingMsgForRadio",
+      "offset": 44,
+      "original_target": "0x800170ac",
+      "current_named_relocation": [
+       4,
+       "SysExeTickQueueTimer"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "LevelRemoveContactMeiXingMsgForRadio",
+       "regional": true,
+       "size": 68,
+       "address": "0x800186e4",
+       "original_and_linked_text_sha256": "1b186b0d14fbe37f49ddc9bdef816a309ec438e099eda7c6171f8b7c26440188",
+       "source_body_sha256": "8a239ad3049ca32dd3afc1b2b93f77e9be2b31bdf0d41595cb94ec7ca1e5a178",
+       "complete_object_sha256": "d2ffd4016e5d4111c0048aaffe541138cfdf6b42f3d277b9cfda6df6631c1e94",
+       "complete_ELF_sha256": "2d85a8327d730a1288a981507d99d570313ded6a13f050e2476cebd7dd1afc79",
+       "preprocessed_sha256": "09b6ff41f0c899ab6ae4a413572b45d699711b74b4ce3b021a9ec2c00431e6cf"
+      }
+     },
+     {
+      "caller": "GameCamCheckScriptCamDoneCallback",
+      "offset": 56,
+      "original_target": "0x800170ac",
+      "current_named_relocation": [
+       4,
+       "SysExeTickQueueTimer"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "GameCamCheckScriptCamDoneCallback",
+       "regional": true,
+       "size": 104,
+       "address": "0x80021b68",
+       "original_and_linked_text_sha256": "11d71802bbce0dc93de2c7cf95777395710e5bb4a9550ad0aad2e87154f95f3a",
+       "source_body_sha256": "4bf2b442801f484937fa2696d2b853c17caea0cdf7a8e1be927f4c612fb3959c",
+       "complete_object_sha256": "163a63324f864df1855221e2ecae3b827f4228d901df5cecf809d91744ac70a8",
+       "complete_ELF_sha256": "d5a9a71f8f206d411b8a74a75b90787363207eada3820c184ad45517e3af0682",
+       "preprocessed_sha256": "614a82d3f666abfde7e20ac7ed69cbdfce33d947291d1163cd755c9b132e5737"
+      }
+     },
+     {
+      "caller": "ObjectAmbientSndAdd",
+      "offset": 72,
+      "original_target": "0x800170ac",
+      "current_named_relocation": [
+       4,
+       "SysExeTickQueueTimer"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "ObjectAmbientSndAdd",
+       "regional": true,
+       "size": 96,
+       "address": "0x8002a7f8",
+       "original_and_linked_text_sha256": "b24456c58f010dd57f3790b847024e4457ab8ba3fe663dff9df49b07ef96edc3",
+       "source_body_sha256": "0e7d89b860229400cbfbbaa3872eeb928929b62f3ca7a040afa7ecd54ecff8b9",
+       "complete_object_sha256": "57bba4ecf452abf921b5f9e696e90066b815271c28516fce0c23f93ca1342b21",
+       "complete_ELF_sha256": "45479dd969ba022c7b5a9280fc2b103c760d28f3fbbfc73c8a7934f97c5d5371",
+       "preprocessed_sha256": "81f76ce560ee8ab1a40b188b9e3c832a8f43318e50f4dd4bffd7eee922ae6e3e"
+      }
+     },
+     {
+      "caller": "ObjectAmbientSndTick",
+      "offset": 388,
+      "original_target": "0x800170ac",
+      "current_named_relocation": [
+       4,
+       "SysExeTickQueueTimer"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "ObjectAmbientSndTick",
+       "regional": true,
+       "size": 432,
+       "address": "0x8002a928",
+       "original_and_linked_text_sha256": "88ae5b98b355cb57cb54a3df2c3f02e96dcf5e7c1cd2aec1720ad2049a9477ec",
+       "source_body_sha256": "9fbcbbf6fcd4cd95e37d0a018f3246073fb6c651811366875ee30a68c0ced4b5",
+       "complete_object_sha256": "f774c6d4a5dc016e1bb6416de9581ddac431a53710fb0cd98edaa090cccf831f",
+       "complete_ELF_sha256": "c92344ec9ffd1f033b0f1ec54cca9da7cfa7adef266a9bda2b1365fb27b31a09",
+       "preprocessed_sha256": "48164c8a2f7ea9e72173ecdfdf9b20e798094161c35587e6f5f5bd5a28cc4c50"
+      }
+     },
+     {
+      "caller": "ObjectPlayShockSnd",
+      "offset": 44,
+      "original_target": "0x800170ac",
+      "current_named_relocation": [
+       4,
+       "SysExeTickQueueTimer"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "ObjectPlayShockSnd",
+       "regional": true,
+       "size": 68,
+       "address": "0x8002e640",
+       "original_and_linked_text_sha256": "b21a0f83b18c65eb16c5005ae3503acf9d0dfb9fedc648920d20595e19cebaf8",
+       "source_body_sha256": "47714a7a0924753da29c45398e0097d2fe7027e44a52be3d464c2e129c325bbc",
+       "complete_object_sha256": "eb7b47ebf99692810255f42f623fe3a95ca165d217bccc3810b0e5cb8a000638",
+       "complete_ELF_sha256": "067c8d3c735558818966ed730d97bf055afecbabcef8e962e73f3003661caa53",
+       "preprocessed_sha256": "28afe54fab2986cf7dd7c87eabb89314b629e04e51bdfdccec6a527f2a34c9c8"
+      }
+     },
+     {
+      "caller": "InterfaceStartCountdownAfterGameCam",
+      "offset": 52,
+      "original_target": "0x800170ac",
+      "current_named_relocation": [
+       4,
+       "SysExeTickQueueTimer"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "InterfaceStartCountdownAfterGameCam",
+       "regional": true,
+       "size": 76,
+       "address": "0x80040af0",
+       "original_and_linked_text_sha256": "4f8b80f7b295b4ce1ef1d59b4bcd82fff1600b369025c9206de2ca313fd8e9e3",
+       "source_body_sha256": "9009954793f4c199cf62f8b9f3eec83098aab8570b303d494b4142706ec7822c",
+       "complete_object_sha256": "7b9dba41d3a22988621cc7f610c80e7b3dffbddcc47daa325254057babed27e3",
+       "complete_ELF_sha256": "e8e8799fb4cc1ca2495b447b5d4124a92621adf20855e01cd34c32eae99741de",
+       "preprocessed_sha256": "5af95e53be11320632aad9b4a493237432ad7f7c3bb9975b0f60ac3bc4572924"
+      }
+     },
+     {
+      "caller": "DamageGasCloudTick",
+      "offset": 200,
+      "original_target": "0x800170ac",
+      "current_named_relocation": [
+       4,
+       "SysExeTickQueueTimer"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "DamageGasCloudTick",
+       "regional": true,
+       "size": 296,
+       "address": "0x8006b644",
+       "original_and_linked_text_sha256": "6d01bf7b0670c61fe9e00d8f8b6fa9959fad80dfeb07f92657b646671ee07bf9",
+       "source_body_sha256": "3d9e1d782418600648cd976b4553d34db45b9388ecbc5b734292e0a6b282a737",
+       "complete_object_sha256": "e02406df6fe3c8be538b813f9a330345e52a6ed680dd92b32c487768bbdb3d55",
+       "complete_ELF_sha256": "7374e9a16d8a466d981773ac5a3f990f9b37e17a211fff6924992ac99c2d3858",
+       "preprocessed_sha256": "449b51ec51f473c603cca73d0b3fb63a9bf838aec7a9fe2594b915a069900a54"
+      }
+     },
+     {
+      "caller": "DamageGasCloudStart",
+      "offset": 316,
+      "original_target": "0x800170ac",
+      "current_named_relocation": [
+       4,
+       "SysExeTickQueueTimer"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "DamageGasCloudStart",
+       "regional": true,
+       "size": 352,
+       "address": "0x8006b76c",
+       "original_and_linked_text_sha256": "5f3dccdd5b39e4fdf9f4f74ef7b311a9172e74999bd3c9352ef6b18d840a258b",
+       "source_body_sha256": "f7fbadcb7e1db202455dc769ab5e5235b2b9efa48fbf6f780f05fea38730bb8a",
+       "complete_object_sha256": "67f2f3519920e3f196170a5998b89dfe1f245ef26c20ede67432fcee181a17ad",
+       "complete_ELF_sha256": "9965006d16efc969fad9c45c14f816620816e6f3a94318325a5cec71249e9b69",
+       "preprocessed_sha256": "3eaab559c967b3d3fbf151cecc3255f163148b23ac07ddc63aa8d011a8dcce22"
+      }
+     },
+     {
+      "caller": "SndSysCheckXADoneCallback",
+      "offset": 40,
+      "original_target": "0x800170ac",
+      "current_named_relocation": [
+       4,
+       "SysExeTickQueueTimer"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "SndSysCheckXADoneCallback",
+       "regional": true,
+       "size": 100,
+       "address": "0x8006cb00",
+       "original_and_linked_text_sha256": "277564a65f3d47f7b4f787001427ae49ecd2000415a6335071a3577f4ec61dee",
+       "source_body_sha256": "782e56a9b01343ad320505562369f27c0420613759f921511b3d45a8c539503e",
+       "complete_object_sha256": "50eaf8258baac6af1ae9ba8eccdd05f899ff9a3b80aa655ce9bc53afeca249d9",
+       "complete_ELF_sha256": "df166b0a8034beefa3b43c1a74d86a8271978a7c64fd3e13567855436c1a705c",
+       "preprocessed_sha256": "67956323c021b9ba9f95e35bded39fb31e93d0fca3d6b82519e801cceb8e656f"
+      }
+     },
+     {
+      "caller": "SysSoundPlayNextXAInString",
+      "offset": 92,
+      "original_target": "0x800170ac",
+      "current_named_relocation": [
+       4,
+       "SysExeTickQueueTimer"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "SysSoundPlayNextXAInString",
+       "regional": true,
+       "size": 124,
+       "address": "0x8006cb64",
+       "original_and_linked_text_sha256": "57b9b9c7308df19774f3b425fb0b1deeebddb8a27f92f0cc87edd00768cce441",
+       "source_body_sha256": "8acf636c4d3b85d6ddf3ad9b7fcdc5d2939b4f02060b6d139944c71e79cf90f5",
+       "complete_object_sha256": "83ffd484497a9b63f272f5f61eebbfb09bde12838bcf58ff2584bccbbf2402e5",
+       "complete_ELF_sha256": "322977930c3a73720cde93d9996386765938d4f2edf9f8ca1d5abfffe9fc24ce",
+       "preprocessed_sha256": "53a1cd9ec384fd384883f8611297e6c31b207ec25b1cca53fe2cb620c8a36aef"
+      }
+     },
+     {
+      "caller": "SysSoundContinueXAString",
+      "offset": 72,
+      "original_target": "0x800170ac",
+      "current_named_relocation": [
+       4,
+       "SysExeTickQueueTimer"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "SysSoundContinueXAString",
+       "regional": true,
+       "size": 100,
+       "address": "0x8006cbe0",
+       "original_and_linked_text_sha256": "cbb68f8183d4d9c19614c5165746a580aa11316bd8eae0d669a19dd2f5ea311d",
+       "source_body_sha256": "7783bdc92fae34d8b38a8e11a88dbf72788e9f6da3581f6093ef07c67aaa76a0",
+       "complete_object_sha256": "accb38f51e38407d055c74902bb0be8ff4993dfa3ef9ba4cd594fd43524193f8",
+       "complete_ELF_sha256": "f10fa9468b8a50a3decf98e7706e08dbd7007b8f7392f3a81c534eef5a63d4b7",
+       "preprocessed_sha256": "b8a601a50f1212c7c6aec4737eceb02511d9ded1dc12a108649da0cdc08f6b14"
+      }
+     },
+     {
+      "caller": "sub_80090CDC",
+      "offset": 148,
+      "original_target": "0x800170ac",
+      "current_named_relocation": [
+       4,
+       "SysExeTickQueueTimer"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "sub_80090CDC",
+       "regional": true,
+       "size": 172,
+       "address": "0x80091310",
+       "original_and_linked_text_sha256": "632e1811624f5192a9172a87eead7b7778a279adcb05e2fb062a23cddef45327",
+       "source_body_sha256": "a25cc9e27795b512a4c29ee6f5ae0439a4ea0c04848b72cbf530c3867e82ae49",
+       "complete_object_sha256": "0857fd9c973950decca4228622aba144cd46f006ff7fc4b77c3ce0e9326664c9",
+       "complete_ELF_sha256": "90182f8d9df0573e54bae4a29ecdd91af285ae3c28475437b3c35c70d070feb7",
+       "preprocessed_sha256": "9a638352b40b87c680376a99790d83c93dafcd6de2371727b23834f10b998f60"
+      }
+     }
+    ],
+    "current_Italian_anchors": [],
+    "still_unresolved_original_operands": [
+     {
+      "offset": 152,
+      "kind": "absolute",
+      "source_address": "0x80116ba8",
+      "target_address": "0x80117780",
+      "names": [
+       "SfSysExeTickQueue"
+      ]
+     }
+    ],
+    "Italian_root_not_compiled_or_credited": true
+   },
+   {
+    "name": "TextAddMarker",
+    "size": 360,
+    "current_US_root": {
+     "name": "TextAddMarker",
+     "regional": false,
+     "size": 360,
+     "address": "0x80085eb0",
+     "original_and_linked_text_sha256": "8266605abbd2d57680462e83d6971061e8593492a8725fb8508363440ad9cd08",
+     "source_body_sha256": "957e30e145491dcd603605871cffaf87a5f6b89b68deefbcb2945fdc4a5addaa",
+     "complete_object_sha256": "f2897532f75f31998dac35c9e8d7f662dc8df2f5b71d10af52d23e609eea8a41",
+     "complete_ELF_sha256": "41c05dd6443310bc43f36a0d8039e508ccf3e8a2fb6815a2d2f4c3cd8e045062",
+     "preprocessed_sha256": "598a78c8800f9d9ef62833f3aff9acccf531be1ff86a85d59926af0fa9bfae01"
+    },
+    "original_difference": {
+     "offset": 184,
+     "argument_register": "a3",
+     "role": "assertion source line",
+     "us_value": 2087,
+     "italian_value": 2038,
+     "US_named_callee": "EGSDebugAssert",
+     "us_physical_target": "0x800ddc34",
+     "italian_physical_target": "0x800de754",
+     "Italian_callee_independently_bound": true
+    },
+    "actual_US_callee_relocation": [
+     4,
+     "sf_ui_assert"
+    ],
+    "US_callee_alias_bound_and_linked_to_original_address": "0x800ddc34",
+    "current_Italian_callers": [
+     {
+      "caller": "SniperCheckHits",
+      "offset": 428,
+      "original_target": "0x80086860",
+      "current_named_relocation": [
+       4,
+       "TextAddMarker"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "SniperCheckHits",
+       "regional": true,
+       "size": 596,
+       "address": "0x8003059c",
+       "original_and_linked_text_sha256": "4cf5b228ab9e032ef82fe20d7ffce7d652590303707e29ab5790d5aa21fb34aa",
+       "source_body_sha256": "b87ddec5a373356f02fdae540815420e6a9ccc681c01d4661974761e55008f1a",
+       "complete_object_sha256": "b48dc6770fbe7fc34e5f81d370cf201fffbc3fa1702bed6f1979018466282eae",
+       "complete_ELF_sha256": "e13b0ef62edad34b392cb90916ca2fb8e0086075b2116a8d39d1f6dbb5533aab",
+       "preprocessed_sha256": "3177c77bb8ff168d17faa076cec0fc227e130f961d860dc715e71df438a24606"
+      }
+     },
+     {
+      "caller": "InterfaceAddNPC",
+      "offset": 124,
+      "original_target": "0x80086860",
+      "current_named_relocation": [
+       4,
+       "TextAddMarker"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "InterfaceAddNPC",
+       "regional": true,
+       "size": 256,
+       "address": "0x8003d99c",
+       "original_and_linked_text_sha256": "62e18e065313c12e633b1e9835f2bc2284e111235cf8f453e1d05d18653e7633",
+       "source_body_sha256": "36f7cd6027fb27ed77eef52860f9151c4a7eb8ad1c5cea040123347ddec4631e",
+       "complete_object_sha256": "e1a664f66df5471d9e0f147f9c3209181af7744bfa1dc246d13841718bd698e0",
+       "complete_ELF_sha256": "9536350662ac0e0461d9c7c461f3078be7e43a84e0e203918997481e5f0b33ff",
+       "preprocessed_sha256": "45b7372202d552674e79fb6d6e244a98884eca242c05d87086eea578970fa3e0"
+      }
+     },
+     {
+      "caller": "InterfaceAddNPC",
+      "offset": 204,
+      "original_target": "0x80086860",
+      "current_named_relocation": [
+       4,
+       "TextAddMarker"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "InterfaceAddNPC",
+       "regional": true,
+       "size": 256,
+       "address": "0x8003d99c",
+       "original_and_linked_text_sha256": "62e18e065313c12e633b1e9835f2bc2284e111235cf8f453e1d05d18653e7633",
+       "source_body_sha256": "36f7cd6027fb27ed77eef52860f9151c4a7eb8ad1c5cea040123347ddec4631e",
+       "complete_object_sha256": "e1a664f66df5471d9e0f147f9c3209181af7744bfa1dc246d13841718bd698e0",
+       "complete_ELF_sha256": "9536350662ac0e0461d9c7c461f3078be7e43a84e0e203918997481e5f0b33ff",
+       "preprocessed_sha256": "45b7372202d552674e79fb6d6e244a98884eca242c05d87086eea578970fa3e0"
+      }
+     },
+     {
+      "caller": "DamageShowFlakJacketMsg",
+      "offset": 56,
+      "original_target": "0x80086860",
+      "current_named_relocation": [
+       4,
+       "TextAddMarker"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "DamageShowFlakJacketMsg",
+       "regional": true,
+       "size": 80,
+       "address": "0x80069078",
+       "original_and_linked_text_sha256": "8948f88389dd966c604a8e24806d6afeb52f08130df4eb18122a0c1b778af98f",
+       "source_body_sha256": "610c3fd1afed9353d7ec2648d6aef45906bdfb38f5cbacf02198803884ebaeea",
+       "complete_object_sha256": "9340b2c749f70362e2f5c1dc38309b7f7aaadad56824d6b11f39cee2762568bd",
+       "complete_ELF_sha256": "2a68015a00c3851c506351c635c544fdaa23afa02df6283d8779c647d75dc8b9",
+       "preprocessed_sha256": "42ec6c89be407b243f86a6bd3c4333b6ca12714898f6bd7408623038d4976069"
+      }
+     },
+     {
+      "caller": "PickupSetUseMsgText",
+      "offset": 524,
+      "original_target": "0x80086860",
+      "current_named_relocation": [
+       4,
+       "TextAddMarker"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "PickupSetUseMsgText",
+       "regional": true,
+       "size": 588,
+       "address": "0x8008c744",
+       "original_and_linked_text_sha256": "6925115185daa40f043492a36cb81a8a5e3f9e50aa6a9e46d55e1498906b11c0",
+       "source_body_sha256": "f9bb5972c8acd5fa01aeab515f8d56b61ea60f2b5c5677f553349fbf5ab8548e",
+       "complete_object_sha256": "3caa6f7a93c0b971f46561415c9596e50946bad4c470c68a76e0f17aec5afe0d",
+       "complete_ELF_sha256": "daa95e9e2f4fa9a2158f2777505aa405e432b2b4ffb369a86daf4f132cf44abb",
+       "preprocessed_sha256": "989760484977dc0f13a0b882a973e6e95a2c0377dca94dddd3e89ebaf7a54c3a"
+      }
+     }
+    ],
+    "current_Italian_anchors": [
+     {
+      "side": "following",
+      "full_current_C_artifact": {
+       "name": "TextRemoveString",
+       "regional": true,
+       "size": 56,
+       "address": "0x800869c8",
+       "original_and_linked_text_sha256": "fe3e4668962d07379732f437d2838273da656125f40258730201fd73174b0bf9",
+       "source_body_sha256": "36a50719d8bbf3b3d12418406f295cceffd9ac08adc58b480d75963d06efe1a6",
+       "complete_object_sha256": "0781ebff088ae10fcc1e34e3fb40fff0095ffa446e4a7f9d9f9740f785e3dff4",
+       "complete_ELF_sha256": "9b1a436670cde2b99a33bd1300231b6e81291647455f3156229bbfecd4e58919",
+       "preprocessed_sha256": "e6bdc5e729c52db4028f5d38689d8bd299c1741d3ff88d8246fd1b805f9bb725"
+      }
+     }
+    ],
+    "still_unresolved_original_operands": [
+     {
+      "offset": 36,
+      "kind": "gp",
+      "source_address": "0x801160d8",
+      "target_address": "0x80116d64",
+      "names": [
+       "SfWord_801160D8",
+       "SfTextMarkerListAddr"
+      ]
+     },
+     {
+      "offset": 176,
+      "kind": "absolute",
+      "source_address": "0x800124ec",
+      "target_address": "0x800124e8",
+      "names": [
+       "SfTextSourceFile"
+      ]
+     },
+     {
+      "offset": 264,
+      "kind": "absolute",
+      "source_address": "0x801160d8",
+      "target_address": "0x80116d64",
+      "names": [
+       "SfWord_801160D8",
+       "SfTextMarkerListAddr"
+      ]
+     }
+    ],
+    "Italian_root_not_compiled_or_credited": true
+   },
+   {
+    "name": "DoorLiftMoveUpdate",
+    "size": 1024,
+    "current_US_root": {
+     "name": "DoorLiftMoveUpdate",
+     "regional": false,
+     "size": 1024,
+     "address": "0x8008f964",
+     "original_and_linked_text_sha256": "51a6fa22f1505a15eeba9aed27cdff573ee39e3da82721c578158f9c272fce4e",
+     "source_body_sha256": "77728efd4ca6faa7c6ba23ee82d00e7f4e25293791fcb08cbf96c5273eb010bd",
+     "complete_object_sha256": "b98769cdf745e4dfe6bdaf8a5f58eb983429d3168d283dcf3eb4d6c6897461fd",
+     "complete_ELF_sha256": "04261a6be4553de98640b2f2694e4955dc30e220bc917314317edb4c2a3a52ff",
+     "preprocessed_sha256": "a764d6628e5c7450f1b33e73a2f1ba505b664cc7f71af54e910468c4963ae472"
+    },
+    "original_difference": {
+     "offset": 212,
+     "argument_register": "a3",
+     "role": "assertion source line",
+     "us_value": 2361,
+     "italian_value": 2354,
+     "US_named_callee": "EGSDebugAssert",
+     "us_physical_target": "0x800ddc34",
+     "italian_physical_target": "0x800de754",
+     "Italian_callee_independently_bound": true
+    },
+    "actual_US_callee_relocation": [
+     4,
+     "EGSDebugAssert"
+    ],
+    "US_callee_alias_bound_and_linked_to_original_address": "0x800ddc34",
+    "current_Italian_callers": [
+     {
+      "caller": "DoorLiftStart",
+      "offset": 148,
+      "original_target": "0x8008ff98",
+      "current_named_relocation": [
+       4,
+       "DoorLiftMoveUpdate"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "DoorLiftStart",
+       "regional": true,
+       "size": 180,
+       "address": "0x8008fee4",
+       "original_and_linked_text_sha256": "369f1f4c9cdc2423387e269c12f6a64c857c85922d6f2b92cef669c9c234e208",
+       "source_body_sha256": "ea5795268423a35594d3d68c59d05a2c1ba5c2af1abfdf6d2e4b740aea0d1ba9",
+       "complete_object_sha256": "18e8df965a19d636cbc91f974c8db399bc9a54af39f60e23278f3dc5a5464dde",
+       "complete_ELF_sha256": "be8c702e81afdf6c5c0a66a7f08fcca3ab04421c0cc981a9a1e4883578d05c7c",
+       "preprocessed_sha256": "c6d4060c8d73ff4bc33b780fb5cac88c0b60073b84c695b9e608e7f36c758adb"
+      }
+     }
+    ],
+    "current_Italian_anchors": [
+     {
+      "side": "previous",
+      "full_current_C_artifact": {
+       "name": "DoorLiftStart",
+       "regional": true,
+       "size": 180,
+       "address": "0x8008fee4",
+       "original_and_linked_text_sha256": "369f1f4c9cdc2423387e269c12f6a64c857c85922d6f2b92cef669c9c234e208",
+       "source_body_sha256": "ea5795268423a35594d3d68c59d05a2c1ba5c2af1abfdf6d2e4b740aea0d1ba9",
+       "complete_object_sha256": "18e8df965a19d636cbc91f974c8db399bc9a54af39f60e23278f3dc5a5464dde",
+       "complete_ELF_sha256": "be8c702e81afdf6c5c0a66a7f08fcca3ab04421c0cc981a9a1e4883578d05c7c",
+       "preprocessed_sha256": "c6d4060c8d73ff4bc33b780fb5cac88c0b60073b84c695b9e608e7f36c758adb"
+      }
+     }
+    ],
+    "still_unresolved_original_operands": [
+     {
+      "offset": 60,
+      "kind": "absolute",
+      "source_address": "0x8010b760",
+      "target_address": "0x8010c2c0",
+      "names": [
+       "SfElevatorPathContext"
+      ]
+     },
+     {
+      "offset": 160,
+      "kind": "absolute",
+      "source_address": "0x8010b760",
+      "target_address": "0x8010c2c0",
+      "names": [
+       "SfElevatorPathContext"
+      ]
+     },
+     {
+      "offset": 204,
+      "kind": "absolute",
+      "source_address": "0x80012d48",
+      "target_address": "0x800135a8",
+      "names": [
+       "SfPickupSourceFile"
+      ]
+     }
+    ],
+    "Italian_root_not_compiled_or_credited": true
+   },
+   {
+    "name": "InterfaceStartCountdown",
+    "size": 172,
+    "current_US_root": {
+     "name": "InterfaceStartCountdown",
+     "regional": false,
+     "size": 172,
+     "address": "0x800401a0",
+     "original_and_linked_text_sha256": "1e0899ecbf4a298971aa2c2d79d5a05b29aa7faee979d62364bd4b82732ae5ba",
+     "source_body_sha256": "b9431cc4288a6bd41fddca45c31162dfb2d3d6b279c97de835e05d1f03421d6e",
+     "complete_object_sha256": "bc714f3146092db92af4e01bb0277353af3e8572ac6a35e12512b21bb55a27e7",
+     "complete_ELF_sha256": "c7956bd67818050a70a25be88f9799178ab8bbfc5a1f6d0af87dd3f234640a5d",
+     "preprocessed_sha256": "c20c2721afbf7567d529dc4576181b73f5306efae70343d502eb49ab48ef607c"
+    },
+    "original_difference": {
+     "offset": 84,
+     "argument_register": "a3",
+     "role": "actual countdown text x coordinate",
+     "us_value": 50,
+     "italian_value": 58,
+     "US_named_callee": "TextAddPersistentString",
+     "us_physical_target": "0x80085e04",
+     "italian_physical_target": "0x800867b4",
+     "Italian_callee_independently_bound": false
+    },
+    "actual_US_callee_relocation": [
+     4,
+     "TextAddPersistentString"
+    ],
+    "US_callee_alias_bound_and_linked_to_original_address": "0x80085e04",
+    "current_Italian_callers": [
+     {
+      "caller": "SfInterfaceCountdownStartCallback",
+      "offset": 20,
+      "original_target": "0x80040b3c",
+      "current_named_relocation": [
+       4,
+       "InterfaceStartCountdown"
+      ],
+      "expected_name_matches": true,
+      "full_current_C_artifact": {
+       "name": "SfInterfaceCountdownStartCallback",
+       "regional": true,
+       "size": 44,
+       "address": "0x80040ac4",
+       "original_and_linked_text_sha256": "842d7e04b0448c981c4d8c26f9278a4bad9261ad8836aaa6cfe19a34f513292f",
+       "source_body_sha256": "bc80bb5b44cdb1d0106fb252bb429012b1d8520825cfab1de93568b9b9b91d06",
+       "complete_object_sha256": "1786a4338cf8494e596a6732e721690361d4978ba436297b6b83a7cec3b7c601",
+       "complete_ELF_sha256": "91cb0dd123e3b15b25a13b2ef77b183fdcd92553b3063ad1266c5ab482ac3cfa",
+       "preprocessed_sha256": "75bc4626f03bd0192ff1701832c3723bd60dbbb95839c6e811219204ef8bc689"
+      }
+     }
+    ],
+    "current_Italian_anchors": [
+     {
+      "side": "previous",
+      "full_current_C_artifact": {
+       "name": "InterfaceStartCountdownAfterGameCam",
+       "regional": true,
+       "size": 76,
+       "address": "0x80040af0",
+       "original_and_linked_text_sha256": "4f8b80f7b295b4ce1ef1d59b4bcd82fff1600b369025c9206de2ca313fd8e9e3",
+       "source_body_sha256": "9009954793f4c199cf62f8b9f3eec83098aab8570b303d494b4142706ec7822c",
+       "complete_object_sha256": "7b9dba41d3a22988621cc7f610c80e7b3dffbddcc47daa325254057babed27e3",
+       "complete_ELF_sha256": "e8e8799fb4cc1ca2495b447b5d4124a92621adf20855e01cd34c32eae99741de",
+       "preprocessed_sha256": "5af95e53be11320632aad9b4a493237432ad7f7c3bb9975b0f60ac3bc4572924"
+      }
+     },
+     {
+      "side": "following",
+      "full_current_C_artifact": {
+       "name": "InterfaceCountdownAbort",
+       "regional": true,
+       "size": 48,
+       "address": "0x80040be8",
+       "original_and_linked_text_sha256": "f447b3a37e2c17c480764f4335511586c888c0972a4b55eb292d09d9f51d2206",
+       "source_body_sha256": "e13a4db47739ed9c56d106b97a5ce1de6ae7ec921098d5add7ef6fdc9645ba6c",
+       "complete_object_sha256": "29dcb7c8b3d82193a89475e3d10099d715d431693d5efc8c8ad56c93375d59a1",
+       "complete_ELF_sha256": "7a257a89402880e4f2372aca78d9f0370ad43205e010a26b03fa7f50d2b1dce5",
+       "preprocessed_sha256": "cee0b13705ae4aea3e823fd31d44c7c38d8f7e8091538fb694d365deabcea209"
+      }
+     }
+    ],
+    "still_unresolved_original_operands": [
+     {
+      "offset": 12,
+      "kind": "absolute",
+      "source_address": "0x8011bfd8",
+      "target_address": "0x8011ccb8",
+      "names": [
+       "SfCountdownText"
+      ]
+     },
+     {
+      "offset": 16,
+      "kind": "gp",
+      "source_address": "0x80116698",
+      "target_address": "0x80117288",
+      "names": [
+       "SfCountdownCallback"
+      ]
+     },
+     {
+      "offset": 64,
+      "kind": "absolute",
+      "source_address": "0x80116284",
+      "target_address": "0x80116e70",
+      "names": [
+       "gCountdownFmt"
+      ]
+     },
+     {
+      "offset": 76,
+      "kind": "gp",
+      "source_address": "0x80116694",
+      "target_address": "0x80117284",
+      "names": [
+       "SfCountdownStep"
+      ]
+     },
+     {
+      "offset": 80,
+      "kind": "jump",
+      "source_address": "0x80085e04",
+      "target_address": "0x800867b4",
+      "names": [
+       "TextAddPersistentString"
+      ]
+     },
+     {
+      "offset": 96,
+      "kind": "jump",
+      "source_address": "0x80086254",
+      "target_address": "0x80086c04",
+      "names": [
+       "TextSetStringJustification"
+      ]
+     },
+     {
+      "offset": 140,
+      "kind": "jump",
+      "source_address": "0x8003fe58",
+      "target_address": "0x800407f4",
+      "names": [
+       "InterfaceCountdownDisplay",
+       "InterfaceCountdownDisplay"
+      ]
+     }
+    ],
+    "Italian_root_not_compiled_or_credited": true
+   }
+  ],
+  "timer_original_family": {
+   "original_executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+   "original_group_bytes": 424,
+   "original_contexts": [
+    {
+     "name": "SysExeTickQueueInit",
+     "us_address": "0x800167EC",
+     "address": "0x80017064",
+     "size": 72,
+     "us_original_sha256": "e8de6cf9d364fe8449f85e18322ed05e70e2c05cbc2824fa0a33a94c5eb107c3",
+     "italian_original_sha256": "c9044efaf5374e6c41dede11a83b2efd21e5822baa83a35a86508d447a94af69",
+     "original_graph": {
+      "reachable_instruction_offsets": [
+       0,
+       4,
+       8,
+       12,
+       16,
+       20,
+       24,
+       28,
+       32,
+       36,
+       40,
+       44,
+       48,
+       52,
+       56,
+       64
+      ],
+      "delay_slot_offsets": [
+       60,
+       68
+      ],
+      "return_offsets": [
+       64
+      ],
+      "checked_reachable_end_exclusive": 72,
+      "unknown_transfers": [],
+      "external_tail_transfers": [],
+      "original_reachable_paths_closed": true,
+      "unknown_interior_offsets": [],
+      "trailing_context_bytes_not_assigned_to_code": 0
+     },
+     "reference_pairs": [
+      {
+       "offset": 0,
+       "kind": "gp",
+       "source_address": "0x80116990",
+       "target_address": "0x80117568"
+      },
+      {
+       "offset": 20,
+       "kind": "indexed_absolute",
+       "source_address": "0x80116ba8",
+       "target_address": "0x80117780"
+      },
+      {
+       "offset": 32,
+       "kind": "indexed_absolute",
+       "source_address": "0x80116bac",
+       "target_address": "0x80117784"
+      },
+      {
+       "offset": 44,
+       "kind": "indexed_absolute",
+       "source_address": "0x80116bb0",
+       "target_address": "0x80117788"
+      }
+     ],
+     "exact_named_US_object_relocations_and_current_complete_C_not_rebuilt": true
+    },
+    {
+     "name": "SysExeTickQueueTimer",
+     "us_address": "0x80016834",
+     "address": "0x800170ac",
+     "size": 284,
+     "us_original_sha256": "db34799dd1f40ba1711705ef0e25c6e3ac0aba73958b56e733919a9f6b350734",
+     "italian_original_sha256": "803b0cdaf9854e7cdf143305b76e95344384f8428b50bf5f9ae7505f497fe4ef",
+     "original_graph": {
+      "reachable_instruction_offsets": [
+       0,
+       4,
+       8,
+       12,
+       16,
+       20,
+       24,
+       28,
+       32,
+       36,
+       44,
+       48,
+       52,
+       56,
+       60,
+       68,
+       72,
+       76,
+       84,
+       92,
+       96,
+       100,
+       108,
+       116,
+       124,
+       128,
+       132,
+       140,
+       148,
+       152,
+       156,
+       160,
+       164,
+       168,
+       176,
+       180,
+       184,
+       192,
+       196,
+       204,
+       208,
+       212,
+       216,
+       224,
+       228,
+       232,
+       236,
+       240,
+       244,
+       252,
+       256,
+       260,
+       264,
+       268,
+       272,
+       276
+      ],
+      "delay_slot_offsets": [
+       40,
+       64,
+       80,
+       88,
+       104,
+       112,
+       120,
+       136,
+       144,
+       172,
+       188,
+       200,
+       220,
+       248,
+       280
+      ],
+      "return_offsets": [
+       276
+      ],
+      "checked_reachable_end_exclusive": 284,
+      "unknown_transfers": [],
+      "external_tail_transfers": [],
+      "original_reachable_paths_closed": true,
+      "unknown_interior_offsets": [],
+      "trailing_context_bytes_not_assigned_to_code": 0
+     },
+     "reference_pairs": [
+      {
+       "offset": 12,
+       "kind": "gp",
+       "source_address": "0x80116990",
+       "target_address": "0x80117568"
+      },
+      {
+       "offset": 96,
+       "kind": "absolute",
+       "source_address": "0x80116990",
+       "target_address": "0x80117568"
+      },
+      {
+       "offset": 100,
+       "kind": "jump",
+       "source_address": "0x800de6e0",
+       "target_address": "0x800df200"
+      },
+      {
+       "offset": 108,
+       "kind": "jump",
+       "source_address": "0x80016930",
+       "target_address": "0x800171a8"
+      },
+      {
+       "offset": 116,
+       "kind": "jump",
+       "source_address": "0x80016930",
+       "target_address": "0x800171a8"
+      },
+      {
+       "offset": 152,
+       "kind": "absolute",
+       "source_address": "0x80116ba8",
+       "target_address": "0x80117780"
+      },
+      {
+       "offset": 212,
+       "kind": "absolute",
+       "source_address": "0x8001009c",
+       "target_address": "0x800100a4"
+      },
+      {
+       "offset": 216,
+       "kind": "jump",
+       "source_address": "0x800ddc34",
+       "target_address": "0x800de754"
+      },
+      {
+       "offset": 228,
+       "kind": "absolute",
+       "source_address": "0x80116990",
+       "target_address": "0x80117568"
+      },
+      {
+       "offset": 244,
+       "kind": "jump",
+       "source_address": "0x800de5e0",
+       "target_address": "0x800df100"
+      }
+     ],
+     "exact_named_US_object_relocations_and_current_complete_C_not_rebuilt": true
+    },
+    {
+     "name": "SysExeTickGetTimerTicks",
+     "us_address": "0x80016950",
+     "address": "0x800171c8",
+     "size": 68,
+     "us_original_sha256": "98a5bc010e2835eac913fec500a5b7c5c1a151659115df57f063560e63563777",
+     "italian_original_sha256": "1a4286df481a3bc3cc88eb24aaf327c9a19a521da9f784b6971e2f3f371e0196",
+     "original_graph": {
+      "reachable_instruction_offsets": [
+       0,
+       4,
+       8,
+       12,
+       16,
+       20,
+       28,
+       32,
+       40,
+       44,
+       48,
+       56,
+       60
+      ],
+      "delay_slot_offsets": [
+       24,
+       36,
+       52,
+       64
+      ],
+      "return_offsets": [
+       60
+      ],
+      "checked_reachable_end_exclusive": 68,
+      "unknown_transfers": [],
+      "external_tail_transfers": [],
+      "original_reachable_paths_closed": true,
+      "unknown_interior_offsets": [],
+      "trailing_context_bytes_not_assigned_to_code": 0
+     },
+     "reference_pairs": [
+      {
+       "offset": 8,
+       "kind": "absolute",
+       "source_address": "0x80116ba8",
+       "target_address": "0x80117780"
+      },
+      {
+       "offset": 32,
+       "kind": "jump",
+       "source_address": "0x8001698c",
+       "target_address": "0x80017204"
+      }
+     ],
+     "exact_named_US_object_relocations_and_current_complete_C_not_rebuilt": true
+    }
+   ],
+   "original_anchors": [
+    {
+     "name": "SysPlayMovie",
+     "address": "0x80016de0",
+     "size": 644,
+     "original_sha256": "11a4a70e6dcea01d24ecfc0ae01641eddf16aec783d500e01da7e5ec3668ae62",
+     "complete_current_C_ELF_not_rebuilt": true
+    },
+    {
+     "name": "SysExeTickUpdateTimers",
+     "address": "0x8001720c",
+     "size": 128,
+     "original_sha256": "47e1aa4355075ca570fd9e17f22729464228d72c164dd80667434ddd91664faf",
+     "complete_current_C_ELF_not_rebuilt": true
+    }
+   ],
+   "unique_complete_original_bracket_bytes": 1196,
+   "unique_complete_original_bracket_sha256": "360012634bd88f9b0ac8fc2e95e500f0bda8c697f08bb5898ea113caa530f826",
+   "timer_original_caller_roles": [
+    {
+     "caller": "LevelShowFailureAndRestart",
+     "offset": 92,
+     "original_sha256": "244487ad86b67836378734f85b12357545a0276ce7c86133b0d96a4ac91c6464",
+     "original_target": "0x800170ac",
+     "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+    },
+    {
+     "caller": "SfLevelContactDelayedCallback",
+     "offset": 32,
+     "original_sha256": "b58ca068b168e99c104aec6194c7200d97a9ee30e3a4e46e2a3771a2cc4a3c43",
+     "original_target": "0x800170ac",
+     "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+    },
+    {
+     "caller": "LevelRemoveContactMeiXingMsgForRadio",
+     "offset": 44,
+     "original_sha256": "1b186b0d14fbe37f49ddc9bdef816a309ec438e099eda7c6171f8b7c26440188",
+     "original_target": "0x800170ac",
+     "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+    },
+    {
+     "caller": "GameCamCheckScriptCamDoneCallback",
+     "offset": 56,
+     "original_sha256": "11d71802bbce0dc93de2c7cf95777395710e5bb4a9550ad0aad2e87154f95f3a",
+     "original_target": "0x800170ac",
+     "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+    },
+    {
+     "caller": "ObjectAmbientSndAdd",
+     "offset": 72,
+     "original_sha256": "b24456c58f010dd57f3790b847024e4457ab8ba3fe663dff9df49b07ef96edc3",
+     "original_target": "0x800170ac",
+     "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+    },
+    {
+     "caller": "ObjectAmbientSndTick",
+     "offset": 388,
+     "original_sha256": "88ae5b98b355cb57cb54a3df2c3f02e96dcf5e7c1cd2aec1720ad2049a9477ec",
+     "original_target": "0x800170ac",
+     "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+    },
+    {
+     "caller": "ObjectPlayShockSnd",
+     "offset": 44,
+     "original_sha256": "b21a0f83b18c65eb16c5005ae3503acf9d0dfb9fedc648920d20595e19cebaf8",
+     "original_target": "0x800170ac",
+     "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+    },
+    {
+     "caller": "InterfaceStartCountdownAfterGameCam",
+     "offset": 52,
+     "original_sha256": "4f8b80f7b295b4ce1ef1d59b4bcd82fff1600b369025c9206de2ca313fd8e9e3",
+     "original_target": "0x800170ac",
+     "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+    },
+    {
+     "caller": "DamageGasCloudTick",
+     "offset": 200,
+     "original_sha256": "6d01bf7b0670c61fe9e00d8f8b6fa9959fad80dfeb07f92657b646671ee07bf9",
+     "original_target": "0x800170ac",
+     "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+    },
+    {
+     "caller": "DamageGasCloudStart",
+     "offset": 316,
+     "original_sha256": "5f3dccdd5b39e4fdf9f4f74ef7b311a9172e74999bd3c9352ef6b18d840a258b",
+     "original_target": "0x800170ac",
+     "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+    },
+    {
+     "caller": "SndSysCheckXADoneCallback",
+     "offset": 40,
+     "original_sha256": "277564a65f3d47f7b4f787001427ae49ecd2000415a6335071a3577f4ec61dee",
+     "original_target": "0x800170ac",
+     "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+    },
+    {
+     "caller": "SysSoundPlayNextXAInString",
+     "offset": 92,
+     "original_sha256": "57b9b9c7308df19774f3b425fb0b1deeebddb8a27f92f0cc87edd00768cce441",
+     "original_target": "0x800170ac",
+     "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+    },
+    {
+     "caller": "SysSoundContinueXAString",
+     "offset": 72,
+     "original_sha256": "cbb68f8183d4d9c19614c5165746a580aa11316bd8eae0d669a19dd2f5ea311d",
+     "original_target": "0x800170ac",
+     "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+    },
+    {
+     "caller": "sub_80090CDC",
+     "offset": 148,
+     "original_sha256": "632e1811624f5192a9172a87eead7b7778a279adcb05e2fb062a23cddef45327",
+     "original_target": "0x800170ac",
+     "current_source_relocation_and_entire_C_ELF_not_rebuilt": true
+    }
+   ],
+   "authored_minimum_view": {
+    "name": "SfSysExeTickQueue",
+    "us": "0x80116ba8",
+    "italian": "0x80117780",
+    "bytes": 192,
+    "independent_original_roles": [
+     "three-field 16-iteration initializer",
+     "timer-id reader"
+    ],
+    "initializer_actual_iterations": 16,
+    "stride_bytes": 12,
+    "field_offsets": [
+     0,
+     4,
+     8
+    ],
+    "no_BSS_signature_or_original_allocation_claim": true
+   }
+  },
+  "timer_named_US_witnesses": [
+   {
+    "name": "SysExeTickQueueInit",
+    "source_path": "src/main/system.c",
+    "source_body_sha256": "d854aa85a46d156851ad2dd4426e0d3230191ce77a43f81dcb4ceaba61248f55",
+    "exact_original_sha256": "e8de6cf9d364fe8449f85e18322ed05e70e2c05cbc2824fa0a33a94c5eb107c3",
+    "complete_US_object_sha256": "b693bc848d1f0cd2e4b6eab28bfd4fc17e787acc18b78fcb2c3bb8680acdb1de",
+    "complete_US_ELF_sha256": "595d5a9da6fa1162f0a1bed85df27cf1db1066ec99518e1e6461bd5387c93876",
+    "preprocessed_sha256": "8ca4694a7c12da787bf0cbe3b6853e84e01ce164f510cdc969f61df3a41c05cf",
+    "named_queue_relocations": {
+     "12": [
+      5,
+      "SfSysExeTickQueue"
+     ],
+     "20": [
+      6,
+      "SfSysExeTickQueue"
+     ],
+     "24": [
+      5,
+      "SfSysExeTickQueue"
+     ],
+     "32": [
+      6,
+      "SfSysExeTickQueue"
+     ],
+     "36": [
+      5,
+      "SfSysExeTickQueue"
+     ],
+     "44": [
+      6,
+      "SfSysExeTickQueue"
+     ]
+    },
+    "named_field_addends": [
+     {
+      "offset": 20,
+      "addend": 0
+     },
+     {
+      "offset": 32,
+      "addend": 4
+     },
+     {
+      "offset": 44,
+      "addend": 8
+     }
+    ]
+   },
+   {
+    "name": "SysExeTickGetTimerTicks",
+    "source_path": "src/main/system.c",
+    "source_body_sha256": "f3b1da3e54b2027b9941e1a0e49cb9da0f5d65f18967b015bb0e659a87a8e5b2",
+    "exact_original_sha256": "98a5bc010e2835eac913fec500a5b7c5c1a151659115df57f063560e63563777",
+    "complete_US_object_sha256": "69392af0af9778c546bcb9ee5535af0472a304431fe64e20f5f3f9dfc650f2d6",
+    "complete_US_ELF_sha256": "6ed3472180a9e109a56dacab53765eeb4c24e47427b79e9ddf5e37f53eb3fac3",
+    "preprocessed_sha256": "32976809bc3d70b4c078f2564f22d2cafb4a1ce45c7d1d509ae4af2c8215d1f4",
+    "named_queue_relocations": {
+     "4": [
+      5,
+      "SfSysExeTickQueue"
+     ],
+     "8": [
+      6,
+      "SfSysExeTickQueue"
+     ]
+    },
+    "named_field_addends": [
+     {
+      "offset": 8,
+      "addend": 0
+     }
+    ]
+   },
+   {
+    "name": "SysExeTickQueueTimer",
+    "source_path": "src/main/system.c",
+    "source_body_sha256": "9d85acc7ca4de8120471620470f7ca4b48e8de487d276bd0ceefb3eab20b0e1b",
+    "exact_original_sha256": "db34799dd1f40ba1711705ef0e25c6e3ac0aba73958b56e733919a9f6b350734",
+    "complete_US_object_sha256": "f7d72ea05005bbd688c99a8dd42c6069c882f22bfbdfaa8bced369703204b1bb",
+    "complete_US_ELF_sha256": "fe9967de9e21d46a219bd59394df804190dce3a9f83fd055a39d1e37ad29785b",
+    "preprocessed_sha256": "6b88536e8342cbc33a95f8bb5b4782f230458c38abbe310bcb38f89ebc18a561",
+    "named_queue_relocations": {
+     "148": [
+      5,
+      "SfSysExeTickQueue"
+     ],
+     "152": [
+      6,
+      "SfSysExeTickQueue"
+     ]
+    },
+    "named_field_addends": [
+     {
+      "offset": 152,
+      "addend": 0
+     }
+    ]
+   }
+  ],
+  "controller_original_family": {
+   "original_complete_3000B_bracket_sha256": "2359e666009b66be1898a9b06c28411cc4c4a34921563e48a079a9c56ab1298c",
+   "original_contexts": [
+    {
+     "name": "EGSDeviceControllerDecodePacket",
+     "address": "0x800d833c",
+     "size": 2192,
+     "original_sha256": "d7331dfa310fd9c930352f0307f0528497f85bb3795d358e2e2f61dc927b24f5",
+     "US_complete_object_sha256": "550c2f5d348a85863bf3441ffef6ad1ee7f867af37f4b491edc74dce57501e3d",
+     "US_complete_ELF_sha256": "740d267cd7111acfbd127f63660117c1afb402df1cafb0614c8047ea199f5a6e",
+     "source_body_sha256": "9f34949c3873f09a634fd0926b018c6ec11b1f000d25f9934e3259a5a3cdf97a",
+     "original_graph": {
+      "reachable_instruction_offsets": [
+       0,
+       4,
+       8,
+       12,
+       16,
+       20,
+       24,
+       28,
+       32,
+       36,
+       44,
+       48,
+       52,
+       56,
+       64,
+       68,
+       72,
+       76,
+       80,
+       84,
+       88,
+       92,
+       96,
+       100,
+       104,
+       108,
+       112,
+       116,
+       120,
+       124,
+       128,
+       132,
+       136,
+       140,
+       144,
+       148,
+       156,
+       160,
+       164,
+       168,
+       176,
+       184,
+       188,
+       192,
+       200,
+       208,
+       212,
+       216,
+       224,
+       232,
+       236,
+       240,
+       248,
+       252,
+       256,
+       260,
+       264,
+       268,
+       272,
+       280,
+       284,
+       288,
+       292,
+       296,
+       300,
+       304,
+       308,
+       312,
+       316,
+       320,
+       324,
+       328,
+       336,
+       340,
+       344,
+       352,
+       356,
+       360,
+       364,
+       368,
+       372,
+       376,
+       380,
+       384,
+       388,
+       392,
+       396,
+       400,
+       408,
+       412,
+       416,
+       420,
+       424,
+       432,
+       436,
+       440,
+       444,
+       448,
+       452,
+       456,
+       460,
+       464,
+       468,
+       472,
+       476,
+       484,
+       488,
+       492,
+       496,
+       500,
+       508,
+       512,
+       516,
+       520,
+       524,
+       528,
+       532,
+       536,
+       540,
+       544,
+       548,
+       552,
+       560,
+       564,
+       568,
+       572,
+       576,
+       584,
+       588,
+       592,
+       596,
+       600,
+       604,
+       608,
+       612,
+       616,
+       620,
+       624,
+       628,
+       636,
+       644,
+       648,
+       652,
+       656,
+       660,
+       664,
+       668,
+       672,
+       676,
+       680,
+       684,
+       688,
+       696,
+       700,
+       704,
+       712,
+       716,
+       720,
+       724,
+       728,
+       732,
+       736,
+       740,
+       744,
+       748,
+       752,
+       756,
+       760,
+       764,
+       768,
+       776,
+       780,
+       784,
+       788,
+       792,
+       796,
+       800,
+       804,
+       808,
+       812,
+       816,
+       820,
+       824,
+       828,
+       832,
+       836,
+       840,
+       848,
+       852,
+       856,
+       860,
+       864,
+       868,
+       872,
+       876,
+       880,
+       884,
+       888,
+       892,
+       896,
+       904,
+       912,
+       916,
+       920,
+       924,
+       928,
+       932,
+       936,
+       940,
+       944,
+       948,
+       952,
+       956,
+       964,
+       972,
+       976,
+       980,
+       984,
+       988,
+       992,
+       996,
+       1000,
+       1004,
+       1008,
+       1012,
+       1016,
+       1020,
+       1024,
+       1028,
+       1036,
+       1040,
+       1044,
+       1048,
+       1052,
+       1056,
+       1060,
+       1064,
+       1068,
+       1072,
+       1076,
+       1080,
+       1084,
+       1088,
+       1092,
+       1096,
+       1100,
+       1108,
+       1112,
+       1116,
+       1120,
+       1124,
+       1128,
+       1132,
+       1136,
+       1140,
+       1144,
+       1148,
+       1152,
+       1156,
+       1164,
+       1172,
+       1176,
+       1180,
+       1184,
+       1188,
+       1192,
+       1196,
+       1200,
+       1204,
+       1208,
+       1212,
+       1216,
+       1224,
+       1228,
+       1232,
+       1236,
+       1244,
+       1248,
+       1252,
+       1256,
+       1260,
+       1264,
+       1268,
+       1272,
+       1276,
+       1280,
+       1284,
+       1288,
+       1292,
+       1296,
+       1300,
+       1304,
+       1312,
+       1316,
+       1324,
+       1332,
+       1336,
+       1340,
+       1344,
+       1348,
+       1352,
+       1356,
+       1360,
+       1364,
+       1368,
+       1372,
+       1376,
+       1384,
+       1392,
+       1396,
+       1400,
+       1404,
+       1408,
+       1412,
+       1416,
+       1420,
+       1424,
+       1428,
+       1432,
+       1436,
+       1444,
+       1448,
+       1452,
+       1456,
+       1464,
+       1468,
+       1472,
+       1476,
+       1480,
+       1484,
+       1488,
+       1492,
+       1496,
+       1500,
+       1504,
+       1508,
+       1512,
+       1516,
+       1520,
+       1524,
+       1532,
+       1536,
+       1540,
+       1544,
+       1548,
+       1552,
+       1556,
+       1560,
+       1564,
+       1568,
+       1572,
+       1576,
+       1580,
+       1584,
+       1588,
+       1592,
+       1600,
+       1608,
+       1616,
+       1620,
+       1624,
+       1628,
+       1632,
+       1636,
+       1644,
+       1648,
+       1652,
+       1656,
+       1660,
+       1664,
+       1672,
+       1676,
+       1684,
+       1688,
+       1692,
+       1696,
+       1700,
+       1704,
+       1712,
+       1716,
+       1720,
+       1724,
+       1728,
+       1732,
+       1740,
+       1744,
+       1752,
+       1756,
+       1760,
+       1764,
+       1772,
+       1776,
+       1780,
+       1788,
+       1792,
+       1796,
+       1804,
+       1808,
+       1812,
+       1816,
+       1820,
+       1824,
+       1828,
+       1836,
+       1840,
+       1844,
+       1852,
+       1856,
+       1860,
+       1868,
+       1872,
+       1876,
+       1884,
+       1888,
+       1892,
+       1900,
+       1904,
+       1908,
+       1916,
+       1924,
+       1928,
+       1932,
+       1940,
+       1944,
+       1948,
+       1952,
+       1956,
+       1960,
+       1964,
+       1972,
+       1980,
+       1984,
+       1992,
+       1996,
+       2000,
+       2004,
+       2008,
+       2012,
+       2016,
+       2024,
+       2028,
+       2036,
+       2040,
+       2044,
+       2052,
+       2056,
+       2060,
+       2064,
+       2068,
+       2072,
+       2076,
+       2084,
+       2092,
+       2100,
+       2104,
+       2108,
+       2112,
+       2116,
+       2120,
+       2124,
+       2128,
+       2132,
+       2136,
+       2140,
+       2148,
+       2152,
+       2156,
+       2164,
+       2168,
+       2172,
+       2176,
+       2180,
+       2184
+      ],
+      "delay_slot_offsets": [
+       40,
+       60,
+       152,
+       172,
+       180,
+       196,
+       204,
+       220,
+       228,
+       244,
+       276,
+       332,
+       348,
+       404,
+       428,
+       480,
+       504,
+       556,
+       580,
+       632,
+       640,
+       692,
+       708,
+       772,
+       844,
+       900,
+       908,
+       960,
+       968,
+       1032,
+       1104,
+       1160,
+       1168,
+       1220,
+       1240,
+       1308,
+       1320,
+       1328,
+       1380,
+       1388,
+       1440,
+       1460,
+       1528,
+       1596,
+       1604,
+       1612,
+       1640,
+       1668,
+       1680,
+       1708,
+       1736,
+       1748,
+       1768,
+       1784,
+       1800,
+       1832,
+       1848,
+       1864,
+       1880,
+       1896,
+       1912,
+       1920,
+       1936,
+       1968,
+       1976,
+       1988,
+       2020,
+       2032,
+       2048,
+       2080,
+       2088,
+       2096,
+       2144,
+       2160,
+       2188
+      ],
+      "return_offsets": [
+       2184
+      ],
+      "checked_reachable_end_exclusive": 2192,
+      "unknown_transfers": [],
+      "external_tail_transfers": [],
+      "original_reachable_paths_closed": true,
+      "unknown_interior_offsets": [],
+      "trailing_context_bytes_not_assigned_to_code": 0
+     },
+     "reference_pairs": [
+      {
+       "offset": 56,
+       "kind": "jump",
+       "source_address": "0x800d8360",
+       "target_address": "0x800d8bb0"
+      },
+      {
+       "offset": 148,
+       "kind": "jump",
+       "source_address": "0x800ff4e0",
+       "target_address": "0x80100040"
+      },
+      {
+       "offset": 168,
+       "kind": "jump",
+       "source_address": "0x800ff5a0",
+       "target_address": "0x80100100"
+      },
+      {
+       "offset": 184,
+       "kind": "gp",
+       "source_address": "0x8011688c",
+       "target_address": "0x80117464"
+      },
+      {
+       "offset": 212,
+       "kind": "absolute",
+       "source_address": "0x80116564",
+       "target_address": "0x8011713c"
+      },
+      {
+       "offset": 216,
+       "kind": "jump",
+       "source_address": "0x800ff814",
+       "target_address": "0x80100374"
+      },
+      {
+       "offset": 236,
+       "kind": "absolute",
+       "source_address": "0x80116888",
+       "target_address": "0x80117460"
+      },
+      {
+       "offset": 240,
+       "kind": "jump",
+       "source_address": "0x800ff894",
+       "target_address": "0x801003f4"
+      },
+      {
+       "offset": 1316,
+       "kind": "jump",
+       "source_address": "0x800d80f0",
+       "target_address": "0x800d8940"
+      },
+      {
+       "offset": 1676,
+       "kind": "jump",
+       "source_address": "0x800d8184",
+       "target_address": "0x800d89d4"
+      },
+      {
+       "offset": 1744,
+       "kind": "jump",
+       "source_address": "0x800d81c8",
+       "target_address": "0x800d8a18"
+      },
+      {
+       "offset": 1964,
+       "kind": "jump",
+       "source_address": "0x800d833c",
+       "target_address": "0x800d8b8c"
+      },
+      {
+       "offset": 2016,
+       "kind": "jump",
+       "source_address": "0x800d833c",
+       "target_address": "0x800d8b8c"
+      },
+      {
+       "offset": 2076,
+       "kind": "jump",
+       "source_address": "0x800d833c",
+       "target_address": "0x800d8b8c"
+      },
+      {
+       "offset": 2140,
+       "kind": "jump",
+       "source_address": "0x800d8360",
+       "target_address": "0x800d8bb0"
+      }
+     ],
+     "retained_Italian_complete_ELF_sha256": "9986d010d0471957b6b60234d895e0961ccb7dfb0efad2dace85df020b6565a9"
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "address": "0x800d8bcc",
+     "size": 364,
+     "original_sha256": "168764bac13661d0b019074827fce232d0ec8cc0787308348be00b1301740eb9",
+     "US_complete_object_sha256": "edcf0139a500b82705286eb5e623ce3c30eafe63ed112098440569fac8a14a77",
+     "US_complete_ELF_sha256": "374407d0892f09da99ad65205e059c5647bed4ca869d1f0759a07d3f4513c6c4",
+     "source_body_sha256": "ca8cf99b4e54f90c276d4abbcc62fe85bc55ff4a1674247a08e9658945ff4482",
+     "original_graph": {
+      "reachable_instruction_offsets": [
+       0,
+       4,
+       8,
+       12,
+       16,
+       20,
+       24,
+       28,
+       32,
+       36,
+       40,
+       44,
+       48,
+       52,
+       56,
+       60,
+       64,
+       68,
+       72,
+       76,
+       80,
+       84,
+       88,
+       92,
+       96,
+       100,
+       104,
+       112,
+       116,
+       124,
+       128,
+       132,
+       136,
+       140,
+       144,
+       148,
+       156,
+       160,
+       164,
+       168,
+       172,
+       176,
+       180,
+       188,
+       192,
+       196,
+       204,
+       212,
+       216,
+       220,
+       224,
+       232,
+       236,
+       240,
+       244,
+       248,
+       252,
+       256,
+       260,
+       264,
+       268,
+       272,
+       276,
+       280,
+       284,
+       288,
+       292,
+       296,
+       300,
+       308,
+       312,
+       316,
+       320,
+       324,
+       328,
+       332,
+       336,
+       340,
+       344,
+       348,
+       352,
+       356
+      ],
+      "delay_slot_offsets": [
+       108,
+       120,
+       152,
+       184,
+       200,
+       208,
+       228,
+       304,
+       360
+      ],
+      "return_offsets": [
+       356
+      ],
+      "checked_reachable_end_exclusive": 364,
+      "unknown_transfers": [],
+      "external_tail_transfers": [],
+      "original_reachable_paths_closed": true,
+      "unknown_interior_offsets": [],
+      "trailing_context_bytes_not_assigned_to_code": 0
+     },
+     "reference_pairs": [
+      {
+       "offset": 28,
+       "kind": "absolute",
+       "source_address": "0x80122478",
+       "target_address": "0x8012316c"
+      },
+      {
+       "offset": 48,
+       "kind": "absolute",
+       "source_address": "0x8012265a",
+       "target_address": "0x8012334e"
+      },
+      {
+       "offset": 96,
+       "kind": "indexed_absolute",
+       "source_address": "0x80122659",
+       "target_address": "0x8012334d"
+      },
+      {
+       "offset": 116,
+       "kind": "jump",
+       "source_address": "0x800d7aec",
+       "target_address": "0x800d833c"
+      },
+      {
+       "offset": 128,
+       "kind": "absolute",
+       "source_address": "0x80122478",
+       "target_address": "0x8012316c"
+      },
+      {
+       "offset": 148,
+       "kind": "jump",
+       "source_address": "0x800d7aec",
+       "target_address": "0x800d833c"
+      },
+      {
+       "offset": 160,
+       "kind": "absolute",
+       "source_address": "0x80122478",
+       "target_address": "0x8012316c"
+      },
+      {
+       "offset": 180,
+       "kind": "jump",
+       "source_address": "0x800d7aec",
+       "target_address": "0x800d833c"
+      },
+      {
+       "offset": 196,
+       "kind": "jump",
+       "source_address": "0x800d7aec",
+       "target_address": "0x800d833c"
+      },
+      {
+       "offset": 204,
+       "kind": "jump",
+       "source_address": "0x800d848c",
+       "target_address": "0x800d8cdc"
+      },
+      {
+       "offset": 216,
+       "kind": "absolute",
+       "source_address": "0x80122658",
+       "target_address": "0x8012334c"
+      },
+      {
+       "offset": 224,
+       "kind": "jump",
+       "source_address": "0x800d7aec",
+       "target_address": "0x800d833c"
+      },
+      {
+       "offset": 240,
+       "kind": "indexed_absolute",
+       "source_address": "0x80122401",
+       "target_address": "0x801230f5"
+      },
+      {
+       "offset": 252,
+       "kind": "indexed_absolute",
+       "source_address": "0x8012243d",
+       "target_address": "0x80123131"
+      },
+      {
+       "offset": 264,
+       "kind": "indexed_absolute",
+       "source_address": "0x80122479",
+       "target_address": "0x8012316d"
+      }
+     ]
+    },
+    {
+     "name": "EGSDeviceControllerRead",
+     "address": "0x800d8d38",
+     "size": 96,
+     "original_sha256": "04cad683269f8a7dacbde7d22936cf2ccbd6ace9ca519e769f49aec88aa4d7e6",
+     "US_complete_object_sha256": "8d9c912a565a25b6e42e4a1ccaaa00d9ecf8d071214ecbb4153623860ee1a1fc",
+     "US_complete_ELF_sha256": "5e4049e1f62de811887d7f75dd223aebb6471f1bcc7a7079f04b6359de2cbeb8",
+     "source_body_sha256": "48c35de921b983ad0e1eacd2fe5fdbcd966c8efe90f12926cdac52a337e26e4c",
+     "original_graph": {
+      "reachable_instruction_offsets": [
+       0,
+       4,
+       8,
+       16,
+       20,
+       24,
+       28,
+       32,
+       40,
+       48,
+       52,
+       56,
+       60,
+       64,
+       68,
+       72,
+       76,
+       80,
+       84,
+       88
+      ],
+      "delay_slot_offsets": [
+       12,
+       36,
+       44,
+       92
+      ],
+      "return_offsets": [
+       88
+      ],
+      "checked_reachable_end_exclusive": 96,
+      "unknown_transfers": [],
+      "external_tail_transfers": [],
+      "original_reachable_paths_closed": true,
+      "unknown_interior_offsets": [],
+      "trailing_context_bytes_not_assigned_to_code": 0
+     },
+     "reference_pairs": [
+      {
+       "offset": 28,
+       "kind": "absolute",
+       "source_address": "0x800138dc",
+       "target_address": "0x8001413c"
+      },
+      {
+       "offset": 32,
+       "kind": "jump",
+       "source_address": "0x800ddc34",
+       "target_address": "0x800de754"
+      },
+      {
+       "offset": 40,
+       "kind": "jump",
+       "source_address": "0x800d8538",
+       "target_address": "0x800d8d88"
+      },
+      {
+       "offset": 64,
+       "kind": "absolute",
+       "source_address": "0x80122478",
+       "target_address": "0x8012316c"
+      }
+     ]
+    },
+    {
+     "name": "EGSDeviceControllerGetStatus",
+     "address": "0x800d8d98",
+     "size": 96,
+     "original_sha256": "1e11c71a41d702f6a8f1dc38377aaa276b8bc57a03fa8e60743b91ab28227351",
+     "US_complete_object_sha256": "9f06e327b5ae237fced528f521f1d8129de1340e0c70cb3cf8b3593a81f78148",
+     "US_complete_ELF_sha256": "4adb145bde69ce5e921f3f3091fbf311038a7f6e1fa0bc8e6f6c635fbfb533b4",
+     "source_body_sha256": "159f7f71b5db6e8438823e641b30afebf83528be69a389a8c3ecb478513f3cb3",
+     "original_graph": {
+      "reachable_instruction_offsets": [
+       0,
+       4,
+       8,
+       16,
+       20,
+       24,
+       28,
+       32,
+       40,
+       48,
+       52,
+       56,
+       60,
+       64,
+       68,
+       72,
+       76,
+       80,
+       84,
+       88
+      ],
+      "delay_slot_offsets": [
+       12,
+       36,
+       44,
+       92
+      ],
+      "return_offsets": [
+       88
+      ],
+      "checked_reachable_end_exclusive": 96,
+      "unknown_transfers": [],
+      "external_tail_transfers": [],
+      "original_reachable_paths_closed": true,
+      "unknown_interior_offsets": [],
+      "trailing_context_bytes_not_assigned_to_code": 0
+     },
+     "reference_pairs": [
+      {
+       "offset": 28,
+       "kind": "absolute",
+       "source_address": "0x800138dc",
+       "target_address": "0x8001413c"
+      },
+      {
+       "offset": 32,
+       "kind": "jump",
+       "source_address": "0x800ddc34",
+       "target_address": "0x800de754"
+      },
+      {
+       "offset": 40,
+       "kind": "jump",
+       "source_address": "0x800d8598",
+       "target_address": "0x800d8de8"
+      },
+      {
+       "offset": 68,
+       "kind": "indexed_absolute",
+       "source_address": "0x80122478",
+       "target_address": "0x8012316c"
+      }
+     ]
+    },
+    {
+     "name": "EGSDeviceVibrateStopInterrupt",
+     "address": "0x800d8df8",
+     "size": 20,
+     "original_sha256": "550d93decd84846750a214573afb88f35977684b75c87006e4b7d4e3994648f9",
+     "US_complete_object_sha256": "249fa665e0b05f958204a76a9c1c3f8a5729239663b333e83a0ba8dbe7b62549",
+     "US_complete_ELF_sha256": "fc457696441a4db9e179ce4b3fac840d6ce687bb11b390a76093031383555da0",
+     "source_body_sha256": "13ab2144261a57d518081b9e7ca3e023f7fdbb035ca4fe54588198b5a9d984f7",
+     "original_graph": {
+      "reachable_instruction_offsets": [
+       0,
+       4,
+       8,
+       12
+      ],
+      "delay_slot_offsets": [
+       16
+      ],
+      "return_offsets": [
+       12
+      ],
+      "checked_reachable_end_exclusive": 20,
+      "unknown_transfers": [],
+      "external_tail_transfers": [],
+      "original_reachable_paths_closed": true,
+      "unknown_interior_offsets": [],
+      "trailing_context_bytes_not_assigned_to_code": 0
+     },
+     "reference_pairs": [
+      {
+       "offset": 8,
+       "kind": "indexed_absolute",
+       "source_address": "0x80116888",
+       "target_address": "0x80117460"
+      }
+     ],
+     "retained_Italian_complete_ELF_sha256": "277697fe8d7839f5a047880eb3d23f1fae2ae5ec91b95c77d8ba4f1d1510cf9c"
+    },
+    {
+     "name": "EGSDeviceControllerVibrate",
+     "address": "0x800d8e0c",
+     "size": 232,
+     "original_sha256": "7645dc66fa373f714598d0a0082e1a5b36e42e6ad583f006d35b142d846ac809",
+     "US_complete_object_sha256": "f5980dc349cd1544218feb45d6bc4310ebd92d08f9512f7da5f1bf9de37f9d3e",
+     "US_complete_ELF_sha256": "d14e4e90ed77d020f8d754014e4381a1e0930f7fda8b5818eb621b82cc1805b4",
+     "source_body_sha256": "95106d436ec00fa69836010c02f274fc6d4812d76b4e1caa2ab1ea08422b184b",
+     "original_graph": {
+      "reachable_instruction_offsets": [
+       0,
+       4,
+       8,
+       12,
+       20,
+       24,
+       28,
+       32,
+       36,
+       40,
+       196,
+       200,
+       204,
+       212,
+       216,
+       220,
+       224
+      ],
+      "delay_slot_offsets": [
+       16,
+       44,
+       208,
+       228
+      ],
+      "return_offsets": [
+       224
+      ],
+      "checked_reachable_end_exclusive": 232,
+      "unknown_transfers": [
+       {
+        "kind": "indirect_non_return_transfer",
+        "offset": 40
+       }
+      ],
+      "external_tail_transfers": [],
+      "original_reachable_paths_closed": false,
+      "unknown_interior_offsets": [
+       48,
+       52,
+       56,
+       60,
+       64,
+       68,
+       72,
+       76,
+       80,
+       84,
+       88,
+       92,
+       96,
+       100,
+       104,
+       108,
+       112,
+       116,
+       120,
+       124,
+       128,
+       132,
+       136,
+       140,
+       144,
+       148,
+       152,
+       156,
+       160,
+       164,
+       168,
+       172,
+       176,
+       180,
+       184,
+       188,
+       192
+      ],
+      "trailing_context_bytes_not_assigned_to_code": 0
+     },
+     "reference_pairs": [
+      {
+       "offset": 32,
+       "kind": "indexed_absolute",
+       "source_address": "0x800138ec",
+       "target_address": "0x8001414c"
+      },
+      {
+       "offset": 48,
+       "kind": "gp",
+       "source_address": "0x8011688c",
+       "target_address": "0x80117464"
+      },
+      {
+       "offset": 80,
+       "kind": "indexed_absolute",
+       "source_address": "0x80116888",
+       "target_address": "0x80117460"
+      },
+      {
+       "offset": 84,
+       "kind": "jump",
+       "source_address": "0x800d8648",
+       "target_address": "0x800d8e98"
+      },
+      {
+       "offset": 100,
+       "kind": "indexed_absolute",
+       "source_address": "0x80116888",
+       "target_address": "0x80117460"
+      },
+      {
+       "offset": 104,
+       "kind": "jump",
+       "source_address": "0x800d8648",
+       "target_address": "0x800d8e98"
+      },
+      {
+       "offset": 112,
+       "kind": "gp",
+       "source_address": "0x8011688c",
+       "target_address": "0x80117464"
+      },
+      {
+       "offset": 136,
+       "kind": "indexed_absolute",
+       "source_address": "0x80116888",
+       "target_address": "0x80117460"
+      },
+      {
+       "offset": 144,
+       "kind": "absolute",
+       "source_address": "0x800d85a8",
+       "target_address": "0x800d8df8"
+      },
+      {
+       "offset": 152,
+       "kind": "jump",
+       "source_address": "0x800c8a9c",
+       "target_address": "0x800c9134"
+      },
+      {
+       "offset": 160,
+       "kind": "jump",
+       "source_address": "0x800d8680",
+       "target_address": "0x800d8ed0"
+      },
+      {
+       "offset": 172,
+       "kind": "gp",
+       "source_address": "0x8011688c",
+       "target_address": "0x80117464"
+      },
+      {
+       "offset": 176,
+       "kind": "jump",
+       "source_address": "0x800d8680",
+       "target_address": "0x800d8ed0"
+      },
+      {
+       "offset": 184,
+       "kind": "gp",
+       "source_address": "0x8011688c",
+       "target_address": "0x80117464"
+      },
+      {
+       "offset": 188,
+       "kind": "gp",
+       "source_address": "0x80116888",
+       "target_address": "0x80117460"
+      },
+      {
+       "offset": 192,
+       "kind": "gp",
+       "source_address": "0x80116889",
+       "target_address": "0x80117461"
+      },
+      {
+       "offset": 196,
+       "kind": "gp",
+       "source_address": "0x8011688c",
+       "target_address": "0x80117464"
+      }
+     ],
+     "retained_Italian_complete_ELF_sha256": "f7f3b9057ac623fc76e5a9e495823450862cf9f58a8a7f38b4a1c23bf294f37e"
+    }
+   ],
+   "actual_named_US_object_relocations": [
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 24,
+     "relocation_kind": 5,
+     "source_symbol": "SfData_80122478"
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 28,
+     "relocation_kind": 6,
+     "source_symbol": "SfData_80122478"
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 44,
+     "relocation_kind": 5,
+     "source_symbol": "SfData_80122658"
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 48,
+     "relocation_kind": 6,
+     "source_symbol": "SfData_80122658"
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 88,
+     "relocation_kind": 5,
+     "source_symbol": "SfData_80122658"
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 96,
+     "relocation_kind": 6,
+     "source_symbol": "SfData_80122658"
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 116,
+     "relocation_kind": 4,
+     "source_symbol": "EGSDeviceControllerDecodePacket"
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 124,
+     "relocation_kind": 5,
+     "source_symbol": "SfData_80122478"
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 128,
+     "relocation_kind": 6,
+     "source_symbol": "SfData_80122478"
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 148,
+     "relocation_kind": 4,
+     "source_symbol": "EGSDeviceControllerDecodePacket"
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 156,
+     "relocation_kind": 5,
+     "source_symbol": "SfData_80122478"
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 160,
+     "relocation_kind": 6,
+     "source_symbol": "SfData_80122478"
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 180,
+     "relocation_kind": 4,
+     "source_symbol": "EGSDeviceControllerDecodePacket"
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 196,
+     "relocation_kind": 4,
+     "source_symbol": "EGSDeviceControllerDecodePacket"
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 204,
+     "relocation_kind": 4,
+     "source_symbol": ""
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 212,
+     "relocation_kind": 5,
+     "source_symbol": "SfData_80122658"
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 216,
+     "relocation_kind": 6,
+     "source_symbol": "SfData_80122658"
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 224,
+     "relocation_kind": 4,
+     "source_symbol": "EGSDeviceControllerDecodePacket"
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 232,
+     "relocation_kind": 5,
+     "source_symbol": "SfData_80122478"
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 240,
+     "relocation_kind": 6,
+     "source_symbol": "SfData_80122478"
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 244,
+     "relocation_kind": 5,
+     "source_symbol": "SfData_80122478"
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 252,
+     "relocation_kind": 6,
+     "source_symbol": "SfData_80122478"
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 256,
+     "relocation_kind": 5,
+     "source_symbol": "SfData_80122478"
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 264,
+     "relocation_kind": 6,
+     "source_symbol": "SfData_80122478"
+    },
+    {
+     "name": "EGSDeviceControllerRead",
+     "offset": 24,
+     "relocation_kind": 5,
+     "source_symbol": "SfEgsdevSourceFile"
+    },
+    {
+     "name": "EGSDeviceControllerRead",
+     "offset": 28,
+     "relocation_kind": 6,
+     "source_symbol": "SfEgsdevSourceFile"
+    },
+    {
+     "name": "EGSDeviceControllerRead",
+     "offset": 32,
+     "relocation_kind": 4,
+     "source_symbol": "EGSDebugAssert"
+    },
+    {
+     "name": "EGSDeviceControllerRead",
+     "offset": 40,
+     "relocation_kind": 4,
+     "source_symbol": ""
+    },
+    {
+     "name": "EGSDeviceControllerRead",
+     "offset": 60,
+     "relocation_kind": 5,
+     "source_symbol": "gControllerInfo"
+    },
+    {
+     "name": "EGSDeviceControllerRead",
+     "offset": 64,
+     "relocation_kind": 6,
+     "source_symbol": "gControllerInfo"
+    }
+   ],
+   "indexed_named_address_components": [
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 96,
+     "symbol": "SfData_80122658",
+     "source_object_addend": 1,
+     "regional_address_component": "0x8012334d",
+     "not_an_effective_access_without_the_unchanged_dynamic_index": true
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 240,
+     "symbol": "SfData_80122478",
+     "source_object_addend": -119,
+     "regional_address_component": "0x801230f5",
+     "not_an_effective_access_without_the_unchanged_dynamic_index": true
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 252,
+     "symbol": "SfData_80122478",
+     "source_object_addend": -59,
+     "regional_address_component": "0x80123131",
+     "not_an_effective_access_without_the_unchanged_dynamic_index": true
+    },
+    {
+     "name": "EGSDeviceControllerPoll",
+     "offset": 264,
+     "symbol": "SfData_80122478",
+     "source_object_addend": 1,
+     "regional_address_component": "0x8012316d",
+     "not_an_effective_access_without_the_unchanged_dynamic_index": true
+    }
+   ],
+   "decoder_device_register_copy_offset": 8,
+   "decoder_word52_store_offset": 1768
+  },
+  "elevator_original_views": {
+   "canonical_typed_declarations": [
+    {
+     "name": "D_8010B67C",
+     "address": 2148578940,
+     "bytes": 24,
+     "canonical_declaration_sha256": "4d7295bd4ca47629ca35cef6d6cc1870ff1b18ae4518b2c75aa84b3ab4fd92d5",
+     "source": "src/data/data_data_801097_d4.c",
+     "full_source_sha256": "3bfa69cb224ab60423eba4f3b8be512c129802f36cb2da4a0cecf24a83d7fb28",
+     "ELF_label_size_not_an_allocation": 0
+    },
+    {
+     "name": "D_8010B694",
+     "address": 2148578964,
+     "bytes": 64,
+     "canonical_declaration_sha256": "b142d9d2d6eff7e137ecc28af32e17b7d66660ddfa5c9d3992cd46e51b9c50bc",
+     "source": "src/data/data_data_801097_d4.c",
+     "full_source_sha256": "3bfa69cb224ab60423eba4f3b8be512c129802f36cb2da4a0cecf24a83d7fb28",
+     "ELF_label_size_not_an_allocation": 0
+    },
+    {
+     "name": "D_8010B6D4",
+     "address": 2148579028,
+     "bytes": 64,
+     "canonical_declaration_sha256": "9d672fcdfbfffb78c9cb4cc8a4b2dd03b1648fda44b96cc940cc0ca86e3a1d40",
+     "source": "src/data/data_data_801097_d4.c",
+     "full_source_sha256": "3bfa69cb224ab60423eba4f3b8be512c129802f36cb2da4a0cecf24a83d7fb28",
+     "ELF_label_size_not_an_allocation": 0
+    },
+    {
+     "name": "D_8010B714",
+     "address": 2148579092,
+     "bytes": 64,
+     "canonical_declaration_sha256": "672f68f0f01e65a2ff90e336d5e1ce07750e749aa498af4583ad2bbba87592db",
+     "source": "src/data/data_data_801097_d4.c",
+     "full_source_sha256": "3bfa69cb224ab60423eba4f3b8be512c129802f36cb2da4a0cecf24a83d7fb28",
+     "ELF_label_size_not_an_allocation": 0
+    },
+    {
+     "name": "D_8010B754",
+     "address": 2148579156,
+     "bytes": 12,
+     "canonical_declaration_sha256": "6a9183c818f3541746b588f2afeee741ceb956995d85a7b7955528860b4bca4e",
+     "source": "src/data/data_data_801097_d4.c",
+     "full_source_sha256": "3bfa69cb224ab60423eba4f3b8be512c129802f36cb2da4a0cecf24a83d7fb28",
+     "ELF_label_size_not_an_allocation": 0
+    },
+    {
+     "name": "D_8010B760",
+     "address": 2148579168,
+     "bytes": 16,
+     "canonical_declaration_sha256": "b31373cbf1943961c24c3f8397e9bfdf22d83ac5a6f947f359913c92763cb10d",
+     "source": "src/data/data_data_801097_d4.c",
+     "full_source_sha256": "3bfa69cb224ab60423eba4f3b8be512c129802f36cb2da4a0cecf24a83d7fb28",
+     "ELF_label_size_not_an_allocation": 0
+    },
+    {
+     "name": "gExploShakeVector",
+     "address": 2148579184,
+     "bytes": 16,
+     "canonical_declaration_sha256": "4ccf5b84c26ddc9a4ec47f71689595e26155c722561060a2bf208e9d442babad",
+     "source": "src/data/g_explo_shake_vector.c",
+     "full_source_sha256": "ce9fe59310428a0d5bae120f59782cee01f0294cc6f4b6dc75afd140c9f555db",
+     "ELF_label_size_not_an_allocation": 0
+    }
+   ],
+   "unique_identical_original_interval_bytes": 260,
+   "interval_sha256": "d70c68becb24ee0c202c88371456819f3192bd319b96e3787e818fd7ce0e82e5",
+   "US_interval": "0x8010b67c",
+   "Italian_interval": "0x8010c1dc",
+   "current_complete_US_data_object_sha256": "214bad17bf7c8f77cf77ba0f57e751230e19b55443ea9bc1f0440be7b167e9b6",
+   "current_complete_US_data_ELF_sha256": "bccb05dc2711a04301fc76a3b3b2f154b2c638d798d464b4acf7836be34f02fc",
+   "unowned_compiler_section_end_alignment_bytes": 12,
+   "independent_current_retained_C_anchors": [
+    {
+     "name": "ObjectResetCallbacksAndSounds",
+     "symbol": "D_8010B6D4",
+     "complete_current_C_uses": [
+      {
+       "regional": false,
+       "address": "0x8010b6d4",
+       "named_relocation_offsets": [
+        84,
+        88
+       ],
+       "entire_object_sha256": "f002a212c029ffb9e77d2b09ceb6c11d9f6cc12b4a86c8c1618d31d33113d1de",
+       "entire_ELF_sha256": "a8a067cd31fe9aec910ad1ca5f5d8279d2bd5a4bf7d018f372d6da209d9c40f1"
+      },
+      {
+       "regional": true,
+       "address": "0x8010c234",
+       "named_relocation_offsets": [
+        84,
+        88
+       ],
+       "entire_object_sha256": "495ff25a9a0c96e9f2fa1ec1079eee03490e26caa091817ebd7850a7917666aa",
+       "entire_ELF_sha256": "811f552db8fd62e0bb7d2bd2dd8f9b02eb6df4614b29bae731edf59332daa897"
+      }
+     ]
+    },
+    {
+     "name": "EFFECTS2ObjDispatch",
+     "symbol": "SfData_8010B754",
+     "complete_current_C_uses": [
+      {
+       "regional": false,
+       "address": "0x8010b754",
+       "named_relocation_offsets": [
+        336,
+        344
+       ],
+       "entire_object_sha256": "d33986a963d0fda34cec3c0b93c172bda7e7d3605fed7639e3e8cba390f57353",
+       "entire_ELF_sha256": "140dbe6ca664c9e2aa88dcea9b7c0c6497a8374a6e0589bc16f14e2f5246a6bc"
+      },
+      {
+       "regional": true,
+       "address": "0x8010c2b4",
+       "named_relocation_offsets": [
+        336,
+        344
+       ],
+       "entire_object_sha256": "555c4e9aa9a1c204d734655135896cfd9f125e846fec5b2eac1fed1d26d0bd8e",
+       "entire_ELF_sha256": "261a11b36aae8e9349b1a8ea86caaea85d9d63266077856aaa94d8951a8f3f19"
+      }
+     ]
+    },
+    {
+     "name": "ObjectBigExplosionFX",
+     "symbol": "gExploShakeVector",
+     "complete_current_C_uses": [
+      {
+       "regional": false,
+       "address": "0x8010b770",
+       "named_relocation_offsets": [
+        212,
+        216
+       ],
+       "entire_object_sha256": "293ed41a6eaf76d165bdf5404181534571bf1fd208712c592c4a3b9c3d76450c",
+       "entire_ELF_sha256": "6dd59aed7eadc17957315cb9b8384be85418ad84e234c58911d341ce6846a742"
+      },
+      {
+       "regional": true,
+       "address": "0x8010c2d0",
+       "named_relocation_offsets": [
+        212,
+        216
+       ],
+       "entire_object_sha256": "9fbf895ffe65b19223eb176d99b7a5db7c315571583e5755605c5a3106138f6a",
+       "entire_ELF_sha256": "1e95f724e9f2802529cf440b0fb86738fd501603830d41b1f49645b16246610b"
+      }
+     ]
+    }
+   ],
+   "PathHandleEx_current_complete_Italian_ELF_sha256": "bdf1eae0bc505713917aad273805d4dea1cd9111860d93a5724a8ca45200962f",
+   "actual_Door_US_named_view_offsets": [
+    60,
+    160,
+    204
+   ],
+   "views": [
+    {
+     "name": "SfElevatorPathContext",
+     "address": "0x8010c2c0",
+     "size": 1,
+     "access_width": 1,
+     "identity_evidence": "AUTHORED address-only one-byte view inside explicit canonical typed D_8010B760 initializer at offset228 of independently unique260B initialized interval, bracketed by retained named sound/effect/vector C anchors and fresh entire US data object/ELF. Actual unused second argument to independently retained whole-C PathHandleEx; no dereference, allocation or Data claim."
+    },
+    {
+     "name": "SfPickupSourceFile",
+     "address": "0x800135a8",
+     "size": 11,
+     "access_width": 1,
+     "identity_evidence": "AUTHORED minimum unique NUL-terminated s/pickup.c filename, named by entire current US Door object at+204 in the already independently closed/caller-qualified1024B original variant; not an original allocation or Data claim."
+    }
+   ]
+  },
+  "text_original_views": {
+   "minimum_views": [
+    {
+     "name": "SfWord_801160D8",
+     "address": "0x80116d64",
+     "size": 4,
+     "access_width": 4,
+     "identity_evidence": "AUTHORED minimum marker/persistent-list head word. Named entire US TextInitialize GP zero-store and independently bounded complete original Italian initializer at retained SysHalt call and retained TextSpriteInitialize boundary; exact SW zero,gp address checked. Independent complete normalized TextAddPersistentString original passes the same named absolute address into EGSListAdd; separately closed TextAddMarker reads GP head and passes its absolute alias. Current US and retained caller/neighbor full C artifacts authenticated. No BSS signature/allocation/Data claim; TextInitialize remains an uncredited variant."
+    },
+    {
+     "name": "SfTextMarkerListAddr",
+     "address": "0x80116d64",
+     "size": 4,
+     "access_width": 4,
+     "identity_evidence": "Explicit named absolute alias of the independently proved four-byte SfWord_801160D8 GP head, not a second allocation. Current entire US TextAddMarker object has distinct GP and absolute relocations; each regional effective operand is checked. No Data credit."
+    },
+    {
+     "name": "SfTextSourceFile",
+     "address": "0x800124e8",
+     "size": 9,
+     "access_width": 1,
+     "identity_evidence": "AUTHORED minimum unique NUL-terminated s/text.c filename in both full authenticated originals, actual named TextAddMarker US object pointer and independently closed original360B variant/callers. Remaining bytes of the US12B view unclaimed; no allocation or Data credit."
+    }
+   ],
+   "independently_unique_original_bracket_bytes": 844,
+   "bracket_sha256": "e1b41b676a8a06332d01e4968d3e8a4bbef9621fa1d1253fd43a775c7061b98e",
+   "current_US_root": {
+    "name": "TextAddPersistentString",
+    "regional": false,
+    "size": 172,
+    "address": "0x80085E04",
+    "current_source_body_sha256": "03db44004c04fa5650dde9d8ea06cb1365e7ab9a4a08772069c95eae2265c0cb",
+    "complete_object_sha256": "effe56f8f35859d36882ac65546a45767e7e63243dd6ca2d961e8d536bd96d52",
+    "complete_ELF_sha256": "0e9dd1dffb2bd5798452262862989024be23c3a503f20f04227cbd04c99a97c6"
+   },
+   "current_US_marker": {
+    "name": "TextAddMarker",
+    "regional": false,
+    "size": 360,
+    "address": "0x80085EB0",
+    "current_source_body_sha256": "957e30e145491dcd603605871cffaf87a5f6b89b68deefbcb2945fdc4a5addaa",
+    "complete_object_sha256": "f2897532f75f31998dac35c9e8d7f662dc8df2f5b71d10af52d23e609eea8a41",
+    "complete_ELF_sha256": "41c05dd6443310bc43f36a0d8039e508ccf3e8a2fb6815a2d2f4c3cd8e045062"
+   },
+   "current_original_initializer_US": {
+    "name": "TextInitialize",
+    "regional": false,
+    "size": 572,
+    "address": "0x80084698",
+    "current_source_body_sha256": "bc87d97f35a65fd3f96e149a8f13d5926d8308d6d6725dc97505b5f53c043a5a",
+    "complete_object_sha256": "4d239169addcbcf92cc68999d97ce6f42d522519bb28cbf2d350766302664e9e",
+    "complete_ELF_sha256": "728de89beaa3f450637fd49bb4ed92751dd5471d1b312199ef6adfea1adc33fb"
+   },
+   "initializer_graph": {
+    "reachable_instruction_offsets": [
+     0,
+     4,
+     8,
+     12,
+     16,
+     20,
+     24,
+     28,
+     32,
+     36,
+     40,
+     44,
+     48,
+     52,
+     56,
+     60,
+     64,
+     68,
+     72,
+     76,
+     80,
+     88,
+     92,
+     96,
+     100,
+     104,
+     108,
+     112,
+     116,
+     120,
+     124,
+     128,
+     132,
+     140,
+     144,
+     148,
+     152,
+     156,
+     160,
+     164,
+     168,
+     172,
+     176,
+     180,
+     184,
+     188,
+     192,
+     196,
+     200,
+     204,
+     208,
+     212,
+     216,
+     220,
+     224,
+     228,
+     232,
+     236,
+     240,
+     244,
+     252,
+     256,
+     260,
+     264,
+     268,
+     272,
+     276,
+     280,
+     284,
+     288,
+     292,
+     296,
+     300,
+     304,
+     308,
+     312,
+     316,
+     320,
+     324,
+     328,
+     332,
+     336,
+     340,
+     344,
+     348,
+     352,
+     356,
+     360,
+     364,
+     368,
+     376,
+     380,
+     384,
+     388,
+     396,
+     400,
+     404,
+     408,
+     412,
+     416,
+     420,
+     424,
+     428,
+     432,
+     440,
+     444,
+     448,
+     452,
+     456,
+     460,
+     464,
+     472,
+     476,
+     480,
+     484,
+     488,
+     492,
+     496,
+     500,
+     504,
+     508,
+     512,
+     516,
+     520,
+     528,
+     532,
+     536,
+     540,
+     544,
+     548,
+     552,
+     556,
+     560,
+     564
+    ],
+    "delay_slot_offsets": [
+     84,
+     136,
+     248,
+     372,
+     392,
+     436,
+     468,
+     524,
+     568
+    ],
+    "return_offsets": [
+     564
+    ],
+    "checked_reachable_end_exclusive": 572,
+    "unknown_transfers": [],
+    "external_tail_transfers": [],
+    "original_reachable_paths_closed": true,
+    "unknown_interior_offsets": [],
+    "trailing_context_bytes_not_assigned_to_code": 0
+   },
+   "initializer_nonaddress_difference_offsets": [
+    272
+   ],
+   "initializer_word_zero_store_offset": 376,
+   "initializer_current_named_Italian_caller": {
+    "name": "SysHalt",
+    "regional": true,
+    "size": 156,
+    "address": "0x800169fc",
+    "current_source_body_sha256": "b60213100de2b29efcff7dded7d166d0cb9e6f88aaa770271a4d8301ab6177d0",
+    "complete_object_sha256": "a98d772a638c17416873046db8afed0042716964dfdcc95d8e46ace67cddf7cd",
+    "complete_ELF_sha256": "972a542680c07d3277e2d59b0391b1c2f93b13feacc47dc8877fb9ead64013bb"
+   },
+   "initializer_current_following_C_neighbor": {
+    "name": "TextSpriteInitialize",
+    "regional": true,
+    "size": 196,
+    "address": "0x80085240",
+    "current_source_body_sha256": "0ef492cbbd5c7643c6f2f39a6d9c85dcb12f2ddf46fa466ffeb5c8df1d15a304",
+    "complete_object_sha256": "91c5309ac4ade87a9f1b35384073ca9c207f2181d92d647d984e82621a2a1be5",
+    "complete_ELF_sha256": "6b0478c35132428b96ceecab4292597e18fa14f8d57b0b648a83c779923b6860"
+   },
+   "current_retained_bracket_anchors": [
+    {
+     "name": "TextStatusMessage",
+     "regional": true,
+     "size": 256,
+     "address": "0x800866b4",
+     "current_source_body_sha256": "e6bfed9d921d6e961b410dc49a652ddae42c39089c6e65303cd58d24f17636a7",
+     "complete_object_sha256": "13ae4092244e51a2043ba646e968d2790c8d4e9037df1a5aff4a97b488873633",
+     "complete_ELF_sha256": "646dad332e22294e0d7129197791b137ff5efafdce4244169cc40d0ce11f8bf2"
+    },
+    {
+     "name": "TextRemoveString",
+     "regional": true,
+     "size": 56,
+     "address": "0x800869c8",
+     "current_source_body_sha256": "36a50719d8bbf3b3d12418406f295cceffd9ac08adc58b480d75963d06efe1a6",
+     "complete_object_sha256": "0781ebff088ae10fcc1e34e3fb40fff0095ffa446e4a7f9d9f9740f785e3dff4",
+     "complete_ELF_sha256": "9b1a436670cde2b99a33bd1300231b6e81291647455f3156229bbfecd4e58919"
+    }
+   ]
+  },
+  "persistent_text_original_caller": {
+   "source_pin": "b290352dd81595ba976d644a9638a10b08f33b41",
+   "caller": "InterfaceStartCountdown",
+   "original_address": "0x80040b3c",
+   "original_size": 172,
+   "original_text_sha256": "fbbfd7b325272d038875e460504e32d0d711bea681b400dbff5605ef10c90090",
+   "original_graph": {
+    "reachable_instruction_offsets": [
+     0,
+     4,
+     8,
+     12,
+     16,
+     20,
+     24,
+     28,
+     32,
+     36,
+     40,
+     44,
+     48,
+     52,
+     56,
+     60,
+     64,
+     68,
+     72,
+     76,
+     80,
+     88,
+     92,
+     96,
+     104,
+     108,
+     112,
+     116,
+     120,
+     124,
+     128,
+     132,
+     140,
+     148,
+     152,
+     156,
+     160,
+     164
+    ],
+    "delay_slot_offsets": [
+     84,
+     100,
+     136,
+     144,
+     168
+    ],
+    "return_offsets": [
+     164
+    ],
+    "checked_reachable_end_exclusive": 172,
+    "unknown_transfers": [],
+    "external_tail_transfers": [],
+    "original_reachable_paths_closed": true,
+    "unknown_interior_offsets": [],
+    "trailing_context_bytes_not_assigned_to_code": 0
+   },
+   "original_role_current_retained_C_callers": [
+    {
+     "caller": "SfInterfaceCountdownStartCallback",
+     "offset": 20,
+     "original_target": "0x80040b3c",
+     "current_named_relocation": [
+      4,
+      "InterfaceStartCountdown"
+     ],
+     "expected_name_matches": true,
+     "full_current_C_artifact": {
+      "name": "SfInterfaceCountdownStartCallback",
+      "regional": true,
+      "size": 44,
+      "address": "0x80040ac4",
+      "original_and_linked_text_sha256": "842d7e04b0448c981c4d8c26f9278a4bad9261ad8836aaa6cfe19a34f513292f",
+      "source_body_sha256": "bc80bb5b44cdb1d0106fb252bb429012b1d8520825cfab1de93568b9b9b91d06",
+      "complete_object_sha256": "1786a4338cf8494e596a6732e721690361d4978ba436297b6b83a7cec3b7c601",
+      "complete_ELF_sha256": "91cb0dd123e3b15b25a13b2ef77b183fdcd92553b3063ad1266c5ab482ac3cfa",
+      "preprocessed_sha256": "75bc4626f03bd0192ff1701832c3723bd60dbbb95839c6e811219204ef8bc689"
+     }
+    }
+   ],
+   "current_US_complete_object_sha256": "bc714f3146092db92af4e01bb0277353af3e8572ac6a35e12512b21bb55a27e7",
+   "current_US_complete_ELF_sha256": "c7956bd67818050a70a25be88f9799178ab8bbfc5a1f6d0af87dd3f234640a5d",
+   "physically_named_call_offset": 80,
+   "independently_original_called_address": "0x800867b4",
+   "inherited_witness_sha256": "04608fd1db7de343f31c821502b688e9256f4cd9deee7c1e14e13a239bf59e53",
+   "no_Italian_countdown_C_or_assertion_macro_or_report_credit": true
+  },
+  "packet_original_role": {
+   "source_pin": "b290352dd81595ba976d644a9638a10b08f33b41",
+   "name": "EGSDisplayPacketAreaMalloc",
+   "address": "0x800cb828",
+   "size": 228,
+   "original_target_sha256": "f3c1b55fe071e0bac670a1feeca281224009ba6804ef822d72b071130c9076a6",
+   "original_graph": {
+    "reachable_instruction_offsets": [
+     0,
+     4,
+     8,
+     12,
+     16,
+     20,
+     28,
+     32,
+     36,
+     40,
+     44,
+     48,
+     52,
+     60,
+     64,
+     68,
+     72,
+     80,
+     84,
+     88,
+     96,
+     100,
+     104,
+     108,
+     116,
+     120,
+     124,
+     128,
+     132,
+     136,
+     140,
+     144,
+     148,
+     152,
+     156,
+     160,
+     164,
+     168,
+     172,
+     180,
+     184,
+     188,
+     192,
+     200,
+     204,
+     208,
+     212,
+     216,
+     220
+    ],
+    "delay_slot_offsets": [
+     24,
+     56,
+     76,
+     92,
+     112,
+     176,
+     196,
+     224
+    ],
+    "return_offsets": [
+     220
+    ],
+    "checked_reachable_end_exclusive": 228,
+    "unknown_transfers": [],
+    "external_tail_transfers": [],
+    "original_reachable_paths_closed": true,
+    "unknown_interior_offsets": [],
+    "trailing_context_bytes_not_assigned_to_code": 0
+   },
+   "assertion_operand_offsets": [
+    76,
+    112
+   ],
+   "assertion_US_lines": [
+    2107,
+    2108
+   ],
+   "assertion_Italian_lines": [
+    2117,
+    2118
+   ],
+   "all_other_named_operands_already_bound": true,
+   "current_US_complete_object_sha256": "d39af64cc78d44c845904f2d83ca654dcd1bc3ad2272fbad6c24c0217e293a1a",
+   "current_US_complete_ELF_sha256": "93c472ddc637f1bc7298cc97562c77df8c0cb45225284360baa138ff5f1c672b",
+   "current_named_Italian_caller_and_neighbor": [
+    {
+     "name": "EGSDisplayInfraredOn",
+     "address": "0x800d03c0",
+     "size": 232,
+     "current_complete_object_sha256": "2ee288e8e74c6fa3621f48fa68bbe90c4393aa29026ec87f2bee842fcfa90232",
+     "current_complete_ELF_sha256": "94a78223abd9d2477ed7afd1d2a03684c9e4b6e31eafea73fe3b9521ffbc333d"
+    },
+    {
+     "name": "EGSDisplayPacketAreaFree",
+     "address": "0x800cb90c",
+     "size": 84,
+     "current_complete_object_sha256": "8d20a89fe4fb29002555a972363663d69856e2d34712de11826a5407acf6d6a2",
+     "current_complete_ELF_sha256": "524a98c8f94ce4594ec6fb839d2c8eefa19a922809bf0e1c05bc6e15edcb561f"
+    }
+   ],
+   "no_Italian_root_C_or_report_credit": true,
+   "frozen_lighting_tree_never_written": true
+  },
+  "all_supporting_original_contexts_uncredited": true,
+  "uncredited_original_entries_after_complete_new_C_bodies": [
+   {
+    "name": "SysSetState",
+    "address": "0x8001696c",
+    "size": 52,
+    "US_address": "0x800160f4",
+    "US_original_sha256": "9676b9afecc95d2c6be6e6e18f3f3d3146a372fb090a6e03f84c8435be05aa9a",
+    "Italian_original_sha256": "a03fec34802574904aab3d74a2aa8d9bde9913327638be37c2c4f7ab0e535ec7",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      36,
+      40,
+      44
+     ],
+     "delay_slot_offsets": [
+      32,
+      48
+     ],
+     "return_offsets": [
+      44
+     ],
+     "checked_reachable_end_exclusive": 52,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "named_current_US_object_operands": [
+     {
+      "offset": 4,
+      "kind": "gp",
+      "source_address": "0x80115c74",
+      "target_address": "0x80116950",
+      "source_symbol": "mSystemStateDepth",
+      "source_object_addend": 0
+     },
+     {
+      "offset": 24,
+      "kind": "indexed_absolute",
+      "source_address": "0x80102aa4",
+      "target_address": "0x80103604",
+      "source_symbol": "mSystemStateStack",
+      "source_object_addend": 0
+     },
+     {
+      "offset": 28,
+      "kind": "jump",
+      "source_address": "0x80015e80",
+      "target_address": "0x800166f8",
+      "source_symbol": "SfSysStateApply",
+      "source_object_addend": 0
+     }
+    ],
+    "complete_current_US_object_sha256": "9366ea6c3e81b599853c0a873c4f479146a24430e656c647eb359037f89dc449",
+    "current_complete_Italian_SysStatePop_and_SysSaveScreen_bracket": true,
+    "complete_original_nonaddress_operands_identical": true,
+    "new_Italian_C_compiled": false,
+    "new_C_credit": false
+   },
+   {
+    "name": "ELEVATORObjDispatch",
+    "address": "0x80090398",
+    "actual_current_retained_dispatcher": "sub_80015364",
+    "table_operand_offset": 492,
+    "source_named_table": "gDispatchFunctions",
+    "pointer_inspection_window_bytes": 512,
+    "independently_corresponding_named_US_dispatch_indices": [
+     11,
+     12,
+     13,
+     64,
+     120
+    ],
+    "minimum_pointer_offsets": [
+     44,
+     48,
+     52,
+     256,
+     480
+    ],
+    "current_US_dispatcher_object_sha256": "660b9a238aeb145f3ac6bca67f8b8c64151ca0f57739bbe44470af50764c4c06",
+    "current_Italian_dispatcher_ELF_sha256": "39a9cb74d39942e8d791dbfb6b6269e2314f6f511bb9ec4331f4757ef1c88ddd",
+    "previous_complete_DoorLiftMoveUpdate_end_independently_agrees": true,
+    "dispatch_allocation_inferred": false,
+    "new_Italian_C_compiled": false,
+    "new_C_credit": false
+   }
+  ]
+ },
+ "functions": [
+  {
+   "name": "SysStatePop",
+   "proof": {
+    "name": "SysStatePop",
+    "address": "0x8001690c",
+    "us_address": "0x80016094",
+    "size": 96,
+    "target_sha256": "7580ecff6ac3a0a64fb2db0dd69a5fb2e0d8b032f77b4d192ab32be1efc678c0",
+    "normalized_original_sha256": "bddf68432a86125107d94076b7e9715cb6d56213c9cd84730efff61240301af1",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      16,
+      20,
+      24,
+      28,
+      32,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60,
+      64,
+      68,
+      72,
+      80,
+      84,
+      88
+     ],
+     "delay_slot_offsets": [
+      12,
+      36,
+      76,
+      92
+     ],
+     "return_offsets": [
+      88
+     ],
+     "checked_reachable_end_exclusive": 96,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "named_US_object_bindings": [
+     {
+      "offset": 0,
+      "kind": "gp",
+      "source_symbol": "mSystemStateDepth",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80115c74",
+      "original_Italian_effective": "0x80116950",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 28,
+      "kind": "absolute",
+      "source_symbol": "SfSystemSourceFile",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x8001009c",
+      "original_Italian_effective": "0x800100a4",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 32,
+      "kind": "jump",
+      "source_symbol": "EGSDebugAssert",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x800ddc34",
+      "original_Italian_effective": "0x800de754",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 40,
+      "kind": "gp",
+      "source_symbol": "mSystemStateDepth",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80115c74",
+      "original_Italian_effective": "0x80116950",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 64,
+      "kind": "indexed_absolute",
+      "source_symbol": "mSystemStateStack",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80102aa4",
+      "original_Italian_effective": "0x80103604",
+      "indexed_component_not_an_effective_access": true
+     },
+     {
+      "offset": 68,
+      "kind": "gp",
+      "source_symbol": "mSystemStateDepth",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80115c74",
+      "original_Italian_effective": "0x80116950",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 72,
+      "kind": "jump",
+      "source_symbol": "SfSysStateApply",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80015e80",
+      "original_Italian_effective": "0x800166f8",
+      "indexed_component_not_an_effective_access": false
+     }
+    ],
+    "semantic_variants": [
+     {
+      "offset": 36,
+      "role": "assertion source line",
+      "US_value": 1547,
+      "Italian_value": 1544,
+      "actual_US_named_callee": "EGSDebugAssert"
+     }
+    ],
+    "current_US_complete_object_sha256": "e7168c38632168d080da0da9d6fac3a220ccfe158f010b14320a3955cb64e037",
+    "current_US_complete_ELF_sha256": "0eb64cb1e5df4b1a7612ef36920d60759e8b2670995b5695412c3a11ab4bd8f3",
+    "source_path": "src/main/system.c",
+    "current_source_body_sha256": "b3048eb4b04c3879489e63ac6d6cd4cb54ffe5516ff21d366db9d1b3f5db4233",
+    "selected_for_complete_C_link": true,
+    "first_linked_artifact_sha256": "b57249d092b1b1571ed9d29e61e4a70bd177468c0c56c49ec0d8487a0aee7944",
+    "second_linked_artifact_sha256": "b57249d092b1b1571ed9d29e61e4a70bd177468c0c56c49ec0d8487a0aee7944",
+    "round": "round36",
+    "full_function_sha256": "7580ecff6ac3a0a64fb2db0dd69a5fb2e0d8b032f77b4d192ab32be1efc678c0",
+    "original_executable_scope_authenticated": true,
+    "complete_source_bytes_independently_verified": true,
+    "proof_kind": "Italian_only_independent_original_role_named_object_bindings_minimum_views_two_complete_canonical_C_links",
+    "common_original_role_evidence": "manifest.common_evidence",
+    "historical_original_evidence_pin": "b290352dd81595ba976d644a9638a10b08f33b41",
+    "canonical_source_pin": "cf0d2334961383366e86c5678bbcf7b4fea12467",
+    "unique_Data_bytes_added": 0,
+    "limits": [
+     "Published shared C and compiler profiles only; assertion differences use published Italian macros.",
+     "Minimum access/address views are not original allocations or Data credit.",
+     "Controller final record four trailing bytes and filename alignment remain unclaimed.",
+     "Original initializer/dispatch/countdown contexts receive no C, SDK-provider or runtime credit.",
+     "No new unique reconstructed C; other regions retain their previous credit."
+    ],
+    "published_us_pin": "cf0d2334961383366e86c5678bbcf7b4fea12467"
+   }
+  },
+  {
+   "name": "SysExeTickQueueInit",
+   "proof": {
+    "name": "SysExeTickQueueInit",
+    "address": "0x80017064",
+    "us_address": "0x800167EC",
+    "size": 72,
+    "target_sha256": "c9044efaf5374e6c41dede11a83b2efd21e5822baa83a35a86508d447a94af69",
+    "normalized_original_sha256": "03b527a43e25459fea6fd15574023928f458120962ea19a2edd409fb28d3b4da",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      64
+     ],
+     "delay_slot_offsets": [
+      60,
+      68
+     ],
+     "return_offsets": [
+      64
+     ],
+     "checked_reachable_end_exclusive": 72,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "named_US_object_bindings": [
+     {
+      "offset": 0,
+      "kind": "gp",
+      "source_symbol": "exeTickTimerList",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80116990",
+      "original_Italian_effective": "0x80117568",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 20,
+      "kind": "indexed_absolute",
+      "source_symbol": "SfSysExeTickQueue",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80116ba8",
+      "original_Italian_effective": "0x80117780",
+      "indexed_component_not_an_effective_access": true
+     },
+     {
+      "offset": 32,
+      "kind": "indexed_absolute",
+      "source_symbol": "SfSysExeTickQueue",
+      "actual_source_object_addend": 4,
+      "original_US_effective": "0x80116bac",
+      "original_Italian_effective": "0x80117784",
+      "indexed_component_not_an_effective_access": true
+     },
+     {
+      "offset": 44,
+      "kind": "indexed_absolute",
+      "source_symbol": "SfSysExeTickQueue",
+      "actual_source_object_addend": 8,
+      "original_US_effective": "0x80116bb0",
+      "original_Italian_effective": "0x80117788",
+      "indexed_component_not_an_effective_access": true
+     }
+    ],
+    "semantic_variants": [],
+    "current_US_complete_object_sha256": "b693bc848d1f0cd2e4b6eab28bfd4fc17e787acc18b78fcb2c3bb8680acdb1de",
+    "current_US_complete_ELF_sha256": "595d5a9da6fa1162f0a1bed85df27cf1db1066ec99518e1e6461bd5387c93876",
+    "source_path": "src/main/system.c",
+    "current_source_body_sha256": "d854aa85a46d156851ad2dd4426e0d3230191ce77a43f81dcb4ceaba61248f55",
+    "selected_for_complete_C_link": true,
+    "first_linked_artifact_sha256": "1495fbbc3e96b14514e7c7b2caeb411164c69fbab637b0db99fdb6a81ac90b94",
+    "second_linked_artifact_sha256": "1495fbbc3e96b14514e7c7b2caeb411164c69fbab637b0db99fdb6a81ac90b94",
+    "round": "round36",
+    "full_function_sha256": "c9044efaf5374e6c41dede11a83b2efd21e5822baa83a35a86508d447a94af69",
+    "original_executable_scope_authenticated": true,
+    "complete_source_bytes_independently_verified": true,
+    "proof_kind": "Italian_only_independent_original_role_named_object_bindings_minimum_views_two_complete_canonical_C_links",
+    "common_original_role_evidence": "manifest.common_evidence",
+    "historical_original_evidence_pin": "b290352dd81595ba976d644a9638a10b08f33b41",
+    "canonical_source_pin": "cf0d2334961383366e86c5678bbcf7b4fea12467",
+    "unique_Data_bytes_added": 0,
+    "limits": [
+     "Published shared C and compiler profiles only; assertion differences use published Italian macros.",
+     "Minimum access/address views are not original allocations or Data credit.",
+     "Controller final record four trailing bytes and filename alignment remain unclaimed.",
+     "Original initializer/dispatch/countdown contexts receive no C, SDK-provider or runtime credit.",
+     "No new unique reconstructed C; other regions retain their previous credit."
+    ],
+    "published_us_pin": "cf0d2334961383366e86c5678bbcf7b4fea12467"
+   }
+  },
+  {
+   "name": "SysExeTickGetTimerTicks",
+   "proof": {
+    "name": "SysExeTickGetTimerTicks",
+    "address": "0x800171c8",
+    "us_address": "0x80016950",
+    "size": 68,
+    "target_sha256": "1a4286df481a3bc3cc88eb24aaf327c9a19a521da9f784b6971e2f3f371e0196",
+    "normalized_original_sha256": "a7c764a81616f0aadbef885321292b876d65332c963f9ba55333fe007b9698f4",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      28,
+      32,
+      40,
+      44,
+      48,
+      56,
+      60
+     ],
+     "delay_slot_offsets": [
+      24,
+      36,
+      52,
+      64
+     ],
+     "return_offsets": [
+      60
+     ],
+     "checked_reachable_end_exclusive": 68,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "named_US_object_bindings": [
+     {
+      "offset": 8,
+      "kind": "absolute",
+      "source_symbol": "SfSysExeTickQueue",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80116ba8",
+      "original_Italian_effective": "0x80117780",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 32,
+      "kind": "internal_jump",
+      "target_offset": 60
+     }
+    ],
+    "semantic_variants": [],
+    "current_US_complete_object_sha256": "69392af0af9778c546bcb9ee5535af0472a304431fe64e20f5f3f9dfc650f2d6",
+    "current_US_complete_ELF_sha256": "6ed3472180a9e109a56dacab53765eeb4c24e47427b79e9ddf5e37f53eb3fac3",
+    "source_path": "src/main/system.c",
+    "current_source_body_sha256": "f3b1da3e54b2027b9941e1a0e49cb9da0f5d65f18967b015bb0e659a87a8e5b2",
+    "selected_for_complete_C_link": true,
+    "first_linked_artifact_sha256": "6f9eec05625ccd29481aeab951005c952c397caf8dd514fce75107b650a5f59a",
+    "second_linked_artifact_sha256": "6f9eec05625ccd29481aeab951005c952c397caf8dd514fce75107b650a5f59a",
+    "round": "round36",
+    "full_function_sha256": "1a4286df481a3bc3cc88eb24aaf327c9a19a521da9f784b6971e2f3f371e0196",
+    "original_executable_scope_authenticated": true,
+    "complete_source_bytes_independently_verified": true,
+    "proof_kind": "Italian_only_independent_original_role_named_object_bindings_minimum_views_two_complete_canonical_C_links",
+    "common_original_role_evidence": "manifest.common_evidence",
+    "historical_original_evidence_pin": "b290352dd81595ba976d644a9638a10b08f33b41",
+    "canonical_source_pin": "cf0d2334961383366e86c5678bbcf7b4fea12467",
+    "unique_Data_bytes_added": 0,
+    "limits": [
+     "Published shared C and compiler profiles only; assertion differences use published Italian macros.",
+     "Minimum access/address views are not original allocations or Data credit.",
+     "Controller final record four trailing bytes and filename alignment remain unclaimed.",
+     "Original initializer/dispatch/countdown contexts receive no C, SDK-provider or runtime credit.",
+     "No new unique reconstructed C; other regions retain their previous credit."
+    ],
+    "published_us_pin": "cf0d2334961383366e86c5678bbcf7b4fea12467"
+   }
+  },
+  {
+   "name": "EGSDeviceControllerPoll",
+   "proof": {
+    "name": "EGSDeviceControllerPoll",
+    "address": "0x800d8bcc",
+    "us_address": "0x800D837C",
+    "size": 364,
+    "target_sha256": "168764bac13661d0b019074827fce232d0ec8cc0787308348be00b1301740eb9",
+    "normalized_original_sha256": "64c74c429a8da8b1e880ca4797941d0d424e6cb2e18bbea153c1c3ea90b1fea6",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60,
+      64,
+      68,
+      72,
+      76,
+      80,
+      84,
+      88,
+      92,
+      96,
+      100,
+      104,
+      112,
+      116,
+      124,
+      128,
+      132,
+      136,
+      140,
+      144,
+      148,
+      156,
+      160,
+      164,
+      168,
+      172,
+      176,
+      180,
+      188,
+      192,
+      196,
+      204,
+      212,
+      216,
+      220,
+      224,
+      232,
+      236,
+      240,
+      244,
+      248,
+      252,
+      256,
+      260,
+      264,
+      268,
+      272,
+      276,
+      280,
+      284,
+      288,
+      292,
+      296,
+      300,
+      308,
+      312,
+      316,
+      320,
+      324,
+      328,
+      332,
+      336,
+      340,
+      344,
+      348,
+      352,
+      356
+     ],
+     "delay_slot_offsets": [
+      108,
+      120,
+      152,
+      184,
+      200,
+      208,
+      228,
+      304,
+      360
+     ],
+     "return_offsets": [
+      356
+     ],
+     "checked_reachable_end_exclusive": 364,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "named_US_object_bindings": [
+     {
+      "offset": 28,
+      "kind": "absolute",
+      "source_symbol": "SfData_80122478",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80122478",
+      "original_Italian_effective": "0x8012316c",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 48,
+      "kind": "absolute",
+      "source_symbol": "SfData_80122658",
+      "actual_source_object_addend": 2,
+      "original_US_effective": "0x8012265a",
+      "original_Italian_effective": "0x8012334e",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 96,
+      "kind": "indexed_absolute",
+      "source_symbol": "SfData_80122658",
+      "actual_source_object_addend": 1,
+      "original_US_effective": "0x80122659",
+      "original_Italian_effective": "0x8012334d",
+      "indexed_component_not_an_effective_access": true
+     },
+     {
+      "offset": 116,
+      "kind": "jump",
+      "source_symbol": "EGSDeviceControllerDecodePacket",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x800d7aec",
+      "original_Italian_effective": "0x800d833c",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 128,
+      "kind": "absolute",
+      "source_symbol": "SfData_80122478",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80122478",
+      "original_Italian_effective": "0x8012316c",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 148,
+      "kind": "jump",
+      "source_symbol": "EGSDeviceControllerDecodePacket",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x800d7aec",
+      "original_Italian_effective": "0x800d833c",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 160,
+      "kind": "absolute",
+      "source_symbol": "SfData_80122478",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80122478",
+      "original_Italian_effective": "0x8012316c",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 180,
+      "kind": "jump",
+      "source_symbol": "EGSDeviceControllerDecodePacket",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x800d7aec",
+      "original_Italian_effective": "0x800d833c",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 196,
+      "kind": "jump",
+      "source_symbol": "EGSDeviceControllerDecodePacket",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x800d7aec",
+      "original_Italian_effective": "0x800d833c",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 204,
+      "kind": "internal_jump",
+      "target_offset": 272
+     },
+     {
+      "offset": 216,
+      "kind": "absolute",
+      "source_symbol": "SfData_80122658",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80122658",
+      "original_Italian_effective": "0x8012334c",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 224,
+      "kind": "jump",
+      "source_symbol": "EGSDeviceControllerDecodePacket",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x800d7aec",
+      "original_Italian_effective": "0x800d833c",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 240,
+      "kind": "indexed_absolute",
+      "source_symbol": "SfData_80122478",
+      "actual_source_object_addend": -119,
+      "original_US_effective": "0x80122401",
+      "original_Italian_effective": "0x801230f5",
+      "indexed_component_not_an_effective_access": true
+     },
+     {
+      "offset": 252,
+      "kind": "indexed_absolute",
+      "source_symbol": "SfData_80122478",
+      "actual_source_object_addend": -59,
+      "original_US_effective": "0x8012243d",
+      "original_Italian_effective": "0x80123131",
+      "indexed_component_not_an_effective_access": true
+     },
+     {
+      "offset": 264,
+      "kind": "indexed_absolute",
+      "source_symbol": "SfData_80122478",
+      "actual_source_object_addend": 1,
+      "original_US_effective": "0x80122479",
+      "original_Italian_effective": "0x8012316d",
+      "indexed_component_not_an_effective_access": true
+     }
+    ],
+    "semantic_variants": [],
+    "current_US_complete_object_sha256": "edcf0139a500b82705286eb5e623ce3c30eafe63ed112098440569fac8a14a77",
+    "current_US_complete_ELF_sha256": "374407d0892f09da99ad65205e059c5647bed4ca869d1f0759a07d3f4513c6c4",
+    "source_path": "src/main/egsdev.c",
+    "current_source_body_sha256": "ca8cf99b4e54f90c276d4abbcc62fe85bc55ff4a1674247a08e9658945ff4482",
+    "selected_for_complete_C_link": true,
+    "first_linked_artifact_sha256": "ba0892b806afe01e4667e9950c846554d9fc1664af5ae0c8cb5a7280036ea3bd",
+    "second_linked_artifact_sha256": "ba0892b806afe01e4667e9950c846554d9fc1664af5ae0c8cb5a7280036ea3bd",
+    "round": "round36",
+    "full_function_sha256": "168764bac13661d0b019074827fce232d0ec8cc0787308348be00b1301740eb9",
+    "original_executable_scope_authenticated": true,
+    "complete_source_bytes_independently_verified": true,
+    "proof_kind": "Italian_only_independent_original_role_named_object_bindings_minimum_views_two_complete_canonical_C_links",
+    "common_original_role_evidence": "manifest.common_evidence",
+    "historical_original_evidence_pin": "b290352dd81595ba976d644a9638a10b08f33b41",
+    "canonical_source_pin": "cf0d2334961383366e86c5678bbcf7b4fea12467",
+    "unique_Data_bytes_added": 0,
+    "limits": [
+     "Published shared C and compiler profiles only; assertion differences use published Italian macros.",
+     "Minimum access/address views are not original allocations or Data credit.",
+     "Controller final record four trailing bytes and filename alignment remain unclaimed.",
+     "Original initializer/dispatch/countdown contexts receive no C, SDK-provider or runtime credit.",
+     "No new unique reconstructed C; other regions retain their previous credit."
+    ],
+    "published_us_pin": "cf0d2334961383366e86c5678bbcf7b4fea12467"
+   }
+  },
+  {
+   "name": "EGSDeviceControllerRead",
+   "proof": {
+    "name": "EGSDeviceControllerRead",
+    "address": "0x800d8d38",
+    "us_address": "0x800D84E8",
+    "size": 96,
+    "target_sha256": "04cad683269f8a7dacbde7d22936cf2ccbd6ace9ca519e769f49aec88aa4d7e6",
+    "normalized_original_sha256": "2c333e13a735073c0ca37e272491f820f7faa1bd1b9c836722ffa2daa3032e87",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      16,
+      20,
+      24,
+      28,
+      32,
+      40,
+      48,
+      52,
+      56,
+      60,
+      64,
+      68,
+      72,
+      76,
+      80,
+      84,
+      88
+     ],
+     "delay_slot_offsets": [
+      12,
+      36,
+      44,
+      92
+     ],
+     "return_offsets": [
+      88
+     ],
+     "checked_reachable_end_exclusive": 96,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "named_US_object_bindings": [
+     {
+      "offset": 28,
+      "kind": "absolute",
+      "source_symbol": "SfEgsdevSourceFile",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x800138dc",
+      "original_Italian_effective": "0x8001413c",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 32,
+      "kind": "jump",
+      "source_symbol": "EGSDebugAssert",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x800ddc34",
+      "original_Italian_effective": "0x800de754",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 40,
+      "kind": "internal_jump",
+      "target_offset": 80
+     },
+     {
+      "offset": 64,
+      "kind": "absolute",
+      "source_symbol": "gControllerInfo",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80122478",
+      "original_Italian_effective": "0x8012316c",
+      "indexed_component_not_an_effective_access": false
+     }
+    ],
+    "semantic_variants": [
+     {
+      "offset": 36,
+      "role": "assertion source line",
+      "US_value": 692,
+      "Italian_value": 754,
+      "actual_US_named_callee": "EGSDebugAssert"
+     }
+    ],
+    "current_US_complete_object_sha256": "8d9c912a565a25b6e42e4a1ccaaa00d9ecf8d071214ecbb4153623860ee1a1fc",
+    "current_US_complete_ELF_sha256": "5e4049e1f62de811887d7f75dd223aebb6471f1bcc7a7079f04b6359de2cbeb8",
+    "source_path": "src/main/egsdev.c",
+    "current_source_body_sha256": "48c35de921b983ad0e1eacd2fe5fdbcd966c8efe90f12926cdac52a337e26e4c",
+    "selected_for_complete_C_link": true,
+    "first_linked_artifact_sha256": "b15eb8e81037e6f4c60e0ab4ce248b2e3236d16d69aef11e499eac8db39e74ad",
+    "second_linked_artifact_sha256": "b15eb8e81037e6f4c60e0ab4ce248b2e3236d16d69aef11e499eac8db39e74ad",
+    "round": "round36",
+    "full_function_sha256": "04cad683269f8a7dacbde7d22936cf2ccbd6ace9ca519e769f49aec88aa4d7e6",
+    "original_executable_scope_authenticated": true,
+    "complete_source_bytes_independently_verified": true,
+    "proof_kind": "Italian_only_independent_original_role_named_object_bindings_minimum_views_two_complete_canonical_C_links",
+    "common_original_role_evidence": "manifest.common_evidence",
+    "historical_original_evidence_pin": "b290352dd81595ba976d644a9638a10b08f33b41",
+    "canonical_source_pin": "cf0d2334961383366e86c5678bbcf7b4fea12467",
+    "unique_Data_bytes_added": 0,
+    "limits": [
+     "Published shared C and compiler profiles only; assertion differences use published Italian macros.",
+     "Minimum access/address views are not original allocations or Data credit.",
+     "Controller final record four trailing bytes and filename alignment remain unclaimed.",
+     "Original initializer/dispatch/countdown contexts receive no C, SDK-provider or runtime credit.",
+     "No new unique reconstructed C; other regions retain their previous credit."
+    ],
+    "published_us_pin": "cf0d2334961383366e86c5678bbcf7b4fea12467"
+   }
+  },
+  {
+   "name": "TextAddPersistentString",
+   "proof": {
+    "name": "TextAddPersistentString",
+    "address": "0x800867b4",
+    "us_address": "0x80085E04",
+    "size": 172,
+    "target_sha256": "785bdf6ebaf27f1c389a77c6c9c6d39db6ec15203f3165c33230ee40437fc447",
+    "normalized_original_sha256": "e007a63b613de273bed44c6e71c625d046cb3997ef9436d9a839b208876b3e86",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      32,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60,
+      64,
+      68,
+      76,
+      80,
+      84,
+      92,
+      100,
+      108,
+      112,
+      116,
+      124,
+      132,
+      136,
+      140,
+      144,
+      148,
+      152,
+      156,
+      160,
+      164
+     ],
+     "delay_slot_offsets": [
+      28,
+      36,
+      72,
+      88,
+      96,
+      104,
+      120,
+      128,
+      168
+     ],
+     "return_offsets": [
+      164
+     ],
+     "checked_reachable_end_exclusive": 172,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "named_US_object_bindings": [
+     {
+      "offset": 32,
+      "kind": "internal_jump",
+      "target_offset": 152
+     },
+     {
+      "offset": 68,
+      "kind": "jump",
+      "source_symbol": "sub_8008507C",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x8008507c",
+      "original_Italian_effective": "0x800859d4",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 92,
+      "kind": "jump",
+      "source_symbol": "TextExpirePersistentStrings",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x800834d8",
+      "original_Italian_effective": "0x80083e44",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 100,
+      "kind": "jump",
+      "source_symbol": "SfTextLookupStringHandle",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80083584",
+      "original_Italian_effective": "0x80083ef0",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 112,
+      "kind": "absolute",
+      "source_symbol": "SfWord_801160D8",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x801160d8",
+      "original_Italian_effective": "0x80116d64",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 116,
+      "kind": "jump",
+      "source_symbol": "sf_multi_list_add",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x800de5e0",
+      "original_Italian_effective": "0x800df100",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 124,
+      "kind": "jump",
+      "source_symbol": "SfTextLookupStringHandle",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80083584",
+      "original_Italian_effective": "0x80083ef0",
+      "indexed_component_not_an_effective_access": false
+     }
+    ],
+    "semantic_variants": [],
+    "current_US_complete_object_sha256": "effe56f8f35859d36882ac65546a45767e7e63243dd6ca2d961e8d536bd96d52",
+    "current_US_complete_ELF_sha256": "0e9dd1dffb2bd5798452262862989024be23c3a503f20f04227cbd04c99a97c6",
+    "source_path": "src/main/text.c",
+    "current_source_body_sha256": "03db44004c04fa5650dde9d8ea06cb1365e7ab9a4a08772069c95eae2265c0cb",
+    "selected_for_complete_C_link": true,
+    "first_linked_artifact_sha256": "66d36ffdc4ef9e6c02dc470ac9ae77edce073b88a2aeb6302414eef5517062de",
+    "second_linked_artifact_sha256": "66d36ffdc4ef9e6c02dc470ac9ae77edce073b88a2aeb6302414eef5517062de",
+    "round": "round36",
+    "full_function_sha256": "785bdf6ebaf27f1c389a77c6c9c6d39db6ec15203f3165c33230ee40437fc447",
+    "original_executable_scope_authenticated": true,
+    "complete_source_bytes_independently_verified": true,
+    "proof_kind": "Italian_only_independent_original_role_named_object_bindings_minimum_views_two_complete_canonical_C_links",
+    "common_original_role_evidence": "manifest.common_evidence",
+    "historical_original_evidence_pin": "b290352dd81595ba976d644a9638a10b08f33b41",
+    "canonical_source_pin": "cf0d2334961383366e86c5678bbcf7b4fea12467",
+    "unique_Data_bytes_added": 0,
+    "limits": [
+     "Published shared C and compiler profiles only; assertion differences use published Italian macros.",
+     "Minimum access/address views are not original allocations or Data credit.",
+     "Controller final record four trailing bytes and filename alignment remain unclaimed.",
+     "Original initializer/dispatch/countdown contexts receive no C, SDK-provider or runtime credit.",
+     "No new unique reconstructed C; other regions retain their previous credit."
+    ],
+    "published_us_pin": "cf0d2334961383366e86c5678bbcf7b4fea12467"
+   }
+  },
+  {
+   "name": "SysExeTickQueueTimer",
+   "proof": {
+    "name": "SysExeTickQueueTimer",
+    "address": "0x800170ac",
+    "us_address": "0x80016834",
+    "size": 284,
+    "target_sha256": "803b0cdaf9854e7cdf143305b76e95344384f8428b50bf5f9ae7505f497fe4ef",
+    "normalized_original_sha256": "ec0d5bdb51b9033dd535e3cd1d6980ce4da2972e9d5a54d7f92f1d9d0300117c",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      44,
+      48,
+      52,
+      56,
+      60,
+      68,
+      72,
+      76,
+      84,
+      92,
+      96,
+      100,
+      108,
+      116,
+      124,
+      128,
+      132,
+      140,
+      148,
+      152,
+      156,
+      160,
+      164,
+      168,
+      176,
+      180,
+      184,
+      192,
+      196,
+      204,
+      208,
+      212,
+      216,
+      224,
+      228,
+      232,
+      236,
+      240,
+      244,
+      252,
+      256,
+      260,
+      264,
+      268,
+      272,
+      276
+     ],
+     "delay_slot_offsets": [
+      40,
+      64,
+      80,
+      88,
+      104,
+      112,
+      120,
+      136,
+      144,
+      172,
+      188,
+      200,
+      220,
+      248,
+      280
+     ],
+     "return_offsets": [
+      276
+     ],
+     "checked_reachable_end_exclusive": 284,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "named_US_object_bindings": [
+     {
+      "offset": 12,
+      "kind": "gp",
+      "source_symbol": "exeTickTimerList",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80116990",
+      "original_Italian_effective": "0x80117568",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 96,
+      "kind": "absolute",
+      "source_symbol": "SfExeTickTimerListAddr",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80116990",
+      "original_Italian_effective": "0x80117568",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 100,
+      "kind": "jump",
+      "source_symbol": "EGSListRemove",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x800de6e0",
+      "original_Italian_effective": "0x800df200",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 108,
+      "kind": "internal_jump",
+      "target_offset": 252
+     },
+     {
+      "offset": 116,
+      "kind": "internal_jump",
+      "target_offset": 252
+     },
+     {
+      "offset": 152,
+      "kind": "absolute",
+      "source_symbol": "SfSysExeTickQueue",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80116ba8",
+      "original_Italian_effective": "0x80117780",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 212,
+      "kind": "absolute",
+      "source_symbol": "SfSystemSourceFile",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x8001009c",
+      "original_Italian_effective": "0x800100a4",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 216,
+      "kind": "jump",
+      "source_symbol": "EGSDebugAssert",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x800ddc34",
+      "original_Italian_effective": "0x800de754",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 228,
+      "kind": "absolute",
+      "source_symbol": "SfExeTickTimerListAddr",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80116990",
+      "original_Italian_effective": "0x80117568",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 244,
+      "kind": "jump",
+      "source_symbol": "EGSListAdd",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x800de5e0",
+      "original_Italian_effective": "0x800df100",
+      "indexed_component_not_an_effective_access": false
+     }
+    ],
+    "semantic_variants": [
+     {
+      "offset": 220,
+      "role": "assertion source line",
+      "US_value": 1967,
+      "Italian_value": 1968,
+      "actual_US_named_callee": "EGSDebugAssert"
+     }
+    ],
+    "current_US_complete_object_sha256": "f7d72ea05005bbd688c99a8dd42c6069c882f22bfbdfaa8bced369703204b1bb",
+    "current_US_complete_ELF_sha256": "fe9967de9e21d46a219bd59394df804190dce3a9f83fd055a39d1e37ad29785b",
+    "source_path": "src/main/system.c",
+    "current_source_body_sha256": "eec3321c502c3445589d29b90c5a0bace566c53d92c68508751a63ab23cfe4fa",
+    "selected_for_complete_C_link": true,
+    "first_linked_artifact_sha256": "c98ba21a640d3ba01aec956138862b84fced7cabd68f9ebcce0d3aa31afc02da",
+    "second_linked_artifact_sha256": "c98ba21a640d3ba01aec956138862b84fced7cabd68f9ebcce0d3aa31afc02da",
+    "round": "round36",
+    "full_function_sha256": "803b0cdaf9854e7cdf143305b76e95344384f8428b50bf5f9ae7505f497fe4ef",
+    "original_executable_scope_authenticated": true,
+    "complete_source_bytes_independently_verified": true,
+    "proof_kind": "Italian_only_independent_original_role_named_object_bindings_minimum_views_two_complete_canonical_C_links",
+    "common_original_role_evidence": "manifest.common_evidence",
+    "historical_original_evidence_pin": "b290352dd81595ba976d644a9638a10b08f33b41",
+    "canonical_source_pin": "cf0d2334961383366e86c5678bbcf7b4fea12467",
+    "unique_Data_bytes_added": 0,
+    "limits": [
+     "Published shared C and compiler profiles only; assertion differences use published Italian macros.",
+     "Minimum access/address views are not original allocations or Data credit.",
+     "Controller final record four trailing bytes and filename alignment remain unclaimed.",
+     "Original initializer/dispatch/countdown contexts receive no C, SDK-provider or runtime credit.",
+     "No new unique reconstructed C; other regions retain their previous credit."
+    ],
+    "published_us_pin": "cf0d2334961383366e86c5678bbcf7b4fea12467"
+   }
+  },
+  {
+   "name": "TextAddMarker",
+   "proof": {
+    "name": "TextAddMarker",
+    "address": "0x80086860",
+    "us_address": "0x80085EB0",
+    "size": 360,
+    "target_sha256": "2356e6b6fedf0ea80ee5885acc0e71cd6efd071ac271a3a687ce93e59d6f777e",
+    "normalized_original_sha256": "09911e497c282b6bd0b872315e55775ea7d295867535326c17907285dc698328",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      64,
+      68,
+      72,
+      76,
+      80,
+      84,
+      88,
+      96,
+      100,
+      104,
+      112,
+      116,
+      120,
+      124,
+      128,
+      132,
+      136,
+      144,
+      148,
+      152,
+      156,
+      164,
+      168,
+      172,
+      176,
+      180,
+      188,
+      192,
+      196,
+      200,
+      204,
+      208,
+      212,
+      216,
+      220,
+      228,
+      232,
+      236,
+      244,
+      252,
+      260,
+      264,
+      268,
+      276,
+      280,
+      284,
+      288,
+      292,
+      300,
+      304,
+      308,
+      312,
+      316,
+      320,
+      324,
+      328,
+      332,
+      336,
+      340,
+      344,
+      348,
+      352
+     ],
+     "delay_slot_offsets": [
+      60,
+      92,
+      108,
+      140,
+      160,
+      184,
+      224,
+      240,
+      248,
+      256,
+      272,
+      296,
+      356
+     ],
+     "return_offsets": [
+      352
+     ],
+     "checked_reachable_end_exclusive": 360,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "named_US_object_bindings": [
+     {
+      "offset": 36,
+      "kind": "gp",
+      "source_symbol": "SfWord_801160D8",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x801160d8",
+      "original_Italian_effective": "0x80116d64",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 176,
+      "kind": "absolute",
+      "source_symbol": "SfTextSourceFile",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x800124ec",
+      "original_Italian_effective": "0x800124e8",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 180,
+      "kind": "jump",
+      "source_symbol": "sf_ui_assert",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x800ddc34",
+      "original_Italian_effective": "0x800de754",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 220,
+      "kind": "jump",
+      "source_symbol": "sub_8008507C",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x8008507c",
+      "original_Italian_effective": "0x800859d4",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 244,
+      "kind": "jump",
+      "source_symbol": "SfTextLookupStringHandle",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80083584",
+      "original_Italian_effective": "0x80083ef0",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 252,
+      "kind": "jump",
+      "source_symbol": "TextExpirePersistentStrings",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x800834d8",
+      "original_Italian_effective": "0x80083e44",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 264,
+      "kind": "absolute",
+      "source_symbol": "SfTextMarkerListAddr",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x801160d8",
+      "original_Italian_effective": "0x80116d64",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 268,
+      "kind": "jump",
+      "source_symbol": "EGSListAdd",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x800de5e0",
+      "original_Italian_effective": "0x800df100",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 292,
+      "kind": "jump",
+      "source_symbol": "TextAlignStringLines",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x800835c8",
+      "original_Italian_effective": "0x80083f34",
+      "indexed_component_not_an_effective_access": false
+     }
+    ],
+    "semantic_variants": [
+     {
+      "offset": 184,
+      "role": "assertion source line",
+      "US_value": 2087,
+      "Italian_value": 2038,
+      "actual_US_named_callee": "sf_ui_assert"
+     }
+    ],
+    "current_US_complete_object_sha256": "f2897532f75f31998dac35c9e8d7f662dc8df2f5b71d10af52d23e609eea8a41",
+    "current_US_complete_ELF_sha256": "41c05dd6443310bc43f36a0d8039e508ccf3e8a2fb6815a2d2f4c3cd8e045062",
+    "source_path": "src/main/text.c",
+    "current_source_body_sha256": "812fca0be20af4c1719253d83186b8a54eaa1e752c29c090fca5fd72ac75aff1",
+    "selected_for_complete_C_link": true,
+    "first_linked_artifact_sha256": "b0759c3d7cb87cf3c54eeabf665cb8b07dd0c2e9e9358ac5937272a8daf3edcb",
+    "second_linked_artifact_sha256": "b0759c3d7cb87cf3c54eeabf665cb8b07dd0c2e9e9358ac5937272a8daf3edcb",
+    "round": "round36",
+    "full_function_sha256": "2356e6b6fedf0ea80ee5885acc0e71cd6efd071ac271a3a687ce93e59d6f777e",
+    "original_executable_scope_authenticated": true,
+    "complete_source_bytes_independently_verified": true,
+    "proof_kind": "Italian_only_independent_original_role_named_object_bindings_minimum_views_two_complete_canonical_C_links",
+    "common_original_role_evidence": "manifest.common_evidence",
+    "historical_original_evidence_pin": "b290352dd81595ba976d644a9638a10b08f33b41",
+    "canonical_source_pin": "cf0d2334961383366e86c5678bbcf7b4fea12467",
+    "unique_Data_bytes_added": 0,
+    "limits": [
+     "Published shared C and compiler profiles only; assertion differences use published Italian macros.",
+     "Minimum access/address views are not original allocations or Data credit.",
+     "Controller final record four trailing bytes and filename alignment remain unclaimed.",
+     "Original initializer/dispatch/countdown contexts receive no C, SDK-provider or runtime credit.",
+     "No new unique reconstructed C; other regions retain their previous credit."
+    ],
+    "published_us_pin": "cf0d2334961383366e86c5678bbcf7b4fea12467"
+   }
+  },
+  {
+   "name": "DoorLiftMoveUpdate",
+   "proof": {
+    "name": "DoorLiftMoveUpdate",
+    "address": "0x8008ff98",
+    "us_address": "0x8008F964",
+    "size": 1024,
+    "target_sha256": "22bd44061225504ccac495dad136bb0906e7227d9f8576ecca11452d372220da",
+    "normalized_original_sha256": "750b27ff292a39ef185c8dcbb6791a8856e243d2674a53dc30f22e4f86ae1995",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      44,
+      48,
+      56,
+      60,
+      64,
+      68,
+      72,
+      76,
+      80,
+      84,
+      92,
+      96,
+      100,
+      104,
+      108,
+      116,
+      120,
+      124,
+      128,
+      136,
+      140,
+      144,
+      148,
+      152,
+      156,
+      160,
+      164,
+      168,
+      172,
+      180,
+      184,
+      188,
+      196,
+      200,
+      204,
+      208,
+      216,
+      220,
+      224,
+      232,
+      236,
+      240,
+      244,
+      248,
+      252,
+      256,
+      260,
+      268,
+      272,
+      276,
+      280,
+      284,
+      288,
+      292,
+      300,
+      304,
+      308,
+      312,
+      320,
+      324,
+      328,
+      332,
+      336,
+      340,
+      344,
+      348,
+      356,
+      360,
+      364,
+      368,
+      376,
+      380,
+      384,
+      388,
+      396,
+      404,
+      408,
+      412,
+      416,
+      420,
+      424,
+      428,
+      432,
+      440,
+      444,
+      448,
+      452,
+      460,
+      464,
+      468,
+      472,
+      476,
+      480,
+      484,
+      488,
+      496,
+      500,
+      504,
+      508,
+      512,
+      516,
+      524,
+      528,
+      536,
+      540,
+      544,
+      548,
+      556,
+      560,
+      568,
+      572,
+      576,
+      580,
+      584,
+      588,
+      596,
+      600,
+      604,
+      608,
+      612,
+      616,
+      620,
+      624,
+      628,
+      632,
+      636,
+      644,
+      652,
+      656,
+      660,
+      664,
+      668,
+      672,
+      676,
+      684,
+      688,
+      692,
+      696,
+      700,
+      704,
+      708,
+      712,
+      720,
+      724,
+      732,
+      736,
+      740,
+      748,
+      752,
+      756,
+      760,
+      768,
+      772,
+      776,
+      780,
+      784,
+      788,
+      792,
+      800,
+      804,
+      808,
+      812,
+      816,
+      820,
+      824,
+      828,
+      836,
+      840,
+      848,
+      852,
+      860,
+      868,
+      872,
+      876,
+      880,
+      888,
+      896,
+      900,
+      908,
+      916,
+      920,
+      924,
+      928,
+      932,
+      936,
+      940,
+      944,
+      948,
+      952,
+      960,
+      964,
+      968,
+      972,
+      976,
+      980,
+      984,
+      988,
+      996,
+      1000,
+      1004,
+      1008,
+      1012,
+      1016
+     ],
+     "delay_slot_offsets": [
+      40,
+      52,
+      88,
+      112,
+      132,
+      176,
+      192,
+      212,
+      228,
+      264,
+      296,
+      316,
+      352,
+      372,
+      392,
+      400,
+      436,
+      456,
+      492,
+      520,
+      532,
+      552,
+      564,
+      592,
+      640,
+      648,
+      680,
+      716,
+      728,
+      744,
+      764,
+      796,
+      832,
+      844,
+      856,
+      864,
+      884,
+      892,
+      904,
+      912,
+      956,
+      992,
+      1020
+     ],
+     "return_offsets": [
+      1016
+     ],
+     "checked_reachable_end_exclusive": 1024,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "named_US_object_bindings": [
+     {
+      "offset": 60,
+      "kind": "absolute",
+      "source_symbol": "SfElevatorPathContext",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x8010b760",
+      "original_Italian_effective": "0x8010c2c0",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 84,
+      "kind": "internal_jump",
+      "target_offset": 172
+     },
+     {
+      "offset": 128,
+      "kind": "internal_jump",
+      "target_offset": 140
+     },
+     {
+      "offset": 160,
+      "kind": "absolute",
+      "source_symbol": "SfElevatorPathContext",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x8010b760",
+      "original_Italian_effective": "0x8010c2c0",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 172,
+      "kind": "jump",
+      "source_symbol": "PathHandleEx",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80022d10",
+      "original_Italian_effective": "0x80023594",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 204,
+      "kind": "absolute",
+      "source_symbol": "SfPickupSourceFile",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80012d48",
+      "original_Italian_effective": "0x800135a8",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 208,
+      "kind": "jump",
+      "source_symbol": "EGSDebugAssert",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x800ddc34",
+      "original_Italian_effective": "0x800de754",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 260,
+      "kind": "jump",
+      "source_symbol": "sub_80015364",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80015364",
+      "original_Italian_effective": "0x80015bdc",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 276,
+      "kind": "absolute",
+      "source_symbol": "gExeTick",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80116a88",
+      "original_Italian_effective": "0x80117660",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 328,
+      "kind": "absolute",
+      "source_symbol": "gPlayerOffset",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80116ab0",
+      "original_Italian_effective": "0x8011768c",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 348,
+      "kind": "jump",
+      "source_symbol": "sub_80015364",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80015364",
+      "original_Italian_effective": "0x80015bdc",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 368,
+      "kind": "internal_jump",
+      "target_offset": 996
+     },
+     {
+      "offset": 412,
+      "kind": "absolute",
+      "source_symbol": "gPlayerOffset",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80116ab0",
+      "original_Italian_effective": "0x8011768c",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 432,
+      "kind": "jump",
+      "source_symbol": "sub_80015364",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80015364",
+      "original_Italian_effective": "0x80015bdc",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 452,
+      "kind": "internal_jump",
+      "target_offset": 996
+     },
+     {
+      "offset": 468,
+      "kind": "absolute",
+      "source_symbol": "gPlayerOffset",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80116ab0",
+      "original_Italian_effective": "0x8011768c",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 488,
+      "kind": "jump",
+      "source_symbol": "sub_80015364",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80015364",
+      "original_Italian_effective": "0x80015bdc",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 548,
+      "kind": "internal_jump",
+      "target_offset": 848
+     },
+     {
+      "offset": 636,
+      "kind": "jump",
+      "source_symbol": "sub_80015364",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80015364",
+      "original_Italian_effective": "0x80015bdc",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 644,
+      "kind": "internal_jump",
+      "target_offset": 732
+     },
+     {
+      "offset": 660,
+      "kind": "absolute",
+      "source_symbol": "gExeTick",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80116a88",
+      "original_Italian_effective": "0x80117660",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 688,
+      "kind": "absolute",
+      "source_symbol": "gObjPlayer",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80116b9c",
+      "original_Italian_effective": "0x80117774",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 724,
+      "kind": "jump",
+      "source_symbol": "sub_80017698",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80017698",
+      "original_Italian_effective": "0x80017f10",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 736,
+      "kind": "absolute",
+      "source_symbol": "gExeTick",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80116a88",
+      "original_Italian_effective": "0x80117660",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 740,
+      "kind": "internal_jump",
+      "target_offset": 848
+     },
+     {
+      "offset": 752,
+      "kind": "absolute",
+      "source_symbol": "gSysInfo",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80130c88",
+      "original_Italian_effective": "0x80131930",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 776,
+      "kind": "absolute",
+      "source_symbol": "gExeTick",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80116a88",
+      "original_Italian_effective": "0x80117660",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 804,
+      "kind": "absolute",
+      "source_symbol": "gObjPlayer",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80116b9c",
+      "original_Italian_effective": "0x80117774",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 840,
+      "kind": "jump",
+      "source_symbol": "sub_80017698",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80017698",
+      "original_Italian_effective": "0x80017f10",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 860,
+      "kind": "jump",
+      "source_symbol": "SysStopSong",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x8006be10",
+      "original_Italian_effective": "0x8006c770",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 880,
+      "kind": "jump",
+      "source_symbol": "SysPlaySong",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x8006bc98",
+      "original_Italian_effective": "0x8006c5f8",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 888,
+      "kind": "internal_jump",
+      "target_offset": 996
+     },
+     {
+      "offset": 988,
+      "kind": "jump",
+      "source_symbol": "sub_80015364",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80015364",
+      "original_Italian_effective": "0x80015bdc",
+      "indexed_component_not_an_effective_access": false
+     }
+    ],
+    "semantic_variants": [
+     {
+      "offset": 212,
+      "role": "assertion source line",
+      "US_value": 2361,
+      "Italian_value": 2354,
+      "actual_US_named_callee": "EGSDebugAssert"
+     }
+    ],
+    "current_US_complete_object_sha256": "b98769cdf745e4dfe6bdaf8a5f58eb983429d3168d283dcf3eb4d6c6897461fd",
+    "current_US_complete_ELF_sha256": "04261a6be4553de98640b2f2694e4955dc30e220bc917314317edb4c2a3a52ff",
+    "source_path": "src/main/pickup.c",
+    "current_source_body_sha256": "99fec92f311b9eeb29cb954da9de4efed4dd5c8376a5f6e3133f8117f5a369fc",
+    "selected_for_complete_C_link": true,
+    "first_linked_artifact_sha256": "ab5342109d889b510edbfa9a649bd1ffa85906a643d2c06b04f6ba2259d99bd3",
+    "second_linked_artifact_sha256": "ab5342109d889b510edbfa9a649bd1ffa85906a643d2c06b04f6ba2259d99bd3",
+    "round": "round36",
+    "full_function_sha256": "22bd44061225504ccac495dad136bb0906e7227d9f8576ecca11452d372220da",
+    "original_executable_scope_authenticated": true,
+    "complete_source_bytes_independently_verified": true,
+    "proof_kind": "Italian_only_independent_original_role_named_object_bindings_minimum_views_two_complete_canonical_C_links",
+    "common_original_role_evidence": "manifest.common_evidence",
+    "historical_original_evidence_pin": "b290352dd81595ba976d644a9638a10b08f33b41",
+    "canonical_source_pin": "cf0d2334961383366e86c5678bbcf7b4fea12467",
+    "unique_Data_bytes_added": 0,
+    "limits": [
+     "Published shared C and compiler profiles only; assertion differences use published Italian macros.",
+     "Minimum access/address views are not original allocations or Data credit.",
+     "Controller final record four trailing bytes and filename alignment remain unclaimed.",
+     "Original initializer/dispatch/countdown contexts receive no C, SDK-provider or runtime credit.",
+     "No new unique reconstructed C; other regions retain their previous credit."
+    ],
+    "published_us_pin": "cf0d2334961383366e86c5678bbcf7b4fea12467"
+   }
+  },
+  {
+   "name": "EGSDisplayPacketAreaMalloc",
+   "proof": {
+    "name": "EGSDisplayPacketAreaMalloc",
+    "address": "0x800cb828",
+    "us_address": "0x800CB118",
+    "size": 228,
+    "target_sha256": "f3c1b55fe071e0bac670a1feeca281224009ba6804ef822d72b071130c9076a6",
+    "normalized_original_sha256": "0e9005e6678dd637b0d41bd7407ae4d119a302cfcebf0bd0befec2e3beef69ee",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      60,
+      64,
+      68,
+      72,
+      80,
+      84,
+      88,
+      96,
+      100,
+      104,
+      108,
+      116,
+      120,
+      124,
+      128,
+      132,
+      136,
+      140,
+      144,
+      148,
+      152,
+      156,
+      160,
+      164,
+      168,
+      172,
+      180,
+      184,
+      188,
+      192,
+      200,
+      204,
+      208,
+      212,
+      216,
+      220
+     ],
+     "delay_slot_offsets": [
+      24,
+      56,
+      76,
+      92,
+      112,
+      176,
+      196,
+      224
+     ],
+     "return_offsets": [
+      220
+     ],
+     "checked_reachable_end_exclusive": 228,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "named_US_object_bindings": [
+     {
+      "offset": 20,
+      "kind": "jump",
+      "source_symbol": "DrawSync",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x800e5000",
+      "original_Italian_effective": "0x800e5c90",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 40,
+      "kind": "gp",
+      "source_symbol": "gPacketAreaSize",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x801164a4",
+      "original_Italian_effective": "0x80117064",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 68,
+      "kind": "absolute",
+      "source_symbol": "SfEgsdispSourceFile",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x800138a4",
+      "original_Italian_effective": "0x80014124",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 72,
+      "kind": "jump",
+      "source_symbol": "EGSDebugAssert",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x800ddc34",
+      "original_Italian_effective": "0x800de754",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 80,
+      "kind": "gp",
+      "source_symbol": "gPacketAreaMallocSize",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x801164ac",
+      "original_Italian_effective": "0x8011706c",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 104,
+      "kind": "absolute",
+      "source_symbol": "SfEgsdispSourceFile",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x800138a4",
+      "original_Italian_effective": "0x80014124",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 108,
+      "kind": "jump",
+      "source_symbol": "EGSDebugAssert",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x800ddc34",
+      "original_Italian_effective": "0x800de754",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 116,
+      "kind": "gp",
+      "source_symbol": "gPacketAreaSize",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x801164a4",
+      "original_Italian_effective": "0x80117064",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 120,
+      "kind": "gp",
+      "source_symbol": "gOutPacket",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x801168b8",
+      "original_Italian_effective": "0x80117490",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 124,
+      "kind": "gp",
+      "source_symbol": "gPacketAreaSafeSize",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x801164a8",
+      "original_Italian_effective": "0x80117068",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 132,
+      "kind": "gp",
+      "source_symbol": "gPacketAreaMallocSize",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x801164ac",
+      "original_Italian_effective": "0x8011706c",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 152,
+      "kind": "gp",
+      "source_symbol": "gPacketAreaSafeSize",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x801164a8",
+      "original_Italian_effective": "0x80117068",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 160,
+      "kind": "gp",
+      "source_symbol": "gPacketAreaSize",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x801164a4",
+      "original_Italian_effective": "0x80117064",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 168,
+      "kind": "absolute",
+      "source_symbol": "sf_packet_area_end",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x801168bc",
+      "original_Italian_effective": "0x80117494",
+      "indexed_component_not_an_effective_access": false
+     }
+    ],
+    "semantic_variants": [
+     {
+      "offset": 76,
+      "role": "assertion source line",
+      "US_value": 2107,
+      "Italian_value": 2117,
+      "actual_US_named_callee": "EGSDebugAssert"
+     },
+     {
+      "offset": 112,
+      "role": "assertion source line",
+      "US_value": 2108,
+      "Italian_value": 2118,
+      "actual_US_named_callee": "EGSDebugAssert"
+     }
+    ],
+    "current_US_complete_object_sha256": "d39af64cc78d44c845904f2d83ca654dcd1bc3ad2272fbad6c24c0217e293a1a",
+    "current_US_complete_ELF_sha256": "93c472ddc637f1bc7298cc97562c77df8c0cb45225284360baa138ff5f1c672b",
+    "source_path": "src/main/egsdisp.c",
+    "current_source_body_sha256": "48b3bc9f1e7cd9a4521965631efa429be204849bae2eced48564812010934833",
+    "selected_for_complete_C_link": true,
+    "first_linked_artifact_sha256": "3f55e1a033a40b3324597e4787c2d836ab3daca24b100899ea55feba962785b3",
+    "second_linked_artifact_sha256": "3f55e1a033a40b3324597e4787c2d836ab3daca24b100899ea55feba962785b3",
+    "round": "round36",
+    "full_function_sha256": "f3c1b55fe071e0bac670a1feeca281224009ba6804ef822d72b071130c9076a6",
+    "original_executable_scope_authenticated": true,
+    "complete_source_bytes_independently_verified": true,
+    "proof_kind": "Italian_only_independent_original_role_named_object_bindings_minimum_views_two_complete_canonical_C_links",
+    "common_original_role_evidence": "manifest.common_evidence",
+    "historical_original_evidence_pin": "b290352dd81595ba976d644a9638a10b08f33b41",
+    "canonical_source_pin": "cf0d2334961383366e86c5678bbcf7b4fea12467",
+    "unique_Data_bytes_added": 0,
+    "limits": [
+     "Published shared C and compiler profiles only; assertion differences use published Italian macros.",
+     "Minimum access/address views are not original allocations or Data credit.",
+     "Controller final record four trailing bytes and filename alignment remain unclaimed.",
+     "Original initializer/dispatch/countdown contexts receive no C, SDK-provider or runtime credit.",
+     "No new unique reconstructed C; other regions retain their previous credit."
+    ],
+    "published_us_pin": "cf0d2334961383366e86c5678bbcf7b4fea12467"
+   }
+  },
+  {
+   "name": "EGSDeviceControllerGetStatus",
+   "proof": {
+    "name": "EGSDeviceControllerGetStatus",
+    "address": "0x800d8d98",
+    "us_address": "0x800D8548",
+    "size": 96,
+    "target_sha256": "1e11c71a41d702f6a8f1dc38377aaa276b8bc57a03fa8e60743b91ab28227351",
+    "normalized_original_sha256": "729eea378c9172d96d42cdd61834fe893c1f689ffff39f166c1f61863ac46ad1",
+    "original_graph": {
+     "reachable_instruction_offsets": [
+      0,
+      4,
+      8,
+      16,
+      20,
+      24,
+      28,
+      32,
+      40,
+      48,
+      52,
+      56,
+      60,
+      64,
+      68,
+      72,
+      76,
+      80,
+      84,
+      88
+     ],
+     "delay_slot_offsets": [
+      12,
+      36,
+      44,
+      92
+     ],
+     "return_offsets": [
+      88
+     ],
+     "checked_reachable_end_exclusive": 96,
+     "unknown_transfers": [],
+     "external_tail_transfers": [],
+     "original_reachable_paths_closed": true,
+     "unknown_interior_offsets": [],
+     "trailing_context_bytes_not_assigned_to_code": 0
+    },
+    "named_US_object_bindings": [
+     {
+      "offset": 28,
+      "kind": "absolute",
+      "source_symbol": "SfEgsdevSourceFile",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x800138dc",
+      "original_Italian_effective": "0x8001413c",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 32,
+      "kind": "jump",
+      "source_symbol": "EGSDebugAssert",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x800ddc34",
+      "original_Italian_effective": "0x800de754",
+      "indexed_component_not_an_effective_access": false
+     },
+     {
+      "offset": 40,
+      "kind": "internal_jump",
+      "target_offset": 80
+     },
+     {
+      "offset": 68,
+      "kind": "indexed_absolute",
+      "source_symbol": "gControllerInfo",
+      "actual_source_object_addend": 0,
+      "original_US_effective": "0x80122478",
+      "original_Italian_effective": "0x8012316c",
+      "indexed_component_not_an_effective_access": true
+     }
+    ],
+    "semantic_variants": [
+     {
+      "offset": 36,
+      "role": "assertion source line",
+      "US_value": 718,
+      "Italian_value": 780,
+      "actual_US_named_callee": "EGSDebugAssert"
+     }
+    ],
+    "current_US_complete_object_sha256": "9f06e327b5ae237fced528f521f1d8129de1340e0c70cb3cf8b3593a81f78148",
+    "current_US_complete_ELF_sha256": "4adb145bde69ce5e921f3f3091fbf311038a7f6e1fa0bc8e6f6c635fbfb533b4",
+    "source_path": "src/main/egsdev.c",
+    "current_source_body_sha256": "8b03603d7f16a3b18b52ae2ca5a273ee76dfe8742f2f71c20e8274d7da7d3c7b",
+    "selected_for_complete_C_link": true,
+    "first_linked_artifact_sha256": "69a04e1c80b5fb3dac3728400758b045c63bab71ebb90b0e84cdd64805445967",
+    "second_linked_artifact_sha256": "69a04e1c80b5fb3dac3728400758b045c63bab71ebb90b0e84cdd64805445967",
+    "round": "round36",
+    "full_function_sha256": "1e11c71a41d702f6a8f1dc38377aaa276b8bc57a03fa8e60743b91ab28227351",
+    "original_executable_scope_authenticated": true,
+    "complete_source_bytes_independently_verified": true,
+    "proof_kind": "Italian_only_independent_original_role_named_object_bindings_minimum_views_two_complete_canonical_C_links",
+    "common_original_role_evidence": "manifest.common_evidence",
+    "historical_original_evidence_pin": "b290352dd81595ba976d644a9638a10b08f33b41",
+    "canonical_source_pin": "cf0d2334961383366e86c5678bbcf7b4fea12467",
+    "unique_Data_bytes_added": 0,
+    "limits": [
+     "Published shared C and compiler profiles only; assertion differences use published Italian macros.",
+     "Minimum access/address views are not original allocations or Data credit.",
+     "Controller final record four trailing bytes and filename alignment remain unclaimed.",
+     "Original initializer/dispatch/countdown contexts receive no C, SDK-provider or runtime credit.",
+     "No new unique reconstructed C; other regions retain their previous credit."
+    ],
+    "published_us_pin": "cf0d2334961383366e86c5678bbcf7b4fea12467"
+   }
+  }
+ ]
+}
