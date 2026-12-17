@@ -465,6 +465,45 @@ the incomplete extern fixes its declared window bound, but not the
 before-start pointer formed by its postdecrement condition. Other established
 regional variants and unresolved bindings retain their previous exclusions.
 
+Round39 uses published `8838f83fdc31ce1292e7087e1d2e83f247088e87` and
+independently qualifies `TGTObjDispatch`2608 and `ObjectBombDeath`120:
+**2,728 regional verification bytes and zero unique C or Data**.
+Both unchanged authored bodies pass paired complete uncached links.
+
+The target dispatcher has a complete original bracket between retained
+`ObjectUprightFrameMatrix` and `ObjectAimModeGetHighest`, including the
+closed but still uncredited 48-byte aim-reset context. All 41 MAIN table
+entries and all 71 INIT target-initializer entries are checked against actual
+native object relocations. Separate graph checks resolve every destination
+and preserve the default analyzers' unknown indirect-transfer records.
+MAIN owns only 164 table bytes; its four compiler alignment bytes remain
+unowned, regardless of the following retail item.
+
+The three new target code-entry views are scoped to physical PARK2 or INIT,
+not every bank at those addresses. The authenticated INIT `ENTEROverlay`
+names the actual PARK2 filename-table entry, suffix, destination and buffered
+load into the retained loader. The full physical files, two closed PARK2
+128/260-byte originals, the INIT 568-byte original with its resolved table,
+current exact native US source suppliers and independently retained MAIN
+callees establish the named dispatch roles. None of those provider contexts
+receives new C, Data, allocation, all-bank or residency credit.
+
+The bomb-death word and byte have independent complete death-camera and
+mission-report readers, with named US object operands and retained original
+boundaries. The mission callee is an opaque code-entry view only: its closed
+Italian 464-byte body lies between retained restart/objective routines and
+preserves eight ordered named call roles, but its localized message-pointer
+handling is not the US 456-byte source. The camera, report, mission variant
+and aim-reset contexts remain uncredited. No blanket address or GP shift
+establishes any of the six new minimum views.
+
+Normal native regeneration and verification, the full Italian build, all six
+unaffected regional build/report/provenance checks, all 1,514 prior complete
+Italian artifacts and supported overlays, fixed denominators, and paired
+final deterministic report passes remain required before publication.
+The text-decrement, joystick +92, countdown-geometry and aim-reset binding
+holds retain their previous exclusions.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
