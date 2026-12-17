@@ -504,6 +504,45 @@ final deterministic report passes remain required before publication.
 The text-decrement, joystick +92, countdown-geometry and aim-reset binding
 holds retain their previous exclusions.
 
+Round40 uses published `d3cb89c153e0a8274b0194feafb5604b064d938b` and
+independently qualifies `SPECIALObjDispatch`2060 and
+`NPCCopKilledWashington`620: **2,680 regional verification bytes and zero
+unique C or Data**. Both unchanged authored bodies pass paired complete
+uncached links with exactly two new minimum four-byte word views.
+
+The special dispatcher lies between retained callback and shock-sound
+entries. All 44 original table entries, owning 176 bytes, agree with actual
+native object relocations. Its unsigned message-minus-two guard has no
+bypass into the indexed transfer, and a separate graph check resolves all
+table destinations while retaining the default unknown-transfer evidence.
+The checkpoint-pointer view has two independent named reads in the
+separately bracketed Italian 344-byte objective-completion original. Eight
+ordered named calls establish that original's role, not C equivalence: its
+localized pointer-output path differs from the US 340-byte stack-buffer path.
+
+The Washington NPC original has retained outer boundaries and a complete
+148-byte predecessor context. Its counter agrees with the actual named
+zero store in the complete original 236-byte INIT reset routine reached by
+authenticated `ENTEROverlay` call +1896. The current native US supplier,
+physical INIT file, five retained MAIN callees and one independently
+bracketed original-only 16-byte callback setter establish that reset role.
+The objective variant, NPC predecessor, callback setter, ENTER and INIT reset
+receive no new C or Data credit. Neither minimum view establishes an
+allocation, overlay residency or all-bank equivalence.
+
+Round1's 118 historical inline proofs move unchanged into the existing
+fingerprinted `round1-000.json` manifest format. Expanding those references
+reproduces the complete prior ledger semantics exactly, including the
+original source pin, evidence, counts and history. This storage-only split
+adds no credit and keeps the existing one-MiB file guard unchanged.
+
+Normal native regeneration and verification, the full Italian build, all six
+unaffected regional build/report/provenance checks, all 1,516 prior complete
+Italian artifacts and supported overlays, fixed denominators, and paired
+final deterministic report passes remain required before publication.
+All previous text-decrement, joystick +92, countdown-geometry and aim-reset
+binding holds retain their exclusions.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
