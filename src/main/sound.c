@@ -192,7 +192,7 @@ retry:
     }
     count = sfSisCount(hog);
     if (count >= 10) {
-        sfSisAssert(1, 0, D_80012174, 449);
+        sfSisAssert(1, 0, D_80012174, SF_SYS_INIT_SOUND_LINE);
     }
     for (i = 0; i < count; i++) {
         sfSisBlock(hog, i, &vb);

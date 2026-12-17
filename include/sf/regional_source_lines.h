@@ -85,4 +85,12 @@
 #define SF_SAVE_RESTORE_CONTINUE_LINE_B 514
 #define SF_SAVE_RESTORE_CONTINUE_LINE_C 547
 #endif
+
+/* SysInitSound's sound-hog block-count assert (sound.c 449->454). The rest of the
+ * Italian routine is identical to US 1.0. */
+#if defined(SF_VERSION_PAL_I)
+#define SF_SYS_INIT_SOUND_LINE 454
+#else
+#define SF_SYS_INIT_SOUND_LINE 449
+#endif
 #endif
