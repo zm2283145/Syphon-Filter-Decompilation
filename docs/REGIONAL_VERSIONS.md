@@ -583,6 +583,40 @@ final deterministic report passes remain required before publication.
 All previous text-decrement, joystick +92, countdown-geometry and aim-reset
 binding holds retain their exclusions.
 
+Round42 uses published `c0728810842053e2ecfb2c1d62ad5f702c6ed362` and
+independently qualifies `SysSoundSetStereoFlag`44,
+`SysSoundGetStereoFlag`12, `SaveGetMemoryCardBlock`48,
+`SaveGetHighestLevel`84 and `SaveIsPlayerVirginal`16:
+**204 regional verification bytes and zero unique C or Data**.
+Each unchanged ordinary complete C body passes paired uncached links against
+its full unmodified Italian original, with every named object operand checked.
+
+The complete original-only memory-card writer744 calls the stereo getter;
+the separately closed original-only loaded560 routine calls the setter.
+Their ordered named calls and unchanged original operand regions establish
+these roles without claiming complete source equivalence. Both are genuine
+regional variants of US692 and US512, respectively. Their shared additional
+opaque helper remains uncredited. The preceding/following original entries
+and retained sound/save anchors establish the accessor boundaries; the actual
+named call in the prior authenticated physical INIT240 context identifies
+the virgin-save predicate, which ends at retained `ShadowInit`.
+
+Two new minimum views cover one stereo-state byte and the 256-byte save-block
+access range. Complementary original SB/LBU accesses establish the byte view,
+including its explicit byte alignment. Independent actual named operands in
+the two save variants include the writer's four-byte store at +252 and the
+loader's read at +248; the retained `mLevelData` +4 alias agrees.
+Neither view establishes an original declaration, allocation, initialized
+Data reconstruction, bank residency or provider equivalence.
+
+Normal native regeneration and verification, the full Italian build, all six
+unaffected regional build/report/provenance checks, all 1,520 prior complete
+Italian artifacts and supported overlays, fixed denominators, and paired
+final deterministic report passes remain required before publication.
+The writer744, loaded560, opaque helper and original INIT/table contexts
+receive no new C or Data credit. All previous text-decrement, joystick +92,
+countdown-geometry and aim-reset binding holds retain their exclusions.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original

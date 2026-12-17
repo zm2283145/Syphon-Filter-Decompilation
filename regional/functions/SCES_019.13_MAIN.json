@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.13_MAIN",
  "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
- "verified_us_commit": "58bee3802e8d4c715c50bcbebc69a3830ad44dc0",
+ "verified_us_commit": "c0728810842053e2ecfb2c1d62ad5f702c6ed362",
  "functions": [
   {
    "name": "ReverbOn",
@@ -22459,6 +22459,78 @@
     "--dont-force-G0",
     "--absolute-externs=gameObjectsInfo,generatorInfo,gExeTick,gLevData,gLevelGameObjCount,gGabeSector,gNPCGeneratorCount,SfContinueData,gSaveLevelData"
    ]
+  },
+  {
+   "name": "SysSoundSetStereoFlag",
+   "address": "0x8006c14c",
+   "us_address": "0x8006B7EC",
+   "size": 44,
+   "target_sha256": "2e9b4d15ef8f1f5bc2af5f43e16cf18d6ec2a481ae955567c07c36b784f28345",
+   "source_path": "src/main/sound.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round42-000.json",
+    "sha256": "d21070fdad6103fb2f482461a1063ad6642e048d4ee11fcd71ed129e6329c0c2"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "SysSoundGetStereoFlag",
+   "address": "0x8006c178",
+   "us_address": "0x8006B818",
+   "size": 12,
+   "target_sha256": "85863df76b2a62fd6fe7e105a6002c0a6620baf7f5926bc8242eb3c451aaf957",
+   "source_path": "src/main/sound.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round42-000.json",
+    "sha256": "99704ff6d81a234a2f48a80ef71968d1bfa9af8b67ecb93478a40059c7ef3108"
+   },
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ]
+  },
+  {
+   "name": "SaveGetMemoryCardBlock",
+   "address": "0x80093914",
+   "us_address": "0x800932AC",
+   "size": 48,
+   "target_sha256": "b9662fa99cea3fb5f44af4fd2627a061bc688eabec1f39d591911d76a84f8a9a",
+   "source_path": "src/main/save.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round42-000.json",
+    "sha256": "d8977814fec586a9ba9bd248be0ce80b32c768cbd93975551958316604584050"
+   },
+   "compiler": "gcc-2.7.2-psx"
+  },
+  {
+   "name": "SaveGetHighestLevel",
+   "address": "0x80093b74",
+   "us_address": "0x800934DC",
+   "size": 84,
+   "target_sha256": "a71b4325a314d33b7035ae701a6d3f5ed629886f63c1630d17a8af774c5285dd",
+   "source_path": "src/main/save.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round42-000.json",
+    "sha256": "2992e6d074503fc1ec3a082550a4ce3206359464742120be8cfb1aa2f014ed8e"
+   },
+   "compiler": "gcc-2.7.2-psx"
+  },
+  {
+   "name": "SaveIsPlayerVirginal",
+   "address": "0x80093bc8",
+   "us_address": "0x80093530",
+   "size": 16,
+   "target_sha256": "ffda2614e6d282111f93679bc172bc220848fb92ee53bc8fefda26a725121a0b",
+   "source_path": "src/main/save.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round42-000.json",
+    "sha256": "27867b892fe2aba5c09f8c22d71aa557942b0615a23c4f1ae19e151d198b4066"
+   }
   }
  ],
  "external_functions": [
@@ -29733,10 +29805,25 @@
    "size": 4,
    "inferred_type": "Authored minimum 4B save access view, not an original allocation",
    "identity_evidence": "Independently bounded complete Create1288 and Restore700 originals supply complementary named operands; retained queue, physical INIT240 caller/table and actual current US source suppliers authenticate roles; no Data credit."
+  },
+  {
+   "name": "SfSoundStereoFlag",
+   "address": "0x80116cbb",
+   "size": 1,
+   "access_width": 1,
+   "inferred_type": "Authored minimum byte stereo-state access view, not an original allocation",
+   "identity_evidence": "Independently caller-bound complete setter44 and getter12 have actual complementary named byte store/read; setter calls retained SetStereoMode. No Data credit."
+  },
+  {
+   "name": "SfSaveBlockView",
+   "address": "0x801224a0",
+   "size": 256,
+   "inferred_type": "Authored minimum256B memory-card access view, not an original allocation",
+   "identity_evidence": "Complete original-only writer744 and loaded560 supply independent actual named reads/writes through+252, with unchanged original operand regions and retained calls. Accessor48 returns the same pointer/count256; retained mLevelData+4 agrees. Variants remain C/Data-uncredited."
   }
  ],
- "verified_functions": 1520,
- "verified_bytes": 519916,
+ "verified_functions": 1525,
+ "verified_bytes": 520120,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -30292,6 +30379,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round41-000.json",
      "sha256": "888727e2a324f4811a36b245e87510c61a480c1e68566b3eddbd8579fff56104"
+    }
+   ]
+  },
+  {
+   "round": "round42",
+   "published_us_pin": "c0728810842053e2ecfb2c1d62ad5f702c6ed362",
+   "functions": 5,
+   "regional_verification_bytes": 204,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round42-000.json",
+     "sha256": "f9a993ab88b0e41776fa164361c2a8c5fa2a2ef314742633ec3a0343b11ba8e4"
     }
    ]
   }
