@@ -649,6 +649,32 @@ final deterministic report passes remain required before publication.
 All previous text-decrement, joystick +92, countdown-geometry and aim-reset
 binding holds retain their exclusions.
 
+Round44 uses published `495c73d31bedd96a755af44c1d5e98351a7c81dc`.
+Fourteen shared C functions add **7,848 Italian verification bytes**.
+The [counterpart proofs](../regional/proofs/SCES_019.13_MAIN/round44-000.json)
+record the original dispatch entries, decoded object relocations, complete
+control flow and full linked body fingerprints.
+
+Eight callbacks cover jump, crouch, reload, climb down, target acquisition,
+aim and target selection. The original `PlayerCASInit` references locate the
+108 action sets in each executable. The set completion pointers and sequence
+start pointers identify the callbacks independently of their code. The
+authenticated physical INIT/ENTER call at offset 1,516 identifies
+`TargetResetLevelState`. The nine functions account for 3,604 bytes.
+
+The remaining 4,244 bytes cover glass, tracer and shell updates and flat and
+world polygon rendering. The original `ssUpdateAndDisplay` references locate
+the two particle dispatch tables. The glass callback also reproduces its
+complete 16-byte read-only mask at the Italian address.
+
+Two uncached focused builds each verify all 14 new bodies and 56 retained
+functions. Six new address bindings cover only observed accesses, including
+the first localized target-message pointer. The next Italian pointer belongs
+to the armor message. Context routines, tables, literals and SDK calls earn
+no additional code or data credit. The MAIN denominator remains 818,624
+bytes. Splitting previously unmatched spans changes the provisional function
+count.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original

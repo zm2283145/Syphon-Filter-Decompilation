@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.13_MAIN",
  "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
- "verified_us_commit": "18c0d774dccc7e828ad58f8ec4313f881b69ed0a",
+ "verified_us_commit": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
  "functions": [
   {
    "name": "ReverbOn",
@@ -22595,6 +22595,246 @@
     "-G8",
     "--dont-force-G0"
    ]
+  },
+  {
+   "name": "MovementGobjJumpCAS",
+   "us_address": "0x8004B87C",
+   "address": "0x8004c1d4",
+   "size": 556,
+   "target_sha256": "7aa2de62378086efeefd48ff4bdaba963d3521050686d44777e0521d33d69b7b",
+   "source_path": "src/main/movement.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round44-000.json",
+    "sha256": "b0330d4468d0f8c3510668efe73b6147d8c775b7836906ab42af0350c87b362b"
+   }
+  },
+  {
+   "name": "MovementGobjCrouchCAS",
+   "us_address": "0x8004BAA8",
+   "address": "0x8004c400",
+   "size": 256,
+   "target_sha256": "4634a22f36d0c92dc29a4fc4f03ce2121804b4a01795dd46d1020fca5fdcc34b",
+   "source_path": "src/main/movement.c",
+   "compiler": "gcc-2.7.2-psx",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round44-000.json",
+    "sha256": "4a74d9bada34e85d76a752a0ba21e8aa1c87cf4160b6b8eafed6c62893b571e9"
+   }
+  },
+  {
+   "name": "PlayerReloadCAS",
+   "us_address": "0x80027AB8",
+   "address": "0x8002833c",
+   "size": 404,
+   "target_sha256": "1163faa9041f368805c031f08f10b6f9086ec071ef8eacfd9f368a24ecd67aa1",
+   "source_path": "src/main/player.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo,gSniperMode,gPlayerOffset"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round44-000.json",
+    "sha256": "f4ce83b0db1b67679ad44fc34a0fe9d9f2bbb7f7390ba9253cadd9bb68f40916"
+   }
+  },
+  {
+   "name": "TargetAcquireNoneCAS",
+   "us_address": "0x80032BA8",
+   "address": "0x8003342c",
+   "size": 124,
+   "target_sha256": "96eaa654ba31f46a91c94d9954f394dad09038a38f0a79e4d07e35bc19d1a3a3",
+   "source_path": "src/main/target.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round44-000.json",
+    "sha256": "2b74dfe8706f244ced4f812294ad716e39a3411d673b65a11089feddb919b984"
+   }
+  },
+  {
+   "name": "PlayerClimbDownCAS",
+   "us_address": "0x80024E84",
+   "address": "0x80025708",
+   "size": 272,
+   "target_sha256": "d324f3e29583d13809d4c0efed06eafc50b1544e65d9711a1440da14c5fc7838",
+   "source_path": "src/main/player.c",
+   "compiler": "gcc-2.7.2-psx",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round44-000.json",
+    "sha256": "3d6293ffc6cc46f7ea3da0413787eab2d05d5174fb26a2f13ec8815459d59c45"
+   }
+  },
+  {
+   "name": "TargetAimCAS",
+   "us_address": "0x80032C24",
+   "address": "0x800334a8",
+   "size": 1132,
+   "target_sha256": "014f6407537ff0430b768fd589d0e352c22a3c83bb455324fde87c63741d20b7",
+   "source_path": "src/main/target.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo,gPlayerFlashlight,SfByte_80116B7C,gCASJoystickGobjID"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round44-000.json",
+    "sha256": "41ad07b19ba115b6795343fae387cd5dade1fdb8bbddc8568cc04580ae35f905"
+   }
+  },
+  {
+   "name": "TargetAcquireCAS",
+   "us_address": "0x80032A1C",
+   "address": "0x800332a0",
+   "size": 396,
+   "target_sha256": "ea1622cd5e5c74c8bd6b05714f3c40db0008637fe22b3487e8dae0439f7bb764",
+   "source_path": "src/main/target.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo,SfByte_80116B7C,gSniperMode,D_80116314"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round44-000.json",
+    "sha256": "ab3d84104a33af4638be6996dd2459bb2a56309fc1d418913297d950262f3a3e"
+   }
+  },
+  {
+   "name": "TargetSetCAS",
+   "us_address": "0x80033090",
+   "address": "0x80033914",
+   "size": 380,
+   "target_sha256": "54bf478bcb082fe0c1a1af9aeec0c155c43c434e858eff511d3eaf4edeaa0031",
+   "source_path": "src/main/target.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round44-000.json",
+    "sha256": "35fafb4170bf48505bf955476584566d439ae7cf3f2c7432dab9c71dec4192ba"
+   }
+  },
+  {
+   "name": "TargetResetLevelState",
+   "us_address": "0x80032730",
+   "address": "0x80032fb4",
+   "size": 84,
+   "target_sha256": "cbcf7c503febffca1e5f9c02513b7a0bf281e14f84111115a27916f9e17181f4",
+   "source_path": "src/main/target.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=SfTargetCasSlots,gLevData,SfWord_801169BC"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round44-000.json",
+    "sha256": "4bc702fea89a14fcadf46ef9261789c014ddfbea27cd456e2b135865730a7503"
+   }
+  },
+  {
+   "name": "ParticleUpdateGlass",
+   "us_address": "0x800546F0",
+   "address": "0x80055048",
+   "size": 748,
+   "target_sha256": "ce819bb862e0d16de8e8a32c00750af306d982939909d3dc71e91bea1e9f708d",
+   "source_path": "src/main/particle.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "--dont-force-G0"
+   ],
+   "rodata": {
+    "address": "0x80011fb8",
+    "size": 16,
+    "target_sha256": "863fa2451a24254d0f2d616003e36c9fe51eab3dafceed2e17e30c80a51a7067"
+   },
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round44-000.json",
+    "sha256": "45b54f6c6fad359d234d5b2e3a8ed350aad681b4c1e662bbaa8b4f3053f982e8"
+   }
+  },
+  {
+   "name": "ParticleUpdateTracer",
+   "us_address": "0x800558C0",
+   "address": "0x80056218",
+   "size": 524,
+   "target_sha256": "50ee20b6262b8f925a54c98d45981ae7c814ca101a0bc691b6d8c6ee32028131",
+   "source_path": "src/main/particle.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round44-000.json",
+    "sha256": "5470f5cf7cc38c5a97f9968e3c1af03344cf6cd01f483908f78f4e0c8855a815"
+   }
+  },
+  {
+   "name": "ParticleUpdateShell",
+   "us_address": "0x80055ACC",
+   "address": "0x80056424",
+   "size": 584,
+   "target_sha256": "9f1195ccfee418e83380376be6fa8b6872cdb440f8abd56b4fdc975f371fb79e",
+   "source_path": "src/main/particle.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=SfParticlePool"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round44-000.json",
+    "sha256": "cb890a62269734438bd6c624d21f7b1992777a5243a799d6114f848166c670d5"
+   }
+  },
+  {
+   "name": "ParticleDisplayPolyFlat",
+   "us_address": "0x8005554C",
+   "address": "0x80055ea4",
+   "size": 884,
+   "target_sha256": "27590e98f7968f37cb14f309ed7c3086bb948d1081f09d2e13741e1a53ef262d",
+   "source_path": "src/main/particle.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round44-000.json",
+    "sha256": "e3b145ba4ec7ce43b765fe286916d1bb1674ea1d7e0468c785177e85a836c4b3"
+   }
+  },
+  {
+   "name": "ParticleDisplayPolyWorld",
+   "us_address": "0x800549DC",
+   "address": "0x80055334",
+   "size": 1504,
+   "target_sha256": "6617fb82f625ecb9a99a889c22bdcc0fe56203a6b35db4fc3b5a40c79985b9ca",
+   "source_path": "src/main/particle.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round44-000.json",
+    "sha256": "875a4e5be42d264080cf67f7e6016d0d4e5ffb40095dbb56c771b4e7f2f0ba68"
+   }
   }
  ],
  "external_functions": [
@@ -29884,10 +30124,52 @@
    "size": 256,
    "inferred_type": "Authored minimum256B memory-card access view, not an original allocation",
    "identity_evidence": "Complete original-only writer744 and loaded560 supply independent actual named reads/writes through+252, with unchanged original operand regions and retained calls. Accessor48 returns the same pointer/count256; retained mLevelData+4 agrees. Variants remain C/Data-uncredited."
+  },
+  {
+   "name": "SfTargetCasSlots",
+   "address": "0x8012d528",
+   "size": 64,
+   "access_width": 4,
+   "identity_evidence": "Minimum 8 x 8 target-slot access view. TargetResetLevelState clears the eight ID halfwords in reverse. TargetSetCAS scans them forward, writes IDs and reads/writes ticks at +4. No allocation or data credit."
+  },
+  {
+   "name": "SfHalf_80115EAA",
+   "address": "0x80116b60",
+   "size": 2,
+   "access_width": 2,
+   "identity_evidence": "TargetResetLevelState resets this halfword to -1. TargetAcquireCAS reads it at +144/+188/+208 and writes the TextStatusMessage return at +268. No allocation or data credit."
+  },
+  {
+   "name": "SfByte_80115EAD",
+   "address": "0x80116b63",
+   "size": 1,
+   "access_width": 1,
+   "identity_evidence": "TargetAcquireCAS GP-relative byte read+72, clear+108 and set+308 between retained pending and demo-index views, independently checked against both originals. No allocation or data credit."
+  },
+  {
+   "name": "D_80116314",
+   "address": "0x80116ef0",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Minimum first pointer only. TargetAcquireCAS +252/+256 loads the localized unavailable-target message for TextStatusMessage. The next Italian pointer is gBodyArmorHitMsg, unlike US. No second word is imported. No allocation or data credit."
+  },
+  {
+   "name": "SfParticleShift",
+   "address": "0x801172b4",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "ParticleDisplayPolyFlat stores the getShift result at +192, then reloads that word six times to scale sine/cosine results. Adjacent to retained SfFireLightFader. Minimum access only. No allocation or data credit."
+  },
+  {
+   "name": "SfWord_801166F4",
+   "address": "0x801172e4",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "ParticleUpdateShell stores the landed pointer at +500. Independent original ParticleUpdate clears this word at +32 and reads it at +1404 before SysPlaySong. Minimum access only. No allocation or data credit."
   }
  ],
- "verified_functions": 1528,
- "verified_bytes": 522304,
+ "verified_functions": 1542,
+ "verified_bytes": 530152,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -30469,6 +30751,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round43-000.json",
      "sha256": "636d31c433b8ed39a3a4a580915ccf4756e055135ba06f81cdc394d4c2860f07"
+    }
+   ]
+  },
+  {
+   "round": "round44",
+   "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+   "functions": 14,
+   "regional_verification_bytes": 7848,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round44-000.json",
+     "sha256": "c344c567032e1a09c9c822d090c9f6a86fd29de638ceff2b0296980415d6e464"
     }
    ]
   }
