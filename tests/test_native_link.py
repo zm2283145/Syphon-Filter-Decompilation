@@ -901,6 +901,92 @@ def test_midi_bias_requires_register_index_and_correct_dispatch_case():
     assert not joint.midi_index(text, 0xb54, -16)
 
 
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_model_sorters_relocate_both_matrices_the_packet_pointer_and_the_sort_word(tmp_path):
+    def assembly(name, address, size, path):
+        u = unit(name, address)
+        u.row.update(size=size, asm_source='src/asm/' + path)
+        return u
+
+    hmd = assembly('EGSDisplaySortHMD', 0x800d1be0, 1416, 'egs_display_sort_hmd.s')
+    small = assembly('EGSDisplaySortSmallHMD', 0x800d2424, 1068, 'egs_display_sort_small_hmd.s')
+    gmd = assembly('EGSDisplaySortGMD', 0x800cf0e4, 1224, 'egs_display_sort_gmd.s')
+    emergency = assembly('EGSEmergencyBreak', 0x800c77dc, 24, 'egs_emergency_break.s')
+    joint.symbolic_assembly([hmd, small, gmd, emergency], tmp_path)
+
+    def refs(u):
+        return joint.inspect(u, tmp_path / (u.name + '.o'))
+
+    packet = {('GsOUT_PACKET_P', 5, 0), ('GsOUT_PACKET_P', 6, 0)}
+    shared = packet | {(name, kind, 0) for name in ('GsLIGHTWSMATRIX', 'GsWSMATRIX', 'D_8011652C',
+                                                   'D_80116530', 'D_8011651C') for kind in (5, 6)}
+    shared |= {('D_8011644C', 5, 0), ('D_8011644C', 6, 2)}
+    assert refs(hmd) == shared | {('EGSDisplaySetupGTE_SP', 4, 0), ('gSortInfo', 5, 0), ('gSortInfo', 6, 0)}
+    assert refs(small) == shared | {('iegsSetupGTE_800D2168', 4, 0)}
+    assert refs(gmd) == packet | {(name, kind, 0) for name in ('D_801164A0', 'D_80116518', 'D_8011649C')
+                                  for kind in (5, 6)}
+    assert refs(emergency) == {('gEmergencyRA', 5, 0), ('gEmergencyRA', 6, 0)}
+    source = (matching.ROOT / hmd.row['asm_source']).read_text()
+    for low in ('12364($t9)', '25678($t0)', '-14176($at)', '-9320'):
+        with pytest.raises(ValueError, match='model sort operand'):
+            joint.model_sort_refs(hmd.name, source.replace(low, '0'))
+
+
+def test_sector_quip_and_display_flags_require_the_consuming_instructions():
+    for name, start, site, words in [
+            ('ActivateSector', 0x90, 0x9c, (0x8e020010, 0x02c02021, 0x8c430020, 0x3c058000,
+                                           0x00651825, 0x08000093, 0xac430020)),
+            ('NPCPlayNextQuipXA', 0x84, 0x88, (0x8c820020, 0x3c038000, 0x00431025, 0xac820020)),
+            ('EGSDisplaySort', 0x36c, 0x37c, (0x3044ffff, 0x8e03001c, 0x240200ff, 0x14620003,
+                                             0x3c028000, 0x080000e3, 0x00821025, 0x00801021,
+                                             0x3c010000, 0x00260821, 0xac22000c))]:
+        text = bytearray(start) + struct.pack(f'<{len(words)}I', *words)
+        assert joint.state_sentinel(name, text, site)
+        text[-4] ^= 4
+        assert not joint.state_sentinel(name, text, site)
+
+
+def test_continue_draw_segment_bit_requires_the_masked_packet_walk():
+    u = unit('ContinueDraw', 0x800e7d98)
+    u.row.update(library='LIBGPU.LIB', module='BREAK', size=380)
+    body = bytearray(380)
+    struct.pack_into('<I', body, 0x1c, 0x3c0500ff)
+    struct.pack_into('<I', body, 0x28, 0x34a5ffff)
+    struct.pack_into('<26I', body, 0x48, 0x8d020000, 0x3c038000, 0x00451024, 0x00431025, 0x8c420000, 0,
+                     0x00451024, 0x10450012, 0x01002021, 0x3c0300ff, 0x3463ffff, 0x3c058000, 0x00c03821,
+                     0x8c820000, 0x00803021, 0x00431024, 0x00452025, 0x8c820000, 0, 0x00431024, 0x00451025,
+                     0x8c420000, 0, 0x00431024, 0x1443fff3, 0)
+    for site in (0x4c, 0x74):
+        assert joint.draw_packet_segment(u, body, site)
+        for offset in (0x28, 0x50, 0x88, 0xa8):
+            body[offset] ^= 1
+            assert not joint.draw_packet_segment(u, body, site)
+            body[offset] ^= 1
+    u.row['module'] = 'OTHER'
+    assert not joint.draw_packet_segment(u, body, 0x4c)
+
+
+def test_continue_draw_common_needs_the_header_and_both_command_words():
+    raw = bytearray(624)
+    refs = [(0x80131018, site, site + 4, 0) for site in (0x104, 0x1b0, 0x1dc, 0x21c)]
+    struct.pack_into('<3I', raw, 0x104, 0x3c048013, 0x24841018, 0x24020002)
+    struct.pack_into('<I', raw, 0x120, 0xa0820003)
+    struct.pack_into('<5I', raw, 0x128, 0x3c03e100, 0xac800008, 0x304207ff, 0x00431025, 0xac820004)
+    struct.pack_into('<4I', raw, 0x1b0, 0x3c058013, 0x24a51018, 0x3c03ff00, 0x8ca20000)
+    struct.pack_into('<I', raw, 0x1d0, 0xaca20000)
+    struct.pack_into('<4I', raw, 0x1dc, 0x3c068013, 0x24c61018, 0x3c04ff00, 0x8cc30000)
+    struct.pack_into('<I', raw, 0x1fc, 0xacc30000)
+    struct.pack_into('<3I', raw, 0x21c, 0x3c028013, 0x24421018, 0x00441024)
+    native_sdk.check_draw_packet(raw, refs)
+    with pytest.raises(ValueError, match='ContinueDraw'):
+        native_sdk.check_draw_packet(raw, refs[:-1])
+    for site in (0x120, 0x12c, 0x138, 0x1d0, 0x1fc):
+        raw[site] ^= 4
+        with pytest.raises(ValueError, match='ContinueDraw'):
+            native_sdk.check_draw_packet(raw, refs)
+        raw[site] ^= 4
+
+
 def test_camera_fields_use_only_the_existing_halfword_and_sdk_word():
     collision = unit('GameCamCollide', 0x800959ec, gCameraAnim=0x80128dc0)
     reset = unit('EGSDisplayReinitCameras', 0x800ccb40, gCameraAnim=0x80128dc0)

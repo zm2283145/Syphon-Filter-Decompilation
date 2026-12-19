@@ -1946,10 +1946,45 @@ def protected_context_refs(name, source):
     return source
 
 
+def model_sort_refs(name, source):
+    """Relocate the resident packet pointer and each renderer's reviewed address pairs."""
+    if name == 'EGSDisplaySortGMD':
+        packet = '$s3'
+        fields = [('D_801164A0', 0x801164a0, '$t0', 'lw', '$t0'),
+                  ('D_80116518', 0x80116518, '$t1', 'lw', '$t1'),
+                  ('D_8011649C', 0x8011649c, '$at', 'sw', '$t0')]
+    else:
+        packet = '$s4'
+        fields = [('D_8011652C', 0x8011652c, '$t2', 'lw', '$t2'),
+                  ('D_80116530', 0x80116530, '$t3', 'lw', '$t3'),
+                  ('D_8011644C+2', 0x8011644e, '$t0', 'lh', '$t0'),
+                  ('D_8011651C', 0x8011651c, '$t0', 'lw', '$t0'),
+                  ('GsLIGHTWSMATRIX', 0x8012db98, '$fp', 'addiu', '$fp'),
+                  ('GsWSMATRIX', 0x80130cd8, '$fp', 'addiu', '$fp')]
+        if name == 'EGSDisplaySortHMD':
+            fields.extend(('gSortInfo', 0x800d304c, reg, 'lw', reg) for reg in ('$v1', '$t9'))
+    fields.extend([('GsOUT_PACKET_P', 0x8012c8a0, packet, 'lw', packet),
+                   ('GsOUT_PACKET_P', 0x8012c8a0, '$at', 'sw', packet)])
+    for expr, addr, base, op, reg in fields:
+        hi = (addr + 0x8000) >> 16
+        lo = addr - (hi << 16)
+        operand = f'{base}, {{}}' if op == 'addiu' else f'{{}}({base})'
+        prefix = f'{op}\t{reg}, '
+        pair = f'lui\t{base}, {hi:#x}\n\t' + prefix + operand.format(lo)
+        if source.count(pair) != 1:
+            raise ValueError(f'Unexpected model sort operand: {name} {expr}')
+        source = source.replace(pair, f'lui\t{base}, %hi({expr})\n\t' + prefix + operand.format(f'%lo({expr})'))
+    return source
+
+
 def symbolic_assembly(units, folder):
     """Relocate reviewed assembly operands against their native data owners."""
     light = ('SfFlatLightOff', 'lui\t$a1, 0x800d', 'addiu\t$a1, $a1, 11220', 1)
     pairs = {
+        'EGSDisplaySortGMD': [],
+        'EGSDisplaySortHMD': [],
+        'EGSDisplaySortSmallHMD': [],
+        'EGSEmergencyBreak': [('gEmergencyRA', 'lui\t$ra, 0x800c', 'lw\t$ra, 30680($ra)', 1)],
         'EGSDeviceProtectedCall': [],
         'EGSDeviceProtectReturn': [],
         'GTEMath_VectorNormal': [('SQRT+420', 'lui\t$at, 0x8011', 'lh\t$t5, -164($at)', 1)],
@@ -1970,11 +2005,13 @@ def symbolic_assembly(units, folder):
             source = sector_counter_refs(source)
         elif u.name in ('EGSDeviceProtectedCall', 'EGSDeviceProtectReturn'):
             source = protected_context_refs(u.name, source)
+        elif u.name in ('EGSDisplaySortHMD', 'EGSDisplaySortSmallHMD', 'EGSDisplaySortGMD'):
+            source = model_sort_refs(u.name, source)
         for expr, hi, low, count in pairs[u.name]:
             if source.count(hi) != count or source.count(low) != count:
                 raise ValueError('Unexpected assembly reference layout: ' + u.name)
             source = source.replace(hi, hi.rsplit(',', 1)[0] + f', %hi({expr})')
-            suffix = '($at)' if low.endswith('($at)') else ''
+            suffix = low[low.index('('):] if '(' in low else ''
             source = source.replace(low, low.rsplit(',', 1)[0] + f', %lo({expr})' + suffix)
         u.path = folder / f'{key}.o'
         subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', u.path],
@@ -2224,6 +2261,22 @@ def spu_queue_index(content, offset):
             and struct.unpack_from('<I', content, b)[0] == second)
 
 
+def draw_packet_segment(unit, content, offset):
+    """ContinueDraw combines the KSEG0 bit with a dynamic 24-bit packet link."""
+    if (unit.name != 'ContinueDraw' or unit.row.get('library') != 'LIBGPU.LIB'
+            or unit.row.get('module') != 'BREAK' or len(content) != 380 or offset not in (0x4c, 0x74)):
+        return False
+    # Mask each packet link, OR in bit 31, and follow it. The terminal
+    # link is compared as 0x00ffffff before following another pointer.
+    return (struct.unpack_from('<I', content, 0x1c)[0] == 0x3c0500ff
+            and struct.unpack_from('<I', content, 0x28)[0] == 0x34a5ffff
+            and struct.unpack_from('<26I', content, 0x48) == (
+                0x8d020000, 0x3c038000, 0x00451024, 0x00431025, 0x8c420000, 0, 0x00451024,
+                0x10450012, 0x01002021, 0x3c0300ff, 0x3463ffff, 0x3c058000, 0x00c03821,
+                0x8c820000, 0x00803021, 0x00431024, 0x00452025, 0x8c820000, 0, 0x00431024,
+                0x00451025, 0x8c420000, 0, 0x00431024, 0x1443fff3, 0))
+
+
 def math_high_bit(name, content, offset):
     """LIBMATH uses bit 31 for double signs, shift carries and signed saturation."""
     def word(at):
@@ -2255,6 +2308,23 @@ def math_high_bit(name, content, offset):
 # Each entry pairs a reviewed high-bit producer with its consuming
 # instructions. Branches matter: a delay-slot LUI can feed a distant test.
 NUMERIC_USES = {
+    # High bits in the sector and quip state are set by a read/modify/write
+    # sequence. Neither OR introduces a reference to another object.
+    'ActivateSector': {
+        0x9c: (0x3c058000, {0x90: 0x8e020010, 0x98: 0x8c430020, 0xa0: 0x00651825,
+                            0xa4: 0x08000093, 0xa8: 0xac430020}),
+    },
+    'NPCPlayNextQuipXA': {0x88: (0x3c038000, {0x84: 0x8c820020, 0x8c: 0x00431025, 0x90: 0xac820020})},
+    # Only the special color sets the angle flag in gFLArray.
+    'EGSDisplaySort': {
+        0x37c: (0x3c028000, {0x36c: 0x3044ffff, 0x370: 0x8e03001c, 0x374: 0x240200ff, 0x378: 0x14620003,
+                             0x380: 0x080000e3, 0x384: 0x00821025, 0x388: 0x00801021, 0x394: 0xac22000c}),
+    },
+    # In the GMD renderer t9's sign selects the lighting path.
+    'EGSDisplaySortGMD': {
+        0x230: (0x3c198000, {0x224: 0x330a0010, 0x228: 0x11400088, 0x22c: 0,
+                             0x26c: 0x0721000b, 0x270: 0, 0x274: 0x489ea000, 0x278: 0x489ea800, 0x27c: 0x489eb000}),
+    },
     # Test and set the resolved bit in the bank's numSounds word.
     'SetupAllLoaded': {
         0x54: (0x3c028000, {0x50: 0x8c43000c, 0x58: 0x00621024, 0x5c: 0x1440002c, 0x64: 0x307500ff}),
@@ -2514,6 +2584,8 @@ def inspect(unit, output):
                 continue
             if (opcode == 15 and word & 0xffff == 0x8000 and unit.row.get('library') == 'LIBMATH.LIB'
                     and math_high_bit(unit.name, content, offset)):
+                continue
+            if opcode == 15 and word & 0xffff == 0x8000 and draw_packet_segment(unit, content, offset):
                 continue
             if (unit.name == 'SetDrawMove' and offset == 0x30 and word == 0x3c028000
                     and struct.unpack_from('<I', content, offset + 4)[0] == 0xad020008):

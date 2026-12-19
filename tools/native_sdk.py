@@ -64,6 +64,7 @@ PRIVATE_BSS = {
 # allocation record and the reviewed references within that member.
 LOCAL_COMMON = {
     ('LIBDS.LIB', 'DSCB'): {'GlobalCallback': (0x80131008, 12, {0, 4, 8})},
+    ('LIBGPU.LIB', 'BREAK'): {'_CntDrEnv': (0x80131018, 12, {0})},
     ('LIBGPU.LIB', 'SYS'): {'_que': (0x80135f08, 6144, {0, 4, 8, 12})},
     ('LIBSND.LIB', 'VM_F'): {'_svm_envx_ptr': (0x80135db4, 4, {0}),
                              '_svm_envx_hist': (0x8013d478, 64, {0})},
@@ -74,6 +75,21 @@ LOCAL_WORDS = {
     ('LIBGS.LIB', 'GS_104'): {'GsCLIP3near': (0x8013b8c4, 43), 'GsLIGHT_MODE': (0x8013b8c0, 43),
                               'GsCLIP3far': (0x80130ed8, 43)},
 }
+
+
+def check_draw_packet(raw, refs):
+    """Verify ContinueDraw's header and both command words in the BREAK module."""
+    sites = (0x104, 0x1b0, 0x1dc, 0x21c)
+    if (len(raw) != 624 or refs != [(0x80131018, off, off + 4, 0) for off in sites]
+            or struct.unpack_from('<3I', raw, 0x104) != (0x3c048013, 0x24841018, 0x24020002)
+            or struct.unpack_from('<I', raw, 0x120)[0] != 0xa0820003
+            or struct.unpack_from('<5I', raw, 0x128) != (0x3c03e100, 0xac800008, 0x304207ff, 0x00431025, 0xac820004)
+            or struct.unpack_from('<4I', raw, 0x1b0) != (0x3c058013, 0x24a51018, 0x3c03ff00, 0x8ca20000)
+            or struct.unpack_from('<I', raw, 0x1d0)[0] != 0xaca20000
+            or struct.unpack_from('<4I', raw, 0x1dc) != (0x3c068013, 0x24c61018, 0x3c04ff00, 0x8cc30000)
+            or struct.unpack_from('<I', raw, 0x1fc)[0] != 0xacc30000
+            or struct.unpack_from('<3I', raw, 0x21c) != (0x3c028013, 0x24421018, 0x00441024)):
+        raise ValueError('Unexpected ContinueDraw environment packet')
 
 
 def local_word(obj, raw, name, reference, expected):
@@ -426,6 +442,8 @@ def assemble_sdk(units, folder, targets):
             for name in LOCAL_COMMON.get(key, {}):
                 refs = common[name]
                 address, size, fields = LOCAL_COMMON[key][name]
+                if key == ('LIBGPU.LIB', 'BREAK') and name == '_CntDrEnv':
+                    check_draw_packet(raw, refs)
                 num, = (i for i, (n, sid, off) in obj.xdefs.items()
                         if n == name and obj.sections[sid].name == '.bss' and off is None)
                 if (obj.common_sizes[num] != size or {r[0] for r in refs} != {address}

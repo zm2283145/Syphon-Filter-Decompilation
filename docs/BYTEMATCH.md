@@ -930,16 +930,16 @@ three separate probes against the US 1.0 inputs. An independent
 comparison of the initialized sections in all 22 images also matched
 US 1.1. The table counts each provider once and excludes the probes.
 
-Compared with `495c73d3`, the link gained twenty MAIN functions and
-four overlay functions, adding 14,332 code bytes. Verified data
+Compared with `495c73d3`, the link gained twenty-eight MAIN functions and
+four overlay functions, adding 19,100 code bytes. Verified data
 providers add 2,204 initialized bytes. Every earlier provider retained
 its name, address, size and kind.
 
 | Scope | Functions | Code bytes | Initialized data bytes |
 |---|---|---|---|
-| MAIN | 2,013 | 571,216 | 82,308 |
+| MAIN | 2,021 | 575,984 | 82,308 |
 | Overlays | 261 | 63,876 | 46,216 |
-| Total | 2,274 | 635,092 | 128,524 |
+| Total | 2,282 | 639,860 | 128,524 |
 
 These counts need the private PsyQ libraries, so CI does not reproduce
 them and no CI artifact carries them.
@@ -1046,7 +1046,7 @@ minus-four displacement requires no word before the slot array.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit. The MAIN data count excludes 121,805
+give no initialized data credit. The MAIN data count excludes 121,817
 bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the
@@ -1251,6 +1251,20 @@ precede those entries and have separate packet builder calls.
 12. The linker checks the mask, branch and read-modify-write sequence
 before treating `0x80000000` as a flag rather than an address.
 
+The HMD, small HMD and GMD sorters relocate the packet pointer and
+their resident rendering data. Both HMD routines also relocate the
+lighting and world-to-screen matrices. In GMD the sign test on `$t9`
+selects the lighting path. The linker checks that branch before accepting
+bit 31 as a flag. These changes also close `DoSortHMD`.
+`EGSEmergencyBreak` reloads its return address from `gEmergencyRA`.
+
+PsyQ's BREAK member declares a 12-byte `_CntDrEnv` at the address
+identified by four retail instruction pairs, `0x80131018`. The linker
+checks the packet header and both command words. These bytes count only
+as uninitialized storage. In `ContinueDraw`, both KSEG0 masks apply to
+24-bit packet links. The linker checks the traversal and its terminal
+value `0x00ffffff`. This closes `ContinueDraw`, `BreakDraw` and `IsIdleGPU`.
+
 Both bone-facing assembly routines now relocate the second argument of
 their final `GsSetFlatLight` call against the existing 16-byte
 `SfFlatLightOff` object. This does not claim any following bytes or count
@@ -1289,9 +1303,10 @@ not yet part of this joint link.
 The SDK functions come from the private PsyQ 4.3 libraries named by
 `SF_PSYQ_LIB`. `tools/native_sdk.py` translates each archive object's
 relocations into GNU form and links the complete resident section. PsyQ
-COMMON storage is linked only when its recorded size agrees with distinct
-retail consumer modules. No SDK bytes are stored in the repository, and these
-functions are not C matches.
+COMMON storage needs an archive definition and corroborating retail
+accesses. For a single consumer, the linker checks the specific member
+and its reviewed references. SDK objects stay private and these functions
+do not count as C matches.
 ## US terrain sorter at 0x800D3100
 
 The owner approved a defined PS1 shift for the terrain fog only. This
