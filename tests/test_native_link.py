@@ -1841,6 +1841,97 @@ def test_briefings_use_the_named_bank_even_at_a_shared_address(tmp_path):
         joint.briefing_links(*args)
 
 
+def test_contact_message_size_requires_the_button_table_and_both_names():
+    name = 'StringContactMeiXingMsg'
+    body = bytearray(0xa8)
+    struct.pack_into('<12I', body, 8, 0x24050001, 0x00001821, 0x3c048011, 0x2484baf4,
+                     0x8c820000, 0, 0x10450013, 0x00033080, 0x24630001, 0x2c620009, 0x1440fff9, 0x24840004)
+    struct.pack_into('<25I', body, 0x44, 0x8f850560, 0x2462fff6, 0x2c420002, 0x1440000c,
+                     0x2462fff4, 0x2c420002, 0x14400009, 0, 0x8f8706bc, 0x08022f15, 0,
+                     0x3c018011, 0x00260821, 0x8c26bb18, 0x08022f02, 0, 0x8f87055c,
+                     0x3c048012, 0x248416d8, 0x0c03b249, 0, 0x3c048012, 0x248416d8, 0x0c021741, 0x24050064)
+    formatter = bytearray(0x854)
+    struct.pack_into('<I', formatter, 0x14, 0x0080a021)
+    struct.pack_into('<II', formatter, 0x84c, 0x02921021, 0xa0400000)
+    buttons = range(0x80115ed8, 0x80115eb4, -4)
+    targets = {('MAIN', name): body, ('MAIN', 'sprintf'): formatter,
+               ('MAIN', 'D_801161C8'): struct.pack('<I', 0x800128c0),
+               ('MAIN', 'D_801161C4'): struct.pack('<I', 0x800128b4),
+               ('MAIN', 'gMeiXingMsg'): struct.pack('<I', 0x80012c70),
+               ('MAIN', 'D_800128C0'): b'Press %s to Contact %s\0',
+               ('MAIN', 'D_800128B4'): b'Markinson\0', ('MAIN', 'D_80012C70'): b'Lian Xing\0',
+               ('MAIN', 'D_8010BB18'): struct.pack('<9I', *buttons)}
+    targets.update({('MAIN', f'D_{addr:08X}'): b'%sq\0' for addr in buttons})
+    assert list(joint.contact_message_storage(targets)) == [(0x801216d8, 31, ('MAIN', name, 0x90, 'SfData_801216D8'))]
+    for key, bad in [('D_800128B4', b'short\0'), ('D_80115EB8', b'long\0'), ('D_8010BB18', bytes(36))]:
+        with pytest.raises(ValueError):
+            list(joint.contact_message_storage(targets | {('MAIN', key): bad}))
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_priority_four_caller_rejects_bypassed_setup_and_unreviewed_posts(tmp_path):
+    post = unit('sub_80015364', 0x80015364)
+    client = unit('iSndXACB', 0x8006c000, SysPostMessage=post.start)
+    client.row['size'] = 0x7c
+    code = bytes(0x60) + struct.pack('<7I', 0x24050004, 0x3406ffff, 0xafa00010, 0xafa00014,
+                                    0xafa00018, 0x0c000000, 0xafa0001c)
+    ref = '.reloc iSndXACB+116,R_MIPS_26,SysPostMessage'
+
+    def check(text, *extra):
+        native_sdk.assemble_text(tmp_path, 0, client, text, [*extra, ref])
+        return joint.queue_site(client, post, {('SysPostMessage', 4, 0)})
+
+    assert check(code) == 'SysPostMessage'
+    for off, word in ((0x60, 0x24050005), (0x74, 0x0c000001), (0x78, 0x24050005),
+                      (0, 0x10000018), (0, 0x08000019), (0, 0x00400008)):
+        changed = bytearray(code)
+        struct.pack_into('<I', changed, off, word)
+        with pytest.raises(ValueError):
+            check(changed)
+    with pytest.raises(ValueError, match='priority-four post'):
+        check(code, '.reloc iSndXACB+0,R_MIPS_26,SysPostMessage')
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_queued_path_requires_both_ranges_and_original_branch_and_relocations(tmp_path):
+    post = unit('sub_80015364', 0x80015364, SfSysMessageQueue=0x80116c68,
+                SfSysGlobalMessageHandlers=0x80115000, SfSysLevelMessageTable=0x80115100)
+    post.row['size'] = 0x378
+    raw = bytearray(post.size)
+    for off, word in ((0x38, 0x00a0a021), (0x4c, 0x10a000bd), (0x68, 0x104000b6),
+                      (0x84, 0x16620011), (0xa8, 0x1040001b), (0xc4, 0x08000043),
+                      (0xcc, 0x16620013), (0xd0, 0x328300ff), (0xf4, 0x10400008),
+                      (0x298, 0x1840001d), (0x2c0, 0x1446000f), (0x2d8, 0x14530009),
+                      (0x2f0, 0x14510003), (0x2f8, 0x16270012), (0x308, 0x1440ffe9), (0x370, 0x03e00008)):
+        struct.pack_into('<I', raw, off, word)
+    struct.pack_into('<6I', raw, 0x110, 0x0040f809, 0x02e03821, 0x328300ff, 0x24020005, 0x1462005a, 0x3402ffff)
+    struct.pack_into('<13I', raw, 0x310, 0x324200ff, 0xa6020000, 0x328200ff, 0x3c038011,
+                     0x24636c68, 0xa6020002, 0xae130004, 0xae110008, 0xae15000c, 0x8c620000, 0, 0x24420001, 0xac620000)
+    code = raw.copy()
+    relocs = [f'.reloc {post.name}+196,R_MIPS_26,{post.name}']
+    for hi, lo, name in ((0x54, 0x58, 'SfSysMessageQueue'), (0x98, 0xa0, 'SfSysGlobalMessageHandlers'),
+                         (0xb8, 0xc0, 'SfSysGlobalMessageHandlers'), (0xdc, 0xe0, 'SfSysLevelMessageTable'),
+                         (0x28c, 0x290, 'SfSysMessageQueue'), (0x2b0, 0x2b8, 'SfSysMessageQueue'),
+                         (0x2c8, 0x2d0, 'SfSysMessageQueue'), (0x2e0, 0x2e8, 'SfSysMessageQueue'),
+                         (0x31c, 0x320, 'SfSysMessageQueue')):
+        relocs += [f'.reloc {post.name}+{hi},R_MIPS_HI16,{name}', f'.reloc {post.name}+{lo},R_MIPS_LO16,{name}']
+        struct.pack_into('<I', code, hi, 0x3c030000)
+        struct.pack_into('<I', code, lo, 0x24630000)
+
+    def split(refs):
+        native_sdk.assemble_text(tmp_path, 0, post, code, refs)
+        return joint.queue_parts(tmp_path, post, 1, {}, {('MAIN', post.name): raw})
+
+    parts = split(relocs)
+    assert parts[1].peers == {2}
+    assert [(p.start - post.start, p.size) for p in parts.values()] == [(0, 0x128), (0x28c, 0xec)]
+    with pytest.raises(ValueError, match='Missing queued relocations'):
+        split(relocs[:-1])
+    code[0x120] ^= 1
+    with pytest.raises(ValueError, match='control flow'):
+        split(relocs)
+
+
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
 def test_buffered_load_requires_real_boundary_objects_and_original_displacement(tmp_path):
     cache = unit('tcacheOverlayId', 0x8013d630, False)

@@ -1176,6 +1176,29 @@ The terrain path at `0x80128DF8` requires 23 bytes for an eight-character
 level name. Both buffers are excluded from initialized data. The report
 lists the context-specific functions under `uncredited_level_load`.
 
+The `<bank>-queue.elf` images test callers of `SysPostMessage` at
+`0x80015364` that set priority four. Each direct caller has one reviewed
+relocation, a fixed argument sequence and a checked delay slot. Branches
+into that sequence would invalidate the check. The compiler saves the
+priority in `s4`, masks it to eight bits and branches at `+0x120` to
+`+0x28C` when the result differs from five. The link retains the entry
+and queue ranges with their original relocations. It omits immediate
+priority-five handling, including the three special recipients
+(`0xFFFF`, `0xFFFE` and `0xFFFD`) and the object dispatch path through
+the unresolved table at `0x801028A4`.
+
+The report lists those functions and direct callers in
+`uncredited_queue`. Each image contains only MAIN and the named bank.
+That checks XA playback, objective messages, INIT briefing display and
+SUBWAY train placement without assuming the other banks are present.
+The checks do not establish the targets of runtime callback pointers.
+They add no code or initialized data to the ordinary totals.
+
+`StringContactMeiXingMsg` selects a button from the nine labels at
+`0x8010BB18`. Its longest formatted contact prompt uses 18 literal bytes,
+a three-byte button, a nine-byte name and a terminator. The link covers
+those 31 bytes of startup-cleared storage at `0x801216D8`.
+
 The INIT page loop uses two banks of 33 sixteen-byte records. The sector
 position starts at offset 4, with page indices at 9 and 10. The second
 bank's TRANSTUN filename requires 22 bytes including the terminator.

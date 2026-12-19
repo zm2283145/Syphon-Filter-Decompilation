@@ -1560,6 +1560,29 @@ def save_header_storage(targets):
     yield 0x801217c3, 8, ('MAIN', name, 0x34, 'SfSaveBlockView')
 
 
+def contact_message_storage(targets):
+    """The longest mapped button and contact name determine the formatted span."""
+    name = 'StringContactMeiXingMsg'
+    check_storage_words(targets, 'MAIN', name, 8, 0x24050001, 0x00001821, 0x3c048011, 0x2484baf4,
+                        0x8c820000, 0, 0x10450013, 0x00033080, 0x24630001, 0x2c620009, 0x1440fff9, 0x24840004)
+    check_storage_words(targets, 'MAIN', name, 0x44, 0x8f850560, 0x2462fff6, 0x2c420002, 0x1440000c,
+                        0x2462fff4, 0x2c420002, 0x14400009, 0, 0x8f8706bc, 0x08022f15, 0,
+                        0x3c018011, 0x00260821, 0x8c26bb18, 0x08022f02, 0, 0x8f87055c,
+                        0x3c048012, 0x248416d8, 0x0c03b249, 0, 0x3c048012, 0x248416d8, 0x0c021741, 0x24050064)
+    check_storage_words(targets, 'MAIN', 'sprintf', 0x14, 0x0080a021)
+    check_storage_words(targets, 'MAIN', 'sprintf', 0x84c, 0x02921021, 0xa0400000)
+    check_storage_words(targets, 'MAIN', 'D_801161C8', 0, 0x800128c0)
+    check_storage_words(targets, 'MAIN', 'D_801161C4', 0, 0x800128b4)
+    check_storage_words(targets, 'MAIN', 'gMeiXingMsg', 0, 0x80012c70)
+    buttons = range(0x80115ed8, 0x80115eb4, -4)
+    check_storage_words(targets, 'MAIN', 'D_8010BB18', 0, *buttons)
+    if (not targets['MAIN', 'D_800128C0'].startswith(b'Press %s to Contact %s\0')
+            or any(targets['MAIN', f'D_{addr:08X}'].find(b'\0') != 9 for addr in (0x800128b4, 0x80012c70))
+            or max(targets['MAIN', f'D_{addr:08X}'].index(b'\0') for addr in buttons) != 3):
+        raise ValueError('Unexpected contact message format or length')
+    yield 0x801216d8, 6 + 3 + 12 + 9 + 1, ('MAIN', name, 0x90, 'SfData_801216D8')
+
+
 def message_storage(targets):
     """Only the longest witnessed %s%s result, not the gap to the next array."""
     name = 'UseMsgGetItemText'
@@ -1787,7 +1810,7 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
     for addr, size, proof in overlay_storage(targets, bounds):
         bank_spans[proof[0]].setdefault((addr, size), proof)
     for evidence in (player_storage, streaming_storage, level_storage, npc_generator_storage, cas_slot_storage,
-                     sprite_storage, display_storage, request_storage, message_storage,
+                     sprite_storage, display_storage, request_storage, message_storage, contact_message_storage,
                      polygon_storage, file_animation_storage, indexed_fields, hip_motion_storage,
                      collision_box_storage, fake_face_storage, collision_parameters, stream_request_storage,
                      los_hit_storage, list_storage, target_storage, scrim_rectangles, interface_storage,
@@ -3408,6 +3431,206 @@ def briefing_links(folder, units, imports, targets, gp, report):
     return sorted(rows, key=lambda r: r['level'])
 
 
+# The queue entry is valid only for reviewed priority-four posts. Immediate
+# object dispatch (priority five) remains unresolved in the primary images.
+QUEUE_SITES = {
+    ('MAIN', 'PlayerConfirmOrders'): (0x50, None),
+    ('MAIN', 'PlayerOpenDoorCASAnimCB'): (0x50, (0x00063403,)),
+    ('MAIN', 'GameSysJoystick'): (0x414, None),
+    ('MAIN', 'ParticleInit'): (0x238, (0x3406fffe, 0x3407fffe)),
+    ('MAIN', 'ParticleUpdate'): (0x5b4, (0x3406fffe, 0x3407fffe)),
+    ('MAIN', 'ObjectExplodeAndLaunch'): (0x25c, None),
+    ('MAIN', 'ObjectExplodeTwoPart'): (0x3d8, None),
+    ('BASEEXT', 'BaseextAlarmStart'): (0x60, None),
+    ('CHOPPER', 'ChopperPostMessage'): (0x2c, None),
+    ('CAVE', 'SiloMissileAction'): (0x14c, None),
+    ('MAIN', 'iSndXACB'): (0x74, (0x3406ffff,)),
+    ('MAIN', 'SysSoundPlayQueuedXA'): (0x44, (0x3406ffff,)),
+    ('MAIN', 'TextExpirePersistentStrings'): (0x80, (0x3406fffe, 0x3407fffe)),
+    ('MAIN', 'TextUpdate'): (0x134, (0x3406fffe, 0x3407fffe)),
+    ('MAIN', 'InterfaceCountdownPause'): (0x40, (0x3406fffe, 0x3407fffe)),
+    ('MAIN', 'InterfaceCountdownUpdate'): (0x88, (0x3406fffe, 0x3407fffe)),
+    ('MAIN', 'InterfaceStartCountdown'): (0x84, (0x3406fffe, 0x3407fffe)),
+    ('SUBWAY', 'SubwayResetGroup'): (0x100, (0x02203021, 0x00c03821)),
+    ('SUBWAY3', 'Subway3TrainPlace'): (0x130, (0x02203021, 0x00c03821)),
+    ('WHOUSE', 'WhouseFenceShutdown'): (0x110, (0x00063403, 0x02003821)),
+}
+
+
+def queue_site(caller, post, refs):
+    """Check every call to the partial entry, including the priority and delay slot."""
+    site, args = QUEUE_SITES[caller.bank, caller.name]
+    if args is None:  # move a3,a2 in the delay slot, last stack argument already stored
+        pattern = (0x24050004, 0xafa00010, 0xafa00014, 0xafa00018, 0xafa0001c, 0x0c000000, 0x00c03821)
+    else:
+        pattern = (0x24050004, *args, 0xafa00010, 0xafa00014, 0xafa00018, 0x0c000000, 0xafa0001c)
+    begin = site + 8 - 4 * len(pattern)
+    elf = read_elf(caller.path)
+    code, = (s['data'] for s in elf['sections'] if s['name'] == '.text')
+    rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
+    symbol, = (name for name, kind, delta in refs if kind == 4 and not delta
+               and caller.bindings.get(name) == post.start)
+    calls = [(offset, info & 255) for offset, info in struct.iter_unpack('<II', rel)
+             if caller.bindings.get(elf['symbols'][info >> 8]['name']) == post.start]
+    if calls != [(site, 4)] or struct.unpack_from(f'<{len(pattern)}I', code, begin) != pattern:
+        raise ValueError('Unexpected priority-four post: ' + caller.name)
+    # These callers have no jump table or computed tail transfer. A direct
+    # branch into the argument setup must not bypass the priority load.
+    if caller.table:
+        raise ValueError('Unexpected message caller switch: ' + caller.name)
+    for i, (word,) in enumerate(struct.iter_unpack('<I', code[:caller.size])):
+        op = word >> 26
+        if op == 0 and word & 63 == 8 and word != 0x03e00008:
+            raise ValueError('Unexpected computed message jump: ' + caller.name)
+        if op in (1, 4, 5, 6, 7):
+            target = i * 4 + 4 + 4 * signed_low(word)
+        elif op == 2:
+            target = (word & 0x3ffffff) * 4
+        else:
+            continue
+        if begin < target < site + 8:
+            raise ValueError('Branch bypasses message priority: ' + caller.name)
+    return symbol
+
+
+def queue_path(text):
+    """The only edge into immediate dispatch is fallthrough when priority equals five."""
+    transfers = {}
+    for start, end in ((0, 0x128), (0x28c, 0x378)):
+        for off in range(start, end, 4):
+            word, = struct.unpack_from('<I', text, off)
+            op = word >> 26
+            if op in (1, 2, 3, 4, 5, 6, 7) or (op == 0 and word & 63 in (8, 9)):
+                transfers[off] = word
+    if transfers != {0x4c: 0x10a000bd, 0x68: 0x104000b6, 0x84: 0x16620011, 0xa8: 0x1040001b,
+                     0xc4: 0x08000043, 0xcc: 0x16620013, 0xf4: 0x10400008, 0x110: 0x0040f809,
+                     0x120: 0x1462005a, 0x298: 0x1840001d, 0x2c0: 0x1446000f, 0x2d8: 0x14530009,
+                     0x2f0: 0x14510003, 0x2f8: 0x16270012, 0x308: 0x1440ffe9, 0x370: 0x03e00008}:
+        raise ValueError('Unexpected queued message control flow')
+
+
+def queue_parts(folder, post, first, imports, targets):
+    """Keep both compiler ranges of the queued path, at their original addresses."""
+    if post.start != 0x80015364 or post.size != 0x378:
+        raise ValueError('Unexpected message entry extent')
+    name = post.name
+    check_storage_words(targets, 'MAIN', name, 0x38, 0x00a0a021)
+    check_storage_words(targets, 'MAIN', name, 0xcc, 0x16620013, 0x328300ff)
+    check_storage_words(targets, 'MAIN', name, 0x110, 0x0040f809, 0x02e03821,
+                        0x328300ff, 0x24020005, 0x1462005a, 0x3402ffff)
+    check_storage_words(targets, 'MAIN', name, 0x310, 0x324200ff, 0xa6020000, 0x328200ff, 0x3c038011,
+                        0x24630000 | (post.bindings['SfSysMessageQueue'] & 0xffff), 0xa6020002,
+                        0xae130004, 0xae110008, 0xae15000c, 0x8c620000, 0, 0x24420001, 0xac620000)
+    elf = read_elf(post.path)
+    index, = (i for i, s in enumerate(elf['sections']) if s['name'] == '.text')
+    text = elf['sections'][index]['data']
+    queue_path(text)
+    rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
+    required = {0xc4: (4, '__sf_post_entry')}
+    for symbol, pairs in (
+        ('SfSysMessageQueue', ((0x54, 0x58), (0x28c, 0x290), (0x2b0, 0x2b8), (0x2c8, 0x2d0),
+                               (0x2e0, 0x2e8), (0x31c, 0x320))),
+        ('SfSysGlobalMessageHandlers', ((0x98, 0xa0), (0xb8, 0xc0))),
+        ('SfSysLevelMessageTable', ((0xdc, 0xe0),)),
+    ):
+        for hi, lo in pairs:
+            required[hi], required[lo] = (5, symbol), (6, symbol)
+    parts = {}
+    for key, (start, end, label) in enumerate(((0, 0x128, '__sf_post_entry'),
+                                              (0x28c, 0x378, '__sf_post_queue')), first):
+        part = Unit('MAIN', dict(name=label, address=post.start + start, size=end - start),
+                    folder / f'{key}.o', True, post.bindings)
+        relocs = []
+        for off, info in struct.iter_unpack('<II', rel):
+            if not start <= off < end:
+                continue
+            sym, kind = elf['symbols'][info >> 8], info & 255
+            if sym['section']:
+                if (sym['section'] != index or sym['value'] or off != 0xc4 or kind != 4
+                        or struct.unpack_from('<I', text, off)[0] != 0x08000043):
+                    raise ValueError('Unexpected local message jump')
+                target = label
+            else:
+                target = sym['name']
+            if required.pop(off, None) != (kind, target):
+                raise ValueError('Unexpected queued relocation: ' + target)
+            relocation = {4: 'R_MIPS_26', 5: 'R_MIPS_HI16', 6: 'R_MIPS_LO16'}[kind]
+            relocs.append(f'.reloc {label}+{off - start},{relocation},{target}')
+        assemble_text(folder, key, part, text[start:end], relocs)
+        imports[key] = inspect(part, part.path)
+        if not isinstance(imports[key], set):
+            raise ValueError('Invalid message range: ' + str(imports[key]))
+        parts[key] = part
+        targets['MAIN', label] = targets['MAIN', name][start:end]
+    if required:
+        raise ValueError('Missing queued relocations')
+    parts[first].peers.add(first + 1)
+    return parts
+
+
+def queue_links(folder, units, imports, targets, gp, report):
+    """Keep call-path evidence separate from all ordinary provider and byte counts."""
+    post, = (u for u in units if u.bank == 'MAIN' and u.name == 'sub_80015364')
+    first = len(units) + len(INIT_CALLS) + sum(len(slots) for _, _, slots in DISPATCH_CLASSES) + 21
+    local, expected = imports.copy(), targets.copy()
+    parts = queue_parts(folder, post, first, local, expected)
+    candidates, direct = defaultdict(dict), {}
+    for k, refs in imports.items():
+        unit = units[k]
+        if unit is post:
+            continue
+        uses = {(n, kind, delta) for n, kind, delta in refs
+                if post.start <= (unit.bindings.get(n) or 0) < post.start + post.size}
+        if uses:
+            if (unit.bank, unit.name) not in QUEUE_SITES:
+                continue
+            symbol = queue_site(unit, post, uses)
+            if uses != {(symbol, 4, 0)}:
+                raise ValueError('Unexpected message import: ' + unit.name)
+            direct[k] = symbol
+        candidates[unit.bank][k] = unit
+    base = {**candidates['MAIN'], **parts}
+    main, _, _ = select_providers(base, local)
+    resident = {k: base[k] for k in main}
+    for bank in report:
+        pool = resident if bank == 'MAIN' else {**resident, **candidates[bank]}
+        trace = {}
+        closed, _, _ = select_providers(pool, local, trace)
+        edges = trace['edges']
+        wanted = [k for k in closed if pool[k].bank == bank and pool[k].code
+                  and pool[k].name in report[bank]['excluded']]
+        needed = set()
+        for root in wanted:
+            seen, todo = set(), [root]
+            while todo:
+                k = todo.pop()
+                if k not in seen:
+                    seen.add(k)
+                    todo.extend(edges[k])
+            if first in seen:
+                needed.update(seen)
+        required = {
+            'MAIN': {'SysPlayXA', 'iSndXACB', 'SysSoundPlayQueuedXA', 'TextUpdate', 'TextAddMarker'},
+            'INIT': {'LevelShowBriefing', 'InitAnimateModeSixScreen'},
+            'SUBWAY': {'SubwayResetGroup', 'SubwayParkTrains', 'SubwayWatchPlayer', 'SubwayTunnelZone'},
+        }
+        if not required.get(bank, set()) <= {pool[k].name for k in needed}:
+            raise ValueError('Missing priority-four dependencies: ' + bank)
+        if not needed:
+            continue
+        selected = {k: pool[k] for k in sorted(needed)}
+        image = bank + '-queue'
+        final = {}
+        linked, missing = link(folder, image, selected, local, expected, gp, trace=final)
+        callers = {k for k in linked if first in final['edges'][k]}
+        if (missing or set(linked) != needed or not callers or not callers <= direct.keys()
+                or any(first + 1 in final['edges'][k] for k in linked if k != first)):
+            raise ValueError('Invalid priority-four proof: ' + bank)
+        report[bank]['uncredited_queue'] = dict(image=image + '.elf', priority=4,
+                                                functions=[pool[k].name for k in wanted if k in needed],
+                                                callers=[pool[k].name for k in sorted(callers)])
+
+
 def init_dependencies(units, own, imports, closed, edges):
     """Include only real, previously linked INIT objects behind reviewed entry calls."""
     entries = {units[k].start: k for k in closed if units[k].code}
@@ -3576,6 +3799,7 @@ def joint_link(config, build, units, targets, scopes, prioritize=False):
                                                               config['global_pointer'])
     report['INIT']['uncredited_briefings'] = briefing_links(
         folder, units, imports, targets, config['global_pointer'], report)
+    queue_links(folder, units, imports, targets, config['global_pointer'], report)
     matching.write_json(folder / 'report.json', report)
     if prioritize:
         from native_priorities import rank
