@@ -23422,6 +23422,25 @@
     "manifest": "regional/proofs/SCES_019.13_MAIN/round49-000.json",
     "sha256": "6d04b1c639c9f4fc62572b4126c5d2e38ae69190dea2a733d2dfbc69ab3f3e2f"
    }
+  },
+  {
+   "name": "SysInitSound",
+   "address": "0x8006bc2c",
+   "us_address": "0x8006B2D4",
+   "size": 836,
+   "target_sha256": "d348590db71450466cd45a384c0eb8916e556b4be9c4476593291be9466ba8a9",
+   "source_path": "src/main/sound.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-la",
+    "--absolute-externs=D_80116028,D_80116030,D_80116038,D_80116040,D_80012174,D_80012180,SfSongHandles,SfData_8011E8C8"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round50-000.json",
+    "sha256": "196b98abc0dc5834cf73724f0e90db71321fad0b65c7f09be3e9702c8e7c6f99"
+   }
   }
  ],
  "external_functions": [
@@ -31033,10 +31052,73 @@
    "size": 60,
    "access_width": 4,
    "identity_evidence": "Paired VAB-indexed reads feed the SPU address argument. A unique, identical 16-word sequence lies after SfPickupLaunchTarget and before the first word cleared by ClearMIDIMuteStatus. The sixteenth word coincides with the address-only leading member of the retained MIDI view. Preserve the US 60-byte named range. No independent claim on the shared word. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "D_80012174",
+   "address": "0x8001217c",
+   "size": 12,
+   "access_width": 1,
+   "identity_evidence": "Original sound string in a unique identical ordered group, verified at the named call site. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "D_80012180",
+   "address": "0x80012188",
+   "size": 12,
+   "access_width": 1,
+   "identity_evidence": "Original sound string in a unique identical ordered group, verified at the named call site. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "D_80116028",
+   "address": "0x80116cd0",
+   "size": 8,
+   "access_width": 1,
+   "identity_evidence": "Original sound string in a unique identical ordered group, verified at the named call site. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "D_80116030",
+   "address": "0x80116cd8",
+   "size": 8,
+   "access_width": 1,
+   "identity_evidence": "Original sound string in a unique identical ordered group, verified at the named call site. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "D_80116038",
+   "address": "0x80116ce0",
+   "size": 8,
+   "access_width": 1,
+   "identity_evidence": "Original sound string in a unique identical ordered group, verified at the named call site. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "D_80116040",
+   "address": "0x80116ce8",
+   "size": 8,
+   "access_width": 1,
+   "identity_evidence": "Original sound string in a unique identical ordered group, verified at the named call site. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "SfByte_80116021",
+   "address": "0x80116cb9",
+   "size": 1,
+   "access_width": 1,
+   "identity_evidence": "Second volume setting between the retained first and third settings, independently indexed by the volume getter and setter. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "D_8011601C",
+   "address": "0x80116cb4",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Original handle word immediately before the retained volume bytes. The unique initial reference to the sound image slot in each original passes through this word to both EGSHogGetBlockByName calls. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "D_801167E8",
+   "address": "0x801173d8",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Addressed word between retained damage and MIDI accesses. Both original handle words point here. SysInitSound writes the derived image pointer and passes the handle to the retained HOG reader, which loads the image from offset zero. Minimum access only, no allocation or data credit."
   }
  ],
- "verified_functions": 1577,
- "verified_bytes": 539900,
+ "verified_functions": 1578,
+ "verified_bytes": 540736,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -31696,6 +31778,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round49-000.json",
      "sha256": "6d39ecb843c10eb724e3e14dc2d583bdae4d0987d9cfcfd254f284fc4465e751"
+    }
+   ]
+  },
+  {
+   "round": "round50",
+   "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+   "functions": 1,
+   "regional_verification_bytes": 836,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round50-000.json",
+     "sha256": "c807aa599f58b971fe79d0faff3ec28c4ea5a222fc3e3a181a6d51e25eaa9cd6"
     }
    ]
   }

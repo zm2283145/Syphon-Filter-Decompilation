@@ -768,6 +768,23 @@ pickup data. Word 15 coincides with the address-only leading word of the MIDI
 view. The named range retains its published 60 bytes. No object extent or
 data credit is inferred. `SysInitSound` remains context in this round.
 
+Round50 verifies **all 836 bytes of Italian `SysInitSound`** using the
+published assertion line 454. The [proof](../regional/proofs/SCES_019.13_MAIN/round50-000.json)
+follows the physical INIT/ENTER calls at offsets 560 and 220 to the entry
+and the following menu bank routine. The latter remains uncredited.
+
+The retained volume getter and setter locate the first volume byte. In
+both executables, the preceding word holds the only literal pointer to the
+slot between the damage and MIDI accesses. `SysInitSound` stores the image
+pointer in that slot at offset 108. Both named HOG lookups pass the handle
+to the retained reader, which loads the image at offset zero. This establishes
+the two distinct addresses without assuming that pointers survive a free.
+
+The VAB and MIDI callees were verified in the preceding rounds. Two fresh
+focused builds each reproduce 16 complete routines. The six strings, two
+pointer words and second volume byte are access evidence only. No SDK,
+data, allocation or additional overlay credit is included.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
