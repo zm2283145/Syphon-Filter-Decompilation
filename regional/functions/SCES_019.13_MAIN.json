@@ -22835,6 +22835,142 @@
     "manifest": "regional/proofs/SCES_019.13_MAIN/round44-000.json",
     "sha256": "875a4e5be42d264080cf67f7e6016d0d4e5ffb40095dbb56c771b4e7f2f0ba68"
    }
+  },
+  {
+   "name": "PlayerEdgeGrabCASAnimCB",
+   "address": "0x8002555c",
+   "us_address": "0x80024CD8",
+   "size": 428,
+   "target_sha256": "e8d2625b7014f2361f015056428b4459f3279d12ea7dceed47badafc4934a418",
+   "source_path": "src/main/player.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo"
+   ],
+   "rodata": {
+    "address": "0x80010c10",
+    "size": 280,
+    "target_sha256": "c3f70178c05acaef9ba3c7ae625b06a9313be152651acbc3816bb0e606511c74"
+   },
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round45-000.json",
+    "sha256": "5fb4dbf006b9278fe3ec5f43c6362c443a09256ab5a25bd963bf071d92120799"
+   }
+  },
+  {
+   "name": "PlayerOpenDoorCASAnimCB",
+   "address": "0x80025818",
+   "us_address": "0x80024F94",
+   "size": 104,
+   "target_sha256": "396bc19bcd35d681f06fc3387128145ce7872f210ed89238c6e15781282be97f",
+   "source_path": "src/main/player.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round45-000.json",
+    "sha256": "09a459f255596f4d6121bf53246321fa9c992bbbf19324d69bb285fb57629cd8"
+   }
+  },
+  {
+   "name": "SoundPlayXACASAnimCB",
+   "address": "0x8006d6d8",
+   "us_address": "0x8006CD78",
+   "size": 208,
+   "target_sha256": "cfa24c23c650196a43937552d703bfc977e91f16c1dea5bf5fbadead74d381ed",
+   "source_path": "src/main/sound.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo,gExeTick,gSniperMode"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round45-000.json",
+    "sha256": "c7c9fcdf49513f847ae9c0129fd29d17007785cd16acbb5f952abf2a2ea37b2f"
+   }
+  },
+  {
+   "name": "SysSoundPlayRandTimeLimitedNoRepeatGobjXA",
+   "address": "0x8006d670",
+   "us_address": "0x8006CD10",
+   "size": 104,
+   "target_sha256": "c35b2a393796d9b3060eaa5e3da5bc5c61992202ea1b186f07af9385100ede7a",
+   "source_path": "src/main/sound.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round45-000.json",
+    "sha256": "bcf8411fb6b72cf1a8d0543825a3cd7766f74e189873030130dc6aef5bc231dd"
+   }
+  },
+  {
+   "name": "_LOSGobjAlongDirection",
+   "address": "0x8003b44c",
+   "us_address": "0x8003AAB0",
+   "size": 216,
+   "target_sha256": "37f408d12403244c9eddd0cbb11a84bd4481f2bfa07083e0f95f97a31e666ffb",
+   "source_path": "src/main/los.c",
+   "compiler": "gcc-2.7.2-psx",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round45-000.json",
+    "sha256": "ccee60febdd842c341073c18ca9f40650c8ce4def76a782139190916b18b81fc"
+   }
+  },
+  {
+   "name": "_LOSGobjAlongAngleDirectionYXZ",
+   "address": "0x8003b524",
+   "us_address": "0x8003AB88",
+   "size": 280,
+   "target_sha256": "49da736fce26fbe586f946f6e2f4a37f03e5495f8202bb03f0f555562354e0a4",
+   "source_path": "src/main/los.c",
+   "compiler": "gcc-2.7.2-psx",
+   "rodata": {
+    "address": "0x80011b20",
+    "size": 16,
+    "target_sha256": "a0e6a709ec7216fa2ecb33d85e628865e5d5b739802f7f2666569282692e405f"
+   },
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round45-000.json",
+    "sha256": "2a7ce925f27b25857dc89f76120e4397b4d60e2b8215325850b7bc793e3a157c"
+   }
+  },
+  {
+   "name": "NPCGetRouteDestination",
+   "address": "0x8005bb90",
+   "us_address": "0x8005B238",
+   "size": 364,
+   "target_sha256": "e7f696243c6173d4c72ce0cadd9e06308bb5467a7210a4bde320f2aa1361c4e2",
+   "source_path": "src/main/npc.c",
+   "compiler": "gcc-2.7.2-psx",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round45-000.json",
+    "sha256": "9685f99154c225085b3b3d3e3c68b6fd505aa4580827e9d1278ebd0ba063575a"
+   }
+  },
+  {
+   "name": "ParticleFireWaveDeath",
+   "address": "0x80051408",
+   "us_address": "0x80050AB0",
+   "size": 620,
+   "target_sha256": "567cdd832b9d1c6170ddb27f11f968548a4d751e772062eced94d9a83f9d7b3e",
+   "source_path": "src/main/particle.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round45-000.json",
+    "sha256": "e84e65b6537545c70f4445316b2178acb46ca748bac24253bf8dac46ba44218b"
+   }
   }
  ],
  "external_functions": [
@@ -30166,10 +30302,87 @@
    "size": 4,
    "access_width": 4,
    "identity_evidence": "ParticleUpdateShell stores the landed pointer at +500. Independent original ParticleUpdate clears this word at +32 and reads it at +1404 before SysPlaySong. Minimum access only. No allocation or data credit."
+  },
+  {
+   "name": "SfEdgeGrabProbes19",
+   "address": "0x8010bac0",
+   "size": 324,
+   "access_width": 4,
+   "identity_evidence": "Authored name; per-frame edge-grab probe table (108-byte records) used by PlayerEdgeGrabCASAnimCB for action 0x19. Verified in the continuous original probe block ending at SfEdgeGrabLeftHandProbe. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfEdgeGrabProbes1A",
+   "address": "0x8010bc04",
+   "size": 108,
+   "access_width": 4,
+   "identity_evidence": "Authored name; edge-grab probe table used by PlayerEdgeGrabCASAnimCB for action 0x1A. Verified in the continuous original probe block ending at SfEdgeGrabLeftHandProbe. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfEdgeGrabProbes1B",
+   "address": "0x8010bc70",
+   "size": 432,
+   "access_width": 4,
+   "identity_evidence": "Authored name; edge-grab probe table used by PlayerEdgeGrabCASAnimCB for actions 0x1B and 0x5E. Verified in the continuous original probe block ending at SfEdgeGrabLeftHandProbe. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfEdgeGrabProbes1D",
+   "address": "0x8010be20",
+   "size": 216,
+   "access_width": 4,
+   "identity_evidence": "Authored name; edge-grab probe table used by PlayerEdgeGrabCASAnimCB for action 0x1D. Verified in the continuous original probe block ending at SfEdgeGrabLeftHandProbe. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfEdgeGrabProbes1E",
+   "address": "0x8010bef8",
+   "size": 216,
+   "access_width": 4,
+   "identity_evidence": "Authored name; edge-grab probe table used by PlayerEdgeGrabCASAnimCB for action 0x1E. Verified in the continuous original probe block ending at SfEdgeGrabLeftHandProbe. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfEdgeGrabProbes1C",
+   "address": "0x8010bfd0",
+   "size": 108,
+   "access_width": 4,
+   "identity_evidence": "Authored name; edge-grab probe table used by PlayerEdgeGrabCASAnimCB for actions 0x1C and 0x1F. Verified in the continuous original probe block ending at SfEdgeGrabLeftHandProbe. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfWord_80116048",
+   "address": "0x80116cf0",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "The callback compares this tick to gExeTick at +116 and writes the current tick at +188, four bytes before the retained collision list. Its distance from the list differs in US. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfData_8010CFD4",
+   "address": "0x8010db34",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Used mask of the XA selection table. The retained random track selector reads the mask and the first four halfwords following it, stopping at -1. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfRouteDestination_8011CED8",
+   "address": "0x8011dbe0",
+   "size": 12,
+   "access_width": 4,
+   "identity_evidence": "Three signed coordinates written by the route neighbor selector. The two retained NPC vector references locate the immediately preceding and following vector slots. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "particleFireWaveFlag",
+   "address": "0x80117778",
+   "size": 1,
+   "access_width": 1,
+   "identity_evidence": "Set by the fire-wave body at +156 after the +0 test. The original ParticleInit clears it at +428. Retained gObjPlayer and gSectorMap bracket the byte. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfParticleViewMatrixRef",
+   "address": "0x801172e8",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Read at +32 to derive velocity. The original ParticleUpdate passes its address at +1072/+1076 to CameraGetDisplay and reloads it at +1168 for EGSDisplaySetupTransformWorldToScreen. Retained shell and pool views bracket the word. Minimum view only. No allocation or Data credit."
   }
  ],
- "verified_functions": 1542,
- "verified_bytes": 530152,
+ "verified_functions": 1550,
+ "verified_bytes": 532476,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -30764,6 +30977,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round44-000.json",
      "sha256": "c344c567032e1a09c9c822d090c9f6a86fd29de638ceff2b0296980415d6e464"
+    }
+   ]
+  },
+  {
+   "round": "round45",
+   "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+   "functions": 8,
+   "regional_verification_bytes": 2324,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round45-000.json",
+     "sha256": "8f624fd8230fbdb1294eff8e6cccccc7e0bbc98417e9c4a50a44a354a5c91d5c"
     }
    ]
   }

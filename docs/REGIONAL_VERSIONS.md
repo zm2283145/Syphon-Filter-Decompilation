@@ -675,6 +675,25 @@ no additional code or data credit. The MAIN denominator remains 818,624
 bytes. Splitting previously unmatched spans changes the provisional function
 count.
 
+Round45 keeps the published US source from Round44 and adds **eight Italian
+functions and 2,324 verification bytes**. The
+[counterpart proofs](../regional/proofs/SCES_019.13_MAIN/round45-000.json)
+cover all original instructions, complete function boundaries and two fresh
+focused builds with 37 retained witnesses.
+
+The physical INIT/ENTER call at offset 1,500 leads to the full 7,580-byte
+`CASAnimInit` context. The 30 event lists identify the edge-grab, door and
+XA callbacks. The edge-grab switch reproduces all 70 relocated destinations.
+The adjacent XA wrapper and two line-of-sight helpers fill complete gaps
+between retained functions. The latter pair includes a 16-byte direction
+constant.
+
+The NPC route selector writes a three-word result between two retained
+vector slots. The fire-wave routine reads the camera matrix pointer and
+sets the flag cleared by the original particle initializer. The supporting
+overlay, particle contexts, access views, read-only sections and dispatch
+tables receive no additional credit.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
