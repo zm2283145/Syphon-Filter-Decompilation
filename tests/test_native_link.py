@@ -1296,3 +1296,71 @@ def test_init_call_checks_whole_dispatcher_and_provider(tmp_path):
     caller.bindings[symbol] += 4
     with pytest.raises(ValueError, match='call relocation'):
         joint.init_calls(*args)
+
+
+@pytest.mark.skipif(not all(shutil.which('mipsel-linux-gnu-' + tool) for tool in ('as', 'ld')),
+                    reason='requires matching binutils')
+def test_streaming_proof_needs_actual_tcache_bank_and_checked_pointer_store(tmp_path):
+    request = unit('InitStreamRequests', 0x80082358, SfOverlayLoadBase=0x8013d630, gTextureCache=0x80116aa4)
+    request.row['size'] = 28
+    entry = unit('InitStreaming', 0x80152d6c, sf_istream_InitStreamRequests=request.start)
+    entry.bank = 'INIT'
+    header = unit('tcacheOverlayId', 0x8013d630, False)
+    header.bank = 'TCACHE'
+    header.row['size'] = 4
+    pointer = unit('gTextureCache', 0x80116aa4, False)
+    pointer.row['size'] = 4
+    units = [request, entry, header, pointer]
+    for i, u in enumerate(units[2:], 2):
+        u.path = tmp_path / f'{i}.s'
+        u.path.write_text(f'.data\n.globl {u.name}\n{u.name}:\n.word {5 if i == 2 else 0}\n')
+    joint.assemble_data(units, tmp_path)
+    raw = bytes(12) + struct.pack('<4I', 0x3c020000, 0x24420000, 0x3c010000, 0xac220000)
+    native_sdk.assemble_text(tmp_path, 0, request, raw, [
+        '.reloc InitStreamRequests+12,R_MIPS_HI16,SfOverlayLoadBase',
+        '.reloc InitStreamRequests+16,R_MIPS_LO16,SfOverlayLoadBase',
+        '.reloc InitStreamRequests+20,R_MIPS_HI16,gTextureCache',
+        '.reloc InitStreamRequests+24,R_MIPS_LO16,gTextureCache'])
+    native_sdk.assemble_text(tmp_path, 1, entry, struct.pack('<II', 0x0c000000, 0),
+                             ['.reloc InitStreaming,R_MIPS_26,sf_istream_InitStreamRequests'])
+    imports = {i: joint.inspect(u, tmp_path / f'{i}.o') for i, u in enumerate(units)}
+    targets = {('MAIN', request.name): bytes(12) + struct.pack('<4I', 0x3c028014, 0x2442d630, 0x3c018011, 0xac226aa4),
+               ('INIT', entry.name): struct.pack('<II', 0x0c0208d6, 0),
+               ('TCACHE', header.name): struct.pack('<I', 5), ('MAIN', pointer.name): bytes(4)}
+    args = (tmp_path, units, [3], imports, targets, '0x80115c68', [2])
+    assert joint.stream_calls(*args)['provider'] == '2.o'
+    header.bank = 'MENU'
+    with pytest.raises(ValueError):
+        joint.stream_calls(*args)
+    header.bank = 'TCACHE'
+    targets['MAIN', request.name] = raw
+    with pytest.raises(ValueError, match='storage witness'):
+        joint.stream_calls(*args)
+    imports[0].remove(('SfOverlayLoadBase', 6, 0))
+    with pytest.raises(ValueError, match='cache provider'):
+        joint.stream_calls(*args)
+
+
+def test_init_streaming_needs_both_page_loops_and_complete_filename():
+    code = bytearray(0x14c)
+    struct.pack_into('<6I', code, 0x28, 0x0c0208d6, 0xafb00060, 0x3c1e8013, 0x27deff68, 0x0000b821, 0x0000a021)
+    struct.pack_into('<19I', code, 0x60, 0x3c078015, 0x24e7c0a8, 0x3c028013, 0x84420c88, 0x3c038010, 0x24632d1c,
+                     0x00021080, 0x12800003, 0x00431021, 0x3c078015, 0x24e7c470, 0x8c460000, 0x3c058015,
+                     0x24a5c45c, 0x0c03b249, 0x03c02021, 0x27a40010, 0x0c037ad4, 0x03c02821)
+    struct.pack_into('<28I', code, 0xdc, 0x00008821, 0x3c028011, 0x9442606a, 0x3c138013, 0x2673dbb8, 0x24420001,
+                     0x3c018011, 0xa422606a, 0x0c03b6c9, 0x02e0a821, 0x24520001, 0x02402021,
+                     0x02b38021, 0x26050004, 0x0c03b688, 0xae000000, 0x26730010, 0xa2110009,
+                     0xa211000a, 0x26310001, 0x2a220021, 0x1440fff5, 0x26520010, 0x26f70210,
+                     0x26940020, 0x2a820040, 0x1440ffc0, 0x26d60020)
+    targets = {('INIT', 'InitStreaming'): code, ('MAIN', 'D_80102D1C'): bytes(80) + struct.pack('<I', 0x80010128),
+               ('MAIN', 'D_80010128'): b'TRANSTUN\0', ('INIT', 'D_INIT_8014C470'): b'1\0',
+               ('INIT', 'D_INIT_8014C45C'): b'\\%s\\VRAM%s.HOG;1\0'}
+    assert [row[:2] for row in joint.streaming_storage(targets)] == [(0x8012dbb8, 1056), (0x8012ff68, 22)]
+    for offset in (0x9c, 0x11c, 0x12c, 0x138, 0x140):
+        code[offset] ^= 1
+        with pytest.raises(ValueError, match='storage witness'):
+            list(joint.streaming_storage(targets))
+        code[offset] ^= 1
+    targets['INIT', 'D_INIT_8014C470'] = bytes(4)
+    with pytest.raises(ValueError, match='streaming filename'):
+        list(joint.streaming_storage(targets))

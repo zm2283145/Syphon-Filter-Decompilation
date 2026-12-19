@@ -7,7 +7,7 @@ Set SF_PSYQ_LIB to the 4.3 archive directory and optionally SF_PSYQ_LIB_44
 for CDREAD and SF_PSYQ_LIB_42 for MOVIE's VLC_C (default: sibling SDKs).
 SDK providers are code, not C recovery. Storage is never Data.
 INIT-call.elf checks uncredited MAIN calls against the closed INIT set;
-it is not a resident provider or a second copy of the overlay's credit.
+INIT-stream.elf checks the separate TCACHE placement. Neither gives credit.
 """
 from collections import defaultdict
 from dataclasses import dataclass, field
@@ -837,6 +837,35 @@ def list_storage(targets):
     yield 0x8011e680, 16 * 32, ('MAIN', name, 0x88, 'SfDamagePacketList')
 
 
+def streaming_storage(targets):
+    """INIT builds two banks of 33 sixteen-byte VRAM page records."""
+    name = 'InitStreaming'
+
+    def check(offset, *words):
+        check_storage_words(targets, 'INIT', name, offset, *words)
+
+    check(0x28, 0x0c0208d6, 0xafb00060, 0x3c1e8013, 0x27deff68, 0x0000b821, 0x0000a021)
+    check(0xdc, 0x00008821, 0x3c028011, 0x9442606a, 0x3c138013, 0x2673dbb8, 0x24420001,
+          0x3c018011, 0xa422606a, 0x0c03b6c9, 0x02e0a821, 0x24520001, 0x02402021,
+          0x02b38021, 0x26050004, 0x0c03b688, 0xae000000, 0x26730010, 0xa2110009,
+          0xa211000a, 0x26310001, 0x2a220021, 0x1440fff5, 0x26520010, 0x26f70210,
+          0x26940020, 0x2a820040, 0x1440ffc0, 0x26d60020)
+    yield 0x8012dbb8, 2 * 33 * 16, ('INIT', name, 0x118, 'gVRAMMap')
+
+    # The last level's second bank needs 21 characters and the terminator.
+    # Require the exact format, name pointer, suffix and call arguments.
+    check(0x60, 0x3c078015, 0x24e7c0a8, 0x3c028013, 0x84420c88, 0x3c038010, 0x24632d1c,
+          0x00021080, 0x12800003, 0x00431021, 0x3c078015, 0x24e7c470, 0x8c460000,
+          0x3c058015, 0x24a5c45c, 0x0c03b249, 0x03c02021, 0x27a40010, 0x0c037ad4, 0x03c02821)
+    names = targets['MAIN', 'D_80102D1C']
+    if (len(names) != 84 or struct.unpack_from('<I', names, 80)[0] != 0x80010128
+            or not targets['MAIN', 'D_80010128'].startswith(b'TRANSTUN\0')
+            or not targets['INIT', 'D_INIT_8014C470'].startswith(b'1\0')
+            or not targets['INIT', 'D_INIT_8014C45C'].startswith(b'\\%s\\VRAM%s.HOG;1\0')):
+        raise ValueError('Unexpected INIT streaming filename')
+    yield 0x8012ff68, 22, ('INIT', name, 0x98, 'sf_istream_name_8012FF68')
+
+
 def stream_request_storage(targets):
     name = 'InitStreamRequests'
     check_storage_words(targets, 'MAIN', name, 0, 0x00002021, 0x2405ffff, 0x00001821)
@@ -1602,7 +1631,7 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
     bank_spans = defaultdict(dict)
     for addr, size, proof in overlay_storage(targets, bounds):
         bank_spans[proof[0]].setdefault((addr, size), proof)
-    for evidence in (player_storage, sprite_storage, display_storage, request_storage, message_storage,
+    for evidence in (player_storage, streaming_storage, sprite_storage, display_storage, request_storage, message_storage,
                      polygon_storage, file_animation_storage, indexed_fields, hip_motion_storage,
                      collision_box_storage, fake_face_storage, collision_parameters, stream_request_storage,
                      los_hit_storage, list_storage, target_storage, scrim_rectangles, interface_storage,
@@ -2669,6 +2698,38 @@ def init_calls(folder, units, keys, imports, targets, gp, entries=INIT_CALLS):
     return calls
 
 
+def stream_calls(folder, units, keys, imports, targets, gp, cache):
+    """Prove the TCACHE placement separately, without resolving MAIN through an overlay."""
+    request, = (k for k in imports if units[k].bank == 'MAIN' and units[k].name == 'InitStreamRequests')
+    entry, = (k for k in imports if units[k].bank == 'INIT' and units[k].name == 'InitStreaming')
+    header, = (k for k in cache if units[k].bank == 'TCACHE' and units[k].name == 'tcacheOverlayId')
+    base = 'SfOverlayLoadBase'
+    unit = units[request]
+    elf = read_elf(unit.path)
+    code, = (s['data'] for s in elf['sections'] if s['name'] == '.text')
+    rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
+    refs = [(off, info & 255) for off, info in struct.iter_unpack('<II', rel)
+            if elf['symbols'][info >> 8]['name'] == base]
+    # These relocations only form the pointer stored to gTextureCache.
+    # Other banks sharing the load address are not evidence for this placement.
+    if (units[header].start != BSS_END or units[header].size != 4 or units[header].code
+            or targets['TCACHE', 'tcacheOverlayId'] != struct.pack('<I', 5)
+            or unit.bindings.get(base) != BSS_END or refs != [(0xc, 5), (0x10, 6)]
+            or struct.unpack_from('<II', code, 0xc) != (0x3c020000, 0x24420000)
+            or {r for r in imports[request] if r[0] == base} != {(base, 5, 0), (base, 6, 0)}
+            or ('sf_istream_InitStreamRequests', 4, 0) not in imports[entry]):
+        raise ValueError('Invalid streaming cache provider')
+    check_storage_words(targets, 'MAIN', unit.name, 0xc, 0x3c028014, 0x2442d630, 0x3c018011, 0xac226aa4)
+    selected = {k: units[k] for k in [*keys, request, entry, header]}
+    trace = {}
+    linked, missing = link(folder, 'INIT-stream', selected, imports, targets, gp, trace=trace)
+    if (missing or set(linked) != selected.keys() or request not in trace['edges'][entry]
+            or {k for k in linked if header in trace['edges'][k]} != {request}):
+        raise ValueError('Incomplete streaming proof: ' + str(missing))
+    return dict(image='INIT-stream.elf', caller=units[entry].name, callee=unit.name,
+                cache=units[header].name, provider=f'{header}.o')
+
+
 def init_dependencies(units, own, imports, closed, edges):
     """Include only real, previously linked INIT objects behind reviewed entry calls."""
     entries = {units[k].start: k for k in closed if units[k].code}
@@ -2780,7 +2841,7 @@ def joint_link(config, build, units, targets, scopes, prioritize=False):
         else:
             imports[key] = result
     bind_init_size(units, imports, scopes)
-    main, traces, init = [], {}, set()
+    main, traces, init, cache = [], {}, set(), []
     for bank in ['MAIN', *(s['id'] for s in scopes)]:
         own = [k for k in imports if units[k].bank == bank]
         borrowed = init_dependencies(units, own, imports, init, traces['INIT']['edges']) if init else []
@@ -2791,6 +2852,8 @@ def joint_link(config, build, units, targets, scopes, prioritize=False):
             raise ValueError('Lost co-resident INIT dependency: ' + bank)
         if bank == 'MAIN':
             main = keys
+        elif bank == 'TCACHE':
+            cache = keys
         elif bank == 'INIT':
             init = {k for k in keys if units[k].bank == 'INIT'}
         credited = [k for k in keys if units[k].bank == bank and not units[k].storage]
@@ -2820,6 +2883,8 @@ def joint_link(config, build, units, targets, scopes, prioritize=False):
             calls = init_calls(folder, units, keys, imports, targets, config['global_pointer'])
             report[bank]['uncredited_call'] = calls[0]
             report[bank]['additional_uncredited_calls'] = calls[1:]
+            report[bank]['uncredited_streaming'] = stream_calls(
+                folder, units, keys, imports, targets, config['global_pointer'], cache)
     matching.write_json(folder / 'report.json', report)
     if prioritize:
         from native_priorities import rank

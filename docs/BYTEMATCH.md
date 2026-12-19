@@ -1093,6 +1093,18 @@ cursor lines. The packet writers confirm the last word of each packet.
 `InitStreamRequests` and `StreamRequest` agree on thirty 36-byte slots
 and the free flag at offset 28. The table does not supply the overlay base.
 
+`INIT-stream.elf` checks the complete `InitStreaming` and
+`InitStreamRequests` functions together with TCACHE. The cache pointer store
+must resolve through the linked `tcacheOverlayId` at `0x8013D630`. The
+TCACHE, MOVIE and MENU images share that load address. The check proves
+the TCACHE placement and leaves both functions out of the totals. It does
+not establish when the game loads that bank.
+
+The INIT page loop uses two banks of 33 sixteen-byte records. The sector
+position starts at offset 4, with page indices at 9 and 10. The second
+bank's TRANSTUN filename requires 22 bytes including the terminator.
+These extents are startup-cleared MAIN storage.
+
 `EGSListInit` initializes 850 twelve-byte nodes, clearing the first previous
 pointer and the last next pointer. The damage packet allocator wraps its
 index at 16 and checks the used byte at offset 28 in each 32-byte slot.
