@@ -735,6 +735,22 @@ frame tick array. The four intervening US bytes do not occur in Italy.
 `EGSDisplayReinitCameras` resets three fields between retained display
 references. These views describe accesses only and add no data credit.
 
+Round48 adds **nine Italian sound functions and 972 verification bytes**.
+The [proofs](../regional/proofs/SCES_019.13_MAIN/round48-000.json) cover five
+contiguous windows between retained sound functions. Two fresh focused builds
+each reproduce 27 complete bodies, including the nine additions.
+
+`SoundRegisterMIDI` calls `SsSeqOpen` and `SsSepOpen`. `ShutdownSound` calls
+`SsQuit`. The three targets agree with the supplied PsyQ 4.3 sound library
+at all 175 relocation sites across both originals. The manifest records the
+neighboring functions, shared data references and module diagnostics. These
+are external call targets only.
+
+The original `DoSoundTick` switch and both callback paths independently
+identify the six words used by the VAB and XA setters and direct playback
+wrappers. The two indirect targets remain unresolved and the exception paths
+end at BREAK. This evidence adds no tick routine, SDK or data credit.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
