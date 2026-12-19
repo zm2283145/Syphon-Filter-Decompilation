@@ -837,6 +837,50 @@ def list_storage(targets):
     yield 0x8011e680, 16 * 32, ('MAIN', name, 0x88, 'SfDamagePacketList')
 
 
+def npc_generator_storage(targets):
+    """Each of five rotating generator IDs saves three bytes for restoration."""
+    # A live 36-byte runtime receives the index of its 76-byte level
+    # record as a halfword at +2, with the runtime pointer at +52.
+    check_storage_words(targets, 'INIT', 'InitCreateRuntimes', 0x64, 0x00009021, 0x00009821, 0x2690001c)
+    check_storage_words(targets, 'INIT', 'InitCreateRuntimes', 0xb4, 0xa612ffe6)
+    check_storage_words(targets, 'INIT', 'InitCreateRuntimes', 0xd0, 0x3c028011, 0x8c425ccc, 0xae00ffe8,
+                        0xae000000, 0x26100024, 0x02621021, 0xac540034, 0x0805348d, 0x26940024)
+    check_storage_words(targets, 'INIT', 'InitCreateRuntimes', 0x124, 0x26520001, 0x0242102a,
+                        0x1440ffd0, 0x2673004c)
+    name = 'NPCFindGobjIDForGenerator'
+    check_storage_words(targets, 'MAIN', name, 0, 0x00002021, 0x87860c5c, 0x3c058011, 0x8ca55ccc,
+                        0x97820e2a, 0, 0x24420001, 0xa7820e2a, 0x00021400, 0x00021403, 0x28420005,
+                        0x14400002, 0, 0xa7800e2a, 0x87830e2a, 0, 0x00c31821, 0x00031080, 0x00431021,
+                        0x00021080, 0x00431023, 0x00021080, 0x00451021, 0x8c430034, 0, 0x8c62001c,
+                        0, 0x8c420020, 0, 0x30420200, 0x14400004, 0, 0x84620002, 0x08017ba7, 0,
+                        0x24840001, 0x28820005, 0x1440ffde, 0x2402ffff)
+    name = 'NPCGenerate'
+    check_storage_words(targets, 'MAIN', name, 0x68, 0x0c017b80, 0, 0x00408821, 0x0620007f)
+    check_storage_words(targets, 'MAIN', name, 0x20c, 0x87830c5c, 0x93820d20, 0x96c50002, 0xaf840c64,
+                        0xaf840b40, 0x24420001, 0x02231823, 0xa3820d20, 0x00031040, 0x00431021,
+                        0xa7850b3c, 0x3c018013, 0x00220821, 0xa035d688, 0x3c018013, 0x00220821,
+                        0xa033d689, 0x3c018013, 0x00220821, 0xa030d68a)
+    check_storage_words(targets, 'MAIN', 'NPCObjDispatch', 0x5d4, 0x87830c5c, 0, 0x00431023,
+                        0x00022040, 0x00822021, 0x3c018013, 0x00240821, 0x9022d688, 0x3c018013,
+                        0x00240821, 0x9023d689, 0x00021200, 0x00a22825, 0x00031c00, 0x3c018013,
+                        0x00240821, 0x9022d68a)
+    yield 0x8012d688, 5 * 3, ('MAIN', name, 0x240, 'SfData_8012D688')
+
+
+def cas_slot_storage(targets):
+    # The clear writes the active byte and six words. Leave the two gaps
+    # to independently witnessed accesses, even when a slot is copied.
+    check_storage_words(targets, 'INIT', 'CASAnimInit', 8, 0x3c108013, 0x26109a90, 0x02002021,
+                        0xafbf0014, 0x0c0543de, 0x2405009e)
+    check_storage_words(targets, 'INIT', 'InitClearRecords', 4, 0x18a0000c, 0x00001821, 0xa0800000,
+                        0xac80000c, 0xac800010, 0xac800004, 0xac800008, 0xac800018, 0xac80001c,
+                        0x24630001, 0x0065102a, 0x1440fff6, 0x24840020)
+    for index in range(158):
+        base = 0x80129a90 + index * 32
+        for field, width, store in ((0, 1, 0xc), (4, 16, 0x18), (24, 8, 0x20)):
+            yield base + field, width, ('INIT', 'InitClearRecords', store, 'gCASAnimInfo')
+
+
 def streaming_storage(targets):
     """INIT builds two banks of 33 sixteen-byte VRAM page records."""
     name = 'InitStreaming'
@@ -1631,7 +1675,8 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
     bank_spans = defaultdict(dict)
     for addr, size, proof in overlay_storage(targets, bounds):
         bank_spans[proof[0]].setdefault((addr, size), proof)
-    for evidence in (player_storage, streaming_storage, sprite_storage, display_storage, request_storage, message_storage,
+    for evidence in (player_storage, streaming_storage, npc_generator_storage, cas_slot_storage,
+                     sprite_storage, display_storage, request_storage, message_storage,
                      polygon_storage, file_animation_storage, indexed_fields, hip_motion_storage,
                      collision_box_storage, fake_face_storage, collision_parameters, stream_request_storage,
                      los_hit_storage, list_storage, target_storage, scrim_rectangles, interface_storage,
@@ -1710,6 +1755,66 @@ def edge_limits(unit, asm):
         raise ValueError('Unexpected friendly edge limits: ' + unit.name)
     unit.numeric = limits
     return asm
+
+
+def callback_offsets(init, raw):
+    """Recover each callback list base from CASAnimInit's own relocation pair."""
+    elf = read_elf(init.path)
+    text, = (s['data'] for s in elf['sections'] if s['name'] == '.text')
+    rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
+    refs = defaultdict(list)
+    for off, info in struct.iter_unpack('<II', rel):
+        name = elf['symbols'][info >> 8]['name']
+        if name.startswith('sf_cas_cb_'):
+            refs[name].append((off, info & 255))
+    if len(refs) != 30:
+        raise ValueError('Unexpected number of CAS callback lists')
+    for name, entries in refs.items():
+        off = entries[0][0]
+        high, low = struct.unpack_from('<II', text, off)
+        value = address_pair(*struct.unpack_from('<II', raw, off))
+        if (entries != [(off, 5), (off + 4, 6)] or high & 0xffe0ffff != 0x3c000000
+                or low & 0xfc00ffff != 0x24000000 or (high >> 16 & 31) != (low >> 21 & 31)
+                or init.bindings[name] != value or name != f'sf_cas_cb_{value:08X}'):
+            raise ValueError('Unexpected CAS callback relocation: ' + name)
+        yield value
+
+
+def split_callback_lists(units, targets, folder):
+    """Preserve all compiler pairs, separating only independently referenced lists."""
+    table, = (u for u in units if u.bank == 'MAIN' and u.name == 'D_80103F94')
+    init, = (u for u in units if u.bank == 'INIT' and u.name == 'CASAnimInit')
+    raw = targets['MAIN', table.name]
+    starts = sorted(callback_offsets(init, targets['INIT', init.name]))
+    head, label, tail = table.path.read_text().partition(table.name + ':\n')
+    lines = tail.splitlines(keepends=True)
+    if (not label or not starts or starts[0] != table.start or len(raw) != table.size or table.size != 704
+            or len(lines) < 176 or any(not re.fullmatch(r'\s*\.word\s+-?\w+\s*', line) for line in lines[:176])):
+        raise ValueError('Unexpected CAS callback layout')
+    pieces = [head, label]
+    path = folder / 'cas-callbacks.s'
+    for base, end in zip(starts, starts[1:] + [table.start + table.size]):
+        begin = base - table.start
+        segment = raw[begin:end - table.start]
+        if (len(segment) < 16 or len(segment) != end - base or len(segment) % 8
+                or segment[-8:] != struct.pack('<iI', -1, 0)):
+            raise ValueError('Unexpected CAS callback boundary')
+        for offset, (frame, callback) in enumerate(struct.iter_unpack('<iI', segment[:-8])):
+            token = lines[begin // 4 + 2 * offset + 1].split()[1]
+            if frame < 0 or not callback or table.bindings.get(token) != callback:
+                raise ValueError('Unexpected CAS frame callback')
+        if begin:
+            name = f'sf_cas_cb_{base:08X}'
+            pieces.append(f'\t.globl\t{name}\n{name}:\n')
+            row = dict(table.row, name=name, address=base, size=len(segment), target_sha256=matching.sha(segment))
+            units.append(Unit('MAIN', row, path, False, table.bindings.copy()))
+            targets['MAIN', name] = segment
+        pieces.extend(lines[begin // 4:(end - table.start) // 4])
+    path.write_text(''.join(pieces + lines[176:]))
+    first = raw[:starts[1] - table.start]
+    table.path = path
+    table.row = dict(table.row, size=len(first), target_sha256=matching.sha(first))
+    targets['MAIN', table.name] = first
 
 
 def split_animation_lists(units, targets, folder):
@@ -2723,7 +2828,52 @@ def init_call_bytes(caller, site, symbol, delay, provider):
     return code
 
 
-def init_calls(folder, units, keys, imports, targets, gp, entries=INIT_CALLS):
+# Only complete handlers from the active-bank link can back these class slots.
+DISPATCH_CLASSES = (
+    ('GENObjDispatch', 'GENObjDispatch', (17, 25, 78)),
+    ('D_8002AB2C', 'SfNullObjDispatch', (41,)),
+    ('EFFECTSObjDispatch', 'EFFECTSObjDispatch', (54, 83, 117)),
+    ('D_8002CE64', 'ROTATINGObjDispatch', (63,)),
+)
+
+
+def dispatch_inputs(folder, table, first, selected, imports, targets):
+    """Relink the original R_MIPS_32 words for classes with closed handlers."""
+    elf = read_elf(table.path)
+    data, = (s['data'] for s in elf['sections'] if s['name'] == '.data')
+    rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.data')
+    refs = defaultdict(list)
+    for off, info in struct.iter_unpack('<II', rel):
+        symbol = elf['symbols'][info >> 8]
+        refs[off].append((symbol['name'], info & 255, symbol['section'], symbol['value']))
+    if table.start != 0x801028a4 or table.size != len(data) or len(data) != 128 * 4:
+        raise ValueError('Unexpected object dispatch table')
+    rows = []
+    for alias, name, classes in DISPATCH_CLASSES:
+        provider, = (k for k, u in selected.items() if u.bank == 'MAIN' and u.code and u.name == name)
+        if table.bindings.get(alias) != selected[provider].start:
+            raise ValueError('Unexpected dispatch provider: ' + name)
+        for number in classes:
+            off = 4 * number
+            if refs[off] != [(alias, 2, 0, 0)] or data[off:off + 4] != bytes(4):
+                raise ValueError(f'Unexpected dispatch relocation at class {number}')
+            key = first + len(rows)
+            label = f'__sf_dispatch_class_{number}'
+            path = folder / f'{key}.o'
+            slot = Unit('MAIN', dict(name=label, address=table.start + off, size=4), path, False,
+                        {alias: table.bindings[alias]})
+            asm = f'.data\n.globl {label}\n{label}:\n.word {alias}\n'
+            subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', path], input=asm.encode(), check=True)
+            imports[key] = inspect(slot, path)
+            if imports[key] != {(alias, 2, 0)}:
+                raise ValueError('Lost dispatch relocation')
+            selected[key] = slot
+            targets['MAIN', label] = targets['MAIN', table.name][off:off + 4]
+            rows.append(dict(class_id=number, handler=name, provider=f'{provider}.o', image='INIT-call.elf'))
+    return rows
+
+
+def init_calls(folder, units, keys, imports, targets, gp, entries=INIT_CALLS, table=None):
     """Link whole dispatchers when closed, otherwise prove only the reviewed call."""
     selected = {k: units[k] for k in keys}
     if any(u.bank not in ('MAIN', 'INIT') for u in selected.values()):
@@ -2755,10 +2905,11 @@ def init_calls(folder, units, keys, imports, targets, gp, entries=INIT_CALLS):
             targets[probe.bank, probe.name] = targets[caller.bank, name][site:site + 8]
         calls.append(dict(caller=name, address=hex(address), callee=callee, whole_caller=whole,
                           provider=f'{provider}.o', image='INIT-call.elf'))
+    slots = dispatch_inputs(folder, table, len(units) + len(entries), selected, imports, targets) if table else []
     linked, missing = link(folder, 'INIT-call', selected, imports, targets, gp)
     if missing or set(linked) != selected.keys():
         raise ValueError('Incomplete INIT call proof: ' + str(missing))
-    return calls
+    return calls, slots
 
 
 def stream_calls(folder, units, keys, imports, targets, gp, cache):
@@ -2884,6 +3035,7 @@ def joint_link(config, build, units, targets, scopes, prioritize=False):
     folder = build / 'joint'
     folder.mkdir(exist_ok=True)
     split_animation_lists(units, targets, folder)
+    split_callback_lists(units, targets, folder)
     assemble_data(units, folder)
     symbolic_assembly(units, folder)
     pool_literals(units, folder, targets)
@@ -2943,7 +3095,9 @@ def joint_link(config, build, units, targets, scopes, prioritize=False):
         if linked_init:
             report[bank]['init_imports'] = linked_init
         if bank == 'INIT':
-            calls = init_calls(folder, units, keys, imports, targets, config['global_pointer'])
+            table, = (u for u in units if u.bank == 'MAIN' and u.name == 'D_801028A4' and not u.code)
+            calls, slots = init_calls(folder, units, keys, imports, targets, config['global_pointer'], table=table)
+            report[bank]['uncredited_dispatch_slots'] = slots
             report[bank]['uncredited_call'] = calls[0]
             report[bank]['additional_uncredited_calls'] = calls[1:]
             report[bank]['uncredited_streaming'] = stream_calls(

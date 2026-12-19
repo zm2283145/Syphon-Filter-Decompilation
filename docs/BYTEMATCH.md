@@ -1004,6 +1004,27 @@ the exact INIT entry. The report keeps the player call in `uncredited_call`
 and lists the others in `additional_uncredited_calls`. MAIN gets no extra
 credit for these checks.
 
+The same INIT call image checks eight compiler-generated dispatch slots
+against complete handlers. Classes 17, 25 and 78 use `GENObjDispatch`, 54,
+83 and 117 use `EFFECTSObjDispatch`, 63 uses `ROTATINGObjDispatch` and 41
+uses `SfNullObjDispatch`. Each word needs its original zero-addend
+`R_MIPS_32` and the exact entry point. `uncredited_dispatch_slots` reports
+these checks separately. The 128-entry table remains open.
+
+`CASAnimInit` forms 30 distinct callback-list addresses with paired HI16
+and LO16 references. Each list contains frame and callback pairs, ending
+with `(-1, 0)`. The joint input labels these boundaries while preserving
+all 176 compiler words. A list earns data credit only when all of its
+callbacks link. `InitClearRecords` resets 158 CAS slots in 32-byte steps.
+The clear itself establishes only the active byte and six words per slot.
+
+`InitCreateRuntimes` stores each visible object's ID at offset 2.
+`NPCFindGobjIDForGenerator` searches five consecutive IDs. `NPCGenerate`
+stores generator, path and variant bytes at three times the ID relative
+to the generator base. `NPCObjDispatch` reads the same fields to save
+the NPC state. These 15 bytes of MAIN storage are separate from the
+active NPC list.
+
 `ClearHeapBelow` subtracts the INIT file length in words. Its original
 HI16 and LO16 relocations resolve to the distance from the first linked
 INIT data section to the end of the last one. Both must match the

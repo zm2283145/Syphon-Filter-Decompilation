@@ -1187,7 +1187,7 @@ def test_player_call_requires_init_and_unpatched_compiler_relocation(tmp_path):
         native_sdk.assemble_text(tmp_path, 0, caller, bytes(0x90) + struct.pack('<II', 0x0c000000 + addend, 0x27a50020),
                                  ['.reloc PLAYERObjDispatch+144,R_MIPS_26,SfOvlEntry_80153D88'])
         if not addend:
-            assert joint.init_calls(*args)[0]['provider'] == '1.o'
+            assert joint.init_calls(*args)[0][0]['provider'] == '1.o'
         else:
             with pytest.raises(ValueError, match='call relocation'):
                 joint.init_calls(*args)
@@ -1339,7 +1339,7 @@ def test_init_call_checks_whole_dispatcher_and_provider(tmp_path):
     imports = {0: joint.inspect(caller, caller.path), 1: set()}
     targets = {('MAIN', name): bytes(site) + struct.pack('<II', 0x0c053db4, delay), ('INIT', target): code}
     args = (tmp_path, [caller, callee], [1], imports, targets, '0x80115c68', [entry])
-    assert joint.init_calls(*args)[0]['whole_caller']
+    assert joint.init_calls(*args)[0][0]['whole_caller']
     targets['MAIN', name] = b'x' + targets['MAIN', name][1:]
     with pytest.raises(ValueError, match='Joint retail mismatch'):
         joint.init_calls(*args)
@@ -1414,3 +1414,101 @@ def test_init_streaming_needs_both_page_loops_and_complete_filename():
     targets['INIT', 'D_INIT_8014C470'] = bytes(4)
     with pytest.raises(ValueError, match='streaming filename'):
         list(joint.streaming_storage(targets))
+
+
+@pytest.mark.skipif(not all(shutil.which('mipsel-linux-gnu-' + tool) for tool in ('as', 'ld')),
+                    reason='requires matching binutils')
+def test_dispatch_slots_need_complete_handlers_and_original_relocations(tmp_path):
+    table = unit('D_801028A4', 0x801028a4, False)
+    table.path = tmp_path / 'table.o'
+    table.row['size'] = 128 * 4
+    words = ['0'] * 128
+    expected = bytearray(table.size)
+    selected, imports, targets = {}, {}, {('MAIN', table.name): expected}
+    for k, (alias, name, classes) in enumerate(joint.DISPATCH_CLASSES):
+        handler = unit(name, 0x80010000 + k * 8)
+        selected[k] = handler
+        code = struct.pack('<II', 0x03e00008, 0)
+        native_sdk.assemble_text(tmp_path, k, handler, code, [])
+        imports[k] = set()
+        targets['MAIN', name] = code
+        table.bindings[alias] = handler.start
+        for number in classes:
+            words[number] = alias
+            struct.pack_into('<I', expected, 4 * number, handler.start)
+
+    def assemble():
+        asm = '.data\n.globl D_801028A4\nD_801028A4:\n' + ''.join(f'.word {v}\n' for v in words)
+        subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', table.path], input=asm.encode(), check=True)
+
+    assemble()
+    args = (tmp_path, table, 4, selected, imports, targets)
+    slots = joint.dispatch_inputs(*args)
+    assert sorted(row['class_id'] for row in slots) == [17, 25, 41, 54, 63, 78, 83, 117]
+    assert joint.link(tmp_path, 'INIT-call', selected, imports, targets, '0x80115c68')[1] == {}
+    words[63] += '+4'
+    assemble()
+    with pytest.raises(ValueError, match='dispatch relocation'):
+        joint.dispatch_inputs(*args)
+    table.bindings['GENObjDispatch'] += 4
+    with pytest.raises(ValueError, match='dispatch provider'):
+        joint.dispatch_inputs(*args)
+
+
+def test_init_cas_clear_does_not_claim_unwritten_slot_fields():
+    init = bytes(8) + struct.pack('<6I', 0x3c108013, 0x26109a90, 0x02002021, 0xafbf0014, 0x0c0543de, 0x2405009e)
+    clear = bytes(4) + struct.pack('<13I', 0x18a0000c, 0x00001821, 0xa0800000, 0xac80000c, 0xac800010,
+                                  0xac800004, 0xac800008, 0xac800018, 0xac80001c, 0x24630001, 0x0065102a,
+                                  0x1440fff6, 0x24840020)
+    targets = {('INIT', 'CASAnimInit'): bytearray(init), ('INIT', 'InitClearRecords'): bytearray(clear)}
+    written = {p for addr, size, _ in joint.cas_slot_storage(targets) for p in range(addr, addr + size)}
+    assert len(written) == 158 * 25
+    assert {p - 0x80129a90 for p in written if p < 0x80129ab0} == {0, *range(4, 20), *range(24, 32)}
+    for key, offset in [('CASAnimInit', 0x1c), ('InitClearRecords', 0x34)]:
+        targets['INIT', key][offset] ^= 1
+        with pytest.raises(ValueError, match='storage witness'):
+            list(joint.cas_slot_storage(targets))
+        targets['INIT', key][offset] ^= 1
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_cas_lists_require_matching_entry_pairs_and_terminators(tmp_path):
+    table = unit('D_80103F94', 0x80103f94, False, callback=0x80024c40)
+    init = unit('CASAnimInit', 0x80150fbc)
+    init.bank = 'INIT'
+    table.path = tmp_path / 'callbacks.s'
+    text, retail, relocs, raw = bytearray(), bytearray(), [], bytearray()
+    lines = ['.globl D_80103F94', 'D_80103F94:']
+    for count in [1, 1] + [2] * 28:
+        addr = table.start + len(raw)
+        name = f'sf_cas_cb_{addr:08X}'
+        init.bindings[name] = addr
+        relocs.extend([f'.reloc CASAnimInit+{len(text)},R_MIPS_HI16,{name}',
+                       f'.reloc CASAnimInit+{len(text) + 4},R_MIPS_LO16,{name}'])
+        text.extend(struct.pack('<II', 0x3c040000, 0x24840000))
+        retail.extend(struct.pack('<II', 0x3c048010, 0x24840000 | (addr & 65535)))
+        for frame in range(count):
+            raw.extend(struct.pack('<II', frame, table.bindings['callback']))
+            lines.extend([f'.word {frame}', '.word callback'])
+        raw.extend(struct.pack('<iI', -1, 0))
+        lines.extend(['.word -1', '.word 0'])
+    table.row['size'] = len(raw)
+    init.row['size'] = len(text)
+    table.path.write_text('\n'.join(lines) + '\n')
+    native_sdk.assemble_text(tmp_path, 0, init, text, relocs)
+    units = [table, init]
+    targets = {('MAIN', table.name): raw, ('INIT', init.name): retail}
+    retail[4] ^= 1
+    with pytest.raises(ValueError, match='callback relocation'):
+        joint.split_callback_lists(units, targets, tmp_path)
+    retail[4] ^= 1
+    raw[8] ^= 1
+    with pytest.raises(ValueError, match='callback boundary'):
+        joint.split_callback_lists(units, targets, tmp_path)
+    raw[8] ^= 1
+    joint.split_callback_lists(units, targets, tmp_path)
+    lists = [u for u in units if not u.code]
+    assert len(lists) == 30
+    assert b''.join(targets['MAIN', u.name] for u in lists) == raw
+    joint.assemble_data(units, tmp_path)
+    assert all(joint.inspect(u, tmp_path / 'checked.o') == {('callback', 2, 0)} for u in lists)
