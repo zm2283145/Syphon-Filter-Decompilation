@@ -993,6 +993,30 @@ function and includes its actual INIT dependencies in the level ELF.
 `init_imports` identifies those objects; only INIT counts their bytes.
 Unqualified calls and data references cannot use those extra providers.
 
+`INIT-call.elf` also checks 19 calls from MAIN while INIT is resident.
+`GENObjDispatch`, `EFFECTSObjDispatch` and `ROTATINGObjDispatch` link in
+full in that image. The other 16 probes check the compiler's JAL and delay
+slot only. Each requires a zero-addend relocation and a closed function at
+the exact INIT entry. The report keeps the player call in `uncredited_call`
+and lists the others in `additional_uncredited_calls`. MAIN gets no extra
+credit for these checks.
+
+`ClearHeapBelow` subtracts the INIT file length in words. Its original
+HI16 and LO16 relocations resolve to the distance from the first linked
+INIT data section to the end of the last one. Both must match the
+authenticated file boundaries. `LoadPlayerAnimations` uses two separate
+filename tables within the compiler's `gActionInfo` block. The joint input
+retains every emitted word and filename relocation. Only the 151 fixed-list
+words and 21 eight-word rows link independently of the action descriptors.
+Level 13 fills all eight additional slots. `LevelLoadHMD` checks the next
+input word for termination, supporting 158 outputs in total.
+
+SUBWAY's objective callback setter resolves to the linked function at
+`0x8001747C`. Its original import name collides with MAIN's adjacent movie
+setter. TITLE clears eight halfwords backwards. `TitleBuildSlotMenu`
+increments the level pointer before each of its five reads, so its
+minus-four displacement requires no word before the slot array.
+
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They

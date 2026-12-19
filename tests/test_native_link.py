@@ -1132,18 +1132,18 @@ def test_player_call_requires_init_and_unpatched_compiler_relocation(tmp_path):
     native_sdk.assemble_text(tmp_path, 1, callee, code, [])
     args = (tmp_path, [caller, callee], [1], {1: set()},
             {('MAIN', caller.name): bytes(0x90) + struct.pack('<II', 0x0c054f62, 0x27a50020),
-             ('INIT', callee.name): code}, '0x80115c68')
+             ('INIT', callee.name): code}, '0x80115c68', joint.INIT_CALLS[:1])
     for addend in (0, 1):
         native_sdk.assemble_text(tmp_path, 0, caller, bytes(0x90) + struct.pack('<II', 0x0c000000 + addend, 0x27a50020),
                                  ['.reloc PLAYERObjDispatch+144,R_MIPS_26,SfOvlEntry_80153D88'])
         if not addend:
-            assert joint.player_call(*args)['provider'] == '1.o'
+            assert joint.init_calls(*args)[0]['provider'] == '1.o'
         else:
             with pytest.raises(ValueError, match='call relocation'):
-                joint.player_call(*args)
+                joint.init_calls(*args)
     callee.bank = 'PARK2'
     with pytest.raises(ValueError, match='closed INIT'):
-        joint.player_call(*args)
+        joint.init_calls(*args)
 
 
 @pytest.mark.skipif(not all(shutil.which('mipsel-linux-gnu-' + tool) for tool in ('as', 'ld')),
@@ -1165,3 +1165,134 @@ def test_real_joint_link_and_retail_mismatch(tmp_path):
     targets['MAIN', 'table'] = bytes(8)
     with pytest.raises(ValueError, match='Joint retail mismatch: table'):
         joint.link(tmp_path, 'MAIN', units, imports, targets, '0x80100000')
+
+
+def test_title_slot_arrays_need_exact_backward_clear_and_preincrement_loop():
+    menu = bytearray(0x68)
+    slots = bytearray(0xa8)
+    struct.pack_into('<8I', menu, 0x48, 0x24110007, 0x3403ffff, 0x3c028015, 0x2442b466,
+                     0xa4430000, 0x2631ffff, 0x0621fffd, 0x2442fffe)
+    struct.pack_into('<I', slots, 0x1c, 0x00002821)
+    struct.pack_into('<27I', slots, 0x3c,
+                     0x3c078015, 0x24e7b46c, 0x3c068015, 0x24c6b458, 0x00001821,
+                     0x2484000c, 0x24e70004, 0x24c60002, 0x2463000c,
+                     0x3c018015, 0x00230821, 0xac2aa85c, 0x3c018015,
+                     0x00230821, 0xac26a864, 0x8ce20000, 0, 0x18400005, 0x24a50001,
+                     0x00021080, 0x00491021, 0x08052722, 0xac820000, 0xac880000,
+                     0x28a20005, 0x1440ffec, 0x2484000c)
+    targets = {('TITLE', 'TitleBuildMenu'): menu, ('TITLE', 'TitleBuildSlotMenu'): slots}
+    assert [r[:2] for r in joint.title_slot_storage(targets)] == [(0x8014b458, 16), (0x8014b470, 20)]
+    for code, offset in ((menu, 0x48), (menu, 0x64), (slots, 0x54), (slots, 0x9c)):
+        code[offset] ^= 1
+        with pytest.raises(ValueError, match='storage witness'):
+            list(joint.title_slot_storage(targets))
+        code[offset] ^= 1
+
+
+@pytest.mark.skipif(not all(shutil.which('mipsel-linux-gnu-' + tool) for tool in ('as', 'ld')),
+                    reason='requires matching binutils')
+def test_init_length_requires_linked_file_boundaries(tmp_path):
+    symbol = 'SfAbs_00009038'
+    scope = dict(id='INIT', load_address=0x8014c0a8, file_size=0x9038)
+    first = unit('first', 0x8014c0a8, False)
+    last = unit('last', 0x801550d8, False)
+    caller = unit('ClearHeapBelow', 0x8014d744)
+    caller.row.update(size=0x2c, absolute_symbols=[dict(name=symbol, value=0x9038)])
+    units = [first, last, caller]
+    for u in units:
+        u.bank = 'INIT'
+    for i, u in enumerate(units[:2]):
+        u.path = tmp_path / f'{i}.s'
+        u.path.write_text(f'.globl {u.name}\n.data\n{u.name}:\n.word 1, 2\n')
+    joint.assemble_data(units, tmp_path)
+    raw = bytes(0x1c) + struct.pack('<4I', 0x3c020000, 0x24420000, 0x00021082, 0x00822023)
+    native_sdk.assemble_text(tmp_path, 2, caller, raw, [
+        f'.reloc ClearHeapBelow+28,R_MIPS_HI16,{symbol}',
+        f'.reloc ClearHeapBelow+32,R_MIPS_LO16,{symbol}'])
+    imports = {i: joint.inspect(u, tmp_path / f'{i}.o') for i, u in enumerate(units)}
+    caller.row['absolute_symbols'][0]['value'] += 1
+    with pytest.raises(ValueError, match='INIT file boundaries'):
+        joint.bind_init_size(units, imports, [scope])
+    caller.row['absolute_symbols'][0]['value'] -= 1
+    joint.bind_init_size(units, imports, [scope])
+    assert joint.close({0: first, 2: caller}, imports)[0] == [0]
+    assert joint.close({1: last, 2: caller}, imports)[0] == [1]
+    targets = {('INIT', u.name): struct.pack('<II', 1, 2) for u in units[:2]}
+    targets['INIT', caller.name] = raw[:0x1c] + struct.pack('<II', 0x3c020001, 0x24429038) + raw[0x24:]
+    assert joint.link(tmp_path, 'INIT', dict(enumerate(units)), imports, targets, '0x80100000') == ([0, 1, 2], {})
+
+
+@pytest.mark.skipif(not all(shutil.which('mipsel-linux-gnu-' + tool) for tool in ('as', 'objcopy')),
+                    reason='requires matching binutils')
+def test_subway_setter_must_bind_the_objective_callback_not_the_movie_callback(tmp_path):
+    movie = unit('LevelSetObjectiveInstructionsCallback', 0x8001746c)
+    objective = unit('sub_8001747C', 0x8001747c)
+    caller = unit('SubwayObjectiveInstructions', 0x80148590, LevelSetObjectiveInstructionsCallback=movie.start)
+    caller.bank = 'SUBWAY'
+    caller.row['size'] = 16
+    native_sdk.assemble_text(tmp_path, 2, caller, bytes(8) + struct.pack('<II', 0x0c000000, 0x00002021),
+                             [f'.reloc {caller.name}+8,R_MIPS_26,{movie.name}'])
+    with pytest.raises(ValueError, match='objective setter binding'):
+        joint.subway_objective_setter(caller, tmp_path)
+    caller.bindings[movie.name] = objective.start
+    joint.subway_objective_setter(caller, tmp_path)
+    imports = {0: set(), 1: set(), 2: joint.inspect(caller, tmp_path / 'checked.o')}
+    assert imports[2] == {(objective.name, 4, 0)}
+    assert joint.close({0: movie, 2: caller}, imports)[0] == [0]
+    assert joint.close({0: movie, 1: objective, 2: caller}, imports)[0] == [0, 1, 2]
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_animation_lists_keep_each_compiler_word_and_provider_dependency(tmp_path):
+    source = tmp_path / 'source.s'
+    actions = unit('gActionInfo', 0x801097d4, False, filename=0x80010100)
+    actions.row['size'] = 1507 * 4
+    neighbor = unit('D_8010AF60', 0x8010af60, False)
+    actions.path = neighbor.path = source
+    words = ['0'] * 1188 + ['filename'] * 150 + ['0'] + ['filename'] * 168
+    source.write_text('\t.globl\tgActionInfo\ngActionInfo:\n' +
+                      ''.join(f'\t.word\t{word}\n' for word in words) +
+                      '\t.globl\tD_8010AF60\nD_8010AF60:\n.word 0, 0\n')
+    units = [actions, neighbor]
+    raw = b''.join(struct.pack('<I', 0 if word == '0' else 0x80010100) for word in words)
+    targets = {('MAIN', actions.name): raw}
+    actions.bindings['filename'] += 4
+    with pytest.raises(ValueError, match='filename reference'):
+        joint.split_animation_lists(units, targets, tmp_path)
+    actions.bindings['filename'] -= 4
+    joint.split_animation_lists(units, targets, tmp_path)
+    assert [(u.start, u.size) for u in units] == [
+        (0x801097d4, 4752), (0x8010af60, 8), (0x8010aa64, 604), (0x8010acc0, 672)]
+    assert b''.join(targets['MAIN', u.name] for u in (actions, *units[2:])) == raw
+    joint.assemble_data(units, tmp_path)
+    imports = {k: joint.inspect(u, tmp_path / f'check{k}.o') for k, u in enumerate(units)}
+    assert imports[2] == imports[3] == {('filename', 2, 0)}
+    assert joint.close(dict(enumerate(units)), imports)[0] == [0, 1]
+    units.append(unit('filename', 0x80010100, False))
+    imports[4] = set()
+    assert joint.close(dict(enumerate(units)), imports)[0] == [0, 1, 2, 3, 4]
+
+
+@pytest.mark.skipif(not all(shutil.which('mipsel-linux-gnu-' + tool) for tool in ('as', 'ld')),
+                    reason='requires matching binutils')
+def test_init_call_checks_whole_dispatcher_and_provider(tmp_path):
+    entry = next(row for row in joint.INIT_CALLS if row[0] == 'GENObjDispatch')
+    name, site, symbol, delay, target = entry
+    caller = unit(name, 0x80021000, GENObjInit=0x8014f6d0)
+    caller.row['size'] = site + 8
+    callee = unit(target, 0x8014f6d0)
+    callee.bank = 'INIT'
+    code = struct.pack('<II', 0x03e00008, 0)
+    native_sdk.assemble_text(tmp_path, 1, callee, code, [])
+    native_sdk.assemble_text(tmp_path, 0, caller, bytes(site) + struct.pack('<II', 0x0c000000, delay),
+                             [f'.reloc {name}+{site},R_MIPS_26,{symbol}'])
+    imports = {0: joint.inspect(caller, caller.path), 1: set()}
+    targets = {('MAIN', name): bytes(site) + struct.pack('<II', 0x0c053db4, delay), ('INIT', target): code}
+    args = (tmp_path, [caller, callee], [1], imports, targets, '0x80115c68', [entry])
+    assert joint.init_calls(*args)[0]['whole_caller']
+    targets['MAIN', name] = b'x' + targets['MAIN', name][1:]
+    with pytest.raises(ValueError, match='Joint retail mismatch'):
+        joint.init_calls(*args)
+    caller.bindings[symbol] += 4
+    with pytest.raises(ValueError, match='call relocation'):
+        joint.init_calls(*args)

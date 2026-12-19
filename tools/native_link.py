@@ -6,7 +6,7 @@ and the final ELF comparison appear in local/build/ps1/joint/report.json.
 Set SF_PSYQ_LIB to the 4.3 archive directory and optionally SF_PSYQ_LIB_44
 for CDREAD and SF_PSYQ_LIB_42 for MOVIE's VLC_C (default: sibling SDKs).
 SDK providers are code, not C recovery. Storage is never Data.
-INIT-call.elf checks one uncredited MAIN call against the closed INIT set;
+INIT-call.elf checks uncredited MAIN calls against the closed INIT set;
 it is not a resident provider or a second copy of the overlay's credit.
 """
 from collections import defaultdict
@@ -39,6 +39,7 @@ class Unit:
     widths: dict = field(default_factory=dict)
     peers: set = field(default_factory=set)
     numeric: dict = field(default_factory=dict)
+    init_bounds: tuple[int, int] | None = None
 
     @property
     def start(self):
@@ -676,6 +677,28 @@ def title_poly_storage(targets):
     yield 0x8014b064, 36, ('TITLE', name, 0xd0, 'sf_title_poly_8014B064')
 
 
+def title_slot_storage(targets):
+    # TitleBuildMenu initializes eight halfwords from element seven down to
+    # zero. The next word is the new-menu flag, not part of this array.
+    check_storage_words(targets, 'TITLE', 'TitleBuildMenu', 0x48,
+                        0x24110007, 0x3403ffff, 0x3c028015, 0x2442b466,
+                        0xa4430000, 0x2631ffff, 0x0621fffd, 0x2442fffe)
+    yield 0x8014b458, 16, ('TITLE', 'TitleBuildMenu', 0x58, 'sf_title_strings_8014B458')
+
+    # A3 starts one word before the levels. The increment at the loop
+    # head precedes every load, including the first of the five slots.
+    name = 'TitleBuildSlotMenu'
+    check_storage_words(targets, 'TITLE', name, 0x1c, 0x00002821)
+    check_storage_words(targets, 'TITLE', name, 0x3c,
+                        0x3c078015, 0x24e7b46c, 0x3c068015, 0x24c6b458, 0x00001821,
+                        0x2484000c, 0x24e70004, 0x24c60002, 0x2463000c,
+                        0x3c018015, 0x00230821, 0xac2aa85c, 0x3c018015,
+                        0x00230821, 0xac26a864, 0x8ce20000, 0, 0x18400005, 0x24a50001,
+                        0x00021080, 0x00491021, 0x08052722, 0xac820000, 0xac880000,
+                        0x28a20005, 0x1440ffec, 0x2484000c)
+    yield 0x8014b470, 20, ('TITLE', name, 0x78, 'sf_title_slot_levels_8014B470')
+
+
 def title_sprite_storage(targets):
     name = 'TitleLoadMenuSprites'
     check_storage_words(targets, 'TITLE', name, 0x7c, 0x00008821, 0x0000a021, 0x27b20018)
@@ -760,7 +783,7 @@ def objective_text_storage(targets):
 
 def overlay_storage(targets, bounds):
     for evidence in (overlay_target_storage, menu_storage, train_storage, flashlight_storage,
-                     park2_normal_storage, title_poly_storage, title_sprite_storage, shake_storage,
+                     park2_normal_storage, title_poly_storage, title_slot_storage, title_sprite_storage, shake_storage,
                      objective_text_storage):
         for addr, size, proof in evidence(targets):
             bank = proof[0]
@@ -1470,13 +1493,17 @@ def player_storage(targets):
     check('MAIN', 'EGSFrameCreate', 0x20, 0xae060000)
     yield 0x80116a80, 8, ('INIT', name, 0x224, 'frame pointers')
 
-    # LevelLoadHMD passes &out[base+i] for each non-null file. Only claim
-    # the fixed list at base zero, not the level-dependent entries at 150.
+    # LevelLoadHMD passes &out[base+i] for each non-null file.
     name = 'LoadPlayerAnimations'
     check('INIT', name, 0x10, 0x3c048011, 0x2484aa64, 0x3c058012, 0x24a57dc0, 0x08054e8e, 0x00003021)
-    check('INIT', name, 0x98, 0x0c005c6a, 0)
-    files = struct.unpack_from('<151I', targets['MAIN', 'gActionInfo'], 0x8010aa64 - 0x801097d4)
-    if not all(files[:-1]) or files[-1]:
+    check('INIT', name, 0x28, 0x00002821, 0x3c078013, 0x24e70c88, 0x3c068011, 0x24c6acc0,
+          0x3c048014, 0x2484c6b0, 0x84e30000, 0x00051080, 0x00031940, 0x00661821, 0x00431021,
+          0x8c420000, 0, 0x14400003, 0, 0x08054e85, 0xac800000, 0xac820000, 0x24a50001,
+          0x28a20008, 0x1440fff1, 0x24840004, 0x3c048014, 0x2484c6b0, 0x3c058012, 0x24a57dc0,
+          0x24060096, 0x0c005c6a, 0)
+    files = struct.unpack('<151I', targets['MAIN', 'sf_ianim_gabe_files_8010AA64'])
+    rows = list(struct.iter_unpack('<8I', targets['MAIN', 'sf_ianim_addl_files_8010ACC0']))
+    if not all(files[:-1]) or files[-1] or len(rows) != 21 or not all(rows[13]):
         raise ValueError('Unexpected animation file list')
     check('MAIN', 'LevelLoadHMD', 8, 0x00a0a021)
     check('MAIN', 'LevelLoadHMD', 0x10, 0x00c09821)
@@ -1485,7 +1512,11 @@ def player_storage(targets):
           0x0c037f59, 0x02863021, 0x8e020000, 0, 0x1440fff6, 0x26310001)
     check('MAIN', 'EGSHogGetBlockByName', 0x18, 0x00c0a021)
     check('MAIN', 'EGSHogGetBlockByName', 0x120, 0xae830000)
-    yield 0x80127dc0, 150 * 4, ('INIT', name, 0x1c, 'animation outputs')
+    # Level 13 fills all eight slots. The next loop test in LevelLoadHMD
+    # reads the following word too, without a ninth copy from the level row.
+    yield 0x80127dc0, (150 + 8) * 4, ('INIT', name, 0x90, 'animation outputs')
+    yield 0x8013c6b0, 8 * 4, ('INIT', name, 0x70, 'level animation filenames')
+    yield 0x8013c6d0, 4, ('MAIN', 'LevelLoadHMD', 0x68, 'next filename test')
 
 
 def camera_word(targets, gp):
@@ -1650,6 +1681,46 @@ def edge_limits(unit, asm):
         raise ValueError('Unexpected friendly edge limits: ' + unit.name)
     unit.numeric = limits
     return asm
+
+
+def split_animation_lists(units, targets, folder):
+    """Label two independently addressed tables in the compiler's gActionInfo block."""
+    owner, = (u for u in units if u.bank == 'MAIN' and u.name == 'gActionInfo')
+    raw = targets['MAIN', owner.name]
+    if owner.start != 0x801097d4 or owner.size != len(raw) or len(raw) != 1507 * 4:
+        raise ValueError('Unexpected animation data extent')
+    source = owner.path.read_text()
+    head, label, tail = source.partition('gActionInfo:\n')
+    block, boundary, rest = tail.partition('\t.globl\tD_8010AF60\n')
+    words = block.splitlines(keepends=True)
+    if (not label or not boundary or len(words) != 1507 or
+            any(not re.fullmatch(r'\s*\.word\s+\w+\s*', line) for line in words)):
+        raise ValueError('Unexpected compiler animation data layout')
+    # Preserve every emitted .word and its relocation. Check each filename
+    # pointer before separating it from the unresolved action descriptors.
+    for line, (value,) in zip(words[1188:], struct.iter_unpack('<I', raw[1188 * 4:])):
+        token = line.split()[1]
+        if (value and owner.bindings.get(token) != value) or (not value and token != '0'):
+            raise ValueError('Unexpected animation filename reference')
+    original = owner.path
+    path = folder / 'animation-lists.s'
+    for unit in units:
+        if unit.path == original:
+            unit.path = path
+    pieces = [head, label, *words[:1188]]
+    for name, base, count in [('sf_ianim_gabe_files_8010AA64', 0x8010aa64, 151),
+                              ('sf_ianim_addl_files_8010ACC0', 0x8010acc0, 21 * 8)]:
+        offset = base - owner.start
+        pieces.append(f'\t.globl\t{name}\n{name}:\n')
+        pieces.extend(words[offset // 4:offset // 4 + count])
+        segment = raw[offset:offset + count * 4]
+        row = dict(owner.row, name=name, address=base, size=len(segment), target_sha256=matching.sha(segment))
+        units.append(Unit('MAIN', row, path, False, owner.bindings.copy()))
+        targets['MAIN', name] = segment
+    path.write_text(''.join(pieces) + boundary + rest)
+    prefix = raw[:1188 * 4]
+    owner.row = dict(owner.row, size=len(prefix), target_sha256=matching.sha(prefix))
+    targets['MAIN', owner.name] = prefix
 
 
 def assemble_data(units, folder):
@@ -2179,6 +2250,15 @@ def inspect(unit, output):
                     # SLTU compares against the exclusive end; it needs the
                     # buffer provider, not a byte of the next allocation.
                     addend = 0
+                if (unit.bank == 'TITLE' and unit.name == 'TitleBuildSlotMenu'
+                        and symbol['name'] == 'sf_title_slot_levels_8014B470'
+                        and kind == 6 and offset == 0x40 and addend == -4
+                        and word == 0x24e7fffc and struct.unpack_from('<I', content, 0x54)[0] == 0x24e70004
+                        and struct.unpack_from('<I', content, 0x78)[0] == 0x8ce20000):
+                    # See title_slot_storage. Require the entire five-word
+                    # provider and leave the compiler's -4 relocation intact.
+                    addend = 0
+                    unit.widths[symbol['name'], 0] = 20
                 if (unit.name == 'SoundSeqCallback' and symbol['name'] == 'SfByte_80116868'
                         and kind == 6 and midi_index(content, offset, addend)):
                     addend = 0
@@ -2278,6 +2358,53 @@ def inspect(unit, output):
         struct.pack_into('<I', obj, shoff + table_index * stride + 20, unit.table['size'])
     output.write_bytes(obj)
     return imports
+
+
+def bind_init_size(units, imports, scopes):
+    """ClearHeapBelow subtracts the overlay length in words, not a RAM pointer."""
+    scope, = (s for s in scopes if s['id'] == 'INIT')
+    base, size = integer(scope['load_address']), integer(scope['file_size'])
+    first, = (k for k in imports if units[k].bank == 'INIT' and units[k].start == base)
+    last, = (k for k in imports if units[k].bank == 'INIT' and units[k].start + units[k].size == base + size)
+    key, = (k for k in imports if units[k].bank == 'INIT' and units[k].name == 'ClearHeapBelow')
+    caller = units[key]
+    symbol = 'SfAbs_00009038'
+    absolute, = caller.row['absolute_symbols']
+    if (absolute['name'] != symbol or integer(absolute['value']) != size or
+            any(units[k].code or units[k].storage for k in (first, last))):
+        raise ValueError('Invalid INIT file boundaries')
+    elf = read_elf(caller.path)
+    code, = (s['data'] for s in elf['sections'] if s['name'] == '.text')
+    rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
+    refs = [(off, info & 255) for off, info in struct.iter_unpack('<II', rel)
+            if elf['symbols'][info >> 8]['name'] == symbol]
+    if (refs != [(0x1c, 5), (0x20, 6)] or
+            struct.unpack_from('<4I', code, 0x1c) != (0x3c020000, 0x24420000, 0x00021082, 0x00822023)):
+        raise ValueError('Unexpected INIT length computation')
+    # Retain both relocations. Their linker expression requires the real
+    # boundary objects to survive closure and table pruning.
+    imports[key].remove((symbol, 5, 0))
+    imports[key].remove((symbol, 6, 0))
+    caller.init_bounds = first, last
+    caller.peers.update(caller.init_bounds)
+
+
+def subway_objective_setter(unit, folder):
+    """Disambiguate one overlay import from MAIN's adjacent movie setter."""
+    old, new = 'LevelSetObjectiveInstructionsCallback', 'sub_8001747C'
+    if unit.bindings.get(old) != 0x8001747c or new in unit.bindings:
+        raise ValueError('Unexpected SUBWAY objective setter binding')
+    elf = read_elf(unit.path)
+    rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
+    refs = [(off, info & 255) for off, info in struct.iter_unpack('<II', rel)
+            if elf['symbols'][info >> 8]['name'] == old]
+    code, = (s['data'] for s in elf['sections'] if s['name'] == '.text')
+    if refs != [(8, 4)] or struct.unpack_from('<II', code, 8) != (0x0c000000, 0x00002021):
+        raise ValueError('Unexpected SUBWAY objective setter call')
+    path = folder / 'subway-objective.o'
+    subprocess.run(['mipsel-linux-gnu-objcopy', '--redefine-sym', f'{old}={new}', unit.path, path], check=True)
+    unit.path = path
+    unit.bindings[new] = unit.bindings.pop(old)
 
 
 def close(units, imports, trace=None):
@@ -2408,6 +2535,10 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=()):
     if len(keys) < 2:
         raise ValueError('No joint link for ' + bank)
     lines = [f'_gp = {gp};', 'SECTIONS {']
+    bounds = [units[k].init_bounds for k in keys if units[k].init_bounds]
+    if bounds:
+        (first, last), = bounds
+        lines.append(f'SfAbs_00009038 = ADDR(.u{last}) + SIZEOF(.u{last}) - ADDR(.u{first});')
     assignments = defaultdict(list)
     for name, (key, address) in aliases.items():
         assignments[key].append(f'{name} = . + {address - units[key].start};')
@@ -2430,6 +2561,10 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=()):
             or any(s['name'] and not s['section'] for s in elf['symbols'])):
         raise ValueError('Unexpected output sections: ' + bank)
     labels = {s['name']: s for s in elf['symbols'] if s['binding']}
+    if bounds:
+        size = labels['SfAbs_00009038']
+        if size['section'] != 0xfff1 or size['value'] != units[last].start + units[last].size - units[first].start:
+            raise ValueError('Invalid linked INIT length')
     for name, (owner, value) in aliases.items():
         if labels[name]['section'] != sections[f'.u{owner}'][0] or labels[name]['value'] != value:
             raise ValueError('Alias not backed by its provider: ' + name)
@@ -2457,15 +2592,32 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=()):
     return keys, missing
 
 
-def player_call(folder, units, keys, imports, targets, gp):
-    """Relink only the compiler's JAL and delay slot, never the open dispatcher."""
-    caller, = (u for u in units if u.bank == 'MAIN' and u.name == 'PLAYERObjDispatch')
-    providers = [k for k in keys if units[k].bank == 'INIT' and units[k].name == 'PlayerInit' and units[k].code]
-    if len(providers) != 1 or any(units[k].bank not in ('MAIN', 'INIT') for k in keys):
-        raise ValueError('Expected a closed INIT PlayerInit provider')
-    provider = providers[0]
-    symbol = 'SfOvlEntry_80153D88'
-    site = 0x90
+# Reviewed MAIN relocation sites while INIT is resident. The delay slot is
+# part of each check. Identical addresses in other overlays grant no credit.
+INIT_CALLS = (
+    ('PLAYERObjDispatch',   0x090, 'SfOvlEntry_80153D88',       0x27a50020, 'PlayerInit'),
+    ('EFFECTSObjDispatch',  0x208, 'SfOvlEntry_8014F344',       0x00c02021, 'EFFECTSObjInit'),
+    ('ROTATINGObjDispatch', 0x12c, 'SfOvlEntry_801502F0',       0x02002021, 'ROTATINGObjInit'),
+    ('GENObjDispatch',      0x0b0, 'GENObjInit',                0x02002021, 'InitGENObjInit'),
+    ('GLASSObjDispatch',    0x470, 'SfOvlEntry_8014F818',       0x02202821, 'GLASSObjInit'),
+    ('LIGHTObjDispatch',    0xa48, 'SfOvlEntry_8014FD78',       0x02002821, 'LIGHTObjInit'),
+    ('CAMERAObjDispatch',   0x7f8, 'SfOvlEntry_8015389C',       0x24050001, 'InitAttachObjectPath'),
+    ('ObjectFireDispatch',  0x2b0, 'SfInitFireObject_8014F5CC', 0x02202821, 'FIREObjInit'),
+    ('sub_80091D08',        0x58c, 'SfOvlEntry_80150E9C',       0x02202821, 'InitConfigureSwitchObject'),
+    ('INTERACTObjDispatch', 0x694, 'SfOvlEntry_8014FA84',       0x02202821, 'INTERACTObjInit'),
+    ('DOORObjDispatch',     0xa94, 'SfOvlEntry_8014F04C',       0x02802821, 'DOORObjInit'),
+    ('TGTObjDispatch',      0xa08, 'SfOvlEntry_80150C64',       0x00052c03, 'TGTObjInit'),
+    ('NPCObjDispatch',      0x088, 'SfOvlEntry_8014C94C',       0x00000000, 'LevelCreateGOBJ'),
+    ('SWITCHObjDispatch',   0x820, 'SfOvlEntry_8015037C',       0x00052c03, 'SWITCHObjInit'),
+    ('ELEVATORObjDispatch', 0x708, 'ELEVATORObjInit',           0x02402821, 'ELEVATORObjInit'),
+    ('AUTOPICKUPObjDispatch', 0x468, 'SfOvlEntry_8014EDBC',     0x02002021, 'AUTOPICKUPObjInit'),
+    ('NPCGenDispatch',      0x0bc, 'SfOvlEntry_8014C94C',       0x00042403, 'LevelCreateGOBJ'),
+    ('LASERObjDispatch',    0x1cc, 'SfOvlEntry_8014FCA0',       0x02002021, 'LASERObjInit'),
+    ('EFFECTS2ObjDispatch', 0x208, 'SfOvlEntry_8014F400',       0x02002021, 'InitResetObject'),
+)
+
+
+def init_call_bytes(caller, site, symbol, delay, provider):
     elf = read_elf(caller.path)
     text, = (s for s in elf['sections'] if s['name'] == '.text')
     rel, = (s for s in elf['sections'] if s['type'] == 9 and s['name'] == '.rel.text')
@@ -2473,24 +2625,48 @@ def player_call(folder, units, keys, imports, targets, gp):
             if site <= off < site + 8]
     code = text['data'][site:site + 8]
     if (elf['type'] != 1 or len(refs) != 1 or refs[0][:2] != (site, 4) or refs[0][2]['name'] != symbol
-            or refs[0][2]['section'] or refs[0][2]['value'] or caller.bindings[symbol] != units[provider].start
-            or struct.unpack('<II', code) != (0x0c000000, 0x27a50020)):
+            or refs[0][2]['section'] or refs[0][2]['value'] or caller.bindings.get(symbol) != provider.start
+            or struct.unpack('<II', code) != (0x0c000000, delay)):
         raise ValueError('Unexpected MAIN to INIT call relocation')
-    key = len(units)
-    probe = Unit('MAIN', dict(name='__sf_init_call', address=caller.start + site, size=8),
-                 folder / f'{key}.o', True, {symbol: units[provider].start})
-    assemble_text(folder, key, probe, code, [f'.reloc {probe.name},R_MIPS_26,{symbol}'])
-    if inspect(probe, probe.path) != {(symbol, 4, 0)}:
-        raise ValueError('Lost INIT call relocation')
+    return code
+
+
+def init_calls(folder, units, keys, imports, targets, gp, entries=INIT_CALLS):
+    """Link whole dispatchers when closed, otherwise prove only the reviewed call."""
     selected = {k: units[k] for k in keys}
-    selected[key] = probe
-    expected = targets[caller.bank, caller.name][site:site + 8]
-    linked, missing = link(folder, 'INIT-call', selected, {**imports, key: {(symbol, 4, 0)}},
-                           {**targets, (probe.bank, probe.name): expected}, gp)
+    if any(u.bank not in ('MAIN', 'INIT') for u in selected.values()):
+        raise ValueError('Expected closed INIT and MAIN providers only')
+    imports, targets = imports.copy(), targets.copy()
+    calls = []
+    for key, (name, site, symbol, delay, callee) in enumerate(entries, len(units)):
+        caller_key, = (k for k, u in enumerate(units) if u.bank == 'MAIN' and u.name == name and u.code)
+        caller = units[caller_key]
+        providers = [k for k in keys if units[k].bank == 'INIT' and units[k].name == callee and units[k].code]
+        if len(providers) != 1:
+            raise ValueError('Expected a closed INIT provider for ' + name)
+        provider = providers[0]
+        code = init_call_bytes(caller, site, symbol, delay, units[provider])
+        address = caller.start + site
+        whole = name in ('GENObjDispatch', 'ROTATINGObjDispatch', 'EFFECTSObjDispatch')
+        if whole:
+            if (symbol, 4, 0) not in imports[caller_key]:
+                raise ValueError('Lost INIT entry call in ' + name)
+            selected[caller_key] = caller
+        else:
+            probe = Unit('MAIN', dict(name='__sf_init_call_' + name, address=address, size=8),
+                         folder / f'{key}.o', True, {symbol: units[provider].start})
+            assemble_text(folder, key, probe, code, [f'.reloc {probe.name},R_MIPS_26,{symbol}'])
+            imports[key] = inspect(probe, probe.path)
+            if imports[key] != {(symbol, 4, 0)}:
+                raise ValueError('Lost INIT call relocation')
+            selected[key] = probe
+            targets[probe.bank, probe.name] = targets[caller.bank, name][site:site + 8]
+        calls.append(dict(caller=name, address=hex(address), callee=callee, whole_caller=whole,
+                          provider=f'{provider}.o', image='INIT-call.elf'))
+    linked, missing = link(folder, 'INIT-call', selected, imports, targets, gp)
     if missing or set(linked) != selected.keys():
-        raise ValueError('Incomplete INIT call proof')
-    return dict(caller=caller.name, address=hex(probe.start), callee=units[provider].name,
-                provider=f'{provider}.o', image='INIT-call.elf')
+        raise ValueError('Incomplete INIT call proof: ' + str(missing))
+    return calls
 
 
 def init_dependencies(units, own, imports, closed, edges):
@@ -2583,6 +2759,7 @@ def assemble_movie_sdk(config, scopes, units, targets, folder):
 def joint_link(config, build, units, targets, scopes, prioritize=False):
     folder = build / 'joint'
     folder.mkdir(exist_ok=True)
+    split_animation_lists(units, targets, folder)
     assemble_data(units, folder)
     symbolic_assembly(units, folder)
     pool_literals(units, folder, targets)
@@ -2595,11 +2772,14 @@ def joint_link(config, build, units, targets, scopes, prioritize=False):
         if key in excluded:
             continue
         unit.peers.update(peers.get(key, set()))
+        if unit.bank == 'SUBWAY' and unit.name == 'SubwayObjectiveInstructions':
+            subway_objective_setter(unit, folder)
         result = set() if unit.storage else inspect(unit, folder / f'{key}.o')
         if isinstance(result, str):
             excluded[key] = result
         else:
             imports[key] = result
+    bind_init_size(units, imports, scopes)
     main, traces, init = [], {}, set()
     for bank in ['MAIN', *(s['id'] for s in scopes)]:
         own = [k for k in imports if units[k].bank == bank]
@@ -2637,8 +2817,9 @@ def joint_link(config, build, units, targets, scopes, prioritize=False):
         if linked_init:
             report[bank]['init_imports'] = linked_init
         if bank == 'INIT':
-            report[bank]['uncredited_call'] = player_call(folder, units, keys, imports, targets,
-                                                          config['global_pointer'])
+            calls = init_calls(folder, units, keys, imports, targets, config['global_pointer'])
+            report[bank]['uncredited_call'] = calls[0]
+            report[bank]['additional_uncredited_calls'] = calls[1:]
     matching.write_json(folder / 'report.json', report)
     if prioritize:
         from native_priorities import rank
