@@ -718,6 +718,23 @@ That 528-byte span keeps its boundaries and zero credit under a neutral name.
 The 132-byte distance routine is at `0x8001738C`. All prior exact rows and
 the supported overlay coverage are preserved.
 
+Round47 adds **four Italian functions and 3,672 verification bytes**.
+The [proofs](../regional/proofs/SCES_019.13_MAIN/round47-000.json) cover the
+complete bodies and two fresh focused builds alongside 31 retained functions.
+
+Mode 3 in the original seven-entry interface animator table selects
+`InterfaceModeNightvisionAnimate`. The next mode establishes its end.
+The physical INIT/ENTER call leads to the original interface setup, which
+independently references the same 26 quads and two triangles. Three original
+meter calls select the three points used by `InterfaceAnimateRadarLine`.
+Each Italian Y coordinate and its corresponding caller constant move up
+eight pixels. The variant callers remain uncredited.
+
+`EGSTextureCreateAnimated` uses a 50-slot pool immediately after the Italian
+frame tick array. The four intervening US bytes do not occur in Italy.
+`EGSDisplayReinitCameras` resets three fields between retained display
+references. These views describe accesses only and add no data credit.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original

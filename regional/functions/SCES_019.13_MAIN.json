@@ -23156,6 +23156,74 @@
     "manifest": "regional/proofs/SCES_019.13_MAIN/round46-000.json",
     "sha256": "bfd26f7e4256bd11d6f077e3f1678cad0d88329361515a344f9b8ec6b9425d92"
    }
+  },
+  {
+   "name": "InterfaceModeNightvisionAnimate",
+   "address": "0x80042fdc",
+   "us_address": "0x800426A0",
+   "size": 2540,
+   "target_sha256": "f4905e5b91a9d2d3933c2cc2c0ebff29ee251c06fca74950fd65471fb392b241",
+   "source_path": "src/main/intrface.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gMultiTextures,gCamera,SfTargetCursorPolys,SfRadarLinePolysC,SfSniperArrowPolys,SfSniperBarPolys"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round47-000.json",
+    "sha256": "4ea4005b23a06916ea88b508d4dd7d58ca1cb218a78867d295b8a8bb8fe4815e"
+   }
+  },
+  {
+   "name": "InterfaceAnimateRadarLine",
+   "address": "0x8003e338",
+   "us_address": "0x8003D99C",
+   "size": 456,
+   "target_sha256": "00a34635fc210bd8dd7f486282fc5347416563b7306c9aea051939673e7cf058",
+   "source_path": "src/main/intrface.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round47-000.json",
+    "sha256": "27059b8cf768869da9933abcf99a21b09f99fbd01d0db95780b35be5efaa6cde"
+   }
+  },
+  {
+   "name": "EGSTextureCreateAnimated",
+   "address": "0x800de8a8",
+   "us_address": "0x800DDD88",
+   "size": 508,
+   "target_sha256": "d69f410e143e509bfd7868ccc05429df5e9630b0e3ebc4ea63c5b729036dfe54",
+   "source_path": "src/main/egstex.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round47-000.json",
+    "sha256": "6893fc7d6587d9b603a317a4ecabef0554d64f714ebe01fca8c021dd4b5b116e"
+   }
+  },
+  {
+   "name": "EGSDisplayReinitCameras",
+   "address": "0x800cd250",
+   "us_address": "0x800CCB40",
+   "size": 168,
+   "target_sha256": "decedb8296a0bb5019ea30f1ba28695ef472702fea5fe7b17c2df73bf6a51f69",
+   "source_path": "src/main/egsdisp.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round47-000.json",
+    "sha256": "16ce63fac31d36c1e016ee15f47401aab44adcb3ae9cf6f90affec75ccd7cb1d"
+   }
   }
  ],
  "external_functions": [
@@ -30611,10 +30679,87 @@
    "size": 1,
    "access_width": 1,
    "identity_evidence": "ParticleInit clears the byte at +456. The setter immediately before NPCInitData stores its second argument to it. This byte lies between two independently bound fields. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "D_80115F44",
+   "address": "0x80116bec",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "The original scope and night vision callbacks both test this word when the texture list is inactive. Named mode and direction sprite operands bound this interval. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfSniperArrowPolys",
+   "address": "0x8011d54c",
+   "size": 56,
+   "access_width": 4,
+   "identity_evidence": "Two 28-byte triangles follow the 26 quads and precede the verified weapon selector records. Both InterfaceSetup and the night vision callback independently address this pair. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfSniperBarPolys",
+   "address": "0x8011d1a4",
+   "size": 936,
+   "access_width": 4,
+   "identity_evidence": "The original InterfaceSetup initializes 26 quads of 36 bytes. Slot 3 of the animator table accesses the same block between the target cursor records and the triangles. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfData_80011B7C",
+   "address": "0x80011b84",
+   "size": 12,
+   "access_width": 2,
+   "identity_evidence": "Only the three XY halfword pairs used by the radar caller. Each original Italian Y value moves up eight pixels, independently confirmed by three matching Y changes in the original caller. Four trailing zero bytes excluded. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfWord_801165E0",
+   "address": "0x801171cc",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Animated texture list head read at +96 and installed at +460 beside the counter. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfHalf_801165E4",
+   "address": "0x801171d0",
+   "size": 2,
+   "access_width": 2,
+   "identity_evidence": "The two animated texture insertion paths read, increment and check the same halfword count against 50. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfData_80122830",
+   "address": "0x80123520",
+   "size": 600,
+   "access_width": 4,
+   "identity_evidence": "Two references to slots at 12-byte stride. The 50-slot interval ends at the list pool. It starts immediately after the frame tick array in Italy. US has four intervening bytes. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfEgstexSourceFile",
+   "address": "0x8001421c",
+   "size": 11,
+   "access_width": 1,
+   "identity_evidence": "Unique terminated filename used by both animated texture assertion calls. It precedes the independently verified memory source name. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfWord_80116468",
+   "address": "0x80117024",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "The camera reset clears this word between the flashlight pointer and the two reset bytes. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfByte_8011646C",
+   "address": "0x80117028",
+   "size": 1,
+   "access_width": 1,
+   "identity_evidence": "The camera reset restores the initialized value 1 at +40. Its partner and the retained frame rate follow. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfByte_8011646D",
+   "address": "0x80117029",
+   "size": 1,
+   "access_width": 1,
+   "identity_evidence": "The camera reset restores this byte to zero at +56 immediately before the retained frame rate. Minimum view only. No allocation or Data credit."
   }
  ],
- "verified_functions": 1561,
- "verified_bytes": 534448,
+ "verified_functions": 1565,
+ "verified_bytes": 538120,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -31235,6 +31380,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round46-000.json",
      "sha256": "19be3831996b2e4d99229ea91def8c4481d5e0208cc6dd60bec08ccf445dc0dc"
+    }
+   ]
+  },
+  {
+   "round": "round47",
+   "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+   "functions": 4,
+   "regional_verification_bytes": 3672,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round47-000.json",
+     "sha256": "e95486e9465d40cc8b432fb81750ee1b0a36dc70af1b6a32a562db778eddbe54"
     }
    ]
   }
