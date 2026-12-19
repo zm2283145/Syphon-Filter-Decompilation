@@ -714,6 +714,13 @@ def shake_storage(targets):
         yield addr, 68, ('CAVE', caller, call, label)
 
 
+def check_sprintf_literal(targets):
+    check_storage_words(targets, 'MAIN', 'sprintf', 0x14, 0x0080a021)
+    check_storage_words(targets, 'MAIN', 'sprintf', 0x44, 0x80a50000, 0, 0x10a001ff, 0x00009021,
+                        0x2417002d, 0x2416002b, 0x24150020, 0x24130030, 0x24020025, 0x14a201ca, 0x02921021)
+    check_storage_words(targets, 'MAIN', 'sprintf', 0x794, 0xa0450000)
+
+
 def objective_text_storage(targets):
     # The helper forwards a0 and a1 unchanged. Each format begins with a
     # literal, so sprintf writes the first byte regardless of the counters.
@@ -722,10 +729,7 @@ def objective_text_storage(targets):
                         0x10660002, 0x00c01021, 0x00c33023, 0x3c078011, 0x24e76140, 0x10c20002,
                         0x24020001, 0x01003821, 0x10c20005, 0, 0x3c028011, 0x24426378, 0x08022ec5,
                         0xafa20010, 0x3c028011, 0x24426140, 0xafa20010, 0x0c03b249, 0xafa90014)
-    check_storage_words(targets, 'MAIN', 'sprintf', 0x14, 0x0080a021)
-    check_storage_words(targets, 'MAIN', 'sprintf', 0x44, 0x80a50000, 0, 0x10a001ff, 0x00009021,
-                        0x2417002d, 0x2416002b, 0x24150020, 0x24130030, 0x24020025, 0x14a201ca, 0x02921021)
-    check_storage_words(targets, 'MAIN', 'sprintf', 0x794, 0xa0450000)
+    check_sprintf_literal(targets)
     for bank, name, addr, symbol, pointer, low, fmt in (
             ('BASEEXT', 'BaseextObjectivesRemainingA', 0x8014b954, 'BaseextRemainingTextA',
              'BaseextRemainingWordsA', 0xaeac, 0x80146d84),
@@ -1044,6 +1048,128 @@ def shadow_storage(targets):
     for index in range(6 * 4):
         yield 0x8012b8a8 + index * 48, 4, ('MAIN', name, 0x38, 'mShadowPool')
     yield 0x8013c190, 32 * 16 * 2, ('MAIN', name, 0x254, 'mShadowTexture')
+
+
+def actor_face_storage(targets):
+    """The one-face fallback installs four vertex pointers and a separate flag."""
+    name = 'sub_80097F98'
+
+    def check(offset, *words):
+        check_storage_words(targets, 'MAIN', name, offset, *words)
+
+    check(0x60, 0x14400006, 0x00004021)
+    check(0x7c, 0x3c0d8012, 0x25ad1fc4, 0x3c028012, 0x24421fb4, 0x244cffb8,
+          0x00003021, 0x244affec, 0x00404821, 0x24020004, 0x3c018012, 0x00260821, 0xac221fa0)
+    check(0xac, 0x00002821, 0x00083940, 0x01202021, 0x01a01821, 0x00e31021, 0xac820000,
+          0x24840004, 0x24a50001, 0x28a20004, 0x1440fffa, 0x24630008)
+    check(0xd8, 0x2542000c, 0x3c018012, 0x00260821, 0xac221fa8, 0x3c028011, 0x24426850,
+          0x3c018012, 0x00260821, 0x8c231fa8, 0x01021021, 0x3c018012, 0x00260821, 0xac221fa4,
+          0xa4600006, 0x3c018012, 0x00260821, 0x8c221fa4, 0, 0xa0400000)
+    check(0x124, 0x2502ffff, 0x04400006, 0x00cc1021)
+    check(0x144, 0x3c018012, 0x00260821, 0xac201f98, 0x25020001, 0x1c400009, 0)
+    check(0x17c, 0x3c018012, 0x00260821, 0xac201f9c, 0x24c6002c, 0x254a002c,
+          0x25080001, 0x1900ffc1, 0x2529002c)
+    check(0x324, 0x3c028012, 0x8c421fa8, 0, 0xa4400000, 0x3c038012, 0x8c631fa8, 0x24021000,
+          0xa4620002, 0x3c038012, 0x8c631fa8, 0x3c028012, 0x24421f98, 0xa4600004)
+    yield 0x80121f98, 44, ('MAIN', name, 0x350, 'sf_actor_face_scratch')
+    yield 0x80116850, 1, ('MAIN', name, 0xec, 'sf_actor_face_flags')
+    # Each corner stores x, y, z. Leave the last two bytes of each vertex out.
+    for i, (load, x) in enumerate(((0x1d0, 0x1fc), (0x234, 0x250), (0x288, 0x2a0), (0x2d8, 0x2f0))):
+        slot = 0x1fb4 + 4 * i
+        check(load, 0x3c038012, 0x8c630000 | slot)
+        check(x, 0xa4620000)
+        for axis in (1, 2):
+            store = x + 24 * axis
+            check(store - 12, 0x3c048012, 0x8c840000 | slot)
+            check(store, 0xa4820000 | (axis * 2))
+        yield 0x80121fc4 + i * 8, 6, ('MAIN', name, 0x80, 'sf_actor_face_vertices')
+
+
+def string_init_storage(targets):
+    """Two strided handle/pointer pairs and the first literal of each destination."""
+    name = 'StringInitMessages'
+    check_storage_words(targets, 'MAIN', name, 8, 0x3404ffff, 0x00001821, 0x3c018013, 0x00230821,
+                        0xa4240cf8, 0x3c018013, 0x00230821, 0xac200cfc, 0x24630008, 0x28620010,
+                        0x1440fff7, 0)
+    for i in range(2):
+        yield 0x80130cf8 + 8 * i, 2, ('MAIN', name, 0x18, 'mStringSubObjectiveInfo')
+        yield 0x80130cfc + 8 * i, 4, ('MAIN', name, 0x24, 'mStringSubObjectiveInfo')
+    check_sprintf_literal(targets)
+    check_storage_words(targets, 'MAIN', name, 0x4c, 0x8f850568, 0x10430003, 0, 0x3c078011,
+                        0x24e76378, 0x3c068011, 0x8cc6de84, 0x3c048013, 0x24840130, 0x0c03b249, 0,
+                        0x8f850564, 0x8f8606e0, 0x3c048012, 0x24847d70, 0x0c03b249, 0)
+    for pointer, fmt, destination, offset, symbol in (
+            ('D_801161D0', 0x800128e8, 0x80130130, 0x6c, 'SfText_80130130'),
+            ('D_801161CC', 0x800128d8, 0x80127d70, 0x84, 'gEliminateRhoemerMsg')):
+        check_storage_words(targets, 'MAIN', pointer, 0, fmt)
+        if targets['MAIN', f'D_{fmt:08X}'][:1] in (b'', b'\0', b'%'):
+            raise ValueError('Expected a literal first character for ' + symbol)
+        yield destination, 1, ('MAIN', name, offset, symbol)
+
+
+def camera_backup_storage(targets):
+    """Display scaling saves and restores two matrix/projection pairs."""
+    def check(name, offset, *words):
+        check_storage_words(targets, 'MAIN', name, offset, *words)
+
+    save = 'CameraSaveAndScaleDisplays'
+    check(save, 8, 0x00008021, 0xafb10014, 0x3c118011, 0x26315d74, 0xafb20018, 0x3c128013, 0x26520158)
+    check(save, 0x2c, 0x8e220000, 0, 0x1040000e, 0x00109880, 0x8c420000, 0x00002821, 0x8c440000,
+          0x0c036ef5, 0x02403021)
+    check(save, 0x60, 0x94420004, 0x3c018013, 0x00330821, 0xac22c9e8, 0x26310004, 0x26100001,
+          0x2a020002, 0x1440ffeb, 0x26520020)
+    restore = 'CameraUpdateBeforeDisplay'
+    check(restore, 8, 0x00008821, 0xafb3001c, 0x3c138013, 0x2673c9e8, 0xafb00010, 0x3c108011,
+          0x26105d74, 0xafb20018, 0x3c128013, 0x26520158)
+    check(restore, 0x34, 0x8e020000, 0, 0x1040000c, 0x00002821, 0x8c420000, 0, 0x8c440000,
+          0x0c037103, 0x02403021)
+    check(restore, 0x64, 0x8e620000, 0, 0xa4620004, 0x26730004, 0x26100004, 0x26310001,
+          0x2a220002, 0x1440ffec, 0x26520020)
+    # Both frame helpers copy through the third argument, including word 7.
+    check('EGSFrameGetMatrix', 0x14, 0x00c08021)
+    check('EGSFrameGetMatrix', 0x88, 0xae020000, 0xae030004, 0xae040008, 0xae05000c)
+    check('EGSFrameGetMatrix', 0xa8, 0xae020010, 0xae030014, 0xae040018)
+    check('EGSFrameGetMatrix', 0xb8, 0xae05001c)
+    check('EGSFrameSetMatrix', 0x10, 0x00c08821)
+    check('EGSFrameSetMatrix', 0x84, 0x8e220000, 0x8e230004, 0x8e240008, 0x8e25000c)
+    check('EGSFrameSetMatrix', 0xa4, 0x8e220010, 0x8e230014, 0x8e240018, 0x8e25001c)
+    yield 0x80130158, 2 * 32, ('MAIN', save, 0x20, 'gCameraOriginalMatrices')
+    yield 0x8012c9e8, 2 * 4, ('MAIN', save, 0x6c, 'gCameraOriginalProjections')
+
+
+def electrocution_storage(targets):
+    """Each affected bone has separate saved and current local matrices."""
+    def check(name, offset, *words):
+        check_storage_words(targets, 'MAIN', name, offset, *words)
+
+    save = 'iAnimateFrameSaveOffLocalMatrix'
+    check(save, 0x18, 0xaca30000, 0xaca40004, 0xaca60008, 0xaca7000c)
+    check(save, 0x38, 0xaca30010, 0xaca40014, 0xaca60018, 0xaca7001c)
+    restore = 'iAnimateFrameRestoreLocalMatrix'
+    check(restore, 0x10, 0x00a08821)
+    check(restore, 0x20, 0x00c08021)
+    check(restore, 0xdc, 0x8e220000)
+    check(restore, 0x1e4, 0x8e25001c)
+    # Current matrices use nine halfword stores and three word stores.
+    # Nothing accesses the two padding bytes between the two arrays.
+    for lane in range(9):
+        check(restore, 0x150 + 12 * lane, 0xa6020000 | (2 * lane))
+    for axis in range(3):
+        check(restore, 0x280 + 12 * axis, 0xae020014 + 4 * axis)
+    name = 'AnimateGobjElectrocute'
+    for i, bone in enumerate((14, 6, 12)):
+        saved = 0x8011f298 + 32 * i
+        current = 0x8011f2f8 + 32 * i
+        read = 0x7c + i * 0x28
+        write = 0x608 + i * 0x24
+        check(name, read, 0x3c058012, 0x24a50000 | (saved & 0xffff), 0x8c440000 | (bone * 4),
+              0x3c068012, 0x24c60000 | (current & 0xffff), 0x0c01fb46, 0 if i else 0x00008021)
+        check(name, write, 0x8c440000 | (bone * 4), 0x3c058012, 0x24a50000 | (saved & 0xffff),
+              0x0c01fb16, 0)
+        yield saved, 32, ('MAIN', name, read + 4, f'SfAnimateElecSaved{i}')
+        witness = ('MAIN', name, read + 16, f'SfAnimateElecCurrent{i}')
+        yield current, 18, witness
+        yield current + 20, 12, witness
 
 
 def exe_timer_storage(targets):
@@ -1451,7 +1577,8 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
                      los_hit_storage, list_storage, target_storage, scrim_rectangles, interface_storage,
                      strip_storage, controller_storage, save_header_storage, shadow_storage, hmd_ot_storage, fade_storage,
                      sequence_storage, animated_texture_storage,
-                     exe_timer_storage, display_ot_storage, npc_slot_storage):
+                     exe_timer_storage, display_ot_storage, npc_slot_storage,
+                     camera_backup_storage, electrocution_storage, actor_face_storage, string_init_storage):
         for addr, size, proof in evidence(targets):
             spans[addr, size] = proof
     sdk_bindings = {}

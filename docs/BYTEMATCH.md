@@ -925,17 +925,16 @@ ELF per module and compares the linked bytes with authenticated retail. These
 are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
-After adding the execution timers, display headers and NPC slots, a clean
-`python3 tools/native_link.py --prioritize` run matched all 19 final ELFs
-and the separate INIT call probe with retail. Compared with `495c73d3`,
-MAIN gained five functions and 1,576 code bytes. Every earlier provider
+The US joint link with `--prioritize` matched all 19 final ELFs and the
+separate INIT call probe with retail. Compared with `495c73d3`, MAIN
+gained ten functions and 4,712 code bytes. Every earlier provider
 retained its name, address, size and kind.
 
 | Scope | Functions | Code bytes | Initialized data bytes |
 |---|---|---|---|
-| MAIN | 1,998 | 559,044 | 80,264 |
+| MAIN | 2,003 | 562,180 | 80,264 |
 | Overlays | 257 | 63,292 | 46,056 |
-| Total | 2,255 | 622,336 | 126,320 |
+| Total | 2,260 | 625,472 | 126,320 |
 
 These counts need the private PsyQ libraries, so CI does not reproduce
 them and no CI artifact carries them.
@@ -997,7 +996,7 @@ Unqualified calls and data references cannot use those extra providers.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit. The MAIN data count excludes 118,718
+give no initialized data credit. The MAIN data count excludes 119,037
 bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the
@@ -1022,6 +1021,22 @@ initializers check the allocation sizes, and the reset paths write
 the first and last fields. Each slot also has a four-byte timer.
 `MovementGobjInitCAS` verifies the 344-byte path allocation, but only
 the first word of each path record is backed here.
+
+The two camera display loops save and restore 32-byte matrices and
+four-byte projection values at matching strides. `EGSFrameGetMatrix`
+and `EGSFrameSetMatrix` verify all eight words. During electrocution,
+bones 14, 6 and 12 use separate saved and current matrices.
+`iAnimateFrameSaveOffLocalMatrix` copies each full saved matrix.
+`iAnimateFrameRestoreLocalMatrix` writes nine halfwords and three
+position words in each current matrix, leaving two bytes of padding
+per matrix outside the storage count.
+
+The fallback shadow face in `sub_80097F98` uses one 44-byte face,
+one flag byte and four vertices. Only six bytes per eight-byte
+vertex have verified coordinate stores. `StringInitMessages` clears
+two handle and format-pointer pairs. The two formats start with
+literal characters, so the link can back the first byte of each
+destination without assuming a buffer length.
 
 The joint link checks five 20-byte file slots, five 16-byte callback slots
 and fourteen 172-byte animation slots against both the backward initialization

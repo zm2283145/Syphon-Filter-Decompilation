@@ -501,6 +501,135 @@ def test_fake_face_vertices_must_start_after_the_thirty_faces():
         list(joint.fake_face_storage(targets))
 
 
+def test_actor_face_checks_the_one_face_limit_and_omits_vertex_padding():
+    face = bytearray(0x358)
+    struct.pack_into('<2I', face, 0x60, 0x14400006, 0x00004021)
+    struct.pack_into('<12I', face, 0x7c, 0x3c0d8012, 0x25ad1fc4, 0x3c028012, 0x24421fb4, 0x244cffb8,
+                     0x00003021, 0x244affec, 0x00404821, 0x24020004, 0x3c018012, 0x00260821, 0xac221fa0)
+    struct.pack_into('<11I', face, 0xac, 0x00002821, 0x00083940, 0x01202021, 0x01a01821, 0x00e31021,
+                     0xac820000, 0x24840004, 0x24a50001, 0x28a20004, 0x1440fffa, 0x24630008)
+    struct.pack_into('<19I', face, 0xd8, 0x2542000c, 0x3c018012, 0x00260821, 0xac221fa8, 0x3c028011,
+                     0x24426850, 0x3c018012, 0x00260821, 0x8c231fa8, 0x01021021, 0x3c018012, 0x00260821,
+                     0xac221fa4, 0xa4600006, 0x3c018012, 0x00260821, 0x8c221fa4, 0, 0xa0400000)
+    struct.pack_into('<3I', face, 0x124, 0x2502ffff, 0x04400006, 0x00cc1021)
+    struct.pack_into('<6I', face, 0x144, 0x3c018012, 0x00260821, 0xac201f98, 0x25020001, 0x1c400009, 0)
+    struct.pack_into('<8I', face, 0x17c, 0x3c018012, 0x00260821, 0xac201f9c, 0x24c6002c, 0x254a002c,
+                     0x25080001, 0x1900ffc1, 0x2529002c)
+    struct.pack_into('<13I', face, 0x324, 0x3c028012, 0x8c421fa8, 0, 0xa4400000, 0x3c038012, 0x8c631fa8,
+                     0x24021000, 0xa4620002, 0x3c038012, 0x8c631fa8, 0x3c028012, 0x24421f98, 0xa4600004)
+    for i, (load, x) in enumerate(((0x1d0, 0x1fc), (0x234, 0x250), (0x288, 0x2a0), (0x2d8, 0x2f0))):
+        struct.pack_into('<2I', face, load, 0x3c038012, 0x8c631fb4 + 4 * i)
+        struct.pack_into('<I', face, x, 0xa4620000)
+        struct.pack_into('<2I', face, x + 12, 0x3c048012, 0x8c841fb4 + 4 * i)
+        struct.pack_into('<I', face, x + 24, 0xa4820002)
+        struct.pack_into('<2I', face, x + 36, 0x3c048012, 0x8c841fb4 + 4 * i)
+        struct.pack_into('<I', face, x + 48, 0xa4820004)
+    targets = {('MAIN', 'sub_80097F98'): face}
+    assert sorted(span[:2] for span in joint.actor_face_storage(targets)) == [
+        (0x80116850, 1), (0x80121f98, 44), (0x80121fc4, 6), (0x80121fcc, 6),
+        (0x80121fd4, 6), (0x80121fdc, 6)]
+    for offset in [0xd4, 0x120, 0x194, 0x320]:
+        face[offset] ^= 4
+        with pytest.raises(ValueError, match='sub_80097F98'):
+            list(joint.actor_face_storage(targets))
+        face[offset] ^= 4
+
+
+def test_string_setup_requires_two_strided_pairs_and_literal_formats():
+    init = bytearray(0x90)
+    struct.pack_into('<12I', init, 8, 0x3404ffff, 0x00001821, 0x3c018013, 0x00230821,
+                     0xa4240cf8, 0x3c018013, 0x00230821, 0xac200cfc, 0x24630008, 0x28620010,
+                     0x1440fff7, 0)
+    struct.pack_into('<17I', init, 0x4c, 0x8f850568, 0x10430003, 0, 0x3c078011, 0x24e76378,
+                     0x3c068011, 0x8cc6de84, 0x3c048013, 0x24840130, 0x0c03b249, 0, 0x8f850564,
+                     0x8f8606e0, 0x3c048012, 0x24847d70, 0x0c03b249, 0)
+    writer = bytearray(0x798)
+    struct.pack_into('<I', writer, 0x14, 0x0080a021)
+    struct.pack_into('<11I', writer, 0x44, 0x80a50000, 0, 0x10a001ff, 0x00009021, 0x2417002d,
+                     0x2416002b, 0x24150020, 0x24130030, 0x24020025, 0x14a201ca, 0x02921021)
+    struct.pack_into('<I', writer, 0x794, 0xa0450000)
+    targets = {('MAIN', 'StringInitMessages'): init, ('MAIN', 'sprintf'): writer,
+               ('MAIN', 'D_801161D0'): struct.pack('<I', 0x800128e8), ('MAIN', 'D_800128E8'): b'A',
+               ('MAIN', 'D_801161CC'): struct.pack('<I', 0x800128d8), ('MAIN', 'D_800128D8'): b'B'}
+    assert [span[:2] for span in joint.string_init_storage(targets)] == [
+        (0x80130cf8, 2), (0x80130cfc, 4), (0x80130d00, 2), (0x80130d04, 4),
+        (0x80130130, 1), (0x80127d70, 1)]
+    for prefix in [b'', b'\0', b'%s']:
+        targets['MAIN', 'D_800128D8'] = prefix
+        with pytest.raises(ValueError, match='literal first character'):
+            list(joint.string_init_storage(targets))
+    init[0x28] = 4
+    with pytest.raises(ValueError, match='StringInitMessages'):
+        list(joint.string_init_storage(targets))
+
+
+def test_display_backup_requires_two_matching_walks_and_the_last_matrix_word():
+    save = bytearray(0x84)
+    struct.pack_into('<7I', save, 8, 0x00008021, 0xafb10014, 0x3c118011, 0x26315d74, 0xafb20018,
+                     0x3c128013, 0x26520158)
+    struct.pack_into('<9I', save, 0x2c, 0x8e220000, 0, 0x1040000e, 0x00109880, 0x8c420000,
+                     0x00002821, 0x8c440000, 0x0c036ef5, 0x02403021)
+    struct.pack_into('<9I', save, 0x60, 0x94420004, 0x3c018013, 0x00330821, 0xac22c9e8,
+                     0x26310004, 0x26100001, 0x2a020002, 0x1440ffeb, 0x26520020)
+    restore = bytearray(0x88)
+    struct.pack_into('<10I', restore, 8, 0x00008821, 0xafb3001c, 0x3c138013, 0x2673c9e8, 0xafb00010,
+                     0x3c108011, 0x26105d74, 0xafb20018, 0x3c128013, 0x26520158)
+    struct.pack_into('<9I', restore, 0x34, 0x8e020000, 0, 0x1040000c, 0x00002821, 0x8c420000,
+                     0, 0x8c440000, 0x0c037103, 0x02403021)
+    struct.pack_into('<9I', restore, 0x64, 0x8e620000, 0, 0xa4620004, 0x26730004, 0x26100004,
+                     0x26310001, 0x2a220002, 0x1440ffec, 0x26520020)
+    getter = bytearray(0xbc)
+    setter = bytearray(0xb4)
+    struct.pack_into('<I', getter, 0x14, 0x00c08021)
+    struct.pack_into('<I', setter, 0x10, 0x00c08821)
+    for word in range(8):
+        reg = (word % 4) << 16
+        offset = (word // 4) * 0x20 + word % 4 * 4
+        struct.pack_into('<I', getter, 0x88 + offset + (4 if word == 7 else 0), 0xae020000 + reg + 4 * word)
+        struct.pack_into('<I', setter, 0x84 + offset, 0x8e220000 + reg + 4 * word)
+    targets = {('MAIN', 'CameraSaveAndScaleDisplays'): save, ('MAIN', 'CameraUpdateBeforeDisplay'): restore,
+               ('MAIN', 'EGSFrameGetMatrix'): getter, ('MAIN', 'EGSFrameSetMatrix'): setter}
+    assert [span[:2] for span in joint.camera_backup_storage(targets)] == [(0x80130158, 64), (0x8012c9e8, 8)]
+    for name, offset in [('CameraSaveAndScaleDisplays', 0x78), ('CameraUpdateBeforeDisplay', 0x70),
+                         ('EGSFrameGetMatrix', 0xb8), ('EGSFrameSetMatrix', 0xb0)]:
+        targets['MAIN', name][offset] ^= 4
+        with pytest.raises(ValueError, match=name):
+            list(joint.camera_backup_storage(targets))
+        targets['MAIN', name][offset] ^= 4
+
+
+def test_electrocution_checks_bone_pairs_and_excludes_current_matrix_padding():
+    saved = bytearray(0x48)
+    struct.pack_into('<4I', saved, 0x18, 0xaca30000, 0xaca40004, 0xaca60008, 0xaca7000c)
+    struct.pack_into('<4I', saved, 0x38, 0xaca30010, 0xaca40014, 0xaca60018, 0xaca7001c)
+    restored = bytearray(0x29c)
+    for offset, word in [(0x10, 0x00a08821), (0x20, 0x00c08021), (0xdc, 0x8e220000),
+                         (0x1e4, 0x8e25001c), (0x280, 0xae020014), (0x28c, 0xae020018), (0x298, 0xae02001c)]:
+        struct.pack_into('<I', restored, offset, word)
+    for lane in range(9):
+        struct.pack_into('<I', restored, 0x150 + lane * 12, 0xa6020000 + lane * 2)
+    animate = bytearray(0x664)
+    for index, bone in enumerate([0x8c440038, 0x8c440018, 0x8c440030]):
+        struct.pack_into('<7I', animate, 0x7c + index * 40, 0x3c058012, 0x24a5f298 + index * 32,
+                         bone, 0x3c068012, 0x24c6f2f8 + index * 32, 0x0c01fb46, 0 if index else 0x8021)
+        struct.pack_into('<5I', animate, 0x608 + index * 36, bone, 0x3c058012, 0x24a5f298 + index * 32,
+                         0x0c01fb16, 0)
+    targets = {('MAIN', 'iAnimateFrameSaveOffLocalMatrix'): saved,
+               ('MAIN', 'iAnimateFrameRestoreLocalMatrix'): restored,
+               ('MAIN', 'AnimateGobjElectrocute'): animate}
+    assert sorted(span[:2] for span in joint.electrocution_storage(targets)) == [
+        (0x8011f298, 32), (0x8011f2b8, 32), (0x8011f2d8, 32),
+        (0x8011f2f8, 18), (0x8011f30c, 12), (0x8011f318, 18), (0x8011f32c, 12),
+        (0x8011f338, 18), (0x8011f34c, 12)]
+    animate[0x650] = 0x38
+    with pytest.raises(ValueError, match='AnimateGobjElectrocute'):
+        list(joint.electrocution_storage(targets))
+    animate[0x650] = 0x30
+    restored[0x1b0] = 18
+    with pytest.raises(ValueError, match='iAnimateFrameRestoreLocalMatrix'):
+        list(joint.electrocution_storage(targets))
+
+
 def test_execution_timers_require_the_final_field_and_matching_lookup_stride():
     init = bytearray(0x40)
     struct.pack_into('<15I', init, 0x4, 0x00002021, 0x00001821, 0x3c018011, 0x00230821, 0xac206ba8,
