@@ -925,15 +925,17 @@ ELF per module and compares the linked bytes with authenticated retail. These
 are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
-After the thirty-second link batch, a clean `python3 tools/native_link.py` run
-matched all 19 final ELFs and the separate INIT call probe with retail, with
-no providers lost from the earlier link:
+After adding the execution timers, display headers and NPC slots, a clean
+`python3 tools/native_link.py --prioritize` run matched all 19 final ELFs
+and the separate INIT call probe with retail. Compared with `495c73d3`,
+MAIN gained five functions and 1,576 code bytes. Every earlier provider
+retained its name, address, size and kind.
 
 | Scope | Functions | Code bytes | Initialized data bytes |
 |---|---|---|---|
-| MAIN | 1,992 | 557,320 | 80,264 |
+| MAIN | 1,998 | 559,044 | 80,264 |
 | Overlays | 257 | 63,292 | 46,056 |
-| Total | 2,249 | 620,612 | 126,320 |
+| Total | 2,255 | 622,336 | 126,320 |
 
 These counts need the private PsyQ libraries, so CI does not reproduce
 them and no CI artifact carries them.
@@ -995,8 +997,8 @@ Unqualified calls and data references cannot use those extra providers.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit; 75,733 such bytes are excluded from the data
-count.
+give no initialized data credit. The MAIN data count excludes 118,718
+bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the
 reviewed excluded tail against the authenticated bank image, requires it
@@ -1004,6 +1006,22 @@ to be zero through the end of the file, and verifies that each relocated
 access fits inside that tail. Equal addresses in different banks do not
 share storage. These fields give no initialized data credit and cannot
 satisfy MAIN imports.
+
+At `0x80116ba8`, `SysExeTickQueueInit` clears all three words in each of
+16 timers. `SysExeTickGetTimerTicks` independently walks the queue at
+the same 12-byte stride. `EGSDisplayResetBuffers` checks two adjacent
+20-byte headers at `0x8013d560`. For each active header, `GsClearOt`
+reads the length and table pointer and writes the remaining three words.
+This backs the table pointer used by `SortDamage`.
+
+`NPCInit` marks six slots free. `NPCListAdd` searches those slots and
+passes the index to `NPCInitSlot`. Only successful selections establish
+storage. `NPCAllocSlot` confirms the same bases and strides for the
+216-byte targets and 424-byte movement records. The corresponding
+initializers check the allocation sizes, and the reset paths write
+the first and last fields. Each slot also has a four-byte timer.
+`MovementGobjInitCAS` verifies the 344-byte path allocation, but only
+the first word of each path record is backed here.
 
 The joint link checks five 20-byte file slots, five 16-byte callback slots
 and fourteen 172-byte animation slots against both the backward initialization

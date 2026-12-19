@@ -501,6 +501,114 @@ def test_fake_face_vertices_must_start_after_the_thirty_faces():
         list(joint.fake_face_storage(targets))
 
 
+def test_execution_timers_require_the_final_field_and_matching_lookup_stride():
+    init = bytearray(0x40)
+    struct.pack_into('<15I', init, 0x4, 0x00002021, 0x00001821, 0x3c018011, 0x00230821, 0xac206ba8,
+                     0x3c018011, 0x00230821, 0xac206bac, 0x3c018011, 0x00230821, 0xac206bb0, 0x24840001,
+                     0x28820010, 0x1440fff4, 0x2463000c)
+    lookup = bytearray(0x38)
+    struct.pack_into('<8I', lookup, 0x0, 0x00002821, 0x3c038011, 0x24636ba8, 0x8c620000, 0, 0x14440004, 0,
+                     0x8c620004)
+    struct.pack_into('<4I', lookup, 0x28, 0x24a50001, 0x28a20010, 0x1440fff6, 0x2463000c)
+    targets = {('MAIN', 'SysExeTickQueueInit'): init,
+               ('MAIN', 'SysExeTickGetTimerTicks'): lookup}
+    assert [span[:2] for span in joint.exe_timer_storage(targets)] == [(0x80116ba8, 192)]
+    lookup[0x34] = 8
+    with pytest.raises(ValueError, match='SysExeTickGetTimerTicks'):
+        list(joint.exe_timer_storage(targets))
+    lookup[0x34] = 12
+    init[0x2c] -= 4
+    with pytest.raises(ValueError, match='SysExeTickQueueInit'):
+        list(joint.exe_timer_storage(targets))
+
+
+def test_display_ot_headers_require_the_pair_and_table_pointer_read():
+    reset = bytearray(0xac)
+    struct.pack_into('<3I', reset, 0x2c, 0x00009821, 0x0c03a409, 0x00008021)
+    struct.pack_into('<2I', reset, 0x50, 0x3c128014, 0x2652d560)
+    struct.pack_into('<15I', reset, 0x70, 0x3c018014, 0x00300821, 0x8c22d560, 0, 0x10400004, 0x00002021,
+                     0x00002821, 0x0c03a711, 0x02403021, 0x26520014, 0x26310014, 0x26730001, 0x2a620002,
+                     0x1440ffee, 0x26100014)
+    clear = bytearray(0x38)
+    struct.pack_into('<10I', clear, 0x10, 0xacc40008, 0x8cc40000, 0x8cc20004, 0x24030004, 0xacc5000c,
+                     0x8cc50000, 0x00831804, 0x00431021, 0x2442fffc, 0xacc20010)
+    targets = {('MAIN', 'EGSDisplayResetBuffers'): reset,
+               ('MAIN', 'GsClearOt'): clear}
+    assert [span[:2] for span in joint.display_ot_storage(targets)] == [(0x8013d560, 40)]
+    clear[0x18] = 0
+    with pytest.raises(ValueError, match='GsClearOt'):
+        list(joint.display_ot_storage(targets))
+    clear[0x18] = 4
+    reset[0xa0] = 3
+    with pytest.raises(ValueError, match='EGSDisplayResetBuffers'):
+        list(joint.display_ot_storage(targets))
+
+
+def test_npc_slots_require_matching_limits_strides_and_record_extents(monkeypatch):
+    monkeypatch.setattr(joint, 'target_record_size', lambda targets: 216)
+    init = bytearray(0x30)
+    struct.pack_into('<5I', init, 0x0, 0x00001821, 0x2405ffff, 0x3c048013, 0x2484f120, 0xac850000)
+    struct.pack_into('<4I', init, 0x20, 0x24630001, 0x28620006, 0x1440fff9, 0x24840004)
+    add = bytearray(0x5c)
+    struct.pack_into('<20I', add, 0xc, 0x00001821, 0x3c068013, 0x24c6f120, 0x8cc20000, 0, 0x04410003, 0,
+                     0x08019653, 0x00602821, 0x24630001, 0x28620006, 0x1440fff7, 0x24c60004, 0x84830002,
+                     0x00051080, 0x3c018013, 0x00220821, 0xac23f120, 0x0c01953d, 0)
+    slot = bytearray(0x144)
+    struct.pack_into('<12I', slot, 0x8, 0x00808821, 0xafb20070, 0x00a09021, 0x001228c0, 0x00b22823,
+                     0x00052880, 0x00b22823, 0x000528c0, 0x3c028012, 0x2442cf28, 0x00a22821, 0x24060002)
+    struct.pack_into('<3I', slot, 0x44, 0x24070002, 0x0c00c9e1, 0xa052004d)
+    struct.pack_into('<11I', slot, 0x50, 0x02202021, 0x00002821, 0x24020001, 0x00003021, 0x00003821,
+                     0x00128040, 0x8e230014, 0x02128021, 0xa4620002, 0x8e220014, 0x00108080)
+    struct.pack_into('<11I', slot, 0x84, 0x3c038012, 0x2463d438, 0xac4000b8, 0x02121021, 0x00021080,
+                     0x00521021, 0x000210c0, 0x00431021, 0xae22000c, 0x0c012221, 0xafa00010)
+    struct.pack_into('<I', slot, 0xb0, 0x02202021)
+    struct.pack_into('<14I', slot, 0xc4, 0x02128023, 0x00108080, 0x02128023, 0x001080c0, 0x3c028012,
+                     0x2442de28, 0x02028021, 0x8e23000c, 0x24020333, 0xac700198, 0xafa20010, 0xafa20014,
+                     0x0c012890, 0xafa00018)
+    struct.pack_into('<5I', slot, 0x130, 0x00121880, 0x240200a0, 0x3c018012, 0x00230821, 0xac22e638)
+    alloc = bytearray(0xbc)
+    struct.pack_into('<9I', alloc, 0x6c, 0x000710c0, 0x00471023, 0x00021080, 0x00471023, 0x000210c0,
+                     0x3c038012, 0x2463cf28, 0x00431021, 0xad020014)
+    struct.pack_into('<11I', alloc, 0x90, 0x00071040, 0x00471021, 0x00021080, 0x00471021, 0x00021080,
+                     0x00471021, 0x000210c0, 0x3c038012, 0x2463d438, 0x00431021, 0xad02000c)
+    move = bytearray(0x13c)
+    struct.pack_into('<8I', move, 0x38, 0x8e22000c, 0, 0x14400007, 0x2630000c, 0x0c037905, 0x240401a8,
+                     0x14400003, 0xae22000c)
+    struct.pack_into('<3I', move, 0xe8, 0x8e020000, 0x326300ff, 0xac4001a4)
+    struct.pack_into('<I', move, 0x10c, 0x02202021)
+    struct.pack_into('<2I', move, 0x134, 0x0c01218a, 0)
+    reset = bytearray(0x174)
+    struct.pack_into('<I', reset, 8, 0x00809821)
+    struct.pack_into('<4I', reset, 0x24, 0x8e64000c, 0, 0x10800083, 0x00809021)
+    struct.pack_into('<I', reset, 0x14c, 0x02402021)
+    struct.pack_into('<I', reset, 0x158, 0x27a50010)
+    struct.pack_into('<2I', reset, 0x16c, 0x0c0120ae, 0xafa30018)
+    basic = bytearray(struct.pack('<8I', 0x00a03821, 0x10e00011, 0x00803021, 0x8ce20000,
+                                  0x8ce30004, 0x8ce40008, 0x8ce5000c, 0xacc20000))
+    cas = bytearray(0x68)
+    struct.pack_into('<I', cas, 0x24, 0x8c91000c)
+    struct.pack_into('<13I', cas, 0x34, 0x8e220198, 0, 0x14400007, 0x26300198, 0x0c037905, 0x24040158,
+                     0x14400003, 0xae220198, 0x0801294f, 0x00001021, 0x8e020000, 0, 0xac520000)
+    targets = {('MAIN', 'NPCInit'): init,
+               ('MAIN', 'NPCListAdd'): add,
+               ('MAIN', 'NPCInitSlot'): slot,
+               ('MAIN', 'NPCAllocSlot'): alloc,
+               ('MAIN', 'MovementGobjInit'): move,
+               ('MAIN', 'MovementGobjReset'): reset,
+               ('MAIN', 'MovementBasicInfoReset'): basic,
+               ('MAIN', 'MovementGobjInitCAS'): cas}
+    assert [span[:2] for span in joint.npc_slot_storage(targets)] == [
+        (0x8011cf28, 1296), (0x8011d438, 2544),
+        *((0x8011de28 + i * 344, 4) for i in range(6)), (0x8011e638, 24)]
+    for name, offset in [('NPCInit', 0x24), ('NPCListAdd', 0x34), ('NPCAllocSlot', 0xa8),
+                         ('NPCInitSlot', 0xcc), ('MovementGobjInit', 0xf0), ('MovementGobjInitCAS', 0x48),
+                         ('MovementBasicInfoReset', 0x1c), ('NPCInitSlot', 0x140)]:
+        targets['MAIN', name][offset] ^= 4
+        with pytest.raises(ValueError, match=name):
+            list(joint.npc_slot_storage(targets))
+        targets['MAIN', name][offset] ^= 4
+
+
 def test_hmd_ordering_tables_need_the_stride_and_the_clear_tail():
     init = bytearray(0x94)
     struct.pack_into('<8I', init, 0x18, 0x3c118013, 0x2631ee58, 0xafb00010, 0x00008021,

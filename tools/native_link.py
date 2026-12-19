@@ -1046,6 +1046,95 @@ def shadow_storage(targets):
     yield 0x8013c190, 32 * 16 * 2, ('MAIN', name, 0x254, 'mShadowTexture')
 
 
+def exe_timer_storage(targets):
+    """The initializer clears all three fields, including the final argument."""
+    name = 'SysExeTickQueueInit'
+    check_storage_words(targets, 'MAIN', name, 4, 0x00002021, 0x00001821,
+                        0x3c018011, 0x00230821, 0xac206ba8, 0x3c018011, 0x00230821, 0xac206bac,
+                        0x3c018011, 0x00230821, 0xac206bb0, 0x24840001, 0x28820010,
+                        0x1440fff4, 0x2463000c)
+    lookup = 'SysExeTickGetTimerTicks'
+    check_storage_words(targets, 'MAIN', lookup, 0, 0x00002821, 0x3c038011, 0x24636ba8,
+                        0x8c620000, 0, 0x14440004, 0, 0x8c620004)
+    check_storage_words(targets, 'MAIN', lookup, 0x28, 0x24a50001, 0x28a20010, 0x1440fff6, 0x2463000c)
+    yield 0x80116ba8, 16 * 12, ('MAIN', name, 0x14, 'SfSysExeTickQueue')
+
+
+def display_ot_storage(targets):
+    """Only the first pair of gOtbl headers is passed to GsClearOt by this loop."""
+    name = 'EGSDisplayResetBuffers'
+    check_storage_words(targets, 'MAIN', name, 0x2c, 0x00009821, 0x0c03a409, 0x00008021)
+    check_storage_words(targets, 'MAIN', name, 0x50, 0x3c128014, 0x2652d560)
+    check_storage_words(targets, 'MAIN', name, 0x70, 0x3c018014, 0x00300821, 0x8c22d560,
+                        0, 0x10400004, 0x00002021, 0x00002821, 0x0c03a711, 0x02403021,
+                        0x26520014, 0x26310014, 0x26730001, 0x2a620002, 0x1440ffee, 0x26100014)
+    check_storage_words(targets, 'MAIN', 'GsClearOt', 0x10, 0xacc40008, 0x8cc40000, 0x8cc20004,
+                        0x24030004, 0xacc5000c, 0x8cc50000, 0x00831804, 0x00431021,
+                        0x2442fffc, 0xacc20010)
+    yield 0x8013d560, 2 * 20, ('MAIN', name, 0x54, 'gOtbl')
+
+
+def npc_slot_storage(targets):
+    """Successful slot searches feed the same indexed records as NPCAllocSlot."""
+    def check(name, offset, *words):
+        check_storage_words(targets, 'MAIN', name, offset, *words)
+
+    # NPCInit marks six entries free. NPCListAdd passes the selected index
+    # to NPCInitSlot. The -1 fallback on exhaustion establishes no storage.
+    check('NPCInit', 0, 0x00001821, 0x2405ffff, 0x3c048013, 0x2484f120, 0xac850000)
+    check('NPCInit', 0x20, 0x24630001, 0x28620006, 0x1440fff9, 0x24840004)
+    check('NPCListAdd', 0xc, 0x00001821, 0x3c068013, 0x24c6f120, 0x8cc20000, 0,
+          0x04410003, 0, 0x08019653, 0x00602821, 0x24630001, 0x28620006, 0x1440fff7,
+          0x24c60004, 0x84830002, 0x00051080, 0x3c018013, 0x00220821, 0xac23f120,
+          0x0c01953d, 0)
+    name = 'NPCInitSlot'
+    check(name, 8, 0x00808821, 0xafb20070, 0x00a09021, 0x001228c0, 0x00b22823, 0x00052880,
+          0x00b22823, 0x000528c0, 0x3c028012, 0x2442cf28, 0x00a22821, 0x24060002)
+    check(name, 0x44, 0x24070002, 0x0c00c9e1, 0xa052004d)
+    check('NPCAllocSlot', 0x6c, 0x000710c0, 0x00471023, 0x00021080, 0x00471023, 0x000210c0,
+          0x3c038012, 0x2463cf28, 0x00431021, 0xad020014)
+    yield 0x8011cf28, 6 * target_record_size(targets), ('MAIN', name, 0x2c, 'SfNpcTargetSlots')
+
+    # Both routines use a 424-byte stride. MovementGobjInit consumes
+    # gobj+12 or allocates 424 bytes, then clears its last word.
+    check('NPCAllocSlot', 0x90, 0x00071040, 0x00471021, 0x00021080, 0x00471021, 0x00021080,
+          0x00471021, 0x000210c0, 0x3c038012, 0x2463d438, 0x00431021, 0xad02000c)
+    check(name, 0x50, 0x02202021, 0x00002821, 0x24020001, 0x00003021, 0x00003821,
+          0x00128040, 0x8e230014, 0x02128021, 0xa4620002, 0x8e220014, 0x00108080)
+    check(name, 0x84, 0x3c038012, 0x2463d438, 0xac4000b8, 0x02121021, 0x00021080,
+          0x00521021, 0x000210c0, 0x00431021, 0xae22000c, 0x0c012221, 0xafa00010)
+    check('MovementGobjInit', 0x38, 0x8e22000c, 0, 0x14400007, 0x2630000c,
+          0x0c037905, 0x240401a8, 0x14400003, 0xae22000c)
+    check('MovementGobjInit', 0xe8, 0x8e020000, 0x326300ff, 0xac4001a4)
+    # MovementGobjReset passes the same record to MovementBasicInfoReset,
+    # whose position copy starts at offset zero.
+    check('MovementGobjInit', 0x10c, 0x02202021)
+    check('MovementGobjInit', 0x134, 0x0c01218a, 0)
+    check('MovementGobjReset', 8, 0x00809821)
+    check('MovementGobjReset', 0x24, 0x8e64000c, 0, 0x10800083, 0x00809021)
+    check('MovementGobjReset', 0x14c, 0x02402021)
+    check('MovementGobjReset', 0x158, 0x27a50010)
+    check('MovementGobjReset', 0x16c, 0x0c0120ae, 0xafa30018)
+    check('MovementBasicInfoReset', 0, 0x00a03821, 0x10e00011, 0x00803021, 0x8ce20000,
+          0x8ce30004, 0x8ce40008, 0x8ce5000c, 0xacc20000)
+    yield 0x8011d438, 6 * 424, ('MAIN', name, 0x88, 'SfNpcMoveSlots')
+
+    # The path pointer is installed before MovementGobjInitCAS, which
+    # allocates 344 bytes when absent. Witness just the first word per slot.
+    check(name, 0xb0, 0x02202021)
+    check(name, 0xc4, 0x02128023, 0x00108080, 0x02128023, 0x001080c0, 0x3c028012,
+          0x2442de28, 0x02028021, 0x8e23000c, 0x24020333, 0xac700198, 0xafa20010,
+          0xafa20014, 0x0c012890, 0xafa00018)
+    check('MovementGobjInitCAS', 0x24, 0x8c91000c)
+    check('MovementGobjInitCAS', 0x34, 0x8e220198, 0, 0x14400007, 0x26300198,
+          0x0c037905, 0x24040158, 0x14400003, 0xae220198, 0x0801294f, 0x00001021,
+          0x8e020000, 0, 0xac520000)
+    for slot in range(6):
+        yield 0x8011de28 + 344 * slot, 4, ('MAIN', name, 0xd8, 'SfNpcPathCtrlSlots')
+    check(name, 0x130, 0x00121880, 0x240200a0, 0x3c018012, 0x00230821, 0xac22e638)
+    yield 0x8011e638, 6 * 4, ('MAIN', name, 0x140, 'SfNpcSlotTimers')
+
+
 def hmd_ot_storage(targets):
     # HMDInitOT sets length and org on 24 records at a 20-byte stride, then
     # GsClearOt writes offset, point and tag, so each whole record is touched.
@@ -1361,7 +1450,8 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
                      collision_box_storage, fake_face_storage, collision_parameters, stream_request_storage,
                      los_hit_storage, list_storage, target_storage, scrim_rectangles, interface_storage,
                      strip_storage, controller_storage, save_header_storage, shadow_storage, hmd_ot_storage, fade_storage,
-                     sequence_storage, animated_texture_storage):
+                     sequence_storage, animated_texture_storage,
+                     exe_timer_storage, display_ot_storage, npc_slot_storage):
         for addr, size, proof in evidence(targets):
             spans[addr, size] = proof
     sdk_bindings = {}
