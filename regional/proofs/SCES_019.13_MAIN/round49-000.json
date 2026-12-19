@@ -1,0 +1,2013 @@
+{
+ "schema_version": 1,
+ "version": "SCES_019.13_MAIN",
+ "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+ "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+ "common_evidence": {
+  "us_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+  "us_gp": "0x80115C68",
+  "italian_gp": "0x80116944",
+  "method": "Original US and Italian windows are unique in their complete executables. Decode both originals at US object relocation sites, including addends. For submitted routines require every other instruction word to agree, every branch and local jump edge to agree and every word to be reachable including delay slots. Resolve each new function against verified bindings and the minimum access view below. Context-only rows establish boundaries without importing unresolved references. Two independent uncached focused builds of 11 functions each compare complete linked bodies with the Italian originals.",
+  "paired_focused_italian_body_sha256": {
+   "ClearMIDIMuteStatus": "5ca98a5cb25319690e4acd8f02c2db5ff709517340fb05b790891c77fc4b6e6d",
+   "DoorMoveUpdate": "25566116281cc1c47b115a4a96fb5a8f61ce6a9c4cfa932023ba5f11f9040a64",
+   "ReverbOn": "a6b17566ee87292f80fb61693d1fe91a5e1eca5067cc1455fb188c1a656d07fc",
+   "SetStereoMode": "5ef212bd62879ebd4aadb579b27c83f905233ce27059ff275b52a3426b80c48e",
+   "SoundRegisterMIDI": "bcd82ad5b282d0c9aa6219e277d4051e6cceed033bfb37549992bf76b8c1e3de",
+   "SoundRegisterVABComplete": "a0e1c3b4e5bdf2d1de8b8c505bfb22154b00d285ce65f3f34d44063f3c7b64c5",
+   "SoundRegisterVABContinue": "cbfc76ddc41b32565e7eb8f1c26e40a5f3adb9ac741af8b96727864ea205ca8e",
+   "SoundRegisterVABPartly": "74cc3b8f82e7eb15856b68961feb2cc9d0f539b75907c8111a0a8043652f6000",
+   "SoundRegisterVABWhole": "f81a74f732e9c4223c13c51b2c2da9fb461695771b1e3e34055a612d6b824d23",
+   "SoundSeqCallback": "4060a8828c59b4d7b68557b6db993a986f6afab97bb1541552e50a66d090bdc7",
+   "SoundSetupFootsteps": "ae6a5f3ff8baa2c29fc5f31d9b68d25c591029207e532562b1ea010e06a25213"
+  },
+  "independent_retained_object_operands": [
+   {
+    "caller": "DoorMoveUpdate",
+    "offset": 1092,
+    "addend": 0,
+    "operand": {
+     "name": "SfPickupLaunchTarget",
+     "us": "0x8010debc",
+     "italian": "0x8010eb84"
+    },
+    "low_offset": 1096
+   },
+   {
+    "caller": "ClearMIDIMuteStatus",
+    "offset": 4,
+    "addend": 64,
+    "operand": {
+     "name": "sf_upstream_midi_mute_view",
+     "us": "0x8010df08",
+     "italian": "0x8010ebd0"
+    },
+    "low_offset": 8
+   },
+   {
+    "caller": "SoundSeqCallback",
+    "offset": 88,
+    "addend": 0,
+    "operand": {
+     "name": "SfWord_8010DF0C",
+     "us": "0x8010df0c",
+     "italian": "0x8010ebd4"
+    },
+    "low_offset": 92
+   },
+   {
+    "caller": "SoundRegisterVABComplete",
+    "offset": 32,
+    "addend": 0,
+    "operand": {
+     "name": "SfWord_801163E8",
+     "us": "0x801163e8",
+     "italian": "0x80116fa4"
+    }
+   },
+   {
+    "caller": "SoundRegisterVABComplete",
+    "offset": 52,
+    "addend": 0,
+    "operand": {
+     "name": "SfWord_801163EC",
+     "us": "0x801163ec",
+     "italian": "0x80116fa8"
+    }
+   }
+  ],
+  "external_provider_evidence": {
+   "archive_sha256": "da44e005603ca115aa0e0c795d0e218d1c2fd741a72a800bdc7f5f7f8a5989c9",
+   "method": "Compare supplied library objects in both full originals with masks restricted to actual relocation fields. The first 52 bytes of SsVabFakeHead repeat SsVabOpenHeadSticky exactly. Its 112-byte module prefix is unique in each executable. The two exports begin at +0 and +52 after _spu_gcSPU. Both use the internal eight-byte callback at +104 and the mode handler at +112. The transfer routines independently agree on all three shared VAB operands. The partial transfer also repeatedly uses a private pair of words. No SDK or data credit.",
+   "anchors": {
+    "_spu_gcSPU": {
+     "name": "_spu_gcSPU",
+     "method": "unique library instruction match in both full binaries at nonrelocated sites",
+     "us": "0x800fdc94",
+     "italian": "0x800fe7f4",
+     "size": 768,
+     "us_sha256": "6462f35da15689d1409aadc27024075a855d9c422432537d3361cb30af7d0e25",
+     "italian_sha256": "215be666555bcf0532b68ed1092694011b6df6fa9a71d1f0852804b62565449c",
+     "module": "S_M_INT"
+    },
+    "SsVabFakeHead": {
+     "name": "SsVabFakeHead",
+     "method": "unique library instruction match in both full binaries at nonrelocated sites",
+     "us": "0x800fdfc8",
+     "italian": "0x800feb28",
+     "size": 60,
+     "us_sha256": "73dde3a52569a77ec0a68c423980fae0fb8761f4f075036ed5c4f32b48fda002",
+     "italian_sha256": "1fd715c027c8bc028227a175c5d8ad21903369509f1624aaab0a8bba4c35d5e2",
+     "module": "VS_VH"
+    },
+    "_SsVabOpenHeadWithMode": {
+     "name": "_SsVabOpenHeadWithMode",
+     "method": "unique library instruction match in both full binaries at nonrelocated sites",
+     "us": "0x800fe004",
+     "italian": "0x800feb64",
+     "size": 992,
+     "us_sha256": "30cc53b86edf77024b4dcee8bba61755cfb01a4de06fb94019cfa513cc5968bb",
+     "italian_sha256": "c6f7c82ba3ca33d10cfe537edf5c6271f0a4e16068fcd02e7a3e29e3ff1e429b",
+     "module": "VS_VH"
+    },
+    "SsVabOpenHeadSticky": {
+     "name": "SsVabOpenHeadSticky",
+     "method": "52 bytes between _spu_gcSPU and SsVabFakeHead, with a call at +24 to _SsVabOpenHeadWithMode",
+     "us": "0x800fdf94",
+     "italian": "0x800feaf4",
+     "size": 52,
+     "us_sha256": "bba74a3149b17ec0a1c2affd9756fc37c7143e41c168eafc91641ab877da09ee",
+     "italian_sha256": "363806e940e5aabb8c0900ca68fc46bf0f3eb3a59782714fe8967764983598a6",
+     "module": "VS_VH"
+    },
+    "_spu_getInTransfer": {
+     "name": "_spu_getInTransfer",
+     "method": "unique library instruction match in both full binaries at nonrelocated sites",
+     "us": "0x800fb08c",
+     "italian": "0x800fbbec",
+     "size": 24,
+     "us_sha256": "8194f6711b91d49191f3ecdb4fb7efc9a322b99d475fdda769bb735b222a5058",
+     "italian_sha256": "6c6a7a39e096e8f7f68ea1a7528a2ebeb932993673f2f424194f357bdd0a1e16",
+     "module": "S_IT"
+    },
+    "_spu_setInTransfer": {
+     "name": "_spu_setInTransfer",
+     "method": "unique library instruction match in both full binaries at nonrelocated sites",
+     "us": "0x800fb064",
+     "italian": "0x800fbbc4",
+     "size": 40,
+     "us_sha256": "b0a991aaed12f6dc65f93dbc352d6c10ee6d91bd528b881cb055d9c53217bba8",
+     "italian_sha256": "99f4d3c0575cb2b5590f532949e8f611a189caa9e03307433e88d06edb0ba14c",
+     "module": "S_IT"
+    },
+    "SsVabTransBody": {
+     "name": "SsVabTransBody",
+     "method": "unique library instruction match in both full binaries at nonrelocated sites",
+     "us": "0x800fe3e4",
+     "italian": "0x800fef44",
+     "size": 192,
+     "us_sha256": "b9d44fd644bc8ebfb4e09dc70188a13625c5de84b1d88078514451ee4a2592e5",
+     "italian_sha256": "2e5d6c684e37f83b829d9b5aa0813ea2c4a24257e290af0c9b642ae2f81243da",
+     "module": "VS_VTB"
+    },
+    "SpuWrite": {
+     "name": "SpuWrite",
+     "method": "unique library instruction match in both full binaries at nonrelocated sites",
+     "us": "0x800fe4a4",
+     "italian": "0x800ff004",
+     "size": 96,
+     "us_sha256": "0b4b8ab5ac8a5f7af41783a6c23ebcc8fd6076d3ae4a1e97605146ae081e27de",
+     "italian_sha256": "4bfc864efb9ff3989d5cb0df6ec9f69e72401a309de1fae1f4a6b2d9f5e64cfe",
+     "module": "S_W"
+    },
+    "SpuSetTransferMode": {
+     "name": "SpuSetTransferMode",
+     "method": "unique library instruction match in both full binaries at nonrelocated sites",
+     "us": "0x800fe564",
+     "italian": "0x800ff0c4",
+     "size": 48,
+     "us_sha256": "896b002d4c51124fdfa9c4cd81072e76445b7d6401b038c69ea93fe2d6d7702f",
+     "italian_sha256": "129c7ec42ff4490a3598d7f394e7e868c70434aa84a5440dca5e95d4eb0d14b9",
+     "module": "S_STM"
+    },
+    "SpuSetTransferStartAddr": {
+     "name": "SpuSetTransferStartAddr",
+     "method": "unique library instruction match in both full binaries at nonrelocated sites",
+     "us": "0x800fe504",
+     "italian": "0x800ff064",
+     "size": 96,
+     "us_sha256": "be01ccaaa461152ff9313f449a7a8e992cf1f37e5a81fc41640a4165a290b0ed",
+     "italian_sha256": "8dc7386f59fb402a15c7762b183180892fa61f0605bb8db1e56ed8c1f970e536",
+     "module": "S_STSA"
+    },
+    "SsVabTransBodyPartly": {
+     "name": "SsVabTransBodyPartly",
+     "method": "unique library instruction match in both full binaries at nonrelocated sites",
+     "us": "0x800fe594",
+     "italian": "0x800ff0f4",
+     "size": 400,
+     "us_sha256": "85fc852ad09d42fcb4ff1c7cf1d145c203d1f4f3c43cc8e9c40e6fe9a11c941a",
+     "italian_sha256": "079dfa8ffeb327a88d88067ad453e9e6ccadc4403d9096d098f751181d1d6226",
+     "module": "VS_VTBP"
+    },
+    "SpuWritePartly": {
+     "name": "SpuWritePartly",
+     "method": "unique library instruction match in both full binaries at nonrelocated sites",
+     "us": "0x800fe724",
+     "italian": "0x800ff284",
+     "size": 144,
+     "us_sha256": "fc5f54ed8e12639bf3137b8d2235e444d9c8c80d25c7a30c37cce6774df63dfa",
+     "italian_sha256": "13944f8c282deee72e257fc5f1869d4ef6feb233cae1562b643c9ed43ecc343b",
+     "module": "S_WP"
+    }
+   },
+   "providers": {
+    "SsVabOpenHeadSticky": {
+     "module": "VS_VH",
+     "object_text_sha256": "8dadff742eeab8bb234d189f86640b8bf446475df31bc3ff5cd02956323e5d81",
+     "actual_relocations": [
+      {
+       "name": "VS_VH internal callback",
+       "sites": [
+        16,
+        20
+       ],
+       "us": "0x800fdffc",
+       "italian": "0x800feb5c",
+       "section_offset": 104
+      },
+      {
+       "name": "_SsVabOpenHeadWithMode",
+       "sites": [
+        24
+       ],
+       "us": "0x800fe004",
+       "italian": "0x800feb64",
+       "section_offset": 112
+      }
+     ],
+     "patches": 3,
+     "retained_left_boundary": "_spu_gcSPU",
+     "retained_right_boundary": "SsVabFakeHead",
+     "size": 52,
+     "uncredited_trailing_zero_bytes": 0,
+     "italian_body_graph": {
+      "reachable_words_including_delay_slots": 13,
+      "branch_and_jump_edges": [],
+      "calls": [
+       [
+        24,
+        "0x800feb64"
+       ]
+      ],
+      "returns": [
+       44
+      ]
+     }
+    },
+    "SsVabTransBody": {
+     "module": "VS_VTB",
+     "object_text_sha256": "d5811cd6c946b3e6fa1465c309661d325f966b5144d2ab91fde865b57b523053",
+     "actual_relocations": [
+      {
+       "name": "_svm_vab_used",
+       "sites": [
+        48,
+        56
+       ],
+       "us": "0x80130ff8",
+       "italian": "0x80131ca0",
+       "section_offset": 0
+      },
+      {
+       "name": "_svm_vab_start",
+       "sites": [
+        72,
+        80
+       ],
+       "us": "0x8013c6d8",
+       "italian": "0x8013d380",
+       "section_offset": 0
+      },
+      {
+       "name": "SpuSetTransferMode",
+       "sites": [
+        84
+       ],
+       "us": "0x800fe564",
+       "italian": "0x800ff0c4",
+       "section_offset": 0
+      },
+      {
+       "name": "SpuSetTransferStartAddr",
+       "sites": [
+        92
+       ],
+       "us": "0x800fe504",
+       "italian": "0x800ff064",
+       "section_offset": 0
+      },
+      {
+       "name": "_svm_vab_total",
+       "sites": [
+        108,
+        116
+       ],
+       "us": "0x8013c648",
+       "italian": "0x8013d2f0",
+       "section_offset": 0
+      },
+      {
+       "name": "SpuWrite",
+       "sites": [
+        120
+       ],
+       "us": "0x800fe4a4",
+       "italian": "0x800ff004",
+       "section_offset": 0
+      },
+      {
+       "name": "_svm_vab_used",
+       "sites": [
+        136,
+        148
+       ],
+       "us": "0x80130ff8",
+       "italian": "0x80131ca0",
+       "section_offset": 0
+      },
+      {
+       "name": "internal jump",
+       "sites": [
+        144
+       ],
+       "us": "0x800fe488",
+       "italian": "0x800fefe8",
+       "section_offset": 164
+      },
+      {
+       "name": "_spu_setInTransfer",
+       "sites": [
+        152
+       ],
+       "us": "0x800fb064",
+       "italian": "0x800fbbc4",
+       "section_offset": 0
+      }
+     ],
+     "patches": 13,
+     "retained_left_boundary": "_SsVabOpenHeadWithMode",
+     "retained_right_boundary": "SpuWrite",
+     "size": 192,
+     "uncredited_trailing_zero_bytes": 0,
+     "italian_body_graph": {
+      "reachable_words_including_delay_slots": 48,
+      "branch_and_jump_edges": [
+       [
+        32,
+        152
+       ],
+       [
+        64,
+        152
+       ],
+       [
+        100,
+        152
+       ],
+       [
+        144,
+        164
+       ]
+      ],
+      "calls": [
+       [
+        84,
+        "0x800ff0c4"
+       ],
+       [
+        92,
+        "0x800ff064"
+       ],
+       [
+        120,
+        "0x800ff004"
+       ],
+       [
+        152,
+        "0x800fbbc4"
+       ]
+      ],
+      "returns": [
+       184
+      ]
+     }
+    },
+    "SsVabTransBodyPartly": {
+     "module": "VS_VTBP",
+     "object_text_sha256": "73f891631ec1c7d3ebd2269de30727b358660c6b9efc9e02e62fe977e77cf295",
+     "actual_relocations": [
+      {
+       "name": "_svm_vab_used",
+       "sites": [
+        60,
+        68
+       ],
+       "us": "0x80130ff8",
+       "italian": "0x80131ca0",
+       "section_offset": 0
+      },
+      {
+       "name": "VS_VTBP private data",
+       "sites": [
+        84,
+        88
+       ],
+       "us": "0x80115b88",
+       "italian": "0x80116864",
+       "section_offset": 0
+      },
+      {
+       "name": "_svm_vab_total",
+       "sites": [
+        104,
+        112
+       ],
+       "us": "0x8013c648",
+       "italian": "0x8013d2f0",
+       "section_offset": 0
+      },
+      {
+       "name": "VS_VTBP private data",
+       "sites": [
+        116,
+        120
+       ],
+       "us": "0x80115b8c",
+       "italian": "0x80116868",
+       "section_offset": 4
+      },
+      {
+       "name": "VS_VTBP private data",
+       "sites": [
+        124,
+        128
+       ],
+       "us": "0x80115b88",
+       "italian": "0x80116864",
+       "section_offset": 0
+      },
+      {
+       "name": "SpuSetTransferMode",
+       "sites": [
+        132
+       ],
+       "us": "0x800fe564",
+       "italian": "0x800ff0c4",
+       "section_offset": 0
+      },
+      {
+       "name": "_svm_vab_start",
+       "sites": [
+        140,
+        148
+       ],
+       "us": "0x8013c6d8",
+       "italian": "0x8013d380",
+       "section_offset": 0
+      },
+      {
+       "name": "SpuSetTransferStartAddr",
+       "sites": [
+        152
+       ],
+       "us": "0x800fe504",
+       "italian": "0x800ff064",
+       "section_offset": 0
+      },
+      {
+       "name": "VS_VTBP private data",
+       "sites": [
+        168,
+        172
+       ],
+       "us": "0x80115b88",
+       "italian": "0x80116864",
+       "section_offset": 0
+      },
+      {
+       "name": "VS_VTBP private data",
+       "sites": [
+        176,
+        180
+       ],
+       "us": "0x80115b8c",
+       "italian": "0x80116868",
+       "section_offset": 4
+      },
+      {
+       "name": "internal jump",
+       "sites": [
+        184
+       ],
+       "us": "0x800fe670",
+       "italian": "0x800ff1d0",
+       "section_offset": 220
+      },
+      {
+       "name": "VS_VTBP private data",
+       "sites": [
+        192,
+        196
+       ],
+       "us": "0x80115b8c",
+       "italian": "0x80116868",
+       "section_offset": 4
+      },
+      {
+       "name": "_spu_setInTransfer",
+       "sites": [
+        220
+       ],
+       "us": "0x800fb064",
+       "italian": "0x800fbbc4",
+       "section_offset": 0
+      },
+      {
+       "name": "internal jump",
+       "sites": [
+        228
+       ],
+       "us": "0x800fe6f8",
+       "italian": "0x800ff258",
+       "section_offset": 356
+      },
+      {
+       "name": "VS_VTBP private data",
+       "sites": [
+        236,
+        240
+       ],
+       "us": "0x80115b88",
+       "italian": "0x80116864",
+       "section_offset": 0
+      },
+      {
+       "name": "_spu_setInTransfer",
+       "sites": [
+        264
+       ],
+       "us": "0x800fb064",
+       "italian": "0x800fbbc4",
+       "section_offset": 0
+      },
+      {
+       "name": "SpuWritePartly",
+       "sites": [
+        276
+       ],
+       "us": "0x800fe724",
+       "italian": "0x800ff284",
+       "section_offset": 0
+      },
+      {
+       "name": "VS_VTBP private data",
+       "sites": [
+        284,
+        288
+       ],
+       "us": "0x80115b88",
+       "italian": "0x80116864",
+       "section_offset": 0
+      },
+      {
+       "name": "VS_VTBP private data",
+       "sites": [
+        300,
+        304
+       ],
+       "us": "0x80115b88",
+       "italian": "0x80116864",
+       "section_offset": 0
+      },
+      {
+       "name": "VS_VTBP private data",
+       "sites": [
+        324,
+        328
+       ],
+       "us": "0x80115b8c",
+       "italian": "0x80116868",
+       "section_offset": 4
+      },
+      {
+       "name": "VS_VTBP private data",
+       "sites": [
+        336,
+        340
+       ],
+       "us": "0x80115b88",
+       "italian": "0x80116864",
+       "section_offset": 0
+      },
+      {
+       "name": "_svm_vab_used",
+       "sites": [
+        344,
+        352
+       ],
+       "us": "0x80130ff8",
+       "italian": "0x80131ca0",
+       "section_offset": 0
+      }
+     ],
+     "patches": 37,
+     "retained_left_boundary": "SpuSetTransferMode",
+     "retained_right_boundary": "SpuWritePartly",
+     "size": 400,
+     "uncredited_trailing_zero_bytes": 12,
+     "italian_body_graph": {
+      "reachable_words_including_delay_slots": 97,
+      "branch_and_jump_edges": [
+       [
+        44,
+        216
+       ],
+       [
+        76,
+        220
+       ],
+       [
+        96,
+        192
+       ],
+       [
+        160,
+        192
+       ],
+       [
+        184,
+        220
+       ],
+       [
+        208,
+        236
+       ],
+       [
+        228,
+        356
+       ],
+       [
+        252,
+        264
+       ],
+       [
+        308,
+        356
+       ]
+      ],
+      "calls": [
+       [
+        132,
+        "0x800ff0c4"
+       ],
+       [
+        152,
+        "0x800ff064"
+       ],
+       [
+        220,
+        "0x800fbbc4"
+       ],
+       [
+        264,
+        "0x800fbbc4"
+       ],
+       [
+        276,
+        "0x800ff284"
+       ]
+      ],
+      "returns": [
+       380
+      ]
+     }
+    }
+   },
+   "shared_external_data_roles": {
+    "_svm_vab_used": [
+     "0x80130ff8",
+     "0x80131ca0"
+    ],
+    "_svm_vab_start": [
+     "0x8013c6d8",
+     "0x8013d380"
+    ],
+    "_svm_vab_total": [
+     "0x8013c648",
+     "0x8013d2f0"
+    ],
+    "VS_VTBP private data": [
+     "0x80115b88",
+     "0x80116864"
+    ]
+   }
+  },
+  "original_context": {
+   "prior_manifest": {
+    "path": "regional/proofs/SCES_019.13_MAIN/round46-000.json",
+    "sha256": "19be3831996b2e4d99229ea91def8c4481d5e0208cc6dd60bec08ccf445dc0dc"
+   },
+   "physical_ENTER": [
+    {
+     "build": "retail-1.0",
+     "offset": 5892,
+     "sha256": "14191f38481dd2a865b104cbc78262733d122ca400abd4c1f44b873bea7ae58f",
+     "named_US_call": "sf_enter_SysInitSound",
+     "call_offset": 560,
+     "target": "0x8006b2d4",
+     "whole_offset": 420,
+     "complete_offset": 444
+    },
+    {
+     "build": "pal-i",
+     "offset": 5988,
+     "sha256": "d72c35f184568cec4b4552349a42245ca71064921c6d2af9d708f368ddeb8388",
+     "named_US_call": "sf_enter_SysInitSound",
+     "call_offset": 560,
+     "target": "0x8006bc2c",
+     "whole_offset": 420,
+     "complete_offset": 444
+    }
+   ],
+   "credit": "Original context only. SysInitSound remains uncredited, including two unresolved runtime pointers.",
+   "assertion_variant": {
+    "offset": 172,
+    "us_line": 449,
+    "italian_line": 454
+   },
+   "sys_init_sound": {
+    "us_sha256": "2881b61f55e0cf005c206add66b640afcb9e4374bb9b529393fdfb2e821f2cd0",
+    "italian_sha256": "d348590db71450466cd45a384c0eb8916e556b4be9c4476593291be9466ba8a9",
+    "us_object_sha256": "5946d9df417b6629df29fc11ca8d76e17fd1185736da5e45a6a2dccdf7521156",
+    "named_relocations": [
+     {
+      "symbol": "EGSHogOpen",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       56
+      ],
+      "addend": 0,
+      "us": "0x800dfb74",
+      "italian": "0x800e0694"
+     },
+     {
+      "symbol": "SfSongHandles",
+      "kind": "HI16/LO16",
+      "offsets": [
+       92,
+       96
+      ],
+      "addend": 12,
+      "us": "0x8011e8ac",
+      "italian": "0x8011f5b4"
+     },
+     {
+      "symbol": "D_801167E8",
+      "kind": "GPREL16",
+      "offsets": [
+       108
+      ],
+      "addend": 0,
+      "us": "0x801167e8",
+      "italian": "0x801173d8"
+     },
+     {
+      "symbol": "EGSHogGetBlockCount",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       132
+      ],
+      "addend": 0,
+      "us": "0x800dfcd0",
+      "italian": "0x800e07f0"
+     },
+     {
+      "symbol": "D_80012174",
+      "kind": "HI16/LO16",
+      "offsets": [
+       160,
+       164
+      ],
+      "addend": 0,
+      "us": "0x80012174",
+      "italian": "0x8001217c"
+     },
+     {
+      "symbol": "EGSDebugAssert",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       168
+      ],
+      "addend": 0,
+      "us": "0x800ddc34",
+      "italian": "0x800de754"
+     },
+     {
+      "symbol": "EGSHogGetBlock",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       192
+      ],
+      "addend": 0,
+      "us": "0x800dfcf4",
+      "italian": "0x800e0814"
+     },
+     {
+      "symbol": "EGSHogGetBlockName",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       208
+      ],
+      "addend": 0,
+      "us": "0x800dff9c",
+      "italian": "0x800e0abc"
+     },
+     {
+      "symbol": "strcpy",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       220
+      ],
+      "addend": 0,
+      "us": "0x800ec894",
+      "italian": "0x800ed564"
+     },
+     {
+      "symbol": "strlen",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       228
+      ],
+      "addend": 0,
+      "us": "0x800ec8a4",
+      "italian": "0x800ed574"
+     },
+     {
+      "symbol": "D_8011601C",
+      "kind": "GPREL16",
+      "offsets": [
+       260
+      ],
+      "addend": 0,
+      "us": "0x8011601c",
+      "italian": "0x80116cb4"
+     },
+     {
+      "symbol": "EGSHogGetBlockByName",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       264
+      ],
+      "addend": 0,
+      "us": "0x800dfd64",
+      "italian": "0x800e0884"
+     },
+     {
+      "symbol": "D_80116028",
+      "kind": "HI16/LO16",
+      "offsets": [
+       276,
+       280
+      ],
+      "addend": 0,
+      "us": "0x80116028",
+      "italian": "0x80116cd0"
+     },
+     {
+      "symbol": "strcmp",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       284
+      ],
+      "addend": 0,
+      "us": "0x800ec884",
+      "italian": "0x800ed554"
+     },
+     {
+      "symbol": "D_80116030",
+      "kind": "HI16/LO16",
+      "offsets": [
+       312,
+       316
+      ],
+      "addend": 0,
+      "us": "0x80116030",
+      "italian": "0x80116cd8"
+     },
+     {
+      "symbol": "strcmp",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       320
+      ],
+      "addend": 0,
+      "us": "0x800ec884",
+      "italian": "0x800ed554"
+     },
+     {
+      "symbol": "D_80116038",
+      "kind": "HI16/LO16",
+      "offsets": [
+       348,
+       352
+      ],
+      "addend": 0,
+      "us": "0x80116038",
+      "italian": "0x80116ce0"
+     },
+     {
+      "symbol": "strcmp",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       356
+      ],
+      "addend": 0,
+      "us": "0x800ec884",
+      "italian": "0x800ed554"
+     },
+     {
+      "symbol": "D_80012180",
+      "kind": "HI16/LO16",
+      "offsets": [
+       384,
+       388
+      ],
+      "addend": 0,
+      "us": "0x80012180",
+      "italian": "0x80012188"
+     },
+     {
+      "symbol": "strcmp",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       392
+      ],
+      "addend": 0,
+      "us": "0x800ec884",
+      "italian": "0x800ed554"
+     },
+     {
+      "symbol": "SoundRegisterVABWhole",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       420
+      ],
+      "addend": 0,
+      "us": "0x800bed04",
+      "italian": "0x800bf39c"
+     },
+     {
+      "symbol": "SfSongHandles",
+      "kind": "HI16/LO16",
+      "offsets": [
+       432,
+       440
+      ],
+      "addend": 0,
+      "us": "0x8011e8a0",
+      "italian": "0x8011f5a8"
+     },
+     {
+      "symbol": "SoundRegisterVABComplete",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       444
+      ],
+      "addend": 0,
+      "us": "0x800bf02c",
+      "italian": "0x800bf6c4"
+     },
+     {
+      "symbol": "D_801167E8",
+      "kind": "GPREL16",
+      "offsets": [
+       500
+      ],
+      "addend": 0,
+      "us": "0x801167e8",
+      "italian": "0x801173d8"
+     },
+     {
+      "symbol": "EGSMemFree",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       504
+      ],
+      "addend": 0,
+      "us": "0x800de4a4",
+      "italian": "0x800defc4"
+     },
+     {
+      "symbol": "D_80116040",
+      "kind": "HI16/LO16",
+      "offsets": [
+       512,
+       516
+      ],
+      "addend": 0,
+      "us": "0x80116040",
+      "italian": "0x80116ce8"
+     },
+     {
+      "symbol": "D_8011601C",
+      "kind": "GPREL16",
+      "offsets": [
+       520
+      ],
+      "addend": 0,
+      "us": "0x8011601c",
+      "italian": "0x80116cb4"
+     },
+     {
+      "symbol": "SfWord_801167F4",
+      "kind": "HI16/LO16",
+      "offsets": [
+       524,
+       528
+      ],
+      "addend": 0,
+      "us": "0x801167f4",
+      "italian": "0x801173e4"
+     },
+     {
+      "symbol": "EGSHogGetBlockByName",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       532
+      ],
+      "addend": 0,
+      "us": "0x800dfd64",
+      "italian": "0x800e0884"
+     },
+     {
+      "symbol": "SfWord_801167F4",
+      "kind": "GPREL16",
+      "offsets": [
+       548
+      ],
+      "addend": 0,
+      "us": "0x801167f4",
+      "italian": "0x801173e4"
+     },
+     {
+      "symbol": "SoundRegisterMIDI",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       552
+      ],
+      "addend": 0,
+      "us": "0x800bf158",
+      "italian": "0x800bf7f0"
+     },
+     {
+      "symbol": "D_801167E8",
+      "kind": "GPREL16",
+      "offsets": [
+       560
+      ],
+      "addend": 0,
+      "us": "0x801167e8",
+      "italian": "0x801173d8"
+     },
+     {
+      "symbol": "SfWord_801167F0",
+      "kind": "GPREL16",
+      "offsets": [
+       588
+      ],
+      "addend": 0,
+      "us": "0x801167f0",
+      "italian": "0x801173e0"
+     },
+     {
+      "symbol": "SoundRegisterMIDI",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       592
+      ],
+      "addend": 0,
+      "us": "0x800bf158",
+      "italian": "0x800bf7f0"
+     },
+     {
+      "symbol": "SfWord_801167F0",
+      "kind": "GPREL16",
+      "offsets": [
+       608
+      ],
+      "addend": 0,
+      "us": "0x801167f0",
+      "italian": "0x801173e0"
+     },
+     {
+      "symbol": "SetupAllLoaded",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       616
+      ],
+      "addend": 0,
+      "us": "0x800bf2a0",
+      "italian": "0x800bf938"
+     },
+     {
+      "symbol": "ReverbOn",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       624
+      ],
+      "addend": 0,
+      "us": "0x800c2c38",
+      "italian": "0x800c32d0"
+     },
+     {
+      "symbol": "SfByte_80116024",
+      "kind": "GPREL16",
+      "offsets": [
+       644
+      ],
+      "addend": 0,
+      "us": "0x80116024",
+      "italian": "0x80116cbd"
+     },
+     {
+      "symbol": "SfSoundExciteShootByte",
+      "kind": "GPREL16",
+      "offsets": [
+       652
+      ],
+      "addend": 0,
+      "us": "0x801167fc",
+      "italian": "0x80116cbc"
+     },
+     {
+      "symbol": "SfSoundExciteChaseLevel",
+      "kind": "GPREL16",
+      "offsets": [
+       656
+      ],
+      "addend": 0,
+      "us": "0x80116800",
+      "italian": "0x80116cc0"
+     },
+     {
+      "symbol": "SfWord_80116804",
+      "kind": "GPREL16",
+      "offsets": [
+       660
+      ],
+      "addend": 0,
+      "us": "0x80116804",
+      "italian": "0x80116cc4"
+     },
+     {
+      "symbol": "SfWord_80116808",
+      "kind": "GPREL16",
+      "offsets": [
+       664
+      ],
+      "addend": 0,
+      "us": "0x80116808",
+      "italian": "0x80116cc8"
+     },
+     {
+      "symbol": "SfWord_8011680C",
+      "kind": "GPREL16",
+      "offsets": [
+       668
+      ],
+      "addend": 0,
+      "us": "0x8011680c",
+      "italian": "0x80116ccc"
+     },
+     {
+      "symbol": "SfData_8011E8C8",
+      "kind": "HI16/LO16",
+      "offsets": [
+       672,
+       680
+      ],
+      "addend": 0,
+      "us": "0x8011e8c8",
+      "italian": "0x8011f5d0"
+     },
+     {
+      "symbol": "SfData_8011E8C8",
+      "kind": "HI16/LO16",
+      "offsets": [
+       684,
+       692
+      ],
+      "addend": 4,
+      "us": "0x8011e8cc",
+      "italian": "0x8011f5d4"
+     },
+     {
+      "symbol": "SfData_8011E8C8",
+      "kind": "HI16/LO16",
+      "offsets": [
+       696,
+       704
+      ],
+      "addend": 8,
+      "us": "0x8011e8d0",
+      "italian": "0x8011f5d8"
+     },
+     {
+      "symbol": "SoundSetupFootsteps",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       724
+      ],
+      "addend": 0,
+      "us": "0x8006afd8",
+      "italian": "0x8006b930"
+     },
+     {
+      "symbol": "SfSoundMasterVolume",
+      "kind": "GPREL16",
+      "offsets": [
+       732
+      ],
+      "addend": 0,
+      "us": "0x80116020",
+      "italian": "0x80116cb8"
+     },
+     {
+      "symbol": "SetMasterVolume",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       736
+      ],
+      "addend": 0,
+      "us": "0x800c3814",
+      "italian": "0x800c3eac"
+     },
+     {
+      "symbol": "SfByte_80116021",
+      "kind": "GPREL16",
+      "offsets": [
+       744
+      ],
+      "addend": 0,
+      "us": "0x80116021",
+      "italian": "0x80116cb9"
+     },
+     {
+      "symbol": "SetMasterVolume",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       748
+      ],
+      "addend": 0,
+      "us": "0x800c3814",
+      "italian": "0x800c3eac"
+     },
+     {
+      "symbol": "SfByte_80116022",
+      "kind": "GPREL16",
+      "offsets": [
+       756
+      ],
+      "addend": 0,
+      "us": "0x80116022",
+      "italian": "0x80116cba"
+     },
+     {
+      "symbol": "SetMasterVolume",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       760
+      ],
+      "addend": 0,
+      "us": "0x800c3814",
+      "italian": "0x800c3eac"
+     },
+     {
+      "symbol": "SfSoundStereoFlag",
+      "kind": "GPREL16",
+      "offsets": [
+       768
+      ],
+      "addend": 0,
+      "us": "0x80116023",
+      "italian": "0x80116cbb"
+     },
+     {
+      "symbol": "SetStereoMode",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       772
+      ],
+      "addend": 0,
+      "us": "0x800c3a8c",
+      "italian": "0x800c4124"
+     },
+     {
+      "symbol": "SysSetMusicExciteLevel",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       780
+      ],
+      "addend": 0,
+      "us": "0x8006cf48",
+      "italian": "0x8006d8a8"
+     },
+     {
+      "symbol": "SysSoundResetXARequests",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       788
+      ],
+      "addend": 0,
+      "us": "0x8006c824",
+      "italian": "0x8006d184"
+     }
+    ],
+    "italian_control_flow": {
+     "reachable_words_including_delay_slots": 209,
+     "branch_and_jump_edges": [
+      [
+       40,
+       796
+      ],
+      [
+       64,
+       48
+      ],
+      [
+       120,
+       112
+      ],
+      [
+       148,
+       176
+      ],
+      [
+       176,
+       500
+      ],
+      [
+       292,
+       308
+      ],
+      [
+       300,
+       412
+      ],
+      [
+       328,
+       344
+      ],
+      [
+       336,
+       412
+      ],
+      [
+       364,
+       380
+      ],
+      [
+       372,
+       412
+      ],
+      [
+       400,
+       412
+      ],
+      [
+       456,
+       476
+      ],
+      [
+       468,
+       444
+      ],
+      [
+       480,
+       48
+      ],
+      [
+       492,
+       188
+      ],
+      [
+       540,
+       560
+      ],
+      [
+       576,
+       608
+      ],
+      [
+       600,
+       616
+      ],
+      [
+       716,
+       672
+      ]
+     ],
+     "calls": [
+      [
+       56,
+       "0x800e0694"
+      ],
+      [
+       132,
+       "0x800e07f0"
+      ],
+      [
+       168,
+       "0x800de754"
+      ],
+      [
+       192,
+       "0x800e0814"
+      ],
+      [
+       208,
+       "0x800e0abc"
+      ],
+      [
+       220,
+       "0x800ed564"
+      ],
+      [
+       228,
+       "0x800ed574"
+      ],
+      [
+       264,
+       "0x800e0884"
+      ],
+      [
+       284,
+       "0x800ed554"
+      ],
+      [
+       320,
+       "0x800ed554"
+      ],
+      [
+       356,
+       "0x800ed554"
+      ],
+      [
+       392,
+       "0x800ed554"
+      ],
+      [
+       420,
+       "0x800bf39c"
+      ],
+      [
+       444,
+       "0x800bf6c4"
+      ],
+      [
+       504,
+       "0x800defc4"
+      ],
+      [
+       532,
+       "0x800e0884"
+      ],
+      [
+       552,
+       "0x800bf7f0"
+      ],
+      [
+       592,
+       "0x800bf7f0"
+      ],
+      [
+       616,
+       "0x800bf938"
+      ],
+      [
+       624,
+       "0x800c32d0"
+      ],
+      [
+       724,
+       "0x8006b930"
+      ],
+      [
+       736,
+       "0x800c3eac"
+      ],
+      [
+       748,
+       "0x800c3eac"
+      ],
+      [
+       760,
+       "0x800c3eac"
+      ],
+      [
+       772,
+       "0x800c4124"
+      ],
+      [
+       780,
+       "0x8006d8a8"
+      ],
+      [
+       788,
+       "0x8006d184"
+      ]
+     ],
+     "returns": [
+      828
+     ]
+    }
+   }
+  },
+  "retained_windows": [
+   {
+    "us_unique_window_sha256": "df8dda9a87520540653a69542b1e5a667b723c3e2b37c5b0f82a839b7b12ffbf",
+    "italian_unique_window_sha256": "68bc4c9ed35896bdf71818ac70ba1a8f16774a9226199d9c44a072b8a852270f",
+    "spans": [
+     {
+      "name": "SoundRegisterVABWhole",
+      "us": "0x800bed04",
+      "italian": "0x800bf39c",
+      "size": 32,
+      "role": "new"
+     },
+     {
+      "name": "SoundRegisterVABContinue",
+      "us": "0x800bed24",
+      "italian": "0x800bf3bc",
+      "size": 120,
+      "role": "new"
+     },
+     {
+      "name": "SoundRegisterVABPartly",
+      "us": "0x800bed9c",
+      "italian": "0x800bf434",
+      "size": 656,
+      "role": "new"
+     },
+     {
+      "name": "SoundRegisterVABComplete",
+      "us": "0x800bf02c",
+      "italian": "0x800bf6c4",
+      "size": 92,
+      "role": "retained"
+     }
+    ]
+   }
+  ],
+  "minimum_access_evidence": [
+   {
+    "name": "SfWord_8010DECC",
+    "address": "0x8010eb94",
+    "size": 60,
+    "access_width": 4,
+    "identity_evidence": "Paired VAB-indexed reads feed the SPU address argument. A unique, identical 16-word sequence lies after SfPickupLaunchTarget and before the first word cleared by ClearMIDIMuteStatus. The sixteenth word coincides with the address-only leading member of the retained MIDI view. Preserve the US 60-byte named range. No independent claim on the shared word. Minimum view only. No allocation or Data credit."
+   }
+  ],
+  "original_data_views": [
+   {
+    "build": "retail-1.0",
+    "base": "0x8010decc",
+    "named_bytes": 60,
+    "readable_word_15_coincident_with_address_only_MIDI_view": "0x8010df08",
+    "unique_64_byte_sha256": "801634b7385860da2a74fe875ac8f035b966c835c03f325854be2bee55d014ed",
+    "word_count": 16
+   },
+   {
+    "build": "pal-i",
+    "base": "0x8010eb94",
+    "named_bytes": 60,
+    "readable_word_15_coincident_with_address_only_MIDI_view": "0x8010ebd0",
+    "unique_64_byte_sha256": "801634b7385860da2a74fe875ac8f035b966c835c03f325854be2bee55d014ed",
+    "word_count": 16
+   }
+  ],
+  "credit": "Shared C verification only. No context, data, jump table, overlay, SDK, external provider or allocation credit."
+ },
+ "functions": [
+  {
+   "name": "SoundRegisterVABWhole",
+   "proof": {
+    "round": "round49",
+    "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+    "full_function_sha256": "f81a74f732e9c4223c13c51b2c2da9fb461695771b1e3e34055a612d6b824d23",
+    "us_address": "0x800BED04",
+    "address": "0x800bf39c",
+    "size": 32,
+    "original_entry_evidence": [
+     {
+      "first": "SoundRegisterVABWhole",
+      "last": "SoundRegisterVABComplete",
+      "bracket": "68bc4c9ed35896bdf71818ac70ba1a8f16774a9226199d9c44a072b8a852270f"
+     },
+     {
+      "caller": "SysInitSound",
+      "offset": 420,
+      "entry_role": "physical INIT/ENTER at +560 leads to original-only SysInitSound at +420"
+     }
+    ],
+    "us_sha256": "e1d98b6f6187bd5e5627d847eca9b65390177e788dfd721e3afd0b2fa8a4b570",
+    "italian_sha256": "f81a74f732e9c4223c13c51b2c2da9fb461695771b1e3e34055a612d6b824d23",
+    "us_object_sha256": "bddaa56caad9b95948cadf3933391490c7ddc29b9006f183d5f1adc84dde2d1a",
+    "named_relocations": [
+     {
+      "symbol": "SoundRegisterVABPartly",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       8
+      ],
+      "addend": 0,
+      "us": "0x800bed9c",
+      "italian": "0x800bf434"
+     }
+    ],
+    "italian_control_flow": {
+     "reachable_words_including_delay_slots": 8,
+     "branch_and_jump_edges": [],
+     "calls": [
+      [
+       8,
+       "0x800bf434"
+      ]
+     ],
+     "returns": [
+      24
+     ]
+    }
+   }
+  },
+  {
+   "name": "SoundRegisterVABContinue",
+   "proof": {
+    "round": "round49",
+    "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+    "full_function_sha256": "cbfc76ddc41b32565e7eb8f1c26e40a5f3adb9ac741af8b96727864ea205ca8e",
+    "us_address": "0x800BED24",
+    "address": "0x800bf3bc",
+    "size": 120,
+    "original_entry_evidence": [
+     {
+      "first": "SoundRegisterVABWhole",
+      "last": "SoundRegisterVABComplete",
+      "bracket": "68bc4c9ed35896bdf71818ac70ba1a8f16774a9226199d9c44a072b8a852270f"
+     },
+     {
+      "left": "SoundRegisterVABWhole",
+      "right": "SoundRegisterVABPartly",
+      "retained_completion": "SoundRegisterVABComplete",
+      "common_transfer_call": {
+       "caller": "SoundRegisterVABContinue",
+       "offset": 28,
+       "addend": 0,
+       "operand": {
+        "name": "SsVabTransBodyPartly",
+        "us": "0x800fe594",
+        "italian": "0x800ff0f4"
+       }
+      }
+     }
+    ],
+    "us_sha256": "5f8ac24d846f46ce135eeee38c520a8df13b5884059ffe037177adb632753cae",
+    "italian_sha256": "cbfc76ddc41b32565e7eb8f1c26e40a5f3adb9ac741af8b96727864ea205ca8e",
+    "us_object_sha256": "c92dcb34d7a4532c4446e57551aad67bbcf26c420770f22a9f569508d42c0425",
+    "named_relocations": [
+     {
+      "symbol": "SsVabTransBodyPartly",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       28
+      ],
+      "addend": 0,
+      "us": "0x800fe594",
+      "italian": "0x800ff0f4"
+     },
+     {
+      "symbol": "SfWord_801163E8",
+      "kind": "GPREL16",
+      "offsets": [
+       56
+      ],
+      "addend": 0,
+      "us": "0x801163e8",
+      "italian": "0x80116fa4"
+     },
+     {
+      "symbol": "SfWord_801163EC",
+      "kind": "GPREL16",
+      "offsets": [
+       60
+      ],
+      "addend": 0,
+      "us": "0x801163ec",
+      "italian": "0x80116fa8"
+     },
+     {
+      "symbol": "SfWord_801163EC",
+      "kind": "GPREL16",
+      "offsets": [
+       80
+      ],
+      "addend": 0,
+      "us": "0x801163ec",
+      "italian": "0x80116fa8"
+     },
+     {
+      "symbol": "SfWord_801163E8",
+      "kind": "GPREL16",
+      "offsets": [
+       84
+      ],
+      "addend": 0,
+      "us": "0x801163e8",
+      "italian": "0x80116fa4"
+     }
+    ],
+    "italian_control_flow": {
+     "reachable_words_including_delay_slots": 30,
+     "branch_and_jump_edges": [
+      [
+       48,
+       72
+      ],
+      [
+       64,
+       100
+      ],
+      [
+       88,
+       100
+      ]
+     ],
+     "calls": [
+      [
+       28,
+       "0x800ff0f4"
+      ]
+     ],
+     "returns": [
+      112
+     ]
+    }
+   }
+  },
+  {
+   "name": "SoundRegisterVABPartly",
+   "proof": {
+    "round": "round49",
+    "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+    "full_function_sha256": "74cc3b8f82e7eb15856b68961feb2cc9d0f539b75907c8111a0a8043652f6000",
+    "us_address": "0x800BED9C",
+    "address": "0x800bf434",
+    "size": 656,
+    "original_entry_evidence": [
+     {
+      "first": "SoundRegisterVABWhole",
+      "last": "SoundRegisterVABComplete",
+      "bracket": "68bc4c9ed35896bdf71818ac70ba1a8f16774a9226199d9c44a072b8a852270f"
+     },
+     {
+      "caller": "SoundRegisterVABWhole",
+      "offset": 8,
+      "addend": 0,
+      "operand": {
+       "name": "SoundRegisterVABPartly",
+       "us": "0x800bed9c",
+       "italian": "0x800bf434"
+      }
+     },
+     {
+      "caller": "SoundRegisterVABPartly",
+      "offset": 300,
+      "addend": 0,
+      "operand": {
+       "name": "SsVabOpenHeadSticky",
+       "us": "0x800fdf94",
+       "italian": "0x800feaf4"
+      }
+     },
+     {
+      "caller": "SoundRegisterVABPartly",
+      "offset": 344,
+      "addend": 0,
+      "operand": {
+       "name": "SsVabTransBody",
+       "us": "0x800fe3e4",
+       "italian": "0x800fef44"
+      }
+     },
+     {
+      "caller": "SoundRegisterVABPartly",
+      "offset": 372,
+      "addend": 0,
+      "operand": {
+       "name": "SsVabTransBodyPartly",
+       "us": "0x800fe594",
+       "italian": "0x800ff0f4"
+      }
+     }
+    ],
+    "us_sha256": "4df918d1689ed53d7977026438e64b6614bc9883d2a22fc8346f465612eb4942",
+    "italian_sha256": "74cc3b8f82e7eb15856b68961feb2cc9d0f539b75907c8111a0a8043652f6000",
+    "us_object_sha256": "ad6cf53b95c110459d2d0ff495d6f93515a2a9a277228dff9a3ec1f203fee429",
+    "named_relocations": [
+     {
+      "symbol": "gVabBlock",
+      "kind": "HI16/LO16",
+      "offsets": [
+       68,
+       72
+      ],
+      "addend": 32,
+      "us": "0x801311d0",
+      "italian": "0x80131e78"
+     },
+     {
+      "symbol": "SfWord_8010DECC",
+      "kind": "HI16/LO16",
+      "offsets": [
+       136,
+       144
+      ],
+      "addend": 0,
+      "us": "0x8010decc",
+      "italian": "0x8010eb94"
+     },
+     {
+      "symbol": "SfWord_8010DECC",
+      "kind": "HI16/LO16",
+      "offsets": [
+       288,
+       296
+      ],
+      "addend": 0,
+      "us": "0x8010decc",
+      "italian": "0x8010eb94"
+     },
+     {
+      "symbol": "SsVabOpenHeadSticky",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       300
+      ],
+      "addend": 0,
+      "us": "0x800fdf94",
+      "italian": "0x800feaf4"
+     },
+     {
+      "symbol": "SsVabTransBody",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       344
+      ],
+      "addend": 0,
+      "us": "0x800fe3e4",
+      "italian": "0x800fef44"
+     },
+     {
+      "symbol": "SsVabTransBodyPartly",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       372
+      ],
+      "addend": 0,
+      "us": "0x800fe594",
+      "italian": "0x800ff0f4"
+     },
+     {
+      "symbol": "SfWord_801163EC",
+      "kind": "GPREL16",
+      "offsets": [
+       392
+      ],
+      "addend": 0,
+      "us": "0x801163ec",
+      "italian": "0x80116fa8"
+     },
+     {
+      "symbol": "SfWord_801163E8",
+      "kind": "GPREL16",
+      "offsets": [
+       404
+      ],
+      "addend": 0,
+      "us": "0x801163e8",
+      "italian": "0x80116fa4"
+     },
+     {
+      "symbol": "SfWord_801163E8",
+      "kind": "GPREL16",
+      "offsets": [
+       572
+      ],
+      "addend": 0,
+      "us": "0x801163e8",
+      "italian": "0x80116fa4"
+     },
+     {
+      "symbol": "SfWord_801163EC",
+      "kind": "GPREL16",
+      "offsets": [
+       576
+      ],
+      "addend": 0,
+      "us": "0x801163ec",
+      "italian": "0x80116fa8"
+     }
+    ],
+    "italian_control_flow": {
+     "reachable_words_including_delay_slots": 164,
+     "branch_and_jump_edges": [
+      [
+       56,
+       124
+      ],
+      [
+       84,
+       112
+      ],
+      [
+       100,
+       76
+      ],
+      [
+       112,
+       608
+      ],
+      [
+       152,
+       604
+      ],
+      [
+       172,
+       256
+      ],
+      [
+       248,
+       188
+      ],
+      [
+       320,
+       604
+      ],
+      [
+       328,
+       360
+      ],
+      [
+       352,
+       384
+      ],
+      [
+       408,
+       556
+      ],
+      [
+       496,
+       536
+      ],
+      [
+       508,
+       536
+      ],
+      [
+       516,
+       536
+      ],
+      [
+       548,
+       428
+      ],
+      [
+       560,
+       588
+      ],
+      [
+       580,
+       608
+      ],
+      [
+       588,
+       608
+      ],
+      [
+       596,
+       608
+      ]
+     ],
+     "calls": [
+      [
+       300,
+       "0x800feaf4"
+      ],
+      [
+       344,
+       "0x800fef44"
+      ],
+      [
+       372,
+       "0x800ff0f4"
+      ]
+     ],
+     "returns": [
+      648
+     ]
+    }
+   }
+  }
+ ]
+}

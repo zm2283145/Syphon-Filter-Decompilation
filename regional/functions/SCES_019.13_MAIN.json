@@ -23377,6 +23377,51 @@
     "manifest": "regional/proofs/SCES_019.13_MAIN/round48-000.json",
     "sha256": "15e7f7c8c59b406d050ef8f094ef339cf17a051eb72531f0a777639ae96a21e5"
    }
+  },
+  {
+   "name": "SoundRegisterVABWhole",
+   "address": "0x800bf39c",
+   "us_address": "0x800BED04",
+   "size": 32,
+   "target_sha256": "f81a74f732e9c4223c13c51b2c2da9fb461695771b1e3e34055a612d6b824d23",
+   "source_path": "src/main/snddrv.c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round49-000.json",
+    "sha256": "6fdb306e71abc64da78d2ef9d922b7f313fc105eee9d6fb339b478ab53ab61f0"
+   }
+  },
+  {
+   "name": "SoundRegisterVABContinue",
+   "address": "0x800bf3bc",
+   "us_address": "0x800BED24",
+   "size": 120,
+   "target_sha256": "cbfc76ddc41b32565e7eb8f1c26e40a5f3adb9ac741af8b96727864ea205ca8e",
+   "source_path": "src/main/snddrv.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round49-000.json",
+    "sha256": "146becc7fb93719423bbb3092b60032efeef3475dba6fd931ade745c160150f5"
+   }
+  },
+  {
+   "name": "SoundRegisterVABPartly",
+   "address": "0x800bf434",
+   "us_address": "0x800BED9C",
+   "size": 656,
+   "target_sha256": "74cc3b8f82e7eb15856b68961feb2cc9d0f539b75907c8111a0a8043652f6000",
+   "source_path": "src/main/snddrv.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round49-000.json",
+    "sha256": "6d04b1c639c9f4fc62572b4126c5d2e38ae69190dea2a733d2dfbc69ab3f3e2f"
+   }
   }
  ],
  "external_functions": [
@@ -25218,6 +25263,21 @@
    "name": "SsQuit",
    "address": "0x800f6664",
    "identity_evidence": "PsyQ LIBSND.LIB SSQUIT verified against both originals at every object relocation and independently bound neighboring text. External call role only."
+  },
+  {
+   "name": "SsVabOpenHeadSticky",
+   "address": "0x800feaf4",
+   "identity_evidence": "PsyQ LIBSND.LIB VS_VH verified against both originals at every object relocation and independently bound neighboring text. External call role only."
+  },
+  {
+   "name": "SsVabTransBody",
+   "address": "0x800fef44",
+   "identity_evidence": "PsyQ LIBSND.LIB VS_VTB verified against both originals at every object relocation and independently bound neighboring text. External call role only."
+  },
+  {
+   "name": "SsVabTransBodyPartly",
+   "address": "0x800ff0f4",
+   "identity_evidence": "PsyQ LIBSND.LIB VS_VTBP verified against both originals at every object relocation and independently bound neighboring text. External call role only."
   }
  ],
  "global_symbols": [
@@ -30966,10 +31026,17 @@
    "size": 4,
    "access_width": 4,
    "identity_evidence": "SetXACallbackFunction stores its third argument and DoSoundTick retrieves it at +3012 before the XA callback. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfWord_8010DECC",
+   "address": "0x8010eb94",
+   "size": 60,
+   "access_width": 4,
+   "identity_evidence": "Paired VAB-indexed reads feed the SPU address argument. A unique, identical 16-word sequence lies after SfPickupLaunchTarget and before the first word cleared by ClearMIDIMuteStatus. The sixteenth word coincides with the address-only leading member of the retained MIDI view. Preserve the US 60-byte named range. No independent claim on the shared word. Minimum view only. No allocation or Data credit."
   }
  ],
- "verified_functions": 1574,
- "verified_bytes": 539092,
+ "verified_functions": 1577,
+ "verified_bytes": 539900,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -31616,6 +31683,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round48-000.json",
      "sha256": "67c62cb4d24d83a7d713f0ee7f243935cfde8871e2d213223014e0fca35f4b5f"
+    }
+   ]
+  },
+  {
+   "round": "round49",
+   "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+   "functions": 3,
+   "regional_verification_bytes": 808,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round49-000.json",
+     "sha256": "6d39ecb843c10eb724e3e14dc2d583bdae4d0987d9cfcfd254f284fc4465e751"
     }
    ]
   }

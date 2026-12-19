@@ -751,6 +751,23 @@ identify the six words used by the VAB and XA setters and direct playback
 wrappers. The two indirect targets remain unresolved and the exception paths
 end at BREAK. This evidence adds no tick routine, SDK or data credit.
 
+Round49 adds **three Italian VAB registration routines and 808 verification
+bytes**. The [proofs](../regional/proofs/SCES_019.13_MAIN/round49-000.json)
+follow the physical INIT/ENTER call through the original `SysInitSound` into
+`SoundRegisterVABWhole`. Its direct call to `SoundRegisterVABPartly` brackets
+`SoundRegisterVABContinue`. The retained completion routine follows.
+Two fresh focused builds each reproduce all 11 selected bodies.
+
+The library contains two identical 52-byte wrappers. The unique 112-byte
+module prefix, internal callback and neighboring functions establish that the
+game calls the first one. The full and partial transfers agree on the three
+shared VAB data references. All three SDK targets remain uncredited.
+
+The SPU address reads use a unique sequence immediately after the retained
+pickup data. Word 15 coincides with the address-only leading word of the MIDI
+view. The named range retains its published 60 bytes. No object extent or
+data credit is inferred. `SysInitSound` remains context in this round.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
