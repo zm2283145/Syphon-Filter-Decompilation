@@ -925,16 +925,19 @@ ELF per module and compares the linked bytes with authenticated retail. These
 are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
-The US joint link with `--prioritize` matched all 19 final ELFs and the
-separate INIT call probe with retail. Compared with `495c73d3`, MAIN
-gained ten functions and 4,712 code bytes. Every earlier provider
-retained its name, address, size and kind.
+The US joint link with `--prioritize` matched all 19 module ELFs and
+both INIT probes against the US 1.0 inputs. An independent comparison
+of every initialized section in those 21 images also matched US 1.1.
+Compared with `495c73d3`, the link gained ten MAIN functions and four
+overlay functions. That adds 5,296 code bytes. Verified data providers
+add 1,436 initialized bytes. Every earlier provider retained its name, address,
+size and kind. Both probes are excluded from these totals.
 
 | Scope | Functions | Code bytes | Initialized data bytes |
 |---|---|---|---|
-| MAIN | 2,003 | 562,180 | 80,264 |
-| Overlays | 257 | 63,292 | 46,056 |
-| Total | 2,260 | 625,472 | 126,320 |
+| MAIN | 2,003 | 562,180 | 81,540 |
+| Overlays | 261 | 63,876 | 46,216 |
+| Total | 2,264 | 626,056 | 127,756 |
 
 These counts need the private PsyQ libraries, so CI does not reproduce
 them and no CI artifact carries them.
@@ -1020,7 +1023,7 @@ minus-four displacement requires no word before the slot array.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit. The MAIN data count excludes 119,037
+give no initialized data credit. The MAIN data count excludes 120,183
 bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the
@@ -1221,11 +1224,11 @@ group offsets 12 and 16. In the joint link the four `-2147483647` minima in
 the 108-byte groups are integers, not imports from `0x80000001`. Each must
 pair with `-2048` at the next word, even across the split data labels.
 
-`PLAYERObjDispatch` stays out of the joint link. The INIT `PlayerInit` it
-dispatches to is linked only in a separate INIT call probe: there the compiler
-JAL at `0x8002340C` and its delay slot relink to the 1,172-byte `PlayerInit` at
-`0x80153D88`. That probe gives no MAIN credit, and no normal image has the
-alias. `DamageGOBJ` also needs the PARK2-only provider at `0x80146A5C`.
+`PLAYERObjDispatch` stays out of MAIN. INIT already links the 1,172-byte
+`PlayerInit` at `0x80153D88`. The independent INIT call probe checks
+the compiler JAL at `0x8002340C` and its delay slot against this entry.
+Only the probe defines the caller's alias. `DamageGOBJ` also needs the
+PARK2-only provider at `0x80146A5C`.
 The US object sorter `sub_800CDE88` matches in the per-function build but is
 not yet part of this joint link.
 
