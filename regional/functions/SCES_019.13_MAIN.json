@@ -23441,6 +23441,141 @@
     "manifest": "regional/proofs/SCES_019.13_MAIN/round50-000.json",
     "sha256": "196b98abc0dc5834cf73724f0e90db71321fad0b65c7f09be3e9702c8e7c6f99"
    }
+  },
+  {
+   "name": "SysUnhalt",
+   "address": "0x80016a98",
+   "us_address": "0x80016220",
+   "size": 44,
+   "target_sha256": "c4baac55a00da7d7af6a3ce11ca4f37660eb4c1b009e0728bddbd640a7c476d4",
+   "source_path": "src/main/system.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round51-000.json",
+    "sha256": "7b5109a995fcd00e721e3d070db008ebaf173dbe17687ec4a437c4aa66e529fd"
+   }
+  },
+  {
+   "name": "SysGetMovieStatus",
+   "address": "0x80016ac4",
+   "us_address": "0x8001624C",
+   "size": 16,
+   "target_sha256": "9d9f2907ca11ab916b907dd5d0f7cf189127f2ea1237940384d1844bccd354d5",
+   "source_path": "src/main/system.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round51-000.json",
+    "sha256": "26fb2fed8ca5bf7eb6851911b419245fce3181ff5bf3c80dc1920b3919b1b337"
+   }
+  },
+  {
+   "name": "SysResetLetterBox",
+   "address": "0x80016ad4",
+   "us_address": "0x8001625C",
+   "size": 64,
+   "target_sha256": "6a964e0c4d01dd233f3df72f756d78130f2fb43209cbbb3af97f327ab44c20c1",
+   "source_path": "src/main/system.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gPlayerRadioFlag"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round51-000.json",
+    "sha256": "8044d603553a6220073c6dd949828f5666713e7e3ed659d353dd8384ca0d546f"
+   }
+  },
+  {
+   "name": "TextMoveString",
+   "address": "0x80086bb8",
+   "us_address": "0x80086208",
+   "size": 76,
+   "target_sha256": "42d2a7c7fa017f535cff352a9be3ad77cd5840e3e3d36214ae84d0049c0a43fc",
+   "source_path": "src/main/text.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round51-000.json",
+    "sha256": "d51744484faf476f196bacf95d394a554ec02bf77620876e639a50bb75383d72"
+   }
+  },
+  {
+   "name": "TextSetStringJustification",
+   "address": "0x80086c04",
+   "us_address": "0x80086254",
+   "size": 136,
+   "target_sha256": "faf4af1be0ca0a0de891ea7a27a8b553bab9ced9cc48a84070ede94edc0dad64",
+   "source_path": "src/main/text.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round51-000.json",
+    "sha256": "1f23750cd60b299a014ded7b8ee21797f222d8ea128fa3905b0e02ec2a7efdca"
+   }
+  },
+  {
+   "name": "TextStringLength",
+   "address": "0x80086c8c",
+   "us_address": "0x800862DC",
+   "size": 112,
+   "target_sha256": "6535d69f4eec65af02b5dffa96f857f20f69cce453f36d43d8fbe37f2499b141",
+   "source_path": "src/main/text.c",
+   "compiler": "gcc-2.7.2-psx",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round51-000.json",
+    "sha256": "ea5180d53f7c7fa39ad559bb30dcfaf9289457a14d66eac92b3f8a3327378d78"
+   }
+  },
+  {
+   "name": "SpriteSetupInterface",
+   "address": "0x8003a690",
+   "us_address": "0x80039CF4",
+   "size": 324,
+   "target_sha256": "d59decbfbbcd77d2254120ad143fa9cd84f49de9743fc2b1ced0442ce5160ed5",
+   "source_path": "src/main/sprite.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round51-000.json",
+    "sha256": "2d50d7360e7a4eb60744f3da2c8fb2572ab3f0ac20ff5f8b42c4f3bd7ff4a5ce"
+   }
+  },
+  {
+   "name": "SetupMultiTextures",
+   "address": "0x8003a7d4",
+   "us_address": "0x80039E38",
+   "size": 296,
+   "target_sha256": "6b87869057e05a90c1c44384f425c7b2e5c76c8f78dab59d2eea7910f6443146",
+   "source_path": "src/main/sprite.c",
+   "compiler": "gcc-2.7.2-psx",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round51-000.json",
+    "sha256": "ecde30d530e620a5ed6e03137f0dc533871ddbdab883a13cf47a74c57e49ae22"
+   }
+  },
+  {
+   "name": "AnimateDeactivateAllSlots",
+   "address": "0x8007f008",
+   "us_address": "0x8007E6A8",
+   "size": 36,
+   "target_sha256": "699e560bf563bad84da76e413bf8861fe3c7a58ddb7f8430a7b910acc92c074d",
+   "source_path": "src/main/gtegeo.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=SfAnimateSlots"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round51-000.json",
+    "sha256": "a44ff7db9bfe46b88e7b502fad5e9166e0bd1f92f3d42913d9430b16ae38cd56"
+   }
   }
  ],
  "external_functions": [
@@ -31115,10 +31250,24 @@
    "size": 4,
    "access_width": 4,
    "identity_evidence": "Addressed word between retained damage and MIDI accesses. Both original handle words point here. SysInitSound writes the derived image pointer and passes the handle to the retained HOG reader, which loads the image from offset zero. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "SfSpriteInterfaceNames",
+   "address": "0x8010cbb8",
+   "size": 256,
+   "access_width": 4,
+   "identity_evidence": "Unique ordered array of 64 original texture-name pointers found by following all occurrences of the first name and checking the entire list. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "SfSpriteInterfaceColor",
+   "address": "0x80116bac",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Packed RGB word immediately after the independently retained second foot-effect pointer, before the radar IDs. The next eight US bytes are absent in Italy. Minimum access only, no allocation or data credit."
   }
  ],
- "verified_functions": 1578,
- "verified_bytes": 540736,
+ "verified_functions": 1587,
+ "verified_bytes": 541840,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -31791,6 +31940,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round50-000.json",
      "sha256": "c807aa599f58b971fe79d0faff3ec28c4ea5a222fc3e3a181a6d51e25eaa9cd6"
+    }
+   ]
+  },
+  {
+   "round": "round51",
+   "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+   "functions": 9,
+   "regional_verification_bytes": 1104,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round51-000.json",
+     "sha256": "c7adc1104f614cd72a1c7ca083e1ae69cfa923d290a4286640e34f1a75fb6de7"
     }
    ]
   }

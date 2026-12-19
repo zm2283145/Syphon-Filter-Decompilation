@@ -785,6 +785,27 @@ focused builds each reproduce 16 complete routines. The six strings, two
 pointer words and second volume byte are access evidence only. No SDK,
 data, allocation or additional overlay credit is included.
 
+Round51 verifies **nine Italian functions and 1,104 bytes**. The
+[proofs](../regional/proofs/SCES_019.13_MAIN/round51-000.json) cover three
+complete intervals. Two fresh focused builds each reproduce all 24 selected
+bodies.
+
+The first interval runs from the retained halt routine to the movie stop
+entry. The next runs from the retained string noise routine to the rectangle
+helper. Retained callers independently establish the endpoint addresses.
+The two variant callees receive no credit.
+
+Between `SpriteSuperSetXY` and `SpriteGet`, the interface texture loader
+walks 64 names. Following every occurrence of the first name and comparing
+all 64 strings identifies exactly one pointer table in each executable.
+The color word follows the retained foot-effect pointer. The Italian layout
+has eight fewer bytes before the radar IDs. Neither view adds data credit.
+
+The physical INIT/ENTER call at offset 1692 also identifies the nine
+instructions of `AnimateDeactivateAllSlots`. Its loop clears the active byte
+of seven 96-byte slots. The retained recoil routine immediately follows
+and independently references the same slot array.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original

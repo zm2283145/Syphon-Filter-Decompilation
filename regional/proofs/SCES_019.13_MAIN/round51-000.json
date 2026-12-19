@@ -1,0 +1,1210 @@
+{
+ "schema_version": 1,
+ "version": "SCES_019.13_MAIN",
+ "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+ "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+ "common_evidence": {
+  "us_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+  "us_gp": "0x80115C68",
+  "italian_gp": "0x80116944",
+  "method": "Original US and Italian windows are unique in their complete executables. Decode both originals at US object relocation sites, including addends. For submitted routines require every other instruction word to agree, every branch and local jump edge to agree and every word to be reachable including delay slots. Resolve each new function against verified bindings and the two minimum access views below. The variant movie stop and rectangle calculation are retained external entry boundaries. No part of either variant is used as a matched routine. Two independent uncached focused builds of 24 functions each compare complete linked bodies with the Italian originals.",
+  "paired_focused_italian_body_sha256": {
+   "AnimateDeactivateAllSlots": "699e560bf563bad84da76e413bf8861fe3c7a58ddb7f8430a7b910acc92c074d",
+   "EGSTextureCreateSprite": "01bd370d340aa22c1717d030acd9bdc8418f2ec46c8cca273f3c5bf17b73f812",
+   "EGSTextureLoad": "d0c03fd724f1cf1452855e37c23a174fd6a184fe788765140c75333ea17f7baf",
+   "EGSTextureSetSpriteTransparency": "d7d7f8f9ef5de02e70d8c8f97ad038bf8bb57a19aa6f57d959a510d6d2ff9037",
+   "GameSysJoystick": "869d9dd9dc1822e09cd526614e7666ac627f7536c9fec408aa2abe75af20a1dc",
+   "InterfaceHealthMeterTexture": "89b6d5b368e7c19a7afe64e9c73dd2c57128489da8b4536253b20ed2009d4f2b",
+   "InterfaceRadarSetColors": "b395fbd15dbe8c39f1c87e2316b0975386d3bdeea09b43b4ebafd5eb718dda5d",
+   "SetupMultiTextures": "6b87869057e05a90c1c44384f425c7b2e5c76c8f78dab59d2eea7910f6443146",
+   "SfAnimateGobjRecoilSlot": "27066393aecf62df519d897c2d0130304c1f91635d33728cde72a6926024c008",
+   "SpriteCreateFootFx": "2b15f3302e24027b18fcebd8a23699745f7e8ecf495b736a7e5b31b73f7cc4ec",
+   "SpriteGet": "e943b82c6f6659036a139af845193098c8eb7bd2c199c837a469bce45b91fb98",
+   "SpriteInitTextureRam": "21e726c038d225995284af3ef6b1ff6336e923592a30eff4d54401b08f022059",
+   "SpriteSetupInterface": "d59decbfbbcd77d2254120ad143fa9cd84f49de9743fc2b1ced0442ce5160ed5",
+   "SpriteSuperSetXY": "12e3c1d9ea02cadc64b29fcf1f15a89406a0e3ce206648a570a98536da24b0f6",
+   "SysGetMovieStatus": "9d9f2907ca11ab916b907dd5d0f7cf189127f2ea1237940384d1844bccd354d5",
+   "SysHalt": "9b22d748e33f09585f1628b0d7d98063b76b5520edba1e5c9ff006b4cc465820",
+   "SysPlayMovie": "11a4a70e6dcea01d24ecfc0ae01641eddf16aec783d500e01da7e5ec3668ae62",
+   "SysResetLetterBox": "6a964e0c4d01dd233f3df72f756d78130f2fb43209cbbb3af97f327ab44c20c1",
+   "SysUnhalt": "c4baac55a00da7d7af6a3ce11ca4f37660eb4c1b009e0728bddbd640a7c476d4",
+   "TextFitWindowBackdrop": "70cc84455b88dcb6ffe3e13ce843c4604f717984cfa01446f0141f70b2ec306a",
+   "TextMoveString": "42d2a7c7fa017f535cff352a9be3ad77cd5840e3e3d36214ae84d0049c0a43fc",
+   "TextSetStringJustification": "faf4af1be0ca0a0de891ea7a27a8b553bab9ced9cc48a84070ede94edc0dad64",
+   "TextStringLength": "6535d69f4eec65af02b5dffa96f857f20f69cce453f36d43d8fbe37f2499b141",
+   "TextStringMakeNoise": "16bb786d147868c757e63cae2eb9581bae5c4c16171770eff8e6dd2160297068"
+  },
+  "independent_retained_object_operands": [
+   {
+    "caller": "SysHalt",
+    "offset": 132,
+    "addend": 0,
+    "operand": {
+     "name": "gSysHaltState",
+     "us": "0x80115c7c",
+     "italian": "0x80116958"
+    }
+   },
+   {
+    "caller": "SysPlayMovie",
+    "offset": 188,
+    "addend": 0,
+    "operand": {
+     "name": "SysStopMovie",
+     "us": "0x8001629c",
+     "italian": "0x80016b14"
+    }
+   },
+   {
+    "caller": "SysPlayMovie",
+    "offset": 464,
+    "addend": 0,
+    "operand": {
+     "name": "SysStopMovie",
+     "us": "0x8001629c",
+     "italian": "0x80016b14"
+    },
+    "low_offset": 468
+   },
+   {
+    "caller": "GameSysJoystick",
+    "offset": 584,
+    "addend": 0,
+    "operand": {
+     "name": "SysStopMovie",
+     "us": "0x8001629c",
+     "italian": "0x80016b14"
+    }
+   },
+   {
+    "caller": "TextFitWindowBackdrop",
+    "offset": 20,
+    "addend": 0,
+    "operand": {
+     "name": "SfTextStringRectOf",
+     "us": "0x8008634c",
+     "italian": "0x80086cfc"
+    }
+   },
+   {
+    "caller": "TextFitWindowBackdrop",
+    "offset": 84,
+    "addend": 0,
+    "operand": {
+     "name": "SfTextStringRectOf",
+     "us": "0x8008634c",
+     "italian": "0x80086cfc"
+    }
+   },
+   {
+    "caller": "SpriteCreateFootFx",
+    "offset": 44,
+    "addend": 0,
+    "operand": {
+     "name": "sf_footfx_second_name",
+     "us": "0x80115ef8",
+     "italian": "0x80116ba8"
+    }
+   },
+   {
+    "caller": "InterfaceRadarSetColors",
+    "offset": 452,
+    "addend": 0,
+    "operand": {
+     "name": "SfRadarTextIds",
+     "us": "0x80115f10",
+     "italian": "0x80116bb8"
+    }
+   },
+   {
+    "caller": "SfAnimateGobjRecoilSlot",
+    "offset": 16,
+    "addend": 8,
+    "operand": {
+     "name": "SfAnimateSlots",
+     "us": "0x8011f358",
+     "italian": "0x80120060"
+    },
+    "low_offset": 20
+   }
+  ],
+  "retained_windows": [
+   {
+    "us_unique_window_sha256": "4cfdeb9321653decdcb59a590611304ee4a351d25e834b134201ab8f91d11d5c",
+    "italian_unique_window_sha256": "1414fe1dd108191486b3b58bd756ae21e50e1a44eacd425e2863bc541e2e510b",
+    "spans": [
+     {
+      "role": "retained",
+      "name": "SysHalt",
+      "us": "0x80016184",
+      "italian": "0x800169fc",
+      "size": 156
+     },
+     {
+      "role": "new",
+      "name": "SysUnhalt",
+      "us": "0x80016220",
+      "italian": "0x80016a98",
+      "size": 44
+     },
+     {
+      "role": "new",
+      "name": "SysGetMovieStatus",
+      "us": "0x8001624c",
+      "italian": "0x80016ac4",
+      "size": 16
+     },
+     {
+      "role": "new",
+      "name": "SysResetLetterBox",
+      "us": "0x8001625c",
+      "italian": "0x80016ad4",
+      "size": 64
+     },
+     {
+      "role": "retained_external_entry_only",
+      "name": "SysStopMovie",
+      "us": "0x8001629c",
+      "italian": "0x80016b14"
+     }
+    ]
+   },
+   {
+    "us_unique_window_sha256": "15918fc8eeb15242e613254e921ec7ed153a253a4b16667c0550c07a800e2b41",
+    "italian_unique_window_sha256": "428fd75c85f175d5107de42b2bab154f9e28102baed3bc4da2ced40fcbf75787",
+    "spans": [
+     {
+      "role": "retained",
+      "name": "TextStringMakeNoise",
+      "us": "0x800861ac",
+      "italian": "0x80086b5c",
+      "size": 92
+     },
+     {
+      "role": "new",
+      "name": "TextMoveString",
+      "us": "0x80086208",
+      "italian": "0x80086bb8",
+      "size": 76
+     },
+     {
+      "role": "new",
+      "name": "TextSetStringJustification",
+      "us": "0x80086254",
+      "italian": "0x80086c04",
+      "size": 136
+     },
+     {
+      "role": "new",
+      "name": "TextStringLength",
+      "us": "0x800862dc",
+      "italian": "0x80086c8c",
+      "size": 112
+     },
+     {
+      "role": "retained_external_entry_only",
+      "name": "SfTextStringRectOf",
+      "us": "0x8008634c",
+      "italian": "0x80086cfc"
+     }
+    ]
+   },
+   {
+    "us_unique_window_sha256": "f65a263115abe1d95aa9bfcf0055bff132c3bd57a5e43ace7f7e7851c242652b",
+    "italian_unique_window_sha256": "89e43659b56d3c320064bea97b692719abcc7e4a98a39a861786bcdd0ee72884",
+    "spans": [
+     {
+      "role": "retained",
+      "name": "SpriteSuperSetXY",
+      "us": "0x80039b44",
+      "italian": "0x8003a4e0",
+      "size": 432
+     },
+     {
+      "role": "new",
+      "name": "SpriteSetupInterface",
+      "us": "0x80039cf4",
+      "italian": "0x8003a690",
+      "size": 324
+     },
+     {
+      "role": "new",
+      "name": "SetupMultiTextures",
+      "us": "0x80039e38",
+      "italian": "0x8003a7d4",
+      "size": 296
+     },
+     {
+      "role": "retained",
+      "name": "SpriteGet",
+      "us": "0x80039f60",
+      "italian": "0x8003a8fc",
+      "size": 36
+     }
+    ]
+   }
+  ],
+  "minimum_access_evidence": [
+   {
+    "name": "SfSpriteInterfaceNames",
+    "address": "0x8010cbb8",
+    "size": 256,
+    "access_width": 4,
+    "identity_evidence": "Unique ordered array of 64 original texture-name pointers found by following all occurrences of the first name and checking the entire list. Minimum access only, no allocation or data credit."
+   },
+   {
+    "name": "SfSpriteInterfaceColor",
+    "address": "0x80116bac",
+    "size": 4,
+    "access_width": 4,
+    "identity_evidence": "Packed RGB word immediately after the independently retained second foot-effect pointer, before the radar IDs. The next eight US bytes are absent in Italy. Minimum access only, no allocation or data credit."
+   }
+  ],
+  "original_data_views": [
+   {
+    "build": "US",
+    "texture_names": "0x8010c058",
+    "pointer_array_sha256": "71f3a14ca87d31b0c2ad7a15a3789079d32f7bd7e6586bec37e6d0ead2522f6e",
+    "texture_string_hashes": [
+     "2117e8d544dfea52bfa0aebaf7219ba6c4f14a3945ae4a74207df0015e7c863c",
+     "594510245e0b37054b982a4c787482f49ed0cfdc7e655d56d6d2f505c528ecac",
+     "0d059972617e98b072976c044564e513350b27c4bda9ae112b9d28d91ef5a423",
+     "30934edbcfa67f0466af3c42f35694652be800329ba2b32dbdda7b233305b1bd",
+     "a0bbd829caa8045b9875458c8877c898d61303de7e124abdf3924de507b006e4",
+     "3b581cebc01ab9d34021b5c608ade346977c21bbe049f666686b68c4ccf68596",
+     "5b4d58998b48aaf1cf2895794a619325937d39ade976e59d0730c97fd58727f4",
+     "e6fc5076cc6b4eeb46f61868f3b83174545c3dcf9fc44f9d9804b1e109ccd786",
+     "1e2039a338ad75d59b36a6c245e0b4b4b540f113eb677080caf3440631386de3",
+     "4b874bae424853477dfae142023679e3752ef538cb6a5f1ff9830bdea1a316a0",
+     "4236d3a138753f9214cc72a7fa8cdc9c829b903bec6c5eea41f3138441123544",
+     "497b8a692b13119b175947889743da798e71c8cfbf122b50e42aeb59152070f3",
+     "2fa4a223890b7ba8bb580fd2de823aa05ef6bee04bd0edaeeb370945700a693a",
+     "30811ea873c9eb65cab085dd1ed30dc8fe3e346b46757ab962182a1dae8ff209",
+     "c6d44788db6b9eb7309fa5047cc0cb982a4f83b83679661feb146acccde023bf",
+     "b198f49764e8107e7947ff4e828850664d7e9d34f45f652b7b0aa75d7c7c2b0f",
+     "2176ba1c1c9f1daa2950067ac975610df5c5a93085728c90f72165a4e5184f67",
+     "f9bee44979c7632dc39b9ba7083d1fa2c30703ce68f96bf49176d021819505ef",
+     "f1fea83fde3a4eb86a7897eb9da5f21ef3bb9b2fbeecf4794d5c9b0fed7d1cf2",
+     "a12e86cae0fe4e551a7fe8cb88011addc2606e65090eff1427a207bc563f787a",
+     "231e18ca603b8d50ded4f084998e5fde0ad4f4c29f36b5ed127de618b443129a",
+     "58174beffdbe5fcb6d4148622b1286846f6c41ea9fa6f57c6f0cc14683c5a5fe",
+     "41fb1939ba4dbdbdc7f426bf7ec83ec407f7ceeec0926b16324e6b4762ba26b0",
+     "a630d74d6ee856fc99f60d9e5e572283b5b4966bfc07364de01e82186d5ccd56",
+     "7fb9648fc706295929a33df48eb56e14c3f9988aa96cc989cc2bf518d86daec1",
+     "e75b6851d6d872e7a8648f382ae950e3ed729b35271fbaf1a10307f72f362fc1",
+     "9ce0e5507aad5c2aa62bc4350b0976881be244fb8350608fbc13e03d3cdd03f6",
+     "b46f179a48b1c540ab17b7da6352e15b94f00c2a49d901faf70c9f41aae62c08",
+     "95f79146bb49af4eee6482c385776cc7ab15905a072abf34d1c502b997fc7c71",
+     "b5c486f253bc944528cdf6a9ffe98bfe0e514af221c2e4d826de1e11f69da99b",
+     "60adbcabb42de65c2e8004ab028761d729e15417f4cbf42110c3fc314a457e0b",
+     "62a51d3d194561e9cd113710d9cd112997f39a4d41dc74913098ff6c21438aa4",
+     "c96a202e4f96f12ea2ab4e77c91bd724a4ec1d2ce5eeff36e2b5cf77e881a089",
+     "0571d508c303f2601f14d16de7c4e55cde2fd61300f2dc66e6101cf4965dfefe",
+     "21e747e72f7070572895109fe6cdac439f2ee70ac5321c1d81ffb4f8d7c86049",
+     "deabf497a0ff9b22c8de24ee24ce2cae5a3576af173380d31eee5153cfd3e3b5",
+     "c08c0e5920d2880326ad9c9d3f0aad5087e7b0f2df12b97205466f10733c010e",
+     "eaf62a6b87a2687b1492a30945e3c336c23b0c24ae6e0d6a035a17920739ecea",
+     "d33e1e254c5a7f17b8fbd33d23af6aee477246eac9f1f956baddc6092bfd0213",
+     "8a160bf479eb1708726edf792cf9b975971deb1627602fe9d4cbdea95a371a21",
+     "6d158f79ed4b6f85795e412d763eb095bf23cebe0b53722ad4524c96ba3e929c",
+     "7225a80ca14834f08baf586708041c97c70abfef6be84dd6994116e174b21462",
+     "166156ed00fcee9356084da06392c96ecd4b804f754c51dedbb40b6036522858",
+     "544e9e1ec960e4ed573667df727befc0973daecf65fa3d876cc42f3f8067a4a6",
+     "8cd3a73d7c4e798045938719c7d84003c9ec1cac199538b57d94f4c4124d8221",
+     "6290de109053655f1e50577180ff6f49739044b3473fa58a8c52d3e82b273fc3",
+     "ec579408f7a6b4f3b0e8cf68e4dac5107d5e30651a0544a199b9d7d7d257dae6",
+     "e38d419c3bc35469e999133dfe100561d670078c66c66e26543a64eed12a007b",
+     "6cbb3a6128d7297b344ae56f7272009b36713677d9a559afd9a46cc38383c249",
+     "0bfdb1b4ec493bebf00775266ac4eb05e16baf669d40467ca68823a38a5b67a9",
+     "f3714061783477257fc660cb7044edf83e7e5adc7bb8b93e94462b4d6ffa39ff",
+     "da322f13f625fd6ba916d500d71d1974ab764bb58ad496205470a4b0e76b9399",
+     "5c5c5103312bd8930e7a87aeb007424453de7a701742f7e5e3ca2adab91da0ec",
+     "3b565dc8392f59b4a63604e4032579d6219ac109eecfbc45cb427964b1bb0c37",
+     "47c72603087ce2dbae93c1da8898eec88a865265609c4a2d315e8c9327c46601",
+     "bb64d33a7fcfe5a944e2f5fa0cba676f63304cae97a4843f4526d23892052628",
+     "edc739b5ee1a17435d7bc0917d61dfe68ca3c0c02632e25b255786c944b8236f",
+     "7c2d403cbee7299dc25225904c48114d6841eee2bf21d88fcb0462c2daafa0cc",
+     "d5b3be99d1f789e523f591c24db8f72c8f30f8ec896c1afceead6e7008e66e9d",
+     "07007e7645c5da495d4374529e551df4a625622c7b2a67dba9396da57df7a2bd",
+     "b0244325c5c726a6a441e961b8a4989363ae61c767b01765382634e51cd10aed",
+     "5dfb9a901a036eeb00c0a4f9bb3d5caeddbc085190e61bd38431f2b8480fdd7c",
+     "cdcc4728c6b87ac4f91945143c3135dcba9cd8ae5cb3c06997e909bfaeba1b08",
+     "7d99913df3ac0f010b4cad40ae4f9fd65007773f5f18c69f2c3c189fdcec07d0"
+    ],
+    "second_foot_effect": "0x80115ef8",
+    "second_name_sha256": "78ce79c8e40391b5de69d93c8ec7f1320c62aa56b65e7eecfd63e592f968cf48",
+    "color": "0x80115efc",
+    "color_sha256": "6fc6f4524161c3ae0d316812d7088e3fcd372023edaea2d7821093be40ae1060",
+    "radar_ids": "0x80115f10",
+    "radar_prefix_sha256": "12b219ad846d4ce949f2e87543c23c452caea6db569c32fd9208323713641cc1"
+   },
+   {
+    "build": "Italian",
+    "texture_names": "0x8010cbb8",
+    "pointer_array_sha256": "b340ae15f624fda93064e6213373586d37c5e536bb4eb83e307ccf194757931a",
+    "texture_string_hashes": [
+     "2117e8d544dfea52bfa0aebaf7219ba6c4f14a3945ae4a74207df0015e7c863c",
+     "594510245e0b37054b982a4c787482f49ed0cfdc7e655d56d6d2f505c528ecac",
+     "0d059972617e98b072976c044564e513350b27c4bda9ae112b9d28d91ef5a423",
+     "30934edbcfa67f0466af3c42f35694652be800329ba2b32dbdda7b233305b1bd",
+     "a0bbd829caa8045b9875458c8877c898d61303de7e124abdf3924de507b006e4",
+     "3b581cebc01ab9d34021b5c608ade346977c21bbe049f666686b68c4ccf68596",
+     "5b4d58998b48aaf1cf2895794a619325937d39ade976e59d0730c97fd58727f4",
+     "e6fc5076cc6b4eeb46f61868f3b83174545c3dcf9fc44f9d9804b1e109ccd786",
+     "1e2039a338ad75d59b36a6c245e0b4b4b540f113eb677080caf3440631386de3",
+     "4b874bae424853477dfae142023679e3752ef538cb6a5f1ff9830bdea1a316a0",
+     "4236d3a138753f9214cc72a7fa8cdc9c829b903bec6c5eea41f3138441123544",
+     "497b8a692b13119b175947889743da798e71c8cfbf122b50e42aeb59152070f3",
+     "2fa4a223890b7ba8bb580fd2de823aa05ef6bee04bd0edaeeb370945700a693a",
+     "30811ea873c9eb65cab085dd1ed30dc8fe3e346b46757ab962182a1dae8ff209",
+     "c6d44788db6b9eb7309fa5047cc0cb982a4f83b83679661feb146acccde023bf",
+     "b198f49764e8107e7947ff4e828850664d7e9d34f45f652b7b0aa75d7c7c2b0f",
+     "2176ba1c1c9f1daa2950067ac975610df5c5a93085728c90f72165a4e5184f67",
+     "f9bee44979c7632dc39b9ba7083d1fa2c30703ce68f96bf49176d021819505ef",
+     "f1fea83fde3a4eb86a7897eb9da5f21ef3bb9b2fbeecf4794d5c9b0fed7d1cf2",
+     "a12e86cae0fe4e551a7fe8cb88011addc2606e65090eff1427a207bc563f787a",
+     "231e18ca603b8d50ded4f084998e5fde0ad4f4c29f36b5ed127de618b443129a",
+     "58174beffdbe5fcb6d4148622b1286846f6c41ea9fa6f57c6f0cc14683c5a5fe",
+     "41fb1939ba4dbdbdc7f426bf7ec83ec407f7ceeec0926b16324e6b4762ba26b0",
+     "a630d74d6ee856fc99f60d9e5e572283b5b4966bfc07364de01e82186d5ccd56",
+     "7fb9648fc706295929a33df48eb56e14c3f9988aa96cc989cc2bf518d86daec1",
+     "e75b6851d6d872e7a8648f382ae950e3ed729b35271fbaf1a10307f72f362fc1",
+     "9ce0e5507aad5c2aa62bc4350b0976881be244fb8350608fbc13e03d3cdd03f6",
+     "b46f179a48b1c540ab17b7da6352e15b94f00c2a49d901faf70c9f41aae62c08",
+     "95f79146bb49af4eee6482c385776cc7ab15905a072abf34d1c502b997fc7c71",
+     "b5c486f253bc944528cdf6a9ffe98bfe0e514af221c2e4d826de1e11f69da99b",
+     "60adbcabb42de65c2e8004ab028761d729e15417f4cbf42110c3fc314a457e0b",
+     "62a51d3d194561e9cd113710d9cd112997f39a4d41dc74913098ff6c21438aa4",
+     "c96a202e4f96f12ea2ab4e77c91bd724a4ec1d2ce5eeff36e2b5cf77e881a089",
+     "0571d508c303f2601f14d16de7c4e55cde2fd61300f2dc66e6101cf4965dfefe",
+     "21e747e72f7070572895109fe6cdac439f2ee70ac5321c1d81ffb4f8d7c86049",
+     "deabf497a0ff9b22c8de24ee24ce2cae5a3576af173380d31eee5153cfd3e3b5",
+     "c08c0e5920d2880326ad9c9d3f0aad5087e7b0f2df12b97205466f10733c010e",
+     "eaf62a6b87a2687b1492a30945e3c336c23b0c24ae6e0d6a035a17920739ecea",
+     "d33e1e254c5a7f17b8fbd33d23af6aee477246eac9f1f956baddc6092bfd0213",
+     "8a160bf479eb1708726edf792cf9b975971deb1627602fe9d4cbdea95a371a21",
+     "6d158f79ed4b6f85795e412d763eb095bf23cebe0b53722ad4524c96ba3e929c",
+     "7225a80ca14834f08baf586708041c97c70abfef6be84dd6994116e174b21462",
+     "166156ed00fcee9356084da06392c96ecd4b804f754c51dedbb40b6036522858",
+     "544e9e1ec960e4ed573667df727befc0973daecf65fa3d876cc42f3f8067a4a6",
+     "8cd3a73d7c4e798045938719c7d84003c9ec1cac199538b57d94f4c4124d8221",
+     "6290de109053655f1e50577180ff6f49739044b3473fa58a8c52d3e82b273fc3",
+     "ec579408f7a6b4f3b0e8cf68e4dac5107d5e30651a0544a199b9d7d7d257dae6",
+     "e38d419c3bc35469e999133dfe100561d670078c66c66e26543a64eed12a007b",
+     "6cbb3a6128d7297b344ae56f7272009b36713677d9a559afd9a46cc38383c249",
+     "0bfdb1b4ec493bebf00775266ac4eb05e16baf669d40467ca68823a38a5b67a9",
+     "f3714061783477257fc660cb7044edf83e7e5adc7bb8b93e94462b4d6ffa39ff",
+     "da322f13f625fd6ba916d500d71d1974ab764bb58ad496205470a4b0e76b9399",
+     "5c5c5103312bd8930e7a87aeb007424453de7a701742f7e5e3ca2adab91da0ec",
+     "3b565dc8392f59b4a63604e4032579d6219ac109eecfbc45cb427964b1bb0c37",
+     "47c72603087ce2dbae93c1da8898eec88a865265609c4a2d315e8c9327c46601",
+     "bb64d33a7fcfe5a944e2f5fa0cba676f63304cae97a4843f4526d23892052628",
+     "edc739b5ee1a17435d7bc0917d61dfe68ca3c0c02632e25b255786c944b8236f",
+     "7c2d403cbee7299dc25225904c48114d6841eee2bf21d88fcb0462c2daafa0cc",
+     "d5b3be99d1f789e523f591c24db8f72c8f30f8ec896c1afceead6e7008e66e9d",
+     "07007e7645c5da495d4374529e551df4a625622c7b2a67dba9396da57df7a2bd",
+     "b0244325c5c726a6a441e961b8a4989363ae61c767b01765382634e51cd10aed",
+     "5dfb9a901a036eeb00c0a4f9bb3d5caeddbc085190e61bd38431f2b8480fdd7c",
+     "cdcc4728c6b87ac4f91945143c3135dcba9cd8ae5cb3c06997e909bfaeba1b08",
+     "7d99913df3ac0f010b4cad40ae4f9fd65007773f5f18c69f2c3c189fdcec07d0"
+    ],
+    "second_foot_effect": "0x80116ba8",
+    "second_name_sha256": "78ce79c8e40391b5de69d93c8ec7f1320c62aa56b65e7eecfd63e592f968cf48",
+    "color": "0x80116bac",
+    "color_sha256": "6fc6f4524161c3ae0d316812d7088e3fcd372023edaea2d7821093be40ae1060",
+    "radar_ids": "0x80116bb8",
+    "radar_prefix_sha256": "12b219ad846d4ce949f2e87543c23c452caea6db569c32fd9208323713641cc1"
+   }
+  ],
+  "credit": "Shared C verification only. No context, data, jump table, overlay, SDK, external provider or allocation credit."
+ },
+ "functions": [
+  {
+   "name": "SysUnhalt",
+   "proof": {
+    "round": "round51",
+    "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+    "full_function_sha256": "c4baac55a00da7d7af6a3ce11ca4f37660eb4c1b009e0728bddbd640a7c476d4",
+    "us_address": "0x80016220",
+    "address": "0x80016a98",
+    "size": 44,
+    "original_entry_evidence": [
+     {
+      "first": "SysHalt",
+      "last": "SysStopMovie",
+      "bracket": "1414fe1dd108191486b3b58bd756ae21e50e1a44eacd425e2863bc541e2e510b"
+     },
+     {
+      "caller": "SysUnhalt",
+      "offset": 24,
+      "addend": 0,
+      "operand": {
+       "name": "gSysHaltState",
+       "us": "0x80115c7c",
+       "italian": "0x80116958"
+      }
+     }
+    ],
+    "us_sha256": "4bc887e950b508e9fb04012b16152a2e45e9628df0ad9a84bf82932365449314",
+    "italian_sha256": "c4baac55a00da7d7af6a3ce11ca4f37660eb4c1b009e0728bddbd640a7c476d4",
+    "us_object_sha256": "a0dd9650b367f543c99042773410c44df001aa7f3c62baaecd8131300d7d2da5",
+    "named_relocations": [
+     {
+      "symbol": "UnpauseTerrainStream",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       8
+      ],
+      "addend": 0,
+      "us": "0x80082ec0",
+      "italian": "0x8008382c"
+     },
+     {
+      "symbol": "SysStatePop",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       16
+      ],
+      "addend": 0,
+      "us": "0x80016094",
+      "italian": "0x8001690c"
+     },
+     {
+      "symbol": "gSysHaltState",
+      "kind": "GPREL16",
+      "offsets": [
+       24
+      ],
+      "addend": 0,
+      "us": "0x80115c7c",
+      "italian": "0x80116958"
+     }
+    ],
+    "italian_control_flow": {
+     "reachable_words_including_delay_slots": 11,
+     "branch_and_jump_edges": [],
+     "calls": [
+      [
+       8,
+       "0x8008382c"
+      ],
+      [
+       16,
+       "0x8001690c"
+      ]
+     ],
+     "returns": [
+      36
+     ]
+    }
+   }
+  },
+  {
+   "name": "SysGetMovieStatus",
+   "proof": {
+    "round": "round51",
+    "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+    "full_function_sha256": "9d9f2907ca11ab916b907dd5d0f7cf189127f2ea1237940384d1844bccd354d5",
+    "us_address": "0x8001624C",
+    "address": "0x80016ac4",
+    "size": 16,
+    "original_entry_evidence": [
+     {
+      "first": "SysHalt",
+      "last": "SysStopMovie",
+      "bracket": "1414fe1dd108191486b3b58bd756ae21e50e1a44eacd425e2863bc541e2e510b"
+     },
+     {
+      "caller": "SysGetMovieStatus",
+      "offset": 0,
+      "addend": 0,
+      "operand": {
+       "name": "SfMovieStatus",
+       "us": "0x8013d558",
+       "italian": "0x8013e200"
+      },
+      "low_offset": 4
+     }
+    ],
+    "us_sha256": "684719af09aabda1fc935c963216bd1eefdd83d02643209abeaa92027e412d17",
+    "italian_sha256": "9d9f2907ca11ab916b907dd5d0f7cf189127f2ea1237940384d1844bccd354d5",
+    "us_object_sha256": "a2f0744692b0c6b730430a05d32fad4023de1efff17e43751082f0b1d12cb313",
+    "named_relocations": [
+     {
+      "symbol": "SfMovieStatus",
+      "kind": "HI16/LO16",
+      "offsets": [
+       0,
+       4
+      ],
+      "addend": 0,
+      "us": "0x8013d558",
+      "italian": "0x8013e200"
+     }
+    ],
+    "italian_control_flow": {
+     "reachable_words_including_delay_slots": 4,
+     "branch_and_jump_edges": [],
+     "calls": [],
+     "returns": [
+      8
+     ]
+    }
+   }
+  },
+  {
+   "name": "SysResetLetterBox",
+   "proof": {
+    "round": "round51",
+    "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+    "full_function_sha256": "6a964e0c4d01dd233f3df72f756d78130f2fb43209cbbb3af97f327ab44c20c1",
+    "us_address": "0x8001625C",
+    "address": "0x80016ad4",
+    "size": 64,
+    "original_entry_evidence": [
+     {
+      "first": "SysHalt",
+      "last": "SysStopMovie",
+      "bracket": "1414fe1dd108191486b3b58bd756ae21e50e1a44eacd425e2863bc541e2e510b"
+     }
+    ],
+    "us_sha256": "c049f951c3c17054251b29a3265767480fbada6c38f090bd872840b8cabe8b52",
+    "italian_sha256": "6a964e0c4d01dd233f3df72f756d78130f2fb43209cbbb3af97f327ab44c20c1",
+    "us_object_sha256": "3f4762a555527b03f51aad5e8c942c1678071ea7debf18bf9b72c119bc01cfd1",
+    "named_relocations": [
+     {
+      "symbol": "gPlayerRadioFlag",
+      "kind": "HI16/LO16",
+      "offsets": [
+       0,
+       4
+      ],
+      "addend": 0,
+      "us": "0x80116944",
+      "italian": "0x8011751c"
+     },
+     {
+      "symbol": "GameCameraGetMode",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       20
+      ],
+      "addend": 0,
+      "us": "0x8001c950",
+      "italian": "0x8001d1d4"
+     },
+     {
+      "symbol": "GameSysSetLetterBoxMode",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       40
+      ],
+      "addend": 0,
+      "us": "0x80016f90",
+      "italian": "0x80017808"
+     }
+    ],
+    "italian_control_flow": {
+     "reachable_words_including_delay_slots": 16,
+     "branch_and_jump_edges": [
+      [
+       12,
+       48
+      ],
+      [
+       32,
+       48
+      ]
+     ],
+     "calls": [
+      [
+       20,
+       "0x8001d1d4"
+      ],
+      [
+       40,
+       "0x80017808"
+      ]
+     ],
+     "returns": [
+      56
+     ]
+    }
+   }
+  },
+  {
+   "name": "TextMoveString",
+   "proof": {
+    "round": "round51",
+    "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+    "full_function_sha256": "42d2a7c7fa017f535cff352a9be3ad77cd5840e3e3d36214ae84d0049c0a43fc",
+    "us_address": "0x80086208",
+    "address": "0x80086bb8",
+    "size": 76,
+    "original_entry_evidence": [
+     {
+      "first": "TextStringMakeNoise",
+      "last": "SfTextStringRectOf",
+      "bracket": "428fd75c85f175d5107de42b2bab154f9e28102baed3bc4da2ced40fcbf75787"
+     }
+    ],
+    "us_sha256": "cab7b13c997f6d80d9160b7eb0e22a19dd8c3c2e30561f8a1e06afb47826fa3c",
+    "italian_sha256": "42d2a7c7fa017f535cff352a9be3ad77cd5840e3e3d36214ae84d0049c0a43fc",
+    "us_object_sha256": "a1d704b8d2910e02c4950a38fc917bc68cdc0b218aa13796226e625d17ce3f8b",
+    "named_relocations": [
+     {
+      "symbol": "SfTextLookupStringHandle",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       24
+      ],
+      "addend": 0,
+      "us": "0x80083584",
+      "italian": "0x80083ef0"
+     },
+     {
+      "symbol": "TextMoveStringChain",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       44
+      ],
+      "addend": 0,
+      "us": "0x80083750",
+      "italian": "0x800840bc"
+     }
+    ],
+    "italian_control_flow": {
+     "reachable_words_including_delay_slots": 19,
+     "branch_and_jump_edges": [
+      [
+       32,
+       52
+      ]
+     ],
+     "calls": [
+      [
+       24,
+       "0x80083ef0"
+      ],
+      [
+       44,
+       "0x800840bc"
+      ]
+     ],
+     "returns": [
+      68
+     ]
+    }
+   }
+  },
+  {
+   "name": "TextSetStringJustification",
+   "proof": {
+    "round": "round51",
+    "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+    "full_function_sha256": "faf4af1be0ca0a0de891ea7a27a8b553bab9ced9cc48a84070ede94edc0dad64",
+    "us_address": "0x80086254",
+    "address": "0x80086c04",
+    "size": 136,
+    "original_entry_evidence": [
+     {
+      "first": "TextStringMakeNoise",
+      "last": "SfTextStringRectOf",
+      "bracket": "428fd75c85f175d5107de42b2bab154f9e28102baed3bc4da2ced40fcbf75787"
+     }
+    ],
+    "us_sha256": "b700a15e0c12861193bc2c0bc0bca0a80011f6e60c31d4bb8d080ddb7df8efee",
+    "italian_sha256": "faf4af1be0ca0a0de891ea7a27a8b553bab9ced9cc48a84070ede94edc0dad64",
+    "us_object_sha256": "fdc7d6c120aed98b27494a92ef872b3535851785237e716c3e44b307397e1af5",
+    "named_relocations": [
+     {
+      "symbol": "SfTextLookupStringHandle",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       16
+      ],
+      "addend": 0,
+      "us": "0x80083584",
+      "italian": "0x80083ef0"
+     },
+     {
+      "symbol": "TextAlignStringLines",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       108
+      ],
+      "addend": 0,
+      "us": "0x800835c8",
+      "italian": "0x80083f34"
+     }
+    ],
+    "italian_control_flow": {
+     "reachable_words_including_delay_slots": 34,
+     "branch_and_jump_edges": [
+      [
+       28,
+       116
+      ],
+      [
+       36,
+       64
+      ],
+      [
+       56,
+       108
+      ],
+      [
+       68,
+       96
+      ],
+      [
+       88,
+       108
+      ]
+     ],
+     "calls": [
+      [
+       16,
+       "0x80083ef0"
+      ],
+      [
+       108,
+       "0x80083f34"
+      ]
+     ],
+     "returns": [
+      128
+     ]
+    }
+   }
+  },
+  {
+   "name": "TextStringLength",
+   "proof": {
+    "round": "round51",
+    "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+    "full_function_sha256": "6535d69f4eec65af02b5dffa96f857f20f69cce453f36d43d8fbe37f2499b141",
+    "us_address": "0x800862DC",
+    "address": "0x80086c8c",
+    "size": 112,
+    "original_entry_evidence": [
+     {
+      "first": "TextStringMakeNoise",
+      "last": "SfTextStringRectOf",
+      "bracket": "428fd75c85f175d5107de42b2bab154f9e28102baed3bc4da2ced40fcbf75787"
+     }
+    ],
+    "us_sha256": "6e35c49cb8f44011fab358062f2360df264ad056a388c0d78cf2f54ea3eac8c0",
+    "italian_sha256": "6535d69f4eec65af02b5dffa96f857f20f69cce453f36d43d8fbe37f2499b141",
+    "us_object_sha256": "7abc99c7c6ce7a097e9283f752924c786aa3d43b0202b2311f3a7b79019d090f",
+    "named_relocations": [
+     {
+      "symbol": "SfTextLookupStringHandle",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       16
+      ],
+      "addend": 0,
+      "us": "0x80083584",
+      "italian": "0x80083ef0"
+     }
+    ],
+    "italian_control_flow": {
+     "reachable_words_including_delay_slots": 28,
+     "branch_and_jump_edges": [
+      [
+       28,
+       72
+      ],
+      [
+       36,
+       92
+      ],
+      [
+       56,
+       44
+      ],
+      [
+       64,
+       92
+      ],
+      [
+       72,
+       92
+      ]
+     ],
+     "calls": [
+      [
+       16,
+       "0x80083ef0"
+      ]
+     ],
+     "returns": [
+      104
+     ]
+    }
+   }
+  },
+  {
+   "name": "SpriteSetupInterface",
+   "proof": {
+    "round": "round51",
+    "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+    "full_function_sha256": "d59decbfbbcd77d2254120ad143fa9cd84f49de9743fc2b1ced0442ce5160ed5",
+    "us_address": "0x80039CF4",
+    "address": "0x8003a690",
+    "size": 324,
+    "original_entry_evidence": [
+     {
+      "first": "SpriteSuperSetXY",
+      "last": "SpriteGet",
+      "bracket": "89e43659b56d3c320064bea97b692719abcc7e4a98a39a861786bcdd0ee72884"
+     },
+     {
+      "caller": "SpriteSetupInterface",
+      "offset": 32,
+      "addend": 0,
+      "operand": {
+       "name": "SfSpriteInterfaceNames",
+       "us": "0x8010c058",
+       "italian": "0x8010cbb8"
+      },
+      "low_offset": 36
+     },
+     {
+      "caller": "SpriteSetupInterface",
+      "offset": 152,
+      "addend": 0,
+      "operand": {
+       "name": "SfSpriteInterfaceColor",
+       "us": "0x80115efc",
+       "italian": "0x80116bac"
+      },
+      "low_offset": 156
+     },
+     {
+      "name_stride": 4,
+      "template_stride": 44,
+      "count": 64,
+      "loop_test": 268,
+      "RGB_stores": [
+       188,
+       200,
+       212
+      ],
+      "RGB_field_offsets": [
+       20,
+       21,
+       22
+      ]
+     }
+    ],
+    "us_sha256": "6ca7e9e254e4bfef5fc0a69ed23ca977958030c364da64587fec790ec38e0f3b",
+    "italian_sha256": "d59decbfbbcd77d2254120ad143fa9cd84f49de9743fc2b1ced0442ce5160ed5",
+    "us_object_sha256": "89168ffd45921e78b0b360bdba444026a7fa2b3a01d3bc3dbd51b079bf85e6f6",
+    "named_relocations": [
+     {
+      "symbol": "SfSpriteInterfaceNames",
+      "kind": "HI16/LO16",
+      "offsets": [
+       32,
+       36
+      ],
+      "addend": 0,
+      "us": "0x8010c058",
+      "italian": "0x8010cbb8"
+     },
+     {
+      "symbol": "SpriteInitTextureRam",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       60
+      ],
+      "addend": 0,
+      "us": "0x80039718",
+      "italian": "0x8003a0b4"
+     },
+     {
+      "symbol": "EGSTextureLoad",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       84
+      ],
+      "addend": 0,
+      "us": "0x800ddf84",
+      "italian": "0x800deaa4"
+     },
+     {
+      "symbol": "sf_sprite_templates",
+      "kind": "HI16/LO16",
+      "offsets": [
+       104,
+       108
+      ],
+      "addend": 0,
+      "us": "0x801195d8",
+      "italian": "0x8011a1b0"
+     },
+     {
+      "symbol": "EGSTextureCreateSprite",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       132
+      ],
+      "addend": 0,
+      "us": "0x800de120",
+      "italian": "0x800dec40"
+     },
+     {
+      "symbol": "SfSpriteInterfaceColor",
+      "kind": "HI16/LO16",
+      "offsets": [
+       152,
+       156
+      ],
+      "addend": 0,
+      "us": "0x80115efc",
+      "italian": "0x80116bac"
+     },
+     {
+      "symbol": "InterfaceHealthMeterTexture",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       216
+      ],
+      "addend": 0,
+      "us": "0x8003fd24",
+      "italian": "0x800406c0"
+     },
+     {
+      "symbol": "EGSTextureSetSpriteTransparency",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       252
+      ],
+      "addend": 0,
+      "us": "0x800de31c",
+      "italian": "0x800dee3c"
+     }
+    ],
+    "italian_control_flow": {
+     "reachable_words_including_delay_slots": 81,
+     "branch_and_jump_edges": [
+      [
+       76,
+       260
+      ],
+      [
+       92,
+       104
+      ],
+      [
+       140,
+       152
+      ],
+      [
+       208,
+       224
+      ],
+      [
+       232,
+       248
+      ],
+      [
+       240,
+       252
+      ],
+      [
+       272,
+       52
+      ]
+     ],
+     "calls": [
+      [
+       60,
+       "0x8003a0b4"
+      ],
+      [
+       84,
+       "0x800deaa4"
+      ],
+      [
+       132,
+       "0x800dec40"
+      ],
+      [
+       216,
+       "0x800406c0"
+      ],
+      [
+       252,
+       "0x800dee3c"
+      ]
+     ],
+     "returns": [
+      316
+     ]
+    }
+   }
+  },
+  {
+   "name": "SetupMultiTextures",
+   "proof": {
+    "round": "round51",
+    "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+    "full_function_sha256": "6b87869057e05a90c1c44384f425c7b2e5c76c8f78dab59d2eea7910f6443146",
+    "us_address": "0x80039E38",
+    "address": "0x8003a7d4",
+    "size": 296,
+    "original_entry_evidence": [
+     {
+      "first": "SpriteSuperSetXY",
+      "last": "SpriteGet",
+      "bracket": "89e43659b56d3c320064bea97b692719abcc7e4a98a39a861786bcdd0ee72884"
+     }
+    ],
+    "us_sha256": "4fed6b3ee1a721031f5ac06906b7d6472bfc067fefeddd73e82afef383a8e4c7",
+    "italian_sha256": "6b87869057e05a90c1c44384f425c7b2e5c76c8f78dab59d2eea7910f6443146",
+    "us_object_sha256": "2c2f33b9dc4ef847ac1e45559bfb8f0162cf9b32ecc5369c169be2886376131f",
+    "named_relocations": [
+     {
+      "symbol": "SpriteInitTextureRam",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       144
+      ],
+      "addend": 0,
+      "us": "0x80039718",
+      "italian": "0x8003a0b4"
+     },
+     {
+      "symbol": "EGSTextureLoad",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       172
+      ],
+      "addend": 0,
+      "us": "0x800ddf84",
+      "italian": "0x800deaa4"
+     }
+    ],
+    "italian_control_flow": {
+     "reachable_words_including_delay_slots": 74,
+     "branch_and_jump_edges": [
+      [
+       60,
+       240
+      ],
+      [
+       84,
+       208
+      ],
+      [
+       128,
+       192
+      ],
+      [
+       160,
+       192
+      ],
+      [
+       180,
+       192
+      ],
+      [
+       200,
+       100
+      ],
+      [
+       232,
+       76
+      ]
+     ],
+     "calls": [
+      [
+       144,
+       "0x8003a0b4"
+      ],
+      [
+       172,
+       "0x800deaa4"
+      ]
+     ],
+     "returns": [
+      288
+     ]
+    }
+   }
+  },
+  {
+   "name": "AnimateDeactivateAllSlots",
+   "proof": {
+    "round": "round51",
+    "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+    "full_function_sha256": "699e560bf563bad84da76e413bf8861fe3c7a58ddb7f8430a7b910acc92c074d",
+    "us_address": "0x8007E6A8",
+    "address": "0x8007f008",
+    "size": 36,
+    "original_entry_evidence": [
+     {
+      "prior_manifest": {
+       "path": "regional/proofs/SCES_019.13_MAIN/round46-000.json",
+       "sha256": "19be3831996b2e4d99229ea91def8c4481d5e0208cc6dd60bec08ccf445dc0dc"
+      },
+      "build": "retail-1.0",
+      "ENTER_offset": 5892,
+      "ENTER_sha256": "14191f38481dd2a865b104cbc78262733d122ca400abd4c1f44b873bea7ae58f",
+      "call_offset": 1692,
+      "named_US_relocation": "sf_enter_AnimateInit",
+      "target": "0x8007e6a8",
+      "right": "SfAnimateGobjRecoilSlot",
+      "unique_window_sha256": "743ed04c0fa9f2e99c14ce9a429ff94316bfb14cc70309ee499175cb4c32228f"
+     },
+     {
+      "prior_manifest": {
+       "path": "regional/proofs/SCES_019.13_MAIN/round46-000.json",
+       "sha256": "19be3831996b2e4d99229ea91def8c4481d5e0208cc6dd60bec08ccf445dc0dc"
+      },
+      "build": "pal-i",
+      "ENTER_offset": 5988,
+      "ENTER_sha256": "d72c35f184568cec4b4552349a42245ca71064921c6d2af9d708f368ddeb8388",
+      "call_offset": 1692,
+      "named_US_relocation": "sf_enter_AnimateInit",
+      "target": "0x8007f008",
+      "right": "SfAnimateGobjRecoilSlot",
+      "unique_window_sha256": "bc1e7062bb387cfec7ba9038efd19fcd5a3168f5ae68110d46c90f10896dd1a0"
+     }
+    ],
+    "us_sha256": "4b690efb3365b2fb7dc2976a71c469c021f1d4006fb0fdd190955f8e63537702",
+    "italian_sha256": "699e560bf563bad84da76e413bf8861fe3c7a58ddb7f8430a7b910acc92c074d",
+    "us_object_sha256": "25c6d61ab5411b2f815b5a93547317a9ce03dfab28267a2d0770f15ff63f3435",
+    "named_relocations": [
+     {
+      "symbol": "SfAnimateSlots",
+      "kind": "HI16/LO16",
+      "offsets": [
+       4,
+       12
+      ],
+      "addend": 1,
+      "us": "0x8011f359",
+      "italian": "0x80120061"
+     }
+    ],
+    "italian_control_flow": {
+     "reachable_words_including_delay_slots": 9,
+     "branch_and_jump_edges": [
+      [
+       20,
+       4
+      ]
+     ],
+     "calls": [],
+     "returns": [
+      28
+     ]
+    }
+   }
+  }
+ ]
+}
