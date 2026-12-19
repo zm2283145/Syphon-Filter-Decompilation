@@ -926,18 +926,20 @@ are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
 The US joint link with `--prioritize` matched all 19 module ELFs and
-both INIT probes against the US 1.0 inputs. An independent comparison
-of every initialized section in those 21 images also matched US 1.1.
-Compared with `495c73d3`, the link gained twenty MAIN functions and four
-overlay functions. That adds 14,332 code bytes. Verified data providers
-add 1,700 initialized bytes. Every earlier provider retained its name,
-address, size and kind. Both probes are excluded from these totals.
+three separate probes against the US 1.0 inputs. An independent
+comparison of the initialized sections in all 22 images also matched
+US 1.1. The table counts each provider once and excludes the probes.
+
+Compared with `495c73d3`, the link gained twenty MAIN functions and
+four overlay functions, adding 14,332 code bytes. Verified data
+providers add 2,204 initialized bytes. Every earlier provider retained
+its name, address, size and kind.
 
 | Scope | Functions | Code bytes | Initialized data bytes |
 |---|---|---|---|
-| MAIN | 2,013 | 571,216 | 81,804 |
+| MAIN | 2,013 | 571,216 | 82,308 |
 | Overlays | 261 | 63,876 | 46,216 |
-| Total | 2,274 | 635,092 | 128,020 |
+| Total | 2,274 | 635,092 | 128,524 |
 
 These counts need the private PsyQ libraries, so CI does not reproduce
 them and no CI artifact carries them.
@@ -1014,8 +1016,8 @@ these checks separately. The 128-entry table remains open.
 `CASAnimInit` forms 30 distinct callback-list addresses with paired HI16
 and LO16 references. Each list contains frame and callback pairs, ending
 with `(-1, 0)`. The joint input labels these boundaries while preserving
-all 176 compiler words. A list earns data credit only when all of its
-callbacks link. `InitClearRecords` resets 158 CAS slots in 32-byte steps.
+all 176 compiler words. Nineteen lists totaling 504 bytes link with all
+their callbacks. `InitClearRecords` resets 158 CAS slots in 32-byte steps.
 The clear itself establishes only the active byte and six words per slot.
 
 `InitCreateRuntimes` stores each visible object's ID at offset 2.
@@ -1044,7 +1046,7 @@ minus-four displacement requires no word before the slot array.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit. The MAIN data count excludes 120,183
+give no initialized data credit. The MAIN data count excludes 121,805
 bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the
