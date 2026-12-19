@@ -1819,10 +1819,33 @@ def sector_counter_refs(source):
     return source
 
 
+def protected_context_refs(name, source):
+    """Pair the saved stack, return address and callback state with existing MAIN data."""
+    clear = [('sw', '$zero', 26028), ('sw', '$zero', 26032), ('sw', '$zero', 26024)]
+    if name == 'EGSDeviceProtectedCall':
+        fields = [('lw', '$t0', 26008), ('sw', '$sp', 26028), ('sw', '$ra', 26032),
+                  ('sw', '$t0', 26024), ('sb', '$a1', 26044), ('sw', '$a2', 26036), *clear]
+    else:
+        fields = [('lw', '$sp', 26028), *clear, ('sb', '$zero', 26042), ('sb', '$t0', 26043)]
+    for op, reg, low in fields:
+        base = reg if op == 'lw' else '$at'
+        pair = f'lui\t{base}, 0x8011\n\t{op}\t{reg}, {low}({base})'
+        if source.count(pair) != 1:
+            raise ValueError('Unexpected protected context operand: ' + name)
+        # The two return flags share a four-byte provider at 0x801165b8.
+        expr = f'D_{0x80110000 + (low & ~3):08X}'
+        if low & 3:
+            expr += f'+{low & 3}'
+        source = source.replace(pair, f'lui\t{base}, %hi({expr})\n\t{op}\t{reg}, %lo({expr})({base})')
+    return source
+
+
 def symbolic_assembly(units, folder):
     """Relocate reviewed assembly operands against their native data owners."""
     light = ('SfFlatLightOff', 'lui\t$a1, 0x800d', 'addiu\t$a1, $a1, 11220', 1)
     pairs = {
+        'EGSDeviceProtectedCall': [],
+        'EGSDeviceProtectReturn': [],
         'GTEMath_VectorNormal': [('SQRT+420', 'lui\t$at, 0x8011', 'lh\t$t5, -164($at)', 1)],
         'EGSRotMatYXZ': [('rcossin_tbl', 'lui\t$at, 0x8011', 'lw\t$t9, 1016($at)', 6)],
         'EGSDisplayFindHMDBoneNormalFacing': [light],
@@ -1839,6 +1862,8 @@ def symbolic_assembly(units, folder):
         source = (matching.ROOT / matching.asm_source_path(u.row)).read_text()
         if u.name == 'EGSDisplayLOSSectorPolys':
             source = sector_counter_refs(source)
+        elif u.name in ('EGSDeviceProtectedCall', 'EGSDeviceProtectReturn'):
+            source = protected_context_refs(u.name, source)
         for expr, hi, low, count in pairs[u.name]:
             if source.count(hi) != count or source.count(low) != count:
                 raise ValueError('Unexpected assembly reference layout: ' + u.name)
@@ -1880,8 +1905,44 @@ def terrain_counter(source, bindings):
     return source.replace(f'.extern\t{view}, 4', f'.extern\t{field}, 2').replace(f'{view}+2', field)
 
 
-def reassemble_memory(units, folder, config):
+CAMERA_FIELD_SITES = {'GameCamCollide': 0x2ec, 'EGSDisplayInit': 0xdc, 'EGSDisplayReinitCameras': 0x68}
+
+
+def camera_field_refs(unit, source, targets, storage):
+    """Use only the directly addressed camera fields, never the unowned view base."""
+    # Retail clears and reads the model word in the middle of SDK COMMON.
+    # Keep that storage's actual owner, including its other sixteen bytes.
+    model = storage.get(0x80128de0)
+    proof = model.row.get('witness') if model else None
+    if (unit.bindings.get('gCameraAnim') != 0x80128dc0 or not isinstance(proof, dict)
+            or proof.get('provider') != 'LIBSND.LIB:VM_G' or proof.get('symbol') != '_svm_rattr'
+            or model.size != 20 or not model.storage):
+        raise ValueError('Unexpected camera model owner')
+    offset = CAMERA_FIELD_SITES[unit.name]
+    declaration = '.extern\tgCameraAnim, 44'
+    if unit.name == 'GameCamCollide':
+        check_storage_words(targets, 'MAIN', unit.name, offset, 0x3c118013, 0x8e318de8)
+        refs = {'lw\t$17,gCameraAnim+40': 'lw\t$17,' + model.name + '+8'}
+    else:
+        field = storage.get(0x80128dd4)
+        if not field or not field.storage or field.size != 2:
+            raise ValueError('Missing camera reset halfword')
+        check_storage_words(targets, 'MAIN', 'InitPointSources', 0x170, 0x3c018013, 0xa4208dd4)
+        check_storage_words(targets, 'MAIN', unit.name, offset, 0x3c018013, 0xa4208dd4, 0x3c018013, 0xac208de8)
+        refs = {'sh\t$0,gCameraAnim+20': 'sh\t$0,' + field.name,
+                'sw\t$0,gCameraAnim+40': 'sw\t$0,' + model.name + '+8'}
+    # Never rewrite la, a different displacement, or any other use of this view.
+    lines = [line.strip() for line in source.splitlines() if 'gCameraAnim' in line]
+    if sorted(lines) != sorted([declaration, *refs]):
+        raise ValueError('Unexpected camera field reference: ' + unit.name)
+    for before, after in refs.items():
+        source = source.replace(before, after)
+    return source.replace(declaration, '')
+
+
+def reassemble_memory(units, folder, config, targets):
     # Collect witnesses before this pass so a new alias cannot prove its own storage.
+    storage = {u.start: u for u in units if u.bank == 'MAIN' and u.storage}
     owners = defaultdict(list)
     for u in units:
         if not u.code:
@@ -1893,6 +1954,8 @@ def reassemble_memory(units, folder, config):
         source, refs = symbolic_memory(unit.path.with_suffix('.s').read_text(), owners[unit.bank])
         if unit.bank == 'MAIN' and unit.name == 'NPCInitTerrainGenerator':
             source = terrain_counter(source, unit.bindings)
+        elif unit.bank == 'MAIN' and unit.name in CAMERA_FIELD_SITES:
+            source = camera_field_refs(unit, source, targets, storage)
         elif not refs:
             continue
         unit.path = folder / f'{k}.o'
@@ -2826,7 +2889,7 @@ def joint_link(config, build, units, targets, scopes, prioritize=False):
     pool_literals(units, folder, targets)
     excluded, peers, sdk = assemble_sdk(units, folder, targets)
     add_storage(units, targets, folder, integer(config['global_pointer']), sdk, scopes)
-    reassemble_memory(units, folder, config)
+    reassemble_memory(units, folder, config, targets)
     assemble_movie_sdk(config, scopes, units, targets, folder)
     imports, report = {}, {}
     for key, unit in enumerate(units):

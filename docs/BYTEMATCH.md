@@ -928,16 +928,16 @@ not change it.
 The US joint link with `--prioritize` matched all 19 module ELFs and
 both INIT probes against the US 1.0 inputs. An independent comparison
 of every initialized section in those 21 images also matched US 1.1.
-Compared with `495c73d3`, the link gained ten MAIN functions and four
-overlay functions. That adds 5,296 code bytes. Verified data providers
-add 1,436 initialized bytes. Every earlier provider retained its name, address,
-size and kind. Both probes are excluded from these totals.
+Compared with `495c73d3`, the link gained twenty MAIN functions and four
+overlay functions. That adds 14,332 code bytes. Verified data providers
+add 1,700 initialized bytes. Every earlier provider retained its name,
+address, size and kind. Both probes are excluded from these totals.
 
 | Scope | Functions | Code bytes | Initialized data bytes |
 |---|---|---|---|
-| MAIN | 2,003 | 562,180 | 81,540 |
+| MAIN | 2,013 | 571,216 | 81,804 |
 | Overlays | 261 | 63,876 | 46,216 |
-| Total | 2,264 | 626,056 | 127,756 |
+| Total | 2,274 | 635,092 | 128,020 |
 
 These counts need the private PsyQ libraries, so CI does not reproduce
 them and no CI artifact carries them.
@@ -1048,6 +1048,26 @@ initializers check the allocation sizes, and the reset paths write
 the first and last fields. Each slot also has a four-byte timer.
 `MovementGobjInitCAS` verifies the 344-byte path allocation, but only
 the first word of each path record is backed here.
+
+The compiler view `gCameraAnim` starts at `0x80128dc0`, where the
+joint link has no storage provider. `GameCamCollide` directly reads
+only its word at offset 40. The linked SDK COMMON object `_svm_rattr`
+already covers that word at offset 8. The joint assembler explicitly
+references this existing owner after checking the retail instructions
+and the original compiler operand. The matching display reset stores
+also use the halfword at `0x80128dd4`, which `InitPointSources` clears
+independently. These checks establish shared addresses only. They add
+no storage and cannot resolve a pointer to the base of `gCameraAnim`.
+The resulting camera dependency chain includes `GameCameraInit`,
+`GameCameraUpdateCallback` and the 264-byte `D_80103B78` data block
+that refers to the callback.
+
+`EGSDeviceProtectedCall` and `EGSDeviceProtectReturn` save and restore
+the protected callback state. The joint assembler pairs each load or
+store with its original upper address instruction and emits relocations
+to the existing MAIN data. The two byte stores in the return path use
+offsets 2 and 3 in `D_801165B8`. This closes the callback dependency
+of `ServiceCallbacks` and `EGSDeviceCounterInitSystemClock`.
 
 The two camera display loops save and restore 32-byte matrices and
 four-byte projection values at matching strides. `EGSFrameGetMatrix`

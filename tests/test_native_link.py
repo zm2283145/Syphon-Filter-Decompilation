@@ -901,6 +901,56 @@ def test_midi_bias_requires_register_index_and_correct_dispatch_case():
     assert not joint.midi_index(text, 0xb54, -16)
 
 
+def test_camera_fields_use_only_the_existing_halfword_and_sdk_word():
+    collision = unit('GameCamCollide', 0x800959ec, gCameraAnim=0x80128dc0)
+    reset = unit('EGSDisplayReinitCameras', 0x800ccb40, gCameraAnim=0x80128dc0)
+    half = unit('half', 0x80128dd4, False)
+    common = unit('common', 0x80128de0, False)
+    half.storage = common.storage = True
+    half.row['size'] = 2
+    common.row.update(size=20, witness={'provider': 'LIBSND.LIB:VM_G', 'symbol': '_svm_rattr'})
+    storage = {half.start: half, common.start: common}
+    sources = {('MAIN', collision.name): bytes(0x2ec) + struct.pack('<2I', 0x3c118013, 0x8e318de8),
+               ('MAIN', reset.name): bytes(0x68) + struct.pack('<4I', 0x3c018013, 0xa4208dd4, 0x3c018013, 0xac208de8),
+               ('MAIN', 'InitPointSources'): bytes(0x170) + struct.pack('<2I', 0x3c018013, 0xa4208dd4)}
+    view = '.extern\tgCameraAnim, 44\n'
+    load = view + 'lw\t$17,gCameraAnim+40\n'
+    clear = view + 'sh\t$0,gCameraAnim+20\nsw\t$0,gCameraAnim+40\n'
+    assert joint.camera_field_refs(collision, load, sources, storage).strip() == 'lw\t$17,common+8'
+    assert joint.camera_field_refs(reset, clear, sources, storage).strip() == 'sh\t$0,half\nsw\t$0,common+8'
+    for changed in (load.replace('+40', '+4'), load + 'la\t$4,gCameraAnim\n', load.replace('lw', 'lh')):
+        with pytest.raises(ValueError, match='camera field'):
+            joint.camera_field_refs(collision, changed, sources, storage)
+    sources['MAIN', collision.name] = bytes(0x2ec) + struct.pack('<2I', 0x3c118013, 0x8e318dec)
+    with pytest.raises(ValueError, match='GameCamCollide'):
+        joint.camera_field_refs(collision, load, sources, storage)
+    half.row['size'] = 1
+    with pytest.raises(ValueError, match='reset halfword'):
+        joint.camera_field_refs(reset, clear, sources, storage)
+    common.row['witness']['symbol'] = '_other'
+    with pytest.raises(ValueError, match='camera model owner'):
+        joint.camera_field_refs(reset, clear, sources, storage)
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_protected_context_relocates_stack_state_and_both_flag_bytes(tmp_path):
+    call = unit('EGSDeviceProtectedCall', 0x800c77f4)
+    call.row.update(size=212, asm_source='src/asm/egs_device_protected_call.s')
+    ret = unit('EGSDeviceProtectReturn', 0x800c78c8)
+    ret.row.update(size=120, asm_source='src/asm/egs_device_protect_return.s')
+    joint.symbolic_assembly([call, ret], tmp_path)
+    stores = joint.inspect(call, tmp_path / 'call.o')
+    loads = joint.inspect(ret, tmp_path / 'ret.o')
+    shared = {(name, kind, 0) for name in ('D_801165A8', 'D_801165AC', 'D_801165B0') for kind in (5, 6)}
+    assert stores == shared | {(name, kind, 0) for name in ('D_80116598', 'D_801165B4', 'D_801165BC')
+                               for kind in (5, 6)}
+    assert loads == shared | {('D_801165B8', 5, 0), ('D_801165B8', 6, 2), ('D_801165B8', 6, 3)}
+    assert ret.widths['D_801165B8', 2] == ret.widths['D_801165B8', 3] == 1
+    source = (matching.ROOT / ret.row['asm_source']).read_text()
+    with pytest.raises(ValueError, match='protected context'):
+        joint.protected_context_refs(ret.name, source.replace('26028($sp)', '26032($sp)'))
+
+
 def test_terrain_counter_relocation_requires_the_same_halfword():
     source = '.extern\tsf_npc_initialized_view, 4\nlhu\t$3,sf_npc_initialized_view+2\nsh\t$3,sf_npc_initialized_view+2\n'
     bindings = {'sf_npc_initialized_view': 0x801169b8, 'SfHalf_801169BA': 0x801169ba}
