@@ -1144,6 +1144,17 @@ TCACHE, MOVIE and MENU images share that load address. The check proves
 the TCACHE placement and leaves both functions out of the totals. It does
 not establish when the game loads that bank.
 
+The same image links `FlushStreamRequests`, `DeactivateSector`,
+`FindBadCacheEntries` and `AllocateFromTerrainCache`. The protected
+callback comparison must resolve to INIT's `InitSetReadyFlag` before
+the branch that skips cancellation.
+
+`PARK-call.elf` checks the footstep call to `ParkPlayerSplash` with PARK
+resident. Both left and right callback wrappers must lead to `PlayerFootCB`,
+and each of the three frame lists must reference both wrappers.
+`uncredited_footsteps` identifies the inputs without giving MAIN credit
+for a bank-specific dependency.
+
 The INIT page loop uses two banks of 33 sixteen-byte records. The sector
 position starts at offset 4, with page indices at 9 and 10. The second
 bank's TRANSTUN filename requires 22 bytes including the terminator.

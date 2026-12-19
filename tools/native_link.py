@@ -7,7 +7,8 @@ Set SF_PSYQ_LIB to the 4.3 archive directory and optionally SF_PSYQ_LIB_44
 for CDREAD and SF_PSYQ_LIB_42 for MOVIE's VLC_C (default: sibling SDKs).
 SDK providers are code, not C recovery. Storage is never Data.
 INIT-call.elf checks uncredited MAIN calls against the closed INIT set;
-INIT-stream.elf checks the separate TCACHE placement. Neither gives credit.
+INIT-stream.elf checks TCACHE placement and terrain, while PARK-call.elf
+checks the footstep callbacks. None of these extra images gives credit.
 """
 from collections import defaultdict
 from dataclasses import dataclass, field
@@ -2814,7 +2815,7 @@ INIT_CALLS = (
 )
 
 
-def init_call_bytes(caller, site, symbol, delay, provider):
+def overlay_call_bytes(caller, site, symbol, delay, provider):
     elf = read_elf(caller.path)
     text, = (s for s in elf['sections'] if s['name'] == '.text')
     rel, = (s for s in elf['sections'] if s['type'] == 9 and s['name'] == '.rel.text')
@@ -2824,7 +2825,7 @@ def init_call_bytes(caller, site, symbol, delay, provider):
     if (elf['type'] != 1 or len(refs) != 1 or refs[0][:2] != (site, 4) or refs[0][2]['name'] != symbol
             or refs[0][2]['section'] or refs[0][2]['value'] or caller.bindings.get(symbol) != provider.start
             or struct.unpack('<II', code) != (0x0c000000, delay)):
-        raise ValueError('Unexpected MAIN to INIT call relocation')
+        raise ValueError('Unexpected MAIN to overlay call relocation')
     return code
 
 
@@ -2887,7 +2888,7 @@ def init_calls(folder, units, keys, imports, targets, gp, entries=INIT_CALLS, ta
         if len(providers) != 1:
             raise ValueError('Expected a closed INIT provider for ' + name)
         provider = providers[0]
-        code = init_call_bytes(caller, site, symbol, delay, units[provider])
+        code = overlay_call_bytes(caller, site, symbol, delay, units[provider])
         address = caller.start + site
         whole = name in ('GENObjDispatch', 'ROTATINGObjDispatch', 'EFFECTSObjDispatch')
         if whole:
@@ -2910,6 +2911,56 @@ def init_calls(folder, units, keys, imports, targets, gp, entries=INIT_CALLS, ta
     if missing or set(linked) != selected.keys():
         raise ValueError('Incomplete INIT call proof: ' + str(missing))
     return calls, slots
+
+
+def terrain_inputs(units, keys, imports, targets):
+    """Only the active INIT function may back this protected callback comparison."""
+    names = ('FlushStreamRequests', 'DeactivateSector', 'FindBadCacheEntries', 'AllocateFromTerrainCache')
+    selected = []
+    for name in names:
+        key, = (k for k in imports if units[k].bank == 'MAIN' and units[k].code and units[k].name == name)
+        selected.append(key)
+    provider, = (units[k] for k in keys if units[k].bank == 'INIT' and units[k].code
+                 and units[k].name == 'InitSetReadyFlag')
+    caller = units[selected[0]]
+    symbol = 'sf_stream_protected_callback'
+    elf = read_elf(caller.path)
+    text, = (s['data'] for s in elf['sections'] if s['name'] == '.text')
+    rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
+    refs = [(off, info & 255) for off, info in struct.iter_unpack('<II', rel)
+            if elf['symbols'][info >> 8]['name'] == symbol]
+    if (provider.start != 0x80152d58 or caller.bindings.get(symbol) != provider.start
+            or refs != [(0x64, 5), (0x68, 6)] or struct.unpack_from('<II', text, 0x64) != (0x3c020000, 0x24420000)
+            or {r for r in imports[selected[0]] if r[0] == symbol} != {(symbol, 5, 0), (symbol, 6, 0)}):
+        raise ValueError('Unexpected terrain callback reference')
+    check_storage_words(targets, 'MAIN', caller.name, 0x60, 0x8c830010, 0x3c028015, 0x24422d58,
+                        0x10620007, 0, 0x3c028008, 0x24420750, 0xac820010, 0x2402ffff, 0xac82001c, 0xaf800434)
+    return selected
+
+
+def park_calls(folder, units, keys, imports, targets, gp):
+    """Prove both foot callbacks and their frame lists with PARK resident."""
+    provider, = (k for k in keys if units[k].bank == 'PARK' and units[k].code and units[k].name == 'ParkPlayerSplash')
+    names = ('PlayerFootCB', 'PlayerLeftFootCASAnimCB', 'PlayerRightFootCASAnimCB',
+             'sf_cas_cb_80104104', 'sf_cas_cb_8010411C', 'sf_cas_cb_80104134')
+    extra = []
+    for name in names:
+        key, = (k for k in imports if units[k].bank == 'MAIN' and units[k].name == name)
+        extra.append(key)
+    foot, left, right, *tables = extra
+    overlay_call_bytes(units[foot], 0xe0, 'SfOvlEntry_80148804', 0x324400ff, units[provider])
+    check_storage_words(targets, 'MAIN', 'PlayerFootCB', 0xd0, 0x8f830d98, 0x24020001, 0x14620029,
+                        0x24020002, 0x0c052201, 0x324400ff)
+    selected = {k: units[k] for k in [*keys, *extra]}
+    trace = {}
+    linked, missing = link(folder, 'PARK-call', selected, imports, targets, gp, trace=trace)
+    edges = trace['edges']
+    if (missing or set(linked) != selected.keys() or provider not in edges[foot]
+            or any(foot not in edges[k] for k in (left, right))
+            or any(edges[k] != {left, right} for k in tables)):
+        raise ValueError('Incomplete PARK footstep proof: ' + str(missing))
+    return dict(image='PARK-call.elf', provider=f'{provider}.o', callee=units[provider].name,
+                callers=names[:3], tables=names[3:])
 
 
 def stream_calls(folder, units, keys, imports, targets, gp, cache):
@@ -3100,8 +3151,12 @@ def joint_link(config, build, units, targets, scopes, prioritize=False):
             report[bank]['uncredited_dispatch_slots'] = slots
             report[bank]['uncredited_call'] = calls[0]
             report[bank]['additional_uncredited_calls'] = calls[1:]
-            report[bank]['uncredited_streaming'] = stream_calls(
-                folder, units, keys, imports, targets, config['global_pointer'], cache)
+            terrain = terrain_inputs(units, keys, imports, targets)
+            proof = stream_calls(folder, units, keys + terrain, imports, targets, config['global_pointer'], cache)
+            report[bank]['uncredited_streaming'] = dict(proof, terrain=[units[k].name for k in terrain])
+        elif bank == 'PARK':
+            report[bank]['uncredited_footsteps'] = park_calls(folder, units, keys, imports, targets,
+                                                              config['global_pointer'])
     matching.write_json(folder / 'report.json', report)
     if prioritize:
         from native_priorities import rank

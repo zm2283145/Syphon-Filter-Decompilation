@@ -1512,3 +1512,74 @@ def test_cas_lists_require_matching_entry_pairs_and_terminators(tmp_path):
     assert b''.join(targets['MAIN', u.name] for u in lists) == raw
     joint.assemble_data(units, tmp_path)
     assert all(joint.inspect(u, tmp_path / 'checked.o') == {('callback', 2, 0)} for u in lists)
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_terrain_comparison_needs_init_callback_and_conditional_skip(tmp_path):
+    symbol = 'sf_stream_protected_callback'
+    callback = unit('InitSetReadyFlag', 0x80152d58)
+    callback.bank = 'INIT'
+    call = unit('FlushStreamRequests', 0x80082ed4, sf_stream_protected_callback=callback.start)
+    units = [callback, call, unit('DeactivateSector', 0x80014000), unit('FindBadCacheEntries', 0x80014100),
+             unit('AllocateFromTerrainCache', 0x80014200)]
+    target = bytearray(0x60) + struct.pack('<11I', 0x8c830010, 0x3c028015, 0x24422d58, 0x10620007, 0,
+                                          0x3c028008, 0x24420750, 0xac820010, 0x2402ffff, 0xac82001c, 0xaf800434)
+    code = target[:0x64] + struct.pack('<II', 0x3c020000, 0x24420000) + target[0x6c:]
+    native_sdk.assemble_text(tmp_path, 1, call, code, [
+        f'.reloc FlushStreamRequests+100,R_MIPS_HI16,{symbol}',
+        f'.reloc FlushStreamRequests+104,R_MIPS_LO16,{symbol}'])
+    imports = {k: set() for k in range(len(units))}
+    imports[1] = {(symbol, 5, 0), (symbol, 6, 0)}
+    args = (units, [0], imports, {('MAIN', call.name): target})
+    assert joint.terrain_inputs(*args) == [1, 2, 3, 4]
+    target[0x6c] ^= 1
+    with pytest.raises(ValueError, match='storage witness'):
+        joint.terrain_inputs(*args)
+    target[0x6c] ^= 1
+    call.bindings[symbol] += 4
+    with pytest.raises(ValueError, match='terrain callback'):
+        joint.terrain_inputs(*args)
+    callback.bank = 'PARK'
+    with pytest.raises(ValueError):
+        joint.terrain_inputs(*args)
+
+
+@pytest.mark.skipif(not all(shutil.which('mipsel-linux-gnu-' + tool) for tool in ('as', 'ld')),
+                    reason='requires matching binutils')
+def test_park_callback_tables_require_both_feet_and_actual_splash(tmp_path):
+    splash = unit('ParkPlayerSplash', 0x80148804)
+    splash.bank = 'PARK'
+    foot = unit('PlayerFootCB', 0x800243fc, SfOvlEntry_80148804=splash.start, mFootFx=0x80116a00)
+    foot.row['size'] = 0xe8
+    left = unit('PlayerLeftFootCASAnimCB', 0x8002462c, PlayerFootCB=foot.start)
+    right = unit('PlayerRightFootCASAnimCB', 0x80024604, PlayerFootCB=foot.start)
+    units = [splash, foot, left, right, unit('mFootFx', 0x80116a00, False)]
+    for addr in (0x80104104, 0x8010411c, 0x80104134):
+        units.append(unit(f'sf_cas_cb_{addr:08X}', addr, False, left=left.start, right=right.start))
+    targets = {}
+    targets['PARK', splash.name] = struct.pack('<II', 0x03e00008, 0)
+    native_sdk.assemble_text(tmp_path, 0, splash, targets['PARK', splash.name], [])
+    raw = bytes(0xd0) + struct.pack('<6I', 0x8f830000, 0x24020001, 0x14620029, 0x24020002, 0x0c000000, 0x324400ff)
+    native_sdk.assemble_text(tmp_path, 1, foot, raw, ['.reloc PlayerFootCB+208,R_MIPS_GPREL16,mFootFx',
+                                                   '.reloc PlayerFootCB+224,R_MIPS_26,SfOvlEntry_80148804'])
+    targets['MAIN', foot.name] = bytes(0xd0) + struct.pack('<6I', 0x8f830d98, 0x24020001, 0x14620029,
+                                                         0x24020002, 0x0c052201, 0x324400ff)
+    for i, u in enumerate((left, right), 2):
+        native_sdk.assemble_text(tmp_path, i, u, struct.pack('<II', 0x0c000000, 0),
+                                 [f'.reloc {u.name},R_MIPS_26,PlayerFootCB'])
+        targets['MAIN', u.name] = struct.pack('<II', 0x0c0090ff, 0)
+    for i, u in enumerate(units[4:], 4):
+        u.path = tmp_path / f'{i}.s'
+        words = '0, 0' if i == 4 else 'left, right'
+        u.path.write_text(f'.data\n.globl {u.name}\n{u.name}:\n.word {words}\n')
+        targets['MAIN', u.name] = bytes(8) if i == 4 else struct.pack('<II', left.start, right.start)
+    joint.assemble_data(units, tmp_path)
+    imports = {i: joint.inspect(u, tmp_path / f'{i}.o') for i, u in enumerate(units)}
+    args = (tmp_path, units, [0, 4], imports, targets, '0x80115c68')
+    assert joint.park_calls(*args)['provider'] == '0.o'
+    foot.bindings['SfOvlEntry_80148804'] += 4
+    with pytest.raises(ValueError, match='call relocation'):
+        joint.park_calls(*args)
+    splash.bank = 'PARK2'
+    with pytest.raises(ValueError):
+        joint.park_calls(*args)
