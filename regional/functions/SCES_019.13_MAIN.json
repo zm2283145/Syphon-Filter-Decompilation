@@ -23576,6 +23576,22 @@
     "manifest": "regional/proofs/SCES_019.13_MAIN/round51-000.json",
     "sha256": "a44ff7db9bfe46b88e7b502fad5e9166e0bd1f92f3d42913d9430b16ae38cd56"
    }
+  },
+  {
+   "name": "SetupSound",
+   "address": "0x800bf1fc",
+   "us_address": "0x800BEB64",
+   "size": 416,
+   "target_sha256": "ae2583c4bbf7bf03aa6e791e81a02d518918d31b04d71f58c914ccd761cbc85b",
+   "source_path": "src/main/snddrv.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round52-000.json",
+    "sha256": "56c16c8c6c16effc8011d8f699bae3f90bee1feea46936ea8fbf3cd0025dfb15"
+   }
   }
  ],
  "external_functions": [
@@ -25432,6 +25448,26 @@
    "name": "SsVabTransBodyPartly",
    "address": "0x800ff0f4",
    "identity_evidence": "PsyQ LIBSND.LIB VS_VTBP verified against both originals at every object relocation and independently bound neighboring text. External call role only."
+  },
+  {
+   "name": "SsInit",
+   "address": "0x800f3854",
+   "identity_evidence": "PsyQ LIBSND.LIB SSINIT_C verified against both originals at every object relocation and independently bound neighboring text. External call role only."
+  },
+  {
+   "name": "SsSetMVol",
+   "address": "0x800f6d74",
+   "identity_evidence": "PsyQ LIBSND.LIB SSSMV verified against both originals at every object relocation and independently bound neighboring text. External call role only."
+  },
+  {
+   "name": "SsSetTableSize",
+   "address": "0x800f8164",
+   "identity_evidence": "PsyQ LIBSND.LIB SSTABLE verified against both originals at every object relocation and independently bound neighboring text. External call role only."
+  },
+  {
+   "name": "SsSetTickMode",
+   "address": "0x800f8384",
+   "identity_evidence": "PsyQ LIBSND.LIB SSTICK verified against both originals at every object relocation and independently bound neighboring text. External call role only."
   }
  ],
  "global_symbols": [
@@ -31264,10 +31300,17 @@
    "size": 4,
    "access_width": 4,
    "identity_evidence": "Packed RGB word immediately after the independently retained second foot-effect pointer, before the radar IDs. The next eight US bytes are absent in Italy. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "SfData_80132BE0",
+   "address": "0x80133888",
+   "size": 1,
+   "access_width": 1,
+   "identity_evidence": "SetupSound supplies 2 sequences and 16 tracks per sequence. SsSetTableSize computes a stride of 176. The table ends at the independently retained gCallbackArray in each original. Minimum view only. No allocation or Data credit."
   }
  ],
- "verified_functions": 1587,
- "verified_bytes": 541840,
+ "verified_functions": 1588,
+ "verified_bytes": 542256,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -31953,6 +31996,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round51-000.json",
      "sha256": "c7adc1104f614cd72a1c7ca083e1ae69cfa923d290a4286640e34f1a75fb6de7"
+    }
+   ]
+  },
+  {
+   "round": "round52",
+   "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+   "functions": 1,
+   "regional_verification_bytes": 416,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round52-000.json",
+     "sha256": "36a58c856f19a623f086dfc0b7d4ee65b41c4ecdb8dd39970a3152a79d2dc526"
     }
    ]
   }

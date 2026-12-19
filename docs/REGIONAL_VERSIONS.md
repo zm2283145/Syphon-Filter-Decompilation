@@ -806,6 +806,22 @@ instructions of `AnimateDeactivateAllSlots`. Its loop clears the active byte
 of seven 96-byte slots. The retained recoil routine immediately follows
 and independently references the same slot array.
 
+Round52 verifies **all 416 bytes of Italian `SetupSound`**. The
+[proof](../regional/proofs/SCES_019.13_MAIN/round52-000.json) starts at the
+physical INIT/ENTER call at offset 212 and ends at the retained whole-bank
+registration routine. Two fresh focused builds each reproduce nine bodies.
+
+The original passes 2 and 16 to `SsSetTableSize`. The library computes a
+176-byte stride, placing the table base exactly 5,632 bytes before the
+callback array in both builds. Only the address is used for matching.
+
+The four external sound targets agree with all 60 library relocations.
+Both originals use six timing cases in the same order. The signed and
+unsigned checks lead to offsets 304 and 288 respectively. These edges
+and the switch account for all 82 instructions of `SsSetTickMode`. The
+eight trailing zero bytes remain outside the graph. No SDK, table, overlay
+or allocation credit is included.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
