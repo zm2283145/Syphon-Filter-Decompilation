@@ -1669,3 +1669,106 @@ def test_park_callback_tables_require_both_feet_and_actual_splash(tmp_path):
     splash.bank = 'PARK2'
     with pytest.raises(ValueError):
         joint.park_calls(*args)
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_level_name_split_requires_both_indexed_bases_and_preserves_briefings(tmp_path):
+    owner = unit('D_INIT_801545F4', 0x801545f4, False, D_INIT_8014C120=0x8014c120, D_801497D4=0x801497d4)
+    owner.bank = 'INIT'
+    owner.row['size'] = 168
+    next_word = unit('D_INIT_8015469C', 0x8015469c, False)
+    next_word.bank = 'INIT'
+    owner.path = next_word.path = tmp_path / 'init.s'
+    owner.path.write_text('\t.globl\tD_INIT_801545F4\nD_INIT_801545F4:\n' + '.word D_INIT_8014C120\n' * 21
+                          + '.word D_801497D4\n' * 21 + '\t.globl\tD_INIT_8015469C\nD_INIT_8015469C:\n.word 0, 1\n')
+    raw = struct.pack('<42I', *([0x8014c120] * 21 + [0x801497d4] * 21))
+    enter = bytearray(0x1b0)
+    struct.pack_into('<8I', enter, 0x54, 0x3c118013, 0x26310c88, 0x86220000, 0, 0x00021880,
+                     0x3c018015, 0x00230821, 0x8c224648)
+    struct.pack_into('<6I', enter, 0x198, 0x86220000, 0, 0x00021080, 0x3c018015, 0x00220821, 0x8c2645f4)
+    units = [owner, next_word]
+    targets = {('INIT', owner.name): raw, ('INIT', 'ENTEROverlay'): enter,
+               ('INIT', 'LevelLoadData'): bytes(0x68) + enter[0x198:]}
+    enter[0x70] ^= 1
+    with pytest.raises(ValueError, match='storage witness'):
+        joint.split_level_names(units, targets, tmp_path)
+    enter[0x70] ^= 1
+    joint.split_level_names(units, targets, tmp_path)
+    assert [(u.start, u.size) for u in units] == [(0x801545f4, 84), (0x8015469c, 8), (0x80154648, 84)]
+    assert targets['INIT', owner.name] + targets['INIT', units[2].name] == raw
+    joint.assemble_data(units, tmp_path)
+    assert joint.inspect(owner, tmp_path / 'checked.o') == {('D_INIT_8014C120', 2, 0)}
+    assert joint.inspect(units[2], tmp_path / 'checked.o') == {('D_801497D4', 2, 0)}
+
+
+@pytest.mark.skipif(not all(shutil.which('mipsel-linux-gnu-' + tool) for tool in ('as', 'ld')),
+                    reason='requires matching binutils')
+def test_briefings_use_the_named_bank_even_at_a_shared_address(tmp_path):
+    table = unit('sf_enter_briefings_80154648', 0x80154648, False, D_801497D4=0x801497d4)
+    table.bank = 'INIT'
+    table.row['size'] = 84
+    table.path = tmp_path / 'table.s'
+    table.path.write_text(f'.globl {table.name}\n{table.name}:\n' + '.word D_801497D4\n' * 21)
+    record = unit('D_SUBWAY_801497CC', 0x801497cc, False)
+    record.bank = 'SUBWAY'
+    record.row['size'] = 28
+    record.path = tmp_path / 'subway.s'
+    record.path.write_text(f'.globl {record.name}\n{record.name}:\n.word 0, 0, 1, 2, 3, 4, 5\n')
+    units = [table, record]
+    for u in units:
+        subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', u.path.with_suffix('.o')],
+                       input=b'.data\n' + u.path.read_bytes(), check=True)
+    joint.assemble_data(units, tmp_path)
+    imports = {i: joint.inspect(u, tmp_path / f'{i}.o') for i, u in enumerate(units)}
+    targets = {('INIT', table.name): struct.pack('<I', 0x801497d4) * 21,
+               ('INIT', 'D_INIT_801545F4'): struct.pack('<I', 0x8014c120) * 21,
+               ('INIT', 'D_INIT_8014C120'): b'SUBWAY\0\0',
+               ('SUBWAY', record.name): struct.pack('<7I', 0, 0, 1, 2, 3, 4, 5)}
+    report = {'SUBWAY': {'providers': [dict(name=record.name, kind='data', object='1.o')]}}
+    args = (tmp_path, units, imports, targets, '0x80115c68', report)
+    proof = joint.briefing_links(*args)
+    assert [v['level'] for v in proof] == list(range(21))
+    assert {v['address'] for v in proof} == {'0x801497d4'}
+    record.bank = 'SUBWAY2'
+    with pytest.raises(ValueError, match='Wrong briefing provider'):
+        joint.briefing_links(*args)
+    record.bank = 'SUBWAY'
+    targets['INIT', 'D_INIT_8014C120'] = b'PARK\0'
+    with pytest.raises(ValueError, match='briefing reference'):
+        joint.briefing_links(*args)
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_buffered_load_requires_real_boundary_objects_and_original_displacement(tmp_path):
+    cache = unit('tcacheOverlayId', 0x8013d630, False)
+    cache.bank = 'TCACHE'
+    level = unit('subwayOverlayId', 0x80146630, False)
+    level.bank = 'SUBWAY'
+    boundary = unit('D_INIT_8014C0A8', 0x8014c0a8, False)
+    boundary.bank = 'INIT'
+    loader = unit('SysLoadOverlay', 0x80015a00, SfOverlayLoadBase=cache.start, sf_upstream_heap_boundary=boundary.start)
+    target = bytes(0xd0) + struct.pack('<23I', 0x3c028015, 0x2442c0a8, 0x3c108014, 0x26106630,
+                                       0x00501023, 0x00403821, 0x8fa3004c, 0x2402fffc, 0x24630003, 0x00621824,
+                                       0x0067102b, 0x10400002, 0xafa3004c, 0x00603821, 0x02802021, 0x3c058014,
+                                       0x24a5d630, 0x00073082, 0x0c031b92, 0xafa7004c, 0x8fa4004c, 0x0c0378ed,
+                                       0x00902021)
+    relocs = []
+    for site in (0x88, 0xd8, 0x10c):
+        relocs.extend([f'.reloc SysLoadOverlay+{site},R_MIPS_HI16,SfOverlayLoadBase',
+                       f'.reloc SysLoadOverlay+{site + 4},R_MIPS_LO16,SfOverlayLoadBase'])
+    code = bytearray(len(target))
+    struct.pack_into('<II', code, 0xd8, 0x3c100001, 0x26109000)
+    native_sdk.assemble_text(tmp_path, 0, loader, code, relocs)
+    refs = {('SfOverlayLoadBase', 5, 0), ('SfOverlayLoadBase', 6, 0), ('SfOverlayLoadBase', 5, 0x10000),
+            ('SfOverlayLoadBase', 6, -0x7000)}
+    args = (loader, refs, cache, level, boundary, {('MAIN', loader.name): target})
+    assert joint.subway_loader_imports(*args) == {r for r in refs if not r[2]}
+    assert len(refs) == 4
+    level.bank = 'PARK'
+    with pytest.raises(ValueError, match='copy bounds'):
+        joint.subway_loader_imports(*args)
+    level.bank = 'SUBWAY'
+    code[0xdc] ^= 4
+    native_sdk.assemble_text(tmp_path, 0, loader, code, relocs)
+    with pytest.raises(ValueError, match='copy bounds'):
+        joint.subway_loader_imports(*args)

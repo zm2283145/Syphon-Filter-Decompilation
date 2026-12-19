@@ -8,10 +8,12 @@ for CDREAD and SF_PSYQ_LIB_42 for MOVIE's VLC_C (default: sibling SDKs).
 SDK providers are code, not C recovery. Storage is never Data.
 INIT-call.elf checks uncredited MAIN calls against the closed INIT set;
 INIT-stream.elf checks TCACHE placement and terrain, while PARK-call.elf
-checks the footstep callbacks. None of these extra images gives credit.
+checks the footstep callbacks. SUBWAY-init.elf verifies the Georgia Street
+level load and terrain setup. Each mission's briefing pointers are linked
+only with their own bank. None of these extra images gives credit.
 """
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 import os
 import re
@@ -882,6 +884,34 @@ def cas_slot_storage(targets):
             yield base + field, width, ('INIT', 'InitClearRecords', store, 'gCASAnimInfo')
 
 
+def level_storage(targets):
+    """Follow the fixed-size level read into the resident buffer."""
+    name = 'LevelLoadData'
+    check_storage_words(targets, 'INIT', name, 0x40, 0x27a40010, 0x3c058011, 0x24a56a60,
+                        0x3c028013, 0x2442f148, 0x3c018011, 0xac226a60, 0x0c005614, 0x24060800)
+    check_storage_words(targets, 'MAIN', 'SysLoadData', 0x10, 0x00a08821, 0xafb20060, 0x00c09021)
+    check_storage_words(targets, 'MAIN', 'SysLoadData', 0xd8, 0x0641000d, 0)
+    check_storage_words(targets, 'MAIN', 'SysLoadData', 0x110, 0x12400003, 0, 0x08005663, 0xafb2004c)
+    check_storage_words(targets, 'MAIN', 'SysLoadData', 0x13c, 0x8e250000, 0, 0x14a00005, 0)
+    check_storage_words(targets, 'MAIN', 'SysLoadData', 0x15c, 0x8fa40048, 0x8fa6004c, 0x0c037c66, 0x27a70050)
+    yield 0x8012f148, 0x800, ('INIT', name, 0x5c, 'sf_init_levdata_8012F148')
+
+    # The longest level name is eight bytes. The path and terminator fit
+    # before the next known field, without claiming the remaining space.
+    name = 'SetupTerrain'
+    check_storage_words(targets, 'INIT', name, 8, 0x3c108013, 0x26108df8)
+    check_storage_words(targets, 'INIT', name, 0x18, 0x3c028013, 0x84420c88)
+    check_storage_words(targets, 'INIT', name, 0x34, 0x02002021, 0xa3a50060, 0x3c058015, 0x24a5c474)
+    check_storage_words(targets, 'INIT', name, 0x70, 0x00021080, 0x3c018010, 0x00220821, 0x8c262d1c,
+                        0x24630078, 0x3c018011, 0xac2f696c, 0x0c03b249, 0xafa30080, 0x27a40010,
+                        0x0c037ad4, 0x02002821)
+    if (not targets['INIT', 'D_INIT_8014C474'].startswith(b'\\%s\\WLDEMD.HOG;1\0')
+            or not targets['MAIN', 'D_80010128'].startswith(b'TRANSTUN\0')
+            or struct.unpack_from('<I', targets['MAIN', 'D_80102D1C'], 80)[0] != 0x80010128):
+        raise ValueError('Unexpected terrain filename')
+    yield 0x80128df8, 23, ('INIT', name, 0x8c, 'sf_iterr_filename_80128DF8')
+
+
 def streaming_storage(targets):
     """INIT builds two banks of 33 sixteen-byte VRAM page records."""
     name = 'InitStreaming'
@@ -1676,7 +1706,7 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
     bank_spans = defaultdict(dict)
     for addr, size, proof in overlay_storage(targets, bounds):
         bank_spans[proof[0]].setdefault((addr, size), proof)
-    for evidence in (player_storage, streaming_storage, npc_generator_storage, cas_slot_storage,
+    for evidence in (player_storage, streaming_storage, level_storage, npc_generator_storage, cas_slot_storage,
                      sprite_storage, display_storage, request_storage, message_storage,
                      polygon_storage, file_animation_storage, indexed_fields, hip_motion_storage,
                      collision_box_storage, fake_face_storage, collision_parameters, stream_request_storage,
@@ -1816,6 +1846,41 @@ def split_callback_lists(units, targets, folder):
     table.path = path
     table.row = dict(table.row, size=len(first), target_sha256=matching.sha(first))
     targets['MAIN', table.name] = first
+
+
+def split_level_names(units, targets, folder):
+    """Separate INIT's overlay names from the following mission-local briefing pointers."""
+    owner, = (u for u in units if u.bank == 'INIT' and u.name == 'D_INIT_801545F4')
+    raw = targets['INIT', owner.name]
+    check_storage_words(targets, 'INIT', 'ENTEROverlay', 0x54, 0x3c118013, 0x26310c88, 0x86220000,
+                        0, 0x00021880, 0x3c018015, 0x00230821, 0x8c224648)
+    check_storage_words(targets, 'INIT', 'ENTEROverlay', 0x198, 0x86220000, 0, 0x00021080,
+                        0x3c018015, 0x00220821, 0x8c2645f4)
+    check_storage_words(targets, 'INIT', 'LevelLoadData', 0x68, 0x86220000, 0, 0x00021080,
+                        0x3c018015, 0x00220821, 0x8c2645f4)
+    head, label, tail = owner.path.read_text().partition(owner.name + ':\n')
+    body, boundary, rest = tail.partition('\t.globl\tD_INIT_8015469C\n')
+    words = body.splitlines(keepends=True)
+    if (not label or not boundary or len(words) != 42 or owner.start != 0x801545f4
+            or owner.size != len(raw) or len(raw) != 42 * 4):
+        raise ValueError('Unexpected INIT level tables')
+    for index, (line, (address,)) in enumerate(zip(words, struct.iter_unpack('<I', raw))):
+        expected = f'D_INIT_{address:08X}' if index < 21 else f'D_{address:08X}'
+        if line.split() != ['.word', expected] or owner.bindings.get(expected) != address:
+            raise ValueError('Unexpected INIT level pointer')
+    path = folder / 'init-level-lists.s'
+    name = 'sf_enter_briefings_80154648'
+    path.write_text(head + label + ''.join(words[:21]) + f'\t.globl\t{name}\n{name}:\n'
+                    + ''.join(words[21:]) + boundary + rest)
+    for u in units:
+        if u.path == owner.path and u is not owner:
+            u.path = path
+    owner.path = path
+    owner.row = dict(owner.row, size=84, target_sha256=matching.sha(raw[:84]))
+    row = dict(owner.row, name=name, address=0x80154648, target_sha256=matching.sha(raw[84:]))
+    units.append(Unit('INIT', row, path, False, owner.bindings.copy()))
+    targets['INIT', owner.name] = raw[:84]
+    targets['INIT', name] = raw[84:]
 
 
 def split_animation_lists(units, targets, folder):
@@ -2910,8 +2975,7 @@ DISPATCH_CLASSES = (
 )
 
 
-def dispatch_inputs(folder, table, first, selected, imports, targets):
-    """Relink the original R_MIPS_32 words for classes with closed handlers."""
+def word_relocations(table):
     elf = read_elf(table.path)
     data, = (s['data'] for s in elf['sections'] if s['name'] == '.data')
     rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.data')
@@ -2919,6 +2983,24 @@ def dispatch_inputs(folder, table, first, selected, imports, targets):
     for off, info in struct.iter_unpack('<II', rel):
         symbol = elf['symbols'][info >> 8]
         refs[off].append((symbol['name'], info & 255, symbol['section'], symbol['value']))
+    return data, refs
+
+
+def word_probe(folder, key, table, label, offset, symbol):
+    path = folder / f'{key}.o'
+    slot = Unit(table.bank, dict(name=label, address=table.start + offset, size=4), path, False,
+                {symbol: table.bindings[symbol]})
+    asm = f'.data\n.globl {label}\n{label}:\n.word {symbol}\n'
+    subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', path], input=asm.encode(), check=True)
+    observed = inspect(slot, path)
+    if observed != {(symbol, 2, 0)}:
+        raise ValueError('Lost word relocation: ' + label)
+    return slot, observed
+
+
+def dispatch_inputs(folder, table, first, selected, imports, targets):
+    """Relink the original R_MIPS_32 words for classes with closed handlers."""
+    data, refs = word_relocations(table)
     if table.start != 0x801028a4 or table.size != len(data) or len(data) != 128 * 4:
         raise ValueError('Unexpected object dispatch table')
     rows = []
@@ -2932,15 +3014,7 @@ def dispatch_inputs(folder, table, first, selected, imports, targets):
                 raise ValueError(f'Unexpected dispatch relocation at class {number}')
             key = first + len(rows)
             label = f'__sf_dispatch_class_{number}'
-            path = folder / f'{key}.o'
-            slot = Unit('MAIN', dict(name=label, address=table.start + off, size=4), path, False,
-                        {alias: table.bindings[alias]})
-            asm = f'.data\n.globl {label}\n{label}:\n.word {alias}\n'
-            subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', path], input=asm.encode(), check=True)
-            imports[key] = inspect(slot, path)
-            if imports[key] != {(alias, 2, 0)}:
-                raise ValueError('Lost dispatch relocation')
-            selected[key] = slot
+            selected[key], imports[key] = word_probe(folder, key, table, label, off, alias)
             targets['MAIN', label] = targets['MAIN', table.name][off:off + 4]
             rows.append(dict(class_id=number, handler=name, provider=f'{provider}.o', image='INIT-call.elf'))
     return rows
@@ -3067,6 +3141,126 @@ def stream_calls(folder, units, keys, imports, targets, gp, cache):
                 cache=units[header].name, provider=f'{header}.o')
 
 
+def subway_loader_imports(loader, imports, cache, level, boundary, targets):
+    """Prove both ends of the buffered copy without allowing cross-bank data reads."""
+    base = 'SfOverlayLoadBase'
+    elf = read_elf(loader.path)
+    code, = (s['data'] for s in elf['sections'] if s['name'] == '.text')
+    rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
+    refs = [(off, info & 255) for off, info in struct.iter_unpack('<II', rel)
+            if elf['symbols'][info >> 8]['name'] == base]
+    if (cache.bank != 'TCACHE' or cache.name != 'tcacheOverlayId' or cache.start != BSS_END
+            or level.bank != 'SUBWAY' or level.name != 'subwayOverlayId' or level.start != cache.start + 0x9000
+            or boundary.bank != 'INIT' or boundary.name != 'D_INIT_8014C0A8' or boundary.start != 0x8014c0a8
+            or any(u.code or u.storage for u in (cache, level, boundary))
+            or loader.bindings.get(base) != cache.start or loader.bindings.get('sf_upstream_heap_boundary') != boundary.start
+            or refs != [(0x88, 5), (0x8c, 6), (0xd8, 5), (0xdc, 6), (0x10c, 5), (0x110, 6)]
+            or struct.unpack_from('<II', code, 0xd8) != (0x3c100001, 0x26109000)):
+        raise ValueError('Unexpected SUBWAY overlay copy bounds')
+    check_storage_words(targets, 'MAIN', loader.name, 0xd0, 0x3c028015, 0x2442c0a8, 0x3c108014, 0x26106630,
+                        0x00501023, 0x00403821, 0x8fa3004c, 0x2402fffc, 0x24630003, 0x00621824, 0x0067102b,
+                        0x10400002, 0xafa3004c, 0x00603821, 0x02802021, 0x3c058014, 0x24a5d630, 0x00073082,
+                        0x0c031b92, 0xafa7004c, 0x8fa4004c, 0x0c0378ed, 0x00902021)
+    # HI16 +1 and signed LO16 -0x7000 form one displacement of 0x9000.
+    # Model its endpoint with the actual level header in this link only.
+    # The compiler's original relocations remain in the linker input.
+    result = imports.copy()
+    for kind, part in ((5, 0x10000), (6, -0x7000)):
+        result.remove((base, kind, part))
+    return result
+
+
+def subway_load(folder, units, keys, imports, targets, gp, init, cache):
+    """Link Georgia Street's level and terrain setup with INIT and the texture cache."""
+    selected = {k: units[k] for k in [*keys, *init]}
+    header, = (k for k in cache if units[k].bank == 'TCACHE' and units[k].name == 'tcacheOverlayId')
+    selected[header] = units[header]
+    level, = (k for k in keys if units[k].bank == 'SUBWAY' and units[k].name == 'subwayOverlayId')
+    boundary, = (k for k in init if units[k].name == 'D_INIT_8014C0A8')
+    extras = {}
+    for bank, names in [('INIT', ('LevelLoadData', 'SetupTerrain')),
+                        ('MAIN', ('SysLoadOverlay', 'EGSMemInit', 'SysLoadTextureCacheOverlay',
+                                  'StreamVramPage', 'SectorActivated', 'TerrainStreamCallback',
+                                  'ObjectAimModeEnter', 'ObjectAimModeExit'))]:
+        for name in names:
+            key, = (k for k in imports if units[k].bank == bank and units[k].code and units[k].name == name)
+            selected[key] = units[key]
+            extras[name] = key
+    loader = extras['SysLoadOverlay']
+    local = imports.copy()
+    local[loader] = subway_loader_imports(units[loader], imports[loader], units[header], units[level],
+                                          units[boundary], targets)
+    selected[loader] = replace(units[loader], peers=units[loader].peers | {level})
+    check_storage_words(targets, 'INIT', 'LevelLoadData', 0x90, 0x02002021, 0x3c058014,
+                        0x24a56630, 0x0c005680, 0x24060001)
+    trace = {}
+    linked, missing = link(folder, 'SUBWAY-init', selected, local, targets, gp, trace=trace)
+    edges = trace['edges']
+    if (missing or set(linked) != selected.keys() or not {level, header, boundary} <= edges[loader]
+            or not {loader, level} <= edges[extras['LevelLoadData']]
+            or not {extras['TerrainStreamCallback'], extras['SysLoadTextureCacheOverlay']} <= edges[extras['SetupTerrain']]):
+        raise ValueError('Incomplete SUBWAY level proof: ' + str(missing))
+    return dict(image='SUBWAY-init.elf', functions=list(extras), cache=units[header].name,
+                level=units[level].name, boundary=units[boundary].name)
+
+
+def briefing_links(folder, units, imports, targets, gp, report):
+    """Resolve all 21 INIT briefing pointers in separate resident mission images."""
+    table, = (u for u in units if u.bank == 'INIT' and u.name == 'sf_enter_briefings_80154648')
+    names = targets['INIT', 'D_INIT_801545F4']
+    briefings = targets['INIT', table.name]
+    data, refs = word_relocations(table)
+    if table.start != 0x80154648 or len(data) != 84 or len(names) != 84 or len(briefings) != 84:
+        raise ValueError('Unexpected INIT briefing extent')
+    by_bank = defaultdict(list)
+    for number in range(21):
+        off = number * 4
+        pointer, = struct.unpack_from('<I', names, off)
+        name = targets['INIT', f'D_INIT_{pointer:08X}']
+        bank, separator, _ = name.partition(b'\0')
+        bank = bank.decode('ascii')
+        addr, = struct.unpack_from('<I', briefings, off)
+        alias = f'D_{addr:08X}'
+        if (not separator or bank not in report or refs[off] != [(alias, 2, 0, 0)]
+                or table.bindings.get(alias) != addr or data[off:off + 4] != bytes(4)):
+            raise ValueError(f'Unexpected briefing reference at level {number}')
+        by_bank[bank].append((number, alias, addr))
+
+    # The other uncredited probes use object IDs immediately after the inventory.
+    first = len(units) + len(INIT_CALLS) + sum(len(slots) for _, _, slots in DISPATCH_CLASSES)
+    rows = []
+    for bank, entries in by_bank.items():
+        available = {p['name']: int(p['object'].split('.')[0]) for p in report[bank]['providers']
+                     if p['kind'] == 'data'}
+        image = bank + '-briefing'
+        selected, local, expected = {}, {}, {}
+        for number, alias, addr in entries:
+            owner = available[f'D_{bank}_{addr - 8:08X}']
+            if units[owner].start != addr - 8 or units[owner].size != 28:
+                raise ValueError('Unexpected briefing record: ' + bank)
+            todo = [owner]
+            while todo:
+                k = todo.pop()
+                if k in selected:
+                    continue
+                u = units[k]
+                if u.bank != bank or u.code or u.storage:
+                    raise ValueError('Wrong briefing provider: ' + u.name)
+                selected[k], local[k] = u, imports[k]
+                expected[bank, u.name] = targets[bank, u.name]
+                todo.extend(available[name] for name, _, _ in imports[k])
+            key = first + number
+            label = f'__sf_briefing_level_{number}'
+            selected[key], local[key] = word_probe(folder, key, table, label, number * 4, alias)
+            expected['INIT', label] = briefings[number * 4:number * 4 + 4]
+            rows.append(dict(level=number, bank=bank, image=image + '.elf',
+                             record=units[owner].name, address=hex(addr)))
+        linked, missing = link(folder, image, selected, local, expected, gp)
+        if missing or set(linked) != selected.keys():
+            raise ValueError('Incomplete briefing link: ' + bank)
+    return sorted(rows, key=lambda r: r['level'])
+
+
 def init_dependencies(units, own, imports, closed, edges):
     """Include only real, previously linked INIT objects behind reviewed entry calls."""
     entries = {units[k].start: k for k in closed if units[k].code}
@@ -3159,6 +3353,7 @@ def joint_link(config, build, units, targets, scopes, prioritize=False):
     folder.mkdir(exist_ok=True)
     split_animation_lists(units, targets, folder)
     split_callback_lists(units, targets, folder)
+    split_level_names(units, targets, folder)
     assemble_data(units, folder)
     symbolic_assembly(units, folder)
     pool_literals(units, folder, targets)
@@ -3226,9 +3421,14 @@ def joint_link(config, build, units, targets, scopes, prioritize=False):
             terrain = terrain_inputs(units, keys, imports, targets)
             proof = stream_calls(folder, units, keys + terrain, imports, targets, config['global_pointer'], cache)
             report[bank]['uncredited_streaming'] = dict(proof, terrain=[units[k].name for k in terrain])
+        elif bank == 'SUBWAY':
+            report[bank]['uncredited_level_load'] = subway_load(
+                folder, units, keys, imports, targets, config['global_pointer'], init, cache)
         elif bank == 'PARK':
             report[bank]['uncredited_footsteps'] = park_calls(folder, units, keys, imports, targets,
                                                               config['global_pointer'])
+    report['INIT']['uncredited_briefings'] = briefing_links(
+        folder, units, imports, targets, config['global_pointer'], report)
     matching.write_json(folder / 'report.json', report)
     if prioritize:
         from native_priorities import rank

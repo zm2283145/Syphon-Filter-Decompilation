@@ -1157,6 +1157,25 @@ and each of the three frame lists must reference both wrappers.
 `uncredited_footsteps` identifies the inputs without giving MAIN credit
 for a bank-specific dependency.
 
+The INIT compiler block at `0x801545F4` contains two 21-word tables.
+`LevelLoadData` and `ENTEROverlay` read overlay names at `0x801545F4`.
+`ENTEROverlay` reads the corresponding briefing pointers at `0x80154648`.
+Only the first table links inside INIT. For the second, each
+`<bank>-briefing.elf` checks the original pointer relocations against
+the selected mission's 28-byte records and their strings. Each pointer
+addresses the third word of its record. Level 0 and level 20 both use
+SUBWAY. The report lists all 21 checks under `uncredited_briefings`.
+
+`SUBWAY-init.elf` links Georgia Street's `LevelLoadData` and `SetupTerrain`
+with the real TCACHE, SUBWAY and INIT sections. `SysLoadOverlay` forms
+the copy limit by subtracting the TCACHE base plus `0x9000` from the
+INIT base. The offset must reach the linked SUBWAY header. The joint
+input retains the original paired relocations. The level read passes
+`0x800` bytes through `SysLoadData` into the buffer at `0x8012F148`.
+The terrain path at `0x80128DF8` requires 23 bytes for an eight-character
+level name. Both buffers are excluded from initialized data. The report
+lists the context-specific functions under `uncredited_level_load`.
+
 The INIT page loop uses two banks of 33 sixteen-byte records. The sector
 position starts at offset 4, with page indices at 9 and 10. The second
 bank's TRANSTUN filename requires 22 bytes including the terminator.
