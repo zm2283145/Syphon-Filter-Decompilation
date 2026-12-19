@@ -694,6 +694,30 @@ sets the flag cleared by the original particle initializer. The supporting
 overlay, particle contexts, access views, read-only sections and dispatch
 tables receive no additional credit.
 
+Round46 adds **eleven Italian functions and 1,972 verification bytes** from
+the same published US source. The [proofs](../regional/proofs/SCES_019.13_MAIN/round46-000.json)
+include paired focused links of the new functions alongside 39 retained
+routines.
+
+Physical INIT/ENTER calls identify the particle and NPC initializers. Their
+state accesses agree with the adjacent particle setter and a separate NPC
+class test. The halfword cleared by NPC initialization aliases the two bytes
+already accessed at offset 2 in the generator-count view. The physical
+MUSEUM2 guard callback independently identifies `NPCDropGun`.
+
+The original `SysInit` transfer to `GameSysTableHook` precedes ENTER by 16
+bytes in each executable. The hook stores the address of a 46-record level
+message table. Its handler slots distinguish the empty function at ID 3 and
+`GameSysEOL` at ID 33. The latter and `PlayerReinit` both call the retained
+`SavePlayerPreserve` through its US alias. The remaining two functions compute
+horizontal distance and rotation.
+
+The provisional Italian label at `0x80016B14` reused a US address. The
+retained `GameSysJoystick` call at offset 584 targets `SysStopMovie` there.
+That 528-byte span keeps its boundaries and zero credit under a neutral name.
+The 132-byte distance routine is at `0x8001738C`. All prior exact rows and
+the supported overlay coverage are preserved.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original

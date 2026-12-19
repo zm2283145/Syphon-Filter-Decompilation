@@ -22971,6 +22971,191 @@
     "manifest": "regional/proofs/SCES_019.13_MAIN/round45-000.json",
     "sha256": "e84e65b6537545c70f4445316b2178acb46ca748bac24253bf8dac46ba44218b"
    }
+  },
+  {
+   "name": "PlayerReinit",
+   "address": "0x800284d0",
+   "us_address": "0x80027C4C",
+   "size": 240,
+   "target_sha256": "d64fb50ad13909fb2e78144284b082169ed730779eab0597c0c6e5673accb712",
+   "source_path": "src/main/player.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gObjPlayer,gSysInfo,SfByte_80116AF0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round46-000.json",
+    "sha256": "22bc950bd1d4f37a2f52664dcde73d714a8d3e01aab76230868140142ddad896"
+   }
+  },
+  {
+   "name": "NPCDropGun",
+   "address": "0x80061c80",
+   "us_address": "0x80061328",
+   "size": 232,
+   "target_sha256": "c3968d676567dc027f6d40e6e94c912684fb998ffe304f84cffd2626409cd189",
+   "source_path": "src/main/npc.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo",
+    "--absolute-la"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round46-000.json",
+    "sha256": "6be1846ede49c15a34156dae31bef4bdc4e7a905c396591b2ab76df7f28b9c01"
+   }
+  },
+  {
+   "name": "NPCInit",
+   "address": "0x80056ee0",
+   "us_address": "0x80056588",
+   "size": 272,
+   "target_sha256": "95c0aaa734272412155445bf9b289f85c9ebe5bc7b57eda7f6eb7e34351af05d",
+   "source_path": "src/main/npc.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=npcList,SfBytes_8011678C,gNPCLevelAlertFlag,mLosOverride,SfNpcXATable"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round46-000.json",
+    "sha256": "7a14d7cd841a44cb63da4be01d73535f11537365bee77df56f2a2c82212a3455"
+   }
+  },
+  {
+   "name": "sub_80066A74",
+   "address": "0x800673cc",
+   "us_address": "0x80066A74",
+   "size": 148,
+   "target_sha256": "f38c73f10fa98db5a255baa5abe98e8dbf924840edf6bfb2706625c57a620d03",
+   "source_path": "src/main/npc.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round46-000.json",
+    "sha256": "75cdb8539c3c4205375a0e0b36ec0b9c4aa410cd69a2c9eeca2adb2bb9a39a0b"
+   }
+  },
+  {
+   "name": "ParticleInit",
+   "address": "0x8004c508",
+   "us_address": "0x8004BBB0",
+   "size": 608,
+   "target_sha256": "5fb90f15c650e64392ab3ccffdf9f8b453dd5590afa45e62019b1799b5875433",
+   "source_path": "src/main/particle.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round46-000.json",
+    "sha256": "9b3c7f7b9d5522890daebed1fa6ed9c2690c3a2ae106494c637476e9dc3b4aa5"
+   }
+  },
+  {
+   "name": "sub_8005653C",
+   "address": "0x80056e94",
+   "us_address": "0x8005653C",
+   "size": 12,
+   "target_sha256": "f3cf4be7892e3880b564138d5f7d9f76d2d09a20706c85ab09568fc3370bceb0",
+   "source_path": "src/main/particle.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round46-000.json",
+    "sha256": "4240767359416f2192e9c8ba7d6674da910434c86e05c3a02758db351794ecfc"
+   }
+  },
+  {
+   "name": "GameSysTableHook",
+   "address": "0x80017374",
+   "us_address": "0x80016AFC",
+   "size": 24,
+   "target_sha256": "d0d68e997dd7b1f30daba3f3ee6b4fee3b1ca081ca5adc93222e3752e3f05bd7",
+   "source_path": "src/main/game.c",
+   "compiler": "gcc-2.7.2-psx",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round46-000.json",
+    "sha256": "af12b276a31ba97de4f99377eef928e355f1cdde45ec00cce77173c67d076789"
+   }
+  },
+  {
+   "name": "GameFuzzyXZDistancePoint2Point",
+   "address": "0x8001738c",
+   "us_address": "0x80016B14",
+   "size": 132,
+   "target_sha256": "8ca89d238f76dd826888909b52c573e26257c6cf958570912d90a5e94b29c4a4",
+   "source_path": "src/main/game.c",
+   "compiler": "gcc-2.7.2-psx",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round46-000.json",
+    "sha256": "be82321742c0889a164ae5ca8d58961e2466613ff71afd3ed0124d2d0b90004b"
+   }
+  },
+  {
+   "name": "GameSysEOL",
+   "address": "0x80017474",
+   "us_address": "0x80016BFC",
+   "size": 232,
+   "target_sha256": "c0be3c8e2e0f9726fa105cdd41511cda6c433adb16e55ab20001921ee791122f",
+   "source_path": "src/main/game.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gObjPlayer,SfWord_801169CC,SfWord_80116A0C"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round46-000.json",
+    "sha256": "4b3e6d2a0d9ad6bea6455d8809607bde2d45d6b9e934a4f733a6df371a066255"
+   }
+  },
+  {
+   "name": "sub_80016CE4",
+   "address": "0x8001755c",
+   "us_address": "0x80016CE4",
+   "size": 8,
+   "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+   "source_path": "src/main/game.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round46-000.json",
+    "sha256": "a69f7029c5c58b9eecca395fc7d9bbf27d615d6034e860e0bfd84b2394d73889"
+   }
+  },
+  {
+   "name": "GameSysGetYRotationFromZ",
+   "address": "0x80017564",
+   "us_address": "0x80016CEC",
+   "size": 64,
+   "target_sha256": "b563613ad26bdf49b940cb272f91899ae3337bd8f69eebae0048c786ce2d1b6f",
+   "source_path": "src/main/game.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round46-000.json",
+    "sha256": "bfd26f7e4256bd11d6f077e3f1678cad0d88329361515a344f9b8ec6b9425d92"
+   }
   }
  ],
  "external_functions": [
@@ -24792,6 +24977,11 @@
   {
    "name": "sub_8002DE00",
    "address": "0x8002E684"
+  },
+  {
+   "name": "sub_80092590",
+   "address": "0x80092bc4",
+   "identity_evidence": "Existing US SavePlayerPreserve alias. Both the PlayerReinit and GameSysEOL calls resolve to the already verified Italian SavePlayerPreserve entry. No new external provider."
   }
  ],
  "global_symbols": [
@@ -30379,10 +30569,52 @@
    "size": 4,
    "access_width": 4,
    "identity_evidence": "Read at +32 to derive velocity. The original ParticleUpdate passes its address at +1072/+1076 to CameraGetDisplay and reloads it at +1168 for EGSDisplaySetupTransformWorldToScreen. Retained shell and pool views bracket the word. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfByte_801167C0",
+   "address": "0x801173b0",
+   "size": 1,
+   "access_width": 1,
+   "identity_evidence": "NPCInit clears this byte at +136. The independent class test in sub_80066A74 reads and sets it at +100 and +136. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfHalf_801169BA",
+   "address": "0x80117592",
+   "size": 2,
+   "access_width": 2,
+   "identity_evidence": "Same exact two bytes as the retained sf_npc_initialized_view +2 reads and writes in NPCInitTerrainGenerator. NPCInit clears this halfword at +144. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfWord_80116794",
+   "address": "0x80117384",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "NPCInit clears the word at +148 between the six-byte slot flags and pathInfo. Those two references have independently retained accesses. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfParticleSourceFile",
+   "address": "0x80011f58",
+   "size": 13,
+   "access_width": 1,
+   "identity_evidence": "The two ParticleInit assertion paths pass the same unique terminated particle source filename. The view includes its NUL. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfWord_80116B80",
+   "address": "0x80117758",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "ParticleInit clears this word at +452. TargetViewConeCheck and LOSVerifyHits independently locate the adjacent flag and counter. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfByte_80116ACE",
+   "address": "0x801176a6",
+   "size": 1,
+   "access_width": 1,
+   "identity_evidence": "ParticleInit clears the byte at +456. The setter immediately before NPCInitData stores its second argument to it. This byte lies between two independently bound fields. Minimum view only. No allocation or Data credit."
   }
  ],
- "verified_functions": 1550,
- "verified_bytes": 532476,
+ "verified_functions": 1561,
+ "verified_bytes": 534448,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -30990,6 +31222,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round45-000.json",
      "sha256": "8f624fd8230fbdb1294eff8e6cccccc7e0bbc98417e9c4a50a44a354a5c91d5c"
+    }
+   ]
+  },
+  {
+   "round": "round46",
+   "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+   "functions": 11,
+   "regional_verification_bytes": 1972,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round46-000.json",
+     "sha256": "19be3831996b2e4d99229ea91def8c4481d5e0208cc6dd60bec08ccf445dc0dc"
     }
    ]
   }
