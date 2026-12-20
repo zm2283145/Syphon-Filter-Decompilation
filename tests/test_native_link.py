@@ -3472,6 +3472,60 @@ def test_mission_entry_requires_all_direct_calls_and_an_uninterrupted_prefix(tmp
 
 
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+@pytest.mark.parametrize('name, result', [
+    ('AUTOPICKUPObjDispatch', 4), ('CAMERAObjDispatch', 4), ('SWITCHObjDispatch', [3, 3, 3]),
+    ('sub_8008DE28', [4, 3]), ('sub_80091D08', [4, 3]), ('sub_80090D88', [4, 4]),
+    ('PickupObjectTake', 5), ('PickupResumeUseMessages', 5), ('PickupSuspendUseMessages', 5), ('KeyDroppedByNPC', 5),
+])
+def test_object_calls_need_exact_priorities_and_every_entry_path(tmp_path, name, result):
+    key = 'MAIN', name
+    assert key not in joint.QUEUE_SITES and key not in joint.QUEUE_GROUPS
+    post = unit('sub_80015364', 0x80015364)
+    client = unit(name, 0x80020000, SysPostMessage=post.start)
+    client.row['size'] = 0x900
+    code, rows, sensitive = bytearray(client.size), [], []
+    for off, words in joint.OBJECT_SITES[key]:
+        start = off + 8 - 4 * len(words)
+        struct.pack_into(f'<{len(words)}I', code, start, *words)
+        sensitive.extend((start, off + 4))
+        rows.append(f'.reloc {name}+{off},R_MIPS_26,SysPostMessage')
+    if key in joint.QUEUE_JOIN:
+        jump, dest, priority = joint.QUEUE_JOIN[key]
+        struct.pack_into('<II', code, jump, 0x08000000 | (dest >> 2), 0x24050000 | priority)
+        rows.append(f'.reloc {name}+{jump},R_MIPS_26,.text')
+        sensitive.extend((jump, jump + 4))
+    if key in joint.LEVEL_SWITCHES or key in joint.QUEUE_SWITCHES:
+        count = 44 if name == 'sub_8008DE28' else 41
+        if key in joint.LEVEL_SWITCHES:
+            base, _, load, default, cases = joint.LEVEL_SWITCHES[key]
+            struct.pack_into('<II', code, base - 8, 0x2484fffe, 0x00431021)
+            prefix = (0x2c830029, load, 0x10600000 | ((default - base - 12) >> 2), 0x00041080)
+        else:
+            base, _, branch, default, cases = joint.QUEUE_SWITCHES[key]
+            prefix = (0x2443fffe, 0x2c620000 | count, branch, 0x00031080)
+        client.table = dict(size=count * 4)
+        struct.pack_into('<10I', code, base, *prefix, 0x3c010000, 0x00220821, 0x8c220000, 0, 0x00400008, 0)
+        rows.extend([f'.reloc {name}+{base + 16},R_MIPS_HI16,.rodata',
+                     f'.reloc {name}+{base + 24},R_MIPS_LO16,.rodata', '.section .rodata',
+                     *(f'.word .text+{cases.get(i, default)}' for i in range(count)), '.text'])
+        sensitive.extend((base + 4, base + 32))
+
+    def check():
+        native_sdk.assemble_text(tmp_path, 0, client, code, rows)
+        return joint.queue_site(client, post, {('SysPostMessage', 4, 0)}, object_calls=True)
+
+    assert check() == ('SysPostMessage', result)
+    for off in sensitive:
+        code[off] ^= 1
+        with pytest.raises(ValueError):
+            check()
+        code[off] ^= 1
+    struct.pack_into('<I', code, 0, 0x10000000 | (start >> 2))
+    with pytest.raises(ValueError, match='bypasses message priority'):
+        check()
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
 def test_player_message_two_needs_both_views_of_the_switch_and_original_calls(tmp_path, monkeypatch):
     player = unit('PLAYERObjDispatch', 0x8002337c)
     player.path = tmp_path / 'player.o'

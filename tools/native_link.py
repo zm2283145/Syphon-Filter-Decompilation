@@ -4694,12 +4694,51 @@ QUEUE_GROUPS = {
 }
 
 # These jumps enter a shared stack setup with a1 set in the delay slot.
-QUEUE_JOIN = {('MAIN', 'UseObject'): (0xb8, 0xdc, 3),
+QUEUE_JOIN = {('MAIN', 'sub_8008DE28'): (0x18c, 0x258, 4),
+              ('MAIN', 'sub_80091D08'): (0x228, 0x264, 4),
+              ('MAIN', 'UseObject'): (0xb8, 0xdc, 3),
               ('MAIN', 'NPCUpdateUseMsgRange'): (0x18c, 0x1d0, 3)}
 
 
 # Start, index adjustment, bounds branch, default case and nondefault slots.
+# These additional sites need the complete object dispatcher. Keep them
+# out of the queue-only candidate set even for calls with priorities 3/4.
+OBJECT_CLASSES = (
+    ('D_8008D990', 'AUTOPICKUPObjDispatch', (99,)),
+    ('sub_8002134C', 'CAMERAObjDispatch', (8, 9)),
+    ('sub_800912A4', 'SWITCHObjDispatch', (27, 28, 29, 36, 58, 65, 106, 121, 122, 123, 124)),
+    ('sub_8008DE28', 'sub_8008DE28', (4, 5)),
+    ('sub_80091D08', 'sub_80091D08', (46, 89)),
+    ('sub_80090D88', 'sub_80090D88', (79, 80)),
+)
+
+
+OBJECT_SITES = {
+    ('MAIN', 'AUTOPICKUPObjDispatch'): ((0x444, QUEUE_SELF),),
+    ('MAIN', 'CAMERAObjDispatch'): ((0x634, QUEUE_SELF),),
+    ('MAIN', 'SWITCHObjDispatch'): ((0x180, queued_post(3)), (0x1e8, queued_post(3)),
+                                    (0x340, queued_post(3, 0x86260002, 0x02003821))),
+    ('MAIN', 'sub_8008DE28'): ((0x264, queued_post(3)),),
+    ('MAIN', 'sub_80091D08'): ((0x270, queued_post(3)),),
+    ('MAIN', 'sub_80090D88'): ((0x2ec, queued_post(4)), (0x348, queued_post(4))),
+    ('MAIN', 'PickupObjectTake'): ((0x4fc, queued_post(5, 0x3c010000, 0x00340821, 0x84260000, 0x02003821)),),
+    ('MAIN', 'PickupResumeUseMessages'): ((0x48, queued_post(5, 0x00c03821)),),
+    ('MAIN', 'PickupSuspendUseMessages'): ((0x5c, (0x24050005, 0xa6420000, 0x86260000, 0x26310006,
+                                                   *QUEUE_SELF[1:])),),
+    ('MAIN', 'KeyDroppedByNPC'): ((0x1e0, (0x24050005, *QUEUE_SELF[1:])),),
+}
+
+
 QUEUE_SWITCHES = {
+    ('MAIN', 'SWITCHObjDispatch'): (0xa4, 0x2443fffe, 0x104001de, 0x828,
+                                    {0: 0x818, 3: 0x100, 4: 0xcc, 8: 0x110, 11: 0x220, 16: 0x134,
+                                     17: 0x19c, 18: 0x3a0, 19: 0x204, 25: 0x204, 37: 0x3a0, 39: 0x6c0, 40: 0x6e4}),
+    ('MAIN', 'sub_8008DE28'): (0x98, 0x2443fffe, 0x104000d2, 0x3ec,
+                              {0: 0x3e4, 3: 0x114, 4: 0xc0, 11: 0x1d4, 16: 0x14c, 17: 0x194, 18: 0x2a0,
+                               19: 0x2bc, 25: 0x2a0, 37: 0x2bc, 39: 0x1b0, 40: 0x1c0, 43: 0x3a8}),
+    ('MAIN', 'sub_80091D08'): (0xa0, 0x2443fffe, 0x1040013a, 0x594,
+                              {0: 0x588, 3: 0x160, 4: 0xc8, 11: 0x280, 16: 0x1e0, 17: 0x230,
+                               18: 0x2c4, 34: 0x350, 37: 0x350, 39: 0x4e0, 40: 0x510}),
     ('MAIN', 'initPointAction'): (0x1f0, 0x2483ffff, 0x104000ff, None,
                                   dict(enumerate((0x218, 0x2fc, 0x39c, 0x53c, 0x5e8, 0x5f8, 0x338)))),
     ('MAIN', 'EFFECTS2ObjDispatch'): (0x94, 0x2443fffe, 0x1040005c, 0x210,
@@ -4711,6 +4750,11 @@ QUEUE_SWITCHES = {
 
 # Bounds check, row load, default case and local case offsets in the active bank.
 LEVEL_SWITCHES = {
+    ('MAIN', 'AUTOPICKUPObjDispatch'): (0x40, 41, 0x8c500034, 0x470,
+                                       {0: 0x468, 3: 0x454, 4: 0x404, 8: 0x68, 39: 0x188, 40: 0x2c4}),
+    ('MAIN', 'sub_80090D88'): (0x40, 41, 0x8c510034, 0x480,
+                              {0: 0x478, 3: 0xf8, 4: 0x68, 16: 0x170, 17: 0x308, 20: 0x358, 21: 0x358,
+                               37: 0x358, 39: 0x3bc, 40: 0x3cc}),
     ('WHOUSE', 'WhousePlatformObjDispatch'): (0x3c, 25, 0x8c500034, 0x61c,
                                              {0: 0x554, 3: 0x544, 4: 0x4f4, 8: 0x64, 24: 0x41c}),
     ('MUSEUM2', 'TGTMUSEUM2ObjDispatch'): (0x38, 41, 0x8c500034, 0x218,
@@ -4736,7 +4780,7 @@ def queue_switch(caller, elf, code, rel, guarded):
         guarded.append((start - 8, start + 40))
     else:
         start, adjust, branch, default, cases = QUEUE_SWITCHES[key]
-        count = 7 if default is None else 41
+        count = 7 if default is None else 44 if key == ('MAIN', 'sub_8008DE28') else 41
         prefix = (adjust, 0x2c620000 | count, branch, 0x00031080)
     slots = [cases.get(i, default) for i in range(count)]
     sections = elf['sections']
@@ -4763,10 +4807,13 @@ def queue_switch(caller, elf, code, rel, guarded):
     return start + 32
 
 
-def queue_site(caller, post, refs):
+def queue_site(caller, post, refs, *, object_calls=False):
     """Check every call to the partial entry, including alternate paths into its setup."""
     key = caller.bank, caller.name
-    sites = QUEUE_GROUPS[key] if key in QUEUE_GROUPS else (QUEUE_SITES[key],)
+    if object_calls:
+        sites = OBJECT_SITES[key]
+    else:
+        sites = QUEUE_GROUPS[key] if key in QUEUE_GROUPS else (QUEUE_SITES[key],)
     elf = read_elf(caller.path)
     code, = (s['data'] for s in elf['sections'] if s['name'] == '.text')
     rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
@@ -4788,7 +4835,7 @@ def queue_site(caller, post, refs):
             priority = pattern[1] & 0xffff
         else:
             priority, = (w & 0xffff for w in pattern if w >> 16 == 0x2405)
-        if not terrain and not 1 <= priority <= 4:
+        if not terrain and not 1 <= priority <= (5 if object_calls else 4):
             raise ValueError('Unexpected queued priority: ' + caller.name)
         begin = site + 8 - 4 * len(pattern)
         if struct.unpack_from(f'<{len(pattern)}I', code, begin) != pattern:
@@ -6146,8 +6193,10 @@ def object_post_path(models, post, targets):
 
 def object_link(folder, units, imports, targets, gp, report, first, direct):
     """Separate the class-zero message-2 proof from unrestricted dispatch."""
-    keys = {int(row['object'].split('.')[0]) for bank in ('MAIN', 'INIT')
-            for kind in ('providers', 'storage') for row in report[bank][kind]}
+    keys = {int(row['object'].split('.')[0]) for kind in ('providers', 'storage') for row in report['INIT'][kind]}
+    # Main code can close over other post callers. Only the two original
+    # data objects with partial views are replaced in this image.
+    keys.update(k for k in imports if units[k].bank == 'MAIN' and units[k].name not in ('D_801028A4', 'D_80010B58'))
     names = {(u.bank, u.name): k for k, u in enumerate(units)}
     post = names['MAIN', 'sub_80015364']
     models = names['INIT', 'LevelFindModels']
@@ -6156,8 +6205,18 @@ def object_link(folder, units, imports, targets, gp, report, first, direct):
     switch = units[names['MAIN', 'D_80010B58']]
     enter = units[names['INIT', 'ENTEROverlay']]
     object_post_path(units[models], units[post], targets)
-    classes = DISPATCH_CLASSES + QUEUED_CLASSES
-    keys.update(names['MAIN', name] for _, name, _ in classes)
+    classes = DISPATCH_CLASSES + QUEUED_CLASSES + OBJECT_CLASSES
+    priorities = {}
+    for caller in OBJECT_SITES:
+        k = names[caller]
+        symbol, priorities[k] = queue_site(units[k], units[post], imports[k], object_calls=True)
+        if {r for r in imports[k] if units[post].start <= (units[k].bindings.get(r[0]) or 0)
+                < units[post].start + units[post].size} != {(symbol, 4, 0)}:
+            raise ValueError('Unexpected object message reference')
+    multi = names['MAIN', 'ObjectRefMultiSYSPOSTMSG0']
+    forwards = {names['MAIN', 'SWITCHObjDispatch']: 0x60c, names['MAIN', 'sub_8008DE28']: 0x358}
+    for k, offset in forwards.items():
+        multi_post_edge(units[k], offset, units[multi], 0x24060003, imports[k])
     pool = {k: units[k] for k in keys | {models, post}}
     local, expected = imports.copy(), targets.copy()
     pool[first], pool[first + 1] = player_message(folder, first, player, switch, local, expected)
@@ -6182,15 +6241,17 @@ def object_link(folder, units, imports, targets, gp, report, first, direct):
     def users(provider):
         return {k for k in linked if provider in edges[k]}
 
-    queued = {names['MAIN', name] for _, name, _ in QUEUED_CLASSES}
+    callers = users(post) - {models, first + 2}
     if (missing or set(linked) != needed or not {post, models} <= edges[first + 2] or post not in edges[models]
-            or users(post) != queued | {models, first + 2} or any(direct.get(k) != 4 for k in queued)
+            or not priorities.keys() <= callers <= direct.keys() | priorities.keys()
+            or multi not in callers or direct.get(multi) != 3 or users(multi) != forwards.keys()
             or users(first + 3) != {post} or edges[first + 3] != {first} or users(first) != {first + 1, first + 3}
             or users(first + 1) != {first} or edges[first + 1] != {first}
             or not {names['INIT', 'PlayerInit'], names['MAIN', 'TargetInitGobj']} <= edges[first]):
         raise ValueError('Invalid object dispatch providers')
     return dict(image=image + '.elf', setup_size=pool[first + 2].size, class_id=0, message=2, priority=5,
-                player_entry_size=pool[first].size, complete_handlers=slots[1:])
+                player_entry_size=pool[first].size, complete_handlers=slots[1:],
+                calls={pool[k].name: priorities.get(k, direct.get(k)) for k in sorted(callers)})
 
 
 def queue_links(folder, units, imports, targets, gp, report):
@@ -6225,14 +6286,14 @@ def queue_links(folder, units, imports, targets, gp, report):
     title_key = play_key + 4
     report['INIT']['uncredited_missions'] = mission_links(folder, units, resident, candidates, local, expected, gp,
                                                           first, direct, report, title_key + 1)
-    report['INIT']['uncredited_object_post'] = object_link(folder, units, imports, targets, gp, report,
-                                                            title_key + 44, direct)
     interface = resident.copy()
     multi, = (k for k in imports if units[k].bank == 'MAIN' and units[k].name == 'ObjectRefMultiSYSPOSTMSG0')
     helper = units[multi]
     multi_post_priority(helper, targets['MAIN', helper.name])
     multi_post_edge(helper, 0xd4, post, 0xafa0001c, imports[multi])
     direct[multi] = 3
+    report['INIT']['uncredited_object_post'] = object_link(folder, units, imports, targets, gp, report,
+                                                            title_key + 44, direct)
     for bank in report:
         pool = resident if bank == 'MAIN' else {**resident, **candidates[bank]}
         if bank == 'INIT':

@@ -1049,7 +1049,9 @@ INIT's `LevelCreateGOBJ`. The checks require the 25-way WHOUSE switch,
 the four 41-way switches and the five priority-four self posts in the
 three queued handlers. A function in a different bank at the same address
 cannot supply the class. Each bank reports its own `uncredited_dispatch`.
-The three sets of dispatch probes cover 21 of the 128 class words.
+These three sets of dispatch probes cover 21 of the 128 class words.
+Together with the additional handlers in `OBJECT-post.elf`, 41 class
+slots resolve to complete handlers.
 
 `CASAnimInit` forms 30 distinct callback-list addresses with paired HI16
 and LO16 references. Each list contains frame and callback pairs, ending
@@ -1339,8 +1341,14 @@ and the data view at `0x80010B58` must relocate message 2 to entry
 offset `0x8C`. That path links `PlayerInit` and both argument choices
 for `TargetInitGobj`. It stops before the player-offset branch.
 The `INIT.uncredited_object_post` row separates this partial class from
-16 already checked class slots with complete handlers. Other player
-messages, recipient 666 and unresolved classes remain outside the proof.
+36 slots with complete handlers. The latter include 20 new entries
+for automatic pickup, camera, switches, and three other handlers. The
+four pickup-related immediate posts require the full dispatcher. The
+priority checks include alternate entries via jump delay slots in
+`sub_8008DE28` and `sub_80091D08`. The two callers that forward priority
+three through `ObjectRefMultiSYSPOSTMSG0` must supply it in the call
+delay slot. Other player messages, recipient 666 and unresolved classes
+remain outside the proof.
 
 The report lists the functions, direct callers and priorities in
 `uncredited_queue`. A single priority remains an integer. Multiple
