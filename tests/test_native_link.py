@@ -3004,6 +3004,97 @@ def test_use_object_requires_priority_three_on_both_arms(tmp_path):
         check()
 
 
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+@pytest.mark.parametrize('name,start,size', [('SysExecute', 0x8001509c, 56), ('InterfaceUpdate', 0x8003fb30, 108)])
+def test_frame_ranges_require_every_call_branch_and_original_relocation(tmp_path, name, start, size):
+    base, off, label, words, refs = joint.FRAME_STEPS[name]
+    caller = unit(name, base, **{sym: 0x80020000 for kind, sym in refs.values()})
+    caller.row['size'] = off + size + 4
+    code = bytearray(off) + bytearray(struct.pack(f'<{len(words)}I', *words)) + bytearray(4)
+    kinds = {4: 'R_MIPS_26', 5: 'R_MIPS_HI16', 6: 'R_MIPS_LO16', 7: 'R_MIPS_GPREL16'}
+    relocs = [f'.reloc {name}+{pos},{kinds[kind]},{sym}' for pos, (kind, sym) in refs.items()]
+    targets, imports = {('MAIN', name): bytes(code)}, {}
+
+    def check(rows):
+        native_sdk.assemble_text(tmp_path, 0, caller, code, rows)
+        return joint.frame_step(tmp_path, 1, caller, imports, targets)
+
+    part = check(relocs)
+    assert (part.start, part.size) == (start, size)
+    assert targets['MAIN', label] == code[off:off + size]
+    assert len(imports[1]) == (4 if name == 'SysExecute' else 8)
+    with pytest.raises(ValueError, match='Incomplete frame relocations'):
+        check(relocs[:-1])
+    with pytest.raises(ValueError, match='Unexpected frame relocation'):
+        check([*relocs[:-1], relocs[-1].replace('R_MIPS_26', 'R_MIPS_32')])
+    code[0x64 if name == 'InterfaceUpdate' else 0xd8] ^= 4
+    with pytest.raises(ValueError, match='Unexpected frame instructions'):
+        check(relocs)
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_cas_posts_need_the_full_object_dispatcher_and_preserve_both_priorities(tmp_path):
+    post = unit('sub_80015364', 0x80015364)
+    for name, expected in (('SfCASApply_800297A8', 5), ('SfCASNotify_80029924', [2, 5])):
+        caller = unit(name, 0x80020000, SysPostMessage=post.start)
+        caller.row['size'] = 0x3a0
+        code = bytearray(caller.size)
+        relocs = []
+        sites = joint.OBJECT_SITES['MAIN', name]
+        for site, pattern in sites:
+            struct.pack_into(f'<{len(pattern)}I', code, site + 8 - 4 * len(pattern), *pattern)
+            relocs.append(f'.reloc {name}+{site},R_MIPS_26,SysPostMessage')
+
+        def check():
+            native_sdk.assemble_text(tmp_path, 0, caller, code, relocs)
+            return joint.queue_site(caller, post, {('SysPostMessage', 4, 0)}, object_calls=True)
+
+        assert check() == ('SysPostMessage', expected)
+        for site, pattern in sites:
+            code[site + 4] ^= 4
+            with pytest.raises(ValueError, match='Unexpected queued post'):
+                check()
+            code[site + 4] ^= 4
+            pos = site + 8 - 4 * len(pattern)
+            struct.pack_into('<I', code, 0, 0x10000000 | (pos // 4))
+            with pytest.raises(ValueError, match='bypasses message priority'):
+                check()
+            struct.pack_into('<I', code, 0, 0)
+
+
+def test_level_objectives_require_the_checkpoint_chain_and_no_unreviewed_posts(tmp_path, monkeypatch):
+    units = [unit('post', 0x80015364), unit('complete', 0x80021000), unit('create', 0x80022000),
+             unit('script', 0x80146900)]
+    units[3].bank = 'SUBWAY'
+    edges = {0: set(), 1: {2}, 2: {0}, 3: {1}}
+
+    def select(pool, imports, trace):
+        trace['edges'] = edges
+        return set(pool), {}, {}
+
+    def link(folder, image, pool, imports, targets, gp, trace):
+        trace['edges'] = edges
+        return set(pool), {}
+
+    monkeypatch.setattr(joint, 'OBJECTIVE_SCRIPTS', {'SUBWAY': ('script',)})
+    monkeypatch.setattr(joint, 'select_providers', select)
+    monkeypatch.setattr(joint, 'link', link)
+    report = {'SUBWAY': {}}
+
+    def check():
+        joint.objective_links(tmp_path, units, {3: set()}, {}, 0, report, dict(enumerate(units[:3])),
+                              0, 1, 2, {2})
+
+    check()
+    assert report['SUBWAY']['uncredited_objectives']['image'] == 'SUBWAY-objectives.elf'
+    edges[3].add(0)
+    with pytest.raises(ValueError, match='Unexpected objective dependencies'):
+        check()
+    edges[3] = {2}
+    with pytest.raises(ValueError, match='Incomplete objective providers'):
+        check()
+
+
 def test_sniper_window_outputs_follow_both_pointers_through_the_direction_query():
     targets = {}
 

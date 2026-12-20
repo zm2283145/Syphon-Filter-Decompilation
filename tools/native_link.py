@@ -4900,6 +4900,11 @@ def door_switches(caller, elf, code, rel, guarded):
 
 
 OBJECT_SITES = {
+    ('MAIN', 'SfCASApply_800297A8'): (
+        (0x10c, (0x86a60002, 0x24050005, *QUEUE_SELF[1:])),),
+    ('MAIN', 'SfCASNotify_80029924'): (
+        (0x25c, (0x86e60002, 0x24050002, *QUEUE_SELF[1:])),
+        (0x30c, (0x24050005, 0x86e60002, *QUEUE_SELF[1:]))),
     ('MAIN', 'iSaveCreateContinue'): ((0x388, (
         0x24050005, 0x3406fffe, 0x02203821, 0x26420004, 0xafa20010, 0x26420002,
         0xafa20014, 0xafa00018, 0x0c000000, 0xafa0001c)),),
@@ -5373,6 +5378,10 @@ def interface_calls(folder, pool, imports, targets, gp, first, direct):
 
 
 STATE_PATHS = {
+    'SysUnhalt': ('UnpauseTerrainStream', 'SysStatePop'),
+    'NPCCopKilledWashington': ('LevelMissionFailed', 'NPCHazmatStopAndDestroy'),
+    'LevelFailIfNotEnding': ('LevelShowFailureAndRestart',),
+    'LevelShowFailureAndRestart': ('LevelMissionCtrMsg', 'LevelRestartTimerCallback', 'LevelRequestRestart'),
     'SysStatePush': ('SfSysStateApply',),
     'SysStatePop': ('SfSysStateApply',),
     'SysSetState': ('SfSysStateApply',),
@@ -5593,6 +5602,9 @@ def title_card_calls(folder, interface, candidates, imports, targets, gp, first,
 
 
 MOVIE_STATE_PATHS = {
+    'PlayerChangeSniperWpnCAS': ('SniperSetMode',),
+    'DamageDeathCAS': ('SniperSetMode', 'EGSAnimShowDetailDef'),
+    'SniperToggleMode': ('SniperSetMode',),
     'GameSysJoystick': ('EGSDeviceControllerRead', 'JoystickUpdateController', 'JoystickUpdateWeaponSelect',
                         'SysStopMovie', 'PlayerConfirmOrders', 'iJoystickFadeCB', '__sf_post_entry'),
     'iJoystickFadeCB': ('SysHalt', 'SysStatePop'),
@@ -5686,7 +5698,8 @@ def movie_state_calls(folder, loop, interface, candidates, imports, targets, gp,
                               (0x6a4, 'JoystickUpdateWeaponSelect', 0x2604fffc)):
         overlay_call_bytes(joystick, site, name, delay, pool[keys[name]])
     roots = [row, k, keys['ClearHeapBelow'], keys['EGSDisplayDraw'], keys['LevelPlaySOLMovie'], keys['LevelEOLFadeDone'],
-             keys['ObjectDoMovieEx'], *(title[name] for name in MOVIE_TITLE_PATHS)]
+             keys['ObjectDoMovieEx'], keys['PlayerChangeSniperWpnCAS'], keys['DamageDeathCAS'],
+             keys['SniperToggleMode'], *(title[name] for name in MOVIE_TITLE_PATHS)]
     linked, edges = queued_graph(folder, image, pool, local, expected, gp, first, direct, roots,
                                  cache_bounds=bounds, packet_end=last)
     for name, deps in (MOVIE_STATE_PATHS | MOVIE_TITLE_PATHS).items():
@@ -6387,6 +6400,97 @@ def object_post_path(models, post, targets):
                         0xafb60028, 0xafb7002c, 0x10600033, 0xafbe0030, 0x0060f809, 0x27a40018)
 
 
+OBJECTIVE_SCRIPTS = {
+    'SUBWAY': ('SubwayCompleteObjective', 'SubwaySwitchObjectiveResult'),
+    'SUBWAY2': ('Subway2CompleteObjective',),
+    'BASEEXT': ('BaseextUseLevSpecObj', 'BaseextUseLight', 'BaseextCompleteObjective1'),
+    'LEVSPEC': ('LevspecObjectHit', 'LevspecUpdateObjective'),
+    'MUSEUM': ('MuseumUseLevSpecObj',),
+    'PARK': ('ParkCompleteObjective1', 'ParkBombDefused', 'ParkMeixingContact'),
+    'WHOUSE': ('WhouseCrateDestroyed',),
+}
+
+
+def objective_links(folder, units, imports, targets, gp, report, providers, post, complete, create, callers):
+    """Use one active level at a time with the already checked MAIN and INIT checkpoint dependencies."""
+    for bank, scripts in OBJECTIVE_SCRIPTS.items():
+        image = bank + '-objectives'
+        pool = {**providers, **{k: u for k, u in enumerate(units) if u.bank == bank and k in imports}}
+        roots = {u.name: k for k, u in pool.items() if u.bank == bank and u.code and u.name in scripts}
+        trace = {}
+        closed, _, _ = select_providers(pool, imports, trace)
+        needed, todo = set(), list(roots.values())
+        while todo:
+            k = todo.pop()
+            if k not in needed:
+                needed.add(k)
+                todo.extend(trace['edges'][k])
+        if (set(roots) != set(scripts) or not needed <= set(closed)
+                or not {post, complete, create} <= needed):
+            raise ValueError('Incomplete objective providers: ' + bank)
+        final = {}
+        linked, missing = link(folder, image, {k: pool[k] for k in sorted(needed)}, imports, targets, gp, trace=final)
+        edges = final['edges']
+        if (missing or set(linked) != needed or create not in edges[complete]
+                or any(complete not in edges[k] for k in roots.values())
+                or any(post in edges[k] for k in needed if k not in callers)
+                or any(pool[k].bank == bank and not 0x8013d630 <= pool[k].start < pool[k].start + pool[k].size <= 0x8014c0a8
+                       for k in needed)):
+            raise ValueError('Unexpected objective dependencies: ' + bank)
+        report[bank]['uncredited_objectives'] = dict(image=image + '.elf', functions=list(scripts))
+
+
+FRAME_STEPS = {
+    'SysExecute': (0x80014ff8, 0xa4, '__sf_execute_cas', (
+        0x3c011f80, 0xac3d0000, 0x3c1d1f80, 0x37bd03e0, 0x0c000000, 0, 0x3c1d1f80,
+        0x8fbd0000, 0x0c000000, 0, 0x0c000000, 0, 0x0c000000, 0), {
+            0xb4: (4, 'GameSysProcessMoveRequests'), 0xc4: (4, 'GameSysClearMoveRequests'),
+            0xcc: (4, 'FriendlyRevertPlayerAndCameraFaceListsAfterUse'), 0xd4: (4, 'CASProcess')}),
+    'InterfaceUpdate': (0x8003fb0c, 0x24, '__sf_interface_weapons', (
+        0x0c000000, 0, 0x8f830000, 0x24020001, 0x14620009, 0, 0x3c011f80, 0xac3d0000,
+        0x3c1d1f80, 0x37bd03e0, 0x0c000000, 0, 0x3c1d1f80, 0x8fbd0000, 0x93820000,
+        0, 0x10400008, 0, 0x3c020000, 0x8c420000, 0, 0x10400003, 0, 0x0c000000,
+        0, 0x0c000000, 0), {
+            0x24: (4, 'SniperUpdate'), 0x2c: (7, 'SfInterfaceMode'), 0x4c: (4, 'InterfaceUpdateTargetCursor'),
+            0x5c: (7, 'sf_lower_radar_enabled_byte'), 0x6c: (5, 'SfRadarFramePolys'),
+            0x70: (6, 'SfRadarFramePolys'), 0x80: (4, 'InterfaceRadarUpdate'), 0x88: (4, 'WeaponUpdate')}),
+}
+
+
+def frame_step(folder, key, caller, imports, targets):
+    """Link the complete instruction range and every original relocation, including the HUD branches."""
+    start, begin, label, words, refs = FRAME_STEPS[caller.name]
+    size = 4 * len(words)
+    end = begin + size
+    elf = read_elf(caller.path)
+    text, = (s['data'] for s in elf['sections'] if s['name'] == '.text')
+    rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
+    if (caller.bank != 'MAIN' or caller.start != start or end > caller.size
+            or text[begin:end] != struct.pack(f'<{len(words)}I', *words)):
+        raise ValueError('Unexpected frame instructions: ' + caller.name)
+    relocations, bindings, remaining = [], {}, refs.copy()
+    for off, info in struct.iter_unpack('<II', rel):
+        if not begin <= off < end:
+            continue
+        symbol = elf['symbols'][info >> 8]
+        name, kind = symbol['name'], info & 255
+        if (symbol['section'] or symbol['value'] or name not in caller.bindings
+                or remaining.pop(off, None) != (kind, name)):
+            raise ValueError('Unexpected frame relocation: ' + caller.name)
+        bindings[name] = caller.bindings[name]
+        relocation = {4: 'R_MIPS_26', 5: 'R_MIPS_HI16', 6: 'R_MIPS_LO16', 7: 'R_MIPS_GPREL16'}[kind]
+        relocations.append(f'.reloc {label}+{off - begin},{relocation},{name}')
+    if remaining:
+        raise ValueError('Incomplete frame relocations: ' + caller.name)
+    part = Unit('MAIN', dict(name=label, address=start + begin, size=size), None, True, bindings)
+    assemble_text(folder, key, part, text[begin:end], relocations)
+    imports[key] = inspect(part, part.path)
+    if imports[key] != {(name, kind, 0) for kind, name in refs.values()}:
+        raise ValueError('Lost frame relocations: ' + caller.name)
+    targets['MAIN', label] = targets['MAIN', caller.name][begin:end]
+    return part
+
+
 def object_link(folder, units, imports, targets, gp, report, first, direct, *, door_banks=None):
     """Separate the class-zero message-2 proof from unrestricted dispatch."""
     keys = {int(row['object'].split('.')[0]) for kind in ('providers', 'storage') for row in report['INIT'][kind]}
@@ -6439,11 +6543,18 @@ def object_link(folder, units, imports, targets, gp, report, first, direct, *, d
         pool[writer] = replace(pool[writer], peers=pool[writer].peers | fields)
     slots = dispatch_inputs(folder, table, first + 3, pool, local, expected,
                             classes=(('PLAYERObjDispatch', pool[first].name, (0,)),) + classes, image=image + '.elf')
+    steps = {}
+    if not doors:
+        for k, name in enumerate(FRAME_STEPS, first + 3 + len(slots)):
+            pool[k] = frame_step(folder, k, pool.pop(names['MAIN', name]), local, expected)
+            steps[k] = name
     trace = {}
     closed, _, _ = select_providers(pool, local, trace)
-    needed, todo = set(), [root, *range(first + 3, first + 3 + len(slots))]
+    needed, todo = set(), [root, *steps, *range(first + 3, first + 3 + len(slots))]
     if not doors:
-        todo.append(create)
+        complete = names['MAIN', 'LevelObjectiveComplete']
+        drop, deactivate = names['MAIN', 'NPCDropPickupStuff'], names['MAIN', 'NPCDeactivate']
+        todo.extend((complete, drop, deactivate))
     while todo:
         k = todo.pop()
         if k not in needed:
@@ -6458,6 +6569,17 @@ def object_link(folder, units, imports, targets, gp, report, first, direct, *, d
     def users(provider):
         return {k for k in linked if provider in edges[k]}
 
+    for k, name in steps.items():
+        if not {target for kind, target in FRAME_STEPS[name][4].values() if kind == 4} <= {
+                pool[t].name for t in edges[k] if pool[t].code}:
+            raise ValueError('Incomplete frame step: ' + name)
+    if steps:
+        cas = names['MAIN', 'CASProcess']
+        apply, notify = names['MAIN', 'SfCASApply_800297A8'], names['MAIN', 'SfCASNotify_80029924']
+        if (not {apply, notify, names['MAIN', 'SfCASFinish_80029CC4']} <= edges[cas]
+                or priorities[apply] != 5 or priorities[notify] != [2, 5]
+                or names['MAIN', 'PickupObjectTake'] not in edges[names['MAIN', 'WeaponUpdate']]):
+            raise ValueError('Incomplete CAS or weapon update')
     callers = users(post)
     if doors:
         for name, init, update in (('DOORObjDispatch', 'DOORObjInit', 'DoorMoveUpdate'),
@@ -6468,6 +6590,10 @@ def object_link(folder, units, imports, targets, gp, report, first, direct, *, d
                 'LevelDoRestart', 'SysStopMovie', 'SysSaveScreen')} <= needed):
             raise ValueError('Incomplete door exit dependencies')
     else:
+        if (create not in edges[complete] or names['MAIN', 'LevelMissionCtrMsg'] not in edges[complete]
+                or any(not {names['MAIN', 'KeyDroppedByNPC'], names['MAIN', 'WeaponDrop']} <= edges[k]
+                       for k in (drop, deactivate))):
+            raise ValueError('Incomplete objective or NPC drop path')
         if (not {writer, names['MAIN', 'EGSDisplayQueueInterrupt']} <= edges[create]
                 or not fields | {post, names['MAIN', 'WeaponGetSaveInfo']} <= edges[writer]):
             raise ValueError('Incomplete checkpoint writer')
@@ -6480,8 +6606,12 @@ def object_link(folder, units, imports, targets, gp, report, first, direct, *, d
             or users(first + 1) != {first} or edges[first + 1] != {first}
             or not {names['INIT', 'PlayerInit'], names['MAIN', 'TargetInitGobj']} <= edges[first]):
         raise ValueError('Invalid object dispatch providers')
+    if not doors:
+        objective_links(folder, units, local, expected, gp, report, {k: pool[k] for k in sorted(closed)},
+                        post, complete, create, users(post))
     return dict(image=image + '.elf', setup_size=0 if doors else pool[root].size, class_id=0, message=2, priority=5,
                 player_entry_size=pool[first].size, complete_handlers=slots[1:],
+                frame_steps={name: dict(address=hex(pool[k].start), size=pool[k].size) for k, name in steps.items()},
                 calls={pool[k].name: priorities.get(k, direct.get(k)) for k in sorted(callers)})
 
 
@@ -6613,7 +6743,7 @@ def queue_links(folder, units, imports, targets, gp, report):
     direct[multi] = 3
     report['INIT']['uncredited_object_post'] = object_link(folder, units, imports, targets, gp, report,
                                                             title_key + 44, direct)
-    door_key = title_key + 48 + len(report['INIT']['uncredited_object_post']['complete_handlers'])
+    door_key = title_key + 48 + len(FRAME_STEPS) + len(report['INIT']['uncredited_object_post']['complete_handlers'])
     report['INIT']['uncredited_doors'] = object_link(folder, units, imports, targets, gp, report,
                                                      door_key, direct, door_banks=candidates)
     action_key = door_key + 4 + len(report['INIT']['uncredited_doors']['complete_handlers'])

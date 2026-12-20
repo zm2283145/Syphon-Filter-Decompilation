@@ -926,8 +926,8 @@ are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
 The US joint link with `--prioritize` matched all 19 module ELFs and
-63 separate probes against the US 1.0 inputs. An independent
-comparison of the initialized sections in all 82 images also matched
+70 separate probes against the US 1.0 inputs. An independent
+comparison of the initialized sections in all 89 images also matched
 US 1.1. The table counts each provider once and excludes the probes.
 
 Compared with `495c73d3`, the link gained 52 MAIN code inputs and
@@ -946,8 +946,8 @@ them and no CI artifact carries them.
 
 The 1,805 tracked US MAIN functions in `config/ps1_matching.json` span
 691,992 bytes. Of these, 1,497 functions (479,556 bytes) link in
-`MAIN.elf`. Another 213 functions (124,052 bytes) link in full only
-in a specific bank or message context. 95 functions (88,384 bytes)
+`MAIN.elf`. Another 229 functions (130,600 bytes) link in full only
+in a specific bank or message context. 79 functions (81,836 bytes)
 still lack a full linked body. This check requires the function name,
 start address, full section size and SHA-256 to agree with the tracked
 row. A partial entry or call site cannot satisfy it. Repeated copies
@@ -1382,6 +1382,31 @@ records and 30 eight-byte weapon records. The first generator
 halfword had its own witness. The remaining 1,558 bytes are
 zero-initialized storage. The restore path still has open dependencies.
 
+Seven `<bank>-objectives.elf` images verify 13 mission routines that
+call `LevelObjectiveComplete` and reach this writer. Each image has one
+active level bank. Georgia Street supplies `SubwayCompleteObjective`
+and `SubwaySwitchObjectiveResult`. The other images use SUBWAY2,
+BASEEXT, LEVSPEC, MUSEUM, PARK and WHOUSE. The checks exclude any
+additional direct users of the dispatcher. Each bank lists its linked
+scripts under `uncredited_objectives`.
+
+Two frame sections in `OBJECT-post.elf` preserve every relocation,
+instruction and delay slot. The 56 bytes at `SysExecute+0xA4` process
+and clear move requests, restore the player and camera face lists,
+then call `CASProcess`. The complete CAS routine applies requests,
+clears duplicates and delivers notifications. The apply routine
+uses priority five. The notification routine uses priorities two
+and five in call order. The message and recipient still depend on
+the active object and sequence. This check covers the call sites
+and dispatcher, subject to the class limits above.
+
+The 108 bytes at `InterfaceUpdate+0x24` start with `SniperUpdate`.
+The cursor and radar branches converge on `WeaponUpdate`, which
+reaches `PickupObjectTake`. The image also links `NPCDeactivate`
+and `NPCDropPickupStuff` through the key and weapon drop routines.
+`INIT.uncredited_object_post.frame_steps` identifies both sections.
+The full `SysExecute` and `InterfaceUpdate` remain open.
+
 `DOOR-post.elf` links twelve door slots and five elevator slots. Their
 handlers call the INIT constructors and the two movement updates.
 The exit path reaches level restart, save-screen and movie code, so this
@@ -1471,17 +1496,21 @@ storage at the start of the string, including the empty-string case.
 The buffer's full allocation size remains unknown. The link also
 checks the stall completion callback and the mission-failure timer's
 path through restart and halt. `MAIN.uncredited_state` lists the
-17 selected functions. These overlap the existing loader and display
+21 selected functions. They include `SysUnhalt`, the Washington
+officer death callback and the two conditional failure and restart
+routines. These overlap the existing loader and display
 checks and add no ordinary code or initialized data credit.
 
 `MOVIE-state.elf` uses the MOVIE header at the lower end of the
 same window, with TITLE at the upper end. The image excludes TCACHE.
-It links 19 MAIN routines for reading input, controlling playback,
+It links 22 MAIN routines for reading input, controlling playback,
 restoring texture pages and handling level transitions, plus seven TITLE
 routines that play movies or check playback state. The end-of-level
 callback reaches `SysSaveScreen` and `TitleOpenSaveScreen` through
 the original interrupt path. The other branch in `SysStopMovie`
 takes priority three from its delay slot and queues the message.
+The link checks the routes into `SniperSetMode` during the weapon
+change sequence, the sniper toggle and the death sequence.
 
 The two images check separate 12-byte rows from `D_80102AF4`. The
 linker verifies the table address installed by `GameSysTableHook`,
