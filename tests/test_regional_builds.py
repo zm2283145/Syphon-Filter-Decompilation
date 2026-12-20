@@ -211,3 +211,26 @@ def test_oversized_regional_payload_cannot_bypass_source_cap():
     raw = json.dumps(dict(value='x' * size_limit('regional/progress/SLPS_022.16_MAIN/report.json'))).encode()
     with pytest.raises(ValueError, match='unchanged source-only size limit'):
         report_regional.report_bytes(raw, 'SLPS_022.16_MAIN')
+
+
+def test_regional_report_compacts_whole_percentages_only_when_needed(monkeypatch):
+    unit = dict(name='100.0', measures=dict(matched_code_percent=100.0, matched_data_percent=37.25),
+                sections=[dict(fuzzy_match_percent=88.0, size=100.0)])
+    report = dict(units=[unit])
+    raw = (json.dumps(report, separators=(',', ':')) + '\n').encode()
+    version = 'SCES_019.13_MAIN'
+    monkeypatch.setattr(report_regional, 'size_limit', lambda path: len(raw))
+    assert report_regional.report_bytes(raw, version) == raw
+    assert report_regional.report_bytes(json.dumps(report, indent=2).encode(), version) == raw
+    monkeypatch.setattr(report_regional, 'size_limit', lambda path: len(raw) - 4)
+    encoded = report_regional.report_bytes(raw, version)
+    assert len(encoded) == len(raw) - 4 and encoded.endswith(b'\n')
+    assert json.loads(encoded) == report
+    decoded = json.loads(encoded)['units'][0]
+    assert isinstance(decoded['measures']['matched_code_percent'], int)
+    assert isinstance(decoded['sections'][0]['fuzzy_match_percent'], int)
+    assert isinstance(decoded['sections'][0]['size'], float)
+    assert report_regional.report_bytes(encoded, version) == encoded
+    monkeypatch.setattr(report_regional, 'size_limit', lambda path: len(encoded) - 1)
+    with pytest.raises(ValueError, match='unchanged source-only size limit'):
+        report_regional.report_bytes(raw, version)

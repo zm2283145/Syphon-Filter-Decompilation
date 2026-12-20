@@ -30,13 +30,32 @@ def relative(path):
     return path.relative_to(ROOT).as_posix()
 
 
+def _compact_percentages(value):
+    """Preserve all objdiff fields and values while spelling whole percentages as integers."""
+    if isinstance(value, list):
+        return [_compact_percentages(item) for item in value]
+    if isinstance(value, dict):
+        return {key: int(item) if (key.endswith('_percent') and isinstance(item, float)
+                                   and 0 < item <= 100 and item.is_integer())
+                else _compact_percentages(item) for key, item in value.items()}
+    return value
+
+
 def report_bytes(raw, version):
     raw = raw.replace(b'\r\n', b'\n')
     limit = size_limit(f'regional/progress/{version}/report.json')
-    if len(raw) > limit:
-        raw = (json.dumps(json.loads(raw), separators=(',', ':')) + '\n').encode()
+    if len(raw) <= limit:
+        return raw
+    report = json.loads(raw)
+    raw = (json.dumps(report, separators=(',', ':'), allow_nan=False) + '\n').encode()
+    if len(raw) <= limit:
+        return raw
+    compact = _compact_percentages(report)
+    raw = (json.dumps(compact, separators=(',', ':'), allow_nan=False) + '\n').encode()
     if len(raw) > limit:
         raise ValueError('Regional objdiff report exceeds the unchanged source-only size limit')
+    if json.loads(raw) != report:
+        raise ValueError('Regional objdiff report changed during numeric compaction')
     return raw
 
 
