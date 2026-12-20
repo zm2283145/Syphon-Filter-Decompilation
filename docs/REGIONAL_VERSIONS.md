@@ -1701,21 +1701,27 @@ be addressed in both original releases through the corresponding
 named relocation in a freshly compiled Italian function. The verifier
 tracks direct GP accesses and adjacent high/low address pairs. For
 a formed address it follows straight-line accesses until a control
-transfer or register overwrite. No gaps or whole-structure sizes are
-inferred. The linker checks all 813 field contributions as NOBITS
-sections totaling 2,698 bytes. These occupy memory only and receive
-zero initialized-data credit.
+transfer or register overwrite.
+
+Thirteen retained callers also verify the same indexing, loop bounds
+and field offsets as the US linker review. This covers 16 array spans
+including the particle pool of 160 records at 104 bytes each. The
+Italian sound initialization assertion has its own source line.
+The verifier checks that difference at the named assertion call.
+The arrays contain 22 of the 813 individual field witnesses. The
+linker checks 807 distinct NOBITS contributions totaling 26,930 bytes.
+These occupy memory only and receive zero initialized-data credit.
 
 | Additional options with `--with-storage` | Linked functions | Code bytes | Initialized bytes |
 | --- | ---: | ---: | ---: |
-| None | 365 | 53,328 | 0 |
-| `--sdk-dir` | 427 | 67,492 | 0 |
-| `--with-data` | 514 | 77,136 | 1,588 |
-| `--sdk-dir` and `--with-data` | 682 | 126,356 | 20,842 |
+| None | 372 | 54,416 | 0 |
+| `--sdk-dir` | 434 | 68,580 | 0 |
+| `--with-data` | 523 | 78,784 | 1,588 |
+| `--sdk-dir` and `--with-data` | 692 | 128,608 | 20,842 |
 
-The largest build includes 644 C functions, 12 assembly functions,
+The largest build includes 654 C functions, 12 assembly functions,
 26 SDK routines and 119 initialized data labels. The storage option
-leaves the regional matching ledger and all earlier builds unchanged.
+leaves the regional matching ledger unchanged.
 
 ## Scope and reporting
 

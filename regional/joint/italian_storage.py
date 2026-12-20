@@ -4,7 +4,7 @@ import struct
 from regional_lib import ROOT, read_json
 from elf32 import read_elf
 from main_data import extract
-from native_link import WIDTH, address_pair, emit_storage, field_accesses, signed_low, verify_clear
+from native_link import ARRAY_LOOPS, WIDTH, address_pair, emit_storage, field_accesses, signed_low, verify_clear
 from port_regional import US_CONFIG, US_EXE
 from italian_checks import original
 
@@ -47,6 +47,49 @@ def accesses(raw, offset, relocations):
     return set()
 
 
+# Only loops with independently retained Italian counterparts and the
+# same indexing logic are eligible. Reuse the published US site review.
+ARRAY_CALLERS = {
+    'SetupSound', 'GetUnusedEvent', 'ResetXARequestQueue', 'PlayXA', 'SoundSeqCallback',
+    'NPCInit', 'SysInitSound', 'EGSDisplayQueueInterrupt', 'SavePlayerPreserve',
+    'SysFlushMsgQueue', 'ParticleInit', 'JoystickLoadConfig2Defaults', 'JoystickLoadConfig6Defaults',
+}
+
+
+def array_fields(name, counterpart, body, text, relocations, us_symbols, regional, us_range, bounds):
+    differences = {off for off in range(0, len(body), 4)
+                   if off not in relocations and body[off:off + 4] != counterpart[off:off + 4]}
+    if name == 'SysInitSound':
+        # Assertion source lines are the sole non-relocated regional difference.
+        if (relocations.get(0xa8) != ('EGSDebugAssert', 4)
+                or struct.unpack_from('<I', counterpart, 0xac)[0] != 0x240701c1
+                or struct.unpack_from('<I', body, 0xac)[0] != 0x240701c6):
+            raise ValueError('Different sound assertion')
+        differences.discard(0xac)
+    if differences or len(body) != len(counterpart):
+        raise ValueError('Different array loop instructions: ' + name)
+    for symbol, hi, lo, delta, limit, bound, count, stride in ARRAY_LOOPS[name]:
+        high, = struct.unpack_from('<I', text, hi)
+        low, = struct.unpack_from('<I', text, lo)
+        counter, = struct.unpack_from('<I', text, limit)
+        if (relocations.get(hi) != (symbol, 5) or relocations.get(lo) != (symbol, 6)
+                or limit in relocations or high >> 26 != 15 or address_pair(high, low) != delta
+                or high >> 16 & 31 != low >> 21 & 31 or signed_low(counter) != bound):
+            raise ValueError('Unexpected array operands: ' + symbol)
+        # The message loop starts after its header. The joystick loaders
+        # cover nine records each at distinct offsets into the same array.
+        offset = 4 if name == 'SysFlushMsgQueue' else delta if symbol == 'mJoyBtnInfo' else 0
+        size = count * stride
+        for raw, labels, (start, end) in ((counterpart, us_symbols, us_range), (body, regional, bounds)):
+            a, = struct.unpack_from('<I', raw, hi)
+            b, = struct.unpack_from('<I', raw, lo)
+            if (a >> 16 != high >> 16 or b >> 16 != low >> 16 or address_pair(a, b) != labels[symbol] + delta
+                    or struct.unpack_from('<I', raw, limit)[0] != counter
+                    or not start <= labels[symbol] + offset <= end - size):
+                raise ValueError('Unverified array extent: ' + symbol)
+        yield (regional[symbol] + offset, size), ('MAIN', name, lo, symbol, offset)
+
+
 def witnessed(unit, counterpart, body, us_symbols, regional, us_gp, gp, us_range, bounds):
     elf = read_elf(unit.path)
     text, = (s['data'] for s in elf['sections'] if s['name'] == '.text')
@@ -58,6 +101,9 @@ def witnessed(unit, counterpart, body, us_symbols, regional, us_gp, gp, us_range
             if off in relocations:
                 raise ValueError('Ambiguous relocation site: ' + unit.name)
             relocations[off] = (elf['symbols'][info >> 8]['name'], info & 255)
+    if unit.name in ARRAY_CALLERS:
+        yield from array_fields(unit.name, counterpart, body, text, relocations,
+                                us_symbols, regional, us_range, bounds)
     for off, (symbol, kind) in relocations.items():
         if kind not in (6, 7) or symbol not in us_symbols or symbol not in regional:
             continue
@@ -95,6 +141,7 @@ def add_fields(units, providers, folder, image, version, ledger):
     us_symbols = {r['name']: int(r['address'], 16) for r in globals_}
     regional = {r['name']: int(r['address'], 16) for r in ledger['global_symbols']}
     spans = {}
+    verified = set()
     for name, unit in providers.items():
         source = us_functions.get(name)
         if not source or source['address'] != unit.row['us_address'] or source['size'] != unit.size:
@@ -102,6 +149,9 @@ def add_fields(units, providers, folder, image, version, ledger):
         for span, proof in witnessed(unit, original(retail, source), original(image, unit.row),
                                      us_symbols, regional, us_gp, gp, us_range, bounds):
             spans.setdefault(span, proof)
+        verified.add(name)
+    if not ARRAY_CALLERS <= verified:
+        raise ValueError('Missing reviewed array caller')
     if not spans:
         raise ValueError('No verified Italian BSS fields')
     emit_storage(units, folder, 'MAIN', spans)

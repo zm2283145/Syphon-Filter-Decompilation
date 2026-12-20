@@ -431,3 +431,39 @@ def test_weapon_slots_require_named_undefined_word_relocations(monkeypatch, faul
         rel['data'] = struct.pack('<II', 0, 4)
     with pytest.raises(ValueError):
         weapons.confirm_slots(None, {0: 'target'})
+
+
+@pytest.mark.parametrize('fault', ['counter', 'stride', 'wrong_register', 'wrong_high', 'us_address', 'limit'])
+def test_particle_loop_requires_same_indexing_and_cleared_extents(fault):
+    from italian_storage import array_fields
+    name = 'SfParticlePool'
+    relocations = {0x16c: (name, 5), 0x174: (name, 6)}
+    text = bytearray(0x180)
+    struct.pack_into('<I', text, 0x154, 0x24044098)
+    struct.pack_into('<5I', text, 0x16c, 0x3c010000, 0x00240821, 0xa4250024, 0x2484ff98, 0x0481fffb)
+    us, region = text.copy(), text.copy()
+    for raw, high in ((us, 0x8010), (region, 0x8011)):
+        struct.pack_into('<H', raw, 0x16c, high)
+    bounds = (0x80110000, 0x80114100)
+
+    def records():
+        return list(array_fields('ParticleInit', us, region, text, relocations,
+                                 {name: 0x80100000}, {name: 0x80110000},
+                                 (0x80100000, 0x80104100), bounds))
+
+    assert records() == [((0x80110000, 160 * 104), ('MAIN', 'ParticleInit', 0x174, name, 0))]
+    if fault == 'counter':
+        for raw in (us, region, text):
+            raw[0x154] ^= 4
+    elif fault == 'stride':
+        region[0x178] ^= 4
+    elif fault == 'wrong_register':
+        region[0x176] ^= 0x20
+    elif fault == 'wrong_high':
+        relocations[0x16c] = ('other', 5)
+    elif fault == 'us_address':
+        us[0x174] ^= 4
+    else:
+        bounds = (0x80110000, 0x801140fc)
+    with pytest.raises(ValueError):
+        records()
