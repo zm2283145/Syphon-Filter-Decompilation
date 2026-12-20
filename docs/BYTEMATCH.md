@@ -1290,6 +1290,23 @@ queued dependencies. `MAIN.uncredited_interface` records this result
 separately. The link does not establish which overlays are loaded
 at a particular frame.
 
+`STATE-call.elf` follows state push, pop and replacement through
+`SfSysStateApply`. Its buffered load requests `TITLE.OVL` at
+`0x80146630`. The TITLE header provides the far end of the cache
+capacity calculation in this image. The SUBWAY and TITLE headers are
+never combined. The packet buffer address still comes from the end of
+the final INIT section. Both boundaries are required in this link.
+
+`SysStall` passes a formatted overlay name to LIBC's C25 `strcpy`
+stub. `SysMovieTransitionTick` passes the same destination at
+`0x8013C720` to `SysLoadOverlay`. This supports one byte of MAIN
+storage at the start of the string, including the empty-string case.
+The buffer's full allocation size remains unknown. The link also
+checks the stall completion callback and the mission-failure timer's
+path through restart and halt. `MAIN.uncredited_state` lists the
+17 selected functions. These overlap the existing loader and display
+checks and add no ordinary code or initialized data credit.
+
 The scope setup loop builds 26 four-point polygons at `0x8011C498`.
 Zoom bars use eight of them beginning at index eight. The following
 two triangles start at `0x8011C840` and use a 28-byte stride. The demo

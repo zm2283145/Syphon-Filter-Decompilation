@@ -1833,7 +1833,7 @@ def test_init_length_requires_linked_file_boundaries(tmp_path):
     targets = {('INIT', u.name): struct.pack('<II', 1, 2) for u in units[:2]}
     targets['INIT', caller.name] = raw[:0x1c] + struct.pack('<II', 0x3c020001, 0x24429038) + raw[0x24:]
     assert joint.link(tmp_path, 'INIT', dict(enumerate(units)), imports, targets, '0x80100000') == ([0, 1, 2], {})
-    # The packet start is a section-end label in the INIT call proof only.
+    # Only contextual images that include the allocator may expose the packet start.
     image = joint.read_elf(tmp_path / 'INIT.elf')
     assert all(sym['name'] != 'SfData_801550E0' for sym in image['symbols'])
     args = (dict(enumerate(units)), imports, targets, '0x80100000')
@@ -1846,6 +1846,29 @@ def test_init_length_requires_linked_file_boundaries(tmp_path):
     packet = labels['SfData_801550E0']
     assert packet['section'] == labels['last']['section']
     assert packet['value'] == last.start + last.size and packet['size'] == 0
+
+    # STATE carries the same section-end label plus the capacity computed
+    # between the TCACHE and TITLE headers. Neither may stand in for the other.
+    with pytest.raises(ValueError, match='Missing state boundaries'):
+        joint.link(tmp_path, 'STATE-call', *args, packet_end=1)
+    for key, bank, name, addr in ((3, 'TCACHE', 'tcacheOverlayId', 0x8013d630),
+                                  (4, 'TITLE', 'titleOverlayId', 0x80146630)):
+        header = unit(name, addr, False)
+        header.bank = bank
+        header.path = tmp_path / f'header{key}.o'
+        subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', header.path],
+                       input=f'.data\n.globl {name}\n{name}:\n.word 1, 2\n'.encode(), check=True)
+        args[0][key] = header
+        imports[key] = joint.inspect(header, tmp_path / f'{key}.o')
+        targets[bank, name] = struct.pack('<II', 1, 2)
+    with pytest.raises(ValueError, match='texture cache boundaries'):
+        joint.link(tmp_path, 'SUBWAY-init', *args, cache_bounds=(3, 4))
+    with pytest.raises(ValueError, match='texture cache boundaries'):
+        joint.link(tmp_path, 'STATE-call', *args, cache_bounds=(4, 3), packet_end=1)
+    assert joint.link(tmp_path, 'STATE-call', *args, cache_bounds=(3, 4), packet_end=1) == (list(range(5)), {})
+    labels = {s['name']: s for s in joint.read_elf(tmp_path / 'STATE-call.elf')['symbols']}
+    assert labels['SfData_801550E0']['section'] == labels['last']['section']
+    assert labels['_tcache_size']['value'] == 0x9000
 
 
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
@@ -2320,6 +2343,22 @@ def test_interface_table_requires_seven_ordered_resident_code_relocations(monkey
         joint.check_interface_modes(table, handlers)
 
 
+def test_stall_name_requires_copy_destination_bios_stub_and_later_use():
+    stall, copy, tick = bytearray(0x9c), bytearray(16), bytearray(0x70)
+    struct.pack_into('<10I', stall, 0x74, 0x1240000f, 0x27a40010, 0x3c058011, 0x24a55ca0,
+                     0x0c03b249, 0x02403021, 0x3c048014, 0x2484c720, 0x0c03b225, 0x27a50010)
+    struct.pack_into('<4I', copy, 0, 0x240a00a0, 0x01400008, 0x24090019, 0)
+    struct.pack_into('<6I', tick, 0x58, 0x3c048014, 0x2484c720, 0x3c058014, 0x24a5d630,
+                     0x0c005680, 0x00003021)
+    targets = {('MAIN', 'SysStall'): stall, ('MAIN', 'strcpy'): copy, ('MAIN', 'SysMovieTransitionTick'): tick}
+    assert [r[:2] for r in joint.stall_name_storage(targets)] == [(0x8013c720, 1)]
+    for code, off in ((stall, 0x90), (stall, 0x94), (copy, 8), (tick, 0x5c), (tick, 0x68)):
+        code[off] ^= 1
+        with pytest.raises(ValueError, match='storage witness'):
+            list(joint.stall_name_storage(targets))
+        code[off] ^= 1
+
+
 def test_scope_uses_distinct_quad_triangle_and_sprite_layouts():
     targets = {}
 
@@ -2731,16 +2770,24 @@ def test_buffered_load_requires_real_boundary_objects_and_original_displacement(
     refs = {('SfOverlayLoadBase', 5, 0), ('SfOverlayLoadBase', 6, 0), ('SfOverlayLoadBase', 5, 0x10000),
             ('SfOverlayLoadBase', 6, -0x7000)}
     args = (loader, refs, cache, level, boundary, {('MAIN', loader.name): target})
-    assert joint.subway_loader_imports(*args) == {r for r in refs if not r[2]}
+    assert joint.buffered_loader_imports('SUBWAY-init', *args) == {r for r in refs if not r[2]}
     assert len(refs) == 4
+    with pytest.raises(ValueError, match='copy bounds'):
+        joint.buffered_loader_imports('STATE-call', *args)
+    level.bank = 'TITLE'
+    level.row['name'] = 'titleOverlayId'
+    assert joint.buffered_loader_imports('STATE-call', *args) == {r for r in refs if not r[2]}
+    with pytest.raises(ValueError, match='copy bounds'):
+        joint.buffered_loader_imports('SUBWAY-init', *args)
+    level.row['name'] = 'subwayOverlayId'
     level.bank = 'PARK'
     with pytest.raises(ValueError, match='copy bounds'):
-        joint.subway_loader_imports(*args)
+        joint.buffered_loader_imports('SUBWAY-init', *args)
     level.bank = 'SUBWAY'
     code[0xdc] ^= 4
     native_sdk.assemble_text(tmp_path, 0, loader, code, relocs)
     with pytest.raises(ValueError, match='copy bounds'):
-        joint.subway_loader_imports(*args)
+        joint.buffered_loader_imports('SUBWAY-init', *args)
 
 
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')

@@ -533,6 +533,19 @@ def hud_storage(targets):
     yield 0x8011b530, 19 * 44, ('MAIN', setup, 0x6d4, 'SfRadarTextSprites')
 
 
+def stall_name_storage(targets):
+    # The resident copy reaches the first byte even for an empty string.
+    # The SDK's C25 stub forwards strcpy to BIOS A0:19. Do not assume
+    # the buffer extends to the next observed variable at 0x8013c730.
+    check_storage_words(targets, 'MAIN', 'SysStall', 0x74, 0x1240000f, 0x27a40010, 0x3c058011,
+                        0x24a55ca0, 0x0c03b249, 0x02403021, 0x3c048014, 0x2484c720,
+                        0x0c03b225, 0x27a50010)
+    check_storage_words(targets, 'MAIN', 'strcpy', 0, 0x240a00a0, 0x01400008, 0x24090019, 0)
+    check_storage_words(targets, 'MAIN', 'SysMovieTransitionTick', 0x58, 0x3c048014, 0x2484c720,
+                        0x3c058014, 0x24a5d630, 0x0c005680, 0x00003021)
+    yield 0x8013c720, 1, ('MAIN', 'SysStall', 0x94, 'SfData_8013C720')
+
+
 def scope_storage(targets):
     # Setup writes the link separately from the polygon builder. The bars
     # end at the first arrow. The zoom bars start at index eight.
@@ -2163,8 +2176,8 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
                      fake_face_storage, collision_parameters,
                      reverse_matrix_storage, stream_request_storage, death_camera_storage,
                      los_hit_storage, list_storage, target_storage, scrim_rectangles, interface_storage, hud_storage,
-                     scope_storage, strip_storage, controller_storage, pad_packet_storage, draw_area_storage,
-                     save_header_storage, shadow_storage, hmd_ot_storage, fade_storage,
+                     scope_storage, stall_name_storage, strip_storage, controller_storage, pad_packet_storage,
+                     draw_area_storage, save_header_storage, shadow_storage, hmd_ot_storage, fade_storage,
                      sequence_storage, animated_texture_storage, terrain_face_storage,
                      terrain_render_storage, render_light_storage,
                      exe_timer_storage, display_ot_storage, npc_slot_storage,
@@ -3555,15 +3568,18 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
     if bounds:
         (first, last), = bounds
         lines.append(f'SfAbs_00009038 = ADDR(.u{last}) + SIZEOF(.u{last}) - ADDR(.u{first});')
+    if bank == 'STATE-call' and (packet_end is None or cache_bounds is None):
+        raise ValueError('Missing state boundaries')
     if packet_end is not None:
-        if (bank != 'INIT-call' or not bounds or packet_end != last
+        if (bank not in ('INIT-call', 'STATE-call') or not bounds or packet_end != last
                 or units[first].start != 0x8014c0a8 or units[last].start + units[last].size != 0x801550e0):
             raise ValueError('Invalid INIT packet boundary')
     if cache_bounds is not None:
         cache, level = cache_bounds
-        if (bank != 'SUBWAY-init' or cache not in keys or level not in keys
+        if (bank not in CACHE_HEADERS or cache not in keys or level not in keys
                 or (units[cache].bank, units[cache].name) != ('TCACHE', 'tcacheOverlayId')
-                or (units[level].bank, units[level].name) != ('SUBWAY', 'subwayOverlayId')
+                or (units[level].bank, units[level].name) != CACHE_HEADERS[bank]
+                or units[cache].start != BSS_END or units[level].start != BSS_END + 0x9000
                 or any(units[k].storage or units[k].code for k in cache_bounds)):
             raise ValueError('Invalid texture cache boundaries')
         lines.append(f'_tcache_size = ADDR(.u{level}) - ADDR(.u{cache});')
@@ -3934,7 +3950,10 @@ def stream_calls(folder, units, keys, imports, targets, gp, cache):
                 cache=units[header].name, provider=f'{header}.o')
 
 
-def subway_loader_imports(loader, imports, cache, level, boundary, targets):
+CACHE_HEADERS = {'SUBWAY-init': ('SUBWAY', 'subwayOverlayId'), 'STATE-call': ('TITLE', 'titleOverlayId')}
+
+
+def buffered_loader_imports(image, loader, imports, cache, level, boundary, targets):
     """Prove both ends of the buffered copy without allowing cross-bank data reads."""
     base = 'SfOverlayLoadBase'
     elf = read_elf(loader.path)
@@ -3943,13 +3962,13 @@ def subway_loader_imports(loader, imports, cache, level, boundary, targets):
     refs = [(off, info & 255) for off, info in struct.iter_unpack('<II', rel)
             if elf['symbols'][info >> 8]['name'] == base]
     if (cache.bank != 'TCACHE' or cache.name != 'tcacheOverlayId' or cache.start != BSS_END
-            or level.bank != 'SUBWAY' or level.name != 'subwayOverlayId' or level.start != cache.start + 0x9000
+            or (level.bank, level.name) != CACHE_HEADERS.get(image) or level.start != cache.start + 0x9000
             or boundary.bank != 'INIT' or boundary.name != 'D_INIT_8014C0A8' or boundary.start != 0x8014c0a8
             or any(u.code or u.storage for u in (cache, level, boundary))
             or loader.bindings.get(base) != cache.start or loader.bindings.get('sf_upstream_heap_boundary') != boundary.start
             or refs != [(0x88, 5), (0x8c, 6), (0xd8, 5), (0xdc, 6), (0x10c, 5), (0x110, 6)]
             or struct.unpack_from('<II', code, 0xd8) != (0x3c100001, 0x26109000)):
-        raise ValueError('Unexpected SUBWAY overlay copy bounds')
+        raise ValueError('Unexpected overlay copy bounds: ' + image)
     check_storage_words(targets, 'MAIN', loader.name, 0xd0, 0x3c028015, 0x2442c0a8, 0x3c108014, 0x26106630,
                         0x00501023, 0x00403821, 0x8fa3004c, 0x2402fffc, 0x24630003, 0x00621824, 0x0067102b,
                         0x10400002, 0xafa3004c, 0x00603821, 0x02802021, 0x3c058014, 0x24a5d630, 0x00073082,
@@ -4035,8 +4054,8 @@ def subway_load(folder, units, keys, imports, targets, gp, init, cache):
             extras[name] = key
     loader = extras['SysLoadOverlay']
     local = imports.copy()
-    local[loader] = subway_loader_imports(units[loader], imports[loader], units[header], units[level],
-                                          units[boundary], targets)
+    local[loader] = buffered_loader_imports('SUBWAY-init', units[loader], imports[loader], units[header],
+                                            units[level], units[boundary], targets)
     selected[loader] = replace(units[loader], peers=units[loader].peers | {level})
     stream = extras['SysStreamTextureCacheOverlay']
     local[stream] = stream_capacity_imports(units[stream], imports[stream], units[header], units[level], targets)
@@ -4400,6 +4419,30 @@ def check_interface_modes(table, handlers):
         raise ValueError('Unexpected interface mode table')
 
 
+def queued_graph(folder, image, pool, imports, targets, gp, first, direct, roots, **bounds):
+    """Retain only the requested dependency closure and recheck all partial-post callers."""
+    trace = {}
+    closed, _, _ = select_providers(pool, imports, trace)
+    needed, todo = set(), list(roots)
+    while todo:
+        key = todo.pop()
+        if key not in needed:
+            needed.add(key)
+            todo.extend(trace['edges'][key])
+    if not needed <= set(closed):
+        missing = [pool[k].name for k in sorted(needed - set(closed))]
+        raise ValueError(f'Missing providers for {image}: {missing}')
+    selected = {k: pool[k] for k in sorted(needed)}
+    final = {}
+    linked, missing = link(folder, image, selected, imports, targets, gp, trace=final, **bounds)
+    edges = final['edges']
+    callers = {k for k in linked if first in edges[k]}
+    if (missing or set(linked) != needed or not callers or not callers <= direct.keys()
+            or any(first + 1 in edges[k] for k in linked if k != first)):
+        raise ValueError('Invalid queued proof: ' + image)
+    return linked, edges
+
+
 def interface_calls(folder, pool, imports, targets, gp, first, direct):
     """Check the seven animators with TITLE and INIT present at their disjoint addresses."""
     names = {u.name: k for k, u in pool.items()}
@@ -4416,30 +4459,81 @@ def interface_calls(folder, pool, imports, targets, gp, first, direct):
         if entry.bank != bank or not entry.code:
             raise ValueError('Unexpected interface bank: ' + name)
         overlay_call_bytes(pool[names[caller]], 0x38, symbol, 0x02002021, entry)
-    trace = {}
-    closed, _, _ = select_providers(pool, imports, trace)
-    needed, todo = set(), [names['InterfaceForceOff']]
-    while todo:
-        key = todo.pop()
-        if key not in needed:
-            needed.add(key)
-            todo.extend(trace['edges'][key])
-    if not needed <= set(closed) or not required <= {pool[k].name for k in needed}:
+    linked, edges = queued_graph(folder, 'INTERFACE-call', pool, imports, targets, gp, first, direct,
+                                 [names['InterfaceForceOff']])
+    if not required <= {pool[k].name for k in linked}:
         raise ValueError('Missing interface dependencies')
-    selected = {k: pool[k] for k in sorted(needed)}
-    final = {}
-    linked, missing = link(folder, 'INTERFACE-call', selected, imports, targets, gp, trace=final)
-    edges = final['edges']
-    callers = {k for k in linked if first in edges[k]}
     crossings = {(pool[k].name, pool[j].name) for k in linked if pool[k].bank == 'MAIN'
                  for j in edges[k] if pool[j].bank != 'MAIN'}
-    if (missing or set(linked) != needed or not callers or not callers <= direct.keys()
-            or any(first + 1 in edges[k] for k in linked if k != first)
-            or crossings != {(caller, name) for caller, _, name, _ in forwards}):
+    if crossings != {(caller, name) for caller, _, name, _ in forwards}:
         raise ValueError('Invalid interface proof')
     return dict(image='INTERFACE-call.elf', modes=list(INTERFACE_MODES),
                 functions=['InterfaceAnimate', 'InterfaceForceOff', *INTERFACE_MODES[-2:]],
                 overlays={bank: name for _, bank, name, _ in forwards})
+
+
+STATE_PATHS = {
+    'SysStatePush': ('SfSysStateApply',),
+    'SysStatePop': ('SfSysStateApply',),
+    'SysSetState': ('SfSysStateApply',),
+    'SfSysStateApply': ('titleOverlayId', 'SysLoadOverlay', 'SysLoadTextureCacheOverlay',
+                        'EGSDisplayMalloc', 'SysStall', 'SysFinishStallCallback'),
+    'SysMovieTransitionTick': ('SysLoadOverlay', 'tcacheOverlayId'),
+    'SysFinishStallCallback': ('SysStatePop', 'InterfaceForceOff'),
+    'SysStall': ('strcpy', 'SysStatePush', 'SysStreamTextureCacheOverlay'),
+    'SysHalt': ('SysStatePush',),
+    'LevelDoRestart': ('InterfaceForceOff', 'SysHalt'),
+    'LevelRequestRestart': ('LevelDoRestart',),
+    'LevelRestartTimerCallback': ('LevelRequestRestart',),
+    'LevelMissionFailed': ('LevelRestartTimerCallback', 'SysPlayXA'),
+    'SysLoadTextureCacheOverlay': ('SysLoadOverlay', 'tcacheOverlayId'),
+    'SysStreamTextureCacheOverlay': ('StreamOverlay', 'tcacheOverlayId', 'titleOverlayId'),
+    'SysLoadOverlay': ('tcacheOverlayId', 'titleOverlayId', 'D_INIT_8014C0A8'),
+    'EGSDisplayMalloc': ('EGSDisplayCameraMalloc',),
+    'EGSDisplayCameraMalloc': ('D_INIT_8014C0A8', 'D_INIT_80155098'),
+}
+
+
+def state_calls(folder, interface, candidates, imports, targets, gp, first, direct):
+    """Resolve state transitions with the actual TITLE, TCACHE and INIT bounds."""
+    pool = interface.copy()
+    for bank, names in (('MAIN', STATE_PATHS), ('TITLE', ('titleOverlayId',)),
+                        ('TCACHE', ('tcacheOverlayId',)),
+                        ('INIT', ('ClearHeapBelow', 'D_INIT_8014C0A8', 'D_INIT_80155098'))):
+        pool.update((k, u) for k, u in candidates[bank].items() if u.name in names)
+    keys = {u.name: k for k, u in pool.items()}
+    cache, title = keys['tcacheOverlayId'], keys['titleOverlayId']
+    head, last = pool[keys['ClearHeapBelow']].init_bounds
+    loader, stream = keys['SysLoadOverlay'], keys['SysStreamTextureCacheOverlay']
+    camera = keys['EGSDisplayCameraMalloc']
+    local = imports.copy()
+    local[loader] = buffered_loader_imports('STATE-call', pool[loader], imports[loader], pool[cache],
+                                            pool[title], pool[head], targets)
+    local[stream] = stream_capacity_imports(pool[stream], imports[stream], pool[cache], pool[title], targets)
+    local[camera] = packet_refs(pool[camera], imports[camera])
+    for k, peers in ((loader, {title}), (stream, {cache, title}), (camera, {head, last})):
+        pool[k] = replace(pool[k], peers=pool[k].peers | peers)
+    copy = pool[keys['strcpy']]
+    if copy.row.get('library') != 'LIBC.LIB' or copy.row.get('module') != 'C25':
+        raise ValueError('Unexpected state copy provider')
+    overlay_call_bytes(pool[keys['SysStall']], 0x94, 'strcpy', 0x27a50010, copy)
+    if targets['MAIN', 'D_80010090'] != b'TITLE.OVL\0\0\0':
+        raise ValueError('Unexpected state overlay name')
+    check_storage_words(targets, 'MAIN', 'SfSysStateApply', 0xa4, 0x3c048001, 0x24840090,
+                        0x3c058014, 0x24a56630, 0x0c005680, 0x24060001)
+    roots = [keys[name] for name in (*STATE_PATHS, 'ClearHeapBelow')]
+    linked, edges = queued_graph(folder, 'STATE-call', pool, local, targets, gp, first, direct, roots,
+                                 cache_bounds=(cache, title), packet_end=last)
+    external = {pool[j].name for k in linked if pool[k].bank == 'MAIN'
+                for j in edges[k] if pool[j].bank != 'MAIN'}
+    if external != {'InitAnimateModeSixScreen', 'AnimateMemCardScreen', 'tcacheOverlayId',
+                    'titleOverlayId', 'D_INIT_8014C0A8', 'D_INIT_80155098'}:
+        raise ValueError('Unexpected state overlay references')
+    for name, deps in STATE_PATHS.items():
+        if not set(deps) <= {pool[k].name for k in edges[keys[name]]}:
+            raise ValueError('Incomplete state path: ' + name)
+    return dict(image='STATE-call.elf', functions=list(STATE_PATHS), level=pool[title].name,
+                cache_size=pool[title].start - pool[cache].start, packet_start=hex(pool[last].start + pool[last].size))
 
 
 def queue_links(folder, units, imports, targets, gp, report):
@@ -4526,6 +4620,7 @@ def queue_links(folder, units, imports, targets, gp, report):
     extra = {'D_80011B8C', 'InterfaceAnimate', 'InterfaceForceOff', *INTERFACE_MODES[-2:]}
     interface.update((k, u) for k, u in candidates['MAIN'].items() if u.name in extra)
     report['MAIN']['uncredited_interface'] = interface_calls(folder, interface, local, expected, gp, first, direct)
+    report['MAIN']['uncredited_state'] = state_calls(folder, interface, candidates, local, expected, gp, first, direct)
 
 
 def init_dependencies(units, own, imports, closed, edges):
