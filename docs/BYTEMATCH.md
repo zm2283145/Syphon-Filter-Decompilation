@@ -1031,6 +1031,16 @@ uses `SfNullObjDispatch`. Each word needs its original zero-addend
 `R_MIPS_32` and the exact entry point. `uncredited_dispatch_slots` reports
 these checks separately. The 128-entry table remains open.
 
+`INIT-queue.elf` checks eight more slots with INIT loaded. Classes 47,
+57 and 91 use `EFFECTS2ObjDispatch`. Classes 16, 37, 39, 48 and 90 use
+`ObjectFireDispatch`. Both complete handlers link to their original
+INIT callees and post with priority four. Each 41-entry switch requires
+the original bounds check, two table relocations and all 41 local
+destinations. Each class slot requires its own `R_MIPS_32` against the
+handler entry. These checks cover 1,268 bytes of handler code, 328 bytes
+of switch tables and 32 bytes of class slots. The report lists them in
+INIT's `uncredited_queue.dispatch_slots`, outside the module totals.
+
 `CASAnimInit` forms 30 distinct callback-list addresses with paired HI16
 and LO16 references. Each list contains frame and callback pairs, ending
 with `(-1, 0)`. The joint input labels these boundaries while preserving

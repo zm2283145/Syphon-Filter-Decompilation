@@ -2286,14 +2286,18 @@ def test_init_streaming_needs_both_page_loops_and_complete_filename():
 
 @pytest.mark.skipif(not all(shutil.which('mipsel-linux-gnu-' + tool) for tool in ('as', 'ld')),
                     reason='requires matching binutils')
-def test_dispatch_slots_need_complete_handlers_and_original_relocations(tmp_path):
+@pytest.mark.parametrize('definitions, numbers, image', [
+    (joint.DISPATCH_CLASSES, [17, 25, 41, 54, 63, 78, 83, 117], 'INIT-call'),
+    (joint.QUEUED_CLASSES, [16, 37, 39, 47, 48, 57, 90, 91], 'INIT-queue'),
+])
+def test_dispatch_slots_need_complete_handlers_and_original_relocations(tmp_path, definitions, numbers, image):
     table = unit('D_801028A4', 0x801028a4, False)
     table.path = tmp_path / 'table.o'
     table.row['size'] = 128 * 4
     words = ['0'] * 128
     expected = bytearray(table.size)
     selected, imports, targets = {}, {}, {('MAIN', table.name): expected}
-    for k, (alias, name, classes) in enumerate(joint.DISPATCH_CLASSES):
+    for k, (alias, name, classes) in enumerate(definitions):
         handler = unit(name, 0x80010000 + k * 8)
         selected[k] = handler
         code = struct.pack('<II', 0x03e00008, 0)
@@ -2310,17 +2314,21 @@ def test_dispatch_slots_need_complete_handlers_and_original_relocations(tmp_path
         subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', table.path], input=asm.encode(), check=True)
 
     assemble()
-    args = (tmp_path, table, 4, selected, imports, targets)
-    slots = joint.dispatch_inputs(*args)
-    assert sorted(row['class_id'] for row in slots) == [17, 25, 41, 54, 63, 78, 83, 117]
-    assert joint.link(tmp_path, 'INIT-call', selected, imports, targets, '0x80115c68')[1] == {}
-    words[63] += '+4'
+    def inputs():
+        return joint.dispatch_inputs(tmp_path, table, len(definitions), selected, imports, targets,
+                                     classes=definitions, image=image + '.elf')
+
+    slots = inputs()
+    assert sorted(row['class_id'] for row in slots) == numbers
+    assert all(row['image'] == image + '.elf' for row in slots)
+    assert joint.link(tmp_path, image, selected, imports, targets, '0x80115c68')[1] == {}
+    words[definitions[-1][2][-1]] += '+4'
     assemble()
     with pytest.raises(ValueError, match='dispatch relocation'):
-        joint.dispatch_inputs(*args)
-    table.bindings['GENObjDispatch'] += 4
+        inputs()
+    table.bindings[definitions[0][0]] += 4
     with pytest.raises(ValueError, match='dispatch provider'):
-        joint.dispatch_inputs(*args)
+        inputs()
 
 
 def test_init_cas_clear_does_not_claim_unwritten_slot_fields():
@@ -2971,6 +2979,45 @@ def test_npc_use_range_has_two_priorities_at_one_post(tmp_path):
         with pytest.raises(ValueError):
             check()
         code[off] = before
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+@pytest.mark.parametrize('name, start, size, branch, default, cases', [
+    ('EFFECTS2ObjDispatch', 0x94, 0x224, 0x1040005c, 0x210,
+     {0: 0x208, 3: 0x1c4, 4: 0x16c, 8: 0xbc, 39: 0x1e4, 40: 0x1f4}),
+    ('ObjectFireDispatch', 0x98, 0x2d0, 0x10400085, 0x2b8,
+     {0: 0x2ac, 3: 0x1bc, 4: 0xc0, 18: 0x290, 24: 0x214, 40: 0x278}),
+])
+def test_queued_dispatch_requires_local_switch_and_fixed_priority(tmp_path, name, start, size, branch, default, cases):
+    post = unit('sub_80015364', 0x80015364)
+    client = unit(name, 0x8002ad54, SysPostMessage=post.start)
+    client.row['size'] = size
+    client.table = dict(size=164)
+    site, setup = joint.QUEUE_SITES['MAIN', name]
+    begin = site + 8 - len(setup) * 4
+    code = bytearray(size)
+    struct.pack_into(f'<{len(setup)}I', code, begin, *setup)
+    struct.pack_into('<10I', code, start, 0x2443fffe, 0x2c620029, branch, 0x00031080,
+                     0x3c010000, 0x00220821, 0x8c220000, 0, 0x00400008, 0)
+    slots = [f'.word .text+{cases.get(i, default)}' for i in range(41)]
+
+    def check():
+        native_sdk.assemble_text(tmp_path, 0, client, code, [
+            f'.reloc {name}+{site},R_MIPS_26,SysPostMessage',
+            f'.reloc {name}+{start + 16},R_MIPS_HI16,.rodata',
+            f'.reloc {name}+{start + 24},R_MIPS_LO16,.rodata', '.section .rodata', *slots, '.text'])
+        return joint.queue_site(client, post, {('SysPostMessage', 4, 0)})
+
+    assert check() == ('SysPostMessage', 4)
+    for off in (start, start + 4, start + 8, start + 32, begin):
+        code[off] ^= 1
+        with pytest.raises(ValueError):
+            check()
+        code[off] ^= 1
+    for replacement in (f'.word .text+{begin + 4}', f'.word .data+{default}', f'.word {default}'):
+        slots[1] = replacement
+        with pytest.raises(ValueError, match='message caller switch'):
+            check()
 
 
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')

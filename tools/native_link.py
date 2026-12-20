@@ -4090,17 +4090,24 @@ def word_probe(folder, key, table, label, offset, symbol):
     return slot, observed
 
 
-def dispatch_inputs(folder, table, first, selected, imports, targets):
+QUEUED_CLASSES = (
+    ('EFFECTS2ObjDispatch', 'EFFECTS2ObjDispatch', (47, 57, 91)),
+    ('ObjectFireDispatch', 'ObjectFireDispatch', (16, 37, 39, 48, 90)),
+)
+
+
+def dispatch_inputs(folder, table, first, selected, imports, targets, *, classes=DISPATCH_CLASSES,
+                    image='INIT-call.elf'):
     """Relink the original R_MIPS_32 words for classes with closed handlers."""
     data, refs = word_relocations(table)
     if table.start != 0x801028a4 or table.size != len(data) or len(data) != 128 * 4:
         raise ValueError('Unexpected object dispatch table')
     rows = []
-    for alias, name, classes in DISPATCH_CLASSES:
+    for alias, name, slots in classes:
         provider, = (k for k, u in selected.items() if u.bank == 'MAIN' and u.code and u.name == name)
         if table.bindings.get(alias) != selected[provider].start:
             raise ValueError('Unexpected dispatch provider: ' + name)
-        for number in classes:
+        for number in slots:
             off = 4 * number
             if refs[off] != [(alias, 2, 0, 0)] or data[off:off + 4] != bytes(4):
                 raise ValueError(f'Unexpected dispatch relocation at class {number}')
@@ -4108,7 +4115,7 @@ def dispatch_inputs(folder, table, first, selected, imports, targets):
             label = f'__sf_dispatch_class_{number}'
             selected[key], imports[key] = word_probe(folder, key, table, label, off, alias)
             targets['MAIN', label] = targets['MAIN', table.name][off:off + 4]
-            rows.append(dict(class_id=number, handler=name, provider=f'{provider}.o', image='INIT-call.elf'))
+            rows.append(dict(class_id=number, handler=name, provider=f'{provider}.o', image=image))
     return rows
 
 
@@ -4534,6 +4541,9 @@ QUEUE_SITES = {
         0x14820008, 0x24050003, 0x3c040000, 0x24840000, 0x24050002, 0x0c000000,
         0x00003021, 0x08000073, 0x24040002, 0x3c060000, 0x8cc6000c, 0x3c070000,
         0x8ce70010, 0xafa00010, 0xafa00014, 0xafa00018, 0x0c000000, 0xafa0001c)),
+    ('MAIN', 'EFFECTS2ObjDispatch'): (0x1b4, QUEUE_SELF),
+    ('MAIN', 'ObjectFireDispatch'): (0x268, (0x24050004, 0x3c070000, 0x8ce70000, 0x2406029a, 0xafa00010,
+                                           0xafa00014, 0xafa00018, 0x0c000000, 0xafa0001c)),
     ('MAIN', 'PlayerConfirmOrders'): (0x50, QUEUE_SELF),
     ('MAIN', 'PlayerOpenDoorCASAnimCB'): (0x50, queued_post(4, 0x00063403)),
     ('MAIN', 'GameSysJoystick'): (0x414, QUEUE_SELF),
@@ -4591,28 +4601,45 @@ QUEUE_JOIN = {('MAIN', 'UseObject'): (0xb8, 0xdc, 3),
               ('MAIN', 'NPCUpdateUseMsgRange'): (0x18c, 0x1d0, 3)}
 
 
-def point_action_switch(caller, elf, code, rel):
-    """The only computed jump is a bounded, local switch after the post."""
+# Start, index adjustment, bounds branch, default case and nondefault slots.
+QUEUE_SWITCHES = {
+    ('MAIN', 'initPointAction'): (0x1f0, 0x2483ffff, 0x104000ff, None,
+                                  dict(enumerate((0x218, 0x2fc, 0x39c, 0x53c, 0x5e8, 0x5f8, 0x338)))),
+    ('MAIN', 'EFFECTS2ObjDispatch'): (0x94, 0x2443fffe, 0x1040005c, 0x210,
+                                     {0: 0x208, 3: 0x1c4, 4: 0x16c, 8: 0xbc, 39: 0x1e4, 40: 0x1f4}),
+    ('MAIN', 'ObjectFireDispatch'): (0x98, 0x2443fffe, 0x10400085, 0x2b8,
+                                    {0: 0x2ac, 3: 0x1bc, 4: 0xc0, 18: 0x290, 24: 0x214, 40: 0x278}),
+}
+
+
+def queue_switch(caller, elf, code, rel, guarded):
+    """Check every computed destination before accepting a queued call."""
+    start, adjust, branch, default, cases = QUEUE_SWITCHES[caller.bank, caller.name]
+    count = 7 if default is None else 41
+    slots = [cases.get(i, default) for i in range(count)]
     sections = elf['sections']
     table, = (i for i, s in enumerate(sections) if s['name'] == '.rodata')
     text, = (i for i, s in enumerate(sections) if s['name'] == '.text')
     loads = [(off, info & 255) for off, info in struct.iter_unpack('<II', rel)
              if elf['symbols'][info >> 8]['section'] == table and not elf['symbols'][info >> 8]['value']]
-    dispatch = (0x2483ffff, 0x2c620007, 0x104000ff, 0x00031080, 0x3c010000, 0x00220821,
+    dispatch = (adjust, 0x2c620000 | count, branch, 0x00031080, 0x3c010000, 0x00220821,
                 0x8c220000, 0, 0x00400008, 0)
-    slots = (0x218, 0x2fc, 0x39c, 0x53c, 0x5e8, 0x5f8, 0x338)
-    # The original object retains an alignment word beyond the seven slots.
+    # The original compiler retains an unowned alignment word after the slots.
     raw = sections[table]['data']
     rows, = (s['data'] for s in sections if s['name'] == '.rel.rodata')
     entries = []
     for off, info in struct.iter_unpack('<II', rows):
         symbol = elf['symbols'][info >> 8]
         entries.append((off, info & 255, symbol['section'], symbol['value']))
-    if (caller.table['size'] != 28 or loads != [(0x200, 5), (0x208, 6)]
-            or struct.unpack_from('<10I', code, 0x1f0) != dispatch
-            or raw[:28] != struct.pack('<7I', *slots) or any(raw[28:])
-            or entries != [(off, 2, text, 0) for off in range(0, 28, 4)]):
+    size = 4 * count
+    guarded.append((start, start + 40))
+    if (caller.table['size'] != size or loads != [(start + 16, 5), (start + 24, 6)]
+            or struct.unpack_from('<10I', code, start) != dispatch
+            or raw[:size] != struct.pack(f'<{count}I', *slots) or any(raw[size:])
+            or any(lo < slot < hi for slot in slots for lo, hi in guarded)
+            or entries != [(off, 2, text, 0) for off in range(0, size, 4)]):
         raise ValueError('Unexpected message caller switch: ' + caller.name)
+    return start + 32
 
 
 def queue_site(caller, post, refs):
@@ -4644,17 +4671,15 @@ def queue_site(caller, post, refs):
             raise ValueError('Unexpected queued post: ' + caller.name)
         priorities.append(priority)
         guarded.append((begin, site + 8))
-    switch = key == ('MAIN', 'initPointAction')
+    switch = key in QUEUE_SWITCHES
     if bool(caller.table) != switch:
         raise ValueError('Unexpected message caller switch: ' + caller.name)
-    if switch:
-        point_action_switch(caller, elf, code, rel)
-        guarded.append((0x1f0, 0x218))
+    computed = queue_switch(caller, elf, code, rel, guarded) if switch else None
     join = QUEUE_JOIN.get(key)
     for i, (word,) in enumerate(struct.iter_unpack('<I', code[:caller.size])):
         op = word >> 26
         if op == 0 and word & 63 == 8 and word != 0x03e00008:
-            if switch and i * 4 == 0x210:
+            if i * 4 == computed:
                 continue
             raise ValueError('Unexpected computed message jump: ' + caller.name)
         if op in (1, 4, 5, 6, 7):
@@ -5280,6 +5305,9 @@ def queue_links(folder, units, imports, targets, gp, report):
     direct[multi] = 3
     for bank in report:
         pool = resident if bank == 'MAIN' else {**resident, **candidates[bank]}
+        if bank == 'INIT':
+            handlers = {name for _, name, _ in QUEUED_CLASSES}
+            pool.update((k, u) for k, u in candidates['MAIN'].items() if u.name in handlers)
         if bank in MULTI_POSTS:
             client, site = MULTI_POSTS[bank]
             caller, = (k for k in candidates[bank] if pool[k].name == client)
@@ -5290,6 +5318,8 @@ def queue_links(folder, units, imports, targets, gp, report):
         edges = trace['edges']
         wanted = [k for k in closed if pool[k].bank == bank and pool[k].code
                   and pool[k].name in report[bank]['excluded']]
+        if bank == 'INIT':
+            wanted.extend(k for k in closed if pool[k].bank == 'MAIN' and pool[k].name in handlers)
         needed = set()
         for root in wanted:
             seen, todo = set(), [root]
@@ -5308,7 +5338,7 @@ def queue_links(folder, units, imports, targets, gp, report):
                      'InterfaceSetSniperDoodads', 'iSysDisplayWindows'},
             'CATACOMB': {'CatacombPostDoorMessages'},
             'CAVE': {'CaveStartFallingChain'},
-            'INIT': {'LevelShowBriefing', 'InitAnimateModeSixScreen'},
+            'INIT': {'LevelShowBriefing', 'InitAnimateModeSixScreen', 'ObjectFireDispatch', 'EFFECTS2ObjDispatch'},
             'TITLE': {'TitleModePush', 'TitleModePop', 'TitleSelectSaveSlot', 'TitleShowMessage',
                       'TitleMessageDone', 'TitlePopMode', 'AnimateMemCardScreen'},
             'BASEEXT': {'BaseextProcessObjects', 'BaseextLightCheck'},
@@ -5325,6 +5355,11 @@ def queue_links(folder, units, imports, targets, gp, report):
             needed.update(callbacks)
         selected = {k: pool[k] for k in sorted(needed)}
         image = bank + '-queue'
+        if bank == 'INIT':
+            table, = (u for u in units if u.bank == 'MAIN' and u.name == 'D_801028A4')
+            slots = dispatch_inputs(folder, table, first + 5 + len(LEVEL_POSTS), selected, local, expected,
+                                    classes=QUEUED_CLASSES, image=image + '.elf')
+            needed.update(selected)
         final = {}
         linked, missing = link(folder, image, selected, local, expected, gp, trace=final)
         callers = {k for k in linked if first in final['edges'][k]}
@@ -5342,7 +5377,9 @@ def queue_links(folder, units, imports, targets, gp, report):
         if bank == 'MAIN':
             report[bank]['uncredited_queue']['cas_callbacks'] = list(callbacks.values())
         elif bank in ('INIT', 'TITLE'):
-            interface.update(selected)
+            if bank == 'INIT':
+                report[bank]['uncredited_queue']['dispatch_slots'] = slots
+            interface.update((k, u) for k, u in selected.items() if k in pool)
     extra = {'D_80011B8C', 'InterfaceAnimate', 'InterfaceForceOff', *INTERFACE_MODES[-2:]}
     interface.update((k, u) for k, u in candidates['MAIN'].items() if u.name in extra)
     report['MAIN']['uncredited_interface'] = interface_calls(folder, interface, local, expected, gp, first, direct)
