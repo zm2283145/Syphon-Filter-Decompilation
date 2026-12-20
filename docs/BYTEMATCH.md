@@ -926,8 +926,8 @@ are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
 The US joint link with `--prioritize` matched all 19 module ELFs and
-62 separate probes against the US 1.0 inputs. An independent
-comparison of the initialized sections in all 81 images also matched
+63 separate probes against the US 1.0 inputs. An independent
+comparison of the initialized sections in all 82 images also matched
 US 1.1. The table counts each provider once and excludes the probes.
 
 Compared with `495c73d3`, the link gained 52 MAIN code inputs and
@@ -1101,10 +1101,24 @@ HI16 and LO16 relocations resolve to the distance from the first linked
 INIT data section to the end of the last one. Both must match the
 authenticated file boundaries. `LoadPlayerAnimations` uses two separate
 filename tables within the compiler's `gActionInfo` block. The joint input
-retains every emitted word and filename relocation. Only the 151 fixed-list
-words and 21 eight-word rows link independently of the action descriptors.
+retains every filename relocation. The 151 fixed-list words and 21
+eight-word rows link independently of the action descriptors.
 Level 13 fills all eight additional slots. `LevelLoadHMD` checks the next
 input word for termination, supporting 158 outputs in total.
+
+`CAS-actions.elf` checks 78 complete 44-byte action records with their
+linked sequence, callback and model providers. For each nonzero sequence
+pointer, the check follows the same 24-byte steps as `CASInit` until a
+negative halfword. Several sequences cross compiler label boundaries.
+A missing continuation excludes the action. The two high-bit words at
+action 98 offset 16 and action 99 offset 20 are set and clear masks.
+`sub_800284C8` ORs the first field into the flags and ANDs them with
+the complement of the second. Only these two declarations are corrected.
+
+`MAIN.uncredited_actions` lists the verified rows. Actions 2, 3 and 66
+depend on the reviewed queue path. No consumer may bind to an incomplete
+array through its first row. The complete 108-row table and
+`PlayerCASInit` remain outside the ordinary linked totals.
 
 `INIT-hogs.elf` checks all 312 bytes of `InitLoadHogTextures` and the
 100-byte range at `ENTEROverlay+0x90`. This range loads both texture

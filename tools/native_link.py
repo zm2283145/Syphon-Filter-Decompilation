@@ -2697,6 +2697,40 @@ def split_animation_lists(units, targets, folder):
     targets['MAIN', owner.name] = prefix
 
 
+ACTION_MASKS = {98 * 44 + 16: 0x80000002, 99 * 44 + 20: 0x8000000c}
+
+
+def action_masks(units, targets):
+    """Check the table stride and actual flag operations before correcting two pointer-shaped constants."""
+    owner, = (u for u in units if u.bank == 'MAIN' and u.name == 'gActionInfo')
+    if owner.start != 0x801097d4 or owner.size != 108 * 44 or owner.code:
+        raise ValueError('Unexpected CAS descriptor extent')
+    check_storage_words(targets, 'MAIN', 'PlayerCASInit', 0x28, 0x3c058011, 0x24a597d4, 0x3c068013, 0x24c69a90,
+                        0x0c00a22f, 0x24070014)
+    check_storage_words(targets, 'MAIN', 'CASInit', 0x58, 0x8ca30018, 0, 0x84620000, 0, 0x04400003,
+                        0x24630018, 0x0800a246, 0x24840001, 0xa4a4002a, 0x24c60001, 0x28c2006c, 0x1440fff3,
+                        0x24a5002c)
+    # s2 retains the set pointer. Its +16 field is ORed into the flags,
+    # then its +20 field is complemented and ANDed with the result.
+    check_storage_words(targets, 'MAIN', 'sub_800284C8', 0x10, 0x00a09021)
+    check_storage_words(targets, 'MAIN', 'sub_800284C8', 0x174, 0x8e040010, 0x8e430010, 0x8c820000, 0,
+                        0x00431025, 0xac820000, 0x8e040010, 0x8e420014, 0x8c830000, 0x00021027,
+                        0x00621824, 0xac830000, 0x8e470024)
+    check_storage_words(targets, 'MAIN', owner.name, 98 * 44, 6, 98, 0, 0, 0x80000002, 12, 0x80109624)
+    check_storage_words(targets, 'MAIN', owner.name, 99 * 44, 0x10020, 99, 0, 0, 2, 0x8000000c, 0x80109774)
+    head, label, tail = owner.path.read_text().partition('gActionInfo:\n')
+    lines = tail.splitlines(keepends=True)
+    for off, value in ACTION_MASKS.items():
+        name = f'D_{value:08X}'
+        if (not label or len(lines) < 1188 or lines[off // 4].split() != ['.word', name]
+                or owner.bindings.get(name) != value):
+            raise ValueError('Unexpected CAS mask declaration')
+        lines[off // 4] = f'\t.word\t{value:#x}\n'
+    # split_animation_lists produced this private copy of the compiler assembly.
+    owner.path.write_text(head + label + ''.join(lines))
+    owner.numeric = ACTION_MASKS.copy()
+
+
 def assemble_data(units, folder):
     """Separate cc1 label blocks so an unresolved table cannot hide its neighbors."""
     groups = defaultdict(dict)
@@ -6386,6 +6420,94 @@ def object_link(folder, units, imports, targets, gp, report, first, direct, *, d
                 calls={pool[k].name: priorities.get(k, direct.get(k)) for k in sorted(callers)})
 
 
+def action_sequence(address, resident, targets):
+    """Follow the CASInit halfword walk across contiguous providers until its negative sentinel."""
+    peers = set()
+    spans = {u.start: (k, u) for k, u in resident.items() if not u.code and not u.storage}
+    start = next((base for base, (_, u) in spans.items() if base <= address < base + u.size), None)
+    if start is None or (address - start) % 24:
+        return None
+    while start in spans:
+        k, u = spans[start]
+        peers.add(k)
+        raw = targets['MAIN', u.name]
+        while address + 2 <= start + u.size:
+            if struct.unpack_from('<h', raw, address - start)[0] < 0:
+                return peers
+            address += 24
+        if address != start + u.size:
+            return None
+        start = address
+    return None
+
+
+def action_link(folder, units, resident, imports, targets, gp, first, direct, start):
+    """Keep the per-record proof separate until every callback chain closes."""
+    table, = (u for u in units if u.bank == 'MAIN' and u.name == 'gActionInfo')
+    data, refs = word_relocations(table)
+    if (len(data) != 108 * 44 or table.numeric != ACTION_MASKS or len(refs) != 134
+            or any(off % 44 not in (24, 28, 36) for off in refs)):
+        raise ValueError('Unexpected action descriptor layout')
+    pool, local, expected = resident.copy(), imports.copy(), targets.copy()
+    required = {'CASInit', 'CASGetAnimSequence', 'CASRuleCheckFlags', 'CASSelectSequence', 'sub_800284C8'}
+    roots = [k for k, u in resident.items() if u.name in required]
+    if len(roots) != len(required):
+        raise ValueError('Missing CAS descriptor consumers')
+    records = []
+    for number in range(108):
+        off = number * 44
+        body = [str(value) for value in struct.unpack_from('<11I', data, off)]
+        # Retail repeats ID 105 in row 106. Do not renumber this row.
+        if int(body[1]) != (105 if number == 106 else number):
+            raise ValueError('Unexpected action number')
+        peers, bindings, complete = set(), {}, True
+        for field in (24, 28, 36):
+            if body[field // 4] != '0':
+                raise ValueError('Unexpected CAS pointer addend')
+            if off + field not in refs:
+                continue
+            (name, kind, section, value), = refs[off + field]
+            addr = table.bindings.get(name)
+            if (kind, section, value) != (2, 0, 0) or not addr:
+                raise ValueError('Unexpected CAS pointer relocation')
+            bindings[name] = addr
+            body[field // 4] = name
+            if field == 24:
+                providers = action_sequence(addr, resident, targets)
+            else:
+                providers = {k for k, u in resident.items() if u.start == addr and not u.storage
+                             and u.code == (field == 28) and (u.code or u.size == 32)}
+            if providers:
+                peers.update(providers)
+            else:
+                complete = False
+        if not complete:
+            continue
+        key, name = start + number, f'__sf_cas_action_{number}'
+        path = folder / f'{key}.o'
+        part = Unit('MAIN', dict(name=name, address=table.start + off, size=44), path, False, bindings, peers=peers,
+                    numeric={i - off: v for i, v in ACTION_MASKS.items() if off <= i < off + 44})
+        asm = f'.data\n.globl {name}\n{name}:\n.word ' + ', '.join(body) + '\n'
+        subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-no-pad-sections', '-o', path],
+                       input=asm.encode(), check=True)
+        local[key] = inspect(part, path)
+        if local[key] != {(symbol, 2, 0) for symbol in bindings}:
+            raise ValueError('Lost CAS descriptor relocation')
+        pool[key] = part
+        expected['MAIN', name] = targets['MAIN', table.name][off:off + 44]
+        roots.append(key)
+        records.append(number)
+    if not {2, 3, 66, 98, 99} <= set(records):
+        raise ValueError('Missing queued or flagged actions')
+    linked, edges = queued_graph(folder, 'CAS-actions', pool, local, expected, gp, first, direct, roots)
+    rows = {start + i for i in records}
+    if (not rows <= set(linked) or any(rows & edges[k] for k in linked)
+            or {pool[k].name for k in linked if first in edges[k]} != {'TextExpirePersistentStrings', 'iSndXACB',
+                                                                       'TextUpdate'}):
+        raise ValueError('Invalid CAS descriptor dependencies')
+    return dict(image='CAS-actions.elf', records=records, stride=44)
+
+
 def queue_links(folder, units, imports, targets, gp, report):
     """Keep call-path evidence separate from all ordinary provider and byte counts."""
     post, = (u for u in units if u.bank == 'MAIN' and u.name == 'sub_80015364')
@@ -6429,6 +6551,9 @@ def queue_links(folder, units, imports, targets, gp, report):
     door_key = title_key + 48 + len(report['INIT']['uncredited_object_post']['complete_handlers'])
     report['INIT']['uncredited_doors'] = object_link(folder, units, imports, targets, gp, report,
                                                      door_key, direct, door_banks=candidates)
+    action_key = door_key + 4 + len(report['INIT']['uncredited_doors']['complete_handlers'])
+    report['MAIN']['uncredited_actions'] = action_link(folder, units, resident, local, expected, gp, first,
+                                                       direct, action_key)
     for bank in report:
         pool = resident if bank == 'MAIN' else {**resident, **candidates[bank]}
         if bank == 'INIT':
@@ -6693,6 +6818,7 @@ def joint_link(config, build, units, targets, scopes, prioritize=False):
     folder = build / 'joint'
     folder.mkdir(exist_ok=True)
     split_animation_lists(units, targets, folder)
+    action_masks(units, targets)
     split_callback_lists(units, targets, folder)
     split_level_names(units, targets, folder)
     split_mode_flags(units, targets, folder)

@@ -2246,6 +2246,61 @@ def test_subway_setter_must_bind_the_objective_callback_not_the_movie_callback(t
     assert joint.close({0: movie, 1: objective, 2: caller}, imports)[0] == [0, 1, 2]
 
 
+def test_action_sequence_needs_a_complete_stride_through_the_negative_sentinel():
+    first, second = unit('first', 0x1000, False), unit('second', 0x1030, False)
+    first.row['size'], second.row['size'] = 48, 24
+    targets = {('MAIN', 'first'): bytes(48), ('MAIN', 'second'): struct.pack('<h', -1) + bytes(22)}
+    resident = {1: first, 2: second}
+    assert joint.action_sequence(0x1018, resident, targets) == {1, 2}
+    assert joint.action_sequence(0x101a, resident, targets) is None
+    for field in ('code', 'storage'):
+        setattr(second, field, True)
+        assert joint.action_sequence(0x1000, resident, targets) is None
+        setattr(second, field, False)
+    second.row['address'] += 4
+    assert joint.action_sequence(0x1000, resident, targets) is None
+    second.row['address'] -= 4
+    targets['MAIN', 'second'] = bytes(24)
+    assert joint.action_sequence(0x1000, resident, targets) is None
+
+
+def test_cas_masks_require_exact_slots_and_live_set_clear_operations(tmp_path):
+    table = unit('gActionInfo', 0x801097d4, False, D_80000002=0x80000002, D_8000000C=0x8000000c)
+    table.row['size'] = 108 * 44
+    table.path = tmp_path / 'actions.s'
+    lines = ['\t.word\t0\n'] * 1188
+    lines[1082] = '\t.word\tD_80000002\n'
+    lines[1094] = '\t.word\tD_8000000C\n'
+    table.path.write_text('gActionInfo:\n' + ''.join(lines))
+    raw = bytearray(table.size)
+    struct.pack_into('<7I', raw, 98 * 44, 6, 98, 0, 0, 0x80000002, 12, 0x80109624)
+    struct.pack_into('<7I', raw, 99 * 44, 0x10020, 99, 0, 0, 2, 0x8000000c, 0x80109774)
+    init, enter, player = bytearray(0x90), bytearray(0x1a8), bytearray(0x40)
+    struct.pack_into('<6I', player, 0x28, 0x3c058011, 0x24a597d4, 0x3c068013, 0x24c69a90, 0x0c00a22f, 0x24070014)
+    struct.pack_into('<13I', init, 0x58, 0x8ca30018, 0, 0x84620000, 0, 0x04400003, 0x24630018, 0x0800a246,
+                     0x24840001, 0xa4a4002a, 0x24c60001, 0x28c2006c, 0x1440fff3, 0x24a5002c)
+    struct.pack_into('<I', enter, 0x10, 0x00a09021)
+    struct.pack_into('<13I', enter, 0x174, 0x8e040010, 0x8e430010, 0x8c820000, 0, 0x00431025, 0xac820000,
+                     0x8e040010, 0x8e420014, 0x8c830000, 0x00021027, 0x00621824, 0xac830000, 0x8e470024)
+    targets = {('MAIN', 'gActionInfo'): raw, ('MAIN', 'CASInit'): init,
+               ('MAIN', 'sub_800284C8'): enter, ('MAIN', 'PlayerCASInit'): player}
+    for buf, off in ((raw, 4328), (raw, 4376), (init, 0x80), (init, 0x88), (player, 0x2c),
+                     (enter, 0x178), (enter, 0x184), (enter, 0x190), (enter, 0x198), (enter, 0x19c)):
+        buf[off] ^= 4
+        with pytest.raises(ValueError, match='storage witness'):
+            joint.action_masks([table], targets)
+        buf[off] ^= 4
+    table.bindings['D_80000002'] += 4
+    with pytest.raises(ValueError, match='mask declaration'):
+        joint.action_masks([table], targets)
+    table.bindings['D_80000002'] -= 4
+    joint.action_masks([table], targets)
+    assert table.numeric == {4328: 0x80000002, 4376: 0x8000000c}
+    lines = table.path.read_text().splitlines()[1:]
+    assert lines[1082].split() == ['.word', '0x80000002']
+    assert lines[1094].split() == ['.word', '0x8000000c']
+
+
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
 def test_animation_lists_keep_each_compiler_word_and_provider_dependency(tmp_path):
     source = tmp_path / 'source.s'
