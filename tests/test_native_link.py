@@ -2987,6 +2987,69 @@ def test_queued_path_requires_both_ranges_and_original_branch_and_relocations(tm
     with pytest.raises(ValueError, match='control flow'):
         split(relocs)
 
+    code[0x120] ^= 1
+    struct.pack_into('<6I', raw, 0x24, 0xafb10044, 0x00e08821, 0xafb20048, 0x00809021, 0xafb40050, 0x00a0a021)
+    struct.pack_into('<27I', raw, 0x128, 0x1622000b, 0x3402fffe, 0x324200ff, 0x00021840, 0x00621821,
+                     0x00031880, 0xae15000c, 0x3c018010, 0x00230821, 0x8c222ae0, 0x08005539, 0,
+                     0x1622000e, 0x3402fffd, 0x324300ff, 0x00031040, 0x00431021, 0x3c038013,
+                     0x8c630c8c, 0x00021080, 0x00431021, 0x8c420004, 0, 0x0040f809,
+                     0x02002021, 0x080055aa, 0)
+    code[0x24:0x3c] = raw[0x24:0x3c]
+    code[0x128:0x194] = raw[0x128:0x194]
+    for at, dest in ((0x150, 0x180), (0x18c, 0x344)):
+        struct.pack_into('<I', code, at, 0x08000000 | dest // 4)
+        relocs.append(f'.reloc {post.name}+{at},R_MIPS_26,{post.name}')
+    for hi, lo, name in ((0x144, 0x14c, 'SfSysGlobalMessageHandlers'), (0x16c, 0x170, 'SfSysLevelMessageTable')):
+        relocs += [f'.reloc {post.name}+{hi},R_MIPS_HI16,{name}', f'.reloc {post.name}+{lo},R_MIPS_LO16,{name}']
+        struct.pack_into('<H', code, hi, 0)
+        struct.pack_into('<H', code, lo, 0)
+
+    def immediate():
+        native_sdk.assemble_text(tmp_path, 0, post, code, relocs)
+        return joint.queue_parts(tmp_path, post, 1, {}, {('MAIN', post.name): raw}, level=True)
+
+    parts = immediate()
+    assert [(p.start - post.start, p.size) for p in parts.values()] == [(0, 0x194), (0x344, 0x34)]
+    assert parts[1].bindings[parts[2].name] == post.start + 0x344
+    for data, off in ((code, 0x150), (code, 0x18c), (raw, 0x28), (raw, 0x158), (raw, 0x17c), (raw, 0x184)):
+        data[off] ^= 1
+        with pytest.raises(ValueError):
+            immediate()
+        data[off] ^= 1
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_level_post_requires_fixed_recipient_priority_and_no_late_entry(tmp_path):
+    post = unit('sub_80015364', 0x80015364)
+    caller = unit('MainLoop', 0x800145b4, SysPostMessage=post.start)
+    caller.row['size'] = 0x170
+    raw = bytearray(caller.size)
+    struct.pack_into('<9I', raw, 0xfc, 0x2c62000a, 0x104000bb, 0x00031080, 0x3c018001, 0x00220821,
+                     0x8c220018, 0, 0x00400008, 0)
+    struct.pack_into('<6I', raw, 0x12c, 0x14400005, 0x24040004, 0x0c0058a7, 0, 0x08005269, 0)
+    struct.pack_into('<8I', raw, 0x144, 0x24050005, 0x3406fffe, 0x3407fffe, 0xafa00010, 0xafa00014,
+                     0xafa00018, 0x0c000000, 0xafa0001c)
+    table = bytearray(64)
+    targets = {('MAIN', caller.name): raw, ('MAIN', caller.name, 'table'): table}
+
+    def check():
+        native_sdk.assemble_text(tmp_path, 0, caller, raw, ['.reloc MainLoop+348,R_MIPS_26,SysPostMessage'])
+        return joint.level_post_input(tmp_path, 1, caller, 0x144, 4, 'SysPostMessage', post, {}, targets)
+
+    assert check().size == 32
+    for off in (0xfc, 0x110, 0x12c, 0x130, 0x13c, 0x144, 0x148, 0x14c, 0x160):
+        raw[off] ^= 1
+        with pytest.raises(ValueError):
+            check()
+        raw[off] ^= 1
+    struct.pack_into('<I', table, 24, caller.start + 0x144)
+    with pytest.raises(ValueError, match='switch'):
+        check()
+    struct.pack_into('<I', table, 24, caller.start + 0x120)
+    struct.pack_into('<I', raw, 0, 0x10000051)
+    with pytest.raises(ValueError, match='Branch into immediate'):
+        check()
+
 
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
 def test_buffered_load_requires_real_boundary_objects_and_original_displacement(tmp_path):

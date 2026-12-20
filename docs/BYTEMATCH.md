@@ -926,8 +926,8 @@ are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
 The US joint link with `--prioritize` matched all 19 module ELFs and
-38 separate probes against the US 1.0 inputs. An independent
-comparison of the initialized sections in all 57 images also matched
+39 separate probes against the US 1.0 inputs. An independent
+comparison of the initialized sections in all 58 images also matched
 US 1.1. The table counts each provider once and excludes the probes.
 
 Compared with `495c73d3`, the link gained 52 MAIN code inputs and
@@ -1255,6 +1255,21 @@ relocations. It omits immediate
 priority-five handling, including the three special recipients
 (`0xFFFF`, `0xFFFE` and `0xFFFD`) and the object dispatch path through
 the unresolved table at `0x801028A4`.
+
+A separate `LEVEL-post.elf` checks the priority-five calls from
+`MainLoop` and `SysExecute` (message 4) and `ENTEROverlay` (message 1).
+All three pass `0xFFFE` as source and recipient. The check covers the
+argument setup, each call and its delay slot, and rejects branches
+that bypass the setup. For `MainLoop`, it also checks the switch
+destinations and the branch delay slot that supplies message 4.
+
+The probe links the dispatcher at `+0x000..+0x193` and its return at
+`+0x344..+0x377`. The jump at `+0x18C` retains its original
+`R_MIPS_26` destination using the start of the return range. The level
+table pointer at `0x80130C8C` selects 12-byte rows with callbacks at
+offsets 8 and 4. The runtime callback targets remain unresolved. The
+report lists the three sites in `uncredited_level_posts` and gives no
+whole-function credit for these ranges.
 
 The report lists the functions, direct callers and priorities in
 `uncredited_queue`. A single priority remains an integer. Multiple

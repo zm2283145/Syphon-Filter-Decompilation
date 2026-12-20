@@ -4680,8 +4680,8 @@ def queue_path(text):
         raise ValueError('Unexpected queued message control flow')
 
 
-def queue_parts(folder, post, first, imports, targets):
-    """Keep both compiler ranges of the queued path, at their original addresses."""
+def queue_parts(folder, post, first, imports, targets, level=False):
+    """Keep the two compiler ranges for one reviewed form of dispatch."""
     if post.start != 0x80015364 or post.size != 0x378:
         raise ValueError('Unexpected message entry extent')
     name = post.name
@@ -4697,7 +4697,19 @@ def queue_parts(folder, post, first, imports, targets):
     text = elf['sections'][index]['data']
     queue_path(text)
     rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
-    required = {0xc4: (4, '__sf_post_entry')}
+    ranges = ((0, 0x128, '__sf_post_entry'), (0x28c, 0x378, '__sf_post_queue'))
+    jumps = {0xc4: 0x10c}
+    if level:
+        ranges = ((0, 0x194, '__sf_level_entry'), (0x344, 0x378, '__sf_level_return'))
+        jumps.update({0x150: 0x180, 0x18c: 0x344})
+        check_storage_words(targets, 'MAIN', name, 0x24, 0xafb10044, 0x00e08821, 0xafb20048,
+                            0x00809021, 0xafb40050, 0x00a0a021)
+        check_storage_words(targets, 'MAIN', name, 0x128, 0x1622000b, 0x3402fffe, 0x324200ff,
+                            0x00021840, 0x00621821, 0x00031880, 0xae15000c, 0x3c018010,
+                            0x00230821, 0x8c222ae0, 0x08005539, 0, 0x1622000e, 0x3402fffd,
+                            0x324300ff, 0x00031040, 0x00431021, 0x3c038013, 0x8c630c8c, 0x00021080,
+                            0x00431021, 0x8c420004, 0, 0x0040f809, 0x02002021, 0x080055aa, 0)
+    required = {off: (4, ranges[0][2] if dest < ranges[0][1] else ranges[1][2]) for off, dest in jumps.items()}
     for symbol, pairs in (
         ('SfSysMessageQueue', ((0x54, 0x58), (0x28c, 0x290), (0x2b0, 0x2b8), (0x2c8, 0x2d0),
                                (0x2e0, 0x2e8), (0x31c, 0x320))),
@@ -4706,28 +4718,42 @@ def queue_parts(folder, post, first, imports, targets):
     ):
         for hi, lo in pairs:
             required[hi], required[lo] = (5, symbol), (6, symbol)
+    if level:
+        required = {off: row for off, row in required.items() if off < 0x194}
+        for hi, lo, symbol in ((0x144, 0x14c, 'SfSysGlobalMessageHandlers'),
+                               (0x16c, 0x170, 'SfSysLevelMessageTable')):
+            required[hi], required[lo] = (5, symbol), (6, symbol)
     parts = {}
-    for key, (start, end, label) in enumerate(((0, 0x128, '__sf_post_entry'),
-                                              (0x28c, 0x378, '__sf_post_queue')), first):
+    for key, (start, end, label) in enumerate(ranges, first):
         part = Unit('MAIN', dict(name=label, address=post.start + start, size=end - start),
-                    folder / f'{key}.o', True, post.bindings)
+                    folder / f'{key}.o', True, post.bindings.copy())
+        body = bytearray(text[start:end])
         relocs = []
         for off, info in struct.iter_unpack('<II', rel):
             if not start <= off < end:
                 continue
             sym, kind = elf['symbols'][info >> 8], info & 255
             if sym['section']:
-                if (sym['section'] != index or sym['value'] or off != 0xc4 or kind != 4
-                        or struct.unpack_from('<I', text, off)[0] != 0x08000043):
+                word, = struct.unpack_from('<I', text, off)
+                if (sym['section'] != index or sym['value'] or off not in jumps or kind != 4
+                        or word != 0x08000000 | (jumps[off] >> 2)):
                     raise ValueError('Unexpected local message jump')
                 target = label
+                if not start <= jumps[off] < end:
+                    # The epilogue now has its own input. Rebase the original
+                    # R_MIPS_26 addend from .text + 0x344 to that input + 0.
+                    dest, _, target = ranges[1]
+                    if jumps[off] != dest:
+                        raise ValueError('Unexpected message return offset')
+                    part.bindings[target] = post.start + dest
+                    struct.pack_into('<I', body, off - start, word - (dest >> 2))
             else:
                 target = sym['name']
             if required.pop(off, None) != (kind, target):
                 raise ValueError('Unexpected queued relocation: ' + target)
             relocation = {4: 'R_MIPS_26', 5: 'R_MIPS_HI16', 6: 'R_MIPS_LO16'}[kind]
             relocs.append(f'.reloc {label}+{off - start},{relocation},{target}')
-        assemble_text(folder, key, part, text[start:end], relocs)
+        assemble_text(folder, key, part, body, relocs)
         imports[key] = inspect(part, part.path)
         if not isinstance(imports[key], set):
             raise ValueError('Invalid message range: ' + str(imports[key]))
@@ -4737,6 +4763,94 @@ def queue_parts(folder, post, first, imports, targets):
         raise ValueError('Missing queued relocations')
     parts[first].peers.add(first + 1)
     return parts
+
+
+LEVEL_POSTS = (
+    ('MAIN', 'MainLoop', 0x144, 4, 'SysPostMessage'),
+    ('MAIN', 'SysExecute', 0x70, 4, 'sub_80015364'),
+    ('INIT', 'ENTEROverlay', 0x6ec, 1, 'sf_enter_SysPostMessage'),
+)
+
+
+def level_post_input(folder, key, caller, start, message, symbol, post, imports, targets):
+    """Prove priority five and level recipient on each path into the direct call."""
+    name, bank = caller.name, caller.bank
+    words = [0x24040000 | message, 0x24050005, 0x3406fffe, 0x3407fffe]
+    required = {}
+    if name == 'MainLoop':
+        # Taken branch with the message number in its delay slot.
+        check_storage_words(targets, bank, name, 0xfc, 0x2c62000a, 0x104000bb, 0x00031080,
+                            0x3c018001, 0x00220821, 0x8c220018, 0, 0x00400008, 0)
+        check_storage_words(targets, bank, name, 0x12c, 0x14400005, 0x24040004,
+                            0x0c0058a7, 0, 0x08005269, 0)
+        words = words[1:]
+        table = targets[bank, name, 'table']
+        if len(table) != 64 or any(start <= value - caller.start < start + 32
+                                   for value, in struct.iter_unpack('<I', table[24:])):
+            raise ValueError('Unexpected immediate post switch')
+    if name == 'ENTEROverlay':
+        words.extend((0x2402ffff, 0x3c010000, 0xa0200000, 0x3c010000, 0xa0200000, 0x3c010000, 0xac220000))
+        for off, field in ((0x700, 'sf_enter_alerted_80116A95'), (0x708, 'sf_enter_failed_80116B24'),
+                           (0x710, 'sf_enter_word_80116B4C')):
+            required[off], required[off + 4] = (5, field), (6, field)
+    words.extend((0xafa00010, 0xafa00014, 0xafa00018, 0x0c000000, 0xafa0001c))
+    end = start + len(words) * 4
+    required[end - 8] = (4, symbol)
+    elf = read_elf(caller.path)
+    code, = (s['data'] for s in elf['sections'] if s['name'] == '.text')
+    rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
+    if caller.bindings.get(symbol) != post.start or code[start:end] != struct.pack(f'<{len(words)}I', *words):
+        raise ValueError('Unexpected immediate post arguments: ' + name)
+    for i, (word,) in enumerate(struct.iter_unpack('<I', targets[bank, name])):
+        op, site = word >> 26, i * 4
+        if op in (1, 4, 5, 6, 7):
+            dest = site + 4 + 4 * signed_low(word)
+        elif op == 2:
+            dest = (0x80000000 | (word & 0x3ffffff) << 2) - caller.start
+        elif op == 0 and word & 63 == 8 and word != 0x03e00008:
+            if name == 'MainLoop' and site == 0x118 and word == 0x00400008:
+                continue
+            raise ValueError('Unexpected computed level jump: ' + name)
+        else:
+            continue
+        if start <= dest < end and not (name == 'MainLoop' and site == 0x12c and dest == start):
+            raise ValueError('Branch into immediate post: ' + name)
+    label = '__sf_level_' + name
+    part = Unit(bank, dict(name=label, address=caller.start + start, size=end - start),
+                folder / f'{key}.o', True, caller.bindings)
+    relocs = []
+    for off, info in struct.iter_unpack('<II', rel):
+        if start <= off < end:
+            sym, kind = elf['symbols'][info >> 8], info & 255
+            if sym['section'] or sym['value'] or required.pop(off, None) != (kind, sym['name']):
+                raise ValueError('Unexpected immediate post relocation: ' + name)
+            relocation = {4: 'R_MIPS_26', 5: 'R_MIPS_HI16', 6: 'R_MIPS_LO16'}[kind]
+            relocs.append(f".reloc {label}+{off - start},{relocation},{sym['name']}")
+    if required:
+        raise ValueError('Missing immediate post relocation: ' + name)
+    assemble_text(folder, key, part, code[start:end], relocs)
+    imports[key] = inspect(part, part.path)
+    if not isinstance(imports[key], set) or (symbol, 4, 0) not in imports[key]:
+        raise ValueError('Invalid immediate post input: ' + name)
+    targets[bank, label] = targets[bank, name][start:end]
+    return part
+
+
+def level_posts(folder, post, first, resident, units, imports, targets, gp):
+    local, expected = imports.copy(), targets.copy()
+    parts = queue_parts(folder, post, first, local, expected, level=True)
+    pool = {k: u for k, u in resident.items() if u.storage or u.name == 'D_80102ACC'}
+    roots, rows = [], []
+    for key, (bank, name, start, message, symbol) in enumerate(LEVEL_POSTS, first + 2):
+        caller, = (units[k] for k in imports if units[k].bank == bank and units[k].name == name)
+        parts[key] = level_post_input(folder, key, caller, start, message, symbol, post, local, expected)
+        roots.append(key)
+        rows.append(dict(caller=name, site=hex(parts[key].start + parts[key].size - 8), message=message))
+    pool.update(parts)
+    linked, edges = queued_graph(folder, 'LEVEL-post', pool, local, expected, gp, first, dict.fromkeys(roots, 5), roots)
+    if set(roots) != {k for k in linked if first in edges[k]} or first + 1 not in edges[first]:
+        raise ValueError('Incomplete level message proof')
+    return dict(image='LEVEL-post.elf', priority=5, recipient=0xfffe, calls=rows)
 
 
 QUEUED_CAS_LISTS = (
@@ -4989,6 +5103,7 @@ def queue_links(folder, units, imports, targets, gp, report):
     base = {**candidates['MAIN'], **parts}
     main, _, _ = select_providers(base, local)
     resident = {k: base[k] for k in main}
+    report['MAIN']['uncredited_level_posts'] = level_posts(folder, post, first + 2, resident, units, imports, targets, gp)
     interface = resident.copy()
     for bank in report:
         pool = resident if bank == 'MAIN' else {**resident, **candidates[bank]}
