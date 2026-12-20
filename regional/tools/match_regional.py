@@ -30,18 +30,98 @@ from probe_matching import ABSOLUTE_EXTERNS_FLAG
 ASSEMBLER_FLAGS = {'-G0', '-G8', '--dont-force-G0', '--expand-div', '--absolute-la'}
 
 
+def us_asm_coordinates(fn):
+    """The source auditor optionally reads the US disc. Give it US coordinates only."""
+    if fn.get('original_inline_asm') != 'debug_assert_asm' and not fn.get('load_delay_sites'):
+        return fn
+    us = json.loads((ROOT / 'config/ps1_matching.json').read_text())
+    row, = (entry for entry in us['functions'] if entry['name'] == fn['name'])
+    if row['address'] != fn['us_address'] or row['size'] != fn['size']:
+        raise ValueError(fn['name'] + ': original ASM needs a same-size US counterpart')
+    delta = int(row['address'], 16) - int(fn['address'], 16)
+    ranges = [[hex(int(x, 16) + delta) for x in span] for span in fn['original_inline_asm_ranges']]
+    result = dict(fn, address=row['address'], original_inline_asm_ranges=ranges)
+    if fn.get('original_inline_asm') == 'debug_assert_asm':
+        if (row.get('original_inline_asm') != 'debug_assert_asm'
+                or ranges != [[x.lower() for x in span] for span in row['original_inline_asm_ranges']]):
+            raise ValueError(fn['name'] + ': regional debug ASM ranges differ from the US declaration')
+    if 'load_delay_sites' in fn:
+        result['load_delay_sites'] = [hex(int(x, 16) + delta) for x in fn['load_delay_sites']]
+    return result
+
+
+def check_debug_ranges(fn, uses, code, ranges):
+    """Check the linked conditional stack tests and break in source order, including delay slots."""
+    from audit_forced_matches import is_break_word, is_sp_branch_word
+    actual = []
+    for start, end in ranges:
+        off = start
+        while off < end:
+            word, = struct.unpack_from('<I', code, off)
+            if is_break_word(word):
+                actual.append('SF_BREAK')
+                off += 4
+                continue
+            displacement, = struct.unpack_from('<h', code, off)
+            target = off + 4 + 4 * displacement
+            if (not is_sp_branch_word(word) or off + 8 > end or code[off + 4:off + 8] != bytes(4)
+                    or not 0 <= target < len(code)):
+                raise ValueError(fn['name'] + ': invalid regional stack test or delay slot')
+            actual.append('SF_SP_TEST_BGEZ' if word >> 16 & 1 else 'SF_SP_TEST_BLTZ')
+            off += 8
+    if actual != [u.split('(')[0] for u in uses]:
+        raise ValueError(fn['name'] + ': regional debug ASM differs from source')
+
+
+def shared_restore(fn, code, ranges):
+    """Recognize two exclusive scratch calls whose compiler joined both restores."""
+    if len(ranges) != 3 or 'load_delay_asm' not in fn.get('forced_match', []):
+        return False
+    (first, a), (second, b), (restore, end) = ranges
+    base = int(fn['address'], 16)
+    if not (0 <= first < a < second < b < restore < end <= len(code) - 4
+            and a + 16 <= second - 8 and b + 8 == restore
+            and [int(x, 16) - base for x in fn['load_delay_sites']] == [end]):
+        return False
+    # Both enters are followed by jal + nop. The first returns to a local j + nop,
+    # the second falls through. The path without a call skips the restore.
+    call1, delay1, jump, delay2 = struct.unpack_from('<4I', code, a)
+    call2, delay3 = struct.unpack_from('<2I', code, b)
+    branch1, branch2 = first - 8, second - 8
+
+    def bne_to(site, target):
+        word, = struct.unpack_from('<I', code, site)
+        displacement, = struct.unpack_from('<h', code, site)
+        return word >> 26 == 5 and site + 4 + 4 * displacement == target
+
+    return (call1 >> 26 == call2 >> 26 == 3 and delay1 == delay2 == delay3 == 0
+            and jump >> 26 == 2 and ((base + a + 12) & 0xf0000000 | (jump & 0x3ffffff) << 2) == base + restore
+            and branch1 >= 0 and bne_to(branch1, a + 16) and bne_to(branch2, end)
+            and code[end:end + 4] == bytes(4))
+
+
 def check_original_asm(fn, body, code=None):
     from audit_forced_matches import bodies_in, check_original_inline_asm, inline_asm_uses
     variants = bodies_in([body]).get(fn['name'], [])
     uses = [u for source, _ in variants for u in inline_asm_uses(source)]
     if not any(k in fn for k in ('original_inline_asm', 'original_inline_asm_ranges')) and not any(
-            u.startswith('SF_SPAD_STACK_') for u in uses):
+            u.startswith(('SF_SPAD_STACK_', 'SF_SP_TEST_', 'SF_BREAK(')) for u in uses):
         return
-    errors = check_original_inline_asm(fn, variants, 'MAIN')
+    errors = check_original_inline_asm(us_asm_coordinates(fn), variants, 'MAIN')
     if errors:
         raise ValueError('; '.join(errors))
     if code is None or 'original_inline_asm' not in fn:
         return
+    first = int(fn['address'], 16)
+    ranges = [(int(a, 16) - first, int(b, 16) - first) for a, b in fn['original_inline_asm_ranges']]
+    if len(code) != fn['size']:
+        raise ValueError(fn['name'] + ': regional original ASM needs the complete linked function')
+    for site in fn.get('load_delay_sites', []):
+        off = int(site, 16) - first
+        if code[off:off + 4] != bytes(4):
+            raise ValueError(fn['name'] + ': regional load delay is not a nop')
+    if fn['original_inline_asm'] == 'debug_assert_asm':
+        return check_debug_ranges(fn, uses, code, ranges)
     if fn['original_inline_asm'] != 'scratchpad_stack_switch':
         raise ValueError('Regional original ASM needs independently checked instruction ranges')
     enter = [(15, 0, 1, 0x1f80), (43, 1, 29, 0), (15, 0, 29, 0x1f80), (13, 29, 29, 0x3e0)]
@@ -49,10 +129,11 @@ def check_original_asm(fn, body, code=None):
     patterns = {'SF_SPAD_STACK_ENTER': enter, 'SF_SPAD_STACK_LEAVE': leave,
                 'SF_SPAD_STACK_LEAVE_WAIT': leave + [(0, 0, 0, 0)]}
     expected = [patterns[u.split('(')[0]] for u in uses if u.split('(')[0] in patterns]
-    first = int(fn['address'], 16)
-    ranges = [(int(a, 16) - first, int(b, 16) - first) for a, b in fn['original_inline_asm_ranges']]
     actual = [[(word >> 26, word >> 21 & 31, word >> 16 & 31, word & 65535)
                for word, in struct.iter_unpack('<I', code[a:b])] for a, b in ranges]
+    if (expected == [enter, leave, enter, leave] and actual == [enter, enter, leave]
+            and shared_restore(fn, code, ranges)):
+        return
     if actual != expected:
         raise ValueError(fn['name'] + ': original ASM ranges differ from the declared stack switches')
 

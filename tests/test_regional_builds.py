@@ -234,3 +234,59 @@ def test_regional_report_compacts_whole_percentages_only_when_needed(monkeypatch
     monkeypatch.setattr(report_regional, 'size_limit', lambda path: len(encoded) - 1)
     with pytest.raises(ValueError, match='unchanged source-only size limit'):
         report_regional.report_bytes(raw, version)
+
+
+def test_regional_shared_restore_requires_both_call_paths_and_delay(monkeypatch, tmp_path):
+    import struct
+    import audit_forced_matches
+    from match_regional import check_original_asm
+    monkeypatch.setattr(audit_forced_matches, 'RETAIL_EXE', tmp_path / 'no-disc')
+    name, base = 'MovementGobjMoveCAS', 0x80010000
+    row = dict(name=name, us_address='0x8004B7C4', address=hex(base), size=184,
+               original_inline_asm='scratchpad_stack_switch', forced_match=['load_delay_asm'],
+               load_delay_sites=[hex(base + 164)],
+               original_inline_asm_ranges=[[hex(base + a), hex(base + b)]
+                                           for a, b in [(80, 96), (132, 148), (156, 164)]])
+    body = matching.source_bodies()[name][1]
+    code = bytearray(row['size'])
+    for start in (80, 132):
+        struct.pack_into('<5I', code, start, 0x3c011f80, 0xac3d0000, 0x3c1d1f80, 0x37bd03e0, 3 << 26)
+        struct.pack_into('<I', code, start - 8, (5 << 26) | 9)
+    struct.pack_into('<I', code, 104, (2 << 26) | ((base + 156) >> 2 & 0x3ffffff))
+    struct.pack_into('<2I', code, 156, 0x3c1d1f80, 0x8fbd0000)
+    check_original_asm(row, body, code)
+    for offset in (72, 80, 100, 104, 108, 124, 132, 152, 156, 164):
+        bad = bytearray(code)
+        bad[offset] ^= 1
+        with pytest.raises(ValueError):
+            check_original_asm(row, body, bad)
+    with pytest.raises(ValueError):
+        check_original_asm(dict(row, load_delay_sites=[hex(base + 168)]), body, code)
+
+
+def test_regional_debug_assert_uses_registered_ranges_and_linked_tests(monkeypatch, tmp_path):
+    import struct
+    import audit_forced_matches
+    from match_regional import check_original_asm
+    monkeypatch.setattr(audit_forced_matches, 'RETAIL_EXE', tmp_path / 'no-disc')
+    name, base = 'EGSDebugAssert', 0x80010000
+    row = dict(name=name, us_address='0x800DDC34', address=hex(base), size=240,
+               original_inline_asm='debug_assert_asm', forced_match=['asm_barrier'],
+               original_inline_asm_ranges=[[hex(base + a), hex(base + b)]
+                                           for a, b in [(40, 48), (140, 152)]])
+    body = matching.source_bodies()[name][1]
+    code = bytearray(row['size'])
+    for start in (40, 144):
+        struct.pack_into('<I', code, start, 0x07a10002)
+    struct.pack_into('<I', code, 140, 0x200d)
+    check_original_asm(row, body, code)
+    for offset in (42, 44, 140, 146, 148):
+        bad = bytearray(code)
+        bad[offset] ^= 1
+        with pytest.raises(ValueError):
+            check_original_asm(row, body, bad)
+    with pytest.raises(ValueError):
+        check_original_asm({k: v for k, v in row.items() if not k.startswith('original_inline_asm')}, body, code)
+    row['original_inline_asm_ranges'][0] = [hex(base + 44), hex(base + 52)]
+    with pytest.raises(ValueError):
+        check_original_asm(row, body, code)
