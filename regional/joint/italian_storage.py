@@ -155,5 +155,8 @@ def add_fields(units, providers, folder, image, version, ledger, profile):
         raise ValueError('Missing reviewed array caller')
     if not spans:
         raise ValueError('No verified PAL BSS fields')
+    from pal_storage import reviewed_fields
+    for span, proof in reviewed_fields(folder, providers, us, globals_, retail, version, ledger, image, us_range, bounds):
+        spans.setdefault(span, proof)
     emit_storage(units, folder, 'MAIN', spans)
     return bounds

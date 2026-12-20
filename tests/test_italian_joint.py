@@ -538,6 +538,7 @@ def test_all_pal_profiles_select_reviewed_caller_and_data_pairs(key):
     from italian_data import data_profile, direct_words, paired_words, load_main_data
     from italian_math import CALLS
     from italian_storage import ARRAY_CALLERS
+    from pal_storage import SITES
     profile = joint.PROFILES[key]
     version, = joint.load_versions([key])
     ledger = joint.ledger_for(version)
@@ -550,6 +551,10 @@ def test_all_pal_profiles_select_reviewed_caller_and_data_pairs(key):
     for name, (caller, offset) in (assembly | sdk | CALLS).items():
         assert name in bindings and name not in functions
         assert offset % 4 == 0 and 0 <= offset <= functions[caller]['size'] - 4
+    for caller, sites in SITES.items():
+        for symbol, hi, lo in sites:
+            assert symbol in bindings
+            assert hi % 4 == lo % 4 == 0 and 0 <= hi < lo <= functions[caller]['size'] - 4
     assert profile.omitted_arrays <= ARRAY_CALLERS
     assert (ARRAY_CALLERS - profile.omitted_arrays) <= functions.keys()
     objects, words, aliases, readers = data_profile(profile)
@@ -572,3 +577,47 @@ def test_all_pal_profiles_select_reviewed_caller_and_data_pairs(key):
     assert paired_words(aliases, sources, us, regional).keys() == aliases.keys()
     expected = {joint.VERSION: (71, 5), 'SCES_019.10_MAIN': (46, 4)}
     assert (len(words), len(aliases)) == expected.get(key, (44, 4))
+
+
+@pytest.mark.parametrize('fault', ['solver', 'hi', 'lo', 'missing', 'duplicate'])
+def test_collision_parameters_require_paired_operands_and_the_solver_call(fault):
+    from pal_storage import checked_sites
+    params = 'SfCollisionSolveParams_8011E980'
+    rows = 'SfCollisionSolveRows_8011E940'
+    solver = 'EGSMathINT_SolveLinear2VectorEquationForParameters'
+    symbols = [{'name': s} for s in ('', params, rows, solver)]
+    refs = [(0x6fc, 1, 5), (0x700, 1, 6), (0x704, 2, 5), (0x708, 2, 6),
+            (0x70c, 3, 4), (0x714, 1, 5), (0x718, 1, 6)]
+
+    def inspect():
+        raw = b''.join(struct.pack('<II', site, index << 8 | kind) for site, index, kind in refs)
+        return checked_sites('sub_8007159C', {'sections': [{'name': '.rel.text', 'data': raw}], 'symbols': symbols})
+
+    assert inspect()[0x70c] == (solver, 4)
+    if fault == 'solver':
+        symbols[3]['name'] = 'EGSMathFIXDiv'
+    elif fault == 'hi':
+        refs[0] = (0x6fc, 2, 5)
+    elif fault == 'lo':
+        refs[1] = (0x700, 1, 5)
+    elif fault == 'missing':
+        refs.pop()
+    else:
+        refs.append(refs[0])
+    with pytest.raises(ValueError):
+        inspect()
+
+
+def test_joystick_row_transfer_keeps_the_gap_and_respects_both_startup_ranges():
+    from pal_storage import transfer
+    left, right = {'mJoyBtnInfo': 0x1000}, {'mJoyBtnInfo': 0x8000}
+    source = ('MAIN', 'JoystickCopyConfig0To7', 8, 'mJoyBtnInfo')
+    proof = (0x1000 + 7 * 384, 384, source)
+    us, pal = (0x1000, 0x1c00), (0x8000, 0x8c00)
+    assert transfer(proof, left, right, us, pal) == ((0x8a80, 384), source + (7 * 384,))
+    with pytest.raises(ValueError):
+        transfer(proof, left, right, (0x1000, 0x1bff), pal)
+    with pytest.raises(ValueError):
+        transfer(proof, left, right, us, (0x8000, 0x8bff))
+    with pytest.raises(ValueError):
+        transfer(proof, left, {'mJoyBtnInfo': 0x7fff}, us, pal)

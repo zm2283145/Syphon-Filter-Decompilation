@@ -1712,18 +1712,27 @@ and field offsets as the US linker review. This covers 16 array spans
 including the particle pool of 160 records at 104 bytes each. The
 Italian sound initialization assertion has its own source line.
 The verifier checks that difference at the named assertion call.
-The arrays contain 22 of the 813 individual field witnesses. The
-linker checks 807 distinct NOBITS contributions totaling 26,930 bytes.
+The arrays contain 22 of the 813 individual field witnesses.
+
+Seven more callers establish collision and joystick storage in each
+PAL release. The verifier links each fresh PAL object twice with its
+US and regional bindings. The complete function must match each
+original. Named relocations tie the US linker checks to each PAL
+field. This covers the first parameter read through a saved register
+after the solver call, the fake face pool, collision box arrays and
+joystick binding rows 0, 1, 3 and 7. Gaps between rows remain unclaimed.
+The ten distinct ranges contain six previously observed words.
+The Italian link checks 811 NOBITS contributions totaling 34,096 bytes.
 These occupy memory only and receive zero initialized-data credit.
 
 | Additional options with `--with-storage` | Linked functions | Code bytes | Initialized bytes |
 | --- | ---: | ---: | ---: |
-| None | 372 | 54,416 | 0 |
-| `--sdk-dir` | 442 | 69,948 | 0 |
-| `--with-data` | 523 | 78,784 | 1,588 |
-| `--sdk-dir` and `--with-data` | 734 | 138,296 | 20,842 |
+| None | 380 | 57,780 | 0 |
+| `--sdk-dir` | 450 | 73,312 | 0 |
+| `--with-data` | 531 | 82,148 | 1,588 |
+| `--sdk-dir` and `--with-data` | 743 | 144,948 | 20,842 |
 
-The largest build includes 690 C functions, 12 assembly functions,
+The largest build includes 699 C functions, 12 assembly functions,
 32 SDK routines and 119 initialized data labels. The storage option
 leaves the regional matching ledger unchanged.
 
@@ -1751,11 +1760,11 @@ a required provider after a failed comparison.
 
 | PAL build | Linked functions | Code bytes | Initialized bytes | Startup-cleared bytes |
 | --- | ---: | ---: | ---: | ---: |
-| English | 651 | 124,852 | 20,706 | 4,051 |
-| French | 647 | 123,596 | 20,698 | 4,039 |
-| German | 647 | 123,596 | 20,698 | 4,039 |
-| Italian | 734 | 138,296 | 20,842 | 26,930 |
-| Spanish | 647 | 123,596 | 20,698 | 4,039 |
+| English | 660 | 131,504 | 20,706 | 11,217 |
+| French | 656 | 130,248 | 20,698 | 11,205 |
+| German | 656 | 130,248 | 20,698 | 11,205 |
+| Italian | 743 | 144,948 | 20,842 | 34,096 |
+| Spanish | 656 | 130,248 | 20,698 | 11,205 |
 
 These partial ELF totals use all three options. Identical counts can
 cover different addresses and code fingerprints. Each version must
