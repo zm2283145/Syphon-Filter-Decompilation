@@ -2595,6 +2595,31 @@ def test_interface_table_requires_seven_ordered_resident_code_relocations(monkey
         joint.check_interface_modes(table, handlers)
 
 
+def test_movie_request_uses_only_the_literal_prefix_and_checks_the_resume_callback():
+    fmt = bytearray(b'\0' * 4 + b'\\CUT\\%s\0MOVIE\0')
+    write, request, resume = bytearray(0x84c), bytearray(0x138), bytearray(0x30)
+    struct.pack_into('<I', write, 0x14, 0x0080a021)
+    struct.pack_into('<I', write, 0x3c, 0xafa50254)
+    struct.pack_into('<11I', write, 0x44, 0x80a50000, 0, 0x10a001ff, 0x00009021,
+                     0x2417002d, 0x2416002b, 0x24150020, 0x24130030, 0x24020025, 0x14a201ca, 0x02921021)
+    struct.pack_into('<3I', write, 0x794, 0xa0450000, 0x0803b454, 0x26520001)
+    struct.pack_into('<8I', write, 0x82c, 0x8fa30254, 0, 0x24620001, 0xafa20254, 0x80650001, 0, 0x14a0fe08, 0x24020025)
+    struct.pack_into('<7I', request, 0x20, 0x3c048012, 0x248494b0, 0x3c058011, 0x24a55e6c,
+                     0xafbf001c, 0x0c03b249, 0x00403021)
+    struct.pack_into('<6I', request, 0x120, 0x3c048011, 0x24845e74, 0x3c068003, 0x24c6a254, 0x0c00573c, 0x2405000e)
+    struct.pack_into('<6I', resume, 0x18, 0x0c005825, 0, 0x3c048012, 0x248494b0, 0x0c00595a, 0)
+    targets = {('MAIN', 'ObjectDoMovieEx'): request, ('MAIN', 'iObjectDoMovieEx'): resume,
+               ('MAIN', 'sprintf'): write, ('MAIN', 'gNotKilledByFallingObject'): fmt}
+    assert list(joint.movie_request_storage(targets)) == [
+        (0x801194b0, 5, ('MAIN', 'ObjectDoMovieEx', 0x34, 'gObjectMovieInfo'))]
+    for data, off in ((fmt, 8), (fmt, 9), (fmt, 12), (write, 0x3c), (write, 0x79c), (write, 0x844),
+                      (request, 0x24), (request, 0x2c), (request, 0x12c), (resume, 0x24), (resume, 0x28)):
+        data[off] ^= 1
+        with pytest.raises(ValueError):
+            list(joint.movie_request_storage(targets))
+        data[off] ^= 1
+
+
 def test_stall_name_requires_copy_destination_bios_stub_and_later_use():
     stall, copy, tick = bytearray(0x9c), bytearray(16), bytearray(0x70)
     struct.pack_into('<10I', stall, 0x74, 0x1240000f, 0x27a40010, 0x3c058011, 0x24a55ca0,

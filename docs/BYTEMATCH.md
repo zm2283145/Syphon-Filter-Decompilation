@@ -1094,7 +1094,7 @@ minus-four displacement requires no word before the slot array.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit. The MAIN data count excludes 138,338
+give no initialized data credit. The MAIN data count excludes 138,343
 bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the
@@ -1365,12 +1365,22 @@ checks and add no ordinary code or initialized data credit.
 
 `MOVIE-state.elf` uses the MOVIE header at the lower end of the
 same window, with TITLE at the upper end. The image excludes TCACHE.
-It links 11 MAIN routines for opening and closing movies, restoring
+It links 17 MAIN routines for opening and closing movies, restoring
 texture pages and handling level transitions, plus seven TITLE
 routines that play movies or check playback state. The end-of-level
 callback reaches `SysSaveScreen` and `TitleOpenSaveScreen` through
 the original interrupt path. The other branch in `SysStopMovie`
 takes priority three from its delay slot and queues the message.
+
+The movie request starts with the literal five-byte path prefix
+`\CUT\`. The linker verifies the format string, the `sprintf` loop
+that copies each literal, and the callback that passes the same
+destination to `SysPlayMovie`. The rest of the variable filename
+and the two alignment bytes after the completion message remain
+unclaimed. Separate stores establish the dimensions, format,
+completion message and the sender and recipient. The path through
+`SniperSetMode` also checks entering and leaving aim mode and
+waiting for a VRAM page swap.
 
 The 28-byte `MainLoop` excerpt at `0x800146D4` reads the same flag
 that `MovieClose` clears. It calls `SysStopMovie` when the flag is

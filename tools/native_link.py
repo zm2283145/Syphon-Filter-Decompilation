@@ -583,6 +583,25 @@ def hud_storage(targets):
     yield 0x8011b530, 19 * 44, ('MAIN', setup, 0x6d4, 'SfRadarTextSprites')
 
 
+def movie_request_storage(targets):
+    """The literal path prefix is written before the variable movie name."""
+    if targets['MAIN', 'gNotKilledByFallingObject'][4:18] != b'\\CUT\\%s\0MOVIE\0':
+        raise ValueError('Unexpected object movie format')
+    check_sprintf_literal(targets)
+    check_storage_words(targets, 'MAIN', 'sprintf', 0x3c, 0xafa50254)
+    check_storage_words(targets, 'MAIN', 'sprintf', 0x794, 0xa0450000, 0x0803b454, 0x26520001)
+    check_storage_words(targets, 'MAIN', 'sprintf', 0x82c, 0x8fa30254, 0, 0x24620001, 0xafa20254,
+                        0x80650001, 0, 0x14a0fe08, 0x24020025)
+    name = 'ObjectDoMovieEx'
+    check_storage_words(targets, 'MAIN', name, 0x20, 0x3c048012, 0x248494b0, 0x3c058011,
+                        0x24a55e6c, 0xafbf001c, 0x0c03b249, 0x00403021)
+    check_storage_words(targets, 'MAIN', name, 0x120, 0x3c048011, 0x24845e74, 0x3c068003,
+                        0x24c6a254, 0x0c00573c, 0x2405000e)
+    check_storage_words(targets, 'MAIN', 'iObjectDoMovieEx', 0x18, 0x0c005825, 0, 0x3c048012,
+                        0x248494b0, 0x0c00595a, 0)
+    yield 0x801194b0, 5, ('MAIN', name, 0x34, 'gObjectMovieInfo')
+
+
 def stall_name_storage(targets):
     # The resident copy reaches the first byte even for an empty string.
     # The SDK's C25 stub forwards strcpy to BIOS A0:19. Do not assume
@@ -2302,7 +2321,8 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
                      fake_face_storage, collision_parameters,
                      reverse_matrix_storage, stream_request_storage, death_camera_storage,
                      los_hit_storage, list_storage, target_storage, scrim_rectangles, interface_storage, hud_storage,
-                     scope_storage, stall_name_storage, strip_storage, controller_storage, pad_packet_storage,
+                     scope_storage, stall_name_storage, movie_request_storage, strip_storage,
+                     controller_storage, pad_packet_storage,
                      draw_area_storage, save_header_storage, shadow_storage, hmd_ot_storage, fade_storage,
                      sequence_storage, animated_texture_storage, terrain_face_storage,
                      terrain_render_storage, render_light_storage,
@@ -5135,6 +5155,12 @@ def title_card_calls(folder, interface, candidates, imports, targets, gp, first,
 
 
 MOVIE_STATE_PATHS = {
+    'ObjectDoMovieEx': ('iObjectDoMovieEx', 'SysStall', 'SniperSetMode', 'sprintf'),
+    'iObjectDoMovieEx': ('InterfaceForceOff', 'SysStatePop', 'SysPlayMovie'),
+    'SniperSetMode': ('ObjectAimModeEnter', 'ObjectAimModeExit', 'StreamWaitVramSwap'),
+    'ObjectAimModeEnter': ('SysLoadTextureCacheOverlay',),
+    'ObjectAimModeExit': ('ObjectAimModeEnter',),
+    'StreamWaitVramSwap': ('SysStatePush',),
     'LevelPlaySOLMovie': ('SysPlayMovie',),
     'LevelEOLFadeDone': ('LevelEOLMovieWaitXA',),
     'LevelEOLMovieWaitXA': ('LevelDoEOLMovie',),
@@ -5213,7 +5239,7 @@ def movie_state_calls(folder, loop, interface, candidates, imports, targets, gp,
     expected = targets.copy()
     expected['MAIN', part.name] = targets['MAIN', loop.name][0x120:0x13c]
     roots = [k, keys['ClearHeapBelow'], keys['EGSDisplayDraw'], keys['LevelPlaySOLMovie'], keys['LevelEOLFadeDone'],
-             *(title[name] for name in MOVIE_TITLE_PATHS)]
+             keys['ObjectDoMovieEx'], *(title[name] for name in MOVIE_TITLE_PATHS)]
     linked, edges = queued_graph(folder, image, pool, local, expected, gp, first, direct, roots,
                                  cache_bounds=bounds, packet_end=last)
     for name, deps in (MOVIE_STATE_PATHS | MOVIE_TITLE_PATHS).items():
