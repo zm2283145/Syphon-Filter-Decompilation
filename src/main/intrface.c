@@ -2339,10 +2339,13 @@ uint8_t InterfaceModeScopeAnimate(uint8_t active)
                 (int16_t)(sf_ui_direction_view.x + sf_ui_direction_view.width + 11), -2, 100, 100);
             TextSetWindowMini(gSpareTextWindow, 1);
             TextSetWindowColor(gSpareTextWindow, 0x10, 0x60, 0x10);
+            /* PAL shows no scope help lines. */
+#if !(defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S))
             TextAddString(gSpareTextWindow, SfData_8010DE90[4], 30, 0);
             TextAddString(gSpareTextWindow, SfData_8010DE90[5], 20, 0);
             TextAddString(gSpareTextWindow, SfData_8010DE90[6], 20, 0);
             TextAddString(gSpareTextWindow, SfData_8010DE90[7], 25, 0);
+#endif
         }
         if (lvl == 0) {
             IfaceSprite *setup = (IfaceSprite *)sf_ui_sprite_get(0x2D);

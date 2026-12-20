@@ -1070,7 +1070,7 @@ int32_t JoystickUpdateMovement(void *joyArg)
 {
     typedef struct SfJtVec { int32_t x, y, z, w; } SfJtVec;
     typedef struct SfJtRot { int16_t x, y, z, w; } SfJtRot;
-    typedef struct SfJtStick { uint8_t pad0[16]; SfJtVec unit; int32_t len; } SfJtStick;
+    typedef struct SfJtStick { uint8_t pad0[8]; int32_t word8; uint8_t pad12[4]; SfJtVec unit; int32_t len; } SfJtStick;
     typedef struct SfJtJoy { uint8_t pad0[100]; SfJtStick stick; uint8_t pad136[208]; uint32_t prevAim; uint32_t aim; uint8_t pad352[4]; int32_t lookLock; int32_t mode; uint8_t pad364[16]; int32_t runTicks; } SfJtJoy;
     typedef struct SfJtCtl { uint8_t pad0[8]; SfJtVec input; uint8_t pad24[16]; int32_t speed; uint8_t pad44[16]; int32_t type; } SfJtCtl;
     typedef struct SfJtColl { int32_t mode; } SfJtColl;
@@ -1203,8 +1203,14 @@ int32_t JoystickUpdateMovement(void *joyArg)
                 dot = -dot;
             }
             behind = dot < 0xDDC;
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+            /* PAL: a locked look also stops when behind with a negative stick word 8. */
+#define SF_JT_STOP (!fps ? behind : joy->lookLock == 0 ? (local.z >= -0xA49 && local.z <= 0xA49) : (behind && stick->word8 < 0))
+#else
+#define SF_JT_STOP (fps ? (joy->lookLock == 0 && local.z >= -0xA49 && local.z <= 0xA49) : behind)
+#endif
             if ((type == 5 || type == 8 || type == 9) &&
-                (fps ? (joy->lookLock == 0 && local.z >= -0xA49 && local.z <= 0xA49) : behind)) {
+                SF_JT_STOP) {
                 kind = 5;
             } else if (joy->prevAim >= 2 && joy->aim < 2) {
                 kind = 5;
@@ -1236,6 +1242,7 @@ int32_t JoystickUpdateMovement(void *joyArg)
         joy->runTicks = 0;
     }
     return 1;
+#undef SF_JT_STOP
 #undef SF_WRAP
 #undef SF_FIX_INT
 #undef joy
@@ -1925,8 +1932,13 @@ void JoystickUpdateFacing(void *joystick)
     extern void sfMoveInfo_(SfJpCamera *camera, int32_t op, int32_t index, int32_t arg) __asm__("CameraAccessMoveInfo");
     /* FORCED: register_hint x2 - joy in $19 and move in $20 as retail; without them gcc swaps joy/strafe/move/action
        (natural best 482/513 r16d03, 472/513 with uint8_t still r13b05). */
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+    register SfJpJoy *joy __asm__("$20") = joystick; /* FORCED: register_hint (PAL retail keeps joy in s4) */
+    register SfJpStick *move __asm__("$18") = &joy->sticks[0]; /* FORCED: register_hint (PAL retail keeps move in s2) */
+#else
     register SfJpJoy *joy __asm__("$19") = joystick;
     register SfJpStick *move __asm__("$20") = &joy->sticks[0]; /* FORCED: register_hint */
+#endif
     SfJpStick *strafe = &joy->sticks[1];
     SfJpGobj *gobj = sfInfo_[gCASJoystickGobjID].runtime;
     SfJpStick *look = &joy->sticks[2];
@@ -2006,7 +2018,12 @@ void JoystickUpdateFacing(void *joystick)
                     cm->dir = right;
                     goto done;
                 }
-            } else if (SfJpTurnIsStill(gobj)) {
+            } else if (SfJpTurnIsStill(gobj)
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+                       /* PAL: only while the move stick is centred */
+                       && move->dir.vx == 0 && move->dir.vy == 0 && move->dir.vz == 0
+#endif
+                       ) {
                 goto faceFwd;
             }
         followVel:

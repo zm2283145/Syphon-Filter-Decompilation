@@ -1341,6 +1341,22 @@ It clears 256 lines at y 0 or 256, and folds box regions at 256. The
 overlay entry it calls is bound as the global `SfOvlEntry_8013E578`,
 as in the US build. No overlay credit follows.
 
+Round78 adds three routines in all five PAL releases (`round78-000.json`):
+
+* `JoystickUpdateMovement` (1,936 bytes). The first-person check
+  becomes `!fps ? behind : lookLock == 0 ? |z| <= 0xA49 : behind &&
+  stick word 8 < 0`.
+* `JoystickUpdateFacing` (2,100 bytes). With side mode set, forward
+  facing now also requires a centred move stick. FORCED
+  `register_hint`s keep `joy` in `s4` and `move` in `s2`. In Italian,
+  French, German and Spanish the provisional entry `sub_800393E0` lies
+  inside the closed routine. Its only "direct JAL" producer is a data
+  word at offset 110,804 of the hash-authenticated embedded
+  `PCHAN.HOG`. The entry moves to `rejected_provisional_entries` with
+  that evidence, so those four inventories have one fewer provisional
+  entry.
+* `InterfaceModeScopeAnimate` (3,600 bytes) adds no scope help lines.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original

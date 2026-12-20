@@ -3362,7 +3362,8 @@
    "name": "JoystickUpdateMovement",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "entry_only_authenticated_by_complete_current_named_C_JoystickUpdateController_JAL_and_closed_original_caller_context_no_C_credit"
+    "entry_only_authenticated_by_complete_current_named_C_JoystickUpdateController_JAL_and_closed_original_caller_context_no_C_credit",
+    "pal_selected_regional_C_round78"
    ]
   },
   {
@@ -3382,16 +3383,10 @@
   },
   {
    "address": "0x80038D14",
-   "name": "sub_80038D14",
+   "name": "JoystickUpdateFacing",
    "evidence": [
-    "direct_JAL_destination_candidate"
-   ]
-  },
-  {
-   "address": "0x800393E0",
-   "name": "sub_800393E0",
-   "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "pal_selected_regional_C_round78"
    ]
   },
   {
@@ -4130,9 +4125,10 @@
   },
   {
    "address": "0x800422C4",
-   "name": "unidentified_code_800422C4",
+   "name": "InterfaceModeScopeAnimate",
    "evidence": [
-    "unidentified_boundary_after_shared_C_function"
+    "unidentified_boundary_after_shared_C_function",
+    "pal_selected_regional_C_round78"
    ]
   },
   {
@@ -18934,6 +18930,31 @@
    "independently_closed_camera_root": "0x8001e320",
    "independently_closed_camera_size": 2416,
    "camera_original_sha256": "c76e866f3c625ea63f24ba74ec393c9614e3c0046f57c5c9c91f7d42aed2a1ae",
+   "changed_denominator": false,
+   "Data_credit": 0
+  },
+  {
+   "entry": {
+    "address": "0x800393E0",
+    "name": "sub_800393E0",
+    "evidence": [
+     "direct_JAL_destination_candidate"
+    ]
+   },
+   "reason": "All alleged direct MAIN JAL producers are data inside an existing hash-authenticated embedded asset.",
+   "all_aligned_MAIN_producers": [
+    {
+     "address": "0x800b3b60",
+     "embedded_asset": "PCHAN.HOG (embedded copy)",
+     "asset_sha256": "e98a5798d9b798bf368ded5bd24dfd2b51026201362c07e3e51cfb93fc43f8e8",
+     "asset_address": "0x80098A8C",
+     "asset_offset": 110804
+    }
+   ],
+   "independently_closed_routine": "JoystickUpdateFacing",
+   "independently_closed_root": "0x80038d14",
+   "independently_closed_size": 2100,
+   "routine_original_sha256": "d8c6d1fa0fd9b3ee23f6a23c91ad482170988fef1e48faadd3ba2611c09a2cc7",
    "changed_denominator": false,
    "Data_credit": 0
   }
