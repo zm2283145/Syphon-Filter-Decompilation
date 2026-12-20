@@ -2,8 +2,10 @@
 
 Run python3 regional/joint/italian_main.py in the matching Linux environment
 with the Italian and US 1.0 disc inputs available. Outputs stay under
-local/build/regional/SCES_019.13_MAIN/joint/. This adds no matching credit.
+local/build/regional/SCES_019.13_MAIN/joint/. With --sdk-dir, use PsyQ
+4.3 LIB objects and write to joint-sdk/ instead. This adds no matching credit.
 """
+import argparse
 from pathlib import Path
 import struct
 import subprocess
@@ -17,7 +19,10 @@ from match_regional import build_version
 from matching import ASM_FLAGS, asm_source_path, coverage, function_spans, source_bodies
 from native_link import Unit, inspect, link
 from native_priorities import rank
+from native_sdk import assemble_text
 from port_regional import US_CONFIG, US_EXE
+from psyq_lib import parse_lib
+from sdk_functions import load_sdk_functions
 
 VERSION = 'SCES_019.13_MAIN'
 
@@ -36,6 +41,44 @@ ASSEMBLY_CALLS = {
     'LOSCalculateZ': ('LOSSortHits', 96),
     'LOSOnScreen': ('GobjLOSLoop', 404),
 }
+
+
+# Only entire unrelocated text sections with a single registered routine.
+SDK_CALLS = {
+    'EnterCriticalSection': ('PauseMusicUnderscore', 328),
+    'ExitCriticalSection': ('PauseMusicUnderscore', 424),
+    'GetTPage': ('EGSDisplayBuildPoly4FT', 132),
+    'GsSortOt': ('SortHMDs', 3160),
+    'MulMatrix0': ('EGSFrameGetRotationMatrix', 388),
+    'ApplyMatrixLV': ('EGSGeometry_TransformVector', 16),
+    'ApplyRotMatrix': ('ShadowCalculateFootprint', 904),
+    'CompMatrixLV': ('EGSFrameGetMatrix', 228),
+    'ApplyMatrixSV': ('EGSGeometry_GetBoxPoints', 96),
+    'ScaleMatrix': ('EGSGeometry_GetBoxPoints', 288),
+    'SetRotMatrix': ('ShadowCalculateFootprint', 712),
+    'TransposeMatrix': ('EGSFrameGetRotationMatrix', 304),
+    'strcat': ('EGSFileOpenPC', 44),
+    'strcmp': ('EGSHogGetBlockByName', 120),
+    'strcpy': ('SysLoadTextureCacheOverlay', 96),
+    'strlen': ('PickupSetUseMsgText', 500),
+    'strchr': ('EGSFileOpenPC', 56),
+    'strrchr': ('EGSFileSearchCD', 48),
+    'memcpy': ('InterfaceHealthMeterTexture', 72),
+    'memset': ('CameraInit', 128),
+    'rand': ('npcGrenadeLanded', 452),
+    'srand': ('GameSysJoystick', 200),
+    'printf': ('EGSDisplayMovieMalloc', 140),
+}
+
+
+def sdk_payload(obj, row):
+    """Use library bytes only. Never materialize code from a retail comparison span."""
+    text, = (s for s in obj.sections.values() if s.name == '.text')
+    name = row['name']
+    if (row['symbol'] != name or (name, text.id, 0) not in obj.xdefs.values()
+            or text.patches or len(text.data) != row['size'] or sha(text.data) != row['target_sha256']):
+        raise ValueError('Expected one complete unrelocated SDK section: ' + name)
+    return bytes(text.data)
 
 
 def original(image, row):
@@ -72,24 +115,37 @@ def check_named_call(obj, offset, callee):
         raise ValueError('Missing direct call relocation or nonzero addend: ' + callee)
 
 
-def assembly_units(folder, image, bindings, providers, spans):
+def extra_units(folder, image, bindings, providers, spans, sdk_dir):
     us = read_json(US_CONFIG)
     retail = US_EXE.read_bytes()
     if sha(retail) != us['original_executable_sha256']:
         raise ValueError('US retail fingerprint mismatch')
     by_name = {row['name']: row for row in us['functions']}
-    for name, (caller, offset) in ASSEMBLY_CALLS.items():
+    calls = dict(ASSEMBLY_CALLS)
+    archives = {}
+    if sdk_dir is not None:
+        sdk = load_sdk_functions(us)
+        for row in sdk:
+            if row['name'] in SDK_CALLS:
+                if sum(r['library'] == row['library'] and r['module'] == row['module'] for r in sdk) != 1:
+                    raise ValueError('Partitioned SDK module: ' + row['module'])
+                by_name[row['name']] = row
+        calls.update(SDK_CALLS)
+    for name, (caller, offset) in calls.items():
         source = by_name[name]
         address = bindings[name]
         unit = providers[caller]
         if unit.row['us_address'] != by_name[caller]['address']:
             raise ValueError('Unexpected US caller: ' + caller)
-        check_named_call(read_elf(unit.path), offset, name)
+        symbol = 'sf_hog_compare' if name == 'strcmp' else name
+        if bindings[symbol] != address:
+            raise ValueError('Regional symbol alias differs: ' + symbol)
+        check_named_call(read_elf(unit.path), offset, symbol)
         check_call(original(image, unit.row), offset, address)
         check_call(original(retail, by_name[caller]), offset, int(source['address'], 16))
         row = dict(source, address=hex(address))
         if original(image, row) != original(retail, source):
-            raise ValueError('Assembly differs across releases: ' + name)
+            raise ValueError('Provider differs across releases: ' + name)
         if name == 'EGSMathFIXDiv':
             # The provisional interval also holds a complete unnamed routine.
             # Validate its entire extent in both images but do not import it.
@@ -103,14 +159,26 @@ def assembly_units(folder, image, bindings, providers, spans):
         else:
             extent = source['size']
         if spans[address]['size'] != extent:
-            raise ValueError('Assembly extent differs from the Italian inventory: ' + name)
+            raise ValueError('Provider extent differs from the Italian inventory: ' + name)
+        if name in SDK_CALLS:
+            library = source['library']
+            if library not in archives:
+                archives[library] = parse_lib((sdk_dir / library).read_bytes())
+            obj, = (m.obj for m in archives[library] if m.name == source['module'])
+            payload = sdk_payload(obj, source)
+            if image.count(payload) != 1 or retail.count(payload) != 1:
+                raise ValueError('Ambiguous SDK section: ' + name)
+            provider = Unit('MAIN', row, None, True, bindings)
+            assemble_text(folder, name, provider, payload, [])
+            yield provider
+            continue
         path = folder / (name + '.o')
         subprocess.run(['mipsel-linux-gnu-as', *ASM_FLAGS, '-o', path, asm_source_path(source)],
                        cwd=ROOT, check=True)
         yield Unit('MAIN', row, path, True, bindings)
 
 
-def joint_main(version, ledger, build):
+def joint_main(version, ledger, build, sdk_dir=None):
     image = (ROOT / version['executable']).read_bytes()
     if sha(image) != version['executable_sha256']:
         raise ValueError('Italian retail fingerprint mismatch')
@@ -119,7 +187,7 @@ def joint_main(version, ledger, build):
     total = sum(r['size'] for r in coverage(config))
     if total != version['text_size'] - sum(a['size'] for a in version['embedded_assets']):
         raise ValueError('Italian code scope differs')
-    folder = build / 'joint'
+    folder = build / ('joint-sdk' if sdk_dir is not None else 'joint')
     folder.mkdir(exist_ok=True)
     bindings = bindings_for(ledger)
     units = [Unit('MAIN', row, build / row['name'] / 'function.o', True, bindings)
@@ -132,7 +200,7 @@ def joint_main(version, ledger, build):
         span = spans[unit.start]
         if span['name'] != unit.name or span['size'] != unit.size:
             raise ValueError('C extent differs from inventory: ' + unit.name)
-    units.extend(assembly_units(folder, image, bindings, providers, spans))
+    units.extend(extra_units(folder, image, bindings, providers, spans, sdk_dir))
     targets, excluded, imports, trace = {}, {}, {}, {}
     for key, unit in enumerate(units):
         targets['MAIN', unit.name] = original(image, unit.row)
@@ -140,8 +208,8 @@ def joint_main(version, ledger, build):
             excluded[key] = 'no verified regional .rdata section owner'
             continue
         result = inspect(unit, folder / f'{key}.o')
-        if unit.row.get('asm_source') and result:
-            raise ValueError(f'{unit.name}: unsupported assembly input {result}')
+        if (unit.row.get('asm_source') or unit.row.get('library')) and result:
+            raise ValueError(f'{unit.name}: unsupported provider input {result}')
         if isinstance(result, str):
             excluded[key] = result
         else:
@@ -152,13 +220,18 @@ def joint_main(version, ledger, build):
     if set(keys) & excluded.keys() or len(keys) + len(excluded) != len(units):
         raise ValueError('Incomplete provider accounting')
     linked = [dict(name=units[k].name, address=hex(units[k].start), size=units[k].size,
-                   object=f'{k}.o', kind='assembly' if units[k].row.get('asm_source') else 'code')
+                   object=f'{k}.o', kind='sdk' if units[k].row.get('library') else
+                   'assembly' if units[k].row.get('asm_source') else 'code')
               for k in keys]
     if {r['name'] for r in linked if r['kind'] == 'assembly'} != set(ASSEMBLY_CALLS):
         raise ValueError('Assembly provider lost during closure')
+    if {r['name'] for r in linked if r['kind'] == 'sdk'} != (set(SDK_CALLS) if sdk_dir is not None else set()):
+        raise ValueError('SDK provider lost during closure')
     summary = dict(functions=len(keys), code=sum(r['size'] for r in linked), data=0,
                    assembly_functions=sum(r['kind'] == 'assembly' for r in linked),
                    assembly_bytes=sum(r['size'] for r in linked if r['kind'] == 'assembly'),
+                   sdk_functions=sum(r['kind'] == 'sdk' for r in linked),
+                   sdk_bytes=sum(r['size'] for r in linked if r['kind'] == 'sdk'),
                    functions_with_imports=sum(bool(imports[k]) for k in keys))
     report = dict(MAIN=dict(**summary, providers=linked, storage=[], excluded_padding={},
                             excluded={units[k].name: reason for k, reason in excluded.items()}))
@@ -171,12 +244,17 @@ def joint_main(version, ledger, build):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--sdk-dir', type=Path, help='optional local PsyQ 4.3 LIB directory')
+    args = parser.parse_args()
+    if args.sdk_dir is not None and not args.sdk_dir.is_dir():
+        parser.error('--sdk-dir must name a local directory')
     bootstrap()
     version, = load_versions([VERSION])
     ledger = ledger_for(version)
     if build_version(version, source_bodies(), use_cache=False):
         raise ValueError('Italian C rebuild differs')
-    print(VERSION, 'partial joint link', joint_main(version, ledger, BUILD / VERSION))
+    print(VERSION, 'partial joint link', joint_main(version, ledger, BUILD / VERSION, args.sdk_dir))
 
 
 if __name__ == '__main__':

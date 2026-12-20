@@ -66,3 +66,39 @@ def test_original_requires_a_complete_authenticated_payload():
     for bad in (dict(row, size=8), dict(row, address='0x8000FFFC'), dict(row, target_sha256='a' * 64)):
         with pytest.raises(ValueError, match='Original span mismatch'):
             joint.original(image, bad)
+
+
+def test_registered_sdk_candidates_are_complete_unshared_section_extents():
+    version, = joint.load_versions([joint.VERSION])
+    ledger = joint.ledger_for(version)
+    bindings = joint.bindings_for(ledger)
+    spans = {s['address']: s for s in joint.function_spans(joint.matching_config(version, ledger))}
+    callers = {row['name']: row for row in ledger['functions']}
+    exports = joint.load_sdk_functions(joint.read_json(joint.US_CONFIG))
+    for name, (caller, offset) in joint.SDK_CALLS.items():
+        row, = (r for r in exports if r['name'] == name)
+        assert name == row['symbol'] and name not in callers
+        assert spans[bindings[name]]['size'] == row['size']
+        assert sum(r['library'] == row['library'] and r['module'] == row['module'] for r in exports) == 1
+        assert 0 <= offset <= callers[caller]['size'] - 4 and offset % 4 == 0
+    assert bindings['sf_hog_compare'] == bindings['strcmp']
+
+
+@pytest.mark.parametrize('fault', ['wrong_export', 'patch', 'truncated', 'wrong_hash'])
+def test_sdk_source_must_be_the_entire_unrelocated_text(fault):
+    from types import SimpleNamespace
+    data = bytes(range(16))
+    row = dict(name='Example', symbol='Example', size=len(data), target_sha256=joint.sha(data))
+    section = SimpleNamespace(name='.text', id=3, data=data, patches=[])
+    obj = SimpleNamespace(sections={3: section}, xdefs={0: ('Example', 3, 0)})
+    assert joint.sdk_payload(obj, row) == data
+    if fault == 'wrong_export':
+        obj.xdefs[0] = ('Example', 3, 4)
+    elif fault == 'patch':
+        section.patches.append((0, 0x4a, ()))
+    elif fault == 'truncated':
+        section.data = data[:-4]
+    else:
+        section.data = data[::-1]
+    with pytest.raises(ValueError, match='complete unrelocated SDK section'):
+        joint.sdk_payload(obj, row)

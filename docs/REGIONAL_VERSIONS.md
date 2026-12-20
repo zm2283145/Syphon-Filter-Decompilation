@@ -1605,6 +1605,22 @@ archives, storage, initialized data, overlays or functions depending on
 unowned read-only sections. The ELF, map, provider list and hypothetical
 blocker rankings remain under `local/build/regional/SCES_019.13_MAIN/joint/`.
 
+To include independently verified PsyQ 4.3 sections, use
+`python3 regional/joint/italian_main.py --sdk-dir "$SF_PSYQ_LIB"`.
+The optional run writes to a separate `joint-sdk/` directory. It
+requires a single complete unrelocated text section per module.
+Each section must export the registered symbol at its first byte,
+match its full US fingerprint and occur exactly once in each
+original. The Italian caller's relocation and both original call
+destinations must agree. Only the privately supplied library
+provides those object bytes.
+
+At Round66 this path retains the default set and links **303 functions
+and 56,564 code bytes**. That comprises 270 C functions (53,376 bytes),
+10 original assembly functions (932 bytes) and 23 SDK providers
+(2,256 bytes). The SDK inputs remain outside the repository. Neither
+run changes the regional ledger or awards additional C credit.
+
 ## Scope and reporting
 
 Each Japanese/PAL version covers its main executable core, from startup's call
