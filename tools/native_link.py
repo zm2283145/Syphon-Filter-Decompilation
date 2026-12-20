@@ -4035,6 +4035,7 @@ def subway_objective_setter(unit, folder):
 
 
 PARK_IMPORTS = {
+    ('SysSaveScreen', 'TitleSaveScreen'): 'TITLE',
     ('SfSysStateApply', 'SfStateOverlayBase_80146630'): 'TITLE',
     ('SysStreamTextureCacheOverlay', 'SfOverlayLoadBase'): 'TITLE',
     ('SysLoadOverlay', 'SfOverlayLoadBase'): 'TITLE',
@@ -4979,6 +4980,7 @@ PARK_ROOTS = (
 
 
 PARK_CLASSES = (
+    ('sub_8002D58C', 'SPECIALObjDispatch', (14, 24, 34, 93, 95, 104, 105, 115, 116, 119, 127)),
     ('sub_80061874', 'NPCObjDispatch', (1, 2, 53, 76, 92, 101)),
     ('sub_8002EB38', 'TGTObjDispatch', (33, 44, 56, 61, 66, 69, 74, 75, 98, 102, 103)),
     ('sub_80090624', 'INTERACTObjDispatch', (26, 87, 88, 100, 108)),
@@ -4990,6 +4992,8 @@ PARK_CLASSES = (
 
 
 PARK_SITES = {
+    ('MAIN', 'SPECIALObjDispatch'): ((0x7ec, queued_post(3, 0x02003021, 0x00c03821)),),
+    ('INIT', 'InitLevelPlayerSetup'): ((0xd8, TERRAIN_POST),),
     ('BASEEXT', 'BaseextAlarmSwitch'): ((0x5c, QUEUE_SELF), (0xb8, (0x24050005, *QUEUE_SELF[1:]))),
     ('MAIN', 'INTERACTObjDispatch'): ((0x364, queued_post(3)),),
     ('MAIN', 'TGTObjDispatch'): ((0x3fc, QUEUE_SITES['MAIN', 'ObjectFireDispatch'][1]),
@@ -5133,6 +5137,8 @@ OBJECT_SITES = {
 
 
 QUEUE_SWITCHES = {
+    ('MAIN', 'SPECIALObjDispatch'): (0x90, 0x2443fffe, 0x104001d6, 0x7f4,
+                                      {0: 0x7b8, 16: 0xb8, 17: 0x5b4, 39: 0x714, 40: 0x724, 43: 0x688}),
     ('MAIN', 'TGTObjDispatch'): (0xa4, 0x2443fffe, 0x10400258, 0xa10,
                                 {0: 0xa00, 3: 0x6ac, 4: 0x604, 8: 0xcc, 11: 0x76c, 24: 0x700, 40: 0x998}),
     ('MAIN', 'INTERACTObjDispatch'): (0xa0, 0x2443fffe, 0x1040017c, 0x69c,
@@ -5187,7 +5193,17 @@ LEVEL_SWITCHES = {
 def queue_switch(caller, elf, code, rel, guarded):
     """Check every computed destination before accepting a queued call."""
     key = caller.bank, caller.name
-    if key == ('MAIN', 'InterfaceUpdate'):
+    if key == ('INIT', 'InitLevelPlayerSetup'):
+        start, count, default, cases = 0x8c, 15, 0xb4, {0: 0x48, 5: 0x48, 7: 0x48, 11: 0x48, 14: 0x48}
+        prefix = (0, 0x2c62000f, 0x10400007, 0x00031080)
+        loads = [(off, info & 255, elf['symbols'][info >> 8]['name'])
+                 for off, info in struct.iter_unpack('<II', rel) if 0x84 <= off < 0x8c]
+        level = 'sf_iplay_level_80130C88'
+        if (loads != [(0x84, 5, level), (0x88, 6, level)] or caller.bindings.get(level) != 0x80130c88
+                or struct.unpack_from('<II', code, 0x84) != (0x3c030000, 0x84630000)):
+            raise ValueError('Unexpected player setup level load')
+        guarded.append((0x84, 0xb4))
+    elif key == ('MAIN', 'InterfaceUpdate'):
         start, count, default, cases = 0xb4, 10, 0xfc, {2: 0xdc, 3: 0xdc, 5: 0xec}
         prefix = (0, 0x2c62000a, 0x1040000f, 0x00031080)
         loads = [(info & 255, elf['symbols'][info >> 8]['name'])
@@ -5204,7 +5220,8 @@ def queue_switch(caller, elf, code, rel, guarded):
         guarded.append((start - 8, start + 40))
     else:
         start, adjust, branch, default, cases = QUEUE_SWITCHES[key]
-        count = 7 if default is None else 44 if key == ('MAIN', 'sub_8008DE28') else 41
+        wide = key in (('MAIN', 'sub_8008DE28'), ('MAIN', 'SPECIALObjDispatch'))
+        count = 7 if default is None else 44 if wide else 41
         prefix = (adjust, 0x2c620000 | count, branch, 0x00031080)
     slots = [cases.get(i, default) for i in range(count)]
     sections = elf['sections']
@@ -5252,7 +5269,9 @@ def queue_site(caller, post, refs, *, object_calls=False):
     for site, pattern in sites:
         # The movie branch takes priority three from its delay slot.
         # Fallthrough loads two for a different interrupt and jumps past the post.
-        terrain = key == ('MAIN', 'GameReactivateTerrain') and site == 0x4c and pattern == TERRAIN_POST
+        terrain = pattern == TERRAIN_POST and (
+            (key == ('MAIN', 'GameReactivateTerrain') and site == 0x4c)
+            or (object_calls and key == ('INIT', 'InitLevelPlayerSetup') and site == 0xd8))
         if terrain:
             priority = 0
         elif movie:
@@ -5277,7 +5296,11 @@ def queue_site(caller, post, refs, *, object_calls=False):
         guarded.append((0xe8, 0x104))
     if restore:
         restore_join(code, guarded)
-    switch = door or player_use or key in QUEUE_SWITCHES or key in LEVEL_SWITCHES or key == ('MAIN', 'InterfaceUpdate')
+    player_setup = key == ('INIT', 'InitLevelPlayerSetup')
+    switch = (door or player_use or player_setup or key in QUEUE_SWITCHES
+              or key in LEVEL_SWITCHES or key == ('MAIN', 'InterfaceUpdate'))
+    if player_setup and any(struct.unpack_from('<II', code, off) != (0x08000030, 0x24040011) for off in (0x50, 0x74)):
+        raise ValueError('Unexpected player terrain post path')
     if bool(caller.table) != switch:
         raise ValueError('Unexpected message caller switch: ' + caller.name)
     if door:
@@ -5311,6 +5334,8 @@ def queue_site(caller, post, refs, *, object_calls=False):
                 join = None
                 continue
         else:
+            continue
+        if player_setup and op == 2 and i * 4 in (0x50, 0x74) and target == 0xc0:
             continue
         if hotbox and (i * 4, target) == (0xfc, 0x400):
             continue
@@ -7336,6 +7361,35 @@ def weather_and_actor_calls(units, targets, report):
             raise ValueError('Bypassed actor gate: ' + name)
 
 
+def complete_level_messages(table, owners, targets):
+    """The intact message table must preserve all 46 records and the nine callbacks."""
+    handlers = {n: (alias, 'MAIN', name) for n, (alias, name) in MESSAGE_HANDLERS.items()}
+    handlers.update({1: ('D_801537AC', 'INIT', 'InitLevelPlayerSetup'),
+                     4: ('D_80034C28', 'MAIN', 'GameSysJoystick'),
+                     14: ('sub_8003FB0C', 'MAIN', 'InterfaceUpdate'),
+                     16: ('sub_80055F5C', 'MAIN', 'ParticleUpdate')})
+    data, refs = word_relocations(table)
+    if (table.bank != 'MAIN' or table.start != 0x80102af4 or table.size != 552
+            or table.name != 'D_80102AF4' or len(data) != table.size or len(handlers) != 9):
+        raise ValueError('Unexpected complete level message table')
+    expected = {}
+    for n in range(46):
+        off, addr = 12 * n, 0
+        if struct.unpack_from('<III', data, off) != (n, 0, 0):
+            raise ValueError('Unexpected complete message row')
+        if n in handlers:
+            alias, bank, name = handlers[n]
+            client = owners[bank, name]
+            if not client.code or client.bank != bank or client.name != name or table.bindings.get(alias) != client.start:
+                raise ValueError('Unexpected message owner: ' + name)
+            addr = client.start
+            expected[off + 4] = [(alias, 2, 0, 0)]
+        check_storage_words(targets, 'MAIN', table.name, off, n, addr, 0)
+    if refs != expected:
+        raise ValueError('Unexpected complete message relocations')
+    return {n: name for n, (_, _, name) in sorted(handlers.items())}
+
+
 def park_damage_link(folder, units, imports, targets, gp, report, direct, start):
     """Resolve calls to interchangeable overlays without treating them as co-resident."""
     names = {(u.bank, u.name): k for k, u in enumerate(units)}
@@ -7351,7 +7405,12 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
     switch = units[names['MAIN', 'D_80010B58']]
     # Only these roots and dependencies can occupy the reused address
     # range. Each bank keeps an independent, authenticated header.
-    title = {'AnimateMemCardScreen', 'titleOverlayId', 'D_TITLE_80146634', 'D_TITLE_80146998',
+    title = {'TitleSetupCardScreen', 'TitleModePush', 'TitleQueueCardOp', 'TitleOpenSaveScreen',
+             'D_TITLE_80146D04', 'D_TITLE_8014A810', 'D_TITLE_8014A811', 'TitleShortA', 'TitleShortB',
+             'D_TITLE_8014A818', 'mTitleMode', 'D_TITLE_8014A8EC', 'D_TITLE_8014A8F0', 'D_TITLE_8014A924',
+             '__sf_bss_TITLE_8014b064', '__sf_bss_TITLE_8014b240', '__sf_bss_TITLE_8014b468',
+             '__sf_bss_TITLE_8014b5a0', '__sf_bss_TITLE_8014b5d0',
+             'AnimateMemCardScreen', 'titleOverlayId', 'D_TITLE_80146634', 'D_TITLE_80146998',
              'D_TITLE_80146C94', 'D_TITLE_8014A812', 'D_TITLE_8014A950', 'D_TITLE_8014AB24',
              '__sf_bss_TITLE_8014ad94', '__sf_bss_TITLE_8014ada0', '__sf_bss_TITLE_8014b088'}
     park = {'Park2PlayEncounterLine', 'D_PARK2_80148E40'}
@@ -7379,7 +7438,17 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
         for name in rows:
             k = names[bank, name]
             pool[k] = banks[bank][k]
+    # The end-of-level path opens the save screen and starts the MOVIE card driver.
+    pool.update(banks['MOVIE'])
+    card = names['TITLE', 'TitleSetupCardScreen']
+    movie = {u.name: u for u in banks['MOVIE'].values() if u.code}
+    pool[card] = card_caller(pool[card], imports[card], movie)
     pool, state, local, bounds, last = state_inputs(image, pool, banks, imports, targets)
+    messages = names['MAIN', 'D_80102AF4']
+    handlers = complete_level_messages(pool[messages], by_name, targets)
+    hook = names['MAIN', 'GameSysTableHook']
+    overlay_call_bytes(pool[names['MAIN', 'SysSaveScreen']], 0x20, 'TitleSaveScreen', 0,
+                       pool[names['TITLE', 'TitleOpenSaveScreen']])
     actions = names['MAIN', 'gActionInfo']
     peers = verify_action_inputs(pool[actions], pool, targets)
     pool[actions] = replace(pool[actions], peers=pool[actions].peers | peers)
@@ -7387,14 +7456,15 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
     fields = {k for k, u in pool.items() if u.storage and 0x80121978 <= u.start <= 0x80121f90}
     if sum(pool[k].size for k in fields) != 1564:
         raise ValueError('Incomplete checkpoint storage')
-    pool[restore] = replace(pool[restore], peers=pool[restore].peers | fields)
+    for k in (restore, names['MAIN', 'iSaveCreateContinue']):
+        pool[k] = replace(pool[k], peers=pool[k].peers | fields)
     expected = targets.copy()
     pool[start], pool[start + 1] = player_dispatch(folder, start, player, switch, local, expected)
     slots = dispatch_inputs(folder, table, start + 2, pool, local, expected,
                             classes=(('PLAYERObjDispatch', pool[start].name, (0,)),) + PARK_CLASSES,
                             image=image + '.elf')
     priorities = {}
-    for name in (*PARK_SITES, ('MAIN', 'PickupObjectTake'), ('MAIN', 'KeyDroppedByNPC'), ('MAIN', 'SfCASApply_800297A8'),
+    for name in (*PARK_SITES, ('MAIN', 'iSaveCreateContinue'), ('MAIN', 'PickupObjectTake'), ('MAIN', 'KeyDroppedByNPC'), ('MAIN', 'SfCASApply_800297A8'),
                  ('MAIN', 'SfCASNotify_80029924')):
         k = start if name == ('MAIN', 'PLAYERObjDispatch') else names[name]
         symbol, priorities[k] = queue_site(pool[k], units[post], local[k], object_calls=True)
@@ -7405,6 +7475,7 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
     closed, _, _ = select_providers(pool, local, trace, banks=STATE_HEADERS)
     needed, todo = set(), [state['ClearHeapBelow'], *range(start + 2, start + 2 + len(slots))]
     todo.extend(names['MAIN', n] for n in PARK_ROOTS)
+    todo.append(hook)
     while todo:
         k = todo.pop()
         if k not in needed:
@@ -7424,7 +7495,7 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
     callers = {k for k in linked if post in edges[k]}
     crossings = {(pool[k].name, pool[h].name) for k in linked for h in edges[k]
                  if pool[h].bank in switched and pool[k].bank != pool[h].bank}
-    if crossings != {('NPCIQEveryFrame', 'ChopperParticleBreath'), ('NPCIQEveryFrame', 'BaseextParticleBreath'),
+    if crossings != {('SysSaveScreen', 'TitleOpenSaveScreen'), ('NPCIQEveryFrame', 'ChopperParticleBreath'), ('NPCIQEveryFrame', 'BaseextParticleBreath'),
                      ('ParticleUpdate', 'ChopperParticleBreath'), ('ParticleUpdate', 'BaseextParticleBreath'),
                      ('D_8010C83C', 'ParkParticleDisplayRain'), ('D_8010C83C', 'BaseextParticleUpdateSnow'),
                      ('TGTObjDispatch', 'Park2SpawnObjectBlast'), ('TGTObjDispatch', 'Park2TriggerLinkedBlast'),
@@ -7436,6 +7507,17 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
                      ('SfSysStateApply', 'titleOverlayId'), ('SysStreamTextureCacheOverlay', 'titleOverlayId'),
                      ('SysLoadOverlay', 'titleOverlayId')}:
         raise ValueError('Unexpected damage overlay crossing')
+    movie_calls = {(pool[k].name, pool[h].name) for k in linked for h in edges[k]
+                   if pool[k].bank != 'MOVIE' and pool[h].bank == 'MOVIE'}
+    if movie_calls != {('SysLoadOverlay', 'movieOverlayId'), ('SysLoadTextureCacheOverlay', 'movieOverlayId'),
+                       ('SysStreamTextureCacheOverlay', 'movieOverlayId'), ('SysPlayMovie', 'MovieOpen'),
+                       ('SysPlayMovie', 'MovieSetDoubleDecodeBuffers'), ('SysPlayMovie', 'MovieSetStreamBufferNumSectors'),
+                       ('SysStopMovie', 'MovieClose'), ('TitleSetupCardScreen', 'MemCardStart')}:
+        raise ValueError('Unexpected switched MOVIE crossing')
+    if (messages not in edges[hook] or {pool[k].name for k in edges[messages]} != set(handlers.values())
+            or not {names['MAIN', n] for n in ('ObjectTeleportPlayer', 'SaveCreateContinue', 'sub_80017698')}
+            <= edges[names['MAIN', 'SPECIALObjDispatch']]):
+        raise ValueError('Incomplete message or special object path')
     if (missing or set(linked) != needed or not priorities.keys() <= callers <= direct.keys() | priorities.keys()
             or {k for k in linked if start in edges[k]} != {names['MAIN', switch.name], start + 2}
             or {k for k in linked if names['MAIN', switch.name] in edges[k]} != {start}
@@ -7460,6 +7542,7 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
             <= edges[names['MAIN', 'SysExecute']]):
         raise ValueError('Incomplete player and execution paths')
     return dict(image=image + '.elf', level=4, complete_handlers=slots, actions=108, roots=list(PARK_ROOTS),
+                level_handlers=handlers,
                 banks={b: [f'.u{k}' for k in linked if pool[k].bank == b] for b in switched},
                 calls={pool[k].name: priorities.get(k, direct.get(k)) for k in sorted(callers)})
 

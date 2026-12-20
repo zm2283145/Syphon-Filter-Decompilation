@@ -946,8 +946,8 @@ them and no CI artifact carries them.
 
 The 1,805 tracked US MAIN functions in `config/ps1_matching.json` span
 691,992 bytes. Of these, 1,497 functions (479,556 bytes) link in
-`MAIN.elf`. Another 297 functions (196,456 bytes) link in full only
-in a specific bank or message context. 11 functions (15,980 bytes)
+`MAIN.elf`. Another 305 functions (210,404 bytes) link in full only
+in a specific bank or message context. 3 functions (2,032 bytes)
 still lack a full linked body. This check requires the function name,
 start address, full section size and SHA-256 to agree with the tracked
 row. A partial entry or call site cannot satisfy it. Repeated copies
@@ -1418,13 +1418,14 @@ selects a distinct branch for class 62. Every switch relocation and
 all 14 posts in the two handlers and their movement updates must match.
 The report records these priorities in `INIT.uncredited_doors`.
 
-`PARK2-state.elf` checks the damage and NPC paths with three mutually
-exclusive overlays. At runtime PARK2, TITLE and CHOPPER all start at
-`0x80146630`. GNU ld places their actual ID words 17, 21 and 12 at that
-address with `OVERLAY` and keeps the load images separate.
-`NOCROSSREFS` rejects direct relocations between every pair of sections
-from different banks. Only the ID words share an address. The ordinary
-overlap and alias checks still apply to every other provider.
+`PARK2-state.elf` checks six mutually exclusive overlays. TITLE, PARK2,
+CHOPPER, BASEEXT, PARK and CAVE each start at `0x80146630`. GNU ld
+places their ID words 21, 17, 12, 9, 16 and 11 at that address with
+`OVERLAY` and keeps all six load images separate. `NOCROSSREFS` rejects
+direct relocations between sections in different banks. The provider
+lookup checks each bank independently. A MAIN import in this address
+range needs a reviewed caller, symbol and bank. The ordinary images
+retain their original overlap and alias checks.
 
 The guard in `DamageGOBJ` requires level 4 for its call to
 `Park2PlayEncounterLine`. The level-to-bank mapping, branch targets,
@@ -1441,6 +1442,22 @@ account for eight additional startup-clear bytes. `InterfaceUpdate`
 reaches these routines through the NPC checks. Its ten switch targets,
 interface mode load and priority-four message setup are verified in
 the same image.
+
+The actor and weather paths check NPC, target and interaction dispatch,
+the CHOPPER and BASEEXT breath effects, and the PARK rain and BASEEXT
+snow callbacks. The SPECIAL dispatcher adds eleven class slots. Its
+44 jump destinations and priority-three post are checked along with
+the end-of-level movie and save screen paths. In total this image
+checks 60 complete dispatch slots.
+
+The original 552-byte `D_80102AF4` table links through
+`GameSysTableHook` in this image. All 46 records retain their IDs and
+null post callbacks. The nine nonzero handler pointers have their
+original relocations, including INIT player setup in row 1, interface
+update in row 14 and particle update in row 16. The player setup path
+checks all 15 level cases and both jump delay slots before posting
+message 17 at priority zero. The smaller MOVIE image keeps its
+independently verified partial table.
 
 The same image checks all 108 action descriptors and follows every
 nonzero sequence pointer to its terminator. It links `PlayerCASInit`,

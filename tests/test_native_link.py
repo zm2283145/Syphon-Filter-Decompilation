@@ -3095,6 +3095,104 @@ def test_level_objectives_require_the_checkpoint_chain_and_no_unreviewed_posts(t
         check()
 
 
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_special_dispatch_requires_44_cases_and_priority_three(tmp_path):
+    post = unit('sub_80015364', 0x80015364)
+    name = 'SPECIALObjDispatch'
+    client = unit(name, 0x8002d58c, SysPostMessage=post.start)
+    client.row['size'], client.table = 2060, dict(size=176)
+    code = bytearray(2060)
+    struct.pack_into('<10I', code, 0x90, 0x2443fffe, 0x2c62002c, 0x104001d6, 0x00031080,
+                     0x3c010000, 0x00220821, 0x8c220000, 0, 0x00400008, 0)
+    struct.pack_into('<8I', code, 0x7d4, *joint.queued_post(3, 0x02003021, 0x00c03821))
+    cases = {0: 0x7b8, 16: 0xb8, 17: 0x5b4, 39: 0x714, 40: 0x724, 43: 0x688}
+    slots = [f'.word .text+{cases.get(i, 0x7f4)}' for i in range(44)]
+
+    def check():
+        native_sdk.assemble_text(tmp_path, 0, client, code, [
+            f'.reloc {name}+0xa0,R_MIPS_HI16,.rodata', f'.reloc {name}+0xa8,R_MIPS_LO16,.rodata',
+            f'.reloc {name}+0x7ec,R_MIPS_26,SysPostMessage', '.section .rodata', *slots, '.text'])
+        return joint.queue_site(client, post, {('SysPostMessage', 4, 0)}, object_calls=True)
+
+    assert check() == ('SysPostMessage', 3)
+    for off in (0x94, 0x98, 0x7d4):
+        code[off] ^= 1
+        with pytest.raises(ValueError):
+            check()
+        code[off] ^= 1
+    slots[43] = '.word .text+0x7ec'
+    with pytest.raises(ValueError, match='message caller switch'):
+        check()
+
+
+def test_all_level_messages_check_initializer_and_both_gameplay_handlers(monkeypatch):
+    handlers = {**joint.MESSAGE_HANDLERS, 1: ('D_801537AC', 'InitLevelPlayerSetup'),
+                4: ('D_80034C28', 'GameSysJoystick'), 14: ('sub_8003FB0C', 'InterfaceUpdate'),
+                16: ('sub_80055F5C', 'ParticleUpdate')}
+    table = unit('D_80102AF4', 0x80102af4)
+    table.row['size'] = 552
+    owners, refs, data = {}, {}, bytearray(552)
+    for n in range(46):
+        struct.pack_into('<I', data, 12 * n, n)
+    target = data.copy()
+    for n, (alias, name) in handlers.items():
+        bank = 'INIT' if n == 1 else 'MAIN'
+        owner = unit(name, 0x801537ac if n == 1 else 0x80010000 + n * 64)
+        owner.bank, owner.code = bank, True
+        owners[bank, name] = owner
+        table.bindings[alias] = owner.start
+        struct.pack_into('<I', target, n * 12 + 4, owner.start)
+        refs[n * 12 + 4] = [(alias, 2, 0, 0)]
+    monkeypatch.setattr(joint, 'word_relocations', lambda u: (data, refs))
+
+    def check():
+        return joint.complete_level_messages(table, owners, {('MAIN', table.name): target})
+
+    assert check() == {n: name for n, (_, name) in handlers.items()}
+    for n in (1, 4, 14, 16):
+        address = 12 * n + 4
+        saved = refs.pop(address)
+        with pytest.raises(ValueError, match='complete message relocations'):
+            check()
+        refs[address] = saved
+    data[45 * 12 + 8] = 1
+    with pytest.raises(ValueError, match='complete message row'):
+        check()
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_player_setup_post_requires_level_switch_and_both_delay_slots(tmp_path):
+    post = unit('sub_80015364', 0x80015364)
+    name, alias, level = 'InitLevelPlayerSetup', 'sf_iplay_SysPostMessage', 'sf_iplay_level_80130C88'
+    client = unit(name, 0x801537ac, **{alias: post.start, level: 0x80130c88})
+    client.bank, client.table, client.row['size'] = 'INIT', dict(size=60), 240
+    code = bytearray(240)
+    for off in (0x50, 0x74):
+        struct.pack_into('<II', code, off, 0x08000030, 0x24040011)
+    struct.pack_into('<12I', code, 0x84, 0x3c030000, 0x84630000, 0, 0x2c62000f, 0x10400007, 0x00031080,
+                     0x3c010000, 0x00220821, 0x8c220000, 0, 0x00400008, 0)
+    struct.pack_into('<9I', code, 0xbc, *joint.TERRAIN_POST)
+    slots = [f'.word .text+{72 if n in (0, 5, 7, 11, 14) else 180}' for n in range(15)]
+
+    def check():
+        native_sdk.assemble_text(tmp_path, 0, client, code, [
+            f'.reloc {name}+0x50,R_MIPS_26,.text', f'.reloc {name}+0x74,R_MIPS_26,.text',
+            f'.reloc {name}+0x84,R_MIPS_HI16,{level}', f'.reloc {name}+0x88,R_MIPS_LO16,{level}',
+            f'.reloc {name}+0x9c,R_MIPS_HI16,.rodata', f'.reloc {name}+0xa4,R_MIPS_LO16,.rodata',
+            f'.reloc {name}+0xd8,R_MIPS_26,{alias}', '.section .rodata', *slots, '.word 0', '.text'])
+        return joint.queue_site(client, post, {(alias, 4, 0)}, object_calls=True)
+
+    assert check() == (alias, 0)
+    for off in (0x50, 0x54, 0x74, 0x78, 0x88, 0x90, 0x94, 0xbc, 0xc0):
+        code[off] ^= 1
+        with pytest.raises(ValueError):
+            check()
+        code[off] ^= 1
+    slots[7] = '.word .text+0xc0'
+    with pytest.raises(ValueError, match='message caller switch'):
+        check()
+
+
 def test_npc_screen_position_requires_both_outputs_and_the_original_parameter():
     caller, project = 'NPCGenerate', 'EGSDisplayTransformWorldPointToScreen'
     targets = {('MAIN', caller): bytearray(0x18c), ('MAIN', project): bytearray(0x100)}
