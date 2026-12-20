@@ -3964,6 +3964,11 @@ def test_park_and_title_headers_are_exclusive_and_cross_relocations_are_rejected
     add(11, 'caveOverlayId', 'CAVE', 0x80146630, 11)
     add(12, 'baseData', 'BASEEXT', 0x80148e40, 12)
     add(13, 'caveData', 'CAVE', 0x80148e40, 13)
+    add(14, 'subwayOverlayId', 'SUBWAY', 0x80146630, 13)
+    add(15, 'subway3OverlayId', 'SUBWAY3', 0x80146630, 15)
+    add(16, 'whouseOverlayId', 'WHOUSE', 0x80146630, 20)
+    add(17, 'museumOverlayId', 'MUSEUM', 0x80146630, 18)
+    add(18, 'museum2OverlayId', 'MUSEUM2', 0x80146630, 19)
 
     def link():
         return joint.link(tmp_path, 'PARK2-state', units, imports, targets, 0x80115c68, trace={},
@@ -3989,6 +3994,97 @@ def test_park_and_title_headers_are_exclusive_and_cross_relocations_are_rejected
     # An otherwise resolvable, correctly placed word must fail at GNU ld.
     with pytest.raises(subprocess.CalledProcessError):
         link()
+
+
+def test_complete_class_table_checks_each_dispatch_bank_and_all_four_null_words(monkeypatch):
+    table = unit('D_801028A4', 0x801028a4, False)
+    table.row['size'] = 512
+    refs, providers, index = {}, {}, {}
+    rows = (('PLAYERObjDispatch', 'PLAYERObjDispatch', (0,)), *joint.DISPATCH_CLASSES,
+            *joint.QUEUED_CLASSES, *joint.OBJECT_CLASSES, *joint.DOOR_CLASSES, *joint.PARK_CLASSES)
+    expected = [('MAIN', alias, name, slot) for alias, name, ids in rows for slot in ids]
+    for bank, alias, name, i in [*expected, *joint.STATE_CLASSES]:
+        if (bank, name) not in index:
+            k = index[bank, name] = len(index)
+            handler = providers[k] = unit(name, 0x80020000 + 8 * k)
+            handler.bank = bank
+        table.bindings[alias] = providers[index[bank, name]].start
+        refs[i * 4] = [(alias, 2, 0, 0)]
+    data = bytearray(512)
+    monkeypatch.setattr(joint, 'word_relocations', lambda t: (data, refs))
+
+    def check():
+        return joint.complete_class_table(table, providers, 'PARK2-state.elf')
+
+    slots, handlers = check()
+    assert len(slots) == 124 and len(handlers) == 34
+    assert set(range(128)) - {slot['class_id'] for slot in slots} == {38, 43, 50, 68}
+    assert {slot['bank'] for slot in slots if slot['class_id'] == 30} == {'SUBWAY'}
+    for i in (38, 43, 50, 68):
+        data[4 * i] = 1
+        with pytest.raises(ValueError, match='class word layout'):
+            check()
+        data[4 * i] = 0
+        refs[4 * i] = refs[0]
+        with pytest.raises(ValueError, match='class word layout'):
+            check()
+        del refs[4 * i]
+    for i in (0, 3, 15, 30, 31, 60, 125, 127):
+        ref = refs[4 * i]
+        refs[4 * i] = refs[4]
+        with pytest.raises(ValueError, match='class relocation'):
+            check()
+        refs[4 * i] = ref
+
+
+def test_switched_tables_only_suppress_data_in_the_same_bank():
+    table = dict(address=0x80146834, size=164)
+    boss = unit('BOSSObjDispatch', 0x80147004)
+    boss.bank, boss.table = 'PARK2', table
+    data = unit('local', 0x80146830, False)
+    data.bank = 'PARK2'
+    other = unit('other', 0x80146830, False)
+    other.bank = 'CAVE'
+    units = {0: boss, 1: data, 2: other}
+    imports = {k: set() for k in units}
+    keys, _, missing = joint.select_providers(units, imports, banks=joint.STATE_HEADERS)
+    assert keys == [0, 2] and missing == {1: 'overlapping compiler table'}
+    other.code, other.table, other.bank = True, table, 'PARK2'
+    other.row['address'] = 0x80148200
+    with pytest.raises(ValueError, match='Overlapping switched tables'):
+        joint.select_providers(units, imports, banks=joint.STATE_HEADERS)
+    other.bank = 'CAVE'
+    assert joint.select_providers(units, imports, banks=joint.STATE_HEADERS)[0] == [0, 2]
+    other.table = dict(address=0x8014c0a0, size=164)
+    with pytest.raises(ValueError, match='outside level slot'):
+        joint.select_providers(units, imports, banks=joint.STATE_HEADERS)
+
+
+def test_train_car_and_flame_frame_evidence_stops_at_each_displaced_field():
+    targets = {}
+    for bank, name, off, load, low in (
+            ('SUBWAY', 'TRAINObjDispatch', 0x324, 0x92430001, 0x9ae8),
+            ('SUBWAY3', 'TRAIN3ObjDispatch', 0x2c4, 0x92230001, 0x8cb8)):
+        raw = targets[bank, name] = bytearray(off + 4)
+        struct.pack_into('<8I', raw, off - 28, load, 0, 0x00031080, 0x00431021, 0x00021040,
+                         0x3c018015, 0x00220821, 0x94230000 | low)
+    raw = targets['PARK2', 'Park2UpdateFlameJets'] = bytearray(0x880)
+    struct.pack_into('<I', raw, 0x20, 0x00009821)
+    struct.pack_into('<I', raw, 0x58, 0x0000b021)
+    struct.pack_into('<5I', raw, 0xb8, 0x3c028015, 0x2442bd48, 0x02c28021, 0x96020006, 0x8e030000)
+    struct.pack_into('<8I', raw, 0x2e4, 0x8e220000, 0, 0x10400083, 0x24020047, 0x1662001d, 0, 0x3c038015, 0x8c63bd48)
+    struct.pack_into('<6I', raw, 0x36c, 0x3c028015, 0x2442bd54, 0x02c22021, 0x8c820000, 0, 0x8c420014)
+    struct.pack_into('<5I', raw, 0x864, 0x26d6000c, 0x26730001, 0x2a620048, 0x1440fe04, 0x26b50030)
+    assert [(a, b) for a, b, _ in joint.level_handler_storage(targets)] == [
+        (0x80149ae8, 2), (0x80148cb8, 2), (0x8014bd54, 4)]
+    for buf in targets.values():
+        for i in range(0, len(buf), 4):
+            if not any(buf[i:i + 4]):
+                continue
+            buf[i] ^= 1
+            with pytest.raises(ValueError, match='storage witness'):
+                list(joint.level_handler_storage(targets))
+            buf[i] ^= 1
 
 
 def test_exclusive_banks_require_the_exact_caller_and_symbol_for_their_address():
@@ -4188,6 +4284,8 @@ def test_door_dispatch_has_two_switches_and_a_nonrelocated_alignment_word(tmp_pa
 
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
 @pytest.mark.parametrize('name, result', [
+    ('TRAINObjDispatch', 4), ('TRAIN3ObjDispatch', 4), ('CHOPPERObjDispatch', 4),
+    ('FALLINGObjDispatch', 4), ('Park2UpdateFlameJets', [5, 5]),
     ('TGTObjDispatch', [4, 4, 4, 4]), ('INTERACTObjDispatch', [4, 3]), ('BaseextAlarmSwitch', [4, 5]),
     ('SysExecute', 5), ('ObjectSetStateAndRef', 5), ('iPlayerShoot', 4),
     ('DamageGobjCAS2', 4), ('LIGHTObjDispatch', 4), ('GLASSObjDispatch', 4),
@@ -4197,7 +4295,8 @@ def test_door_dispatch_has_two_switches_and_a_nonrelocated_alignment_word(tmp_pa
     ('PickupObjectTake', 5), ('PickupResumeUseMessages', 5), ('PickupSuspendUseMessages', 5), ('KeyDroppedByNPC', 5),
 ])
 def test_object_calls_need_exact_priorities_and_every_entry_path(tmp_path, name, result):
-    key = ('BASEEXT' if name == 'BaseextAlarmSwitch' else 'MAIN'), name
+    bank = next((b for b, caller in joint.PARK_SITES if caller == name), 'MAIN')
+    key = bank, name
     assert key not in joint.QUEUE_SITES and key not in joint.QUEUE_GROUPS
     post = unit('sub_80015364', 0x80015364)
     client = unit(name, 0x80020000, SysPostMessage=post.start)

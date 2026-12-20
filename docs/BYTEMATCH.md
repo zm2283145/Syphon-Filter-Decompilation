@@ -1038,7 +1038,8 @@ against complete handlers. Classes 17, 25 and 78 use `GENObjDispatch`, 54,
 83 and 117 use `EFFECTSObjDispatch`, 63 uses `ROTATINGObjDispatch` and 41
 uses `SfNullObjDispatch`. Each word needs its original zero-addend
 `R_MIPS_32` and the exact entry point. `uncredited_dispatch_slots` reports
-these checks separately. The 128-entry table remains open.
+these checks separately. The full class table is checked in the
+separate switched image below.
 
 `INIT-queue.elf` checks eight more slots with INIT loaded. Classes 47,
 57 and 91 use `EFFECTS2ObjDispatch`. Classes 16, 37, 39, 48 and 90 use
@@ -1059,8 +1060,8 @@ the four 41-way switches and the five priority-four self posts in the
 three queued handlers. A function in a different bank at the same address
 cannot supply the class. Each bank reports its own `uncredited_dispatch`.
 These three sets of dispatch probes cover 21 of the 128 class words.
-Including `OBJECT-post.elf`, `DOOR-post.elf` and `PARK2-state.elf`,
-85 class slots resolve to complete handlers.
+The smaller images retain their own call and residency restrictions.
+`PARK2-state.elf` links the original table as a single input.
 
 `CASAnimInit` forms 30 distinct callback-list addresses with paired HI16
 and LO16 references. Each list contains frame and callback pairs, ending
@@ -1418,14 +1419,15 @@ selects a distinct branch for class 62. Every switch relocation and
 all 14 posts in the two handlers and their movement updates must match.
 The report records these priorities in `INIT.uncredited_doors`.
 
-`PARK2-state.elf` checks six mutually exclusive overlays. TITLE, PARK2,
-CHOPPER, BASEEXT, PARK and CAVE each start at `0x80146630`. GNU ld
-places their ID words 21, 17, 12, 9, 16 and 11 at that address with
-`OVERLAY` and keeps all six load images separate. `NOCROSSREFS` rejects
-direct relocations between sections in different banks. The provider
-lookup checks each bank independently. A MAIN import in this address
-range needs a reviewed caller, symbol and bank. The ordinary images
-retain their original overlap and alias checks.
+`PARK2-state.elf` checks eleven mutually exclusive overlays. TITLE,
+PARK2, CHOPPER, BASEEXT, PARK, CAVE, SUBWAY, SUBWAY3, WHOUSE, MUSEUM and
+MUSEUM2 each start at `0x80146630`. GNU ld places their ID words 21,
+17, 12, 9, 16, 11, 13, 15, 20, 18 and 19 at that address with
+`OVERLAY` and keeps the load images separate. `NOCROSSREFS` rejects
+direct relocations between sections in different banks, including
+local switch tables. The provider lookup checks each bank independently.
+A MAIN import in this range needs a reviewed caller, symbol and bank.
+The ordinary images retain their original overlap and alias checks.
 
 The guard in `DamageGOBJ` requires level 4 for its call to
 `Park2PlayEncounterLine`. The level-to-bank mapping, branch targets,
@@ -1447,8 +1449,25 @@ The actor and weather paths check NPC, target and interaction dispatch,
 the CHOPPER and BASEEXT breath effects, and the PARK rain and BASEEXT
 snow callbacks. The SPECIAL dispatcher adds eleven class slots. Its
 44 jump destinations and priority-three post are checked along with
-the end-of-level movie and save screen paths. In total this image
-checks 60 complete dispatch slots.
+the end-of-level movie and save screen paths.
+
+`D_801028A4` links as one 512-byte object with 124 original
+`R_MIPS_32` relocations to 34 distinct complete handlers. Slots 38,
+43, 50 and 68 contain zero with no relocation. Both `SysExecute` and
+`sub_80015364` reference the table. The report records the section
+in `MAIN.uncredited_park_damage.class_table`, every nonzero class and
+its bank in `complete_handlers`, and the four null entries in
+`null_slots`. None of these entries adds ordinary MAIN credit.
+
+The level-specific checks include the helicopter (3), falling objects
+(15), trains (30 and 31), boss (60) and alarm box (125). Each has
+a 41-way message switch. The helicopter flight routine loads a
+16-byte zero vector immediately before a four-byte gap and the switch.
+The two train routines read the third car identifier at a displacement
+of four bytes from the first row. The boss flame update reads a frame
+pointer at a displacement of twelve bytes from the start of its ring.
+The linker checks these two halfwords and the pointer in their own
+overlay tails. It makes no claim on the remaining array elements.
 
 The original 552-byte `D_80102AF4` table links through
 `GameSysTableHook` in this image. All 46 records retain their IDs and
@@ -1465,7 +1484,7 @@ both `PlayerUseCAS` switches and both restore paths in
 `SaveRestoreContinue`. The full `SysExecute` posts message 4 at priority
 five and steps through 28-byte records. The lookup by object class,
 special dispatch and indirect call must match the original instructions.
-This does not imply coverage of every class target.
+The link does not establish live object state or message order.
 
 Class 42 reaches `NPCGenDispatch` and `LevelCreateGOBJ`. The same
 image checks 15 light, nine glass and one laser class slot.

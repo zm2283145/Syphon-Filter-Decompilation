@@ -838,6 +838,31 @@ def first_train_fields(targets, bank, name, flags, ids, pos, count, id_label, po
         yield addr, size, (bank, name, site, f'{label}_{addr:08X}')
 
 
+def level_handler_storage(targets):
+    """Check displaced references without claiming every car or segment."""
+    # Train zero starts in the first row. The two handlers address car 2
+    # as row * (5 halfwords) plus 4, independently from the moving index.
+    for bank, name, off, load, low, alias in (
+            ('SUBWAY', 'TRAINObjDispatch', 0x324, 0x92430001, 0x9ae4, 'sf_swtrain_cars_80149AE4'),
+            ('SUBWAY3', 'TRAIN3ObjDispatch', 0x2c4, 0x92230001, 0x8cb4, 'sf_s3train_cars_80148CB4')):
+        check_storage_words(targets, bank, name, off - 28, load, 0, 0x00031080, 0x00431021, 0x00021040,
+                            0x3c018015, 0x00220821, 0x94230000 | (low + 4))
+        yield 0x80140000 + low + 4, 2, (bank, name, off, alias + '+4')
+    # The flame ring starts with zero index and zero byte offset. The
+    # non-wrapping branch reads the next frame pointer at offset twelve.
+    name = 'Park2UpdateFlameJets'
+    check_storage_words(targets, 'PARK2', name, 0x20, 0x00009821)
+    check_storage_words(targets, 'PARK2', name, 0x58, 0x0000b021)
+    check_storage_words(targets, 'PARK2', name, 0xb8, 0x3c028015, 0x2442bd48, 0x02c28021, 0x96020006, 0x8e030000)
+    check_storage_words(targets, 'PARK2', name, 0x2e4, 0x8e220000, 0, 0x10400083, 0x24020047,
+                        0x1662001d, 0, 0x3c038015, 0x8c63bd48)
+    check_storage_words(targets, 'PARK2', name, 0x36c, 0x3c028015, 0x2442bd54, 0x02c22021, 0x8c820000,
+                        0, 0x8c420014)
+    check_storage_words(targets, 'PARK2', name, 0x864, 0x26d6000c, 0x26730001, 0x2a620048,
+                        0x1440fe04, 0x26b50030)
+    yield 0x8014bd54, 4, ('PARK2', name, 0x378, 'mFlamethrowerJetPos+12')
+
+
 def park2_normal_storage(targets):
     # The ring wraps to slot zero. Its 16-byte stride does not establish a fourth coordinate.
     name = 'Park2FireFlameSegment'
@@ -1025,7 +1050,7 @@ def objective_text_storage(targets):
 
 def overlay_storage(targets, bounds):
     for evidence in (overlay_target_storage, menu_storage, train_storage, flashlight_storage,
-                     park2_normal_storage, title_poly_storage, title_mode_storage, title_card_storage, title_verify_storage,
+                     level_handler_storage, park2_normal_storage, title_poly_storage, title_mode_storage, title_card_storage, title_verify_storage,
                      title_slot_storage, title_sprite_storage, shake_storage,
                      objective_text_storage):
         for addr, size, proof in evidence(targets):
@@ -4034,7 +4059,29 @@ def subway_objective_setter(unit, folder):
     unit.bindings[new] = unit.bindings.pop(old)
 
 
+LEVEL_CLASSES = {
+    'BASEEXT': (('D_80149A64', 'SPOTLIGHTObjDispatch', (22,)),
+                ('D_80149790', 'ALERTLIGHTObjDispatch', (110,))),
+    'WHOUSE': (('D_80147E68', 'WhousePlatformObjDispatch', (23,)),),
+    'MUSEUM': (('D_8014797C', 'TGTMUSEUMObjDispatch', (67,)),),
+    'MUSEUM2': (('D_801478C8', 'TGTMUSEUM2ObjDispatch', (114,)),),
+}
+
+
+STATE_CLASSES = (
+    ('CHOPPER', 'D_8014A738', 'CHOPPERObjDispatch', 3),
+    ('CAVE', 'D_8014960C', 'FALLINGObjDispatch', 15),
+    ('SUBWAY', 'D_80147144', 'TRAINObjDispatch', 30),
+    ('SUBWAY3', 'D_80146F10', 'TRAIN3ObjDispatch', 31),
+    ('PARK2', 'D_80147004', 'BOSSObjDispatch', 60),
+    ('BASEEXT', 'D_8014A098', 'BaseextAlarmBoxObjDispatch', 125),
+    *((bank, alias, name, slot) for bank, entries in LEVEL_CLASSES.items()
+      for alias, name, slots in entries for slot in slots),
+)
+
+
 PARK_IMPORTS = {
+    **{('D_801028A4', alias): bank for bank, alias, _, _ in STATE_CLASSES},
     ('SysSaveScreen', 'TitleSaveScreen'): 'TITLE',
     ('SfSysStateApply', 'SfStateOverlayBase_80146630'): 'TITLE',
     ('SysStreamTextureCacheOverlay', 'SfOverlayLoadBase'): 'TITLE',
@@ -4194,7 +4241,19 @@ def select_providers(units, imports, trace=None, *, banks=()):
               for k in keys if units[k].table}
     duplicates = {k for k in keys if not units[k].code and not units[k].storage
                   and any(units[k].start < addr + size and addr < units[k].start + units[k].size
-                          for addr, size in tables.values())}
+                          for h, (addr, size) in tables.items() if not banks or units[h].bank == units[k].bank)}
+    if banks:
+        owned = defaultdict(list)
+        for k, (lo, size) in tables.items():
+            bank = units[k].bank
+            if bank in banks:
+                if not 0x80146630 <= lo < lo + size <= 0x8014c0a8:
+                    raise ValueError('Switched table outside level slot')
+                owned[bank].append((lo, lo + size))
+        for bank, spans in owned.items():
+            spans.sort()
+            if any(a[1] > b[0] for a, b in zip(spans, spans[1:])):
+                raise ValueError('Overlapping switched tables')
     if duplicates:
         keys, aliases, missing = close({k: u for k, u in units.items() if k not in duplicates}, imports, trace, banks=banks)
         if not tables.keys() <= set(keys):
@@ -4204,7 +4263,10 @@ def select_providers(units, imports, trace=None, *, banks=()):
 
 
 STATE_HEADERS = {'TITLE': ('titleOverlayId', 21), 'PARK2': ('park2OverlayId', 17), 'CHOPPER': ('chopperOverlayId', 12),
-                 'BASEEXT': ('baseextOverlayId', 9), 'PARK': ('parkOverlayId', 16), 'CAVE': ('caveOverlayId', 11)}
+                 'BASEEXT': ('baseextOverlayId', 9), 'PARK': ('parkOverlayId', 16), 'CAVE': ('caveOverlayId', 11),
+                 'SUBWAY': ('subwayOverlayId', 13), 'SUBWAY3': ('subway3OverlayId', 15),
+                 'WHOUSE': ('whouseOverlayId', 20), 'MUSEUM': ('museumOverlayId', 18),
+                 'MUSEUM2': ('museum2OverlayId', 19)}
 
 
 def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), packet_end=None, cache_bounds=None):
@@ -4272,8 +4334,8 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
     for k in keys:
         marker = units[k].npc_boundary
         if marker is not None:
-            if (bank != 'CHOPPER' or marker not in keys or units[marker].bank != bank
-                    or units[k].name != 'ChopperObjectInit' or units[k].bank != bank):
+            if (bank not in ('CHOPPER', 'PARK2-state') or marker not in keys or units[marker].bank != 'CHOPPER'
+                    or units[k].name != 'ChopperObjectInit' or units[k].bank != 'CHOPPER'):
                 raise ValueError('Unexpected CHOPPER boundary owner')
             endings[marker] = CHOPPER_NPC
     assignments = defaultdict(list)
@@ -4283,7 +4345,7 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
         u = units[key]
         at = f'AT({u.start:#x}) ' if parked and u.bank == 'INIT' else ''
         if parked and u.bank in headers:
-            if u.table or not 0x80146630 <= u.start < u.start + u.size <= 0x8014c0a8:
+            if not 0x80146630 <= u.start < u.start + u.size <= 0x8014c0a8:
                 raise ValueError('Invalid bank extent: ' + u.name)
             if key in markers:
                 continue
@@ -4298,15 +4360,20 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
             base = 0x801550e0 + 4 * len(headers) + tuple(headers).index(u.bank) * (0x8014c0a8 - 0x80146630)
             at = f'AT({base + u.start - 0x80146630:#x}) '
         if u.table:
-            lines.append(f'.t{key} {u.table["address"]} : SUBALIGN(4) {{ {key}.o(.rodata) }}')
+            load = ''
+            if parked and u.bank in headers:
+                address = integer(u.table['address'])
+                load = f'AT({base + address - 0x80146630:#x}) '
+            lines.append(f'.t{key} {u.table["address"]} : {load}SUBALIGN(4) {{ {key}.o(.rodata) }}')
         inputs = '.bss' if u.storage else '.text .data .sdata .rodata .rdata'
         lines.append(f'.u{key} {u.start:#x} : {at}SUBALIGN(1) {{ {" ".join(assignments[key])} '
                      f'{key}.o({inputs})' + (f' {endings[key]} = .;' if key in endings else '') + ' }')
     lines.append('/DISCARD/ : { *(.reginfo .MIPS.abiflags .pdr .comment .gnu.attributes) } }')
     if parked:
-        exclusive = [k for k in keys if units[k].bank in headers]
-        for i, a in enumerate(exclusive):
-            lines.extend(f'NOCROSSREFS(.u{a} .u{b})' for b in exclusive[:i] if units[a].bank != units[b].bank)
+        exclusive = [(units[k].bank, f'.{kind}{k}') for k in keys if units[k].bank in headers
+                     for kind in ('ut' if units[k].table else 'u')]
+        for i, (owner, a) in enumerate(exclusive):
+            lines.extend(f'NOCROSSREFS({a} {b})' for other, b in exclusive[:i] if owner != other)
     (folder / (bank + '.ld')).write_text('\n'.join(lines) + '\n')
     subprocess.run(['mipsel-linux-gnu-ld', '--no-undefined', '-T', bank + '.ld', '-Map', bank + '.map',
                     '-o', bank + '.elf', *(f'{k}.o' for k in keys)], cwd=folder, check=True)
@@ -4992,6 +5059,13 @@ PARK_CLASSES = (
 
 
 PARK_SITES = {
+    ('CHOPPER', 'CHOPPERObjDispatch'): ((0x14c, QUEUE_SELF),),
+    ('CAVE', 'FALLINGObjDispatch'): ((0x344, QUEUE_SELF),),
+    ('SUBWAY', 'TRAINObjDispatch'): ((0x6f0, QUEUE_SELF),),
+    ('SUBWAY3', 'TRAIN3ObjDispatch'): ((0x734, QUEUE_SELF),),
+    ('PARK2', 'Park2UpdateFlameJets'): (
+        (0x650, queued_post(5, 0x2406029a, 0x3c070000, 0x8ce70000, 0x24170001)),
+        (0x958, queued_post(5, 0x3c070000, 0x8ce70000, 0x2406029a))),
     ('MAIN', 'SPECIALObjDispatch'): ((0x7ec, queued_post(3, 0x02003021, 0x00c03821)),),
     ('INIT', 'InitLevelPlayerSetup'): ((0xd8, TERRAIN_POST),),
     ('BASEEXT', 'BaseextAlarmSwitch'): ((0x5c, QUEUE_SELF), (0xb8, (0x24050005, *QUEUE_SELF[1:]))),
@@ -5137,6 +5211,12 @@ OBJECT_SITES = {
 
 
 QUEUE_SWITCHES = {
+    ('CHOPPER', 'CHOPPERObjDispatch'): (0x20, 0x2443fffe, 0x1040013c, 0x51c, {
+        0: 0x500, 8: 0x48, 11: 0x164, 39: 0x328, 40: 0x3a4}),
+    ('PARK2', 'BOSSObjDispatch'): (0x20, 0x2443fffe, 0x10400170, 0x5ec, {
+        0: 0x2fc, 3: 0x5b8, 4: 0x4ec, 8: 0x48, 11: 0x460, 30: 0x460, 39: 0x610, 40: 0x610}),
+    ('SUBWAY', 'TRAINObjDispatch'): (0xa8, 0x2443fffe, 0x104001ff, 0x8b0, {
+        0: 0x838, 3: 0x770, 4: 0x700, 8: 0xd0, 16: 0x7e0, 24: 0x794, 39: 0x814, 40: 0x824}),
     ('MAIN', 'SPECIALObjDispatch'): (0x90, 0x2443fffe, 0x104001d6, 0x7f4,
                                       {0: 0x7b8, 16: 0xb8, 17: 0x5b4, 39: 0x714, 40: 0x724, 43: 0x688}),
     ('MAIN', 'TGTObjDispatch'): (0xa4, 0x2443fffe, 0x10400258, 0xa10,
@@ -5172,6 +5252,12 @@ QUEUE_SWITCHES = {
 
 # Bounds check, row load, default case and local case offsets in the active bank.
 LEVEL_SWITCHES = {
+    ('CAVE', 'FALLINGObjDispatch'): (0x3c, 41, 0x8c510034, 0x610, {
+        0: 0x4f4, 3: 0x4dc, 4: 0x4a4, 8: 0x64, 16: 0x354, 18: 0x354, 24: 0x45c, 40: 0x5c8}),
+    ('BASEEXT', 'BaseextAlarmBoxObjDispatch'): (0x38, 41, 0x8c500034, 0x218, {
+        0: 0x190, 3: 0x98, 4: 0x60, 18: 0x148, 19: 0x148, 24: 0xc0, 40: 0x130}),
+    ('SUBWAY3', 'TRAIN3ObjDispatch'): (0x48, 41, 0x8c510034, 0x8d0, {
+        0: 0x848, 3: 0x7b4, 4: 0x744, 8: 0x70, 24: 0x7d8, 39: 0x824, 40: 0x834}),
     ('MAIN', 'AUTOPICKUPObjDispatch'): (0x40, 41, 0x8c500034, 0x470,
                                        {0: 0x468, 3: 0x454, 4: 0x404, 8: 0x68, 39: 0x188, 40: 0x2c4}),
     ('MAIN', 'sub_80090D88'): (0x40, 41, 0x8c510034, 0x480,
@@ -6124,15 +6210,6 @@ def multi_post_edge(caller, site, callee, delay, refs):
 
 # Each address is reused by other overlays. Only this bank and its named
 # entry point can satisfy the original class relocation.
-LEVEL_CLASSES = {
-    'BASEEXT': (('D_80149A64', 'SPOTLIGHTObjDispatch', (22,)),
-                ('D_80149790', 'ALERTLIGHTObjDispatch', (110,))),
-    'WHOUSE': (('D_80147E68', 'WhousePlatformObjDispatch', (23,)),),
-    'MUSEUM': (('D_8014797C', 'TGTMUSEUMObjDispatch', (67,)),),
-    'MUSEUM2': (('D_801478C8', 'TGTMUSEUM2ObjDispatch', (114,)),),
-}
-
-
 def level_dispatch(folder, resident, candidates, table, imports, targets, gp, first, direct, report):
     """Check each level's class words against the complete active handler and INIT."""
     cursor = first + 5 + len(LEVEL_POSTS) + sum(len(ids) for _, _, ids in QUEUED_CLASSES)
@@ -7390,6 +7467,55 @@ def complete_level_messages(table, owners, targets):
     return {n: name for n, (_, _, name) in sorted(handlers.items())}
 
 
+def chopper_zero_vector(folder, key, table, handler, targets):
+    """Keep the vector before the switch table. The four-byte gap has no consumer."""
+    data, refs = word_relocations(table)
+    if (table.bank != 'CHOPPER' or table.start != 0x801469c0 or table.size != 184 or data != bytes(184)
+            or handler.bindings.get('sf_chupd_zero_801469C0') != table.start
+            or set(refs) != set(range(20, 184, 4)) or targets[table.bank, table.name][:20] != data[:20]):
+        raise ValueError('Unexpected chopper vector or switch boundary')
+    check_storage_words(targets, 'CHOPPER', 'ChopperUpdateFlight', 0xc, 0x3c028014, 0x244269c0)
+    check_storage_words(targets, 'CHOPPER', 'ChopperUpdateFlight', 0x38,
+                        0x8c430000, 0x8c440004, 0x8c450008, 0x8c46000c,
+                        0xafa30040, 0xafa40044, 0xafa50048, 0xafa6004c,
+                        0x8c430000, 0x8c440004, 0x8c450008, 0x8c46000c)
+    label = '__sf_chopper_zero'
+    row = dict(name=label, address=table.start, size=16)
+    vector = Unit('CHOPPER', row, folder / f'{key}.o', False, {})
+    payload = folder / f'{key}.bin'
+    payload.write_bytes(data[:16])
+    asm = f'.data\n.globl {label}\n{label}:\n.incbin "{payload.name}"\n'
+    subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', vector.path.name], cwd=folder,
+                   input=asm.encode(), check=True)
+    if inspect(vector, vector.path) != set():
+        raise ValueError('Unexpected chopper vector relocations')
+    return vector
+
+
+def complete_class_table(table, providers, image):
+    """Validate the original 512-byte input including its four null class slots."""
+    rows = (('PLAYERObjDispatch', 'PLAYERObjDispatch', (0,)), *DISPATCH_CLASSES, *QUEUED_CLASSES,
+            *OBJECT_CLASSES, *DOOR_CLASSES, *PARK_CLASSES)
+    expected = [('MAIN', alias, name, number) for alias, name, ids in rows for number in ids]
+    expected.extend(STATE_CLASSES)
+    data, refs = word_relocations(table)
+    occupied = set(range(128)) - {38, 43, 50, 68}
+    if (table.bank != 'MAIN' or table.name != 'D_801028A4' or table.start != 0x801028a4 or table.size != 512
+            or data != bytes(512) or set(refs) != {4 * n for n in occupied} or len(expected) != 124
+            or {n for _, _, _, n in expected} != occupied):
+        raise ValueError('Invalid class word layout')
+    slots, handlers = [], set()
+    lookup = {(u.bank, u.name): k for k, u in providers.items()}
+    for bank, alias, name, number in sorted(expected, key=lambda row: row[3]):
+        key = lookup[bank, name]
+        u = providers[key]
+        if (not u.code or table.bindings.get(alias) != u.start or refs[4 * number] != [(alias, 2, 0, 0)]):
+            raise ValueError(f'Wrong class relocation at {number}')
+        handlers.add(key)
+        slots.append(dict(class_id=number, handler=name, provider=f'{key}.o', bank=bank, image=image))
+    return slots, handlers
+
+
 def park_damage_link(folder, units, imports, targets, gp, report, direct, start):
     """Resolve calls to interchangeable overlays without treating them as co-resident."""
     names = {(u.bank, u.name): k for k, u in enumerate(units)}
@@ -7426,14 +7552,19 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
     rain = {'ParkParticleDisplayRain', 'ParkUpdateSineOffset', 'ParkUpdatePhaseVector'}
     rain.update(f'D_PARK_{a:08X}' for a in range(0x80149d90, 0x80149da0, 4))
     cave = {'SiloMissileAction', 'D_CAVE_80146F70', 'D_CAVE_80146F74', 'D_CAVE_80146F78'}
-    switched = {'TITLE': title, 'PARK2': park, 'CHOPPER': chopper, 'BASEEXT': snow, 'PARK': rain, 'CAVE': cave}
+    switched = {'TITLE': title, 'PARK2': park, 'CHOPPER': chopper, 'BASEEXT': snow, 'PARK': rain, 'CAVE': cave,
+                'SUBWAY': set(), 'SUBWAY3': set(), 'WHOUSE': set(), 'MUSEUM': set(), 'MUSEUM2': set()}
     banks = defaultdict(dict)
     for k in imports:
         u = units[k]
         banks[u.bank][k] = u
     pool = {k: u for k, u in banks['MAIN'].items() if u.name not in
-            (table.name, 'D_80010B14', 'D_80010B24', 'D_80010B34')}
+            ('D_80010B14', 'D_80010B24', 'D_80010B34')}
     pool.update(banks['INIT'])
+    # Candidate spans remain separate per bank. Retain only transitive
+    # dependencies of reviewed class words in the final linker input.
+    for bank, _, _, _ in STATE_CLASSES:
+        pool.update((k, u) for k, u in banks[bank].items() if u.start != 0x80146630)
     for bank, rows in switched.items():
         for name in rows:
             k = names[bank, name]
@@ -7460,12 +7591,22 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
         pool[k] = replace(pool[k], peers=pool[k].peers | fields)
     expected = targets.copy()
     pool[start], pool[start + 1] = player_dispatch(folder, start, player, switch, local, expected)
-    slots = dispatch_inputs(folder, table, start + 2, pool, local, expected,
-                            classes=(('PLAYERObjDispatch', pool[start].name, (0,)),) + PARK_CLASSES,
-                            image=image + '.elf')
+    table_key = names['MAIN', table.name]
+    slots, class_providers = complete_class_table(table, pool, image + '.elf')
+    for bank, _, name, _ in STATE_CLASSES:
+        if (bank, name) not in PARK_SITES:
+            handler = pool[names[bank, name]]
+            elf = read_elf(handler.path)
+            code, = (s['data'] for s in elf['sections'] if s['name'] == '.text')
+            rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
+            queue_switch(handler, elf, code, rel, [])
+    vector_key = start + 2
+    source = pool.pop(names['CHOPPER', 'D_CHOPPER_801469C0'])
+    vector = chopper_zero_vector(folder, vector_key, source, pool[names['CHOPPER', 'ChopperUpdateFlight']], targets)
+    pool[vector_key], local[vector_key] = vector, set()
+    expected[vector.bank, vector.name] = targets[source.bank, source.name][:vector.size]
     priorities = {}
-    for name in (*PARK_SITES, ('MAIN', 'iSaveCreateContinue'), ('MAIN', 'PickupObjectTake'), ('MAIN', 'KeyDroppedByNPC'), ('MAIN', 'SfCASApply_800297A8'),
-                 ('MAIN', 'SfCASNotify_80029924')):
+    for name in (*PARK_SITES, *OBJECT_SITES, *DOOR_SITES):
         k = start if name == ('MAIN', 'PLAYERObjDispatch') else names[name]
         symbol, priorities[k] = queue_site(pool[k], units[post], local[k], object_calls=True)
         if {r for r in local[k] if units[post].start <= (pool[k].bindings.get(r[0]) or 0)
@@ -7473,7 +7614,7 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
             raise ValueError('Unexpected damage post reference')
     trace = {}
     closed, _, _ = select_providers(pool, local, trace, banks=STATE_HEADERS)
-    needed, todo = set(), [state['ClearHeapBelow'], *range(start + 2, start + 2 + len(slots))]
+    needed, todo = set(), [state['ClearHeapBelow'], table_key]
     todo.extend(names['MAIN', n] for n in PARK_ROOTS)
     todo.append(hook)
     while todo:
@@ -7483,6 +7624,17 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
             todo.extend(trace['edges'][k])
     if not needed <= set(closed):
         raise ValueError('Open damage/chained overlay dependencies')
+    if trace['edges'][table_key] != class_providers:
+        raise ValueError('Incomplete object dispatch table')
+    for bank, _, name, _ in STATE_CLASSES:
+        provider = names[bank, name]
+        pending, visited = [provider], set()
+        while pending:
+            k = pending.pop()
+            if k not in visited and pool[k].bank == bank:
+                switched[bank].add(pool[k].name)
+                visited.add(k)
+                pending.extend(trace['edges'][k])
     for bank, (header, _) in STATE_HEADERS.items():
         if bank != 'TITLE':
             k = names[bank, header]
@@ -7495,7 +7647,15 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
     callers = {k for k in linked if post in edges[k]}
     crossings = {(pool[k].name, pool[h].name) for k in linked for h in edges[k]
                  if pool[h].bank in switched and pool[k].bank != pool[h].bank}
-    if crossings != {('SysSaveScreen', 'TitleOpenSaveScreen'), ('NPCIQEveryFrame', 'ChopperParticleBreath'), ('NPCIQEveryFrame', 'BaseextParticleBreath'),
+    multi = names['MAIN', 'ObjectRefMultiSYSPOSTMSG0']
+    forwards = {names['MAIN', 'SWITCHObjDispatch']: 0x60c, names['MAIN', 'sub_8008DE28']: 0x358}
+    if (direct.get(multi) != 3 or multi not in callers
+            or {k for k in linked if multi in edges[k]} != forwards.keys()):
+        raise ValueError('Unexpected class forwarding path')
+    for k, offset in forwards.items():
+        multi_post_edge(pool[k], offset, pool[multi], 0x24060003, local[k])
+    class_edges = {(table.name, name) for _, _, name, _ in STATE_CLASSES}
+    if crossings != class_edges | {('SysSaveScreen', 'TitleOpenSaveScreen'), ('NPCIQEveryFrame', 'ChopperParticleBreath'), ('NPCIQEveryFrame', 'BaseextParticleBreath'),
                      ('ParticleUpdate', 'ChopperParticleBreath'), ('ParticleUpdate', 'BaseextParticleBreath'),
                      ('D_8010C83C', 'ParkParticleDisplayRain'), ('D_8010C83C', 'BaseextParticleUpdateSnow'),
                      ('TGTObjDispatch', 'Park2SpawnObjectBlast'), ('TGTObjDispatch', 'Park2TriggerLinkedBlast'),
@@ -7519,11 +7679,12 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
             <= edges[names['MAIN', 'SPECIALObjDispatch']]):
         raise ValueError('Incomplete message or special object path')
     if (missing or set(linked) != needed or not priorities.keys() <= callers <= direct.keys() | priorities.keys()
-            or {k for k in linked if start in edges[k]} != {names['MAIN', switch.name], start + 2}
+            or {k for k in linked if start in edges[k]} != {names['MAIN', switch.name], table_key}
             or {k for k in linked if names['MAIN', switch.name] in edges[k]} != {start}
             or not {names['MAIN', 'PlayerCASInit'], names['MAIN', 'TargetInitGobj'], names['INIT', 'PlayerInit']}
             <= edges[start]
-            or {k for k in linked if start + 2 in edges[k]} != {post, names['MAIN', 'SysExecute']}
+            or edges[table_key] != class_providers
+            or {k for k in linked if table_key in edges[k]} != {post, names['MAIN', 'SysExecute']}
             or {k for k in linked if start + 1 in edges[k]} != {start}
             or not {names['MAIN', n] for n in ('NPCKill', 'DamageGobjCAS', 'DamageDeathCAS')} <= needed
             or not {names['INIT', n] for n in ('LIGHTObjInit', 'LASERObjInit', 'GLASSObjInit')} <= needed
@@ -7543,7 +7704,9 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
         raise ValueError('Incomplete player and execution paths')
     return dict(image=image + '.elf', level=4, complete_handlers=slots, actions=108, roots=list(PARK_ROOTS),
                 level_handlers=handlers,
-                banks={b: [f'.u{k}' for k in linked if pool[k].bank == b] for b in switched},
+                class_table=f'.u{table_key}', null_slots=[38, 43, 50, 68],
+                banks={b: [f'.{kind}{k}' for k in linked if pool[k].bank == b
+                           for kind in ('ut' if pool[k].table else 'u')] for b in switched},
                 calls={pool[k].name: priorities.get(k, direct.get(k)) for k in sorted(callers)})
 
 
