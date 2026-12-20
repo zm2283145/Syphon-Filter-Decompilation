@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.12_MAIN",
  "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
- "verified_us_commit": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+ "verified_us_commit": "ff726d99faae20005b65118a4ad90b258a9e29ab",
  "functions": [
   {
    "name": "ReverbOn",
@@ -25688,6 +25688,584 @@
     "manifest": "regional/proofs/SCES_019.12_MAIN/round68-000.json",
     "sha256": "b9fcadc6395491de53b5a1ed0510050bd97ed813388b1600f6345484a3cac355"
    }
+  },
+  {
+   "name": "MainLoop",
+   "address": "0x80014e50",
+   "size": 1424,
+   "us_address": "0x800145B4",
+   "source_path": "src/main/main.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gSystemTick,SfWord_80116B8C,SfByte_80116AF0,sf_stream_system_state,gSysHaltState,mSystemStateDepth,gMovieOpenFlag,SfWord_801163B4,gObjPlayer,gLoadingString,gSpareTextWindow,SfWord_801169C4,gSysInfo,SfStreamFlags,SfScreenOffset,sf_multi_origin,gExeTick"
+   ],
+   "forced_match": [
+    "shaping_local"
+   ],
+   "target_sha256": "8c708870c9b3031a2359d561b2220bbcdfd0c5171e6db8aea9a8a09ce412b689",
+   "rodata": {
+    "address": "0x80010000",
+    "size": 64,
+    "target_sha256": "1bf8a295b48474d0526de0ffdd7df72b9fd29a5434fcdcf3daa8a89afefd02ac"
+   },
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "ec0052562bf79adb82a42e12a14e09195a0d651b906e2c90462a06f5b6004838"
+   }
+  },
+  {
+   "name": "main",
+   "address": "0x80014e18",
+   "size": 56,
+   "target_sha256": "6c865548b014e3846610b107b690c22ee6452a34d3033e1b2f86408e71bde280",
+   "source_path": "src/main/main.c",
+   "us_address": "0x8001457C",
+   "compiler": "gcc-2.7.2-psx",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "ac320865304e72e478b89e527f63b7f1cca5e190e074a32491bfae1c75baf89f"
+   }
+  },
+  {
+   "name": "EGSDeviceSetVideoType",
+   "address": "0x800d7e14",
+   "size": 124,
+   "target_sha256": "0435dcded1e51246eff58bca2f08c90f5222749bcd6529d2f2d8e70b08637c2b",
+   "source_path": "src/main/egsdev.c",
+   "us_address": "0x800d7758",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "--absolute-la"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "dda337667f86c7a0ac31a8957b1b80c57ab37dbb603c3be916397f48aa80e2c1"
+   }
+  },
+  {
+   "name": "SysInit",
+   "address": "0x80015610",
+   "size": 568,
+   "us_address": "0x80014D6C",
+   "target_sha256": "bb0be11a98c61455382a4e33f2369fbb3c9acb0383dec777caea0cb4682088b4",
+   "source_path": "src/main/main.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo,gLevelGameObjCount,gSystemTick,gLevelReady"
+   ],
+   "rodata": {
+    "address": "0x80010050",
+    "size": 24,
+    "target_sha256": "45db157a8ef83465f98d4d2b4be60a266eac14ca1f71598116025fb2772cd623"
+   },
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "a5ebdfaea33422f8ce09e4a9bd96bf668518f98b4bf7d82609d342d989df2cd5"
+   }
+  },
+  {
+   "name": "EGSDeviceGraphicsInit",
+   "address": "0x800d7eb4",
+   "size": 236,
+   "us_address": "0x800D77A0",
+   "target_sha256": "9ab1d049ecc5a3ee979c68fe8ac9dd022dd5e7c7097dd83db3a7d3b2771be976",
+   "source_path": "src/main/egsdev.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "cc45af9790d00167b034b5126ff0bd0a904a34d1e4686e37f6d5ffa057cb68f7"
+   }
+  },
+  {
+   "name": "EGSDeviceGraphicsReInit",
+   "address": "0x800d7fa0",
+   "size": 272,
+   "us_address": "0x800D7854",
+   "target_sha256": "afaae38df7899b24709e1f8171a7fa0a02e2ad65ca65540c479eab8fe4cac770",
+   "source_path": "src/main/egsdev.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "729aac5f7d5e2ab7e793a2fd81aaa7e12f8c98f151c4351fe53ab5df64d501f6"
+   }
+  },
+  {
+   "name": "InterfaceSetup",
+   "address": "0x8003bcf0",
+   "size": 2656,
+   "us_address": "0x8003B320",
+   "target_sha256": "9e6cd3468740e6a60630c50221789e0a5eeeda2642df288d385eddf7eaf82164",
+   "source_path": "src/main/intrface.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-la",
+    "--absolute-externs=SfInterfaceCameraOrigin,SfInterfaceCameraView,SfInterfaceBackdrop,SfInterfaceChasePolyB,SfWeaponRoundsText,SfWeaponRoundsFormat,SfWeaponRoundsBlank,SfRadarTextSprites,SfInterfaceBoxPolys,SfInterfaceBoxColors,SfMeterOrigins,SfSniperBarPolys,SfSniperArrowPolys,sf_ui_descriptions,SfWeaponIconMultis,SfInterfaceChasePointer,mBombPosition,SfRadarFramePolys,SfRadarCenterPoly,SfRadarLinePolys,SfRadarBlipPolys,SfRadarLinePolysB,SfRadarNpcBlipPolys,SfRadarNpcIds,SfRadarNpcArrowPolys,SfRadarNpcWords,SfRadarPlayerPoly,SfInterfaceChasePoly,SfCountdownText,SfRadarLinePolysC,SfTargetCursorPolys,gMultiTextures,SfHealthMeterRect,SfHealthMeterClut"
+   ],
+   "forced_match": [
+    "offset_arithmetic",
+    "shaping_local",
+    "block_barrier"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "46dc3f34d27d333f51471719e69f7deaec93053c9017c926a4fb0d61d31227f9"
+   }
+  },
+  {
+   "name": "InterfacePlaceRadarBomb",
+   "address": "0x8003d8a0",
+   "size": 304,
+   "us_address": "0x8003CED0",
+   "target_sha256": "c3f803b0110c2ca2454322b5cfcb1fe8d04693b64603e660d7481e19959fb4b6",
+   "source_path": "src/main/intrface.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gSystemTick"
+   ],
+   "forced_match": [
+    "shaping_local"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "2079579f1278a22dc37dd1734480d432a08ae7cda9f368a0ce3bd31846275e0c"
+   }
+  },
+  {
+   "name": "InterfaceMetersUpdate",
+   "address": "0x8003e534",
+   "size": 1904,
+   "us_address": "0x8003DB64",
+   "target_sha256": "b20d4f3ce1d52d39097af9bc843a7006a5fce9a5f1ed097c84999f0de39007f5",
+   "source_path": "src/main/intrface.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=SfInterfaceSlideRows,gObjPlayer,gSystemTick,SfByte_80116B7C,gHealthMsg,gArmorMsg,gTargetMsg,D_80116280"
+   ],
+   "forced_match": [
+    "asm_barrier",
+    "shaping_local"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "e8f3d834923a855ed7b0384f278e8fd2a3fa1f75adda01c17ef6e6811cf78cae"
+   }
+  },
+  {
+   "name": "InterfaceModeRadarAnimate",
+   "address": "0x80041aa0",
+   "size": 1888,
+   "us_address": "0x800410D0",
+   "target_sha256": "3a226b7354839804a228a1d51aa2174f8263005440d92c7bbaeecdf4ef938465",
+   "source_path": "src/main/intrface.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=SfInterfaceModeSteps"
+   ],
+   "forced_match": [
+    "shaping_local"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "76348b4383f7ab4f2d9be8e5d5643368a5f53e73cb7a33e069380e6a2f24ddd6"
+   }
+  },
+  {
+   "name": "InterfacePlaceRadarBlip",
+   "address": "0x8003ca80",
+   "size": 1640,
+   "us_address": "0x8003C0B0",
+   "target_sha256": "51faa3858f42edba6ab897a3325a075656c45e140b685940a6becf35a3603b1f",
+   "source_path": "src/main/intrface.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--expand-div",
+    "--absolute-externs=SfInterfaceModeSteps,gObjPlayer,SfByte_80116B7C"
+   ],
+   "forced_match": [
+    "shaping_local"
+   ],
+   "rodata": {
+    "address": "0x80011cd8",
+    "size": 32,
+    "target_sha256": "7e362bb54322f137f550fcd50943231cff5cf6d6975c8d9ab493f931f390521e"
+   },
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "27c5d7dff5477bf4ba31e0fe3718be4413c0f0a18bc114892f4f29b705aa5479"
+   }
+  },
+  {
+   "name": "InterfacePlaceRadarHeading",
+   "address": "0x8003eca4",
+   "size": 1036,
+   "us_address": "0x8003E2D4",
+   "target_sha256": "4f82b849abbe0866d2848a1f73c0459a846f328bb43d951f0dafc1019293409f",
+   "source_path": "src/main/intrface.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gObjPlayer"
+   ],
+   "forced_match": [
+    "shaping_local"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "4e7bfccc5f98001e43230bd08d76a5cda026625676a70cea7a050d589a355142"
+   }
+  },
+  {
+   "name": "TextPlaceObjectLabel",
+   "address": "0x80084770",
+   "size": 2088,
+   "us_address": "0x80083DF8",
+   "target_sha256": "4414acf182ebf8bcf7a65260a821ae4ce7540a575e1f8423e0f4fe0207377a06",
+   "source_path": "src/main/text.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--expand-div",
+    "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gSystemTick,gCamera"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "ef3fe6007cfee7454e56683522eda015f80b1fb4e55770f526cabf8d06f2560a"
+   }
+  },
+  {
+   "name": "TextClipSegmentX",
+   "address": "0x80084178",
+   "size": 396,
+   "us_address": "0x80083800",
+   "target_sha256": "a90919a8b14a80ba5ded429142697d624aaf56d4e79d71728a4941fec25f858c",
+   "source_path": "src/main/text.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--expand-div"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "fbec2757413d8f7bdfddfb8aa5c8c6e71c8a57f12023b8456fb663780a5a46d6"
+   }
+  },
+  {
+   "name": "TextInitialize",
+   "address": "0x80085010",
+   "size": 572,
+   "us_address": "0x80084698",
+   "target_sha256": "92a7abd056bda58d68ed35cf3977e4351b615dec4e83f7f1fe6511bb99ecec60",
+   "source_path": "src/main/text.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=SfTextCameraView,SfTextCameraAddress"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "e90adc3c3d2e5414787992bad199c248cdc36ead004e7f6b29a55e6d2fedaf8a"
+   }
+  },
+  {
+   "name": "ParticleDisplayPolyFlat4",
+   "address": "0x80054a4c",
+   "size": 1556,
+   "us_address": "0x800540DC",
+   "target_sha256": "02b12c45805abad08f2df972dbd14660bed21db81bb9886ce0c031bf905c2055",
+   "source_path": "src/main/particle.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "37b9658123a5c9c425e252a62113a41ab7988fa8d9d743a459ae618416117663"
+   }
+  },
+  {
+   "name": "EGSDisplaySortFade",
+   "address": "0x800c958c",
+   "size": 600,
+   "us_address": "0x800C8EE8",
+   "target_sha256": "811336bbe7c7764aed52b6a27d92bd115d72e3223410fbcbd791e7bf2ca36c41",
+   "source_path": "src/main/egsdisp.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gAmbientLight,SfFadeTiles,SfFadeModes"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "e9707443e2810c721bbd692e1c363a4e6d2280b8d7bb133b84d60fc0edecbf1f"
+   }
+  },
+  {
+   "name": "EGSDisplaySortFogScrim",
+   "address": "0x800c97e4",
+   "size": 1068,
+   "us_address": "0x800C9140",
+   "target_sha256": "45e88ce43e465a3d63e9d6a1307978315a668d62b6d40a5c99966239e19859ea",
+   "source_path": "src/main/egsdisp.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=GsOUT_PACKET_P"
+   ],
+   "forced_match": [
+    "duplicate_alias"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "34c56a4a57a7bfcdd8c7801a164c5fb6a3c3cc5d8d8613bdaeb5b9cbe0efaeca"
+   }
+  },
+  {
+   "name": "iEGSDisplayFromLetterbox",
+   "address": "0x800cde78",
+   "size": 232,
+   "us_address": "0x800CD824",
+   "target_sha256": "3737d0d43d09238c56ee20e9d6c6676784be35cb2959b290a0b1a908056a70b4",
+   "source_path": "src/main/egsdisp.c",
+   "compiler": "gcc-2.7.2-psx",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "0075e12560b749a8ea6d10bdd7b405e41be6f60fb3772647a2fb0fe987b364c9"
+   }
+  },
+  {
+   "name": "iEGSDisplayToLetterbox",
+   "address": "0x800cdf60",
+   "size": 232,
+   "us_address": "0x800CD90C",
+   "target_sha256": "df5bf100050da05bb4a8c991a56940e3085b119592b5d71662f9655efeb7367d",
+   "source_path": "src/main/egsdisp.c",
+   "compiler": "gcc-2.7.2-psx",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "351aa62986950d67d05f25a153e281b77e82af579af14cb9a5ee0af5e9d91085"
+   }
+  },
+  {
+   "name": "ObjectDoMovieEx",
+   "address": "0x8002ab58",
+   "size": 340,
+   "us_address": "0x8002A2A0",
+   "target_sha256": "105bdc5f4b2be9331bcb0669eb6399bd8cfdfee9a0abdfdb2c35a5132237b43d",
+   "source_path": "src/main/object.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=SfMovieNameFormat,SfMovieStallName,SfObjectSourceFile,gSniperMode,mSniperCameraIsActive,SfByte_80116925,SfStreamFlags",
+    "--absolute-la"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "7c1f5aa65af3bf0308841fea795f9e52b58b14823de31b1404541ca7e7a00724"
+   }
+  },
+  {
+   "name": "SysStopMovie",
+   "address": "0x80016b48",
+   "size": 528,
+   "us_address": "0x8001629C",
+   "target_sha256": "bc3d64a093cdb898a082c1694936f53560b5612040a4ed27e3710c40987a1744",
+   "source_path": "src/main/system.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gCamera,gLevelReady,SfMovieStatus,gMovieInfo,SfData_80102AE8,gTexturePageMap,SfOvlEntry_8013E8F4"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "9d3b28b72045875631186752875b52adfb71f5a47a415f831507662c1faa9ae7"
+   }
+  },
+  {
+   "name": "InterfaceStartCountdown",
+   "address": "0x80040b70",
+   "size": 172,
+   "us_address": "0x800401A0",
+   "target_sha256": "02b167b81b7c555291f2b3260871371d90487c872cd10a0095cbd61e442920c9",
+   "source_path": "src/main/intrface.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "febaff173a1e9ba495503123d7133f8fe54740f97369e484c79ffc35463122b6"
+   }
+  },
+  {
+   "name": "TextClipSegmentY",
+   "address": "0x80084304",
+   "size": 400,
+   "us_address": "0x8008398C",
+   "target_sha256": "cab97872df2eaf32c14c8e82ca4f5af75033271235a2b58e6ea7f9dea5a0f976",
+   "source_path": "src/main/text.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--expand-div"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "a8e5445a39f394a314fdf479f3c778847ead331799eccf633d71cdcb252b9cf6"
+   }
+  },
+  {
+   "name": "TextClipSegmentToWindow",
+   "address": "0x80084494",
+   "size": 732,
+   "us_address": "0x80083B1C",
+   "target_sha256": "1772511f976b2ae7a8ce39ec998fa2a81e4e91cc49df115cdf7de5b387683dc8",
+   "source_path": "src/main/text.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "1e4a74117e99af25fcb54796e1341b5a6bbb62e948095ddd04d9a39c4b6924ba"
+   }
+  },
+  {
+   "name": "SfSysStateApply",
+   "address": "0x8001672c",
+   "size": 416,
+   "us_address": "0x80015E80",
+   "target_sha256": "754bddf24b802dcfcfd3aea36ea25279f771fafa639367c90b659d9bfb0f51b0",
+   "source_path": "src/main/system.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "--dont-force-G0",
+    "--absolute-externs=SfWord_80115CD4,gObjPlayer,SfStreamFlags"
+   ],
+   "rodata": {
+    "address": "0x800100c0",
+    "size": 44,
+    "target_sha256": "66fe6b6f32d4b5a1bfce8c4f903be8b7eaef1a88d360fed9c67cc32dffdde4a4",
+    "unowned_alignment_pad": {
+     "bytes": 4,
+     "reason": "Eleven retail entries occupy 44 bytes; the following retail word is outside the table. GCC emits four zero fill bytes to complete alignment."
+    }
+   },
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "345e1facee2dca6006cee93b8bbf29c0b998df5f52a3cdea249eb07d27d06bc3"
+   }
+  },
+  {
+   "name": "NPCObjDispatch",
+   "address": "0x800621e4",
+   "size": 1796,
+   "us_address": "0x80061874",
+   "target_sha256": "82bf694de221fa866130179c81a56c7eb31f6afeda208087006ff49f9e7f283b",
+   "source_path": "src/main/npc.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,gObjectInteractionCallback,gSysInfo"
+   ],
+   "rodata": {
+    "address": "0x80011ff0",
+    "size": 164,
+    "target_sha256": "29acc22b3107f0a58d7be9b01418a7d9afdeba47215d2224d7904657d0aadce7",
+    "unowned_alignment_pad": {
+     "bytes": 4,
+     "reason": "gcc 2.7.2 pads the 41-entry jump table (164 bytes) to 8-byte alignment; retail leaves the following word unowned (checker f07e6374 accepts flagged unowned alignment padding after odd-length jump tables), credit stays at 164"
+    }
+   },
+   "forced_match": [
+    "scratch_call_asm"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "fc103bb5d545c160168cc65dbe935eb96ab38c02c4447e62e01d0dc3f8e79fc4"
+   }
+  },
+  {
+   "name": "StringContactMeiXingMsg",
+   "address": "0x8008c210",
+   "us_address": "0x8008BBCC",
+   "size": 224,
+   "target_sha256": "11966d0d2e60b2f28359518d6dffc60e846e21a86d13791036492fa0ea2b80ca",
+   "source_path": "src/main/strings.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "f07df29856cfdda51c5ea2a4ee66c1d604e5a70e2f3e2e3a35b7c0fa455bac38"
+   }
+  },
+  {
+   "name": "TextSetWindowMini",
+   "source_path": "src/main/text.c",
+   "us_address": "0x80084D70",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [],
+   "address": "0x800856e8",
+   "size": 76,
+   "target_sha256": "aac139b23d0e00c76c28bb484ed86d73f60efbafcc5495e4aba730a170391c19",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "ba6a322dd03a1acac956c53cbb27a95895a738eefda2f076127faf926efed82f"
+   }
+  },
+  {
+   "name": "StringMissionFailedMsg",
+   "source_path": "src/main/strings.c",
+   "us_address": "0x8008B974",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "address": "0x8008c034",
+   "size": 36,
+   "target_sha256": "6b96d7867323492b69c9ed3cd9020e258916a75dfd91416fd8f22c0b7eacc73b",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+    "sha256": "38411025e78e39a50f5d92a215041f53e3f2d792740447059ecef15120b87817"
+   }
   }
  ],
  "external_functions": [
@@ -26348,10 +26926,6 @@
    "address": "0x8006d4ec"
   },
   {
-   "name": "EGSDeviceGraphicsReInit",
-   "address": "0x800d7fa0"
-  },
-  {
    "name": "iSaveCreateContinue",
    "address": "0x80092e74"
   },
@@ -26576,18 +27150,6 @@
    "address": "0x800745bc"
   },
   {
-   "name": "InterfaceStartCountdown",
-   "address": "0x80040b70"
-  },
-  {
-   "name": "iEGSDisplayToLetterbox",
-   "address": "0x800cdf60"
-  },
-  {
-   "name": "iEGSDisplayFromLetterbox",
-   "address": "0x800cde78"
-  },
-  {
    "name": "SfCobjAddGobjToList",
    "address": "0x800744f0"
   },
@@ -26684,16 +27246,8 @@
    "address": "0x8006c894"
   },
   {
-   "name": "TextInitialize",
-   "address": "0x80085010"
-  },
-  {
    "name": "RotMatrixYXZ",
    "address": "0x800ec784"
-  },
-  {
-   "name": "StringContactMeiXingMsg",
-   "address": "0x8008c210"
   },
   {
    "name": "DeactivateCurrentTerrain",
@@ -26718,10 +27272,6 @@
   {
    "name": "EGSMathFIXDiv",
    "address": "0x800c7434"
-  },
-  {
-   "name": "InterfaceMetersUpdate",
-   "address": "0x8003e534"
   },
   {
    "name": "SfInterfaceUpdate",
@@ -26962,10 +27512,6 @@
   {
    "name": "EGSDisplayFindHMDBoneNormalFacing",
    "address": "0x800d3244"
-  },
-  {
-   "name": "SysStopMovie",
-   "address": "0x80016b48"
   },
   {
    "name": "LOSGeometry_GetIntersectLine2AnimFacePlane",
@@ -27484,18 +28030,6 @@
    "address": "0x800f3230"
   },
   {
-   "name": "InterfacePlaceRadarHeading",
-   "address": "0x8003eca4"
-  },
-  {
-   "name": "InterfacePlaceRadarBlip",
-   "address": "0x8003ca80"
-  },
-  {
-   "name": "InterfacePlaceRadarBomb",
-   "address": "0x8003d8a0"
-  },
-  {
    "name": "LOSSetupGTEBoth",
    "address": "0x80078728"
   },
@@ -27512,8 +28046,156 @@
    "address": "0x800dbb9c"
   },
   {
-   "name": "SfSysStateApply",
-   "address": "0x8001672c"
+   "name": "BreakDraw",
+   "address": "0x800e8594"
+  },
+  {
+   "name": "EGSDebugInit",
+   "address": "0x800de308"
+  },
+  {
+   "name": "EGSDeviceControllerInit",
+   "address": "0x800d822c"
+  },
+  {
+   "name": "EGSDeviceControllerPoll",
+   "address": "0x800d8afc"
+  },
+  {
+   "name": "EGSDisplayFogPrimColor",
+   "address": "0x800ce21c"
+  },
+  {
+   "name": "EGSDisplayInit",
+   "address": "0x800c7ff0"
+  },
+  {
+   "name": "EGSDisplayMalloc",
+   "address": "0x800cb640"
+  },
+  {
+   "name": "EGSDisplayReinitCameras",
+   "address": "0x800cd180"
+  },
+  {
+   "name": "EGSDisplaySort",
+   "address": "0x800c9de0"
+  },
+  {
+   "name": "EGSDisplaySortFog",
+   "address": "0x800d75a4"
+  },
+  {
+   "name": "GameSysEOL",
+   "address": "0x800174a8"
+  },
+  {
+   "name": "GsDefDispBuff",
+   "address": "0x800e9d84"
+  },
+  {
+   "name": "GsInit3D",
+   "address": "0x800e9e24"
+  },
+  {
+   "name": "GsInitGraph",
+   "address": "0x800e9224"
+  },
+  {
+   "name": "GsInitGraph2",
+   "address": "0x800e93b4"
+  },
+  {
+   "name": "InterfaceAnimateRadarLine",
+   "address": "0x8003e36c"
+  },
+  {
+   "name": "InterfaceCountdownDisplay",
+   "address": "0x80040828"
+  },
+  {
+   "name": "NPCActivate",
+   "address": "0x80066328"
+  },
+  {
+   "name": "NPCDeactivate",
+   "address": "0x80066910"
+  },
+  {
+   "name": "NPCDoAction",
+   "address": "0x800610cc"
+  },
+  {
+   "name": "NPCDoDamage",
+   "address": "0x80061d80"
+  },
+  {
+   "name": "NPCRestore",
+   "address": "0x80066d18"
+  },
+  {
+   "name": "ObjectAimModeReset",
+   "address": "0x8002fe20"
+  },
+  {
+   "name": "ResetCallback",
+   "address": "0x800e4a74"
+  },
+  {
+   "name": "SetDispMask",
+   "address": "0x800e5858"
+  },
+  {
+   "name": "SetDrawMode",
+   "address": "0x800e67c4"
+  },
+  {
+   "name": "SetDrawTPage",
+   "address": "0x800e8884"
+  },
+  {
+   "name": "SetVideoMode",
+   "address": "0x800e5544"
+  },
+  {
+   "name": "SsInit",
+   "address": "0x800f3474"
+  },
+  {
+   "name": "SysExecute",
+   "address": "0x800158a4"
+  },
+  {
+   "name": "SysLoadData",
+   "address": "0x800160fc"
+  },
+  {
+   "name": "SysMovieTransitionTick",
+   "address": "0x80016674"
+  },
+  {
+   "name": "SysResetLetterBox",
+   "address": "0x80016b08"
+  },
+  {
+   "name": "TextAddPersistentString",
+   "address": "0x800867c0"
+  },
+  {
+   "name": "TextMoveString",
+   "address": "0x80086bc4"
+  },
+  {
+   "name": "TextSetStringJustification",
+   "address": "0x80086c10"
+  },
+  {
+   "name": "__main",
+   "address": "0x800e45cc"
+  },
+  {
+   "name": "sub_8006C12C",
+   "address": "0x8006caa4"
   }
  ],
  "global_symbols": [
@@ -32554,10 +33236,430 @@
    "address": "0x80103224",
    "size": 40,
    "access_width": 4
+  },
+  {
+   "name": "D_80116280",
+   "address": "0x80116a88",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "D_8011690C",
+   "address": "0x801170e4",
+   "size": 2,
+   "access_width": 2
+  },
+  {
+   "name": "MenuExecute",
+   "address": "0x801463a4",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfByte_801164ED",
+   "address": "0x80116cd5",
+   "size": 1,
+   "access_width": 1
+  },
+  {
+   "name": "SfCameraHeightAbs",
+   "address": "0x80116efc",
+   "size": 2,
+   "access_width": 2
+  },
+  {
+   "name": "SfCompassRects",
+   "address": "0x8010ca64",
+   "size": 128,
+   "access_width": 4
+  },
+  {
+   "name": "SfContactLianFormat",
+   "address": "0x801169e0",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfContactMarkinsonFormat",
+   "address": "0x801169e4",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfCountdownCallback",
+   "address": "0x80116e88",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfCountdownStep",
+   "address": "0x80116e84",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfCountdownText",
+   "address": "0x8011c7dc",
+   "size": 16,
+   "access_width": 4
+  },
+  {
+   "name": "SfData_80102AE8",
+   "address": "0x80103268",
+   "size": 12,
+   "access_width": 1
+  },
+  {
+   "name": "SfData_8010BB18",
+   "address": "0x8010c298",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfData_80115C68",
+   "address": "0x80116558",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfData_801216D8",
+   "address": "0x80121f08",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfDisplayBufferIndex",
+   "address": "0x80116c3e",
+   "size": 2,
+   "access_width": 2
+  },
+  {
+   "name": "SfFadeModes",
+   "address": "0x80122bf8",
+   "size": 24,
+   "access_width": 4
+  },
+  {
+   "name": "SfFadeTiles",
+   "address": "0x80122bd8",
+   "size": 32,
+   "access_width": 4
+  },
+  {
+   "name": "SfHalf_801160D4",
+   "address": "0x8011696c",
+   "size": 2,
+   "access_width": 2
+  },
+  {
+   "name": "SfInitOvl_8014D7AC",
+   "address": "0x8014e03c",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfInterfaceBackdrop",
+   "address": "0x8011bb38",
+   "size": 44,
+   "access_width": 4
+  },
+  {
+   "name": "SfInterfaceBoxColors",
+   "address": "0x80011b68",
+   "size": 16,
+   "access_width": 4
+  },
+  {
+   "name": "SfInterfaceCameraOrigin",
+   "address": "0x80011ca8",
+   "size": 16,
+   "access_width": 4
+  },
+  {
+   "name": "SfInterfaceCameraView",
+   "address": "0x8011680c",
+   "size": 8,
+   "access_width": 2
+  },
+  {
+   "name": "SfInterfaceModeShown",
+   "address": "0x80011ba8",
+   "size": 8,
+   "access_width": 4
+  },
+  {
+   "name": "SfMeterOrigins",
+   "address": "0x80011b78",
+   "size": 16,
+   "access_width": 4
+  },
+  {
+   "name": "SfMissionFailedMessage",
+   "address": "0x801169d0",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfMovieNameFormat",
+   "address": "0x80116734",
+   "size": 8,
+   "access_width": 1
+  },
+  {
+   "name": "SfMovieStallName",
+   "address": "0x8011673c",
+   "size": 6,
+   "access_width": 1
+  },
+  {
+   "name": "SfNpcSourceFile",
+   "address": "0x801168ac",
+   "size": 8,
+   "access_width": 4
+  },
+  {
+   "name": "SfObjectSourceFile",
+   "address": "0x80010f18",
+   "size": 11,
+   "access_width": 1
+  },
+  {
+   "name": "SfOvlEntry_8013E8F4",
+   "address": "0x8013f0bc",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfOvlEntry_80149CF4",
+   "address": "0x8014a45c",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfOvlEntry_8014C94C",
+   "address": "0x8014d184",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfPalDisplayWindow",
+   "address": "0x8012f88a",
+   "size": 6,
+   "access_width": 2
+  },
+  {
+   "name": "SfPalFrameSync",
+   "address": "0x80116550",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfPalVideoClear",
+   "address": "0x80116d7c",
+   "size": 8,
+   "access_width": 2
+  },
+  {
+   "name": "SfParticleGlowCount",
+   "address": "0x80116eb0",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfParticleGlowPhase",
+   "address": "0x80116eac",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfRadarTextSprites",
+   "address": "0x8011bd08",
+   "size": 880,
+   "access_width": 4
+  },
+  {
+   "name": "SfScreenOffset",
+   "address": "0x80116d70",
+   "size": 4,
+   "access_width": 2
+  },
+  {
+   "name": "SfSniperArrowPolys",
+   "address": "0x8011d070",
+   "size": 56,
+   "access_width": 4
+  },
+  {
+   "name": "SfSniperBarPolys",
+   "address": "0x8011ccc8",
+   "size": 936,
+   "access_width": 4
+  },
+  {
+   "name": "SfStateOverlayName_80010090",
+   "address": "0x80010090",
+   "size": 1,
+   "access_width": 1
+  },
+  {
+   "name": "SfStateStallOverlay_80115CA8",
+   "address": "0x80116594",
+   "size": 1,
+   "access_width": 1
+  },
+  {
+   "name": "SfTextCameraParamsInit",
+   "address": "0x800124d0",
+   "size": 16,
+   "access_width": 4
+  },
+  {
+   "name": "SfTextCameraView",
+   "address": "0x801169bc",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfTextLines",
+   "address": "0x801217b4",
+   "size": 240,
+   "access_width": 4
+  },
+  {
+   "name": "SfTextSprites",
+   "address": "0x8011fe28",
+   "size": 5280,
+   "access_width": 4
+  },
+  {
+   "name": "SfWeaponRoundsBlank",
+   "address": "0x8011681c",
+   "size": 4,
+   "access_width": 1
+  },
+  {
+   "name": "SfWeaponRoundsFormat",
+   "address": "0x80116814",
+   "size": 8,
+   "access_width": 1
+  },
+  {
+   "name": "SfWeaponRoundsText",
+   "address": "0x8011c6d4",
+   "size": 264,
+   "access_width": 4
+  },
+  {
+   "name": "SfWord_80115C6C",
+   "address": "0x80116554",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfWord_80115C80",
+   "address": "0x80116568",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfWord_80115CD4",
+   "address": "0x801165b8",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfWord_801160D0",
+   "address": "0x80116968",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfWord_801160D8",
+   "address": "0x80116970",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfWord_801163B4",
+   "address": "0x80116b9c",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfWord_80116448",
+   "address": "0x80116c28",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfWord_801169C4",
+   "address": "0x8011719c",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "SfWord_80116B8C",
+   "address": "0x80117364",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "gArmorMsg",
+   "address": "0x80116a70",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "gCountdownFmt",
+   "address": "0x80116a8c",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "gCurrentDrawBuffer",
+   "address": "0x80116c40",
+   "size": 2,
+   "access_width": 2
+  },
+  {
+   "name": "gFogInfo",
+   "address": "0x80117250",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "gHealthMsg",
+   "address": "0x80116a6c",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "gLoadingString",
+   "address": "0x80154f2c",
+   "size": 2,
+   "access_width": 2
+  },
+  {
+   "name": "gMovieOpenFlag",
+   "address": "0x801421e8",
+   "size": 1,
+   "access_width": 1
+  },
+  {
+   "name": "gTargetMsg",
+   "address": "0x80116a7c",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "iAnimationArray",
+   "address": "0x801285a8",
+   "size": 16,
+   "access_width": 4
   }
  ],
- "verified_functions": 1471,
- "verified_bytes": 488460,
+ "verified_functions": 1501,
+ "verified_bytes": 512032,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -32905,6 +34007,19 @@
     {
      "path": "regional/proofs/SCES_019.12_MAIN/round68-000.json",
      "sha256": "2b333581d1ba09c9b9edb7796f3b90a70f42557c798c1a79ccdc06f11fc7ba9a"
+    }
+   ]
+  },
+  {
+   "round": "round69",
+   "published_us_pin": "ff726d99faae20005b65118a4ad90b258a9e29ab",
+   "functions": 30,
+   "regional_verification_bytes": 23572,
+   "unique_C_bytes": 23572,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.12_MAIN/round69-000.json",
+     "sha256": "536908aea934f28dbe56258fe07d89db00929d59649003bbd8383690b10dc8fb"
     }
    ]
   }
