@@ -127,7 +127,7 @@ def confirm_readers(version, image, us, retail, bindings, providers, sources, ob
             raise ValueError('Different startup descriptors after the matrix')
 
 
-def data_units(folder, version, image, bindings, providers, globals_):
+def data_units(folder, version, image, bindings, providers, globals_, tables):
     us = read_json(US_CONFIG)
     retail = US_EXE.read_bytes()
     spec = load_main_data(us, image=retail)
@@ -136,6 +136,11 @@ def data_units(folder, version, image, bindings, providers, globals_):
     objects = OBJECTS | direct_words(WORDS, sources, {r['name']: r for r in us_symbols},
                                     {r['name']: r for r in globals_})
     confirm_readers(version, image, us, retail, bindings, providers, sources, objects)
+    for name, (address, size) in tables.items():
+        if name in objects or name in bindings or sources[name]['size'] != size:
+            raise ValueError('Conflicting SDK table: ' + name)
+        objects[name] = (name, 0, size)
+        bindings = {**bindings, name: address}
     directory = folder / 'data'
     directory.mkdir(exist_ok=True)
     units = []

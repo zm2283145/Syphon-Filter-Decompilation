@@ -179,3 +179,35 @@ def test_direct_word_rejects_unproven_views(fault):
         definitions['storage']['section'] = '.bss'
     with pytest.raises(ValueError):
         direct_words(manifest, definitions, us, regional)
+
+
+@pytest.mark.parametrize('fault', ['high', 'index', 'load', 'address'])
+def test_rotation_operands_must_reconstruct_one_table(fault):
+    raw = bytearray(656)
+    for off in joint.ROTATION_LOADS:
+        struct.pack_into('<III', raw, off - 8, 0x3c018011, 0x00380821, 0x8c39fff0)
+    assert joint.rotation_table(raw) == 0x8010fff0
+    raw[{'high': 34, 'index': 36, 'load': 42, 'address': 40}[fault]] ^= 1
+    with pytest.raises(ValueError):
+        joint.rotation_table(raw)
+
+
+@pytest.mark.parametrize('fault', ['wrong_label', 'nonlocal', 'other_instruction', 'truncated'])
+def test_rotation_code_allows_only_local_jumps_and_table_load_displacements(fault):
+    left, right = bytearray(656), bytearray(656)
+    for body, address in ((left, 0x80030000), (right, 0x80040000)):
+        for pos in (60, 164, 300):
+            struct.pack_into('<I', body, pos, 0x08000000 | ((address + pos + 16) & 0xfffffff) >> 2)
+    right[40] = 8
+    joint.check_rotation_code(left, right, 0x80030000, 0x80040000)
+    if fault == 'wrong_label':
+        right[60] ^= 1
+    elif fault == 'nonlocal':
+        left[61] |= 1
+        right[61] |= 1
+    elif fault == 'other_instruction':
+        right[44] = 1
+    else:
+        right.pop()
+    with pytest.raises(ValueError):
+        joint.check_rotation_code(left, right, 0x80030000, 0x80040000)

@@ -1638,12 +1638,21 @@ zero addend and the same full-word operations. The verifier rejects
 overlapping regional views. These labels make no claim about runtime
 allocation sizes or the contents of any pointed-to storage.
 
-The optional data link uses `joint-data/` (331 functions, 49,664 code
-bytes) or `joint-sdk-data/` (415 functions, 69,076 code bytes). Both
-link and check 368 initialized bytes. The larger build contains 382 C
-functions (65,888 bytes), ten assembly functions (932 bytes) and 23 SDK
-providers (2,256 bytes). The data and code measurements belong to
-these partial ELF builds only. Regional data credit remains zero.
+With just `--with-data`, the `joint-data/` build links 331 functions,
+49,664 code bytes and 368 initialized bytes. Using both options also
+verifies the 4,096-entry `rcossin_tbl` against the unrelocated LIBGTE
+CSTBL section, the two original executables and the compiled C table.
+Two calls from `EGSDisplayHAnimate` identify the rotation provider.
+All six indexed loads in `EGSRotMatYXZ` must use the same table and all
+three jumps must reach the same local labels in both releases.
+The published assembly uses symbolic relocations for these loads
+in the joint build.
+
+This `joint-sdk-data/` build links **419 functions, 72,156 code bytes
+and 16,752 initialized bytes**. It contains 385 C functions (68,312
+bytes), eleven assembly functions (1,588 bytes), 23 SDK routines
+(2,256 bytes) and 79 data labels. These measurements belong to the
+partial ELF only. Regional data credit remains zero.
 
 ## Scope and reporting
 

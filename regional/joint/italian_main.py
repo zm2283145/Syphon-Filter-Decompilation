@@ -19,7 +19,7 @@ from bootstrap_matching import bootstrap
 from elf32 import read_elf
 from match_regional import build_version
 from matching import ASM_FLAGS, asm_source_path, coverage, function_spans, source_bodies
-from native_link import Unit, inspect, link
+from native_link import Unit, inspect, link, symbolic_assembly
 from native_priorities import rank
 from native_sdk import assemble_text
 from port_regional import US_CONFIG, US_EXE
@@ -180,6 +180,77 @@ def extra_units(folder, image, bindings, providers, spans, sdk_dir):
         yield Unit('MAIN', row, path, True, bindings)
 
 
+ROTATION_LOADS = (40, 80, 144, 184, 280, 332)
+
+
+def rotation_table(body):
+    """The six sign-specific indexed loads must address one table."""
+    addresses = set()
+    for pos in ROTATION_LOADS:
+        hi, add, lo = struct.unpack_from('<3I', body, pos - 8)
+        if hi >> 16 != 0x3c01 or add != 0x00380821 or lo >> 16 != 0x8c39:
+            raise ValueError('Expected indexed rotation table load')
+        low, = struct.unpack_from('<h', body, pos)
+        addresses.add(((hi << 16) + low) & 0xffffffff)
+    if len(addresses) != 1:
+        raise ValueError('Inconsistent rotation table addresses')
+    return addresses.pop()
+
+
+def check_rotation_code(before, after, us_address, address):
+    if len(before) != 656 or len(after) != len(before):
+        raise ValueError('Unexpected rotation code extent')
+    # Each jump stays local. Compare every non-relocated instruction before
+    # assembling the published source with native symbolic table operands.
+    for off in range(0, len(before), 4):
+        a, = struct.unpack_from('<I', before, off)
+        b, = struct.unpack_from('<I', after, off)
+        if off in (60, 164, 300):
+            delta = 0x80000000 + ((a & 0x3ffffff) << 2) - us_address
+            if (a >> 26 != 2 or b >> 26 != 2 or not 0 <= delta < len(before)
+                    or 0x80000000 + ((b & 0x3ffffff) << 2) != address + delta):
+                raise ValueError('Rotation jump no longer reaches the same local label')
+        elif off not in ROTATION_LOADS and a != b:
+            raise ValueError('Unexplained rotation instruction difference')
+
+
+def rotation_unit(folder, image, bindings, providers, spans, sdk_dir):
+    from main_data import extract, load_main_data
+    us = read_json(US_CONFIG)
+    retail = US_EXE.read_bytes()
+    functions = {f['name']: f for f in us['functions']}
+    name, caller, table = 'EGSRotMatYXZ', 'EGSDisplayHAnimate', 'rcossin_tbl'
+    source, address = functions[name], bindings[name]
+    unit = providers[caller]
+    if unit.row['us_address'] != functions[caller]['address'] or spans[address]['size'] != source['size']:
+        raise ValueError('Unexpected rotation provider or caller')
+    for off in (632, 1452):
+        check_named_call(read_elf(unit.path), off, name)
+        check_call(original(image, unit.row), off, address)
+        check_call(original(retail, functions[caller]), off, int(source['address'], 16))
+    data, = (r for r in load_main_data(us)['objects'] if r['name'] == table)
+    archives = parse_lib((sdk_dir / 'LIBGTE.LIB').read_bytes())
+    module, = (m.obj for m in archives if m.name == 'CSTBL')
+    section, = (s for s in module.sections.values() if s.name == '.data')
+    payload = bytes(section.data)
+    before = original(retail, source)
+    after = extract(image, address, source['size'])
+    table_address = rotation_table(after)
+    if (list(module.xdefs.values()) != [(table, section.id, 0)] or section.patches
+            or data['section'] != '.data' or len(payload) != 4096 * 4 or table_address % 4
+            or rotation_table(before) != int(data['address'], 16)
+            or payload != original(retail, data) or payload != extract(image, table_address, len(payload))
+            or retail.count(payload) != 1 or image.count(payload) != 1):
+        raise ValueError('Unconfirmed LIBGTE rotation table')
+    check_rotation_code(before, after, int(source['address'], 16), address)
+    row = dict(source, address=hex(address), target_sha256=sha(after))
+    provider = Unit('MAIN', row, None, True, {**bindings, table: table_address})
+    directory = folder / 'rotation'
+    directory.mkdir(exist_ok=True)
+    symbolic_assembly([provider], directory)
+    return provider, {table: (table_address, len(payload))}
+
+
 def joint_main(version, ledger, build, sdk_dir=None, with_data=False):
     image = (ROOT / version['executable']).read_bytes()
     if sha(image) != version['executable_sha256']:
@@ -205,10 +276,16 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False):
             raise ValueError('C extent differs from inventory: ' + unit.name)
     units.extend(extra_units(folder, image, bindings, providers, spans, sdk_dir))
     selected_data = set()
+    selected_asm = set(ASSEMBLY_CALLS)
+    tables = {}
+    if with_data and sdk_dir is not None:
+        rotation, tables = rotation_unit(folder, image, bindings, providers, spans, sdk_dir)
+        units.append(rotation)
+        selected_asm.add(rotation.name)
     if with_data:
         from italian_data import OBJECTS, WORDS, data_units
-        selected_data = set(OBJECTS) | set(WORDS)
-        units.extend(data_units(folder, version, image, bindings, providers, ledger['global_symbols']))
+        selected_data = set(OBJECTS) | set(WORDS) | set(tables)
+        units.extend(data_units(folder, version, image, bindings, providers, ledger['global_symbols'], tables))
     targets, excluded, imports, trace = {}, {}, {}, {}
     for key, unit in enumerate(units):
         targets['MAIN', unit.name] = original(image, unit.row)
@@ -216,7 +293,10 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False):
             excluded[key] = 'no verified regional .rdata section owner'
             continue
         result = inspect(unit, folder / f'{key}.o')
-        if (not unit.code or unit.row.get('asm_source') or unit.row.get('library')) and result:
+        if unit.name == 'EGSRotMatYXZ':
+            if result != {('rcossin_tbl', 5, 0), ('rcossin_tbl', 6, 0)}:
+                raise ValueError(f'Unexpected rotation imports: {result}')
+        elif (not unit.code or unit.row.get('asm_source') or unit.row.get('library')) and result:
             raise ValueError(f'{unit.name}: unsupported provider input {result}')
         if isinstance(result, str):
             excluded[key] = result
@@ -231,7 +311,7 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False):
                    object=f'{k}.o', kind='data' if not units[k].code else 'sdk' if units[k].row.get('library') else
                    'assembly' if units[k].row.get('asm_source') else 'code')
               for k in keys]
-    if {r['name'] for r in linked if r['kind'] == 'assembly'} != set(ASSEMBLY_CALLS):
+    if {r['name'] for r in linked if r['kind'] == 'assembly'} != selected_asm:
         raise ValueError('Assembly provider lost during closure')
     if {r['name'] for r in linked if r['kind'] == 'sdk'} != (set(SDK_CALLS) if sdk_dir is not None else set()):
         raise ValueError('SDK provider lost during closure')
