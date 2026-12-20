@@ -1759,7 +1759,12 @@
   {"name":"LOSOnScreen","source_path":"src/asm/los_on_screen.s","asm_source":"src/asm/los_on_screen.s","us_address":"0x80077B84","address":"0x800784e4","size":120,"target_sha256":"12ba1bd3a06a37d0025dd7fe30e6df3c1ee39846903c5f0ee23699058482c5aa","counterpart_proof":{"manifest":"regional/proofs/SCES_019.13_MAIN/round73-000.json","sha256":"c6a3fcc04d660f6aff5be75c0d5a2d59ea03795a17827f9ca185f0edc52023f9"}},
   {"name":"SfLosTestBoxFace","source_path":"src/asm/los_test_box_face.s","asm_source":"src/asm/los_test_box_face.s","us_address":"0x800770F8","address":"0x80077a58","size":376,"target_sha256":"1327a96dccef77c811ec77c4de0232ce4808f81a112bee602d39bd1627836504","counterpart_proof":{"manifest":"regional/proofs/SCES_019.13_MAIN/round73-000.json","sha256":"97dc3d756cdc3a7f0779d4b8022aef4be5313fc07a761dc5403c1a9ece49f1b1"}},
   {"name":"LOSRotBoxV","source_path":"src/asm/los_rot_box_v.s","asm_source":"src/asm/los_rot_box_v.s","us_address":"0x80077278","address":"0x80077bd8","size":1532,"target_sha256":"9f8e1b55deee715701f6880d1a09e1750774a28d54aadc2c48a64849c7a88e9b","counterpart_proof":{"manifest":"regional/proofs/SCES_019.13_MAIN/round73-000.json","sha256":"41030e32d04f9807aac13a4c60e964b70cf0da18d87facd3b87fab5c4ab30223"}},
-  {"name":"LOSSetupGTEBoth","source_path":"src/asm/los_setup_gte_both.s","asm_source":"src/asm/los_setup_gte_both.s","us_address":"0x80077DB0","address":"0x80078710","size":496,"target_sha256":"4ac47f2c504e3b5109c6f120e6e4c013de8834c4a69965fc4254087682d87b91","counterpart_proof":{"manifest":"regional/proofs/SCES_019.13_MAIN/round73-000.json","sha256":"5c79946cde504225b8766882a85d4a67a2364e51b6a5f0002bf70e3274e6ee26"}}
+  {"name":"LOSSetupGTEBoth","source_path":"src/asm/los_setup_gte_both.s","asm_source":"src/asm/los_setup_gte_both.s","us_address":"0x80077DB0","address":"0x80078710","size":496,"target_sha256":"4ac47f2c504e3b5109c6f120e6e4c013de8834c4a69965fc4254087682d87b91","counterpart_proof":{"manifest":"regional/proofs/SCES_019.13_MAIN/round73-000.json","sha256":"5c79946cde504225b8766882a85d4a67a2364e51b6a5f0002bf70e3274e6ee26"}},
+  {"name":"UseMsgGetItemText","source_path":"src/main/pickup.c","us_address":"0x8008B5BC","compiler":"gcc-2.7.2-psx","assembler_flags":["-G8","--dont-force-G0"],"address":"0x8008be38","size":108,"target_sha256":"1f13a3c942192a93e637f54049713764927c3d7143a3133858e3a8e73b9ac497","counterpart_proof":{"manifest":"regional/proofs/SCES_019.13_MAIN/round74-000.json","sha256":"f097c096b20897bc575ddc740381850b202c1ec0492bac8dbfa308f6338b86dc"}},
+  {"name":"LevelMissionFailed","source_path":"src/main/level.c","us_address":"0x80017970","compiler":"gcc-2.7.2-psx","assembler_flags":["-G8","--dont-force-G0","--absolute-externs=gObjPlayer,gSysInfo,gExeTick"],"address":"0x800181e8","size":464,"target_sha256":"ffa0ccd6f5402eecf59dc84d525827d202a0786b3b1c98cb20e405a7cc1dfa4b","counterpart_proof":{"manifest":"regional/proofs/SCES_019.13_MAIN/round74-000.json","sha256":"52c1d974018a1d7c318ebd5d581af072bda5f022ad29d0d79c2f30b820183cb1"}},
+  {"name":"LevelObjectiveComplete","source_path":"src/main/level.c","us_address":"0x80017C24","compiler":"gcc-2.7.2-psx","assembler_flags":["-G8","--dont-force-G0","--absolute-externs=gObjPlayer,gExeTick,SfWord_801162E0"],"address":"0x800184a4","size":344,"target_sha256":"a7bbb7391d3e0d6e5e4730611c1b64d7e3e5d75036e30951feb33f426872f85a","counterpart_proof":{"manifest":"regional/proofs/SCES_019.13_MAIN/round74-000.json","sha256":"c216e906a1268a4c9b763ca3b07c9ef6775dce35ee7784527641ae4560845958"}},
+  {"name":"PickupObjectIsNotMaxed","source_path":"src/main/pickup.c","us_address":"0x8008CDE4","compiler":"gcc-2.7.2-psx","assembler_flags":["-G8","--dont-force-G0","--absolute-externs=gameObjectsInfo,gObjPlayer,gWeaponInfo"],"address":"0x8008d41c","size":332,"target_sha256":"07e5da036390f79111ea3d4efb91020681bb281ac75d7f1a533aae7827242b29","counterpart_proof":{"manifest":"regional/proofs/SCES_019.13_MAIN/round74-000.json","sha256":"eb41098893207a2d7278befa4b2af0514ad3de564fc04e446fa5c9945d20361e"}},
+  {"name":"InterfaceCountdownDisplay","source_path":"src/main/intrface.c","us_address":"0x8003FE58","compiler":"gcc-2.7.2-psx","assembler_flags":["-G8","--dont-force-G0"],"address":"0x800407f4","size":560,"target_sha256":"648161d8b0daa4567a6417dee92908c51aaea924a9561b6258396b64e73c1b1d","counterpart_proof":{"manifest":"regional/proofs/SCES_019.13_MAIN/round74-000.json","sha256":"299999b9bea6b445471da52769acd2099e1aca36ff3a5467da8f529f63e9107d"}}
  ],
  "external_functions": [
   {"name":"ApplyMatrixLV","address":"0x800EBAC4"},
@@ -1887,7 +1892,6 @@
   {"name":"GameCameraCheckMode","address":"0x8001D1E4"},
   {"name":"LevelShowFailureAndRestart","address":"0x80018108"},
   {"name":"LevelRequestRestart","address":"0x800180BC"},
-  {"name":"UseMsgGetItemText","address":"0x8008BE38"},
   {"name":"strlen","address":"0x800ED574"},
   {"name":"CASGetAnimSequence","address":"0x80028B48"},
   {"name":"JoystickGobjShouldCollideWithEdges","address":"0x80035F50"},
@@ -2148,7 +2152,6 @@
   {"name":"PadInfoMode","address":"0x80100100"},
   {"name":"PadSetActAlign","address":"0x80100374"},
   {"name":"PadSetAct","address":"0x801003f4"},
-  {"name":"PickupObjectIsNotMaxed","address":"0x8008d41c"},
   {"name":"sub_8008CDE4","address":"0x8008d41c"},
   {"name":"SsVoiceCheck","address":"0x800ff8b4"},
   {"name":"SsVoKeyOn","address":"0x800f8514"},
@@ -2201,7 +2204,6 @@
   {"name":"DrawPrim","address":"0x800e6228","identity_evidence":"Complete SDK object instruction match and US and Italian direct call evidence in round62. Address only, no provider credit."},
   {"name":"EGSDisplaySortGMD","address":"0x800cf808","identity_evidence":"One of three adjacent original assembly callees following the object sorter. Direct call and entire paired body checked in round63. Address only, no provider credit."},
   {"name":"NPCAim","address":"0x80062b70","identity_evidence":"Alias of the existing nullsub_15 between NPCPickAimer and NPCAimAll in both builds. Address only, no provider credit."},
-  {"name":"InterfaceCountdownDisplay","address":"0x800407f4","identity_evidence":"Original Italian timer renderer between pause and update. Different body, same timer, renderer calls and intensity update. Address only, no provider credit."},
   {"name":"iegsDisplay_800D40A4","address":"0x800d47c8","identity_evidence":"Direct terrain call to paired original assembly context in round65. Address only, no provider credit."},
   {"name":"GsSetFlatLight","address":"0x800ea2a4","identity_evidence":"PsyQ object and direct sorter call checked in round65. Address only, no provider credit."},
   {"name":"GsSortOt","address":"0x800ea974","identity_evidence":"PsyQ object and direct sorter call checked in round65. Address only, no provider credit."},
@@ -2219,7 +2221,10 @@
   {"name":"SetDispMask","address":"0x800e5bf8"},
   {"name":"SetDrawMode","address":"0x800e6b64"},
   {"name":"SetVideoMode","address":"0x800e58e4"},
-  {"name":"__main","address":"0x800e496c"}
+  {"name":"__main","address":"0x800e496c"},
+  {"name":"StringMaxedAmmoMsg","address":"0x8008bf7c"},
+  {"name":"StringObjectiveMsg","address":"0x8008bfe8"},
+  {"name":"StringUndamagedFlakJacket","address":"0x8008bfd8"}
  ],
  "global_symbols": [
   {"name":"CD_status","address":"0x801159C8","size":1},
@@ -3414,10 +3419,15 @@
   {"name":"SQRT","address":"0x80110ab4","size":804,"access_width":2},
   {"name":"gLOSFace","address":"0x80077a54","size":4,"access_width":4},
   {"name":"gTestHit","address":"0x80077bd0","size":4,"access_width":4},
-  {"name":"gTestRay","address":"0x80077bd4","size":4,"access_width":4}
+  {"name":"gTestRay","address":"0x80077bd4","size":4,"access_width":4},
+  {"name":"SfCountdownBlink","address":"0x80116c1c","size":4,"access_width":4},
+  {"name":"SfCountdownColorA","address":"0x80116bb0","size":3,"access_width":1},
+  {"name":"SfUseMsgGasGrenadesPlural","address":"0x80116df0","size":4},
+  {"name":"SfUseMsgGrenadesPlural","address":"0x80116dec","size":4},
+  {"name":"mNextTickAllowMsgMissionFailed","address":"0x80117498","size":4}
  ],
- "verified_functions": 1757,
- "verified_bytes": 643612,
+ "verified_functions": 1762,
+ "verified_bytes": 645420,
  "catchup_rounds": [
   {"published_us_pin":"99cf65b4e8690fa2e7453b60b85af434b4b5d7fd","round":"round1","functions":118,"regional_verification_bytes":8796,"unique_C_bytes":0,"first_compiler_receipt_sha256":"247eb5cca7171be73fd944b4815380a9f1dbd54c3984405ba7a5581282debff0","proof_manifests":[{"path":"regional/proofs/SCES_019.13_MAIN/round1-000.json","sha256":"fe2099fbb54de4719d18225ce43a841b2bfa863e32bab7a0a7d1163055ba3f35"}]},
   {"published_us_pin":"99cf65b4e8690fa2e7453b60b85af434b4b5d7fd","round":"round2","functions":400,"regional_verification_bytes":159948,"unique_C_bytes":0,"first_compiler_receipt_sha256":"894d01772af4f320457c894fae77e8a5979f4808d8e895e3a47628af1f08aafa","proof_manifests":[{"path":"regional/proofs/SCES_019.13_MAIN/round2-000.json","sha256":"4c934dccee9452c94fa608a4ab0c125766537415ef43f979589162008e6a52f6"},{"path":"regional/proofs/SCES_019.13_MAIN/round2-001.json","sha256":"1455fb3b030e9a4c0d44ba436c628a7b1d89744d087708852ed88ccab111e1b7"},{"path":"regional/proofs/SCES_019.13_MAIN/round2-002.json","sha256":"ed6d5b592a10c2a76bf54152fc159718c1ea768e7e6e1b0702fad02bd59ca359"},{"path":"regional/proofs/SCES_019.13_MAIN/round2-003.json","sha256":"37c168977b41b8658fbbd8d08b56d2aa6abc9f3c95c9110c0b00933687f361c6"},{"path":"regional/proofs/SCES_019.13_MAIN/round2-004.json","sha256":"f4c62924dad465c7b358b5a2016b237713619f34b351430a7c0c518b35d80806"}],"proofs_requalified_in_later_rounds":[{"name":"GameCameraSnapToTargets","size":1372,"round":"round23","published_us_pin":"26554f80cb43ae738c0fe49dd898527504516953"}]},
@@ -3485,6 +3495,7 @@
   {"round":"round65","published_us_pin":"495c73d31bedd96a755af44c1d5e98351a7c81dc","functions":3,"regional_verification_bytes":6536,"unique_C_bytes":0,"proof_manifests":[{"path":"regional/proofs/SCES_019.13_MAIN/round65-000.json","sha256":"90b7e8f721c65993f2868104f1845b045d56f0af5a69a7a4855c0909965bf3e9"}]},
   {"round":"round66","published_us_pin":"495c73d31bedd96a755af44c1d5e98351a7c81dc","functions":2,"regional_verification_bytes":424,"unique_C_bytes":0,"proof_manifests":[{"path":"regional/proofs/SCES_019.13_MAIN/round66-000.json","sha256":"04587218304851509cf7bd95d5e1cd1a264aed19fa84f0b9388385f64e282dd7"}]},
   {"round":"round69","published_us_pin":"ff726d99faae20005b65118a4ad90b258a9e29ab","functions":31,"regional_verification_bytes":23720,"unique_C_bytes":23720,"proof_manifests":[{"path":"regional/proofs/SCES_019.13_MAIN/round69-000.json","sha256":"b99d934be30a51e7abc90b480ea5a2b3e0e65ecc93aba8e3c48a7cc6ee865471"}]},
-  {"round":"round73","published_us_pin":"ff726d99faae20005b65118a4ad90b258a9e29ab","functions":48,"regional_verification_bytes":16984,"unique_C_bytes":0,"proof_manifests":[{"path":"regional/proofs/SCES_019.13_MAIN/round73-000.json","sha256":"a09170c9c13f5b8681a205f87cb8dcdb33fb61ab4d546395cbf15fe19d1bb70c"}]}
+  {"round":"round73","published_us_pin":"ff726d99faae20005b65118a4ad90b258a9e29ab","functions":48,"regional_verification_bytes":16984,"unique_C_bytes":0,"proof_manifests":[{"path":"regional/proofs/SCES_019.13_MAIN/round73-000.json","sha256":"a09170c9c13f5b8681a205f87cb8dcdb33fb61ab4d546395cbf15fe19d1bb70c"}]},
+  {"round":"round74","published_us_pin":"ff726d99faae20005b65118a4ad90b258a9e29ab","functions":5,"regional_verification_bytes":1808,"unique_C_bytes":1808,"proof_manifests":[{"path":"regional/proofs/SCES_019.13_MAIN/round74-000.json","sha256":"d1b722c06b046aa369b890c28cb2c27a8c97f2773e527fbadc7d2e768eefb7f9"}]}
  ]
 }

@@ -21,6 +21,21 @@ char *UseMsgGetItemText(int16_t item)
 #define SF_AM_SPRINTF(o, f, a, b) sf_host_sprintf6(o, f, (uint32_t)(uintptr_t)(a), (uint32_t)(uintptr_t)(b), 0, 0)
 #endif
     extern char *gUseMsgs[];
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+    /* PAL keeps translated plural names ("Granate", "Gas Grenades", ...) instead of adding a suffix. */
+    extern char *SfUseMsgGrenadesPlural;
+    extern char *SfUseMsgGasGrenadesPlural;
+    char *msg = gUseMsgs[item];
+
+    if (item == 18) {
+        if (SF_AM_COUNT(19) != 0)
+            msg = SfUseMsgGrenadesPlural;
+    } else if (item == 19) {
+        if (SF_AM_COUNT(20) != 0)
+            msg = SfUseMsgGasGrenadesPlural;
+    }
+    return msg;
+#else
     extern const char *SfWord_80116164;
     extern char SfData_80121718[];
     char *msg = gUseMsgs[item];
@@ -33,6 +48,7 @@ char *UseMsgGetItemText(int16_t item)
         msg = SfData_80121718;
     }
     return msg;
+#endif
 #undef SF_AM_INFO
 #undef SF_AM_COUNT
 #undef SF_AM_SPRINTF
@@ -961,11 +977,21 @@ int32_t PickupObjectIsNotMaxed(int32_t object_id)
     extern SfPickupObject *sfPickupPlayer __asm__("gObjPlayer");
     extern SfPickupWeapon sfPickupWeapons[] __asm__("gWeaponInfo");
     extern uint8_t WeaponIsFull(int32_t ammo_type);
+    extern void PickupShowStatusMsg(char *text, int32_t index);
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+    /* PAL: the message helpers return pointers to translated strings. */
+    extern void StringMaxedAmmoMsg(char **out, int32_t description, int32_t plural, int32_t bullets);
+    extern void StringUndamagedFlakJacket(char **out);
+    char *armor_message = 0;
+    char *ammo_message = 0;
+#define SF_PICKUP_MSG(m) (&(m))
+#else
     extern void StringMaxedAmmoMsg(char *out, int32_t description, int32_t plural, int32_t bullets);
     extern void StringUndamagedFlakJacket(char *out);
-    extern void PickupShowStatusMsg(char *text, int32_t index);
     char armor_message[64];
     char ammo_message[64];
+#define SF_PICKUP_MSG(m) (m)
+#endif
     int16_t armor;
     int16_t weapon;
     int32_t ammo_type;
@@ -979,18 +1005,19 @@ int32_t PickupObjectIsNotMaxed(int32_t object_id)
     if (weapon != 2)
         ammo_type = weapon;
     if (ammo_type != 0 && WeaponIsFull(ammo_type)) {
-        StringMaxedAmmoMsg(ammo_message, sfPickupWeapons[weapon].description,
+        StringMaxedAmmoMsg(SF_PICKUP_MSG(ammo_message), sfPickupWeapons[weapon].description,
                           ammo_type != 19 && ammo_type != 20,
                           ammo_type != 6 && ammo_type != 7);
         not_maxed = 0;
         PickupShowStatusMsg(ammo_message, weapon);
     }
     if (armor == 1 && sfPickupPlayer->health->armor >= 600) {
-        StringUndamagedFlakJacket(armor_message);
+        StringUndamagedFlakJacket(SF_PICKUP_MSG(armor_message));
         PickupShowStatusMsg(armor_message, 26);
         not_maxed = 0;
     }
     return not_maxed;
+#undef SF_PICKUP_MSG
 }
 #endif
 

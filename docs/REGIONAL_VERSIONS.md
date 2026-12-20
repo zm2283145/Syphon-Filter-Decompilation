@@ -1268,6 +1268,30 @@ with unchanged providers and totals. Their `SquareRoot0` check now
 accepts an inventory boundary at `InvSquareRoot`; it still compares
 both following library routines.
 
+Round74 adds five PAL-selected C variants to all five PAL ledgers
+(1,808 bytes per release). Each sits behind the `SF_VERSION_PAL_*`
+switches; the US branch is unchanged.
+
+* `UseMsgGetItemText` (108 bytes) returns translated plural names
+  (`SfUseMsgGrenadesPlural`, `SfUseMsgGasGrenadesPlural`) instead of
+  adding a suffix with `sprintf`.
+* `LevelMissionFailed` (464) and `LevelObjectiveComplete` (344) pass
+  `&message` to the PAL `StringObjectiveMsg`, which returns a pointer.
+* `PickupObjectIsNotMaxed` (332) passes pointers in the same way to
+  `StringMaxedAmmoMsg` and `StringUndamagedFlakJacket`.
+* `InterfaceCountdownDisplay` (560) copies `gCountdownFmt` with
+  `strcpy` and computes 50 Hz ticks (`% 20 / 2`).
+
+Each routine was compiled twice without cache at its PAL address.
+Both builds gave identical `.c/.i/.s/.o/.elf` files, and the linked
+body equals the original. Each named relocation resolves to a
+recorded binding. New bindings: the two plural-name words,
+`mNextTickAllowMsgMissionFailed`, `SfCountdownBlink`,
+`SfCountdownColorA`, `StringObjectiveMsg`, `StringMaxedAmmoMsg` and
+`StringUndamagedFlakJacket`. Proofs are in
+`regional/proofs/<VERSION>/round74-000.json`. The US source digest
+was refreshed; the US reports and totals are unchanged.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
