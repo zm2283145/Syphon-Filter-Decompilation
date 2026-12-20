@@ -35,8 +35,14 @@ def test_ledger_rows_are_tracked_c_inside_scope_with_exact_spans(version):
     bodies = matching.source_bodies()
     config = regional_lib.matching_config(version, ledger)
     assert config['text_size'] == int(config['text_end_exclusive'], 16) - int(config['text_start'], 16)
+    us = {f['name']: f for f in regional_lib.read_json(ROOT / 'config/ps1_matching.json')['functions']}
     for row in ledger['functions']:
-        assert bodies[row['name']][0] == row['source_path'] and row['source_path'].startswith('src/')
+        if row.get('asm_source'):
+            # Hand-written assembly only where the US build already classifies the routine so.
+            assert us[row['name']].get('asm_source') == row['asm_source'] == row['source_path']
+            assert matching.asm_source_path(row) and row['us_address'] == us[row['name']]['address']
+        else:
+            assert bodies[row['name']][0] == row['source_path'] and row['source_path'].startswith('src/')
     slots = {s['name']: s for s in matching.function_spans(config)}
     for row in ledger['functions']:
         assert slots[row['name']]['address'] == int(row['address'], 16)

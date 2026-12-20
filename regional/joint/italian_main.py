@@ -142,7 +142,8 @@ def extra_units(folder, image, bindings, providers, spans, sdk_dir, profile):
                     or start + tail['size'] != bindings['EGSMiscMemcpy']
                     or original(image, dict(tail, address=hex(start))) != original(retail, tail)):
                 raise ValueError('Unexpected code following EGSMathFIXDiv')
-            extent = source['size'] + tail['size']
+            # Once the tail is its own (assembly) ledger row it has its own inventory entry.
+            extent = source['size'] + (0 if start in spans else tail['size'])
         else:
             extent = source['size']
         if spans[address]['size'] != extent:
@@ -184,11 +185,13 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False, with_stora
     folder = build / (mode + ('-data' if with_data else '') + ('-storage' if with_storage else ''))
     folder.mkdir(exist_ok=True)
     bindings = bindings_for(ledger)
-    units = [Unit('MAIN', row, build / row['name'] / 'function.o', True, bindings)
-             for row in ledger['functions']]
+    # Hand-written assembly rows keep their reviewed assembly providers below; only C rows are C units.
+    c_rows = [row for row in ledger['functions'] if not row.get('asm_source')]
+    hand = [row for row in ledger['functions'] if row.get('asm_source')]
+    units = [Unit('MAIN', row, build / row['name'] / 'function.o', True, bindings) for row in c_rows]
     providers = {u.name: u for u in units}
-    if (len(providers) != len(units) or len(units) != ledger['verified_functions']
-            or sum(u.size for u in units) != ledger['verified_bytes']):
+    if (len(providers) != len(units) or len(units) + len(hand) != ledger['verified_functions']
+            or sum(u.size for u in units) + sum(r['size'] for r in hand) != ledger['verified_bytes']):
         raise ValueError('PAL C ledger differs')
     for unit in units:
         span = spans[unit.start]

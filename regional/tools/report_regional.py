@@ -73,6 +73,10 @@ def summary(version, report, ledger):
     result = dict(version=version['version'], verified_us_commit=ledger.get('verified_us_commit'),
                 main_code_bytes=int(measures['total_code']), main_matched_bytes=matched,
                 matched_functions=len(exact), provisional_functions=int(measures.get('total_functions', 0)))
+    hand = [f for f in ledger['functions'] if f.get('asm_source')]
+    if hand:
+        # Hand-written assembly is reported separately; it is never authored C.
+        result.update(main_assembly_functions=len(hand), main_assembly_bytes=sum(f['size'] for f in hand))
     asm = [f for f in ledger['functions'] if f.get('original_inline_asm')]
     if asm:
         result.update(main_original_inline_asm_functions=len(asm), main_original_inline_asm_bytes=sum(

@@ -20,7 +20,8 @@ def test_assembly_callers_and_targets_are_existing_regional_bindings():
     spans = {r['address']: r for r in joint.function_spans(joint.matching_config(version, ledger))}
     bindings = joint.bindings_for(ledger)
     for name, (caller, offset) in joint.ASSEMBLY_CALLS.items():
-        assert name in external and name not in retained
+        # Either still an external binding, or now a hand-written assembly ledger row.
+        assert (name in external and name not in retained) or retained[name].get('asm_source') == us[name]['asm_source']
         assert joint.asm_source_path(us[name])
         assert spans[bindings[name]]['size'] >= us[name]['size']
         assert retained[caller]['us_address'] == us[caller]['address']
@@ -549,7 +550,7 @@ def test_all_pal_profiles_select_reviewed_caller_and_data_pairs(key):
     sdk = joint.reviewed(joint.SDK_CALLS | joint.SECTION_CALLS, profile.omitted_sdk)
     assert (len(assembly), len(sdk)) == ((11, 28) if key == joint.VERSION else (8, 25))
     for name, (caller, offset) in (assembly | sdk | CALLS).items():
-        assert name in bindings and name not in functions
+        assert name in bindings and (name not in functions or functions[name].get('asm_source'))
         assert offset % 4 == 0 and 0 <= offset <= functions[caller]['size'] - 4
     for caller, sites in SITES.items():
         for symbol, hi, lo in sites:
