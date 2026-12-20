@@ -9,6 +9,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Profile:
+    omitted_vectors: frozenset = frozenset()
     omitted_assembly: frozenset = frozenset()
     omitted_sdk: frozenset = frozenset()
     omitted_arrays: frozenset = frozenset()
@@ -20,6 +21,8 @@ class Profile:
 
 ITALIAN = 'SCES_019.13_MAIN'
 OTHER = dict(
+    omitted_vectors=frozenset({'ParticleSparkSphere', 'ParticleFuse', 'ParticleHitSnow', 'iParticleExplosion',
+                               'EGSGeometryFIX_VectorProjectOnPlaneAlongY'}),
     omitted_assembly=frozenset({'EGSDisplayOnScreen', 'EGSDisplayTMDOnScreen'}),
     omitted_sdk=frozenset({'GsSortOt', 'srand', 'SetDrawTPage'}),
     omitted_arrays=frozenset({'SetupSound', 'SysInitSound', 'ParticleInit', 'NPCInit', 'SysFlushMsgQueue'}),

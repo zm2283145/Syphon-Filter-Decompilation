@@ -1757,7 +1757,7 @@ These occupy memory only and receive zero initialized-data credit.
 | None | 380 | 57,780 | 0 |
 | `--sdk-dir` | 450 | 73,312 | 0 |
 | `--with-data` | 556 | 89,744 | 2,940 |
-| `--sdk-dir` and `--with-data` | 784 | 165,944 | 22,194 |
+| `--sdk-dir` and `--with-data` | 811 | 177,764 | 22,354 |
 
 Combining `--with-storage` and `--with-data` links the complete 12-byte
 camera initializer. The compiler builds the published US label and
@@ -1787,8 +1787,18 @@ counters stay unchanged. Five pointer arrays reference 57 contiguous
 sprite names and a separate empty string. These 64 labels add 1,340
 initialized bytes without claiming INIT code.
 
-The largest build includes 740 C functions, 12 assembly functions,
-32 SDK routines and 184 initialized data labels. The storage option
+With all three options, [the vector checks](../regional/joint/pal_vectors.py)
+link each retained caller object against US 1.0 and the selected PAL
+executable. Each original must confirm the whole function, both halves
+of each address load and the complete constant pool. Two 16-byte
+reset views lie at the starts of 32-byte initializers. The verifier
+checks the adjacent unit vectors and bounds both labels using separately
+referenced constants and the particle filename. The fuse and snow
+routines share one vector, so their overlapping pools use three C
+labels in total. Only linked data providers own these bytes.
+
+The largest build includes 767 C functions, 12 assembly functions,
+32 SDK routines and 192 initialized data labels. The storage option
 leaves the regional matching ledger unchanged.
 
 ### Reusing the Italian link checks across PAL
@@ -1809,17 +1819,19 @@ The fixed profiles in `regional/joint/pal_profiles.py` list witnesses
 that are unavailable outside Italy. The other builds omit two original
 screen tests, three SDK routines, both HMD bounds, one paired word and
 five array callers. They also omit 25 single-view words in English
-and 27 in French, German and Spanish. The weapon records retain three
+and 27 in French, German and Spanish. All four links omit five
+Italian vector callers. They still check the first particle vector
+to bound the velocity initializer. The weapon records retain three
 named callers and all 26 pointer checks. No build silently removes
 a required provider after a failed comparison.
 
 | PAL build | Linked functions | Code bytes | Initialized bytes | Startup-cleared bytes |
 | --- | ---: | ---: | ---: | ---: |
-| English | 698 | 147,160 | 22,058 | 15,895 |
-| French | 694 | 145,904 | 22,050 | 15,883 |
-| German | 694 | 145,904 | 22,050 | 15,883 |
-| Italian | 784 | 165,944 | 22,194 | 38,752 |
-| Spanish | 694 | 145,904 | 22,050 | 15,883 |
+| English | 712 | 154,084 | 22,154 | 15,895 |
+| French | 708 | 152,828 | 22,146 | 15,883 |
+| German | 708 | 152,828 | 22,146 | 15,883 |
+| Italian | 811 | 177,764 | 22,354 | 38,752 |
+| Spanish | 708 | 152,828 | 22,146 | 15,883 |
 
 These partial ELF totals use all three options. Identical counts can
 cover different addresses and code fingerprints. Each version must

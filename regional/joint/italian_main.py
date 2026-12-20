@@ -198,7 +198,7 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False, with_stora
     selected_asm = set(ASSEMBLY_CALLS) - profile.omitted_assembly
     selected_sdk = set(SDK_CALLS | SECTION_CALLS) - profile.omitted_sdk if sdk_dir is not None else set()
     expected_imports = {}
-    tables = {}
+    tables, vectors = {}, {}
     if with_data and sdk_dir is not None:
         rotation, tables = rotation_unit(folder, image, bindings, providers, spans, sdk_dir)
         units.append(rotation)
@@ -222,6 +222,12 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False, with_stora
             else:
                 selected_asm.add(unit.name)
                 expected_imports[unit.name] = {('SQRT', 5, 0), ('SQRT', 6, 420)}
+    if with_storage and tables:
+        from pal_vectors import vector_tables, link_vectors
+        constants, vectors = vector_tables(folder, version, ledger, image, bindings, providers, profile)
+        if constants.keys() & tables.keys():
+            raise ValueError('Vector and SDK providers overlap')
+        tables.update(constants)
     sprites, sprite_fields = {}, []
     if with_data and with_storage:
         from pal_textures import texture_provider
@@ -258,6 +264,9 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False, with_stora
     if tables:
         literal_pool(units, folder, targets, image)
         pool_owners.add('EGSMath_VectorModulus')
+    if vectors:
+        link_vectors(units, folder, targets, image, vectors)
+        pool_owners.update(vectors)
     for key, unit in enumerate(units):
         if unit.storage:
             imports[key] = set()

@@ -225,7 +225,7 @@ def data_units(folder, version, image, bindings, providers, globals_, tables, pr
     confirm_readers(version, image, us, retail, bindings, providers, sources, objects, words, aliases, readers)
     for name, (address, size) in tables.items():
         if name in objects or name in bindings or sources[name]['size'] != size:
-            raise ValueError('Conflicting SDK table: ' + name)
+            raise ValueError('Conflicting initialized table: ' + name)
         objects[name] = (name, 0, size)
         bindings = {**bindings, name: address}
     labels, sites = weapon_labels(sources, retail, image, bindings['gWeaponInfo'], us_views, regional_views)
