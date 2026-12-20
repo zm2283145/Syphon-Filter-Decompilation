@@ -2017,18 +2017,18 @@
    "evidence": {
     "profile_sha256": "16a6d1dfb2e5b78e0e5406e02e5f4e51a1a40e368f9378dfcf99f6829b5051ab",
     "executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
-    "elf_sha256": "a1f92623f92f98a3c224953da44f9fa3a149cfa25be9aba94580f599a15189ea",
-    "map_sha256": "6c4b7788be8cbf572feb038ec0e11c8e87310ff11f458d926a19530dea84fadf",
-    "report_sha256": "2bed15078be260f9bcfd8c6992fb34f84fb679a4be3ba895a4ebb4c239eeb39c",
+    "elf_sha256": "29dd6450926cc4995bb08a5fa0224c180ff54b09c9d2ff1073352ccfffcf6ed8",
+    "map_sha256": "f880a8f0f2ab5f75a2d210c0e3f26d4e059d2b0ec08d070b0bb45450ecfee3ac",
+    "report_sha256": "0edd3ab5f96844e9af4b1c3f623b3abf9b66411d58f74f959bab1151ae0e88d1",
     "stats": {
-     "functions": 767,
-     "code": 168796,
+     "functions": 771,
+     "code": 169444,
      "assembly_functions": 13,
      "assembly_bytes": 2888,
      "sdk_functions": 29,
      "sdk_bytes": 4040,
      "data": 22170,
-     "storage_bytes": 36732
+     "storage_bytes": 36840
     },
     "units": [
      "core/AddFaceToFaceList",
@@ -2257,6 +2257,7 @@
      "core/EGSFrameTransformPoint",
      "core/EGSFrameTransformVector",
      "core/EGSFrameUpdateNode",
+     "core/EGSGeometryFIX_PlaneGetUnitUphillGradient",
      "core/EGSGeometryFIX_VectorGetAngleFromXZPlane",
      "core/EGSGeometryFIX_VectorGetAngleFromYZPlane",
      "core/EGSGeometryFIX_VectorReflect",
@@ -2302,6 +2303,7 @@
      "core/EGSGeometry_TransformRay",
      "core/EGSGeometry_TransformVector",
      "core/EGSGeometry_UnitVectorToRotationMatrix",
+     "core/EGSGeometry_VectorAlignAlongPlane",
      "core/EGSGeometry_VectorGetXYAngleFromXAxis",
      "core/EGSGeometry_VectorGetXYAngleFromYAxis",
      "core/EGSGeometry_VectorGetXZAngleFromXAxis",
@@ -2520,6 +2522,7 @@
      "core/NPCEnableGenerator",
      "core/NPCFindGeneratorPath",
      "core/NPCFindGobjIDForGenerator",
+     "core/NPCFreeSlot",
      "core/NPCGetCamera",
      "core/NPCGetGrenadeLink",
      "core/NPCGetNumActive",
@@ -2644,6 +2647,7 @@
      "core/StallFadeCallback",
      "core/StallOverlayCallback",
      "core/SysCopyMessageQueue",
+     "core/SysExeTickGetTimerTicks",
      "core/SysExeTickUpdateTimers",
      "core/SysSetMusicExciteLevel",
      "core/SysSoundGetMasterVolume",
@@ -3747,26 +3751,26 @@
       "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
      ]
     ],
-    "inputs_sha256": "43d14872b9ad88f8d5e2f0b1b1f0cc58c398be52083aa944ce27c8425176e608"
+    "inputs_sha256": "d9c62c9b70f7de0288342ba1462e007f8c68bf3cd19dd5ef071e7339f31597c8"
    },
-   "sha256": "78cf45d0fcdfd269f2a52001658971dba620cd674a0540d5e09812c83df15903"
+   "sha256": "afa8ebb7d8415fad7ef575c1027f8c6a4244169095004296ce0f8853939277d1"
   },
   "SCES_019.11_MAIN": {
    "evidence": {
     "profile_sha256": "cb7f80797065e3f2d65d6e92c257450431a49c8c087aa1a06fb86a212690e31f",
     "executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
-    "elf_sha256": "e30220407782998b3a584497d533e54b4bb8f5c13caba7007403dfa87a3de73a",
-    "map_sha256": "4248fb8627d2eb8a5db778019f4b993de9b6572cd863f53cc8c1b59b69f65496",
-    "report_sha256": "ad39aa06a3c3f55ffa5070b93f8b31f08b0e5c630b10b2ee013a1c1d7b5fafab",
+    "elf_sha256": "03113481900dd723cdfacb94a832c782d4de774bc339138401a11523dd9512dd",
+    "map_sha256": "abf22fe5128072fec1d0d10d94a40f368101cfd4b432b18d400e16ce8a342258",
+    "report_sha256": "84f7e8b12dde5608f3295b1c4363a09ec4377a6e165e90d9c7cb41c4361d337e",
     "stats": {
-     "functions": 764,
-     "code": 167616,
+     "functions": 768,
+     "code": 168264,
      "assembly_functions": 13,
      "assembly_bytes": 2888,
      "sdk_functions": 29,
      "sdk_bytes": 4040,
      "data": 22162,
-     "storage_bytes": 36724
+     "storage_bytes": 36832
     },
     "units": [
      "core/AddFaceToFaceList",
@@ -3995,6 +3999,7 @@
      "core/EGSFrameTransformPoint",
      "core/EGSFrameTransformVector",
      "core/EGSFrameUpdateNode",
+     "core/EGSGeometryFIX_PlaneGetUnitUphillGradient",
      "core/EGSGeometryFIX_VectorGetAngleFromXZPlane",
      "core/EGSGeometryFIX_VectorGetAngleFromYZPlane",
      "core/EGSGeometryFIX_VectorReflect",
@@ -4040,6 +4045,7 @@
      "core/EGSGeometry_TransformRay",
      "core/EGSGeometry_TransformVector",
      "core/EGSGeometry_UnitVectorToRotationMatrix",
+     "core/EGSGeometry_VectorAlignAlongPlane",
      "core/EGSGeometry_VectorGetXYAngleFromXAxis",
      "core/EGSGeometry_VectorGetXYAngleFromYAxis",
      "core/EGSGeometry_VectorGetXZAngleFromXAxis",
@@ -4258,6 +4264,7 @@
      "core/NPCEnableGenerator",
      "core/NPCFindGeneratorPath",
      "core/NPCFindGobjIDForGenerator",
+     "core/NPCFreeSlot",
      "core/NPCGetCamera",
      "core/NPCGetGrenadeLink",
      "core/NPCGetNumActive",
@@ -4381,6 +4388,7 @@
      "core/StallFadeCallback",
      "core/StallOverlayCallback",
      "core/SysCopyMessageQueue",
+     "core/SysExeTickGetTimerTicks",
      "core/SysExeTickUpdateTimers",
      "core/SysSetMusicExciteLevel",
      "core/SysSoundGetMasterVolume",
@@ -5470,26 +5478,26 @@
       "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
      ]
     ],
-    "inputs_sha256": "2d930075e5b47a0e53caf3e43c9c4dc4b405c741613c1502c4b1eb167bccf6da"
+    "inputs_sha256": "ed61d4bf967d26661e2f2ee308e7a985940f7b7c2e28503a11c0f20184d5ee28"
    },
-   "sha256": "cc55f12398be9bd4c499c1e81310cf83e8feb9c1c1ab50a754028bff0e727a34"
+   "sha256": "4613d83b8f1a2c531d9a31b1e8759d6fc5283bb34b950f9d9d783d4a32152ffd"
   },
   "SCES_019.12_MAIN": {
    "evidence": {
     "profile_sha256": "f4e1e9fe7c73674ccb52457f160fb11c10ad82b82d23beb319e0f48ccf6a4672",
     "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
-    "elf_sha256": "70331a79c9d7a18e9fe5abc69e25a8000fefe5186b51462b6a2f383a8d4c7071",
-    "map_sha256": "ffce22c4bbec80bdfa69e5f47679d8cafa40243b09b6306e4a7ede7a6e099e5f",
-    "report_sha256": "f7268701633d4e4d1be58cbfb2152409e8a8026a5e87b55d5ddb3f860922b9e7",
+    "elf_sha256": "dd036d3b2a2d75328971d46455e448f888576a5cc3fe81c82c628444a7195e2a",
+    "map_sha256": "37a93169ddad689296aee2b291c079e30fda8aef76f629a0704b759fcd7baa47",
+    "report_sha256": "ead78f8ea40ea49766e0a80f4f225cccfda3078bab4aab156e00abd05629ed85",
     "stats": {
-     "functions": 764,
-     "code": 167616,
+     "functions": 768,
+     "code": 168264,
      "assembly_functions": 13,
      "assembly_bytes": 2888,
      "sdk_functions": 29,
      "sdk_bytes": 4040,
      "data": 22162,
-     "storage_bytes": 36724
+     "storage_bytes": 36832
     },
     "units": [
      "core/AddFaceToFaceList",
@@ -5718,6 +5726,7 @@
      "core/EGSFrameTransformPoint",
      "core/EGSFrameTransformVector",
      "core/EGSFrameUpdateNode",
+     "core/EGSGeometryFIX_PlaneGetUnitUphillGradient",
      "core/EGSGeometryFIX_VectorGetAngleFromXZPlane",
      "core/EGSGeometryFIX_VectorGetAngleFromYZPlane",
      "core/EGSGeometryFIX_VectorReflect",
@@ -5763,6 +5772,7 @@
      "core/EGSGeometry_TransformRay",
      "core/EGSGeometry_TransformVector",
      "core/EGSGeometry_UnitVectorToRotationMatrix",
+     "core/EGSGeometry_VectorAlignAlongPlane",
      "core/EGSGeometry_VectorGetXYAngleFromXAxis",
      "core/EGSGeometry_VectorGetXYAngleFromYAxis",
      "core/EGSGeometry_VectorGetXZAngleFromXAxis",
@@ -5981,6 +5991,7 @@
      "core/NPCEnableGenerator",
      "core/NPCFindGeneratorPath",
      "core/NPCFindGobjIDForGenerator",
+     "core/NPCFreeSlot",
      "core/NPCGetCamera",
      "core/NPCGetGrenadeLink",
      "core/NPCGetNumActive",
@@ -6104,6 +6115,7 @@
      "core/StallFadeCallback",
      "core/StallOverlayCallback",
      "core/SysCopyMessageQueue",
+     "core/SysExeTickGetTimerTicks",
      "core/SysExeTickUpdateTimers",
      "core/SysSetMusicExciteLevel",
      "core/SysSoundGetMasterVolume",
@@ -7193,26 +7205,26 @@
       "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
      ]
     ],
-    "inputs_sha256": "f9cc39707eb592324995f103a7a692e766ff55e95accd2f1e02ee06f5d86cc84"
+    "inputs_sha256": "909f515262aa41a54788f7b0cff176c40b22209c193f7578ab5287576d276635"
    },
-   "sha256": "749d31f0e50ec164e9af25fed14baf07a0c952f9f55514eaf656d3505ed9881f"
+   "sha256": "abd3c56f0c035ff9bd0cb5f0944ca257dd10c8c9ea5d81d6d2b580685ab9b9a2"
   },
   "SCES_019.14_MAIN": {
    "evidence": {
     "profile_sha256": "c64e6637b68660fbb1c63003e4e320846fa83c1d52d676b2b947a4a3561d91d0",
     "executable_sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
-    "elf_sha256": "d6ea1fa4e9c4fdc3b1442b6e5a5850daad84946a74cf2ca892c597a8d7bf0536",
-    "map_sha256": "1025865ce1e863182c709416e1e97d39fa67a027014b30ff24d9ebdab5bc13ca",
-    "report_sha256": "2e78a8ec44553e44bba8f8a1d3dd0b3c88f3167082acc614c77dda3bf7f36a20",
+    "elf_sha256": "1dedfab93ba6deb97231e851a7c305e8c49d7f50d2db4ddf91fd64d9f750ff78",
+    "map_sha256": "08093d31a7789c1fd6e12ca86167b2ada01e2f2c9a9e9357c7802d40f0b5b264",
+    "report_sha256": "9a26af1981203f61286c28fd48df33a582d46f5ec4f6ea03b58109130d5a8fa5",
     "stats": {
-     "functions": 764,
-     "code": 167616,
+     "functions": 768,
+     "code": 168264,
      "assembly_functions": 13,
      "assembly_bytes": 2888,
      "sdk_functions": 29,
      "sdk_bytes": 4040,
      "data": 22162,
-     "storage_bytes": 36724
+     "storage_bytes": 36828
     },
     "units": [
      "core/AddFaceToFaceList",
@@ -7441,6 +7453,7 @@
      "core/EGSFrameTransformPoint",
      "core/EGSFrameTransformVector",
      "core/EGSFrameUpdateNode",
+     "core/EGSGeometryFIX_PlaneGetUnitUphillGradient",
      "core/EGSGeometryFIX_VectorGetAngleFromXZPlane",
      "core/EGSGeometryFIX_VectorGetAngleFromYZPlane",
      "core/EGSGeometryFIX_VectorReflect",
@@ -7486,6 +7499,7 @@
      "core/EGSGeometry_TransformRay",
      "core/EGSGeometry_TransformVector",
      "core/EGSGeometry_UnitVectorToRotationMatrix",
+     "core/EGSGeometry_VectorAlignAlongPlane",
      "core/EGSGeometry_VectorGetXYAngleFromXAxis",
      "core/EGSGeometry_VectorGetXYAngleFromYAxis",
      "core/EGSGeometry_VectorGetXZAngleFromXAxis",
@@ -7704,6 +7718,7 @@
      "core/NPCEnableGenerator",
      "core/NPCFindGeneratorPath",
      "core/NPCFindGobjIDForGenerator",
+     "core/NPCFreeSlot",
      "core/NPCGetCamera",
      "core/NPCGetGrenadeLink",
      "core/NPCGetNumActive",
@@ -7827,6 +7842,7 @@
      "core/StallFadeCallback",
      "core/StallOverlayCallback",
      "core/SysCopyMessageQueue",
+     "core/SysExeTickGetTimerTicks",
      "core/SysExeTickUpdateTimers",
      "core/SysSetMusicExciteLevel",
      "core/SysSoundGetMasterVolume",
@@ -8916,9 +8932,9 @@
       "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
      ]
     ],
-    "inputs_sha256": "ee9f5850cab924962ca37af4392e04301982c9b5437e9e6e5e1c5c2218ee52bf"
+    "inputs_sha256": "705c2c05b3c38417fdccf7d6b46201827c9af2de385f6c99ed8f2afa5290c1d9"
    },
-   "sha256": "150fe756c9a6af562e331f38cbc727f6eff35af2fa321a001350a4b56316be58"
+   "sha256": "87e97462128795db172f5d5ad53e20fecefe4b7299d7cf81dc642010b19567f1"
   }
  }
 }
