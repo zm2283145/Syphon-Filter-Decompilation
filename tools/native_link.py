@@ -128,6 +128,8 @@ def inventory(config, build):
                 raise ValueError('Retail read-only span mismatch: ' + unit.name)
             targets[unit.bank, unit.name, 'table'] = raw
             unit.table = slot
+    for name, addr, size, _, _ in HOG_INPUTS:
+        targets['MAIN', name, 'archive'] = extract(image, addr, size)
     return units, targets, scopes
 
 
@@ -5483,6 +5485,153 @@ def title_game_calls(folder, loop, interface, candidates, imports, targets, gp, 
                 entry=hex(pool[key].start), code=end - 0x80146de8, mode=8, level=0)
 
 
+# The executable carries these archives outside the compiled code/data scopes.
+# Authenticate the complete media. Only rebuild the directory for this link.
+HOG_INPUTS = (
+    ('INTRFACE', 0x80160000, 0x27b00, 86, '7b7376d5ca94a85ca16631e5f1ea75330ac0c1e4e0b5b075354d2c82ef5de500'),
+    ('SPFX', 0x80187b00, 0x3f280, 115, '29d21e14ba7634859840dd6c55ba67a8325a8d1acc43df31183a05635019f79c'),
+    ('PCHAN', 0x800982fc, 157800, 151, 'e98a5798d9b798bf368ded5bd24dfd2b51026201362c07e3e51cfb93fc43f8e8'),
+)
+
+
+def hog_directory(raw, count, texture):
+    """Check offsets against contiguous TIM blocks and the packed filename table."""
+    stamp, n, index, names, data = struct.unpack_from('<5I', raw)
+    if (n != count or index != 20 or names != index + 4 * count or not names < data < len(raw)
+            or data % 4 or not raw[names:data].endswith(b'\0')):
+        raise ValueError('Unexpected HOG header')
+    files = raw[names:data].rstrip(b'\0').split(b'\0')
+    pattern = rb'[A-Z0-9_]{1,8}\.' + (rb'TIM' if texture else rb'(?:HAN|UPR|LWR)')
+    if (len(files) != count or len(set(files)) != count or any(not re.fullmatch(pattern, f) for f in files)
+            or data != (names + count + sum(map(len, files)) + 3) & ~3):
+        raise ValueError('Unexpected HOG names')
+    offsets = struct.unpack_from(f'<{count}I', raw, index)
+    if offsets[0]:
+        raise ValueError('Unexpected HOG first offset')
+    for start, end in zip(offsets, (*offsets[1:], len(raw) - data)):
+        if start % 4 or not start < end <= len(raw) - data:
+            raise ValueError('Unexpected HOG offsets')
+        if texture:
+            pos, limit = data + start, data + end
+            if pos + 8 > limit or struct.unpack_from('<II', raw, pos) != (16, 9):
+                raise ValueError('Unexpected TIM header')
+            pos += 8
+            for stride in (2, 4):  # CLUT halfwords, then four stored bytes per image unit in these archives
+                if pos + 12 > limit:
+                    raise ValueError('Truncated TIM block')
+                size, _, _, width, height = struct.unpack_from('<I4H', raw, pos)
+                if not width or not height or size != 12 + width * height * stride:
+                    raise ValueError('Unexpected TIM dimensions')
+                pos += size
+            if pos != limit:
+                raise ValueError('Unexpected TIM extent')
+    return stamp, offsets, files, data
+
+
+def hog_input(folder, key, name, address, raw, count, digest, targets):
+    if matching.sha(raw) != digest:
+        raise ValueError('HOG asset fingerprint mismatch: ' + name)
+    stamp, offsets, files, size = hog_directory(raw, count, name != 'PCHAN')
+    label = '__sf_hog_' + name
+    asm = ['.data', f'.globl {label}', label + ':',
+           f'.word {stamp}, {len(files)}, 20, 20 + 4 * {len(files)}, .Ldata - {label}',
+           '.word ' + ','.join(map(str, offsets))]
+    asm.extend(f'.asciz "{f.decode("ascii")}"' for f in files)
+    asm.extend(('.balign 4, 0', '.Ldata:', ''))
+    path = folder / f'{key}.o'
+    # The PCHAN directory ends on a word boundary. The next byte is
+    # already animation data and cannot be used as alignment padding.
+    subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-no-pad-sections', '-o', path],
+                   input='\n'.join(asm).encode(), check=True)
+    unit = Unit('MAIN', dict(name=label, address=address, size=size), path, False, {})
+    if inspect(unit, path) != set():
+        raise ValueError('Invalid HOG directory object')
+    targets['MAIN', label] = raw[:size]
+    return unit
+
+
+def enter_hog_calls(folder, key, enter, targets):
+    """Preserve the two HOG loads, player-animation handle and sound initialization."""
+    start, end = 0x90, 0xf4
+    expected = {}
+    for off, sym in ((0x90, 'sf_enter_hogtex_8014C290'), (0xa0, 'sf_enter_hogtex_8014C2A4'),
+                     (0xb0, 'sf_enter_fakehanhog_80116900'), (0xb8, 'sf_enter_pchan_800982FC'),
+                     (0xc4, 'sf_enter_gHanHogFile'), (0xec, 'sf_enter_startheap_80115CD0')):
+        expected[off], expected[off + 4] = (5, sym), (6, sym)
+    for off, sym in ((0x98, 'sf_enter_InitLoadHogTextures'), (0xa8, 'sf_enter_InitLoadHogTextures'),
+                     (0xcc, 'sf_enter_LoadPlayerAnimations'), (0xd4, 'sf_enter_SetupSound'),
+                     (0xdc, 'sf_enter_SysInitMenuSoundBank'), (0xe4, 'sf_enter_EGSMemGetHeap')):
+        expected[off] = (4, sym)
+    elf = read_elf(enter.path)
+    text, = (s['data'] for s in elf['sections'] if s['name'] == '.text')
+    rows, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
+    code = text[start:end]
+    if struct.unpack('<25I', code) != (
+            0x3c040000, 0x24840000, 0x0c000000, 0, 0x3c040000, 0x24840000, 0x0c000000, 0,
+            0x3c030000, 0x24630000, 0x3c020000, 0x24420000, 0xac620000, 0x3c010000, 0xac230000,
+            0x0c000000, 0x24040001, 0x0c000000, 0x24040001, 0x0c000000, 0, 0x0c000000, 0, 0x3c010000, 0xac220000):
+        raise ValueError('Unexpected ENTER archive setup')
+    label = '__sf_enter_hogs'
+    part = Unit('INIT', dict(name=label, address=enter.start + start, size=len(code)),
+                folder / f'{key}.o', True, enter.bindings)
+    relocs = []
+    for off, info in struct.iter_unpack('<II', rows):
+        if start <= off < end:
+            sym, kind = elf['symbols'][info >> 8], info & 255
+            if sym['section'] or sym['value'] or expected.pop(off, None) != (kind, sym['name']):
+                raise ValueError('Unexpected ENTER archive relocation')
+            relocation = {4: 'R_MIPS_26', 5: 'R_MIPS_HI16', 6: 'R_MIPS_LO16'}[kind]
+            relocs.append(f".reloc {label}+{off - start},{relocation},{sym['name']}")
+    if expected:
+        raise ValueError('Missing ENTER archive relocation')
+    assemble_text(folder, key, part, code, relocs)
+    targets['INIT', label] = targets['INIT', enter.name][start:end]
+    return part
+
+
+def hog_link(folder, units, imports, targets, gp, report, first):
+    """Resolve the real archive bases in a separate, uncredited INIT image."""
+    keys = {int(row['object'].split('.')[0]) for bank in ('MAIN', 'INIT')
+            for kind in ('providers', 'storage') for row in report[bank][kind]}
+    loader, = (k for k in imports if units[k].bank == 'INIT' and units[k].name == 'InitLoadHogTextures')
+    enter, = (u for u in units if u.bank == 'INIT' and u.name == 'ENTEROverlay')
+    pool = {k: units[k] for k in keys | {loader}}
+    local, expected = imports.copy(), targets.copy()
+    check_storage_words(targets, 'INIT', 'InitLoadHogTextures', 0x20, 0x92830008, 0x24020049, 0x14620005, 0,
+                        0x3c028016, 0x24420000, 0x080534af, 0xafa20060, 0x3c028018, 0x24427b00, 0xafa20060,
+                        0x27b30060, 0x0c037f34, 0x02602021)
+    if (targets['INIT', 'D_INIT_8014C290'] != b'\\COMMON\\INTRFACE\0\0\0\0'
+            or targets['INIT', 'D_INIT_8014C2A4'] != b'\\COMMON\\SPFX\0\0\0\0'):
+        raise ValueError('Unexpected texture archive names')
+    for k, (name, addr, _, count, digest) in enumerate(HOG_INPUTS, first + 1):
+        pool[k] = hog_input(folder, k, name, addr, targets['MAIN', name, 'archive'], count, digest, expected)
+        local[k] = set()
+    pool[first] = enter_hog_calls(folder, first, enter, expected)
+    local[first] = inspect(pool[first], pool[first].path)
+    if not isinstance(local[first], set):
+        raise ValueError('Invalid ENTER archive input')
+    trace = {}
+    closed, _, _ = select_providers(pool, local, trace)
+    needed, todo = set(), [first]
+    while todo:
+        k = todo.pop()
+        if k not in needed:
+            needed.add(k)
+            todo.extend(trace['edges'][k])
+    if not needed <= set(closed):
+        raise ValueError('Open ENTER archive dependencies')
+    final = {}
+    linked, missing = link(folder, 'INIT-hogs', {k: pool[k] for k in sorted(needed)}, local, expected, gp, trace=final)
+    edges = final['edges']
+    if (missing or set(linked) != needed or not {first + 1, first + 2} <= edges[loader]
+            or not {first + 3, loader} <= edges[first]
+            or not {'LoadPlayerAnimations', 'SetupSound', 'SysInitMenuSoundBank', 'EGSMemGetHeap'}
+            <= {pool[k].name for k in edges[first]}):
+        raise ValueError('Invalid ENTER archive providers')
+    return dict(image='INIT-hogs.elf', function=pool[loader].name, calls=6,
+                directories={name: pool[k].size for k, (name, *_) in enumerate(HOG_INPUTS, first + 1)})
+
+
 def queue_links(folder, units, imports, targets, gp, report):
     """Keep call-path evidence separate from all ordinary provider and byte counts."""
     post, = (u for u in units if u.bank == 'MAIN' and u.name == 'sub_80015364')
@@ -5509,7 +5658,9 @@ def queue_links(folder, units, imports, targets, gp, report):
     resident = {k: base[k] for k in main}
     report['MAIN']['uncredited_level_posts'] = level_posts(folder, post, first + 2, resident, units, imports, targets, gp)
     table, = (u for u in units if u.bank == 'MAIN' and u.name == 'D_801028A4')
-    title_key = level_dispatch(folder, resident, candidates, table, local, expected, gp, first, direct, report)
+    index = level_dispatch(folder, resident, candidates, table, local, expected, gp, first, direct, report)
+    report['INIT']['uncredited_hogs'] = hog_link(folder, units, imports, targets, gp, report, index)
+    title_key = index + 1 + len(HOG_INPUTS)
     interface = resident.copy()
     multi, = (k for k in imports if units[k].bank == 'MAIN' and units[k].name == 'ObjectRefMultiSYSPOSTMSG0')
     helper = units[multi]

@@ -3303,6 +3303,72 @@ def test_level_post_requires_fixed_recipient_priority_and_no_late_entry(tmp_path
         check()
 
 
+def test_init_archive_requires_complete_offsets_names_and_tim_extents():
+    raw = bytearray(struct.pack('<6I', 0x1234, 1, 20, 24, 32, 0) + b'HUD.TIM\0')
+    raw += struct.pack('<II', 16, 9)
+    raw += struct.pack('<I4H', 16, 0, 0, 2, 1) + bytes(4)
+    raw += struct.pack('<I4H', 20, 0, 0, 2, 1) + bytes(8)
+    assert joint.hog_directory(bytes(raw), 1, True) == (0x1234, (0,), [b'HUD.TIM'], 32)
+    for off in (4, 8, 12, 16, 20, 29, 31, 32, 36, 40, 48, 56, 64):
+        raw[off] ^= 1
+        with pytest.raises(ValueError):
+            joint.hog_directory(bytes(raw), 1, True)
+        raw[off] ^= 1
+    with pytest.raises(ValueError, match='TIM extent'):
+        joint.hog_directory(bytes(raw[:-1]), 1, True)
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_init_probe_links_only_reconstructed_directory_and_authenticates_payload(tmp_path):
+    raw = struct.pack('<7I', 0x1234, 2, 20, 28, 40, 0, 4) + b'A.HAN\0B.UPR\0' + bytes(8)
+    targets = {}
+    digest = matching.sha(raw)
+    unit = joint.hog_input(tmp_path, 0, 'PCHAN', 0x800982fc, raw, 2, digest, targets)
+    assert unit.size == 40 and targets['MAIN', unit.name] == raw[:40]
+    assert next(s['data'] for s in joint.read_elf(unit.path)['sections'] if s['name'] == '.data') == raw[:40]
+    with pytest.raises(ValueError, match='fingerprint'):
+        joint.hog_input(tmp_path, 0, 'PCHAN', 0x800982fc, raw[:-1] + b'X', 2, digest, targets)
+    with pytest.raises(ValueError, match='offsets'):
+        joint.hog_directory(raw[:24] + bytes(4) + raw[28:], 2, False)
+    with pytest.raises(ValueError, match='names'):
+        joint.hog_directory(raw.replace(b'B.UPR', b'A.HAN'), 2, False)
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_enter_archive_range_requires_calls_bases_and_delay_slots(tmp_path):
+    caller = unit('ENTEROverlay', 0x8014d7ac)
+    caller.bank = 'INIT'
+    caller.row['size'] = 0x100
+    code = bytearray(caller.size)
+    struct.pack_into('<25I', code, 0x90,
+                     0x3c040000, 0x24840000, 0x0c000000, 0, 0x3c040000, 0x24840000, 0x0c000000, 0,
+                     0x3c030000, 0x24630000, 0x3c020000, 0x24420000, 0xac620000, 0x3c010000, 0xac230000,
+                     0x0c000000, 0x24040001, 0x0c000000, 0x24040001, 0x0c000000, 0, 0x0c000000, 0,
+                     0x3c010000, 0xac220000)
+    relocs = []
+    for off, sym in ((0x90, 'hogtex_8014C290'), (0xa0, 'hogtex_8014C2A4'), (0xb0, 'fakehanhog_80116900'),
+                     (0xb8, 'pchan_800982FC'), (0xc4, 'gHanHogFile'), (0xec, 'startheap_80115CD0')):
+        relocs.extend((f'.reloc ENTEROverlay+{off},R_MIPS_HI16,sf_enter_{sym}',
+                       f'.reloc ENTEROverlay+{off + 4},R_MIPS_LO16,sf_enter_{sym}'))
+    for off, sym in ((0x98, 'InitLoadHogTextures'), (0xa8, 'InitLoadHogTextures'), (0xcc, 'LoadPlayerAnimations'),
+                     (0xd4, 'SetupSound'), (0xdc, 'SysInitMenuSoundBank'), (0xe4, 'EGSMemGetHeap')):
+        relocs.append(f'.reloc ENTEROverlay+{off},R_MIPS_26,sf_enter_{sym}')
+
+    def check(rows):
+        native_sdk.assemble_text(tmp_path, 0, caller, code, rows)
+        return joint.enter_hog_calls(tmp_path, 1, caller, {('INIT', caller.name): code})
+
+    assert check(relocs).size == 100
+    for i in (0, 3, 6, 10, 12, 13, 14, 17):
+        with pytest.raises(ValueError, match='Missing ENTER archive relocation'):
+            check(relocs[:i] + relocs[i + 1:])
+    for off in (0x94, 0xa8, 0xb8, 0xc0, 0xcc, 0xd0, 0xd8, 0xe8, 0xf0):
+        code[off] ^= 1
+        with pytest.raises(ValueError, match='archive setup'):
+            check(relocs)
+        code[off] ^= 1
+
+
 def test_multi_post_requires_preservation_of_argument_and_loop_priority():
     helper = unit('ObjectRefMultiSYSPOSTMSG0', 0x8002a890)
     helper.row['size'] = 0x118

@@ -926,8 +926,8 @@ are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
 The US joint link with `--prioritize` matched all 19 module ELFs and
-45 separate probes against the US 1.0 inputs. An independent
-comparison of the initialized sections in all 64 images also matched
+46 separate probes against the US 1.0 inputs. An independent
+comparison of the initialized sections in all 65 images also matched
 US 1.1. The table counts each provider once and excludes the probes.
 
 Compared with `495c73d3`, the link gained 52 MAIN code inputs and
@@ -1094,6 +1094,25 @@ retains every emitted word and filename relocation. Only the 151 fixed-list
 words and 21 eight-word rows link independently of the action descriptors.
 Level 13 fills all eight additional slots. `LevelLoadHMD` checks the next
 input word for termination, supporting 158 outputs in total.
+
+`INIT-hogs.elf` checks all 312 bytes of `InitLoadHogTextures` and the
+100-byte range at `ENTEROverlay+0x90`. This range loads both texture
+archives, installs the PCHAN handle, calls `LoadPlayerAnimations(1)`,
+sets up sound and the menu sound bank, and saves the heap pointer.
+All six calls retain their compiler relocations and delay slots.
+
+The loader selects INTRFACE at `0x80160000` (86 TIMs) or SPFX at
+`0x80187B00` (115 TIMs). PCHAN starts at `0x800982FC` with 151
+animations. The probe authenticates each complete archive, checks the
+TIM block lengths and rebuilds only the three directories from the
+headers, offsets and names. The 5,468 directory bytes and the asset
+payloads receive no credit. INIT reports the probe in `uncredited_hogs`.
+
+In both US executables the fixed list at `0x8010AA64` contains 150
+distinct PCHAN filenames and a null terminator. Only 94 names have the
+same index in both lists. The archive entry `RNLUN1.HAN` is absent
+from the fixed list. Read the animations by filename to preserve the
+order used by the player.
 
 SUBWAY's objective callback setter resolves to the linked function at
 `0x8001747C`. Its original import name collides with MAIN's adjacent movie
