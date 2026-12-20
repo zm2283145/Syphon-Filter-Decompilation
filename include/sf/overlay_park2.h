@@ -1,6 +1,7 @@
 #ifndef SF_OVERLAY_PARK2_H
 #define SF_OVERLAY_PARK2_H
 #include "sf/recovered.h"
+#include "sf/psx_inline.h"
 #include "sf/upstream_reuse_context.h"
 
 /* Authored names: PARK2-written main RAM words without a confirmed prototype MAP symbol. */

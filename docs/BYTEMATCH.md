@@ -527,6 +527,14 @@ instruction against its declaration and rejects any other instruction-emitting i
 (13,320 bytes) that already used such inline asm before the ruling are listed in
 `config/inline_asm_grandfathered.json` and are not relabelled.
 
+In the US PARK2 overlay, `BOSSObjDispatch` now calls the flame update at `0x80147A8C` directly
+from C between `SF_SPAD_STACK_ENTER` and `SF_SPAD_STACK_LEAVE`. GCC emits the original `jal`
+at `0x801470B8` with its empty delay slot. Four one-argument NPC calls still require
+`SF_SPAD_CALL1`, so this 1,580-byte dispatcher remains a forced C row. Recompiling all
+15 PARK2 functions in both native and guest form reproduced all 30 object files and their
+linked outputs byte for byte. The independent audit of the existing 90 images and the
+source-only overlay rebuild confirmed the same 23,160-byte PARK2 file for both US revisions.
+
 Debug-assert stack test and break (owner ruling 2026-12-13, kind `"debug_assert_asm"`): EGSDebugAssert (0x800DDC34)
 tests the sign of the stack pointer with `bgez $29` twice and halts with `break 0x0,0x80` when no assert callback is
 set. Evidence that these were inline asm in the original: retail leaves the delay slot after both `bgez $29` branches

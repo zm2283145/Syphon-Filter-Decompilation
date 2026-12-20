@@ -381,7 +381,7 @@ void iPark2Init(void)
     sf_park2_byte_8014A408 = 0;
 }
 
-/* PARK2 0x80147004; prototype SIPHON.MAP name BOSSObjDispatch (prototype park2.c) (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Boss (Gabe's flamethrower boss) message dispatcher: per-frame action, attack timer and flame, taunt XA lines and the player-hit counter; init (GOBJ, HMD cache, NPC block, CAS, display pools); damage; activate/deactivate with the linked object. 41-entry switch table 0x80146834 (cases 2..42) with the 4-byte alignment pad. FORCED (scratch_call_asm): the scratchpad-stack calls are asm (see the FORCED comment in the body). */
+/* PARK2 0x80147004; prototype SIPHON.MAP name BOSSObjDispatch (prototype park2.c) (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Boss (Gabe's flamethrower boss) message dispatcher: per-frame action, attack timer and flame, taunt XA lines and the player-hit counter; init (GOBJ, HMD cache, NPC block, CAS, display pools); damage; activate/deactivate with the linked object. 41-entry switch table 0x80146834 (cases 2..42) with the 4-byte alignment pad. FORCED (scratch_call_asm): four one-argument NPC calls use asm (see the FORCED comment in the body). */
 void BOSSObjDispatch(void *message)
 {
     struct SfBoMsg { uint16 id; uint8 pad02[6]; sint32 to; };
@@ -430,20 +430,10 @@ void BOSSObjDispatch(void *message)
     extern void sf_boss_NPCDoDamage(struct SfBoRt *rt);
     extern void sf_boss_NPCActivate(uint16 id);
     extern void sf_boss_NPCDeactivate(uint16 id);
-/* FORCED: scratch_call_asm. The scratchpad-stack calls are written as asm holding the stack switch, the argument move and the jal
-   (the assembler adds the delay-slot nop) plus the restore, with the caller-saved clobber list (macro shape of the UnfilteredSyphon
-   reconstruction header include/scratch.h SCRATCH_CALL0/SCRATCH_CALL1, which is not prototype source). Retail evidence that the
-   original call sat inside its asm: every scratch call leaves the jal delay slot as a nop although the argument move could fill it
-   (0x8014707C-0x80147084, 0x801470B8-0x801470BC, 0x8014747C-0x80147484, 0x80147510-0x80147518, 0x801475DC-0x801475E4), and the
-   argument is held in a callee-saved register across the switch (s0/s2: 0x8014704C, 0x80147464, 0x801474F0, 0x801475BC).
-   Natural attempt: stack switch only as asm (SPAD_ENTER/SPAD_LEAVE) with plain C calls (cand p2_boss_c.c): gcc fills each delay slot
-   with the move, keeps the argument in a caller-saved register, the frame is 56 bytes instead of 64 and the jump table differs
-   (best natural 13/395 words). */
-#define SCRATCH_CLOBBERS "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "$31", "memory"
-#define SCRATCH_ENTER ".set noat\n\tlui $1, 0x1F80\n\tsw $29, 0($1)\n\tlui $29, 0x1F80\n\tori $29, $29, 0x3E0\n\t"
-#define SCRATCH_LEAVE "lui $29, 0x1F80\n\tlw $29, 0($29)\n\t.set at"
-#define SCRATCH_CALL0(fn) __asm__(SCRATCH_ENTER "jal " #fn "\n\t" SCRATCH_LEAVE : : : SCRATCH_CLOBBERS)
-#define SCRATCH_CALL1(fn, arg) __asm__(SCRATCH_ENTER "move $4, %0\n\tjal " #fn "\n\t" SCRATCH_LEAVE : : "r"(arg) : SCRATCH_CLOBBERS)
+    /* FORCED: scratch_call_asm. The four NPC calls keep the argument in s0 or s2 across the stack
+       switch and move it into a0 before jal, leaving a nop in the delay slot (0x8014707C, 0x8014747C,
+       0x80147510, 0x801475DC). Plain C schedules the moves into the delay slots and changes the
+       frame from 64 to 56 bytes. The no-argument flame update at 0x801470B8 matches as a C call. */
 #define msg ((struct SfBoMsg *)message)
     struct SfBoMatrix mat;
     struct SfBoRt *boss;
@@ -457,10 +447,12 @@ void BOSSObjDispatch(void *message)
     case 10:
         boss = sf_boss_rt_8014A3FC;
         if (!(boss->flags23 & 2)) {
-            SCRATCH_CALL1(sf_boss_NPCDoAction, boss);
+            SF_SPAD_CALL1(sf_boss_NPCDoAction, boss);
         }
         boss->npc->flags &= ~0x10000;
-        SCRATCH_CALL0(sf_boss_func_80147A8C);
+        SF_SPAD_STACK_ENTER();
+        sf_boss_func_80147A8C();
+        SF_SPAD_STACK_LEAVE();
         if (sf_boss_Park2BossAttackTimer() & 0xFF) {
             sf_boss_func_8014844C(sf_boss_rt_8014A3FC->npc->unk10);
             if (sf_boss_xa_8014A400 == 2) {
@@ -523,10 +515,10 @@ void BOSSObjDispatch(void *message)
         break;
     case 13:
     case 32:
-        SCRATCH_CALL1(sf_boss_NPCDoDamage, sf_boss_rt_8014A3FC);
+        SF_SPAD_CALL1(sf_boss_NPCDoDamage, sf_boss_rt_8014A3FC);
         break;
     case 6:
-        SCRATCH_CALL1(sf_boss_NPCActivate, (uint16)sf_boss_rt_8014A3FC->linkedId);
+        SF_SPAD_CALL1(sf_boss_NPCActivate, (uint16)sf_boss_rt_8014A3FC->linkedId);
         if (sf_boss_linked_8014A3E4 == 0) {
             id = msg->to;
             for (i = id - 1; i >= 0; i--) {
@@ -543,7 +535,7 @@ void BOSSObjDispatch(void *message)
         }
         break;
     case 5:
-        SCRATCH_CALL1(sf_boss_NPCDeactivate, (uint16)sf_boss_rt_8014A3FC->linkedId);
+        SF_SPAD_CALL1(sf_boss_NPCDeactivate, (uint16)sf_boss_rt_8014A3FC->linkedId);
         break;
     case 41:
     case 42:
@@ -553,11 +545,6 @@ void BOSSObjDispatch(void *message)
         sf_boss_hits_8014A3F8 = sf_boss_hitsnow_80116938;
     }
 #undef msg
-#undef SCRATCH_CALL0
-#undef SCRATCH_CALL1
-#undef SCRATCH_ENTER
-#undef SCRATCH_LEAVE
-#undef SCRATCH_CLOBBERS
 }
 
 /* PARK2 0x80147A8C; authored name (guess: the prototype counterpart is the static func_801422DC of MrSapps/UnfilteredSyphon park2.c, orientation only, so SIPHON.MAP has no name for it; the mFlame* data names are SIPHON.MAP names at the corresponding addresses; retail decides). Flamethrower jet update, called through the scratchpad stack by BOSSObjDispatch every tick: moves the 72 jet segments (gravity, retire on reaching the aim height via Park2RetireFireSegment, reflect once off the hit surface), rebuilds each segment quad from the screen positions of this and the next segment, sets the player on fire within 48 units, flickers the 9 fire lights and checks the 9 burning pools. Retail adds the burn XA line, the per-quad random colour (plain when the display flag 0x10 is set) and 9 instead of 6 fire slots. */
