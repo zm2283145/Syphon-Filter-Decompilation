@@ -280,7 +280,11 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False, with_stora
     if with_data:
         from italian_data import ALIASES, OBJECTS, WORDS, data_units
         selected_data = set(OBJECTS) | set(WORDS) | set(ALIASES) | set(tables)
-        units.extend(data_units(folder, version, image, bindings, providers, ledger['global_symbols'], tables))
+        data = list(data_units(folder, version, image, bindings, providers, ledger['global_symbols'], tables))
+        weapons, = (unit for unit in data if unit.name == 'gWeaponInfo')
+        selected_data.update(weapons.bindings)
+        expected_imports[weapons.name] = {(label, 2, 0) for label in weapons.bindings}
+        units.extend(data)
     if with_storage:
         from italian_storage import add_fields
         bounds = add_fields(units, providers, folder, image, version, ledger)

@@ -381,3 +381,53 @@ def test_paired_data_requires_only_the_two_proven_views(fault):
         store = ('read', 'setter', 8, 7)
     with pytest.raises(ValueError):
         paired_words({'slot': (load, store)}, source, us, region)
+
+
+@pytest.mark.parametrize('fault', ['different_scalar', 'tail', 'unaligned', 'collision', 'repeat', 'wrong_source'])
+def test_weapon_table_accepts_only_bound_pointer_changes(fault):
+    from italian_weapons import map_slots
+    before, after = bytearray(912), bytearray(912)
+    symbols = {f'label{i}': hex(0x80010000 + i * 8) for i in range(23)}
+    for i in range(26):
+        struct.pack_into('<I', before, i * 32, 0x80010000 + i % 23 * 8)
+        struct.pack_into('<I', after, i * 32, 0x80020000 + i % 23 * 8)
+    bindings, refs = map_slots(before, after, symbols)
+    assert len(bindings) == 23 and len(refs) == 26
+    assert refs[0] == refs[23 * 32]
+    if fault == 'different_scalar':
+        after[4] = 1
+    elif fault == 'tail':
+        after[-1] = 2
+    elif fault == 'unaligned':
+        after[4 * 32] |= 1
+    elif fault == 'collision':
+        after[4 * 32:4 * 32 + 4] = after[:4]
+    elif fault == 'repeat':
+        after[23 * 32:23 * 32 + 4] = after[32:36]
+    else:
+        before[0] |= 4
+    with pytest.raises(ValueError):
+        map_slots(before, after, symbols)
+
+
+@pytest.mark.parametrize('fault', ['other_symbol', 'local', 'addend', 'duplicate', 'other_kind'])
+def test_weapon_slots_require_named_undefined_word_relocations(monkeypatch, fault):
+    import italian_weapons as weapons
+    symbol = dict(name='target', section=0, value=0)
+    data = bytearray(32)
+    rel = dict(name='.rel.data', data=struct.pack('<II', 0, 2))
+    obj = dict(symbols=[symbol], sections=[dict(name='.data', data=data), rel])
+    monkeypatch.setattr(weapons, 'read_elf', lambda path: obj)
+    weapons.confirm_slots(None, {0: 'target'})
+    if fault == 'other_symbol':
+        symbol['name'] = 'other'
+    elif fault == 'local':
+        symbol['section'] = 1
+    elif fault == 'addend':
+        data[0] = 1
+    elif fault == 'duplicate':
+        rel['data'] *= 2
+    else:
+        rel['data'] = struct.pack('<II', 0, 4)
+    with pytest.raises(ValueError):
+        weapons.confirm_slots(None, {0: 'target'})

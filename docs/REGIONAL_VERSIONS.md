@@ -1621,7 +1621,7 @@ and 56,564 code bytes**. That comprises 270 C functions (53,376 bytes),
 (2,256 bytes). The SDK inputs remain outside the repository. Neither
 run changes the regional ledger or awards additional C credit.
 
-Add `--with-data` to either command to compile 83 initialized labels
+Add `--with-data` to either command to compile 108 initialized labels
 with the Italian build switch. The first seven labels cover the HMD
 bounds, two adjacent identity matrix labels, the game object pointer
 and both list state words. Named caller relocations, including nine
@@ -1644,8 +1644,17 @@ must agree. Only the reviewed pair may overlap. These words include
 the pending CAS list and sniper mode. A shared word contributes its
 four bytes once.
 
-With just `--with-data`, the `joint-data/` build links 334 functions,
-50,032 code bytes and 388 initialized bytes. Using both options also
+The 912-byte weapon block holds 26 records and three trailing arrays.
+Named operands in `WeaponGetTip`, `WeaponReplace` and `PlayerReinit`
+identify the table and its fields. Each record starts with a pointer.
+The compiler must emit exactly 26 named, zero-addend word relocations
+to 23 distinct labels. The link also verifies the complete C definitions
+of those labels. Every non-pointer byte must agree across releases.
+The 24-byte null sequence is identified independently by the fallback
+operand and record stride in `CASGetAnimSequence`.
+
+With just `--with-data`, the `joint-data/` build links 338 functions,
+50,940 code bytes and 1,588 initialized bytes. Using both options also
 verifies the 4,096-entry `rcossin_tbl` against the unrelocated LIBGTE
 CSTBL section, the two original executables and the compiled C table.
 Two calls from `EGSDisplayHAnimate` identify the rotation provider.
@@ -1676,10 +1685,10 @@ the named C array `ratan_tbl` for the 1,025 signed halfwords. All
 Only the 2,050 bytes of array elements enter the joint ELF. The
 report records 14 excluded alignment bytes.
 
-The `joint-sdk-data/` build links **469 functions, 84,412 code bytes
-and 19,642 initialized bytes**. It contains 431 C functions (79,576
+The `joint-sdk-data/` build links **473 functions, 85,320 code bytes
+and 20,842 initialized bytes**. It contains 435 C functions (80,484
 bytes), twelve assembly functions (1,892 bytes), 26 SDK routines
-(2,944 bytes) and 94 data labels. These measurements belong to the
+(2,944 bytes) and 119 data labels. These measurements belong to the
 partial ELF only. Regional data credit remains zero.
 
 ### Startup-cleared storage
@@ -1701,11 +1710,11 @@ zero initialized-data credit.
 | --- | ---: | ---: | ---: |
 | None | 365 | 53,328 | 0 |
 | `--sdk-dir` | 427 | 67,492 | 0 |
-| `--with-data` | 507 | 73,468 | 388 |
-| `--sdk-dir` and `--with-data` | 669 | 118,416 | 19,642 |
+| `--with-data` | 514 | 77,136 | 1,588 |
+| `--sdk-dir` and `--with-data` | 682 | 126,356 | 20,842 |
 
-The largest build includes 631 C functions, 12 assembly functions,
-26 SDK routines and 94 initialized data labels. The storage option
+The largest build includes 644 C functions, 12 assembly functions,
+26 SDK routines and 119 initialized data labels. The storage option
 leaves the regional matching ledger and all earlier builds unchanged.
 
 ## Scope and reporting

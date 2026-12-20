@@ -10,10 +10,13 @@ from elf32 import read_elf
 from main_data import extract, load_main_data
 from native_link import Unit, assemble_data
 from port_regional import US_CONFIG, US_EXE
+from italian_weapons import weapon_labels, confirm_slots
 
 # US labels identify existing C definitions. Their numerical suffixes are
 # never address bindings in the Italian link.
 OBJECTS = {
+    'gWeaponInfo': ('gWeaponInfo', 0, 912),
+    'D_8010B67C': ('gNullSequence', 0, 24),
     'hmdMin': ('SfHmdDefaultBoxMin', 0, 16),
     'hmdMax': ('SfHmdDefaultBoxMax', 0, 16),
     'D_8010E1EC': ('gEGSIdentityMatrix', 0, 16),
@@ -26,6 +29,10 @@ OBJECTS = {
 # Each site is the low relocation. The nine matrix halfword reads reach
 # both label blocks, independently of the whole-matrix setter operands.
 READERS = {
+    'WeaponGetTip': [(96, 'gWeaponInfo', 0), (200, 'gWeaponInfo', 608)],
+    'WeaponReplace': [(80, 'gWeaponInfo', 0)],
+    'PlayerReinit': [(44, 'gWeaponInfo', 42), (68, 'gWeaponInfo', 426)],
+    'CASGetAnimSequence': [(20, 'gNullSequence', 0)],
     'EGSAnimHMDCreate': [(124, 'SfHmdDefaultBoxMin', 0), (168, 'SfHmdDefaultBoxMax', 0)],
     'EGSFrameSetIdentityMatrix': [(12, 'gEGSIdentityMatrix', 0)],
     'EGSFrameSetIdentityRotationMatrix': [(12, 'gEGSIdentityMatrix', 0)],
@@ -141,6 +148,13 @@ def confirm_readers(version, image, us, retail, bindings, providers, sources, ob
         if (unit.row['us_address'] != source['address'] or sha(body) != unit.row['target_sha256']
                 or sha(counterpart) != source['target_sha256']):
             raise ValueError('Incorrect original caller: ' + caller)
+        for raw in (body, counterpart):
+            if caller == 'WeaponGetTip' and (struct.unpack_from('<I', raw, 72)[0] != 0x2862001a
+                                             or struct.unpack_from('<I', raw, 88)[0] != 0x00031940):
+                raise ValueError('Unexpected weapon record count or stride')
+            if caller == 'CASGetAnimSequence' and struct.unpack_from('<5I', raw, 32) != (
+                    0x00041040, 0x00441021, 0x000210c0, 0x00e21021, 0x84430000):
+                raise ValueError('Unexpected CAS sequence stride')
         elf = read_elf(unit.path)
         text, = (s['data'] for s in elf['sections'] if s['name'] == '.text')
         relocs = defaultdict(list)
@@ -188,6 +202,12 @@ def data_units(folder, version, image, bindings, providers, globals_, tables):
             raise ValueError('Conflicting SDK table: ' + name)
         objects[name] = (name, 0, size)
         bindings = {**bindings, name: address}
+    labels, sites = weapon_labels(sources, retail, image, bindings['gWeaponInfo'], us_views, regional_views)
+    for name, address in labels.items():
+        if name in objects or name in bindings:
+            raise ValueError('Conflicting weapon label: ' + name)
+        objects[name] = (name, 0, sources[name]['size'])
+    bindings = {**bindings, **labels}
     directory = folder / 'data'
     directory.mkdir(exist_ok=True)
     units = []
@@ -209,7 +229,7 @@ def data_units(folder, version, image, bindings, providers, globals_, tables):
                                 '--run-assembler', '-o', asm.with_suffix('.o')],
                                cwd=ROOT, stdin=stream, check=True)
         units.extend(Unit('MAIN', row, asm, False, {}) for row in group)
-    # Split the complete set of compiler labels. Only the reviewed import-free
+    # Split the complete set of compiler labels. Only the reviewed
     # blocks below are offered to closure, never their neighboring definitions.
     assemble_data(units, directory)
     for unit in units:
@@ -217,6 +237,13 @@ def data_units(folder, version, image, bindings, providers, globals_, tables):
             continue
         symbol, offset, size = objects[unit.name]
         address = bindings[symbol] + offset
+        if unit.name == 'gWeaponInfo':
+            if unit.padding or size != unit.size or unit.row['section'] != '.data':
+                raise ValueError('Incorrect weapon table size')
+            confirm_slots(unit.path, sites)
+            row = dict(unit.row, address=hex(address), target_sha256=sha(extract(image, address, size)))
+            yield Unit('MAIN', row, unit.path, False, labels)
+            continue
         # The assembler rounds the SDK table section to 16 bytes. Only
         # the 1,025 actual C elements own storage in the joint link.
         pad = 14 if unit.name == 'ratan_tbl' else 0
