@@ -317,6 +317,24 @@ def test_alias_requires_resident_bytes_and_calls_require_code():
     assert joint.close(units, {0: {('record', 2, 0)}, 1: set()})[0] == [1]
 
 
+def test_span_lookup_rejects_gaps_and_handles_adjacent_displaced_targets():
+    units = {0: unit('caller', 0x4000, field=0), 1: unit('first', 0x1000, False),
+             2: unit('next', 0x1008, False), 3: unit('last', 0x1020, False)}
+    imports = {k: set() for k in units}
+    for address in (0xfff, 0x1000, 0x1007, 0x1008, 0x100f, 0x1010, 0x101f, 0x1020, 0x1027, 0x1028, 0x5000):
+        owner = next((k for k in (1, 2, 3) if units[k].start <= address < units[k].start + 8), None)
+        for base in (address, 0x1000, 0x1020):
+            units[0].bindings['field'] = base
+            imports[0] = {('field', 6, address - base)}
+            trace = {}
+            active, aliases, _ = joint.close(units, imports, trace)
+            assert (0 in active) == (owner is not None)
+            if owner is not None:
+                assert trace['edges'][0] == {aliases['field'][0], owner}
+            else:
+                assert not aliases
+
+
 def test_level_calls_need_explicit_init_entry_and_its_closed_dependencies():
     caller = unit('level', 0x1000, entry=None)
     caller.bank = 'MUSEUM'

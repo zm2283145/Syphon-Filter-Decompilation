@@ -13,6 +13,7 @@ level load and terrain setup. MOVIE-call.elf checks controller init and
 drawing with MOVIE resident. Each mission's briefing pointers are linked
 only with their own bank. None of these extra images gives credit.
 """
+from bisect import bisect_right
 from collections import defaultdict
 from dataclasses import dataclass, field, replace
 from pathlib import Path
@@ -3883,6 +3884,17 @@ def close(units, imports, trace=None):
     spans.sort()
     if any(a[1] > b[0] for a, b in zip(spans, spans[1:])):
         raise ValueError('Overlapping providers')
+    starts = [lo for lo, _, _ in spans]
+
+    def owner_at(address):
+        # Non-overlap leaves just the last span starting at or before the
+        # address as a candidate. Reject holes and the exclusive upper end.
+        if address is not None:
+            i = bisect_right(starts, address) - 1
+            if i >= 0 and address < spans[i][1]:
+                return spans[i][2]
+        return None
+
     edges, missing, aliases = defaultdict(set), {}, {}
 
     def reject(key, name, address=None, displacement=0):
@@ -3914,7 +3926,7 @@ def close(units, imports, trace=None):
                     reject(key, name, address, addend)
                     continue
             else:
-                owner = next((k for lo, hi, k in spans if address is not None and lo <= address < hi), None)
+                owner = owner_at(address)
                 if owner is None:
                     reject(key, name, address, addend)
                     continue
@@ -3933,7 +3945,7 @@ def close(units, imports, trace=None):
             if not provider.start <= value + addend < provider.start + provider.size:
                 # An array's reviewed labels can split its storage. Require actual
                 # data at both ends of a displaced reference in the same bank.
-                target = next((k for lo, hi, k in spans if lo <= value + addend < hi), None)
+                target = owner_at(value + addend)
                 if (provider.code or target is None or units[target].code or
                         units[target].bank != provider.bank):
                     reject(key, name, value + addend)
