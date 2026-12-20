@@ -9,7 +9,8 @@ SDK providers are code, not C recovery. Storage is never Data.
 INIT-call.elf checks uncredited MAIN calls against the closed INIT set;
 INIT-stream.elf checks TCACHE placement and terrain, while PARK-call.elf
 checks the footstep callbacks. SUBWAY-init.elf verifies the Georgia Street
-level load and terrain setup. Each mission's briefing pointers are linked
+level load and terrain setup. MOVIE-call.elf checks controller init and
+drawing with MOVIE resident. Each mission's briefing pointers are linked
 only with their own bank. None of these extra images gives credit.
 """
 from collections import defaultdict
@@ -3537,7 +3538,7 @@ def select_providers(units, imports, trace=None):
     return keys, aliases, missing
 
 
-def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), packet_end=None):
+def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), packet_end=None, cache_bounds=None):
     keys, aliases, missing = select_providers(units, imports, trace)
     if borrowed:
         # An excluded caller must not leave unused copies of INIT in the image.
@@ -3558,6 +3559,14 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
         if (bank != 'INIT-call' or not bounds or packet_end != last
                 or units[first].start != 0x8014c0a8 or units[last].start + units[last].size != 0x801550e0):
             raise ValueError('Invalid INIT packet boundary')
+    if cache_bounds is not None:
+        cache, level = cache_bounds
+        if (bank != 'SUBWAY-init' or cache not in keys or level not in keys
+                or (units[cache].bank, units[cache].name) != ('TCACHE', 'tcacheOverlayId')
+                or (units[level].bank, units[level].name) != ('SUBWAY', 'subwayOverlayId')
+                or any(units[k].storage or units[k].code for k in cache_bounds)):
+            raise ValueError('Invalid texture cache boundaries')
+        lines.append(f'_tcache_size = ADDR(.u{level}) - ADDR(.u{cache});')
     assignments = defaultdict(list)
     for name, (key, address) in aliases.items():
         assignments[key].append(f'{name} = . + {address - units[key].start};')
@@ -3588,6 +3597,10 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
         label = labels['SfData_801550E0']
         if label['section'] != sections[f'.u{last}'][0] or label['value'] != units[last].start + units[last].size:
             raise ValueError('Invalid linked packet boundary')
+    if cache_bounds is not None:
+        size = labels['_tcache_size']
+        if size['section'] != 0xfff1 or size['value'] != units[level].start - units[cache].start:
+            raise ValueError('Invalid linked texture cache size')
     for name, (owner, value) in aliases.items():
         if labels[name]['section'] != sections[f'.u{owner}'][0] or labels[name]['value'] != value:
             raise ValueError('Alias not backed by its provider: ' + name)
@@ -3768,6 +3781,19 @@ def movie_calls(folder, units, keys, imports, targets, gp):
     return dict(image='MOVIE-call.elf', calls=calls, functions=list(extra))
 
 
+def enter_calls(folder, source, entries, first, providers, selected, imports, targets):
+    if source.bank != 'INIT' or source.name != 'ENTEROverlay' or not source.code:
+        raise ValueError('Expected INIT entry code')
+    calls = []
+    for key, (site, callee, delay) in enumerate(entries, first):
+        symbol = 'sf_enter_' + callee
+        provider = selected[providers[callee]]
+        code = overlay_call_bytes(source, site, symbol, delay, provider)
+        call_probe(folder, key, '__sf_enter_' + callee, source, site, symbol, code, provider, selected, imports, targets)
+        calls.append(dict(address=hex(source.start + site), callee=callee))
+    return calls
+
+
 def display_inputs(folder, units, first, selected, imports, targets, display):
     """Verify both allocator paths while ENTEROverlay is resident."""
     (head, last), = (u.init_bounds for u in selected.values() if u.init_bounds)
@@ -3783,13 +3809,7 @@ def display_inputs(folder, units, first, selected, imports, targets, display):
     imports[camera] = packet_refs(units[camera], imports[camera])
     selected[camera] = replace(units[camera], peers=units[camera].peers | {head, last})
     selected[alloc] = units[alloc]
-    calls = []
-    for key, (site, callee, delay) in enumerate(INIT_DISPLAY_CALLS, first):
-        symbol = 'sf_enter_' + callee
-        provider = selected[providers[callee]]
-        code = overlay_call_bytes(source, site, symbol, delay, provider)
-        call_probe(folder, key, '__sf_enter_' + callee, source, site, symbol, code, provider, selected, imports, targets)
-        calls.append(dict(address=hex(source.start + site), callee=callee))
+    calls = enter_calls(folder, source, INIT_DISPLAY_CALLS, first, providers, selected, imports, targets)
     display.update(image='INIT-call.elf', caller=source.name, calls=calls, boundary=selected[last].name,
                    packet_start=hex(selected[last].start + selected[last].size), bytes_per_buffer=400 * 64)
     return last
@@ -3943,6 +3963,60 @@ def subway_loader_imports(loader, imports, cache, level, boundary, targets):
     return result
 
 
+def stream_capacity_imports(caller, refs, cache, level, targets):
+    """Model the capacity argument as the distance between two bank headers."""
+    size = '_tcache_size'
+    start, end = 'SfOverlayLoadBase', 'SfStateOverlayBase_80146630'
+    spec = dict(name=size, start=start, end=end)
+    pair = {(size, 5, 0), (size, 6, 0)}
+    elf = read_elf(caller.path)
+    text, = (s['data'] for s in elf['sections'] if s['name'] == '.text')
+    rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
+    entries = [(off, info & 255, elf['symbols'][info >> 8]['name']) for off, info in struct.iter_unpack('<II', rel)
+               if 0x64 <= off < 0x88 or elf['symbols'][info >> 8]['name'] == size]
+    if (caller.row.get('linker_sizes') != [spec] or caller.bindings.get(size) is not None
+            or caller.bindings.get(start) != cache.start or caller.bindings.get(end) != level.start
+            or level.start - cache.start != 0x9000 or {r for r in refs if r[0] == size} != pair
+            or entries != [(0x64, 5, start), (0x68, 6, start), (0x6c, 5, size), (0x70, 6, size),
+                           (0x80, 4, 'StreamOverlay')]
+            or struct.unpack_from('<4I', text, 0x64) != (0x3c050000, 0x24a50000, 0x3c060000, 0x24c60000)):
+        raise ValueError('Unexpected streaming capacity')
+    check_storage_words(targets, 'MAIN', caller.name, 0x64, 0x3c058014, 0x24a5d630, 0x3c060001, 0x24c69000,
+                        0x92020000, 0x3c07ff00, 0xafb20010, 0x0c020983, 0x00473825)
+    return refs - pair
+
+
+# These links require both INIT's cancellation callback and the texture
+# cache at the SUBWAY boundary. Keep these extra callers contextual.
+SUBWAY_TERRAIN = {
+    'ObjectReplaceSector': ('TerrainReplaceSector',),
+    'TerrainReplaceSector': ('ActivateSector', 'DeactivateSector'),
+    'ActivateSector': ('AllocateFromTerrainCache', 'SectorActivated', 'TerrainStreamCallback'),
+    'FixupTerrain': ('SectorActivated', 'DeactivateCurrentTerrain'),
+    'DeactivateCurrentTerrain': ('DeactivateSector',),
+    'AllocateFromTerrainCache': ('FindBadCacheEntries',),
+    'FindBadCacheEntries': ('DeactivateSector',),
+    'DeactivateSector': ('FlushStreamRequests',),
+    'FlushStreamRequests': ('InitSetReadyFlag',),
+    'SectorActivated': ('StreamVramPage',),
+    'StreamVramPage': ('SysLoadTextureCacheOverlay',),
+    'SysStreamTextureCacheOverlay': ('StreamOverlay', 'tcacheOverlayId', 'subwayOverlayId'),
+}
+
+
+SUBWAY_ENTRY_CALLS = (
+    (0x12c, 'LevelLoadData',      0),
+    (0x158, 'InitStreamRequests', 0),
+    (0x260, 'InitStreaming',      0),
+    (0x604, 'SetupTerrain',       0x02002821),
+    (0x634, 'FixupTerrain',       0),
+)
+
+
+def subway_probe_start(units):
+    return len(units) + len(INIT_CALLS) + len(INIT_DISPLAY_CALLS) + sum(len(s) for _, _, s in DISPATCH_CLASSES)
+
+
 def subway_load(folder, units, keys, imports, targets, gp, init, cache):
     """Link Georgia Street's level and terrain setup with INIT and the texture cache."""
     selected = {k: units[k] for k in [*keys, *init]}
@@ -3951,10 +4025,10 @@ def subway_load(folder, units, keys, imports, targets, gp, init, cache):
     level, = (k for k in keys if units[k].bank == 'SUBWAY' and units[k].name == 'subwayOverlayId')
     boundary, = (k for k in init if units[k].name == 'D_INIT_8014C0A8')
     extras = {}
-    for bank, names in [('INIT', ('LevelLoadData', 'SetupTerrain')),
+    for bank, names in [('INIT', ('LevelLoadData', 'SetupTerrain', 'InitStreaming')),
                         ('MAIN', ('SysLoadOverlay', 'EGSMemInit', 'SysLoadTextureCacheOverlay',
-                                  'StreamVramPage', 'SectorActivated', 'TerrainStreamCallback',
-                                  'ObjectAimModeEnter', 'ObjectAimModeExit'))]:
+                                  'TerrainStreamCallback', 'InitStreamRequests',
+                                  'ObjectAimModeEnter', 'ObjectAimModeExit', *SUBWAY_TERRAIN))]:
         for name in names:
             key, = (k for k in imports if units[k].bank == bank and units[k].code and units[k].name == name)
             selected[key] = units[key]
@@ -3964,16 +4038,30 @@ def subway_load(folder, units, keys, imports, targets, gp, init, cache):
     local[loader] = subway_loader_imports(units[loader], imports[loader], units[header], units[level],
                                           units[boundary], targets)
     selected[loader] = replace(units[loader], peers=units[loader].peers | {level})
+    stream = extras['SysStreamTextureCacheOverlay']
+    local[stream] = stream_capacity_imports(units[stream], imports[stream], units[header], units[level], targets)
+    selected[stream] = replace(units[stream], peers=units[stream].peers | {header, level})
     check_storage_words(targets, 'INIT', 'LevelLoadData', 0x90, 0x02002021, 0x3c058014,
                         0x24a56630, 0x0c005680, 0x24060001)
+    source, = (u for u in units if u.bank == 'INIT' and u.name == 'ENTEROverlay')
+    expected = targets.copy()
+    calls = enter_calls(folder, source, SUBWAY_ENTRY_CALLS, subway_probe_start(units),
+                        extras, selected, local, expected)
     trace = {}
-    linked, missing = link(folder, 'SUBWAY-init', selected, local, targets, gp, trace=trace)
+    linked, missing = link(folder, 'SUBWAY-init', selected, local, expected, gp, trace=trace,
+                           cache_bounds=(header, level))
     edges = trace['edges']
     if (missing or set(linked) != selected.keys() or not {level, header, boundary} <= edges[loader]
             or not {loader, level} <= edges[extras['LevelLoadData']]
+            or extras['InitStreamRequests'] not in edges[extras['InitStreaming']]
+            or header not in edges[extras['InitStreamRequests']]
             or not {extras['TerrainStreamCallback'], extras['SysLoadTextureCacheOverlay']} <= edges[extras['SetupTerrain']]):
         raise ValueError('Incomplete SUBWAY level proof: ' + str(missing))
+    for name, deps in SUBWAY_TERRAIN.items():
+        if not set(deps) <= {units[k].name for k in edges[extras[name]]}:
+            raise ValueError('Incomplete terrain path: ' + name)
     return dict(image='SUBWAY-init.elf', functions=list(extras), cache=units[header].name,
+                cache_size=units[level].start - units[header].start, caller=source.name, calls=calls,
                 level=units[level].name, boundary=units[boundary].name)
 
 
@@ -4000,7 +4088,7 @@ def briefing_links(folder, units, imports, targets, gp, report):
         by_bank[bank].append((number, alias, addr))
 
     # The other uncredited probes use object IDs immediately after the inventory.
-    first = len(units) + len(INIT_CALLS) + len(INIT_DISPLAY_CALLS) + sum(len(s) for _, _, s in DISPATCH_CLASSES)
+    first = subway_probe_start(units) + len(SUBWAY_ENTRY_CALLS)
     rows = []
     for bank, entries in by_bank.items():
         available = {p['name']: int(p['object'].split('.')[0]) for p in report[bank]['providers']
@@ -4301,7 +4389,7 @@ def queued_cas_inputs(init, selected, needed, edges, targets, entries=QUEUED_CAS
 def queue_links(folder, units, imports, targets, gp, report):
     """Keep call-path evidence separate from all ordinary provider and byte counts."""
     post, = (u for u in units if u.bank == 'MAIN' and u.name == 'sub_80015364')
-    first = len(units) + len(INIT_CALLS) + len(INIT_DISPLAY_CALLS) + sum(len(s) for _, _, s in DISPATCH_CLASSES) + 21
+    first = subway_probe_start(units) + len(SUBWAY_ENTRY_CALLS) + 21
     local, expected = imports.copy(), targets.copy()
     parts = queue_parts(folder, post, first, local, expected)
     candidates, direct = defaultdict(dict), {}

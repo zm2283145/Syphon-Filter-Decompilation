@@ -2715,3 +2715,49 @@ def test_buffered_load_requires_real_boundary_objects_and_original_displacement(
     native_sdk.assemble_text(tmp_path, 0, loader, code, relocs)
     with pytest.raises(ValueError, match='copy bounds'):
         joint.subway_loader_imports(*args)
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_tcache_capacity_keeps_compiler_pair_and_both_named_boundaries(tmp_path):
+    cache = unit('tcacheOverlayId', 0x8013d630, False)
+    cache.bank = 'TCACHE'
+    level = unit('subwayOverlayId', 0x80146630, False)
+    level.bank = 'SUBWAY'
+    start, end = 'SfOverlayLoadBase', 'SfStateOverlayBase_80146630'
+    caller = unit('SysStreamTextureCacheOverlay', 0x80015bec, **{start: cache.start, end: level.start})
+    caller.row['linker_sizes'] = [dict(name='_tcache_size', start=start, end=end)]
+    code = bytearray(0x88)
+    struct.pack_into('<4I', code, 0x64, 0x3c050000, 0x24a50000, 0x3c060000, 0x24c60000)
+    struct.pack_into('<I', code, 0x80, 0x0c000000)
+    target = bytes(0x64) + struct.pack('<9I', 0x3c058014, 0x24a5d630, 0x3c060001, 0x24c69000,
+                                       0x92020000, 0x3c07ff00, 0xafb20010, 0x0c020983, 0x00473825)
+    relocs, refs = [], set()
+    for site, symbol in ((0x64, start), (0x6c, '_tcache_size')):
+        relocs.extend([f'.reloc {caller.name}+{site},R_MIPS_HI16,{symbol}',
+                       f'.reloc {caller.name}+{site + 4},R_MIPS_LO16,{symbol}'])
+        refs.update([(symbol, 5, 0), (symbol, 6, 0)])
+    relocs.append(f'.reloc {caller.name}+128,R_MIPS_26,StreamOverlay')
+    refs.add(('StreamOverlay', 4, 0))
+    native_sdk.assemble_text(tmp_path, 0, caller, code, relocs)
+    args = caller, refs, cache, level, {('MAIN', caller.name): target}
+    assert joint.stream_capacity_imports(*args) == {r for r in refs if r[0] != '_tcache_size'}
+    assert len(refs) == 5
+    caller.bindings['_tcache_size'] = 0x9000
+    with pytest.raises(ValueError, match='streaming capacity'):
+        joint.stream_capacity_imports(*args)
+    del caller.bindings['_tcache_size']
+    level.row['address'] += 4
+    with pytest.raises(ValueError, match='streaming capacity'):
+        joint.stream_capacity_imports(*args)
+    level.row['address'] -= 4
+    code[0x70] ^= 4
+    native_sdk.assemble_text(tmp_path, 0, caller, code, relocs)
+    with pytest.raises(ValueError, match='streaming capacity'):
+        joint.stream_capacity_imports(*args)
+
+
+def test_init_entry_calls_cannot_reuse_another_overlay():
+    entry = unit('ENTEROverlay', 0x8014d7ac)
+    entry.bank = 'SUBWAY'
+    with pytest.raises(ValueError, match='INIT entry code'):
+        joint.enter_calls(None, entry, (), 0, {}, {}, {}, {})

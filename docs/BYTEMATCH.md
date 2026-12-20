@@ -1074,7 +1074,7 @@ minus-four displacement requires no word before the slot array.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit. The MAIN data count excludes 137,143
+give no initialized data credit. The MAIN data count excludes 138,227
 bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the
@@ -1203,6 +1203,17 @@ input retains the original paired relocations. The level read passes
 The terrain path at `0x80128DF8` requires 23 bytes for an eight-character
 level name. Both buffers are excluded from initialized data. The report
 lists the context-specific functions under `uncredited_level_load`.
+
+That image checks 22 complete functions and five calls by `ENTEROverlay`
+to load the level, initialize stream requests, start streaming, set up
+terrain and fix up sectors. Each call retains its JAL and delay slot.
+The checks follow `ObjectReplaceSector` through terrain replacement,
+sector activation, cache allocation, eviction and cancellation. They
+also cover the active-sector callback and VRAM page loader. For
+`SysStreamTextureCacheOverlay`, the linker computes `_tcache_size`
+by subtracting the linked TCACHE header address from the SUBWAY header
+address. Both relocations for the 36,864-byte capacity stay in place.
+The five calls leave the rest of `ENTEROverlay` unverified.
 
 The `<bank>-queue.elf` images test callers of `SysPostMessage` at
 `0x80015364` that set priorities one through four. Each direct call
