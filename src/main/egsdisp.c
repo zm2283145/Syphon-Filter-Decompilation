@@ -3730,6 +3730,9 @@ void EGSDisplaySetAlternateViewpoint(uint8_t *matrix)
     m->m[0][0] = -m->m[0][0];
     m->m[1][0] = -m->m[1][0];
     m->m[2][0] = -m->m[2][0];
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+    SfData_8013C5D8.flg = 0; /* PAL clears the flag again before each copy */
+#endif
     SfData_8013C5D8.coord = *m;
     GsSetView2(SfData_801311F0);
     EGSDisplaySetupGTE(&gEGSIdentityMatrix);
@@ -3740,6 +3743,9 @@ void EGSDisplaySetAlternateViewpoint(uint8_t *matrix)
     m->m[0][0] = -m->m[0][0];
     m->m[1][0] = -m->m[1][0];
     m->m[2][0] = -m->m[2][0];
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+    SfData_8013C5D8.flg = 0; /* PAL clears the flag again before each copy */
+#endif
     SfData_8013C5D8.coord = *m;
     GsSetView2(SfData_801311F0);
     SfData_8012FD48 = GsWSMATRIX;
