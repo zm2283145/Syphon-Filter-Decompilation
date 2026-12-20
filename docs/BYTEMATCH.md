@@ -1223,7 +1223,8 @@ visibility table at `0x80011BA8`. The joint inputs split at that
 boundary, preserving all seven original callback relocations.
 
 `InterfaceSetup` copies a 44-byte backdrop, builds four 24-byte radar
-lines and four 36-byte meter boxes. Its three calls to
+lines and four 36-byte meter boxes. Separate loops build two radar
+frames and two blips as 36-byte polygons. Its three calls to
 `TextSpriteInitialize` pass six weapon sprites, eight countdown sprites
 and 19 radar sprites. The initializer stores words at offsets zero
 and 40 and advances both pointers by 44. These buffers are part of
