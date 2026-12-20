@@ -621,3 +621,44 @@ def test_joystick_row_transfer_keeps_the_gap_and_respects_both_startup_ranges():
         transfer(proof, left, right, us, (0x8000, 0x8bff))
     with pytest.raises(ValueError):
         transfer(proof, left, {'mJoyBtnInfo': 0x7fff}, us, pal)
+
+
+def test_pal_array_proofs_require_both_ledgers_and_exclude_unreviewed_groups(monkeypatch):
+    import pal_storage as storage
+
+    symbol = 'losHitArray'
+    hit = (0x8012c170, 1600, ('MAIN', 'GTELOSFinish', 0x1fc, symbol))
+    sector = (0x8012fc08, 160, ('MAIN', 'EGSDisplayLOSSectorPolys', 0x2dc, 'losSectorHitArray'))
+    us = [dict(name=symbol, address='0x8012c170', size=1600)]
+    pal = dict(global_symbols=[dict(name=symbol, address='0x8012ce38', size=1600)])
+
+    def proofs(rows):
+        monkeypatch.setattr(storage, 'ARRAY_PROOFS', {lambda targets: rows: {symbol}})
+        return list(storage.array_proofs({}, us, pal))
+
+    assert proofs([sector, hit]) == [hit]
+    with pytest.raises(ValueError, match='Missing PAL array proof'):
+        proofs([sector])
+    for invalid in ((hit[0] + 4, *hit[1:]), (hit[0], 1520, hit[2]), sector[:2] + (hit[2],)):
+        with pytest.raises(ValueError, match='Different PAL array extent'):
+            proofs([invalid])
+    with pytest.raises(ValueError, match='Different PAL array extent'):
+        proofs([hit, hit])
+    pal['global_symbols'][0]['size'] = 1520
+    with pytest.raises(ValueError, match='Different PAL array extent'):
+        proofs([hit])
+
+
+def test_pal_array_readers_must_retain_named_relocation_pairs():
+    from pal_storage import checked_sites
+
+    def reader(second):
+        data = struct.pack('<IIII', 4, 0x105, 0xc, second)
+        symbols = [{}, {'name': 'gHAnimationArray'}, {'name': 'gCallbackArray'}]
+        return checked_sites('EGSHAnimationInit', {'sections': [{'name': '.rel.text', 'data': data}],
+                                                  'symbols': symbols})
+
+    assert reader(0x106)[0xc] == ('gHAnimationArray', 6)
+    for wrong in (0x206, 0x107):
+        with pytest.raises(ValueError, match='Unconfirmed storage reference'):
+            reader(wrong)

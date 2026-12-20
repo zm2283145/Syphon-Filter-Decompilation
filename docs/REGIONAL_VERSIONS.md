@@ -1788,9 +1788,21 @@ The ten distinct ranges contain six previously observed words.
 The snap-to-wall camera routine also loads one word through `gCamera`
 after a GP-relative pointer load and its delay slot. The startup clear
 must cover the 3,400 bytes passed to `memset` by `CameraInit`. Only the
-four bytes of the observed word enter the storage set. The Italian
-link checks 812 NOBITS contributions totaling 34,100 bytes without
-initialized data and 819 totaling 38,752 bytes with initialized data.
+four bytes of the observed word enter the storage set.
+
+The [storage checks](../regional/joint/pal_storage.py) also establish
+ten arrays shared across PAL. The same compiler objects must link at
+both US and PAL addresses, with named relocations for the list pool,
+damage packets, stream requests, file and callback slots, both animation
+arrays, line-of-sight hits, damage polygons and camera scrim polygons.
+Both inventories must agree with each count and stride. Only the
+20 hit records qualify from the paired line-of-sight checks. The
+sector polygon writer remains outside the PAL C ledger.
+
+These arrays add 20,407 previously uncovered bytes and allow another
+24 C functions totaling 4,632 bytes to link in each full PAL build.
+The Italian link checks 816 NOBITS contributions totaling 54,507 bytes
+without initialized data and 823 totaling 59,159 bytes with it.
 These occupy memory only and receive zero initialized-data credit.
 
 The [matrix setup checks](../regional/joint/pal_gte.py) also use
@@ -1803,10 +1815,10 @@ The link requires all eight words of each referenced matrix.
 
 | Additional options with `--with-storage` | Linked functions | Code bytes | Initialized bytes |
 | --- | ---: | ---: | ---: |
-| None | 383 | 58,984 | 0 |
-| `--sdk-dir` | 453 | 74,516 | 0 |
-| `--with-data` | 566 | 92,300 | 2,956 |
-| `--sdk-dir` and `--with-data` | 826 | 184,004 | 22,370 |
+| None | 393 | 60,084 | 0 |
+| `--sdk-dir` | 463 | 75,616 | 0 |
+| `--with-data` | 588 | 96,168 | 2,956 |
+| `--sdk-dir` and `--with-data` | 850 | 188,636 | 22,370 |
 
 Combining `--with-storage` and `--with-data` links the complete 12-byte
 camera initializer. The compiler builds the published US label and
@@ -1846,7 +1858,7 @@ referenced constants and the particle filename. The fuse and snow
 routines share one vector, so their overlapping pools use three C
 labels in total. Only linked data providers own these bytes.
 
-The largest build includes 778 C functions, 16 assembly functions,
+The largest build includes 802 C functions, 16 assembly functions,
 32 SDK routines and 196 initialized data labels. The storage option
 leaves the regional matching ledger unchanged.
 
@@ -1876,11 +1888,11 @@ a required provider after a failed comparison.
 
 | PAL build | Linked functions | Code bytes | Initialized bytes | Startup-cleared bytes |
 | --- | ---: | ---: | ---: | ---: |
-| English | 730 | 160,616 | 22,170 | 15,895 |
-| French | 726 | 159,360 | 22,162 | 15,883 |
-| German | 726 | 159,360 | 22,162 | 15,883 |
-| Italian | 826 | 184,004 | 22,370 | 38,752 |
-| Spanish | 726 | 159,360 | 22,162 | 15,883 |
+| English | 754 | 165,248 | 22,170 | 36,302 |
+| French | 750 | 163,992 | 22,162 | 36,290 |
+| German | 750 | 163,992 | 22,162 | 36,290 |
+| Italian | 850 | 188,636 | 22,370 | 59,159 |
+| Spanish | 750 | 163,992 | 22,162 | 36,290 |
 
 These partial ELF totals use all three options. Identical counts can
 cover different addresses and code fingerprints. Each version must

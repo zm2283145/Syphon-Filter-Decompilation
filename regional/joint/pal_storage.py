@@ -1,11 +1,13 @@
-"""Transfer reviewed US collision and joystick extents via dual links of the same C objects."""
+"""Transfer reviewed US storage extents via dual links of the same C objects."""
 import struct
 import subprocess
 
 from elf32 import function_bytes, read_elf
 from italian_checks import original
 from matching import linker_script
-from native_link import Unit, collision_box_storage, collision_parameters, fake_face_storage, joystick_rows
+from native_link import (Unit, collision_box_storage, collision_parameters, fake_face_storage,
+                         file_animation_storage, joystick_rows, list_storage, los_hit_storage,
+                         polygon_storage, stream_request_storage)
 from regional_lib import matching_config
 
 
@@ -21,6 +23,25 @@ SITES = {
     'iCobjHandleCollisionBox_RegisterBox': [('mCollisionBoxVertices', 0x3a0, 0x3a4),
                                            ('mCollisionBoxFaceFlags', 0x794, 0x798),
                                            ('mCollisionBoxFaces', 0x7cc, 0x7d0)],
+    'EGSListInit': [('SfData_80122A88', 0x68, 0x70), ('SfData_80122A88', 0x88, 0x8c)],
+    'iDamagePacketAlloc': [('SfDamagePacketList', 0x14, 0x18), ('SfDamagePacketList', 0x80, 0x88)],
+    'InitStreamRequests': [('SfStreamRequests', 0x28, 0x30), ('SfStreamRequests', 0x34, 0x3c)],
+    'StreamRequest': [('SfStreamRequests', 0x30, 0x34), ('SfStreamRequests', 0xb4, 0xbc)],
+    'FindFreeFile': [('gFileArray', 0x24, 0x2c), ('gFileArray', 0x44, 0x48)],
+    'FindFreeCallback': [('gCallbackArray', 0x24, 0x2c), ('gCallbackArray', 0x44, 0x48)],
+    'EGSHAnimationInit': [('gHAnimationArray', 4, 0xc)],
+    'FindFreeHAnimation': [('gHAnimationArray', 4, 8), ('gHAnimationArray', 0x10, 0x18)],
+    'AnimateDeactivateAllSlots': [('SfAnimateSlots', 4, 0xc)],
+    'AnimateProcess': [('SfAnimateSlots', 0x18, 0x1c), ('SfAnimateSlots', 0x44, 0x4c)],
+    'GTELOSLoop': [('losHitArray', 0x3e4, 0x3e8)],
+    'GTELOSFinish': [('losHitArray', 0x98, 0x9c)],
+    'LOSSortHits': [('losHitArray', 0x40, 0x44)],
+    'InitDamagePolys': [('gDamagePolys', 4, 0xc)],
+    'EGSDisplayRegisterDamage': [('gDamagePolys', 0x5c, 0x60)],
+    'EGSDisplayRemoveDamage': [('gDamagePolys', 8, 0x10), ('gDamagePolys', 0x20, 0x28)],
+    'iScrimRemoveVRAMScroll': [('mPMI', 0x14, 0x18)],
+    'GameCameraUpdateScrim': [('mPMI', 0x180, 0x184)],
+    'EGSDisplayDeletePoly': [],  # Confirms that the scrim loop consumes each polygon record.
 }
 COPIES = ('JoystickCopyConfig0To1', 'JoystickCopyConfig0To3', 'JoystickCopyConfig0To7')
 SITES.update({name: [('mJoyBtnInfo', 4, 8)] for name in COPIES})
@@ -68,6 +89,39 @@ def transfer(proof, us_symbols, regional, us_range, bounds):
     return (start, size), (bank, name, off, symbol, delta)
 
 
+# The US checks group several independent arrays. Evaluate the whole US
+# check, but transfer only arrays with all their PAL readers verified above.
+# In particular losHitArray is distinct from losSectorHitArray. The latter
+# requires a sector polygon writer outside the PAL C ledger.
+ARRAY_PROOFS = {
+    list_storage: {'SfData_80122A88', 'SfDamagePacketList'},
+    stream_request_storage: {'SfStreamRequests'},
+    file_animation_storage: {'gFileArray', 'gCallbackArray', 'gHAnimationArray', 'SfAnimateSlots'},
+    los_hit_storage: {'losHitArray'},
+    polygon_storage: {'gDamagePolys', 'mPMI'},
+}
+US_ONLY = ('EGSFileOpenFog', 'EGSMiscMemcpy', 'EGSDisplayLOSSectorPolys', 'InterfaceSetup',
+           'InterfaceViralRadarInit', 'EGSDisplayBuildPoly4F', 'EGSDisplayBuildPoly4G')
+
+
+def array_proofs(targets, globals_, ledger):
+    us = {row['name']: row for row in globals_}
+    pal = {row['name']: row for row in ledger['global_symbols']}
+    for check, expected in ARRAY_PROOFS.items():
+        remaining = expected.copy()
+        for proof in check(targets):
+            address, size, (_, name, _, symbol) = proof
+            if symbol not in expected:
+                continue
+            if (symbol not in remaining or name not in SITES or address != int(us[symbol]['address'], 16)
+                    or size != us[symbol]['size'] or size != pal[symbol]['size']):
+                raise ValueError('Different PAL array extent: ' + symbol)
+            remaining.remove(symbol)
+            yield proof
+        if remaining:
+            raise ValueError('Missing PAL array proof: ' + ', '.join(sorted(remaining)))
+
+
 def reviewed_fields(folder, providers, us, globals_, retail, version, ledger, image, us_range, bounds):
     source = {r['name']: r for r in us['functions']}
     left = {r['name']: int(r['address'], 16) for r in globals_}
@@ -89,5 +143,8 @@ def reviewed_fields(folder, providers, us, globals_, retail, version, ledger, im
             evidence.extend(joystick_rows(witness, body, refs))
     for check in (collision_parameters, fake_face_storage, collision_box_storage):
         evidence.extend(check(targets))
+    for name in US_ONLY:
+        targets['MAIN', name] = original(retail, source[name])
+    evidence.extend(array_proofs(targets, globals_, ledger))
     for proof in evidence:
         yield transfer(proof, left, right, us_range, bounds)
