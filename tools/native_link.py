@@ -3934,16 +3934,16 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
     if bounds:
         (first, last), = bounds
         lines.append(f'SfAbs_00009038 = ADDR(.u{last}) + SIZEOF(.u{last}) - ADDR(.u{first});')
-    if bank == 'STATE-call' and (packet_end is None or cache_bounds is None):
+    if bank in ('STATE-call', 'MOVIE-state') and (packet_end is None or cache_bounds is None):
         raise ValueError('Missing state boundaries')
     if packet_end is not None:
-        if (bank not in ('INIT-call', 'STATE-call') or not bounds or packet_end != last
+        if (bank not in ('INIT-call', 'STATE-call', 'MOVIE-state') or not bounds or packet_end != last
                 or units[first].start != 0x8014c0a8 or units[last].start + units[last].size != 0x801550e0):
             raise ValueError('Invalid INIT packet boundary')
     if cache_bounds is not None:
         cache, level = cache_bounds
         if (bank not in CACHE_HEADERS or cache not in keys or level not in keys
-                or (units[cache].bank, units[cache].name) != ('TCACHE', 'tcacheOverlayId')
+                or (units[cache].bank, units[cache].name) != cache_header(bank)
                 or (units[level].bank, units[level].name) != CACHE_HEADERS[bank]
                 or units[cache].start != BSS_END or units[level].start != BSS_END + 0x9000
                 or any(units[k].storage or units[k].code for k in cache_bounds)):
@@ -4325,7 +4325,14 @@ def stream_calls(folder, units, keys, imports, targets, gp, cache):
                 cache=units[header].name, provider=f'{header}.o')
 
 
-CACHE_HEADERS = {'SUBWAY-init': ('SUBWAY', 'subwayOverlayId'), 'STATE-call': ('TITLE', 'titleOverlayId')}
+CACHE_HEADERS = {'SUBWAY-init': ('SUBWAY', 'subwayOverlayId'), 'STATE-call': ('TITLE', 'titleOverlayId'),
+                 'MOVIE-state': ('TITLE', 'titleOverlayId')}
+
+
+def cache_header(image):
+    # MOVIE occupies the texture cache slot until the loader replaces it.
+    # Both start at the bottom of the same capacity-limited window.
+    return ('MOVIE', 'movieOverlayId') if image == 'MOVIE-state' else ('TCACHE', 'tcacheOverlayId')
 
 
 def buffered_loader_imports(image, loader, imports, cache, level, boundary, targets):
@@ -4336,7 +4343,7 @@ def buffered_loader_imports(image, loader, imports, cache, level, boundary, targ
     rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
     refs = [(off, info & 255) for off, info in struct.iter_unpack('<II', rel)
             if elf['symbols'][info >> 8]['name'] == base]
-    if (cache.bank != 'TCACHE' or cache.name != 'tcacheOverlayId' or cache.start != BSS_END
+    if ((cache.bank, cache.name) != cache_header(image) or cache.start != BSS_END
             or (level.bank, level.name) != CACHE_HEADERS.get(image) or level.start != cache.start + 0x9000
             or boundary.bank != 'INIT' or boundary.name != 'D_INIT_8014C0A8' or boundary.start != 0x8014c0a8
             or any(u.code or u.storage for u in (cache, level, boundary))
@@ -4523,6 +4530,10 @@ def queued_post(priority, *args):
 # Some callers use the delay slot for move a3,a2 instead of the last store.
 QUEUE_SELF = (0x24050004, 0xafa00010, 0xafa00014, 0xafa00018, 0xafa0001c, 0x0c000000, 0x00c03821)
 QUEUE_SITES = {
+    ('MAIN', 'SysStopMovie'): (0x1c0, (
+        0x14820008, 0x24050003, 0x3c040000, 0x24840000, 0x24050002, 0x0c000000,
+        0x00003021, 0x08000073, 0x24040002, 0x3c060000, 0x8cc6000c, 0x3c070000,
+        0x8ce70010, 0xafa00010, 0xafa00014, 0xafa00018, 0x0c000000, 0xafa0001c)),
     ('MAIN', 'PlayerConfirmOrders'): (0x50, QUEUE_SELF),
     ('MAIN', 'PlayerOpenDoorCASAnimCB'): (0x50, queued_post(4, 0x00063403)),
     ('MAIN', 'GameSysJoystick'): (0x414, QUEUE_SELF),
@@ -4618,8 +4629,14 @@ def queue_site(caller, post, refs):
     if calls != [(site, 4) for site, _ in sites]:
         raise ValueError('Unexpected queued post: ' + caller.name)
     priorities, guarded = [], []
+    movie = key == ('MAIN', 'SysStopMovie')
     for site, pattern in sites:
-        priority, = (w & 0xffff for w in pattern if w >> 16 == 0x2405)
+        # The movie branch takes priority three from its delay slot.
+        # Fallthrough loads two for a different interrupt and jumps past the post.
+        if movie:
+            priority = pattern[1] & 0xffff
+        else:
+            priority, = (w & 0xffff for w in pattern if w >> 16 == 0x2405)
         if not 1 <= priority <= 4:
             raise ValueError('Unexpected queued priority: ' + caller.name)
         begin = site + 8 - 4 * len(pattern)
@@ -4656,6 +4673,8 @@ def queue_site(caller, post, refs):
                 join = None
                 continue
         else:
+            continue
+        if movie and (i * 4, target) == (0x180, 0x1a4):
             continue
         if any(begin < target < end for begin, end in guarded):
             raise ValueError('Branch bypasses message priority: ' + caller.name)
@@ -4983,20 +5002,20 @@ STATE_PATHS = {
 }
 
 
-def state_calls(folder, interface, candidates, imports, targets, gp, first, direct):
-    """Resolve state transitions with the actual TITLE, TCACHE and INIT bounds."""
+def state_inputs(image, interface, candidates, imports, targets):
     pool = interface.copy()
+    bank_id, header = cache_header(image)
     for bank, names in (('MAIN', STATE_PATHS), ('TITLE', ('titleOverlayId',)),
-                        ('TCACHE', ('tcacheOverlayId',)),
+                        (bank_id, (header,)),
                         ('INIT', ('ClearHeapBelow', 'D_INIT_8014C0A8', 'D_INIT_80155098'))):
         pool.update((k, u) for k, u in candidates[bank].items() if u.name in names)
     keys = {u.name: k for k, u in pool.items()}
-    cache, title = keys['tcacheOverlayId'], keys['titleOverlayId']
+    cache, title = keys[header], keys['titleOverlayId']
     head, last = pool[keys['ClearHeapBelow']].init_bounds
     loader, stream = keys['SysLoadOverlay'], keys['SysStreamTextureCacheOverlay']
     camera = keys['EGSDisplayCameraMalloc']
     local = imports.copy()
-    local[loader] = buffered_loader_imports('STATE-call', pool[loader], imports[loader], pool[cache],
+    local[loader] = buffered_loader_imports(image, pool[loader], imports[loader], pool[cache],
                                             pool[title], pool[head], targets)
     local[stream] = stream_capacity_imports(pool[stream], imports[stream], pool[cache], pool[title], targets)
     local[camera] = packet_refs(pool[camera], imports[camera])
@@ -5010,6 +5029,12 @@ def state_calls(folder, interface, candidates, imports, targets, gp, first, dire
         raise ValueError('Unexpected state overlay name')
     check_storage_words(targets, 'MAIN', 'SfSysStateApply', 0xa4, 0x3c048001, 0x24840090,
                         0x3c058014, 0x24a56630, 0x0c005680, 0x24060001)
+    return pool, keys, local, (cache, title), last
+
+
+def state_calls(folder, interface, candidates, imports, targets, gp, first, direct):
+    """Resolve state transitions with the actual TITLE, TCACHE and INIT bounds."""
+    pool, keys, local, (cache, title), last = state_inputs('STATE-call', interface, candidates, imports, targets)
     roots = [keys[name] for name in (*STATE_PATHS, 'ClearHeapBelow')]
     linked, edges = queued_graph(folder, 'STATE-call', pool, local, targets, gp, first, direct, roots,
                                  cache_bounds=(cache, title), packet_end=last)
@@ -5059,7 +5084,7 @@ def card_caller(unit, refs, providers):
     return replace(unit, bindings=bindings)
 
 
-def title_card_calls(folder, interface, candidates, imports, targets, gp, first, direct):
+def title_card_inputs(interface, candidates, imports):
     """Link the card operations while MOVIE, TITLE and INIT occupy distinct bank ranges."""
     pool = {**interface, **candidates['TITLE'], **candidates['MOVIE']}
     providers = {u.name: u for u in candidates['MOVIE'].values() if u.code}
@@ -5067,6 +5092,11 @@ def title_card_calls(folder, interface, candidates, imports, targets, gp, first,
     for name in CARD_CALLS:
         k = title[name]
         pool[k] = card_caller(pool[k], imports[k], providers)
+    return pool, title
+
+
+def title_card_calls(folder, interface, candidates, imports, targets, gp, first, direct):
+    pool, title = title_card_inputs(interface, candidates, imports)
     functions = [*CARD_CALLS, 'TitleCardResult', 'TitleEnterMode8', 'TitleSetMode10', 'TitleQueueMode10',
                  'TitleSelectSlotMode', 'TitleOpenSaveScreen', 'TitleSelectCardAction']
     linked, edges = queued_graph(folder, 'CARD-call', pool, imports, targets, gp, first, direct,
@@ -5077,6 +5107,98 @@ def title_card_calls(folder, interface, candidates, imports, targets, gp, first,
     if actual != expected or title['mFileHeader'] not in edges[title['TitleCreateCardFileConfirm']]:
         raise ValueError('Invalid card dependency graph')
     return dict(image='CARD-call.elf', functions=functions, calls=sum(map(len, CARD_CALLS.values())))
+
+
+MOVIE_STATE_PATHS = {
+    'LevelPlaySOLMovie': ('SysPlayMovie',),
+    'LevelEOLFadeDone': ('LevelEOLMovieWaitXA',),
+    'LevelEOLMovieWaitXA': ('LevelDoEOLMovie',),
+    'LevelDoEOLMovie': ('SysPlayMovie', 'SysStatePop'),
+    'SysPlayMovie': ('MovieOpen', 'SysPlayMovieCB', 'SysStopMovie'),
+    'SysPlayMovieCB': ('SysStatePush',),
+    'SysStopMovie': ('MovieClose', 'SysStatePop', 'GameSysEOL', 'StreamVramPage', '__sf_post_entry'),
+    'StreamVramPage': ('SysLoadTextureCacheOverlay',),
+    'GameSysEOL': ('SysChangeLevel', 'SysSaveScreen', 'InterfaceForceOff'),
+    'SysChangeLevel': ('SysHalt',),
+    'SysSaveScreen': ('SysStatePush', 'TitleOpenSaveScreen'),
+}
+MOVIE_TITLE_PATHS = {
+    'TitlePlayIntro': ('SysPlayMovie',),
+    'TitleStopMovieSprites': ('SysStopMovie',),
+    'TitleStartAttractMovie': ('SysPlayMovie',),
+    'TitleAdvanceAttractMovie': ('SysPlayMovie', 'SysStopMovie', 'D_MOVIE_80141A20'),
+    'TitleLoadWindow': ('SysPlayMovie',),
+    'TitlePopModeUnlessBusy': ('D_MOVIE_80141A20',),
+    'TitleUpdateCardMenuSprites': ('D_MOVIE_80141A20', 'D_MOVIE_80141A24'),
+}
+
+
+def movie_guard(loop, flag, stop):
+    """Extract only MainLoop's flag test and fallthrough call from state three."""
+    name = 'gMovieOpenFlag'
+    elf = read_elf(loop.path)
+    text, = (s['data'] for s in elf['sections'] if s['name'] == '.text')
+    rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
+    refs = [(off, info & 255, elf['symbols'][info >> 8]['name']) for off, info in struct.iter_unpack('<II', rel)
+            if 0x120 <= off < 0x13c]
+    if (loop.bank != 'MAIN' or not loop.code or loop.name != 'MainLoop' or loop.start != 0x800145b4
+            or flag.bank != 'MOVIE' or flag.name != 'D_MOVIE_80141A20' or flag.start != 0x80141a20
+            or flag.code or flag.storage or flag.size != 4 or loop.bindings.get(name) != flag.start
+            or stop.bank != 'MAIN' or stop.name != 'SysStopMovie' or not stop.code
+            or refs != [(0x120, 5, name), (0x124, 6, name), (0x134, 4, stop.name)]
+            or struct.unpack_from('<5I', text, 0x120) != (0x3c020000, 0x90420000, 0, 0x14400005, 0x24040004)):
+        raise ValueError('Unexpected MainLoop movie flag')
+    overlay_call_bytes(loop, 0x134, stop.name, 0, stop)
+    return text[0x120:0x13c]
+
+
+def movie_state_calls(folder, loop, interface, candidates, imports, targets, gp, first, direct):
+    """Validate the movie slot before the state loader can replace it with TCACHE."""
+    image = 'MOVIE-state'
+    cards, title = title_card_inputs(interface, candidates, imports)
+    pool, keys, local, bounds, last = state_inputs(image, cards, candidates, imports, targets)
+    for k, u in candidates['MAIN'].items():
+        if u.name in MOVIE_STATE_PATHS or u.name == 'EGSDisplayDraw':
+            pool[k] = u
+            keys[u.name] = k
+    for caller, site, symbol, delay, callee in (
+            ('SysPlayMovie', 0x9c, 'MovieSetStreamBufferNumSectors', 0x24040019, 'MovieSetStreamBufferNumSectors'),
+            ('SysPlayMovie', 0x180, 'MovieSetDoubleDecodeBuffers', 0x00002021, 'MovieSetDoubleDecodeBuffers'),
+            ('SysPlayMovie', 0x1ec, 'MovieOpen', 0xafa20018, 'MovieOpen'),
+            ('SysPlayMovieCB', 0x48, 'SysStatePush', 0x24040003, 'SysStatePush'),
+            ('SysStopMovie', 0x6c, 'SfOvlEntry_8013E8F4', 0, 'MovieClose'),
+            ('SysSaveScreen', 0x20, 'TitleSaveScreen', 0, 'TitleOpenSaveScreen'),
+            ('EGSDisplayDraw', 0xc8, 'SfOvlEntry_8013E578', 0, 'MoviePlayNextFrame')):
+        overlay_call_bytes(pool[keys[caller]], site, symbol, delay, pool[keys[callee]])
+    check_storage_words(targets, 'MOVIE', 'MovieClose', 0, 0x3c028014, 0x90421a20)
+    check_storage_words(targets, 'MOVIE', 'MovieClose', 0x44, 0x3c018014, 0xa0201a20)
+    flag, stop = pool[keys['D_MOVIE_80141A20']], pool[keys['SysStopMovie']]
+    code = movie_guard(loop, flag, stop)
+    # The queue and level probes each reserve two entry ranges.
+    k = first + 4 + len(LEVEL_POSTS)
+    part = Unit('MAIN', dict(name='__sf_movie_guard', address=loop.start + 0x120, size=len(code)),
+                folder / f'{k}.o', True, {'gMovieOpenFlag': flag.start, stop.name: stop.start})
+    assemble_text(folder, k, part, code, [f'.reloc {part.name},R_MIPS_HI16,gMovieOpenFlag',
+                                         f'.reloc {part.name}+4,R_MIPS_LO16,gMovieOpenFlag',
+                                         f'.reloc {part.name}+20,R_MIPS_26,SysStopMovie'])
+    local[k] = inspect(part, part.path)
+    if local[k] != {('gMovieOpenFlag', 5, 0), ('gMovieOpenFlag', 6, 0), (stop.name, 4, 0)}:
+        raise ValueError('Lost MainLoop movie relocations')
+    pool[k] = part
+    expected = targets.copy()
+    expected['MAIN', part.name] = targets['MAIN', loop.name][0x120:0x13c]
+    roots = [k, keys['ClearHeapBelow'], keys['EGSDisplayDraw'], keys['LevelPlaySOLMovie'], keys['LevelEOLFadeDone'],
+             *(title[name] for name in MOVIE_TITLE_PATHS)]
+    linked, edges = queued_graph(folder, image, pool, local, expected, gp, first, direct, roots,
+                                 cache_bounds=bounds, packet_end=last)
+    for name, deps in (MOVIE_STATE_PATHS | MOVIE_TITLE_PATHS).items():
+        if keys[name] not in linked or not set(deps) <= {pool[j].name for j in edges[keys[name]]}:
+            raise ValueError('Incomplete movie path: ' + name)
+    if (direct[keys[stop.name]] != 3 or edges[k] != {keys[flag.name], keys[stop.name]}
+            or any(pool[j].bank not in ('MAIN', 'MOVIE', 'TITLE', 'INIT') for j in linked)):
+        raise ValueError('Unexpected movie dependencies')
+    return dict(image=image + '.elf', functions=list(MOVIE_STATE_PATHS), title=list(MOVIE_TITLE_PATHS),
+                guard=hex(part.start), guard_size=part.size, flag=flag.name, priority=3)
 
 
 def queue_links(folder, units, imports, targets, gp, report):
@@ -5166,6 +5288,9 @@ def queue_links(folder, units, imports, targets, gp, report):
     report['MAIN']['uncredited_interface'] = interface_calls(folder, interface, local, expected, gp, first, direct)
     report['MAIN']['uncredited_state'] = state_calls(folder, interface, candidates, local, expected, gp, first, direct)
     report['TITLE']['uncredited_card'] = title_card_calls(folder, interface, candidates, local, expected, gp, first, direct)
+    loop, = (u for u in units if u.bank == 'MAIN' and u.name == 'MainLoop')
+    report['MAIN']['uncredited_movie'] = movie_state_calls(
+        folder, loop, interface, candidates, local, expected, gp, first, direct)
 
 
 def init_dependencies(units, own, imports, closed, edges):

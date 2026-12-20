@@ -926,8 +926,8 @@ are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
 The US joint link with `--prioritize` matched all 19 module ELFs and
-39 separate probes against the US 1.0 inputs. An independent
-comparison of the initialized sections in all 58 images also matched
+40 separate probes against the US 1.0 inputs. An independent
+comparison of the initialized sections in all 59 images also matched
 US 1.1. The table counts each provider once and excludes the probes.
 
 Compared with `495c73d3`, the link gained 52 MAIN code inputs and
@@ -1344,6 +1344,21 @@ checks the stall completion callback and the mission-failure timer's
 path through restart and halt. `MAIN.uncredited_state` lists the
 17 selected functions. These overlap the existing loader and display
 checks and add no ordinary code or initialized data credit.
+
+`MOVIE-state.elf` uses the MOVIE header at the lower end of the
+same window, with TITLE at the upper end. The image excludes TCACHE.
+It links 11 MAIN routines for opening and closing movies, restoring
+texture pages and handling level transitions, plus seven TITLE
+routines that play movies or check playback state. The end-of-level
+callback reaches `SysSaveScreen` and `TitleOpenSaveScreen` through
+the original interrupt path. The other branch in `SysStopMovie`
+takes priority three from its delay slot and queues the message.
+
+The 28-byte `MainLoop` excerpt at `0x800146D4` reads the same flag
+that `MovieClose` clears. It calls `SysStopMovie` when the flag is
+zero. The nonzero branch targets the separate priority-five post
+in `LEVEL-post.elf`. The `MAIN.uncredited_movie` report records
+the excerpt and contextual routines. The full loop remains open.
 
 The scope setup loop builds 26 four-point polygons at `0x8011C498`.
 Zoom bars use eight of them beginning at index eight. The following

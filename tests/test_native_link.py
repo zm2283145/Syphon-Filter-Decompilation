@@ -2047,6 +2047,8 @@ def test_init_length_requires_linked_file_boundaries(tmp_path):
         joint.link(tmp_path, 'SUBWAY-init', *args, cache_bounds=(3, 4))
     with pytest.raises(ValueError, match='texture cache boundaries'):
         joint.link(tmp_path, 'STATE-call', *args, cache_bounds=(4, 3), packet_end=1)
+    with pytest.raises(ValueError, match='texture cache boundaries'):
+        joint.link(tmp_path, 'MOVIE-state', *args, cache_bounds=(3, 4), packet_end=1)
     assert joint.link(tmp_path, 'STATE-call', *args, cache_bounds=(3, 4), packet_end=1) == (list(range(5)), {})
     labels = {s['name']: s for s in joint.read_elf(tmp_path / 'STATE-call.elf')['symbols']}
     assert labels['SfData_801550E0']['section'] == labels['last']['section']
@@ -2836,6 +2838,63 @@ def test_contact_message_size_requires_the_button_table_and_both_names():
 
 
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_movie_guard_uses_the_original_byte_and_conditional_stop_call(tmp_path):
+    stop = unit('SysStopMovie', 0x8001629c)
+    flag = unit('D_MOVIE_80141A20', 0x80141a20, False)
+    flag.bank = 'MOVIE'
+    flag.row['size'] = 4
+    loop = unit('MainLoop', 0x800145b4, gMovieOpenFlag=flag.start, SysStopMovie=stop.start)
+    loop.row['size'] = 0x588
+    text = bytearray(loop.size)
+    struct.pack_into('<7I', text, 0x120, 0x3c020000, 0x90420000, 0, 0x14400005, 0x24040004, 0x0c000000, 0)
+    refs = ['.reloc MainLoop+288,R_MIPS_HI16,gMovieOpenFlag', '.reloc MainLoop+292,R_MIPS_LO16,gMovieOpenFlag',
+            '.reloc MainLoop+308,R_MIPS_26,SysStopMovie']
+
+    def check(relocs):
+        native_sdk.assemble_text(tmp_path, 0, loop, text, relocs)
+        return joint.movie_guard(loop, flag, stop)
+
+    assert check(refs) == text[0x120:0x13c]
+    for site in range(0x120, 0x13c, 4):
+        text[site] ^= 1
+        with pytest.raises(ValueError):
+            check(refs)
+        text[site] ^= 1
+    for i in range(3):
+        with pytest.raises(ValueError):
+            check(refs[:i] + refs[i + 1:])
+    flag.bank = 'TCACHE'
+    with pytest.raises(ValueError):
+        check(refs)
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_movie_stop_post_requires_priority_three_and_interrupt_bypass(tmp_path):
+    post = unit('sub_80015364', 0x80015364)
+    client = unit('SysStopMovie', 0x8001629c, SysPostMessage=post.start)
+    client.row['size'] = 0x210
+    code = bytearray(client.size)
+    struct.pack_into('<18I', code, 0x180, 0x14820008, 0x24050003, 0x3c040000, 0x24840000, 0x24050002, 0x0c000000,
+                     0x00003021, 0x08000073, 0x24040002, 0x3c060000, 0x8cc6000c, 0x3c070000,
+                     0x8ce70010, 0xafa00010, 0xafa00014, 0xafa00018, 0x0c000000, 0xafa0001c)
+
+    def check():
+        refs = ['.reloc SysStopMovie+412,R_MIPS_26,.text', '.reloc SysStopMovie+448,R_MIPS_26,SysPostMessage']
+        native_sdk.assemble_text(tmp_path, 0, client, code, refs)
+        return joint.queue_site(client, post, {('SysPostMessage', 4, 0)})
+
+    assert check() == ('SysPostMessage', 3)
+    for off in (0x180, 0x184, 0x194, 0x19c, 0x1a4, 0x1c0, 0x1c4):
+        code[off] ^= 1
+        with pytest.raises(ValueError):
+            check()
+        code[off] ^= 1
+    struct.pack_into('<I', code, 0, 0x10000068)
+    with pytest.raises(ValueError, match='bypasses'):
+        check()
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
 def test_priority_four_caller_rejects_bypassed_setup_and_unreviewed_posts(tmp_path):
     post = unit('sub_80015364', 0x80015364)
     client = unit('iSndXACB', 0x8006c000, SysPostMessage=post.start)
@@ -3082,6 +3141,13 @@ def test_buffered_load_requires_real_boundary_objects_and_original_displacement(
     level.bank = 'TITLE'
     level.row['name'] = 'titleOverlayId'
     assert joint.buffered_loader_imports('STATE-call', *args) == {r for r in refs if not r[2]}
+    with pytest.raises(ValueError, match='copy bounds'):
+        joint.buffered_loader_imports('MOVIE-state', *args)
+    cache.bank, cache.row['name'] = 'MOVIE', 'movieOverlayId'
+    assert joint.buffered_loader_imports('MOVIE-state', *args) == {r for r in refs if not r[2]}
+    with pytest.raises(ValueError, match='copy bounds'):
+        joint.buffered_loader_imports('STATE-call', *args)
+    cache.bank, cache.row['name'] = 'TCACHE', 'tcacheOverlayId'
     with pytest.raises(ValueError, match='copy bounds'):
         joint.buffered_loader_imports('SUBWAY-init', *args)
     level.row['name'] = 'subwayOverlayId'
