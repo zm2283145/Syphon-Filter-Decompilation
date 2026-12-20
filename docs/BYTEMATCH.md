@@ -926,8 +926,8 @@ are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
 The US joint link with `--prioritize` matched all 19 module ELFs and
-17 separate probes against the US 1.0 inputs. An independent
-comparison of the initialized sections in all 36 images also matched
+34 separate probes against the US 1.0 inputs. An independent
+comparison of the initialized sections in all 53 images also matched
 US 1.1. The table counts each provider once and excludes the probes.
 
 Compared with `495c73d3`, the link gained 36 MAIN functions and
@@ -1046,7 +1046,7 @@ minus-four displacement requires no word before the slot array.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit. The MAIN data count excludes 126,238
+give no initialized data credit. The MAIN data count excludes 126,269
 bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the
@@ -1187,8 +1187,9 @@ priority-five handling, including the three special recipients
 (`0xFFFF`, `0xFFFE` and `0xFFFD`) and the object dispatch path through
 the unresolved table at `0x801028A4`.
 
-The report lists those functions and direct callers in
-`uncredited_queue`. Each image contains only MAIN and the named bank.
+The report lists 163 additional functions across 17 queue images
+under `uncredited_queue`, along with the direct callers. Each image
+contains only MAIN and the named bank.
 That checks XA playback, objective messages, INIT briefing display and
 SUBWAY train placement without assuming the other banks are present.
 The checks do not establish the targets of runtime callback pointers.
