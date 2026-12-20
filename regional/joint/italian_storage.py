@@ -90,7 +90,7 @@ def array_fields(name, counterpart, body, text, relocations, us_symbols, regiona
         yield (regional[symbol] + offset, size), ('MAIN', name, lo, symbol, offset)
 
 
-def witnessed(unit, counterpart, body, us_symbols, regional, us_gp, gp, us_range, bounds):
+def witnessed(unit, counterpart, body, us_symbols, regional, us_gp, gp, us_range, bounds, arrays=ARRAY_CALLERS):
     elf = read_elf(unit.path)
     text, = (s['data'] for s in elf['sections'] if s['name'] == '.text')
     relocations = {}
@@ -101,7 +101,7 @@ def witnessed(unit, counterpart, body, us_symbols, regional, us_gp, gp, us_range
             if off in relocations:
                 raise ValueError('Ambiguous relocation site: ' + unit.name)
             relocations[off] = (elf['symbols'][info >> 8]['name'], info & 255)
-    if unit.name in ARRAY_CALLERS:
+    if unit.name in arrays:
         yield from array_fields(unit.name, counterpart, body, text, relocations,
                                 us_symbols, regional, us_range, bounds)
     for off, (symbol, kind) in relocations.items():
@@ -130,7 +130,7 @@ def witnessed(unit, counterpart, body, us_symbols, regional, us_gp, gp, us_range
                 yield (right + delta, size), (unit.bank, unit.name, off, symbol, delta)
 
 
-def add_fields(units, providers, folder, image, version, ledger):
+def add_fields(units, providers, folder, image, version, ledger, profile):
     us = read_json(US_CONFIG)
     retail = US_EXE.read_bytes()
     verify_clear(retail, us)
@@ -142,17 +142,18 @@ def add_fields(units, providers, folder, image, version, ledger):
     regional = {r['name']: int(r['address'], 16) for r in ledger['global_symbols']}
     spans = {}
     verified = set()
+    arrays = ARRAY_CALLERS - profile.omitted_arrays
     for name, unit in providers.items():
         source = us_functions.get(name)
         if not source or source['address'] != unit.row['us_address'] or source['size'] != unit.size:
             continue
         for span, proof in witnessed(unit, original(retail, source), original(image, unit.row),
-                                     us_symbols, regional, us_gp, gp, us_range, bounds):
+                                     us_symbols, regional, us_gp, gp, us_range, bounds, arrays):
             spans.setdefault(span, proof)
         verified.add(name)
-    if not ARRAY_CALLERS <= verified:
+    if not arrays <= verified:
         raise ValueError('Missing reviewed array caller')
     if not spans:
-        raise ValueError('No verified Italian BSS fields')
+        raise ValueError('No verified PAL BSS fields')
     emit_storage(units, folder, 'MAIN', spans)
     return bounds

@@ -1,4 +1,4 @@
-"""Checks for the partial Italian MAIN link that do not need disc inputs."""
+"""Checks for the partial PAL MAIN links that do not need disc inputs."""
 from pathlib import Path
 import struct
 import sys
@@ -518,3 +518,57 @@ def test_shared_sdk_sections_prove_the_whole_module_before_export_selection(faul
         image.extend(blob)
     with pytest.raises(ValueError):
         second()
+
+
+def test_default_profile_requires_all_italian_proofs():
+    from pal_profiles import Profile
+    assert joint.VERSION == 'SCES_019.13_MAIN'
+    assert joint.PROFILES[joint.VERSION] == Profile()
+    assert len(joint.PROFILES) == 5
+    with pytest.raises(ValueError, match='matching PAL version'):
+        joint.joint_main({'version': joint.VERSION}, {'version': 'SCES_019.10_MAIN'}, None)
+    with pytest.raises(ValueError, match='matching PAL version'):
+        joint.joint_main({'version': 'other'}, {'version': 'other'}, None)
+    with pytest.raises(ValueError, match='Unrecognized profile omission'):
+        joint.reviewed({'known': 3}, {'unknown'})
+
+
+@pytest.mark.parametrize('key', list(joint.PROFILES))
+def test_all_pal_profiles_select_reviewed_caller_and_data_pairs(key):
+    from italian_data import data_profile, direct_words, paired_words, load_main_data
+    from italian_math import CALLS
+    from italian_storage import ARRAY_CALLERS
+    profile = joint.PROFILES[key]
+    version, = joint.load_versions([key])
+    ledger = joint.ledger_for(version)
+    assert ledger['version'] == key
+    bindings = joint.bindings_for(ledger)
+    functions = {r['name']: r for r in ledger['functions']}
+    assembly = joint.reviewed(joint.ASSEMBLY_CALLS, profile.omitted_assembly)
+    sdk = joint.reviewed(joint.SDK_CALLS | joint.SECTION_CALLS, profile.omitted_sdk)
+    assert (len(assembly), len(sdk)) == ((10, 28) if key == joint.VERSION else (8, 25))
+    for name, (caller, offset) in (assembly | sdk | CALLS).items():
+        assert name in bindings and name not in functions
+        assert offset % 4 == 0 and 0 <= offset <= functions[caller]['size'] - 4
+    assert profile.omitted_arrays <= ARRAY_CALLERS
+    assert (ARRAY_CALLERS - profile.omitted_arrays) <= functions.keys()
+    objects, words, aliases, readers = data_profile(profile)
+    assert readers.keys() <= functions.keys()
+    assert ('hmdMin' in objects) == ('hmdMax' in objects) == ('EGSAnimHMDCreate' in readers)
+    assert {'WeaponGetTip', 'WeaponReplace', 'WeaponTaser', 'CASGetAnimSequence'} <= readers.keys()
+    for symbol, _, _ in objects.values():
+        assert symbol in bindings
+        assert any(symbol == s for sites in readers.values() for _, s, _ in sites)
+    for record in words.values():
+        assert record['load'][0] in functions and record['store'][0] in functions
+    for pair in aliases.values():
+        assert all(caller in functions for _, caller, _, _ in pair)
+    config = joint.read_json(joint.US_CONFIG)
+    sources = {r['name']: r for r in load_main_data(config)['objects']}
+    us_symbols = joint.read_json(joint.ROOT / config['global_symbols_inventory'])['global_symbols']
+    us = {r['name']: r for r in us_symbols}
+    regional = {r['name']: r for r in ledger['global_symbols']}
+    assert direct_words(words, sources, us, regional).keys() == words.keys()
+    assert paired_words(aliases, sources, us, regional).keys() == aliases.keys()
+    expected = {joint.VERSION: (71, 5), 'SCES_019.10_MAIN': (46, 4)}
+    assert (len(words), len(aliases)) == expected.get(key, (44, 4))

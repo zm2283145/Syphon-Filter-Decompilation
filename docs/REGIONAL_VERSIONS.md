@@ -1647,8 +1647,8 @@ the pending CAS list and sniper mode. A shared word contributes its
 four bytes once.
 
 The 912-byte weapon block holds 26 records and three trailing arrays.
-Named operands in `WeaponGetTip`, `WeaponReplace` and `PlayerReinit`
-identify the table and its fields. Each record starts with a pointer.
+Named operands in `WeaponGetTip`, `WeaponReplace`, `WeaponTaser` and
+`PlayerReinit` identify the table and its fields. Each record starts with a pointer.
 The compiler must emit exactly 26 named, zero-addend word relocations
 to 23 distinct labels. The link also verifies the complete C definitions
 of those labels. Every non-pointer byte must agree across releases.
@@ -1726,6 +1726,40 @@ These occupy memory only and receive zero initialized-data credit.
 The largest build includes 690 C functions, 12 assembly functions,
 32 SDK routines and 119 initialized data labels. The storage option
 leaves the regional matching ledger unchanged.
+
+### Reusing the Italian link checks across PAL
+
+Use `--version` with a PAL ledger ID. This example builds English with
+all optional providers enabled.
+
+```sh
+python3 regional/joint/italian_main.py --version SCES_019.10_MAIN --with-storage --with-data --sdk-dir "$SF_PSYQ_LIB"
+```
+
+The command rebuilds only the selected ledger with its own preprocessor
+symbol, executable, addresses and GP. It writes to the same mode-specific
+folder under `local/build/regional/<version>/`. Omitting `--version`
+selects Italy. None of the joint modes changes regional matching credit.
+
+The fixed profiles in `regional/joint/pal_profiles.py` list witnesses
+that are unavailable outside Italy. The other builds omit two original
+screen tests, three SDK routines, both HMD bounds, one paired word and
+five array callers. They also omit 25 single-view words in English
+and 27 in French, German and Spanish. The weapon records retain three
+named callers and all 26 pointer checks. No build silently removes
+a required provider after a failed comparison.
+
+| PAL build | Linked functions | Code bytes | Initialized bytes | Startup-cleared bytes |
+| --- | ---: | ---: | ---: | ---: |
+| English | 651 | 124,852 | 20,706 | 4,051 |
+| French | 647 | 123,596 | 20,698 | 4,039 |
+| German | 647 | 123,596 | 20,698 | 4,039 |
+| Italian | 734 | 138,296 | 20,842 | 26,930 |
+| Spanish | 647 | 123,596 | 20,698 | 4,039 |
+
+These partial ELF totals use all three options. Identical counts can
+cover different addresses and code fingerprints. Each version must
+match its own original bytes, linker map and storage bounds.
 
 ## Scope and reporting
 

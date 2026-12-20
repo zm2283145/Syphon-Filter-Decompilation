@@ -1,4 +1,4 @@
-"""Small initialized-data provider set for the partial Italian MAIN link."""
+"""Small initialized-data provider set for the partial PAL MAIN links."""
 from collections import defaultdict
 from pathlib import Path
 import struct
@@ -11,9 +11,10 @@ from main_data import extract, load_main_data
 from native_link import Unit, assemble_data
 from port_regional import US_CONFIG, US_EXE
 from italian_weapons import weapon_labels, confirm_slots
+from pal_profiles import reviewed
 
 # US labels identify existing C definitions. Their numerical suffixes are
-# never address bindings in the Italian link.
+# never address bindings in the regional link.
 OBJECTS = {
     'gWeaponInfo': ('gWeaponInfo', 0, 912),
     'D_8010B67C': ('gNullSequence', 0, 24),
@@ -31,6 +32,7 @@ OBJECTS = {
 READERS = {
     'WeaponGetTip': [(96, 'gWeaponInfo', 0), (200, 'gWeaponInfo', 608)],
     'WeaponReplace': [(80, 'gWeaponInfo', 0)],
+    'WeaponTaser': [(916, 'gWeaponInfo', 468), (1592, 'gWeaponInfo', 468)],
     'PlayerReinit': [(44, 'gWeaponInfo', 42), (68, 'gWeaponInfo', 426)],
     'CASGetAnimSequence': [(20, 'gNullSequence', 0)],
     'EGSAnimHMDCreate': [(124, 'SfHmdDefaultBoxMin', 0), (168, 'SfHmdDefaultBoxMax', 0)],
@@ -63,6 +65,11 @@ ALIASES = {
     'D_80116058': (('SfCobjInfoUnusedListAddr', 'SfCobjRemoveGobjFromList', 116, 7),
                    ('mCobjInfoUnusedList', 'CobjInit', 28, 7)),
 }
+
+
+def data_profile(profile):
+    return (reviewed(OBJECTS, profile.omitted_objects), reviewed(WORDS, profile.omitted_words),
+            reviewed(ALIASES, profile.omitted_aliases), reviewed(READERS, profile.omitted_readers))
 
 
 def paired_words(registered, sources, us_globals, regional_globals):
@@ -123,7 +130,7 @@ def operand(body, offset, kind, gp):
     raise ValueError('Unexpected data relocation')
 
 
-def confirm_readers(version, image, us, retail, bindings, providers, sources, objects):
+def confirm_readers(version, image, us, retail, bindings, providers, sources, objects, words, aliases, readers):
     us_functions = {row['name']: row for row in us['functions']}
     us_base = {symbol: int(sources[name]['address'], 16) - addend
                for name, (symbol, addend, _) in objects.items()}
@@ -131,12 +138,12 @@ def confirm_readers(version, image, us, retail, bindings, providers, sources, ob
         if us_base[symbol] + addend != int(sources[name]['address'], 16):
             raise ValueError('Discontinuous original labels: ' + name)
     accesses = {caller: [(*site, None, 7 if site[1] in ('gameObjectsInfo', 'sf_list_state') else 6)
-                         for site in sites] for caller, sites in READERS.items()}
-    for witness in WORDS.values():
+                         for site in sites] for caller, sites in readers.items()}
+    for witness in words.values():
         for kind, opcode in [('load', 35), ('store', 43)]:
             caller, off = witness[kind]
             accesses.setdefault(caller, []).append((off, witness['symbol'], 0, opcode, 7))
-    for load, store in ALIASES.values():
+    for load, store in aliases.values():
         us_base[store[0]] = us_base[load[0]]
         for (symbol, caller, offset, kind), opcode in ((load, 35), (store, 43)):
             accesses.setdefault(caller, []).append((offset, symbol, 0, opcode, kind))
@@ -178,7 +185,8 @@ def confirm_readers(version, image, us, retail, bindings, providers, sources, ob
                 raise ValueError(f'Unconfirmed data operand: {caller}+{off} -> {symbol}')
     for raw, labels, cfg in ((retail, us_base, us), (image, bindings, version)):
         matrix = labels['gEGSIdentityMatrix']
-        if labels['SfHmdDefaultBoxMin'] != matrix - 32 or labels['SfHmdDefaultBoxMax'] != matrix - 16:
+        if 'hmdMin' in objects and (labels['SfHmdDefaultBoxMin'] != matrix - 32
+                                    or labels['SfHmdDefaultBoxMax'] != matrix - 16):
             raise ValueError('HMD bounds do not precede the identity matrix')
         # The startup descriptors follow the two matrix label blocks.
         _, entry, _, end = struct.unpack('<4I', extract(raw, matrix + 40, 16))
@@ -186,7 +194,7 @@ def confirm_readers(version, image, us, retail, bindings, providers, sources, ob
             raise ValueError('Different startup descriptors after the matrix')
 
 
-def data_units(folder, version, image, bindings, providers, globals_, tables):
+def data_units(folder, version, image, bindings, providers, globals_, tables, profile):
     us = read_json(US_CONFIG)
     retail = US_EXE.read_bytes()
     spec = load_main_data(us, image=retail)
@@ -194,9 +202,10 @@ def data_units(folder, version, image, bindings, providers, globals_, tables):
     us_symbols = read_json(ROOT / us['global_symbols_inventory'])['global_symbols']
     us_views = {r['name']: r for r in us_symbols}
     regional_views = {r['name']: r for r in globals_}
-    objects = OBJECTS | direct_words(WORDS, sources, us_views, regional_views)
-    objects.update(paired_words(ALIASES, sources, us_views, regional_views))
-    confirm_readers(version, image, us, retail, bindings, providers, sources, objects)
+    objects, words, aliases, readers = data_profile(profile)
+    objects.update(direct_words(words, sources, us_views, regional_views))
+    objects.update(paired_words(aliases, sources, us_views, regional_views))
+    confirm_readers(version, image, us, retail, bindings, providers, sources, objects, words, aliases, readers)
     for name, (address, size) in tables.items():
         if name in objects or name in bindings or sources[name]['size'] != size:
             raise ValueError('Conflicting SDK table: ' + name)

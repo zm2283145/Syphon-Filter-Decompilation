@@ -1,8 +1,8 @@
-"""Build a partial joint Italian MAIN ELF from fresh relocatable objects.
+"""Build a partial joint PAL MAIN ELF from fresh relocatable objects.
 
 Run python3 regional/joint/italian_main.py in the matching Linux environment
-with the Italian and US 1.0 disc inputs available. Outputs stay under
-local/build/regional/SCES_019.13_MAIN/joint/. With --sdk-dir, use PsyQ
+with the selected PAL and US 1.0 disc inputs. Italy is the default.
+Outputs stay under local/build/regional/<version>/joint/. With --sdk-dir, use PsyQ
 4.3 LIB objects and write to joint-sdk/ instead. --with-data adds verified
 initialized data labels and appends -data to the output directory name.
 --with-storage adds authenticated BSS fields in a -storage output
@@ -28,8 +28,7 @@ from sdk_functions import load_sdk_functions
 from italian_checks import check_call, check_named_call, original
 from italian_rotation import rotation_unit, sdk_rotation
 from italian_sections import SECTION_CALLS, confirm_interval, section_payload
-
-VERSION = 'SCES_019.13_MAIN'
+from pal_profiles import ITALIAN as VERSION, PROFILES, reviewed
 
 # These US assembly sources are self-contained. Require the exact same body in
 # both originals AND a named regional R_MIPS_26 call from retained C. Several
@@ -96,13 +95,13 @@ def bindings_for(ledger):
     return bindings
 
 
-def extra_units(folder, image, bindings, providers, spans, sdk_dir):
+def extra_units(folder, image, bindings, providers, spans, sdk_dir, profile):
     us = read_json(US_CONFIG)
     retail = US_EXE.read_bytes()
     if sha(retail) != us['original_executable_sha256']:
         raise ValueError('US retail fingerprint mismatch')
     by_name = {row['name']: row for row in us['functions']}
-    calls = dict(ASSEMBLY_CALLS)
+    calls = reviewed(ASSEMBLY_CALLS, profile.omitted_assembly)
     archives = {}
     if sdk_dir is not None:
         sdk = load_sdk_functions(us)
@@ -113,8 +112,7 @@ def extra_units(folder, image, bindings, providers, spans, sdk_dir):
                 by_name[row['name']] = row
             elif row['name'] in SECTION_CALLS:
                 by_name[row['name']] = row
-        calls.update(SDK_CALLS)
-        calls.update(SECTION_CALLS)
+        calls.update(reviewed(SDK_CALLS | SECTION_CALLS, profile.omitted_sdk))
     for name, (caller, offset) in calls.items():
         source = by_name[name]
         address = bindings[name]
@@ -146,7 +144,7 @@ def extra_units(folder, image, bindings, providers, spans, sdk_dir):
         else:
             extent = source['size']
         if spans[address]['size'] != extent:
-            raise ValueError('Provider extent differs from the Italian inventory: ' + name)
+            raise ValueError('Provider extent differs from the PAL inventory: ' + name)
         if name in SDK_CALLS or name in SECTION_CALLS:
             library = source['library']
             if library not in archives:
@@ -169,14 +167,17 @@ def extra_units(folder, image, bindings, providers, spans, sdk_dir):
 
 
 def joint_main(version, ledger, build, sdk_dir=None, with_data=False, with_storage=False):
+    if version['version'] != ledger['version'] or version['version'] not in PROFILES:
+        raise ValueError('Expected a matching PAL version and C ledger')
+    profile = PROFILES[version['version']]
     image = (ROOT / version['executable']).read_bytes()
     if sha(image) != version['executable_sha256']:
-        raise ValueError('Italian retail fingerprint mismatch')
+        raise ValueError('PAL retail fingerprint mismatch')
     config = matching_config(version, ledger)
     spans = {r['address']: r for r in function_spans(config)}
     total = sum(r['size'] for r in coverage(config))
     if total != version['text_size'] - sum(a['size'] for a in version['embedded_assets']):
-        raise ValueError('Italian code scope differs')
+        raise ValueError('PAL code scope differs')
     mode = 'joint-sdk' if sdk_dir is not None else 'joint'
     folder = build / (mode + ('-data' if with_data else '') + ('-storage' if with_storage else ''))
     folder.mkdir(exist_ok=True)
@@ -186,15 +187,15 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False, with_stora
     providers = {u.name: u for u in units}
     if (len(providers) != len(units) or len(units) != ledger['verified_functions']
             or sum(u.size for u in units) != ledger['verified_bytes']):
-        raise ValueError('Italian C ledger differs')
+        raise ValueError('PAL C ledger differs')
     for unit in units:
         span = spans[unit.start]
         if span['name'] != unit.name or span['size'] != unit.size:
             raise ValueError('C extent differs from inventory: ' + unit.name)
-    units.extend(extra_units(folder, image, bindings, providers, spans, sdk_dir))
+    units.extend(extra_units(folder, image, bindings, providers, spans, sdk_dir, profile))
     selected_data = set()
-    selected_asm = set(ASSEMBLY_CALLS)
-    selected_sdk = set(SDK_CALLS) | set(SECTION_CALLS) if sdk_dir is not None else set()
+    selected_asm = set(ASSEMBLY_CALLS) - profile.omitted_assembly
+    selected_sdk = set(SDK_CALLS | SECTION_CALLS) - profile.omitted_sdk if sdk_dir is not None else set()
     expected_imports = {}
     tables = {}
     if with_data and sdk_dir is not None:
@@ -221,16 +222,17 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False, with_stora
                 selected_asm.add(unit.name)
                 expected_imports[unit.name] = {('SQRT', 5, 0), ('SQRT', 6, 420)}
     if with_data:
-        from italian_data import ALIASES, OBJECTS, WORDS, data_units
-        selected_data = set(OBJECTS) | set(WORDS) | set(ALIASES) | set(tables)
-        data = list(data_units(folder, version, image, bindings, providers, ledger['global_symbols'], tables))
+        from italian_data import data_units, data_profile
+        objects, words, aliases, _ = data_profile(profile)
+        selected_data = set(objects) | set(words) | set(aliases) | set(tables)
+        data = list(data_units(folder, version, image, bindings, providers, ledger['global_symbols'], tables, profile))
         weapons, = (unit for unit in data if unit.name == 'gWeaponInfo')
         selected_data.update(weapons.bindings)
         expected_imports[weapons.name] = {(label, 2, 0) for label in weapons.bindings}
         units.extend(data)
     if with_storage:
         from italian_storage import add_fields
-        bounds = add_fields(units, providers, folder, image, version, ledger)
+        bounds = add_fields(units, providers, folder, image, version, ledger, profile)
     targets, excluded, imports, trace = {}, {}, {}, {}
     pool_owners = set()
     if tables:
@@ -297,6 +299,7 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False, with_stora
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--version', choices=PROFILES, default=VERSION, help='PAL build (default: Italian)')
     parser.add_argument('--sdk-dir', type=Path, help='optional local PsyQ 4.3 LIB directory')
     parser.add_argument('--with-data', action='store_true', help='include verified initialized data labels')
     parser.add_argument('--with-storage', action='store_true', help='include witnessed startup-cleared fields')
@@ -304,12 +307,12 @@ def main():
     if args.sdk_dir is not None and not args.sdk_dir.is_dir():
         parser.error('--sdk-dir must name a local directory')
     bootstrap()
-    version, = load_versions([VERSION])
+    version, = load_versions([args.version])
     ledger = ledger_for(version)
     if build_version(version, source_bodies(), use_cache=False):
-        raise ValueError('Italian C rebuild differs')
-    result = joint_main(version, ledger, BUILD / VERSION, args.sdk_dir, args.with_data, args.with_storage)
-    print(VERSION, 'partial joint link', result)
+        raise ValueError('PAL C rebuild differs')
+    result = joint_main(version, ledger, BUILD / args.version, args.sdk_dir, args.with_data, args.with_storage)
+    print(args.version, 'partial joint link', result)
 
 
 if __name__ == '__main__':
