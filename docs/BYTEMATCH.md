@@ -1461,7 +1461,18 @@ The same image checks a second, independent overlay area. MENU (ID 6)
 and MOVIE (ID 7) both begin at `0x8013d630`. The linker gives each its
 own load image and rejects direct references between them. The state-7
 entry in the ten-way `MainLoop` switch selects the call at `+0x1B0` to
-`MenuExecute`. This check links the eight-byte call and delay slot.
+`MenuExecute`. This image links the complete 1,416-byte loop with its
+64-byte filename and switch table. All ten targets must agree, including
+state three's movie guard, the priority-five message, both paths into
+`SysExecute`, and the TITLE and MENU entries. It also checks the calls
+to `SysInit` and `EGSDisplaySort` and includes all 46 TITLE functions.
+
+State seven in `SfSysStateApply` clears bit zero of `SfStreamFlags`
+before `SysStall`, which clears that same bit before streaming the
+overlay. With this bit clear `EGSDisplaySubdividePolys` skips the packet
+buffer addresses that overlap MENU and MOVIE. The proof checks both
+clears, the load call and the subdivision branch.
+
 The level-zero branch in `MenuApplyCheatCode` guards a read of SUBWAY's
 zoom object at `0x80149b04`. Both relocation halves and every direct
 branch entering the guard are checked.
@@ -1565,7 +1576,7 @@ jump and local relocation must agree. The 204 linked bytes include the
 zero word aligning the second table. Four trailing bytes remain outside
 the provider. The same checks cover the two switches in `DOORObjDispatch`
 and the filename before the switch in `MainLoop`. The complete door
-handler links in `DOOR-post.elf`. The full `MainLoop` remains open.
+handler links in `DOOR-post.elf`. The full loop is checked in `PARK2-state.elf`.
 
 `InterfaceAnimate` walks seven four-byte callbacks at `0x80011B8C`.
 `InterfaceMetersUpdate` uses byte loads into a separate eight-byte
@@ -1933,7 +1944,7 @@ for that list. These checks link `SortHMDs` and `iEGSDisplaySort`.
 `DISPLAY-call.elf` follows INIT's `LevelLoadCallback` through
 `TextUpdate`, `InterfaceAnimate` and the complete `EGSDisplaySort`.
 It also links the eight-byte call and delay slot at `0x80014A7C` in
-`MainLoop` to the same sorter. The remaining loop stays open.
+`MainLoop` to the same sorter. The complete loop links in `PARK2-state.elf`.
 The sorter uses the same five slots and the existing literal pool at
 `0x800138B0`. It compares a camera pointer against the address six
 bytes below camera one's flags. The comparison creates no camera

@@ -5197,6 +5197,7 @@ PARK_CLASSES = (
 
 
 PARK_SITES = {
+    ('MAIN', 'MainLoop'): ((0x15c, queued_post(5, 0x3406fffe, 0x3407fffe)),),
     ('INIT', 'ENTEROverlay'): ((0x724, queued_post(5, 0x3406fffe, 0x3407fffe, 0x2402ffff,
                               0x3c010000, 0xa0200000, 0x3c010000, 0xa0200000, 0x3c010000, 0xac220000)),),
     ('INIT', 'LevelFindModels'): ((0x460, queued_post(5, 0x3406fffe, 0x00123c00, 0x00073c03)),),
@@ -5483,6 +5484,19 @@ def queue_switch(caller, elf, code, rel, guarded):
     return start + 32
 
 
+def main_loop_switch(caller, elf, code):
+    """Verify all ten alternatives before accepting the indirect jump at +0x118."""
+    text, = (i for i, sec in enumerate(elf['sections']) if sec['name'] == '.text')
+    table, = (i for i, sec in enumerate(elf['sections']) if sec['name'] == '.rodata')
+    raw = elf['sections'][table]['data']
+    if (not local_table(elf, table, text, caller.size, caller)
+            or struct.unpack_from('<10I', raw, 24) != (
+                0x16c, 0x3f0, 0x3f0, 0x120, 0x1a0, 0x16c, 0x3f0, 0x1b0, 0x1fc, 0x3b8)
+            or struct.unpack_from('<2I', code, 0x12c) != (0x14400005, 0x24040004)):
+        raise ValueError('Unexpected MainLoop message switch')
+    return (0x118,)
+
+
 def queue_site(caller, post, refs, *, object_calls=False):
     """Check every call to the partial entry, including alternate paths into its setup."""
     key = caller.bank, caller.name
@@ -5538,13 +5552,16 @@ def queue_site(caller, post, refs, *, object_calls=False):
     if restore:
         restore_join(code, guarded)
     player_setup = key == ('INIT', 'InitLevelPlayerSetup')
-    switch = (door or player_use or player_setup or key in QUEUE_SWITCHES
+    loop = key == ('MAIN', 'MainLoop')
+    switch = (loop or door or player_use or player_setup or key in QUEUE_SWITCHES
               or key in LEVEL_SWITCHES or key == ('MAIN', 'InterfaceUpdate'))
     if player_setup and any(struct.unpack_from('<II', code, off) != (0x08000030, 0x24040011) for off in (0x50, 0x74)):
         raise ValueError('Unexpected player terrain post path')
     if bool(caller.table) != switch:
         raise ValueError('Unexpected message caller switch: ' + caller.name)
-    if door:
+    if loop:
+        computed = main_loop_switch(caller, elf, code)
+    elif door:
         computed = door_switches(caller, elf, code, rel, guarded)
     elif key == ('MAIN', 'PLAYERObjDispatch'):
         computed = player_switch(code, rel, elf['symbols'], guarded)
@@ -7784,6 +7801,26 @@ def enter_inputs(folder, key, units, names, pool, local, targets, bounds, levels
     return level_table_inputs(folder, key + 5, names, pool, local, targets, levels)
 
 
+def menu_packet_guard(units, targets):
+    """The MENU load clears the split-packet bit before the cache slot is reused."""
+    apply = units['MAIN', 'SfSysStateApply']
+    stall = units['MAIN', 'SysStall']
+    split = units['MAIN', 'EGSDisplaySubdividePolys']
+    state = targets['MAIN', apply.name, 'table']
+    if (struct.unpack_from('<I', state, 7 * 4) != (apply.start + 0x118,)
+            or any(u.bindings.get('SfStreamFlags') != 0x8012d97a for u in (apply, stall, split))):
+        raise ValueError('Unexpected menu stream guard')
+    check_storage_words(targets, 'MAIN', apply.name, 0x118, 0x10a0001d, 0, 0x3c048011, 0x24845ca8,
+                        0x3c028013, 0x9442d97a, 0x3c068001, 0x24c65ca0, 0x3042fffe, 0x3c018013, 0xa422d97a)
+    overlay_call_bytes(apply, 0x144, stall.name, 0x2405000e, stall)
+    check_storage_words(targets, 'MAIN', stall.name, 0x5c, 0x3c028013, 0x9442d97a, 0,
+                        0x3042fffe, 0x3c018013, 0xa422d97a)
+    overlay_call_bytes(stall, 0xa4, 'SysStreamTextureCacheOverlay', 0x27a40010,
+                       units['MAIN', 'SysStreamTextureCacheOverlay'])
+    check_storage_words(targets, 'MAIN', split.name, 0, 0x3c028013, 0x9042d97a)
+    check_storage_words(targets, 'MAIN', split.name, 0x20, 0x30500001, 0x320200ff, 0x1040000c, 0)
+
+
 def menu_transition(units, targets):
     """Verify state seven's menu entry and the level-zero-only zoom field."""
     loop, menu = units['MAIN', 'MainLoop'], units['MENU', 'MenuExecute']
@@ -7876,10 +7913,12 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
             k = names[bank, name]
             pool[k] = banks[bank][k]
     # The end-of-level path opens the save screen and starts the MOVIE card driver.
-    pool.update(banks['MOVIE'])
-    card = names['TITLE', 'TitleSetupCardScreen']
-    movie = {u.name: u for u in banks['MOVIE'].values() if u.code}
-    pool[card] = card_caller(pool[card], imports[card], movie)
+    cards = CARD_CALLS | TITLE_GAME_CARD_CALLS
+    pool, title_keys = title_card_inputs(pool, banks, imports, cards)
+    title_code = {n: pool[k] for n, k in title_keys.items() if pool[k].code}
+    for name in TITLE_CALLBACKS:
+        check_title_callbacks(pool[title_keys[name]], title_code)
+    check_new_game(targets)
     pool, state, local, bounds, last = state_inputs(image, pool, banks, imports, targets)
     messages = names['MAIN', 'D_80102AF4']
     handlers = complete_level_messages(pool[messages], by_name, targets)
@@ -7916,13 +7955,18 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
     expected[vector.bank, vector.name] = targets[source.bank, source.name][:vector.size]
     # State seven selects MENU. It shares the texture cache window with
     # MOVIE, independently from the higher level and TITLE window.
-    loop = pool.pop(names['MAIN', 'MainLoop'])
-    code = menu_transition(by_name, targets)
+    loop_key = names['MAIN', 'MainLoop']
+    loop = pool[loop_key]
+    menu_transition(by_name, targets)
+    menu_packet_guard(by_name, targets)
     entry = names['MENU', 'MenuExecute']
     pool.update(banks['MENU'])
-    menu_key = init + 6
-    call_probe(folder, menu_key, '__sf_main_menu', loop, 0x1b0, 'MenuExecute', code,
-               pool[entry], pool, local, expected)
+    movie_guard(loop, pool[names['MOVIE', 'D_MOVIE_80141A20']], pool[names['MAIN', 'SysStopMovie']])
+    calls = {0xb4: ('SysInit', init), 0x16c: ('SysExecute', names['MAIN', 'SysExecute']),
+             0x1a0: ('SfOvlEntry_80149CF4', title_keys['TitleExecute']),
+             0x4c8: ('EGSDisplaySort', names['MAIN', 'EGSDisplaySort'])}
+    for offset, (symbol, target) in calls.items():
+        overlay_call_bytes(loop, offset, symbol, 0, pool[target])
     priorities = {}
     for name in (*PARK_SITES, *OBJECT_SITES, *DOOR_SITES):
         k = start if name == ('MAIN', 'PLAYERObjDispatch') else names[name]
@@ -7932,7 +7976,7 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
             raise ValueError('Unexpected damage post reference')
     trace = {}
     closed, _, _ = select_providers(pool, local, trace, banks=(*STATE_HEADERS, 'MENU'))
-    needed, todo = set(), [state['ClearHeapBelow'], table_key, menu_key]
+    needed, todo = set(), [state['ClearHeapBelow'], table_key, loop_key]
     todo.extend(names['MAIN', n] for n in PARK_ROOTS)
     cas = names['INIT', 'CASAnimInit']
     check_storage_words(targets, 'MAIN', 'CASStartSequence', 0x520, 0x8fa80040, 0x00021140,
@@ -7940,7 +7984,7 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
     check_storage_words(targets, 'MAIN', 'CASStartSequence', 0x5e4, 0xaca2001c, 0xacb50020)
     overlay_call_bytes(pool[names['MAIN', 'PlayerFootCB']], 0xe0, 'SfOvlEntry_80148804', 0x324400ff,
                        pool[names['PARK', 'ParkPlayerSplash']])
-    todo.extend((hook, cas, init))
+    todo.extend((hook, cas, init, title_keys['TitleShutdown']))
     while todo:
         k = todo.pop()
         if k not in needed:
@@ -7950,7 +7994,8 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
         raise ValueError('Open damage/chained overlay dependencies')
     if trace['edges'][table_key] != class_providers:
         raise ValueError('Incomplete object dispatch table')
-    for bank, name in [(bank, name) for bank, _, name, _ in STATE_CLASSES] + [
+    title_roots = [('TITLE', 'TitleExecute'), ('TITLE', 'TitleShutdown')]
+    for bank, name in title_roots + [(bank, name) for bank, _, name, _ in STATE_CLASSES] + [
             (row['bank'], name) for row in report['INIT']['uncredited_briefings']
             for name in (row['record'], MISSION_ENTRIES[row['level']][0])]:
         provider = names[bank, name]
@@ -7988,8 +8033,11 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
     level_edges.update({('ENTEROverlay', 'titleOverlayId'), ('LevelLoadData', 'titleOverlayId'),
                         ('EGSDisplaySubdividePolys', 'titleOverlayId')})
     menu_calls = {(k, h) for k in linked for h in edges[k] if pool[k].bank != 'MENU' and pool[h].bank == 'MENU'}
-    if menu_calls != {(menu_key, entry)} or edges[menu_key] != {entry}:
-        raise ValueError('Unexpected menu entry')
+    if (menu_calls != {(loop_key, entry)} or priorities[loop_key] != 5
+            or not {target for _, target in calls.values()} <= edges[loop_key]
+            or len(title_code) != 46 or not {title_keys[n] for n in title_code} <= needed):
+        raise ValueError('Incomplete MainLoop dispatch')
+    level_edges.add(('MainLoop', 'TitleExecute'))
     if crossings != class_edges | level_edges | {('MenuApplyCheatCode', '__sf_bss_SUBWAY_80149b04'),
                      ('PlayerFootCB', 'ParkPlayerSplash'), ('SysSaveScreen', 'TitleOpenSaveScreen'), ('NPCIQEveryFrame', 'ChopperParticleBreath'), ('NPCIQEveryFrame', 'BaseextParticleBreath'),
                      ('ParticleUpdate', 'ChopperParticleBreath'), ('ParticleUpdate', 'BaseextParticleBreath'),
@@ -8005,7 +8053,13 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
         raise ValueError('Unexpected damage overlay crossing')
     movie_calls = {(pool[k].name, pool[h].name) for k in linked for h in edges[k]
                    if pool[k].bank != 'MOVIE' and pool[h].bank == 'MOVIE'}
-    if movie_calls != {('EGSDeviceControllerInit', 'MemCardInit'), ('InitStreamRequests', 'movieOverlayId'),
+    card_edges = {(name, target) for name, rows in cards.items() for _, target, _ in rows}
+    if movie_calls != card_edges | {('MainLoop', 'D_MOVIE_80141A20'), ('MainLoop', 'movieOverlayId'),
+                       ('SysMovieTransitionTick', 'movieOverlayId'),
+                       ('TitleAdvanceAttractMovie', 'D_MOVIE_80141A20'), ('TitleExecute', 'D_MOVIE_80141A20'),
+                       ('TitlePopModeUnlessBusy', 'D_MOVIE_80141A20'), ('TitleUpdateCardMenuSprites', 'D_MOVIE_80141A20'),
+                       ('TitleUpdateCardMenuSprites', 'D_MOVIE_80141A24'),
+                       ('EGSDeviceControllerInit', 'MemCardInit'), ('InitStreamRequests', 'movieOverlayId'),
                        ('EGSDisplayDraw', 'MoviePlayNextFrame'), ('EGSDisplaySubdividePolys', 'movieOverlayId'),
                        ('SysLoadOverlay', 'movieOverlayId'), ('SysLoadTextureCacheOverlay', 'movieOverlayId'),
                        ('SysStreamTextureCacheOverlay', 'movieOverlayId'), ('SysPlayMovie', 'MovieOpen'),

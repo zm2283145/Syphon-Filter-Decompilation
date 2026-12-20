@@ -1655,6 +1655,16 @@ def test_mixed_switches_require_every_target_both_bounds_and_only_the_internal_g
         assert not joint.local_table(elf, 1, 0, size, owner)
         buf[where] ^= 1
     if name == 'MainLoop':
+        struct.pack_into('<10I', table, 24, 0x16c, 0x3f0, 0x3f0, 0x120, 0x1a0, 0x16c, 0x3f0, 0x1b0, 0x1fc, 0x3b8)
+        struct.pack_into('<2I', code, 0x12c, 0x14400005, 0x24040004)
+        assert joint.main_loop_switch(owner, elf, code) == (0x118,)
+        # A legal local target is still invalid if it enters the middle of the priority setup.
+        for data, off in [(table, 0x24), (table, 0x28), (table, 0x34), (code, 0x12c), (code, 0x130)]:
+            value, = struct.unpack_from('<I', data, off)
+            struct.pack_into('<I', data, off, 0x148)
+            with pytest.raises(ValueError, match='MainLoop message switch'):
+                joint.main_loop_switch(owner, elf, code)
+            struct.pack_into('<I', data, off, value)
         table[1] ^= 1
         assert not joint.local_table(elf, 1, 0, size, owner)
 
@@ -4854,3 +4864,33 @@ def test_init_entry_calls_cannot_reuse_another_overlay():
     entry.bank = 'SUBWAY'
     with pytest.raises(ValueError, match='INIT entry code'):
         joint.enter_calls(None, entry, (), 0, {}, {}, {}, {})
+
+
+def test_menu_packet_buffer_requires_state_seven_to_clear_the_split_flag(monkeypatch):
+    apply = unit('SfSysStateApply', 0x80015e80, SfStreamFlags=0x8012d97a)
+    stall = unit('SysStall', 0x80015cf0, SfStreamFlags=0x8012d97a)
+    split = unit('EGSDisplaySubdividePolys', 0x800c964c, SfStreamFlags=0x8012d97a)
+    stream = unit('SysStreamTextureCacheOverlay', 0x80015bec)
+    units = {('MAIN', u.name): u for u in (apply, stall, split, stream)}
+    targets = {k: bytearray(0x154) for k in units}
+    table = targets['MAIN', apply.name, 'table'] = bytearray(44)
+    struct.pack_into('<I', table, 28, apply.start + 0x118)
+    struct.pack_into('<11I', targets['MAIN', apply.name], 0x118, 0x10a0001d, 0, 0x3c048011, 0x24845ca8,
+                     0x3c028013, 0x9442d97a, 0x3c068001, 0x24c65ca0, 0x3042fffe, 0x3c018013, 0xa422d97a)
+    struct.pack_into('<6I', targets['MAIN', stall.name], 0x5c, 0x3c028013, 0x9442d97a, 0,
+                     0x3042fffe, 0x3c018013, 0xa422d97a)
+    struct.pack_into('<2I', targets['MAIN', split.name], 0, 0x3c028013, 0x9042d97a)
+    struct.pack_into('<4I', targets['MAIN', split.name], 0x20, 0x30500001, 0x320200ff, 0x1040000c, 0)
+    calls = []
+    monkeypatch.setattr(joint, 'overlay_call_bytes', lambda *args: calls.append(args))
+    joint.menu_packet_guard(units, targets)
+    assert calls == [(apply, 0x144, stall.name, 0x2405000e, stall), (stall, 0xa4, stream.name, 0x27a40010, stream)]
+    for key, offset in [(('MAIN', apply.name, 'table'), 28), (('MAIN', apply.name), 0x138),
+                        (('MAIN', stall.name), 0x68), (('MAIN', split.name), 0x28)]:
+        targets[key][offset] ^= 1
+        with pytest.raises(ValueError):
+            joint.menu_packet_guard(units, targets)
+        targets[key][offset] ^= 1
+    split.bindings['SfStreamFlags'] += 2
+    with pytest.raises(ValueError, match='menu stream guard'):
+        joint.menu_packet_guard(units, targets)
