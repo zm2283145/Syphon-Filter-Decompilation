@@ -5901,6 +5901,191 @@ def mission_links(folder, units, resident, candidates, imports, targets, gp, fir
     return sorted(result, key=lambda r: r['level'])
 
 
+def player_message(folder, key, player, table, imports, targets):
+    """Link message 2 only, using both compiled views of the switch's first word."""
+    text_label, slot_label = '__sf_player_entry', '__sf_player_message2'
+    size = 0x104
+    elf = read_elf(player.path)
+    sections = elf['sections']
+    text_index, = (i for i, s in enumerate(sections) if s['name'] == '.text')
+    ro_index, = (i for i, s in enumerate(sections) if s['name'] == '.rodata.sfslot1')
+    switch = sections[ro_index]['data']
+    raw = targets['MAIN', table.name]
+    slot = player.row['rodata_slots'][1]
+    data, refs = word_relocations(table)
+    if (player.bank != 'MAIN' or player.start != 0x8002337c or player.size != 3604
+            or table.bank != 'MAIN' or table.start != 0x80010b58 or table.size != 176
+            or integer(slot['address']) != table.start or slot['size'] != 172
+            or matching.sha(raw[:172]) != slot['target_sha256']
+            or len(switch) != 176 or switch[172:] != bytes(4) or switch[:4] != struct.pack('<I', 0x8c)
+            or refs[0] != [('D_80023408', 2, 0, 0)] or data[:4] != bytes(4)
+            or table.bindings.get('D_80023408') != player.start + 0x8c):
+        raise ValueError('Unexpected player switch input')
+    rel, = (s['data'] for s in sections if s['name'] == '.rel.rodata.sfslot1')
+    if [(info & 255, elf['symbols'][info >> 8]['section'], elf['symbols'][info >> 8]['value'])
+            for off, info in struct.iter_unpack('<II', rel) if off == 0] != [(2, text_index, 0)]:
+        raise ValueError('Unexpected player message 2 relocation')
+    # Message 2 passes the 43-way bounds check with index zero. Keep both
+    # level-9 and ordinary paths through TargetInitGobj, then stop before
+    # the player-offset branch. Other message IDs are outside this check.
+    check_storage_words(targets, 'MAIN', player.name, 0x50, 0x96030000, 0x8c42000c, 0x2463fffe,
+                        0xafa00020, 0xafa20020, 0x2c62002b, 0x8e26000c, 0x10400361,
+                        0x00031080, 0x3c018001, 0x00220821, 0x8c220b58, 0, 0x00400008, 0,
+                        0x02202021, 0x0c054f62, 0x27a50020, 0x3c038013, 0x84630c88, 0x24020009,
+                        0x14620004, 0x02202021, 0x00002821, 0x08008d0f, 0x24060003, 0x00002821,
+                        0x24060001, 0x0c00c9e1, 0x24070001)
+    check_storage_words(targets, 'MAIN', player.name, size, 0x10620018)
+    code = sections[text_index]['data'][:size]
+    rel, = (s['data'] for s in sections if s['name'] == '.rel.text')
+    expected = {0x74: (5, ro_index, slot_label), 0x7c: (6, ro_index, slot_label),
+                0x90: (4, 0, 'SfOvlEntry_80153D88'), 0xb0: (4, text_index, text_label),
+                0xc0: (4, 0, 'TargetInitGobj'), 0x100: (7, 0, 'SfWord_80115E28')}
+    for off, name in ((0x34, 'gameObjectsInfo'), (0x98, 'gSysInfo'),
+                      (0xf0, 'gPlayerOffset'), (0xf8, 'SfByte_80116B7C')):
+        expected[off], expected[off + 4] = (5, 0, name), (6, 0, name)
+    relocs = []
+    for off, info in struct.iter_unpack('<II', rel):
+        if off >= size:
+            continue
+        symbol = elf['symbols'][info >> 8]
+        kind, index, name = expected.pop(off, (None, None, None))
+        if (info & 255 != kind or symbol['section'] != index or symbol['value']
+                or (not index and symbol['name'] != name)
+                or (index and symbol['type'] != 3)):
+            raise ValueError('Unexpected player entry relocation')
+        relocation = {4: 'R_MIPS_26', 5: 'R_MIPS_HI16', 6: 'R_MIPS_LO16', 7: 'R_MIPS_GPREL16'}[kind]
+        relocs.append(f'.reloc {text_label}+{off},{relocation},{name}')
+    if expected or struct.unpack_from('<I', code, 0xb0)[0] != 0x08000030:
+        raise ValueError('Incomplete player entry')
+    entry = Unit('MAIN', dict(name=text_label, address=player.start, size=size), None, True,
+                 dict(player.bindings, __sf_player_message2=table.start))
+    assemble_text(folder, key, entry, code, relocs)
+    imports[key] = inspect(entry, entry.path)
+    if not isinstance(imports[key], set):
+        raise ValueError('Invalid player entry')
+    word, imports[key + 1] = word_probe(folder, key + 1, table, slot_label, 0, 'D_80023408')
+    targets['MAIN', text_label] = targets['MAIN', player.name][:size]
+    targets['MAIN', slot_label] = raw[:4]
+    return entry, word
+
+
+def enter_object_setup(folder, key, enter, imports, targets):
+    """Keep the continuous range from the Gabe sector read to level message 1."""
+    start, end = 0x63c, 0x72c
+    expected = {}
+    for off, sym in ((0x63c, 'sf_enter_gLevData'), (0x64c, 'sf_enter_gGabeSector'),
+                     (0x65c, 'sf_enter_gExeTick'), (0x68c, 'sf_enter_eolfade_80116B25'),
+                     (0x694, 'sf_enter_eolstate_801168D8'), (0x6ac, 'gPlayerOffset'),
+                     (0x6c8, 'sf_enter_gameObjectsInfo'), (0x700, 'sf_enter_alerted_80116A95'),
+                     (0x708, 'sf_enter_failed_80116B24'), (0x710, 'sf_enter_word_80116B4C')):
+        expected[off], expected[off + 4] = (5, sym), (6, sym)
+    for off, name in ((0x654, 'CobjInit'), (0x664, 'SysExeTickQueueInit'), (0x66c, 'InitCreateRuntimes'),
+                      (0x674, 'LevelFindModels'), (0x67c, 'LevelSetupLights'), (0x684, 'CollisionInit'),
+                      (0x69c, 'AnimateInit'), (0x6a4, 'StringInitMessages'), (0x6dc, 'GameCameraActivateAndDisplay'),
+                      (0x6e4, 'GameCameraRequestCutToBehind'), (0x724, 'SysPostMessage')):
+        expected[off] = (4, 'sf_enter_' + name)
+    check_storage_words(targets, 'INIT', enter.name, 0x6d8, 0x8c450034, 0x0c00806a, 0x24040001, 0x0c00807c, 0,
+                        0x24040001, 0x24050005, 0x3406fffe, 0x3407fffe, 0x2402ffff,
+                        0x3c018011, 0xa0206a95, 0x3c018011, 0xa0206b24, 0x3c018011, 0xac226b4c,
+                        0xafa00010, 0xafa00014, 0xafa00018, 0x0c0054d9, 0xafa0001c)
+    elf = read_elf(enter.path)
+    text, = (s['data'] for s in elf['sections'] if s['name'] == '.text')
+    rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
+    label = '__sf_enter_objects'
+    entry = Unit('INIT', dict(name=label, address=enter.start + start, size=end - start), None, True, enter.bindings)
+    relocs = []
+    for off, info in struct.iter_unpack('<II', rel):
+        if not start <= off < end:
+            continue
+        sym, kind = elf['symbols'][info >> 8], info & 255
+        if sym['section'] or sym['value'] or expected.pop(off, None) != (kind, sym['name']):
+            raise ValueError('Unexpected object setup relocation')
+        relocation = {4: 'R_MIPS_26', 5: 'R_MIPS_HI16', 6: 'R_MIPS_LO16'}[kind]
+        relocs.append(f".reloc {label}+{off - start},{relocation},{sym['name']}")
+    if expected:
+        raise ValueError('Incomplete object setup')
+    assemble_text(folder, key, entry, text[start:end], relocs)
+    imports[key] = inspect(entry, entry.path)
+    if not isinstance(imports[key], set):
+        raise ValueError('Invalid object setup')
+    targets['INIT', label] = targets['INIT', enter.name][start:end]
+    return entry
+
+
+def object_post_path(models, post, targets):
+    """Check the counted object loop, priority-five selector and indirect class call."""
+    if (models.bindings.get('SysPostMessage') != post.start or post.start != 0x80015364
+            or post.bindings.get('gDispatchFunctions') != 0x801028a4):
+        raise ValueError('Unexpected object post binding')
+    check_storage_words(targets, 'INIT', models.name, 0x42c, 0x3c028011, 0x8c426a5c, 0, 0x18400014,
+                        0x00009021, 0x24040002, 0x24050005, 0x3406fffe, 0x00123c00, 0x00073c03,
+                        0xafa00010, 0xafa00014, 0xafa00018, 0x0c0054d9, 0xafa0001c, 0x26420001,
+                        0x00409021, 0x00021400, 0x3c038011, 0x8c636a5c, 0x00021403, 0x0043102a,
+                        0x1440ffef, 0x24040002)
+    check_storage_words(targets, 'MAIN', post.name, 0x118, 0x328300ff, 0x24020005, 0x1462005a, 0x3402ffff,
+                        0x1622000b, 0x3402fffe)
+    check_storage_words(targets, 'MAIN', post.name, 0x158, 0x1622000e, 0x3402fffd)
+    check_storage_words(targets, 'MAIN', post.name, 0x194, 0x16220014, 0x2402029a)
+    # Recipient 666 uses a separate slot. For ordinary object IDs the
+    # strides are 76 bytes per runtime, 20 per model and 4 per class.
+    check_storage_words(targets, 'MAIN', post.name, 0x1e8, 0x3c048010, 0x248428a4, 0x12220015,
+                        0x00111080, 0x00511021, 0x00021080, 0x00511023, 0x3c038011, 0x8c635ccc,
+                        0x00021080, 0x00431021, 0x8c430000, 0, 0x00031080, 0x00431021,
+                        0x3c038011, 0x8c636b98, 0x00021080, 0x00431021, 0x84420000, 0,
+                        0x00021080, 0x0800556c, 0x00441021, 0x24820a68, 0x8c430000, 0x324200ff,
+                        0xa7a20018, 0x328200ff, 0xa7a2001a, 0xafb3001c, 0xafb10020, 0xafb50024,
+                        0xafb60028, 0xafb7002c, 0x10600033, 0xafbe0030, 0x0060f809, 0x27a40018)
+
+
+def object_link(folder, units, imports, targets, gp, report, first, direct):
+    """Separate the class-zero message-2 proof from unrestricted dispatch."""
+    keys = {int(row['object'].split('.')[0]) for bank in ('MAIN', 'INIT')
+            for kind in ('providers', 'storage') for row in report[bank][kind]}
+    names = {(u.bank, u.name): k for k, u in enumerate(units)}
+    post = names['MAIN', 'sub_80015364']
+    models = names['INIT', 'LevelFindModels']
+    table = units[names['MAIN', 'D_801028A4']]
+    player = units[names['MAIN', 'PLAYERObjDispatch']]
+    switch = units[names['MAIN', 'D_80010B58']]
+    enter = units[names['INIT', 'ENTEROverlay']]
+    object_post_path(units[models], units[post], targets)
+    classes = DISPATCH_CLASSES + QUEUED_CLASSES
+    keys.update(names['MAIN', name] for _, name, _ in classes)
+    pool = {k: units[k] for k in keys | {models, post}}
+    local, expected = imports.copy(), targets.copy()
+    pool[first], pool[first + 1] = player_message(folder, first, player, switch, local, expected)
+    pool[first + 2] = enter_object_setup(folder, first + 2, enter, local, expected)
+    image = 'OBJECT-post'
+    slots = dispatch_inputs(folder, table, first + 3, pool, local, expected,
+                            classes=(('PLAYERObjDispatch', pool[first].name, (0,)),) + classes, image=image + '.elf')
+    trace = {}
+    closed, _, _ = select_providers(pool, local, trace)
+    needed, todo = set(), list(range(first + 2, first + 3 + len(slots)))
+    while todo:
+        k = todo.pop()
+        if k not in needed:
+            needed.add(k)
+            todo.extend(trace['edges'][k])
+    if not needed <= set(closed):
+        raise ValueError('Open object dispatch dependencies')
+    final = {}
+    linked, missing = link(folder, image, {k: pool[k] for k in sorted(needed)}, local, expected, gp, trace=final)
+    edges = final['edges']
+
+    def users(provider):
+        return {k for k in linked if provider in edges[k]}
+
+    queued = {names['MAIN', name] for _, name, _ in QUEUED_CLASSES}
+    if (missing or set(linked) != needed or not {post, models} <= edges[first + 2] or post not in edges[models]
+            or users(post) != queued | {models, first + 2} or any(direct.get(k) != 4 for k in queued)
+            or users(first + 3) != {post} or edges[first + 3] != {first} or users(first) != {first + 1, first + 3}
+            or users(first + 1) != {first} or edges[first + 1] != {first}
+            or not {names['INIT', 'PlayerInit'], names['MAIN', 'TargetInitGobj']} <= edges[first]):
+        raise ValueError('Invalid object dispatch providers')
+    return dict(image=image + '.elf', setup_size=pool[first + 2].size, class_id=0, message=2, priority=5,
+                player_entry_size=pool[first].size, complete_handlers=slots[1:])
+
+
 def queue_links(folder, units, imports, targets, gp, report):
     """Keep call-path evidence separate from all ordinary provider and byte counts."""
     post, = (u for u in units if u.bank == 'MAIN' and u.name == 'sub_80015364')
@@ -5932,6 +6117,8 @@ def queue_links(folder, units, imports, targets, gp, report):
     title_key = index + 1 + len(HOG_INPUTS)
     report['INIT']['uncredited_missions'] = mission_links(folder, units, resident, candidates, local, expected, gp,
                                                           first, direct, report, title_key + 1)
+    report['INIT']['uncredited_object_post'] = object_link(folder, units, imports, targets, gp, report,
+                                                            title_key + 44, direct)
     interface = resident.copy()
     multi, = (k for k in imports if units[k].bank == 'MAIN' and units[k].name == 'ObjectRefMultiSYSPOSTMSG0')
     helper = units[multi]

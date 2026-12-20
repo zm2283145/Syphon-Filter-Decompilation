@@ -1325,6 +1325,23 @@ offsets 8 and 4. The runtime callback targets remain unresolved. The
 report lists the three sites in `uncredited_level_posts` and gives no
 whole-function credit for these ranges.
 
+`OBJECT-post.elf` links 240 contiguous bytes at `ENTEROverlay+0x63C`.
+Eleven calls lead through runtime creation, model lookup, lights,
+collision, animation, camera setup and the first level message. The
+complete `LevelFindModels` posts message 2 with priority five in a
+counted loop. The complete 888-byte dispatcher uses the object's
+76-byte runtime record, its 20-byte model record and the model's
+class halfword to select the handler.
+
+For class zero, the actual first word of `D_801028A4` points at the
+260-byte entry range of `PLAYERObjDispatch`. Both the compiler switch
+and the data view at `0x80010B58` must relocate message 2 to entry
+offset `0x8C`. That path links `PlayerInit` and both argument choices
+for `TargetInitGobj`. It stops before the player-offset branch.
+The `INIT.uncredited_object_post` row separates this partial class from
+16 already checked class slots with complete handlers. Other player
+messages, recipient 666 and unresolved classes remain outside the proof.
+
 The report lists the functions, direct callers and priorities in
 `uncredited_queue`. A single priority remains an integer. Multiple
 calls or distinct paths into a call appear in instruction order.

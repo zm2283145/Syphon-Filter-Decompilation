@@ -3408,6 +3408,68 @@ def test_mission_entry_requires_all_direct_calls_and_an_uninterrupted_prefix(tmp
         joint.mission_entry(tmp_path, 1, entry, 3, imports, targets)
 
 
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_player_message_two_needs_both_views_of_the_switch_and_original_calls(tmp_path, monkeypatch):
+    player = unit('PLAYERObjDispatch', 0x8002337c)
+    player.path = tmp_path / 'player.o'
+    table = unit('D_80010B58', 0x80010b58, False, D_80023408=player.start + 0x8c)
+    table.row['size'] = 176
+    word = struct.pack('<I', player.start + 0x8c) + bytes(172)
+    slot = dict(address=table.start, size=172, target_sha256=matching.sha(word[:172]))
+    player.row.update(size=3604, rodata_slots=[{}, slot])
+    refs = {0: [('D_80023408', 2, 0, 0)]}
+    monkeypatch.setattr(joint, 'word_relocations', lambda t: (bytes(176), refs))
+    imports = {}
+    raw = bytearray(player.size)
+    struct.pack_into('<30I', raw, 0x50, 0x96030000, 0x8c42000c, 0x2463fffe, 0xafa00020, 0xafa20020,
+                     0x2c62002b, 0x8e26000c, 0x10400361, 0x00031080, 0x3c018001, 0x00220821, 0x8c220b58,
+                     0, 0x00400008, 0, 0x02202021, 0x0c054f62, 0x27a50020, 0x3c038013, 0x84630c88, 0x24020009,
+                     0x14620004, 0x02202021, 0x00002821, 0x08008d0f, 0x24060003, 0x00002821, 0x24060001,
+                     0x0c00c9e1, 0x24070001)
+    struct.pack_into('<I', raw, 0x104, 0x10620018)
+    targets = {('MAIN', player.name): raw, ('MAIN', table.name): word}
+    code = bytearray(0x104)
+    struct.pack_into('<I', code, 0xb0, 0x08000030)
+    for off in (0x90, 0xc0):
+        struct.pack_into('<I', code, off, 0x0c000000)
+    (tmp_path / 'player.bin').write_bytes(code)
+    relocs = ['.reloc PLAYERObjDispatch+144,R_MIPS_26,SfOvlEntry_80153D88',
+              '.reloc PLAYERObjDispatch+176,R_MIPS_26,.text',
+              '.reloc PLAYERObjDispatch+192,R_MIPS_26,TargetInitGobj',
+              '.reloc PLAYERObjDispatch+256,R_MIPS_GPREL16,SfWord_80115E28']
+    for off, lo, name in ((0x34, 0x38, 'gameObjectsInfo'), (0x74, 0x7c, '.rodata.sfslot1'),
+                          (0x98, 0x9c, 'gSysInfo'), (0xf0, 0xf4, 'gPlayerOffset'), (0xf8, 0xfc, 'SfByte_80116B7C')):
+        relocs.extend((f'.reloc PLAYERObjDispatch+{off},R_MIPS_HI16,{name}',
+                       f'.reloc PLAYERObjDispatch+{lo},R_MIPS_LO16,{name}'))
+
+    def check(case='.text + 0x8c', rows=relocs):
+        source = ['.text', 'PLAYERObjDispatch:', '.incbin "player.bin"', *rows,
+                  '.section .rodata.sfslot1,"a"', '.word ' + case, '.space 172', '']
+        subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', player.path],
+                       cwd=tmp_path, input='\n'.join(source).encode(), check=True)
+        return joint.player_message(tmp_path, 1, player, table, imports, targets)
+
+    entry, switch = check()
+    assert entry.size == 0x104 and entry.start == player.start
+    assert switch.size == 4 and switch.start == table.start
+    assert (switch.name, 5, 0) in imports[1] and (switch.name, 6, 0) in imports[1]
+    assert imports[2] == {('D_80023408', 2, 0)}
+    for case in ('0x8c', '.text + 0x90', '.rodata.sfslot1 + 0x8c'):
+        with pytest.raises(ValueError):
+            check(case=case)
+    for rows in (relocs[1:], relocs + [relocs[0]], [relocs[0].replace('53D88', '53D8C'), *relocs[1:]]):
+        with pytest.raises(ValueError):
+            check(rows=rows)
+    for off in (0x58, 0x64, 0x6c, 0x7c, 0x84, 0x90, 0xb0, 0xc4, 0x104):
+        raw[off] ^= 1
+        with pytest.raises(ValueError, match='storage witness'):
+            check()
+        raw[off] ^= 1
+    refs[0] = [('D_80023408', 4, 0, 0)]
+    with pytest.raises(ValueError, match='switch input'):
+        check()
+
+
 def test_mission_table_checks_the_active_bank_and_original_word_relocation(tmp_path, monkeypatch):
     table = unit('D_INIT_8014C128', 0x8014c128, False, D_801481F8=0x801481f8)
     table.bank = 'INIT'
