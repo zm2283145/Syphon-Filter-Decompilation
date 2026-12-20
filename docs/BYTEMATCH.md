@@ -998,6 +998,25 @@ spans 99,192 bytes before excluding 14 bytes each after `rsin_tbl` and
 `ratan_tbl` and eight each after `_spu_rev_startaddr` and `_spu_rev_param`.
 The three directory ranges exclude their media payloads.
 
+To reconstruct the individual overlay files after the audit, run
+`python3 tools/rebuild_overlays.py --source-only`. This checks 17
+complete files (269,316 bytes) against both discs, including SUBWAY,
+INIT and MOVIE. The packer orders the switched ELF sections by address
+within each physical bank. It appends zeros only for declared storage
+tails, and checks each resulting file size and digest. No implicit
+gap filling is allowed.
+
+Running `python3 tools/rebuild_overlays.py` also reconstructs TCACHE.
+The linked ID covers four bytes and the declared zero tail covers
+36,856 bytes. File offsets 4 through 7 remain unclassified. Only this
+mode takes those four bytes from the authenticated disc input and
+checks their separate digest. The result matches all 18 files
+(306,180 bytes). The archival span earns no source or data credit.
+
+Append `--write` to save the verified files locally under
+`local/rebuilt-overlays/source/BIN` or
+`local/rebuilt-overlays/archive/BIN`, respectively.
+
 MAIN data includes local switch tables. The counts exclude
 unowned storage, address-only imports, unresolved reference chains,
 multi-section providers, unbacked literals and 44 bytes of assembler fill on
