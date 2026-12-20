@@ -2920,11 +2920,11 @@ def test_use_object_requires_priority_three_on_both_arms(tmp_path):
         check()
 
 
-def test_death_view_request_needs_a_non_null_slot_and_full_position_copy():
+def test_explicit_camera_requests_need_a_non_null_slot_and_full_position_copy():
     targets = {}
 
     def emit(name, offset, *words):
-        data = targets.setdefault(('MAIN', name), bytearray(0x400))
+        data = targets.setdefault(('MAIN', name), bytearray(0xb00))
         struct.pack_into(f'<{len(words)}I', data, offset, *words)
 
     caller = 'GameCamDeathViewCASAnimCB'
@@ -2940,19 +2940,45 @@ def test_death_view_request_needs_a_non_null_slot_and_full_position_copy():
     emit('GameCameraSetMode', 0x28, 0x00a08821)
     emit('GameCameraSetMode', 0x44, 0x24020002, 0x16220009, 0xa3a30020, 0x27a40020,
          0x02002821, 0x8fa70060, 0x0c008264, 0x02603021)
+    emit('PlayerUseCAS', 0x614, 0x02602021, 0x02002821, 0x3c068012, 0x24c693f0,
+          0x00403821, 0x0c0093ff, 0)
+    emit('PlayerUseObjectLook', 0x14, 0x00c04021, 0x2402ffff, 0x10e2002b, 0xafbf0030,
+          0x2402029a, 0x10e20028, 0x00071080, 0x00471021, 0x00021080, 0x00471023,
+          0x3c058011, 0x8ca55ccc, 0x00021080, 0x00451021, 0x8c430000, 0, 0x00031080,
+          0x00431021, 0x3c038011, 0x8c636b98, 0x00021080, 0x00431021, 0x84430000,
+          0x24020077, 0x14620015, 0x24040001, 0x00071c00, 0x00031c03, 0x00031080,
+          0x00431021, 0x00021080, 0x00431023, 0x00021080, 0x00451021, 0x8c430018,
+          0x00002821, 0xafa30018, 0x8c43001c, 0x27a60018, 0xafa3001c, 0x8c420020,
+          0x01003821, 0xafa20020, 0x24020001, 0x0c007319, 0xafa20010)
+    emit('WeaponTaser', 0xa8c, 0x24040001, 0x02402821, 0x3c078012, 0x24e7c968,
+          0x0c00742b, 0x27a60060)
+    for wrapper, mode in (('GameCameraSetModeSnapToWall', 4), ('GameCameraSetModeFirstPerson', 10)):
+        emit(wrapper, 0, 0x27bdffc0, 0x8fa20050, 0xafb10034, 0x00a08821, 0xafb00030,
+              0x00c08021, 0xa3a40010, 0x27a40010, 0x24050000 | mode, 0xafbf003c,
+              0xafb20038, 0x0c008264, 0xa3a20028)
+    emit('SfGameCameraModeRequest', 0, 0x27bdffd8, 0xafb10014, 0x00808821,
+          0xafb00010, 0x00a08021, 0xafb20018, 0x00c09021, 0xafbf0020, 0xafb3001c)
+    emit('GameCameraAddRequest', 0, 0x27bdffe0, 0xafb20018, 0x00809021,
+          0xafb00010, 0x00a08021, 0xafb10014, 0x00008821, 0x12000029, 0xafbf001c)
     emit('SfGameCameraModeRequest', 0x24, 0x92220000, 0, 0x1040000c, 0x00e09821,
          0x02002021, 0x02402821, 0x0c0082a3, 0x02603021)
     emit('GameCameraAddRequest', 0x24, 0x10c00005, 0, 0x080082bd, 0x00c08821)
     emit('GameCameraAddRequest', 0x68, 0x12200016, 0x02402021, 0x0c00823d, 0x02002821,
          0x14400012, 0, 0xae320000, 0x8e020000, 0x8e030004, 0x8e040008, 0x8e05000c,
          0xae220004, 0xae230008, 0xae24000c, 0xae250010)
-    assert list(joint.death_camera_storage(targets)) == [
-        (0x80118438, 20, ('MAIN', caller, 0x378, 'SfData_80118438'))]
+    assert list(joint.camera_request_storage(targets)) == [
+        (0x80118438, 20, ('MAIN', caller, 0x378, 'SfData_80118438')),
+        (0x801193f0, 20, ('MAIN', 'PlayerUseCAS', 0x628, 'SfData_801193F0')),
+        (0x8011c968, 20, ('MAIN', 'WeaponTaser', 0xa9c, 'SfTaserCameraSlot'))]
     for name, off in ((caller, 0x378), ('GameCameraSetModeDeath', 0x2c), ('GameCameraSetMode', 0x58),
+                      ('PlayerUseCAS', 0x620), ('PlayerUseObjectLook', 0x14), ('PlayerUseObjectLook', 0x78),
+                      ('PlayerUseObjectLook', 0xb8), ('GameCameraSetModeSnapToWall', 0x20),
+                      ('WeaponTaser', 0xa98), ('WeaponTaser', 0xaa0), ('GameCameraSetModeFirstPerson', 0x2c),
+                      ('SfGameCameraModeRequest', 0x18), ('GameCameraAddRequest', 0x1c),
                       ('SfGameCameraModeRequest', 0x40), ('GameCameraAddRequest', 0x30), ('GameCameraAddRequest', 0xa0)):
         targets['MAIN', name][off] ^= 4
         with pytest.raises(ValueError, match='storage witness'):
-            list(joint.death_camera_storage(targets))
+            list(joint.camera_request_storage(targets))
         targets['MAIN', name][off] ^= 4
 
 

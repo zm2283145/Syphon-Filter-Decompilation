@@ -1110,8 +1110,8 @@ def npc_generator_storage(targets):
     yield 0x8012d688, 5 * 3, ('MAIN', name, 0x240, 'SfData_8012D688')
 
 
-def death_camera_storage(targets):
-    """The death view passes an explicit request slot instead of using the camera's four-slot pool."""
+def camera_request_storage(targets):
+    """Three views pass explicit request slots outside the camera's four-slot pool."""
     def check(name, off, *words):
         check_storage_words(targets, 'MAIN', name, off, *words)
 
@@ -1128,6 +1128,29 @@ def death_camera_storage(targets):
     check('GameCameraSetMode', 0x28, 0x00a08821)
     check('GameCameraSetMode', 0x44, 0x24020002, 0x16220009, 0xa3a30020, 0x27a40020,
           0x02002821, 0x8fa70060, 0x0c008264, 0x02603021)
+    # PlayerUseCAS passes a slot in a2. The type-119 camera path saves it
+    # in t0 until the snap-to-wall request, with the position on the stack.
+    check('PlayerUseCAS', 0x614, 0x02602021, 0x02002821, 0x3c068012, 0x24c693f0,
+          0x00403821, 0x0c0093ff, 0)
+    check('PlayerUseObjectLook', 0x14, 0x00c04021, 0x2402ffff, 0x10e2002b, 0xafbf0030,
+          0x2402029a, 0x10e20028, 0x00071080, 0x00471021, 0x00021080, 0x00471023,
+          0x3c058011, 0x8ca55ccc, 0x00021080, 0x00451021, 0x8c430000, 0, 0x00031080,
+          0x00431021, 0x3c038011, 0x8c636b98, 0x00021080, 0x00431021, 0x84430000,
+          0x24020077, 0x14620015, 0x24040001, 0x00071c00, 0x00031c03, 0x00031080,
+          0x00431021, 0x00021080, 0x00431023, 0x00021080, 0x00451021, 0x8c430018,
+          0x00002821, 0xafa30018, 0x8c43001c, 0x27a60018, 0xafa3001c, 0x8c420020,
+          0x01003821, 0xafa20020, 0x24020001, 0x0c007319, 0xafa20010)
+    # The taser passes its own slot directly in a3 with another non-null position.
+    check('WeaponTaser', 0xa8c, 0x24040001, 0x02402821, 0x3c078012, 0x24e7c968,
+          0x0c00742b, 0x27a60060)
+    for wrapper, mode in (('GameCameraSetModeSnapToWall', 4), ('GameCameraSetModeFirstPerson', 10)):
+        check(wrapper, 0, 0x27bdffc0, 0x8fa20050, 0xafb10034, 0x00a08821, 0xafb00030,
+              0x00c08021, 0xa3a40010, 0x27a40010, 0x24050000 | mode, 0xafbf003c,
+              0xafb20038, 0x0c008264, 0xa3a20028)
+    check('SfGameCameraModeRequest', 0, 0x27bdffd8, 0xafb10014, 0x00808821,
+          0xafb00010, 0x00a08021, 0xafb20018, 0x00c09021, 0xafbf0020, 0xafb3001c)
+    check('GameCameraAddRequest', 0, 0x27bdffe0, 0xafb20018, 0x00809021,
+          0xafb00010, 0x00a08021, 0xafb10014, 0x00008821, 0x12000029, 0xafbf001c)
     check('SfGameCameraModeRequest', 0x24, 0x92220000, 0, 0x1040000c, 0x00e09821,
           0x02002021, 0x02402821, 0x0c0082a3, 0x02603021)
     check('GameCameraAddRequest', 0x24, 0x10c00005, 0, 0x080082bd, 0x00c08821)
@@ -1135,6 +1158,8 @@ def death_camera_storage(targets):
           0x14400012, 0, 0xae320000, 0x8e020000, 0x8e030004, 0x8e040008, 0x8e05000c,
           0xae220004, 0xae230008, 0xae24000c, 0xae250010)
     yield 0x80118438, 20, ('MAIN', name, 0x378, 'SfData_80118438')
+    yield 0x801193f0, 20, ('MAIN', 'PlayerUseCAS', 0x628, 'SfData_801193F0')
+    yield 0x8011c968, 20, ('MAIN', 'WeaponTaser', 0xa9c, 'SfTaserCameraSlot')
 
 
 def cas_slot_storage(targets):
@@ -2334,7 +2359,7 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
                      polygon_storage, file_animation_storage, indexed_fields, hip_motion_storage,
                      collision_box_storage, collision_info_storage, sector_collision_storage,
                      fake_face_storage, collision_parameters,
-                     reverse_matrix_storage, stream_request_storage, death_camera_storage,
+                     reverse_matrix_storage, stream_request_storage, camera_request_storage,
                      los_hit_storage, list_storage, target_storage, scrim_rectangles, interface_storage, hud_storage,
                      scope_storage, stall_name_storage, movie_request_storage, strip_storage,
                      controller_storage, pad_packet_storage,

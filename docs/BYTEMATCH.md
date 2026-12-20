@@ -1125,7 +1125,7 @@ minus-four displacement requires no word before the slot array.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit. The MAIN data count excludes 138,352
+give no initialized data credit. The MAIN data count excludes 138,392
 bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the
@@ -1542,6 +1542,17 @@ The death view passes `0x80118438` through `GameCameraSetModeDeath`,
 `GameCameraAddRequest` uses this explicit slot. It stores the mode
 and four position words, establishing 20 bytes of MAIN storage.
 Other CAS lists remain outside this queue proof.
+
+Two more callers supply their own camera request slots. For a type
+119 camera, `PlayerUseCAS` passes `0x801193F0` to `PlayerUseObjectLook`.
+The helper preserves the address in `t0` while building a position
+on the stack, then passes it in `a3` to `GameCameraSetModeSnapToWall`.
+`WeaponTaser` passes `0x8011C968` directly to
+`GameCameraSetModeFirstPerson`. Both wrappers enable a request
+with a non-null position, for modes four and ten respectively. Each
+explicit slot receives the same 20-byte write. The four bytes before
+`SfCasHipTable` remain unclaimed. These checks establish storage
+only. Both callers still depend on other routines.
 
 `StringContactMeiXingMsg` selects a button from the nine labels at
 `0x8010BB18`. Its longest formatted contact prompt uses 18 literal bytes,
