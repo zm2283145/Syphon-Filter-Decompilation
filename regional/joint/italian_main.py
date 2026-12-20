@@ -5,7 +5,8 @@ with the Italian and US 1.0 disc inputs available. Outputs stay under
 local/build/regional/SCES_019.13_MAIN/joint/. With --sdk-dir, use PsyQ
 4.3 LIB objects and write to joint-sdk/ instead. --with-data adds verified
 initialized data labels and appends -data to the output directory name.
-This adds no matching credit.
+--with-storage adds authenticated BSS fields in a -storage output
+directory. This adds no matching credit.
 """
 import argparse
 from pathlib import Path
@@ -228,7 +229,7 @@ def rotation_unit(folder, image, bindings, providers, spans, sdk_dir):
     return provider, {table: (table_address, len(payload))}
 
 
-def joint_main(version, ledger, build, sdk_dir=None, with_data=False):
+def joint_main(version, ledger, build, sdk_dir=None, with_data=False, with_storage=False):
     image = (ROOT / version['executable']).read_bytes()
     if sha(image) != version['executable_sha256']:
         raise ValueError('Italian retail fingerprint mismatch')
@@ -238,7 +239,7 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False):
     if total != version['text_size'] - sum(a['size'] for a in version['embedded_assets']):
         raise ValueError('Italian code scope differs')
     mode = 'joint-sdk' if sdk_dir is not None else 'joint'
-    folder = build / (mode + '-data' if with_data else mode)
+    folder = build / (mode + ('-data' if with_data else '') + ('-storage' if with_storage else ''))
     folder.mkdir(exist_ok=True)
     bindings = bindings_for(ledger)
     units = [Unit('MAIN', row, build / row['name'] / 'function.o', True, bindings)
@@ -280,12 +281,18 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False):
         from italian_data import OBJECTS, WORDS, data_units
         selected_data = set(OBJECTS) | set(WORDS) | set(tables)
         units.extend(data_units(folder, version, image, bindings, providers, ledger['global_symbols'], tables))
+    if with_storage:
+        from italian_storage import add_fields
+        bounds = add_fields(units, providers, folder, image, version, ledger)
     targets, excluded, imports, trace = {}, {}, {}, {}
     pool_owners = set()
     if tables:
         literal_pool(units, folder, targets, image)
         pool_owners.add('EGSMath_VectorModulus')
     for key, unit in enumerate(units):
+        if unit.storage:
+            imports[key] = set()
+            continue
         targets['MAIN', unit.name] = original(image, unit.row)
         if ('rodata' in unit.row or 'rodata_slots' in unit.row) and unit.name not in pool_owners:
             excluded[key] = 'no verified regional .rdata section owner'
@@ -308,7 +315,7 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False):
     linked = [dict(name=units[k].name, address=hex(units[k].start), size=units[k].size,
                    object=f'{k}.o', kind='data' if not units[k].code else 'sdk' if units[k].row.get('library') else
                    'assembly' if units[k].row.get('asm_source') else 'code')
-              for k in keys]
+              for k in keys if not units[k].storage]
     if not pool_owners <= {r['name'] for r in linked if r['kind'] == 'code'}:
         raise ValueError('Constant pool owner lost during closure')
     if {r['name'] for r in linked if r['kind'] == 'assembly'} != selected_asm:
@@ -319,13 +326,18 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False):
         raise ValueError('Initialized data provider lost during closure')
     summary = dict(functions=sum(units[k].code for k in keys),
                    code=sum(units[k].size for k in keys if units[k].code),
-                   data=sum(units[k].size for k in keys if not units[k].code),
+                   data=sum(units[k].size for k in keys if not units[k].code and not units[k].storage),
                    assembly_functions=sum(r['kind'] == 'assembly' for r in linked),
                    assembly_bytes=sum(r['size'] for r in linked if r['kind'] == 'assembly'),
                    sdk_functions=sum(r['kind'] == 'sdk' for r in linked),
                    sdk_bytes=sum(r['size'] for r in linked if r['kind'] == 'sdk'),
                    functions_with_imports=sum(bool(imports[k]) for k in keys))
-    report = dict(MAIN=dict(**summary, providers=linked, storage=[],
+    storage = [dict(units[k].row, object=f'{k}.o') for k in keys if units[k].storage]
+    if with_storage:
+        if len(storage) != sum(u.storage for u in units):
+            raise ValueError('Lost storage fields during closure')
+        summary.update(clear_range=list(map(hex, bounds)), storage_bytes=sum(r['size'] for r in storage))
+    report = dict(MAIN=dict(**summary, providers=linked, storage=storage,
                             excluded_padding={units[k].name: units[k].padding for k in keys if units[k].padding},
                             excluded={units[k].name: reason for k, reason in excluded.items()}))
     report['MAIN'].update(version=version['version'], executable_sha256=version['executable_sha256'],
@@ -340,6 +352,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sdk-dir', type=Path, help='optional local PsyQ 4.3 LIB directory')
     parser.add_argument('--with-data', action='store_true', help='include verified initialized data labels')
+    parser.add_argument('--with-storage', action='store_true', help='include witnessed startup-cleared fields')
     args = parser.parse_args()
     if args.sdk_dir is not None and not args.sdk_dir.is_dir():
         parser.error('--sdk-dir must name a local directory')
@@ -348,7 +361,8 @@ def main():
     ledger = ledger_for(version)
     if build_version(version, source_bodies(), use_cache=False):
         raise ValueError('Italian C rebuild differs')
-    print(VERSION, 'partial joint link', joint_main(version, ledger, BUILD / VERSION, args.sdk_dir, args.with_data))
+    result = joint_main(version, ledger, BUILD / VERSION, args.sdk_dir, args.with_data, args.with_storage)
+    print(VERSION, 'partial joint link', result)
 
 
 if __name__ == '__main__':

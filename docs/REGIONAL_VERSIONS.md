@@ -1676,6 +1676,32 @@ bytes), twelve assembly functions (1,892 bytes), 26 SDK routines
 (2,944 bytes) and 89 data labels. These measurements belong to the
 partial ELF only. Regional data credit remains zero.
 
+### Startup-cleared storage
+
+Add `--with-storage` to any of those commands to include verified
+BSS fields. The output folder gains a `-storage` suffix. The startup
+entry and its four-byte clear loop establish the Italian bounds
+`[0x80117218, 0x8013e2d8)` and the global pointer. Each field must
+be addressed in both original releases through the corresponding
+named relocation in a freshly compiled Italian function. The verifier
+tracks direct GP accesses and adjacent high/low address pairs. For
+a formed address it follows straight-line accesses until a control
+transfer or register overwrite. No gaps or whole-structure sizes are
+inferred. The linker checks all 813 field contributions as NOBITS
+sections totaling 2,698 bytes. These occupy memory only and receive
+zero initialized-data credit.
+
+| Additional options with `--with-storage` | Linked functions | Code bytes | Initialized bytes |
+| --- | ---: | ---: | ---: |
+| None | 365 | 53,328 | 0 |
+| `--sdk-dir` | 427 | 67,492 | 0 |
+| `--with-data` | 492 | 70,424 | 368 |
+| `--sdk-dir` and `--with-data` | 650 | 113,868 | 19,622 |
+
+The largest build includes 612 C functions, 12 assembly functions,
+26 SDK routines and 89 initialized data labels. The storage option
+leaves the regional matching ledger and all earlier builds unchanged.
+
 ## Scope and reporting
 
 Each Japanese/PAL version covers its main executable core, from startup's call

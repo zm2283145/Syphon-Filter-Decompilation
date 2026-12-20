@@ -293,3 +293,68 @@ def test_arctangent_requires_two_consistent_indexes_and_three_local_jumps(fault)
         raw[{'different_table': 188, 'bad_index': 320, 'bad_load': 326, 'wrong_jump': 120}[fault]] ^= 1
     with pytest.raises(ValueError):
         arctan_table(raw, 0x80040000)
+
+
+@pytest.mark.parametrize('fault', ['stride', 'misaligned', 'empty', 'branch', 'gp'])
+def test_italian_storage_requires_startup_word_clear_and_gp(fault):
+    from italian_storage import startup
+    raw = bytearray(0x900)
+    struct.pack_into('<I', raw, 16, 0x80010000)
+    struct.pack_into('<I', raw, 24, 0x80010000)
+    struct.pack_into('<9I', raw, 0x800, 0x3c028010, 0x24420000, 0x3c038010, 0x24631000,
+                     0xac400000, 0x24420004, 0x0043082b, 0x1420fffc, 0)
+    struct.pack_into('<2I', raw, 0x87c, 0x3c1c8010, 0x279cf000)
+    assert startup(raw, 0x800ff000) == (0x80100000, 0x80101000)
+    raw[0x800 + {'stride': 20, 'misaligned': 4, 'empty': 13, 'branch': 28, 'gp': 128}[fault]] ^= (
+        0x10 if fault == 'empty' else 1)
+    with pytest.raises(ValueError, match='storage clear'):
+        startup(raw, 0x800ff000)
+
+
+@pytest.mark.parametrize('fault', ['wrong_us', 'wrong_italian', 'wrong_register', 'unaligned', 'outside', 'alias'])
+def test_storage_fields_require_paired_original_access(monkeypatch, fault):
+    from types import SimpleNamespace
+    import italian_storage as fields
+    unit = SimpleNamespace(bank='MAIN', name='example', path=None)
+    raw = struct.pack('<I', 0x8f820000)
+    elf = dict(symbols=[dict(name='word')], sections=[dict(name='.text', data=raw),
+               dict(name='.rel.text', data=struct.pack('<II', 0, 7))])
+    monkeypatch.setattr(fields, 'read_elf', lambda path: elf)
+    left, right = 0x80100000, 0x80102000
+    regional = {'word': right}
+    gp = right
+    bounds = (right, right + 4)
+    body = raw
+
+    def spans():
+        return list(fields.witnessed(unit, raw, body, {'word': left}, regional, left, gp,
+                                     (left, left + 4), bounds))
+
+    assert spans() == [((right, 4), ('MAIN', 'example', 0, 'word', 0))]
+    if fault == 'wrong_us':
+        left += 4
+        raw = struct.pack('<I', 0x8f820004)
+    elif fault == 'wrong_italian':
+        gp += 4
+    elif fault == 'wrong_register':
+        body = struct.pack('<I', 0x8c820000)
+    elif fault == 'unaligned':
+        gp += 1
+        regional['word'] = gp
+        bounds = (right, right + 8)
+    elif fault == 'outside':
+        bounds = (right, right + 3)
+    else:
+        regional = {'different': right}
+    assert not spans()
+
+
+def test_storage_fields_follow_only_verified_register_pairs_and_straight_line_loads():
+    from italian_storage import accesses, field_address
+    raw = struct.pack('<5I', 0x3c028011, 0x2442fff0, 0x8c430018, 0x03e00008, 0x8c44001c)
+    assert field_address(raw, 4, True, 0) == 0x8010fff0
+    assert field_address(raw, 0, True, 0) is None
+    assert accesses(raw, 4, {}) == {(24, 4)}
+    assert not accesses(raw, 4, {8: ('other', 6)})
+    wrong = struct.pack('<I', 0x3c038011) + raw[4:]
+    assert field_address(wrong, 4, True, 0) is None
