@@ -4339,15 +4339,16 @@ INIT_CALLS = (
 )
 
 
-def overlay_call_bytes(caller, site, symbol, delay, provider):
+def overlay_call_bytes(caller, site, symbol, delay, provider, *, named=False):
     elf = read_elf(caller.path)
     text, = (s for s in elf['sections'] if s['name'] == '.text')
     rel, = (s for s in elf['sections'] if s['type'] == 9 and s['name'] == '.rel.text')
     refs = [(off, info & 255, elf['symbols'][info >> 8]) for off, info in struct.iter_unpack('<II', rel['data'])
             if site <= off < site + 8]
     code = text['data'][site:site + 8]
+    matches = symbol == provider.name and symbol not in caller.bindings if named else caller.bindings.get(symbol) == provider.start
     if (elf['type'] != 1 or len(refs) != 1 or refs[0][:2] != (site, 4) or refs[0][2]['name'] != symbol
-            or refs[0][2]['section'] or refs[0][2]['value'] or caller.bindings.get(symbol) != provider.start
+            or refs[0][2]['section'] or refs[0][2]['value'] or not matches
             or struct.unpack('<II', code) != (0x0c000000, delay)):
         raise ValueError('Unexpected MAIN to overlay call relocation')
     return code
@@ -7201,9 +7202,9 @@ def chopper_npc_calls(units, targets, report):
                 raise ValueError('Bypassed CHOPPER level check')
     target = units['CHOPPER', 'ChopperTargeting']
     # This is a named external, unlike the anonymous, address-bound PARK2 call.
-    if target.start != 0x80149ac0 or target.name in sight.bindings:
+    if target.start != 0x80149ac0:
         raise ValueError('Unexpected CHOPPER targeting provider')
-    overlay_call_bytes(replace(sight, bindings={target.name: target.start}), 0x230, target.name, 0x001080c2, target)
+    overlay_call_bytes(sight, 0x230, 'ChopperTargeting', 0x001080c2, target, named=True)
     elf = read_elf(spawn.path)
     rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
     refs = [(off, info & 255) for off, info in struct.iter_unpack('<II', rel)

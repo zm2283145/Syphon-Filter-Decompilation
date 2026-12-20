@@ -3095,6 +3095,55 @@ def test_level_objectives_require_the_checkpoint_chain_and_no_unreviewed_posts(t
         check()
 
 
+def test_npc_screen_position_requires_both_outputs_and_the_original_parameter():
+    caller, project = 'NPCGenerate', 'EGSDisplayTransformWorldPointToScreen'
+    targets = {('MAIN', caller): bytearray(0x18c), ('MAIN', project): bytearray(0x100)}
+    words = ((caller, 0x144, 0x3c108012, 0x2610cf18, 0x8c450000, 0x0c032d09, 0x02003021),
+             (project, 0x18, 0x00c08821),
+             (project, 0x90, 0x8e240004, 0x8e250008, 0x0c031b64, 0xae220000),
+             (project, 0xf4, 0x0c031b53, 0xafa40034, 0xae220004),
+             (caller, 0x178, 0x8c42cf20), (caller, 0x188, 0x8e020000))
+    for name, off, *values in words:
+        struct.pack_into(f'<{len(values)}I', targets['MAIN', name], off, *values)
+    assert list(joint.npc_screen_storage(targets)) == [(0x8011cf18, 8, ('MAIN', caller, 0x150, 'SfData_8011CF18'))]
+    for name, off in ((caller, 0x148), (caller, 0x154), (project, 0x18), (project, 0x9c), (project, 0xfc)):
+        targets['MAIN', name][off] ^= 1
+        with pytest.raises(ValueError, match='storage witness'):
+            list(joint.npc_screen_storage(targets))
+        targets['MAIN', name][off] ^= 1
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_interface_mode_switch_and_both_post_paths(tmp_path):
+    post = unit('sub_80015364', 0x80015364)
+    name = 'InterfaceUpdate'
+    client = unit(name, 0x8003fb0c, SysPostMessage=post.start, SfInterfaceMode=0x80115f3c)
+    client.row['size'] = 0x138
+    client.table = dict(size=40)
+    code = bytearray(0x138)
+    struct.pack_into('<13I', code, 0xa8, 0x08000042, 0x2404000e, 0x8f830000, 0, 0x2c62000a, 0x1040000f,
+                     0x00031080, 0x3c010000, 0x00220821, 0x8c220000, 0, 0x00400008, 0)
+    struct.pack_into('<9I', code, 0x104, 0x2404000e, *joint.queued_post(4, 0x3406fffe, 0x3407fffe))
+    slots = [f'.word .text+{v}' for v in (252, 252, 220, 220, 252, 236, 252, 252, 252, 252)]
+
+    def check():
+        native_sdk.assemble_text(tmp_path, 0, client, code, [
+            f'.reloc {name}+0xa8,R_MIPS_26,.text', f'.reloc {name}+0xb0,R_MIPS_GPREL16,SfInterfaceMode',
+            f'.reloc {name}+0xc4,R_MIPS_HI16,.rodata', f'.reloc {name}+0xcc,R_MIPS_LO16,.rodata',
+            f'.reloc {name}+0x120,R_MIPS_26,SysPostMessage', '.section .rodata', *slots, '.text'])
+        return joint.queue_site(client, post, {('SysPostMessage', 4, 0)}, object_calls=True)
+
+    assert check() == ('SysPostMessage', 4)
+    for off in (0xa8, 0xb0, 0xb8, 0xbc, 0xd4, 0x108):
+        code[off] ^= 1
+        with pytest.raises(ValueError):
+            check()
+        code[off] ^= 1
+    slots[5] = '.word .text+0x10c'
+    with pytest.raises(ValueError, match='message caller switch'):
+        check()
+
+
 def test_second_sorted_los_slot_requires_a_real_neighbor_read_and_swap():
     targets = {}
 
@@ -3810,6 +3859,8 @@ def test_park_and_title_headers_are_exclusive_and_cross_relocations_are_rejected
     add(4, 'park2OverlayId', 'PARK2', 0x80146630, 17)
     add(5, 'parkData', 'PARK2', 0x80148e40, 5)
     add(6, 'titleData', 'TITLE', 0x80146634, 6)
+    add(7, 'chopperOverlayId', 'CHOPPER', 0x80146630, 12)
+    add(8, 'chopperData', 'CHOPPER', 0x80149ac0, 8)
 
     def link():
         return joint.link(tmp_path, 'PARK2-state', units, imports, targets, 0x80115c68, trace={},
@@ -3822,6 +3873,15 @@ def test_park_and_title_headers_are_exclusive_and_cross_relocations_are_rejected
     with pytest.raises(ValueError, match='overlay identifier'):
         link()
     targets['PARK2', 'park2OverlayId'] = struct.pack('<I', 17)
+    targets['CHOPPER', 'chopperOverlayId'] = struct.pack('<I', 17)
+    with pytest.raises(ValueError, match='overlay identifier'):
+        link()
+    targets['CHOPPER', 'chopperOverlayId'] = struct.pack('<I', 12)
+    for provider, target in (('titleData', 0x80146634), ('parkData', 0x80148e40)):
+        add(8, 'chopperData', 'CHOPPER', 0x80149ac0, target, provider)
+        with pytest.raises(subprocess.CalledProcessError):
+            link()
+    add(8, 'chopperData', 'CHOPPER', 0x80149ac0, 8)
     add(5, 'parkData', 'PARK2', 0x80148e40, 0x80146634, 'titleData')
     # An otherwise resolvable, correctly placed word must fail at GNU ld.
     with pytest.raises(subprocess.CalledProcessError):

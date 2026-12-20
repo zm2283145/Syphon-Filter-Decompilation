@@ -946,8 +946,8 @@ them and no CI artifact carries them.
 
 The 1,805 tracked US MAIN functions in `config/ps1_matching.json` span
 691,992 bytes. Of these, 1,497 functions (479,556 bytes) link in
-`MAIN.elf`. Another 241 functions (145,500 bytes) link in full only
-in a specific bank or message context. 67 functions (66,936 bytes)
+`MAIN.elf`. Another 297 functions (196,456 bytes) link in full only
+in a specific bank or message context. 11 functions (15,980 bytes)
 still lack a full linked body. This check requires the function name,
 start address, full section size and SHA-256 to agree with the tracked
 row. A partial entry or call site cannot satisfy it. Repeated copies
@@ -1148,7 +1148,7 @@ minus-four displacement requires no word before the slot array.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit. The MAIN data count excludes 139,975
+give no initialized data credit. The MAIN data count excludes 139,983
 bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the
@@ -1418,12 +1418,12 @@ selects a distinct branch for class 62. Every switch relocation and
 all 14 posts in the two handlers and their movement updates must match.
 The report records these priorities in `INIT.uncredited_doors`.
 
-`PARK2-state.elf` checks the damage path with two mutually exclusive
-overlays. At runtime PARK2 and TITLE both start at `0x80146630`.
-GNU ld places their actual ID words 17 and 21 at that address with
-`OVERLAY` and keeps the load images separate. `NOCROSSREFS` rejects
-direct relocations between every pair of PARK2 and TITLE sections.
-Only the two ID words share an address in this proof. The ordinary
+`PARK2-state.elf` checks the damage and NPC paths with three mutually
+exclusive overlays. At runtime PARK2, TITLE and CHOPPER all start at
+`0x80146630`. GNU ld places their actual ID words 17, 21 and 12 at that
+address with `OVERLAY` and keeps the load images separate.
+`NOCROSSREFS` rejects direct relocations between every pair of sections
+from different banks. Only the ID words share an address. The ordinary
 overlap and alias checks still apply to every other provider.
 
 The guard in `DamageGOBJ` requires level 4 for its call to
@@ -1433,6 +1433,14 @@ is separately reached from the memory card interface. The report lists
 each bank's section names under `MAIN.uncredited_park_damage`. This
 checks the relocations under those distinct residency conditions.
 It cannot establish which bank the live game has loaded at a given tick.
+
+The level-nine branches guard the `ChopperTargeting` call in
+`NPCLosCheck` and the `chopperPos+4` read in `NPCGenerate`. The latter
+passes `0x8011cf18` to the screen projector, whose two coordinate stores
+account for eight additional startup-clear bytes. `InterfaceUpdate`
+reaches these routines through the NPC checks. Its ten switch targets,
+interface mode load and priority-four message setup are verified in
+the same image.
 
 The same image checks all 108 action descriptors and follows every
 nonzero sequence pointer to its terminator. It links `PlayerCASInit`,
