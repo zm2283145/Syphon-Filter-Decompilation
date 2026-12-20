@@ -998,6 +998,34 @@ spans 99,192 bytes before excluding 14 bytes each after `rsin_tbl` and
 `ratan_tbl` and eight each after `_spu_rev_startaddr` and `_spu_rev_param`.
 The three directory ranges exclude their media payloads.
 
+To rebuild the US executable after the audit, point the packer at an
+extracted COMMON folder or supply a private US data track with
+`--disc`. Both inputs work with either revision.
+
+```sh
+python3 tools/rebuild_us.py --common /path/to/COMMON --source-overlays --write
+python3 tools/rebuild_us.py --disc /path/to/track.bin --with-overlays --write
+```
+
+The packer generates the 2,048-byte PS-X EXE header using the linked
+SNMAIN entry. The remaining file consists of 922,340 linked bytes,
+573,580 media bytes from INTRFACE.HOG, SPFX.HOG and PCHAN.HOG, and
+302,224 zero bytes. The only zero spans are 12 bytes of presumed
+padding, 44 bytes of assembler alignment, the gap from `0x80116628`
+to `0x80160000`, and 640 bytes of final sector alignment. All file
+offsets must be covered exactly once. The HOG directories come from
+the link because the two TIM archives on disc carry different timestamps.
+Each directory and its COMMON payload must reproduce the authenticated
+embedded archive digest. The packer compares the complete 1,800,192-byte
+`SCUS_942.40` against both original files after assembly.
+
+Without `--write` the command only verifies. The output folders under
+`local/build/ps1/rebuilt/` are `exe` for the executable alone, `source`
+for the executable with 17 overlays, and `archive` for all 18 including
+the four unclassified TCACHE bytes described below. The command reads
+the selected disc without changing it. This verifies reconstructed
+files and makes no claim about live execution.
+
 To reconstruct the individual overlay files after the audit, run
 `python3 tools/rebuild_overlays.py --source-only`. This checks 17
 complete files (269,316 bytes) against both discs, including SUBWAY,
