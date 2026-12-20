@@ -61,7 +61,7 @@ def confirm_slots(path, sites):
         symbol = obj['symbols'][info >> 8]
         if (off in witnessed or info & 255 != 2 or symbol['section'] or symbol['value']
                 or payload[off:off + 4] != bytes(4)):
-            raise ValueError('Unexpected weapon pointer relocation')
+            raise ValueError('Unexpected table pointer relocation')
         witnessed[off] = symbol['name']
     if witnessed != sites:
-        raise ValueError('Weapon pointers do not match C labels')
+        raise ValueError('Table pointers do not match C labels')

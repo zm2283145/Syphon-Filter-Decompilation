@@ -211,7 +211,7 @@ def compile_source(directory, path, compiler, us, version, standalone):
     return asm
 
 
-def data_units(folder, version, image, bindings, providers, globals_, tables, profile):
+def data_units(folder, version, image, bindings, providers, globals_, tables, profile, sprites):
     us = read_json(US_CONFIG)
     retail = US_EXE.read_bytes()
     spec = load_main_data(us, image=retail)
@@ -234,6 +234,11 @@ def data_units(folder, version, image, bindings, providers, globals_, tables, pr
             raise ValueError('Conflicting weapon label: ' + name)
         objects[name] = (name, 0, sources[name]['size'])
     bindings = {**bindings, **labels}
+    for name, (address, _) in sprites.items():
+        if name in objects or name in bindings:
+            raise ValueError('Conflicting texture provider: ' + name)
+        objects[name] = (name, 0, sources[name]['size'])
+    bindings = {**bindings, **{name: address for name, (address, _) in sprites.items()}}
     directory = folder / 'data'
     directory.mkdir(exist_ok=True)
     units = []
@@ -251,6 +256,16 @@ def data_units(folder, version, image, bindings, providers, globals_, tables, pr
             continue
         symbol, offset, size = objects[unit.name]
         address = bindings[symbol] + offset
+        if unit.name in sprites and sprites[unit.name][1]:
+            references = sprites[unit.name][1]
+            if unit.padding or size != unit.size or size != 4 * len(references) or unit.row['section'] != '.data':
+                raise ValueError('Incorrect texture pointer array: ' + unit.name)
+            confirm_slots(unit.path, references)
+            imports = {key: bindings[key] for key in references.values()}
+            row = dict(unit.row, address=hex(address), target_sha256=sha(extract(image, address, size)),
+                       symbols={key: hex(pos) for key, pos in imports.items()})
+            yield Unit('MAIN', row, unit.path, False, imports)
+            continue
         if unit.name == 'gWeaponInfo':
             if unit.padding or size != unit.size or unit.row['section'] != '.data':
                 raise ValueError('Incorrect weapon table size')

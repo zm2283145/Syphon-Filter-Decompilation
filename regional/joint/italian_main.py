@@ -6,7 +6,8 @@ Outputs stay under local/build/regional/<version>/joint/. With --sdk-dir, use Ps
 4.3 LIB objects and write to joint-sdk/ instead. --with-data adds verified
 initialized data labels and appends -data to the output directory name.
 --with-storage adds authenticated BSS fields in a -storage output
-directory. This adds no matching credit.
+directory. Combining --with-data and --with-storage also needs US 1.0 and
+selected PAL BIN/INIT.OVL inputs. This adds no matching credit.
 """
 import argparse
 from pathlib import Path
@@ -221,11 +222,23 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False, with_stora
             else:
                 selected_asm.add(unit.name)
                 expected_imports[unit.name] = {('SQRT', 5, 0), ('SQRT', 6, 420)}
+    sprites, sprite_fields = {}, []
+    if with_data and with_storage:
+        from pal_textures import texture_provider
+        texture, sprites, sprite_fields = texture_provider(folder, version, ledger, bindings, providers, image)
+        expected_imports[texture.name] = {(label, 2, 0) for label in texture.bindings}
+        units.append(texture)
     if with_data:
         from italian_data import data_units, data_profile
         objects, words, aliases, _ = data_profile(profile)
         selected_data = set(objects) | set(words) | set(aliases) | set(tables)
-        data = list(data_units(folder, version, image, bindings, providers, ledger['global_symbols'], tables, profile))
+        data = list(data_units(folder, version, image, bindings, providers, ledger['global_symbols'], tables, profile, sprites))
+        if sprites:
+            selected_data.add(texture.name)
+            selected_data.update(sprites)
+            for name, (_, sites) in sprites.items():
+                if sites:
+                    expected_imports[name] = {(label, 2, 0) for label in sites.values()}
         weapons, = (unit for unit in data if unit.name == 'gWeaponInfo')
         selected_data.update(weapons.bindings)
         expected_imports[weapons.name] = {(label, 2, 0) for label in weapons.bindings}
@@ -239,7 +252,7 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False, with_stora
             selected_data.add(camera.name)
             expected_imports[camera.name] = {(name, 2, 0) for name in camera.bindings}
             units.append(camera)
-        bounds = add_fields(units, providers, folder, image, version, ledger, profile, camera_field)
+        bounds = add_fields(units, providers, folder, image, version, ledger, profile, camera_field, sprite_fields)
     targets, excluded, imports, trace = {}, {}, {}, {}
     pool_owners = set()
     if tables:

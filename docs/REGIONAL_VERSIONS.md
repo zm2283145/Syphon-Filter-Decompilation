@@ -1748,15 +1748,16 @@ The snap-to-wall camera routine also loads one word through `gCamera`
 after a GP-relative pointer load and its delay slot. The startup clear
 must cover the 3,400 bytes passed to `memset` by `CameraInit`. Only the
 four bytes of the observed word enter the storage set. The Italian
-link checks 812 NOBITS contributions totaling 34,100 bytes.
+link checks 812 NOBITS contributions totaling 34,100 bytes without
+initialized data and 819 totaling 38,752 bytes with initialized data.
 These occupy memory only and receive zero initialized-data credit.
 
 | Additional options with `--with-storage` | Linked functions | Code bytes | Initialized bytes |
 | --- | ---: | ---: | ---: |
 | None | 380 | 57,780 | 0 |
 | `--sdk-dir` | 450 | 73,312 | 0 |
-| `--with-data` | 551 | 89,020 | 1,600 |
-| `--sdk-dir` and `--with-data` | 769 | 157,560 | 20,854 |
+| `--with-data` | 556 | 89,744 | 2,940 |
+| `--sdk-dir` and `--with-data` | 784 | 165,944 | 22,194 |
 
 Combining `--with-storage` and `--with-data` links the complete 12-byte
 camera initializer. The compiler builds the published US label and
@@ -1768,8 +1769,26 @@ the original call that passes the view next to the camera pointer,
 and the path through `CameraInit` to `EGSCameraCreate`. This adds no
 matched data credit or claim on unverified caller bodies.
 
-The largest build includes 725 C functions, 12 assembly functions,
-32 SDK routines and 120 initialized data labels. The storage option
+Using both options also requires the extracted US 1.0 and selected PAL
+`BIN/INIT.OVL` inputs. The verifier checks both file hashes and the
+unique five-row call to `SetupMultiTextures` within the original INIT
+texture-loading sequence. It links six MAIN routines against both
+originals to verify the texture stride, foot effects and temporary
+sprite arrays. The eight storage ranges cover 58 texture records,
+two foot effects, 42 temporary records and their 42 lengths. One
+previously observed word falls inside these ranges.
+
+The compiler builds the US table and
+[the PAL initializer](../regional/joint/pal_textures.c) separately.
+The verifier checks all 324 bytes, ten pointer relocations and twelve
+excluded alignment bytes. The twelve visible compass marks move down
+eight pixels. The four blank marks, 26 bullet IDs and eight interface
+counters stay unchanged. Five pointer arrays reference 57 contiguous
+sprite names and a separate empty string. These 64 labels add 1,340
+initialized bytes without claiming INIT code.
+
+The largest build includes 740 C functions, 12 assembly functions,
+32 SDK routines and 184 initialized data labels. The storage option
 leaves the regional matching ledger unchanged.
 
 ### Reusing the Italian link checks across PAL
@@ -1796,11 +1815,11 @@ a required provider after a failed comparison.
 
 | PAL build | Linked functions | Code bytes | Initialized bytes | Startup-cleared bytes |
 | --- | ---: | ---: | ---: | ---: |
-| English | 693 | 146,436 | 20,718 | 11,243 |
-| French | 689 | 145,180 | 20,710 | 11,231 |
-| German | 689 | 145,180 | 20,710 | 11,231 |
-| Italian | 769 | 157,560 | 20,854 | 34,100 |
-| Spanish | 689 | 145,180 | 20,710 | 11,231 |
+| English | 698 | 147,160 | 22,058 | 15,895 |
+| French | 694 | 145,904 | 22,050 | 15,883 |
+| German | 694 | 145,904 | 22,050 | 15,883 |
+| Italian | 784 | 165,944 | 22,194 | 38,752 |
+| Spanish | 694 | 145,904 | 22,050 | 15,883 |
 
 These partial ELF totals use all three options. Identical counts can
 cover different addresses and code fingerprints. Each version must
