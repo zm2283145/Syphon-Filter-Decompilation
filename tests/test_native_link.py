@@ -4946,3 +4946,32 @@ def test_startup_stack_mask_requires_ram_size_relocations_and_stack_destination(
             assert refs == {(symbol, 5, 0), (symbol, 6, 0)}
         else:
             assert refs == 'fixed address instruction'
+
+
+def test_switched_image_needs_a_unique_complete_body_in_each_tracked_bank():
+    first = unit('entry', 0x80147000)
+    first.bank = 'SUBWAY'
+    other = unit('entry', 0x80147000)
+    other.bank = 'PARK'
+    archive = unit('sdk', 0x800e4000)
+    archive.row['library'] = 'LIBSN.LIB'
+    raw = {('SUBWAY', 'entry'): bytes(8), ('PARK', 'entry'): bytes(range(8))}
+    for u in (first, other):
+        u.row['target_sha256'] = matching.sha(raw[u.bank, u.name])
+    rows = [first, other, archive]
+    pool = {2: first, 5: other}
+    assert joint.tracked_inputs(rows, pool, raw) == {2, 5}
+    with pytest.raises(ValueError, match='Duplicate tracked'):
+        joint.tracked_inputs(rows + [first], pool, raw)
+    with pytest.raises(ValueError, match='Missing tracked'):
+        joint.tracked_inputs(rows, {2: first}, raw)
+    wrong = unit('entry', first.start + 4)
+    wrong.bank = first.bank
+    for u in (wrong, joint.replace(first, padding=4), joint.replace(first, code=False)):
+        with pytest.raises(ValueError, match='Wrong tracked'):
+            joint.tracked_inputs(rows, {2: u, 5: other}, raw)
+    with pytest.raises(ValueError, match='Wrong tracked'):
+        joint.tracked_inputs(rows, pool | {6: first}, raw)
+    raw['SUBWAY', 'entry'] = raw['PARK', 'entry']
+    with pytest.raises(ValueError, match='Wrong tracked'):
+        joint.tracked_inputs(rows, pool, raw)

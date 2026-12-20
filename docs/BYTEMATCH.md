@@ -1460,6 +1460,19 @@ local switch tables. The provider lookup checks each bank independently.
 A MAIN import in this range needs a reviewed caller, symbol and bank.
 The ordinary images retain their original overlap and alias checks.
 
+The switched image contains all 2,327 tracked function bodies, covering
+691,992 MAIN bytes and 191,372 overlay bytes. The linker first records
+the 2,043 functions reached by following relocations and section
+dependencies from the reviewed inputs. It then checks 284 additional
+functions as independent inputs. The report lists them separately in
+`MAIN.uncredited_park_damage.supplemental`. These include 278 MAIN
+functions and six overlay functions, among them `MuseumNoOp` and
+`CatacombPostDoorMessages`. The latter retains all three queue posts
+with priorities 4, 4 and 3. The second step establishes placement,
+without implying execution on any gameplay path. Each body must have
+its own complete section, bank, address, size and matching bytes.
+All ordinary counts stay separate from this switched image.
+
 The image starts at the original PS-X EXE entry `0x800E3DA4`. The
 private PsyQ 4.3 `LIBSN.LIB` member `SNMAIN` contributes its entire
 384-byte text section with all 36 original relocation expressions

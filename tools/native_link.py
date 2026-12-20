@@ -8002,6 +8002,31 @@ def menu_transition(units, targets):
     return overlay_call_bytes(loop, 0x1b0, menu.name, 0, menu)
 
 
+def tracked_inputs(units, pool, targets):
+    """Only complete original function ranges qualify for the switched image."""
+    rows = {}
+    for u in units:
+        if u.code and not u.row.get('library'):
+            key = u.bank, u.name
+            if key in rows:
+                raise ValueError('Duplicate tracked function: ' + u.name)
+            rows[key] = u
+    providers = {}
+    for k, unit in pool.items():
+        key = unit.bank, unit.name
+        if key not in rows:
+            continue
+        source = rows[key]
+        if (key in providers or not unit.code or unit.storage or unit.start != source.start
+                or unit.size != source.row['size'] or len(targets[key]) != unit.size
+                or matching.sha(targets[key]) != source.row['target_sha256']):
+            raise ValueError('Wrong tracked provider: ' + unit.name)
+        providers[key] = k
+    if rows.keys() != providers.keys():
+        raise ValueError('Missing tracked inputs: ' + str(sorted(rows.keys() - providers.keys())))
+    return set(providers.values())
+
+
 def park_damage_link(folder, units, imports, targets, gp, report, direct, start):
     """Resolve calls to interchangeable overlays without treating them as co-resident."""
     names = {(u.bank, u.name): k for k, u in enumerate(units)}
@@ -8132,11 +8157,33 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
     overlay_call_bytes(pool[names['MAIN', 'PlayerFootCB']], 0xe0, 'SfOvlEntry_80148804', 0x324400ff,
                        pool[names['PARK', 'ParkPlayerSplash']])
     todo.extend((sdk, hook, cas, init, title_keys['TitleShutdown']))
-    while todo:
-        k = todo.pop()
-        if k not in needed:
-            needed.add(k)
-            todo.extend(trace['edges'][k])
+
+    def include(roots):
+        pending = list(roots)
+        while pending:
+            k = pending.pop()
+            if k not in needed:
+                needed.add(k)
+                pending.extend(trace['edges'][k])
+
+    include(todo)
+    # Measure the reviewed paths first. An unused input cannot prove
+    # that a call is reachable just because the linker can place it.
+    paths = needed.copy()
+    tracked = tracked_inputs(units, pool, targets)
+    extra = tracked - paths
+    include(extra)
+    noop = names['MUSEUM', 'MuseumNoOp']
+    doors = names['CATACOMB', 'CatacombPostDoorMessages']
+    supplements = {noop, doors, names['INIT', 'InitClearObjectives'], names['MOVIE', 'MovieUnpause'],
+                   names['MOVIE', 'MovieSetLoopFlag'], names['MOVIE', 'EGSMovieWaitTillFinishDrawFrame']}
+    if ({k for k in extra if pool[k].bank != 'MAIN'} != supplements
+            or pool[noop].start != 0x80147974 or local[noop]
+            or targets['MUSEUM', 'MuseumNoOp'] != struct.pack('<II', 0x03e00008, 0)
+            or direct.get(doors) != [4, 4, 3] or post not in trace['edges'][doors]):
+        raise ValueError('Unexpected supplemental overlay entries')
+    switched['MUSEUM'].add('MuseumNoOp')
+    switched['CATACOMB'].add('CatacombPostDoorMessages')
     if not needed <= set(closed):
         raise ValueError('Open damage/chained overlay dependencies')
     if trace['edges'][table_key] != class_providers:
@@ -8182,7 +8229,7 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
     menu_calls = {(k, h) for k in linked for h in edges[k] if pool[k].bank != 'MENU' and pool[h].bank == 'MENU'}
     if (menu_calls != {(loop_key, entry)} or priorities[loop_key] != 5
             or not {target for _, target in calls.values()} <= edges[loop_key]
-            or len(title_code) != 46 or not {title_keys[n] for n in title_code} <= needed):
+            or len(title_code) != 46 or not {title_keys[n] for n in title_code} <= paths):
         raise ValueError('Incomplete MainLoop dispatch')
     if (not {main, names['MAIN', 'InitHeap']} <= edges[sdk]
             or edges[main] != {sdk + 1, names['MAIN', 'ResetCallback'], names['MAIN', 'EGSDeviceSetVideoType'], loop_key}):
@@ -8234,8 +8281,8 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
             or {k for k in linked if table_key in edges[k]} != {post, names['MAIN', 'SysExecute'],
                                                                names['MAIN', 'D_8010E214']}
             or {k for k in linked if start + 1 in edges[k]} != {start}
-            or not {names['MAIN', n] for n in ('NPCKill', 'DamageGobjCAS', 'DamageDeathCAS')} <= needed
-            or not {names['INIT', n] for n in ('LIGHTObjInit', 'LASERObjInit', 'GLASSObjInit')} <= needed
+            or not {names['MAIN', n] for n in ('NPCKill', 'DamageGobjCAS', 'DamageDeathCAS')} <= paths
+            or not {names['INIT', n] for n in ('LIGHTObjInit', 'LASERObjInit', 'GLASSObjInit')} <= paths
             or any({pool[k].name for k in linked if pool[k].bank == bank} != rows | {STATE_HEADERS[bank][0]}
                    for bank, rows in switched.items())):
         raise ValueError('Invalid damage dispatch providers')
@@ -8251,6 +8298,8 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
             <= edges[names['MAIN', 'SysExecute']]):
         raise ValueError('Incomplete player and execution paths')
     return dict(image=image + '.elf', level=4, entry=hex(pool[sdk].start), complete_handlers=slots, actions=108, roots=list(PARK_ROOTS),
+                tracked=len(tracked), path_functions=len(tracked & paths),
+                supplemental=sorted(f'{pool[k].bank}.{pool[k].name}' for k in extra),
                 level_handlers=handlers, animation_lists=sorted(animation_lists),
                 initializer_count=21, briefing_count=21, startup=pool[init].size,
                 class_table=f'.u{table_key}', null_slots=[38, 43, 50, 68],
