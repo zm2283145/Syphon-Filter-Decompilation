@@ -1122,6 +1122,47 @@ def collision_parameters(targets):
     yield 0x8011e980, 4, ('MAIN', name, 0x71c, 'SfCollisionSolveParams_8011E980')
 
 
+def terrain_face_storage(targets):
+    """Prove the 150 linked face records initialized before the terrain pass."""
+    def check(name, offset, *words):
+        check_storage_words(targets, 'MAIN', name, offset, *words)
+
+    # iEGSDisplaySort may finalize point sources before the terrain draw.
+    # The initializer installs this particular list in gFaceCache and
+    # passes the same address and count to the generic free-list loop.
+    check('iEGSDisplaySort', 0x274, 0x0c03311f, 0, 0x02402021, 0x878607fa, 0x0c034c40, 0x03c02821)
+    check('FinalizePointSources', 0x1e4, 0x0c0331c0, 0)
+    name = 'EGSFastInitFaceList'
+    check(name, 4, 0x3c048013, 0x24841218, 0xafbf0010, 0xaf840868, 0x0c03319e, 0x24050096)
+    check('EGSFaceListInit', 4, 0x00052c00, 0x00052c03, 0x18a0000f, 0x00003021, 0x24a8ffff,
+          0x00801821, 0x2407002c, 0x00c8102a, 0x10400003, 0x00871021, 0x080331ac, 0xac620004,
+          0xac600004, 0x2463002c, 0x24c60001, 0x00c5102a, 0x1440fff6, 0x24e7002c)
+
+    # A face is popped via its +4 link, then inserted at animation +40.
+    # The shared prepend helper also updates the old head's +0 back link.
+    check('sub_800D3100', 0x5b4, 0x0c035029, 0x02403821)
+    draw = 'iegsDisplay_800D40A4'
+    check(draw, 0x1328, 0x8c4d0008, 0x3c0f8011, 0x8def64d0, 0x25ae0028, 0x11e00060, 0x8dcb0000,
+          0x4880d800, 0x8ded0004, 0xadcf0000, 0x3c018011, 0xac2d64d0, 0xadeb0004)
+    check('AddFaceToFaceList', 0, 0xaca00000, 0x8c820008, 0, 0x8c420028, 0, 0xaca20004, 0x8c820008,
+          0, 0xac450028, 0x8ca20004, 0, 0x10400002, 0, 0xac450000)
+
+    # The four-vertex path writes the last pointer at +40. Its jump
+    # rejoins the normal-vector writes also used for three vertices.
+    check(draw, 0x1360, 0x05c00030, 0x240e0004, 0x240e0003, 0xadee0008)
+    check(draw, 0x1424, 0xadee0008)
+    check(draw, 0x1444, 0xadee001c)
+    check(draw, 0x1458, 0xadee0020, 0x024b7021, 0xadee0028)
+    check(draw, 0x1488, 0xadee0024, 0x222e0004, 0x240d0002, 0x08035517, 0xadee000c)
+    check(draw, 0x13b8, 0x25ee0014, 0xadee0010)
+    check(draw, 0x13d0, 0xa5eb0014)
+    check(draw, 0x13e0, 0xa5eb0016)
+    check(draw, 0x13f0, 0xa5ee0018, 0x00007012, 0xa5ee001a)
+    # The count and stride end exactly at the independent sound table.
+    check('SetupSound', 0x14, 0x3c048013, 0x24842be0)
+    yield 0x80131218, 150 * 44, ('MAIN', name, 4, 'gFaceList')
+
+
 def image_slot_storage(targets):
     """The backwards reset and forward infrared loops both touch five slots."""
     reset = 'InitImages'
@@ -1848,7 +1889,8 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
                      reverse_matrix_storage, stream_request_storage,
                      los_hit_storage, list_storage, target_storage, scrim_rectangles, interface_storage,
                      strip_storage, controller_storage, save_header_storage, shadow_storage, hmd_ot_storage, fade_storage,
-                     sequence_storage, animated_texture_storage, terrain_render_storage, render_light_storage,
+                     sequence_storage, animated_texture_storage, terrain_face_storage,
+                     terrain_render_storage, render_light_storage,
                      exe_timer_storage, display_ot_storage, npc_slot_storage,
                      camera_backup_storage, electrocution_storage, actor_face_storage, string_init_storage):
         for addr, size, proof in evidence(targets):

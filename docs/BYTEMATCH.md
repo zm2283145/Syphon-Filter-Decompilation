@@ -930,16 +930,16 @@ The US joint link with `--prioritize` matched all 19 module ELFs and
 comparison of the initialized sections in all 53 images also matched
 US 1.1. The table counts each provider once and excludes the probes.
 
-Compared with `495c73d3`, the link gained 39 MAIN functions and
-four overlay functions, adding 34,988 code bytes. Verified data
+Compared with `495c73d3`, the link gained 41 MAIN functions and
+four overlay functions, adding 35,540 code bytes. Verified data
 providers add 2,296 initialized bytes. Every earlier provider retained
 its name, address, size and kind.
 
 | Scope | Functions | Code bytes | Initialized data bytes |
 |---|---|---|---|
-| MAIN | 2,032 | 591,872 | 82,316 |
+| MAIN | 2,034 | 592,424 | 82,316 |
 | Overlays | 261 | 63,876 | 46,300 |
-| Total | 2,293 | 655,748 | 128,616 |
+| Total | 2,295 | 656,300 | 128,616 |
 
 These counts need the private PsyQ libraries, so CI does not reproduce
 them and no CI artifact carries them.
@@ -1046,7 +1046,7 @@ minus-four displacement requires no word before the slot array.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit. The MAIN data count excludes 126,329
+give no initialized data credit. The MAIN data count excludes 132,961
 bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the
@@ -1190,9 +1190,10 @@ priority-five handling, including the three special recipients
 (`0xFFFF`, `0xFFFE` and `0xFFFD`) and the object dispatch path through
 the unresolved table at `0x801028A4`.
 
-The report lists the functions, direct callers and each caller's
-priority in `uncredited_queue`. Each image contains only MAIN and the
-named bank. That checks collision events, NPC doors and switches, XA
+The report lists 186 additional functions across 17 queue images,
+their direct callers and each caller's priority in `uncredited_queue`.
+Each image contains only MAIN and the named bank. That checks
+collision events, NPC doors and switches, XA
 playback, objective messages, INIT briefing display and SUBWAY train
 placement without assuming the other banks are present.
 The checks do not establish the targets of runtime callback pointers.
@@ -1337,6 +1338,16 @@ fill the tenth slot and writes its final word. The two existing face
 collision fields share the first record. This also closes
 `EGSDisplayRegisterFaceCollisionAnim` and the eight initialized bytes
 of `D_801164C4`. The arrays themselves get no initialized data credit.
+
+Before the terrain pass, `FinalizePointSources` calls
+`EGSFastInitFaceList`. This installs `gFaceList` at `0x80131218` as the
+head of `gFaceCache` and asks `EGSFaceListInit` to chain 150 records.
+The initializer advances by 44 bytes and clears the final next link.
+The terrain renderer pops a face through offset 4 and adds it to the list
+at animation offset 40. `AddFaceToFaceList` updates the previous head's
+back link at offset 0. The four-vertex path stores its last pointer at
+offset 40 in the face. The 6,600-byte pool ends at the separate sound
+table at `0x80132BE0`. It contributes no initialized data.
 
 The object sorter `sub_800CDE88` now links through `gFLArray`.
 `EGSDisplaySort` writes all four words starting at index zero and the

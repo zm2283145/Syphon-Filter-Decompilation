@@ -992,6 +992,46 @@ def test_renderer_lights_claim_only_the_first_record_and_the_three_color_bytes()
         targets['MAIN', name][offset] ^= 1
 
 
+def test_terrain_face_pool_requires_the_free_list_links_and_last_vertex():
+    targets = {}
+
+    def put(name, offset, *words):
+        raw = targets.setdefault(('MAIN', name), bytearray(0x149c))
+        struct.pack_into(f'<{len(words)}I', raw, offset, *words)
+
+    put('iEGSDisplaySort', 0x274, 0x0c03311f, 0, 0x02402021, 0x878607fa, 0x0c034c40, 0x03c02821)
+    put('FinalizePointSources', 0x1e4, 0x0c0331c0, 0)
+    put('EGSFastInitFaceList', 4, 0x3c048013, 0x24841218, 0xafbf0010, 0xaf840868, 0x0c03319e, 0x24050096)
+    put('EGSFaceListInit', 4, 0x00052c00, 0x00052c03, 0x18a0000f, 0x00003021, 0x24a8ffff, 0x00801821,
+        0x2407002c, 0x00c8102a, 0x10400003, 0x00871021, 0x080331ac, 0xac620004, 0xac600004,
+        0x2463002c, 0x24c60001, 0x00c5102a, 0x1440fff6, 0x24e7002c)
+    put('sub_800D3100', 0x5b4, 0x0c035029, 0x02403821)
+    draw = 'iegsDisplay_800D40A4'
+    put(draw, 0x1328, 0x8c4d0008, 0x3c0f8011, 0x8def64d0, 0x25ae0028, 0x11e00060, 0x8dcb0000,
+        0x4880d800, 0x8ded0004, 0xadcf0000, 0x3c018011, 0xac2d64d0, 0xadeb0004)
+    put('AddFaceToFaceList', 0, 0xaca00000, 0x8c820008, 0, 0x8c420028, 0, 0xaca20004, 0x8c820008,
+        0, 0xac450028, 0x8ca20004, 0, 0x10400002, 0, 0xac450000)
+    put(draw, 0x1360, 0x05c00030, 0x240e0004, 0x240e0003, 0xadee0008)
+    put(draw, 0x1424, 0xadee0008)
+    put(draw, 0x1444, 0xadee001c)
+    put(draw, 0x1458, 0xadee0020, 0x024b7021, 0xadee0028)
+    put(draw, 0x1488, 0xadee0024, 0x222e0004, 0x240d0002, 0x08035517, 0xadee000c)
+    put(draw, 0x13b8, 0x25ee0014, 0xadee0010)
+    put(draw, 0x13d0, 0xa5eb0014)
+    put(draw, 0x13e0, 0xa5eb0016)
+    put(draw, 0x13f0, 0xa5ee0018, 0x00007012, 0xa5ee001a)
+    put('SetupSound', 0x14, 0x3c048013, 0x24842be0)
+    span, = joint.terrain_face_storage(targets)
+    assert span[:2] == (0x80131218, 6600)
+    assert span[0] + span[1] == 0x80132be0
+    for name, site in [('EGSFastInitFaceList', 0x18), ('EGSFaceListInit', 0x34), ('EGSFaceListInit', 0x48),
+                       ('AddFaceToFaceList', 0x34), (draw, 0x1330), (draw, 0x1460), ('SetupSound', 0x18)]:
+        targets['MAIN', name][site] ^= 1
+        with pytest.raises(ValueError, match=name):
+            list(joint.terrain_face_storage(targets))
+        targets['MAIN', name][site] ^= 1
+
+
 def test_image_loops_prove_only_three_indexed_words_in_each_of_five_slots():
     reset = struct.pack('<8I', 0x24020110, 0x3c018013, 0x00220821, 0xac20dfdc, 0x2442ffbc, 0x0441fffb, 0, 0xaf8008d0)
     tone = bytearray(0xcc)
