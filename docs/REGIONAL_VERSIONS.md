@@ -902,6 +902,26 @@ volume and movie audio. The 12-byte reader between the fade routine and
 sound block lookup has a unique whole body in each executable. No table,
 constant or overlay credit is included.
 
+Round57 verifies **three Italian MAIN routines and 4,152 bytes**.
+The [proofs](../regional/proofs/SCES_019.13_MAIN/round57-000.json)
+cover 30 complete linked functions in each of two focused builds.
+The original Italian main loop calls `SysExecute` at `0x80014f74` and
+`SysMovieTransitionTick` at `0x800151f0`. Only the two call windows of
+the variant main loop provide evidence.
+
+`SysExecute` processes CAS before the state checks and message dispatch.
+Global and level messages jump to the handler call. Object and special
+recipient 666 messages pass through a null check first. The special read
+lies outside the normal 128-entry dispatch table and adds no table ownership.
+Five original scratchpad stack switches account for 124 bytes. Across the
+three classified Italian functions, 172 bytes remain original assembly.
+
+`SysStall` installs the movie transition callback. `DoSoundTick` uses a
+14-entry switch, clears the VAB callback after calling it and clears the XA
+callback before calling its saved value. All eight signed division exception
+exits remain explicit. The indirect calls establish local continuations only.
+No credit is claimed for runtime callback targets, data or overlays.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original

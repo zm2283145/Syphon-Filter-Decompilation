@@ -24396,6 +24396,107 @@
     "manifest": "regional/proofs/SCES_019.13_MAIN/round56-000.json",
     "sha256": "104b28bb828887ee6ff74d870ba15b333f1b2a0b06048c9976efd559514f3a6e"
    }
+  },
+  {
+   "name": "SysExecute",
+   "address": "0x80015870",
+   "us_address": "0x80014FF8",
+   "size": 876,
+   "target_sha256": "92d164d8d6284e74ef480147c8b6edca5ad0a0be7e6724a8425dfa8388372ac7",
+   "source_path": "src/main/main.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gExeTick,D_80115C98,D_8010D024,gObjPlayer,gSniperMode,gCameraArray,SfSysMessageQueue,SfSysMessageQueueNext,gDispatchFunctions,SfSysGlobalMessageHandlers,SfSysLevelMessageTable,gameObjectsInfo,gameObjectsModelInfo"
+   ],
+   "original_inline_asm": "scratchpad_stack_switch",
+   "original_inline_asm_ranges": [
+    [
+     "0x800158a8",
+     "0x800158b8"
+    ],
+    [
+     "0x800158c0",
+     "0x800158c8"
+    ],
+    [
+     "0x800158d0",
+     "0x800158e0"
+    ],
+    [
+     "0x80015904",
+     "0x8001590c"
+    ],
+    [
+     "0x80015914",
+     "0x80015924"
+    ],
+    [
+     "0x8001592c",
+     "0x80015934"
+    ],
+    [
+     "0x80015b74",
+     "0x80015b84"
+    ],
+    [
+     "0x80015b8c",
+     "0x80015b94"
+    ],
+    [
+     "0x80015b94",
+     "0x80015ba4"
+    ],
+    [
+     "0x80015bac",
+     "0x80015bb8"
+    ]
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round57-000.json",
+    "sha256": "e177d0ef6a6fa7bb6a65420cc60228c22dd76e0c49aeace120bc64ef9247dbe8"
+   }
+  },
+  {
+   "name": "SysMovieTransitionTick",
+   "address": "0x80016640",
+   "us_address": "0x80015DC8",
+   "size": 184,
+   "target_sha256": "ba43d397d73931fde7fbcaccfedc3bd716546620bfa8a5cb4a63ac429908719e",
+   "source_path": "src/main/system.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round57-000.json",
+    "sha256": "46bc8cbbfb13cd705ded5abeee391383eeefc3b7af1c6d0719f1299e748f531c"
+   }
+  },
+  {
+   "name": "DoSoundTick",
+   "address": "0x800c4174",
+   "us_address": "0x800C3ADC",
+   "size": 3092,
+   "target_sha256": "3fde7c3fc2e7ca70830c0e55b24366315369c66a1d2f1a0f01a1310dbaafd60b",
+   "source_path": "src/main/snddrv.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--expand-div"
+   ],
+   "rodata": {
+    "address": "0x80013e74",
+    "size": 56,
+    "target_sha256": "cad0344aa9c6ede4964a7ab7eef8b1a770943f2523750bd62388bb2b0d1f503c"
+   },
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round57-000.json",
+    "sha256": "0c50959b05bca310ea8c397555c85215fd0de29123c45eccd1ccaf36a2db671e"
+   }
   }
  ],
  "external_functions": [
@@ -32389,10 +32490,24 @@
    "size": 16,
    "access_width": 4,
    "identity_evidence": "Spark operand at the same original constant as the unnamed taser vector, immediately after the particle source filename. Minimum access only. No allocation or data credit."
+  },
+  {
+   "name": "D_80115C94",
+   "address": "0x80116974",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Countdown immediately before the text copied during player camera restoration. Minimum access only. No allocation or data credit."
+  },
+  {
+   "name": "D_80115C98",
+   "address": "0x80116978",
+   "size": 8,
+   "access_width": 4,
+   "identity_evidence": "Original text at SysExecute +288 copied into D_8010D024, directly before the retained stall format. Minimum access only. No allocation or data credit."
   }
  ],
- "verified_functions": 1629,
- "verified_bytes": 570020,
+ "verified_functions": 1632,
+ "verified_bytes": 574172,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -33143,6 +33258,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round56-000.json",
      "sha256": "ffb78f8ecee80a27c8af7684587b30b89ecee277f9de37bfa276cce3911dd927"
+    }
+   ]
+  },
+  {
+   "round": "round57",
+   "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+   "functions": 3,
+   "regional_verification_bytes": 4152,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round57-000.json",
+     "sha256": "1953bf1e68fafcde49dfc32ac8bd16c896429513f253ea91872e5e4f4f9e8023"
     }
    ]
   }
