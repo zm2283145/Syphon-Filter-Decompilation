@@ -926,7 +926,7 @@ are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
 The joint link reproduced the initialized bytes of all 19 module ELFs
-and 71 context-specific probes. The independent audit compared 121,861
+and 71 context-specific probes. The independent audit compared 122,026
 initialized sections across the 90 images to both US revisions. The
 ordinary images contain 808,540 distinct credited bytes. This table
 counts each ordinary provider once and excludes all probes.
@@ -979,10 +979,29 @@ Repeated copies across images count once. The audit also requires
 all 2,327 complete bodies in `PARK2-state.elf` itself and checks the
 separate count of supplemental functions.
 
+The switched ELF has 1,180,464 initialized bytes. The audit compares
+their address ranges against the following inventories in each
+physical bank. A different section split is allowed. Any overlapping,
+missing or extra range fails the check.
+
+| Switched input | Items | Initialized bytes |
+|---|---:|---:|
+| Tracked game functions | 2,327 | 883,364 |
+| SDK code ranges | 620 | 138,020 |
+| MAIN data objects | 1,397 | 99,148 |
+| Overlay data objects | 1,098 | 54,464 |
+| HOG directories | 3 | 5,468 |
+
+These are the contents of one verification image. They do not change
+ordinary credit or establish a bootable disc. The MAIN data inventory
+spans 99,192 bytes before excluding 14 bytes each after `rsin_tbl` and
+`ratan_tbl` and eight each after `_spu_rev_startaddr` and `_spu_rev_param`.
+The three directory ranges exclude their media payloads.
+
 MAIN data includes local switch tables. The counts exclude
 unowned storage, address-only imports, unresolved reference chains,
-multi-section providers, unbacked literals and 36 bytes of assembler fill on
-three arrays. A data reference into displaced storage must have a linked
+multi-section providers, unbacked literals and 44 bytes of assembler fill on
+four arrays. A data reference into displaced storage must have a linked
 provider for that storage. A shared literal pool is linked only when every
 native owner of its data is linked. Padded switch tables and the SQRT and
 rcossin table references are linked symbolically in the joint-only input.
@@ -1475,7 +1494,7 @@ without implying execution on any gameplay path. Each body must have
 its own complete section, bank, address, size and matching bytes.
 All ordinary counts stay separate from this switched image.
 
-The switched link also verifies 551 MAIN and 69 MOVIE SDK functions.
+The switched link also verifies 551 MAIN and 69 MOVIE SDK code ranges.
 The remaining data includes 123 independent objects. For mixed read-only
 objects, compiler switch tables retain their relocations. The linker
 extracts 78 explicit C words in the intervening spans from the assembled
@@ -1512,12 +1531,13 @@ briefing and the level 13 CATACOMB initializer share address
 and verifies the original offsets, relocation types and addends.
 The linker resolves every entry to its own bank's record or complete
 initializer. In CAVE the original four-byte C word containing
-the sector string `C3` ends before the separate compiler switch table. The HOG directories use the
-same authenticated executable spans as `INIT-hogs.elf`.
+the sector string `C3` ends before the separate compiler switch table.
+The HOG directories use the same authenticated executable spans as
+`INIT-hogs.elf`.
 
 The same image checks a second, independent overlay area. TCACHE (ID 5),
-MENU (ID 6) and MOVIE (ID 7) all begin at `0x8013d630`. The linker gives each its
-own load image and rejects direct references between them. The state-7
+MENU (ID 6) and MOVIE (ID 7) all begin at `0x8013d630`. The linker gives
+each its own load image and rejects direct references between them. The state-7
 entry in the ten-way `MainLoop` switch selects the call at `+0x1B0` to
 `MenuExecute`. This image links the complete 1,416-byte loop with its
 64-byte filename and switch table. All ten targets must agree, including

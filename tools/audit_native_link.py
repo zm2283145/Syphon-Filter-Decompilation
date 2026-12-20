@@ -7,6 +7,9 @@ from pathlib import Path
 import struct
 
 from elf32 import read_elf
+from main_data import load_main_data
+from matching import load_sdk_functions
+from overlay_data import load_overlay_data
 from matching_config import ROOT, read_config
 from overlay_matching import load_matching
 from overlay_scopes import integer, load_scopes
@@ -152,6 +155,85 @@ def verify_switched(record, evidence, rows):
                 supplemental=len(supplemental))
 
 
+def coalesced(intervals):
+    """Ignore section splits but reject overlap within one physical bank."""
+    spans = []
+    for start, end in sorted(intervals):
+        if start >= end or (spans and start < spans[-1][1]):
+            raise ValueError('Overlapping or empty bank spans')
+        if spans and start == spans[-1][1]:
+            spans[-1] = spans[-1][0], end
+        else:
+            spans.append((start, end))
+    return spans
+
+
+def check_extents(actual, expected):
+    if actual.keys() != expected.keys():
+        raise ValueError('Switched bank inventory mismatch')
+    for bank in expected:
+        if coalesced(actual[bank]) != coalesced(expected[bank]):
+            raise ValueError('Switched address range mismatch: ' + bank)
+
+
+def audit_catalog(folder, config, inputs, game):
+    """Require the entire initialized address set, independently of the linker map."""
+    report = json.loads((folder / 'report.json').read_text())
+    groups = switched_sections(report)
+    image = 'PARK2-state'
+    path = folder / (image + '.elf')
+    elf = read_elf(path)
+    actual, expected = defaultdict(list), defaultdict(list)
+    for sec in elf['sections']:
+        if sec['flags'] & 2 and sec['type'] == 1 and sec['size']:
+            bank = section_bank(image, sec, groups)
+            actual[bank].append((sec['address'], sec['address'] + sec['size']))
+
+    sdk = {('MAIN', r['name']): r for r in load_sdk_functions(config)}
+    base, data = inputs['MOVIE']
+    for row in report['MOVIE']['providers']:
+        if row['kind'] == 'sdk':
+            offset = integer(row['address']) - base
+            raw = data[offset:offset + row['size']]
+            sdk['MOVIE', row['name']] = dict(row, target_sha256=hashlib.sha256(raw).hexdigest())
+    record = report['MAIN']['uncredited_park_damage']
+    if (len(sdk) != record['sdk_functions'] or set(sdk) != set(tracked_functions(elf, sdk, image, groups))
+            or game.keys() & sdk.keys()):
+        raise ValueError('Incomplete switched SDK inventory')
+    for (bank, name), row in (game | sdk).items():
+        start = integer(row['address'])
+        expected[bank].append((start, start + row['size']))
+
+    registry = json.loads((ROOT / 'config/bytematch.json').read_text())
+    exe = (ROOT / registry['input_executables'][config['version']]).read_bytes()
+    if path.read_bytes()[24:28] != exe[0x10:0x14]:
+        raise ValueError('Switched entry point mismatch')
+    main = load_main_data(config, image=exe)
+    overlays = load_overlay_data(config, load_scopes(config), authenticate=True)
+    padding = {'rsin_tbl': 14, 'ratan_tbl': 14, '_spu_rev_startaddr': 8, '_spu_rev_param': 8}
+    sizes = {}
+    for label, catalog in (('main_data', main), ('overlay_data', overlays)):
+        total = 0
+        for row in catalog['objects']:
+            bank, name = row.get('bank', 'MAIN'), row['name']
+            start = integer(row['address'])
+            trim = padding.get(name, 0) if bank == 'MAIN' else 0
+            if trim != report[bank]['excluded_padding'].get(name, 0):
+                raise ValueError('Unexpected data padding: ' + name)
+            expected[bank].append((start, start + row['size'] - trim))
+            total += row['size'] - trim
+        sizes[label] = dict(objects=len(catalog['objects']), size=total)
+    # The executable also supplies three media directories outside the data inventory.
+    directories = {'INTRFACE': (0x80160000, 1344), 'SPFX': (0x80187b00, 1872), 'PCHAN': (0x800982fc, 2252)}
+    if report['INIT']['uncredited_hogs']['directories'] != {k: n for k, (_, n) in directories.items()}:
+        raise ValueError('Unexpected directory extents')
+    expected['MAIN'].extend((a, a + n) for a, n in directories.values())
+    check_extents(actual, expected)
+    return dict(sdk_inputs=len(sdk), sdk_bytes=sum(row['size'] for row in sdk.values()),
+                excluded_padding=sum(padding.values()), directory_bytes=sum(n for a, n in directories.values()),
+                initialized_bytes=sum(b - a for spans in actual.values() for a, b in spans), **sizes)
+
+
 def audit(folder, config, discs, overlays, revision):
     report = json.loads((folder / 'report.json').read_text())
     if not discs or any(banks.keys() != report.keys() for banks in discs.values()):
@@ -198,6 +280,9 @@ if __name__ == '__main__':
     args = parser.parse_args()
     config = read_config()
     discs = {v: retail_inputs(config, v) for v in ('SCUS_942.40_MAIN', 'SCUS_942.40_REV1_MAIN')}
-    result = audit(args.folder, config, discs, overlay_rows(config), revision_rows(config))
+    overlays = overlay_rows(config)
+    result = audit(args.folder, config, discs, overlays, revision_rows(config))
+    game = {('MAIN', r['name']): r for r in config['functions']} | overlays
+    result['catalog'] = audit_catalog(args.folder, config, discs[config['version']], game)
     (args.folder / 'coverage.json').write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps({k: v for k, v in result.items() if k != 'evidence'}, indent=2))

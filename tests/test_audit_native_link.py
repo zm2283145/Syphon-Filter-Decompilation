@@ -89,3 +89,17 @@ def test_all_tracked_bodies_must_be_in_one_switched_image():
                     dict(supplemental=['MENU.skip', 'MENU.skip'])):
         with pytest.raises(ValueError, match='Switched function inventory'):
             audit.verify_switched(record | changes, evidence, rows)
+
+
+def test_address_audit_allows_separate_switch_tables_but_no_duplicate_or_fill_bytes():
+    expected = {'TITLE': [(0x1000, 0x1100)], 'PARK': [(0x1000, 0x1020)]}
+    actual = {'TITLE': [(0x1040, 0x1100), (0x1000, 0x1040)], 'PARK': [(0x1000, 0x1020)]}
+    audit.check_extents(actual, expected)
+    with pytest.raises(ValueError, match='bank inventory'):
+        audit.check_extents({'TITLE': actual['TITLE']}, expected)
+    for split in (0x103c, 0x1044):
+        changed = actual | {'TITLE': [(0x1000, split), (0x1040, 0x1100)]}
+        with pytest.raises(ValueError, match='range mismatch|Overlapping'):
+            audit.check_extents(changed, expected)
+    with pytest.raises(ValueError, match='range mismatch'):
+        audit.check_extents(actual | {'PARK': [(0x1000, 0x1028)]}, expected)
