@@ -24570,6 +24570,90 @@
     "manifest": "regional/proofs/SCES_019.13_MAIN/round58-000.json",
     "sha256": "2964c22ccef4adeeb83f616821ec4c9f44432a30efbed6d64803eab09920e0fa"
    }
+  },
+  {
+   "name": "INTERACTObjDispatch",
+   "address": "0x80090c58",
+   "us_address": "0x80090624",
+   "size": 1720,
+   "target_sha256": "4565c98d233cf92254a7744933536e63d1737c08926b5ad376b12c4b53f6ea13",
+   "source_path": "src/main/pickup.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,gObjPlayer"
+   ],
+   "rodata": {
+    "address": "0x80013a48",
+    "size": 168,
+    "target_sha256": "ed618e695cc3a62aef1f10690b511e38ce1505a3111c11bde4b0bd381e006559"
+   },
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round59-000.json",
+    "sha256": "b0364b5e34277e3b9fac005adbc92a69e2596907c69cc1f7de7a5b695df0edc6"
+   }
+  },
+  {
+   "name": "NPCGenDispatch",
+   "address": "0x8005f5e8",
+   "us_address": "0x8005EC90",
+   "size": 368,
+   "target_sha256": "7cbe16bd7ebe595195006d8010ceef7d16ef1f80c0fa0d79b9ce85d0b57434be",
+   "source_path": "src/main/npc.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo,generatorInfo"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round59-000.json",
+    "sha256": "52e821828a1bd7e223d643459c4a18b737a1e226251dfe3dd55d1a594ca93e9e"
+   }
+  },
+  {
+   "name": "EGSDeviceGraphicsReset",
+   "address": "0x800d82bc",
+   "us_address": "0x800D7A6C",
+   "size": 64,
+   "target_sha256": "31d44e4575e7584e7ecff472996b29041bec9289567745e9bab44be6596fdaa0",
+   "source_path": "src/main/egsdev.c",
+   "compiler": "gcc-2.7.2-cdk",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round59-000.json",
+    "sha256": "12aa63709be66d4717a560a2b390ac0b20496c10e25014dc5527a9ee22bf7931"
+   }
+  },
+  {
+   "name": "ObjectAimModeReset",
+   "address": "0x8002fdec",
+   "us_address": "0x8002F568",
+   "size": 48,
+   "target_sha256": "e968491612212ad46f00e7ecb16b20f9c3d04e00515b2f01ff95c20c1da3f745",
+   "source_path": "src/main/object.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round59-000.json",
+    "sha256": "1ec4e2e2cb9279b14d591267905a3d744a0612473e28b26cdd616a65544de1c7"
+   }
+  },
+  {
+   "name": "EGSDisplaySetGTEAmbient",
+   "address": "0x800d2034",
+   "us_address": "0x800D1910",
+   "size": 20,
+   "target_sha256": "853f70f29b1e0f8664d05fe0d00a0c5f9ddc439d3b009c760a02f599b6d588fb",
+   "source_path": "src/main/egshmd.c",
+   "compiler": "gcc-2.7.2-cdk",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round59-000.json",
+    "sha256": "956b7bf43b79d1aba957f1f650d4a600de63e76350af956a9ff60a8a5f18f810"
+   }
   }
  ],
  "external_functions": [
@@ -32598,10 +32682,87 @@
    "size": 4,
    "inferred_type": "Authored INIT-only opaque code-entry view",
    "identity_evidence": "sub_80091D08 message 2 calls the entry at the verified InitConfigureSwitchObject position in the physical INIT image. Checked US object and both originals, adjacent function boundaries and dispatch table slots. No credit for the provider, data, other overlays or residency."
+  },
+  {
+   "name": "SfWord_80116648",
+   "address": "0x80117238",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "One of three consecutive words reset before the retained highest aim mode. Minimum access only. No allocation or data credit."
+  },
+  {
+   "name": "SfWord_8011664C",
+   "address": "0x8011723c",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "One of three consecutive words reset before the retained highest aim mode. Minimum access only. No allocation or data credit."
+  },
+  {
+   "name": "SfWord_80116650",
+   "address": "0x80117240",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "One of three consecutive words reset before the retained highest aim mode. Minimum access only. No allocation or data credit."
+  },
+  {
+   "name": "iAnimationArray",
+   "address": "0x80128a88",
+   "size": 16,
+   "access_width": 4,
+   "identity_evidence": "Animation argument 24 bytes after the retained grenade position, passed to the physical INIT object creation entry. Minimum access only. No allocation or data credit."
+  },
+  {
+   "name": "SfNpcGenTemplate",
+   "address": "0x8001416c",
+   "size": 32,
+   "access_width": 4,
+   "identity_evidence": "32-byte NPC creation template after the animation source filename. Minimum access only. No allocation or data credit."
+  },
+  {
+   "name": "SfNpcSourceFile",
+   "address": "0x80116ca0",
+   "size": 8,
+   "access_width": 4,
+   "identity_evidence": "Eight-byte filename used at two NPC assertions. View stops before the retained callback. Minimum access only. No allocation or data credit."
+  },
+  {
+   "name": "SfOvlEntry_80148BD4",
+   "address": "0x801499ec",
+   "size": 4,
+   "inferred_type": "Opaque code entry in BASEEXT",
+   "identity_evidence": "INTERACTObjDispatch calls the physical BASEEXT entry for BaseextAlarmSwitch at offset +224. Only this address in the specified overlay is bound. No data, provider or residency credit."
+  },
+  {
+   "name": "SfOvlEntry_80148588",
+   "address": "0x80149290",
+   "size": 4,
+   "inferred_type": "Opaque code entry in CAVE",
+   "identity_evidence": "INTERACTObjDispatch calls the physical CAVE entry for SiloMissileAction at offset +240. Only this address in the specified overlay is bound. No data, provider or residency credit."
+  },
+  {
+   "name": "SfOvlEntry_80148B58",
+   "address": "0x80149970",
+   "size": 4,
+   "inferred_type": "Opaque code entry in BASEEXT",
+   "identity_evidence": "INTERACTObjDispatch calls the physical BASEEXT entry for BaseextAlarmStart at offset +1408. Only this address in the specified overlay is bound. No data, provider or residency credit."
+  },
+  {
+   "name": "SfOvlEntry_8014FA84",
+   "address": "0x801507ac",
+   "size": 4,
+   "inferred_type": "Opaque code entry in INIT",
+   "identity_evidence": "INTERACTObjDispatch calls the physical INIT entry for INTERACTObjInit at offset +1684. Only this address in the specified overlay is bound. No data, provider or residency credit."
+  },
+  {
+   "name": "SfOvlEntry_8014C94C",
+   "address": "0x8014d61c",
+   "size": 4,
+   "inferred_type": "Opaque code entry in INIT",
+   "identity_evidence": "NPCGenDispatch calls the physical INIT entry for LevelCreateGOBJ at offset +188. Only this address in the specified overlay is bound. No data, provider or residency credit."
   }
  ],
- "verified_functions": 1635,
- "verified_bytes": 577816,
+ "verified_functions": 1640,
+ "verified_bytes": 580036,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -33378,6 +33539,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round58-000.json",
      "sha256": "8983b8c741ad20db2ebf6d22308400d7a51ee49bcc831de1a961edddc4265f2d"
+    }
+   ]
+  },
+  {
+   "round": "round59",
+   "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+   "functions": 5,
+   "regional_verification_bytes": 2220,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round59-000.json",
+     "sha256": "c0ec8bf4a07e7c39b43e68e49b148cfcfc338a78a05f0b1ba574c1c6725bf97a"
     }
    ]
   }

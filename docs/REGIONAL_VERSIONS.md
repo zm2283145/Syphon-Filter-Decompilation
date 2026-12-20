@@ -939,6 +939,26 @@ embedded PCHAN.HOG. The inventory retains the rejected entry, the producer
 and the asset digest. The provisional count decreases by one. The original
 code denominator and all previously verified functions remain unchanged.
 
+Round59 verifies **five Italian MAIN routines and 2,220 bytes**.
+The [proofs](../regional/proofs/SCES_019.13_MAIN/round59-000.json)
+cover 25 complete functions in each of two focused builds.
+
+Dispatch indices 26, 87, 88, 100 and 108 select `INTERACTObjDispatch`.
+The message 10 path uses the BASEEXT alarm switch for type 100 and the
+CAVE missile action at the other call site. The physical files establish
+the entry addresses without claiming runtime residency. The neighboring
+BASEEXT objective routine reorders loads and supplies boundary context only.
+
+Dispatch index 42 selects `NPCGenDispatch`. Its eight-byte NPC filename
+ends immediately before the damage callback in Italy. The US executable
+has four additional intervening bytes. The INIT object creation entry and
+both assertion sites agree. The two dispatchers add no overlay credit.
+
+Unique call windows in the differing interface setup and display sorter
+identify `ObjectAimModeReset` and `EGSDisplaySetGTEAmbient`. The retained
+resolution getter and the call to the graphics reset provider establish
+`EGSDeviceGraphicsReset`. No data or SDK credit is included.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
