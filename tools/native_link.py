@@ -4029,6 +4029,8 @@ QUEUE_SITES = {
                                                        0xafa0001c, 0xafaa01e8, 0x0c000000, 0xafab01ec)),
     ('MAIN', 'iSwitchReactivate'): (0x58, queued_post(3)),
     ('MAIN', 'NPCOpenDoorMessage'): (0x80, queued_post(3)),
+    ('MAIN', 'initPointAction'): (0x174, queued_post(3)),
+    ('MAIN', 'NPCUpdateUseMsgRange'): (0x1dc, queued_post(4)),
     ('MAIN', 'NPCSwitch'): (0xe8, queued_post(3, 0x86060002, 0x02203821)),
     ('MAIN', 'NPCPutFireOnNPCMove'): (0xd4, queued_post(4, 0x3c070000, 0x8ce70000, 0x2406029a)),
     ('MAIN', 'NPCHazmatDone'): (0x16c, (0xafa00010, 0xafa00014, 0xafa00018, 0xafa0001c,
@@ -4042,13 +4044,48 @@ QUEUE_SITES = {
 }
 
 
+QUEUE_GROUPS = {
+    ('CATACOMB', 'CatacombPostDoorMessages'): (
+        (0x4c, queued_post(4)), (0x110, queued_post(4)), (0x13c, queued_post(3))),
+    ('CAVE', 'CaveStartFallingChain'): (
+        (0x58, QUEUE_SELF),
+        (0xe0, (0x24050004, 0xae320004, 0x86660002, 0xafa00010, 0xafa00014, 0xafa00018,
+                0xafa0001c, 0x24420001, 0x3c010000, 0xa4220000, 0x0c000000, 0x02003821))),
+}
+
+# These jumps enter a shared stack setup with a1 set in the delay slot.
+QUEUE_JOIN = {('MAIN', 'UseObject'): (0xb8, 0xdc, 3),
+              ('MAIN', 'NPCUpdateUseMsgRange'): (0x18c, 0x1d0, 3)}
+
+
+def point_action_switch(caller, elf, code, rel):
+    """The only computed jump is a bounded, local switch after the post."""
+    sections = elf['sections']
+    table, = (i for i, s in enumerate(sections) if s['name'] == '.rodata')
+    text, = (i for i, s in enumerate(sections) if s['name'] == '.text')
+    loads = [(off, info & 255) for off, info in struct.iter_unpack('<II', rel)
+             if elf['symbols'][info >> 8]['section'] == table and not elf['symbols'][info >> 8]['value']]
+    dispatch = (0x2483ffff, 0x2c620007, 0x104000ff, 0x00031080, 0x3c010000, 0x00220821,
+                0x8c220000, 0, 0x00400008, 0)
+    slots = (0x218, 0x2fc, 0x39c, 0x53c, 0x5e8, 0x5f8, 0x338)
+    # The original object retains an alignment word beyond the seven slots.
+    raw = sections[table]['data']
+    rows, = (s['data'] for s in sections if s['name'] == '.rel.rodata')
+    entries = []
+    for off, info in struct.iter_unpack('<II', rows):
+        symbol = elf['symbols'][info >> 8]
+        entries.append((off, info & 255, symbol['section'], symbol['value']))
+    if (caller.table['size'] != 28 or loads != [(0x200, 5), (0x208, 6)]
+            or struct.unpack_from('<10I', code, 0x1f0) != dispatch
+            or raw[:28] != struct.pack('<7I', *slots) or any(raw[28:])
+            or entries != [(off, 2, text, 0) for off in range(0, 28, 4)]):
+        raise ValueError('Unexpected message caller switch: ' + caller.name)
+
+
 def queue_site(caller, post, refs):
-    """Check every call to the partial entry, including the priority and delay slot."""
-    site, pattern = QUEUE_SITES[caller.bank, caller.name]
-    priority, = (w & 0xffff for w in pattern if w >> 16 == 0x2405)
-    if not 1 <= priority <= 4:
-        raise ValueError('Unexpected queued priority: ' + caller.name)
-    begin = site + 8 - 4 * len(pattern)
+    """Check every call to the partial entry, including alternate paths into its setup."""
+    key = caller.bank, caller.name
+    sites = QUEUE_GROUPS[key] if key in QUEUE_GROUPS else (QUEUE_SITES[key],)
     elf = read_elf(caller.path)
     code, = (s['data'] for s in elf['sections'] if s['name'] == '.text')
     rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
@@ -4056,15 +4093,30 @@ def queue_site(caller, post, refs):
                and caller.bindings.get(name) == post.start)
     calls = [(offset, info & 255) for offset, info in struct.iter_unpack('<II', rel)
              if caller.bindings.get(elf['symbols'][info >> 8]['name']) == post.start]
-    if calls != [(site, 4)] or struct.unpack_from(f'<{len(pattern)}I', code, begin) != pattern:
+    if calls != [(site, 4) for site, _ in sites]:
         raise ValueError('Unexpected queued post: ' + caller.name)
-    # These callers have no jump table or computed tail transfer. A direct
-    # branch into the argument setup must not bypass the priority load.
-    if caller.table:
+    priorities, guarded = [], []
+    for site, pattern in sites:
+        priority, = (w & 0xffff for w in pattern if w >> 16 == 0x2405)
+        if not 1 <= priority <= 4:
+            raise ValueError('Unexpected queued priority: ' + caller.name)
+        begin = site + 8 - 4 * len(pattern)
+        if struct.unpack_from(f'<{len(pattern)}I', code, begin) != pattern:
+            raise ValueError('Unexpected queued post: ' + caller.name)
+        priorities.append(priority)
+        guarded.append((begin, site + 8))
+    switch = key == ('MAIN', 'initPointAction')
+    if bool(caller.table) != switch:
         raise ValueError('Unexpected message caller switch: ' + caller.name)
+    if switch:
+        point_action_switch(caller, elf, code, rel)
+        guarded.append((0x1f0, 0x218))
+    join = QUEUE_JOIN.get(key)
     for i, (word,) in enumerate(struct.iter_unpack('<I', code[:caller.size])):
         op = word >> 26
         if op == 0 and word & 63 == 8 and word != 0x03e00008:
+            if switch and i * 4 == 0x210:
+                continue
             raise ValueError('Unexpected computed message jump: ' + caller.name)
         if op in (1, 4, 5, 6, 7):
             target = i * 4 + 4 + 4 * signed_low(word)
@@ -4074,16 +4126,20 @@ def queue_site(caller, post, refs):
             if not sym['section'] or sym['value'] or elf['sections'][sym['section']]['name'] != '.text':
                 raise ValueError('Unexpected nonlocal message jump: ' + caller.name)
             target = (word & 0x3ffffff) * 4
-            # Both UseObject paths set priority three. The first jumps to
-            # the common stack stores and sets a1 in its own delay slot.
-            if (caller.bank == 'MAIN' and caller.name == 'UseObject' and i * 4 == 0xb8
-                    and target == 0xdc and struct.unpack_from('<I', code, 0xbc) == (0x24050003,)):
+            if join and (i * 4, target) == join[:2]:
+                if struct.unpack_from('<I', code, i * 4 + 4) != (0x24050000 | join[2],):
+                    raise ValueError('Unexpected queued delay slot: ' + caller.name)
+                if join[2] != priorities[0]:
+                    priorities.insert(0, join[2])
+                join = None
                 continue
         else:
             continue
-        if begin < target < site + 8:
+        if any(begin < target < end for begin, end in guarded):
             raise ValueError('Branch bypasses message priority: ' + caller.name)
-    return symbol, priority
+    if join:
+        raise ValueError('Missing queued jump: ' + caller.name)
+    return symbol, priorities[0] if len(priorities) == 1 else priorities
 
 
 def queue_path(text):
@@ -4216,7 +4272,7 @@ def queue_links(folder, units, imports, targets, gp, report):
         uses = {(n, kind, delta) for n, kind, delta in refs
                 if post.start <= (unit.bindings.get(n) or 0) < post.start + post.size}
         if uses:
-            if (unit.bank, unit.name) not in QUEUE_SITES:
+            if (unit.bank, unit.name) not in QUEUE_SITES and (unit.bank, unit.name) not in QUEUE_GROUPS:
                 continue
             symbol, priority = queue_site(unit, post, uses)
             if uses != {(symbol, 4, 0)}:
@@ -4246,7 +4302,9 @@ def queue_links(folder, units, imports, targets, gp, report):
         required = {
             'MAIN': {'SysPlayXA', 'iSndXACB', 'SysSoundPlayQueuedXA', 'TextUpdate', 'TextAddMarker',
                      'NPCSwitch', 'NPCOpenDoorMessage', 'GobjCollideLoop', 'CollisionDetectorCollideFaces',
-                     'CobjHandleHotBox', 'UseObject'},
+                     'CobjHandleHotBox', 'UseObject', 'initPointAction', 'NPCUpdateUseMsgRange'},
+            'CATACOMB': {'CatacombPostDoorMessages'},
+            'CAVE': {'CaveStartFallingChain'},
             'INIT': {'LevelShowBriefing', 'InitAnimateModeSixScreen'},
             'TITLE': {'TitleModePush', 'TitleModePop', 'TitleSelectSaveSlot', 'TitleShowMessage',
                       'TitleMessageDone', 'TitlePopMode', 'AnimateMemCardScreen'},

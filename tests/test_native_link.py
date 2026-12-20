@@ -2514,6 +2514,95 @@ def test_priority_four_caller_rejects_bypassed_setup_and_unreviewed_posts(tmp_pa
 
 
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_catacomb_door_messages_require_all_three_guarded_calls(tmp_path):
+    post = unit('sub_80015364', 0x80015364)
+    client = unit('CatacombPostDoorMessages', 0x80146978, SysPostMessage=post.start)
+    client.bank = 'CATACOMB'
+    client.row['size'] = 0x154
+    code, refs = bytearray(client.size), []
+    for site, priority in ((0x4c, 4), (0x110, 4), (0x13c, 3)):
+        struct.pack_into('<6I', code, site - 16, 0x24050000 | priority, 0xafa00010,
+                         0xafa00014, 0xafa00018, 0x0c000000, 0xafa0001c)
+        refs.append(f'.reloc {client.name}+{site},R_MIPS_26,SysPostMessage')
+
+    def check(relocs):
+        native_sdk.assemble_text(tmp_path, 0, client, code, relocs)
+        return joint.queue_site(client, post, {('SysPostMessage', 4, 0)})
+
+    assert check(refs) == ('SysPostMessage', [4, 4, 3])
+    for off in (0x3c, 0x100, 0x12c):
+        code[off] ^= 1
+        with pytest.raises(ValueError, match='queued post'):
+            check(refs)
+        code[off] ^= 1
+        struct.pack_into('<I', code, 0, 0x10000000 | (off // 4))
+        with pytest.raises(ValueError, match='bypasses message priority'):
+            check(refs)
+        struct.pack_into('<I', code, 0, 0)
+    with pytest.raises(ValueError, match='queued post'):
+        check(refs[1:])
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_npc_use_range_has_two_priorities_at_one_post(tmp_path):
+    post = unit('sub_80015364', 0x80015364)
+    client = unit('NPCUpdateUseMsgRange', 0x80066f90, SysPostMessage=post.start)
+    client.row['size'] = 0x21c
+    code = bytearray(client.size)
+    struct.pack_into('<II', code, 0x18c, 0x08000074, 0x24050003)
+    struct.pack_into('<6I', code, 0x1cc, 0x24050004, 0xafa00010, 0xafa00014, 0xafa00018,
+                     0x0c000000, 0xafa0001c)
+
+    def check():
+        native_sdk.assemble_text(tmp_path, 0, client, code, [
+            f'.reloc {client.name}+396,R_MIPS_26,{client.name}',
+            f'.reloc {client.name}+476,R_MIPS_26,SysPostMessage'])
+        return joint.queue_site(client, post, {('SysPostMessage', 4, 0)})
+
+    assert check() == ('SysPostMessage', [3, 4])
+    for off in (0x190, 0x1cc):
+        before = code[off]
+        code[off] = 5
+        with pytest.raises(ValueError):
+            check()
+        code[off] = before
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_point_action_switch_cannot_redirect_into_priority_setup(tmp_path):
+    post = unit('sub_80015364', 0x80015364)
+    client = unit('initPointAction', 0x8005c9e4, SysPostMessage=post.start)
+    client.row['size'] = 0x6a4
+    client.table = dict(size=28)
+    code = bytearray(client.size)
+    struct.pack_into('<6I', code, 0x164, 0x24050003, 0xafa00010, 0xafa00014, 0xafa00018,
+                     0x0c000000, 0xafa0001c)
+    struct.pack_into('<10I', code, 0x1f0, 0x2483ffff, 0x2c620007, 0x104000ff, 0x00031080,
+                     0x3c010000, 0x00220821, 0x8c220000, 0, 0x00400008, 0)
+
+    def check(first=0x218, section='.text'):
+        native_sdk.assemble_text(tmp_path, 0, client, code, [
+            '.reloc initPointAction+372,R_MIPS_26,SysPostMessage',
+            '.reloc initPointAction+512,R_MIPS_HI16,.rodata',
+            '.reloc initPointAction+520,R_MIPS_LO16,.rodata', '.section .rodata',
+            f'.word {section}+{first}', '.word .text+0x2fc, .text+0x39c, .text+0x53c',
+            '.word .text+0x5e8, .text+0x5f8, .text+0x338', '.text'])
+        return joint.queue_site(client, post, {('SysPostMessage', 4, 0)})
+
+    assert check() == ('SysPostMessage', 3)
+    with pytest.raises(ValueError, match='message caller switch'):
+        check(first=0x168)
+    with pytest.raises(ValueError, match='message caller switch'):
+        check(section='.data')
+    for off, word in ((0x1f4, 0x2c620008), (0, 0x1000007e), (0, 0x00400008)):
+        before = code[off:off + 4]
+        struct.pack_into('<I', code, off, word)
+        with pytest.raises(ValueError):
+            check()
+        code[off:off + 4] = before
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
 def test_queued_path_requires_both_ranges_and_original_branch_and_relocations(tmp_path):
     post = unit('sub_80015364', 0x80015364, SfSysMessageQueue=0x80116c68,
                 SfSysGlobalMessageHandlers=0x80115000, SfSysLevelMessageTable=0x80115100)

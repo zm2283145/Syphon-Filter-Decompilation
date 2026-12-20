@@ -1205,11 +1205,15 @@ level name. Both buffers are excluded from initialized data. The report
 lists the context-specific functions under `uncredited_level_load`.
 
 The `<bank>-queue.elf` images test callers of `SysPostMessage` at
-`0x80015364` that set priorities one through four. Each direct caller
-has one reviewed relocation, a fixed argument sequence and a checked
+`0x80015364` that set priorities one through four. Each direct call
+has a reviewed relocation, a fixed argument sequence and a checked
 delay slot. Branches cannot bypass the priority load. In `UseObject`,
-one path sets priority three before the player offset load and the
-other sets it in the delay slot of the jump to the common stores.
+both paths set priority three. `NPCUpdateUseMsgRange` jumps to shared
+stores with priority three in the delay slot or falls through with
+priority four. `initPointAction` has a bounded switch after its call.
+All seven switch entries relocate to local instructions beyond the
+argument setup. The link checks the bound, load pair and destinations.
+
 The compiler saves the priority in `s4`, masks it to eight bits and
 branches at `+0x120` to `+0x28C` when the result differs from five.
 The link retains the entry and queue ranges with their original
@@ -1218,10 +1222,13 @@ priority-five handling, including the three special recipients
 (`0xFFFF`, `0xFFFE` and `0xFFFD`) and the object dispatch path through
 the unresolved table at `0x801028A4`.
 
-The report lists 201 additional functions across 17 queue images,
-their direct callers and each caller's priority in `uncredited_queue`.
-Each image contains only MAIN and the named bank. That checks
-collision events, NPC doors and switches, XA
+The report lists the functions, direct callers and priorities in
+`uncredited_queue`. A single priority remains an integer. Multiple
+calls or distinct paths into a call appear in instruction order.
+`CatacombPostDoorMessages` posts with priorities four, four and three.
+Both posts in `CaveStartFallingChain` use priority four.
+Each image contains only MAIN and the
+named bank. That checks collision events, NPC doors and switches, XA
 playback, objective messages, INIT briefing display and SUBWAY train
 placement without assuming the other banks are present.
 The checks do not establish the targets of runtime callback pointers.
