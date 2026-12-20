@@ -1206,6 +1206,18 @@ bytes, 35 of them differing only in relocations) and 37 C routines
 (31,732 bytes) whose Italian bodies differ in frame size, register use
 or length, or whose message helpers were restructured for translation.
 
+Round73 adds hand-written assembly rows to the five PAL ledgers. A row
+is allowed only where the US build already classifies the routine as
+hand-written assembly (`asm_source` in `config/ps1_matching.json`); the
+same `src/asm` file is assembled unchanged at the regional address with
+the regional bindings, twice without cache. Italian gains 48 routines /
+16,984 bytes and English, French, German and Spanish 45 / 15,716 each.
+`build.json` reports them as `main_assembly_functions` and
+`main_assembly_bytes`; they are never counted as authored C. The joint
+PAL links keep linking only the reviewed assembly providers, so the
+whole C unit counts do not change. Fifteen US assembly routines have no
+unique masked window in the PAL releases and stay uncredited.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original

@@ -244,7 +244,8 @@ def data_units(folder, version, image, bindings, providers, globals_, tables, pr
     objects.update(paired_words(aliases, sources, us_views, regional_views))
     confirm_readers(version, image, us, retail, bindings, providers, sources, objects, words, aliases, readers)
     for name, (address, size) in tables.items():
-        if name in objects or name in bindings or sources[name]['size'] != size:
+        # A ledger binding of the same label (an assembly row's operand) must agree exactly.
+        if name in objects or bindings.get(name, address) != address or sources[name]['size'] != size:
             raise ValueError('Conflicting initialized table: ' + name)
         objects[name] = (name, 0, size)
         bindings = {**bindings, name: address}

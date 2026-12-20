@@ -22,8 +22,8 @@ import struct
 from regional_lib import BUILD, ROOT, defines, ledger_for, load_versions, matching_config, sha, write_json
 from bootstrap_matching import bootstrap, linux_run
 from elf32 import function_bytes, read_elf, write_text_elf
-from matching import (check_overlay_call_sites, compiler_flags_for, linker_script, rodata_slots,
-                      rodata_status, source_bodies, split_rodata_asm)
+from matching import (ASM_FLAGS, asm_source_path, check_overlay_call_sites, compiler_flags_for, linker_script,
+                      rodata_slots, rodata_status, source_bodies, split_rodata_asm)
 from matching_cache import cache_key, remember, reusable, tool_fingerprints
 from probe_matching import ABSOLUTE_EXTERNS_FLAG
 
@@ -142,16 +142,57 @@ def relative(path):
     return path.relative_to(ROOT).as_posix()
 
 
+def build_asm(version, config, fn, build):
+    """US hand-written assembly at a regional address: the same source file, assembled as the US
+    build does, linked with the regional bindings. Version symbols are passed with --defsym so
+    regional .ifdef blocks never change the US object."""
+    name, address = fn['name'], int(fn['address'], 16)
+    source_path = asm_source_path(fn)
+    if fn.get('source_path') != source_path or any(k in fn for k in ('rodata', 'rodata_slots', 'compiler')):
+        raise ValueError(f'{version["version"]}: {name} is not a plain hand-written assembly row')
+    us = json.loads((ROOT / 'config/ps1_matching.json').read_text())
+    row, = (r for r in us['functions'] if r['name'] == name)
+    if row.get('asm_source') != source_path or row['address'] != fn['us_address'] or row['size'] != fn['size']:
+        raise ValueError(f'{name}: regional assembly row must reuse the US hand-written assembly classification')
+    directory = build / name
+    directory.mkdir(parents=True, exist_ok=True)
+    obj, elf, script = [directory / ('function.' + s) for s in ['o', 'elf', 'ld']]
+    script.write_text(linker_script(config, address), encoding='utf-8', newline='\n')
+    define = version.get('preprocessor_define')
+    defsym = ['--defsym', define + '=1'] if define else []
+    subprocess.run(['mipsel-linux-gnu-as', *ASM_FLAGS, *defsym, '-o', relative(obj), source_path], cwd=ROOT, check=True)
+    subprocess.run(['mipsel-linux-gnu-ld', '-T', relative(script), '-e', name, '-o', relative(elf), relative(obj)],
+                   cwd=ROOT, check=True)
+    linked = read_elf(elf)
+    symbols = [s for s in linked['symbols'] if s['name'] == name and s['type'] == 2]
+    if len(symbols) != 1 or symbols[0]['value'] != address:
+        raise ValueError(f'{name}: linker moved the assembly routine from its regional address')
+    if rodata_status(fn, linked['sections']):
+        raise ValueError(f'{name}: assembly routines cannot carry read-only data slots')
+    code = function_bytes(elf, name)
+    exact = len(code) == fn['size'] and sha(code) == fn['target_sha256']
+    write_text_elf(directory / 'base.elf', code, address, name)
+    return dict(name=name, address=fn['address'], size=fn['size'], compiled_sha256=sha(code), exact=exact,
+                hand_written_assembly=True), code
+
+
 def build_version(version, bodies, use_cache=True):
     ledger = ledger_for(version)
     config = matching_config(version, ledger)
-    tools = tool_fingerprints(ROOT, {f.get('compiler', version['compiler']) for f in ledger['functions']}
-                              | {version['compiler']})
+    tools = tool_fingerprints(ROOT, {f.get('compiler', version['compiler']) for f in ledger['functions']
+                                     if not f.get('asm_source')} | {version['compiler']})
     tools['regional_worker'] = sha(Path(__file__).read_bytes())
     build = BUILD / version['version']
     rows, rebuilt, started = [], 0, time.perf_counter()
     for fn in ledger['functions']:
         name, address = fn['name'], int(fn['address'], 16)
+        if fn.get('asm_source'):
+            row, code = build_asm(version, config, fn, build)
+            rows.append(row)
+            rebuilt += 1
+            print(f'{version["version"]} {name}: {len(code)} bytes (assembly), {"EXACT" if row["exact"] else "NONMATCHING"}',
+                  flush=True)
+            continue
         compiler = fn.get('compiler', version['compiler'])
         assembler_flags = fn.get('assembler_flags', [])
         if any(flag not in ASSEMBLER_FLAGS and not ABSOLUTE_EXTERNS_FLAG.fullmatch(flag)
