@@ -1164,6 +1164,41 @@ now link as whole C units in Italian, French, German and Spanish
 `TextSetWindowMini`) and four in English. Initialized data credit is
 unchanged.
 
+Rounds 70 to 72 carry routines already credited in Italy into the
+other four PAL ledgers. Each Italian object is masked at its relocations
+and searched for a unique window in the release, first at inventory
+entries and then at any aligned start. Decoded operands must agree with
+every existing binding, jump tables must equal the Italian tables
+shifted by the code distance, and each row then passes two uncached
+focused builds with its own PAL switch and the usual entry evidence.
+
+| PAL release | Round70 | Round71 (jump tables) | Round72 (other starts) | Total |
+| --- | ---: | ---: | ---: | ---: |
+| English | 80 / 37,508 | 35 / 33,676 | 29 / 16,228 | 144 / 87,412 |
+| French | 86 / 38,484 | 37 / 34,344 | 31 / 16,260 | 154 / 89,088 |
+| German | 85 / 37,204 | 37 / 34,344 | 31 / 16,260 | 153 / 87,808 |
+| Spanish | 86 / 38,484 | 38 / 35,504 | 30 / 15,652 | 154 / 89,640 |
+
+Values are functions / code bytes per release; the C is shared, so the
+releases must not be summed. Rejected rows stay uncredited: windows that
+overlap credited code or contain an inventory boundary, release builds
+that are not exact (for example `TextAddMarker`, `DoorLiftMoveUpdate`,
+`iSaveCreateContinue`, `SaveRestoreContinue`, `SysInitSound`), three
+routines with non-unique bodies and two without entry evidence. The
+camera link check now accepts the rectangle view wherever a ledger binds
+it one word after `gCamera`.
+
+After these rounds Italy has no remaining C routine whose US body
+differs only in relocations, apart from two 8-byte stubs with
+non-unique bodies. Its 498 uncredited provisional entries (191,996
+bytes) are 407 entries / 125,612 bytes in the PsyQ SDK range, which the
+US credits as verified SDK objects but the regional ledgers cannot
+record, and 91 entries / 66,384 bytes of game code. On the US side the
+uncredited game routines are 64 hand-written assembly routines (34,000
+bytes, 35 of them differing only in relocations) and 37 C routines
+(31,732 bytes) whose Italian bodies differ in frame size, register use
+or length, or whose message helpers were restructured for translation.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
@@ -1937,11 +1972,11 @@ a required provider after a failed comparison.
 
 | PAL build | Linked functions | Code bytes | Initialized bytes | Startup-cleared bytes |
 | --- | ---: | ---: | ---: | ---: |
-| English | 758 | 167,812 | 22,170 | 36,521 |
-| French | 755 | 166,632 | 22,162 | 36,509 |
-| German | 755 | 166,632 | 22,162 | 36,509 |
+| English | 771 | 169,444 | 22,170 | 36,840 |
+| French | 768 | 168,264 | 22,162 | 36,832 |
+| German | 768 | 168,264 | 22,162 | 36,832 |
 | Italian | 855 | 191,276 | 22,370 | 59,362 |
-| Spanish | 755 | 166,632 | 22,162 | 36,509 |
+| Spanish | 768 | 168,264 | 22,162 | 36,828 |
 
 These partial ELF totals use all three options. Identical counts can
 cover different addresses and code fingerprints. Each version must
