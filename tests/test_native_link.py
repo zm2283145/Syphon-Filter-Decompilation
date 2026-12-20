@@ -543,6 +543,38 @@ def test_controller_status_does_not_own_the_gap_to_the_next_port():
         list(joint.controller_storage(targets))
 
 
+def test_controller_poll_checks_both_direct_paths_and_only_live_slots():
+    code = bytearray(0x134)
+    struct.pack_into('<I', code, 0x10, 0x241200b4)
+    struct.pack_into('<II', code, 0xcc, 0x08000044, 0x265200f0)
+    struct.pack_into('<I', code, 0x10c, 0x265200f0)
+    struct.pack_into('<4I', code, 0x124, 0x26100001, 0x2a020002, 0x1440ffca, 0x26310022)
+    for offset, addend, first in [(0xf0, -119, 61), (0xfc, -59, 121), (0x108, 1, 181)]:
+        struct.pack_into('<III', code, offset - 8, 0x3c010000, 0x00320821, 0xa0200000 | (addend & 0xffff))
+        assert joint.pad_clear_destinations(code, offset, addend) == (first, first + 240)
+        with pytest.raises(ValueError, match='direct-pad store'):
+            joint.pad_clear_destinations(code, offset, addend + 1)
+        for index in (0x10, 0xcc, 0xd0, offset - 4, offset, 0x10c, 0x128, 0x12c, 0x130):
+            code[index] ^= 1
+            with pytest.raises(ValueError, match='direct-pad store'):
+                joint.pad_clear_destinations(code, offset, addend)
+            code[index] ^= 1
+
+
+def test_packet_storage_rejects_controller_init_with_wrong_port_stride():
+    init = bytearray(0x20)
+    struct.pack_into('<4I', init, 0x10, 0x3c048012, 0x24842658, 0x0c040555, 0x24850020)
+    with pytest.raises(ValueError, match='EGSDeviceControllerInit'):
+        list(joint.pad_packet_storage({('MAIN', 'EGSDeviceControllerInit'): init}))
+
+
+def test_movie_probe_rejects_a_different_resident_bank():
+    foreign = unit('MoviePlayNextFrame', 0x8013e578)
+    foreign.bank = 'TCACHE'
+    with pytest.raises(ValueError, match='MOVIE resident'):
+        joint.movie_calls(None, [foreign], [0], {}, {}, None)
+
+
 def test_free_list_terminator_must_be_in_the_last_initialized_node():
     init = bytearray(0x94)
     struct.pack_into('<11I', init, 4, 0x00001821, 0x3c028012, 0x24422a94, 0x2445ffe8, 0x00402021,

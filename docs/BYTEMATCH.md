@@ -926,20 +926,20 @@ are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
 The US joint link with `--prioritize` matched all 19 module ELFs and
-34 separate probes against the US 1.0 inputs. An independent
-comparison of the initialized sections in all 53 images also matched
+35 separate probes against the US 1.0 inputs. An independent
+comparison of the initialized sections in all 54 images also matched
 US 1.1. The table counts each provider once and excludes the probes.
 
-Compared with `495c73d3`, the link gained 46 MAIN code inputs and
-52 overlay code inputs, adding 51,204 code bytes. Verified data
+Compared with `495c73d3`, the link gained 47 MAIN code inputs and
+52 overlay code inputs, adding 51,568 code bytes. Verified data
 providers add 2,636 initialized bytes. Every earlier provider retained
 its name, address, size and kind.
 
 | Scope | Code inputs | Code bytes | Initialized data bytes |
 |---|---|---|---|
-| MAIN | 2,039 | 598,808 | 82,528 |
+| MAIN | 2,040 | 599,172 | 82,528 |
 | Overlays | 309 | 73,156 | 46,428 |
-| Total | 2,348 | 671,964 | 128,956 |
+| Total | 2,349 | 672,328 | 128,956 |
 
 These counts need the private PsyQ libraries, so CI does not reproduce
 them and no CI artifact carries them.
@@ -1074,7 +1074,7 @@ minus-four displacement requires no word before the slot array.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit. The MAIN data count excludes 137,043
+give no initialized data credit. The MAIN data count excludes 137,143
 bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the
@@ -1218,7 +1218,7 @@ priority-five handling, including the three special recipients
 (`0xFFFF`, `0xFFFE` and `0xFFFD`) and the object dispatch path through
 the unresolved table at `0x801028A4`.
 
-The report lists 194 additional functions across 17 queue images,
+The report lists 201 additional functions across 17 queue images,
 their direct callers and each caller's priority in `uncredited_queue`.
 Each image contains only MAIN and the named bank. That checks
 collision events, NPC doors and switches, XA
@@ -1323,6 +1323,20 @@ the last in the return delay slot.
 three coordinates at offsets 0, 4 and 8. Only those 12 bytes at
 `0x8014B8C8` are required for the base relocation, not the padding or
 the full ring.
+
+The poller and `PadInitDirect` use two 34-byte input buffers. In multitap
+mode the decoder reads eight bytes at offsets 2, 10, 18 and 26. The direct
+path clears the presence byte of each unused device. Its three stores
+use signed offsets of -119, -59 and 1 with an index of 180 or 420.
+The original relocations stay in place. Only the six effective destinations
+and the two primary presence bytes need storage.
+
+`MOVIE-call.elf` links `EGSDeviceControllerInit` to MOVIE's `MemCardInit`
+and `EGSDisplayDraw` to `MoviePlayNextFrame`. Both full callers,
+`EGSDeviceRender` and `EGSDisplayInit` stay outside the ordinary totals.
+Camera zero and the two alternating buffer indices establish two 12-byte
+drawing-area commands. `SetDrawArea` and `AddPrim` write all three words
+of each. The gap before the controller records remains unclaimed.
 
 The controller reader and status accessor both check for ports below
 eight and use a 60-byte stride. Only the individual status bytes are

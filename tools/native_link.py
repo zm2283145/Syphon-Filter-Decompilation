@@ -1774,6 +1774,77 @@ def animated_texture_storage(targets):
     yield 0x80122830, 4, ('MAIN', name, 0x1bc, 'SfData_80122830')
 
 
+def pad_packet_storage(targets):
+    """Two direct input buffers, each with a header and four eight-byte packets."""
+    poll = 'EGSDeviceControllerPoll'
+    decode = 'EGSDeviceControllerDecodePacket'
+    check_storage_words(targets, 'MAIN', 'EGSDeviceControllerInit', 0x10,
+                        0x3c048012, 0x24842658, 0x0c040555, 0x24850022)
+    check_storage_words(targets, 'MAIN', poll, 8, 0x00008021, 0xafb20018, 0x241200b4, 0xafb40020,
+                        0x3c148012, 0x26942478, 0xafb3001c, 0x00009821, 0xafbe0030, 0x3c1e8012, 0x27de265a,
+                        0xafb7002c, 0x27d70018, 0xafb60028, 0x269600b4, 0xafb50024, 0x03c0a821, 0xafb10014, 0x00008821)
+    check_storage_words(targets, 'MAIN', poll, 0x58, 0x3c018012, 0x00310821, 0x90232659, 0x24020080,
+                        0x1462001a, 0x02802021, 0x02a02821, 0x0c035ebb, 0x02003021)
+    for offset, device, packet in ((0x7c, 60, 8), (0x9c, 120, 16)):
+        check_storage_words(targets, 'MAIN', poll, offset, 0x3c078012, 0x24e72478, 0x24e40000 | device,
+                            0x02642021, 0x27c50000 | packet, 0x02252821, 0x0c035ebb, 0x02003021)
+    check_storage_words(targets, 'MAIN', poll, 0xbc, 0x02c02021, 0x02e02821, 0x0c035ebb, 0x02003021,
+                        0x08036123, 0x265200f0, 0x3c058012, 0x24a52658, 0x02252821, 0x0c035ebb, 0x02003021)
+    for slot in range(3):
+        check_storage_words(targets, 'MAIN', poll, 0xe8 + slot * 12, 0x3c018012, 0x00320821, 0xa0202401 + slot * 60)
+    check_storage_words(targets, 'MAIN', poll, 0x10c, 0x265200f0, 0x269400f0, 0x267300f0, 0x26f70022,
+                        0x26d600f0, 0x26b50022, 0x26100001, 0x2a020002, 0x1440ffca, 0x26310022)
+    check_storage_words(targets, 'MAIN', decode, 8, 0x00808021)
+    check_storage_words(targets, 'MAIN', decode, 0x18, 0x90a40000, 0x240200ff, 0x308300ff, 0x14620006,
+                        0x00c09021, 0x240200ff, 0xa2020000, 0xa2000001, 0x080360d8, 0xa6000004,
+                        0xa2040000, 0x90a20001, 0xa2000002, 0x00021102, 0xa2020001, 0x90a20002, 0x90a30003)
+    for i in range(4):
+        check_storage_words(targets, 'MAIN', decode, 0x68 + 12 * i, 0x90a20004 + i)
+    yield 0x80122658, 2 * 34, ('MAIN', poll, 0xd8, 'SfData_80122658')
+    for slot in range(8):
+        yield 0x80122479 + slot * 60, 1, ('MAIN', decode, 0x50, 'SfData_80122478+1')
+
+
+def pad_clear_destinations(code, offset, addend):
+    """The three stores index s2 = 180 + port * 240 on the direct-pad path."""
+    if (offset not in (0xf0, 0xfc, 0x108) or addend != -119 + (offset - 0xf0) * 5
+            or struct.unpack_from('<I', code, 0x10) != (0x241200b4,)
+            or struct.unpack_from('<II', code, 0xcc) != (0x08000044, 0x265200f0)
+            or struct.unpack_from('<III', code, offset - 8) != (0x3c010000, 0x00320821, 0xa0200000 | (addend & 0xffff))
+            or struct.unpack_from('<I', code, 0x10c) != (0x265200f0,)
+            or struct.unpack_from('<4I', code, 0x124) != (0x26100001, 0x2a020002, 0x1440ffca, 0x26310022)):
+        raise ValueError('Unexpected direct-pad store')
+    return 180 + addend, 420 + addend
+
+
+def draw_area_storage(targets):
+    """The first camera uses one three-word drawing-area command per buffer."""
+    def check(name, offset, *words):
+        check_storage_words(targets, 'MAIN', name, offset, *words)
+
+    # Camera numbering begins at zero. The display indices start at 0
+    # and 1 and exchange values at the end of the sort.
+    check('EGSDisplayInit', 0x64, 0xa78007e4)
+    check('EGSCameraCreate', 0x1c, 0x978307e4)
+    check('EGSCameraCreate', 0x4c, 0x24620001, 0x00608021, 0xa78207e4, 0x00101400, 0x00022c03,
+          0x00051100, 0x00451023, 0x00021080, 0x00451021, 0x00021080, 0x3c038013, 0x2463d698, 0x00438821)
+    check('EGSCameraCreate', 0xa8, 0xa2300009)
+    check('D_8011645C', 0, 0)
+    check('D_80116460', 0, 1)
+    check('EGSDisplaySort', 0xbe8, 0x978207f8, 0x978307f6, 0x93ab0090, 0xa78207f6, 0xa78307f8)
+    name = 'EGSDisplayDraw'
+    check(name, 0x150, 0x3c028013, 0x2442d698, 0x02828821, 0x92220009, 0x978407f6, 0x00021040, 0x00822021)
+    check(name, 0x230, 0x30420001, 0x1040007d, 0x00041400, 0x00021403, 0x00028040, 0x02028021,
+          0x00108080, 0x3c028012, 0x24422400, 0x02028021, 0x8e25000c, 0x0c039771, 0x02002021,
+          0x02002821, 0x8e420000, 0x24040004, 0x00442004, 0x8e420004, 0x2484fffc, 0x0c039fd5, 0x00442021)
+    check('SetDrawArea', 8, 0x00808821)
+    check('SetDrawArea', 0x14, 0x24020002, 0xafbf0018, 0xa2220003)
+    check('SetDrawArea', 0x30, 0xae220004)
+    check('SetDrawArea', 0x68, 0xae220008)
+    check('AddPrim', 0xc, 0x8ca30000, 0x8c820000, 0x00671824, 0x00461024, 0x00621825, 0xaca30000)
+    yield 0x80122400, 2 * 12, ('MAIN', name, 0x250, 'SfData_80122400')
+
+
 def controller_storage(targets):
     name = 'EGSDeviceControllerGetStatus'
     check_storage_words(targets, 'MAIN', name, 4, 0x2c820008, 0x14400009, 0xafbf0010)
@@ -2051,7 +2122,8 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
                      fake_face_storage, collision_parameters,
                      reverse_matrix_storage, stream_request_storage, death_camera_storage,
                      los_hit_storage, list_storage, target_storage, scrim_rectangles, interface_storage, hud_storage,
-                     strip_storage, controller_storage, save_header_storage, shadow_storage, hmd_ot_storage, fade_storage,
+                     strip_storage, controller_storage, pad_packet_storage, draw_area_storage,
+                     save_header_storage, shadow_storage, hmd_ot_storage, fade_storage,
                      sequence_storage, animated_texture_storage, terrain_face_storage,
                      terrain_render_storage, render_light_storage,
                      exe_timer_storage, display_ot_storage, npc_slot_storage,
@@ -3168,6 +3240,15 @@ def inspect(unit, output):
                     # the relocation intact; require the full slot pool.
                     addend = 0
                     unit.widths['SfAnimateSlots', 0] = 7 * 96
+                if (unit.bank == 'MAIN' and unit.name == 'EGSDeviceControllerPoll' and kind == 6
+                        and symbol['name'] == 'SfData_80122478' and offset in (0xf0, 0xfc, 0x108)):
+                    # Keep the original LO16 addend and validate both indexed
+                    # destinations. Neither store addresses the preceding array.
+                    addend, second = pad_clear_destinations(content, offset, addend)
+                    imports.add((symbol['name'], kind, second))
+                if (unit.bank == 'MAIN' and unit.name == 'EGSDeviceControllerPoll'
+                        and symbol['name'] == 'SfData_80122658' and kind == 6 and offset == 0xd8):
+                    unit.widths[symbol['name'], 0] = 2 * 34
                 imports.add((symbol['name'], kind, addend))
                 if kind in (6, 7):
                     ref = symbol['name'], addend
@@ -3619,6 +3700,32 @@ def packet_refs(camera, refs):
     # The original object keeps both relocations. Only this contextual link
     # resolves them through the final input section instead of a data owner.
     return refs - pair
+
+
+def movie_calls(folder, units, keys, imports, targets, gp):
+    """The movie player and memory-card entry points reside only in this bank."""
+    selected = {k: units[k] for k in keys}
+    if any(u.bank not in ('MAIN', 'MOVIE') for u in selected.values()):
+        raise ValueError('Unexpected MOVIE resident')
+    extra = ('EGSDeviceControllerInit', 'EGSDisplayDraw', 'EGSDeviceRender', 'EGSDisplayInit')
+    added = {u.name: k for k, u in enumerate(units) if u.bank == 'MAIN' and u.code and u.name in extra}
+    for name in extra:
+        key = added[name]
+        if key in selected:
+            raise ValueError('Redundant MOVIE call proof: ' + name)
+        selected[key] = units[key]
+    calls = []
+    for name, site, symbol, delay, callee in (
+            ('EGSDeviceControllerInit', 8, 'MemCardInit', 0x00002021, 'MemCardInit'),
+            ('EGSDisplayDraw', 0xc8, 'SfOvlEntry_8013E578', 0, 'MoviePlayNextFrame')):
+        caller = units[added[name]]
+        provider, = (k for k in keys if units[k].bank == 'MOVIE' and units[k].code and units[k].name == callee)
+        overlay_call_bytes(caller, site, symbol, delay, units[provider])
+        calls.append(dict(caller=name, address=hex(caller.start + site), callee=callee, provider=f'{provider}.o'))
+    linked, missing = link(folder, 'MOVIE-call', selected, imports, targets, gp)
+    if missing or set(linked) != selected.keys():
+        raise ValueError('Incomplete MOVIE call proof: ' + str(missing))
+    return dict(image='MOVIE-call.elf', calls=calls, functions=list(extra))
 
 
 def display_inputs(folder, units, first, selected, imports, targets, display):
@@ -4421,6 +4528,8 @@ def joint_link(config, build, units, targets, scopes, prioritize=False):
         elif bank == 'SUBWAY':
             report[bank]['uncredited_level_load'] = subway_load(
                 folder, units, keys, imports, targets, config['global_pointer'], init, cache)
+        elif bank == 'MOVIE' and config.get('movie_sdk'):
+            report[bank]['uncredited_calls'] = movie_calls(folder, units, keys, imports, targets, config['global_pointer'])
         elif bank == 'PARK':
             report[bank]['uncredited_footsteps'] = park_calls(folder, units, keys, imports, targets,
                                                               config['global_pointer'])
