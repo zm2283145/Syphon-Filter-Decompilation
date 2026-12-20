@@ -1,0 +1,465 @@
+{
+ "schema_version": 1,
+ "version": "SCES_019.13_MAIN",
+ "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+ "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+ "common_evidence": {
+  "us_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+  "us_gp": "0x80115C68",
+  "italian_gp": "0x80116944",
+  "method": "Check both complete originals and both fresh links, including retained caller relocations, control transfers, delay slots, original assembly ranges and compiler data. The debug BREAK is a terminating exception. Its default unresolved transfer remains recorded.",
+  "paired_focused_italian_body_sha256": {
+   "EGSDebugAssert": "9b5838ce334e033c01d6c3364bcd3f4915af85008ceeac66e0933915f71f44c6",
+   "EGSFileStreamPlay": "0b307b1f7667c97133b4b5258a70ab6f226884a132c17c7670fece5b932a4ae8",
+   "EGSMemFree": "cd4acfe08ea39401c86b1c233cedd231f83d9a86fc84dddfd0d7be5521e0ecd3",
+   "EGSMemRegisterVariableOverlayEnd": "feb89781e8b8308c0f756cfdd9e65453f2df9114fb4380c3f92956c63c2b549e",
+   "MovementCharacterRelative": "cc62eb88cb188281c4e558fc646d08a8ba26f98ffef73639dc3bdefd5954c400",
+   "MovementGobjJumpCAS": "7aa2de62378086efeefd48ff4bdaba963d3521050686d44777e0521d33d69b7b",
+   "MovementGobjMoveCAS": "bdca0d3e86ad1a008b9ff5524a03ef22174f2fab93f832387d67258c1aaa770d",
+   "MovementWorldRelative": "66bdfec9bf58bcd12c2bd52030e8048479364d15137fc0a9a3bdc3d117caf234",
+   "PlayerCASInit": "913458198726241b8218c76a27cd4554e3f11b88009d4a266302fa381f613bb3"
+  },
+  "credit": "Regional verification of the published C with original inline assembly and compiler steering. No additional callback, allocation, data, SDK or overlay credit."
+ },
+ "functions": [
+  {
+   "name": "MovementGobjMoveCAS",
+   "proof": {
+    "round": "round66",
+    "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+    "full_function_sha256": "bdca0d3e86ad1a008b9ff5524a03ef22174f2fab93f832387d67258c1aaa770d",
+    "us_address": "0x8004B7C4",
+    "address": "0x8004c11c",
+    "size": 184,
+    "original_entry_evidence": [
+     {
+      "caller": "PlayerCASInit",
+      "offset": 40,
+      "addend": 0,
+      "operand": {
+       "name": "gActionInfo",
+       "us": "0x801097d4",
+       "italian": "0x8010a334"
+      },
+      "low_offset": 44
+     },
+     {
+      "image_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+      "slot": "0x801098a0",
+      "window_sha256": "76213be00bdc6491d3f5d1d7b7dce8833e9979001cfe3e72641bd700ea2e437d",
+      "unique_literal_pointer": "0x8004b7c4"
+     },
+     {
+      "image_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+      "slot": "0x8010a400",
+      "window_sha256": "18282e670663b563f20ed006cc58a7f6f13c6ec6c1218b7581cd9e4cfbc76bda",
+      "unique_literal_pointer": "0x8004c11c"
+     },
+     {
+      "relative_to_retained_action_operand": 204,
+      "left": "MovementWorldRelative",
+      "right": "MovementGobjJumpCAS",
+      "role": "The only aligned pointer occurs in matching 44-byte original contexts. The offset identifies the slot and gives no ownership or array-size claim.",
+      "stack_switch": {
+       "enter_offsets": [
+        80,
+        132
+       ],
+       "calls": [
+        96,
+        148
+       ],
+       "jump_to_shared_leave": 104,
+       "leave": 156,
+       "skip_branch": 124,
+       "join_nop": 164
+      }
+     },
+     {
+      "original_inline_asm": "scratchpad_stack_switch",
+      "original_inline_asm_ranges": [
+       [
+        "0x8004c16c",
+        "0x8004c17c"
+       ],
+       [
+        "0x8004c1a0",
+        "0x8004c1b0"
+       ],
+       [
+        "0x8004c1b8",
+        "0x8004c1c0"
+       ]
+      ],
+      "forced_match": [
+       "load_delay_asm"
+      ],
+      "load_delay_sites": [
+       "0x8004c1c0"
+      ]
+     }
+    ],
+    "us_sha256": "bfa44edf3af1c626d93ae241adef896c961bad24b467a50f665a01944bd8761e",
+    "italian_sha256": "bdca0d3e86ad1a008b9ff5524a03ef22174f2fab93f832387d67258c1aaa770d",
+    "us_object_sha256": "4da8da89912e06b71b19ed8db1594014b1ba65a1d96e9abb2fd3b5c7bfafd1c1",
+    "named_relocations": [
+     {
+      "symbol": "gameObjectsInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       28,
+       32
+      ],
+      "addend": 0,
+      "us": "0x80115ccc",
+      "italian": "0x801169a4"
+     },
+     {
+      "symbol": "MovementCharacterRelative",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       96
+      ],
+      "addend": 0,
+      "us": "0x8004ac64",
+      "italian": "0x8004b5bc"
+     },
+     {
+      "symbol": "MovementWorldRelative",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       148
+      ],
+      "addend": 0,
+      "us": "0x8004b57c",
+      "italian": "0x8004bed4"
+     }
+    ],
+    "italian_control_flow": {
+     "default_unknown_transfer": [],
+     "compiler_signed_division_guards": [],
+     "exception_exits": [],
+     "reachable_words_including_delay_slots": 46,
+     "branch_and_jump_edges": [
+      [
+       72,
+       112
+      ],
+      [
+       104,
+       156
+      ],
+      [
+       124,
+       164
+      ]
+     ],
+     "calls": [
+      [
+       96,
+       "0x8004b5bc"
+      ],
+      [
+       148,
+       "0x8004bed4"
+      ]
+     ],
+     "returns": [
+      176
+     ]
+    }
+   }
+  },
+  {
+   "name": "EGSDebugAssert",
+   "proof": {
+    "round": "round66",
+    "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+    "full_function_sha256": "9b5838ce334e033c01d6c3364bcd3f4915af85008ceeac66e0933915f71f44c6",
+    "us_address": "0x800DDC34",
+    "address": "0x800de754",
+    "size": 240,
+    "original_entry_evidence": [
+     {
+      "caller": "EGSMemRegisterVariableOverlayEnd",
+      "offset": 40,
+      "addend": 0,
+      "operand": {
+       "name": "EGSDebugAssert",
+       "us": "0x800ddc34",
+       "italian": "0x800de754"
+      }
+     },
+     {
+      "caller": "EGSMemFree",
+      "offset": 40,
+      "addend": 0,
+      "operand": {
+       "name": "EGSDebugAssert",
+       "us": "0x800ddc34",
+       "italian": "0x800de754"
+      }
+     },
+     {
+      "caller": "EGSFileStreamPlay",
+      "offset": 72,
+      "addend": 0,
+      "operand": {
+       "name": "EGSDebugAssert",
+       "us": "0x800ddc34",
+       "italian": "0x800de754"
+      }
+     },
+     {
+      "caller": "EGSFileStreamPlay",
+      "offset": 160,
+      "addend": 0,
+      "operand": {
+       "name": "EGSDebugAssert",
+       "us": "0x800ddc34",
+       "italian": "0x800de754"
+      }
+     },
+     {
+      "left": "DoAssertPrint",
+      "right": "EGSTextureCreate",
+      "stack_tests": [
+       40,
+       144
+      ],
+      "break_offset": 140,
+      "break_code": 128,
+      "callback": "The load at +108 reads the retained callback slot. At +116 a null value reaches BREAK. Otherwise jalr at +124 calls the runtime target and the local jump at +132 joins the second stack test. No callback target is inferred."
+     },
+     {
+      "original_inline_asm": "debug_assert_asm",
+      "original_inline_asm_ranges": [
+       [
+        "0x800de77c",
+        "0x800de784"
+       ],
+       [
+        "0x800de7e0",
+        "0x800de7ec"
+       ]
+      ],
+      "forced_match": [
+       "asm_barrier"
+      ],
+      "rodata": {
+       "address": "0x80014208",
+       "size": 20,
+       "target_sha256": "f08d4488d2ed30bd881eb52d5334aec1457f862f98ac3b263422df639b001411"
+      }
+     }
+    ],
+    "us_sha256": "2bc7f892176d361c80a6d624e3d4705e6ef1a8597adf3a7e3afc465db43ed11f",
+    "italian_sha256": "9b5838ce334e033c01d6c3364bcd3f4915af85008ceeac66e0933915f71f44c6",
+    "us_object_sha256": "df7c9e54d7447fc9aadf944fa5ac83a24f868c8325d51f7ebe68d364c3a6c6df",
+    "named_relocations": [
+     {
+      "symbol": "SfText_8001397C",
+      "kind": "HI16/LO16",
+      "offsets": [
+       48,
+       52
+      ],
+      "addend": 0,
+      "us": "0x8001397c",
+      "italian": "0x800141dc"
+     },
+     {
+      "symbol": "printf",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       60
+      ],
+      "addend": 0,
+      "us": "0x800ec914",
+      "italian": "0x800ed5e4"
+     },
+     {
+      "symbol": "SfText_801165D8",
+      "kind": "HI16/LO16",
+      "offsets": [
+       76,
+       80
+      ],
+      "addend": 0,
+      "us": "0x801165d8",
+      "italian": "0x801171c4"
+     },
+     {
+      "symbol": "printf",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       84
+      ],
+      "addend": 0,
+      "us": "0x800ec914",
+      "italian": "0x800ed5e4"
+     },
+     {
+      "symbol": "",
+      "kind": "HI16/LO16",
+      "offsets": [
+       92,
+       96
+      ],
+      "addend": 0,
+      "us": "0x800139a8",
+      "italian": "0x80014208"
+     },
+     {
+      "symbol": "printf",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       100
+      ],
+      "addend": 0,
+      "us": "0x800ec914",
+      "italian": "0x800ed5e4"
+     },
+     {
+      "symbol": "D_801165D4",
+      "kind": "GPREL16",
+      "offsets": [
+       108
+      ],
+      "addend": 0,
+      "us": "0x801165d4",
+      "italian": "0x801171c0"
+     },
+     {
+      "symbol": "gEGSDebugFlag",
+      "kind": "GPREL16",
+      "offsets": [
+       152
+      ],
+      "addend": 0,
+      "us": "0x801165d0",
+      "italian": "0x801171bc"
+     },
+     {
+      "symbol": "SfText_8001397C",
+      "kind": "HI16/LO16",
+      "offsets": [
+       168,
+       172
+      ],
+      "addend": 0,
+      "us": "0x8001397c",
+      "italian": "0x800141dc"
+     },
+     {
+      "symbol": "printf",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       180
+      ],
+      "addend": 0,
+      "us": "0x800ec914",
+      "italian": "0x800ed5e4"
+     },
+     {
+      "symbol": "SfText_801165D8",
+      "kind": "HI16/LO16",
+      "offsets": [
+       196,
+       200
+      ],
+      "addend": 0,
+      "us": "0x801165d8",
+      "italian": "0x801171c4"
+     },
+     {
+      "symbol": "printf",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       204
+      ],
+      "addend": 0,
+      "us": "0x800ec914",
+      "italian": "0x800ed5e4"
+     }
+    ],
+    "italian_control_flow": {
+     "default_unknown_transfer": [
+      {
+       "kind": "unsupported_branch_or_exception",
+       "offset": 140
+      }
+     ],
+     "compiler_signed_division_guards": [],
+     "exception_exits": [
+      {
+       "offset": 140,
+       "kind": "debug break",
+       "break_code": 128
+      }
+     ],
+     "reachable_words_including_delay_slots": 60,
+     "branch_and_jump_edges": [
+      [
+       32,
+       144
+      ],
+      [
+       40,
+       108
+      ],
+      [
+       68,
+       92
+      ],
+      [
+       116,
+       140
+      ],
+      [
+       132,
+       144
+      ],
+      [
+       144,
+       212
+      ],
+      [
+       160,
+       212
+      ],
+      [
+       188,
+       212
+      ]
+     ],
+     "calls": [
+      [
+       60,
+       "0x800ed5e4"
+      ],
+      [
+       84,
+       "0x800ed5e4"
+      ],
+      [
+       100,
+       "0x800ed5e4"
+      ],
+      [
+       180,
+       "0x800ed5e4"
+      ],
+      [
+       204,
+       "0x800ed5e4"
+      ]
+     ],
+     "returns": [
+      232
+     ]
+    }
+   }
+  }
+ ]
+}

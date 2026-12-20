@@ -1061,6 +1061,22 @@ local branch-and-link. Its 40 unreachable bytes after the outer return
 remain explicit. These checks add no provider, SDK, data, assembly or
 overlay credit.
 
+Round66 verifies **two Italian routines and 424 bytes**. The
+[proof](../regional/proofs/SCES_019.13_MAIN/round66-000.json)
+uses two uncached builds of nine functions. In each original a unique
+literal pointer identifies `MovementGobjMoveCAS` 204 bytes after the
+action table address loaded by `PlayerCASInit`. The two scratch calls
+share one stack restore. The path without a call skips that restore
+and reaches the forced load-delay nop. Four calls from three retained
+callers identify `EGSDebugAssert`. Both stack tests, both delay slots,
+the BREAK and the compiler string are checked. The runtime callback
+target remains unknown.
+
+The two routines account for 60 further bytes of original inline
+assembly inside the verified C and retain explicit compiler steering.
+The US grandfathered registry is unchanged. There is no additional
+assembly, allocation, Data, SDK or overlay credit.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original

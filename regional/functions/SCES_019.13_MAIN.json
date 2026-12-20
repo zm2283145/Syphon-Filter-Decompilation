@@ -25338,6 +25338,76 @@
     "manifest": "regional/proofs/SCES_019.13_MAIN/round65-000.json",
     "sha256": "213bc8edc5a6bacfca7987278db53b70ae33d24debbcd6f1387b419d3c308069"
    }
+  },
+  {
+   "name": "MovementGobjMoveCAS",
+   "address": "0x8004c11c",
+   "us_address": "0x8004B7C4",
+   "size": 184,
+   "target_sha256": "bdca0d3e86ad1a008b9ff5524a03ef22174f2fab93f832387d67258c1aaa770d",
+   "source_path": "src/main/movement.c",
+   "compiler": "gcc-2.7.2-psx",
+   "original_inline_asm": "scratchpad_stack_switch",
+   "original_inline_asm_ranges": [
+    [
+     "0x8004c16c",
+     "0x8004c17c"
+    ],
+    [
+     "0x8004c1a0",
+     "0x8004c1b0"
+    ],
+    [
+     "0x8004c1b8",
+     "0x8004c1c0"
+    ]
+   ],
+   "forced_match": [
+    "load_delay_asm"
+   ],
+   "load_delay_sites": [
+    "0x8004c1c0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round66-000.json",
+    "sha256": "fbc885cc9e5933f8c38f41a467ab441e1fccc12cdde91a38323688a7013bafbb"
+   }
+  },
+  {
+   "name": "EGSDebugAssert",
+   "address": "0x800de754",
+   "us_address": "0x800DDC34",
+   "size": 240,
+   "target_sha256": "9b5838ce334e033c01d6c3364bcd3f4915af85008ceeac66e0933915f71f44c6",
+   "source_path": "src/main/egsdebug.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "forced_match": [
+    "asm_barrier"
+   ],
+   "original_inline_asm": "debug_assert_asm",
+   "original_inline_asm_ranges": [
+    [
+     "0x800de77c",
+     "0x800de784"
+    ],
+    [
+     "0x800de7e0",
+     "0x800de7ec"
+    ]
+   ],
+   "rodata": {
+    "address": "0x80014208",
+    "size": 20,
+    "target_sha256": "f08d4488d2ed30bd881eb52d5334aec1457f862f98ac3b263422df639b001411"
+   },
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round66-000.json",
+    "sha256": "02ec8d7525b4bb02076b4ddd276f07bc4f2d2f155adeb5e364abb039898d6128"
+   }
   }
  ],
  "external_functions": [
@@ -26072,10 +26142,6 @@
   {
    "name": "TextStatusMessage",
    "address": "0x800866b4"
-  },
-  {
-   "name": "EGSDebugAssert",
-   "address": "0x800de754"
   },
   {
    "name": "GameCameraSetMode",
@@ -34064,8 +34130,8 @@
    "identity_evidence": "Two-word display interrupt state after the retained pending callback. No allocation or data credit."
   }
  ],
- "verified_functions": 1676,
- "verified_bytes": 602484,
+ "verified_functions": 1678,
+ "verified_bytes": 602908,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -34933,6 +34999,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round65-000.json",
      "sha256": "90b7e8f721c65993f2868104f1845b045d56f0af5a69a7a4855c0909965bf3e9"
+    }
+   ]
+  },
+  {
+   "round": "round66",
+   "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+   "functions": 2,
+   "regional_verification_bytes": 424,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round66-000.json",
+     "sha256": "04587218304851509cf7bd95d5e1cd1a264aed19fa84f0b9388385f64e282dd7"
     }
    ]
   }
