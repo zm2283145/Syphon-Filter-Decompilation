@@ -24654,6 +24654,45 @@
     "manifest": "regional/proofs/SCES_019.13_MAIN/round59-000.json",
     "sha256": "956b7bf43b79d1aba957f1f650d4a600de63e76350af956a9ff60a8a5f18f810"
    }
+  },
+  {
+   "name": "PLAYERObjDispatch",
+   "address": "0x80023c00",
+   "us_address": "0x8002337C",
+   "size": 3604,
+   "target_sha256": "3ae00097943a6d6ae947c1fb009af56cb698be6fc74d4ba763467105ff8ed0bb",
+   "source_path": "src/main/playcas.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--expand-div",
+    "--absolute-externs=gameObjectsInfo,gPlayerOffset,SfByte_80116B7C,gCurrentWeapon,gCASJoystickGobjID,HANGpc,particleTaserState,gSniperMode,gSystemState,SfByte_80116925,SfUseInfoTarget,gPlayerOnFireFlag,SfByte_80116B70,gameObjectsModelInfo,gCamera,SfByte_80116B32,gPlayerRadioFlag,gPlayerFlashlight,gSysInfo,mShootInfo"
+   ],
+   "forced_match": [
+    "spelled_arithmetic",
+    "offset_arithmetic"
+   ],
+   "rodata_slots": [
+    {
+     "address": "0x80010b1c",
+     "size": 48,
+     "target_sha256": "43a143148868fd9e5fc4cca7cb8038534c3b76e06b883a5523e8c2744e36881c"
+    },
+    {
+     "address": "0x80010b60",
+     "size": 172,
+     "unowned_alignment_pad": {
+      "bytes": 4,
+      "reason": "The compiler rounds the 43-entry message table to eight-byte alignment. The next four zero bytes before the retained edge-grab table are unowned."
+     },
+     "target_sha256": "b88cafad85db0ef9a2800f232ad85853c4cfbc0544c81534c75fedddd28e6945"
+    }
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round60-000.json",
+    "sha256": "d37655025e16dce28ca1713e112ef2f55f199ee922e616ce18b3a61bb9e042f7"
+   }
   }
  ],
  "external_functions": [
@@ -32759,10 +32798,31 @@
    "size": 4,
    "inferred_type": "Opaque code entry in INIT",
    "identity_evidence": "NPCGenDispatch calls the physical INIT entry for LevelCreateGOBJ at offset +188. Only this address in the specified overlay is bound. No data, provider or residency credit."
+  },
+  {
+   "name": "SfOvlEntry_80153D88",
+   "address": "0x80154ab0",
+   "size": 4,
+   "inferred_type": "Opaque code entry in INIT",
+   "identity_evidence": "Message 2 in PLAYERObjDispatch calls PlayerInit in the physical INIT image. No provider, data or residency credit."
+  },
+  {
+   "name": "SfByte_80115E24",
+   "address": "0x80116aec",
+   "size": 1,
+   "access_width": 1,
+   "identity_evidence": "Player dispatch GP accesses before the retained D_80115E2C operand. Only the observed access width is bound. No data or allocation credit."
+  },
+  {
+   "name": "SfWord_80115E28",
+   "address": "0x80116af0",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Player dispatch GP accesses before the retained D_80115E2C operand. Only the observed access width is bound. No data or allocation credit."
   }
  ],
- "verified_functions": 1640,
- "verified_bytes": 580036,
+ "verified_functions": 1641,
+ "verified_bytes": 583640,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -33552,6 +33612,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round59-000.json",
      "sha256": "c0ec8bf4a07e7c39b43e68e49b148cfcfc338a78a05f0b1ba574c1c6725bf97a"
+    }
+   ]
+  },
+  {
+   "round": "round60",
+   "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+   "functions": 1,
+   "regional_verification_bytes": 3604,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round60-000.json",
+     "sha256": "7f9c610986626b4327231b3ba935c0496b755f92d4ae34e1b2552c4bb3770672"
     }
    ]
   }

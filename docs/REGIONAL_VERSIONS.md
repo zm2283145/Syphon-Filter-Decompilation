@@ -959,6 +959,28 @@ identify `ObjectAimModeReset` and `EGSDisplaySetGTEAmbient`. The retained
 resolution getter and the call to the graphics reset provider establish
 `EGSDeviceGraphicsReset`. No data or SDK credit is included.
 
+Round60 verifies the **3,604-byte Italian `PLAYERObjDispatch`**.
+The [proof](../regional/proofs/SCES_019.13_MAIN/round60-000.json)
+records two uncached builds of ten complete functions. The player occupies
+dispatch slot zero between verified neighboring functions. The US compiler
+steering classifications remain in the Italian ledger.
+
+The compiler emits a 48-byte literal section at `0x80010b1c` and a 43-entry
+message table at `0x80010b60`. Both match their original addresses and
+fingerprints independently. All 43 object relocations lead to the same
+17 relative targets in both originals. The 20 intervening bytes and four
+alignment bytes after the table stay unowned.
+
+Message 2 enters at offset 140 and calls the physical INIT player constructor
+at offset 144. The constructor sits between player collision setup and camera
+scrim initialization. Its assertion line changes from 2,738 to 2,844.
+These contexts add no provider, data or runtime residency credit.
+
+The regional builder now uses the existing split read-only section checks.
+Before adding this function, fresh builds of all seven regional profiles
+reproduced their prior reports and summaries byte for byte. Only the shared
+tool provenance changed in that checkpoint.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original

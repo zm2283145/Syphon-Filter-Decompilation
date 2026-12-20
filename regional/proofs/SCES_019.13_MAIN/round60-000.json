@@ -1,0 +1,4286 @@
+{
+ "schema_version": 1,
+ "version": "SCES_019.13_MAIN",
+ "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+ "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+ "common_evidence": {
+  "us_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+  "us_gp": "0x80115C68",
+  "italian_gp": "0x80116944",
+  "method": "The player occupies the first slot of the retained dispatch table. Its complete unique body fits between two verified neighbors. Decode every US object relocation and addend against both originals. Require equality of every other word, every switch destination and every branch edge. Check all delay slots and the final return. Preserve the US spelled arithmetic and offset arithmetic classifications. Two uncached focused builds each independently reproduce ten complete linked MAIN functions.",
+  "paired_focused_italian_body_sha256": {
+   "NPCActionDoneCAS": "3c105a6c115ef69bc04cc770487150adce250e64fb7a723ed6cf577b10b0771b",
+   "NPCGenDispatch": "7cbe16bd7ebe595195006d8010ceef7d16ef1f80c0fa0d79b9ce85d0b57434be",
+   "PLAYERObjDispatch": "3ae00097943a6d6ae947c1fb009af56cb698be6fc74d4ba763467105ff8ed0bb",
+   "PlayerCASInit": "913458198726241b8218c76a27cd4554e3f11b88009d4a266302fa381f613bb3",
+   "PlayerEdgeGrabCASAnimCB": "e8d2625b7014f2361f015056428b4459f3279d12ea7dceed47badafc4934a418",
+   "SysExecute": "92d164d8d6284e74ef480147c8b6edca5ad0a0be7e6724a8425dfa8388372ac7",
+   "SysLoadOverlay": "93d004662e8cca8e534080379d9430b18afebf4771d9320cc765452445533322",
+   "iPlayerFlashlightChangeState": "635105ec8375899315efd8f32fde40aadf1dfa1cfd8b15b99e10d0c5e710e1a9",
+   "sub_80015364": "1393e7d1da0c0ca609bc981cd9f0525665e4906a2cfec2b63d10f7ff100b3f5d",
+   "sub_800246C0": "a6a756abc652ee49671a7e05fce5e785a24a74db69058db7891dd7c2df8199a4"
+  },
+  "independent_retained_object_operands": [
+   {
+    "caller": "NPCGenDispatch",
+    "offset": 104,
+    "addend": 0,
+    "operand": {
+     "name": "iAnimationArray",
+     "us": "0x80127dc0",
+     "italian": "0x80128a88"
+    },
+    "low_offset": 108
+   },
+   {
+    "caller": "sub_800246C0",
+    "offset": 72,
+    "addend": 0,
+    "operand": {
+     "name": "D_80115E2C",
+     "us": "0x80115e2c",
+     "italian": "0x80116af4"
+    },
+    "low_offset": 76
+   },
+   {
+    "caller": "SysExecute",
+    "offset": 480,
+    "addend": 0,
+    "operand": {
+     "name": "gDispatchFunctions",
+     "us": "0x801028a4",
+     "italian": "0x80103404"
+    },
+    "low_offset": 484
+   },
+   {
+    "caller": "sub_80015364",
+    "offset": 488,
+    "addend": 0,
+    "operand": {
+     "name": "gDispatchFunctions",
+     "us": "0x801028a4",
+     "italian": "0x80103404"
+    },
+    "low_offset": 492
+   },
+   {
+    "caller": "SysLoadOverlay",
+    "offset": 208,
+    "addend": 0,
+    "operand": {
+     "name": "sf_upstream_heap_boundary",
+     "us": "0x8014c0a8",
+     "italian": "0x8014cd70"
+    },
+    "low_offset": 212
+   }
+  ],
+  "minimum_access_evidence": [
+   {
+    "name": "SfOvlEntry_80153D88",
+    "address": "0x80154ab0",
+    "size": 4,
+    "inferred_type": "Opaque code entry in INIT",
+    "identity_evidence": "Message 2 in PLAYERObjDispatch calls PlayerInit in the physical INIT image. No provider, data or residency credit."
+   },
+   {
+    "name": "SfByte_80115E24",
+    "address": "0x80116aec",
+    "size": 1,
+    "access_width": 1,
+    "identity_evidence": "Player dispatch GP accesses before the retained D_80115E2C operand. Only the observed access width is bound. No data or allocation credit."
+   },
+   {
+    "name": "SfWord_80115E28",
+    "address": "0x80116af0",
+    "size": 4,
+    "access_width": 4,
+    "identity_evidence": "Player dispatch GP accesses before the retained D_80115E2C operand. Only the observed access width is bound. No data or allocation credit."
+   }
+  ],
+  "split_sections": [
+   {
+    "build": "US",
+    "actual_compiler_slots": {
+     "slots": [
+      {
+       "address": "0x80010B14",
+       "target_size": 48,
+       "compiled_address": "0x80010B14",
+       "compiled_size": 48,
+       "compiled_sha256": "43a143148868fd9e5fc4cca7cb8038534c3b76e06b883a5523e8c2744e36881c",
+       "exact": true
+      },
+      {
+       "address": "0x80010B58",
+       "target_size": 172,
+       "compiled_address": "0x80010B58",
+       "compiled_size": 176,
+       "compiled_sha256": "13d6b670d901dcfe85c43cab59da87ac81f8fbfa4c79999e1376996b9ecbc95a",
+       "exact": true,
+       "unowned_alignment_pad": 4
+      }
+     ],
+     "exact": true
+    },
+    "object_sha256": "c6b2a91e8b059025b4670850d0ab4fadbfbf035448225298fd02424de5a62c02",
+    "section_references": [
+     [
+      116,
+      5,
+      ".rodata.sfslot1"
+     ],
+     [
+      124,
+      6,
+      ".rodata.sfslot1"
+     ],
+     [
+      492,
+      5,
+      ".rodata.sfslot0"
+     ],
+     [
+      496,
+      6,
+      ".rodata.sfslot0"
+     ],
+     [
+      3092,
+      5,
+      ".rodata.sfslot0"
+     ],
+     [
+      3096,
+      6,
+      ".rodata.sfslot0"
+     ],
+     [
+      3136,
+      5,
+      ".rodata.sfslot0"
+     ],
+     [
+      3140,
+      6,
+      ".rodata.sfslot0"
+     ]
+    ],
+    "checked_R_MIPS_32_count": 43,
+    "intervening_unowned_bytes": 20,
+    "following_unowned_padding": 4
+   },
+   {
+    "build": "Italian",
+    "actual_compiler_slots": {
+     "slots": [
+      {
+       "address": "0x80010b1c",
+       "target_size": 48,
+       "compiled_address": "0x80010B1C",
+       "compiled_size": 48,
+       "compiled_sha256": "43a143148868fd9e5fc4cca7cb8038534c3b76e06b883a5523e8c2744e36881c",
+       "exact": true
+      },
+      {
+       "address": "0x80010b60",
+       "target_size": 172,
+       "compiled_address": "0x80010B60",
+       "compiled_size": 176,
+       "compiled_sha256": "b88cafad85db0ef9a2800f232ad85853c4cfbc0544c81534c75fedddd28e6945",
+       "exact": true,
+       "unowned_alignment_pad": 4
+      }
+     ],
+     "exact": true
+    },
+    "object_sha256": "dc49fdcd503df7b68686facf168e4a8cac13f994fe211ddf1a99a7d85c92ad22",
+    "section_references": [
+     [
+      116,
+      5,
+      ".rodata.sfslot1"
+     ],
+     [
+      124,
+      6,
+      ".rodata.sfslot1"
+     ],
+     [
+      492,
+      5,
+      ".rodata.sfslot0"
+     ],
+     [
+      496,
+      6,
+      ".rodata.sfslot0"
+     ],
+     [
+      3092,
+      5,
+      ".rodata.sfslot0"
+     ],
+     [
+      3096,
+      6,
+      ".rodata.sfslot0"
+     ],
+     [
+      3136,
+      5,
+      ".rodata.sfslot0"
+     ],
+     [
+      3140,
+      6,
+      ".rodata.sfslot0"
+     ]
+    ],
+    "checked_R_MIPS_32_count": 43,
+    "intervening_unowned_bytes": 20,
+    "following_unowned_padding": 4,
+    "second_object_sha256": "e55f17d8d9246e7c1eec1b345a211d00aa4c59af7be863455ec391f03fb0aa4b",
+    "only_focused_object_difference": "The source path in .strtab identifies the separate build directory."
+   }
+  ],
+  "section_method": "Separate the compiler literal block from the message jump table in emission order. Check the section symbols for all four HI/LO pairs, every R_MIPS_32 table entry and both linked section addresses and fingerprints against the original executable. Omit the twenty intervening bytes and the four bytes of unowned alignment before the edge-grab table.",
+  "INIT_loader_evidence": {
+   "path": "regional/proofs/SCES_019.13_MAIN/round54-000.json",
+   "sha256": "33369b8e2b6d64d9353e3c66ed428aa919b4ef93a69b11c6e2f19b1c593d4d8c"
+  },
+  "INIT_original_contexts": [
+   {
+    "name": "InitPlayerCollision",
+    "US": "0x80153a50",
+    "Italian": "0x80154778",
+    "size": 824,
+    "US_sha256": "360f525b8ef0fa49bb4db34241dbe7bd2399855d363fa59e35ead657b545eccd",
+    "Italian_sha256": "2248a253a32995d0d50a37cb591148efc93650f853d0399931a243df0cbb2c9c",
+    "US_object_sha256": "3295bcd2c674601406c9fc7f1a0d12404af32f3188a66cbf965367d72c95fdc5",
+    "Italian_graph": {
+     "reachable_words_including_delay_slots": 206,
+     "branch_and_jump_edges": [
+      [
+       148,
+       108
+      ]
+     ],
+     "calls": [
+      [
+       160,
+       "0x8006eab0"
+      ],
+      [
+       284,
+       "0x8006ed98"
+      ],
+      [
+       388,
+       "0x8006ed98"
+      ],
+      [
+       496,
+       "0x8006ed98"
+      ],
+      [
+       584,
+       "0x8006ed98"
+      ],
+      [
+       660,
+       "0x8006eeac"
+      ],
+      [
+       680,
+       "0x8006eeac"
+      ],
+      [
+       700,
+       "0x8006eeac"
+      ],
+      [
+       712,
+       "0x8006ee5c"
+      ],
+      [
+       724,
+       "0x8006e380"
+      ]
+     ],
+     "returns": [
+      816
+     ]
+    },
+    "named_references": [
+     {
+      "site": [
+       20,
+       24
+      ],
+      "symbol": "sf_ipcol_footlist_80130038",
+      "US": "0x80130038",
+      "Italian": "0x80130d00",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       28,
+       32
+      ],
+      "symbol": "sf_ipcol_foot_80135378",
+      "US": "0x80135378",
+      "Italian": "0x80136020",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       36,
+       40
+      ],
+      "symbol": "sf_ipcol_headlist_8012FFF8",
+      "US": "0x8012fff8",
+      "Italian": "0x80130cc0",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       44,
+       48
+      ],
+      "symbol": "sf_ipcol_head_80134B08",
+      "US": "0x80134b08",
+      "Italian": "0x801357b0",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       52,
+       56
+      ],
+      "symbol": "sf_ipcol_bodylist_8012FFB8",
+      "US": "0x8012ffb8",
+      "Italian": "0x80130c80",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       60,
+       64
+      ],
+      "symbol": "sf_ipcol_body_80134298",
+      "US": "0x80134298",
+      "Italian": "0x80134f40",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       160
+      ],
+      "symbol": "sf_ipcol_CollisionGobjInit",
+      "US": "0x8006e150",
+      "Italian": "0x8006eab0",
+      "binding": "CollisionGobjInit"
+     },
+     {
+      "site": [
+       184,
+       188
+      ],
+      "symbol": "sf_ipcol_det_80116AD8",
+      "US": "0x80116ad8",
+      "Italian": "0x801176b0",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       232,
+       236
+      ],
+      "symbol": "sf_ipcol_bodylist_8012FFB8",
+      "US": "0x8012ffb8",
+      "Italian": "0x80130c80",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       284
+      ],
+      "symbol": "sf_ipcol_CollisionDetectorCreate",
+      "US": "0x8006e438",
+      "Italian": "0x8006ed98",
+      "binding": "CollisionDetectorCreate"
+     },
+     {
+      "site": [
+       292,
+       296
+      ],
+      "symbol": "sf_ipcol_det_801169B4",
+      "US": "0x801169b4",
+      "Italian": "0x8011758c",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       336,
+       340
+      ],
+      "symbol": "sf_ipcol_headlist_8012FFF8",
+      "US": "0x8012fff8",
+      "Italian": "0x80130cc0",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       388
+      ],
+      "symbol": "sf_ipcol_CollisionDetectorCreate",
+      "US": "0x8006e438",
+      "Italian": "0x8006ed98",
+      "binding": "CollisionDetectorCreate"
+     },
+     {
+      "site": [
+       396,
+       400
+      ],
+      "symbol": "sf_ipcol_det_80116B5C",
+      "US": "0x80116b5c",
+      "Italian": "0x80117734",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       436,
+       440
+      ],
+      "symbol": "sf_ipcol_footlist_80130038",
+      "US": "0x80130038",
+      "Italian": "0x80130d00",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       496
+      ],
+      "symbol": "sf_ipcol_CollisionDetectorCreate",
+      "US": "0x8006e438",
+      "Italian": "0x8006ed98",
+      "binding": "CollisionDetectorCreate"
+     },
+     {
+      "site": [
+       508,
+       512
+      ],
+      "symbol": "sf_ipcol_det_80116AC0",
+      "US": "0x80116ac0",
+      "Italian": "0x80117698",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       584
+      ],
+      "symbol": "sf_ipcol_CollisionDetectorCreate",
+      "US": "0x8006e438",
+      "Italian": "0x8006ed98",
+      "binding": "CollisionDetectorCreate"
+     },
+     {
+      "site": [
+       616,
+       620
+      ],
+      "symbol": "sf_ipcol_det_80116AD8",
+      "US": "0x80116ad8",
+      "Italian": "0x801176b0",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       640,
+       644
+      ],
+      "symbol": "sf_ipcol_det_80116B5C",
+      "US": "0x80116b5c",
+      "Italian": "0x80117734",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       660
+      ],
+      "symbol": "sf_ipcol_CollisionDetectorAddToList",
+      "US": "0x8006e54c",
+      "Italian": "0x8006eeac",
+      "binding": "CollisionDetectorAddToList"
+     },
+     {
+      "site": [
+       672,
+       676
+      ],
+      "symbol": "sf_ipcol_det_80116AC0",
+      "US": "0x80116ac0",
+      "Italian": "0x80117698",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       680
+      ],
+      "symbol": "sf_ipcol_CollisionDetectorAddToList",
+      "US": "0x8006e54c",
+      "Italian": "0x8006eeac",
+      "binding": "CollisionDetectorAddToList"
+     },
+     {
+      "site": [
+       692,
+       696
+      ],
+      "symbol": "sf_ipcol_det_801169B4",
+      "US": "0x801169b4",
+      "Italian": "0x8011758c",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       700
+      ],
+      "symbol": "sf_ipcol_CollisionDetectorAddToList",
+      "US": "0x8006e54c",
+      "Italian": "0x8006eeac",
+      "binding": "CollisionDetectorAddToList"
+     },
+     {
+      "site": [
+       712
+      ],
+      "symbol": "sf_ipcol_CollisionGobjSetPushDetectorList",
+      "US": "0x8006e4fc",
+      "Italian": "0x8006ee5c",
+      "binding": "CollisionGobjSetPushDetectorList"
+     },
+     {
+      "site": [
+       724
+      ],
+      "symbol": "sf_ipcol_SfSelectLinkedEntry",
+      "US": "0x8006da20",
+      "Italian": "0x8006e380",
+      "binding": "SfSelectLinkedEntry"
+     }
+    ],
+    "nonrelocation_differences": []
+   },
+   {
+    "name": "PlayerInit",
+    "US": "0x80153d88",
+    "Italian": "0x80154ab0",
+    "size": 1172,
+    "US_sha256": "a30cb711407b0345a049bec3557c0ac96f5047883313f550f4768e02b8b7d893",
+    "Italian_sha256": "f52356edcd57bee96746cd4060f0abde12551b1fdac3c9968460faed97b0d553",
+    "US_object_sha256": "3a07ef83d57c1dee46255bab81d832ca0c4b4b3686d91e07e5bdd9f7fc25de98",
+    "Italian_graph": {
+     "reachable_words_including_delay_slots": 293,
+     "branch_and_jump_edges": [
+      [
+       504,
+       536
+      ],
+      [
+       800,
+       480
+      ],
+      [
+       1012,
+       1040
+      ],
+      [
+       1032,
+       1096
+      ],
+      [
+       1044,
+       1068
+      ],
+      [
+       1060,
+       1088
+      ],
+      [
+       1080,
+       1096
+      ]
+     ],
+     "calls": [
+      [
+       48,
+       "0x80017abc"
+      ],
+      [
+       88,
+       "0x800d9c30"
+      ],
+      [
+       116,
+       "0x800cbc64"
+      ],
+      [
+       164,
+       "0x800772f0"
+      ],
+      [
+       204,
+       "0x800c8824"
+      ],
+      [
+       236,
+       "0x80074638"
+      ],
+      [
+       252,
+       "0x800cdd2c"
+      ],
+      [
+       280,
+       "0x800cdd40"
+      ],
+      [
+       300,
+       "0x800cdd48"
+      ],
+      [
+       332,
+       "0x800178c4"
+      ],
+      [
+       404,
+       "0x800491dc"
+      ],
+      [
+       448,
+       "0x8004ab98"
+      ],
+      [
+       464,
+       "0x80022c64"
+      ],
+      [
+       472,
+       "0x80154778"
+      ],
+      [
+       480,
+       "0x800def34"
+      ],
+      [
+       528,
+       "0x800de754"
+      ],
+      [
+       548,
+       "0x800dc078"
+      ],
+      [
+       564,
+       "0x80017ae8"
+      ],
+      [
+       588,
+       "0x800d97fc"
+      ],
+      [
+       676,
+       "0x800491dc"
+      ],
+      [
+       692,
+       "0x80022c64"
+      ],
+      [
+       728,
+       "0x8006ea38"
+      ],
+      [
+       868,
+       "0x800cddfc"
+      ],
+      [
+       896,
+       "0x800cde34"
+      ],
+      [
+       928,
+       "0x800cde48"
+      ],
+      [
+       936,
+       "0x80024afc"
+      ],
+      [
+       1128,
+       "0x8006d184"
+      ]
+     ],
+     "returns": [
+      1164
+     ]
+    },
+    "named_references": [
+     {
+      "site": [
+       20,
+       24
+      ],
+      "symbol": "sf_iplinit_hmdname_8014C4DC",
+      "US": "0x8014c4dc",
+      "Italian": "0x8014d1ac",
+      "binding": "Unique identical 12-byte INIT string, SHA256 b2f6b3eea701ab7b047e08798d6cf7df7039635452bf0d5be604f949eafcc360"
+     },
+     {
+      "site": [
+       28,
+       32
+      ],
+      "symbol": "sf_iplinit_hmd_80116AEC",
+      "US": "0x80116aec",
+      "Italian": "0x801176c4",
+      "binding": "Retained mShadowRequestList +4 bytes"
+     },
+     {
+      "site": [
+       48
+      ],
+      "symbol": "sf_iplinit_LevelGetHMDModel",
+      "US": "0x80017244",
+      "Italian": "0x80017abc",
+      "binding": "LevelGetHMDModel"
+     },
+     {
+      "site": [
+       56,
+       60
+      ],
+      "symbol": "iAnimationArray",
+      "US": "0x80127dc0",
+      "Italian": "0x80128a88",
+      "binding": "iAnimationArray"
+     },
+     {
+      "site": [
+       72,
+       76
+      ],
+      "symbol": "sf_iplinit_hmd_80116AEC",
+      "US": "0x80116aec",
+      "Italian": "0x801176c4",
+      "binding": "Retained mShadowRequestList +4 bytes"
+     },
+     {
+      "site": [
+       88
+      ],
+      "symbol": "sf_iplinit_EGSAnimHMDCreate",
+      "US": "0x800d9110",
+      "Italian": "0x800d9c30",
+      "binding": "EGSAnimHMDCreate"
+     },
+     {
+      "site": [
+       116
+      ],
+      "symbol": "sf_iplinit_EGSAnimSetReferenceAnim",
+      "US": "0x800cb554",
+      "Italian": "0x800cbc64",
+      "binding": "EGSAnimSetReferenceAnim"
+     },
+     {
+      "site": [
+       164
+      ],
+      "symbol": "sf_iplinit_InitBxv",
+      "US": "0x80076990",
+      "Italian": "0x800772f0",
+      "binding": "InitBxv"
+     },
+     {
+      "site": [
+       172,
+       176
+      ],
+      "symbol": "sf_iplinit_camera_80115D84",
+      "US": "0x80115d84",
+      "Italian": "0x80116a54",
+      "binding": "gCamera"
+     },
+     {
+      "site": [
+       196,
+       200
+      ],
+      "symbol": "sf_iplinit_player_80116B9C",
+      "US": "0x80116b9c",
+      "Italian": "0x80117774",
+      "binding": "gObjPlayer"
+     },
+     {
+      "site": [
+       204
+      ],
+      "symbol": "sf_iplinit_EGSDisplayAddAnim",
+      "US": "0x800c818c",
+      "Italian": "0x800c8824",
+      "binding": "EGSDisplayAddAnim"
+     },
+     {
+      "site": [
+       236
+      ],
+      "symbol": "sf_iplinit_CobjAddBulletCollisionBoxGobj",
+      "US": "0x80073cd8",
+      "Italian": "0x80074638",
+      "binding": "CobjAddBulletCollisionBoxGobj"
+     },
+     {
+      "site": [
+       244,
+       248
+      ],
+      "symbol": "sf_iplinit_point_80135D88",
+      "US": "0x80135d88",
+      "Italian": "0x80136a30",
+      "binding": "SfPlayerFlashlightPointSource"
+     },
+     {
+      "site": [
+       252
+      ],
+      "symbol": "sf_iplinit_EGSDisplayPointSourceInit",
+      "US": "0x800cd608",
+      "Italian": "0x800cdd2c",
+      "binding": "EGSDisplayPointSourceInit"
+     },
+     {
+      "site": [
+       280
+      ],
+      "symbol": "sf_iplinit_EGSDisplayPointSourceFrame",
+      "US": "0x800cd61c",
+      "Italian": "0x800cdd40",
+      "binding": "EGSDisplayPointSourceFrame"
+     },
+     {
+      "site": [
+       300
+      ],
+      "symbol": "sf_iplinit_EGSDisplayPointSourceParams",
+      "US": "0x800cd624",
+      "Italian": "0x800cdd48",
+      "binding": "EGSDisplayPointSourceParams"
+     },
+     {
+      "site": [
+       332
+      ],
+      "symbol": "sf_iplinit_LevelGetGameObjectMatrix",
+      "US": "0x8001704c",
+      "Italian": "0x800178c4",
+      "binding": "LevelGetGameObjectMatrix"
+     },
+     {
+      "site": [
+       404
+      ],
+      "symbol": "sf_iplinit_MovementGobjInit",
+      "US": "0x80048884",
+      "Italian": "0x800491dc",
+      "binding": "MovementGobjInit"
+     },
+     {
+      "site": [
+       448
+      ],
+      "symbol": "sf_iplinit_MovementGobjInitCAS",
+      "US": "0x8004a240",
+      "Italian": "0x8004ab98",
+      "binding": "MovementGobjInitCAS"
+     },
+     {
+      "site": [
+       464
+      ],
+      "symbol": "sf_iplinit_PhysicsGobjBasicInit",
+      "US": "0x800223e0",
+      "Italian": "0x80022c64",
+      "binding": "PhysicsGobjBasicInit"
+     },
+     {
+      "site": [
+       472
+      ],
+      "symbol": "InitPlayerCollision",
+      "US": "0x80153a50",
+      "Italian": "0x80154778",
+      "binding": "Adjacent INIT collision setup"
+     },
+     {
+      "site": [
+       480
+      ],
+      "symbol": "sf_iplinit_EGSMemMalloc",
+      "US": "0x800de414",
+      "Italian": "0x800def34",
+      "binding": "EGSMemMalloc"
+     },
+     {
+      "site": [
+       488,
+       492
+      ],
+      "symbol": "mGrenadeGobj",
+      "US": "0x801169d8",
+      "Italian": "0x801175b0",
+      "binding": "SfNpcGrenadeGobjs"
+     },
+     {
+      "site": [
+       520,
+       524
+      ],
+      "symbol": "sf_iplinit_file_8014C284",
+      "US": "0x8014c284",
+      "Italian": "0x8014cf48",
+      "binding": "Unique identical 12-byte INIT string, SHA256 9146dd945cc23ee9589a636bda2ae2557d4011cb8c34d900d124cc43bf79be6e"
+     },
+     {
+      "site": [
+       528
+      ],
+      "symbol": "sf_iplinit_EGSDebugAssert",
+      "US": "0x800ddc34",
+      "Italian": "0x800de754",
+      "binding": "EGSDebugAssert"
+     },
+     {
+      "site": [
+       536,
+       540
+      ],
+      "symbol": "sf_iplinit_frames_80116A80",
+      "US": "0x80116a80",
+      "Italian": "0x80117658",
+      "binding": "Retained gExeTick -8 bytes"
+     },
+     {
+      "site": [
+       548
+      ],
+      "symbol": "sf_iplinit_EGSFrameCreate",
+      "US": "0x800db558",
+      "Italian": "0x800dc078",
+      "binding": "EGSFrameCreate"
+     },
+     {
+      "site": [
+       556,
+       560
+      ],
+      "symbol": "sf_iplinit_grenade_8014C4E8",
+      "US": "0x8014c4e8",
+      "Italian": "0x8014d1b8",
+      "binding": "Unique identical 12-byte INIT string, SHA256 d20bcdb03b3012fa5e1489788dd2d8f1732e72af83859ba860ef1a3ea04969be"
+     },
+     {
+      "site": [
+       564
+      ],
+      "symbol": "sf_iplinit_LevelGetModel",
+      "US": "0x80017270",
+      "Italian": "0x80017ae8",
+      "binding": "LevelGetModel"
+     },
+     {
+      "site": [
+       588
+      ],
+      "symbol": "sf_iplinit_EGSAnimSimpleCreate",
+      "US": "0x800d8cdc",
+      "Italian": "0x800d97fc",
+      "binding": "EGSAnimSimpleCreate"
+     },
+     {
+      "site": [
+       676
+      ],
+      "symbol": "sf_iplinit_MovementGobjInit",
+      "US": "0x80048884",
+      "Italian": "0x800491dc",
+      "binding": "MovementGobjInit"
+     },
+     {
+      "site": [
+       692
+      ],
+      "symbol": "sf_iplinit_PhysicsGobjBasicInit",
+      "US": "0x800223e0",
+      "Italian": "0x80022c64",
+      "binding": "PhysicsGobjBasicInit"
+     },
+     {
+      "site": [
+       728
+      ],
+      "symbol": "sf_iplinit_CollisionGobjBasicInit",
+      "US": "0x8006e0d8",
+      "Italian": "0x8006ea38",
+      "binding": "CollisionGobjBasicInit"
+     },
+     {
+      "site": [
+       832,
+       836
+      ],
+      "symbol": "sf_iplinit_info_80115CCC",
+      "US": "0x80115ccc",
+      "Italian": "0x801169a4",
+      "binding": "gameObjectsInfo"
+     },
+     {
+      "site": [
+       856,
+       860
+      ],
+      "symbol": "gPlayerFlashlight",
+      "US": "0x8012f9b8",
+      "Italian": "0x80130680",
+      "binding": "gPlayerFlashlight"
+     },
+     {
+      "site": [
+       868
+      ],
+      "symbol": "sf_iplinit_EGSDisplayFlashlightInit",
+      "US": "0x800cd6d8",
+      "Italian": "0x800cddfc",
+      "binding": "EGSDisplayFlashlightInit"
+     },
+     {
+      "site": [
+       896
+      ],
+      "symbol": "sf_iplinit_EGSDisplayFlashlightFrame",
+      "US": "0x800cd710",
+      "Italian": "0x800cde34",
+      "binding": "EGSDisplayFlashlightFrame"
+     },
+     {
+      "site": [
+       904,
+       908
+      ],
+      "symbol": "gLevData",
+      "US": "0x80116a60",
+      "Italian": "0x80117638",
+      "binding": "gLevData"
+     },
+     {
+      "site": [
+       928
+      ],
+      "symbol": "sf_iplinit_EGSDisplayFlashlightParams",
+      "US": "0x800cd724",
+      "Italian": "0x800cde48",
+      "binding": "EGSDisplayFlashlightParams"
+     },
+     {
+      "site": [
+       936
+      ],
+      "symbol": "sf_iplinit_PlayerSetFlashlightChangeStateCallback",
+      "US": "0x80024278",
+      "Italian": "0x80024afc",
+      "binding": "PlayerSetFlashlightChangeStateCallback"
+     },
+     {
+      "site": [
+       944,
+       948
+      ],
+      "symbol": "sf_iplinit_level_80130C88",
+      "US": "0x80130c88",
+      "Italian": "0x80131930",
+      "binding": "gSysInfo"
+     },
+     {
+      "site": [
+       956,
+       960
+      ],
+      "symbol": "sf_iplinit_byte_80127D98",
+      "US": "0x80127d98",
+      "Italian": "0x80128a60",
+      "binding": "mShootInfo"
+     },
+     {
+      "site": [
+       964,
+       968
+      ],
+      "symbol": "sf_iplinit_word_80127DA0",
+      "US": "0x80127da0",
+      "Italian": "0x80128a68",
+      "binding": "SfWord_80127DA0"
+     },
+     {
+      "site": [
+       972,
+       976
+      ],
+      "symbol": "sf_iplinit_word_80127D9C",
+      "US": "0x80127d9c",
+      "Italian": "0x80128a64",
+      "binding": "Retained mShootInfo +4 bytes"
+     },
+     {
+      "site": [
+       980,
+       984
+      ],
+      "symbol": "mShootReqFlag",
+      "US": "0x80116a94",
+      "Italian": "0x80117670",
+      "binding": "mShootReqFlag"
+     },
+     {
+      "site": [
+       988,
+       992
+      ],
+      "symbol": "sf_iplinit_sniper_80115E80",
+      "US": "0x80115e80",
+      "Italian": "0x80116b38",
+      "binding": "gSniperMode"
+     },
+     {
+      "site": [
+       996,
+       1000
+      ],
+      "symbol": "sf_iplinit_byte_80116B32",
+      "US": "0x80116b32",
+      "Italian": "0x8011770a",
+      "binding": "SfByte_80116B32"
+     },
+     {
+      "site": [
+       1004,
+       1008
+      ],
+      "symbol": "gPlayerRadioFlag",
+      "US": "0x80116944",
+      "Italian": "0x8011751c",
+      "binding": "gPlayerRadioFlag"
+     },
+     {
+      "site": [
+       1024,
+       1028
+      ],
+      "symbol": "mFootFx",
+      "US": "0x80116a00",
+      "Italian": "0x801175d8",
+      "binding": "mFootFx"
+     },
+     {
+      "site": [
+       1072,
+       1076
+      ],
+      "symbol": "mFootFx",
+      "US": "0x80116a00",
+      "Italian": "0x801175d8",
+      "binding": "mFootFx"
+     },
+     {
+      "site": [
+       1088,
+       1092
+      ],
+      "symbol": "mFootFx",
+      "US": "0x80116a00",
+      "Italian": "0x801175d8",
+      "binding": "mFootFx"
+     },
+     {
+      "site": [
+       1096,
+       1100
+      ],
+      "symbol": "sf_iplinit_word_80116938",
+      "US": "0x80116938",
+      "Italian": "0x80117510",
+      "binding": "SfWord_80116938"
+     },
+     {
+      "site": [
+       1104,
+       1108
+      ],
+      "symbol": "mUseInfo",
+      "US": "0x80116a98",
+      "Italian": "0x80117674",
+      "binding": "mUseInfo"
+     },
+     {
+      "site": [
+       1112,
+       1116
+      ],
+      "symbol": "sf_iplinit_target_80116A9A",
+      "US": "0x80116a9a",
+      "Italian": "0x80117676",
+      "binding": "SfUseInfoTarget"
+     },
+     {
+      "site": [
+       1120,
+       1124
+      ],
+      "symbol": "gPlayerOnFireFlag",
+      "US": "0x801169c0",
+      "Italian": "0x80117598",
+      "binding": "gPlayerOnFireFlag"
+     },
+     {
+      "site": [
+       1128
+      ],
+      "symbol": "sf_iplinit_SysSoundResetXARequests",
+      "US": "0x8006c824",
+      "Italian": "0x8006d184",
+      "binding": "SysSoundResetXARequests"
+     }
+    ],
+    "nonrelocation_differences": [
+     532
+    ]
+   },
+   {
+    "name": "GameCameraScrimInit",
+    "US": "0x8015421c",
+    "Italian": "0x80154f44",
+    "size": 984,
+    "US_sha256": "2e307bacadaecd2391ca1925e1b37fb173bed8aa416c7f8e402eca829f2d24d4",
+    "Italian_sha256": "5480804d659aaa456b72f383f9f2ee58a96fadbb37ec650a541b1d564ae3b2b1",
+    "US_object_sha256": "1da7a539c698385d6a6fe700dc4698d1a8683574c83ba8d711be02233c3595af",
+    "Italian_graph": {
+     "reachable_words_including_delay_slots": 246,
+     "branch_and_jump_edges": [
+      [
+       52,
+       76
+      ],
+      [
+       68,
+       80
+      ],
+      [
+       108,
+       936
+      ],
+      [
+       440,
+       388
+      ],
+      [
+       640,
+       564
+      ],
+      [
+       928,
+       940
+      ]
+     ],
+     "calls": [
+      [
+       36,
+       "0x80017ae8"
+      ],
+      [
+       60,
+       "0x80022bd0"
+      ],
+      [
+       80,
+       "0x80022c40"
+      ],
+      [
+       412,
+       "0x800e8c94"
+      ],
+      [
+       528,
+       "0x800e8c94"
+      ],
+      [
+       684,
+       "0x800e8c94"
+      ],
+      [
+       732,
+       "0x800e8c94"
+      ],
+      [
+       772,
+       "0x800e8c94"
+      ],
+      [
+       816,
+       "0x800e8c94"
+      ],
+      [
+       860,
+       "0x800e8c94"
+      ],
+      [
+       904,
+       "0x800e8c94"
+      ],
+      [
+       940,
+       "0x80022c50"
+      ]
+     ],
+     "returns": [
+      976
+     ]
+    },
+    "named_references": [
+     {
+      "site": [
+       4,
+       8
+      ],
+      "symbol": "sf_iscrim_name_8014C4F4",
+      "US": "0x8014c4f4",
+      "Italian": "0x8014d1c4",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       36
+      ],
+      "symbol": "sf_iscrim_LevelGetModel",
+      "US": "0x80017270",
+      "Italian": "0x80017ae8",
+      "binding": "LevelGetModel"
+     },
+     {
+      "site": [
+       60
+      ],
+      "symbol": "sf_iscrim_GameCameraCreateScrimAnim",
+      "US": "0x8002234c",
+      "Italian": "0x80022bd0",
+      "binding": "GameCameraCreateScrimAnim"
+     },
+     {
+      "site": [
+       80
+      ],
+      "symbol": "sf_iscrim_GameCameraSetScrimFlag",
+      "US": "0x800223bc",
+      "Italian": "0x80022c40",
+      "binding": "GameCameraSetScrimFlag"
+     },
+     {
+      "site": [
+       88,
+       92
+      ],
+      "symbol": "gLevData",
+      "US": "0x80116a60",
+      "Italian": "0x80117638",
+      "binding": "gLevData"
+     },
+     {
+      "site": [
+       120,
+       124
+      ],
+      "symbol": "sf_iscrim_pmi_80130D38",
+      "US": "0x80130d40",
+      "Italian": "0x801319e8",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       132,
+       136
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f950",
+      "Italian": "0x80130618",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       192,
+       196
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f95a",
+      "Italian": "0x80130622",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       200,
+       204
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f962",
+      "Italian": "0x8013062a",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       212,
+       216
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f952",
+      "Italian": "0x8013061a",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       224,
+       228
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f954",
+      "Italian": "0x8013061c",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       232,
+       236
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f956",
+      "Italian": "0x8013061e",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       240,
+       244
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f958",
+      "Italian": "0x80130620",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       248,
+       252
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f95c",
+      "Italian": "0x80130624",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       256,
+       260
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f95e",
+      "Italian": "0x80130626",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       264,
+       268
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f960",
+      "Italian": "0x80130628",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       272,
+       276
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f964",
+      "Italian": "0x8013062c",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       280,
+       284
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f966",
+      "Italian": "0x8013062e",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       288,
+       292
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f968",
+      "Italian": "0x80130630",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       296,
+       300
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f96a",
+      "Italian": "0x80130632",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       304,
+       308
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f96c",
+      "Italian": "0x80130634",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       312,
+       316
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f96e",
+      "Italian": "0x80130636",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       320,
+       324
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f970",
+      "Italian": "0x80130638",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       328,
+       332
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f972",
+      "Italian": "0x8013063a",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       336,
+       340
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f974",
+      "Italian": "0x8013063c",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       344,
+       348
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f976",
+      "Italian": "0x8013063e",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       352,
+       356
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f978",
+      "Italian": "0x80130640",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       360,
+       364
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f97a",
+      "Italian": "0x80130642",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       368,
+       372
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f97c",
+      "Italian": "0x80130644",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       376,
+       380
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f97e",
+      "Italian": "0x80130646",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       412
+      ],
+      "symbol": "sf_iscrim_SetDrawMove",
+      "US": "0x800e7fc4",
+      "Italian": "0x800e8c94",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       448,
+       452
+      ],
+      "symbol": "sf_iscrim_pmi_80130D38",
+      "US": "0x80130e00",
+      "Italian": "0x80131aa8",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       456,
+       460
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f980",
+      "Italian": "0x80130648",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       476,
+       480
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f984",
+      "Italian": "0x8013064c",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       488,
+       492
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f986",
+      "Italian": "0x8013064e",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       520,
+       524
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f982",
+      "Italian": "0x8013064a",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       528
+      ],
+      "symbol": "sf_iscrim_SetDrawMove",
+      "US": "0x800e7fc4",
+      "Italian": "0x800e8c94",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       548,
+       552
+      ],
+      "symbol": "sf_iscrim_pmi_80130D38",
+      "US": "0x80130dfc",
+      "Italian": "0x80131aa4",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       556,
+       560
+      ],
+      "symbol": "sf_iscrim_pmi_80130D38",
+      "US": "0x80130df8",
+      "Italian": "0x80131aa0",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       580,
+       588
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f950",
+      "Italian": "0x80130618",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       600,
+       608
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f954",
+      "Italian": "0x8013061c",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       612,
+       620
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f956",
+      "Italian": "0x8013061e",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       624,
+       632
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f952",
+      "Italian": "0x8013061a",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       648,
+       652
+      ],
+      "symbol": "sf_iscrim_pmi_80130D38",
+      "US": "0x80130e20",
+      "Italian": "0x80131ac8",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       660,
+       664
+      ],
+      "symbol": "sf_iscrim_rects_8012F950",
+      "US": "0x8012f988",
+      "Italian": "0x80130650",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       684
+      ],
+      "symbol": "sf_iscrim_SetDrawMove",
+      "US": "0x800e7fc4",
+      "Italian": "0x800e8c94",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       712,
+       716
+      ],
+      "symbol": "sf_iscrim_pmi_80130D38",
+      "US": "0x80130e1c",
+      "Italian": "0x80131ac4",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       720,
+       724
+      ],
+      "symbol": "sf_iscrim_pmi_80130D38",
+      "US": "0x80130e18",
+      "Italian": "0x80131ac0",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       732
+      ],
+      "symbol": "sf_iscrim_SetDrawMove",
+      "US": "0x800e7fc4",
+      "Italian": "0x800e8c94",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       756,
+       760
+      ],
+      "symbol": "sf_iscrim_pmi_80130D38",
+      "US": "0x80130e3c",
+      "Italian": "0x80131ae4",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       764,
+       768
+      ],
+      "symbol": "sf_iscrim_pmi_80130D38",
+      "US": "0x80130e38",
+      "Italian": "0x80131ae0",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       772
+      ],
+      "symbol": "sf_iscrim_SetDrawMove",
+      "US": "0x800e7fc4",
+      "Italian": "0x800e8c94",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       796,
+       800
+      ],
+      "symbol": "sf_iscrim_pmi_80130D38",
+      "US": "0x80130e5c",
+      "Italian": "0x80131b04",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       804,
+       808
+      ],
+      "symbol": "sf_iscrim_pmi_80130D38",
+      "US": "0x80130e58",
+      "Italian": "0x80131b00",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       816
+      ],
+      "symbol": "sf_iscrim_SetDrawMove",
+      "US": "0x800e7fc4",
+      "Italian": "0x800e8c94",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       840,
+       844
+      ],
+      "symbol": "sf_iscrim_pmi_80130D38",
+      "US": "0x80130e7c",
+      "Italian": "0x80131b24",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       848,
+       852
+      ],
+      "symbol": "sf_iscrim_pmi_80130D38",
+      "US": "0x80130e78",
+      "Italian": "0x80131b20",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       860
+      ],
+      "symbol": "sf_iscrim_SetDrawMove",
+      "US": "0x800e7fc4",
+      "Italian": "0x800e8c94",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       884,
+       888
+      ],
+      "symbol": "sf_iscrim_pmi_80130D38",
+      "US": "0x80130e9c",
+      "Italian": "0x80131b44",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       892,
+       896
+      ],
+      "symbol": "sf_iscrim_pmi_80130D38",
+      "US": "0x80130e98",
+      "Italian": "0x80131b40",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       904
+      ],
+      "symbol": "sf_iscrim_SetDrawMove",
+      "US": "0x800e7fc4",
+      "Italian": "0x800e8c94",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       912,
+       916
+      ],
+      "symbol": "sf_iscrim_pmi_80130D38",
+      "US": "0x80130ebc",
+      "Italian": "0x80131b64",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       920,
+       924
+      ],
+      "symbol": "sf_iscrim_pmi_80130D38",
+      "US": "0x80130eb8",
+      "Italian": "0x80131b60",
+      "binding": "Neighbor operand only, identity unclaimed"
+     },
+     {
+      "site": [
+       940
+      ],
+      "symbol": "sf_iscrim_GameCameraSetScrimFR",
+      "US": "0x800223cc",
+      "Italian": "0x80022c50",
+      "binding": "GameCameraSetScrimFR"
+     }
+    ],
+    "nonrelocation_differences": []
+   }
+  ],
+  "INIT_method": "Message 2 reaches +140 and calls the physical PlayerInit entry at +144. The constructor calls the immediately preceding collision initializer at +472. The constructor and its two neighbors retain the original nonrelocated words except the debug assertion line at +532 in the delay slot of the +528 call. That line changes from 2738 to 2844. Other neighboring operands are context only.",
+  "credit": "Shared MAIN C verification only. No read-only data, overlay, runtime residency or provider credit."
+ },
+ "functions": [
+  {
+   "name": "PLAYERObjDispatch",
+   "proof": {
+    "round": "round60",
+    "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+    "full_function_sha256": "3ae00097943a6d6ae947c1fb009af56cb698be6fc74d4ba763467105ff8ed0bb",
+    "us_address": "0x8002337C",
+    "address": "0x80023c00",
+    "size": 3604,
+    "original_entry_evidence": [
+     {
+      "caller": "PLAYERObjDispatch",
+      "offset": 144,
+      "addend": 0,
+      "operand": {
+       "name": "SfOvlEntry_80153D88",
+       "us": "0x80153d88",
+       "italian": "0x80154ab0"
+      }
+     },
+     {
+      "build": "US",
+      "dispatch_base": "0x801028a4",
+      "dispatch_sha256": "e63c29d3eef75864ae55ce4123e6b99132da189197ee6d2c249b83098438ae79",
+      "slot": 0,
+      "handler": "0x8002337c",
+      "previous": "0x800232e0",
+      "next": "0x80024190"
+     },
+     {
+      "build": "Italian",
+      "dispatch_base": "0x80103404",
+      "dispatch_sha256": "039baf00d0ca15d2e6613f0acf97712b72e151a28165188fee0fa36944f11739",
+      "slot": 0,
+      "handler": "0x80023c00",
+      "previous": "0x80023b64",
+      "next": "0x80024a14"
+     }
+    ],
+    "us_sha256": "ac41e1723d352cf2d1021ae642431e03c40cb744744c7d9b83e234fdbf1dfc71",
+    "italian_sha256": "3ae00097943a6d6ae947c1fb009af56cb698be6fc74d4ba763467105ff8ed0bb",
+    "us_object_sha256": "c6b2a91e8b059025b4670850d0ab4fadbfbf035448225298fd02424de5a62c02",
+    "named_relocations": [
+     {
+      "symbol": "gameObjectsInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       52,
+       56
+      ],
+      "addend": 0,
+      "us": "0x80115ccc",
+      "italian": "0x801169a4"
+     },
+     {
+      "symbol": "",
+      "kind": "HI16/LO16",
+      "offsets": [
+       116,
+       124
+      ],
+      "addend": 0,
+      "us": "0x80010b58",
+      "italian": "0x80010b60"
+     },
+     {
+      "symbol": "SfOvlEntry_80153D88",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       144
+      ],
+      "addend": 0,
+      "us": "0x80153d88",
+      "italian": "0x80154ab0"
+     },
+     {
+      "symbol": "gSysInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       152,
+       156
+      ],
+      "addend": 0,
+      "us": "0x80130c88",
+      "italian": "0x80131930"
+     },
+     {
+      "symbol": "TargetInitGobj",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       192
+      ],
+      "addend": 0,
+      "us": "0x80032784",
+      "italian": "0x80033008"
+     },
+     {
+      "symbol": "gPlayerOffset",
+      "kind": "HI16/LO16",
+      "offsets": [
+       240,
+       244
+      ],
+      "addend": 0,
+      "us": "0x80116ab0",
+      "italian": "0x8011768c"
+     },
+     {
+      "symbol": "SfByte_80116B7C",
+      "kind": "HI16/LO16",
+      "offsets": [
+       248,
+       252
+      ],
+      "addend": 0,
+      "us": "0x80116b7c",
+      "italian": "0x80117754"
+     },
+     {
+      "symbol": "SfWord_80115E28",
+      "kind": "GPREL16",
+      "offsets": [
+       256
+      ],
+      "addend": 0,
+      "us": "0x80115e28",
+      "italian": "0x80116af0"
+     },
+     {
+      "symbol": "gameObjectsInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       280,
+       284
+      ],
+      "addend": 0,
+      "us": "0x80115ccc",
+      "italian": "0x801169a4"
+     },
+     {
+      "symbol": "gCurrentWeapon",
+      "kind": "HI16/LO16",
+      "offsets": [
+       360,
+       364
+      ],
+      "addend": 0,
+      "us": "0x80115fb8",
+      "italian": "0x80116c64"
+     },
+     {
+      "symbol": "gWeaponInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       376,
+       384
+      ],
+      "addend": 12,
+      "us": "0x8010c390",
+      "italian": "0x8010cef0"
+     },
+     {
+      "symbol": "PlayerCASInit",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       396
+      ],
+      "addend": 0,
+      "us": "0x80023214",
+      "italian": "0x80023a98"
+     },
+     {
+      "symbol": "gCASJoystickGobjID",
+      "kind": "HI16/LO16",
+      "offsets": [
+       408,
+       412
+      ],
+      "addend": 0,
+      "us": "0x801169d4",
+      "italian": "0x801175ac"
+     },
+     {
+      "symbol": "SniperSetupCamera",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       416
+      ],
+      "addend": 0,
+      "us": "0x8002fb1c",
+      "italian": "0x800303a0"
+     },
+     {
+      "symbol": "CASRequestAction",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       428
+      ],
+      "addend": 0,
+      "us": "0x80028f3c",
+      "italian": "0x800297c0"
+     },
+     {
+      "symbol": "sub_80015364",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       464
+      ],
+      "addend": 0,
+      "us": "0x80015364",
+      "italian": "0x80015bdc"
+     },
+     {
+      "symbol": "HANGpc",
+      "kind": "HI16/LO16",
+      "offsets": [
+       472,
+       476
+      ],
+      "addend": 0,
+      "us": "0x8011659c",
+      "italian": "0x80117180"
+     },
+     {
+      "symbol": "",
+      "kind": "HI16/LO16",
+      "offsets": [
+       492,
+       496
+      ],
+      "addend": 0,
+      "us": "0x80010b14",
+      "italian": "0x80010b1c"
+     },
+     {
+      "symbol": "sprintf",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       500
+      ],
+      "addend": 0,
+      "us": "0x800ec924",
+      "italian": "0x800ed5f4"
+     },
+     {
+      "symbol": "TextAddMarker",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       520
+      ],
+      "addend": 0,
+      "us": "0x80085eb0",
+      "italian": "0x80086860"
+     },
+     {
+      "symbol": "EGSDeviceUnhang",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       528
+      ],
+      "addend": 0,
+      "us": "0x800d86c4",
+      "italian": "0x800d8f14"
+     },
+     {
+      "symbol": "SysSoundUpdate",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       544
+      ],
+      "addend": 0,
+      "us": "0x8006d610",
+      "italian": "0x8006df70"
+     },
+     {
+      "symbol": "CASRequestAction",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       556
+      ],
+      "addend": 0,
+      "us": "0x80028f3c",
+      "italian": "0x800297c0"
+     },
+     {
+      "symbol": "SfWord_80115E28",
+      "kind": "GPREL16",
+      "offsets": [
+       564
+      ],
+      "addend": 0,
+      "us": "0x80115e28",
+      "italian": "0x80116af0"
+     },
+     {
+      "symbol": "particleTaserState",
+      "kind": "HI16/LO16",
+      "offsets": [
+       580,
+       584
+      ],
+      "addend": 0,
+      "us": "0x80116ae6",
+      "italian": "0x801176be"
+     },
+     {
+      "symbol": "WeaponTaser",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       600
+      ],
+      "addend": 0,
+      "us": "0x80046a74",
+      "italian": "0x800473cc"
+     },
+     {
+      "symbol": "SfWord_80115E28",
+      "kind": "GPREL16",
+      "offsets": [
+       612
+      ],
+      "addend": 0,
+      "us": "0x80115e28",
+      "italian": "0x80116af0"
+     },
+     {
+      "symbol": "EGSDeviceControllerVibrate",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       624
+      ],
+      "addend": 0,
+      "us": "0x800d85bc",
+      "italian": "0x800d8e0c"
+     },
+     {
+      "symbol": "gSniperMode",
+      "kind": "HI16/LO16",
+      "offsets": [
+       632,
+       636
+      ],
+      "addend": 0,
+      "us": "0x80115e80",
+      "italian": "0x80116b38"
+     },
+     {
+      "symbol": "gPlayerOffset",
+      "kind": "HI16/LO16",
+      "offsets": [
+       656,
+       660
+      ],
+      "addend": 0,
+      "us": "0x80116ab0",
+      "italian": "0x8011768c"
+     },
+     {
+      "symbol": "gameObjectsInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       688,
+       692
+      ],
+      "addend": 0,
+      "us": "0x80115ccc",
+      "italian": "0x801169a4"
+     },
+     {
+      "symbol": "gCurrentWeapon",
+      "kind": "HI16/LO16",
+      "offsets": [
+       768,
+       772
+      ],
+      "addend": 0,
+      "us": "0x80115fb8",
+      "italian": "0x80116c64"
+     },
+     {
+      "symbol": "gPlayerOffset",
+      "kind": "HI16/LO16",
+      "offsets": [
+       792,
+       796
+      ],
+      "addend": 0,
+      "us": "0x80116ab0",
+      "italian": "0x8011768c"
+     },
+     {
+      "symbol": "gameObjectsInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       824,
+       828
+      ],
+      "addend": 0,
+      "us": "0x80115ccc",
+      "italian": "0x801169a4"
+     },
+     {
+      "symbol": "gCurrentWeapon",
+      "kind": "HI16/LO16",
+      "offsets": [
+       916,
+       920
+      ],
+      "addend": 0,
+      "us": "0x80115fb8",
+      "italian": "0x80116c64"
+     },
+     {
+      "symbol": "EGSDisplayAnimateHMD",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       940
+      ],
+      "addend": 0,
+      "us": "0x800d0da8",
+      "italian": "0x800d14cc"
+     },
+     {
+      "symbol": "AnimateGobj",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       956
+      ],
+      "addend": 0,
+      "us": "0x8007ec08",
+      "italian": "0x8007f568"
+     },
+     {
+      "symbol": "gPlayerOffset",
+      "kind": "HI16/LO16",
+      "offsets": [
+       1068,
+       1072
+      ],
+      "addend": 0,
+      "us": "0x80116ab0",
+      "italian": "0x8011768c"
+     },
+     {
+      "symbol": "gameObjectsInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       1100,
+       1104
+      ],
+      "addend": 0,
+      "us": "0x80115ccc",
+      "italian": "0x801169a4"
+     },
+     {
+      "symbol": "gCurrentWeapon",
+      "kind": "HI16/LO16",
+      "offsets": [
+       1180,
+       1184
+      ],
+      "addend": 0,
+      "us": "0x80115fb8",
+      "italian": "0x80116c64"
+     },
+     {
+      "symbol": "gWeaponInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       1196,
+       1204
+      ],
+      "addend": 12,
+      "us": "0x8010c390",
+      "italian": "0x8010cef0"
+     },
+     {
+      "symbol": "GameCameraGetMode",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1228
+      ],
+      "addend": 0,
+      "us": "0x8001c950",
+      "italian": "0x8001d1d4"
+     },
+     {
+      "symbol": "SfWeaponPlayerValue_800456AC",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1244
+      ],
+      "addend": 0,
+      "us": "0x800456ac",
+      "italian": "0x80046004"
+     },
+     {
+      "symbol": "SfWeaponPlayerValue_800456AC",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1264
+      ],
+      "addend": 0,
+      "us": "0x800456ac",
+      "italian": "0x80046004"
+     },
+     {
+      "symbol": "SfByte_80115E24",
+      "kind": "GPREL16",
+      "offsets": [
+       1288
+      ],
+      "addend": 0,
+      "us": "0x80115e24",
+      "italian": "0x80116aec"
+     },
+     {
+      "symbol": "SfByte_80115E24",
+      "kind": "GPREL16",
+      "offsets": [
+       1356
+      ],
+      "addend": 0,
+      "us": "0x80115e24",
+      "italian": "0x80116aec"
+     },
+     {
+      "symbol": "sub_80015364",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1376
+      ],
+      "addend": 0,
+      "us": "0x80015364",
+      "italian": "0x80015bdc"
+     },
+     {
+      "symbol": "particleTaserState",
+      "kind": "HI16/LO16",
+      "offsets": [
+       1420,
+       1424
+      ],
+      "addend": 0,
+      "us": "0x80116ae6",
+      "italian": "0x801176be"
+     },
+     {
+      "symbol": "gSystemState",
+      "kind": "HI16/LO16",
+      "offsets": [
+       1440,
+       1444
+      ],
+      "addend": 0,
+      "us": "0x80115c78",
+      "italian": "0x80116954"
+     },
+     {
+      "symbol": "SfByte_80116925",
+      "kind": "HI16/LO16",
+      "offsets": [
+       1460,
+       1464
+      ],
+      "addend": 0,
+      "us": "0x80116925",
+      "italian": "0x801174fd"
+     },
+     {
+      "symbol": "SfByte_80116B7C",
+      "kind": "HI16/LO16",
+      "offsets": [
+       1484,
+       1488
+      ],
+      "addend": 0,
+      "us": "0x80116b7c",
+      "italian": "0x80117754"
+     },
+     {
+      "symbol": "CASRequestAction",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1492
+      ],
+      "addend": 0,
+      "us": "0x80028f3c",
+      "italian": "0x800297c0"
+     },
+     {
+      "symbol": "CASRequestAction",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1504
+      ],
+      "addend": 0,
+      "us": "0x80028f3c",
+      "italian": "0x800297c0"
+     },
+     {
+      "symbol": "GameCameraSetModeFollowAndWatch",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1524
+      ],
+      "addend": 0,
+      "us": "0x8001cb20",
+      "italian": "0x8001d3a4"
+     },
+     {
+      "symbol": "SniperSetMode",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1532
+      ],
+      "addend": 0,
+      "us": "0x8002fa48",
+      "italian": "0x800302cc"
+     },
+     {
+      "symbol": "SniperSetMode",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1576
+      ],
+      "addend": 0,
+      "us": "0x8002fa48",
+      "italian": "0x800302cc"
+     },
+     {
+      "symbol": "CASRequestAction",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1588
+      ],
+      "addend": 0,
+      "us": "0x80028f3c",
+      "italian": "0x800297c0"
+     },
+     {
+      "symbol": "gameObjectsInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       1656,
+       1660
+      ],
+      "addend": 0,
+      "us": "0x80115ccc",
+      "italian": "0x801169a4"
+     },
+     {
+      "symbol": "gPlayerFlashlight",
+      "kind": "HI16/LO16",
+      "offsets": [
+       1712,
+       1716
+      ],
+      "addend": 0,
+      "us": "0x8012f9b8",
+      "italian": "0x80130680"
+     },
+     {
+      "symbol": "CASRequestAction",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1736
+      ],
+      "addend": 0,
+      "us": "0x80028f3c",
+      "italian": "0x800297c0"
+     },
+     {
+      "symbol": "mUseInfo",
+      "kind": "GPREL16",
+      "offsets": [
+       1760
+      ],
+      "addend": 0,
+      "us": "0x80116a98",
+      "italian": "0x80117674"
+     },
+     {
+      "symbol": "SfUseInfoTarget",
+      "kind": "HI16/LO16",
+      "offsets": [
+       1768,
+       1772
+      ],
+      "addend": 0,
+      "us": "0x80116a9a",
+      "italian": "0x80117676"
+     },
+     {
+      "symbol": "mUseInfo",
+      "kind": "GPREL16",
+      "offsets": [
+       1788
+      ],
+      "addend": 0,
+      "us": "0x80116a98",
+      "italian": "0x80117674"
+     },
+     {
+      "symbol": "SfUseInfoTarget",
+      "kind": "HI16/LO16",
+      "offsets": [
+       1792,
+       1796
+      ],
+      "addend": 0,
+      "us": "0x80116a9a",
+      "italian": "0x80117676"
+     },
+     {
+      "symbol": "iPlayerShoot",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1812
+      ],
+      "addend": 0,
+      "us": "0x80025dfc",
+      "italian": "0x80026680"
+     },
+     {
+      "symbol": "iPlayerShoot",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1832
+      ],
+      "addend": 0,
+      "us": "0x80025dfc",
+      "italian": "0x80026680"
+     },
+     {
+      "symbol": "LevelFailIfNotEnding",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1848
+      ],
+      "addend": 0,
+      "us": "0x80017904",
+      "italian": "0x8001817c"
+     },
+     {
+      "symbol": "rand",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1864
+      ],
+      "addend": 0,
+      "us": "0x800ec8f4",
+      "italian": "0x800ed5c4"
+     },
+     {
+      "symbol": "EGSDeviceControllerVibrate",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1948
+      ],
+      "addend": 0,
+      "us": "0x800d85bc",
+      "italian": "0x800d8e0c"
+     },
+     {
+      "symbol": "EGSDeviceControllerVibrate",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1968
+      ],
+      "addend": 0,
+      "us": "0x800d85bc",
+      "italian": "0x800d8e0c"
+     },
+     {
+      "symbol": "gPlayerOnFireFlag",
+      "kind": "HI16/LO16",
+      "offsets": [
+       2000,
+       2004
+      ],
+      "addend": 0,
+      "us": "0x801169c0",
+      "italian": "0x80117598"
+     },
+     {
+      "symbol": "gPlayerOffset",
+      "kind": "HI16/LO16",
+      "offsets": [
+       2020,
+       2024
+      ],
+      "addend": 0,
+      "us": "0x80116ab0",
+      "italian": "0x8011768c"
+     },
+     {
+      "symbol": "NPCPutFireOnNPCMove",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       2028
+      ],
+      "addend": 0,
+      "us": "0x80058bc0",
+      "italian": "0x80059518"
+     },
+     {
+      "symbol": "sub_80015364",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       2088
+      ],
+      "addend": 0,
+      "us": "0x80015364",
+      "italian": "0x80015bdc"
+     },
+     {
+      "symbol": "DamageGOBJ",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       2156
+      ],
+      "addend": 0,
+      "us": "0x80069cb0",
+      "italian": "0x8006a608"
+     },
+     {
+      "symbol": "gPlayerOnFireFlag",
+      "kind": "HI16/LO16",
+      "offsets": [
+       2172,
+       2176
+      ],
+      "addend": 0,
+      "us": "0x801169c0",
+      "italian": "0x80117598"
+     },
+     {
+      "symbol": "sub_80015364",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       2212
+      ],
+      "addend": 0,
+      "us": "0x80015364",
+      "italian": "0x80015bdc"
+     },
+     {
+      "symbol": "gPlayerOnFireFlag",
+      "kind": "HI16/LO16",
+      "offsets": [
+       2220,
+       2224
+      ],
+      "addend": 0,
+      "us": "0x801169c0",
+      "italian": "0x80117598"
+     },
+     {
+      "symbol": "gPlayerOffset",
+      "kind": "HI16/LO16",
+      "offsets": [
+       2240,
+       2244
+      ],
+      "addend": 0,
+      "us": "0x80116ab0",
+      "italian": "0x8011768c"
+     },
+     {
+      "symbol": "NPCPutFireOnNPCShow",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       2248
+      ],
+      "addend": 0,
+      "us": "0x8005898c",
+      "italian": "0x800592e4"
+     },
+     {
+      "symbol": "gPlayerOnFireFlag",
+      "kind": "HI16/LO16",
+      "offsets": [
+       2260,
+       2264
+      ],
+      "addend": 0,
+      "us": "0x801169c0",
+      "italian": "0x80117598"
+     },
+     {
+      "symbol": "SfByte_80116B70",
+      "kind": "HI16/LO16",
+      "offsets": [
+       2268,
+       2272
+      ],
+      "addend": 0,
+      "us": "0x80116b70",
+      "italian": "0x80117748"
+     },
+     {
+      "symbol": "DamageGOBJ",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       2336
+      ],
+      "addend": 0,
+      "us": "0x80069cb0",
+      "italian": "0x8006a608"
+     },
+     {
+      "symbol": "gPlayerOnFireFlag",
+      "kind": "HI16/LO16",
+      "offsets": [
+       2352,
+       2356
+      ],
+      "addend": 0,
+      "us": "0x801169c0",
+      "italian": "0x80117598"
+     },
+     {
+      "symbol": "gPlayerOffset",
+      "kind": "HI16/LO16",
+      "offsets": [
+       2360,
+       2364
+      ],
+      "addend": 0,
+      "us": "0x80116ab0",
+      "italian": "0x8011768c"
+     },
+     {
+      "symbol": "NPCPutFireOnNPCMove",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       2368
+      ],
+      "addend": 0,
+      "us": "0x80058bc0",
+      "italian": "0x80059518"
+     },
+     {
+      "symbol": "JoystickDeactivateMenu",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       2400
+      ],
+      "addend": 0,
+      "us": "0x8003558c",
+      "italian": "0x80035e10"
+     },
+     {
+      "symbol": "InterfaceWeaponSelect",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       2412
+      ],
+      "addend": 0,
+      "us": "0x800405f4",
+      "italian": "0x80040f90"
+     },
+     {
+      "symbol": "WeaponTaser",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       2424
+      ],
+      "addend": 0,
+      "us": "0x80046a74",
+      "italian": "0x800473cc"
+     },
+     {
+      "symbol": "gameObjectsInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       2468,
+       2472
+      ],
+      "addend": 0,
+      "us": "0x80115ccc",
+      "italian": "0x801169a4"
+     },
+     {
+      "symbol": "gameObjectsModelInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       2500,
+       2504
+      ],
+      "addend": 0,
+      "us": "0x80116b98",
+      "italian": "0x80117770"
+     },
+     {
+      "symbol": "gameObjectsInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       2548,
+       2552
+      ],
+      "addend": 0,
+      "us": "0x80115ccc",
+      "italian": "0x801169a4"
+     },
+     {
+      "symbol": "SfByte_80115E24",
+      "kind": "GPREL16",
+      "offsets": [
+       2596
+      ],
+      "addend": 0,
+      "us": "0x80115e24",
+      "italian": "0x80116aec"
+     },
+     {
+      "symbol": "gameObjectsInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       2644,
+       2648
+      ],
+      "addend": 0,
+      "us": "0x80115ccc",
+      "italian": "0x801169a4"
+     },
+     {
+      "symbol": "gSniperMode",
+      "kind": "HI16/LO16",
+      "offsets": [
+       2664,
+       2668
+      ],
+      "addend": 0,
+      "us": "0x80115e80",
+      "italian": "0x80116b38"
+     },
+     {
+      "symbol": "CASRequestAction",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       2692
+      ],
+      "addend": 0,
+      "us": "0x80028f3c",
+      "italian": "0x800297c0"
+     },
+     {
+      "symbol": "CASRequestAction",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       2704
+      ],
+      "addend": 0,
+      "us": "0x80028f3c",
+      "italian": "0x800297c0"
+     },
+     {
+      "symbol": "JoystickDeactivate",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       2712
+      ],
+      "addend": 0,
+      "us": "0x800354e8",
+      "italian": "0x80035d6c"
+     },
+     {
+      "symbol": "GameCameraSetModeGetBehind",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       2728
+      ],
+      "addend": 0,
+      "us": "0x8001cbd0",
+      "italian": "0x8001d454"
+     },
+     {
+      "symbol": "EGSDeviceControllerVibrate",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       2744
+      ],
+      "addend": 0,
+      "us": "0x800d85bc",
+      "italian": "0x800d8e0c"
+     },
+     {
+      "symbol": "SfWord_80115E28",
+      "kind": "GPREL16",
+      "offsets": [
+       2756
+      ],
+      "addend": 0,
+      "us": "0x80115e28",
+      "italian": "0x80116af0"
+     },
+     {
+      "symbol": "SfByte_80116B32",
+      "kind": "HI16/LO16",
+      "offsets": [
+       2764,
+       2768
+      ],
+      "addend": 0,
+      "us": "0x80116b32",
+      "italian": "0x8011770a"
+     },
+     {
+      "symbol": "gameObjectsInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       2804,
+       2808
+      ],
+      "addend": 0,
+      "us": "0x80115ccc",
+      "italian": "0x801169a4"
+     },
+     {
+      "symbol": "GameCameraSetModeGetBehind",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       2836
+      ],
+      "addend": 0,
+      "us": "0x8001cbd0",
+      "italian": "0x8001d454"
+     },
+     {
+      "symbol": "EGSDeviceControllerVibrate",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       2852
+      ],
+      "addend": 0,
+      "us": "0x800d85bc",
+      "italian": "0x800d8e0c"
+     },
+     {
+      "symbol": "JoystickActivate",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       2860
+      ],
+      "addend": 0,
+      "us": "0x800354fc",
+      "italian": "0x80035d80"
+     },
+     {
+      "symbol": "SfWord_80115E28",
+      "kind": "GPREL16",
+      "offsets": [
+       2868
+      ],
+      "addend": 0,
+      "us": "0x80115e28",
+      "italian": "0x80116af0"
+     },
+     {
+      "symbol": "SfByte_80116B32",
+      "kind": "HI16/LO16",
+      "offsets": [
+       2872,
+       2876
+      ],
+      "addend": 0,
+      "us": "0x80116b32",
+      "italian": "0x8011770a"
+     },
+     {
+      "symbol": "gSniperMode",
+      "kind": "HI16/LO16",
+      "offsets": [
+       2888,
+       2892
+      ],
+      "addend": 0,
+      "us": "0x80115e80",
+      "italian": "0x80116b38"
+     },
+     {
+      "symbol": "particleTaserState",
+      "kind": "HI16/LO16",
+      "offsets": [
+       2908,
+       2912
+      ],
+      "addend": 0,
+      "us": "0x80116ae6",
+      "italian": "0x801176be"
+     },
+     {
+      "symbol": "WeaponTaser",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       2928
+      ],
+      "addend": 0,
+      "us": "0x80046a74",
+      "italian": "0x800473cc"
+     },
+     {
+      "symbol": "CASRequestAction",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       2940
+      ],
+      "addend": 0,
+      "us": "0x80028f3c",
+      "italian": "0x800297c0"
+     },
+     {
+      "symbol": "gPlayerOnFireFlag",
+      "kind": "HI16/LO16",
+      "offsets": [
+       2956,
+       2960
+      ],
+      "addend": 0,
+      "us": "0x801169c0",
+      "italian": "0x80117598"
+     },
+     {
+      "symbol": "GameCameraGetMode",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       2976
+      ],
+      "addend": 0,
+      "us": "0x8001c950",
+      "italian": "0x8001d1d4"
+     },
+     {
+      "symbol": "gSniperMode",
+      "kind": "HI16/LO16",
+      "offsets": [
+       2996,
+       3000
+      ],
+      "addend": 0,
+      "us": "0x80115e80",
+      "italian": "0x80116b38"
+     },
+     {
+      "symbol": "CASRequestAction",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       3020
+      ],
+      "addend": 0,
+      "us": "0x80028f3c",
+      "italian": "0x800297c0"
+     },
+     {
+      "symbol": "SfByte_80116B7C",
+      "kind": "HI16/LO16",
+      "offsets": [
+       3040,
+       3044
+      ],
+      "addend": 0,
+      "us": "0x80116b7c",
+      "italian": "0x80117754"
+     },
+     {
+      "symbol": "GameCameraSetModeFollowAndWatch",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       3048
+      ],
+      "addend": 0,
+      "us": "0x8001cb20",
+      "italian": "0x8001d3a4"
+     },
+     {
+      "symbol": "GameCameraSetModeDeath",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       3084
+      ],
+      "addend": 0,
+      "us": "0x8001d494",
+      "italian": "0x8001dd18"
+     },
+     {
+      "symbol": "",
+      "kind": "HI16/LO16",
+      "offsets": [
+       3092,
+       3096
+      ],
+      "addend": 16,
+      "us": "0x80010b24",
+      "italian": "0x80010b2c"
+     },
+     {
+      "symbol": "",
+      "kind": "HI16/LO16",
+      "offsets": [
+       3136,
+       3140
+      ],
+      "addend": 32,
+      "us": "0x80010b34",
+      "italian": "0x80010b3c"
+     },
+     {
+      "symbol": "gCamera",
+      "kind": "HI16/LO16",
+      "offsets": [
+       3180,
+       3184
+      ],
+      "addend": 0,
+      "us": "0x80115d84",
+      "italian": "0x80116a54"
+     },
+     {
+      "symbol": "gCamera",
+      "kind": "HI16/LO16",
+      "offsets": [
+       3224,
+       3228
+      ],
+      "addend": 0,
+      "us": "0x80115d84",
+      "italian": "0x80116a54"
+     },
+     {
+      "symbol": "gCamera",
+      "kind": "HI16/LO16",
+      "offsets": [
+       3268,
+       3272
+      ],
+      "addend": 0,
+      "us": "0x80115d84",
+      "italian": "0x80116a54"
+     },
+     {
+      "symbol": "gCamera",
+      "kind": "HI16/LO16",
+      "offsets": [
+       3284,
+       3288
+      ],
+      "addend": 0,
+      "us": "0x80115d84",
+      "italian": "0x80116a54"
+     },
+     {
+      "symbol": "CameraAccessMoveInfo",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       3292
+      ],
+      "addend": 0,
+      "us": "0x80018994",
+      "italian": "0x80019218"
+     },
+     {
+      "symbol": "gCamera",
+      "kind": "HI16/LO16",
+      "offsets": [
+       3308,
+       3312
+      ],
+      "addend": 0,
+      "us": "0x80115d84",
+      "italian": "0x80116a54"
+     },
+     {
+      "symbol": "gCamera",
+      "kind": "HI16/LO16",
+      "offsets": [
+       3324,
+       3328
+      ],
+      "addend": 0,
+      "us": "0x80115d84",
+      "italian": "0x80116a54"
+     },
+     {
+      "symbol": "CameraAccessMoveInfo",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       3336
+      ],
+      "addend": 0,
+      "us": "0x80018994",
+      "italian": "0x80019218"
+     },
+     {
+      "symbol": "SysSoundPlayQueuedXA",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       3348
+      ],
+      "addend": 0,
+      "us": "0x8006ca74",
+      "italian": "0x8006d3d4"
+     },
+     {
+      "symbol": "gPlayerRadioFlag",
+      "kind": "HI16/LO16",
+      "offsets": [
+       3360,
+       3364
+      ],
+      "addend": 0,
+      "us": "0x80116944",
+      "italian": "0x8011751c"
+     },
+     {
+      "symbol": "mShootInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       3368,
+       3372
+      ],
+      "addend": 0,
+      "us": "0x80127d98",
+      "italian": "0x80128a60"
+     },
+     {
+      "symbol": "GameCameraGetMode",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       3384
+      ],
+      "addend": 0,
+      "us": "0x8001c950",
+      "italian": "0x8001d1d4"
+     },
+     {
+      "symbol": "GameCameraGetPrimaryGobj",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       3404
+      ],
+      "addend": 0,
+      "us": "0x80020714",
+      "italian": "0x80020f98"
+     },
+     {
+      "symbol": "sub_80015364",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       3440
+      ],
+      "addend": 0,
+      "us": "0x80015364",
+      "italian": "0x80015bdc"
+     },
+     {
+      "symbol": "GameCameraSetModeDeath",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       3484
+      ],
+      "addend": 0,
+      "us": "0x8001d494",
+      "italian": "0x8001dd18"
+     },
+     {
+      "symbol": "GameCameraRequestGetBehind",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       3492
+      ],
+      "addend": 0,
+      "us": "0x80020210",
+      "italian": "0x80020a94"
+     },
+     {
+      "symbol": "GameSysSetLetterBoxMode",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       3500
+      ],
+      "addend": 0,
+      "us": "0x80016f90",
+      "italian": "0x80017808"
+     },
+     {
+      "symbol": "JoystickActivate",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       3508
+      ],
+      "addend": 0,
+      "us": "0x800354fc",
+      "italian": "0x80035d80"
+     },
+     {
+      "symbol": "CASRequestAction",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       3556
+      ],
+      "addend": 0,
+      "us": "0x80028f3c",
+      "italian": "0x800297c0"
+     },
+     {
+      "symbol": "gPlayerRadioFlag",
+      "kind": "HI16/LO16",
+      "offsets": [
+       3564,
+       3568
+      ],
+      "addend": 0,
+      "us": "0x80116944",
+      "italian": "0x8011751c"
+     }
+    ],
+    "italian_control_flow": {
+     "reachable_words_including_delay_slots": 901,
+     "branch_and_jump_edges": [
+      [
+       108,
+       3572
+      ],
+      [
+       164,
+       184
+      ],
+      [
+       176,
+       192
+      ],
+      [
+       260,
+       360
+      ],
+      [
+       304,
+       376
+      ],
+      [
+       328,
+       352
+      ],
+      [
+       344,
+       376
+      ],
+      [
+       352,
+       376
+      ],
+      [
+       484,
+       3572
+      ],
+      [
+       536,
+       3572
+      ],
+      [
+       572,
+       632
+      ],
+      [
+       592,
+       608
+      ],
+      [
+       644,
+       952
+      ],
+      [
+       668,
+       768
+      ],
+      [
+       712,
+       740
+      ],
+      [
+       724,
+       788
+      ],
+      [
+       732,
+       956
+      ],
+      [
+       752,
+       788
+      ],
+      [
+       760,
+       952
+      ],
+      [
+       780,
+       952
+      ],
+      [
+       804,
+       916
+      ],
+      [
+       848,
+       876
+      ],
+      [
+       860,
+       936
+      ],
+      [
+       868,
+       952
+      ],
+      [
+       892,
+       936
+      ],
+      [
+       900,
+       936
+      ],
+      [
+       908,
+       952
+      ],
+      [
+       928,
+       952
+      ],
+      [
+       984,
+       1012
+      ],
+      [
+       1004,
+       1032
+      ],
+      [
+       1056,
+       1264
+      ],
+      [
+       1080,
+       1180
+      ],
+      [
+       1124,
+       1196
+      ],
+      [
+       1148,
+       1172
+      ],
+      [
+       1164,
+       1196
+      ],
+      [
+       1172,
+       1196
+      ],
+      [
+       1220,
+       1244
+      ],
+      [
+       1236,
+       1264
+      ],
+      [
+       1256,
+       1284
+      ],
+      [
+       1296,
+       1348
+      ],
+      [
+       1324,
+       1344
+      ],
+      [
+       1384,
+       3572
+      ],
+      [
+       1412,
+       1576
+      ],
+      [
+       1432,
+       1548
+      ],
+      [
+       1452,
+       1548
+      ],
+      [
+       1472,
+       1548
+      ],
+      [
+       1540,
+       3572
+      ],
+      [
+       1568,
+       3572
+      ],
+      [
+       1596,
+       3572
+      ],
+      [
+       1624,
+       3572
+      ],
+      [
+       1680,
+       1732
+      ],
+      [
+       1688,
+       3572
+      ],
+      [
+       1696,
+       1732
+      ],
+      [
+       1704,
+       1732
+      ],
+      [
+       1724,
+       3572
+      ],
+      [
+       1744,
+       3572
+      ],
+      [
+       1776,
+       3572
+      ],
+      [
+       1800,
+       3572
+      ],
+      [
+       1820,
+       3572
+      ],
+      [
+       1840,
+       3572
+      ],
+      [
+       1856,
+       3572
+      ],
+      [
+       1928,
+       1940
+      ],
+      [
+       1984,
+       2376
+      ],
+      [
+       1992,
+       2376
+      ],
+      [
+       2012,
+       2188
+      ],
+      [
+       2056,
+       2172
+      ],
+      [
+       2112,
+       2140
+      ],
+      [
+       2132,
+       2156
+      ],
+      [
+       2164,
+       2376
+      ],
+      [
+       2180,
+       2376
+      ],
+      [
+       2232,
+       2268
+      ],
+      [
+       2280,
+       2360
+      ],
+      [
+       2308,
+       2352
+      ],
+      [
+       2344,
+       2360
+      ],
+      [
+       2392,
+       3572
+      ],
+      [
+       2432,
+       3572
+      ],
+      [
+       2448,
+       2532
+      ],
+      [
+       2524,
+       2588
+      ],
+      [
+       2580,
+       3572
+      ],
+      [
+       2612,
+       3572
+      ],
+      [
+       2680,
+       2700
+      ],
+      [
+       2772,
+       3572
+      ],
+      [
+       2880,
+       3572
+      ],
+      [
+       2900,
+       3572
+      ],
+      [
+       2920,
+       2936
+      ],
+      [
+       2948,
+       3572
+      ],
+      [
+       2968,
+       3572
+      ],
+      [
+       2988,
+       3344
+      ],
+      [
+       3008,
+       3032
+      ],
+      [
+       3376,
+       3572
+      ],
+      [
+       3396,
+       3456
+      ],
+      [
+       3448,
+       3516
+      ],
+      [
+       3532,
+       3552
+      ],
+      [
+       3544,
+       3556
+      ]
+     ],
+     "calls": [
+      [
+       144,
+       "0x80154ab0"
+      ],
+      [
+       192,
+       "0x80033008"
+      ],
+      [
+       396,
+       "0x80023a98"
+      ],
+      [
+       416,
+       "0x800303a0"
+      ],
+      [
+       428,
+       "0x800297c0"
+      ],
+      [
+       464,
+       "0x80015bdc"
+      ],
+      [
+       500,
+       "0x800ed5f4"
+      ],
+      [
+       520,
+       "0x80086860"
+      ],
+      [
+       528,
+       "0x800d8f14"
+      ],
+      [
+       544,
+       "0x8006df70"
+      ],
+      [
+       556,
+       "0x800297c0"
+      ],
+      [
+       600,
+       "0x800473cc"
+      ],
+      [
+       624,
+       "0x800d8e0c"
+      ],
+      [
+       940,
+       "0x800d14cc"
+      ],
+      [
+       956,
+       "0x8007f568"
+      ],
+      [
+       1228,
+       "0x8001d1d4"
+      ],
+      [
+       1244,
+       "0x80046004"
+      ],
+      [
+       1264,
+       "0x80046004"
+      ],
+      [
+       1376,
+       "0x80015bdc"
+      ],
+      [
+       1492,
+       "0x800297c0"
+      ],
+      [
+       1504,
+       "0x800297c0"
+      ],
+      [
+       1524,
+       "0x8001d3a4"
+      ],
+      [
+       1532,
+       "0x800302cc"
+      ],
+      [
+       1576,
+       "0x800302cc"
+      ],
+      [
+       1588,
+       "0x800297c0"
+      ],
+      [
+       1736,
+       "0x800297c0"
+      ],
+      [
+       1812,
+       "0x80026680"
+      ],
+      [
+       1832,
+       "0x80026680"
+      ],
+      [
+       1848,
+       "0x8001817c"
+      ],
+      [
+       1864,
+       "0x800ed5c4"
+      ],
+      [
+       1948,
+       "0x800d8e0c"
+      ],
+      [
+       1968,
+       "0x800d8e0c"
+      ],
+      [
+       2028,
+       "0x80059518"
+      ],
+      [
+       2088,
+       "0x80015bdc"
+      ],
+      [
+       2156,
+       "0x8006a608"
+      ],
+      [
+       2212,
+       "0x80015bdc"
+      ],
+      [
+       2248,
+       "0x800592e4"
+      ],
+      [
+       2336,
+       "0x8006a608"
+      ],
+      [
+       2368,
+       "0x80059518"
+      ],
+      [
+       2400,
+       "0x80035e10"
+      ],
+      [
+       2412,
+       "0x80040f90"
+      ],
+      [
+       2424,
+       "0x800473cc"
+      ],
+      [
+       2692,
+       "0x800297c0"
+      ],
+      [
+       2704,
+       "0x800297c0"
+      ],
+      [
+       2712,
+       "0x80035d6c"
+      ],
+      [
+       2728,
+       "0x8001d454"
+      ],
+      [
+       2744,
+       "0x800d8e0c"
+      ],
+      [
+       2836,
+       "0x8001d454"
+      ],
+      [
+       2852,
+       "0x800d8e0c"
+      ],
+      [
+       2860,
+       "0x80035d80"
+      ],
+      [
+       2928,
+       "0x800473cc"
+      ],
+      [
+       2940,
+       "0x800297c0"
+      ],
+      [
+       2976,
+       "0x8001d1d4"
+      ],
+      [
+       3020,
+       "0x800297c0"
+      ],
+      [
+       3048,
+       "0x8001d3a4"
+      ],
+      [
+       3084,
+       "0x8001dd18"
+      ],
+      [
+       3292,
+       "0x80019218"
+      ],
+      [
+       3336,
+       "0x80019218"
+      ],
+      [
+       3348,
+       "0x8006d3d4"
+      ],
+      [
+       3384,
+       "0x8001d1d4"
+      ],
+      [
+       3404,
+       "0x80020f98"
+      ],
+      [
+       3440,
+       "0x80015bdc"
+      ],
+      [
+       3484,
+       "0x8001dd18"
+      ],
+      [
+       3492,
+       "0x80020a94"
+      ],
+      [
+       3500,
+       "0x80017808"
+      ],
+      [
+       3508,
+       "0x80035d80"
+      ],
+      [
+       3556,
+       "0x800297c0"
+      ]
+     ],
+     "returns": [
+      3596
+     ]
+    },
+    "US_switch": {
+     "address": "0x80010b58",
+     "size": 172,
+     "sha256": "13d6b670d901dcfe85c43cab59da87ac81f8fbfa4c79999e1376996b9ecbc95a",
+     "indices": 43,
+     "destinations": [
+      140,
+      3572,
+      3572,
+      3572,
+      3572,
+      1808,
+      1828,
+      3572,
+      544,
+      1392,
+      3572,
+      1864,
+      3572,
+      3572,
+      3572,
+      3572,
+      3572,
+      3572,
+      1752,
+      1752,
+      1752,
+      1752,
+      1752,
+      1784,
+      2440,
+      3572,
+      3572,
+      3572,
+      1604,
+      3572,
+      1848,
+      3572,
+      3572,
+      1752,
+      1752,
+      2620,
+      2780,
+      3572,
+      2888,
+      3572,
+      3572,
+      2956,
+      3384
+     ],
+     "subtract_2_offset": 88,
+     "unsigned_guard": 100,
+     "default": 3572,
+     "indirect_jump": 132
+    },
+    "Italian_switch": {
+     "address": "0x80010b60",
+     "size": 172,
+     "sha256": "b88cafad85db0ef9a2800f232ad85853c4cfbc0544c81534c75fedddd28e6945",
+     "indices": 43,
+     "destinations": [
+      140,
+      3572,
+      3572,
+      3572,
+      3572,
+      1808,
+      1828,
+      3572,
+      544,
+      1392,
+      3572,
+      1864,
+      3572,
+      3572,
+      3572,
+      3572,
+      3572,
+      3572,
+      1752,
+      1752,
+      1752,
+      1752,
+      1752,
+      1784,
+      2440,
+      3572,
+      3572,
+      3572,
+      1604,
+      3572,
+      1848,
+      3572,
+      3572,
+      1752,
+      1752,
+      2620,
+      2780,
+      3572,
+      2888,
+      3572,
+      3572,
+      2956,
+      3384
+     ],
+     "subtract_2_offset": 88,
+     "unsigned_guard": 100,
+     "default": 3572,
+     "indirect_jump": 132
+    }
+   }
+  }
+ ]
+}
