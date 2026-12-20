@@ -267,7 +267,10 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False):
         tables.update(more)
         for unit in extras:
             units.append(unit)
-            if unit.row.get('library'):
+            if unit.name == 'ratan2':
+                selected_sdk.add(unit.name)
+                expected_imports[unit.name] = {('ratan_tbl', 5, 0), ('ratan_tbl', 6, 0)}
+            elif unit.row.get('library'):
                 selected_sdk.add(unit.name)
                 expected_imports[unit.name] = {('SQRT', 5, 0), ('SQRT', 6, 0)}
             else:
@@ -322,7 +325,8 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False):
                    sdk_functions=sum(r['kind'] == 'sdk' for r in linked),
                    sdk_bytes=sum(r['size'] for r in linked if r['kind'] == 'sdk'),
                    functions_with_imports=sum(bool(imports[k]) for k in keys))
-    report = dict(MAIN=dict(**summary, providers=linked, storage=[], excluded_padding={},
+    report = dict(MAIN=dict(**summary, providers=linked, storage=[],
+                            excluded_padding={units[k].name: units[k].padding for k in keys if units[k].padding},
                             excluded={units[k].name: reason for k, reason in excluded.items()}))
     report['MAIN'].update(version=version['version'], executable_sha256=version['executable_sha256'],
                           map_sha256=sha((folder / 'MAIN.map').read_bytes()),

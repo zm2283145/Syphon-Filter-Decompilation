@@ -1663,10 +1663,17 @@ releases distinguish it from the adjacent zero vector. The native
 linker resolves this pool to its separately compiled data label and
 checks the final linked reference.
 
-The `joint-sdk-data/` build links **451 functions, 82,428 code bytes
-and 17,572 initialized bytes**. It contains 414 C functions (77,976
-bytes), twelve assembly functions (1,892 bytes), 25 SDK routines
-(2,560 bytes) and 88 data labels. These measurements belong to the
+The RATAN module contributes `ratan2` with three local jumps and two
+matching references to the arctangent table. The joint link uses
+the named C array `ratan_tbl` for the 1,025 signed halfwords. All
+2,064 bytes of the SDK section must agree with both original images.
+Only the 2,050 bytes of array elements enter the joint ELF. The
+report records 14 excluded alignment bytes.
+
+The `joint-sdk-data/` build links **466 functions, 84,044 code bytes
+and 19,622 initialized bytes**. It contains 428 C functions (79,208
+bytes), twelve assembly functions (1,892 bytes), 26 SDK routines
+(2,944 bytes) and 89 data labels. These measurements belong to the
 partial ELF only. Regional data credit remains zero.
 
 ## Scope and reporting

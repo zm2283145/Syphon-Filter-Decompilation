@@ -276,3 +276,20 @@ def test_square_root_only_accepts_the_original_sdk_operand_pair(fault):
         module.xrefs[7] = 'D_8010FF5C'
     with pytest.raises(ValueError):
         sdk_unit(None, module, unit)
+
+
+@pytest.mark.parametrize('fault', ['different_table', 'bad_index', 'bad_load', 'wrong_jump', 'call'])
+def test_arctangent_requires_two_consistent_indexes_and_three_local_jumps(fault):
+    from italian_math import arctan_table
+    raw = bytearray(384)
+    for pos, dest in [(120, 180), (192, 336), (256, 316)]:
+        struct.pack_into('<I', raw, pos, 0x08010000 | (dest >> 2))
+    for pos in (180, 316):
+        struct.pack_into('<3I', raw, pos, 0x3c038011, 0x00621821, 0x8463fff0)
+    assert arctan_table(raw, 0x80040000) == 0x8010fff0
+    if fault == 'call':
+        raw[259] |= 4
+    else:
+        raw[{'different_table': 188, 'bad_index': 320, 'bad_load': 326, 'wrong_jump': 120}[fault]] ^= 1
+    with pytest.raises(ValueError):
+        arctan_table(raw, 0x80040000)

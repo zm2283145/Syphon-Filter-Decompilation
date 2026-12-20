@@ -170,7 +170,11 @@ def data_units(folder, version, image, bindings, providers, globals_, tables):
             continue
         symbol, offset, size = objects[unit.name]
         address = bindings[symbol] + offset
-        if (size != unit.size or unit.padding or unit.row['section'] not in ('.sdata', '.data', '.rdata')
+        # The assembler rounds the SDK table section to 16 bytes. Only
+        # the 1,025 actual C elements own storage in the joint link.
+        pad = 14 if unit.name == 'ratan_tbl' else 0
+        if (unit.padding != pad or size != unit.size + pad
+                or unit.row['section'] not in ('.sdata', '.data', '.rdata')
                 or extract(image, address, size) != extract(retail, unit.start, size)):
             raise ValueError('Unverified regional data span: ' + unit.name)
-        yield Unit('MAIN', dict(unit.row, address=hex(address)), unit.path, False, {})
+        yield Unit('MAIN', dict(unit.row, address=hex(address)), unit.path, False, {}, padding=pad)

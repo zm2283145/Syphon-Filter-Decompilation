@@ -101,6 +101,72 @@ def sdk_unit(folder, module, unit):
     assemble_text(folder, unit.name, unit, payload, relocs)
 
 
+ARCTAN_JUMPS = {120: 180, 192: 336, 256: 316}
+
+
+def arctan_table(raw, start):
+    for off, dest in ARCTAN_JUMPS.items():
+        word, = struct.unpack_from('<I', raw, off)
+        if word >> 26 != 2 or 0x80000000 + ((word & 0x3ffffff) << 2) != start + dest:
+            raise ValueError('Unexpected ratan2 jump')
+    addresses = set()
+    for off in (188, 324):
+        high, add, low = struct.unpack_from('<III', raw, off - 8)
+        if (high >> 16, add, low >> 16) != (0x3c03, 0x00621821, 0x8463):
+            raise ValueError('Expected indexed arctangent halfword load')
+        signed, = struct.unpack_from('<h', raw, off)
+        addresses.add(((high << 16) + signed) & 0xffffffff)
+    if len(addresses) != 1:
+        raise ValueError('Inconsistent arctangent table loads')
+    return addresses.pop()
+
+
+def arctan_unit(folder, retail, image, bindings, providers, spans, functions, data, module):
+    name, label = 'ratan2', 'ratan_tbl'
+    source = functions[name]
+    address = bindings[name]
+    if (bindings['sf_math_arctan_provider'] != address or source['module'] != 'RATAN'
+            or source['library'] != 'LIBGTE.LIB' or source['symbol'] != name
+            or source['size'] != spans[address]['size']):
+        raise ValueError('Wrong ratan2 extent or alias')
+    for caller, offset, symbol in [('EGSGeometryFIX_VectorGetAngleFromXZPlane', 40, name),
+                                   ('EGSMath_ValueArctan', 12, 'sf_math_arctan_provider')]:
+        owner = providers[caller]
+        if owner.row['us_address'] != functions[caller]['address']:
+            raise ValueError('Unexpected ratan2 caller')
+        check_named_call(read_elf(owner.path), offset, symbol)
+        check_call(original(image, owner.row), offset, address)
+        check_call(original(retail, functions[caller]), offset, int(source['address'], 16))
+    text, = (s for s in module.sections.values() if s.name == '.text')
+    section, = (s for s in module.sections.values() if s.name == '.data')
+    payload = bytes(section.data)
+    before = original(retail, source)
+    after = extract(image, address, source['size'])
+    table = arctan_table(after, address)
+    if (module.xrefs or set(module.xdefs.values()) != {(name, text.id, 0), (label, section.id, 0)}
+            or section.patches or len(text.data) != len(before) or len(text.patches) != 7
+            or len(payload) != 2064 or payload[2050:] != bytes(14)
+            or data['section'] != '.data' or table % 2 or payload != original(retail, data)
+            or arctan_table(before, int(source['address'], 16)) != int(data['address'], 16)
+            or extract(image, table, len(payload)) != payload
+            or retail.count(payload) != 1 or image.count(payload) != 1):
+        raise ValueError('Unexpected LIBGTE arctangent table or exports')
+    for off in range(0, len(after), 4):
+        if off not in ARCTAN_JUMPS and off not in (188, 324) and before[off:off + 4] != after[off:off + 4]:
+            raise ValueError('Unexplained arctangent difference')
+    row = dict(source, address=hex(address), target_sha256=sha(after))
+    unit = Unit('MAIN', row, None, True, {**bindings, label: table})
+    expected = [(off, 0x4a, (('op', 0x2c), ('const', dest), ('secbase', text.id)))
+                for off, dest in ARCTAN_JUMPS.items()]
+    expected.extend((off, kind, ('secbase', section.id)) for off, kind in
+                    [(180, 0x52), (188, 0x54), (316, 0x52), (324, 0x54)])
+    if text.patches != sorted(expected):
+        raise ValueError('Unexpected arctangent relocations')
+    body, relocs = translate(module, text, [unit], unit)
+    assemble_text(folder, name, unit, body, relocs)
+    return unit, (table, len(payload))
+
+
 def math_units(folder, image, bindings, providers, spans, sdk_dir):
     us = read_json(US_CONFIG)
     retail = US_EXE.read_bytes()
@@ -108,7 +174,7 @@ def math_units(folder, image, bindings, providers, spans, sdk_dir):
     sources = {r['name']: r for r in load_main_data(us, image=retail)['objects']}
     modules = parse_lib((sdk_dir / 'LIBGTE.LIB').read_bytes())
     archives = {}
-    for key in ('SQRTBL', 'MSC01', 'MSC02', 'MSC09', 'MTX_006'):
+    for key in ('SQRTBL', 'MSC01', 'MSC02', 'MSC09', 'MTX_006', 'RATAN'):
         archives[key], = (m.obj for m in modules if m.name == key)
     tables = {POOL: modulus_pool(retail, image, providers[MODULUS], sources[POOL], functions[MODULUS])}
     us_base = int(sources['SQRT']['address'], 16)
@@ -165,6 +231,9 @@ def math_units(folder, image, bindings, providers, spans, sdk_dir):
         else:
             sdk_unit(folder, archives[source['module']], unit)
         units.append(unit)
+    arctan, tables['ratan_tbl'] = arctan_unit(folder, retail, image, bindings, providers, spans, functions,
+                                              sources['ratan_tbl'], archives['RATAN'])
+    units.append(arctan)
     return units, tables
 
 
