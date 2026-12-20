@@ -738,6 +738,46 @@ def title_poly_storage(targets):
     yield 0x8014b064, 36, ('TITLE', name, 0xd0, 'sf_title_poly_8014B064')
 
 
+def title_mode_storage(targets):
+    # Card setup clears depth. Push checks for ten entries before writing
+    # both halfwords. Pop decrements the same index before reading the pair.
+    check_storage_words(targets, 'TITLE', 'TitleSetupCardScreen', 0x60, 0x3c018015, 0xac20a8ec)
+    push = 'TitleModePush'
+    check_storage_words(targets, 'TITLE', push, 0, 0x3c028015, 0x8c42a8ec, 0x27bdffe8, 0xafb00010,
+                        0x00808021, 0x2842000a, 0x14400007, 0xafbf0014, 0x24040001, 0x00002821,
+                        0x3c068014, 0x24c66d04, 0x0c03770d, 0x240703bc)
+    check_storage_words(targets, 'TITLE', push, 0x58, 0x3c058015, 0x8ca5a8b0, 0x24020003,
+                        0x10a2000f, 0, 0x3c028015, 0x8c42a8ec, 0x3c048015, 0x8c84a8f0, 0x00021880,
+                        0x24420001, 0x3c018015, 0x00230821, 0xa425b5d2, 0x3c018015, 0x00230821,
+                        0xa424b5d0, 0x3c018015, 0xac22a8ec)
+    check_storage_words(targets, 'TITLE', 'TitleModePop', 0x3c, 0x3c038015, 0x8c63a8ec, 0,
+                        0x2463ffff, 0x00031080, 0x3c018015, 0x00220821, 0x8424b5d0, 0x3c018015,
+                        0x00220821, 0x8425b5d2)
+    yield 0x8014b5d0, 10 * 4, ('TITLE', push, 0x98, 'sf_title_mode_stack_8014B5D0')
+
+
+def title_card_storage(targets):
+    # Only the first initialized sprite word and the first line's color
+    # are needed. The remaining record fields are not implied by stride.
+    setup = 'TitleSetupCardScreen'
+    check_storage_words(targets, 'TITLE', setup, 0xa0, 0x3c048015, 0x2484b088, 0x0c021235, 0x2405000a)
+    check_storage_words(targets, 'MAIN', 'TextSpriteInitialize', 0x08, 0x00809021)
+    check_storage_words(targets, 'MAIN', 'TextSpriteInitialize', 0x20, 0x10a0001f, 0xafb00018,
+                        0x3c140100, 0x24131000, 0x24900028, 0x24020008, 0xae540000)
+    yield 0x8014b088, 4, ('TITLE', setup, 0xa8, 'sf_title_static_sprites_8014B088')
+
+    card = 'AnimateMemCardScreen'
+    check_storage_words(targets, 'TITLE', card, 0x60, 0x3c158015, 0x26b5ad94)
+    check_storage_words(targets, 'TITLE', card, 0x114, 0x02a02021, 0x3c050046, 0x34a51e28,
+                        0x3207ffff, 0x00f43025, 0x0c032052, 0x00f23825, 0xaeb10004, 0x26b50018)
+    check_storage_words(targets, 'MAIN', 'EGSDisplayBuildLineF', 0, 0x3c020300, 0xac820008,
+                        0x3c024000, 0x00a22825, 0xac800004, 0xac85000c)
+    check_storage_words(targets, 'TITLE', card, 0x344, 0x3c124046, 0x36521e28, 0x3c108015,
+                        0x2610ad94, 0x00008821, 0x8e020000, 0, 0x14400007, 0)
+    check_storage_words(targets, 'TITLE', card, 0x380, 0x3c018015, 0x00310821, 0xac32ada0)
+    yield 0x8014ada0, 4, ('TITLE', card, 0x388, 'sf_tcard_lines_8014AD94')
+
+
 def title_slot_storage(targets):
     # TitleBuildMenu initializes eight halfwords from element seven down to
     # zero. The next word is the new-menu flag, not part of this array.
@@ -844,7 +884,8 @@ def objective_text_storage(targets):
 
 def overlay_storage(targets, bounds):
     for evidence in (overlay_target_storage, menu_storage, train_storage, flashlight_storage,
-                     park2_normal_storage, title_poly_storage, title_slot_storage, title_sprite_storage, shake_storage,
+                     park2_normal_storage, title_poly_storage, title_mode_storage, title_card_storage,
+                     title_slot_storage, title_sprite_storage, shake_storage,
                      objective_text_storage):
         for addr, size, proof in evidence(targets):
             bank = proof[0]
@@ -4100,6 +4141,8 @@ def queue_links(folder, units, imports, targets, gp, report):
                      'NPCSwitch', 'NPCOpenDoorMessage', 'GobjCollideLoop', 'CollisionDetectorCollideFaces',
                      'CobjHandleHotBox', 'UseObject'},
             'INIT': {'LevelShowBriefing', 'InitAnimateModeSixScreen'},
+            'TITLE': {'TitleModePush', 'TitleModePop', 'TitleSelectSaveSlot', 'TitleShowMessage',
+                      'TitleMessageDone', 'TitlePopMode', 'AnimateMemCardScreen'},
             'BASEEXT': {'BaseextProcessObjects', 'BaseextLightCheck'},
             'MUSEUM': {'MuseumSwitchUse', 'MuseumReleaseMoverAndClearCallbacks'},
             'SUBWAY': {'SubwayResetGroup', 'SubwayParkTrains', 'SubwayWatchPlayer', 'SubwayTunnelZone'},

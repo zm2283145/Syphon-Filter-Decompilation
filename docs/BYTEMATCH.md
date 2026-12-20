@@ -1260,6 +1260,16 @@ them in `MAIN.uncredited_queue.cas_callbacks`.
 | 51 | 25 | `PlayerOpenDoorCASAnimCB` |
 | 128 | 50 | `SoundPlayXACASAnimCB` |
 
+TITLE clears the menu depth in `TitleSetupCardScreen`. The ten-entry
+limit in `TitleModePush` and the paired halfword stores and loads in
+push and pop identify the 40-byte stack ending at `0x8014B5F8`.
+The card screen also initializes a sprite word at `0x8014B088` and
+writes the first line color at `0x8014ADA0`. These 48 bytes belong
+to TITLE's zero tail. `TITLE-queue.elf` checks both stack functions,
+save-slot selection, message setup and dismissal, the pop wrapper
+and `AnimateMemCardScreen` through their resident text dependencies.
+They remain outside the ordinary code total.
+
 The death view passes `0x80118438` through `GameCameraSetModeDeath`,
 `GameCameraSetMode` and `SfGameCameraModeRequest`. For view two,
 `GameCameraAddRequest` uses this explicit slot. It stores the mode

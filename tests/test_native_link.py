@@ -1702,6 +1702,52 @@ def test_real_joint_link_and_retail_mismatch(tmp_path):
         joint.link(tmp_path, 'MAIN', units, imports, targets, '0x80100000')
 
 
+def test_title_mode_stack_requires_matching_push_and_pop_layout():
+    setup, push, pop = bytearray(0x68), bytearray(0xa4), bytearray(0x68)
+    struct.pack_into('<2I', setup, 0x60, 0x3c018015, 0xac20a8ec)
+    struct.pack_into('<14I', push, 0, 0x3c028015, 0x8c42a8ec, 0x27bdffe8, 0xafb00010,
+                     0x00808021, 0x2842000a, 0x14400007, 0xafbf0014, 0x24040001, 0x00002821,
+                     0x3c068014, 0x24c66d04, 0x0c03770d, 0x240703bc)
+    struct.pack_into('<19I', push, 0x58, 0x3c058015, 0x8ca5a8b0, 0x24020003, 0x10a2000f,
+                     0, 0x3c028015, 0x8c42a8ec, 0x3c048015, 0x8c84a8f0, 0x00021880, 0x24420001,
+                     0x3c018015, 0x00230821, 0xa425b5d2, 0x3c018015, 0x00230821, 0xa424b5d0,
+                     0x3c018015, 0xac22a8ec)
+    struct.pack_into('<11I', pop, 0x3c, 0x3c038015, 0x8c63a8ec, 0, 0x2463ffff, 0x00031080,
+                     0x3c018015, 0x00220821, 0x8424b5d0, 0x3c018015, 0x00220821, 0x8425b5d2)
+    targets = {('TITLE', 'TitleSetupCardScreen'): setup, ('TITLE', 'TitleModePush'): push,
+               ('TITLE', 'TitleModePop'): pop}
+    assert [r[:2] for r in joint.title_mode_storage(targets)] == [(0x8014b5d0, 40)]
+    for code, offset in ((setup, 0x64), (push, 0x14), (push, 0x7c), (push, 0x98), (pop, 0x48), (pop, 0x64)):
+        code[offset] ^= 1
+        with pytest.raises(ValueError, match='storage witness'):
+            list(joint.title_mode_storage(targets))
+        code[offset] ^= 1
+
+
+def test_title_card_proves_only_first_sprite_word_and_line_color():
+    setup, sprites = bytearray(0xb0), bytearray(0x3c)
+    card, build = bytearray(0x38c), bytearray(0x18)
+    struct.pack_into('<4I', setup, 0xa0, 0x3c048015, 0x2484b088, 0x0c021235, 0x2405000a)
+    struct.pack_into('<I', sprites, 0x08, 0x00809021)
+    struct.pack_into('<7I', sprites, 0x20, 0x10a0001f, 0xafb00018, 0x3c140100, 0x24131000,
+                     0x24900028, 0x24020008, 0xae540000)
+    struct.pack_into('<2I', card, 0x60, 0x3c158015, 0x26b5ad94)
+    struct.pack_into('<9I', card, 0x114, 0x02a02021, 0x3c050046, 0x34a51e28, 0x3207ffff,
+                     0x00f43025, 0x0c032052, 0x00f23825, 0xaeb10004, 0x26b50018)
+    struct.pack_into('<6I', build, 0, 0x3c020300, 0xac820008, 0x3c024000, 0x00a22825, 0xac800004, 0xac85000c)
+    struct.pack_into('<9I', card, 0x344, 0x3c124046, 0x36521e28, 0x3c108015, 0x2610ad94,
+                     0x00008821, 0x8e020000, 0, 0x14400007, 0)
+    struct.pack_into('<3I', card, 0x380, 0x3c018015, 0x00310821, 0xac32ada0)
+    targets = {('TITLE', 'TitleSetupCardScreen'): setup, ('MAIN', 'TextSpriteInitialize'): sprites,
+               ('TITLE', 'AnimateMemCardScreen'): card, ('MAIN', 'EGSDisplayBuildLineF'): build}
+    assert [r[:2] for r in joint.title_card_storage(targets)] == [(0x8014b088, 4), (0x8014ada0, 4)]
+    for code, offset in ((setup, 0xa8), (sprites, 0x38), (card, 0x128), (build, 0x14), (card, 0x388)):
+        code[offset] ^= 1
+        with pytest.raises(ValueError, match='storage witness'):
+            list(joint.title_card_storage(targets))
+        code[offset] ^= 1
+
+
 def test_title_slot_arrays_need_exact_backward_clear_and_preincrement_loop():
     menu = bytearray(0x68)
     slots = bytearray(0xa8)
