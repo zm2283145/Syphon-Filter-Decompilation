@@ -1334,6 +1334,13 @@ English keeps the US form of `TextGetGlyphIndex` and
 matched after its stereo, flag and level reads were taken from the
 block's own copy of the bits.
 
+Round77 adds `EGSDisplayDraw` (1,188 bytes, all five PAL releases). PAL
+no longer adjusts the camera region for interlace. It draws into a copy
+of the region whose y is offset by 256 when `GsGetActiveBuff` is set.
+It clears 256 lines at y 0 or 256, and folds box regions at 256. The
+overlay entry it calls is bound as the global `SfOvlEntry_8013E578`,
+as in the US build. No overlay credit follows.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original

@@ -2479,14 +2479,23 @@ int32_t EGSDisplayDraw(void)
     extern void SetDrawArea(SfEddArea *area, SfEddRect *rect);
     extern void AddPrim(void *ot, void *prim);
     extern void GsSortBoxFill(SfEddBox *box, SfEddOt *ot, uint16_t pri);
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+    extern int32_t GsGetActiveBuff(void);
+#endif
 #define SF_EDD_OTBL ((SfEddOt *)(void *)gOtbl)
     uint16_t res[2];
     SfEddDispEnv env;
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+    SfEddRect rect;
+    int32_t y;
+#endif
+#if !(defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S))
+    uint8_t lace;
+#endif
     SfClearRect clear;
     SfEddBox box;
     SfEddOt *gamma;
     uint8_t cleared;
-    uint8_t lace;
     int32_t pri;
     int32_t i;
     int32_t ret;
@@ -2517,7 +2526,9 @@ int32_t EGSDisplayDraw(void)
         }
     } else {
         GetDispEnv(&env);
+#if !(defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S))
         lace = env.y;
+#endif
         for (pri = 0; pri < 5; pri++) {
             for (i = 0; i < gCameraID; i++) {
                 camera = &SfData_8012D698[i];
@@ -2530,23 +2541,41 @@ int32_t EGSDisplayDraw(void)
                 if (r->w == 0 || r->h == 0) {
                     continue;
                 }
+#if !(defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S))
                 if (lace == 0 && r->y < 240) {
                     r->y += 240;
                 } else if (r->y >= 240) {
                     camera->region->y -= 240;
                 }
+#endif
                 if (!(camera->flags & 1)) {
                     continue;
                 }
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+                {
+                    /* PAL draws into a 256-line buffer selected by GsGetActiveBuff. */
+                    rect = *camera->region;
+                    y = rect.y;
+                    rect.y = GsGetActiveBuff() ? y + 256 : y;
+                    area = &SfData_80122400[idx];
+                    SetDrawArea(area, &rect);
+                }
+#else
                 area = &SfData_80122400[idx];
                 SetDrawArea(area, camera->region);
+#endif
                 AddPrim(ot->org + ((4 << ot->length) - 4), area);
                 if (!cleared) {
                     clear = *(SfClearRect *)camera->region;
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+                    clear.y = GsGetActiveBuff() != 0 ? 256 : 0;
+                    clear.h = 256;
+#else
                     if (clear.h != 240) {
                         clear.h = 240;
                         clear.y = clear.y >= 240 ? 240 : 0;
                     }
+#endif
                     if ((camera->flags & 0x10) && gInfraredColor == (int32_t)SfWord_80116540) {
                         ClearImage(&clear, (uint8_t)gInfraredColor, (uint8_t)((uint32_t)gInfraredColor >> 8), (uint8_t)((uint32_t)gInfraredColor >> 16));
                     } else {
@@ -2557,9 +2586,15 @@ int32_t EGSDisplayDraw(void)
                     box.attribute = 0;
                     box.x = camera->region->x - sf_multi_origin.x;
                     r2 = camera->region;
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+                    if (r2->y >= 256) {
+                        r2->y -= 256;
+                    }
+#else
                     if (r2->y >= 240) {
                         r2->y -= 240;
                     }
+#endif
                     box.y = camera->region->y - sf_multi_origin.y;
                     box.w = camera->region->w;
                     box.h = camera->region->h;
