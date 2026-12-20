@@ -883,6 +883,25 @@ tables identify the defaults used by `GameSysJoystickInit`. The retained
 window color setter and string length routine bracket
 `TextActivateAllWindows`. No table, allocation or overlay credit is included.
 
+Round56 verifies **11 Italian MAIN functions and 11,016 bytes**.
+The [proofs](../regional/proofs/SCES_019.13_MAIN/round56-000.json)
+cover 42 complete bodies in each of two uncached focused builds.
+
+The signed division analysis recognizes 26 complete compiler guards and
+preserves all 52 exceptional exits. The frame rate calculation uses an
+unsigned quotient. Both original functions contain the same five instructions
+at offset 120. The nonzero branch skips BREAK 7 and reads the quotient.
+The proof retains the default analyzer's exception record at offset 132 and
+counts that exit separately. No assumptions about runtime divisors are needed.
+
+The original particle update table selects the explosion and taser callbacks
+at indices 0 and 5. The taser and electrical spark reference the same
+16-byte vector after the particle source filename. The other checks cover
+line and box intersection, NPC damage, fog color, sprite centering, music
+volume and movie audio. The 12-byte reader between the fade routine and
+sound block lookup has a unique whole body in each executable. No table,
+constant or overlay credit is included.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
