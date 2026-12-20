@@ -1308,6 +1308,32 @@ def indexed_fields(targets):
         yield 0x8012d6a4 + i * 244, 4, ('MAIN', name, 0x20, 'SfData_8012D698')
 
 
+def sniper_window_storage(targets):
+    """Trace both output pointers in the directional LOS request."""
+    def check(name, off, *words):
+        check_storage_words(targets, 'MAIN', name, off, *words)
+
+    # sp+0x60 is the request. Its last pointer is set in the call delay slot.
+    caller = 'SniperCheckLOS'
+    check(caller, 0x320, 0x27a40060, 0x8c420000, 0x00031823, 0x84450010, 0x27a20040,
+          0xafa20060, 0x27a20050, 0xafa20070, 0x24021900, 0xafa20078, 0x3c028011,
+          0x2442665c, 0xafa2007c, 0x3c028012, 0x24429550, 0xafa30054, 0xafb10068,
+          0xafa0006c, 0xafa50058, 0xafa20080, 0x3c028012, 0x24429560, 0xafa20084,
+          0x3c028011, 0x24426660, 0xafa2008c, 0x3c028012, 0x244295c0, 0xafa00088,
+          0x0c00e9ff, 0xafa20090)
+    check('_LOSPointAlongDirection', 8, 0x00808021)
+    check('_LOSPointAlongDirection', 0x90, 0x02002021, 0x00621821, 0x27a20010, 0xafa30018,
+          0x0c00e8f2, 0xac820004)
+    query = '_LOSPoint2Point'
+    check(query, 8, 0x00808821)
+    check(query, 0x34c, 0x8e22002c, 0, 0x10400031, 0x00001021, 0x8e220030, 0, 0x1040002c)
+    check(query, 0x3b4, 0x3c028011, 0x8c426b84, 0x8e23002c, 0x0002102b, 0xa0620000)
+    check(query, 0x3e8, 0x8e220030, 0x8c640000, 0x8c650004, 0x8c660008, 0x8c67000c,
+          0xac440000, 0xac450004, 0xac460008, 0xac47000c, 0x8c640010, 0, 0xac440010)
+    yield 0x80116660, 1, ('MAIN', caller, 0x394, 'SfData_80116660')
+    yield 0x801195c0, 20, ('MAIN', caller, 0x394, 'SfSniperWindowInfo')
+
+
 def los_hit_storage(targets):
     def check(name, offset, *words):
         check_storage_words(targets, 'MAIN', name, offset, *words)
@@ -2360,7 +2386,8 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
                      collision_box_storage, collision_info_storage, sector_collision_storage,
                      fake_face_storage, collision_parameters,
                      reverse_matrix_storage, stream_request_storage, camera_request_storage,
-                     los_hit_storage, list_storage, target_storage, scrim_rectangles, interface_storage, hud_storage,
+                     los_hit_storage, sniper_window_storage, list_storage, target_storage,
+                     scrim_rectangles, interface_storage, hud_storage,
                      scope_storage, stall_name_storage, movie_request_storage, strip_storage,
                      controller_storage, pad_packet_storage,
                      draw_area_storage, save_header_storage, shadow_storage, hmd_ot_storage, fade_storage,

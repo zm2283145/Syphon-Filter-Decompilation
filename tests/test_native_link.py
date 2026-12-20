@@ -2920,6 +2920,41 @@ def test_use_object_requires_priority_three_on_both_arms(tmp_path):
         check()
 
 
+def test_sniper_window_outputs_follow_both_pointers_through_the_direction_query():
+    targets = {}
+
+    def emit(name, off, *words):
+        data = targets.setdefault(('MAIN', name), bytearray(0x430))
+        struct.pack_into(f'<{len(words)}I', data, off, *words)
+
+    caller = 'SniperCheckLOS'
+    emit(caller, 0x320, 0x27a40060, 0x8c420000, 0x00031823, 0x84450010, 0x27a20040,
+          0xafa20060, 0x27a20050, 0xafa20070, 0x24021900, 0xafa20078, 0x3c028011,
+          0x2442665c, 0xafa2007c, 0x3c028012, 0x24429550, 0xafa30054, 0xafb10068,
+          0xafa0006c, 0xafa50058, 0xafa20080, 0x3c028012, 0x24429560, 0xafa20084,
+          0x3c028011, 0x24426660, 0xafa2008c, 0x3c028012, 0x244295c0, 0xafa00088,
+          0x0c00e9ff, 0xafa20090)
+    emit('_LOSPointAlongDirection', 8, 0x00808021)
+    emit('_LOSPointAlongDirection', 0x90, 0x02002021, 0x00621821, 0x27a20010, 0xafa30018,
+          0x0c00e8f2, 0xac820004)
+    query = '_LOSPoint2Point'
+    emit(query, 8, 0x00808821)
+    emit(query, 0x34c, 0x8e22002c, 0, 0x10400031, 0x00001021, 0x8e220030, 0, 0x1040002c)
+    emit(query, 0x3b4, 0x3c028011, 0x8c426b84, 0x8e23002c, 0x0002102b, 0xa0620000)
+    emit(query, 0x3e8, 0x8e220030, 0x8c640000, 0x8c650004, 0x8c660008, 0x8c67000c,
+          0xac440000, 0xac450004, 0xac460008, 0xac47000c, 0x8c640010, 0, 0xac440010)
+    assert list(joint.sniper_window_storage(targets)) == [
+        (0x80116660, 1, ('MAIN', caller, 0x394, 'SfData_80116660')),
+        (0x801195c0, 20, ('MAIN', caller, 0x394, 'SfSniperWindowInfo'))]
+    for name, off in ((caller, 0x320), (caller, 0x380), (caller, 0x38c), (caller, 0x398),
+                      ('_LOSPointAlongDirection', 0x90), ('_LOSPointAlongDirection', 0xa0),
+                      (query, 0x364), (query, 0x3c4), (query, 0x3e8), (query, 0x414)):
+        targets['MAIN', name][off] ^= 4
+        with pytest.raises(ValueError, match='storage witness'):
+            list(joint.sniper_window_storage(targets))
+        targets['MAIN', name][off] ^= 4
+
+
 def test_explicit_camera_requests_need_a_non_null_slot_and_full_position_copy():
     targets = {}
 

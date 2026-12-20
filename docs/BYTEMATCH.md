@@ -944,6 +944,15 @@ its name, address, size and kind.
 These counts need the private PsyQ libraries, so CI does not reproduce
 them and no CI artifact carries them.
 
+The 1,805 tracked US MAIN functions in `config/ps1_matching.json` span
+691,992 bytes. Of these, 1,497 functions (479,556 bytes) link in
+`MAIN.elf`. Another 213 functions (124,052 bytes) link in full only
+in a specific bank or message context. 95 functions (88,384 bytes)
+still lack a full linked body. This check requires the function name,
+start address, full section size and SHA-256 to agree with the tracked
+row. A partial entry or call site cannot satisfy it. Repeated copies
+across images count once.
+
 MAIN data includes local switch tables. The counts exclude
 unowned storage, address-only imports, unresolved reference chains,
 multi-section providers, unbacked literals and 36 bytes of assembler fill on
@@ -1125,7 +1134,7 @@ minus-four displacement requires no word before the slot array.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit. The MAIN data count excludes 138,392
+give no initialized data credit. The MAIN data count excludes 138,413
 bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the
@@ -1384,8 +1393,8 @@ The menu animator uses two 25-entry switches. Each bound, indexed load,
 jump and local relocation must agree. The 204 linked bytes include the
 zero word aligning the second table. Four trailing bytes remain outside
 the provider. The same checks cover the two switches in `DOORObjDispatch`
-and the filename before the switch in `MainLoop`. Those two callers
-still need other providers to link.
+and the filename before the switch in `MainLoop`. The complete door
+handler links in `DOOR-post.elf`. The full `MainLoop` remains open.
 
 `InterfaceAnimate` walks seven four-byte callbacks at `0x80011B8C`.
 `InterfaceMetersUpdate` uses byte loads into a separate eight-byte
@@ -1793,6 +1802,14 @@ the assembly routines as C.
 eight-byte records. `GTELOSFinish` writes the last word of an 80-byte hit
 before testing whether the index is below 19, so the hit pool also needs
 twenty entries. `LOSSortHits` confirms the 80-byte stride.
+
+`SniperCheckLOS` builds a directional request at `sp+0x60`. Its two
+window outputs pass through `_LOSPointAlongDirection` to
+`_LOSPoint2Point`. The latter checks both pointers before writing
+a single flag byte at `0x80116660` and copying five words to
+`0x801195C0`. The fifth store is at offset 16. The four bytes before
+the next sprite array stay unclaimed. These fields let
+`MAIN-queue.elf` link `SniperCheckLOS` and `SniperUpdate`.
 
 `EGSDisplayLOSSectorPolys` increments two counters at offsets `0x108` and
 `0x10c` of the existing `EGSDisplaySectorOnScreen` assembly object. The
