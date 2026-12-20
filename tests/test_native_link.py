@@ -2246,6 +2246,35 @@ def test_subway_setter_must_bind_the_objective_callback_not_the_movie_callback(t
     assert joint.close({0: movie, 1: objective, 2: caller}, imports)[0] == [0, 1, 2]
 
 
+def test_checkpoint_storage_tracks_array_bounds_and_shared_reader_writer_offsets(monkeypatch):
+    # Collect the full instruction sequences, then change one bound,
+    # address, shift or stride at a time in the otherwise valid fixture.
+    buffers = {}
+
+    def capture(targets, bank, name, offset, *words):
+        raw = buffers.setdefault((bank, name), bytearray(0x520))
+        struct.pack_into(f'<{len(words)}I', raw, offset, *words)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(joint, 'check_storage_words', capture)
+        list(joint.continue_storage({}))
+    spans = list(joint.continue_storage(buffers))
+    assert [(addr, size) for addr, size, _ in spans] == [
+        (0x8012197a, 198), (0x80121a40, 80), (0x80121a90, 1040), (0x80121ea0, 240)]
+    assert spans[-1][0] + spans[-1][1] == 0x80121f90
+    for name, sites in (
+            ('SaveCreateContinue', (0xc, 0x14)),
+            ('iSaveCreateContinue', (0x6c, 0x98, 0x274, 0x288, 0x294, 0x2dc, 0x2f8, 0x364, 0x368,
+                                    0x374, 0x37c, 0x388, 0x3e0, 0x424, 0x42c, 0x448, 0x45c, 0x470, 0x478, 0x488)),
+            ('SaveRestoreContinue', (0x130, 0x150, 0x248, 0x250, 0x264, 0x278)),
+            ('WeaponGetSaveInfo', (8, 0x88, 0xf0, 0xf8, 0x108))):
+        for off in sites:
+            buffers['MAIN', name][off] ^= 1
+            with pytest.raises(ValueError, match='storage witness'):
+                list(joint.continue_storage(buffers))
+            buffers['MAIN', name][off] ^= 1
+
+
 def test_action_sequence_needs_a_complete_stride_through_the_negative_sentinel():
     first, second = unit('first', 0x1000, False), unit('second', 0x1030, False)
     first.row['size'], second.row['size'] = 48, 24
@@ -3633,7 +3662,7 @@ def test_door_dispatch_has_two_switches_and_a_nonrelocated_alignment_word(tmp_pa
 
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
 @pytest.mark.parametrize('name, result', [
-    ('DoorMoveUpdate', 4), ('DoorLiftMoveUpdate', [4, 5, 5, 5, 4, 4]), ('ELEVATORObjDispatch', [3, 3, 5, 4]),
+    ('iSaveCreateContinue', 5), ('DoorMoveUpdate', 4), ('DoorLiftMoveUpdate', [4, 5, 5, 5, 4, 4]), ('ELEVATORObjDispatch', [3, 3, 5, 4]),
     ('AUTOPICKUPObjDispatch', 4), ('CAMERAObjDispatch', 4), ('SWITCHObjDispatch', [3, 3, 3]),
     ('sub_8008DE28', [4, 3]), ('sub_80091D08', [4, 3]), ('sub_80090D88', [4, 4]),
     ('PickupObjectTake', 5), ('PickupResumeUseMessages', 5), ('PickupSuspendUseMessages', 5), ('KeyDroppedByNPC', 5),

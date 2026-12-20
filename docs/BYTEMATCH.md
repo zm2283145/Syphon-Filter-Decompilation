@@ -1148,7 +1148,7 @@ minus-four displacement requires no word before the slot array.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit. The MAIN data count excludes 138,413
+give no initialized data credit. The MAIN data count excludes 139,971
 bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the
@@ -1372,6 +1372,15 @@ priority checks include alternate entries via jump delay slots in
 three through `ObjectRefMultiSYSPOSTMSG0` must supply it in the call
 delay slot. Other player messages, recipient 666 and unresolved classes
 remain outside the proof.
+
+The same object image checks the checkpoint writer.
+`SaveCreateContinue` queues `iSaveCreateContinue` via the display
+interrupt. The writer sends message 41 with priority five and two
+pointers into each eight-byte object record. The creation and restore
+loops establish 100 generator halfwords, 640 alive bits, 130 object
+records and 30 eight-byte weapon records. The first generator
+halfword had its own witness. The remaining 1,558 bytes are
+zero-initialized storage. The restore path still has open dependencies.
 
 `DOOR-post.elf` links twelve door slots and five elevator slots. Their
 handlers call the INIT constructors and the two movement updates.

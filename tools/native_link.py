@@ -2120,6 +2120,57 @@ def controller_storage(targets):
         yield 0x80122478 + port * 60, 1, ('MAIN', name, 0x44, 'gControllerInfo')
 
 
+def continue_storage(targets):
+    """The save and restore loops share generator, alive-bit, object and weapon arrays."""
+    name = 'iSaveCreateContinue'
+
+    def check(off, *words):
+        check_storage_words(targets, 'MAIN', name, off, *words)
+
+    check_storage_words(targets, 'MAIN', 'SaveCreateContinue', 8,
+                        0x3c048009, 0x24842834, 0x24050002, 0x0c0322a7, 0x3c06e0c0)
+    # The two assertions limit object and generator counts to 640 and 100.
+    check(0x60, 0x3c028011, 0x8c426a5c, 0, 0x28420280, 0x14400006)
+    check(0x8c, 0x3c028011, 0x8c426a54, 0, 0x28420064, 0x14400006)
+    check(0x430, 0x3c058011, 0x8ca56a54, 0, 0x18a0000d, 0x00008821, 0x3c048012, 0x24841978,
+          0x3c038011, 0x8c636adc, 0, 0x94620000, 0x24630010, 0x26310001, 0xa4820000, 0x0225102a,
+          0x1440fff9, 0x24840002)
+    restore = 'SaveRestoreContinue'
+    check_storage_words(targets, 'MAIN', restore, 0x244, 0x3c038012, 0x24631978, 0x94620000, 0x24630002,
+                        0x26100001, 0xa4820000, 0x0205102a, 0x1440fffa, 0x24840010)
+    # The first halfword has its own direct witness. Preserve that provider.
+    yield 0x8012197a, 99 * 2, ('MAIN', name, 0x448, 'SfContinueData')
+
+    # s4 is the first object record. The 640 bits start 80 bytes before it.
+    check(0x270, 0x3c148012, 0x26941a90)
+    check(0x2dc, 0x2686ffb0)
+    check(0x2f8, 0x00051943, 0x30a5001f, 0x24040001, 0x00031880, 0x00661821, 0x8c620000,
+          0x00a42004, 0x00441025, 0x08024ae6, 0xac620000)
+    check_storage_words(targets, 'MAIN', restore, 0x12c, 0x3c058012, 0x24a51a40)
+    check_storage_words(targets, 'MAIN', restore, 0x150, 0x00041143, 0x3084001f, 0x24030001, 0x00021080)
+    yield 0x80121a40, 20 * 4, ('MAIN', restore, 0x130, 'SfContinueData')
+
+    # Message 41 receives the two data fields of a bounded eight-byte record.
+    check(0x280, 0x00151400, 0x00021403, 0x000220c0, 0x3c038011, 0x8c635ccc, 0x28420082,
+          0x02631821, 0x8c700034, 0x14400007, 0x00949021)
+    check(0x364, 0x24040029, 0x24050005, 0x3406fffe, 0x02203821, 0x26420004, 0xafa20010,
+          0x26420002, 0xafa20014, 0xafa00018, 0x0c0054d9, 0xafa0001c)
+    check(0x3cc, 0x3c028011, 0x8c426a5c, 0x26310001, 0x0222102a, 0x1440ffa8, 0x2673004c)
+    check(0x400, 0x3c028012, 0x24421a90, 0x00621821, 0x84620000, 0, 0x10440006, 0, 0xa4640000,
+          0x26310001, 0x2a220082, 0x1440fff8, 0x24630008)
+    yield 0x80121a90, 130 * 8, ('MAIN', name, 0x274, 'SfContinueData')
+
+    # The weapon loop takes 30 eight-byte records. The next saved word
+    # at +0xf0 is independently loaded by SaveRestoreContinue.
+    check(0x474, 0x3c108012, 0x26101ea0, 0x0c011e34, 0x02002021, 0x00008821, 0x261000f0)
+    check_storage_words(targets, 'MAIN', 'WeaponGetSaveInfo', 8, 0x00809021)
+    check_storage_words(targets, 'MAIN', 'WeaponGetSaveInfo', 0x88, 0x02402021)
+    check_storage_words(targets, 'MAIN', 'WeaponGetSaveInfo', 0xf0, 0xa4830006, 0xa4800006, 0x24840008,
+                        0x24a50024, 0x25080004, 0x26310001, 0x2a22001e, 0x1440ffe5)
+    check_storage_words(targets, 'MAIN', restore, 0x274, 0x3c038012, 0x24631f90, 0x8c620000)
+    yield 0x80121ea0, 30 * 8, ('MAIN', name, 0x478, 'SfContinueData')
+
+
 def save_header_storage(targets):
     name = 'SaveBuildMemoryCardBlock'
     check_storage_words(targets, 'MAIN', name, 0x14, 0x00003021, 0x3c038011, 0x2463baf4,
@@ -2390,7 +2441,7 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
                      scrim_rectangles, interface_storage, hud_storage,
                      scope_storage, stall_name_storage, movie_request_storage, strip_storage,
                      controller_storage, pad_packet_storage,
-                     draw_area_storage, save_header_storage, shadow_storage, hmd_ot_storage, fade_storage,
+                     draw_area_storage, save_header_storage, continue_storage, shadow_storage, hmd_ot_storage, fade_storage,
                      sequence_storage, animated_texture_storage, terrain_face_storage,
                      terrain_render_storage, render_light_storage,
                      exe_timer_storage, display_ot_storage, npc_slot_storage,
@@ -4849,6 +4900,9 @@ def door_switches(caller, elf, code, rel, guarded):
 
 
 OBJECT_SITES = {
+    ('MAIN', 'iSaveCreateContinue'): ((0x388, (
+        0x24050005, 0x3406fffe, 0x02203821, 0x26420004, 0xafa20010, 0x26420002,
+        0xafa20014, 0xafa00018, 0x0c000000, 0xafa0001c)),),
     ('MAIN', 'AUTOPICKUPObjDispatch'): ((0x444, QUEUE_SELF),),
     ('MAIN', 'CAMERAObjDispatch'): ((0x634, QUEUE_SELF),),
     ('MAIN', 'SWITCHObjDispatch'): ((0x180, queued_post(3)), (0x1e8, queued_post(3)),
@@ -6377,11 +6431,19 @@ def object_link(folder, units, imports, targets, gp, report, first, direct, *, d
         image = 'OBJECT-post'
         pool[first + 2] = enter_object_setup(folder, first + 2, enter, local, expected)
         root = first + 2
+        create, writer = names['MAIN', 'SaveCreateContinue'], names['MAIN', 'iSaveCreateContinue']
+        # The live bitmap and array tails are indexed relative to earlier
+        # fields. Keep each witnessed span in the writer's dependency set.
+        storage = {u.start: k for k, u in pool.items() if u.storage}
+        fields = {storage[addr] for addr in (0x80121978, 0x8012197a, 0x80121a40, 0x80121a90, 0x80121ea0, 0x80121f90)}
+        pool[writer] = replace(pool[writer], peers=pool[writer].peers | fields)
     slots = dispatch_inputs(folder, table, first + 3, pool, local, expected,
                             classes=(('PLAYERObjDispatch', pool[first].name, (0,)),) + classes, image=image + '.elf')
     trace = {}
     closed, _, _ = select_providers(pool, local, trace)
     needed, todo = set(), [root, *range(first + 3, first + 3 + len(slots))]
+    if not doors:
+        todo.append(create)
     while todo:
         k = todo.pop()
         if k not in needed:
@@ -6406,6 +6468,9 @@ def object_link(folder, units, imports, targets, gp, report, first, direct, *, d
                 'LevelDoRestart', 'SysStopMovie', 'SysSaveScreen')} <= needed):
             raise ValueError('Incomplete door exit dependencies')
     else:
+        if (not {writer, names['MAIN', 'EGSDisplayQueueInterrupt']} <= edges[create]
+                or not fields | {post, names['MAIN', 'WeaponGetSaveInfo']} <= edges[writer]):
+            raise ValueError('Incomplete checkpoint writer')
         if (not {post, models} <= edges[root] or post not in edges[models]
                 or multi not in callers or direct.get(multi) != 3 or users(multi) != forwards.keys()):
             raise ValueError('Incomplete object setup')
