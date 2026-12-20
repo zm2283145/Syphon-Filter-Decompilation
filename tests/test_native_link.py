@@ -1806,7 +1806,7 @@ def test_shared_literal_requires_the_complete_pool(tmp_path):
 
 
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
-def test_standalone_array_does_not_provide_tail_padding(tmp_path):
+def test_aligned_singleton_links_original_section_without_providing_fill(tmp_path):
     source = tmp_path / 'data.s'
     source.write_text('.globl a\n.data\na:\n.word 1, 2\n')
     subprocess.run(['mipsel-linux-gnu-as', '-EL', '-o', source.with_suffix('.o'), source], check=True)
@@ -1814,9 +1814,29 @@ def test_standalone_array_does_not_provide_tail_padding(tmp_path):
     array.row['size'] = 16
     array.path = source
     joint.assemble_data([array], tmp_path)
-    assert array.size == 8 and array.padding == 8
+    assert array.size == 8 and array.padding == 8 and array.section_size == 16
+    out = tmp_path / '0.o'
+    assert joint.inspect(array, out) == set()
+    assert out.read_bytes() == source.with_suffix('.o').read_bytes()
+    joint.check_map(' .data 0x2000 0x10 0.o', {0: array}, [0])
+    with pytest.raises(ValueError, match='extent'):
+        joint.check_map(' .data 0x2000 0x8 0.o', {0: array}, [0])
     units = {0: array, 1: unit('reader', 0x1000, tail=0x2008)}
     assert joint.close(units, {0: set(), 1: {('tail', 7, 0)}})[0] == [0]
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+@pytest.mark.parametrize('extra', ['.word 3', '.word external', '.globl other\nother:'])
+def test_unexpected_tail_or_ownership_in_aligned_singleton_fails(tmp_path, extra):
+    source = tmp_path / 'data.s'
+    source.write_text('.globl a\n.data\na:\n.word 1, 2\n')
+    subprocess.run(['mipsel-linux-gnu-as', '-EL', '-o', source.with_suffix('.o')],
+                   input=(source.read_text() + extra + '\n').encode(), check=True)
+    array = unit('a', 0x2000, False)
+    array.row['size'] = 16
+    array.path = source
+    with pytest.raises(ValueError, match='aligned singleton'):
+        joint.assemble_data([array], tmp_path)
 
 
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')

@@ -32,11 +32,26 @@ measures. Supplemental jobs can fail independently.
 The two disc revisions passed the same executable and overlay audit.
 Both published reports use the full primary inventory. The original
 389-function revision 1.1 regional build remains an independent check.
-The switched image covers all 1,021,384 code bytes and 153,612 of the
-153,656 matched data bytes. Four matched-only section tails are separate
-units, with 14 bytes each after the sine and arctangent tables and eight
-each after the two reverb tables. These 44 bytes are distinct from the
-four unclassified bytes in the TCACHE file outside the report inventory.
+The switched image covers all 1,021,384 tracked code bytes and all
+153,656 tracked data bytes on both discs. Both published views mark
+all 3,053 original objdiff units complete. Four compiler
+objects include 44 bytes of assembler alignment. Their full input sections
+now reach GNU ld unchanged. The four unclassified bytes in the TCACHE file
+remain outside the report inventory.
+
+The linker checks each array's unpadded length by assembling the compiler
+label in isolation. It accepts the longer section only when the original
+object has one exported label, no relocations, 16-byte section alignment
+and an identical prefix followed by zero fill. The map and ELF checks
+cover the full section, while imports can resolve only within the array.
+The four alignment lengths also appear in `link-scope.json`.
+
+| Compiler symbol | US start | Array bytes | Section bytes | Alignment bytes |
+| --- | --- | ---: | ---: | ---: |
+| `rsin_tbl` | `0x8010F5A8` | 2,050 | 2,064 | 14 |
+| `ratan_tbl` | `0x801143F8` | 2,050 | 2,064 | 14 |
+| `_spu_rev_startaddr` | `0x801155E8` | 40 | 48 | 8 |
+| `_spu_rev_param` | `0x801157B8` | 680 | 688 | 8 |
 
 `python link/us_evidence.py` checks the recorded target and range inventory.
 With the original inputs, `python link/us_evidence.py --joint local/build/ps1/joint`
@@ -1017,8 +1032,9 @@ not change it.
 The joint link reproduced the initialized bytes of all 19 module ELFs
 and 71 context-specific probes. The independent audit compared 122,026
 initialized sections across the 90 images to both US revisions. The
-ordinary images contain 808,540 distinct credited bytes. This table
-counts each ordinary provider once and excludes all probes.
+ordinary images contain 808,584 distinct initialized bytes. The table
+counts each provider once and excludes probes and 44 bytes of verified
+section alignment. Those 44 bytes are linked, but cannot supply imports.
 
 Compared with `495c73d3`, the link gained 52 MAIN code inputs and
 53 overlay code inputs, adding 58,060 code bytes. Verified data
@@ -1068,7 +1084,7 @@ Repeated copies across images count once. The audit also requires
 all 2,327 complete bodies in `PARK2-state.elf` itself and checks the
 separate count of supplemental functions.
 
-The switched ELF has 1,180,464 initialized bytes. The audit compares
+The switched ELF has 1,180,508 initialized bytes. The audit compares
 their address ranges against the following inventories in each
 physical bank. A different section split is allowed. Any overlapping,
 missing or extra range fails the check.
@@ -1077,13 +1093,13 @@ missing or extra range fails the check.
 |---|---:|---:|
 | Tracked game functions | 2,327 | 883,364 |
 | SDK code ranges | 620 | 138,020 |
-| MAIN data objects | 1,397 | 99,148 |
+| MAIN data objects | 1,397 | 99,192 |
 | Overlay data objects | 1,098 | 54,464 |
 | HOG directories | 3 | 5,468 |
 
 These are the contents of one verification image. They do not change
 ordinary credit or establish a bootable disc. The MAIN data inventory
-spans 99,192 bytes before excluding 14 bytes each after `rsin_tbl` and
+includes 14 bytes each after `rsin_tbl` and
 `ratan_tbl` and eight each after `_spu_rev_startaddr` and `_spu_rev_param`.
 The three directory ranges exclude their media payloads.
 
@@ -1097,10 +1113,10 @@ python3 tools/rebuild_us.py --disc /path/to/track.bin --with-overlays --write
 ```
 
 The packer generates the 2,048-byte PS-X EXE header using the linked
-SNMAIN entry. The remaining file consists of 922,340 linked bytes,
+SNMAIN entry. The remaining file consists of 922,384 linked bytes,
 573,580 media bytes from INTRFACE.HOG, SPFX.HOG and PCHAN.HOG, and
-302,224 zero bytes. The only zero spans are 12 bytes of presumed
-padding, 44 bytes of assembler alignment, the gap from `0x80116628`
+302,180 packer-supplied zero bytes. The packer fills only 12 bytes
+of presumed padding, the gap from `0x80116628`
 to `0x80160000`, and 640 bytes of final sector alignment. All file
 offsets must be covered exactly once. The HOG directories come from
 the link because the two TIM archives on disc carry different timestamps.
@@ -1134,11 +1150,10 @@ Append `--write` to save the verified files locally under
 `local/rebuilt-overlays/source/BIN` or
 `local/rebuilt-overlays/archive/BIN`, respectively.
 
-MAIN data includes local switch tables. The counts exclude
+MAIN data includes local switch tables. The ordinary provider counts exclude
 unowned storage, address-only imports, unresolved reference chains,
-multi-section providers, unbacked literals and 44 bytes of assembler fill on
-four arrays. A data reference into displaced storage must have a linked
-provider for that storage. A shared literal pool is linked only when every
+multi-section providers, unbacked literals and assembler fill. A data
+reference into displaced storage must have a linked provider for that storage. A shared literal pool is linked only when every
 native owner of its data is linked. Padded switch tables and the SQRT and
 rcossin table references are linked symbolically in the joint-only input.
 `tests/test_native_link.py` covers these rules.

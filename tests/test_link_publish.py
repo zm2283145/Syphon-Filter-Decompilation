@@ -16,7 +16,7 @@ def original(version):
     return json.loads((ROOT / folder / 'progress' / version / 'report.json').read_bytes())
 
 
-def test_both_us_views_include_identical_audited_code_and_exclude_alignment():
+def test_both_us_views_include_the_original_aligned_sections_without_splitting():
     raw = original(US)
     primary, _ = publish.publish_view(US, raw)
     alias, evidence = publish.publish_view(REV1, raw)
@@ -24,13 +24,13 @@ def test_both_us_views_include_identical_audited_code_and_exclude_alignment():
     assert original(US) == raw
     m = primary['measures']
     assert int(m['complete_code']) == int(m['matched_code']) == 1021384
-    assert int(m['complete_data']) == 153612
+    assert int(m['complete_data']) == 153656
     assert int(m['matched_data']) == int(m['total_data']) == 153656
-    assert m['complete_units'] == 3053 and m['total_units'] == 3057
-    tails = [u for u in primary['units'] if not u['metadata']['complete']]
-    assert sorted(int(u['measures']['matched_data']) for u in tails) == [8, 8, 14, 14]
+    assert m['complete_units'] == m['total_units'] == 3053
+    assert {u['name'] for u in primary['units']} == {u['name'] for u in raw['units']}
+    assert sorted(evidence['linked_alignment'].values()) == [8, 8, 14, 14]
     core = next(c['measures'] for c in primary['categories'] if c['id'] == 'core')
-    assert int(core['complete_data']) == 99192-44
+    assert int(core['complete_data']) == 99192
     assert int(core['complete_code']) == 817724
 
 
@@ -38,6 +38,15 @@ def test_no_partial_link_credit_for_changed_inventory():
     raw = original(US)
     raw['units'][0]['name'] += '_changed'
     with pytest.raises(ValueError, match='inventory'):
+        publish.publish_view(US, raw)
+
+
+def test_truncated_input_section_cannot_receive_link_credit(monkeypatch):
+    raw = original(US)
+    spans = publish.us.linked_spans(US)
+    spans['main_data/libgte_rsin_tbl'] = [(0, 2050)]
+    monkeypatch.setattr(publish.us, 'linked_spans', lambda version: spans)
+    with pytest.raises(ValueError, match='Incomplete US unit'):
         publish.publish_view(US, raw)
 
 

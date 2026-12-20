@@ -52,20 +52,9 @@ def us_units(version, units):
         m = u['measures']
         code, data = (int(m.get('total_' + k, 0)) for k in ('code', 'data'))
         ranges = spans[name]
-        if ranges == [(0, code + data)]:
-            yield finish(u, True)
-            continue
-        # The switchable image excludes alignment after four SDK arrays.
-        # Split the matched section into a linked prefix and matched-only tail.
-        if (code or len(ranges) != 1 or ranges[0][0] != 0 or
-                not 0 < ranges[0][1] < data or int(m['matched_data']) != data or
-                len(u['sections']) != 1 or int(u['sections'][0]['size']) != data):
-            raise ValueError('Unrecognized partial link for ' + name)
-        prefix = ranges[0][1]
-        meta = u['metadata']
-        for suffix, size in [('', prefix), ('__alignment', data - prefix)]:
-            yield data_unit(name + suffix, size, u['sections'][0]['name'],
-                            meta['source_path'], meta['progress_categories'], not suffix)
+        if ranges != [(0, code + data)]:
+            raise ValueError('Incomplete US unit: ' + name)
+        yield finish(u, True)
 
 
 def totals(m, units, add_data=False):
@@ -123,6 +112,7 @@ def publish_view(version, original):
         report['units'] = list(us_units(version, report['units']))
         summary['switched_elf_sha256'] = us.IMAGE_SHA256
         summary['identity_source'] = us.US
+        summary['linked_alignment'] = us.LINKED_ALIGNMENT.copy()
     else:
         from link import pal_evidence as pal
         names = pal.linked_units(version)

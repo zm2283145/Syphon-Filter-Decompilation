@@ -9,7 +9,32 @@ import audit_native_link as audit
 def executable(name='entry', raw=b'abcd', address=0x80015540):
     section = dict(name='.u2', size=len(raw), flags=6, type=1, address=address, data=raw)
     symbol = dict(name=name, section=1, value=address, binding=1)
-    return dict(type=2, sections=[dict(flags=0), section], symbols=[symbol])
+    return dict(type=2, sections=[dict(name='', flags=0), section], symbols=[symbol])
+
+
+def test_table_alignment_requires_full_compiler_section_and_symbol_owner(tmp_path, monkeypatch):
+    raw = b'abcdefgh' + bytes(8)
+    row = dict(name='table', size=16, address=0x80015540, target_sha256=hashlib.sha256(raw).hexdigest())
+    provider = dict(name='table', kind='data', object='2.o', size=8, address=row['address'])
+    elf = executable('table', raw)
+    obj = executable('table', raw, 0)
+    obj['type'] = 1
+    obj['sections'][1].update(name='.data', alignment=16)
+    monkeypatch.setattr(audit, 'read_elf', lambda path: obj)
+
+    def check():
+        audit.check_aligned_table(tmp_path, elf, [provider], row, 8)
+
+    check()
+    for field, key, value in [(obj['sections'][1], 'alignment', 4), (obj['sections'][1], 'size', 8),
+                              (obj['sections'][1], 'data', raw[:-1] + b'x'),
+                              (elf['sections'][1], 'data', raw[:8]), (elf['symbols'][0], 'section', 0),
+                              (provider, 'size', 16), (row, 'target_sha256', '0' * 64)]:
+        original = field[key]
+        field[key] = value
+        with pytest.raises(ValueError):
+            check()
+        field[key] = original
 
 
 def test_audit_accepts_only_a_complete_rooted_body():

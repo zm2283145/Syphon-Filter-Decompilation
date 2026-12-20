@@ -6,8 +6,9 @@
 [![US data linked](https://bytematch.dev/zm2283145/SyphonFilter-xport.svg?version=SCUS_942.40_MAIN&category=core&label=US%20data%20linked&measure=complete_data_percent)](https://bytematch.dev/zm2283145/SyphonFilter-xport/SCUS_942.40_MAIN?category=main_data)
 
 Both US revisions link all **1,021,384 tracked code bytes** and
-**153,612 of 153,656 tracked data bytes** across MAIN and the supported
-overlay scopes. Four alignment tails account for the 44-byte difference.
+all **153,656 tracked data bytes** across MAIN and the supported
+overlay scopes. This includes 44 bytes of verified input-section alignment.
+Four unclassified bytes in the TCACHE file remain outside the tracked inventory.
 See [published link coverage](docs/BYTEMATCH.md#published-link-coverage)
 for the two-disc checks, the five partial PAL links and the data ranges.
 
