@@ -64,3 +64,29 @@ def test_indexed_byte_load_uses_the_same_base_across_originals(fault):
     buffer[at] ^= 1
     with pytest.raises(ValueError):
         settings.verify_access(elf, name, sites, bodies)
+
+
+@pytest.mark.parametrize('us', [False, True])
+@pytest.mark.parametrize('fault', ['flag', 'shift', 'extension', 'pointer', 'neighbor', 'count', 'overlap'])
+def test_los_flags_require_two_byte_views_and_complete_neighbors(us, fault):
+    raw = bytearray(0x860)
+    base = 0x80011000
+    struct.pack_into('<I', raw, 0x18, base - 16)
+    struct.pack_into('<II', raw, 0x80c, 0x80128000, 0x10100 if us else 0x101)
+    labels = {settings.QUICK: base + int(us), settings.ANGLE: base + int(us) + 1,
+              settings.VRAM: base + (10 if us else 4), 'gSHCount': base + (12 if us else 8),
+              'D_80128040': 0x80128000}
+
+    def address():
+        views = [dict(name=n, size=1, address=hex(v)) for n, v in labels.items()]
+        return settings.flag_address(raw, labels, views, us)
+
+    assert address() == base
+    if fault == 'overlap':
+        labels['extra'] = base + 3
+    elif fault in ('flag', 'extension', 'pointer'):
+        raw[{'flag': 0x811, 'extension': 0x813, 'pointer': 0x80c}[fault]] ^= 1
+    else:
+        labels[{'shift': settings.ANGLE, 'neighbor': settings.VRAM, 'count': 'gSHCount'}[fault]] += 1
+    with pytest.raises(ValueError):
+        address()

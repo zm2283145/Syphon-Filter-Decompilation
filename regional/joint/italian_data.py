@@ -12,6 +12,7 @@ from native_link import Unit, assemble_data
 from port_regional import US_CONFIG, US_EXE
 from italian_weapons import weapon_labels, confirm_slots
 from pal_profiles import reviewed
+from pal_settings import LOS
 
 # US labels identify existing C definitions. Their numerical suffixes are
 # never address bindings in the regional link.
@@ -211,6 +212,25 @@ def compile_source(directory, path, compiler, us, version, standalone):
     return asm
 
 
+def flag_unit(folder, unit, us, version, image, address):
+    source = 'regional/joint/pal_los.c'
+    directory = folder / 'los-pal'
+    directory.mkdir(exist_ok=True)
+    asm = compile_source(directory, source, unit.row.get('compiler', us['compiler']), us, version, True)
+    after = extract(image, address, 4)
+    row = dict(unit.row, source_path=source, address=hex(address), target_sha256=sha(after))
+    regional = Unit('MAIN', row, asm, False, {})
+    assemble_data([regional], directory)
+    for path, section, expected in ((unit.path, '.data', bytes([0, 1, 1, 0])),
+                                     (asm.with_suffix('.o'), '.sdata', after), (regional.path, '.data', after)):
+        sections = read_elf(path)['sections']
+        content, = (s['data'] for s in sections if s['name'] == section)
+        if (content != expected or unit.padding or regional.padding
+                or any(s['name'] == '.rel' + section for s in sections)):
+            raise ValueError('Unexpected compiled line-of-sight initializer')
+    return regional
+
+
 def data_units(folder, version, image, bindings, providers, globals_, tables, profile, sprites):
     us = read_json(US_CONFIG)
     retail = US_EXE.read_bytes()
@@ -256,6 +276,9 @@ def data_units(folder, version, image, bindings, providers, globals_, tables, pr
             continue
         symbol, offset, size = objects[unit.name]
         address = bindings[symbol] + offset
+        if unit.name == LOS:
+            yield flag_unit(folder, unit, us, version, image, address)
+            continue
         if unit.name in sprites and sprites[unit.name][1]:
             references = sprites[unit.name][1]
             if unit.padding or size != unit.size or size != 4 * len(references) or unit.row['section'] != '.data':

@@ -1645,7 +1645,7 @@ and 57,932 code bytes**. That comprises 273 C functions (54,048 bytes),
 (2,952 bytes). The SDK inputs remain outside the repository. These
 runs leave the regional ledger and C credit unchanged.
 
-Add `--with-data` to either command to compile 108 initialized labels
+Add `--with-data` to either command to compile 112 initialized labels
 with the Italian build switch. The first seven labels cover the HMD
 bounds, two adjacent identity matrix labels, the game object pointer
 and both list state words. Named caller relocations, including nine
@@ -1687,8 +1687,15 @@ the music volume read, and the original initialization sequence for
 the three signed volumes and unsigned stereo flag. These four bytes
 share one C label.
 
+Three more paired links verify the two line-of-sight flag reads and
+the neighboring VRAM counter access. The flags occupy offsets 1 and 2
+of the US word and offsets 0 and 1 of [the PAL word](../regional/joint/pal_los.c).
+The verifier checks both complete compiled words, the preceding pointer
+and the positions of both following counters. The link contributes
+four initialized bytes for the flags.
+
 With just `--with-data`, the `joint-data/` build links 342 functions,
-51,252 code bytes and 1,600 initialized bytes. Using both options also
+51,252 code bytes and 1,604 initialized bytes. Using both options also
 verifies the 4,096-entry `rcossin_tbl` against the unrelocated LIBGTE
 CSTBL section, the two original executables and the compiled C table.
 Two calls from `EGSDisplayHAnimate` identify the rotation provider.
@@ -1701,9 +1708,12 @@ callers and complete FGO_02 relocation inventory are checked independently.
 
 The combined build also uses the complete LIBGTE `SquareRoot0` and
 `SquareRoot12` text sections. Their original relocation pairs refer
-to the 384-byte `SQRT` table. `GTEMath_VectorNormal` loads from the
-separate inverse square-root table 420 bytes beyond the start of
-`SQRT`. The verifier checks all seven C labels covering that table
+to the 384-byte `SQRT` table. `GTEMath_VectorNormal` and `LOSVectorNormal`
+load from the separate inverse square-root table 420 bytes beyond
+the start of `SQRT`. The linker assembles each source independently.
+Each named caller must reach the correct routine and each absolute
+jump must stay within its own 304-byte routine.
+The verifier checks all seven C labels covering that table
 against both originals and the complete MSC02 and MTX_006 data
 sections. It checks the neighboring InvSquareRoot and VectorNormalS
 code solely to establish the end of SquareRoot0.
@@ -1721,10 +1731,10 @@ the named C array `ratan_tbl` for the 1,025 signed halfwords. All
 Only the 2,050 bytes of array elements enter the joint ELF. The
 report records 14 excluded alignment bytes.
 
-The `joint-sdk-data/` build links **519 functions, 95,320 code bytes
-and 20,854 initialized bytes**. It contains 475 C functions (89,132
-bytes), twelve assembly functions (1,892 bytes), 32 SDK routines
-(4,296 bytes) and 122 data labels. These measurements belong to the
+The `joint-sdk-data/` build links **522 functions, 98,052 code bytes
+and 20,858 initialized bytes**. It contains 477 C functions (91,560
+bytes), thirteen assembly functions (2,196 bytes), 32 SDK routines
+(4,296 bytes) and 123 data labels. These measurements belong to the
 partial ELF only. Regional data credit remains zero.
 
 ### Startup-cleared storage
@@ -1766,8 +1776,8 @@ These occupy memory only and receive zero initialized-data credit.
 | --- | ---: | ---: | ---: |
 | None | 380 | 57,780 | 0 |
 | `--sdk-dir` | 450 | 73,312 | 0 |
-| `--with-data` | 563 | 91,096 | 2,952 |
-| `--sdk-dir` and `--with-data` | 820 | 180,068 | 22,366 |
+| `--with-data` | 563 | 91,096 | 2,956 |
+| `--sdk-dir` and `--with-data` | 823 | 182,800 | 22,370 |
 
 Combining `--with-storage` and `--with-data` links the complete 12-byte
 camera initializer. The compiler builds the published US label and
@@ -1807,8 +1817,8 @@ referenced constants and the particle filename. The fuse and snow
 routines share one vector, so their overlapping pools use three C
 labels in total. Only linked data providers own these bytes.
 
-The largest build includes 776 C functions, 12 assembly functions,
-32 SDK routines and 195 initialized data labels. The storage option
+The largest build includes 778 C functions, 13 assembly functions,
+32 SDK routines and 196 initialized data labels. The storage option
 leaves the regional matching ledger unchanged.
 
 ### Reusing the Italian link checks across PAL
@@ -1837,11 +1847,11 @@ a required provider after a failed comparison.
 
 | PAL build | Linked functions | Code bytes | Initialized bytes | Startup-cleared bytes |
 | --- | ---: | ---: | ---: | ---: |
-| English | 718 | 155,424 | 22,166 | 15,895 |
-| French | 714 | 154,168 | 22,158 | 15,883 |
-| German | 714 | 154,168 | 22,158 | 15,883 |
-| Italian | 820 | 180,068 | 22,366 | 38,752 |
-| Spanish | 714 | 154,168 | 22,158 | 15,883 |
+| English | 721 | 158,156 | 22,170 | 15,895 |
+| French | 717 | 156,900 | 22,162 | 15,883 |
+| German | 717 | 156,900 | 22,162 | 15,883 |
+| Italian | 823 | 182,800 | 22,370 | 38,752 |
+| Spanish | 717 | 156,900 | 22,162 | 15,883 |
 
 These partial ELF totals use all three options. Identical counts can
 cover different addresses and code fingerprints. Each version must

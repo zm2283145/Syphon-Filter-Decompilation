@@ -1,4 +1,4 @@
-"""Witness overlapping weapon views and the packed sound settings word."""
+"""Witness overlapping weapon views, sound settings and line-of-sight flags."""
 import struct
 
 from elf32 import read_elf
@@ -12,6 +12,10 @@ AVAILABLE = 'gWeaponsAvailable'
 INDEX = 'mCurWeaponAnimIdx'
 VOLUME = 'SfSoundMasterVolume'
 MUSIC = 'SfByte_80116022'
+LOS = 'D_80116060'
+QUICK = 'SfLosQuickLength'
+ANGLE = 'SfByte_80116062'
+VRAM = 'gVramHogCount'
 FIELDS = {'D_80115FBC': AVAILABLE, 'D_80115FC0': INDEX, 'D_80116020': VOLUME}
 
 # Every instruction below is the unrelocated compiler word. The base
@@ -23,6 +27,9 @@ SITES = {
     'WeaponReplace': (INDEX, ((0x1d0, 7, 0x8f830000), (0x1fc, 7, 0xaf830000))),
     'SysSoundGetMasterVolume': (VOLUME, ((0, 5, 0x3c010000), (8, 6, 0x80220000))),
     'SysSoundSetMasterVolume': (VOLUME, ((8, 5, 0x3c010000), (16, 6, 0xa0250000))),
+    'iLOSGeometry_IsIntersectPoint2CoplanarAnimFace': (QUICK, ((0x344, 7, 0x93840000),)),
+    'LOSGeometry_GetIntersectLine2AnimFacePlane': (ANGLE, ((0x350, 7, 0x93820000),)),
+    'SectorActivated': (VRAM, ((0x48, 7, 0x87820000),)),
     'sub_8006B90C': (MUSIC, ((0x348, 7, 0x93820000),)),
 }
 
@@ -89,6 +96,19 @@ def verify_access(elf, symbol, sites, originals):
                 raise ValueError('Wrong settings destination: ' + symbol)
 
 
+def flag_address(raw, labels, views, us):
+    start = labels[QUICK] - int(us)
+    spans = {r['name']: (labels[r['name']] - start, r['size']) for r in views
+             if labels[r['name']] < start + 4 and start < labels[r['name']] + r['size']}
+    if (start % 4 or spans != {QUICK: (int(us), 1), ANGLE: (1 + int(us), 1)}
+            or int.from_bytes(extract(raw, start - 4, 4), 'little') != labels['D_80128040']
+            or labels[VRAM] != start + (10 if us else 4)
+            or labels['gSHCount'] != start + (12 if us else 8)
+            or extract(raw, start, 4) != bytes([0, 1, 1, 0] if us else [1, 1, 0, 0])):
+        raise ValueError('Unexpected line-of-sight flags or neighbors')
+    return start
+
+
 def settings_tables(folder, version, ledger, image, providers):
     us = read_json(US_CONFIG)
     us['global_symbols'] = read_json(ROOT / us['global_symbols_inventory'])['global_symbols']
@@ -96,7 +116,7 @@ def settings_tables(folder, version, ledger, image, providers):
     data = {r['name']: r for r in load_main_data(us, image=retail)['objects']}
     functions = {r['name']: r for r in us['functions']}
     regional = matching_config(version, ledger)
-    inputs = []
+    inputs, flags = [], []
     for config, raw in ((us, retail), (regional, image)):
         labels = verify_views(config['global_symbols'])
         labels.update({r['name']: int(r['address'], 16) for k in ('functions', 'external_functions')
@@ -108,6 +128,7 @@ def settings_tables(folder, version, ledger, image, providers):
                 or 'SysInitSound' in labels and pc != labels['SysInitSound'] + 0x2dc):
             raise ValueError('Wrong sound initialization site')
         inputs.append((config, raw, labels, gp))
+        flags.append(flag_address(raw, labels, config['global_symbols'], config is us))
     for name, (symbol, sites) in SITES.items():
         unit = providers[name]
         source = functions[name]
@@ -116,7 +137,11 @@ def settings_tables(folder, version, ledger, image, providers):
         originals = [(verify_body(folder, unit, cfg, source if cfg is us else unit.row, raw), labels[symbol], gp)
                      for cfg, raw, labels, gp in inputs]
         verify_access(read_elf(unit.path), symbol, sites, originals)
-    result = {}
+    source = data[LOS]
+    if (int(source['address'], 16) != flags[0] or source['section'] != '.sdata'
+            or source['size'] != 4 or source.get('symbols')):
+        raise ValueError('Different US line-of-sight flag label')
+    result = {LOS: (flags[1], 4)}
     for name, symbol in FIELDS.items():
         row = data[name]
         before, after = (labels[symbol] for _, _, labels, _ in inputs)

@@ -1,9 +1,11 @@
 """LIBGTE square roots, vector normalization and the modulus constant pool."""
 import struct
+import subprocess
 
-from regional_lib import read_json, sha
+from regional_lib import ROOT, read_json, sha
 from elf32 import read_elf
 from main_data import extract, load_main_data
+from matching import ASM_FLAGS, asm_source_path
 from native_link import Unit, pool_literals, symbolic_assembly
 from native_sdk import assemble_text, translate
 from port_regional import US_CONFIG, US_EXE
@@ -15,7 +17,9 @@ CALLS = {
     'SquareRoot0': ('EGSMathINT_VectorGetXZComponent', 48),
     'SquareRoot12': ('EGSMathFIX_VectorGetXZComponent', 60),
     'GTEMath_VectorNormal': ('NPCPathDeltaToAction', 52),
+    'LOSVectorNormal': ('LOSGeometry_GetIntersectLine2AnimFacePlane', 284),
 }
+NORMALS = ('GTEMath_VectorNormal', 'LOSVectorNormal')
 MODULUS = 'EGSMath_VectorModulus'
 POOL = 'D_8001392C'
 INVERSE = ('D_8010FF5C', 'D_8010FFB4', 'D_8010FFC4', 'D_8010FFE0',
@@ -213,7 +217,7 @@ def math_units(folder, image, bindings, providers, spans, sdk_dir):
                 elif left != right:
                     raise ValueError('Different VectorNormalS tail')
                 extent += other['size']
-        elif name == 'GTEMath_VectorNormal':
+        elif name in NORMALS:
             if indexed_address(before, 228, True) != us_base + 420 or indexed_address(after, 228, True) != base + 420:
                 raise ValueError('Different GTEMath_VectorNormal operand')
             for raw, at in [(before, int(source['address'], 16)), (after, address)]:
@@ -228,6 +232,12 @@ def math_units(folder, image, bindings, providers, spans, sdk_dir):
             directory = folder / 'normalize'
             directory.mkdir(exist_ok=True)
             symbolic_assembly([unit], directory)
+        elif name == 'LOSVectorNormal':
+            # This separate assembly source already uses %hi/%lo(SQRT+420).
+            # Its absolute jump remains local to its own text section.
+            unit.path = folder / (name + '.o')
+            subprocess.run(['mipsel-linux-gnu-as', *ASM_FLAGS, '-o', unit.path, asm_source_path(source)],
+                           cwd=ROOT, check=True)
         else:
             sdk_unit(folder, archives[source['module']], unit)
         units.append(unit)
@@ -239,8 +249,8 @@ def math_units(folder, image, bindings, providers, spans, sdk_dir):
 
 def literal_pool(units, folder, targets, image):
     names = {u.name: k for k, u in enumerate(units)}
-    normal = units[names['GTEMath_VectorNormal']]
-    normal.peers.update(names[key] for key in INVERSE)
+    for name in NORMALS:
+        units[names[name]].peers.update(names[key] for key in INVERSE)
     modulus = units[names[MODULUS]]
     modulus.table = modulus.row['rodata']
     targets['MAIN', MODULUS, 'table'] = extract(image, int(modulus.table['address'], 16), 16)
