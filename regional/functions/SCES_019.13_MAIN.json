@@ -23592,6 +23592,335 @@
     "manifest": "regional/proofs/SCES_019.13_MAIN/round52-000.json",
     "sha256": "56c16c8c6c16effc8011d8f699bae3f90bee1feea46936ea8fbf3cd0025dfb15"
    }
+  },
+  {
+   "name": "GameCameraUpdateCallback",
+   "address": "0x8001f684",
+   "us_address": "0x8001EE00",
+   "size": 952,
+   "target_sha256": "c8e5a7a4936f66f25c69b73e2ec7d86be8adbb38792bc20bbdd8f196e134c052",
+   "source_path": "src/main/gamecam.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=SfByte_8011921A,SfGameCameraAction,SfWord_801191EC,SfWord_80119394"
+   ],
+   "forced_match": [
+    "dummy_argument",
+    "volatile",
+    "shaping_local"
+   ],
+   "original_inline_asm": "scratchpad_stack_switch",
+   "original_inline_asm_ranges": [
+    [
+     "0x8001f6d8",
+     "0x8001f6e8"
+    ],
+    [
+     "0x8001f6f0",
+     "0x8001f6f8"
+    ]
+   ],
+   "rodata": {
+    "address": "0x800101f8",
+    "size": 48,
+    "target_sha256": "4513bad2795b8205f0a4433e63e60a90dcd36c83748f90d69e23db65595551fe"
+   },
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round53-000.json",
+    "sha256": "38e9949f8700a79137cc1bbccbf51a37b7401582f534ca6cb6191efb5d0cd20c"
+   }
+  },
+  {
+   "name": "GameCameraApplyView",
+   "address": "0x80020390",
+   "us_address": "0x8001FB0C",
+   "size": 440,
+   "target_sha256": "fa51e8278185f4fc2ac5f7aba1cb376fd32e2f33dc8c8b621bdfaf2ed20d0c04",
+   "source_path": "src/main/gamecam.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round53-000.json",
+    "sha256": "aecfa529f60409ebc50ee13d8891fbfcfeb0772a0390ab1bf5efa7903273446a"
+   }
+  },
+  {
+   "name": "GameCameraInit",
+   "address": "0x80020548",
+   "us_address": "0x8001FCC4",
+   "size": 1084,
+   "target_sha256": "3cf5219cd0ed78ddd7d002e76a018ebdc48bb61841e143d1d55db99e60d23cf3",
+   "source_path": "src/main/gamecam.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--expand-div"
+   ],
+   "rodata": {
+    "address": "0x80010228",
+    "size": 32,
+    "target_sha256": "f6ccaa007c649f0b1bf14e76191ea2410595589ed425fa0a25258a66085d0bfa"
+   },
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round53-000.json",
+    "sha256": "3d3f89e12b88884f3ccd10ca10b6d47ddfce9d178ad0965e8537554af0e1dee3"
+   }
+  },
+  {
+   "name": "sub_800CACE0",
+   "address": "0x800cb3f0",
+   "us_address": "0x800CACE0",
+   "size": 16,
+   "target_sha256": "c774baf851fe94662cad4a5ef81982f9125e8b5f73123e0bc71e44b986ee9d18",
+   "source_path": "src/main/egsdisp.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gCameraArray"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round53-000.json",
+    "sha256": "444d7796590c667838cc47f8cc70125b25f89196dd1250bfdb549b21ede080d6"
+   }
+  },
+  {
+   "name": "EGSDisplayMalloc",
+   "address": "0x800cb710",
+   "us_address": "0x800CB000",
+   "size": 280,
+   "target_sha256": "9b17fd6dc1d13786e1247626d5651d46ebc169e57e73673f5cc50a4613b41e4c",
+   "source_path": "src/main/egsdisp.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round53-000.json",
+    "sha256": "69bae7ca06b64db39b1b52abb533e0a423d09862bfb341765af60e7070e71487"
+   }
+  },
+  {
+   "name": "EGSDisplaySetCollideXZ",
+   "address": "0x800cdf2c",
+   "us_address": "0x800CD808",
+   "size": 16,
+   "target_sha256": "1fb9bb2168491b1fbe285e25c913f9a2cdea14eaf936d76abf996fcc142607be",
+   "source_path": "src/main/egsdisp.c",
+   "compiler": "gcc-2.7.2-cdk",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round53-000.json",
+    "sha256": "a45dcf00b8e7982f3d59acbe2ee82ec6daf175e6ac59d902b5a96f3d359cb31e"
+   }
+  },
+  {
+   "name": "EGSDisplaySetCollideY",
+   "address": "0x800cdf3c",
+   "us_address": "0x800CD818",
+   "size": 12,
+   "target_sha256": "c98738ac3fc27f2ab13c7e3cfa9c2f2a16d9c5b08387ec072ee0ef4f59c85482",
+   "source_path": "src/main/egsdisp.c",
+   "compiler": "gcc-2.7.2-cdk",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round53-000.json",
+    "sha256": "0b39ad818916c584c3b727e749792cdcf241d335afdcd864425322896b5dc368"
+   }
+  },
+  {
+   "name": "EGSFileOpenFog",
+   "address": "0x800df79c",
+   "us_address": "0x800DEC7C",
+   "size": 176,
+   "target_sha256": "e741fc710538212fc8c25d17992c05dfbd1c92421d000311dcc4ae639eabd911",
+   "source_path": "src/main/egsfile.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-la"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round53-000.json",
+    "sha256": "660e53cf5d11f1acf71738d7f30d5c305f703fac5f5c6c7551966c9c5ae13b03"
+   }
+  },
+  {
+   "name": "EGSFileAccess",
+   "address": "0x800df96c",
+   "us_address": "0x800DEE4C",
+   "size": 168,
+   "target_sha256": "24b1e7969174105287728155c56a0aff71e0dd559f3e4468b328196ba8dd2a5b",
+   "source_path": "src/main/egsfile.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round53-000.json",
+    "sha256": "3435996dfd2c49be4f8d9477c1be7d79e1216598e999cabd23458bda09f59b8c"
+   }
+  },
+  {
+   "name": "EGSDisplayRegisterFogScrim",
+   "address": "0x800ce258",
+   "us_address": "0x800CDB34",
+   "size": 20,
+   "target_sha256": "547398f224335ea423056c2a1e69410adb503d02067a4c3aea989c1a23e05a48",
+   "source_path": "src/main/egsdisp.c",
+   "compiler": "gcc-2.7.2-cdk",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round53-000.json",
+    "sha256": "e924ec1c23cf4791b75bb5ef2cac05e3ed0bbfb715ca6beb9aaba5c65c547ba2"
+   }
+  },
+  {
+   "name": "EGSDisplaySetFrameRate",
+   "address": "0x800ce26c",
+   "us_address": "0x800CDB48",
+   "size": 12,
+   "target_sha256": "3173d22ea72361cfbdd496ea8d3f5dae56f191884a08991116271823f4827ce4",
+   "source_path": "src/main/egsdisp.c",
+   "compiler": "gcc-2.7.2-cdk",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round53-000.json",
+    "sha256": "977930e7203940d8e93ee0b0236eea5076bbeb2b27b2731d9f8ab26d0cde00aa"
+   }
+  },
+  {
+   "name": "EGSDisplaySetFrameInterval",
+   "address": "0x800ce278",
+   "us_address": "0x800CDB54",
+   "size": 12,
+   "target_sha256": "f85942c193f237785e2999953fe3289f66cd8b733ac6effb7053e177e411a089",
+   "source_path": "src/main/egsdisp.c",
+   "compiler": "gcc-2.7.2-cdk",
+   "assembler_flags": [
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round53-000.json",
+    "sha256": "fd8191f9225bf93cbdf0367498642cf85a1c8b2347ccfa79d62d9a70634ebe5f"
+   }
+  },
+  {
+   "name": "EGSDisplaySetupTransformFrameToScreen",
+   "address": "0x800c94c0",
+   "us_address": "0x800C8E28",
+   "size": 192,
+   "target_sha256": "624bda9e7c52a83a0a6cec415e300131c0cdcbc33256b60950e0211d3f3ddcd6",
+   "source_path": "src/main/egsdisp.c",
+   "compiler": "gcc-2.7.2-psx",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round53-000.json",
+    "sha256": "79affa3441dfdae64c20af7df43498b39b5ef6496051a816ded862f2f9e6bbdd"
+   }
+  },
+  {
+   "name": "InterfaceSetChasePointerTarget",
+   "address": "0x800405e0",
+   "us_address": "0x8003FC44",
+   "size": 144,
+   "target_sha256": "3257a32c6330ba4d906e913823e24052de954ec903f1a347fafc4ab99ed28179",
+   "source_path": "src/main/intrface.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round53-000.json",
+    "sha256": "de9267d4a6fb9ebc305387c567aa0ef2cebd4187c5cb57342dc2caa5b54ed0d5"
+   }
+  },
+  {
+   "name": "InterfaceChasePointerOff",
+   "address": "0x80040670",
+   "us_address": "0x8003FCD4",
+   "size": 80,
+   "target_sha256": "f9bb9ea7fae59f316d736dfbea3a1fb1b35faac5a5cd3da81a478f864a5de273",
+   "source_path": "src/main/intrface.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round53-000.json",
+    "sha256": "51fcb9555e9be058095234c3cadad4c814afc4f3057196bd1f4b231e1dfd6240"
+   }
+  },
+  {
+   "name": "EGSDeviceGraphicsClearScreen",
+   "address": "0x800d8180",
+   "us_address": "0x800D7930",
+   "size": 184,
+   "target_sha256": "20ca49f5d8ccb65bcf78b6bfde07b5580b581615939b5d712aa1d85c0551beab",
+   "source_path": "src/main/egsdev.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--expand-div"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round53-000.json",
+    "sha256": "4d186ddb877de9c2af16ccff7c6d560ffb35411a393b157b410793fb71fe65dd"
+   }
+  },
+  {
+   "name": "TextStringRect",
+   "address": "0x80086e94",
+   "us_address": "0x800864F8",
+   "size": 72,
+   "target_sha256": "6ec301012b9e5d5f57e1aff490e659cf5e825dffe51f1dbbc613b6d2ed899506",
+   "source_path": "src/main/text.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round53-000.json",
+    "sha256": "3f01a31ecde37778eac6c79ba13ee7974595240ddf83bfcaa8cc8c5748318754"
+   }
+  },
+  {
+   "name": "EGSDisplayResetOTs",
+   "address": "0x800ce2a4",
+   "us_address": "0x800CDB80",
+   "size": 72,
+   "target_sha256": "556487108019622c2e06059965fbcec9ed621ce856d2f2400a82c4eb77c712cd",
+   "source_path": "src/main/egsdisp.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round53-000.json",
+    "sha256": "f6d5d14dda06935d7651432c7899d1e7972c1ef2f6c8f7cd8d5cdf5d8f2a57f8"
+   }
   }
  ],
  "external_functions": [
@@ -25468,6 +25797,11 @@
    "name": "SsSetTickMode",
    "address": "0x800f8384",
    "identity_evidence": "PsyQ LIBSND.LIB SSTICK verified against both originals at every object relocation and independently bound neighboring text. External call role only."
+  },
+  {
+   "name": "PClseek",
+   "address": "0x800e48a0",
+   "identity_evidence": "Unique complete LIBSN.LIB LSEEK object in both originals. Contains a development BREAK. No external runtime behavior or SDK credit inferred."
   }
  ],
  "global_symbols": [
@@ -31307,10 +31641,129 @@
    "size": 1,
    "access_width": 1,
    "identity_evidence": "SetupSound supplies 2 sequences and 16 tracks per sequence. SsSetTableSize computes a stride of 176. The table ends at the independently retained gCallbackArray in each original. Minimum view only. No allocation or Data credit."
+  },
+  {
+   "name": "SfWord_80119394",
+   "address": "0x80119f6c",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Transition countdown initialized at control +512 and tested and decremented by GameCameraUpdateCallback, before the retained slot list. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "SfGcData_80115D88",
+   "address": "0x80116a58",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "GameCameraInit named operand at +196, corroborated by the original view geometry, callback entries or identical table groups. Address evidence only. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "SfGcData_80103B78",
+   "address": "0x801046d8",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "GameCameraInit named operand at +216, corroborated by the original view geometry, callback entries or identical table groups. Address evidence only. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "SfGcData_80103C80",
+   "address": "0x801047e0",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "GameCameraInit named operand at +228, corroborated by the original view geometry, callback entries or identical table groups. Address evidence only. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "SfGcData_80102F48",
+   "address": "0x80103aa8",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "GameCameraInit named operand at +472, corroborated by the original view geometry, callback entries or identical table groups. Address evidence only. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "SfGcData_801037D0",
+   "address": "0x80104330",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "GameCameraInit named operand at +488, corroborated by the original view geometry, callback entries or identical table groups. Address evidence only. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "SfGcData_80103ADC",
+   "address": "0x8010463c",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "GameCameraInit named operand at +504, corroborated by the original view geometry, callback entries or identical table groups. Address evidence only. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "SfGcData_80103B10",
+   "address": "0x80104670",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "GameCameraInit named operand at +520, corroborated by the original view geometry, callback entries or identical table groups. Address evidence only. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "SfGcData_80103B44",
+   "address": "0x801046a4",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "GameCameraInit named operand at +536, corroborated by the original view geometry, callback entries or identical table groups. Address evidence only. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "gSortInfo",
+   "address": "0x800d3770",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Allocation result stored in the zero word directly before SortDamage. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "sfPacketAreaReady",
+   "address": "0x801174fc",
+   "size": 1,
+   "access_width": 1,
+   "identity_evidence": "Packet readiness byte set before the retained movie byte, after the group word. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "gMaxPackets",
+   "address": "0x80117540",
+   "size": 2,
+   "access_width": 2,
+   "identity_evidence": "Halfword packet count between the text camera and terrain sector count. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "gFineCollideXZ",
+   "address": "0x80117080",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Second XZ argument stored immediately before the retained point source count. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "gCollideY",
+   "address": "0x8011707c",
+   "size": 2,
+   "access_width": 2,
+   "identity_evidence": "Y halfword between the XZ and fine XZ stores. Both entries are called from physical INIT/ENTER. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "fogHeader",
+   "address": "0x80136890",
+   "size": 400,
+   "access_width": 4,
+   "identity_evidence": "One hundred words copied before the blast origin. The published fog pointer is set to the destination and the sector is written at +8. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "gFogInfo",
+   "address": "0x80117650",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Fog pointer between the taser state and NPC ID, independently referenced by the original fog scrim routine. Minimum access only, no allocation or data credit."
+  },
+  {
+   "name": "SfHalf_80116484",
+   "address": "0x80117040",
+   "size": 2,
+   "access_width": 2,
+   "identity_evidence": "Frame interval immediately before dTicks, also read by the original display sorter. Minimum access only, no allocation or data credit."
   }
  ],
- "verified_functions": 1588,
- "verified_bytes": 542256,
+ "verified_functions": 1606,
+ "verified_bytes": 546188,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -32009,6 +32462,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round52-000.json",
      "sha256": "36a58c856f19a623f086dfc0b7d4ee65b41c4ecdb8dd39970a3152a79d2dc526"
+    }
+   ]
+  },
+  {
+   "round": "round53",
+   "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+   "functions": 18,
+   "regional_verification_bytes": 3932,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round53-000.json",
+     "sha256": "30e605854ee3aff05a0fcab0f67956fa902c27512ded90b7139b58aa548d1279"
     }
    ]
   }

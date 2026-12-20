@@ -822,6 +822,30 @@ and the switch account for all 82 instructions of `SsSetTickMode`. The
 eight trailing zero bytes remain outside the graph. No SDK, table, overlay
 or allocation credit is included.
 
+Round53 verifies **18 Italian MAIN routines and 3,932 bytes**. The
+[proofs](../regional/proofs/SCES_019.13_MAIN/round53-000.json) cover 57 full
+bodies in each of two fresh focused builds. The camera update retains its
+24 bytes of original scratchpad assembly. Across Italian MAIN the two
+declared routines now contain 48 bytes of original assembly.
+
+The physical INIT/ENTER call at offset 28 identifies `GameCameraInit`.
+Its mode table selects the retained true predicate, `GameCameraUpdateCallback`
+and `GameCameraApplyView`. The two division guards use sine and cosine
+lookups at indices 413 and 611. The original table gives 2,425 and 3,301
+in both builds, producing a field of view of 261 and bypassing both BREAK
+sites. Initialization clears the countdown at control offset 512 and the
+update decrements it immediately before the retained slot list.
+
+Other INIT/ENTER calls locate the fog loader, the XZ and Y collision
+setters and the display allocator. The loader copies 100 words before the
+retained blast origin. Original sorter accesses independently corroborate
+the packet flag, packet count and frame interval. The full 36-byte LSEEK
+library member identifies the development call in `EGSFileAccess`. No
+return behavior is assumed for its development BREAK.
+
+The differing display, graphics, state and text routines provide boundaries
+and call evidence only. No data, SDK or overlay credit is included.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
