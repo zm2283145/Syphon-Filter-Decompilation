@@ -194,6 +194,23 @@ def confirm_readers(version, image, us, retail, bindings, providers, sources, ob
             raise ValueError('Different startup descriptors after the matrix')
 
 
+def compile_source(directory, path, compiler, us, version, standalone):
+    stem = Path(path).stem
+    pp, asm = [directory / (stem + suffix) for suffix in ('.i', '.s')]
+    subprocess.run(['cpp', '-P', *defines(version), '-nostdinc', '-Itools/ps1_compat', '-Iinclude',
+                    path, '-o', pp], cwd=ROOT, check=True)
+    subprocess.run(['local/toolchain/' + compiler + '/cc1', *us['compiler_flags'], pp, '-o', asm],
+                   cwd=ROOT, check=True)
+    if standalone:
+        # The native splitter verifies the original alignment of single-label sections.
+        with asm.open('rb') as stream:
+            subprocess.run([sys.executable, 'tools/maspsx_adapter.py',
+                            '--aspsx-version=' + version['assembler_version'],
+                            '--run-assembler', '-o', asm.with_suffix('.o')],
+                           cwd=ROOT, stdin=stream, check=True)
+    return asm
+
+
 def data_units(folder, version, image, bindings, providers, globals_, tables, profile):
     us = read_json(US_CONFIG)
     retail = US_EXE.read_bytes()
@@ -224,19 +241,7 @@ def data_units(folder, version, image, bindings, providers, globals_, tables, pr
     for path in paths:
         group = [r for r in spec['objects'] if r['source_path'] == path]
         compiler, = {r.get('compiler', us['compiler']) for r in group}
-        stem = Path(path).stem
-        pp, asm = [directory / (stem + suffix) for suffix in ('.i', '.s')]
-        subprocess.run(['cpp', '-P', *defines(version), '-nostdinc', '-Itools/ps1_compat', '-Iinclude',
-                        path, '-o', pp], cwd=ROOT, check=True)
-        subprocess.run(['local/toolchain/' + compiler + '/cc1', *us['compiler_flags'], pp, '-o', asm],
-                       cwd=ROOT, check=True)
-        if len(group) == 1:
-            # The native splitter verifies the original alignment of single-label sections.
-            with asm.open('rb') as stream:
-                subprocess.run([sys.executable, 'tools/maspsx_adapter.py',
-                                '--aspsx-version=' + version['assembler_version'],
-                                '--run-assembler', '-o', asm.with_suffix('.o')],
-                               cwd=ROOT, stdin=stream, check=True)
+        asm = compile_source(directory, path, compiler, us, version, len(group) == 1)
         units.extend(Unit('MAIN', row, asm, False, {}) for row in group)
     # Split the complete set of compiler labels. Only the reviewed
     # blocks below are offered to closure, never their neighboring definitions.

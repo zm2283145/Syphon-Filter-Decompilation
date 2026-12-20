@@ -1744,18 +1744,32 @@ field. This covers the first parameter read through a saved register
 after the solver call, the fake face pool, collision box arrays and
 joystick binding rows 0, 1, 3 and 7. Gaps between rows remain unclaimed.
 The ten distinct ranges contain six previously observed words.
-The Italian link checks 811 NOBITS contributions totaling 34,096 bytes.
+The snap-to-wall camera routine also loads one word through `gCamera`
+after a GP-relative pointer load and its delay slot. The startup clear
+must cover the 3,400 bytes passed to `memset` by `CameraInit`. Only the
+four bytes of the observed word enter the storage set. The Italian
+link checks 812 NOBITS contributions totaling 34,100 bytes.
 These occupy memory only and receive zero initialized-data credit.
 
 | Additional options with `--with-storage` | Linked functions | Code bytes | Initialized bytes |
 | --- | ---: | ---: | ---: |
 | None | 380 | 57,780 | 0 |
 | `--sdk-dir` | 450 | 73,312 | 0 |
-| `--with-data` | 531 | 82,148 | 1,588 |
-| `--sdk-dir` and `--with-data` | 743 | 144,948 | 20,842 |
+| `--with-data` | 551 | 89,020 | 1,600 |
+| `--sdk-dir` and `--with-data` | 769 | 157,560 | 20,854 |
 
-The largest build includes 699 C functions, 12 assembly functions,
-32 SDK routines and 119 initialized data labels. The storage option
+Combining `--with-storage` and `--with-data` links the complete 12-byte
+camera initializer. The compiler builds the published US label and
+[the PAL pointer and view](../regional/joint/camera_view.c) separately.
+Both objects must have one pointer relocation, a zero origin and a
+384-pixel width. The US height is 240 and the five PAL heights are 256.
+The verifier checks the full label, the four excluded alignment bytes,
+the original call that passes the view next to the camera pointer,
+and the path through `CameraInit` to `EGSCameraCreate`. This adds no
+matched data credit or claim on unverified caller bodies.
+
+The largest build includes 725 C functions, 12 assembly functions,
+32 SDK routines and 120 initialized data labels. The storage option
 leaves the regional matching ledger unchanged.
 
 ### Reusing the Italian link checks across PAL
@@ -1782,11 +1796,11 @@ a required provider after a failed comparison.
 
 | PAL build | Linked functions | Code bytes | Initialized bytes | Startup-cleared bytes |
 | --- | ---: | ---: | ---: | ---: |
-| English | 676 | 138,764 | 20,706 | 11,239 |
-| French | 672 | 137,508 | 20,698 | 11,227 |
-| German | 672 | 137,508 | 20,698 | 11,227 |
-| Italian | 743 | 144,948 | 20,842 | 34,096 |
-| Spanish | 672 | 137,508 | 20,698 | 11,227 |
+| English | 693 | 146,436 | 20,718 | 11,243 |
+| French | 689 | 145,180 | 20,710 | 11,231 |
+| German | 689 | 145,180 | 20,710 | 11,231 |
+| Italian | 769 | 157,560 | 20,854 | 34,100 |
+| Spanish | 689 | 145,180 | 20,710 | 11,231 |
 
 These partial ELF totals use all three options. Identical counts can
 cover different addresses and code fingerprints. Each version must

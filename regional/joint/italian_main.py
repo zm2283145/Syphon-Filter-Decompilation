@@ -232,7 +232,14 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False, with_stora
         units.extend(data)
     if with_storage:
         from italian_storage import add_fields
-        bounds = add_fields(units, providers, folder, image, version, ledger, profile)
+        from pal_camera import camera_storage, camera_unit
+        target, camera_field = camera_storage(folder, version, ledger, bindings, providers, image)
+        if with_data:
+            camera = camera_unit(folder, version, image, bindings['gCamera'], target)
+            selected_data.add(camera.name)
+            expected_imports[camera.name] = {(name, 2, 0) for name in camera.bindings}
+            units.append(camera)
+        bounds = add_fields(units, providers, folder, image, version, ledger, profile, camera_field)
     targets, excluded, imports, trace = {}, {}, {}, {}
     pool_owners = set()
     if tables:

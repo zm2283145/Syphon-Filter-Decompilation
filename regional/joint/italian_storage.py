@@ -130,7 +130,7 @@ def witnessed(unit, counterpart, body, us_symbols, regional, us_gp, gp, us_range
                 yield (right + delta, size), (unit.bank, unit.name, off, symbol, delta)
 
 
-def add_fields(units, providers, folder, image, version, ledger, profile):
+def add_fields(units, providers, folder, image, version, ledger, profile, camera_field):
     us = read_json(US_CONFIG)
     retail = US_EXE.read_bytes()
     verify_clear(retail, us)
@@ -158,5 +158,9 @@ def add_fields(units, providers, folder, image, version, ledger, profile):
     from pal_storage import reviewed_fields
     for span, proof in reviewed_fields(folder, providers, us, globals_, retail, version, ledger, image, us_range, bounds):
         spans.setdefault(span, proof)
+    span, proof = camera_field
+    if any(a < span[0] + span[1] and span[0] < a + z for a, z in spans):
+        raise ValueError('Camera pointer overlaps another storage provider')
+    spans[span] = proof
     emit_storage(units, folder, 'MAIN', spans)
     return bounds
