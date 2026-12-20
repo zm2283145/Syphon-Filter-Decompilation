@@ -3356,6 +3356,78 @@ def test_level_post_requires_fixed_recipient_priority_and_no_late_entry(tmp_path
         check()
 
 
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_mission_entry_requires_all_direct_calls_and_an_uninterrupted_prefix(tmp_path):
+    entry = unit('iPark2Init', 0x80146ca8, save=0x80092308, add=0x80017ed8)
+    entry.bank = 'PARK2'
+    entry.row['size'] = 0x40
+    code = bytearray(entry.size)
+    for site in (0x18, 0x24):
+        struct.pack_into('<I', code, site, 0x0c000000)
+    struct.pack_into('<I', code, 0x38, 0x10400011)
+    relocs = ['.reloc iPark2Init+24,R_MIPS_26,save', '.reloc iPark2Init+36,R_MIPS_26,add']
+    imports = {}
+    targets = {('PARK2', entry.name): code}
+
+    def check(rows):
+        native_sdk.assemble_text(tmp_path, 0, entry, code, rows)
+        return joint.mission_entry(tmp_path, 1, entry, 4, imports, targets)
+
+    part = check(relocs)
+    assert part.start == entry.start and part.size == 0x38 and part.bank == 'PARK2'
+    assert imports[1] == {('save', 4, 0), ('add', 4, 0)}
+    assert targets['PARK2', part.name] == code[:0x38]
+    with pytest.raises(ValueError, match='call count'):
+        check(relocs[:-1])
+    for off, word in ((0, 0x10800001), (8, 0x00400008), (0x10, 0x0c000000),
+                      (0x18, 0x0c000001), (0x24, 0x08000000), (0x38, 0x10400010)):
+        before = code[off:off + 4]
+        struct.pack_into('<I', code, off, word)
+        with pytest.raises(ValueError):
+            check(relocs)
+        code[off:off + 4] = before
+    with pytest.raises(ValueError, match='initializer'):
+        joint.mission_entry(tmp_path, 1, entry, 3, imports, targets)
+
+
+def test_mission_table_checks_the_active_bank_and_original_word_relocation(tmp_path, monkeypatch):
+    table = unit('D_INIT_8014C128', 0x8014c128, False, D_801481F8=0x801481f8)
+    table.bank = 'INIT'
+    table.row['size'] = 84
+    refs = {28: [('D_801481F8', 2, 0, 0)]}
+    monkeypatch.setattr(joint, 'word_relocations', lambda t: (bytes(84), refs))
+    entry = unit('iBaseextInit', 0x801481f8)
+    entry.bank = 'BASEEXT'
+    words = bytearray(84)
+    struct.pack_into('<I', words, 28, entry.start)
+    reset = bytearray(0xec)
+    struct.pack_into('<11I', reset, 0x40, 0x3c038013, 0x84630c88, 0x3c058011, 0x8ca56a88,
+                     0x24020002, 0x3c018011, 0xa4226a20, 0x00031880, 0x3c018015, 0x00230821, 0x8c23c128)
+    struct.pack_into('<II', reset, 0xd0, 0x0060f809, 0x02002021)
+    levels = [dict(level=i, bank='BASEEXT' if i == 7 else 'SUBWAY') for i in range(21)]
+    targets = {('INIT', table.name): words, ('INIT', 'InitResetLevelDispatch'): reset}
+
+    def check():
+        return joint.mission_links(tmp_path, [table, entry], {}, {'BASEEXT': {1: entry}}, {}, targets,
+                                   0, 10, {}, {'INIT': {'uncredited_briefings': levels}}, 20)
+
+    reset[0x5c] ^= 1
+    with pytest.raises(ValueError, match='storage witness'):
+        check()
+    reset[0x5c] ^= 1
+    entry.row['address'] += 4
+    with pytest.raises(ValueError, match='Wrong mission'):
+        check()
+    entry.row['address'] -= 4
+    for value in [('D_801481F8', 2, 0, 4), ('D_801481F8', 4, 0, 0), ('D_801493CC', 2, 0, 0)]:
+        refs[28] = [value]
+        with pytest.raises(ValueError, match='Wrong mission'):
+            check()
+    levels[7]['level'] = 8
+    with pytest.raises(ValueError, match='mission table'):
+        check()
+
+
 def test_init_archive_requires_complete_offsets_names_and_tim_extents():
     raw = bytearray(struct.pack('<6I', 0x1234, 1, 20, 24, 32, 0) + b'HUD.TIM\0')
     raw += struct.pack('<II', 16, 9)

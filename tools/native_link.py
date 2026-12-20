@@ -5752,6 +5752,143 @@ def display_calls(folder, interface, candidates, imports, targets, gp, first, di
                 midpoint=hex(pool[split].bindings['SfSubdividePacketsB']), bytes_per_buffer=18224)
 
 
+# Name, exclusive end of the straight-line entry, next instruction, direct calls.
+# Two pairs of levels reuse the same initializer. CaveLevelSetup already closes.
+MISSION_ENTRIES = (
+    ('iSubwayInit', 0x110, 0x1440002c, 6),
+    ('iSubway2Init', 0x78, 0x14400003, 2),
+    ('iSubway3Init', 0xcc, 0x10600006, 5),
+    ('iParkInit', 0xa4, 0x14400013, 4),
+    ('iPark2Init', 0x38, 0x10400011, 2),
+    ('MuseumLevelInit', 0x64, 0x1440001a, 1),
+    ('Museum2LevelInit', 0xe4, 0x1440001d, 7),
+    ('iBaseextInit', 0xd8, 0x14400012, 3),
+    ('BaseextBunkerInit', 0xd0, 0x14400010, 5),
+    ('iChopperLevelInit', 0x214, 0x14400004, 3),
+    ('iBaseext2Init', 0x20, 0x240400b4, 1),  # stop before the unresolved countdown callback
+    ('iChurchInit', 0x94, 0x14400021, 1),
+    ('iChurchInit', 0x94, 0x14400021, 1),
+    ('iCatacombInit', 0x60, 0x1440000e, 1),
+    ('iWhouseInit', 0x8c, 0x14400021, 2),
+    ('iWhouse2Init', 0x70, 0x14400006, 2),
+    ('WhouseLevelAlert', 0x44, 0x1440001d, 2),
+    ('CaveLevelInit', 0x9c, 0x14400005, 2),
+    ('CaveLevelSetup', None, None, None),
+    ('iCaveInit', 0x70, 0x14400015, 1),
+    ('iSubwayInit', 0x110, 0x1440002c, 6),
+)
+
+
+def mission_entry(folder, key, source, level, imports, targets):
+    name, size, stop, count = MISSION_ENTRIES[level]
+    raw = targets[source.bank, source.name]
+    if source.name != name or not source.code or not size or len(raw) != source.size or size >= source.size:
+        raise ValueError('Unexpected level initializer: ' + name)
+    check_storage_words(targets, source.bank, name, size, stop)
+    elf = read_elf(source.path)
+    text, = (s['data'] for s in elf['sections'] if s['name'] == '.text')
+    rows, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
+    label = f'__sf_mission_entry_{level}'
+    part = Unit(source.bank, dict(name=label, address=source.start, size=size,
+                                  external_functions=source.row.get('external_functions', [])),
+                folder / f'{key}.o', True, source.bindings)
+    calls, relocs = set(), []
+    for off, info in struct.iter_unpack('<II', rows):
+        if off >= size:
+            continue
+        sym, kind = elf['symbols'][info >> 8], info & 255
+        if sym['section'] or sym['value'] or kind not in (4, 5, 6, 7):
+            raise ValueError('Unexpected mission entry reference: ' + name)
+        if kind == 4:
+            calls.add(off)
+        relocation = {4: 'R_MIPS_26', 5: 'R_MIPS_HI16', 6: 'R_MIPS_LO16', 7: 'R_MIPS_GPREL16'}[kind]
+        relocs.append(f".reloc {label}+{off},{relocation},{sym['name']}")
+    if len(calls) != count:
+        raise ValueError('Mission entry call count changed: ' + name)
+    for i, (word,) in enumerate(struct.iter_unpack('<I', text[:size])):
+        if i * 4 in calls:
+            if word != 0x0c000000 or i * 4 + 8 > size:
+                raise ValueError('Invalid mission call: ' + name)
+        elif word >> 26 in (1, 2, 3, 4, 5, 6, 7) or (word >> 26 == 0 and word & 63 in (8, 9)):
+            raise ValueError('Unexpected mission entry branch: ' + name)
+    assemble_text(folder, key, part, text[:size], relocs)
+    imports[key] = inspect(part, part.path)
+    if not isinstance(imports[key], set):
+        raise ValueError('Invalid mission entry: ' + name + ': ' + str(imports[key]))
+    targets[part.bank, label] = raw[:size]
+    return part
+
+
+def mission_links(folder, units, resident, candidates, imports, targets, gp, first, direct, report, start):
+    """Check the 21 original pointer relocations with the correct bank resident."""
+    table, = (u for u in units if u.bank == 'INIT' and u.name == 'D_INIT_8014C128')
+    data, refs = word_relocations(table)
+    original = targets['INIT', table.name]
+    levels = report['INIT']['uncredited_briefings']
+    if (table.start != 0x8014c128 or table.size != 84 or data != bytes(84) or len(original) != 84
+            or [r['level'] for r in levels] != list(range(21))):
+        raise ValueError('Unexpected mission table')
+    reset = 'InitResetLevelDispatch'
+    check_storage_words(targets, 'INIT', reset, 0x40, 0x3c038013, 0x84630c88, 0x3c058011,
+                        0x8ca56a88, 0x24020002, 0x3c018011, 0xa4226a20, 0x00031880,
+                        0x3c018015, 0x00230821, 0x8c23c128)
+    check_storage_words(targets, 'INIT', reset, 0xd0, 0x0060f809, 0x02002021)
+    result = []
+    for bank in sorted({row['bank'] for row in levels}):
+        image = bank + '-mission'
+        local, expected = imports.copy(), targets.copy()
+        pool = {**resident, **candidates[bank]}
+        slots, entries = {}, {}
+        for row in levels:
+            if row['bank'] != bank:
+                continue
+            n = row['level']
+            off = 4 * n
+            name, size, _, _ = MISSION_ENTRIES[n]
+            addr, = struct.unpack_from('<I', original, off)
+            symbol = f'D_{addr:08X}'
+            source, = (k for k in candidates[bank] if units[k].name == name)
+            if (refs[off] != [(symbol, 2, 0, 0)] or table.bindings.get(symbol) != addr
+                    or not units[source].code or units[source].start != addr):
+                raise ValueError('Wrong mission initializer: ' + name)
+            if source not in entries:
+                key = source
+                if size is not None:
+                    key = start + 21 + n
+                    pool[key] = mission_entry(folder, key, pool.pop(source), n, local, expected)
+                entries[source] = key
+            key = start + n
+            slots[key] = entries[source]
+            label = f'__sf_mission_word_{n}'
+            pool[key], local[key] = word_probe(folder, key, table, label, off, symbol)
+            expected['INIT', label] = original[off:off + 4]
+            result.append(dict(level=n, bank=bank, image=image + '.elf', initializer=name,
+                               size=pool[slots[key]].size, complete=size is None))
+        roots = list(slots)
+        if bank == 'SUBWAY':
+            # Only SUBWAY supplies the first word, so only this image can
+            # satisfy the original indexed HI16/LO16 against the table base.
+            key = start + 42
+            reset_key, = (k for k in candidates['INIT'] if units[k].name == reset)
+            pool[reset_key] = units[reset_key]
+            enter, = (u for u in units if u.bank == 'INIT' and u.name == 'ENTEROverlay')
+            enter_calls(folder, enter, [(0x768, reset, 0x02602021)], key, {reset: reset_key}, pool, local, expected)
+            roots.append(key)
+        linked, edges = queued_graph(folder, image, pool, local, expected, gp, first, direct, roots)
+        if any(edges[slot] != {entry} for slot, entry in slots.items()):
+            raise ValueError('Unresolved mission slot: ' + bank)
+        for source, entry in entries.items():
+            if source != entry and {k for k in linked if entry in edges[k]} != {k for k in slots if slots[k] == entry}:
+                raise ValueError('Unexpected mission prefix user: ' + bank)
+        if bank == 'SUBWAY':
+            deps = {pool[k].name for k in edges[slots[start]]}
+            if (start not in edges[reset_key] or edges[key] != {reset_key}
+                    or not {'EGSDisplayInitTextureAnimation', 'npcSetLevelAlert', 'InterfaceViralRadarInit',
+                            'SubwayFlashlightSetup', 'SaveObjectivesNTimersReinit'} <= deps):
+                raise ValueError('Incomplete Georgia Street initialization')
+    return sorted(result, key=lambda r: r['level'])
+
+
 def queue_links(folder, units, imports, targets, gp, report):
     """Keep call-path evidence separate from all ordinary provider and byte counts."""
     post, = (u for u in units if u.bank == 'MAIN' and u.name == 'sub_80015364')
@@ -5781,6 +5918,8 @@ def queue_links(folder, units, imports, targets, gp, report):
     index = level_dispatch(folder, resident, candidates, table, local, expected, gp, first, direct, report)
     report['INIT']['uncredited_hogs'] = hog_link(folder, units, imports, targets, gp, report, index)
     title_key = index + 1 + len(HOG_INPUTS)
+    report['INIT']['uncredited_missions'] = mission_links(folder, units, resident, candidates, local, expected, gp,
+                                                          first, direct, report, title_key + 1)
     interface = resident.copy()
     multi, = (k for k in imports if units[k].bank == 'MAIN' and units[k].name == 'ObjectRefMultiSYSPOSTMSG0')
     helper = units[multi]

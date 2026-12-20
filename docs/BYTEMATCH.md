@@ -926,8 +926,8 @@ are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
 The US joint link with `--prioritize` matched all 19 module ELFs and
-47 separate probes against the US 1.0 inputs. An independent
-comparison of the initialized sections in all 66 images also matched
+60 separate probes against the US 1.0 inputs. An independent
+comparison of the initialized sections in all 79 images also matched
 US 1.1. The table counts each provider once and excludes the probes.
 
 Compared with `495c73d3`, the link gained 52 MAIN code inputs and
@@ -1255,6 +1255,21 @@ Only the first table links inside INIT. For the second, each
 the selected mission's 28-byte records and their strings. Each pointer
 addresses the third word of its record. Level 0 and level 20 both use
 SUBWAY. The report lists all 21 checks under `uncredited_briefings`.
+
+The 21 words at `D_INIT_8014C128` select 19 distinct mission initializers.
+Each `<bank>-mission.elf` checks the matching pointer relocations against
+that bank's code. The `uncredited_missions` rows distinguish the complete
+`CaveLevelSetup` from the other 18 entry ranges. Those ranges end before
+the first branch or, for `iBaseext2Init`, before a timer callback.
+
+`SUBWAY-mission.elf` supplies the actual first word. It links the call
+and delay slot at `ENTEROverlay+0x768` to the complete 236-byte
+`InitResetLevelDispatch`. The level halfword at `0x80130C88` indexes
+the pointer table by four bytes, and the loaded pointer feeds a JALR.
+The first 272 bytes of `iSubwayInit` link six calls. These initialize
+two texture animations, set the NPC alert, initialize the viral radar,
+set up the flashlight and reset saved objectives and timers. Later
+branches and callbacks remain outside this check.
 
 `SUBWAY-init.elf` links Georgia Street's `LevelLoadData` and `SetupTerrain`
 with the real TCACHE, SUBWAY and INIT sections. `SysLoadOverlay` forms
