@@ -29,6 +29,10 @@ def size_limit(path):
     p = PurePosixPath(path)
     if len(p.parts) == 4 and p.parts[:2] == ('config', 'progress') and p.name in {'report.json', 'build.json', 'provenance.json'}:
         return 8 * 1024 * 1024
+    # User decision 2026-12-20: generated regional objdiff reports get the same allowance.
+    # Regional ledgers, inventories, proofs and other progress files keep 1 MiB.
+    if len(p.parts) == 4 and p.parts[:2] == ('regional', 'progress') and p.name == 'report.json':
+        return 8 * 1024 * 1024
     return 1024 * 1024
 
 

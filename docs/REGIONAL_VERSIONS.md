@@ -43,6 +43,13 @@ The formatter rejects duplicate keys rather than silently discarding evidence
 and enforces the unchanged source-only 1 MiB per-file limit. Pretty-printing
 for inspection is safe, but committing an expanded copy can exhaust that limit.
 
+Size limits (user decision, 2026-12-20): the generated objdiff report
+`regional/progress/<version>/report.json` may grow to 8 MiB, the same
+allowance as the generated US reports in `config/progress`. Every other
+regional file, including ledgers, inventories, proof manifests and the
+other progress files, keeps the 1 MiB limit; ledgers that would exceed it
+are written with one compact row per line.
+
 The regional consumer reviews the full backlog of certified published US C,
 not speculative upstream source. The catch-up campaign pins public main and
 continues bounded rounds across Japan and all five PAL releases while useful

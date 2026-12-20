@@ -196,10 +196,10 @@ def test_regional_proofs_reject_stale_or_wrong_target_manifests(tmp_path, monkey
 
 
 def test_large_regional_reports_keep_entire_payload_under_unchanged_source_cap():
-    report = dict(units=[dict(name=f'row_{i}', values=list(range(8))) for i in range(12000)])
-    raw = (json.dumps(report, indent=3) + '\n').encode()
     from check_repo import size_limit
     limit = size_limit('regional/progress/SLPS_022.16_MAIN/report.json')
+    report = dict(units=[dict(name=f'row_{i}', values=list(range(8))) for i in range(limit // 80)])
+    raw = (json.dumps(report, indent=3) + '\n').encode()
     assert len(raw) > limit
     encoded = report_regional.report_bytes(raw, 'SLPS_022.16_MAIN')
     assert len(encoded) <= limit and json.loads(encoded) == report
