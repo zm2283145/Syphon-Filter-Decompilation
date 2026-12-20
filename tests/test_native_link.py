@@ -1379,6 +1379,48 @@ def test_continue_draw_common_needs_the_header_and_both_command_words():
         raw[site] ^= 4
 
 
+def test_point_source_view_depends_on_frame_flag_and_actual_consumer():
+    caller = unit('InitPointSources', 0x800cc214, gCameraAnim=0x80128dc0)
+    storage = {}
+    for name, addr, size, witness in [
+            ('frame', 0x80128dcc, 4, ('MAIN', 'InitPointSources', 0x17c, 'gCameraAnim')),
+            ('flag', 0x80128dca, 1, ('MAIN', 'FinalizePointSources', 0x64, 'gCameraAnim+10')),
+            ('reset', 0x80128dd4, 2, ('MAIN', 'InitPointSources', 0x174, 'gCameraAnim')),
+            ('common', 0x80128de0, 20, dict(provider='LIBSND.LIB:VM_G', symbol='_svm_rattr'))]:
+        field = unit(name, addr, False)
+        field.storage = True
+        field.row.update(size=size, witness=witness)
+        storage[addr] = field
+    text = '.extern\tgCameraAnim, 32\nla\t$2,gCameraAnim\nsh\t$0,gCameraAnim+20\nsw\t$3,gCameraAnim+12\n'
+    owners = dict(flag=1, common=2, FinalizePointSources=3)
+    out = joint.camera_view_refs(caller, text, {}, storage, owners)
+    assert out.strip() == 'la\t$2,frame-12\nsh\t$0,reset\nsw\t$3,frame'
+    assert caller.peers == {1, 2, 3}
+    for addr in storage:
+        with pytest.raises(ValueError, match='member owner'):
+            joint.camera_view_refs(caller, text, {}, {a: v for a, v in storage.items() if a != addr}, owners)
+    for bad in (text + 'lb\t$2,gCameraAnim\n', text.replace('la\t', 'lw\t'), text.replace('+12', '+16')):
+        with pytest.raises(ValueError, match='pointer use'):
+            joint.camera_view_refs(caller, bad, {}, storage, owners)
+
+
+def test_camera_frame_displacement_only_forms_a_pointer():
+    for name, site, reg in [('InitPointSources', 0x150, 2),
+                            ('FriendlyPreparePlayerAndCameraFaceListsBeforeUse', 0x44, 4),
+                            ('FriendlyRevertPlayerAndCameraFaceListsAfterUse', 0x1c, 4)]:
+        code = bytearray(site + 28)
+        struct.pack_into('<2I', code, site, 0x3c000000 | reg << 16, 0x2400fff4 | reg << 21 | reg << 16)
+        assert joint.camera_pointer_pair(name, code, site + 4)
+        assert not joint.camera_pointer_pair(name, code, site)
+        code[site + 7] = 0x8c
+        assert not joint.camera_pointer_pair(name, code, site + 4)
+        if name in joint.FRIENDLY_VIEWS:
+            struct.pack_into('<4I', code, site + 12, 0x8c630008, 0x3c028000, 0x0043102b, 0x10400004)
+            assert joint.state_sentinel(name, code, site + 16)
+            code[site + 20] ^= 1
+            assert not joint.state_sentinel(name, code, site + 16)
+
+
 def test_camera_fields_use_only_the_existing_halfword_and_sdk_word():
     collision = unit('GameCamCollide', 0x800959ec, gCameraAnim=0x80128dc0)
     reset = unit('EGSDisplayReinitCameras', 0x800ccb40, gCameraAnim=0x80128dc0)

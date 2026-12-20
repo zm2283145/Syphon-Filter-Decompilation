@@ -926,20 +926,20 @@ are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
 The US joint link with `--prioritize` matched all 19 module ELFs and
-35 separate probes against the US 1.0 inputs. An independent
-comparison of the initialized sections in all 54 images also matched
+37 separate probes against the US 1.0 inputs. An independent
+comparison of the initialized sections in all 56 images also matched
 US 1.1. The table counts each provider once and excludes the probes.
 
-Compared with `495c73d3`, the link gained 47 MAIN code inputs and
-52 overlay code inputs, adding 51,568 code bytes. Verified data
+Compared with `495c73d3`, the link gained 49 MAIN code inputs and
+52 overlay code inputs, adding 52,272 code bytes. Verified data
 providers add 2,636 initialized bytes. Every earlier provider retained
 its name, address, size and kind.
 
 | Scope | Code inputs | Code bytes | Initialized data bytes |
 |---|---|---|---|
-| MAIN | 2,040 | 599,172 | 82,528 |
+| MAIN | 2,042 | 599,876 | 82,528 |
 | Overlays | 309 | 73,156 | 46,428 |
-| Total | 2,349 | 672,328 | 128,956 |
+| Total | 2,351 | 673,032 | 128,956 |
 
 These counts need the private PsyQ libraries, so CI does not reproduce
 them and no CI artifact carries them.
@@ -1074,7 +1074,7 @@ minus-four displacement requires no word before the slot array.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit. The MAIN data count excludes 138,227
+give no initialized data credit. The MAIN data count excludes 138,229
 bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the
@@ -1107,11 +1107,24 @@ already covers that word at offset 8. The joint assembler explicitly
 references this existing owner after checking the retail instructions
 and the original compiler operand. The matching display reset stores
 also use the halfword at `0x80128dd4`, which `InitPointSources` clears
-independently. These checks establish shared addresses only. They add
-no storage and cannot resolve a pointer to the base of `gCameraAnim`.
-The resulting camera dependency chain includes `GameCameraInit`,
+independently. The camera dependency chain includes `GameCameraInit`,
 `GameCameraUpdateCallback` and the 264-byte `D_80103B78` data block
 that refers to the callback.
+
+The second light slot adds evidence for the pointer itself.
+`InitPointSources` stores it at offset 52 of the light array and writes
+its frame member at `0x80128DCC`. The slot-one branch in
+`FinalizePointSources` reads that frame at offset 12, updates the byte
+at offset 10 and clears the model word at offset 40. The joint assembler
+forms the pointer from the frame with a signed displacement of -12.
+The code must link with the flag, frame, reset halfword, model owner and
+consumer. No symbol or storage is added at the view origin.
+
+The friendly collision wrappers place the same pointer at offset 8 in
+a temporary object after comparing the model address with `0x80000000`.
+`CollisionNegateYValues` reads offset 40 through that pointer. The restore
+wrapper links in MAIN. Preparing the face lists also needs the contextual
+collision path through `GobjCollideLoop`.
 
 `EGSDeviceProtectedCall` and `EGSDeviceProtectReturn` save and restore
 the protected callback state. The joint assembler pairs each load or

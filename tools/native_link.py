@@ -1398,6 +1398,24 @@ def image_slot_storage(targets):
         yield base + 64, 4, ('MAIN', enable, 0xb4, 'gImages')
 
 
+def camera_flag_storage(targets):
+    """Only source slot one uses anim rather than anim2 for its frame."""
+    init, finish = 'InitPointSources', 'FinalizePointSources'
+    check_storage_words(targets, 'MAIN', init, 0x140, 0x3c038013, 0x8c63d698, 0x24020002, 0xaf82085c,
+                        0x3c028013, 0x24428dc0, 0x3c018013, 0xac24fa60, 0x3c018013, 0xac22fa6c,
+                        0x3c018013, 0xac20fa8c, 0x3c018013, 0xa4208dd4, 0x3c018013, 0xac238dcc)
+    check_storage_words(targets, 'MAIN', finish, 4, 0x8f82085c, 0x00004021, 0x1840006b, 0xafbf0028,
+                        0x240a0001, 0x00004821, 0x3c028013, 0x2442fa38, 0x01222821, 0x8ca60028,
+                        0x8ca40008, 0x110a0005, 0)
+    check_storage_words(targets, 'MAIN', finish, 0x1a8, 0x8f82085c, 0x25080001, 0x0102102a,
+                        0x1440ff99, 0x2529002c)
+    # Index one loads the frame at +12, clears the model at +40 and
+    # reads and writes the flag byte at +10. Byte eleven is untouched.
+    check_storage_words(targets, 'MAIN', finish, 0x48, 0x8c82000c, 0x8c83000c, 0x24470014, 0x9082000a,
+                        0xac800028, 0x34420002, 0x08033140, 0xa082000a)
+    yield 0x80128dca, 1, ('MAIN', finish, 0x64, 'gCameraAnim+10')
+
+
 def render_light_storage(targets):
     """Corroborate the display light writes against the object and SDK readers."""
     def check(name, offset, *words):
@@ -2181,7 +2199,8 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
                      sequence_storage, animated_texture_storage, terrain_face_storage,
                      terrain_render_storage, render_light_storage,
                      exe_timer_storage, display_ot_storage, npc_slot_storage,
-                     camera_backup_storage, electrocution_storage, actor_face_storage, string_init_storage):
+                     camera_backup_storage, camera_flag_storage, electrocution_storage,
+                     actor_face_storage, string_init_storage):
         for addr, size, proof in evidence(targets):
             spans[addr, size] = proof
     sdk_bindings = {}
@@ -2724,6 +2743,62 @@ def image_field_refs(unit, source, storage):
     return source.replace(declaration, '')
 
 
+FRIENDLY_VIEWS = {
+    'FriendlyPreparePlayerAndCameraFaceListsBeforeUse': (0x44, 'FriendlyGobjNegateFaceListYs', 0x0c022cde, 0x00002821),
+    'FriendlyRevertPlayerAndCameraFaceListsAfterUse': (0x1c, 'FriendlyGobjUnNegateFaceListYs', 0x0c022ced, 0x24050001),
+}
+
+
+def camera_view_refs(unit, source, targets, storage, keys):
+    """Express the pointer relative to its frame. No byte at the view origin is read or owned."""
+    fields = (0x80128dcc, 0x80128dca, 0x80128dd4, 0x80128de0)
+    frame, flag, reset, common = (storage.get(a) for a in fields)
+    if (unit.bindings.get('gCameraAnim') != 0x80128dc0
+            or any(not u or not u.storage or u.bank != 'MAIN' or u.start != addr
+                   for addr, u in zip(fields, (frame, flag, reset, common)))
+            or frame.size != 4 or frame.row.get('witness') != ('MAIN', 'InitPointSources', 0x17c, 'gCameraAnim')
+            or flag.size != 1 or flag.row.get('witness') != ('MAIN', 'FinalizePointSources', 0x64, 'gCameraAnim+10')
+            or reset.size != 2 or common.size != 20 or not isinstance(proof := common.row.get('witness'), dict)
+            or proof.get('provider') != 'LIBSND.LIB:VM_G' or proof.get('symbol') != '_svm_rattr'):
+        raise ValueError('Missing camera member owner')
+    # A negative addend on LA forms the pointer. Only the consumer's
+    # verified fields may use it. Keep every required owner in closure.
+    if unit.name == 'InitPointSources':
+        decl = '.extern\tgCameraAnim, 32'
+        refs = {'la\t$2,gCameraAnim': 'la\t$2,' + frame.name + '-12',
+                'sh\t$0,gCameraAnim+20': 'sh\t$0,' + reset.name,
+                'sw\t$3,gCameraAnim+12': 'sw\t$3,' + frame.name}
+        needs = (flag.name, common.name, 'FinalizePointSources')
+    else:
+        at, wrapper, jal, arg = FRIENDLY_VIEWS[unit.name]
+        # The temporary object at sp+16 receives the pointer in its
+        # +8 field. The scratchpad routine reads only its model at +40.
+        check_storage_words(targets, 'MAIN', unit.name, at, 0x3c048013, 0x24848dc0, 0x3c038013, 0x8c638de8,
+                            0x3c028000, 0x0043102b, 0x10400004, 0, 0xafa40018, jal, 0x27a40010)
+        check_storage_words(targets, 'MAIN', wrapper, 8, 0x3c011f80, 0xac3d0000, 0x3c1d1f80,
+                            0x37bd03e0, 0x0c021ff9, arg)
+        check_storage_words(targets, 'MAIN', 'CollisionNegateYValues', 0, 0x8c820008, 0x30a500ff, 0x8c480028)
+        decl = '.extern\tgCameraAnim, 44'
+        refs = {'la\t$4,gCameraAnim': 'la\t$4,' + frame.name + '-12',
+                'lw\t$3,gCameraAnim+40': 'lw\t$3,' + common.name + '+8'}
+        needs = (wrapper, 'CollisionNegateYValues', 'InitPointSources')
+    if sorted(line.strip() for line in source.splitlines() if 'gCameraAnim' in line) != sorted([decl, *refs]):
+        raise ValueError('Unexpected camera pointer use')
+    unit.peers.update(keys[n] for n in needs)
+    for before, after in refs.items():
+        source = source.replace(before, after)
+    return source.replace(decl, '')
+
+
+def camera_pointer_pair(name, content, offset):
+    if name == 'InitPointSources':
+        return offset == 0x154 and struct.unpack_from('<2I', content, 0x150) == (0x3c020000, 0x2442fff4)
+    if name in FRIENDLY_VIEWS:
+        at = FRIENDLY_VIEWS[name][0]
+        return offset == at + 4 and struct.unpack_from('<2I', content, at) == (0x3c040000, 0x2484fff4)
+    return False
+
+
 def camera_field_refs(unit, source, targets, storage):
     """Use only the directly addressed camera fields, never the unowned view base."""
     # Retail clears and reads the model word in the middle of SDK COMMON.
@@ -2758,6 +2833,7 @@ def camera_field_refs(unit, source, targets, storage):
 
 def reassemble_memory(units, folder, config, targets):
     # Collect witnesses before this pass so a new alias cannot prove its own storage.
+    main_keys = {u.name: k for k, u in enumerate(units) if u.bank == 'MAIN'}
     storage = {u.start: u for u in units if u.bank == 'MAIN' and u.storage}
     owners = defaultdict(list)
     for u in units:
@@ -2770,6 +2846,8 @@ def reassemble_memory(units, folder, config, targets):
         source, refs = symbolic_memory(unit.path.with_suffix('.s').read_text(), owners[unit.bank])
         if unit.bank == 'MAIN' and unit.name == 'NPCInitTerrainGenerator':
             source = terrain_counter(source, unit.bindings)
+        elif unit.bank == 'MAIN' and (unit.name in FRIENDLY_VIEWS or unit.name == 'InitPointSources'):
+            source = camera_view_refs(unit, source, targets, storage, main_keys)
         elif unit.bank == 'MAIN' and unit.name in CAMERA_FIELD_SITES:
             source = camera_field_refs(unit, source, targets, storage)
         elif unit.bank == 'MAIN' and unit.name in ('InitImages', 'EGSDisplayInfraredOn'):
@@ -3134,6 +3212,10 @@ def state_sentinel(name, content, offset):
     def word(at):
         return struct.unpack_from('<I', content, at)[0]
 
+    if name in FRIENDLY_VIEWS:
+        # SLTU compares the model address with the KSEG0 floor.
+        return offset == FRIENDLY_VIEWS[name][0] + 16 and struct.unpack_from('<4I', content, offset - 4) == (
+            0x8c630008, 0x3c028000, 0x0043102b, 0x10400004)
     use = NUMERIC_USES.get(name, {}).get(offset)
     if use:
         producer, consumers = use
@@ -3303,6 +3385,12 @@ def inspect(unit, output):
                 if (unit.bank == 'MAIN' and unit.name == 'EGSDeviceControllerPoll'
                         and symbol['name'] == 'SfData_80122658' and kind == 6 and offset == 0xd8):
                     unit.widths[symbol['name'], 0] = 2 * 34
+                if (unit.bank == 'MAIN' and symbol['name'] == '__sf_bss_80128dcc'
+                        and kind == 6 and addend == -12 and camera_pointer_pair(unit.name, content, offset)):
+                    # LA derives a pointer from the owned frame. The signed
+                    # displacement remains in the assembler's relocation.
+                    addend = 0
+                    unit.widths[symbol['name'], 0] = 4
                 imports.add((symbol['name'], kind, addend))
                 if kind in (6, 7):
                     ref = symbol['name'], addend
