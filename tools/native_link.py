@@ -1110,6 +1110,25 @@ def collision_parameters(targets):
     yield 0x8011e980, 4, ('MAIN', name, 0x71c, 'SfCollisionSolveParams_8011E980')
 
 
+def image_slot_storage(targets):
+    """The backwards reset and forward infrared loops both touch five slots."""
+    reset = 'InitImages'
+    enable = 'EGSDisplayInfraredOn'
+    check_storage_words(targets, 'MAIN', reset, 0, 0x24020110, 0x3c018013, 0x00220821, 0xac20dfdc,
+                        0x2442ffbc, 0x0441fffb, 0, 0xaf8008d0)
+    check_storage_words(targets, 'MAIN', enable, 0x6c, 0x00002021)
+    check_storage_words(targets, 'MAIN', enable, 0x88, 0x00001821, 0xaf820ec0, 0x3c018013, 0x00230821,
+                        0xac30dfe4, 0x26101f40, 0x3c018013, 0x00230821, 0xac20dfdc, 0x3c018013,
+                        0x00230821, 0xac20e018, 0x24840001, 0x28820005, 0x1440fff3, 0x24630044, 0xaf8008d0)
+    # The view starts four bytes before the first access. No claim on
+    # that word, any unused fields or the dynamically allocated packets.
+    for i in range(5):
+        base = 0x8012dfd8 + 68 * i
+        yield base + 4, 4, ('MAIN', reset, 0xc, 'gImages')
+        yield base + 12, 4, ('MAIN', enable, 0x98, 'gImages')
+        yield base + 64, 4, ('MAIN', enable, 0xb4, 'gImages')
+
+
 def render_light_storage(targets):
     """Corroborate the display light writes against the object and SDK readers."""
     def check(name, offset, *words):
@@ -1810,7 +1829,8 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
     for addr, size, proof in overlay_storage(targets, bounds):
         bank_spans[proof[0]].setdefault((addr, size), proof)
     for evidence in (player_storage, streaming_storage, level_storage, npc_generator_storage, cas_slot_storage,
-                     sprite_storage, display_storage, request_storage, message_storage, contact_message_storage,
+                     sprite_storage, display_storage, image_slot_storage, request_storage,
+                     message_storage, contact_message_storage,
                      polygon_storage, file_animation_storage, indexed_fields, hip_motion_storage,
                      collision_box_storage, fake_face_storage, collision_parameters, stream_request_storage,
                      los_hit_storage, list_storage, target_storage, scrim_rectangles, interface_storage,
@@ -2265,6 +2285,34 @@ def terrain_counter(source, bindings):
 CAMERA_FIELD_SITES = {'GameCamCollide': 0x2ec, 'EGSDisplayInit': 0xdc, 'EGSDisplayReinitCameras': 0x68}
 
 
+def image_field_refs(unit, source, storage):
+    """Relocate only proven indexed word stores, leaving any base pointer unresolved."""
+    declaration = '.extern\tgImages, 340'
+    if unit.name == 'InitImages':
+        stores = [(4, '$0', '$2')]
+    elif unit.name == 'EGSDisplayInfraredOn':
+        stores = [(12, '$16', '$3'), (4, '$0', '$3'), (64, '$0', '$3')]
+    else:
+        raise ValueError('Unexpected image slot caller')
+    refs = {}
+    for offset, register, index in stores:
+        address = 0x8012dfd8 + offset
+        witness = ('InitImages', 0xc) if offset == 4 else ('EGSDisplayInfraredOn', 0x98 if offset == 12 else 0xb4)
+        for i in range(5):
+            owner = storage.get(address + 68 * i)
+            if (not owner or not owner.storage or owner.size != 4 or owner.start != address + 68 * i
+                    or owner.row.get('witness') != ('MAIN', *witness, 'gImages')):
+                raise ValueError('Missing image slot field')
+        before = f'sw\t{register},gImages+{offset}({index})'
+        refs[before] = f'sw\t{register},{storage[address].name}({index})'
+    lines = [line.strip() for line in source.splitlines() if 'gImages' in line]
+    if unit.bindings.get('gImages') != 0x8012dfd8 or sorted(lines) != sorted([declaration, *refs]):
+        raise ValueError('Unexpected image slot reference: ' + unit.name)
+    for before, after in refs.items():
+        source = source.replace(before, after)
+    return source.replace(declaration, '')
+
+
 def camera_field_refs(unit, source, targets, storage):
     """Use only the directly addressed camera fields, never the unowned view base."""
     # Retail clears and reads the model word in the middle of SDK COMMON.
@@ -2313,6 +2361,8 @@ def reassemble_memory(units, folder, config, targets):
             source = terrain_counter(source, unit.bindings)
         elif unit.bank == 'MAIN' and unit.name in CAMERA_FIELD_SITES:
             source = camera_field_refs(unit, source, targets, storage)
+        elif unit.bank == 'MAIN' and unit.name in ('InitImages', 'EGSDisplayInfraredOn'):
+            source = image_field_refs(unit, source, storage)
         elif not refs:
             continue
         unit.path = folder / f'{k}.o'

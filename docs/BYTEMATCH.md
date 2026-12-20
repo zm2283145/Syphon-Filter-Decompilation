@@ -930,16 +930,16 @@ The US joint link with `--prioritize` matched all 19 module ELFs and
 comparison of the initialized sections in all 53 images also matched
 US 1.1. The table counts each provider once and excludes the probes.
 
-Compared with `495c73d3`, the link gained 36 MAIN functions and
-four overlay functions, adding 34,548 code bytes. Verified data
+Compared with `495c73d3`, the link gained 39 MAIN functions and
+four overlay functions, adding 34,988 code bytes. Verified data
 providers add 2,296 initialized bytes. Every earlier provider retained
 its name, address, size and kind.
 
 | Scope | Functions | Code bytes | Initialized data bytes |
 |---|---|---|---|
-| MAIN | 2,029 | 591,432 | 82,316 |
+| MAIN | 2,032 | 591,872 | 82,316 |
 | Overlays | 261 | 63,876 | 46,300 |
-| Total | 2,290 | 655,308 | 128,616 |
+| Total | 2,293 | 655,748 | 128,616 |
 
 These counts need the private PsyQ libraries, so CI does not reproduce
 them and no CI artifact carries them.
@@ -1046,7 +1046,7 @@ minus-four displacement requires no word before the slot array.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit. The MAIN data count excludes 126,269
+give no initialized data credit. The MAIN data count excludes 126,329
 bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the
@@ -1307,6 +1307,14 @@ checks the packet header and both command words. These bytes count only
 as uninitialized storage. In `ContinueDraw`, both KSEG0 masks apply to
 24-bit packet links. The linker checks the traversal and its terminal
 value `0x00ffffff`. This closes `ContinueDraw`, `BreakDraw` and `IsIdleGPU`.
+
+The infrared setup and reset loops visit five 68-byte image slots in
+opposite directions. `InitImages` clears the word at offset 4.
+`EGSDisplayInfraredOn` writes the buffer pointer at offset 12, then
+clears offset 4 and the count at offset 64. The linker
+checks all 15 words before relocating the indexed stores. This closes
+both loops and `EGSDisplayReinitCameras`. The first word of each slot
+remains unclaimed, so these proofs cannot resolve the `gImages` base.
 
 The terrain sorter `sub_800D3100`, three assembly renderers,
 `iegsCheckScreenSplit` and `iSubdivideLoop` link together. The linker

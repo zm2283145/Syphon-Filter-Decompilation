@@ -992,6 +992,48 @@ def test_renderer_lights_claim_only_the_first_record_and_the_three_color_bytes()
         targets['MAIN', name][offset] ^= 1
 
 
+def test_image_loops_prove_only_three_indexed_words_in_each_of_five_slots():
+    reset = struct.pack('<8I', 0x24020110, 0x3c018013, 0x00220821, 0xac20dfdc, 0x2442ffbc, 0x0441fffb, 0, 0xaf8008d0)
+    tone = bytearray(0xcc)
+    struct.pack_into('<I', tone, 0x6c, 0x00002021)
+    struct.pack_into('<17I', tone, 0x88, 0x00001821, 0xaf820ec0, 0x3c018013, 0x00230821, 0xac30dfe4,
+                     0x26101f40, 0x3c018013, 0x00230821, 0xac20dfdc, 0x3c018013, 0x00230821, 0xac20e018,
+                     0x24840001, 0x28820005, 0x1440fff3, 0x24630044, 0xaf8008d0)
+    targets = {('MAIN', 'InitImages'): bytearray(reset), ('MAIN', 'EGSDisplayInfraredOn'): tone}
+    spans = list(joint.image_slot_storage(targets))
+    assert len(spans) == 15
+    assert {(a, n) for a, n, _ in spans} == {(0x8012dfd8 + i * 68 + d, 4)
+                                             for i in range(5) for d in (4, 12, 64)}
+    for name, site in [('InitImages', 0), ('InitImages', 0x10), ('EGSDisplayInfraredOn', 0x98),
+                       ('EGSDisplayInfraredOn', 0xb4), ('EGSDisplayInfraredOn', 0xbc),
+                       ('EGSDisplayInfraredOn', 0xc4)]:
+        targets['MAIN', name][site] ^= 1
+        with pytest.raises(ValueError, match=name):
+            list(joint.image_slot_storage(targets))
+        targets['MAIN', name][site] ^= 1
+
+    storage = {}
+    for addr, size, proof in spans:
+        owner = unit(f'__sf_bss_{addr:08x}', addr, False)
+        owner.storage = True
+        owner.row.update(size=size, witness=proof)
+        storage[addr] = owner
+    reset = unit('InitImages', 0x800d0000, gImages=0x8012dfd8)
+    enable = unit('EGSDisplayInfraredOn', 0x800cfc9c, gImages=0x8012dfd8)
+    decl = '.extern\tgImages, 340\n'
+    clear = decl + 'sw\t$0,gImages+4($2)'
+    setup = decl + 'sw\t$16,gImages+12($3)\nsw\t$0,gImages+4($3)\nsw\t$0,gImages+64($3)'
+    assert joint.image_field_refs(reset, clear, storage).strip() == 'sw\t$0,__sf_bss_8012dfdc($2)'
+    assert joint.image_field_refs(enable, setup, storage).splitlines()[1:] == [
+        'sw\t$16,__sf_bss_8012dfe4($3)', 'sw\t$0,__sf_bss_8012dfdc($3)', 'sw\t$0,__sf_bss_8012e018($3)']
+    for bad in (setup.replace('+12', '+8'), setup.replace('$3', '$4'), setup + '\nla\t$2,gImages'):
+        with pytest.raises(ValueError, match='image slot reference'):
+            joint.image_field_refs(enable, bad, storage)
+    del storage[0x8012e128]
+    with pytest.raises(ValueError, match='Missing image slot field'):
+        joint.image_field_refs(enable, setup, storage)
+
+
 def test_terrain_flags_reject_a_changed_mask_consumer():
     for name, offset, use in [('iegsCheckScreenSplit', 0x40, 0x64), ('iegsDisplay_800D40A4', 0x574, 0x578),
                               ('iegsDisplay_800D40A4', 0x1010, 0x101c), ('sub_800D3100', 0x38c, 0x390)]:
