@@ -1218,6 +1218,56 @@ PAL links keep linking only the reviewed assembly providers, so the
 whole C unit counts do not change. Fifteen US assembly routines have no
 unique masked window in the PAL releases and stay uncredited.
 
+Round74 credits PsyQ library routines in the five PAL releases. Each
+release has `regional/sdk/<VERSION>.json` in the format of
+`config/sdk_functions.json`. Every row is a published US SDK row (same
+library, module, symbol, size and section partition) at its PAL
+address. Locally, `report_regional.py --generate` links each row from
+the pinned Runtime Library 4.3 objects with `tools/sdk_functions.py`
+and compares it with the PAL executable. Calls and relocated operands
+must reach the regional ledger's bindings, the manifest's six SDK data
+operands and the verified addresses of uncredited library routines
+(`call_bindings`). CI has no SDK files. It checks the manifest against
+the US rows, the ledger and the inventory, then verifies the committed
+report. `build.json` counts these rows in matched code and also
+reports them as `main_sdk_functions` and `main_sdk_bytes`. They are
+never authored C. `match_regional.py` does not build them.
+
+All 551 US routines (125,732 bytes) link byte-for-byte in every PAL
+release. The PAL link order differs from the US in two places. LIBAPI
+`COUNTER` (five routines, 368 bytes) comes before `VSync`. Italian,
+English and Spanish also link two 32-byte LIBGPU modules that the US
+lacks (`GetClut` and `SetSprt`). These stay uncredited provisional code.
+The earlier `VSyncCallbacks` failure came from the search, not the
+library. That 8-byte routine also fits a window 0x170 bytes away. With
+one placement per module, LIBETC `INTR` links in full.
+
+Credit is narrower than the verified set:
+
+| PAL release | SDK routines credited | SDK bytes credited |
+| --- | ---: | ---: |
+| Italian, English, French, Spanish | 474 | 94,196 |
+| German | 461 | 88,212 |
+
+The other 77 routines (31,536 bytes) verify but stay uncredited.
+Twenty-three contain a PAL inventory entry, mostly direct-call targets
+inside the US row. Four overlap routines already credited as regional
+C. Fifty belong to the same partitioned sections as those routines
+(LIBETC `INTR`, `INTR_VB` and `VMODE`, LIBGPU `SYS`, LIBGS `GS_001`
+and LIBCD `CDREAD`). These sections are linked whole. In German the
+LIBCD `BIOS` section (13 routines, 5,984 bytes) also stays uncredited.
+Its US placeholder name `sub_800EDBA4` already names another German
+inventory entry. Each PAL inventory gains 187 entries at the starts of
+the 551 verified routines. The 364 existing entries there are tagged as
+well. 533 starts are library exports
+(`psyq_4.3_library_object_boundary`). The other 18 split a section at a
+published US inventory boundary
+(`psyq_section_partition_at_published_US_boundary`). The provisional
+function counts rise by 187. The joint PAL links are regenerated
+with unchanged providers and totals. Their `SquareRoot0` check now
+accepts an inventory boundary at `InvSquareRoot`; it still compares
+both following library routines.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
