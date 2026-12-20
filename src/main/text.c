@@ -1699,9 +1699,12 @@ int16_t *SfTextStringRectOf(uint8_t *s, int32_t all)
         return 0;
     }
     lineHeight = 8;
+    /* Italian, French, German and Spanish: fixed 8-pixel lines. */
+#if !(defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S))
     if (str->flags & 0x80) {
         lineHeight = 6;
     }
+#endif
     ch = str->chars;
     SfTextStringRectBox.x = ch->x;
     SfTextStringRectBox.y = ch->y;

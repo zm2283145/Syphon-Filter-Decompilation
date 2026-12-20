@@ -1292,6 +1292,26 @@ recorded binding. New bindings: the two plural-name words,
 `regional/proofs/<VERSION>/round74-000.json`. The US source digest
 was refreshed; the US reports and totals are unchanged.
 
+Round75 adds three more routines with the same checks (proofs in
+`round75-000.json`):
+
+* `EGSDisplaySetAlternateViewpoint` (576 bytes, all five PAL releases)
+  clears the coordinate flag again before each matrix copy.
+* `SysInitMenuSoundBank`: Italian, French, German and Spanish (476
+  bytes) copy a 21-byte in-game XA header name. English (468) uses the
+  unchanged US source.
+* `SfTextStringRectOf` (408 bytes; Italian, French, German, Spanish)
+  always uses 8-pixel lines. English already credits the US form.
+
+Gains: Italian, French, German and Spanish +3 routines / +1,460
+bytes; English +2 / +1,044. `SysInitMenuSoundBank` had no inventory
+entry in four releases, so each gains one provisional entry. The
+English joint link reports 4 more startup-cleared storage bytes; linked
+units and data are unchanged. Drafts that did not match after a few
+attempts (`PickupObjectTake`, `iTextGetWindowOffsets`,
+`SaveMemoryCardLoaded`) stay uncredited with their first remaining
+difference recorded locally.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original

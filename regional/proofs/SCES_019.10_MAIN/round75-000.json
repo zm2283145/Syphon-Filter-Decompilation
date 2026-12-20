@@ -1,0 +1,402 @@
+{
+ "schema_version": 1,
+ "version": "SCES_019.10_MAIN",
+ "executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
+ "published_us_pin": "ff726d99faae20005b65118a4ad90b258a9e29ab",
+ "common_evidence": {
+  "us_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+  "us_gp": "0x80115C68",
+  "regional_gp": "0x801168fc",
+  "source_pin_status": "local commit on codex/sf1-italian-082806a4; not yet published",
+  "method": "Compile the PAL-selected shared C twice without cache at the regional address and require identical .c/.i/.s/.o/.elf outputs, a linked body equal to the original, every compiler data block equal to its original bytes, and every named relocation resolved to the recorded regional binding. Entry identity uses direct calls from same-named callers in both the US and regional originals, or the startup call for main.",
+  "credit": "Regional C selected by the PAL version switches. The same source serves all five PAL releases; per-release totals must not be summed. No data, SDK, overlay or link credit."
+ },
+ "functions": [
+  {
+   "name": "SysInitMenuSoundBank",
+   "proof": {
+    "round": "round75",
+    "published_us_pin": "ff726d99faae20005b65118a4ad90b258a9e29ab",
+    "full_function_sha256": "569a507c5ae6e238f5ec7561444e7016eadbfe812eb7f23d3b81b2562359bab0",
+    "us_address": "0x8006B618",
+    "address": "0x8006bc74",
+    "size": 468,
+    "us_sha256": "733a2c728865cfdccf5af539de037bb93cc651c5702fb3a198af0c0d827395f6",
+    "regional_differs_from_us": true,
+    "source_change": "pal_selected_source",
+    "original_entry_evidence": {
+     "regional_direct_calls": [],
+     "us_direct_calls": [],
+     "paired_caller_names": [],
+     "credited_regional_callers": [],
+     "regional_pointer_slots": [],
+     "prior_inventory_entry": null,
+     "paired_neighbours": [
+      {
+       "side": "after",
+       "name": "SysSoundSetStereoFlag"
+      }
+     ],
+     "us_pointer_slots": [],
+     "paired_pointer_tables": [],
+     "size_paired_context": [],
+     "unique_bodies": {
+      "regional": 1,
+      "us": 1
+     }
+    },
+    "named_relocations": [
+     {
+      "symbol": "SfSoundFileName",
+      "kind": "HI16/LO16",
+      "offsets": [
+       8,
+       12
+      ],
+      "addend": 0,
+      "regional": "0x80012194"
+     },
+     {
+      "symbol": "SfSoundFileIngameXH",
+      "kind": "HI16/LO16",
+      "offsets": [
+       20,
+       24
+      ],
+      "addend": 0,
+      "regional": "0x800121a8"
+     },
+     {
+      "symbol": "SysLoadData",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       116
+      ],
+      "addend": 0,
+      "regional": "0x80015dcc"
+     },
+     {
+      "symbol": "SoundRegisterXA",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       128
+      ],
+      "addend": 0,
+      "regional": "0x800bf64c"
+     },
+     {
+      "symbol": "SfSoundFileBeepVH",
+      "kind": "HI16/LO16",
+      "offsets": [
+       136,
+       140
+      ],
+      "addend": 0,
+      "regional": "0x800121bc"
+     },
+     {
+      "symbol": "SfWord_801167F8",
+      "kind": "GPREL16",
+      "offsets": [
+       232
+      ],
+      "addend": 0,
+      "regional": "0x801173f8"
+     },
+     {
+      "symbol": "SysLoadData",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       236
+      ],
+      "addend": 0,
+      "regional": "0x80015dcc"
+     },
+     {
+      "symbol": "EGSMemGetHeap",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       244
+      ],
+      "addend": 0,
+      "regional": "0x800defd0"
+     },
+     {
+      "symbol": "SfSoundFileBeepVB",
+      "kind": "HI16/LO16",
+      "offsets": [
+       252,
+       256
+      ],
+      "addend": 0,
+      "regional": "0x800121d0"
+     },
+     {
+      "symbol": "SysLoadData",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       352
+      ],
+      "addend": 0,
+      "regional": "0x80015dcc"
+     },
+     {
+      "symbol": "SoundRegisterVABWhole",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       392
+      ],
+      "addend": 0,
+      "regional": "0x800bf2b4"
+     },
+     {
+      "symbol": "SfVabHandleMenu",
+      "kind": "HI16/LO16",
+      "offsets": [
+       400,
+       404
+      ],
+      "addend": 0,
+      "regional": "0x8011f49c"
+     },
+     {
+      "symbol": "SoundRegisterVABComplete",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       408
+      ],
+      "addend": 0,
+      "regional": "0x800bf5dc"
+     },
+     {
+      "symbol": "SetupAllLoaded",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       432
+      ],
+      "addend": 0,
+      "regional": "0x800bf850"
+     },
+     {
+      "symbol": "EGSMemSetHeap",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       440
+      ],
+      "addend": 0,
+      "regional": "0x800defc4"
+     }
+    ],
+    "regional_unlinked_text_sha256": "27a7abc15da692b9f55042add1e3c4f8410eb6961ce240b95e2e49b2926859e8",
+    "regional_object_sha256": "c2293d3254c0af8322fdcdf34b06940cdee4004c5ad39d99bb4d8a22cace8bbd",
+    "two_uncached_builds_identical": [
+     "function.c",
+     "function.i",
+     "function.s",
+     "function.o",
+     "function.elf"
+    ]
+   }
+  },
+  {
+   "name": "EGSDisplaySetAlternateViewpoint",
+   "proof": {
+    "round": "round75",
+    "published_us_pin": "ff726d99faae20005b65118a4ad90b258a9e29ab",
+    "full_function_sha256": "0517b3977c765371fac2b5e1627737231537e73300379a3a651f941425baa490",
+    "us_address": "0x800CD35C",
+    "address": "0x800cd984",
+    "size": 576,
+    "us_sha256": "6e7503d824d55bcc90254cea0be07764918c15856451ecb033b897531ad14d1a",
+    "regional_differs_from_us": true,
+    "source_change": "pal_selected_source",
+    "original_entry_evidence": {
+     "regional_direct_calls": [
+      {
+       "site": "0x800773cc",
+       "caller": "GTELOSLoop",
+       "offset": 280
+      },
+      {
+       "site": "0x8007a294",
+       "caller": "GobjCollideLoop",
+       "offset": 316
+      }
+     ],
+     "us_direct_calls": [
+      {
+       "site": "0x80076d70",
+       "caller": "GTELOSLoop",
+       "offset": 280
+      },
+      {
+       "site": "0x80079c38",
+       "caller": "GobjCollideLoop",
+       "offset": 316
+      }
+     ],
+     "paired_caller_names": [
+      "GTELOSLoop",
+      "GobjCollideLoop"
+     ],
+     "credited_regional_callers": [
+      "GTELOSLoop",
+      "GobjCollideLoop"
+     ],
+     "regional_pointer_slots": [],
+     "prior_inventory_entry": {
+      "address": "0x800CD984",
+      "name": "sub_800CD984",
+      "evidence": [
+       "direct_JAL_destination_candidate"
+      ]
+     },
+     "paired_neighbours": [
+      {
+       "side": "before",
+       "name": "EGSDisplayHASetCurrentFrame"
+      },
+      {
+       "side": "after",
+       "name": "EGSAnimOnScreen"
+      }
+     ],
+     "us_pointer_slots": [],
+     "paired_pointer_tables": [],
+     "size_paired_context": [],
+     "unique_bodies": {
+      "regional": 1,
+      "us": 1
+     }
+    },
+    "named_relocations": [
+     {
+      "symbol": "SfData_801311F0",
+      "kind": "HI16/LO16",
+      "offsets": [
+       16,
+       20
+      ],
+      "addend": 0,
+      "regional": "0x80131d78"
+     },
+     {
+      "symbol": "SfData_8013C5D8",
+      "kind": "HI16/LO16",
+      "offsets": [
+       28,
+       32
+      ],
+      "addend": 0,
+      "regional": "0x8013d160"
+     },
+     {
+      "symbol": "SfData_8013C5D8",
+      "kind": "HI16/LO16",
+      "offsets": [
+       128,
+       132
+      ],
+      "addend": 4,
+      "regional": "0x8013d164"
+     },
+     {
+      "symbol": "GsSetView2",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       200
+      ],
+      "addend": 0,
+      "regional": "0x800eac0c"
+     },
+     {
+      "symbol": "gEGSIdentityMatrix",
+      "kind": "HI16/LO16",
+      "offsets": [
+       208,
+       212
+      ],
+      "addend": 0,
+      "regional": "0x8010ee80"
+     },
+     {
+      "symbol": "EGSDisplaySetupGTE",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       216
+      ],
+      "addend": 0,
+      "regional": "0x800c74f4"
+     },
+     {
+      "symbol": "GsWSMATRIX",
+      "kind": "HI16/LO16",
+      "offsets": [
+       224,
+       228
+      ],
+      "addend": 0,
+      "regional": "0x80131860"
+     },
+     {
+      "symbol": "SfData_8012DB60",
+      "kind": "HI16/LO16",
+      "offsets": [
+       232,
+       236
+      ],
+      "addend": 0,
+      "regional": "0x8012e708"
+     },
+     {
+      "symbol": "SfData_8013C5D8",
+      "kind": "HI16/LO16",
+      "offsets": [
+       380,
+       384
+      ],
+      "addend": 4,
+      "regional": "0x8013d164"
+     },
+     {
+      "symbol": "GsSetView2",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       452
+      ],
+      "addend": 0,
+      "regional": "0x800eac0c"
+     },
+     {
+      "symbol": "SfData_8012FD48",
+      "kind": "HI16/LO16",
+      "offsets": [
+       460,
+       464
+      ],
+      "addend": 0,
+      "regional": "0x801308f0"
+     },
+     {
+      "symbol": "EGSDisplaySetupGTE",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       532
+      ],
+      "addend": 0,
+      "regional": "0x800c74f4"
+     }
+    ],
+    "regional_unlinked_text_sha256": "432e24c7e5f913812e1e92cc16272cfd19fdee3ff702a343fe0f3c9f4a0924fa",
+    "regional_object_sha256": "41bf66c4e03720039c4b4317931af09786429768072f58f5ab4c3ad1b883811c",
+    "two_uncached_builds_identical": [
+     "function.c",
+     "function.i",
+     "function.s",
+     "function.o",
+     "function.elf"
+    ]
+   }
+  }
+ ]
+}
