@@ -902,6 +902,109 @@ def test_midi_bias_requires_register_index_and_correct_dispatch_case():
 
 
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_terrain_renderer_relocates_both_arrays_and_rejects_changed_operands(tmp_path):
+    renderers = []
+    for suffix, size in [('40A4', 5504), ('59CC', 388), ('5B50', 3600)]:
+        u = unit('iegsDisplay_800D' + suffix, 0x800d0000 + int(suffix, 16))
+        u.row.update(size=size, asm_source=f'src/asm/iegs_display_800d{suffix.lower()}.s')
+        renderers.append(u)
+    joint.symbolic_assembly(renderers, tmp_path)
+    draw, split, poly = [joint.inspect(u, tmp_path / (u.name + '.o')) for u in renderers]
+    assert {('D_8011644C', 6, 2), ('D_8011655C', 6, 1), ('iegsCheckScreenSplit', 4, 0)} <= draw
+    for name in ('gPointSourceArray', 'gSubdivideCount', 'gSubdividePolys', 'gCameraWSMatrix',
+                 'gGabeInCamera', 'gInfraredColor', 'gFlashIntensity'):
+        assert {(name, 5, 0), (name, 6, 0)} <= draw
+    for refs in (draw, split, poly):
+        assert {('D_8011649C', 5, 0), ('D_8011649C', 6, 0)} <= refs
+    for refs in (draw, split):
+        assert {('GsOUT_PACKET_P', 5, 0), ('GsOUT_PACKET_P', 6, 0)} <= refs
+    assert ('iegsDisplay_800D5B50', 4, 0) in split
+    assert ('D_801164A0', 6, 0) in poly
+    source = (matching.ROOT / renderers[0].row['asm_source']).read_text()
+    for operand in ('-32680', '-1480', '25949($t5)', '26888($at)'):
+        with pytest.raises(ValueError, match='model sort operand'):
+            joint.terrain_render_refs(renderers[0].name, source.replace(operand, '0'))
+
+
+def test_terrain_storage_requires_both_queue_walkers_and_the_last_point_source(monkeypatch):
+    # Focus on the independent limits, strides, and highest field of
+    # each record. The full link checks all other sites against retail.
+    draw = 'iegsDisplay_800D40A4'
+    sites = {(draw, 0xf5c): 0x2901005f, (draw, 0xfe8): 0xad740010,
+             ('iSubdivideLoop', 0x78): 0x8e050010, ('iSubdivideLoop', 0x94): 0x26100014,
+             ('InitPointSources', 0x198): 0x2922000a, ('SortHMDs', 0xca8): 0x2862000a,
+             ('SortHMDs', 0xcf4): 0xac24fa60, (draw, 0x494): 0x2508002c}
+    seen = set()
+    verify = joint.check_storage_words
+
+    def check(targets, bank, name, offset, *words):
+        for i, word in enumerate(words):
+            site = (name, offset + 4 * i)
+            if site in sites:
+                seen.add(site)
+                verify(targets, bank, name, site[1], word)
+
+    monkeypatch.setattr(joint, 'check_storage_words', check)
+    targets = {('MAIN', name): bytearray(0xfec) for name, _ in sites}
+    for (name, offset), word in sites.items():
+        struct.pack_into('<I', targets['MAIN', name], offset, word)
+    spans = list(joint.terrain_render_storage(targets))
+    assert seen == sites.keys()
+    assert [(a, n) for a, n, _ in spans] == [(0x80128058, 1900), (0x8012fa38, 440)]
+    for name, offset in sites:
+        targets['MAIN', name][offset] ^= 1
+        with pytest.raises(ValueError, match=name):
+            list(joint.terrain_render_storage(targets))
+        targets['MAIN', name][offset] ^= 1
+
+
+def test_renderer_lights_claim_only_the_first_record_and_the_three_color_bytes():
+    targets = {}
+
+    def put(name, offset, *words):
+        raw = targets.setdefault(('MAIN', name), bytearray(0xa20))
+        struct.pack_into(f'<{len(words)}I', raw, offset, *words)
+
+    display, objects = 'EGSDisplaySort', 'sub_800CDE88'
+    put(display, 0x288, 0xaf800df0)
+    put(display, 0x31c, 0x3c058013, 0x24a5fd08, 0x8f840df0, 0x8e030008, 0x00043100, 0x8c630014,
+        0x00c52821, 0xaca30000)
+    put(display, 0x348, 0x24840001, 0xaf840df0, 0xaca30004)
+    put(display, 0x364, 0xaca30004, 0xaca40008)
+    put(display, 0x38c, 0x3c018013, 0x00260821, 0xac22fd14)
+    put(objects, 0x4f4, 0x3c028011, 0x8c426a58, 0, 0x18400062, 0x00009021, 0x00121900,
+        0x3c028013, 0x2442fd08, 0x00628021, 0x8609000c, 0x8e06000c)
+    for offset, load in [(0x5c0, 0x8e020000), (0x5d4, 0x8e030004), (0x5e4, 0x8e020008)]:
+        put(objects, offset, load)
+    put(objects, 0x674, 0x3c028011, 0x8c426a58, 0x26520001, 0x0242102a, 0x1440ffa1, 0x00121900)
+    put(display, 0x1dc, 0x3c118014, 0x2631c628, 0x84420010, 0x02203021, 0xafa0001c, 0x0c03ae9e)
+    put(display, 0x20c, 0x24040001, 0x0c03a575, 0x02202821)
+    put('SortHMDs', 0xa10, 0x3c058014, 0x24a5c628, 0x0c03a575, 0x24040001)
+    put('OuterProduct12', 0x38, 0xe8d90000, 0xe8da0004, 0xe8db0008)
+    put('GsSetFlatLight', 0x10, 0x00a08021)
+    put('GsSetFlatLight', 0x24, 0x9212000c, 0x9213000d, 0x9214000e)
+    assert [r[:2] for r in joint.render_light_storage(targets)] == [(0x8012fd08, 16), (0x8013c628, 15)]
+    for name, offset in [(display, 0x288), (display, 0x394), (objects, 0x50c), (objects, 0x688),
+                         ('SortHMDs', 0xa14), ('OuterProduct12', 0x40), ('GsSetFlatLight', 0x2c)]:
+        targets['MAIN', name][offset] ^= 1
+        with pytest.raises(ValueError, match=name):
+            list(joint.render_light_storage(targets))
+        targets['MAIN', name][offset] ^= 1
+
+
+def test_terrain_flags_reject_a_changed_mask_consumer():
+    for name, offset, use in [('iegsCheckScreenSplit', 0x40, 0x64), ('iegsDisplay_800D40A4', 0x574, 0x578),
+                              ('iegsDisplay_800D40A4', 0x1010, 0x101c), ('sub_800D3100', 0x38c, 0x390)]:
+        producer, consumers = joint.NUMERIC_USES[name][offset]
+        body = bytearray(max(consumers) + 4)
+        for at, value in {offset: producer, **consumers}.items():
+            struct.pack_into('<I', body, at, value)
+        assert joint.state_sentinel(name, body, offset)
+        body[use] ^= 1
+        assert not joint.state_sentinel(name, body, offset)
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
 def test_model_sorters_relocate_both_matrices_the_packet_pointer_and_the_sort_word(tmp_path):
     def assembly(name, address, size, path):
         u = unit(name, address)

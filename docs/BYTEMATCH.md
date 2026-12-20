@@ -926,20 +926,20 @@ are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
 The US joint link with `--prioritize` matched all 19 module ELFs and
-three separate probes against the US 1.0 inputs. An independent
-comparison of the initialized sections in all 22 images also matched
+17 separate probes against the US 1.0 inputs. An independent
+comparison of the initialized sections in all 36 images also matched
 US 1.1. The table counts each provider once and excludes the probes.
 
-Compared with `495c73d3`, the link gained twenty-eight MAIN functions and
-four overlay functions, adding 19,100 code bytes. Verified data
-providers add 2,204 initialized bytes. Every earlier provider retained
+Compared with `495c73d3`, the link gained 36 MAIN functions and
+four overlay functions, adding 34,548 code bytes. Verified data
+providers add 2,296 initialized bytes. Every earlier provider retained
 its name, address, size and kind.
 
 | Scope | Functions | Code bytes | Initialized data bytes |
 |---|---|---|---|
-| MAIN | 2,021 | 575,984 | 82,308 |
-| Overlays | 261 | 63,876 | 46,216 |
-| Total | 2,282 | 639,860 | 128,524 |
+| MAIN | 2,029 | 591,432 | 82,316 |
+| Overlays | 261 | 63,876 | 46,300 |
+| Total | 2,290 | 655,308 | 128,616 |
 
 These counts need the private PsyQ libraries, so CI does not reproduce
 them and no CI artifact carries them.
@@ -1046,7 +1046,7 @@ minus-four displacement requires no word before the slot array.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit. The MAIN data count excludes 121,817
+give no initialized data credit. The MAIN data count excludes 126,238
 bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the
@@ -1284,6 +1284,28 @@ as uninitialized storage. In `ContinueDraw`, both KSEG0 masks apply to
 24-bit packet links. The linker checks the traversal and its terminal
 value `0x00ffffff`. This closes `ContinueDraw`, `BreakDraw` and `IsIdleGPU`.
 
+The terrain sorter `sub_800D3100`, three assembly renderers,
+`iegsCheckScreenSplit` and `iSubdivideLoop` link together. The linker
+checks the high bits used for flash effects, color packing, leading-zero
+masks and screen-coordinate signs. The renderer at `0x800D40A4` writes
+95 subdivision slots of 20 bytes each starting at `0x80128058`. The last
+word in each slot holds the ordering table. The independent consumer
+uses the same stride and passes that word to `iegsDisplay_800D59CC`.
+
+`InitPointSources` reserves two slots at `0x8012FA38` and copies 44-byte
+records while the incremented count stays below ten. `SortHMDs` can
+fill the tenth slot and writes its final word. The two existing face
+collision fields share the first record. This also closes
+`EGSDisplayRegisterFaceCollisionAnim` and the eight initialized bytes
+of `D_801164C4`. The arrays themselves get no initialized data credit.
+
+The object sorter `sub_800CDE88` now links through `gFLArray`.
+`EGSDisplaySort` writes all four words starting at index zero and the
+sorter reads them with the same 16-byte stride. Neither loop proves an
+upper bound, so only the first record supplies storage. At `0x8013C628`,
+`OuterProduct12` writes three words and `GsSetFlatLight` reads three
+following color bytes. The sixteenth byte remains unclaimed.
+
 Both bone-facing assembly routines now relocate the second argument of
 their final `GsSetFlatLight` call against the existing 16-byte
 `SfFlatLightOff` object. This does not claim any following bytes or count
@@ -1316,8 +1338,6 @@ pair with `-2048` at the next word, even across the split data labels.
 the compiler JAL at `0x8002340C` and its delay slot against this entry.
 Only the probe defines the caller's alias. `DamageGOBJ` also needs the
 PARK2-only provider at `0x80146A5C`.
-The US object sorter `sub_800CDE88` matches in the per-function build but is
-not yet part of this joint link.
 
 The SDK functions come from the private PsyQ 4.3 libraries named by
 `SF_PSYQ_LIB`. `tools/native_sdk.py` translates each archive object's

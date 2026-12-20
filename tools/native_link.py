@@ -1110,6 +1110,86 @@ def collision_parameters(targets):
     yield 0x8011e980, 4, ('MAIN', name, 0x71c, 'SfCollisionSolveParams_8011E980')
 
 
+def render_light_storage(targets):
+    """Corroborate the display light writes against the object and SDK readers."""
+    def check(name, offset, *words):
+        check_storage_words(targets, 'MAIN', name, offset, *words)
+
+    # The display loop starts at zero and writes all four words. The
+    # object sorter starts at the same base and uses the same counter.
+    # Neither loop gives an upper bound, so keep only the first entry.
+    display = 'EGSDisplaySort'
+    check(display, 0x288, 0xaf800df0)
+    check(display, 0x31c, 0x3c058013, 0x24a5fd08, 0x8f840df0, 0x8e030008, 0x00043100,
+          0x8c630014, 0x00c52821, 0xaca30000)
+    check(display, 0x348, 0x24840001, 0xaf840df0, 0xaca30004)
+    check(display, 0x364, 0xaca30004, 0xaca40008)
+    check(display, 0x38c, 0x3c018013, 0x00260821, 0xac22fd14)
+    objects = 'sub_800CDE88'
+    check(objects, 0x4f4, 0x3c028011, 0x8c426a58, 0, 0x18400062, 0x00009021, 0x00121900,
+          0x3c028013, 0x2442fd08, 0x00628021, 0x8609000c, 0x8e06000c)
+    check(objects, 0x5c0, 0x8e020000)
+    check(objects, 0x5d4, 0x8e030004)
+    check(objects, 0x5e4, 0x8e020008)
+    check(objects, 0x674, 0x3c028011, 0x8c426a58, 0x26520001, 0x0242102a, 0x1440ffa1, 0x00121900)
+    yield 0x8012fd08, 16, ('MAIN', display, 0x31c, 'gFLArray')
+
+    # OuterProduct12 writes three vector words. GsSetFlatLight reads
+    # the three following color bytes. No instruction witnesses byte 15.
+    check(display, 0x1dc, 0x3c118014, 0x2631c628, 0x84420010, 0x02203021, 0xafa0001c, 0x0c03ae9e)
+    check(display, 0x20c, 0x24040001, 0x0c03a575, 0x02202821)
+    check('SortHMDs', 0xa10, 0x3c058014, 0x24a5c628, 0x0c03a575, 0x24040001)
+    check('OuterProduct12', 0x38, 0xe8d90000, 0xe8da0004, 0xe8db0008)
+    check('GsSetFlatLight', 0x10, 0x00a08021)
+    check('GsSetFlatLight', 0x24, 0x9212000c, 0x9213000d, 0x9214000e)
+    yield 0x8013c628, 15, ('MAIN', display, 0x1dc, 'gPCGouraudLight')
+
+
+def terrain_render_storage(targets):
+    """Pair the terrain producer with the independent record walkers."""
+    def check(name, offset, *words):
+        check_storage_words(targets, 'MAIN', name, offset, *words)
+
+    # Each queue slot is index * 16 + index * 4. At 95 the producer
+    # takes the skip branch. The final word is a delay-slot store.
+    draw = 'iegsDisplay_800D40A4'
+    check('EGSDisplaySort', 0x164, 0xaf800ca0)
+    check(draw, 0xf44, 0x3c088011, 0x8d086908, 0x3c0b8013, 0x256b8058, 0x3c0d8011, 0x81ad655d,
+          0x2901005f, 0x1020ff45, 0x00085100, 0x11a00003, 0x016a5820, 0x2ac1001f, 0x1420ff40,
+          0x00085080, 0x016a5820)
+    check(draw, 0xf98, 0x25080001, 0x3c018011, 0xac286908, 0xad640000, 0xad670004)
+    check(draw, 0xfb8, 0xad600008)
+    check(draw, 0xfc8, 0xa56c0008, 0x01b66820, 0xa56d000a, 0x01d67020, 0xa56e000c, 0x01f67820,
+          0xa56f000e, 0x08035347, 0xad740010)
+    check('iSubdivideLoop', 0x3c, 0x3c108013, 0x26108058, 0x8f820834, 0x92030004)
+    check('iSubdivideLoop', 0x78, 0x8e050010, 0x0c035673, 0x02002021, 0x8f820ca0, 0x26310001,
+          0x0222102b, 0x1440ffec, 0x26100014)
+    check('iegsDisplay_800D59CC', 0x14, 0x8c8a0000, 0x8c8b0004, 0x00a0a021)
+    yield 0x80128058, 95 * 20, ('MAIN', draw, 0xf4c, 'gSubdividePolys')
+
+    # InitPointSources reserves two slots, then copies two 16-byte
+    # groups and three final words per source. Its count + 1 < 10
+    # condition leaves the last slot available to SortHMDs.
+    init = 'InitPointSources'
+    check(init, 0x134, 0x3c058013, 0x24a5fa40, 0xaca40000)
+    check(init, 0x148, 0x24020002, 0xaf82085c)
+    check(init, 0x158, 0x3c018013, 0xac24fa60, 0x3c018013, 0xac22fa6c, 0x3c018013, 0xac20fa8c)
+    check(init, 0x188, 0x24abfff8, 0x8f83085c, 0, 0x24690001, 0x2922000a, 0x1040002c)
+    stride = (0x00031040, 0x00431021, 0x00021080, 0x00431023, 0x00021080)
+    check(init, 0x1b8, *stride, 0x8c830014, 0x004b3821)
+    check(init, 0x1e8, 0x24c80020, 0xaf89085c)
+    check(init, 0x20c, 0xace20000, 0xace30004, 0xace40008, 0xace5000c, 0x24c60010,
+          0x14c8fff6, 0x24e70010, 0x8cc20000, 0x8cc30004, 0x8cc40008, 0xace20000, 0xace30004, 0xace40008)
+    check('SortHMDs', 0xc9c, 0x3c038011, 0x8c6364c4, 0, 0x2862000a, 0x10400015, *stride,
+          0x3c018013, 0x00220821, 0xac20fa40)
+    check('SortHMDs', 0xcd8, 0x24630001, 0x3c018011, 0xac2364c4)
+    check('SortHMDs', 0xcec, 0x3c018013, 0x00220821, 0xac24fa60)
+    check(draw, 0x190, 0x3c028013, 0x2442fa38, 0xafa2005c)
+    check(draw, 0x1d4, 0x8fa2005c, 0x3c031f80, 0x844d0010, 0x844e0014, 0x84580016)
+    check(draw, 0x494, 0x2508002c, 0x8d090004, 0x850d0010)
+    yield 0x8012fa38, 10 * 44, ('MAIN', init, 0x188, 'gPointSourceArray')
+
+
 def polygon_storage(targets):
     """Cross-check the display record loops against the packet writers."""
     def check(name, offset, *words):
@@ -1712,7 +1792,7 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
                      collision_box_storage, fake_face_storage, collision_parameters, stream_request_storage,
                      los_hit_storage, list_storage, target_storage, scrim_rectangles, interface_storage,
                      strip_storage, controller_storage, save_header_storage, shadow_storage, hmd_ot_storage, fade_storage,
-                     sequence_storage, animated_texture_storage,
+                     sequence_storage, animated_texture_storage, terrain_render_storage, render_light_storage,
                      exe_timer_storage, display_ot_storage, npc_slot_storage,
                      camera_backup_storage, electrocution_storage, actor_face_storage, string_init_storage):
         for addr, size, proof in evidence(targets):
@@ -2030,6 +2110,47 @@ def model_sort_refs(name, source):
             fields.extend(('gSortInfo', 0x800d304c, reg, 'lw', reg) for reg in ('$v1', '$t9'))
     fields.extend([('GsOUT_PACKET_P', 0x8012c8a0, packet, 'lw', packet),
                    ('GsOUT_PACKET_P', 0x8012c8a0, '$at', 'sw', packet)])
+    return render_field_refs(name, source, fields)
+
+
+def terrain_render_refs(name, source):
+    """Only replace reviewed adjacent HI/LO pairs, with the original registers."""
+    stop = ('D_8011649C', 0x8011649c, '$at', 'sw', '$t0')
+    limit = ('D_801164A0', 0x801164a0, '$t0', 'lw', '$t0')
+    packet = [('GsOUT_PACKET_P', 0x8012c8a0, '$s3', 'lw', '$s3'),
+              ('GsOUT_PACKET_P', 0x8012c8a0, '$at', 'sw', '$s3')]
+    if name == 'iegsDisplay_800D5B50':
+        fields = [limit, ('D_8011649C', 0x8011649c, '$at', 'sw', '$s3')]
+    elif name == 'iegsDisplay_800D59CC':
+        fields = [*packet, stop]
+    else:
+        fields = [*packet, stop,
+                  ('D_80116528', 0x80116528, '$t0', 'lw', '$t0'),
+                  ('D_801164A0', 0x801164a0, '$t1', 'lw', '$t1'),
+                  ('gGabeInCamera', 0x80116a14, '$t1', 'lb', '$t1'),
+                  ('D_80116450', 0x80116450, '$t0', 'lw', '$t0'),
+                  ('gPointSourceArray', 0x8012fa38, '$v0', 'addiu', '$v0'),
+                  ('D_801164BC', 0x801164bc, '$s1', 'lh', '$s1'),
+                  ('D_80116454', 0x80116454, '$t9', 'lw', '$t9'),
+                  ('D_8011644C+2', 0x8011644e, '$t3', 'lh', '$t3'),
+                  ('D_80116464', 0x80116464, '$t6', 'lw', '$t6'),
+                  ('gCameraWSMatrix', 0x8013c688, '$t5', 'addiu', '$t5'),
+                  ('gCollideXZ', 0x801164b8, '$t8', 'lw', '$t8'),
+                  ('gFlashIntensity', 0x800d37f0, '$t3', 'lw', '$t3'),
+                  ('gInfraredColor', 0x80116b28, '$t8', 'lw', '$t8'),
+                  ('gSubdivideCount', 0x80116908, '$t0', 'lw', '$t0'),
+                  ('gSubdividePolys', 0x80128058, '$t3', 'addiu', '$t3'),
+                  ('D_8011655C+1', 0x8011655d, '$t5', 'lb', '$t5'),
+                  ('gSubdivideCount', 0x80116908, '$at', 'sw', '$t0'),
+                  ('gFineCollideXZ', 0x801164c0, '$t4', 'lw', '$t4'),
+                  ('D_801164B4', 0x801164b4, '$t6', 'lw', '$t6'),
+                  ('D_801164D0', 0x801164d0, '$t7', 'lw', '$t7'),
+                  ('D_801164D0', 0x801164d0, '$at', 'sw', '$t5'),
+                  ('D_80116490', 0x80116490, '$t1', 'lw', '$t1')]
+    return render_field_refs(name, source, fields)
+
+
+def render_field_refs(name, source, fields):
     for expr, addr, base, op, reg in fields:
         hi = (addr + 0x8000) >> 16
         lo = addr - (hi << 16)
@@ -2046,6 +2167,9 @@ def symbolic_assembly(units, folder):
     """Relocate reviewed assembly operands against their native data owners."""
     light = ('SfFlatLightOff', 'lui\t$a1, 0x800d', 'addiu\t$a1, $a1, 11220', 1)
     pairs = {
+        'iegsDisplay_800D5B50': [],
+        'iegsDisplay_800D59CC': [],
+        'iegsDisplay_800D40A4': [],
         'EGSDisplaySortGMD': [],
         'EGSDisplaySortHMD': [],
         'EGSDisplaySortSmallHMD': [],
@@ -2072,6 +2196,8 @@ def symbolic_assembly(units, folder):
             source = protected_context_refs(u.name, source)
         elif u.name in ('EGSDisplaySortHMD', 'EGSDisplaySortSmallHMD', 'EGSDisplaySortGMD'):
             source = model_sort_refs(u.name, source)
+        elif u.name in ('iegsDisplay_800D5B50', 'iegsDisplay_800D59CC', 'iegsDisplay_800D40A4'):
+            source = terrain_render_refs(u.name, source)
         for expr, hi, low, count in pairs[u.name]:
             if source.count(hi) != count or source.count(low) != count:
                 raise ValueError('Unexpected assembly reference layout: ' + u.name)
@@ -2373,6 +2499,27 @@ def math_high_bit(name, content, offset):
 # Each entry pairs a reviewed high-bit producer with its consuming
 # instructions. Branches matter: a delay-slot LUI can feed a distant test.
 NUMERIC_USES = {
+    # Projected Y coordinates occupy the upper halfword. Test each
+    # XOR for a sign change and set the second split flag.
+    'iegsCheckScreenSplit': {
+        0x40: (0x3c0d8000, {0x44: 0x01096026, 0x48: 0x018d6024, 0x4c: 0x1580000a,
+                            0x50: 0x010a6026, 0x54: 0x018d6024, 0x58: 0x15800007,
+                            0x5c: 0x010b6026, 0x60: 0x15e00003, 0x64: 0x018d6024, 0x68: 0x15800003,
+                            0x7c: 0x35ce0002}),
+    },
+    # Pack the color's high bit, then use the GTE leading-zero count
+    # to clear one bit in the mask supplied to the next local call.
+    'iegsDisplay_800D40A4': {
+        0x574: (0x3c0c8000, {0x568: 0x01cc7025, 0x56c: 0x01cd7025, 0x570: 0x05e10002,
+                             0x578: 0x01cc7025, 0x57c: 0xad400004, 0x580: 0xad4e0008}),
+        0x1010: (0x3c0e8000, {0x1000: 0x488bf000, 0x100c: 0x4802f800, 0x1014: 0x004e7006,
+                              0x1018: 0x01c07027, 0x101c: 0x016e5824, 0x1020: 0x488bd800}),
+    },
+    # The flashlight and flash effect set separate bits of s0.
+    'sub_800D3100': {
+        0x38c: (0x3c028000, {0x380: 0x8c420000, 0x388: 0x10400002, 0x390: 0x02028025,
+                             0x398: 0x8c420000, 0x3a0: 0x18400002, 0x3a4: 0x3c024000, 0x3a8: 0x02028025}),
+    },
     # High bits in the sector and quip state are set by a read/modify/write
     # sequence. Neither OR introduces a reference to another object.
     'ActivateSector': {
