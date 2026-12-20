@@ -1541,6 +1541,18 @@ without implying execution on any gameplay path. Each body must have
 its own complete section, bank, address, size and matching bytes.
 All ordinary counts stay separate from this switched image.
 
+Run `python3 tools/audit_supplemental.py` on the same joint folder
+to trace calls within the 284 supplemental inputs. It checks the
+original object labels and `R_MIPS_26` relocations against the linked
+JAL targets and both US revisions. Matching a numeric address alone
+cannot distinguish overlay banks. The 47 call sites establish 40
+distinct edges and 32 descendants, including the path from
+`ObjectReplaceSector` through `TerrainReplaceSector` to
+`FlushSectorFromCache`. The other 252 have no incoming direct call
+from the inspected functions. The script records the sites and
+paths in `supplemental.json`. This does not identify indirect calls
+or change the 2,043 functions reached from the reviewed inputs.
+
 The switched link also verifies 551 MAIN and 69 MOVIE SDK code ranges.
 The remaining data includes 123 independent objects. For mixed read-only
 objects, compiler switch tables retain their relocations. The linker
