@@ -547,7 +547,7 @@ def test_all_pal_profiles_select_reviewed_caller_and_data_pairs(key):
     functions = {r['name']: r for r in ledger['functions']}
     assembly = joint.reviewed(joint.ASSEMBLY_CALLS, profile.omitted_assembly)
     sdk = joint.reviewed(joint.SDK_CALLS | joint.SECTION_CALLS, profile.omitted_sdk)
-    assert (len(assembly), len(sdk)) == ((10, 28) if key == joint.VERSION else (8, 25))
+    assert (len(assembly), len(sdk)) == ((11, 28) if key == joint.VERSION else (8, 25))
     for name, (caller, offset) in (assembly | sdk | CALLS).items():
         assert name in bindings and name not in functions
         assert offset % 4 == 0 and 0 <= offset <= functions[caller]['size'] - 4

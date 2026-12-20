@@ -43,6 +43,7 @@ ASSEMBLY_CALLS = {
     'EGSDisplayOnScreen': ('EGSAnimOnScreen', 48),
     'EGSDisplayTMDOnScreen': ('sub_800CDE88', 1792),
     'EGSDisplayGetSectorLightArray': ('EGSDisplayFindSectorWithLight', 56),
+    'EGSDisplaySectorOnScreen': ('sub_800D3100', 1384),
     'LOSCalculateZ': ('LOSSortHits', 96),
     'LOSOnScreen': ('GobjLOSLoop', 404),
 }
@@ -264,6 +265,11 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False, with_stora
             expected_imports[camera.name] = {(name, 2, 0) for name in camera.bindings}
             units.append(camera)
         bounds = add_fields(units, providers, folder, image, version, ledger, profile, camera_field, sprite_fields)
+        from pal_gte import matrix_units
+        for unit, references in matrix_units(folder, version, ledger, image, bindings, providers, spans, units):
+            selected_asm.add(unit.name)
+            expected_imports[unit.name] = references
+            units.append(unit)
     targets, excluded, imports, trace = {}, {}, {}, {}
     pool_owners = set()
     if tables:

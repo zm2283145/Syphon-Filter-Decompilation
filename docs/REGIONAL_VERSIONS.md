@@ -1611,17 +1611,20 @@ across builds; its actual address in each executable is in that configuration.
 
 Run `python3 regional/joint/italian_main.py` in the matching Linux
 environment with the Italian and US 1.0 disc inputs. The command rebuilds
-the Italian C ledger without the object cache. It also assembles ten
+the Italian C ledger without the object cache. It also assembles eleven
 existing assembly sources. Each requires a named call relocation from
 a verified Italian caller, a direct call in each original and identical
 assembly body bytes. The adjacent unnamed 36-byte routine following
-`EGSMathFIXDiv` is checked separately and excluded.
+`EGSMathFIXDiv` is checked separately and excluded. The published
+272-byte extent of `EGSDisplaySectorOnScreen` contains two trailing
+counter words. They remain within that assembly provider and receive
+no separate data credit.
 
 The joint link uses relocatable objects and the shared native linker.
 It removes dependencies without providers, checks the GNU ld map and
-compares each retained ELF section with the Italian original. Round66
-links **250 functions and 43,744 code bytes**, including ten assembly
-providers and 932 assembly bytes. This is a separate subset measurement
+compares each retained ELF section with the Italian original. The
+default build links **251 functions and 44,016 code bytes**, including
+eleven assembly providers and 1,204 assembly bytes. This is a separate subset measurement
 and adds no regional matching credit. The command supplies no SDK
 archives, storage, initialized data, overlays or functions depending on
 unowned read-only sections. The ELF, map, provider list and hypothetical
@@ -1639,9 +1642,9 @@ with a named caller relocation and matching destinations in both
 originals enters the link. The caller and the entire section must
 identify the same entry point.
 
-At Round66 this path retains the default set and links **311 functions
-and 57,932 code bytes**. That comprises 273 C functions (54,048 bytes),
-10 original assembly functions (932 bytes) and 28 SDK providers
+This path retains the default set and links **312 functions
+and 58,204 code bytes**. That comprises 273 C functions (54,048 bytes),
+11 original assembly functions (1,204 bytes) and 28 SDK providers
 (2,952 bytes). The SDK inputs remain outside the repository. These
 runs leave the regional ledger and C credit unchanged.
 
@@ -1694,8 +1697,8 @@ The verifier checks both complete compiled words, the preceding pointer
 and the positions of both following counters. The link contributes
 four initialized bytes for the flags.
 
-With just `--with-data`, the `joint-data/` build links 342 functions,
-51,252 code bytes and 1,604 initialized bytes. Using both options also
+With just `--with-data`, the `joint-data/` build links 343 functions,
+51,524 code bytes and 1,604 initialized bytes. Using both options also
 verifies the 4,096-entry `rcossin_tbl` against the unrelocated LIBGTE
 CSTBL section, the two original executables and the compiled C table.
 Two calls from `EGSDisplayHAnimate` identify the rotation provider.
@@ -1731,9 +1734,9 @@ the named C array `ratan_tbl` for the 1,025 signed halfwords. All
 Only the 2,050 bytes of array elements enter the joint ELF. The
 report records 14 excluded alignment bytes.
 
-The `joint-sdk-data/` build links **522 functions, 98,052 code bytes
+The `joint-sdk-data/` build links **523 functions, 98,324 code bytes
 and 20,858 initialized bytes**. It contains 477 C functions (91,560
-bytes), thirteen assembly functions (2,196 bytes), 32 SDK routines
+bytes), fourteen assembly functions (2,468 bytes), 32 SDK routines
 (4,296 bytes) and 123 data labels. These measurements belong to the
 partial ELF only. Regional data credit remains zero.
 
@@ -1772,12 +1775,20 @@ link checks 812 NOBITS contributions totaling 34,100 bytes without
 initialized data and 819 totaling 38,752 bytes with initialized data.
 These occupy memory only and receive zero initialized-data credit.
 
+The [matrix setup checks](../regional/joint/pal_gte.py) also use
+sixteen existing word witnesses from `GobjCollideLoop`. Four named
+calls reach `LOSSetupGTE` or `LOSSetupGTEBoth`. The verifier assembles
+each source and links the same object against both original executables.
+The complete routines must match, including the eight loads through
+the frame pointer and the jump back to repeat them with `GsWSMATRIX`.
+The link requires all eight words of each referenced matrix.
+
 | Additional options with `--with-storage` | Linked functions | Code bytes | Initialized bytes |
 | --- | ---: | ---: | ---: |
-| None | 380 | 57,780 | 0 |
-| `--sdk-dir` | 450 | 73,312 | 0 |
-| `--with-data` | 563 | 91,096 | 2,956 |
-| `--sdk-dir` and `--with-data` | 823 | 182,800 | 22,370 |
+| None | 383 | 58,984 | 0 |
+| `--sdk-dir` | 453 | 74,516 | 0 |
+| `--with-data` | 566 | 92,300 | 2,956 |
+| `--sdk-dir` and `--with-data` | 826 | 184,004 | 22,370 |
 
 Combining `--with-storage` and `--with-data` links the complete 12-byte
 camera initializer. The compiler builds the published US label and
@@ -1817,7 +1828,7 @@ referenced constants and the particle filename. The fuse and snow
 routines share one vector, so their overlapping pools use three C
 labels in total. Only linked data providers own these bytes.
 
-The largest build includes 778 C functions, 13 assembly functions,
+The largest build includes 778 C functions, 16 assembly functions,
 32 SDK routines and 196 initialized data labels. The storage option
 leaves the regional matching ledger unchanged.
 
@@ -1836,7 +1847,7 @@ folder under `local/build/regional/<version>/`. Omitting `--version`
 selects Italy. None of the joint modes changes regional matching credit.
 
 The fixed profiles in `regional/joint/pal_profiles.py` list witnesses
-that are unavailable outside Italy. The other builds omit two original
+that are unavailable outside Italy. The other builds omit three original
 screen tests, three SDK routines, both HMD bounds, one paired word and
 five array callers. They also omit 25 single-view words in English
 and 27 in French, German and Spanish. All four links omit five
@@ -1847,11 +1858,11 @@ a required provider after a failed comparison.
 
 | PAL build | Linked functions | Code bytes | Initialized bytes | Startup-cleared bytes |
 | --- | ---: | ---: | ---: | ---: |
-| English | 721 | 158,156 | 22,170 | 15,895 |
-| French | 717 | 156,900 | 22,162 | 15,883 |
-| German | 717 | 156,900 | 22,162 | 15,883 |
-| Italian | 823 | 182,800 | 22,370 | 38,752 |
-| Spanish | 717 | 156,900 | 22,162 | 15,883 |
+| English | 723 | 159,088 | 22,170 | 15,895 |
+| French | 719 | 157,832 | 22,162 | 15,883 |
+| German | 719 | 157,832 | 22,162 | 15,883 |
+| Italian | 826 | 184,004 | 22,370 | 38,752 |
+| Spanish | 719 | 157,832 | 22,162 | 15,883 |
 
 These partial ELF totals use all three options. Identical counts can
 cover different addresses and code fingerprints. Each version must

@@ -23,7 +23,7 @@ ITALIAN = 'SCES_019.13_MAIN'
 OTHER = dict(
     omitted_vectors=frozenset({'ParticleSparkSphere', 'ParticleFuse', 'ParticleHitSnow', 'iParticleExplosion',
                                'EGSGeometryFIX_VectorProjectOnPlaneAlongY'}),
-    omitted_assembly=frozenset({'EGSDisplayOnScreen', 'EGSDisplayTMDOnScreen'}),
+    omitted_assembly=frozenset({'EGSDisplayOnScreen', 'EGSDisplayTMDOnScreen', 'EGSDisplaySectorOnScreen'}),
     omitted_sdk=frozenset({'GsSortOt', 'srand', 'SetDrawTPage'}),
     omitted_arrays=frozenset({'SetupSound', 'SysInitSound', 'ParticleInit', 'NPCInit', 'SysFlushMsgQueue'}),
     omitted_objects=frozenset({'hmdMin', 'hmdMax'}),
