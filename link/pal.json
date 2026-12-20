@@ -2017,18 +2017,18 @@
    "evidence": {
     "profile_sha256": "16a6d1dfb2e5b78e0e5406e02e5f4e51a1a40e368f9378dfcf99f6829b5051ab",
     "executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
-    "elf_sha256": "90bbf705ea21bafab8f9bfa31c63db13782647de77684717ff3835f1a5a9d317",
-    "map_sha256": "c3a74aad164ba2a11d87b3ce564c471ead3a73e5b0570ec392f266b735428074",
-    "report_sha256": "6cc9a19f26d16ffbd184097513c331439dd7f52ac0631e4f0126613741f55d12",
+    "elf_sha256": "23636570085b05f1790b5eee0d603cdeacb4cd8de109efeedbc9945d67fd181c",
+    "map_sha256": "965d56eced669f2fb76e18bfba85bb005fa05d60333de4f6c9ee486a446d72f6",
+    "report_sha256": "0f79384adf0b40c55f01194666a0e83ac1f74baa7b46dbb0af8efde0befa6557",
     "stats": {
-     "functions": 758,
-     "code": 167812,
+     "functions": 765,
+     "code": 168760,
      "assembly_functions": 13,
      "assembly_bytes": 2888,
      "sdk_functions": 29,
      "sdk_bytes": 4040,
      "data": 22170,
-     "storage_bytes": 36521
+     "storage_bytes": 36633
     },
     "units": [
      "core/AddFaceToFaceList",
@@ -2207,6 +2207,7 @@
      "core/EGSDisplaySetAmbient",
      "core/EGSDisplaySetFogColor",
      "core/EGSDisplaySetFogDepth",
+     "core/EGSDisplaySetGTEAmbient",
      "core/EGSDisplaySetTerrainFog",
      "core/EGSDisplayTextOverMovies",
      "core/EGSDisplayTransformWorldPointToScreen",
@@ -2292,6 +2293,7 @@
      "core/EGSGeometry_PointProjectOnPlane",
      "core/EGSGeometry_RayToMatrix",
      "core/EGSGeometry_ReverseTransformPoint",
+     "core/EGSGeometry_ReverseTransformSegment",
      "core/EGSGeometry_ReverseTransformVector",
      "core/EGSGeometry_RotationMatrixToAngleYXZ",
      "core/EGSGeometry_ScalarInterpolate",
@@ -2422,6 +2424,7 @@
      "core/GameSysFuzzyDistPt2Pt",
      "core/GetFuzzyDistancePoint2Point",
      "core/GetGlobalExcite",
+     "core/GetGroupMember",
      "core/GetMasterVolume",
      "core/GetPanChange",
      "core/GetSortOrder",
@@ -2480,6 +2483,7 @@
      "core/LevelSetLevelSpecificNpcID",
      "core/LevelSetLevelSpecificNpcID2",
      "core/LevelSetObjectiveInstructionsCallback",
+     "core/LevelSetupLights",
      "core/LosTransformFaceToWorld",
      "core/MovementAddGobj",
      "core/MovementBasicInfoReset",
@@ -2518,6 +2522,7 @@
      "core/NPCGetCamera",
      "core/NPCGetGrenadeLink",
      "core/NPCGetNumActive",
+     "core/NPCGetRouteDestination",
      "core/NPCInitHostageTaker",
      "core/NPCInitHotBoxGenerator",
      "core/NPCKneel",
@@ -2676,6 +2681,7 @@
      "core/TextSetWindowJustification",
      "core/TextSetWindowMini",
      "core/TextSpriteInitialize",
+     "core/Textstrlen",
      "core/ValidateHMD",
      "core/WeaponDoFiredCallback",
      "core/WeaponGetDeathAction",
@@ -2736,6 +2742,7 @@
      "core/sub_80030FA4",
      "core/sub_80035F44",
      "core/sub_800669B4",
+     "core/sub_80066A74",
      "core/sub_8006FB70",
      "core/sub_8007159C",
      "core/sub_80076380",
@@ -3738,26 +3745,26 @@
       "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
      ]
     ],
-    "inputs_sha256": "57f23ee36de5d1caabd096c9e842055029d1a341979792980b2487f7800f2beb"
+    "inputs_sha256": "522dd438b218996c3a670205470434e6f2c01e312ecb70b7ea0b741204581c4a"
    },
-   "sha256": "7fb3d195b7615a4532134931b7bd455f0f4bac57dbdd70f6576ddcc049cc79ca"
+   "sha256": "d6ccb634c7ded5d36443fdb737c88f8fd0d965bfbce3b8106c39dc1f3cc4a0c1"
   },
   "SCES_019.11_MAIN": {
    "evidence": {
     "profile_sha256": "cb7f80797065e3f2d65d6e92c257450431a49c8c087aa1a06fb86a212690e31f",
     "executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
-    "elf_sha256": "90af40722097ad4a376fde936c2156e31461d6c37d211df920e2f53d65e2cbf3",
-    "map_sha256": "11bb561fb6ad447e54e1bd48b9e9afbf06e3e8583555fc4c64de878aca8277b9",
-    "report_sha256": "09c67429ad9ebbdd6aa02f4bc4848cbb9893a3be18a6079f5c0e2754db52b5f1",
+    "elf_sha256": "e1ab34f63a7a9a444148292fe12fd01a56d99f281b76d3c1d16819affce43a1c",
+    "map_sha256": "67b7f5644b788810e854dec776e10847b10340bb5510f6c52bd5b7a797b74ae8",
+    "report_sha256": "a90636384202ba2cffb27c94862a36e1c7d5f9ea2ef043a39082748cd0488ed4",
     "stats": {
-     "functions": 755,
-     "code": 166632,
+     "functions": 762,
+     "code": 167580,
      "assembly_functions": 13,
      "assembly_bytes": 2888,
      "sdk_functions": 29,
      "sdk_bytes": 4040,
      "data": 22162,
-     "storage_bytes": 36509
+     "storage_bytes": 36625
     },
     "units": [
      "core/AddFaceToFaceList",
@@ -3936,6 +3943,7 @@
      "core/EGSDisplaySetAmbient",
      "core/EGSDisplaySetFogColor",
      "core/EGSDisplaySetFogDepth",
+     "core/EGSDisplaySetGTEAmbient",
      "core/EGSDisplaySetTerrainFog",
      "core/EGSDisplayTextOverMovies",
      "core/EGSDisplayTransformWorldPointToScreen",
@@ -4021,6 +4029,7 @@
      "core/EGSGeometry_PointProjectOnPlane",
      "core/EGSGeometry_RayToMatrix",
      "core/EGSGeometry_ReverseTransformPoint",
+     "core/EGSGeometry_ReverseTransformSegment",
      "core/EGSGeometry_ReverseTransformVector",
      "core/EGSGeometry_RotationMatrixToAngleYXZ",
      "core/EGSGeometry_ScalarInterpolate",
@@ -4151,6 +4160,7 @@
      "core/GameSysFuzzyDistPt2Pt",
      "core/GetFuzzyDistancePoint2Point",
      "core/GetGlobalExcite",
+     "core/GetGroupMember",
      "core/GetMasterVolume",
      "core/GetPanChange",
      "core/GetSortOrder",
@@ -4209,6 +4219,7 @@
      "core/LevelSetLevelSpecificNpcID",
      "core/LevelSetLevelSpecificNpcID2",
      "core/LevelSetObjectiveInstructionsCallback",
+     "core/LevelSetupLights",
      "core/LosTransformFaceToWorld",
      "core/MovementAddGobj",
      "core/MovementBasicInfoReset",
@@ -4247,6 +4258,7 @@
      "core/NPCGetCamera",
      "core/NPCGetGrenadeLink",
      "core/NPCGetNumActive",
+     "core/NPCGetRouteDestination",
      "core/NPCInitHostageTaker",
      "core/NPCInitHotBoxGenerator",
      "core/NPCKneel",
@@ -4403,6 +4415,7 @@
      "core/TextSetWindowJustification",
      "core/TextSetWindowMini",
      "core/TextSpriteInitialize",
+     "core/Textstrlen",
      "core/ValidateHMD",
      "core/WeaponDoFiredCallback",
      "core/WeaponGetDeathAction",
@@ -4462,6 +4475,7 @@
      "core/sub_80030FA4",
      "core/sub_80035F44",
      "core/sub_800669B4",
+     "core/sub_80066A74",
      "core/sub_8006FB70",
      "core/sub_8007159C",
      "core/sub_80076380",
@@ -5452,26 +5466,26 @@
       "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
      ]
     ],
-    "inputs_sha256": "284a956f399abe8fa825d19d2ac26934e0b9b5f84b2e9b0a10f57e18e921607e"
+    "inputs_sha256": "75af7842fd811654995a0a54b8557fc00700035ca10f590952e5bfb3cb5f23b7"
    },
-   "sha256": "95cf39a92fcbe9fee2cdc50b84132b6d85f4b869b0bdfe74e7ff586c99568dff"
+   "sha256": "e69b0b56ebc5a161a1757098c3915b1eb28896c9addd50fe6c99ed5118843793"
   },
   "SCES_019.12_MAIN": {
    "evidence": {
     "profile_sha256": "f4e1e9fe7c73674ccb52457f160fb11c10ad82b82d23beb319e0f48ccf6a4672",
     "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
-    "elf_sha256": "276411fcd8252e6ece339debf0d8b1240764c605142e96c7b1dd38d7dcbd11a2",
-    "map_sha256": "50ae91297fafc7dbff287cef966dba45bfdde54cf75e1bc7ca4c1736547f3491",
-    "report_sha256": "e0efc5005afd43bc8d7aaf36480dc243e8b43ae4bb2d7603ec839d3d10b040a7",
+    "elf_sha256": "df3ca1b61dbbc3e99fdc46167dda20ac1ac596d97ede69aa714bd1b5713d38d9",
+    "map_sha256": "02bc67b9688e17e05307475d00585e35640624501b3715c54d21ee92294fa586",
+    "report_sha256": "d57c042b84c18b2062b37ef2d0f5fe9729549eaa7706a6e100af80c9aeae691b",
     "stats": {
-     "functions": 755,
-     "code": 166632,
+     "functions": 762,
+     "code": 167580,
      "assembly_functions": 13,
      "assembly_bytes": 2888,
      "sdk_functions": 29,
      "sdk_bytes": 4040,
      "data": 22162,
-     "storage_bytes": 36509
+     "storage_bytes": 36625
     },
     "units": [
      "core/AddFaceToFaceList",
@@ -5650,6 +5664,7 @@
      "core/EGSDisplaySetAmbient",
      "core/EGSDisplaySetFogColor",
      "core/EGSDisplaySetFogDepth",
+     "core/EGSDisplaySetGTEAmbient",
      "core/EGSDisplaySetTerrainFog",
      "core/EGSDisplayTextOverMovies",
      "core/EGSDisplayTransformWorldPointToScreen",
@@ -5735,6 +5750,7 @@
      "core/EGSGeometry_PointProjectOnPlane",
      "core/EGSGeometry_RayToMatrix",
      "core/EGSGeometry_ReverseTransformPoint",
+     "core/EGSGeometry_ReverseTransformSegment",
      "core/EGSGeometry_ReverseTransformVector",
      "core/EGSGeometry_RotationMatrixToAngleYXZ",
      "core/EGSGeometry_ScalarInterpolate",
@@ -5865,6 +5881,7 @@
      "core/GameSysFuzzyDistPt2Pt",
      "core/GetFuzzyDistancePoint2Point",
      "core/GetGlobalExcite",
+     "core/GetGroupMember",
      "core/GetMasterVolume",
      "core/GetPanChange",
      "core/GetSortOrder",
@@ -5923,6 +5940,7 @@
      "core/LevelSetLevelSpecificNpcID",
      "core/LevelSetLevelSpecificNpcID2",
      "core/LevelSetObjectiveInstructionsCallback",
+     "core/LevelSetupLights",
      "core/LosTransformFaceToWorld",
      "core/MovementAddGobj",
      "core/MovementBasicInfoReset",
@@ -5961,6 +5979,7 @@
      "core/NPCGetCamera",
      "core/NPCGetGrenadeLink",
      "core/NPCGetNumActive",
+     "core/NPCGetRouteDestination",
      "core/NPCInitHostageTaker",
      "core/NPCInitHotBoxGenerator",
      "core/NPCKneel",
@@ -6117,6 +6136,7 @@
      "core/TextSetWindowJustification",
      "core/TextSetWindowMini",
      "core/TextSpriteInitialize",
+     "core/Textstrlen",
      "core/ValidateHMD",
      "core/WeaponDoFiredCallback",
      "core/WeaponGetDeathAction",
@@ -6176,6 +6196,7 @@
      "core/sub_80030FA4",
      "core/sub_80035F44",
      "core/sub_800669B4",
+     "core/sub_80066A74",
      "core/sub_8006FB70",
      "core/sub_8007159C",
      "core/sub_80076380",
@@ -7166,26 +7187,26 @@
       "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
      ]
     ],
-    "inputs_sha256": "53148c77096c4742c96932563bb98f341e427ef282cadccce8f7517edfbf6390"
+    "inputs_sha256": "2b0ad0b952db95826f8b9e7ed4a60d5b1691b6721745880cbfd6da101eba1d87"
    },
-   "sha256": "64ec66e6b345f1778311f93fcb70c7dbd4a5e51dc93554846c7124b6fc90ca85"
+   "sha256": "7b791bd046bc3e7b19d3c50d550572339921365be020e554d77a5fb8c4ed2a77"
   },
   "SCES_019.14_MAIN": {
    "evidence": {
     "profile_sha256": "c64e6637b68660fbb1c63003e4e320846fa83c1d52d676b2b947a4a3561d91d0",
     "executable_sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
-    "elf_sha256": "ef03440f212b4d0d9d70a0ba01c577462195252a44b28902eca744a3389ed3d4",
-    "map_sha256": "a1590745b7b4d8ade4c4c47a6a0e074ba23eb0be7e3ae14d6cd29bec035cb15d",
-    "report_sha256": "94ba5de3d664cabb54d6c6e5859ffe40a5805a3de1358887e54be1bf3a193d47",
+    "elf_sha256": "496058f20fa4ca677da41fea6ffec3f3b1e050c82eed4bb6f1a59a01be40fd79",
+    "map_sha256": "ac57d4a29a0b47114411e75db2afe3d5a597ca0bf6d3be40819ac8c32e3cb960",
+    "report_sha256": "b52058ae8b0c7e5c6c3abecd8a40cb990886a74b03773164d72f3fb1797b8c4d",
     "stats": {
-     "functions": 755,
-     "code": 166632,
+     "functions": 762,
+     "code": 167580,
      "assembly_functions": 13,
      "assembly_bytes": 2888,
      "sdk_functions": 29,
      "sdk_bytes": 4040,
      "data": 22162,
-     "storage_bytes": 36509
+     "storage_bytes": 36625
     },
     "units": [
      "core/AddFaceToFaceList",
@@ -7364,6 +7385,7 @@
      "core/EGSDisplaySetAmbient",
      "core/EGSDisplaySetFogColor",
      "core/EGSDisplaySetFogDepth",
+     "core/EGSDisplaySetGTEAmbient",
      "core/EGSDisplaySetTerrainFog",
      "core/EGSDisplayTextOverMovies",
      "core/EGSDisplayTransformWorldPointToScreen",
@@ -7449,6 +7471,7 @@
      "core/EGSGeometry_PointProjectOnPlane",
      "core/EGSGeometry_RayToMatrix",
      "core/EGSGeometry_ReverseTransformPoint",
+     "core/EGSGeometry_ReverseTransformSegment",
      "core/EGSGeometry_ReverseTransformVector",
      "core/EGSGeometry_RotationMatrixToAngleYXZ",
      "core/EGSGeometry_ScalarInterpolate",
@@ -7579,6 +7602,7 @@
      "core/GameSysFuzzyDistPt2Pt",
      "core/GetFuzzyDistancePoint2Point",
      "core/GetGlobalExcite",
+     "core/GetGroupMember",
      "core/GetMasterVolume",
      "core/GetPanChange",
      "core/GetSortOrder",
@@ -7637,6 +7661,7 @@
      "core/LevelSetLevelSpecificNpcID",
      "core/LevelSetLevelSpecificNpcID2",
      "core/LevelSetObjectiveInstructionsCallback",
+     "core/LevelSetupLights",
      "core/LosTransformFaceToWorld",
      "core/MovementAddGobj",
      "core/MovementBasicInfoReset",
@@ -7675,6 +7700,7 @@
      "core/NPCGetCamera",
      "core/NPCGetGrenadeLink",
      "core/NPCGetNumActive",
+     "core/NPCGetRouteDestination",
      "core/NPCInitHostageTaker",
      "core/NPCInitHotBoxGenerator",
      "core/NPCKneel",
@@ -7831,6 +7857,7 @@
      "core/TextSetWindowJustification",
      "core/TextSetWindowMini",
      "core/TextSpriteInitialize",
+     "core/Textstrlen",
      "core/ValidateHMD",
      "core/WeaponDoFiredCallback",
      "core/WeaponGetDeathAction",
@@ -7890,6 +7917,7 @@
      "core/sub_80030FA4",
      "core/sub_80035F44",
      "core/sub_800669B4",
+     "core/sub_80066A74",
      "core/sub_8006FB70",
      "core/sub_8007159C",
      "core/sub_80076380",
@@ -8880,9 +8908,9 @@
       "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
      ]
     ],
-    "inputs_sha256": "b19f3b87b907d1869cc36bbcd366ab05ae9b9bb50d0a0b2454f45c0f21d72656"
+    "inputs_sha256": "6c5dd33715f71c376cb60182b23a8037b269ba99f111b4c630af0d1b5434c04b"
    },
-   "sha256": "c31ec7f22cc18b5802ff932e6d39275bafd77b1f50d7a3b060da75d64026bc9b"
+   "sha256": "43def059a8e6cdb1ade5420cfcf29143ccb5306ee44c755d895a4bedeb320fe4"
   }
  }
 }
