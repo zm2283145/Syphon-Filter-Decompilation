@@ -9,14 +9,16 @@
    "address": "0x80014DDC",
    "name": "main",
    "evidence": [
-    "startup_main_call"
+    "startup_main_call",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
    "address": "0x80014E14",
-   "name": "sub_80014E14",
+   "name": "MainLoop",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
@@ -45,9 +47,10 @@
   },
   {
    "address": "0x800155DC",
-   "name": "sub_800155DC",
+   "name": "SysInit",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
@@ -163,9 +166,10 @@
   },
   {
    "address": "0x800166F8",
-   "name": "sub_800166F8",
+   "name": "SfSysStateApply",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
@@ -244,10 +248,11 @@
   },
   {
    "address": "0x80016B14",
-   "name": "unidentified_code_80016B14",
+   "name": "SysStopMovie",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "prior_US_address_label_conflicts_with_retained_SysStopMovie_call"
+    "prior_US_address_label_conflicts_with_retained_SysStopMovie_call",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
@@ -2431,9 +2436,10 @@
   },
   {
    "address": "0x8002AB24",
-   "name": "unidentified_code_8002AB24",
+   "name": "ObjectDoMovieEx",
    "evidence": [
-    "unidentified_code_after_reconstructed_function"
+    "unidentified_code_after_reconstructed_function",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
@@ -3762,9 +3768,10 @@
   },
   {
    "address": "0x8003BCBC",
-   "name": "unidentified_code_8003BCBC",
+   "name": "InterfaceSetup",
    "evidence": [
-    "unidentified_boundary_after_shared_C_function"
+    "unidentified_boundary_after_shared_C_function",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
@@ -3785,9 +3792,10 @@
   },
   {
    "address": "0x8003CA4C",
-   "name": "sub_8003CA4C",
+   "name": "InterfacePlaceRadarBlip",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
@@ -3870,9 +3878,10 @@
   },
   {
    "address": "0x8003D86C",
-   "name": "sub_8003D86C",
+   "name": "InterfacePlaceRadarBomb",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
@@ -3902,16 +3911,18 @@
   },
   {
    "address": "0x8003E500",
-   "name": "sub_8003E500",
+   "name": "InterfaceMetersUpdate",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
    "address": "0x8003EC70",
-   "name": "sub_8003EC70",
+   "name": "InterfacePlaceRadarHeading",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
@@ -4057,9 +4068,10 @@
   },
   {
    "address": "0x80040B3C",
-   "name": "sub_80040B3C",
+   "name": "InterfaceStartCountdown",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
@@ -4168,7 +4180,15 @@
   },
   {
    "address": "0x80041a6c",
-   "name": "unidentified_code_80041A6C",
+   "name": "InterfaceModeRadarAnimate",
+   "evidence": [
+    "unidentified_boundary_after_shared_C_function",
+    "pal_selected_regional_C_round69"
+   ]
+  },
+  {
+   "address": "0x800421CC",
+   "name": "unidentified_code_800421CC",
    "evidence": [
     "unidentified_boundary_after_shared_C_function"
    ]
@@ -5390,9 +5410,10 @@
   },
   {
    "address": "0x80054A34",
-   "name": "unidentified_code_80054A34",
+   "name": "ParticleDisplayPolyFlat4",
    "evidence": [
-    "unidentified_boundary_after_shared_C_function"
+    "unidentified_boundary_after_shared_C_function",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
@@ -6155,9 +6176,10 @@
   },
   {
    "address": "0x800621CC",
-   "name": "unidentified_code_800621CC",
+   "name": "NPCObjDispatch",
    "evidence": [
-    "unidentified_boundary_after_shared_C_function"
+    "unidentified_boundary_after_shared_C_function",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
@@ -8065,9 +8087,10 @@
   },
   {
    "address": "0x80083084",
-   "name": "sub_80083084",
+   "name": "StreamSynchronous",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
@@ -8195,30 +8218,34 @@
   },
   {
    "address": "0x8008416C",
-   "name": "sub_8008416C",
+   "name": "TextClipSegmentX",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
    "address": "0x800842F8",
-   "name": "sub_800842F8",
+   "name": "TextClipSegmentY",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
    "address": "0x80084488",
-   "name": "sub_80084488",
+   "name": "TextClipSegmentToWindow",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
    "address": "0x80084764",
-   "name": "sub_80084764",
+   "name": "TextPlaceObjectLabel",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
@@ -8231,9 +8258,10 @@
   },
   {
    "address": "0x80085004",
-   "name": "sub_80085004",
+   "name": "TextInitialize",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
@@ -8286,9 +8314,10 @@
   },
   {
    "address": "0x800856DC",
-   "name": "sub_800856DC",
+   "name": "TextSetWindowMini",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
@@ -8870,16 +8899,25 @@
   },
   {
    "address": "0x8008C028",
-   "name": "sub_8008C028",
+   "name": "StringMissionFailedMsg",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "pal_selected_regional_C_round69"
+   ]
+  },
+  {
+   "address": "0x8008C04C",
+   "name": "unidentified_code_8008C04C",
+   "evidence": [
+    "unidentified_boundary_after_shared_C_function"
    ]
   },
   {
    "address": "0x8008C204",
-   "name": "sub_8008C204",
+   "name": "StringContactMeiXingMsg",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
@@ -10917,16 +10955,18 @@
   },
   {
    "address": "0x800C9580",
-   "name": "sub_800C9580",
+   "name": "EGSDisplaySortFade",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
    "address": "0x800C97D8",
-   "name": "sub_800C97D8",
+   "name": "EGSDisplaySortFogScrim",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
@@ -11676,16 +11716,18 @@
   },
   {
    "address": "0x800CDF48",
-   "name": "sub_800CDF48",
+   "name": "iEGSDisplayFromLetterbox",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
    "address": "0x800CE030",
-   "name": "sub_800CE030",
+   "name": "iEGSDisplayToLetterbox",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
@@ -12247,9 +12289,10 @@
   },
   {
    "address": "0x800D7EE4",
-   "name": "sub_800D7EE4",
+   "name": "EGSDeviceSetVideoType",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
@@ -12263,16 +12306,18 @@
   },
   {
    "address": "0x800D7F84",
-   "name": "sub_800D7F84",
+   "name": "EGSDeviceGraphicsInit",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
    "address": "0x800D8070",
-   "name": "sub_800D8070",
+   "name": "EGSDeviceGraphicsReInit",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "pal_selected_regional_C_round69"
    ]
   },
   {
