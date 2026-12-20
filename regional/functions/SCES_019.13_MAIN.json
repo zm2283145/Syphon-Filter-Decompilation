@@ -24497,6 +24497,79 @@
     "manifest": "regional/proofs/SCES_019.13_MAIN/round57-000.json",
     "sha256": "0c50959b05bca310ea8c397555c85215fd0de29123c45eccd1ccaf36a2db671e"
    }
+  },
+  {
+   "name": "AUTOPICKUPObjDispatch",
+   "address": "0x8008dfc4",
+   "us_address": "0x8008D990",
+   "size": 1160,
+   "target_sha256": "83eac6c36c90ee9421c26446b1802b47dd890d56dd8b7c54838876254290274b",
+   "source_path": "src/main/pickup.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo,gObjPlayer"
+   ],
+   "rodata": {
+    "address": "0x800135b8",
+    "size": 168,
+    "target_sha256": "68801615fe312fcd2b00034a6181f14c887e16d123409bf4bf1c35f9ae629f3b"
+   },
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round58-000.json",
+    "sha256": "279028671700001d050baf75f21d15cc81a63fce3ea4f7d412e48441d206b993"
+   }
+  },
+  {
+   "name": "sub_8008DE28",
+   "address": "0x8008e45c",
+   "us_address": "0x8008DE28",
+   "size": 1028,
+   "target_sha256": "e84cb266d2c931afb3ec59ac47a9856b530e3064707b1b05fed3c00f7279081c",
+   "source_path": "src/main/pickup.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,gSysInfo,gObjectMovieDoneCallback,SfInitComputerObject_8014EE38"
+   ],
+   "rodata": {
+    "address": "0x80013660",
+    "size": 176,
+    "target_sha256": "9d8fea6e5bea30936adf986cee4ce6c25ce9211970ce9a84956f015020a3e636"
+   },
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round58-000.json",
+    "sha256": "ed5b04ef3a9d153c443290699a65714064f0df09035dadffdef5e334fca9e360"
+   }
+  },
+  {
+   "name": "sub_80091D08",
+   "address": "0x8009233c",
+   "us_address": "0x80091D08",
+   "size": 1456,
+   "target_sha256": "d6975cea4509aa1deaae1413a9d2e2929cfb42bdd7bd35c8dcf598ec41035907",
+   "source_path": "src/main/pickup.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo,gameObjectsModelInfo,gPlayerOffset,SfOvlEntry_80150E9C"
+   ],
+   "rodata": {
+    "address": "0x80013c40",
+    "size": 164,
+    "target_sha256": "b3b984565810b8b763ff3682834cfee39d96e0f882160206dcd82cb6110db190",
+    "unowned_alignment_pad": {
+     "bytes": 4,
+     "reason": "Only the 41 dispatch entries belong to this function. The existing D_800133E0 Data record remains unchanged."
+    }
+   },
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round58-000.json",
+    "sha256": "2964c22ccef4adeeb83f616821ec4c9f44432a30efbed6d64803eab09920e0fa"
+   }
   }
  ],
  "external_functions": [
@@ -32504,10 +32577,31 @@
    "size": 8,
    "access_width": 4,
    "identity_evidence": "Original text at SysExecute +288 copied into D_8010D024, directly before the retained stall format. Minimum access only. No allocation or data credit."
+  },
+  {
+   "name": "SfOvlEntry_8014EDBC",
+   "address": "0x8014fae4",
+   "size": 4,
+   "inferred_type": "Authored INIT-only opaque code-entry view",
+   "identity_evidence": "AUTOPICKUPObjDispatch message 2 calls the entry at the verified AUTOPICKUPObjInit position in the physical INIT image. Checked US object and both originals, adjacent function boundaries and dispatch table slots. No credit for the provider, data, other overlays or residency."
+  },
+  {
+   "name": "SfInitComputerObject_8014EE38",
+   "address": "0x8014fb60",
+   "size": 4,
+   "inferred_type": "Authored INIT-only opaque code-entry view",
+   "identity_evidence": "sub_8008DE28 message 2 calls the entry at the verified COMPUTERObjInit position in the physical INIT image. Checked US object and both originals, adjacent function boundaries and dispatch table slots. No credit for the provider, data, other overlays or residency."
+  },
+  {
+   "name": "SfOvlEntry_80150E9C",
+   "address": "0x80151bc4",
+   "size": 4,
+   "inferred_type": "Authored INIT-only opaque code-entry view",
+   "identity_evidence": "sub_80091D08 message 2 calls the entry at the verified InitConfigureSwitchObject position in the physical INIT image. Checked US object and both originals, adjacent function boundaries and dispatch table slots. No credit for the provider, data, other overlays or residency."
   }
  ],
- "verified_functions": 1632,
- "verified_bytes": 574172,
+ "verified_functions": 1635,
+ "verified_bytes": 577816,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -33271,6 +33365,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round57-000.json",
      "sha256": "1953bf1e68fafcde49dfc32ac8bd16c896429513f253ea91872e5e4f4f9e8023"
+    }
+   ]
+  },
+  {
+   "round": "round58",
+   "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+   "functions": 3,
+   "regional_verification_bytes": 3644,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round58-000.json",
+     "sha256": "8983b8c741ad20db2ebf6d22308400d7a51ee49bcc831de1a961edddc4265f2d"
     }
    ]
   }

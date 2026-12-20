@@ -922,6 +922,23 @@ callback before calling its saved value. All eight signed division exception
 exits remain explicit. The indirect calls establish local continuations only.
 No credit is claimed for runtime callback targets, data or overlays.
 
+Round58 verifies **three Italian MAIN dispatchers and 3,644 bytes**.
+The [proofs](../regional/proofs/SCES_019.13_MAIN/round58-000.json)
+cover 27 complete linked functions in each of two focused builds.
+The dispatch table selects the automatic pickup at index 99, the computer
+at indices 4 and 5 and the switch handler at indices 46 and 89. All five
+indirect calls use the same callback words as the retained setters.
+
+The physical INIT constructor chains identify each message 2 call. The
+retained target and door handlers establish neighboring boundaries.
+No runtime callback or overlay credit is included.
+
+The apparent entry at `0x8008dfe8` lies 36 bytes inside the pickup handler.
+Its sole aligned JAL producer at `0x800ac82c` lies inside the authenticated
+embedded PCHAN.HOG. The inventory retains the rejected entry, the producer
+and the asset digest. The provisional count decreases by one. The original
+code denominator and all previously verified functions remain unchanged.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
