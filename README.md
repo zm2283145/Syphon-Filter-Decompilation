@@ -1,6 +1,15 @@
 # Syphon Filter Decompilation
 
 [![ByteMatch](https://bytematch.dev/zm2283145/SyphonFilter-xport.svg?version=SCUS_942.40_MAIN&category=core&label=Main%20core%20matched&measure=matched_code_percent)](https://bytematch.dev/zm2283145/SyphonFilter-xport/SCUS_942.40_MAIN?category=core)
+[![US code linked](https://bytematch.dev/zm2283145/SyphonFilter-xport.svg?version=SCUS_942.40_MAIN&category=core&label=US%20code%20linked&measure=complete_code_percent)](https://bytematch.dev/zm2283145/SyphonFilter-xport/SCUS_942.40_MAIN?category=core)
+[![US data matched](https://bytematch.dev/zm2283145/SyphonFilter-xport.svg?version=SCUS_942.40_MAIN&category=core&label=US%20data%20matched&measure=matched_data_percent)](https://bytematch.dev/zm2283145/SyphonFilter-xport/SCUS_942.40_MAIN?category=main_data)
+[![US data linked](https://bytematch.dev/zm2283145/SyphonFilter-xport.svg?version=SCUS_942.40_MAIN&category=core&label=US%20data%20linked&measure=complete_data_percent)](https://bytematch.dev/zm2283145/SyphonFilter-xport/SCUS_942.40_MAIN?category=main_data)
+
+Both US revisions link all **1,021,384 tracked code bytes** and
+**153,612 of 153,656 tracked data bytes** across MAIN and the supported
+overlay scopes. Four alignment tails account for the 44-byte difference.
+See [published link coverage](docs/BYTEMATCH.md#published-link-coverage)
+for the two-disc checks, the five partial PAL links and the data ranges.
 
 The PS1 matching build produces a genuine objdiff report for ByteMatch.
 The authenticated supplied US retail executable is the required target.
@@ -36,7 +45,7 @@ retail-publication prerequisites or additional unique reconstruction credit.
 | Supplied build | Tracker version | Matched main-core functions | Main-core exact bytes |
 | --- | --- | ---: | ---: |
 | US supplied base | `SCUS_942.40_MAIN` | 2,356 / 2,356 | 817,724 / 817,724 (100%, including assembly and SDK) |
-| US v1.1 (identical executable) | `SCUS_942.40_REV1_MAIN` | 389 / 2,006 | 48,500 / 817,856 (5.93%) |
+| US v1.1 (verified identical input) | `SCUS_942.40_REV1_MAIN` | 2,356 / 2,356 | 817,724 / 817,724 (100%, shared US inventory) |
 | Japan | `SLPS_022.16_MAIN` | 1,424 / 2,081 | 480,172 / 818,168 (58.69%) |
 | PAL English | `SCES_019.10_MAIN` | 1,482 / 2,126 | 490,676 / 819,316 (59.89%) |
 | PAL French | `SCES_019.11_MAIN` | 1,472 / 2,122 | 489,464 / 817,600 (59.87%) |

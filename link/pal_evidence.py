@@ -58,18 +58,32 @@ def _profile(root, version):
     return profile, ledger
 
 
-def _data_rows(root, profile, evidence):
-    inventory = _read(root / 'config/main_data.json')['objects']
-    sources = {row['name']: row for row in inventory}
+def initialized_ranges(version, root=ROOT):
+    """Disjoint initialized sections, including unresolved gaps in each."""
+    if version not in PAL:
+        return {}
+    _load(version, root)
+    profile, _ = _profile(Path(root), version)
+    lower, upper = _read(Path(root) / 'link/pal.json')['versions'][version]['evidence']['initialized_range']
+    return _ranges(profile, lower, upper)
+
+
+def _ranges(profile, lower, upper):
     start = int(profile['text_start'], 16)
     end = int(profile['text_end_exclusive'], 16)
     gp = int(profile['global_pointer'], 16)
-    # A regional GP marks the data/sdata split. No scope can extend
-    # into the witnessed startup clear interval or the core text range.
+    if not 0x80000000 <= lower < start < end <= gp < upper:
+        raise ValueError('Invalid PAL initialized ranges')
+    return {'.rdata': (lower, start), '.data': (end, gp), '.sdata': (gp, upper)}
+
+
+def _data_rows(root, profile, evidence):
+    inventory = _read(root / 'config/main_data.json')['objects']
+    sources = {row['name']: row for row in inventory}
     lower, upper = evidence['initialized_range']
-    ranges = {'.rdata': (lower, start), '.data': (end, gp), '.sdata': (gp, upper)}
-    if len(inventory) != len(sources) or not 0x80000000 <= lower < start < end <= gp < upper:
-        raise ValueError('Invalid PAL initialized ranges or inventory')
+    ranges = _ranges(profile, lower, upper)
+    if len(inventory) != len(sources):
+        raise ValueError('Invalid PAL initialized inventory')
     rows = []
     seen = set()
     previous = lower

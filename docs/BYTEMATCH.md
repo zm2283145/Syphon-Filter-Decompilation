@@ -2,7 +2,7 @@
 
 Project: [Syphon Filter Decompilation](https://bytematch.dev/zm2283145/SyphonFilter-xport).
 The owner registered it. CI publishes one **VERSION_report** artifact per version, containing
-`report.json` and the optional `functional.json`. Only successful default-branch
+`report.json`, `functional.json` and `link-scope.json`. Only successful default-branch
 push runs become history, per the [official guide](https://bytematch.dev/docs/getting-started).
 The original `SCUS_942.40_MAIN` entry is preserved. Japan, five PAL releases and
 the separately labeled US v1.1 input have their own entries under this project;
@@ -11,13 +11,74 @@ The registered tracker retains the older `SyphonFilter-xport` URL slug, while
 GitHub uses `Syphon-Filter-Decompilation`. Links use the existing tracker so
 its published history is preserved.
 
+## Published link coverage
+
+After each matching job verifies its original objdiff and provenance files,
+`python link/publish.py --version VERSION` builds the upload in
+`local/build/bytematch/VERSION/linked/`. It sets `metadata.complete` only on
+whole units in the audited link, then totals the linked bytes for every
+category and the project. It leaves the input report, code-matching
+denominator and functional list intact. The US views share the verified US
+functional list. The counters do not imply runtime reachability or a boot test.
+
+Use `[bytematch-all]` in the head commit message on a default-branch push
+to include Japan and all five PAL releases. Ordinary pushes run the US
+jobs. Manual runs also build the regional artifacts. Before relying on
+the dashboard, check the individual upload jobs and the live version
+measures. Supplemental jobs can fail independently.
+
+### United States
+
+The two disc revisions passed the same executable and overlay audit.
+Both published reports use the full primary inventory. The original
+389-function revision 1.1 regional build remains an independent check.
+The switched image covers all 1,021,384 code bytes and 153,612 of the
+153,656 matched data bytes. Four matched-only section tails are separate
+units, with 14 bytes each after the sine and arctangent tables and eight
+each after the two reverb tables. These 44 bytes are distinct from the
+four unclassified bytes in the TCACHE file outside the report inventory.
+
+`python link/us_evidence.py` checks the recorded target and range inventory.
+With the original inputs, `python link/us_evidence.py --joint local/build/ps1/joint`
+also replays the private switched-image audit. A changed reviewed ELF
+requires a new fingerprint and evidence review.
+
+### PAL and Japan
+
+The PAL link includes assembly and SDK routines that share provisional
+objdiff ranges with other code. Only whole verified C units earn published
+link credit. The artifact's `link-scope.json` records the larger joint
+totals separately. The following table counts MAIN only.
+
+| PAL release | Whole C units | Linked C bytes | Joint providers including SDK and assembly | Joint code bytes | Matched and linked data / initialized range |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Italian | 778 | 176,308 | 826 | 184,004 | 22,370 / 101,360 |
+| English | 688 | 153,688 | 730 | 160,616 | 22,170 / 100,684 |
+| French | 684 | 152,432 | 726 | 159,360 | 22,162 / 101,264 |
+| German | 684 | 152,432 | 726 | 159,360 | 22,162 / 101,388 |
+| Spanish | 684 | 152,432 | 726 | 159,360 | 22,162 / 101,624 |
+
+The PAL initialized scope runs from the executable load address up to
+the start of text, then from the end of text to the startup clear range.
+GP separates the latter into data and small data. Only non-overlapping
+initializers reproduced at their original addresses earn credit. Gaps
+including unassigned alignment stay in the denominator. Startup-cleared
+storage, the embedded archive inside text and unmapped overlay data earn
+no data credit. Japan retains its verified matching inventory without
+new link or data claims.
+
+Check the PAL evidence with `python link/pal_evidence.py --verify`.
+After rebuilding the regional ledgers with private inputs, use
+`python link/pal_evidence.py --relink --sdk-dir PATH` to compare the links.
+The offline evidence checks require no game files or SDK distribution.
+
 ## Coverage
 
 The `core` category of `SCUS_942.40_MAIN` covers the supplied retail executable's main core
 `.text`, from `0x8001457C` to `0x801028A4` exclusive (975,656 bytes), minus
 the embedded HOG archive and 132 bytes of inline data, leaving 817,724 code bytes. Unknown code ranges remain in this
 category's denominator. Startup before this core
-and main-executable data remain outside it. This is not whole-game completion.
+remains outside the code denominator. MAIN data contributes to the separate data measure. This is not whole-game completion.
 Boundary evidence and hashes are in `config/ps1_matching.json`.
 
 The primary US 1.0 report includes `overlays` and 18 individual
@@ -58,12 +119,12 @@ build/report groupings rather than original compilation units.
 The primary report records the current span count in the `core` category's `total_functions`. An unknown
 range unit can contain many functions. The unit count changes as functions are
 split out for compilation and does not estimate remaining tasks or source files.
-Use `matched_code_percent` in category `core` for main progress. No data is in
-the `core` category; main executable data is the separate `main_data` category.
+Use `matched_code_percent` in category `core` for main progress. The `core` category includes
+executable data, also available separately under `main_data`.
 Overlay data is partitioned and credited from source by `config/overlay_data.json`
 (see "Overlay data" below).
-Units remain incomplete because this is a partial build. Reconstructed source
-paths point into `src/main/` or `src/overlays/`; unknown ranges point at `src/xport/`.
+Raw matching units start incomplete. The publication step applies the
+independent link proof. Unknown code ranges point at `src/xport/`.
 
 The initial report in commit `92f5af1` used twelve real functions and eight
 coarse placeholder ranges, producing a misleading 20-function total and 60%
