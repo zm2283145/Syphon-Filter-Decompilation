@@ -4386,6 +4386,62 @@ def queued_cas_inputs(init, selected, needed, edges, targets, entries=QUEUED_CAS
     return rows
 
 
+INTERFACE_MODES = ('InterfaceModeRadarAnimate', 'InterfaceModeScopeAnimate',
+                   'InterfaceModeNightvisionAnimate', 'InterfaceModeMenuAnimate',
+                   'InterfaceModeInfraredAnimate', 'sub_80044780', 'sub_800447E4')
+
+
+def check_interface_modes(table, handlers):
+    data, refs = word_relocations(table)
+    expected = {4 * i: [(name, 2, 0, 0)] for i, name in enumerate(INTERFACE_MODES)}
+    if (table.start != 0x80011b8c or table.size != 28 or data != bytes(28) or refs != expected
+            or any(table.bindings.get(name) != handlers[name].start or not handlers[name].code
+                   or handlers[name].bank != 'MAIN' for name in INTERFACE_MODES)):
+        raise ValueError('Unexpected interface mode table')
+
+
+def interface_calls(folder, pool, imports, targets, gp, first, direct):
+    """Check the seven animators with TITLE and INIT present at their disjoint addresses."""
+    names = {u.name: k for k, u in pool.items()}
+    table = 'D_80011B8C'
+    required = {table, 'InterfaceAnimate', 'InterfaceForceOff', *INTERFACE_MODES,
+                'InitAnimateModeSixScreen', 'AnimateMemCardScreen'}
+    if len(names) != len(pool) or not required <= names.keys():
+        raise ValueError('Missing or duplicated interface providers')
+    check_interface_modes(pool[names[table]], {name: pool[names[name]] for name in INTERFACE_MODES})
+    forwards = (('sub_80044780', 'INIT', 'InitAnimateModeSixScreen', 'SfOvlEntry_8014E1B8'),
+                ('sub_800447E4', 'TITLE', 'AnimateMemCardScreen', 'SfOvlEntry_80146DE8'))
+    for caller, bank, name, symbol in forwards:
+        entry = pool[names[name]]
+        if entry.bank != bank or not entry.code:
+            raise ValueError('Unexpected interface bank: ' + name)
+        overlay_call_bytes(pool[names[caller]], 0x38, symbol, 0x02002021, entry)
+    trace = {}
+    closed, _, _ = select_providers(pool, imports, trace)
+    needed, todo = set(), [names['InterfaceForceOff']]
+    while todo:
+        key = todo.pop()
+        if key not in needed:
+            needed.add(key)
+            todo.extend(trace['edges'][key])
+    if not needed <= set(closed) or not required <= {pool[k].name for k in needed}:
+        raise ValueError('Missing interface dependencies')
+    selected = {k: pool[k] for k in sorted(needed)}
+    final = {}
+    linked, missing = link(folder, 'INTERFACE-call', selected, imports, targets, gp, trace=final)
+    edges = final['edges']
+    callers = {k for k in linked if first in edges[k]}
+    crossings = {(pool[k].name, pool[j].name) for k in linked if pool[k].bank == 'MAIN'
+                 for j in edges[k] if pool[j].bank != 'MAIN'}
+    if (missing or set(linked) != needed or not callers or not callers <= direct.keys()
+            or any(first + 1 in edges[k] for k in linked if k != first)
+            or crossings != {(caller, name) for caller, _, name, _ in forwards}):
+        raise ValueError('Invalid interface proof')
+    return dict(image='INTERFACE-call.elf', modes=list(INTERFACE_MODES),
+                functions=['InterfaceAnimate', 'InterfaceForceOff', *INTERFACE_MODES[-2:]],
+                overlays={bank: name for _, bank, name, _ in forwards})
+
+
 def queue_links(folder, units, imports, targets, gp, report):
     """Keep call-path evidence separate from all ordinary provider and byte counts."""
     post, = (u for u in units if u.bank == 'MAIN' and u.name == 'sub_80015364')
@@ -4410,6 +4466,7 @@ def queue_links(folder, units, imports, targets, gp, report):
     base = {**candidates['MAIN'], **parts}
     main, _, _ = select_providers(base, local)
     resident = {k: base[k] for k in main}
+    interface = resident.copy()
     for bank in report:
         pool = resident if bank == 'MAIN' else {**resident, **candidates[bank]}
         trace = {}
@@ -4464,6 +4521,11 @@ def queue_links(folder, units, imports, targets, gp, report):
                                                 callers=list(priorities))
         if bank == 'MAIN':
             report[bank]['uncredited_queue']['cas_callbacks'] = list(callbacks.values())
+        elif bank in ('INIT', 'TITLE'):
+            interface.update(selected)
+    extra = {'D_80011B8C', 'InterfaceAnimate', 'InterfaceForceOff', *INTERFACE_MODES[-2:]}
+    interface.update((k, u) for k, u in candidates['MAIN'].items() if u.name in extra)
+    report['MAIN']['uncredited_interface'] = interface_calls(folder, interface, local, expected, gp, first, direct)
 
 
 def init_dependencies(units, own, imports, closed, edges):

@@ -1278,6 +1278,18 @@ them in `MAIN.uncredited_queue.cas_callbacks`.
 | 51 | 25 | `PlayerOpenDoorCASAnimCB` |
 | 128 | 50 | `SoundPlayXACASAnimCB` |
 
+`INTERFACE-call.elf` links `InterfaceForceOff`, `InterfaceAnimate`
+and all seven callbacks under a separate bank assumption. Modes one
+through five select radar, scope, night vision, menu and infrared.
+The sixth wrapper at `0x80044780` calls INIT's `InitAnimateModeSixScreen`.
+The seventh at `0x800447E4` calls TITLE's `AnimateMemCardScreen`.
+Both overlays fit in this image because TITLE ends at `0x8014B5F8`
+and INIT starts at `0x8014C0A8`. The link checks the seven word
+relocations, the two overlay calls with their delay slots and the
+queued dependencies. `MAIN.uncredited_interface` records this result
+separately. The link does not establish which overlays are loaded
+at a particular frame.
+
 The scope setup loop builds 26 four-point polygons at `0x8011C498`.
 Zoom bars use eight of them beginning at index eight. The following
 two triangles start at `0x8011C840` and use a 28-byte stride. The demo

@@ -2294,6 +2294,32 @@ def test_hud_modes_split_only_after_seven_relocated_callbacks(tmp_path):
     assert joint.close(dict(enumerate(units)), refs)[0] == [1, 2]
 
 
+def test_interface_table_requires_seven_ordered_resident_code_relocations(monkeypatch):
+    addresses = (0x800410d0, 0x80041830, 0x800426a0, 0x8004308c, 0x80044008, 0x80044780, 0x800447e4)
+    table = unit('D_80011B8C', 0x80011b8c, False, **dict(zip(joint.INTERFACE_MODES, addresses)))
+    table.row['size'] = 28
+    handlers = {name: unit(name, addr) for name, addr in table.bindings.items()}
+    raw = bytearray(28)
+    refs = {4 * i: [(name, 2, 0, 0)] for i, name in enumerate(joint.INTERFACE_MODES)}
+    monkeypatch.setattr(joint, 'word_relocations', lambda _: (raw, refs))
+    joint.check_interface_modes(table, handlers)
+    refs[20], refs[24] = refs[24], refs[20]
+    with pytest.raises(ValueError, match='interface mode table'):
+        joint.check_interface_modes(table, handlers)
+    refs[20], refs[24] = refs[24], refs[20]
+    raw[24] = 4
+    with pytest.raises(ValueError, match='interface mode table'):
+        joint.check_interface_modes(table, handlers)
+    raw[24] = 0
+    handlers['sub_800447E4'].bank = 'TITLE'
+    with pytest.raises(ValueError, match='interface mode table'):
+        joint.check_interface_modes(table, handlers)
+    handlers['sub_800447E4'].bank = 'MAIN'
+    handlers['InterfaceModeScopeAnimate'].code = False
+    with pytest.raises(ValueError, match='interface mode table'):
+        joint.check_interface_modes(table, handlers)
+
+
 def test_scope_uses_distinct_quad_triangle_and_sprite_layouts():
     targets = {}
 
