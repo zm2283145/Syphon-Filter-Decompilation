@@ -108,7 +108,10 @@ def camera_storage(folder, version, ledger, bindings, providers, image):
                 0x27bdff98, 0x8fb7007c, 0x24060d48, 0x02e03821):
             raise ValueError('Different camera view forwarding or clear size')
         address = labels['gCamera']
-        check_views(cfg['global_symbols'], address, cfg is us or version['version'] == ITALIAN)
+        # The rectangle view is allowed wherever the ledger binds it; setup_window
+        # requires it to sit exactly one word after the camera pointer.
+        check_views(cfg['global_symbols'], address,
+                    cfg is us or version['version'] == ITALIAN or 'SfGcData_80115D88' in labels)
         camera_access(caller, address, gp)
         setup_window(raw, labels, gp)
         data = extract(raw, address, 12)
