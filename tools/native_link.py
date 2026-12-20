@@ -44,6 +44,7 @@ class Unit:
     peers: set = field(default_factory=set)
     numeric: dict = field(default_factory=dict)
     init_bounds: tuple[int, int] | None = None
+    npc_boundary: int | None = None
 
     @property
     def start(self):
@@ -3624,6 +3625,52 @@ def inspect(unit, output):
     return imports
 
 
+CHOPPER_NPC = 'sf_chopper_npc_8014B9D8'
+
+
+def bind_chopper_npc(units, imports, scopes, targets):
+    """Place the NPC pointer exactly at the end of initialized CHOPPER data."""
+    bounds, = (s['storage_bounds'] for s in scopes if s['id'] == 'CHOPPER')
+    names = {units[k].name: k for k in imports if units[k].bank == 'CHOPPER'}
+    key = names['ChopperObjectInit']
+    last = names['D_CHOPPER_8014B9D0']
+    caller, end = units[key], units[last]
+    symbol = CHOPPER_NPC
+    if (not bounds or bounds[0] != 0x8014b9d8 or end.code or end.storage or end.padding
+            or end.size != 8 or end.start + end.size != bounds[0]
+            or caller.bindings.get(symbol) != bounds[0]):
+        raise ValueError('Invalid CHOPPER NPC boundary')
+    elf = read_elf(caller.path)
+    code, = (s['data'] for s in elf['sections'] if s['name'] == '.text')
+    rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
+    pairs = [(off, info & 255, struct.unpack_from('<I', code, off)[0])
+             for off, info in struct.iter_unpack('<II', rel)
+             if elf['symbols'][info >> 8]['name'] == symbol]
+    refs = {(symbol, 5, 0), (symbol, 6, 0), (symbol, 6, 36), (symbol, 6, 56)}
+    if (pairs != [(0x210, 5, 0x3c020000), (0x214, 6, 0x24420000),
+                  (0x294, 5, 0x3c010000), (0x298, 6, 0xac220024),
+                  (0x2a4, 5, 0x3c010000), (0x2a8, 6, 0xa42b0038)]
+            or {r for r in imports[key] if r[0] == symbol} != refs):
+        raise ValueError('Unexpected CHOPPER NPC relocation')
+    check_storage_words(targets, 'CHOPPER', caller.name, 0x210, 0x3c028015, 0x2442b9d8, 0x3c018015,
+                        0xac20bb44, 0x3c018015, 0xac20bb48, 0x3c018015, 0xac20bb4c, 0x3c018015,
+                        0xac20bb74, 0x3c018015, 0xac20bb7c, 0xac82001c)
+    required = {last}
+    for displacement, site, width in ((36, 0x298, 4), (56, 0x2a8, 2)):
+        address = bounds[0] + displacement
+        matches = [k for k in names.values() if units[k].storage and units[k].start == address
+                   and units[k].size == width and address + width <= bounds[1]
+                   and units[k].row.get('witness') == ('CHOPPER', caller.name, site, symbol)]
+        if len(matches) != 1:
+            raise ValueError('Missing CHOPPER NPC field')
+        required.add(matches[0])
+    # Keep all three original relocation pairs. The pointer itself has no
+    # storage claim. Only the timer word and rate halfword are accessed.
+    caller.npc_boundary = last
+    caller.peers.update(required)
+    imports[key] -= refs
+
+
 def bind_init_size(units, imports, scopes):
     """ClearHeapBelow subtracts the overlay length in words, not a RAM pointer."""
     scope, = (s for s in scopes if s['id'] == 'INIT')
@@ -3818,6 +3865,14 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
                 or any(units[k].storage or units[k].code for k in cache_bounds)):
             raise ValueError('Invalid texture cache boundaries')
         lines.append(f'_tcache_size = ADDR(.u{level}) - ADDR(.u{cache});')
+    endings = {packet_end: 'SfData_801550E0'} if packet_end is not None else {}
+    for k in keys:
+        marker = units[k].npc_boundary
+        if marker is not None:
+            if (bank != 'CHOPPER' or marker not in keys or units[marker].bank != bank
+                    or units[k].name != 'ChopperObjectInit' or units[k].bank != bank):
+                raise ValueError('Unexpected CHOPPER boundary owner')
+            endings[marker] = CHOPPER_NPC
     assignments = defaultdict(list)
     for name, (key, address) in aliases.items():
         assignments[key].append(f'{name} = . + {address - units[key].start};')
@@ -3827,7 +3882,7 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
             lines.append(f'.t{key} {u.table["address"]} : SUBALIGN(4) {{ {key}.o(.rodata) }}')
         inputs = '.bss' if u.storage else '.text .data .sdata .rodata .rdata'
         lines.append(f'.u{key} {u.start:#x} : SUBALIGN(1) {{ {" ".join(assignments[key])} '
-                     f'{key}.o({inputs})' + (' SfData_801550E0 = .;' if key == packet_end else '') + ' }')
+                     f'{key}.o({inputs})' + (f' {endings[key]} = .;' if key in endings else '') + ' }')
     lines.append('/DISCARD/ : { *(.reginfo .MIPS.abiflags .pdr .comment .gnu.attributes) } }')
     (folder / (bank + '.ld')).write_text('\n'.join(lines) + '\n')
     subprocess.run(['mipsel-linux-gnu-ld', '--no-undefined', '-T', bank + '.ld', '-Map', bank + '.map',
@@ -3844,10 +3899,11 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
         size = labels['SfAbs_00009038']
         if size['section'] != 0xfff1 or size['value'] != units[last].start + units[last].size - units[first].start:
             raise ValueError('Invalid linked INIT length')
-    if packet_end is not None:
-        label = labels['SfData_801550E0']
-        if label['section'] != sections[f'.u{last}'][0] or label['value'] != units[last].start + units[last].size:
-            raise ValueError('Invalid linked packet boundary')
+    for owner, symbol in endings.items():
+        label = labels[symbol]
+        if (label['section'] != sections[f'.u{owner}'][0] or label['size'] != 0
+                or label['value'] != units[owner].start + units[owner].size):
+            raise ValueError('Invalid linked boundary: ' + symbol)
     if cache_bounds is not None:
         size = labels['_tcache_size']
         if size['section'] != 0xfff1 or size['value'] != units[level].start - units[cache].start:
@@ -5108,6 +5164,7 @@ def joint_link(config, build, units, targets, scopes, prioritize=False):
         else:
             imports[key] = result
     bind_init_size(units, imports, scopes)
+    bind_chopper_npc(units, imports, scopes, targets)
     main, traces, init, cache = [], {}, set(), []
     for bank in ['MAIN', *(s['id'] for s in scopes)]:
         own = [k for k in imports if units[k].bank == bank]

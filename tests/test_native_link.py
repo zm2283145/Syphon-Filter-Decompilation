@@ -2011,6 +2011,66 @@ def test_init_length_requires_linked_file_boundaries(tmp_path):
     assert labels['_tcache_size']['value'] == 0x9000
 
 
+@pytest.mark.skipif(not all(shutil.which('mipsel-linux-gnu-' + tool) for tool in ('as', 'ld')),
+                    reason='requires matching binutils')
+def test_chopper_npc_marker_needs_initialized_end_and_both_observed_fields(tmp_path):
+    name = joint.CHOPPER_NPC
+    base = 0x8014b9d8
+    bounds = [{'id': 'CHOPPER', 'storage_bounds': (base, base + 568)}]
+    boundary = unit('D_CHOPPER_8014B9D0', base - 8, False)
+    caller = unit('ChopperObjectInit', 0x80148000, **{name: base})
+    caller.bank = boundary.bank = 'CHOPPER'
+    caller.row['size'] = 0x2b0
+    units = [boundary, caller]
+    boundary.path = tmp_path / 'end.o'
+    subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', boundary.path],
+                   input=b'.data\n.globl D_CHOPPER_8014B9D0\nD_CHOPPER_8014B9D0:\n.word 1, 2\n', check=True)
+    assert joint.inspect(boundary, tmp_path / '0.o') == set()
+    joint.emit_storage(units, tmp_path, 'CHOPPER', {
+        (base + 36, 4): ('CHOPPER', caller.name, 0x298, name),
+        (base + 56, 2): ('CHOPPER', caller.name, 0x2a8, name)})
+    raw = bytearray(caller.size)
+    struct.pack_into('<13I', raw, 0x210, 0x3c028015, 0x2442b9d8, 0x3c018015, 0xac20bb44,
+                     0x3c018015, 0xac20bb48, 0x3c018015, 0xac20bb4c, 0x3c018015, 0xac20bb74,
+                     0x3c018015, 0xac20bb7c, 0xac82001c)
+    struct.pack_into('<2I', raw, 0x294, 0x3c018015, 0xac22b9fc)
+    struct.pack_into('<2I', raw, 0x2a4, 0x3c018015, 0xa42bba10)
+    code = raw.copy()
+    relocs = []
+    for off, hi, lo in ((0x210, 0x3c020000, 0x24420000), (0x294, 0x3c010000, 0xac220024),
+                        (0x2a4, 0x3c010000, 0xa42b0038)):
+        struct.pack_into('<II', code, off, hi, lo)
+        relocs.extend([f'.reloc {caller.name}+{off},R_MIPS_HI16,{name}',
+                       f'.reloc {caller.name}+{off+4},R_MIPS_LO16,{name}'])
+    refs = {(name, 5, 0), (name, 6, 0), (name, 6, 36), (name, 6, 56)}
+    imports = {0: set(), 1: refs.copy(), 2: set(), 3: set()}
+    targets = {('CHOPPER', caller.name): raw, ('CHOPPER', boundary.name): struct.pack('<II', 1, 2)}
+
+    def bind():
+        native_sdk.assemble_text(tmp_path, 1, caller, code, relocs)
+        joint.bind_chopper_npc(units, imports, bounds, targets)
+
+    boundary.row['size'] -= 1
+    with pytest.raises(ValueError, match='NPC boundary'):
+        bind()
+    boundary.row['size'] += 1
+    code[0x2a8] ^= 1
+    with pytest.raises(ValueError, match='NPC relocation'):
+        bind()
+    code[0x2a8] ^= 1
+    units[3].row['size'] += 2
+    with pytest.raises(ValueError, match='NPC field'):
+        bind()
+    units[3].row['size'] -= 2
+    bind()
+    assert caller.peers == {0, 2, 3} and not imports[1]
+    assert joint.link(tmp_path, 'CHOPPER', dict(enumerate(units)), imports, targets, '0x80100000') == (
+        [0, 1, 2, 3], {})
+    labels = {s['name']: s for s in joint.read_elf(tmp_path / 'CHOPPER.elf')['symbols']}
+    assert labels[name]['section'] == labels[boundary.name]['section']
+    assert labels[name]['value'] == base and labels[name]['size'] == 0
+
+
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
 def test_camera_packet_requires_exact_hi_lo_pair_and_no_other_references(tmp_path):
     symbol = 'SfData_801550E0'

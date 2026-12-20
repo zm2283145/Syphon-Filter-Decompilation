@@ -931,15 +931,15 @@ comparison of the initialized sections in all 57 images also matched
 US 1.1. The table counts each provider once and excludes the probes.
 
 Compared with `495c73d3`, the link gained 51 MAIN code inputs and
-52 overlay code inputs, adding 57,104 code bytes. Verified data
+53 overlay code inputs, adding 57,864 code bytes. Verified data
 providers add 3,276 initialized bytes. Every earlier provider retained
 its name, address, size and kind.
 
 | Scope | Code inputs | Code bytes | Initialized data bytes |
 |---|---|---|---|
 | MAIN | 2,044 | 604,708 | 82,528 |
-| Overlays | 309 | 73,156 | 47,068 |
-| Total | 2,353 | 677,864 | 129,596 |
+| Overlays | 310 | 73,916 | 47,068 |
+| Total | 2,354 | 678,624 | 129,596 |
 
 These counts need the private PsyQ libraries, so CI does not reproduce
 them and no CI artifact carries them.
@@ -1327,6 +1327,15 @@ window passes five 44-byte sprites at `0x80118250` to the same text
 initializer as the HUD. These fields allow the scope and night-vision
 animators, the zoom indicator and the demo display to link in
 `MAIN-queue.elf`.
+
+`ChopperObjectInit` stores the NPC pointer at offset 28 of the game
+object. The pointer is the first address of CHOPPER's authenticated
+zero tail, immediately after its last eight initialized bytes.
+The linker defines a zero-size symbol at that section end. The timer
+word at offset 36 and the rate halfword at offset 56 require separate
+storage providers. All three original HI16 and LO16 pairs remain in
+the input. This links the 760-byte initializer without claiming any
+other bytes of NPC storage.
 
 The TITLE memory-card write passes `0x280` bytes from `0x801469A4`.
 That exact span links as `mFileHeader`. Its SC header specifies three
