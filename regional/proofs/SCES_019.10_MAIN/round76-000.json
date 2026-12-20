@@ -1,0 +1,413 @@
+{
+ "schema_version": 1,
+ "version": "SCES_019.10_MAIN",
+ "executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
+ "published_us_pin": "ff726d99faae20005b65118a4ad90b258a9e29ab",
+ "common_evidence": {
+  "us_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+  "us_gp": "0x80115C68",
+  "regional_gp": "0x801168fc",
+  "source_pin_status": "local commit on codex/sf1-italian-082806a4; not yet published",
+  "method": "Compile the PAL-selected shared C twice without cache at the regional address and require identical .c/.i/.s/.o/.elf outputs, a linked body equal to the original, every compiler data block equal to its original bytes, and every named relocation resolved to the recorded regional binding. Entry identity uses direct calls from same-named callers in both the US and regional originals, or the startup call for main.",
+  "credit": "Regional C selected by the PAL version switches. The same source serves all five PAL releases; per-release totals must not be summed. No data, SDK, overlay or link credit."
+ },
+ "functions": [
+  {
+   "name": "SaveMemoryCardLoaded",
+   "proof": {
+    "round": "round76",
+    "published_us_pin": "ff726d99faae20005b65118a4ad90b258a9e29ab",
+    "full_function_sha256": "833104d6e11d2da1c1b96b7e3c53ed25e84b7870e172f447a2d6ac34d6852657",
+    "us_address": "0x800932DC",
+    "address": "0x8009385c",
+    "size": 560,
+    "us_sha256": "af14a56a972026994f929ef073d9752d2ac079f42ca83a8fe85364af6691de48",
+    "regional_differs_from_us": true,
+    "source_change": "pal_selected_source",
+    "original_entry_evidence": {
+     "regional_direct_calls": [],
+     "us_direct_calls": [],
+     "paired_caller_names": [],
+     "credited_regional_callers": [],
+     "regional_pointer_slots": [],
+     "prior_inventory_entry": null,
+     "paired_neighbours": [
+      {
+       "side": "after",
+       "name": "SaveGetHighestLevel"
+      }
+     ],
+     "us_pointer_slots": [],
+     "paired_pointer_tables": [],
+     "size_paired_context": [],
+     "unique_bodies": {
+      "regional": 1,
+      "us": 1
+     }
+    },
+    "named_relocations": [
+     {
+      "symbol": "SfSaveBlockView",
+      "kind": "HI16/LO16",
+      "offsets": [
+       12,
+       16
+      ],
+      "addend": 0,
+      "regional": "0x80122380"
+     },
+     {
+      "symbol": "SfSaveBlockView",
+      "kind": "HI16/LO16",
+      "offsets": [
+       68,
+       72
+      ],
+      "addend": 248,
+      "regional": "0x80122478"
+     },
+     {
+      "symbol": "SfSaveBlockView",
+      "kind": "HI16/LO16",
+      "offsets": [
+       92,
+       96
+      ],
+      "addend": 252,
+      "regional": "0x8012247c"
+     },
+     {
+      "symbol": "SfSaveGameState",
+      "kind": "HI16/LO16",
+      "offsets": [
+       116,
+       120
+      ],
+      "addend": 0,
+      "regional": "0x80122488"
+     },
+     {
+      "symbol": "mLevelData",
+      "kind": "HI16/LO16",
+      "offsets": [
+       128,
+       132
+      ],
+      "addend": 1,
+      "regional": "0x80122385"
+     },
+     {
+      "symbol": "SfSaveBlockView",
+      "kind": "HI16/LO16",
+      "offsets": [
+       136,
+       140
+      ],
+      "addend": 20,
+      "regional": "0x80122394"
+     },
+     {
+      "symbol": "SfSaveGameState",
+      "kind": "HI16/LO16",
+      "offsets": [
+       152,
+       156
+      ],
+      "addend": 4,
+      "regional": "0x8012248c"
+     },
+     {
+      "symbol": "SfSaveBlockView",
+      "kind": "HI16/LO16",
+      "offsets": [
+       204,
+       208
+      ],
+      "addend": 0,
+      "regional": "0x80122380"
+     },
+     {
+      "symbol": "SfSaveBlockView",
+      "kind": "HI16/LO16",
+      "offsets": [
+       212,
+       216
+      ],
+      "addend": 2,
+      "regional": "0x80122382"
+     },
+     {
+      "symbol": "gJoyMap",
+      "kind": "HI16/LO16",
+      "offsets": [
+       220,
+       224
+      ],
+      "addend": 0,
+      "regional": "0x8010c60c"
+     },
+     {
+      "symbol": "SfSaveGameState",
+      "kind": "HI16/LO16",
+      "offsets": [
+       228,
+       232
+      ],
+      "addend": 180,
+      "regional": "0x8012253c"
+     },
+     {
+      "symbol": "SfSaveGameState",
+      "kind": "HI16/LO16",
+      "offsets": [
+       236,
+       240
+      ],
+      "addend": 182,
+      "regional": "0x8012253e"
+     },
+     {
+      "symbol": "SfSaveBlockView",
+      "kind": "HI16/LO16",
+      "offsets": [
+       244,
+       252
+      ],
+      "addend": 11,
+      "regional": "0x8012238b"
+     },
+     {
+      "symbol": "mLevelData",
+      "kind": "HI16/LO16",
+      "offsets": [
+       276,
+       280
+      ],
+      "addend": 0,
+      "regional": "0x80122384"
+     },
+     {
+      "symbol": "JoystickSetFlightControls",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       296
+      ],
+      "addend": 0,
+      "regional": "0x80039da8"
+     },
+     {
+      "symbol": "gAmbientLight",
+      "kind": "HI16/LO16",
+      "offsets": [
+       336,
+       340
+      ],
+      "addend": 0,
+      "regional": "0x800d3e30"
+     },
+     {
+      "symbol": "EGSDeviceControllerVibrate",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       368
+      ],
+      "addend": 0,
+      "regional": "0x800d8dbc"
+     },
+     {
+      "symbol": "SfSaveBlockView",
+      "kind": "HI16/LO16",
+      "offsets": [
+       376,
+       380
+      ],
+      "addend": 8,
+      "regional": "0x80122388"
+     },
+     {
+      "symbol": "SysSoundSetMasterVolume",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       384
+      ],
+      "addend": 0,
+      "regional": "0x8006be80"
+     },
+     {
+      "symbol": "SfSaveBlockView",
+      "kind": "HI16/LO16",
+      "offsets": [
+       392,
+       396
+      ],
+      "addend": 9,
+      "regional": "0x80122389"
+     },
+     {
+      "symbol": "SysSoundSetMasterVolume",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       400
+      ],
+      "addend": 0,
+      "regional": "0x8006be80"
+     },
+     {
+      "symbol": "SfSaveBlockView",
+      "kind": "HI16/LO16",
+      "offsets": [
+       408,
+       412
+      ],
+      "addend": 10,
+      "regional": "0x8012238a"
+     },
+     {
+      "symbol": "SysSoundSetMasterVolume",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       416
+      ],
+      "addend": 0,
+      "regional": "0x8006be80"
+     },
+     {
+      "symbol": "SfSaveBlockView",
+      "kind": "HI16/LO16",
+      "offsets": [
+       424,
+       428
+      ],
+      "addend": 4,
+      "regional": "0x80122384"
+     },
+     {
+      "symbol": "SysSoundSetStereoFlag",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       440
+      ],
+      "addend": 0,
+      "regional": "0x8006be48"
+     },
+     {
+      "symbol": "SfSaveBlockView",
+      "kind": "HI16/LO16",
+      "offsets": [
+       448,
+       452
+      ],
+      "addend": 4,
+      "regional": "0x80122384"
+     },
+     {
+      "symbol": "SfSaveBlockView",
+      "kind": "HI16/LO16",
+      "offsets": [
+       456,
+       460
+      ],
+      "addend": 124,
+      "regional": "0x801223fc"
+     },
+     {
+      "symbol": "SfSaveBlockView",
+      "kind": "HI16/LO16",
+      "offsets": [
+       464,
+       468
+      ],
+      "addend": 126,
+      "regional": "0x801223fe"
+     },
+     {
+      "symbol": "SfByte_801168D0",
+      "kind": "HI16/LO16",
+      "offsets": [
+       476,
+       480
+      ],
+      "addend": 0,
+      "regional": "0x801174b8"
+     },
+     {
+      "symbol": "SfScreenOffset",
+      "kind": "HI16/LO16",
+      "offsets": [
+       484,
+       488
+      ],
+      "addend": 0,
+      "regional": "0x80117178"
+     },
+     {
+      "symbol": "SfScreenOffset",
+      "kind": "HI16/LO16",
+      "offsets": [
+       492,
+       496
+      ],
+      "addend": 2,
+      "regional": "0x8011717a"
+     },
+     {
+      "symbol": "SaveCopyGameStateToSOL",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       500
+      ],
+      "addend": 0,
+      "regional": "0x80092a1c"
+     },
+     {
+      "symbol": "SfSaveBlockView",
+      "kind": "HI16/LO16",
+      "offsets": [
+       508,
+       512
+      ],
+      "addend": 4,
+      "regional": "0x80122384"
+     },
+     {
+      "symbol": "SysChangeLevel",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       516
+      ],
+      "addend": 0,
+      "regional": "0x80015298"
+     },
+     {
+      "symbol": "SfSaveBlockView",
+      "kind": "HI16/LO16",
+      "offsets": [
+       524,
+       528
+      ],
+      "addend": 128,
+      "regional": "0x80122400"
+     },
+     {
+      "symbol": "SfWord_801163B4",
+      "kind": "GPREL16",
+      "offsets": [
+       536
+      ],
+      "addend": 0,
+      "regional": "0x80116f8c"
+     }
+    ],
+    "regional_unlinked_text_sha256": "ab50f9e4d71bde0c5005f0ec20e1050b76282a45fca5e1f408fd520e359bba9c",
+    "regional_object_sha256": "b3357c5146cf983cd0e18cb3e332d2b2fb742f0de1106147d7e631bdccffe5c8",
+    "two_uncached_builds_identical": [
+     "function.c",
+     "function.i",
+     "function.s",
+     "function.o",
+     "function.elf"
+    ]
+   }
+  }
+ ]
+}
