@@ -930,16 +930,16 @@ The US joint link with `--prioritize` matched all 19 module ELFs and
 comparison of the initialized sections in all 53 images also matched
 US 1.1. The table counts each provider once and excludes the probes.
 
-Compared with `495c73d3`, the link gained 41 MAIN functions and
-four overlay functions, adding 35,540 code bytes. Verified data
-providers add 2,296 initialized bytes. Every earlier provider retained
+Compared with `495c73d3`, the link gained 44 MAIN code inputs and
+52 overlay code inputs, adding 45,352 code bytes. Verified data
+providers add 2,424 initialized bytes. Every earlier provider retained
 its name, address, size and kind.
 
-| Scope | Functions | Code bytes | Initialized data bytes |
+| Scope | Code inputs | Code bytes | Initialized data bytes |
 |---|---|---|---|
-| MAIN | 2,034 | 592,424 | 82,316 |
-| Overlays | 261 | 63,876 | 46,300 |
-| Total | 2,295 | 656,300 | 128,616 |
+| MAIN | 2,037 | 592,956 | 82,316 |
+| Overlays | 309 | 73,156 | 46,428 |
+| Total | 2,346 | 666,112 | 128,744 |
 
 These counts need the private PsyQ libraries, so CI does not reproduce
 them and no CI artifact carries them.
@@ -1064,7 +1064,7 @@ minus-four displacement requires no word before the slot array.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit. The MAIN data count excludes 132,961
+give no initialized data credit. The MAIN data count excludes 135,242
 bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the
@@ -1333,6 +1333,20 @@ checks the packet header and both command words. These bytes count only
 as uninitialized storage. In `ContinueDraw`, both KSEG0 masks apply to
 24-bit packet links. The linker checks the traversal and its terminal
 value `0x00ffffff`. This closes `ContinueDraw`, `BreakDraw` and `IsIdleGPU`.
+
+The collision pool starts at the first live node. `CobjInit` passes
+indices 1 through 114 to `SfListPrependUnique`. The allocator copies
+five words per node, sets byte 7 and uses the link at offset 16.
+Removal tests the same byte and returns pooled entries to the same
+free list. This establishes 2,280 bytes starting at `0x8011E9AC`.
+Slot zero and the four bytes after the last node remain unclaimed.
+
+Both sector loops in `TerrainUpdateActivation` start at zero, but
+the level determines the count. The link claims only the first byte
+at `0x8012C7D8` for `CobjHandleHotBoxXZ`. `ParticleTaserRetract`
+passes the second word of `mPointSrcLights` to `EGSDisplayPointSourceOff`.
+Both read that word and the latter clears it. This reuses the existing
+four bytes at `0x8011CDD8`.
 
 The infrared setup and reset loops visit five 68-byte image slots in
 opposite directions. `InitImages` clears the word at offset 4.

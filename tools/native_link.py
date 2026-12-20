@@ -1122,6 +1122,42 @@ def collision_parameters(targets):
     yield 0x8011e980, 4, ('MAIN', name, 0x71c, 'SfCollisionSolveParams_8011E980')
 
 
+def sector_collision_storage(targets):
+    """The reset and ranking loops both start at zero. The sector count varies by level."""
+    update = 'TerrainUpdateActivation'
+    check_storage_words(targets, 'MAIN', update, 0xfc, 0x8f820d48, 0, 0x18400009, 0x00008021,
+                        0x3c018013, 0x00300821, 0xa020c7d8, 0x8f820d48, 0x26100001, 0x0202102a,
+                        0x1440fff9, 0, 0x3c048013, 0x2484c7d8, 0x0c0320c7, 0)
+    check_storage_words(targets, 'MAIN', 'EGSDisplayRegisterSectorFaceCollisionArray', 0, 0xaf840828)
+    check_storage_words(targets, 'MAIN', update, 0x164, 0x8f820d48, 0, 0x18400018, 0x00008021,
+                        0x00402021, 0x3c018013, 0x00300821, 0x9023c7d8)
+    check_storage_words(targets, 'MAIN', update, 0x1c0, 0x26100001, 0x0204102a, 0x1440ffeb, 0)
+    check_storage_words(targets, 'MAIN', 'CobjHandleHotBoxXZ', 0x28, 0x84620002, 0x3c018013, 0x00220821,
+                        0x9022c7d8, 0, 0x0002102b, 0xa0c20000)
+    yield 0x8012c7d8, 1, ('MAIN', update, 0x114, 'mFaceCollisionSectors')
+
+
+def collision_info_storage(targets):
+    """Only nodes 1 through 114 are inserted into the free list."""
+    def check(name, offset, *words):
+        check_storage_words(targets, 'MAIN', name, offset, *words)
+
+    # CobjInit starts at the displaced address and passes a0 in the JAL
+    # delay slot. The loop advances by twenty until the index reaches 115.
+    check('CobjInit', 8, 0x24100001, 0xafb1001c, 0x3c118012, 0x2631e9ac, 0xafbf0020, 0xaf8003f0,
+          0x3c058011, 0x24a56058, 0x0c01ceca, 0x02202021, 0x26100001, 0x2a020073, 0x1440fff9, 0x26310014)
+    check('SfListPrependUnique', 0x30, 0x8ca30000, 0, 0xac830010, 0x0801cedc, 0xaca40000)
+
+    # Allocation pops the link at +16, copies all five words and tags
+    # byte 7. Removal tests the same tag before returning the node.
+    check('SfCobjAddGobjToList', 0x60, 0x8f8403f0, 0, 0x8c820010, 0, 0xaf8203f0,
+          0x8ce20000, 0x8ce30004, 0x8ce50008, 0x8ce6000c, 0xac820000, 0xac830004, 0xac850008, 0xac86000c,
+          0x8ce20010, 0, 0xac820010, 0x24020001, 0x01002821, 0x0c01ceca, 0xa0820007)
+    check('SfCobjRemoveGobjFromList', 0x64, 0x90c30007, 0x24020001, 0x14620005, 0,
+          0x8f8203f0, 0xaf8603f0, 0x0801cf33, 0xacc20010)
+    yield 0x8011e9ac, 114 * 20, ('MAIN', 'CobjInit', 0x10, 'mCobjInfoAllocation+20')
+
+
 def terrain_face_storage(targets):
     """Prove the 150 linked face records initialized before the terrain pass."""
     def check(name, offset, *words):
@@ -1885,7 +1921,8 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
                      sprite_storage, display_storage, image_slot_storage, request_storage,
                      message_storage, contact_message_storage,
                      polygon_storage, file_animation_storage, indexed_fields, hip_motion_storage,
-                     collision_box_storage, fake_face_storage, collision_parameters,
+                     collision_box_storage, collision_info_storage, sector_collision_storage,
+                     fake_face_storage, collision_parameters,
                      reverse_matrix_storage, stream_request_storage,
                      los_hit_storage, list_storage, target_storage, scrim_rectangles, interface_storage,
                      strip_storage, controller_storage, save_header_storage, shadow_storage, hmd_ot_storage, fade_storage,
@@ -2340,6 +2377,38 @@ def terrain_counter(source, bindings):
 CAMERA_FIELD_SITES = {'GameCamCollide': 0x2ec, 'EGSDisplayInit': 0xdc, 'EGSDisplayReinitCameras': 0x68}
 
 
+def taser_light_ref(unit, source, targets, storage):
+    """The taser hands only the second word to EGSDisplayPointSourceOff."""
+    base = 'mPointSrcLights'
+    expected = 'la\t$4,mPointSrcLights+4'
+    word = storage.get(0x8011cdd8)
+    if (unit.name != 'ParticleTaserRetract' or unit.bindings.get(base) != 0x8011cdd4
+            or [line.strip() for line in source.splitlines() if base in line] != [expected]
+            or not word or not word.storage or word.size != 4 or word.start != 0x8011cdd8
+            or word.row.get('witness') != ('MAIN', unit.name, 0x18, base)):
+        raise ValueError('Unexpected taser light field')
+    check_storage_words(targets, 'MAIN', unit.name, 0x14, 0x3c048012, 0x2484cdd8, 0x8c830000,
+                        0x24020003, 0xa7820e7e, 0x10600003, 0, 0x0c0335a3, 0)
+    check_storage_words(targets, 'MAIN', 'EGSDisplayPointSourceOff', 8, 0x00808021, 0xafbf0014, 0x8e050000)
+    check_storage_words(targets, 'MAIN', 'EGSDisplayPointSourceOff', 0x28, 0x0c0379b8, 0, 0xae000000)
+    return source.replace(expected, 'la\t$4,' + word.name)
+
+
+def collision_info_ref(unit, source, storage):
+    """Relocate exactly the first live node without defining the unused view base."""
+    base = 'mCobjInfoAllocation'
+    expected = 'la\t$17,mCobjInfoAllocation+20'
+    first = storage.get(0x8011e9ac)
+    if (unit.name != 'CobjInit' or unit.bindings.get(base) != 0x8011e998
+            or unit.bindings.get('SfCobjInfoUnusedListAddr') != 0x80116058
+            or unit.bindings.get('mCobjInfoUnusedList') != 0x80116058
+            or [line.strip() for line in source.splitlines() if base in line] != [expected]
+            or not first or not first.storage or first.start != 0x8011e9ac or first.size != 114 * 20
+            or first.row.get('witness') != ('MAIN', 'CobjInit', 0x10, 'mCobjInfoAllocation+20')):
+        raise ValueError('Unexpected collision info allocation')
+    return source.replace(expected, 'la\t$17,' + first.name)
+
+
 def image_field_refs(unit, source, storage):
     """Relocate only proven indexed word stores, leaving any base pointer unresolved."""
     declaration = '.extern\tgImages, 340'
@@ -2418,6 +2487,10 @@ def reassemble_memory(units, folder, config, targets):
             source = camera_field_refs(unit, source, targets, storage)
         elif unit.bank == 'MAIN' and unit.name in ('InitImages', 'EGSDisplayInfraredOn'):
             source = image_field_refs(unit, source, storage)
+        elif unit.bank == 'MAIN' and unit.name == 'CobjInit':
+            source = collision_info_ref(unit, source, storage)
+        elif unit.bank == 'MAIN' and unit.name == 'ParticleTaserRetract':
+            source = taser_light_ref(unit, source, targets, storage)
         elif not refs:
             continue
         unit.path = folder / f'{k}.o'

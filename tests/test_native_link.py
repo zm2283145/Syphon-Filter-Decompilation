@@ -1082,6 +1082,91 @@ def test_renderer_lights_claim_only_the_first_record_and_the_three_color_bytes()
         targets['MAIN', name][offset] ^= 1
 
 
+def test_sector_collision_checks_both_loops_and_preserves_the_runtime_bound():
+    update = bytearray(0x1d0)
+    struct.pack_into('<16I', update, 0xfc, 0x8f820d48, 0, 0x18400009, 0x00008021, 0x3c018013, 0x00300821,
+                     0xa020c7d8, 0x8f820d48, 0x26100001, 0x0202102a, 0x1440fff9, 0, 0x3c048013, 0x2484c7d8,
+                     0x0c0320c7, 0)
+    struct.pack_into('<8I', update, 0x164, 0x8f820d48, 0, 0x18400018, 0x00008021,
+                     0x00402021, 0x3c018013, 0x00300821, 0x9023c7d8)
+    struct.pack_into('<4I', update, 0x1c0, 0x26100001, 0x0204102a, 0x1440ffeb, 0)
+    hot = bytearray(0x28) + struct.pack('<7I', 0x84620002, 0x3c018013, 0x00220821,
+                                       0x9022c7d8, 0, 0x0002102b, 0xa0c20000)
+    targets = {('MAIN', 'TerrainUpdateActivation'): update, ('MAIN', 'CobjHandleHotBoxXZ'): hot,
+               ('MAIN', 'EGSDisplayRegisterSectorFaceCollisionArray'): struct.pack('<I', 0xaf840828)}
+    span, = joint.sector_collision_storage(targets)
+    assert span[:2] == (0x8012c7d8, 1)
+    for buf, offset in [(update, 0x108), (update, 0x114), (update, 0x170), (update, 0x180), (hot, 0x34)]:
+        buf[offset] ^= 1
+        with pytest.raises(ValueError, match='storage witness'):
+            list(joint.sector_collision_storage(targets))
+        buf[offset] ^= 1
+
+
+def test_taser_light_reuses_only_the_existing_second_word():
+    caller = unit('ParticleTaserRetract', 0x8004d0cc, mPointSrcLights=0x8011cdd4)
+    word = unit('__sf_bss_8011cdd8', 0x8011cdd8, False)
+    word.storage = True
+    word.row.update(size=4, witness=('MAIN', caller.name, 0x18, 'mPointSrcLights'))
+    storage = {word.start: word}
+    raw = bytearray(0x14) + struct.pack('<9I', 0x3c048012, 0x2484cdd8, 0x8c830000, 0x24020003,
+                                       0xa7820e7e, 0x10600003, 0, 0x0c0335a3, 0)
+    off = bytearray(0x34)
+    struct.pack_into('<3I', off, 8, 0x00808021, 0xafbf0014, 0x8e050000)
+    struct.pack_into('<3I', off, 0x28, 0x0c0379b8, 0, 0xae000000)
+    targets = {('MAIN', caller.name): raw, ('MAIN', 'EGSDisplayPointSourceOff'): off}
+    operand = 'la\t$4,mPointSrcLights+4'
+    assert joint.taser_light_ref(caller, operand, targets, storage) == 'la\t$4,__sf_bss_8011cdd8'
+    with pytest.raises(ValueError, match='taser light'):
+        joint.taser_light_ref(caller, operand[:-2], targets, storage)
+    with pytest.raises(ValueError, match='taser light'):
+        joint.taser_light_ref(caller, operand, targets, {})
+    off[0x30] ^= 4
+    with pytest.raises(ValueError, match='EGSDisplayPointSourceOff'):
+        joint.taser_light_ref(caller, operand, targets, storage)
+
+
+def test_collision_pool_starts_at_slot_one_and_excludes_slot_zero():
+    def at(offset, *words):
+        return bytearray(offset) + struct.pack(f'<{len(words)}I', *words)
+
+    targets = {
+        ('MAIN', 'CobjInit'): at(8, 0x24100001, 0xafb1001c, 0x3c118012, 0x2631e9ac, 0xafbf0020, 0xaf8003f0,
+                                 0x3c058011, 0x24a56058, 0x0c01ceca, 0x02202021, 0x26100001, 0x2a020073,
+                                 0x1440fff9, 0x26310014),
+        ('MAIN', 'SfListPrependUnique'): at(0x30, 0x8ca30000, 0, 0xac830010, 0x0801cedc, 0xaca40000),
+        ('MAIN', 'SfCobjAddGobjToList'): at(0x60, 0x8f8403f0, 0, 0x8c820010, 0, 0xaf8203f0,
+                                            0x8ce20000, 0x8ce30004, 0x8ce50008, 0x8ce6000c, 0xac820000,
+                                            0xac830004, 0xac850008, 0xac86000c, 0x8ce20010, 0, 0xac820010,
+                                            0x24020001, 0x01002821, 0x0c01ceca, 0xa0820007),
+        ('MAIN', 'SfCobjRemoveGobjFromList'): at(0x64, 0x90c30007, 0x24020001, 0x14620005, 0,
+                                                 0x8f8203f0, 0xaf8603f0, 0x0801cf33, 0xacc20010),
+    }
+    (base, length, proof), = joint.collision_info_storage(targets)
+    assert (base, length) == (0x8011e998 + 20, 2280)
+    for name, site in [('CobjInit', 8), ('CobjInit', 0x14), ('CobjInit', 0x34), ('CobjInit', 0x3c),
+                       ('SfListPrependUnique', 0x38), ('SfCobjAddGobjToList', 0x9c),
+                       ('SfCobjRemoveGobjFromList', 0x64)]:
+        targets['MAIN', name][site] ^= 1
+        with pytest.raises(ValueError, match=name):
+            list(joint.collision_info_storage(targets))
+        targets['MAIN', name][site] ^= 1
+
+    node = unit('__sf_bss_8011e9ac', base, False)
+    node.storage = True
+    node.row.update(size=length, witness=proof)
+    init = unit('CobjInit', 0x80073e48, mCobjInfoAllocation=base - 20, SfCobjInfoUnusedListAddr=0x80116058,
+                mCobjInfoUnusedList=0x80116058)
+    operand = 'la\t$17,mCobjInfoAllocation+20'
+    assert joint.collision_info_ref(init, operand, {base: node}) == 'la\t$17,__sf_bss_8011e9ac'
+    for bad in (operand.replace('+20', ''), operand.replace('+20', '+40'), operand + '\n' + operand):
+        with pytest.raises(ValueError, match='collision info allocation'):
+            joint.collision_info_ref(init, bad, {base: node})
+    node.row['size'] = length - 20
+    with pytest.raises(ValueError, match='collision info allocation'):
+        joint.collision_info_ref(init, operand, {base: node})
+
+
 def test_terrain_face_pool_requires_the_free_list_links_and_last_vertex():
     targets = {}
 
