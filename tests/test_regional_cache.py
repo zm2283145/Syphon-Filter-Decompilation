@@ -97,3 +97,64 @@ def test_object_cache_relinks_changed_bindings_and_rechecks_bytes(tmp_path, monk
 
     # The --verify path passes use_cache=False and must force compile+assemble.
     assert build(fresh, use_cache=False) == ['Example']
+
+
+def test_split_rodata_reassembles_only_for_changed_block_groupings(tmp_path, monkeypatch):
+    """A cached split object must still pass the current slot addresses and fingerprints."""
+    version = dict(version='Fixture', executable_sha256='0' * 64,
+                   text_start='0x80014000', text_end_exclusive='0x80015000',
+                   text_size=0x1000, text_sha256='0' * 64, global_pointer='0x80118000',
+                   compiler='gcc-2.7.2-cdk', compiler_flags=['-O2'], assembler_version='2.77')
+    code = struct.pack('<2I', 0x03E00008, 0)
+    row = dict(name='Example', address='0x80014000', size=len(code),
+               source_path='src/main/example.c', target_sha256=sha(code))
+    bodies = dict(Example=(row['source_path'], 'void Example(void) {}'))
+    monkeypatch.setattr(match_regional, 'ROOT', tmp_path)
+    monkeypatch.setattr(match_regional, 'BUILD', tmp_path / 'local/build/regional')
+    monkeypatch.setattr(match_regional, 'ledger_for', lambda _: dict(functions=[row]))
+    monkeypatch.setattr(match_regional, 'tool_fingerprints', lambda *args: dict(compilers={'gcc-2.7.2-cdk': 'a' * 64}))
+    assembled = []
+    sections = []
+    read_elf = match_regional.read_elf
+
+    def linked_elf(path):
+        elf = read_elf(path)
+        elf['sections'].extend(sections)
+        return elf
+
+    def run(command, **kwargs):
+        output = tmp_path / command[command.index('-o') + 1]
+        if command[0] == 'cpp':
+            output.write_bytes((tmp_path / command[-3]).read_bytes())
+        elif command[0].endswith('/cc1'):
+            output.write_text(''.join(f'\t.rdata\n\t.word {n}\n\t.text\n' for n in (1, 2, 3)))
+        elif command[0] == 'python3':
+            asm = kwargs['stdin'].read()
+            assembled.append(re.findall(rb'\.rodata\.sfslot(\d+)', asm))
+            output.write_bytes(asm)
+        else:
+            assert command[0] == 'mipsel-linux-gnu-ld'
+            script = (tmp_path / command[command.index('-T') + 1]).read_text()
+            assert '.rodata.slot0 0x80011000' in script and '.rodata.slot1 0x80012000' in script
+            write_text_elf(output, code, 0x80014000, 'Example')
+
+    monkeypatch.setattr(match_regional, 'read_elf', linked_elf)
+    monkeypatch.setattr(match_regional.subprocess, 'run', run)
+    for first in (1, 2):
+        blocks = (first, 3 - first)
+        data = struct.pack('<3I', 1, 2, 3)
+        parts = (data[:4 * first], data[4 * first:])
+        row['rodata_slots'] = [dict(address=hex(address), size=len(part), target_sha256=sha(part), blocks=count)
+                               for address, part, count in zip((0x80011000, 0x80012000), parts, blocks)]
+        sections[:] = [dict(name=f'.rodata.slot{i}', address=int(slot['address'], 16), flags=2,
+                            size=len(part), data=part)
+                       for i, (slot, part) in enumerate(zip(row['rodata_slots'], parts))]
+        assert match_regional.build_version(version, bodies) == []
+        assert assembled[-1] == [b'0'] * first + [b'1'] * (3 - first)
+        for section in sections:
+            original = section['data']
+            section['data'] = bytes(len(original))
+            assert match_regional.build_version(version, bodies) == ['Example']
+            section['data'] = original
+        assert match_regional.build_version(version, bodies) == []
+        assert len(assembled) == first

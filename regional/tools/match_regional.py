@@ -22,7 +22,8 @@ import struct
 from regional_lib import BUILD, ROOT, defines, ledger_for, load_versions, matching_config, sha, write_json
 from bootstrap_matching import bootstrap, linux_run
 from elf32 import function_bytes, read_elf, write_text_elf
-from matching import check_overlay_call_sites, compiler_flags_for, linker_script, rodata_status, source_bodies
+from matching import (check_overlay_call_sites, compiler_flags_for, linker_script, rodata_slots,
+                      rodata_status, source_bodies, split_rodata_asm)
 from matching_cache import cache_key, remember, reusable, tool_fingerprints
 from probe_matching import ABSOLUTE_EXTERNS_FLAG
 
@@ -92,12 +93,23 @@ def build_version(version, bodies, use_cache=True):
         # Cache only compile+assemble. Every run relinks the checked object with
         # the complete current bindings, just like the primary PS1 builder.
         # New regional symbols therefore leave unrelated objects reusable.
-        key = cache_key(name, pp.read_bytes(), 'regional-object-only', compiler, flags,
+        # Different compiler-block groupings produce different section layouts.
+        # Slot addresses and fingerprints are rechecked after every link.
+        slots = rodata_slots(fn)
+        layout = 'regional-object-only'
+        if len(slots) > 1:
+            layout += ';rodata-blocks=' + ','.join(str(slot.get('blocks', 1)) for slot in slots)
+        key = cache_key(name, pp.read_bytes(), layout, compiler, flags,
                         version['assembler_version'], assembler_flags, tools)
         hit = use_cache and reusable(directory, key, 'function.o')
         if not hit:
             subprocess.run(['local/toolchain/' + compiler + '/cc1', *flags, relative(pp), '-o', relative(asm)],
                            cwd=ROOT, check=True)
+            if len(slots) > 1:
+                split = directory / 'function.slots.s'
+                split.write_text(split_rodata_asm(asm.read_text(encoding='utf-8'), slots),
+                                 encoding='utf-8', newline='\n')
+                asm = split
             with asm.open('rb') as stream:
                 subprocess.run(['python3', 'tools/maspsx_adapter.py', '--aspsx-version=' + version['assembler_version'],
                                 '--run-assembler', *assembler_flags, '-o', relative(obj)], cwd=ROOT, stdin=stream, check=True)

@@ -119,7 +119,8 @@ def matching_config(version, ledger):
                 text_size=version['text_size'], text_sha256=version['text_sha256'],
                 global_pointer=version['global_pointer'], compiler=version['compiler'],
                 compiler_flags=version['compiler_flags'], assembler_version=version['assembler_version'],
-                functions=[{k: f[k] for k in ('name', 'address', 'size', 'target_sha256', 'rodata', 'compiler',
+                functions=[{k: f[k] for k in ('name', 'address', 'size', 'target_sha256', 'rodata', 'rodata_slots',
+                                              'compiler',
                                               'compiler_extra_flags', 'assembler_flags', 'forced_match',
                                               'linker_sizes', 'overlay_calls', 'original_inline_asm',
                                               'original_inline_asm_ranges') if k in f}
