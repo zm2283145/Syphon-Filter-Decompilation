@@ -211,3 +211,68 @@ def test_rotation_code_allows_only_local_jumps_and_table_load_displacements(faul
         right.pop()
     with pytest.raises(ValueError):
         joint.check_rotation_code(left, right, 0x80030000, 0x80040000)
+
+
+def test_math_tables_have_separate_forward_and_inverse_views():
+    from italian_data import load_main_data
+    from italian_math import INVERSE, POOL
+    rows = load_main_data(joint.read_json(joint.US_CONFIG))['objects']
+    sources = {r['name']: r for r in rows}
+    root = sources['SQRT']
+    assert root['size'] == 384
+    base = int(root['address'], 16)
+    offset = 420
+    for key in INVERSE:
+        owner = sources[key]
+        assert int(owner['address'], 16) == base + offset
+        offset += owner['size']
+    assert offset == 840
+    assert sources[POOL]['section'] == '.rdata' and sources[POOL]['size'] == 16
+
+
+@pytest.mark.parametrize('normal', [False, True])
+def test_signed_indexed_table_operands(normal):
+    from italian_math import indexed_address
+    words = (0x3c018011, 0x002c0821, 0x842dfff0) if normal else (0x3c0d8011, 0x01ac6821, 0x85adfff0)
+    body = struct.pack('<3I', *words)
+    assert indexed_address(body, 8, normal) == 0x8010fff0
+    for pos in (2, 4, 10):
+        damaged = bytearray(body)
+        damaged[pos] ^= 1
+        with pytest.raises(ValueError, match='indexed signed halfword'):
+            indexed_address(damaged, 8, normal)
+
+
+def test_math_pair_rejects_every_unexplained_difference():
+    from italian_math import check_pair
+    before = bytes(range(32))
+    after = bytearray(before)
+    after[20:22] = b'AB'
+    check_pair(before, after, 20)
+    for pos in (0, 19, 22, 31):
+        damaged = bytearray(after)
+        damaged[pos] ^= 1
+        with pytest.raises(ValueError):
+            check_pair(before, damaged, 20)
+    with pytest.raises(ValueError):
+        check_pair(before, after[:-1], 20)
+
+
+@pytest.mark.parametrize('fault', ['wrong_symbol', 'bad_section', 'misplaced_pair', 'wrong_import'])
+def test_square_root_only_accepts_the_original_sdk_operand_pair(fault):
+    from italian_math import sdk_unit
+    from types import SimpleNamespace
+    unit = SimpleNamespace(name='SquareRoot0', size=144, row=dict(symbol='SquareRoot0'))
+    text = SimpleNamespace(name='.text', id=11, data=bytes(144), patches=[
+        (92, 0x52, ('sym', 7)), (100, 0x54, ('sym', 7))])
+    module = SimpleNamespace(sections={11: text}, xdefs={0: ('SquareRoot0', 11, 0)}, xrefs={7: 'SQRT'})
+    if fault == 'wrong_symbol':
+        module.xdefs[0] = ('SquareRoot12', 11, 0)
+    elif fault == 'bad_section':
+        text.data = bytes(128)
+    elif fault == 'misplaced_pair':
+        text.patches[0] = (96, 0x52, ('sym', 7))
+    else:
+        module.xrefs[7] = 'D_8010FF5C'
+    with pytest.raises(ValueError):
+        sdk_unit(None, module, unit)

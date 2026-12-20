@@ -25,6 +25,7 @@ from native_sdk import assemble_text
 from port_regional import US_CONFIG, US_EXE
 from psyq_lib import parse_lib
 from sdk_functions import load_sdk_functions
+from italian_checks import check_call, check_named_call, original
 
 VERSION = 'SCES_019.13_MAIN'
 
@@ -83,14 +84,6 @@ def sdk_payload(obj, row):
     return bytes(text.data)
 
 
-def original(image, row):
-    start = int(row['address'], 16) - struct.unpack_from('<I', image, 0x18)[0] + 0x800
-    raw = image[start:start + row['size']]
-    if start < 0x800 or len(raw) != row['size'] or sha(raw) != row['target_sha256']:
-        raise ValueError('Original span mismatch: ' + row['name'])
-    return raw
-
-
 def bindings_for(ledger):
     bindings = {}
     for key in ('functions', 'global_symbols', 'external_functions'):
@@ -99,22 +92,6 @@ def bindings_for(ledger):
             if bindings.setdefault(name, value) != value:
                 raise ValueError('Conflicting regional bindings: ' + name)
     return bindings
-
-
-def check_call(code, offset, target):
-    word, = struct.unpack_from('<I', code, offset)
-    destination = 0x80000000 | ((word & 0x3ffffff) << 2)
-    if word >> 26 != 3 or destination != target:
-        raise ValueError('Original direct call does not reach ' + hex(target))
-
-
-def check_named_call(obj, offset, callee):
-    refs = [info for s in obj['sections'] if s['name'] == '.rel.text'
-            for site, info in struct.iter_unpack('<II', s['data']) if site == offset]
-    text, = (s['data'] for s in obj['sections'] if s['name'] == '.text')
-    if (len(refs) != 1 or refs[0] & 255 != 4 or obj['symbols'][refs[0] >> 8]['name'] != callee
-            or struct.unpack_from('<I', text, offset)[0] != 3 << 26):
-        raise ValueError('Missing direct call relocation or nonzero addend: ' + callee)
 
 
 def extra_units(folder, image, bindings, providers, spans, sdk_dir):
@@ -277,25 +254,43 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False):
     units.extend(extra_units(folder, image, bindings, providers, spans, sdk_dir))
     selected_data = set()
     selected_asm = set(ASSEMBLY_CALLS)
+    selected_sdk = set(SDK_CALLS) if sdk_dir is not None else set()
+    expected_imports = {}
     tables = {}
     if with_data and sdk_dir is not None:
         rotation, tables = rotation_unit(folder, image, bindings, providers, spans, sdk_dir)
         units.append(rotation)
         selected_asm.add(rotation.name)
+        expected_imports[rotation.name] = {('rcossin_tbl', 5, 0), ('rcossin_tbl', 6, 0)}
+        from italian_math import math_units, literal_pool
+        extras, more = math_units(folder, image, bindings, providers, spans, sdk_dir)
+        tables.update(more)
+        for unit in extras:
+            units.append(unit)
+            if unit.row.get('library'):
+                selected_sdk.add(unit.name)
+                expected_imports[unit.name] = {('SQRT', 5, 0), ('SQRT', 6, 0)}
+            else:
+                selected_asm.add(unit.name)
+                expected_imports[unit.name] = {('SQRT', 5, 0), ('SQRT', 6, 420)}
     if with_data:
         from italian_data import OBJECTS, WORDS, data_units
         selected_data = set(OBJECTS) | set(WORDS) | set(tables)
         units.extend(data_units(folder, version, image, bindings, providers, ledger['global_symbols'], tables))
     targets, excluded, imports, trace = {}, {}, {}, {}
+    pool_owners = set()
+    if tables:
+        literal_pool(units, folder, targets, image)
+        pool_owners.add('EGSMath_VectorModulus')
     for key, unit in enumerate(units):
         targets['MAIN', unit.name] = original(image, unit.row)
-        if 'rodata' in unit.row or 'rodata_slots' in unit.row:
+        if ('rodata' in unit.row or 'rodata_slots' in unit.row) and unit.name not in pool_owners:
             excluded[key] = 'no verified regional .rdata section owner'
             continue
         result = inspect(unit, folder / f'{key}.o')
-        if unit.name == 'EGSRotMatYXZ':
-            if result != {('rcossin_tbl', 5, 0), ('rcossin_tbl', 6, 0)}:
-                raise ValueError(f'Unexpected rotation imports: {result}')
+        if unit.name in expected_imports:
+            if result != expected_imports[unit.name]:
+                raise ValueError(f'Unexpected {unit.name} imports: {result}')
         elif (not unit.code or unit.row.get('asm_source') or unit.row.get('library')) and result:
             raise ValueError(f'{unit.name}: unsupported provider input {result}')
         if isinstance(result, str):
@@ -311,9 +306,11 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False):
                    object=f'{k}.o', kind='data' if not units[k].code else 'sdk' if units[k].row.get('library') else
                    'assembly' if units[k].row.get('asm_source') else 'code')
               for k in keys]
+    if not pool_owners <= {r['name'] for r in linked if r['kind'] == 'code'}:
+        raise ValueError('Constant pool owner lost during closure')
     if {r['name'] for r in linked if r['kind'] == 'assembly'} != selected_asm:
         raise ValueError('Assembly provider lost during closure')
-    if {r['name'] for r in linked if r['kind'] == 'sdk'} != (set(SDK_CALLS) if sdk_dir is not None else set()):
+    if {r['name'] for r in linked if r['kind'] == 'sdk'} != selected_sdk:
         raise ValueError('SDK provider lost during closure')
     if {r['name'] for r in linked if r['kind'] == 'data'} != selected_data:
         raise ValueError('Initialized data provider lost during closure')

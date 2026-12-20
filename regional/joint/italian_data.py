@@ -170,7 +170,7 @@ def data_units(folder, version, image, bindings, providers, globals_, tables):
             continue
         symbol, offset, size = objects[unit.name]
         address = bindings[symbol] + offset
-        if (size != unit.size or unit.padding or unit.row['section'] not in ('.sdata', '.data')
+        if (size != unit.size or unit.padding or unit.row['section'] not in ('.sdata', '.data', '.rdata')
                 or extract(image, address, size) != extract(retail, unit.start, size)):
             raise ValueError('Unverified regional data span: ' + unit.name)
         yield Unit('MAIN', dict(unit.row, address=hex(address)), unit.path, False, {})

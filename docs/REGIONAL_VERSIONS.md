@@ -1648,10 +1648,25 @@ three jumps must reach the same local labels in both releases.
 The published assembly uses symbolic relocations for these loads
 in the joint build.
 
-This `joint-sdk-data/` build links **419 functions, 72,156 code bytes
-and 16,752 initialized bytes**. It contains 385 C functions (68,312
-bytes), eleven assembly functions (1,588 bytes), 23 SDK routines
-(2,256 bytes) and 79 data labels. These measurements belong to the
+The combined build also uses the complete LIBGTE `SquareRoot0` and
+`SquareRoot12` text sections. Their original relocation pairs refer
+to the 384-byte `SQRT` table. `GTEMath_VectorNormal` loads from the
+separate inverse square-root table 420 bytes beyond the start of
+`SQRT`. The verifier checks all seven C labels covering that table
+against both originals and the complete MSC02 and MTX_006 data
+sections. It checks the neighboring InvSquareRoot and VectorNormalS
+code solely to establish the end of SquareRoot0.
+
+The constant pool of `EGSMath_VectorModulus` contains a 16-byte zero
+vector. A paired compiler relocation and original operands in both
+releases distinguish it from the adjacent zero vector. The native
+linker resolves this pool to its separately compiled data label and
+checks the final linked reference.
+
+The `joint-sdk-data/` build links **451 functions, 82,428 code bytes
+and 17,572 initialized bytes**. It contains 414 C functions (77,976
+bytes), twelve assembly functions (1,892 bytes), 25 SDK routines
+(2,560 bytes) and 88 data labels. These measurements belong to the
 partial ELF only. Regional data credit remains zero.
 
 ## Scope and reporting
