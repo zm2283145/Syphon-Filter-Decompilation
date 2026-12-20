@@ -7,7 +7,11 @@ int main(void)
     extern int32_t ResetCallback(void);
     extern void MainLoop(void);
     ResetCallback();
+#if SF_PAL_VIDEO
+    EGSDeviceSetVideoType(1);
+#else
     EGSDeviceSetVideoType(0);
+#endif
     MainLoop();
     return 0;
 }
@@ -77,7 +81,12 @@ void MainLoop(void)
 #define SF_ML_ABS(v) ({ int32_t v_ = (v); if (v_ < 0) { v_ = -v_; } v_; })
     /* FORCED: shaping_local - halted holds the constant 2 shared by the halt and loop state tests only so the prologue loads it into $s2 before the overlay base, as retail does. Natural attempts: literal 2 / a #define (349/354, only the prologue order of li 2 vs the overlay base differs), the overlay base assigned after the first loop (310/354), at the top of the outer loop or after the flag clears (349/354). Best natural 349/354. */
     int32_t halted = 2;
+#if !defined(SF_VERSION_PAL_I) && !defined(SF_VERSION_PAL_E) && !defined(SF_VERSION_PAL_S)
     uint8_t *demo = SfOverlayLoadBase;
+#endif
+#if SF_PAL_VIDEO
+    extern int32_t SfPalFrameSync;
+#endif
     SfMlPad *pad;
     uint32_t blink;
     uint8_t paused;
@@ -150,7 +159,11 @@ void MainLoop(void)
                     if (SfByte_80116AF0) {
                         char name[32];
 
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_S)
+                        SfWord_801169C4 = SfOverlayLoadBase + 0x8000;
+#else
                         SfWord_801169C4 = demo + 0x8000;
+#endif
                         sprintf(name, "\\COMMON\\%s.DEM;1", gLevelNames[gSysInfo]);
                         SysLoadData_(name, (void **)&SfWord_801169C4, 4096);
                     }
@@ -177,6 +190,11 @@ void MainLoop(void)
                 x = y = 0;
                 SfScreenOffset.y = 0;
                 SfScreenOffset.x = 0;
+#if defined(SF_VERSION_PAL_E)
+                EGSDebugAssert(1, 0, "s/main.c", 419);
+#elif defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_S)
+                EGSDebugAssert(1, 0, "s/main.c", 424);
+#endif
             }
             EGSDeviceGraphicsGetResolution(&w, &h);
             SfMultiOrigin_.x = x + ((int16_t)w >> 1);
@@ -196,6 +214,9 @@ void MainLoop(void)
                     ((SfMlGobj *)gObjPlayer)->anim->flags &= ~2;
                 }
             }
+#if SF_PAL_VIDEO
+            SfPalFrameSync = VSync(1);
+#endif
         } while (SfSysState_ != halted);
     }
 #undef SF_ML_ABS
@@ -357,12 +378,18 @@ void SysInit(uint8_t mode)
         }
     }
     if (mode == 1) {
-        EGSDeviceGraphicsInit(384, 240, 0);
+        EGSDeviceGraphicsInit(384, SF_VIEW_HEIGHT, 0);
         EGSDeviceCounterInitSystemClock();
         EGSDeviceCdInit();
         SysLoadTextureCacheOverlay("MOVIE.OVL", 0);
         EGSDeviceControllerInit();
         EGSDisplayInit();
+#if SF_PAL_VIDEO
+        {
+            extern void SsInit(void);
+            SsInit();
+        }
+#endif
         if (mSystemStateDepth != mode) {
             mSystemStateDepth = mode;
         }

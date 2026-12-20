@@ -1,5 +1,17 @@
 #ifndef SF_REGIONAL_SOURCE_LINES_H
 #define SF_REGIONAL_SOURCE_LINES_H
+
+/* Independently observed PAL system and NPC assertion lines. */
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#define SF_STATE_APPLY_LINE 1459
+#define SF_STATE_APPLY_DEFAULT_LINE 1464
+#define SF_NPC_DISPATCH_LINE 5471
+#else
+#define SF_STATE_APPLY_LINE 1462
+#define SF_STATE_APPLY_DEFAULT_LINE 1467
+#define SF_NPC_DISPATCH_LINE 5470
+#endif
+
 /* Assertion line numbers observed in the Japanese and PAL executables.
  * Their intrface.c had four more lines before these assertions than the
  * US 1.0 file (2847->2851, 3149->3153); the generated code is otherwise identical. */

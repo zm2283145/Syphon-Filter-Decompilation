@@ -201,10 +201,16 @@ void StringMissionFailedMsg(void)
     extern char *SfWord_801161A8;
     extern char SfEmptyString[];
     extern char *SfWord_801161BC;
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+    extern const char *SfMissionFailedMessage;
+
+    LevelObjectivesIncomplete(SfMissionFailedMessage);
+#else
     char buf[32];
 
     sprintf(buf, SfWord_80116198, SfWord_801161A8, SfEmptyString, SfWord_801161BC);
     LevelObjectivesIncomplete(buf);
+#endif
 }
 #endif
 
@@ -274,6 +280,8 @@ uint16_t StringContactMeiXingMsg(void)
     extern uint32_t gJoyMap[];
     extern char *SfData_8010BB18[];
     extern uint16_t sfMeiXingLevel[] __asm__("gSysInfo");
+    extern char *SfContactLianFormat;
+    extern char *SfContactMarkinsonFormat;
     extern char *SfWord_801161C8;
     extern char *SfWord_801161C4;
     extern char *SfWord_80116324;
@@ -290,9 +298,15 @@ uint16_t StringContactMeiXingMsg(void)
     }
     button = NULL;
 found:
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+    sprintf(SfData_801216D8,
+            (sfMeiXingLevel[0] == 10 || sfMeiXingLevel[0] == 11 || sfMeiXingLevel[0] == 12 || sfMeiXingLevel[0] == 13)
+                ? SfContactMarkinsonFormat : SfContactLianFormat, button);
+#else
     sprintf(SfData_801216D8, SfWord_801161C8, button,
             (sfMeiXingLevel[0] != 10 && sfMeiXingLevel[0] != 11 && sfMeiXingLevel[0] != 12 && sfMeiXingLevel[0] != 13)
                 ? SfWord_80116324 : SfWord_801161C4);
+#endif
     gContactMeiXingMsgH = TextStatusMessage(SfData_801216D8, 100);
     SysExeTickQueueTimer((uint32_t)LevelRemoveContactMeiXingMsgForAddingObjectiveMsg, 99, 0xE0C00000);
     TextStringMakeNoise(gContactMeiXingMsgH, 1);

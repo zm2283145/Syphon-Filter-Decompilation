@@ -453,7 +453,7 @@ static inline int32_t SfRdRadarOrigin(void)
 {
     SfRdPointW pt, center;
     pt.w = 0;
-    center.w = 0x50FF67;
+    center.w = SF_RADAR_CENTER_XY;
     SfRdPointAdd(&pt, &center);
     {
         uint8_t unused[16];
@@ -467,7 +467,7 @@ static __inline int32_t SfRdRadarXY(int32_t xy)
     int32_t center;
 
     pt.w = xy;
-    center = 0x50FF67;
+    center = SF_RADAR_CENTER_XY;
     SfRdPointAdd(&pt, (SfRdPointW *)&center);
     {
         /* FORCED: (shaping_local) unused is never referenced; it only reserves the 8 dead bytes retail's callers keep in

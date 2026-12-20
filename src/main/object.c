@@ -205,7 +205,7 @@ void ObjectDoMovieEx(char *name,int32_t doneMsgId,int32_t doneMsgTo,int32_t done
     sprintf(sfMovieState.name,SfMovieNameFormat,name);
     sfMovieState.halfSize=40;
     sfMovieState.width=320;
-    sfMovieState.height=240;
+    sfMovieState.height=SF_VIEW_HEIGHT;
     sfMovieState.word84=0;
     sfMovieState.doneMsgId=doneMsgId;
     sfMovieState.doneMsgFrom=doneMsgFrom;

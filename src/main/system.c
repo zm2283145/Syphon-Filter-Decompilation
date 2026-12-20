@@ -524,10 +524,10 @@ void SfSysStateApply(int32_t state, int32_t push)
         break;
     case 10:
         if ((uint32_t)state >= 10)
-            EGSDebugAssert(1, 0, SfSystemSourceFile, 1462);
+            EGSDebugAssert(1, 0, SfSystemSourceFile, SF_STATE_APPLY_LINE);
         break;
     default:
-        EGSDebugAssert(1, 0, SfSystemSourceFile, 1467);
+        EGSDebugAssert(1, 0, SfSystemSourceFile, SF_STATE_APPLY_DEFAULT_LINE);
         break;
     }
 }
@@ -700,7 +700,7 @@ void SysStopMovie(void)
     camera = *sfSmCamera;
     gLevelReady = 1;
     EGSDisplayDeleteMovie(camera);
-    EGSDeviceGraphicsSetResolution(384, 240);
+    EGSDeviceGraphicsSetResolution(384, SF_VIEW_HEIGHT);
     EGSDeviceGraphicsSetColorMode(0);
     EGSDisplayMovieMalloc(0, 0);
     SfOvlEntry_8013E8F4();

@@ -143,7 +143,7 @@ int32_t TextClipSegmentX(int32_t *p0, int32_t *p1, int32_t *delta, int32_t *code
             p[0] -= dx;
             p[1] -= dy;
         }
-        if (p[1] < -88 || p[1] > 72) {
+        if (p[1] < -88 - SF_HUD_VERTICAL_OFFSET || p[1] > 72 + SF_HUD_VERTICAL_OFFSET) {
             p[0] += dx;
             p[1] += dy;
             return 0;
@@ -173,13 +173,13 @@ int32_t TextClipSegmentY(int32_t *p0, int32_t *p1, int32_t *delta, int32_t *code
             continue;
         }
         if ((codes[i] & 8) && !(codes[j] & 8)) {
-            dy = p[1] - 72;
+            dy = p[1] - (72 + SF_HUD_VERTICAL_OFFSET);
             dx = delta[0] * dy / delta[1];
             p[0] -= dx;
             p[1] -= dy;
         }
         if ((codes[i] & 4) && !(codes[j] & 4)) {
-            dy = p[1] + 88;
+            dy = p[1] + (88 + SF_HUD_VERTICAL_OFFSET);
             dx = delta[0] * dy / delta[1];
             p[0] -= dx;
             p[1] -= dy;
@@ -221,8 +221,8 @@ void TextClipSegmentToWindow(int32_t *first, int32_t *second)
         if (i == 0) point = first;
         if (point[0] > 134) flags[i] |= 2;
         if (point[0] < -150) flags[i] |= 1;
-        if (point[1] > 72) flags[i] |= 8;
-        if (point[1] < -88) flags[i] |= 4;
+        if (point[1] > 72 + SF_HUD_VERTICAL_OFFSET) flags[i] |= 8;
+        if (point[1] < -88 - SF_HUD_VERTICAL_OFFSET) flags[i] |= 4;
     }
     if (!flags[0] && !flags[1]) return;
     delta[0] = first[0]-second[0];
@@ -425,8 +425,8 @@ int32_t TextPlaceObjectLabel(void *string, int32_t index)
             mid.vz = HALF(mid.vz);
         }
         at.vy = mid.vy + 8;
-        at.vy = at.vy < -80 ? -80 : at.vy;
-        at.vy = at.vy <= 80 ? at.vy : 80;
+        at.vy = at.vy < (-SF_LETTERBOX_HEIGHT / 2) ? (-SF_LETTERBOX_HEIGHT / 2) : at.vy;
+        at.vy = at.vy <= SF_LETTERBOX_HEIGHT / 2 ? at.vy : SF_LETTERBOX_HEIGHT / 2;
         if (mid.vx + (t = width + 8) > 142) {
             x = 150 - mid.vx;
             arrow = x * 6 / (width + 16);
@@ -576,7 +576,7 @@ void TextInitialize(int32_t createCamera)
         w->yAdjust = 0;
     }
     w->x = -0x7A;
-    w->y = 0x5A;
+    w->y = SF_TEXT_WINDOW_Y;
     w->w = 0xD2;
     w->h = 0x3C;
     w->strings = 0;
@@ -894,10 +894,15 @@ void TextSetWindowMini(uint32_t index, uint32_t mini)
     else
         window = (Window *)SfTextWindows + slot;
     if (window != 0) {
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+        /* These releases always clear the mini-font flag. */
+        window->flags &= ~0x10u;
+#else
         if ((uint8_t)mini)
             window->flags |= 0x10;
         else
             window->flags &= ~0x10u;
+#endif
     }
 }
 

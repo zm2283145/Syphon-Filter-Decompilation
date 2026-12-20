@@ -54,6 +54,15 @@ void EGSDeviceRender(void)
 /* SF1 unit: video_mode part 2 of 2 */
 uint32_t EGSDeviceSetVideoType(uint32_t value)
 {
+#if SF_PAL_VIDEO
+    /* PAL clears all of VRAM before switching the display mode. */
+    extern const SfClearRect SfPalVideoClear;
+    SfClearRect rect = SfPalVideoClear;
+
+    ResetGraph(0);
+    ClearImage(&rect, 0, 0, 0);
+    DrawSync(0);
+#endif
     return SetVideoMode((uint32_t)(int32_t)(int16_t)value);
 }
 
@@ -65,13 +74,29 @@ int32_t EGSDeviceGetVideoType(void)
 /* SF1 unit: egs_ports_b part 4 of 10 */
 int32_t EGSDeviceGraphicsInit(int32_t width, int32_t height, uint32_t mode)
 {
+#if SF_PAL_VIDEO
+    /* These names are access views only. */
+    extern int16_t SfPalDisplayWindow[];
+    extern int16_t gCurrentDrawBuffer[];
+    extern int16_t SfDisplayBufferIndex[];
+    extern void SetDispMask(int32_t mask);
+#endif
     if (width > 0 && height > 0 && mode < 2) {
         GsInitGraph(width & 0xffff, height & 0xffff, 4, 1, mode == 1);
         GsDefDispBuff(0, 0, 0, height & 0xffff);
+#if SF_PAL_VIDEO
+        SfPalDisplayWindow[0] = 24;
+        SfPalDisplayWindow[2] = height - 2;
+#endif
         GsInit3D();
         SfScreenWidth = width;
         SfScreenHeight = height;
         SfGraphicsColorMode = mode;
+#if SF_PAL_VIDEO
+        SetDispMask(1);
+        gCurrentDrawBuffer[0] = 0;
+        SfDisplayBufferIndex[0] = 1;
+#endif
         EGSDeviceGraphicsClearScreen(0);
         return 0;
     }
@@ -80,6 +105,14 @@ int32_t EGSDeviceGraphicsInit(int32_t width, int32_t height, uint32_t mode)
 
 int32_t EGSDeviceGraphicsReInit(int32_t width, int32_t height, int32_t mode)
 {
+#if SF_PAL_VIDEO
+    /* Halfword access views. PAL also programs the display window
+     * and resets both buffer indices before clearing the screen. */
+    extern int16_t SfPalDisplayWindow[];
+    extern int16_t gCurrentDrawBuffer[];
+    extern int16_t SfDisplayBufferIndex[];
+    extern void SetDispMask(int32_t mask);
+#endif
     if (width <= 0)
         width = SfScreenWidth;
     if (height <= 0)
@@ -88,11 +121,20 @@ int32_t EGSDeviceGraphicsReInit(int32_t width, int32_t height, int32_t mode)
         mode = SfGraphicsColorMode;
     GsInitGraph2(width & 0xffff, height & 0xffff, 4, 1, mode == 1);
     GsDefDispBuff(0, 0, 0, height & 0xffff);
+#if SF_PAL_VIDEO
+    SfPalDisplayWindow[0] = 24;
+    SfPalDisplayWindow[2] = height - 2;
+#endif
     SfScreenWidth = width;
     SfScreenHeight = height;
     SfGraphicsColorMode = mode;
     POSITION.x = SfScreenOffset.x + (width >> 1);
     POSITION.y = SfScreenOffset.y + (height >> 1);
+#if SF_PAL_VIDEO
+    SetDispMask(1);
+    gCurrentDrawBuffer[0] = 0;
+    SfDisplayBufferIndex[0] = 1;
+#endif
     EGSDeviceGraphicsClearScreen(0);
     return 0;
 }
