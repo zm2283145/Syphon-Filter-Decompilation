@@ -864,6 +864,25 @@ The checks cover five 41-entry message tables and the door handler's second
 The new constructor names bind only the observed INIT entry addresses.
 There is no additional overlay, data or residency credit.
 
+Round55 verifies **six Italian MAIN routines and 6,300 bytes**.
+The [proofs](../regional/proofs/SCES_019.13_MAIN/round55-000.json)
+cover 37 complete linked bodies in each of two fresh focused builds.
+
+Eight action sets use `PlayerCameraModeCAS` as the completion callback and
+ten use `NPCActionDoneCAS`. Their switches have 68 and 76 entries. The
+physical INIT animation setup references the event list at Italian
+`0x80104ccc`. Event 1 calls `GameCamDeathViewCASAnimCB`, followed by the
+negative list terminator. Three 68-byte sound tables appear immediately
+before the gravity value in both executables.
+
+Interface mode 4 selects `InterfaceModeMenuAnimate`. The neighboring modes
+establish both boundaries. Both 25-entry switches and the 248-byte quad
+table agree after decoding the addresses. The remaining four alignment
+bytes after the switch tables stay unowned. Two unique adjacent direction
+tables identify the defaults used by `GameSysJoystickInit`. The retained
+window color setter and string length routine bracket
+`TextActivateAllWindows`. No table, allocation or overlay credit is included.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original

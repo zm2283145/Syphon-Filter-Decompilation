@@ -24073,6 +24073,123 @@
     "manifest": "regional/proofs/SCES_019.13_MAIN/round54-000.json",
     "sha256": "b5e94981d5f19b0f0a2ef1da71ebb65d69a5e15da2611351ecd78471910cc21f"
    }
+  },
+  {
+   "name": "PlayerCameraModeCAS",
+   "address": "0x80026414",
+   "us_address": "0x80025B90",
+   "size": 116,
+   "target_sha256": "adc8f7cbc2758148b83286383ad5a46967ed547db1ba7cfaef52a06edcd850fe",
+   "source_path": "src/main/player.c",
+   "compiler": "gcc-2.7.2-psx",
+   "rodata": {
+    "address": "0x80010df0",
+    "size": 272,
+    "target_sha256": "36d1878a2cb65bf7d737fbea6a312a32248e8ce2cef0ec6d65e8298f67c2473a"
+   },
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round55-000.json",
+    "sha256": "342d619f2452d8e750f51185eb042169ff5b9ac6548e6c600024a0ac35f5b2bb"
+   }
+  },
+  {
+   "name": "NPCActionDoneCAS",
+   "address": "0x80023b64",
+   "us_address": "0x800232E0",
+   "size": 156,
+   "target_sha256": "3c105a6c115ef69bc04cc770487150adce250e64fb7a723ed6cf577b10b0771b",
+   "source_path": "src/main/playcas.c",
+   "compiler": "gcc-2.7.2-psx",
+   "rodata": {
+    "address": "0x80010290",
+    "size": 304,
+    "target_sha256": "dc88bdfde8919fffcaca7e4568bcfba03475d7cf139364b268de8808a7a667a5"
+   },
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round55-000.json",
+    "sha256": "108f6566cce57f6cfdc7ff98de0b68f360087247b2e94a5f276c2159c0bd1ede"
+   }
+  },
+  {
+   "name": "InterfaceModeMenuAnimate",
+   "address": "0x800439c8",
+   "us_address": "0x8004308C",
+   "size": 3964,
+   "target_sha256": "44cf0c1d9a49fb03e6877180a50c13bf24eaa54ea17a8de2228f535aad2e30bb",
+   "source_path": "src/main/intrface.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gMultiTextures,SfTargetCursorPolys,SfRadarFramePolys,SfMenuSweepQuads"
+   ],
+   "rodata": {
+    "address": "0x80011d58",
+    "size": 204,
+    "target_sha256": "94e295673d487961318877377d45a0f776f139a192a163af53f8ad838c41ae6c",
+    "unowned_alignment_pad": {
+     "bytes": 4,
+     "reason": "gcc 2.7.2 pads the two 25-entry jump tables (204 bytes with the zero word between them) to 8-byte alignment; retail leaves the following word unowned (checker f07e6374 accepts flagged unowned alignment padding after odd-length jump tables), credit stays at 204"
+    }
+   },
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round55-000.json",
+    "sha256": "a0a1afdef4b9877b3c730510770c20ec13580ba6dd18ef80430fa6cf028a4176"
+   }
+  },
+  {
+   "name": "GameCamDeathViewCASAnimCB",
+   "address": "0x800223ec",
+   "us_address": "0x80021B68",
+   "size": 1116,
+   "target_sha256": "d79a16c3a931b57ccc12f505d231be407b5621cf7520e16b05dd8d9e261a1069",
+   "source_path": "src/main/gamecam.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gameObjectsInfo,gPlayerOffset,SfWord_80116B4C"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round55-000.json",
+    "sha256": "05874c9868dc8a00ed89b810b6912829ef4cbf648f7ba7a8c3563c921e85ddd5"
+   }
+  },
+  {
+   "name": "TextActivateAllWindows",
+   "address": "0x80085770",
+   "us_address": "0x80084E18",
+   "size": 524,
+   "target_sha256": "feb8adad325954d77207261378a2561c21f2022ae1b435bfbfc64105de8065d3",
+   "source_path": "src/main/text.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=SfTextWindows,SfTextLines"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round55-000.json",
+    "sha256": "c5417b35f31f93f3a0908f2351568e110b1dc962380e8fd062f45f742b38cee0"
+   }
+  },
+  {
+   "name": "GameSysJoystickInit",
+   "address": "0x800352dc",
+   "us_address": "0x80034A58",
+   "size": 424,
+   "target_sha256": "abae60cd3614bad50710b4ecf22a9809e9c76336ae3f8100064dea6958aeea38",
+   "source_path": "src/main/joystick.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=SfJoystickFlightControls"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round55-000.json",
+    "sha256": "266482f1715f746d8f7035584556f5a92fca30b71f5a9d9466ea8fc1436fd072"
+   }
   }
  ],
  "external_functions": [
@@ -31954,10 +32071,73 @@
    "size": 4,
    "inferred_type": "Authored INIT-only opaque code-entry view",
    "identity_evidence": "sub_80090D88 message 2 calls the entry at the verified PICKUPObjInit position in the physical INIT image. Checked US object and both originals, adjacent function boundaries and dispatch table slots. No credit for the provider, data, other overlays or residency."
+  },
+  {
+   "name": "SfMenuSweepPolys",
+   "address": "0x80116bdc",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Pointer to menu sweep polygons eight bytes before the retained mode word. Minimum access only. No allocation or data credit."
+  },
+  {
+   "name": "SfMenuSweepLines",
+   "address": "0x80116be0",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Line pointer immediately between the polygon pointer and the retained mode word. Minimum access only. No allocation or data credit."
+  },
+  {
+   "name": "SfMenuSweepQuads",
+   "address": "0x80011bb8",
+   "size": 248,
+   "access_width": 4,
+   "identity_evidence": "Unique 248-byte sweep quad table after the retained animator array. Minimum access only. No allocation or data credit."
+  },
+  {
+   "name": "D_8010BF48",
+   "address": "0x8010caa8",
+   "size": 112,
+   "access_width": 4,
+   "identity_evidence": "Unique 112-byte direction table referenced at joystick setup +216. Minimum access only. No allocation or data credit."
+  },
+  {
+   "name": "D_8010BFB8",
+   "address": "0x8010cb18",
+   "size": 160,
+   "access_width": 4,
+   "identity_evidence": "Unique 160-byte direction defaults immediately after the direction table, referenced at joystick setup +284. Minimum access only. No allocation or data credit."
+  },
+  {
+   "name": "SfData_80118438",
+   "address": "0x80119010",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Death camera address argument at +876, 108 bytes after the retained spring vector. Minimum access only. No allocation or data credit."
+  },
+  {
+   "name": "D_80103E38",
+   "address": "0x80104998",
+   "size": 68,
+   "access_width": 4,
+   "identity_evidence": "Death camera sound choice lies in a unique contiguous group of three 68-byte tables immediately before retained gravity. Minimum access only. No allocation or data credit."
+  },
+  {
+   "name": "D_80103E7C",
+   "address": "0x801049dc",
+   "size": 68,
+   "access_width": 4,
+   "identity_evidence": "Death camera sound choice lies in a unique contiguous group of three 68-byte tables immediately before retained gravity. Minimum access only. No allocation or data credit."
+  },
+  {
+   "name": "D_80103EC0",
+   "address": "0x80104a20",
+   "size": 68,
+   "access_width": 4,
+   "identity_evidence": "Death camera sound choice lies in a unique contiguous group of three 68-byte tables immediately before retained gravity. Minimum access only. No allocation or data credit."
   }
  ],
- "verified_functions": 1612,
- "verified_bytes": 552704,
+ "verified_functions": 1618,
+ "verified_bytes": 559004,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -32682,6 +32862,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round54-000.json",
      "sha256": "33369b8e2b6d64d9353e3c66ed428aa919b4ef93a69b11c6e2f19b1c593d4d8c"
+    }
+   ]
+  },
+  {
+   "round": "round55",
+   "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+   "functions": 6,
+   "regional_verification_bytes": 6300,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round55-000.json",
+     "sha256": "cdc86cb0ee623939633bb8567d3b501915c722c9e3b9472beeaf3a83fcba4724"
     }
    ]
   }
