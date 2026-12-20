@@ -3110,6 +3110,53 @@ def test_level_post_requires_fixed_recipient_priority_and_no_late_entry(tmp_path
         check()
 
 
+def test_multi_post_requires_preservation_of_argument_and_loop_priority():
+    helper = unit('ObjectRefMultiSYSPOSTMSG0', 0x8002a890)
+    helper.row['size'] = 0x118
+    code = bytearray(helper.size)
+    for off, word in ((0x18, 0x00c0a021), (0x70, 0x1062001c), (0x94, 0x10400007), (0xa4, 0x14620004),
+                      (0xdc, 0x0800aa5f), (0xec, 0x1440ffd1), (0xf8, 0x8fb40030), (0x110, 0x03e00008)):
+        struct.pack_into('<I', code, off, word)
+    struct.pack_into('<8I', code, 0xbc, 0x328500ff, 0x00063403, 0x00073c03, 0xafa00010,
+                     0xafa00014, 0xafa00018, 0x0c0054d9, 0xafa0001c)
+    joint.multi_post_priority(helper, code)
+    for off, word in ((0x10, 0x24060005), (0x18, 0x00a0a021), (0x48, 0x3c148011), (0x60, 0x0040a021),
+                      (0x94, 0x1040000c), (0xbc, 0x3285000f), (0xd8, 0x24050005), (0xe0, 0x8fb40030),
+                      (0xf0, 0x03e00008), (0x110, 0)):
+        before = code[off:off + 4]
+        struct.pack_into('<I', code, off, word)
+        with pytest.raises(ValueError):
+            joint.multi_post_priority(helper, code)
+        code[off:off + 4] = before
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_multi_post_only_accepts_one_direct_relocation_and_exact_delay(tmp_path):
+    helper = unit('ObjectRefMultiSYSPOSTMSG0', 0x8002a890)
+    caller = unit('CavePostObjectMessage24', 0x80147ee4, ObjectRefMultiSYSPOSTMSG0=helper.start)
+    caller.row['size'] = 0x2c
+    raw = bytearray(caller.size)
+    refs = {(helper.name, 4, 0)}
+
+    def check(delay=0x24060003, extra=False):
+        struct.pack_into('<II', raw, 0x14, 0x0c000000, delay)
+        relocs = [f'.reloc {caller.name}+20,R_MIPS_26,{helper.name}']
+        if extra:
+            struct.pack_into('<II', raw, 4, 0x0c000000, 0x24060005)
+            relocs.append(f'.reloc {caller.name}+4,R_MIPS_26,{helper.name}')
+        native_sdk.assemble_text(tmp_path, 0, caller, raw, relocs)
+        joint.multi_post_edge(caller, 0x14, helper, 0x24060003, refs)
+
+    check()
+    with pytest.raises(ValueError):
+        check(delay=0x24060005)
+    with pytest.raises(ValueError):
+        check(extra=True)
+    refs.add((helper.name, 2, 0))
+    with pytest.raises(ValueError):
+        check()
+
+
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
 def test_buffered_load_requires_real_boundary_objects_and_original_displacement(tmp_path):
     cache = unit('tcacheOverlayId', 0x8013d630, False)

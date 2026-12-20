@@ -1276,6 +1276,14 @@ The report lists the functions, direct callers and priorities in
 calls or distinct paths into a call appear in instruction order.
 `CatacombPostDoorMessages` posts with priorities four, four and three.
 Both posts in `CaveStartFallingChain` use priority four.
+In the CAVE and LEVSPEC images, `CavePostObjectMessage24` and
+`LevspecStatusMessage` each pass priority three in the delay slot of
+their call to `ObjectRefMultiSYSPOSTMSG0`. The helper saves the value
+in `s4` and forwards its low byte on each iteration. The check requires
+one incoming call per image and rejects any intervening write that
+changes the saved priority. It makes no assumption about other users
+of the helper.
+
 Each image contains only MAIN and the
 named bank. That checks collision events, NPC doors and switches, XA
 playback, objective messages, INIT briefing display and SUBWAY train

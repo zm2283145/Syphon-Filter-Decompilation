@@ -5201,6 +5201,52 @@ def movie_state_calls(folder, loop, interface, candidates, imports, targets, gp,
                 guard=hex(part.start), guard_size=part.size, flag=flag.name, priority=3)
 
 
+MULTI_POSTS = {'CAVE': ('CavePostObjectMessage24', 0x14), 'LEVSPEC': ('LevspecStatusMessage', 0x2c)}
+
+
+def multi_post_priority(helper, code):
+    """The loop saves a2 in s4 and passes its low byte as a1 at every post."""
+    if helper.start != 0x8002a890 or helper.size != len(code) or len(code) != 0x118:
+        raise ValueError('Unexpected multi-post extent')
+    words = struct.unpack('<70I', code)
+    if (words[6] != 0x00c0a021 or words[0xbc // 4:0xdc // 4] != (
+            0x328500ff, 0x00063403, 0x00073c03, 0xafa00010, 0xafa00014, 0xafa00018, 0x0c0054d9, 0xafa0001c)):
+        raise ValueError('Unexpected forwarded priority')
+    # Check both bypasses to +0xB4 and +0xB8, the loop back edge and the only return.
+    controls = {0x70: 0x1062001c, 0x94: 0x10400007, 0xa4: 0x14620004, 0xd4: 0x0c0054d9,
+                0xdc: 0x0800aa5f, 0xec: 0x1440ffd1, 0x110: 0x03e00008}
+    for i, word in enumerate(words):
+        op, off = word >> 26, i * 4
+        if off in controls:
+            if controls[off] != word:
+                raise ValueError('Unexpected multi-post control flow')
+            continue
+        if op == 0 and word & 63 in (0, 3, 33, 35):
+            dest = word >> 11 & 31
+        elif op in (9, 12, 15, 35, 36):
+            dest = word >> 16 & 31
+        elif op == 43:
+            continue
+        else:
+            raise ValueError('Unexpected multi-post instruction')
+        if (off < 0x18 and dest == 6) or (off != 0x18 and off < 0xf4 and dest == 20):
+            raise ValueError('Clobbered multi-post priority')
+
+
+def multi_post_edge(caller, site, callee, delay, refs):
+    """No additional call, data pointer or interior entry may reach this provider."""
+    symbol, = (nm for nm, kind, delta in refs if kind == 4 and not delta and caller.bindings.get(nm) == callee.start)
+    uses = {(nm, kind, delta) for nm, kind, delta in refs
+            if callee.start <= (caller.bindings.get(nm) or 0) < callee.start + callee.size}
+    elf = read_elf(caller.path)
+    rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
+    calls = [off for off, info in struct.iter_unpack('<II', rel)
+             if elf['symbols'][info >> 8]['name'] == symbol]
+    if uses != {(symbol, 4, 0)} or calls != [site]:
+        raise ValueError('Unexpected multi-post references')
+    overlay_call_bytes(caller, site, symbol, delay, callee)
+
+
 def queue_links(folder, units, imports, targets, gp, report):
     """Keep call-path evidence separate from all ordinary provider and byte counts."""
     post, = (u for u in units if u.bank == 'MAIN' and u.name == 'sub_80015364')
@@ -5227,8 +5273,18 @@ def queue_links(folder, units, imports, targets, gp, report):
     resident = {k: base[k] for k in main}
     report['MAIN']['uncredited_level_posts'] = level_posts(folder, post, first + 2, resident, units, imports, targets, gp)
     interface = resident.copy()
+    multi, = (k for k in imports if units[k].bank == 'MAIN' and units[k].name == 'ObjectRefMultiSYSPOSTMSG0')
+    helper = units[multi]
+    multi_post_priority(helper, targets['MAIN', helper.name])
+    multi_post_edge(helper, 0xd4, post, 0xafa0001c, imports[multi])
+    direct[multi] = 3
     for bank in report:
         pool = resident if bank == 'MAIN' else {**resident, **candidates[bank]}
+        if bank in MULTI_POSTS:
+            client, site = MULTI_POSTS[bank]
+            caller, = (k for k in candidates[bank] if pool[k].name == client)
+            multi_post_edge(pool[caller], site, helper, 0x24060003, imports[caller])
+            pool[multi] = helper
         trace = {}
         closed, _, _ = select_providers(pool, local, trace)
         edges = trace['edges']
@@ -5275,6 +5331,10 @@ def queue_links(folder, units, imports, targets, gp, report):
         if (missing or set(linked) != needed or not callers or not callers <= direct.keys()
                 or any(first + 1 in final['edges'][k] for k in linked if k != first)):
             raise ValueError('Invalid queued proof: ' + bank)
+        if bank in MULTI_POSTS:
+            incoming = {k for k in linked if multi in final['edges'][k]}
+            if incoming != {caller} or multi not in callers:
+                raise ValueError('Unproven multi-post priority: ' + bank)
         priorities = {pool[k].name: direct[k] for k in sorted(callers)}
         report[bank]['uncredited_queue'] = dict(image=image + '.elf', priorities=priorities,
                                                 functions=[pool[k].name for k in wanted if k in needed],
