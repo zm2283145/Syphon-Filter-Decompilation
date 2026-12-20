@@ -1,0 +1,490 @@
+{
+ "schema_version": 1,
+ "version": "SCES_019.13_MAIN",
+ "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+ "published_us_pin": "ff726d99faae20005b65118a4ad90b258a9e29ab",
+ "common_evidence": {
+  "us_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+  "us_gp": "0x80115C68",
+  "regional_gp": "0x80116944",
+  "source_pin_status": "local commit on codex/sf1-italian-082806a4; not yet published",
+  "method": "Compile the PAL-selected shared C twice without cache at the regional address and require identical .c/.i/.s/.o/.elf outputs, a linked body equal to the original, every compiler data block equal to its original bytes, and every named relocation resolved to the recorded regional binding. Entry identity uses direct calls from same-named callers in both the US and regional originals, or the startup call for main.",
+  "credit": "Regional C selected by the PAL version switches. The same source serves all five PAL releases; per-release totals must not be summed. No data, SDK, overlay or link credit."
+ },
+ "functions": [
+  {
+   "name": "EGSDisplayDraw",
+   "proof": {
+    "round": "round77",
+    "published_us_pin": "ff726d99faae20005b65118a4ad90b258a9e29ab",
+    "full_function_sha256": "ffe7c625c829ab6480f1c50fb683e3fe64fa563e6854b8ec9d4be0a333f290da",
+    "us_address": "0x800CA7FC",
+    "address": "0x800caf34",
+    "size": 1188,
+    "us_sha256": "2752e70e96da39361f974e484850401f3274cc52f015e19ede44e39a509d00af",
+    "regional_differs_from_us": true,
+    "source_change": "pal_selected_source",
+    "original_entry_evidence": {
+     "regional_direct_calls": [
+      {
+       "site": "0x800d7ec8",
+       "caller": "EGSDeviceRender",
+       "offset": 160
+      }
+     ],
+     "us_direct_calls": [
+      {
+       "site": "0x800d773c",
+       "caller": "EGSDeviceRender",
+       "offset": 160
+      }
+     ],
+     "paired_caller_names": [
+      "EGSDeviceRender"
+     ],
+     "credited_regional_callers": [
+      "EGSDeviceRender"
+     ],
+     "regional_pointer_slots": [],
+     "prior_inventory_entry": {
+      "address": "0x800CAF34",
+      "name": "sub_800CAF34",
+      "evidence": [
+       "direct_JAL_destination_candidate"
+      ]
+     },
+     "paired_neighbours": [
+      {
+       "side": "before",
+       "name": "EGSDisplayFadeStart"
+      },
+      {
+       "side": "after",
+       "name": "EGSCameraGetFrame"
+      }
+     ],
+     "us_pointer_slots": [],
+     "paired_pointer_tables": [],
+     "size_paired_context": [],
+     "unique_bodies": {
+      "regional": 1,
+      "us": 1
+     }
+    },
+    "named_relocations": [
+     {
+      "symbol": "SfDisplayBufferIndex",
+      "kind": "GPREL16",
+      "offsets": [
+       4
+      ],
+      "addend": 0,
+      "regional": "0x8011701a"
+     },
+     {
+      "symbol": "SfDisplayGammaOts",
+      "kind": "HI16/LO16",
+      "offsets": [
+       64,
+       68
+      ],
+      "addend": 0,
+      "regional": "0x8012d9d8"
+     },
+     {
+      "symbol": "ResetGraph",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       76
+      ],
+      "addend": 0,
+      "regional": "0x800e5914"
+     },
+     {
+      "symbol": "SfByte_801165BB",
+      "kind": "HI16/LO16",
+      "offsets": [
+       84,
+       88
+      ],
+      "addend": 0,
+      "regional": "0x8011719f"
+     },
+     {
+      "symbol": "GsSwapDispBuff",
+      "kind": "HI16/LO16",
+      "offsets": [
+       104,
+       108
+      ],
+      "addend": 0,
+      "regional": "0x800e9cf4"
+     },
+     {
+      "symbol": "PlayerRollSndCASAnimCB",
+      "kind": "HI16/LO16",
+      "offsets": [
+       112,
+       116
+      ],
+      "addend": 0,
+      "regional": "0x8002867c"
+     },
+     {
+      "symbol": "EGSDeviceProtectedCall",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       120
+      ],
+      "addend": 0,
+      "regional": "0x800c7e8c"
+     },
+     {
+      "symbol": "",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       128
+      ],
+      "addend": 148,
+      "regional": "0x800cafc8"
+     },
+     {
+      "symbol": "GsSwapDispBuff",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       136
+      ],
+      "addend": 0,
+      "regional": "0x800e9cf4"
+     },
+     {
+      "symbol": "EGSDeviceGraphicsGetResolution",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       148
+      ],
+      "addend": 0,
+      "regional": "0x800d829c"
+     },
+     {
+      "symbol": "SfWord_80116448",
+      "kind": "GPREL16",
+      "offsets": [
+       156
+      ],
+      "addend": 0,
+      "regional": "0x80117004"
+     },
+     {
+      "symbol": "SetDispMask",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       168
+      ],
+      "addend": 0,
+      "regional": "0x800e5bf8"
+     },
+     {
+      "symbol": "SfData_8012D698",
+      "kind": "HI16/LO16",
+      "offsets": [
+       176,
+       180
+      ],
+      "addend": 6,
+      "regional": "0x8012e366"
+     },
+     {
+      "symbol": "SfOvlEntry_8013E578",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       200
+      ],
+      "addend": 0,
+      "regional": "0x8013f220"
+     },
+     {
+      "symbol": "SfData_8012D698",
+      "kind": "HI16/LO16",
+      "offsets": [
+       216,
+       220
+      ],
+      "addend": 250,
+      "regional": "0x8012e45a"
+     },
+     {
+      "symbol": "SfDisplayBufferIndex",
+      "kind": "GPREL16",
+      "offsets": [
+       240
+      ],
+      "addend": 0,
+      "regional": "0x8011701a"
+     },
+     {
+      "symbol": "gOtbl",
+      "kind": "HI16/LO16",
+      "offsets": [
+       272,
+       276
+      ],
+      "addend": 0,
+      "regional": "0x8013e208"
+     },
+     {
+      "symbol": "sub_800E9C14",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       280
+      ],
+      "addend": 0,
+      "regional": "0x800ea8e4"
+     },
+     {
+      "symbol": "",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       288
+      ],
+      "addend": 1064,
+      "regional": "0x800cb35c"
+     },
+     {
+      "symbol": "GetDispEnv",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       296
+      ],
+      "addend": 0,
+      "regional": "0x800e69b8"
+     },
+     {
+      "symbol": "gCameraID",
+      "kind": "GPREL16",
+      "offsets": [
+       312
+      ],
+      "addend": 0,
+      "regional": "0x80117008"
+     },
+     {
+      "symbol": "SfData_8012D698",
+      "kind": "HI16/LO16",
+      "offsets": [
+       332,
+       336
+      ],
+      "addend": 0,
+      "regional": "0x8012e360"
+     },
+     {
+      "symbol": "SfDisplayBufferIndex",
+      "kind": "GPREL16",
+      "offsets": [
+       348
+      ],
+      "addend": 0,
+      "regional": "0x8011701a"
+     },
+     {
+      "symbol": "gOtbl",
+      "kind": "HI16/LO16",
+      "offsets": [
+       380,
+       384
+      ],
+      "addend": 0,
+      "regional": "0x8013e208"
+     },
+     {
+      "symbol": "GsGetActiveBuff",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       520
+      ],
+      "addend": 0,
+      "regional": "0x800e9b54"
+     },
+     {
+      "symbol": "SfData_80122400",
+      "kind": "HI16/LO16",
+      "offsets": [
+       560,
+       564
+      ],
+      "addend": 0,
+      "regional": "0x801230e8"
+     },
+     {
+      "symbol": "SetDrawArea",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       580
+      ],
+      "addend": 0,
+      "regional": "0x800e6a54"
+     },
+     {
+      "symbol": "AddPrim",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       612
+      ],
+      "addend": 0,
+      "regional": "0x800e8c04"
+     },
+     {
+      "symbol": "GsGetActiveBuff",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       672
+      ],
+      "addend": 0,
+      "regional": "0x800e9b54"
+     },
+     {
+      "symbol": "gInfraredColor",
+      "kind": "HI16/LO16",
+      "offsets": [
+       720,
+       724
+      ],
+      "addend": 0,
+      "regional": "0x80117700"
+     },
+     {
+      "symbol": "SfWord_80116540",
+      "kind": "HI16/LO16",
+      "offsets": [
+       728,
+       732
+      ],
+      "addend": 0,
+      "regional": "0x80117118"
+     },
+     {
+      "symbol": "",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       764
+      ],
+      "addend": 788,
+      "regional": "0x800cb248"
+     },
+     {
+      "symbol": "ClearImage",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       788
+      ],
+      "addend": 0,
+      "regional": "0x800e5e14"
+     },
+     {
+      "symbol": "",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       796
+      ],
+      "addend": 1020,
+      "regional": "0x800cb330"
+     },
+     {
+      "symbol": "sf_multi_origin",
+      "kind": "HI16/LO16",
+      "offsets": [
+       832,
+       836
+      ],
+      "addend": 0,
+      "regional": "0x8012d478"
+     },
+     {
+      "symbol": "sf_multi_origin",
+      "kind": "HI16/LO16",
+      "offsets": [
+       896,
+       900
+      ],
+      "addend": 2,
+      "regional": "0x8012d47a"
+     },
+     {
+      "symbol": "GsSortBoxFill",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1012
+      ],
+      "addend": 0,
+      "regional": "0x800e8ea4"
+     },
+     {
+      "symbol": "sub_800E9C14",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1020
+      ],
+      "addend": 0,
+      "regional": "0x800ea8e4"
+     },
+     {
+      "symbol": "gCameraID",
+      "kind": "GPREL16",
+      "offsets": [
+       1028
+      ],
+      "addend": 0,
+      "regional": "0x80117008"
+     },
+     {
+      "symbol": "SfData_8012D698",
+      "kind": "HI16/LO16",
+      "offsets": [
+       1064,
+       1068
+      ],
+      "addend": 6,
+      "regional": "0x8012e366"
+     },
+     {
+      "symbol": "SfHalf_801164DA",
+      "kind": "GPREL16",
+      "offsets": [
+       1088
+      ],
+      "addend": 0,
+      "regional": "0x8011709a"
+     },
+     {
+      "symbol": "gFrameRate",
+      "kind": "GPREL16",
+      "offsets": [
+       1104
+      ],
+      "addend": 0,
+      "regional": "0x8011702a"
+     },
+     {
+      "symbol": "sub_800E9C14",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1124
+      ],
+      "addend": 0,
+      "regional": "0x800ea8e4"
+     }
+    ],
+    "regional_unlinked_text_sha256": "6a5bfbc0e409df91dc01ec36191a0e8c3e89278355999ddbeae685fe495bd649",
+    "regional_object_sha256": "ea0ed4523b92fc2f2da34a569ebef108171d072810449ba2a1c5e4c1c74c797a",
+    "two_uncached_builds_identical": [
+     "function.c",
+     "function.i",
+     "function.s",
+     "function.o",
+     "function.elf"
+    ]
+   }
+  }
+ ]
+}
