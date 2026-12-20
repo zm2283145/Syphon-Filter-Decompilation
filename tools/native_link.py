@@ -4942,6 +4942,13 @@ PARK_CLASSES = (
 
 PARK_SITES = {
     ('MAIN', 'InterfaceUpdate'): ((0x120, queued_post(4, 0x3406fffe, 0x3407fffe)),),
+    ('MAIN', 'PLAYERObjDispatch'): (
+        (0x1d0, (0x24050004, 0xafa00010, 0xafa00014, 0xafa00018, 0xafa0001c, 0x0c000000, 0x00c03821)),
+        (0x560, (0x24050002, 0xa3800000, 0xafa00010, 0xafa00014, 0xafa00018, 0xafa0001c, 0x0c000000, 0x00c03821)),
+        (0x828, (0x8e060004, 0x0c000000, 0x24050004)),
+        (0x8a4, (0x8e060004, 0x0c000000, 0x24050004)),
+        (0xd70, (0x24050004, 0xafa00010, 0xafa00014, 0xafa00018, 0xafa0001c, 0x0c000000, 0x00c03821))),
+
     ('MAIN', 'HotboxCallback'): ((0x400, (0x24050004, 0xafb10010, 0xafa00014, 0xafa00018,
                                           0xafa0001c, 0x8e270044, 0x3406fffe, 0x0c000000, 0)),),
     ('MAIN', 'ObjectSetStateAndRef'): ((0xcc, queued_post(5, 0x86460002, 0x02203821)),),
@@ -5217,6 +5224,8 @@ def queue_site(caller, post, refs, *, object_calls=False):
         raise ValueError('Unexpected message caller switch: ' + caller.name)
     if door:
         computed = door_switches(caller, elf, code, rel, guarded)
+    elif key == ('MAIN', 'PLAYERObjDispatch'):
+        computed = player_switch(code, rel, elf['symbols'], guarded)
     elif player_use:
         computed = player_use_switches(caller, elf, code, rel, guarded)
     else:
@@ -6535,6 +6544,108 @@ def mission_links(folder, units, resident, candidates, imports, targets, gp, fir
     return sorted(result, key=lambda r: r['level'])
 
 
+PLAYER_CASES = (
+    0x8c, 0xdf4, 0xdf4, 0xdf4, 0xdf4, 0x710, 0x724, 0xdf4, 0x220, 0x570, 0xdf4,
+    0x748, 0xdf4, 0xdf4, 0xdf4, 0xdf4, 0xdf4, 0xdf4, 0x6d8, 0x6d8, 0x6d8, 0x6d8,
+    0x6d8, 0x6f8, 0x988, 0xdf4, 0xdf4, 0xdf4, 0x644, 0xdf4, 0x738, 0xdf4, 0xdf4,
+    0x6d8, 0x6d8, 0xa3c, 0xadc, 0xdf4, 0xb48, 0xdf4, 0xdf4, 0xb8c, 0xd38,
+)
+
+
+def player_switch(code, rel, symbols, guarded):
+    """The only computed jump selects message IDs 2 through 44."""
+    instructions = (0x96030000, 0x8c42000c, 0x2463fffe, 0xafa00020, 0xafa20020, 0x2c62002b,
+                    0x8e26000c, 0x10400361, 0x00031080, 0x3c010000, 0x00220821, 0x8c220000,
+                    0, 0x00400008, 0)
+    loads = [(off, info & 255) for off, info in struct.iter_unpack('<II', rel)
+             if symbols[info >> 8]['name'] == 'D_80010B58']
+    guarded.append((0x50, 0x8c))
+    if (loads != [(0x74, 5), (0x7c, 6)] or struct.unpack_from('<15I', code, 0x50) != instructions
+            or any(begin < target < end for begin, end in guarded for target in PLAYER_CASES)):
+        raise ValueError('Unexpected player dispatch switch')
+    return (0x84,)
+
+
+def player_slots(player, table, elf, targets):
+    """Cross-check the two compiler slots against the separate MAIN data declarations."""
+    sections = elf['sections']
+    text, = (i for i, s in enumerate(sections) if s['name'] == '.text')
+    literals, = (i for i, s in enumerate(sections) if s['name'] == '.rodata.sfslot0')
+    switch, = (i for i, s in enumerate(sections) if s['name'] == '.rodata.sfslot1')
+    slot, jump = player.row['rodata_slots']
+    raw = sections[literals]['data']
+    data, refs = word_relocations(table)
+    rel, = (s['data'] for s in sections if s['name'] == '.rel.rodata.sfslot1')
+    rows = [(off, info & 255, elf['symbols'][info >> 8]['section'], elf['symbols'][info >> 8]['value'])
+            for off, info in struct.iter_unpack('<II', rel)]
+    if (player.bank != 'MAIN' or player.name != 'PLAYERObjDispatch' or player.start != 0x8002337c
+            or player.size != 3604 or table.bank != 'MAIN' or table.name != 'D_80010B58'
+            or table.start != 0x80010b58 or table.size != 176 or data != bytes(176)
+            or integer(slot['address']) != 0x80010b14 or slot['size'] != len(raw) or len(raw) != 48
+            or matching.sha(raw) != slot['target_sha256']
+            or raw != b''.join(targets['MAIN', f'D_{v:08X}'] for v in (0x80010b14, 0x80010b24, 0x80010b34))
+            or integer(jump['address']) != table.start or jump['size'] != 172
+            or matching.unowned_alignment_pad(jump) != 4
+            or matching.sha(targets['MAIN', table.name][:172]) != jump['target_sha256']
+            or rows != [(off, 2, text, 0) for off in range(0, 172, 4)]
+            or sections[switch]['data'] != struct.pack('<44I', *PLAYER_CASES, 0)
+            or set(refs) != set(range(0, 172, 4))):
+        raise ValueError('Unexpected player dispatch data')
+    for i, delta in enumerate(PLAYER_CASES):
+        label = f'D_{player.start + delta:08X}'
+        if refs[4 * i] != [(label, 2, 0, 0)] or table.bindings.get(label) != player.start + delta:
+            raise ValueError('Unexpected player dispatch target')
+    return text, literals, switch
+
+
+def player_dispatch(folder, key, player, table, imports, targets):
+    """Retain original text and REL addends. Give each local section a linked provider."""
+    elf = read_elf(player.path)
+    sections = elf['sections']
+    text, literals, switch = player_slots(player, table, elf, targets)
+    rel, = (s['data'] for s in sections if s['name'] == '.rel.text')
+    code = sections[text]['data']
+    if (not player.size <= len(code) < player.size + 16 or any(code[player.size:])
+            or any(s['type'] in (4, 9) and s['name'] not in ('.rel.pdr', '.rel.rodata.sfslot1', '.rel.text')
+                   for s in sections)
+            or {i for i, s in enumerate(sections) if s['flags'] & 2 and s['size']
+                and s['name'] not in ('.reginfo', '.MIPS.abiflags')} != {text, literals, switch}):
+        raise ValueError('Unexpected player object layout')
+    label = '__sf_player_constants'
+    names = {text: player.name, literals: label, switch: table.name}
+    relocs, loads = [], []
+    for off, info in struct.iter_unpack('<II', rel):
+        sym = elf['symbols'][info >> 8]
+        index, kind = sym['section'], info & 255
+        if (sym['value'] or (index and (index not in names or sym['type'] != 3))
+                or (index == text and kind != 4) or (index in (literals, switch) and kind not in (5, 6))):
+            raise ValueError('Unexpected player dispatcher relocation')
+        if index in (literals, switch):
+            loads.append((off, kind, index, struct.unpack_from('<H', code, off)[0]))
+        relocation = {4: 'R_MIPS_26', 5: 'R_MIPS_HI16', 6: 'R_MIPS_LO16', 7: 'R_MIPS_GPREL16'}[kind]
+        name = names[index] if index else sym['name']
+        relocs.append(f'.reloc {player.name}+{off},{relocation},{name}')
+    if loads != [(0x74, 5, switch, 0), (0x7c, 6, switch, 0), (0x1ec, 5, literals, 0), (0x1f0, 6, literals, 0),
+                 (0xc14, 5, literals, 0), (0xc18, 6, literals, 16), (0xc40, 5, literals, 0), (0xc44, 6, literals, 32)]:
+        raise ValueError('Unexpected player read-only references')
+    entry = Unit('MAIN', player.row, None, True,
+                 dict(player.bindings, __sf_player_constants=0x80010b14, D_80010B58=table.start))
+    assemble_text(folder, key, entry, code[:player.size], relocs)
+    imports[key] = inspect(entry, entry.path)
+    row = dict(player.row['rodata_slots'][0], name=label)
+    values = Unit('MAIN', row, folder / f'{key + 1}.o', False, {})
+    payload = folder / f'{key + 1}.bin'
+    targets['MAIN', label] = sections[literals]['data']
+    payload.write_bytes(targets['MAIN', label])
+    asm = f'.data\n.globl {label}\n{label}:\n.incbin "{payload.name}"\n'
+    subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', values.path.name], cwd=folder,
+                   input=asm.encode(), check=True)
+    imports[key + 1] = inspect(values, values.path)
+    if not isinstance(imports[key], set) or imports[key + 1] != set():
+        raise ValueError('Invalid player dispatcher inputs')
+    return entry, values
+
+
 def player_message(folder, key, player, table, imports, targets):
     """Link message 2 only, using both compiled views of the switch's first word."""
     text_label, slot_label = '__sf_player_entry', '__sf_player_message2'
@@ -7130,7 +7241,8 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
     for k in imports:
         u = units[k]
         banks[u.bank][k] = u
-    pool = {k: u for k, u in banks['MAIN'].items() if u.name not in (table.name, switch.name)}
+    pool = {k: u for k, u in banks['MAIN'].items() if u.name not in
+            (table.name, 'D_80010B14', 'D_80010B24', 'D_80010B34')}
     pool.update(banks['INIT'])
     for bank, rows in switched.items():
         for name in rows:
@@ -7146,16 +7258,16 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
         raise ValueError('Incomplete checkpoint storage')
     pool[restore] = replace(pool[restore], peers=pool[restore].peers | fields)
     expected = targets.copy()
-    pool[start], pool[start + 1] = player_message(folder, start, player, switch, local, expected)
+    pool[start], pool[start + 1] = player_dispatch(folder, start, player, switch, local, expected)
     slots = dispatch_inputs(folder, table, start + 2, pool, local, expected,
                             classes=(('PLAYERObjDispatch', pool[start].name, (0,)),) + PARK_CLASSES,
                             image=image + '.elf')
     priorities = {}
     for name in (*PARK_SITES, ('MAIN', 'PickupObjectTake'), ('MAIN', 'KeyDroppedByNPC'), ('MAIN', 'SfCASApply_800297A8'),
                  ('MAIN', 'SfCASNotify_80029924')):
-        k = names[name]
-        symbol, priorities[k] = queue_site(pool[k], units[post], imports[k], object_calls=True)
-        if {r for r in imports[k] if units[post].start <= (pool[k].bindings.get(r[0]) or 0)
+        k = start if name == ('MAIN', 'PLAYERObjDispatch') else names[name]
+        symbol, priorities[k] = queue_site(pool[k], units[post], local[k], object_calls=True)
+        if {r for r in local[k] if units[post].start <= (pool[k].bindings.get(r[0]) or 0)
                 < units[post].start + units[post].size} != {(symbol, 4, 0)}:
             raise ValueError('Unexpected damage post reference')
     trace = {}
@@ -7188,7 +7300,10 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
                      ('SysLoadOverlay', 'titleOverlayId')}:
         raise ValueError('Unexpected damage overlay crossing')
     if (missing or set(linked) != needed or not priorities.keys() <= callers <= direct.keys() | priorities.keys()
-            or {k for k in linked if start in edges[k]} != {start + 1, start + 2}
+            or {k for k in linked if start in edges[k]} != {names['MAIN', switch.name], start + 2}
+            or {k for k in linked if names['MAIN', switch.name] in edges[k]} != {start}
+            or not {names['MAIN', 'PlayerCASInit'], names['MAIN', 'TargetInitGobj'], names['INIT', 'PlayerInit']}
+            <= edges[start]
             or {k for k in linked if start + 2 in edges[k]} != {post, names['MAIN', 'SysExecute']}
             or {k for k in linked if start + 1 in edges[k]} != {start}
             or not {names['MAIN', n] for n in ('NPCKill', 'DamageGobjCAS', 'DamageDeathCAS')} <= needed
@@ -7203,7 +7318,7 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
                                                'MovementUpdateAfterDisplay', 'SysCopyMessageQueue')}
             <= edges[names['MAIN', 'SysExecute']]):
         raise ValueError('Incomplete player and execution paths')
-    return dict(image=image + '.elf', level=4, complete_handlers=slots[1:], actions=108, roots=list(PARK_ROOTS),
+    return dict(image=image + '.elf', level=4, complete_handlers=slots, actions=108, roots=list(PARK_ROOTS),
                 banks={b: [f'.u{k}' for k in linked if pool[k].bank == b] for b in switched},
                 calls={pool[k].name: priorities.get(k, direct.get(k)) for k in sorted(callers)})
 

@@ -1060,7 +1060,7 @@ three queued handlers. A function in a different bank at the same address
 cannot supply the class. Each bank reports its own `uncredited_dispatch`.
 These three sets of dispatch probes cover 21 of the 128 class words.
 Including `OBJECT-post.elf`, `DOOR-post.elf` and `PARK2-state.elf`,
-84 class slots resolve to complete handlers.
+85 class slots resolve to complete handlers.
 
 `CASAnimInit` forms 30 distinct callback-list addresses with paired HI16
 and LO16 references. Each list contains frame and callback pairs, ending
@@ -1445,8 +1445,13 @@ This does not imply coverage of every class target.
 Class 42 reaches `NPCGenDispatch` and `LevelCreateGOBJ`. The same
 image checks 15 light, nine glass and one laser class slot.
 It reaches the corresponding INIT constructors and damage routines
-through `DamageGobjCAS2` and `NPCKill`. Class zero supplies only the
-same player message-2 entry as in `OBJECT-post.elf`.
+through `DamageGobjCAS2` and `NPCKill`. Class zero links all 3,604
+bytes of `PLAYERObjDispatch` in this image. Its first read-only slot
+matches three consecutive MAIN data labels. Its second slot supplies
+43 switch targets, each checked against a separate MAIN word relocation.
+The compiler's four trailing alignment bytes receive no additional
+credit. The five queue calls have priorities 4, 2, 4, 4 and 4 in address
+order. The smaller `OBJECT-post.elf` retains its message-2 entry only.
 
 The report lists the functions, direct callers and priorities in
 `uncredited_queue`. A single priority remains an integer. Multiple

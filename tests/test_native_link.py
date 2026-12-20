@@ -3864,6 +3864,7 @@ def test_park_damage_hook_cannot_bypass_level_four_or_redirect_the_call(monkeypa
 
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
 @pytest.mark.parametrize('name, size, result', [
+    ('PLAYERObjDispatch', 3604, [4, 2, 4, 4, 4]),
     ('HotboxCallback', 0x480, 4), ('SaveRestoreContinue', 0x2bc, 5), ('PlayerUseCAS', 0x6b0, [4, 4]),
 ])
 def test_damage_control_paths_check_delays_and_both_player_tables(tmp_path, name, size, result):
@@ -3877,7 +3878,14 @@ def test_damage_control_paths_check_delays_and_both_player_tables(tmp_path, name
         struct.pack_into(f'<{len(pattern)}I', code, start, *pattern)
         rows.append(f'.reloc {name}+{site},R_MIPS_26,SysPostMessage')
         sensitive.extend((start, site + 4))
-    if name == 'HotboxCallback':
+    if name == 'PLAYERObjDispatch':
+        struct.pack_into('<15I', code, 0x50, 0x96030000, 0x8c42000c, 0x2463fffe, 0xafa00020, 0xafa20020,
+                         0x2c62002b, 0x8e26000c, 0x10400361, 0x00031080, 0x3c010000, 0x00220821,
+                         0x8c220000, 0, 0x00400008, 0)
+        rows.extend([f'.reloc {name}+116,R_MIPS_HI16,D_80010B58',
+                     f'.reloc {name}+124,R_MIPS_LO16,D_80010B58'])
+        sensitive.extend((0x50, 0x64, 0x74, 0x7c, 0x84))
+    elif name == 'HotboxCallback':
         struct.pack_into('<7I', code, 0xe8, 0x24050004, 0x2406029a, 0xafa00010, 0xafa00014,
                          0xafa00018, 0x08000100, 0xafa0001c)
         rows.append(f'.reloc {name}+252,R_MIPS_26,.text')
@@ -4083,6 +4091,43 @@ def test_player_message_two_needs_both_views_of_the_switch_and_original_calls(tm
     refs[0] = [('D_80023408', 4, 0, 0)]
     with pytest.raises(ValueError, match='switch input'):
         check()
+
+
+def test_dispatch_slots_check_all_targets_and_exclude_the_compiler_pad(monkeypatch):
+    player = unit('PLAYERObjDispatch', 0x8002337c)
+    table = unit('D_80010B58', 0x80010b58, False)
+    table.row['size'] = 176
+    cases = joint.PLAYER_CASES
+    literals = bytes(range(48))
+    word = struct.pack('<43I', *(player.start + delta for delta in cases))
+    row = dict(address=0x80010b14, size=48, target_sha256=matching.sha(literals))
+    slot = dict(address=table.start, size=172, target_sha256=matching.sha(word),
+                unowned_alignment_pad=dict(bytes=4, reason='43-entry table'))
+    player.row.update(size=3604, rodata_slots=[row, slot])
+    targets = {('MAIN', table.name): word + bytes(4)}
+    for off in range(0, 48, 16):
+        targets['MAIN', f'D_{0x80010b14 + off:08X}'] = literals[off:off + 16]
+    refs = {}
+    for i, delta in enumerate(cases):
+        label = f'D_{player.start + delta:08X}'
+        refs[4 * i] = [(label, 2, 0, 0)]
+        table.bindings[label] = player.start + delta
+    monkeypatch.setattr(joint, 'word_relocations', lambda t: (bytes(176), refs))
+    elf = dict(symbols=[dict(section=1, value=0)], sections=[
+        dict(name=''), dict(name='.text'), dict(name='.rodata.sfslot0', data=bytearray(literals)),
+        dict(name='.rodata.sfslot1', data=bytearray(struct.pack('<44I', *cases, 0))),
+        dict(name='.rel.rodata.sfslot1', data=bytearray(b''.join(struct.pack('<II', i, 2)
+                                                                for i in range(0, 172, 4))))])
+    assert joint.player_slots(player, table, elf, targets) == (1, 2, 3)
+    for index, off in ((2, 47), (3, 168), (3, 172), (4, 12), (4, 336)):
+        data = elf['sections'][index]['data']
+        data[off] ^= 1
+        with pytest.raises(ValueError, match='dispatch data'):
+            joint.player_slots(player, table, elf, targets)
+        data[off] ^= 1
+    refs[168] = refs[0]
+    with pytest.raises(ValueError, match='dispatch target'):
+        joint.player_slots(player, table, elf, targets)
 
 
 def test_mission_table_checks_the_active_bank_and_original_word_relocation(tmp_path, monkeypatch):
