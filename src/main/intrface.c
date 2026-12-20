@@ -2943,7 +2943,11 @@ void InterfaceCountdownDisplay(void)
     if (SfCountdownTimer > 0) {
         minutes = SfCountdownTimer / 1200;
         seconds = SfCountdownTimer % 1200;
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+        ticks = seconds % 20 / 2; /* PAL: 50 Hz ticks */
+#else
         ticks = seconds % 20 / 3;
+#endif
         seconds = seconds / 20;
         if (ticks == 0 && seconds == 0) {
             SfCountdownBlink = 0;
@@ -2959,6 +2963,21 @@ void InterfaceCountdownDisplay(void)
         seconds = 0;
         ticks = 0;
     }
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+    {
+        /* PAL: the separators and terminator come from the countdown format string. */
+        extern char *gCountdownFmt[];
+        extern char *strcpy(char *dst, const char *src);
+
+        strcpy(text, gCountdownFmt[0]);
+        text[0] = (char)(minutes / 10 + '0');
+        text[1] = (char)(minutes % 10 + '0');
+        text[3] = (char)(seconds / 10 + '0');
+        text[4] = (char)(seconds % 10 + '0');
+        text[6] = (char)(ticks + '0');
+        text[7] = (char)(SfCountdownBlink + '0');
+    }
+#else
     text[0] = (char)(minutes / 10 + '0');
     text[1] = (char)(minutes % 10 + '0');
     text[2] = ':';
@@ -2968,6 +2987,7 @@ void InterfaceCountdownDisplay(void)
     text[6] = (char)(ticks + '0');
     text[7] = (char)(SfCountdownBlink + '0');
     text[8] = 0;
+#endif
     SfCountdownTextId = (uint16_t)TextReplaceString(SfCountdownTextId, text);
     if (minutes > 0) {
         if (SfCountdownState != 2) {
