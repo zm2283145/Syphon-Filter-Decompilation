@@ -1117,6 +1117,53 @@ including `NPCOpenDoor`, `PlayerClimbDownCAS` and `SaveGetHighestLevel`.
 This uses the same published US source as Round67 and adds no unique
 C or data credit.
 
+Round69 adds the PAL video, HUD geometry and assertion variants of
+31 shared routines, including `main`, `MainLoop`, `SysInit`,
+`EGSDeviceSetVideoType`, the radar and meter HUD and the text clipping
+helpers. The C uses the `SF_VERSION_PAL_*` switches through
+`include/sf/regional_geometry.h` and `include/sf/regional_source_lines.h`;
+US and Japanese builds keep their previous constants and reports.
+
+| PAL release | New functions | New code bytes | Already credited |
+| --- | ---: | ---: | --- |
+| Italian | 31 | 23,720 | none |
+| English | 30 | 23,644 | `TextSetWindowMini` |
+| French | 30 | 23,572 | `StreamSynchronous` |
+| German | 30 | 23,572 | `StreamSynchronous` |
+| Spanish | 31 | 23,720 | none |
+
+The proof manifests are
+[Italian](../regional/proofs/SCES_019.13_MAIN/round69-000.json),
+[English](../regional/proofs/SCES_019.10_MAIN/round69-000.json),
+[French](../regional/proofs/SCES_019.11_MAIN/round69-000.json),
+[German](../regional/proofs/SCES_019.12_MAIN/round69-000.json) and
+[Spanish](../regional/proofs/SCES_019.14_MAIN/round69-000.json).
+Each records two uncached focused builds with identical source, object
+and linked files, the original body and compiler jump-table fingerprints,
+every named relocation against its regional binding, and the entry
+evidence: same-named callers or neighbours in US 1.0 and the release,
+the startup call for `main`, an existing inventory entry, or a single
+function pointer in both executables. `ParticleDisplayPolyFlat4` in
+English, French, German and Spanish rests on that single pointer, and
+`StringMissionFailedMsg` there on its existing inventory entry.
+
+The pin is local commit `ff726d99`, not yet published. The same PAL C
+serves all five releases, so these per-release gains must not be summed.
+The rows are counted as regional C, not as US counterparts. The Italian
+ledger is now written with one compact row per line to stay under the
+unchanged 1 MiB source limit; its content is unchanged apart from the
+new rows. Two new symbol views in the other four releases use the
+reviewed Italian size instead of the US extent (`SfNpcSourceFile` is
+8 bytes, ending before `SfDamageDamagedCallback`).
+
+Full uncached ledger rebuilds and two identical report passes keep every
+prior unit, overlay result and code denominator. The PAL links were
+regenerated and repeated with identical evidence. Five of the routines
+now link as whole C units in Italian, French, German and Spanish
+(`InterfacePlaceRadarHeading`, the three `TextClipSegment*` helpers and
+`TextSetWindowMini`) and four in English. Initialized data credit is
+unchanged.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
@@ -1818,7 +1865,9 @@ The link requires all eight words of each referenced matrix.
 | None | 393 | 60,084 | 0 |
 | `--sdk-dir` | 463 | 75,616 | 0 |
 | `--with-data` | 588 | 96,168 | 2,956 |
-| `--sdk-dir` and `--with-data` | 850 | 188,636 | 22,370 |
+| `--sdk-dir` and `--with-data` | 855 | 191,276 | 22,370 |
+
+Round69 reran only the last row; the three partial rows predate it.
 
 Combining `--with-storage` and `--with-data` links the complete 12-byte
 camera initializer. The compiler builds the published US label and
@@ -1858,7 +1907,7 @@ referenced constants and the particle filename. The fuse and snow
 routines share one vector, so their overlapping pools use three C
 labels in total. Only linked data providers own these bytes.
 
-The largest build includes 802 C functions, 16 assembly functions,
+The largest build includes 807 C functions, 16 assembly functions,
 32 SDK routines and 196 initialized data labels. The storage option
 leaves the regional matching ledger unchanged.
 
@@ -1888,11 +1937,11 @@ a required provider after a failed comparison.
 
 | PAL build | Linked functions | Code bytes | Initialized bytes | Startup-cleared bytes |
 | --- | ---: | ---: | ---: | ---: |
-| English | 754 | 165,248 | 22,170 | 36,302 |
-| French | 750 | 163,992 | 22,162 | 36,290 |
-| German | 750 | 163,992 | 22,162 | 36,290 |
-| Italian | 850 | 188,636 | 22,370 | 59,159 |
-| Spanish | 750 | 163,992 | 22,162 | 36,290 |
+| English | 758 | 167,812 | 22,170 | 36,521 |
+| French | 755 | 166,632 | 22,162 | 36,509 |
+| German | 755 | 166,632 | 22,162 | 36,509 |
+| Italian | 855 | 191,276 | 22,370 | 59,362 |
+| Spanish | 755 | 166,632 | 22,162 | 36,509 |
 
 These partial ELF totals use all three options. Identical counts can
 cover different addresses and code fingerprints. Each version must
