@@ -1556,6 +1556,8 @@ def test_single_switch_tail_requires_bound_and_no_explicit_last_word():
 
 
 @pytest.mark.parametrize('name,start,size,address,sites', [
+    ('TitleCardResult', 0x80148070, 448, 0x80146d24,
+     [(0x60, 7, 0x10400011, 0), (0xe4, 7, 0x1040002d, 32)]),
     ('InterfaceModeMenuAnimate', 0x8004308c, 3964, 0x80011d50,
      [(0x4b4, 25, 0x1040007e, 0), (0xb94, 25, 0x10400067, 104)]),
     ('DOORObjDispatch', 0x8008edec, 2756, 0x80012eb0,
@@ -1582,6 +1584,9 @@ def test_mixed_switches_require_every_target_both_bounds_and_only_the_internal_g
     owner = unit(name, start)
     owner.row['size'] = size
     owner.table = dict(address=address, size=len(table))
+    if name == 'TitleCardResult':
+        assert not joint.local_table(elf, 1, 0, size, owner)
+        owner.bank = 'TITLE'
     assert joint.local_table(elf, 1, 0, size, owner)
     assert not joint.local_table(elf, 1, 0, size)
     for buf, where in [(table, sites[-1][3] - 1), (table, sites[-1][3]), (entries, -4), (entries, 0),
@@ -1799,6 +1804,74 @@ def test_real_joint_link_and_retail_mismatch(tmp_path):
     targets['MAIN', 'table'] = bytes(8)
     with pytest.raises(ValueError, match='Joint retail mismatch: table'):
         joint.link(tmp_path, 'MAIN', units, imports, targets, '0x80100000')
+
+
+def test_title_palette_only_covers_final_color_pair_in_a_complete_header():
+    raw = bytearray(0x280)
+    raw[:4] = b'SC\x13\x01'
+    struct.pack_into('<16H', raw, 0x60, 0x6318, 0x56b5, 0x4e73, 0x4631, 0x3def, 0x35ad, 0x2d6b,
+                     0x2529, 0x2108, 0x1ce7, 0x18c6, 0x14a5, 0x1084, 0x0c63, 0x0421, 0x8000)
+    raw[0x80:0x200] = b'\x21' * 384
+    assert joint.title_card_palette(raw) == {0x7c: 0x80000421}
+    for off in (0, 2, 0x60, 0x7c, 0x7f, 0x200):
+        raw[off] ^= 1
+        with pytest.raises(ValueError):
+            joint.title_card_palette(raw)
+        raw[off] ^= 1
+    with pytest.raises(ValueError):
+        joint.title_card_palette(raw[:-1])
+    raw[0x100:0x180] = bytes(128)
+    with pytest.raises(ValueError):
+        joint.title_card_palette(raw)
+
+
+def test_title_verify_buffer_needs_matching_read_and_compare_lengths():
+    get, read, compare = bytearray(0x18), bytearray(0x1dc), bytearray(0x584)
+    struct.pack_into('<6I', get, 0, 0x3c028012, 0x244217b8, 0xac820000, 0x24020100, 0x10c00005, 0xaca20000)
+    struct.pack_into('<19I', read, 0x190, 0x27a40018, 0x27a5001c, 0x0c024cab, 0x00003021,
+                     0x8fa3001c, 0x3c028015, 0x8c42a808, 0, 0x00620018, 0x00002021, 0x3c058014,
+                     0x24a56d10, 0x3c068015, 0x24c6b258, 0xafa30010, 0x00004812, 0x25270280, 0x0c050012, 0)
+    struct.pack_into('<10I', compare, 0x55c, 0x27a40018, 0x27a5001c, 0x0c024cab, 0x00003021,
+                     0x8fa50018, 0x8fa6001c, 0x3c048015, 0x2484b258, 0x0c03b48d, 0)
+    targets = {('MAIN', 'SaveGetMemoryCardBlock'): get, ('TITLE', 'TitleRunCardOp'): read,
+               ('TITLE', 'TitleExecute'): compare}
+    assert [r[:2] for r in joint.title_verify_storage(targets)] == [(0x8014b258, 256)]
+    for data, off in ((get, 0xc), (get, 0x14), (read, 0x1c4), (read, 0x1c8), (read, 0x1d4),
+                      (compare, 0x570), (compare, 0x578)):
+        data[off] ^= 1
+        with pytest.raises(ValueError, match='storage witness'):
+            list(joint.title_verify_storage(targets))
+        data[off] ^= 1
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_title_direct_card_calls_do_not_create_general_cross_bank_bindings(tmp_path):
+    stop = unit('MemCardStop', 0x8013f57c)
+    stop.bank = 'MOVIE'
+    caller = unit('TitleCardShutdown', 0x80147a70, stop=None)
+    caller.bank = 'TITLE'
+    caller.row.update(size=16, external_functions=[dict(name='stop', bank='MOVIE', address=hex(stop.start))])
+    refs = {('stop', 4, 0)}
+    code = bytearray(16)
+    struct.pack_into('<I', code, 8, 0x0c000000)
+
+    def check(*extra):
+        native_sdk.assemble_text(tmp_path, 0, caller, code,
+                                 [*extra, '.reloc TitleCardShutdown+8,R_MIPS_26,stop'])
+        return joint.card_caller(caller, refs, {stop.name: stop})
+
+    assert check().bindings['stop'] == stop.start
+    assert caller.bindings['stop'] is None
+    with pytest.raises(ValueError, match='card calls'):
+        check('.reloc TitleCardShutdown,R_MIPS_26,stop')
+    stop.bank = 'INIT'
+    with pytest.raises(ValueError, match='card provider'):
+        check()
+    stop.bank = 'MOVIE'
+    code[12] ^= 1
+    with pytest.raises(ValueError, match='overlay call'):
+        check()
+    assert caller.bindings['stop'] is None
 
 
 def test_title_mode_stack_requires_matching_push_and_pop_layout():

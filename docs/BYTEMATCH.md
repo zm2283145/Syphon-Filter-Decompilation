@@ -926,20 +926,20 @@ are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
 The US joint link with `--prioritize` matched all 19 module ELFs and
-37 separate probes against the US 1.0 inputs. An independent
-comparison of the initialized sections in all 56 images also matched
+38 separate probes against the US 1.0 inputs. An independent
+comparison of the initialized sections in all 57 images also matched
 US 1.1. The table counts each provider once and excludes the probes.
 
 Compared with `495c73d3`, the link gained 51 MAIN code inputs and
 52 overlay code inputs, adding 57,104 code bytes. Verified data
-providers add 2,636 initialized bytes. Every earlier provider retained
+providers add 3,276 initialized bytes. Every earlier provider retained
 its name, address, size and kind.
 
 | Scope | Code inputs | Code bytes | Initialized data bytes |
 |---|---|---|---|
 | MAIN | 2,044 | 604,708 | 82,528 |
-| Overlays | 309 | 73,156 | 46,428 |
-| Total | 2,353 | 677,864 | 128,956 |
+| Overlays | 309 | 73,156 | 47,068 |
+| Total | 2,353 | 677,864 | 129,596 |
 
 These counts need the private PsyQ libraries, so CI does not reproduce
 them and no CI artifact carries them.
@@ -1327,6 +1327,24 @@ window passes five 44-byte sprites at `0x80118250` to the same text
 initializer as the HUD. These fields allow the scope and night-vision
 animators, the zoom indicator and the demo display to link in
 `MAIN-queue.elf`.
+
+The TITLE memory-card write passes `0x280` bytes from `0x801469A4`.
+That exact span links as `mFileHeader`. Its SC header specifies three
+icon frames. The final two colors in the 16-entry icon palette are
+`0x0421` and `0x8000`, which resemble an address when read as a word.
+All sixteen colors must agree with the grayscale sequence. Four
+seven-entry callback tables follow the header, beginning at
+`0x80146C24`. They retain their original relocations and do not
+contribute to the 640-byte data credit.
+
+`CARD-call.elf` checks 13 TITLE routines and 14 direct calls to MOVIE's
+memory-card library. Each call must match the declared bank and entry,
+relocation and delay slot. `TitleCardResult` has two seven-way switches
+with one internal alignment word. `SaveGetMemoryCardBlock` supplies
+256 bytes to both the read and verification paths at `0x8014B258`.
+The image includes INIT for the interface callbacks and excludes the
+overlapping texture cache. `TITLE.uncredited_card` records these calls
+separately from ordinary code and data counts.
 
 TITLE clears the menu depth in `TitleSetupCardScreen`. The ten-entry
 limit in `TitleModePush` and the paired halfword stores and loads in

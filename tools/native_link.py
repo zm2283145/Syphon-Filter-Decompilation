@@ -810,6 +810,21 @@ def title_mode_storage(targets):
     yield 0x8014b5d0, 10 * 4, ('TITLE', push, 0x98, 'sf_title_mode_stack_8014B5D0')
 
 
+def title_verify_storage(targets):
+    # SaveGetMemoryCardBlock returns the same 256-byte transfer length
+    # to the read and the comparison. No bytes after this block are implied.
+    check_storage_words(targets, 'MAIN', 'SaveGetMemoryCardBlock', 0, 0x3c028012, 0x244217b8,
+                        0xac820000, 0x24020100, 0x10c00005, 0xaca20000)
+    name = 'TitleRunCardOp'
+    check_storage_words(targets, 'TITLE', name, 0x190, 0x27a40018, 0x27a5001c, 0x0c024cab, 0x00003021,
+                        0x8fa3001c, 0x3c028015, 0x8c42a808, 0, 0x00620018, 0x00002021, 0x3c058014,
+                        0x24a56d10, 0x3c068015, 0x24c6b258, 0xafa30010, 0x00004812, 0x25270280,
+                        0x0c050012, 0)
+    check_storage_words(targets, 'TITLE', 'TitleExecute', 0x55c, 0x27a40018, 0x27a5001c, 0x0c024cab,
+                        0x00003021, 0x8fa50018, 0x8fa6001c, 0x3c048015, 0x2484b258, 0x0c03b48d, 0)
+    yield 0x8014b258, 256, ('TITLE', name, 0x1d4, 'sf_tirun_savebuf_8014B258')
+
+
 def title_card_storage(targets):
     # Only the first initialized sprite word and the first line's color
     # are needed. The remaining record fields are not implied by stride.
@@ -938,7 +953,7 @@ def objective_text_storage(targets):
 
 def overlay_storage(targets, bounds):
     for evidence in (overlay_target_storage, menu_storage, train_storage, flashlight_storage,
-                     park2_normal_storage, title_poly_storage, title_mode_storage, title_card_storage,
+                     park2_normal_storage, title_poly_storage, title_mode_storage, title_card_storage, title_verify_storage,
                      title_slot_storage, title_sprite_storage, shake_storage,
                      objective_text_storage):
         for addr, size, proof in evidence(targets):
@@ -2411,6 +2426,64 @@ def split_mode_flags(units, targets, folder):
     targets['MAIN', name] = raw[28:]
 
 
+def title_card_palette(raw):
+    """Check the SC header, 16 grayscale colors, three icon frames and the reserved tail."""
+    if (len(raw) != 0x280 or raw[:4] != b'SC\x13\x01' or any(raw[0x200:])
+            or any(not any(raw[start:start + 128]) for start in (0x80, 0x100, 0x180))):
+        raise ValueError('Unexpected TITLE save header')
+    levels = (24, 21, 19, 17, 15, 13, 11, 9, 8, 7, 6, 5, 4, 3, 1)
+    palette = tuple(v | v << 5 | v << 10 for v in levels) + (0x8000,)
+    if struct.unpack_from('<16H', raw, 0x60) != palette:
+        raise ValueError('Unexpected TITLE icon palette')
+    # The last two colors are one aligned word that resembles a RAM address.
+    return {0x7c: palette[14] | palette[15] << 16}
+
+
+def split_title_header(units, targets, folder):
+    """Keep the complete card write and the four mode tables in disjoint inputs."""
+    owner, = (u for u in units if u.bank == 'TITLE' and u.name == 'mFileHeader')
+    share_data_bindings([u for u in units if not u.code and u.path == owner.path])
+    raw = targets['TITLE', owner.name]
+    check_storage_words(targets, 'TITLE', 'TitleCreateCardFileConfirm', 0x48, 0x02002821,
+                        0x3c068014, 0x24c669a4, 0x24020280, 0x00003821, 0x3c018015, 0xac20a818,
+                        0x0c05009a, 0xafa20010)
+    for name, off, load in (('TitleReadPad', 0xe0, 0x8c266c24), ('TitleBuildMenu', 0x284, 0x8c226c40),
+                            ('TitleBuildMenu', 0x254, 0x8c226c5c), ('TitleExecute', 0x208, 0x8c226c78)):
+        check_storage_words(targets, 'TITLE', name, off, 0x00021080, 0x3c018014, 0x00220821, load)
+    check_storage_words(targets, 'TITLE', 'TitleExecute', 0x22c, 0x3c028015, 0x8c42a8b0, 0, 0x2c420007)
+    head, label, tail = owner.path.read_text().partition('mFileHeader:\n')
+    body, boundary, rest = tail.partition('\t.globl\tD_TITLE_80146C94\n')
+    words = body.splitlines(keepends=True)
+    if (not label or not boundary or owner.start != 0x801469a4 or owner.size != len(raw)
+            or len(raw) != 0x280 + 4 * 28 or len(words) != len(raw) // 4):
+        raise ValueError('Unexpected TITLE card and mode layout')
+    for i, (value,) in enumerate(struct.iter_unpack('<I', raw)):
+        op, token = words[i].split()
+        actual = int(token) & 0xffffffff if i < 160 or token == '0' else owner.bindings.get(token)
+        if op != '.word' or actual != value:
+            raise ValueError('Unexpected TITLE mode entry or card word')
+    path = folder / 'title-card.s'
+    chunks = [head, label, *words[:160]]
+    for index in range(4):
+        off = 0x280 + index * 28
+        address = owner.start + off
+        name = f'D_TITLE_{address:08X}'
+        chunks.extend([f'\t.globl\t{name}\n{name}:\n', *words[off // 4:off // 4 + 7]])
+        data = raw[off:off + 28]
+        row = dict(owner.row, name=name, address=address, size=28, target_sha256=matching.sha(data))
+        units.append(Unit('TITLE', row, path, False, owner.bindings.copy()))
+        targets['TITLE', name] = data
+    path.write_text(''.join(chunks + [boundary, rest]))
+    for u in units:
+        if u.path == owner.path and u is not owner:
+            u.path = path
+    owner.path = path
+    header = raw[:0x280]
+    owner.numeric = title_card_palette(header)
+    owner.row = dict(owner.row, size=len(header), target_sha256=matching.sha(header))
+    targets['TITLE', owner.name] = header
+
+
 def split_level_names(units, targets, folder):
     """Separate INIT's overlay names from the following mission-local briefing pointers."""
     owner, = (u for u in units if u.bank == 'INIT' and u.name == 'D_INIT_801545F4')
@@ -2999,6 +3072,7 @@ def pool_literals(units, folder, targets):
 # indexed jump). The two-table layouts have one internal alignment
 # word and a separate unowned tail. MainLoop starts with a filename.
 MIXED_SWITCHES = {
+    'TitleCardResult': (0x80148070, 448, 0x80146d24, ((0x60, 7, 0x10400011), (0xe4, 7, 0x1040002d))),
     'InterfaceModeMenuAnimate': (0x8004308c, 3964, 0x80011d50, ((0x4b4, 25, 0x1040007e), (0xb94, 25, 0x10400067))),
     'DOORObjDispatch': (0x8008edec, 2756, 0x80012eb0, ((0xb0, 41, 0x10400279), (0x56c, 121, 0x1040007a))),
     'MainLoop': (0x800145b4, 1416, 0x80010000, ((0xfc, 10, 0x104000bb),)),
@@ -3011,7 +3085,8 @@ def mixed_switch_entries(unit, elf, index, code_index):
     sections = elf['sections']
     table = sections[index]['data']
     code = sections[code_index]['data']
-    if (unit.bank != 'MAIN' or unit.start != start or unit.size != size or len(code) < size
+    bank = 'TITLE' if unit.name == 'TitleCardResult' else 'MAIN'
+    if (unit.bank != bank or unit.start != start or unit.size != size or len(code) < size
             or integer(unit.table['address']) != address or len(table) != unit.table['size']):
         return None
     offsets, expected = [], []
@@ -4696,6 +4771,60 @@ def state_calls(folder, interface, candidates, imports, targets, gp, first, dire
                 cache_size=pool[title].start - pool[cache].start, packet_start=hex(pool[last].start + pool[last].size))
 
 
+CARD_CALLS = {
+    'TitleSetupCardScreen': ((0x68, 'MemCardStart', 0),),
+    'TitleCardShutdown': ((8, 'MemCardStop', 0),),
+    'TitleRunCardOp': ((0x40, 'MemCardExist', 0x00002021), (0x50, 'MemCardAccept', 0x00002021),
+                       (0xb8, 'MemCardWriteFile', 0xa5030000), (0x1d4, 'MemCardReadFile', 0)),
+    'TitleFormatCardConfirm': ((0x14, 'MemCardSync', 0x00003021), (0x1c, 'MemCardFormat', 0x00002021)),
+    'TitleWriteSaveSlot': ((0x4c, 'MemCardSync', 0x25100280), (0x6c, 'MemCardWriteFile', 0x02003821)),
+    'TitleCreateCardFileConfirm': ((0x18, 'MemCardSync', 0x00003021), (0x30, 'MemCardCreateFile', 0x24060001),
+                                   (0x64, 'MemCardWriteFile', 0xafa20010), (0xbc, 'MemCardSync', 0x00003021)),
+}
+
+
+def card_caller(unit, refs, providers):
+    """Bind only reviewed, direct calls to the original MOVIE card routines."""
+    bindings = unit.bindings.copy()
+    externals = {r['name']: integer(r['address']) for r in unit.row.get('external_functions', ())
+                 if r.get('bank') == 'MOVIE'}
+    elf = read_elf(unit.path)
+    rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
+    sites = [(off, info & 255, elf['symbols'][info >> 8]['name']) for off, info in struct.iter_unpack('<II', rel)
+             if elf['symbols'][info >> 8]['name'] in externals]
+    calls = CARD_CALLS[unit.name]
+    if unit.bank != 'TITLE' or [off for off, _, _ in sites] != [off for off, _, _ in calls]:
+        raise ValueError('Unexpected card calls: ' + unit.name)
+    for (off, kind, sym), (_, name, delay) in zip(sites, calls):
+        entry = providers[name]
+        if (kind != 4 or unit.bindings[sym] is not None or entry.bank != 'MOVIE' or not entry.code
+                or entry.start != externals[sym] or (sym, kind, 0) not in refs):
+            raise ValueError('Unexpected card provider: ' + name)
+        bindings[sym] = entry.start
+        overlay_call_bytes(replace(unit, bindings=bindings), off, sym, delay, entry)
+    return replace(unit, bindings=bindings)
+
+
+def title_card_calls(folder, interface, candidates, imports, targets, gp, first, direct):
+    """Link the card operations while MOVIE, TITLE and INIT occupy distinct bank ranges."""
+    pool = {**interface, **candidates['TITLE'], **candidates['MOVIE']}
+    providers = {u.name: u for u in candidates['MOVIE'].values() if u.code}
+    title = {u.name: k for k, u in candidates['TITLE'].items()}
+    for name in CARD_CALLS:
+        k = title[name]
+        pool[k] = card_caller(pool[k], imports[k], providers)
+    functions = [*CARD_CALLS, 'TitleCardResult', 'TitleEnterMode8', 'TitleSetMode10', 'TitleQueueMode10',
+                 'TitleSelectSlotMode', 'TitleOpenSaveScreen', 'TitleSelectCardAction']
+    linked, edges = queued_graph(folder, 'CARD-call', pool, imports, targets, gp, first, direct,
+                                 [title[name] for name in functions])
+    actual = {(pool[k].name, pool[j].name) for k in linked if pool[k].bank == 'TITLE'
+              for j in edges[k] if pool[j].bank == 'MOVIE'}
+    expected = {(name, callee) for name, sites in CARD_CALLS.items() for _, callee, _ in sites}
+    if actual != expected or title['mFileHeader'] not in edges[title['TitleCreateCardFileConfirm']]:
+        raise ValueError('Invalid card dependency graph')
+    return dict(image='CARD-call.elf', functions=functions, calls=sum(map(len, CARD_CALLS.values())))
+
+
 def queue_links(folder, units, imports, targets, gp, report):
     """Keep call-path evidence separate from all ordinary provider and byte counts."""
     post, = (u for u in units if u.bank == 'MAIN' and u.name == 'sub_80015364')
@@ -4781,6 +4910,7 @@ def queue_links(folder, units, imports, targets, gp, report):
     interface.update((k, u) for k, u in candidates['MAIN'].items() if u.name in extra)
     report['MAIN']['uncredited_interface'] = interface_calls(folder, interface, local, expected, gp, first, direct)
     report['MAIN']['uncredited_state'] = state_calls(folder, interface, candidates, local, expected, gp, first, direct)
+    report['TITLE']['uncredited_card'] = title_card_calls(folder, interface, candidates, local, expected, gp, first, direct)
 
 
 def init_dependencies(units, own, imports, closed, edges):
@@ -4957,6 +5087,7 @@ def joint_link(config, build, units, targets, scopes, prioritize=False):
     split_callback_lists(units, targets, folder)
     split_level_names(units, targets, folder)
     split_mode_flags(units, targets, folder)
+    split_title_header(units, targets, folder)
     assemble_data(units, folder)
     symbolic_assembly(units, folder)
     pool_literals(units, folder, targets)
