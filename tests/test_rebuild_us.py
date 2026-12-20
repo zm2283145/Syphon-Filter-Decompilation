@@ -14,6 +14,12 @@ def test_header_serializes_the_linked_entry_without_retail_bytes():
     assert 2048 + pack.END - pack.LOAD == 1800192
 
 
+def test_packer_cannot_supply_the_four_linked_array_tails():
+    for lo, hi in [(0x8010fdaa, 0x8010fdb8), (0x80114bfa, 0x80114c08),
+                   (0x80115610, 0x80115618), (0x80115a60, 0x80115a68)]:
+        assert all(end <= lo or start >= hi for start, end in pack.ZERO_SPANS)
+
+
 def test_packer_rejects_holes_overlaps_empty_and_truncated_inputs():
     assert pack.pack_spans([(6, b'b'), (4, b'a\x00')], 4, 7) == b'a\x00b'
     for parts in ([(4, b'a'), (6, b'b')], [(4, b'ab'), (5, b'c')],

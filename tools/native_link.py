@@ -53,8 +53,14 @@ class Unit:
         return integer(self.row['address'])
 
     @property
+    def section_size(self):
+        """Bytes placed by GNU ld, including any proven input-section alignment."""
+        return integer(self.row['size'])
+
+    @property
     def size(self):
-        return integer(self.row['size']) - self.padding
+        """Addressable bytes. An import cannot resolve against trailing fill."""
+        return self.section_size - self.padding
 
     @property
     def name(self):
@@ -2918,16 +2924,24 @@ def assemble_data(units, folder):
             subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', unit.path],
                            input=asm.encode(), check=True)
             if len(names) == 1:
-                # Some standalone arrays end before the original assembler's
-                # 16-byte boundary. Do not claim that fill as addressable data.
-                original = read_elf(path.with_suffix('.o'))
-                sections = [s for s in original['sections'] if s['name'] in ('.data', '.rodata', '.sdata')
-                            and s['size']]
+                # The unpadded label establishes the array boundary. When the
+                # catalog covers the aligned singleton section, link its actual
+                # compiler object. Never synthesize fill or widen the array.
                 emitted = next(s for s in read_elf(unit.path)['sections'] if s['name'] == '.data')
                 size = emitted['size']
-                if (len(sections) == 1 and 0 < unit.size - size < 16 and unit.size == (size + 15) & ~15
-                        and sections[0]['data'] == emitted['data'] + bytes(unit.size - size)):
+                if 0 < unit.size - size < 16 and unit.size == (size + 15) & ~15:
+                    obj = path.with_suffix('.o')
+                    original = read_elf(obj)
+                    sections = [s for s in original['sections'] if s['size'] and s['flags'] & 2
+                                and s['name'] not in ('.reginfo', '.MIPS.abiflags')]
+                    if (len(sections) != 1 or sections[0]['name'] != '.data'
+                            or sections[0]['alignment'] != 16
+                            or sections[0]['data'] != emitted['data'] + bytes(unit.size - size)
+                            or any(s['type'] in (4, 9) for s in original['sections'])
+                            or [s['name'] for s in original['symbols'] if s['binding']] != [name]):
+                        raise ValueError('Invalid aligned singleton: ' + name)
                     unit.padding = unit.size - size
+                    unit.path = obj
 
 
 def sector_counter_refs(source):
@@ -3839,7 +3853,7 @@ def inspect(unit, output, *, startup_stack=None):
                for off, value in unit.numeric.items()):
             raise ValueError('Unexpected paired camera limits')
     if not unit.size <= len(content) < unit.size + 16 or any(content[unit.size:]) or (
-            not unit.code and len(content) != unit.size):
+            not unit.code and len(content) != unit.section_size):
         return 'extent mismatch'
     labels = {s['name']: s for s in elf['symbols'] if s['section'] == index and s['binding'] == 1}
     symbol = labels.get(unit.name)
@@ -4045,7 +4059,8 @@ def inspect(unit, output, *, startup_stack=None):
     obj = bytearray(unit.path.read_bytes())
     shoff = struct.unpack_from('<I', obj, 32)[0]
     stride = struct.unpack_from('<H', obj, 46)[0]
-    struct.pack_into('<I', obj, shoff + index * stride + 20, unit.size)
+    if unit.code:
+        struct.pack_into('<I', obj, shoff + index * stride + 20, unit.size)
     if unit.table:
         struct.pack_into('<I', obj, shoff + table_index * stride + 20, unit.table['size'])
     output.write_bytes(obj)
@@ -4329,7 +4344,7 @@ def check_map(text, units, keys):
     actual = sorted((int(key), kind, int(addr, 16), int(size, 16))
                     for kind, addr, size, key in entries if int(size, 16))
     expected = sorted((key, 'bss' if units[key].storage else 'text' if units[key].code else 'data',
-                       units[key].start, units[key].size)
+                       units[key].start, units[key].section_size)
                       for key in keys)
     expected.extend((k, 'rodata', integer(units[k].table['address']), units[k].table['size'])
                     for k in keys if units[k].table)
@@ -4592,9 +4607,9 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
                     or table['data'] != raw):
                 raise ValueError('Joint table mismatch: ' + u.name)
         index, section = sections[f'.u{key}']
-        if (section['address'] != u.start or section['size'] != u.size or
+        if (section['address'] != u.start or section['size'] != u.section_size or
                 (u.storage and (section['type'] != 8 or section['flags'] & 7 != 3)) or
-                (not u.storage and (section['type'] != 1 or section['data'] != targets[u.bank, u.name][:u.size]))):
+                (not u.storage and (section['type'] != 1 or section['data'] != targets[u.bank, u.name][:u.section_size]))):
             raise ValueError('Joint retail mismatch: ' + u.name)
         symbol = labels[u.name]
         if (symbol['section'] != index or symbol['value'] != u.start
@@ -8779,8 +8794,9 @@ def joint_link(config, build, units, targets, scopes, prioritize=False):
                                                 for k in credited] + tables,
                             storage=[dict(units[k].row, object=f'{k}.o') for k in keys
                                      if units[k].bank == bank and units[k].storage],
-                            excluded_padding={u.name: u.padding for u in selected if u.padding} |
-                            {u.name + '.rodata': 4 for u in selected if u.table and u.table.get('excluded_tail')},
+                            linked_alignment={u.name: u.padding for u in selected if u.padding},
+                            excluded_padding={u.name + '.rodata': 4 for u in selected
+                                              if u.table and u.table.get('excluded_tail')},
                             excluded={units[k].name: v for k, v in excluded.items() if units[k].bank == bank})
         linked_init = [units[k].name for k in borrowed if k in keys]
         if linked_init:

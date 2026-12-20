@@ -27,7 +27,7 @@ def read_elf(path):
     result = []
     for section in sections:
         result.append(dict(name=string(section_names, section[0]), type=section[1], flags=section[2], address=section[3],
-                           data=blob(section), size=section[5], link=section[6], entry_size=section[9]))
+                           data=blob(section), size=section[5], link=section[6], alignment=section[8], entry_size=section[9]))
     symbols = []
     for section in result:
         if section['type'] != 2:

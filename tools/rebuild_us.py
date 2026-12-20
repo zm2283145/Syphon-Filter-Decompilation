@@ -18,8 +18,6 @@ LOAD, END = 0x80010000, 0x801c7000
 # come from the packer. No missing input may silently become a zero.
 ZERO_SPANS = (
     (0x800d2be4, 0x800d2bf0),
-    (0x8010fdaa, 0x8010fdb8), (0x80114bfa, 0x80114c08),
-    (0x80115610, 0x80115618), (0x80115a60, 0x80115a68),
     (0x80116628, 0x80160000), (0x801c6d80, END),
 )
 

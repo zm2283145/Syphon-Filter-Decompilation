@@ -9,20 +9,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from link import us_evidence as evidence
 
 
-def test_whole_units_share_the_us_identity_but_not_unlinked_padding():
+def test_whole_units_share_the_us_identity_and_verified_section_alignment():
     whole = evidence.linked_units(evidence.US)
     spans = evidence.linked_spans(evidence.REV1)
     assert 'core/main' in whole
     assert 'overlays/MENU/code_0/MenuMapUpdatePlayerArrow' in whole
-    assert len(whole) == 3049
-    assert len(spans) == 3053
-    assert sum(n for parts in spans.values() for _, n in parts) == 1174996
-    assert {name: spans[name] for name in spans.keys() - whole} == {
-        'main_data/libgte_rsin_tbl': [(0, 2050)],
-        'main_data/libgte_ratan_tbl': [(0, 2050)],
-        'main_data/libspu_rev_startaddr': [(0, 40)],
-        'main_data/libspu_rev_param': [(0, 680)],
-    }
+    assert len(whole) == len(spans) == 3053
+    assert sum(n for parts in spans.values() for _, n in parts) == 1175040
+    assert spans['main_data/libgte_rsin_tbl'] == [(0, 2064)]
+    assert spans['main_data/libgte_ratan_tbl'] == [(0, 2064)]
+    assert spans['main_data/libspu_rev_startaddr'] == [(0, 48)]
+    assert spans['main_data/libspu_rev_param'] == [(0, 688)]
 
 
 def test_no_scope_transfer_to_other_regions(tmp_path):
@@ -62,6 +59,7 @@ def test_reject_unverified_ranges_and_stale_inputs(tmp_path, monkeypatch):
         lambda d: d['ranges'].pop('MENU'),
         lambda d: d['versions'].pop(evidence.REV1),
         lambda d: d['versions'][evidence.US].update(banks_sha256='0' * 64),
+        lambda d: d['linked_alignment'].pop('rsin_tbl'),
         lambda d: d.update(units_sha256='0' * 64),
         lambda d: d.update(targets_sha256='0' * 64),
         lambda d: d.update(image_sha256='0' * 64),

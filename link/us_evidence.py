@@ -32,9 +32,9 @@ US = 'SCUS_942.40_MAIN'
 REV1 = 'SCUS_942.40_REV1_MAIN'
 IMAGE = 'PARK2-state.elf'
 # Reviewed switched executable, independent of objdiff's report and generated JSON.
-IMAGE_SHA256 = 'e055ec72a0282af905909b9ddcfce584f96eeb1361e9e7da01516a300c95b47f'
-# Unlinked object tails confirmed by audit_native_link.audit_catalog.
-PADDING = {'rsin_tbl': 14, 'ratan_tbl': 14, '_spu_rev_startaddr': 8, '_spu_rev_param': 8}
+IMAGE_SHA256 = '5ca2dd66542b65ac173097daf9e605d0355eeb4f6a0ccb878d5d520f9fc4c63a'
+# Included in the input sections, outside the addressable array ranges.
+LINKED_ALIGNMENT = {'rsin_tbl': 14, 'ratan_tbl': 14, '_spu_rev_startaddr': 8, '_spu_rev_param': 8}
 
 
 def _unique(pairs):
@@ -102,8 +102,7 @@ def _catalog(root):
 
     def target(bank, kind, row):
         name, start, size = row['name'], integer(row['address']), row['size']
-        trim = PADDING.get(name, 0) if (bank, kind) == ('MAIN', 'data') else 0
-        expected[bank].append((start, start + size - trim))
+        expected[bank].append((start, start + size))
         targets.append((bank, kind, name, start, size, row['target_sha256']))
 
     for row in core:
@@ -117,7 +116,8 @@ def _catalog(root):
         unit(row['name'], 'MAIN', row['address'], row['size'])
     for row in main['objects'] + data['objects']:
         target(row.get('bank', 'MAIN'), 'data', row)
-    binding = dict(versions=identity, targets_sha256=_digest(sorted(targets)), units_sha256=_digest(units))
+    binding = dict(versions=identity, targets_sha256=_digest(sorted(targets)), units_sha256=_digest(units),
+                   linked_alignment=LINKED_ALIGNMENT)
     return units, {bank: coalesced(rows) for bank, rows in expected.items()}, binding
 
 
@@ -180,6 +180,8 @@ def generate(folder):
     proof = audit(folder, config, discs, overlays, revision_rows(config))
     game = {('MAIN', f['name']): f for f in config['functions']} | overlays
     audit_catalog(folder, config, discs[US], game)
+    if _read(folder / 'report.json')['MAIN']['linked_alignment'] != LINKED_ALIGNMENT:
+        raise ValueError('Unexpected aligned array inventory')
     if proof['switched']['image'] != IMAGE:
         raise ValueError('Unexpected US switched image')
     path = folder / IMAGE

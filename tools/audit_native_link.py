@@ -176,6 +176,29 @@ def check_extents(actual, expected):
             raise ValueError('Switched address range mismatch: ' + bank)
 
 
+def check_aligned_table(folder, elf, providers, row, tail):
+    """Prove that a single aligned compiler input owns this entire output section."""
+    name, size = row['name'], row['size']
+    owner, = (p for p in providers if p['name'] == name)
+    key = owner['object']
+    start = integer(row['address'])
+    if (not key.endswith('.o') or not key[:-2].isdecimal() or owner['kind'] != 'data'
+            or integer(owner['address']) != start or owner['size'] + tail != size or size % 16):
+        raise ValueError('Invalid table provider: ' + name)
+    source = read_elf(folder / key)
+    data, = (s for s in source['sections'] if s['name'] == '.data')
+    sym, = (s for s in source['symbols'] if s['binding'])
+    output, = (s for s in elf['sections'] if s['name'] == '.u' + key[:-2])
+    label, = (s for s in elf['symbols'] if s['name'] == name and s['binding'])
+    if (source['type'] != 1 or data['type'] != 1 or data['alignment'] != 16
+            or data['size'] != size or any(data['data'][-tail:])
+            or hashlib.sha256(data['data']).hexdigest() != row['target_sha256']
+            or sym['name'] != name or sym['value'] or sym['section'] != source['sections'].index(data)
+            or label['section'] != elf['sections'].index(output) or label['value'] != start
+            or output['address'] != start or output['data'] != data['data']):
+        raise ValueError('Invalid aligned compiler section: ' + name)
+
+
 def audit_catalog(folder, config, inputs, game):
     """Require the entire initialized address set, independently of the linker map."""
     report = json.loads((folder / 'report.json').read_text())
@@ -211,17 +234,20 @@ def audit_catalog(folder, config, inputs, game):
     main = load_main_data(config, image=exe)
     overlays = load_overlay_data(config, load_scopes(config), authenticate=True)
     padding = {'rsin_tbl': 14, 'ratan_tbl': 14, '_spu_rev_startaddr': 8, '_spu_rev_param': 8}
+    if report['MAIN'].get('linked_alignment') != padding:
+        raise ValueError('Unexpected linked table alignment')
     sizes = {}
     for label, catalog in (('main_data', main), ('overlay_data', overlays)):
         total = 0
         for row in catalog['objects']:
             bank, name = row.get('bank', 'MAIN'), row['name']
             start = integer(row['address'])
-            trim = padding.get(name, 0) if bank == 'MAIN' else 0
-            if trim != report[bank]['excluded_padding'].get(name, 0):
+            if report[bank]['excluded_padding'].get(name, 0):
                 raise ValueError('Unexpected data padding: ' + name)
-            expected[bank].append((start, start + row['size'] - trim))
-            total += row['size'] - trim
+            if bank == 'MAIN' and name in padding:
+                check_aligned_table(folder, elf, report[bank]['providers'], row, padding[name])
+            expected[bank].append((start, start + row['size']))
+            total += row['size']
         sizes[label] = dict(objects=len(catalog['objects']), size=total)
     # The executable also supplies three media directories outside the data inventory.
     directories = {'INTRFACE': (0x80160000, 1344), 'SPFX': (0x80187b00, 1872), 'PCHAN': (0x800982fc, 2252)}
@@ -230,7 +256,7 @@ def audit_catalog(folder, config, inputs, game):
     expected['MAIN'].extend((a, a + n) for a, n in directories.values())
     check_extents(actual, expected)
     return dict(sdk_inputs=len(sdk), sdk_bytes=sum(row['size'] for row in sdk.values()),
-                excluded_padding=sum(padding.values()), directory_bytes=sum(n for a, n in directories.values()),
+                linked_alignment=sum(padding.values()), excluded_padding=0, directory_bytes=sum(n for a, n in directories.values()),
                 initialized_bytes=sum(b - a for spans in actual.values() for a, b in spans), **sizes)
 
 
@@ -256,7 +282,7 @@ def audit(folder, config, discs, overlays, revision):
         initialized += count
         if path.stem in report:
             totals = report[path.stem]
-            if own != totals['code'] + totals['data']:
+            if own != totals['code'] + totals['data'] + sum(totals.get('linked_alignment', {}).values()):
                 raise ValueError('Ordinary byte count mismatch: ' + path.name)
             ordinary_bytes += own
         for key in tracked_functions(elf, rows, path.stem, groups):
