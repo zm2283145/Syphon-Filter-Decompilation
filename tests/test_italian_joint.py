@@ -1,0 +1,68 @@
+"""Checks for the partial Italian MAIN link that do not need disc inputs."""
+from pathlib import Path
+import struct
+import sys
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'regional/joint'))
+import italian_main as joint
+
+
+def test_assembly_callers_and_targets_are_existing_regional_bindings():
+    version, = joint.load_versions([joint.VERSION])
+    ledger = joint.ledger_for(version)
+    us = {f['name']: f for f in joint.read_json(joint.US_CONFIG)['functions']}
+    retained = {f['name']: f for f in ledger['functions']}
+    external = {f['name'] for f in ledger['external_functions']}
+    spans = {r['address']: r for r in joint.function_spans(joint.matching_config(version, ledger))}
+    bindings = joint.bindings_for(ledger)
+    for name, (caller, offset) in joint.ASSEMBLY_CALLS.items():
+        assert name in external and name not in retained
+        assert joint.asm_source_path(us[name])
+        assert spans[bindings[name]]['size'] >= us[name]['size']
+        assert retained[caller]['us_address'] == us[caller]['address']
+        assert 0 <= offset <= min(us[caller]['size'], retained[caller]['size']) - 4 and offset % 4 == 0
+
+
+def test_reject_conflicting_external_and_c_provider_addresses():
+    row = dict(name='target', address='0x80020000')
+    ledger = dict(functions=[row], global_symbols=[], external_functions=[row])
+    assert joint.bindings_for(ledger) == {'target': 0x80020000}
+    ledger['external_functions'] = [dict(row, address='0x80020004')]
+    with pytest.raises(ValueError, match='Conflicting regional bindings'):
+        joint.bindings_for(ledger)
+
+
+@pytest.mark.parametrize('opcode,address', [(2, 0x80020000), (3, 0x80020004)])
+def test_direct_call_requires_jal_and_exact_destination(opcode, address):
+    target = 0x80020000
+    joint.check_call(struct.pack('<I', (3 << 26) | 0x8000), 0, target)
+    code = struct.pack('<I', (opcode << 26) | ((address & 0xfffffff) >> 2))
+    with pytest.raises(ValueError, match='Original direct call'):
+        joint.check_call(code, 0, target)
+
+
+def test_require_named_call_relocation_with_no_addend():
+    def obj(symbol, kind=4, addend=0, repeat=1):
+        text = struct.pack('<I', (3 << 26) | addend)
+        rel = struct.pack('<II', 0, 256 | kind)
+        return dict(symbols=[{}, dict(name=symbol)], sections=[
+            dict(name='.text', data=text), dict(name='.rel.text', data=rel * repeat)])
+
+    joint.check_named_call(obj('callee'), 0, 'callee')
+    for bad in [obj('alias'), obj('callee', kind=5), obj('callee', addend=1),
+                obj('callee', repeat=0), obj('callee', repeat=2)]:
+        with pytest.raises(ValueError, match='direct call relocation'):
+            joint.check_named_call(bad, 0, 'callee')
+
+
+def test_original_requires_a_complete_authenticated_payload():
+    image = bytearray(0x804)
+    struct.pack_into('<I', image, 0x18, 0x80010000)
+    row = dict(name='provider', address='0x80010000', size=4, target_sha256=joint.sha(bytes(4)))
+    assert joint.original(image, row) == bytes(4)
+    for bad in (dict(row, size=8), dict(row, address='0x8000FFFC'), dict(row, target_sha256='a' * 64)):
+        with pytest.raises(ValueError, match='Original span mismatch'):
+            joint.original(image, bad)

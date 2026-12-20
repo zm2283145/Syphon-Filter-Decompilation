@@ -1,0 +1,183 @@
+"""Build a partial joint Italian MAIN ELF from fresh relocatable objects.
+
+Run python3 regional/joint/italian_main.py in the matching Linux environment
+with the Italian and US 1.0 disc inputs available. Outputs stay under
+local/build/regional/SCES_019.13_MAIN/joint/. This adds no matching credit.
+"""
+from pathlib import Path
+import struct
+import subprocess
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from regional_lib import BUILD, ROOT, ledger_for, load_versions, matching_config, read_json, sha, write_json
+from bootstrap_matching import bootstrap
+from elf32 import read_elf
+from match_regional import build_version
+from matching import ASM_FLAGS, asm_source_path, coverage, function_spans, source_bodies
+from native_link import Unit, inspect, link
+from native_priorities import rank
+from port_regional import US_CONFIG, US_EXE
+
+VERSION = 'SCES_019.13_MAIN'
+
+# These US assembly sources are self-contained. Require the exact same body in
+# both originals AND a named regional R_MIPS_26 call from retained C. Several
+# screen tests share identical code, so a unique byte search would be wrong.
+ASSEMBLY_CALLS = {
+    'EGSMathFIXMul': ('EGSMathFIX_VectorGetXZComponent', 28),
+    'EGSMathFIXDiv': ('iCollisionPhysicsGetKineticFrictionForce', 112),
+    'EGSMiscMemcpy': ('CopyMsgToSysQueue', 48),
+    'EGSDisplayTransformWorldToScreen': ('ShadowUpdateObject', 292),
+    'EGSFastCalculateZ': ('GTELOSLoop', 380),
+    'EGSDisplayOnScreen': ('EGSAnimOnScreen', 48),
+    'EGSDisplayTMDOnScreen': ('sub_800CDE88', 1792),
+    'EGSDisplayGetSectorLightArray': ('EGSDisplayFindSectorWithLight', 56),
+    'LOSCalculateZ': ('LOSSortHits', 96),
+    'LOSOnScreen': ('GobjLOSLoop', 404),
+}
+
+
+def original(image, row):
+    start = int(row['address'], 16) - struct.unpack_from('<I', image, 0x18)[0] + 0x800
+    raw = image[start:start + row['size']]
+    if start < 0x800 or len(raw) != row['size'] or sha(raw) != row['target_sha256']:
+        raise ValueError('Original span mismatch: ' + row['name'])
+    return raw
+
+
+def bindings_for(ledger):
+    bindings = {}
+    for key in ('functions', 'global_symbols', 'external_functions'):
+        for row in ledger[key]:
+            name, value = row['name'], int(row['address'], 16)
+            if bindings.setdefault(name, value) != value:
+                raise ValueError('Conflicting regional bindings: ' + name)
+    return bindings
+
+
+def check_call(code, offset, target):
+    word, = struct.unpack_from('<I', code, offset)
+    destination = 0x80000000 | ((word & 0x3ffffff) << 2)
+    if word >> 26 != 3 or destination != target:
+        raise ValueError('Original direct call does not reach ' + hex(target))
+
+
+def check_named_call(obj, offset, callee):
+    refs = [info for s in obj['sections'] if s['name'] == '.rel.text'
+            for site, info in struct.iter_unpack('<II', s['data']) if site == offset]
+    text, = (s['data'] for s in obj['sections'] if s['name'] == '.text')
+    if (len(refs) != 1 or refs[0] & 255 != 4 or obj['symbols'][refs[0] >> 8]['name'] != callee
+            or struct.unpack_from('<I', text, offset)[0] != 3 << 26):
+        raise ValueError('Missing direct call relocation or nonzero addend: ' + callee)
+
+
+def assembly_units(folder, image, bindings, providers, spans):
+    us = read_json(US_CONFIG)
+    retail = US_EXE.read_bytes()
+    if sha(retail) != us['original_executable_sha256']:
+        raise ValueError('US retail fingerprint mismatch')
+    by_name = {row['name']: row for row in us['functions']}
+    for name, (caller, offset) in ASSEMBLY_CALLS.items():
+        source = by_name[name]
+        address = bindings[name]
+        unit = providers[caller]
+        if unit.row['us_address'] != by_name[caller]['address']:
+            raise ValueError('Unexpected US caller: ' + caller)
+        check_named_call(read_elf(unit.path), offset, name)
+        check_call(original(image, unit.row), offset, address)
+        check_call(original(retail, by_name[caller]), offset, int(source['address'], 16))
+        row = dict(source, address=hex(address))
+        if original(image, row) != original(retail, source):
+            raise ValueError('Assembly differs across releases: ' + name)
+        if name == 'EGSMathFIXDiv':
+            # The provisional interval also holds a complete unnamed routine.
+            # Validate its entire extent in both images but do not import it.
+            tail = by_name['unidentified_code_800C6E24']
+            start = address + source['size']
+            if (int(tail['address'], 16) != int(source['address'], 16) + source['size']
+                    or start + tail['size'] != bindings['EGSMiscMemcpy']
+                    or original(image, dict(tail, address=hex(start))) != original(retail, tail)):
+                raise ValueError('Unexpected code following EGSMathFIXDiv')
+            extent = source['size'] + tail['size']
+        else:
+            extent = source['size']
+        if spans[address]['size'] != extent:
+            raise ValueError('Assembly extent differs from the Italian inventory: ' + name)
+        path = folder / (name + '.o')
+        subprocess.run(['mipsel-linux-gnu-as', *ASM_FLAGS, '-o', path, asm_source_path(source)],
+                       cwd=ROOT, check=True)
+        yield Unit('MAIN', row, path, True, bindings)
+
+
+def joint_main(version, ledger, build):
+    image = (ROOT / version['executable']).read_bytes()
+    if sha(image) != version['executable_sha256']:
+        raise ValueError('Italian retail fingerprint mismatch')
+    config = matching_config(version, ledger)
+    spans = {r['address']: r for r in function_spans(config)}
+    total = sum(r['size'] for r in coverage(config))
+    if total != version['text_size'] - sum(a['size'] for a in version['embedded_assets']):
+        raise ValueError('Italian code scope differs')
+    folder = build / 'joint'
+    folder.mkdir(exist_ok=True)
+    bindings = bindings_for(ledger)
+    units = [Unit('MAIN', row, build / row['name'] / 'function.o', True, bindings)
+             for row in ledger['functions']]
+    providers = {u.name: u for u in units}
+    if (len(providers) != len(units) or len(units) != ledger['verified_functions']
+            or sum(u.size for u in units) != ledger['verified_bytes']):
+        raise ValueError('Italian C ledger differs')
+    for unit in units:
+        span = spans[unit.start]
+        if span['name'] != unit.name or span['size'] != unit.size:
+            raise ValueError('C extent differs from inventory: ' + unit.name)
+    units.extend(assembly_units(folder, image, bindings, providers, spans))
+    targets, excluded, imports, trace = {}, {}, {}, {}
+    for key, unit in enumerate(units):
+        targets['MAIN', unit.name] = original(image, unit.row)
+        if 'rodata' in unit.row or 'rodata_slots' in unit.row:
+            excluded[key] = 'no verified regional .rdata section owner'
+            continue
+        result = inspect(unit, folder / f'{key}.o')
+        if unit.row.get('asm_source') and result:
+            raise ValueError(f'{unit.name}: unsupported assembly input {result}')
+        if isinstance(result, str):
+            excluded[key] = result
+        else:
+            imports[key] = result
+    keys, missing = link(folder, 'MAIN', {k: units[k] for k in imports}, imports, targets,
+                         version['global_pointer'], trace=trace)
+    excluded.update({k: 'missing provider: ' + dep for k, dep in missing.items()})
+    if set(keys) & excluded.keys() or len(keys) + len(excluded) != len(units):
+        raise ValueError('Incomplete provider accounting')
+    linked = [dict(name=units[k].name, address=hex(units[k].start), size=units[k].size,
+                   object=f'{k}.o', kind='assembly' if units[k].row.get('asm_source') else 'code')
+              for k in keys]
+    if {r['name'] for r in linked if r['kind'] == 'assembly'} != set(ASSEMBLY_CALLS):
+        raise ValueError('Assembly provider lost during closure')
+    summary = dict(functions=len(keys), code=sum(r['size'] for r in linked), data=0,
+                   assembly_functions=sum(r['kind'] == 'assembly' for r in linked),
+                   assembly_bytes=sum(r['size'] for r in linked if r['kind'] == 'assembly'),
+                   functions_with_imports=sum(bool(imports[k]) for k in keys))
+    report = dict(MAIN=dict(**summary, providers=linked, storage=[], excluded_padding={},
+                            excluded={units[k].name: reason for k, reason in excluded.items()}))
+    report['MAIN'].update(version=version['version'], executable_sha256=version['executable_sha256'],
+                          map_sha256=sha((folder / 'MAIN.map').read_bytes()),
+                          elf_sha256=sha((folder / 'MAIN.elf').read_bytes()))
+    write_json(folder / 'report.json', report)
+    write_json(folder / 'priorities.json', rank(units, imports, report, dict(MAIN=trace)))
+    return summary
+
+
+def main():
+    bootstrap()
+    version, = load_versions([VERSION])
+    ledger = ledger_for(version)
+    if build_version(version, source_bodies(), use_cache=False):
+        raise ValueError('Italian C rebuild differs')
+    print(VERSION, 'partial joint link', joint_main(version, ledger, BUILD / VERSION))
+
+
+if __name__ == '__main__':
+    main()

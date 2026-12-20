@@ -1585,6 +1585,26 @@ complete type declarations and file ownership still require separate evidence.
 An unidentified routine can retain its stable US address-based source name
 across builds; its actual address in each executable is in that configuration.
 
+### Partial Italian MAIN joint link
+
+Run `python3 regional/joint/italian_main.py` in the matching Linux
+environment with the Italian and US 1.0 disc inputs. The command rebuilds
+the Italian C ledger without the object cache. It also assembles ten
+existing assembly sources. Each requires a named call relocation from
+a verified Italian caller, a direct call in each original and identical
+assembly body bytes. The adjacent unnamed 36-byte routine following
+`EGSMathFIXDiv` is checked separately and excluded.
+
+The joint link uses relocatable objects and the shared native linker.
+It removes dependencies without providers, checks the GNU ld map and
+compares each retained ELF section with the Italian original. Round66
+links **250 functions and 43,744 code bytes**, including ten assembly
+providers and 932 assembly bytes. This is a separate subset measurement
+and adds no regional matching credit. The command supplies no SDK
+archives, storage, initialized data, overlays or functions depending on
+unowned read-only sections. The ELF, map, provider list and hypothetical
+blocker rankings remain under `local/build/regional/SCES_019.13_MAIN/joint/`.
+
 ## Scope and reporting
 
 Each Japanese/PAL version covers its main executable core, from startup's call
