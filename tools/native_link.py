@@ -760,6 +760,23 @@ def overlay_target_storage(targets):
         yield addr, size, (bank, caller, call, symbol)
 
 
+def menu_file_and_labels(targets):
+    # The six text IDs are contiguous, ending immediately before the menu stack.
+    name = 'MenuClosePositionEditor'
+    check_storage_words(targets, 'MENU', name, 0x28, 0x3c108014, 0x26106490, 0x0c031efe, 0x00008821,
+                        0x96040000, 0x2405006e, 0x26100002, 0x26310001, 0x24060082, 0x0c021b91,
+                        0x240700c8, 0x2a220006, 0x1440fff7, 0)
+    yield 0x80146490, 12, ('MENU', name, 0x38, 'sf_menu_position_text_80146490')
+    # MenuClose passes the address of a handle. EGSFileClose loads that
+    # word through s0 and clears it after releasing the file.
+    check_storage_words(targets, 'MENU', 'MenuClose', 0x2c0, 0x3c048014, 0x2484645c, 0x2402ffff,
+                        0x3c018014, 0xa4225da8, 0x0c037cec, 0)
+    check_storage_words(targets, 'MAIN', 'EGSFileClose', 8, 0x00808021, 0x12000005, 0xafbf0014, 0x8e040000,
+                        0, 0x14800003)
+    check_storage_words(targets, 'MAIN', 'EGSFileClose', 0x5c, 0x8e030000, 0x00001021, 0xac640004, 0xae000000)
+    yield 0x8014645c, 4, ('MENU', 'MenuClose', 0x2d4, 'sf_menu_file_8014645C')
+
+
 def menu_storage(targets):
     name = 'MenuBuildItems'
     check_storage_words(targets, 'MENU', name, 0x44, 0x3403ffff, 0x24110022, 0x3c028014,
@@ -773,6 +790,7 @@ def menu_storage(targets):
                         0xa024649c, 0x3c018014, 0x00220821, 0x9022649d, 0x00a03021,
                         0x3c018014, 0x00230821, 0xa022649d, 0x28c2000a, 0x1440ffee, 0)
     yield 0x8014649c, 10 * 2, ('MENU', name, 0x40, 'sf_menu_stack_8014649C')
+    yield from menu_file_and_labels(targets)
 
 
 def flashlight_storage(targets):
@@ -4138,6 +4156,10 @@ STATE_CLASSES = (
 
 
 PARK_IMPORTS = {
+    ('MenuApplyCheatCode', 'sf_subway_zoom_object_80149B04'): 'SUBWAY',
+    ('MainLoop', 'MenuExecute'): 'MENU',
+    ('MainLoop', 'SfOvlEntry_80149CF4'): 'TITLE',
+    ('__sf_main_menu', 'MenuExecute'): 'MENU',
     ('PlayerFootCB', 'SfOvlEntry_80148804'): 'PARK',
     **{('D_801028A4', alias): bank for bank, alias, _, _ in STATE_CLASSES},
     ('SysSaveScreen', 'TitleSaveScreen'): 'TITLE',
@@ -4168,7 +4190,13 @@ def provider_ranges(units, banks):
     for k, u in units.items():
         lo, hi = u.start, u.start + u.size
         if banks:
-            if u.bank in banks:
+            if ('MENU' in banks and u.bank not in ('MENU', 'MOVIE')
+                    and lo < 0x80146630 and hi > 0x8013d630):
+                raise ValueError('Resident provider occupies the cache slot: ' + u.name)
+            if u.bank == 'MENU' and u.bank in banks:
+                if not 0x8013d630 <= lo < hi <= 0x80146630:
+                    raise ValueError('Provider outside the menu slot: ' + u.name)
+            elif u.bank in banks:
                 if not 0x80146630 <= lo < hi <= 0x8014c0a8:
                     raise ValueError('Provider outside the level slot: ' + u.name)
             elif lo < 0x8014c0a8 and 0x80146630 < hi:
@@ -4184,6 +4212,8 @@ def provider_ranges(units, banks):
     def owner_at(address, bank):
         if address is not None:
             group = bank if banks and 0x80146630 <= address < 0x8014c0a8 else None
+            if bank == 'MENU' and 'MENU' in banks and 0x8013d630 <= address < 0x80146630:
+                group = 'MENU'
             i = bisect_right(starts.get(group, ()), address) - 1
             if i >= 0 and address < groups[group][i][1]:
                 return groups[group][i][2]
@@ -4229,6 +4259,8 @@ def close(units, imports, trace=None, *, banks=()):
                 PARK_IMPORTS.get((unit.name, name)) if banks and unit.bank == 'MAIN' else None)
             if banks and unit.bank == 'INIT':
                 scope = unit.level_imports.get(name)
+            if unit.bank == 'MENU' and 'MENU' in banks and name == 'sf_subway_zoom_object_80149B04':
+                scope = PARK_IMPORTS.get((unit.name, name))
             if name in labels:
                 owner, value = labels[name]
                 if unit.bank not in banks and units[owner].bank in banks and scope != units[owner].bank:
@@ -4307,7 +4339,8 @@ def select_providers(units, imports, trace=None, *, banks=()):
         for k, (lo, size) in tables.items():
             bank = units[k].bank
             if bank in banks:
-                if not 0x80146630 <= lo < lo + size <= 0x8014c0a8:
+                first, end = (0x8013d630, 0x80146630) if bank == 'MENU' else (0x80146630, 0x8014c0a8)
+                if not first <= lo < lo + size <= end:
                     raise ValueError('Switched table outside level slot')
                 owned[bank].append((lo, lo + size))
         for bank, spans in owned.items():
@@ -4338,13 +4371,23 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
         headers = {}
         for owner, (name, value) in STATE_HEADERS.items():
             headers[owner], = (k for k, u in units.items() if u.bank == owner and u.name == name)
+        low = {}
+        if any(u.bank == 'MENU' for u in units.values()):
+            for owner, name, value in (('MOVIE', 'movieOverlayId', 7), ('MENU', 'menuOverlayId', 6)):
+                low[owner], = (k for k, u in units.items() if u.bank == owner and u.name == name)
+                u = units[low[owner]]
+                if (u.start != 0x8013d630 or u.size != 4 or u.code or u.storage
+                        or targets[owner, name] != struct.pack('<I', value)):
+                    raise ValueError('Unexpected cache identifier')
         markers = set(headers.values()) - {headers['TITLE']}
+        if low:
+            markers.add(low['MENU'])
         active = {k: u for k, u in units.items() if k not in markers}
         marker_names = {units[k].name for k in markers}
         if (any(imports[k] or units[k].peers for k in markers) or
                 any(r[0] in marker_names for k in active for r in imports[k])):
             raise ValueError('Unexpected switched header dependencies')
-        keys, aliases, missing = select_providers(active, imports, trace, banks=STATE_HEADERS)
+        keys, aliases, missing = select_providers(active, imports, trace, banks=(*STATE_HEADERS, 'MENU') if low else STATE_HEADERS)
         keys.extend(sorted(markers))
         if trace is not None:
             trace['edges'].update({k: set() for k in markers})
@@ -4388,10 +4431,10 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
         lines.append(f'_tcache_size = ADDR(.u{level}) - ADDR(.u{cache});')
         if bank == 'DISPLAY-call' or (parked and any(units[k].name == 'EGSDisplaySubdividePolys' for k in keys)):
             midpoint = units[cache].start + (units[level].start - units[cache].start) // 2
-            # The packet workspace is transient. MOVIE uses the same RAM
+            # The packet workspace is transient. Each cache overlay uses the same RAM
             # in a different phase and cannot provide either packet pointer.
             if any(units[k].start <= midpoint < units[k].start + units[k].size for k in keys
-                   if not parked or units[k].bank != 'MOVIE'):
+                   if not parked or units[k].bank not in low):
                 raise ValueError('Overlapping display packet midpoint')
             lines.append(f'SfSubdividePacketsB = ADDR(.u{cache}) + (_tcache_size / 2);')
     if parked and any(units[k].name == 'ENTEROverlay' for k in keys):
@@ -4427,24 +4470,44 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
             # references still use the original bank-relative addresses.
             base = 0x801c6d80 + 4 * len(headers) + tuple(headers).index(u.bank) * (0x8014c0a8 - 0x80146630)
             at = f'AT({base + u.start - 0x80146630:#x}) '
+        if parked and u.bank in low:
+            if not 0x8013d630 <= u.start < u.start + u.size <= 0x80146630:
+                raise ValueError('Invalid cache extent: ' + u.name)
+            if key == low['MENU']:
+                continue
+            cache_file = 0x801c6d80 + len(headers) * (4 + 0x8014c0a8 - 0x80146630)
+            if key == low['MOVIE']:
+                lines.append(f'OVERLAY 0x8013d630 : NOCROSSREFS AT({cache_file:#x}) {{')
+                for h in low.values():
+                    lines.append(f'.u{h} {{ {" ".join(assignments[h])} {h}.o(.data) }}')
+                lines.append('}')
+                continue
+            base = cache_file + 8 + tuple(low).index(u.bank) * 0x9000
+            at = f'AT({base + u.start - 0x8013d630:#x}) '
         if u.table:
             load = ''
             if parked and u.bank in headers:
                 address = integer(u.table['address'])
                 load = f'AT({base + address - 0x80146630:#x}) '
+            if parked and u.bank in low:
+                address = integer(u.table['address'])
+                if not 0x8013d630 <= address < address + u.table['size'] <= 0x80146630:
+                    raise ValueError('Invalid cache table')
+                load = f'AT({base + address - 0x8013d630:#x}) '
             lines.append(f'.t{key} {u.table["address"]} : {load}SUBALIGN(4) {{ {key}.o(.rodata) }}')
         inputs = '.bss' if u.storage else '.text .data .sdata .rodata .rdata'
         lines.append(f'.u{key} {u.start:#x} : {at}SUBALIGN(1) {{ {" ".join(assignments[key])} '
                      f'{key}.o({inputs})' + (f' {endings[key]} = .;' if key in endings else '') + ' }')
     lines.append('/DISCARD/ : { *(.reginfo .MIPS.abiflags .pdr .comment .gnu.attributes) } }')
     if parked:
-        exclusive = [(units[k].bank, f'.{kind}{k}') for k in keys if units[k].bank in headers
-                     for kind in ('ut' if units[k].table else 'u')]
-        # One directed constraint per destination covers both directions
-        # of every cross-bank pair without constructing a rule per pair.
-        sources = {owner: ' '.join(b for other, b in exclusive if other != owner) for owner in headers}
-        for owner, label in exclusive:
-            lines.append(f'NOCROSSREFS_TO({label} {sources[owner]})')
+        for region in (headers, low):
+            exclusive = [(units[k].bank, f'.{kind}{k}') for k in keys if units[k].bank in region
+                         for kind in ('ut' if units[k].table else 'u')]
+            # One directed constraint per destination covers both directions
+            # of every cross-bank pair without constructing a rule per pair.
+            sources = {owner: ' '.join(b for other, b in exclusive if other != owner) for owner in region}
+            for owner, label in exclusive:
+                lines.append(f'NOCROSSREFS_TO({label} {sources[owner]})')
     (folder / (bank + '.ld')).write_text('\n'.join(lines) + '\n')
     subprocess.run(['mipsel-linux-gnu-ld', '--no-undefined', '-T', bank + '.ld', '-Map', bank + '.map',
                     '-o', bank + '.elf', *(f'{k}.o' for k in keys)], cwd=folder, check=True)
@@ -7721,6 +7784,42 @@ def enter_inputs(folder, key, units, names, pool, local, targets, bounds, levels
     return level_table_inputs(folder, key + 5, names, pool, local, targets, levels)
 
 
+def menu_transition(units, targets):
+    """Verify state seven's menu entry and the level-zero-only zoom field."""
+    loop, menu = units['MAIN', 'MainLoop'], units['MENU', 'MenuExecute']
+    if (loop.start != 0x800145b4 or menu.start != 0x80145acc or menu.size != 304
+            or struct.unpack_from('<I', targets['MAIN', 'MainLoop', 'table'], 24 + 7 * 4) != (loop.start + 0x1b0,)):
+        raise ValueError('Unexpected state seven entry')
+    check_storage_words(targets, 'MAIN', 'MainLoop', 0xf0, 0x3c038011, 0x8c635c78, 0, 0x2c62000a, 0x104000bb,
+                        0x00031080, 0x3c018001, 0x00220821, 0x8c220018, 0, 0x00400008, 0)
+    check_storage_words(targets, 'MAIN', 'MainLoop', 0x1b0, 0x0c0516b3, 0, 0x3c108011, 0x8e105c78,
+                        0x24020007, 0x12020009, 0, 0x3c018011, 0xac205c78, 0x0c0209c9, 0)
+    cheat = units['MENU', 'MenuApplyCheatCode']
+    symbol = 'sf_subway_zoom_object_80149B04'
+    check_storage_words(targets, 'MENU', cheat.name, 0xd0, 0x3c028013, 0x84420c88, 0, 0x14400031, 0x240400b8,
+                        0x3c038015, 0x8c639b04, 0x2402ffff, 0x10620023)
+    elf = read_elf(cheat.path)
+    rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
+    refs = [(off, info & 255) for off, info in struct.iter_unpack('<II', rel)
+            if elf['symbols'][info >> 8]['name'] == symbol]
+    if (refs != [(0xe4, 5), (0xe8, 6)] or cheat.bindings.get(symbol) != 0x80149b04
+            or units['SUBWAY', '__sf_bss_SUBWAY_80149b04'].size != 4):
+        raise ValueError('Unexpected menu zoom field')
+    for i, (word,) in enumerate(struct.iter_unpack('<I', targets['MENU', cheat.name])):
+        op = word >> 26
+        if op in (1, 4, 5, 6, 7):
+            dest = i * 4 + 4 + 4 * signed_low(word)
+        elif op in (2, 3):
+            dest = ((word & 0x3ffffff) << 2) - (cheat.start & 0xfffffff)
+        elif not op and word & 63 in (8, 9) and word != 0x03e00008:
+            raise ValueError('Unexpected indirect menu transfer')
+        else:
+            continue
+        if 0xd0 < dest < 0xec:
+            raise ValueError('Bypassed menu zoom level check')
+    return overlay_call_bytes(loop, 0x1b0, menu.name, 0, menu)
+
+
 def park_damage_link(folder, units, imports, targets, gp, report, direct, start):
     """Resolve calls to interchangeable overlays without treating them as co-resident."""
     names = {(u.bank, u.name): k for k, u in enumerate(units)}
@@ -7758,7 +7857,7 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
     rain.update(f'D_PARK_{a:08X}' for a in range(0x80149d90, 0x80149da0, 4))
     cave = {'SiloMissileAction', 'D_CAVE_80146F70', 'D_CAVE_80146F74', 'D_CAVE_80146F78'}
     switched = {'TITLE': title, 'PARK2': park, 'CHOPPER': chopper, 'BASEEXT': snow, 'PARK': rain, 'CAVE': cave,
-                'SUBWAY': set(), 'SUBWAY3': set(), 'WHOUSE': set(), 'MUSEUM': set(), 'MUSEUM2': set()}
+                'SUBWAY': {'__sf_bss_SUBWAY_80149b04'}, 'SUBWAY3': set(), 'WHOUSE': set(), 'MUSEUM': set(), 'MUSEUM2': set()}
     banks = defaultdict(dict)
     for k in imports:
         u = units[k]
@@ -7815,6 +7914,15 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
     level_edges = enter_inputs(folder, init, units, names, pool, local, expected, bounds,
                                report['INIT']['uncredited_briefings'])
     expected[vector.bank, vector.name] = targets[source.bank, source.name][:vector.size]
+    # State seven selects MENU. It shares the texture cache window with
+    # MOVIE, independently from the higher level and TITLE window.
+    loop = pool.pop(names['MAIN', 'MainLoop'])
+    code = menu_transition(by_name, targets)
+    entry = names['MENU', 'MenuExecute']
+    pool.update(banks['MENU'])
+    menu_key = init + 6
+    call_probe(folder, menu_key, '__sf_main_menu', loop, 0x1b0, 'MenuExecute', code,
+               pool[entry], pool, local, expected)
     priorities = {}
     for name in (*PARK_SITES, *OBJECT_SITES, *DOOR_SITES):
         k = start if name == ('MAIN', 'PLAYERObjDispatch') else names[name]
@@ -7823,8 +7931,8 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
                 < units[post].start + units[post].size} != {(symbol, 4, 0)}:
             raise ValueError('Unexpected damage post reference')
     trace = {}
-    closed, _, _ = select_providers(pool, local, trace, banks=STATE_HEADERS)
-    needed, todo = set(), [state['ClearHeapBelow'], table_key]
+    closed, _, _ = select_providers(pool, local, trace, banks=(*STATE_HEADERS, 'MENU'))
+    needed, todo = set(), [state['ClearHeapBelow'], table_key, menu_key]
     todo.extend(names['MAIN', n] for n in PARK_ROOTS)
     cas = names['INIT', 'CASAnimInit']
     check_storage_words(targets, 'MAIN', 'CASStartSequence', 0x520, 0x8fa80040, 0x00021140,
@@ -7859,6 +7967,7 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
             k = names[bank, header]
             pool[k] = banks[bank][k]
             needed.add(k)
+    needed.add(names['MENU', 'menuOverlayId'])
     final = {}
     linked, missing = link(folder, image, {k: pool[k] for k in sorted(needed)}, local, expected, gp,
                            trace=final, cache_bounds=bounds, packet_end=last)
@@ -7878,7 +7987,11 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
     class_edges = {(table.name, name) for _, _, name, _ in STATE_CLASSES}
     level_edges.update({('ENTEROverlay', 'titleOverlayId'), ('LevelLoadData', 'titleOverlayId'),
                         ('EGSDisplaySubdividePolys', 'titleOverlayId')})
-    if crossings != class_edges | level_edges | {('PlayerFootCB', 'ParkPlayerSplash'), ('SysSaveScreen', 'TitleOpenSaveScreen'), ('NPCIQEveryFrame', 'ChopperParticleBreath'), ('NPCIQEveryFrame', 'BaseextParticleBreath'),
+    menu_calls = {(k, h) for k in linked for h in edges[k] if pool[k].bank != 'MENU' and pool[h].bank == 'MENU'}
+    if menu_calls != {(menu_key, entry)} or edges[menu_key] != {entry}:
+        raise ValueError('Unexpected menu entry')
+    if crossings != class_edges | level_edges | {('MenuApplyCheatCode', '__sf_bss_SUBWAY_80149b04'),
+                     ('PlayerFootCB', 'ParkPlayerSplash'), ('SysSaveScreen', 'TitleOpenSaveScreen'), ('NPCIQEveryFrame', 'ChopperParticleBreath'), ('NPCIQEveryFrame', 'BaseextParticleBreath'),
                      ('ParticleUpdate', 'ChopperParticleBreath'), ('ParticleUpdate', 'BaseextParticleBreath'),
                      ('D_8010C83C', 'ParkParticleDisplayRain'), ('D_8010C83C', 'BaseextParticleUpdateSnow'),
                      ('TGTObjDispatch', 'Park2SpawnObjectBlast'), ('TGTObjDispatch', 'Park2TriggerLinkedBlast'),
@@ -7937,7 +8050,7 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
                 initializer_count=21, briefing_count=21, startup=pool[init].size,
                 class_table=f'.u{table_key}', null_slots=[38, 43, 50, 68],
                 banks={b: [f'.{kind}{k}' for k in linked if pool[k].bank == b
-                           for kind in ('ut' if pool[k].table else 'u')] for b in switched},
+                           for kind in ('ut' if pool[k].table else 'u')] for b in (*switched, 'MOVIE', 'MENU')},
                 calls={pool[k].name: priorities.get(k, direct.get(k)) for k in sorted(callers)})
 
 

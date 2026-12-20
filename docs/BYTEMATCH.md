@@ -928,18 +928,20 @@ not change it.
 The US joint link with `--prioritize` matched all 19 module ELFs and
 71 separate probes against the US 1.0 inputs. An independent
 comparison of the initialized sections in all 90 images also matched
-US 1.1. The table counts each provider once and excludes the probes.
+US 1.1 at `17e2aa1c`. The subsequent menu changes were checked directly
+in `MENU.elf` and `PARK2-state.elf` on both revisions. The table counts
+each provider once and excludes the probes.
 
 Compared with `495c73d3`, the link gained 52 MAIN code inputs and
 53 overlay code inputs, adding 58,060 code bytes. Verified data
-providers add 3,276 initialized bytes. Every earlier provider retained
+providers add 3,400 initialized bytes. Every earlier provider retained
 its name, address, size and kind.
 
 | Scope | Code inputs | Code bytes | Initialized data bytes |
 |---|---|---|---|
 | MAIN | 2,045 | 604,904 | 82,528 |
-| Overlays | 310 | 73,916 | 47,068 |
-| Total | 2,355 | 678,820 | 129,596 |
+| Overlays | 310 | 73,916 | 47,192 |
+| Total | 2,355 | 678,820 | 129,720 |
 
 These counts need the private PsyQ libraries, so CI does not reproduce
 them and no CI artifact carries them.
@@ -1454,6 +1456,21 @@ The linker resolves every entry to its own bank's record or complete
 initializer. In CAVE the three-byte sector string `C3` ends before
 the separate compiler switch table. The HOG directories use the
 same authenticated executable spans as `INIT-hogs.elf`.
+
+The same image checks a second, independent overlay area. MENU (ID 6)
+and MOVIE (ID 7) both begin at `0x8013d630`. The linker gives each its
+own load image and rejects direct references between them. The state-7
+entry in the ten-way `MainLoop` switch selects the call at `+0x1B0` to
+`MenuExecute`. This check links the eight-byte call and delay slot.
+The level-zero branch in `MenuApplyCheatCode` guards a read of SUBWAY's
+zoom object at `0x80149b04`. Both relocation halves and every direct
+branch entering the guard are checked.
+
+The six halfword reads in `MenuClosePositionEditor` span twelve bytes
+ending at the menu stack. `MenuClose` passes a four-byte handle to
+`EGSFileClose`, which reads and clears the word. These checks complete
+two initialized MENU tables, `D_MENU_80145E48` and `D_MENU_801462B8`,
+adding 72 and 52 ordinary data bytes respectively.
 
 The guard in `DamageGOBJ` requires level 4 for its call to
 `Park2PlayEncounterLine`. The level-to-bank mapping, branch targets,

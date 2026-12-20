@@ -3996,9 +3996,12 @@ def test_park_and_title_headers_are_exclusive_and_cross_relocations_are_rejected
     add(16, 'whouseOverlayId', 'WHOUSE', 0x80146630, 20)
     add(17, 'museumOverlayId', 'MUSEUM', 0x80146630, 18)
     add(18, 'museum2OverlayId', 'MUSEUM2', 0x80146630, 19)
-    add(19, 'levspecOverlayId', 'LEVSPEC', 0x80146630, 8)
-    add(20, 'catacombOverlayId', 'CATACOMB', 0x80146630, 10)
-    add(21, 'subway2OverlayId', 'SUBWAY2', 0x80146630, 14)
+    add(19, 'menuOverlayId', 'MENU', 0x8013d630, 6)
+    add(20, 'movieWord', 'MOVIE', 0x80141a20, 7)
+    add(21, 'menuWord', 'MENU', 0x80141a20, 6)
+    add(22, 'levspecOverlayId', 'LEVSPEC', 0x80146630, 8)
+    add(23, 'catacombOverlayId', 'CATACOMB', 0x80146630, 10)
+    add(24, 'subway2OverlayId', 'SUBWAY2', 0x80146630, 14)
 
     def link():
         return joint.link(tmp_path, 'PARK2-state', units, imports, targets, 0x80115c68, trace={},
@@ -4006,7 +4009,14 @@ def test_park_and_title_headers_are_exclusive_and_cross_relocations_are_rejected
 
     with pytest.raises(ValueError, match='Overlapping providers'):
         joint.close(units, imports)
+    with pytest.raises(ValueError, match='cache identifier'):
+        link()
+    add(2, 'movieOverlayId', 'MOVIE', 0x8013d630, 7)
     assert set(link()[0]) == set(units)
+    add(21, 'menuWord', 'MENU', 0x80141a20, 0x80141a20, 'movieWord')
+    with pytest.raises(subprocess.CalledProcessError):
+        link()
+    add(21, 'menuWord', 'MENU', 0x80141a20, 6)
     targets['PARK2', 'park2OverlayId'] = targets['TITLE', 'titleOverlayId']
     with pytest.raises(ValueError, match='overlay identifier'):
         link()
@@ -4024,6 +4034,88 @@ def test_park_and_title_headers_are_exclusive_and_cross_relocations_are_rejected
     # An otherwise resolvable, correctly placed word must fail at GNU ld.
     with pytest.raises(subprocess.CalledProcessError):
         link()
+
+
+def test_menu_file_close_and_all_six_position_label_slots_are_witnessed():
+    labels = bytearray(0x60)
+    close = bytearray(0x2dc)
+    file = bytearray(0x6c)
+    struct.pack_into('<14I', labels, 0x28, 0x3c108014, 0x26106490, 0x0c031efe, 0x00008821,
+                     0x96040000, 0x2405006e, 0x26100002, 0x26310001, 0x24060082, 0x0c021b91,
+                     0x240700c8, 0x2a220006, 0x1440fff7, 0)
+    struct.pack_into('<7I', close, 0x2c0, 0x3c048014, 0x2484645c, 0x2402ffff,
+                     0x3c018014, 0xa4225da8, 0x0c037cec, 0)
+    struct.pack_into('<6I', file, 8, 0x00808021, 0x12000005, 0xafbf0014, 0x8e040000, 0, 0x14800003)
+    struct.pack_into('<4I', file, 0x5c, 0x8e030000, 0x00001021, 0xac640004, 0xae000000)
+    targets = {('MENU', 'MenuClosePositionEditor'): labels, ('MENU', 'MenuClose'): close,
+               ('MAIN', 'EGSFileClose'): file}
+    assert [(a, n) for a, n, _ in joint.menu_file_and_labels(targets)] == [(0x80146490, 12), (0x8014645c, 4)]
+    for buf, off in ((labels, 0x38), (labels, 0x40), (labels, 0x54), (close, 0x2c4), (close, 0x2d4),
+                     (file, 0x14), (file, 0x68)):
+        buf[off] ^= 1
+        with pytest.raises(ValueError, match='storage witness'):
+            list(joint.menu_file_and_labels(targets))
+        buf[off] ^= 1
+
+
+def test_menu_entry_and_subway_zoom_reject_other_states_levels_or_branches(monkeypatch):
+    loop = unit('MainLoop', 0x800145b4)
+    menu = unit('MenuExecute', 0x80145acc)
+    menu.bank = 'MENU'
+    menu.row['size'] = 304
+    cheat = unit('MenuApplyCheatCode', 0x80142500, sf_subway_zoom_object_80149B04=0x80149b04)
+    zoom = unit('__sf_bss_SUBWAY_80149b04', 0x80149b04, False)
+    zoom.row['size'] = 4
+    units = {('MAIN', loop.name): loop, ('MENU', menu.name): menu,
+             ('MENU', cheat.name): cheat, ('SUBWAY', zoom.name): zoom}
+    table, code, branch = bytearray(64), bytearray(0x1e0), bytearray(0x100)
+    struct.pack_into('<I', table, 52, loop.start + 0x1b0)
+    struct.pack_into('<12I', code, 0xf0, 0x3c038011, 0x8c635c78, 0, 0x2c62000a, 0x104000bb,
+                     0x00031080, 0x3c018001, 0x00220821, 0x8c220018, 0, 0x00400008, 0)
+    struct.pack_into('<11I', code, 0x1b0, 0x0c0516b3, 0, 0x3c108011, 0x8e105c78,
+                     0x24020007, 0x12020009, 0, 0x3c018011, 0xac205c78, 0x0c0209c9, 0)
+    struct.pack_into('<9I', branch, 0xd0, 0x3c028013, 0x84420c88, 0, 0x14400031, 0x240400b8,
+                     0x3c038015, 0x8c639b04, 0x2402ffff, 0x10620023)
+    targets = {('MAIN', loop.name): code, ('MAIN', loop.name, 'table'): table, ('MENU', cheat.name): branch}
+    rel = bytearray(struct.pack('<4I', 0xe4, 5, 0xe8, 6))
+    monkeypatch.setattr(joint, 'read_elf', lambda path: dict(sections=[dict(name='.rel.text', data=rel)],
+                                                           symbols=[dict(name='sf_subway_zoom_object_80149B04')]))
+    monkeypatch.setattr(joint, 'overlay_call_bytes', lambda *args: args)
+    assert joint.menu_transition(units, targets) == (loop, 0x1b0, 'MenuExecute', 0, menu)
+    for buf, offset in ((table, 52), (code, 0xfc), (code, 0x1b0), (code, 0x1c4), (branch, 0xdc),
+                        (branch, 0xe8), (rel, 0), (rel, 12)):
+        buf[offset] ^= 1
+        with pytest.raises(ValueError):
+            joint.menu_transition(units, targets)
+        buf[offset] ^= 1
+    struct.pack_into('<I', branch, 0, 0x10000038)
+    with pytest.raises(ValueError, match='Bypassed menu zoom'):
+        joint.menu_transition(units, targets)
+
+
+def test_menu_bank_only_resolves_its_level_zero_zoom_and_own_cache_data():
+    caller = unit('MenuApplyCheatCode', 0x80140000, sf_subway_zoom_object_80149B04=0x80149b04, local=0x80141a20)
+    caller.bank = 'MENU'
+    zoom = unit('zoom', 0x80149b04, False)
+    zoom.bank = 'SUBWAY'
+    menu = unit('menu', 0x80141a20, False)
+    movie = unit('movie', 0x80141a20, False)
+    menu.bank, movie.bank = 'MENU', 'MOVIE'
+    units = {0: caller, 1: zoom, 2: menu, 3: movie}
+    imports = {0: {('sf_subway_zoom_object_80149B04', 6, 0), ('local', 5, 0)}, 1: set(), 2: set(), 3: set()}
+    banks = (*joint.STATE_HEADERS, 'MENU')
+    keys, aliases, missing = joint.close(units, imports, banks=banks)
+    assert keys == [0, 1, 2, 3] and not missing
+    assert aliases['local'] == (2, 0x80141a20)
+    assert aliases['sf_subway_zoom_object_80149B04'] == (1, 0x80149b04)
+    caller.row['name'] = 'OtherCaller'
+    assert 0 in joint.close(units, imports, banks=banks)[2]
+    caller.row['name'] = 'MenuApplyCheatCode'
+    del units[2]
+    assert 0 in joint.close(units, imports, banks=banks)[2]
+    movie.bank = 'INIT'
+    with pytest.raises(ValueError, match='cache slot'):
+        joint.close(units, imports, banks=banks)
 
 
 def test_complete_class_table_checks_each_dispatch_bank_and_all_four_null_words(monkeypatch):
