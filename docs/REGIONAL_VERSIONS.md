@@ -1607,19 +1607,21 @@ blocker rankings remain under `local/build/regional/SCES_019.13_MAIN/joint/`.
 
 To include independently verified PsyQ 4.3 sections, use
 `python3 regional/joint/italian_main.py --sdk-dir "$SF_PSYQ_LIB"`.
-The optional run writes to a separate `joint-sdk/` directory. It
-requires a single complete unrelocated text section per module.
-Each section must export the registered symbol at its first byte,
-match its full US fingerprint and occur exactly once in each
-original. The Italian caller's relocation and both original call
-destinations must agree. Only the privately supplied library
-provides those object bytes.
+The optional run writes to a separate `joint-sdk/` directory. Each
+module must supply a complete unrelocated text section at its original
+location in both releases. The linker checks all exported functions
+in shared sections for contiguous extents, registered offsets and
+matching fingerprints. It independently checks the full provisional
+inventory interval when this includes adjacent exports. Only an export
+with a named caller relocation and matching destinations in both
+originals enters the link. The caller and the entire section must
+identify the same entry point.
 
-At Round66 this path retains the default set and links **303 functions
-and 56,564 code bytes**. That comprises 270 C functions (53,376 bytes),
-10 original assembly functions (932 bytes) and 23 SDK providers
-(2,256 bytes). The SDK inputs remain outside the repository. Neither
-run changes the regional ledger or awards additional C credit.
+At Round66 this path retains the default set and links **311 functions
+and 57,932 code bytes**. That comprises 273 C functions (54,048 bytes),
+10 original assembly functions (932 bytes) and 28 SDK providers
+(2,952 bytes). The SDK inputs remain outside the repository. These
+runs leave the regional ledger and C credit unchanged.
 
 Add `--with-data` to either command to compile 108 initialized labels
 with the Italian build switch. The first seven labels cover the HMD
@@ -1661,7 +1663,9 @@ Two calls from `EGSDisplayHAnimate` identify the rotation provider.
 All six indexed loads in `EGSRotMatYXZ` must use the same table and all
 three jumps must reach the same local labels in both releases.
 The published assembly uses symbolic relocations for these loads
-in the joint build.
+in the joint build. The separate SDK routine `RotMatrixYXZ` uses
+different registers. Its six table loads, three jumps, two original
+callers and complete FGO_02 relocation inventory are checked independently.
 
 The combined build also uses the complete LIBGTE `SquareRoot0` and
 `SquareRoot12` text sections. Their original relocation pairs refer
@@ -1685,10 +1689,10 @@ the named C array `ratan_tbl` for the 1,025 signed halfwords. All
 Only the 2,050 bytes of array elements enter the joint ELF. The
 report records 14 excluded alignment bytes.
 
-The `joint-sdk-data/` build links **473 functions, 85,320 code bytes
-and 20,842 initialized bytes**. It contains 435 C functions (80,484
-bytes), twelve assembly functions (1,892 bytes), 26 SDK routines
-(2,944 bytes) and 119 data labels. These measurements belong to the
+The `joint-sdk-data/` build links **515 functions, 95,008 code bytes
+and 20,842 initialized bytes**. It contains 471 C functions (88,820
+bytes), twelve assembly functions (1,892 bytes), 32 SDK routines
+(4,296 bytes) and 119 data labels. These measurements belong to the
 partial ELF only. Regional data credit remains zero.
 
 ### Startup-cleared storage
@@ -1715,12 +1719,12 @@ These occupy memory only and receive zero initialized-data credit.
 | Additional options with `--with-storage` | Linked functions | Code bytes | Initialized bytes |
 | --- | ---: | ---: | ---: |
 | None | 372 | 54,416 | 0 |
-| `--sdk-dir` | 434 | 68,580 | 0 |
+| `--sdk-dir` | 442 | 69,948 | 0 |
 | `--with-data` | 523 | 78,784 | 1,588 |
-| `--sdk-dir` and `--with-data` | 692 | 128,608 | 20,842 |
+| `--sdk-dir` and `--with-data` | 734 | 138,296 | 20,842 |
 
-The largest build includes 654 C functions, 12 assembly functions,
-26 SDK routines and 119 initialized data labels. The storage option
+The largest build includes 690 C functions, 12 assembly functions,
+32 SDK routines and 119 initialized data labels. The storage option
 leaves the regional matching ledger unchanged.
 
 ## Scope and reporting

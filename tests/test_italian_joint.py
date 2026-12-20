@@ -8,6 +8,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'regional/joint'))
 import italian_main as joint
+import italian_rotation as rotation
 
 
 def test_assembly_callers_and_targets_are_existing_regional_bindings():
@@ -184,12 +185,12 @@ def test_direct_word_rejects_unproven_views(fault):
 @pytest.mark.parametrize('fault', ['high', 'index', 'load', 'address'])
 def test_rotation_operands_must_reconstruct_one_table(fault):
     raw = bytearray(656)
-    for off in joint.ROTATION_LOADS:
+    for off in rotation.ROTATION_LOADS:
         struct.pack_into('<III', raw, off - 8, 0x3c018011, 0x00380821, 0x8c39fff0)
-    assert joint.rotation_table(raw) == 0x8010fff0
+    assert rotation.rotation_table(raw) == 0x8010fff0
     raw[{'high': 34, 'index': 36, 'load': 42, 'address': 40}[fault]] ^= 1
     with pytest.raises(ValueError):
-        joint.rotation_table(raw)
+        rotation.rotation_table(raw)
 
 
 @pytest.mark.parametrize('fault', ['wrong_label', 'nonlocal', 'other_instruction', 'truncated'])
@@ -199,7 +200,7 @@ def test_rotation_code_allows_only_local_jumps_and_table_load_displacements(faul
         for pos in (60, 164, 300):
             struct.pack_into('<I', body, pos, 0x08000000 | ((address + pos + 16) & 0xfffffff) >> 2)
     right[40] = 8
-    joint.check_rotation_code(left, right, 0x80030000, 0x80040000)
+    rotation.check_rotation_code(left, right, 0x80030000, 0x80040000)
     if fault == 'wrong_label':
         right[60] ^= 1
     elif fault == 'nonlocal':
@@ -210,7 +211,7 @@ def test_rotation_code_allows_only_local_jumps_and_table_load_displacements(faul
     else:
         right.pop()
     with pytest.raises(ValueError):
-        joint.check_rotation_code(left, right, 0x80030000, 0x80040000)
+        rotation.check_rotation_code(left, right, 0x80030000, 0x80040000)
 
 
 def test_math_tables_have_separate_forward_and_inverse_views():
@@ -467,3 +468,53 @@ def test_particle_loop_requires_same_indexing_and_cleared_extents(fault):
         bounds = (0x80110000, 0x801140fc)
     with pytest.raises(ValueError):
         records()
+
+
+def test_sdk_rotation_uses_its_own_register_pair():
+    raw = bytearray(656)
+    for off in rotation.ROTATION_LOADS:
+        struct.pack_into('<III', raw, off - 8, 0x3c198011, 0x0338c821, 0x8f3950fc)
+    assert rotation.rotation_table(raw, sdk=True) == 0x801150fc
+    with pytest.raises(ValueError):
+        rotation.rotation_table(raw)
+    raw[184] ^= 1
+    with pytest.raises(ValueError):
+        rotation.rotation_table(raw, sdk=True)
+
+
+@pytest.mark.parametrize('fault', ['hole', 'missing', 'patch', 'export', 'neighbor', 'other_image', 'ambiguous'])
+def test_shared_sdk_sections_prove_the_whole_module_before_export_selection(fault):
+    from types import SimpleNamespace
+    blob = bytes(range(20))
+    retail = bytearray(0x800) + blob
+    struct.pack_into('<I', retail, 24, 0x80010000)
+    image = retail.copy()
+    struct.pack_into('<I', image, 24, 0x80020000)
+    section = SimpleNamespace(id=3, name='.text', data=blob, patches=[])
+    module = SimpleNamespace(sections={3: section}, xrefs={}, xdefs={1: ('first', 3, 0), 2: ('second', 3, 8)})
+    rows = [dict(name=n, symbol=n, address=hex(0x80010000 + off), size=size, library='TEST', module='PART',
+                 target_sha256=joint.sha(blob[off:off + size])) for n, off, size in [('first', 0, 8), ('second', 8, 12)]]
+
+    def second():
+        return joint.section_payload(module, rows[1], 0x80020008, rows, retail, image)
+
+    assert second() == blob[8:]
+    joint.confirm_interval(rows[0], 0x80020000, 20, rows, retail, image)
+    with pytest.raises(ValueError):
+        joint.confirm_interval(rows[0], 0x80020000, 16, rows, retail, image)
+    if fault == 'hole':
+        rows[0]['size'] = 4
+    elif fault == 'missing':
+        module.xdefs.pop(1)
+    elif fault == 'patch':
+        section.patches.append((4, 74, ()))
+    elif fault == 'export':
+        module.xdefs[1] = ('first', 3, 4)
+    elif fault == 'neighbor':
+        rows[0]['target_sha256'] = joint.sha(bytes(8))
+    elif fault == 'other_image':
+        image[0x800] ^= 1
+    else:
+        image.extend(blob)
+    with pytest.raises(ValueError):
+        second()
