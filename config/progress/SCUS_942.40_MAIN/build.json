@@ -1,6 +1,6 @@
 {
   "version": "SCUS_942.40_MAIN",
-  "source_digest": "b03f8de82d432ddbbe7b68e0616e65b601ea34cd2b7b765e35ee07eb41dd4b8c",
+  "source_digest": "812e8b5badb16a6fab3ffc41c03042d1312e12cc2ea2268ef852591e88e34fed",
   "functions": [
     {
       "name": "EGSDisplayHASetCurrentFrame",
@@ -26224,12 +26224,12 @@
   "overlay_matching": {
     "schema_version": 1,
     "version": "SCUS_942.40_MAIN",
-    "source_digest": "b03f8de82d432ddbbe7b68e0616e65b601ea34cd2b7b765e35ee07eb41dd4b8c",
+    "source_digest": "812e8b5badb16a6fab3ffc41c03042d1312e12cc2ea2268ef852591e88e34fed",
     "build_directory": "local/build/ps1",
     "provenance": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "d5213096d45860314b4d247d8542c20680ba7e6c48fad0fd733b21322f4d0b99",
+      "inventory_sha256": "23d55191414e77bb126aa0fa4ae17669850b4ff97dd930cf6b950c7c13961d0a",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -30972,7 +30972,7 @@
           "file_sha256": "70df9e719d4849b51150fad6f48939e8eee141a2cd955516abc7b4d3c24bd77f",
           "load_address": "0x80146630",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "functions": [
             {
               "name": "Park2SpawnObjectBlast",
@@ -31455,9 +31455,9 @@
               "size": 1580,
               "target_sha256": "ef57cd2fd005204b0f6932bc4a5d192e1f910ed517b47ecd30cca8b72e162368",
               "native_source": "src/overlays/park2.c",
-              "native_body_sha256": "dc9b8b29ce3faddbd17368aab38636a64c4fc897925a2366c0a32a57b54c1bfe",
+              "native_body_sha256": "d6b4702dfdfd5426632cb276e74e7fa33e41d6331edf9fcb645311fcf4c1e8ae",
               "guest_source": "src/xport/overlays/park2/counterparts.c",
-              "guest_body_sha256": "e3bf74ca8024cb258429c67e7784a206c08c153f7434d755d87d7df54efcb5a2",
+              "guest_body_sha256": "6694e4aebed72eb71fa05c8ab777a7a403b028419de35a2f6a73b9a8b8552ded",
               "compiler": "gcc-2.7.2-psx",
               "compiler_extra_flags": [],
               "assembler_flags": [],
@@ -58395,9 +58395,9 @@
               "size": 976,
               "target_sha256": "7e03c8802e697484f77e1175ce3b80e1d9c966da11ee8e357ebf8a3bfd55a83c",
               "native_source": "src/overlays/menu.c",
-              "native_body_sha256": "43c18278784f048fcdbb18341cc53866f90ef314d14b318b9c05e88e0e75fee1",
+              "native_body_sha256": "edf71072507264eb443e767928dff4c72e2d68f768564150e7c6e49ce70a9e73",
               "guest_source": "src/xport/overlays/menu/counterparts.c",
-              "guest_body_sha256": "183a0dd56cf480e4b9d95e35bea2a74c9819a56f1538def25a3db8518d77ad7d",
+              "guest_body_sha256": "fee523773c365825d31e8ec5d4ba589b52a422392d8ff68004c724df55e61cdb",
               "compiler": "gcc-2.7.2-psx",
               "compiler_extra_flags": [],
               "assembler_flags": [],
@@ -58506,9 +58506,6 @@
                   "name": "sf_marrow_TextSetStringIntensity",
                   "address": "0x80086e44"
                 }
-              ],
-              "forced_match": [
-                "register_hint"
               ]
             },
             {
@@ -66330,7 +66327,7 @@
           "source": "src/overlays/park2.c",
           "body_sha256": "2b9818d78dbaba0c8eb62e23401ca55445a0e80bd38824507f5a34de68431f13",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -66362,7 +66359,7 @@
           "source": "src/xport/overlays/park2/counterparts.c",
           "body_sha256": "4166ed937544ad7c2f1a4269911a208d03b34354fc55b120ab096cc9526d6641",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -66402,7 +66399,7 @@
           "source": "src/overlays/park2.c",
           "body_sha256": "bf09da5f28e6200d90562e8395cb936bfd76db6d2d39c5c52796fe193ddc64a1",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -66434,7 +66431,7 @@
           "source": "src/xport/overlays/park2/counterparts.c",
           "body_sha256": "feafbe3bae88aba68e433382f607f622c1539ae68e26d309fa03dc9c10b279f4",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -66474,7 +66471,7 @@
           "source": "src/overlays/park2.c",
           "body_sha256": "06750de949d5bc7e97ebd10dcf5fffcf2b5a2756e2c53d3683cb1e2dc7f619f1",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -66506,7 +66503,7 @@
           "source": "src/xport/overlays/park2/counterparts.c",
           "body_sha256": "43340064de2fc5858bfd9f98bc139b077738512e128bcedde1488a5dce65d50b",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -66546,7 +66543,7 @@
           "source": "src/overlays/park2.c",
           "body_sha256": "9ae2e93e28cbf1f4882ab438a1b84c9d494c897a52901bca7211e4046d264c44",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -66578,7 +66575,7 @@
           "source": "src/xport/overlays/park2/leaves.c",
           "body_sha256": "db9bbbb675c197580134a27db1f0e67161308810351da8b65da2c6bbaf19c5f0",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -66618,7 +66615,7 @@
           "source": "src/overlays/park2.c",
           "body_sha256": "dcef83fd45a8ea9d35f688b072c73f6b075f1106d21def1501647a6fed2e9871",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -66650,7 +66647,7 @@
           "source": "src/xport/overlays/park2/leaves.c",
           "body_sha256": "5c9fcc930dae509a4bd750d07cb1cb578b27e65743ffd434754d951c2a0c91da",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -66690,7 +66687,7 @@
           "source": "src/overlays/park2.c",
           "body_sha256": "cb348991a3e7a0ab8228b814b80c6ee032643018efebfbdb691e8cd455039741",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -66722,7 +66719,7 @@
           "source": "src/xport/overlays/park2/leaves.c",
           "body_sha256": "ead5e419c402a078fb7516946d172b6a66c85950c6da92e31de921fc8bb8245e",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -66762,7 +66759,7 @@
           "source": "src/overlays/park2.c",
           "body_sha256": "c19235dc22fe3f6da5f97bd81143dcef6294e1f91a7d336a9d179fb050711c4d",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -66794,7 +66791,7 @@
           "source": "src/xport/overlays/park2/counterparts.c",
           "body_sha256": "d0ca4d1dead7f66dcc4345c1c9b5f275c9150f230360a74593c384719fcdd602",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -66834,7 +66831,7 @@
           "source": "src/overlays/park2.c",
           "body_sha256": "48d33313115ab9e0afada727e6938881e36f11793d857d2594f25071863583b2",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -66866,7 +66863,7 @@
           "source": "src/xport/overlays/park2/leaves.c",
           "body_sha256": "e786dbd643b87dfc775f048db405a57b309fee3d5180d37b5e41ed845e8e5fb2",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -66906,7 +66903,7 @@
           "source": "src/overlays/park2.c",
           "body_sha256": "838bc90d2e2ac16914770adec2ba971dba1bbbcfb0833282c491435f00d1a1be",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -66938,7 +66935,7 @@
           "source": "src/xport/overlays/park2/leaves.c",
           "body_sha256": "5be56efd950714115c9e67fc694d73b3cce6daa4e9172ca188ae2aa7fee9ff0d",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -66978,7 +66975,7 @@
           "source": "src/overlays/park2.c",
           "body_sha256": "2210ff80587efe6d818e50302765d172d3d47c240d3a2cc4ab403c1f8aa88769",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -67010,7 +67007,7 @@
           "source": "src/xport/overlays/park2/leaves.c",
           "body_sha256": "63a0ebae62a2d35af3dc2bcc68300599e3435deb4818ce27c0680bdb17749458",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -67048,9 +67045,9 @@
         "native": {
           "symbol": "BOSSObjDispatch",
           "source": "src/overlays/park2.c",
-          "body_sha256": "dc9b8b29ce3faddbd17368aab38636a64c4fc897925a2366c0a32a57b54c1bfe",
+          "body_sha256": "d6b4702dfdfd5426632cb276e74e7fa33e41d6331edf9fcb645311fcf4c1e8ae",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -67070,7 +67067,7 @@
           "compiled_size": 1580,
           "compiled_sha256": "ef57cd2fd005204b0f6932bc4a5d192e1f910ed517b47ecd30cca8b72e162368",
           "exact": true,
-          "preprocessed_sha256": "5e0ecca91026388ad84cb6aa6320ea2a17c80ae98196878483447e144d0a988f",
+          "preprocessed_sha256": "1ae2e9a977e7e7189bb9beb4a047e5bb2fc1bd17e4fcc1190c77aac891807e36",
           "linker_sha256": "026ec1715a2a977452b753092f3c607340dedadd8da74617414a06bfb2c3a601",
           "linked_artifact": "local/build/ps1/overlay-matching/PARK2/BOSSObjDispatch/native/function.elf",
           "linked_artifact_sha256": "9759f5ac354b9f592187a60f2fc9e0567a4f2bf99ca589274f23cdfc71238f64",
@@ -67089,9 +67086,9 @@
         "guest": {
           "symbol": "sf_BOSSObjDispatch",
           "source": "src/xport/overlays/park2/counterparts.c",
-          "body_sha256": "e3bf74ca8024cb258429c67e7784a206c08c153f7434d755d87d7df54efcb5a2",
+          "body_sha256": "6694e4aebed72eb71fa05c8ab777a7a403b028419de35a2f6a73b9a8b8552ded",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -67111,7 +67108,7 @@
           "compiled_size": 1580,
           "compiled_sha256": "ef57cd2fd005204b0f6932bc4a5d192e1f910ed517b47ecd30cca8b72e162368",
           "exact": true,
-          "preprocessed_sha256": "38296a3c2aa69adf52828e59bee8d56c1294943b32c46c074d1b3b691608cf2d",
+          "preprocessed_sha256": "7be9dd976e2db23c182c20f06bd906bd0bc9570aadcbc8026052faf91099f390",
           "linker_sha256": "026ec1715a2a977452b753092f3c607340dedadd8da74617414a06bfb2c3a601",
           "linked_artifact": "local/build/ps1/overlay-matching/PARK2/BOSSObjDispatch/guest/function.elf",
           "linked_artifact_sha256": "962d011004bf30c59360d9a0e1a5cce4a08ce341eb63a03371bfe0bc70eb0861",
@@ -67140,7 +67137,7 @@
           "source": "src/overlays/park2.c",
           "body_sha256": "b091203b7ced3bb1bbb9506d4437701dfb9a9f565422ee707ed4824178145c41",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -67172,7 +67169,7 @@
           "source": "src/xport/overlays/park2/counterparts.c",
           "body_sha256": "a0d2962800114c1a229f5f0604d3e9a6a61d5667e0d96b5caca36627767b41db",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -67212,7 +67209,7 @@
           "source": "src/overlays/park2.c",
           "body_sha256": "5d9fbadff8a88680134b63a56c5fb7b59fc724394f941601d8fff3d3c7b3104b",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -67244,7 +67241,7 @@
           "source": "src/xport/overlays/park2/counterparts.c",
           "body_sha256": "7a03e13a7c6223b7f22fab3ec09b2f8cbaefd88d2a2ed151fd1a228c6e7b6af3",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -67284,7 +67281,7 @@
           "source": "src/overlays/park2.c",
           "body_sha256": "93b982339958f39448d8c7a5cc046a00cc0adb6321a21e88f18489649860ad82",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -67316,7 +67313,7 @@
           "source": "src/xport/overlays/park2/counterparts.c",
           "body_sha256": "dd66168428421d99d169a85b484343848d746528569a44b700d4cc757bb004ca",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -67356,7 +67353,7 @@
           "source": "src/overlays/park2.c",
           "body_sha256": "e67e1845acb443684b8370e00dd226f4a050248543554be7d3802a4f537bd9fc",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -67390,7 +67387,7 @@
           "source": "src/xport/overlays/park2/counterparts.c",
           "body_sha256": "ae22b77a369d08800307f4f0294de017e24a97ed844c91bc5e899c2a060bdf6b",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "profile": {
             "compiler": "gcc-2.7.2-psx",
             "compiler_flags": [
@@ -96618,7 +96615,7 @@
         "native": {
           "symbol": "MenuMapUpdatePlayerArrow",
           "source": "src/overlays/menu.c",
-          "body_sha256": "43c18278784f048fcdbb18341cc53866f90ef314d14b318b9c05e88e0e75fee1",
+          "body_sha256": "edf71072507264eb443e767928dff4c72e2d68f768564150e7c6e49ce70a9e73",
           "header": "include/sf/overlay_menu.h",
           "header_sha256": "fe89bdf006e58c8fb14c84bf2f9dc9998bb3bc3be83273eb0dfbd17ba5bfcb60",
           "profile": {
@@ -96640,7 +96637,7 @@
           "compiled_size": 976,
           "compiled_sha256": "7e03c8802e697484f77e1175ce3b80e1d9c966da11ee8e357ebf8a3bfd55a83c",
           "exact": true,
-          "preprocessed_sha256": "0e728d8b460cea739e53644c77a05380176ed06927795454f6e64fd61d02ed86",
+          "preprocessed_sha256": "add532315f0a17d2d1aecae7f502d0eb7cfa17acca6cbc8922901695be616ab4",
           "linker_sha256": "ac47fcb9334d893e8b10781484312c7207ff0d5e15a9ad5602ae3f3519eeca79",
           "linked_artifact": "local/build/ps1/overlay-matching/MENU/MenuMapUpdatePlayerArrow/native/function.elf",
           "linked_artifact_sha256": "dd748baf45a173d2be5b6a098af8f20691e76faff4693690abcf04ddf663e8c6",
@@ -96650,7 +96647,7 @@
         "guest": {
           "symbol": "sf_MenuMapUpdatePlayerArrow",
           "source": "src/xport/overlays/menu/counterparts.c",
-          "body_sha256": "183a0dd56cf480e4b9d95e35bea2a74c9819a56f1538def25a3db8518d77ad7d",
+          "body_sha256": "fee523773c365825d31e8ec5d4ba589b52a422392d8ff68004c724df55e61cdb",
           "header": "include/sf/overlay_menu.h",
           "header_sha256": "fe89bdf006e58c8fb14c84bf2f9dc9998bb3bc3be83273eb0dfbd17ba5bfcb60",
           "profile": {
@@ -96672,7 +96669,7 @@
           "compiled_size": 976,
           "compiled_sha256": "7e03c8802e697484f77e1175ce3b80e1d9c966da11ee8e357ebf8a3bfd55a83c",
           "exact": true,
-          "preprocessed_sha256": "881e8c7198f3cc29c8e5d6ffb9308b5cdfb7a71d77c97af6f50241f8fda3cd48",
+          "preprocessed_sha256": "2aad0983b6488573f9e92bd028fabe3edb01f5156c91d0459c9039081725c461",
           "linker_sha256": "ac47fcb9334d893e8b10781484312c7207ff0d5e15a9ad5602ae3f3519eeca79",
           "linked_artifact": "local/build/ps1/overlay-matching/MENU/MenuMapUpdatePlayerArrow/guest/function.elf",
           "linked_artifact_sha256": "4ba00cd3782dd36bbce36ae3d4268bad507c54f12bca7674d6db3d399e59e5d3",

@@ -1,6 +1,6 @@
 {
   "report_sha256": "083700838f6631d55fde8e29405ac5bc11644e32d9248cf9fda748dc75fd8e4d",
-  "source_digest": "b03f8de82d432ddbbe7b68e0616e65b601ea34cd2b7b765e35ee07eb41dd4b8c",
+  "source_digest": "812e8b5badb16a6fab3ffc41c03042d1312e12cc2ea2268ef852591e88e34fed",
   "origin": "objdiff report supplied from a local matching build",
   "overlay_scopes": {
     "inventory": "config/overlay_scopes.json",
@@ -138,7 +138,7 @@
     "manifest": {
       "schema_version": 1,
       "inventory": "config/overlay_matching.json",
-      "inventory_sha256": "d5213096d45860314b4d247d8542c20680ba7e6c48fad0fd733b21322f4d0b99",
+      "inventory_sha256": "23d55191414e77bb126aa0fa4ae17669850b4ff97dd930cf6b950c7c13961d0a",
       "main_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
       "global_pointer": "0x80115C68",
       "compiler_flags": [
@@ -4881,7 +4881,7 @@
           "file_sha256": "70df9e719d4849b51150fad6f48939e8eee141a2cd955516abc7b4d3c24bd77f",
           "load_address": "0x80146630",
           "header": "include/sf/overlay_park2.h",
-          "header_sha256": "9b7a8c4bf93c91a995f077d1c96f1f43fbf0d025d764c0e3c2697b5858c4debf",
+          "header_sha256": "de31bfa8e2ebf8b729744e01aae25fca6f3edd7f4eb4d9d1e1c36a6969bf6aac",
           "functions": [
             {
               "name": "Park2SpawnObjectBlast",
@@ -5364,9 +5364,9 @@
               "size": 1580,
               "target_sha256": "ef57cd2fd005204b0f6932bc4a5d192e1f910ed517b47ecd30cca8b72e162368",
               "native_source": "src/overlays/park2.c",
-              "native_body_sha256": "dc9b8b29ce3faddbd17368aab38636a64c4fc897925a2366c0a32a57b54c1bfe",
+              "native_body_sha256": "d6b4702dfdfd5426632cb276e74e7fa33e41d6331edf9fcb645311fcf4c1e8ae",
               "guest_source": "src/xport/overlays/park2/counterparts.c",
-              "guest_body_sha256": "e3bf74ca8024cb258429c67e7784a206c08c153f7434d755d87d7df54efcb5a2",
+              "guest_body_sha256": "6694e4aebed72eb71fa05c8ab777a7a403b028419de35a2f6a73b9a8b8552ded",
               "compiler": "gcc-2.7.2-psx",
               "compiler_extra_flags": [],
               "assembler_flags": [],
@@ -32304,9 +32304,9 @@
               "size": 976,
               "target_sha256": "7e03c8802e697484f77e1175ce3b80e1d9c966da11ee8e357ebf8a3bfd55a83c",
               "native_source": "src/overlays/menu.c",
-              "native_body_sha256": "43c18278784f048fcdbb18341cc53866f90ef314d14b318b9c05e88e0e75fee1",
+              "native_body_sha256": "edf71072507264eb443e767928dff4c72e2d68f768564150e7c6e49ce70a9e73",
               "guest_source": "src/xport/overlays/menu/counterparts.c",
-              "guest_body_sha256": "183a0dd56cf480e4b9d95e35bea2a74c9819a56f1538def25a3db8518d77ad7d",
+              "guest_body_sha256": "fee523773c365825d31e8ec5d4ba589b52a422392d8ff68004c724df55e61cdb",
               "compiler": "gcc-2.7.2-psx",
               "compiler_extra_flags": [],
               "assembler_flags": [],
@@ -32415,9 +32415,6 @@
                   "name": "sf_marrow_TextSetStringIntensity",
                   "address": "0x80086e44"
                 }
-              ],
-              "forced_match": [
-                "register_hint"
               ]
             },
             {
@@ -35438,6 +35435,6 @@
         }
       ]
     },
-    "compiler_ledger_sha256": "2abb7971c1bec6593d3413fc8dda93d242340d630e1056d42a67684eeba2ae32"
+    "compiler_ledger_sha256": "57a9f10d3eab278e51a434e2502fabc41b7808f5d6f468d0462a6086da75647c"
   }
 }
