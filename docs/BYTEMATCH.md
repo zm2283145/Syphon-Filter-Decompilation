@@ -925,12 +925,11 @@ ELF per module and compares the linked bytes with authenticated retail. These
 are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
-The US joint link with `--prioritize` matched all 19 module ELFs and
-71 separate probes against the US 1.0 inputs. An independent
-comparison of the initialized sections in all 90 images also matched
-US 1.1 at `17e2aa1c`. The subsequent menu changes were checked directly
-in `MENU.elf` and `PARK2-state.elf` on both revisions. The table counts
-each provider once and excludes the probes.
+The joint link reproduced the initialized bytes of all 19 module ELFs
+and 71 context-specific probes. The independent audit compared 121,556
+initialized sections across the 90 images to both US revisions. The
+ordinary images contain 808,540 distinct credited bytes. This table
+counts each ordinary provider once and excludes all probes.
 
 Compared with `495c73d3`, the link gained 52 MAIN code inputs and
 53 overlay code inputs, adding 58,060 code bytes. Verified data
@@ -946,14 +945,37 @@ its name, address, size and kind.
 These counts need the private PsyQ libraries, so CI does not reproduce
 them and no CI artifact carries them.
 
-The 1,805 tracked US MAIN functions in `config/ps1_matching.json` span
-691,992 bytes. Of these, 1,497 functions (479,556 bytes) link in
-`MAIN.elf`. Another 306 functions (210,964 bytes) link in full only
-in a specific bank or message context. 2 functions (1,472 bytes)
-still lack a full linked body. This check requires the function name,
-start address, full section size and SHA-256 to agree with the tracked
-row. A partial entry or call site cannot satisfy it. Repeated copies
-across images count once.
+Every tracked game function has a complete linked body somewhere in
+the set. The following counts exclude SDK exports. Contextual functions
+require a particular combination of banks or a verified message path.
+These counts do not establish a single complete executable or prove
+that the game selected the correct bank at runtime.
+
+| Inventory | Ordinary functions | Context only | Total functions | Code bytes |
+|---|---:|---:|---:|---:|
+| US MAIN | 1,497 | 308 | 1,805 | 691,992 |
+| US 1.0 overlays | 241 | 281 | 522 | 191,372 |
+| US 1.1 overlay subset | 213 | 228 | 441 | 100,640 |
+
+The 441 rows in the supplemental US 1.1 inventory are a subset of
+the 522 US 1.0 rows. All 522 bodies matched both sets of disc files.
+MAIN's ordinary bodies span 479,556 bytes. Its contextual bodies span
+212,436 bytes. The US 1.0 overlays have 61,628 ordinary and 129,744
+contextual bytes.
+
+After preparing the retail inputs and SDK libraries, run the joint
+link and independent audit from the repository root.
+
+```sh
+python3 tools/native_link.py --prioritize
+python3 tools/audit_native_link.py
+```
+
+The audit writes `local/build/ps1/joint/coverage.json` with the
+images that contain each complete function. It checks the selected
+bank, exported symbol, section start, full size and SHA-256 against
+the tracked row. A partial entry or call site cannot satisfy it.
+Repeated copies across images count once.
 
 MAIN data includes local switch tables. The counts exclude
 unowned storage, address-only imports, unresolved reference chains,
@@ -1157,7 +1179,7 @@ minus-four displacement requires no word before the slot array.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit. The MAIN data count excludes 139,985
+give no initialized data credit. The MAIN data count excludes 139,989
 bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the
@@ -1342,7 +1364,7 @@ The link retains the entry and queue ranges with their original
 relocations. It omits immediate
 priority-five handling, including the three special recipients
 (`0xFFFF`, `0xFFFE` and `0xFFFD`) and the object dispatch path through
-the unresolved table at `0x801028A4`.
+the table at `0x801028A4`, checked separately in `PARK2-state.elf`.
 
 A separate `LEVEL-post.elf` checks the priority-five calls from
 `MainLoop` and `SysExecute` (message 4) and `ENTEROverlay` (message 1).
@@ -1355,9 +1377,9 @@ The probe links the dispatcher at `+0x000..+0x193` and its return at
 `+0x344..+0x377`. The jump at `+0x18C` retains its original
 `R_MIPS_26` destination using the start of the return range. The level
 table pointer at `0x80130C8C` selects 12-byte rows with callbacks at
-offsets 8 and 4. The runtime callback targets remain unresolved. The
-report lists the three sites in `uncredited_level_posts` and gives no
-whole-function credit for these ranges.
+offsets 8 and 4. This probe stops before the runtime callback targets.
+The report lists the three sites in `uncredited_level_posts` and gives
+no whole-function credit for these ranges.
 
 `OBJECT-post.elf` links 240 contiguous bytes at `ENTEROverlay+0x63C`.
 Eleven calls lead through runtime creation, model lookup, lights,
@@ -1414,8 +1436,8 @@ The cursor and radar branches converge on `WeaponUpdate`, which
 reaches `PickupObjectTake`. The image also links `NPCDeactivate`
 and `NPCDropPickupStuff` through the key and weapon drop routines.
 `INIT.uncredited_object_post.frame_steps` identifies both sections.
-The full `SysExecute` links in the separate PARK2 check below.
-`InterfaceUpdate` remains partial.
+The separate PARK2 check below links both `SysExecute` and
+`InterfaceUpdate` in full.
 
 `DOOR-post.elf` links twelve door slots and five elevator slots. Their
 handlers call the INIT constructors and the two movement updates.
@@ -1692,8 +1714,8 @@ handler calls `TerrainUpdateActivation` and can repeat the request at
 priority zero. The three posts inside the activation routine use
 priorities two, one and four in address order. The linker checks all
 ten routines listed in `MAIN.uncredited_state.activation`, including
-sector activation, deactivation and cache streaming. The rest of
-player setup and the full message dispatcher remain open.
+sector activation, deactivation and cache streaming. The switched
+image also covers the complete player setup and message dispatcher.
 
 The movie request starts with the literal five-byte path prefix
 `\CUT\`. The linker verifies the format string, the `sprintf` loop
@@ -1709,7 +1731,8 @@ The 28-byte `MainLoop` excerpt at `0x800146D4` reads the same flag
 that `MovieClose` clears. It calls `SysStopMovie` when the flag is
 zero. The nonzero branch targets the separate priority-five post
 in `LEVEL-post.elf`. The `MAIN.uncredited_movie` report records
-the excerpt and contextual routines. The full loop remains open.
+the excerpt and contextual routines. The complete loop is verified
+separately in `PARK2-state.elf`.
 
 The scope setup loop builds 26 four-point polygons at `0x8011C498`.
 Zoom bars use eight of them beginning at index eight. The following
