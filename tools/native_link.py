@@ -3790,6 +3790,61 @@ def init_dependencies(units, own, imports, closed, edges):
     return sorted(needed)
 
 
+def movie_card_storage(obj, text, section, base, address, raw, load, bounds, module):
+    """Corroborate a pinned card module's BSS with retail HI/LO pairs and the MOVIE zero tail."""
+    from native_sdk import storage_references
+
+    size = section.bss
+    if (section.name != '.bss' or not size or section.data or section.patches or not bounds
+            or not load <= bounds[0] <= address < address + size <= bounds[1] <= load + len(raw)
+            or any(raw[address - load:address - load + size])):
+        raise ValueError('Invalid MOVIE card BSS: ' + module)
+    code = raw[base - load:base - load + len(text.data)]
+    uses = [(actual, hi, lo, delta) for sym, actual, hi, lo, delta in storage_references(obj, text, code)
+            if sym == section.id]
+    if (len({hi for _, hi, _, _ in uses}) < 2
+            or any(actual != address or not 0 <= delta < size for actual, _, _, delta in uses)):
+        raise ValueError('Unconfirmed MOVIE card BSS: ' + module)
+    return dict(provider=module, section='.bss', references=[(hi, lo, delta) for _, hi, lo, delta in uses])
+
+
+def movie_card_tail(text, base, size, units, targets):
+    """END's final 16 text-section bytes are two existing initialized MOVIE objects."""
+    tail = text.data[size:]
+    expr = {off: (kind, value) for off, kind, value in text.patches}
+    if (base != 0x80141960 or size != 112 or tail != bytes(16)
+            or any(off >= size for off in expr)):
+        raise ValueError('Unexpected MOVIE END tail')
+    owners = section_owners(units, targets, base + size, tail, 'MOVIE')
+    if not owners or [start for start, _ in owners] != [base + 112, base + 124]:
+        raise ValueError('Missing MOVIE END data')
+    for (start, key), hi, length in zip(owners, (36, 44), (12, 4)):
+        target = (('op', 0x2c), ('const', start - base), ('secbase', text.id))
+        if (units[key].size != length or expr.get(hi) != (0x52, target)
+                or expr.get(hi + 4) != (0x54, target)):
+            raise ValueError('Unexpected MOVIE END reference')
+    return [key for _, key in owners]
+
+
+def check_movie_coverage(scope, units):
+    """Every initialized MOVIE byte must have an actual linked owner of the right kind."""
+    start = integer(scope['load_address'])
+    code, = scope['code']
+    first = start + integer(code['file_offset'])
+    last = first + integer(code['size'])
+    end, _ = scope['storage_bounds']
+    cursor = start
+    for u in sorted(units, key=lambda item: item.start):
+        limit = u.start + u.size
+        if (u.bank != 'MOVIE' or u.storage or u.start != cursor or u.size <= 0 or u.table
+                or (not (first <= u.start < limit <= last) if u.code
+                    else u.start < last and limit > first)):
+            raise ValueError('Invalid linked MOVIE span: ' + u.name)
+        cursor = limit
+    if cursor != end:
+        raise ValueError('Incomplete initialized MOVIE image')
+
+
 def assemble_movie_sdk(config, scopes, units, targets, folder):
     """Translate whole archive modules; only the existing MOVIE C objects supply data."""
     import verify_movie_sdk as movie
@@ -3810,34 +3865,59 @@ def assemble_movie_sdk(config, scopes, units, targets, folder):
         references.update(movie.call_references(key, caller, text))
     services = [('LIBCARD', name, movie.IMPORTS[symbol], {}) for name, symbol in movie.CARD_SERVICES.items()]
     for archive, module, base, bindings in [*movie.MODULES, *services]:
-        if archive not in ('LIBPRESS', 'LIBPRESS42') and module != 'CARD' and module not in movie.CARD_SERVICES:
-            continue
         obj = objects[archive, module]
         if module in movie.CARD_SERVICES:
             movie.verify_service(raw, load, obj, module, references)
         text, = (s for s in obj.sections.values() if s.name == '.text')
         row = rows[archive + ':' + module]
-        size = len(text.data)
-        if (size != row['size'] or matching.sha(raw[base-load:base-load+size]) != row['target_sha256']
+        size = row['size']
+        tail = []
+        if archive == 'LIBCARD' and module == 'END':
+            tail = movie_card_tail(text, base, size, units, targets)
+        elif size != len(text.data):
+            raise ValueError('Unexpected MOVIE SDK extent: ' + module)
+        if (matching.sha(raw[base-load:base-load+size]) != row['target_sha256']
                 or any(not 0 <= p < size for p, _, _ in text.patches)):
             raise ValueError('Invalid MOVIE SDK text: ' + module)
         if module == 'LIBPRESS':
             control = bindings['.data'] + 0x144 - load
             if struct.unpack_from('<I', raw, control)[0] != 0x1f801824:
                 raise ValueError('Unexpected MDEC control pointer')
-        private, refs, peers = {}, {}, set()
+        private, refs, peers = {}, {}, set(tail)
+        if archive == 'LIBCARD' and module == 'INIT':
+            # INIT's unused initializer follows USERFUNC in the same retail data owner.
+            data, = (s.data for s in obj.sections.values() if s.name == '.data')
+            if len(data) != 16 or raw.count(data) != 1 or raw.find(data) + load != 0x801429fc:
+                raise ValueError('Invalid MOVIE card initializer')
+            bindings = {'.data': 0x801429fc}
         for name, address in bindings.items():
             section, = (s for s in obj.sections.values() if s.name == name)
-            # The retail data is not interchangeable with the archive's initializer.
             start = address - load
-            owners = section_owners(units, targets, address, raw[start:start+len(section.data)], 'MOVIE')
-            if not owners:
-                raise ValueError('Incomplete MOVIE SDK data: ' + module)
-            peers.update(i for _, i in owners)
+            if name == '.bss':
+                witness = movie_card_storage(obj, text, section, base, address, raw, load,
+                                             scope['storage_bounds'], archive + ':' + module)
+                peers.add(len(units))
+                emit_storage(units, folder, 'MOVIE', {(address, section.bss): witness})
+            else:
+                expected = raw[start:start+len(section.data)]
+                if archive in ('LIBMCRD', 'LIBCARD') and movie.link(
+                        obj, section, {'.text': base, **bindings}, {}) != expected:
+                    raise ValueError('Invalid MOVIE card data: ' + module)
+                owners = section_owners(units, targets, address, expected, 'MOVIE')
+                if not owners:
+                    raise ValueError('Incomplete MOVIE SDK data: ' + module)
+                peers.update(i for _, i in owners)
             alias = f'__sf_movie_{address:08x}'
             private[section.id] = alias, 0
             refs[alias] = address
         exports = sorted((off, name) for name, sid, off in obj.xdefs.values() if sid == text.id)
+        if archive == 'LIBCARD' and module == 'PATCH':
+            # The copy routine references code before the first public entry.
+            if (exports[0] != (152, '_patch_card') or exports[-1] != (412, '_copy_memcard_patch')
+                    or (416, 0x52, ('secbase', text.id)) not in text.patches
+                    or (420, 0x54, ('secbase', text.id)) not in text.patches):
+                raise ValueError('Missing MOVIE card patch prefix')
+            exports.insert(0, (0, '__sf_movie_card_patch_prefix'))
         if not exports or exports[0][0] != 0:
             raise ValueError('Missing MOVIE SDK entry: ' + module)
         group = []
@@ -3850,7 +3930,7 @@ def assemble_movie_sdk(config, scopes, units, targets, folder):
             group.append(Unit('MOVIE', entry, None, True, refs, peers=peers.copy()))
             targets['MOVIE', name] = raw[base-load+off:base-load+end]
         for i, unit in enumerate(group, first):
-            result = translate(obj, text, group, unit, private)
+            result = translate(obj, text, group + [units[k] for k in tail], unit, private)
             if result is None:
                 raise ValueError('Unsupported MOVIE SDK relocation: ' + unit.name)
             assemble_text(folder, i, unit, *result)
@@ -3900,6 +3980,9 @@ def joint_link(config, build, units, targets, scopes, prioritize=False):
             init = {k for k in keys if units[k].bank == 'INIT'}
         credited = [k for k in keys if units[k].bank == bank and not units[k].storage]
         selected = [units[k] for k in credited]
+        if bank == 'MOVIE' and config.get('movie_sdk'):
+            scope, = (s for s in scopes if s['id'] == bank)
+            check_movie_coverage(scope, selected)
         excluded.update({k: 'missing provider: ' + n for k, n in missing.items()})
         tables = [dict(name=units[k].name + '.rodata', address=units[k].table['address'],
                        size=units[k].table['size'], object=f'{k}.o', kind='table')

@@ -963,10 +963,28 @@ initializer differs from retail, so it does not supply data. The three
 bit-31 commands write through the MDEC control pointer at `0x80141B80`;
 they are not MAIN addresses. Decoder text counts as SDK, not recovered C.
 
-MOVIE also links LIBCARD's `CARD` object and seven service stubs.
+MOVIE also links PsyQ 4.3 LIBMCRD's `LIBMCRD`, `USERFUNC` and `BIOS`,
+plus LIBCARD's `CARD`, `INIT`, `PATCH`, `END` and seven service stubs.
 Each stub needs its archive export, a unique retail placement and the
-reviewed caller relocation. The caller evidence does not give those
-callers linked credit.
+reviewed caller relocation. The `PATCH` copy routine references the
+152-byte block before the first public export. That block counts as
+one SDK input. Two relocation pairs in `END` point into its final 16
+bytes. The original MOVIE data objects at `0x801419D0` and `0x801419DC`
+supply those bytes. Only the preceding 112 bytes count as SDK code.
+
+The memory-card modules add 9,280 linked SDK code bytes. Their
+relocations also resolve the 32-word MOVIE table at `0x8013D6B8`.
+After linking, the checker requires continuous coverage from the MOVIE
+load address to the start of the zero tail. Both US revisions match
+all 21,468 initialized bytes, comprising 16,800 code bytes and 4,668
+data bytes. The 89 code inputs include both game functions and SDK
+ranges.
+
+Five card BSS sections contribute 288 bytes of storage. Each requires
+the pinned archive extent, at least two matching instruction pairs
+and a position inside the authenticated zero tail. Together with the
+existing 24 bytes, these cover 312 of 316 storage bytes. The two-byte
+gaps at `0x80142A1A` and `0x80142A22` remain unclaimed.
 
 The joint assembler resolves direct numeric loads and stores only when
 the entire field has a provider in the caller's own bank. MOVIE's loop

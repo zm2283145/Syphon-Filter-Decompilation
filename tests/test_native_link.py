@@ -30,6 +30,96 @@ def test_movie_decoder_data_requires_contiguous_initialized_owners_in_its_bank()
         native_sdk.section_owners(units, targets, 0x1000, expected[:-1] + b'c', 'MOVIE')
 
 
+def test_movie_card_bss_needs_two_independent_references_in_the_zero_tail():
+    obj = Obj()
+    text = Section(1, '.text', 0, 4)
+    bss = Section(2, '.bss', 0, 4)
+    bss.bss = 16
+    obj.sections = {1: text, 2: bss}
+    base = 0x80140000
+    text.data = struct.pack('<4I', 0x3c020000, 0x8c420000, 0x3c030000, 0xac62000c)
+    raw = bytearray(struct.pack('<4I', 0x3c028014, 0x8c420010, 0x3c038014, 0xac62001c)) + bytes(16)
+    ref = ('secbase', 2)
+    shifted = (('op', 0x2c), ('const', 12), ref)
+    text.patches = [(0, 0x52, ref), (4, 0x54, ref), (8, 0x52, shifted), (12, 0x54, shifted)]
+
+    def check(end=32):
+        return joint.movie_card_storage(obj, text, bss, base, base + 16, raw, base,
+                                        (base + 16, base + end), 'LIBCARD:PATCH')
+
+    assert check()['references'] == [(0, 4, 0), (8, 12, 12)]
+    with pytest.raises(ValueError, match='Invalid MOVIE card BSS'):
+        check(31)
+    raw[31] = 1
+    with pytest.raises(ValueError, match='Invalid MOVIE card BSS'):
+        check()
+    raw[31] = 0
+    raw[12] ^= 4
+    with pytest.raises(ValueError, match='Unconfirmed MOVIE card BSS'):
+        check()
+    raw[12] ^= 4
+    text.patches = text.patches[:2]
+    with pytest.raises(ValueError, match='Unconfirmed MOVIE card BSS'):
+        check()
+
+
+def test_movie_end_tail_uses_both_existing_data_objects_and_the_original_pairs():
+    text = Section(1, '.text', 0, 4)
+    text.data = bytearray(128)
+    base = 0x80141960
+    units = [unit('first', base + 112, False), unit('last', base + 124, False)]
+    targets = {}
+    for u, off, hi, length in zip(units, (112, 124), (36, 44), (12, 4)):
+        u.bank = 'MOVIE'
+        u.row['size'] = length
+        targets['MOVIE', u.name] = bytes(length)
+        expr = (('op', 0x2c), ('const', off), ('secbase', 1))
+        text.patches.extend([(hi, 0x52, expr), (hi + 4, 0x54, expr)])
+
+    def check():
+        return joint.movie_card_tail(text, base, 112, units, targets)
+
+    assert check() == [0, 1]
+    start = unit('_ExitCard', base)
+    start.row['size'] = 112
+    payload, refs = native_sdk.translate(Obj(), text, [start] + units, start)
+    assert len(payload) == 112
+    assert refs == ['.reloc _ExitCard+36,R_MIPS_HI16,first', '.reloc _ExitCard+40,R_MIPS_LO16,first',
+                    '.reloc _ExitCard+44,R_MIPS_HI16,last', '.reloc _ExitCard+48,R_MIPS_LO16,last']
+    units[1].bank = 'INIT'
+    with pytest.raises(ValueError, match='Missing MOVIE END data'):
+        check()
+    units[1].bank = 'MOVIE'
+    text.data[112] = 1
+    with pytest.raises(ValueError, match='Unexpected MOVIE END tail'):
+        check()
+    text.data[112] = 0
+    text.patches.pop()
+    with pytest.raises(ValueError, match='Unexpected MOVIE END reference'):
+        check()
+
+
+def test_movie_coverage_rejects_overlap_gaps_and_code_claims_on_the_end_tail():
+    scope = dict(load_address=0x1000, code=[dict(file_offset=8, size=8)], storage_bounds=(0x1018, 0x1030))
+    prefix = unit('prefix', 0x1000, False)
+    code = unit('movie', 0x1008)
+    tail = unit('suffix', 0x1010, False)
+    units = [prefix, code, tail]
+    for u in units:
+        u.bank = 'MOVIE'
+    joint.check_movie_coverage(scope, units)
+    with pytest.raises(ValueError, match='Incomplete initialized MOVIE image'):
+        joint.check_movie_coverage(scope, units[:-1])
+    for addr in (0x100c, 0x1014):
+        tail.row['address'] = addr
+        with pytest.raises(ValueError, match='Invalid linked MOVIE span'):
+            joint.check_movie_coverage(scope, units)
+    tail.row['address'] = 0x1010
+    tail.code = True
+    with pytest.raises(ValueError, match='Invalid linked MOVIE span'):
+        joint.check_movie_coverage(scope, units)
+
+
 def test_movie_reset_requires_the_control_pointer_and_the_taken_path_store():
     decoder = unit('DecDCToutCallback', 0x8013ec6c)
     decoder.bank = 'MOVIE'
