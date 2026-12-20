@@ -68,10 +68,10 @@ totals separately. The following table counts MAIN only.
 | PAL release | Whole C units | Linked C bytes | Joint providers including SDK and assembly | Joint code bytes | Matched and linked data / initialized range |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Italian | 807 | 183,580 | 855 | 191,276 | 22,370 / 101,360 |
-| English | 716 | 160,884 | 758 | 167,812 | 22,170 / 100,684 |
-| French | 713 | 159,704 | 755 | 166,632 | 22,162 / 101,264 |
-| German | 713 | 159,704 | 755 | 166,632 | 22,162 / 101,388 |
-| Spanish | 713 | 159,704 | 755 | 166,632 | 22,162 / 101,624 |
+| English | 729 | 162,516 | 771 | 169,444 | 22,170 / 100,684 |
+| French | 726 | 161,336 | 768 | 168,264 | 22,162 / 101,264 |
+| German | 726 | 161,336 | 768 | 168,264 | 22,162 / 101,388 |
+| Spanish | 726 | 161,336 | 768 | 168,264 | 22,162 / 101,624 |
 
 The PAL initialized scope runs from the executable load address up to
 the start of text, then from the end of text to the startup clear range.
