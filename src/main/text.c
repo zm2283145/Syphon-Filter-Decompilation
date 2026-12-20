@@ -1945,7 +1945,11 @@ uint32_t TextAnimateWindowStrings(void *window)
     extern uint8_t TextRevealString(void *s);
     extern void TextRecolorString(void *s);
     SfTwWindow *w = window;
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+    register SfTwNode *node __asm__("$19"); /* FORCED: register_hint (Italian, French, German and Spanish retail keep node in s3) */
+#else
     register SfTwNode *node __asm__("$20"); /* FORCED: register_hint (retail keeps node in s4; prototype text.c used a permuter FAKE dead use of node instead) */
+#endif
     SfTwNode *dead;
     SfTwString *s;
     SfTwChar *ch;
@@ -2001,9 +2005,12 @@ uint32_t TextAnimateWindowStrings(void *window)
             if (s->endTick <= gSystemTick) {
                 dt = gSystemTick - s->endTick;
                 scale = 8;
+                /* Italian, French, German and Spanish: every string uses 8-pixel lines. */
+#if !(defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S))
                 if (s->flags & 0x80) {
                     scale = 6;
                 }
+#endif
                 lines = s->lineHeight;
                 if (scale > 8) {
                     k = scale / 9 + 1;
@@ -2476,6 +2483,85 @@ uint8_t TextGetGlyphIndex(uint8_t c, uint8_t *chPtr, uint8_t mini)
     uint8_t w;
     int32_t r;
 
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+    /* Italian, French, German and Spanish: one Latin-1 table for every size, with accented letters and extra punctuation. */
+    {
+        extern SfGlyph SfTextGlyphsAccented[];
+
+        switch (c) {
+        case 'a' ... 'z':
+            glyph = SfTextGlyphsLower[c - 'a'];
+            break;
+        case 'A' ... 'Z':
+            glyph = SfTextGlyphsUpper[c - 'A'];
+            break;
+        case '0' ... '9':
+            glyph = SfTextGlyphsDigits[c - '0'];
+            break;
+        case ':':
+            glyph = SfTextPunctGlyphs;
+            break;
+        case '?':
+            glyph = SfTextPunctGlyphs + 12;
+            break;
+        case '!':
+            glyph = SfTextPunctGlyphs + 16;
+            break;
+        case '.':
+            glyph = SfTextPunctGlyphs + 8;
+            break;
+        case '/':
+            glyph = SfTextPunctGlyphs + 4;
+            break;
+        case ',':
+            glyph = SfTextPunctGlyphs + 28;
+            break;
+        case '\'':
+            glyph = SfTextPunctGlyphs + 20;
+            break;
+        case '"':
+            glyph = SfTextPunctGlyphs + 24;
+            break;
+        case '-':
+            glyph = SfTextPunctGlyphs + 32;
+            break;
+        case '(':
+            glyph = SfTextPunctGlyphs + 36;
+            break;
+        case ')':
+            glyph = SfTextPunctGlyphs + 40;
+            break;
+        case ';':
+            glyph = SfTextPunctGlyphs + 44;
+            break;
+        case 0xB0:
+            glyph = SfTextPunctGlyphs + 48;
+            break;
+        case 0xDF ... 0xFC:
+            glyph = SfTextGlyphsAccented[c - 0xDF];
+            break;
+        case 0xC8:
+            glyph = SfTextPunctGlyphs + 52;
+            break;
+        case 0xC9:
+            glyph = SfTextPunctGlyphs + 56;
+            break;
+        case 0xDC:
+            glyph = SfTextPunctGlyphs + 60;
+            break;
+        case 0xBF:
+            glyph = SfTextPunctGlyphs + 68;
+            break;
+        case 0xA1:
+            glyph = SfTextPunctGlyphs + 64;
+            break;
+        default:
+            glyph = 0;
+            break;
+        }
+        ch->h = 8;
+    }
+#else
     if (mini) {
         switch (c) {
         case 'a' ... 'z':
@@ -2566,6 +2652,7 @@ uint8_t TextGetGlyphIndex(uint8_t c, uint8_t *chPtr, uint8_t mini)
         }
         ch->h = 8;
     }
+#endif
     if (glyph != 0) {
         u = glyph[0];
         v = glyph[1];

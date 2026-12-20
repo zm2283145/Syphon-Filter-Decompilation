@@ -1312,6 +1312,28 @@ attempts (`PickupObjectTake`, `iTextGetWindowOffsets`,
 `SaveMemoryCardLoaded`) stay uncredited with their first remaining
 difference recorded locally.
 
+Round76 adds four more, with the same checks (`round76-000.json`):
+
+* `TextGetGlyphIndex` (536 bytes; Italian, French, German, Spanish)
+  uses one Latin-1 switch for every size. It covers accented letters
+  (`SfTextGlyphsAccented`) and extra punctuation. Its 880-byte jump
+  table is a recorded compiler-data slot.
+* `TextAnimateWindowStrings` (956; same four releases) always uses
+  8-pixel lines. Its FORCED `register_hint` keeps `node` in `s3`, as
+  in these releases.
+* `SaveMemoryCardLoaded` (560, all five) reads PAL save bits, which add
+  a vibration bit after the stereo bit, and calls
+  `EGSDeviceControllerVibrate`.
+* `SaveBuildMemoryCardBlock` (744, Italian only) writes that bit. The
+  other releases' copies have no entry evidence and stay uncredited.
+
+English keeps the US form of `TextGetGlyphIndex` and
+`TextAnimateWindowStrings` (still uncredited there). The PAL
+`SfTextPunctGlyphs` view is 72 bytes, ending before
+`SfTextCameraView`. A previously drafted routine, `SaveMemoryCardLoaded`,
+matched after its stereo, flag and level reads were taken from the
+block's own copy of the bits.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
