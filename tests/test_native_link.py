@@ -2274,6 +2274,78 @@ def test_use_object_requires_priority_three_on_both_arms(tmp_path):
         check()
 
 
+def test_death_view_request_needs_a_non_null_slot_and_full_position_copy():
+    targets = {}
+
+    def emit(name, offset, *words):
+        data = targets.setdefault(('MAIN', name), bytearray(0x400))
+        struct.pack_into(f'<{len(words)}I', data, offset, *words)
+
+    caller = 'GameCamDeathViewCASAnimCB'
+    emit(caller, 0x238, 0x24110002, 0x24020060, 0x16020041, 0x24110009,
+         0x24110002, 0x24020060, 0x1602000b, 0x24120001)
+    emit(caller, 0x34c, 0x1220000d, 0x24040001, 0x02202821, 0x02603021, 0x27a20040,
+         0xafa20010, 0x27a20050, 0xafa20014, 0x3c028012, 0x24428438, 0x00003821,
+         0xafa20018, 0x0c007525, 0xafb2001c)
+    emit('GameCameraSetModeDeath', 0, 0x27bdffd0, 0x8fa20040, 0x8fa30044, 0x8fa80048,
+         0x93a9004c, 0x308400ff, 0xafa4001c, 0x2404000c, 0xafbf0028, 0xafa20010,
+         0xafa30014, 0xafa80018, 0x0c0074e1, 0xafa90020)
+    emit('GameCameraSetMode', 0, 0x27bdffb8, 0x93a30064)
+    emit('GameCameraSetMode', 0x28, 0x00a08821)
+    emit('GameCameraSetMode', 0x44, 0x24020002, 0x16220009, 0xa3a30020, 0x27a40020,
+         0x02002821, 0x8fa70060, 0x0c008264, 0x02603021)
+    emit('SfGameCameraModeRequest', 0x24, 0x92220000, 0, 0x1040000c, 0x00e09821,
+         0x02002021, 0x02402821, 0x0c0082a3, 0x02603021)
+    emit('GameCameraAddRequest', 0x24, 0x10c00005, 0, 0x080082bd, 0x00c08821)
+    emit('GameCameraAddRequest', 0x68, 0x12200016, 0x02402021, 0x0c00823d, 0x02002821,
+         0x14400012, 0, 0xae320000, 0x8e020000, 0x8e030004, 0x8e040008, 0x8e05000c,
+         0xae220004, 0xae230008, 0xae24000c, 0xae250010)
+    assert list(joint.death_camera_storage(targets)) == [
+        (0x80118438, 20, ('MAIN', caller, 0x378, 'SfData_80118438'))]
+    for name, off in ((caller, 0x378), ('GameCameraSetModeDeath', 0x2c), ('GameCameraSetMode', 0x58),
+                      ('SfGameCameraModeRequest', 0x40), ('GameCameraAddRequest', 0x30), ('GameCameraAddRequest', 0xa0)):
+        targets['MAIN', name][off] ^= 4
+        with pytest.raises(ValueError, match='storage witness'):
+            list(joint.death_camera_storage(targets))
+        targets['MAIN', name][off] ^= 4
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_queued_cas_list_requires_correct_slot_frame_and_closed_function(tmp_path):
+    init = unit('CASAnimInit', 0x80150fbc, gCASAnimInfo=0x80129a90, sf_cas_cb_8010416C=0x8010416c)
+    init.bank = 'INIT'
+    label = 'sf_cas_cb_8010416C'
+    table = unit(label, 0x8010416c, False, sub_80021B68=0x80021b68)
+    table.path = tmp_path / 'table.o'
+    table.row['size'] = 16
+    fn = unit('GameCamDeathViewCASAnimCB', 0x80021b68)
+    selected = {0: table, 1: fn}
+    entries = [(26, 1, 0, 16, label, 'sub_80021B68', fn.name)]
+    raw = struct.pack('<5I', 0x3c028010, 0x2442416c, 0xa2040340, 0x3c018013, 0xac229dec)
+    code = bytearray(struct.pack('<5I', 0x3c020000, 0x24420000, 0xa2040340, 0x3c010000, 0xac22035c))
+    refs = [f'.reloc CASAnimInit+0,R_MIPS_HI16,{label}', f'.reloc CASAnimInit+4,R_MIPS_LO16,{label}',
+            '.reloc CASAnimInit+12,R_MIPS_HI16,gCASAnimInfo', '.reloc CASAnimInit+16,R_MIPS_LO16,gCASAnimInfo']
+
+    def check(frame=1, closed=True):
+        native_sdk.assemble_text(tmp_path, 0, init, code, refs)
+        asm = f'.data\n.globl {label}\n{label}:\n.word {frame}, sub_80021B68, -1, 0\n'
+        subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', table.path], input=asm.encode(), check=True)
+        return joint.queued_cas_inputs(init, selected, {1} if closed else set(), {0: {1}},
+                                       {('INIT', init.name): raw}, entries)
+
+    assert check() == {0: dict(slot=26, frame=1, callback=fn.name, table=label)}
+    with pytest.raises(ValueError, match='Incomplete queued CAS list'):
+        check(frame=2)
+    with pytest.raises(ValueError, match='Incomplete queued CAS list'):
+        check(closed=False)
+    for off, word in ((16, 0xac22037c), (8, 0x24020000)):
+        changed = code.copy()
+        struct.pack_into('<I', code, off, word)
+        with pytest.raises(ValueError, match='Incomplete queued CAS list'):
+            check()
+        code[:] = changed
+
+
 def test_contact_message_size_requires_the_button_table_and_both_names():
     name = 'StringContactMeiXingMsg'
     body = bytearray(0xa8)

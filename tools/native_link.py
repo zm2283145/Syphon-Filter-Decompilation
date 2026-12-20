@@ -928,6 +928,33 @@ def npc_generator_storage(targets):
     yield 0x8012d688, 5 * 3, ('MAIN', name, 0x240, 'SfData_8012D688')
 
 
+def death_camera_storage(targets):
+    """The death view passes an explicit request slot instead of using the camera's four-slot pool."""
+    def check(name, off, *words):
+        check_storage_words(targets, 'MAIN', name, off, *words)
+
+    name = 'GameCamDeathViewCASAnimCB'
+    check(name, 0x238, 0x24110002, 0x24020060, 0x16020041, 0x24110009,
+          0x24110002, 0x24020060, 0x1602000b, 0x24120001)
+    check(name, 0x34c, 0x1220000d, 0x24040001, 0x02202821, 0x02603021, 0x27a20040,
+          0xafa20010, 0x27a20050, 0xafa20014, 0x3c028012, 0x24428438, 0x00003821,
+          0xafa20018, 0x0c007525, 0xafb2001c)
+    check('GameCameraSetModeDeath', 0, 0x27bdffd0, 0x8fa20040, 0x8fa30044, 0x8fa80048,
+          0x93a9004c, 0x308400ff, 0xafa4001c, 0x2404000c, 0xafbf0028, 0xafa20010,
+          0xafa30014, 0xafa80018, 0x0c0074e1, 0xafa90020)
+    check('GameCameraSetMode', 0, 0x27bdffb8, 0x93a30064)
+    check('GameCameraSetMode', 0x28, 0x00a08821)
+    check('GameCameraSetMode', 0x44, 0x24020002, 0x16220009, 0xa3a30020, 0x27a40020,
+          0x02002821, 0x8fa70060, 0x0c008264, 0x02603021)
+    check('SfGameCameraModeRequest', 0x24, 0x92220000, 0, 0x1040000c, 0x00e09821,
+          0x02002021, 0x02402821, 0x0c0082a3, 0x02603021)
+    check('GameCameraAddRequest', 0x24, 0x10c00005, 0, 0x080082bd, 0x00c08821)
+    check('GameCameraAddRequest', 0x68, 0x12200016, 0x02402021, 0x0c00823d, 0x02002821,
+          0x14400012, 0, 0xae320000, 0x8e020000, 0x8e030004, 0x8e040008, 0x8e05000c,
+          0xae220004, 0xae230008, 0xae24000c, 0xae250010)
+    yield 0x80118438, 20, ('MAIN', name, 0x378, 'SfData_80118438')
+
+
 def cas_slot_storage(targets):
     # The clear writes the active byte and six words. Leave the two gaps
     # to independently witnessed accesses, even when a slot is copied.
@@ -1981,7 +2008,7 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
                      polygon_storage, file_animation_storage, indexed_fields, hip_motion_storage,
                      collision_box_storage, collision_info_storage, sector_collision_storage,
                      fake_face_storage, collision_parameters,
-                     reverse_matrix_storage, stream_request_storage,
+                     reverse_matrix_storage, stream_request_storage, death_camera_storage,
                      los_hit_storage, list_storage, target_storage, scrim_rectangles, interface_storage, hud_storage,
                      strip_storage, controller_storage, save_header_storage, shadow_storage, hmd_ot_storage, fade_storage,
                      sequence_storage, animated_texture_storage, terrain_face_storage,
@@ -3919,6 +3946,47 @@ def queue_parts(folder, post, first, imports, targets):
     return parts
 
 
+QUEUED_CAS_LISTS = (
+    (26, 1, 0x15fc, 0x1634, 'sf_cas_cb_8010416C', 'sub_80021B68', 'GameCamDeathViewCASAnimCB'),
+    (51, 25, 0x1c94, 0x1cb4, 'sf_cas_cb_8010415C', 'sub_80024F94', 'PlayerOpenDoorCASAnimCB'),
+    (128, 50, 0x1d14, 0x1d24, 'sf_cas_cb_801041F4', 'D_8006CD78', 'SoundPlayXACASAnimCB'),
+)
+
+
+def queued_cas_inputs(init, selected, needed, edges, targets, entries=QUEUED_CAS_LISTS):
+    """Trace INIT's callback field stores to complete lists and resident queued handlers."""
+    elf = read_elf(init.path)
+    text, = (s['data'] for s in elf['sections'] if s['name'] == '.text')
+    rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
+    refs = defaultdict(list)
+    for off, info in struct.iter_unpack('<II', rel):
+        refs[off].append((elf['symbols'][info >> 8]['name'], info & 255))
+    names = {u.name: key for key, u in selected.items() if u.bank == 'MAIN'}
+    base = init.bindings['gCASAnimInfo']
+    rows = {}
+    for slot, frame, hi, store, name, symbol, handler in entries:
+        key, callback = names[name], names[handler]
+        table, function = selected[key], selected[callback]
+        field = slot * 32 + 28
+        data, words = word_relocations(table)
+        if (init.bank != 'INIT' or init.name != 'CASAnimInit' or base != 0x80129a90
+                or init.bindings.get(name) != table.start or table.size != 16 or table.code
+                or struct.unpack_from('<II', text, hi) != (0x3c020000, 0x24420000)
+                or any(w >> 26 not in (40, 43) and w != 0x3c010000
+                       for w, in struct.iter_unpack('<I', text[hi + 8:store]))
+                or refs[hi] != [(name, 5)] or refs[hi + 4] != [(name, 6)]
+                or refs[store - 4] != [('gCASAnimInfo', 5)] or refs[store] != [('gCASAnimInfo', 6)]
+                or struct.unpack_from('<II', text, store - 4) != (0x3c010000, 0xac220000 | field)
+                or words != {4: [(symbol, 2, 0, 0)]} or data != struct.pack('<4i', frame, 0, -1, 0)
+                or table.bindings.get(symbol) != function.start or not function.code
+                or callback not in needed or edges[key] != {callback}):
+            raise ValueError('Incomplete queued CAS list: ' + name)
+        check_storage_words(targets, 'INIT', init.name, hi, 0x3c028010, 0x24420000 | (table.start & 0xffff))
+        check_storage_words(targets, 'INIT', init.name, store - 4, 0x3c018013, 0xac220000 | ((base + field) & 0xffff))
+        rows[key] = dict(slot=slot, frame=frame, callback=handler, table=name)
+    return rows
+
+
 def queue_links(folder, units, imports, targets, gp, report):
     """Keep call-path evidence separate from all ordinary provider and byte counts."""
     post, = (u for u in units if u.bank == 'MAIN' and u.name == 'sub_80015364')
@@ -3973,6 +4041,10 @@ def queue_links(folder, units, imports, targets, gp, report):
             raise ValueError('Missing queued dependencies: ' + bank)
         if not needed:
             continue
+        if bank == 'MAIN':
+            init, = (u for u in units if u.bank == 'INIT' and u.name == 'CASAnimInit')
+            callbacks = queued_cas_inputs(init, pool, needed, edges, expected)
+            needed.update(callbacks)
         selected = {k: pool[k] for k in sorted(needed)}
         image = bank + '-queue'
         final = {}
@@ -3985,6 +4057,8 @@ def queue_links(folder, units, imports, targets, gp, report):
         report[bank]['uncredited_queue'] = dict(image=image + '.elf', priorities=priorities,
                                                 functions=[pool[k].name for k in wanted if k in needed],
                                                 callers=list(priorities))
+        if bank == 'MAIN':
+            report[bank]['uncredited_queue']['cas_callbacks'] = list(callbacks.values())
 
 
 def init_dependencies(units, own, imports, closed, edges):

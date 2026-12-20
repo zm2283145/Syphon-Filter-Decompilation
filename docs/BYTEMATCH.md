@@ -1239,6 +1239,23 @@ startup-cleared MAIN storage. The separate queue image now checks
 `InterfaceMetersUpdate`, `InterfaceStartCountdown`, its camera wrapper
 and the countdown start callback.
 
+The queue proof also links three complete CAS frame lists. INIT stores
+the list pointer in the last word of a 32-byte slot. Each list has one
+frame, a callback relocation and a `-1, 0` terminator. The report records
+them in `MAIN.uncredited_queue.cas_callbacks`.
+
+| Slot | Frame | Callback |
+| ---: | ---: | --- |
+| 26 | 1 | `GameCamDeathViewCASAnimCB` |
+| 51 | 25 | `PlayerOpenDoorCASAnimCB` |
+| 128 | 50 | `SoundPlayXACASAnimCB` |
+
+The death view passes `0x80118438` through `GameCameraSetModeDeath`,
+`GameCameraSetMode` and `SfGameCameraModeRequest`. For view two,
+`GameCameraAddRequest` uses this explicit slot. It stores the mode
+and four position words, establishing 20 bytes of MAIN storage.
+Other CAS lists remain outside this queue proof.
+
 `StringContactMeiXingMsg` selects a button from the nine labels at
 `0x8010BB18`. Its longest formatted contact prompt uses 18 literal bytes,
 a three-byte button, a nine-byte name and a terminator. The link covers
