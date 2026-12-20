@@ -1621,20 +1621,27 @@ and 56,564 code bytes**. That comprises 270 C functions (53,376 bytes),
 (2,256 bytes). The SDK inputs remain outside the repository. Neither
 run changes the regional ledger or awards additional C credit.
 
-Add `--with-data` to either command to compile seven initialized labels
-with the Italian build switch. The verifier checks the HMD bounds,
-two adjacent identity matrix labels, the game object pointer and both
-list state words. Named caller relocations, including nine halfword
-reads across the matrix, must recover the same roles in each original.
-The startup descriptors following the matrix identify each release's
-own code boundaries. The two list state labels have separate reads
-at offsets zero and four. These labels make no claim about runtime
+Add `--with-data` to either command to compile 78 initialized labels
+with the Italian build switch. The first seven labels cover the HMD
+bounds, two adjacent identity matrix labels, the game object pointer
+and both list state words. Named caller relocations, including nine
+halfword reads across the matrix, must recover the same roles in
+each original. The startup descriptors following the matrix identify
+each release's own code boundaries. The two list state labels have
+separate reads at offsets zero and four.
+
+For each of the other 71 words, `regional/joint/italian_words.json`
+records a load and a store in distinct C functions. Both original
+executables must address the corresponding word via GP at those sites.
+The newly compiled Italian objects must use the named relocation with
+zero addend and the same full-word operations. The verifier rejects
+overlapping regional views. These labels make no claim about runtime
 allocation sizes or the contents of any pointed-to storage.
 
-The optional data link uses `joint-data/` (276 functions, 47,160 code
-bytes) or `joint-sdk-data/` (359 functions, 66,036 code bytes). Both
-link and check 84 initialized bytes. The larger build contains 326 C
-functions (62,848 bytes), ten assembly functions (932 bytes) and 23 SDK
+The optional data link uses `joint-data/` (331 functions, 49,664 code
+bytes) or `joint-sdk-data/` (415 functions, 69,076 code bytes). Both
+link and check 368 initialized bytes. The larger build contains 382 C
+functions (65,888 bytes), ten assembly functions (932 bytes) and 23 SDK
 providers (2,256 bytes). The data and code measurements belong to
 these partial ELF builds only. Regional data credit remains zero.
 

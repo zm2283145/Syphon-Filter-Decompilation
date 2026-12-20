@@ -1,0 +1,783 @@
+{
+ "D_80115C74": {
+  "symbol": "mSystemStateDepth",
+  "load": [
+   "SysStatePush",
+   0
+  ],
+  "store": [
+   "SysStatePop",
+   68
+  ]
+ },
+ "D_80115CBC": {
+  "symbol": "SfLevelEOLCallback",
+  "load": [
+   "sub_80017698",
+   20
+  ],
+  "store": [
+   "LevelSetEOLCallback",
+   4
+  ]
+ },
+ "D_80115CC4": {
+  "symbol": "D_80115CC4",
+  "load": [
+   "LevelAddingObjectiveInstruction",
+   0
+  ],
+  "store": [
+   "sub_8001747C",
+   4
+  ]
+ },
+ "D_80115E54": {
+  "symbol": "SfObjectQuipObjectCallback",
+  "load": [
+   "SPECIALObjDispatch",
+   360
+  ],
+  "store": [
+   "ObjectSetQuipObjectCallback",
+   4
+  ]
+ },
+ "D_80115E58": {
+  "symbol": "SfObjectSpecialObjectCallback",
+  "load": [
+   "SPECIALObjDispatch",
+   800
+  ],
+  "store": [
+   "ObjectSetSpecialObjectCallback",
+   4
+  ]
+ },
+ "D_80115E5C": {
+  "symbol": "SfObjectSpecialAmbientCallback",
+  "load": [
+   "SPECIALObjDispatch",
+   940
+  ],
+  "store": [
+   "ObjectSetSpecialAmbientCallback",
+   4
+  ]
+ },
+ "D_80115E60": {
+  "symbol": "SfObjectCallback_80115E60",
+  "load": [
+   "SPECIALObjDispatch",
+   812
+  ],
+  "store": [
+   "SfObjectSetCallback8002D56C",
+   4
+  ]
+ },
+ "D_80115E64": {
+  "symbol": "SfObjectCallback_80115E64",
+  "load": [
+   "SPECIALObjDispatch",
+   1424
+  ],
+  "store": [
+   "SfObjectSetCallback8002D57C",
+   4
+  ]
+ },
+ "D_80115E90": {
+  "symbol": "gSniperBonesHit",
+  "load": [
+   "SniperGetTarget",
+   148
+  ],
+  "store": [
+   "SniperCheckHits",
+   56
+  ]
+ },
+ "D_80115E9C": {
+  "symbol": "SfSniperViewFov",
+  "load": [
+   "ObjectAimModeEnter",
+   348
+  ],
+  "store": [
+   "ObjectAimModeExit",
+   292
+  ]
+ },
+ "D_80115EA0": {
+  "symbol": "SfSniperViewFovTarget",
+  "load": [
+   "ObjectAimModeEnter",
+   252
+  ],
+  "store": [
+   "ObjectAimModeExit",
+   188
+  ]
+ },
+ "D_80115F1C": {
+  "symbol": "SfViralRadarOn",
+  "load": [
+   "InterfaceRadarUpdate",
+   1968
+  ],
+  "store": [
+   "InterfaceViralRadarInit",
+   100
+  ]
+ },
+ "D_80115F28": {
+  "symbol": "SfCountdownPaused",
+  "load": [
+   "InterfaceCountdownUpdate",
+   0
+  ],
+  "store": [
+   "InterfaceCountdownPause",
+   12
+  ]
+ },
+ "D_80115F3C": {
+  "symbol": "SfInterfaceMode",
+  "load": [
+   "InterfaceUpdateScopeFlicker",
+   4
+  ],
+  "store": [
+   "InterfaceSetMode",
+   24
+  ]
+ },
+ "D_80115F54": {
+  "symbol": "SfInterfaceAddLevelSpecificNPCCallback",
+  "load": [
+   "InterfaceAddNPC",
+   132
+  ],
+  "store": [
+   "InterfaceSetAddLevelSpecificNPCCallback",
+   4
+  ]
+ },
+ "D_80115F90": {
+  "symbol": "SfWeaponFiredCallback",
+  "load": [
+   "WeaponDoFiredCallback",
+   0
+  ],
+  "store": [
+   "WeaponSetWeaponFiredCallback",
+   4
+  ]
+ },
+ "D_80115F94": {
+  "symbol": "SfWeaponTaserHitNpcCallback",
+  "load": [
+   "WeaponTaser",
+   580
+  ],
+  "store": [
+   "WeaponSetTaserHitNpcCallback",
+   4
+  ]
+ },
+ "D_80115FB8": {
+  "symbol": "gCurrentWeapon",
+  "load": [
+   "WeaponPlayReloadSndCASAnimCB",
+   164
+  ],
+  "store": [
+   "WeaponSelect",
+   200
+  ]
+ },
+ "D_80115FD4": {
+  "symbol": "SfMovementInitWord",
+  "load": [
+   "iMovementUpdate5",
+   0
+  ],
+  "store": [
+   "SYSMovementInit",
+   0
+  ]
+ },
+ "D_80115FE0": {
+  "symbol": "sf_npc_combat_callback_word",
+  "load": [
+   "NPCSetAwarenessLevel",
+   168
+  ],
+  "store": [
+   "NPCCombatModeCallback",
+   4
+  ]
+ },
+ "D_80115FE4": {
+  "symbol": "sf_npc_cop_deactivate_callback_word",
+  "load": [
+   "NPCDeactivate",
+   860
+  ],
+  "store": [
+   "NPCSetCopDeactivateCallback",
+   4
+  ]
+ },
+ "D_80115FE8": {
+  "symbol": "gNpcAllOnRadarFlag",
+  "load": [
+   "NPCSetLOSFirstSeen",
+   144
+  ],
+  "store": [
+   "NPCPutAllOnRadar",
+   40
+  ]
+ },
+ "D_80115FEC": {
+  "symbol": "SfNpcDebugNoDamageFlag",
+  "load": [
+   "NPCDebugGetNoDamageFlag",
+   0
+  ],
+  "store": [
+   "NPCSetDebugNoDamage",
+   0
+  ]
+ },
+ "D_8011600C": {
+  "symbol": "SfDamageDamagedCallback",
+  "load": [
+   "DamageSetDamagedCallback",
+   0
+  ],
+  "store": [
+   "DamageInit",
+   4
+  ]
+ },
+ "D_80116010": {
+  "symbol": "sf_lower_damage_destroy_hook_word",
+  "load": [
+   "DamageDestroyImmediately",
+   68
+  ],
+  "store": [
+   "DamageSetDestroyedCallback",
+   4
+  ]
+ },
+ "D_8011606C": {
+  "symbol": "gSHCount",
+  "load": [
+   "SHReq",
+   76
+  ],
+  "store": [
+   "TerrainUpdateActivation",
+   3604
+  ]
+ },
+ "D_8011638C": {
+  "symbol": "SfLockedStringCallback",
+  "load": [
+   "PickupSetUseMsgText",
+   300
+  ],
+  "store": [
+   "SetLockedStringCallback",
+   4
+  ]
+ },
+ "D_80116390": {
+  "symbol": "SfUseStringCallback",
+  "load": [
+   "PickupSetUseMsgText",
+   268
+  ],
+  "store": [
+   "SetUseStringCallback",
+   4
+  ]
+ },
+ "D_80116394": {
+  "symbol": "SfKeyCallback",
+  "load": [
+   "AUTOPICKUPObjDispatch",
+   352
+  ],
+  "store": [
+   "PickupSetKeyCallback",
+   4
+  ]
+ },
+ "D_80116398": {
+  "symbol": "SfBombCallback",
+  "load": [
+   "sub_8008DE28",
+   764
+  ],
+  "store": [
+   "UseSetBombCallback",
+   4
+  ]
+ },
+ "D_8011639C": {
+  "symbol": "SfComputerCallback",
+  "load": [
+   "SWITCHObjDispatch",
+   1468
+  ],
+  "store": [
+   "UseSetComputerCallback",
+   4
+  ]
+ },
+ "D_801163A0": {
+  "symbol": "SfSwitchCallback",
+  "load": [
+   "sub_80091D08",
+   1208
+  ],
+  "store": [
+   "UseSetSwitchCallback",
+   4
+  ]
+ },
+ "D_801163C4": {
+  "symbol": "gPlayingMIDIUnderscore",
+  "load": [
+   "SetMasterVolume",
+   160
+  ],
+  "store": [
+   "StopMusicUnderscore",
+   188
+  ]
+ },
+ "D_801163C8": {
+  "symbol": "gPlayingMIDIUnderscoreBlock",
+  "load": [
+   "PauseMusicUnderscore",
+   440
+  ],
+  "store": [
+   "PlayMusicUnderscoreVolPan",
+   308
+  ]
+ },
+ "D_801163D0": {
+  "symbol": "gMusicPaused",
+  "load": [
+   "PauseMusicUnderscore",
+   68
+  ],
+  "store": [
+   "PlayMusicUnderscoreVolPan",
+   316
+  ]
+ },
+ "D_801163D4": {
+  "symbol": "gMusicNumPaused",
+  "load": [
+   "PauseMusicUnderscore",
+   208
+  ],
+  "store": [
+   "PlayMusicUnderscoreVolPan",
+   320
+  ]
+ },
+ "D_801163DC": {
+  "symbol": "gVABDoneCallback",
+  "load": [
+   "DoSoundTick",
+   2364
+  ],
+  "store": [
+   "SoundRegisterVABCompleteCallback",
+   0
+  ]
+ },
+ "D_801163E0": {
+  "symbol": "gVABDoneCallbackData_1",
+  "load": [
+   "DoSoundTick",
+   2380
+  ],
+  "store": [
+   "SoundRegisterVABCompleteCallback",
+   4
+  ]
+ },
+ "D_801163E4": {
+  "symbol": "gVABDoneCallbackData_2",
+  "load": [
+   "DoSoundTick",
+   2384
+  ],
+  "store": [
+   "SoundRegisterVABCompleteCallback",
+   8
+  ]
+ },
+ "D_801163E8": {
+  "symbol": "SfWord_801163E8",
+  "load": [
+   "SoundRegisterVABComplete",
+   32
+  ],
+  "store": [
+   "SoundRegisterVABContinue",
+   56
+  ]
+ },
+ "D_801163EC": {
+  "symbol": "SfWord_801163EC",
+  "load": [
+   "SoundRegisterVABComplete",
+   52
+  ],
+  "store": [
+   "SoundRegisterVABContinue",
+   60
+  ]
+ },
+ "D_801163F0": {
+  "symbol": "gSEvent",
+  "load": [
+   "RemoveMasterVolumeFades",
+   0
+  ],
+  "store": [
+   "RemoveSoundEvent",
+   36
+  ]
+ },
+ "D_80116404": {
+  "symbol": "gHasCD",
+  "load": [
+   "PlayXADirect",
+   152
+  ],
+  "store": [
+   "SetupSound",
+   32
+  ]
+ },
+ "D_8011640C": {
+  "symbol": "gUserXACallback",
+  "load": [
+   "DoSoundTick",
+   2904
+  ],
+  "store": [
+   "PlayXADirectwCB",
+   88
+  ]
+ },
+ "D_80116414": {
+  "symbol": "gDucking",
+  "load": [
+   "SetMasterVolume",
+   0
+  ],
+  "store": [
+   "PlayXADirect",
+   428
+  ]
+ },
+ "D_80116418": {
+  "symbol": "sf_upstream_global_excite_word",
+  "load": [
+   "SoundSeqCallback",
+   1336
+  ],
+  "store": [
+   "SetGlobalExcite",
+   24
+  ]
+ },
+ "D_80116424": {
+  "symbol": "gXAPos",
+  "load": [
+   "SfXAReadyCallback",
+   40
+  ],
+  "store": [
+   "iXAPlayAt",
+   32
+  ]
+ },
+ "D_80116428": {
+  "symbol": "gXAStatus",
+  "load": [
+   "UnprepareXA",
+   0
+  ],
+  "store": [
+   "PrepareXA",
+   88
+  ]
+ },
+ "D_8011642C": {
+  "symbol": "gXAPlaying",
+  "load": [
+   "UnprepareXA",
+   16
+  ],
+  "store": [
+   "iXAPlayAt",
+   56
+  ]
+ },
+ "D_80116430": {
+  "symbol": "gXAPaused",
+  "load": [
+   "StopXA",
+   16
+  ],
+  "store": [
+   "iXAPlayAt",
+   52
+  ]
+ },
+ "D_80116434": {
+  "symbol": "SfWord_80116434",
+  "load": [
+   "SfXAReadyCallback",
+   384
+  ],
+  "store": [
+   "PlayXA",
+   120
+  ]
+ },
+ "D_8011643C": {
+  "symbol": "SfWord_8011643C",
+  "load": [
+   "MuteSerialVolumeAfterXA",
+   0
+  ],
+  "store": [
+   "PlayXA",
+   52
+  ]
+ },
+ "D_80116478": {
+  "symbol": "gPointSourceList",
+  "load": [
+   "InitPointSources",
+   8
+  ],
+  "store": [
+   "EGSDisplayStopLevel",
+   56
+  ]
+ },
+ "D_8011649C": {
+  "symbol": "gPacketAreaFull",
+  "load": [
+   "iSubdivideLoop",
+   68
+  ],
+  "store": [
+   "iEGSDisplaySort",
+   260
+  ]
+ },
+ "D_801164A4": {
+  "symbol": "gPacketAreaSize",
+  "load": [
+   "EGSDisplayPacketAreaFree",
+   16
+  ],
+  "store": [
+   "EGSDisplayMovieMalloc",
+   92
+  ]
+ },
+ "D_801164A8": {
+  "symbol": "gPacketAreaSafeSize",
+  "load": [
+   "EGSDisplayPacketAreaFree",
+   20
+  ],
+  "store": [
+   "EGSDisplayCameraMalloc",
+   248
+  ]
+ },
+ "D_801164AC": {
+  "symbol": "gPacketAreaMallocSize",
+  "load": [
+   "EGSDisplayPacketAreaFree",
+   0
+  ],
+  "store": [
+   "EGSDisplayPacketAreaMalloc",
+   132
+  ]
+ },
+ "D_801164D4": {
+  "symbol": "gDamagePolyPtr",
+  "load": [
+   "EGSDisplayRegisterDamage",
+   4
+  ],
+  "store": [
+   "InitDamagePolys",
+   28
+  ]
+ },
+ "D_801164E0": {
+  "symbol": "SfPendingDisplayCallback",
+  "load": [
+   "DoFadeCallback",
+   0
+  ],
+  "store": [
+   "EGSDisplayFadeStart",
+   84
+  ]
+ },
+ "D_80116520": {
+  "symbol": "gInfraredModel",
+  "load": [
+   "SortHMDs",
+   2412
+  ],
+  "store": [
+   "EGSDisplayRegisterInfraredModel",
+   0
+  ]
+ },
+ "D_80116524": {
+  "symbol": "gSnifferAnim",
+  "load": [
+   "SortHMDs",
+   164
+  ],
+  "store": [
+   "EGSDisplayRegisterSnifferAnim",
+   0
+  ]
+ },
+ "D_80116534": {
+  "symbol": "gHADoneCallback",
+  "load": [
+   "EGSDisplayAnimateHMD",
+   180
+  ],
+  "store": [
+   "EGSDisplayHADoneCallback",
+   0
+  ]
+ },
+ "D_801165D4": {
+  "symbol": "D_801165D4",
+  "load": [
+   "EGSDebugAssert",
+   108
+  ],
+  "store": [
+   "EGSDebugSetAssertCallback",
+   0
+  ]
+ },
+ "D_801165E8": {
+  "symbol": "gStaticChunk",
+  "load": [
+   "EGSMemAvail",
+   4
+  ],
+  "store": [
+   "EGSMemInit",
+   20
+  ]
+ },
+ "D_801165EC": {
+  "symbol": "gStaticChunkCurrent",
+  "load": [
+   "EGSMemAvail",
+   0
+  ],
+  "store": [
+   "EGSMemInit",
+   28
+  ]
+ },
+ "D_80116600": {
+  "symbol": "gStreamFilePointer",
+  "load": [
+   "checkEndOfStreamCallback",
+   64
+  ],
+  "store": [
+   "EGSFileStreamPause",
+   280
+  ]
+ },
+ "D_80116608": {
+  "symbol": "gEndOfStreamCallback",
+  "load": [
+   "EGSFileStreamPause",
+   120
+  ],
+  "store": [
+   "EGSFileStreamPlay",
+   128
+  ]
+ },
+ "D_80116614": {
+  "symbol": "SfFileCallback",
+  "load": [
+   "sub_800DF43C",
+   0
+  ],
+  "store": [
+   "EGSFileSetErrorCallback",
+   0
+  ]
+ },
+ "D_8011661C": {
+  "symbol": "gFogHeader",
+  "load": [
+   "FileCloseFog",
+   0
+  ],
+  "store": [
+   "EGSFileOpenFog",
+   128
+  ]
+ },
+ "gCollideXZ": {
+  "symbol": "gCollideXZ",
+  "load": [
+   "FinalizePointSources",
+   208
+  ],
+  "store": [
+   "EGSDisplaySetCollideXZ",
+   0
+  ]
+ },
+ "gTerrainFog": {
+  "symbol": "gTerrainFog",
+  "load": [
+   "EGSDisplayGetFuzzyFoggedOutDistance",
+   0
+  ],
+  "store": [
+   "EGSDisplaySetTerrainFog",
+   16
+  ]
+ }
+}

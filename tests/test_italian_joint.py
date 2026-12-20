@@ -140,3 +140,42 @@ def test_italian_data_sources_have_matching_declared_extents_and_readers():
     assert all(left[1] <= right[0] for left, right in zip(spans, spans[1:]))
     for name, sites in READERS.items():
         assert all(0 <= offset <= callers[name]['size'] - 4 for offset, _, _ in sites)
+
+
+def test_direct_initialized_words_use_distinct_whole_word_accessors():
+    from italian_data import WORDS, direct_words, load_main_data
+    config = joint.read_json(joint.US_CONFIG)
+    version, = joint.load_versions([joint.VERSION])
+    ledger = joint.ledger_for(version)
+    accesses = {r['name']: r for r in ledger['functions']}
+    us_symbols = joint.read_json(joint.ROOT / config['global_symbols_inventory'])['global_symbols']
+    objects = direct_words(WORDS, {r['name']: r for r in load_main_data(config)['objects']},
+                           {r['name']: r for r in us_symbols}, {r['name']: r for r in ledger['global_symbols']})
+    assert objects.keys() == WORDS.keys()
+    for entry in WORDS.values():
+        assert set(entry) == {'symbol', 'load', 'store'}
+        for action in ('load', 'store'):
+            name, offset = entry[action]
+            assert 0 <= offset <= accesses[name]['size'] - 4 and not offset % 4
+
+
+@pytest.mark.parametrize('fault', ['same_caller', 'overlap', 'regional_size', 'different_us', 'wrong_section'])
+def test_direct_word_rejects_unproven_views(fault):
+    from italian_data import direct_words
+    manifest = dict(storage=dict(symbol='view', load=['read', 8], store=['write', 12]))
+    definitions = dict(storage=dict(section='.sdata', address='0x80118000', size=4))
+    us = dict(view=dict(address='0x80118000', size=4))
+    regional = dict(view=dict(address='0x80119000', size=4))
+    assert direct_words(manifest, definitions, us, regional) == {'storage': ('view', 0, 4)}
+    if fault == 'same_caller':
+        manifest['storage']['store'][0] = 'read'
+    elif fault == 'overlap':
+        regional['half'] = dict(address='0x80119002', size=2)
+    elif fault == 'regional_size':
+        regional['view']['size'] = 1
+    elif fault == 'different_us':
+        us['view']['address'] = '0x80118004'
+    else:
+        definitions['storage']['section'] = '.bss'
+    with pytest.raises(ValueError):
+        direct_words(manifest, definitions, us, regional)

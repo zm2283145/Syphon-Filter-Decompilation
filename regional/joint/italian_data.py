@@ -3,6 +3,7 @@ from collections import defaultdict
 from pathlib import Path
 import struct
 import subprocess
+import sys
 
 from regional_lib import ROOT, defines, read_json, sha
 from elf32 import read_elf
@@ -36,6 +37,34 @@ READERS = {
 }
 
 
+# Each additional word requires an independently compiled load and store
+# from distinct retained callers. Repeated zero initializers are not evidence.
+WORDS = read_json(Path(__file__).with_name('italian_words.json'))
+
+
+def direct_words(registered, sources, us_globals, regional_globals):
+    addresses = set()
+    objects = {}
+    for name, witness in registered.items():
+        symbol = witness['symbol']
+        row = sources[name]
+        us = us_globals[symbol]
+        regional = regional_globals[symbol]
+        address = int(regional['address'], 16)
+        if (name in OBJECTS or row['section'] != '.sdata' or row['size'] != 4
+                or int(row['address'], 16) != int(us['address'], 16)
+                or us['size'] != 4 or regional['size'] != 4 or address % 4
+                or address in addresses or witness['load'][0] == witness['store'][0]):
+            raise ValueError('Unconfirmed initialized word: ' + name)
+        for key, other in regional_globals.items():
+            start = int(other['address'], 16)
+            if key != symbol and start < address + 4 and address < start + other['size']:
+                raise ValueError('Overlapping regional word: ' + name)
+        addresses.add(address)
+        objects[name] = (symbol, 0, 4)
+    return objects
+
+
 def operand(body, offset, kind, gp):
     low, = struct.unpack_from('<h', body, offset)
     if kind == 7:
@@ -51,14 +80,19 @@ def operand(body, offset, kind, gp):
     raise ValueError('Unexpected data relocation')
 
 
-def confirm_readers(version, image, us, retail, bindings, providers, sources):
+def confirm_readers(version, image, us, retail, bindings, providers, sources, objects):
     us_functions = {row['name']: row for row in us['functions']}
     us_base = {symbol: int(sources[name]['address'], 16) - addend
-               for name, (symbol, addend, _) in OBJECTS.items()}
-    for name, (symbol, addend, _) in OBJECTS.items():
+               for name, (symbol, addend, _) in objects.items()}
+    for name, (symbol, addend, _) in objects.items():
         if us_base[symbol] + addend != int(sources[name]['address'], 16):
             raise ValueError('Discontinuous original labels: ' + name)
-    for caller, sites in READERS.items():
+    accesses = {caller: [(*site, None) for site in sites] for caller, sites in READERS.items()}
+    for witness in WORDS.values():
+        for kind, opcode in [('load', 35), ('store', 43)]:
+            caller, off = witness[kind]
+            accesses.setdefault(caller, []).append((off, witness['symbol'], 0, opcode))
+    for caller, sites in accesses.items():
         unit = providers[caller]
         source = us_functions[caller]
         body = extract(image, unit.start, unit.size)
@@ -73,8 +107,11 @@ def confirm_readers(version, image, us, retail, bindings, providers, sources):
             if s['name'] == '.rel.text':
                 for off, info in struct.iter_unpack('<II', s['data']):
                     relocs[off].append((info & 255, elf['symbols'][info >> 8]['name']))
-        for off, symbol, addend in sites:
-            kind = 7 if symbol in ('gameObjectsInfo', 'sf_list_state') else 6
+        for off, symbol, addend, opcode in sites:
+            kind = 7 if opcode or symbol in ('gameObjectsInfo', 'sf_list_state') else 6
+            if opcode and any(struct.unpack_from('<I', raw, off)[0] >> 26 != opcode
+                              for raw in (text, body, counterpart)):
+                raise ValueError(f'Expected full-word access: {caller}+{off} -> {symbol}')
             if (relocs[off] != [(kind, symbol)] or (kind == 6 and relocs[off - 4] != [(5, symbol)])
                     or operand(text, off, kind, 0) != addend
                     or operand(body, off, kind, int(version['global_pointer'], 16)) != bindings[symbol] + addend
@@ -90,16 +127,19 @@ def confirm_readers(version, image, us, retail, bindings, providers, sources):
             raise ValueError('Different startup descriptors after the matrix')
 
 
-def data_units(folder, version, image, bindings, providers):
+def data_units(folder, version, image, bindings, providers, globals_):
     us = read_json(US_CONFIG)
     retail = US_EXE.read_bytes()
     spec = load_main_data(us, image=retail)
     sources = {r['name']: r for r in spec['objects']}
-    confirm_readers(version, image, us, retail, bindings, providers, sources)
+    us_symbols = read_json(ROOT / us['global_symbols_inventory'])['global_symbols']
+    objects = OBJECTS | direct_words(WORDS, sources, {r['name']: r for r in us_symbols},
+                                    {r['name']: r for r in globals_})
+    confirm_readers(version, image, us, retail, bindings, providers, sources, objects)
     directory = folder / 'data'
     directory.mkdir(exist_ok=True)
     units = []
-    paths = sorted({sources[name]['source_path'] for name in OBJECTS})
+    paths = sorted({sources[name]['source_path'] for name in objects})
     for path in paths:
         group = [r for r in spec['objects'] if r['source_path'] == path]
         compiler, = {r.get('compiler', us['compiler']) for r in group}
@@ -109,14 +149,21 @@ def data_units(folder, version, image, bindings, providers):
                         path, '-o', pp], cwd=ROOT, check=True)
         subprocess.run(['local/toolchain/' + compiler + '/cc1', *us['compiler_flags'], pp, '-o', asm],
                        cwd=ROOT, check=True)
+        if len(group) == 1:
+            # The native splitter verifies the original alignment of single-label sections.
+            with asm.open('rb') as stream:
+                subprocess.run([sys.executable, 'tools/maspsx_adapter.py',
+                                '--aspsx-version=' + version['assembler_version'],
+                                '--run-assembler', '-o', asm.with_suffix('.o')],
+                               cwd=ROOT, stdin=stream, check=True)
         units.extend(Unit('MAIN', row, asm, False, {}) for row in group)
-    # Split the complete set of compiler labels. Only the seven import-free
+    # Split the complete set of compiler labels. Only the reviewed import-free
     # blocks below are offered to closure, never their neighboring definitions.
     assemble_data(units, directory)
     for unit in units:
-        if unit.name not in OBJECTS:
+        if unit.name not in objects:
             continue
-        symbol, offset, size = OBJECTS[unit.name]
+        symbol, offset, size = objects[unit.name]
         address = bindings[symbol] + offset
         if (size != unit.size or unit.padding or unit.row['section'] not in ('.sdata', '.data')
                 or extract(image, address, size) != extract(retail, unit.start, size)):

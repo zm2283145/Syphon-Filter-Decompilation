@@ -206,9 +206,9 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False):
     units.extend(extra_units(folder, image, bindings, providers, spans, sdk_dir))
     selected_data = set()
     if with_data:
-        from italian_data import OBJECTS, data_units
-        selected_data = set(OBJECTS)
-        units.extend(data_units(folder, version, image, bindings, providers))
+        from italian_data import OBJECTS, WORDS, data_units
+        selected_data = set(OBJECTS) | set(WORDS)
+        units.extend(data_units(folder, version, image, bindings, providers, ledger['global_symbols']))
     targets, excluded, imports, trace = {}, {}, {}, {}
     for key, unit in enumerate(units):
         targets['MAIN', unit.name] = original(image, unit.row)
