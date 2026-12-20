@@ -946,8 +946,8 @@ them and no CI artifact carries them.
 
 The 1,805 tracked US MAIN functions in `config/ps1_matching.json` span
 691,992 bytes. Of these, 1,497 functions (479,556 bytes) link in
-`MAIN.elf`. Another 229 functions (130,600 bytes) link in full only
-in a specific bank or message context. 79 functions (81,836 bytes)
+`MAIN.elf`. Another 241 functions (145,500 bytes) link in full only
+in a specific bank or message context. 67 functions (66,936 bytes)
 still lack a full linked body. This check requires the function name,
 start address, full section size and SHA-256 to agree with the tracked
 row. A partial entry or call site cannot satisfy it. Repeated copies
@@ -1148,7 +1148,7 @@ minus-four displacement requires no word before the slot array.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit. The MAIN data count excludes 139,971
+give no initialized data credit. The MAIN data count excludes 139,975
 bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the
@@ -1533,7 +1533,24 @@ takes priority three from its delay slot and queues the message.
 The link checks the routes into `SniperSetMode` during the weapon
 change sequence, the sniper toggle and the death sequence.
 
-The two images check separate 12-byte rows from `D_80102AF4`. The
+The MOVIE image also covers two sections of `SysInit`. The 64 bytes
+at `0x80014E48` set up the 384 by 240 display, clock, CD drive,
+movie overlay, controller and display buffers. The 164 bytes at
+`0x80014EA4` include the alternate display reset path and the common
+INIT load. They initialize CAS, cameras, movement, game state and
+shadows, then clear 100 message records and their count. The two
+overlay filenames share one compiler pool with offsets zero and 12.
+The initialization prefix, intervening state-depth jump and final
+overlay call remain outside these inputs.
+
+`GameSysTableHook` installs the level table at `0x80102AF4` through
+the original base plus 40. The MOVIE image links 43 complete 12-byte
+rows, including all 37 empty entries and six callbacks. The three
+remaining rows require `InitLevelPlayerSetup`, `InterfaceUpdate` and
+`ParticleUpdate`. Their entry addresses alone cannot close those rows.
+The report lists the retained IDs in `MAIN.uncredited_movie.level_rows`.
+
+Both the TCACHE and MOVIE images check row 17. The
 linker verifies the table address installed by `GameSysTableHook`,
 the index calculation in `SysExecute`, and each original message ID,
 handler relocation and null callback. In the MOVIE image, row 4
@@ -1875,6 +1892,11 @@ the assembly routines as C.
 eight-byte records. `GTELOSFinish` writes the last word of an 80-byte hit
 before testing whether the index is below 19, so the hit pool also needs
 twenty entries. `LOSSortHits` confirms the 80-byte stride.
+When the sorted count reaches two, the first comparison reads pointers
+at `0x80130F10` and `0x80130F14` and can swap them. `NPCLosCheck`
+uses the second address plus four times its index. The four bytes
+of that second slot have independent evidence. The rest of the
+sorted array remains unclaimed.
 
 `SniperCheckLOS` builds a directional request at `sp+0x60`. Its two
 window outputs pass through `_LOSPointAlongDirection` to

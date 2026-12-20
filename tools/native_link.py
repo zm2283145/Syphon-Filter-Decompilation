@@ -1359,6 +1359,18 @@ def los_hit_storage(targets):
     yield 0x8012c170, 20 * 80, ('MAIN', name, 0x1fc, 'losHitArray')
 
 
+def sorted_hit_storage(targets):
+    """The first sort comparison reads slots zero and one when at least two hits survived."""
+    name = 'LOSSortHits'
+    check_storage_words(targets, 'MAIN', name, 0x198, 0x3c038011, 0x8c636b74, 0, 0x2c620002,
+                        0x14400020, 0x00604021, 0x1100001e, 0x250bffff, 0x3c0a8013, 0x254a0f10,
+                        0x254c0004, 0x00008821, 0x11600016, 0x00004021, 0x01803821, 0x3c028011,
+                        0x8c426b74, 0x01403021, 0x2449ffff, 0x8cc50000, 0x8ce40000, 0x8ca30004,
+                        0x8c820004, 0, 0x0043102b, 0x10400004, 0, 0x25080001, 0xacc40000, 0xace50000)
+    check_storage_words(targets, 'MAIN', 'NPCLosCheck', 0x1270, 0x00101080, 0x3c018013, 0x00220821, 0x8c350f14)
+    yield 0x80130f14, 4, ('MAIN', name, 0x1e8, 'losHitsSorted')
+
+
 def hip_motion_storage(targets):
     name = 'CASGetHipMotion'
     check_storage_words(targets, 'MAIN', name, 0x15c, 0x00008021, 0x3c039249, 0x34632493, 0x26140001)
@@ -2437,7 +2449,7 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
                      collision_box_storage, collision_info_storage, sector_collision_storage,
                      fake_face_storage, collision_parameters,
                      reverse_matrix_storage, stream_request_storage, camera_request_storage,
-                     los_hit_storage, sniper_window_storage, list_storage, target_storage,
+                     los_hit_storage, sorted_hit_storage, sniper_window_storage, list_storage, target_storage,
                      scrim_rectangles, interface_storage, hud_storage,
                      scope_storage, stall_name_storage, movie_request_storage, strip_storage,
                      controller_storage, pad_packet_storage,
@@ -5718,13 +5730,87 @@ def movie_guard(loop, flag, stop):
     return text[0x120:0x13c]
 
 
-def movie_state_calls(folder, loop, interface, candidates, imports, targets, gp, first, direct, table, row):
+# Keep the two paths on either side of SysInit's mode-depth jump as
+# separate inputs. Both use the original compiler pool and addends.
+STARTUP_STEPS = (
+    (0x80014d6c, 0xdc, '__sf_init_devices', (
+        0x24040180, 0x240500f0, 0x0c000000, 0x00003021, 0x0c000000, 0, 0x0c000000, 0,
+        0x3c040000, 0x24840000, 0x0c000000, 0x00002821, 0x0c000000, 0, 0x0c000000, 0), {
+            0xe4: (4, 'EGSDeviceGraphicsInit'), 0xec: (4, 'EGSDeviceCounterInitSystemClock'),
+            0xf4: (4, 'EGSDeviceCdInit'), 0xfc: (5, '__sf_pool_80010050'), 0x100: (6, '__sf_pool_80010050'),
+            0x104: (4, 'SysLoadTextureCacheOverlay'), 0x10c: (4, 'EGSDeviceControllerInit'),
+            0x114: (4, 'EGSDisplayInit')}),
+    (0x80014d6c, 0x138, '__sf_init_systems', (
+        0x0c000000, 0, 0x0c000000, 0, 0x0c000000, 0, 0x0c000000, 0, 0x0c000000, 0,
+        0x0c000000, 0, 0x0c000000, 0, 0x3c040000, 0x2484000c, 0x3c050000, 0x24a50000,
+        0x0c000000, 0x00003021, 0x0c000000, 0, 0x0c000000, 0, 0x0c000000, 0, 0x0c000000,
+        0, 0x0c000000, 0, 0x24020ad4, 0x3c010000, 0x00220821, 0xa4200004, 0x2442ffe4,
+        0x0441fffb, 0, 0x3c010000, 0xac200000, 0x0c000000, 0x323000ff), {
+            0x138: (4, 'EGSDisplayInit'), 0x140: (4, 'EGSDisplayReinitCameras'),
+            0x148: (4, 'EGSDeviceRender'), 0x150: (4, 'EGSDeviceRender'),
+            0x158: (4, 'PauseTerrainStream'), 0x160: (4, 'UnpauseTerrainStream'), 0x168: (4, 'BreakDraw'),
+            0x170: (5, '__sf_pool_80010050'), 0x174: (6, '__sf_pool_80010050'),
+            0x178: (5, 'sf_upstream_heap_boundary'), 0x17c: (6, 'sf_upstream_heap_boundary'),
+            0x180: (4, 'SysLoadOverlay'), 0x188: (4, 'SYSCasInit'), 0x190: (4, 'SYSCameraInit'),
+            0x198: (4, 'SYSMovementInit'), 0x1a0: (4, 'SYSGameInit'), 0x1a8: (4, 'ShadowInit'),
+            0x1b4: (5, 'SfSysMessageQueue'), 0x1bc: (6, 'SfSysMessageQueue'),
+            0x1cc: (5, 'SfSysMessageQueue'), 0x1d0: (6, 'SfSysMessageQueue'), 0x1d4: (4, 'GameSysTableHook')}),
+)
+
+
+# Row four is already a separate input. Rows 1, 14 and 16 have open handlers.
+MESSAGE_RANGES = ((0, 1), (2, 4), (5, 14), (15, 16), (17, 46))
+MESSAGE_HANDLERS = {
+    3: ('D_80016CE4', 'sub_80016CE4'), 15: ('InterfaceCountdownUpdate', 'InterfaceCountdownUpdate'),
+    17: ('GameReactivateTerrain', 'GameReactivateTerrain'), 31: ('sub_80086830', 'TextUpdate'),
+    33: ('D_80016BFC', 'GameSysEOL'),
+}
+
+
+def startup_rows(folder, table, first, pool, keys, imports, targets):
+    """Keep ID, handler and post callback together, including verified empty records."""
+    data, refs = word_relocations(table)
+    if table.start != 0x80102af4 or table.size != 46 * 12 or table.name != 'D_80102AF4' or len(data) != table.size:
+        raise ValueError('Unexpected level message table')
+    for key, (lo, hi) in enumerate(MESSAGE_RANGES, first):
+        bindings, body, expected = {}, [], {}
+        for n in range(lo, hi):
+            off = n * 12
+            if struct.unpack_from('<III', data, off) != (n, 0, 0):
+                raise ValueError('Unexpected message ID or pointer addend')
+            alias, addr = '0', 0
+            if n in MESSAGE_HANDLERS:
+                alias, owner = MESSAGE_HANDLERS[n]
+                handler = pool[keys[owner]]
+                if handler.bank != 'MAIN' or not handler.code or table.bindings.get(alias) != handler.start:
+                    raise ValueError('Unexpected level callback: ' + owner)
+                bindings[alias] = addr = handler.start
+                expected[off + 4] = [(alias, 2, 0, 0)]
+            check_storage_words(targets, 'MAIN', table.name, off, n, addr, 0)
+            body.append(f'.word {n},{alias},0')
+        if {off: r for off, r in refs.items() if lo * 12 <= off < hi * 12} != expected:
+            raise ValueError('Unexpected message range relocations')
+        name = f'__sf_level_rows_{lo}'
+        path = folder / f'{key}.o'
+        part = Unit('MAIN', dict(name=name, address=table.start + 12 * lo, size=12 * (hi - lo)), path, False, bindings)
+        asm = '\n'.join(['.data', '.globl ' + name, name + ':', *body, ''])
+        subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-no-pad-sections', '-o', path],
+                       input=asm.encode(), check=True)
+        imports[key] = inspect(part, path)
+        if imports[key] != {(symbol, 2, 0) for symbol in bindings}:
+            raise ValueError('Lost level message relocation')
+        pool[key] = part
+        targets['MAIN', name] = targets['MAIN', table.name][lo * 12:hi * 12]
+
+
+def movie_state_calls(folder, loop, interface, candidates, imports, targets, gp, first, direct, table, row, init):
     """Validate the movie slot before the state loader can replace it with TCACHE."""
     image = 'MOVIE-state'
     cards, title = title_card_inputs(interface, candidates, imports)
     pool, keys, local, bounds, last = state_inputs(image, cards, candidates, imports, targets)
+    startup = {'EGSDisplayInit', 'EGSDeviceRender', 'EGSDeviceControllerInit', 'GameSysTableHook', 'EGSDisplayDraw'}
     for k, u in candidates['MAIN'].items():
-        if u.name in MOVIE_STATE_PATHS or u.name == 'EGSDisplayDraw':
+        if u.name in MOVIE_STATE_PATHS or u.name in startup or u.name in TERRAIN_PATHS:
             pool[k] = u
             keys[u.name] = k
     for caller, site, symbol, delay, callee in (
@@ -5759,7 +5845,16 @@ def movie_state_calls(folder, loop, interface, candidates, imports, targets, gp,
                               (0x458, 'JoystickUpdateController', 0x02002021),
                               (0x6a4, 'JoystickUpdateWeaponSelect', 0x2604fffc)):
         overlay_call_bytes(joystick, site, name, delay, pool[keys[name]])
-    roots = [row, k, keys['ClearHeapBelow'], keys['EGSDisplayDraw'], keys['LevelPlaySOLMovie'], keys['LevelEOLFadeDone'],
+    ready, = (i for i, u in candidates['INIT'].items() if u.name == 'InitSetReadyFlag')
+    pool[ready] = candidates['INIT'][ready]
+    check_storage_words(expected, 'MAIN', 'SysInit', 0xd0, 0x323000ff, 0x24020001, 0x16020017)
+    check_storage_words(expected, 'MAIN', 'SysInit', 0x11c, 0x8f82000c, 0, 0x10500012, 0, 0xaf90000c, 0x080053b7, 0)
+    device, systems, rows = row + 2, row + 3, row + 4
+    for i, step in enumerate(STARTUP_STEPS, device):
+        pool[i] = frame_step(folder, i, init, local, expected, step)
+    startup_rows(folder, table, rows, pool, keys, local, expected)
+    roots = [row, k, *range(device, rows + len(MESSAGE_RANGES)), keys['ClearHeapBelow'],
+             keys['EGSDisplayDraw'], keys['LevelPlaySOLMovie'], keys['LevelEOLFadeDone'],
              keys['ObjectDoMovieEx'], keys['PlayerChangeSniperWpnCAS'], keys['DamageDeathCAS'],
              keys['SniperToggleMode'], *(title[name] for name in MOVIE_TITLE_PATHS)]
     linked, edges = queued_graph(folder, image, pool, local, expected, gp, first, direct, roots,
@@ -5767,12 +5862,22 @@ def movie_state_calls(folder, loop, interface, candidates, imports, targets, gp,
     for name, deps in (MOVIE_STATE_PATHS | MOVIE_TITLE_PATHS).items():
         if keys[name] not in linked or not set(deps) <= {pool[j].name for j in edges[keys[name]]}:
             raise ValueError('Incomplete movie path: ' + name)
+    hook = keys['GameSysTableHook']
+    if (hook not in edges[systems] or not {rows, keys['D_80102ACC']} <= edges[hook]
+            or not {keys[n] for n in startup} <= set(linked)
+            or any(not {keys[name] for kind, name in step[4].values() if kind == 4} <= edges[i]
+                   for i, step in enumerate(STARTUP_STEPS, device))
+            or any(edges[i] != {keys[owner] for n, (_, owner) in MESSAGE_HANDLERS.items() if lo <= n < hi}
+                   for i, (lo, hi) in enumerate(MESSAGE_RANGES, rows))):
+        raise ValueError('Incomplete startup dependencies')
     if (edges[row] != {keys[joystick.name]} or direct[keys[joystick.name]] != 4
             or direct[keys[stop.name]] != 3 or edges[k] != {keys[flag.name], keys[stop.name]}
             or any(pool[j].bank not in ('MAIN', 'MOVIE', 'TITLE', 'INIT') for j in linked)):
         raise ValueError('Unexpected movie dependencies')
     return dict(image=image + '.elf', functions=list(MOVIE_STATE_PATHS), title=list(MOVIE_TITLE_PATHS),
-                guard=hex(part.start), guard_size=part.size, flag=flag.name, priority=3, message=4)
+                guard=hex(part.start), guard_size=part.size, flag=flag.name, priority=3, message=4,
+                startup={hex(pool[i].start): pool[i].size for i in (device, systems)},
+                level_rows=sorted([4, *(n for lo, hi in MESSAGE_RANGES for n in range(lo, hi))]))
 
 
 MULTI_POSTS = {'CAVE': ('CavePostObjectMessage24', 0x14), 'LEVSPEC': ('LevspecStatusMessage', 0x2c)}
@@ -6519,9 +6624,11 @@ FRAME_STEPS = {
 }
 
 
-def frame_step(folder, key, caller, imports, targets):
+def frame_step(folder, key, caller, imports, targets, step=None):
     """Link the complete instruction range and every original relocation, including the HUD branches."""
-    start, begin, label, words, refs = FRAME_STEPS[caller.name]
+    if step is not None and (step not in STARTUP_STEPS or caller.name != 'SysInit'):
+        raise ValueError('Unexpected startup region')
+    start, begin, label, words, refs = step if step is not None else FRAME_STEPS[caller.name]
     size = 4 * len(words)
     end = begin + size
     elf = read_elf(caller.path)
@@ -6547,7 +6654,8 @@ def frame_step(folder, key, caller, imports, targets):
     part = Unit('MAIN', dict(name=label, address=start + begin, size=size), None, True, bindings)
     assemble_text(folder, key, part, text[begin:end], relocations)
     imports[key] = inspect(part, part.path)
-    if imports[key] != {(name, kind, 0) for kind, name in refs.values()}:
+    addends = {0x174: 12, 0x1bc: 4} if caller.name == 'SysInit' else {}
+    if imports[key] != {(name, kind, addends.get(off, 0)) for off, (kind, name) in refs.items()}:
         raise ValueError('Lost frame relocations: ' + caller.name)
     targets['MAIN', label] = targets['MAIN', caller.name][begin:end]
     return part
@@ -6914,7 +7022,7 @@ def queue_links(folder, units, imports, targets, gp, report):
     index = level_dispatch(folder, resident, candidates, table, local, expected, gp, first, direct, report)
     report['INIT']['uncredited_hogs'] = hog_link(folder, units, imports, targets, gp, report, index)
     play_key = index + 1 + len(HOG_INPUTS)
-    title_key = play_key + 4
+    title_key = play_key + 4 + len(STARTUP_STEPS) + len(MESSAGE_RANGES)
     report['INIT']['uncredited_missions'] = mission_links(folder, units, resident, candidates, local, expected, gp,
                                                           first, direct, report, title_key + 1)
     interface = resident.copy()
@@ -7022,8 +7130,9 @@ def queue_links(folder, units, imports, targets, gp, report):
         folder, loop, interface, candidates, local, expected, gp, first, direct, title_key)
     report['INIT']['uncredited_sort'] = display_calls(
         folder, interface, candidates, local, expected, gp, first, direct, loop, play_key + 3)
+    init, = (u for u in units if u.bank == 'MAIN' and u.name == 'SysInit')
     report['MAIN']['uncredited_movie'] = movie_state_calls(
-        folder, loop, interface, candidates, local, expected, gp, first, direct, messages, play_key + 2)
+        folder, loop, interface, candidates, local, expected, gp, first, direct, messages, play_key + 2, init)
 
 
 def init_dependencies(units, own, imports, closed, edges):

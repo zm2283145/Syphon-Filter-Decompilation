@@ -3095,6 +3095,86 @@ def test_level_objectives_require_the_checkpoint_chain_and_no_unreviewed_posts(t
         check()
 
 
+def test_second_sorted_los_slot_requires_a_real_neighbor_read_and_swap():
+    targets = {}
+
+    def emit(name, off, *words):
+        data = targets.setdefault(('MAIN', name), bytearray(0x1280))
+        struct.pack_into(f'<{len(words)}I', data, off, *words)
+
+    name = 'LOSSortHits'
+    emit(name, 0x198, 0x3c038011, 0x8c636b74, 0, 0x2c620002,
+                        0x14400020, 0x00604021, 0x1100001e, 0x250bffff, 0x3c0a8013, 0x254a0f10,
+                        0x254c0004, 0x00008821, 0x11600016, 0x00004021, 0x01803821, 0x3c028011,
+                        0x8c426b74, 0x01403021, 0x2449ffff, 0x8cc50000, 0x8ce40000, 0x8ca30004,
+                        0x8c820004, 0, 0x0043102b, 0x10400004, 0, 0x25080001, 0xacc40000, 0xace50000)
+    emit('NPCLosCheck', 0x1270, 0x00101080, 0x3c018013, 0x00220821, 0x8c350f14)
+    assert list(joint.sorted_hit_storage(targets)) == [(0x80130f14, 4, ('MAIN', name, 0x1e8, 'losHitsSorted'))]
+    for caller, off in ((name, 0x1a4), (name, 0x1c0), (name, 0x1e8), (name, 0x20c), ('NPCLosCheck', 0x127c)):
+        targets['MAIN', caller][off] ^= 1
+        with pytest.raises(ValueError, match='storage witness'):
+            list(joint.sorted_hit_storage(targets))
+        targets['MAIN', caller][off] ^= 1
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_startup_ranges_preserve_addends_and_exclude_the_unresolved_mode_jump(tmp_path):
+    kinds = {4: 'R_MIPS_26', 5: 'R_MIPS_HI16', 6: 'R_MIPS_LO16'}
+    for step, address, size in zip(joint.STARTUP_STEPS, (0x80014e48, 0x80014ea4), (64, 164)):
+        base, off, label, words, refs = step
+        caller = unit('SysInit', base, **{sym: 0x80020000 for kind, sym in refs.values()})
+        caller.row['size'] = 0x20c
+        code = bytearray(caller.size)
+        struct.pack_into(f'<{len(words)}I', code, off, *words)
+        relocs = [f'.reloc SysInit+{pos},{kinds[kind]},{sym}' for pos, (kind, sym) in refs.items()]
+        targets, imports = {('MAIN', caller.name): bytes(code)}, {}
+
+        def check(rows):
+            native_sdk.assemble_text(tmp_path, 0, caller, code, rows)
+            return joint.frame_step(tmp_path, 1, caller, imports, targets, step)
+
+        part = check(relocs)
+        assert (part.start, part.size) == (address, size)
+        if off == 0x138:
+            assert ('__sf_pool_80010050', 6, 12) in imports[1]
+            assert ('SfSysMessageQueue', 6, 4) in imports[1]
+        with pytest.raises(ValueError, match='Incomplete frame relocations'):
+            check(relocs[:-1])
+        code[0x1bc if off == 0x138 else 0xdc] ^= 4
+        with pytest.raises(ValueError, match='Unexpected frame instructions'):
+            check(relocs)
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_message_ranges_leave_unknown_handlers_open_and_reject_bad_pointers(tmp_path, monkeypatch):
+    table = unit('D_80102AF4', 0x80102af4, False)
+    table.row['size'] = 552
+    data = bytearray().join(struct.pack('<III', n, 0, 0) for n in range(46))
+    raw = data.copy()
+    refs, keys, pool, imports = {}, {}, {}, {}
+    for number, (symbol, name) in joint.MESSAGE_HANDLERS.items():
+        target = 0x80020000 + number * 8
+        table.bindings[symbol] = target
+        pool[number] = unit(name, target)
+        keys[name] = number
+        refs[number * 12 + 4] = [(symbol, 2, 0, 0)]
+        struct.pack_into('<I', raw, number * 12 + 4, target)
+    monkeypatch.setattr(joint, 'word_relocations', lambda _: (data, refs))
+    args = (tmp_path, table, 100, pool, keys, imports, {('MAIN', table.name): raw})
+    joint.startup_rows(*args)
+    covered = {i for k, u in pool.items() if k >= 100 for i in range(
+        (u.start - table.start) // 12, (u.start - table.start + u.size) // 12)}
+    assert covered == set(range(46)) - {1, 4, 14, 16}
+    for buf, off in ((raw, 3 * 12 + 4), (data, 5 * 12 + 8), (data, 17 * 12)):
+        buf[off] ^= 1
+        with pytest.raises(ValueError):
+            joint.startup_rows(*args)
+        buf[off] ^= 1
+    refs[8] = refs[40]
+    with pytest.raises(ValueError, match='message range relocations'):
+        joint.startup_rows(*args)
+
+
 def test_sniper_window_outputs_follow_both_pointers_through_the_direction_query():
     targets = {}
 
