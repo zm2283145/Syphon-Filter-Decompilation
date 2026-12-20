@@ -278,8 +278,8 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False, with_stora
                 selected_asm.add(unit.name)
                 expected_imports[unit.name] = {('SQRT', 5, 0), ('SQRT', 6, 420)}
     if with_data:
-        from italian_data import OBJECTS, WORDS, data_units
-        selected_data = set(OBJECTS) | set(WORDS) | set(tables)
+        from italian_data import ALIASES, OBJECTS, WORDS, data_units
+        selected_data = set(OBJECTS) | set(WORDS) | set(ALIASES) | set(tables)
         units.extend(data_units(folder, version, image, bindings, providers, ledger['global_symbols'], tables))
     if with_storage:
         from italian_storage import add_fields

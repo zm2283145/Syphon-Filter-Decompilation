@@ -358,3 +358,26 @@ def test_storage_fields_follow_only_verified_register_pairs_and_straight_line_lo
     assert not accesses(raw, 4, {8: ('other', 6)})
     wrong = struct.pack('<I', 0x3c038011) + raw[4:]
     assert field_address(wrong, 4, True, 0) is None
+
+
+@pytest.mark.parametrize('fault', ['third_view', 'offset_us', 'halfword', 'same_caller', 'same_name'])
+def test_paired_data_requires_only_the_two_proven_views(fault):
+    from italian_data import paired_words
+    source = dict(slot=dict(address='0x80110000', section='.sdata', size=4))
+    us = {name: dict(address='0x80110000', size=4) for name in ('read', 'write')}
+    region = {name: dict(address='0x80111000', size=4) for name in ('read', 'write')}
+    load = ('read', 'getter', 4, 6)
+    store = ('write', 'setter', 8, 7)
+    assert paired_words({'slot': (load, store)}, source, us, region) == {'slot': ('read', 0, 4)}
+    if fault == 'third_view':
+        region['alias'] = dict(address='0x80111002', size=2)
+    elif fault == 'offset_us':
+        us['write']['address'] = '0x80110004'
+    elif fault == 'halfword':
+        region['write']['size'] = 2
+    elif fault == 'same_caller':
+        store = ('write', 'getter', 8, 7)
+    else:
+        store = ('read', 'setter', 8, 7)
+    with pytest.raises(ValueError):
+        paired_words({'slot': (load, store)}, source, us, region)

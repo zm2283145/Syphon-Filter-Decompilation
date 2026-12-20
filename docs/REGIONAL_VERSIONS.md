@@ -1621,7 +1621,7 @@ and 56,564 code bytes**. That comprises 270 C functions (53,376 bytes),
 (2,256 bytes). The SDK inputs remain outside the repository. Neither
 run changes the regional ledger or awards additional C credit.
 
-Add `--with-data` to either command to compile 78 initialized labels
+Add `--with-data` to either command to compile 83 initialized labels
 with the Italian build switch. The first seven labels cover the HMD
 bounds, two adjacent identity matrix labels, the game object pointer
 and both list state words. Named caller relocations, including nine
@@ -1630,7 +1630,7 @@ each original. The startup descriptors following the matrix identify
 each release's own code boundaries. The two list state labels have
 separate reads at offsets zero and four.
 
-For each of the other 71 words, `regional/joint/italian_words.json`
+For each of 71 single-view words, `regional/joint/italian_words.json`
 records a load and a store in distinct C functions. Both original
 executables must address the corresponding word via GP at those sites.
 The newly compiled Italian objects must use the named relocation with
@@ -1638,8 +1638,14 @@ zero addend and the same full-word operations. The verifier rejects
 overlapping regional views. These labels make no claim about runtime
 allocation sizes or the contents of any pointed-to storage.
 
-With just `--with-data`, the `joint-data/` build links 331 functions,
-49,664 code bytes and 368 initialized bytes. Using both options also
+Five more words have two complete named views. The C label, two
+inventories, original load and store, and both compiler relocations
+must agree. Only the reviewed pair may overlap. These words include
+the pending CAS list and sniper mode. A shared word contributes its
+four bytes once.
+
+With just `--with-data`, the `joint-data/` build links 334 functions,
+50,032 code bytes and 388 initialized bytes. Using both options also
 verifies the 4,096-entry `rcossin_tbl` against the unrelocated LIBGTE
 CSTBL section, the two original executables and the compiled C table.
 Two calls from `EGSDisplayHAnimate` identify the rotation provider.
@@ -1670,10 +1676,10 @@ the named C array `ratan_tbl` for the 1,025 signed halfwords. All
 Only the 2,050 bytes of array elements enter the joint ELF. The
 report records 14 excluded alignment bytes.
 
-The `joint-sdk-data/` build links **466 functions, 84,044 code bytes
-and 19,622 initialized bytes**. It contains 428 C functions (79,208
+The `joint-sdk-data/` build links **469 functions, 84,412 code bytes
+and 19,642 initialized bytes**. It contains 431 C functions (79,576
 bytes), twelve assembly functions (1,892 bytes), 26 SDK routines
-(2,944 bytes) and 89 data labels. These measurements belong to the
+(2,944 bytes) and 94 data labels. These measurements belong to the
 partial ELF only. Regional data credit remains zero.
 
 ### Startup-cleared storage
@@ -1695,11 +1701,11 @@ zero initialized-data credit.
 | --- | ---: | ---: | ---: |
 | None | 365 | 53,328 | 0 |
 | `--sdk-dir` | 427 | 67,492 | 0 |
-| `--with-data` | 492 | 70,424 | 368 |
-| `--sdk-dir` and `--with-data` | 650 | 113,868 | 19,622 |
+| `--with-data` | 507 | 73,468 | 388 |
+| `--sdk-dir` and `--with-data` | 669 | 118,416 | 19,642 |
 
-The largest build includes 612 C functions, 12 assembly functions,
-26 SDK routines and 89 initialized data labels. The storage option
+The largest build includes 631 C functions, 12 assembly functions,
+26 SDK routines and 94 initialized data labels. The storage option
 leaves the regional matching ledger and all earlier builds unchanged.
 
 ## Scope and reporting

@@ -42,6 +42,42 @@ READERS = {
 WORDS = read_json(Path(__file__).with_name('italian_words.json'))
 
 
+# These labels each have two complete
+# access views with independent names for the load and the store.
+ALIASES = {
+    'D_80115CC0': (('D_80115CC0', 'LevelDoEOLMovie', 16, 7),
+                   ('SfLevelObjectiveInstructionsCallback', 'LevelSetObjectiveInstructionsCallback', 4, 7)),
+    'D_80115E40': (('SfCASPendingList', 'CASProcess', 8, 7),
+                   ('mCASGobjList', 'SYSCasInit', 12, 7)),
+    'D_80115E80': (('gSniperModeWords', 'ParticleInitLifeColor', 4, 6),
+                   ('gSniperMode', 'ObjectAimModeEnter', 88, 7)),
+    'D_80115F48': (('SfDirectionSprites', 'iDestroyDirectionSprites', 28, 7),
+                   ('sf_ui_direction_first', 'iSetupDirectionSprites', 96, 7)),
+    'D_80116058': (('SfCobjInfoUnusedListAddr', 'SfCobjRemoveGobjFromList', 116, 7),
+                   ('mCobjInfoUnusedList', 'CobjInit', 28, 7)),
+}
+
+
+def paired_words(registered, sources, us_globals, regional_globals):
+    objects = {}
+    for name, (load, store) in registered.items():
+        symbols = {load[0], store[0]}
+        row = sources[name]
+        if (name in OBJECTS or name in WORDS or len(symbols) != 2 or load[1] == store[1]
+                or row['section'] != '.sdata' or row['size'] != 4
+                or int(row['address'], 16) != int(us_globals[load[0]]['address'], 16)):
+            raise ValueError('Invalid paired word: ' + name)
+        for views in (us_globals, regional_globals):
+            address = int(views[load[0]]['address'], 16)
+            overlaps = {key for key, value in views.items() if int(value['address'], 16) < address + 4
+                        and address < int(value['address'], 16) + value['size']}
+            if (address % 4 or overlaps != symbols or any(
+                    views[s]['size'] != 4 or int(views[s]['address'], 16) != address for s in symbols)):
+                raise ValueError('Unresolved paired word ownership: ' + name)
+        objects[name] = (load[0], 0, 4)
+    return objects
+
+
 def direct_words(registered, sources, us_globals, regional_globals):
     addresses = set()
     objects = {}
@@ -87,11 +123,16 @@ def confirm_readers(version, image, us, retail, bindings, providers, sources, ob
     for name, (symbol, addend, _) in objects.items():
         if us_base[symbol] + addend != int(sources[name]['address'], 16):
             raise ValueError('Discontinuous original labels: ' + name)
-    accesses = {caller: [(*site, None) for site in sites] for caller, sites in READERS.items()}
+    accesses = {caller: [(*site, None, 7 if site[1] in ('gameObjectsInfo', 'sf_list_state') else 6)
+                         for site in sites] for caller, sites in READERS.items()}
     for witness in WORDS.values():
         for kind, opcode in [('load', 35), ('store', 43)]:
             caller, off = witness[kind]
-            accesses.setdefault(caller, []).append((off, witness['symbol'], 0, opcode))
+            accesses.setdefault(caller, []).append((off, witness['symbol'], 0, opcode, 7))
+    for load, store in ALIASES.values():
+        us_base[store[0]] = us_base[load[0]]
+        for (symbol, caller, offset, kind), opcode in ((load, 35), (store, 43)):
+            accesses.setdefault(caller, []).append((offset, symbol, 0, opcode, kind))
     for caller, sites in accesses.items():
         unit = providers[caller]
         source = us_functions[caller]
@@ -107,8 +148,12 @@ def confirm_readers(version, image, us, retail, bindings, providers, sources, ob
             if s['name'] == '.rel.text':
                 for off, info in struct.iter_unpack('<II', s['data']):
                     relocs[off].append((info & 255, elf['symbols'][info >> 8]['name']))
-        for off, symbol, addend, opcode in sites:
-            kind = 7 if opcode or symbol in ('gameObjectsInfo', 'sf_list_state') else 6
+        for off, symbol, addend, opcode, kind in sites:
+            if opcode and kind == 6:
+                for raw in (text, body, counterpart):
+                    high, low = struct.unpack_from('<II', raw, off - 4)
+                    if not (high >> 16 & 31) or high >> 16 & 31 != low >> 21 & 31:
+                        raise ValueError('Mismatched absolute word registers: ' + symbol)
             if opcode and any(struct.unpack_from('<I', raw, off)[0] >> 26 != opcode
                               for raw in (text, body, counterpart)):
                 raise ValueError(f'Expected full-word access: {caller}+{off} -> {symbol}')
@@ -133,8 +178,10 @@ def data_units(folder, version, image, bindings, providers, globals_, tables):
     spec = load_main_data(us, image=retail)
     sources = {r['name']: r for r in spec['objects']}
     us_symbols = read_json(ROOT / us['global_symbols_inventory'])['global_symbols']
-    objects = OBJECTS | direct_words(WORDS, sources, {r['name']: r for r in us_symbols},
-                                    {r['name']: r for r in globals_})
+    us_views = {r['name']: r for r in us_symbols}
+    regional_views = {r['name']: r for r in globals_}
+    objects = OBJECTS | direct_words(WORDS, sources, us_views, regional_views)
+    objects.update(paired_words(ALIASES, sources, us_views, regional_views))
     confirm_readers(version, image, us, retail, bindings, providers, sources, objects)
     for name, (address, size) in tables.items():
         if name in objects or name in bindings or sources[name]['size'] != size:
