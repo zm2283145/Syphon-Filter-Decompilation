@@ -926,8 +926,8 @@ are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
 The US joint link with `--prioritize` matched all 19 module ELFs and
-46 separate probes against the US 1.0 inputs. An independent
-comparison of the initialized sections in all 65 images also matched
+47 separate probes against the US 1.0 inputs. An independent
+comparison of the initialized sections in all 66 images also matched
 US 1.1. The table counts each provider once and excludes the probes.
 
 Compared with `495c73d3`, the link gained 52 MAIN code inputs and
@@ -1123,7 +1123,7 @@ minus-four displacement requires no word before the slot array.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit. The MAIN data count excludes 138,343
+give no initialized data credit. The MAIN data count excludes 138,352
 bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the
@@ -1649,6 +1649,26 @@ A separate counter at `0x8011654C` starts at zero. The HMD sorter
 appends an object to the list at `0x8012FCA8` and the point-source
 loop reads the first word there. No fixed upper bound is established
 for that list. These checks link `SortHMDs` and `iEGSDisplaySort`.
+
+`DISPLAY-call.elf` follows INIT's `LevelLoadCallback` through
+`TextUpdate`, `InterfaceAnimate` and the complete `EGSDisplaySort`.
+The sorter uses the same five slots and the existing literal pool at
+`0x800138B0`. It compares a camera pointer against the address six
+bytes below camera one's flags. The comparison creates no camera
+storage. LIBGS `GsSetFogParam` reads a halfword, a word and three
+color bytes at offsets 228, 232 and 236 in camera zero. The gaps stay
+unclaimed.
+
+The subdivision routine chooses one of two temporary packet buffers
+when bit zero of the stream flags is set. The first starts at the
+overlay load address. The second starts halfway to the TITLE header,
+at `0x80141E30`. Each branch sets a limit 18,224 bytes above its
+start. The linker derives the midpoint from the two headers and checks
+that no selected section owns it. The image also checks the movie
+draw call guarded by camera flag 2. These references describe
+different uses of the overlay window. They establish no simultaneous
+buffer allocation and give no storage credit for either buffer.
+`INIT.uncredited_sort` records the contextual checks.
 
 The terrain sorter `sub_800D3100`, three assembly renderers,
 `iegsCheckScreenSplit` and `iSubdivideLoop` link together. The linker

@@ -1525,6 +1525,18 @@ def image_packet_storage(targets):
     yield 0x8012fca8, 4, ('MAIN', hmd, 0xbfc, 'SfData_8012FCA8')
 
 
+def camera_fog_storage(targets):
+    # Camera zero's fog parameter is passed by address. The SDK reads a
+    # halfword, a word and three color bytes, leaving both gaps unclaimed.
+    check_storage_words(targets, 'MAIN', 'EGSDisplaySort', 0x8b4, 0x3c048013, 0x2484d77c, 0x0c03a6f1, 0)
+    name = 'GsSetFogParam'
+    check_storage_words(targets, 'MAIN', name, 0, 0x27bdffe8, 0xafb00010, 0x00808021, 0xafbf0014,
+                        0x86040000, 0x0c03ae2f, 0, 0x8e040004, 0x0c03ae32, 0,
+                        0x92040008, 0x92050009, 0x9206000a, 0x0c03ae39, 0)
+    for addr, size, site in ((0x8012d77c, 2, 0x10), (0x8012d780, 4, 0x1c), (0x8012d784, 3, 0x28)):
+        yield addr, size, ('MAIN', name, site, 'gCameraArray')
+
+
 def camera_flag_storage(targets):
     """Only source slot one uses anim rather than anim2 for its frame."""
     init, finish = 'InitPointSources', 'FinalizePointSources'
@@ -2329,7 +2341,7 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
                      sequence_storage, animated_texture_storage, terrain_face_storage,
                      terrain_render_storage, render_light_storage,
                      exe_timer_storage, display_ot_storage, npc_slot_storage,
-                     camera_backup_storage, camera_flag_storage, electrocution_storage,
+                     camera_backup_storage, camera_flag_storage, camera_fog_storage, electrocution_storage,
                      actor_face_storage, string_init_storage):
         for addr, size, proof in evidence(targets):
             spans[addr, size] = proof
@@ -2959,7 +2971,7 @@ def cas_pending_ref(unit, source, storage, keys):
 def image_pointer_refs(unit, source, storage, keys):
     """Derive the address for slot indexing from the first start field."""
     load = 'la\t$3,gImages'
-    if (unit.name != 'SortHMDs' or unit.bindings.get('gImages') != 0x8012dfd8
+    if (unit.name not in ('SortHMDs', 'EGSDisplaySort') or unit.bindings.get('gImages') != 0x8012dfd8
             or [line.strip() for line in source.splitlines() if 'gImages' in line] != [load]):
         raise ValueError('Unexpected image pointer')
     required = set()
@@ -3065,6 +3077,31 @@ def camera_field_refs(unit, source, targets, storage):
     return source.replace(declaration, '')
 
 
+def display_sort_refs(unit, source, targets, storage, keys):
+    # The pointer compared against camera one is six bytes below its
+    # observed flags. No field is accessed at the comparison address.
+    compare = 'la\t$2,gCameraArray+244'
+    flags = storage.get(0x8012d792)
+    if (unit.name != 'EGSDisplaySort' or unit.bindings.get('gCameraArray') != 0x8012d698
+            or [line.strip() for line in source.splitlines() if 'gCameraArray+244' in line] != [compare]
+            or not flags or flags.size != 2 or flags.row['witness'][3] != 'gCameraArray'):
+        raise ValueError('Unexpected camera comparison')
+    check_storage_words(targets, 'MAIN', unit.name, 0x750, 0x3c028013, 0x2442d78c, 0x16020069, 0,
+                        0x3c028013, 0x9442d792, 0, 0x30420004, 0x10400063)
+    # Index modulo five, then stride by 68 and load the selected slot.
+    check_storage_words(targets, 'MAIN', unit.name, 0xc4c, 0x3c026666, 0x3c038011, 0x8c636538,
+                        0x34426667, 0x00741821, 0x00620018, 0x000317c3, 0x00005810, 0x000b2043,
+                        0x00822023, 0x00041080, 0x00441021, 0x00622023, 0x00041100, 0x00441021,
+                        0x00021080, 0x3c038013, 0x2463dfd8, 0x00439021, 0x8e420040, 0x8e500004)
+    source = image_pointer_refs(unit, source, storage, keys)
+    for address, size, witness in camera_fog_storage(targets):
+        field = storage.get(address)
+        if not field or field.size != size or field.row['witness'] != witness:
+            raise ValueError('Missing fog parameter')
+        unit.peers.add(keys[field.name])
+    return source.replace(compare, 'la\t$2,' + flags.name + '-6')
+
+
 def reassemble_memory(units, folder, config, targets):
     # Collect witnesses before this pass so a new alias cannot prove its own storage.
     main_keys = {u.name: k for k, u in enumerate(units) if u.bank == 'MAIN'}
@@ -3074,8 +3111,9 @@ def reassemble_memory(units, folder, config, targets):
         if not u.code:
             owners[u.bank].append((u.start, u.start + u.size))
     for k, unit in enumerate(units):
+        display = unit.bank == 'MAIN' and unit.name == 'EGSDisplaySort'
         if (not unit.code or unit.row.get('library') or unit.row.get('asm_source')
-                or unit.row.get('rodata') or unit.row.get('rodata_slots')):
+                or (unit.row.get('rodata') and not display) or unit.row.get('rodata_slots')):
             continue
         source, refs = symbolic_memory(unit.path.with_suffix('.s').read_text(), owners[unit.bank])
         if unit.bank == 'MAIN' and unit.name == 'NPCInitTerrainGenerator':
@@ -3086,6 +3124,8 @@ def reassemble_memory(units, folder, config, targets):
             source = camera_field_refs(unit, source, targets, storage)
         elif unit.bank == 'MAIN' and unit.name in CAS_FLAG_USES:
             source = cas_pending_ref(unit, source, storage, main_keys)
+        elif display:
+            source = display_sort_refs(unit, source, targets, storage, main_keys)
         elif unit.bank == 'MAIN' and unit.name == 'SortHMDs':
             source = image_pointer_refs(unit, source, storage, main_keys)
         elif unit.bank == 'MAIN' and unit.name in ('InitImages', 'EGSDisplayInfraredOn'):
@@ -3103,12 +3143,14 @@ def reassemble_memory(units, folder, config, targets):
                        cwd=matching.ROOT, input=source.encode(), check=True)
 
 
-def pool_literals(units, folder, targets):
+def pool_literals(units, folder, targets, display_pass=False):
     """Route constant-pool relocations to the native data already owning every byte."""
     labels = {(u.bank, u.start): k for k, u in enumerate(units) if not u.code and not u.storage}
     kinds = {4: 'R_MIPS_26', 5: 'R_MIPS_HI16', 6: 'R_MIPS_LO16', 7: 'R_MIPS_GPREL16'}
     for k, unit in enumerate(units):
-        if not unit.table:
+        # Preserve the sorter's compiler input until the camera and image
+        # fields can be bound. Reuse the same literal pooling on its result.
+        if not unit.table or display_pass != (unit.bank == 'MAIN' and unit.name == 'EGSDisplaySort'):
             continue
         elf = read_elf(unit.path)
         sections = elf['sections']
@@ -3632,12 +3674,17 @@ def inspect(unit, output):
                     addend = 0
                     unit.widths[symbol['name'], 0] = 4
                 if (unit.bank == 'MAIN' and kind == 6 and addend == -4 and symbol['name'] == '__sf_bss_8012dfdc'
-                        and unit.name == 'SortHMDs' and offset == 0x1c8
+                        and (unit.name, offset) in (('SortHMDs', 0x1c8), ('EGSDisplaySort', 0xc90))
                         and struct.unpack_from('<2I', content, offset - 4) == (0x3c030000, 0x2463fffc)):
                     # The relocation computes the address used for the stride,
                     # and each proven slot field must survive closure.
                     addend = 0
                     unit.widths[symbol['name'], 0] = 4
+                if (unit.bank == 'MAIN' and unit.name == 'EGSDisplaySort' and kind == 6 and addend == -6
+                        and offset == 0x754 and symbol['name'] == '__sf_bss_8012d792'
+                        and struct.unpack_from('<3I', content, 0x750) == (0x3c020000, 0x2442fffa, 0x16020069)):
+                    addend = 0
+                    unit.widths[symbol['name'], 0] = 2
                 if (unit.bank == 'MAIN' and unit.name in CAS_FLAG_USES and kind == 6 and addend == -1
                         and symbol['name'] == '__sf_bss_80119441'):
                     _, site, pattern = CAS_FLAG_USES[unit.name]
@@ -3971,6 +4018,11 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
                 or any(units[k].storage or units[k].code for k in cache_bounds)):
             raise ValueError('Invalid texture cache boundaries')
         lines.append(f'_tcache_size = ADDR(.u{level}) - ADDR(.u{cache});')
+        if bank == 'DISPLAY-call':
+            midpoint = units[cache].start + (units[level].start - units[cache].start) // 2
+            if any(units[k].start <= midpoint < units[k].start + units[k].size for k in keys):
+                raise ValueError('Overlapping display packet midpoint')
+            lines.append(f'SfSubdividePacketsB = ADDR(.u{cache}) + (_tcache_size / 2);')
     endings = {packet_end: 'SfData_801550E0'} if packet_end is not None else {}
     for k in keys:
         marker = units[k].npc_boundary
@@ -4355,13 +4407,14 @@ def stream_calls(folder, units, keys, imports, targets, gp, cache):
 
 
 CACHE_HEADERS = {'SUBWAY-init': ('SUBWAY', 'subwayOverlayId'), 'STATE-call': ('TITLE', 'titleOverlayId'),
-                 'MOVIE-state': ('TITLE', 'titleOverlayId'), 'TITLE-game': ('TITLE', 'titleOverlayId')}
+                 'MOVIE-state': ('TITLE', 'titleOverlayId'), 'TITLE-game': ('TITLE', 'titleOverlayId'),
+                 'DISPLAY-call': ('TITLE', 'titleOverlayId')}
 
 
 def cache_header(image):
     # MOVIE occupies the texture cache slot until the loader replaces it.
     # Both start at the bottom of the same capacity-limited window.
-    return ('MOVIE', 'movieOverlayId') if image in ('MOVIE-state', 'TITLE-game') else ('TCACHE', 'tcacheOverlayId')
+    return ('MOVIE', 'movieOverlayId') if image in ('MOVIE-state', 'TITLE-game', 'DISPLAY-call') else ('TCACHE', 'tcacheOverlayId')
 
 
 def buffered_loader_imports(image, loader, imports, cache, level, boundary, targets):
@@ -5632,6 +5685,73 @@ def hog_link(folder, units, imports, targets, gp, report, first):
                 directories={name: pool[k].size for k, (name, *_) in enumerate(HOG_INPUTS, first + 1)})
 
 
+def split_packet_refs(unit, refs, cache, end, targets):
+    """The two packet starts are one half-window apart and each uses 18,224 bytes."""
+    first, second = 'SfOverlayLoadBase', 'SfSubdividePacketsB'
+    pair = {(second, 5, 0), (second, 6, 0)}
+    elf = read_elf(unit.path)
+    code, = (s['data'] for s in elf['sections'] if s['name'] == '.text')
+    rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
+    uses = [(off, info & 255, elf['symbols'][info >> 8]['name']) for off, info in struct.iter_unpack('<II', rel)
+            if elf['symbols'][info >> 8]['name'] in (first, second)]
+    if (unit.name != 'EGSDisplaySubdividePolys' or unit.bank != 'MAIN' or cache.start != BSS_END
+            or (cache.bank, cache.name) != cache_header('DISPLAY-call')
+            or (end.bank, end.name) != CACHE_HEADERS['DISPLAY-call']
+            or end.start != cache.start + 0x9000 or unit.bindings.get(first) != cache.start
+            or unit.bindings.get(second) != cache.start + (end.start - cache.start) // 2
+            or {r for r in refs if r[0] == first} != {(first, 5, 0), (first, 6, 0)}
+            or {r for r in refs if r[0] == second} != pair
+            or uses != [(0x34, 5, first), (0x38, 6, first), (0x44, 5, second), (0x48, 6, second)]
+            or struct.unpack_from('<7I', code, 0x34) != (0x3c030000, 0x24630000, 0x14400004, 0x24624730,
+                                                         0x3c030000, 0x24630000, 0x24624730)):
+        raise ValueError('Unexpected display packet pointers')
+    check_storage_words(targets, 'MAIN', unit.name, 0x20, 0x30500001, 0x320200ff, 0x1040000c, 0,
+                        0x878207f6, 0x3c038014, 0x2463d630, 0x14400004, 0x24624730, 0x3c038014,
+                        0x24631e30, 0x24624730, 0x3c018013, 0xac23c8a0, 0xaf820838, 0x0c03255b,
+                        0x24040001, 0x320200ff, 0x14400005, 0, 0x0c03255b, 0x00002021,
+                        0x080325b5, 0, 0x3c018013, 0xac31c8a0)
+    return refs - pair
+
+
+def display_calls(folder, interface, candidates, imports, targets, gp, first, direct):
+    """Check the INIT load callback and guarded movie draw without owning temporary packets."""
+    # The load callback also depends on INIT's counters and busy flag.
+    pool = {**interface, **candidates['MOVIE'], **candidates['INIT']}
+    main = ('EGSDisplaySort', 'EGSDisplaySubdividePolys', 'EGSDeviceRender', 'EGSDisplayDraw')
+    for bank, names in (('MAIN', main), ('TITLE', ('titleOverlayId',))):
+        pool.update((k, u) for k, u in candidates[bank].items() if u.name in names)
+    keys = {u.name: k for k, u in pool.items()}
+    cache, end = keys['movieOverlayId'], keys['titleOverlayId']
+    sorter, split = keys['EGSDisplaySort'], keys['EGSDisplaySubdividePolys']
+    fog = pool[keys['GsSetFogParam']]
+    if (fog.row.get('library') != 'LIBGS.LIB' or fog.row.get('module') != 'GS_109'
+            or pool[sorter].table or keys['D_800138B0'] not in pool[sorter].peers):
+        raise ValueError('Missing fog or display literal provider')
+    for caller, site, symbol, delay, callee in (
+            ('LevelLoadCallback', 0x124, 'sf_llcb_EGSDisplaySort', 0x34a5ffff, 'EGSDisplaySort'),
+            ('EGSDisplaySort', 0x8bc, 'GsSetFogParam', 0, 'GsSetFogParam'),
+            ('EGSDisplaySort', 0x8f8, 'iEGSDisplaySort', 0x02a03021, 'iEGSDisplaySort'),
+            ('EGSDisplaySort', 0xb64, 'EGSDisplaySubdividePolys', 0, 'EGSDisplaySubdividePolys'),
+            ('EGSDisplaySort', 0xdc0, 'EGSDeviceRender', 0, 'EGSDeviceRender'),
+            ('EGSDisplaySort', 0xe60, 'EGSDeviceRender', 0, 'EGSDeviceRender'),
+            ('EGSDisplayDraw', 0xc8, 'SfOvlEntry_8013E578', 0, 'MoviePlayNextFrame')):
+        overlay_call_bytes(pool[keys[caller]], site, symbol, delay, pool[keys[callee]])
+    check_storage_words(targets, 'MAIN', 'EGSDisplayDraw', 0xb4, 0x9442d69e, 0, 0x30420002, 0x10400019,
+                        0x0000b021, 0x0c04f95e, 0)
+    local = imports.copy()
+    local[split] = split_packet_refs(pool[split], imports[split], pool[cache], pool[end], targets)
+    pool[split] = replace(pool[split], peers=pool[split].peers | {cache, end})
+    root = keys['LevelLoadCallback']
+    linked, edges = queued_graph(folder, 'DISPLAY-call', pool, local, targets, gp, first, direct,
+                                 [root], cache_bounds=(cache, end))
+    if (not {keys[n] for n in main} <= set(linked)
+            or not {sorter, keys['InterfaceAnimate'], keys['TextUpdate']} <= edges[root]
+            or not {keys['GsSetFogParam'], split, keys['iEGSDisplaySort']} <= edges[sorter]):
+        raise ValueError('Missing display callback path')
+    return dict(image='DISPLAY-call.elf', caller=pool[root].name, functions=list(main),
+                midpoint=hex(pool[split].bindings['SfSubdividePacketsB']), bytes_per_buffer=18224)
+
+
 def queue_links(folder, units, imports, targets, gp, report):
     """Keep call-path evidence separate from all ordinary provider and byte counts."""
     post, = (u for u in units if u.bank == 'MAIN' and u.name == 'sub_80015364')
@@ -5751,6 +5871,7 @@ def queue_links(folder, units, imports, targets, gp, report):
     loop, = (u for u in units if u.bank == 'MAIN' and u.name == 'MainLoop')
     report['TITLE']['uncredited_game'] = title_game_calls(
         folder, loop, interface, candidates, local, expected, gp, first, direct, title_key)
+    report['INIT']['uncredited_sort'] = display_calls(folder, interface, candidates, local, expected, gp, first, direct)
     report['MAIN']['uncredited_movie'] = movie_state_calls(
         folder, loop, interface, candidates, local, expected, gp, first, direct)
 
@@ -5936,6 +6057,7 @@ def joint_link(config, build, units, targets, scopes, prioritize=False):
     excluded, peers, sdk = assemble_sdk(units, folder, targets)
     add_storage(units, targets, folder, integer(config['global_pointer']), sdk, scopes)
     reassemble_memory(units, folder, config, targets)
+    pool_literals(units, folder, targets, display_pass=True)
     assemble_movie_sdk(config, scopes, units, targets, folder)
     imports, report = {}, {}
     for key, unit in enumerate(units):

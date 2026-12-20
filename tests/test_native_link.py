@@ -2698,6 +2698,59 @@ def test_movie_request_uses_only_the_literal_prefix_and_checks_the_resume_callba
         data[off] ^= 1
 
 
+def test_display_fog_only_needs_the_fields_read_by_gs():
+    sort, gs = bytearray(0x8c4), bytearray(60)
+    struct.pack_into('<4I', sort, 0x8b4, 0x3c048013, 0x2484d77c, 0x0c03a6f1, 0)
+    struct.pack_into('<15I', gs, 0, 0x27bdffe8, 0xafb00010, 0x00808021, 0xafbf0014,
+                     0x86040000, 0x0c03ae2f, 0, 0x8e040004, 0x0c03ae32, 0,
+                     0x92040008, 0x92050009, 0x9206000a, 0x0c03ae39, 0)
+    targets = {('MAIN', 'EGSDisplaySort'): sort, ('MAIN', 'GsSetFogParam'): gs}
+    assert [r[:2] for r in joint.camera_fog_storage(targets)] == [
+        (0x8012d77c, 2), (0x8012d780, 4), (0x8012d784, 3)]
+    for code, off in ((sort, 0x8b8), (sort, 0x8bc), (gs, 8), (gs, 0x10), (gs, 0x1c), (gs, 0x30)):
+        code[off] ^= 1
+        with pytest.raises(ValueError, match='storage witness'):
+            list(joint.camera_fog_storage(targets))
+        code[off] ^= 1
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_display_packet_pointers_require_both_halves_and_restore(tmp_path):
+    start = unit('movieOverlayId', 0x8013d630, False)
+    end = unit('titleOverlayId', 0x80146630, False)
+    start.bank, end.bank = 'MOVIE', 'TITLE'
+    first, second = 'SfOverlayLoadBase', 'SfSubdividePacketsB'
+    f = unit('EGSDisplaySubdividePolys', 0x800c964c, SfOverlayLoadBase=start.start, SfSubdividePacketsB=0x80141e30)
+    code = bytearray(0xc8)
+    struct.pack_into('<7I', code, 0x34, 0x3c030000, 0x24630000, 0x14400004, 0x24624730,
+                     0x3c030000, 0x24630000, 0x24624730)
+    target = bytearray(len(code))
+    struct.pack_into('<26I', target, 0x20, 0x30500001, 0x320200ff, 0x1040000c, 0, 0x878207f6,
+                     0x3c038014, 0x2463d630, 0x14400004, 0x24624730, 0x3c038014, 0x24631e30, 0x24624730,
+                     0x3c018013, 0xac23c8a0, 0xaf820838, 0x0c03255b, 0x24040001, 0x320200ff, 0x14400005, 0,
+                     0x0c03255b, 0x00002021, 0x080325b5, 0, 0x3c018013, 0xac31c8a0)
+    refs = {(s, kind, 0) for s in (first, second) for kind in (5, 6)}
+    rel = [f'.reloc {f.name}+{site + delta},R_MIPS_{kind},{symbol}'
+           for site, symbol in ((0x34, first), (0x44, second)) for delta, kind in ((0, 'HI16'), (4, 'LO16'))]
+
+    def check(records):
+        native_sdk.assemble_text(tmp_path, 0, f, code, records)
+        return joint.split_packet_refs(f, refs, start, end, {('MAIN', f.name): target})
+
+    assert check(rel) == {(first, 5, 0), (first, 6, 0)}
+    for records in (rel[:2], rel[2:]):
+        with pytest.raises(ValueError):
+            check(records)
+    for data, off in ((code, 0x40), (code, 0x4c), (target, 0x48), (target, 0x84)):
+        data[off] ^= 1
+        with pytest.raises(ValueError):
+            check(rel)
+        data[off] ^= 1
+    f.bindings[second] += 4
+    with pytest.raises(ValueError):
+        check(rel)
+
+
 def test_stall_name_requires_copy_destination_bios_stub_and_later_use():
     stall, copy, tick = bytearray(0x9c), bytearray(16), bytearray(0x70)
     struct.pack_into('<10I', stall, 0x74, 0x1240000f, 0x27a40010, 0x3c058011, 0x24a55ca0,
