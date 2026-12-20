@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "sf/joystick_direction.h"
 #include "sf/regional_source_lines.h"
+#include "sf/regional_geometry.h"
 
 #if defined(_WIN32) && defined(SF_HOST_TEST)
 #define SF_API __declspec(dllexport)

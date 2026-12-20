@@ -4181,7 +4181,7 @@ void NPCObjDispatch(struct SfNoMsg *msg)
             sfNoAnimInit(obj->id, iAnimationArray);
             npc = EGSMemMalloc(88);
             if (npc == NULL)
-                EGSDebugAssert(1, 0, SfNpcSourceFile, 5470);
+                EGSDebugAssert(1, 0, SfNpcSourceFile, SF_NPC_DISPATCH_LINE);
             obj->npc = npc;
             sfNoMatrix(obj->id, &m);
             npc->baseY = m.t[1];

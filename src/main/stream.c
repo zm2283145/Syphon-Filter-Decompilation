@@ -216,7 +216,15 @@ void StreamSynchronous(void)
     extern int32_t sfSrRun __asm__("gStreamReqListRun");
     extern void CheckStreamRequests(int32_t wait);
 
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_S)
+    extern const char SfStreamSourceFile[];
+    extern void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
+
+    if (SfStreamFlags & 1)
+        EGSDebugAssert(1, 0, SfStreamSourceFile, 224);
+#else
     SfStreamFlags &= ~1;
+#endif
     while ((sfSsState[0] != 0 ? sfSrPause : sfSrRun) != 0) {
         CheckStreamRequests(0);
         CheckStreamRequests(0);

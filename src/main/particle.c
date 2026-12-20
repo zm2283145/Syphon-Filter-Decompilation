@@ -1002,11 +1002,11 @@ void ParticleDisplayPolyFlat4(uint8_t *group)
 {
 #ifdef SF_PS1_MATCHING
     auto inline int16_t SfGlowOriginX(void) { return POSITION.x - 0xC0; }
-    auto inline int16_t SfGlowOriginY(void) { return POSITION.y - 0x78; }
+    auto inline int16_t SfGlowOriginY(void) { return POSITION.y - SF_VIEW_HEIGHT / 2; }
     auto inline int16_t SfGlowScreenY(int32_t y) { y = -y; return y - SfGlowOriginY(); }
 #else
 #define SfGlowOriginX() ((int16_t)(POSITION.x - 0xC0))
-#define SfGlowOriginY() ((int16_t)(POSITION.y - 0x78))
+#define SfGlowOriginY() ((int16_t)(POSITION.y - SF_VIEW_HEIGHT / 2))
 #define SfGlowScreenY(y) ((int16_t)(-(int32_t)(y) - SfGlowOriginY()))
 #endif
     typedef struct SfGlowSprite {
@@ -1149,7 +1149,7 @@ void ParticleDisplayPolyFlat4(uint8_t *group)
                 SF_GLOW_SPRITE(q)->h = h;
                 h += (h * (4096 - SfCameraHeightAbs)) >> 12;
                 SF_GLOW_SPRITE(q)->h = h;
-                dy = (h >> 8) - 0x78;
+                dy = (h >> 8) - SF_VIEW_HEIGHT / 2;
                 SF_GLOW_SPRITE(q)->x = screen.x - SfGlowOriginX();
                 SF_GLOW_SPRITE(q)->y = -screen.y - dy - POSITION.y;
             } else {

@@ -286,7 +286,7 @@ void InterfaceSetup(void)
         SF_IS_SEMI(&SfRadarFramePolys[i].tag);
         SfRadarFramePolys[i].link = 0;
     }
-    isPoly3G(&SfRadarCenterPoly, 0, 0x50FF67, SF_IS_OFF, SF_IS_OFF, 0x503028, 0x503028);
+    isPoly3G(&SfRadarCenterPoly, 0, SF_RADAR_CENTER_XY, SF_IS_OFF, SF_IS_OFF, 0x503028, 0x503028);
     SfRadarCenterPoly.depth = 4;
     SfRadarCenterPoly.link = 0;
     SF_IS_SEMI(&SfRadarCenterPoly.tag);
@@ -338,8 +338,8 @@ void InterfaceSetup(void)
     SfWeaponRoundsStringId = isTextReplace(SfWeaponRoundsStringId, SfWeaponRoundsBlank);
     isTextIntensity(SfWeaponRoundsStringId, 208, 208, 208);
     SfCountdownTextId = 0xFFFF;
-    isTextInit(SfCountdownText, 8);
-    isTextInit(SfRadarTextSprites, 19);
+    isTextInit(SfCountdownText, SF_COUNTDOWN_SPRITES);
+    isTextInit(SfRadarTextSprites, SF_RADAR_TEXT_SPRITES);
     SfRadarTextIds[0] = 0xFFFF;
     SfRadarTextIds[1] = 0xFFFF;
     SfRadarTextIds[2] = 0xFFFF;
@@ -720,8 +720,8 @@ uint8_t InterfaceModeRadarAnimate(uint8_t active)
     }
 
     line = sfLinesB_;
-    line->xy0 = SF_RD_XY(-182, -94);
-    line->xy1 = SF_RD_XY(-182, lvl * 30 / 12 - 94);
+    line->xy0 = SF_RD_XY(-182, -94 - SF_HUD_VERTICAL_OFFSET);
+    line->xy1 = SF_RD_XY(-182, lvl * 30 / 12 - 94 - SF_HUD_VERTICAL_OFFSET);
     for (i = 1; i < 4; i++) {
         len = sfOrigins_[i].vx;
         len += 178;
@@ -736,13 +736,13 @@ uint8_t InterfaceModeRadarAnimate(uint8_t active)
 
     x = 404;
     x -= SfRdLevelScale(271, lvl);
-    y = 91;
+    y = 91 + SF_HUD_VERTICAL_OFFSET;
     for (i = 0; i < 23; i++) {
         sfSetMultiXY_(&sfIcons_[i], x, y);
     }
     sfMoveString_(sfRoundsText_, x - 15, y + 3);
     if (sfCountdownText_ != 0xFFFF) {
-        sfMoveString_(sfCountdownText_, -153, 130 - lvl * 80 / 12);
+        sfMoveString_(sfCountdownText_, -153, 130 + SF_HUD_VERTICAL_OFFSET - lvl * 80 / 12);
     }
     return 1;
 }
@@ -1192,7 +1192,7 @@ void InterfacePlaceRadarBomb(int32_t *pos)
 
     if (pos != 0) {
         if (SF_BP_ABS(pos[0]) < 24 && SF_BP_ABS(pos[1]) < 20) {
-            center.w = 0x50FF67;
+            center.w = SF_RADAR_CENTER_XY;
             f = ~gSystemTick & 7;
             c = f << 5;
             col = ((c | 0x1F) << 16) | ((c & 0xFF) << 8) | (c & 0xFF);
@@ -1610,7 +1610,7 @@ void InterfaceMetersUpdate(void)
     extern const uint8_t SfInterfaceModeShown[];
     extern const uint32_t SfInterfaceBoxColors[4];
     extern long gHealthMsg[3], gArmorMsg[3], gTargetMsg, D_80116280;
-    extern uint8_t SfRadarTextSprites[836];
+    extern uint8_t SfRadarTextSprites[SF_RADAR_TEXT_SPRITES * 44];
     extern int32_t rcos(int32_t);
     extern uint16_t TextAddPersistentString(char *, void *, int16_t, int16_t);
     extern int32_t TextReplaceString(uint16_t, char *);
@@ -1662,7 +1662,7 @@ void InterfaceMetersUpdate(void)
                 SfRadarTextIds[0] = TextReplaceString(SfRadarTextIds[0], text);
             }
         } else {
-            SfRadarTextIds[0] = TextAddPersistentString(text, SfRadarTextSprites, -172, -102);
+            SfRadarTextIds[0] = TextAddPersistentString(text, SfRadarTextSprites, -172, -102 - SF_HUD_VERTICAL_OFFSET);
             if (SfRadarTextIds[0] != str)
                 SET_TINT(SfRadarTextIds[0]);
         }
@@ -1733,7 +1733,7 @@ void InterfaceMetersUpdate(void)
     str = SfRadarTextIds[1];
     if (str == 0xffff) {
         if (level >= 0) {
-            uint16_t id = TextAddPersistentString((char *)(uintptr_t)gTargetMsg, &SfRadarTextSprites[6 * 44], -172, -72);
+            uint16_t id = TextAddPersistentString((char *)(uintptr_t)gTargetMsg, &SfRadarTextSprites[SF_RADAR_TARGET_OFFSET * 44], -172, -72 - SF_HUD_VERTICAL_OFFSET);
             SfRadarTextIds[1] = id;
             if (id != 0xffff)
                 SET_TINT(id);
@@ -1789,7 +1789,7 @@ void InterfaceMetersUpdate(void)
     shown = SfInterfaceSlideRows[28].p.vx - SfInterfaceSlideRows[27].p.vx;
     if (str == 0xffff) {
         if (level > 0) {
-            uint16_t id = TextAddPersistentString((char *)(uintptr_t)D_80116280, &SfRadarTextSprites[12 * 44], -172, -87);
+            uint16_t id = TextAddPersistentString((char *)(uintptr_t)D_80116280, &SfRadarTextSprites[SF_RADAR_DANGER_OFFSET * 44], -172, -87 - SF_HUD_VERTICAL_OFFSET);
             SfRadarTextIds[2] = id;
             if (id != 0xffff)
                 SET_TINT(id);
@@ -3055,7 +3055,7 @@ void InterfaceStartCountdown(int16_t seconds, int16_t step, int32_t callback)
     SfCountdownCallback = callback;
     SfCountdownTimer = seconds * 20;
     SfCountdownStep = step * 20;
-    SfCountdownTextId = (uint16_t)TextAddPersistentString(gCountdownFmt[0], SfCountdownText, -153, 50);
+    SfCountdownTextId = (uint16_t)TextAddPersistentString(gCountdownFmt[0], SfCountdownText, -153, 50 + SF_HUD_VERTICAL_OFFSET);
     TextSetStringJustification(SfCountdownTextId, 0);
     SysPostMessage(15, 4, 0xfffe, 0xfffe, 0, 0, 0, 0);
     InterfaceCountdownDisplay();

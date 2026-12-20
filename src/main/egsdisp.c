@@ -646,11 +646,11 @@ void iEGSDisplayFromLetterbox(void (*callback)(void))
     for (i = 0; i < 3; i++) {
         rect = SfData_8012D698[i].rect;
         if (callback == 0) {
-            while (rect[3] < 240) {
+            while (rect[3] < SF_VIEW_HEIGHT) {
                 rect[3] += 4;
                 rect[1] -= 2;
             }
-        } else if (rect[3] < 240) {
+        } else if (rect[3] < SF_VIEW_HEIGHT) {
             pending = 1;
             rect[3] += 4;
             rect[1] -= 2;
@@ -1552,9 +1552,9 @@ void EGSDisplaySortFade(uint32_t **ot)
             *((uint8_t *)t + 3) = 3;
             t->code = 0x60;
             t->x0 = -0xD0;
-            t->y0 = -0x88;
+            t->y0 = -SF_VIEW_HEIGHT / 2 - 16;
             t->w = 0x1A0;
-            t->h = 0x110;
+            t->h = SF_VIEW_HEIGHT + 32;
             t->code |= 2;
             SetDrawMode(m, 0, 1, GetTPage(1, 2, 0, 0) & 0xFFFF, 0);
         }
@@ -1775,9 +1775,9 @@ void EGSDisplaySortFogScrim(uint32_t primitiveClass, uint32_t flags, int32_t mod
         tile.len = 3;
         tile.code = 0x60;
         tile.x0 = -208;
-        tile.y0 = -136;
+        tile.y0 = -SF_VIEW_HEIGHT / 2 - 16;
         tile.w = 416;
-        tile.h = 272;
+        tile.h = SF_VIEW_HEIGHT + 32;
         tile.code |= 2;
         tile.r0 = infrared ? 0 : FOG->red;
         tile.g0 = infrared ? brightest : FOG->green;
@@ -3798,11 +3798,11 @@ void iEGSDisplayToLetterbox(void (*callback)(void))
     for (i = 0; i < 3; i++) {
         rect = SfData_8012D698[i].rect;
         if (callback == 0) {
-            while (rect[3] > 160) {
+            while (rect[3] > SF_LETTERBOX_HEIGHT) {
                 rect[3] -= 4;
                 rect[1] += 2;
             }
-        } else if (rect[3] > 160) {
+        } else if (rect[3] > SF_LETTERBOX_HEIGHT) {
             pending = 1;
             rect[3] -= 4;
             rect[1] += 2;
