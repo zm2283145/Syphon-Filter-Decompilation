@@ -1077,6 +1077,28 @@ assembly inside the verified C and retain explicit compiler steering.
 The US grandfathered registry is unchanged. There is no additional
 assembly, allocation, Data, SDK or overlay credit.
 
+Round67 verifies **54 more functions and 16,100 code bytes in each of
+PAL English, French, German and Spanish** against published US source
+`495c73d31bedd96a755af44c1d5e98351a7c81dc`. The Italian ledger supplies
+the candidate list. The four new proof manifests cover
+[English](../regional/proofs/SCES_019.10_MAIN/round67-000.json),
+[French](../regional/proofs/SCES_019.11_MAIN/round67-000.json),
+[German](../regional/proofs/SCES_019.12_MAIN/round67-000.json) and
+[Spanish](../regional/proofs/SCES_019.14_MAIN/round67-000.json).
+
+Each release has 59 unique windows that pair a new function with an
+existing neighbor on the same side in US 1.0, Italian and the target
+release. Two uncached compilations per release reproduce the complete
+bodies, including the two forced scratch calls from `AnimateProcess`
+to `AnimateAimArmPose`. The proof checks named relocations against
+the existing bindings and follows branch targets and delay slots.
+Full regional C ledger checks and reports retain every prior matched unit,
+overlay and core byte denominator. Splitting unmatched spans adds 32
+provisional boundaries per release relative to the previous reports.
+The prior README overstated the French, German and Spanish provisional
+counts by one. The table now uses the generated report counts.
+The batch adds no unique C or data credit.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
@@ -1760,11 +1782,11 @@ a required provider after a failed comparison.
 
 | PAL build | Linked functions | Code bytes | Initialized bytes | Startup-cleared bytes |
 | --- | ---: | ---: | ---: | ---: |
-| English | 660 | 131,504 | 20,706 | 11,217 |
-| French | 656 | 130,248 | 20,698 | 11,205 |
-| German | 656 | 130,248 | 20,698 | 11,205 |
+| English | 676 | 138,764 | 20,706 | 11,239 |
+| French | 672 | 137,508 | 20,698 | 11,227 |
+| German | 672 | 137,508 | 20,698 | 11,227 |
 | Italian | 743 | 144,948 | 20,842 | 34,096 |
-| Spanish | 656 | 130,248 | 20,698 | 11,205 |
+| Spanish | 672 | 137,508 | 20,698 | 11,227 |
 
 These partial ELF totals use all three options. Identical counts can
 cover different addresses and code fingerprints. Each version must
