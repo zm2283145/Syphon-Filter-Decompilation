@@ -1,0 +1,1422 @@
+{
+ "schema_version": 1,
+ "version": "SCES_019.10_MAIN",
+ "executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
+ "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+ "common_evidence": {
+  "us_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+  "us_gp": "0x80115C68",
+  "italian_executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+  "regional_gp": "0x801168fc",
+  "method": "Require unique original bodies, exact US, Italian and regional links, a retained adjacent function on the same side in all three originals, decoded relocations against existing bindings and a complete control flow check including delay slots. Recompile with the local version switch and compare both focused links before promotion.",
+  "credit": "Shared published C. No unique reconstructed C, data or overlay credit."
+ },
+ "functions": [
+  {
+   "name": "GameFuzzyXZDistancePoint2Point",
+   "proof": {
+    "round": "round68",
+    "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+    "full_function_sha256": "a80c3d627b6c1debd39ead44ad1d5686694b1256328ab6d56915d0f8e48b7ef5",
+    "us_address": "0x80016B14",
+    "address": "0x80017090",
+    "size": 132,
+    "original_entry_evidence": [
+     {
+      "name": "GameSysTableHook",
+      "side": "before",
+      "us": "0x80016AFC",
+      "italian": "0x80017374",
+      "regional": "0x80017078",
+      "regional_sha256": "d775c460e304cccc25b5612644d5b703fd9fd540a82b6f6bdb00dc8ba19c7f7e",
+      "unique_paired_windows": {
+       "us": {
+        "start": "0x80016AFC",
+        "size": 156,
+        "sha256": "9832cb248c447f5cf5591c643d07aa06373668360c5e5699bfce2ba7ee74db69"
+       },
+       "italian": {
+        "start": "0x80017374",
+        "size": 156,
+        "sha256": "5280f073705f26b4e9fd0da51179599b56aa0c40d065b53d7f17f95d0e6b27b2"
+       },
+       "regional": {
+        "start": "0x80017078",
+        "size": 156,
+        "sha256": "a7c76d3fffa2b17274b0df4401ccfb23150a2b8c8ca6139342001102f24036f7"
+       }
+      }
+     }
+    ],
+    "prior_entry": {
+     "address": "0x80017090",
+     "name": "unidentified_code_80017090",
+     "evidence": [
+      "unidentified_boundary_after_shared_C_function"
+     ]
+    },
+    "italian_address": "0x8001738c",
+    "italian_sha256": "8ca89d238f76dd826888909b52c573e26257c6cf958570912d90a5e94b29c4a4",
+    "regional_unlinked_text_sha256": "63bda0e65cf1c14558d78f66372d1e3335646b18e57d83e8486fffa6271cc0a3",
+    "us_sha256": "038e00df7562692d31c1837866f0f000962aa336ef8b1657834ce562fc9fba81",
+    "regional_sha256": "a80c3d627b6c1debd39ead44ad1d5686694b1256328ab6d56915d0f8e48b7ef5",
+    "us_object_sha256": "771243b631d0e832c0ae4950f2593468cee786118a2c8596578603b7fb822f31",
+    "named_relocations": [],
+    "regional_control_flow": {
+     "default_unknown_transfer": [],
+     "compiler_signed_division_guards": [],
+     "exception_exits": [],
+     "reachable_words_including_delay_slots": 33,
+     "branch_and_jump_edges": [
+      [
+       16,
+       28
+      ],
+      [
+       44,
+       60
+      ],
+      [
+       68,
+       80
+      ],
+      [
+       84,
+       100
+      ],
+      [
+       92,
+       124
+      ],
+      [
+       108,
+       124
+      ]
+     ],
+     "calls": [],
+     "returns": [
+      124
+     ]
+    }
+   }
+  },
+  {
+   "name": "PlayerClimbDownCAS",
+   "proof": {
+    "round": "round68",
+    "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+    "full_function_sha256": "799dbd2cd5a4bdece5fadee11946c93f0ca73abc523676df16cfe0cc42bda5a6",
+    "us_address": "0x80024E84",
+    "address": "0x8002540c",
+    "size": 272,
+    "original_entry_evidence": [
+     {
+      "name": "PlayerOpenDoorCASAnimCB",
+      "side": "after",
+      "us": "0x80024F94",
+      "italian": "0x80025818",
+      "regional": "0x8002551c",
+      "regional_sha256": "1da4bae8ca441d44c04f3c4367fdf86ee5ae5a24ba8f698f009215e0b505d203",
+      "unique_paired_windows": {
+       "us": {
+        "start": "0x80024E84",
+        "size": 376,
+        "sha256": "54a44b28a04d0fc33c36f78814d74a164220cc83b280494bf4a37bb3c545a97e"
+       },
+       "italian": {
+        "start": "0x80025708",
+        "size": 376,
+        "sha256": "bcb537bdb0247165ceca2b35f64eba779d7699bc2c8f650dca87a141d43991a3"
+       },
+       "regional": {
+        "start": "0x8002540c",
+        "size": 376,
+        "sha256": "303776bf533c98a9ce37054fed081a4be809e1ba09809ff225af5cf31c5d677b"
+       }
+      }
+     }
+    ],
+    "prior_entry": null,
+    "italian_address": "0x80025708",
+    "italian_sha256": "d324f3e29583d13809d4c0efed06eafc50b1544e65d9711a1440da14c5fc7838",
+    "regional_unlinked_text_sha256": "0fd400a024b544bdd051d4aacf7e3d8e2acd3f0d83f7f4ef00f8bc502dabc618",
+    "us_sha256": "609fdfc4eada87d7a3c1e5f702cf63bb31c92a770ce7adfe047d06f59b8289e1",
+    "regional_sha256": "799dbd2cd5a4bdece5fadee11946c93f0ca73abc523676df16cfe0cc42bda5a6",
+    "us_object_sha256": "c764fb21889565e8cd4ce6f7e6fe28d6ae873acde34325b5121d0b24b15bd35b",
+    "named_relocations": [
+     {
+      "symbol": "gameObjectsInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       32,
+       36
+      ],
+      "addend": 0,
+      "us": "0x80115ccc",
+      "regional": "0x8011695c"
+     },
+     {
+      "symbol": "EGSGeometryFIX_VectorGetAngleFromXZPlane",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       180
+      ],
+      "addend": 0,
+      "us": "0x800e0c00",
+      "regional": "0x800e16d8"
+     },
+     {
+      "symbol": "ratan2",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       196
+      ],
+      "addend": 0,
+      "us": "0x800ec124",
+      "regional": "0x800ecdac"
+     },
+     {
+      "symbol": "CollisionGobjReleaseModeGrabCAS",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       224
+      ],
+      "addend": 0,
+      "us": "0x8006f854",
+      "regional": "0x8006feb0"
+     },
+     {
+      "symbol": "CASRequestAction",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       236
+      ],
+      "addend": 0,
+      "us": "0x80028f3c",
+      "regional": "0x800294c4"
+     }
+    ],
+    "regional_control_flow": {
+     "default_unknown_transfer": [],
+     "compiler_signed_division_guards": [],
+     "exception_exits": [],
+     "reachable_words_including_delay_slots": 68,
+     "branch_and_jump_edges": [],
+     "calls": [
+      [
+       180,
+       "0x800e16d8"
+      ],
+      [
+       196,
+       "0x800ecdac"
+      ],
+      [
+       224,
+       "0x8006feb0"
+      ],
+      [
+       236,
+       "0x800294c4"
+      ]
+     ],
+     "returns": [
+      264
+     ]
+    }
+   }
+  },
+  {
+   "name": "InterfaceSetChasePointerTarget",
+   "proof": {
+    "round": "round68",
+    "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+    "full_function_sha256": "8b5b59e6ae5c62ae377bb619bf583a411c320f31e08991311541692697892ef2",
+    "us_address": "0x8003FC44",
+    "address": "0x800402e4",
+    "size": 144,
+    "original_entry_evidence": [
+     {
+      "name": "InterfaceChasePointerOff",
+      "side": "after",
+      "us": "0x8003FCD4",
+      "italian": "0x80040670",
+      "regional": "0x80040374",
+      "regional_sha256": "1753e66bcf83e79e0bb89786637f601171468122c6ba2ad1bdc55f4181a22ca4",
+      "unique_paired_windows": {
+       "us": {
+        "start": "0x8003FC44",
+        "size": 224,
+        "sha256": "7b91e8cec57faf1e7e5c35075bfb21f5a2127c5402bfb1069e8951530f2235ad"
+       },
+       "italian": {
+        "start": "0x800405e0",
+        "size": 224,
+        "sha256": "1c8e60df2ed9c667f0810a7ea50aeed40fa622b12cae0a13546771b8ce5f7ac8"
+       },
+       "regional": {
+        "start": "0x800402e4",
+        "size": 224,
+        "sha256": "26936f7d299df4008ee739fa8348c2fdb9992954b30652cf65b63c9b92f9a0ae"
+       }
+      }
+     }
+    ],
+    "prior_entry": null,
+    "italian_address": "0x800405e0",
+    "italian_sha256": "3257a32c6330ba4d906e913823e24052de954ec903f1a347fafc4ab99ed28179",
+    "regional_unlinked_text_sha256": "d35191892456c12ba7ee8a65952870b055c72b86cce81c3040139b6864c90e61",
+    "us_sha256": "e3e5d378da11ec8f9944e07b01b6d1f09c1ca4a452542700c5a5d65b5bed7cd0",
+    "regional_sha256": "8b5b59e6ae5c62ae377bb619bf583a411c320f31e08991311541692697892ef2",
+    "us_object_sha256": "4705c2270e07600f06bf933e2c7856630ffc448ab5816ad22ee88b695c9e28af",
+    "named_relocations": [
+     {
+      "symbol": "SfInterfaceChasePointer",
+      "kind": "HI16/LO16",
+      "offsets": [
+       12,
+       16
+      ],
+      "addend": 0,
+      "us": "0x8011b308",
+      "regional": "0x8011bef0"
+     },
+     {
+      "symbol": "SfInterfaceChasePointer",
+      "kind": "HI16/LO16",
+      "offsets": [
+       24,
+       28
+      ],
+      "addend": 4,
+      "us": "0x8011b30c",
+      "regional": "0x8011bef4"
+     },
+     {
+      "symbol": "SfInterfaceChasePointer",
+      "kind": "HI16/LO16",
+      "offsets": [
+       36,
+       40
+      ],
+      "addend": 8,
+      "us": "0x8011b310",
+      "regional": "0x8011bef8"
+     },
+     {
+      "symbol": "SfInterfaceChasePointer",
+      "kind": "HI16/LO16",
+      "offsets": [
+       68,
+       72
+      ],
+      "addend": 4,
+      "us": "0x8011b30c",
+      "regional": "0x8011bef4"
+     },
+     {
+      "symbol": "SfInterfaceChasePointer",
+      "kind": "HI16/LO16",
+      "offsets": [
+       76,
+       80
+      ],
+      "addend": 52,
+      "us": "0x8011b33c",
+      "regional": "0x8011bf24"
+     },
+     {
+      "symbol": "sf_lower_radar_enabled_byte",
+      "kind": "GPREL16",
+      "offsets": [
+       100
+      ],
+      "addend": 0,
+      "us": "0x80115f17",
+      "regional": "0x80116b77"
+     },
+     {
+      "symbol": "gInterfaceWindow",
+      "kind": "GPREL16",
+      "offsets": [
+       116
+      ],
+      "addend": 0,
+      "us": "0x80116998",
+      "regional": "0x80117580"
+     },
+     {
+      "symbol": "EGSDisplayAddPoly",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       120
+      ],
+      "addend": 0,
+      "us": "0x800c7bb0",
+      "regional": "0x800c8160"
+     }
+    ],
+    "regional_control_flow": {
+     "default_unknown_transfer": [],
+     "compiler_signed_division_guards": [],
+     "exception_exits": [],
+     "reachable_words_including_delay_slots": 36,
+     "branch_and_jump_edges": [
+      [
+       44,
+       76
+      ],
+      [
+       52,
+       76
+      ],
+      [
+       60,
+       76
+      ],
+      [
+       92,
+       128
+      ],
+      [
+       108,
+       128
+      ]
+     ],
+     "calls": [
+      [
+       120,
+       "0x800c8160"
+      ]
+     ],
+     "returns": [
+      136
+     ]
+    }
+   }
+  },
+  {
+   "name": "WeaponRestoreSaveInfo",
+   "proof": {
+    "round": "round68",
+    "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+    "full_function_sha256": "15b71988e7b3d525f148206a7e9b70b59476714b354f3c888921fb421849a83e",
+    "us_address": "0x80047A0C",
+    "address": "0x80048068",
+    "size": 512,
+    "original_entry_evidence": [
+     {
+      "name": "WeaponGetSaveInfo",
+      "side": "before",
+      "us": "0x800478D0",
+      "italian": "0x80048228",
+      "regional": "0x80047f2c",
+      "regional_sha256": "4e7b3dc537b58e8764eb04ed42348c10568207fcbc708b3df084926740cd3b98",
+      "unique_paired_windows": {
+       "us": {
+        "start": "0x800478D0",
+        "size": 828,
+        "sha256": "e751cbfcae3fdfe54e518f9dec361e358142dfa6107b2582000cb6b290b8fa36"
+       },
+       "italian": {
+        "start": "0x80048228",
+        "size": 828,
+        "sha256": "92ad96251cb19a9fe84e2951f9ef8069f3b21940e03a637765dbf10b31698fbd"
+       },
+       "regional": {
+        "start": "0x80047f2c",
+        "size": 828,
+        "sha256": "b486a3fc6e858a760143e7746eb5b30f5b743ec48685a538a8caa16819854a30"
+       }
+      }
+     }
+    ],
+    "prior_entry": {
+     "address": "0x80048068",
+     "name": "sub_80048068",
+     "evidence": [
+      "direct_JAL_destination_candidate"
+     ]
+    },
+    "italian_address": "0x80048364",
+    "italian_sha256": "057ec1d8bcbe7aacd94077425eacf645cb69ecbe8b382cb358f018b863d604cb",
+    "regional_unlinked_text_sha256": "c9905e8e628db6f556d05b943c6bcc0bd0ebaa4f38bc9bc37af360b672b6ce1d",
+    "us_sha256": "4b761ac051174e31c3b7bb496be1550e718ed8232848c2d9eb5e6d1e9d758f68",
+    "regional_sha256": "15b71988e7b3d525f148206a7e9b70b59476714b354f3c888921fb421849a83e",
+    "us_object_sha256": "7538e110ab70a8e8538cb45537e19cbe0e5fcb8fb9ff479f75b0bd91c7af077b",
+    "named_relocations": [
+     {
+      "symbol": "SfWeaponPickupList",
+      "kind": "HI16/LO16",
+      "offsets": [
+       16,
+       20
+      ],
+      "addend": 0,
+      "us": "0x8012b828",
+      "regional": "0x8012c3d0"
+     },
+     {
+      "symbol": "SfWeaponPickupInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       60,
+       68
+      ],
+      "addend": 0,
+      "us": "0x80127ce8",
+      "regional": "0x801288b8"
+     },
+     {
+      "symbol": "SfWeaponPickupFrames",
+      "kind": "HI16/LO16",
+      "offsets": [
+       80,
+       84
+      ],
+      "addend": 0,
+      "us": "0x8011c97c",
+      "regional": "0x8011d564"
+     },
+     {
+      "symbol": "rand",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       180
+      ],
+      "addend": 0,
+      "us": "0x800ec8f4",
+      "regional": "0x800ed57c"
+     },
+     {
+      "symbol": "rand",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       244
+      ],
+      "addend": 0,
+      "us": "0x800ec8f4",
+      "regional": "0x800ed57c"
+     },
+     {
+      "symbol": "rand",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       264
+      ],
+      "addend": 0,
+      "us": "0x800ec8f4",
+      "regional": "0x800ed57c"
+     },
+     {
+      "symbol": "GTEMath_VectorNormal",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       288
+      ],
+      "addend": 0,
+      "us": "0x800c720c",
+      "regional": "0x800c77bc"
+     },
+     {
+      "symbol": "OuterProduct12",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       304
+      ],
+      "addend": 0,
+      "us": "0x800eba78",
+      "regional": "0x800ec700"
+     },
+     {
+      "symbol": "gWeaponInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       404,
+       412
+      ],
+      "addend": 4,
+      "us": "0x8010c388",
+      "regional": "0x8010cea0"
+     },
+     {
+      "symbol": "SfWeaponPickupDefaultData",
+      "kind": "GPREL16",
+      "offsets": [
+       424
+      ],
+      "addend": 0,
+      "us": "0x801168e0",
+      "regional": "0x801174c8"
+     }
+    ],
+    "regional_control_flow": {
+     "default_unknown_transfer": [],
+     "compiler_signed_division_guards": [],
+     "exception_exits": [],
+     "reachable_words_including_delay_slots": 128,
+     "branch_and_jump_edges": [
+      [
+       72,
+       436
+      ],
+      [
+       164,
+       384
+      ],
+      [
+       172,
+       384
+      ],
+      [
+       192,
+       204
+      ],
+      [
+       256,
+       284
+      ],
+      [
+       276,
+       244
+      ],
+      [
+       396,
+       424
+      ],
+      [
+       416,
+       444
+      ],
+      [
+       428,
+       444
+      ],
+      [
+       460,
+       52
+      ]
+     ],
+     "calls": [
+      [
+       180,
+       "0x800ed57c"
+      ],
+      [
+       244,
+       "0x800ed57c"
+      ],
+      [
+       264,
+       "0x800ed57c"
+      ],
+      [
+       288,
+       "0x800c77bc"
+      ],
+      [
+       304,
+       "0x800ec700"
+      ]
+     ],
+     "returns": [
+      504
+     ]
+    }
+   }
+  },
+  {
+   "name": "NPCOpenDoor",
+   "proof": {
+    "round": "round68",
+    "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+    "full_function_sha256": "d1eb7494df766c6644c3addafd0190ce7b9c6c173d0b46940af9dc44aa8fd84d",
+    "us_address": "0x8005B640",
+    "address": "0x8005bc9c",
+    "size": 216,
+    "original_entry_evidence": [
+     {
+      "name": "NPCSwitch",
+      "side": "before",
+      "us": "0x8005B4F4",
+      "italian": "0x8005be4c",
+      "regional": "0x8005bb50",
+      "regional_sha256": "09b9ef7bfa31d740c5d4a2c784fb4a29767aeabed42731b328953fc38a81f4e9",
+      "unique_paired_windows": {
+       "us": {
+        "start": "0x8005B4F4",
+        "size": 548,
+        "sha256": "1dbd16be83af03934f960b3035e46366f9328a1e33f11ec5b2fc077cc471f214"
+       },
+       "italian": {
+        "start": "0x8005be4c",
+        "size": 548,
+        "sha256": "f31d90aa8e49bcbc64cfb7b4fd5708557cb32955906a1a6cbda4deb6be02af57"
+       },
+       "regional": {
+        "start": "0x8005bb50",
+        "size": 548,
+        "sha256": "6e63fd854395f8cfed4e1c455fcd4eb70c04f88885d73037e6e77f1ea9e8eebb"
+       }
+      }
+     }
+    ],
+    "prior_entry": {
+     "address": "0x8005BC9C",
+     "name": "unidentified_code_8005BC9C",
+     "evidence": [
+      "unidentified_boundary_after_shared_C_function"
+     ]
+    },
+    "italian_address": "0x8005bf98",
+    "italian_sha256": "da09584ea5752c123be83ad61f16dc1764ae9e8db28328ae722d9ea35e9271f7",
+    "regional_unlinked_text_sha256": "0e8b364cfaaafca0a1416f52b3ce953643131f4bd38879922a0079abc43a82f3",
+    "us_sha256": "3ba2666b51fb6b56e9d565e4c37218eab291e23e45bb652209226c7c621714b7",
+    "regional_sha256": "d1eb7494df766c6644c3addafd0190ce7b9c6c173d0b46940af9dc44aa8fd84d",
+    "us_object_sha256": "6677048ea142b3569178da121e279f26bdbc7f8a1fdf7afa547db28006c33bc3",
+    "named_relocations": [
+     {
+      "symbol": "gameObjectsInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       20,
+       24
+      ],
+      "addend": 0,
+      "us": "0x80115ccc",
+      "regional": "0x8011695c"
+     },
+     {
+      "symbol": "EGSGeometryFIX_VectorGetAngleFromXZPlane",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       128
+      ],
+      "addend": 0,
+      "us": "0x800e0c00",
+      "regional": "0x800e16d8"
+     },
+     {
+      "symbol": "ratan2",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       152
+      ],
+      "addend": 0,
+      "us": "0x800ec124",
+      "regional": "0x800ecdac"
+     },
+     {
+      "symbol": "CASRequestAction",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       188
+      ],
+      "addend": 0,
+      "us": "0x80028f3c",
+      "regional": "0x800294c4"
+     }
+    ],
+    "regional_control_flow": {
+     "default_unknown_transfer": [],
+     "compiler_signed_division_guards": [],
+     "exception_exits": [],
+     "reachable_words_including_delay_slots": 54,
+     "branch_and_jump_edges": [
+      [
+       92,
+       196
+      ],
+      [
+       112,
+       196
+      ]
+     ],
+     "calls": [
+      [
+       128,
+       "0x800e16d8"
+      ],
+      [
+       152,
+       "0x800ecdac"
+      ],
+      [
+       188,
+       "0x800294c4"
+      ]
+     ],
+     "returns": [
+      208
+     ]
+    }
+   }
+  },
+  {
+   "name": "NPCRollTowardPath",
+   "proof": {
+    "round": "round68",
+    "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+    "full_function_sha256": "431742c4af4255722aa25bfc44b1481aac89fc548abc5dcc8f25e66fb5259cf5",
+    "us_address": "0x8005BEB4",
+    "address": "0x8005c510",
+    "size": 488,
+    "original_entry_evidence": [
+     {
+      "name": "NPCThrowGrenade",
+      "side": "before",
+      "us": "0x8005BB74",
+      "italian": "0x8005c4cc",
+      "regional": "0x8005c1d0",
+      "regional_sha256": "1e45ed5cf08beed87b3c63f2588b3be746d70c802d037c02dde7045d48d3239c",
+      "unique_paired_windows": {
+       "us": {
+        "start": "0x8005BB74",
+        "size": 1320,
+        "sha256": "e12e7a8f380a4fecd5f40bd97458b718207ac146aebbe61194d3fbbd05ddd9c9"
+       },
+       "italian": {
+        "start": "0x8005c4cc",
+        "size": 1320,
+        "sha256": "1cb6666a14f77097face413726f9bc64c94e0b15e7bdd63ba38603fb0cceae2f"
+       },
+       "regional": {
+        "start": "0x8005c1d0",
+        "size": 1320,
+        "sha256": "8703f0a949afc69e46bb3fc238cfce137166ba218abb97737cc61e2b4e0c4b9d"
+       }
+      }
+     },
+     {
+      "name": "NPCRollAwayFromPath",
+      "side": "after",
+      "us": "0x8005C09C",
+      "italian": "0x8005c9f4",
+      "regional": "0x8005c6f8",
+      "regional_sha256": "1f5ebba93f148eed09f72373d7633c4dec0da3d0476f336b03d7f47de2ba7a53",
+      "unique_paired_windows": {
+       "us": {
+        "start": "0x8005BEB4",
+        "size": 1016,
+        "sha256": "264bf5c82438019c5447314ff3dc33d9cb296622f44a4ca1cb94d439bcd8cf4d"
+       },
+       "italian": {
+        "start": "0x8005c80c",
+        "size": 1016,
+        "sha256": "d943f49306686dce3c15d8460419d07f173cc9c06dc958f44bcbeb545adf9717"
+       },
+       "regional": {
+        "start": "0x8005c510",
+        "size": 1016,
+        "sha256": "989c3a1378306e043afa03f2ae62c9fd6dde9cc2249f09632126cd007ef551ff"
+       }
+      }
+     }
+    ],
+    "prior_entry": {
+     "address": "0x8005C510",
+     "name": "unidentified_code_8005C510",
+     "evidence": [
+      "unidentified_boundary_after_shared_C_function"
+     ]
+    },
+    "italian_address": "0x8005c80c",
+    "italian_sha256": "6baca5d343f6eb6e677da8a526058ae4708e40ed9a1580a143182eb5179a97a3",
+    "regional_unlinked_text_sha256": "1afed5a9deca12198cb3d0b7b6c45b2d375a3d87afcf39a7b8f79517dc101c4d",
+    "us_sha256": "79bb5d9af8fbd0250c70a2a0a1c9e6534ec7488a02d319e4c6837ae9d15eda2e",
+    "regional_sha256": "431742c4af4255722aa25bfc44b1481aac89fc548abc5dcc8f25e66fb5259cf5",
+    "us_object_sha256": "e5f06686d4379d4cb8e8816e2cae139ae8589f9e44058aa19bfc8fbd673ef337",
+    "named_relocations": [
+     {
+      "symbol": "pathInfo",
+      "kind": "GPREL16",
+      "offsets": [
+       48
+      ],
+      "addend": 0,
+      "us": "0x80116798",
+      "regional": "0x80117398"
+     },
+     {
+      "symbol": "getPointActionLink",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       52
+      ],
+      "addend": 0,
+      "us": "0x8005b3a4",
+      "regional": "0x8005ba00"
+     },
+     {
+      "symbol": "pathInfo",
+      "kind": "GPREL16",
+      "offsets": [
+       72
+      ],
+      "addend": 0,
+      "us": "0x80116798",
+      "regional": "0x80117398"
+     },
+     {
+      "symbol": "NPCPathDeltaToAction",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       116
+      ],
+      "addend": 0,
+      "us": "0x8005b438",
+      "regional": "0x8005ba94"
+     },
+     {
+      "symbol": "pathInfo",
+      "kind": "GPREL16",
+      "offsets": [
+       128
+      ],
+      "addend": 0,
+      "us": "0x80116798",
+      "regional": "0x80117398"
+     },
+     {
+      "symbol": "pointActionMoveMode",
+      "kind": "GPREL16",
+      "offsets": [
+       364
+      ],
+      "addend": 0,
+      "us": "0x80116b50",
+      "regional": "0x80117738"
+     },
+     {
+      "symbol": "CASRequestAction",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       428
+      ],
+      "addend": 0,
+      "us": "0x80028f3c",
+      "regional": "0x800294c4"
+     }
+    ],
+    "regional_control_flow": {
+     "default_unknown_transfer": [],
+     "compiler_signed_division_guards": [],
+     "exception_exits": [],
+     "reachable_words_including_delay_slots": 122,
+     "branch_and_jump_edges": [
+      [
+       40,
+       384
+      ],
+      [
+       376,
+       460
+      ],
+      [
+       396,
+       460
+      ],
+      [
+       416,
+       456
+      ],
+      [
+       448,
+       460
+      ]
+     ],
+     "calls": [
+      [
+       52,
+       "0x8005ba00"
+      ],
+      [
+       116,
+       "0x8005ba94"
+      ],
+      [
+       428,
+       "0x800294c4"
+      ]
+     ],
+     "returns": [
+      480
+     ]
+    }
+   }
+  },
+  {
+   "name": "sub_80066848",
+   "proof": {
+    "round": "round68",
+    "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+    "full_function_sha256": "7d5a4f94b1094ed575bd425d3bfb9f9f939a167a75a0cdf78c57a063deeb8eac",
+    "us_address": "0x80066848",
+    "address": "0x80066ea4",
+    "size": 236,
+    "original_entry_evidence": [
+     {
+      "name": "NPCActivateGobj",
+      "side": "after",
+      "us": "0x80066934",
+      "italian": "0x8006728c",
+      "regional": "0x80066f90",
+      "regional_sha256": "f2c7b0a36667db9cbb9a75dc482362d545d3ab6782e827c1dbd0eaedc42e2e94",
+      "unique_paired_windows": {
+       "us": {
+        "start": "0x80066848",
+        "size": 364,
+        "sha256": "0507dd657afc3cf8d60d598ecf5cbc515affada638e5dec817cf2d1583bb04cc"
+       },
+       "italian": {
+        "start": "0x800671a0",
+        "size": 364,
+        "sha256": "5f5062d5b86238ace7d40cbffbcc3a913b946f83e5081b5bac031b8be20cd9da"
+       },
+       "regional": {
+        "start": "0x80066ea4",
+        "size": 364,
+        "sha256": "932ab9f779bd73f6185cb1f614b06fb5fc56802b5510cbdbaf3513e0d71fa8c7"
+       }
+      }
+     }
+    ],
+    "prior_entry": null,
+    "italian_address": "0x800671a0",
+    "italian_sha256": "c2f2a432e36c029077d319ed454f40168e43ae8994a4346936f4de66df51eba1",
+    "regional_unlinked_text_sha256": "fe3f3fbeeaece3c5359590f89a1fb35f12cbd9bfafdb64412281f935a5eac120",
+    "us_sha256": "d25a5875f88f8ac30aef990ab25915a87261d3c49e189980176ba6d218371fe6",
+    "regional_sha256": "7d5a4f94b1094ed575bd425d3bfb9f9f939a167a75a0cdf78c57a063deeb8eac",
+    "us_object_sha256": "7019d4aeaab138fea9e899d9fd9855891ac90bfa018a0c049e08a7c9f1f32087",
+    "named_relocations": [
+     {
+      "symbol": "gameObjectsInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       28,
+       32
+      ],
+      "addend": 0,
+      "us": "0x80115ccc",
+      "regional": "0x8011695c"
+     },
+     {
+      "symbol": "gameObjectsModelInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       76,
+       80
+      ],
+      "addend": 0,
+      "us": "0x80116b98",
+      "regional": "0x80117780"
+     },
+     {
+      "symbol": "DamageDestroyImmediately",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       212
+      ],
+      "addend": 0,
+      "us": "0x8006a2b8",
+      "regional": "0x8006a914"
+     }
+    ],
+    "regional_control_flow": {
+     "default_unknown_transfer": [],
+     "compiler_signed_division_guards": [],
+     "exception_exits": [],
+     "reachable_words_including_delay_slots": 59,
+     "branch_and_jump_edges": [
+      [
+       56,
+       220
+      ],
+      [
+       64,
+       220
+      ],
+      [
+       108,
+       220
+      ],
+      [
+       116,
+       220
+      ],
+      [
+       176,
+       220
+      ],
+      [
+       204,
+       220
+      ]
+     ],
+     "calls": [
+      [
+       212,
+       "0x8006a914"
+      ]
+     ],
+     "returns": [
+      228
+     ]
+    }
+   }
+  },
+  {
+   "name": "SaveGetHighestLevel",
+   "proof": {
+    "round": "round68",
+    "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+    "full_function_sha256": "536ec8ef1544fcf0fbbef77929e1f9a93898232d63b7d0778964825b4458814f",
+    "us_address": "0x800934DC",
+    "address": "0x80093a8c",
+    "size": 84,
+    "original_entry_evidence": [
+     {
+      "name": "SaveIsPlayerVirginal",
+      "side": "after",
+      "us": "0x80093530",
+      "italian": "0x80093bc8",
+      "regional": "0x80093ae0",
+      "regional_sha256": "5180c1dc027407b34ee71eeb89dc4f1263d3814daae5bc3ffed607ed029c83e2",
+      "unique_paired_windows": {
+       "us": {
+        "start": "0x800934DC",
+        "size": 100,
+        "sha256": "28447c8c157de5636bd524c8a84ddaaf02ff71ff8d5bdf2aaf84580d0c84494b"
+       },
+       "italian": {
+        "start": "0x80093b74",
+        "size": 100,
+        "sha256": "a176495a5ffb354843d257004313be1558dcadc591d7b435c3367df6084444b6"
+       },
+       "regional": {
+        "start": "0x80093a8c",
+        "size": 100,
+        "sha256": "b0f80f02d03ec52b3a2db39883015e93aec2a14349f692e34e64602f6d234ecf"
+       }
+      }
+     }
+    ],
+    "prior_entry": null,
+    "italian_address": "0x80093b74",
+    "italian_sha256": "a71b4325a314d33b7035ae701a6d3f5ed629886f63c1630d17a8af774c5285dd",
+    "regional_unlinked_text_sha256": "d05442e4c5353647686f065e7955d86eb2e077c0c1a0f79bbd464bedae4b7e68",
+    "us_sha256": "efb64cec12fc6677dd732be52669ebe528adbbf12fcf9954fd3d022441649a8d",
+    "regional_sha256": "536ec8ef1544fcf0fbbef77929e1f9a93898232d63b7d0778964825b4458814f",
+    "us_object_sha256": "70114645d275d1ebc9d6b5821a64fc68e83c205d12a9b2e4140580848b9bd1e8",
+    "named_relocations": [
+     {
+      "symbol": "mLevelData",
+      "kind": "HI16/LO16",
+      "offsets": [
+       0,
+       4
+      ],
+      "addend": 0,
+      "us": "0x801217bc",
+      "regional": "0x80122384"
+     },
+     {
+      "symbol": "gSysInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       12,
+       16
+      ],
+      "addend": 0,
+      "us": "0x80130c88",
+      "regional": "0x80131810"
+     }
+    ],
+    "regional_control_flow": {
+     "default_unknown_transfer": [],
+     "compiler_signed_division_guards": [],
+     "exception_exits": [],
+     "reachable_words_including_delay_slots": 21,
+     "branch_and_jump_edges": [
+      [
+       32,
+       64
+      ]
+     ],
+     "calls": [],
+     "returns": [
+      76
+     ]
+    }
+   }
+  },
+  {
+   "name": "sub_800C5DEC",
+   "proof": {
+    "round": "round68",
+    "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+    "full_function_sha256": "d979e8c27732b8f3432966ddbb14927cb911471d36aaa161dad1be583713c692",
+    "us_address": "0x800C5DEC",
+    "address": "0x800c639c",
+    "size": 80,
+    "original_entry_evidence": [
+     {
+      "name": "sub_800C5E3C",
+      "side": "after",
+      "us": "0x800C5E3C",
+      "italian": "0x800c64d4",
+      "regional": "0x800c63ec",
+      "regional_sha256": "39da8d5512291acf726304c787c12e6c330abf251f0c639596ad9d8d5bb1accc",
+      "unique_paired_windows": {
+       "us": {
+        "start": "0x800C5DEC",
+        "size": 120,
+        "sha256": "5c14ad8bca34576e549306255de5b9be8406b1b57a9c42c8e63194e92f6f742e"
+       },
+       "italian": {
+        "start": "0x800c6484",
+        "size": 120,
+        "sha256": "874969ff5e21d6bcb4d9d21fffd8d55c91a5c1f17961b66bb5c5bd9fa54c6ff1"
+       },
+       "regional": {
+        "start": "0x800c639c",
+        "size": 120,
+        "sha256": "97cde891fd406e401d0e8e6c8c6ded64b2ed67c701b50d726c2eec159f6926d6"
+       }
+      }
+     }
+    ],
+    "prior_entry": null,
+    "italian_address": "0x800c6484",
+    "italian_sha256": "097c0828ad2ffa606ab1c1e60b889403d6fd85031269c8da9b4e9dc66dee8906",
+    "regional_unlinked_text_sha256": "5b78a070dae47f30e6f01d207d00de54cad201d19e54be57b4a0bbf62d3e817c",
+    "us_sha256": "f6ca93e40047a59d2844972d96aea610d4bcab2d937acf28bb6574810c9da21f",
+    "regional_sha256": "d979e8c27732b8f3432966ddbb14927cb911471d36aaa161dad1be583713c692",
+    "us_object_sha256": "ac5b59084d4c5f92c2eab54e3b138a64e70311d748ca17825ac18ffa387004a9",
+    "named_relocations": [
+     {
+      "symbol": "SfData_80121FE8",
+      "kind": "HI16/LO16",
+      "offsets": [
+       20,
+       24
+      ],
+      "addend": 2,
+      "us": "0x80121fea",
+      "regional": "0x80122bb2"
+     }
+    ],
+    "regional_control_flow": {
+     "default_unknown_transfer": [],
+     "compiler_signed_division_guards": [],
+     "exception_exits": [],
+     "reachable_words_including_delay_slots": 20,
+     "branch_and_jump_edges": [],
+     "calls": [],
+     "returns": [
+      72
+     ]
+    }
+   }
+  },
+  {
+   "name": "EGSDisplayStopTextureAnimation",
+   "proof": {
+    "round": "round68",
+    "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+    "full_function_sha256": "7d199c10f14d063e096eac8f5de15adf2b8c0b60f11648226364f50dcb64216e",
+    "us_address": "0x800CC8C0",
+    "address": "0x800ccee8",
+    "size": 72,
+    "original_entry_evidence": [
+     {
+      "name": "EGSDisplayInitBillboardAnimation",
+      "side": "after",
+      "us": "0x800CC908",
+      "italian": "0x800cd018",
+      "regional": "0x800ccf30",
+      "regional_sha256": "5d9a1acc08d86accb847701024f0d107946ca7e7d94a1e015e42b56389461224",
+      "unique_paired_windows": {
+       "us": {
+        "start": "0x800CC8C0",
+        "size": 376,
+        "sha256": "5dea4fd5095ce57072333864623543dea43b8c0ab5fc34326eba80326fa26aec"
+       },
+       "italian": {
+        "start": "0x800ccfd0",
+        "size": 376,
+        "sha256": "12f46b065cb431de91715c1690c74c3382e1971cc918057c8017b16a7ac74a5c"
+       },
+       "regional": {
+        "start": "0x800ccee8",
+        "size": 376,
+        "sha256": "d6d428351ef0bf5c7f2c083ee05946aa44523d2e004a443e46c702ef6f4705e8"
+       }
+      }
+     }
+    ],
+    "prior_entry": null,
+    "italian_address": "0x800ccfd0",
+    "italian_sha256": "c6ef18c3502bbd8b02acc8f3a121d12874a865bd75e402cb454266c7596dd940",
+    "regional_unlinked_text_sha256": "7adf7a86ba3f0c149d4da91e2733b514e4c5316141ea8b1974ba929bc460daf1",
+    "us_sha256": "132759c1d88f9aa50e02088577f329b3913f58d376ff692a401d4c2ac9a51916",
+    "regional_sha256": "7d199c10f14d063e096eac8f5de15adf2b8c0b60f11648226364f50dcb64216e",
+    "us_object_sha256": "a520cae10e96bfa90c3be3a62ea380e38ce0d5526c5d8864a659e53beea7ccf7",
+    "named_relocations": [
+     {
+      "symbol": "gTextureAnimationList",
+      "kind": "HI16/LO16",
+      "offsets": [
+       28,
+       32
+      ],
+      "addend": 0,
+      "us": "0x8011647c",
+      "regional": "0x8011704c"
+     },
+     {
+      "symbol": "EGSListRemove",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       36
+      ],
+      "addend": 0,
+      "us": "0x800de6e0",
+      "regional": "0x800df1b8"
+     }
+    ],
+    "regional_control_flow": {
+     "default_unknown_transfer": [],
+     "compiler_signed_division_guards": [],
+     "exception_exits": [],
+     "reachable_words_including_delay_slots": 18,
+     "branch_and_jump_edges": [
+      [
+       4,
+       52
+      ],
+      [
+       20,
+       56
+      ],
+      [
+       44,
+       56
+      ]
+     ],
+     "calls": [
+      [
+       36,
+       "0x800df1b8"
+      ]
+     ],
+     "returns": [
+      64
+     ]
+    }
+   }
+  },
+  {
+   "name": "EGSGeometryINT_PlaneGetY",
+   "proof": {
+    "round": "round68",
+    "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+    "full_function_sha256": "f4660a5dc1d3c9ee36388d5c8e070bd545bfe3344147406f3335391051b66da9",
+    "us_address": "0x800E1C18",
+    "address": "0x800e26f0",
+    "size": 256,
+    "original_entry_evidence": [
+     {
+      "name": "EGSGeometry_FaceGetUnitNormal",
+      "side": "after",
+      "us": "0x800E1D18",
+      "italian": "0x800e2838",
+      "regional": "0x800e27f0",
+      "regional_sha256": "d51389f4aefdc87be6454aa6158d83222cc8c3dd5a7ff5cfafdba4846ccdcf22",
+      "unique_paired_windows": {
+       "us": {
+        "start": "0x800E1C18",
+        "size": 340,
+        "sha256": "25c7454bb8140810be64e2d8a7cece921b5dfcaf1013f9efb0959f21edf11211"
+       },
+       "italian": {
+        "start": "0x800e2738",
+        "size": 340,
+        "sha256": "d344221bc087e9722ed36c2c8b8454ee09b94996e167129f9259193fc1699f8e"
+       },
+       "regional": {
+        "start": "0x800e26f0",
+        "size": 340,
+        "sha256": "da629db4aab165584cf959c571e503a9fc9d0a83cee8e05ed8405dc6d6c15dfe"
+       }
+      }
+     }
+    ],
+    "prior_entry": null,
+    "italian_address": "0x800e2738",
+    "italian_sha256": "13fd4872086197bee0b25515164309cebb3475cf5e9605c227b467e54fe6eb0f",
+    "regional_unlinked_text_sha256": "feada3f8842dfc7b4ae5865550bc01574be60dc72a2fd0834d146905ebea633c",
+    "us_sha256": "26b4bbb09aad37dc25233a4d02f8a28a8a9c77f321d5f17c34e8830976196abf",
+    "regional_sha256": "f4660a5dc1d3c9ee36388d5c8e070bd545bfe3344147406f3335391051b66da9",
+    "us_object_sha256": "64382c9a93043728ed454a43203bbdd0cad3059dab7ffccc3c93ba0b1502f316",
+    "named_relocations": [],
+    "regional_control_flow": {
+     "default_unknown_transfer": [],
+     "compiler_signed_division_guards": [
+      {
+       "division_offset": 184,
+       "dividend_register": 3,
+       "divisor_register": 8,
+       "result_register": 3,
+       "result_operation": "quotient",
+       "zero_exception_offset": 196,
+       "overflow_exception_offset": 220,
+       "result_offset": 224
+      }
+     ],
+     "exception_exits": [
+      {
+       "offset": 196,
+       "division_offset": 184,
+       "break_code": 7,
+       "kind": "division_by_zero"
+      },
+      {
+       "offset": 220,
+       "division_offset": 184,
+       "break_code": 6,
+       "kind": "signed_division_overflow"
+      }
+     ],
+     "reachable_words_including_delay_slots": 64,
+     "branch_and_jump_edges": [
+      [
+       76,
+       240
+      ],
+      [
+       188,
+       200
+      ],
+      [
+       204,
+       224
+      ],
+      [
+       212,
+       224
+      ],
+      [
+       232,
+       248
+      ]
+     ],
+     "calls": [],
+     "returns": [
+      248
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1099,6 +1099,24 @@ The prior README overstated the French, German and Spanish provisional
 counts by one. The table now uses the generated report counts.
 The batch adds no unique C or data credit.
 
+Round68 adds **11 functions and 2,492 code bytes in each of PAL
+English, French, German and Spanish**. The established Italian matches
+supply the reference for these four proof manifests in
+[English](../regional/proofs/SCES_019.10_MAIN/round68-000.json),
+[French](../regional/proofs/SCES_019.11_MAIN/round68-000.json),
+[German](../regional/proofs/SCES_019.12_MAIN/round68-000.json) and
+[Spanish](../regional/proofs/SCES_019.14_MAIN/round68-000.json).
+
+Each release has twelve unique adjacent pairs across US 1.0, Italian
+and the selected executable. Two uncached focused builds reproduce the
+same functions, object files and linked bodies. Full ledger checks and
+two report passes preserve all previous matches, overlay results and
+code denominators. Splitting unmatched ranges adds ten provisional
+boundaries per release. Seven new C functions enter each joint link,
+including `NPCOpenDoor`, `PlayerClimbDownCAS` and `SaveGetHighestLevel`.
+This uses the same published US source as Round67 and adds no unique
+C or data credit.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
@@ -1858,11 +1876,11 @@ a required provider after a failed comparison.
 
 | PAL build | Linked functions | Code bytes | Initialized bytes | Startup-cleared bytes |
 | --- | ---: | ---: | ---: | ---: |
-| English | 723 | 159,088 | 22,170 | 15,895 |
-| French | 719 | 157,832 | 22,162 | 15,883 |
-| German | 719 | 157,832 | 22,162 | 15,883 |
+| English | 730 | 160,616 | 22,170 | 15,895 |
+| French | 726 | 159,360 | 22,162 | 15,883 |
+| German | 726 | 159,360 | 22,162 | 15,883 |
 | Italian | 826 | 184,004 | 22,370 | 38,752 |
-| Spanish | 719 | 157,832 | 22,162 | 15,883 |
+| Spanish | 726 | 159,360 | 22,162 | 15,883 |
 
 These partial ELF totals use all three options. Identical counts can
 cover different addresses and code fingerprints. Each version must
