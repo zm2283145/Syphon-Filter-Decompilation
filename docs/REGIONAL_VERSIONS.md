@@ -981,6 +981,21 @@ Before adding this function, fresh builds of all seven regional profiles
 reproduced their prior reports and summaries byte for byte. Only the shared
 tool provenance changed in that checkpoint.
 
+Round61 verifies **seven Italian functions and 5,984 bytes**. The
+[proof](../regional/proofs/SCES_019.13_MAIN/round61-000.json)
+includes two uncached builds of 35 complete functions. The original global
+message records 18 and 19 select `ParticleUpdate` and `GameReactivateTerrain`.
+Two calls from `MovementUpdateAfterDisplay` identify `AnimateProcess`.
+The camera dispatch entries, the objective callback exchange and its
+consumer supply further independent checks.
+
+The sniper HUD uses the localized messages and aliases records 8 through
+15 of the existing bar array. The difficulty message also matches its
+Italian pointer and text. The terrain stack switch contributes 24 original
+assembly bytes. Three routines retain forced scratch calls, including two
+grandfathered US cases. These matches add no unique C, data or overlay
+credit.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
