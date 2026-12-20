@@ -1217,6 +1217,20 @@ placement without assuming the other banks are present.
 The checks do not establish the targets of runtime callback pointers.
 They add no code or initialized data to the ordinary totals.
 
+`InterfaceAnimate` walks seven four-byte callbacks at `0x80011B8C`.
+`InterfaceMetersUpdate` uses byte loads into a separate eight-byte
+visibility table at `0x80011BA8`. The joint inputs split at that
+boundary, preserving all seven original callback relocations.
+
+`InterfaceSetup` copies a 44-byte backdrop, builds four 24-byte radar
+lines and four 36-byte meter boxes. Its three calls to
+`TextSpriteInitialize` pass six weapon sprites, eight countdown sprites
+and 19 radar sprites. The initializer stores words at offsets zero
+and 40 and advances both pointers by 44. These buffers are part of
+startup-cleared MAIN storage. The separate queue image now checks
+`InterfaceMetersUpdate`, `InterfaceStartCountdown`, its camera wrapper
+and the countdown start callback.
+
 `StringContactMeiXingMsg` selects a button from the nine labels at
 `0x8010BB18`. Its longest formatted contact prompt uses 18 literal bytes,
 a three-byte button, a nine-byte name and a terminator. The link covers

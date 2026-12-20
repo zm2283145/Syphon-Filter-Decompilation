@@ -464,6 +464,51 @@ def display_storage(targets):
     yield 0x8011c138, 36 * 24, ('MAIN', name, 0x864, 'SfTargetCursorPolys')
 
 
+def hud_storage(targets):
+    """Recover the HUD sprite and polygon arrays from startup calls and the builders."""
+    setup = 'InterfaceSetup'
+
+    def check(off, *words):
+        check_storage_words(targets, 'MAIN', setup, off, *words)
+
+    # Copy two 16-byte groups, then the three remaining words of sprite zero.
+    check(0x17c, 0x3c158012, 0x26b5b360, 0x02a03821, 0x00403021, 0x24c80020,
+          0x8cc20000, 0x8cc30004, 0x8cc40008, 0x8cc5000c, 0xace20000, 0xace30004, 0xace40008,
+          0xace5000c, 0x24c60010, 0x14c8fff6, 0x24e70010, 0x8cc20000, 0x8cc30004, 0x8cc40008,
+          0xace20000, 0xace30004, 0xace40008)
+    yield 0x8011b360, 44, ('MAIN', setup, 0x1a0, 'SfInterfaceBackdrop')
+
+    check(0x3dc, 0x00009821, 0x24140002, 0x3c028012, 0x2442bc70, 0x24510008, 0x00408021, 0x00009021)
+    check(0x400, 0x02002021)
+    check(0x418, 0x0c032052, 0x34e70400, 0xae140004, 0x26100018, 0x92220007, 0x26730001,
+          0x34420002, 0xa2220007, 0x26310018, 0x3c018012, 0x00320821, 0xac20bc70,
+          0x2a620004, 0x1440ffec, 0x26520018)
+    check_storage_words(targets, 'MAIN', 'EGSDisplayBuildLineF', 0x18, 0xac860010, 0x03e00008, 0xac870014)
+    yield 0x8011bc70, 4 * 24, ('MAIN', setup, 0x418, 'SfRadarLinePolysB')
+
+    check(0x5a0, 0x00009821)
+    check(0x6dc, 0x3c028012, 0x2442b4a0, 0x24550008, 0x0040a021, 0xa79002a8, 0xa79002aa, 0xa79002ac, 0x02802021)
+    check(0x73c, 0x0c031f3b, 0xafa30014)
+    check(0x75c, 0xae820004, 0x3c018012, 0x003e0821, 0xac20b4a0)
+    check(0x804, 0x26b50024, 0x26940024, 0x27de0024, 0x8fa90058, 0x26730001,
+          0x25290018, 0xafa90058, 0x8fa90060, 0x2a620004, 0x25290002, 0x1440ffb2, 0xafa90060)
+    check_storage_words(targets, 'MAIN', 'EGSDisplayBuildPoly4F', 0x28, 0x24020004, 0xac820020)
+    yield 0x8011b4a0, 4 * 36, ('MAIN', setup, 0x73c, 'SfInterfaceBoxPolys')
+
+    # TextSpriteInitialize writes the first and last word of each 44-byte sprite.
+    check(0x650, 0x3c108012, 0x2610bed0, 0x02002021, 0xaf820a28, 0xaf820a2c, 0xaf800a20, 0x0c021235, 0x24050006)
+    check(0x6b4, 0x3c048012, 0x2484bfd8, 0x3410ffff, 0xa79002ba, 0x0c021235, 0x24050008,
+          0x3c048012, 0x2484b530, 0x0c021235, 0x24050013)
+    init = 'TextSpriteInitialize'
+    check_storage_words(targets, 'MAIN', init, 8, 0x00809021, 0xafb1001c, 0x24b1ffff)
+    check_storage_words(targets, 'MAIN', init, 0x30, 0x24900028, 0x24020008, 0xae540000)
+    check_storage_words(targets, 'MAIN', init, 0x84, 0x0c0378c7, 0xae000000, 0x2610002c,
+                        0x2631ffff, 0x2402ffff, 0x1622ffe6, 0x2652002c)
+    yield 0x8011bed0, 6 * 44, ('MAIN', setup, 0x668, 'SfWeaponRoundsText')
+    yield 0x8011bfd8, 8 * 44, ('MAIN', setup, 0x6c4, 'SfCountdownText')
+    yield 0x8011b530, 19 * 44, ('MAIN', setup, 0x6d4, 'SfRadarTextSprites')
+
+
 def interface_storage(targets):
     def check(name, offset, *words):
         check_storage_words(targets, 'MAIN', name, offset, *words)
@@ -1924,7 +1969,7 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
                      collision_box_storage, collision_info_storage, sector_collision_storage,
                      fake_face_storage, collision_parameters,
                      reverse_matrix_storage, stream_request_storage,
-                     los_hit_storage, list_storage, target_storage, scrim_rectangles, interface_storage,
+                     los_hit_storage, list_storage, target_storage, scrim_rectangles, interface_storage, hud_storage,
                      strip_storage, controller_storage, save_header_storage, shadow_storage, hmd_ot_storage, fade_storage,
                      sequence_storage, animated_texture_storage, terrain_face_storage,
                      terrain_render_storage, render_light_storage,
@@ -2061,6 +2106,41 @@ def split_callback_lists(units, targets, folder):
     table.path = path
     table.row = dict(table.row, size=len(first), target_sha256=matching.sha(first))
     targets['MAIN', table.name] = first
+
+
+def split_mode_flags(units, targets, folder):
+    """Separate the indexed HUD visibility bytes from seven animation callbacks."""
+    owner, = (u for u in units if u.bank == 'MAIN' and u.name == 'D_80011B8C')
+    share_data_bindings([u for u in units if not u.code and u.path == owner.path])
+    raw = targets['MAIN', owner.name]
+    check_storage_words(targets, 'MAIN', 'InterfaceAnimate', 0x20, 0x24110001, 0x3c108001, 0x26101b8c)
+    check_storage_words(targets, 'MAIN', 'InterfaceAnimate', 0x48, 0x8e020000, 0, 0x0040f809, 0x26100004,
+                        0x02429025, 0x26310001, 0x2a220008, 0x1440fff1)
+    for off in (8, 0x364, 0x508):
+        check_storage_words(targets, 'MAIN', 'InterfaceMetersUpdate', off, 0x3c018001, 0x00220821, 0x90221ba8)
+    head, label, tail = owner.path.read_text().partition(owner.name + ':\n')
+    body, boundary, rest = tail.partition('\t.globl\tD_80011BB0\n')
+    words = body.splitlines(keepends=True)
+    if (not label or not boundary or len(words) != 9 or owner.start != 0x80011b8c
+            or owner.size != len(raw) or len(raw) != 36 or not set(raw[28:]) <= {0, 1}):
+        raise ValueError('Unexpected HUD callback extent')
+    for i, (value,) in enumerate(struct.iter_unpack('<I', raw)):
+        op, token = words[i].split()
+        if op != '.word' or (owner.bindings.get(token) if i < 7 else int(token)) != value:
+            raise ValueError('Unexpected HUD callback or mode flags')
+    path = folder / 'hud-modes.s'
+    name = 'SfInterfaceModeShown'
+    path.write_text(head + label + ''.join(words[:7]) + f'\t.globl\t{name}\n{name}:\n'
+                    + ''.join(words[7:]) + boundary + rest)
+    for u in units:
+        if u.path == owner.path and u is not owner:
+            u.path = path
+    owner.path = path
+    owner.row = dict(owner.row, size=28, target_sha256=matching.sha(raw[:28]))
+    row = dict(owner.row, name=name, address=0x80011ba8, size=8, target_sha256=matching.sha(raw[28:]))
+    units.append(Unit('MAIN', row, path, False, owner.bindings.copy()))
+    targets['MAIN', owner.name] = raw[:28]
+    targets['MAIN', name] = raw[28:]
 
 
 def split_level_names(units, targets, folder):
@@ -3632,6 +3712,7 @@ QUEUE_SITES = {
     ('MAIN', 'TextUpdate'): (0x134, queued_post(4, 0x3406fffe, 0x3407fffe)),
     ('MAIN', 'InterfaceCountdownPause'): (0x40, queued_post(4, 0x3406fffe, 0x3407fffe)),
     ('MAIN', 'InterfaceCountdownUpdate'): (0x88, queued_post(4, 0x3406fffe, 0x3407fffe)),
+    ('MAIN', 'InterfaceSetup'): (0xa0c, queued_post(4, 0x3406fffe, 0x3407fffe)),
     ('MAIN', 'InterfaceStartCountdown'): (0x84, queued_post(4, 0x3406fffe, 0x3407fffe)),
     ('SUBWAY', 'SubwayResetGroup'): (0x100, queued_post(4, 0x02203021, 0x00c03821)),
     ('SUBWAY3', 'Subway3TrainPlace'): (0x130, queued_post(4, 0x02203021, 0x00c03821)),
@@ -4016,6 +4097,7 @@ def joint_link(config, build, units, targets, scopes, prioritize=False):
     split_animation_lists(units, targets, folder)
     split_callback_lists(units, targets, folder)
     split_level_names(units, targets, folder)
+    split_mode_flags(units, targets, folder)
     assemble_data(units, folder)
     symbolic_assembly(units, folder)
     pool_literals(units, folder, targets)

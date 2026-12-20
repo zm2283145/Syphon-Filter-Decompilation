@@ -2098,6 +2098,91 @@ def test_briefings_use_the_named_bank_even_at_a_shared_address(tmp_path):
         joint.briefing_links(*args)
 
 
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_hud_modes_split_only_after_seven_relocated_callbacks(tmp_path):
+    path = tmp_path / 'radar.s'
+    callbacks = {f'cb{i}': 0x80040000 + i * 8 for i in range(7)}
+    owner = unit('D_80011B8C', 0x80011b8c, False)
+    owner.row['size'] = 36
+    next_block = unit('D_80011BB0', 0x80011bb0, False, **callbacks)
+    next_block.row['size'] = 4
+    owner.path = next_block.path = path
+    units = [owner, next_block]
+    words = ''.join(f'\t.word\t{name}\n' for name in callbacks)
+    path.write_text('.data\n\t.globl\tD_80011B8C\nD_80011B8C:\n' + words +
+                    '\t.word\t1\n\t.word\t16842753\n\t.globl\tD_80011BB0\nD_80011BB0:\n\t.word\t0\n')
+    animate, meters = bytearray(0x68), bytearray(0x514)
+    struct.pack_into('<3I', animate, 0x20, 0x24110001, 0x3c108001, 0x26101b8c)
+    struct.pack_into('<8I', animate, 0x48, 0x8e020000, 0, 0x0040f809, 0x26100004,
+                     0x02429025, 0x26310001, 0x2a220008, 0x1440fff1)
+    for off in (8, 0x364, 0x508):
+        struct.pack_into('<3I', meters, off, 0x3c018001, 0x00220821, 0x90221ba8)
+    raw = struct.pack('<9I', *callbacks.values(), 1, 16842753)
+    targets = {('MAIN', owner.name): raw, ('MAIN', 'InterfaceAnimate'): animate,
+               ('MAIN', 'InterfaceMetersUpdate'): meters}
+    meters[0x510] ^= 4
+    with pytest.raises(ValueError, match='storage witness'):
+        joint.split_mode_flags(units, targets, tmp_path)
+    meters[0x510] ^= 4
+    targets['MAIN', owner.name] = raw[:27] + bytes(1) + raw[28:]
+    with pytest.raises(ValueError, match='callback or mode flags'):
+        joint.split_mode_flags(units, targets, tmp_path)
+    targets['MAIN', owner.name] = raw
+    joint.split_mode_flags(units, targets, tmp_path)
+    flags = units[-1]
+    assert (owner.size, flags.start, flags.size) == (28, 0x80011ba8, 8)
+    assert targets['MAIN', flags.name] == raw[28:]
+    joint.assemble_data(units, tmp_path)
+    refs = {k: joint.inspect(u, tmp_path / f'{k}.o') for k, u in enumerate(units)}
+    assert refs[0] == {(name, 2, 0) for name in callbacks}
+    assert refs[2] == set()
+    assert joint.close(dict(enumerate(units)), refs)[0] == [1, 2]
+
+
+def test_hud_storage_uses_builder_calls_strides_and_outer_counts():
+    targets = {('MAIN', 'InterfaceSetup'): bytearray(0x840),
+               ('MAIN', 'TextSpriteInitialize'): bytearray(0xa0),
+               ('MAIN', 'EGSDisplayBuildLineF'): bytearray(0x24),
+               ('MAIN', 'EGSDisplayBuildPoly4F'): bytearray(0x30)}
+
+    def emit(off, *words, name='InterfaceSetup'):
+        struct.pack_into(f'<{len(words)}I', targets['MAIN', name], off, *words)
+
+    emit(0x17c, 0x3c158012, 0x26b5b360, 0x02a03821, 0x00403021, 0x24c80020,
+         0x8cc20000, 0x8cc30004, 0x8cc40008, 0x8cc5000c, 0xace20000, 0xace30004, 0xace40008,
+         0xace5000c, 0x24c60010, 0x14c8fff6, 0x24e70010, 0x8cc20000, 0x8cc30004, 0x8cc40008,
+         0xace20000, 0xace30004, 0xace40008)
+    emit(0x3dc, 0x00009821, 0x24140002, 0x3c028012, 0x2442bc70, 0x24510008, 0x00408021, 0x00009021)
+    emit(0x400, 0x02002021)
+    emit(0x418, 0x0c032052, 0x34e70400, 0xae140004, 0x26100018, 0x92220007, 0x26730001,
+         0x34420002, 0xa2220007, 0x26310018, 0x3c018012, 0x00320821, 0xac20bc70,
+         0x2a620004, 0x1440ffec, 0x26520018)
+    emit(0x18, 0xac860010, 0x03e00008, 0xac870014, name='EGSDisplayBuildLineF')
+    emit(0x5a0, 0x00009821)
+    emit(0x6dc, 0x3c028012, 0x2442b4a0, 0x24550008, 0x0040a021, 0xa79002a8, 0xa79002aa, 0xa79002ac, 0x02802021)
+    emit(0x73c, 0x0c031f3b, 0xafa30014)
+    emit(0x75c, 0xae820004, 0x3c018012, 0x003e0821, 0xac20b4a0)
+    emit(0x804, 0x26b50024, 0x26940024, 0x27de0024, 0x8fa90058, 0x26730001,
+         0x25290018, 0xafa90058, 0x8fa90060, 0x2a620004, 0x25290002, 0x1440ffb2, 0xafa90060)
+    emit(0x28, 0x24020004, 0xac820020, name='EGSDisplayBuildPoly4F')
+    emit(0x650, 0x3c108012, 0x2610bed0, 0x02002021, 0xaf820a28, 0xaf820a2c, 0xaf800a20, 0x0c021235, 0x24050006)
+    emit(0x6b4, 0x3c048012, 0x2484bfd8, 0x3410ffff, 0xa79002ba, 0x0c021235, 0x24050008,
+         0x3c048012, 0x2484b530, 0x0c021235, 0x24050013)
+    init = 'TextSpriteInitialize'
+    emit(8, 0x00809021, 0xafb1001c, 0x24b1ffff, name=init)
+    emit(0x30, 0x24900028, 0x24020008, 0xae540000, name=init)
+    emit(0x84, 0x0c0378c7, 0xae000000, 0x2610002c, 0x2631ffff, 0x2402ffff, 0x1622ffe6, 0x2652002c, name=init)
+    assert [(a, n) for a, n, _ in joint.hud_storage(targets)] == [
+        (0x8011b360, 44), (0x8011bc70, 96), (0x8011b4a0, 144),
+        (0x8011bed0, 264), (0x8011bfd8, 352), (0x8011b530, 836)]
+    for name, off in [('InterfaceSetup', n) for n in (0x1b4, 0x424, 0x44c, 0x668, 0x6c8, 0x6d8, 0x824)] + [
+            (init, 0x88), (init, 0x8c), ('EGSDisplayBuildLineF', 0x20), ('EGSDisplayBuildPoly4F', 0x2c)]:
+        targets['MAIN', name][off] ^= 1
+        with pytest.raises(ValueError, match='storage witness'):
+            list(joint.hud_storage(targets))
+        targets['MAIN', name][off] ^= 1
+
+
 def test_reverse_collision_matrix_needs_both_calls_and_all_eight_stores():
     caller, callee = bytearray(0x800), bytearray(0x190)
     for off in (0x690, 0x7e0):
