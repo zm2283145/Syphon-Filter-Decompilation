@@ -2839,7 +2839,7 @@ void sf_MenuMapInit(void)
     }
 }
 
-/* MENU 0x80143780; authored name. Map screen: finds the map section that contains the player through the per-level map function table (0x80146130), points the two-quad arrow along the player's heading (ratan2 of the screen delta, one of eight 6-byte shapes at 0x801460AC), then refreshes the map and re-enters the current menu handler; levels without a map show the no-map title instead. FORCED (register_hint): see the FORCED comment in the body. */
+/* MENU 0x80143780; authored name. Map screen: finds the map section that contains the player through the per-level map function table (0x80146130), points the two-quad arrow along the player's heading (ratan2 of the screen delta, one of eight 6-byte shapes at 0x801460AC), then refreshes the map and re-enters the current menu handler; levels without a map show the no-map title instead. */
 void sf_MenuMapUpdatePlayerArrow(sint32 count)
 {
 #define SHIFT_TO_ZERO(x, n) ((x) < 0 ? -(-(x) >> (n)) : (x) >> (n))
@@ -2875,26 +2875,22 @@ void sf_MenuMapUpdatePlayerArrow(sint32 count)
     sint32 d[6];
     struct SfMaQuad *quad;
     struct SfMaFrame *frame;
-    /* FORCED: register_hint. The section index i must sit in s0 (retail keeps &pos in s1); natural C gives the same code with the
-       two callee-saved registers swapped (27 natural compiles: loop forms, declaration orders, pointer temps; best natural 233/244). */
-    register sint32 i asm("$16");
+    sint32 cursor;
     sint32 j;
     sint32 k;
     sint32 angle;
     sint32 idx;
-    sint8 *arrow;
-    sint32 cursor;
 
     if (sf_marrow_mapfuncs_80146130[sf_marrow_sysinfo_80130C88.level] != 0) {
-        for (i = 0; i < count; i++) {
+        for (cursor = 0; cursor < count; cursor++) {
             pos = sf_marrow_gObjPlayer->move->pos;
             quad = sf_marrow_quad_80146484;
-            if (sf_marrow_mapfuncs_80146130[sf_marrow_sysinfo_80130C88.level](i, &pos, &p[0])) {
-                sf_marrow_section_801460DD[0] = i;
+            if (sf_marrow_mapfuncs_80146130[sf_marrow_sysinfo_80130C88.level](cursor, &pos, &p[0])) {
+                sf_marrow_section_801460DD[0] = cursor;
                 frame = sf_marrow_gObjPlayer->anim->frame;
                 pos.vx += frame->x;
                 pos.vz += frame->z;
-                sf_marrow_mapfuncs_80146130[sf_marrow_sysinfo_80130C88.level](i, &pos, &p[1]);
+                sf_marrow_mapfuncs_80146130[sf_marrow_sysinfo_80130C88.level](cursor, &pos, &p[1]);
                 pos.vy = p[1].y - p[0].y;
                 pos.vx = p[1].x - p[0].x;
                 angle = sf_marrow_ratan2(pos.vy, pos.vx);
@@ -2923,9 +2919,10 @@ void sf_MenuMapUpdatePlayerArrow(sint32 count)
                 break;
             }
         }
-        if (i == count) {
+        if (cursor == count) {
             sf_marrow_section_801460DD[0] = 0xFF;
         }
+        /* Refresh resets the cursor. Pass the saved selection back to the menu handler. */
         cursor = sf_marrow_cursor_80145DA4;
         sf_marrow_state_80145DAA = 1;
         sf_marrow_MenuMapRefresh(0x7F);

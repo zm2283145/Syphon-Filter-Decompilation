@@ -472,6 +472,26 @@ prints the clean, forced and assembly totals for MAIN and the overlays. It fails
 or lacks its comment, or when a row uses a detectable construct (empty asm, register asm, `volatile`, empty `do { } while (0)` or `for` loop)
 without the flag. Rows credited before the decision that trip a detector are listed in
 `config/forced_match_grandfathered.json` and are not relabelled.
+
+US MENU `MenuMapUpdatePlayerArrow` (`0x80143780`, 976 bytes) uses one cursor to scan the map
+sections and then save the menu selection across the refresh. This removes its register hint
+in both C variants. GCC assigns the cursor to `s0` and the position pointer to `s1` on its own.
+
+
+### US MAIN clean C follow-up
+
+Three functions now produce identical PS1 objects and linked functions without compiler barriers
+or dead initializers. The original sizes, addresses, compiler options and target hashes are unchanged.
+
+| Routine | Address | Bytes | Change |
+| --- | --- | ---: | --- |
+| `ParticleUpdateMovement` | `0x80054FBC` | 732 | Promote the signed lifetime to 32 bits for bounce arithmetic and remove the empty loop. |
+| `SetupAllLoaded` | `0x800BF2A0` | 1,396 | Keep sound type and lookup mode in signed halfwords. Remove the redundant type copy, dead initializers and nested helper. |
+| `SetSoundVol` | `0x800C12E4` | 1,540 | Use the existing event pointer for immediate cancellation and set the sequence stop timing directly. |
+
+`python3 tools/audit_forced_matches.py` counts 1,667 clean MAIN rows (515,048 bytes) and 73 forced
+MAIN rows (142,068 bytes). These 3,668 bytes were already exact and add no new linked coverage.
+
 ## Regenerate and publish
 
 See [matching instructions](MATCHING.md) for prerequisites. After source edits:
@@ -526,6 +546,14 @@ commit) and counted as forced C. `tools/audit_forced_matches.py` checks every as
 instruction against its declaration and rejects any other instruction-emitting inline asm. The 22 MAIN rows
 (13,320 bytes) that already used such inline asm before the ruling are listed in
 `config/inline_asm_grandfathered.json` and are not relabelled.
+
+In the US PARK2 overlay, `BOSSObjDispatch` now calls the flame update at `0x80147A8C` directly
+from C between `SF_SPAD_STACK_ENTER` and `SF_SPAD_STACK_LEAVE`. GCC emits the original `jal`
+at `0x801470B8` with its empty delay slot. Four one-argument NPC calls still require
+`SF_SPAD_CALL1`, so this 1,580-byte dispatcher remains a forced C row. Recompiling all
+15 PARK2 functions in both native and guest form reproduced all 30 object files and their
+linked outputs byte for byte. The independent audit of the existing 90 images and the
+source-only overlay rebuild confirmed the same 23,160-byte PARK2 file for both US revisions.
 
 Debug-assert stack test and break (owner ruling 2026-12-13, kind `"debug_assert_asm"`): EGSDebugAssert (0x800DDC34)
 tests the sign of the stack pointer with `bgez $29` twice and halts with `break 0x0,0x80` when no assert callback is
@@ -925,23 +953,130 @@ ELF per module and compares the linked bytes with authenticated retail. These
 are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
-After the thirty-second link batch, a clean `python3 tools/native_link.py` run
-matched all 19 final ELFs and the separate INIT call probe with retail, with
-no providers lost from the earlier link:
+The joint link reproduced the initialized bytes of all 19 module ELFs
+and 71 context-specific probes. The independent audit compared 122,026
+initialized sections across the 90 images to both US revisions. The
+ordinary images contain 808,540 distinct credited bytes. This table
+counts each ordinary provider once and excludes all probes.
 
-| Scope | Functions | Code bytes | Initialized data bytes |
+Compared with `495c73d3`, the link gained 52 MAIN code inputs and
+53 overlay code inputs, adding 58,060 code bytes. Verified data
+providers add 3,400 initialized bytes. Every earlier provider retained
+its name, address, size and kind.
+
+| Scope | Code inputs | Code bytes | Initialized data bytes |
 |---|---|---|---|
-| MAIN | 1,992 | 557,320 | 80,264 |
-| Overlays | 257 | 63,292 | 46,056 |
-| Total | 2,249 | 620,612 | 126,320 |
+| MAIN | 2,045 | 604,904 | 82,528 |
+| Overlays | 310 | 73,916 | 47,192 |
+| Total | 2,355 | 678,820 | 129,720 |
 
 These counts need the private PsyQ libraries, so CI does not reproduce
 them and no CI artifact carries them.
 
+Every tracked game function has a complete linked body somewhere in
+the set. The following counts exclude SDK exports. Contextual functions
+require a particular combination of banks or a verified message path.
+These counts do not establish a single complete executable or prove
+that the game selected the correct bank at runtime.
+
+| Inventory | Ordinary functions | Context only | Total functions | Code bytes |
+|---|---:|---:|---:|---:|
+| US MAIN | 1,497 | 308 | 1,805 | 691,992 |
+| US 1.0 overlays | 241 | 281 | 522 | 191,372 |
+| US 1.1 overlay subset | 213 | 228 | 441 | 100,640 |
+
+The 441 rows in the supplemental US 1.1 inventory are a subset of
+the 522 US 1.0 rows. All 522 bodies matched both sets of disc files.
+MAIN's ordinary bodies span 479,556 bytes. Its contextual bodies span
+212,436 bytes. The US 1.0 overlays have 61,628 ordinary and 129,744
+contextual bytes.
+
+After preparing the retail inputs and SDK libraries, run the joint
+link and independent audit from the repository root.
+
+```sh
+python3 tools/native_link.py --prioritize
+python3 tools/audit_native_link.py
+```
+
+The audit writes `local/build/ps1/joint/coverage.json` with the
+images that contain each complete function. It checks the selected
+bank, exported symbol, section start, full size and SHA-256 against
+the tracked row. A partial entry or call site cannot satisfy it.
+Repeated copies across images count once. The audit also requires
+all 2,327 complete bodies in `PARK2-state.elf` itself and checks the
+separate count of supplemental functions.
+
+The switched ELF has 1,180,464 initialized bytes. The audit compares
+their address ranges against the following inventories in each
+physical bank. A different section split is allowed. Any overlapping,
+missing or extra range fails the check.
+
+| Switched input | Items | Initialized bytes |
+|---|---:|---:|
+| Tracked game functions | 2,327 | 883,364 |
+| SDK code ranges | 620 | 138,020 |
+| MAIN data objects | 1,397 | 99,148 |
+| Overlay data objects | 1,098 | 54,464 |
+| HOG directories | 3 | 5,468 |
+
+These are the contents of one verification image. They do not change
+ordinary credit or establish a bootable disc. The MAIN data inventory
+spans 99,192 bytes before excluding 14 bytes each after `rsin_tbl` and
+`ratan_tbl` and eight each after `_spu_rev_startaddr` and `_spu_rev_param`.
+The three directory ranges exclude their media payloads.
+
+To rebuild the US executable after the audit, point the packer at an
+extracted COMMON folder or supply a private US data track with
+`--disc`. Both inputs work with either revision.
+
+```sh
+python3 tools/rebuild_us.py --common /path/to/COMMON --source-overlays --write
+python3 tools/rebuild_us.py --disc /path/to/track.bin --with-overlays --write
+```
+
+The packer generates the 2,048-byte PS-X EXE header using the linked
+SNMAIN entry. The remaining file consists of 922,340 linked bytes,
+573,580 media bytes from INTRFACE.HOG, SPFX.HOG and PCHAN.HOG, and
+302,224 zero bytes. The only zero spans are 12 bytes of presumed
+padding, 44 bytes of assembler alignment, the gap from `0x80116628`
+to `0x80160000`, and 640 bytes of final sector alignment. All file
+offsets must be covered exactly once. The HOG directories come from
+the link because the two TIM archives on disc carry different timestamps.
+Each directory and its COMMON payload must reproduce the authenticated
+embedded archive digest. The packer compares the complete 1,800,192-byte
+`SCUS_942.40` against both original files after assembly.
+
+Without `--write` the command only verifies. The output folders under
+`local/build/ps1/rebuilt/` are `exe` for the executable alone, `source`
+for the executable with 17 overlays, and `archive` for all 18 including
+the four unclassified TCACHE bytes described below. The command reads
+the selected disc without changing it. This verifies reconstructed
+files and makes no claim about live execution.
+
+To reconstruct the individual overlay files after the audit, run
+`python3 tools/rebuild_overlays.py --source-only`. This checks 17
+complete files (269,316 bytes) against both discs, including SUBWAY,
+INIT and MOVIE. The packer orders the switched ELF sections by address
+within each physical bank. It appends zeros only for declared storage
+tails, and checks each resulting file size and digest. No implicit
+gap filling is allowed.
+
+Running `python3 tools/rebuild_overlays.py` also reconstructs TCACHE.
+The linked ID covers four bytes and the declared zero tail covers
+36,856 bytes. File offsets 4 through 7 remain unclassified. Only this
+mode takes those four bytes from the authenticated disc input and
+checks their separate digest. The result matches all 18 files
+(306,180 bytes). The archival span earns no source or data credit.
+
+Append `--write` to save the verified files locally under
+`local/rebuilt-overlays/source/BIN` or
+`local/rebuilt-overlays/archive/BIN`, respectively.
+
 MAIN data includes local switch tables. The counts exclude
 unowned storage, address-only imports, unresolved reference chains,
-multi-section providers, unbacked literals and 36 bytes of assembler fill on
-three arrays. A data reference into displaced storage must have a linked
+multi-section providers, unbacked literals and 44 bytes of assembler fill on
+four arrays. A data reference into displaced storage must have a linked
 provider for that storage. A shared literal pool is linked only when every
 native owner of its data is linked. Padded switch tables and the SQRT and
 rcossin table references are linked symbolically in the joint-only input.
@@ -957,10 +1092,28 @@ initializer differs from retail, so it does not supply data. The three
 bit-31 commands write through the MDEC control pointer at `0x80141B80`;
 they are not MAIN addresses. Decoder text counts as SDK, not recovered C.
 
-MOVIE also links LIBCARD's `CARD` object and seven service stubs.
+MOVIE also links PsyQ 4.3 LIBMCRD's `LIBMCRD`, `USERFUNC` and `BIOS`,
+plus LIBCARD's `CARD`, `INIT`, `PATCH`, `END` and seven service stubs.
 Each stub needs its archive export, a unique retail placement and the
-reviewed caller relocation. The caller evidence does not give those
-callers linked credit.
+reviewed caller relocation. The `PATCH` copy routine references the
+152-byte block before the first public export. That block counts as
+one SDK input. Two relocation pairs in `END` point into its final 16
+bytes. The original MOVIE data objects at `0x801419D0` and `0x801419DC`
+supply those bytes. Only the preceding 112 bytes count as SDK code.
+
+The memory-card modules add 9,280 linked SDK code bytes. Their
+relocations also resolve the 32-word MOVIE table at `0x8013D6B8`.
+After linking, the checker requires continuous coverage from the MOVIE
+load address to the start of the zero tail. Both US revisions match
+all 21,468 initialized bytes, comprising 16,800 code bytes and 4,668
+data bytes. The 89 code inputs include both game functions and SDK
+ranges.
+
+Five card BSS sections contribute 288 bytes of storage. Each requires
+the pinned archive extent, at least two matching instruction pairs
+and a position inside the authenticated zero tail. Together with the
+existing 24 bytes, these cover 312 of 316 storage bytes. The two-byte
+gaps at `0x80142A1A` and `0x80142A22` remain unclaimed.
 
 The joint assembler resolves direct numeric loads and stores only when
 the entire field has a provider in the caller's own bank. MOVIE's loop
@@ -992,11 +1145,138 @@ function and includes its actual INIT dependencies in the level ELF.
 `init_imports` identifies those objects; only INIT counts their bytes.
 Unqualified calls and data references cannot use those extra providers.
 
+`INIT-call.elf` also checks 19 calls from MAIN while INIT is resident.
+`GENObjDispatch`, `EFFECTSObjDispatch` and `ROTATINGObjDispatch` link in
+full in that image. The other 16 probes check the compiler's JAL and delay
+slot only. Each requires a zero-addend relocation and a closed function at
+the exact INIT entry. The report keeps the player call in `uncredited_call`
+and lists the others in `additional_uncredited_calls`. MAIN gets no extra
+credit for these checks.
+
+The same INIT call image checks eight compiler-generated dispatch slots
+against complete handlers. Classes 17, 25 and 78 use `GENObjDispatch`, 54,
+83 and 117 use `EFFECTSObjDispatch`, 63 uses `ROTATINGObjDispatch` and 41
+uses `SfNullObjDispatch`. Each word needs its original zero-addend
+`R_MIPS_32` and the exact entry point. `uncredited_dispatch_slots` reports
+these checks separately. The full class table is checked in the
+separate switched image below.
+
+`INIT-queue.elf` checks eight more slots with INIT loaded. Classes 47,
+57 and 91 use `EFFECTS2ObjDispatch`. Classes 16, 37, 39, 48 and 90 use
+`ObjectFireDispatch`. Both complete handlers link to their original
+INIT callees and post with priority four. Each 41-entry switch requires
+the original bounds check, two table relocations and all 41 local
+destinations. Each class slot requires its own `R_MIPS_32` against the
+handler entry. These checks cover 1,268 bytes of handler code, 328 bytes
+of switch tables and 32 bytes of class slots. The report lists them in
+INIT's `uncredited_queue.dispatch_slots`, outside the module totals.
+
+Four level-specific `-dispatch.elf` images cover five more class slots
+with MAIN, INIT and the named bank present. BASEEXT supplies the spotlight
+and alert light (22 and 110), WHOUSE the platform (23), and MUSEUM and
+MUSEUM2 their respective targets (67 and 114). Each handler must link to
+INIT's `LevelCreateGOBJ`. The checks require the 25-way WHOUSE switch,
+the four 41-way switches and the five priority-four self posts in the
+three queued handlers. A function in a different bank at the same address
+cannot supply the class. Each bank reports its own `uncredited_dispatch`.
+These three sets of dispatch probes cover 21 of the 128 class words.
+The smaller images retain their own call and residency restrictions.
+`PARK2-state.elf` links the original table as a single input.
+
+`CASAnimInit` forms 30 distinct callback-list addresses with paired HI16
+and LO16 references. Each list contains frame and callback pairs, ending
+with `(-1, 0)`. The joint input labels these boundaries while preserving
+all 176 compiler words. The ordinary link covers 19 lists (504 bytes).
+The switched `PARK2-state.elf` checks all 30 lists (704 bytes), including
+both foot callbacks and the guarded call to `ParkPlayerSplash`. The full
+7,580-byte initializer writes bit 31 into 13 completion masks. The
+compiler uses register a3 only for these stores after loading the bit.
+Each store retains the original relocation to field 24 of its record.
+`CASStartSequence` reads this field as a mask and combines it with the
+event flags. `InitClearRecords` resets 158 CAS slots in 32-byte steps.
+The clear itself establishes only the active byte and six words per slot.
+
+Direct calls to `CASRequestAction` put 45 distinct positive action
+numbers in the delay slot. The request rejects zero, then `iCASRequest`
+appends an action to the object's queue if there is room. `CASProcess`
+passes the same queue to `SfCASFinish_80029CC4`, which sets a byte for
+each unique action and substitutes zero for duplicates. The notification
+loop skips zero and clears the indexed byte. The linker checks both
+loops and anchors the flag references one byte before action 1. Only
+the 45 observed flags have storage. The notification routine and
+`CASProcess` remain outside the ordinary MAIN count.
+
+`InitCreateRuntimes` stores each visible object's ID at offset 2.
+`NPCFindGobjIDForGenerator` searches five consecutive IDs. `NPCGenerate`
+stores generator, path and variant bytes at three times the ID relative
+to the generator base. `NPCObjDispatch` reads the same fields to save
+the NPC state. These 15 bytes of MAIN storage are separate from the
+active NPC list.
+
+In the reverse direction, `INIT-call.elf` checks three calls from
+`ENTEROverlay` and both complete MAIN allocators. The camera allocation
+passes 400 in the JAL delay slot. Its positive-size path takes the end of
+the last linked INIT data section at `0x801550E0` as the start of two
+25,600-byte packet buffers. A section-end symbol supplies the address and
+claims no storage there. Later, `EGSMemAvail` passes its result to
+`EGSDisplayMalloc`, which calls the camera allocator with zero in the
+size argument. The `uncredited_display` report keeps these checks
+separate from the ordinary totals. The switched image checks the full function.
+
+`ClearHeapBelow` subtracts the INIT file length in words. Its original
+HI16 and LO16 relocations resolve to the distance from the first linked
+INIT data section to the end of the last one. Both must match the
+authenticated file boundaries. `LoadPlayerAnimations` uses two separate
+filename tables within the compiler's `gActionInfo` block. The joint input
+retains every filename relocation. The 151 fixed-list words and 21
+eight-word rows link independently of the action descriptors.
+Level 13 fills all eight additional slots. `LevelLoadHMD` checks the next
+input word for termination, supporting 158 outputs in total.
+
+`CAS-actions.elf` checks 78 complete 44-byte action records with their
+linked sequence, callback and model providers. For each nonzero sequence
+pointer, the check follows the same 24-byte steps as `CASInit` until a
+negative halfword. Several sequences cross compiler label boundaries.
+A missing continuation excludes the action. The two high-bit words at
+action 98 offset 16 and action 99 offset 20 are set and clear masks.
+`sub_800284C8` ORs the first field into the flags and ANDs them with
+the complement of the second. Only these two declarations are corrected.
+
+`MAIN.uncredited_actions` lists the verified rows. Actions 2, 3 and 66
+depend on the reviewed queue path. No consumer may bind to an incomplete
+array through its first row. The complete 108-row table and
+`PlayerCASInit` remain outside the ordinary linked totals.
+
+`INIT-hogs.elf` checks all 312 bytes of `InitLoadHogTextures` and the
+100-byte range at `ENTEROverlay+0x90`. This range loads both texture
+archives, installs the PCHAN handle, calls `LoadPlayerAnimations(1)`,
+sets up sound and the menu sound bank, and saves the heap pointer.
+All six calls retain their compiler relocations and delay slots.
+
+The loader selects INTRFACE at `0x80160000` (86 TIMs) or SPFX at
+`0x80187B00` (115 TIMs). PCHAN starts at `0x800982FC` with 151
+animations. The probe authenticates each complete archive, checks the
+TIM block lengths and rebuilds only the three directories from the
+headers, offsets and names. The 5,468 directory bytes and the asset
+payloads receive no credit. INIT reports the probe in `uncredited_hogs`.
+
+In both US executables the fixed list at `0x8010AA64` contains 150
+distinct PCHAN filenames and a null terminator. Only 94 names have the
+same index in both lists. The archive entry `RNLUN1.HAN` is absent
+from the fixed list. Read the animations by filename to preserve the
+order used by the player.
+
+SUBWAY's objective callback setter resolves to the linked function at
+`0x8001747C`. Its original import name collides with MAIN's adjacent movie
+setter. TITLE clears eight halfwords backwards. `TitleBuildSlotMenu`
+increments the level pointer before each of its five reads, so its
+minus-four displacement requires no word before the slot array.
+
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit; 75,733 such bytes are excluded from the data
-count.
+give no initialized data credit. The MAIN data count excludes 139,989
+bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the
 reviewed excluded tail against the authenticated bank image, requires it
@@ -1004,6 +1284,71 @@ to be zero through the end of the file, and verifies that each relocated
 access fits inside that tail. Equal addresses in different banks do not
 share storage. These fields give no initialized data credit and cannot
 satisfy MAIN imports.
+
+At `0x80116ba8`, `SysExeTickQueueInit` clears all three words in each of
+16 timers. `SysExeTickGetTimerTicks` independently walks the queue at
+the same 12-byte stride. `EGSDisplayResetBuffers` checks two adjacent
+20-byte headers at `0x8013d560`. For each active header, `GsClearOt`
+reads the length and table pointer and writes the remaining three words.
+This backs the table pointer used by `SortDamage`.
+
+`NPCInit` marks six slots free. `NPCListAdd` searches those slots and
+passes the index to `NPCInitSlot`. Only successful selections establish
+storage. `NPCAllocSlot` confirms the same bases and strides for the
+216-byte targets and 424-byte movement records. The corresponding
+initializers check the allocation sizes, and the reset paths write
+the first and last fields. Each slot also has a four-byte timer.
+`MovementGobjInitCAS` verifies the 344-byte path allocation, but only
+the first word of each path record is backed here.
+
+The compiler view `gCameraAnim` starts at `0x80128dc0`, where the
+joint link has no storage provider. `GameCamCollide` directly reads
+only its word at offset 40. The linked SDK COMMON object `_svm_rattr`
+already covers that word at offset 8. The joint assembler explicitly
+references this existing owner after checking the retail instructions
+and the original compiler operand. The matching display reset stores
+also use the halfword at `0x80128dd4`, which `InitPointSources` clears
+independently. The camera dependency chain includes `GameCameraInit`,
+`GameCameraUpdateCallback` and the 264-byte `D_80103B78` data block
+that refers to the callback.
+
+The second light slot adds evidence for the pointer itself.
+`InitPointSources` stores it at offset 52 of the light array and writes
+its frame member at `0x80128DCC`. The slot-one branch in
+`FinalizePointSources` reads that frame at offset 12, updates the byte
+at offset 10 and clears the model word at offset 40. The joint assembler
+forms the pointer from the frame with a signed displacement of -12.
+The code must link with the flag, frame, reset halfword, model owner and
+consumer. No symbol or storage is added at the view origin.
+
+The friendly collision wrappers place the same pointer at offset 8 in
+a temporary object after comparing the model address with `0x80000000`.
+`CollisionNegateYValues` reads offset 40 through that pointer. The restore
+wrapper links in MAIN. Preparing the face lists also needs the contextual
+collision path through `GobjCollideLoop`.
+
+`EGSDeviceProtectedCall` and `EGSDeviceProtectReturn` save and restore
+the protected callback state. The joint assembler pairs each load or
+store with its original upper address instruction and emits relocations
+to the existing MAIN data. The two byte stores in the return path use
+offsets 2 and 3 in `D_801165B8`. This closes the callback dependency
+of `ServiceCallbacks` and `EGSDeviceCounterInitSystemClock`.
+
+The two camera display loops save and restore 32-byte matrices and
+four-byte projection values at matching strides. `EGSFrameGetMatrix`
+and `EGSFrameSetMatrix` verify all eight words. During electrocution,
+bones 14, 6 and 12 use separate saved and current matrices.
+`iAnimateFrameSaveOffLocalMatrix` copies each full saved matrix.
+`iAnimateFrameRestoreLocalMatrix` writes nine halfwords and three
+position words in each current matrix, leaving two bytes of padding
+per matrix outside the storage count.
+
+The fallback shadow face in `sub_80097F98` uses one 44-byte face,
+one flag byte and four vertices. Only six bytes per eight-byte
+vertex have verified coordinate stores. `StringInitMessages` clears
+two handle and format-pointer pairs. The two formats start with
+literal characters, so the link can back the first byte of each
+destination without assuming a buffer length.
 
 The joint link checks five 20-byte file slots, five 16-byte callback slots
 and fourteen 172-byte animation slots against both the backward initialization
@@ -1035,6 +1380,581 @@ flag bytes in a separate array.
 cursor lines. The packet writers confirm the last word of each packet.
 `InitStreamRequests` and `StreamRequest` agree on thirty 36-byte slots
 and the free flag at offset 28. The table does not supply the overlay base.
+
+`INIT-stream.elf` checks the complete `InitStreaming` and
+`InitStreamRequests` functions together with TCACHE. The cache pointer store
+must resolve through the linked `tcacheOverlayId` at `0x8013D630`. The
+TCACHE, MOVIE and MENU images share that load address. The check proves
+the TCACHE placement and leaves both functions out of the totals. It does
+not establish when the game loads that bank.
+
+The same image links `FlushStreamRequests`, `DeactivateSector`,
+`FindBadCacheEntries` and `AllocateFromTerrainCache`. The protected
+callback comparison must resolve to INIT's `InitSetReadyFlag` before
+the branch that skips cancellation.
+
+`PARK-call.elf` checks the footstep call to `ParkPlayerSplash` with PARK
+resident. Both left and right callback wrappers must lead to `PlayerFootCB`,
+and each of the three frame lists must reference both wrappers.
+`uncredited_footsteps` identifies the inputs without giving MAIN credit
+for a bank-specific dependency.
+
+The INIT compiler block at `0x801545F4` contains two 21-word tables.
+`LevelLoadData` and `ENTEROverlay` read overlay names at `0x801545F4`.
+`ENTEROverlay` reads the corresponding briefing pointers at `0x80154648`.
+Only the first table links inside INIT. For the second, each
+`<bank>-briefing.elf` checks the original pointer relocations against
+the selected mission's 28-byte records and their strings. Each pointer
+addresses the third word of its record. Level 0 and level 20 both use
+SUBWAY. The report lists all 21 checks under `uncredited_briefings`.
+
+The 21 words at `D_INIT_8014C128` select 19 distinct mission initializers.
+Each `<bank>-mission.elf` checks the matching pointer relocations against
+that bank's code. The `uncredited_missions` rows distinguish the complete
+`CaveLevelSetup` from the other 18 entry ranges. Those ranges end before
+the first branch or, for `iBaseext2Init`, before a timer callback.
+
+`SUBWAY-mission.elf` supplies the actual first word. It links the call
+and delay slot at `ENTEROverlay+0x768` to the complete 236-byte
+`InitResetLevelDispatch`. The level halfword at `0x80130C88` indexes
+the pointer table by four bytes, and the loaded pointer feeds a JALR.
+The first 272 bytes of `iSubwayInit` link six calls. These initialize
+two texture animations, set the NPC alert, initialize the viral radar,
+set up the flashlight and reset saved objectives and timers. Later
+branches and callbacks remain outside this check.
+
+`SUBWAY-init.elf` links Georgia Street's `LevelLoadData` and `SetupTerrain`
+with the real TCACHE, SUBWAY and INIT sections. `SysLoadOverlay` forms
+the copy limit by subtracting the TCACHE base plus `0x9000` from the
+INIT base. The offset must reach the linked SUBWAY header. The joint
+input retains the original paired relocations. The level read passes
+`0x800` bytes through `SysLoadData` into the buffer at `0x8012F148`.
+The terrain path at `0x80128DF8` requires 23 bytes for an eight-character
+level name. Both buffers are excluded from initialized data. The report
+lists the context-specific functions under `uncredited_level_load`.
+
+That image checks 22 complete functions and five calls by `ENTEROverlay`
+to load the level, initialize stream requests, start streaming, set up
+terrain and fix up sectors. Each call retains its JAL and delay slot.
+The checks follow `ObjectReplaceSector` through terrain replacement,
+sector activation, cache allocation, eviction and cancellation. They
+also cover the active-sector callback and VRAM page loader. For
+`SysStreamTextureCacheOverlay`, the linker computes `_tcache_size`
+by subtracting the linked TCACHE header address from the SUBWAY header
+address. Both relocations for the 36,864-byte capacity stay in place.
+These five call sites are also part of the switched image's complete initializer.
+
+The `<bank>-queue.elf` images test callers of `SysPostMessage` at
+`0x80015364` that set priorities one through four. Each direct call
+has a reviewed relocation, a fixed argument sequence and a checked
+delay slot. Branches cannot bypass the priority load. In `UseObject`,
+both paths set priority three. `NPCUpdateUseMsgRange` jumps to shared
+stores with priority three in the delay slot or falls through with
+priority four. `initPointAction` has a bounded switch after its call.
+All seven switch entries relocate to local instructions beyond the
+argument setup. The link checks the bound, load pair and destinations.
+
+The compiler saves the priority in `s4`, masks it to eight bits and
+branches at `+0x120` to `+0x28C` when the result differs from five.
+The link retains the entry and queue ranges with their original
+relocations. It omits immediate
+priority-five handling, including the three special recipients
+(`0xFFFF`, `0xFFFE` and `0xFFFD`) and the object dispatch path through
+the table at `0x801028A4`, checked separately in `PARK2-state.elf`.
+
+A separate `LEVEL-post.elf` checks the priority-five calls from
+`MainLoop` and `SysExecute` (message 4) and `ENTEROverlay` (message 1).
+All three pass `0xFFFE` as source and recipient. The check covers the
+argument setup, each call and its delay slot, and rejects branches
+that bypass the setup. For `MainLoop`, it also checks the switch
+destinations and the branch delay slot that supplies message 4.
+
+The probe links the dispatcher at `+0x000..+0x193` and its return at
+`+0x344..+0x377`. The jump at `+0x18C` retains its original
+`R_MIPS_26` destination using the start of the return range. The level
+table pointer at `0x80130C8C` selects 12-byte rows with callbacks at
+offsets 8 and 4. This probe stops before the runtime callback targets.
+The report lists the three sites in `uncredited_level_posts` and gives
+no whole-function credit for these ranges.
+
+`OBJECT-post.elf` links 240 contiguous bytes at `ENTEROverlay+0x63C`.
+Eleven calls lead through runtime creation, model lookup, lights,
+collision, animation, camera setup and the first level message. The
+complete `LevelFindModels` posts message 2 with priority five in a
+counted loop. The complete 888-byte dispatcher uses the object's
+76-byte runtime record, its 20-byte model record and the model's
+class halfword to select the handler.
+
+For class zero, the actual first word of `D_801028A4` points at the
+260-byte entry range of `PLAYERObjDispatch`. Both the compiler switch
+and the data view at `0x80010B58` must relocate message 2 to entry
+offset `0x8C`. That path links `PlayerInit` and both argument choices
+for `TargetInitGobj`. It stops before the player-offset branch.
+The `INIT.uncredited_object_post` row separates this partial class from
+36 slots with complete handlers. The latter include 20 new entries
+for automatic pickup, camera, switches, and three other handlers. The
+four pickup-related immediate posts require the full dispatcher. The
+priority checks include alternate entries via jump delay slots in
+`sub_8008DE28` and `sub_80091D08`. The two callers that forward priority
+three through `ObjectRefMultiSYSPOSTMSG0` must supply it in the call
+delay slot. Other player messages, recipient 666 and unresolved classes
+remain outside the proof.
+
+The same object image checks the checkpoint writer.
+`SaveCreateContinue` queues `iSaveCreateContinue` via the display
+interrupt. The writer sends message 41 with priority five and two
+pointers into each eight-byte object record. The creation and restore
+loops establish 100 generator halfwords, 640 alive bits, 130 object
+records and 30 eight-byte weapon records. The first generator
+halfword had its own witness. The remaining 1,558 bytes are
+zero-initialized storage. The restore path still has open dependencies.
+
+Seven `<bank>-objectives.elf` images verify 13 mission routines that
+call `LevelObjectiveComplete` and reach this writer. Each image has one
+active level bank. Georgia Street supplies `SubwayCompleteObjective`
+and `SubwaySwitchObjectiveResult`. The other images use SUBWAY2,
+BASEEXT, LEVSPEC, MUSEUM, PARK and WHOUSE. The checks exclude any
+additional direct users of the dispatcher. Each bank lists its linked
+scripts under `uncredited_objectives`.
+
+Two frame sections in `OBJECT-post.elf` preserve every relocation,
+instruction and delay slot. The 56 bytes at `SysExecute+0xA4` process
+and clear move requests, restore the player and camera face lists,
+then call `CASProcess`. The complete CAS routine applies requests,
+clears duplicates and delivers notifications. The apply routine
+uses priority five. The notification routine uses priorities two
+and five in call order. The message and recipient still depend on
+the active object and sequence. This check covers the call sites
+and dispatcher, subject to the class limits above.
+
+The 108 bytes at `InterfaceUpdate+0x24` start with `SniperUpdate`.
+The cursor and radar branches converge on `WeaponUpdate`, which
+reaches `PickupObjectTake`. The image also links `NPCDeactivate`
+and `NPCDropPickupStuff` through the key and weapon drop routines.
+`INIT.uncredited_object_post.frame_steps` identifies both sections.
+The separate PARK2 check below links both `SysExecute` and
+`InterfaceUpdate` in full.
+
+`DOOR-post.elf` links twelve door slots and five elevator slots. Their
+handlers call the INIT constructors and the two movement updates.
+The exit path reaches level restart, save-screen and movie code, so this
+image also requires the actual TITLE and MOVIE providers and the cache
+and packet boundaries. The door message switch has 41 entries. A zero
+alignment word separates it from the 121-entry class switch, which
+selects a distinct branch for class 62. Every switch relocation and
+all 14 posts in the two handlers and their movement updates must match.
+The report records these priorities in `INIT.uncredited_doors`.
+
+`PARK2-state.elf` checks fourteen mutually exclusive overlays. TITLE,
+PARK2, CHOPPER, BASEEXT, PARK, CAVE, SUBWAY, SUBWAY3, WHOUSE, MUSEUM,
+MUSEUM2, LEVSPEC, CATACOMB and SUBWAY2 each start at `0x80146630`.
+GNU ld places their ID words 21, 17, 12, 9, 16, 11, 13, 15, 20, 18,
+19, 8, 10 and 14 at that address with `OVERLAY` and keeps the load
+images separate. One `NOCROSSREFS_TO` rule per target section rejects
+direct relocations between sections in different banks, including
+local switch tables. The provider lookup checks each bank independently.
+A MAIN import in this range needs a reviewed caller, symbol and bank.
+The ordinary images retain their original overlap and alias checks.
+
+The switched image contains all 2,327 tracked function bodies, covering
+691,992 MAIN bytes and 191,372 overlay bytes. The linker first records
+the 2,043 functions reached by following relocations and section
+dependencies from the reviewed inputs. It then checks 284 additional
+functions as independent inputs. The report lists them separately in
+`MAIN.uncredited_park_damage.supplemental`. These include 278 MAIN
+functions and six overlay functions, among them `MuseumNoOp` and
+`CatacombPostDoorMessages`. The latter retains all three queue posts
+with priorities 4, 4 and 3. The second step establishes placement,
+without implying execution on any gameplay path. Each body must have
+its own complete section, bank, address, size and matching bytes.
+All ordinary counts stay separate from this switched image.
+
+Run `python3 tools/audit_supplemental.py` on the same joint folder
+to trace calls within the 284 supplemental inputs. It checks the
+original object labels and `R_MIPS_26` relocations against the linked
+JAL targets and both US revisions. Matching a numeric address alone
+cannot distinguish overlay banks. The 47 call sites establish 40
+distinct edges and 32 descendants, including the path from
+`ObjectReplaceSector` through `TerrainReplaceSector` to
+`FlushSectorFromCache`. The other 252 have no incoming direct call
+from the inspected functions. The script records the sites and
+paths in `supplemental.json`. This does not identify indirect calls
+or change the 2,043 functions reached from the reviewed inputs.
+
+The switched link also verifies 551 MAIN and 69 MOVIE SDK code ranges.
+The remaining data includes 123 independent objects. For mixed read-only
+objects, compiler switch tables retain their relocations. The linker
+extracts 78 explicit C words in the intervening spans from the assembled
+data objects, rejecting any partial or relocated word. This does not
+claim assembler alignment bytes or include the HOG payloads.
+
+The image starts at the original PS-X EXE entry `0x800E3DA4`. The
+private PsyQ 4.3 `LIBSN.LIB` member `SNMAIN` contributes its entire
+384-byte text section with all 36 original relocation expressions
+translated to ELF. The SDK section descriptors tie the start of text
+to `main`, the start of data to the class table and the end of BSS
+to the cache boundary. The linker measures the empty constructor
+and destructor lists before the first read-only byte at `0x80010000`.
+The saved return address around `InitHeap` accounts for four BSS
+bytes. The stack setup must OR the KSEG0 mask with the relocated
+RAM size minus eight. The entry calls `main`, which calls `__main`,
+`ResetCallback`, `EGSDeviceSetVideoType` and `MainLoop`. This verifies
+the entry path in the switched link without adding ordinary credit
+for the startup code.
+
+The same image checks all 560 bytes of `SysInit` and its call to
+`ENTEROverlay`. The application passes a literal heap ceiling of
+`0x801FF000` to `EGSMemInit`. Only the switched image accepts this
+instruction pair with the original JAL relocation, stack header
+(`0x801FFFF0`, offset zero) and heap boundary stores. The packet
+midpoint is derived from the texture cache bounds. The camera
+allocation checks just the two bytes at offsets 9 and 10 from its
+argument. SUBWAY's exit movie contributes 18 bytes of witnessed
+fields with a two-byte gap. These checks add no initialized data.
+
+Both INIT tables retain all 21 relocations. The level 12 LEVSPEC
+briefing and the level 13 CATACOMB initializer share address
+`0x801475C4`. A local copy of the briefing input renames that import
+and verifies the original offsets, relocation types and addends.
+The linker resolves every entry to its own bank's record or complete
+initializer. In CAVE the original four-byte C word containing
+the sector string `C3` ends before the separate compiler switch table.
+The HOG directories use the same authenticated executable spans as
+`INIT-hogs.elf`.
+
+The same image checks a second, independent overlay area. TCACHE (ID 5),
+MENU (ID 6) and MOVIE (ID 7) all begin at `0x8013d630`. The linker gives
+each its own load image and rejects direct references between them. The state-7
+entry in the ten-way `MainLoop` switch selects the call at `+0x1B0` to
+`MenuExecute`. This image links the complete 1,416-byte loop with its
+64-byte filename and switch table. All ten targets must agree, including
+state three's movie guard, the priority-five message, both paths into
+`SysExecute`, and the TITLE and MENU entries. It also checks the calls
+to `SysInit` and `EGSDisplaySort` and includes all 46 TITLE functions.
+
+State seven in `SfSysStateApply` clears bit zero of `SfStreamFlags`
+before `SysStall`, which clears that same bit before streaming the
+overlay. With this bit clear `EGSDisplaySubdividePolys` skips the packet
+buffer addresses that overlap MENU and MOVIE. The proof checks both
+clears, the load call and the subdivision branch.
+
+The level-zero branch in `MenuApplyCheatCode` guards a read of SUBWAY's
+zoom object at `0x80149b04`. Both relocation halves and every direct
+branch entering the guard are checked.
+
+The six halfword reads in `MenuClosePositionEditor` span twelve bytes
+ending at the menu stack. `MenuClose` passes a four-byte handle to
+`EGSFileClose`, which reads and clears the word. These checks complete
+two initialized MENU tables, `D_MENU_80145E48` and `D_MENU_801462B8`,
+adding 72 and 52 ordinary data bytes respectively.
+
+The guard in `DamageGOBJ` requires level 4 for its call to
+`Park2PlayEncounterLine`. The level-to-bank mapping, branch targets,
+condition register, JAL and delay slot must agree. The TITLE animator
+is separately reached from the memory card interface. The report lists
+each bank's section names under `MAIN.uncredited_park_damage`. This
+checks the relocations under those distinct residency conditions.
+It cannot establish which bank the live game has loaded at a given tick.
+
+The level-nine branches guard the `ChopperTargeting` call in
+`NPCLosCheck` and the `chopperPos+4` read in `NPCGenerate`. The latter
+passes `0x8011cf18` to the screen projector, whose two coordinate stores
+account for eight additional startup-clear bytes. `InterfaceUpdate`
+reaches these routines through the NPC checks. Its ten switch targets,
+interface mode load and priority-four message setup are verified in
+the same image.
+
+The actor and weather paths check NPC, target and interaction dispatch,
+the CHOPPER and BASEEXT breath effects, and the PARK rain and BASEEXT
+snow callbacks. The SPECIAL dispatcher adds eleven class slots. Its
+44 jump destinations and priority-three post are checked along with
+the end-of-level movie and save screen paths.
+
+`D_801028A4` links as one 512-byte object with 124 original
+`R_MIPS_32` relocations to 34 distinct complete handlers. Slots 38,
+43, 50 and 68 contain zero with no relocation. Both `SysExecute` and
+`sub_80015364` reference the table. The report records the section
+in `MAIN.uncredited_park_damage.class_table`, every nonzero class and
+its bank in `complete_handlers`, and the four null entries in
+`null_slots`. None of these entries adds ordinary MAIN credit.
+
+The level-specific checks include the helicopter (3), falling objects
+(15), trains (30 and 31), boss (60) and alarm box (125). Each has
+a 41-way message switch. The helicopter flight routine loads a
+16-byte zero vector immediately before a four-byte gap and the switch.
+The two train routines read the third car identifier at a displacement
+of four bytes from the first row. The boss flame update reads a frame
+pointer at a displacement of twelve bytes from the start of its ring.
+The linker checks these two halfwords and the pointer in their own
+overlay tails. It makes no claim on the remaining array elements.
+
+The original 552-byte `D_80102AF4` table links through
+`GameSysTableHook` in this image. All 46 records retain their IDs and
+null post callbacks. The nine nonzero handler pointers have their
+original relocations, including INIT player setup in row 1, interface
+update in row 14 and particle update in row 16. The player setup path
+checks all 15 level cases and both jump delay slots before posting
+message 17 at priority zero. The smaller MOVIE image keeps its
+independently verified partial table.
+
+The same image checks all 108 action descriptors and follows every
+nonzero sequence pointer to its terminator. It links `PlayerCASInit`,
+both `PlayerUseCAS` switches and both restore paths in
+`SaveRestoreContinue`. The full `SysExecute` posts message 4 at priority
+five and steps through 28-byte records. The lookup by object class,
+special dispatch and indirect call must match the original instructions.
+The link does not establish live object state or message order.
+
+Class 42 reaches `NPCGenDispatch` and `LevelCreateGOBJ`. The same
+image checks 15 light, nine glass and one laser class slot.
+It reaches the corresponding INIT constructors and damage routines
+through `DamageGobjCAS2` and `NPCKill`. Class zero links all 3,604
+bytes of `PLAYERObjDispatch` in this image. Its first read-only slot
+matches three consecutive MAIN data labels. Its second slot supplies
+43 switch targets, each checked against a separate MAIN word relocation.
+The compiler's four trailing alignment bytes receive no additional
+credit. The five queue calls have priorities 4, 2, 4, 4 and 4 in address
+order. The smaller `OBJECT-post.elf` retains its message-2 entry only.
+
+The report lists the functions, direct callers and priorities in
+`uncredited_queue`. A single priority remains an integer. Multiple
+calls or distinct paths into a call appear in instruction order.
+`CatacombPostDoorMessages` posts with priorities four, four and three.
+Both posts in `CaveStartFallingChain` use priority four.
+In the CAVE and LEVSPEC images, `CavePostObjectMessage24` and
+`LevspecStatusMessage` each pass priority three in the delay slot of
+their call to `ObjectRefMultiSYSPOSTMSG0`. The helper saves the value
+in `s4` and forwards its low byte on each iteration. The check requires
+one incoming call per image and rejects any intervening write that
+changes the saved priority. It makes no assumption about other users
+of the helper.
+
+Each image contains only MAIN and the
+named bank. That checks collision events, NPC doors and switches, XA
+playback, objective messages, INIT briefing display and SUBWAY train
+placement without assuming the other banks are present.
+The checks do not establish the targets of runtime callback pointers.
+They add no code or initialized data to the ordinary totals.
+
+The menu animator uses two 25-entry switches. Each bound, indexed load,
+jump and local relocation must agree. The 204 linked bytes include the
+zero word aligning the second table. Four trailing bytes remain outside
+the provider. The same checks cover the two switches in `DOORObjDispatch`
+and the filename before the switch in `MainLoop`. The complete door
+handler links in `DOOR-post.elf`. The full loop is checked in `PARK2-state.elf`.
+
+`InterfaceAnimate` walks seven four-byte callbacks at `0x80011B8C`.
+`InterfaceMetersUpdate` uses byte loads into a separate eight-byte
+visibility table at `0x80011BA8`. The joint inputs split at that
+boundary, preserving all seven original callback relocations.
+
+`InterfaceSetup` copies a 44-byte backdrop, builds four 24-byte radar
+lines and four 36-byte meter boxes. Separate loops build two radar
+frames and two blips as 36-byte polygons. Its three calls to
+`TextSpriteInitialize` pass six weapon sprites, eight countdown sprites
+and 19 radar sprites. The initializer stores words at offsets zero
+and 40 and advances both pointers by 44. These buffers are part of
+startup-cleared MAIN storage. The separate queue image now checks
+`InterfaceMetersUpdate`, `InterfaceStartCountdown`, its camera wrapper
+and the countdown start callback.
+
+The queue proof also links three complete CAS frame lists. INIT stores
+the list pointer in the last word of a 32-byte slot. Each list has one
+frame, a callback relocation and a `-1, 0` terminator. The report records
+them in `MAIN.uncredited_queue.cas_callbacks`.
+
+| Slot | Frame | Callback |
+| ---: | ---: | --- |
+| 26 | 1 | `GameCamDeathViewCASAnimCB` |
+| 51 | 25 | `PlayerOpenDoorCASAnimCB` |
+| 128 | 50 | `SoundPlayXACASAnimCB` |
+
+`INTERFACE-call.elf` links `InterfaceForceOff`, `InterfaceAnimate`
+and all seven callbacks under a separate bank assumption. Modes one
+through five select radar, scope, night vision, menu and infrared.
+The sixth wrapper at `0x80044780` calls INIT's `InitAnimateModeSixScreen`.
+The seventh at `0x800447E4` calls TITLE's `AnimateMemCardScreen`.
+Both overlays fit in this image because TITLE ends at `0x8014B5F8`
+and INIT starts at `0x8014C0A8`. The link checks the seven word
+relocations, the two overlay calls with their delay slots and the
+queued dependencies. `MAIN.uncredited_interface` records this result
+separately. The link does not establish which overlays are loaded
+at a particular frame.
+
+`STATE-call.elf` follows state push, pop and replacement through
+`SfSysStateApply`. Its buffered load requests `TITLE.OVL` at
+`0x80146630`. The TITLE header provides the far end of the cache
+capacity calculation in this image. The SUBWAY and TITLE headers are
+never combined. The packet buffer address still comes from the end of
+the final INIT section. Both boundaries are required in this link.
+
+`SysStall` passes a formatted overlay name to LIBC's C25 `strcpy`
+stub. `SysMovieTransitionTick` passes the same destination at
+`0x8013C720` to `SysLoadOverlay`. This supports one byte of MAIN
+storage at the start of the string, including the empty-string case.
+The buffer's full allocation size remains unknown. The link also
+checks the stall completion callback and the mission-failure timer's
+path through restart and halt. `MAIN.uncredited_state` lists the
+21 selected functions. They include `SysUnhalt`, the Washington
+officer death callback and the two conditional failure and restart
+routines. These overlap the existing loader and display
+checks and add no ordinary code or initialized data credit.
+
+`MOVIE-state.elf` uses the MOVIE header at the lower end of the
+same window, with TITLE at the upper end. The image excludes TCACHE.
+It links 22 MAIN routines for reading input, controlling playback,
+restoring texture pages and handling level transitions, plus seven TITLE
+routines that play movies or check playback state. The end-of-level
+callback reaches `SysSaveScreen` and `TitleOpenSaveScreen` through
+the original interrupt path. The other branch in `SysStopMovie`
+takes priority three from its delay slot and queues the message.
+The link checks the routes into `SniperSetMode` during the weapon
+change sequence, the sniper toggle and the death sequence.
+
+The MOVIE image also covers two sections of `SysInit`. The 64 bytes
+at `0x80014E48` set up the 384 by 240 display, clock, CD drive,
+movie overlay, controller and display buffers. The 164 bytes at
+`0x80014EA4` include the alternate display reset path and the common
+INIT load. They initialize CAS, cameras, movement, game state and
+shadows, then clear 100 message records and their count. The two
+overlay filenames share one compiler pool with offsets zero and 12.
+The initialization prefix, intervening state-depth jump and final
+overlay call remain outside these inputs.
+
+`GameSysTableHook` installs the level table at `0x80102AF4` through
+the original base plus 40. The MOVIE image links 43 complete 12-byte
+rows, including all 37 empty entries and six callbacks. The three
+remaining rows require `InitLevelPlayerSetup`, `InterfaceUpdate` and
+`ParticleUpdate`. Their entry addresses alone cannot close those rows.
+The report lists the retained IDs in `MAIN.uncredited_movie.level_rows`.
+
+Both the TCACHE and MOVIE images check row 17. The
+linker verifies the table address installed by `GameSysTableHook`,
+the index calculation in `SysExecute`, and each original message ID,
+handler relocation and null callback. In the MOVIE image, row 4
+selects `GameSysJoystick`. The checks cover the controller read,
+input update, weapon selection, fade callback and path to `SysStopMovie`.
+
+In the TCACHE image, row 17 selects `GameReactivateTerrain`. The
+final 36 bytes of `InitLevelPlayerSetup` send this message at priority
+zero. The level switch selects player reset for Georgia Street. Its
+jump loads 17 in the delay slot before joining the same post. The
+handler calls `TerrainUpdateActivation` and can repeat the request at
+priority zero. The three posts inside the activation routine use
+priorities two, one and four in address order. The linker checks all
+ten routines listed in `MAIN.uncredited_state.activation`, including
+sector activation, deactivation and cache streaming. The switched
+image also covers the complete player setup and message dispatcher.
+
+The movie request starts with the literal five-byte path prefix
+`\CUT\`. The linker verifies the format string, the `sprintf` loop
+that copies each literal, and the callback that passes the same
+destination to `SysPlayMovie`. The rest of the variable filename
+and the two alignment bytes after the completion message remain
+unclaimed. Separate stores establish the dimensions, format,
+completion message and the sender and recipient. The path through
+`SniperSetMode` also checks entering and leaving aim mode and
+waiting for a VRAM page swap.
+
+The 28-byte `MainLoop` excerpt at `0x800146D4` reads the same flag
+that `MovieClose` clears. It calls `SysStopMovie` when the flag is
+zero. The nonzero branch targets the separate priority-five post
+in `LEVEL-post.elf`. The `MAIN.uncredited_movie` report records
+the excerpt and contextual routines. The complete loop is verified
+separately in `PARK2-state.elf`.
+
+The scope setup loop builds 26 four-point polygons at `0x8011C498`.
+Zoom bars use eight of them beginning at index eight. The following
+two triangles start at `0x8011C840` and use a 28-byte stride. The demo
+window passes five 44-byte sprites at `0x80118250` to the same text
+initializer as the HUD. These fields allow the scope and night-vision
+animators, the zoom indicator and the demo display to link in
+`MAIN-queue.elf`.
+
+`ChopperObjectInit` stores the NPC pointer at offset 28 of the game
+object. The pointer is the first address of CHOPPER's authenticated
+zero tail, immediately after its last eight initialized bytes.
+The linker defines a zero-size symbol at that section end. The timer
+word at offset 36 and the rate halfword at offset 56 require separate
+storage providers. All three original HI16 and LO16 pairs remain in
+the input. This links the 760-byte initializer without claiming any
+other bytes of NPC storage.
+
+The TITLE memory-card write passes `0x280` bytes from `0x801469A4`.
+That exact span links as `mFileHeader`. Its SC header specifies three
+icon frames. The final two colors in the 16-entry icon palette are
+`0x0421` and `0x8000`, which resemble an address when read as a word.
+All sixteen colors must agree with the grayscale sequence. Four
+seven-entry callback tables follow the header, beginning at
+`0x80146C24`. They retain their original relocations and do not
+contribute to the 640-byte data credit.
+
+`CARD-call.elf` checks 13 TITLE routines and 14 direct calls to MOVIE's
+memory-card library. Each call must match the declared bank and entry,
+relocation and delay slot. `TitleCardResult` has two seven-way switches
+with one internal alignment word. `SaveGetMemoryCardBlock` supplies
+256 bytes to both the read and verification paths at `0x8014B258`.
+The image includes INIT for the interface callbacks and excludes the
+overlapping texture cache. `TITLE.uncredited_card` records these calls
+separately from ordinary code and data counts.
+
+`TITLE-game.elf` checks all 46 TITLE routines in the contiguous
+13,972-byte code range beginning at `0x80146DE8`. The state-four
+call at `0x80014754` in `MainLoop` enters `TitleExecute`.
+`TitleShutdown` is checked as a separate entry. The image uses
+MOVIE's memory-card library for five additional calls in
+`TitleMainMenuSelect` and `TitleExecute` and retains all four
+seven-entry callback tables, including repeated and null entries.
+
+For New Game, `TitleReadPad` gets the selection callback from
+`0x80146C24`. The first slot points to `TitleMainMenuSelect`.
+After the card checks, the direct path calls `TitleEnterMode8(1)`.
+It stores mode 8 at `0x8014A8B0`, which `TitleExecute` reads
+before calling `SysChangeLevel(0)`. The linker verifies the branch
+and the delay-slot argument. `TITLE.uncredited_game` records a
+static check of this path. Only the eight-byte call site from
+`MainLoop` is present, and the check adds no ordinary byte credit.
+
+TITLE clears the menu depth in `TitleSetupCardScreen`. The ten-entry
+limit in `TitleModePush` and the paired halfword stores and loads in
+push and pop identify the 40-byte stack ending at `0x8014B5F8`.
+The card screen also initializes a sprite word at `0x8014B088` and
+writes the first line color at `0x8014ADA0`. These 48 bytes belong
+to TITLE's zero tail. `TITLE-queue.elf` checks both stack functions,
+save-slot selection, message setup and dismissal, the pop wrapper
+and `AnimateMemCardScreen` through their resident text dependencies.
+They remain outside the ordinary code total.
+
+The death view passes `0x80118438` through `GameCameraSetModeDeath`,
+`GameCameraSetMode` and `SfGameCameraModeRequest`. For view two,
+`GameCameraAddRequest` uses this explicit slot. It stores the mode
+and four position words, establishing 20 bytes of MAIN storage.
+Other CAS lists remain outside this queue proof.
+
+Two more callers supply their own camera request slots. For a type
+119 camera, `PlayerUseCAS` passes `0x801193F0` to `PlayerUseObjectLook`.
+The helper preserves the address in `t0` while building a position
+on the stack, then passes it in `a3` to `GameCameraSetModeSnapToWall`.
+`WeaponTaser` passes `0x8011C968` directly to
+`GameCameraSetModeFirstPerson`. Both wrappers enable a request
+with a non-null position, for modes four and ten respectively. Each
+explicit slot receives the same 20-byte write. The four bytes before
+`SfCasHipTable` remain unclaimed. These checks establish storage
+only. Both callers still depend on other routines.
+
+`StringContactMeiXingMsg` selects a button from the nine labels at
+`0x8010BB18`. Its longest formatted contact prompt uses 18 literal bytes,
+a three-byte button, a nine-byte name and a terminator. The link covers
+those 31 bytes of startup-cleared storage at `0x801216D8`.
+
+Both `GobjCollideLoop` calls to `LOSSetupGTEBoth` pass `0x8012FCE0`
+as the output matrix. The first pass stores eight words through that
+pointer.
+
+The INIT page loop uses two banks of 33 sixteen-byte records. The sector
+position starts at offset 4, with page indices at 9 and 10. The second
+bank's TRANSTUN filename requires 22 bytes including the terminator.
+These extents are startup-cleared MAIN storage.
 
 `EGSListInit` initializes 850 twelve-byte nodes, clearing the first previous
 pointer and the last next pointer. The damage packet allocator wraps its
@@ -1069,6 +1989,20 @@ the last in the return delay slot.
 three coordinates at offsets 0, 4 and 8. Only those 12 bytes at
 `0x8014B8C8` are required for the base relocation, not the padding or
 the full ring.
+
+The poller and `PadInitDirect` use two 34-byte input buffers. In multitap
+mode the decoder reads eight bytes at offsets 2, 10, 18 and 26. The direct
+path clears the presence byte of each unused device. Its three stores
+use signed offsets of -119, -59 and 1 with an index of 180 or 420.
+The original relocations stay in place. Only the six effective destinations
+and the two primary presence bytes need storage.
+
+`MOVIE-call.elf` links `EGSDeviceControllerInit` to MOVIE's `MemCardInit`
+and `EGSDisplayDraw` to `MoviePlayNextFrame`. Both full callers,
+`EGSDeviceRender` and `EGSDisplayInit` stay outside the ordinary totals.
+Camera zero and the two alternating buffer indices establish two 12-byte
+drawing-area commands. `SetDrawArea` and `AddPrim` write all three words
+of each. The gap before the controller records remains unclaimed.
 
 The controller reader and status accessor both check for ports below
 eight and use a 60-byte stride. Only the individual status bytes are
@@ -1125,6 +2059,108 @@ precede those entries and have separate packet builder calls.
 12. The linker checks the mask, branch and read-modify-write sequence
 before treating `0x80000000` as a flag rather than an address.
 
+The HMD, small HMD and GMD sorters relocate the packet pointer and
+their resident rendering data. Both HMD routines also relocate the
+lighting and world-to-screen matrices. In GMD the sign test on `$t9`
+selects the lighting path. The linker checks that branch before accepting
+bit 31 as a flag. These changes also close `DoSortHMD`.
+`EGSEmergencyBreak` reloads its return address from `gEmergencyRA`.
+
+PsyQ's BREAK member declares a 12-byte `_CntDrEnv` at the address
+identified by four retail instruction pairs, `0x80131018`. The linker
+checks the packet header and both command words. These bytes count only
+as uninitialized storage. In `ContinueDraw`, both KSEG0 masks apply to
+24-bit packet links. The linker checks the traversal and its terminal
+value `0x00ffffff`. This closes `ContinueDraw`, `BreakDraw` and `IsIdleGPU`.
+
+The collision pool starts at the first live node. `CobjInit` passes
+indices 1 through 114 to `SfListPrependUnique`. The allocator copies
+five words per node, sets byte 7 and uses the link at offset 16.
+Removal tests the same byte and returns pooled entries to the same
+free list. This establishes 2,280 bytes starting at `0x8011E9AC`.
+Slot zero and the four bytes after the last node remain unclaimed.
+
+Both sector loops in `TerrainUpdateActivation` start at zero, but
+the level determines the count. The link claims only the first byte
+at `0x8012C7D8` for `CobjHandleHotBoxXZ`. `ParticleTaserRetract`
+passes the second word of `mPointSrcLights` to `EGSDisplayPointSourceOff`.
+Both read that word and the latter clears it. This reuses the existing
+four bytes at `0x8011CDD8`.
+
+The infrared setup and reset loops visit five 68-byte image slots in
+opposite directions. `InitImages` clears the word at offset 4.
+`EGSDisplayInfraredOn` writes the buffer pointer at offset 12, then
+clears offset 4 and the count at offset 64. The linker
+checks all 15 words before relocating the indexed stores. This closes
+both loops and `EGSDisplayReinitCameras`.
+
+`SortHMDs` clears the selected slot's packet count before appending.
+The link checks the slot stride, buffer bounds, writes to the current
+packet pointer and the first packet and depth stores. The display path
+reads the same fields. The indexed address comes from the first start
+word minus four. Six words per slot must link, leaving the leading word
+and the later variable-count entries unclaimed. No `gImages` base
+symbol is defined.
+
+A separate counter at `0x8011654C` starts at zero. The HMD sorter
+appends an object to the list at `0x8012FCA8` and the point-source
+loop reads the first word there. No fixed upper bound is established
+for that list. These checks link `SortHMDs` and `iEGSDisplaySort`.
+
+`DISPLAY-call.elf` follows INIT's `LevelLoadCallback` through
+`TextUpdate`, `InterfaceAnimate` and the complete `EGSDisplaySort`.
+It also links the eight-byte call and delay slot at `0x80014A7C` in
+`MainLoop` to the same sorter. The complete loop links in `PARK2-state.elf`.
+The sorter uses the same five slots and the existing literal pool at
+`0x800138B0`. It compares a camera pointer against the address six
+bytes below camera one's flags. The comparison creates no camera
+storage. LIBGS `GsSetFogParam` reads a halfword, a word and three
+color bytes at offsets 228, 232 and 236 in camera zero. The gaps stay
+unclaimed.
+
+The subdivision routine chooses one of two temporary packet buffers
+when bit zero of the stream flags is set. The first starts at the
+overlay load address. The second starts halfway to the TITLE header,
+at `0x80141E30`. Each branch sets a limit 18,224 bytes above its
+start. The linker derives the midpoint from the two headers and checks
+that no selected section owns it. The image also checks the movie
+draw call guarded by camera flag 2. These references describe
+different uses of the overlay window. They establish no simultaneous
+buffer allocation and give no storage credit for either buffer.
+`INIT.uncredited_sort` records the contextual checks.
+
+The terrain sorter `sub_800D3100`, three assembly renderers,
+`iegsCheckScreenSplit` and `iSubdivideLoop` link together. The linker
+checks the high bits used for flash effects, color packing, leading-zero
+masks and screen-coordinate signs. The renderer at `0x800D40A4` writes
+95 subdivision slots of 20 bytes each starting at `0x80128058`. The last
+word in each slot holds the ordering table. The independent consumer
+uses the same stride and passes that word to `iegsDisplay_800D59CC`.
+
+`InitPointSources` reserves two slots at `0x8012FA38` and copies 44-byte
+records while the incremented count stays below ten. `SortHMDs` can
+fill the tenth slot and writes its final word. The two existing face
+collision fields share the first record. This also closes
+`EGSDisplayRegisterFaceCollisionAnim` and the eight initialized bytes
+of `D_801164C4`. The arrays themselves get no initialized data credit.
+
+Before the terrain pass, `FinalizePointSources` calls
+`EGSFastInitFaceList`. This installs `gFaceList` at `0x80131218` as the
+head of `gFaceCache` and asks `EGSFaceListInit` to chain 150 records.
+The initializer advances by 44 bytes and clears the final next link.
+The terrain renderer pops a face through offset 4 and adds it to the list
+at animation offset 40. `AddFaceToFaceList` updates the previous head's
+back link at offset 0. The four-vertex path stores its last pointer at
+offset 40 in the face. The 6,600-byte pool ends at the separate sound
+table at `0x80132BE0`. It contributes no initialized data.
+
+The object sorter `sub_800CDE88` now links through `gFLArray`.
+`EGSDisplaySort` writes all four words starting at index zero and the
+sorter reads them with the same 16-byte stride. Neither loop proves an
+upper bound, so only the first record supplies storage. At `0x8013C628`,
+`OuterProduct12` writes three words and `GsSetFlatLight` reads three
+following color bytes. The sixteenth byte remains unclaimed.
+
 Both bone-facing assembly routines now relocate the second argument of
 their final `GsSetFlatLight` call against the existing 16-byte
 `SfFlatLightOff` object. This does not claim any following bytes or count
@@ -1135,6 +2171,19 @@ the assembly routines as C.
 eight-byte records. `GTELOSFinish` writes the last word of an 80-byte hit
 before testing whether the index is below 19, so the hit pool also needs
 twenty entries. `LOSSortHits` confirms the 80-byte stride.
+When the sorted count reaches two, the first comparison reads pointers
+at `0x80130F10` and `0x80130F14` and can swap them. `NPCLosCheck`
+uses the second address plus four times its index. The four bytes
+of that second slot have independent evidence. The rest of the
+sorted array remains unclaimed.
+
+`SniperCheckLOS` builds a directional request at `sp+0x60`. Its two
+window outputs pass through `_LOSPointAlongDirection` to
+`_LOSPoint2Point`. The latter checks both pointers before writing
+a single flag byte at `0x80116660` and copying five words to
+`0x801195C0`. The fifth store is at offset 16. The four bytes before
+the next sprite array stay unclaimed. These fields let
+`MAIN-queue.elf` link `SniperCheckLOS` and `SniperUpdate`.
 
 `EGSDisplayLOSSectorPolys` increments two counters at offsets `0x108` and
 `0x10c` of the existing `EGSDisplaySectorOnScreen` assembly object. The
@@ -1152,20 +2201,19 @@ group offsets 12 and 16. In the joint link the four `-2147483647` minima in
 the 108-byte groups are integers, not imports from `0x80000001`. Each must
 pair with `-2048` at the next word, even across the split data labels.
 
-`PLAYERObjDispatch` stays out of the joint link. The INIT `PlayerInit` it
-dispatches to is linked only in a separate INIT call probe: there the compiler
-JAL at `0x8002340C` and its delay slot relink to the 1,172-byte `PlayerInit` at
-`0x80153D88`. That probe gives no MAIN credit, and no normal image has the
-alias. `DamageGOBJ` also needs the PARK2-only provider at `0x80146A5C`.
-The US object sorter `sub_800CDE88` matches in the per-function build but is
-not yet part of this joint link.
+`PLAYERObjDispatch` stays out of MAIN. INIT already links the 1,172-byte
+`PlayerInit` at `0x80153D88`. The independent INIT call probe checks
+the compiler JAL at `0x8002340C` and its delay slot against this entry.
+Only the probe defines the caller's alias. `DamageGOBJ` also needs the
+PARK2-only provider at `0x80146A5C`.
 
 The SDK functions come from the private PsyQ 4.3 libraries named by
 `SF_PSYQ_LIB`. `tools/native_sdk.py` translates each archive object's
 relocations into GNU form and links the complete resident section. PsyQ
-COMMON storage is linked only when its recorded size agrees with distinct
-retail consumer modules. No SDK bytes are stored in the repository, and these
-functions are not C matches.
+COMMON storage needs an archive definition and corroborating retail
+accesses. For a single consumer, the linker checks the specific member
+and its reviewed references. SDK objects stay private and these functions
+do not count as C matches.
 ## US terrain sorter at 0x800D3100
 
 The owner approved a defined PS1 shift for the terrain fog only. This

@@ -4929,7 +4929,7 @@ uint8_t *ParticleGlassPaneCeiling(int32_t unused, int32_t id, int32_t *minPtr, i
 
 
 /* SF1 unit: claude_main_r7_forced part 3 of 10 */
-/* 0x80054FBC: ParticleUpdateMovement (prototype MAP name; UnfilteredSyphon particle.c). Shared particle step: ages and fades the particle, follows the group's object, integrates velocity (wind SfData_8012FA20 for flag 0x4000, gravity, drag for 0x10) and below the floor either kills, bounces with random spread (0x40) or stops it; returns 0 when it died. FORCED (block_barrier): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
+/* 0x80054FBC: ParticleUpdateMovement (prototype MAP name; UnfilteredSyphon particle.c). Shared particle step: ages and fades the particle, follows the group's object, integrates velocity (wind SfData_8012FA20 for flag 0x4000, gravity, drag for 0x10) and below the floor either kills, bounces with random spread (0x40) or stops it; returns 0 when it died. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in, if any. */
 #ifdef SF_PS1_MATCHING
 int32_t ParticleUpdateMovement(uint8_t *group, void *particle)
 {
@@ -4971,7 +4971,8 @@ int32_t ParticleUpdateMovement(uint8_t *group, void *particle)
     uint32_t flags = g->flags;
     int32_t alive = 1;
     SfPmMove *move;
-    int16_t life;
+    int32_t life;
+    int32_t spreadX;
     int32_t half;
     int32_t quarter;
     int32_t r0;
@@ -5011,17 +5012,9 @@ int32_t ParticleUpdateMovement(uint8_t *group, void *particle)
             alive = 0;
         } else if (flags & 0x40) {
             life = p->state;
-            {
-                int32_t rnd = rand() & life;
-
-                /* FORCED: the empty do-while is a block barrier that keeps the rand() mask ahead of the
-                   vel.vx load as in retail; without it the two loads swap (best natural result 181/183). */
-                do {
-                } while (0);
-                vy = p->vel.vx;
-                half = life >> 1;
-                p->vel.vx = (vy >> 1) + rnd - half;
-            }
+            spreadX = rand() & life;
+            half = life >> 1;
+            p->vel.vx = (p->vel.vx >> 1) + spreadX - half;
             p->vel.vz = (p->vel.vz >> 1) + (rand() & life) - half;
             r0 = rand();
             r1 = rand() & half;
