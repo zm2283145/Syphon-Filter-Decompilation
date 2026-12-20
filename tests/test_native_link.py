@@ -3051,6 +3051,69 @@ def test_movie_guard_uses_the_original_byte_and_conditional_stop_call(tmp_path):
 
 
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_terrain_posts_require_exact_priorities_and_zero_is_limited_to_reactivation(tmp_path):
+    post = unit('sub_80015364', 0x80015364)
+    for name, size, priority, pattern in (
+            ('GameReactivateTerrain', 0x64, 0, [(0x4c, joint.TERRAIN_POST)]),
+            ('TerrainUpdateActivation', 0xe60, [2, 1, 4],
+             [(0xa10, joint.queued_post(2, 0x86070002, 0x3406fffe)),
+              (0xd40, joint.queued_post(1, 0x86470000, 0x3406fffe)),
+              (0xd94, joint.queued_post(4, 0x3406fffe))])):
+        caller = unit(name, 0x80016b98, SysPostMessage=post.start)
+        caller.row['size'] = size
+        code, relocs = bytearray(size), []
+        for site, sequence in pattern:
+            struct.pack_into(f'<{len(sequence)}I', code, site + 8 - len(sequence) * 4, *sequence)
+            relocs.append(f'.reloc {name}+{site},R_MIPS_26,SysPostMessage')
+
+        def validate():
+            native_sdk.assemble_text(tmp_path, 0, caller, code, relocs)
+            return joint.queue_site(caller, post, {('SysPostMessage', 4, 0)})
+
+        assert validate() == ('SysPostMessage', priority)
+        for site, sequence in pattern:
+            pos = site + 8 - len(sequence) * 4
+            code[pos] ^= 1
+            with pytest.raises(ValueError):
+                validate()
+            code[pos] ^= 1
+            struct.pack_into('<I', code, 0, 0x10000000 | (pos // 4))
+            with pytest.raises(ValueError):
+                validate()
+            struct.pack_into('<I', code, 0, 0)
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_level_message_rows_require_matching_handler_number_and_null_post_callback(tmp_path, monkeypatch):
+    table = unit('D_80102AF4', 0x80102af4, False, D_80034C28=0x80034c28)
+    table.row['size'] = 552
+    joy = unit('GameSysJoystick', 0x80034c28)
+    data = bytearray(552)
+    struct.pack_into('<I', data, 0x30, 4)
+    raw = data.copy()
+    struct.pack_into('<I', raw, 0x34, joy.start)
+    refs = {0x34: [('D_80034C28', 2, 0, 0)]}
+    monkeypatch.setattr(joint, 'word_relocations', lambda _: (data, refs))
+    hook = struct.pack('<4I', 0x3c028010, 0x24422af4, 0x3c018013, 0xac220c8c)
+    tick = bytes(0x244) + struct.pack('<9I', 0x96030000, 0, 0x00031040, 0x00431021,
+                                     0x3c038013, 0x8c630c8c, 0x00021080, 0x00431021, 0x8c420004)
+    targets = {('MAIN', table.name): raw, ('MAIN', 'GameSysTableHook'): hook, ('MAIN', 'SysExecute'): tick}
+    pool, imports = {}, {}
+    args = (tmp_path, table, 4, joy, 0, pool, imports, targets)
+    joint.message_row(*args)
+    assert pool[0].start == 0x80102b24 and pool[0].size == 12
+    assert imports[0] == {('D_80034C28', 2, 0)}
+    for buf, off in ((data, 0x30), (data, 0x38), (raw, 0x34)):
+        buf[off] ^= 1
+        with pytest.raises(ValueError):
+            joint.message_row(*args)
+        buf[off] ^= 1
+    refs[0x38] = refs[0x34]
+    with pytest.raises(ValueError):
+        joint.message_row(*args)
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
 def test_movie_stop_post_requires_priority_three_and_interrupt_bypass(tmp_path):
     post = unit('sub_80015364', 0x80015364)
     client = unit('SysStopMovie', 0x8001629c, SysPostMessage=post.start)

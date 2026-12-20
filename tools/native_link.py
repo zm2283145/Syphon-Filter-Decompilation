@@ -4623,7 +4623,10 @@ def queued_post(priority, *args):
 
 # Some callers use the delay slot for move a3,a2 instead of the last store.
 QUEUE_SELF = (0x24050004, 0xafa00010, 0xafa00014, 0xafa00018, 0xafa0001c, 0x0c000000, 0x00c03821)
+TERRAIN_POST = (0x24040011, 0x00002821, 0x3406fffe, 0x3407fffe, 0xafa00010,
+                0xafa00014, 0xafa00018, 0x0c000000, 0xafa0001c)
 QUEUE_SITES = {
+    ('MAIN', 'GameReactivateTerrain'): (0x4c, TERRAIN_POST),
     ('MAIN', 'SysStopMovie'): (0x1c0, (
         0x14820008, 0x24050003, 0x3c040000, 0x24840000, 0x24050002, 0x0c000000,
         0x00003021, 0x08000073, 0x24040002, 0x3c060000, 0x8cc6000c, 0x3c070000,
@@ -4675,6 +4678,10 @@ QUEUE_SITES = {
 
 
 QUEUE_GROUPS = {
+    ('MAIN', 'TerrainUpdateActivation'): (
+        (0xa10, queued_post(2, 0x86070002, 0x3406fffe)),
+        (0xd40, queued_post(1, 0x86470000, 0x3406fffe)),
+        (0xd94, queued_post(4, 0x3406fffe))),
     ('WHOUSE', 'WhousePlatformObjDispatch'): ((0x40c, QUEUE_SELF), (0x464, QUEUE_SELF)),
     ('MUSEUM2', 'TGTMUSEUM2ObjDispatch'): ((0xfc, QUEUE_SELF),),
     ('BASEEXT', 'SPOTLIGHTObjDispatch'): ((0x224, QUEUE_SELF), (0x2ac, QUEUE_SELF)),
@@ -4774,11 +4781,14 @@ def queue_site(caller, post, refs):
     for site, pattern in sites:
         # The movie branch takes priority three from its delay slot.
         # Fallthrough loads two for a different interrupt and jumps past the post.
-        if movie:
+        terrain = key == ('MAIN', 'GameReactivateTerrain') and site == 0x4c and pattern == TERRAIN_POST
+        if terrain:
+            priority = 0
+        elif movie:
             priority = pattern[1] & 0xffff
         else:
             priority, = (w & 0xffff for w in pattern if w >> 16 == 0x2405)
-        if not 1 <= priority <= 4:
+        if not terrain and not 1 <= priority <= 4:
             raise ValueError('Unexpected queued priority: ' + caller.name)
         begin = site + 8 - 4 * len(pattern)
         if struct.unpack_from(f'<{len(pattern)}I', code, begin) != pattern:
@@ -5171,21 +5181,105 @@ def state_inputs(image, interface, candidates, imports, targets):
     return pool, keys, local, (cache, title), last
 
 
-def state_calls(folder, interface, candidates, imports, targets, gp, first, direct):
+def message_row(folder, table, number, handler, key, pool, imports, targets):
+    """Keep the original ID, handler relocation and null post callback for one active message."""
+    symbol, owner = {4: ('D_80034C28', 'GameSysJoystick'),
+                     17: ('GameReactivateTerrain', 'GameReactivateTerrain')}[number]
+    data, refs = word_relocations(table)
+    off = number * 12
+    if (table.bank != 'MAIN' or table.name != 'D_80102AF4' or table.start != 0x80102af4 or table.size != 552
+            or handler.bank != 'MAIN' or handler.name != owner or not handler.code
+            or table.bindings.get(symbol) != handler.start
+            or {pos: r for pos, r in refs.items() if off <= pos < off + 12} != {off + 4: [(symbol, 2, 0, 0)]}
+            or struct.unpack_from('<III', data, off) != (number, 0, 0)):
+        raise ValueError('Unexpected level message row')
+    check_storage_words(targets, 'MAIN', table.name, off, number, handler.start, 0)
+    check_storage_words(targets, 'MAIN', 'GameSysTableHook', 0, 0x3c028010, 0x24422af4, 0x3c018013, 0xac220c8c)
+    check_storage_words(targets, 'MAIN', 'SysExecute', 0x244, 0x96030000, 0, 0x00031040, 0x00431021,
+                        0x3c038013, 0x8c630c8c, 0x00021080, 0x00431021, 0x8c420004)
+    label = f'__sf_level_row_{number}'
+    path = folder / f'{key}.o'
+    row = Unit('MAIN', dict(name=label, address=table.start + off, size=12), path, False, {symbol: handler.start})
+    asm = f'.data\n.globl {label}\n{label}:\n.word {number},{symbol},0\n'
+    subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', path], input=asm.encode(), check=True)
+    imports[key] = inspect(row, path)
+    if imports[key] != {(symbol, 2, 0)}:
+        raise ValueError('Lost message callback relocation')
+    pool[key] = row
+    targets['MAIN', label] = targets['MAIN', table.name][off:off + 12]
+
+
+def terrain_start(folder, caller, key, pool, imports, targets, first):
+    """Only the common final post of InitLevelPlayerSetup belongs to this input."""
+    symbol = 'sf_iplay_SysPostMessage'
+    elf = read_elf(caller.path)
+    text, = (s['data'] for s in elf['sections'] if s['name'] == '.text')
+    rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
+    refs = [(off, info & 255, elf['symbols'][info >> 8]['name']) for off, info in struct.iter_unpack('<II', rel)
+            if 0xbc <= off < 0xe0]
+    if (caller.bank != 'INIT' or caller.name != 'InitLevelPlayerSetup' or caller.start != 0x801537ac
+            or refs != [(0xd8, 4, symbol)] or struct.unpack_from('<9I', text, 0xbc) != TERRAIN_POST):
+        raise ValueError('Unexpected start terrain message')
+    # Both direct jumps enter at +0xc0 after loading message 17 in
+    # the delay slot. The level switch reaches this jump or falls
+    # through the same setup at +0xbc after restoring the player.
+    check_storage_words(targets, 'INIT', caller.name, 0x48, 0x0c009f13, 0, 0x08054e1b, 0x24040011)
+    check_storage_words(targets, 'INIT', caller.name, 0x74, 0x08054e1b, 0x24040011)
+    check_storage_words(targets, 'INIT', caller.name, 0x84, 0x3c038013, 0x84630c88, 0, 0x2c62000f,
+                        0x10400007, 0x00031080, 0x3c018015, 0x00220821, 0x8c22c4a0, 0,
+                        0x00400008, 0, 0x0c0249a3, 0, 0x24040011)
+    jump = targets['INIT', caller.name, 'table']
+    if jump != b''.join(struct.pack('<I', caller.start + (0x48 if i in (0, 5, 7, 11, 14) else 0xb4))
+                        for i in range(15)):
+        raise ValueError('Unexpected player setup switch')
+    overlay_call_bytes(caller, 0xd8, symbol, 0xafa0001c, pool[first])
+    label = '__sf_start_terrain'
+    part = Unit('INIT', dict(name=label, address=caller.start + 0xbc, size=36), folder / f'{key}.o',
+                True, {symbol: pool[first].start})
+    assemble_text(folder, key, part, text[0xbc:0xe0], [f'.reloc {label}+28,R_MIPS_26,{symbol}'])
+    imports[key] = inspect(part, part.path)
+    if imports[key] != {(symbol, 4, 0)}:
+        raise ValueError('Lost start terrain relocation')
+    pool[key] = part
+    targets['INIT', label] = targets['INIT', caller.name][0xbc:0xe0]
+
+
+TERRAIN_PATHS = ('GameReactivateTerrain', 'TerrainUpdateActivation', 'ActivateSector', 'DeactivateSector',
+                 'FindBadCacheEntries', 'SectorActivated', 'TerrainStreamCallback', 'AllocateFromTerrainCache',
+                 'FlushStreamRequests', 'StreamVramPage')
+
+
+def state_calls(folder, interface, candidates, imports, targets, gp, first, direct, table, setup, key):
     """Resolve state transitions with the actual TITLE, TCACHE and INIT bounds."""
     pool, keys, local, (cache, title), last = state_inputs('STATE-call', interface, candidates, imports, targets)
-    roots = [keys[name] for name in (*STATE_PATHS, 'ClearHeapBelow')]
+    for bank, names in (('MAIN', TERRAIN_PATHS), ('INIT', ('InitSetReadyFlag',))):
+        for k, u in candidates[bank].items():
+            if u.name in names:
+                pool[k] = u
+                keys[u.name] = k
+    targets, direct = targets.copy(), direct.copy()
+    repeat = keys['GameReactivateTerrain']
+    activate = keys['TerrainUpdateActivation']
+    message_row(folder, table, 17, pool[repeat], key, pool, local, targets)
+    terrain_start(folder, setup, key + 1, pool, local, targets, first)
+    direct[key + 1] = 0
+    overlay_call_bytes(pool[repeat], 0x18, 'TerrainUpdateActivation', 0x00002021, pool[activate])
+    roots = [keys[name] for name in (*STATE_PATHS, 'ClearHeapBelow')] + [key, key + 1]
     linked, edges = queued_graph(folder, 'STATE-call', pool, local, targets, gp, first, direct, roots,
                                  cache_bounds=(cache, title), packet_end=last)
     external = {pool[j].name for k in linked if pool[k].bank == 'MAIN'
                 for j in edges[k] if pool[j].bank != 'MAIN'}
-    if external != {'InitAnimateModeSixScreen', 'AnimateMemCardScreen', 'tcacheOverlayId',
+    if (edges[key] != {repeat} or activate not in edges[repeat] or direct[repeat] != 0
+            or direct[activate] != [2, 1, 4] or not {keys[n] for n in TERRAIN_PATHS} <= set(linked)):
+        raise ValueError('Incomplete terrain activation path')
+    if external != {'InitAnimateModeSixScreen', 'AnimateMemCardScreen', 'tcacheOverlayId', 'InitSetReadyFlag',
                     'titleOverlayId', 'D_INIT_8014C0A8', 'D_INIT_80155098'}:
         raise ValueError('Unexpected state overlay references')
     for name, deps in STATE_PATHS.items():
         if not set(deps) <= {pool[k].name for k in edges[keys[name]]}:
             raise ValueError('Incomplete state path: ' + name)
     return dict(image='STATE-call.elf', functions=list(STATE_PATHS), level=pool[title].name,
+                activation=list(TERRAIN_PATHS), message=17, priority=0, posts=direct[activate],
                 cache_size=pool[title].start - pool[cache].start, packet_start=hex(pool[last].start + pool[last].size))
 
 
@@ -5256,6 +5350,9 @@ def title_card_calls(folder, interface, candidates, imports, targets, gp, first,
 
 
 MOVIE_STATE_PATHS = {
+    'GameSysJoystick': ('EGSDeviceControllerRead', 'JoystickUpdateController', 'JoystickUpdateWeaponSelect',
+                        'SysStopMovie', 'PlayerConfirmOrders', 'iJoystickFadeCB', '__sf_post_entry'),
+    'iJoystickFadeCB': ('SysHalt', 'SysStatePop'),
     'ObjectDoMovieEx': ('iObjectDoMovieEx', 'SysStall', 'SniperSetMode', 'sprintf'),
     'iObjectDoMovieEx': ('InterfaceForceOff', 'SysStatePop', 'SysPlayMovie'),
     'SniperSetMode': ('ObjectAimModeEnter', 'ObjectAimModeExit', 'StreamWaitVramSwap'),
@@ -5304,7 +5401,7 @@ def movie_guard(loop, flag, stop):
     return text[0x120:0x13c]
 
 
-def movie_state_calls(folder, loop, interface, candidates, imports, targets, gp, first, direct):
+def movie_state_calls(folder, loop, interface, candidates, imports, targets, gp, first, direct, table, row):
     """Validate the movie slot before the state loader can replace it with TCACHE."""
     image = 'MOVIE-state'
     cards, title = title_card_inputs(interface, candidates, imports)
@@ -5339,18 +5436,25 @@ def movie_state_calls(folder, loop, interface, candidates, imports, targets, gp,
     pool[k] = part
     expected = targets.copy()
     expected['MAIN', part.name] = targets['MAIN', loop.name][0x120:0x13c]
-    roots = [k, keys['ClearHeapBelow'], keys['EGSDisplayDraw'], keys['LevelPlaySOLMovie'], keys['LevelEOLFadeDone'],
+    joystick = pool[keys['GameSysJoystick']]
+    message_row(folder, table, 4, joystick, row, pool, local, expected)
+    for site, name, delay in ((0x84, 'EGSDeviceControllerRead', 0x00002821),
+                              (0x458, 'JoystickUpdateController', 0x02002021),
+                              (0x6a4, 'JoystickUpdateWeaponSelect', 0x2604fffc)):
+        overlay_call_bytes(joystick, site, name, delay, pool[keys[name]])
+    roots = [row, k, keys['ClearHeapBelow'], keys['EGSDisplayDraw'], keys['LevelPlaySOLMovie'], keys['LevelEOLFadeDone'],
              keys['ObjectDoMovieEx'], *(title[name] for name in MOVIE_TITLE_PATHS)]
     linked, edges = queued_graph(folder, image, pool, local, expected, gp, first, direct, roots,
                                  cache_bounds=bounds, packet_end=last)
     for name, deps in (MOVIE_STATE_PATHS | MOVIE_TITLE_PATHS).items():
         if keys[name] not in linked or not set(deps) <= {pool[j].name for j in edges[keys[name]]}:
             raise ValueError('Incomplete movie path: ' + name)
-    if (direct[keys[stop.name]] != 3 or edges[k] != {keys[flag.name], keys[stop.name]}
+    if (edges[row] != {keys[joystick.name]} or direct[keys[joystick.name]] != 4
+            or direct[keys[stop.name]] != 3 or edges[k] != {keys[flag.name], keys[stop.name]}
             or any(pool[j].bank not in ('MAIN', 'MOVIE', 'TITLE', 'INIT') for j in linked)):
         raise ValueError('Unexpected movie dependencies')
     return dict(image=image + '.elf', functions=list(MOVIE_STATE_PATHS), title=list(MOVIE_TITLE_PATHS),
-                guard=hex(part.start), guard_size=part.size, flag=flag.name, priority=3)
+                guard=hex(part.start), guard_size=part.size, flag=flag.name, priority=3, message=4)
 
 
 MULTI_POSTS = {'CAVE': ('CavePostObjectMessage24', 0x14), 'LEVSPEC': ('LevspecStatusMessage', 0x2c)}
@@ -5725,7 +5829,7 @@ def split_packet_refs(unit, refs, cache, end, targets):
     return refs - pair
 
 
-def display_calls(folder, interface, candidates, imports, targets, gp, first, direct):
+def display_calls(folder, interface, candidates, imports, targets, gp, first, direct, loop, key):
     """Check the INIT load callback and guarded movie draw without owning temporary packets."""
     # The load callback also depends on INIT's counters and busy flag.
     pool = {**interface, **candidates['MOVIE'], **candidates['INIT']}
@@ -5754,13 +5858,16 @@ def display_calls(folder, interface, candidates, imports, targets, gp, first, di
     local[split] = split_packet_refs(pool[split], imports[split], pool[cache], pool[end], targets)
     pool[split] = replace(pool[split], peers=pool[split].peers | {cache, end})
     root = keys['LevelLoadCallback']
-    linked, edges = queued_graph(folder, 'DISPLAY-call', pool, local, targets, gp, first, direct,
-                                 [root], cache_bounds=(cache, end))
+    expected = targets.copy()
+    code = overlay_call_bytes(loop, 0x4c8, 'EGSDisplaySort', 0, pool[sorter])
+    call_probe(folder, key, '__sf_main_sort', loop, 0x4c8, 'EGSDisplaySort', code, pool[sorter], pool, local, expected)
+    linked, edges = queued_graph(folder, 'DISPLAY-call', pool, local, expected, gp, first, direct,
+                                 [root, key], cache_bounds=(cache, end))
     if (not {keys[n] for n in main} <= set(linked)
             or not {sorter, keys['InterfaceAnimate'], keys['TextUpdate']} <= edges[root]
             or not {keys['GsSetFogParam'], split, keys['iEGSDisplaySort']} <= edges[sorter]):
         raise ValueError('Missing display callback path')
-    return dict(image='DISPLAY-call.elf', caller=pool[root].name, functions=list(main),
+    return dict(image='DISPLAY-call.elf', caller=pool[root].name, functions=list(main), main_call=hex(pool[key].start),
                 midpoint=hex(pool[split].bindings['SfSubdividePacketsB']), bytes_per_buffer=18224)
 
 
@@ -6114,7 +6221,8 @@ def queue_links(folder, units, imports, targets, gp, report):
     table, = (u for u in units if u.bank == 'MAIN' and u.name == 'D_801028A4')
     index = level_dispatch(folder, resident, candidates, table, local, expected, gp, first, direct, report)
     report['INIT']['uncredited_hogs'] = hog_link(folder, units, imports, targets, gp, report, index)
-    title_key = index + 1 + len(HOG_INPUTS)
+    play_key = index + 1 + len(HOG_INPUTS)
+    title_key = play_key + 4
     report['INIT']['uncredited_missions'] = mission_links(folder, units, resident, candidates, local, expected, gp,
                                                           first, direct, report, title_key + 1)
     report['INIT']['uncredited_object_post'] = object_link(folder, units, imports, targets, gp, report,
@@ -6204,14 +6312,18 @@ def queue_links(folder, units, imports, targets, gp, report):
     extra = {'D_80011B8C', 'InterfaceAnimate', 'InterfaceForceOff', *INTERFACE_MODES[-2:]}
     interface.update((k, u) for k, u in candidates['MAIN'].items() if u.name in extra)
     report['MAIN']['uncredited_interface'] = interface_calls(folder, interface, local, expected, gp, first, direct)
-    report['MAIN']['uncredited_state'] = state_calls(folder, interface, candidates, local, expected, gp, first, direct)
+    messages, = (u for u in units if u.bank == 'MAIN' and u.name == 'D_80102AF4')
+    setup, = (u for u in units if u.bank == 'INIT' and u.name == 'InitLevelPlayerSetup')
+    report['MAIN']['uncredited_state'] = state_calls(
+        folder, interface, candidates, local, expected, gp, first, direct, messages, setup, play_key)
     report['TITLE']['uncredited_card'] = title_card_calls(folder, interface, candidates, local, expected, gp, first, direct)
     loop, = (u for u in units if u.bank == 'MAIN' and u.name == 'MainLoop')
     report['TITLE']['uncredited_game'] = title_game_calls(
         folder, loop, interface, candidates, local, expected, gp, first, direct, title_key)
-    report['INIT']['uncredited_sort'] = display_calls(folder, interface, candidates, local, expected, gp, first, direct)
+    report['INIT']['uncredited_sort'] = display_calls(
+        folder, interface, candidates, local, expected, gp, first, direct, loop, play_key + 3)
     report['MAIN']['uncredited_movie'] = movie_state_calls(
-        folder, loop, interface, candidates, local, expected, gp, first, direct)
+        folder, loop, interface, candidates, local, expected, gp, first, direct, messages, play_key + 2)
 
 
 def init_dependencies(units, own, imports, closed, edges):

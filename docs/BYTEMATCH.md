@@ -926,8 +926,8 @@ are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
 The US joint link with `--prioritize` matched all 19 module ELFs and
-60 separate probes against the US 1.0 inputs. An independent
-comparison of the initialized sections in all 79 images also matched
+61 separate probes against the US 1.0 inputs. An independent
+comparison of the initialized sections in all 80 images also matched
 US 1.1. The table counts each provider once and excludes the probes.
 
 Compared with `495c73d3`, the link gained 52 MAIN code inputs and
@@ -1426,12 +1426,30 @@ checks and add no ordinary code or initialized data credit.
 
 `MOVIE-state.elf` uses the MOVIE header at the lower end of the
 same window, with TITLE at the upper end. The image excludes TCACHE.
-It links 17 MAIN routines for opening and closing movies, restoring
-texture pages and handling level transitions, plus seven TITLE
+It links 19 MAIN routines for reading input, controlling playback,
+restoring texture pages and handling level transitions, plus seven TITLE
 routines that play movies or check playback state. The end-of-level
 callback reaches `SysSaveScreen` and `TitleOpenSaveScreen` through
 the original interrupt path. The other branch in `SysStopMovie`
 takes priority three from its delay slot and queues the message.
+
+The two images check separate 12-byte rows from `D_80102AF4`. The
+linker verifies the table address installed by `GameSysTableHook`,
+the index calculation in `SysExecute`, and each original message ID,
+handler relocation and null callback. In the MOVIE image, row 4
+selects `GameSysJoystick`. The checks cover the controller read,
+input update, weapon selection, fade callback and path to `SysStopMovie`.
+
+In the TCACHE image, row 17 selects `GameReactivateTerrain`. The
+final 36 bytes of `InitLevelPlayerSetup` send this message at priority
+zero. The level switch selects player reset for Georgia Street. Its
+jump loads 17 in the delay slot before joining the same post. The
+handler calls `TerrainUpdateActivation` and can repeat the request at
+priority zero. The three posts inside the activation routine use
+priorities two, one and four in address order. The linker checks all
+ten routines listed in `MAIN.uncredited_state.activation`, including
+sector activation, deactivation and cache streaming. The rest of
+player setup and the full message dispatcher remain open.
 
 The movie request starts with the literal five-byte path prefix
 `\CUT\`. The linker verifies the format string, the `sprintf` loop
@@ -1684,6 +1702,8 @@ for that list. These checks link `SortHMDs` and `iEGSDisplaySort`.
 
 `DISPLAY-call.elf` follows INIT's `LevelLoadCallback` through
 `TextUpdate`, `InterfaceAnimate` and the complete `EGSDisplaySort`.
+It also links the eight-byte call and delay slot at `0x80014A7C` in
+`MainLoop` to the same sorter. The remaining loop stays open.
 The sorter uses the same five slots and the existing literal pool at
 `0x800138B0`. It compares a camera pointer against the address six
 bytes below camera one's flags. The comparison creates no camera
