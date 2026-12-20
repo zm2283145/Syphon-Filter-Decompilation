@@ -213,6 +213,54 @@ def field_accesses(raw, offset, base, relocations):
             break
 
 
+# Positive delay-slot values observed on direct retail MAIN calls.
+# A runtime action and an unobserved index establish no storage.
+CAS_IMMEDIATE_ACTIONS = (1, 2, 4, 5, 7, 10, 11, 12, 13, 14, 20, 21, 32, 35, 37, 43, 44,
+                         45, 46, 47, 48, 53, 54, 55, 56, 57, 58, 59, 61, 62, 63, 64, 70,
+                         72, 76, 80, 81, 83, 85, 86, 87, 91, 92, 94, 98)
+
+
+def cas_immediate_actions(unit, text, raw, relocations):
+    if unit.bank != 'MAIN' or unit.bindings.get('CASRequestAction') != 0x80028f3c:
+        return
+    for site, ref in relocations.items():
+        if (ref != ('CASRequestAction', 4) or site + 8 > unit.size or site + 4 in relocations):
+            continue
+        jal, delay = struct.unpack_from('<II', text, site)
+        action = delay & 0xffff
+        if (jal == 0x0c000000 and delay >> 16 == 0x2405 and action in CAS_IMMEDIATE_ACTIONS
+                and struct.unpack_from('<II', raw, site) == (0x0c00a3cf, delay)):
+            yield 0x80119440 + action, 1, ('MAIN', unit.name, site + 4, f'SfByte_80119440+{action}')
+
+
+def check_cas_request_flags(targets):
+    def check(name, offset, *words):
+        check_storage_words(targets, 'MAIN', name, offset, *words)
+
+    # Reject action zero before passing a1 to the bounded enqueue.
+    check('CASRequestAction', 0x2c, 0x8c500034, 0, 0x8e020010, 0, 0x8c44000c, 0x10a00026, 0)
+    check('CASRequestAction', 0x9c, 0x0c00a3c1, 0, 0x304200ff, 0x1040000c, 0x00002821)
+    check('iCASRequest', 0, 0x90830000, 0x90820001, 0x306600ff, 0x00c2102b, 0x10400007, 0,
+          0x24620001, 0x8c830004, 0xa0820000, 0x00061080, 0x00431021, 0xac450000)
+    # CASProcess passes the queue at object->cas+12 to the copy routine.
+    check('CASProcess', 0x24, 0x8e110000, 0x02002821, 0x8e220010, 0x8cb00008, 0x8c52000c, 0x0c0379b8)
+    check('CASProcess', 0x74, 0x0c00a5ea, 0x02402821, 0x0c00a731, 0x02402021,
+          0x3c058011, 0x24a5b5d0, 0x0c00a649, 0x02202021)
+    finish = 'SfCASFinish_80029CC4'
+    check(finish, 0x10, 0x90820000, 0, 0x18400026, 0x00003021, 0x3c088012, 0x25089440, 0x24070001,
+          0x00002821, 0x8c820004, 0, 0x00a21021, 0x8c420000, 0, 0x00481821, 0x90620000, 0,
+          0x1440000a, 0, 0xa0670000)
+    check(finish, 0x5c, 0x8c820004, 0x3c038011, 0x8c63b5d4, 0x00a21021, 0x8c420000,
+          0x00a31821, 0x0800a755, 0xac620000, 0x3c028011, 0x8c42b5d4, 0, 0x00a21021, 0xac400000)
+    check(finish, 0x90, 0x8c820004, 0x24c60001, 0x00a21021, 0xac400000, 0x90820000, 0, 0x00c2102a,
+          0x1440ffe0, 0x24a50004, 0xa0800000)
+    # The notification path skips the duplicate sentinel before clearing
+    # a flag at exactly the same byte index.
+    notify = 'SfCASNotify_80029924'
+    check(notify, 0x6c, 0x8d030004, 0x8fa80028, 0, 0x00081080, 0x00431021, 0x8c550000, 0, 0x12a000a8)
+    check(notify, 0xb0, 0x3c018012, 0x00350821, 0xa0209440)
+
+
 def observed_storage(unit, raw, gp, bank_bounds=None):
     """Witness only direct, in-bounds retail loads/stores, never guessed array sizes."""
     elf = read_elf(unit.path)
@@ -221,6 +269,7 @@ def observed_storage(unit, raw, gp, bank_bounds=None):
                    for s in elf['sections'] if s['name'] == '.rel.text'
                    for off, info in struct.iter_unpack('<II', s['data'])}
     if unit.bank == 'MAIN':
+        yield from cas_immediate_actions(unit, text, raw, relocations)
         for name, hi, lo, delta, limit, bound, count, stride in ARRAY_LOOPS.get(unit.name, []):
             high, = struct.unpack_from('<I', raw, hi)
             low, = struct.unpack_from('<I', raw, lo)
@@ -2235,6 +2284,7 @@ def xa_header(units, targets):
 def add_storage(units, targets, folder, gp, sdk, scopes):
     # Merge overlapping views, not gaps. A witnessed field is not evidence for
     # the rest of its containing structure or for initialized data credit.
+    check_cas_request_flags(targets)
     camera, witness = camera_word(targets, gp)
     result, copy = cd_result(units, targets)
     header, transfer = xa_header(units, targets)
@@ -2859,6 +2909,31 @@ def image_field_refs(unit, source, storage):
     return source.replace(declaration, '')
 
 
+CAS_FLAG_USES = {
+    'SfCASFinish_80029CC4': ('la\t$8,SfByte_80119440', 0x24, (0x3c080000, 0x2508ffff)),
+    'SfCASNotify_80029924': ('sb\t$0,SfByte_80119440($21)', 0xb8, (0x3c010000, 0x00350821, 0xa020ffff)),
+}
+
+
+def cas_pending_ref(unit, source, storage, keys):
+    """Index from the first proven action while leaving entry zero unclaimed."""
+    symbol = 'SfByte_80119440'
+    operand = CAS_FLAG_USES[unit.name][0]
+    if (unit.bindings.get(symbol) != 0x80119440
+            or [line.strip() for line in source.splitlines() if symbol in line] != [operand]):
+        raise ValueError('Unexpected pending CAS operand')
+    required = {keys['CASRequestAction'], keys['iCASRequest']}
+    for action in CAS_IMMEDIATE_ACTIONS:
+        field = storage.get(0x80119440 + action)
+        if (not field or field.bank != 'MAIN' or not field.storage or field.size != 1
+                or field.start != 0x80119440 + action
+                or field.row['witness'][3] != f'{symbol}+{action}'):
+            raise ValueError('Missing pending CAS action')
+        required.add(keys[field.name])
+    unit.peers.update(required)
+    return source.replace(symbol, storage[0x80119441].name + '-1')
+
+
 def image_pointer_refs(unit, source, storage, keys):
     """Derive the address for slot indexing from the first start field."""
     load = 'la\t$3,gImages'
@@ -2987,6 +3062,8 @@ def reassemble_memory(units, folder, config, targets):
             source = camera_view_refs(unit, source, targets, storage, main_keys)
         elif unit.bank == 'MAIN' and unit.name in CAMERA_FIELD_SITES:
             source = camera_field_refs(unit, source, targets, storage)
+        elif unit.bank == 'MAIN' and unit.name in CAS_FLAG_USES:
+            source = cas_pending_ref(unit, source, storage, main_keys)
         elif unit.bank == 'MAIN' and unit.name == 'SortHMDs':
             source = image_pointer_refs(unit, source, storage, main_keys)
         elif unit.bank == 'MAIN' and unit.name in ('InitImages', 'EGSDisplayInfraredOn'):
@@ -3539,6 +3616,13 @@ def inspect(unit, output):
                     # and each proven slot field must survive closure.
                     addend = 0
                     unit.widths[symbol['name'], 0] = 4
+                if (unit.bank == 'MAIN' and unit.name in CAS_FLAG_USES and kind == 6 and addend == -1
+                        and symbol['name'] == '__sf_bss_80119441'):
+                    _, site, pattern = CAS_FLAG_USES[unit.name]
+                    start = site + 4 - 4 * len(pattern)
+                    if offset != site or struct.unpack_from(f'<{len(pattern)}I', content, start) != pattern:
+                        return 'unexpected pending CAS access'
+                    addend = 0
                 imports.add((symbol['name'], kind, addend))
                 if kind in (6, 7):
                     ref = symbol['name'], addend

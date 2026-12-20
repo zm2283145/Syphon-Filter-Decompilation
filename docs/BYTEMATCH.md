@@ -930,16 +930,16 @@ The US joint link with `--prioritize` matched all 19 module ELFs and
 comparison of the initialized sections in all 57 images also matched
 US 1.1. The table counts each provider once and excludes the probes.
 
-Compared with `495c73d3`, the link gained 51 MAIN code inputs and
-53 overlay code inputs, adding 57,864 code bytes. Verified data
+Compared with `495c73d3`, the link gained 52 MAIN code inputs and
+53 overlay code inputs, adding 58,060 code bytes. Verified data
 providers add 3,276 initialized bytes. Every earlier provider retained
 its name, address, size and kind.
 
 | Scope | Code inputs | Code bytes | Initialized data bytes |
 |---|---|---|---|
-| MAIN | 2,044 | 604,708 | 82,528 |
+| MAIN | 2,045 | 604,904 | 82,528 |
 | Overlays | 310 | 73,916 | 47,068 |
-| Total | 2,354 | 678,624 | 129,596 |
+| Total | 2,355 | 678,820 | 129,596 |
 
 These counts need the private PsyQ libraries, so CI does not reproduce
 them and no CI artifact carries them.
@@ -1038,6 +1038,16 @@ all 176 compiler words. Nineteen lists totaling 504 bytes link with all
 their callbacks. `InitClearRecords` resets 158 CAS slots in 32-byte steps.
 The clear itself establishes only the active byte and six words per slot.
 
+Direct calls to `CASRequestAction` put 45 distinct positive action
+numbers in the delay slot. The request rejects zero, then `iCASRequest`
+appends an action to the object's queue if there is room. `CASProcess`
+passes the same queue to `SfCASFinish_80029CC4`, which sets a byte for
+each unique action and substitutes zero for duplicates. The notification
+loop skips zero and clears the indexed byte. The linker checks both
+loops and anchors the flag references one byte before action 1. Only
+the 45 observed flags have storage. The notification routine and
+`CASProcess` remain outside the ordinary MAIN count.
+
 `InitCreateRuntimes` stores each visible object's ID at offset 2.
 `NPCFindGobjIDForGenerator` searches five consecutive IDs. `NPCGenerate`
 stores generator, path and variant bytes at three times the ID relative
@@ -1074,7 +1084,7 @@ minus-four displacement requires no word before the slot array.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit. The MAIN data count excludes 138,293
+give no initialized data credit. The MAIN data count excludes 138,338
 bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the

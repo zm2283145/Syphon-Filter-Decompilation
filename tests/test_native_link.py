@@ -1379,6 +1379,48 @@ def test_continue_draw_common_needs_the_header_and_both_command_words():
         raw[site] ^= 4
 
 
+def test_cas_action_flags_require_a_direct_caller_and_constant_delay_slot():
+    request = 'CASRequestAction'
+    caller = unit('PLAYERObjDispatch', 0x8002337c, CASRequestAction=0x80028f3c)
+    code = struct.pack('<II', 0x0c000000, 0x24050001)
+    raw = struct.pack('<II', 0x0c00a3cf, 0x24050001)
+    refs = {0: (request, 4)}
+    assert list(joint.cas_immediate_actions(caller, code, raw, refs)) == [
+        (0x80119441, 1, ('MAIN', caller.name, 4, 'SfByte_80119440+1'))]
+    for bad in ({0: (request, 5)}, {0: ('other', 4)}, {**refs, 4: ('other', 6)}):
+        assert not list(joint.cas_immediate_actions(caller, code, raw, bad))
+    for word in (0x24050000, 0x24050003, 0x24060001, 0x02002821):
+        delay = struct.pack('<I', word)
+        assert not list(joint.cas_immediate_actions(caller, code[:4] + delay, raw[:4] + delay, refs))
+    assert not list(joint.cas_immediate_actions(caller, code, bytes(8), refs))
+    assert not list(joint.cas_immediate_actions(caller, raw, raw, refs))
+
+
+def test_cas_flag_relocation_does_not_need_storage_at_action_zero():
+    fields = {}
+    actions = joint.CAS_IMMEDIATE_ACTIONS
+    assert len(actions) == len(set(actions)) == 45 and min(actions) == 1
+    for action in actions:
+        addr = 0x80119440 + action
+        field = unit(f'action_{action}', addr, False)
+        field.storage = True
+        field.row.update(size=1, witness=('MAIN', 'request', 4, f'SfByte_80119440+{action}'))
+        fields[addr] = field
+    keys = dict(CASRequestAction=0, iCASRequest=1)
+    keys.update((field.name, i) for i, field in enumerate(fields.values(), 2))
+    for name, original, expected in [
+            ('SfCASFinish_80029CC4', 'la\t$8,SfByte_80119440', 'la\t$8,action_1-1'),
+            ('SfCASNotify_80029924', 'sb\t$0,SfByte_80119440($21)', 'sb\t$0,action_1-1($21)')]:
+        caller = unit(name, 0x80020000, SfByte_80119440=0x80119440)
+        assert joint.cas_pending_ref(caller, original, fields, keys) == expected
+        assert caller.peers == set(range(47))
+        for addr in fields:
+            with pytest.raises(ValueError, match='pending CAS action'):
+                joint.cas_pending_ref(caller, original, {a: v for a, v in fields.items() if a != addr}, keys)
+        with pytest.raises(ValueError, match='pending CAS operand'):
+            joint.cas_pending_ref(caller, original + '+4', fields, keys)
+
+
 def test_sort_hmds_references_every_slot_without_owning_the_leading_word():
     sorter = unit('SortHMDs', 0x800d0058, gImages=0x8012dfd8)
     fields, keys = {}, {}
