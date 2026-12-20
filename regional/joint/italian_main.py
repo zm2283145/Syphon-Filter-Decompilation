@@ -3,7 +3,9 @@
 Run python3 regional/joint/italian_main.py in the matching Linux environment
 with the Italian and US 1.0 disc inputs available. Outputs stay under
 local/build/regional/SCES_019.13_MAIN/joint/. With --sdk-dir, use PsyQ
-4.3 LIB objects and write to joint-sdk/ instead. This adds no matching credit.
+4.3 LIB objects and write to joint-sdk/ instead. --with-data adds verified
+initialized data labels and appends -data to the output directory name.
+This adds no matching credit.
 """
 import argparse
 from pathlib import Path
@@ -178,7 +180,7 @@ def extra_units(folder, image, bindings, providers, spans, sdk_dir):
         yield Unit('MAIN', row, path, True, bindings)
 
 
-def joint_main(version, ledger, build, sdk_dir=None):
+def joint_main(version, ledger, build, sdk_dir=None, with_data=False):
     image = (ROOT / version['executable']).read_bytes()
     if sha(image) != version['executable_sha256']:
         raise ValueError('Italian retail fingerprint mismatch')
@@ -187,7 +189,8 @@ def joint_main(version, ledger, build, sdk_dir=None):
     total = sum(r['size'] for r in coverage(config))
     if total != version['text_size'] - sum(a['size'] for a in version['embedded_assets']):
         raise ValueError('Italian code scope differs')
-    folder = build / ('joint-sdk' if sdk_dir is not None else 'joint')
+    mode = 'joint-sdk' if sdk_dir is not None else 'joint'
+    folder = build / (mode + '-data' if with_data else mode)
     folder.mkdir(exist_ok=True)
     bindings = bindings_for(ledger)
     units = [Unit('MAIN', row, build / row['name'] / 'function.o', True, bindings)
@@ -201,6 +204,11 @@ def joint_main(version, ledger, build, sdk_dir=None):
         if span['name'] != unit.name or span['size'] != unit.size:
             raise ValueError('C extent differs from inventory: ' + unit.name)
     units.extend(extra_units(folder, image, bindings, providers, spans, sdk_dir))
+    selected_data = set()
+    if with_data:
+        from italian_data import OBJECTS, data_units
+        selected_data = set(OBJECTS)
+        units.extend(data_units(folder, version, image, bindings, providers))
     targets, excluded, imports, trace = {}, {}, {}, {}
     for key, unit in enumerate(units):
         targets['MAIN', unit.name] = original(image, unit.row)
@@ -208,7 +216,7 @@ def joint_main(version, ledger, build, sdk_dir=None):
             excluded[key] = 'no verified regional .rdata section owner'
             continue
         result = inspect(unit, folder / f'{key}.o')
-        if (unit.row.get('asm_source') or unit.row.get('library')) and result:
+        if (not unit.code or unit.row.get('asm_source') or unit.row.get('library')) and result:
             raise ValueError(f'{unit.name}: unsupported provider input {result}')
         if isinstance(result, str):
             excluded[key] = result
@@ -220,14 +228,18 @@ def joint_main(version, ledger, build, sdk_dir=None):
     if set(keys) & excluded.keys() or len(keys) + len(excluded) != len(units):
         raise ValueError('Incomplete provider accounting')
     linked = [dict(name=units[k].name, address=hex(units[k].start), size=units[k].size,
-                   object=f'{k}.o', kind='sdk' if units[k].row.get('library') else
+                   object=f'{k}.o', kind='data' if not units[k].code else 'sdk' if units[k].row.get('library') else
                    'assembly' if units[k].row.get('asm_source') else 'code')
               for k in keys]
     if {r['name'] for r in linked if r['kind'] == 'assembly'} != set(ASSEMBLY_CALLS):
         raise ValueError('Assembly provider lost during closure')
     if {r['name'] for r in linked if r['kind'] == 'sdk'} != (set(SDK_CALLS) if sdk_dir is not None else set()):
         raise ValueError('SDK provider lost during closure')
-    summary = dict(functions=len(keys), code=sum(r['size'] for r in linked), data=0,
+    if {r['name'] for r in linked if r['kind'] == 'data'} != selected_data:
+        raise ValueError('Initialized data provider lost during closure')
+    summary = dict(functions=sum(units[k].code for k in keys),
+                   code=sum(units[k].size for k in keys if units[k].code),
+                   data=sum(units[k].size for k in keys if not units[k].code),
                    assembly_functions=sum(r['kind'] == 'assembly' for r in linked),
                    assembly_bytes=sum(r['size'] for r in linked if r['kind'] == 'assembly'),
                    sdk_functions=sum(r['kind'] == 'sdk' for r in linked),
@@ -246,6 +258,7 @@ def joint_main(version, ledger, build, sdk_dir=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sdk-dir', type=Path, help='optional local PsyQ 4.3 LIB directory')
+    parser.add_argument('--with-data', action='store_true', help='include verified initialized data labels')
     args = parser.parse_args()
     if args.sdk_dir is not None and not args.sdk_dir.is_dir():
         parser.error('--sdk-dir must name a local directory')
@@ -254,7 +267,7 @@ def main():
     ledger = ledger_for(version)
     if build_version(version, source_bodies(), use_cache=False):
         raise ValueError('Italian C rebuild differs')
-    print(VERSION, 'partial joint link', joint_main(version, ledger, BUILD / VERSION, args.sdk_dir))
+    print(VERSION, 'partial joint link', joint_main(version, ledger, BUILD / VERSION, args.sdk_dir, args.with_data))
 
 
 if __name__ == '__main__':

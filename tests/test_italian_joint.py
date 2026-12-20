@@ -102,3 +102,41 @@ def test_sdk_source_must_be_the_entire_unrelocated_text(fault):
         section.data = data[::-1]
     with pytest.raises(ValueError, match='complete unrelocated SDK section'):
         joint.sdk_payload(obj, row)
+
+
+def test_regional_data_operands_require_lui_or_gp_and_signed_low_half():
+    from italian_data import operand
+    pair = struct.pack('<2I', 0x3c028011, 0x9442f000)
+    assert operand(pair, 4, 6, 0) == 0x8010f000
+    assert operand(struct.pack('<I', 0x8f84fff0), 0, 7, 0x80110000) == 0x8010fff0
+    with pytest.raises(ValueError, match='Expected LUI'):
+        operand(bytes(8), 4, 6, 0)
+    with pytest.raises(ValueError, match='gp-relative'):
+        operand(pair, 4, 7, 0)
+    with pytest.raises(ValueError, match='Unexpected data relocation'):
+        operand(pair, 4, 4, 0)
+
+
+def test_italian_data_sources_have_matching_declared_extents_and_readers():
+    from italian_data import OBJECTS, READERS, load_main_data
+    version, = joint.load_versions([joint.VERSION])
+    ledger = joint.ledger_for(version)
+    bindings = joint.bindings_for(ledger)
+    callers = {r['name']: r for r in ledger['functions']}
+    objects = load_main_data(joint.read_json(joint.US_CONFIG))['objects']
+    sources = {r['name']: r for r in objects}
+    starts = {}
+    spans = []
+    for name, (symbol, displacement, size) in OBJECTS.items():
+        row = sources[name]
+        assert row['section'] in ('.data', '.sdata') and row['size'] == size
+        us = int(row['address'], 16) - displacement
+        assert starts.setdefault(symbol, us) == us
+        addr = bindings[symbol] + displacement
+        spans.append((addr, addr + size))
+        assert any((sym, delta) == (symbol, displacement)
+                   for sites in READERS.values() for _, sym, delta in sites)
+    spans.sort()
+    assert all(left[1] <= right[0] for left, right in zip(spans, spans[1:]))
+    for name, sites in READERS.items():
+        assert all(0 <= offset <= callers[name]['size'] - 4 for offset, _, _ in sites)
