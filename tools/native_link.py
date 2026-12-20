@@ -3729,6 +3729,29 @@ def movie_reset_bit(unit, content, offset, imports):
             == (0x3c030000, 0x8c630144, 0x3c028000, 0xac620000))
 
 
+CAS_DONE_STORES = ((0x854, 118), (0x8dc, 74), (0xa28, 124), (0xab0, 104), (0xb4c, 81),
+                   (0xb74, 82), (0xfe8, 123), (0x1554, 106), (0x159c, 107), (0x161c, 26),
+                   (0x1c48, 129), (0x1cac, 51), (0x1cc8, 85))
+
+
+def cas_done_event(unit, offset, code, elf):
+    """Every use of bit 31 in a3 is a store to the +24 event-mask field."""
+    if (unit.bank != 'INIT' or unit.name != 'CASAnimInit' or unit.start != 0x80150fbc
+            or unit.size != 7580 or offset != 0x834 or unit.bindings.get('gCASAnimInfo') != 0x80129a90):
+        return False
+    uses = [(offset + i * 4, w) for i, (w,) in enumerate(struct.iter_unpack('<I', code[offset:unit.size]))
+            if (w >> 21) & 31 == 7 or (w >> 16) & 31 == 7 or (not w >> 26 and (w >> 11) & 31 == 7)]
+    stores = [(site, 0xac270000 | (32 * slot + 24)) for site, slot in CAS_DONE_STORES]
+    if uses != [(offset, 0x3c078000), *stores]:
+        return False
+    rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
+    refs = {site: (info & 255, elf['symbols'][info >> 8]['name'])
+            for site, info in struct.iter_unpack('<II', rel)}
+    return all(struct.unpack_from('<I', code, site - 4) == (0x3c010000,)
+               and refs.get(site - 4) == (5, 'gCASAnimInfo') and refs.get(site) == (6, 'gCASAnimInfo')
+               for site, _ in stores)
+
+
 def inspect(unit, output):
     """Keep original relocations; remove only assembler tail alignment from private copies."""
     elf = read_elf(unit.path)
@@ -3928,6 +3951,8 @@ def inspect(unit, output):
                 continue
             if opcode == 15 and word & 0xffff == 0x8000 and spu_allocation_flag(unit.name, content, offset):
                 continue
+            if word == 0x3c078000 and cas_done_event(unit, offset, content, elf):
+                continue
             if word == 0x3c028000 and movie_reset_bit(unit, content, offset, imports):
                 continue
             # VSync masks the field bit of the XOR; VM_SEQ multiplies by a reciprocal.
@@ -4081,6 +4106,7 @@ STATE_CLASSES = (
 
 
 PARK_IMPORTS = {
+    ('PlayerFootCB', 'SfOvlEntry_80148804'): 'PARK',
     **{('D_801028A4', alias): bank for bank, alias, _, _ in STATE_CLASSES},
     ('SysSaveScreen', 'TitleSaveScreen'): 'TITLE',
     ('SfSysStateApply', 'SfStateOverlayBase_80146630'): 'TITLE',
@@ -7549,7 +7575,7 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
     snow = {'BaseextAlarmStart', 'BaseextAlarmSwitch', 'BaseextParticleBreath', 'BaseextParticleUpdateSnow',
             'BaseExtUpdateSineOffset', 'BaseExtUpdatePhaseVector'}
     snow.update(f'D_BASEEXT_{a:08X}' for a in range(0x8014b940, 0x8014b954, 4))
-    rain = {'ParkParticleDisplayRain', 'ParkUpdateSineOffset', 'ParkUpdatePhaseVector'}
+    rain = {'ParkPlayerSplash', 'D_PARK_801469C8', 'D_PARK_801469D8', 'ParkParticleDisplayRain', 'ParkUpdateSineOffset', 'ParkUpdatePhaseVector'}
     rain.update(f'D_PARK_{a:08X}' for a in range(0x80149d90, 0x80149da0, 4))
     cave = {'SiloMissileAction', 'D_CAVE_80146F70', 'D_CAVE_80146F74', 'D_CAVE_80146F78'}
     switched = {'TITLE': title, 'PARK2': park, 'CHOPPER': chopper, 'BASEEXT': snow, 'PARK': rain, 'CAVE': cave,
@@ -7616,7 +7642,13 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
     closed, _, _ = select_providers(pool, local, trace, banks=STATE_HEADERS)
     needed, todo = set(), [state['ClearHeapBelow'], table_key]
     todo.extend(names['MAIN', n] for n in PARK_ROOTS)
-    todo.append(hook)
+    cas = names['INIT', 'CASAnimInit']
+    check_storage_words(targets, 'MAIN', 'CASStartSequence', 0x520, 0x8fa80040, 0x00021140,
+                        0x00481021, 0x8c420018, 0, 0x02a2a825)
+    check_storage_words(targets, 'MAIN', 'CASStartSequence', 0x5e4, 0xaca2001c, 0xacb50020)
+    overlay_call_bytes(pool[names['MAIN', 'PlayerFootCB']], 0xe0, 'SfOvlEntry_80148804', 0x324400ff,
+                       pool[names['PARK', 'ParkPlayerSplash']])
+    todo.extend((hook, cas))
     while todo:
         k = todo.pop()
         if k not in needed:
@@ -7655,7 +7687,7 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
     for k, offset in forwards.items():
         multi_post_edge(pool[k], offset, pool[multi], 0x24060003, local[k])
     class_edges = {(table.name, name) for _, _, name, _ in STATE_CLASSES}
-    if crossings != class_edges | {('SysSaveScreen', 'TitleOpenSaveScreen'), ('NPCIQEveryFrame', 'ChopperParticleBreath'), ('NPCIQEveryFrame', 'BaseextParticleBreath'),
+    if crossings != class_edges | {('PlayerFootCB', 'ParkPlayerSplash'), ('SysSaveScreen', 'TitleOpenSaveScreen'), ('NPCIQEveryFrame', 'ChopperParticleBreath'), ('NPCIQEveryFrame', 'BaseextParticleBreath'),
                      ('ParticleUpdate', 'ChopperParticleBreath'), ('ParticleUpdate', 'BaseextParticleBreath'),
                      ('D_8010C83C', 'ParkParticleDisplayRain'), ('D_8010C83C', 'BaseextParticleUpdateSnow'),
                      ('TGTObjDispatch', 'Park2SpawnObjectBlast'), ('TGTObjDispatch', 'Park2TriggerLinkedBlast'),
@@ -7674,6 +7706,11 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
                        ('SysPlayMovie', 'MovieSetDoubleDecodeBuffers'), ('SysPlayMovie', 'MovieSetStreamBufferNumSectors'),
                        ('SysStopMovie', 'MovieClose'), ('TitleSetupCardScreen', 'MemCardStart')}:
         raise ValueError('Unexpected switched MOVIE crossing')
+    starts = set(callback_offsets(pool[cas], targets['INIT', 'CASAnimInit']))
+    animation_lists = {pool[k].name for k in edges[cas] if pool[k].bank == 'MAIN' and pool[k].start in starts}
+    if (len(animation_lists) != 30 or names['INIT', 'InitClearRecords'] not in edges[cas]
+            or names['MAIN', 'CASStartSequence'] not in linked):
+        raise ValueError('Incomplete animation initializer')
     if (messages not in edges[hook] or {pool[k].name for k in edges[messages]} != set(handlers.values())
             or not {names['MAIN', n] for n in ('ObjectTeleportPlayer', 'SaveCreateContinue', 'sub_80017698')}
             <= edges[names['MAIN', 'SPECIALObjDispatch']]):
@@ -7703,7 +7740,7 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
             <= edges[names['MAIN', 'SysExecute']]):
         raise ValueError('Incomplete player and execution paths')
     return dict(image=image + '.elf', level=4, complete_handlers=slots, actions=108, roots=list(PARK_ROOTS),
-                level_handlers=handlers,
+                level_handlers=handlers, animation_lists=sorted(animation_lists),
                 class_table=f'.u{table_key}', null_slots=[38, 43, 50, 68],
                 banks={b: [f'.{kind}{k}' for k in linked if pool[k].bank == b
                            for kind in ('ut' if pool[k].table else 'u')] for b in switched},

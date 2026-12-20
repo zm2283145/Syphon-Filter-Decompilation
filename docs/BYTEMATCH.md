@@ -1066,8 +1066,14 @@ The smaller images retain their own call and residency restrictions.
 `CASAnimInit` forms 30 distinct callback-list addresses with paired HI16
 and LO16 references. Each list contains frame and callback pairs, ending
 with `(-1, 0)`. The joint input labels these boundaries while preserving
-all 176 compiler words. Nineteen lists totaling 504 bytes link with all
-their callbacks. `InitClearRecords` resets 158 CAS slots in 32-byte steps.
+all 176 compiler words. The ordinary link covers 19 lists (504 bytes).
+The switched `PARK2-state.elf` checks all 30 lists (704 bytes), including
+both foot callbacks and the guarded call to `ParkPlayerSplash`. The full
+7,580-byte initializer writes bit 31 into 13 completion masks. The
+compiler uses register a3 only for these stores after loading the bit.
+Each store retains the original relocation to field 24 of its record.
+`CASStartSequence` reads this field as a mask and combines it with the
+event flags. `InitClearRecords` resets 158 CAS slots in 32-byte steps.
 The clear itself establishes only the active byte and six words per slot.
 
 Direct calls to `CASRequestAction` put 45 distinct positive action

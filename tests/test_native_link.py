@@ -3125,6 +3125,33 @@ def test_special_dispatch_requires_44_cases_and_priority_three(tmp_path):
         check()
 
 
+def test_cas_done_bit_needs_every_event_field_and_both_array_relocations():
+    caller = unit('CASAnimInit', 0x80150fbc, gCASAnimInfo=0x80129a90)
+    caller.bank, caller.row['size'] = 'INIT', 7580
+    code = bytearray(caller.size)
+    struct.pack_into('<I', code, 0x834, 0x3c078000)
+    refs = bytearray()
+    assert len(joint.CAS_DONE_STORES) == 13
+    for site, slot in joint.CAS_DONE_STORES:
+        struct.pack_into('<II', code, site - 4, 0x3c010000, 0xac270018 + 32 * slot)
+        refs.extend(struct.pack('<4I', site - 4, 5, site, 6))
+    elf = dict(symbols=[dict(name='gCASAnimInfo')], sections=[dict(name='.rel.text', data=refs)])
+
+    def check():
+        return joint.cas_done_event(caller, 0x834, code, elf)
+
+    assert check()
+    for pos in (0x834, 0x850, 0x854, 0x8dc, 0x1cc8):
+        code[pos] ^= 4
+        assert not check()
+        code[pos] ^= 4
+    struct.pack_into('<I', code, 0x838, 0x8ce20000)
+    assert not check()
+    struct.pack_into('<I', code, 0x838, 0)
+    refs[-4] ^= 1
+    assert not check()
+
+
 def test_all_level_messages_check_initializer_and_both_gameplay_handlers(monkeypatch):
     handlers = {**joint.MESSAGE_HANDLERS, 1: ('D_801537AC', 'InitLevelPlayerSetup'),
                 4: ('D_80034C28', 'GameSysJoystick'), 14: ('sub_8003FB0C', 'InterfaceUpdate'),
