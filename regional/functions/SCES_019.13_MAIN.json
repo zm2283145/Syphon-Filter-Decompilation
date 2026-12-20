@@ -25164,6 +25164,101 @@
     "manifest": "regional/proofs/SCES_019.13_MAIN/round63-000.json",
     "sha256": "0ed5247a8415ff84b597c8aa5e9e97737add4438675332ad0a4ec3d8d79591c8"
    }
+  },
+  {
+   "name": "InterfaceUpdate",
+   "address": "0x800404a8",
+   "us_address": "0x8003FB0C",
+   "size": 312,
+   "target_sha256": "548a8beacc01f4abe2464d882f201cc113d73b4040e7c96a6740ac05e10118ee",
+   "source_path": "src/main/intrface.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=SfByte_801168D8"
+   ],
+   "forced_match": [
+    "scratch_call_asm"
+   ],
+   "rodata": {
+    "address": "0x80011d00",
+    "size": 40,
+    "target_sha256": "21cfe0c97157983f5e01b2d8b8cce0e1fe6806acc288a44ac38988b4aea509b5"
+   },
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round64-000.json",
+    "sha256": "6caa1d0035ab481b331a999d5e7ac92daa56eef8969c7527ff0f161a581fb521"
+   }
+  },
+  {
+   "name": "InterfaceCountdownUpdate",
+   "address": "0x80040a24",
+   "us_address": "0x80040088",
+   "size": 160,
+   "target_sha256": "6c2a177c82ebb17a6e643895e747611a77a53522093f029fddaf00ce5610e766",
+   "source_path": "src/main/intrface.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round64-000.json",
+    "sha256": "fd6ad6d44e7c89309f92e351f2c2d324497b2060a7d2aacb9a337048e6892f87"
+   }
+  },
+  {
+   "name": "LevelReportMissionFailed",
+   "address": "0x80018430",
+   "us_address": "0x80017BB0",
+   "size": 116,
+   "target_sha256": "eed781758b3bd171db93a9a93a98f425419704aeae0a16e882e4e8da4822ad16",
+   "source_path": "src/main/level.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gSysInfo,SfMissionFailureMessage_801162EC"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round64-000.json",
+    "sha256": "b0101e4c85d1532daeabd1bb5f24512882ce9f0ae32465906e7f888cf880d3c7"
+   }
+  },
+  {
+   "name": "sub_80044780",
+   "address": "0x800450d8",
+   "us_address": "0x80044780",
+   "size": 100,
+   "target_sha256": "fee61c6cd7dcd17806e9eb1a293d21d565c4f7d7249a8ba7bd7f057fcf060bd4",
+   "source_path": "src/main/intrface.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round64-000.json",
+    "sha256": "edc0a567128c22f7e1615327b3608e2b461667494b1c6309401c92e5398e85da"
+   }
+  },
+  {
+   "name": "sub_800447E4",
+   "address": "0x8004513c",
+   "us_address": "0x800447E4",
+   "size": 100,
+   "target_sha256": "c12668e6b9ef66de3c5ce478bc9eb894e01e2c238d50d8319be23eebb1e8ec4e",
+   "source_path": "src/main/intrface.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round64-000.json",
+    "sha256": "0d58d261d06c07d8e597f05b18d3ccd471b4059de37eb08dfe8f855042d16221"
+   }
   }
  ],
  "external_functions": [
@@ -27085,6 +27180,21 @@
    "name": "EGSDisplaySortGMD",
    "address": "0x800cf808",
    "identity_evidence": "One of three adjacent original assembly callees following the object sorter. Direct call and entire paired body checked in round63. Address only, no provider credit."
+  },
+  {
+   "name": "NPCAim",
+   "address": "0x80062b70",
+   "identity_evidence": "Alias of the existing nullsub_15 between NPCPickAimer and NPCAimAll in both builds. Address only, no provider credit."
+  },
+  {
+   "name": "InterfaceCountdownDisplay",
+   "address": "0x800407f4",
+   "identity_evidence": "Original Italian timer renderer between pause and update. Different body, same timer, renderer calls and intensity update. Address only, no provider credit."
+  },
+  {
+   "name": "StringMissionFailedMsg",
+   "address": "0x8008c028",
+   "identity_evidence": "Original Italian wrapper directly passes the localized mission failure pointer to LevelObjectivesIncomplete. The US wrapper formats that text. Address only, no provider credit."
   }
  ],
  "global_symbols": [
@@ -33660,10 +33770,47 @@
    "size": 4,
    "access_width": 4,
    "identity_evidence": "Word after the retained sniffer animation field. No allocation or data credit."
+  },
+  {
+   "name": "SfCountdownStep",
+   "address": "0x80117284",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Step between retained timer and callback. No allocation or data credit."
+  },
+  {
+   "name": "SfCountdownCallback",
+   "address": "0x80117288",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Callback between step and retained start words. No allocation or data credit."
+  },
+  {
+   "name": "SfMissionFailureMessage_801162EC",
+   "address": "0x80116ed0",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Localized incomplete objectives pointer. No allocation or data credit."
+  },
+  {
+   "name": "SfOvlEntry_8014E1B8",
+   "address": "0x8014eee0",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Call endpoint in physical INIT overlay. No runtime residency or provider credit. No allocation or data credit.",
+   "inferred_type": "Opaque INIT code entry"
+  },
+  {
+   "name": "SfOvlEntry_80146DE8",
+   "address": "0x80147a5c",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Call endpoint in physical TITLE overlay. No runtime residency or provider credit. No allocation or data credit.",
+   "inferred_type": "Opaque TITLE code entry"
   }
  ],
- "verified_functions": 1668,
- "verified_bytes": 595160,
+ "verified_functions": 1673,
+ "verified_bytes": 595948,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -34505,6 +34652,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round63-000.json",
      "sha256": "24addb84ead9740e244a397ab59f0151a79ff895cc83a587d0199b79beeb24b5"
+    }
+   ]
+  },
+  {
+   "round": "round64",
+   "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+   "functions": 5,
+   "regional_verification_bytes": 788,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round64-000.json",
+     "sha256": "a88f7c71dbdbe0ae655a22d82dbdb7aee8dab9385f99bf07a550ba0f71d1b496"
     }
    ]
   }

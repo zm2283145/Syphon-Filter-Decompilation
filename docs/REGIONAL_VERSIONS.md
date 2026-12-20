@@ -1030,6 +1030,21 @@ The camera transition accessors independently agree with the callback
 on the control word at offset 512. No new assembly, provider, data or
 overlay credit is included.
 
+Round64 verifies **five Italian functions and 788 bytes**. Two uncached
+builds each compared 20 complete functions. The
+[proof](../regional/proofs/SCES_019.13_MAIN/round64-000.json)
+checks all ten compiler-generated interface dispatch entries, preserves
+the forced scratch call and resolves the aim alias to the existing
+eight-byte return stub. The timer callback remains dynamic.
+
+The Italian failure helper passes a localized string directly to
+`LevelObjectivesIncomplete`. The US helper constructs its message with
+`sprintf`. Both complete helper bodies and both countdown renderers
+supply context only. The two texture step routines call physical INIT
+and TITLE entries respectively. Their original overlay instruction
+sequences and direct calls are checked without asserting residency or
+adding provider, data or overlay credit.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
