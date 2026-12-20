@@ -25259,6 +25259,85 @@
     "manifest": "regional/proofs/SCES_019.13_MAIN/round64-000.json",
     "sha256": "0d58d261d06c07d8e597f05b18d3ccd471b4059de37eb08dfe8f855042d16221"
    }
+  },
+  {
+   "name": "sub_800D3100",
+   "address": "0x800d3824",
+   "us_address": "0x800D3100",
+   "size": 1704,
+   "target_sha256": "ada6a3b45f53b65454d02696de16f3233510c78e83f369766feb50716d62a12e",
+   "source_path": "src/main/egsdisp.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=SfStreamFlags,D_80116454,SfWord_80116928,SfWord_80116AE0,SfWord_80116070,SfWord_80116448,gFlashEffect,gFogFlag,gTerrainFog"
+   ],
+   "forced_match": [
+    "register_hint",
+    "asm_barrier",
+    "volatile",
+    "offset_arithmetic",
+    "shaping_local",
+    "duplicate_alias",
+    "srav_asm"
+   ],
+   "srav_sites": [
+    "0x800d3894",
+    "0x800d39d0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round65-000.json",
+    "sha256": "4660038687715671eb35c725f56aecd4c0577a7eca724a9368eff18bc3940174"
+   }
+  },
+  {
+   "name": "SortHMDs",
+   "address": "0x800d077c",
+   "us_address": "0x800D0058",
+   "size": 3384,
+   "target_sha256": "6c87ae0da3a8dd4df76c317a56ce87bc6154e7bc9f7323422b1b244bc7e26bf0",
+   "source_path": "src/main/egshmd.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--expand-div",
+    "--absolute-externs=gTerrainFog,gFogFlag,SfStreamFlags,SfWord_8012D724,GsOUT_PACKET_P,gCurrentDrawBuffer,gPointSourceCount,SfHmdOverflowText,gErrorString"
+   ],
+   "forced_match": [
+    "scratch_call_asm",
+    "load_delay_asm",
+    "shaping_local"
+   ],
+   "load_delay_sites": [
+    "0x800d12a4"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round65-000.json",
+    "sha256": "d42378291a0e2ccd68010e4da137892e91641e4aad9f3959cd923aad7685723f"
+   }
+  },
+  {
+   "name": "iEGSDisplaySort",
+   "address": "0x800c8b8c",
+   "us_address": "0x800C84F4",
+   "size": 1448,
+   "target_sha256": "6ec3423524de6edfaa0bd0e929f17afa3c31cfd67701a670112d405fcc014da7",
+   "source_path": "src/main/egsdisp.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=gOutPacket,SfStreamFlags,GsOUT_PACKET_P,gOtbl,D_801164E4,gErrorString"
+   ],
+   "forced_match": [
+    "scratch_call_asm"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round65-000.json",
+    "sha256": "213bc8edc5a6bacfca7987278db53b70ae33d24debbcd6f1387b419d3c308069"
+   }
   }
  ],
  "external_functions": [
@@ -27195,6 +27274,56 @@
    "name": "StringMissionFailedMsg",
    "address": "0x8008c028",
    "identity_evidence": "Original Italian wrapper directly passes the localized mission failure pointer to LevelObjectivesIncomplete. The US wrapper formats that text. Address only, no provider credit."
+  },
+  {
+   "name": "iegsDisplay_800D39D8",
+   "address": "0x800d40fc",
+   "identity_evidence": "Direct terrain call to paired original assembly context in round65. Address only, no provider credit."
+  },
+  {
+   "name": "EGSDisplaySectorOnScreen",
+   "address": "0x800d7228",
+   "identity_evidence": "Direct terrain call to paired original assembly context in round65. Address only, no provider credit."
+  },
+  {
+   "name": "iegsDisplay_800D40A4",
+   "address": "0x800d47c8",
+   "identity_evidence": "Direct terrain call to paired original assembly context in round65. Address only, no provider credit."
+  },
+  {
+   "name": "EGSDisplayRunAnimatedLights",
+   "address": "0x800c6ba8",
+   "identity_evidence": "Direct terrain call to paired original assembly context in round65. Address only, no provider credit."
+  },
+  {
+   "name": "GsSetFlatLight",
+   "address": "0x800ea2a4",
+   "identity_evidence": "PsyQ object and direct sorter call checked in round65. Address only, no provider credit."
+  },
+  {
+   "name": "GsSortOt",
+   "address": "0x800ea974",
+   "identity_evidence": "PsyQ object and direct sorter call checked in round65. Address only, no provider credit."
+  },
+  {
+   "name": "GsSortFastSprite",
+   "address": "0x800e9484",
+   "identity_evidence": "PsyQ object and direct sorter call checked in round65. Address only, no provider credit."
+  },
+  {
+   "name": "GsSortSprite",
+   "address": "0x800e8f84",
+   "identity_evidence": "PsyQ object and direct sorter call checked in round65. Address only, no provider credit."
+  },
+  {
+   "name": "GsSortGLine",
+   "address": "0x800e8cf4",
+   "identity_evidence": "PsyQ object and direct sorter call checked in round65. Address only, no provider credit."
+  },
+  {
+   "name": "SetDrawTPage",
+   "address": "0x800e8c64",
+   "identity_evidence": "PsyQ object and direct sorter call checked in round65. Address only, no provider credit."
   }
  ],
  "global_symbols": [
@@ -33807,10 +33936,136 @@
    "access_width": 4,
    "identity_evidence": "Call endpoint in physical TITLE overlay. No runtime residency or provider credit. No allocation or data credit.",
    "inferred_type": "Opaque TITLE code entry"
+  },
+  {
+   "name": "D_80116454",
+   "address": "0x80117010",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Terrain sorter word between fog flag and terrain fog. Also read by the assembly sector drawer. No allocation or data credit."
+  },
+  {
+   "name": "D_80116560",
+   "address": "0x80117138",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Terrain sorter word immediately before the retained controller table. No allocation or data credit."
+  },
+  {
+   "name": "SfWord_80116AE0",
+   "address": "0x801176b8",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Word directly after the generator pointer. No allocation or data credit."
+  },
+  {
+   "name": "SfWord_80116928",
+   "address": "0x80117500",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Word between the packet ready area and the retained group byte. No allocation or data credit."
+  },
+  {
+   "name": "D_8011655C",
+   "address": "0x80117134",
+   "size": 4,
+   "access_width": 1,
+   "identity_evidence": "Byte one of this word is used in both the terrain sorter and the sector drawer. No allocation or data credit."
+  },
+  {
+   "name": "SfWord_8011654C",
+   "address": "0x80117124",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "HMD control word immediately before the flag. No allocation or data credit."
+  },
+  {
+   "name": "SfByte_80116550",
+   "address": "0x80117128",
+   "size": 1,
+   "access_width": 1,
+   "identity_evidence": "HMD flag immediately before the overflow tag. No allocation or data credit."
+  },
+  {
+   "name": "gCurrentDrawBuffer",
+   "address": "0x8011701c",
+   "size": 2,
+   "access_width": 2,
+   "identity_evidence": "Draw buffer index read by both sorters between the display buffer and sort buffer halfwords. No allocation or data credit."
+  },
+  {
+   "name": "SfWord_80116530",
+   "address": "0x80117108",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "HMD sorter word immediately before the done callback. No allocation or data credit."
+  },
+  {
+   "name": "SfWord_8011652C",
+   "address": "0x80117104",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "HMD sorter word immediately after the retained object sorter word. No allocation or data credit."
+  },
+  {
+   "name": "SfData_8010E01C",
+   "address": "0x8010ece4",
+   "size": 16,
+   "access_width": 4,
+   "identity_evidence": "Paired lighting constants near the emergency UV data agree in both originals. No allocation or data credit."
+  },
+  {
+   "name": "gPCGouraudLight",
+   "address": "0x8013d2d0",
+   "size": 16,
+   "access_width": 4,
+   "identity_evidence": "Argument passed to GsSetFlatLight by the HMD sorter. No allocation or data credit."
+  },
+  {
+   "name": "SfHmdOverflowText",
+   "address": "0x8011712c",
+   "size": 7,
+   "access_width": 1,
+   "identity_evidence": "Identical IR ERR text in both originals before the terrain control words. No allocation or data credit."
+  },
+  {
+   "name": "SfData_8012FCA8",
+   "address": "0x80130970",
+   "size": 24,
+   "access_width": 4,
+   "identity_evidence": "HMD ordering table operand before the retained window array. No allocation or data credit."
+  },
+  {
+   "name": "gSubsectorsSorted",
+   "address": "0x80117648",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Counter cleared at the start of each display sort. No allocation or data credit."
+  },
+  {
+   "name": "gSubsectorPolysSorted",
+   "address": "0x801175d0",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Counter cleared with the subsector count and added to camera statistics after object sorting. No allocation or data credit."
+  },
+  {
+   "name": "gSortBuffer",
+   "address": "0x8011701e",
+   "size": 2,
+   "access_width": 2,
+   "identity_evidence": "Sort buffer halfword after draw buffer, before the flashlight list. No allocation or data credit."
+  },
+  {
+   "name": "D_801164E4",
+   "address": "0x801170a8",
+   "size": 8,
+   "access_width": 4,
+   "identity_evidence": "Two-word display interrupt state after the retained pending callback. No allocation or data credit."
   }
  ],
- "verified_functions": 1673,
- "verified_bytes": 595948,
+ "verified_functions": 1676,
+ "verified_bytes": 602484,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -34665,6 +34920,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round64-000.json",
      "sha256": "a88f7c71dbdbe0ae655a22d82dbdb7aee8dab9385f99bf07a550ba0f71d1b496"
+    }
+   ]
+  },
+  {
+   "round": "round65",
+   "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+   "functions": 3,
+   "regional_verification_bytes": 6536,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round65-000.json",
+     "sha256": "90b7e8f721c65993f2868104f1845b045d56f0af5a69a7a4855c0909965bf3e9"
     }
    ]
   }

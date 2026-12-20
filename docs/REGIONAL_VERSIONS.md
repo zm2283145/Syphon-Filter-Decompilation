@@ -1045,6 +1045,22 @@ and TITLE entries respectively. Their original overlay instruction
 sequences and direct calls are checked without asserting residency or
 adding provider, data or overlay credit.
 
+Round65 verifies **three Italian display sorters and 6,536 bytes**. The
+[proof](../regional/proofs/SCES_019.13_MAIN/round65-000.json)
+records two uncached builds of 16 complete functions. The main sorter
+calls both the terrain and HMD sorters. Its scratch call also identifies
+the object sorter from Round63. All three retain their US compiler
+steering classifications. The HMD load-delay nop is the destination of
+both other paths at the join. The two terrain shift sites pass the
+approved US source audit and the independent Italian instruction checks.
+
+Six complete SDK objects have unique matches outside their relocation
+fields in both originals. The original terrain callees include a BREAK,
+eight bytes of padding in one screen test and a sector routine with a
+local branch-and-link. Its 40 unreachable bytes after the outer return
+remain explicit. These checks add no provider, SDK, data, assembly or
+overlay credit.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
