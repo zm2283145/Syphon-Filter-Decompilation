@@ -1060,7 +1060,7 @@ three queued handlers. A function in a different bank at the same address
 cannot supply the class. Each bank reports its own `uncredited_dispatch`.
 These three sets of dispatch probes cover 21 of the 128 class words.
 Including `OBJECT-post.elf`, `DOOR-post.elf` and `PARK2-state.elf`,
-83 class slots resolve to complete handlers.
+84 class slots resolve to complete handlers.
 
 `CASAnimInit` forms 30 distinct callback-list addresses with paired HI16
 and LO16 references. Each list contains frame and callback pairs, ending
@@ -1405,7 +1405,8 @@ The cursor and radar branches converge on `WeaponUpdate`, which
 reaches `PickupObjectTake`. The image also links `NPCDeactivate`
 and `NPCDropPickupStuff` through the key and weapon drop routines.
 `INIT.uncredited_object_post.frame_steps` identifies both sections.
-The full `SysExecute` and `InterfaceUpdate` remain open.
+The full `SysExecute` links in the separate PARK2 check below.
+`InterfaceUpdate` remains partial.
 
 `DOOR-post.elf` links twelve door slots and five elevator slots. Their
 handlers call the INIT constructors and the two movement updates.
@@ -1433,7 +1434,16 @@ each bank's section names under `MAIN.uncredited_park_damage`. This
 checks the relocations under those distinct residency conditions.
 It cannot establish which bank the live game has loaded at a given tick.
 
-The same image checks 15 light, nine glass and one laser class slot.
+The same image checks all 108 action descriptors and follows every
+nonzero sequence pointer to its terminator. It links `PlayerCASInit`,
+both `PlayerUseCAS` switches and both restore paths in
+`SaveRestoreContinue`. The full `SysExecute` posts message 4 at priority
+five and steps through 28-byte records. The lookup by object class,
+special dispatch and indirect call must match the original instructions.
+This does not imply coverage of every class target.
+
+Class 42 reaches `NPCGenDispatch` and `LevelCreateGOBJ`. The same
+image checks 15 light, nine glass and one laser class slot.
 It reaches the corresponding INIT constructors and damage routines
 through `DamageGobjCAS2` and `NPCKill`. Class zero supplies only the
 same player message-2 entry as in `OBJECT-post.elf`.

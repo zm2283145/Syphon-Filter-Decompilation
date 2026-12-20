@@ -4903,7 +4903,16 @@ OBJECT_CLASSES = (
 )
 
 
+PARK_ROOTS = (
+    'NPCRethinkNextPoint', 'MovementUpdateAfterDisplay', 'DamageGOBJHierarchy', 'DamageDestroyAssociatedObjects',
+    'DamagePacketUpdate', 'LevelStartZoom', 'PlayerReinit', 'NPCDropGun', 'NPCDoShootingSchedule',
+    'NPCPickNextPoint', 'ObjectBombDeath', 'ObjectExplodeTwoPart', 'SniperShoot', 'SaveReturnToSOL',
+    'ObjectExplodeAndLaunch', 'PlayerReleaseGrenade', 'NPCRestore', 'iPlayerShoot', 'SaveRestoreContinue', 'SysExecute',
+)
+
+
 PARK_CLASSES = (
+    ('sub_8005EC90', 'NPCGenDispatch', (42,)),
     ('sub_8002C3E8', 'LIGHTObjDispatch', (19, 20, 21, 35, 40, 49, 51, 52, 70, 71, 72, 94, 107, 109, 111)),
     ('D_8002B820', 'LASERObjDispatch', (18,)),
     ('sub_8002B38C', 'GLASSObjDispatch', (32, 45, 55, 77, 81, 82, 85, 86, 112)),
@@ -4911,6 +4920,15 @@ PARK_CLASSES = (
 
 
 PARK_SITES = {
+    ('MAIN', 'HotboxCallback'): ((0x400, (0x24050004, 0xafb10010, 0xafa00014, 0xafa00018,
+                                          0xafa0001c, 0x8e270044, 0x3406fffe, 0x0c000000, 0)),),
+    ('MAIN', 'ObjectSetStateAndRef'): ((0xcc, queued_post(5, 0x86460002, 0x02203821)),),
+    ('MAIN', 'iPlayerShoot'): ((0x7d8, QUEUE_SELF),),
+    ('MAIN', 'PlayerUseCAS'): ((0x2c0, queued_post(4, 0x93840000, 0x02003021)),
+                               (0x430, queued_post(4, 0x00113400, 0x00063403))),
+    ('MAIN', 'SaveRestoreContinue'): ((0x208, (0x24050005, 0x3406fffe, 0x02003821, 0x27a20020,
+                                                0xafa20010, 0xafa20014, 0xafa00018, 0x0c000000, 0xafa0001c)),),
+    ('MAIN', 'SysExecute'): ((0x8c, queued_post(5, 0x3406fffe, 0x3407fffe)),),
     ('MAIN', 'DamageGobjCAS2'): ((0xa78, (0x24050004, 0x00163c00, 0x97a80050, 0x00073c03,
                                        0xafa00010, 0xafa00014, 0xafa00018, 0xafa0001c,
                                        0x00083400, 0x0c000000, 0x00063403)),),
@@ -4935,6 +4953,46 @@ DOOR_SITES = {
         (0x27c, queued_post(4, 0x86060002, 0x92020001, 0x00c03821, 0x30420080, 0x3442003c, 0xa2020001)),
         (0x3dc, QUEUE_SELF)),
 }
+
+
+def player_use_switches(caller, elf, code, rel, guarded):
+    """Check the 32- and 17-entry action switches and both indexed table loads."""
+    sections = elf['sections']
+    table, = (i for i, s in enumerate(sections) if s['name'] == '.rodata')
+    text, = (i for i, s in enumerate(sections) if s['name'] == '.text')
+    first = {0: 0x80, 1: 0x470, 2: 0x440, 13: 0x3f4, 15: 0x468, 16: 0x3f4, 30: 0x3f4, 31: 0x440}
+    slots = [first.get(i, 0x478) for i in range(32)]
+    slots.extend([0x150, 0x188, 0x1c0, 0x1e8, 0x24c] + [0x2e8] * 10 + [0x284, 0x2d0])
+    loads = [(off, info & 255) for off, info in struct.iter_unpack('<II', rel)
+             if elf['symbols'][info >> 8]['section'] == table and not elf['symbols'][info >> 8]['value']]
+    raw = sections[table]['data']
+    rows, = (s['data'] for s in sections if s['name'] == '.rel.rodata')
+    entries = [(off, info & 255, elf['symbols'][info >> 8]['section'], elf['symbols'][info >> 8]['value'])
+               for off, info in struct.iter_unpack('<II', rows)]
+    guarded.extend(((0x44, 0x80), (0x128, 0x150)))
+    if (caller.table['size'] != 196 or loads != [(0x68, 5), (0x70, 6), (0x138, 5), (0x140, 6)]
+            or struct.unpack_from('<15I', code, 0x44) != (
+                0x2684ffde, 0xafbf0034, 0xafb3002c, 0x00431021, 0x2c830020, 0x8c530034, 0x10600106, 0x00009021,
+                0x00041080, 0x3c010000, 0x00220821, 0x8c220000, 0, 0x00400008, 0)
+            or struct.unpack_from('<10I', code, 0x128) != (
+                0x2443ffec, 0x2c620011, 0x1040006d, 0x00031080, 0x3c010000, 0x00220821, 0x8c220080, 0, 0x00400008, 0)
+            or raw[:196] != struct.pack('<49I', *slots) or any(raw[196:])
+            or any(lo < slot < hi for slot in slots for lo, hi in guarded)
+            or entries != [(off, 2, text, 0) for off in range(0, 196, 4)]):
+        raise ValueError('Unexpected player use switches')
+    return 0x78, 0x148
+
+
+def restore_join(code, guarded):
+    # Saved records and the empty fallback both post message 42. The
+    # saved path jumps to the common stack tail with priority already set.
+    if (struct.unpack_from('<2I', code, 0x18c) != (0x14500017, 0x2404002a)
+            or struct.unpack_from('<2I', code, 0x1a0) != (0x14400009, 0x24050005)
+            or struct.unpack_from('<11I', code, 0x1c0) != (
+                0x2404002a, 0x24050005, 0x3406fffe, 0x26220004, 0x26230002, 0x86270000,
+                0x26310008, 0x26730001, 0xafa20010, 0x08000081, 0xafa30014)):
+        raise ValueError('Unexpected saved object post')
+    guarded.extend(((0x18c, 0x194), (0x1a0, 0x1a8), (0x1c0, 0x1ec)))
 
 
 def door_switches(caller, elf, code, rel, guarded):
@@ -5114,11 +5172,23 @@ def queue_site(caller, post, refs, *, object_calls=False):
         priorities.append(priority)
         guarded.append((begin, site + 8))
     door = key == ('MAIN', 'DOORObjDispatch')
-    switch = door or key in QUEUE_SWITCHES or key in LEVEL_SWITCHES
+    player_use = key == ('MAIN', 'PlayerUseCAS')
+    restore = key == ('MAIN', 'SaveRestoreContinue')
+    hotbox = key == ('MAIN', 'HotboxCallback')
+    if hotbox:
+        if struct.unpack_from('<7I', code, 0xe8) != (
+                0x24050004, 0x2406029a, 0xafa00010, 0xafa00014, 0xafa00018, 0x08000100, 0xafa0001c):
+            raise ValueError('Unexpected hotbox post')
+        guarded.append((0xe8, 0x104))
+    if restore:
+        restore_join(code, guarded)
+    switch = door or player_use or key in QUEUE_SWITCHES or key in LEVEL_SWITCHES
     if bool(caller.table) != switch:
         raise ValueError('Unexpected message caller switch: ' + caller.name)
     if door:
         computed = door_switches(caller, elf, code, rel, guarded)
+    elif player_use:
+        computed = player_use_switches(caller, elf, code, rel, guarded)
     else:
         computed = (queue_switch(caller, elf, code, rel, guarded),) if switch else ()
     join = QUEUE_JOIN.get(key)
@@ -5144,6 +5214,10 @@ def queue_site(caller, post, refs, *, object_calls=False):
                 join = None
                 continue
         else:
+            continue
+        if hotbox and (i * 4, target) == (0xfc, 0x400):
+            continue
+        if restore and (i * 4, target) in ((0x1a0, 0x1c8), (0x1e4, 0x204)):
             continue
         if movie and (i * 4, target) == (0x180, 0x1a4):
             continue
@@ -6873,6 +6947,45 @@ def action_link(folder, units, resident, imports, targets, gp, first, direct, st
     return dict(image='CAS-actions.elf', records=records, stride=44)
 
 
+def verify_action_inputs(table, pool, targets):
+    """Keep each action's sequence terminator, even across consecutive data labels."""
+    raw, refs = word_relocations(table)
+    if (table.start != 0x801097d4 or table.size != len(raw) or len(raw) != 108 * 44
+            or len(refs) != 134 or table.numeric != ACTION_MASKS):
+        raise ValueError('Unexpected player action table')
+    resident = {k: u for k, u in pool.items() if u.bank == 'MAIN'}
+    peers = set()
+    for off, records in refs.items():
+        (name, kind, section, value), = records
+        address = table.bindings.get(name)
+        if (kind != 2 or section or value or not address or raw[off:off + 4] != bytes(4)
+                or off % 44 not in (24, 28, 36)):
+            raise ValueError('Unexpected action input')
+        if off % 44 == 24:
+            owners = action_sequence(address, resident, targets)
+        else:
+            owners = {k for k, u in resident.items() if u.start == address and not u.storage
+                      and u.code == (off % 44 == 28) and (u.code or u.size == 32)}
+        if not owners:
+            raise ValueError('Missing action input: ' + name)
+        peers.update(owners)
+    return peers
+
+
+def execute_dispatch(targets):
+    """Check the per-frame 28-byte queue walk and object/class selection."""
+    name = 'SysExecute'
+    check_storage_words(targets, 'MAIN', name, 0x70, 0x24040004, 0x24050005, 0x3406fffe, 0x3407fffe,
+                        0xafa00010, 0xafa00014, 0xafa00018, 0x0c0054d9, 0xafa0001c)
+    check_storage_words(targets, 'MAIN', name, 0x1c0, 0x3c108011, 0x2610775c, 0x0c0055b7, 0x02002821,
+                        0x8e120000, 0, 0x1a400046, 0, 0x3c138010, 0x267328a4, 0x26140004, 0x02808021)
+    check_storage_words(targets, 'MAIN', name, 0x270, 0x10620015, 0x00031080, 0x00431021, 0x00021080,
+                        0x00431023, 0x3c038011, 0x8c635ccc, 0x00021080, 0x00431021, 0x8c430000, 0, 0x00031080,
+                        0x00431021, 0x3c038011, 0x8c636b98, 0x00021080, 0x00431021, 0x84420000, 0, 0x00021080,
+                        0x080054b1, 0x00531021, 0x26620a68, 0x8c420000, 0, 0x10400003, 0, 0x0040f809,
+                        0x02002021, 0x26310001, 0x0232102a, 0x1440ffc0, 0x2610001c)
+
+
 def park_damage_calls(units, targets, report):
     """The level-four guard is the only path to the PARK2 call in DamageGOBJ."""
     levels = report['INIT']['uncredited_briefings']
@@ -6921,6 +7034,7 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
     names = {(u.bank, u.name): k for k, u in enumerate(units)}
     park_damage_calls({name: units[k] for name, k in names.items()}, targets, report)
     image = 'PARK2-state'
+    execute_dispatch(targets)
     post = names['MAIN', 'sub_80015364']
     table = units[names['MAIN', 'D_801028A4']]
     player = units[names['MAIN', 'PLAYERObjDispatch']]
@@ -6944,13 +7058,22 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
             k = names[bank, name]
             pool[k] = banks[bank][k]
     pool, state, local, bounds, last = state_inputs(image, pool, banks, imports, targets)
+    actions = names['MAIN', 'gActionInfo']
+    peers = verify_action_inputs(pool[actions], pool, targets)
+    pool[actions] = replace(pool[actions], peers=pool[actions].peers | peers)
+    restore = names['MAIN', 'SaveRestoreContinue']
+    fields = {k for k, u in pool.items() if u.storage and 0x80121978 <= u.start <= 0x80121f90}
+    if sum(pool[k].size for k in fields) != 1564:
+        raise ValueError('Incomplete checkpoint storage')
+    pool[restore] = replace(pool[restore], peers=pool[restore].peers | fields)
     expected = targets.copy()
     pool[start], pool[start + 1] = player_message(folder, start, player, switch, local, expected)
     slots = dispatch_inputs(folder, table, start + 2, pool, local, expected,
                             classes=(('PLAYERObjDispatch', pool[start].name, (0,)),) + PARK_CLASSES,
                             image=image + '.elf')
     priorities = {}
-    for name in PARK_SITES:
+    for name in (*PARK_SITES, ('MAIN', 'PickupObjectTake'), ('MAIN', 'SfCASApply_800297A8'),
+                 ('MAIN', 'SfCASNotify_80029924')):
         k = names[name]
         symbol, priorities[k] = queue_site(pool[k], units[post], imports[k], object_calls=True)
         if {r for r in imports[k] if units[post].start <= (pool[k].bindings.get(r[0]) or 0)
@@ -6959,6 +7082,7 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
     trace = {}
     closed, _, _ = select_providers(pool, local, trace)
     needed, todo = set(), [state['ClearHeapBelow'], *range(start + 2, start + 2 + len(slots))]
+    todo.extend(names['MAIN', n] for n in PARK_ROOTS)
     while todo:
         k = todo.pop()
         if k not in needed:
@@ -6981,14 +7105,21 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
         raise ValueError('Unexpected damage overlay crossing')
     if (missing or set(linked) != needed or not priorities.keys() <= callers <= direct.keys() | priorities.keys()
             or {k for k in linked if start in edges[k]} != {start + 1, start + 2}
-            or {k for k in linked if start + 2 in edges[k]} != {post}
+            or {k for k in linked if start + 2 in edges[k]} != {post, names['MAIN', 'SysExecute']}
             or {k for k in linked if start + 1 in edges[k]} != {start}
             or not {names['MAIN', n] for n in ('NPCKill', 'DamageGobjCAS', 'DamageDeathCAS')} <= needed
             or not {names['INIT', n] for n in ('LIGHTObjInit', 'LASERObjInit', 'GLASSObjInit')} <= needed
             or {pool[k].name for k in linked if pool[k].bank == 'TITLE'} != title
             or {pool[k].name for k in linked if pool[k].bank == 'PARK2'} != park | {'park2OverlayId'}):
         raise ValueError('Invalid damage dispatch providers')
-    return dict(image=image + '.elf', level=4, complete_handlers=slots[1:],
+    if (not peers <= edges[actions] or actions not in edges[names['MAIN', 'PlayerCASInit']]
+            or not {names['MAIN', 'PlayerCASInit'], names['INIT', 'LevelCreateGOBJ']}
+            <= edges[names['MAIN', 'NPCGenDispatch']]
+            or not {names['MAIN', n] for n in ('CASProcess', 'MovementUpdateBeforeDisplay',
+                                               'MovementUpdateAfterDisplay', 'SysCopyMessageQueue')}
+            <= edges[names['MAIN', 'SysExecute']]):
+        raise ValueError('Incomplete player and execution paths')
+    return dict(image=image + '.elf', level=4, complete_handlers=slots[1:], actions=108, roots=list(PARK_ROOTS),
                 banks={b: [f'.u{k}' for k in linked if pool[k].bank == b] for b in ('PARK2', 'TITLE')},
                 calls={pool[k].name: priorities.get(k, direct.get(k)) for k in sorted(callers)})
 

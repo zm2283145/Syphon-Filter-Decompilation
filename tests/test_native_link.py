@@ -3863,6 +3863,66 @@ def test_park_damage_hook_cannot_bypass_level_four_or_redirect_the_call(monkeypa
 
 
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+@pytest.mark.parametrize('name, size, result', [
+    ('HotboxCallback', 0x480, 4), ('SaveRestoreContinue', 0x2bc, 5), ('PlayerUseCAS', 0x6b0, [4, 4]),
+])
+def test_damage_control_paths_check_delays_and_both_player_tables(tmp_path, name, size, result):
+    post = unit('sub_80015364', 0x80015364)
+    caller = unit(name, 0x80002000, SysPostMessage=post.start)
+    caller.row['size'] = size
+    code = bytearray(size)
+    rows, sensitive = [], []
+    for site, pattern in joint.PARK_SITES['MAIN', name]:
+        start = site + 8 - len(pattern) * 4
+        struct.pack_into(f'<{len(pattern)}I', code, start, *pattern)
+        rows.append(f'.reloc {name}+{site},R_MIPS_26,SysPostMessage')
+        sensitive.extend((start, site + 4))
+    if name == 'HotboxCallback':
+        struct.pack_into('<7I', code, 0xe8, 0x24050004, 0x2406029a, 0xafa00010, 0xafa00014,
+                         0xafa00018, 0x08000100, 0xafa0001c)
+        rows.append(f'.reloc {name}+252,R_MIPS_26,.text')
+        sensitive.extend((0xe8, 0xfc, 0x100))
+    elif name == 'SaveRestoreContinue':
+        struct.pack_into('<2I', code, 0x18c, 0x14500017, 0x2404002a)
+        struct.pack_into('<2I', code, 0x1a0, 0x14400009, 0x24050005)
+        struct.pack_into('<11I', code, 0x1c0, 0x2404002a, 0x24050005, 0x3406fffe, 0x26220004, 0x26230002,
+                         0x86270000, 0x26310008, 0x26730001, 0xafa20010, 0x08000081, 0xafa30014)
+        rows.append(f'.reloc {name}+484,R_MIPS_26,.text')
+        sensitive.extend((0x18c, 0x190, 0x1a0, 0x1a4, 0x1c4, 0x1e4, 0x1e8))
+    else:
+        caller.table = dict(size=196)
+        struct.pack_into('<15I', code, 0x44, 0x2684ffde, 0xafbf0034, 0xafb3002c, 0x00431021,
+                         0x2c830020, 0x8c530034, 0x10600106, 0x00009021, 0x00041080, 0x3c010000,
+                         0x00220821, 0x8c220000, 0, 0x00400008, 0)
+        struct.pack_into('<10I', code, 0x128, 0x2443ffec, 0x2c620011, 0x1040006d, 0x00031080,
+                         0x3c010000, 0x00220821, 0x8c220080, 0, 0x00400008, 0)
+        for offset in (0x68, 0x138):
+            rows.extend([f'.reloc {name}+{offset},R_MIPS_HI16,.rodata',
+                         f'.reloc {name}+{offset + 8},R_MIPS_LO16,.rodata'])
+        slots = [0x478] * 32 + [0x150, 0x188, 0x1c0, 0x1e8, 0x24c] + [0x2e8] * 10 + [0x284, 0x2d0]
+        for i, dest in ((0, 0x80), (1, 0x470), (2, 0x440), (13, 0x3f4), (15, 0x468),
+                        (16, 0x3f4), (30, 0x3f4), (31, 0x440)):
+            slots[i] = dest
+        rows.extend(['.section .rodata', *(f'.word .text+{dest}' for dest in slots), '.text'])
+        sensitive.extend((0x44, 0x54, 0x70, 0x78, 0x128, 0x12c, 0x140, 0x148))
+
+    def check():
+        native_sdk.assemble_text(tmp_path, 0, caller, code, rows)
+        return joint.queue_site(caller, post, {('SysPostMessage', 4, 0)}, object_calls=True)
+
+    assert check() == ('SysPostMessage', result)
+    for off in sensitive:
+        code[off] ^= 1
+        with pytest.raises(ValueError):
+            check()
+        code[off] ^= 1
+    if name == 'PlayerUseCAS':
+        rows[-2] = '.word .text+0x2c0'
+        with pytest.raises(ValueError, match='player use switches'):
+            check()
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
 def test_door_dispatch_has_two_switches_and_a_nonrelocated_alignment_word(tmp_path):
     post = unit('sub_80015364', 0x80015364)
     client = unit('DOORObjDispatch', 0x8008edec, SysPostMessage=post.start)
@@ -3908,6 +3968,7 @@ def test_door_dispatch_has_two_switches_and_a_nonrelocated_alignment_word(tmp_pa
 
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
 @pytest.mark.parametrize('name, result', [
+    ('SysExecute', 5), ('ObjectSetStateAndRef', 5), ('iPlayerShoot', 4),
     ('DamageGobjCAS2', 4), ('LIGHTObjDispatch', 4), ('GLASSObjDispatch', 4),
     ('iSaveCreateContinue', 5), ('DoorMoveUpdate', 4), ('DoorLiftMoveUpdate', [4, 5, 5, 5, 4, 4]), ('ELEVATORObjDispatch', [3, 3, 5, 4]),
     ('AUTOPICKUPObjDispatch', 4), ('CAMERAObjDispatch', 4), ('SWITCHObjDispatch', [3, 3, 3]),
