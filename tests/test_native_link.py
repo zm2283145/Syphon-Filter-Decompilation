@@ -3861,6 +3861,11 @@ def test_park_and_title_headers_are_exclusive_and_cross_relocations_are_rejected
     add(6, 'titleData', 'TITLE', 0x80146634, 6)
     add(7, 'chopperOverlayId', 'CHOPPER', 0x80146630, 12)
     add(8, 'chopperData', 'CHOPPER', 0x80149ac0, 8)
+    add(9, 'baseextOverlayId', 'BASEEXT', 0x80146630, 9)
+    add(10, 'parkOverlayId', 'PARK', 0x80146630, 16)
+    add(11, 'caveOverlayId', 'CAVE', 0x80146630, 11)
+    add(12, 'baseData', 'BASEEXT', 0x80148e40, 12)
+    add(13, 'caveData', 'CAVE', 0x80148e40, 13)
 
     def link():
         return joint.link(tmp_path, 'PARK2-state', units, imports, targets, 0x80115c68, trace={},
@@ -3886,6 +3891,55 @@ def test_park_and_title_headers_are_exclusive_and_cross_relocations_are_rejected
     # An otherwise resolvable, correctly placed word must fail at GNU ld.
     with pytest.raises(subprocess.CalledProcessError):
         link()
+
+
+def test_exclusive_banks_require_the_exact_caller_and_symbol_for_their_address():
+    addr = 0x8014ab64
+    client = unit('NPCIQEveryFrame', 0x8005de18, SfOvlEntry_8014AB64=addr)
+    snow, wrong = unit('BaseextParticleBreath', addr), unit('OtherBank', addr)
+    snow.bank, wrong.bank = 'BASEEXT', 'TITLE'
+    imports = {0: {('SfOvlEntry_8014AB64', 4, 0)}, 1: set(), 2: set()}
+    units = {0: client, 1: snow, 2: wrong}
+    with pytest.raises(ValueError, match='Overlapping providers'):
+        joint.close(units, imports)
+    keys, aliases, missing = joint.close(units, imports, banks=joint.STATE_HEADERS)
+    assert keys == [0, 1, 2] and not missing and aliases == {'SfOvlEntry_8014AB64': (1, addr)}
+    assert 0 in joint.close({0: client, 2: wrong}, imports, banks=joint.STATE_HEADERS)[2]
+    client.row['name'] = 'AnotherCaller'
+    assert 0 in joint.close(units, imports, banks=joint.STATE_HEADERS)[2]
+    imports[0] = {('BaseextParticleBreath', 4, 0)}
+    assert 0 in joint.close(units, imports, banks=joint.STATE_HEADERS)[2]
+    wrong.bank = 'BASEEXT'
+    with pytest.raises(ValueError, match='Overlapping providers'):
+        joint.close(units, imports, banks=joint.STATE_HEADERS)
+    wrong.bank = 'MAIN'
+    with pytest.raises(ValueError, match='Resident provider'):
+        joint.close(units, imports, banks=joint.STATE_HEADERS)
+    wrong.bank = 'CAVE'
+    wrong.row['address'] = 0x8014c0a4
+    with pytest.raises(ValueError, match='outside the level slot'):
+        joint.close(units, imports, banks=joint.STATE_HEADERS)
+
+
+def test_weather_dispatch_requires_the_two_original_relocated_callback_words(monkeypatch):
+    weather = unit('D_8010C83C', 0x8010c83c, False, D_801480E4=0x801480e4, D_8014A5D0=0x8014a5d0)
+    refs = {4: [('D_801480E4', 2, 0, 0)], 8: [('D_8014A5D0', 2, 0, 0)]}
+    monkeypatch.setattr(joint, 'word_relocations', lambda u: (bytes(44), refs))
+    units = {('MAIN', weather.name): weather,
+             ('PARK', 'ParkParticleDisplayRain'): unit('ParkParticleDisplayRain', 0x801480e4),
+             ('BASEEXT', 'BaseextParticleUpdateSnow'): unit('BaseextParticleUpdateSnow', 0x8014a5d0)}
+    levels = [dict(bank=bank, level=n) for bank, ids in
+              (('PARK', [3]), ('BASEEXT', [7, 8, 10]), ('CHOPPER', [9]), ('CAVE', [17, 18, 19])) for n in ids]
+    report = {'INIT': {'uncredited_briefings': levels}}
+    targets = {('MAIN', 'ssUpdateAndDisplay'): bytes(124)}
+    with pytest.raises(ValueError, match='storage witness'):
+        joint.weather_and_actor_calls(units, targets, report)
+    refs[8] = refs[4]
+    with pytest.raises(ValueError, match='weather callback'):
+        joint.weather_and_actor_calls(units, targets, report)
+    levels[4]['level'] = 10
+    with pytest.raises(ValueError, match='actor overlay levels'):
+        joint.weather_and_actor_calls(units, targets, report)
 
 
 def test_park_damage_hook_cannot_bypass_level_four_or_redirect_the_call(monkeypatch):
@@ -4036,6 +4090,7 @@ def test_door_dispatch_has_two_switches_and_a_nonrelocated_alignment_word(tmp_pa
 
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
 @pytest.mark.parametrize('name, result', [
+    ('TGTObjDispatch', [4, 4, 4, 4]), ('INTERACTObjDispatch', [4, 3]), ('BaseextAlarmSwitch', [4, 5]),
     ('SysExecute', 5), ('ObjectSetStateAndRef', 5), ('iPlayerShoot', 4),
     ('DamageGobjCAS2', 4), ('LIGHTObjDispatch', 4), ('GLASSObjDispatch', 4),
     ('iSaveCreateContinue', 5), ('DoorMoveUpdate', 4), ('DoorLiftMoveUpdate', [4, 5, 5, 5, 4, 4]), ('ELEVATORObjDispatch', [3, 3, 5, 4]),
@@ -4044,10 +4099,11 @@ def test_door_dispatch_has_two_switches_and_a_nonrelocated_alignment_word(tmp_pa
     ('PickupObjectTake', 5), ('PickupResumeUseMessages', 5), ('PickupSuspendUseMessages', 5), ('KeyDroppedByNPC', 5),
 ])
 def test_object_calls_need_exact_priorities_and_every_entry_path(tmp_path, name, result):
-    key = 'MAIN', name
+    key = ('BASEEXT' if name == 'BaseextAlarmSwitch' else 'MAIN'), name
     assert key not in joint.QUEUE_SITES and key not in joint.QUEUE_GROUPS
     post = unit('sub_80015364', 0x80015364)
     client = unit(name, 0x80020000, SysPostMessage=post.start)
+    client.bank = key[0]
     client.row['size'] = 0xb00
     code, rows, sensitive = bytearray(client.size), [], []
     for off, words in (joint.DOOR_SITES | joint.OBJECT_SITES | joint.PARK_SITES)[key]:

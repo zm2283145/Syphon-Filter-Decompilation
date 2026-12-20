@@ -4034,28 +4034,65 @@ def subway_objective_setter(unit, folder):
     unit.bindings[new] = unit.bindings.pop(old)
 
 
-def close(units, imports, trace=None):
+PARK_IMPORTS = {
+    ('SfSysStateApply', 'SfStateOverlayBase_80146630'): 'TITLE',
+    ('SysStreamTextureCacheOverlay', 'SfOverlayLoadBase'): 'TITLE',
+    ('SysLoadOverlay', 'SfOverlayLoadBase'): 'TITLE',
+    ('DamageGOBJ', 'SfOvlEntry_80146A5C'): 'PARK2',
+    ('sub_800447E4', 'SfOvlEntry_80146DE8'): 'TITLE',
+    ('NPCLosCheck', 'ChopperTargeting'): 'CHOPPER',
+    ('NPCGenerate', 'chopperPos'): 'CHOPPER',
+    ('TGTObjDispatch', 'SfOvlEntry_801468D8'): 'PARK2',
+    ('TGTObjDispatch', 'SfOvlEntry_80146958'): 'PARK2',
+    ('INTERACTObjDispatch', 'SfOvlEntry_80148BD4'): 'BASEEXT',
+    ('INTERACTObjDispatch', 'SfOvlEntry_80148B58'): 'BASEEXT',
+    ('INTERACTObjDispatch', 'SfOvlEntry_80148588'): 'CAVE',
+    ('ParticleUpdate', 'SfOvlEntry_8014AB64'): 'BASEEXT',
+    ('NPCIQEveryFrame', 'SfOvlEntry_8014AB64'): 'BASEEXT',
+    ('ParticleUpdate', 'SfOvlEntry_8014AC70'): 'CHOPPER',
+    ('NPCIQEveryFrame', 'SfOvlEntry_8014AC70'): 'CHOPPER',
+    ('D_8010C83C', 'D_801480E4'): 'PARK',
+    ('D_8010C83C', 'D_8014A5D0'): 'BASEEXT',
+}
+
+
+def provider_ranges(units, banks):
+    """Reject overlaps within every physically co-resident image."""
+    groups = defaultdict(list)
+    for k, u in units.items():
+        lo, hi = u.start, u.start + u.size
+        if banks:
+            if u.bank in banks:
+                if not 0x80146630 <= lo < hi <= 0x8014c0a8:
+                    raise ValueError('Provider outside the level slot: ' + u.name)
+            elif lo < 0x8014c0a8 and 0x80146630 < hi:
+                raise ValueError('Resident provider occupies the level slot: ' + u.name)
+        groups[u.bank if u.bank in banks else None].append((lo, hi, k))
+    starts = {}
+    for bank, spans in groups.items():
+        spans.sort()
+        if any(a[1] > b[0] for a, b in zip(spans, spans[1:])):
+            raise ValueError('Overlapping providers')
+        starts[bank] = [lo for lo, _, _ in spans]
+
+    def owner_at(address, bank):
+        if address is not None:
+            group = bank if banks and 0x80146630 <= address < 0x8014c0a8 else None
+            i = bisect_right(starts.get(group, ()), address) - 1
+            if i >= 0 and address < groups[group][i][1]:
+                return groups[group][i][2]
+        return None
+    return owner_at
+
+
+def close(units, imports, trace=None, *, banks=()):
     """Resolve aliases only inside an actual input span, then prune missing providers to a fixed point."""
     labels = {}
-    spans = []
+    owner_at = provider_ranges(units, banks)
     for key, unit in units.items():
         if unit.name in labels:
             raise ValueError('Duplicate provider: ' + unit.name)
         labels[unit.name] = (key, unit.start)
-        spans.append((unit.start, unit.start + unit.size, key))
-    spans.sort()
-    if any(a[1] > b[0] for a, b in zip(spans, spans[1:])):
-        raise ValueError('Overlapping providers')
-    starts = [lo for lo, _, _ in spans]
-
-    def owner_at(address):
-        # Non-overlap leaves just the last span starting at or before the
-        # address as a candidate. Reject holes and the exclusive upper end.
-        if address is not None:
-            i = bisect_right(starts, address) - 1
-            if i >= 0 and address < spans[i][1]:
-                return spans[i][2]
-        return None
 
     edges, missing, aliases = defaultdict(set), {}, {}
 
@@ -4082,13 +4119,18 @@ def close(units, imports, trace=None):
                     reject(key, name)
                     continue
                 address = integer(peer['address'])
+            scope = unit.bank if unit.bank in banks else (
+                PARK_IMPORTS.get((unit.name, name)) if banks and unit.bank == 'MAIN' else None)
             if name in labels:
                 owner, value = labels[name]
+                if unit.bank not in banks and units[owner].bank in banks and scope != units[owner].bank:
+                    reject(key, name, address, addend)
+                    continue
                 if address is not None and address != value:
                     reject(key, name, address, addend)
                     continue
             else:
-                owner = owner_at(address)
+                owner = owner_at(address, scope)
                 if owner is None:
                     reject(key, name, address, addend)
                     continue
@@ -4107,7 +4149,7 @@ def close(units, imports, trace=None):
             if not provider.start <= value + addend < provider.start + provider.size:
                 # An array's reviewed labels can split its storage. Require actual
                 # data at both ends of a displaced reference in the same bank.
-                target = owner_at(value + addend)
+                target = owner_at(value + addend, provider.bank)
                 if (provider.code or target is None or units[target].code or
                         units[target].bank != provider.bank):
                     reject(key, name, value + addend)
@@ -4144,23 +4186,24 @@ def check_map(text, units, keys):
         raise ValueError('Link map provider or extent mismatch')
 
 
-def select_providers(units, imports, trace=None):
+def select_providers(units, imports, trace=None, *, banks=()):
     """Prefer a closed compiler switch table over a second data view of its words."""
-    keys, aliases, missing = close(units, imports, trace)
+    keys, aliases, missing = close(units, imports, trace, banks=banks)
     tables = {k: (integer(units[k].table['address']), units[k].table['size'])
               for k in keys if units[k].table}
     duplicates = {k for k in keys if not units[k].code and not units[k].storage
                   and any(units[k].start < addr + size and addr < units[k].start + units[k].size
                           for addr, size in tables.values())}
     if duplicates:
-        keys, aliases, missing = close({k: u for k, u in units.items() if k not in duplicates}, imports, trace)
+        keys, aliases, missing = close({k: u for k, u in units.items() if k not in duplicates}, imports, trace, banks=banks)
         if not tables.keys() <= set(keys):
             raise ValueError('Switch table depends on overlapping data')
         missing.update(dict.fromkeys(duplicates, 'overlapping compiler table'))
     return keys, aliases, missing
 
 
-STATE_HEADERS = {'TITLE': ('titleOverlayId', 21), 'PARK2': ('park2OverlayId', 17), 'CHOPPER': ('chopperOverlayId', 12)}
+STATE_HEADERS = {'TITLE': ('titleOverlayId', 21), 'PARK2': ('park2OverlayId', 17), 'CHOPPER': ('chopperOverlayId', 12),
+                 'BASEEXT': ('baseextOverlayId', 9), 'PARK': ('parkOverlayId', 16), 'CAVE': ('caveOverlayId', 11)}
 
 
 def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), packet_end=None, cache_bounds=None):
@@ -4177,7 +4220,7 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
         if (any(imports[k] or units[k].peers for k in markers) or
                 any(r[0] in marker_names for k in active for r in imports[k])):
             raise ValueError('Unexpected switched header dependencies')
-        keys, aliases, missing = select_providers(active, imports, trace)
+        keys, aliases, missing = select_providers(active, imports, trace, banks=STATE_HEADERS)
         keys.extend(sorted(markers))
         if trace is not None:
             trace['edges'].update({k: set() for k in markers})
@@ -4905,7 +4948,8 @@ QUEUE_GROUPS = {
 }
 
 # These jumps enter a shared stack setup with a1 set in the delay slot.
-QUEUE_JOIN = {('MAIN', 'sub_8008DE28'): (0x18c, 0x258, 4),
+QUEUE_JOIN = {('MAIN', 'INTERACTObjDispatch'): (0x2b0, 0x358, 4),
+              ('MAIN', 'sub_8008DE28'): (0x18c, 0x258, 4),
               ('MAIN', 'sub_80091D08'): (0x228, 0x264, 4),
               ('MAIN', 'UseObject'): (0xb8, 0xdc, 3),
               ('MAIN', 'NPCUpdateUseMsgRange'): (0x18c, 0x1d0, 3)}
@@ -4925,6 +4969,7 @@ OBJECT_CLASSES = (
 
 
 PARK_ROOTS = (
+    'ParticleUpdate',
     'InterfaceUpdate',
     'NPCRethinkNextPoint', 'MovementUpdateAfterDisplay', 'DamageGOBJHierarchy', 'DamageDestroyAssociatedObjects',
     'DamagePacketUpdate', 'LevelStartZoom', 'PlayerReinit', 'NPCDropGun', 'NPCDoShootingSchedule',
@@ -4934,6 +4979,9 @@ PARK_ROOTS = (
 
 
 PARK_CLASSES = (
+    ('sub_80061874', 'NPCObjDispatch', (1, 2, 53, 76, 92, 101)),
+    ('sub_8002EB38', 'TGTObjDispatch', (33, 44, 56, 61, 66, 69, 74, 75, 98, 102, 103)),
+    ('sub_80090624', 'INTERACTObjDispatch', (26, 87, 88, 100, 108)),
     ('sub_8005EC90', 'NPCGenDispatch', (42,)),
     ('sub_8002C3E8', 'LIGHTObjDispatch', (19, 20, 21, 35, 40, 49, 51, 52, 70, 71, 72, 94, 107, 109, 111)),
     ('D_8002B820', 'LASERObjDispatch', (18,)),
@@ -4942,6 +4990,10 @@ PARK_CLASSES = (
 
 
 PARK_SITES = {
+    ('BASEEXT', 'BaseextAlarmSwitch'): ((0x5c, QUEUE_SELF), (0xb8, (0x24050005, *QUEUE_SELF[1:]))),
+    ('MAIN', 'INTERACTObjDispatch'): ((0x364, queued_post(3)),),
+    ('MAIN', 'TGTObjDispatch'): ((0x3fc, QUEUE_SITES['MAIN', 'ObjectFireDispatch'][1]),
+                                  (0x5f4, QUEUE_SELF), (0x660, QUEUE_SELF), (0x8b8, queued_post(4))),
     ('MAIN', 'InterfaceUpdate'): ((0x120, queued_post(4, 0x3406fffe, 0x3407fffe)),),
     ('MAIN', 'PLAYERObjDispatch'): (
         (0x1d0, (0x24050004, 0xafa00010, 0xafa00014, 0xafa00018, 0xafa0001c, 0x0c000000, 0x00c03821)),
@@ -5081,6 +5133,11 @@ OBJECT_SITES = {
 
 
 QUEUE_SWITCHES = {
+    ('MAIN', 'TGTObjDispatch'): (0xa4, 0x2443fffe, 0x10400258, 0xa10,
+                                {0: 0xa00, 3: 0x6ac, 4: 0x604, 8: 0xcc, 11: 0x76c, 24: 0x700, 40: 0x998}),
+    ('MAIN', 'INTERACTObjDispatch'): (0xa0, 0x2443fffe, 0x1040017c, 0x69c,
+                                     {0: 0x690, 3: 0x168, 4: 0x100, 8: 0xc8, 16: 0x1a0, 17: 0x2f4,
+                                      18: 0x374, 34: 0x374, 37: 0x374, 39: 0x490, 40: 0x530}),
     ('MAIN', 'LIGHTObjDispatch'): (0xb0, 0x2443fffe, 0x10400265, 0xa50,
                                   {0: 0xa44, 3: 0x638, 4: 0x574, 8: 0xd8, 11: 0x810, 18: 0x690, 19: 0x690,
                                    24: 0x70c, 39: 0x748, 40: 0x77c}),
@@ -7215,12 +7272,77 @@ def chopper_npc_calls(units, targets, report):
         raise ValueError('Unexpected chopper position reference')
 
 
+def weather_and_actor_calls(units, targets, report):
+    """Audit the original particle table, level tests, class gates and direct JALs."""
+    levels = report['INIT']['uncredited_briefings']
+    for bank, expected in (('PARK', [3]), ('BASEEXT', [7, 8, 10]), ('CHOPPER', [9]), ('CAVE', [17, 18, 19])):
+        if [r['level'] for r in levels if r['bank'] == bank] != expected:
+            raise ValueError('Unexpected actor overlay levels')
+    weather = units['MAIN', 'D_8010C83C']
+    data, refs = word_relocations(weather)
+    for off, alias, bank, name in ((4, 'D_801480E4', 'PARK', 'ParkParticleDisplayRain'),
+                                   (8, 'D_8014A5D0', 'BASEEXT', 'BaseextParticleUpdateSnow')):
+        if (weather.start != 0x8010c83c or len(data) != 44 or data[off:off + 4] != bytes(4)
+                or refs[off] != [(alias, 2, 0, 0)] or weather.bindings.get(alias) != units[bank, name].start):
+            raise ValueError('Unexpected weather callback')
+    check_storage_words(targets, 'MAIN', 'ssUpdateAndDisplay', 0x10, 0x8e03002c, 0x24020009, 0x10620007,
+                        0x00031080, 0x3c018011, 0x00220821, 0x8c22c83c, 0, 0x0040f809, 0)
+    check_storage_words(targets, 'MAIN', 'NPCIQEveryFrame', 0xdf4,
+                        0x3c028011, 0x84426a9c, 0, 0x10400014, 0, 0x86640002)
+    check_storage_words(targets, 'MAIN', 'ParticleUpdate', 0, 0x87820e34)
+    check_storage_words(targets, 'MAIN', 'ParticleUpdate', 0x24, 0x1040002c, 0)
+    for name, site, skip in (('NPCIQEveryFrame', 0xe3c, 0x08017b1b), ('ParticleUpdate', 0xc0, 0x0801580d)):
+        check_storage_words(targets, 'MAIN', name, site - 48,
+                            0x3c028011, 0x8c426a88, 0x00041880, 0x00431021, 0x3042001f, 0x1440000c,
+                            0x24020009, 0x3c038013, 0x84630c88, 0, 0x10620005, 0, 0x0c052ad9, 0,
+                            skip, 0, 0x0c052b1c, 0)
+        overlay_call_bytes(units['MAIN', name], site, 'SfOvlEntry_8014AB64', 0, units['BASEEXT', 'BaseextParticleBreath'])
+        overlay_call_bytes(units['MAIN', name], site + 16, 'SfOvlEntry_8014AC70', 0, units['CHOPPER', 'ChopperParticleBreath'])
+    check_storage_words(targets, 'MAIN', 'TGTObjDispatch', 0x818, 0x10a20003, 0x24020038, 0x14a20007, 0x24020042, 0x8e460004,
+                        0x02202021, 0x0c00b9bd, 0xa3a00058, 0x0800bd04, 0, 0x14a20021, 0x2404000d)
+    check_storage_words(targets, 'MAIN', 'TGTObjDispatch', 0x95c, 0x00021403, 0x24030042, 0x1443002a,
+                        0, 0x8e220018, 0, 0x84430008, 0x24027fff, 0x10620024, 0, 0x8e450004)
+    check_storage_words(targets, 'MAIN', 'INTERACTObjDispatch', 0xc8, 0x8e02000c, 0, 0x10400172, 0x24020064,
+                        0x16220005, 0, 0x0c0522f5, 0x02002021, 0x08024330, 0, 0x0c052162, 0x02002021)
+    check_storage_words(targets, 'MAIN', 'INTERACTObjDispatch', 0x544, 0x1040003f, 0xa2030000, 0x24020064,
+                        0x1622000f, 0x2402006c, 0x30620008, 0x10400019, 0, 0x0c008a65, 0x02002021,
+                        0x8e03000c, 0x2442ffff, 0xac620164, 0x8e02000c, 0x02002021)
+    for caller, site, symbol, delay, bank, provider in (
+            ('TGTObjDispatch', 0x8c0, 'SfOvlEntry_801468D8', 0x02202021, 'PARK2', 'Park2SpawnObjectBlast'),
+            ('TGTObjDispatch', 0x988, 'SfOvlEntry_80146958', 0x02202021, 'PARK2', 'Park2TriggerLinkedBlast'),
+            ('INTERACTObjDispatch', 0xe0, 'SfOvlEntry_80148BD4', 0x02002021, 'BASEEXT', 'BaseextAlarmSwitch'),
+            ('INTERACTObjDispatch', 0xf0, 'SfOvlEntry_80148588', 0x02002021, 'CAVE', 'SiloMissileAction'),
+            ('INTERACTObjDispatch', 0x580, 'SfOvlEntry_80148B58', 0xac40016c, 'BASEEXT', 'BaseextAlarmStart')):
+        overlay_call_bytes(units['MAIN', caller], site, symbol, delay, units[bank, provider])
+    # No alternate branch may enter the middle of the level or class gates.
+    for name, spans, allowed in (
+            ('NPCIQEveryFrame', ((0xe0c, 0xe54),), {(0xe34, 0xe4c)}),
+            ('ParticleUpdate', ((0x90, 0xd8),), {(0xb8, 0xd0)}),
+            ('TGTObjDispatch', ((0x820, 0x8c8), (0x95c, 0x990)), {(0x818, 0x828), (0x820, 0x840)}),
+            ('INTERACTObjDispatch', ((0xc8, 0xf8), (0x530, 0x588)), {(0xd8, 0xf0)})):
+        caller = units['MAIN', name]
+        seen = set()
+        for i, (word,) in enumerate(struct.iter_unpack('<I', targets['MAIN', name])):
+            op = word >> 26
+            if op in (1, 4, 5, 6, 7):
+                dest = i * 4 + 4 + 4 * signed_low(word)
+            elif op in (2, 3):
+                dest = ((word & 0x3ffffff) << 2) - (caller.start & 0xfffffff)
+            else:
+                continue
+            if any(lo < dest < hi for lo, hi in spans):
+                seen.add((i * 4, dest))
+        if seen != allowed:
+            raise ValueError('Bypassed actor gate: ' + name)
+
+
 def park_damage_link(folder, units, imports, targets, gp, report, direct, start):
     """Resolve calls to interchangeable overlays without treating them as co-resident."""
     names = {(u.bank, u.name): k for k, u in enumerate(units)}
     by_name = {name: units[k] for name, k in names.items()}
     park_damage_calls(by_name, targets, report)
     chopper_npc_calls(by_name, targets, report)
+    weather_and_actor_calls(by_name, targets, report)
     image = 'PARK2-state'
     execute_dispatch(targets)
     post = names['MAIN', 'sub_80015364']
@@ -7237,7 +7359,15 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
                'D_CHOPPER_8014AFD9', 'D_CHOPPER_8014AFDB', 'D_CHOPPER_8014AFDC'}
     chopper.update(f'__sf_bss_CHOPPER_8014{n:04x}' for n in
                    (0xba80, 0xbad4, 0xbb04, 0xbb08, 0xbb0c, 0xbb24, 0xbb28, 0xbb2c, 0xbb34, 0xbb84, 0xbc00, 0xbc04))
-    switched = {'TITLE': title, 'PARK2': park, 'CHOPPER': chopper}
+    park.update(('Park2SpawnObjectBlast', 'Park2TriggerLinkedBlast', 'D_PARK2_80148DA8', 'D_PARK2_80148DFC'))
+    chopper.add('ChopperParticleBreath')
+    snow = {'BaseextAlarmStart', 'BaseextAlarmSwitch', 'BaseextParticleBreath', 'BaseextParticleUpdateSnow',
+            'BaseExtUpdateSineOffset', 'BaseExtUpdatePhaseVector'}
+    snow.update(f'D_BASEEXT_{a:08X}' for a in range(0x8014b940, 0x8014b954, 4))
+    rain = {'ParkParticleDisplayRain', 'ParkUpdateSineOffset', 'ParkUpdatePhaseVector'}
+    rain.update(f'D_PARK_{a:08X}' for a in range(0x80149d90, 0x80149da0, 4))
+    cave = {'SiloMissileAction', 'D_CAVE_80146F70', 'D_CAVE_80146F74', 'D_CAVE_80146F78'}
+    switched = {'TITLE': title, 'PARK2': park, 'CHOPPER': chopper, 'BASEEXT': snow, 'PARK': rain, 'CAVE': cave}
     banks = defaultdict(dict)
     for k in imports:
         u = units[k]
@@ -7272,7 +7402,7 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
                 < units[post].start + units[post].size} != {(symbol, 4, 0)}:
             raise ValueError('Unexpected damage post reference')
     trace = {}
-    closed, _, _ = select_providers(pool, local, trace)
+    closed, _, _ = select_providers(pool, local, trace, banks=STATE_HEADERS)
     needed, todo = set(), [state['ClearHeapBelow'], *range(start + 2, start + 2 + len(slots))]
     todo.extend(names['MAIN', n] for n in PARK_ROOTS)
     while todo:
@@ -7294,7 +7424,13 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
     callers = {k for k in linked if post in edges[k]}
     crossings = {(pool[k].name, pool[h].name) for k in linked for h in edges[k]
                  if pool[h].bank in switched and pool[k].bank != pool[h].bank}
-    if crossings != {('NPCLosCheck', 'ChopperTargeting'), ('NPCGenerate', '__sf_bss_CHOPPER_8014bc00'),
+    if crossings != {('NPCIQEveryFrame', 'ChopperParticleBreath'), ('NPCIQEveryFrame', 'BaseextParticleBreath'),
+                     ('ParticleUpdate', 'ChopperParticleBreath'), ('ParticleUpdate', 'BaseextParticleBreath'),
+                     ('D_8010C83C', 'ParkParticleDisplayRain'), ('D_8010C83C', 'BaseextParticleUpdateSnow'),
+                     ('TGTObjDispatch', 'Park2SpawnObjectBlast'), ('TGTObjDispatch', 'Park2TriggerLinkedBlast'),
+                     ('INTERACTObjDispatch', 'BaseextAlarmStart'), ('INTERACTObjDispatch', 'BaseextAlarmSwitch'),
+                     ('INTERACTObjDispatch', 'SiloMissileAction'),
+                     ('NPCLosCheck', 'ChopperTargeting'), ('NPCGenerate', '__sf_bss_CHOPPER_8014bc00'),
                      ('NPCGenerate', '__sf_bss_CHOPPER_8014bc04'),
                      ('DamageGOBJ', 'Park2PlayEncounterLine'), ('sub_800447E4', 'AnimateMemCardScreen'),
                      ('SfSysStateApply', 'titleOverlayId'), ('SysStreamTextureCacheOverlay', 'titleOverlayId'),
@@ -7312,6 +7448,10 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
             or any({pool[k].name for k in linked if pool[k].bank == bank} != rows | {STATE_HEADERS[bank][0]}
                    for bank, rows in switched.items())):
         raise ValueError('Invalid damage dispatch providers')
+    for client, provider in (('NPCObjDispatch', 'NPCDoAction'), ('NPCDoAction', 'NPCIQEveryFrame'),
+                             ('ParticleUpdate', 'ssUpdateAndDisplay'), ('ssUpdateAndDisplay', 'D_8010C83C')):
+        if names['MAIN', provider] not in edges[names['MAIN', client]]:
+            raise ValueError('Missing actor or weather dispatcher')
     if (not peers <= edges[actions] or actions not in edges[names['MAIN', 'PlayerCASInit']]
             or not {names['MAIN', 'PlayerCASInit'], names['INIT', 'LevelCreateGOBJ']}
             <= edges[names['MAIN', 'NPCGenDispatch']]
