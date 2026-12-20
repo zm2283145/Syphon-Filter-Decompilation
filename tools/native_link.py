@@ -1398,6 +1398,47 @@ def image_slot_storage(targets):
         yield base + 64, 4, ('MAIN', enable, 0xb4, 'gImages')
 
 
+def image_packet_storage(targets):
+    """SortHMDs starts a slot at count zero. Only the first packet and depth are bounded here."""
+    hmd = 'SortHMDs'
+    draw = 'EGSDisplaySort'
+
+    def check(name, offset, *words):
+        check_storage_words(targets, 'MAIN', name, offset, *words)
+
+    # 68 * index. Reset gImagePtr at five, then save the slot address
+    # in the local variable at sp+160 and clear this slot's packet count.
+    check(hmd, 0x198, 0x8f8208d0, 0, 0x24430001, 0x00402021, 0x24020005, 0xaf8308d0, 0x14620002,
+          0x00041100, 0xaf8008d0, 0x00441021, 0x00021080, 0x3c038013, 0x2463dfd8, 0x00431021,
+          0xafa200a0, 0xac400040)
+    check(hmd, 0x8c8, 0x8fb500a0, 0xafb30080, 0x8ea2000c, 0x8ea30040, 0x24421f40, 0xaf8208c4,
+          0x14600008, 0, 0x8ea2000c, 0x8ea3000c, 0xaea20004, 0x3c018013, 0xac23c8a0, 0x0803425c, 0,
+          0x8fb700a0, 0, 0x8ee20008, 0x3c018013, 0xac22c8a0)
+    check(hmd, 0x918, 0x8fb300a0, 0, 0x8e620040, 0x3c038013, 0x8c63c8a0, 0x00021080, 0x00531021,
+          0xac430010, 0x8e630040, 0, 0x24620001, 0x00031880, 0x00731821, 0xae620040, 0x00161400,
+          0x00021483, 0xac620028)
+    check(hmd, 0xb4c, 0x8fb300a0, 0x3c028013, 0x8c42c8a0, 0x8e630004, 0xae620008, 0x00431023, 0x28421f41)
+    # The display path takes (gImagePtr + i) % 5 and reads the same
+    # count, start, end and first packet fields.
+    check(draw, 0xc4c, 0x3c026666, 0x3c038011, 0x8c636538, 0x34426667, 0x00741821, 0x00620018,
+          0x000317c3, 0x00005810, 0x000b2043, 0x00822023, 0x00041080, 0x00441021, 0x00622023,
+          0x00041100, 0x00441021, 0x00021080, 0x3c038013, 0x2463dfd8, 0x00439021, 0x8e420040,
+          0x8e500004, 0x1040002e, 0, 0x1200002c, 0, 0x8e420008, 0, 0x12020028, 0x0202102a, 0x8e530010)
+    check(draw, 0xd5c, 0x26940001, 0x2a820004, 0x1440ffb9, 0x27de0004)
+    for slot in range(5):
+        for offset, site in ((8, 0xb5c), (16, 0x934), (40, 0x958)):
+            yield 0x8012dfd8 + slot * 68 + offset, 4, ('MAIN', hmd, site, 'gImages')
+
+    # The point-source append counter is independent of the image ring.
+    # The writer starts at zero. The final loop reads from the same base.
+    check(hmd, 0x100, 0xaf8008e4)
+    check(hmd, 0xbe0, 0x8f8308e4, 0, 0x24620001, 0x00031880, 0xaf8208e4, 0x3c018013, 0x00230821, 0xac34fca8)
+    check(hmd, 0xc84, 0x8f8608e4, 0, 0x18c0001d, 0xafa00058, 0x3c058013, 0x24a5fca8)
+    check(hmd, 0xcd0, 0x8ca40000, 0x8fb30058, 0x24630001, 0x3c018011, 0xac2364c4, 0x26730001,
+          0xafb30058, 0x3c018013, 0x00220821, 0xac24fa60, 0x0266102a, 0x1440ffe7, 0x24a50004)
+    yield 0x8012fca8, 4, ('MAIN', hmd, 0xbfc, 'SfData_8012FCA8')
+
+
 def camera_flag_storage(targets):
     """Only source slot one uses anim rather than anim2 for its frame."""
     init, finish = 'InitPointSources', 'FinalizePointSources'
@@ -2187,7 +2228,8 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
     for addr, size, proof in overlay_storage(targets, bounds):
         bank_spans[proof[0]].setdefault((addr, size), proof)
     for evidence in (player_storage, streaming_storage, level_storage, npc_generator_storage, cas_slot_storage,
-                     sprite_storage, display_storage, image_slot_storage, request_storage,
+                     sprite_storage, display_storage, image_slot_storage, image_packet_storage,
+                     request_storage,
                      message_storage, contact_message_storage,
                      polygon_storage, file_animation_storage, indexed_fields, hip_motion_storage,
                      collision_box_storage, collision_info_storage, sector_collision_storage,
@@ -2743,6 +2785,27 @@ def image_field_refs(unit, source, storage):
     return source.replace(declaration, '')
 
 
+def image_pointer_refs(unit, source, storage, keys):
+    """Derive the address for slot indexing from the first start field."""
+    load = 'la\t$3,gImages'
+    if (unit.name != 'SortHMDs' or unit.bindings.get('gImages') != 0x8012dfd8
+            or [line.strip() for line in source.splitlines() if 'gImages' in line] != [load]):
+        raise ValueError('Unexpected image pointer')
+    required = set()
+    offsets = [(4, 'InitImages', 0xc), (8, 'SortHMDs', 0xb5c), (16, 'SortHMDs', 0x934),
+               (12, 'EGSDisplayInfraredOn', 0x98), (40, 'SortHMDs', 0x958), (64, 'EGSDisplayInfraredOn', 0xb4)]
+    for slot in range(5):
+        for offset, producer, site in offsets:
+            addr = 0x8012dfd8 + slot * 68 + offset
+            owner = storage.get(addr)
+            if (not owner or owner.bank != 'MAIN' or not owner.storage or owner.start != addr or owner.size != 4
+                    or owner.row.get('witness') != ('MAIN', producer, site, 'gImages')):
+                raise ValueError('Missing indexed image member')
+            required.add(keys[owner.name])
+    unit.peers.update(required)
+    return source.replace(load, 'la\t$3,' + storage[0x8012dfdc].name + '-4')
+
+
 FRIENDLY_VIEWS = {
     'FriendlyPreparePlayerAndCameraFaceListsBeforeUse': (0x44, 'FriendlyGobjNegateFaceListYs', 0x0c022cde, 0x00002821),
     'FriendlyRevertPlayerAndCameraFaceListsAfterUse': (0x1c, 'FriendlyGobjUnNegateFaceListYs', 0x0c022ced, 0x24050001),
@@ -2850,6 +2913,8 @@ def reassemble_memory(units, folder, config, targets):
             source = camera_view_refs(unit, source, targets, storage, main_keys)
         elif unit.bank == 'MAIN' and unit.name in CAMERA_FIELD_SITES:
             source = camera_field_refs(unit, source, targets, storage)
+        elif unit.bank == 'MAIN' and unit.name == 'SortHMDs':
+            source = image_pointer_refs(unit, source, storage, main_keys)
         elif unit.bank == 'MAIN' and unit.name in ('InitImages', 'EGSDisplayInfraredOn'):
             source = image_field_refs(unit, source, storage)
         elif unit.bank == 'MAIN' and unit.name == 'CobjInit':
@@ -3389,6 +3454,13 @@ def inspect(unit, output):
                         and kind == 6 and addend == -12 and camera_pointer_pair(unit.name, content, offset)):
                     # LA derives a pointer from the owned frame. The signed
                     # displacement remains in the assembler's relocation.
+                    addend = 0
+                    unit.widths[symbol['name'], 0] = 4
+                if (unit.bank == 'MAIN' and kind == 6 and addend == -4 and symbol['name'] == '__sf_bss_8012dfdc'
+                        and unit.name == 'SortHMDs' and offset == 0x1c8
+                        and struct.unpack_from('<2I', content, offset - 4) == (0x3c030000, 0x2463fffc)):
+                    # The relocation computes the address used for the stride,
+                    # and each proven slot field must survive closure.
                     addend = 0
                     unit.widths[symbol['name'], 0] = 4
                 imports.add((symbol['name'], kind, addend))

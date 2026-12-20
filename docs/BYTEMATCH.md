@@ -930,16 +930,16 @@ The US joint link with `--prioritize` matched all 19 module ELFs and
 comparison of the initialized sections in all 56 images also matched
 US 1.1. The table counts each provider once and excludes the probes.
 
-Compared with `495c73d3`, the link gained 49 MAIN code inputs and
-52 overlay code inputs, adding 52,272 code bytes. Verified data
+Compared with `495c73d3`, the link gained 51 MAIN code inputs and
+52 overlay code inputs, adding 57,104 code bytes. Verified data
 providers add 2,636 initialized bytes. Every earlier provider retained
 its name, address, size and kind.
 
 | Scope | Code inputs | Code bytes | Initialized data bytes |
 |---|---|---|---|
-| MAIN | 2,042 | 599,876 | 82,528 |
+| MAIN | 2,044 | 604,708 | 82,528 |
 | Overlays | 309 | 73,156 | 46,428 |
-| Total | 2,351 | 673,032 | 128,956 |
+| Total | 2,353 | 677,864 | 128,956 |
 
 These counts need the private PsyQ libraries, so CI does not reproduce
 them and no CI artifact carries them.
@@ -1074,7 +1074,7 @@ minus-four displacement requires no word before the slot array.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit. The MAIN data count excludes 138,229
+give no initialized data credit. The MAIN data count excludes 138,293
 bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the
@@ -1494,8 +1494,20 @@ opposite directions. `InitImages` clears the word at offset 4.
 `EGSDisplayInfraredOn` writes the buffer pointer at offset 12, then
 clears offset 4 and the count at offset 64. The linker
 checks all 15 words before relocating the indexed stores. This closes
-both loops and `EGSDisplayReinitCameras`. The first word of each slot
-remains unclaimed, so these proofs cannot resolve the `gImages` base.
+both loops and `EGSDisplayReinitCameras`.
+
+`SortHMDs` clears the selected slot's packet count before appending.
+The link checks the slot stride, buffer bounds, writes to the current
+packet pointer and the first packet and depth stores. The display path
+reads the same fields. The indexed address comes from the first start
+word minus four. Six words per slot must link, leaving the leading word
+and the later variable-count entries unclaimed. No `gImages` base
+symbol is defined.
+
+A separate counter at `0x8011654C` starts at zero. The HMD sorter
+appends an object to the list at `0x8012FCA8` and the point-source
+loop reads the first word there. No fixed upper bound is established
+for that list. These checks link `SortHMDs` and `iEGSDisplaySort`.
 
 The terrain sorter `sub_800D3100`, three assembly renderers,
 `iegsCheckScreenSplit` and `iSubdivideLoop` link together. The linker

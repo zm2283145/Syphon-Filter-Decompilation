@@ -1379,6 +1379,31 @@ def test_continue_draw_common_needs_the_header_and_both_command_words():
         raw[site] ^= 4
 
 
+def test_sort_hmds_references_every_slot_without_owning_the_leading_word():
+    sorter = unit('SortHMDs', 0x800d0058, gImages=0x8012dfd8)
+    fields, keys = {}, {}
+    for slot in range(5):
+        base = 0x8012dfd8 + 68 * slot
+        for offset, producer, site in ((4, 'InitImages', 0xc), (8, 'SortHMDs', 0xb5c),
+                                       (12, 'EGSDisplayInfraredOn', 0x98), (16, 'SortHMDs', 0x934),
+                                       (40, 'SortHMDs', 0x958), (64, 'EGSDisplayInfraredOn', 0xb4)):
+            addr = base + offset
+            field = unit(f'word_{addr:x}', addr, False)
+            field.storage = True
+            field.row.update(size=4, witness=('MAIN', producer, site, 'gImages'))
+            keys[field.name] = len(keys)
+            fields[addr] = field
+    load = 'la\t$3,gImages'
+    assert joint.image_pointer_refs(sorter, load, fields, keys) == 'la\t$3,word_8012dfdc-4'
+    assert sorter.peers == set(range(30))
+    for addr in fields:
+        with pytest.raises(ValueError, match='image member'):
+            joint.image_pointer_refs(sorter, load, {a: u for a, u in fields.items() if a != addr}, keys)
+    for bad in (load.replace('la', 'lw'), load + '+4', load + '\nlw\t$4,gImages'):
+        with pytest.raises(ValueError, match='image pointer'):
+            joint.image_pointer_refs(sorter, bad, fields, keys)
+
+
 def test_point_source_view_depends_on_frame_flag_and_actual_consumer():
     caller = unit('InitPointSources', 0x800cc214, gCameraAnim=0x80128dc0)
     storage = {}
