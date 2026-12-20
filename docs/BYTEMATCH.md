@@ -926,7 +926,7 @@ are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
 The joint link reproduced the initialized bytes of all 19 module ELFs
-and 71 context-specific probes. The independent audit compared 121,556
+and 71 context-specific probes. The independent audit compared 121,861
 initialized sections across the 90 images to both US revisions. The
 ordinary images contain 808,540 distinct credited bytes. This table
 counts each ordinary provider once and excludes all probes.
@@ -975,7 +975,9 @@ The audit writes `local/build/ps1/joint/coverage.json` with the
 images that contain each complete function. It checks the selected
 bank, exported symbol, section start, full size and SHA-256 against
 the tracked row. A partial entry or call site cannot satisfy it.
-Repeated copies across images count once.
+Repeated copies across images count once. The audit also requires
+all 2,327 complete bodies in `PARK2-state.elf` itself and checks the
+separate count of supplemental functions.
 
 MAIN data includes local switch tables. The counts exclude
 unowned storage, address-only imports, unresolved reference chains,

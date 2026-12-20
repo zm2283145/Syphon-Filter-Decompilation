@@ -46,7 +46,8 @@ def test_audit_repeated_contexts_cannot_increase_ordinary_totals(tmp_path, monke
     config = {'functions': [row]}
     discs = {'first': {'MAIN': (0x80015540, b'abcd')}}
     report = dict(MAIN=dict(code=4, data=0, providers=[], excluded={'entry': 'cross-bank call'},
-                            uncredited_park_damage=dict(image='PARK2-state.elf', banks={}),
+                            uncredited_park_damage=dict(image='PARK2-state.elf', banks={}, tracked=1,
+                                                         path_functions=1, supplemental=[]),
                             uncredited_actions=dict(image='CAS-actions.elf')))
     (tmp_path / 'report.json').write_text(json.dumps(report))
     for file in ('MAIN.elf', 'PARK2-state.elf', 'CAS-actions.elf'):
@@ -73,3 +74,18 @@ def test_audit_keeps_the_shared_address_and_supplemental_inventory_separate():
     rev1 = {('SUBWAY', 'entry'): row}
     assert audit.summarize(rev1, set(), seen)['missing'] == []
     assert audit.summarize(rev1, set(), seen)['contextual'] == dict(functions=1, size=4)
+
+
+def test_all_tracked_bodies_must_be_in_one_switched_image():
+    rows = {('MAIN', 'entry'): {}, ('MENU', 'skip'): {}}
+    image = 'PARK2-state.elf'
+    record = dict(image=image, tracked=2, path_functions=1, supplemental=['MENU.skip'])
+    evidence = {('MAIN', 'entry'): [image], ('MENU', 'skip'): ['MENU.elf']}
+    with pytest.raises(ValueError, match='Switched function inventory'):
+        audit.verify_switched(record, evidence, rows)
+    evidence['MENU', 'skip'].append(image)
+    assert audit.verify_switched(record, evidence, rows)['tracked'] == 2
+    for changes in (dict(path_functions=2), dict(supplemental=['MENU.missing']),
+                    dict(supplemental=['MENU.skip', 'MENU.skip'])):
+        with pytest.raises(ValueError, match='Switched function inventory'):
+            audit.verify_switched(record | changes, evidence, rows)

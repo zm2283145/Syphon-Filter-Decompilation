@@ -138,6 +138,20 @@ def summarize(rows, ordinary, seen):
                 missing=sorted(f'{bank}.{name}' for bank, name in missing))
 
 
+def verify_switched(record, evidence, rows):
+    """Each body must exist in this one file regardless of copies in other probes."""
+    supplemental = record['supplemental']
+    image = record['image']
+    seen = {f'{b}.{n}' for (b, n), files in evidence.items() if image in files}
+    if (image != 'PARK2-state.elf' or record['tracked'] != len(rows)
+            or seen != {f'{b}.{n}' for b, n in rows}
+            or len(set(supplemental)) != len(supplemental) or not set(supplemental) <= seen
+            or not 0 < record['path_functions'] == len(seen) - len(supplemental)):
+        raise ValueError('Switched function inventory mismatch')
+    return dict(image=image, tracked=len(seen), path_functions=record['path_functions'],
+                supplemental=len(supplemental))
+
+
 def audit(folder, config, discs, overlays, revision):
     report = json.loads((folder / 'report.json').read_text())
     if not discs or any(banks.keys() != report.keys() for banks in discs.values()):
@@ -170,7 +184,8 @@ def audit(folder, config, discs, overlays, revision):
                 if r['kind'] in ('code', 'assembly')}
     if reported != ordinary or any(n not in report[b]['excluded'] for b, n in rows.keys() - ordinary):
         raise ValueError('Tracked provider mismatch')
-    return dict(versions=list(discs), images=len(paths), initialized_sections=initialized,
+    switched = verify_switched(report['MAIN']['uncredited_park_damage'], evidence, rows)
+    return dict(versions=list(discs), images=len(paths), initialized_sections=initialized, switched=switched,
                 ordinary_bytes=ordinary_bytes, main=summarize(main, ordinary, evidence.keys()),
                 overlays=summarize(overlays, ordinary, evidence.keys()),
                 rev1_overlays=summarize(revision, ordinary, evidence.keys()),
