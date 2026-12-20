@@ -472,6 +472,11 @@ prints the clean, forced and assembly totals for MAIN and the overlays. It fails
 or lacks its comment, or when a row uses a detectable construct (empty asm, register asm, `volatile`, empty `do { } while (0)` or `for` loop)
 without the flag. Rows credited before the decision that trip a detector are listed in
 `config/forced_match_grandfathered.json` and are not relabelled.
+
+US MENU `MenuMapUpdatePlayerArrow` (`0x80143780`, 976 bytes) uses one cursor to scan the map
+sections and then save the menu selection across the refresh. This removes its register hint
+in both C variants. GCC assigns the cursor to `s0` and the position pointer to `s1` on its own.
+
 ## Regenerate and publish
 
 See [matching instructions](MATCHING.md) for prerequisites. After source edits:
