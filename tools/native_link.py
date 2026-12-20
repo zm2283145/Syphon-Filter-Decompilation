@@ -4136,7 +4136,27 @@ def select_providers(units, imports, trace=None):
 
 
 def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), packet_end=None, cache_bounds=None):
-    keys, aliases, missing = select_providers(units, imports, trace)
+    parked = bank == 'PARK2-state'
+    if parked:
+        # The headers occupy the same address at different times.
+        # The PARK2 ID is a separate marker, never an address provider.
+        park_id, = (k for k, u in units.items() if u.bank == 'PARK2' and u.name == 'park2OverlayId')
+        active = {k: u for k, u in units.items() if k != park_id}
+        if (imports[park_id] or units[park_id].peers or
+                any(r[0] == units[park_id].name for k in active for r in imports[k])):
+            raise ValueError('Unexpected PARK2 header dependencies')
+        keys, aliases, missing = select_providers(active, imports, trace)
+        keys.append(park_id)
+        if trace is not None:
+            trace['edges'][park_id] = set()
+        title_id, = (k for k in keys if units[k].bank == 'TITLE' and units[k].name == 'titleOverlayId')
+        for k, value in ((park_id, 17), (title_id, 21)):
+            u = units[k]
+            if (u.start != 0x80146630 or u.size != 4 or u.code or u.storage
+                    or targets[u.bank, u.name] != struct.pack('<I', value)):
+                raise ValueError('Unexpected overlay identifier')
+    else:
+        keys, aliases, missing = select_providers(units, imports, trace)
     if borrowed:
         # An excluded caller must not leave unused copies of INIT in the image.
         clients = [k for k in keys if units[k].bank == bank]
@@ -4152,10 +4172,10 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
     if bounds:
         (first, last), = bounds
         lines.append(f'SfAbs_00009038 = ADDR(.u{last}) + SIZEOF(.u{last}) - ADDR(.u{first});')
-    if bank in ('STATE-call', 'MOVIE-state', 'TITLE-game', 'DOOR-post') and (packet_end is None or cache_bounds is None):
+    if bank in ('STATE-call', 'MOVIE-state', 'TITLE-game', 'DOOR-post', 'PARK2-state') and (packet_end is None or cache_bounds is None):
         raise ValueError('Missing state boundaries')
     if packet_end is not None:
-        if (bank not in ('INIT-call', 'STATE-call', 'MOVIE-state', 'TITLE-game', 'DOOR-post') or not bounds or packet_end != last
+        if (bank not in ('INIT-call', 'STATE-call', 'MOVIE-state', 'TITLE-game', 'DOOR-post', 'PARK2-state') or not bounds or packet_end != last
                 or units[first].start != 0x8014c0a8 or units[last].start + units[last].size != 0x801550e0):
             raise ValueError('Invalid INIT packet boundary')
     if cache_bounds is not None:
@@ -4185,12 +4205,32 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
         assignments[key].append(f'{name} = . + {address - units[key].start};')
     for key in sorted(keys, key=lambda k: units[k].start):
         u = units[key]
+        at = f'AT({u.start:#x}) ' if parked and u.bank == 'INIT' else ''
+        if parked and u.bank in ('TITLE', 'PARK2'):
+            if u.table or not 0x80146630 <= u.start < u.start + u.size <= 0x8014c0a8:
+                raise ValueError('Invalid bank extent: ' + u.name)
+            if key == park_id:
+                continue
+            if key == title_id:
+                lines.append('OVERLAY 0x80146630 : NOCROSSREFS AT(0x801550e0) {')
+                for h in (title_id, park_id):
+                    lines.append(f'.u{h} {{ {" ".join(assignments[h])} {h}.o(.data) }}')
+                lines.append('}')
+                continue
+            # Unique load addresses for the file images only. Runtime
+            # references still use the original bank-relative addresses.
+            base = 0x801550e0 + 8 + (0 if u.bank == 'TITLE' else 0x8014c0a8 - 0x80146630)
+            at = f'AT({base + u.start - 0x80146630:#x}) '
         if u.table:
             lines.append(f'.t{key} {u.table["address"]} : SUBALIGN(4) {{ {key}.o(.rodata) }}')
         inputs = '.bss' if u.storage else '.text .data .sdata .rodata .rdata'
-        lines.append(f'.u{key} {u.start:#x} : SUBALIGN(1) {{ {" ".join(assignments[key])} '
+        lines.append(f'.u{key} {u.start:#x} : {at}SUBALIGN(1) {{ {" ".join(assignments[key])} '
                      f'{key}.o({inputs})' + (f' {endings[key]} = .;' if key in endings else '') + ' }')
     lines.append('/DISCARD/ : { *(.reginfo .MIPS.abiflags .pdr .comment .gnu.attributes) } }')
+    if parked:
+        for a in keys:
+            if units[a].bank == 'PARK2':
+                lines.extend(f'NOCROSSREFS(.u{a} .u{b})' for b in keys if units[b].bank == 'TITLE')
     (folder / (bank + '.ld')).write_text('\n'.join(lines) + '\n')
     subprocess.run(['mipsel-linux-gnu-ld', '--no-undefined', '-T', bank + '.ld', '-Map', bank + '.map',
                     '-o', bank + '.elf', *(f'{k}.o' for k in keys)], cwd=folder, check=True)
@@ -4557,13 +4597,14 @@ def stream_calls(folder, units, keys, imports, targets, gp, cache):
 
 CACHE_HEADERS = {'SUBWAY-init': ('SUBWAY', 'subwayOverlayId'), 'STATE-call': ('TITLE', 'titleOverlayId'),
                  'MOVIE-state': ('TITLE', 'titleOverlayId'), 'TITLE-game': ('TITLE', 'titleOverlayId'),
-                 'DISPLAY-call': ('TITLE', 'titleOverlayId'), 'DOOR-post': ('TITLE', 'titleOverlayId')}
+                 'DISPLAY-call': ('TITLE', 'titleOverlayId'), 'DOOR-post': ('TITLE', 'titleOverlayId'),
+                 'PARK2-state': ('TITLE', 'titleOverlayId')}
 
 
 def cache_header(image):
     # MOVIE occupies the texture cache slot until the loader replaces it.
     # Both start at the bottom of the same capacity-limited window.
-    return ('MOVIE', 'movieOverlayId') if image in ('MOVIE-state', 'TITLE-game', 'DISPLAY-call', 'DOOR-post') else ('TCACHE', 'tcacheOverlayId')
+    return ('MOVIE', 'movieOverlayId') if image in ('MOVIE-state', 'TITLE-game', 'DISPLAY-call', 'DOOR-post', 'PARK2-state') else ('TCACHE', 'tcacheOverlayId')
 
 
 def buffered_loader_imports(image, loader, imports, cache, level, boundary, targets):
@@ -4850,6 +4891,22 @@ OBJECT_CLASSES = (
 )
 
 
+PARK_CLASSES = (
+    ('sub_8002C3E8', 'LIGHTObjDispatch', (19, 20, 21, 35, 40, 49, 51, 52, 70, 71, 72, 94, 107, 109, 111)),
+    ('D_8002B820', 'LASERObjDispatch', (18,)),
+    ('sub_8002B38C', 'GLASSObjDispatch', (32, 45, 55, 77, 81, 82, 85, 86, 112)),
+)
+
+
+PARK_SITES = {
+    ('MAIN', 'DamageGobjCAS2'): ((0xa78, (0x24050004, 0x00163c00, 0x97a80050, 0x00073c03,
+                                       0xafa00010, 0xafa00014, 0xafa00018, 0xafa0001c,
+                                       0x00083400, 0x0c000000, 0x00063403)),),
+    ('MAIN', 'LIGHTObjDispatch'): ((0x950, QUEUE_SELF),),
+    ('MAIN', 'GLASSObjDispatch'): ((0x210, queued_post(4)),),
+}
+
+
 DOOR_CLASSES = (
     ('DOORObjDispatch', 'DOORObjDispatch', (6, 7, 10, 59, 62, 73, 84, 96, 97, 113, 118, 126)),
     ('sub_8008FD64', 'ELEVATORObjDispatch', (11, 12, 13, 64, 120)),
@@ -4924,6 +4981,11 @@ OBJECT_SITES = {
 
 
 QUEUE_SWITCHES = {
+    ('MAIN', 'LIGHTObjDispatch'): (0xb0, 0x2443fffe, 0x10400265, 0xa50,
+                                  {0: 0xa44, 3: 0x638, 4: 0x574, 8: 0xd8, 11: 0x810, 18: 0x690, 19: 0x690,
+                                   24: 0x70c, 39: 0x748, 40: 0x77c}),
+    ('MAIN', 'GLASSObjDispatch'): (0xa0, 0x2443fffe, 0x104000f3, 0x478,
+                                  {0: 0x46c, 3: 0x16c, 4: 0xc8, 11: 0x380, 24: 0x1d0, 40: 0x358}),
     ('MAIN', 'ELEVATORObjDispatch'): (0xa0, 0x2443fffe, 0x10400199, 0x710,
                                       {0: 0x704, 3: 0x130, 4: 0x10c, 8: 0xc8, 16: 0x140, 17: 0x1a8, 18: 0x35c,
                                        24: 0x1e4, 25: 0x340, 33: 0x3ec, 37: 0x3ec, 39: 0x54c, 40: 0x5d0}),
@@ -5008,7 +5070,7 @@ def queue_site(caller, post, refs, *, object_calls=False):
     """Check every call to the partial entry, including alternate paths into its setup."""
     key = caller.bank, caller.name
     if object_calls:
-        sites = DOOR_SITES[key] if key in DOOR_SITES else OBJECT_SITES[key]
+        sites = (OBJECT_SITES | DOOR_SITES | PARK_SITES)[key]
     else:
         sites = QUEUE_GROUPS[key] if key in QUEUE_GROUPS else (QUEUE_SITES[key],)
     elf = read_elf(caller.path)
@@ -6703,6 +6765,126 @@ def action_link(folder, units, resident, imports, targets, gp, first, direct, st
     return dict(image='CAS-actions.elf', records=records, stride=44)
 
 
+def park_damage_calls(units, targets, report):
+    """The level-four guard is the only path to the PARK2 call in DamageGOBJ."""
+    levels = report['INIT']['uncredited_briefings']
+    if [r['level'] for r in levels if r['bank'] == 'PARK2'] != [4]:
+        raise ValueError('Unexpected PARK2 level')
+    caller = units['MAIN', 'DamageGOBJ']
+    if caller.start != 0x80069cb0 or caller.size != 976:
+        raise ValueError('Unexpected damage extent')
+    check_storage_words(targets, 'MAIN', caller.name, 0x2c0, 0x3c038013, 0x84630c88, 0x24020004,
+                        0x1462000b, 0x00008821, 0x8e020018, 0, 0x84430008, 0x24027fff, 0x14620005,
+                        0, 0x8e020010, 0, 0x0002102b, 0x00408821)
+    check_storage_words(targets, 'MAIN', caller.name, 0x39c, 0x0c01a489, 0x2405000e, 0x322200ff,
+                        0x10400003, 0, 0x0c051a97, 0x02002021)
+    # Reject any new incoming branch past the level check or any change
+    # to the saved condition in s1 before its final branch.
+    transfers = {}
+    raw = targets['MAIN', caller.name]
+    for i, (word,) in enumerate(struct.iter_unpack('<I', raw)):
+        off, op = 4 * i, word >> 26
+        if op in (1, 4, 5, 6, 7):
+            dest = off + 4 + 4 * signed_low(word)
+        elif op == 2:
+            dest = ((word & 0x3ffffff) << 2) - (caller.start & 0xfffffff)
+        elif not op and word & 63 in (8, 9) and word != 0x03e00008:
+            raise ValueError('Unexpected indirect damage transfer')
+        else:
+            dest = None
+        if dest is not None and 0x2c0 < dest < 0x3b8:
+            transfers[off] = dest
+        if 0x2fc <= off < 0x3b0 and ((not op and (word >> 11) & 31 == 17)
+                                     or (op not in (1, 2, 3, 4, 5, 6, 7, 40, 41, 43) and (word >> 16) & 31 == 17)):
+            raise ValueError('Unexpected damage guard write')
+    if transfers != {0x2cc: 0x2fc, 0x2e4: 0x2fc, 0x320: 0x340, 0x334: 0x340,
+                     0x358: 0x394, 0x370: 0x394, 0x378: 0x398}:
+        raise ValueError('Unexpected damage guard branch')
+    check_storage_words(targets, 'PARK2', 'Park2PlayEncounterLine', 8,
+                        0x00802821, 0x3c048015, 0x24848e40, 0x0c01b344, 0)
+    for client, site, symbol, delay, bank, provider in (
+            (caller, 0x3b0, 'SfOvlEntry_80146A5C', 0x02002021, 'PARK2', 'Park2PlayEncounterLine'),
+            (units['MAIN', 'sub_800447E4'], 0x38, 'SfOvlEntry_80146DE8', 0x02002021, 'TITLE', 'AnimateMemCardScreen')):
+        overlay_call_bytes(client, site, symbol, delay, units[bank, provider])
+
+
+def park_damage_link(folder, units, imports, targets, gp, report, direct, start):
+    """Resolve calls to interchangeable overlays without treating them as co-resident."""
+    names = {(u.bank, u.name): k for k, u in enumerate(units)}
+    park_damage_calls({name: units[k] for name, k in names.items()}, targets, report)
+    image = 'PARK2-state'
+    post = names['MAIN', 'sub_80015364']
+    table = units[names['MAIN', 'D_801028A4']]
+    player = units[names['MAIN', 'PLAYERObjDispatch']]
+    switch = units[names['MAIN', 'D_80010B58']]
+    # Only actual dependencies of the memory-card animator and the level
+    # hook may appear in the reused bank. The two headers are checked
+    # separately at their common runtime address by the linker script.
+    title = {'AnimateMemCardScreen', 'titleOverlayId', 'D_TITLE_80146634', 'D_TITLE_80146998',
+             'D_TITLE_80146C94', 'D_TITLE_8014A812', 'D_TITLE_8014A950', 'D_TITLE_8014AB24',
+             '__sf_bss_TITLE_8014ad94', '__sf_bss_TITLE_8014ada0', '__sf_bss_TITLE_8014b088'}
+    park = {'Park2PlayEncounterLine', 'D_PARK2_80148E40'}
+    bank_id = names['PARK2', 'park2OverlayId']
+    banks = defaultdict(dict)
+    for k in imports:
+        u = units[k]
+        banks[u.bank][k] = u
+    pool = {k: u for k, u in banks['MAIN'].items() if u.name not in (table.name, switch.name)}
+    pool.update(banks['INIT'])
+    for bank, rows in (('TITLE', title), ('PARK2', park)):
+        for name in rows:
+            k = names[bank, name]
+            pool[k] = banks[bank][k]
+    pool, state, local, bounds, last = state_inputs(image, pool, banks, imports, targets)
+    expected = targets.copy()
+    pool[start], pool[start + 1] = player_message(folder, start, player, switch, local, expected)
+    slots = dispatch_inputs(folder, table, start + 2, pool, local, expected,
+                            classes=(('PLAYERObjDispatch', pool[start].name, (0,)),) + PARK_CLASSES,
+                            image=image + '.elf')
+    priorities = {}
+    for name in PARK_SITES:
+        k = names[name]
+        symbol, priorities[k] = queue_site(pool[k], units[post], imports[k], object_calls=True)
+        if {r for r in imports[k] if units[post].start <= (pool[k].bindings.get(r[0]) or 0)
+                < units[post].start + units[post].size} != {(symbol, 4, 0)}:
+            raise ValueError('Unexpected damage post reference')
+    trace = {}
+    closed, _, _ = select_providers(pool, local, trace)
+    needed, todo = set(), [state['ClearHeapBelow'], *range(start + 2, start + 2 + len(slots))]
+    while todo:
+        k = todo.pop()
+        if k not in needed:
+            needed.add(k)
+            todo.extend(trace['edges'][k])
+    if not needed <= set(closed):
+        raise ValueError('Open damage/chained overlay dependencies')
+    pool[bank_id] = banks['PARK2'][bank_id]
+    needed.add(bank_id)
+    final = {}
+    linked, missing = link(folder, image, {k: pool[k] for k in sorted(needed)}, local, expected, gp,
+                           trace=final, cache_bounds=bounds, packet_end=last)
+    edges = final['edges']
+    callers = {k for k in linked if post in edges[k]}
+    crossings = {(pool[k].name, pool[h].name) for k in linked for h in edges[k]
+                 if pool[h].bank in ('PARK2', 'TITLE') and pool[k].bank != pool[h].bank}
+    if crossings != {('DamageGOBJ', 'Park2PlayEncounterLine'), ('sub_800447E4', 'AnimateMemCardScreen'),
+                     ('SfSysStateApply', 'titleOverlayId'), ('SysStreamTextureCacheOverlay', 'titleOverlayId'),
+                     ('SysLoadOverlay', 'titleOverlayId')}:
+        raise ValueError('Unexpected damage overlay crossing')
+    if (missing or set(linked) != needed or not priorities.keys() <= callers <= direct.keys() | priorities.keys()
+            or {k for k in linked if start in edges[k]} != {start + 1, start + 2}
+            or {k for k in linked if start + 2 in edges[k]} != {post}
+            or {k for k in linked if start + 1 in edges[k]} != {start}
+            or not {names['MAIN', n] for n in ('NPCKill', 'DamageGobjCAS', 'DamageDeathCAS')} <= needed
+            or not {names['INIT', n] for n in ('LIGHTObjInit', 'LASERObjInit', 'GLASSObjInit')} <= needed
+            or {pool[k].name for k in linked if pool[k].bank == 'TITLE'} != title
+            or {pool[k].name for k in linked if pool[k].bank == 'PARK2'} != park | {'park2OverlayId'}):
+        raise ValueError('Invalid damage dispatch providers')
+    return dict(image=image + '.elf', level=4, complete_handlers=slots[1:],
+                banks={b: [f'.u{k}' for k in linked if pool[k].bank == b] for b in ('PARK2', 'TITLE')},
+                calls={pool[k].name: priorities.get(k, direct.get(k)) for k in sorted(callers)})
+
+
 def queue_links(folder, units, imports, targets, gp, report):
     """Keep call-path evidence separate from all ordinary provider and byte counts."""
     post, = (u for u in units if u.bank == 'MAIN' and u.name == 'sub_80015364')
@@ -6749,6 +6931,8 @@ def queue_links(folder, units, imports, targets, gp, report):
     action_key = door_key + 4 + len(report['INIT']['uncredited_doors']['complete_handlers'])
     report['MAIN']['uncredited_actions'] = action_link(folder, units, resident, local, expected, gp, first,
                                                        direct, action_key)
+    report['MAIN']['uncredited_park_damage'] = park_damage_link(folder, units, imports, targets, gp,
+                                                                 report, direct, action_key + 108)
     for bank in report:
         pool = resident if bank == 'MAIN' else {**resident, **candidates[bank]}
         if bank == 'INIT':

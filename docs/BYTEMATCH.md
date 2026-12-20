@@ -926,8 +926,8 @@ are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
 The US joint link with `--prioritize` matched all 19 module ELFs and
-70 separate probes against the US 1.0 inputs. An independent
-comparison of the initialized sections in all 89 images also matched
+71 separate probes against the US 1.0 inputs. An independent
+comparison of the initialized sections in all 90 images also matched
 US 1.1. The table counts each provider once and excludes the probes.
 
 Compared with `495c73d3`, the link gained 52 MAIN code inputs and
@@ -1059,8 +1059,8 @@ the four 41-way switches and the five priority-four self posts in the
 three queued handlers. A function in a different bank at the same address
 cannot supply the class. Each bank reports its own `uncredited_dispatch`.
 These three sets of dispatch probes cover 21 of the 128 class words.
-Together with `OBJECT-post.elf` and `DOOR-post.elf`, 58 class slots
-resolve to complete handlers.
+Including `OBJECT-post.elf`, `DOOR-post.elf` and `PARK2-state.elf`,
+83 class slots resolve to complete handlers.
 
 `CASAnimInit` forms 30 distinct callback-list addresses with paired HI16
 and LO16 references. Each list contains frame and callback pairs, ending
@@ -1416,6 +1416,27 @@ alignment word separates it from the 121-entry class switch, which
 selects a distinct branch for class 62. Every switch relocation and
 all 14 posts in the two handlers and their movement updates must match.
 The report records these priorities in `INIT.uncredited_doors`.
+
+`PARK2-state.elf` checks the damage path with two mutually exclusive
+overlays. At runtime PARK2 and TITLE both start at `0x80146630`.
+GNU ld places their actual ID words 17 and 21 at that address with
+`OVERLAY` and keeps the load images separate. `NOCROSSREFS` rejects
+direct relocations between every pair of PARK2 and TITLE sections.
+Only the two ID words share an address in this proof. The ordinary
+overlap and alias checks still apply to every other provider.
+
+The guard in `DamageGOBJ` requires level 4 for its call to
+`Park2PlayEncounterLine`. The level-to-bank mapping, branch targets,
+condition register, JAL and delay slot must agree. The TITLE animator
+is separately reached from the memory card interface. The report lists
+each bank's section names under `MAIN.uncredited_park_damage`. This
+checks the relocations under those distinct residency conditions.
+It cannot establish which bank the live game has loaded at a given tick.
+
+The same image checks 15 light, nine glass and one laser class slot.
+It reaches the corresponding INIT constructors and damage routines
+through `DamageGobjCAS2` and `NPCKill`. Class zero supplies only the
+same player message-2 entry as in `OBJECT-post.elf`.
 
 The report lists the functions, direct callers and priorities in
 `uncredited_queue`. A single priority remains an integer. Multiple

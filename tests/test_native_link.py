@@ -3707,6 +3707,81 @@ def test_mission_entry_requires_all_direct_calls_and_an_uninterrupted_prefix(tmp
         joint.mission_entry(tmp_path, 1, entry, 3, imports, targets)
 
 
+@pytest.mark.skipif(not all(shutil.which('mipsel-linux-gnu-' + tool) for tool in ('as', 'ld')),
+                    reason='requires matching binutils')
+def test_park_and_title_headers_are_exclusive_and_cross_relocations_are_rejected(tmp_path):
+    units, imports, targets = {}, {}, {}
+
+    def add(k, name, bank, addr, word, ref=None):
+        path = tmp_path / f'{k}.o'
+        u = joint.Unit(bank, dict(name=name, address=addr, size=4), path, False, {})
+        asm = f'.data\n.globl {name}\n{name}:\n.word {ref or word}\n'
+        subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-no-pad-sections', '-o', path],
+                       input=asm.encode(), check=True)
+        units[k] = u
+        imports[k] = joint.inspect(u, path)
+        targets[bank, name] = struct.pack('<I', word)
+
+    add(0, 'head', 'INIT', 0x8014c0a8, 3)
+    add(1, 'end', 'INIT', 0x801550dc, 4)
+    units[0].init_bounds = (0, 1)
+    add(2, 'movieOverlayId', 'MOVIE', 0x8013d630, 2)
+    add(3, 'titleOverlayId', 'TITLE', 0x80146630, 21)
+    add(4, 'park2OverlayId', 'PARK2', 0x80146630, 17)
+    add(5, 'parkData', 'PARK2', 0x80148e40, 5)
+    add(6, 'titleData', 'TITLE', 0x80146634, 6)
+
+    def link():
+        return joint.link(tmp_path, 'PARK2-state', units, imports, targets, 0x80115c68, trace={},
+                          packet_end=1, cache_bounds=(2, 3))
+
+    with pytest.raises(ValueError, match='Overlapping providers'):
+        joint.close(units, imports)
+    assert set(link()[0]) == set(units)
+    targets['PARK2', 'park2OverlayId'] = targets['TITLE', 'titleOverlayId']
+    with pytest.raises(ValueError, match='overlay identifier'):
+        link()
+    targets['PARK2', 'park2OverlayId'] = struct.pack('<I', 17)
+    add(5, 'parkData', 'PARK2', 0x80148e40, 0x80146634, 'titleData')
+    # An otherwise resolvable, correctly placed word must fail at GNU ld.
+    with pytest.raises(subprocess.CalledProcessError):
+        link()
+
+
+def test_park_damage_hook_cannot_bypass_level_four_or_redirect_the_call(monkeypatch):
+    caller = unit('DamageGOBJ', 0x80069cb0)
+    caller.row['size'] = 976
+    targets = {('MAIN', caller.name): bytearray(976), ('PARK2', 'Park2PlayEncounterLine'): bytearray(44)}
+    raw = targets['MAIN', caller.name]
+    struct.pack_into('<15I', raw, 0x2c0, 0x3c038013, 0x84630c88, 0x24020004, 0x1462000b, 0x00008821,
+                     0x8e020018, 0, 0x84430008, 0x24027fff, 0x14620005, 0, 0x8e020010, 0, 0x0002102b, 0x00408821)
+    struct.pack_into('<7I', raw, 0x39c, 0x0c01a489, 0x2405000e, 0x322200ff, 0x10400003, 0, 0x0c051a97, 0x02002021)
+    for off, word in ((0x320, 0x10430007), (0x334, 0x10400002), (0x358, 0x1040000e),
+                      (0x370, 0x18400008), (0x378, 0x14400007)):
+        struct.pack_into('<I', raw, off, word)
+    struct.pack_into('<5I', targets['PARK2', 'Park2PlayEncounterLine'], 8,
+                     0x00802821, 0x3c048015, 0x24848e40, 0x0c01b344, 0)
+    units = {('MAIN', caller.name): caller, ('PARK2', 'Park2PlayEncounterLine'): unit('park', 0x80146a5c),
+             ('MAIN', 'sub_800447E4'): unit('menu', 0x800447e4),
+             ('TITLE', 'AnimateMemCardScreen'): unit('title', 0x80146de8)}
+    level = dict(bank='PARK2', level=4)
+    report = {'INIT': {'uncredited_briefings': [level]}}
+    calls = []
+    monkeypatch.setattr(joint, 'overlay_call_bytes', lambda u, off, name, delay, p: calls.append((off, p.start)))
+    joint.park_damage_calls(units, targets, report)
+    assert calls == [(0x3b0, 0x80146a5c), (0x38, 0x80146de8)]
+    for off, word in ((0, 0x100000eb), (0x2c8, 0x24020005), (0x2e0, 0x24027ffe), (0x300, 0x24110001),
+                      (0x320, 0x1043001f), (0x360, 0x00400008), (0x3a8, 0), (0x3b4, 0)):
+        old = raw[off:off + 4]
+        struct.pack_into('<I', raw, off, word)
+        with pytest.raises(ValueError):
+            joint.park_damage_calls(units, targets, report)
+        raw[off:off + 4] = old
+    level['level'] = 3
+    with pytest.raises(ValueError, match='PARK2 level'):
+        joint.park_damage_calls(units, targets, report)
+
+
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
 def test_door_dispatch_has_two_switches_and_a_nonrelocated_alignment_word(tmp_path):
     post = unit('sub_80015364', 0x80015364)
@@ -3753,6 +3828,7 @@ def test_door_dispatch_has_two_switches_and_a_nonrelocated_alignment_word(tmp_pa
 
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
 @pytest.mark.parametrize('name, result', [
+    ('DamageGobjCAS2', 4), ('LIGHTObjDispatch', 4), ('GLASSObjDispatch', 4),
     ('iSaveCreateContinue', 5), ('DoorMoveUpdate', 4), ('DoorLiftMoveUpdate', [4, 5, 5, 5, 4, 4]), ('ELEVATORObjDispatch', [3, 3, 5, 4]),
     ('AUTOPICKUPObjDispatch', 4), ('CAMERAObjDispatch', 4), ('SWITCHObjDispatch', [3, 3, 3]),
     ('sub_8008DE28', [4, 3]), ('sub_80091D08', [4, 3]), ('sub_80090D88', [4, 4]),
@@ -3763,9 +3839,9 @@ def test_object_calls_need_exact_priorities_and_every_entry_path(tmp_path, name,
     assert key not in joint.QUEUE_SITES and key not in joint.QUEUE_GROUPS
     post = unit('sub_80015364', 0x80015364)
     client = unit(name, 0x80020000, SysPostMessage=post.start)
-    client.row['size'] = 0x900
+    client.row['size'] = 0xb00
     code, rows, sensitive = bytearray(client.size), [], []
-    for off, words in (joint.DOOR_SITES | joint.OBJECT_SITES)[key]:
+    for off, words in (joint.DOOR_SITES | joint.OBJECT_SITES | joint.PARK_SITES)[key]:
         start = off + 8 - 4 * len(words)
         struct.pack_into(f'<{len(words)}I', code, start, *words)
         sensitive.extend((start, off + 4))
