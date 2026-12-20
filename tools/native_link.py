@@ -1084,6 +1084,18 @@ def collision_box_storage(targets):
     yield 0x8012d648, 10 * 6, ('MAIN', register, 0x7dc, 'mCollisionBoxFaceFlags')
 
 
+def reverse_matrix_storage(targets):
+    """Both collision tests pass this output matrix to the first GTE pass."""
+    name = 'GobjCollideLoop'
+    for off in (0x690, 0x7e0):
+        check_storage_words(targets, 'MAIN', name, off, 0x8e64000c, 0x3c058013, 0x24a5fce0, 0x0c01df6c, 0)
+    check_storage_words(targets, 'MAIN', 'LOSSetupGTEBoth', 0x28, 0x0000c821)
+    check_storage_words(targets, 'MAIN', 'LOSSetupGTEBoth', 0x168, 0x1720000d, 0,
+                        0xacb00000, 0xacb10004, 0xacb20008, 0xacb3000c,
+                        0xacb40010, 0xacb50014, 0xacb60018, 0xacb7001c)
+    yield 0x8012fce0, 32, ('MAIN', name, 0x69c, 'SfLosReverseMatrix')
+
+
 def fake_face_storage(targets):
     name = 'CollisionInitFakeFacePool'
 
@@ -1832,7 +1844,8 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
                      sprite_storage, display_storage, image_slot_storage, request_storage,
                      message_storage, contact_message_storage,
                      polygon_storage, file_animation_storage, indexed_fields, hip_motion_storage,
-                     collision_box_storage, fake_face_storage, collision_parameters, stream_request_storage,
+                     collision_box_storage, fake_face_storage, collision_parameters,
+                     reverse_matrix_storage, stream_request_storage,
                      los_hit_storage, list_storage, target_storage, scrim_rectangles, interface_storage,
                      strip_storage, controller_storage, save_header_storage, shadow_storage, hmd_ot_storage, fade_storage,
                      sequence_storage, animated_texture_storage, terrain_render_storage, render_light_storage,
@@ -3481,39 +3494,59 @@ def briefing_links(folder, units, imports, targets, gp, report):
     return sorted(rows, key=lambda r: r['level'])
 
 
-# The queue entry is valid only for reviewed priority-four posts. Immediate
-# object dispatch (priority five) remains unresolved in the primary images.
+def queued_post(priority, *args):
+    return (0x24050000 | priority, *args, 0xafa00010, 0xafa00014, 0xafa00018, 0x0c000000, 0xafa0001c)
+
+
+# Some callers use the delay slot for move a3,a2 instead of the last store.
+QUEUE_SELF = (0x24050004, 0xafa00010, 0xafa00014, 0xafa00018, 0xafa0001c, 0x0c000000, 0x00c03821)
 QUEUE_SITES = {
-    ('MAIN', 'PlayerConfirmOrders'): (0x50, None),
-    ('MAIN', 'PlayerOpenDoorCASAnimCB'): (0x50, (0x00063403,)),
-    ('MAIN', 'GameSysJoystick'): (0x414, None),
-    ('MAIN', 'ParticleInit'): (0x238, (0x3406fffe, 0x3407fffe)),
-    ('MAIN', 'ParticleUpdate'): (0x5b4, (0x3406fffe, 0x3407fffe)),
-    ('MAIN', 'ObjectExplodeAndLaunch'): (0x25c, None),
-    ('MAIN', 'ObjectExplodeTwoPart'): (0x3d8, None),
-    ('BASEEXT', 'BaseextAlarmStart'): (0x60, None),
-    ('CHOPPER', 'ChopperPostMessage'): (0x2c, None),
-    ('CAVE', 'SiloMissileAction'): (0x14c, None),
-    ('MAIN', 'iSndXACB'): (0x74, (0x3406ffff,)),
-    ('MAIN', 'SysSoundPlayQueuedXA'): (0x44, (0x3406ffff,)),
-    ('MAIN', 'TextExpirePersistentStrings'): (0x80, (0x3406fffe, 0x3407fffe)),
-    ('MAIN', 'TextUpdate'): (0x134, (0x3406fffe, 0x3407fffe)),
-    ('MAIN', 'InterfaceCountdownPause'): (0x40, (0x3406fffe, 0x3407fffe)),
-    ('MAIN', 'InterfaceCountdownUpdate'): (0x88, (0x3406fffe, 0x3407fffe)),
-    ('MAIN', 'InterfaceStartCountdown'): (0x84, (0x3406fffe, 0x3407fffe)),
-    ('SUBWAY', 'SubwayResetGroup'): (0x100, (0x02203021, 0x00c03821)),
-    ('SUBWAY3', 'Subway3TrainPlace'): (0x130, (0x02203021, 0x00c03821)),
-    ('WHOUSE', 'WhouseFenceShutdown'): (0x110, (0x00063403, 0x02003821)),
+    ('MAIN', 'PlayerConfirmOrders'): (0x50, QUEUE_SELF),
+    ('MAIN', 'PlayerOpenDoorCASAnimCB'): (0x50, queued_post(4, 0x00063403)),
+    ('MAIN', 'GameSysJoystick'): (0x414, QUEUE_SELF),
+    ('MAIN', 'ParticleInit'): (0x238, queued_post(4, 0x3406fffe, 0x3407fffe)),
+    ('MAIN', 'ParticleUpdate'): (0x5b4, queued_post(4, 0x3406fffe, 0x3407fffe)),
+    ('MAIN', 'ObjectExplodeAndLaunch'): (0x25c, QUEUE_SELF),
+    ('MAIN', 'ObjectExplodeTwoPart'): (0x3d8, QUEUE_SELF),
+    ('BASEEXT', 'BaseextAlarmStart'): (0x60, QUEUE_SELF),
+    ('CHOPPER', 'ChopperPostMessage'): (0x2c, QUEUE_SELF),
+    ('CAVE', 'SiloMissileAction'): (0x14c, QUEUE_SELF),
+    ('MAIN', 'iSndXACB'): (0x74, queued_post(4, 0x3406ffff)),
+    ('MAIN', 'SysSoundPlayQueuedXA'): (0x44, queued_post(4, 0x3406ffff)),
+    ('MAIN', 'TextExpirePersistentStrings'): (0x80, queued_post(4, 0x3406fffe, 0x3407fffe)),
+    ('MAIN', 'TextUpdate'): (0x134, queued_post(4, 0x3406fffe, 0x3407fffe)),
+    ('MAIN', 'InterfaceCountdownPause'): (0x40, queued_post(4, 0x3406fffe, 0x3407fffe)),
+    ('MAIN', 'InterfaceCountdownUpdate'): (0x88, queued_post(4, 0x3406fffe, 0x3407fffe)),
+    ('MAIN', 'InterfaceStartCountdown'): (0x84, queued_post(4, 0x3406fffe, 0x3407fffe)),
+    ('SUBWAY', 'SubwayResetGroup'): (0x100, queued_post(4, 0x02203021, 0x00c03821)),
+    ('SUBWAY3', 'Subway3TrainPlace'): (0x130, queued_post(4, 0x02203021, 0x00c03821)),
+    ('WHOUSE', 'WhouseFenceShutdown'): (0x110, queued_post(4, 0x00063403, 0x02003821)),
+    ('MAIN', 'GobjCollideLoop'): (0x954, queued_post(1)),
+    ('MAIN', 'CobjHandleHotBox'): (0xd84, queued_post(1)),
+    ('MAIN', 'CollisionDetectorCollideFaces'): (0xc64, (0x24050001, 0x85a60002, 0x02803821,
+                                                       0xafa00010, 0xafa00014, 0xafa00018,
+                                                       0xafa0001c, 0xafaa01e8, 0x0c000000, 0xafab01ec)),
+    ('MAIN', 'iSwitchReactivate'): (0x58, queued_post(3)),
+    ('MAIN', 'NPCOpenDoorMessage'): (0x80, queued_post(3)),
+    ('MAIN', 'NPCSwitch'): (0xe8, queued_post(3, 0x86060002, 0x02203821)),
+    ('MAIN', 'NPCPutFireOnNPCMove'): (0xd4, queued_post(4, 0x3c070000, 0x8ce70000, 0x2406029a)),
+    ('MAIN', 'NPCHazmatDone'): (0x16c, (0xafa00010, 0xafa00014, 0xafa00018, 0xafa0001c,
+                                       0x00431021, 0x8c470030, 0x0c000000, 0x24050003)),
+    ('MAIN', 'UseObject'): (0xe8, queued_post(3, 0x3c070000, 0x8ce70000, 0x02403021)),
+    ('BASEEXT', 'BaseextProcessObjects'): (0x178, queued_post(2, 0x3406fffe, 0x02003821)),
+    ('BASEEXT', 'iBaseextInit'): (0x368, queued_post(2, 0x3406fffe, 0x02403821)),
+    ('LEVSPEC', 'LevspecObjectKilled'): (0x118, queued_post(3, 0x3c070000, 0x8ce70000, 0x02003021)),
+    ('MUSEUM', 'MuseumReleaseMoverAndClearCallbacks'): (0x50, queued_post(1)),
+    ('MUSEUM', 'MuseumSwitchUse'): (0xe4, queued_post(3)),
 }
 
 
 def queue_site(caller, post, refs):
     """Check every call to the partial entry, including the priority and delay slot."""
-    site, args = QUEUE_SITES[caller.bank, caller.name]
-    if args is None:  # move a3,a2 in the delay slot, last stack argument already stored
-        pattern = (0x24050004, 0xafa00010, 0xafa00014, 0xafa00018, 0xafa0001c, 0x0c000000, 0x00c03821)
-    else:
-        pattern = (0x24050004, *args, 0xafa00010, 0xafa00014, 0xafa00018, 0x0c000000, 0xafa0001c)
+    site, pattern = QUEUE_SITES[caller.bank, caller.name]
+    priority, = (w & 0xffff for w in pattern if w >> 16 == 0x2405)
+    if not 1 <= priority <= 4:
+        raise ValueError('Unexpected queued priority: ' + caller.name)
     begin = site + 8 - 4 * len(pattern)
     elf = read_elf(caller.path)
     code, = (s['data'] for s in elf['sections'] if s['name'] == '.text')
@@ -3523,7 +3556,7 @@ def queue_site(caller, post, refs):
     calls = [(offset, info & 255) for offset, info in struct.iter_unpack('<II', rel)
              if caller.bindings.get(elf['symbols'][info >> 8]['name']) == post.start]
     if calls != [(site, 4)] or struct.unpack_from(f'<{len(pattern)}I', code, begin) != pattern:
-        raise ValueError('Unexpected priority-four post: ' + caller.name)
+        raise ValueError('Unexpected queued post: ' + caller.name)
     # These callers have no jump table or computed tail transfer. A direct
     # branch into the argument setup must not bypass the priority load.
     if caller.table:
@@ -3535,12 +3568,21 @@ def queue_site(caller, post, refs):
         if op in (1, 4, 5, 6, 7):
             target = i * 4 + 4 + 4 * signed_low(word)
         elif op == 2:
+            sym, = (elf['symbols'][info >> 8] for off, info in struct.iter_unpack('<II', rel)
+                    if off == i * 4 and info & 255 == 4)
+            if not sym['section'] or sym['value'] or elf['sections'][sym['section']]['name'] != '.text':
+                raise ValueError('Unexpected nonlocal message jump: ' + caller.name)
             target = (word & 0x3ffffff) * 4
+            # Both UseObject paths set priority three. The first jumps to
+            # the common stack stores and sets a1 in its own delay slot.
+            if (caller.bank == 'MAIN' and caller.name == 'UseObject' and i * 4 == 0xb8
+                    and target == 0xdc and struct.unpack_from('<I', code, 0xbc) == (0x24050003,)):
+                continue
         else:
             continue
         if begin < target < site + 8:
             raise ValueError('Branch bypasses message priority: ' + caller.name)
-    return symbol
+    return symbol, priority
 
 
 def queue_path(text):
@@ -3634,10 +3676,10 @@ def queue_links(folder, units, imports, targets, gp, report):
         if uses:
             if (unit.bank, unit.name) not in QUEUE_SITES:
                 continue
-            symbol = queue_site(unit, post, uses)
+            symbol, priority = queue_site(unit, post, uses)
             if uses != {(symbol, 4, 0)}:
                 raise ValueError('Unexpected message import: ' + unit.name)
-            direct[k] = symbol
+            direct[k] = priority
         candidates[unit.bank][k] = unit
     base = {**candidates['MAIN'], **parts}
     main, _, _ = select_providers(base, local)
@@ -3660,12 +3702,16 @@ def queue_links(folder, units, imports, targets, gp, report):
             if first in seen:
                 needed.update(seen)
         required = {
-            'MAIN': {'SysPlayXA', 'iSndXACB', 'SysSoundPlayQueuedXA', 'TextUpdate', 'TextAddMarker'},
+            'MAIN': {'SysPlayXA', 'iSndXACB', 'SysSoundPlayQueuedXA', 'TextUpdate', 'TextAddMarker',
+                     'NPCSwitch', 'NPCOpenDoorMessage', 'GobjCollideLoop', 'CollisionDetectorCollideFaces',
+                     'CobjHandleHotBox', 'UseObject'},
             'INIT': {'LevelShowBriefing', 'InitAnimateModeSixScreen'},
+            'BASEEXT': {'BaseextProcessObjects', 'BaseextLightCheck'},
+            'MUSEUM': {'MuseumSwitchUse', 'MuseumReleaseMoverAndClearCallbacks'},
             'SUBWAY': {'SubwayResetGroup', 'SubwayParkTrains', 'SubwayWatchPlayer', 'SubwayTunnelZone'},
         }
         if not required.get(bank, set()) <= {pool[k].name for k in needed}:
-            raise ValueError('Missing priority-four dependencies: ' + bank)
+            raise ValueError('Missing queued dependencies: ' + bank)
         if not needed:
             continue
         selected = {k: pool[k] for k in sorted(needed)}
@@ -3675,10 +3721,11 @@ def queue_links(folder, units, imports, targets, gp, report):
         callers = {k for k in linked if first in final['edges'][k]}
         if (missing or set(linked) != needed or not callers or not callers <= direct.keys()
                 or any(first + 1 in final['edges'][k] for k in linked if k != first)):
-            raise ValueError('Invalid priority-four proof: ' + bank)
-        report[bank]['uncredited_queue'] = dict(image=image + '.elf', priority=4,
+            raise ValueError('Invalid queued proof: ' + bank)
+        priorities = {pool[k].name: direct[k] for k in sorted(callers)}
+        report[bank]['uncredited_queue'] = dict(image=image + '.elf', priorities=priorities,
                                                 functions=[pool[k].name for k in wanted if k in needed],
-                                                callers=[pool[k].name for k in sorted(callers)])
+                                                callers=list(priorities))
 
 
 def init_dependencies(units, own, imports, closed, edges):

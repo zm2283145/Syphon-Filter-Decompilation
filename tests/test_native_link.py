@@ -1883,6 +1883,48 @@ def test_briefings_use_the_named_bank_even_at_a_shared_address(tmp_path):
         joint.briefing_links(*args)
 
 
+def test_reverse_collision_matrix_needs_both_calls_and_all_eight_stores():
+    caller, callee = bytearray(0x800), bytearray(0x190)
+    for off in (0x690, 0x7e0):
+        struct.pack_into('<5I', caller, off, 0x8e64000c, 0x3c058013, 0x24a5fce0, 0x0c01df6c, 0)
+    struct.pack_into('<I', callee, 0x28, 0x0000c821)
+    struct.pack_into('<10I', callee, 0x168, 0x1720000d, 0, *(0xacb00000 + i * 0x10004 for i in range(8)))
+    targets = {('MAIN', 'GobjCollideLoop'): caller, ('MAIN', 'LOSSetupGTEBoth'): callee}
+    assert list(joint.reverse_matrix_storage(targets)) == [
+        (0x8012fce0, 32, ('MAIN', 'GobjCollideLoop', 0x69c, 'SfLosReverseMatrix'))]
+    for code, off in ((caller, 0x698), (caller, 0x7ec), (callee, 0x28), (callee, 0x18c)):
+        code[off] ^= 4
+        with pytest.raises(ValueError, match='storage witness'):
+            list(joint.reverse_matrix_storage(targets))
+        code[off] ^= 4
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_use_object_requires_priority_three_on_both_arms(tmp_path):
+    post = unit('sub_80015364', 0x80015364)
+    client = unit('UseObject', 0x8008ca44, SysPostMessage=post.start)
+    client.row['size'] = 0xf0
+    code = bytearray(client.size)
+    struct.pack_into('<II', code, 0xb8, 0x08000037, 0x24050003)
+    struct.pack_into('<9I', code, 0xcc, 0x24050003, 0x3c070000, 0x8ce70000, 0x02403021,
+                     0xafa00010, 0xafa00014, 0xafa00018, 0x0c000000, 0xafa0001c)
+
+    def check():
+        native_sdk.assemble_text(tmp_path, 0, client, code, [
+            '.reloc UseObject+184,R_MIPS_26,UseObject', '.reloc UseObject+232,R_MIPS_26,SysPostMessage'])
+        return joint.queue_site(client, post, {('SysPostMessage', 4, 0)})
+
+    assert check() == ('SysPostMessage', 3)
+    for off in (0xbc, 0xcc):
+        code[off] = 5
+        with pytest.raises(ValueError):
+            check()
+        code[off] = 3
+    struct.pack_into('<I', code, 0xb8, 0x08000038)
+    with pytest.raises(ValueError, match='bypasses message priority'):
+        check()
+
+
 def test_contact_message_size_requires_the_button_table_and_both_names():
     name = 'StringContactMeiXingMsg'
     body = bytearray(0xa8)
@@ -1923,14 +1965,14 @@ def test_priority_four_caller_rejects_bypassed_setup_and_unreviewed_posts(tmp_pa
         native_sdk.assemble_text(tmp_path, 0, client, text, [*extra, ref])
         return joint.queue_site(client, post, {('SysPostMessage', 4, 0)})
 
-    assert check(code) == 'SysPostMessage'
+    assert check(code) == ('SysPostMessage', 4)
     for off, word in ((0x60, 0x24050005), (0x74, 0x0c000001), (0x78, 0x24050005),
                       (0, 0x10000018), (0, 0x08000019), (0, 0x00400008)):
         changed = bytearray(code)
         struct.pack_into('<I', changed, off, word)
         with pytest.raises(ValueError):
             check(changed)
-    with pytest.raises(ValueError, match='priority-four post'):
+    with pytest.raises(ValueError, match='queued post'):
         check(code, '.reloc iSndXACB+0,R_MIPS_26,SysPostMessage')
 
 
