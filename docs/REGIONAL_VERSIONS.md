@@ -846,6 +846,24 @@ return behavior is assumed for its development BREAK.
 The differing display, graphics, state and text routines provide boundaries
 and call evidence only. No data, SDK or overlay credit is included.
 
+Round54 verifies **six Italian MAIN dispatchers and 6,516 bytes**.
+The [proofs](../regional/proofs/SCES_019.13_MAIN/round54-000.json)
+identify the door, fire, generator, glass, laser and pickup handlers at the
+same indices of the original 128-entry dispatch table. Two fresh focused
+builds each reproduce 23 complete MAIN bodies.
+
+The message 2 path in each dispatcher calls a constructor in the physical
+INIT file. The original INIT functions from the linked-camera lookup through
+the switch constructor fit together without gaps. Retained calls from the
+elevator, light, rotating and switch dispatchers independently identify
+entries in this sequence. The separate path helper differs in two assertion
+line arguments. Its callers and original instructions provide context only.
+
+The checks cover five 41-entry message tables and the door handler's second
+121-entry table. The four bytes after each read-only section remain unowned.
+The new constructor names bind only the observed INIT entry addresses.
+There is no additional overlay, data or residency credit.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
