@@ -4384,7 +4384,8 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
             headers[owner], = (k for k, u in units.items() if u.bank == owner and u.name == name)
         low = {}
         if any(u.bank == 'MENU' for u in units.values()):
-            for owner, name, value in (('MOVIE', 'movieOverlayId', 7), ('MENU', 'menuOverlayId', 6)):
+            for owner, name, value in (('MOVIE', 'movieOverlayId', 7), ('MENU', 'menuOverlayId', 6),
+                                       ('TCACHE', 'tcacheOverlayId', 5)):
                 low[owner], = (k for k, u in units.items() if u.bank == owner and u.name == name)
                 u = units[low[owner]]
                 if (u.start != 0x8013d630 or u.size != 4 or u.code or u.storage
@@ -4392,7 +4393,9 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
                     raise ValueError('Unexpected cache identifier')
         markers = set(headers.values()) - {headers['TITLE']}
         if low:
-            markers.add(low['MENU'])
+            if any(u.bank == 'TCACHE' and k != low['TCACHE'] for k, u in units.items()):
+                raise ValueError('Unexpected texture cache input')
+            markers.update(set(low.values()) - {low['MOVIE']})
         active = {k: u for k, u in units.items() if k not in markers}
         marker_names = {units[k].name for k in markers}
         if (any(imports[k] or units[k].peers for k in markers) or
@@ -4493,7 +4496,7 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
         if parked and u.bank in low:
             if not 0x8013d630 <= u.start < u.start + u.size <= 0x80146630:
                 raise ValueError('Invalid cache extent: ' + u.name)
-            if key == low['MENU']:
+            if key in markers:
                 continue
             cache_file = 0x801c6d80 + len(headers) * (4 + 0x8014c0a8 - 0x80146630)
             if key == low['MOVIE']:
@@ -4502,7 +4505,7 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
                     lines.append(f'.u{h} {{ {" ".join(assignments[h])} {h}.o(.data) }}')
                 lines.append('}')
                 continue
-            base = cache_file + 8 + tuple(low).index(u.bank) * 0x9000
+            base = cache_file + 4 * len(low) + tuple(low).index(u.bank) * 0x9000
             at = f'AT({base + u.start - 0x8013d630:#x}) '
         if u.table:
             load = ''
@@ -7737,13 +7740,14 @@ def cave_sector_name(folder, key, table, targets):
     check_storage_words(targets, 'CAVE', 'CaveUseSwitchPair', 0xe8, 0x3c048014, 0x24846fb8, 0x0c020811, 0)
     check_storage_words(targets, 'CAVE', 'CaveHandleObjectTransition', 0x7c, 0x3c048014, 0x24846fb8)
     name = '__sf_cave_sector_name'
-    item = Unit('CAVE', dict(name=name, address=table.start, size=3), folder / f'{key}.o', False, {})
-    source = f'.data\n.globl {name}\n{name}:\n.asciz "C3"\n'
+    item = Unit('CAVE', dict(name=name, address=table.start, size=4), folder / f'{key}.o', False, {})
+    word, = struct.unpack_from('<I', raw)
+    source = f'.data\n.globl {name}\n{name}:\n.word {word}\n'
     subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-no-pad-sections', '-o', item.path],
                    input=source.encode(), check=True)
     if inspect(item, item.path) != set():
         raise ValueError('Unexpected sector name references')
-    targets['CAVE', name] = raw[:3]
+    targets['CAVE', name] = raw[:4]
     return item
 
 
@@ -8002,11 +8006,80 @@ def menu_transition(units, targets):
     return overlay_call_bytes(loop, 0x1b0, menu.name, 0, menu)
 
 
-def tracked_inputs(units, pool, targets):
+def mixed_data_words(source, index, code_tables):
+    """Find explicit C words between compiler tables without clipping a relocated pointer."""
+    lower, upper = source.start, source.start + source.size
+    cursor = lower
+    gaps = []
+    for start, end in index:
+        if end <= lower or upper <= start:
+            continue
+        if start < cursor and cursor != lower:
+            raise ValueError('Overlapping mixed data views: ' + source.name)
+        if start > cursor:
+            gaps.append((cursor, start))
+        cursor = min(end, upper)
+    if cursor < upper:
+        gaps.append((cursor, upper))
+    if not gaps:
+        return
+    if not any(lo < upper and lower < hi for lo, hi in code_tables):
+        raise ValueError('Unplaced data outside compiler tables: ' + source.name)
+    raw, refs = word_relocations(source)
+    if len(raw) != source.size:
+        raise ValueError('Unexpected mixed data size: ' + source.name)
+    for start, end in gaps:
+        a, b = start - lower, end - lower
+        if (a % 4 or b % 4 or any(off < b and a < off + 4 for off in refs)
+                or not (a == 0 or any(hi == start for _, hi in index))
+                or not (end == upper or any(lo == end for lo, _ in index))):
+            raise ValueError('Unproven mixed data interval: ' + source.name)
+        words = tuple(v for v, in struct.iter_unpack('<I', raw[a:b]))
+        if words == (33,):
+            if source.bank != 'SUBWAY' or start != 0x80146b68:
+                raise ValueError('Unexpected train switch prefix')
+        elif words != (0,) and not (source.bank == 'MAIN' and words in ((1, 1, 1, 0), (1, 1, 1, 0) * 2)):
+            raise ValueError('Unexpected words between switches: ' + source.name)
+        yield start, words
+
+
+def residual_inputs(folder, key, units, selected, imports, targets):
+    """Keep source data separate from the relocatable switches that supersede part of it."""
+    occupied, tables = defaultdict(list), defaultdict(list)
+    for u in selected.values():
+        if not u.storage:
+            occupied[u.bank].append((u.start, u.start + u.size))
+        if u.table:
+            lo = integer(u.table['address'])
+            tables[u.bank].append((lo, lo + u.table['size']))
+    for bank, spans in occupied.items():
+        spans.extend(tables[bank])
+        spans.sort()
+    pieces = {}
+    for source in units:
+        if source.code or source.storage:
+            continue
+        for start, words in mixed_data_words(source, occupied[source.bank], tables[source.bank]):
+            name = f'__sf_words_{source.bank}_{start:08x}'
+            offset = start - source.start
+            row = dict(name=name, address=start, size=len(words) * 4, source=source.name)
+            u = Unit(source.bank, row, folder / f'{key}.o', False, {})
+            asm = f'.data\n.globl {name}\n{name}:\n.word ' + ','.join(map(str, words)) + '\n'
+            subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-no-pad-sections', '-o', u.path],
+                           input=asm.encode(), check=True)
+            if inspect(u, u.path) != set():
+                raise ValueError('Unexpected residual relocations')
+            targets[u.bank, name] = targets[u.bank, source.name][offset:offset + u.size]
+            pieces[key], imports[key] = u, set()
+            key += 1
+    return pieces
+
+
+def tracked_inputs(units, pool, targets, *, sdk=False):
     """Only complete original function ranges qualify for the switched image."""
     rows = {}
     for u in units:
-        if u.code and not u.row.get('library'):
+        if u.code and bool(u.row.get('library')) == sdk:
             key = u.bank, u.name
             if key in rows:
                 raise ValueError('Duplicate tracked function: ' + u.name)
@@ -8173,6 +8246,17 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
     tracked = tracked_inputs(units, pool, targets)
     extra = tracked - paths
     include(extra)
+    sdk_inputs = tracked_inputs(units, pool, targets, sdk=True)
+    include(sdk_inputs)
+    # Independently placed, non-overlapping data inputs. The earlier
+    # selection already removed duplicate views of compiler switches.
+    independent = {k for k in closed if k not in needed and not pool[k].code and not pool[k].storage}
+    if any(not trace['edges'][k] <= needed | independent for k in independent):
+        raise ValueError('Additional data requires an unreviewed dependency')
+    include(independent)
+    for k in independent:
+        if pool[k].bank in switched:
+            switched[pool[k].bank].add(pool[k].name)
     noop = names['MUSEUM', 'MuseumNoOp']
     doors = names['CATACOMB', 'CatacombPostDoorMessages']
     supplements = {noop, doors, names['INIT', 'InitClearObjectives'], names['MOVIE', 'MovieUnpause'],
@@ -8207,6 +8291,15 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
             pool[k] = banks[bank][k]
             needed.add(k)
     needed.add(names['MENU', 'menuOverlayId'])
+    cache = names['TCACHE', 'tcacheOverlayId']
+    pool[cache] = banks['TCACHE'][cache]
+    needed.add(cache)
+    pieces = residual_inputs(folder, sdk + len(SN_MAIN), units, {k: pool[k] for k in needed}, local, expected)
+    for k, u in pieces.items():
+        if u.bank in switched:
+            switched[u.bank].add(u.name)
+        pool[k] = u
+        needed.add(k)
     final = {}
     linked, missing = link(folder, image, {k: pool[k] for k in sorted(needed)}, local, expected, gp,
                            trace=final, cache_bounds=bounds, packet_end=last)
@@ -8298,13 +8391,15 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
             <= edges[names['MAIN', 'SysExecute']]):
         raise ValueError('Incomplete player and execution paths')
     return dict(image=image + '.elf', level=4, entry=hex(pool[sdk].start), complete_handlers=slots, actions=108, roots=list(PARK_ROOTS),
+                sdk_functions=len(sdk_inputs), supplemental_data=len(independent),
+                mixed_words=sum(u.size // 4 for u in pieces.values()),
                 tracked=len(tracked), path_functions=len(tracked & paths),
                 supplemental=sorted(f'{pool[k].bank}.{pool[k].name}' for k in extra),
                 level_handlers=handlers, animation_lists=sorted(animation_lists),
                 initializer_count=21, briefing_count=21, startup=pool[init].size,
                 class_table=f'.u{table_key}', null_slots=[38, 43, 50, 68],
                 banks={b: [f'.{kind}{k}' for k in linked if pool[k].bank == b
-                           for kind in ('ut' if pool[k].table else 'u')] for b in (*switched, 'MOVIE', 'MENU')},
+                           for kind in ('ut' if pool[k].table else 'u')] for b in (*switched, 'MOVIE', 'MENU', 'TCACHE')},
                 calls={pool[k].name: priorities.get(k, direct.get(k)) for k in sorted(callers)})
 
 
@@ -8609,6 +8704,7 @@ def assemble_movie_sdk(config, scopes, units, targets, folder):
             entry = dict(name=name, address=base + off, size=end - off, library=archive, module=module)
             group.append(Unit('MOVIE', entry, None, True, refs, peers=peers.copy()))
             targets['MOVIE', name] = raw[base-load+off:base-load+end]
+            entry['target_sha256'] = matching.sha(targets['MOVIE', name])
         for i, unit in enumerate(group, first):
             result = translate(obj, text, group + [units[k] for k in tail], unit, private)
             if result is None:

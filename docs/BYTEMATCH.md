@@ -1475,6 +1475,13 @@ without implying execution on any gameplay path. Each body must have
 its own complete section, bank, address, size and matching bytes.
 All ordinary counts stay separate from this switched image.
 
+The switched link also verifies 551 MAIN and 69 MOVIE SDK functions.
+The remaining data includes 123 independent objects. For mixed read-only
+objects, compiler switch tables retain their relocations. The linker
+extracts 78 explicit C words in the intervening spans from the assembled
+data objects, rejecting any partial or relocated word. This does not
+claim assembler alignment bytes or include the HOG payloads.
+
 The image starts at the original PS-X EXE entry `0x800E3DA4`. The
 private PsyQ 4.3 `LIBSN.LIB` member `SNMAIN` contributes its entire
 384-byte text section with all 36 original relocation expressions
@@ -1504,12 +1511,12 @@ briefing and the level 13 CATACOMB initializer share address
 `0x801475C4`. A local copy of the briefing input renames that import
 and verifies the original offsets, relocation types and addends.
 The linker resolves every entry to its own bank's record or complete
-initializer. In CAVE the three-byte sector string `C3` ends before
-the separate compiler switch table. The HOG directories use the
+initializer. In CAVE the original four-byte C word containing
+the sector string `C3` ends before the separate compiler switch table. The HOG directories use the
 same authenticated executable spans as `INIT-hogs.elf`.
 
-The same image checks a second, independent overlay area. MENU (ID 6)
-and MOVIE (ID 7) both begin at `0x8013d630`. The linker gives each its
+The same image checks a second, independent overlay area. TCACHE (ID 5),
+MENU (ID 6) and MOVIE (ID 7) all begin at `0x8013d630`. The linker gives each its
 own load image and rejects direct references between them. The state-7
 entry in the ten-way `MainLoop` switch selects the call at `+0x1B0` to
 `MenuExecute`. This image links the complete 1,416-byte loop with its

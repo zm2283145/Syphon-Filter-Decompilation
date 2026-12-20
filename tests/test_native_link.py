@@ -4012,6 +4012,7 @@ def test_park_and_title_headers_are_exclusive_and_cross_relocations_are_rejected
     add(22, 'levspecOverlayId', 'LEVSPEC', 0x80146630, 8)
     add(23, 'catacombOverlayId', 'CATACOMB', 0x80146630, 10)
     add(24, 'subway2OverlayId', 'SUBWAY2', 0x80146630, 14)
+    add(25, 'tcacheOverlayId', 'TCACHE', 0x8013d630, 5)
 
     def link():
         return joint.link(tmp_path, 'PARK2-state', units, imports, targets, 0x80115c68, trace={},
@@ -4022,6 +4023,10 @@ def test_park_and_title_headers_are_exclusive_and_cross_relocations_are_rejected
     with pytest.raises(ValueError, match='cache identifier'):
         link()
     add(2, 'movieOverlayId', 'MOVIE', 0x8013d630, 7)
+    targets['TCACHE', 'tcacheOverlayId'] = struct.pack('<I', 6)
+    with pytest.raises(ValueError, match='cache identifier'):
+        link()
+    targets['TCACHE', 'tcacheOverlayId'] = struct.pack('<I', 5)
     assert set(link()[0]) == set(units)
     add(21, 'menuWord', 'MENU', 0x80141a20, 0x80141a20, 'movieWord')
     with pytest.raises(subprocess.CalledProcessError):
@@ -4975,3 +4980,34 @@ def test_switched_image_needs_a_unique_complete_body_in_each_tracked_bank():
     raw['SUBWAY', 'entry'] = raw['PARK', 'entry']
     with pytest.raises(ValueError, match='Wrong tracked'):
         joint.tracked_inputs(rows, pool, raw)
+
+
+def test_mixed_data_needs_source_words_between_real_switches_without_relocations(monkeypatch):
+    source = unit('mixed', 0x80010000, False)
+    source.row['size'] = 16
+    raw = bytearray(16)
+    refs = {4: [('first', 2, 0, 0)], 12: [('second', 2, 0, 0)]}
+    monkeypatch.setattr(joint, 'word_relocations', lambda _: (raw, refs))
+    start = source.start
+    tables = [(start + 4, start + 8), (start + 12, start + 16)]
+    assert list(joint.mixed_data_words(source, tables, tables)) == [(start, (0,)), (start + 8, (0,))]
+    with pytest.raises(ValueError, match='outside compiler tables'):
+        list(joint.mixed_data_words(source, tables, []))
+    raw[8] = 33
+    with pytest.raises(ValueError, match='train switch prefix'):
+        list(joint.mixed_data_words(source, tables, tables))
+    raw[8] = 0
+    refs[8] = [('alias', 2, 0, 0)]
+    with pytest.raises(ValueError, match='Unproven mixed data'):
+        list(joint.mixed_data_words(source, tables, tables))
+
+
+def test_switched_sdk_requires_full_fingerprint_for_each_archive_definition():
+    sdk = unit('test_entry', 0x800e0000)
+    sdk.row.update(library='LIBSN.LIB', target_sha256=matching.sha(bytes(8)))
+    targets = {('MAIN', sdk.name): bytes(8)}
+    assert joint.tracked_inputs([sdk], {4: sdk}, targets, sdk=True) == {4}
+    assert not joint.tracked_inputs([sdk], {4: sdk}, targets)
+    targets['MAIN', sdk.name] = bytes(7) + b'x'
+    with pytest.raises(ValueError, match='Wrong tracked provider'):
+        joint.tracked_inputs([sdk], {4: sdk}, targets, sdk=True)
