@@ -3954,10 +3954,10 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
     if bounds:
         (first, last), = bounds
         lines.append(f'SfAbs_00009038 = ADDR(.u{last}) + SIZEOF(.u{last}) - ADDR(.u{first});')
-    if bank in ('STATE-call', 'MOVIE-state') and (packet_end is None or cache_bounds is None):
+    if bank in ('STATE-call', 'MOVIE-state', 'TITLE-game') and (packet_end is None or cache_bounds is None):
         raise ValueError('Missing state boundaries')
     if packet_end is not None:
-        if (bank not in ('INIT-call', 'STATE-call', 'MOVIE-state') or not bounds or packet_end != last
+        if (bank not in ('INIT-call', 'STATE-call', 'MOVIE-state', 'TITLE-game') or not bounds or packet_end != last
                 or units[first].start != 0x8014c0a8 or units[last].start + units[last].size != 0x801550e0):
             raise ValueError('Invalid INIT packet boundary')
     if cache_bounds is not None:
@@ -4353,13 +4353,13 @@ def stream_calls(folder, units, keys, imports, targets, gp, cache):
 
 
 CACHE_HEADERS = {'SUBWAY-init': ('SUBWAY', 'subwayOverlayId'), 'STATE-call': ('TITLE', 'titleOverlayId'),
-                 'MOVIE-state': ('TITLE', 'titleOverlayId')}
+                 'MOVIE-state': ('TITLE', 'titleOverlayId'), 'TITLE-game': ('TITLE', 'titleOverlayId')}
 
 
 def cache_header(image):
     # MOVIE occupies the texture cache slot until the loader replaces it.
     # Both start at the bottom of the same capacity-limited window.
-    return ('MOVIE', 'movieOverlayId') if image == 'MOVIE-state' else ('TCACHE', 'tcacheOverlayId')
+    return ('MOVIE', 'movieOverlayId') if image in ('MOVIE-state', 'TITLE-game') else ('TCACHE', 'tcacheOverlayId')
 
 
 def buffered_loader_imports(image, loader, imports, cache, level, boundary, targets):
@@ -5134,7 +5134,14 @@ CARD_CALLS = {
 }
 
 
-def card_caller(unit, refs, providers):
+TITLE_GAME_CARD_CALLS = {
+    'TitleMainMenuSelect': ((0xf8, 'MemCardSync', 0x3021), (0x134, 'MemCardSync', 0x3021),
+                            (0x168, 'MemCardGetDirentry', 0xafa20014), (0x22c, 'MemCardSync', 0x3021)),
+    'TitleExecute': ((0x2a0, 'MemCardSync', 0x27a60014),),
+}
+
+
+def card_caller(unit, refs, providers, calls_by_name=CARD_CALLS):
     """Bind only reviewed, direct calls to the original MOVIE card routines."""
     bindings = unit.bindings.copy()
     externals = {r['name']: integer(r['address']) for r in unit.row.get('external_functions', ())
@@ -5143,7 +5150,7 @@ def card_caller(unit, refs, providers):
     rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
     sites = [(off, info & 255, elf['symbols'][info >> 8]['name']) for off, info in struct.iter_unpack('<II', rel)
              if elf['symbols'][info >> 8]['name'] in externals]
-    calls = CARD_CALLS[unit.name]
+    calls = calls_by_name[unit.name]
     if unit.bank != 'TITLE' or [off for off, _, _ in sites] != [off for off, _, _ in calls]:
         raise ValueError('Unexpected card calls: ' + unit.name)
     for (off, kind, sym), (_, name, delay) in zip(sites, calls):
@@ -5156,14 +5163,14 @@ def card_caller(unit, refs, providers):
     return replace(unit, bindings=bindings)
 
 
-def title_card_inputs(interface, candidates, imports):
+def title_card_inputs(interface, candidates, imports, calls=CARD_CALLS):
     """Link the card operations while MOVIE, TITLE and INIT occupy distinct bank ranges."""
     pool = {**interface, **candidates['TITLE'], **candidates['MOVIE']}
     providers = {u.name: u for u in candidates['MOVIE'].values() if u.code}
     title = {u.name: k for k, u in candidates['TITLE'].items()}
-    for name in CARD_CALLS:
+    for name in calls:
         k = title[name]
-        pool[k] = card_caller(pool[k], imports[k], providers)
+        pool[k] = card_caller(pool[k], imports[k], providers, calls)
     return pool, title
 
 
@@ -5382,6 +5389,98 @@ def level_dispatch(folder, resident, candidates, table, imports, targets, gp, fi
                 queue_switch(unit, elf, code, rel, [])
         report[bank]['uncredited_dispatch'] = dict(image=image + '.elf', slots=slots,
                                                    priorities={pool[k].name: direct[k] for k in sorted(callers)})
+    return cursor
+
+
+TITLE_CALLBACKS = {
+    'D_TITLE_80146C24': ('TitleMainMenuSelect', 'TitleMessageDone', 'TitleSelectCardAction',
+                         'TitleAdvanceAttractMovie', 'TitleSelectSaveSlot', None, 'TitlePopMode'),
+    'D_TITLE_80146C40': ('TitleMoveSaveSlot', 'TitleMoveMenuHighlight', 'TitleMoveMenuHighlight',
+                         None, 'TitleSlotMenuSelect', None, None),
+    'D_TITLE_80146C5C': ('TitlePlayIntro', 'TitleHighlightMenu', 'TitleHighlightMenu',
+                         'TitleStartAttractMovie', 'TitleBuildSlotTimes', None, 'TitleLoadWindow'),
+    'D_TITLE_80146C78': ('TitleUpdateCardMenuSprites', None, None, None, None, None, 'TitlePopModeUnlessBusy'),
+}
+
+
+def check_title_callbacks(table, handlers):
+    """Preserve null entries and repeated callback words in each seven-mode array."""
+    slots = TITLE_CALLBACKS[table.name]
+    data, refs = word_relocations(table)
+    if (table.bank != 'TITLE' or table.code or table.storage or table.start != int(table.name[-8:], 16)
+            or table.size != 28 or data != bytes(28)
+            or set(refs) != {4 * i for i, name in enumerate(slots) if name}):
+        raise ValueError('Unexpected title table: ' + table.name)
+    for index, name in enumerate(slots):
+        if not name:
+            continue
+        entry = handlers[name]
+        if len(refs[4 * index]) != 1:
+            raise ValueError('Missing or repeated title callback relocation')
+        symbol = refs[4 * index][0][0]
+        if (entry.bank != 'TITLE' or not entry.code or entry.name != name
+                or refs[4 * index] != [(symbol, 2, 0, 0)] or table.bindings.get(symbol) != entry.start):
+            raise ValueError('Unexpected title callback: ' + name)
+
+
+def check_new_game(targets):
+    """Check the state-four menu, controller selection and level-zero transition."""
+    if struct.unpack_from('<I', targets['MAIN', 'MainLoop', 'table'], 0x28) != (0x80014754,):
+        raise ValueError('Unexpected title state entry')
+    check_storage_words(targets, 'TITLE', 'TitleReadPad', 0xd4, 0x3c028015, 0x8c42a8b0, 0,
+                        0x00021080, 0x3c018014, 0x00220821, 0x8c266c24, 0, 0x10c00016)
+    check_storage_words(targets, 'TITLE', 'TitleReadPad', 0x11c, 0x3084001f, 0x24030001, 0x00021080, 0x00451021,
+                        0x8c420000, 0x00831804, 0x00431024, 0x10400005, 0, 0x00c0f809, 0)
+    check_storage_words(targets, 'TITLE', 'TitleMainMenuSelect', 0x54, 0x3c038015, 0x8c63a8f0,
+                        0x24020001, 0x1062006a, 0x28620002, 0x10400005, 0, 0x10600007, 0)
+    check_storage_words(targets, 'TITLE', 'TitleEnterMode8', 0x4, 0x10800006, 0xafbf0010, 0x0c051e9c,
+                        0, 0x24020008, 0x3c018015, 0xac22a8b0)
+    check_storage_words(targets, 'TITLE', 'TitleExecute', 0x80, 0x0c005825, 0, 0x3c038015, 0x8c63a8b0,
+                        0x24020009, 0x1062000e, 0x2862000a, 0x10400005, 0x24020008, 0x10620029, 0)
+    check_storage_words(targets, 'MAIN', 'SysChangeLevel', 8, 0x00808021, 0x2e020015, 0x14400002,
+                        0xafbf0014, 0x00008021, 0x3c018011, 0xa02063b1, 0x0c005861, 0x24040004,
+                        0x3c018013, 0xa4300c88)
+
+
+def title_game_calls(folder, loop, interface, candidates, imports, targets, gp, first, direct, key):
+    """Verify the full title code range with the original New Game selection."""
+    calls = CARD_CALLS | TITLE_GAME_CARD_CALLS
+    cards, title = title_card_inputs(interface, candidates, imports, calls)
+    pool, keys, local, bounds, last = state_inputs('TITLE-game', cards, candidates, imports, targets)
+    for k, u in candidates['MAIN'].items():
+        if u.name in MOVIE_STATE_PATHS or u.name == 'SaveMemoryCardLoaded':
+            pool[k] = u
+            keys[u.name] = k
+    handlers = {n: pool[k] for n, k in title.items() if pool[k].code}
+    for name in TITLE_CALLBACKS:
+        check_title_callbacks(pool[title[name]], handlers)
+    check_new_game(targets)
+    for caller, site, symbol, delay, callee in (
+            ('TitleExecute', 0x244, 'sf_texec_TitleReadPad', 0, 'TitleReadPad'),
+            ('TitleMainMenuSelect', 0x1fc, 'TitleEnterMode8', 0x24040001, 'TitleEnterMode8'),
+            ('TitleExecute', 0x14c, 'sf_texec_SysChangeLevel', 0x00002021, 'SysChangeLevel')):
+        overlay_call_bytes(pool[title[caller]], site, symbol, delay, pool[keys[callee]])
+    entry = pool[title['TitleExecute']]
+    symbol = 'SfOvlEntry_80149CF4'
+    code = overlay_call_bytes(loop, 0x1a0, symbol, 0, entry)
+    expected = targets.copy()
+    call_probe(folder, key, '__sf_main_title', loop, 0x1a0, symbol, code, entry, pool, local, expected)
+    # TitleShutdown is a separate entry, outside the TitleExecute closure.
+    roots = [key, title['TitleShutdown'], keys['ClearHeapBelow']]
+    linked, edges = queued_graph(folder, 'TITLE-game', pool, local, expected, gp, first, direct, roots,
+                                 cache_bounds=bounds, packet_end=last)
+    functions = sorted((pool[k] for k in linked if pool[k].bank == 'TITLE' and pool[k].code),
+                       key=lambda u: u.start)
+    end = 0x80146de8
+    for u in functions:
+        if u.start != end:
+            raise ValueError('Gap or overlap in title code: ' + u.name)
+        end += u.size
+    if (len(functions) != 46 or end != 0x8014a47c or edges[key] != {title['TitleExecute']}
+            or not {title[n] for n in TITLE_CALLBACKS} <= set(linked)):
+        raise ValueError('Incomplete title code')
+    return dict(image='TITLE-game.elf', functions=[u.name for u in functions], tables=list(TITLE_CALLBACKS),
+                entry=hex(pool[key].start), code=end - 0x80146de8, mode=8, level=0)
 
 
 def queue_links(folder, units, imports, targets, gp, report):
@@ -5410,7 +5509,7 @@ def queue_links(folder, units, imports, targets, gp, report):
     resident = {k: base[k] for k in main}
     report['MAIN']['uncredited_level_posts'] = level_posts(folder, post, first + 2, resident, units, imports, targets, gp)
     table, = (u for u in units if u.bank == 'MAIN' and u.name == 'D_801028A4')
-    level_dispatch(folder, resident, candidates, table, local, expected, gp, first, direct, report)
+    title_key = level_dispatch(folder, resident, candidates, table, local, expected, gp, first, direct, report)
     interface = resident.copy()
     multi, = (k for k in imports if units[k].bank == 'MAIN' and units[k].name == 'ObjectRefMultiSYSPOSTMSG0')
     helper = units[multi]
@@ -5499,6 +5598,8 @@ def queue_links(folder, units, imports, targets, gp, report):
     report['MAIN']['uncredited_state'] = state_calls(folder, interface, candidates, local, expected, gp, first, direct)
     report['TITLE']['uncredited_card'] = title_card_calls(folder, interface, candidates, local, expected, gp, first, direct)
     loop, = (u for u in units if u.bank == 'MAIN' and u.name == 'MainLoop')
+    report['TITLE']['uncredited_game'] = title_game_calls(
+        folder, loop, interface, candidates, local, expected, gp, first, direct, title_key)
     report['MAIN']['uncredited_movie'] = movie_state_calls(
         folder, loop, interface, candidates, local, expected, gp, first, direct)
 

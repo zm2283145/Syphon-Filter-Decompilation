@@ -1916,6 +1916,74 @@ def test_title_direct_card_calls_do_not_create_general_cross_bank_bindings(tmp_p
     assert caller.bindings['stop'] is None
 
 
+def test_title_callbacks_keep_repeated_slots_and_null_slots(monkeypatch):
+    table = unit('D_TITLE_80146C40', 0x80146c40, False)
+    table.bank = 'TITLE'
+    table.row['size'] = 28
+    entries = {}
+    refs = {}
+    for name, addr in [('TitleMoveSaveSlot', 0x80148cd4), ('TitleMoveMenuHighlight', 0x80148d88),
+                       ('TitleSlotMenuSelect', 0x80148e70)]:
+        entries[name] = unit(name, addr)
+        entries[name].bank = 'TITLE'
+        table.bindings[name] = addr
+    for index, name in enumerate(['TitleMoveSaveSlot', 'TitleMoveMenuHighlight', 'TitleMoveMenuHighlight',
+                                  None, 'TitleSlotMenuSelect', None, None]):
+        if name:
+            refs[4 * index] = [(name, 2, 0, 0)]
+    data = bytearray(28)
+    monkeypatch.setattr(joint, 'word_relocations', lambda _: (data, refs))
+    joint.check_title_callbacks(table, entries)
+    refs[12] = refs[0]
+    with pytest.raises(ValueError):
+        joint.check_title_callbacks(table, entries)
+    del refs[12]
+    for bad in (refs[0], refs[8] * 2, [('TitleMoveMenuHighlight', 4, 0, 0)]):
+        refs[8] = bad
+        with pytest.raises(ValueError):
+            joint.check_title_callbacks(table, entries)
+    refs[8] = refs[4]
+    data[24] = 1
+    with pytest.raises(ValueError):
+        joint.check_title_callbacks(table, entries)
+    data[24] = 0
+    entries['TitleMoveMenuHighlight'].bank = 'MAIN'
+    with pytest.raises(ValueError):
+        joint.check_title_callbacks(table, entries)
+
+
+def test_new_game_requires_state_four_menu_selection_mode_eight_and_level_store():
+    table = bytearray(64)
+    struct.pack_into('<I', table, 0x28, 0x80014754)
+    targets = {('MAIN', 'MainLoop', 'table'): table}
+    def emit(bank, name, off, *words):
+        code = targets.setdefault((bank, name), bytearray(0x180))
+        struct.pack_into(f'<{len(words)}I', code, off, *words)
+
+    emit('TITLE', 'TitleReadPad', 0xd4, 0x3c028015, 0x8c42a8b0, 0,
+         0x00021080, 0x3c018014, 0x00220821, 0x8c266c24, 0, 0x10c00016)
+    emit('TITLE', 'TitleReadPad', 0x11c, 0x3084001f, 0x24030001, 0x00021080, 0x00451021,
+         0x8c420000, 0x00831804, 0x00431024, 0x10400005, 0, 0x00c0f809, 0)
+    emit('TITLE', 'TitleMainMenuSelect', 0x54, 0x3c038015, 0x8c63a8f0,
+         0x24020001, 0x1062006a, 0x28620002, 0x10400005, 0, 0x10600007, 0)
+    emit('TITLE', 'TitleEnterMode8', 4, 0x10800006, 0xafbf0010, 0x0c051e9c,
+         0, 0x24020008, 0x3c018015, 0xac22a8b0)
+    emit('TITLE', 'TitleExecute', 0x80, 0x0c005825, 0, 0x3c038015, 0x8c63a8b0,
+         0x24020009, 0x1062000e, 0x2862000a, 0x10400005, 0x24020008, 0x10620029, 0)
+    emit('MAIN', 'SysChangeLevel', 8, 0x00808021, 0x2e020015, 0x14400002,
+         0xafbf0014, 0x00008021, 0x3c018011, 0xa02063b1, 0x0c005861, 0x24040004,
+         0x3c018013, 0xa4300c88)
+    joint.check_new_game(targets)
+    for key, code in targets.items():
+        for offset in range(0, len(code), 4):
+            if code[offset:offset + 4] == bytes(4):
+                continue
+            code[offset] ^= 1
+            with pytest.raises(ValueError):
+                joint.check_new_game(targets)
+            code[offset] ^= 1
+
+
 def test_title_mode_stack_requires_matching_push_and_pop_layout():
     setup, push, pop = bytearray(0x68), bytearray(0xa4), bytearray(0x68)
     struct.pack_into('<2I', setup, 0x60, 0x3c018015, 0xac20a8ec)

@@ -926,8 +926,8 @@ are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
 The US joint link with `--prioritize` matched all 19 module ELFs and
-44 separate probes against the US 1.0 inputs. An independent
-comparison of the initialized sections in all 63 images also matched
+45 separate probes against the US 1.0 inputs. An independent
+comparison of the initialized sections in all 64 images also matched
 US 1.1. The table counts each provider once and excludes the probes.
 
 Compared with `495c73d3`, the link gained 52 MAIN code inputs and
@@ -1432,6 +1432,23 @@ with one internal alignment word. `SaveGetMemoryCardBlock` supplies
 The image includes INIT for the interface callbacks and excludes the
 overlapping texture cache. `TITLE.uncredited_card` records these calls
 separately from ordinary code and data counts.
+
+`TITLE-game.elf` checks all 46 TITLE routines in the contiguous
+13,972-byte code range beginning at `0x80146DE8`. The state-four
+call at `0x80014754` in `MainLoop` enters `TitleExecute`.
+`TitleShutdown` is checked as a separate entry. The image uses
+MOVIE's memory-card library for five additional calls in
+`TitleMainMenuSelect` and `TitleExecute` and retains all four
+seven-entry callback tables, including repeated and null entries.
+
+For New Game, `TitleReadPad` gets the selection callback from
+`0x80146C24`. The first slot points to `TitleMainMenuSelect`.
+After the card checks, the direct path calls `TitleEnterMode8(1)`.
+It stores mode 8 at `0x8014A8B0`, which `TitleExecute` reads
+before calling `SysChangeLevel(0)`. The linker verifies the branch
+and the delay-slot argument. `TITLE.uncredited_game` records a
+static check of this path. Only the eight-byte call site from
+`MainLoop` is present, and the check adds no ordinary byte credit.
 
 TITLE clears the menu depth in `TitleSetupCardScreen`. The ten-entry
 limit in `TitleModePush` and the paired halfword stores and loads in
