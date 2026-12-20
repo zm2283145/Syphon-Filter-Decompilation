@@ -4117,14 +4117,14 @@ QUEUED_CLASSES = (
 
 
 def dispatch_inputs(folder, table, first, selected, imports, targets, *, classes=DISPATCH_CLASSES,
-                    image='INIT-call.elf'):
+                    image='INIT-call.elf', bank='MAIN'):
     """Relink the original R_MIPS_32 words for classes with closed handlers."""
     data, refs = word_relocations(table)
     if table.start != 0x801028a4 or table.size != len(data) or len(data) != 128 * 4:
         raise ValueError('Unexpected object dispatch table')
     rows = []
     for alias, name, slots in classes:
-        provider, = (k for k, u in selected.items() if u.bank == 'MAIN' and u.code and u.name == name)
+        provider, = (k for k, u in selected.items() if u.bank == bank and u.code and u.name == name)
         if table.bindings.get(alias) != selected[provider].start:
             raise ValueError('Unexpected dispatch provider: ' + name)
         for number in slots:
@@ -4608,6 +4608,9 @@ QUEUE_SITES = {
 
 
 QUEUE_GROUPS = {
+    ('WHOUSE', 'WhousePlatformObjDispatch'): ((0x40c, QUEUE_SELF), (0x464, QUEUE_SELF)),
+    ('MUSEUM2', 'TGTMUSEUM2ObjDispatch'): ((0xfc, QUEUE_SELF),),
+    ('BASEEXT', 'SPOTLIGHTObjDispatch'): ((0x224, QUEUE_SELF), (0x2ac, QUEUE_SELF)),
     ('CATACOMB', 'CatacombPostDoorMessages'): (
         (0x4c, queued_post(4)), (0x110, queued_post(4)), (0x13c, queued_post(3))),
     ('CAVE', 'CaveStartFallingChain'): (
@@ -4632,18 +4635,42 @@ QUEUE_SWITCHES = {
 }
 
 
+# Bounds check, row load, default case and local case offsets in the active bank.
+LEVEL_SWITCHES = {
+    ('WHOUSE', 'WhousePlatformObjDispatch'): (0x3c, 25, 0x8c500034, 0x61c,
+                                             {0: 0x554, 3: 0x544, 4: 0x4f4, 8: 0x64, 24: 0x41c}),
+    ('MUSEUM2', 'TGTMUSEUM2ObjDispatch'): (0x38, 41, 0x8c500034, 0x218,
+                                          {0: 0x190, 3: 0x10c, 4: 0xb4, 8: 0x60, 11: 0x150, 40: 0x128}),
+    ('BASEEXT', 'SPOTLIGHTObjDispatch'): (0x40, 41, 0x8c520034, 0x618,
+                                         {0: 0x4cc, 3: 0x2d0, 4: 0x234, 8: 0x68, 11: 0x33c, 18: 0x3c8, 40: 0x33c}),
+    ('BASEEXT', 'ALERTLIGHTObjDispatch'): (0x3c, 41, 0x8c510034, 0x2bc,
+                                          {0: 0x1c0, 3: 0xb0, 4: 0x64, 11: 0xf0, 18: 0x12c, 40: 0xf0}),
+    ('MUSEUM', 'TGTMUSEUMObjDispatch'): (0x3c, 41, 0x8c500034, 0x26c,
+                                         {0: 0x19c, 3: 0x98, 4: 0x64, 39: 0x138, 40: 0xb0}),
+}
+
+
 def queue_switch(caller, elf, code, rel, guarded):
     """Check every computed destination before accepting a queued call."""
-    start, adjust, branch, default, cases = QUEUE_SWITCHES[caller.bank, caller.name]
-    count = 7 if default is None else 41
+    key = caller.bank, caller.name
+    if key in LEVEL_SWITCHES:
+        start, count, load, default, cases = LEVEL_SWITCHES[key]
+        branch = 0x10600000 | ((default - start - 12) // 4)
+        prefix = (0x2c830000 | count, load, branch, 0x00041080)
+        if struct.unpack_from('<II', code, start - 8) != (0x2484fffe, 0x00431021):
+            raise ValueError('Unexpected level switch index: ' + caller.name)
+        guarded.append((start - 8, start + 40))
+    else:
+        start, adjust, branch, default, cases = QUEUE_SWITCHES[key]
+        count = 7 if default is None else 41
+        prefix = (adjust, 0x2c620000 | count, branch, 0x00031080)
     slots = [cases.get(i, default) for i in range(count)]
     sections = elf['sections']
     table, = (i for i, s in enumerate(sections) if s['name'] == '.rodata')
     text, = (i for i, s in enumerate(sections) if s['name'] == '.text')
     loads = [(off, info & 255) for off, info in struct.iter_unpack('<II', rel)
              if elf['symbols'][info >> 8]['section'] == table and not elf['symbols'][info >> 8]['value']]
-    dispatch = (adjust, 0x2c620000 | count, branch, 0x00031080, 0x3c010000, 0x00220821,
-                0x8c220000, 0, 0x00400008, 0)
+    dispatch = (*prefix, 0x3c010000, 0x00220821, 0x8c220000, 0, 0x00400008, 0)
     # The original compiler retains an unowned alignment word after the slots.
     raw = sections[table]['data']
     rows, = (s['data'] for s in sections if s['name'] == '.rel.rodata')
@@ -4691,7 +4718,7 @@ def queue_site(caller, post, refs):
             raise ValueError('Unexpected queued post: ' + caller.name)
         priorities.append(priority)
         guarded.append((begin, site + 8))
-    switch = key in QUEUE_SWITCHES
+    switch = key in QUEUE_SWITCHES or key in LEVEL_SWITCHES
     if bool(caller.table) != switch:
         raise ValueError('Unexpected message caller switch: ' + caller.name)
     computed = queue_switch(caller, elf, code, rel, guarded) if switch else None
@@ -5298,6 +5325,65 @@ def multi_post_edge(caller, site, callee, delay, refs):
     overlay_call_bytes(caller, site, symbol, delay, callee)
 
 
+# Each address is reused by other overlays. Only this bank and its named
+# entry point can satisfy the original class relocation.
+LEVEL_CLASSES = {
+    'BASEEXT': (('D_80149A64', 'SPOTLIGHTObjDispatch', (22,)),
+                ('D_80149790', 'ALERTLIGHTObjDispatch', (110,))),
+    'WHOUSE': (('D_80147E68', 'WhousePlatformObjDispatch', (23,)),),
+    'MUSEUM': (('D_8014797C', 'TGTMUSEUMObjDispatch', (67,)),),
+    'MUSEUM2': (('D_801478C8', 'TGTMUSEUM2ObjDispatch', (114,)),),
+}
+
+
+def level_dispatch(folder, resident, candidates, table, imports, targets, gp, first, direct, report):
+    """Check each level's class words against the complete active handler and INIT."""
+    cursor = first + 5 + len(LEVEL_POSTS) + sum(len(ids) for _, _, ids in QUEUED_CLASSES)
+    for bank, classes in LEVEL_CLASSES.items():
+        image = bank + '-dispatch'
+        pool = {**resident, **candidates[bank], **candidates['INIT']}
+        local, expected = imports.copy(), targets.copy()
+        slots = dispatch_inputs(folder, table, cursor, pool, local, expected, classes=classes,
+                                image=image + '.elf', bank=bank)
+        roots = range(cursor, cursor + len(slots))
+        cursor += len(slots)
+        trace = {}
+        closed, _, _ = select_providers(pool, local, trace)
+        needed, todo = set(), list(roots)
+        while todo:
+            key = todo.pop()
+            if key not in needed:
+                needed.add(key)
+                todo.extend(trace['edges'][key])
+        if not needed <= set(closed):
+            raise ValueError('Open level dispatch dependency: ' + bank)
+        selected = {k: pool[k] for k in sorted(needed)}
+        final = {}
+        linked, missing = link(folder, image, selected, local, expected, gp, trace=final)
+        edges = final['edges']
+        callers = {k for k in linked if first in edges[k]}
+        if (missing or set(linked) != needed or not callers <= direct.keys()
+                or any(first + 1 in edges[k] for k in linked if k != first)):
+            raise ValueError('Invalid level dispatch image: ' + bank)
+        for root, slot in zip(roots, slots):
+            handler, = edges[root]
+            unit = selected[handler]
+            if (unit.bank != bank or not unit.code or unit.name != slot['handler']
+                    or not any(selected[k].bank == 'INIT' and selected[k].name == 'LevelCreateGOBJ'
+                               for k in edges[handler])):
+                raise ValueError('Invalid level class binding: ' + unit.name)
+            if (bank, unit.name) in QUEUE_GROUPS:
+                if handler not in callers:
+                    raise ValueError('Missing queued level call: ' + unit.name)
+            else:
+                elf = read_elf(unit.path)
+                code, = (s['data'] for s in elf['sections'] if s['name'] == '.text')
+                rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text')
+                queue_switch(unit, elf, code, rel, [])
+        report[bank]['uncredited_dispatch'] = dict(image=image + '.elf', slots=slots,
+                                                   priorities={pool[k].name: direct[k] for k in sorted(callers)})
+
+
 def queue_links(folder, units, imports, targets, gp, report):
     """Keep call-path evidence separate from all ordinary provider and byte counts."""
     post, = (u for u in units if u.bank == 'MAIN' and u.name == 'sub_80015364')
@@ -5323,6 +5409,8 @@ def queue_links(folder, units, imports, targets, gp, report):
     main, _, _ = select_providers(base, local)
     resident = {k: base[k] for k in main}
     report['MAIN']['uncredited_level_posts'] = level_posts(folder, post, first + 2, resident, units, imports, targets, gp)
+    table, = (u for u in units if u.bank == 'MAIN' and u.name == 'D_801028A4')
+    level_dispatch(folder, resident, candidates, table, local, expected, gp, first, direct, report)
     interface = resident.copy()
     multi, = (k for k in imports if units[k].bank == 'MAIN' and units[k].name == 'ObjectRefMultiSYSPOSTMSG0')
     helper = units[multi]
@@ -5382,7 +5470,6 @@ def queue_links(folder, units, imports, targets, gp, report):
         selected = {k: pool[k] for k in sorted(needed)}
         image = bank + '-queue'
         if bank == 'INIT':
-            table, = (u for u in units if u.bank == 'MAIN' and u.name == 'D_801028A4')
             slots = dispatch_inputs(folder, table, first + 5 + len(LEVEL_POSTS), selected, local, expected,
                                     classes=QUEUED_CLASSES, image=image + '.elf')
             needed.update(selected)

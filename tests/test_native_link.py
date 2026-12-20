@@ -2289,6 +2289,10 @@ def test_init_streaming_needs_both_page_loops_and_complete_filename():
 @pytest.mark.parametrize('definitions, numbers, image', [
     (joint.DISPATCH_CLASSES, [17, 25, 41, 54, 63, 78, 83, 117], 'INIT-call'),
     (joint.QUEUED_CLASSES, [16, 37, 39, 47, 48, 57, 90, 91], 'INIT-queue'),
+    (joint.LEVEL_CLASSES['BASEEXT'], [22, 110], 'BASEEXT-dispatch'),
+    (joint.LEVEL_CLASSES['WHOUSE'], [23], 'WHOUSE-dispatch'),
+    (joint.LEVEL_CLASSES['MUSEUM'], [67], 'MUSEUM-dispatch'),
+    (joint.LEVEL_CLASSES['MUSEUM2'], [114], 'MUSEUM2-dispatch'),
 ])
 def test_dispatch_slots_need_complete_handlers_and_original_relocations(tmp_path, definitions, numbers, image):
     table = unit('D_801028A4', 0x801028a4, False)
@@ -2297,13 +2301,15 @@ def test_dispatch_slots_need_complete_handlers_and_original_relocations(tmp_path
     words = ['0'] * 128
     expected = bytearray(table.size)
     selected, imports, targets = {}, {}, {('MAIN', table.name): expected}
+    bank = image.split('-')[0] if image.endswith('-dispatch') else 'MAIN'
     for k, (alias, name, classes) in enumerate(definitions):
-        handler = unit(name, 0x80010000 + k * 8)
+        handler = unit(name, 0x80010000 + k * 8 if bank == 'MAIN' else int(alias[2:], 16))
+        handler.bank = bank
         selected[k] = handler
         code = struct.pack('<II', 0x03e00008, 0)
         native_sdk.assemble_text(tmp_path, k, handler, code, [])
         imports[k] = set()
-        targets['MAIN', name] = code
+        targets[bank, name] = code
         table.bindings[alias] = handler.start
         for number in classes:
             words[number] = alias
@@ -2316,12 +2322,16 @@ def test_dispatch_slots_need_complete_handlers_and_original_relocations(tmp_path
     assemble()
     def inputs():
         return joint.dispatch_inputs(tmp_path, table, len(definitions), selected, imports, targets,
-                                     classes=definitions, image=image + '.elf')
+                                     classes=definitions, image=image + '.elf', bank=bank)
 
     slots = inputs()
     assert sorted(row['class_id'] for row in slots) == numbers
     assert all(row['image'] == image + '.elf' for row in slots)
     assert joint.link(tmp_path, image, selected, imports, targets, '0x80115c68')[1] == {}
+    selected[0].bank = 'PARK'
+    with pytest.raises(ValueError):
+        inputs()
+    selected[0].bank = bank
     words[definitions[-1][2][-1]] += '+4'
     assemble()
     with pytest.raises(ValueError, match='dispatch relocation'):
@@ -3043,6 +3053,49 @@ def test_queued_dispatch_requires_local_switch_and_fixed_priority(tmp_path, name
         slots[1] = replacement
         with pytest.raises(ValueError, match='message caller switch'):
             check()
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+@pytest.mark.parametrize('bank, name, address, size, count, start, load, branch, default, cases, sites', [
+    ('WHOUSE', 'WhousePlatformObjDispatch', 0x80147e68, 0x634, 25, 0x3c, 0x8c500034, 0x10600175, 0x61c,
+     {0: 0x554, 3: 0x544, 4: 0x4f4, 8: 0x64, 24: 0x41c}, (0x40c, 0x464)),
+    ('MUSEUM2', 'TGTMUSEUM2ObjDispatch', 0x801478c8, 0x22c, 41, 0x38, 0x8c500034, 0x10600075, 0x218,
+     {0: 0x190, 3: 0x10c, 4: 0xb4, 8: 0x60, 11: 0x150, 40: 0x128}, (0xfc,)),
+    ('BASEEXT', 'SPOTLIGHTObjDispatch', 0x80149a64, 0x634, 41, 0x40, 0x8c520034, 0x10600173, 0x618,
+     {0: 0x4cc, 3: 0x2d0, 4: 0x234, 8: 0x68, 11: 0x33c, 18: 0x3c8, 40: 0x33c}, (0x224, 0x2ac)),
+])
+def test_queued_level_dispatch_checks_each_switch_and_call(tmp_path, bank, name, address, size, count, start,
+                                                           load, branch, default, cases, sites):
+    post = unit('sub_80015364', 0x80015364)
+    client = unit(name, address, SysPostMessage=post.start)
+    client.bank = bank
+    client.row['size'] = size
+    client.table = dict(size=count * 4)
+    code = bytearray(size)
+    struct.pack_into('<12I', code, start - 8, 0x2484fffe, 0x00431021, 0x2c830000 | count, load, branch,
+                     0x00041080, 0x3c010000, 0x00220821, 0x8c220000, 0, 0x00400008, 0)
+    for site in sites:
+        struct.pack_into('<7I', code, site - 20, 0x24050004, 0xafa00010, 0xafa00014, 0xafa00018,
+                         0xafa0001c, 0x0c000000, 0x00c03821)
+    slots = [f'.word .text+{cases.get(i, default)}' for i in range(count)]
+
+    def check():
+        native_sdk.assemble_text(tmp_path, 0, client, code, [
+            f'.reloc {name}+{start + 16},R_MIPS_HI16,.rodata',
+            f'.reloc {name}+{start + 24},R_MIPS_LO16,.rodata',
+            *(f'.reloc {name}+{site},R_MIPS_26,SysPostMessage' for site in sites),
+            '.section .rodata', *slots, '.text'])
+        return joint.queue_site(client, post, {('SysPostMessage', 4, 0)})
+
+    assert check() == ('SysPostMessage', [4, 4] if len(sites) == 2 else 4)
+    for off in (start - 8, start, start + 4, start + 8, start + 32, *(site - 20 for site in sites)):
+        code[off] ^= 1
+        with pytest.raises(ValueError):
+            check()
+        code[off] ^= 1
+    slots[-1] = f'.word .text+{sites[-1] - 16}'
+    with pytest.raises(ValueError, match='message caller switch'):
+        check()
 
 
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')

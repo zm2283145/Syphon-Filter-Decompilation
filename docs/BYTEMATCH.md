@@ -926,8 +926,8 @@ are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
 The US joint link with `--prioritize` matched all 19 module ELFs and
-40 separate probes against the US 1.0 inputs. An independent
-comparison of the initialized sections in all 59 images also matched
+44 separate probes against the US 1.0 inputs. An independent
+comparison of the initialized sections in all 63 images also matched
 US 1.1. The table counts each provider once and excludes the probes.
 
 Compared with `495c73d3`, the link gained 52 MAIN code inputs and
@@ -1040,6 +1040,16 @@ destinations. Each class slot requires its own `R_MIPS_32` against the
 handler entry. These checks cover 1,268 bytes of handler code, 328 bytes
 of switch tables and 32 bytes of class slots. The report lists them in
 INIT's `uncredited_queue.dispatch_slots`, outside the module totals.
+
+Four level-specific `-dispatch.elf` images cover five more class slots
+with MAIN, INIT and the named bank present. BASEEXT supplies the spotlight
+and alert light (22 and 110), WHOUSE the platform (23), and MUSEUM and
+MUSEUM2 their respective targets (67 and 114). Each handler must link to
+INIT's `LevelCreateGOBJ`. The checks require the 25-way WHOUSE switch,
+the four 41-way switches and the five priority-four self posts in the
+three queued handlers. A function in a different bank at the same address
+cannot supply the class. Each bank reports its own `uncredited_dispatch`.
+The three sets of dispatch probes cover 21 of the 128 class words.
 
 `CASAnimInit` forms 30 distinct callback-list addresses with paired HI16
 and LO16 references. Each list contains frame and callback pairs, ending
