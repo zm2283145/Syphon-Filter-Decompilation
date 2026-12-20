@@ -930,16 +930,16 @@ The US joint link with `--prioritize` matched all 19 module ELFs and
 comparison of the initialized sections in all 53 images also matched
 US 1.1. The table counts each provider once and excludes the probes.
 
-Compared with `495c73d3`, the link gained 44 MAIN code inputs and
-52 overlay code inputs, adding 45,352 code bytes. Verified data
-providers add 2,424 initialized bytes. Every earlier provider retained
+Compared with `495c73d3`, the link gained 46 MAIN code inputs and
+52 overlay code inputs, adding 51,204 code bytes. Verified data
+providers add 2,636 initialized bytes. Every earlier provider retained
 its name, address, size and kind.
 
 | Scope | Code inputs | Code bytes | Initialized data bytes |
 |---|---|---|---|
-| MAIN | 2,037 | 592,956 | 82,316 |
+| MAIN | 2,039 | 598,808 | 82,528 |
 | Overlays | 309 | 73,156 | 46,428 |
-| Total | 2,346 | 666,112 | 128,744 |
+| Total | 2,348 | 671,964 | 128,956 |
 
 These counts need the private PsyQ libraries, so CI does not reproduce
 them and no CI artifact carries them.
@@ -1064,7 +1064,7 @@ minus-four displacement requires no word before the slot array.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit. The MAIN data count excludes 135,242
+give no initialized data credit. The MAIN data count excludes 137,023
 bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the
@@ -1208,7 +1208,7 @@ priority-five handling, including the three special recipients
 (`0xFFFF`, `0xFFFE` and `0xFFFD`) and the object dispatch path through
 the unresolved table at `0x801028A4`.
 
-The report lists 186 additional functions across 17 queue images,
+The report lists 193 additional functions across 17 queue images,
 their direct callers and each caller's priority in `uncredited_queue`.
 Each image contains only MAIN and the named bank. That checks
 collision events, NPC doors and switches, XA
@@ -1216,6 +1216,13 @@ playback, objective messages, INIT briefing display and SUBWAY train
 placement without assuming the other banks are present.
 The checks do not establish the targets of runtime callback pointers.
 They add no code or initialized data to the ordinary totals.
+
+The menu animator uses two 25-entry switches. Each bound, indexed load,
+jump and local relocation must agree. The 204 linked bytes include the
+zero word aligning the second table. Four trailing bytes remain outside
+the provider. The same checks cover the two switches in `DOORObjDispatch`
+and the filename before the switch in `MainLoop`. Those two callers
+still need other providers to link.
 
 `InterfaceAnimate` walks seven four-byte callbacks at `0x80011B8C`.
 `InterfaceMetersUpdate` uses byte loads into a separate eight-byte

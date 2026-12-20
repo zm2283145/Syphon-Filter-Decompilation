@@ -2658,15 +2658,65 @@ def pool_literals(units, folder, targets):
             unit.table = None
 
 
-def local_table(elf, index, code_index, size):
-    """Every table word must relocate to an instruction in its own function."""
+# Each switch is (bound instruction, entry count, branch over the
+# indexed jump). The two-table layouts have one internal alignment
+# word and a separate unowned tail. MainLoop starts with a filename.
+MIXED_SWITCHES = {
+    'InterfaceModeMenuAnimate': (0x8004308c, 3964, 0x80011d50, ((0x4b4, 25, 0x1040007e), (0xb94, 25, 0x10400067))),
+    'DOORObjDispatch': (0x8008edec, 2756, 0x80012eb0, ((0xb0, 41, 0x10400279), (0x56c, 121, 0x1040007a))),
+    'MainLoop': (0x800145b4, 1416, 0x80010000, ((0xfc, 10, 0x104000bb),)),
+}
+
+
+def mixed_switch_entries(unit, elf, index, code_index):
+    """Prove all local table reads and every byte between switch regions."""
+    start, size, address, sites = MIXED_SWITCHES[unit.name]
+    sections = elf['sections']
+    table = sections[index]['data']
+    code = sections[code_index]['data']
+    if (unit.bank != 'MAIN' or unit.start != start or unit.size != size or len(code) < size
+            or integer(unit.table['address']) != address or len(table) != unit.table['size']):
+        return None
+    offsets, expected = [], []
+    cursor = 0
+    if unit.name == 'MainLoop':
+        if (table[:24] != rb'\COMMON\%s.DEM;1'.ljust(24, b'\0')
+                or struct.unpack_from('<2I', code, 0x2f8) != (0x3c050000, 0x24a50000)):
+            return None
+        cursor = 24
+        expected.extend([(0x2f8, 5, 0), (0x2fc, 6, 0)])
+    for at, count, branch in sites:
+        aligned = (cursor + 7) & ~7
+        if any(table[cursor:aligned]):
+            return None
+        if struct.unpack_from('<9I', code, at) != (0x2c620000 | count, branch, 0x00031080, 0x3c010000,
+                                                  0x00220821, 0x8c220000 | aligned, 0, 0x00400008, 0):
+            return None
+        expected.extend([(at + 12, 5, 0), (at + 20, 6, 0)])
+        cursor = aligned + 4 * count
+        offsets.extend(range(aligned, cursor, 4))
+    rels = [s for s in sections if s['name'] == '.rel.text' and s['type'] == 9]
+    if cursor != len(table) or len(rels) != 1:
+        return None
+    refs = []
+    for off, info in struct.iter_unpack('<II', rels[0]['data']):
+        symbol = elf['symbols'][info >> 8]
+        if symbol['section'] == index:
+            refs.append((off, info & 255, symbol['value']))
+    return offsets if sorted(refs) == sorted(expected) else None
+
+
+def local_table(elf, index, code_index, size, unit=None):
+    """Every switch entry must relocate to an instruction in its own function."""
     sections = elf['sections']
     rels = [s for s in sections if s['name'] == '.rel.rodata' and s['type'] == 9]
     if len(rels) != 1:
         return False
     table = sections[index]['data']
     entries = list(struct.iter_unpack('<II', rels[0]['data']))
-    if [off for off, _ in entries] != list(range(0, len(table), 4)):
+    offsets = (mixed_switch_entries(unit, elf, index, code_index) if unit and unit.name in MIXED_SWITCHES
+               else list(range(0, len(table), 4)))
+    if [off for off, _ in entries] != offsets:
         return False
     for off, info in entries:
         symbol = elf['symbols'][info >> 8]
@@ -2954,13 +3004,13 @@ def inspect(unit, output):
     if len(allocated) != 1:
         return 'multiple or missing sections'
     index, section = allocated[0]
-    if unit.table and not local_table(elf, table_index, index, unit.size):
+    if unit.table and not local_table(elf, table_index, index, unit.size, unit):
         table = sections[table_index]
         if (pad or table['data'][-4:] != bytes(4)
                 or not switch_tail(unit.path.with_suffix('.s').read_text(), unit.table['size'])):
             return 'unsupported read-only relocations'
         table['data'] = table['data'][:-4]
-        if not local_table(elf, table_index, index, unit.size):
+        if not local_table(elf, table_index, index, unit.size, unit):
             return 'unsupported read-only relocations'
         unit.table = dict(unit.table, size=unit.table['size'] - 4, excluded_tail=4)
     if section['type'] != 1 or section['name'] not in (('.text',) if unit.code else ('.data', '.sdata', '.rdata', '.rodata')):

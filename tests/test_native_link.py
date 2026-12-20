@@ -1456,6 +1456,45 @@ def test_single_switch_tail_requires_bound_and_no_explicit_last_word():
     assert not joint.switch_tail(source.replace('.text', '.word 0\n.text'), 16)
 
 
+@pytest.mark.parametrize('name,start,size,address,sites', [
+    ('InterfaceModeMenuAnimate', 0x8004308c, 3964, 0x80011d50,
+     [(0x4b4, 25, 0x1040007e, 0), (0xb94, 25, 0x10400067, 104)]),
+    ('DOORObjDispatch', 0x8008edec, 2756, 0x80012eb0,
+     [(0xb0, 41, 0x10400279, 0), (0x56c, 121, 0x1040007a, 168)]),
+    ('MainLoop', 0x800145b4, 1416, 0x80010000, [(0xfc, 10, 0x104000bb, 24)]),
+])
+def test_mixed_switches_require_every_target_both_bounds_and_only_the_internal_gap(name, start, size, address, sites):
+    code = bytearray(size)
+    table = bytearray(sites[-1][3] + sites[-1][1] * 4)
+    reads, entries = bytearray(), bytearray()
+    if name == 'MainLoop':
+        table[:16] = rb'\COMMON\%s.DEM;1'
+        struct.pack_into('<2I', code, 0x2f8, 0x3c050000, 0x24a50000)
+        reads.extend(struct.pack('<4I', 0x2f8, 0x105, 0x2fc, 0x106))
+    for at, count, branch, base in sites:
+        struct.pack_into('<9I', code, at, 0x2c620000 | count, branch, 0x00031080, 0x3c010000,
+                         0x00220821, 0x8c220000 | base, 0, 0x00400008, 0)
+        reads.extend(struct.pack('<4I', at + 12, 0x105, at + 20, 0x106))
+        for i in range(count):
+            entries.extend(struct.pack('<2I', base + i * 4, 2))
+    elf = dict(sections=[dict(name='.text', data=code), dict(name='.rodata', data=table),
+                         dict(name='.rel.text', type=9, data=reads), dict(name='.rel.rodata', type=9, data=entries)],
+               symbols=[dict(section=0, value=0), dict(section=1, value=0)])
+    owner = unit(name, start)
+    owner.row['size'] = size
+    owner.table = dict(address=address, size=len(table))
+    assert joint.local_table(elf, 1, 0, size, owner)
+    assert not joint.local_table(elf, 1, 0, size)
+    for buf, where in [(table, sites[-1][3] - 1), (table, sites[-1][3]), (entries, -4), (entries, 0),
+                       (reads, -4), (code, sites[0][0]), (code, sites[-1][0] + 20), (code, sites[-1][0] + 28)]:
+        buf[where] ^= 1
+        assert not joint.local_table(elf, 1, 0, size, owner)
+        buf[where] ^= 1
+    if name == 'MainLoop':
+        table[1] ^= 1
+        assert not joint.local_table(elf, 1, 0, size, owner)
+
+
 def test_jump_table_requires_every_word_to_target_its_own_code():
     table = dict(data=struct.pack('<II', 0, 4))
     rel = dict(name='.rel.rodata', type=9, data=struct.pack('<IIII', 0, 2, 4, 2))
