@@ -203,20 +203,24 @@ def math_units(folder, image, bindings, providers, spans, sdk_dir):
                     or source['library'] != 'LIBGTE.LIB'):
                 raise ValueError('Different SQRT operand or library')
         if name == 'SquareRoot0':
-            # The coarse interval includes two more exports, never credited.
+            # The coarse interval includes two more exports, never credited. Once the
+            # inventory records their library boundaries, the interval ends at the first one.
+            offset, split = extent, False
             for tail in ('InvSquareRoot', 'VectorNormalS'):
                 other = functions[tail]
-                if int(other['address'], 16) != int(source['address'], 16) + extent:
+                if int(other['address'], 16) != int(source['address'], 16) + offset:
                     raise ValueError('Unexpected US square-root neighbors')
                 left = original(retail, other)
-                right = extract(image, address + extent, other['size'])
+                right = extract(image, address + offset, other['size'])
                 if tail == 'InvSquareRoot':
                     check_pair(left, right, 108)
                     if indexed_address(left, 108) != us_base + 420 or indexed_address(right, 108) != base + 420:
                         raise ValueError('Different inverse square-root operand')
                 elif left != right:
                     raise ValueError('Different VectorNormalS tail')
-                extent += other['size']
+                split = split or address + offset in spans
+                offset += other['size']
+                extent += 0 if split else other['size']
         elif name in NORMALS:
             if indexed_address(before, 228, True) != us_base + 420 or indexed_address(after, 228, True) != base + 420:
                 raise ValueError('Different GTEMath_VectorNormal operand')

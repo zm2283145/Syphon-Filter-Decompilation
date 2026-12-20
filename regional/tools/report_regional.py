@@ -11,11 +11,12 @@ CI rebuild by match_regional.py is what proves the recorded C still matches.
 import argparse
 import json
 import os
+from pathlib import Path
 import subprocess
 import sys
 
 from regional_lib import (BUILD, PROGRESS, ROOT, digest, ledger_for, load_versions, matching_config, read_json,
-                          sha, write_json)
+                          sdk_functions, sha, write_json)
 from bootstrap_matching import bootstrap
 from bytematch import validate_report
 from check_repo import size_limit
@@ -64,9 +65,10 @@ def summary(version, report, ledger):
     if len(categories) != 1:
         raise ValueError('Regional report must retain exactly one independent core category')
     measures = categories[0]['measures']
-    exact = {f['name'] for f in ledger['functions']}
+    sdk = sdk_functions(version, ledger)
+    exact = {f['name'] for f in ledger['functions']} | {r['name'] for r in sdk}
     matched = int(measures.get('matched_code', 0))
-    if matched != sum(f['size'] for f in ledger['functions']):
+    if matched != sum(f['size'] for f in ledger['functions']) + sum(r['size'] for r in sdk):
         raise ValueError(version['version'] + ': objdiff matched bytes differ from the regional ledger')
     if int(measures['total_code']) != version['text_size'] - sum(a['size'] for a in version.get('embedded_assets', [])):
         raise ValueError(version['version'] + ': objdiff denominator differs from the regional code scope')
@@ -77,6 +79,9 @@ def summary(version, report, ledger):
     if hand:
         # Hand-written assembly is reported separately; it is never authored C.
         result.update(main_assembly_functions=len(hand), main_assembly_bytes=sum(f['size'] for f in hand))
+    if sdk:
+        # PsyQ library objects count in matched code and are also reported separately; never C.
+        result.update(main_sdk_functions=len(sdk), main_sdk_bytes=sum(r['size'] for r in sdk))
     asm = [f for f in ledger['functions'] if f.get('original_inline_asm')]
     if asm:
         result.update(main_original_inline_asm_functions=len(asm), main_original_inline_asm_bytes=sum(
@@ -110,6 +115,9 @@ def generate(version, executable):
         raise ValueError('Run match_regional.py first; not exact: ' + ', '.join(missing))
     build = BUILD / version['version']
     rows = {f['name']: f for f in ledger['functions']}
+    sdk = sdk_functions(version, ledger)
+    rows.update({r['name']: r for r in sdk})
+    sdk_bases = build_sdk_bases(version, ledger, sdk, image, build) if sdk else {}
     spans = function_spans(config)
     units = []
     for slot in coverage(config):
@@ -128,7 +136,7 @@ def generate(version, executable):
                     metadata=dict(source_path=rows[name]['source_path'] if slot['recovered'] else 'src/xport',
                                   complete=False, progress_categories=['core']))
         if slot['recovered']:
-            unit['base_path'] = str((build / name / 'base.elf').resolve())
+            unit['base_path'] = str((sdk_bases[name] if name in sdk_bases else build / name / 'base.elf').resolve())
         units.append(unit)
     overlays.rebuild(version, build)
     units.extend(overlays.units(version, build))
@@ -149,6 +157,44 @@ def generate(version, executable):
     write_json(folder / 'provenance.json', provenance(version, raw))
     print(f'{version["version"]}: {result["main_matched_bytes"]} / {result["main_code_bytes"]} exact bytes, '
           f'{result["matched_functions"]} functions (US commit {result["verified_us_commit"]})', flush=True)
+
+
+def build_sdk_bases(version, ledger, rows, image, build, lib_dir=None):
+    """Local only: link each regional SDK row from the PsyQ objects and write its base ELF.
+
+    Calls and relocated operands are checked against every regional binding (SDK rows,
+    the ledger's functions and externals, and the manifest's data operands); only
+    relocation fields take the regional value, as in tools/sdk_functions.py.
+    """
+    import sdk_functions as sf
+    from regional_lib import SDK
+    lib_dir = Path(lib_dir or os.environ.get('SF_PSYQ_LIB', ROOT / '../../sdk/4.3/LIB'))
+    if int.from_bytes(image[0x18:0x1c], 'little') != sf.LOAD:
+        raise ValueError('Regional SDK linking expects the US load address')
+    addresses = {}
+    for key in ('functions', 'external_functions', 'global_symbols'):
+        for row in ledger.get(key, []):
+            addresses.setdefault(row['name'], int(row['address'], 16))
+    manifest = read_json(SDK / (version['version'] + '.json'))
+    # Data operands, uncredited library routines that credited rows call, and the credited rows.
+    data = list(manifest.get('data_bindings', {}).items()) + list(manifest.get('call_bindings', {}).items())
+    for name, value in data + [(r['symbol'], r['address']) for r in rows]:
+        if addresses.setdefault(name, int(value, 16)) != int(value, 16):
+            raise ValueError('Regional SDK binding differs from the ledger: ' + name)
+    table = sf.library_routines(lib_dir)
+    sections = sf.section_bases(rows, lib_dir, image, addresses)
+    paths = {}
+    for row in rows:
+        if 'section_offset' in row:
+            linked = sections[row['name']]
+        else:
+            linked = sf.link(row, table[(row['library'].upper(), row['module'], row['symbol'])], image, addresses)
+        if sha(linked) != row['target_sha256']:
+            raise ValueError(f"{row['name']}: linked library bytes differ from the regional executable")
+        path = build / 'sdk' / row['name'] / 'base.elf'
+        write_text_elf(path, linked, int(row['address'], 16), row['name'])
+        paths[row['name']] = path
+    return paths
 
 
 def provenance(version, raw):

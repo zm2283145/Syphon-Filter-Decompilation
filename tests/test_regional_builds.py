@@ -72,6 +72,59 @@ def test_committed_report_provenance_matches_regional_inputs(version):
     assert report_regional.summary(version, json.loads(raw), ledger) == json.loads((folder / 'build.json').read_text())
 
 
+@pytest.mark.parametrize('version', VERSIONS, ids=IDS)
+def test_regional_sdk_rows_reuse_published_us_library_rows_with_exact_spans(version):
+    ledger = regional_lib.ledger_for(version)
+    sdk = regional_lib.sdk_functions(version, ledger)
+    if not sdk:
+        pytest.skip('No regional SDK rows')
+    us = {r['name']: r for r in regional_lib.read_json(ROOT / 'config/sdk_functions.json')['functions']}
+    config = regional_lib.matching_config(version, ledger, sdk)
+    slots = {s['name']: s for s in matching.function_spans(config)}
+    taken = [(int(f['address'], 16), int(f['address'], 16) + f['size']) for f in ledger['functions']]
+    for row in sdk:
+        source = us[row['name']]
+        assert (row['library'], row['module'], row['symbol'], row['size'], row['us_address']) == (
+            source['library'], source['module'], source['symbol'], source['size'], source['address'])
+        address = int(row['address'], 16)
+        assert slots[row['name']]['address'] == address and slots[row['name']]['size'] == row['size']
+        assert not any(a < address + row['size'] and address < b for a, b in taken)
+    assert regional_lib.SDK / (version['version'] + '.json') in regional_lib.digest_inputs(version['version'])
+    folder = regional_lib.PROGRESS / version['version']
+    if (folder / 'build.json').exists():
+        built = json.loads((folder / 'build.json').read_text())
+        assert built['main_sdk_functions'] == len(sdk)
+        assert built['main_sdk_bytes'] == sum(r['size'] for r in sdk)
+        assert built['matched_functions'] == len(ledger['functions']) + len(sdk)
+
+
+@pytest.mark.parametrize('mutation', ['size', 'us_address', 'name', 'overlap', 'call_binding', 'data_binding'])
+def test_regional_sdk_manifest_rejects_changed_rows(tmp_path, monkeypatch, mutation):
+    version = next((v for v in VERSIONS if (regional_lib.SDK / (v['version'] + '.json')).is_file()), None)
+    if version is None:
+        pytest.skip('No regional SDK rows')
+    ledger = regional_lib.ledger_for(version)
+    manifest = regional_lib.read_json(regional_lib.SDK / (version['version'] + '.json'))
+    row = next(r for r in manifest['functions'] if 'section_offset' not in r)
+    if mutation == 'size':
+        row['size'] += 4
+    elif mutation == 'us_address':
+        row['us_address'] = '0x%08X' % (int(row['us_address'], 16) + 4)
+    elif mutation == 'name':
+        row['name'] = ledger['functions'][0]['name']
+    elif mutation == 'overlap':
+        row['address'] = ledger['functions'][-1]['address']
+    elif mutation == 'call_binding':
+        manifest['call_bindings'][row['symbol']] = row['address']
+    else:
+        manifest['data_bindings']['GsOUT_PACKET_P'] = '0x80000000'
+        ledger = dict(ledger, global_symbols=[dict(name='GsOUT_PACKET_P', address='0x80000004', size=4)])
+    monkeypatch.setattr(regional_lib, 'SDK', tmp_path)
+    (tmp_path / (version['version'] + '.json')).write_text(json.dumps(manifest))
+    with pytest.raises(ValueError):
+        regional_lib.sdk_functions(version, ledger)
+
+
 def test_regional_switches_are_named_only():
     with pytest.raises(ValueError, match='regional preprocessor'):
         regional_lib.defines({'preprocessor_define': 'SF_VERSION_TYPO'})
