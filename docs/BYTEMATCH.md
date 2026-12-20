@@ -515,9 +515,9 @@ code partition. Per overlay it records:
   shorter retail zero tail than the prototype BSS, so BSS starts after their last
   nonzero word; CATACOMB, MUSEUM2 and SUBWAY3 have no prototype counterpart and
   use the maximal word-aligned zero tail. INIT has no BSS in the prototype and
-  keeps its whole post-code range as data. TCACHE is its id word plus the
-  36,856-byte `tcache.bss` texture cache (excluded); its 4 nonzero bytes at +4
-  stay unclassified (alignment filler before `tcache.bss` at +8).
+  keeps its whole post-code range as data. TCACHE has an ID word, a
+  [four-byte gap](#tcache-file-offsets-4-through-7) and a 36,856-byte
+  zero tail. Only the ID word counts as initialized data.
 
 Mission-bank bytes between scoped code ranges stay unclassified (unreviewed
 code). Each section is split into objects at the addresses the overlay code
@@ -1127,7 +1127,7 @@ embedded archive digest. The packer compares the complete 1,800,192-byte
 Without `--write` the command only verifies. The output folders under
 `local/build/ps1/rebuilt/` are `exe` for the executable alone, `source`
 for the executable with 17 overlays, and `archive` for all 18 including
-the four unclassified TCACHE bytes described below. The command reads
+the [four unclassified TCACHE bytes](#tcache-file-offsets-4-through-7). The command reads
 the selected disc without changing it. This verifies reconstructed
 files and makes no claim about live execution.
 
@@ -2290,6 +2290,35 @@ COMMON storage needs an archive definition and corroborating retail
 accesses. For a single consumer, the linker checks the specific member
 and its reviewed references. SDK objects stay private and these functions
 do not count as C matches.
+
+### TCACHE file offsets 4 through 7
+
+The November 1998 prototype's `SIPHON.MAP` places the four-byte
+`$tcache` section at `0x801377E0` and `tcache.bss` at `0x801377E8`.
+The `_tcache_text_size`, `_tcache_rdata_size`, `_tcache_data_size`,
+`_tcache_sdata_size` and `_tcache_sbss_size` symbols are all zero.
+The gap is consistent with alignment. The map gives no rule for its
+contents, and its `0x9800`-byte prototype image differs in size from retail.
+
+To repeat the comparison with the supplied private files, check
+`analysis/*/extracted/BIN/TCACHE.OVL` against the retail file hashes in
+`regional/overlays/tracking.json`. Each retail file is `0x9000` bytes
+with ID 5 and only zeros from offset 8 through the end. The US revisions
+are identical. Japan and the five PAL releases each have a distinct
+word at offset 4, the only location where the retail files differ.
+
+For an independent search, take the four bytes at offset 4 from the
+authenticated US file. Search each file under the supplied SDK 4.2,
+4.3 and 4.4 directories for that sequence. There were no hits in the
+65 files checked. For each US BIN, use `Disc.read` from
+`tools/inspect_psx_disc.py` to scan consecutive 2,048-byte ISO payloads
+in LBA order, retaining three bytes across chunk boundaries. Each
+disc had one hit, at byte 4 of LBA 88417 in v1.0 and byte 4 of LBA
+1028 in v1.1. Both are the first sector of `BIN/TCACHE.OVL` in
+`Disc.inventory()`. This search found no independent source for
+the US word. A source-only reconstruction still needs evidence for
+how the original build produced it.
+
 ## US terrain sorter at 0x800D3100
 
 The owner approved a defined PS1 shift for the terrain fog only. This
