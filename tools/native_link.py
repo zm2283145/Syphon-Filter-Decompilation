@@ -464,6 +464,20 @@ def display_storage(targets):
     yield 0x8011c138, 36 * 24, ('MAIN', name, 0x864, 'SfTargetCursorPolys')
 
 
+def check_text_sprite_stride(targets):
+    init = 'TextSpriteInitialize'
+    check_storage_words(targets, 'MAIN', init, 8, 0x00809021, 0xafb1001c, 0x24b1ffff)
+    check_storage_words(targets, 'MAIN', init, 0x30, 0x24900028, 0x24020008, 0xae540000)
+    check_storage_words(targets, 'MAIN', init, 0x84, 0x0c0378c7, 0xae000000, 0x2610002c,
+                        0x2631ffff, 0x2402ffff, 0x1622ffe6, 0x2652002c)
+
+
+def check_quad_builder(targets):
+    check_storage_words(targets, 'MAIN', 'EGSDisplayBuildPoly4F', 0, 0x3c020500, 0xac820008,
+                        0x3c022800, 0x00a22825, 0xac800004, 0xac85000c, 0xac860010, 0xac870014,
+                        0x8fa30010, 0x8fa50014, 0x24020004, 0xac820020, 0xac830018, 0x03e00008, 0xac85001c)
+
+
 def hud_storage(targets):
     """Recover the HUD sprite and polygon arrays from startup calls and the builders."""
     setup = 'InterfaceSetup'
@@ -512,14 +526,42 @@ def hud_storage(targets):
     check(0x650, 0x3c108012, 0x2610bed0, 0x02002021, 0xaf820a28, 0xaf820a2c, 0xaf800a20, 0x0c021235, 0x24050006)
     check(0x6b4, 0x3c048012, 0x2484bfd8, 0x3410ffff, 0xa79002ba, 0x0c021235, 0x24050008,
           0x3c048012, 0x2484b530, 0x0c021235, 0x24050013)
-    init = 'TextSpriteInitialize'
-    check_storage_words(targets, 'MAIN', init, 8, 0x00809021, 0xafb1001c, 0x24b1ffff)
-    check_storage_words(targets, 'MAIN', init, 0x30, 0x24900028, 0x24020008, 0xae540000)
-    check_storage_words(targets, 'MAIN', init, 0x84, 0x0c0378c7, 0xae000000, 0x2610002c,
-                        0x2631ffff, 0x2402ffff, 0x1622ffe6, 0x2652002c)
+    check_text_sprite_stride(targets)
     yield 0x8011bed0, 6 * 44, ('MAIN', setup, 0x668, 'SfWeaponRoundsText')
     yield 0x8011bfd8, 8 * 44, ('MAIN', setup, 0x6c4, 'SfCountdownText')
     yield 0x8011b530, 19 * 44, ('MAIN', setup, 0x6d4, 'SfRadarTextSprites')
+
+
+def scope_storage(targets):
+    # Setup writes the link separately from the polygon builder. The bars
+    # end at the first arrow. The zoom bars start at index eight.
+    setup = 'InterfaceSetup'
+    check_storage_words(targets, 'MAIN', setup, 0x89c, 0x00009821, 0x3c118012, 0x2631c498,
+                        0x00008021, 0x02202021, 0x3c050040, 0x34a5ff40, 0x00003021, 0x00003821,
+                        0xafa00010, 0x0c031f3b, 0xafa00014, 0x26310024, 0x3c018012, 0x00300821,
+                        0xac20c498, 0x26730001, 0x2a62001a, 0x1440fff1, 0x26100024)
+    check_quad_builder(targets)
+    check_storage_words(targets, 'MAIN', 'InterfaceSetSniperDoodads', 0x1e8, 0x3c048012, 0x2484c5b8)
+    check_storage_words(targets, 'MAIN', 'InterfaceSetSniperDoodads', 0x218, 0x080112e3, 0xac88000c,
+                        0xac85000c, 0x24e70001, 0x28e20008, 0x1440fff7, 0x24840024)
+    yield 0x8011c498, 26 * 36, ('MAIN', setup, 0x8c4, 'SfSniperBarPolys')
+
+    check_storage_words(targets, 'MAIN', setup, 0x8ec, 0x00009821, 0x3c118012, 0x2631c840,
+                        0x00008021, 0x02202021, 0x3c050010, 0x34a56010, 0x00003021, 0x00003821,
+                        0x0c031f10, 0xafa00010, 0x2631001c, 0x3c018012, 0x00300821, 0xac20c840,
+                        0x26730001, 0x2a620002, 0x1440fff2, 0x2610001c)
+    check_storage_words(targets, 'MAIN', 'EGSDisplayBuildPoly3F', 0, 0x3c020400, 0xac820008, 0x3c022000,
+                        0xac800004, 0x8fa30010, 0x00a22825, 0xac85000c, 0xac860010, 0xac870014,
+                        0x03e00008, 0xac830018)
+    yield 0x8011c840, 2 * 28, ('MAIN', setup, 0x910, 'SfSniperArrowPolys')
+
+    # The demo window passes its five sprites to both the initializer and
+    # the text renderer. Check the same 44-byte stride as the HUD arrays.
+    name = 'iSysDisplayWindows'
+    check_storage_words(targets, 'MAIN', name, 0x48, 0x3c108012, 0x26108250, 0x02002021, 0xa3820021,
+                        0x0c021235, 0x24050005, 0x02202821, 0x2406ffff, 0x93840021, 0x0c02160b, 0x02003821)
+    check_text_sprite_stride(targets)
+    yield 0x80118250, 5 * 44, ('MAIN', name, 0x58, 'SfData_80118250')
 
 
 def interface_storage(targets):
@@ -730,9 +772,7 @@ def title_poly_storage(targets):
                         0x0c031f3b, 0xafa00014, 0x3c048011, 0x8c846964, 0x3c028015, 0x9042b073,
                         0x24030001, 0x3c018015, 0xac23b068, 0x34420002, 0x3c018015, 0xa022b073,
                         0x0c031eec, 0x02002821)
-    check_storage_words(targets, 'MAIN', 'EGSDisplayBuildPoly4F', 0, 0x3c020500, 0xac820008,
-                        0x3c022800, 0x00a22825, 0xac800004, 0xac85000c, 0xac860010, 0xac870014,
-                        0x8fa30010, 0x8fa50014, 0x24020004, 0xac820020, 0xac830018, 0x03e00008, 0xac85001c)
+    check_quad_builder(targets)
     check_storage_words(targets, 'MAIN', 'EGSDisplayAddPoly', 0x14, 0x1c400005, 0x00a08021,
                         0x0c037978, 0x24840098, 0x08031ef8, 0xae020000, 0xae000000)
     yield 0x8014b064, 36, ('TITLE', name, 0xd0, 'sf_title_poly_8014B064')
@@ -2122,7 +2162,7 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
                      fake_face_storage, collision_parameters,
                      reverse_matrix_storage, stream_request_storage, death_camera_storage,
                      los_hit_storage, list_storage, target_storage, scrim_rectangles, interface_storage, hud_storage,
-                     strip_storage, controller_storage, pad_packet_storage, draw_area_storage,
+                     scope_storage, strip_storage, controller_storage, pad_packet_storage, draw_area_storage,
                      save_header_storage, shadow_storage, hmd_ot_storage, fade_storage,
                      sequence_storage, animated_texture_storage, terrain_face_storage,
                      terrain_render_storage, render_light_storage,
@@ -4302,7 +4342,9 @@ def queue_links(folder, units, imports, targets, gp, report):
         required = {
             'MAIN': {'SysPlayXA', 'iSndXACB', 'SysSoundPlayQueuedXA', 'TextUpdate', 'TextAddMarker',
                      'NPCSwitch', 'NPCOpenDoorMessage', 'GobjCollideLoop', 'CollisionDetectorCollideFaces',
-                     'CobjHandleHotBox', 'UseObject', 'initPointAction', 'NPCUpdateUseMsgRange'},
+                     'CobjHandleHotBox', 'UseObject', 'initPointAction', 'NPCUpdateUseMsgRange',
+                     'InterfaceModeScopeAnimate', 'InterfaceModeNightvisionAnimate',
+                     'InterfaceSetSniperDoodads', 'iSysDisplayWindows'},
             'CATACOMB': {'CatacombPostDoorMessages'},
             'CAVE': {'CaveStartFallingChain'},
             'INIT': {'LevelShowBriefing', 'InitAnimateModeSixScreen'},

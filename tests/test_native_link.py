@@ -2294,6 +2294,45 @@ def test_hud_modes_split_only_after_seven_relocated_callbacks(tmp_path):
     assert joint.close(dict(enumerate(units)), refs)[0] == [1, 2]
 
 
+def test_scope_uses_distinct_quad_triangle_and_sprite_layouts():
+    targets = {}
+
+    def emit(name, off, *words):
+        code = targets.setdefault(('MAIN', name), bytearray(0x940))
+        struct.pack_into(f'<{len(words)}I', code, off, *words)
+
+    setup = 'InterfaceSetup'
+    emit(setup, 0x89c, 0x00009821, 0x3c118012, 0x2631c498, 0x00008021, 0x02202021,
+         0x3c050040, 0x34a5ff40, 0x00003021, 0x00003821, 0xafa00010, 0x0c031f3b, 0xafa00014,
+         0x26310024, 0x3c018012, 0x00300821, 0xac20c498, 0x26730001, 0x2a62001a, 0x1440fff1, 0x26100024)
+    emit(setup, 0x8ec, 0x00009821, 0x3c118012, 0x2631c840, 0x00008021, 0x02202021,
+         0x3c050010, 0x34a56010, 0x00003021, 0x00003821, 0x0c031f10, 0xafa00010, 0x2631001c,
+         0x3c018012, 0x00300821, 0xac20c840, 0x26730001, 0x2a620002, 0x1440fff2, 0x2610001c)
+    emit('EGSDisplayBuildPoly4F', 0, 0x3c020500, 0xac820008, 0x3c022800, 0x00a22825,
+         0xac800004, 0xac85000c, 0xac860010, 0xac870014, 0x8fa30010, 0x8fa50014, 0x24020004,
+         0xac820020, 0xac830018, 0x03e00008, 0xac85001c)
+    emit('EGSDisplayBuildPoly3F', 0, 0x3c020400, 0xac820008, 0x3c022000, 0xac800004,
+         0x8fa30010, 0x00a22825, 0xac85000c, 0xac860010, 0xac870014, 0x03e00008, 0xac830018)
+    zoom = 'InterfaceSetSniperDoodads'
+    emit(zoom, 0x1e8, 0x3c048012, 0x2484c5b8)
+    emit(zoom, 0x218, 0x080112e3, 0xac88000c, 0xac85000c, 0x24e70001, 0x28e20008, 0x1440fff7, 0x24840024)
+    emit('iSysDisplayWindows', 0x48, 0x3c108012, 0x26108250, 0x02002021, 0xa3820021,
+         0x0c021235, 0x24050005, 0x02202821, 0x2406ffff, 0x93840021, 0x0c02160b, 0x02003821)
+    init = 'TextSpriteInitialize'
+    emit(init, 8, 0x00809021, 0xafb1001c, 0x24b1ffff)
+    emit(init, 0x30, 0x24900028, 0x24020008, 0xae540000)
+    emit(init, 0x84, 0x0c0378c7, 0xae000000, 0x2610002c, 0x2631ffff, 0x2402ffff, 0x1622ffe6, 0x2652002c)
+    assert [r[:2] for r in joint.scope_storage(targets)] == [
+        (0x8011c498, 936), (0x8011c840, 56), (0x80118250, 220)]
+    for name, off in ((setup, 0x8e0), (setup, 0x8e8), (setup, 0x910), (setup, 0x934),
+                      (zoom, 0x1ec), (zoom, 0x230), ('EGSDisplayBuildPoly3F', 0x28),
+                      ('EGSDisplayBuildPoly4F', 0x2c), ('iSysDisplayWindows', 0x5c), (init, 0x9c)):
+        targets['MAIN', name][off] ^= 1
+        with pytest.raises(ValueError, match='storage witness'):
+            list(joint.scope_storage(targets))
+        targets['MAIN', name][off] ^= 1
+
+
 def test_hud_storage_uses_builder_calls_strides_and_outer_counts():
     targets = {('MAIN', 'InterfaceSetup'): bytearray(0x840),
                ('MAIN', 'TextSpriteInitialize'): bytearray(0xa0),

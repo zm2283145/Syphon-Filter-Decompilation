@@ -1267,6 +1267,14 @@ them in `MAIN.uncredited_queue.cas_callbacks`.
 | 51 | 25 | `PlayerOpenDoorCASAnimCB` |
 | 128 | 50 | `SoundPlayXACASAnimCB` |
 
+The scope setup loop builds 26 four-point polygons at `0x8011C498`.
+Zoom bars use eight of them beginning at index eight. The following
+two triangles start at `0x8011C840` and use a 28-byte stride. The demo
+window passes five 44-byte sprites at `0x80118250` to the same text
+initializer as the HUD. These fields allow the scope and night-vision
+animators, the zoom indicator and the demo display to link in
+`MAIN-queue.elf`.
+
 TITLE clears the menu depth in `TitleSetupCardScreen`. The ten-entry
 limit in `TitleModePush` and the paired halfword stores and loads in
 push and pop identify the 40-byte stack ending at `0x8014B5F8`.
