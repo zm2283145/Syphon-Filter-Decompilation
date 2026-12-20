@@ -236,9 +236,14 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False, with_stora
         units.append(texture)
     if with_data:
         from italian_data import data_units, data_profile
+        from pal_settings import settings_tables
+        settings = settings_tables(folder, version, ledger, image, providers)
+        if settings.keys() & tables.keys():
+            raise ValueError('Settings and table providers overlap')
         objects, words, aliases, _ = data_profile(profile)
-        selected_data = set(objects) | set(words) | set(aliases) | set(tables)
-        data = list(data_units(folder, version, image, bindings, providers, ledger['global_symbols'], tables, profile, sprites))
+        selected_data = set(objects) | set(words) | set(aliases) | set(tables) | set(settings)
+        data = list(data_units(folder, version, image, bindings, providers,
+                               ledger['global_symbols'], {**tables, **settings}, profile, sprites))
         if sprites:
             selected_data.add(texture.name)
             selected_data.update(sprites)

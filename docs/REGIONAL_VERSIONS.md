@@ -1677,8 +1677,18 @@ of those labels. Every non-pointer byte must agree across releases.
 The 24-byte null sequence is identified independently by the fallback
 operand and record stride in `CASGetAnimSequence`.
 
-With just `--with-data`, the `joint-data/` build links 338 functions,
-50,940 code bytes and 1,588 initialized bytes. Using both options also
+[The settings checks](../regional/joint/pal_settings.py) link seven
+caller objects against US 1.0 and each selected PAL release. The save
+and restore routines address the first word of `gWeaponsAvailable`.
+Two weapon routines access the second word via `mCurWeaponAnimIdx`.
+The two views share four bytes. Only the two four-byte C labels own
+storage. The verifier also checks the sound volume getter and setter,
+the music volume read, and the original initialization sequence for
+the three signed volumes and unsigned stereo flag. These four bytes
+share one C label.
+
+With just `--with-data`, the `joint-data/` build links 342 functions,
+51,252 code bytes and 1,600 initialized bytes. Using both options also
 verifies the 4,096-entry `rcossin_tbl` against the unrelocated LIBGTE
 CSTBL section, the two original executables and the compiled C table.
 Two calls from `EGSDisplayHAnimate` identify the rotation provider.
@@ -1711,10 +1721,10 @@ the named C array `ratan_tbl` for the 1,025 signed halfwords. All
 Only the 2,050 bytes of array elements enter the joint ELF. The
 report records 14 excluded alignment bytes.
 
-The `joint-sdk-data/` build links **515 functions, 95,008 code bytes
-and 20,842 initialized bytes**. It contains 471 C functions (88,820
+The `joint-sdk-data/` build links **519 functions, 95,320 code bytes
+and 20,854 initialized bytes**. It contains 475 C functions (89,132
 bytes), twelve assembly functions (1,892 bytes), 32 SDK routines
-(4,296 bytes) and 119 data labels. These measurements belong to the
+(4,296 bytes) and 122 data labels. These measurements belong to the
 partial ELF only. Regional data credit remains zero.
 
 ### Startup-cleared storage
@@ -1756,8 +1766,8 @@ These occupy memory only and receive zero initialized-data credit.
 | --- | ---: | ---: | ---: |
 | None | 380 | 57,780 | 0 |
 | `--sdk-dir` | 450 | 73,312 | 0 |
-| `--with-data` | 556 | 89,744 | 2,940 |
-| `--sdk-dir` and `--with-data` | 811 | 177,764 | 22,354 |
+| `--with-data` | 563 | 91,096 | 2,952 |
+| `--sdk-dir` and `--with-data` | 820 | 180,068 | 22,366 |
 
 Combining `--with-storage` and `--with-data` links the complete 12-byte
 camera initializer. The compiler builds the published US label and
@@ -1797,8 +1807,8 @@ referenced constants and the particle filename. The fuse and snow
 routines share one vector, so their overlapping pools use three C
 labels in total. Only linked data providers own these bytes.
 
-The largest build includes 767 C functions, 12 assembly functions,
-32 SDK routines and 192 initialized data labels. The storage option
+The largest build includes 776 C functions, 12 assembly functions,
+32 SDK routines and 195 initialized data labels. The storage option
 leaves the regional matching ledger unchanged.
 
 ### Reusing the Italian link checks across PAL
@@ -1827,11 +1837,11 @@ a required provider after a failed comparison.
 
 | PAL build | Linked functions | Code bytes | Initialized bytes | Startup-cleared bytes |
 | --- | ---: | ---: | ---: | ---: |
-| English | 712 | 154,084 | 22,154 | 15,895 |
-| French | 708 | 152,828 | 22,146 | 15,883 |
-| German | 708 | 152,828 | 22,146 | 15,883 |
-| Italian | 811 | 177,764 | 22,354 | 38,752 |
-| Spanish | 708 | 152,828 | 22,146 | 15,883 |
+| English | 718 | 155,424 | 22,166 | 15,895 |
+| French | 714 | 154,168 | 22,158 | 15,883 |
+| German | 714 | 154,168 | 22,158 | 15,883 |
+| Italian | 820 | 180,068 | 22,366 | 38,752 |
+| Spanish | 714 | 154,168 | 22,158 | 15,883 |
 
 These partial ELF totals use all three options. Identical counts can
 cover different addresses and code fingerprints. Each version must
