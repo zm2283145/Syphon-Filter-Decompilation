@@ -3498,7 +3498,52 @@ def test_mission_entry_requires_all_direct_calls_and_an_uninterrupted_prefix(tmp
 
 
 @pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_door_dispatch_has_two_switches_and_a_nonrelocated_alignment_word(tmp_path):
+    post = unit('sub_80015364', 0x80015364)
+    client = unit('DOORObjDispatch', 0x8008edec, SysPostMessage=post.start)
+    client.row['size'] = 0xac4
+    client.table = dict(size=652)
+    code = bytearray(client.size)
+    rows = []
+    for site, priority in ((0x1a0, 4), (0x47c, 3), (0x7ac, 3)):
+        struct.pack_into('<6I', code, site - 16, *joint.queued_post(priority))
+        rows.append(f'.reloc DOORObjDispatch+{site},R_MIPS_26,SysPostMessage')
+    for start, adjust, count, branch, load in ((0xac, 0x2443fffe, 41, 0x10400279, 0x8c220000),
+                                               (0x568, 0x2683fffa, 121, 0x1040007a, 0x8c2200a8)):
+        struct.pack_into('<10I', code, start, adjust, 0x2c620000 | count, branch, 0x00031080,
+                         0x3c010000, 0x00220821, load, 0, 0x00400008, 0)
+        rows.extend([f'.reloc DOORObjDispatch+{start + 16},R_MIPS_HI16,.rodata',
+                     f'.reloc DOORObjDispatch+{start + 24},R_MIPS_LO16,.rodata'])
+    slots = [0xa9c] * 41 + [0] + [0x75c] * 121
+    for i, dest in ((0, 0xa90), (3, 0x144), (4, 0xf0), (8, 0xd4), (11, 0x370), (16, 0x3ec), (17, 0x434),
+                    (18, 0x4a0), (19, 0x4fc), (22, 0x54c), (24, 0x170), (25, 0x7c8), (39, 0x7e4), (40, 0x878)):
+        slots[i] = dest
+    for index in (42, 46, 109, 132, 149, 154, 162):
+        slots[index] = 0x590
+    slots[98] = 0x6d0
+    words = [f'.word .text+{off}' if off else '.word 0' for off in slots]
+
+    def check():
+        native_sdk.assemble_text(tmp_path, 0, client, code, [*rows, '.section .rodata', *words, '.text'])
+        return joint.queue_site(client, post, {('SysPostMessage', 4, 0)}, object_calls=True)
+
+    assert check() == ('SysPostMessage', [4, 3, 3])
+    for off in (0xac, 0xc4, 0xcc, 0x190, 0x46c, 0x568, 0x56c, 0x580, 0x588, 0x79c):
+        code[off] ^= 1
+        with pytest.raises(ValueError):
+            check()
+        code[off] ^= 1
+    for index, bad in ((41, '.word .text+0'), (42, '.word 0x590'), (98, '.word .text+0x590'),
+                       (162, '.word .text+0x7ac'), (40, '.word .text+0x58c')):
+        before, words[index] = words[index], bad
+        with pytest.raises(ValueError, match='door switch table'):
+            check()
+        words[index] = before
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
 @pytest.mark.parametrize('name, result', [
+    ('DoorMoveUpdate', 4), ('DoorLiftMoveUpdate', [4, 5, 5, 5, 4, 4]), ('ELEVATORObjDispatch', [3, 3, 5, 4]),
     ('AUTOPICKUPObjDispatch', 4), ('CAMERAObjDispatch', 4), ('SWITCHObjDispatch', [3, 3, 3]),
     ('sub_8008DE28', [4, 3]), ('sub_80091D08', [4, 3]), ('sub_80090D88', [4, 4]),
     ('PickupObjectTake', 5), ('PickupResumeUseMessages', 5), ('PickupSuspendUseMessages', 5), ('KeyDroppedByNPC', 5),
@@ -3510,7 +3555,7 @@ def test_object_calls_need_exact_priorities_and_every_entry_path(tmp_path, name,
     client = unit(name, 0x80020000, SysPostMessage=post.start)
     client.row['size'] = 0x900
     code, rows, sensitive = bytearray(client.size), [], []
-    for off, words in joint.OBJECT_SITES[key]:
+    for off, words in (joint.DOOR_SITES | joint.OBJECT_SITES)[key]:
         start = off + 8 - 4 * len(words)
         struct.pack_into(f'<{len(words)}I', code, start, *words)
         sensitive.extend((start, off + 4))

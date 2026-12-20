@@ -4040,10 +4040,10 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
     if bounds:
         (first, last), = bounds
         lines.append(f'SfAbs_00009038 = ADDR(.u{last}) + SIZEOF(.u{last}) - ADDR(.u{first});')
-    if bank in ('STATE-call', 'MOVIE-state', 'TITLE-game') and (packet_end is None or cache_bounds is None):
+    if bank in ('STATE-call', 'MOVIE-state', 'TITLE-game', 'DOOR-post') and (packet_end is None or cache_bounds is None):
         raise ValueError('Missing state boundaries')
     if packet_end is not None:
-        if (bank not in ('INIT-call', 'STATE-call', 'MOVIE-state', 'TITLE-game') or not bounds or packet_end != last
+        if (bank not in ('INIT-call', 'STATE-call', 'MOVIE-state', 'TITLE-game', 'DOOR-post') or not bounds or packet_end != last
                 or units[first].start != 0x8014c0a8 or units[last].start + units[last].size != 0x801550e0):
             raise ValueError('Invalid INIT packet boundary')
     if cache_bounds is not None:
@@ -4445,13 +4445,13 @@ def stream_calls(folder, units, keys, imports, targets, gp, cache):
 
 CACHE_HEADERS = {'SUBWAY-init': ('SUBWAY', 'subwayOverlayId'), 'STATE-call': ('TITLE', 'titleOverlayId'),
                  'MOVIE-state': ('TITLE', 'titleOverlayId'), 'TITLE-game': ('TITLE', 'titleOverlayId'),
-                 'DISPLAY-call': ('TITLE', 'titleOverlayId')}
+                 'DISPLAY-call': ('TITLE', 'titleOverlayId'), 'DOOR-post': ('TITLE', 'titleOverlayId')}
 
 
 def cache_header(image):
     # MOVIE occupies the texture cache slot until the loader replaces it.
     # Both start at the bottom of the same capacity-limited window.
-    return ('MOVIE', 'movieOverlayId') if image in ('MOVIE-state', 'TITLE-game', 'DISPLAY-call') else ('TCACHE', 'tcacheOverlayId')
+    return ('MOVIE', 'movieOverlayId') if image in ('MOVIE-state', 'TITLE-game', 'DISPLAY-call', 'DOOR-post') else ('TCACHE', 'tcacheOverlayId')
 
 
 def buffered_loader_imports(image, loader, imports, cache, level, boundary, targets):
@@ -4738,6 +4738,55 @@ OBJECT_CLASSES = (
 )
 
 
+DOOR_CLASSES = (
+    ('DOORObjDispatch', 'DOORObjDispatch', (6, 7, 10, 59, 62, 73, 84, 96, 97, 113, 118, 126)),
+    ('sub_8008FD64', 'ELEVATORObjDispatch', (11, 12, 13, 64, 120)),
+)
+
+
+DOOR_SITES = {
+    ('MAIN', 'DOORObjDispatch'): ((0x1a0, queued_post(4)), (0x47c, queued_post(3)), (0x7ac, queued_post(3))),
+    ('MAIN', 'DoorMoveUpdate'): ((0x668, QUEUE_SELF),),
+    ('MAIN', 'ELEVATORObjDispatch'): ((0x198, queued_post(3)), (0x1c8, queued_post(3)),
+                                     (0x4fc, queued_post(5)), (0x6f4, QUEUE_SELF)),
+    ('MAIN', 'DoorLiftMoveUpdate'): (
+        (0x104, QUEUE_SELF), (0x15c, queued_post(5)), (0x1b0, queued_post(5)), (0x1e8, queued_post(5)),
+        (0x27c, queued_post(4, 0x86060002, 0x92020001, 0x00c03821, 0x30420080, 0x3442003c, 0xa2020001)),
+        (0x3dc, QUEUE_SELF)),
+}
+
+
+def door_switches(caller, elf, code, rel, guarded):
+    """Check both computed jumps in the same compiler table, including the alignment hole."""
+    sections = elf['sections']
+    table, = (i for i, s in enumerate(sections) if s['name'] == '.rodata')
+    text, = (i for i, s in enumerate(sections) if s['name'] == '.text')
+    cases = {0: 0xa90, 3: 0x144, 4: 0xf0, 8: 0xd4, 11: 0x370, 16: 0x3ec, 17: 0x434,
+             18: 0x4a0, 19: 0x4fc, 22: 0x54c, 24: 0x170, 25: 0x7c8, 39: 0x7e4, 40: 0x878}
+    messages = [cases.get(i, 0xa9c) for i in range(41)]
+    models = [0x590 if i in (6, 10, 73, 96, 113, 118, 126) else 0x75c for i in range(6, 127)]
+    models[62 - 6] = 0x6d0
+    loads = [(off, info & 255) for off, info in struct.iter_unpack('<II', rel)
+             if elf['symbols'][info >> 8]['section'] == table and not elf['symbols'][info >> 8]['value']]
+    raw = sections[table]['data']
+    rows, = (s['data'] for s in sections if s['name'] == '.rel.rodata')
+    entries = [(off, info & 255, elf['symbols'][info >> 8]['section'], elf['symbols'][info >> 8]['value'])
+               for off, info in struct.iter_unpack('<II', rows)]
+    for start, adjust, count, branch, disp in ((0xac, 0x2443fffe, 41, 0x10400279, 0),
+                                               (0x568, 0x2683fffa, 121, 0x1040007a, 0xa8)):
+        if struct.unpack_from('<10I', code, start) != (
+                adjust, 0x2c620000 | count, branch, 0x00031080, 0x3c010000, 0x00220821, 0x8c220000 | disp,
+                0, 0x00400008, 0):
+            raise ValueError('Unexpected door switch index')
+        guarded.append((start, start + 40))
+    if (caller.table['size'] != 652 or loads != [(0xbc, 5), (0xc4, 6), (0x578, 5), (0x580, 6)]
+            or raw[:652] != struct.pack('<163I', *messages, 0, *models) or any(raw[652:])
+            or any(lo < slot < hi for slot in messages + models for lo, hi in guarded)
+            or entries != [(off, 2, text, 0) for off in range(0, 652, 4) if off != 0xa4]):
+        raise ValueError('Unexpected door switch table')
+    return 0xcc, 0x588
+
+
 OBJECT_SITES = {
     ('MAIN', 'AUTOPICKUPObjDispatch'): ((0x444, QUEUE_SELF),),
     ('MAIN', 'CAMERAObjDispatch'): ((0x634, QUEUE_SELF),),
@@ -4755,6 +4804,9 @@ OBJECT_SITES = {
 
 
 QUEUE_SWITCHES = {
+    ('MAIN', 'ELEVATORObjDispatch'): (0xa0, 0x2443fffe, 0x10400199, 0x710,
+                                      {0: 0x704, 3: 0x130, 4: 0x10c, 8: 0xc8, 16: 0x140, 17: 0x1a8, 18: 0x35c,
+                                       24: 0x1e4, 25: 0x340, 33: 0x3ec, 37: 0x3ec, 39: 0x54c, 40: 0x5d0}),
     ('MAIN', 'SWITCHObjDispatch'): (0xa4, 0x2443fffe, 0x104001de, 0x828,
                                     {0: 0x818, 3: 0x100, 4: 0xcc, 8: 0x110, 11: 0x220, 16: 0x134,
                                      17: 0x19c, 18: 0x3a0, 19: 0x204, 25: 0x204, 37: 0x3a0, 39: 0x6c0, 40: 0x6e4}),
@@ -4836,7 +4888,7 @@ def queue_site(caller, post, refs, *, object_calls=False):
     """Check every call to the partial entry, including alternate paths into its setup."""
     key = caller.bank, caller.name
     if object_calls:
-        sites = OBJECT_SITES[key]
+        sites = DOOR_SITES[key] if key in DOOR_SITES else OBJECT_SITES[key]
     else:
         sites = QUEUE_GROUPS[key] if key in QUEUE_GROUPS else (QUEUE_SITES[key],)
     elf = read_elf(caller.path)
@@ -4867,15 +4919,19 @@ def queue_site(caller, post, refs, *, object_calls=False):
             raise ValueError('Unexpected queued post: ' + caller.name)
         priorities.append(priority)
         guarded.append((begin, site + 8))
-    switch = key in QUEUE_SWITCHES or key in LEVEL_SWITCHES
+    door = key == ('MAIN', 'DOORObjDispatch')
+    switch = door or key in QUEUE_SWITCHES or key in LEVEL_SWITCHES
     if bool(caller.table) != switch:
         raise ValueError('Unexpected message caller switch: ' + caller.name)
-    computed = queue_switch(caller, elf, code, rel, guarded) if switch else None
+    if door:
+        computed = door_switches(caller, elf, code, rel, guarded)
+    else:
+        computed = (queue_switch(caller, elf, code, rel, guarded),) if switch else ()
     join = QUEUE_JOIN.get(key)
     for i, (word,) in enumerate(struct.iter_unpack('<I', code[:caller.size])):
         op = word >> 26
         if op == 0 and word & 63 == 8 and word != 0x03e00008:
-            if i * 4 == computed:
+            if i * 4 in computed:
                 continue
             raise ValueError('Unexpected computed message jump: ' + caller.name)
         if op in (1, 4, 5, 6, 7):
@@ -6216,7 +6272,7 @@ def object_post_path(models, post, targets):
                         0xafb60028, 0xafb7002c, 0x10600033, 0xafbe0030, 0x0060f809, 0x27a40018)
 
 
-def object_link(folder, units, imports, targets, gp, report, first, direct):
+def object_link(folder, units, imports, targets, gp, report, first, direct, *, door_banks=None):
     """Separate the class-zero message-2 proof from unrestricted dispatch."""
     keys = {int(row['object'].split('.')[0]) for kind in ('providers', 'storage') for row in report['INIT'][kind]}
     # Main code can close over other post callers. Only the two original
@@ -6230,9 +6286,10 @@ def object_link(folder, units, imports, targets, gp, report, first, direct):
     switch = units[names['MAIN', 'D_80010B58']]
     enter = units[names['INIT', 'ENTEROverlay']]
     object_post_path(units[models], units[post], targets)
-    classes = DISPATCH_CLASSES + QUEUED_CLASSES + OBJECT_CLASSES
+    doors = door_banks is not None
+    classes = DOOR_CLASSES if doors else DISPATCH_CLASSES + QUEUED_CLASSES + OBJECT_CLASSES
     priorities = {}
-    for caller in OBJECT_SITES:
+    for caller in (DOOR_SITES if doors else OBJECT_SITES):
         k = names[caller]
         symbol, priorities[k] = queue_site(units[k], units[post], imports[k], object_calls=True)
         if {r for r in imports[k] if units[post].start <= (units[k].bindings.get(r[0]) or 0)
@@ -6245,13 +6302,25 @@ def object_link(folder, units, imports, targets, gp, report, first, direct):
     pool = {k: units[k] for k in keys | {models, post}}
     local, expected = imports.copy(), targets.copy()
     pool[first], pool[first + 1] = player_message(folder, first, player, switch, local, expected)
-    pool[first + 2] = enter_object_setup(folder, first + 2, enter, local, expected)
-    image = 'OBJECT-post'
+    bounds = {}
+    if doors:
+        # Exit callbacks reach the restart, save-screen and movie paths.
+        # Keep those co-resident bank assumptions out of OBJECT-post.
+        image = 'DOOR-post'
+        pool.update((k, unit) for k, unit in door_banks['INIT'].items() if unit.name == 'InitAnimateModeSixScreen')
+        pool, _ = title_card_inputs(pool, door_banks, local)
+        pool, state, local, cache, last = state_inputs(image, pool, door_banks, local, expected)
+        bounds.update(cache_bounds=cache, packet_end=last)
+        root = state['ClearHeapBelow']
+    else:
+        image = 'OBJECT-post'
+        pool[first + 2] = enter_object_setup(folder, first + 2, enter, local, expected)
+        root = first + 2
     slots = dispatch_inputs(folder, table, first + 3, pool, local, expected,
                             classes=(('PLAYERObjDispatch', pool[first].name, (0,)),) + classes, image=image + '.elf')
     trace = {}
     closed, _, _ = select_providers(pool, local, trace)
-    needed, todo = set(), list(range(first + 2, first + 3 + len(slots)))
+    needed, todo = set(), [root, *range(first + 3, first + 3 + len(slots))]
     while todo:
         k = todo.pop()
         if k not in needed:
@@ -6260,21 +6329,32 @@ def object_link(folder, units, imports, targets, gp, report, first, direct):
     if not needed <= set(closed):
         raise ValueError('Open object dispatch dependencies')
     final = {}
-    linked, missing = link(folder, image, {k: pool[k] for k in sorted(needed)}, local, expected, gp, trace=final)
+    linked, missing = link(folder, image, {k: pool[k] for k in sorted(needed)}, local, expected, gp, trace=final, **bounds)
     edges = final['edges']
 
     def users(provider):
         return {k for k in linked if provider in edges[k]}
 
-    callers = users(post) - {models, first + 2}
-    if (missing or set(linked) != needed or not {post, models} <= edges[first + 2] or post not in edges[models]
-            or not priorities.keys() <= callers <= direct.keys() | priorities.keys()
-            or multi not in callers or direct.get(multi) != 3 or users(multi) != forwards.keys()
+    callers = users(post)
+    if doors:
+        for name, init, update in (('DOORObjDispatch', 'DOORObjInit', 'DoorMoveUpdate'),
+                                   ('ELEVATORObjDispatch', 'ELEVATORObjInit', 'DoorLiftMoveUpdate')):
+            if not {names['INIT', init], names['MAIN', update]} <= edges[names['MAIN', name]]:
+                raise ValueError('Invalid door providers: ' + name)
+        if (multi in callers or not {names['MAIN', name] for name in ('DoorCheckElevatorExit', 'LevelEOLFadeDone',
+                'LevelDoRestart', 'SysStopMovie', 'SysSaveScreen')} <= needed):
+            raise ValueError('Incomplete door exit dependencies')
+    else:
+        if (not {post, models} <= edges[root] or post not in edges[models]
+                or multi not in callers or direct.get(multi) != 3 or users(multi) != forwards.keys()):
+            raise ValueError('Incomplete object setup')
+        callers -= {models, root}
+    if (missing or set(linked) != needed or not priorities.keys() <= callers <= direct.keys() | priorities.keys()
             or users(first + 3) != {post} or edges[first + 3] != {first} or users(first) != {first + 1, first + 3}
             or users(first + 1) != {first} or edges[first + 1] != {first}
             or not {names['INIT', 'PlayerInit'], names['MAIN', 'TargetInitGobj']} <= edges[first]):
         raise ValueError('Invalid object dispatch providers')
-    return dict(image=image + '.elf', setup_size=pool[first + 2].size, class_id=0, message=2, priority=5,
+    return dict(image=image + '.elf', setup_size=0 if doors else pool[root].size, class_id=0, message=2, priority=5,
                 player_entry_size=pool[first].size, complete_handlers=slots[1:],
                 calls={pool[k].name: priorities.get(k, direct.get(k)) for k in sorted(callers)})
 
@@ -6319,6 +6399,9 @@ def queue_links(folder, units, imports, targets, gp, report):
     direct[multi] = 3
     report['INIT']['uncredited_object_post'] = object_link(folder, units, imports, targets, gp, report,
                                                             title_key + 44, direct)
+    door_key = title_key + 48 + len(report['INIT']['uncredited_object_post']['complete_handlers'])
+    report['INIT']['uncredited_doors'] = object_link(folder, units, imports, targets, gp, report,
+                                                     door_key, direct, door_banks=candidates)
     for bank in report:
         pool = resident if bank == 'MAIN' else {**resident, **candidates[bank]}
         if bank == 'INIT':

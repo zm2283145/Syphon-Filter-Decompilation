@@ -926,8 +926,8 @@ are linked-build counts. They are separate from ByteMatch matched credit and do
 not change it.
 
 The US joint link with `--prioritize` matched all 19 module ELFs and
-61 separate probes against the US 1.0 inputs. An independent
-comparison of the initialized sections in all 80 images also matched
+62 separate probes against the US 1.0 inputs. An independent
+comparison of the initialized sections in all 81 images also matched
 US 1.1. The table counts each provider once and excludes the probes.
 
 Compared with `495c73d3`, the link gained 52 MAIN code inputs and
@@ -1050,8 +1050,8 @@ the four 41-way switches and the five priority-four self posts in the
 three queued handlers. A function in a different bank at the same address
 cannot supply the class. Each bank reports its own `uncredited_dispatch`.
 These three sets of dispatch probes cover 21 of the 128 class words.
-Together with the additional handlers in `OBJECT-post.elf`, 41 class
-slots resolve to complete handlers.
+Together with `OBJECT-post.elf` and `DOOR-post.elf`, 58 class slots
+resolve to complete handlers.
 
 `CASAnimInit` forms 30 distinct callback-list addresses with paired HI16
 and LO16 references. Each list contains frame and callback pairs, ending
@@ -1349,6 +1349,16 @@ priority checks include alternate entries via jump delay slots in
 three through `ObjectRefMultiSYSPOSTMSG0` must supply it in the call
 delay slot. Other player messages, recipient 666 and unresolved classes
 remain outside the proof.
+
+`DOOR-post.elf` links twelve door slots and five elevator slots. Their
+handlers call the INIT constructors and the two movement updates.
+The exit path reaches level restart, save-screen and movie code, so this
+image also requires the actual TITLE and MOVIE providers and the cache
+and packet boundaries. The door message switch has 41 entries. A zero
+alignment word separates it from the 121-entry class switch, which
+selects a distinct branch for class 62. Every switch relocation and
+all 14 posts in the two handlers and their movement updates must match.
+The report records these priorities in `INIT.uncredited_doors`.
 
 The report lists the functions, direct callers and priorities in
 `uncredited_queue`. A single priority remains an integer. Multiple
