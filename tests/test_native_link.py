@@ -1755,6 +1755,44 @@ def test_init_length_requires_linked_file_boundaries(tmp_path):
     targets = {('INIT', u.name): struct.pack('<II', 1, 2) for u in units[:2]}
     targets['INIT', caller.name] = raw[:0x1c] + struct.pack('<II', 0x3c020001, 0x24429038) + raw[0x24:]
     assert joint.link(tmp_path, 'INIT', dict(enumerate(units)), imports, targets, '0x80100000') == ([0, 1, 2], {})
+    # The packet start is a section-end label in the INIT call proof only.
+    image = joint.read_elf(tmp_path / 'INIT.elf')
+    assert all(sym['name'] != 'SfData_801550E0' for sym in image['symbols'])
+    args = (dict(enumerate(units)), imports, targets, '0x80100000')
+    for bank, end in [('INIT', 1), ('MAIN', 1), ('INIT-call', 0)]:
+        with pytest.raises(ValueError, match='packet boundary'):
+            joint.link(tmp_path, bank, *args, packet_end=end)
+    assert joint.link(tmp_path, 'INIT-call', *args, packet_end=1) == ([0, 1, 2], {})
+    image = joint.read_elf(tmp_path / 'INIT-call.elf')
+    labels = {s['name']: s for s in image['symbols']}
+    packet = labels['SfData_801550E0']
+    assert packet['section'] == labels['last']['section']
+    assert packet['value'] == last.start + last.size and packet['size'] == 0
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_camera_packet_requires_exact_hi_lo_pair_and_no_other_references(tmp_path):
+    symbol = 'SfData_801550E0'
+    camera = unit('EGSDisplayCameraMalloc', 0x800caed0, SfData_801550E0=0x801550e0)
+    raw = bytes(0xd8) + struct.pack('<II', 0x3c020000, 0x24420000)
+    refs = {(symbol, 5, 0), (symbol, 6, 0), ('other', 7, 0)}
+    for hi, lo in [(0xd8, 0xdc), (0xd4, 0xdc), (0xd8, 0xe0)]:
+        native_sdk.assemble_text(tmp_path, 0, camera, raw + bytes(4), [
+            f'.reloc {camera.name}+{hi},R_MIPS_HI16,{symbol}',
+            f'.reloc {camera.name}+{lo},R_MIPS_LO16,{symbol}'])
+        if (hi, lo) == (0xd8, 0xdc):
+            assert joint.packet_refs(camera, refs) == {('other', 7, 0)}
+            assert len(refs) == 3
+            for bad in [refs | {(symbol, 6, 4)}, refs - {(symbol, 5, 0)}]:
+                with pytest.raises(ValueError, match='camera packet'):
+                    joint.packet_refs(camera, bad)
+            camera.bindings[symbol] += 4
+            with pytest.raises(ValueError, match='camera packet'):
+                joint.packet_refs(camera, refs)
+            camera.bindings[symbol] -= 4
+        else:
+            with pytest.raises(ValueError, match='camera packet'):
+                joint.packet_refs(camera, refs)
 
 
 @pytest.mark.skipif(not all(shutil.which('mipsel-linux-gnu-' + tool) for tool in ('as', 'objcopy')),

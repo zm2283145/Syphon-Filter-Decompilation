@@ -3375,7 +3375,7 @@ def select_providers(units, imports, trace=None):
     return keys, aliases, missing
 
 
-def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=()):
+def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), packet_end=None):
     keys, aliases, missing = select_providers(units, imports, trace)
     if borrowed:
         # An excluded caller must not leave unused copies of INIT in the image.
@@ -3392,6 +3392,10 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=()):
     if bounds:
         (first, last), = bounds
         lines.append(f'SfAbs_00009038 = ADDR(.u{last}) + SIZEOF(.u{last}) - ADDR(.u{first});')
+    if packet_end is not None:
+        if (bank != 'INIT-call' or not bounds or packet_end != last
+                or units[first].start != 0x8014c0a8 or units[last].start + units[last].size != 0x801550e0):
+            raise ValueError('Invalid INIT packet boundary')
     assignments = defaultdict(list)
     for name, (key, address) in aliases.items():
         assignments[key].append(f'{name} = . + {address - units[key].start};')
@@ -3401,7 +3405,7 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=()):
             lines.append(f'.t{key} {u.table["address"]} : SUBALIGN(4) {{ {key}.o(.rodata) }}')
         inputs = '.bss' if u.storage else '.text .data .sdata .rodata .rdata'
         lines.append(f'.u{key} {u.start:#x} : SUBALIGN(1) {{ {" ".join(assignments[key])} '
-                     f'{key}.o({inputs}) }}')
+                     f'{key}.o({inputs})' + (' SfData_801550E0 = .;' if key == packet_end else '') + ' }')
     lines.append('/DISCARD/ : { *(.reginfo .MIPS.abiflags .pdr .comment .gnu.attributes) } }')
     (folder / (bank + '.ld')).write_text('\n'.join(lines) + '\n')
     subprocess.run(['mipsel-linux-gnu-ld', '--no-undefined', '-T', bank + '.ld', '-Map', bank + '.map',
@@ -3418,6 +3422,10 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=()):
         size = labels['SfAbs_00009038']
         if size['section'] != 0xfff1 or size['value'] != units[last].start + units[last].size - units[first].start:
             raise ValueError('Invalid linked INIT length')
+    if packet_end is not None:
+        label = labels['SfData_801550E0']
+        if label['section'] != sections[f'.u{last}'][0] or label['value'] != units[last].start + units[last].size:
+            raise ValueError('Invalid linked packet boundary')
     for name, (owner, value) in aliases.items():
         if labels[name]['section'] != sections[f'.u{owner}'][0] or labels[name]['value'] != value:
             raise ValueError('Alias not backed by its provider: ' + name)
@@ -3538,7 +3546,68 @@ def dispatch_inputs(folder, table, first, selected, imports, targets):
     return rows
 
 
-def init_calls(folder, units, keys, imports, targets, gp, entries=INIT_CALLS, table=None):
+def call_probe(folder, key, label, caller, site, symbol, code, provider, selected, imports, targets):
+    probe = Unit(caller.bank, dict(name=label, address=caller.start + site, size=8),
+                 folder / f'{key}.o', True, {symbol: provider.start})
+    assemble_text(folder, key, probe, code, [f'.reloc {probe.name},R_MIPS_26,{symbol}'])
+    imports[key] = inspect(probe, probe.path)
+    if imports[key] != {(symbol, 4, 0)}:
+        raise ValueError('Lost INIT call relocation')
+    selected[key] = probe
+    targets[probe.bank, probe.name] = targets[caller.bank, caller.name][site:site + 8]
+
+
+INIT_DISPLAY_CALLS = (
+    (0x03c, 'EGSDisplayCameraMalloc', 0x24050190),
+    (0x8a4, 'EGSMemAvail',           0x00000000),
+    (0x8ac, 'EGSDisplayMalloc',      0x00402021),
+)
+
+
+def packet_refs(camera, refs):
+    """Only the positive-size path loads the address just beyond INIT."""
+    symbol = 'SfData_801550E0'
+    elf = read_elf(camera.path)
+    rel, = (s['data'] for s in elf['sections'] if s['name'] == '.rel.text' and s['type'] == 9)
+    positions = [(off, info & 255) for off, info in struct.iter_unpack('<II', rel)
+                 if elf['symbols'][info >> 8]['name'] == symbol]
+    pair = {(symbol, 5, 0), (symbol, 6, 0)}
+    if (camera.bindings.get(symbol) != 0x801550e0 or positions != [(0xd8, 5), (0xdc, 6)]
+            or {r for r in refs if r[0] == symbol} != pair):
+        raise ValueError('Unexpected camera packet relocations')
+    # The original object keeps both relocations. Only this contextual link
+    # resolves them through the final input section instead of a data owner.
+    return refs - pair
+
+
+def display_inputs(folder, units, first, selected, imports, targets, display):
+    """Verify both allocator paths while ENTEROverlay is resident."""
+    (head, last), = (u.init_bounds for u in selected.values() if u.init_bounds)
+    if any(selected[k].bank != 'INIT' or selected[k].code or selected[k].storage for k in (head, last)):
+        raise ValueError('Expected linked INIT data boundaries')
+    source, = (u for u in units if u.bank == 'INIT' and u.code and u.name == 'ENTEROverlay')
+    providers = {u.name: k for k, u in enumerate(units) if u.bank == 'MAIN' and u.code}
+    camera = providers['EGSDisplayCameraMalloc']
+    alloc = providers['EGSDisplayMalloc']
+    check_storage_words(targets, 'MAIN', units[camera].name, 0xd0, 0x1ac0000b, 0x00161980, 0x3c028015, 0x244250e0,
+                        0x3c018011, 0xac2268bc, 0x00621021, 0xaf820c50, 0x00431021, 0xaf83083c, 0xaf830840, 0xaf820848)
+    overlay_call_bytes(units[alloc], 0x74, units[camera].name, 0x00002821, units[camera])
+    imports[camera] = packet_refs(units[camera], imports[camera])
+    selected[camera] = replace(units[camera], peers=units[camera].peers | {head, last})
+    selected[alloc] = units[alloc]
+    calls = []
+    for key, (site, callee, delay) in enumerate(INIT_DISPLAY_CALLS, first):
+        symbol = 'sf_enter_' + callee
+        provider = selected[providers[callee]]
+        code = overlay_call_bytes(source, site, symbol, delay, provider)
+        call_probe(folder, key, '__sf_enter_' + callee, source, site, symbol, code, provider, selected, imports, targets)
+        calls.append(dict(address=hex(source.start + site), callee=callee))
+    display.update(image='INIT-call.elf', caller=source.name, calls=calls, boundary=selected[last].name,
+                   packet_start=hex(selected[last].start + selected[last].size), bytes_per_buffer=400 * 64)
+    return last
+
+
+def init_calls(folder, units, keys, imports, targets, gp, entries=INIT_CALLS, table=None, display=None):
     """Link whole dispatchers when closed, otherwise prove only the reviewed call."""
     selected = {k: units[k] for k in keys}
     if any(u.bank not in ('MAIN', 'INIT') for u in selected.values()):
@@ -3560,18 +3629,16 @@ def init_calls(folder, units, keys, imports, targets, gp, entries=INIT_CALLS, ta
                 raise ValueError('Lost INIT entry call in ' + name)
             selected[caller_key] = caller
         else:
-            probe = Unit('MAIN', dict(name='__sf_init_call_' + name, address=address, size=8),
-                         folder / f'{key}.o', True, {symbol: units[provider].start})
-            assemble_text(folder, key, probe, code, [f'.reloc {probe.name},R_MIPS_26,{symbol}'])
-            imports[key] = inspect(probe, probe.path)
-            if imports[key] != {(symbol, 4, 0)}:
-                raise ValueError('Lost INIT call relocation')
-            selected[key] = probe
-            targets[probe.bank, probe.name] = targets[caller.bank, name][site:site + 8]
+            call_probe(folder, key, '__sf_init_call_' + name, caller, site, symbol, code, units[provider],
+                       selected, imports, targets)
         calls.append(dict(caller=name, address=hex(address), callee=callee, whole_caller=whole,
                           provider=f'{provider}.o', image='INIT-call.elf'))
     slots = dispatch_inputs(folder, table, len(units) + len(entries), selected, imports, targets) if table else []
-    linked, missing = link(folder, 'INIT-call', selected, imports, targets, gp)
+    boundary = None
+    if display is not None:
+        first = len(units) + len(entries) + len(slots)
+        boundary = display_inputs(folder, units, first, selected, imports, targets, display)
+    linked, missing = link(folder, 'INIT-call', selected, imports, targets, gp, packet_end=boundary)
     if missing or set(linked) != selected.keys():
         raise ValueError('Incomplete INIT call proof: ' + str(missing))
     return calls, slots
@@ -3745,7 +3812,7 @@ def briefing_links(folder, units, imports, targets, gp, report):
         by_bank[bank].append((number, alias, addr))
 
     # The other uncredited probes use object IDs immediately after the inventory.
-    first = len(units) + len(INIT_CALLS) + sum(len(slots) for _, _, slots in DISPATCH_CLASSES)
+    first = len(units) + len(INIT_CALLS) + len(INIT_DISPLAY_CALLS) + sum(len(s) for _, _, s in DISPATCH_CLASSES)
     rows = []
     for bank, entries in by_bank.items():
         available = {p['name']: int(p['object'].split('.')[0]) for p in report[bank]['providers']
@@ -3990,7 +4057,7 @@ def queued_cas_inputs(init, selected, needed, edges, targets, entries=QUEUED_CAS
 def queue_links(folder, units, imports, targets, gp, report):
     """Keep call-path evidence separate from all ordinary provider and byte counts."""
     post, = (u for u in units if u.bank == 'MAIN' and u.name == 'sub_80015364')
-    first = len(units) + len(INIT_CALLS) + sum(len(slots) for _, _, slots in DISPATCH_CLASSES) + 21
+    first = len(units) + len(INIT_CALLS) + len(INIT_DISPLAY_CALLS) + sum(len(s) for _, _, s in DISPATCH_CLASSES) + 21
     local, expected = imports.copy(), targets.copy()
     parts = queue_parts(folder, post, first, local, expected)
     candidates, direct = defaultdict(dict), {}
@@ -4298,7 +4365,10 @@ def joint_link(config, build, units, targets, scopes, prioritize=False):
             report[bank]['init_imports'] = linked_init
         if bank == 'INIT':
             table, = (u for u in units if u.bank == 'MAIN' and u.name == 'D_801028A4' and not u.code)
-            calls, slots = init_calls(folder, units, keys, imports, targets, config['global_pointer'], table=table)
+            display = {}
+            calls, slots = init_calls(folder, units, keys, imports, targets, config['global_pointer'],
+                                      table=table, display=display)
+            report[bank]['uncredited_display'] = display
             report[bank]['uncredited_dispatch_slots'] = slots
             report[bank]['uncredited_call'] = calls[0]
             report[bank]['additional_uncredited_calls'] = calls[1:]

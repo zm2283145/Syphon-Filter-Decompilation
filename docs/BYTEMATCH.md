@@ -1045,6 +1045,16 @@ to the generator base. `NPCObjDispatch` reads the same fields to save
 the NPC state. These 15 bytes of MAIN storage are separate from the
 active NPC list.
 
+In the reverse direction, `INIT-call.elf` checks three calls from
+`ENTEROverlay` and both complete MAIN allocators. The camera allocation
+passes 400 in the JAL delay slot. Its positive-size path takes the end of
+the last linked INIT data section at `0x801550E0` as the start of two
+25,600-byte packet buffers. A section-end symbol supplies the address and
+claims no storage there. Later, `EGSMemAvail` passes its result to
+`EGSDisplayMalloc`, which calls the camera allocator with zero in the
+size argument. The `uncredited_display` report keeps these checks
+separate from the ordinary totals. The rest of `ENTEROverlay` stays open.
+
 `ClearHeapBelow` subtracts the INIT file length in words. Its original
 HI16 and LO16 relocations resolve to the distance from the first linked
 INIT data section to the end of the last one. Both must match the
@@ -1064,7 +1074,7 @@ minus-four displacement requires no word before the slot array.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit. The MAIN data count excludes 137,023
+give no initialized data credit. The MAIN data count excludes 137,043
 bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the
@@ -1208,7 +1218,7 @@ priority-five handling, including the three special recipients
 (`0xFFFF`, `0xFFFE` and `0xFFFD`) and the object dispatch path through
 the unresolved table at `0x801028A4`.
 
-The report lists 193 additional functions across 17 queue images,
+The report lists 194 additional functions across 17 queue images,
 their direct callers and each caller's priority in `uncredited_queue`.
 Each image contains only MAIN and the named bank. That checks
 collision events, NPC doors and switches, XA
