@@ -1010,6 +1010,26 @@ both physical MOVIE files. Both MAIN images have zeros there. The SDK
 objects establish context for these calls. No runtime residency, external
 provider, SDK, assembly, data or overlay credit follows from that evidence.
 
+Round63 verifies **ten Italian functions and 4,452 bytes**. The
+[proof](../regional/proofs/SCES_019.13_MAIN/round63-000.json)
+includes two uncached builds of 25 complete functions. The 3,868-byte
+object sorter retains its US compiler steering classifications. The
+approved US source passes the existing `check_srav` audit. Both originals,
+all three objects and both Italian links contain the same unrelocated
+`srav` instruction at offset 152.
+
+The display caller and three adjacent assembly callees establish context
+only. All five absolute operands in the final callee resolve to the packet
+or DLA references in the corresponding original. Its three jumps stay
+within the checked function, including the code following the return.
+
+Three frame helpers share the same instructions and call targets in each
+build. Their complete sequence between verified neighbors is unique.
+They keep their US order without any distinction in inferred behavior.
+The camera transition accessors independently agree with the callback
+on the control word at offset 512. No new assembly, provider, data or
+overlay credit is included.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
