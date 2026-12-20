@@ -4894,3 +4894,55 @@ def test_menu_packet_buffer_requires_state_seven_to_clear_the_split_flag(monkeyp
     split.bindings['SfStreamFlags'] += 2
     with pytest.raises(ValueError, match='menu stream guard'):
         joint.menu_packet_guard(units, targets)
+
+
+def test_startup_small_bss_requires_both_sides_of_heap_call():
+    raw = bytearray(168)
+    struct.pack_into('<12I', raw, 0x74, 0x3c018011, 0xac3f68b0, 0x3c1c8011, 0x279c5c68,
+                     0x03a0f021, 0x0c038fc9, 0x20840004, 0x3c1f8011, 0x8fff68b0, 0, 0x0c00515f, 0)
+    inputs = {('MAIN', '__SN_ENTRY_POINT'): raw}
+    assert [(a, n) for a, n, _ in joint.startup_storage(inputs)] == [(0x801168b0, 4)]
+    for off in (0x78, 0x80, 0x88, 0x94, 0x9c):
+        raw[off] ^= 1
+        with pytest.raises(ValueError):
+            list(joint.startup_storage(inputs))
+        raw[off] ^= 1
+
+
+def test_startup_descriptors_need_relocated_bases_and_exact_section_lengths(monkeypatch):
+    unit_data = unit('D_8010E214', 0x8010e214, False, main=0x8001457c, D_801028A4=0x801028a4,
+                     D_80116BA8=0x80116ba8)
+    unit_data.row['size'] = 32
+    data = bytearray(struct.pack('<8I', 0, 0, 0xee328, 0, 0x133c4, 0, 0x26a88, 0x8000))
+    refs = {4: [('main', 2, 0, 0)], 12: [('D_801028A4', 2, 0, 0)], 20: [('D_80116BA8', 2, 0, 0)]}
+    monkeypatch.setattr(joint, 'word_relocations', lambda _: (data, refs))
+    targets = {('MAIN', 'D_8010E1FC'): bytearray(24)}
+    assert joint.startup_layout(unit_data, targets) == (0x8010e20c, 0x8010e230)
+    for buf, index in [(targets['MAIN', 'D_8010E1FC'], 16), (data, 8), (data, 16), (data, 24)]:
+        buf[index] ^= 1
+        with pytest.raises(ValueError, match='startup data descriptors'):
+            joint.startup_layout(unit_data, targets)
+        buf[index] ^= 1
+    unit_data.bindings['D_80116BA8'] += 4
+    with pytest.raises(ValueError, match='startup section limits'):
+        joint.startup_layout(unit_data, targets)
+    refs.pop(20)
+    with pytest.raises(ValueError, match='startup data descriptors'):
+        joint.startup_layout(unit_data, targets)
+
+
+@pytest.mark.skipif(not shutil.which('mipsel-linux-gnu-as'), reason='requires matching assembler')
+def test_startup_stack_mask_requires_ram_size_relocations_and_stack_destination(tmp_path):
+    entry = unit('__SN_ENTRY_POINT', 0x800e3da4)
+    entry.row.update(size=168, module='SNMAIN')
+    for symbol, dest in [('_ramsize', 0x0048e825), ('other', 0x0048e825), ('_ramsize', 0x0048f025)]:
+        text = bytearray(168)
+        struct.pack_into('<6I', text, 0x24, 0x3c020000, 0x8c420000, 0, 0x2042fff8, 0x3c088000, dest)
+        native_sdk.assemble_text(tmp_path, 0, entry, text,
+                                 [f'.reloc __SN_ENTRY_POINT+36,R_MIPS_HI16,{symbol}',
+                                  f'.reloc __SN_ENTRY_POINT+40,R_MIPS_LO16,{symbol}'])
+        refs = joint.inspect(entry, entry.path)
+        if symbol == '_ramsize' and dest == 0x0048e825:
+            assert refs == {(symbol, 5, 0), (symbol, 6, 0)}
+        else:
+            assert refs == 'fixed address instruction'

@@ -130,6 +130,7 @@ def inventory(config, build):
                 raise ValueError('Retail read-only span mismatch: ' + unit.name)
             targets[unit.bank, unit.name, 'table'] = raw
             unit.table = slot
+    targets['MAIN', 'exe_start'] = image[0x10:0x1c]
     targets['MAIN', 'exe_stack'] = image[0x30:0x38]
     for name, addr, size, _, _ in HOG_INPUTS:
         targets['MAIN', name, 'archive'] = extract(image, addr, size)
@@ -2522,7 +2523,7 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
     bank_spans = defaultdict(dict)
     for addr, size, proof in overlay_storage(targets, bounds):
         bank_spans[proof[0]].setdefault((addr, size), proof)
-    for evidence in (player_storage, streaming_storage, level_storage, npc_generator_storage, cas_slot_storage,
+    for evidence in (startup_storage, player_storage, streaming_storage, level_storage, npc_generator_storage, cas_slot_storage,
                      sprite_storage, display_storage, image_slot_storage, image_packet_storage,
                      request_storage,
                      message_storage, contact_message_storage,
@@ -3962,6 +3963,16 @@ def inspect(unit, output, *, startup_stack=None):
         word = struct.unpack_from('<I', content, offset)[0]
         if unit.code:
             opcode = word >> 26
+            # SNMAIN maps the stack to KSEG0 after subtracting eight from the RAM size.
+            if (unit.name == '__SN_ENTRY_POINT' and unit.bank == 'MAIN' and unit.start == 0x800e3da4
+                    and unit.size == 168 and offset == 0x34 and unit.row.get('module') == 'SNMAIN'
+                    and [(site, info & 255, elf['symbols'][info >> 8]['name'])
+                         for section in sections if section['name'] == '.rel.text'
+                         for site, info in struct.iter_unpack('<II', section['data']) if 0x24 <= site < 0x3c]
+                    == [(0x24, 5, '_ramsize'), (0x28, 6, '_ramsize')]
+                    and struct.unpack_from('<6I', content, 0x24) ==
+                    (0x3c020000, 0x8c420000, 0, 0x2042fff8, 0x3c088000, 0x0048e825)):
+                continue
             # Only the switched startup proof accepts this original numeric
             # heap limit. The loader's initial stack lies in that last page.
             if (startup_stack == struct.pack('<II', 0x801ffff0, 0)
@@ -4441,6 +4452,15 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
         camera, = (k for k in keys if units[k].bank == 'MAIN' and units[k].start == 0x8012d795
                    and units[k].size == 2 and units[k].storage)
         lines.append(f'sf_enter_camera_8012D78C = ADDR(.u{camera}) - 9;')
+    startup = parked and any(units[k].name == '__SN_ENTRY_POINT' for k in keys)
+    if startup:
+        lines.insert(0, 'ENTRY(__SN_ENTRY_POINT)')
+        bss, = (k for k in keys if units[k].storage and units[k].bank == 'MAIN' and units[k].start == 0x80116ba8)
+        fields, = (units[k] for k in keys if units[k].bank == 'MAIN' and units[k].name == 'D_8010E214')
+        size, = struct.unpack_from('<I', targets['MAIN', fields.name], 24)
+        if size != 0x26a88 or units[bss].start + size != BSS_END:
+            raise ValueError('Unexpected SDK BSS extent')
+        lines.append(f'__sf_sn_bss_end = ADDR(.u{bss}) + {size};')
     endings = {packet_end: 'SfData_801550E0'} if packet_end is not None else {}
     for k in keys:
         marker = units[k].npc_boundary
@@ -4494,7 +4514,13 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
                 if not 0x8013d630 <= address < address + u.table['size'] <= 0x80146630:
                     raise ValueError('Invalid cache table')
                 load = f'AT({base + address - 0x8013d630:#x}) '
-            lines.append(f'.t{key} {u.table["address"]} : {load}SUBALIGN(4) {{ {key}.o(.rodata) }}')
+            prefix = ''
+            if startup and u.name == 'MainLoop':
+                # Both empty section lists precede the first read-only byte.
+                for section in ('ctors', 'dtors'):
+                    label = '__sf_sn_' + section
+                    prefix += f'{label} = .; KEEP(*(.{section})) {label}_count = ABSOLUTE((. - {label}) / 4); '
+            lines.append(f'.t{key} {u.table["address"]} : {load}SUBALIGN(4) {{ {prefix}{key}.o(.rodata) }}')
         inputs = '.bss' if u.storage else '.text .data .sdata .rodata .rdata'
         lines.append(f'.u{key} {u.start:#x} : {at}SUBALIGN(1) {{ {" ".join(assignments[key])} '
                      f'{key}.o({inputs})' + (f' {endings[key]} = .;' if key in endings else '') + ' }')
@@ -4536,6 +4562,17 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
         pointer = labels['sf_enter_camera_8012D78C']
         if pointer['section'] != 0xfff1 or pointer['value'] != units[camera].start - 9:
             raise ValueError('Invalid camera selector address')
+    if startup:
+        entry = (folder / (bank + '.elf')).read_bytes()[24:28]
+        if (entry != targets['MAIN', 'exe_start'][:4] or labels['__sf_sn_bss_end']['value'] != BSS_END
+                or labels['__sf_sn_bss_end']['section'] != 0xfff1):
+            raise ValueError('Invalid SDK entry or heap boundary')
+        loop, = (k for k in keys if units[k].name == 'MainLoop')
+        for label in ('__sf_sn_ctors', '__sf_sn_dtors'):
+            count = labels[label + '_count']
+            if (count['section'] != 0xfff1 or count['value'] != 0
+                    or labels[label]['section'] != sections[f'.t{loop}'][0] or labels[label]['value'] != 0x80010000):
+                raise ValueError('Invalid constructor or destructor range')
     for name, (owner, value) in aliases.items():
         if labels[name]['section'] != sections[f'.u{owner}'][0] or labels[name]['value'] != value:
             raise ValueError('Alias not backed by its provider: ' + name)
@@ -7801,6 +7838,114 @@ def enter_inputs(folder, key, units, names, pool, local, targets, bounds, levels
     return level_table_inputs(folder, key + 5, names, pool, local, targets, levels)
 
 
+SN_MAIN = ('__SN_ENTRY_POINT', '__main', '__do_global_dtors')
+SN_LIBRARY_SHA = '1ef99108b065166613a4bf6c5b46a74bd0f584e8a570926e8e0c66497e64f547'
+
+
+def startup_storage(targets):
+    """SNMAIN saves the return address across InitHeap in its private small BSS word."""
+    name = '__SN_ENTRY_POINT'
+    check_storage_words(targets, 'MAIN', name, 0x74, 0x3c018011, 0xac3f68b0, 0x3c1c8011, 0x279c5c68,
+                        0x03a0f021, 0x0c038fc9, 0x20840004, 0x3c1f8011, 0x8fff68b0, 0, 0x0c00515f, 0)
+    yield 0x801168b0, 4, ('MAIN', name, 0x78, 'SNMAIN .sbss')
+
+
+def startup_layout(fields, targets):
+    """Verify the SDK data section descriptors and their three address relocations."""
+    data, refs = word_relocations(fields)
+    addresses = ('main', 'D_801028A4', 'D_80116BA8')
+    if (fields.start != 0x8010e214 or fields.size != 32
+            or refs != {4 + 8*i: [(symbol, 2, 0, 0)] for i, symbol in enumerate(addresses)}
+            or struct.unpack('<8I', data) != (0, 0, 0xee328, 0, 0x133c4, 0, 0x26a88, 0x8000)
+            or targets['MAIN', 'D_8010E1FC'][16:24] != bytes(8)):
+        raise ValueError('Unexpected startup data descriptors')
+    text, data_start, bss = (fields.bindings[s] for s in addresses)
+    if (text != 0x8001457c or text + 0xee328 != data_start or data_start + 0x133c4 != 0x80115c68
+            or bss + 0x26a88 != BSS_END):
+        raise ValueError('Unexpected startup section limits')
+    return fields.start - 8, fields.start + 28
+
+
+def startup_patches(obj):
+    """Translate only SNMAIN's verified LNK expressions into GNU relocations."""
+    by_name = {section.name: section for section in obj.sections.values()}
+    text, data, sbss = (by_name[n] for n in ('.text', '.data', '.sbss'))
+    lists = [by_name[n] for n in ('.ctors', '.dtors')]
+    if (len(text.data) != 384 or data.data != bytes(36) or sbss.bss != 4
+            or any(sec.patches or sec.data or sec.bss for sec in lists)
+            or {off: name for name, sid, off in obj.xdefs.values() if sid == text.id}
+            != dict(zip((0, 168, 280), SN_MAIN))):
+        raise ValueError('Unexpected SNMAIN sections')
+    names = {('sym', k): v for k, v in obj.xrefs.items()}
+    names['secstart', sbss.id] = '__sf_bss_80116628'
+    names['secstart', by_name['.sdata'].id] = 'D_80115C68'
+    names['secend', by_name['.bss'].id] = '__sf_sn_bss_end'
+    names[('op', 44), ('secbase', sbss.id), ('const', 0)] = '__sf_bss_801168b0'
+    for offset, symbol in [(0, '__sf_sn_once'), (4, '__heapbase'), (8, '__heapsize')]:
+        names[('op', 44), ('secbase', data.id), ('const', offset)] = symbol
+    for section in lists:
+        start, end = ('secstart', section.id), ('secend', section.id)
+        base = '__sf_sn_' + section.name[1:]
+        names[start] = base
+        names[('op', 50), ('const', 4), (('op', 46), start, end)] = base + '_count'
+    types = {82: 'HI16', 84: 'LO16', 74: '26'}
+    records = [(off, types[kind], names[expr]) for off, kind, expr in text.patches]
+    if len(records) != 36 or len({off for off, _, _ in records}) != 36:
+        raise ValueError('Incomplete SNMAIN relocation ledger')
+    return text.data, records
+
+
+def startup_inputs(folder, key, units, names, pool, local, targets, cache):
+    """Link all three archive definitions together, using the retail entry and section bounds."""
+    from psyq_lib import parse_lib
+    archive = (Path(os.environ['SF_PSYQ_LIB']) / 'LIBSN.LIB').read_bytes()
+    if matching.sha(archive) != SN_LIBRARY_SHA:
+        raise ValueError('Wrong LIBSN archive')
+    obj, = (m.obj for m in parse_lib(archive) if m.name == 'SNMAIN')
+    text, patches = startup_patches(obj)
+    fields = pool[names['MAIN', 'D_8010E214']]
+    data, stack = startup_layout(fields, targets)
+    bindings = {'__sf_sn_once': data, '__heapbase': data + 4, '__heapsize': data + 8, '_stacksize': stack}
+    loop, main = names['MAIN', 'MainLoop'], names['MAIN', 'main']
+    if (targets['MAIN', 'exe_start'] != struct.pack('<III', 0x800e3da4, 0, 0x80010000)
+            or integer(pool[loop].table['address']) != 0x80010000 or pool[cache].start != BSS_END):
+        raise ValueError('Unexpected PS-X EXE startup')
+    group = set(range(key, key + len(SN_MAIN)))
+    cursor = 0
+    for k, name in enumerate(SN_MAIN, key):
+        source = units[names['MAIN', name]]
+        if (source.name != source.row['symbol'] or (source.row['library'], source.row['module']) != ('LIBSN.LIB', 'SNMAIN')
+                or source.start != 0x800e3da4 + cursor or source.size != (168, 112, 104)[k - key]):
+            raise ValueError('Unexpected SNMAIN object boundary')
+        end = cursor + source.size
+        relocs = [f'.reloc {name}+{off - cursor},R_MIPS_{kind},{symbol}' for off, kind, symbol in patches
+                  if cursor <= off < end]
+        unit = replace(source, bindings=source.bindings | bindings, widths={}, peers=group)
+        assemble_text(folder, k, unit, text[cursor:end], relocs)
+        refs = inspect(unit, unit.path)
+        if not isinstance(refs, set):
+            raise ValueError(f'Invalid SNMAIN relocations in {name}: {refs}')
+        # These symbols are section expressions. Their defining inputs
+        # must survive the provider closure and the final ELF checks.
+        if k == key:
+            expressions, owner = {'__sf_sn_bss_end'}, names['MAIN', '__sf_bss_80116ba8']
+        else:
+            label = '__sf_sn_ctors' if k == key + 1 else '__sf_sn_dtors'
+            expressions, owner = {label, label + '_count'}, loop
+        if {r for r in refs if r[0] in expressions} != {(s, t, 0) for s in expressions for t in (5, 6)}:
+            raise ValueError('Missing SNMAIN section references')
+        pool[k] = replace(unit, peers=group | {owner})
+        local[k] = {r for r in refs if r[0] not in expressions}
+        cursor = end
+    overlay_call_bytes(pool[key], 0x88, 'InitHeap', 0x20840004, pool[names['MAIN', 'InitHeap']], named=True)
+    overlay_call_bytes(pool[key], 0x9c, 'main', 0, pool[main])
+    for offset, symbol, delay in ((8, '__main', 0), (0x10, 'ResetCallback', 0),
+                                  (0x18, 'EGSDeviceSetVideoType', 0x2021), (0x20, 'MainLoop', 0)):
+        target = key + 1 if symbol == '__main' else names['MAIN', symbol]
+        overlay_call_bytes(pool[main], offset, symbol, delay, pool[target])
+    return main
+
+
 def menu_packet_guard(units, targets):
     """The MENU load clears the split-packet bit before the cache slot is reused."""
     apply = units['MAIN', 'SfSysStateApply']
@@ -7967,6 +8112,8 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
              0x4c8: ('EGSDisplaySort', names['MAIN', 'EGSDisplaySort'])}
     for offset, (symbol, target) in calls.items():
         overlay_call_bytes(loop, offset, symbol, 0, pool[target])
+    sdk = start + 12
+    main = startup_inputs(folder, sdk, units, names, pool, local, targets, bounds[0])
     priorities = {}
     for name in (*PARK_SITES, *OBJECT_SITES, *DOOR_SITES):
         k = start if name == ('MAIN', 'PLAYERObjDispatch') else names[name]
@@ -7984,7 +8131,7 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
     check_storage_words(targets, 'MAIN', 'CASStartSequence', 0x5e4, 0xaca2001c, 0xacb50020)
     overlay_call_bytes(pool[names['MAIN', 'PlayerFootCB']], 0xe0, 'SfOvlEntry_80148804', 0x324400ff,
                        pool[names['PARK', 'ParkPlayerSplash']])
-    todo.extend((hook, cas, init, title_keys['TitleShutdown']))
+    todo.extend((sdk, hook, cas, init, title_keys['TitleShutdown']))
     while todo:
         k = todo.pop()
         if k not in needed:
@@ -8037,6 +8184,9 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
             or not {target for _, target in calls.values()} <= edges[loop_key]
             or len(title_code) != 46 or not {title_keys[n] for n in title_code} <= needed):
         raise ValueError('Incomplete MainLoop dispatch')
+    if (not {main, names['MAIN', 'InitHeap']} <= edges[sdk]
+            or edges[main] != {sdk + 1, names['MAIN', 'ResetCallback'], names['MAIN', 'EGSDeviceSetVideoType'], loop_key}):
+        raise ValueError('Incomplete SDK entry path')
     level_edges.add(('MainLoop', 'TitleExecute'))
     if crossings != class_edges | level_edges | {('MenuApplyCheatCode', '__sf_bss_SUBWAY_80149b04'),
                      ('PlayerFootCB', 'ParkPlayerSplash'), ('SysSaveScreen', 'TitleOpenSaveScreen'), ('NPCIQEveryFrame', 'ChopperParticleBreath'), ('NPCIQEveryFrame', 'BaseextParticleBreath'),
@@ -8081,7 +8231,8 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
             or not {names['MAIN', 'PlayerCASInit'], names['MAIN', 'TargetInitGobj'], names['INIT', 'PlayerInit']}
             <= edges[start]
             or edges[table_key] != class_providers
-            or {k for k in linked if table_key in edges[k]} != {post, names['MAIN', 'SysExecute']}
+            or {k for k in linked if table_key in edges[k]} != {post, names['MAIN', 'SysExecute'],
+                                                               names['MAIN', 'D_8010E214']}
             or {k for k in linked if start + 1 in edges[k]} != {start}
             or not {names['MAIN', n] for n in ('NPCKill', 'DamageGobjCAS', 'DamageDeathCAS')} <= needed
             or not {names['INIT', n] for n in ('LIGHTObjInit', 'LASERObjInit', 'GLASSObjInit')} <= needed
@@ -8099,7 +8250,7 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
                                                'MovementUpdateAfterDisplay', 'SysCopyMessageQueue')}
             <= edges[names['MAIN', 'SysExecute']]):
         raise ValueError('Incomplete player and execution paths')
-    return dict(image=image + '.elf', level=4, complete_handlers=slots, actions=108, roots=list(PARK_ROOTS),
+    return dict(image=image + '.elf', level=4, entry=hex(pool[sdk].start), complete_handlers=slots, actions=108, roots=list(PARK_ROOTS),
                 level_handlers=handlers, animation_lists=sorted(animation_lists),
                 initializer_count=21, briefing_count=21, startup=pool[init].size,
                 class_table=f'.u{table_key}', null_slots=[38, 43, 50, 68],

@@ -1438,6 +1438,20 @@ local switch tables. The provider lookup checks each bank independently.
 A MAIN import in this range needs a reviewed caller, symbol and bank.
 The ordinary images retain their original overlap and alias checks.
 
+The image starts at the original PS-X EXE entry `0x800E3DA4`. The
+private PsyQ 4.3 `LIBSN.LIB` member `SNMAIN` contributes its entire
+384-byte text section with all 36 original relocation expressions
+translated to ELF. The SDK section descriptors tie the start of text
+to `main`, the start of data to the class table and the end of BSS
+to the cache boundary. The linker measures the empty constructor
+and destructor lists before the first read-only byte at `0x80010000`.
+The saved return address around `InitHeap` accounts for four BSS
+bytes. The stack setup must OR the KSEG0 mask with the relocated
+RAM size minus eight. The entry calls `main`, which calls `__main`,
+`ResetCallback`, `EGSDeviceSetVideoType` and `MainLoop`. This verifies
+the entry path in the switched link without adding ordinary credit
+for the startup code.
+
 The same image checks all 560 bytes of `SysInit` and its call to
 `ENTEROverlay`. The application passes a literal heap ceiling of
 `0x801FF000` to `EGSMemInit`. Only the switched image accepts this
