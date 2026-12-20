@@ -996,6 +996,20 @@ assembly bytes. Three routines retain forced scratch calls, including two
 grandfathered US cases. These matches add no unique C, data or overlay
 credit.
 
+Round62 verifies **ten Italian functions and 1,084 bytes** in the display,
+controller and debug code. The
+[proof](../regional/proofs/SCES_019.13_MAIN/round62-000.json)
+compares two uncached builds of 26 complete functions. The controller
+initializer passes two 34-byte buffers to `PadInitDirect`. The direct
+call inside the repeated `PadStartCom` wrapper distinguishes it from
+other wrappers. Four original screen tests also have identical bodies.
+The caller and following function distinguish the animation target.
+
+The controller's first call points to `MemCardInit` at offset `0x1eb0` in
+both physical MOVIE files. Both MAIN images have zeros there. The SDK
+objects establish context for these calls. No runtime residency, external
+provider, SDK, assembly, data or overlay credit follows from that evidence.
+
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original

@@ -24840,6 +24840,175 @@
     "manifest": "regional/proofs/SCES_019.13_MAIN/round61-000.json",
     "sha256": "4053242db49600eab0d7c3963191df3c251f46113c84f3cda4873bbf966aa8c0"
    }
+  },
+  {
+   "name": "EGSDisplayInit",
+   "address": "0x800c7fe4",
+   "us_address": "0x800C794C",
+   "size": 268,
+   "target_sha256": "1e3820dedbdb6205ca6824c1bc4b704fa9293ede60ae1ba4c5aa468d6c93f0f1",
+   "source_path": "src/main/snddrv.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round62-000.json",
+    "sha256": "ed5760846d9f1658640a973b6e7b63dcdb95efb6860f3dc72f43684e32f04736"
+   }
+  },
+  {
+   "name": "EGSDisplaySubdividePolys",
+   "address": "0x800c9ce4",
+   "us_address": "0x800C964C",
+   "size": 200,
+   "target_sha256": "df122aa075311fbafa5b13faeae395a19e2b969b201168ed105297a95636c8b3",
+   "source_path": "src/main/egsdisp.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=GsOUT_PACKET_P,SfSubdividePacketTag,SfStreamFlags"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round62-000.json",
+    "sha256": "f0949fa1dad512fac0dd8c4362bf1caee25e1d2b599c241a6876375409e52982"
+   }
+  },
+  {
+   "name": "EGSAnimOnScreen",
+   "address": "0x800cdcac",
+   "us_address": "0x800CD588",
+   "size": 76,
+   "target_sha256": "10748132ded9b59e12220dfe0d868835905a3b219caadc290a17bd7efac609e7",
+   "source_path": "src/main/egsdisp.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round62-000.json",
+    "sha256": "b014ffd545ddec0571067498af37723bfa3b28c46c0172149c644ddf13a9f59d"
+   }
+  },
+  {
+   "name": "EGSDisplayGetLoad",
+   "address": "0x800cdcf8",
+   "us_address": "0x800CD5D4",
+   "size": 52,
+   "target_sha256": "cdeb2a0136d48e2d433e70f50c69bc6a043663f1355020450dc1d53a81a51837",
+   "source_path": "src/main/egsdisp.c",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round62-000.json",
+    "sha256": "60a6bf091183cf60aa82b2d54940222d7a260a93dfad454c78affef9682d5c36"
+   }
+  },
+  {
+   "name": "EGSDeviceControllerInit",
+   "address": "0x800d82fc",
+   "us_address": "0x800D7AAC",
+   "size": 64,
+   "target_sha256": "c28a75a0af45feaa1618ca15f0700d8f4187349f4bc3db85b4ad76601f65f6c6",
+   "source_path": "src/main/egsdev.c",
+   "compiler": "gcc-2.7.2-cdk",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round62-000.json",
+    "sha256": "fe52935ac859a0157f20226438f8b4d5e47a63477b65f4747ec89f8454d56d30"
+   }
+  },
+  {
+   "name": "EmergencyPrintNum",
+   "address": "0x800d8f34",
+   "us_address": "0x800D86E4",
+   "size": 252,
+   "target_sha256": "9a53188b1d701077039cf082d13bd4214176d3dae9481224898e9079c62c0efe",
+   "source_path": "src/main/egsdev.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0",
+    "--absolute-externs=SfEmergencyHexFormat"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round62-000.json",
+    "sha256": "7cee2ea20d95312b5d9df4a00cd851e1c57733b4481444e3ebd9c7c489e3d6fe"
+   }
+  },
+  {
+   "name": "EGSDebugInit",
+   "address": "0x800de6a8",
+   "us_address": "0x800DDB88",
+   "size": 12,
+   "target_sha256": "14ca935567f155b2136c32343995e58c8f588a1278146c995416b83d0e1a363e",
+   "source_path": "src/main/egsdebug.c",
+   "compiler": "gcc-2.7.2-cdk",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round62-000.json",
+    "sha256": "53af30fc3ba8adfd0880a71349cb19b02f02cba071c72649ceb76b2fc7bfe039"
+   }
+  },
+  {
+   "name": "EGSDebugPrinter",
+   "address": "0x800de6b4",
+   "us_address": "0x800DDB94",
+   "size": 72,
+   "target_sha256": "69379e77ffbf777b34980f66f2f0778c8b37b9fdf26a0647305a332b63656723",
+   "source_path": "src/main/egsdebug.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "-G8",
+    "--dont-force-G0"
+   ],
+   "forced_match": [
+    "register_hint",
+    "asm_barrier"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round62-000.json",
+    "sha256": "fe4d7f62e83f37dd7b67abe87a81ba609b7f7737d8c1ff1d9b7b2df14ce081e3"
+   }
+  },
+  {
+   "name": "EGSDebugSetAssertCallback",
+   "address": "0x800de6fc",
+   "us_address": "0x800DDBDC",
+   "size": 12,
+   "target_sha256": "b250022f44c8db9b2b00d1ff8118716a9fa716ca10fd1958c1542814a1b13063",
+   "source_path": "src/main/egsdebug.c",
+   "compiler": "gcc-2.7.2-psx",
+   "assembler_flags": [
+    "--dont-force-G0"
+   ],
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round62-000.json",
+    "sha256": "1b85856ef2d6d175dcddb19f05cd452700219a750c850c7a4168c66e574536f9"
+   }
+  },
+  {
+   "name": "DoAssertPrint",
+   "address": "0x800de708",
+   "us_address": "0x800DDBE8",
+   "size": 76,
+   "target_sha256": "f8c4fb7804b96ab2af3d11d369d06d69c56203e02b424c03f0378f68a7c63327",
+   "source_path": "src/main/egsdebug.c",
+   "compiler": "gcc-2.7.2-psx",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SCES_019.13_MAIN/round62-000.json",
+    "sha256": "246ac2996f7e582dd9ba3b56d2c991c3dba467e802607b8c6be13cdf466f7399"
+   }
   }
  ],
  "external_functions": [
@@ -26721,6 +26890,31 @@
    "name": "PClseek",
    "address": "0x800e48a0",
    "identity_evidence": "Unique complete LIBSN.LIB LSEEK object in both originals. Contains a development BREAK. No external runtime behavior or SDK credit inferred."
+  },
+  {
+   "name": "GsSortClear",
+   "address": "0x800e9a1c",
+   "identity_evidence": "Complete SDK object instruction match and US and Italian direct call evidence in round62. Address only, no provider credit."
+  },
+  {
+   "name": "PadInitDirect",
+   "address": "0x801020b4",
+   "identity_evidence": "Complete SDK object instruction match and US and Italian direct call evidence in round62. Address only, no provider credit."
+  },
+  {
+   "name": "PadStartCom",
+   "address": "0x800fffb4",
+   "identity_evidence": "Complete SDK object instruction match and US and Italian direct call evidence in round62. Address only, no provider credit."
+  },
+  {
+   "name": "DrawPrim",
+   "address": "0x800e6228",
+   "identity_evidence": "Complete SDK object instruction match and US and Italian direct call evidence in round62. Address only, no provider credit."
+  },
+  {
+   "name": "EGSDisplayOnScreen",
+   "address": "0x800d1fbc",
+   "identity_evidence": "One of four identical original bodies. The EGSAnimOnScreen call and adjacency to EGSDisplaySetGTEAmbient identify this instance. Address only, no provider credit."
   }
  ],
  "global_symbols": [
@@ -33099,10 +33293,130 @@
    "size": 4,
    "access_width": 4,
    "identity_evidence": "Localized sniper text pointer. The original strings and consuming branches identify the operand. No allocation or data credit."
+  },
+  {
+   "name": "SfDisplayBufferIndex",
+   "address": "0x8011701a",
+   "size": 2,
+   "access_width": 2,
+   "identity_evidence": "Halfword cleared in display init and read when switching packet buffers. No allocation or data credit."
+  },
+  {
+   "name": "SfSubdividePacketTag",
+   "address": "0x801170b4",
+   "size": 8,
+   "access_width": 1,
+   "identity_evidence": "The packet overflow branch formats the same SDPKFL tag in both releases. No allocation or data credit."
+  },
+  {
+   "name": "SfSubdividePacketsB",
+   "address": "0x80142ad8",
+   "size": 18432,
+   "access_width": 1,
+   "identity_evidence": "Second packet buffer between the retained overlay load base plus 18432 and the next state overlay base. No allocation or data credit."
+  },
+  {
+   "name": "gErrorString",
+   "address": "0x80117600",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "The subdivision error destination is also returned in the display load query. No allocation or data credit."
+  },
+  {
+   "name": "gPacketAreaEnd",
+   "address": "0x80117060",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Pointer after the retained packet full indicator and before packet area size. No allocation or data credit."
+  },
+  {
+   "name": "gLoadC",
+   "address": "0x80117054",
+   "size": 2,
+   "access_width": 2,
+   "identity_evidence": "One of three consecutive halfwords in display load query between the sector array and packet area globals. No allocation or data credit."
+  },
+  {
+   "name": "gLoadG",
+   "address": "0x80117056",
+   "size": 2,
+   "access_width": 2,
+   "identity_evidence": "One of three consecutive halfwords in display load query between the sector array and packet area globals. No allocation or data credit."
+  },
+  {
+   "name": "gLoadP",
+   "address": "0x80117058",
+   "size": 2,
+   "access_width": 2,
+   "identity_evidence": "One of three consecutive halfwords in display load query between the sector array and packet area globals. No allocation or data credit."
+  },
+  {
+   "name": "MemCardInit",
+   "address": "0x80140188",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Opaque code entry at +0x1eb0 in the physical MOVIE overlay. No runtime or provider credit. No allocation or data credit.",
+   "inferred_type": "Opaque MOVIE entry"
+  },
+  {
+   "name": "sfPadBuffers",
+   "address": "0x8012334c",
+   "size": 68,
+   "access_width": 1,
+   "identity_evidence": "Existing packet view for two 34-byte pad buffers. The direct init call uses both addresses. No allocation or data credit."
+  },
+  {
+   "name": "SfEmergencyDigitUV",
+   "address": "0x8010ee74",
+   "size": 20,
+   "access_width": 1,
+   "identity_evidence": "Original matching format and separate digit and letter texture coordinate tables in emergency number drawing. No allocation or data credit."
+  },
+  {
+   "name": "SfEmergencyLetterUV",
+   "address": "0x8010ee88",
+   "size": 12,
+   "access_width": 1,
+   "identity_evidence": "Original matching format and separate digit and letter texture coordinate tables in emergency number drawing. No allocation or data credit."
+  },
+  {
+   "name": "SfEmergencyHexFormat",
+   "address": "0x801171a4",
+   "size": 8,
+   "access_width": 1,
+   "identity_evidence": "Original matching format and separate digit and letter texture coordinate tables in emergency number drawing. No allocation or data credit."
+  },
+  {
+   "name": "gEGSDebugFlag",
+   "address": "0x801171bc",
+   "size": 1,
+   "access_width": 1,
+   "identity_evidence": "Byte stored by debug init and read by the debug printer and assertion path. No allocation or data credit."
+  },
+  {
+   "name": "D_801165D4",
+   "address": "0x801171c0",
+   "size": 4,
+   "access_width": 4,
+   "identity_evidence": "Callback written by EGSDebugSetAssertCallback and read in the assertion path. No allocation or data credit."
+  },
+  {
+   "name": "SfText_8001397C",
+   "address": "0x800141dc",
+   "size": 41,
+   "access_width": 1,
+   "identity_evidence": "Original debug assertion format used by DoAssertPrint and both assertion paths. No allocation or data credit."
+  },
+  {
+   "name": "SfText_801165D8",
+   "address": "0x801171c4",
+   "size": 5,
+   "access_width": 1,
+   "identity_evidence": "Original debug assertion format used by DoAssertPrint and both assertion paths. No allocation or data credit."
   }
  ],
- "verified_functions": 1648,
- "verified_bytes": 589624,
+ "verified_functions": 1658,
+ "verified_bytes": 590708,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -33918,6 +34232,19 @@
     {
      "path": "regional/proofs/SCES_019.13_MAIN/round61-000.json",
      "sha256": "c73244f6e710f2314f4893bf0a0b3c31dc27b658e40478bcd1839fb26fe92934"
+    }
+   ]
+  },
+  {
+   "round": "round62",
+   "published_us_pin": "495c73d31bedd96a755af44c1d5e98351a7c81dc",
+   "functions": 10,
+   "regional_verification_bytes": 1084,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SCES_019.13_MAIN/round62-000.json",
+     "sha256": "22df15477ba3d2a45dd8e1bf252eac0bfa05fe04e986b56bea6c9a81ce260d23"
     }
    ]
   }
