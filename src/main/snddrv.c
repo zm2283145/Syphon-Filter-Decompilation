@@ -1152,15 +1152,10 @@ void ClearVABsResolvedFlag(uint8_t *blockPtr)
 
 
 /* SF1 unit: claude_main_r6_forced part 4 of 4 */
-/* 0x800BF2A0: SetupAllLoaded (prototype MAP name SetupAllLoaded, shape 1.000; kept under its existing binding name because the host forwarding layer and two matched callers use it; UnfilteredSyphon snddrv.c). Resolves every registered sound bank once: SEQ sounds look up their MIDI descriptor (99 when none, where the prototype used 0xFF), then each unresolved bank's sounds are linked to the bank they reference by ID or number (types 7/8 and 9/10), copying the voice parameters, and bit 31 marks the bank resolved; finally ReverbSet. FORCED match (dead declaration initialisers, see the comment in the body). Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in. */
+/* 0x800BF2A0: SetupAllLoaded (prototype MAP name SetupAllLoaded, shape 1.000; kept under its existing binding name because the host forwarding layer and two matched callers use it; UnfilteredSyphon snddrv.c). Resolves every registered sound bank once: SEQ sounds look up their MIDI descriptor (99 when none, where the prototype used 0xFF), then each unresolved bank's sounds are linked to the bank they reference by ID or number (types 7/8 and 9/10), copying the voice parameters, and bit 31 marks the bank resolved; finally ReverbSet. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in. */
 #ifdef SF_PS1_MATCHING
 void SetupAllLoaded(int16_t revType, int16_t revDepth)
 {
-    /* FORCED: byID and t are initialised to 0 at their declarations although retail never stores those zeros
-       (its only zero moves are the two loop-counter inits at 0x800BF310 and 0x800BF3EC); the dead initialisers
-       steer CSE so that the jump tests byID itself and the copy t of type survives in $7. The natural form
-       (no initialisers, and 12 other variants: inline expression, block-scoped t, byte byID, ...) reaches
-       316/349 words, size exact, differing only in those two registers. */
     typedef struct SfSalEntry {
         uint16_t flags;
         uint8_t vab;
@@ -1199,20 +1194,14 @@ void SetupAllLoaded(int16_t revType, int16_t revDepth)
     extern SfSalBlock *sfSalFindByNum(int32_t num) __asm__("FindSoundBlockByNum");
     extern void ReverbSet(int16_t type, int16_t depth);
 #define gVab ((SfSalBlock **)gVabBlock)
-    auto inline int32_t SndTypeByID(int32_t type);
-    auto inline int32_t SndTypeByID(int32_t type)
-    {
-        return type == 7 || type == 8;
-    }
     int32_t n;
     int32_t i;
     int16_t j;
     SfSalMidi *m;
     SfSalBlock *other;
-    int32_t type;
+    int16_t type;
     uint8_t idx;
-    int32_t byID = 0;
-    int32_t t = 0;
+    int16_t byID;
 
     for (i = 0; i < 16; i++) {
         if (gVab[i] != NULL && !(gVab[i]->numSounds & 0x80000000)) {
@@ -1242,7 +1231,8 @@ void SetupAllLoaded(int16_t revType, int16_t revDepth)
                     gVab[i]->sounds[j].voices = ((int16_t)gVab[i]->sounds[j].flags >> 11) & 0xF;
                     gVab[i]->sounds[j].vab = (gVab[i]->sounds[j].flags >> 5) & 0x3F;
                 }
-                if ((byID = SndTypeByID(type)) || type == 9 || type == 10) {
+                byID = type == 7 || type == 8;
+                if (byID || type == 9 || type == 10) {
                     idx = gVab[i]->sounds[j].vab;
                     if (byID) {
                         other = sfSalFindById(gVab[i]->sounds[j].voices);
@@ -1250,13 +1240,12 @@ void SetupAllLoaded(int16_t revType, int16_t revDepth)
                         other = sfSalFindByNum(gVab[i]->sounds[j].voices);
                     }
                     if (other != NULL) {
-                        t = type;
                         gVab[i]->sounds[j].vab = other->vabId;
                         gVab[i]->sounds[j].seq = other->sounds[idx].seq;
                         gVab[i]->sounds[j].sepNum = other->sounds[idx].sepNum;
                         gVab[i]->sounds[j].prog = other->sounds[idx].prog;
                         gVab[i]->sounds[j].firstTone = other->sounds[idx].firstTone;
-                        if (t == 7 || t == 9) {
+                        if (type == 7 || type == 9) {
                             gVab[i]->sounds[j].tone = other->sounds[idx].tone;
                             gVab[i]->sounds[j].note = other->sounds[idx].note;
                             gVab[i]->sounds[j].vol = other->sounds[idx].vol;
@@ -1264,13 +1253,13 @@ void SetupAllLoaded(int16_t revType, int16_t revDepth)
                             gVab[i]->sounds[j].defVol = other->sounds[idx].defVol;
                             gVab[i]->sounds[j].defPan = other->sounds[idx].defPan;
                             gVab[i]->sounds[j].unk12 = other->sounds[idx].unk12;
-                            if (t == 9) {
+                            if (type == 9) {
                                 gVab[i]->sounds[j].flags = (other->sounds[idx].flags & 0x1F) | (idx << 5) |
                                                            (gVab[i]->sounds[j].voices << 11);
                             } else {
                                 gVab[i]->sounds[j].flags = other->sounds[idx].flags;
                             }
-                        } else if (t == 10) {
+                        } else if (type == 10) {
                             gVab[i]->sounds[j].flags = (other->sounds[idx].flags & 0x1F) | (idx << 5) |
                                                        (gVab[i]->sounds[j].voices << 11) | 0x8000;
                         } else {
@@ -1292,14 +1281,10 @@ void SetupAllLoaded(int16_t revType, int16_t revDepth)
 }
 #endif
 
-/* 0x800C12E4: SetSoundVol (prototype MAP name, shape 0.988; UnfilteredSyphon snddrv.c). Sets the volume of a bank sound: groups recurse over their idle members, one-shot/voiced sounds store it, looping sounds either apply it at once (GetVolumesFromPan = GetVolumesFromPan, SetLoopingVolume) or schedule a SoundEvent fade (mode 3 rescales a fade in progress), and SEQ/SEP sounds set a libsnd crescendo scaled by the master volume table, unless the sequence slot is 99 (retail-only test). -3 fades out and stops. Parameters are signed halfwords (main_b.h corrected in a separate commit). --expand-div for the checked divisions. FORCED (block_barrier): see the comment in the body. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in. */
+/* 0x800C12E4: SetSoundVol (prototype MAP name, shape 0.988; UnfilteredSyphon snddrv.c). Sets the volume of a bank sound: groups recurse over their idle members, one-shot/voiced sounds store it, looping sounds either apply it at once (GetVolumesFromPan = GetVolumesFromPan, SetLoopingVolume) or schedule a SoundEvent fade (mode 3 rescales a fade in progress), and SEQ/SEP sounds set a libsnd crescendo scaled by the master volume table, unless the sequence slot is 99 (retail-only test). -3 fades out and stops. Parameters are signed halfwords (main_b.h corrected in a separate commit). --expand-div for the checked divisions. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. PS1-only: the body builds only for PS1 matching (it reads retail layouts through 32-bit pointer views); host builds keep their existing stand-in. */
 #ifdef SF_PS1_MATCHING
 void SetSoundVol(uint32_t blockPtr, int16_t snd, int16_t vol, int16_t time, int16_t mode)
 {
-    /* FORCED: the two stop-event stores in the SEQ arm sit in a do { } while (0) block (upstream draft form). Its loop
-       notes raise the weight of ev's references so that ev, i and the entry pointer take s0/s1/s2 as in retail. The
-       natural form (and 20 natural variants: declaration orders, store order, NULL/0, comparison forms) reaches
-       330/385 words, size exact, differing only in that register assignment. */
     typedef struct SfSvEntry {
         uint16_t flags;
         uint8_t vab;
@@ -1385,7 +1370,8 @@ void SetSoundVol(uint32_t blockPtr, int16_t snd, int16_t vol, int16_t time, int1
                 return;
             }
             if (time == 0) {
-                RemoveSoundEvent(FindSoundEvent(4, (int32_t)block, snd));
+                ev = (SfSvEvent *)FindSoundEvent(4, (int32_t)block, snd);
+                RemoveSoundEvent(ev);
                 sounds[snd].vol = vol;
                 GetVolumesFromPan(sounds[snd].vol, sounds[snd].pan, &left, &right, sounds[snd].unk12);
                 SetLoopingVolume((SfLoopSound *)&sounds[snd], left, right);
@@ -1457,10 +1443,8 @@ void SetSoundVol(uint32_t blockPtr, int16_t snd, int16_t vol, int16_t time, int1
                     sounds[snd].vol = vol;
                     if (stop) {
                         ev = (SfSvEvent *)NewSoundEvent(9, (int32_t)block, snd);
-                        do {
                         ev->unk0E = 1;
                         ev->unk0C = time;
-                        } while (0);
                     }
                 }
             }

@@ -477,6 +477,21 @@ US MENU `MenuMapUpdatePlayerArrow` (`0x80143780`, 976 bytes) uses one cursor to 
 sections and then save the menu selection across the refresh. This removes its register hint
 in both C variants. GCC assigns the cursor to `s0` and the position pointer to `s1` on its own.
 
+
+### US MAIN clean C follow-up
+
+Three functions now produce identical PS1 objects and linked functions without compiler barriers
+or dead initializers. The original sizes, addresses, compiler options and target hashes are unchanged.
+
+| Routine | Address | Bytes | Change |
+| --- | --- | ---: | --- |
+| `ParticleUpdateMovement` | `0x80054FBC` | 732 | Promote the signed lifetime to 32 bits for bounce arithmetic and remove the empty loop. |
+| `SetupAllLoaded` | `0x800BF2A0` | 1,396 | Keep sound type and lookup mode in signed halfwords. Remove the redundant type copy, dead initializers and nested helper. |
+| `SetSoundVol` | `0x800C12E4` | 1,540 | Use the existing event pointer for immediate cancellation and set the sequence stop timing directly. |
+
+`python3 tools/audit_forced_matches.py` counts 1,667 clean MAIN rows (515,048 bytes) and 73 forced
+MAIN rows (142,068 bytes). These 3,668 bytes were already exact and add no new linked coverage.
+
 ## Regenerate and publish
 
 See [matching instructions](MATCHING.md) for prerequisites. After source edits:
