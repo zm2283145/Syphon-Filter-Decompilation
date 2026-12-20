@@ -3996,6 +3996,9 @@ def test_park_and_title_headers_are_exclusive_and_cross_relocations_are_rejected
     add(16, 'whouseOverlayId', 'WHOUSE', 0x80146630, 20)
     add(17, 'museumOverlayId', 'MUSEUM', 0x80146630, 18)
     add(18, 'museum2OverlayId', 'MUSEUM2', 0x80146630, 19)
+    add(19, 'levspecOverlayId', 'LEVSPEC', 0x80146630, 8)
+    add(20, 'catacombOverlayId', 'CATACOMB', 0x80146630, 10)
+    add(21, 'subway2OverlayId', 'SUBWAY2', 0x80146630, 14)
 
     def link():
         return joint.link(tmp_path, 'PARK2-state', units, imports, targets, 0x80115c68, trace={},
@@ -4111,6 +4114,49 @@ def test_train_car_and_flame_frame_evidence_stops_at_each_displaced_field():
             buf[i] ^= 1
             with pytest.raises(ValueError, match='storage witness'):
                 list(joint.level_handler_storage(targets))
+            buf[i] ^= 1
+
+
+def test_startup_ceiling_needs_the_stack_page_and_the_exact_heap_setup(tmp_path):
+    caller = unit('SysInit', 0x80014d6c, EGSMemInit=0x800abc00)
+    caller.row['size'] = 560
+    stack = struct.pack('<II', 0x801ffff0, 0)
+    for dest, low in (('EGSMemInit', 0x3484f000), ('EGSMemInit', 0x3484f010), ('Other', 0x3484f000)):
+        raw = bytes(36) + struct.pack('<III', 0x3c04801f, 0x0c000000, low) + bytes(512)
+        native_sdk.assemble_text(tmp_path, 0, caller, raw, [f'.reloc SysInit+40,R_MIPS_26,{dest}'])
+        assert joint.inspect(caller, caller.path) == 'fixed address instruction'
+        for header in (stack, bytes(8), struct.pack('<II', 0x801ffff0, 0x10)):
+            result = joint.inspect(caller, caller.path, startup_stack=header)
+            if (dest, low, header) == ('EGSMemInit', 0x3484f000, stack):
+                assert result == {('EGSMemInit', 4, 0)}
+            else:
+                assert result == 'fixed address instruction'
+
+
+def test_startup_camera_and_subway_exit_cover_only_displaced_fields():
+    enter, camera, film = bytearray(0x44), bytearray(0x54), bytearray(0x1d8)
+    targets = {('INIT', 'ENTEROverlay'): enter, ('MAIN', 'EGSDisplayCameraMalloc'): camera,
+               ('SUBWAY', 'SubwayPrepareExitMovie'): film}
+    struct.pack_into('<4I', enter, 0x34, 0x3c048013, 0x2484d78c, 0x0c032bb4, 0x24050190)
+    struct.pack_into('<6I', camera, 0x28, 0x90820009, 0, 0x00022840, 0x000210c0, 0x00451021, 0x00021880)
+    struct.pack_into('<II', camera, 0x4c, 0x9093000a, 0x10400003)
+    struct.pack_into('<34I', film, 0x150,
+                     0x3c058015, 0x8ca59858, 0x3c048015, 0x24849914, 0x3c018015, 0xac2099b0,
+                     0x0c03b225, 0, 0x3c048014, 0x24846c10, 0x24020028, 0x3c018015, 0xa422999a,
+                     0x24020140, 0x3c018015, 0xa4229994, 0x240200f0, 0x3c018015, 0xa4229996,
+                     0x24020001, 0x3c068015, 0x24c68b5c, 0x3c018015, 0xa4209998, 0x3c018015,
+                     0xa020999d, 0x3c018015, 0xac3099a0, 0x3c018015, 0xac3099a4, 0x3c018015,
+                     0xa022999c, 0x0c00573c, 0x2405000e)
+    assert [(a, b) for a, b, _ in joint.enter_camera_storage(targets)] == [(0x8012d795, 2)]
+    assert [(a, b) for a, b, _ in joint.subway_movie_storage(targets)] == [(0x80149994, 10), (0x801499a0, 8)]
+    for buf in targets.values():
+        evidence = joint.subway_movie_storage if buf is film else joint.enter_camera_storage
+        for i in range(0, len(buf), 4):
+            if not any(buf[i:i + 4]):
+                continue
+            buf[i] ^= 1
+            with pytest.raises(ValueError, match='storage witness'):
+                list(evidence(targets))
             buf[i] ^= 1
 
 

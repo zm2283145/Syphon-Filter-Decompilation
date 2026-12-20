@@ -46,6 +46,7 @@ class Unit:
     numeric: dict = field(default_factory=dict)
     init_bounds: tuple[int, int] | None = None
     npc_boundary: int | None = None
+    level_imports: dict = field(default_factory=dict)
 
     @property
     def start(self):
@@ -129,6 +130,7 @@ def inventory(config, build):
                 raise ValueError('Retail read-only span mismatch: ' + unit.name)
             targets[unit.bank, unit.name, 'table'] = raw
             unit.table = slot
+    targets['MAIN', 'exe_stack'] = image[0x30:0x38]
     for name, addr, size, _, _ in HOG_INPUTS:
         targets['MAIN', name, 'archive'] = extract(image, addr, size)
     return units, targets, scopes
@@ -838,6 +840,29 @@ def first_train_fields(targets, bank, name, flags, ids, pos, count, id_label, po
         yield addr, size, (bank, name, site, f'{label}_{addr:08X}')
 
 
+def enter_camera_storage(targets):
+    # The allocator reads only its camera selector and the size exponent.
+    check_storage_words(targets, 'INIT', 'ENTEROverlay', 0x34, 0x3c048013, 0x2484d78c, 0x0c032bb4, 0x24050190)
+    check_storage_words(targets, 'MAIN', 'EGSDisplayCameraMalloc', 0x28, 0x90820009, 0, 0x00022840,
+                        0x000210c0, 0x00451021, 0x00021880)
+    check_storage_words(targets, 'MAIN', 'EGSDisplayCameraMalloc', 0x4c, 0x9093000a, 0x10400003)
+    yield 0x8012d795, 2, ('INIT', 'ENTEROverlay', 0x3c, 'sf_enter_camera_8012D78C+9')
+
+
+def subway_movie_storage(targets):
+    """Only the explicit fields following the mutable filename are witnessed."""
+    name = 'SubwayPrepareExitMovie'
+    check_storage_words(targets, 'SUBWAY', name, 0x150,
+                        0x3c058015, 0x8ca59858, 0x3c048015, 0x24849914, 0x3c018015, 0xac2099b0,
+                        0x0c03b225, 0, 0x3c048014, 0x24846c10, 0x24020028, 0x3c018015, 0xa422999a,
+                        0x24020140, 0x3c018015, 0xa4229994, 0x240200f0, 0x3c018015, 0xa4229996,
+                        0x24020001, 0x3c068015, 0x24c68b5c, 0x3c018015, 0xa4209998, 0x3c018015,
+                        0xa020999d, 0x3c018015, 0xac3099a0, 0x3c018015, 0xac3099a4, 0x3c018015,
+                        0xa022999c, 0x0c00573c, 0x2405000e)
+    for addr, size, off in ((0x80149994, 10, 0x18c), (0x801499a0, 8, 0x1bc)):
+        yield addr, size, ('SUBWAY', name, off, 'sf_subway_movie_80149914+' + str(addr - 0x80149914))
+
+
 def level_handler_storage(targets):
     """Check displaced references without claiming every car or segment."""
     # Train zero starts in the first row. The two handlers address car 2
@@ -1050,7 +1075,7 @@ def objective_text_storage(targets):
 
 def overlay_storage(targets, bounds):
     for evidence in (overlay_target_storage, menu_storage, train_storage, flashlight_storage,
-                     level_handler_storage, park2_normal_storage, title_poly_storage, title_mode_storage, title_card_storage, title_verify_storage,
+                     subway_movie_storage, level_handler_storage, park2_normal_storage, title_poly_storage, title_mode_storage, title_card_storage, title_verify_storage,
                      title_slot_storage, title_sprite_storage, shake_storage,
                      objective_text_storage):
         for addr, size, proof in evidence(targets):
@@ -2487,7 +2512,7 @@ def add_storage(units, targets, folder, gp, sdk, scopes):
                      collision_box_storage, collision_info_storage, sector_collision_storage,
                      fake_face_storage, collision_parameters,
                      reverse_matrix_storage, stream_request_storage, camera_request_storage,
-                     los_hit_storage, sorted_hit_storage, npc_screen_storage, sniper_window_storage, list_storage, target_storage,
+                     los_hit_storage, sorted_hit_storage, enter_camera_storage, npc_screen_storage, sniper_window_storage, list_storage, target_storage,
                      scrim_rectangles, interface_storage, hud_storage,
                      scope_storage, stall_name_storage, movie_request_storage, strip_storage,
                      controller_storage, pad_packet_storage,
@@ -3752,7 +3777,7 @@ def cas_done_event(unit, offset, code, elf):
                for site, _ in stores)
 
 
-def inspect(unit, output):
+def inspect(unit, output, *, startup_stack=None):
     """Keep original relocations; remove only assembler tail alignment from private copies."""
     elf = read_elf(unit.path)
     if elf['type'] != 1:
@@ -3919,6 +3944,13 @@ def inspect(unit, output):
         word = struct.unpack_from('<I', content, offset)[0]
         if unit.code:
             opcode = word >> 26
+            # Only the switched startup proof accepts this original numeric
+            # heap limit. The loader's initial stack lies in that last page.
+            if (startup_stack == struct.pack('<II', 0x801ffff0, 0)
+                    and unit.bank == 'MAIN' and unit.name == 'SysInit' and unit.start == 0x80014d6c
+                    and unit.size == 560 and offset == 0x24 and calls.get(0x28) == 'EGSMemInit'
+                    and struct.unpack_from('<III', content, 0x24) == (0x3c04801f, 0x0c000000, 0x3484f000)):
+                continue
             if word == 0x3c018000 and divide_guard(content, offset):
                 continue
             if opcode == 15 and word & 0xffff in (0x8000, 0x801f) and state_sentinel(unit.name, content, offset):
@@ -4195,6 +4227,8 @@ def close(units, imports, trace=None, *, banks=()):
                 address = integer(peer['address'])
             scope = unit.bank if unit.bank in banks else (
                 PARK_IMPORTS.get((unit.name, name)) if banks and unit.bank == 'MAIN' else None)
+            if banks and unit.bank == 'INIT':
+                scope = unit.level_imports.get(name)
             if name in labels:
                 owner, value = labels[name]
                 if unit.bank not in banks and units[owner].bank in banks and scope != units[owner].bank:
@@ -4292,7 +4326,8 @@ STATE_HEADERS = {'TITLE': ('titleOverlayId', 21), 'PARK2': ('park2OverlayId', 17
                  'BASEEXT': ('baseextOverlayId', 9), 'PARK': ('parkOverlayId', 16), 'CAVE': ('caveOverlayId', 11),
                  'SUBWAY': ('subwayOverlayId', 13), 'SUBWAY3': ('subway3OverlayId', 15),
                  'WHOUSE': ('whouseOverlayId', 20), 'MUSEUM': ('museumOverlayId', 18),
-                 'MUSEUM2': ('museum2OverlayId', 19)}
+                 'MUSEUM2': ('museum2OverlayId', 19), 'LEVSPEC': ('levspecOverlayId', 8),
+                 'CATACOMB': ('catacombOverlayId', 10), 'SUBWAY2': ('subway2OverlayId', 14)}
 
 
 def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), packet_end=None, cache_bounds=None):
@@ -4351,11 +4386,18 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
                 or any(units[k].storage or units[k].code for k in cache_bounds)):
             raise ValueError('Invalid texture cache boundaries')
         lines.append(f'_tcache_size = ADDR(.u{level}) - ADDR(.u{cache});')
-        if bank == 'DISPLAY-call':
+        if bank == 'DISPLAY-call' or (parked and any(units[k].name == 'EGSDisplaySubdividePolys' for k in keys)):
             midpoint = units[cache].start + (units[level].start - units[cache].start) // 2
-            if any(units[k].start <= midpoint < units[k].start + units[k].size for k in keys):
+            # The packet workspace is transient. MOVIE uses the same RAM
+            # in a different phase and cannot provide either packet pointer.
+            if any(units[k].start <= midpoint < units[k].start + units[k].size for k in keys
+                   if not parked or units[k].bank != 'MOVIE'):
                 raise ValueError('Overlapping display packet midpoint')
             lines.append(f'SfSubdividePacketsB = ADDR(.u{cache}) + (_tcache_size / 2);')
+    if parked and any(units[k].name == 'ENTEROverlay' for k in keys):
+        camera, = (k for k in keys if units[k].bank == 'MAIN' and units[k].start == 0x8012d795
+                   and units[k].size == 2 and units[k].storage)
+        lines.append(f'sf_enter_camera_8012D78C = ADDR(.u{camera}) - 9;')
     endings = {packet_end: 'SfData_801550E0'} if packet_end is not None else {}
     for k in keys:
         marker = units[k].npc_boundary
@@ -4376,14 +4418,14 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
             if key in markers:
                 continue
             if key == headers['TITLE']:
-                lines.append('OVERLAY 0x80146630 : NOCROSSREFS AT(0x801550e0) {')
+                lines.append('OVERLAY 0x80146630 : NOCROSSREFS AT(0x801c6d80) {')
                 for h in headers.values():
                     lines.append(f'.u{h} {{ {" ".join(assignments[h])} {h}.o(.data) }}')
                 lines.append('}')
                 continue
             # Unique load addresses for the file images only. Runtime
             # references still use the original bank-relative addresses.
-            base = 0x801550e0 + 4 * len(headers) + tuple(headers).index(u.bank) * (0x8014c0a8 - 0x80146630)
+            base = 0x801c6d80 + 4 * len(headers) + tuple(headers).index(u.bank) * (0x8014c0a8 - 0x80146630)
             at = f'AT({base + u.start - 0x80146630:#x}) '
         if u.table:
             load = ''
@@ -4398,8 +4440,11 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
     if parked:
         exclusive = [(units[k].bank, f'.{kind}{k}') for k in keys if units[k].bank in headers
                      for kind in ('ut' if units[k].table else 'u')]
-        for i, (owner, a) in enumerate(exclusive):
-            lines.extend(f'NOCROSSREFS({a} {b})' for other, b in exclusive[:i] if owner != other)
+        # One directed constraint per destination covers both directions
+        # of every cross-bank pair without constructing a rule per pair.
+        sources = {owner: ' '.join(b for other, b in exclusive if other != owner) for owner in headers}
+        for owner, label in exclusive:
+            lines.append(f'NOCROSSREFS_TO({label} {sources[owner]})')
     (folder / (bank + '.ld')).write_text('\n'.join(lines) + '\n')
     subprocess.run(['mipsel-linux-gnu-ld', '--no-undefined', '-T', bank + '.ld', '-Map', bank + '.map',
                     '-o', bank + '.elf', *(f'{k}.o' for k in keys)], cwd=folder, check=True)
@@ -4424,6 +4469,10 @@ def link(folder, bank, units, imports, targets, gp, trace=None, borrowed=(), pac
         size = labels['_tcache_size']
         if size['section'] != 0xfff1 or size['value'] != units[level].start - units[cache].start:
             raise ValueError('Invalid linked texture cache size')
+    if parked and any(units[k].name == 'ENTEROverlay' for k in keys):
+        pointer = labels['sf_enter_camera_8012D78C']
+        if pointer['section'] != 0xfff1 or pointer['value'] != units[camera].start - 9:
+            raise ValueError('Invalid camera selector address')
     for name, (owner, value) in aliases.items():
         if labels[name]['section'] != sections[f'.u{owner}'][0] or labels[name]['value'] != value:
             raise ValueError('Alias not backed by its provider: ' + name)
@@ -5085,6 +5134,17 @@ PARK_CLASSES = (
 
 
 PARK_SITES = {
+    ('INIT', 'ENTEROverlay'): ((0x724, queued_post(5, 0x3406fffe, 0x3407fffe, 0x2402ffff,
+                              0x3c010000, 0xa0200000, 0x3c010000, 0xa0200000, 0x3c010000, 0xac220000)),),
+    ('INIT', 'LevelFindModels'): ((0x460, queued_post(5, 0x3406fffe, 0x00123c00, 0x00073c03)),),
+    ('BASEEXT', 'BaseextCompleteObjectiveBit'): ((0xc0, queued_post(5, 0x2404001b, 0x3c060000, 0x8cc60000,
+                                                                     0x3c070000, 0x8ce70000)),),
+    ('CAVE', 'CaveUseLinkedTrigger'): ((0xec, queued_post(3)), (0x210, queued_post(3, 0x86070002, 0x02203021))),
+    ('CAVE', 'CaveTimerCallback'): ((0x220, QUEUE_SELF), (0x298, queued_post(5))),
+    ('CAVE', 'CaveSiloActivate'): ((0x44, queued_post(5, 0x00063400, 0x3c070000, 0x8ce70000, 0x00063403)),
+                                   (0xbc, queued_post(5, 0x00103400, 0x3c070000, 0x8ce70000, 0x00063403))),
+    ('CAVE', 'CaveUseSwitchPair'): ((0x1b4, (0x24050003, 0x02003021, 0xafa00010, 0xafa00014,
+                                           0xafa00018, 0xafa0001c, 0x0c000000, 0)),),
     ('CHOPPER', 'CHOPPERObjDispatch'): ((0x14c, QUEUE_SELF),),
     ('CAVE', 'FALLINGObjDispatch'): ((0x344, QUEUE_SELF),),
     ('SUBWAY', 'TRAINObjDispatch'): ((0x6f0, QUEUE_SELF),),
@@ -5401,6 +5461,12 @@ def queue_site(caller, post, refs, *, object_calls=False):
     player_use = key == ('MAIN', 'PlayerUseCAS')
     restore = key == ('MAIN', 'SaveRestoreContinue')
     hotbox = key == ('MAIN', 'HotboxCallback')
+    cave_switch = key == ('CAVE', 'CaveUseSwitchPair')
+    if cave_switch:
+        if struct.unpack_from('<7I', code, 0x118) != (
+                0x24050003, 0xafa00010, 0xafa00014, 0xafa00018, 0xafa0001c, 0x0800006d, 0x00c03821):
+            raise ValueError('Unexpected cave switch join')
+        guarded.append((0x118, 0x134))
     if hotbox:
         if struct.unpack_from('<7I', code, 0xe8) != (
                 0x24050004, 0x2406029a, 0xafa00010, 0xafa00014, 0xafa00018, 0x08000100, 0xafa0001c):
@@ -5448,6 +5514,8 @@ def queue_site(caller, post, refs, *, object_calls=False):
         else:
             continue
         if player_setup and op == 2 and i * 4 in (0x50, 0x74) and target == 0xc0:
+            continue
+        if cave_switch and (i * 4, target) == (0x12c, 0x1b4):
             continue
         if hotbox and (i * 4, target) == (0xfc, 0x400):
             continue
@@ -7542,6 +7610,117 @@ def complete_class_table(table, providers, image):
     return slots, handlers
 
 
+def cave_sector_name(folder, key, table, targets):
+    """The sector name precedes the separate FALLING dispatcher switch table."""
+    raw, refs = word_relocations(table)
+    if (table.bank != 'CAVE' or table.name != 'D_CAVE_80146FB8' or table.start != 0x80146fb8
+            or table.size != 168 or raw[:4] != bytes((67, 51, 0, 0)) or set(refs) != set(range(4, 168, 4))
+            or targets[table.bank, table.name][:4] != raw[:4]):
+        raise ValueError('Unexpected CAVE sector boundary')
+    check_storage_words(targets, 'CAVE', 'CaveUseSwitchPair', 0xe8, 0x3c048014, 0x24846fb8, 0x0c020811, 0)
+    check_storage_words(targets, 'CAVE', 'CaveHandleObjectTransition', 0x7c, 0x3c048014, 0x24846fb8)
+    name = '__sf_cave_sector_name'
+    item = Unit('CAVE', dict(name=name, address=table.start, size=3), folder / f'{key}.o', False, {})
+    source = f'.data\n.globl {name}\n{name}:\n.asciz "C3"\n'
+    subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-no-pad-sections', '-o', item.path],
+                   input=source.encode(), check=True)
+    if inspect(item, item.path) != set():
+        raise ValueError('Unexpected sector name references')
+    targets['CAVE', name] = raw[:3]
+    return item
+
+
+def level_table_inputs(folder, key, names, pool, local, targets, levels):
+    """Keep the original 21 initializer pointers and 21 briefing pointers in their own banks."""
+    if [r['level'] for r in levels] != list(range(21)):
+        raise ValueError('Incomplete resident level set')
+    edges = set()
+    for label in ('D_INIT_8014C128', 'sf_enter_briefings_80154648'):
+        i = names['INIT', label]
+        table = pool[i]
+        briefing = label == 'sf_enter_briefings_80154648'
+        data, refs = word_relocations(table)
+        if (table.size != 84 or table.start != (0x80154648 if briefing else 0x8014c128)
+                or data != bytes(84) or set(refs) != set(range(0, 84, 4))):
+            raise ValueError('Unexpected level table')
+        banks = {}
+        for n, row in enumerate(levels):
+            bank = row['bank']
+            addr, = struct.unpack_from('<I', targets['INIT', label], n * 4)
+            alias = f'D_{addr:08X}'
+            name = row['record'] if briefing else MISSION_ENTRIES[n][0]
+            owner = pool[names[bank, name]]
+            if (refs[n * 4] != [(alias, 2, 0, 0)] or table.bindings.get(alias) != addr
+                    or owner.start + (8 if briefing else 0) != addr or owner.code == briefing
+                    or owner.bank != bank or banks.setdefault(alias, bank) != bank):
+                raise ValueError('Wrong bank for level table: ' + alias)
+            edges.add((label, name))
+        if briefing:
+            # LEVSPEC briefing 12 and the CATACOMB initializer for level
+            # 13 share the same runtime address. Scope this one import.
+            old, new = 'D_801475C4', '__sf_levspec_briefing_12'
+            if banks.pop(old, None) != 'LEVSPEC' or refs[48] != [(old, 2, 0, 0)]:
+                raise ValueError('Unexpected briefing collision')
+            banks[new] = 'LEVSPEC'
+            path = folder / f'{key}.o'
+            subprocess.run(['mipsel-linux-gnu-objcopy', '--redefine-sym', old + '=' + new, table.path, path],
+                           check=True)
+            bindings = table.bindings.copy()
+            bindings[new] = bindings.pop(old)
+            table = replace(table, bindings=bindings, path=path)
+            refs[48] = [(new, 2, 0, 0)]
+            if word_relocations(table) != (data, refs):
+                raise ValueError('Changed level relocation')
+            del pool[i]
+            i = key
+            local[i] = inspect(table, path)
+        if local[i] != {(name, 2, 0) for name in banks}:
+            raise ValueError('Unscoped level import')
+        pool[i] = replace(table, level_imports=banks)
+    return edges
+
+
+def enter_inputs(folder, key, units, names, pool, local, targets, bounds, levels):
+    # The first two bytes touched are displaced from the camera base.
+    enter = names['INIT', 'ENTEROverlay']
+    camera, = (k for k, u in pool.items() if u.bank == 'MAIN' and u.storage and u.start == 0x8012d795 and u.size == 2)
+    pointer = 'sf_enter_camera_8012D78C'
+    caller = pool[enter]
+    if (caller.bindings[pointer] != pool[camera].start - 9
+            or {r for r in local[enter] if r[0] == pointer} != {(pointer, 5, 0), (pointer, 6, 0)}):
+        raise ValueError('Unexpected camera argument')
+    local[enter] = {r for r in local[enter] if r[0] != pointer}
+    pool[enter] = replace(caller, peers=caller.peers | {camera})
+    for name, alias, off in (('ENTEROverlay', 'sf_enter_ovlbase_80146630', 0x1c4),
+                             ('LevelLoadData', 'sf_init_level_overlay_80146630', 0x94)):
+        check_storage_words(targets, 'INIT', name, off, 0x3c058014, 0x24a56630, 0x0c005680, 0x24060001)
+        k = names['INIT', name]
+        pool[k] = replace(pool[k], level_imports={alias: 'TITLE'})
+    split = names['MAIN', 'EGSDisplaySubdividePolys']
+    local[split] = split_packet_refs(pool[split], local[split], pool[bounds[0]], pool[bounds[1]], targets)
+    pool[split] = replace(pool[split], peers=pool[split].peers | set(bounds))
+    start = units[names['MAIN', 'SysInit']]
+    memory = pool[names['MAIN', 'EGSMemInit']]
+    check_storage_words(targets, 'MAIN', 'SysInit', 0x24,
+                        0x3c04801f, 0x0c000000 | ((memory.start >> 2) & 0x3ffffff), 0x3484f000)
+    check_storage_words(targets, 'MAIN', 'EGSMemInit', 0, 0x00801021, 0x3c038015, 0x2463c0a8,
+                        0xaf82098c, 0x00431023, 0xaf830980, 0x00431821, 0xaf830984, 0xaf830988)
+    start = replace(start, path=folder / f'{key}.o', widths=start.widths.copy())
+    start.path.write_bytes(units[names['MAIN', 'SysInit']].path.read_bytes())
+    local[key] = inspect(start, start.path, startup_stack=targets['MAIN', 'exe_stack'])
+    if not isinstance(local[key], set):
+        raise ValueError('Open startup inputs')
+    pool[key] = start
+    overlay_call_bytes(start, 0x1e4, 'SfInitOvl_8014D7AC', 0x02002021, pool[enter])
+    for k, (name, addr, _, count, digest) in enumerate(HOG_INPUTS, key + 1):
+        pool[k] = hog_input(folder, k, name, addr, targets['MAIN', name, 'archive'], count, digest, targets)
+        local[k] = set()
+    source = pool.pop(names['CAVE', 'D_CAVE_80146FB8'])
+    pool[key + 4] = cave_sector_name(folder, key + 4, source, targets)
+    local[key + 4] = set()
+    return level_table_inputs(folder, key + 5, names, pool, local, targets, levels)
+
+
 def park_damage_link(folder, units, imports, targets, gp, report, direct, start):
     """Resolve calls to interchangeable overlays without treating them as co-resident."""
     names = {(u.bank, u.name): k for k, u in enumerate(units)}
@@ -7589,8 +7768,10 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
     pool.update(banks['INIT'])
     # Candidate spans remain separate per bank. Retain only transitive
     # dependencies of reviewed class words in the final linker input.
-    for bank, _, _, _ in STATE_CLASSES:
-        pool.update((k, u) for k, u in banks[bank].items() if u.start != 0x80146630)
+    for bank in STATE_HEADERS:
+        if bank != 'TITLE':
+            switched.setdefault(bank, set())
+            pool.update((k, u) for k, u in banks[bank].items() if u.start != 0x80146630)
     for bank, rows in switched.items():
         for name in rows:
             k = names[bank, name]
@@ -7630,6 +7811,9 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
     source = pool.pop(names['CHOPPER', 'D_CHOPPER_801469C0'])
     vector = chopper_zero_vector(folder, vector_key, source, pool[names['CHOPPER', 'ChopperUpdateFlight']], targets)
     pool[vector_key], local[vector_key] = vector, set()
+    init = start + 3
+    level_edges = enter_inputs(folder, init, units, names, pool, local, expected, bounds,
+                               report['INIT']['uncredited_briefings'])
     expected[vector.bank, vector.name] = targets[source.bank, source.name][:vector.size]
     priorities = {}
     for name in (*PARK_SITES, *OBJECT_SITES, *DOOR_SITES):
@@ -7648,7 +7832,7 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
     check_storage_words(targets, 'MAIN', 'CASStartSequence', 0x5e4, 0xaca2001c, 0xacb50020)
     overlay_call_bytes(pool[names['MAIN', 'PlayerFootCB']], 0xe0, 'SfOvlEntry_80148804', 0x324400ff,
                        pool[names['PARK', 'ParkPlayerSplash']])
-    todo.extend((hook, cas))
+    todo.extend((hook, cas, init))
     while todo:
         k = todo.pop()
         if k not in needed:
@@ -7658,7 +7842,9 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
         raise ValueError('Open damage/chained overlay dependencies')
     if trace['edges'][table_key] != class_providers:
         raise ValueError('Incomplete object dispatch table')
-    for bank, _, name, _ in STATE_CLASSES:
+    for bank, name in [(bank, name) for bank, _, name, _ in STATE_CLASSES] + [
+            (row['bank'], name) for row in report['INIT']['uncredited_briefings']
+            for name in (row['record'], MISSION_ENTRIES[row['level']][0])]:
         provider = names[bank, name]
         pending, visited = [provider], set()
         while pending:
@@ -7667,6 +7853,7 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
                 switched[bank].add(pool[k].name)
                 visited.add(k)
                 pending.extend(trace['edges'][k])
+    switched['CAVE'].add('__sf_cave_sector_name')
     for bank, (header, _) in STATE_HEADERS.items():
         if bank != 'TITLE':
             k = names[bank, header]
@@ -7681,13 +7868,17 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
                  if pool[h].bank in switched and pool[k].bank != pool[h].bank}
     multi = names['MAIN', 'ObjectRefMultiSYSPOSTMSG0']
     forwards = {names['MAIN', 'SWITCHObjDispatch']: 0x60c, names['MAIN', 'sub_8008DE28']: 0x358}
+    forwards[names['CAVE', 'CaveTimerCallback']] = 0x160
+    forwards.update({names[bank, name]: site for bank, (name, site) in MULTI_POSTS.items()})
     if (direct.get(multi) != 3 or multi not in callers
             or {k for k in linked if multi in edges[k]} != forwards.keys()):
         raise ValueError('Unexpected class forwarding path')
     for k, offset in forwards.items():
         multi_post_edge(pool[k], offset, pool[multi], 0x24060003, local[k])
     class_edges = {(table.name, name) for _, _, name, _ in STATE_CLASSES}
-    if crossings != class_edges | {('PlayerFootCB', 'ParkPlayerSplash'), ('SysSaveScreen', 'TitleOpenSaveScreen'), ('NPCIQEveryFrame', 'ChopperParticleBreath'), ('NPCIQEveryFrame', 'BaseextParticleBreath'),
+    level_edges.update({('ENTEROverlay', 'titleOverlayId'), ('LevelLoadData', 'titleOverlayId'),
+                        ('EGSDisplaySubdividePolys', 'titleOverlayId')})
+    if crossings != class_edges | level_edges | {('PlayerFootCB', 'ParkPlayerSplash'), ('SysSaveScreen', 'TitleOpenSaveScreen'), ('NPCIQEveryFrame', 'ChopperParticleBreath'), ('NPCIQEveryFrame', 'BaseextParticleBreath'),
                      ('ParticleUpdate', 'ChopperParticleBreath'), ('ParticleUpdate', 'BaseextParticleBreath'),
                      ('D_8010C83C', 'ParkParticleDisplayRain'), ('D_8010C83C', 'BaseextParticleUpdateSnow'),
                      ('TGTObjDispatch', 'Park2SpawnObjectBlast'), ('TGTObjDispatch', 'Park2TriggerLinkedBlast'),
@@ -7701,7 +7892,9 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
         raise ValueError('Unexpected damage overlay crossing')
     movie_calls = {(pool[k].name, pool[h].name) for k in linked for h in edges[k]
                    if pool[k].bank != 'MOVIE' and pool[h].bank == 'MOVIE'}
-    if movie_calls != {('SysLoadOverlay', 'movieOverlayId'), ('SysLoadTextureCacheOverlay', 'movieOverlayId'),
+    if movie_calls != {('EGSDeviceControllerInit', 'MemCardInit'), ('InitStreamRequests', 'movieOverlayId'),
+                       ('EGSDisplayDraw', 'MoviePlayNextFrame'), ('EGSDisplaySubdividePolys', 'movieOverlayId'),
+                       ('SysLoadOverlay', 'movieOverlayId'), ('SysLoadTextureCacheOverlay', 'movieOverlayId'),
                        ('SysStreamTextureCacheOverlay', 'movieOverlayId'), ('SysPlayMovie', 'MovieOpen'),
                        ('SysPlayMovie', 'MovieSetDoubleDecodeBuffers'), ('SysPlayMovie', 'MovieSetStreamBufferNumSectors'),
                        ('SysStopMovie', 'MovieClose'), ('TitleSetupCardScreen', 'MemCardStart')}:
@@ -7741,6 +7934,7 @@ def park_damage_link(folder, units, imports, targets, gp, report, direct, start)
         raise ValueError('Incomplete player and execution paths')
     return dict(image=image + '.elf', level=4, complete_handlers=slots, actions=108, roots=list(PARK_ROOTS),
                 level_handlers=handlers, animation_lists=sorted(animation_lists),
+                initializer_count=21, briefing_count=21, startup=pool[init].size,
                 class_table=f'.u{table_key}', null_slots=[38, 43, 50, 68],
                 banks={b: [f'.{kind}{k}' for k in linked if pool[k].bank == b
                            for kind in ('ut' if pool[k].table else 'u')] for b in switched},

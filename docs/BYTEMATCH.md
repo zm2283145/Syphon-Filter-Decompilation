@@ -946,8 +946,8 @@ them and no CI artifact carries them.
 
 The 1,805 tracked US MAIN functions in `config/ps1_matching.json` span
 691,992 bytes. Of these, 1,497 functions (479,556 bytes) link in
-`MAIN.elf`. Another 305 functions (210,404 bytes) link in full only
-in a specific bank or message context. 3 functions (2,032 bytes)
+`MAIN.elf`. Another 306 functions (210,964 bytes) link in full only
+in a specific bank or message context. 2 functions (1,472 bytes)
 still lack a full linked body. This check requires the function name,
 start address, full section size and SHA-256 to agree with the tracked
 row. A partial entry or call site cannot satisfy it. Repeated copies
@@ -1101,7 +1101,7 @@ the last linked INIT data section at `0x801550E0` as the start of two
 claims no storage there. Later, `EGSMemAvail` passes its result to
 `EGSDisplayMalloc`, which calls the camera allocator with zero in the
 size argument. The `uncredited_display` report keeps these checks
-separate from the ordinary totals. The rest of `ENTEROverlay` stays open.
+separate from the ordinary totals. The switched image checks the full function.
 
 `ClearHeapBelow` subtracts the INIT file length in words. Its original
 HI16 and LO16 relocations resolve to the distance from the first linked
@@ -1155,7 +1155,7 @@ minus-four displacement requires no word before the slot array.
 Zero-initialized (NOBITS) fields are linked only when the startup clear covers
 them and the code reaches them through a direct, width-checked GP access, a
 paired LUI access or a verified indexed queue, array or pointer extent. They
-give no initialized data credit. The MAIN data count excludes 139,983
+give no initialized data credit. The MAIN data count excludes 139,985
 bytes of this storage.
 
 Each overlay can also supply its own NOBITS fields. The linker checks the
@@ -1322,7 +1322,7 @@ also cover the active-sector callback and VRAM page loader. For
 `SysStreamTextureCacheOverlay`, the linker computes `_tcache_size`
 by subtracting the linked TCACHE header address from the SUBWAY header
 address. Both relocations for the 36,864-byte capacity stay in place.
-The five calls leave the rest of `ENTEROverlay` unverified.
+These five call sites are also part of the switched image's complete initializer.
 
 The `<bank>-queue.elf` images test callers of `SysPostMessage` at
 `0x80015364` that set priorities one through four. Each direct call
@@ -1425,15 +1425,35 @@ selects a distinct branch for class 62. Every switch relocation and
 all 14 posts in the two handlers and their movement updates must match.
 The report records these priorities in `INIT.uncredited_doors`.
 
-`PARK2-state.elf` checks eleven mutually exclusive overlays. TITLE,
-PARK2, CHOPPER, BASEEXT, PARK, CAVE, SUBWAY, SUBWAY3, WHOUSE, MUSEUM and
-MUSEUM2 each start at `0x80146630`. GNU ld places their ID words 21,
-17, 12, 9, 16, 11, 13, 15, 20, 18 and 19 at that address with
-`OVERLAY` and keeps the load images separate. `NOCROSSREFS` rejects
+`PARK2-state.elf` checks fourteen mutually exclusive overlays. TITLE,
+PARK2, CHOPPER, BASEEXT, PARK, CAVE, SUBWAY, SUBWAY3, WHOUSE, MUSEUM,
+MUSEUM2, LEVSPEC, CATACOMB and SUBWAY2 each start at `0x80146630`.
+GNU ld places their ID words 21, 17, 12, 9, 16, 11, 13, 15, 20, 18,
+19, 8, 10 and 14 at that address with `OVERLAY` and keeps the load
+images separate. One `NOCROSSREFS_TO` rule per target section rejects
 direct relocations between sections in different banks, including
 local switch tables. The provider lookup checks each bank independently.
 A MAIN import in this range needs a reviewed caller, symbol and bank.
 The ordinary images retain their original overlap and alias checks.
+
+The same image checks all 560 bytes of `SysInit` and its call to
+`ENTEROverlay`. The application passes a literal heap ceiling of
+`0x801FF000` to `EGSMemInit`. Only the switched image accepts this
+instruction pair with the original JAL relocation, stack header
+(`0x801FFFF0`, offset zero) and heap boundary stores. The packet
+midpoint is derived from the texture cache bounds. The camera
+allocation checks just the two bytes at offsets 9 and 10 from its
+argument. SUBWAY's exit movie contributes 18 bytes of witnessed
+fields with a two-byte gap. These checks add no initialized data.
+
+Both INIT tables retain all 21 relocations. The level 12 LEVSPEC
+briefing and the level 13 CATACOMB initializer share address
+`0x801475C4`. A local copy of the briefing input renames that import
+and verifies the original offsets, relocation types and addends.
+The linker resolves every entry to its own bank's record or complete
+initializer. In CAVE the three-byte sector string `C3` ends before
+the separate compiler switch table. The HOG directories use the
+same authenticated executable spans as `INIT-hogs.elf`.
 
 The guard in `DamageGOBJ` requires level 4 for its call to
 `Park2PlayEncounterLine`. The level-to-bank mapping, branch targets,
