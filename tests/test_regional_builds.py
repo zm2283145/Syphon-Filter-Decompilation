@@ -187,7 +187,8 @@ def test_regional_projection_preserves_original_asm_and_overlay_guard_metadata()
                original_inline_asm='scratchpad_stack_switch',
                original_inline_asm_ranges=[['0x80010000', '0x80010010'], ['0x80010010', '0x80010018']],
                overlay_calls=[dict(name='BankEntry', bank='FIXTURE', call_sites=['0x80010004'])])
-    config = regional_lib.matching_config(version, dict(functions=[row]))
+    # sdk=[]: the fixture ledger is not the real ledger, so leave the version's SDK manifest out
+    config = regional_lib.matching_config(version, dict(functions=[row]), sdk=[])
     assert config['functions'] == [row]
     assert config['overlay_matching_inventory'] == version['overlay_matching_inventory']
     assert config['overlay_scope_inventory'] == version['overlay_scope_inventory']
