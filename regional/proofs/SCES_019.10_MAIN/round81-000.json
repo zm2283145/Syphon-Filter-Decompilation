@@ -1,0 +1,565 @@
+{
+ "schema_version": 1,
+ "version": "SCES_019.10_MAIN",
+ "executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
+ "published_us_pin": "ff726d99faae20005b65118a4ad90b258a9e29ab",
+ "common_evidence": {
+  "us_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+  "us_gp": "0x80115C68",
+  "regional_gp": "0x801168fc",
+  "source_pin_status": "local commit on codex/sf1-italian-082806a4; not yet published",
+  "method": "Compile the PAL-selected shared C twice without cache at the regional address and require identical .c/.i/.s/.o/.elf outputs, a linked body equal to the original, every compiler data block equal to its original bytes, and every named relocation resolved to the recorded regional binding. Entry identity uses direct calls from same-named callers in both the US and regional originals, or the startup call for main.",
+  "credit": "Regional C selected by the PAL version switches. The same source serves all five PAL releases; per-release totals must not be summed. No data, SDK, overlay or link credit."
+ },
+ "functions": [
+  {
+   "name": "ServiceCallbacks",
+   "proof": {
+    "round": "round81",
+    "published_us_pin": "ff726d99faae20005b65118a4ad90b258a9e29ab",
+    "full_function_sha256": "1b397d9c8827916a5d653f7c5d879ea03a9ddac198f2e11c0d87ad37126822ad",
+    "us_address": "0x800D87E0",
+    "address": "0x800d8fe0",
+    "size": 1012,
+    "us_sha256": "7011bb8f2e7f6beedf6328c1bc92f8ef2f13e7c0760159d9a1472429853043e6",
+    "regional_differs_from_us": true,
+    "source_change": "pal_selected_source",
+    "original_entry_evidence": {
+     "regional_direct_calls": [],
+     "us_direct_calls": [],
+     "paired_caller_names": [],
+     "credited_regional_callers": [],
+     "regional_pointer_slots": [],
+     "prior_inventory_entry": {
+      "address": "0x800D8FE0",
+      "name": "unidentified_code_800D8FE0",
+      "evidence": [
+       "unidentified_boundary_after_shared_C_function"
+      ]
+     },
+     "paired_neighbours": [
+      {
+       "side": "before",
+       "name": "EmergencyPrintNum"
+      },
+      {
+       "side": "after",
+       "name": "EGSDeviceCounterInitSystemClock"
+      }
+     ],
+     "us_pointer_slots": [],
+     "paired_pointer_tables": [],
+     "size_paired_context": [],
+     "unique_bodies": {
+      "regional": 1,
+      "us": 1
+     }
+    },
+    "named_relocations": [
+     {
+      "symbol": "lastCounterTick",
+      "kind": "GPREL16",
+      "offsets": [
+       0
+      ],
+      "addend": 0,
+      "regional": "0x80117190"
+     },
+     {
+      "symbol": "lastCounterTickSort",
+      "kind": "GPREL16",
+      "offsets": [
+       4
+      ],
+      "addend": 0,
+      "regional": "0x8011718c"
+     },
+     {
+      "symbol": "SfProtectStartTick",
+      "kind": "GPREL16",
+      "offsets": [
+       36
+      ],
+      "addend": 0,
+      "regional": "0x801171a0"
+     },
+     {
+      "symbol": "lastCounterTick",
+      "kind": "GPREL16",
+      "offsets": [
+       44
+      ],
+      "addend": 0,
+      "regional": "0x80117190"
+     },
+     {
+      "symbol": "SfProtectFired",
+      "kind": "GPREL16",
+      "offsets": [
+       56
+      ],
+      "addend": 0,
+      "regional": "0x801171b2"
+     },
+     {
+      "symbol": "SfProtectTimeoutHook",
+      "kind": "GPREL16",
+      "offsets": [
+       84
+      ],
+      "addend": 0,
+      "regional": "0x801171ac"
+     },
+     {
+      "symbol": "SfProtectSavedRa",
+      "kind": "GPREL16",
+      "offsets": [
+       108
+      ],
+      "addend": 0,
+      "regional": "0x801171a8"
+     },
+     {
+      "symbol": "SfProtectFired",
+      "kind": "GPREL16",
+      "offsets": [
+       116
+      ],
+      "addend": 0,
+      "regional": "0x801171b2"
+     },
+     {
+      "symbol": "EGSDeviceProtectReturn",
+      "kind": "HI16/LO16",
+      "offsets": [
+       120,
+       124
+      ],
+      "addend": 0,
+      "regional": "0x800c7e78"
+     },
+     {
+      "symbol": "HANG",
+      "kind": "GPREL16",
+      "offsets": [
+       136
+      ],
+      "addend": 0,
+      "regional": "0x801171b0"
+     },
+     {
+      "symbol": "SfHangClearRect",
+      "kind": "HI16/LO16",
+      "offsets": [
+       164,
+       168
+      ],
+      "addend": 0,
+      "regional": "0x801171c0"
+     },
+     {
+      "symbol": "ResetGraph",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       216
+      ],
+      "addend": 0,
+      "regional": "0x800e58cc"
+     },
+     {
+      "symbol": "GsSwapDispBuff",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       224
+      ],
+      "addend": 0,
+      "regional": "0x800e9cac"
+     },
+     {
+      "symbol": "ClearImage",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       244
+      ],
+      "addend": 0,
+      "regional": "0x800e5dcc"
+     },
+     {
+      "symbol": "DrawSync",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       252
+      ],
+      "addend": 0,
+      "regional": "0x800e5c48"
+     },
+     {
+      "symbol": "",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       260
+      ],
+      "addend": 516,
+      "regional": "0x800d91e4"
+     },
+     {
+      "symbol": "SfHangDigitSprite",
+      "kind": "HI16/LO16",
+      "offsets": [
+       284,
+       288
+      ],
+      "addend": 0,
+      "regional": "0x8010ee4c"
+     },
+     {
+      "symbol": "SetSprt",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       292
+      ],
+      "addend": 0,
+      "regional": "0x800e8bfc"
+     },
+     {
+      "symbol": "GetClut",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       304
+      ],
+      "addend": 0,
+      "regional": "0x800e8b9c"
+     },
+     {
+      "symbol": "SfHangDigitSprite",
+      "kind": "HI16/LO16",
+      "offsets": [
+       324,
+       328
+      ],
+      "addend": 14,
+      "regional": "0x8010ee5a"
+     },
+     {
+      "symbol": "SfHangDigitSprite",
+      "kind": "HI16/LO16",
+      "offsets": [
+       336,
+       340
+      ],
+      "addend": 8,
+      "regional": "0x8010ee54"
+     },
+     {
+      "symbol": "SfHangDigitSprite",
+      "kind": "HI16/LO16",
+      "offsets": [
+       348,
+       352
+      ],
+      "addend": 10,
+      "regional": "0x8010ee56"
+     },
+     {
+      "symbol": "GetTPage",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       356
+      ],
+      "addend": 0,
+      "regional": "0x800e8b5c"
+     },
+     {
+      "symbol": "SfHangDrawMode",
+      "kind": "HI16/LO16",
+      "offsets": [
+       364,
+       368
+      ],
+      "addend": 0,
+      "regional": "0x80123040"
+     },
+     {
+      "symbol": "SetDrawMode",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       388
+      ],
+      "addend": 0,
+      "regional": "0x800e6b1c"
+     },
+     {
+      "symbol": "DrawPrim",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       396
+      ],
+      "addend": 0,
+      "regional": "0x800e61e0"
+     },
+     {
+      "symbol": "DrawSync",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       404
+      ],
+      "addend": 0,
+      "regional": "0x800e5c48"
+     },
+     {
+      "symbol": "EmergencyPrintNum",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       420
+      ],
+      "addend": 0,
+      "regional": "0x800d8ee4"
+     },
+     {
+      "symbol": "SfHangDigitSprite",
+      "kind": "HI16/LO16",
+      "offsets": [
+       428,
+       432
+      ],
+      "addend": 8,
+      "regional": "0x8010ee54"
+     },
+     {
+      "symbol": "SfHangDigitSprite",
+      "kind": "HI16/LO16",
+      "offsets": [
+       444,
+       448
+      ],
+      "addend": 8,
+      "regional": "0x8010ee54"
+     },
+     {
+      "symbol": "EmergencyPrintNum",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       456
+      ],
+      "addend": 0,
+      "regional": "0x800d8ee4"
+     },
+     {
+      "symbol": "SfHangDigitSprite",
+      "kind": "HI16/LO16",
+      "offsets": [
+       464,
+       468
+      ],
+      "addend": 8,
+      "regional": "0x8010ee54"
+     },
+     {
+      "symbol": "SfHangDigitSprite",
+      "kind": "HI16/LO16",
+      "offsets": [
+       480,
+       484
+      ],
+      "addend": 8,
+      "regional": "0x8010ee54"
+     },
+     {
+      "symbol": "EmergencyPrintNum",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       492
+      ],
+      "addend": 0,
+      "regional": "0x800d8ee4"
+     },
+     {
+      "symbol": "ResetGraph",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       500
+      ],
+      "addend": 0,
+      "regional": "0x800e58cc"
+     },
+     {
+      "symbol": "GsSwapDispBuff",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       508
+      ],
+      "addend": 0,
+      "regional": "0x800e9cac"
+     },
+     {
+      "symbol": "EGSDeviceControllerPoll",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       516
+      ],
+      "addend": 0,
+      "regional": "0x800d8ae4"
+     },
+     {
+      "symbol": "EGSDeviceControllerRead",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       528
+      ],
+      "addend": 0,
+      "regional": "0x800d8ce8"
+     },
+     {
+      "symbol": "MainLoop",
+      "kind": "HI16/LO16",
+      "offsets": [
+       764,
+       768
+      ],
+      "addend": 0,
+      "regional": "0x80014b18"
+     },
+     {
+      "symbol": "gSysHaltState",
+      "kind": "HI16/LO16",
+      "offsets": [
+       780,
+       784
+      ],
+      "addend": 0,
+      "regional": "0x80116910"
+     },
+     {
+      "symbol": "gSystemState",
+      "kind": "HI16/LO16",
+      "offsets": [
+       792,
+       796
+      ],
+      "addend": 0,
+      "regional": "0x8011690c"
+     },
+     {
+      "symbol": "",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       800
+      ],
+      "addend": 844,
+      "regional": "0x800d932c"
+     },
+     {
+      "symbol": "EGSEmergencyBreak",
+      "kind": "HI16/LO16",
+      "offsets": [
+       816,
+       820
+      ],
+      "addend": 0,
+      "regional": "0x800c7d8c"
+     },
+     {
+      "symbol": "gEmergencyRA",
+      "kind": "HI16/LO16",
+      "offsets": [
+       828,
+       832
+      ],
+      "addend": 0,
+      "regional": "0x800c7d88"
+     },
+     {
+      "symbol": "HANG",
+      "kind": "GPREL16",
+      "offsets": [
+       844
+      ],
+      "addend": 0,
+      "regional": "0x801171b0"
+     },
+     {
+      "symbol": "SfSystemTickEnable",
+      "kind": "GPREL16",
+      "offsets": [
+       848
+      ],
+      "addend": 0,
+      "regional": "0x8011715c"
+     },
+     {
+      "symbol": "sf_clock_opaque_word0",
+      "kind": "GPREL16",
+      "offsets": [
+       864
+      ],
+      "addend": 0,
+      "regional": "0x80117484"
+     },
+     {
+      "symbol": "sf_clock_opaque_word0",
+      "kind": "GPREL16",
+      "offsets": [
+       876
+      ],
+      "addend": 0,
+      "regional": "0x80117484"
+     },
+     {
+      "symbol": "sf_counter_list",
+      "kind": "GPREL16",
+      "offsets": [
+       880
+      ],
+      "addend": 0,
+      "regional": "0x80117488"
+     },
+     {
+      "symbol": "sf_counter_lock",
+      "kind": "GPREL16",
+      "offsets": [
+       896
+      ],
+      "addend": 0,
+      "regional": "0x8011748c"
+     },
+     {
+      "symbol": "sf_counter_lock",
+      "kind": "GPREL16",
+      "offsets": [
+       912
+      ],
+      "addend": 0,
+      "regional": "0x8011748c"
+     },
+     {
+      "symbol": "",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       956
+      ],
+      "addend": 972,
+      "regional": "0x800d93ac"
+     },
+     {
+      "symbol": "sf_counter_lock",
+      "kind": "GPREL16",
+      "offsets": [
+       980
+      ],
+      "addend": 0,
+      "regional": "0x8011748c"
+     }
+    ],
+    "regional_unlinked_text_sha256": "7c0714ee2f46431286163ba5a9d711b99b6d92bcedaea8f27d2a7389716cacd4",
+    "regional_object_sha256": "72c7b2f4dfbd9b8f2dbb3252d8437669e41e046335c3b51b138dab12846b0ab1",
+    "two_uncached_builds_identical": [
+     "function.c",
+     "function.i",
+     "function.s",
+     "function.o",
+     "function.elf"
+    ]
+   }
+  }
+ ]
+}

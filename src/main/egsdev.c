@@ -625,10 +625,19 @@ void EmergencyPrintNum(uint8_t *sprite, uint32_t n, int32_t digits)
 }
 #endif
 
-/* 0x800D87E0: ServiceCallbacks (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). VSync service routine. Retail replaces the prototype hang screen with an EGSDeviceProtectedCall watchdog: once the armed start tick is more than one tick old it runs the optional timeout hook, marks the call fired and redirects the interrupted thread (BIOS context at 0x110) to EGSDeviceProtectReturn with the saved ra. Then advances the system tick when enabled and services the countdown list under sf_counter_lock, calling each entry's routine when its count reaches 1 and reloading the count. The address-only label sf_clock_service_address is kept as an alias. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
+/* 0x800D87E0: ServiceCallbacks (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). VSync service routine. Retail replaces the prototype hang screen with an EGSDeviceProtectedCall watchdog: once the armed start tick is more than one tick old it runs the optional timeout hook, marks the call fired and redirects the interrupted thread (BIOS context at 0x110) to EGSDeviceProtectReturn with the saved ra. Then advances the system tick when enabled and services the countdown list under sf_counter_lock, calling each entry's routine when its count reaches 1 and reloading the count. The address-only label sf_clock_service_address is kept as an alias. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation.
+ * PAL Italian, English and Spanish add a hang screen: when the sort tick has not followed the counter
+ * tick for SF_HANG_TICKS ticks the screen is cleared, and on the next tick the interrupted thread's
+ * pc, ra and sp are printed. Pad button 11 then restarts MainLoop with a fresh stack and system
+ * state 2; button 8 resumes the thread through EGSEmergencyBreak. */
 #ifdef SF_PS1_MATCHING
 void ServiceCallbacks(void)
 {
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_S)
+#define SF_HANG_TICKS 1201
+#elif defined(SF_VERSION_PAL_E)
+#define SF_HANG_TICKS 0x8000
+#endif
     typedef struct SfCounter {
         void (*fn)(void);
         int32_t period;
@@ -642,10 +651,63 @@ void ServiceCallbacks(void)
     extern uint8_t SfSystemTickEnable;
     extern uint32_t sfSystemTick __asm__("sf_clock_opaque_word0");
     extern void EGSDeviceProtectReturn(void);
+#ifdef SF_HANG_TICKS
+    typedef struct {
+        int16_t x;
+        int16_t y;
+        int16_t w;
+        int16_t h;
+    } SfHangRect;
+    typedef struct {
+        uint8_t tag[8];
+        int16_t x;
+        int16_t y;
+        uint8_t u;
+        uint8_t v;
+        uint16_t clut;
+        int16_t w;
+        int16_t h;
+    } SfHangSprite;
+    extern SfHangRect SfHangClearRect[];
+    extern SfHangSprite SfHangDigitSprite;
+    extern uint8_t SfHangDrawMode[];
+    extern uint32_t gEmergencyRA[];
+    extern void EGSEmergencyBreak(void);
+    extern void MainLoop(void);
+    extern int32_t sfHangSystemState[] __asm__("gSystemState");
+    extern uint8_t sfHangHaltState[] __asm__("gSysHaltState");
+    extern int ResetGraph(int mode);
+    extern void GsSwapDispBuff(void);
+    extern void SetSprt(void *p);
+    extern uint16_t GetClut(int x, int y);
+    extern void SetDrawMode(void *p, int dfe, int dtd, int tpage, void *tw);
+    extern void DrawPrim(void *p);
+#endif
     uint32_t *tc = *(uint32_t **)0x110;
+#ifdef SF_HANG_TICKS
+    uint32_t elapsed = lastCounterTick - lastCounterTickSort;
+#endif
     SfCounter *cb;
     SfCounter *next;
     uint32_t start = SfProtectStartTick;
+#ifdef SF_HANG_TICKS
+    SfHangRect rect;
+    uint8_t *pad;
+    auto inline int32_t sf_hang_button(uint8_t *bits, int32_t bit)
+    {
+        uintptr_t misalign = (uintptr_t)bits & 3;
+        int32_t word;
+        int32_t mask;
+
+        if (misalign != 0) {
+            bit += misalign * 8;
+            bits = (uint8_t *)((uintptr_t)bits & ~(uintptr_t)3);
+        }
+        word = bit >> 5;
+        mask = 1 << (bit & 31);
+        return (((uint32_t *)bits)[word] & mask) != 0;
+    }
+#endif
 
     lastCounterTick++;
     if (start != 0 && !SfProtectFired && start + 1 < (uint32_t)lastCounterTick) {
@@ -655,6 +717,50 @@ void ServiceCallbacks(void)
         tc[34] = (uint32_t)EGSDeviceProtectReturn;
         tc[33] = SfProtectSavedRa;
     }
+#ifdef SF_HANG_TICKS
+    if (HANG == 0 && elapsed > SF_HANG_TICKS - 1) {
+        rect = SfHangClearRect[0];
+        if (elapsed == SF_HANG_TICKS) {
+            ResetGraph(1);
+            GsSwapDispBuff();
+            ClearImage((void *)&rect, 20, 20, 40);
+            DrawSync(0);
+        } else if (elapsed < SF_HANG_TICKS + 2) {
+            SetSprt(&SfHangDigitSprite);
+            SfHangDigitSprite.clut = GetClut(768, 483);
+            SfHangDigitSprite.x = -170;
+            SfHangDigitSprite.y = 100;
+            SetDrawMode(SfHangDrawMode, 0, 0, (uint16_t)GetTPage(1, 1, 832, 0), 0);
+            DrawPrim(SfHangDrawMode);
+            DrawSync(0);
+            EmergencyPrintNum((uint8_t *)&SfHangDigitSprite, tc[34], 8);
+            SfHangDigitSprite.x += 20;
+            EmergencyPrintNum((uint8_t *)&SfHangDigitSprite, tc[33], 8);
+            SfHangDigitSprite.x += 20;
+            EmergencyPrintNum((uint8_t *)&SfHangDigitSprite, tc[31], 8);
+            ResetGraph(1);
+            GsSwapDispBuff();
+        }
+        EGSDeviceControllerPoll();
+        EGSDeviceControllerRead(&pad, 0);
+        if (sf_hang_button(pad + 4, 8) || sf_hang_button(pad + 4, 11)) {
+            if (sf_hang_button(pad + 4, 11)) {
+                tc[31] = 0x807FFFF8;
+                tc[34] = (uint32_t)MainLoop;
+                sfHangHaltState[0] = 2;
+                sfHangSystemState[0] = 2;
+            } else {
+                uint32_t ra = tc[33];
+                uint32_t pc = tc[34];
+
+                tc[34] = (uint32_t)EGSEmergencyBreak;
+                gEmergencyRA[0] = ra;
+                tc[33] = pc;
+            }
+            HANG = 1;
+        }
+    }
+#endif
     if (SfSystemTickEnable == 1)
         sfSystemTick++;
     cb = sf_counter_list;
@@ -672,6 +778,7 @@ void ServiceCallbacks(void)
         } while (cb != NULL);
         sf_counter_lock = 0;
     }
+#undef SF_HANG_TICKS
 }
 #endif
 
