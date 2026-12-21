@@ -1879,7 +1879,28 @@ inexact build (`PlayXADirectByIDwCB`), four without entry evidence and
 three non-unique bodies.
 
 State, remaining classification and next steps:
-[Japan handoff](JAPAN_HANDOFF_2026-12-20.md).
+[Japan handoff](JAPAN_HANDOFF_2026-12-21.md) (earlier:
+[2026-12-20](JAPAN_HANDOFF_2026-12-20.md)).
+
+## Japan round 26 (2026-12-21)
+
+| Japan | Functions | Code bytes | Share of 818,168 |
+| --- | ---: | ---: | ---: |
+| Before | 2,151 / 2,377 | 700,416 | 85.61% |
+| Round26 shared C | +9 | +2,240 | |
+| After | 2,160 / 2,379 | 702,656 | 85.88% |
+
+**Shared C** (`round26-000.json`). Nine published US C routines whose
+unchanged source compiles exactly under `SF_VERSION_NTSC_J` at the paired
+Japanese address: `SysStatePop`, `GameFuzzyXZDistancePoint2Point`,
+`sub_8001747C`, `SoundRegisterVABCompleteCallback`, `SetXACallbackFunction`,
+`PlayXADirectByIDwCB`, `EGSDisplayFlashlightOffInterrupt`,
+`EGSDeviceControllerRead` and `sub_800D3100` (which keeps its US forcing
+labels and `srav_sites`, shifted to the Japanese address). Each was built
+twice without cache; each has paired neighbours and an earlier inventory
+entry. No source changed. Two new inventory starts raise the provisional
+count from 2,377 to 2,379. Left out: five tiny bodies that occur at more
+than one place, and `sub_800CDE88`, which does not build exactly.
 
 ## CI: regional jobs manual-only (2026-12-13)
 

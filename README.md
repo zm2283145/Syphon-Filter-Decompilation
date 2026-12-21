@@ -47,7 +47,7 @@ retail-publication prerequisites or additional unique reconstruction credit.
 | --- | --- | ---: | ---: |
 | US supplied base | `SCUS_942.40_MAIN` | 2,356 / 2,356 | 817,724 / 817,724 (100%, including assembly and SDK) |
 | US v1.1 (verified identical input) | `SCUS_942.40_REV1_MAIN` | 2,356 / 2,356 | 817,724 / 817,724 (100%, shared US inventory) |
-| Japan | `SLPS_022.16_MAIN` | 2,151 / 2,377 | 700,416 / 818,168 (85.61%, 44 / 15,596 hand-written assembly, 473 / 94,180 SDK) |
+| Japan | `SLPS_022.16_MAIN` | 2,160 / 2,379 | 702,656 / 818,168 (85.88%, 44 / 15,596 hand-written assembly, 473 / 94,180 SDK) |
 | PAL English | `SCES_019.10_MAIN` | 2,207 / 2,390 | 743,176 / 819,316 (90.71%, 64 / 34,000 hand-written assembly, 474 / 94,196 SDK) |
 | PAL French | `SCES_019.11_MAIN` | 2,209 / 2,389 | 744,464 / 817,600 (91.05%, 64 / 34,000 hand-written assembly, 474 / 94,196 SDK) |
 | PAL German | `SCES_019.12_MAIN` | 2,194 / 2,389 | 736,196 / 817,572 (90.05%, 64 / 34,000 hand-written assembly, 461 / 88,212 SDK) |
