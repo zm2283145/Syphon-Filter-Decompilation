@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 88.764206,
+    "fuzzy_match_percent": 90.993416,
     "total_code": "820200",
-    "matched_code": "728044",
-    "matched_code_percent": 88.764206,
+    "matched_code": "746328",
+    "matched_code_percent": 90.993416,
     "matched_data_percent": 100.0,
-    "total_functions": 2394,
-    "matched_functions": 2198,
-    "matched_functions_percent": 91.81287,
+    "total_functions": 2399,
+    "matched_functions": 2217,
+    "matched_functions_percent": 92.413506,
     "complete_data_percent": 100.0,
-    "total_units": 2280
+    "total_units": 2292
   },
   "units": [
     {
@@ -36546,11 +36546,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_80078654",
+      "name": "core/LOSSetupGTE",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "436",
+        "matched_code": "436",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -36558,20 +36563,22 @@
         {
           "name": ".text",
           "size": "436",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_80078654",
+          "name": "LOSSetupGTE",
           "size": "436",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/asm/los_setup_gte.s",
         "progress_categories": [
           "core"
         ]
@@ -50875,11 +50882,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800C799C",
+      "name": "core/GTEMath_VectorNormal",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "304",
+        "matched_code": "304",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -50887,20 +50899,22 @@
         {
           "name": ".text",
           "size": "304",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800C799C",
+          "name": "GTEMath_VectorNormal",
           "size": "304",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/asm/gte_math_vector_normal.s",
         "progress_categories": [
           "core"
         ]
@@ -51026,31 +51040,174 @@
     {
       "name": "core/__unrecovered_range_800C7F68",
       "measures": {
-        "total_code": "372",
+        "total_code": "4",
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "372",
+          "size": "4",
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "unidentified_code_800C7F68",
-          "size": "28",
+          "size": "4",
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/EGSEmergencyBreak",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "24",
+        "matched_code": "24",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800C7F84",
-          "size": "344",
+          "name": ".text",
+          "size": "24",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSEmergencyBreak",
+          "size": "24",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "28"
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/asm/egs_emergency_break.s",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/EGSDeviceProtectedCall",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "212",
+        "matched_code": "212",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "212",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDeviceProtectedCall",
+          "size": "212",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/asm/egs_device_protected_call.s",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/EGSDeviceProtectReturn",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "120",
+        "matched_code": "120",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "120",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDeviceProtectReturn",
+          "size": "120",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/asm/egs_device_protect_return.s",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_800C80D0",
+      "measures": {
+        "total_code": "12",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "12",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "unidentified_code_800C80D0",
+          "size": "12",
+          "metadata": {},
+          "address": "0"
         }
       ],
       "metadata": {
@@ -56676,16 +56833,16 @@
     {
       "name": "core/__unrecovered_range_800CE6A4",
       "measures": {
-        "total_code": "5924",
+        "total_code": "3868",
         "matched_data_percent": 100.0,
-        "total_functions": 4,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "5924",
+          "size": "3868",
           "metadata": {}
         }
       ],
@@ -56695,29 +56852,128 @@
           "size": "3868",
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_800CF5C0",
-          "size": "712",
-          "metadata": {},
-          "address": "3868"
-        },
-        {
-          "name": "sub_800CF888",
-          "size": "120",
-          "metadata": {},
-          "address": "4580"
-        },
-        {
-          "name": "sub_800CF900",
-          "size": "1224",
-          "metadata": {},
-          "address": "4700"
         }
       ],
       "metadata": {
         "complete": false,
         "source_path": "src/xport",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/EGSDisplayTMDSetupGTE",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "712",
+        "matched_code": "712",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "712",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDisplayTMDSetupGTE",
+          "size": "712",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/asm/egs_display_tmd_setup_gte.s",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/EGSDisplayTMDOnScreen",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "120",
+        "matched_code": "120",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "120",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDisplayTMDOnScreen",
+          "size": "120",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/asm/egs_display_tmd_on_screen.s",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/EGSDisplaySortGMD",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "1224",
+        "matched_code": "1224",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1224",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDisplaySortGMD",
+          "size": "1224",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/asm/egs_display_sort_gmd.s",
         "progress_categories": [
           "core"
         ]
@@ -57504,11 +57760,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800D1E24",
+      "name": "core/EGSRotMatYXZ",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "656",
+        "matched_code": "656",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -57516,20 +57777,22 @@
         {
           "name": ".text",
           "size": "656",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800D1E24",
+          "name": "EGSRotMatYXZ",
           "size": "656",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/asm/egs_rot_mat_yxz.s",
         "progress_categories": [
           "core"
         ]
@@ -57653,11 +57916,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800D23FC",
+      "name": "core/EGSDisplaySortHMD",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "1416",
+        "matched_code": "1416",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -57665,20 +57933,22 @@
         {
           "name": ".text",
           "size": "1416",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800D23FC",
+          "name": "EGSDisplaySortHMD",
           "size": "1416",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/asm/egs_display_sort_hmd.s",
         "progress_categories": [
           "core"
         ]
@@ -57724,11 +57994,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800D2C40",
+      "name": "core/EGSDisplaySortSmallHMD",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "1068",
+        "matched_code": "1068",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -57736,20 +58011,22 @@
         {
           "name": ".text",
           "size": "1068",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800D2C40",
+          "name": "EGSDisplaySortSmallHMD",
           "size": "1068",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/asm/egs_display_sort_small_hmd.s",
         "progress_categories": [
           "core"
         ]
@@ -57836,16 +58113,16 @@
     {
       "name": "core/__unrecovered_range_800D33F0",
       "measures": {
-        "total_code": "1148",
+        "total_code": "28",
         "matched_data_percent": 100.0,
-        "total_functions": 3,
+        "total_functions": 1,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "1148",
+          "size": "28",
           "metadata": {}
         }
       ],
@@ -57855,18 +58132,116 @@
           "size": "28",
           "metadata": {},
           "address": "0"
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/xport",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/EGSDisplayFindHMDBoneNormalFacing",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "484",
+        "matched_code": "484",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
         {
-          "name": "sub_800D340C",
+          "name": ".text",
           "size": "484",
-          "metadata": {},
-          "address": "28"
-        },
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
-          "name": "sub_800D35F0",
-          "size": "636",
+          "name": "EGSDisplayFindHMDBoneNormalFacing",
+          "size": "484",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "512"
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/asm/egs_display_find_hmd_bone_normal_facing.s",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/EGSDisplayFindAnimBoneVertexNearAndFacing",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "632",
+        "matched_code": "632",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "632",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDisplayFindAnimBoneVertexNearAndFacing",
+          "size": "632",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/asm/egs_display_find_anim_bone_vertex_near_and_facing.s",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/__unrecovered_range_800D3868",
+      "measures": {
+        "total_code": "4",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "4",
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "unidentified_code_800D3868",
+          "size": "4",
+          "metadata": {},
+          "address": "0"
         }
       ],
       "metadata": {
@@ -57988,11 +58363,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800D41F4",
+      "name": "core/iegsDisplay_800D39D8",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "436",
+        "matched_code": "436",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -58000,20 +58380,22 @@
         {
           "name": ".text",
           "size": "436",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800D41F4",
+          "name": "iegsDisplay_800D39D8",
           "size": "436",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/asm/iegs_display_800d39d8.s",
         "progress_categories": [
           "core"
         ]
@@ -58215,11 +58597,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800D48C0",
+      "name": "core/iegsDisplay_800D40A4",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "5504",
+        "matched_code": "5504",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -58227,20 +58614,22 @@
         {
           "name": ".text",
           "size": "5504",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800D48C0",
+          "name": "iegsDisplay_800D40A4",
           "size": "5504",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/asm/iegs_display_800d40a4.s",
         "progress_categories": [
           "core"
         ]
@@ -58403,38 +58792,117 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800D61E8",
+      "name": "core/iegsDisplay_800D59CC",
       "measures": {
-        "total_code": "4108",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "388",
+        "matched_code": "388",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "4108",
+          "size": "388",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800D61E8",
+          "name": "iegsDisplay_800D59CC",
           "size": "388",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_800D636C",
-          "size": "3720",
-          "metadata": {},
-          "address": "388"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/asm/iegs_display_800d59cc.s",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/iegsDisplay_800D5B50",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "3600",
+        "matched_code": "3600",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "3600",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "iegsDisplay_800D5B50",
+          "size": "3600",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/asm/iegs_display_800d5b50.s",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/EGSDisplayEMDOnScreen",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "120",
+        "matched_code": "120",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "120",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSDisplayEMDOnScreen",
+          "size": "120",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/asm/egs_display_emd_on_screen.s",
         "progress_categories": [
           "core"
         ]
@@ -58519,11 +58987,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800D7430",
+      "name": "core/EGSDisplayLOSSectorPolys",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "828",
+        "matched_code": "828",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -58531,20 +59004,22 @@
         {
           "name": ".text",
           "size": "828",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800D7430",
+          "name": "EGSDisplayLOSSectorPolys",
           "size": "828",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/asm/egs_display_los_sector_polys.s",
         "progress_categories": [
           "core"
         ]
@@ -89058,16 +89533,16 @@
       "id": "core",
       "name": "Main executable",
       "measures": {
-        "fuzzy_match_percent": 88.74258,
+        "fuzzy_match_percent": 90.976074,
         "total_code": "818624",
-        "matched_code": "726468",
-        "matched_code_percent": 88.74257,
+        "matched_code": "744752",
+        "matched_code_percent": 90.976074,
         "matched_data_percent": 100.0,
-        "total_functions": 2385,
-        "matched_functions": 2189,
-        "matched_functions_percent": 91.78197,
+        "total_functions": 2390,
+        "matched_functions": 2208,
+        "matched_functions_percent": 92.38493,
         "complete_data_percent": 100.0,
-        "total_units": 2271
+        "total_units": 2283
       }
     },
     {

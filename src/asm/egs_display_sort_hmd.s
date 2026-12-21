@@ -145,7 +145,11 @@ EGSDisplaySortHMD:
 	mtc2	$zero, $8
 	addu	$t9, $v1, $zero
 	lui	$t6, 0xff00
+.ifdef SF_VERSION_PAL_G
+	ori	$t6, $t6, 0xff00		# German retail: mask 0xFF00FF00
+.else
 	ori	$t6, $t6, 0xff
+.endif
 .LEGSDisplaySortHMD_1DEC:
 	lwc2	$0, 0($fp)
 	lwc2	$1, 4($fp)

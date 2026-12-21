@@ -12,6 +12,7 @@ Local reuse caches checked objects; linking and byte validation always run.
 """
 import argparse
 import json
+import re
 import os
 from pathlib import Path
 import subprocess
@@ -22,6 +23,7 @@ import struct
 from regional_lib import BUILD, ROOT, defines, ledger_for, load_versions, matching_config, sha, write_json
 from bootstrap_matching import bootstrap, linux_run
 from elf32 import function_bytes, read_elf, write_text_elf
+from native_link import symbolic_source
 from matching import (ASM_FLAGS, asm_source_path, check_overlay_call_sites, compiler_flags_for, linker_script,
                       rodata_slots, rodata_status, source_bodies, split_rodata_asm)
 from matching_cache import cache_key, remember, reusable, tool_fingerprints
@@ -142,6 +144,34 @@ def relative(path):
     return path.relative_to(ROOT).as_posix()
 
 
+NATIVE_DATA = re.compile(r'%(hi|lo)\(D_([0-9A-F]{8})(?:\+(\d+))?\)')
+
+
+def regional_asm_source(name, source_path):
+    """US assembly with the reviewed native-link data operands, named so each release binds them.
+
+    The native link names some operands by their US address (D_XXXXXXXX). Each one held by a
+    reviewed US data view is renamed to that view, which every release binds itself; an address
+    outside every view keeps its D_ name and is bound as its own regional symbol."""
+    views = json.loads((ROOT / 'config/ps1_matching_globals.json').read_text())['global_symbols']
+
+    def view(match):
+        address = int(match[2], 16) + int(match[3] or 0)
+        owners = [g for g in views if int(g['address'], 16) <= address < int(g['address'], 16) + g['size']]
+        exact = [g for g in owners if int(g['address'], 16) == address]
+        if len(exact) == 1:
+            owner = exact[0]
+        elif len(owners) == 1:
+            owner = owners[0]
+        elif not owners:
+            return match[0]
+        else:
+            raise ValueError(f'{name}: no single US data view holds {address:#x}')
+        offset = address - int(owner['address'], 16)
+        return f"%{match[1]}({owner['name']}{f'+{offset}' if offset else ''})"
+    return NATIVE_DATA.sub(view, symbolic_source(name, (ROOT / source_path).read_text()))
+
+
 def build_asm(version, config, fn, build):
     """US hand-written assembly at a regional address: the same source file, assembled as the US
     build does, linked with the regional bindings. Version symbols are passed with --defsym so
@@ -160,7 +190,9 @@ def build_asm(version, config, fn, build):
     script.write_text(linker_script(config, address), encoding='utf-8', newline='\n')
     define = version.get('preprocessor_define')
     defsym = ['--defsym', define + '=1'] if define else []
-    subprocess.run(['mipsel-linux-gnu-as', *ASM_FLAGS, *defsym, '-o', relative(obj), source_path], cwd=ROOT, check=True)
+    source = regional_asm_source(name, source_path)
+    subprocess.run(['mipsel-linux-gnu-as', *ASM_FLAGS, *defsym, '-o', relative(obj)], cwd=ROOT, check=True,
+                   input=(source.rstrip('\n') + '\n').encode())
     subprocess.run(['mipsel-linux-gnu-ld', '-T', relative(script), '-e', name, '-o', relative(elf), relative(obj)],
                    cwd=ROOT, check=True)
     linked = read_elf(elf)

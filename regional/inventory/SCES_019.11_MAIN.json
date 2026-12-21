@@ -7559,9 +7559,10 @@
   },
   {
    "address": "0x80078504",
-   "name": "sub_80078504",
+   "name": "LOSSetupGTE",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "us_hand_written_assembly_counterpart_round80"
    ]
   },
   {
@@ -10559,9 +10560,10 @@
   },
   {
    "address": "0x800C7840",
-   "name": "sub_800C7840",
+   "name": "GTEMath_VectorNormal",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "us_hand_written_assembly_counterpart_round80"
    ]
   },
   {
@@ -10596,10 +10598,33 @@
    ]
   },
   {
-   "address": "0x800C7E28",
-   "name": "sub_800C7E28",
+   "address": "0x800C7E10",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "us_hand_written_assembly_counterpart_round80"
+   ],
+   "name": "EGSEmergencyBreak"
+  },
+  {
+   "address": "0x800C7E28",
+   "name": "EGSDeviceProtectedCall",
+   "evidence": [
+    "direct_JAL_destination_candidate",
+    "us_hand_written_assembly_counterpart_round80"
+   ]
+  },
+  {
+   "address": "0x800C7EFC",
+   "name": "EGSDeviceProtectReturn",
+   "evidence": [
+    "unidentified_boundary_after_shared_C_function",
+    "us_hand_written_assembly_counterpart_round80"
+   ]
+  },
+  {
+   "address": "0x800C7F74",
+   "name": "unidentified_code_800C7F74",
+   "evidence": [
+    "unidentified_boundary_after_shared_C_function"
    ]
   },
   {
@@ -11787,23 +11812,26 @@
   },
   {
    "address": "0x800CF388",
-   "name": "sub_800CF388",
+   "name": "EGSDisplayTMDSetupGTE",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "us_hand_written_assembly_counterpart_round80"
    ]
   },
   {
    "address": "0x800CF650",
-   "name": "sub_800CF650",
+   "name": "EGSDisplayTMDOnScreen",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "us_hand_written_assembly_counterpart_round80"
    ]
   },
   {
    "address": "0x800CF6C8",
-   "name": "sub_800CF6C8",
+   "name": "EGSDisplaySortGMD",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "us_hand_written_assembly_counterpart_round80"
    ]
   },
   {
@@ -11969,9 +11997,10 @@
   },
   {
    "address": "0x800D1BEC",
-   "name": "sub_800D1BEC",
+   "name": "EGSRotMatYXZ",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "us_hand_written_assembly_counterpart_round80"
    ]
   },
   {
@@ -12000,9 +12029,10 @@
   },
   {
    "address": "0x800D21C4",
-   "name": "sub_800D21C4",
+   "name": "EGSDisplaySortHMD",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "us_hand_written_assembly_counterpart_round80"
    ]
   },
   {
@@ -12015,9 +12045,10 @@
   },
   {
    "address": "0x800D2A08",
-   "name": "sub_800D2A08",
+   "name": "EGSDisplaySortSmallHMD",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "us_hand_written_assembly_counterpart_round80"
    ]
   },
   {
@@ -12045,16 +12076,25 @@
   },
   {
    "address": "0x800D31D4",
-   "name": "sub_800D31D4",
+   "name": "EGSDisplayFindHMDBoneNormalFacing",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "us_hand_written_assembly_counterpart_round80"
    ]
   },
   {
    "address": "0x800D33B8",
-   "name": "sub_800D33B8",
+   "name": "EGSDisplayFindAnimBoneVertexNearAndFacing",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "us_hand_written_assembly_counterpart_round80"
+   ]
+  },
+  {
+   "address": "0x800D3630",
+   "name": "unidentified_code_800D3630",
+   "evidence": [
+    "unidentified_boundary_after_shared_C_function"
    ]
   },
   {
@@ -12082,9 +12122,10 @@
   },
   {
    "address": "0x800D3FBC",
-   "name": "sub_800D3FBC",
+   "name": "iegsDisplay_800D39D8",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "us_hand_written_assembly_counterpart_round80"
    ]
   },
   {
@@ -12129,9 +12170,10 @@
   },
   {
    "address": "0x800D4688",
-   "name": "sub_800D4688",
+   "name": "iegsDisplay_800D40A4",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "us_hand_written_assembly_counterpart_round80"
    ]
   },
   {
@@ -12168,16 +12210,26 @@
   },
   {
    "address": "0x800D5FB0",
-   "name": "sub_800D5FB0",
+   "name": "iegsDisplay_800D59CC",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "us_hand_written_assembly_counterpart_round80"
    ]
   },
   {
    "address": "0x800D6134",
-   "name": "sub_800D6134",
+   "name": "iegsDisplay_800D5B50",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "us_hand_written_assembly_counterpart_round80"
+   ]
+  },
+  {
+   "address": "0x800D6F44",
+   "name": "EGSDisplayEMDOnScreen",
+   "evidence": [
+    "unidentified_boundary_after_shared_C_function",
+    "us_hand_written_assembly_counterpart_round80"
    ]
   },
   {
@@ -12198,9 +12250,10 @@
   },
   {
    "address": "0x800D71F8",
-   "name": "sub_800D71F8",
+   "name": "EGSDisplayLOSSectorPolys",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "us_hand_written_assembly_counterpart_round80"
    ]
   },
   {

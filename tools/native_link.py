@@ -3050,8 +3050,10 @@ def render_field_refs(name, source, fields):
     return source
 
 
-def symbolic_assembly(units, folder):
-    """Relocate reviewed assembly operands against their native data owners."""
+def symbolic_source(name, source):
+    """Return reviewed assembly with its data operands relocated against their native owners.
+
+    Routines without reviewed operands are returned unchanged."""
     light = ('SfFlatLightOff', 'lui\t$a1, 0x800d', 'addiu\t$a1, $a1, 11220', 1)
     pairs = {
         'iegsDisplay_800D5B50': [],
@@ -3073,24 +3075,34 @@ def symbolic_assembly(units, folder):
             ('losSectorHitArray', 'lui\t$t7, 0x8013', 'addiu\t$t7, $t7, -1016', 1),
         ],
     }
+    if name not in pairs:
+        return source
+    if name == 'EGSDisplayLOSSectorPolys':
+        source = sector_counter_refs(source)
+    elif name in ('EGSDeviceProtectedCall', 'EGSDeviceProtectReturn'):
+        source = protected_context_refs(name, source)
+    elif name in ('EGSDisplaySortHMD', 'EGSDisplaySortSmallHMD', 'EGSDisplaySortGMD'):
+        source = model_sort_refs(name, source)
+    elif name in ('iegsDisplay_800D5B50', 'iegsDisplay_800D59CC', 'iegsDisplay_800D40A4'):
+        source = terrain_render_refs(name, source)
+    for expr, hi, low, count in pairs[name]:
+        if source.count(hi) != count or source.count(low) != count:
+            raise ValueError('Unexpected assembly reference layout: ' + name)
+        source = source.replace(hi, hi.rsplit(',', 1)[0] + f', %hi({expr})')
+        suffix = low[low.index('('):] if '(' in low else ''
+        source = source.replace(low, low.rsplit(',', 1)[0] + f', %lo({expr})' + suffix)
+    return source
+
+
+def symbolic_assembly(units, folder):
+    """Assemble reviewed assembly with its data operands relocated against their native owners."""
     for key, u in enumerate(units):
-        if u.name not in pairs or not u.row.get('asm_source'):
+        if not u.row.get('asm_source'):
             continue
-        source = (matching.ROOT / matching.asm_source_path(u.row)).read_text()
-        if u.name == 'EGSDisplayLOSSectorPolys':
-            source = sector_counter_refs(source)
-        elif u.name in ('EGSDeviceProtectedCall', 'EGSDeviceProtectReturn'):
-            source = protected_context_refs(u.name, source)
-        elif u.name in ('EGSDisplaySortHMD', 'EGSDisplaySortSmallHMD', 'EGSDisplaySortGMD'):
-            source = model_sort_refs(u.name, source)
-        elif u.name in ('iegsDisplay_800D5B50', 'iegsDisplay_800D59CC', 'iegsDisplay_800D40A4'):
-            source = terrain_render_refs(u.name, source)
-        for expr, hi, low, count in pairs[u.name]:
-            if source.count(hi) != count or source.count(low) != count:
-                raise ValueError('Unexpected assembly reference layout: ' + u.name)
-            source = source.replace(hi, hi.rsplit(',', 1)[0] + f', %hi({expr})')
-            suffix = low[low.index('('):] if '(' in low else ''
-            source = source.replace(low, low.rsplit(',', 1)[0] + f', %lo({expr})' + suffix)
+        original = (matching.ROOT / matching.asm_source_path(u.row)).read_text()
+        source = symbolic_source(u.name, original)
+        if source == original:
+            continue
         u.path = folder / f'{key}.o'
         subprocess.run(['mipsel-linux-gnu-as', *matching.ASM_FLAGS, '-o', u.path],
                        input=(source.rstrip('\n') + '\n').encode(), check=True)
