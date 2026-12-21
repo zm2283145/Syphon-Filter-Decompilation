@@ -1838,6 +1838,9 @@ five windows overlapping credited code or an inventory boundary, one
 inexact build (`PlayXADirectByIDwCB`), four without entry evidence and
 three non-unique bodies.
 
+State, remaining classification and next steps:
+[Japan handoff](JAPAN_HANDOFF_2026-12-20.md).
+
 ## CI: regional jobs manual-only (2026-12-13)
 
 Regional jobs manual-only since 2026-12-13 by owner decision; re-enable by restoring the push trigger.
