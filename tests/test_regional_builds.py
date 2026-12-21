@@ -350,3 +350,14 @@ def test_regional_debug_assert_uses_registered_ranges_and_linked_tests(monkeypat
     row['original_inline_asm_ranges'][0] = [hex(base + 44), hex(base + 52)]
     with pytest.raises(ValueError):
         check_original_asm(row, body, code)
+
+
+def test_regional_assembly_names_native_data_operands_by_their_us_view():
+    from match_regional import regional_asm_source
+    hmd = regional_asm_source('EGSDisplaySortHMD', 'src/asm/egs_display_sort_hmd.s')
+    assert '%hi(SfWord_8011652C)' in hmd and 'D_8011652C' not in hmd
+    assert '%lo(SfHalf_8011644E)' in hmd  # D_8011644C+2 is the US half-word view
+    call = regional_asm_source('EGSDeviceProtectedCall', 'src/asm/egs_device_protected_call.s')
+    assert '%hi(D_801165AC)' in call  # no US data view holds 0x801165AC
+    path = 'src/asm/iegs_display_800d39d8.s'
+    assert regional_asm_source('iegsDisplay_800D39D8', path) == (ROOT / path).read_text()

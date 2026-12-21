@@ -1357,6 +1357,36 @@ Round78 adds three routines in all five PAL releases (`round78-000.json`):
   entry.
 * `InterfaceModeScopeAnimate` (3,600 bytes) adds no scope help lines.
 
+Round80 credits US hand-written assembly routines in all five PAL releases
+(`round80-000.json`). They are counted as assembly, separately from C and
+SDK. English, French, German and Spanish gain nineteen routines (18,284
+bytes): `EGSRotMatYXZ`, `EGSDeviceProtectedCall`, `EGSDeviceProtectReturn`,
+`EGSEmergencyBreak`, `EGSDisplaySortHMD`, `EGSDisplaySortGMD`,
+`EGSDisplaySortSmallHMD`, `EGSDisplayLOSSectorPolys`,
+`EGSDisplayFindAnimBoneVertexNearAndFacing`,
+`EGSDisplayFindHMDBoneNormalFacing`, `LOSSetupGTE`, `GTEMath_VectorNormal`,
+`EGSDisplayTMDSetupGTE`, `EGSDisplayTMDOnScreen`, `EGSDisplayEMDOnScreen`,
+`iegsDisplay_800D39D8`, `iegsDisplay_800D40A4`, `iegsDisplay_800D59CC` and
+`iegsDisplay_800D5B50`. Italian gains sixteen (17,016 bytes); it already
+credited `iegsDisplay_800D39D8`, `EGSDisplayTMDSetupGTE` and
+`EGSDisplayTMDOnScreen`.
+
+The US sources are unchanged apart from one German `.ifdef` in
+`egs_display_sort_hmd.s`: German masks with `0xFF00FF00` instead of
+`0xFF0000FF`. A regional build assembles each routine with the data
+operands already reviewed for the native link (`symbolic_source` in
+`tools/native_link.py`). An operand the native link names by its US address
+(`D_XXXXXXXX`) is renamed to the reviewed US data view that holds that
+address, so each release binds its own address. Every word outside a
+relocation must already equal the original.
+
+Some bodies occur more than once in each executable: `GTEMath_VectorNormal`
+matches `LOSVectorNormal`, `LOSSetupGTE` matches `iegsDisplay_800D39D8`,
+`EGSDisplayTMDSetupGTE` matches `EGSDisplaySetupGTE`, and the 120-byte
+on-screen tests (`EGSDisplayTMDOnScreen`, `EGSDisplayEMDOnScreen`) match
+`LOSOnScreen` and `EGSDisplayOnScreen`. Each repeated copy is chosen by a
+same-named neighbour in both originals or by a caller paired with the US
+caller. The proof lists every identical copy.
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original

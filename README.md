@@ -48,11 +48,11 @@ retail-publication prerequisites or additional unique reconstruction credit.
 | US supplied base | `SCUS_942.40_MAIN` | 2,356 / 2,356 | 817,724 / 817,724 (100%, including assembly and SDK) |
 | US v1.1 (verified identical input) | `SCUS_942.40_REV1_MAIN` | 2,356 / 2,356 | 817,724 / 817,724 (100%, shared US inventory) |
 | Japan | `SLPS_022.16_MAIN` | 2,151 / 2,377 | 700,416 / 818,168 (85.61%, 44 / 15,596 hand-written assembly, 473 / 94,180 SDK) |
-| PAL English | `SCES_019.10_MAIN` | 2,187 / 2,385 | 723,880 / 819,316 (88.35%, 45 / 15,716 hand-written assembly, 474 / 94,196 SDK) |
-| PAL French | `SCES_019.11_MAIN` | 2,190 / 2,384 | 726,180 / 817,600 (88.82%, 45 / 15,716 hand-written assembly, 474 / 94,196 SDK) |
-| PAL German | `SCES_019.12_MAIN` | 2,175 / 2,384 | 717,912 / 817,572 (87.81%, 45 / 15,716 hand-written assembly, 461 / 88,212 SDK) |
-| PAL Italian | `SCES_019.13_MAIN` | 2,247 / 2,402 | 752,696 / 818,624 (91.95%, 48 / 16,984 hand-written assembly, 474 / 94,196 SDK) |
-| PAL Spanish | `SCES_019.14_MAIN` | 2,189 / 2,385 | 726,468 / 818,624 (88.74%, 45 / 15,716 hand-written assembly, 474 / 94,196 SDK) |
+| PAL English | `SCES_019.10_MAIN` | 2,206 / 2,390 | 742,164 / 819,316 (90.58%, 64 / 34,000 hand-written assembly, 474 / 94,196 SDK) |
+| PAL French | `SCES_019.11_MAIN` | 2,209 / 2,389 | 744,464 / 817,600 (91.05%, 64 / 34,000 hand-written assembly, 474 / 94,196 SDK) |
+| PAL German | `SCES_019.12_MAIN` | 2,194 / 2,389 | 736,196 / 817,572 (90.05%, 64 / 34,000 hand-written assembly, 461 / 88,212 SDK) |
+| PAL Italian | `SCES_019.13_MAIN` | 2,263 / 2,406 | 769,712 / 818,624 (94.03%, 64 / 34,000 hand-written assembly, 474 / 94,196 SDK) |
+| PAL Spanish | `SCES_019.14_MAIN` | 2,208 / 2,390 | 744,752 / 818,624 (90.98%, 64 / 34,000 hand-written assembly, 474 / 94,196 SDK) |
 
 The US v1.1 entry is an explicit whole-executable identity alias of the supplied
 base inputs. Shared version totals are not additional unique reconstruction
