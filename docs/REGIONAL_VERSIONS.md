@@ -1387,6 +1387,16 @@ on-screen tests (`EGSDisplayTMDOnScreen`, `EGSDisplayEMDOnScreen`) match
 `LOSOnScreen` and `EGSDisplayOnScreen`. Each repeated copy is chosen by a
 same-named neighbour in both originals or by a caller paired with the US
 caller. The proof lists every identical copy.
+Round81 adds the PAL `ServiceCallbacks` hang screen in Italian (1,004
+bytes), English (1,012) and Spanish (1,004) (`round81-000.json`). When
+the sort tick has not followed the counter tick for 1,201 ticks (English:
+32,768), the screen is cleared. On the next tick the interrupted thread's
+pc, ra and sp are printed with `EmergencyPrintNum`. Pad button 11 then
+restarts `MainLoop` with a fresh stack and system state 2; button 8
+resumes the thread through `EGSEmergencyBreak`, with the old ra saved in
+`gEmergencyRA`. French and German keep the US routine, which they already
+credit. `SetSprt` and `GetClut` are bound by name only; their SDK rows
+stay on hold.
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
