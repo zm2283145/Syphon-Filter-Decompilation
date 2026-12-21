@@ -1792,6 +1792,52 @@ per release**. All earlier core/overlay units and core denominators remain
 unchanged; REV1 gains no overlay scope. Publication still requires sole-integrator
 integration and current seven-report provenance.
 
+## Japan rounds 24-25 (2026-12-20)
+
+Japan had no SDK, assembly or bulk US rows before these rounds. They use
+the PAL methods unchanged; every figure is for `SLPS_022.16_MAIN` alone
+and is shared with other versions, so it must not be summed with them.
+
+| Japan | Functions | Code bytes | Share of 818,168 |
+| --- | ---: | ---: | ---: |
+| Before | 1,424 / 2,081 | 480,172 | 58.69% |
+| Round24 SDK rows | +473 | +94,180 | |
+| Round24 hand-written assembly | +44 | +15,596 | |
+| Round25 shared C | +210 | +110,468 | |
+| After | 2,151 / 2,377 | 700,416 | 85.61% |
+
+**SDK** (`regional/sdk/SLPS_022.16_MAIN.json`). An independent placement
+links 550 of the 551 US library routines byte-for-byte. LIBAPI `format`
+(the B(0x41) thunk) is not in the Japanese executable: `close` is followed
+directly by `nextfile`, and the 16-byte body occurs nowhere in the text.
+LIBAPI `_bu_init` (A(0x70)) is linked earlier than in the US, at
+`0x801027B4` before the PAD module; a masked search had first placed it on
+the A(0x1A) `strncpy` thunk at `0x80102F34`, which is not a US row and stays
+uncredited. Credit omits the same 77 verified routines as the PAL
+manifests (inventory entry inside, overlap with regional C, or a shared
+partitioned section), leaving 473 routines / 94,180 bytes. The inventory
+gains 186 routine starts (364 existing entries tagged).
+
+**Assembly** (`round24-000.json`). As in Round73, a row may name a US
+`src/asm` file only where the US build already classifies the routine as
+hand-written assembly; it is assembled unchanged at the Japanese address,
+twice without cache. Fifteen US assembly routines have no unique masked
+window in Japan and five have identical bodies at several places
+(`EGSDisplayOnScreen`, `EGSDisplayTMDOnScreen`, `EGSDisplayEMDOnScreen`,
+`EGSDisplayTMDSetupGTE`, `iegsDisplay_800D39D8`); they stay uncredited.
+
+**Shared C** (`round25-000..002.json`). Every remaining US C routine was
+searched with its US object, masked at relocations, among the Japanese
+inventory entries and then anywhere in the text. Unique windows were
+compiled twice without cache with `SF_VERSION_NTSC_J` at the Japanese
+address and kept only when the whole linked body, compiler data and
+named relocations match and the routine has entry evidence. No source
+changed. Two new global views follow the Japanese layout, as in the PAL
+ledgers: `SfNpcSourceFile` (8 bytes) and `D_80116314` (4 bytes). Rejected:
+five windows overlapping credited code or an inventory boundary, one
+inexact build (`PlayXADirectByIDwCB`), four without entry evidence and
+three non-unique bodies.
+
 ## CI: regional jobs manual-only (2026-12-13)
 
 Regional jobs manual-only since 2026-12-13 by owner decision; re-enable by restoring the push trigger.
