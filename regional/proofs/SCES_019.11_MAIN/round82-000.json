@@ -1,0 +1,741 @@
+{
+ "schema_version": 1,
+ "version": "SCES_019.11_MAIN",
+ "executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
+ "published_us_pin": "ff726d99faae20005b65118a4ad90b258a9e29ab",
+ "common_evidence": {
+  "us_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+  "us_gp": "0x80115C68",
+  "regional_gp": "0x801164e0",
+  "source_pin_status": "local commit on codex/sf1-italian-082806a4; not yet published",
+  "method": "Compile the PAL-selected shared C twice without cache at the regional address and require identical .c/.i/.s/.o/.elf outputs, a linked body equal to the original, every compiler data block equal to its original bytes, and every named relocation resolved to the recorded regional binding. Entry identity uses direct calls from same-named callers in both the US and regional originals, or the startup call for main.",
+  "credit": "Regional C selected by the PAL version switches. The same source serves all five PAL releases; per-release totals must not be summed. No data, SDK, overlay or link credit."
+ },
+ "functions": [
+  {
+   "name": "iTextGetWindowOffsets",
+   "proof": {
+    "round": "round82",
+    "published_us_pin": "ff726d99faae20005b65118a4ad90b258a9e29ab",
+    "full_function_sha256": "a2848d08762601cd3df9019c87968d8ec4378b1bbb391629ff202a07a7cdfc24",
+    "us_address": "0x80085794",
+    "address": "0x80086108",
+    "size": 112,
+    "us_sha256": "76bae2c40472ec527e134dd995da18f14598de615af610112f2863b25ebef235",
+    "regional_differs_from_us": true,
+    "source_change": "pal_selected_source",
+    "original_entry_evidence": {
+     "regional_direct_calls": [
+      {
+       "site": "0x800861e4",
+       "caller": "TextAddString",
+       "offset": 108
+      },
+      {
+       "site": "0x80086370",
+       "caller": "TextAddStringMulti",
+       "offset": 132
+      }
+     ],
+     "us_direct_calls": [
+      {
+       "site": "0x80085898",
+       "caller": "TextAddString",
+       "offset": 108
+      },
+      {
+       "site": "0x80085a24",
+       "caller": "TextAddStringMulti",
+       "offset": 132
+      }
+     ],
+     "paired_caller_names": [
+      "TextAddString",
+      "TextAddStringMulti"
+     ],
+     "credited_regional_callers": [
+      "TextAddString",
+      "TextAddStringMulti"
+     ],
+     "regional_pointer_slots": [],
+     "prior_inventory_entry": {
+      "address": "0x80086108",
+      "name": "sub_80086108",
+      "evidence": [
+       "direct_JAL_destination_candidate"
+      ]
+     },
+     "paired_neighbours": [
+      {
+       "side": "after",
+       "name": "TextAddString"
+      }
+     ],
+     "us_pointer_slots": [],
+     "paired_pointer_tables": [],
+     "size_paired_context": [],
+     "unique_bodies": {
+      "regional": 1,
+      "us": 1
+     }
+    },
+    "named_relocations": [
+     {
+      "symbol": "SfTextWindows",
+      "kind": "HI16/LO16",
+      "offsets": [
+       64,
+       68
+      ],
+      "addend": 120,
+      "regional": "0x801216b8"
+     }
+    ],
+    "regional_unlinked_text_sha256": "722e104785eaa40a28c24a808cc7c75ed3bbe04f01a6e13cafb487f357dc8c09",
+    "regional_object_sha256": "cc75fcd479426d9314159f1511eaf210d44e196630cf766880a731b1955ec255",
+    "two_uncached_builds_identical": [
+     "function.c",
+     "function.i",
+     "function.s",
+     "function.o",
+     "function.elf"
+    ]
+   }
+  },
+  {
+   "name": "PickupObjectTake",
+   "proof": {
+    "round": "round82",
+    "published_us_pin": "ff726d99faae20005b65118a4ad90b258a9e29ab",
+    "full_function_sha256": "5f51f91fbce6edb3af50614621b0f88f23cc5e652629ce79117e1ce95f01d113",
+    "us_address": "0x8008CF8C",
+    "address": "0x8008d55c",
+    "size": 1504,
+    "us_sha256": "40425bcefa99089131dc74ec56640fd4222584940b23b83c6a7b4393606f0337",
+    "regional_differs_from_us": true,
+    "source_change": "pal_selected_source",
+    "original_entry_evidence": {
+     "regional_direct_calls": [
+      {
+       "site": "0x80025e74",
+       "caller": "PlayerUseCAS",
+       "offset": 1092
+      },
+      {
+       "site": "0x80045b9c",
+       "caller": "WeaponUpdate",
+       "offset": 356
+      },
+      {
+       "site": "0x8008e0b4",
+       "caller": null,
+       "offset": null
+      },
+      {
+       "site": "0x800916dc",
+       "caller": "sub_80090D88",
+       "offset": 900
+      }
+     ],
+     "us_direct_calls": [
+      {
+       "site": "0x80025648",
+       "caller": "PlayerUseCAS",
+       "offset": 1092
+      },
+      {
+       "site": "0x8004529c",
+       "caller": "WeaponUpdate",
+       "offset": 356
+      },
+      {
+       "site": "0x8008dae4",
+       "caller": "AUTOPICKUPObjDispatch",
+       "offset": 340
+      },
+      {
+       "site": "0x8009110c",
+       "caller": "sub_80090D88",
+       "offset": 900
+      }
+     ],
+     "paired_caller_names": [
+      "PlayerUseCAS",
+      "WeaponUpdate",
+      "sub_80090D88"
+     ],
+     "credited_regional_callers": [
+      "PlayerUseCAS",
+      "WeaponUpdate",
+      "sub_80090D88"
+     ],
+     "regional_pointer_slots": [],
+     "prior_inventory_entry": {
+      "address": "0x8008D55C",
+      "name": "sub_8008D55C",
+      "evidence": [
+       "direct_JAL_destination_candidate"
+      ]
+     },
+     "paired_neighbours": [
+      {
+       "side": "before",
+       "name": "sub_8008CF34"
+      },
+      {
+       "side": "after",
+       "name": "PickupShowLockedMsg"
+      }
+     ],
+     "us_pointer_slots": [],
+     "paired_pointer_tables": [],
+     "size_paired_context": [],
+     "unique_bodies": {
+      "regional": 1,
+      "us": 1
+     }
+    },
+    "named_relocations": [
+     {
+      "symbol": "gObjPlayer",
+      "kind": "HI16/LO16",
+      "offsets": [
+       0,
+       4
+      ],
+      "addend": 0,
+      "regional": "0x80117314"
+     },
+     {
+      "symbol": "",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       84
+      ],
+      "addend": 1452,
+      "regional": "0x8008db08"
+     },
+     {
+      "symbol": "SfWord_80116840",
+      "kind": "GPREL16",
+      "offsets": [
+       92
+      ],
+      "addend": 0,
+      "regional": "0x80116fb8"
+     },
+     {
+      "symbol": "SfHalf_80121738",
+      "kind": "HI16/LO16",
+      "offsets": [
+       112,
+       116
+      ],
+      "addend": 0,
+      "regional": "0x80121e60"
+     },
+     {
+      "symbol": "SfHalf_80121738",
+      "kind": "HI16/LO16",
+      "offsets": [
+       144,
+       152
+      ],
+      "addend": 6,
+      "regional": "0x80121e66"
+     },
+     {
+      "symbol": "",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       156
+      ],
+      "addend": 228,
+      "regional": "0x8008d640"
+     },
+     {
+      "symbol": "gameObjectsInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       192,
+       196
+      ],
+      "addend": 0,
+      "regional": "0x80116540"
+     },
+     {
+      "symbol": "gameObjectsInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       280,
+       284
+      ],
+      "addend": 0,
+      "regional": "0x80116540"
+     },
+     {
+      "symbol": "gameObjectsModelInfoWords",
+      "kind": "HI16/LO16",
+      "offsets": [
+       312,
+       316
+      ],
+      "addend": 0,
+      "regional": "0x80117310"
+     },
+     {
+      "symbol": "",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       332
+      ],
+      "addend": 352,
+      "regional": "0x8008d6bc"
+     },
+     {
+      "symbol": "",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       340
+      ],
+      "addend": 352,
+      "regional": "0x8008d6bc"
+     },
+     {
+      "symbol": "gameObjectsInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       388,
+       392
+      ],
+      "addend": 0,
+      "regional": "0x80116540"
+     },
+     {
+      "symbol": "SfHalf_80121738",
+      "kind": "HI16/LO16",
+      "offsets": [
+       440,
+       448
+      ],
+      "addend": 3,
+      "regional": "0x80121e63"
+     },
+     {
+      "symbol": "gWeaponsAvailable",
+      "kind": "HI16/LO16",
+      "offsets": [
+       476,
+       480
+      ],
+      "addend": 0,
+      "regional": "0x80116804"
+     },
+     {
+      "symbol": "WeaponIsFull",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       572
+      ],
+      "addend": 0,
+      "regional": "0x80045dc4"
+     },
+     {
+      "symbol": "SfHalf_80121738",
+      "kind": "HI16/LO16",
+      "offsets": [
+       596,
+       604
+      ],
+      "addend": 4,
+      "regional": "0x80121e64"
+     },
+     {
+      "symbol": "WeaponAddAmmo",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       612
+      ],
+      "addend": 0,
+      "regional": "0x80045e54"
+     },
+     {
+      "symbol": "gWeaponInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       636,
+       644
+      ],
+      "addend": 24,
+      "regional": "0x8010caac"
+     },
+     {
+      "symbol": "StringTakeAmmoMsg",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       652
+      ],
+      "addend": 0,
+      "regional": "0x8008bea8"
+     },
+     {
+      "symbol": "",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       660
+      ],
+      "addend": 792,
+      "regional": "0x8008d874"
+     },
+     {
+      "symbol": "gWeaponInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       672,
+       680
+      ],
+      "addend": 24,
+      "regional": "0x8010caac"
+     },
+     {
+      "symbol": "StringMaxedAmmoMsg",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       688
+      ],
+      "addend": 0,
+      "regional": "0x8008bf18"
+     },
+     {
+      "symbol": "",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       696
+      ],
+      "addend": 792,
+      "regional": "0x8008d874"
+     },
+     {
+      "symbol": "SfHalf_80121738",
+      "kind": "HI16/LO16",
+      "offsets": [
+       712,
+       720
+      ],
+      "addend": 4,
+      "regional": "0x80121e64"
+     },
+     {
+      "symbol": "WeaponAdd",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       724
+      ],
+      "addend": 0,
+      "regional": "0x80045c2c"
+     },
+     {
+      "symbol": "SfHalf_80121738",
+      "kind": "HI16/LO16",
+      "offsets": [
+       736,
+       744
+      ],
+      "addend": 4,
+      "regional": "0x80121e64"
+     },
+     {
+      "symbol": "gWeaponInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       748,
+       756
+      ],
+      "addend": 24,
+      "regional": "0x8010caac"
+     },
+     {
+      "symbol": "StringTakeObjectMsg",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       760
+      ],
+      "addend": 0,
+      "regional": "0x8008be40"
+     },
+     {
+      "symbol": "SysPlayXA",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       784
+      ],
+      "addend": 0,
+      "regional": "0x8006cf28"
+     },
+     {
+      "symbol": "PickupShowStatusMsg",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       796
+      ],
+      "addend": 0,
+      "regional": "0x8008d2d4"
+     },
+     {
+      "symbol": "SfHalf_80121738",
+      "kind": "HI16/LO16",
+      "offsets": [
+       804,
+       812
+      ],
+      "addend": 2,
+      "regional": "0x80121e62"
+     },
+     {
+      "symbol": "",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       844
+      ],
+      "addend": 1296,
+      "regional": "0x8008da6c"
+     },
+     {
+      "symbol": "gObjPlayer",
+      "kind": "HI16/LO16",
+      "offsets": [
+       852,
+       856
+      ],
+      "addend": 0,
+      "regional": "0x80117314"
+     },
+     {
+      "symbol": "StringTakeObjectMsg",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       900
+      ],
+      "addend": 0,
+      "regional": "0x8008be40"
+     },
+     {
+      "symbol": "gObjPlayer",
+      "kind": "HI16/LO16",
+      "offsets": [
+       920,
+       924
+      ],
+      "addend": 0,
+      "regional": "0x80117314"
+     },
+     {
+      "symbol": "",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       968
+      ],
+      "addend": 1012,
+      "regional": "0x8008d950"
+     },
+     {
+      "symbol": "gObjPlayer",
+      "kind": "HI16/LO16",
+      "offsets": [
+       976,
+       980
+      ],
+      "addend": 0,
+      "regional": "0x80117314"
+     },
+     {
+      "symbol": "",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       996
+      ],
+      "addend": 1012,
+      "regional": "0x8008d950"
+     },
+     {
+      "symbol": "StringUndamagedFlakJacket",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1004
+      ],
+      "addend": 0,
+      "regional": "0x8008bf74"
+     },
+     {
+      "symbol": "PickupShowStatusMsg",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1016
+      ],
+      "addend": 0,
+      "regional": "0x8008d2d4"
+     },
+     {
+      "symbol": "",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1024
+      ],
+      "addend": 1296,
+      "regional": "0x8008da6c"
+     },
+     {
+      "symbol": "SfHalf_80121738",
+      "kind": "HI16/LO16",
+      "offsets": [
+       1032,
+       1040
+      ],
+      "addend": 0,
+      "regional": "0x80121e60"
+     },
+     {
+      "symbol": "SfPickupSourceFile",
+      "kind": "HI16/LO16",
+      "offsets": [
+       1060,
+       1064
+      ],
+      "addend": 0,
+      "regional": "0x80013558"
+     },
+     {
+      "symbol": "EGSDebugAssert",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1068
+      ],
+      "addend": 0,
+      "regional": "0x800de344"
+     },
+     {
+      "symbol": "SfHalf_80121738",
+      "kind": "HI16/LO16",
+      "offsets": [
+       1076,
+       1084
+      ],
+      "addend": 0,
+      "regional": "0x80121e60"
+     },
+     {
+      "symbol": "gameObjectsInfo",
+      "kind": "HI16/LO16",
+      "offsets": [
+       1088,
+       1092
+      ],
+      "addend": 0,
+      "regional": "0x80116540"
+     },
+     {
+      "symbol": "SfPickupSourceFile",
+      "kind": "HI16/LO16",
+      "offsets": [
+       1184,
+       1188
+      ],
+      "addend": 0,
+      "regional": "0x80013558"
+     },
+     {
+      "symbol": "EGSDebugAssert",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1192
+      ],
+      "addend": 0,
+      "regional": "0x800de344"
+     },
+     {
+      "symbol": "StringTakeObjectMsg",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1212
+      ],
+      "addend": 0,
+      "regional": "0x8008be40"
+     },
+     {
+      "symbol": "WeaponAdd",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1224
+      ],
+      "addend": 0,
+      "regional": "0x80045c2c"
+     },
+     {
+      "symbol": "SfHalf_80121738",
+      "kind": "HI16/LO16",
+      "offsets": [
+       1248,
+       1256
+      ],
+      "addend": 0,
+      "regional": "0x80121e60"
+     },
+     {
+      "symbol": "SysPostMessage",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1276
+      ],
+      "addend": 0,
+      "regional": "0x80015b84"
+     },
+     {
+      "symbol": "TextStatusMessage",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1288
+      ],
+      "addend": 0,
+      "regional": "0x80086650"
+     },
+     {
+      "symbol": "PickUpInventory",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1352
+      ],
+      "addend": 0,
+      "regional": "0x8008d130"
+     },
+     {
+      "symbol": "PickupDeletePendingSlot",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1392
+      ],
+      "addend": 0,
+      "regional": "0x8008c5c0"
+     },
+     {
+      "symbol": "sub_8008CF34",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       1432
+      ],
+      "addend": 0,
+      "regional": "0x8008d504"
+     }
+    ],
+    "regional_unlinked_text_sha256": "3be0f2c25b2f985d4c5c1570ccc5b201ed349b624fc2e3cd876a2b3c35f4e218",
+    "regional_object_sha256": "cd018772db63363c2dec2b892aedd5f5d629808fd3d279b91c1e8bacfb297187",
+    "two_uncached_builds_identical": [
+     "function.c",
+     "function.i",
+     "function.s",
+     "function.o",
+     "function.elf"
+    ]
+   }
+  }
+ ]
+}

@@ -1076,15 +1076,11 @@ uint8_t PickupObjectTake(uint8_t manual)
     extern const char SfPickupSourceFile[];
     extern uint8_t *gObjPlayer;
     extern void WeaponAdd(int32_t weapon, int32_t ammo);
-    extern int32_t StringTakeAmmoMsg(char *output, int16_t count, int16_t item, uint8_t named, uint8_t plural);
-    extern void StringMaxedAmmoMsg(char *buffer, int16_t item, uint8_t named, uint8_t plural);
     extern void SysPlayXA(int32_t track, int32_t a1, int32_t a2);
     extern void SysPostMessage(int32_t a, int32_t b, int32_t c, int32_t d, int32_t e, int32_t f, int32_t g, int32_t h);
     extern void EGSDebugAssert(uint8_t halt, const char *message, const char *file, int32_t line);
     extern uint32_t TextStatusMessage(const char *text, int32_t duration);
     extern uint8_t WeaponIsFull(int32_t weapon);
-    extern void StringTakeObjectMsg(char *buffer, int32_t count, int32_t item);
-    extern void StringUndamagedFlakJacket(char *buffer);
     extern void PickupShowStatusMsg(char *buffer, int32_t item);
     extern void PickUpInventory(int32_t id);
     extern void sub_8008CF34(int32_t mode);
@@ -1106,11 +1102,32 @@ uint8_t PickupObjectTake(uint8_t manual)
 #define sfPtAddAmmo(weapon, ammo) (WeaponAddAmmo((weapon), (ammo)), (int16_t)0)
 #define sfPtRemove(index) PickupDeletePendingSlot((index), 0)
 #endif
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+    /* PAL: the message helpers return pointers to translated strings. */
+    /* include/sf/main_b.h declares the US buffer form. */
+    extern int32_t sfPickupTakeAmmoMsg(char **output, int16_t count, int16_t item, uint8_t named, uint8_t plural) __asm__("StringTakeAmmoMsg");
+#define SF_PICKUP_TAKE_AMMO sfPickupTakeAmmoMsg
+    extern void StringMaxedAmmoMsg(char **buffer, int16_t item, uint8_t named, uint8_t plural);
+    extern void StringTakeObjectMsg(char **buffer, int32_t count, int32_t item);
+    extern void StringUndamagedFlakJacket(char **buffer);
+#define SF_PICKUP_MSG(m) (&(m))
+#else
+    extern int32_t StringTakeAmmoMsg(char *output, int16_t count, int16_t item, uint8_t named, uint8_t plural);
+    extern void StringMaxedAmmoMsg(char *buffer, int16_t item, uint8_t named, uint8_t plural);
+    extern void StringTakeObjectMsg(char *buffer, int32_t count, int32_t item);
+    extern void StringUndamagedFlakJacket(char *buffer);
     char flak_msg[64];
     char taken_msg[64];
+#define SF_PICKUP_MSG(m) (m)
+#define SF_PICKUP_TAKE_AMMO StringTakeAmmoMsg
+#endif
     uint8_t took;
     uint8_t any = 0;
     uint8_t notify = 0;
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+    char *flak_msg = 0;
+    char *taken_msg = 0;
+#endif
     int32_t i;
     struct SfPtSlot *slot;
     int32_t type;
@@ -1123,7 +1140,15 @@ uint8_t PickupObjectTake(uint8_t manual)
     int16_t key;
     int32_t wpn;
 
-    if ((*(struct SfPtHealth **)(gObjPlayer + 24))->health <= 0) {
+    /* PAL reads the health record through a player record type, which lets
+       the load be scheduled ahead of the message pointer stores. */
+    if (
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+        ((struct { uint8_t pad[24]; struct SfPtHealth *health; } *)gObjPlayer)->health->health
+#else
+        (*(struct SfPtHealth **)(gObjPlayer + 24))->health
+#endif
+        <= 0) {
         return 0;
     }
     i = SfWord_80116840 - 1;
@@ -1155,14 +1180,14 @@ uint8_t PickupObjectTake(uint8_t manual)
                         if (!WeaponIsFull(weapon)) {
                             added = sfPtAddAmmo(weapon, sfPtSlots[i].amount);
                             took = 1;
-                            StringTakeAmmoMsg(taken_msg, added, sfPtWeapons[wpn].name, not_grenade, not_pistol);
+                            SF_PICKUP_TAKE_AMMO(SF_PICKUP_MSG(taken_msg), added, sfPtWeapons[wpn].name, not_grenade, not_pistol);
                         } else {
-                            StringMaxedAmmoMsg(taken_msg, sfPtWeapons[wpn].name, not_grenade, not_pistol);
+                            StringMaxedAmmoMsg(SF_PICKUP_MSG(taken_msg), sfPtWeapons[wpn].name, not_grenade, not_pistol);
                         }
                     } else {
                         took = 1;
                         WeaponAdd(weapon, sfPtSlots[i].amount);
-                        StringTakeObjectMsg(taken_msg, sfPtSlots[i].amount, sfPtWeapons[wpn].name);
+                        StringTakeObjectMsg(SF_PICKUP_MSG(taken_msg), sfPtSlots[i].amount, sfPtWeapons[wpn].name);
                         if (weapon == 18) {
                             SysPlayXA(130, 0, 1);
                         }
@@ -1173,7 +1198,7 @@ uint8_t PickupObjectTake(uint8_t manual)
                 case 1:
                     if ((*(struct SfPtHealth **)(gObjPlayer + 24))->armor < 600) {
                         armor_taken = 1;
-                        StringTakeObjectMsg(flak_msg, 1, 24);
+                        StringTakeObjectMsg(SF_PICKUP_MSG(flak_msg), 1, 24);
                         if (consumed) {
                             struct SfPtHealth *health = *(struct SfPtHealth **)(gObjPlayer + 24);
                             int32_t armor = health->armor;
@@ -1188,7 +1213,7 @@ uint8_t PickupObjectTake(uint8_t manual)
                             (*(struct SfPtHealth **)(gObjPlayer + 24))->armor = 600;
                         }
                     } else {
-                        StringUndamagedFlakJacket(flak_msg);
+                        StringUndamagedFlakJacket(SF_PICKUP_MSG(flak_msg));
                     }
                     PickupShowStatusMsg(flak_msg, 26);
                     break;
@@ -1201,7 +1226,7 @@ uint8_t PickupObjectTake(uint8_t manual)
                         EGSDebugAssert(1, 0, SfPickupSourceFile, 886);
                     }
                     armor_taken = 1;
-                    StringTakeObjectMsg(flak_msg, 1, 25);
+                    StringTakeObjectMsg(SF_PICKUP_MSG(flak_msg), 1, 25);
                     WeaponAdd(23, 0);
                     if (key != -1) {
                         SysPostMessage(27, 5, sfPtSlots[i].ref_id, key, 0, 0, 0, 0);
@@ -1234,6 +1259,7 @@ uint8_t PickupObjectTake(uint8_t manual)
 #undef SF_PT_OBJECTS
 #undef sfPtAddAmmo
 #undef sfPtRemove
+#undef SF_PICKUP_MSG
 }
 
 

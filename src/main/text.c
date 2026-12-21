@@ -1414,9 +1414,14 @@ void iTextGetWindowOffsets(void *window, int16_t *x, int16_t *y)
 
     for (node = w->strings; node != NULL; node = node->next)
         lines += node->data->lineHeight;
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+    /* These releases always use 8-pixel lines. */
+    scale = 8;
+#else
     scale = 8;
     if (w != NULL && (w->flags & 0x10))
         scale = 6;
+#endif
     lines *= scale;
     lines -= w->yAdjust;
     if (w == (SfTwWindow *)(SfTextWindows + 120))

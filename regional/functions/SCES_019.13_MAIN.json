@@ -1792,7 +1792,10 @@
   {"name":"EGSDisplayEMDOnScreen","source_path":"src/asm/egs_display_emd_on_screen.s","asm_source":"src/asm/egs_display_emd_on_screen.s","us_address":"0x800D6960","address":"0x800d7084","size":120,"target_sha256":"12ba1bd3a06a37d0025dd7fe30e6df3c1ee39846903c5f0ee23699058482c5aa","counterpart_proof":{"manifest":"regional/proofs/SCES_019.13_MAIN/round80-000.json","sha256":"75c240b9c94265c7c97082d42043d57c7f1de7c487224f905213365517a08780"}},
   {"name":"LOSSetupGTE","source_path":"src/asm/los_setup_gte.s","asm_source":"src/asm/los_setup_gte.s","us_address":"0x80077BFC","address":"0x8007855c","size":436,"target_sha256":"c8f3b91c1307e9d1fd88d2d640ace82479092b5e19afeef496da8224c06dc08c","counterpart_proof":{"manifest":"regional/proofs/SCES_019.13_MAIN/round80-000.json","sha256":"8f9ba5667d8df01a4ccf47bbef8a76e4c1de5f78ffb10cb6f10990253aeb2ece"}},
   {"name":"EGSDeviceProtectReturn","source_path":"src/asm/egs_device_protect_return.s","asm_source":"src/asm/egs_device_protect_return.s","us_address":"0x800C78C8","address":"0x800c7f60","size":120,"target_sha256":"c99d9b0bab40fd138ec01ae3aed59d9178a711c59970886037b2f1fd1d9b6917","counterpart_proof":{"manifest":"regional/proofs/SCES_019.13_MAIN/round80-000.json","sha256":"89f23a7929d52009c3fdfed7a90e6dc5f4c1aa07eb44a0f83a61e743254db77d"}},
-  {"name":"ServiceCallbacks","source_path":"src/main/egsdev.c","us_address":"0x800D87E0","compiler":"gcc-2.7.2-psx","assembler_flags":["-G8","--dont-force-G0"],"address":"0x800d9030","size":1004,"target_sha256":"535ebc8e7d79d4b89f9e982f8948a2feb83b1edb664318f7e7df7f1e17c9c72f","counterpart_proof":{"manifest":"regional/proofs/SCES_019.13_MAIN/round81-000.json","sha256":"3677f7dcb8ee6d0bff1a63d39a35af6b70c5c53b4fbe723c2e07ba960bc2a9e4"}}
+  {"name":"ServiceCallbacks","source_path":"src/main/egsdev.c","us_address":"0x800D87E0","compiler":"gcc-2.7.2-psx","assembler_flags":["-G8","--dont-force-G0"],"address":"0x800d9030","size":1004,"target_sha256":"535ebc8e7d79d4b89f9e982f8948a2feb83b1edb664318f7e7df7f1e17c9c72f","counterpart_proof":{"manifest":"regional/proofs/SCES_019.13_MAIN/round81-000.json","sha256":"3677f7dcb8ee6d0bff1a63d39a35af6b70c5c53b4fbe723c2e07ba960bc2a9e4"}},
+  {"name":"iTextGetWindowOffsets","source_path":"src/main/text.c","us_address":"0x80085794","compiler":"gcc-2.7.2-psx","assembler_flags":[],"address":"0x8008616c","size":112,"target_sha256":"7b37a9dcd25635bc48e52ef8b4957bc0d6c18546664570b87cb697b0d5fa4da1","counterpart_proof":{"manifest":"regional/proofs/SCES_019.13_MAIN/round82-000.json","sha256":"604b228ca43e28f9edc6c922a32dad18a8f80e2897e5e4c232efaf2d6606edd2"}},
+  {"name":"PickupObjectTake","source_path":"src/main/pickup.c","us_address":"0x8008CF8C","compiler":"gcc-2.7.2-psx","assembler_flags":["-G8","--dont-force-G0","--absolute-externs=gObjPlayer"],"address":"0x8008d5c0","size":1504,"target_sha256":"3c6694c0522065f2f18131d0ea50beecdb4f20224624fcdf2ffdbb1d8358d581","counterpart_proof":{"manifest":"regional/proofs/SCES_019.13_MAIN/round82-000.json","sha256":"42cc219997bfc8d6532b08f12c39d3e37d782a5d8bc81f1ad0a0502a255c3667"}},
+  {"name":"InterfaceModeInfraredAnimate","source_path":"src/main/intrface.c","us_address":"0x80044008","compiler":"gcc-2.7.2-psx","assembler_flags":["-G8","--dont-force-G0","--absolute-externs=gCamera"],"address":"0x80044944","size":1940,"target_sha256":"a818148d6431317dea4c675b86892bd008ef81884ca11d9177caa072b1fdcd45","counterpart_proof":{"manifest":"regional/proofs/SCES_019.13_MAIN/round82-000.json","sha256":"8fb9e8f1afe03a3633d5e6153b4d111f457072f5ca4e8ecf3a399917437a2885"}}
  ],
  "external_functions": [
   {"name":"ApplyMatrixLV","address":"0x800EBAC4"},
@@ -2056,7 +2059,6 @@
   {"name":"ParticleExplosion","address":"0x80050034"},
   {"name":"sub_800F7AFC","address":"0x800f865c"},
   {"name":"PauseMusicUnderscore","address":"0x800c1110"},
-  {"name":"iTextGetWindowOffsets","address":"0x8008616c"},
   {"name":"iTextAddStringCommon","address":"0x800859d4"},
   {"name":"sub_8008507C","address":"0x800859d4"},
   {"name":"OuterProduct0","address":"0x800ec7a0"},
@@ -2147,7 +2149,6 @@
   {"name":"SsUtAllKeyOff","address":"0x800f89b4"},
   {"name":"SsEnd","address":"0x800f36b4"},
   {"name":"sub_800F6324","address":"0x800f6ff4"},
-  {"name":"PickupObjectTake","address":"0x8008d5c0"},
   {"name":"SsIsEos","address":"0x800f38f4"},
   {"name":"SsSepPause","address":"0x800f65b8"},
   {"name":"EnterCriticalSection","address":"0x800e4a54"},
@@ -2239,7 +2240,9 @@
   {"name":"SetDrawArea","address":"0x800e6a54"},
   {"name":"sub_800E9C14","address":"0x800ea8e4"},
   {"name":"GetClut","address":"0x800e8be4"},
-  {"name":"SetSprt","address":"0x800e8c44"}
+  {"name":"SetSprt","address":"0x800e8c44"},
+  {"name":"StringTakeAmmoMsg","address":"0x8008bf0c"},
+  {"name":"StringTakeObjectMsg","address":"0x8008bea4"}
  ],
  "global_symbols": [
   {"name":"CD_status","address":"0x801159C8","size":1},
@@ -3472,10 +3475,11 @@
   {"name":"SfHangClearRect","address":"0x801171ac","size":4},
   {"name":"SfHangDigitSprite","address":"0x8010ee94","size":4},
   {"name":"SfHangDrawMode","address":"0x80123160","size":4},
-  {"name":"SfSystemTickEnable","address":"0x80117148","size":1,"access_width":1}
+  {"name":"SfSystemTickEnable","address":"0x80117148","size":1,"access_width":1},
+  {"name":"SfSnifferSpareStrings","address":"0x8010eb78","size":12,"access_width":4}
  ],
- "verified_functions": 1790,
- "verified_bytes": 676520,
+ "verified_functions": 1793,
+ "verified_bytes": 680076,
  "catchup_rounds": [
   {"published_us_pin":"99cf65b4e8690fa2e7453b60b85af434b4b5d7fd","round":"round1","functions":118,"regional_verification_bytes":8796,"unique_C_bytes":0,"first_compiler_receipt_sha256":"247eb5cca7171be73fd944b4815380a9f1dbd54c3984405ba7a5581282debff0","proof_manifests":[{"path":"regional/proofs/SCES_019.13_MAIN/round1-000.json","sha256":"fe2099fbb54de4719d18225ce43a841b2bfa863e32bab7a0a7d1163055ba3f35"}]},
   {"published_us_pin":"99cf65b4e8690fa2e7453b60b85af434b4b5d7fd","round":"round2","functions":400,"regional_verification_bytes":159948,"unique_C_bytes":0,"first_compiler_receipt_sha256":"894d01772af4f320457c894fae77e8a5979f4808d8e895e3a47628af1f08aafa","proof_manifests":[{"path":"regional/proofs/SCES_019.13_MAIN/round2-000.json","sha256":"4c934dccee9452c94fa608a4ab0c125766537415ef43f979589162008e6a52f6"},{"path":"regional/proofs/SCES_019.13_MAIN/round2-001.json","sha256":"1455fb3b030e9a4c0d44ba436c628a7b1d89744d087708852ed88ccab111e1b7"},{"path":"regional/proofs/SCES_019.13_MAIN/round2-002.json","sha256":"ed6d5b592a10c2a76bf54152fc159718c1ea768e7e6e1b0702fad02bd59ca359"},{"path":"regional/proofs/SCES_019.13_MAIN/round2-003.json","sha256":"37c168977b41b8658fbbd8d08b56d2aa6abc9f3c95c9110c0b00933687f361c6"},{"path":"regional/proofs/SCES_019.13_MAIN/round2-004.json","sha256":"f4c62924dad465c7b358b5a2016b237713619f34b351430a7c0c518b35d80806"}],"proofs_requalified_in_later_rounds":[{"name":"GameCameraSnapToTargets","size":1372,"round":"round23","published_us_pin":"26554f80cb43ae738c0fe49dd898527504516953"}]},
@@ -3550,6 +3554,7 @@
   {"round":"round77","published_us_pin":"ff726d99faae20005b65118a4ad90b258a9e29ab","functions":1,"regional_verification_bytes":1188,"unique_C_bytes":1188,"proof_manifests":[{"path":"regional/proofs/SCES_019.13_MAIN/round77-000.json","sha256":"d1f744860027c4609df74d316984dbc698cb6b3b81a0a2480fb5ca0716321cb0"}]},
   {"round":"round78","published_us_pin":"ff726d99faae20005b65118a4ad90b258a9e29ab","functions":3,"regional_verification_bytes":7636,"unique_C_bytes":7636,"proof_manifests":[{"path":"regional/proofs/SCES_019.13_MAIN/round78-000.json","sha256":"1e49345e5bf09cdd29b4901bec398aa7f4b039fa6a477105917cf9c5cbc0e786"}]},
   {"round":"round80","published_us_pin":"ff726d99faae20005b65118a4ad90b258a9e29ab","functions":16,"regional_verification_bytes":17016,"unique_C_bytes":0,"proof_manifests":[{"path":"regional/proofs/SCES_019.13_MAIN/round80-000.json","sha256":"0f330c45e97bde7050ea90e51ed17581c52eb54ea0ec5b2c28eb31b7ecc38089"}]},
-  {"round":"round81","published_us_pin":"ff726d99faae20005b65118a4ad90b258a9e29ab","functions":1,"regional_verification_bytes":1004,"unique_C_bytes":1004,"proof_manifests":[{"path":"regional/proofs/SCES_019.13_MAIN/round81-000.json","sha256":"03b7759ea7dc727b880f968b080caca16a62a9233c03d18c2e2513923078e3c8"}]}
+  {"round":"round81","published_us_pin":"ff726d99faae20005b65118a4ad90b258a9e29ab","functions":1,"regional_verification_bytes":1004,"unique_C_bytes":1004,"proof_manifests":[{"path":"regional/proofs/SCES_019.13_MAIN/round81-000.json","sha256":"03b7759ea7dc727b880f968b080caca16a62a9233c03d18c2e2513923078e3c8"}]},
+  {"round":"round82","published_us_pin":"ff726d99faae20005b65118a4ad90b258a9e29ab","functions":3,"regional_verification_bytes":3556,"unique_C_bytes":3556,"proof_manifests":[{"path":"regional/proofs/SCES_019.13_MAIN/round82-000.json","sha256":"1f22e71114823d9aafc1cda76ba08f50cca7b57ca1c730a34df9034ff2138651"}]}
  ]
 }

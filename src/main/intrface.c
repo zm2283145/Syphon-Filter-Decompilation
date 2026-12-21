@@ -3975,8 +3975,13 @@ uint8_t InterfaceModeInfraredAnimate(uint8_t active)
             EGSDisplayBuildLineF((uint32_t)&SfTargetCursorPolys[i], 0x4DAEFF, 0, 0);
             EGSDisplayAddPoly((SfDisplayView *)gInterfaceWindow, (uint32_t *)&SfTargetCursorPolys[i]);
         }
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+        SfTargetCursorPolys[0].xy0 = XY(0, 128);
+        SfTargetCursorPolys[1].xy0 = XY(0, -128);
+#else
         SfTargetCursorPolys[0].xy0 = XY(0, 120);
         SfTargetCursorPolys[1].xy0 = XY(0, -120);
+#endif
         SfTargetCursorPolys[6].xy0 = XY(192, 0);
         SfTargetCursorPolys[7].xy0 = XY(-192, 0);
     } else if (lvl < 0 && !active) {
@@ -3987,7 +3992,11 @@ uint8_t InterfaceModeInfraredAnimate(uint8_t active)
         }
     }
 
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+    y = 128 - lvl * 128 / 12 < 26 ? 26 : 128 - lvl * 128 / 12; /* PAL: 256-line screen */
+#else
     y = sfMax(120 - lvl * 10, 26);
+#endif
     SfTargetCursorPolys[0].xy1 = XY(0, y);
     SfTargetCursorPolys[1].xy1 = XY(0, -y);
     SfTargetCursorPolys[2].xy0 = XY(-42, y);
