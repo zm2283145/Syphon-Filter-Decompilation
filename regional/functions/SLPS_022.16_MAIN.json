@@ -1,7 +1,7 @@
 {
  "version": "SLPS_022.16_MAIN",
  "executable_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
- "verified_us_commit": "26554f80cb43ae738c0fe49dd898527504516953",
+ "verified_us_commit": "3e1358e0bf6721b009666569cb27231be0d1e75e",
  "functions": [
   {
    "name": "ReverbOn",
@@ -24970,6 +24970,578 @@
    "forced_match": [
     "register_hint"
    ]
+  },
+  {
+   "name": "EGSDisplayKillAnimatedLight",
+   "source_path": "src/asm/egs_display_kill_animated_light.s",
+   "asm_source": "src/asm/egs_display_kill_animated_light.s",
+   "us_address": "0x800C67CC",
+   "address": "0x800c6d70",
+   "size": 712,
+   "target_sha256": "ef4fa49ae5c9b0a79d9ec8d4a9d525bb4ad1da40be5dd55fde50ed3756debf71",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "f0d59d1fd602703fc31955f9217295bc85c3a27e48d52e5bf60af957c25af68e"
+   }
+  },
+  {
+   "name": "EGSDisplayRunAnimatedLights",
+   "source_path": "src/asm/egs_display_run_animated_lights.s",
+   "asm_source": "src/asm/egs_display_run_animated_lights.s",
+   "us_address": "0x800C6510",
+   "address": "0x800c6ab4",
+   "size": 700,
+   "target_sha256": "1f9a96b79f35565acc0ca033b38de5b2460bcbd33c1570caf4f6ddc23fbc1712",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "51c79d659a1f112645e439f3d4c68da8239663f5466141ecc985aa3e62a1b9c5"
+   }
+  },
+  {
+   "name": "iegsDisplay_800D7110",
+   "source_path": "src/asm/iegs_display_800d7110.s",
+   "asm_source": "src/asm/iegs_display_800d7110.s",
+   "us_address": "0x800D7110",
+   "address": "0x800d76bc",
+   "size": 1284,
+   "target_sha256": "bac63fd639237ae42f70ad5ee0140b0ebc2e7021f996a9c142ab06305038c84c",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "c933e470364be3360d9a19530b293dfca760893c0b177bf70df47eff415dcf12"
+   }
+  },
+  {
+   "name": "EGSDisplayPointColor",
+   "source_path": "src/asm/egs_display_point_color.s",
+   "asm_source": "src/asm/egs_display_point_color.s",
+   "us_address": "0x800D298C",
+   "address": "0x800d2f38",
+   "size": 584,
+   "target_sha256": "94cb1eb45c92e54bf601436a16b0be97a258f20f3b9d95678991fa957f23fc94",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "14294b808f843b4be715412c1412fd735082f1a66d7cdc6e1a25be8920739f9d"
+   }
+  },
+  {
+   "name": "iegsDisplay_800CF5AC",
+   "source_path": "src/asm/iegs_display_800cf5ac.s",
+   "asm_source": "src/asm/iegs_display_800cf5ac.s",
+   "us_address": "0x800CF5AC",
+   "address": "0x800cfb58",
+   "size": 464,
+   "target_sha256": "e0f5c2d2adeb9f39b421d8c68ee064d6dc20830afb2ffe645e59fb6704e518d1",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "8b902608288e156dc2e99e819c22d5d4805a32c0cfc750070515dbb1083ad8c4"
+   }
+  },
+  {
+   "name": "EGSDisplaySectorLight",
+   "source_path": "src/asm/egs_display_sector_light.s",
+   "asm_source": "src/asm/egs_display_sector_light.s",
+   "us_address": "0x800C6AC0",
+   "address": "0x800c7064",
+   "size": 528,
+   "target_sha256": "1ff7dfc1b3cfdb41011883f1fd654ac474eca0b7e28dc592da18b607acdb8aea",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "b5d2f12d2fc2bf1139bad6c1441333ebd1267948fa023bc9a96263ce8b81415a"
+   }
+  },
+  {
+   "name": "iegsGetFaceUVs",
+   "source_path": "src/asm/iegs_get_face_uvs.s",
+   "asm_source": "src/asm/iegs_get_face_uvs.s",
+   "us_address": "0x800D5624",
+   "address": "0x800d5bd0",
+   "size": 92,
+   "target_sha256": "3e486a0b67c478598ff1725463c22504ed8b8411ac3af5e98181499f4fe82fa9",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "7690f554fecad96d102f3e05bb39d23f95969825a08091dc68641dc0915c9dd0"
+   }
+  },
+  {
+   "name": "iegsCheckScreenSplit",
+   "source_path": "src/asm/iegs_check_screen_split.s",
+   "asm_source": "src/asm/iegs_check_screen_split.s",
+   "us_address": "0x800D57A4",
+   "address": "0x800d5d50",
+   "size": 128,
+   "target_sha256": "19a39faaf435f8cec01c42d430d5bff5a73dacab7160589a7f42ae9c1676b12f",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "28d2d0b85095310981bfe2337de4729139938f23797de7af5c59071a08483f4f"
+   }
+  },
+  {
+   "name": "iegsDisplay_800D5680",
+   "source_path": "src/asm/iegs_display_800d5680.s",
+   "asm_source": "src/asm/iegs_display_800d5680.s",
+   "us_address": "0x800D5680",
+   "address": "0x800d5c2c",
+   "size": 292,
+   "target_sha256": "f4e7ecee7e591828cd29ae1a56f1a3bbc6264cb21553fb62205726bc1d190be0",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "107e6d0e9f5a06d20af9eb8a6ff40e9a0cba31e7bcc7533147a8d6dbe5b11cb0"
+   }
+  },
+  {
+   "name": "iegsDisplay_800D3D50",
+   "source_path": "src/asm/iegs_display_800d3d50.s",
+   "asm_source": "src/asm/iegs_display_800d3d50.s",
+   "us_address": "0x800D3D50",
+   "address": "0x800d42fc",
+   "size": 420,
+   "target_sha256": "dee0d644776ab079d358a76477c2f79c184938bc13f04d24eb7a9cd74267bace",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "744dcc4482ddfded8ee24d4a05918a2a55b6ab9e1d70c6103975efd3f56dbe75"
+   }
+  },
+  {
+   "name": "EGSDisplaySectorOnScreen",
+   "source_path": "src/asm/egs_display_sector_on_screen.s",
+   "asm_source": "src/asm/egs_display_sector_on_screen.s",
+   "us_address": "0x800D6B04",
+   "address": "0x800d70b0",
+   "size": 272,
+   "target_sha256": "6bbfcb011d6ad00ad1be5c558a2d8d1b45a0a00dcab540e61ac02a66db37ef02",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "a70963ebc3ab8039115b0a8eb6d60df66c6ef04ba60fb7ab15f69f5d3443dd52"
+   }
+  },
+  {
+   "name": "EGSDisplaySortDamage",
+   "source_path": "src/asm/egs_display_sort_damage.s",
+   "asm_source": "src/asm/egs_display_sort_damage.s",
+   "us_address": "0x800D69D8",
+   "address": "0x800d6f84",
+   "size": 300,
+   "target_sha256": "8a08f6c183c883a58e95f5bca23c4da024276b9cd2c1774de1dc9518729dd0e5",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "58915249317ccc035b9b76113e5d3eaf14e2f871b0ad5a326784a58fd378dc39"
+   }
+  },
+  {
+   "name": "EGSDisplaySortFog",
+   "source_path": "src/asm/egs_display_sort_fog.s",
+   "asm_source": "src/asm/egs_display_sort_fog.s",
+   "us_address": "0x800D6F50",
+   "address": "0x800d74fc",
+   "size": 448,
+   "target_sha256": "cda586ca9ce9d9b314d9289769f6fb953ae73f270b99f6dba336e13162e8a6e2",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "dd2682427a8763bd58417ce930157b6ce7573b73a66433ba23008df86fc73e8a"
+   }
+  },
+  {
+   "name": "iegsDisplay_800D3EF4",
+   "source_path": "src/asm/iegs_display_800d3ef4.s",
+   "asm_source": "src/asm/iegs_display_800d3ef4.s",
+   "us_address": "0x800D3EF4",
+   "address": "0x800d44a0",
+   "size": 432,
+   "target_sha256": "00fd9ed57d471c711e202643b76693f44deddba693e86dd23bf0725d1e2259c6",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "c757503189247fe8272adfa62496e9743e584518d8ef665a23cb13712100ff45"
+   }
+  },
+  {
+   "name": "EGSDisplaySetupGTE_SP",
+   "source_path": "src/asm/egs_display_setup_gte_sp.s",
+   "asm_source": "src/asm/egs_display_setup_gte_sp.s",
+   "us_address": "0x800D1924",
+   "address": "0x800d1ed0",
+   "size": 700,
+   "target_sha256": "7b37f9440be0f787ed987f11ca7b3e38d4026a56f3e7e307af82fe7e0a49e877",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "6946558e1a16852aa7e067d35cc400ce7d25e867ea2e28bd6af3b171c5cc487d"
+   }
+  },
+  {
+   "name": "EGSDisplaySetupGTE",
+   "source_path": "src/asm/egs_display_setup_gte.s",
+   "asm_source": "src/asm/egs_display_setup_gte.s",
+   "us_address": "0x800C6F44",
+   "address": "0x800c74e8",
+   "size": 712,
+   "target_sha256": "cf248fefef1a502530f71e926b6b71a0ec7fc60cf350d432b47e06a833d541e0",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "a2ab96478487f36ac274783063f65843089a15ed0b57e1cc24fe37412f0fa917"
+   }
+  },
+  {
+   "name": "iegsSetupGTE_800D2168",
+   "source_path": "src/asm/iegs_setup_gte_800d2168.s",
+   "asm_source": "src/asm/iegs_setup_gte_800d2168.s",
+   "us_address": "0x800D2168",
+   "address": "0x800d2714",
+   "size": 700,
+   "target_sha256": "b9a28387065628e7b47b8f47cc90dbc3e5af26b3cf6c6db48d84f60b095b7d01",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "21695ae1fe8b8f6da2aef571aeca26b1bf3fcc51f4433d8dbc521973ca4f5482"
+   }
+  },
+  {
+   "name": "iegsLoadGTEMatrix",
+   "source_path": "src/asm/iegs_load_gte_matrix.s",
+   "asm_source": "src/asm/iegs_load_gte_matrix.s",
+   "us_address": "0x800D3C6C",
+   "address": "0x800d4218",
+   "size": 72,
+   "target_sha256": "f2a4dcb1f85cdd8d32975b70bef8b3806afc288dbd528edd9ba7fe56ce7b506d",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "69b5a9204dbbd8a9eb12ff416c9126eb4c52246a131cf18cdce27bf938c49268"
+   }
+  },
+  {
+   "name": "iegsDisplay_800D5824",
+   "source_path": "src/asm/iegs_display_800d5824.s",
+   "asm_source": "src/asm/iegs_display_800d5824.s",
+   "us_address": "0x800D5824",
+   "address": "0x800d5dd0",
+   "size": 424,
+   "target_sha256": "4bd630d000982a38715309bffdc7ccd8b93449ca841bb3846010671e135e8468",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "b37047f49540a2818d7e3aab5bf7010e584afb7e4335705a6e5bbb1a384cc202"
+   }
+  },
+  {
+   "name": "iegsDisplay_800D3B8C",
+   "source_path": "src/asm/iegs_display_800d3b8c.s",
+   "asm_source": "src/asm/iegs_display_800d3b8c.s",
+   "us_address": "0x800D3B8C",
+   "address": "0x800d4138",
+   "size": 224,
+   "target_sha256": "3c21045e70bc0c69631c428797c4a9d2cd0cf782caeb438ac7e8b8c36095ca81",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "b85aac44ec2cf6d55c45bda1c1e43c98058d36d7d301d1d0b9c5c0714d4be931"
+   }
+  },
+  {
+   "name": "EGSDisplaySetupGTENoLight",
+   "source_path": "src/asm/egs_display_setup_gte_no_light.s",
+   "asm_source": "src/asm/egs_display_setup_gte_no_light.s",
+   "us_address": "0x800D37FC",
+   "address": "0x800d3da8",
+   "size": 476,
+   "target_sha256": "857d49e266cc8fd40588092b8a3fcdb45404b1e8690e29f38a0f5e1855c6625b",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "196bd31b9ce7d8ea33d1ed063f552813de64141f389f0fdb20129d6f25b97835"
+   }
+  },
+  {
+   "name": "iegsAddColorSaturate",
+   "source_path": "src/asm/iegs_add_color_saturate.s",
+   "asm_source": "src/asm/iegs_add_color_saturate.s",
+   "us_address": "0x800D3CB4",
+   "address": "0x800d4260",
+   "size": 156,
+   "target_sha256": "8906e45eb434d5086b78502f4b10280b8e2eee751527e7878cc40bec7be54b18",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "caa79c52c40f621d62dae8175a432f636ef5fada29d808a440792b30a62bc5bc"
+   }
+  },
+  {
+   "name": "unidentified_code_800C6E24",
+   "source_path": "src/asm/egs_unnamed_800c6e24.s",
+   "asm_source": "src/asm/egs_unnamed_800c6e24.s",
+   "us_address": "0x800C6E24",
+   "address": "0x800c73c8",
+   "size": 36,
+   "target_sha256": "2eeb0c6cb133c59803054b28f0685ba9eaf71a8c51c4e614bda24de6282491af",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "c886de1b61151e35319331ca5a9dbe050630514366f9e7147470a7a9ee5d867d"
+   }
+  },
+  {
+   "name": "EGSMiscMemcpy",
+   "source_path": "src/asm/egs_misc_memcpy.s",
+   "asm_source": "src/asm/egs_misc_memcpy.s",
+   "us_address": "0x800C6E48",
+   "address": "0x800c73ec",
+   "size": 100,
+   "target_sha256": "56355dc16bf36eab106acab6b98865bd20e2c9ca50ff07575e639acba66f91ff",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "59a88137a567c776e6c7be76484047e1209d946c6d7996cdf2dc7b138fb6962a"
+   }
+  },
+  {
+   "name": "EGSMathFIXDiv",
+   "source_path": "src/asm/egs_math_fix_div.s",
+   "asm_source": "src/asm/egs_math_fix_div.s",
+   "us_address": "0x800C6D90",
+   "address": "0x800c7334",
+   "size": 148,
+   "target_sha256": "9f61f72e629938923f50a809ee71ab408f950e1c1e7b6eb149f7a68bd62b7bee",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "d71f420e6169cf5bd05ee763c0af3f9f4557e59f3b09aa284d904f2cc4ee00ce"
+   }
+  },
+  {
+   "name": "EGSFrameUpdateHierarchyDown",
+   "source_path": "src/asm/egs_frame_update_hierarchy_down.s",
+   "asm_source": "src/asm/egs_frame_update_hierarchy_down.s",
+   "us_address": "0x800C7628",
+   "address": "0x800c7bcc",
+   "size": 340,
+   "target_sha256": "5ecc307528f1b59ebf5e543ac4a848cd76fa079fe486d610f7f68ca79d7ccba9",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "4a9a688d78152c1ca996165ac907f49fb3a62b5766d55dbbaf1da87c2d784481"
+   }
+  },
+  {
+   "name": "EGSFrameUpdateHierarchy",
+   "source_path": "src/asm/egs_frame_update_hierarchy.s",
+   "asm_source": "src/asm/egs_frame_update_hierarchy.s",
+   "us_address": "0x800C777C",
+   "address": "0x800c7d20",
+   "size": 92,
+   "target_sha256": "31050fa3f44203bac995a5ac978ecc47bcf513528f092cabd09986bd68a0f3d7",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "dd62e470d6189b5630fcb73bade3e13d9da096ca4d2fb07af748ccb5ebe575d9"
+   }
+  },
+  {
+   "name": "EGSFastCalculateZ",
+   "source_path": "src/asm/egs_fast_calculate_z.s",
+   "asm_source": "src/asm/egs_fast_calculate_z.s",
+   "us_address": "0x800C6F08",
+   "address": "0x800c74ac",
+   "size": 60,
+   "target_sha256": "5a1178a901c0acb7df54f99459aa2475216263871eb4a8a9e1d7607e39fbba38",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "11740c52e17181e401ed873819e98af507695971b050c2e2014c28f18ad0251d"
+   }
+  },
+  {
+   "name": "EGSDisplayTransformWorldToScreen",
+   "source_path": "src/asm/egs_display_transform_world_to_screen.s",
+   "asm_source": "src/asm/egs_display_transform_world_to_screen.s",
+   "us_address": "0x800C6EAC",
+   "address": "0x800c7450",
+   "size": 92,
+   "target_sha256": "2bae882cda2de156361d32c1407d46fcc2732bda6a720303f0c15423955fe384",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "6755d971c05166bcc1791ffeae218eaabb0ddcbda686a2b9b955043e2ef399e6"
+   }
+  },
+  {
+   "name": "EGSDisplayGetSectorBox",
+   "source_path": "src/asm/egs_display_get_sector_box.s",
+   "asm_source": "src/asm/egs_display_get_sector_box.s",
+   "us_address": "0x800D2850",
+   "address": "0x800d2dfc",
+   "size": 316,
+   "target_sha256": "8d31cfd75b88640c34127834a5d7003ce95a6c8ee25ce7307171f8743202e329",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "97409cf98e897a5ad6c9acf17a7bf03379b1081611bc4a74fd5c75b029a1deab"
+   }
+  },
+  {
+   "name": "EGSCompMatrixLV",
+   "source_path": "src/asm/egs_comp_matrix_lv.s",
+   "asm_source": "src/asm/egs_comp_matrix_lv.s",
+   "us_address": "0x800C733C",
+   "address": "0x800c78e0",
+   "size": 748,
+   "target_sha256": "c605fc0fa3560b5de89fd593f523656bb220521bbdbef3876c9cc498856e47e8",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "484bdb5f221e4ca78182aac373c1e22158e67730e1fb061f6c3e8554af43957e"
+   }
+  },
+  {
+   "name": "EGSMath_VectorSubtract",
+   "source_path": "src/asm/egs_math_vector_subtract.s",
+   "asm_source": "src/asm/egs_math_vector_subtract.s",
+   "us_address": "0x800C6CD0",
+   "address": "0x800c7274",
+   "size": 56,
+   "target_sha256": "b9168cf8029be5e82a345410b986c603c134e214549bcac36f08753e24341e4b",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "2ef841fdf22d052f1398855ec4d68c26454b7b8cc3397e008bc0279ec7538fd0"
+   }
+  },
+  {
+   "name": "EGSMath_VectorAdd",
+   "source_path": "src/asm/egs_math_vector_add.s",
+   "asm_source": "src/asm/egs_math_vector_add.s",
+   "us_address": "0x800C6D08",
+   "address": "0x800c72ac",
+   "size": 68,
+   "target_sha256": "0737870c8ebafe1ff39dce5d4afa5c84a16e4d460c26bfb62a8b7055979f76aa",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "1bf699b8075d0c7655c8643115ad06f3f2a9e26043b625a7df47fe07fbde1c7c"
+   }
+  },
+  {
+   "name": "EGSMathFIXMul",
+   "source_path": "src/asm/egs_math_fix_mul.s",
+   "asm_source": "src/asm/egs_math_fix_mul.s",
+   "us_address": "0x800C6D4C",
+   "address": "0x800c72f0",
+   "size": 68,
+   "target_sha256": "e3e08755e0d607774e70f3b91d05fb5970999f033185da0a62ccce722239d5ca",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "5e93db7fb3b126a3f749839277ae712cbfb9126980ea3efc4f79145ef51183e7"
+   }
+  },
+  {
+   "name": "EGSDisplayGetSectorLightArray",
+   "source_path": "src/asm/egs_display_get_sector_light_array.s",
+   "asm_source": "src/asm/egs_display_get_sector_light_array.s",
+   "us_address": "0x800C6A94",
+   "address": "0x800c7038",
+   "size": 44,
+   "target_sha256": "1b7e650078c5a0fdfd6b27f54170d5687fb3a0de35385c59ab6de9f5a0fa49c2",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "4591e31124a69acf32dddf63b00d591eefcbd4b6f8396c7623283013f442d77c"
+   }
+  },
+  {
+   "name": "LOSMathFIX_VectorDotProduct",
+   "source_path": "src/asm/los_math_fix_vector_dot_product.s",
+   "asm_source": "src/asm/los_math_fix_vector_dot_product.s",
+   "us_address": "0x80077874",
+   "address": "0x80077ed0",
+   "size": 136,
+   "target_sha256": "f6478b2bc3c065e67e508b9803dfea9dabe80b35ba81869de28c1de1e03a2927",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "3e7c1f4a459c9d3fa13b09b6b1476ff2d6ce8aa010f0a934740e6b64715d004b"
+   }
+  },
+  {
+   "name": "LOSMathFIX_VectorCrossProduct",
+   "source_path": "src/asm/los_math_fix_vector_cross_product.s",
+   "asm_source": "src/asm/los_math_fix_vector_cross_product.s",
+   "us_address": "0x800778FC",
+   "address": "0x80077f58",
+   "size": 248,
+   "target_sha256": "1b7b0be0ca24aad0888f8d56fd90a8adc32f735941c05db1a6e832e73f5d0109",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "9e955e44c320f43b9e81c2f92a9062600d0d8efb97c068cd1bc8a7ac6f50cf27"
+   }
+  },
+  {
+   "name": "LOSMathFIX_ValueMultiply",
+   "source_path": "src/asm/los_math_fix_value_multiply.s",
+   "asm_source": "src/asm/los_math_fix_value_multiply.s",
+   "us_address": "0x800779F4",
+   "address": "0x80078050",
+   "size": 36,
+   "target_sha256": "4865c22471a2e82cd2645be86de670e6e0bebc2609b55a3ea39740f06ee50c82",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "2a7b6740f39fb6407edb6c5ce20cc64021a5cd372ce49a9982746971cbeb896e"
+   }
+  },
+  {
+   "name": "LOSVectorNormal",
+   "source_path": "src/asm/los_vector_normal.s",
+   "asm_source": "src/asm/los_vector_normal.s",
+   "us_address": "0x80077A18",
+   "address": "0x80078074",
+   "size": 304,
+   "target_sha256": "8188a7c9439eb72bc66778c3b1456b9ba32e80b366866db73088290f024f6244",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "989789f81c143b2257dc2877ed2c9ad279ed48af5872dfe2e5d70ae08e3d3b7b"
+   }
+  },
+  {
+   "name": "LOSCalculateZ",
+   "source_path": "src/asm/los_calculate_z.s",
+   "asm_source": "src/asm/los_calculate_z.s",
+   "us_address": "0x80077B48",
+   "address": "0x800781a4",
+   "size": 60,
+   "target_sha256": "5a1178a901c0acb7df54f99459aa2475216263871eb4a8a9e1d7607e39fbba38",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "b1082de8f7293093ea8da2f0f1c54af50ec8500e00414135317ceb59329a1f38"
+   }
+  },
+  {
+   "name": "LOSOnScreen",
+   "source_path": "src/asm/los_on_screen.s",
+   "asm_source": "src/asm/los_on_screen.s",
+   "us_address": "0x80077B84",
+   "address": "0x800781e0",
+   "size": 120,
+   "target_sha256": "12ba1bd3a06a37d0025dd7fe30e6df3c1ee39846903c5f0ee23699058482c5aa",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "d03715402794b1f055d41a30f81d0f9b94892f05b43399507229ebba36f9b41a"
+   }
+  },
+  {
+   "name": "SfLosTestBoxFace",
+   "source_path": "src/asm/los_test_box_face.s",
+   "asm_source": "src/asm/los_test_box_face.s",
+   "us_address": "0x800770F8",
+   "address": "0x80077754",
+   "size": 376,
+   "target_sha256": "3be3b1d1e00bb2e5205b5cf6e1227479b41c4e9321c0ba29f73a16c52194ee63",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "a705b414860a0948367f3df18588962c82fabf02984c18fc6b2485a0b194bab3"
+   }
+  },
+  {
+   "name": "LOSRotBoxV",
+   "source_path": "src/asm/los_rot_box_v.s",
+   "asm_source": "src/asm/los_rot_box_v.s",
+   "us_address": "0x80077278",
+   "address": "0x800778d4",
+   "size": 1532,
+   "target_sha256": "2d367d5a92b023e6b52d59e184f143d3c430d3f7aa90bb49493216cbfd05329b",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "64e07f4aa1f1d6ab6067df6a55181067b9d46ee63eee5806ac2a144b3e4b5b56"
+   }
+  },
+  {
+   "name": "LOSSetupGTEBoth",
+   "source_path": "src/asm/los_setup_gte_both.s",
+   "asm_source": "src/asm/los_setup_gte_both.s",
+   "us_address": "0x80077DB0",
+   "address": "0x8007840c",
+   "size": 496,
+   "target_sha256": "559d7344f1f20b8189616ff3b93d8264fc3f92e7ce9d80a9c00aec81ce6aeeb9",
+   "counterpart_proof": {
+    "manifest": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+    "sha256": "7c09be45e09afb92c0875ef084712391e0666f207901d04a74a5b513979eb949"
+   }
   }
  ],
  "external_functions": [
@@ -25054,10 +25626,6 @@
    "address": "0x800E0710"
   },
   {
-   "name": "EGSMathFIXMul",
-   "address": "0x800C72F0"
-  },
-  {
    "name": "EGSMath_MatrixInvert",
    "address": "0x800DAB14"
   },
@@ -25068,10 +25636,6 @@
   {
    "name": "EGSMath_VectorModulus",
    "address": "0x800D9C20"
-  },
-  {
-   "name": "EGSMiscMemcpy",
-   "address": "0x800C73EC"
   },
   {
    "name": "FriendlyInit",
@@ -25850,10 +26414,6 @@
    "address": "0x80082fa8"
   },
   {
-   "name": "EGSFrameUpdateHierarchy",
-   "address": "0x800c7d20"
-  },
-  {
    "name": "SysSoundPlayNextXAInString",
    "address": "0x8006c860"
   },
@@ -25954,20 +26514,12 @@
    "address": "0x80082a0c"
   },
   {
-   "name": "EGSDisplayGetSectorBox",
-   "address": "0x800d2dfc"
-  },
-  {
    "name": "GsSetProjection",
    "address": "0x800e9dc4"
   },
   {
    "name": "GsSetView2",
    "address": "0x800ea794"
-  },
-  {
-   "name": "EGSDisplaySetupGTE",
-   "address": "0x800c74e8"
   },
   {
    "name": "sub_80087E64",
@@ -25980,10 +26532,6 @@
   {
    "name": "strchr",
    "address": "0x800ed0c4"
-  },
-  {
-   "name": "EGSDisplayGetSectorLightArray",
-   "address": "0x800c7038"
   },
   {
    "name": "ParticleFree",
@@ -26032,10 +26580,6 @@
   {
    "name": "FindFreeCallback",
    "address": "0x800d7bc0"
-  },
-  {
-   "name": "EGSMathFIXDiv",
-   "address": "0x800c7334"
   },
   {
    "name": "InterfaceMetersUpdate",
@@ -26226,20 +26770,8 @@
    "address": "0x800678b0"
   },
   {
-   "name": "EGSDisplaySectorLight",
-   "address": "0x800c7064"
-  },
-  {
-   "name": "EGSDisplayKillAnimatedLight",
-   "address": "0x800c6d70"
-  },
-  {
    "name": "ShadowCalculateFootprint",
    "address": "0x80094064"
-  },
-  {
-   "name": "EGSDisplayTransformWorldToScreen",
-   "address": "0x800c7450"
   },
   {
    "name": "TextAnimateWindowStrings",
@@ -26374,24 +26906,12 @@
    "address": "0x800f8f04"
   },
   {
-   "name": "LOSVectorNormal",
-   "address": "0x80078074"
-  },
-  {
    "name": "EGSDisplaySetAlternateViewpoint",
    "address": "0x800cd8f4"
   },
   {
    "name": "sub_800CD35C",
    "address": "0x800cd8f4"
-  },
-  {
-   "name": "EGSFastCalculateZ",
-   "address": "0x800c74ac"
-  },
-  {
-   "name": "LOSRotBoxV",
-   "address": "0x800778d4"
   },
   {
    "name": "EGSDisplayLOSSectorPolys",
@@ -26496,10 +27016,6 @@
   {
    "name": "GsClearOt",
    "address": "0x800ea454"
-  },
-  {
-   "name": "EGSDisplaySortDamage",
-   "address": "0x800d6f84"
   },
   {
    "name": "DoorLiftMoveUpdate",
@@ -26626,14 +27142,6 @@
    "address": "0x80031de4"
   },
   {
-   "name": "LOSCalculateZ",
-   "address": "0x800781a4"
-  },
-  {
-   "name": "LOSOnScreen",
-   "address": "0x800781e0"
-  },
-  {
    "name": "sub_8005EEA4",
    "address": "0x8005f4f8"
   },
@@ -26714,10 +27222,6 @@
    "address": "0x800f615c"
   },
   {
-   "name": "iegsDisplay_800CF5AC",
-   "address": "0x800cfb58"
-  },
-  {
    "name": "DamageShowFlakJacketMsg",
    "address": "0x80068d74"
   },
@@ -26770,10 +27274,6 @@
    "address": "0x80097034"
   },
   {
-   "name": "EGSDisplayPointColor",
-   "address": "0x800d2f38"
-  },
-  {
    "name": "__gtdf2",
    "address": "0x800ff924"
   },
@@ -26796,10 +27296,6 @@
   {
    "name": "InterfacePlaceRadarBlip",
    "address": "0x8003c750"
-  },
-  {
-   "name": "LOSSetupGTEBoth",
-   "address": "0x8007840c"
   },
   {
    "name": "EGSFrameUpdateNode",
@@ -31998,10 +32494,34 @@
    "address": "0x80103144",
    "size": 40,
    "access_width": 4
+  },
+  {
+   "name": "SQRT",
+   "address": "0x801105e0",
+   "size": 804,
+   "access_width": 2
+  },
+  {
+   "name": "gLOSFace",
+   "address": "0x80077750",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "gTestHit",
+   "address": "0x800778cc",
+   "size": 4,
+   "access_width": 4
+  },
+  {
+   "name": "gTestRay",
+   "address": "0x800778d0",
+   "size": 4,
+   "access_width": 4
   }
  ],
- "verified_functions": 1424,
- "verified_bytes": 480172,
+ "verified_functions": 1468,
+ "verified_bytes": 495768,
  "catchup_rounds": [
   {
    "published_us_pin": "99cf65b4e8690fa2e7453b60b85af434b4b5d7fd",
@@ -32335,6 +32855,19 @@
     {
      "path": "regional/proofs/SLPS_022.16_MAIN/round23-000.json",
      "sha256": "969e303752e373d6307003ad743f2c836728a91df050b9eddb41f79e1979069c"
+    }
+   ]
+  },
+  {
+   "round": "round24",
+   "published_us_pin": "3e1358e0bf6721b009666569cb27231be0d1e75e",
+   "functions": 44,
+   "regional_verification_bytes": 15596,
+   "unique_C_bytes": 0,
+   "proof_manifests": [
+    {
+     "path": "regional/proofs/SLPS_022.16_MAIN/round24-000.json",
+     "sha256": "68b0244e0c7ebc926cac6c832464a4c66a7e1494df4a06dc772672cf3847a490"
     }
    ]
   }
