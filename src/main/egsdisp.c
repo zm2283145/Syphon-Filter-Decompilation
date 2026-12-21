@@ -3765,7 +3765,7 @@ void EGSDisplaySetAlternateViewpoint(uint8_t *matrix)
     m->m[0][0] = -m->m[0][0];
     m->m[1][0] = -m->m[1][0];
     m->m[2][0] = -m->m[2][0];
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     SfData_8013C5D8.flg = 0; /* PAL clears the flag again before each copy */
 #endif
     SfData_8013C5D8.coord = *m;
@@ -3778,7 +3778,7 @@ void EGSDisplaySetAlternateViewpoint(uint8_t *matrix)
     m->m[0][0] = -m->m[0][0];
     m->m[1][0] = -m->m[1][0];
     m->m[2][0] = -m->m[2][0];
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     SfData_8013C5D8.flg = 0; /* PAL clears the flag again before each copy */
 #endif
     SfData_8013C5D8.coord = *m;

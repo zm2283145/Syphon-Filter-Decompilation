@@ -201,7 +201,7 @@ void StringMissionFailedMsg(void)
     extern char *SfWord_801161A8;
     extern char SfEmptyString[];
     extern char *SfWord_801161BC;
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     extern const char *SfMissionFailedMessage;
 
     LevelObjectivesIncomplete(SfMissionFailedMessage);
@@ -298,7 +298,7 @@ uint16_t StringContactMeiXingMsg(void)
     }
     button = NULL;
 found:
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     sprintf(SfData_801216D8,
             (sfMeiXingLevel[0] == 10 || sfMeiXingLevel[0] == 11 || sfMeiXingLevel[0] == 12 || sfMeiXingLevel[0] == 13)
                 ? SfContactMarkinsonFormat : SfContactLianFormat, button);

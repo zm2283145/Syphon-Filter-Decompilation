@@ -1203,7 +1203,7 @@ int32_t JoystickUpdateMovement(void *joyArg)
                 dot = -dot;
             }
             behind = dot < 0xDDC;
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
             /* PAL: a locked look also stops when behind with a negative stick word 8. */
 #define SF_JT_STOP (!fps ? behind : joy->lookLock == 0 ? (local.z >= -0xA49 && local.z <= 0xA49) : (behind && stick->word8 < 0))
 #else
@@ -1932,7 +1932,7 @@ void JoystickUpdateFacing(void *joystick)
     extern void sfMoveInfo_(SfJpCamera *camera, int32_t op, int32_t index, int32_t arg) __asm__("CameraAccessMoveInfo");
     /* FORCED: register_hint x2 - joy in $19 and move in $20 as retail; without them gcc swaps joy/strafe/move/action
        (natural best 482/513 r16d03, 472/513 with uint8_t still r13b05). */
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     register SfJpJoy *joy __asm__("$20") = joystick; /* FORCED: register_hint (PAL retail keeps joy in s4) */
     register SfJpStick *move __asm__("$18") = &joy->sticks[0]; /* FORCED: register_hint (PAL retail keeps move in s2) */
 #else
@@ -2019,7 +2019,7 @@ void JoystickUpdateFacing(void *joystick)
                     goto done;
                 }
             } else if (SfJpTurnIsStill(gobj)
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
                        /* PAL: only while the move stick is centred */
                        && move->dir.vx == 0 && move->dir.vy == 0 && move->dir.vz == 0
 #endif

@@ -1902,6 +1902,43 @@ entry. No source changed. Two new inventory starts raise the provisional
 count from 2,377 to 2,379. Left out: five tiny bodies that occur at more
 than one place, and `sub_800CDE88`, which does not build exactly.
 
+## Japan round 27 (2026-12-21)
+
+| Japan | Functions | Code bytes | Share of 818,168 |
+| --- | ---: | ---: | ---: |
+| Before | 2,160 / 2,379 | 702,656 | 85.88% |
+| Round27 C shared with PAL | +16 | +15,372 | |
+| After | 2,176 / 2,381 | 718,028 | 87.76% |
+
+**C shared with PAL** (`round27-000.json`). Sixteen routines that differ
+from US 1.0 compile exactly for Japan once the Japanese build takes an
+existing PAL branch. The source change only adds `defined(SF_VERSION_NTSC_J)`
+to existing guards; US and PAL preprocessing is unchanged, and the US
+build, both US reports and all five PAL rebuilds are byte-identical.
+
+* PAL guards (`SF_VERSION_NTSC_J` joins the five PAL switches):
+  `LevelMissionFailed`, `LevelObjectiveComplete` (objective text by
+  pointer), `JoystickUpdateMovement`, `JoystickUpdateFacing`,
+  `InterfaceCountdownDisplay` (50 Hz ticks and the countdown format
+  string), `InterfaceModeScopeAnimate` (no scope help lines),
+  `StringMissionFailedMsg`, `StringContactMeiXingMsg` and
+  `EGSDisplaySetAlternateViewpoint`.
+* Assertion lines in `include/sf/regional_source_lines.h`: Japan passes the
+  PAL lines in `SfSysStateApply` and `NPCObjDispatch`, and the Italian
+  lines in `TextAddMarker`, `DoorLiftMoveUpdate`, `iSaveCreateContinue`,
+  `EGSDisplayPacketAreaMalloc` and `EGSDisplayHMDCache`. The Italian-only
+  `SaveRestoreContinue` and system-tick lines stay Italian-only.
+
+Row settings follow the PAL ledger rows: `NPCObjDispatch` keeps the
+`scratch_call_asm` label and its 164-byte jump table with the four
+unowned alignment bytes; `SfSysStateApply` keeps its 44-byte table with
+four unowned bytes. `JoystickUpdateFacing` keeps the US labels
+(`register_hint`, `shaping_local`) because its PAL branch still uses the
+two register hints. Japanese sizes come from the full compiled bodies:
+`InterfaceModeScopeAnimate` is 3,600 bytes, `StringMissionFailedMsg` 36
+and `iSaveCreateContinue` 1,288 (the rest of each inventory span stays
+uncredited). Two new inventory starts raise the provisional count to 2,381.
+
 ## CI: regional jobs manual-only (2026-12-13)
 
 Regional jobs manual-only since 2026-12-13 by owner decision; re-enable by restoring the push trigger.
