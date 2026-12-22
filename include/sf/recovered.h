@@ -1409,5 +1409,7 @@ SF_API uint32_t InterfaceRadarTurnOn(void);
 #define SF_GUEST_VIEW(type,address,symbol) ((type *)&(symbol))
 #else
 #define SF_GUEST_VIEW(type,address,symbol) SF_DRAFT_PTR(type,address)
+/* MovieSetLoopFlag declares this name itself, and only the PS1 view uses it. */
+#define SfMovieLoopFlag SfMovieLoopFlag __attribute__((unused))
 #endif
 #endif
