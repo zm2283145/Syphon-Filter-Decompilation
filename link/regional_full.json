@@ -1,0 +1,2196 @@
+{
+ "schema_version": 1,
+ "tool": "link/full_link.py",
+ "covers": {
+  "linked": "All code of MAIN and of 17 overlays (C, hand-written assembly, PsyQ library), and their initialized data.",
+  "media": "PCHAN.HOG, a game file inside MAIN, supplied from the US 1.0 disc because no PAL disc has it as a file. Its SHA-256 equals that of the copy in the executable (regional/versions.json). It is in no code or data total.",
+  "storage": "Cleared memory that the linked code names. It has addresses and no contents, and is in no total.",
+  "left_out": "INTRFACE.HOG and SPFX.HOG at the end of the executable, the executable header, and TCACHE.OVL."
+ },
+ "versions": {
+  "SCES_019.10_MAIN": {
+   "inputs_sha256": "8cb23c4862bf730b3843d99a8603d551c22fe37b0cfa12c0a06403bb62b30ccf",
+   "executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
+   "elf_sha256": "8ceb0c33c9ba9662e5ba1258b36e7a52e737300aee403b618dbb1b4296716849",
+   "banks": {
+    "MAIN": {
+     "assembly": [
+      64,
+      34000
+     ],
+     "code": [
+      1741,
+      659388
+     ],
+     "data": [
+      1440,
+      100804
+     ],
+     "media": [
+      1,
+      157800
+     ],
+     "sdk": [
+      553,
+      125796
+     ],
+     "storage": [
+      641,
+      123450
+     ]
+    },
+    "BASEEXT": {
+     "code": [
+      51,
+      15788
+     ],
+     "data": [
+      81,
+      5828
+     ],
+     "storage": [
+      10,
+      34
+     ]
+    },
+    "CATACOMB": {
+     "code": [
+      20,
+      4456
+     ],
+     "data": [
+      26,
+      1308
+     ],
+     "storage": [
+      7,
+      22
+     ]
+    },
+    "CAVE": {
+     "code": [
+      42,
+      11224
+     ],
+     "data": [
+      73,
+      2988
+     ],
+     "storage": [
+      16,
+      51
+     ]
+    },
+    "CHOPPER": {
+     "code": [
+      26,
+      17600
+     ],
+     "data": [
+      55,
+      3808
+     ],
+     "storage": [
+      49,
+      483
+     ]
+    },
+    "INIT": {
+     "code": [
+      50,
+      33020
+     ],
+     "data": [
+      61,
+      3916
+     ],
+     "storage": [
+      2,
+      8
+     ]
+    },
+    "LEVSPEC": {
+     "code": [
+      12,
+      2648
+     ],
+     "data": [
+      44,
+      1880
+     ],
+     "storage": [
+      6,
+      18
+     ]
+    },
+    "MENU": {
+     "code": [
+      91,
+      31904
+     ],
+     "data": [
+      259,
+      4380
+     ],
+     "storage": [
+      16,
+      180
+     ]
+    },
+    "MOVIE": {
+     "code": [
+      20,
+      4512
+     ],
+     "data": [
+      70,
+      4668
+     ],
+     "sdk": [
+      17,
+      12288
+     ],
+     "storage": [
+      10,
+      316
+     ]
+    },
+    "MUSEUM": {
+     "code": [
+      20,
+      4620
+     ],
+     "data": [
+      24,
+      1044
+     ],
+     "storage": [
+      3,
+      7
+     ]
+    },
+    "MUSEUM2": {
+     "code": [
+      26,
+      4620
+     ],
+     "data": [
+      36,
+      1040
+     ],
+     "storage": [
+      2,
+      5
+     ]
+    },
+    "PARK": {
+     "code": [
+      22,
+      8584
+     ],
+     "data": [
+      87,
+      5716
+     ],
+     "storage": [
+      7,
+      10
+     ]
+    },
+    "PARK2": {
+     "code": [
+      15,
+      9348
+     ],
+     "data": [
+      51,
+      8620
+     ],
+     "storage": [
+      3,
+      2052
+     ]
+    },
+    "SUBWAY": {
+     "code": [
+      28,
+      11188
+     ],
+     "data": [
+      73,
+      1936
+     ],
+     "storage": [
+      13,
+      308
+     ]
+    },
+    "SUBWAY2": {
+     "code": [
+      14,
+      3864
+     ],
+     "data": [
+      31,
+      884
+     ],
+     "storage": [
+      5,
+      6
+     ]
+    },
+    "SUBWAY3": {
+     "code": [
+      19,
+      8460
+     ],
+     "data": [
+      27,
+      1056
+     ],
+     "storage": [
+      15,
+      295
+     ]
+    },
+    "TITLE": {
+     "code": [
+      47,
+      13964
+     ],
+     "data": [
+      100,
+      3796
+     ],
+     "storage": [
+      10,
+      2168
+     ]
+    },
+    "WHOUSE": {
+     "code": [
+      20,
+      5628
+     ],
+     "data": [
+      46,
+      2636
+     ],
+     "storage": [
+      7,
+      19
+     ]
+    }
+   },
+   "numbers": {
+    "0x0": "0x0",
+    "D_80000000": "0x80000000",
+    "D_80000001": "0x80000001",
+    "D_80000002": "0x80000002",
+    "D_8000000C": "0x8000000c",
+    "SfAbs_00009038": "0x9048",
+    "_tcache_size": "0x9000"
+   },
+   "shared_addresses": {
+    "0x8013e1b8": [
+     "MENU",
+     "MOVIE"
+    ],
+    "D_80146CA8": [
+     "CATACOMB",
+     "PARK2"
+    ],
+    "D_80146F10": [
+     "LEVSPEC",
+     "SUBWAY3",
+     "WHOUSE"
+    ],
+    "D_80147004": [
+     "PARK2",
+     "SUBWAY"
+    ],
+    "D_80147234": [
+     "LEVSPEC",
+     "MUSEUM2"
+    ],
+    "SfOverlayLoadBase": [
+     "MENU",
+     "MOVIE"
+    ],
+    "SfStateOverlayBase_80146630": [
+     "BASEEXT",
+     "CATACOMB",
+     "CAVE",
+     "CHOPPER",
+     "LEVSPEC",
+     "MUSEUM",
+     "MUSEUM2",
+     "PARK",
+     "PARK2",
+     "SUBWAY",
+     "SUBWAY2",
+     "SUBWAY3",
+     "TITLE",
+     "WHOUSE"
+    ],
+    "SfSubdividePacketsB": [
+     "MENU",
+     "MOVIE"
+    ],
+    "chopperPos": [
+     "BASEEXT",
+     "CHOPPER"
+    ],
+    "sf_enter_ovlbase_80146630": [
+     "BASEEXT",
+     "CATACOMB",
+     "CAVE",
+     "CHOPPER",
+     "LEVSPEC",
+     "MUSEUM",
+     "MUSEUM2",
+     "PARK",
+     "PARK2",
+     "SUBWAY",
+     "SUBWAY2",
+     "SUBWAY3",
+     "TITLE",
+     "WHOUSE"
+    ],
+    "sf_init_level_overlay_80146630": [
+     "BASEEXT",
+     "CATACOMB",
+     "CAVE",
+     "CHOPPER",
+     "LEVSPEC",
+     "MUSEUM",
+     "MUSEUM2",
+     "PARK",
+     "PARK2",
+     "SUBWAY",
+     "SUBWAY2",
+     "SUBWAY3",
+     "TITLE",
+     "WHOUSE"
+    ],
+    "sf_texec_MemCardSync": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_timain_MemCardGetDirentry": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_timain_MemCardSync": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_tirun_MemCardAccept": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_tirun_MemCardExist": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_tirun_MemCardReadFile": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_tirun_MemCardWriteFile": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_MemCardCreateFile": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_MemCardFormat": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_MemCardStop": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_MemCardSync": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_MemCardWriteFile": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_movie_func_8013F52C": [
+     "MENU",
+     "MOVIE"
+    ]
+   },
+   "whole_files": [
+    "BASEEXT",
+    "CATACOMB",
+    "CAVE",
+    "CHOPPER",
+    "INIT",
+    "LEVSPEC",
+    "MENU",
+    "MOVIE",
+    "MUSEUM",
+    "MUSEUM2",
+    "PARK",
+    "PARK2",
+    "SUBWAY",
+    "SUBWAY2",
+    "SUBWAY3",
+    "TITLE",
+    "WHOUSE"
+   ],
+   "main_zero_bytes_between_inputs": 12
+  },
+  "SCES_019.11_MAIN": {
+   "inputs_sha256": "080a0254965eca00648daecdb46279863ee8c9b9c6f8d1ebb4cdfc1e297e5717",
+   "executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
+   "elf_sha256": "559be619007a575ca645d09f6286cb35d1bbffa3d1391ddddf07cd4bd4843eb6",
+   "banks": {
+    "MAIN": {
+     "assembly": [
+      64,
+      34000
+     ],
+     "code": [
+      1741,
+      657736
+     ],
+     "data": [
+      1438,
+      101384
+     ],
+     "media": [
+      1,
+      157800
+     ],
+     "sdk": [
+      551,
+      125732
+     ],
+     "storage": [
+      640,
+      123402
+     ]
+    },
+    "BASEEXT": {
+     "code": [
+      51,
+      15788
+     ],
+     "data": [
+      81,
+      5988
+     ],
+     "storage": [
+      10,
+      34
+     ]
+    },
+    "CATACOMB": {
+     "code": [
+      20,
+      4456
+     ],
+     "data": [
+      26,
+      1324
+     ],
+     "storage": [
+      7,
+      22
+     ]
+    },
+    "CAVE": {
+     "code": [
+      42,
+      11224
+     ],
+     "data": [
+      73,
+      3116
+     ],
+     "storage": [
+      16,
+      51
+     ]
+    },
+    "CHOPPER": {
+     "code": [
+      26,
+      17600
+     ],
+     "data": [
+      55,
+      3872
+     ],
+     "storage": [
+      49,
+      483
+     ]
+    },
+    "INIT": {
+     "code": [
+      50,
+      33100
+     ],
+     "data": [
+      61,
+      3916
+     ],
+     "storage": [
+      2,
+      8
+     ]
+    },
+    "LEVSPEC": {
+     "code": [
+      12,
+      2648
+     ],
+     "data": [
+      43,
+      1892
+     ],
+     "storage": [
+      6,
+      18
+     ]
+    },
+    "MENU": {
+     "code": [
+      91,
+      31936
+     ],
+     "data": [
+      259,
+      4604
+     ],
+     "storage": [
+      16,
+      180
+     ]
+    },
+    "MOVIE": {
+     "code": [
+      20,
+      4512
+     ],
+     "data": [
+      70,
+      4668
+     ],
+     "sdk": [
+      17,
+      12288
+     ],
+     "storage": [
+      10,
+      316
+     ]
+    },
+    "MUSEUM": {
+     "code": [
+      20,
+      4620
+     ],
+     "data": [
+      24,
+      1068
+     ],
+     "storage": [
+      3,
+      7
+     ]
+    },
+    "MUSEUM2": {
+     "code": [
+      26,
+      4620
+     ],
+     "data": [
+      36,
+      1040
+     ],
+     "storage": [
+      2,
+      5
+     ]
+    },
+    "PARK": {
+     "code": [
+      22,
+      8584
+     ],
+     "data": [
+      87,
+      5768
+     ],
+     "storage": [
+      7,
+      10
+     ]
+    },
+    "PARK2": {
+     "code": [
+      15,
+      9348
+     ],
+     "data": [
+      51,
+      8660
+     ],
+     "storage": [
+      3,
+      2052
+     ]
+    },
+    "SUBWAY": {
+     "code": [
+      28,
+      11188
+     ],
+     "data": [
+      72,
+      2032
+     ],
+     "storage": [
+      13,
+      308
+     ]
+    },
+    "SUBWAY2": {
+     "code": [
+      14,
+      3864
+     ],
+     "data": [
+      31,
+      916
+     ],
+     "storage": [
+      5,
+      6
+     ]
+    },
+    "SUBWAY3": {
+     "code": [
+      19,
+      8460
+     ],
+     "data": [
+      27,
+      1104
+     ],
+     "storage": [
+      15,
+      295
+     ]
+    },
+    "TITLE": {
+     "code": [
+      47,
+      13956
+     ],
+     "data": [
+      106,
+      4044
+     ],
+     "storage": [
+      9,
+      1544
+     ]
+    },
+    "WHOUSE": {
+     "code": [
+      20,
+      5628
+     ],
+     "data": [
+      46,
+      2772
+     ],
+     "storage": [
+      7,
+      19
+     ]
+    }
+   },
+   "numbers": {
+    "0x0": "0x0",
+    "D_80000000": "0x80000000",
+    "D_80000001": "0x80000001",
+    "D_80000002": "0x80000002",
+    "D_8000000C": "0x8000000c",
+    "SfAbs_00009038": "0x9098",
+    "_tcache_size": "0x9000"
+   },
+   "shared_addresses": {
+    "0x8013dd10": [
+     "MENU",
+     "MOVIE"
+    ],
+    "D_80146F10": [
+     "MUSEUM",
+     "PARK2",
+     "SUBWAY3"
+    ],
+    "D_80147004": [
+     "CHOPPER",
+     "PARK2"
+    ],
+    "SfOverlayLoadBase": [
+     "MENU",
+     "MOVIE"
+    ],
+    "SfOvlEntry_8013E578": [
+     "MENU",
+     "MOVIE"
+    ],
+    "SfOvlEntry_80146A5C": [
+     "PARK",
+     "PARK2"
+    ],
+    "SfStateOverlayBase_80146630": [
+     "BASEEXT",
+     "CATACOMB",
+     "CAVE",
+     "CHOPPER",
+     "LEVSPEC",
+     "MUSEUM",
+     "MUSEUM2",
+     "PARK",
+     "PARK2",
+     "SUBWAY",
+     "SUBWAY2",
+     "SUBWAY3",
+     "TITLE",
+     "WHOUSE"
+    ],
+    "SfSubdividePacketsB": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_enter_ovlbase_80146630": [
+     "BASEEXT",
+     "CATACOMB",
+     "CAVE",
+     "CHOPPER",
+     "LEVSPEC",
+     "MUSEUM",
+     "MUSEUM2",
+     "PARK",
+     "PARK2",
+     "SUBWAY",
+     "SUBWAY2",
+     "SUBWAY3",
+     "TITLE",
+     "WHOUSE"
+    ],
+    "sf_init_level_overlay_80146630": [
+     "BASEEXT",
+     "CATACOMB",
+     "CAVE",
+     "CHOPPER",
+     "LEVSPEC",
+     "MUSEUM",
+     "MUSEUM2",
+     "PARK",
+     "PARK2",
+     "SUBWAY",
+     "SUBWAY2",
+     "SUBWAY3",
+     "TITLE",
+     "WHOUSE"
+    ],
+    "sf_texec_MemCardSync": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_timain_MemCardGetDirentry": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_timain_MemCardSync": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_tirun_MemCardAccept": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_tirun_MemCardExist": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_tirun_MemCardReadFile": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_tirun_MemCardWriteFile": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_MemCardCreateFile": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_MemCardFormat": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_MemCardStop": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_MemCardSync": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_MemCardWriteFile": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_movie_func_8013F52C": [
+     "MENU",
+     "MOVIE"
+    ]
+   },
+   "whole_files": [
+    "BASEEXT",
+    "CATACOMB",
+    "CAVE",
+    "CHOPPER",
+    "INIT",
+    "LEVSPEC",
+    "MENU",
+    "MOVIE",
+    "MUSEUM",
+    "MUSEUM2",
+    "PARK",
+    "PARK2",
+    "SUBWAY",
+    "SUBWAY2",
+    "SUBWAY3",
+    "TITLE",
+    "WHOUSE"
+   ],
+   "main_zero_bytes_between_inputs": 12
+  },
+  "SCES_019.12_MAIN": {
+   "inputs_sha256": "258a4c37f8fa6bd43e85387531b9257d49f926214a086a6865d642d70df62837",
+   "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
+   "elf_sha256": "9f915b255415d79c81735d2516157074025463699acb50d464e3d415ec958577",
+   "banks": {
+    "MAIN": {
+     "assembly": [
+      64,
+      34000
+     ],
+     "code": [
+      1741,
+      657708
+     ],
+     "data": [
+      1439,
+      101508
+     ],
+     "media": [
+      1,
+      157800
+     ],
+     "sdk": [
+      551,
+      125732
+     ],
+     "storage": [
+      640,
+      123534
+     ]
+    },
+    "BASEEXT": {
+     "code": [
+      51,
+      15788
+     ],
+     "data": [
+      81,
+      6076
+     ],
+     "storage": [
+      10,
+      34
+     ]
+    },
+    "CATACOMB": {
+     "code": [
+      20,
+      4456
+     ],
+     "data": [
+      26,
+      1332
+     ],
+     "storage": [
+      7,
+      22
+     ]
+    },
+    "CAVE": {
+     "code": [
+      42,
+      11224
+     ],
+     "data": [
+      73,
+      3116
+     ],
+     "storage": [
+      16,
+      51
+     ]
+    },
+    "CHOPPER": {
+     "code": [
+      26,
+      17600
+     ],
+     "data": [
+      54,
+      3872
+     ],
+     "storage": [
+      49,
+      483
+     ]
+    },
+    "INIT": {
+     "code": [
+      50,
+      33100
+     ],
+     "data": [
+      61,
+      3916
+     ],
+     "storage": [
+      2,
+      8
+     ]
+    },
+    "LEVSPEC": {
+     "code": [
+      12,
+      2648
+     ],
+     "data": [
+      43,
+      1912
+     ],
+     "storage": [
+      6,
+      18
+     ]
+    },
+    "MENU": {
+     "code": [
+      91,
+      31936
+     ],
+     "data": [
+      260,
+      4636
+     ],
+     "storage": [
+      16,
+      180
+     ]
+    },
+    "MOVIE": {
+     "code": [
+      20,
+      4512
+     ],
+     "data": [
+      70,
+      4668
+     ],
+     "sdk": [
+      17,
+      12288
+     ],
+     "storage": [
+      10,
+      316
+     ]
+    },
+    "MUSEUM": {
+     "code": [
+      20,
+      4620
+     ],
+     "data": [
+      24,
+      1068
+     ],
+     "storage": [
+      3,
+      7
+     ]
+    },
+    "MUSEUM2": {
+     "code": [
+      26,
+      4620
+     ],
+     "data": [
+      36,
+      1088
+     ],
+     "storage": [
+      2,
+      5
+     ]
+    },
+    "PARK": {
+     "code": [
+      22,
+      8584
+     ],
+     "data": [
+      87,
+      5796
+     ],
+     "storage": [
+      7,
+      10
+     ]
+    },
+    "PARK2": {
+     "code": [
+      15,
+      9348
+     ],
+     "data": [
+      51,
+      8732
+     ],
+     "storage": [
+      3,
+      2052
+     ]
+    },
+    "SUBWAY": {
+     "code": [
+      28,
+      11188
+     ],
+     "data": [
+      72,
+      2040
+     ],
+     "storage": [
+      13,
+      308
+     ]
+    },
+    "SUBWAY2": {
+     "code": [
+      14,
+      3864
+     ],
+     "data": [
+      31,
+      1024
+     ],
+     "storage": [
+      5,
+      6
+     ]
+    },
+    "SUBWAY3": {
+     "code": [
+      19,
+      8460
+     ],
+     "data": [
+      28,
+      1136
+     ],
+     "storage": [
+      15,
+      295
+     ]
+    },
+    "TITLE": {
+     "code": [
+      47,
+      13964
+     ],
+     "data": [
+      106,
+      3948
+     ],
+     "storage": [
+      9,
+      1544
+     ]
+    },
+    "WHOUSE": {
+     "code": [
+      20,
+      5628
+     ],
+     "data": [
+      47,
+      2724
+     ],
+     "storage": [
+      7,
+      19
+     ]
+    }
+   },
+   "numbers": {
+    "0x0": "0x0",
+    "D_80000000": "0x80000000",
+    "D_80000001": "0x80000001",
+    "D_80000002": "0x80000002",
+    "D_8000000C": "0x8000000c",
+    "SfAbs_00009038": "0x9098",
+    "_tcache_size": "0x9000"
+   },
+   "shared_addresses": {
+    "0x8013ddf8": [
+     "MENU",
+     "MOVIE"
+    ],
+    "D_80146CA8": [
+     "MUSEUM",
+     "PARK2"
+    ],
+    "D_80146FBC": [
+     "PARK2",
+     "WHOUSE"
+    ],
+    "D_80147004": [
+     "PARK2",
+     "WHOUSE"
+    ],
+    "D_8014A348": [
+     "CHOPPER",
+     "TITLE"
+    ],
+    "SfOverlayLoadBase": [
+     "MENU",
+     "MOVIE"
+    ],
+    "SfStateOverlayBase_80146630": [
+     "BASEEXT",
+     "CATACOMB",
+     "CAVE",
+     "CHOPPER",
+     "LEVSPEC",
+     "MUSEUM",
+     "MUSEUM2",
+     "PARK",
+     "PARK2",
+     "SUBWAY",
+     "SUBWAY2",
+     "SUBWAY3",
+     "TITLE",
+     "WHOUSE"
+    ],
+    "SfSubdividePacketsB": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_enter_ovlbase_80146630": [
+     "BASEEXT",
+     "CATACOMB",
+     "CAVE",
+     "CHOPPER",
+     "LEVSPEC",
+     "MUSEUM",
+     "MUSEUM2",
+     "PARK",
+     "PARK2",
+     "SUBWAY",
+     "SUBWAY2",
+     "SUBWAY3",
+     "TITLE",
+     "WHOUSE"
+    ],
+    "sf_init_level_overlay_80146630": [
+     "BASEEXT",
+     "CATACOMB",
+     "CAVE",
+     "CHOPPER",
+     "LEVSPEC",
+     "MUSEUM",
+     "MUSEUM2",
+     "PARK",
+     "PARK2",
+     "SUBWAY",
+     "SUBWAY2",
+     "SUBWAY3",
+     "TITLE",
+     "WHOUSE"
+    ],
+    "sf_texec_MemCardSync": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_timain_MemCardGetDirentry": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_timain_MemCardSync": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_tirun_MemCardAccept": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_tirun_MemCardExist": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_tirun_MemCardReadFile": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_tirun_MemCardWriteFile": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_MemCardCreateFile": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_MemCardFormat": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_MemCardStop": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_MemCardSync": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_MemCardWriteFile": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_movie_func_8013F52C": [
+     "MENU",
+     "MOVIE"
+    ]
+   },
+   "whole_files": [
+    "BASEEXT",
+    "CATACOMB",
+    "CAVE",
+    "CHOPPER",
+    "INIT",
+    "LEVSPEC",
+    "MENU",
+    "MOVIE",
+    "MUSEUM",
+    "MUSEUM2",
+    "PARK",
+    "PARK2",
+    "SUBWAY",
+    "SUBWAY2",
+    "SUBWAY3",
+    "TITLE",
+    "WHOUSE"
+   ],
+   "main_zero_bytes_between_inputs": 12
+  },
+  "SCES_019.13_MAIN": {
+   "inputs_sha256": "971821359446ecac3d1fed98d4f40adae47e07967080113c954cbcbdcb3116bb",
+   "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+   "elf_sha256": "445b98fc140bc097d1b9b2bcd9cc3d2364a0c0cca9c3167408ae024890f95ff5",
+   "banks": {
+    "MAIN": {
+     "assembly": [
+      64,
+      34000
+     ],
+     "code": [
+      1741,
+      658696
+     ],
+     "data": [
+      1443,
+      101480
+     ],
+     "media": [
+      1,
+      157800
+     ],
+     "sdk": [
+      553,
+      125796
+     ],
+     "storage": [
+      641,
+      123758
+     ]
+    },
+    "BASEEXT": {
+     "code": [
+      51,
+      15788
+     ],
+     "data": [
+      79,
+      6028
+     ],
+     "storage": [
+      10,
+      34
+     ]
+    },
+    "CATACOMB": {
+     "code": [
+      20,
+      4456
+     ],
+     "data": [
+      26,
+      1352
+     ],
+     "storage": [
+      7,
+      22
+     ]
+    },
+    "CAVE": {
+     "code": [
+      42,
+      11224
+     ],
+     "data": [
+      71,
+      3084
+     ],
+     "storage": [
+      16,
+      51
+     ]
+    },
+    "CHOPPER": {
+     "code": [
+      26,
+      17600
+     ],
+     "data": [
+      55,
+      3848
+     ],
+     "storage": [
+      49,
+      483
+     ]
+    },
+    "INIT": {
+     "code": [
+      50,
+      33100
+     ],
+     "data": [
+      61,
+      3916
+     ],
+     "storage": [
+      2,
+      8
+     ]
+    },
+    "LEVSPEC": {
+     "code": [
+      12,
+      2648
+     ],
+     "data": [
+      40,
+      1808
+     ],
+     "storage": [
+      6,
+      18
+     ]
+    },
+    "MENU": {
+     "code": [
+      91,
+      31936
+     ],
+     "data": [
+      260,
+      4564
+     ],
+     "storage": [
+      16,
+      180
+     ]
+    },
+    "MOVIE": {
+     "code": [
+      20,
+      4512
+     ],
+     "data": [
+      70,
+      4668
+     ],
+     "sdk": [
+      17,
+      12288
+     ],
+     "storage": [
+      10,
+      316
+     ]
+    },
+    "MUSEUM": {
+     "code": [
+      20,
+      4620
+     ],
+     "data": [
+      24,
+      1092
+     ],
+     "storage": [
+      3,
+      7
+     ]
+    },
+    "MUSEUM2": {
+     "code": [
+      26,
+      4620
+     ],
+     "data": [
+      36,
+      1072
+     ],
+     "storage": [
+      2,
+      5
+     ]
+    },
+    "PARK": {
+     "code": [
+      22,
+      8584
+     ],
+     "data": [
+      85,
+      5824
+     ],
+     "storage": [
+      7,
+      10
+     ]
+    },
+    "PARK2": {
+     "code": [
+      15,
+      9348
+     ],
+     "data": [
+      51,
+      8660
+     ],
+     "storage": [
+      3,
+      2052
+     ]
+    },
+    "SUBWAY": {
+     "code": [
+      28,
+      11188
+     ],
+     "data": [
+      72,
+      2064
+     ],
+     "storage": [
+      13,
+      308
+     ]
+    },
+    "SUBWAY2": {
+     "code": [
+      14,
+      3864
+     ],
+     "data": [
+      31,
+      916
+     ],
+     "storage": [
+      5,
+      6
+     ]
+    },
+    "SUBWAY3": {
+     "code": [
+      19,
+      8460
+     ],
+     "data": [
+      27,
+      1120
+     ],
+     "storage": [
+      15,
+      295
+     ]
+    },
+    "TITLE": {
+     "code": [
+      47,
+      13964
+     ],
+     "data": [
+      105,
+      3900
+     ],
+     "storage": [
+      9,
+      1544
+     ]
+    },
+    "WHOUSE": {
+     "code": [
+      20,
+      5628
+     ],
+     "data": [
+      46,
+      2684
+     ],
+     "storage": [
+      7,
+      19
+     ]
+    }
+   },
+   "numbers": {
+    "0x0": "0x0",
+    "D_80000000": "0x80000000",
+    "D_80000001": "0x80000001",
+    "D_80000002": "0x80000002",
+    "D_8000000C": "0x8000000c",
+    "SfAbs_00009038": "0x9098",
+    "_tcache_size": "0x9000"
+   },
+   "shared_addresses": {
+    "0x8013e2d8": [
+     "MENU",
+     "MOVIE"
+    ],
+    "D_80146FBC": [
+     "CATACOMB",
+     "WHOUSE"
+    ],
+    "D_80147234": [
+     "CHOPPER",
+     "LEVSPEC"
+    ],
+    "D_801477BC": [
+     "CAVE",
+     "TITLE"
+    ],
+    "D_80147848": [
+     "MUSEUM2",
+     "WHOUSE"
+    ],
+    "D_801478C8": [
+     "MUSEUM2",
+     "WHOUSE"
+    ],
+    "D_80147B68": [
+     "CAVE",
+     "TITLE"
+    ],
+    "SfOverlayLoadBase": [
+     "MENU",
+     "MOVIE"
+    ],
+    "SfStateOverlayBase_80146630": [
+     "BASEEXT",
+     "CATACOMB",
+     "CAVE",
+     "CHOPPER",
+     "LEVSPEC",
+     "MUSEUM",
+     "MUSEUM2",
+     "PARK",
+     "PARK2",
+     "SUBWAY",
+     "SUBWAY2",
+     "SUBWAY3",
+     "TITLE",
+     "WHOUSE"
+    ],
+    "SfSubdividePacketsB": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_enter_ovlbase_80146630": [
+     "BASEEXT",
+     "CATACOMB",
+     "CAVE",
+     "CHOPPER",
+     "LEVSPEC",
+     "MUSEUM",
+     "MUSEUM2",
+     "PARK",
+     "PARK2",
+     "SUBWAY",
+     "SUBWAY2",
+     "SUBWAY3",
+     "TITLE",
+     "WHOUSE"
+    ],
+    "sf_init_level_overlay_80146630": [
+     "BASEEXT",
+     "CATACOMB",
+     "CAVE",
+     "CHOPPER",
+     "LEVSPEC",
+     "MUSEUM",
+     "MUSEUM2",
+     "PARK",
+     "PARK2",
+     "SUBWAY",
+     "SUBWAY2",
+     "SUBWAY3",
+     "TITLE",
+     "WHOUSE"
+    ],
+    "sf_texec_MemCardSync": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_timain_MemCardGetDirentry": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_timain_MemCardSync": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_tirun_MemCardAccept": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_tirun_MemCardExist": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_tirun_MemCardReadFile": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_tirun_MemCardWriteFile": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_MemCardCreateFile": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_MemCardFormat": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_MemCardStop": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_MemCardSync": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_MemCardWriteFile": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_movie_func_8013F52C": [
+     "MENU",
+     "MOVIE"
+    ]
+   },
+   "whole_files": [
+    "BASEEXT",
+    "CATACOMB",
+    "CAVE",
+    "CHOPPER",
+    "INIT",
+    "LEVSPEC",
+    "MENU",
+    "MOVIE",
+    "MUSEUM",
+    "MUSEUM2",
+    "PARK",
+    "PARK2",
+    "SUBWAY",
+    "SUBWAY2",
+    "SUBWAY3",
+    "TITLE",
+    "WHOUSE"
+   ],
+   "main_zero_bytes_between_inputs": 12
+  },
+  "SCES_019.14_MAIN": {
+   "inputs_sha256": "39c44fd70290d31f9decf9a8d9c0ff27feac0d8156a3609f0ffcf2dacce446c9",
+   "executable_sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
+   "elf_sha256": "ff92beb20ad721cdf765ee9b70b6ffb9b1338179170c7cffa9fcb3be4600448c",
+   "banks": {
+    "MAIN": {
+     "assembly": [
+      64,
+      34000
+     ],
+     "code": [
+      1741,
+      658696
+     ],
+     "data": [
+      1445,
+      101744
+     ],
+     "media": [
+      1,
+      157800
+     ],
+     "sdk": [
+      553,
+      125796
+     ],
+     "storage": [
+      641,
+      123582
+     ]
+    },
+    "BASEEXT": {
+     "code": [
+      51,
+      15788
+     ],
+     "data": [
+      80,
+      6068
+     ],
+     "storage": [
+      10,
+      34
+     ]
+    },
+    "CATACOMB": {
+     "code": [
+      20,
+      4456
+     ],
+     "data": [
+      26,
+      1328
+     ],
+     "storage": [
+      7,
+      22
+     ]
+    },
+    "CAVE": {
+     "code": [
+      42,
+      11224
+     ],
+     "data": [
+      71,
+      3164
+     ],
+     "storage": [
+      16,
+      51
+     ]
+    },
+    "CHOPPER": {
+     "code": [
+      26,
+      17600
+     ],
+     "data": [
+      55,
+      3800
+     ],
+     "storage": [
+      49,
+      483
+     ]
+    },
+    "INIT": {
+     "code": [
+      50,
+      33100
+     ],
+     "data": [
+      61,
+      3916
+     ],
+     "storage": [
+      2,
+      8
+     ]
+    },
+    "LEVSPEC": {
+     "code": [
+      12,
+      2648
+     ],
+     "data": [
+      44,
+      1928
+     ],
+     "storage": [
+      6,
+      18
+     ]
+    },
+    "MENU": {
+     "code": [
+      91,
+      31936
+     ],
+     "data": [
+      259,
+      4652
+     ],
+     "storage": [
+      16,
+      180
+     ]
+    },
+    "MOVIE": {
+     "code": [
+      20,
+      4512
+     ],
+     "data": [
+      70,
+      4668
+     ],
+     "sdk": [
+      17,
+      12288
+     ],
+     "storage": [
+      10,
+      316
+     ]
+    },
+    "MUSEUM": {
+     "code": [
+      20,
+      4620
+     ],
+     "data": [
+      23,
+      1084
+     ],
+     "storage": [
+      3,
+      7
+     ]
+    },
+    "MUSEUM2": {
+     "code": [
+      26,
+      4620
+     ],
+     "data": [
+      36,
+      1064
+     ],
+     "storage": [
+      2,
+      5
+     ]
+    },
+    "PARK": {
+     "code": [
+      22,
+      8584
+     ],
+     "data": [
+      87,
+      5792
+     ],
+     "storage": [
+      7,
+      10
+     ]
+    },
+    "PARK2": {
+     "code": [
+      15,
+      9348
+     ],
+     "data": [
+      51,
+      8660
+     ],
+     "storage": [
+      3,
+      2052
+     ]
+    },
+    "SUBWAY": {
+     "code": [
+      28,
+      11188
+     ],
+     "data": [
+      73,
+      2128
+     ],
+     "storage": [
+      13,
+      308
+     ]
+    },
+    "SUBWAY2": {
+     "code": [
+      14,
+      3864
+     ],
+     "data": [
+      31,
+      936
+     ],
+     "storage": [
+      5,
+      6
+     ]
+    },
+    "SUBWAY3": {
+     "code": [
+      19,
+      8460
+     ],
+     "data": [
+      27,
+      1128
+     ],
+     "storage": [
+      15,
+      295
+     ]
+    },
+    "TITLE": {
+     "code": [
+      47,
+      13956
+     ],
+     "data": [
+      104,
+      4116
+     ],
+     "storage": [
+      9,
+      1544
+     ]
+    },
+    "WHOUSE": {
+     "code": [
+      20,
+      5628
+     ],
+     "data": [
+      46,
+      2804
+     ],
+     "storage": [
+      7,
+      19
+     ]
+    }
+   },
+   "numbers": {
+    "0x0": "0x0",
+    "D_80000000": "0x80000000",
+    "D_80000001": "0x80000001",
+    "D_80000002": "0x80000002",
+    "D_8000000C": "0x8000000c",
+    "SfAbs_00009038": "0x9098",
+    "_tcache_size": "0x9000"
+   },
+   "shared_addresses": {
+    "0x8013e330": [
+     "MENU",
+     "MOVIE"
+    ],
+    "D_80146FBC": [
+     "SUBWAY",
+     "WHOUSE"
+    ],
+    "D_801478C8": [
+     "MUSEUM2",
+     "WHOUSE"
+    ],
+    "D_80148958": [
+     "BASEEXT",
+     "TITLE"
+    ],
+    "SfOverlayLoadBase": [
+     "MENU",
+     "MOVIE"
+    ],
+    "SfOvlEntry_801468D8": [
+     "MUSEUM2",
+     "PARK2"
+    ],
+    "SfStateOverlayBase_80146630": [
+     "BASEEXT",
+     "CATACOMB",
+     "CAVE",
+     "CHOPPER",
+     "LEVSPEC",
+     "MUSEUM",
+     "MUSEUM2",
+     "PARK",
+     "PARK2",
+     "SUBWAY",
+     "SUBWAY2",
+     "SUBWAY3",
+     "TITLE",
+     "WHOUSE"
+    ],
+    "SfSubdividePacketsB": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_enter_ovlbase_80146630": [
+     "BASEEXT",
+     "CATACOMB",
+     "CAVE",
+     "CHOPPER",
+     "LEVSPEC",
+     "MUSEUM",
+     "MUSEUM2",
+     "PARK",
+     "PARK2",
+     "SUBWAY",
+     "SUBWAY2",
+     "SUBWAY3",
+     "TITLE",
+     "WHOUSE"
+    ],
+    "sf_init_level_overlay_80146630": [
+     "BASEEXT",
+     "CATACOMB",
+     "CAVE",
+     "CHOPPER",
+     "LEVSPEC",
+     "MUSEUM",
+     "MUSEUM2",
+     "PARK",
+     "PARK2",
+     "SUBWAY",
+     "SUBWAY2",
+     "SUBWAY3",
+     "TITLE",
+     "WHOUSE"
+    ],
+    "sf_texec_MemCardSync": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_timain_MemCardGetDirentry": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_timain_MemCardSync": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_tirun_MemCardAccept": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_tirun_MemCardExist": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_tirun_MemCardReadFile": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_tirun_MemCardWriteFile": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_MemCardCreateFile": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_MemCardFormat": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_MemCardStop": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_MemCardSync": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_MemCardWriteFile": [
+     "MENU",
+     "MOVIE"
+    ],
+    "sf_title_movie_func_8013F52C": [
+     "MENU",
+     "MOVIE"
+    ]
+   },
+   "whole_files": [
+    "BASEEXT",
+    "CATACOMB",
+    "CAVE",
+    "CHOPPER",
+    "INIT",
+    "LEVSPEC",
+    "MENU",
+    "MOVIE",
+    "MUSEUM",
+    "MUSEUM2",
+    "PARK",
+    "PARK2",
+    "SUBWAY",
+    "SUBWAY2",
+    "SUBWAY3",
+    "TITLE",
+    "WHOUSE"
+   ],
+   "main_zero_bytes_between_inputs": 12
+  }
+ }
+}

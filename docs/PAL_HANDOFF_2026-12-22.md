@@ -73,13 +73,6 @@ message helpers fill its range.
   `ParticleUpdate`, `CAMERAObjDispatch`, `InterfaceUpdate`, `NPCObjDispatch`
   and `MovementGobjMoveCAS` keep theirs, because the source still uses them.
 
-Linked (`link/pal.json`):
-
-| Release | Functions | Code bytes | Of these, assembly | Of these, SDK |
-|---|---|---|---|---|
-| Italian | 861 | 191,428 | 16 / 3,400 | 32 / 4,296 |
-| English | 801 | 170,992 | 13 / 2,888 | 29 / 4,040 |
-| French, German, Spanish (each) | 799 | 169,924 | 13 / 2,888 | 29 / 4,040 |
 ## Overlays
 
 Each release now has its own list of overlay routines,
@@ -96,7 +89,7 @@ that list, so unmatched routines count in the total.
 | Spanish | 523 / 191,532 of 523 / 191,532 | 17 / 12,288 | 540 / 203,820 (100%) |
 | Japan | 458 / 150,036 of 523 / 192,044 | not listed yet | 458 / 150,036 of 523 / 192,044 |
 
-This is code only. Data is below; linking comes later.
+This is code only. Data and linking have their own sections.
 
 * The tool finds routine boundaries from control flow. On the 17 US banks it
   reproduces all 522 ledger boundaries, and it writes nothing unless it does.
@@ -178,6 +171,51 @@ number. No original file is copied into the source.
 * Still without a match or a list: `TCACHE.OVL` (36,864 bytes: a 4-byte id, 4
   unexplained bytes and a zero tail) and the 132 bytes inside `.text`.
 
+## Linking
+
+`link/full_link.py` links a whole PAL release in one pass: MAIN and 17
+overlays. In all five releases every matched routine and data object is in the
+link and none differs from the original.
+
+| Release | MAIN code, linked bytes | MAIN data | Overlay code | Overlay data | Whole overlay files |
+|---|---|---|---|---|---|
+| Italian | 818,492 | 101,480 | 203,828 | 56,600 | 17 of 18 |
+| English | 819,184 | 100,804 | 203,716 | 55,504 | 17 of 18 |
+| French | 817,468 | 101,384 | 203,820 | 56,784 | 17 of 18 |
+| German | 817,440 | 101,508 | 203,828 | 57,084 | 17 of 18 |
+| Spanish | 818,492 | 101,744 | 203,820 | 57,236 | 17 of 18 |
+
+**What these totals cover:** all code (C, hand-written assembly and PsyQ
+library) and all initialized data, including 120 bytes of variables inside
+`.text` that the matched data total leaves out.
+
+**What they do not cover:**
+
+* PCHAN.HOG (157,800 bytes inside MAIN) is a game file, not source. It is taken
+  from the US 1.0 disc, because no PAL disc has it as a file. Its SHA-256 equals
+  that of the copy in every PAL executable. It is in no total.
+* INTRFACE.HOG and SPFX.HOG at the end of the executable, and the executable's
+  header, are left out. So no PAL executable is rebuilt as a complete file yet.
+* TCACHE.OVL is left out. Nothing explains its bytes 4 to 7.
+
+How the link works:
+
+* Every address that one input takes from another becomes a symbol that is
+  defined inside the input holding it. Seven names stay numbers: null, four flag
+  words and two sizes.
+* The place of each input comes from the matched lists, as in the US link. The
+  link proves that the inputs fit together. It does not prove that a name is the
+  right one.
+* Overlays share load addresses, so for about 25 names several overlays qualify.
+  The first one is used; `shared_addresses` lists them.
+* Cleared memory has addresses only. Its sizes come from the PsyQ archives and
+  from the variables that the matched code names.
+
+`link/full_evidence.py` checks `link/regional_full.json` without game files, and
+`--relink` links again. The evidence is bound to the matched lists and is
+rejected when one of them changes. The older partial links in `link/pal.json`
+are still checked, but the published reports use the whole-release link.
+
 ## For the Japan work
 
 * **Frame wait:** `SfJpWaitFrame_800D7C48` is now C in `src/main/egsdev.c`, and
@@ -232,9 +270,9 @@ present one as another.
 2. Overlay code in all five releases: done.
 3. Data of MAIN and the overlays in all five releases: done, except the items
    listed under Data.
-4. Finish the linking: all of MAIN, then each overlay, then every file compared
-   with retail. Italian comes first because it has the most linked. The US
-   joint link is the model.
+4. Linking of all matched code and data in all five releases: done.
+5. Complete files: the 17 overlay files are complete. The executables still need
+   INTRFACE.HOG, SPFX.HOG and the header.
 
 Each clean stage is published through the full gate, in turn with the Japan
 work.

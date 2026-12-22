@@ -12,6 +12,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from link import full_evidence
 from link import us_evidence as us
 from tools.bytematch import validate_report
 
@@ -146,6 +147,19 @@ def publish_view(version, original):
         summary['switched_elf_sha256'] = us.IMAGE_SHA256
         summary['identity_source'] = us.US
         summary['linked_alignment'] = us.LINKED_ALIGNMENT.copy()
+    elif full_evidence.load(version):
+        # The whole release is one link: every unit of the report is in it.
+        summary = dict(full_evidence.stats(full_evidence.load(version)), covers=full_evidence.COVERS)
+        for u in report['units']:
+            m = u['measures']
+            if any(int(m.get('total_' + k, 0)) != int(m.get('matched_' + k, 0)) for k in ('code', 'data')):
+                raise ValueError('Unmatched unit in a wholly linked release: ' + u['name'])
+            finish(u, True)
+        linked = {k: sum(int(u['measures'].get('complete_' + k, 0)) for u in report['units']) for k in ('code', 'data')}
+        inline = full_evidence.inline_data(version)  # linked, but the report has no unit for data inside .text
+        if (linked['code'] != summary['main_linked_code'] + summary['overlay_linked_code']
+                or linked['data'] + inline != summary['main_linked_data'] + summary['overlay_linked_data']):
+            raise ValueError('The link and the report hold different totals')
     else:
         pal = regional_evidence(version)
         names = pal.linked_units(version)

@@ -51,7 +51,9 @@ def test_truncated_input_section_cannot_receive_link_credit(monkeypatch):
 
 
 @pytest.mark.parametrize('version', (*pal.PAL, jp.VERSION))
-def test_region_preserves_all_code_and_accounts_for_all_initialized_gaps(version):
+def test_region_preserves_all_code_and_accounts_for_all_initialized_gaps(monkeypatch, version):
+    # The partial links stay checked too; tests/test_regional_full_link.py covers the whole-release links.
+    monkeypatch.setattr(publish.full_evidence, 'load', lambda v: None)
     raw = original(version)
     result, summary = publish.publish_view(version, raw)
     m = result['measures']
