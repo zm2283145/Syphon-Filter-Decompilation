@@ -2163,6 +2163,19 @@ selected.
 * Three rows lost forced labels that the shared source no longer needs.
   `tests/test_regional_forced_labels.py` now checks both directions.
 
+## PAL round 84 and data inside .text (2026-12-22)
+
+* Round 84 credits English `EGSDeviceControllerPoll` (516 bytes). Its source
+  holds one `__asm__ volatile("nop")`, labelled `inline_nop` (owner decision
+  2026-12-22). `tools/audit_forced_matches.py` states the rule.
+* `regional/text_data/<VERSION>.json` lists data and padding inside `.text`.
+  Each slot must be a US `text_data` slot with the same bytes. The slots leave
+  the code total and earn no data credit. All five PAL releases have 132 bytes.
+  This raises the percentage by lowering the total: from 99.98% to 100%, with
+  no new match.
+* `build.json` reports `main_text_data_slots`, `main_text_data_bytes_excluded`,
+  `main_forced_functions`, `main_forced_bytes` and `main_forced_labels`.
+
 ## CI: regional jobs manual-only (2026-12-13)
 
 Regional jobs manual-only since 2026-12-13 by owner decision; re-enable by restoring the push trigger.

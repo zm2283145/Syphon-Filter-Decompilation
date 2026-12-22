@@ -1806,7 +1806,8 @@
   {"name":"EGSGeometry_TransformSegment","source_path":"src/main/egsgeom.c","us_address":"0x800E2360","address":"0x800e2e38","size":140,"target_sha256":"146761928adf9e4bd947fa5f7a231c1005fff7ea7a63626bd8f6211147aed58a","counterpart_proof":{"manifest":"regional/proofs/SCES_019.10_MAIN/round83-000.json","sha256":"8e935bd601ba0d0b6502c1b9556748020e702308844d842aee0b520dafb01f31"}},
   {"name":"EGSGeometry_TransformLine","source_path":"src/main/egsgeom.c","us_address":"0x800E247C","compiler":"gcc-2.7.2-cdk","address":"0x800e2f54","size":140,"target_sha256":"146761928adf9e4bd947fa5f7a231c1005fff7ea7a63626bd8f6211147aed58a","counterpart_proof":{"manifest":"regional/proofs/SCES_019.10_MAIN/round83-000.json","sha256":"594b0c77f12d0ff957803700e128c97079f1757104c6b29fe280e435bf767a5a"}},
   {"name":"EGSGeometry_ReverseTransformLine","source_path":"src/main/egsgeom.c","us_address":"0x800E2508","compiler":"gcc-2.7.2-cdk","address":"0x800e2fe0","size":32,"target_sha256":"775661c9bd0d6ac33cd3a26d2b4cd5e468b355241563fb099c832065a56499da","counterpart_proof":{"manifest":"regional/proofs/SCES_019.10_MAIN/round83-000.json","sha256":"d2fd43cbf636e4e6337dd8dcf01c69408b7c11394054ec547b0dacfe7d28f770"}},
-  {"name":"EGSGeometry_ReverseTransformRay","source_path":"src/main/egsgeom.c","us_address":"0x800E25B4","compiler":"gcc-2.7.2-cdk","address":"0x800e308c","size":32,"target_sha256":"775661c9bd0d6ac33cd3a26d2b4cd5e468b355241563fb099c832065a56499da","counterpart_proof":{"manifest":"regional/proofs/SCES_019.10_MAIN/round83-000.json","sha256":"e5975d2be27280ee746dd42fd98eb0e73257e30f6e2718e7506d4f46a140d284"}}
+  {"name":"EGSGeometry_ReverseTransformRay","source_path":"src/main/egsgeom.c","us_address":"0x800E25B4","compiler":"gcc-2.7.2-cdk","address":"0x800e308c","size":32,"target_sha256":"775661c9bd0d6ac33cd3a26d2b4cd5e468b355241563fb099c832065a56499da","counterpart_proof":{"manifest":"regional/proofs/SCES_019.10_MAIN/round83-000.json","sha256":"e5975d2be27280ee746dd42fd98eb0e73257e30f6e2718e7506d4f46a140d284"}},
+  {"name":"EGSDeviceControllerPoll","source_path":"src/main/egsdev.c","us_address":"0x800D837C","compiler":"gcc-2.7.2-psx","forced_match":["inline_nop"],"inline_nop_sites":["0x800d8cac"],"address":"0x800d8ae4","size":516,"target_sha256":"52871403113f7be1043c8d7203d49bb0a8319cac9c987ae7d88cfd4899e600be","counterpart_proof":{"manifest":"regional/proofs/SCES_019.10_MAIN/round84-000.json","sha256":"fbd51d9adacbb873b8e49695922af6520e8c91ae5106f8f54f81a67c1ee1fa31"}}
  ],
  "external_functions": [
   {"name":"ApplyMatrixLV","address":"0x800EBA7C"},
@@ -2204,7 +2205,6 @@
   {"name":"EGSGeometry_VectorToRotationMatrix","address":"0x800e1d1c"},
   {"name":"iEGSFrameUpdateHierarchyAbove","address":"0x800dbef4"},
   {"name":"BreakDraw","address":"0x800e88ec"},
-  {"name":"EGSDeviceControllerPoll","address":"0x800d8ae4"},
   {"name":"GsDefDispBuff","address":"0x800ea11c"},
   {"name":"GsInit3D","address":"0x800ea1bc"},
   {"name":"GsInitGraph","address":"0x800e95bc"},
@@ -3506,10 +3506,12 @@
   {"name":"gNPCGeneratorCount","address":"0x8011763c","size":4,"access_width":4},
   {"name":"gSaveLevelData","address":"0x801176e4","size":4,"access_width":4},
   {"name":"levelLoadHeader","address":"0x801176dc","size":4,"access_width":4},
-  {"name":"mStringSubObjectiveInfo","address":"0x80131880","size":16}
+  {"name":"mStringSubObjectiveInfo","address":"0x80131880","size":16},
+  {"name":"SfData_80122478","address":"0x8012304c","size":476,"access_width":1},
+  {"name":"SfData_80122658","address":"0x8012322c","size":68,"access_width":1}
  ],
- "verified_functions": 1804,
- "verified_bytes": 692872,
+ "verified_functions": 1805,
+ "verified_bytes": 693388,
  "catchup_rounds": [
   {"published_us_pin":"99cf65b4e8690fa2e7453b60b85af434b4b5d7fd","round":"round1","functions":118,"regional_verification_bytes":8796,"unique_C_bytes":0,"first_compiler_receipt_sha256":"58ac540729d5e6a3a3e27f1c4bdda624f5bbbce682a2272acfe3ce2c96d62699"},
   {"published_us_pin":"99cf65b4e8690fa2e7453b60b85af434b4b5d7fd","round":"round2","functions":405,"regional_verification_bytes":160584,"unique_C_bytes":0,"first_compiler_receipt_sha256":"259bfdcc3468873273843b30c5b6d5f99dbe6e0ffc01c0631c603b88ea61f21c","proof_manifests":[{"path":"regional/proofs/SCES_019.10_MAIN/round2-000.json","sha256":"5398afec9f1ee89f31be3bf0c7e4f5848d36cc18f591430d3bc9167b7382f052"},{"path":"regional/proofs/SCES_019.10_MAIN/round2-001.json","sha256":"3a1200e05835111cca8e10be331bafb5e2c48deb3bb019b352f9be2962aa9ba7"},{"path":"regional/proofs/SCES_019.10_MAIN/round2-002.json","sha256":"d5bd8bc2f8550ed6bd1bca33445d4f1f466bb6276c2f3f9da0ff48b698542bfd"},{"path":"regional/proofs/SCES_019.10_MAIN/round2-003.json","sha256":"8a758c0b3ae7a1b5625a693cfb9590eef5d7ef38a60f272a4b9f1312de733019"},{"path":"regional/proofs/SCES_019.10_MAIN/round2-004.json","sha256":"557ba170ea0896e0fffcff4c18ae9d974833fe24399b8f29efabaa50eac360e9"}],"proofs_requalified_in_later_rounds":[{"name":"GameCameraSnapToTargets","size":1372,"round":"round23","published_us_pin":"26554f80cb43ae738c0fe49dd898527504516953"}]},
@@ -3548,7 +3550,8 @@
   {"round":"round80","published_us_pin":"ff726d99faae20005b65118a4ad90b258a9e29ab","functions":19,"regional_verification_bytes":18284,"unique_C_bytes":0,"proof_manifests":[{"path":"regional/proofs/SCES_019.10_MAIN/round80-000.json","sha256":"98e23718185de6c5161bfa3a76b3daa9a40dcd4ba017ed3cada10b072d08fb89"}]},
   {"round":"round81","published_us_pin":"ff726d99faae20005b65118a4ad90b258a9e29ab","functions":1,"regional_verification_bytes":1012,"unique_C_bytes":1012,"proof_manifests":[{"path":"regional/proofs/SCES_019.10_MAIN/round81-000.json","sha256":"429793bcba5fd2a87e8a983418d267edcbceff21e083b7ce6df74f57b371aa3b"}]},
   {"round":"round82","published_us_pin":"9b761ff7e40b0ad001c6de8cbdc50d3546bea330","functions":4,"regional_verification_bytes":13476,"unique_C_bytes":13476,"proof_manifests":[{"path":"regional/proofs/SCES_019.10_MAIN/round82-000.json","sha256":"362080fc8f6e28c61bfbaab26d7288ae211f51017db19393d8a2336329353abc"}]},
-  {"round":"round83","published_us_pin":"2c9dd84cc415f27607a07c631b428c9a60a5763d","functions":72,"regional_verification_bytes":30600,"unique_C_bytes":30600,"proof_manifests":[{"path":"regional/proofs/SCES_019.10_MAIN/round83-000.json","sha256":"fc47e64f3c7e5d7498055ae96827d8bb65d7ff113e8a26970f8c7b51f94c4f9f"}]}
+  {"round":"round83","published_us_pin":"2c9dd84cc415f27607a07c631b428c9a60a5763d","functions":72,"regional_verification_bytes":30600,"unique_C_bytes":30600,"proof_manifests":[{"path":"regional/proofs/SCES_019.10_MAIN/round83-000.json","sha256":"fc47e64f3c7e5d7498055ae96827d8bb65d7ff113e8a26970f8c7b51f94c4f9f"}]},
+  {"round":"round84","published_us_pin":"2c9dd84cc415f27607a07c631b428c9a60a5763d","functions":1,"regional_verification_bytes":516,"unique_C_bytes":516,"proof_manifests":[{"path":"regional/proofs/SCES_019.10_MAIN/round84-000.json","sha256":"99e77b96f464a3335c18c6cf04381f3e2494103d96dcd31a4fa90b38bffa213e"}]}
  ],
  "reclassified_as_library": {"functions": ["CdStatus", "CheckCallback", "GetVideoMode", "GsInitCoordinate2", "_spu_getInTransfer"], "reason": "The US build credits these five as PsyQ library objects, not as C. Their regional C rows moved to the SDK manifest, which links the original object."}
 }

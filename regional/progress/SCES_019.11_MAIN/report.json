@@ -1,15 +1,15 @@
 {
   "measures": {
-    "fuzzy_match_percent": 93.812645,
-    "total_code": "968104",
-    "matched_code": "908204",
-    "matched_code_percent": 93.81265,
+    "fuzzy_match_percent": 100.0,
+    "total_code": "967972",
+    "matched_code": "967972",
+    "matched_code_percent": 100.0,
     "matched_data_percent": 100.0,
-    "total_functions": 2806,
-    "matched_functions": 2631,
-    "matched_functions_percent": 93.76337,
+    "total_functions": 2773,
+    "matched_functions": 2773,
+    "matched_functions_percent": 100.0,
     "complete_data_percent": 100.0,
-    "total_units": 2701
+    "total_units": 2773
   },
   "units": [
     {
@@ -1105,11 +1105,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_80016A6C",
+      "name": "core/SysGetMovieStatus",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "16",
+        "matched_code": "16",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -1117,20 +1122,22 @@
         {
           "name": ".text",
           "size": "16",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_80016A6C",
+          "name": "SysGetMovieStatus",
           "size": "16",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/system.c",
         "progress_categories": [
           "core"
         ]
@@ -1332,11 +1339,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_80017054",
+      "name": "core/SysExeTickQueueTimer",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "284",
+        "matched_code": "284",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -1344,20 +1356,22 @@
         {
           "name": ".text",
           "size": "284",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_80017054",
+          "name": "SysExeTickQueueTimer",
           "size": "284",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/system.c",
         "progress_categories": [
           "core"
         ]
@@ -1754,32 +1768,117 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_80017504",
+      "name": "core/sub_80016CE4",
       "measures": {
-        "total_code": "80",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "8",
+        "matched_code": "8",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "80",
+          "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_80017504",
-          "size": "80",
+          "name": "sub_80016CE4",
+          "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/game.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/GameSysGetYRotationFromZ",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "64",
+        "matched_code": "64",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "64",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "GameSysGetYRotationFromZ",
+          "size": "64",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/main/game.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/GameSysRestartLevel",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "8",
+        "matched_code": "8",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "8",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "GameSysRestartLevel",
+          "size": "8",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/main/game.c",
         "progress_categories": [
           "core"
         ]
@@ -2449,11 +2548,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_80017C9C",
+      "name": "core/sub_8001747C",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "16",
+        "matched_code": "16",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -2461,20 +2565,22 @@
         {
           "name": ".text",
           "size": "16",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_80017C9C",
+          "name": "sub_8001747C",
           "size": "16",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/level.c",
         "progress_categories": [
           "core"
         ]
@@ -3417,11 +3523,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_80018828",
+      "name": "core/SfLevelGetLoadHeader",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "12",
+        "matched_code": "12",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -3429,20 +3540,22 @@
         {
           "name": ".text",
           "size": "12",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_80018828",
+          "name": "SfLevelGetLoadHeader",
           "size": "12",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/level.c",
         "progress_categories": [
           "core"
         ]
@@ -7778,32 +7891,78 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800210F8",
+      "name": "core/GameCameraShakeStop",
       "measures": {
-        "total_code": "24",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "8",
+        "matched_code": "8",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "24",
+          "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_800210F8",
-          "size": "24",
+          "name": "GameCameraShakeStop",
+          "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/gamecam.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/GameCameraGetTransitionTime",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "16",
+        "matched_code": "16",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "GameCameraGetTransitionTime",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/main/gamecam.c",
         "progress_categories": [
           "core"
         ]
@@ -9058,11 +9217,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_80023BA8",
+      "name": "core/PLAYERObjDispatch",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "3604",
+        "matched_code": "3604",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -9070,20 +9234,22 @@
         {
           "name": ".text",
           "size": "3604",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_80023BA8",
+          "name": "PLAYERObjDispatch",
           "size": "3604",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/playcas.c",
         "progress_categories": [
           "core"
         ]
@@ -11898,11 +12064,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_8002B358",
+      "name": "core/SfNullObjDispatch",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "8",
+        "matched_code": "8",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -11910,20 +12081,22 @@
         {
           "name": ".text",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_8002B358",
+          "name": "SfNullObjDispatch",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/object.c",
         "progress_categories": [
           "core"
         ]
@@ -13958,32 +14131,78 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800314E4",
+      "name": "core/SfTargetCameraReturnTrueA",
       "measures": {
-        "total_code": "16",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "8",
+        "matched_code": "8",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "16",
+          "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_800314E4",
-          "size": "16",
+          "name": "SfTargetCameraReturnTrueA",
+          "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/sniper.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/SfTargetCameraReturnTrueB",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "8",
+        "matched_code": "8",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "8",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SfTargetCameraReturnTrueB",
+          "size": "8",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/main/sniper.c",
         "progress_categories": [
           "core"
         ]
@@ -20035,32 +20254,117 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800448EC",
+      "name": "core/InterfaceModeInfraredAnimate",
       "measures": {
-        "total_code": "2140",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "1940",
+        "matched_code": "1940",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "2140",
+          "size": "1940",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_800448EC",
-          "size": "2140",
+          "name": "InterfaceModeInfraredAnimate",
+          "size": "1940",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/intrface.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/sub_80044780",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "100",
+        "matched_code": "100",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "100",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "sub_80044780",
+          "size": "100",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/main/intrface.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/sub_800447E4",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "100",
+        "matched_code": "100",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "100",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "sub_800447E4",
+          "size": "100",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/main/intrface.c",
         "progress_categories": [
           "core"
         ]
@@ -21276,11 +21580,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_8004862C",
+      "name": "core/WeaponTorchCASAnimCB",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "8",
+        "matched_code": "8",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -21288,20 +21597,22 @@
         {
           "name": ".text",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_8004862C",
+          "name": "WeaponTorchCASAnimCB",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/weapon.c",
         "progress_categories": [
           "core"
         ]
@@ -23258,11 +23569,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_8004C4A8",
+      "name": "core/debug",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "8",
+        "matched_code": "8",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -23270,20 +23586,22 @@
         {
           "name": ".text",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_8004C4A8",
+          "name": "debug",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/particle.c",
         "progress_categories": [
           "core"
         ]
@@ -25396,32 +25714,78 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_80052068",
+      "name": "core/ParticleElectricalSparkShow",
       "measures": {
-        "total_code": "16",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "8",
+        "matched_code": "8",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "16",
+          "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_80052068",
-          "size": "16",
+          "name": "ParticleElectricalSparkShow",
+          "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/particle.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/ParticleElectricalSparkHide",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "8",
+        "matched_code": "8",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "8",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "ParticleElectricalSparkHide",
+          "size": "8",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/main/particle.c",
         "progress_categories": [
           "core"
         ]
@@ -29874,11 +30238,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_8006445C",
+      "name": "core/NPCLosCheck",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "6552",
+        "matched_code": "6552",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -29886,20 +30255,22 @@
         {
           "name": ".text",
           "size": "6552",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_8006445C",
+          "name": "NPCLosCheck",
           "size": "6552",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/npc.c",
         "progress_categories": [
           "core"
         ]
@@ -31934,11 +32305,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_8006BBD4",
+      "name": "core/SysInitSound",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "836",
+        "matched_code": "836",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -31946,20 +32322,22 @@
         {
           "name": ".text",
           "size": "836",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_8006BBD4",
+          "name": "SysInitSound",
           "size": "836",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/sound.c",
         "progress_categories": [
           "core"
         ]
@@ -32044,11 +32422,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_8006C120",
+      "name": "core/SysSoundGetStereoFlag",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "12",
+        "matched_code": "12",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -32056,20 +32439,22 @@
         {
           "name": ".text",
           "size": "12",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_8006C120",
+          "name": "SysSoundGetStereoFlag",
           "size": "12",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/sound.c",
         "progress_categories": [
           "core"
         ]
@@ -36210,38 +36595,6 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800779FC",
-      "measures": {
-        "total_code": "4",
-        "matched_data_percent": 100.0,
-        "total_functions": 1,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".text",
-          "size": "4",
-          "metadata": {}
-        }
-      ],
-      "functions": [
-        {
-          "name": "unidentified_code_800779FC",
-          "size": "4",
-          "metadata": {},
-          "address": "0"
-        }
-      ],
-      "metadata": {
-        "complete": false,
-        "source_path": "src/xport",
-        "progress_categories": [
-          "core"
-        ]
-      }
-    },
-    {
       "name": "core/SfLosTestBoxFace",
       "measures": {
         "fuzzy_match_percent": 100.0,
@@ -36275,38 +36628,6 @@
       "metadata": {
         "complete": false,
         "source_path": "src/asm/los_test_box_face.s",
-        "progress_categories": [
-          "core"
-        ]
-      }
-    },
-    {
-      "name": "core/__unrecovered_range_80077B78",
-      "measures": {
-        "total_code": "8",
-        "matched_data_percent": 100.0,
-        "total_functions": 1,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".text",
-          "size": "8",
-          "metadata": {}
-        }
-      ],
-      "functions": [
-        {
-          "name": "unidentified_code_80077B78",
-          "size": "8",
-          "metadata": {},
-          "address": "0"
-        }
-      ],
-      "metadata": {
-        "complete": false,
-        "source_path": "src/xport",
         "progress_categories": [
           "core"
         ]
@@ -40447,11 +40768,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800867FC",
+      "name": "core/TextAddMarker",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "360",
+        "matched_code": "360",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -40459,20 +40785,22 @@
         {
           "name": ".text",
           "size": "360",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800867FC",
+          "name": "TextAddMarker",
           "size": "360",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/text.c",
         "progress_categories": [
           "core"
         ]
@@ -42741,56 +43069,234 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_8008BE40",
+      "name": "core/StringTakeObjectMsg",
       "measures": {
-        "total_code": "388",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "104",
+        "matched_code": "104",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 5,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "388",
+          "size": "104",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_8008BE40",
+          "name": "StringTakeObjectMsg",
           "size": "104",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_8008BEA8",
-          "size": "112",
-          "metadata": {},
-          "address": "104"
-        },
-        {
-          "name": "sub_8008BF18",
-          "size": "92",
-          "metadata": {},
-          "address": "216"
-        },
-        {
-          "name": "sub_8008BF74",
-          "size": "16",
-          "metadata": {},
-          "address": "308"
-        },
-        {
-          "name": "sub_8008BF84",
-          "size": "64",
-          "metadata": {},
-          "address": "324"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/strings.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/StringTakeAmmoMsg",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "112",
+        "matched_code": "112",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "112",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "StringTakeAmmoMsg",
+          "size": "112",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/main/strings.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/StringMaxedAmmoMsg",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "92",
+        "matched_code": "92",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "92",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "StringMaxedAmmoMsg",
+          "size": "92",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/main/strings.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/StringUndamagedFlakJacket",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "16",
+        "matched_code": "16",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "StringUndamagedFlakJacket",
+          "size": "16",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/main/strings.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/StringObjectiveMsg",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "56",
+        "matched_code": "56",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "56",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "StringObjectiveMsg",
+          "size": "56",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/main/strings.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/StringMissionCompletedMsg",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "8",
+        "matched_code": "8",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "8",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "StringMissionCompletedMsg",
+          "size": "8",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/main/strings.c",
         "progress_categories": [
           "core"
         ]
@@ -42836,32 +43342,117 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_8008BFE8",
+      "name": "core/StringInteractObjectsRemaining",
       "measures": {
-        "total_code": "440",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "260",
+        "matched_code": "260",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "440",
+          "size": "260",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_8008BFE8",
-          "size": "440",
+          "name": "StringInteractObjectsRemaining",
+          "size": "260",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/strings.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/StringObjectiveObjectsRemaining2",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "76",
+        "matched_code": "76",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "76",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "StringObjectiveObjectsRemaining2",
+          "size": "76",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/main/strings.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/StringInitMessages",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "104",
+        "matched_code": "104",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "104",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "StringInitMessages",
+          "size": "104",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/main/strings.c",
         "progress_categories": [
           "core"
         ]
@@ -44038,11 +44629,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_8008DF60",
+      "name": "core/AUTOPICKUPObjDispatch",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "1160",
+        "matched_code": "1160",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -44050,26 +44646,22 @@
         {
           "name": ".text",
           "size": "1160",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_8008DF60",
-          "size": "136",
+          "name": "AUTOPICKUPObjDispatch",
+          "size": "1160",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_8008DFE8",
-          "size": "1024",
-          "metadata": {},
-          "address": "136"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/pickup.c",
         "progress_categories": [
           "core"
         ]
@@ -44505,11 +45097,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_8008FF34",
+      "name": "core/DoorLiftMoveUpdate",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "1024",
+        "matched_code": "1024",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -44517,20 +45114,22 @@
         {
           "name": ".text",
           "size": "1024",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_8008FF34",
+          "name": "DoorLiftMoveUpdate",
           "size": "1024",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/pickup.c",
         "progress_categories": [
           "core"
         ]
@@ -45434,32 +46033,156 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_80092E04",
+      "name": "core/iSaveCreateContinue",
       "measures": {
-        "total_code": "2780",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "1288",
+        "matched_code": "1288",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "2780",
+          "size": "1288",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_80092E04",
-          "size": "2780",
+          "name": "iSaveCreateContinue",
+          "size": "1288",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/save.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/SaveRestoreContinue",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "700",
+        "matched_code": "700",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "700",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SaveRestoreContinue",
+          "size": "700",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/main/save.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/SaveBuildMemoryCardBlock",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "744",
+        "matched_code": "744",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "744",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SaveBuildMemoryCardBlock",
+          "size": "744",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/main/save.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/SaveGetMemoryCardBlock",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "48",
+        "matched_code": "48",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SaveGetMemoryCardBlock",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/main/save.c",
         "progress_categories": [
           "core"
         ]
@@ -46324,38 +47047,78 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800BF198",
+      "name": "core/SetupSound",
       "measures": {
-        "total_code": "448",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "416",
+        "matched_code": "416",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "448",
+          "size": "416",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800BF198",
+          "name": "SetupSound",
           "size": "416",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_800BF338",
-          "size": "32",
-          "metadata": {},
-          "address": "416"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/snddrv.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/SoundRegisterVABWhole",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "32",
+        "matched_code": "32",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SoundRegisterVABWhole",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/main/snddrv.c",
         "progress_categories": [
           "core"
         ]
@@ -46479,11 +47242,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800BF6BC",
+      "name": "core/SoundRegisterVABCompleteCallback",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "20",
+        "matched_code": "20",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -46491,20 +47259,22 @@
         {
           "name": ".text",
           "size": "20",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_800BF6BC",
+          "name": "SoundRegisterVABCompleteCallback",
           "size": "20",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/snddrv.c",
         "progress_categories": [
           "core"
         ]
@@ -46589,11 +47359,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800BF778",
+      "name": "core/SetXACallbackFunction",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "20",
+        "matched_code": "20",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -46601,20 +47376,22 @@
         {
           "name": ".text",
           "size": "20",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_800BF778",
+          "name": "SetXACallbackFunction",
           "size": "20",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/snddrv.c",
         "progress_categories": [
           "core"
         ]
@@ -47128,11 +47905,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800C0E3C",
+      "name": "core/PlayXADirectByIDwCB",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "116",
+        "matched_code": "116",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -47140,20 +47922,22 @@
         {
           "name": ".text",
           "size": "116",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_800C0E3C",
+          "name": "PlayXADirectByIDwCB",
           "size": "116",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/snddrv.c",
         "progress_categories": [
           "core"
         ]
@@ -47589,32 +48373,78 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800C20CC",
+      "name": "core/GetSoundVolByID",
       "measures": {
-        "total_code": "188",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "96",
+        "matched_code": "96",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "188",
+          "size": "96",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_800C20CC",
-          "size": "188",
+          "name": "GetSoundVolByID",
+          "size": "96",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/snddrv.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/GetSoundVolByNum",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "92",
+        "matched_code": "92",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "92",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "GetSoundVolByNum",
+          "size": "92",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/main/snddrv.c",
         "progress_categories": [
           "core"
         ]
@@ -47933,32 +48763,78 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800C2E78",
+      "name": "core/GetSoundNoteByID",
       "measures": {
-        "total_code": "188",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "96",
+        "matched_code": "96",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "188",
+          "size": "96",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_800C2E78",
-          "size": "188",
+          "name": "GetSoundNoteByID",
+          "size": "96",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/snddrv.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/GetSoundNoteByNum",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "92",
+        "matched_code": "92",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "92",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "GetSoundNoteByNum",
+          "size": "92",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/main/snddrv.c",
         "progress_categories": [
           "core"
         ]
@@ -51124,38 +52000,6 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800C7E0C",
-      "measures": {
-        "total_code": "4",
-        "matched_data_percent": 100.0,
-        "total_functions": 1,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".text",
-          "size": "4",
-          "metadata": {}
-        }
-      ],
-      "functions": [
-        {
-          "name": "unidentified_code_800C7E0C",
-          "size": "4",
-          "metadata": {},
-          "address": "0"
-        }
-      ],
-      "metadata": {
-        "complete": false,
-        "source_path": "src/xport",
-        "progress_categories": [
-          "core"
-        ]
-      }
-    },
-    {
       "name": "core/EGSEmergencyBreak",
       "measures": {
         "fuzzy_match_percent": 100.0,
@@ -51273,11 +52117,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800C7F74",
+      "name": "core/unidentified_code_800C7940",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "12",
+        "matched_code": "12",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -51285,20 +52134,22 @@
         {
           "name": ".text",
           "size": "12",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_800C7F74",
+          "name": "unidentified_code_800C7940",
           "size": "12",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/snddrv.c",
         "progress_categories": [
           "core"
         ]
@@ -52904,11 +53755,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800C9D48",
+      "name": "core/EGSDisplayFlashlightOffInterrupt",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "40",
+        "matched_code": "40",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -52916,20 +53772,22 @@
         {
           "name": ".text",
           "size": "40",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_800C9D48",
+          "name": "EGSDisplayFlashlightOffInterrupt",
           "size": "40",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/egsdisp.c",
         "progress_categories": [
           "core"
         ]
@@ -53521,11 +54379,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800CB6E8",
+      "name": "core/EGSDisplayPacketAreaMalloc",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "228",
+        "matched_code": "228",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -53533,20 +54396,22 @@
         {
           "name": ".text",
           "size": "228",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800CB6E8",
+          "name": "EGSDisplayPacketAreaMalloc",
           "size": "228",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/egsdisp.c",
         "progress_categories": [
           "core"
         ]
@@ -54372,11 +55237,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800CC004",
+      "name": "core/EGSDisplayHMDCache",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "420",
+        "matched_code": "420",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -54384,20 +55254,22 @@
         {
           "name": ".text",
           "size": "420",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800CC004",
+          "name": "EGSDisplayHMDCache",
           "size": "420",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/egsdisp.c",
         "progress_categories": [
           "core"
         ]
@@ -54833,11 +55705,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800CCD1C",
+      "name": "core/EGSDisplaySetFlashlightFrame",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "8",
+        "matched_code": "8",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -54845,20 +55722,22 @@
         {
           "name": ".text",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_800CCD1C",
+          "name": "EGSDisplaySetFlashlightFrame",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/egsdisp.c",
         "progress_categories": [
           "core"
         ]
@@ -54982,11 +55861,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800CCD8C",
+      "name": "core/EGSDisplayRedFlashEffect",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "8",
+        "matched_code": "8",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -54994,20 +55878,22 @@
         {
           "name": ".text",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_800CCD8C",
+          "name": "EGSDisplayRedFlashEffect",
           "size": "8",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/egsdisp.c",
         "progress_categories": [
           "core"
         ]
@@ -56340,11 +57226,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800CDDFC",
+      "name": "core/EGSDisplaySetCollideY",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "12",
+        "matched_code": "12",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -56352,20 +57243,22 @@
         {
           "name": ".text",
           "size": "12",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_800CDDFC",
+          "name": "EGSDisplaySetCollideY",
           "size": "12",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/egsdisp.c",
         "progress_categories": [
           "core"
         ]
@@ -56723,11 +57616,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800CE138",
+      "name": "core/EGSDisplaySetFrameInterval",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "12",
+        "matched_code": "12",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -56735,20 +57633,22 @@
         {
           "name": ".text",
           "size": "12",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_800CE138",
+          "name": "EGSDisplaySetFrameInterval",
           "size": "12",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/egsdisp.c",
         "progress_categories": [
           "core"
         ]
@@ -56950,11 +57850,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800CE46C",
+      "name": "core/sub_800CDE88",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "3868",
+        "matched_code": "3868",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -56962,20 +57867,22 @@
         {
           "name": ".text",
           "size": "3868",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800CE46C",
+          "name": "sub_800CDE88",
           "size": "3868",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/egsdisp.c",
         "progress_categories": [
           "core"
         ]
@@ -58230,38 +59137,6 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800D31B8",
-      "measures": {
-        "total_code": "28",
-        "matched_data_percent": 100.0,
-        "total_functions": 1,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".text",
-          "size": "28",
-          "metadata": {}
-        }
-      ],
-      "functions": [
-        {
-          "name": "unidentified_code_800D31B8",
-          "size": "28",
-          "metadata": {},
-          "address": "0"
-        }
-      ],
-      "metadata": {
-        "complete": false,
-        "source_path": "src/xport",
-        "progress_categories": [
-          "core"
-        ]
-      }
-    },
-    {
       "name": "core/EGSDisplayFindHMDBoneNormalFacing",
       "measures": {
         "fuzzy_match_percent": 100.0,
@@ -58340,38 +59215,6 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800D3630",
-      "measures": {
-        "total_code": "4",
-        "matched_data_percent": 100.0,
-        "total_functions": 1,
-        "complete_data_percent": 100.0,
-        "total_units": 1
-      },
-      "sections": [
-        {
-          "name": ".text",
-          "size": "4",
-          "metadata": {}
-        }
-      ],
-      "functions": [
-        {
-          "name": "unidentified_code_800D3630",
-          "size": "4",
-          "metadata": {},
-          "address": "0"
-        }
-      ],
-      "metadata": {
-        "complete": false,
-        "source_path": "src/xport",
-        "progress_categories": [
-          "core"
-        ]
-      }
-    },
-    {
       "name": "core/SortDamage",
       "measures": {
         "fuzzy_match_percent": 100.0,
@@ -58411,32 +59254,39 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800D36E4",
+      "name": "core/sub_800D3100",
       "measures": {
-        "total_code": "1788",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "1704",
+        "matched_code": "1704",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "1788",
+          "size": "1704",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800D36E4",
-          "size": "1788",
+          "name": "sub_800D3100",
+          "size": "1704",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/egsdisp.c",
         "progress_categories": [
           "core"
         ]
@@ -59262,11 +60112,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800D7C80",
+      "name": "core/SfJpWaitFrame_800D7C48",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "104",
+        "matched_code": "104",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -59274,20 +60129,22 @@
         {
           "name": ".text",
           "size": "104",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800D7C80",
+          "name": "SfJpWaitFrame_800D7C48",
           "size": "104",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/egsdev.c",
         "progress_categories": [
           "core"
         ]
@@ -59879,11 +60736,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800D8C58",
+      "name": "core/EGSDeviceControllerGetStatus",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "96",
+        "matched_code": "96",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -59891,20 +60753,22 @@
         {
           "name": ".text",
           "size": "96",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_800D8C58",
+          "name": "EGSDeviceControllerGetStatus",
           "size": "96",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/egsdev.c",
         "progress_categories": [
           "core"
         ]
@@ -61783,32 +62647,78 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800DA660",
+      "name": "core/EGSMath_VectorApplyReverseRotationMatrix",
       "measures": {
-        "total_code": "304",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "180",
+        "matched_code": "180",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "304",
+          "size": "180",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_800DA660",
-          "size": "304",
+          "name": "EGSMath_VectorApplyReverseRotationMatrix",
+          "size": "180",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/egsmath.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/EGSMath_VectorApplyMatrix",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "124",
+        "matched_code": "124",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "124",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSMath_VectorApplyMatrix",
+          "size": "124",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/main/egsmath.c",
         "progress_categories": [
           "core"
         ]
@@ -64311,32 +65221,117 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800DE0B8",
+      "name": "core/sub_800DD9A8",
       "measures": {
-        "total_code": "480",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "160",
+        "matched_code": "160",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "480",
+          "size": "160",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_800DE0B8",
-          "size": "480",
+          "name": "sub_800DD9A8",
+          "size": "160",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/egsframe.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/sub_800DDA48",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "160",
+        "matched_code": "160",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "160",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "sub_800DDA48",
+          "size": "160",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/main/egsframe.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/sub_800DDAE8",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "160",
+        "matched_code": "160",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "160",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "sub_800DDAE8",
+          "size": "160",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/main/egsframe.c",
         "progress_categories": [
           "core"
         ]
@@ -64421,11 +65416,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800DE2EC",
+      "name": "core/EGSDebugSetAssertCallback",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "12",
+        "matched_code": "12",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -64433,20 +65433,22 @@
         {
           "name": ".text",
           "size": "12",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_800DE2EC",
+          "name": "EGSDebugSetAssertCallback",
           "size": "12",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/egsdebug.c",
         "progress_categories": [
           "core"
         ]
@@ -68704,11 +69706,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800E2A70",
+      "name": "core/EGSGeometry_TransformSegment",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "140",
+        "matched_code": "140",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -68716,20 +69723,22 @@
         {
           "name": ".text",
           "size": "140",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_800E2A70",
+          "name": "EGSGeometry_TransformSegment",
           "size": "140",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/egsgeom.c",
         "progress_categories": [
           "core"
         ]
@@ -68775,32 +69784,78 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800E2B8C",
+      "name": "core/EGSGeometry_TransformLine",
       "measures": {
-        "total_code": "172",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "140",
+        "matched_code": "140",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "172",
+          "size": "140",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_800E2B8C",
-          "size": "172",
+          "name": "EGSGeometry_TransformLine",
+          "size": "140",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/egsgeom.c",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/EGSGeometry_ReverseTransformLine",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "32",
+        "matched_code": "32",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "EGSGeometry_ReverseTransformLine",
+          "size": "32",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/main/egsgeom.c",
         "progress_categories": [
           "core"
         ]
@@ -68846,11 +69901,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800E2CC4",
+      "name": "core/EGSGeometry_ReverseTransformRay",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "32",
+        "matched_code": "32",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
         "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -68858,20 +69918,22 @@
         {
           "name": ".text",
           "size": "32",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_800E2CC4",
+          "name": "EGSGeometry_ReverseTransformRay",
           "size": "32",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "src/main/egsgeom.c",
         "progress_categories": [
           "core"
         ]
@@ -69814,11 +70876,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800E47D4",
+      "name": "core/VSync",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "528",
+        "matched_code": "528",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -69826,26 +70893,22 @@
         {
           "name": ".text",
           "size": "528",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800E47D4",
-          "size": "376",
+          "name": "VSync",
+          "size": "528",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_800E494C",
-          "size": "152",
-          "metadata": {},
-          "address": "376"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
         "progress_categories": [
           "core"
         ]
@@ -69930,74 +70993,312 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800E4A04",
+      "name": "core/ResetCallback",
       "measures": {
-        "total_code": "340",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "48",
+        "matched_code": "48",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 8,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "340",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800E4A04",
+          "name": "ResetCallback",
           "size": "48",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_800E4A34",
-          "size": "48",
-          "metadata": {},
-          "address": "48"
-        },
-        {
-          "name": "sub_800E4A64",
-          "size": "48",
-          "metadata": {},
-          "address": "96"
-        },
-        {
-          "name": "sub_800E4A94",
-          "size": "52",
-          "metadata": {},
-          "address": "144"
-        },
-        {
-          "name": "VSyncCallbacks",
-          "size": "8",
-          "metadata": {},
-          "address": "196"
-        },
-        {
-          "name": "sub_800E4250",
-          "size": "40",
-          "metadata": {},
-          "address": "204"
-        },
-        {
-          "name": "StopCallback",
-          "size": "48",
-          "metadata": {},
-          "address": "244"
-        },
-        {
-          "name": "RestartCallback",
-          "size": "48",
-          "metadata": {},
-          "address": "292"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/InterruptCallback",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "48",
+        "matched_code": "48",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "InterruptCallback",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/DMACallback",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "48",
+        "matched_code": "48",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "DMACallback",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/VSyncCallback",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "52",
+        "matched_code": "52",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "52",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "VSyncCallback",
+          "size": "52",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/VSyncCallbacks",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "8",
+        "matched_code": "8",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "8",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "VSyncCallbacks",
+          "size": "8",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/sub_800E4250",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "40",
+        "matched_code": "40",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "40",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "sub_800E4250",
+          "size": "40",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/StopCallback",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "48",
+        "matched_code": "48",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "StopCallback",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/RestartCallback",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "48",
+        "matched_code": "48",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "RestartCallback",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
         "progress_categories": [
           "core"
         ]
@@ -70036,57 +71337,85 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/main/psyq/libetc.c",
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
         "progress_categories": [
           "core"
         ]
       }
     },
     {
-      "name": "core/__unrecovered_range_800E4B68",
+      "name": "core/GetIntrMask",
       "measures": {
-        "total_code": "1372",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "24",
+        "matched_code": "24",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 4,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "1372",
+          "size": "24",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_800E4B68",
+          "name": "GetIntrMask",
           "size": "24",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_800E4B80",
-          "size": "240",
-          "metadata": {},
-          "address": "24"
-        },
-        {
-          "name": "sub_800E4C70",
-          "size": "1072",
-          "metadata": {},
-          "address": "264"
-        },
-        {
-          "name": "sub_800E50A0",
-          "size": "36",
-          "metadata": {},
-          "address": "1336"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/SetIntrMask",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "1348",
+        "matched_code": "1348",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1348",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SetIntrMask",
+          "size": "1348",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
         "progress_categories": [
           "core"
         ]
@@ -70288,62 +71617,156 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800E5114",
+      "name": "core/startIntrVSync",
       "measures": {
-        "total_code": "980",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "196",
+        "matched_code": "196",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 6,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "980",
+          "size": "196",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800E5114",
+          "name": "startIntrVSync",
           "size": "196",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_800E4958",
-          "size": "44",
-          "metadata": {},
-          "address": "196"
-        },
-        {
-          "name": "sub_800E5204",
-          "size": "48",
-          "metadata": {},
-          "address": "240"
-        },
-        {
-          "name": "sub_800E5234",
-          "size": "632",
-          "metadata": {},
-          "address": "288"
-        },
-        {
-          "name": "sub_800E54AC",
-          "size": "40",
-          "metadata": {},
-          "address": "920"
-        },
-        {
-          "name": "sub_800E54D4",
-          "size": "20",
-          "metadata": {},
-          "address": "960"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/sub_800E4958",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "92",
+        "matched_code": "92",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "92",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "sub_800E4958",
+          "size": "92",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/startIntrDMA",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "672",
+        "matched_code": "672",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "672",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "startIntrDMA",
+          "size": "672",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/SetVideoMode",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "20",
+        "matched_code": "20",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "20",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SetVideoMode",
+          "size": "20",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
         "progress_categories": [
           "core"
         ]
@@ -70351,6 +71774,162 @@
     },
     {
       "name": "core/GetVideoMode",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "28",
+        "matched_code": "28",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "28",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "GetVideoMode",
+          "size": "28",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/ResetGraph",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "372",
+        "matched_code": "372",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "372",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "ResetGraph",
+          "size": "372",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/SetGraphDebug",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "92",
+        "matched_code": "92",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "92",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SetGraphDebug",
+          "size": "92",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/SetGraphQueue",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "164",
+        "matched_code": "164",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "164",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SetGraphQueue",
+          "size": "164",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/GetGraphDebug",
       "measures": {
         "fuzzy_match_percent": 100.0,
         "total_code": "16",
@@ -70373,7 +71952,7 @@
       ],
       "functions": [
         {
-          "name": "GetVideoMode",
+          "name": "GetGraphDebug",
           "size": "16",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
@@ -70382,333 +71961,1216 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/main/psyq/libetc.c",
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
         "progress_categories": [
           "core"
         ]
       }
     },
     {
-      "name": "core/__unrecovered_range_800E54F8",
+      "name": "core/DrawSyncCallback",
       "measures": {
-        "total_code": "12316",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "96",
+        "matched_code": "96",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 50,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "12316",
+          "size": "96",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "unidentified_code_800E54F8",
-          "size": "12",
-          "metadata": {},
-          "address": "0"
-        },
-        {
-          "name": "sub_800E5504",
-          "size": "372",
-          "metadata": {},
-          "address": "12"
-        },
-        {
-          "name": "SetGraphDebug",
-          "size": "92",
-          "metadata": {},
-          "address": "384"
-        },
-        {
-          "name": "SetGraphQueue",
-          "size": "164",
-          "metadata": {},
-          "address": "476"
-        },
-        {
-          "name": "GetGraphDebug",
-          "size": "16",
-          "metadata": {},
-          "address": "640"
-        },
-        {
           "name": "DrawSyncCallback",
           "size": "96",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "656"
-        },
-        {
-          "name": "sub_800E57E8",
-          "size": "152",
-          "metadata": {},
-          "address": "752"
-        },
-        {
-          "name": "sub_800E5880",
-          "size": "104",
-          "metadata": {},
-          "address": "904"
-        },
-        {
-          "name": "sub_800E58E8",
-          "size": "284",
-          "metadata": {},
-          "address": "1008"
-        },
-        {
-          "name": "sub_800E5A04",
-          "size": "144",
-          "metadata": {},
-          "address": "1292"
-        },
-        {
-          "name": "ClearImage2",
-          "size": "152",
-          "metadata": {},
-          "address": "1436"
-        },
-        {
-          "name": "sub_800E5B2C",
-          "size": "96",
-          "metadata": {},
-          "address": "1588"
-        },
-        {
-          "name": "StoreImage",
-          "size": "96",
-          "metadata": {},
-          "address": "1684"
-        },
-        {
-          "name": "sub_800E5BEC",
-          "size": "184",
-          "metadata": {},
-          "address": "1780"
-        },
-        {
-          "name": "ClearOTag",
-          "size": "200",
-          "metadata": {},
-          "address": "1964"
-        },
-        {
-          "name": "sub_800E5D6C",
-          "size": "172",
-          "metadata": {},
-          "address": "2164"
-        },
-        {
-          "name": "sub_800E5E18",
-          "size": "92",
-          "metadata": {},
-          "address": "2336"
-        },
-        {
-          "name": "sub_800E5E74",
-          "size": "112",
-          "metadata": {},
-          "address": "2428"
-        },
-        {
-          "name": "sub_800E5EE4",
-          "size": "192",
-          "metadata": {},
-          "address": "2540"
-        },
-        {
-          "name": "DrawOTagEnv",
-          "size": "216",
-          "metadata": {},
-          "address": "2732"
-        },
-        {
-          "name": "GetDrawEnv",
-          "size": "52",
-          "metadata": {},
-          "address": "2948"
-        },
-        {
-          "name": "sub_800E60B0",
-          "size": "1272",
-          "metadata": {},
-          "address": "3000"
-        },
-        {
-          "name": "sub_800E65A8",
-          "size": "52",
-          "metadata": {},
-          "address": "4272"
-        },
-        {
-          "name": "GetODE",
-          "size": "48",
-          "metadata": {},
-          "address": "4324"
-        },
-        {
-          "name": "SetTexWindow",
-          "size": "56",
-          "metadata": {},
-          "address": "4372"
-        },
-        {
-          "name": "sub_800E6644",
-          "size": "128",
-          "metadata": {},
-          "address": "4428"
-        },
-        {
-          "name": "SetDrawOffset",
-          "size": "64",
-          "metadata": {},
-          "address": "4556"
-        },
-        {
-          "name": "SetPriority",
-          "size": "40",
-          "metadata": {},
-          "address": "4620"
-        },
-        {
-          "name": "SetDrawStp",
-          "size": "40",
-          "metadata": {},
-          "address": "4660"
-        },
-        {
-          "name": "sub_800E6754",
-          "size": "84",
-          "metadata": {},
-          "address": "4700"
-        },
-        {
-          "name": "SetDrawEnv",
-          "size": "504",
-          "metadata": {},
-          "address": "4784"
-        },
-        {
-          "name": "sub_800E69A0",
-          "size": "624",
-          "metadata": {},
-          "address": "5288"
-        },
-        {
-          "name": "sub_800E6C10",
-          "size": "32",
-          "metadata": {},
-          "address": "5912"
-        },
-        {
-          "name": "sub_800E6C30",
-          "size": "152",
-          "metadata": {},
-          "address": "5944"
-        },
-        {
-          "name": "sub_800E6CC8",
-          "size": "152",
-          "metadata": {},
-          "address": "6096"
-        },
-        {
-          "name": "sub_800E6D60",
-          "size": "28",
-          "metadata": {},
-          "address": "6248"
-        },
-        {
-          "name": "sub_800E6D7C",
-          "size": "2268",
-          "metadata": {},
-          "address": "6276"
-        },
-        {
-          "name": "sub_800E7658",
-          "size": "72",
-          "metadata": {},
-          "address": "8544"
-        },
-        {
-          "name": "sub_800E76A0",
-          "size": "84",
-          "metadata": {},
-          "address": "8616"
-        },
-        {
-          "name": "sub_800E76F4",
-          "size": "688",
-          "metadata": {},
-          "address": "8700"
-        },
-        {
-          "name": "sub_800E79A4",
-          "size": "608",
-          "metadata": {},
-          "address": "9388"
-        },
-        {
-          "name": "sub_800E7C04",
-          "size": "652",
-          "metadata": {},
-          "address": "9996"
-        },
-        {
-          "name": "sub_800E7E90",
-          "size": "52",
-          "metadata": {},
-          "address": "10648"
-        },
-        {
-          "name": "sub_800E7EC4",
-          "size": "324",
-          "metadata": {},
-          "address": "10700"
-        },
-        {
-          "name": "sub_800E8008",
-          "size": "160",
-          "metadata": {},
-          "address": "11024"
-        },
-        {
-          "name": "LoadImage2",
-          "size": "236",
-          "metadata": {},
-          "address": "11184"
-        },
-        {
-          "name": "StoreImage2",
-          "size": "236",
-          "metadata": {},
-          "address": "11420"
-        },
-        {
-          "name": "MoveImage2",
-          "size": "324",
-          "metadata": {},
-          "address": "11656"
-        },
-        {
-          "name": "DrawOTag2",
-          "size": "292",
-          "metadata": {},
-          "address": "11980"
-        },
-        {
-          "name": "sub_800E84E8",
-          "size": "44",
-          "metadata": {},
-          "address": "12272"
+          "address": "0"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/SetDispMask",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "152",
+        "matched_code": "152",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "152",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SetDispMask",
+          "size": "152",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/DrawSync",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "388",
+        "matched_code": "388",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "388",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "DrawSync",
+          "size": "388",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/ClearImage",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "144",
+        "matched_code": "144",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "144",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "ClearImage",
+          "size": "144",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/ClearImage2",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "152",
+        "matched_code": "152",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "152",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "ClearImage2",
+          "size": "152",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/LoadImage",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "96",
+        "matched_code": "96",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "96",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "LoadImage",
+          "size": "96",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/StoreImage",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "96",
+        "matched_code": "96",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "96",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "StoreImage",
+          "size": "96",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/MoveImage",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "184",
+        "matched_code": "184",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "184",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "MoveImage",
+          "size": "184",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/ClearOTag",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "200",
+        "matched_code": "200",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "200",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "ClearOTag",
+          "size": "200",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/ClearOTagR",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "172",
+        "matched_code": "172",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "172",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "ClearOTagR",
+          "size": "172",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/DrawPrim",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "92",
+        "matched_code": "92",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "92",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "DrawPrim",
+          "size": "92",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/DrawOTag",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "112",
+        "matched_code": "112",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "112",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "DrawOTag",
+          "size": "112",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/PutDrawEnv",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "192",
+        "matched_code": "192",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "192",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "PutDrawEnv",
+          "size": "192",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/DrawOTagEnv",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "216",
+        "matched_code": "216",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "216",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "DrawOTagEnv",
+          "size": "216",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/GetDrawEnv",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "52",
+        "matched_code": "52",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "52",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "GetDrawEnv",
+          "size": "52",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/PutDispEnv",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "1272",
+        "matched_code": "1272",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1272",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "PutDispEnv",
+          "size": "1272",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/GetDispEnv",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "52",
+        "matched_code": "52",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "52",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "GetDispEnv",
+          "size": "52",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/GetODE",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "48",
+        "matched_code": "48",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "GetODE",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/SetTexWindow",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "56",
+        "matched_code": "56",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "56",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SetTexWindow",
+          "size": "56",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/SetDrawArea",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "128",
+        "matched_code": "128",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "128",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SetDrawArea",
+          "size": "128",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/SetDrawOffset",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "64",
+        "matched_code": "64",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "64",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SetDrawOffset",
+          "size": "64",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/SetPriority",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "40",
+        "matched_code": "40",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "40",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SetPriority",
+          "size": "40",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/SetDrawStp",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "40",
+        "matched_code": "40",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "40",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SetDrawStp",
+          "size": "40",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/SetDrawMode",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "84",
+        "matched_code": "84",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "84",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SetDrawMode",
+          "size": "84",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/SetDrawEnv",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "1160",
+        "matched_code": "1160",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "1160",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "SetDrawEnv",
+          "size": "1160",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/sub_800E63B0",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "152",
+        "matched_code": "152",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "152",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "sub_800E63B0",
+          "size": "152",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/sub_800E6448",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "5088",
+        "matched_code": "5088",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "5088",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "sub_800E6448",
+          "size": "5088",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/LoadImage2",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "236",
+        "matched_code": "236",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "236",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "LoadImage2",
+          "size": "236",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/StoreImage2",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "236",
+        "matched_code": "236",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "236",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "StoreImage2",
+          "size": "236",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/MoveImage2",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "324",
+        "matched_code": "324",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "324",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "MoveImage2",
+          "size": "324",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/DrawOTag2",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "336",
+        "matched_code": "336",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "336",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "DrawOTag2",
+          "size": "336",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
         "progress_categories": [
           "core"
         ]
@@ -71222,56 +73684,156 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800E91B4",
+      "name": "core/GsInitGraph",
       "measures": {
-        "total_code": "1360",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "400",
+        "matched_code": "400",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 5,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "1360",
+          "size": "400",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800E91B4",
-          "size": "116",
+          "name": "GsInitGraph",
+          "size": "400",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_800E9228",
-          "size": "284",
-          "metadata": {},
-          "address": "116"
-        },
-        {
-          "name": "sub_800E9344",
-          "size": "104",
-          "metadata": {},
-          "address": "400"
-        },
-        {
-          "name": "sub_800E93AC",
-          "size": "544",
-          "metadata": {},
-          "address": "504"
-        },
-        {
-          "name": "sub_800E95CC",
-          "size": "312",
-          "metadata": {},
-          "address": "1048"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/GsInitGraph2",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "104",
+        "matched_code": "104",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "104",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "GsInitGraph2",
+          "size": "104",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/sub_800E8B2C",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "544",
+        "matched_code": "544",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "544",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "sub_800E8B2C",
+          "size": "544",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/GsSortClear",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "312",
+        "matched_code": "312",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "312",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "GsSortClear",
+          "size": "312",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
         "progress_categories": [
           "core"
         ]
@@ -71466,7 +74028,7 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/main/psyq/libgs.c",
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
         "progress_categories": [
           "core"
         ]
@@ -71941,11 +74503,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800E9E54",
+      "name": "core/GsSetFlatLight",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "1392",
+        "matched_code": "1392",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 3,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -71953,32 +74520,22 @@
         {
           "name": ".text",
           "size": "1392",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800E9E54",
-          "size": "1208",
+          "name": "GsSetFlatLight",
+          "size": "1392",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_800EA30C",
-          "size": "100",
-          "metadata": {},
-          "address": "1208"
-        },
-        {
-          "name": "sub_800EA370",
-          "size": "84",
-          "metadata": {},
-          "address": "1308"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
         "progress_categories": [
           "core"
         ]
@@ -72882,11 +75439,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800EB2E4",
+      "name": "core/VectorNormalSS",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "240",
+        "matched_code": "240",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -72894,26 +75456,22 @@
         {
           "name": ".text",
           "size": "240",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "VectorNormalSS",
-          "size": "48",
+          "size": "240",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_800EB314",
-          "size": "192",
-          "metadata": {},
-          "address": "48"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
         "progress_categories": [
           "core"
         ]
@@ -75923,11 +78481,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800EDB34",
+      "name": "core/CdInit",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "336",
+        "matched_code": "336",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -75935,26 +78498,22 @@
         {
           "name": ".text",
           "size": "336",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800EDB34",
-          "size": "144",
+          "name": "CdInit",
+          "size": "336",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_800EDBC4",
-          "size": "192",
-          "metadata": {},
-          "address": "144"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
         "progress_categories": [
           "core"
         ]
@@ -76032,7 +78591,7 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/main/psyq/libcd.c",
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
         "progress_categories": [
           "core"
         ]
@@ -77404,11 +79963,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800EFB84",
+      "name": "core/CdSearchFile",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "2416",
+        "matched_code": "2416",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 6,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -77416,50 +79980,22 @@
         {
           "name": ".text",
           "size": "2416",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800EFB84",
-          "size": "728",
+          "name": "CdSearchFile",
+          "size": "2416",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_800EFE5C",
-          "size": "32",
-          "metadata": {},
-          "address": "728"
-        },
-        {
-          "name": "sub_800EFE7C",
-          "size": "708",
-          "metadata": {},
-          "address": "760"
-        },
-        {
-          "name": "sub_800F0140",
-          "size": "164",
-          "metadata": {},
-          "address": "1468"
-        },
-        {
-          "name": "sub_800F01E4",
-          "size": "668",
-          "metadata": {},
-          "address": "1632"
-        },
-        {
-          "name": "sub_800F0480",
-          "size": "116",
-          "metadata": {},
-          "address": "2300"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
         "progress_categories": [
           "core"
         ]
@@ -77505,68 +80041,234 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800F0504",
+      "name": "core/sub_800EFC84",
       "measures": {
-        "total_code": "2512",
+        "fuzzy_match_percent": 100.0,
+        "total_code": "1376",
+        "matched_code": "1376",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 7,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
       "sections": [
         {
           "name": ".text",
-          "size": "2512",
+          "size": "1376",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "sub_800EFC84",
-          "size": "888",
+          "size": "1376",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_800F087C",
-          "size": "488",
-          "metadata": {},
-          "address": "888"
-        },
-        {
-          "name": "CdReadBreak",
-          "size": "416",
-          "metadata": {},
-          "address": "1376"
-        },
-        {
-          "name": "sub_800F0C04",
-          "size": "412",
-          "metadata": {},
-          "address": "1792"
-        },
-        {
-          "name": "sub_800F0DA0",
-          "size": "260",
-          "metadata": {},
-          "address": "2204"
-        },
-        {
-          "name": "CdReadCallback",
-          "size": "20",
-          "metadata": {},
-          "address": "2464"
-        },
-        {
-          "name": "CdReadMode",
-          "size": "28",
-          "metadata": {},
-          "address": "2484"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/CdReadBreak",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "416",
+        "matched_code": "416",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "416",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "CdReadBreak",
+          "size": "416",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/CdRead",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "412",
+        "matched_code": "412",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "412",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "CdRead",
+          "size": "412",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/CdReadSync",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "260",
+        "matched_code": "260",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "260",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "CdReadSync",
+          "size": "260",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/CdReadCallback",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "20",
+        "matched_code": "20",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "20",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "CdReadCallback",
+          "size": "20",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
+        "progress_categories": [
+          "core"
+        ]
+      }
+    },
+    {
+      "name": "core/CdReadMode",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "28",
+        "matched_code": "28",
+        "matched_code_percent": 100.0,
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_data_percent": 100.0,
+        "total_units": 1
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "size": "28",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
+        {
+          "name": "CdReadMode",
+          "size": "28",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {},
+          "address": "0"
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
         "progress_categories": [
           "core"
         ]
@@ -77963,11 +80665,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800F13B4",
+      "name": "core/StCdInterrupt",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "2800",
+        "matched_code": "2800",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 3,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -77975,32 +80682,22 @@
         {
           "name": ".text",
           "size": "2800",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800F13B4",
-          "size": "2332",
+          "name": "StCdInterrupt",
+          "size": "2800",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_800F1CD0",
-          "size": "44",
-          "metadata": {},
-          "address": "2332"
-        },
-        {
-          "name": "sub_800F1CFC",
-          "size": "424",
-          "metadata": {},
-          "address": "2376"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
         "progress_categories": [
           "core"
         ]
@@ -78085,11 +80782,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800F2054",
+      "name": "core/_spu_init",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "1088",
+        "matched_code": "1088",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -78097,26 +80799,22 @@
         {
           "name": ".text",
           "size": "1088",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_800F2054",
-          "size": "640",
+          "name": "_spu_init",
+          "size": "1088",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_800F22D4",
-          "size": "448",
-          "metadata": {},
-          "address": "640"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
         "progress_categories": [
           "core"
         ]
@@ -78435,11 +81133,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_800F2A84",
+      "name": "core/_spu_FsetPCR",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "168",
+        "matched_code": "168",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 3,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -78447,32 +81150,22 @@
         {
           "name": ".text",
           "size": "168",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "_spu_FsetPCR",
-          "size": "88",
+          "size": "168",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_800F2ADC",
-          "size": "40",
-          "metadata": {},
-          "address": "88"
-        },
-        {
-          "name": "sub_800F2B04",
-          "size": "40",
-          "metadata": {},
-          "address": "128"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
         "progress_categories": [
           "core"
         ]
@@ -84244,7 +86937,7 @@
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/main/psyq/libspu.c",
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
         "progress_categories": [
           "core"
         ]
@@ -87332,11 +90025,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_80100430",
+      "name": "core/_padInitSioMode",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "1020",
+        "matched_code": "1020",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -87344,26 +90042,22 @@
         {
           "name": ".text",
           "size": "1020",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_80100430",
-          "size": "820",
+          "name": "_padInitSioMode",
+          "size": "1020",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_80100764",
-          "size": "200",
-          "metadata": {},
-          "address": "820"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
         "progress_categories": [
           "core"
         ]
@@ -87916,11 +90610,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_801015C0",
+      "name": "core/_padCmdParaMode",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "180",
+        "matched_code": "180",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 6,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -87928,50 +90627,22 @@
         {
           "name": ".text",
           "size": "180",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_801015C0",
-          "size": "32",
+          "name": "_padCmdParaMode",
+          "size": "180",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_801015E0",
-          "size": "20",
-          "metadata": {},
-          "address": "32"
-        },
-        {
-          "name": "sub_801015F4",
-          "size": "32",
-          "metadata": {},
-          "address": "52"
-        },
-        {
-          "name": "sub_80101614",
-          "size": "32",
-          "metadata": {},
-          "address": "84"
-        },
-        {
-          "name": "sub_80101634",
-          "size": "32",
-          "metadata": {},
-          "address": "116"
-        },
-        {
-          "name": "sub_80101654",
-          "size": "32",
-          "metadata": {},
-          "address": "148"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
         "progress_categories": [
           "core"
         ]
@@ -88017,11 +90688,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_80101C64",
+      "name": "core/PadInitDirect",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "1632",
+        "matched_code": "1632",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -88029,26 +90705,22 @@
         {
           "name": ".text",
           "size": "1632",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_80101C64",
-          "size": "700",
+          "name": "PadInitDirect",
+          "size": "1632",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_80101F20",
-          "size": "932",
-          "metadata": {},
-          "address": "700"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
         "progress_categories": [
           "core"
         ]
@@ -88133,11 +90805,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_80102658",
+      "name": "core/_dirFailAuto",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "268",
+        "matched_code": "268",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -88145,26 +90822,22 @@
         {
           "name": ".text",
           "size": "268",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
-          "name": "sub_80102658",
-          "size": "220",
+          "name": "_dirFailAuto",
+          "size": "268",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_80102734",
-          "size": "48",
-          "metadata": {},
-          "address": "220"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
         "progress_categories": [
           "core"
         ]
@@ -88873,11 +91546,16 @@
       }
     },
     {
-      "name": "core/__unrecovered_range_80102CD0",
+      "name": "core/StopPAD",
       "measures": {
+        "fuzzy_match_percent": 100.0,
         "total_code": "404",
+        "matched_code": "404",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 3,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
         "total_units": 1
       },
@@ -88885,32 +91563,22 @@
         {
           "name": ".text",
           "size": "404",
+          "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
       ],
       "functions": [
         {
           "name": "StopPAD",
-          "size": "56",
+          "size": "404",
+          "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "0"
-        },
-        {
-          "name": "sub_80102D08",
-          "size": "120",
-          "metadata": {},
-          "address": "56"
-        },
-        {
-          "name": "sub_80102D80",
-          "size": "228",
-          "metadata": {},
-          "address": "176"
         }
       ],
       "metadata": {
         "complete": false,
-        "source_path": "src/xport",
+        "source_path": "regional/sdk/SCES_019.11_MAIN.json",
         "progress_categories": [
           "core"
         ]
@@ -105915,16 +108583,16 @@
       "id": "core",
       "name": "Main executable",
       "measures": {
-        "fuzzy_match_percent": 92.673676,
-        "total_code": "817600",
-        "matched_code": "757700",
-        "matched_code_percent": 92.673676,
+        "fuzzy_match_percent": 100.0,
+        "total_code": "817468",
+        "matched_code": "817468",
+        "matched_code_percent": 100.0,
         "matched_data_percent": 100.0,
-        "total_functions": 2389,
-        "matched_functions": 2214,
-        "matched_functions_percent": 92.67476,
+        "total_functions": 2356,
+        "matched_functions": 2356,
+        "matched_functions_percent": 100.0,
         "complete_data_percent": 100.0,
-        "total_units": 2284
+        "total_units": 2356
       }
     },
     {

@@ -21,6 +21,8 @@ def leftover_labels(row, us_row, body):
     """Labels that neither the US row declares nor the source body supports."""
     found = set(audit.detect(body))
     uses = audit.inline_asm_uses(body)
+    if audit.regional_nops(body)[1]:
+        found.add('inline_nop')
     found |= {label for label, macro in ASM_LABELS.items() if any(u.startswith(macro) for u in uses)}
     return sorted(set(row.get('forced_match', [])) - set(us_row.get('forced_match', [])) - found)
 

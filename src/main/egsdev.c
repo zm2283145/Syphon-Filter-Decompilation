@@ -525,6 +525,10 @@ int32_t EGSDeviceControllerPoll(void)
     extern uint8_t SfData_80122658[2][34];
     extern void EGSDeviceControllerDecodePacket(void *device, uint8_t *packet, int32_t port);
     int32_t port;
+#if defined(SF_VERSION_PAL_E)
+    uint32_t buttons;
+    const uint32_t *held;
+#endif
 
     for (port = 0; port < 2; port++) {
         if (SfData_80122658[port][1] == 0x80) {
@@ -539,6 +543,16 @@ int32_t EGSDeviceControllerPoll(void)
             SfData_80122478[port * 4 + 3].present = 0;
         }
     }
+#if defined(SF_VERSION_PAL_E)
+    /* FORCED: inline_nop. The English build still tests two buttons of the
+     * second controller, but the body of that test is a single nop. GCC drops
+     * an empty body together with its test, so the nop is written out here. */
+    buttons = *(uint16_t *)&SfData_80122478[4].unknown_02[2];
+    held = &buttons;
+    if (SF_BIT_ARRAY_TEST(held, 11) && SF_BIT_ARRAY_TEST(held, 8)) {
+        __asm__ volatile("nop");
+    }
+#endif
     return 0;
 }
 

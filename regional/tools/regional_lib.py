@@ -21,6 +21,7 @@ FUNCTIONS = REGIONAL / 'functions'
 INVENTORY = REGIONAL / 'inventory'
 PROGRESS = REGIONAL / 'progress'
 SDK = REGIONAL / 'sdk'
+TEXT_DATA = REGIONAL / 'text_data'
 BUILD = ROOT / 'local/build/regional'
 REGION_DEFINES = {'SF_VERSION_NTSC_J', 'SF_VERSION_PAL_E', 'SF_VERSION_PAL_F',
                   'SF_VERSION_PAL_G', 'SF_VERSION_PAL_I', 'SF_VERSION_PAL_S'}
@@ -195,6 +196,27 @@ def sdk_data_symbols():
     return DATA_BINDINGS
 
 
+def text_data(version):
+    """Data and padding inside .text (regional/text_data/<VERSION>.json, written by prove_text_data.py).
+
+    Each row is a US text_data slot with the same content at its regional address. The slots leave
+    the code total, as in the US build; they earn no data credit."""
+    path = TEXT_DATA / (version['version'] + '.json')
+    if not path.is_file():
+        return []
+    spec = read_json(path)
+    if (spec.get('schema_version') != 1 or spec.get('version') != version['version']
+            or spec.get('target_executable_sha256') != version['executable_sha256']):
+        raise ValueError(version['version'] + ': text data belongs to a different executable')
+    us = {r['name']: r for r in read_json(ROOT / 'config/ps1_matching.json')['text_data']}
+    for row in spec['text_data']:
+        slot = us.get(row['name'])
+        if (slot is None or (row['us_address'], row['size'], row['sha256']) != (slot['address'], slot['size'], slot['sha256'])
+                or ('presumed_padding' in row) != ('presumed_padding' in slot)):
+            raise ValueError(f"{version['version']}: {row['name']} is not a US data slot inside .text")
+    return spec['text_data']
+
+
 def matching_config(version, ledger, sdk=None):
     """A tools/matching.py-shaped configuration for spans, coverage and linking."""
     config = dict(version=version['version'], original_executable_sha256=version['executable_sha256'],
@@ -214,7 +236,8 @@ def matching_config(version, ledger, sdk=None):
                              for r in (sdk_functions(version, ledger) if sdk is None else sdk)],
                 external_functions=ledger.get('external_functions', []),
                 global_symbols=ledger.get('global_symbols', []),
-                embedded_assets=version.get('embedded_assets', []))
+                # Both kinds are non-code ranges that leave the code total.
+                embedded_assets=version.get('embedded_assets', []) + text_data(version))
     for key in ('overlay_matching_inventory', 'overlay_scope_inventory'):
         if key in version:
             config[key] = version[key]
@@ -225,6 +248,8 @@ def digest_inputs(version_id):
     paths = [VERSIONS, FUNCTIONS / (version_id + '.json'), INVENTORY / (version_id + '.json')]
     if (SDK / (version_id + '.json')).is_file():
         paths.append(SDK / (version_id + '.json'))
+    if (TEXT_DATA / (version_id + '.json')).is_file():
+        paths.append(TEXT_DATA / (version_id + '.json'))
     version = load_versions([version_id])[0]
     paths += proof_manifests(version, read_json(FUNCTIONS / (version_id + '.json')))
     for key in ('overlay_matching_inventory', 'overlay_scope_inventory'):

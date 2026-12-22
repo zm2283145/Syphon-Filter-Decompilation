@@ -103,8 +103,16 @@ def shared_restore(fn, code, ranges):
 
 
 def check_original_asm(fn, body, code=None):
-    from audit_forced_matches import bodies_in, check_original_inline_asm, inline_asm_uses
+    from audit_forced_matches import bodies_in, check_original_inline_asm, inline_asm_uses, regional_nops
     variants = bodies_in([body]).get(fn['name'], [])
+    if 'inline_nop' in fn.get('forced_match', []) or 'inline_nop_sites' in fn:
+        sites = [int(a, 16) - int(fn['address'], 16) for a in fn.get('inline_nop_sites', [])]
+        if (len(variants) != 1 or not sites or 'inline_nop' not in fn.get('forced_match', [])
+                or sum(regional_nops(variants[0][0])[1].values()) != len(sites)
+                or any(a % 4 or not 0 <= a < fn['size'] for a in sites)):
+            raise ValueError(fn['name'] + ': inline_nop needs one listed site for each bare nop in the source')
+        if code is not None and any(code[a:a + 4] != bytes(4) for a in sites):
+            raise ValueError(fn['name'] + ': an inline_nop site is not a nop')
     uses = [u for source, _ in variants for u in inline_asm_uses(source)]
     if not any(k in fn for k in ('original_inline_asm', 'original_inline_asm_ranges')) and not any(
             u.startswith(('SF_SPAD_STACK_', 'SF_SP_TEST_', 'SF_BREAK(')) for u in uses):

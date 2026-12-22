@@ -19,7 +19,7 @@ from regional_lib import BUILD, ROOT, ledger_for, load_versions, matching_config
 from bootstrap_matching import bootstrap
 from elf32 import read_elf
 from match_regional import build_version
-from matching import ASM_FLAGS, asm_source_path, coverage, function_spans, source_bodies
+from matching import ASM_FLAGS, asm_source_path, core_code_size, coverage, function_spans, source_bodies
 from native_link import Unit, inspect, link
 from native_priorities import rank
 from native_sdk import assemble_text
@@ -179,7 +179,7 @@ def joint_main(version, ledger, build, sdk_dir=None, with_data=False, with_stora
     config = matching_config(version, ledger)
     spans = {r['address']: r for r in function_spans(config)}
     total = sum(r['size'] for r in coverage(config))
-    if total != version['text_size'] - sum(a['size'] for a in version['embedded_assets']):
+    if total != core_code_size(config):
         raise ValueError('PAL code scope differs')
     mode = 'joint-sdk' if sdk_dir is not None else 'joint'
     folder = build / (mode + ('-data' if with_data else '') + ('-storage' if with_storage else ''))

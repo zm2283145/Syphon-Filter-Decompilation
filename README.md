@@ -48,11 +48,11 @@ retail-publication prerequisites or additional unique reconstruction credit.
 | US supplied base | `SCUS_942.40_MAIN` | 2,356 / 2,356 | 817,724 / 817,724 (100%, including assembly and SDK) |
 | US v1.1 (verified identical input) | `SCUS_942.40_REV1_MAIN` | 2,356 / 2,356 | 817,724 / 817,724 (100%, shared US inventory) |
 | Japan | `SLPS_022.16_MAIN` | 2,280 / 2,408 | 780,004 / 818,168 (95.34%, 64 / 34,000 hand-written assembly, 473 / 94,180 SDK) |
-| PAL English | `SCES_019.10_MAIN` | 2,357 / 2,364 | 818,668 / 819,316 (99.92%, 64 / 34,000 hand-written assembly, 553 / 125,796 SDK) |
-| PAL French | `SCES_019.11_MAIN` | 2,356 / 2,362 | 817,468 / 817,600 (99.98%, 64 / 34,000 hand-written assembly, 551 / 125,732 SDK) |
-| PAL German | `SCES_019.12_MAIN` | 2,356 / 2,362 | 817,440 / 817,572 (99.98%, 64 / 34,000 hand-written assembly, 551 / 125,732 SDK) |
-| PAL Italian | `SCES_019.13_MAIN` | 2,358 / 2,364 | 818,492 / 818,624 (99.98%, 64 / 34,000 hand-written assembly, 553 / 125,796 SDK) |
-| PAL Spanish | `SCES_019.14_MAIN` | 2,358 / 2,364 | 818,492 / 818,624 (99.98%, 64 / 34,000 hand-written assembly, 553 / 125,796 SDK) |
+| PAL English | `SCES_019.10_MAIN` | 2,358 / 2,358 | 819,184 / 819,184 (100%, 64 / 34,000 hand-written assembly, 553 / 125,796 SDK; 132 bytes of data inside `.text` left out) |
+| PAL French | `SCES_019.11_MAIN` | 2,356 / 2,356 | 817,468 / 817,468 (100%, 64 / 34,000 hand-written assembly, 551 / 125,732 SDK; 132 bytes of data inside `.text` left out) |
+| PAL German | `SCES_019.12_MAIN` | 2,356 / 2,356 | 817,440 / 817,440 (100%, 64 / 34,000 hand-written assembly, 551 / 125,732 SDK; 132 bytes of data inside `.text` left out) |
+| PAL Italian | `SCES_019.13_MAIN` | 2,358 / 2,358 | 818,492 / 818,492 (100%, 64 / 34,000 hand-written assembly, 553 / 125,796 SDK; 132 bytes of data inside `.text` left out) |
+| PAL Spanish | `SCES_019.14_MAIN` | 2,358 / 2,358 | 818,492 / 818,492 (100%, 64 / 34,000 hand-written assembly, 553 / 125,796 SDK; 132 bytes of data inside `.text` left out) |
 
 The US v1.1 entry is an explicit whole-executable identity alias of the supplied
 base inputs. Shared version totals are not additional unique reconstruction

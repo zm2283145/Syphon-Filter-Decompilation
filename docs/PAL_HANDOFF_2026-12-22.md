@@ -6,36 +6,47 @@ release; do not add them up.
 
 ## MAIN totals per release
 
-| Release | Functions | Bytes | C | Hand-written assembly | SDK |
-|---|---|---|---|---|---|
-| Italian `SCES_019.13_MAIN` | 2,358 / 2,364 | 818,492 / 818,624 (99.98%) | 1,741 / 658,696 | 64 / 34,000 | 553 / 125,796 |
-| English `SCES_019.10_MAIN` | 2,357 / 2,364 | 818,668 / 819,316 (99.92%) | 1,740 / 658,872 | 64 / 34,000 | 553 / 125,796 |
-| French `SCES_019.11_MAIN` | 2,356 / 2,362 | 817,468 / 817,600 (99.98%) | 1,741 / 657,736 | 64 / 34,000 | 551 / 125,732 |
-| German `SCES_019.12_MAIN` | 2,356 / 2,362 | 817,440 / 817,572 (99.98%) | 1,741 / 657,708 | 64 / 34,000 | 551 / 125,732 |
-| Spanish `SCES_019.14_MAIN` | 2,358 / 2,364 | 818,492 / 818,624 (99.98%) | 1,741 / 658,696 | 64 / 34,000 | 553 / 125,796 |
+| Release | Functions | Bytes | C | Hand-written assembly | SDK | Left out as data |
+|---|---|---|---|---|---|---|
+| Italian `SCES_019.13_MAIN` | 2,358 / 2,358 | 818,492 / 818,492 (100%) | 1,741 / 658,696 | 64 / 34,000 | 553 / 125,796 | 132 |
+| English `SCES_019.10_MAIN` | 2,358 / 2,358 | 819,184 / 819,184 (100%) | 1,741 / 659,388 | 64 / 34,000 | 553 / 125,796 | 132 |
+| French `SCES_019.11_MAIN` | 2,356 / 2,356 | 817,468 / 817,468 (100%) | 1,741 / 657,736 | 64 / 34,000 | 551 / 125,732 | 132 |
+| German `SCES_019.12_MAIN` | 2,356 / 2,356 | 817,440 / 817,440 (100%) | 1,741 / 657,708 | 64 / 34,000 | 551 / 125,732 | 132 |
+| Spanish `SCES_019.14_MAIN` | 2,358 / 2,358 | 818,492 / 818,492 (100%) | 1,741 / 658,696 | 64 / 34,000 | 553 / 125,796 | 132 |
 
-## What is left in MAIN
+**The last step to 100% comes from a smaller total, not from new matches.**
+Each release leaves out 132 bytes of data and padding inside `.text`, as the
+US build does. Against the old total, all five releases stand at
+99.98%.
 
-| Category | Italian, French, German, Spanish | English |
-|---|---|---|
-| Authored C | none | `EGSDeviceControllerPoll`, 516 bytes at 0x800d8ae4 |
-| Assembly | none | none |
-| SDK | none | none |
-| Provisional, not code | 6 ranges, 132 bytes | 6 ranges, 132 bytes |
+## Data inside `.text`
 
-* The 132 bytes are data and padding inside `.text`, in the same places and
-  sizes as in the US executable. The US configuration lists them as
-  `text_data` (`gLOSFace`, `gTestHit`, `gTestRay`, `gEmergencyRA`,
-  `SfFlatLightOff`, `gAmbientLight`, `gCollidePolys` and their neighbours) and
-  leaves them out of the code total. The regional tools do not support
-  `text_data` yet, so the PAL totals still count these bytes as unmatched.
-* English `EGSDeviceControllerPoll` ends with a test of buttons 11 and 8 of
-  the second controller whose body is one `nop`. C with
-  `__asm__ volatile("nop")` as that body matches every byte outside
-  relocation fields. The forced-match audit has no category for a bare `nop`,
-  so the routine is not credited and the draft is not in the source.
-* `StringGetAmmoKind` (US, 176 bytes) does not exist in any PAL release. The
-  PAL message helpers fill its range.
+`regional/text_data/<VERSION>.json` lists 14 slots in six ranges per release:
+`gLOSFace`; `gTestHit` and `gTestRay`; `gEmergencyRA`; `SfFlatLightOff` and 12
+bytes of padding; `gSortInfo`; and an 84-byte run from `lowColor` to
+`gCollidePolys` that includes two text strings. `prove_text_data.py` checked
+every range in every release:
+
+* it lies between the same two routines as in the US, and its bytes equal the
+  US bytes;
+* the routine before it ends in a jump;
+* no jump, call or branch in MAIN or in any overlay file targets it;
+* no stored word in the executable or in any overlay file points into it.
+
+All six ranges passed in all five releases. They earn no data credit.
+
+## English `EGSDeviceControllerPoll`
+
+The English routine ends with a test of buttons 11 and 8 of the second
+controller, and the body of that test is one `nop`. GCC drops an empty body
+together with its test, so the source writes `__asm__ volatile("nop")`. The
+line is inside `#if defined(SF_VERSION_PAL_E)`. Its forced label is
+`inline_nop`, a new category. The audit accepts only that exact statement
+inside a single-release guard, and only with a ledger row that lists the nop's
+address. `build.json` shows it under `main_forced_labels`.
+
+`StringGetAmmoKind` (US, 176 bytes) does not exist in any PAL release. The PAL
+message helpers fill its range.
 
 ## This round
 
@@ -82,8 +93,66 @@ No change this round: 417 / 150,504 in Italian, French, German and Spanish,
 * The rest need PAL branches. In MENU these are line numbers, a joypad map
   with one entry fewer and larger text buffers.
 
-## Next steps
+## For the Japan work
 
-1. Overlay PAL variants: MENU, TITLE, INIT, then the level banks.
-2. Decide on `text_data` for the regional totals and on the English `nop`.
-3. Extend the joint links to more of the newly credited units.
+* **Frame wait:** `SfJpWaitFrame_800D7C48` is now C in `src/main/egsdev.c`, and
+  its guard includes `SF_VERSION_NTSC_J`. It matches Japan at 0x800d7c48 (104
+  bytes) outside relocation fields. Flags: `-G8 --dont-force-G0`, compiler
+  `gcc-2.7.2-psx`. Mark the row `"regional_only": true` and give it no
+  `us_address`. New symbol: `SfJpLastWaitCount` (gp + 0x870 in Japan).
+* **SDK gap:** the Japan manifest lacks 78 US rows (31,552 bytes), and 77 of
+  them already have verified addresses in `call_bindings`. PAL had the same
+  gap. The blockers were 45 inventory entries that are PsyQ's own static
+  routines. Move each such entry into its library row as `local_entries`, but
+  only if its sole evidence is `direct_JAL_destination_candidate`. Then link
+  every row. `regional_lib.sdk_functions` accepts `local_entries`.
+* **Library routines credited as C:** `CheckCallback`, `GetVideoMode`,
+  `GsInitCoordinate2`, `CdStatus` and `_spu_getInTransfer` block complete
+  sections. The US counts them as SDK, so PAL moved them from C to SDK. In
+  Japan, check `format` as well.
+* **Data inside `.text`:** `python3 regional/tools/prove_text_data.py --version
+  SLPS_022.16_MAIN` finds the same 14 slots (132 bytes), and every check
+  passes. `gLOSFace` is at 0x80077750, `gTestHit` at 0x800778cc, `gEmergencyRA`
+  at 0x800c7d7c, `SfFlatLightOff` at 0x800d3180, `gSortInfo` at 0x800d35f8 and
+  `lowColor` at 0x800d3d54. Add `--write` to record them. This work did not
+  change the Japan ledger.
+* **Forced labels:** `ParticleUpdateMovement` and `SetSoundVol` still carry
+  `block_barrier` in Japan. The shared source no longer uses it, and
+  `tests/test_regional_forced_labels.py` fails until both labels are removed.
+
+## Ledger size
+
+Four PAL ledgers and the Japan ledger are at about 1.03 MB. The limit for a
+source file is 1,048,576 bytes. Overlay rows have their own files, and PAL MAIN
+has no code left to add, so nothing is blocked now.
+
+Proposal: move `external_functions` and `global_symbols` to
+`regional/bindings/<VERSION>.json`. That takes about 118 KB out of the English
+ledger and about 179 KB out of the Italian one. `ledger_for` would join the two
+files, and `digest_inputs` would cover both. Splitting off the assembly rows
+would save only 28 KB. The change touches every regional ledger, so it should
+be its own commit after the Japan round is published.
+
+## Order of work
+
+Matched code, matched data and linked bytes are three separate figures. Never
+present one as another.
+
+1. Publish the MAIN round above once the Japan round is on main.
+2. Finish the overlay code in all five releases.
+3. Match the data: MAIN first, then the overlays. Text and tables that differ
+   by region are matched from source for each release. Original bytes are never
+   copied into the source.
+4. Finish the linking: all of MAIN, then each overlay, then every file compared
+   with retail. Italian comes first because it has the most linked. The US
+   joint link is the model.
+
+Each clean stage is published through the full gate, in turn with the Japan
+work.
+
+**Overlay banks in progress for PAL:** all 17. The Italian source branches for
+every bank are written and prove on Italian. The same branches are being
+checked on the other four releases. They test `SF_PAL_VIDEO`, so Japan can
+join a branch by adding `defined(SF_VERSION_NTSC_J)`. The Japan work should
+start with banks that need no text branches: CHOPPER, PARK2, CATACOMB and
+SUBWAY3.
