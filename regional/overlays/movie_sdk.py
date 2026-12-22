@@ -9,6 +9,7 @@ module is then linked and compared with the original, relocation fields included
   python regional/overlays/movie_sdk.py --verify     link again and compare with the committed files
 
 SF_PSYQ_LIB names the PsyQ 4.3 LIB folder; SF_PSYQ_LIB_42 the 4.2 one unless it is its sibling.
+Japan links the PsyQ 4.5 memory card libraries: SF_PSYQ_LIB_45 names that folder unless it is a sibling.
 """
 import argparse
 import os
@@ -24,7 +25,47 @@ from track import sha
 
 OUTPUT = 'regional/overlays/movie_sdk'
 FIELD = {0x4A: 0xFC000000, 0x52: 0xFFFF0000, 0x54: 0xFFFF0000, 0x10: 0}
-END = 'LIBCARD:END'  # its last 16 bytes are data that the archive keeps in .text, as in the US bank
+# The last 16 bytes of LIBCARD's END module are data that the archive keeps in .text, as in the US bank.
+
+# Releases that do not link the US module set. The digests pin the private archives, which are never committed.
+RELEASES = {
+    'SLPS_022.16_MAIN': dict(
+        archives={'LIBCARD45': 'f0c6be3ec56a4ffc8fb2c2e44d0af95f7e04d2e1ad1f4bb8e848096cd58ca79d',
+                  'LIBMCRD45': 'b8f311dea3476a77ec5ee423860463f9c8281914cc9a1b2e39e5795a005da785'},
+        modules=(('LIBPRESS', 'LIBPRESS'), ('LIBPRESS', 'BUILD'), ('LIBPRESS42', 'VLC_C'),
+                 ('LIBMCRD45', 'INIT'), ('LIBCARD45', 'INIT'), ('LIBCARD45', 'PATCH'), ('LIBCARD45', 'END'),
+                 ('LIBMCRD45', 'LIBMCRD'), ('LIBCARD45', 'CARD'), ('LIBMCRD45', 'USERFUNC'), ('LIBMCRD45', 'BIOS'),
+                 ('LIBMCRD45', 'LOW')),
+        services=dict(us.CARD_SERVICES, A79='_card_read'),
+        sizes={'LIBPRESS:LIBPRESS': 1680, 'LIBPRESS:BUILD': 240, 'LIBPRESS42:VLC_C': 912, 'LIBMCRD45:INIT': 80,
+               'LIBCARD45:INIT': 256, 'LIBCARD45:A74': 16, 'LIBCARD45:A75': 16, 'LIBCARD45:A76': 16,
+               'LIBCARD45:PATCH': 544, 'LIBCARD45:END': 112, 'LIBMCRD45:LIBMCRD': 7456, 'LIBCARD45:C171': 16,
+               'LIBCARD45:C172': 16, 'LIBCARD45:A78': 16, 'LIBCARD45:A80': 16, 'LIBCARD45:CARD': 64,
+               'LIBMCRD45:USERFUNC': 272, 'LIBMCRD45:BIOS': 1712, 'LIBMCRD45:LOW': 2704, 'LIBCARD45:A79': 16}),
+}
+
+
+def module_sizes(key):
+    """{module: code bytes} that the release's MOVIE bank must hold."""
+    if key in RELEASES:
+        return RELEASES[key]['sizes']
+    return {module: size for module, (size, _) in us.TEXT.items()}
+
+
+def load_objects(key, lib_dir):
+    """(archive digests, objects) of the archives that the release links."""
+    objects, archives = us.load_objects(lib_dir), dict(us.ARCHIVES)
+    if key in RELEASES:
+        archives = {a: d for a, d in archives.items() if a.startswith('LIBPRESS')}
+        objects = {k: v for k, v in objects.items() if k[0] in archives}
+        folder = Path(os.environ.get('SF_PSYQ_LIB_45') or lib_dir.parent.parent / '4.5/LIB')
+        for archive, digest in RELEASES[key]['archives'].items():
+            data = (folder / (archive.removesuffix('45') + '.LIB')).read_bytes()
+            if sha(data) != digest:
+                raise ValueError('Wrong PsyQ archive: ' + archive)
+            objects.update({(archive, m.name): m.obj for m in us.parse_lib(data)})
+            archives[archive] = digest
+    return archives, objects
 
 
 def section(obj, name):
@@ -82,7 +123,10 @@ def prove(version, lib_dir):
     if sha(raw) != bank['file_sha256']:
         raise ValueError('The MOVIE bank differs from the release inventory: ' + key)
     load = int(bank['load_address'], 16)
-    objects = us.load_objects(lib_dir)
+    archives, objects = load_objects(key, lib_dir)
+    release, sizes = RELEASES.get(key, {}), module_sizes(key)
+    modules = release.get('modules') or [(archive, name) for archive, name, _, _ in us.MODULES]
+    services, cards = release.get('services', us.CARD_SERVICES), 'LIBCARD45' if release else 'LIBCARD'
     symbols = {}
     manifest = rl.read_json(ROOT / 'regional/sdk' / (key + '.json'))
     for row in manifest['functions'] + manifest.get('regional_only_functions', []):
@@ -90,17 +134,17 @@ def prove(version, lib_dir):
             raise ValueError('Two addresses for the MAIN library routine ' + row['symbol'])
     main = dict(symbols)
     placed, texts, rows = {}, {}, []
-    for archive, name, _, _ in us.MODULES:
+    for archive, name in modules:
         text = section(objects[archive, name], '.text')
         try:
             placed[archive, name] = locate(raw, text)
         except ValueError as error:
             raise ValueError(f'{key} {archive}:{name}: {error}') from None
-    for module, symbol in us.CARD_SERVICES.items():
-        text = section(objects['LIBCARD', module], '.text')
+    for module, symbol in services.items():
+        text = section(objects[cards, module], '.text')
         if text.patches or len(text.data) != 16:
             raise ValueError('Unexpected BIOS call stub: ' + module)
-        placed['LIBCARD', module] = locate(raw, text)
+        placed[cards, module] = locate(raw, text)
     for (archive, name), offset in placed.items():
         obj = objects[archive, name]
         for symbol, sid, inner in obj.xdefs.values():
@@ -126,16 +170,17 @@ def prove(version, lib_dir):
                 references |= us.call_references(module, obj, s)
                 texts[module] = bytes(linked)
                 imports |= {obj.xrefs[e[1]] for _, _, e in s.patches if e[0] == 'sym'}
-        size = us.TEXT[module][0]
-        if len(texts[module]) != size + (16 if module == END else 0):
+        size = sizes[module]
+        if len(texts[module]) != size + (16 if module == f'{cards}:END' else 0):
             raise ValueError(f'{module}: wrong text size')
         rows.append(dict(name='PsyQ_' + module.replace(':', '_'), module=module, address='0x%08X' % (load + offset),
                          file_offset=offset, size=size, target_sha256=sha(raw[offset:offset + size]),
                          sections={k: '0x%08X' % v for k, v in sorted(bases.items()) if k != '.text'}))
-    for module, call in us.SERVICE_CALLS.items():
-        if (*call, us.CARD_SERVICES[module]) not in references:
+    for module, symbol in services.items():
+        confirmed = {r[2] for r in references} if release else {r[2] for r in references if r[:2] == us.SERVICE_CALLS[module]}
+        if symbol not in confirmed:
             raise ValueError('No linked call confirms the BIOS stub ' + module)
-    if texts.keys() != us.TEXT.keys():
+    if texts.keys() != sizes.keys():
         raise ValueError('Incomplete MOVIE library module set')
     rows.sort(key=lambda r: r['file_offset'])
     game = [(f['file_offset'], f['file_offset'] + f['size']) for f in bank['functions']]
@@ -145,10 +190,18 @@ def prove(version, lib_dir):
             raise ValueError('Library module overlaps other code: ' + row['module'])
     doc = dict(schema_version=1, tool='regional/overlays/movie_sdk.py', version=key, bank='MOVIE',
                 file_sha256=bank['file_sha256'], load_address=bank['load_address'],
-                archives={k: v for k, v in us.ARCHIVES.items()},
+                archives=archives,
                 main_imports={s: '0x%08X' % main[s] for s in sorted(imports) if s in main and symbols[s] == main[s]},
                 code_bytes=sum(r['size'] for r in rows), modules=rows)
-    return doc, {'PsyQ_' + k.replace(':', '_'): v[:us.TEXT[k][0]] for k, v in texts.items()}
+    if release:  # the 16 bytes lie between two modules, outside the overlay's data sections, so they are named here
+        row = next(r for r in rows if r['module'] == f'{cards}:END')
+        start = row['file_offset'] + row['size']
+        tail = texts[row['module']][row['size']:]
+        if raw[start:start + len(tail)] != tail or len(tail) != 16:
+            raise ValueError("LIBCARD's own data differs from the original")
+        doc['module_data'] = [dict(name=row['name'] + '_data', module=row['module'], address='0x%08X' % (load + start),
+                                   file_offset=start, size=len(tail), target_sha256=sha(tail))]
+    return doc, {r['name']: texts[r['module']][:r['size']] for r in rows}
 
 
 def bases(version, build):

@@ -83,6 +83,7 @@ def test_region_preserves_all_code_and_accounts_for_all_initialized_gaps(monkeyp
 
 
 def test_japan_link_coverage_comes_only_from_its_own_evidence(monkeypatch):
+    monkeypatch.setattr(publish.full_evidence, 'load', lambda v: None)  # the older partial link stays checked
     raw = original(jp.VERSION)
     assert not pal.linked_units(jp.VERSION) and not any(jp.linked_units(v) for v in pal.PAL)
     result, _ = publish.publish_view(jp.VERSION, raw)
@@ -91,6 +92,6 @@ def test_japan_link_coverage_comes_only_from_its_own_evidence(monkeypatch):
     # Without a proven link nothing may be shown as linked.
     monkeypatch.setattr(publish, 'regional_evidence', lambda version: pal)
     result, summary = publish.publish_view(jp.VERSION, raw)
-    assert not summary and int(result['measures']['complete_code']) == int(result['measures']['total_data']) == 0
+    assert not summary and int(result['measures']['complete_code']) == int(result['measures'].get('complete_data', 0)) == 0
     assert result['measures']['matched_code'] == raw['measures']['matched_code']
     assert not any(u['metadata']['complete'] for u in result['units'])

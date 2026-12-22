@@ -61,12 +61,12 @@ work. See [regional builds and scope](docs/REGIONAL_VERSIONS.md).
 Overlay code is counted apart from the main core, against each release's own list
 of overlay routines. All five PAL releases match every overlay routine: 523 game
 routines (191,428 to 191,540 bytes) and 17 PsyQ modules (12,288 bytes) each. Japan
-matches all 524 of its game routines (192,092 bytes). The PsyQ library code in its
-MOVIE overlay is not matched, and that total leaves it out. These are code bytes.
-The PAL releases also match their data from source: 100,684 to 101,624 bytes in the
-main executable and 55,504 to 57,236 bytes in the overlays. All of it is also linked
-as one image per PAL release. With three supplied game archives, that gives each
-executable and 17 overlay files byte for byte; `TCACHE.OVL` is not included. See the
+matches all 524 of its game routines (192,092 bytes) and 20 PsyQ modules (16,160
+bytes). These are code bytes. All six releases also match their data from source:
+100,640 to 101,624 bytes in the main executable and 54,820 to 56,772 bytes
+in the overlays. All of it is also linked as one image per release. With three
+supplied game archives, that gives each executable and 17 overlay files byte for
+byte; `TCACHE.OVL` is not included. See the
 [PAL handoff](docs/PAL_HANDOFF_2026-12-22.md) and the
 [Japan handoff](docs/JAPAN_HANDOFF_2026-12-22.md).
 

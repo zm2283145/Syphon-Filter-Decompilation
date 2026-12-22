@@ -8,7 +8,7 @@
    "load_address": "0x80146d10",
    "file_sha256": "b5aa8e59cd79863884f7d879561299781b5588f1253917900cc17ea7ec443b73",
    "file_bytes": 22160,
-   "zero_tail": 384,
+   "zero_tail": 512,
    "sections": [
     {
      "name": ".rdata",
@@ -19,8 +19,8 @@
     {
      "name": ".data",
      "address": "0x8014B664",
-     "size": 3004,
-     "sha256": "54e938d5786a299c84920f3fb71dc05cc0b94387160799e416de03f1904c24d1"
+     "size": 2876,
+     "sha256": "6cee5b4b5e5d9e07f8ce4edba90600f2a1726a2d4ed87ef682bbd8f4b1a70c66"
     }
    ]
   },
@@ -113,7 +113,7 @@
    "load_address": "0x80146d10",
    "file_sha256": "67105ed1c6e7e51a3ff42e9e6e11ee7f8d7b32a364e232f1da1f77fe6c1e87ec",
    "file_bytes": 4684,
-   "zero_tail": 144,
+   "zero_tail": 272,
    "sections": [
     {
      "name": ".rdata",
@@ -124,8 +124,8 @@
     {
      "name": ".data",
      "address": "0x80147DA4",
-     "size": 296,
-     "sha256": "edfaa38b15766afbb9a910909209268a85347b10a74feb29527f3651fb073a04"
+     "size": 168,
+     "sha256": "53e18643e320dda8e163782d9e09c50acd5c5bf799741ac6459c0a8b851a4e25"
     }
    ]
   },
@@ -218,7 +218,7 @@
    "load_address": "0x80146d10",
    "file_sha256": "da039b109075494fc621996c4aa202cf4a706628dbd1abf984f304e5163bf2f2",
    "file_bytes": 14472,
-   "zero_tail": 120,
+   "zero_tail": 152,
    "sections": [
     {
      "name": ".rdata",
@@ -229,8 +229,8 @@
     {
      "name": ".data",
      "address": "0x801492E4",
-     "size": 4668,
-     "sha256": "1db9e8557f895b59114c9777e8ab1b9b998851b2fa09d99a1a362e41c95aa565"
+     "size": 4636,
+     "sha256": "e8b41fb41ff35c55bcc1b11b4126656a8cafacfd1cb026942b073f49d594e09b"
     }
    ]
   },
@@ -323,7 +323,7 @@
    "load_address": "0x80146d10",
    "file_sha256": "2626364b89b0e9c5880d0db6e5d6115739b593bd7ed4a5d8dc6bb08a0dbd991b",
    "file_bytes": 20752,
-   "zero_tail": 2752,
+   "zero_tail": 2968,
    "sections": [
     {
      "name": ".rdata",
@@ -334,8 +334,8 @@
     {
      "name": ".data",
      "address": "0x8014AB28",
-     "size": 2104,
-     "sha256": "436b8f4c8371e67f9695c506af9c8c004a1aa4494136b557ddbc470d716f7251"
+     "size": 1888,
+     "sha256": "62d98951574ccc81551713faf2b2017b80de1502e3fa1f8bb5edb424083aed26"
     }
    ]
   },
@@ -441,8 +441,6 @@
  {"bank":"BASEEXT","name":"D_BASEEXT_8014B948","section":".data","address":"0x8014C194","size":4,"target_sha256":"df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119","source_path":"src/data/overlay/baseext_data.c"},
  {"bank":"BASEEXT","name":"D_BASEEXT_8014B94C","section":".data","address":"0x8014C198","size":4,"target_sha256":"df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119","source_path":"src/data/overlay/baseext_data.c"},
  {"bank":"BASEEXT","name":"D_BASEEXT_8014B950","section":".data","address":"0x8014C19C","size":4,"target_sha256":"df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119","source_path":"src/data/overlay/baseext_data.c"},
- {"bank":"BASEEXT","name":"BaseextRemainingTextA","section":".data","address":"0x8014C1A0","size":64,"target_sha256":"f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b","source_path":"src/data/regional/overlay/baseext_common.c"},
- {"bank":"BASEEXT","name":"BaseextRemainingTextB","section":".data","address":"0x8014C1E0","size":64,"target_sha256":"f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b","source_path":"src/data/regional/overlay/baseext_common.c"},
  {"bank":"CATACOMB","name":"catacombOverlayId","section":".rdata","address":"0x80146D10","size":4,"target_sha256":"075de2b906dbd7066da008cab735bee896370154603579a50122f9b88545bd45","source_path":"src/data/overlay/catacomb_rdata.c"},
  {"bank":"CATACOMB","name":"SfPalF_CATACOMB_80146D14","section":".rdata","address":"0x80146D14","size":16,"target_sha256":"c4cbcdbb1fa3e79478b09fa602c9eb149edb56b3cf1f343cc82daff59650bd55","source_path":"src/data/regional/overlay/catacomb_f.c"},
  {"bank":"CATACOMB","name":"SfPalF_CATACOMB_80146D24","section":".rdata","address":"0x80146D24","size":176,"target_sha256":"d03b8a28f6a8632db6263479b10054bebe0570c326275eeba204805b472faf59","source_path":"src/data/regional/overlay/catacomb_f.c"},
@@ -699,8 +697,6 @@
  {"bank":"LEVSPEC","name":"sf_levspec_word_80147604","section":".data","address":"0x80147E20","size":4,"target_sha256":"52d451d1caa789fe2c6ac483335bd1ec5e04cb95c3d11531d8aa87bed74f8a51","source_path":"src/data/regional/overlay/levspec_f.c","symbols":{"SfPalF_LEVSPEC_80147324":"0x80147324"}},
  {"bank":"LEVSPEC","name":"D_LEVSPEC_80147608","section":".data","address":"0x80147E24","size":4,"target_sha256":"fb5e512425fc9449316ec95969ebe71e2d576dbab833d61e2a5b9330fd70ee02","source_path":"src/data/overlay/levspec_data.c"},
  {"bank":"LEVSPEC","name":"SfPalF_LEVSPEC_80147E28","section":".data","address":"0x80147E28","size":36,"target_sha256":"5aa54f1cc343221bcebc7f8077a32725b5f3d308fb1f8b902941e7764fd52f24","source_path":"src/data/regional/overlay/levspec_f.c","symbols":{"SfPalF_LEVSPEC_80147DDC":"0x80147DDC","SfPalF_LEVSPEC_80147DEC":"0x80147DEC"}},
- {"bank":"LEVSPEC","name":"sf_levspec_text_80147630","section":".data","address":"0x80147E4C","size":64,"target_sha256":"f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b","source_path":"src/data/regional/overlay/levspec_common.c"},
- {"bank":"LEVSPEC","name":"sf_levspec_text_80147670","section":".data","address":"0x80147E8C","size":64,"target_sha256":"f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b","source_path":"src/data/regional/overlay/levspec_common.c"},
  {"bank":"MENU","name":"menuOverlayId","section":".rdata","address":"0x8013DD10","size":4,"target_sha256":"7aa8ca4a02506da9133d8f889678b76f716ce45d02e22fdb7b70a15e56a0eff8","source_path":"src/data/overlay/menu_rdata.c"},
  {"bank":"MENU","name":"SfPalF_MENU_8013DD14","section":".rdata","address":"0x8013DD14","size":16,"target_sha256":"c4cbcdbb1fa3e79478b09fa602c9eb149edb56b3cf1f343cc82daff59650bd55","source_path":"src/data/regional/overlay/menu_f.c"},
  {"bank":"MENU","name":"D_MENU_8013D68C","section":".rdata","address":"0x8013DD24","size":20,"target_sha256":"45f5b59cc92482c0b10721886dd5e5c9204abeaef49663a1e4a8ddfdc134dcd2","source_path":"src/data/overlay/menu_rdata.c"},
@@ -1176,7 +1172,6 @@
  {"bank":"PARK","name":"D_PARK_80149D94","section":".data","address":"0x8014A4F4","size":4,"target_sha256":"df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119","source_path":"src/data/overlay/park_data.c"},
  {"bank":"PARK","name":"D_PARK_80149D98","section":".data","address":"0x8014A4F8","size":4,"target_sha256":"df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119","source_path":"src/data/overlay/park_data.c"},
  {"bank":"PARK","name":"D_PARK_80149D9C","section":".data","address":"0x8014A4FC","size":4,"target_sha256":"df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119","source_path":"src/data/overlay/park_data.c"},
- {"bank":"PARK","name":"ParkRemainingText","section":".data","address":"0x8014A500","size":32,"target_sha256":"66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925","source_path":"src/data/regional/overlay/park_common.c"},
  {"bank":"PARK2","name":"park2OverlayId","section":".rdata","address":"0x80146D10","size":4,"target_sha256":"84fc05949dc1e486652a4ed316afb6434e9437eb30b714594a1d0b4205776602","source_path":"src/data/overlay/park2_rdata.c"},
  {"bank":"PARK2","name":"SfPalF_PARK2_80146D14","section":".rdata","address":"0x80146D14","size":16,"target_sha256":"c4cbcdbb1fa3e79478b09fa602c9eb149edb56b3cf1f343cc82daff59650bd55","source_path":"src/data/regional/overlay/park2_f.c"},
  {"bank":"PARK2","name":"SfPalF_PARK2_80146D24","section":".rdata","address":"0x80146D24","size":80,"target_sha256":"763ea3b39222241c55f5a889a667de9b9861381613f419c8c14445d462d345d6","source_path":"src/data/regional/overlay/park2_f.c"},
@@ -1463,7 +1458,6 @@
  {"bank":"TITLE","name":"SfPalF_TITLE_8014B09C","section":".data","address":"0x8014B09C","size":4,"target_sha256":"df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119","source_path":"src/data/regional/overlay/title_f.c"},
  {"bank":"TITLE","name":"D_TITLE_8014A950","section":".data","address":"0x8014B0A0","size":468,"target_sha256":"fad0291d5a68a5bcfa50634082d9313e1636346fe46371801de06576f8d1f4a6","source_path":"src/data/overlay/title_data.c"},
  {"bank":"TITLE","name":"D_TITLE_8014AB24","section":".data","address":"0x8014B274","size":20,"target_sha256":"de47c9b27eb8d300dbb5f2c353e632c393262cf06340c4fa7f1b40c4cbd36f90","source_path":"src/data/overlay/title_data.c"},
- {"bank":"TITLE","name":"SfPalF_TITLE_8014B288","section":".data","address":"0x8014B288","size":216,"target_sha256":"a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70","source_path":"src/data/regional/overlay/title_f.c"},
  {"bank":"WHOUSE","name":"whouseOverlayId","section":".rdata","address":"0x80146D10","size":4,"target_sha256":"447e12701a0d03cf90a4ad7f02f1a045b35d284e26fe520440edb116d76bf700","source_path":"src/data/overlay/whouse_rdata.c"},
  {"bank":"WHOUSE","name":"SfPalF_WHOUSE_80146D14","section":".rdata","address":"0x80146D14","size":16,"target_sha256":"c4cbcdbb1fa3e79478b09fa602c9eb149edb56b3cf1f343cc82daff59650bd55","source_path":"src/data/regional/overlay/whouse_f.c"},
  {"bank":"WHOUSE","name":"SfPalF_WHOUSE_80146D24","section":".rdata","address":"0x80146D24","size":216,"target_sha256":"700fcc83b728141a454a2a9c15d7c8531b41c77ffc0889fe9eb4d4a3e963e794","source_path":"src/data/regional/overlay/whouse_f.c"},

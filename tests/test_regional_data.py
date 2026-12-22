@@ -114,6 +114,36 @@ def test_overlay_sections_are_covered_once_and_stay_clear_of_code():
             + summary['overlay_unmapped_file_bytes'] == data_total(version)
 
 
+@version
+def test_cleared_memory_is_not_overlay_data(version):
+    # The boundary comes from the variables that the release's own code names, not from the length of the US file.
+    doc = data_report.load_overlays(version)
+    for bank in doc['banks']:
+        name = bank['bank']
+        start = data_report.storage_start(version['version'], name)
+        assert max(data_report.H(o['address']) + o['size'] for o in doc['objects'] if o['bank'] == name) <= start
+        assert start == data_report.H(bank['load_address']) + bank['file_bytes'] - bank['zero_tail']
+
+
+@pytest.mark.parametrize('build', ['pal-e', 'pal-f', 'ntsc-j'])
+@pytest.mark.parametrize('bank', ['BASEEXT', 'LEVSPEC', 'PARK', 'TITLE', 'MOVIE'])
+@pytest.mark.parametrize('step', [4, -4])
+def test_a_counted_cleared_variable_is_rejected(monkeypatch, build, bank, step):
+    version, read = next(v for v in VERSIONS if v['build'] == build), regional_lib.read_json
+
+    def changed(path):
+        doc = read(path)
+        if 'matched' in str(path):
+            doc = copy.deepcopy(doc)
+            row = next(b for b in doc['banks'] if b['bank'] == bank)
+            row['zero_tail'] -= step
+            next(s for s in row['sections'] if s['name'] == '.data')['size'] += step
+        return doc
+    monkeypatch.setattr(regional_lib, 'read_json', changed)
+    with pytest.raises(ValueError, match='Cleared memory'):
+        data_report.load_overlays(version)
+
+
 def data_total(version):
     sys.path.insert(0, str(ROOT / 'regional/overlays'))
     import reporting

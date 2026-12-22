@@ -1,4 +1,4 @@
-"""Match initialized data of each PAL release from the shared C sources. No code credit.
+"""Match initialized data of each regional release from the shared C sources. No code credit.
 
 This covers MAIN (.rdata, .data, .sdata) and, with --bank, one overlay (.rdata, .data).
 
@@ -32,18 +32,21 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'regional/tools'), str(ROOT / 'regional/overlays')]
 import regional_lib as rl
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from data_report import H, MATCHED, OBJECTS, compile_source, sha
+from data_report import H, MATCHED, OBJECTS, compile_source, sha, storage_start
 
 ADDRESS = re.compile(r'(?:\w*_)?([89A-Fa-f][0-9A-Fa-f]{7})\Z')
 
 # The shared sources write these numbers as pointers. The value is the same in every release, although the code moved.
 NOT_POINTERS = {'D_800E8000': 'first word of the two libsnd tables D_801156B0 and D_80115A80'}
 
-
 def ranges(version):
     """The release's initialized sections. The end of .sdata is the start of the memory that startup clears."""
     text, end, gp = (H(version[k]) for k in ('text_start', 'text_end_exclusive', 'global_pointer'))
-    top = rl.read_json(ROOT / 'link/pal.json')['versions'][version['version']]['evidence']['initialized_range'][1]
+    pal = rl.read_json(ROOT / 'link/pal.json')['versions']
+    linked = pal[version['version']] if version['version'] in pal else rl.read_json(ROOT / 'link/jp.json')
+    if linked is not pal.get(version['version']) and linked['version'] != version['version']:
+        raise ValueError('No link evidence for ' + version['version'])
+    top = linked['evidence']['initialized_range'][1]
     return {'.rdata': (0x80010000, text), '.data': (end, gp), '.sdata': (gp, top)}
 
 
@@ -52,7 +55,7 @@ class Bank:
 
     def __init__(self, version, name):
         key = version['version']
-        self.name = name
+        self.name, self.key = name, key
         inventory = rl.read_json(ROOT / 'regional/overlays/inventory' / (key + '.json'))['banks']
         self.info = next(b for b in inventory if b['bank'] == name)
         self.load = H(self.info['load_address'])
@@ -80,13 +83,13 @@ class Bank:
         return {f'{lib}:{module}': (address, sdk.TEXT[f'{lib}:{module}'][0]) for lib, module, address, _ in sdk.MODULES}
 
     def ranges(self):
-        """Initialized bytes before and after the code. The zero tail is as long as in the US file."""
+        """Initialized bytes before and after the code. The rest of the file is cleared memory."""
         end = max([self.info['code_end']] + [m['file_offset'] + m['size'] for m in self.library])
         us_end = max([H(f['address']) - self.us_load + f['size'] for f in self.unit['functions']]
                      + [address - self.us_load + size for address, size in self.library_us().values()])
-        stop = len(self.raw) - sum(e['size'] for e in self.us.get('excluded', []))
+        stop = storage_start(self.key, self.name) - self.load
         if any(self.raw[stop:]):
-            raise ValueError('The zero tail differs from the US overlay: ' + self.name)
+            raise ValueError('The cleared memory of the overlay is not zero in the file: ' + self.name)
         data = next((s for s in self.us['sections'] if s['name'] == '.data'), None)
         start = data['file_offset'] - us_end + end if data else stop
         return {'.rdata': (self.load, self.load + self.info['code_start']), '.data': (self.load + start, self.load + stop)}
@@ -110,9 +113,9 @@ class Bank:
             places.us_code.append((H(f['address']), f['size'], f['name']))
             places.us_named[f['name']] = H(f['address'])
         for m in self.library:
+            places.named[m['name']], places.size[m['name']] = H(m['address']), m['size']
             if m['module'] in self.library_us():
                 places.us_code.append((self.library_us()[m['module']][0], m['size'], m['name']))
-                places.named[m['name']], places.size[m['name']] = H(m['address']), m['size']
         places.us_code.sort()
         pairs = {}
         for row in self.rows:
@@ -380,6 +383,9 @@ def prove(version, build, why=False, bank=None):
         found.pop(o['name'], None)  # this release's own version of an object
         if o['name'] not in extra or places.named.get(o['name'], H(o['address'])) != H(o['address']):
             raise ValueError('Regional data object is missing or misplaced: ' + o['name'])
+        low, high = (bank.ranges() if bank else ranges(version))[o['section']]
+        if not low <= H(o['address']) < H(o['address']) + o['size'] <= high:
+            raise ValueError('Regional data object lies outside its section: ' + o['name'])
         _, text, fields, _ = extra[o['name']]
         if len(text) < o['size'] or any(text[o['size']:]):
             raise ValueError('Regional data object has another size: ' + o['name'])

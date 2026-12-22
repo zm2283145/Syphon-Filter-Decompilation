@@ -3,16 +3,364 @@
  "tool": "link/full_link.py",
  "covers": {
   "linked": "All code of MAIN and of 17 overlays (C, hand-written assembly, PsyQ library), and their initialized data.",
-  "media": "PCHAN.HOG, a game file inside MAIN, supplied from the US 1.0 disc because no PAL disc has it as a file. Its SHA-256 equals that of the copy in the executable (regional/versions.json). It is in no code or data total.",
-  "whole_executable": "The complete executable file, rebuilt from the linked bytes, zeros, a generated header and three supplied game archives. INTRFACE.HOG and SPFX.HOG come from the Japanese executable, because no PAL disc has them as files; SPFX.HOG also equals the US 1.0 disc file except for its time stamp. Supplied bytes are never matched or linked bytes.",
+  "media": "PCHAN.HOG, a game file inside MAIN, supplied from the US 1.0 disc. No PAL disc has it as a file. Its SHA-256 equals that of the copy in the executable (regional/versions.json). It is in no code or data total.",
+  "whole_executable": "The complete executable file, rebuilt from the linked bytes, zeros, a generated header and three supplied game archives. INTRFACE.HOG and SPFX.HOG come from the Japanese executable, because no PAL disc has them as files; SPFX.HOG also equals the US 1.0 disc file except for its time stamp. For Japan these two are its own bytes, so its comparison proves nothing about INTRFACE.HOG. Supplied bytes are never matched or linked bytes.",
+  "library_data": "Japan only: 16 zero bytes that PsyQ 4.5's LIBCARD END module keeps after its code. They are linked from the archive and are in no code or data total.",
   "storage": "Cleared memory that the linked code names. It has addresses and no contents, and is in no total.",
   "left_out": "TCACHE.OVL. Nothing explains its bytes 4 to 7."
  },
  "versions": {
+  "SLPS_022.16_MAIN": {
+   "inputs_sha256": "5e2933a241f575ecc1a8c7c1212727eb4069419f61ee092a97255916e700a8df",
+   "executable_sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
+   "elf_sha256": "c7af2e6a05a2c80264b0dd4202bf2716d60d33bad5cd9f92d6947594711f824c",
+   "banks": {
+    "MAIN": {
+     "assembly": [
+      64,
+      34000
+     ],
+     "code": [
+      1741,
+      658304
+     ],
+     "data": [
+      1434,
+      100760
+     ],
+     "media": [
+      1,
+      157800
+     ],
+     "sdk": [
+      551,
+      125732
+     ],
+     "storage": [
+      639,
+      123476
+     ]
+    },
+    "BASEEXT": {
+     "code": [
+      51,
+      15788
+     ],
+     "data": [
+      79,
+      5692
+     ],
+     "storage": [
+      12,
+      42
+     ]
+    },
+    "CATACOMB": {
+     "code": [
+      20,
+      4456
+     ],
+     "data": [
+      26,
+      1280
+     ],
+     "storage": [
+      7,
+      22
+     ]
+    },
+    "CAVE": {
+     "code": [
+      42,
+      11224
+     ],
+     "data": [
+      71,
+      2964
+     ],
+     "storage": [
+      16,
+      51
+     ]
+    },
+    "CHOPPER": {
+     "code": [
+      26,
+      17600
+     ],
+     "data": [
+      55,
+      3800
+     ],
+     "storage": [
+      49,
+      483
+     ]
+    },
+    "INIT": {
+     "code": [
+      50,
+      33448
+     ],
+     "data": [
+      61,
+      3924
+     ],
+     "storage": [
+      4,
+      20576
+     ]
+    },
+    "LEVSPEC": {
+     "code": [
+      12,
+      2648
+     ],
+     "data": [
+      41,
+      1600
+     ],
+     "storage": [
+      8,
+      26
+     ]
+    },
+    "MENU": {
+     "code": [
+      92,
+      31968
+     ],
+     "data": [
+      259,
+      4316
+     ],
+     "storage": [
+      15,
+      176
+     ]
+    },
+    "MOVIE": {
+     "code": [
+      20,
+      4512
+     ],
+     "data": [
+      66,
+      4956
+     ],
+     "library_data": [
+      1,
+      16
+     ],
+     "sdk": [
+      20,
+      16160
+     ],
+     "storage": [
+      11,
+      1052
+     ]
+    },
+    "MUSEUM": {
+     "code": [
+      20,
+      4620
+     ],
+     "data": [
+      23,
+      1020
+     ],
+     "storage": [
+      3,
+      7
+     ]
+    },
+    "MUSEUM2": {
+     "code": [
+      26,
+      4620
+     ],
+     "data": [
+      36,
+      1040
+     ],
+     "storage": [
+      2,
+      5
+     ]
+    },
+    "PARK": {
+     "code": [
+      22,
+      8584
+     ],
+     "data": [
+      86,
+      5588
+     ],
+     "storage": [
+      8,
+      14
+     ]
+    },
+    "PARK2": {
+     "code": [
+      15,
+      9348
+     ],
+     "data": [
+      51,
+      8580
+     ],
+     "storage": [
+      3,
+      2052
+     ]
+    },
+    "SUBWAY": {
+     "code": [
+      28,
+      11188
+     ],
+     "data": [
+      73,
+      1888
+     ],
+     "storage": [
+      13,
+      308
+     ]
+    },
+    "SUBWAY2": {
+     "code": [
+      14,
+      3864
+     ],
+     "data": [
+      31,
+      856
+     ],
+     "storage": [
+      5,
+      6
+     ]
+    },
+    "SUBWAY3": {
+     "code": [
+      19,
+      8460
+     ],
+     "data": [
+      27,
+      1016
+     ],
+     "storage": [
+      15,
+      295
+     ]
+    },
+    "TITLE": {
+     "code": [
+      47,
+      14136
+     ],
+     "data": [
+      96,
+      3752
+     ],
+     "storage": [
+      11,
+      1552
+     ]
+    },
+    "WHOUSE": {
+     "code": [
+      20,
+      5628
+     ],
+     "data": [
+      46,
+      2548
+     ],
+     "storage": [
+      7,
+      19
+     ]
+    }
+   },
+   "numbers": {
+    "0x0": "0x0",
+    "D_80000000": "0x80000000",
+    "D_80000001": "0x80000001",
+    "D_80000002": "0x80000002",
+    "D_8000000C": "0x8000000c"
+   },
+   "overlay_references": {
+    "slots": {
+     "slot_init": {
+      "address": "0x8014c750",
+      "names": [
+       "sf_upstream_heap_boundary"
+      ]
+     },
+     "slot_level": {
+      "address": "0x80146d08",
+      "names": [
+       "SfStateOverlayBase_80146630",
+       "sf_enter_ovlbase_80146630",
+       "sf_init_level_overlay_80146630"
+      ]
+     },
+     "slot_low": {
+      "address": "0x8013dd08",
+      "names": [
+       "SfOverlayLoadBase",
+       "__SN_ENTRY_POINT"
+      ]
+     }
+    },
+    "owners": {
+     "US name": 48,
+     "level initializer": 21,
+     "library name": 19,
+     "only routine that starts there": 1,
+     "own name": 44,
+     "reviewed owner": 29
+    }
+   },
+   "whole_files": [
+    "BASEEXT",
+    "CATACOMB",
+    "CAVE",
+    "CHOPPER",
+    "INIT",
+    "LEVSPEC",
+    "MENU",
+    "MOVIE",
+    "MUSEUM",
+    "MUSEUM2",
+    "PARK",
+    "PARK2",
+    "SUBWAY",
+    "SUBWAY2",
+    "SUBWAY3",
+    "TITLE",
+    "WHOUSE"
+   ],
+   "whole_executable": {
+    "sha256": "779c18903711f46795734a33f658ff517ae48eac6197d29ced4c9e703bb155d2",
+    "bytes": 1824768,
+    "linked": 918796,
+    "supplied_game_data": 603140,
+    "zero": 300784,
+    "header": 2048
+   },
+   "main_zero_bytes_between_inputs": 12
+  },
   "SCES_019.10_MAIN": {
-   "inputs_sha256": "864e13a130df60dd48982232fe152d643c9d01558adcfd9c5197cbc58800f011",
+   "inputs_sha256": "939c22a0a648dc914060a982f4ff1b9bac200260bafa5f0c2468801fc8bcc482",
    "executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
-   "elf_sha256": "f14d9348299461b4f6f64d7e9f9536a4708250472ffb6c19b4eea42275e80c9a",
+   "elf_sha256": "6c03c4826ac446b508a95d58bbb73eb59cd669a9777dd4e99dd0b80969eb1537",
    "banks": {
     "MAIN": {
      "assembly": [
@@ -46,12 +394,12 @@
       15788
      ],
      "data": [
-      81,
-      5828
+      79,
+      5700
      ],
      "storage": [
-      10,
-      34
+      12,
+      42
      ]
     },
     "CATACOMB": {
@@ -116,12 +464,12 @@
       2648
      ],
      "data": [
-      44,
-      1880
+      42,
+      1752
      ],
      "storage": [
-      6,
-      18
+      8,
+      26
      ]
     },
     "MENU": {
@@ -190,12 +538,12 @@
       8584
      ],
      "data": [
-      87,
-      5716
+      86,
+      5684
      ],
      "storage": [
-      7,
-      10
+      8,
+      14
      ]
     },
     "PARK2": {
@@ -260,12 +608,12 @@
       13964
      ],
      "data": [
-      100,
-      3796
+      101,
+      3844
      ],
      "storage": [
-      10,
-      2168
+      9,
+      1544
      ]
     },
     "WHOUSE": {
@@ -353,9 +701,9 @@
    "main_zero_bytes_between_inputs": 12
   },
   "SCES_019.11_MAIN": {
-   "inputs_sha256": "035ef9f7b3482f96d0eee250c55c27e0377dde9cebb71f373ad0369f56cf0a23",
+   "inputs_sha256": "d1ab22f26cea0f878ecbc7b6fb55765b1b0d4070fe2d9f234e35c8ed1b870167",
    "executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
-   "elf_sha256": "043407bcf719b9b1a9f7cbb4b72429ca635369514e423fb0f51b6f1f7b13c9ac",
+   "elf_sha256": "de6d6612642ea36161b13ebe90d5cdf87a7f729958f180ec78f244e0b85c5238",
    "banks": {
     "MAIN": {
      "assembly": [
@@ -389,12 +737,12 @@
       15788
      ],
      "data": [
-      81,
-      5988
+      79,
+      5860
      ],
      "storage": [
-      10,
-      34
+      12,
+      42
      ]
     },
     "CATACOMB": {
@@ -459,12 +807,12 @@
       2648
      ],
      "data": [
-      43,
-      1892
+      41,
+      1764
      ],
      "storage": [
-      6,
-      18
+      8,
+      26
      ]
     },
     "MENU": {
@@ -533,12 +881,12 @@
       8584
      ],
      "data": [
-      87,
-      5768
+      86,
+      5736
      ],
      "storage": [
-      7,
-      10
+      8,
+      14
      ]
     },
     "PARK2": {
@@ -603,8 +951,8 @@
       13956
      ],
      "data": [
-      106,
-      4044
+      105,
+      3828
      ],
      "storage": [
       9,
@@ -696,9 +1044,9 @@
    "main_zero_bytes_between_inputs": 12
   },
   "SCES_019.12_MAIN": {
-   "inputs_sha256": "f2989d2d9c8292411b79a5264215e2c3e0a5aaae50d5a4ec002d0dd2835bda0b",
+   "inputs_sha256": "2ab7630075d55b1143040fc9f690a87cc163b1c8e7afc1a3fcdb835250e0f09b",
    "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
-   "elf_sha256": "84c44bfec8ee09957e9d8d5be8279d090a41bef0573291671f183957b533ef8f",
+   "elf_sha256": "ff77b34aad54504b743bbd5b55a2e3683d0301cbd3b84ce8b423b8708a6f5f29",
    "banks": {
     "MAIN": {
      "assembly": [
@@ -732,12 +1080,12 @@
       15788
      ],
      "data": [
-      81,
-      6076
+      79,
+      5948
      ],
      "storage": [
-      10,
-      34
+      12,
+      42
      ]
     },
     "CATACOMB": {
@@ -802,12 +1150,12 @@
       2648
      ],
      "data": [
-      43,
-      1912
+      41,
+      1784
      ],
      "storage": [
-      6,
-      18
+      8,
+      26
      ]
     },
     "MENU": {
@@ -876,12 +1224,12 @@
       8584
      ],
      "data": [
-      87,
-      5796
+      86,
+      5764
      ],
      "storage": [
-      7,
-      10
+      8,
+      14
      ]
     },
     "PARK2": {
@@ -946,8 +1294,8 @@
       13964
      ],
      "data": [
-      106,
-      3948
+      105,
+      3860
      ],
      "storage": [
       9,
@@ -1039,9 +1387,9 @@
    "main_zero_bytes_between_inputs": 12
   },
   "SCES_019.13_MAIN": {
-   "inputs_sha256": "d4125242c7e12992901076476d20439542d13a5ba729a2a0daffcc2a2f8cabf4",
+   "inputs_sha256": "4e1d110aa50471b62df74badbc975eb65145a32c5b38fea60cd5f5512c02e83b",
    "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
-   "elf_sha256": "57bc338480267c6609dafc5b411a3ca115ed8b504ab768546119c7aeba2596ba",
+   "elf_sha256": "d1440bb50b3ff360bc155a54946b84e6ed7e23735a3cc114a84aa3451073690b",
    "banks": {
     "MAIN": {
      "assembly": [
@@ -1075,12 +1423,12 @@
       15788
      ],
      "data": [
-      79,
-      6028
+      77,
+      5900
      ],
      "storage": [
-      10,
-      34
+      12,
+      42
      ]
     },
     "CATACOMB": {
@@ -1145,12 +1493,12 @@
       2648
      ],
      "data": [
-      40,
-      1808
+      38,
+      1680
      ],
      "storage": [
-      6,
-      18
+      8,
+      26
      ]
     },
     "MENU": {
@@ -1219,12 +1567,12 @@
       8584
      ],
      "data": [
-      85,
-      5824
+      84,
+      5792
      ],
      "storage": [
-      7,
-      10
+      8,
+      14
      ]
     },
     "PARK2": {
@@ -1289,8 +1637,8 @@
       13964
      ],
      "data": [
-      105,
-      3900
+      104,
+      3812
      ],
      "storage": [
       9,
@@ -1382,9 +1730,9 @@
    "main_zero_bytes_between_inputs": 12
   },
   "SCES_019.14_MAIN": {
-   "inputs_sha256": "1cb5350219055fefcfb679fe48031139b063708366f5a34f3a78fe3109337619",
+   "inputs_sha256": "b766564bceaee9647d30d6ad4dd6a1f0e43519ca9041ad4526ec7b6a6151fa79",
    "executable_sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
-   "elf_sha256": "3967cb6a8b663d9d6f8f52b2c871fcb5bb90e1a58d0522fc21e8cf2b38b4c971",
+   "elf_sha256": "90951a32313fe3c69c2dcdf8ae8aead42fc507ba3cb10258931477f48468b5d7",
    "banks": {
     "MAIN": {
      "assembly": [
@@ -1418,12 +1766,12 @@
       15788
      ],
      "data": [
-      80,
-      6068
+      78,
+      5940
      ],
      "storage": [
-      10,
-      34
+      12,
+      42
      ]
     },
     "CATACOMB": {
@@ -1488,12 +1836,12 @@
       2648
      ],
      "data": [
-      44,
-      1928
+      42,
+      1800
      ],
      "storage": [
-      6,
-      18
+      8,
+      26
      ]
     },
     "MENU": {
@@ -1562,12 +1910,12 @@
       8584
      ],
      "data": [
-      87,
-      5792
+      86,
+      5760
      ],
      "storage": [
-      7,
-      10
+      8,
+      14
      ]
     },
     "PARK2": {
@@ -1632,8 +1980,8 @@
       13956
      ],
      "data": [
-      104,
-      4116
+      103,
+      3940
      ],
      "storage": [
       9,
