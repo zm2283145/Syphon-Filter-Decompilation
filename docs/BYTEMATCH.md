@@ -79,8 +79,8 @@ GP separates the latter into data and small data. Only non-overlapping
 initializers reproduced at their original addresses earn credit. Gaps
 including unassigned alignment stay in the denominator. Startup-cleared
 storage, the embedded archive inside text and unmapped overlay data earn
-no data credit. Japan retains its verified matching inventory without
-new link or data claims.
+no data credit. Japan follows the same rules from its own record,
+`link/jp.json`, checked with `python link/jp_evidence.py --verify`.
 
 Check the PAL evidence with `python link/pal_evidence.py --verify`.
 After rebuilding the regional ledgers with private inputs, use

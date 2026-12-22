@@ -2074,6 +2074,40 @@ needs a reviewed Japanese overlay entry), the 8-byte
 `StringMissionCompletedMsg`, the 104-byte Japan-only frame routine and the
 SDK ranges left out by the PAL-style SDK partition rules.
 
+## Japanese joint link (2026-12-21)
+
+`python3 regional/joint_japan/japan_main.py --sdk-dir "$SF_PSYQ_LIB"` links
+Japanese MAIN with the shared PAL linker and compares every kept section with
+the retail executable. The record is `link/jp.json`; `link/jp_evidence.py`
+checks it without game files. Matching credit does not change.
+
+| Linked in `SLPS_022.16_MAIN` | Functions | Code bytes |
+| --- | ---: | ---: |
+| C | 907 | 214,708 |
+| Hand-written assembly | 39 | 12,184 |
+| PsyQ SDK | 86 | 6,608 |
+| Total | 1,032 | 233,500 |
+
+It also holds 30,670 initialized bytes and 59,506 startup-cleared bytes.
+All caller and data checks written for the Italian link hold for Japan, with
+none omitted. Differences from the PAL setup:
+
+* Japan keeps the US camera rectangle and compass marks, so both use the US
+  sources. The two line-of-sight flags have the PAL layout
+  (`regional/joint_japan/los_flags.c`).
+* `providers.json` pins 23 assembly and 54 SDK routines without any import.
+  Losing one fails the build.
+* Compiler switch tables that refer only to their own function are linked
+  with it. They are not counted as data.
+* 249 further initializers are placed by rule (`japan_data.py`). One compiled
+  caller must relink to the whole original routine in both executables, all
+  symbols inside the label must move together, the full extent must equal US,
+  and the US order must hold. Labels with pointers are left out.
+
+The files are outside `regional/joint` because `link/pal.json` fingerprints
+that directory. The largest remaining blockers are startup-cleared arrays,
+SDK routines with relocations, and initializers that hold pointers.
+
 ## CI: regional jobs manual-only (2026-12-13)
 
 Regional jobs manual-only since 2026-12-13 by owner decision; re-enable by restoring the push trigger.

@@ -7,7 +7,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from link import pal_evidence as pal, publish
+from link import jp_evidence as jp, pal_evidence as pal, publish
 from link.us_evidence import US, REV1
 
 
@@ -50,7 +50,7 @@ def test_truncated_input_section_cannot_receive_link_credit(monkeypatch):
         publish.publish_view(US, raw)
 
 
-@pytest.mark.parametrize('version', pal.PAL)
+@pytest.mark.parametrize('version', (*pal.PAL, jp.VERSION))
 def test_region_preserves_all_code_and_accounts_for_all_initialized_gaps(version):
     raw = original(version)
     result, summary = publish.publish_view(version, raw)
@@ -63,7 +63,7 @@ def test_region_preserves_all_code_and_accounts_for_all_initialized_gaps(version
     assert int(m['total_data']) > summary['data']
     data = next(c['measures'] for c in result['categories'] if c['id'] == 'main_data')
     assert data['total_data'] == m['total_data']
-    for name, (lo, hi) in pal.initialized_ranges(version).items():
+    for name, (lo, hi) in publish.regional_evidence(version).initialized_ranges(version).items():
         group = [u for u in result['units'] if 'main_data' in u['metadata']['progress_categories']
                  and u['sections'][0]['name'] == name]
         assert sum(int(u['measures']['total_data']) for u in group) == hi-lo
@@ -75,11 +75,15 @@ def test_region_preserves_all_code_and_accounts_for_all_initialized_gaps(version
             assert 'overlays' not in unit['metadata']['progress_categories']
 
 
-def test_japan_does_not_inherit_unproven_link_coverage():
-    version = 'SLPS_022.16_MAIN'
-    raw = original(version)
-    result, summary = publish.publish_view(version, raw)
-    assert not summary
+def test_japan_link_coverage_comes_only_from_its_own_evidence(monkeypatch):
+    raw = original(jp.VERSION)
+    assert not pal.linked_units(jp.VERSION) and not any(jp.linked_units(v) for v in pal.PAL)
+    result, _ = publish.publish_view(jp.VERSION, raw)
+    complete = {u['name'] for u in result['units'] if u['metadata']['complete'] and u['name'].startswith('core/')}
+    assert complete == jp.linked_units(jp.VERSION)
+    # Without a proven link nothing may be shown as linked.
+    monkeypatch.setattr(publish, 'regional_evidence', lambda version: pal)
+    result, summary = publish.publish_view(jp.VERSION, raw)
+    assert not summary and int(result['measures']['complete_code']) == int(result['measures']['total_data']) == 0
     assert result['measures']['matched_code'] == raw['measures']['matched_code']
-    assert int(result['measures']['complete_code']) == int(result['measures']['total_data']) == 0
     assert not any(u['metadata']['complete'] for u in result['units'])

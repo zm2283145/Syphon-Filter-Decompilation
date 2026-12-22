@@ -75,12 +75,16 @@ def totals(m, units, add_data=False):
     linked_measures(m, total('complete_code'), total('complete_data'), total('complete_units'))
 
 
+def regional_evidence(version):
+    from link import jp_evidence, pal_evidence
+    return jp_evidence if version == jp_evidence.VERSION else pal_evidence
+
+
 def pal_data(version, providers):
     # Bound the inventory independently of how much has been linked. The
     # load address and start of the startup clear loop come from the ELF
     # audit, and regional/versions.json supplies the text limits and GP.
-    from link.pal_evidence import initialized_ranges
-    for section, (start, end) in initialized_ranges(version).items():
+    for section, (start, end) in regional_evidence(version).initialized_ranges(version).items():
         def gap(lo, hi):
             return finish(dict(name=f'main_data/__unverified_{lo:08X}',
                 measures=dict(total_data=str(hi-lo), matched_data='0',
@@ -114,7 +118,7 @@ def publish_view(version, original):
         summary['identity_source'] = us.US
         summary['linked_alignment'] = us.LINKED_ALIGNMENT.copy()
     else:
-        from link import pal_evidence as pal
+        pal = regional_evidence(version)
         names = pal.linked_units(version)
         summary = dict(pal.link_stats(version))
         for u in report['units']:

@@ -15,8 +15,11 @@ versions and must not be summed with them. Round details:
 | **Matched total** | **2,151 / 2,377, 700,416 B (85.61%)** | **2,280 / 2,408, 780,004 B (95.34%)** |
 
 Overlays are unchanged (INIT 444 + MOVIE 1,132 = 1,576 B, nine
-functions). Japan has no joint link file, so there is no Japanese
-"linked" measure; everything above is matched.
+functions). Everything above is matched.
+
+**Linked**, measured separately by the first Japanese joint link
+(`link/jp.json`): 1,032 functions / 233,500 B, of which C 907 / 214,708 B,
+assembly 39 / 12,184 B and SDK 86 / 6,608 B, plus 30,670 initialized bytes.
 
 ## Done
 
@@ -35,18 +38,55 @@ functions). Japan has no joint link file, so there is no Japanese
   must be regenerated; agree the timing with whoever is working on PAL.
 * `StringMissionCompletedMsg` (8 B): no unique window between credited
   neighbours.
-* The Japan-only 104-byte frame routine at `0x800D7C48`: no US counterpart,
-  so the ledger has no row format for it.
-* About 27 KB of SDK ranges that the PAL-style partition rules leave out.
+* The 104-byte frame routine at `0x800D7C48`: no US counterpart, so the ledger
+  has no row format for it (design below).
+* SDK ranges, about 31.3 KB (an earlier note said 27 KB). See the next section.
+
+## SDK rows left out
+
+Of the 551 US SDK rows, 473 are credited. The other 78 total 31,552 B:
+
+| Rule | Rows | Bytes |
+| --- | ---: | ---: |
+| The row spans another inventory entry | 22 | 23,332 |
+| It shares a library section with such a row | 50 | 8,008 |
+| Already credited as C (`CheckCallback`, `CdStatus`, `GsInitCoordinate2`, `_spu_getInTransfer`, `GetVideoMode`) | 5 | 196 |
+| Not present in Japan (`format`) | 1 | 16 |
+
+All 45 inner entries of the first group are called directly from located code,
+so they are real internal library routines and the rule is right to refuse one
+row for several functions. No Japanese evidence can change that. The bytes
+themselves match the library in all 77 located rows. Crediting them means
+splitting a library section at those entries, in `tools/sdk_functions.py` and
+`regional_lib.py`; the same change would apply to PAL. List every row with
+`local/japan-drafts/scripts/sdkleft.py`.
+
+## Design: a row without a US counterpart
+
+The routine at `0x800D7C48` is not Japan-only: its main instruction sequence
+occurs exactly once in each PAL executable and never in US. A C draft gives
+the same instructions; only the addressing mode of one global is left to the
+row's assembler flags. Proposed ledger row, not implemented:
+
+* `us_address` is null and `us_absent` holds the evidence: the direct call from
+  an exact ledger row (`EGSDisplayDraw`), the credited neighbours whose gap it
+  fills, and a check that its masked body has no window in the US text.
+* Compiler and assembler settings are written in the row, since there is no US
+  row to inherit from. The source stays behind the regional switch, and the
+  name keeps its address suffix to show that it is ours.
+* It counts once in that build's C total, never in a US or shared total. Joint
+  link checks that compare a US counterpart must skip it.
+* Code to change: the two US row lookups in `match_regional.py`,
+  `port_regional.py` and `scan_regional_main.py`. This refreshes every regional
+  report, so it belongs in the same round as the CHOPPER entry.
 
 ## Next steps
 
 1. The CHOPPER overlay entry, then `NPCLosCheck`.
-2. A row format for region-only routines, then `0x800D7C48`.
-3. Japanese joint link (scoped only, nothing built). It needs an SLPS
-   profile in `regional/joint/pal_profiles.py`, Japanese startup-cleared
-   storage bounds, handling for the different SDK tail, and its own evidence
-   file beside the PAL one in `link/`.
+2. The row format above, then `0x800D7C48` here and in PAL.
+3. Overlays, reusing the PAL bank tool once it is published.
+4. Widen the joint link. Refresh it after any Japanese ledger change:
+   rebuild the ledger, then `link/jp_evidence.py --generate --sdk-dir PATH`.
 
 Several routines still open in PAL now have Japanese variants that may help:
 `iTextAddStringCommon`, `EGSDisplaySort`, `JoystickUpdateLook`,
