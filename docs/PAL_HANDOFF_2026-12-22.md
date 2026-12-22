@@ -170,6 +170,13 @@ number. No original file is copied into the source.
   INIT after the others.
 * Still without a match or a list: `TCACHE.OVL` (36,864 bytes: a 4-byte id, 4
   unexplained bytes and a zero tail) and the 132 bytes inside `.text`.
+* **Known error, not corrected here:** the overlay data totals are too high, in
+  both the matched and the total figure: 240 bytes in English, 504 in French, 376
+  in German, 376 in Italian and 464 in Spanish. `prove_data.py` takes the length
+  of an overlay's zero-filled data from the US file, and it can differ in a PAL
+  overlay. The linked overlay data in the table below has the same error. The code
+  totals and the rebuilt executables are not affected. The Japan round that follows
+  corrects this and makes the link evidence and reports again.
 
 ## Linking
 
