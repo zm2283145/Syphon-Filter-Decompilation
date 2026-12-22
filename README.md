@@ -59,9 +59,12 @@ base inputs. Shared version totals are not additional unique reconstruction
 work. See [regional builds and scope](docs/REGIONAL_VERSIONS.md).
 
 Overlay code is counted apart from the main core, against each release's own list
-of overlay routines. PAL matches 417 to 420 of 523 routines (150,504 to 151,352 of
-about 191,500 bytes) and Japan 413 of 523 (147,236 of 192,044). This is code only, no
-overlay data. See the [PAL handoff](docs/PAL_HANDOFF_2026-12-22.md) and the
+of overlay routines. All five PAL releases match every overlay routine: 523 game
+routines (191,428 to 191,540 bytes) and 17 PsyQ modules (12,288 bytes) each. Japan
+matches 458 of 523 game routines (150,036 of 192,044 bytes). These are
+code bytes. The PAL releases also match their data from source: 100,684 to 101,624
+bytes in the main executable and 55,504 to 57,236 bytes in the overlays. Matched data
+is not linked data. See the [PAL handoff](docs/PAL_HANDOFF_2026-12-22.md) and the
 [Japan handoff](docs/JAPAN_HANDOFF_2026-12-21.md).
 
 Five already-published square-root and trigonometric value callers now have

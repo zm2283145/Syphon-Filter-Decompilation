@@ -14,14 +14,79 @@
    "size": 416,
    "target_sha256": "a0c6a7c909e427378c1b34922a73e49e2c7b98a65f151e8ea73195e1886ada08"
   },
-  "same_bank_calls_checked": 3,
-  "functions": 17,
-  "bytes": 7752,
-  "us_functions": 22,
-  "us_bytes": 8608
+  "same_bank_calls_checked": 4,
+  "functions": 22,
+  "bytes": 8584,
+  "bank_functions": 22,
+  "bank_bytes": 8584
  },
  "skipped": [],
  "entries": [
+  {
+   "row": {
+    "build": "pal-f",
+    "version": "SCES_019.11_MAIN",
+    "bank": "PARK",
+    "name": "ParkObjectivesRemaining",
+    "address": "0x8014715c",
+    "size": 84,
+    "file_offset": 1100,
+    "file_sha256": "da039b109075494fc621996c4aa202cf4a706628dbd1abf984f304e5163bf2f2",
+    "target_sha256": "29c491a0895cce966cab33c0cd1571b291a511531e2233a86667e4670d6b79f6",
+    "load_address": "0x80146d10",
+    "located": "regional_inventory",
+    "us_address": "0x801469e8"
+   },
+   "bank": "PARK",
+   "header": "include/sf/overlay_park.h",
+   "header_sha256": "83d3f1e50f2c389c0bfbb973780950bdf2b74c2b08b487358b3cfe633d88b1c2",
+   "function": {
+    "name": "ParkObjectivesRemaining",
+    "guest_name": "sf_ParkObjectivesRemaining",
+    "address": "0x8014715c",
+    "size": 84,
+    "target_sha256": "29c491a0895cce966cab33c0cd1571b291a511531e2233a86667e4670d6b79f6",
+    "native_source": "src/overlays/park.c",
+    "native_body_sha256": "0f3ea864516d93d80789cbb3c6902489d5a7fc1eb5dff21b544d628be3311b76",
+    "guest_source": "src/xport/overlays/park/counterparts.c",
+    "guest_body_sha256": "f39f5ee6ff1bca380b19c4bda71f75ae7dc7fbbf29b280dba99eeee073cfa1dc",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "ParkRemainingText",
+      "address": "0x8014a500",
+      "size": 4,
+      "access_width": 1
+     },
+     {
+      "name": "ParkRemainingTotal",
+      "address": "0x8014a584",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "ParkRemainingDone",
+      "address": "0x8014a588",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "ParkCountTexts",
+      "address": "0x80149324",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "StringObjectiveObjectsRemaining2",
+      "address": "0x8008c0ec"
+     }
+    ]
+   }
+  },
   {
    "row": {
     "build": "pal-f",
@@ -34,8 +99,8 @@
     "file_sha256": "da039b109075494fc621996c4aa202cf4a706628dbd1abf984f304e5163bf2f2",
     "target_sha256": "bb2ec35011ee30c4e237f3ba874b755105362517365afcc8e20214d82055398a",
     "load_address": "0x80146d10",
-    "us_address": "0x80146a64",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146a64"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -103,8 +168,8 @@
     "file_sha256": "da039b109075494fc621996c4aa202cf4a706628dbd1abf984f304e5163bf2f2",
     "target_sha256": "e3ad01220be08b13eccb437bfb2dfcbae84f9d439f282bc120d063341109332c",
     "load_address": "0x80146d10",
-    "us_address": "0x80146b94",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146b94"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -175,6 +240,57 @@
     "build": "pal-f",
     "version": "SCES_019.11_MAIN",
     "bank": "PARK",
+    "name": "ParkCompleteObjective1",
+    "address": "0x8014740c",
+    "size": 52,
+    "file_offset": 1788,
+    "file_sha256": "da039b109075494fc621996c4aa202cf4a706628dbd1abf984f304e5163bf2f2",
+    "target_sha256": "e60967b395800131733568432ba58e1305b778eee1ad73061b6dc8c724c1d13a",
+    "load_address": "0x80146d10",
+    "located": "regional_inventory",
+    "us_address": "0x80146cc0"
+   },
+   "bank": "PARK",
+   "header": "include/sf/overlay_park.h",
+   "header_sha256": "83d3f1e50f2c389c0bfbb973780950bdf2b74c2b08b487358b3cfe633d88b1c2",
+   "function": {
+    "name": "ParkCompleteObjective1",
+    "guest_name": "sf_ParkCompleteObjective1",
+    "address": "0x8014740c",
+    "size": 52,
+    "target_sha256": "e60967b395800131733568432ba58e1305b778eee1ad73061b6dc8c724c1d13a",
+    "native_source": "src/overlays/park.c",
+    "native_body_sha256": "40cea8dbee22beae7f4a42cdb96547056e65db131741e7b2af3da1c36e806310",
+    "guest_source": "src/xport/overlays/park/leaves.c",
+    "guest_body_sha256": "825872f215f95578385e5ef0286ddadc8843c6c8d6f977969e8f8b9c8c2f2563",
+    "compiler": "gcc-2.7.2-cdk",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "ParkObject",
+      "address": "0x8014a580",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "LevelObjectiveComplete",
+      "address": "0x8001844c"
+     },
+     {
+      "name": "sf_LevelObjectiveComplete",
+      "address": "0x8001844c"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-f",
+    "version": "SCES_019.11_MAIN",
+    "bank": "PARK",
     "name": "ParkHostageTakerStart",
     "address": "0x80147440",
     "size": 184,
@@ -182,8 +298,8 @@
     "file_sha256": "da039b109075494fc621996c4aa202cf4a706628dbd1abf984f304e5163bf2f2",
     "target_sha256": "5a3182d61c50ed8aa2e5a6257f3fe280e84cfc1b931c67cde5b8e243b98b3b62",
     "load_address": "0x80146d10",
-    "us_address": "0x80146cf4",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146cf4"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -283,8 +399,8 @@
     "file_sha256": "da039b109075494fc621996c4aa202cf4a706628dbd1abf984f304e5163bf2f2",
     "target_sha256": "f9ffd268b867d0f3323aafb8b265a047d2a337f60938ff50b1af769d115d094e",
     "load_address": "0x80146d10",
-    "us_address": "0x80146dac",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146dac"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -394,8 +510,8 @@
     "file_sha256": "da039b109075494fc621996c4aa202cf4a706628dbd1abf984f304e5163bf2f2",
     "target_sha256": "7bed3d49475f224991357a1b9148ac7e0813d76fab0a3bdb7392a2fa4782f976",
     "load_address": "0x80146d10",
-    "us_address": "0x8014708c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014708c"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -451,8 +567,8 @@
     "file_sha256": "da039b109075494fc621996c4aa202cf4a706628dbd1abf984f304e5163bf2f2",
     "target_sha256": "b85cd7e645352af80940fd4461eb27acd483c4da4c201c691dc583bf455bae31",
     "load_address": "0x80146d10",
-    "us_address": "0x80147108",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147108"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -495,8 +611,8 @@
     "file_sha256": "da039b109075494fc621996c4aa202cf4a706628dbd1abf984f304e5163bf2f2",
     "target_sha256": "c71b8457a2805a5e66eea572ed7d99ad09bed1dc71eee469e21220ff9c9e4dce",
     "load_address": "0x80146d10",
-    "us_address": "0x80147138",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147138"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -540,6 +656,222 @@
     "build": "pal-f",
     "version": "SCES_019.11_MAIN",
     "bank": "PARK",
+    "name": "ParkNpcTrigger",
+    "address": "0x801478bc",
+    "size": 96,
+    "file_offset": 2988,
+    "file_sha256": "da039b109075494fc621996c4aa202cf4a706628dbd1abf984f304e5163bf2f2",
+    "target_sha256": "89feed47a0332eb37b3812752361e28e51ce6da5855f9ea90460c8a421c1c96f",
+    "load_address": "0x80146d10",
+    "located": "regional_inventory",
+    "us_address": "0x80147170"
+   },
+   "bank": "PARK",
+   "header": "include/sf/overlay_park.h",
+   "header_sha256": "83d3f1e50f2c389c0bfbb973780950bdf2b74c2b08b487358b3cfe633d88b1c2",
+   "function": {
+    "name": "ParkNpcTrigger",
+    "guest_name": "sf_ParkNpcTrigger",
+    "address": "0x801478bc",
+    "size": 96,
+    "target_sha256": "89feed47a0332eb37b3812752361e28e51ce6da5855f9ea90460c8a421c1c96f",
+    "native_source": "src/overlays/park.c",
+    "native_body_sha256": "22b074fa112bc0a09032aab655e32f7b7fd5b110a58dcbe0ddab4ef848719d36",
+    "guest_source": "src/xport/overlays/park/leaves.c",
+    "guest_body_sha256": "8468d8645ce51f07ebcb4dd86c44ffe609b36793a54d16ac796a60621517ae90",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "ParkBusy",
+      "address": "0x8014a594",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "ParkObject",
+      "address": "0x8014a580",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "NPCCombatModeCallback",
+      "address": "0x80067840"
+     },
+     {
+      "name": "sf_NPCCombatModeCallback",
+      "address": "0x80067840"
+     },
+     {
+      "name": "NPCShootHostage",
+      "address": "0x8005780c"
+     },
+     {
+      "name": "sf_NPCShootHostage",
+      "address": "0x8005780c"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-f",
+    "version": "SCES_019.11_MAIN",
+    "bank": "PARK",
+    "name": "ParkBombDefused",
+    "address": "0x8014791c",
+    "size": 564,
+    "file_offset": 3084,
+    "file_sha256": "da039b109075494fc621996c4aa202cf4a706628dbd1abf984f304e5163bf2f2",
+    "target_sha256": "46beade45c5f779368da38aa68c75af138f003a82d14c5511f2f7355338fa0f7",
+    "load_address": "0x80146d10",
+    "located": "regional_inventory",
+    "us_address": "0x801471d0"
+   },
+   "bank": "PARK",
+   "header": "include/sf/overlay_park.h",
+   "header_sha256": "83d3f1e50f2c389c0bfbb973780950bdf2b74c2b08b487358b3cfe633d88b1c2",
+   "function": {
+    "name": "ParkBombDefused",
+    "guest_name": "sf_ParkBombDefused",
+    "address": "0x8014791c",
+    "size": 564,
+    "target_sha256": "46beade45c5f779368da38aa68c75af138f003a82d14c5511f2f7355338fa0f7",
+    "native_source": "src/overlays/park.c",
+    "native_body_sha256": "14b54c18c45dad082d9559eb59f9f0de6f2a08c5b969803f2c97a26a311a9d3f",
+    "guest_source": "src/xport/overlays/park/counterparts.c",
+    "guest_body_sha256": "212d25bc000cb1b30c9a9eaaa0516971d1e6d7fe2c7cec6fa08420757c3b6b66",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x80116540",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsModelInfo",
+      "address": "0x80117310",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gPlayerOffset",
+      "address": "0x8011722c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_park_gObjectives_8011699C",
+      "address": "0x80117114",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_park_mission_failed_80116B24",
+      "address": "0x8011729c",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_park_gObjPlayer_80116B9C",
+      "address": "0x80117314",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_park_checkpoint_msg_801162E0",
+      "address": "0x80116a7c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "ParkRemainingTotal",
+      "address": "0x8014a584",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "ParkRemainingDone",
+      "address": "0x8014a588",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "ParkDefuseFormats",
+      "address": "0x80149330",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "ParkDefuseText",
+      "address": "0x8014a540",
+      "size": 1,
+      "access_width": 1
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_park_ObjectMatchToRefID",
+      "address": "0x8002ae60"
+     },
+     {
+      "name": "sf_park_SysPlayXA",
+      "address": "0x8006cf28"
+     },
+     {
+      "name": "sf_park_NPCHazmatStart",
+      "address": "0x80067234"
+     },
+     {
+      "name": "sf_park_ParkObjectivesRemaining",
+      "address": "0x8014715c"
+     },
+     {
+      "name": "sf_park_strlen",
+      "address": "0x800ed124"
+     },
+     {
+      "name": "sf_park_LevelMissionCtrMsg",
+      "address": "0x80017d50"
+     },
+     {
+      "name": "sf_park_SaveCreateContinue",
+      "address": "0x80092dd8"
+     },
+     {
+      "name": "sf_park_InterfaceCountdownAbort",
+      "address": "0x80040b90"
+     },
+     {
+      "name": "sf_park_SysSoundQueueXA",
+      "address": "0x8006d2dc"
+     },
+     {
+      "name": "sf_park_StringContactMeiXingMsg",
+      "address": "0x8008c1a0"
+     },
+     {
+      "name": "LevelObjectiveComplete",
+      "address": "0x8001844c"
+     },
+     {
+      "name": "StringInteractObjectsRemaining",
+      "address": "0x8008bfe8"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-f",
+    "version": "SCES_019.11_MAIN",
+    "bank": "PARK",
     "name": "ParkMeixingContact",
     "address": "0x80147b50",
     "size": 260,
@@ -547,8 +879,8 @@
     "file_sha256": "da039b109075494fc621996c4aa202cf4a706628dbd1abf984f304e5163bf2f2",
     "target_sha256": "5e274255d271552b1ed502d874dff2f4dc9816b12e31d7e4a26d6236d8c65d76",
     "load_address": "0x80146d10",
-    "us_address": "0x801473f4",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801473f4"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -648,8 +980,8 @@
     "file_sha256": "da039b109075494fc621996c4aa202cf4a706628dbd1abf984f304e5163bf2f2",
     "target_sha256": "d0e6667d219e85cb3ebf25be14ad5d7830d1fa654a7476f073f72ba2731a2ab5",
     "load_address": "0x80146d10",
-    "us_address": "0x801474f8",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801474f8"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -707,8 +1039,8 @@
     "file_sha256": "da039b109075494fc621996c4aa202cf4a706628dbd1abf984f304e5163bf2f2",
     "target_sha256": "c281e4de13212182fe9978855d92197a4b209e836d383630c2eee6119e4f25c4",
     "load_address": "0x80146d10",
-    "us_address": "0x80147590",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147590"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -766,8 +1098,8 @@
     "file_sha256": "da039b109075494fc621996c4aa202cf4a706628dbd1abf984f304e5163bf2f2",
     "target_sha256": "19b1e8557469498bf4e8107cac7ff939300020df0b71d8f4513082de4d98d70b",
     "load_address": "0x80146d10",
-    "us_address": "0x80147690",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147690"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -803,6 +1135,48 @@
     "build": "pal-f",
     "version": "SCES_019.11_MAIN",
     "bank": "PARK",
+    "name": "ParkCommArrayMessage",
+    "address": "0x80147e0c",
+    "size": 36,
+    "file_offset": 4348,
+    "file_sha256": "da039b109075494fc621996c4aa202cf4a706628dbd1abf984f304e5163bf2f2",
+    "target_sha256": "6a3d0949ad99eefc340981d8ceb53411c49e798754d536ae23e1f21701c1e473",
+    "load_address": "0x80146d10",
+    "located": "regional_inventory",
+    "us_address": "0x801476b0"
+   },
+   "bank": "PARK",
+   "header": "include/sf/overlay_park.h",
+   "header_sha256": "83d3f1e50f2c389c0bfbb973780950bdf2b74c2b08b487358b3cfe633d88b1c2",
+   "function": {
+    "name": "ParkCommArrayMessage",
+    "guest_name": "sf_ParkCommArrayMessage",
+    "address": "0x80147e0c",
+    "size": 36,
+    "target_sha256": "6a3d0949ad99eefc340981d8ceb53411c49e798754d536ae23e1f21701c1e473",
+    "native_source": "src/overlays/park.c",
+    "native_body_sha256": "ab40cadc81f9319e68bdc50583a16461c7754467317943f349a2311efcf3ed03",
+    "guest_source": "src/xport/overlays/park/leaves.c",
+    "guest_body_sha256": "783b9b46efbdffd8310aeb38a3a864e75ab4eda90aae8c92462b8e698594e538",
+    "compiler": "gcc-2.7.2-cdk",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gCommArrayMsg",
+      "address": "0x80116aa4",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": []
+   }
+  },
+  {
+   "row": {
+    "build": "pal-f",
+    "version": "SCES_019.11_MAIN",
+    "bank": "PARK",
     "name": "iParkInit",
     "address": "0x80147e30",
     "size": 1880,
@@ -810,8 +1184,8 @@
     "file_sha256": "da039b109075494fc621996c4aa202cf4a706628dbd1abf984f304e5163bf2f2",
     "target_sha256": "c3913b39b6b817b988745488bf89d24e12398431bb60e1de70c4ecda3c12dfb6",
     "load_address": "0x80146d10",
-    "us_address": "0x801476d4",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801476d4"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -1090,10 +1464,10 @@
      }
     ],
     "forced_match": [
-     "register_hint",
      "asm_barrier",
-     "shaping_local",
-     "block_barrier"
+     "block_barrier",
+     "register_hint",
+     "shaping_local"
     ]
    }
   },
@@ -1109,8 +1483,8 @@
     "file_sha256": "da039b109075494fc621996c4aa202cf4a706628dbd1abf984f304e5163bf2f2",
     "target_sha256": "96961b142f77ca53288b2b64b171cb9629665aea57dfc24de46dd281a9f0f3e5",
     "load_address": "0x80146d10",
-    "us_address": "0x80147e2c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147e2c"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -1178,8 +1552,8 @@
     "file_sha256": "da039b109075494fc621996c4aa202cf4a706628dbd1abf984f304e5163bf2f2",
     "target_sha256": "f3d693366b90d93124d05b2e0ed2ca430304ff7a44f80a371bd8ace83d30ad12",
     "load_address": "0x80146d10",
-    "us_address": "0x80147efc",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147efc"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -1235,8 +1609,8 @@
     "file_sha256": "da039b109075494fc621996c4aa202cf4a706628dbd1abf984f304e5163bf2f2",
     "target_sha256": "3a05e1c98987071c2bcf560fe8861bd401e4edfa454987be8b1a04beba610c72",
     "load_address": "0x80146d10",
-    "us_address": "0x80147f8c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147f8c"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -1322,8 +1696,8 @@
     "file_sha256": "da039b109075494fc621996c4aa202cf4a706628dbd1abf984f304e5163bf2f2",
     "target_sha256": "8b1325056215afa04892079dc988e983984bc4e86403ee6bc6f28cc73a1d5082",
     "load_address": "0x80146d10",
-    "us_address": "0x801480e4",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801480e4"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -1435,8 +1809,8 @@
     "file_sha256": "da039b109075494fc621996c4aa202cf4a706628dbd1abf984f304e5163bf2f2",
     "target_sha256": "b5d56ae91410e297c666f51f622aa9b24a7438d57fc1cf877a0a97a327169556",
     "load_address": "0x80146d10",
-    "us_address": "0x80148804",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80148804"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",

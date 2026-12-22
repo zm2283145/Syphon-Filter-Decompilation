@@ -14,14 +14,77 @@
    "size": 416,
    "target_sha256": "754bddf24b802dcfcfd3aea36ea25279f771fafa639367c90b659d9bfb0f51b0"
   },
-  "same_bank_calls_checked": 19,
-  "functions": 41,
-  "bytes": 14324,
-  "us_functions": 51,
-  "us_bytes": 15756
+  "same_bank_calls_checked": 21,
+  "functions": 51,
+  "bytes": 15788,
+  "bank_functions": 51,
+  "bank_bytes": 15788
  },
  "skipped": [],
  "entries": [
+  {
+   "row": {
+    "build": "pal-g",
+    "version": "SCES_019.12_MAIN",
+    "bank": "BASEEXT",
+    "name": "BaseextObjectivesRemainingA",
+    "address": "0x801479f8",
+    "size": 84,
+    "file_offset": 3072,
+    "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
+    "target_sha256": "943ee9be722d9b151259b04edcb4b88ba763ebfd881efbcb39cdc39917b89bb4",
+    "load_address": "0x80146df8",
+    "located": "regional_inventory",
+    "us_address": "0x801470a0"
+   },
+   "bank": "BASEEXT",
+   "header": "include/sf/overlay_baseext.h",
+   "header_sha256": "55f40c359d021fc597f2758cd570ffbac020e797b4afb7351c07ef11e5f0b215",
+   "function": {
+    "name": "BaseextObjectivesRemainingA",
+    "guest_name": "sf_BaseextObjectivesRemainingA",
+    "address": "0x801479f8",
+    "size": 84,
+    "target_sha256": "943ee9be722d9b151259b04edcb4b88ba763ebfd881efbcb39cdc39917b89bb4",
+    "native_source": "src/overlays/baseext.c",
+    "native_body_sha256": "48d3d4ff16dcdd120bfedcf0860c34b5277a73d15c5d2e3dce60c3c31f009b11",
+    "guest_source": "src/xport/overlays/baseext/leaves.c",
+    "guest_body_sha256": "48ae280f4347b2d9234de0b1a29e4814430fe867128ac4ce8d614b210542b8c0",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "BaseextRemainingCounts",
+      "address": "0x8014c4c0",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "BaseextRemainingTextA",
+      "address": "0x8014c2e0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "BaseextCountTextsA",
+      "address": "0x8014b824",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "StringObjectiveObjectsRemaining2",
+      "address": "0x8008c15c"
+     },
+     {
+      "name": "sf_StringObjectiveObjectsRemaining2",
+      "address": "0x8008c15c"
+     }
+    ]
+   }
+  },
   {
    "row": {
     "build": "pal-g",
@@ -34,8 +97,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "92c7a3f68ba6c5823e7bf1d468061a45960ad37fde2baa0275fd25294073883e",
     "load_address": "0x80146df8",
-    "us_address": "0x801470f4",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801470f4"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -99,8 +162,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "1e95cf500b21ea51a7fde09c6901c484976956b3b71e1bf9d6a7bfc6aad34c08",
     "load_address": "0x80146df8",
-    "us_address": "0x801471b4",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801471b4"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -143,8 +206,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "9dd957d493d1de904626abc9ff07caf90647b051af35e9493896a71e5aabf1cb",
     "load_address": "0x80146df8",
-    "us_address": "0x80147210",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147210"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -218,8 +281,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "1660dd0aaea20f381061e91941816de97f013d4ee426b97676250d96e5c3cfb4",
     "load_address": "0x80146df8",
-    "us_address": "0x801472a0",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801472a0"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -279,8 +342,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "75f08804ef8f32599465ac7dc8858e32e66412cc318d6bb0c349d12a4ac238ae",
     "load_address": "0x80146df8",
-    "us_address": "0x8014731c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014731c"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -340,8 +403,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "c25e3c47d755deb9e79a624234ba88b43bd0d663f1bab54e0867f90492c3f9d5",
     "load_address": "0x80146df8",
-    "us_address": "0x80147524",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147524"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -417,8 +480,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "a793ff760ac945f4e4f61686d4d18d0635345faa5ef70cffb28510c37f89edfb",
     "load_address": "0x80146df8",
-    "us_address": "0x801476cc",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801476cc"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -474,6 +537,14 @@
      {
       "name": "sf_baseext_EGSDisplayQueueInterrupt",
       "address": "0x800c9140"
+     },
+     {
+      "name": "BaseextLightCheck",
+      "address": "0x80148024"
+     },
+     {
+      "name": "sf_BaseextLightCheck",
+      "address": "0x80148024"
      }
     ]
    }
@@ -490,8 +561,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "3553ebdeac51db3140c67749e0024316cc0cb3e99669e8c5ad1d53bd08ea6c49",
     "load_address": "0x80146df8",
-    "us_address": "0x801477b8",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801477b8"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -534,8 +605,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "b7a609d8bf22209627d504bc0dc61cf08a433420406a098504e4b1f433968fe4",
     "load_address": "0x80146df8",
-    "us_address": "0x801477e4",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801477e4"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -653,6 +724,71 @@
      {
       "name": "sf_baseext_npcSetLevelAlert",
       "address": "0x8005aaec"
+     },
+     {
+      "name": "BaseextProcessObjects",
+      "address": "0x8014813c"
+     },
+     {
+      "name": "sf_BaseextProcessObjects",
+      "address": "0x8014813c"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-g",
+    "version": "SCES_019.12_MAIN",
+    "bank": "BASEEXT",
+    "name": "BaseextAlert",
+    "address": "0x80148368",
+    "size": 68,
+    "file_offset": 5488,
+    "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
+    "target_sha256": "52207d9fa49c073e830d7ab4567d8a2744be364e4be5395f49ea319b15ded1a6",
+    "load_address": "0x80146df8",
+    "located": "regional_inventory",
+    "us_address": "0x80147a10"
+   },
+   "bank": "BASEEXT",
+   "header": "include/sf/overlay_baseext.h",
+   "header_sha256": "55f40c359d021fc597f2758cd570ffbac020e797b4afb7351c07ef11e5f0b215",
+   "function": {
+    "name": "BaseextAlert",
+    "guest_name": "sf_BaseextAlert",
+    "address": "0x80148368",
+    "size": 68,
+    "target_sha256": "52207d9fa49c073e830d7ab4567d8a2744be364e4be5395f49ea319b15ded1a6",
+    "native_source": "src/overlays/baseext.c",
+    "native_body_sha256": "c946f3a3235f0c818aa36ccec7d313aaf046b07e7f43897250fca671f6380176",
+    "guest_source": "src/xport/overlays/baseext/leaves.c",
+    "guest_body_sha256": "66cd04accb3ca882e99f6af1c69dee3a965401b2b72383c967ccdd9ef454ec45",
+    "compiler": "gcc-2.7.2-cdk",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "BaseextAlertTick",
+      "address": "0x8014c4b8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gSystemTick",
+      "address": "0x8011717c",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "BaseextProcessObjects",
+      "address": "0x8014813c"
+     },
+     {
+      "name": "sf_BaseextProcessObjects",
+      "address": "0x8014813c"
      }
     ]
    }
@@ -669,8 +805,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "73cf7a272529a5a2fe1ef2f8b6d3577d3d69a712f48efe724700dc51da345b07",
     "load_address": "0x80146df8",
-    "us_address": "0x80147a54",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147a54"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -740,8 +876,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "5f6493370dd8c1dab30ef4a3efa79870cf553c423dafc0f667df479cd9b4dd6a",
     "load_address": "0x80146df8",
-    "us_address": "0x80147af0",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147af0"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -793,8 +929,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "2c4e08942ab791c41f2e40d9584620af1c5f79ddfbc748abf630b49ac6e475d4",
     "load_address": "0x80146df8",
-    "us_address": "0x80147b58",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147b58"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -830,6 +966,143 @@
     "build": "pal-g",
     "version": "SCES_019.12_MAIN",
     "bank": "BASEEXT",
+    "name": "BaseextUseLevSpecObj",
+    "address": "0x801484d4",
+    "size": 484,
+    "file_offset": 5852,
+    "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
+    "target_sha256": "805e2d465203281ff4ac8ca6c93b13de25e6b98a908b321ced6d4477082f9113",
+    "load_address": "0x80146df8",
+    "located": "regional_inventory",
+    "us_address": "0x80147b7c"
+   },
+   "bank": "BASEEXT",
+   "header": "include/sf/overlay_baseext.h",
+   "header_sha256": "55f40c359d021fc597f2758cd570ffbac020e797b4afb7351c07ef11e5f0b215",
+   "function": {
+    "name": "BaseextUseLevSpecObj",
+    "guest_name": "sf_BaseextUseLevSpecObj",
+    "address": "0x801484d4",
+    "size": 484,
+    "target_sha256": "805e2d465203281ff4ac8ca6c93b13de25e6b98a908b321ced6d4477082f9113",
+    "native_source": "src/overlays/baseext.c",
+    "native_body_sha256": "1ae35b3ef5aa9b7a6dadf60db73e3068d41262b2816f0ce3b83d5127fe17ca38",
+    "guest_source": "src/xport/overlays/baseext/counterparts.c",
+    "guest_body_sha256": "889a85eb69f53b228afb549497243936832c61cf669ad2820677af53fdb84f35",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x801165b0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_baseext_models_80116B98",
+      "address": "0x80117370",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_baseext_gObjPlayer_80116B9C",
+      "address": "0x80117374",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_baseext_text_801162E0",
+      "address": "0x80116ad8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_baseext_byte_80116B24",
+      "address": "0x801172fc",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_baseext_timer_8014BAAC",
+      "address": "0x8014c4b8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_baseext_charges_8014BABC",
+      "address": "0x8014c4c8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_baseext_set_8014BAC0",
+      "address": "0x8014c4cc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "BaseextChargeFormats",
+      "address": "0x8014b83c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "BaseextChargeText",
+      "address": "0x8014c360",
+      "size": 1,
+      "access_width": 1
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_baseext_func_801470A0",
+      "address": "0x801479f8"
+     },
+     {
+      "name": "sf_baseext_SysPlayXA",
+      "address": "0x8006cf98"
+     },
+     {
+      "name": "sf_baseext_WeaponSpecialUse",
+      "address": "0x80045dbc"
+     },
+     {
+      "name": "sf_baseext_SaveInternalTimer",
+      "address": "0x80092a28"
+     },
+     {
+      "name": "sf_baseext_strlen",
+      "address": "0x800ed194"
+     },
+     {
+      "name": "sf_baseext_sub_80017530",
+      "address": "0x80017ddc"
+     },
+     {
+      "name": "sf_baseext_sub_80092808",
+      "address": "0x80092e48"
+     },
+     {
+      "name": "sf_baseext_sub_800453A4",
+      "address": "0x80045d08"
+     },
+     {
+      "name": "sf_baseext_LevelObjectiveComplete",
+      "address": "0x800184d8"
+     },
+     {
+      "name": "StringInteractObjectsRemaining",
+      "address": "0x8008c058"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-g",
+    "version": "SCES_019.12_MAIN",
+    "bank": "BASEEXT",
     "name": "BaseextLightTrigger",
     "address": "0x801486b8",
     "size": 108,
@@ -837,8 +1110,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "a0e9fa45f5ad855e13393f3fea9ba58e12de2ea62afa88e0037316cebb71b43f",
     "load_address": "0x80146df8",
-    "us_address": "0x80147d50",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147d50"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -881,8 +1154,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "ca46224fb51542eec486d6106a9827012e88359956d908a5bbcfd2dc358e846e",
     "load_address": "0x80146df8",
-    "us_address": "0x80147dbc",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147dbc"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -951,6 +1224,48 @@
     "build": "pal-g",
     "version": "SCES_019.12_MAIN",
     "bank": "BASEEXT",
+    "name": "BaseextLinkedObjectFlag5",
+    "address": "0x80148890",
+    "size": 112,
+    "file_offset": 6808,
+    "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
+    "target_sha256": "72ddf301b4c8b98383871d6adf69370a64af59ddc92e33f856125e96e631118b",
+    "load_address": "0x80146df8",
+    "located": "regional_inventory",
+    "us_address": "0x80147f28"
+   },
+   "bank": "BASEEXT",
+   "header": "include/sf/overlay_baseext.h",
+   "header_sha256": "55f40c359d021fc597f2758cd570ffbac020e797b4afb7351c07ef11e5f0b215",
+   "function": {
+    "name": "BaseextLinkedObjectFlag5",
+    "guest_name": "sf_BaseextLinkedObjectFlag5",
+    "address": "0x80148890",
+    "size": 112,
+    "target_sha256": "72ddf301b4c8b98383871d6adf69370a64af59ddc92e33f856125e96e631118b",
+    "native_source": "src/overlays/baseext.c",
+    "native_body_sha256": "156d2f77487da1dbfa5389ed91f37d88e80570749c5b7e8c37683465aa51adf6",
+    "guest_source": "src/xport/overlays/baseext/leaves.c",
+    "guest_body_sha256": "433de1b8b5d75aebcd5d7059f390fd5f8f4169f91676ac46e37bdb56c28f141e",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x801165b0",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": []
+   }
+  },
+  {
+   "row": {
+    "build": "pal-g",
+    "version": "SCES_019.12_MAIN",
+    "bank": "BASEEXT",
     "name": "BaseextSpecialObject",
     "address": "0x80148900",
     "size": 304,
@@ -958,8 +1273,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "6ba760856d67df61c5a5724789e059ac4d93a8e0163adaf4827b39b9dcd848ce",
     "load_address": "0x80146df8",
-    "us_address": "0x80147f98",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147f98"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -1029,8 +1344,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "f841656ad032ecdf16d8891d330545de2155f73fde75f712b5b56417288e9c4f",
     "load_address": "0x80146df8",
-    "us_address": "0x801480c8",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801480c8"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -1064,8 +1379,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "b476678d6b60edebdbd760abb23d6f617f355566b16e0aecdc3b6c8cc19fadd7",
     "load_address": "0x80146df8",
-    "us_address": "0x801480d0",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801480d0"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -1101,6 +1416,182 @@
     "build": "pal-g",
     "version": "SCES_019.12_MAIN",
     "bank": "BASEEXT",
+    "name": "BaseextObjectivesIncomplete",
+    "address": "0x80148a58",
+    "size": 48,
+    "file_offset": 7264,
+    "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
+    "target_sha256": "82b2ece3e3a6b764ed63838c0f3fd4d662be84d536a793977f0d676b21e93474",
+    "load_address": "0x80146df8",
+    "located": "regional_inventory",
+    "us_address": "0x801480f0"
+   },
+   "bank": "BASEEXT",
+   "header": "include/sf/overlay_baseext.h",
+   "header_sha256": "55f40c359d021fc597f2758cd570ffbac020e797b4afb7351c07ef11e5f0b215",
+   "function": {
+    "name": "BaseextObjectivesIncomplete",
+    "guest_name": "sf_BaseextObjectivesIncomplete",
+    "address": "0x80148a58",
+    "size": 48,
+    "target_sha256": "82b2ece3e3a6b764ed63838c0f3fd4d662be84d536a793977f0d676b21e93474",
+    "native_source": "src/overlays/baseext.c",
+    "native_body_sha256": "2fd0a9cc6a487fc3d67623683084470dc4f7706bf959818acda268a7f205b665",
+    "guest_source": "src/xport/overlays/baseext/leaves.c",
+    "guest_body_sha256": "ab786096b4074d13ea9f2d21c543d8eaf36928da766df75ac68aee67c08a2c05",
+    "compiler": "gcc-2.7.2-cdk",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gObjectivesIncompleteMsg",
+      "address": "0x80116af4",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "SysPlayXA",
+      "address": "0x8006cf98"
+     },
+     {
+      "name": "sf_SysPlayXA",
+      "address": "0x8006cf98"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-g",
+    "version": "SCES_019.12_MAIN",
+    "bank": "BASEEXT",
+    "name": "BaseextGetObjectText",
+    "address": "0x80148a88",
+    "size": 156,
+    "file_offset": 7312,
+    "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
+    "target_sha256": "2134962dc9b0d57fe06b31a7a6c3bd060944016766868a634a6f75a79019bafd",
+    "load_address": "0x80146df8",
+    "located": "regional_inventory",
+    "us_address": "0x80148120"
+   },
+   "bank": "BASEEXT",
+   "header": "include/sf/overlay_baseext.h",
+   "header_sha256": "55f40c359d021fc597f2758cd570ffbac020e797b4afb7351c07ef11e5f0b215",
+   "function": {
+    "name": "BaseextGetObjectText",
+    "guest_name": "sf_BaseextGetObjectText",
+    "address": "0x80148a88",
+    "size": 156,
+    "target_sha256": "2134962dc9b0d57fe06b31a7a6c3bd060944016766868a634a6f75a79019bafd",
+    "native_source": "src/overlays/baseext.c",
+    "native_body_sha256": "8020063be21081c84ab787585e50128e87856406982e9746e33bbb32c1a9a20e",
+    "guest_source": "src/xport/overlays/baseext/leaves.c",
+    "guest_body_sha256": "b8b915dc1952f73172d6ff39d98e1004e74094fd0f3c1713a9a6c5c3a5141eaf",
+    "compiler": "gcc-2.7.2-cdk",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x801165b0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsModelInfo",
+      "address": "0x80117370",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "BaseextClass88Text",
+      "address": "0x8014b850",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "BaseextClass29Or124Text",
+      "address": "0x8014b854",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": []
+   }
+  },
+  {
+   "row": {
+    "build": "pal-g",
+    "version": "SCES_019.12_MAIN",
+    "bank": "BASEEXT",
+    "name": "BaseextCompleteObjective1",
+    "address": "0x80148b24",
+    "size": 60,
+    "file_offset": 7468,
+    "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
+    "target_sha256": "6ed6c4ceeb1ea86a124d46fc04981433417a9f7853d7d5c8fa219043ea90d676",
+    "load_address": "0x80146df8",
+    "located": "regional_inventory",
+    "us_address": "0x801481bc"
+   },
+   "bank": "BASEEXT",
+   "header": "include/sf/overlay_baseext.h",
+   "header_sha256": "55f40c359d021fc597f2758cd570ffbac020e797b4afb7351c07ef11e5f0b215",
+   "function": {
+    "name": "BaseextCompleteObjective1",
+    "guest_name": "sf_BaseextCompleteObjective1",
+    "address": "0x80148b24",
+    "size": 60,
+    "target_sha256": "6ed6c4ceeb1ea86a124d46fc04981433417a9f7853d7d5c8fa219043ea90d676",
+    "native_source": "src/overlays/baseext.c",
+    "native_body_sha256": "4db0c7ac19a55e77e46628302623faa55a127e03abf5ac387c22a98e2aadfaf5",
+    "guest_source": "src/xport/overlays/baseext/leaves.c",
+    "guest_body_sha256": "bb923f26d2ae6e0514c16d01c2cbe88c83b08c4c47beb07bbe8b229b4ff290b2",
+    "compiler": "gcc-2.7.2-cdk",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gMissionFailed",
+      "address": "0x801172fc",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "BaseextAlertTick",
+      "address": "0x8014c4b8",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "SaveInternalTimer",
+      "address": "0x80092a28"
+     },
+     {
+      "name": "sf_SaveInternalTimer",
+      "address": "0x80092a28"
+     },
+     {
+      "name": "LevelObjectiveComplete",
+      "address": "0x800184d8"
+     },
+     {
+      "name": "sf_LevelObjectiveComplete",
+      "address": "0x800184d8"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-g",
+    "version": "SCES_019.12_MAIN",
+    "bank": "BASEEXT",
     "name": "iBaseextInit",
     "address": "0x80148b60",
     "size": 1580,
@@ -1108,8 +1599,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "aae38bef1d64164e67ca4b19e756e3ae3e60b43cd255f64b7a64897a53250fcd",
     "load_address": "0x80146df8",
-    "us_address": "0x801481f8",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801481f8"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -1463,8 +1954,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "c22ca9b0a351dc6aa991d4447729507e3e08da8428a219611aabf25876e7922a",
     "load_address": "0x80146df8",
-    "us_address": "0x80148824",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80148824"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -1532,8 +2023,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "515d1c0c27604127d29903b230eca75e9dc3ce8de49f18f7964daf3613bac95b",
     "load_address": "0x80146df8",
-    "us_address": "0x80148928",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80148928"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -1576,8 +2067,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "93af2ffe7dadaf5d5bace58e7d622b9f49cba4564eedef19c379d84200984bd5",
     "load_address": "0x80146df8",
-    "us_address": "0x80148958",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80148958"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -1751,8 +2242,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "330a639828aad03ee7e4ad804bc26fedf72d98431d1941604b1b8cdc8fa2de7e",
     "load_address": "0x80146df8",
-    "us_address": "0x80148b58",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80148b58"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -1795,8 +2286,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "fae98f74a40550dad8745a18e9a44db69c79f8e9d9814d918ebb32228e269ce3",
     "load_address": "0x80146df8",
-    "us_address": "0x80148bd4",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80148bd4"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -1855,6 +2346,69 @@
     "build": "pal-g",
     "version": "SCES_019.12_MAIN",
     "bank": "BASEEXT",
+    "name": "BaseextObjectivesRemainingB",
+    "address": "0x80149684",
+    "size": 84,
+    "file_offset": 10380,
+    "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
+    "target_sha256": "f6ed9f4717a6377bf67c01bdbc788197a1fe610f08b7578a287dd51ddcdd3bbb",
+    "load_address": "0x80146df8",
+    "located": "regional_inventory",
+    "us_address": "0x80148d1c"
+   },
+   "bank": "BASEEXT",
+   "header": "include/sf/overlay_baseext.h",
+   "header_sha256": "55f40c359d021fc597f2758cd570ffbac020e797b4afb7351c07ef11e5f0b215",
+   "function": {
+    "name": "BaseextObjectivesRemainingB",
+    "guest_name": "sf_BaseextObjectivesRemainingB",
+    "address": "0x80149684",
+    "size": 84,
+    "target_sha256": "f6ed9f4717a6377bf67c01bdbc788197a1fe610f08b7578a287dd51ddcdd3bbb",
+    "native_source": "src/overlays/baseext.c",
+    "native_body_sha256": "bf26aca9975e8d41c9ec5f701c0b75fbbc839b9b0472ae3998b81543837dc1ae",
+    "guest_source": "src/xport/overlays/baseext/leaves.c",
+    "guest_body_sha256": "b6d315cad048ab5d7b88b98e92308de2b3a8e7da15ccd539e856ec3e1570c0f1",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "BaseextRemainingCounts",
+      "address": "0x8014c4c0",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "BaseextRemainingTextB",
+      "address": "0x8014c320",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "BaseextCountTextsB",
+      "address": "0x8014b830",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "StringObjectiveObjectsRemaining2",
+      "address": "0x8008c15c"
+     },
+     {
+      "name": "sf_StringObjectiveObjectsRemaining2",
+      "address": "0x8008c15c"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-g",
+    "version": "SCES_019.12_MAIN",
+    "bank": "BASEEXT",
     "name": "BaseextCompleteObjectiveBit",
     "address": "0x801496d8",
     "size": 236,
@@ -1862,8 +2416,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "a5ad1ad1c4e61cc3bab4ae249189bd953c620fa5c1bd76bf8d8f28bb9107c7db",
     "load_address": "0x80146df8",
-    "us_address": "0x80148d70",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80148d70"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -1935,8 +2489,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "dcaf54538740975c50020fc46379dc3e2299a6285df3d9a49cf18e8a6aa784e4",
     "load_address": "0x80146df8",
-    "us_address": "0x80148e5c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80148e5c"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -2000,8 +2554,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "ad11b5e192625c0eaa6737a0ad9649aab74d9826452a035530c95ca5b0859ebb",
     "load_address": "0x80146df8",
-    "us_address": "0x80148f10",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80148f10"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -2078,6 +2632,103 @@
     "build": "pal-g",
     "version": "SCES_019.12_MAIN",
     "bank": "BASEEXT",
+    "name": "BaseextMissileArmed",
+    "address": "0x80149964",
+    "size": 276,
+    "file_offset": 11116,
+    "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
+    "target_sha256": "7ea9a03cfadd258d44530a5421f5aa16ed49c549d411f328322920dd4b7414bb",
+    "load_address": "0x80146df8",
+    "located": "regional_inventory",
+    "us_address": "0x80148ffc"
+   },
+   "bank": "BASEEXT",
+   "header": "include/sf/overlay_baseext.h",
+   "header_sha256": "55f40c359d021fc597f2758cd570ffbac020e797b4afb7351c07ef11e5f0b215",
+   "function": {
+    "name": "BaseextMissileArmed",
+    "guest_name": "sf_BaseextMissileArmed",
+    "address": "0x80149964",
+    "size": 276,
+    "target_sha256": "7ea9a03cfadd258d44530a5421f5aa16ed49c549d411f328322920dd4b7414bb",
+    "native_source": "src/overlays/baseext.c",
+    "native_body_sha256": "d0893b376703a24ad27efc23aabbc4d239a258afee0cc7109635e6f2693a6007",
+    "guest_source": "src/xport/overlays/baseext/counterparts.c",
+    "guest_body_sha256": "418a8895ee0a868444d3144aaaa5ce0b32c46f0be23f9c63ac33278ae08fc8b3",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x801165b0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_baseext_models_80116B98",
+      "address": "0x80117370",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_baseext_missiles_8014BAB4",
+      "address": "0x8014c4c0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_baseext_armed_8014BAB8",
+      "address": "0x8014c4c4",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "BaseextMissileFormats",
+      "address": "0x8014b844",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "BaseextMissileText",
+      "address": "0x8014c3a0",
+      "size": 1,
+      "access_width": 1
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_baseext_SysPlayXA",
+      "address": "0x8006cf98"
+     },
+     {
+      "name": "sf_baseext_SysSoundQueueXA",
+      "address": "0x8006d34c"
+     },
+     {
+      "name": "sf_baseext_StringContactMeiXingMsg",
+      "address": "0x8008c210"
+     },
+     {
+      "name": "BaseextObjectivesRemainingB",
+      "address": "0x80149684"
+     },
+     {
+      "name": "BaseextCompleteObjectiveBit",
+      "address": "0x801496d8"
+     },
+     {
+      "name": "StringInteractObjectsRemaining",
+      "address": "0x8008c058"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-g",
+    "version": "SCES_019.12_MAIN",
+    "bank": "BASEEXT",
     "name": "BaseextUseSwitch",
     "address": "0x80149a78",
     "size": 308,
@@ -2085,8 +2736,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "d27d416763ff1db713ddfa1f9a5bf08a93298dfe74077146e786c6a0125c1e1a",
     "load_address": "0x80146df8",
-    "us_address": "0x80149100",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80149100"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -2152,8 +2803,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "3570a66190e60aad0e690d5a022f51dd38120b8f0070a72d894ae11e4135f5f9",
     "load_address": "0x80146df8",
-    "us_address": "0x80149234",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80149234"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -2199,8 +2850,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "68d5144f57505654babbe0b3d08e0c78b943d627bb824a15d963e17026216d4c",
     "load_address": "0x80146df8",
-    "us_address": "0x8014927c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014927c"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -2265,8 +2916,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "4467fbcb42fbb52747655475546437ced3536093f7cc1614b5cddcd069e21d5a",
     "load_address": "0x80146df8",
-    "us_address": "0x801493cc",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801493cc"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -2476,8 +3127,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "2b9e6b299c9345aad1786fc216b0d3d4aedb1c400197c5eaa43446e159d2247a",
     "load_address": "0x80146df8",
-    "us_address": "0x80149658",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80149658"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -2528,8 +3179,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "bd17359956ff71b5f780c9b570073b0c7076f7ced2387acd0157bc19cbed5dfe",
     "load_address": "0x80146df8",
-    "us_address": "0x801496a0",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801496a0"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -2572,6 +3223,65 @@
     "build": "pal-g",
     "version": "SCES_019.12_MAIN",
     "bank": "BASEEXT",
+    "name": "BaseextRemoveFlashlightObject",
+    "address": "0x8014a0ac",
+    "size": 92,
+    "file_offset": 12980,
+    "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
+    "target_sha256": "067dc124a6227ea4950c73eefe593b647ba16999ea193cc2bcb5f8311338f0d9",
+    "load_address": "0x80146df8",
+    "located": "regional_inventory",
+    "us_address": "0x80149734"
+   },
+   "bank": "BASEEXT",
+   "header": "include/sf/overlay_baseext.h",
+   "header_sha256": "55f40c359d021fc597f2758cd570ffbac020e797b4afb7351c07ef11e5f0b215",
+   "function": {
+    "name": "BaseextRemoveFlashlightObject",
+    "guest_name": "sf_BaseextRemoveFlashlightObject",
+    "address": "0x8014a0ac",
+    "size": 92,
+    "target_sha256": "067dc124a6227ea4950c73eefe593b647ba16999ea193cc2bcb5f8311338f0d9",
+    "native_source": "src/overlays/baseext.c",
+    "native_body_sha256": "2e2d41b4bfc877a34931187fca4f5bd8598a89c963ce9380f5503204a9cc8210",
+    "guest_source": "src/xport/overlays/baseext/leaves.c",
+    "guest_body_sha256": "a819d34c4e9d1867820941630af130ecdff39cab221db65a8613506c5db9c96f",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x801165b0",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "MovementRemoveGobj",
+      "address": "0x800493d4"
+     },
+     {
+      "name": "sf_MovementRemoveGobj",
+      "address": "0x800493d4"
+     },
+     {
+      "name": "EGSDisplayFlashlightOff",
+      "address": "0x800cdde4"
+     },
+     {
+      "name": "sf_EGSDisplayFlashlightOff",
+      "address": "0x800cdde4"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-g",
+    "version": "SCES_019.12_MAIN",
+    "bank": "BASEEXT",
     "name": "ALERTLIGHTObjDispatch",
     "address": "0x8014a108",
     "size": 724,
@@ -2579,8 +3289,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "8db367298a30f4798bff7b138b1ce6df37d199f134754c4d963d5ad485dbac0a",
     "load_address": "0x80146df8",
-    "us_address": "0x80149790",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80149790"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -2678,7 +3388,7 @@
      "target_sha256": "521f5fbcbf81c76cccb476b2825d00dd2744000679b3f3a96495b3604af101ec",
      "unowned_alignment_pad": {
       "bytes": 4,
-      "reason": "The 41 destinations occupy 164 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump table."
+      "reason": "The compiler rounds a table with an odd number of entries up to eight bytes. The zero word is not part of it."
      }
     }
    }
@@ -2695,8 +3405,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "d0089a34f4fcbacf3be7d149b93d34fbb05bf33a1717444234872dbc0824fc79",
     "load_address": "0x80146df8",
-    "us_address": "0x80149a64",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80149a64"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -2810,7 +3520,7 @@
      "target_sha256": "e28be53bac75ae4f2e111172a5cea2cabfadfcaeaae8da217cbffbc2f7c23f40",
      "unowned_alignment_pad": {
       "bytes": 4,
-      "reason": "The 41 destinations occupy 164 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump table."
+      "reason": "The compiler rounds a table with an odd number of entries up to eight bytes. The zero word is not part of it."
      }
     }
    }
@@ -2827,8 +3537,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "ad80ec65d1a5a7f93ac6dc9277fa3ce6f0af93ff07fd37a2802610c065aa4bf2",
     "load_address": "0x80146df8",
-    "us_address": "0x8014a098",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014a098"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -2900,7 +3610,7 @@
      "target_sha256": "aa21258323135f73b1e9b7521ed57f429466b1e77fe020a81b1a16069b8c2456",
      "unowned_alignment_pad": {
       "bytes": 4,
-      "reason": "The 41 destinations occupy 164 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump table."
+      "reason": "The compiler rounds a table with an odd number of entries up to eight bytes. The zero word is not part of it."
      }
     }
    }
@@ -2917,8 +3627,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "a6185dec2cf302bdd2b8936044c36b1de90549cabcbaaca9ccfe7d5025186234",
     "load_address": "0x80146df8",
-    "us_address": "0x8014a2c4",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014a2c4"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -2986,8 +3696,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "5987b3d6b2eaa87e649619d097a3ff0b93b0a1c7cf1231cda1eb01d968026cba",
     "load_address": "0x80146df8",
-    "us_address": "0x8014a394",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014a394"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -3043,8 +3753,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "b272a7b3ffdac54ea122a0ebf1b56f5f36a8d14253894f19776358c08e2c3e47",
     "load_address": "0x80146df8",
-    "us_address": "0x8014a424",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014a424"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -3140,8 +3850,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "ff4d8052c21cfe5cd4e17ead0084b1325c6a86ee6cdd837ba13d3044f7daf65a",
     "load_address": "0x80146df8",
-    "us_address": "0x8014a59c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014a59c"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -3187,8 +3897,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "41243b5ee858228c49378cd123401283b3d81ee692c557fae332c12a3bacbb21",
     "load_address": "0x80146df8",
-    "us_address": "0x8014a5d0",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014a5d0"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",
@@ -3308,8 +4018,8 @@
     "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
     "target_sha256": "930a368a417c01f2774769facfb70c63592589cfd7770818ac00114ec5a4136f",
     "load_address": "0x80146df8",
-    "us_address": "0x8014ab64",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014ab64"
    },
    "bank": "BASEEXT",
    "header": "include/sf/overlay_baseext.h",

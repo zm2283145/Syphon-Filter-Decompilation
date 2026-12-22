@@ -15,7 +15,11 @@ void sf_iChurchInit(void)
     extern sint32 sf_levspec_word_801476B4;
     extern sint32 sf_levspec_word_801476B8;
     extern sint32 sf_levspec_word_801476BC;
+#if SF_PAL_VIDEO
+    extern char *SfJpObjectiveCountMsg;
+#else
     extern char sf_levspec_text_80130130[];
+#endif
 #define SF_LS_OBJ ((struct SfLsObjectiveState *)gObjectives)
     extern sint16 sf_levspec_level_80130C88;
     extern sint32 gLevelGameObjCount;
@@ -45,7 +49,11 @@ void sf_iChurchInit(void)
     sf_levspec_word_801476BC = 0;
     sf_levspec_objectives_80147608.texts_04[0] = (char *)sf_levspec_text_80147630;
     sf_levspec_objectives_80147608.texts_04[1] = (char *)sf_levspec_text_80147670;
+#if SF_PAL_VIDEO
+    sf_levspec_objectives_80147608.texts_04[2] = SfJpObjectiveCountMsg;
+#else
     sf_levspec_objectives_80147608.texts_04[2] = sf_levspec_text_80130130;
+#endif
     SaveObjectivesNTimersReinit(&sf_levspec_objectives_80147608, 0);
     if (SF_LS_OBJ->loaded_18 == 0) {
         LevelObjectiveAdd(0, -1);

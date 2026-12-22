@@ -15,10 +15,10 @@
    "target_sha256": "754bddf24b802dcfcfd3aea36ea25279f771fafa639367c90b659d9bfb0f51b0"
   },
   "same_bank_calls_checked": 11,
-  "functions": 18,
-  "bytes": 4352,
-  "us_functions": 20,
-  "us_bytes": 4456
+  "functions": 20,
+  "bytes": 4456,
+  "bank_functions": 20,
+  "bank_bytes": 4456
  },
  "skipped": [],
  "entries": [
@@ -34,8 +34,8 @@
     "file_sha256": "48dfe984888a80abaa4f768d42238c46f31834f21e03f00593719df54c0ba1a8",
     "target_sha256": "d6a73eaac61a641083ca83be032fd9f4e9fa9680b3b8a9d0be5208620c6d945e",
     "load_address": "0x80146df8",
-    "us_address": "0x80146978",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146978"
    },
    "bank": "CATACOMB",
    "header": "include/sf/overlay_catacomb.h",
@@ -127,8 +127,8 @@
     "file_sha256": "48dfe984888a80abaa4f768d42238c46f31834f21e03f00593719df54c0ba1a8",
     "target_sha256": "5187aa645279779eba4f9d1a237acf9ce47d8d4fc1e66522d4c4103cd50767f3",
     "load_address": "0x80146df8",
-    "us_address": "0x80146acc",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146acc"
    },
    "bank": "CATACOMB",
    "header": "include/sf/overlay_catacomb.h",
@@ -192,8 +192,8 @@
     "file_sha256": "48dfe984888a80abaa4f768d42238c46f31834f21e03f00593719df54c0ba1a8",
     "target_sha256": "115017dc95eb86d5cec7d200273c4d5edf76d06e3119639b36e275d8d1751331",
     "load_address": "0x80146df8",
-    "us_address": "0x80146b34",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146b34"
    },
    "bank": "CATACOMB",
    "header": "include/sf/overlay_catacomb.h",
@@ -279,8 +279,8 @@
     "file_sha256": "48dfe984888a80abaa4f768d42238c46f31834f21e03f00593719df54c0ba1a8",
     "target_sha256": "4a4fb286631348dcdfe4b3fe61bca511ea8c97ed8960185023add7a7a0e2132b",
     "load_address": "0x80146df8",
-    "us_address": "0x80146c30",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146c30"
    },
    "bank": "CATACOMB",
    "header": "include/sf/overlay_catacomb.h",
@@ -326,8 +326,8 @@
     "file_sha256": "48dfe984888a80abaa4f768d42238c46f31834f21e03f00593719df54c0ba1a8",
     "target_sha256": "a7c80351c39cbd4819ceca87f34edb59599a2a0e5553ad757217a38af7008075",
     "load_address": "0x80146df8",
-    "us_address": "0x80146ca4",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146ca4"
    },
    "bank": "CATACOMB",
    "header": "include/sf/overlay_catacomb.h",
@@ -401,8 +401,8 @@
     "file_sha256": "48dfe984888a80abaa4f768d42238c46f31834f21e03f00593719df54c0ba1a8",
     "target_sha256": "9d8387d84d03e3af5e6612763e170bf471fdb706c5b4bba1de766eb5b11ed452",
     "load_address": "0x80146df8",
-    "us_address": "0x80146d7c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146d7c"
    },
    "bank": "CATACOMB",
    "header": "include/sf/overlay_catacomb.h",
@@ -448,10 +448,6 @@
     ],
     "external_functions": [
      {
-      "name": "CatacombDistanceCheck",
-      "address": "0x80147558"
-     },
-     {
       "name": "EGSGeometry_GetFuzzyXZDistancePoint2Point",
       "address": "0x800e0a5c"
      },
@@ -462,6 +458,104 @@
      {
       "name": "SysExeTickQueueTimer",
       "address": "0x800170e0"
+     },
+     {
+      "name": "CatacombDistanceCheck",
+      "address": "0x80147558"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-g",
+    "version": "SCES_019.12_MAIN",
+    "bank": "CATACOMB",
+    "name": "CatacombDestroyOnId",
+    "address": "0x8014764c",
+    "size": 52,
+    "file_offset": 2132,
+    "file_sha256": "48dfe984888a80abaa4f768d42238c46f31834f21e03f00593719df54c0ba1a8",
+    "target_sha256": "3f6d2dbc0302b6d4a75d020c121e016a2756204852dcf34ebe54cb357f56d0d1",
+    "load_address": "0x80146df8",
+    "located": "regional_inventory",
+    "us_address": "0x80146e70"
+   },
+   "bank": "CATACOMB",
+   "header": "include/sf/overlay_catacomb.h",
+   "header_sha256": "b7755dc7de39e2888b7b9632447bb869d3ae9b10727fc7075d89961d15a9d522",
+   "function": {
+    "name": "CatacombDestroyOnId",
+    "guest_name": "sf_CatacombDestroyOnId",
+    "address": "0x8014764c",
+    "size": 52,
+    "target_sha256": "3f6d2dbc0302b6d4a75d020c121e016a2756204852dcf34ebe54cb357f56d0d1",
+    "native_source": "src/overlays/catacomb.c",
+    "native_body_sha256": "13a93b9ced2ec113e857f41f4593845e5ad7dd7d1ab1fdf64836d7f1efd0c270",
+    "guest_source": "src/xport/overlays/catacomb/leaves.c",
+    "guest_body_sha256": "ba689efce1d7b826942004af69d21987a3d4c53125fca7c48ec7fd8de48d6675",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_catacomb_half_80116AAE",
+      "address": "0x8011728a",
+      "size": 2,
+      "access_width": 2
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "DamageDestroyImmediately",
+      "address": "0x8006ac28"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-g",
+    "version": "SCES_019.12_MAIN",
+    "bank": "CATACOMB",
+    "name": "CatacombDestroyOnId2",
+    "address": "0x80147680",
+    "size": 52,
+    "file_offset": 2184,
+    "file_sha256": "48dfe984888a80abaa4f768d42238c46f31834f21e03f00593719df54c0ba1a8",
+    "target_sha256": "ab453d4a006cde037b01336bd552d0e3a734acc78ebc46962db30f2adaf337ab",
+    "load_address": "0x80146df8",
+    "located": "regional_inventory",
+    "us_address": "0x80146ea4"
+   },
+   "bank": "CATACOMB",
+   "header": "include/sf/overlay_catacomb.h",
+   "header_sha256": "b7755dc7de39e2888b7b9632447bb869d3ae9b10727fc7075d89961d15a9d522",
+   "function": {
+    "name": "CatacombDestroyOnId2",
+    "guest_name": "sf_CatacombDestroyOnId2",
+    "address": "0x80147680",
+    "size": 52,
+    "target_sha256": "ab453d4a006cde037b01336bd552d0e3a734acc78ebc46962db30f2adaf337ab",
+    "native_source": "src/overlays/catacomb.c",
+    "native_body_sha256": "a6e5e0651d1eac5603f5fb185ed23b1c6603a801b947941b4e5deaed28fbbd62",
+    "guest_source": "src/xport/overlays/catacomb/leaves.c",
+    "guest_body_sha256": "ebbd1cd2642ba5f62f32e2ba840ba6adbcd6a1c84cca1c024689dff8fdd41671",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_catacomb_half_80116B00",
+      "address": "0x801172d8",
+      "size": 2,
+      "access_width": 2
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "DamageDestroyImmediately",
+      "address": "0x8006ac28"
      }
     ]
    }
@@ -478,8 +572,8 @@
     "file_sha256": "48dfe984888a80abaa4f768d42238c46f31834f21e03f00593719df54c0ba1a8",
     "target_sha256": "6fb0cfcd7a8bd14233ac29bb7d12aeb8e87e2fdfac7d5a231e4f77d516883059",
     "load_address": "0x80146df8",
-    "us_address": "0x80146ed8",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146ed8"
    },
    "bank": "CATACOMB",
    "header": "include/sf/overlay_catacomb.h",
@@ -561,8 +655,8 @@
     "file_sha256": "48dfe984888a80abaa4f768d42238c46f31834f21e03f00593719df54c0ba1a8",
     "target_sha256": "e465d9158a137050b89a5638ef8b897d431b39af4e37de7118beeb577732f59c",
     "load_address": "0x80146df8",
-    "us_address": "0x80146fcc",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146fcc"
    },
    "bank": "CATACOMB",
    "header": "include/sf/overlay_catacomb.h",
@@ -601,8 +695,8 @@
     "file_sha256": "48dfe984888a80abaa4f768d42238c46f31834f21e03f00593719df54c0ba1a8",
     "target_sha256": "180027c846f4308c3e912eabbd72c2370b4df1649aca1051e4f2e31248efe5fb",
     "load_address": "0x80146df8",
-    "us_address": "0x80146ff8",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146ff8"
    },
    "bank": "CATACOMB",
    "header": "include/sf/overlay_catacomb.h",
@@ -641,8 +735,8 @@
     "file_sha256": "48dfe984888a80abaa4f768d42238c46f31834f21e03f00593719df54c0ba1a8",
     "target_sha256": "e8a0f0f438e44875f2d4324d9427d6132507af7f15f8981c99a5d74ca9f09c27",
     "load_address": "0x80146df8",
-    "us_address": "0x8014701c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014701c"
    },
    "bank": "CATACOMB",
    "header": "include/sf/overlay_catacomb.h",
@@ -710,8 +804,8 @@
     "file_sha256": "48dfe984888a80abaa4f768d42238c46f31834f21e03f00593719df54c0ba1a8",
     "target_sha256": "e46b6a051e73248d5977c81f5143fd8a28b508089d6d5f9e7b8360134d331df9",
     "load_address": "0x80146df8",
-    "us_address": "0x801470bc",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801470bc"
    },
    "bank": "CATACOMB",
    "header": "include/sf/overlay_catacomb.h",
@@ -761,8 +855,8 @@
     "file_sha256": "48dfe984888a80abaa4f768d42238c46f31834f21e03f00593719df54c0ba1a8",
     "target_sha256": "de388550a3986c9b6d78570f12fc66d515e3f161129ac8f9d0436893b108ffe1",
     "load_address": "0x80146df8",
-    "us_address": "0x80147100",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147100"
    },
    "bank": "CATACOMB",
    "header": "include/sf/overlay_catacomb.h",
@@ -808,8 +902,8 @@
     "file_sha256": "48dfe984888a80abaa4f768d42238c46f31834f21e03f00593719df54c0ba1a8",
     "target_sha256": "071a76619afac8f97383dc3ec6e0cdb1e045caf7e2b9f600979bd7f7442c666c",
     "load_address": "0x80146df8",
-    "us_address": "0x80147130",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147130"
    },
    "bank": "CATACOMB",
    "header": "include/sf/overlay_catacomb.h",
@@ -871,8 +965,8 @@
     "file_sha256": "48dfe984888a80abaa4f768d42238c46f31834f21e03f00593719df54c0ba1a8",
     "target_sha256": "d19c63330c9b6bcebea04aa20798f0a7ab13f8370de492e119af2076bfbead6e",
     "load_address": "0x80146df8",
-    "us_address": "0x801471ac",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801471ac"
    },
    "bank": "CATACOMB",
    "header": "include/sf/overlay_catacomb.h",
@@ -972,8 +1066,8 @@
     "file_sha256": "48dfe984888a80abaa4f768d42238c46f31834f21e03f00593719df54c0ba1a8",
     "target_sha256": "d70ec5d01a40b26f15eb446a4436298c0ec6b0ef9100b7a016548c3f7f61daab",
     "load_address": "0x80146df8",
-    "us_address": "0x80147288",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147288"
    },
    "bank": "CATACOMB",
    "header": "include/sf/overlay_catacomb.h",
@@ -1079,8 +1173,8 @@
     "file_sha256": "48dfe984888a80abaa4f768d42238c46f31834f21e03f00593719df54c0ba1a8",
     "target_sha256": "6ebb84924046be2c0094d0f1e3da71aa5ea520401d1405412399a3424c3f6ae4",
     "load_address": "0x80146df8",
-    "us_address": "0x80147398",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147398"
    },
    "bank": "CATACOMB",
    "header": "include/sf/overlay_catacomb.h",
@@ -1190,8 +1284,8 @@
     "file_sha256": "48dfe984888a80abaa4f768d42238c46f31834f21e03f00593719df54c0ba1a8",
     "target_sha256": "c99089987f77e49eb2f281be9bb516a4464b083a6181fadc5e553d3be954524f",
     "load_address": "0x80146df8",
-    "us_address": "0x80147574",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147574"
    },
    "bank": "CATACOMB",
    "header": "include/sf/overlay_catacomb.h",
@@ -1241,8 +1335,8 @@
     "file_sha256": "48dfe984888a80abaa4f768d42238c46f31834f21e03f00593719df54c0ba1a8",
     "target_sha256": "09d03d8966a83325e29c5312bc588c35c360b3c8573aacc071407ce2516142ff",
     "load_address": "0x80146df8",
-    "us_address": "0x801475c4",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801475c4"
    },
    "bank": "CATACOMB",
    "header": "include/sf/overlay_catacomb.h",
@@ -1499,8 +1593,8 @@
      }
     ],
     "forced_match": [
-     "offset_arithmetic",
      "block_barrier",
+     "offset_arithmetic",
      "shaping_local"
     ]
    }

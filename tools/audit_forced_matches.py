@@ -179,6 +179,69 @@ def asm_instructions(body):
     return out
 
 
+PAL_SWITCHES = {'SF_VERSION_PAL_' + c for c in 'EFGIS'}
+RELEASE_TEST = re.compile(r'(?:defined\(SF_VERSION_\w+\)|SF_PAL_VIDEO|[()!&|\s])+\Z')
+
+
+def select_build(text, switch=None, matching=False):
+    """The source text that one build compiles: switch is its SF_VERSION_ name, None for the US build.
+
+    Only conditions made of release tests are resolved. Every other conditional stays as written.
+    With matching set, `#ifdef SF_PS1_MATCHING` is resolved too, so code for other compilers is left out."""
+    def holds(condition):
+        value = re.sub(r'defined\((SF_VERSION_\w+)\)', lambda m: str(m.group(1) == switch), condition)
+        value = value.replace('SF_PAL_VIDEO', str(switch in PAL_SWITCHES))
+        value = value.replace('&&', ' and ').replace('||', ' or ').replace('!', ' not ')
+        return eval(value, {'__builtins__': {}})  # only True, False, and, or, not and parentheses are left
+    out, stack = [], []  # stack: [resolved here, this branch is on, an earlier branch was on, outer text is on]
+    for line in text.split('\n'):
+        m = re.match(r'[ \t]*#[ \t]*(if|ifdef|ifndef|elif|else|endif)\b[ \t]*(.*)', line)
+        live = all(s[1] for s in stack)
+        word, rest = (m.group(1), re.sub(r'/\*.*?\*/', '', m.group(2)).strip()) if m else (None, '')
+        if word == 'if' and RELEASE_TEST.match(rest):
+            on = holds(rest)
+            stack.append([True, on, on])
+        elif matching and word in ('ifdef', 'ifndef') and rest == 'SF_PS1_MATCHING':
+            stack.append([True, word == 'ifdef', word == 'ifdef'])
+        elif word in ('if', 'ifdef', 'ifndef'):
+            if live:
+                out.append(line)
+            stack.append([False, True, True])
+        elif word in ('elif', 'else') and stack and stack[-1][0]:
+            top = stack[-1]
+            if word == 'elif' and not RELEASE_TEST.match(rest):
+                raise ValueError('A release conditional mixes in another test: ' + line.strip())
+            top[1] = not top[2] and (word == 'else' or holds(rest))
+            top[2] = top[2] or top[1]
+        elif word == 'endif' and stack:
+            top = stack.pop()
+            if not top[0] and all(s[1] for s in stack):
+                out.append(line)
+        elif live:
+            out.append(line)
+    return '\n'.join(out)
+
+
+def check_regional_labels(root, main_bodies, overlay_bodies):
+    """Constructs that a release's own source text uses must be declared on its ledger or overlay bank row.
+
+    The approved nops have their own two-way check, check_regional_nops."""
+    errors = []
+    for version in json.loads((root / 'regional/versions.json').read_text(encoding='utf-8'))['versions']:
+        switch, key = version.get('preprocessor_define'), version['version']
+        ledger = json.loads((root / 'regional/functions' / (key + '.json')).read_text(encoding='utf-8'))
+        rows = [(row, main_bodies.get(row['name'], [])) for row in ledger['functions'] if not row.get('asm_source')]
+        for path in sorted((root / 'regional/overlays/banks' / key).glob('*.json')):
+            rows += [(entry['function'], overlay_bodies(entry['function']['name']))
+                     for entry in json.loads(path.read_text(encoding='utf-8'))['entries']]
+        for row, variants in rows:
+            found = {c for body, _ in variants for c in detect(select_build(regional_nops(body)[0], switch, matching=True))}
+            missing = found - set(row.get('forced_match') or [])
+            if missing and row['name'] not in GRANDFATHERED:
+                errors.append(f"{key} {row['name']}: uses {sorted(missing)} without a forced_match label")
+    return errors
+
+
 # inline_nop (owner decision 2026-12-22): one bare `__asm__ volatile("nop");` that a single regional build needs. It
 # must stand inside `#if defined(SF_VERSION_X)` ... `#endif`, so no other build compiles it, and that build's ledger
 # row carries forced_match inline_nop with one inline_nop_sites address per nop.
@@ -501,15 +564,22 @@ def audit(root=ROOT):
                     extra = '\n'.join(body for body, _ in cache[src].get(helper.get('name'), []))
                     variants = [(body + '\n' + extra + '\n', lead) for body, lead in variants]
                 groups.append(('OVERLAY', row, variants))
+
+    def overlay_bodies(name):
+        src = unit_of.get(name)
+        if src not in cache:
+            cache[src] = bodies_in([unit_texts[src]] if src else [])
+        return cache[src].get(name, [])
     if (root / 'regional/versions.json').is_file():
         nop_errors, nop_rows = check_regional_nops(root, main_bodies)
         errors.extend(nop_errors)
+        errors.extend(check_regional_labels(root, main_bodies, overlay_bodies))
         if nop_rows:
             totals['REGIONAL C forced inline_nop'] = [len(nop_rows), sum(size for _, _, size in nop_rows)]
     for scope, row, variants in groups:
         name, flag = row['name'], row.get('forced_match')
-        if scope == 'MAIN':  # the US build never compiles these nops; check_regional_nops audits them
-            variants = [(regional_nops(body)[0], lead) for body, lead in variants]
+        # The regional branches are audited with their own labels (check_regional_labels, check_regional_nops).
+        variants = [(select_build(body), lead) for body, lead in variants]
         found = sorted({c for body, _ in variants for c in detect(body)})
         errors.extend(check_original_inline_asm(row, variants, scope))
         if flag is not None:

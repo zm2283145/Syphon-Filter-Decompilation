@@ -266,6 +266,10 @@ def digest_inputs(version_id):
             raise ValueError('Regional overlay registry must stay inside regional/')
     paths += sorted((REGIONAL / 'overlays/banks' / version_id).glob('*.json'))  # transferred overlay C
     paths += sorted((REGIONAL / 'overlays/inventory').glob(version_id + '.json'))  # every overlay routine
+    paths += sorted((REGIONAL / 'overlays/movie_sdk').glob(version_id + '.json'))  # PsyQ modules in MOVIE
+    for folder in ('matched', 'matched/overlays', 'objects'):  # matched data
+        paths += sorted((REGIONAL / 'data' / folder).glob(version_id + '.json'))
+    paths += sorted((REGIONAL / 'data').glob('*.py'))
     return paths + sorted((REGIONAL / 'tools').glob('*.py')) + sorted(
         p for p in (REGIONAL / 'overlays').iterdir() if p.suffix in {'.py', '.json'} and p.is_file())
 

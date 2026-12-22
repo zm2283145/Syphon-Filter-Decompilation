@@ -1,0 +1,197 @@
+#ifndef SF_REGIONAL_OVERLAY_VALUES_H
+#define SF_REGIONAL_OVERLAY_VALUES_H
+
+/* Values that differ between releases in the overlay sources: assertion lines
+ * and text buffer sizes that follow each translation. US 1.0 is the default. */
+
+/* INIT: leveldata.c assertion lines. */
+#if defined(SF_VERSION_PAL_E)
+#define SF_INIT_LINE_RUNTIMES 753
+#define SF_INIT_LINE_HOG_TEXTURES 836
+#define SF_INIT_LINE_ENTER_A 1143
+#define SF_INIT_LINE_ENTER_B 1251
+#define SF_INIT_LINE_ENTER_C 1296
+#define SF_INIT_LINE_STREAMING 1857
+#define SF_INIT_LINE_TERRAIN_A 2046
+#define SF_INIT_LINE_TERRAIN_B 2050
+#define SF_INIT_LINE_WEAPON_A 2338
+#define SF_INIT_LINE_WEAPON_B 2341
+#define SF_INIT_LINE_PATH_A 2430
+#define SF_INIT_LINE_PATH_B 2462
+#define SF_INIT_LINE_PLAYER 2765
+#elif SF_PAL_VIDEO
+#define SF_INIT_LINE_RUNTIMES 758
+#define SF_INIT_LINE_HOG_TEXTURES 841
+#define SF_INIT_LINE_ENTER_A 1183
+#define SF_INIT_LINE_ENTER_B 1303
+#define SF_INIT_LINE_ENTER_C 1348
+#define SF_INIT_LINE_STREAMING 1936
+#define SF_INIT_LINE_TERRAIN_A 2125
+#define SF_INIT_LINE_TERRAIN_B 2129
+#define SF_INIT_LINE_WEAPON_A 2417
+#define SF_INIT_LINE_WEAPON_B 2420
+#define SF_INIT_LINE_PATH_A 2509
+#define SF_INIT_LINE_PATH_B 2541
+#define SF_INIT_LINE_PLAYER 2844
+#else
+#define SF_INIT_LINE_RUNTIMES 753
+#define SF_INIT_LINE_HOG_TEXTURES 840
+#define SF_INIT_LINE_ENTER_A 1133
+#define SF_INIT_LINE_ENTER_B 1224
+#define SF_INIT_LINE_ENTER_C 1269
+#define SF_INIT_LINE_STREAMING 1830
+#define SF_INIT_LINE_TERRAIN_A 2019
+#define SF_INIT_LINE_TERRAIN_B 2023
+#define SF_INIT_LINE_WEAPON_A 2311
+#define SF_INIT_LINE_WEAPON_B 2314
+#define SF_INIT_LINE_PATH_A 2403
+#define SF_INIT_LINE_PATH_B 2435
+#define SF_INIT_LINE_PLAYER 2738
+#endif
+
+/* MENU: assertion lines, text sprites (44 bytes each) and the pad screen. The
+ * PAL pad screen has eight actions, so its last entry moves up by one. */
+#if SF_PAL_VIDEO
+#define SF_MENU_LINE_HEADING 1744
+#define SF_MENU_LINE_PAIRED_CURSOR 2644
+#define SF_MENU_LINE_WEAPON_TEXT 4271
+#define SF_MENU_LINE_MAP_A 4498
+#define SF_MENU_LINE_MAP_B 4499
+#define SF_MENU_LINE_BUILD_ITEMS 5384
+#define SF_MENU_ITEM_SPRITES 380
+#define SF_MENU_HEADING_SPRITES 35
+#define SF_MENU_ITEM_WINDOW_HEIGHT 185
+#define SF_MENU_PAD_ACTIONS 8
+#else
+#define SF_MENU_LINE_HEADING 1159
+#define SF_MENU_LINE_PAIRED_CURSOR 2059
+#define SF_MENU_LINE_WEAPON_TEXT 3683
+#define SF_MENU_LINE_MAP_A 3910
+#define SF_MENU_LINE_MAP_B 3911
+#define SF_MENU_LINE_BUILD_ITEMS 4789
+#define SF_MENU_ITEM_SPRITES 350
+#define SF_MENU_HEADING_SPRITES 25
+#define SF_MENU_ITEM_WINDOW_HEIGHT 155
+#define SF_MENU_PAD_ACTIONS 9
+#endif
+/* Sprites, map cells, the 60 KB streaming buffer and the drawing records. */
+#define SF_MENU_PACKET_BYTES ((SF_MENU_ITEM_SPRITES + 45 + SF_MENU_HEADING_SPRITES) * 44 + 0x2C0 + 0xF000 + 0x1FC8)
+#define SF_MENU_PAD_LAST (SF_MENU_PAD_ACTIONS + 4)
+
+/* First text sprite of the map title and of the weapon list. */
+#if defined(SF_VERSION_PAL_I)
+#define SF_MENU_MAP_TITLE_SPRITE 345
+#define SF_MENU_WEAPON_SPRITE 364
+#elif defined(SF_VERSION_PAL_E)
+#define SF_MENU_MAP_TITLE_SPRITE 351
+#define SF_MENU_WEAPON_SPRITE 369
+#elif defined(SF_VERSION_PAL_F)
+#define SF_MENU_MAP_TITLE_SPRITE 337
+#define SF_MENU_WEAPON_SPRITE 364
+#elif defined(SF_VERSION_PAL_G)
+#define SF_MENU_MAP_TITLE_SPRITE 344
+#define SF_MENU_WEAPON_SPRITE 365
+#elif defined(SF_VERSION_PAL_S)
+#define SF_MENU_MAP_TITLE_SPRITE 343
+#define SF_MENU_WEAPON_SPRITE 363
+#else
+#define SF_MENU_MAP_TITLE_SPRITE 321
+#define SF_MENU_WEAPON_SPRITE 335
+#endif
+
+/* Top of the volume boxes. */
+#if SF_PAL_VIDEO && !defined(SF_VERSION_PAL_E)
+#define SF_MENU_VOLUME_BOX_Y -23
+#else
+#define SF_MENU_VOLUME_BOX_Y -31
+#endif
+
+/* TITLE: assertion lines. */
+#if defined(SF_VERSION_PAL_E)
+#define SF_TITLE_LINE_MODE_DEPTH 1284
+#define SF_TITLE_LINE_MODE_RANGE 1285
+#define SF_TITLE_LINE_CARD_QUEUE 1432
+#define SF_TITLE_LINE_MESSAGE_TYPE 1493
+#define SF_TITLE_LINE_SAVE_WRITE 1628
+#define SF_TITLE_LINE_SAVE_SLOT 2305
+#define SF_TITLE_LINE_MENU_TEXT 2782
+#elif SF_PAL_VIDEO
+#define SF_TITLE_LINE_MODE_DEPTH 1285
+#define SF_TITLE_LINE_MODE_RANGE 1286
+#define SF_TITLE_LINE_CARD_QUEUE 1433
+#define SF_TITLE_LINE_MESSAGE_TYPE 1494
+#define SF_TITLE_LINE_SAVE_WRITE 1629
+#define SF_TITLE_LINE_SAVE_SLOT 2306
+#define SF_TITLE_LINE_MENU_TEXT 2783
+#else
+#define SF_TITLE_LINE_MODE_DEPTH 956
+#define SF_TITLE_LINE_MODE_RANGE 957
+#define SF_TITLE_LINE_CARD_QUEUE 1104
+#define SF_TITLE_LINE_MESSAGE_TYPE 1165
+#define SF_TITLE_LINE_SAVE_WRITE 1295
+#define SF_TITLE_LINE_SAVE_SLOT 1937
+#define SF_TITLE_LINE_MENU_TEXT 2410
+#define SF_TITLE_LINE_CARD_OP 1510
+#endif
+
+/* The PAL main menu has three pictures (no options page), and its texts need
+ * more fixed sprites in some languages. */
+#if SF_PAL_VIDEO
+#define SF_TITLE_MENU_PICTURES 3
+#define SF_TITLE_BUFFER_BYTES 0x10000
+#else
+#define SF_TITLE_MENU_PICTURES 4
+#define SF_TITLE_BUFFER_BYTES 0xF000
+#endif
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_G)
+#define SF_TITLE_FIXED_SPRITES 13
+#elif defined(SF_VERSION_PAL_F)
+#define SF_TITLE_FIXED_SPRITES 16
+#elif defined(SF_VERSION_PAL_S)
+#define SF_TITLE_FIXED_SPRITES 15
+#else
+#define SF_TITLE_FIXED_SPRITES 10
+#endif
+
+/* Attract movies, and the first one that ends early on its own timer. */
+#if SF_PAL_VIDEO
+#define SF_TITLE_ATTRACT_MOVIES 4
+#define SF_TITLE_FIRST_SKIPPABLE 3
+#else
+#define SF_TITLE_ATTRACT_MOVIES 3
+#define SF_TITLE_FIRST_SKIPPABLE 1
+#endif
+
+/* Main menu picture positions: first, second and last picture. */
+#if defined(SF_VERSION_PAL_F)
+#define SF_TITLE_PICTURE_0_Y 156
+#define SF_TITLE_PICTURE_1_X 150
+#define SF_TITLE_PICTURE_1_Y 157
+#define SF_TITLE_PICTURE_LAST_X 150
+#define SF_TITLE_PICTURE_LAST_Y 166
+#elif defined(SF_VERSION_PAL_G)
+#define SF_TITLE_PICTURE_0_Y 157
+#define SF_TITLE_PICTURE_1_X 145
+#define SF_TITLE_PICTURE_1_Y 158
+#define SF_TITLE_PICTURE_LAST_X 143
+#define SF_TITLE_PICTURE_LAST_Y 166
+#elif defined(SF_VERSION_PAL_S)
+#define SF_TITLE_PICTURE_0_Y 157
+#define SF_TITLE_PICTURE_1_X 152
+#define SF_TITLE_PICTURE_1_Y 157
+#define SF_TITLE_PICTURE_LAST_X 152
+#define SF_TITLE_PICTURE_LAST_Y 166
+#elif SF_PAL_VIDEO
+#define SF_TITLE_PICTURE_0_Y 157
+#define SF_TITLE_PICTURE_1_X 141
+#define SF_TITLE_PICTURE_1_Y 157
+#define SF_TITLE_PICTURE_LAST_X 143
+#define SF_TITLE_PICTURE_LAST_Y 166
+#else
+#define SF_TITLE_PICTURE_0_Y 157
+#define SF_TITLE_PICTURE_1_X 131
+#define SF_TITLE_PICTURE_1_Y 157
+#define SF_TITLE_PICTURE_LAST_X 133
+#define SF_TITLE_PICTURE_LAST_Y 166
+#endif
+#endif

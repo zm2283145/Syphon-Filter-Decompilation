@@ -30,18 +30,18 @@ void sf_MenuReturnToLevelStart(sint32 yes)
     sf_SaveReturnToSOL();
     sf_sub_80145418();
     sf_InterfaceSetMode(0);
-    sf_SysChangeLevel(*SF_DRAFT_PTR(sint16, SF_MENU_SYS_INFO_ADDRESS));
+    sf_SysChangeLevel(*SF_GUEST_VIEW(sint16, SF_MENU_SYS_INFO_ADDRESS, gSysInfo));
 }
 
 void sf_MenuSelectNext(void)
 {
-    sf_sub_8014057C(*SF_DRAFT_PTR(sint32, SF_MENU_SELECTION_ADDRESS) + 1);
+    sf_sub_8014057C(*SF_GUEST_VIEW(sint32, SF_MENU_SELECTION_ADDRESS, MenuSelection) + 1);
 }
 
 void sf_MenuCopyPosition(void)
 {
-    *SF_DRAFT_PTR(sint16, SF_MENU_POSITION_X_ADDRESS) = *SF_DRAFT_PTR(uint16, SF_MENU_SOURCE_X_ADDRESS);
-    *SF_DRAFT_PTR(sint16, SF_MENU_POSITION_Y_ADDRESS) = *SF_DRAFT_PTR(uint16, SF_MENU_SOURCE_Y_ADDRESS);
+    *SF_GUEST_VIEW(sint16, SF_MENU_POSITION_X_ADDRESS, MenuPositionX) = *SF_GUEST_VIEW(uint16, SF_MENU_SOURCE_X_ADDRESS, MenuSourceX);
+    *SF_GUEST_VIEW(sint16, SF_MENU_POSITION_Y_ADDRESS, MenuPositionY) = *SF_GUEST_VIEW(uint16, SF_MENU_SOURCE_Y_ADDRESS, MenuSourceY);
     sf_sub_8013F020();
 }
 
@@ -69,5 +69,5 @@ sint32 sf_MenuJoyMapChanged(void)
 
 void sf_MenuSelectCurrentLevel(void)
 {
-    *SF_DRAFT_PTR(sint32, SF_MENU_SELECTION_ADDRESS) = *SF_DRAFT_PTR(sint16, SF_MENU_SYS_INFO_ADDRESS);
+    *SF_GUEST_VIEW(sint32, SF_MENU_SELECTION_ADDRESS, MenuSelection) = *SF_GUEST_VIEW(sint16, SF_MENU_SYS_INFO_ADDRESS, gSysInfo);
 }

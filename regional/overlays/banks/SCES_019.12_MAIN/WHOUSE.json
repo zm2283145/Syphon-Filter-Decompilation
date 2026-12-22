@@ -14,11 +14,11 @@
    "size": 416,
    "target_sha256": "754bddf24b802dcfcfd3aea36ea25279f771fafa639367c90b659d9bfb0f51b0"
   },
-  "same_bank_calls_checked": 1,
-  "functions": 18,
-  "bytes": 5012,
-  "us_functions": 20,
-  "us_bytes": 5612
+  "same_bank_calls_checked": 4,
+  "functions": 20,
+  "bytes": 5628,
+  "bank_functions": 20,
+  "bank_bytes": 5628
  },
  "skipped": [],
  "entries": [
@@ -34,8 +34,8 @@
     "file_sha256": "e1431ac271d53bed12978e41b61d502a7f0230279bce19d13346e39b78e9eac1",
     "target_sha256": "7ead5e0035007623c0cb0b3dde2ea606dc53ada79b23ba0649c03a2daec22443",
     "load_address": "0x80146df8",
-    "us_address": "0x80146eb0",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146eb0"
    },
    "bank": "WHOUSE",
    "header": "include/sf/overlay_whouse.h",
@@ -121,8 +121,8 @@
     "file_sha256": "e1431ac271d53bed12978e41b61d502a7f0230279bce19d13346e39b78e9eac1",
     "target_sha256": "23d1f6c864489a3e100d572b9d4b493c0dea006017969bd8ad2cdf36abac5b9e",
     "load_address": "0x80146df8",
-    "us_address": "0x80146f54",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146f54"
    },
    "bank": "WHOUSE",
    "header": "include/sf/overlay_whouse.h",
@@ -165,8 +165,8 @@
     "file_sha256": "e1431ac271d53bed12978e41b61d502a7f0230279bce19d13346e39b78e9eac1",
     "target_sha256": "f44bb71b09235885d6b3c22c52a7dcc7e295c985e969626e4a2adef436809e05",
     "load_address": "0x80146df8",
-    "us_address": "0x80146f8c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146f8c"
    },
    "bank": "WHOUSE",
    "header": "include/sf/overlay_whouse.h",
@@ -205,8 +205,8 @@
     "file_sha256": "e1431ac271d53bed12978e41b61d502a7f0230279bce19d13346e39b78e9eac1",
     "target_sha256": "d5ba240e2c4c7ac697f1d4950e3654cefa9d653d88cc6e24477bf47b8d80af0d",
     "load_address": "0x80146df8",
-    "us_address": "0x80146fbc",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146fbc"
    },
    "bank": "WHOUSE",
    "header": "include/sf/overlay_whouse.h",
@@ -307,6 +307,71 @@
     "build": "pal-g",
     "version": "SCES_019.12_MAIN",
     "bank": "WHOUSE",
+    "name": "WhouseShowObjectiveCount",
+    "address": "0x801479a0",
+    "size": 84,
+    "file_offset": 2984,
+    "file_sha256": "e1431ac271d53bed12978e41b61d502a7f0230279bce19d13346e39b78e9eac1",
+    "target_sha256": "fe169438f79b370a28cdce4f3cb06bc00d3016875370c5e54ec3cb14d1ad43d6",
+    "load_address": "0x80146df8",
+    "located": "regional_inventory",
+    "us_address": "0x80147128"
+   },
+   "bank": "WHOUSE",
+   "header": "include/sf/overlay_whouse.h",
+   "header_sha256": "574cf1873e21b6e32c09682e8c88de825764401cf3cff65822fe1cf7080dbf02",
+   "function": {
+    "name": "WhouseShowObjectiveCount",
+    "guest_name": "sf_WhouseShowObjectiveCount",
+    "address": "0x801479a0",
+    "size": 84,
+    "target_sha256": "fe169438f79b370a28cdce4f3cb06bc00d3016875370c5e54ec3cb14d1ad43d6",
+    "native_source": "src/overlays/whouse.c",
+    "native_body_sha256": "c291b0514ad881508d4eb094671b04fd0a865651c5f203535fdd31917cdaf00d",
+    "guest_source": "src/xport/overlays/whouse/leaves.c",
+    "guest_body_sha256": "8aeb23a33116f38e4a60f758aa3ec14864b7b3ad64bff99b59c8841d49156991",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_whouse_data_80148578",
+      "address": "0x80148e0c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_whouse_half_80148610",
+      "address": "0x80148ee4",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_whouse_half_8014860C",
+      "address": "0x80148ee0",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "WhouseCountTexts",
+      "address": "0x80148d94",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "StringObjectiveObjectsRemaining2",
+      "address": "0x8008c15c"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-g",
+    "version": "SCES_019.12_MAIN",
+    "bank": "WHOUSE",
     "name": "WhouseAlarmOnId",
     "address": "0x801479f4",
     "size": 164,
@@ -314,8 +379,8 @@
     "file_sha256": "e1431ac271d53bed12978e41b61d502a7f0230279bce19d13346e39b78e9eac1",
     "target_sha256": "ea14c75f2d4296013920742f949f54eaa2075b50ecba0ead9587b7cfbb5bc6cb",
     "load_address": "0x80146df8",
-    "us_address": "0x8014717c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014717c"
    },
    "bank": "WHOUSE",
    "header": "include/sf/overlay_whouse.h",
@@ -379,8 +444,8 @@
     "file_sha256": "e1431ac271d53bed12978e41b61d502a7f0230279bce19d13346e39b78e9eac1",
     "target_sha256": "d90256d7522853b9e18ae0e0895966e20241236792a4d954fed3e37230c1049a",
     "load_address": "0x80146df8",
-    "us_address": "0x80147220",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147220"
    },
    "bank": "WHOUSE",
    "header": "include/sf/overlay_whouse.h",
@@ -446,8 +511,8 @@
     "file_sha256": "e1431ac271d53bed12978e41b61d502a7f0230279bce19d13346e39b78e9eac1",
     "target_sha256": "31af2b3ced8b4804d1e2e5a547d029f08a724aa036058b339bedad7d1c621b6e",
     "load_address": "0x80146df8",
-    "us_address": "0x801472d4",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801472d4"
    },
    "bank": "WHOUSE",
    "header": "include/sf/overlay_whouse.h",
@@ -492,6 +557,155 @@
     "build": "pal-g",
     "version": "SCES_019.12_MAIN",
     "bank": "WHOUSE",
+    "name": "WhouseCrateDestroyed",
+    "address": "0x80147bac",
+    "size": 532,
+    "file_offset": 3508,
+    "file_sha256": "e1431ac271d53bed12978e41b61d502a7f0230279bce19d13346e39b78e9eac1",
+    "target_sha256": "572c1ae2a06346e561365af8b20da087f9153151a38038735773201230f68eb5",
+    "load_address": "0x80146df8",
+    "located": "regional_inventory",
+    "us_address": "0x80147334"
+   },
+   "bank": "WHOUSE",
+   "header": "include/sf/overlay_whouse.h",
+   "header_sha256": "574cf1873e21b6e32c09682e8c88de825764401cf3cff65822fe1cf7080dbf02",
+   "function": {
+    "name": "WhouseCrateDestroyed",
+    "guest_name": "sf_WhouseCrateDestroyed",
+    "address": "0x80147bac",
+    "size": 532,
+    "target_sha256": "572c1ae2a06346e561365af8b20da087f9153151a38038735773201230f68eb5",
+    "native_source": "src/overlays/whouse.c",
+    "native_body_sha256": "e251b237743f1b9f03babf9c8cbbb3cf011c5951ba8462f9ff125efa64801352",
+    "guest_source": "src/xport/overlays/whouse/leaves.c",
+    "guest_body_sha256": "59e6bb8083259550045a5f6425e9aaf4dc4ae26ddd3d920f9592277e4f30524f",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x801165b0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsModelInfo",
+      "address": "0x80117370",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_whouse_half_80148610",
+      "address": "0x80148ee4",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_whouse_half_8014860C",
+      "address": "0x80148ee0",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_whouse_half_80130C88",
+      "address": "0x80131450",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_whouse_word_80116AB0",
+      "address": "0x8011728c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_whouse_byte_80116944",
+      "address": "0x8011711c",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_whouse_byte_80116B24",
+      "address": "0x801172fc",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "gObjPlayer",
+      "address": "0x80117374",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_whouse_word_801162E0",
+      "address": "0x80116ad8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "WhouseCrateFormats",
+      "address": "0x80148da0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "WhouseCrateText",
+      "address": "0x80148e4c",
+      "size": 1,
+      "access_width": 1
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "WhouseShowObjectiveCount",
+      "address": "0x801479a0"
+     },
+     {
+      "name": "sub_8006C9D4",
+      "address": "0x8006d34c"
+     },
+     {
+      "name": "GameSysSetLetterBoxMode",
+      "address": "0x8001783c"
+     },
+     {
+      "name": "sub_800354E8",
+      "address": "0x80035da0"
+     },
+     {
+      "name": "CASRequestAction",
+      "address": "0x800297f4"
+     },
+     {
+      "name": "sub_80017530",
+      "address": "0x80017ddc"
+     },
+     {
+      "name": "sf_whouse_strlen",
+      "address": "0x800ed194"
+     },
+     {
+      "name": "sub_80092808",
+      "address": "0x80092e48"
+     },
+     {
+      "name": "LevelObjectiveComplete",
+      "address": "0x800184d8"
+     },
+     {
+      "name": "StringInteractObjectsRemaining",
+      "address": "0x8008c058"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-g",
+    "version": "SCES_019.12_MAIN",
+    "bank": "WHOUSE",
     "name": "WhouseFenceShutdown",
     "address": "0x80147dc0",
     "size": 344,
@@ -499,8 +713,8 @@
     "file_sha256": "e1431ac271d53bed12978e41b61d502a7f0230279bce19d13346e39b78e9eac1",
     "target_sha256": "16cc27ebd9225a7008638b8072abf12f81008f399daab18b0c8ba2dbc7503c12",
     "load_address": "0x80146df8",
-    "us_address": "0x80147538",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147538"
    },
    "bank": "WHOUSE",
    "header": "include/sf/overlay_whouse.h",
@@ -568,8 +782,8 @@
     "file_sha256": "e1431ac271d53bed12978e41b61d502a7f0230279bce19d13346e39b78e9eac1",
     "target_sha256": "5ee41ad51ed32fe456cbd70887ba521b0906a2b345d931576f4250a072705d8e",
     "load_address": "0x80146df8",
-    "us_address": "0x80147690",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147690"
    },
    "bank": "WHOUSE",
    "header": "include/sf/overlay_whouse.h",
@@ -633,8 +847,8 @@
     "file_sha256": "e1431ac271d53bed12978e41b61d502a7f0230279bce19d13346e39b78e9eac1",
     "target_sha256": "a084d4f0765007309e4fb968c706d7a54a16916b75efc2ff75805a47e1d7270a",
     "load_address": "0x80146df8",
-    "us_address": "0x80147708",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147708"
    },
    "bank": "WHOUSE",
    "header": "include/sf/overlay_whouse.h",
@@ -716,8 +930,8 @@
     "file_sha256": "e1431ac271d53bed12978e41b61d502a7f0230279bce19d13346e39b78e9eac1",
     "target_sha256": "f33b7eca2228ab902bdb6112908a4e8cbfb7c5aa3ea0fac8521233f1c354fcd2",
     "load_address": "0x80146df8",
-    "us_address": "0x801477c8",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801477c8"
    },
    "bank": "WHOUSE",
    "header": "include/sf/overlay_whouse.h",
@@ -742,8 +956,7 @@
       "size": 1,
       "access_width": 1
      }
-    ],
-    "external_functions": []
+    ]
    }
   },
   {
@@ -758,8 +971,8 @@
     "file_sha256": "e1431ac271d53bed12978e41b61d502a7f0230279bce19d13346e39b78e9eac1",
     "target_sha256": "38de5f1d7216233270616307479c3d4076f84e5685d3747e88b5ac5d4fcc2449",
     "load_address": "0x80146df8",
-    "us_address": "0x801477e8",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801477e8"
    },
    "bank": "WHOUSE",
    "header": "include/sf/overlay_whouse.h",
@@ -784,8 +997,7 @@
       "size": 4,
       "access_width": 4
      }
-    ],
-    "external_functions": []
+    ]
    }
   },
   {
@@ -800,8 +1012,8 @@
     "file_sha256": "e1431ac271d53bed12978e41b61d502a7f0230279bce19d13346e39b78e9eac1",
     "target_sha256": "6396922a9383446943f594be3587730bd034aa3d7ff13958d82d4d729ba89156",
     "load_address": "0x80146df8",
-    "us_address": "0x801477f8",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801477f8"
    },
    "bank": "WHOUSE",
    "header": "include/sf/overlay_whouse.h",
@@ -838,8 +1050,7 @@
       "size": 4,
       "access_width": 4
      }
-    ],
-    "external_functions": []
+    ]
    }
   },
   {
@@ -854,8 +1065,8 @@
     "file_sha256": "e1431ac271d53bed12978e41b61d502a7f0230279bce19d13346e39b78e9eac1",
     "target_sha256": "d07314c3c93f06c2dd34625fc66db2e47843c205803a609fe07ac3f9707fe799",
     "load_address": "0x80146df8",
-    "us_address": "0x80147848",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147848"
    },
    "bank": "WHOUSE",
    "header": "include/sf/overlay_whouse.h",
@@ -1093,8 +1304,8 @@
     "file_sha256": "e1431ac271d53bed12978e41b61d502a7f0230279bce19d13346e39b78e9eac1",
     "target_sha256": "da53868dda02c1cdadade6a099455c23e0f35be50844e6d53715b5fb784cf315",
     "load_address": "0x80146df8",
-    "us_address": "0x80147c18",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147c18"
    },
    "bank": "WHOUSE",
    "header": "include/sf/overlay_whouse.h",
@@ -1144,8 +1355,8 @@
     "file_sha256": "e1431ac271d53bed12978e41b61d502a7f0230279bce19d13346e39b78e9eac1",
     "target_sha256": "683d70c64e8771b57d849c3b2157a41b45cc6aba0cb74b7702a3126592d1f8b2",
     "load_address": "0x80146df8",
-    "us_address": "0x80147c70",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147c70"
    },
    "bank": "WHOUSE",
    "header": "include/sf/overlay_whouse.h",
@@ -1170,8 +1381,7 @@
       "size": 4,
       "access_width": 4
      }
-    ],
-    "external_functions": []
+    ]
    }
   },
   {
@@ -1186,8 +1396,8 @@
     "file_sha256": "e1431ac271d53bed12978e41b61d502a7f0230279bce19d13346e39b78e9eac1",
     "target_sha256": "2209cbe87f08407ab80ce92cb35c6bb79ddcfae58933fa5bed2a7fe379ef1c06",
     "load_address": "0x80146df8",
-    "us_address": "0x80147c90",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147c90"
    },
    "bank": "WHOUSE",
    "header": "include/sf/overlay_whouse.h",
@@ -1333,8 +1543,8 @@
     "file_sha256": "e1431ac271d53bed12978e41b61d502a7f0230279bce19d13346e39b78e9eac1",
     "target_sha256": "e5c0d6cd92ad83a15e7aa56fb773d8c682eb24dc51ac4d0189e90b63b2882083",
     "load_address": "0x80146df8",
-    "us_address": "0x80147e68",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147e68"
    },
    "bank": "WHOUSE",
    "header": "include/sf/overlay_whouse.h",
@@ -1470,7 +1680,7 @@
      "target_sha256": "f361d3dee4fde70ee591583c4b96fc7a681ff514a78edd54bd57448f35a6f41c",
      "unowned_alignment_pad": {
       "bytes": 4,
-      "reason": "The 25 destinations occupy 100 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump table."
+      "reason": "The compiler rounds a table with an odd number of entries up to eight bytes. The zero word is not part of it."
      }
     }
    }

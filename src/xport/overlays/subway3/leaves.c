@@ -3,7 +3,7 @@
 
 void sf_Subway3PlayXA225(void)
 {
-    sf_SysPlayXA(225, *SF_DRAFT_PTR(uint32, SF_SUBWAY3_XA_ENTITY_ADDRESS), 0);
+    sf_SysPlayXA(225, *SF_GUEST_VIEW(uint32, SF_SUBWAY3_XA_ENTITY_ADDRESS, Subway3XAEntity), 0);
 }
 
 void sf_Subway3QueuePlayXA225(void)
@@ -19,6 +19,6 @@ void sf_Subway3StopSong24(void)
 void sf_Subway3FailOnAction(sint32 entity, sint16 action)
 {
     (void)entity;
-    if (!*SF_DRAFT_PTR(uint8, SF_SUBWAY3_MISSION_FAILED_ADDRESS) && (action == 19 || action == 16))
+    if (!*SF_GUEST_VIEW(uint8, SF_SUBWAY3_MISSION_FAILED_ADDRESS, gMissionFailed) && (action == 19 || action == 16))
         sf_LevelMissionFailed(0, -2, 0);
 }

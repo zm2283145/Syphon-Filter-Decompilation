@@ -14,11 +14,11 @@
    "size": 416,
    "target_sha256": "9af5104944331652a69b869627c2dbc629fb7017a77214bcd9019303496ce38d"
   },
-  "same_bank_calls_checked": 2,
-  "functions": 24,
-  "bytes": 8308,
-  "us_functions": 28,
-  "us_bytes": 11188
+  "same_bank_calls_checked": 3,
+  "functions": 28,
+  "bytes": 11188,
+  "bank_functions": 28,
+  "bank_bytes": 11188
  },
  "skipped": [],
  "entries": [
@@ -34,8 +34,8 @@
     "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
     "target_sha256": "b0c1e21b5649928953a0cf524672cc0c99304d477726da96e7891ce3a7a179ee",
     "load_address": "0x80147330",
-    "us_address": "0x80146c18",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146c18"
    },
    "bank": "SUBWAY",
    "header": "include/sf/overlay_subway.h",
@@ -99,8 +99,8 @@
     "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
     "target_sha256": "64da8e85d185988c89d7bbf4ad838b1a967f62068b132148aa595c2f86fe200b",
     "load_address": "0x80147330",
-    "us_address": "0x80146c88",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146c88"
    },
    "bank": "SUBWAY",
    "header": "include/sf/overlay_subway.h",
@@ -164,8 +164,8 @@
     "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
     "target_sha256": "e27b32c28da68545aef91690343541afba5e941f414cf90d91c7f3b9fac254a4",
     "load_address": "0x80147330",
-    "us_address": "0x80146cf0",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146cf0"
    },
    "bank": "SUBWAY",
    "header": "include/sf/overlay_subway.h",
@@ -239,8 +239,8 @@
     "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
     "target_sha256": "dc72bec6ee132adb8cca3ccea1c5528e609e178c324e4b94eea54b8f9de54a0b",
     "load_address": "0x80147330",
-    "us_address": "0x80146da0",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146da0"
    },
    "bank": "SUBWAY",
    "header": "include/sf/overlay_subway.h",
@@ -317,8 +317,8 @@
     "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
     "target_sha256": "317559516b85d3917ef4b20712c647dcfd1c50f4f35ddf0fac96e3f3d2c7980e",
     "load_address": "0x80147330",
-    "us_address": "0x80146ff8",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146ff8"
    },
    "bank": "SUBWAY",
    "header": "include/sf/overlay_subway.h",
@@ -377,8 +377,8 @@
     "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
     "target_sha256": "87cac7c5bd04554e1f110654840502ffc35842f69c764ccc8924670c50de7260",
     "load_address": "0x80147330",
-    "us_address": "0x80147144",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147144"
    },
    "bank": "SUBWAY",
    "header": "include/sf/overlay_subway.h",
@@ -586,18 +586,18 @@
       "identity_evidence": "INIT.OVL routine InitAttachObjectPath 0x8015389C (matched INIT row; prototype PathSetupEX); INIT stays resident below the level bank while SUBWAY runs (carve.py co-resident INIT transfers)"
      }
     ],
+    "forced_match": [
+     "duplicate_alias"
+    ],
     "rodata": {
      "address": "0x8014792c",
      "size": 164,
      "target_sha256": "172e06339e6d902ea627698fc0b305e0ebbe3e888df80cf293cbe3c4e22433cb",
      "unowned_alignment_pad": {
       "bytes": 4,
-      "reason": "The 41 destinations occupy 164 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump table."
+      "reason": "The compiler rounds a table with an odd number of entries up to eight bytes. The zero word is not part of it."
      }
-    },
-    "forced_match": [
-     "duplicate_alias"
-    ]
+    }
    }
   },
   {
@@ -612,8 +612,8 @@
     "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
     "target_sha256": "8c48da10589394c00ca7285acf602fbb2ef27b5c7b0ee2f16ecc3d75f842090c",
     "load_address": "0x80147330",
-    "us_address": "0x80147a18",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147a18"
    },
    "bank": "SUBWAY",
    "header": "include/sf/overlay_subway.h",
@@ -681,8 +681,8 @@
     "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
     "target_sha256": "58f499c4bf91b99a9bb783c35224b964ca7b7f7fd94ad2bd2f74c3ffd6b1b6b0",
     "load_address": "0x80147330",
-    "us_address": "0x80147b68",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147b68"
    },
    "bank": "SUBWAY",
    "header": "include/sf/overlay_subway.h",
@@ -740,8 +740,8 @@
     "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
     "target_sha256": "43fbb3ab5bd938eac2e183177b34a52b8d42c8d0f24f752f6bdb6dbe2ebc3eb1",
     "load_address": "0x80147330",
-    "us_address": "0x80147c68",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147c68"
    },
    "bank": "SUBWAY",
    "header": "include/sf/overlay_subway.h",
@@ -811,8 +811,8 @@
     "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
     "target_sha256": "2589f6609329ea98111df455be85089db8f712d1a6d5d90f75c13a1dd7077b66",
     "load_address": "0x80147330",
-    "us_address": "0x80147d88",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147d88"
    },
    "bank": "SUBWAY",
    "header": "include/sf/overlay_subway.h",
@@ -853,8 +853,8 @@
     "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
     "target_sha256": "c266460f016d7331660681ec82feb60661f59c61a889fb8dc329b3013bd27f83",
     "load_address": "0x80147330",
-    "us_address": "0x80147e48",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147e48"
    },
    "bank": "SUBWAY",
    "header": "include/sf/overlay_subway.h",
@@ -938,8 +938,8 @@
     "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
     "target_sha256": "91b450417f3cdf00ebd56e86a13f94e240e1ef16d140a2283708417fd2c6586f",
     "load_address": "0x80147330",
-    "us_address": "0x80147f5c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147f5c"
    },
    "bank": "SUBWAY",
    "header": "include/sf/overlay_subway.h",
@@ -1005,8 +1005,8 @@
     "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
     "target_sha256": "616cb5c71e647f011bdb6d473a9a7aa768a32fa7cd47808bc621d1e01f5b38d7",
     "load_address": "0x80147330",
-    "us_address": "0x80148168",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80148168"
    },
    "bank": "SUBWAY",
    "header": "include/sf/overlay_subway.h",
@@ -1136,8 +1136,8 @@
     "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
     "target_sha256": "11c5465287354f7f03df6f193cdf483854e4f95da9f8e52a25e81f3b39edd09d",
     "load_address": "0x80147330",
-    "us_address": "0x801484cc",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801484cc"
    },
    "bank": "SUBWAY",
    "header": "include/sf/overlay_subway.h",
@@ -1193,8 +1193,8 @@
     "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
     "target_sha256": "974e5038343017881dc04acd5c0b10f3b01be1f2b674c557b8177ec765dfdd58",
     "load_address": "0x80147330",
-    "us_address": "0x80148548",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80148548"
    },
    "bank": "SUBWAY",
    "header": "include/sf/overlay_subway.h",
@@ -1230,6 +1230,57 @@
     "build": "pal-s",
     "version": "SCES_019.14_MAIN",
     "bank": "SUBWAY",
+    "name": "SubwayObjectiveInstructions",
+    "address": "0x80149354",
+    "size": 40,
+    "file_offset": 8228,
+    "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
+    "target_sha256": "d5c7cec0a660f9ba857df888339ec5ca1bd8ab4d911084ecfe6dca146ea1ab6f",
+    "load_address": "0x80147330",
+    "located": "regional_inventory",
+    "us_address": "0x80148590"
+   },
+   "bank": "SUBWAY",
+   "header": "include/sf/overlay_subway.h",
+   "header_sha256": "7a39022e7de2731b936162d126b8e3fc19e830e4ec2f94bce7700931c78920e3",
+   "function": {
+    "name": "SubwayObjectiveInstructions",
+    "guest_name": "sf_SubwayObjectiveInstructions",
+    "address": "0x80149354",
+    "size": 40,
+    "target_sha256": "d5c7cec0a660f9ba857df888339ec5ca1bd8ab4d911084ecfe6dca146ea1ab6f",
+    "native_source": "src/overlays/subway.c",
+    "native_body_sha256": "5322de484455cb20a23e38163ee138b38d0a75ab8b4228d835d13787360edb23",
+    "guest_source": "src/xport/overlays/subway/leaves.c",
+    "guest_body_sha256": "e83a8cfe5c19862125efe745a8b019484cb53c30d048809bd18b41e0530d1518",
+    "compiler": "gcc-2.7.2-cdk",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gObjectiveInstructionsMsg",
+      "address": "0x80116f40",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "LevelSetObjectiveInstructionsCallback",
+      "address": "0x80017dec"
+     },
+     {
+      "name": "sf_LevelSetObjectiveInstructionsCallback",
+      "address": "0x80017dec"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-s",
+    "version": "SCES_019.14_MAIN",
+    "bank": "SUBWAY",
     "name": "SubwayCompleteObjective",
     "address": "0x8014937c",
     "size": 84,
@@ -1237,8 +1288,8 @@
     "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
     "target_sha256": "9f58edf9b0cd9e162627278204162cca44333fc5534a361057c7a3b9b3b70ef1",
     "load_address": "0x80147330",
-    "us_address": "0x801485b8",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801485b8"
    },
    "bank": "SUBWAY",
    "header": "include/sf/overlay_subway.h",
@@ -1297,8 +1348,8 @@
     "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
     "target_sha256": "e63da3072b7166566bf3bf71fb2ed641fb49f9320078aad216cbf404d995f1b9",
     "load_address": "0x80147330",
-    "us_address": "0x8014860c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014860c"
    },
    "bank": "SUBWAY",
    "header": "include/sf/overlay_subway.h",
@@ -1360,8 +1411,8 @@
     "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
     "target_sha256": "f0753d916882b62f97815fafd06372591387e125e1c600f89be66fa2ae4bccb3",
     "load_address": "0x80147330",
-    "us_address": "0x801486dc",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801486dc"
    },
    "bank": "SUBWAY",
    "header": "include/sf/overlay_subway.h",
@@ -1405,6 +1456,14 @@
      {
       "name": "sf_subway_SysExeTickQueueTimer",
       "address": "0x800171a4"
+     },
+     {
+      "name": "SubwayWatchPlayer",
+      "address": "0x801494a0"
+     },
+     {
+      "name": "sf_SubwayWatchPlayer",
+      "address": "0x801494a0"
      }
     ]
    }
@@ -1421,8 +1480,8 @@
     "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
     "target_sha256": "391169b33098db759682e20f48d1e1c9b1c90eb1abd72fd9d107130f39810fa4",
     "load_address": "0x80147330",
-    "us_address": "0x801487c4",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801487c4"
    },
    "bank": "SUBWAY",
    "header": "include/sf/overlay_subway.h",
@@ -1487,6 +1546,119 @@
     "build": "pal-s",
     "version": "SCES_019.14_MAIN",
     "bank": "SUBWAY",
+    "name": "SubwayPrepareExitMovie",
+    "address": "0x8014968c",
+    "size": 504,
+    "file_offset": 9052,
+    "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
+    "target_sha256": "b88b3847f3c86b57eb8a58970ae60c3445b07e5847e88e4dd169c482f7b03354",
+    "load_address": "0x80147330",
+    "located": "regional_inventory",
+    "us_address": "0x801488c8"
+   },
+   "bank": "SUBWAY",
+   "header": "include/sf/overlay_subway.h",
+   "header_sha256": "7a39022e7de2731b936162d126b8e3fc19e830e4ec2f94bce7700931c78920e3",
+   "function": {
+    "name": "SubwayPrepareExitMovie",
+    "guest_name": "sf_SubwayPrepareExitMovie",
+    "address": "0x8014968c",
+    "size": 504,
+    "target_sha256": "b88b3847f3c86b57eb8a58970ae60c3445b07e5847e88e4dd169c482f7b03354",
+    "native_source": "src/overlays/subway.c",
+    "native_body_sha256": "da3651c40ce4388139f9bc7e8242fde7185acd57eabe0658d4c45ad314192a23",
+    "guest_source": "src/xport/overlays/subway/counterparts.c",
+    "guest_body_sha256": "430e79a84fd3241d82c2b99be6fafad11210a5826207ec6140479c8224a3e3fe",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_subway_exit_records",
+      "address": "0x80116a9c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_subway_exit_definitions",
+      "address": "0x80117878",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_subway_exit_objectives",
+      "address": "0x8011767c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_subway_exit_flags",
+      "address": "0x8014a6d4",
+      "size": 4,
+      "access_width": 1
+     },
+     {
+      "name": "sf_subway_movie_80149914",
+      "address": "0x8014a6d8",
+      "size": 156,
+      "access_width": 4
+     },
+     {
+      "name": "sf_subway_exit_index_801499B0",
+      "address": "0x8014a774",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "D_SUBWAY_80149858",
+      "address": "0x8014a61c",
+      "size": 132,
+      "access_width": 4
+     },
+     {
+      "name": "sf_subway_exit_stall_name",
+      "address": "0x801479d0",
+      "size": 6,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "SubwayObjectiveResult",
+      "address": "0x80148b4c"
+     },
+     {
+      "name": "LevelObjectiveAdd",
+      "address": "0x80018854"
+     },
+     {
+      "name": "ObjectDoQuip",
+      "address": "0x8002dba0"
+     },
+     {
+      "name": "strcpy",
+      "address": "0x800ed65c"
+     },
+     {
+      "name": "SysStall",
+      "address": "0x80016660"
+     },
+     {
+      "name": "SubwayShutdown",
+      "address": "0x80149920"
+     },
+     {
+      "name": "SysSetMusicExciteLevel",
+      "address": "0x8006d9a0"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-s",
+    "version": "SCES_019.14_MAIN",
+    "bank": "SUBWAY",
     "name": "SubwayExitCallback",
     "address": "0x80149884",
     "size": 156,
@@ -1494,8 +1666,8 @@
     "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
     "target_sha256": "0d6e6f991fd1cbf02093257b61333a69a18da2407e7e8b91f2ab20390e9ae277",
     "load_address": "0x80147330",
-    "us_address": "0x80148ac0",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80148ac0"
    },
    "bank": "SUBWAY",
    "header": "include/sf/overlay_subway.h",
@@ -1557,6 +1729,14 @@
      {
       "name": "SysPlayMovie",
       "address": "0x80016ed8"
+     },
+     {
+      "name": "SubwayExitCallback",
+      "address": "0x80149884"
+     },
+     {
+      "name": "sf_SubwayExitCallback",
+      "address": "0x80149884"
      }
     ]
    }
@@ -1573,8 +1753,8 @@
     "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
     "target_sha256": "bc4e677877f977dcb5b29c5ae825c85fd56d4664de238f945449fdbc8398aacd",
     "load_address": "0x80147330",
-    "us_address": "0x80148b5c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80148b5c"
    },
    "bank": "SUBWAY",
    "header": "include/sf/overlay_subway.h",
@@ -1662,8 +1842,8 @@
     "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
     "target_sha256": "48bde2fa2fee4e76e533d803ca71fa49fb7ca7cebc35e37e7f80c4aa1b38c4db",
     "load_address": "0x80147330",
-    "us_address": "0x80148bac",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80148bac"
    },
    "bank": "SUBWAY",
    "header": "include/sf/overlay_subway.h",
@@ -1738,6 +1918,48 @@
     "build": "pal-s",
     "version": "SCES_019.14_MAIN",
     "bank": "SUBWAY",
+    "name": "SubwayLockedMessage",
+    "address": "0x80149a5c",
+    "size": 36,
+    "file_offset": 10028,
+    "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
+    "target_sha256": "13cd91c987d841ed4f257d916ba77f9f6261ea3005149e3d21e192e28c766157",
+    "load_address": "0x80147330",
+    "located": "regional_inventory",
+    "us_address": "0x80148c98"
+   },
+   "bank": "SUBWAY",
+   "header": "include/sf/overlay_subway.h",
+   "header_sha256": "7a39022e7de2731b936162d126b8e3fc19e830e4ec2f94bce7700931c78920e3",
+   "function": {
+    "name": "SubwayLockedMessage",
+    "guest_name": "sf_SubwayLockedMessage",
+    "address": "0x80149a5c",
+    "size": 36,
+    "target_sha256": "13cd91c987d841ed4f257d916ba77f9f6261ea3005149e3d21e192e28c766157",
+    "native_source": "src/overlays/subway.c",
+    "native_body_sha256": "846e3541b1745d90e8996cda6c4c728320d603dbf5bff5d4f47c3def7a125bad",
+    "guest_source": "src/xport/overlays/subway/leaves.c",
+    "guest_body_sha256": "30c44f746d5a92cb8a7d80d484e464995c7b6646eaa87425483378d9f867751d",
+    "compiler": "gcc-2.7.2-cdk",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gLockedMsg",
+      "address": "0x80116fdc",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": []
+   }
+  },
+  {
+   "row": {
+    "build": "pal-s",
+    "version": "SCES_019.14_MAIN",
+    "bank": "SUBWAY",
     "name": "SubwayShowFacingMessage",
     "address": "0x80149a80",
     "size": 248,
@@ -1745,8 +1967,8 @@
     "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
     "target_sha256": "9b4897dc21d14b5bd9d8a3ca28cb98741ed04d8e0f47dc292ea093a94bbb2e29",
     "load_address": "0x80147330",
-    "us_address": "0x80148cbc",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80148cbc"
    },
    "bank": "SUBWAY",
    "header": "include/sf/overlay_subway.h",
@@ -1804,8 +2026,8 @@
     "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
     "target_sha256": "1db253b37dd6eaaae642df2b050f00e9d08013f68aab834fb0e12282c04cbf34",
     "load_address": "0x80147330",
-    "us_address": "0x80148db4",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80148db4"
    },
    "bank": "SUBWAY",
    "header": "include/sf/overlay_subway.h",
@@ -1871,6 +2093,371 @@
      {
       "name": "sf_subway_func_80148CBC",
       "address": "0x80149a80"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-s",
+    "version": "SCES_019.14_MAIN",
+    "bank": "SUBWAY",
+    "name": "iSubwayInit",
+    "address": "0x80149c94",
+    "size": 2300,
+    "file_offset": 10596,
+    "file_sha256": "e025f114006f3972041bc8f59443e003e65c1a2987793a8f2fd2ff25efd402d6",
+    "target_sha256": "a1b78ba6b81c4548515bccb680cbd7a4df72b278baf15f5f5dccfdb1d79b4fb6",
+    "load_address": "0x80147330",
+    "located": "regional_inventory",
+    "us_address": "0x80148ed0"
+   },
+   "bank": "SUBWAY",
+   "header": "include/sf/overlay_subway.h",
+   "header_sha256": "7a39022e7de2731b936162d126b8e3fc19e830e4ec2f94bce7700931c78920e3",
+   "function": {
+    "name": "iSubwayInit",
+    "guest_name": "sf_iSubwayInit",
+    "address": "0x80149c94",
+    "size": 2300,
+    "target_sha256": "a1b78ba6b81c4548515bccb680cbd7a4df72b278baf15f5f5dccfdb1d79b4fb6",
+    "native_source": "src/overlays/subway.c",
+    "native_body_sha256": "81de0584632890e377843e12bfa0d61c7e4419ce8de08503670c973ce0017b00",
+    "guest_source": "src/xport/overlays/subway/counterparts.c",
+    "guest_body_sha256": "d5112c34a6523f10601cf5e150065f676d1a03e25ce9edfa03f61e48a047e2be",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_swinit_animA_801498EC",
+      "address": "0x8014a6b0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_animB_801498F0",
+      "address": "0x8014a6b4",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_animAOn_801498F4",
+      "address": "0x8014a6b8",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_swinit_animBOn_801498F8",
+      "address": "0x8014a6bc",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_swinit_animAFrames_80149808",
+      "address": "0x8014a5cc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_animATimes_8014980C",
+      "address": "0x8014a5d0",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_animBFrames_8014981C",
+      "address": "0x8014a5e0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_animBTimes_80149820",
+      "address": "0x8014a5e4",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_flags_80149910",
+      "address": "0x8014a6d4",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_swinit_crate_8014990C",
+      "address": "0x8014a6d0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_zoom_80149B04",
+      "address": "0x8014a8c8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_cratePos_801498FC",
+      "address": "0x8014a6c0",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_objdata_80149830",
+      "address": "0x8014a5f4",
+      "size": 8,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_objectives_8011699C",
+      "address": "0x8011767c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_count_80116A5C",
+      "address": "0x8011773c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_info_80115CCC",
+      "address": "0x80116a9c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_models_80116B98",
+      "address": "0x80117878",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_npcid_80116AAE",
+      "address": "0x80117792",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_swinit_level_80130C88",
+      "address": "0x80131988",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_swinit_innocents_8011698C",
+      "address": "0x8011766c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_groups_80149AE4",
+      "address": "0x8014a8a8",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_swinit_npcname_80149804",
+      "address": "0x8014a5c8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_npcname_80116934",
+      "address": "0x80117614",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_dmgfx_80116A20",
+      "address": "0x80117700",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "SfRescueMsg",
+      "address": "0x80117030",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_swinit_EGSDisplayInitTextureAnimation",
+      "address": "0x800ccfcc"
+     },
+     {
+      "name": "sf_swinit_npcSetLevelAlert",
+      "address": "0x8005abcc"
+     },
+     {
+      "name": "sf_swinit_InterfaceViralRadarInit",
+      "address": "0x8003d7e4"
+     },
+     {
+      "name": "sf_swinit_SubwayFlashlightSetup",
+      "address": "0x80147ab4"
+     },
+     {
+      "name": "sf_swinit_SaveObjectivesNTimersReinit",
+      "address": "0x80092a34"
+     },
+     {
+      "name": "sf_swinit_LevelObjectiveAdd",
+      "address": "0x80018854"
+     },
+     {
+      "name": "sf_swinit_SysExeTickQueueTimer",
+      "address": "0x800171a4"
+     },
+     {
+      "name": "sf_swinit_GameCamCheckScriptCamDoneCallback",
+      "address": "0x80021c60"
+     },
+     {
+      "name": "sf_swinit_LevelAddingObjectiveInstruction",
+      "address": "0x800186f4"
+     },
+     {
+      "name": "sf_swinit_SysStopSong",
+      "address": "0x8006c868"
+     },
+     {
+      "name": "sf_swinit_DamageSetDamagedCallback",
+      "address": "0x80069134"
+     },
+     {
+      "name": "sf_swinit_DamageSetDestroyedCallback",
+      "address": "0x80069144"
+     },
+     {
+      "name": "sf_swinit_LevelSetEOLCallback",
+      "address": "0x80017dcc"
+     },
+     {
+      "name": "sf_swinit_SetCallback8001746C",
+      "address": "0x80017ddc"
+     },
+     {
+      "name": "sf_swinit_LevelSetObjectiveInstructionsCallback",
+      "address": "0x80017dec"
+     },
+     {
+      "name": "sf_swinit_NPCSetCopDeactivateCallback",
+      "address": "0x800679a0"
+     },
+     {
+      "name": "sf_swinit_cop_80066848",
+      "address": "0x80067298"
+     },
+     {
+      "name": "sf_swinit_UseSetSwitchCallback",
+      "address": "0x80092424"
+     },
+     {
+      "name": "sf_swinit_UseSetComputerCallback",
+      "address": "0x8009194c"
+     },
+     {
+      "name": "sf_swinit_ObjectSetQuipObjectCallback",
+      "address": "0x8002dc44"
+     },
+     {
+      "name": "sf_swinit_ObjectSetSpecialObjectCallback",
+      "address": "0x8002dc54"
+     },
+     {
+      "name": "sf_swinit_ObjectSetSpecialAmbientCallback",
+      "address": "0x8002dc64"
+     },
+     {
+      "name": "sf_swinit_SetLockedStringCallback",
+      "address": "0x8008c5b0"
+     },
+     {
+      "name": "sf_swinit_SetUseStringCallback",
+      "address": "0x8008c5c0"
+     },
+     {
+      "name": "sf_swinit_ObjectSetupCar",
+      "address": "0x8015128c",
+      "bank": "INIT",
+      "identity_evidence": "INIT.OVL routine ObjectSetupCar 0x8015050C (matched INIT row; prototype SIPHON.MAP ObjectSetupCar); INIT stays resident below the level bank while a level runs (level banks are loaded at 0x80146630 and call INIT entries)"
+     },
+     {
+      "name": "sf_swinit_SubwayBuildTrain",
+      "address": "0x80147b64"
+     },
+     {
+      "name": "sf_swinit_SysSoundIsThisRightQuip",
+      "address": "0x8006d3f8"
+     },
+     {
+      "name": "sf_swinit_SubwayObjectiveResult",
+      "address": "0x80148b4c"
+     },
+     {
+      "name": "sf_swinit_ObjectMatchToRefID",
+      "address": "0x8002afb0"
+     },
+     {
+      "name": "sf_swinit_SubwayParkTrains",
+      "address": "0x8014892c"
+     },
+     {
+      "name": "sf_swinit_ObjectUpdateAmbientObjectSetting",
+      "address": "0x8002dc74"
+     },
+     {
+      "name": "sf_swinit_SubwayTunnelZone",
+      "address": "0x80149970"
+     },
+     {
+      "name": "sf_swinit_cb_80147E48",
+      "address": "0x80148c0c"
+     },
+     {
+      "name": "sf_swinit_cb_80148168",
+      "address": "0x80148f2c"
+     },
+     {
+      "name": "sf_swinit_cb_801484CC",
+      "address": "0x80149290"
+     },
+     {
+      "name": "sf_swinit_cb_80148548",
+      "address": "0x8014930c"
+     },
+     {
+      "name": "sf_swinit_cb_80148590",
+      "address": "0x80149354"
+     },
+     {
+      "name": "sf_swinit_cb_801485B8",
+      "address": "0x8014937c"
+     },
+     {
+      "name": "sf_swinit_cb_8014860C",
+      "address": "0x801493d0"
+     },
+     {
+      "name": "sf_swinit_cb_801487C4",
+      "address": "0x80149588"
+     },
+     {
+      "name": "sf_swinit_cb_801488C8",
+      "address": "0x8014968c"
+     },
+     {
+      "name": "sf_swinit_cb_80148C98",
+      "address": "0x80149a5c"
+     },
+     {
+      "name": "sf_swinit_cb_80148DB4",
+      "address": "0x80149b78"
+     },
+     {
+      "name": "sf_swinit_cb_801486DC",
+      "address": "0x801494a0"
      }
     ]
    }

@@ -14,11 +14,11 @@
    "size": 416,
    "target_sha256": "7ca32c7a53f45894d4729c7fa49a46c00fe48adbe75ff3d72548a46ec48a3953"
   },
-  "same_bank_calls_checked": 3,
-  "functions": 17,
-  "bytes": 7752,
-  "us_functions": 22,
-  "us_bytes": 8608
+  "same_bank_calls_checked": 4,
+  "functions": 20,
+  "bytes": 7936,
+  "bank_functions": 22,
+  "bank_bytes": 8584
  },
  "skipped": [],
  "entries": [
@@ -34,8 +34,8 @@
     "file_sha256": "54bf953112fad45aa8adac620513f8ddbd58fd1a85f921dab833d8f153867aee",
     "target_sha256": "14a3051fb00013e907b16abb4d45f1648d7cc3a14117679bc739d070be770a54",
     "load_address": "0x80146d08",
-    "us_address": "0x80146a64",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146a64"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -103,8 +103,8 @@
     "file_sha256": "54bf953112fad45aa8adac620513f8ddbd58fd1a85f921dab833d8f153867aee",
     "target_sha256": "5bd11f824711c709bee62066c4895c17aae2d620c20858817f4ab22a24bda788",
     "load_address": "0x80146d08",
-    "us_address": "0x80146b94",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146b94"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -175,6 +175,57 @@
     "build": "ntsc-j",
     "version": "SLPS_022.16_MAIN",
     "bank": "PARK",
+    "name": "ParkCompleteObjective1",
+    "address": "0x80147370",
+    "size": 52,
+    "file_offset": 1640,
+    "file_sha256": "54bf953112fad45aa8adac620513f8ddbd58fd1a85f921dab833d8f153867aee",
+    "target_sha256": "23f72cb75fc3f6c8a5f1b2bdae98a3c02a387a29cdfc9426b225d373b7d8d7a5",
+    "load_address": "0x80146d08",
+    "located": "regional_inventory",
+    "us_address": "0x80146cc0"
+   },
+   "bank": "PARK",
+   "header": "include/sf/overlay_park.h",
+   "header_sha256": "83d3f1e50f2c389c0bfbb973780950bdf2b74c2b08b487358b3cfe633d88b1c2",
+   "function": {
+    "name": "ParkCompleteObjective1",
+    "guest_name": "sf_ParkCompleteObjective1",
+    "address": "0x80147370",
+    "size": 52,
+    "target_sha256": "23f72cb75fc3f6c8a5f1b2bdae98a3c02a387a29cdfc9426b225d373b7d8d7a5",
+    "native_source": "src/overlays/park.c",
+    "native_body_sha256": "40cea8dbee22beae7f4a42cdb96547056e65db131741e7b2af3da1c36e806310",
+    "guest_source": "src/xport/overlays/park/leaves.c",
+    "guest_body_sha256": "825872f215f95578385e5ef0286ddadc8843c6c8d6f977969e8f8b9c8c2f2563",
+    "compiler": "gcc-2.7.2-cdk",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "ParkObject",
+      "address": "0x8014a4e4",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "LevelObjectiveComplete",
+      "address": "0x800181ac"
+     },
+     {
+      "name": "sf_LevelObjectiveComplete",
+      "address": "0x800181ac"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "ntsc-j",
+    "version": "SLPS_022.16_MAIN",
+    "bank": "PARK",
     "name": "ParkHostageTakerStart",
     "address": "0x801473a4",
     "size": 184,
@@ -182,8 +233,8 @@
     "file_sha256": "54bf953112fad45aa8adac620513f8ddbd58fd1a85f921dab833d8f153867aee",
     "target_sha256": "b890d0b1f95424806e398c3dcc668972f55c9ba9d392274945462236d7fa063c",
     "load_address": "0x80146d08",
-    "us_address": "0x80146cf4",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146cf4"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -283,8 +334,8 @@
     "file_sha256": "54bf953112fad45aa8adac620513f8ddbd58fd1a85f921dab833d8f153867aee",
     "target_sha256": "acabbbf32f45e1c8575ee1a07c28b502e3e63c4ce540dacecf7fae15dc2c03e3",
     "load_address": "0x80146d08",
-    "us_address": "0x80146dac",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146dac"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -394,8 +445,8 @@
     "file_sha256": "54bf953112fad45aa8adac620513f8ddbd58fd1a85f921dab833d8f153867aee",
     "target_sha256": "c741764bed64bc16f0de0d72a9b188f05f687c9cddd56fb53c27e73022028c84",
     "load_address": "0x80146d08",
-    "us_address": "0x8014708c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014708c"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -451,8 +502,8 @@
     "file_sha256": "54bf953112fad45aa8adac620513f8ddbd58fd1a85f921dab833d8f153867aee",
     "target_sha256": "32ca2e71188b34e7d020f0707800669b8709b388f8638bffa62b36920caf7eca",
     "load_address": "0x80146d08",
-    "us_address": "0x80147108",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147108"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -495,8 +546,8 @@
     "file_sha256": "54bf953112fad45aa8adac620513f8ddbd58fd1a85f921dab833d8f153867aee",
     "target_sha256": "6b3270b4f2b7438f264e85321e5265cc7788ec590fc78ef359b89c70dd7af430",
     "load_address": "0x80146d08",
-    "us_address": "0x80147138",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147138"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -540,6 +591,71 @@
     "build": "ntsc-j",
     "version": "SLPS_022.16_MAIN",
     "bank": "PARK",
+    "name": "ParkNpcTrigger",
+    "address": "0x80147820",
+    "size": 96,
+    "file_offset": 2840,
+    "file_sha256": "54bf953112fad45aa8adac620513f8ddbd58fd1a85f921dab833d8f153867aee",
+    "target_sha256": "03b01bed7792affb6b5b9baf6cb829530059c55331a217555aa36bffc2508e4f",
+    "load_address": "0x80146d08",
+    "located": "regional_inventory",
+    "us_address": "0x80147170"
+   },
+   "bank": "PARK",
+   "header": "include/sf/overlay_park.h",
+   "header_sha256": "83d3f1e50f2c389c0bfbb973780950bdf2b74c2b08b487358b3cfe633d88b1c2",
+   "function": {
+    "name": "ParkNpcTrigger",
+    "guest_name": "sf_ParkNpcTrigger",
+    "address": "0x80147820",
+    "size": 96,
+    "target_sha256": "03b01bed7792affb6b5b9baf6cb829530059c55331a217555aa36bffc2508e4f",
+    "native_source": "src/overlays/park.c",
+    "native_body_sha256": "22b074fa112bc0a09032aab655e32f7b7fd5b110a58dcbe0ddab4ef848719d36",
+    "guest_source": "src/xport/overlays/park/leaves.c",
+    "guest_body_sha256": "8468d8645ce51f07ebcb4dd86c44ffe609b36793a54d16ac796a60621517ae90",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "ParkBusy",
+      "address": "0x8014a4f8",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "ParkObject",
+      "address": "0x8014a4e4",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "NPCCombatModeCallback",
+      "address": "0x80067594"
+     },
+     {
+      "name": "sf_NPCCombatModeCallback",
+      "address": "0x80067594"
+     },
+     {
+      "name": "NPCShootHostage",
+      "address": "0x80057560"
+     },
+     {
+      "name": "sf_NPCShootHostage",
+      "address": "0x80057560"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "ntsc-j",
+    "version": "SLPS_022.16_MAIN",
+    "bank": "PARK",
     "name": "ParkMeixingContact",
     "address": "0x80147ab4",
     "size": 260,
@@ -547,8 +663,8 @@
     "file_sha256": "54bf953112fad45aa8adac620513f8ddbd58fd1a85f921dab833d8f153867aee",
     "target_sha256": "03b191eee6e8c95b34a17ded264bb9595000b370a20fd93e866407cc6a23165e",
     "load_address": "0x80146d08",
-    "us_address": "0x801473f4",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801473f4"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -648,8 +764,8 @@
     "file_sha256": "54bf953112fad45aa8adac620513f8ddbd58fd1a85f921dab833d8f153867aee",
     "target_sha256": "83e96f0f75b7b62cdd978a25d1ea7219f76a931c419d33f214050e4193c2ddaf",
     "load_address": "0x80146d08",
-    "us_address": "0x801474f8",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801474f8"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -707,8 +823,8 @@
     "file_sha256": "54bf953112fad45aa8adac620513f8ddbd58fd1a85f921dab833d8f153867aee",
     "target_sha256": "667e401b44f8315bd29dcd2bcfc9bb8c185cea7fffe496f3e49b34fb504b0197",
     "load_address": "0x80146d08",
-    "us_address": "0x80147590",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147590"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -766,8 +882,8 @@
     "file_sha256": "54bf953112fad45aa8adac620513f8ddbd58fd1a85f921dab833d8f153867aee",
     "target_sha256": "f9a2c1efb8dd7a3454bbdcab1bc2d6a2ae7626ec028518a1fb80a149e8bcf664",
     "load_address": "0x80146d08",
-    "us_address": "0x80147690",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147690"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -803,6 +919,48 @@
     "build": "ntsc-j",
     "version": "SLPS_022.16_MAIN",
     "bank": "PARK",
+    "name": "ParkCommArrayMessage",
+    "address": "0x80147d70",
+    "size": 36,
+    "file_offset": 4200,
+    "file_sha256": "54bf953112fad45aa8adac620513f8ddbd58fd1a85f921dab833d8f153867aee",
+    "target_sha256": "0ed25397a2479807aae4fb47c1f8450814d5e889899b5a8a06cc2ed28cbbe2fa",
+    "load_address": "0x80146d08",
+    "located": "regional_inventory",
+    "us_address": "0x801476b0"
+   },
+   "bank": "PARK",
+   "header": "include/sf/overlay_park.h",
+   "header_sha256": "83d3f1e50f2c389c0bfbb973780950bdf2b74c2b08b487358b3cfe633d88b1c2",
+   "function": {
+    "name": "ParkCommArrayMessage",
+    "guest_name": "sf_ParkCommArrayMessage",
+    "address": "0x80147d70",
+    "size": 36,
+    "target_sha256": "0ed25397a2479807aae4fb47c1f8450814d5e889899b5a8a06cc2ed28cbbe2fa",
+    "native_source": "src/overlays/park.c",
+    "native_body_sha256": "ab40cadc81f9319e68bdc50583a16461c7754467317943f349a2311efcf3ed03",
+    "guest_source": "src/xport/overlays/park/leaves.c",
+    "guest_body_sha256": "783b9b46efbdffd8310aeb38a3a864e75ab4eda90aae8c92462b8e698594e538",
+    "compiler": "gcc-2.7.2-cdk",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gCommArrayMsg",
+      "address": "0x80116a68",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": []
+   }
+  },
+  {
+   "row": {
+    "build": "ntsc-j",
+    "version": "SLPS_022.16_MAIN",
+    "bank": "PARK",
     "name": "iParkInit",
     "address": "0x80147d94",
     "size": 1880,
@@ -810,8 +968,8 @@
     "file_sha256": "54bf953112fad45aa8adac620513f8ddbd58fd1a85f921dab833d8f153867aee",
     "target_sha256": "2e86729840a1ef351d2164d894d325bd5cae0bb73be32388ad86006e7fcbc708",
     "load_address": "0x80146d08",
-    "us_address": "0x801476d4",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801476d4"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -1090,10 +1248,10 @@
      }
     ],
     "forced_match": [
-     "register_hint",
      "asm_barrier",
-     "shaping_local",
-     "block_barrier"
+     "block_barrier",
+     "register_hint",
+     "shaping_local"
     ]
    }
   },
@@ -1109,8 +1267,8 @@
     "file_sha256": "54bf953112fad45aa8adac620513f8ddbd58fd1a85f921dab833d8f153867aee",
     "target_sha256": "4158a6fe6078c4e4f2c38ae38eb225a2b4ef36cdfedfc590be9616c7ba93f16b",
     "load_address": "0x80146d08",
-    "us_address": "0x80147e2c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147e2c"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -1178,8 +1336,8 @@
     "file_sha256": "54bf953112fad45aa8adac620513f8ddbd58fd1a85f921dab833d8f153867aee",
     "target_sha256": "0c4b13493d932d9c69db869198c6307c2443246af0249696416c936646497696",
     "load_address": "0x80146d08",
-    "us_address": "0x80147efc",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147efc"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -1235,8 +1393,8 @@
     "file_sha256": "54bf953112fad45aa8adac620513f8ddbd58fd1a85f921dab833d8f153867aee",
     "target_sha256": "f80d41c1c156e159831492299755884e7759d60b225c3c66e43b62542c145e72",
     "load_address": "0x80146d08",
-    "us_address": "0x80147f8c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147f8c"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -1322,8 +1480,8 @@
     "file_sha256": "54bf953112fad45aa8adac620513f8ddbd58fd1a85f921dab833d8f153867aee",
     "target_sha256": "b505972acfdfbc6dc1637366c9a3ca8b41fdd7e57d3767160167a0704a3a183c",
     "load_address": "0x80146d08",
-    "us_address": "0x801480e4",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801480e4"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",
@@ -1435,8 +1593,8 @@
     "file_sha256": "54bf953112fad45aa8adac620513f8ddbd58fd1a85f921dab833d8f153867aee",
     "target_sha256": "ea9d25cdb658274e60fa12c5b2626bf2b21bd5fec86ce78d12c5c5361846c696",
     "load_address": "0x80146d08",
-    "us_address": "0x80148804",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80148804"
    },
    "bank": "PARK",
    "header": "include/sf/overlay_park.h",

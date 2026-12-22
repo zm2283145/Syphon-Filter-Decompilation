@@ -502,13 +502,20 @@
       "size": 16,
       "target_sha256": "44df8912983983289e6fe9990cd9f395f500056b7ff0a542121dfd2176f82bf1",
       "native_source": "src/overlays/movie.c",
-      "native_body_sha256": "70e2e1acf9c4acd6f6c23effb53d31553d0cbf18706d40638d2679b73037d809",
+      "native_body_sha256": "4dc9b0589ee32a49dc3c9f1bac66fbe7463847ca47aa3718355e3c034c5786bc",
       "guest_source": "src/xport/overlays/movie/leaves.c",
-      "guest_body_sha256": "0f58ed6f8af64ece2e4c2292c379fc5b5853879508cb6205cf3de44a2c6587ff",
+      "guest_body_sha256": "7e14250be27a47ae05f01faf95b3bdeffc7608289e0e583672ebcd1c94006d2a",
       "compiler": "gcc-2.7.2-cdk",
       "compiler_extra_flags": [],
       "assembler_flags": [],
-      "global_symbols": []
+      "global_symbols": [
+        {
+          "name": "SfMovieLoopFlag",
+          "address": "0x80141a2d",
+          "size": 1,
+          "access_width": 1
+        }
+      ]
     },
     {
       "name": "MovieSetDoubleDecodeBuffers",

@@ -481,7 +481,7 @@ void MenuMoveJoyMapCursor(sint32 cursor)
 {
     struct MenuItem { sint32 count; char **strings; uint16 *textIds; };
     extern sint32 sf_menu_cursor_80145DA4;
-    extern struct MenuItem sf_menu_joy_items_801461C0[14];
+    extern struct MenuItem sf_menu_joy_items_801461C0[SF_MENU_PAD_LAST + 1];
     extern sint32 EGSDeviceControllerVibrate(sint32 mode, sint32 a, sint32 b);
     extern uint8 JoystickGetFlightControls(void);
     extern void MenuColorToggleText(void *item, sint32 enabled, sint32 frame);
@@ -498,25 +498,28 @@ void MenuMoveJoyMapCursor(sint32 cursor)
     case 1:
         MenuColorToggleText(item, JoystickGetFlightControls(), 0);
         break;
-    case 13:
+    case SF_MENU_PAD_LAST:
         TextSetStringIntensity(item->textIds[2], 110, 130, 200);
         /* fall through */
     default:
         TextSetStringIntensity(item->textIds[1], 110, 130, 200);
         break;
     }
+#if !SF_PAL_VIDEO
     if (cursor == 12) {
         cursor = 24 - sf_menu_cursor_80145DA4;
-    } else if (MenuJoyMapChanged()) {
+    } else
+#endif
+    if (MenuJoyMapChanged()) {
         if (cursor < 4)
-            cursor = 13;
-        else if (cursor >= 14)
+            cursor = SF_MENU_PAD_LAST;
+        else if (cursor > SF_MENU_PAD_LAST)
             cursor = 4;
     } else if (cursor == 3) {
         cursor = 6 - sf_menu_cursor_80145DA4;
     }
     MenuMoveSubmenuCursor(cursor);
-    if (sf_menu_cursor_80145DA4 == 13) {
+    if (sf_menu_cursor_80145DA4 == SF_MENU_PAD_LAST) {
         help = 0;
     } else {
         help = 4;
@@ -532,7 +535,7 @@ void MenuMoveJoyMapCursor(sint32 cursor)
     case 1:
         MenuColorToggleText(item, JoystickGetFlightControls(), 1);
         break;
-    case 13:
+    case SF_MENU_PAD_LAST:
         TextSetStringIntensity(item->textIds[0], 240, 140, 140);
         break;
     case 2:
@@ -544,7 +547,9 @@ void MenuMoveJoyMapCursor(sint32 cursor)
     case 9:
     case 10:
     case 11:
+#if !SF_PAL_VIDEO
     case 12:
+#endif
         TextSetStringIntensity(item->textIds[1], 180, 180, 240);
         break;
     }
@@ -670,7 +675,7 @@ void MenuSetupJoyMapItems(void)
     struct SfMoMenuItem { sint32 count; char **strings; uint16 *textIds; };
     extern uint8 sf_menu_code_801463D4[9];
     extern sint32 sf_menu_gJoyMap_8010BAF4[9];
-    extern struct SfMoMenuItem sf_menu_joy_items_801461C0[14];
+    extern struct SfMoMenuItem sf_menu_joy_items_801461C0[SF_MENU_PAD_LAST + 1];
     extern char *sf_menu_code_names_80145D8C[3];
     extern char *sf_menu_gButtonStrings_8010BB18[9];
     extern uint16 TextReplaceString(uint16 text, char *string);
@@ -692,7 +697,7 @@ void MenuSetupJoyMapItems(void)
     sf_menu_func_8013F298(item, EGSDeviceControllerVibrate(5, 0, 0) == 7, 0);
     item++;
     sf_menu_func_8013F298(item, sf_menu_JoystickGetFlightControls(), 0);
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < SF_MENU_PAD_ACTIONS; i++) {
         action = sf_menu_code_801463D4[i];
         if (action >= 0) {
             id = TextReplaceString(sf_menu_joy_items_801461C0[action + 4].textIds[1], sf_menu_gButtonStrings_8010BB18[i]);
@@ -1018,7 +1023,7 @@ void MenuWeaponsMoveCursor(sint32 delta)
         }
         EGSDisplayAddSprite(sf_menu_gInterfaceWindow_80116998, (SfDisplaySprite *)&sf_menu_map_sprites_801464B4[sf_menu_cursor_80145DA4]);
         if ((weapon == 24 || sf_menu_weapon_info_8010C38C[weapon].clipSize_01 * ((sf_menu_weapon_info_8010C38C[weapon].flags_04 & 7) + 1) != 0) && weapon != 14) {
-            TextAddStringMulti(sf_menu_window_80145DA3, 2, sf_menu_text_80145D98, -1, sf_menu_strings_80146454 + 14740, ids);
+            TextAddStringMulti(sf_menu_window_80145DA3, 2, sf_menu_text_80145D98, -1, sf_menu_strings_80146454 + SF_MENU_WEAPON_SPRITE * 44, ids);
             WeaponMakeRoundsString(ids[1], weapon);
         }
     }
@@ -1237,7 +1242,7 @@ void MenuInitializeVolumeBoxes(void)
         sf_menu_sprite_page_80145DA8 = -1;
     for (channel = 0; channel < 3; channel++) {
         sint32 volume = SysSoundGetMasterVolume(channel);
-        MenuBuildSliderBox(&sf_menu_boxes_80146460[channel], (channel * 16) - 31, 128, volume);
+        MenuBuildSliderBox(&sf_menu_boxes_80146460[channel], (channel * 16) + SF_MENU_VOLUME_BOX_Y, 128, volume);
     }
     sf_menu_func_8013F298(&sf_menu_stereo_option, SysSoundGetStereoFlag(), 0);
 }
@@ -1569,7 +1574,7 @@ void MenuMovePairedItemCursor(sint32 cursor)
     sf_menu_cursor_80145DA4 = cursor;
     if (item->textIds[0] != 0xFFFF) {
         if (item->textIds[1] == 0xFFFF)
-            EGSDebugAssert(1, 0, sf_menu_heading_file_8013DD84, 2059);
+            EGSDebugAssert(1, 0, sf_menu_heading_file_8013DD84, SF_MENU_LINE_PAIRED_CURSOR);
         MenuDrawFrame(TextStringRect(item->textIds[1], 0));
         TextSetStringIntensity(item->textIds[0], 180, 180, 240);
         TextSetStringIntensity(item->textIds[1], 180, 180, 240);
@@ -2340,13 +2345,13 @@ void MenuOpen(void)
     sint32 a, b;
 
     sf_mopen_GameSysSetLetterBoxMode(3);
-    mem = sf_mopen_EGSDisplayPacketAreaMalloc(0x15AB8);
-    chars = sf_mopen_strings_80146450 = mem + 0x3C28;
-    p = mem + 0x43E4;
+    mem = sf_mopen_EGSDisplayPacketAreaMalloc(SF_MENU_PACKET_BYTES);
+    chars = sf_mopen_strings_80146450 = mem + SF_MENU_ITEM_SPRITES * 44;
+    p = mem + (SF_MENU_ITEM_SPRITES + 45) * 44;
     sf_mopen_pool_80146458 = p;
-    p = mem + 0x4830;
+    p = mem + (SF_MENU_ITEM_SPRITES + 45 + SF_MENU_HEADING_SPRITES) * 44;
     sf_mopen_chars_80146454 = mem;
-    mem += 0x4AF0;
+    mem += (SF_MENU_ITEM_SPRITES + 45 + SF_MENU_HEADING_SPRITES) * 44 + 0x2C0;
     sf_mopen_map_801464B4 = p;
     sf_mopen_vram_80146460 = mem;
     base = mem + 0xF000;
@@ -2359,19 +2364,27 @@ void MenuOpen(void)
     lines = (struct SfMoLine24 *)(base + 0x1588);
     sf_mopen_header_80146468 = sf_mopen_SfLevelGetLoadHeader();
     sf_mopen_TextSpriteInitialize(sf_mopen_strings_80146450, 45);
-    sf_mopen_TextSpriteInitialize(sf_mopen_chars_80146454, 350);
-    sf_mopen_TextSpriteInitialize(sf_mopen_pool_80146458, 25);
+    sf_mopen_TextSpriteInitialize(sf_mopen_chars_80146454, SF_MENU_ITEM_SPRITES);
+    sf_mopen_TextSpriteInitialize(sf_mopen_pool_80146458, SF_MENU_HEADING_SPRITES);
     sf_mopen_TextActivateAllWindows(0);
-    sf_mopen_window0_80145DA0 = sf_mopen_TextAddWindow(-0x8C, -0x58, 0xA5, 0x9B);
+    sf_mopen_window0_80145DA0 = sf_mopen_TextAddWindow(-0x8C, -0x58, 0xA5, SF_MENU_ITEM_WINDOW_HEIGHT);
     sf_mopen_window1_80145DA1 = sf_mopen_TextAddWindow(0x3C, 0xE, 0x64, 0x64);
+#if !SF_PAL_VIDEO /* PAL opens these two windows when a page needs them */
     sf_mopen_window3_80145DA3 = sf_mopen_TextAddWindow(0x2C, -0x50, 0x6D, 0x46);
     sf_mopen_window2_80145DA2 = sf_mopen_TextAddWindow(-0x8C, 0x50, 0xA5, 0xA);
+#endif
     sf_mopen_TextSetWindowColor(sf_mopen_window0_80145DA0, 0x6E, 0x82, 0xC8);
+#if !SF_PAL_VIDEO
     sf_mopen_TextSetWindowColor(sf_mopen_window3_80145DA3, 0x6E, 0x82, 0xC8);
+#endif
     sf_mopen_TextSetWindowColor(sf_mopen_window1_80145DA1, 0x6E, 0x82, 0xC8);
+#if !SF_PAL_VIDEO
     sf_mopen_TextSetWindowColor(sf_mopen_window2_80145DA2, 0x82, 0xA0, 0xC8);
+#endif
     sf_mopen_TextSetWindowJustification(sf_mopen_window1_80145DA1, 0);
+#if !SF_PAL_VIDEO
     sf_mopen_TextSetWindowMini(sf_mopen_window3_80145DA3, 1);
+#endif
     item = sf_mopen_item_801462A4 = sf_mopen_items_80145E48;
     for (i = 0, top = 0xC, bottom = 0x17; i < 6; top += 16, bottom += 16, i++, item++) {
         *item->ids_08 = sf_mopen_TextAddString(sf_mopen_window1_80145DA1, *item->strings_04, -1, chars);
@@ -2421,6 +2434,10 @@ void MenuBuildItems(sint32 start)
     extern void (*sf_mitems_handlers_8013DD44[13])(sint32 cursor);
     extern char sf_mitems_file_8013DD84[];
     extern void sf_mitems_TextSetWindowMini(uint8 window, sint32 mini);
+#if SF_PAL_VIDEO
+    extern uint8 sf_mitems_TextAddWindow(sint32 x, sint32 y, sint32 w, sint32 h);
+    extern void sf_mitems_TextSetWindowColor(uint8 window, sint32 r, sint32 g, sint32 b);
+#endif
     extern uint16 sf_mitems_TextAddString(uint8 window, char *text, sint32 limit, struct SfMiChar *chars);
     extern void sf_mitems_TextAddStringMulti(uint8 window, sint32 count, char **strings, sint32 limit, struct SfMiChar *chars, uint16 *ids);
     extern void sf_mitems_TextStringMakeNoise(uint16 id, sint32 a);
@@ -2450,6 +2467,13 @@ void MenuBuildItems(sint32 start)
             }
         }
         item = &sf_mitems_tables_801462B8[menu][start];
+#if SF_PAL_VIDEO
+        if (menu == 6 || menu == 7 || menu == 8) {
+            sf_mitems_window3_80145DA3 = sf_mitems_TextAddWindow(0x2C, -0x50, 0x6D, 0x46);
+            sf_mitems_TextSetWindowColor(sf_mitems_window3_80145DA3, 0x6E, 0x82, 0xC8);
+            sf_mitems_TextSetWindowMini(sf_mitems_window3_80145DA3, 1);
+        }
+#endif
         if (menu == 7 || menu == 8) {
             window = sf_mitems_window3_80145DA3;
             sf_mitems_TextSetWindowMini(window, 1);
@@ -2482,8 +2506,8 @@ void MenuBuildItems(sint32 start)
                     }
                     sf_mitems_TextStringMakeNoise(*item->ids, 1);
                     chars += sf_mitems_TextStringLength(*item->ids, 1);
-                    if (chars >= sf_mitems_chars_80146454 + 350) {
-                        sf_mitems_EGSDebugAssert(1, 0, sf_mitems_file_8013DD84, 4789);
+                    if (chars >= sf_mitems_chars_80146454 + SF_MENU_ITEM_SPRITES) {
+                        sf_mitems_EGSDebugAssert(1, 0, sf_mitems_file_8013DD84, SF_MENU_LINE_BUILD_ITEMS);
                     }
                 }
             }
@@ -2566,7 +2590,7 @@ void MenuLoadWeaponDescriptions(uint32 tag)
                         i = 0;
                         while (name[i] != '.') {
                             if (name[i] == '\0') {
-                                sf_mwdesc_EGSDebugAssert(1, 0, sf_mwdesc_file_8013DD84, 3683);
+                                sf_mwdesc_EGSDebugAssert(1, 0, sf_mwdesc_file_8013DD84, SF_MENU_LINE_WEAPON_TEXT);
                             }
                             i++;
                         }
@@ -2675,10 +2699,10 @@ void MenuMapInit(void)
     sint32 i;
 
     if (gObjectives == 0) {
-        sf_mmap_EGSDebugAssert(1, 0, sf_mmap_file_8013DD84, 3910);
+        sf_mmap_EGSDebugAssert(1, 0, sf_mmap_file_8013DD84, SF_MENU_LINE_MAP_A);
     }
     if (gObjectives->count >= 9) {
-        sf_mmap_EGSDebugAssert(1, 0, sf_mmap_file_8013DD84, 3911);
+        sf_mmap_EGSDebugAssert(1, 0, sf_mmap_file_8013DD84, SF_MENU_LINE_MAP_B);
     }
     if (sf_mmap_maps_801460E0[sf_mmap_sysinfo_80130C88.level] == 0) {
         gObjectives->unk_1C = 0;
@@ -2820,7 +2844,7 @@ void MenuMapUpdatePlayerArrow(sint32 count)
         sf_menu_handlers_8013DD44[sf_menu_current_8014629C](cursor);
         return;
     }
-    sf_marrow_title_8014644E[0] = sf_marrow_TextAddPersistentString(sf_marrow_text_80145D80, sf_menu_strings_80146454 + 0x372C, -57, -17);
+    sf_marrow_title_8014644E[0] = sf_marrow_TextAddPersistentString(sf_marrow_text_80145D80, sf_menu_strings_80146454 + SF_MENU_MAP_TITLE_SPRITE * 44, -57, -17);
     if (sf_marrow_title_8014644E[0] != 0xFFFF) {
         sf_marrow_TextSetStringSpeed(sf_marrow_title_8014644E[0], 0x2000);
         sf_marrow_TextSetStringJustification(sf_marrow_title_8014644E[0], 0);
@@ -2931,7 +2955,7 @@ void MenuMapRefresh(sint32 cursor)
             map = 0xFF;
         }
         if (sf_menu_position_title_id_8014644E[0] == 0xFFFF) {
-            chars = sf_menu_strings_80146454 + 0x372C;
+            chars = sf_menu_strings_80146454 + SF_MENU_MAP_TITLE_SPRITE * 44;
             if (sf_menu_cursor_80145DA4 == 0) {
                 sf_menu_position_title_id_8014644E[0] = TextAddPersistentString(sf_marrow_text_80145D80, chars, -0x39, -0x11);
             } else {
@@ -3055,6 +3079,10 @@ void MenuRefreshHeading(sint32 first, sint32 second)
     extern void sf_mhead_TextRemoveWindowNow(uint8 window);
     extern sint32 sf_mhead_sprintf(char *out, char *format, ...);
     extern char *sf_mhead_strcpy(char *out, char *text);
+#if SF_PAL_VIDEO
+    extern uint8 sf_mhead_TextAddWindow(sint32 x, sint32 y, sint32 w, sint32 h);
+    extern void sf_mhead_TextSetWindowColor(uint8 window, sint32 r, sint32 g, sint32 b);
+#endif
     extern void sf_mhead_TextSetWindowJustification(uint8 window, sint32 justify);
     extern uint16 sf_mhead_TextAddString(uint8 window, char *text, sint32 limit, void *pool);
     extern void sf_mhead_TextStringMakeNoise(uint16 id, sint32 a);
@@ -3091,11 +3119,28 @@ void MenuRefreshHeading(sint32 first, sint32 second)
         sf_mhead_strcpy(title, sf_mhead_labels_80145D30[first]);
     }
     pool = sf_mhead_pool_80146458;
+#if defined(SF_VERSION_PAL_E)
+    sf_mhead_window_80145DA2 = sf_mhead_TextAddWindow(-140, 80, 165, 10);
+    sf_mhead_TextSetWindowColor(sf_mhead_window_80145DA2, 130, 160, 200);
+#elif SF_PAL_VIDEO
+    if (first == 7) {
+        sf_mhead_window_80145DA2 = sf_mhead_TextAddWindow(-140, 72, 165, 18);
+    } else {
+        sf_mhead_window_80145DA2 = sf_mhead_TextAddWindow(-140, 80, 165, 10);
+    }
+    sf_mhead_TextSetWindowColor(sf_mhead_window_80145DA2, 130, 160, 200);
+#endif
     sf_mhead_TextSetWindowJustification(sf_mhead_window_80145DA2, 0);
     id = sf_mhead_TextAddString(sf_mhead_window_80145DA2, title, -1, pool);
     sf_mhead_TextStringMakeNoise(id, 1);
-    if (pool + sf_mhead_TextStringLength(id, 1) * 44 > sf_mhead_pool_80146458 + 1100) {
-        sf_mhead_EGSDebugAssert(1, 0, sf_mhead_file_8013DD84, 1159);
+#if SF_PAL_VIDEO
+    pool += sf_mhead_TextStringLength(id, 1) * 44;
+    if (pool > sf_mhead_pool_80146458 + SF_MENU_HEADING_SPRITES * 44)
+#else
+    if (pool + sf_mhead_TextStringLength(id, 1) * 44 > sf_mhead_pool_80146458 + SF_MENU_HEADING_SPRITES * 44)
+#endif
+    {
+        sf_mhead_EGSDebugAssert(1, 0, sf_mhead_file_8013DD84, SF_MENU_LINE_HEADING);
     }
 }
 
@@ -3157,7 +3202,7 @@ void MenuJoyMapHandleInput(uint16 pressed)
 {
     struct MenuItem { sint32 count; char **strings; uint16 *textIds; };
     extern sint32 sf_menu_cursor_80145DA4;
-    extern struct MenuItem sf_menu_joy_items_801461C0[14];
+    extern struct MenuItem sf_menu_joy_items_801461C0[SF_MENU_PAD_LAST + 1];
     extern char sf_menu_text_8013D634[];
     extern uint8 sf_menu_code_801463D4[9];
     extern uint8 sf_menu_codes_801463E0[2][9];
@@ -3198,7 +3243,9 @@ void MenuJoyMapHandleInput(uint16 pressed)
     case 9:
     case 10:
     case 11:
+#if !SF_PAL_VIDEO
     case 12:
+#endif
         action = sf_menu_cursor_80145DA4 - 4;
         for (i = 0; i < 8; i++) {
             if (BitTest(&pressed, i)) {
@@ -3264,7 +3311,7 @@ void MenuJoyMapHandleInput(uint16 pressed)
             MenuSetupJoyMapItems();
         }
         break;
-    case 13:
+    case SF_MENU_PAD_LAST:
         if (BitTest(&pressed, 6)) {
             switch (sf_menu_joystate_801463F4) {
             case 2:

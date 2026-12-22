@@ -6,7 +6,7 @@ uint32 sf_BaseextObjectivesIncomplete(sint16 entity, sint16 action)
     (void)entity;
     (void)action;
     sf_SysPlayXA(26, 0, 1);
-    return *SF_DRAFT_PTR(uint32, SF_BASEEXT_OBJECTIVES_INCOMPLETE_MSG_ADDRESS);
+    return *SF_GUEST_VIEW(uint32, SF_BASEEXT_OBJECTIVES_INCOMPLETE_MSG_ADDRESS, gObjectivesIncompleteMsg);
 }
 
 uint32 sf_BaseextGetObjectText(sint16 index, sint16 ignored)
@@ -16,31 +16,31 @@ uint32 sf_BaseextGetObjectText(sint16 index, sint16 ignored)
     (void)ignored;
     if (index != 666) {
         definition = SF_DRAFT_PTR(SfLevelObjectRecord76,
-            *SF_DRAFT_PTR(uint32, SF_BASEEXT_OBJECTS_INFO_ADDRESS) + 76u * (uint32)(sint32)index)->definition_00;
+            *SF_GUEST_VIEW(uint32, SF_BASEEXT_OBJECTS_INFO_ADDRESS, gameObjectsInfo) + 76u * (uint32)(sint32)index)->definition_00;
         class_id = SF_DRAFT_PTR(SfLevelModelRecord20,
-            *SF_DRAFT_PTR(uint32, SF_BASEEXT_MODEL_INFO_ADDRESS) + 20u * definition)->class_00;
+            *SF_GUEST_VIEW(uint32, SF_BASEEXT_MODEL_INFO_ADDRESS, gameObjectsModelInfo) + 20u * definition)->class_00;
     } else
         class_id = 666;
     if (class_id == 88)
-        return *SF_DRAFT_PTR(uint32, SF_BASEEXT_CLASS88_TEXT_ADDRESS);
+        return *SF_GUEST_VIEW(uint32, SF_BASEEXT_CLASS88_TEXT_ADDRESS, BaseextClass88Text);
     if (class_id == 29 || class_id == 124)
-        return *SF_DRAFT_PTR(uint32, SF_BASEEXT_CLASS29_124_TEXT_ADDRESS);
+        return *SF_GUEST_VIEW(uint32, SF_BASEEXT_CLASS29_124_TEXT_ADDRESS, BaseextClass29Or124Text);
     return 0;
 }
 
 void sf_BaseextCompleteObjective1(sint16 entity)
 {
     (void)entity;
-    if (!*SF_DRAFT_PTR(uint8, SF_BASEEXT_MISSION_FAILED_ADDRESS))
-        sf_SaveInternalTimer(*SF_DRAFT_PTR(uint32, SF_BASEEXT_ALERT_TICK_ADDRESS));
+    if (!*SF_GUEST_VIEW(uint8, SF_BASEEXT_MISSION_FAILED_ADDRESS, gMissionFailed))
+        sf_SaveInternalTimer(*SF_GUEST_VIEW(uint32, SF_BASEEXT_ALERT_TICK_ADDRESS, BaseextAlertTick));
     sf_LevelObjectiveComplete(1);
 }
 
 void sf_BaseextAlert(void)
 {
-    uint32 saved = *SF_DRAFT_PTR(uint32, SF_BASEEXT_ALERT_TICK_ADDRESS);
+    uint32 saved = *SF_GUEST_VIEW(uint32, SF_BASEEXT_ALERT_TICK_ADDRESS, BaseextAlertTick);
 
-    if (saved == 0 || saved >= *SF_DRAFT_PTR(uint32, SF_BASEEXT_SYSTEM_TICK_ADDRESS)) {
+    if (saved == 0 || saved >= *SF_GUEST_VIEW(uint32, SF_BASEEXT_SYSTEM_TICK_ADDRESS, gSystemTick)) {
         sf_BaseextProcessObjects(0);
     }
 }
@@ -80,7 +80,7 @@ void sf_BaseextPlaySong15(void)
 
 sint32 sf_BaseextLinkedObjectFlag5(sint16 index)
 {
-    SfOverlayObject76 *objects = SF_DRAFT_PTR(SfOverlayObject76, *SF_DRAFT_PTR(uint32, SF_BASEEXT_OBJECTS_INFO_ADDRESS));
+    SfOverlayObject76 *objects = SF_DRAFT_PTR(SfOverlayObject76, *SF_GUEST_VIEW(uint32, SF_BASEEXT_OBJECTS_INFO_ADDRESS, gameObjectsInfo));
     sint32 result = 1;
     sint32 link = objects[index].link_30;
     if (link != -1)
@@ -90,16 +90,28 @@ sint32 sf_BaseextLinkedObjectFlag5(sint16 index)
 
 void sf_BaseextObjectivesRemainingA(void)
 {
+#if SF_PAL_VIDEO
+    extern char *BaseextCountTextsA[3]; /* title, plural and singular formats */
+
+    sf_StringObjectiveObjectsRemaining2(SF_BASEEXT_REMAINING_A_TEXT_GUEST, (uint32)BaseextCountTextsA[0], (uint32)BaseextCountTextsA[1], (uint32)BaseextCountTextsA[2], BaseextRemainingCounts[3], BaseextRemainingCounts[2]);
+#else
     sf_StringObjectiveObjectsRemaining2(SF_BASEEXT_REMAINING_A_TEXT_GUEST, SF_DRAFT_PTR(uint32, SF_BASEEXT_REMAINING_A_WORDS_ADDRESS)[0],
                                         SF_DRAFT_PTR(uint32, SF_BASEEXT_REMAINING_A_WORDS_ADDRESS)[2], SF_BASEEXT_REMAINING_FORMAT_GUEST,
                                         SF_DRAFT_PTR(uint32, SF_BASEEXT_REMAINING_COUNTS_ADDRESS)[3], SF_DRAFT_PTR(uint32, SF_BASEEXT_REMAINING_COUNTS_ADDRESS)[2]);
+#endif
 }
 
 void sf_BaseextObjectivesRemainingB(void)
 {
+#if SF_PAL_VIDEO
+    extern char *BaseextCountTextsB[3]; /* title, plural and singular formats */
+
+    sf_StringObjectiveObjectsRemaining2(SF_BASEEXT_REMAINING_B_TEXT_GUEST, (uint32)BaseextCountTextsB[0], (uint32)BaseextCountTextsB[1], (uint32)BaseextCountTextsB[2], BaseextRemainingCounts[1], BaseextRemainingCounts[0]);
+#else
     sf_StringObjectiveObjectsRemaining2(SF_BASEEXT_REMAINING_B_TEXT_GUEST, SF_DRAFT_PTR(uint32, SF_BASEEXT_REMAINING_B_WORDS_ADDRESS)[0],
                                         SF_DRAFT_PTR(uint32, SF_BASEEXT_REMAINING_B_WORDS_ADDRESS)[1], SF_BASEEXT_REMAINING_FORMAT_GUEST,
                                         SF_DRAFT_PTR(uint32, SF_BASEEXT_REMAINING_COUNTS_ADDRESS)[1], SF_DRAFT_PTR(uint32, SF_BASEEXT_REMAINING_COUNTS_ADDRESS)[0]);
+#endif
 }
 
 void sf_iBaseextDetonateExplosives(uint32 object)
@@ -114,5 +126,5 @@ void sf_iBaseextDetonateExplosives(uint32 object)
 void sf_BaseextRemoveFlashlightObject(uint32 object)
 {
     sf_MovementRemoveGobj(object);
-    sf_EGSDisplayFlashlightOff(SF_DRAFT_PTR(SfOverlayObject76, *SF_DRAFT_PTR(uint32, SF_BASEEXT_OBJECTS_INFO_ADDRESS))[SF_DRAFT_PTR(SfBaseextObject, object)->index_02].link_30);
+    sf_EGSDisplayFlashlightOff(SF_DRAFT_PTR(SfOverlayObject76, *SF_GUEST_VIEW(uint32, SF_BASEEXT_OBJECTS_INFO_ADDRESS, gameObjectsInfo))[SF_DRAFT_PTR(SfBaseextObject, object)->index_02].link_30);
 }

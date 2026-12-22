@@ -67,7 +67,9 @@ uint32 sf_funcEvSpNewcardx(void)
 
 uint32 sf_MovieSetLoopFlag(uint8 flag)
 {
-    *SF_DRAFT_PTR(uint8, SF_MOVIE_LOOP_FLAG_BYTE_ADDRESS) = flag;
+    extern uint8 SfMovieLoopFlag; /* authored name */
+
+    *SF_GUEST_VIEW(uint8, SF_MOVIE_LOOP_FLAG_BYTE_ADDRESS, SfMovieLoopFlag) = flag;
     return 0u;
 }
 

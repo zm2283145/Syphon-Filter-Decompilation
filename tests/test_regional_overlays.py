@@ -238,6 +238,9 @@ def test_native_reference_normalization_preserves_branch_and_non_address_constan
     assert edges(jump(0x80020004)) != edges(jump(0x80020008))
 
 
+JAPAN = (458, 150036)  # matched overlay routines and bytes
+
+
 def report_fixture():
     import sys
     sys.path.insert(0, str(ROOT / 'regional/tools'))
@@ -282,8 +285,8 @@ def test_canonical_overlay_summary_preserves_core_and_labels_the_unknown_remaind
     result = reporter.summary(version, report, ledger)
     assert result['main_matched_bytes'] == (sum(f['size'] for f in ledger['functions'])
                                             + sum(r['size'] for r in library.sdk_functions(version, ledger)))
-    assert (result['overlay_matched_bytes'], result['overlay_code_bytes']) == (147236, 192044)
-    assert (result['overlay_matched_functions'], result['overlay_functions']) == (413, 523)
+    assert (result['overlay_matched_bytes'], result['overlay_code_bytes']) == (JAPAN[1], 192044)
+    assert (result['overlay_matched_functions'], result['overlay_functions']) == (JAPAN[0], 523)
     assert result['overlay_unmapped_file_bytes'] == 332736 - 192044  # every listed routine is mapped, matched or not
     assert result['overlay_unknown_data_and_padding'] is True
     alias = next(v for v in library.load_versions() if v.get('identity_alias_of'))

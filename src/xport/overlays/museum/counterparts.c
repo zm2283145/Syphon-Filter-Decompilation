@@ -243,7 +243,11 @@ void sf_MuseumLevelInit(sint32 mode)
     extern sint16 sf_museum_npc_id_80116AAE;
     extern sint16 sf_museum_npc2_id_80116B00;
     extern struct SfMuModel *sf_museum_models_80116B98;
+#if SF_PAL_VIDEO
+    extern char *SfJpObjectiveCountMsg;
+#else
     extern uint8 sf_museum_text_80130130[];
+#endif
     extern sint32 sf_museum_npc2_text_80147C28;
     extern struct SfMuTexts sf_museum_data_80147C30;
     extern sint16 sf_museum_switch_80147D30;
@@ -292,7 +296,11 @@ void sf_MuseumLevelInit(sint32 mode)
 
     sf_museum_switch_80147D30 = -1;
     sf_museum_alarm_80147D34 = 0;
+#if SF_PAL_VIDEO
+    sf_museum_data_80147C30.texts_04[1] = SfJpObjectiveCountMsg;
+#else
     sf_museum_data_80147C30.texts_04[1] = sf_museum_text_80130130;
+#endif
     sf_museum_SaveObjectivesNTimersReinit(&sf_museum_data_80147C30, 0);
     if (sf_museum_objective_8011699C->count_18 == 0) {
         sf_museum_LevelObjectiveAdd(0, -1);

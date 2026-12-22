@@ -26,6 +26,8 @@ from embedded_assets import core_code_size
 from matching import coverage, function_spans
 sys.path.insert(0, str(ROOT / 'regional/overlays'))
 import reporting as overlays
+sys.path.insert(0, str(ROOT / 'regional/data'))
+import data_report
 
 
 def relative(path):
@@ -101,11 +103,17 @@ def summary(version, report, ledger):
     if asm:
         result.update(main_original_inline_asm_functions=len(asm), main_original_inline_asm_bytes=sum(
             int(b, 16) - int(a, 16) for f in asm for a, b in f['original_inline_asm_ranges']))
+    data = data_report.check(version, report)  # reported apart from code
+    if data:
+        result.update(data)
     overlay = overlays.check(version, report)
     if (int(report['measures']['total_code']) != int(measures['total_code']) + (overlay or {}).get('overlay_code_bytes', 0)
             or int(report['measures'].get('matched_code', 0)) != matched + (overlay or {}).get('overlay_matched_bytes', 0)
-            or int(report['measures'].get('total_data', 0)) or int(report['measures'].get('matched_data', 0))):
-        raise ValueError('Regional global totals do not equal the independent core and overlay categories')
+            or int(report['measures'].get('total_data', 0)) != (data or {}).get('main_data_bytes', 0)
+            + (overlay or {}).get('overlay_data_bytes', 0)
+            or int(report['measures'].get('matched_data', 0)) != (data or {}).get('main_data_matched_bytes', 0)
+            + (overlay or {}).get('overlay_data_matched_bytes', 0)):
+        raise ValueError('Regional global totals do not equal the independent core, data and overlay categories')
     if overlay:
         result.update(overlay)
     return result
@@ -153,10 +161,13 @@ def generate(version, executable):
         if slot['recovered']:
             unit['base_path'] = str((sdk_bases[name] if name in sdk_bases else build / name / 'base.elf').resolve())
         units.append(unit)
+    units.extend(data_report.units(version, build, image, data_report.rebuild(version, build)))
     overlays.rebuild(version, build)
     units.extend(overlays.units(version, build))
+    units.extend(data_report.overlay_units(version, build, data_report.rebuild_overlays(version, build)))
     project = dict(build_target=False, build_base=False, units=units,
-                   progress_categories=[dict(id='core', name='Main executable')] + overlays.categories(overlays.scope(version)))
+                   progress_categories=[dict(id='core', name='Main executable')]
+                   + ([data_report.CATEGORY] if data_report.load(version) else []) + overlays.categories(overlays.scope(version)))
     write_json(build / 'objdiff.json', project)
     report_path = build / 'report.json'
     subprocess.run([str(bootstrap()), 'report', 'generate', '-p', str(build), '-o', str(report_path),
@@ -233,8 +244,10 @@ def verify(version):
     if sorted((r['name'], r['compiled_sha256']) for r in built['functions'] if r['exact']) != sorted(
             (f['name'], f['target_sha256']) for f in ledger['functions']):
         raise ValueError(version['version'] + ': rebuilt code differs from the regional ledger')
+    data_report.rebuild(version, BUILD / version['version'])
     overlays.rebuild(version, BUILD / version['version'])
     overlays.rebuilt(version, BUILD / version['version'])
+    data_report.rebuild_overlays(version, BUILD / version['version'])
     out = ROOT / 'local/build/bytematch' / version['version']
     out.mkdir(parents=True, exist_ok=True)
     (out / 'report.json').write_bytes(raw)

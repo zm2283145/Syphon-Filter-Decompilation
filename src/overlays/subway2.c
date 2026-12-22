@@ -309,7 +309,11 @@ void iSubway2Init(sint32 mode)
     extern uint8 sf_s2init_b_801478CC;
     extern struct SfS2Texts sf_s2init_data_8014788C;
     extern struct SfS2Objectives *sf_s2init_objectives_8011699C;
+#if SF_PAL_VIDEO
+    extern char *SfRescueMsg;
+#else
     extern uint8 sf_s2init_msg_80127D70[];
+#endif
     extern uint8 sf_s2init_reload_80116AF0;
     extern void (*sf_s2init_moviecb_80115C80)();
     extern uint8 sf_s2init_bigfire_8011692C;
@@ -365,7 +369,11 @@ void iSubway2Init(sint32 mode)
     if (sf_s2init_objectives_8011699C->count_18 == 0) {
         sf_s2init_LevelObjectiveAdd(2, -1);
     }
+#if SF_PAL_VIDEO
+    sf_s2init_data_8014788C.texts_04[2] = SfRescueMsg;
+#else
     sf_s2init_data_8014788C.texts_04[2] = sf_s2init_msg_80127D70;
+#endif
     if (mode == 3 || sf_s2init_reload_80116AF0) {
         sf_s2init_StartGenerators();
     } else {

@@ -37,15 +37,27 @@ sint32 LevspecStatusMessage(sint16 id)
 /* Authored name; prototype static helper has no MAP symbol. */
 void LevspecObjectiveCount1(void)
 {
+#if SF_PAL_VIDEO
+    extern char *LevspecCountTexts1[3]; /* title, plural and singular formats */
+
+    StringObjectiveObjectsRemaining2(sf_levspec_text_80147630, (sint32)LevspecCountTexts1[0], (sint32)LevspecCountTexts1[1], (void *)LevspecCountTexts1[2], sf_levspec_word_801476B4, sf_levspec_word_801476B0);
+#else
     StringObjectiveObjectsRemaining2(sf_levspec_text_80147630, sf_levspec_word_801475EC, sf_levspec_word_80116318,
                                      sf_levspec_format_80146634, sf_levspec_word_801476B4, sf_levspec_word_801476B0);
+#endif
 }
 
 /* Authored name; prototype static helper has no MAP symbol. */
 void LevspecObjectiveCount2(void)
 {
+#if SF_PAL_VIDEO
+    extern char *LevspecCountTexts2[3]; /* title, plural and singular formats */
+
+    StringObjectiveObjectsRemaining2(sf_levspec_text_80147670, (sint32)LevspecCountTexts2[0], (sint32)LevspecCountTexts2[1], (void *)LevspecCountTexts2[2], sf_levspec_word_801476BC, sf_levspec_word_801476B8);
+#else
     StringObjectiveObjectsRemaining2(sf_levspec_text_80147670, sf_levspec_word_801475F0, sf_levspec_word_80116318,
                                      sf_levspec_format_80146634, sf_levspec_word_801476BC, sf_levspec_word_801476B8);
+#endif
 }
 
 /* Authored name; prototype static helper has no MAP symbol. */
@@ -103,13 +115,22 @@ void LevspecCameraCut(sint16 index)
 /* Authored name; prototype static helper has no MAP symbol. */
 void LevspecObjectHit(sint16 index)
 {
+#if SF_PAL_VIDEO
+    extern void StringInteractObjectsRemaining(char *out, char *many, char *one, sint32 left);
+    extern char LevspecHitText[];
+    extern char *LevspecHitFormats[2]; /* plural and singular */
+#endif
     uint8 *o = *(uint8 **)((uint8 *)SF_LEVEL_INVISIBLE_OBJECT(index) + 0x34);
     if (*(sint16 *)(*(uint8 **)(o + 0x18) + 8) <= 0)
         return;
     sf_levspec_word_801476BC++;
     sub_8006BC98(0, 0x17, (sint32)(uintptr_t)o, 0);
     if (sf_levspec_word_801476BC < sf_levspec_word_801476B8) {
+#if SF_PAL_VIDEO
+        StringInteractObjectsRemaining(LevspecHitText, LevspecHitFormats[0], LevspecHitFormats[1], sf_levspec_word_801476B8 - sf_levspec_word_801476BC);
+#else
         sub_8008B9B4(sf_levspec_word_801475F8, sf_levspec_word_801476B8 - sf_levspec_word_801476BC);
+#endif
         LevspecObjectiveCount2();
     } else {
         LevspecObjectiveCount2();
@@ -122,6 +143,11 @@ void LevspecObjectHit(sint16 index)
 /* Authored name; no prototype MAP counterpart. */
 void LevspecObjectKilled(sint16 index, sint16 killer)
 {
+#if SF_PAL_VIDEO
+    extern void StringInteractObjectsRemaining(char *out, char *many, char *one, sint32 left);
+    extern char LevspecKilledText[];
+    extern char *LevspecKilledFormats[2]; /* plural and singular */
+#endif
     sint32 cls;
     if (index != 0x29A)
         cls = SF_LEVEL_INVISIBLE_MODEL(SF_LEVEL_INVISIBLE_OBJECT(index)->definition_00)->class_00;
@@ -130,7 +156,11 @@ void LevspecObjectKilled(sint16 index, sint16 killer)
     if (cls == 0x65) {
         sf_levspec_word_801476B4++;
         if (sf_levspec_word_801476B4 < sf_levspec_word_801476B0) {
+#if SF_PAL_VIDEO
+            StringInteractObjectsRemaining(LevspecKilledText, LevspecKilledFormats[0], LevspecKilledFormats[1], sf_levspec_word_801476B0 - sf_levspec_word_801476B4);
+#else
             sub_8008B9B4(sf_levspec_word_801475F4, sf_levspec_word_801476B0 - sf_levspec_word_801476B4);
+#endif
             LevspecObjectiveCount1();
         } else {
             LevspecObjectiveCount1();
@@ -178,7 +208,11 @@ void iChurchInit(void)
     extern sint32 sf_levspec_word_801476B4;
     extern sint32 sf_levspec_word_801476B8;
     extern sint32 sf_levspec_word_801476BC;
+#if SF_PAL_VIDEO
+    extern char *SfJpObjectiveCountMsg;
+#else
     extern char sf_levspec_text_80130130[];
+#endif
 #define SF_LS_OBJ ((struct SfLsObjectiveState *)gObjectives)
     extern sint16 sf_levspec_level_80130C88;
     extern sint32 gLevelGameObjCount;
@@ -208,7 +242,11 @@ void iChurchInit(void)
     sf_levspec_word_801476BC = 0;
     sf_levspec_objectives_80147608.texts_04[0] = (char *)sf_levspec_text_80147630;
     sf_levspec_objectives_80147608.texts_04[1] = (char *)sf_levspec_text_80147670;
+#if SF_PAL_VIDEO
+    sf_levspec_objectives_80147608.texts_04[2] = SfJpObjectiveCountMsg;
+#else
     sf_levspec_objectives_80147608.texts_04[2] = sf_levspec_text_80130130;
+#endif
     SaveObjectivesNTimersReinit(&sf_levspec_objectives_80147608, 0);
     if (SF_LS_OBJ->loaded_18 == 0) {
         LevelObjectiveAdd(0, -1);

@@ -14,11 +14,11 @@
    "size": 360,
    "target_sha256": "4336cb0f992dfc5334a0b114ada67e0c86796591af9f0d2558df5c7afbfced55"
   },
-  "same_bank_calls_checked": 21,
-  "functions": 33,
-  "bytes": 23220,
-  "us_functions": 50,
-  "us_bytes": 33012
+  "same_bank_calls_checked": 30,
+  "functions": 36,
+  "bytes": 23368,
+  "bank_functions": 50,
+  "bank_bytes": 33448
  },
  "skipped": [
   {
@@ -50,8 +50,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "6ba19cd97846e9271ce1ea55e9a291d1db23e5234778c0d7be423ac4ff2a8123",
     "load_address": "0x8014c750",
-    "us_address": "0x8014c500",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014c500"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -189,8 +189,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "2f44218829e7cca3e3e50eb4d7af4e74813edbdcdd2bf2490a304bdbe8c24fd3",
     "load_address": "0x8014c750",
-    "us_address": "0x8014c834",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014c834"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -294,8 +294,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "c40361826a7328ee07e139e79785ce6d4d7f5917119739336068f41972bd69b2",
     "load_address": "0x8014c750",
-    "us_address": "0x8014c94c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014c94c"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -399,8 +399,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "9ab5e80e6b0b3a6b6e0926d22cd5aa006f21775ecf3ebb00aef982a25adebb04",
     "load_address": "0x8014c750",
-    "us_address": "0x8014cc70",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014cc70"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -552,8 +552,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "1d665ac93cbd84669f5ecff22e8b9c49dd51a5abcfc733813e3041e5d3fea98e",
     "load_address": "0x8014c750",
-    "us_address": "0x8014d4f4",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014d4f4"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -604,6 +604,101 @@
     "build": "ntsc-j",
     "version": "SLPS_022.16_MAIN",
     "bank": "INIT",
+    "name": "ClearHeapBelow",
+    "address": "0x8014ddf8",
+    "size": 104,
+    "file_offset": 5800,
+    "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
+    "target_sha256": "d9e80c15a41504544e86f1f91c1801f290b0775177b22703158f7aea4bebe2b7",
+    "load_address": "0x8014c750",
+    "located": "regional_inventory",
+    "us_address": "0x8014d744"
+   },
+   "bank": "INIT",
+   "header": "include/sf/overlay_init.h",
+   "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+   "function": {
+    "name": "ClearHeapBelow",
+    "guest_name": "sf_ClearHeapBelow",
+    "address": "0x8014ddf8",
+    "size": 104,
+    "target_sha256": "d9e80c15a41504544e86f1f91c1801f290b0775177b22703158f7aea4bebe2b7",
+    "native_source": "src/overlays/init.c",
+    "native_body_sha256": "70843d8291976aa643213bc47f83af0ba9912229bc7f70791ce20c9fd007124a",
+    "guest_source": "src/xport/overlays/init/counterparts.c",
+    "guest_body_sha256": "f5dcc7852b1d25e6997dd1179eb667bbc3a0367e08cbd832fb503b74ed8d1062",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [],
+    "external_functions": [
+     {
+      "name": "sf_init_EGSMemAvail",
+      "address": "0x800dea9c"
+     }
+    ],
+    "absolute_symbols": [
+     {
+      "name": "SfAbs_00009038",
+      "value": "0x0000e254",
+      "identity_evidence": "Retail INIT 0x8014D760 lui v0,0x1 / addiu v0,v0,-0x6FC8 materialises the link-time constant 0x9038 (absolute, not a RAM address) and shifts it right by 2 as a word count; the prototype ClearHeapBelow uses its absolute symbol D_5EE8 the same way."
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "ntsc-j",
+    "version": "SLPS_022.16_MAIN",
+    "bank": "INIT",
+    "name": "InitClearObjectives",
+    "address": "0x8014e800",
+    "size": 24,
+    "file_offset": 8368,
+    "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
+    "target_sha256": "354a354ac89f026dd51dcf515d10f8ff1d32f27d4f1c3ccc35fdadcf9abcc7c3",
+    "load_address": "0x8014c750",
+    "located": "regional_inventory",
+    "us_address": "0x8014e0b4"
+   },
+   "bank": "INIT",
+   "header": "include/sf/overlay_init.h",
+   "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+   "function": {
+    "name": "InitClearObjectives",
+    "guest_name": "sf_InitClearObjectives",
+    "address": "0x8014e800",
+    "size": 24,
+    "target_sha256": "354a354ac89f026dd51dcf515d10f8ff1d32f27d4f1c3ccc35fdadcf9abcc7c3",
+    "native_source": "src/overlays/init.c",
+    "native_body_sha256": "dbe59ba84d6faa9eeda334b5f228a0a44bb7001d344146d4a5019c9c95e2cdca",
+    "guest_source": "src/xport/overlays/init/leaves.c",
+    "guest_body_sha256": "7ebfa7ac8bd965cb92cea1fc03fc94e9ad92cac5790eb5cb2b6c9dc079c3fed9",
+    "compiler": "gcc-2.7.2-cdk",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gBriefings",
+      "address": "0x80117014",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gObjectives",
+      "address": "0x801170dc",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": []
+   }
+  },
+  {
+   "row": {
+    "build": "ntsc-j",
+    "version": "SLPS_022.16_MAIN",
+    "bank": "INIT",
     "name": "InitResetLevelDispatch",
     "address": "0x8014e818",
     "size": 236,
@@ -611,8 +706,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "1e146af9832dca1fdf8b2da6d478a044750d7fa8d0eba4b9606b7fbe61311ec5",
     "load_address": "0x8014c750",
-    "us_address": "0x8014e0cc",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014e0cc"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -768,8 +863,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "771a202e53a210342aecbbacc51b7016baa285d31a37ca80d7a3a04c226603f9",
     "load_address": "0x8014c750",
-    "us_address": "0x8014e8c0",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014e8c0"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -803,8 +898,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "bf76e150c428e00ca8e27cb35011a8503a04b64dd264321c4cd227b662bb06b2",
     "load_address": "0x8014c750",
-    "us_address": "0x8014eb54",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014eb54"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -843,8 +938,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "e7c39bf6de05d607a6139246ae538ea56d4132d6356c8814070cdfd912d0f1e6",
     "load_address": "0x8014c750",
-    "us_address": "0x8014ebd4",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014ebd4"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -936,8 +1031,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "a404de0b5a06e15ce77e830869bbb121199852159ecf5d3b6fa55a846953b4ef",
     "load_address": "0x8014c750",
-    "us_address": "0x8014edbc",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014edbc"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -983,8 +1078,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "fe428c0493aafeeb8d25716811eb72ecc8fa281e254e5d7d6f077fdaaef75c9e",
     "load_address": "0x8014c750",
-    "us_address": "0x8014ee38",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014ee38"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1038,8 +1133,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "37400b603e7fe59d5f89a62b2c1207cd1246f3182d62609b1f9675409d53c1ae",
     "load_address": "0x8014c750",
-    "us_address": "0x8014eed8",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014eed8"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1086,8 +1181,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "19d61bb46ce37072a3d575879ab69ef5118287d67369d44850cf936e928cda6b",
     "load_address": "0x8014c750",
-    "us_address": "0x8014f04c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014f04c"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1168,8 +1263,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "c411719bf6d45f887bc1fe6d9ac3412dab29500680e06480d2d00d8db7f648d0",
     "load_address": "0x8014c750",
-    "us_address": "0x8014f344",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014f344"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1219,8 +1314,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "9ca8ace2d7bfade50da68cba271f9e60bc90b7ecdb2c7e82c66e494290e5491f",
     "load_address": "0x8014c750",
-    "us_address": "0x8014f400",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014f400"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1263,8 +1358,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "cd3909fdf87c06aae223a9eb9d0a51c716d891380c7ed05c10ad43f00f0d38f5",
     "load_address": "0x8014c750",
-    "us_address": "0x8014f444",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014f444"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1315,8 +1410,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "631c7246f44b8967ea048be81cd33a7da7293ed7ef1fc85e426340b2247debb0",
     "load_address": "0x8014c750",
-    "us_address": "0x8014f5cc",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014f5cc"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1359,8 +1454,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "bb8a5de6ab860b5b65d86e4e05c319f55dc5ea80662c1a283c932948844a3206",
     "load_address": "0x8014c750",
-    "us_address": "0x8014f6d0",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014f6d0"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1418,8 +1513,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "15556505e810bc0f24d61327dcb96b184daf595207f5ef3db203d7b6cbe0b40c",
     "load_address": "0x8014c750",
-    "us_address": "0x8014f818",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014f818"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1483,8 +1578,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "78310b9ef15dc736c749fcf0314ba87ba6678a894d22c2853d7703742af93169",
     "load_address": "0x8014c750",
-    "us_address": "0x8014fa84",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014fa84"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1550,8 +1645,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "54ad99666b98f3281c7f089bc109b708b9301f0eb4fccfbbd34ca6e733095ecb",
     "load_address": "0x8014c750",
-    "us_address": "0x8014fca0",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014fca0"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1594,8 +1689,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "c0129dec5d9475477ceda19d804babde9bd9d7d43a5eb433b2f63f8e29a7563c",
     "load_address": "0x8014c750",
-    "us_address": "0x8014fd78",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014fd78"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1679,8 +1774,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "18f1c4032e570111681bef09ba39edd24ab6c6bbd67890e1e4c425fd1bb71f43",
     "load_address": "0x8014c750",
-    "us_address": "0x80150148",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80150148"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1744,8 +1839,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "106c20533463805177c2e8a8e2d640fa84c96bed48dd52c56d699d04a428ea09",
     "load_address": "0x8014c750",
-    "us_address": "0x801502f0",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801502f0"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1796,8 +1891,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "af57bdca69e7b2ddc0fb979723296f2b179f36705e06eea25f8ec2ce3e441f53",
     "load_address": "0x8014c750",
-    "us_address": "0x8015037c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8015037c"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1855,8 +1950,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "5793d69a78c04b7567891d2fdd2000fb0a5773f69f1ba1c30fd3185a5ba4057e",
     "load_address": "0x8014c750",
-    "us_address": "0x8015050c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8015050c"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1916,8 +2011,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "73df0a47b89474e248deff72342e0b31e9dd95d8117056ccddaccb4c919ab930",
     "load_address": "0x8014c750",
-    "us_address": "0x80150c64",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80150c64"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1969,18 +2064,18 @@
       "address": "0x8006e734"
      }
     ],
+    "forced_match": [
+     "shaping_local"
+    ],
     "rodata": {
      "address": "0x8014c9f0",
      "size": 284,
      "target_sha256": "2ca01477e6905cbc34ea96d6c69ef66eae24973807133d4c23dc4fa793e35997",
      "unowned_alignment_pad": {
       "bytes": 4,
-      "reason": "The 71 destinations occupy 284 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump table."
+      "reason": "The compiler rounds a table with an odd number of entries up to eight bytes. The zero word is not part of it."
      }
-    },
-    "forced_match": [
-     "shaping_local"
-    ]
+    }
    }
   },
   {
@@ -1995,8 +2090,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "74097613f779c1009bb8ca55292b42b07553a2fa653ddf420119c6ac5aec5721",
     "load_address": "0x8014c750",
-    "us_address": "0x80150e9c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80150e9c"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -2058,8 +2153,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "a8036f1d924f6ba16f593fde495ab9fd8ed31de349e6fece04c03439e66d1f54",
     "load_address": "0x8014c750",
-    "us_address": "0x80150fbc",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80150fbc"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -2272,10 +2367,52 @@
      }
     ],
     "forced_match": [
+     "asm_barrier",
      "block_barrier",
-     "shaping_local",
-     "asm_barrier"
+     "shaping_local"
     ]
+   }
+  },
+  {
+   "row": {
+    "build": "ntsc-j",
+    "version": "SLPS_022.16_MAIN",
+    "bank": "INIT",
+    "name": "InitSetReadyFlag",
+    "address": "0x801535c4",
+    "size": 20,
+    "file_offset": 28276,
+    "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
+    "target_sha256": "7137a382d5b4059bdd52036b2a32d827d6835582089b39d03f0434888f41b48f",
+    "load_address": "0x8014c750",
+    "located": "regional_inventory",
+    "us_address": "0x80152d58"
+   },
+   "bank": "INIT",
+   "header": "include/sf/overlay_init.h",
+   "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+   "function": {
+    "name": "InitSetReadyFlag",
+    "guest_name": "sf_InitSetReadyFlag",
+    "address": "0x801535c4",
+    "size": 20,
+    "target_sha256": "7137a382d5b4059bdd52036b2a32d827d6835582089b39d03f0434888f41b48f",
+    "native_source": "src/overlays/init.c",
+    "native_body_sha256": "34defaeeb5e47e970e51ae8c089a7a960de1c449fe5eee958144f31d20884a6e",
+    "guest_source": "src/xport/overlays/init/leaves.c",
+    "guest_body_sha256": "530cac0f6b7a0b67f84837cb2dc7a25c7d9e16695803a0c8c91f819f4fab8f8e",
+    "compiler": "gcc-2.7.2-cdk",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "InitReadyFlag",
+      "address": "0x80116834",
+      "size": 1,
+      "access_width": 1
+     }
+    ],
+    "external_functions": []
    }
   },
   {
@@ -2290,8 +2427,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "3261830e8421ba98dc2e39006b5d29bc2e378464d1e6c4ff2bf0519668e65a7d",
     "load_address": "0x8014c750",
-    "us_address": "0x801537ac",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801537ac"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -2369,7 +2506,7 @@
      "target_sha256": "995e891e158bbf6a3579780fd0d0704cc4ce45eb87371f03c9889862947a1276",
      "unowned_alignment_pad": {
       "bytes": 4,
-      "reason": "The 15 destinations occupy 60 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump table."
+      "reason": "The compiler rounds a table with an odd number of entries up to eight bytes. The zero word is not part of it."
      }
     }
    }
@@ -2386,8 +2523,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "a5a99d1b7bbb7446ffa9606c5629b4329ba9acd02f3d4c5d0d1364fcacea012e",
     "load_address": "0x8014c750",
-    "us_address": "0x801539a0",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801539a0"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -2457,8 +2594,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "38cb0a476af245db36165f1c7a5042c680dcd4385bed12ea94121b2628d150e1",
     "load_address": "0x8014c750",
-    "us_address": "0x80153a50",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80153a50"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -2561,8 +2698,8 @@
      }
     ],
     "forced_match": [
-     "block_barrier",
      "asm_barrier",
+     "block_barrier",
      "shaping_local"
     ]
    }
@@ -2579,8 +2716,8 @@
     "file_sha256": "de26019025c6810c229a7fe4358c70b3bc2bbaf170a17d4c30ac3841e3d46435",
     "target_sha256": "fe413d4750a4069e9df686ca93df7ff3824b5709e12ac0625edefad198f46c8c",
     "load_address": "0x8014c750",
-    "us_address": "0x8015421c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8015421c"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",

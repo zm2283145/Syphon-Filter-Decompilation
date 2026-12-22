@@ -87,26 +87,91 @@ Each release now has its own list of overlay routines,
 `regional/overlays/inventory.py`. The reports measure overlay code against
 that list, so unmatched routines count in the total.
 
-| Release | Matched | Release total |
-|---|---|---|
-| Italian | 417 / 150,504 | 523 / 191,540 |
-| English | 420 / 151,352 | 523 / 191,428 |
-| French | 417 / 150,504 | 523 / 191,532 |
-| German | 417 / 150,504 | 523 / 191,540 |
-| Spanish | 417 / 150,504 | 523 / 191,532 |
-| Japan | 413 / 147,236 | 523 / 192,044 |
+| Release | Game code, matched / total | PsyQ code in MOVIE | Together |
+|---|---|---|---|
+| Italian | 523 / 191,540 of 523 / 191,540 | 17 / 12,288 | 540 / 203,828 (100%) |
+| English | 523 / 191,428 of 523 / 191,428 | 17 / 12,288 | 540 / 203,716 (100%) |
+| French | 523 / 191,532 of 523 / 191,532 | 17 / 12,288 | 540 / 203,820 (100%) |
+| German | 523 / 191,540 of 523 / 191,540 | 17 / 12,288 | 540 / 203,828 (100%) |
+| Spanish | 523 / 191,532 of 523 / 191,532 | 17 / 12,288 | 540 / 203,820 (100%) |
+| Japan | 458 / 150,036 of 523 / 192,044 | not listed yet | 458 / 150,036 of 523 / 192,044 |
+
+This is code only. Data is below; linking comes later.
 
 * The tool finds routine boundaries from control flow. On the 17 US banks it
   reproduces all 522 ledger boundaries, and it writes nothing unless it does.
+* `prove_banks.py` now takes each routine's place and size from the inventory
+  and compiles the shared C with the release's own switch, so a routine may
+  differ in size from the US one. Native and guest C must both match. `--why`
+  prints the reason for each routine that does not.
+* PAL differences are in the shared sources behind `SF_PAL_VIDEO` or a release
+  switch. Most are screen positions, the memory card screens in TITLE, the
+  objective messages and the text layout in MENU. Shared values are in
+  `include/sf/regional_overlay_values.h`.
 * Every PAL release and Japan have one 32-byte routine in TITLE that the US
-  lacks. It is listed by address until its source is added.
+  lacks. PAL has it as `TitleCreateMissingCardFile`, listed in
+  `regional/overlays/regional_only.json` and counted only for the releases
+  named there.
+* **Forced matches:** `LevelLoadCallback` in INIT needs a `volatile` local in
+  Italian, French, German and Spanish. It is labelled in those bank files.
+  English does not need it. The audit now also checks each release's own source
+  text for unlabelled constructs, in MAIN and in the overlays.
+* **PsyQ code in MOVIE:** `movie_sdk.py` links the same 17 library modules as
+  the US proof at each release's addresses and compares them whole. The report
+  shows them under their own category, as the US report does. They are never
+  counted as C.
 * In Japan the tool could not pair US `LevelShowBriefing` with the 320-byte
   INIT routine at 0x8014dcb8. That routine is probably the same one rewritten,
   so check it by hand.
-* The list covers game code. The PsyQ code linked into MOVIE (12,288 bytes in
-  the US) is not listed yet, so it is still counted in
-  `overlay_unmapped_file_bytes`. That figure is now the file size minus all
-  listed code. Before, it ignored every transferred routine.
+
+## Data
+
+Matched data is a separate figure from matched code, and neither is linked
+data. `regional/data/matched/<VERSION>.json` lists the matched objects of
+MAIN and `regional/data/matched/overlays/<VERSION>.json` those of the 17
+overlays.
+
+| Release | MAIN data, matched / total | Overlay data, matched / total | Of MAIN: release's own source | Of overlays: release's own source |
+|---|---|---|---|---|
+| Italian | 101,360 / 101,360 | 56,600 / 56,600 | 5,060 | 21,949 |
+| English | 100,684 / 100,684 | 55,504 / 55,504 | 2,628 | 4,165 |
+| French | 101,264 / 101,264 | 56,784 / 56,784 | 4,952 | 22,045 |
+| German | 101,388 / 101,388 | 57,084 / 57,084 | 5,104 | 22,241 |
+| Spanish | 101,624 / 101,624 | 57,236 / 57,236 | 5,400 | 22,681 |
+
+MAIN data is `.rdata`, `.data` and `.sdata`. Overlay data is the initialized
+bytes before and after each overlay's code. The zero tail of an overlay file
+is cleared memory and is left out, as in the US.
+
+How an object is matched (`regional/data/prove_data.py`):
+
+* The source is compiled with the release's own switch. Most objects use the
+  US files in `src/data` unchanged.
+* The address comes from the release's symbols, from a pointer in an object
+  already placed, or from the neighbouring object. The bytes outside pointers
+  must be equal there.
+* Every pointer must name the right thing: a placed data object, a matched
+  routine, a known global, or a label inside the matching routine. One
+  unexplained pointer leaves the whole object unmatched.
+* `report_regional.py` compiles and links all of it again without the original
+  file and compares fingerprints. The CI job does the same.
+
+**Texts and tables of one release** are in `src/data/regional` (MAIN) and
+`src/data/regional/overlay`. They were transcribed from the original by a
+script, in the same way as the US data files: texts are C strings, pointers
+name their target, and other values are numbers. What the numbers mean is not
+worked out yet. `prove_data.py` rejects a source that writes an address as a
+number. No original file is copied into the source.
+
+* `pal_common.c` and `<bank>_common.c` hold what is the same in all five
+  releases. Names with `SfPalI_`, `SfPalE_`, `SfPalF_`, `SfPalG_` and
+  `SfPalS_` belong to one release and end in its address.
+* In a few overlays the last text is followed by one or two bytes that the
+  original linker left behind. The source writes them out with a comment.
+* The briefing table in INIT points into the data of the level overlays, so match
+  INIT after the others.
+* Still without a match or a list: `TCACHE.OVL` (36,864 bytes: a 4-byte id, 4
+  unexplained bytes and a zero tail) and the 132 bytes inside `.text`.
 
 ## For the Japan work
 
@@ -131,9 +196,14 @@ that list, so unmatched routines count in the total.
   at 0x800c7d7c, `SfFlatLightOff` at 0x800d3180, `gSortInfo` at 0x800d35f8 and
   `lowColor` at 0x800d3d54. Add `--write` to record them. This work did not
   change the Japan ledger.
-* **Forced labels:** `ParticleUpdateMovement` and `SetSoundVol` still carry
-  `block_barrier` in Japan. The shared source no longer uses it, and
-  `tests/test_regional_forced_labels.py` fails until both labels are removed.
+* **Overlays:** the Japan bank files were proved again, because the shared
+  sources changed. 45 more routines match. `prove_banks.py --version
+  SLPS_022.16_MAIN --why` gives a reason for the rest. Many differ in one
+  word, a screen position, and may only need
+  `defined(SF_VERSION_NTSC_J)` in an existing branch.
+* **MOVIE library code:** in Japan `movie_sdk.py` does not find the PsyQ 4.3
+  `LIBMCRD` module, so another library version is linked there. The other
+  releases use 4.3.
 
 ## Ledger size
 
@@ -153,20 +223,13 @@ be its own commit after the Japan round is published.
 Matched code, matched data and linked bytes are three separate figures. Never
 present one as another.
 
-1. Publish the MAIN round above once the Japan round is on main.
-2. Finish the overlay code in all five releases.
-3. Match the data: MAIN first, then the overlays. Text and tables that differ
-   by region are matched from source for each release. Original bytes are never
-   copied into the source.
+1. MAIN code: done.
+2. Overlay code in all five releases: done.
+3. Data of MAIN and the overlays in all five releases: done, except the items
+   listed under Data.
 4. Finish the linking: all of MAIN, then each overlay, then every file compared
    with retail. Italian comes first because it has the most linked. The US
    joint link is the model.
 
 Each clean stage is published through the full gate, in turn with the Japan
 work.
-
-**Overlay banks in progress for PAL:** all 17. The source branches for every
-bank are written and are being proved on each release. They will be in the next
-PAL round. They test `SF_PAL_VIDEO`, so Japan can join a branch by adding
-`defined(SF_VERSION_NTSC_J)`. To avoid double work, the Japan side should wait
-for that round before it writes MENU, TITLE, INIT or objective-text branches.

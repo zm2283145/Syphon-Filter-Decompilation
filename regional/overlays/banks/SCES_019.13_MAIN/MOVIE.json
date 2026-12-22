@@ -14,13 +14,18 @@
    "size": 360,
    "target_sha256": "93d004662e8cca8e534080379d9430b18afebf4771d9320cc765452445533322"
   },
-  "same_bank_calls_checked": 14,
-  "functions": 13,
-  "bytes": 3364,
-  "us_functions": 20,
-  "us_bytes": 4512
+  "same_bank_calls_checked": 18,
+  "functions": 14,
+  "bytes": 3380,
+  "bank_functions": 20,
+  "bank_bytes": 4512
  },
  "skipped": [
+  {
+   "bank": "MOVIE",
+   "name": "MovieOutCallback",
+   "reason": "already credited by another regional proof"
+  },
   {
    "bank": "MOVIE",
    "name": "MovieSetDoubleDecodeBuffers",
@@ -34,11 +39,6 @@
   {
    "bank": "MOVIE",
    "name": "MovieOpen",
-   "reason": "already credited by another regional proof"
-  },
-  {
-   "bank": "MOVIE",
-   "name": "MovieOutCallback",
    "reason": "already credited by another regional proof"
   },
   {
@@ -65,8 +65,8 @@
     "file_sha256": "af4e62421408ea3fd286e2d7993f5a1c3b9216bb2a0af85ea272f539b95c9dab",
     "target_sha256": "1dc04289f278f606de217b27c7e4fe1545ae1c87007a493d6d40ce6d11548c05",
     "load_address": "0x8013e2d8",
-    "us_address": "0x8013d830",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8013d830"
    },
    "bank": "MOVIE",
    "header": "include/sf/overlay_movie.h",
@@ -136,8 +136,8 @@
     "file_sha256": "af4e62421408ea3fd286e2d7993f5a1c3b9216bb2a0af85ea272f539b95c9dab",
     "target_sha256": "dccabc3cda34daace7d57979b9b352b08f86b0989219b0c86d368aa60c888104",
     "load_address": "0x8013e2d8",
-    "us_address": "0x8013d8a0",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8013d8a0"
    },
    "bank": "MOVIE",
    "header": "include/sf/overlay_movie.h",
@@ -199,8 +199,8 @@
     "file_sha256": "af4e62421408ea3fd286e2d7993f5a1c3b9216bb2a0af85ea272f539b95c9dab",
     "target_sha256": "98ed0e4b0a47e248565a7b808e0d2af760e0caf5765c4d7772f2d7805ef2ad2c",
     "load_address": "0x8013e2d8",
-    "us_address": "0x8013d8e8",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8013d8e8"
    },
    "bank": "MOVIE",
    "header": "include/sf/overlay_movie.h",
@@ -254,8 +254,8 @@
     "file_sha256": "af4e62421408ea3fd286e2d7993f5a1c3b9216bb2a0af85ea272f539b95c9dab",
     "target_sha256": "b5d100be72b6c6148adfabfd939376cd99ceebba597b1d3dfe14a680d865489e",
     "load_address": "0x8013e2d8",
-    "us_address": "0x8013dbd0",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8013dbd0"
    },
    "bank": "MOVIE",
    "header": "include/sf/overlay_movie.h",
@@ -339,8 +339,8 @@
     "file_sha256": "af4e62421408ea3fd286e2d7993f5a1c3b9216bb2a0af85ea272f539b95c9dab",
     "target_sha256": "5bd0188cd3ac3ad77449f933433b0b6697e48878c784711dc2e344b8ea8371eb",
     "load_address": "0x8013e2d8",
-    "us_address": "0x8013dde0",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8013dde0"
    },
    "bank": "MOVIE",
    "header": "include/sf/overlay_movie.h",
@@ -400,8 +400,8 @@
     "file_sha256": "af4e62421408ea3fd286e2d7993f5a1c3b9216bb2a0af85ea272f539b95c9dab",
     "target_sha256": "06da2f72680f0a3b419fba72c5bf29d13186278b92402a0daa72f1651d7553af",
     "load_address": "0x8013e2d8",
-    "us_address": "0x8013de64",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8013de64"
    },
    "bank": "MOVIE",
    "header": "include/sf/overlay_movie.h",
@@ -448,8 +448,8 @@
     "file_sha256": "af4e62421408ea3fd286e2d7993f5a1c3b9216bb2a0af85ea272f539b95c9dab",
     "target_sha256": "a16305acdbbb50ec79d63e7d1f9caf02852f8c6e643a88ecd68ae570e6497d5b",
     "load_address": "0x8013e2d8",
-    "us_address": "0x8013e01c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8013e01c"
    },
    "bank": "MOVIE",
    "header": "include/sf/overlay_movie.h",
@@ -591,8 +591,8 @@
     "file_sha256": "af4e62421408ea3fd286e2d7993f5a1c3b9216bb2a0af85ea272f539b95c9dab",
     "target_sha256": "1ae29fee60bf0b06f6314de5188e0aa96d47816a1581ba0948d3813c86951f2c",
     "load_address": "0x8013e2d8",
-    "us_address": "0x8013e154",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8013e154"
    },
    "bank": "MOVIE",
    "header": "include/sf/overlay_movie.h",
@@ -699,6 +699,47 @@
     "build": "pal-i",
     "version": "SCES_019.13_MAIN",
     "bank": "MOVIE",
+    "name": "MovieSetLoopFlag",
+    "address": "0x8013eef0",
+    "size": 16,
+    "file_offset": 3096,
+    "file_sha256": "af4e62421408ea3fd286e2d7993f5a1c3b9216bb2a0af85ea272f539b95c9dab",
+    "target_sha256": "b84794c327e40696dd63a50f8952db19343b5216b19102483cb02ee22168d894",
+    "load_address": "0x8013e2d8",
+    "located": "regional_inventory",
+    "us_address": "0x8013e248"
+   },
+   "bank": "MOVIE",
+   "header": "include/sf/overlay_movie.h",
+   "header_sha256": "fb9662936f557bd5e49d2b66b427696a33885e1dbe0308ac5e87f4a042d9aac1",
+   "function": {
+    "name": "MovieSetLoopFlag",
+    "guest_name": "sf_MovieSetLoopFlag",
+    "address": "0x8013eef0",
+    "size": 16,
+    "target_sha256": "b84794c327e40696dd63a50f8952db19343b5216b19102483cb02ee22168d894",
+    "native_source": "src/overlays/movie.c",
+    "native_body_sha256": "4dc9b0589ee32a49dc3c9f1bac66fbe7463847ca47aa3718355e3c034c5786bc",
+    "guest_source": "src/xport/overlays/movie/leaves.c",
+    "guest_body_sha256": "7e14250be27a47ae05f01faf95b3bdeffc7608289e0e583672ebcd1c94006d2a",
+    "compiler": "gcc-2.7.2-cdk",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "SfMovieLoopFlag",
+      "address": "0x801426d5",
+      "size": 1,
+      "access_width": 1
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-i",
+    "version": "SCES_019.13_MAIN",
+    "bank": "MOVIE",
     "name": "MovieRewind",
     "address": "0x8013f188",
     "size": 152,
@@ -706,8 +747,8 @@
     "file_sha256": "af4e62421408ea3fd286e2d7993f5a1c3b9216bb2a0af85ea272f539b95c9dab",
     "target_sha256": "bb4196b0372e7bc0c1512bf00337cc8901f2a4c666ce8911b14241b03fde1ae2",
     "load_address": "0x8013e2d8",
-    "us_address": "0x8013e4e0",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8013e4e0"
    },
    "bank": "MOVIE",
    "header": "include/sf/overlay_movie.h",
@@ -797,8 +838,8 @@
     "file_sha256": "af4e62421408ea3fd286e2d7993f5a1c3b9216bb2a0af85ea272f539b95c9dab",
     "target_sha256": "9c1f40dacc3ec9962944400f3839e53b1b647f6eb6b764a8311bb2330a99608b",
     "load_address": "0x8013e2d8",
-    "us_address": "0x8013e578",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8013e578"
    },
    "bank": "MOVIE",
    "header": "include/sf/overlay_movie.h",
@@ -920,12 +961,8 @@
     "file_sha256": "af4e62421408ea3fd286e2d7993f5a1c3b9216bb2a0af85ea272f539b95c9dab",
     "target_sha256": "fff843300404c165a97663f8da33eaa39cbd25df8a3fd4cf9251f11eb13ca43d",
     "load_address": "0x8013e2d8",
-    "us_address": "0x8013e7bc",
-    "located": "repeated_body_between_found_neighbours",
-    "copies": [
-     "0x118c",
-     "0x1320"
-    ]
+    "located": "regional_inventory",
+    "us_address": "0x8013e7bc"
    },
    "bank": "MOVIE",
    "header": "include/sf/overlay_movie.h",
@@ -972,8 +1009,8 @@
     "file_sha256": "af4e62421408ea3fd286e2d7993f5a1c3b9216bb2a0af85ea272f539b95c9dab",
     "target_sha256": "2a7ac6eed81d83fa28d8003079afbe867dc8b7b654163c78e110389dc2116272",
     "load_address": "0x8013e2d8",
-    "us_address": "0x8013e8a8",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8013e8a8"
    },
    "bank": "MOVIE",
    "header": "include/sf/overlay_movie.h",
@@ -1010,8 +1047,7 @@
       "size": 1,
       "access_width": 1
      }
-    ],
-    "external_functions": []
+    ]
    }
   },
   {
@@ -1026,12 +1062,8 @@
     "file_sha256": "af4e62421408ea3fd286e2d7993f5a1c3b9216bb2a0af85ea272f539b95c9dab",
     "target_sha256": "80e06dca669fe2a0396ee0ce9269f9cc367bc1b00b5742f468cb5816230d4d1c",
     "load_address": "0x8013e2d8",
-    "us_address": "0x8013e950",
-    "located": "repeated_body_between_found_neighbours",
-    "copies": [
-     "0x118c",
-     "0x1320"
-    ]
+    "located": "regional_inventory",
+    "us_address": "0x8013e950"
    },
    "bank": "MOVIE",
    "header": "include/sf/overlay_movie.h",

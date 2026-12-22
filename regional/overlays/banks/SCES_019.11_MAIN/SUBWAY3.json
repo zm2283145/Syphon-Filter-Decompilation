@@ -14,11 +14,11 @@
    "size": 416,
    "target_sha256": "a0c6a7c909e427378c1b34922a73e49e2c7b98a65f151e8ea73195e1886ada08"
   },
-  "same_bank_calls_checked": 9,
-  "functions": 17,
-  "bytes": 8336,
-  "us_functions": 19,
-  "us_bytes": 8460
+  "same_bank_calls_checked": 8,
+  "functions": 19,
+  "bytes": 8460,
+  "bank_functions": 19,
+  "bank_bytes": 8460
  },
  "skipped": [],
  "entries": [
@@ -34,8 +34,8 @@
     "file_sha256": "1ab95bfe27a49cc6960270f4d94dc5e7d09d4c40735f9d8316108977ea217746",
     "target_sha256": "cf3823c3f7c82c283c01ccfd02be6674f851d0d5a4eba2cc08711d9bb1dbd2d9",
     "load_address": "0x80146d10",
-    "us_address": "0x80146948",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146948"
    },
    "bank": "SUBWAY3",
    "header": "include/sf/overlay_subway3.h",
@@ -109,8 +109,8 @@
     "file_sha256": "1ab95bfe27a49cc6960270f4d94dc5e7d09d4c40735f9d8316108977ea217746",
     "target_sha256": "4e7670cdf629b3ea6ce882596b86745fa47746281bf9485b6260496a0a364184",
     "load_address": "0x80146d10",
-    "us_address": "0x801469f8",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801469f8"
    },
    "bank": "SUBWAY3",
    "header": "include/sf/overlay_subway3.h",
@@ -187,8 +187,8 @@
     "file_sha256": "1ab95bfe27a49cc6960270f4d94dc5e7d09d4c40735f9d8316108977ea217746",
     "target_sha256": "7555404e4fab1dd6a2136f84082b0e217ae7ac64a1a1ff162db58905da6dc7f8",
     "load_address": "0x80146d10",
-    "us_address": "0x80146c50",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146c50"
    },
    "bank": "SUBWAY3",
    "header": "include/sf/overlay_subway3.h",
@@ -246,8 +246,8 @@
     "file_sha256": "1ab95bfe27a49cc6960270f4d94dc5e7d09d4c40735f9d8316108977ea217746",
     "target_sha256": "b1c0bb0538f0a1b00d84266b3b965dbe2d318df8a03020701eae17fadb8a6c1c",
     "load_address": "0x80146d10",
-    "us_address": "0x80146dc4",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146dc4"
    },
    "bank": "SUBWAY3",
    "header": "include/sf/overlay_subway3.h",
@@ -306,8 +306,8 @@
     "file_sha256": "1ab95bfe27a49cc6960270f4d94dc5e7d09d4c40735f9d8316108977ea217746",
     "target_sha256": "308a55b4a22516ed462e0e8fa9539ef4a2b94b800e911bd5979ce4a588f3f5f7",
     "load_address": "0x80146d10",
-    "us_address": "0x80146f10",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146f10"
    },
    "bank": "SUBWAY3",
    "header": "include/sf/overlay_subway3.h",
@@ -509,18 +509,18 @@
       "identity_evidence": "INIT.OVL routine InitAttachObjectPath 0x8015389C (matched INIT row; prototype PathSetupEX); INIT stays resident below the level bank while SUBWAY3 runs (carve.py co-resident INIT transfers)"
      }
     ],
+    "forced_match": [
+     "asm_barrier"
+    ],
     "rodata": {
      "address": "0x80146fac",
      "size": 164,
      "target_sha256": "6797d6eb47736f5e57d65a1c0d5d7175c76eebd873d5300a8ad83a167197b450",
      "unowned_alignment_pad": {
       "bytes": 4,
-      "reason": "The 41 destinations occupy 164 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump table."
+      "reason": "The compiler rounds a table with an odd number of entries up to eight bytes. The zero word is not part of it."
      }
-    },
-    "forced_match": [
-     "asm_barrier"
-    ]
+    }
    }
   },
   {
@@ -535,8 +535,8 @@
     "file_sha256": "1ab95bfe27a49cc6960270f4d94dc5e7d09d4c40735f9d8316108977ea217746",
     "target_sha256": "661391277eb8074f9e9f4fe0172969c5744aabfc40bfb7f9400565db04300163",
     "load_address": "0x80146d10",
-    "us_address": "0x80147800",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147800"
    },
    "bank": "SUBWAY3",
    "header": "include/sf/overlay_subway3.h",
@@ -600,8 +600,8 @@
     "file_sha256": "1ab95bfe27a49cc6960270f4d94dc5e7d09d4c40735f9d8316108977ea217746",
     "target_sha256": "2740007a87dd93c6d18c9873eada9050ed07e5f7c6dd3e50077e5a7a5ef3f1c8",
     "load_address": "0x80146d10",
-    "us_address": "0x801479ac",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801479ac"
    },
    "bank": "SUBWAY3",
    "header": "include/sf/overlay_subway3.h",
@@ -654,8 +654,8 @@
     "file_sha256": "1ab95bfe27a49cc6960270f4d94dc5e7d09d4c40735f9d8316108977ea217746",
     "target_sha256": "bfcc3ac6b4b6aa76caffe3aeb7abe527c86b27214811b180a10063768649ce23",
     "load_address": "0x80146d10",
-    "us_address": "0x80147a5c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147a5c"
    },
    "bank": "SUBWAY3",
    "header": "include/sf/overlay_subway3.h",
@@ -749,8 +749,8 @@
     "file_sha256": "1ab95bfe27a49cc6960270f4d94dc5e7d09d4c40735f9d8316108977ea217746",
     "target_sha256": "db2201e0a0a81cea2cc0bdc46888fb563b8d51776cf1b0e97b29c70930c9d0e7",
     "load_address": "0x80146d10",
-    "us_address": "0x80147c48",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147c48"
    },
    "bank": "SUBWAY3",
    "header": "include/sf/overlay_subway3.h",
@@ -844,8 +844,8 @@
     "file_sha256": "1ab95bfe27a49cc6960270f4d94dc5e7d09d4c40735f9d8316108977ea217746",
     "target_sha256": "449823310aba263f6571112219ff9e2babbfe400cb5f4912564f1e16f3ac2b74",
     "load_address": "0x80146d10",
-    "us_address": "0x80147dc0",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147dc0"
    },
    "bank": "SUBWAY3",
    "header": "include/sf/overlay_subway3.h",
@@ -898,8 +898,8 @@
     "file_sha256": "1ab95bfe27a49cc6960270f4d94dc5e7d09d4c40735f9d8316108977ea217746",
     "target_sha256": "7cb1f237d04d9d3234998f3d5cf356ea23cde22b899e7e6cd4a74574e583598f",
     "load_address": "0x80146d10",
-    "us_address": "0x80147e60",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147e60"
    },
    "bank": "SUBWAY3",
    "header": "include/sf/overlay_subway3.h",
@@ -945,8 +945,8 @@
     "file_sha256": "1ab95bfe27a49cc6960270f4d94dc5e7d09d4c40735f9d8316108977ea217746",
     "target_sha256": "c1ccd18df23310e462498d76a1c286732baed7c023ed66f04a5e8ceeeed8ce44",
     "load_address": "0x80146d10",
-    "us_address": "0x80147f08",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147f08"
    },
    "bank": "SUBWAY3",
    "header": "include/sf/overlay_subway3.h",
@@ -1030,8 +1030,8 @@
     "file_sha256": "1ab95bfe27a49cc6960270f4d94dc5e7d09d4c40735f9d8316108977ea217746",
     "target_sha256": "ace5f24e7caaa225841e001a35398cfd62e992a95d0535f2bbc0aeb9e4f2240f",
     "load_address": "0x80146d10",
-    "us_address": "0x801480ac",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801480ac"
    },
    "bank": "SUBWAY3",
    "header": "include/sf/overlay_subway3.h",
@@ -1174,8 +1174,8 @@
     "file_sha256": "1ab95bfe27a49cc6960270f4d94dc5e7d09d4c40735f9d8316108977ea217746",
     "target_sha256": "16dc108a9fd25cfabe1e8b50dd9926da8e86e631961ab7294d23cf87ffaf095f",
     "load_address": "0x80146d10",
-    "us_address": "0x80148618",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80148618"
    },
    "bank": "SUBWAY3",
    "header": "include/sf/overlay_subway3.h",
@@ -1230,6 +1230,108 @@
     "build": "pal-f",
     "version": "SCES_019.11_MAIN",
     "bank": "SUBWAY3",
+    "name": "Subway3FailOnAction",
+    "address": "0x80148db0",
+    "size": 80,
+    "file_offset": 8352,
+    "file_sha256": "1ab95bfe27a49cc6960270f4d94dc5e7d09d4c40735f9d8316108977ea217746",
+    "target_sha256": "a8155c2d18a82ca5ab7c1c5b674aa86453b2e041f2fbdc8b16493c015852d4a6",
+    "load_address": "0x80146d10",
+    "located": "regional_inventory",
+    "us_address": "0x801486a8"
+   },
+   "bank": "SUBWAY3",
+   "header": "include/sf/overlay_subway3.h",
+   "header_sha256": "2040164a92334eb42de578cba291921db17d3d615c0ae6075e525065d026e419",
+   "function": {
+    "name": "Subway3FailOnAction",
+    "guest_name": "sf_Subway3FailOnAction",
+    "address": "0x80148db0",
+    "size": 80,
+    "target_sha256": "a8155c2d18a82ca5ab7c1c5b674aa86453b2e041f2fbdc8b16493c015852d4a6",
+    "native_source": "src/overlays/subway3.c",
+    "native_body_sha256": "5220fab3c28c6e41be756dc7c44ed2d3422f48e9cc7cf69a5fbfc0f760721648",
+    "guest_source": "src/xport/overlays/subway3/leaves.c",
+    "guest_body_sha256": "b4b990bd5cdbf3fc127e4f2dbc61e9dca9124adff2e401f997e39f6221f670cc",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gMissionFailed",
+      "address": "0x8011729c",
+      "size": 1,
+      "access_width": 1
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "LevelMissionFailed",
+      "address": "0x80018190"
+     },
+     {
+      "name": "sf_LevelMissionFailed",
+      "address": "0x80018190"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-f",
+    "version": "SCES_019.11_MAIN",
+    "bank": "SUBWAY3",
+    "name": "Subway3PlayXA225",
+    "address": "0x80148e00",
+    "size": 44,
+    "file_offset": 8432,
+    "file_sha256": "1ab95bfe27a49cc6960270f4d94dc5e7d09d4c40735f9d8316108977ea217746",
+    "target_sha256": "ba731b543510cdc1792afddcaf99b38798f5c63be95c1f44dd7f5c329a7328d8",
+    "load_address": "0x80146d10",
+    "located": "regional_inventory",
+    "us_address": "0x801486f8"
+   },
+   "bank": "SUBWAY3",
+   "header": "include/sf/overlay_subway3.h",
+   "header_sha256": "2040164a92334eb42de578cba291921db17d3d615c0ae6075e525065d026e419",
+   "function": {
+    "name": "Subway3PlayXA225",
+    "guest_name": "sf_Subway3PlayXA225",
+    "address": "0x80148e00",
+    "size": 44,
+    "target_sha256": "ba731b543510cdc1792afddcaf99b38798f5c63be95c1f44dd7f5c329a7328d8",
+    "native_source": "src/overlays/subway3.c",
+    "native_body_sha256": "613a95915dff752fc52b1244cd6bf3e41a8162d87d00ab5a51e6fc28bd801bbe",
+    "guest_source": "src/xport/overlays/subway3/leaves.c",
+    "guest_body_sha256": "581c3aee472580148cf4449ab2ef0e16cf687f1003f9c565b0f18f5f37fa9cc0",
+    "compiler": "gcc-2.7.2-cdk",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "Subway3XAEntity",
+      "address": "0x80149284",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "SysPlayXA",
+      "address": "0x8006cf28"
+     },
+     {
+      "name": "sf_SysPlayXA",
+      "address": "0x8006cf28"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-f",
+    "version": "SCES_019.11_MAIN",
+    "bank": "SUBWAY3",
     "name": "Subway3QueuePlayXA225",
     "address": "0x80148e2c",
     "size": 44,
@@ -1237,8 +1339,8 @@
     "file_sha256": "1ab95bfe27a49cc6960270f4d94dc5e7d09d4c40735f9d8316108977ea217746",
     "target_sha256": "df92acfa032412eabd35f2900a81ef76497e973fc65aeb85ee835e7b395855a9",
     "load_address": "0x80146d10",
-    "us_address": "0x80148724",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80148724"
    },
    "bank": "SUBWAY3",
    "header": "include/sf/overlay_subway3.h",
@@ -1289,8 +1391,8 @@
     "file_sha256": "1ab95bfe27a49cc6960270f4d94dc5e7d09d4c40735f9d8316108977ea217746",
     "target_sha256": "693733ca40df4aa478db06990f623bf68abd749caa0ef5ca8466987ddbe30926",
     "load_address": "0x80146d10",
-    "us_address": "0x80148750",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80148750"
    },
    "bank": "SUBWAY3",
    "header": "include/sf/overlay_subway3.h",
@@ -1333,8 +1435,8 @@
     "file_sha256": "1ab95bfe27a49cc6960270f4d94dc5e7d09d4c40735f9d8316108977ea217746",
     "target_sha256": "0b898a8a796ca3f87e7de3a4758e126f025861cf834eb2f8d19eed0508824d7a",
     "load_address": "0x80146d10",
-    "us_address": "0x80148774",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80148774"
    },
    "bank": "SUBWAY3",
    "header": "include/sf/overlay_subway3.h",

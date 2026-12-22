@@ -1,5 +1,26 @@
 {
  "schema_version": 1,
  "note": "Overlay routines that a regional release has and the US banks do not. They count in that release alone.",
- "routines": []
+ "routines": [
+  {
+   "bank": "TITLE",
+   "name": "TitleCreateMissingCardFile",
+   "guest_name": "sf_TitleCreateMissingCardFile",
+   "after": "TitleCreateCardFileConfirm",
+   "versions": [
+    "SCES_019.10_MAIN",
+    "SCES_019.11_MAIN",
+    "SCES_019.12_MAIN",
+    "SCES_019.13_MAIN",
+    "SCES_019.14_MAIN"
+   ],
+   "native_source": "src/overlays/title.c",
+   "guest_source": "src/xport/overlays/title/counterparts.c",
+   "compiler": "gcc-2.7.2-cdk",
+   "compiler_extra_flags": [],
+   "assembler_flags": [],
+   "global_symbols": [],
+   "external_functions": []
+  }
+ ]
 }

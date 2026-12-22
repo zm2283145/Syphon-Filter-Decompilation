@@ -12,7 +12,7 @@ void sf_SubwayStopSongs(void)
 uint32 sf_SubwayObjectiveInstructions(void)
 {
     sf_LevelSetObjectiveInstructionsCallback(0);
-    return *SF_DRAFT_PTR(uint32, SF_SUBWAY_OBJECTIVE_INSTRUCTIONS_MSG_ADDRESS);
+    return *SF_GUEST_VIEW(uint32, SF_SUBWAY_OBJECTIVE_INSTRUCTIONS_MSG_ADDRESS, gObjectiveInstructionsMsg);
 }
 
 uint32 sf_SubwayLockedMessage(sint32 entity, sint16 action)
@@ -20,7 +20,7 @@ uint32 sf_SubwayLockedMessage(sint32 entity, sint16 action)
     uint32 msg = 0;
     (void)entity;
     if (action == 84)
-        msg = *SF_DRAFT_PTR(uint32, SF_SUBWAY_LOCKED_MSG_ADDRESS);
+        msg = *SF_GUEST_VIEW(uint32, SF_SUBWAY_LOCKED_MSG_ADDRESS, gLockedMsg);
     return msg;
 }
 

@@ -80,10 +80,26 @@ def regional_evidence(version):
     return jp_evidence if version == jp_evidence.VERSION else pal_evidence
 
 
+def matched_data(version):
+    """Address spans of data that matches from source (regional/data/matched), linked or not."""
+    path = ROOT / 'regional/data/matched' / (version + '.json')
+    if not path.is_file():
+        return []
+    spans = []
+    for row in json.loads(path.read_bytes())['objects']:
+        start = int(row['address'], 16)
+        if spans and spans[-1][1] == start:
+            spans[-1][1] = start + row['size']
+        else:
+            spans.append([start, start + row['size']])
+    return spans
+
+
 def pal_data(version, providers):
     # Bound the inventory independently of how much has been linked. The
     # load address and start of the startup clear loop come from the ELF
     # audit, and regional/versions.json supplies the text limits and GP.
+    matched = matched_data(version)
     for section, (start, end) in regional_evidence(version).initialized_ranges(version).items():
         def gap(lo, hi):
             return finish(dict(name=f'main_data/__unverified_{lo:08X}',
@@ -93,6 +109,19 @@ def pal_data(version, providers):
                 sections=[dict(name=section, size=str(hi-lo), metadata={})],
                 metadata=dict(source_path='src/data', progress_categories=['core', 'main_data'])), False)
 
+        def rest(lo, hi):
+            # Matched data that is not linked yet, and gaps without a match.
+            for a, b in matched:
+                a, b = max(a, lo), min(b, hi)
+                if a >= b:
+                    continue
+                if lo < a:
+                    yield gap(lo, a)
+                yield data_unit(f'main_data/matched_{a:08X}', b - a, section, 'src/data', ['core', 'main_data'], False)
+                lo = b
+            if lo < hi:
+                yield gap(lo, hi)
+
         cursor = start
         for p in providers:
             if p['section'] != section:
@@ -100,12 +129,12 @@ def pal_data(version, providers):
             if not cursor <= p['address'] < p['address'] + p['size'] <= end:
                 raise ValueError('PAL data overlaps another provider or falls outside its section')
             if p['address'] > cursor:
-                yield gap(cursor, p['address'])
+                yield from rest(cursor, p['address'])
             yield data_unit('main_data/' + p['name'], p['size'], section,
                             p['source_path'], ['core', 'main_data'], True)
             cursor = p['address'] + p['size']
         if cursor < end:
-            yield gap(cursor, end)
+            yield from rest(cursor, end)
 
 
 def publish_view(version, original):
@@ -133,6 +162,12 @@ def publish_view(version, original):
             if sum(p['size'] for p in providers) != summary['data']:
                 raise ValueError('Invalid PAL initialized provider total')
             additional_data = True
+            matched = [u for u in report['units'] if u['name'].startswith('main_data/')]
+            if sum(int(u['measures'].get('matched_data', 0)) for u in matched) != sum(b - a for a, b in matched_data(version)):
+                raise ValueError('Matched data differs between the report and its list')
+            # The same data again below, split so that linked and matched spans stay apart.
+            report['units'] = [u for u in report['units'] if u not in matched]
+            report['categories'] = [c for c in report['categories'] if c['id'] != 'main_data']
             report['categories'].append(dict(id='main_data',
                 name='Initialized MAIN data including unverified gaps', measures={}))
             report['units'].extend(pal_data(version, providers))

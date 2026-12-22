@@ -6,6 +6,7 @@
 #include "sf/joystick_direction.h"
 #include "sf/regional_source_lines.h"
 #include "sf/regional_geometry.h"
+#include "sf/regional_overlay_values.h"
 
 #if defined(_WIN32) && defined(SF_HOST_TEST)
 #define SF_API __declspec(dllexport)
@@ -1401,4 +1402,12 @@ SF_API uint32_t InterfaceRadarTurnOn(void);
 
 #include "sf/main_b.h"
 #include "sf/sort_gs.h"
+
+/* A guest-memory view of one named object. PS1 builds bind the symbol, so each
+ * release links its own address; the host maps the US address. */
+#ifdef SF_PS1_MATCHING
+#define SF_GUEST_VIEW(type,address,symbol) ((type *)&(symbol))
+#else
+#define SF_GUEST_VIEW(type,address,symbol) SF_DRAFT_PTR(type,address)
+#endif
 #endif

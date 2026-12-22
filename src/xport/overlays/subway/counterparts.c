@@ -101,7 +101,7 @@ void sf_SubwayPrepareExitMovie(int16_t id)
         strcpy(sf_subway_movie_80149914.name, D_SUBWAY_80149858[0]);
         sf_subway_movie_80149914.half_size = 40;
         sf_subway_movie_80149914.width = 320;
-        sf_subway_movie_80149914.height = 240;
+        sf_subway_movie_80149914.height = SF_VIEW_HEIGHT;
         sf_subway_movie_80149914.channel = 0;
         sf_subway_movie_80149914.reserved = 0;
         sf_subway_movie_80149914.trigger = id;
@@ -1062,7 +1062,11 @@ void sf_iSubwayInit(void)
     extern sint32 sf_swinit_zoom_80149B04;
     extern struct SfSwVec sf_swinit_cratePos_801498FC;
     extern struct SfSwObjData sf_swinit_objdata_80149830;
+#if SF_PAL_VIDEO
+    extern char *SfRescueMsg;
+#else
     extern uint8 sf_swinit_msg_80127D70[];
+#endif
     extern struct SfSwObjectives *sf_swinit_objectives_8011699C;
     extern sint32 sf_swinit_count_80116A5C;
     extern struct SfSwObj *sf_swinit_info_80115CCC;
@@ -1167,7 +1171,11 @@ void sf_iSubwayInit(void)
         }
         sf_swinit_SysExeTickQueueTimer(sf_swinit_GameCamCheckScriptCamDoneCallback, 0x14, (sint32)sf_swinit_LevelAddingObjectiveInstruction);
     }
+#if SF_PAL_VIDEO
+    sf_swinit_objdata_80149830.texts[4] = SfRescueMsg;
+#else
     sf_swinit_objdata_80149830.texts[4] = sf_swinit_msg_80127D70;
+#endif
     sf_swinit_SysStopSong(0, 0x18);
     sf_swinit_DamageSetDamagedCallback(sf_swinit_cb_80147E48);
     sf_swinit_DamageSetDestroyedCallback(sf_swinit_cb_80148168);

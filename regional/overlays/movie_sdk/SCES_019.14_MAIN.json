@@ -1,0 +1,217 @@
+{
+ "schema_version": 1,
+ "tool": "regional/overlays/movie_sdk.py",
+ "version": "SCES_019.14_MAIN",
+ "bank": "MOVIE",
+ "file_sha256": "9fce92651e2ba1e92f7dabec4158f32c56fe9ff66e96408a30f10cc05062434e",
+ "load_address": "0x8013e330",
+ "archives": {
+  "LIBPRESS": "ce8f46913cab0febbf1fbdf733f9ce257bab4d5571eff5ccee91e6cd3f7dfba5",
+  "LIBMCRD": "1f685d332f37419689039969718798d761b50d63e6301b1b32e7e5fec4348abd",
+  "LIBCARD": "15023bb311815e16a10aeb6378271a4ae1fe5d77b52693774fff2f44d07dfb05",
+  "LIBPRESS42": "318ecc3ce69cebdc934434335f7ad77f1763999b00270b8c1ea9f1f7dec792b4"
+ },
+ "main_imports": {
+  "ChangeClearPAD": "0x800E4EEC",
+  "CloseEvent": "0x800F67FC",
+  "DMACallback": "0x800E4F6C",
+  "EnableEvent": "0x800F324C",
+  "EnterCriticalSection": "0x800E4B4C",
+  "ExitCriticalSection": "0x800E4B5C",
+  "FlushCache": "0x800ED14C",
+  "OpenEvent": "0x800F323C",
+  "ReadInitPadFlag": "0x801030B8",
+  "ResetCallback": "0x800E4F0C",
+  "TestEvent": "0x800FF4EC",
+  "VSyncCallbacks": "0x800E4FD0",
+  "_bu_init": "0x8010309C",
+  "close": "0x80102DAC",
+  "erase": "0x80102DDC",
+  "firstfile": "0x80102DEC",
+  "format": "0x80102DBC",
+  "lseek": "0x80102D7C",
+  "nextfile": "0x80102DCC",
+  "open": "0x80102D6C",
+  "printf": "0x800ED6DC",
+  "read": "0x80102D8C",
+  "strcat": "0x800ED63C",
+  "write": "0x80102D9C"
+ },
+ "code_bytes": 12288,
+ "modules": [
+  {
+   "name": "PsyQ_LIBPRESS_LIBPRESS",
+   "module": "LIBPRESS:LIBPRESS",
+   "address": "0x8013F6D0",
+   "file_offset": 5024,
+   "size": 1680,
+   "target_sha256": "10924b37d8dd0f9117b7f34b78e6d0c0731f589ff081fab352a293843c8a53c1",
+   "sections": {
+    ".data": "0x8014273C",
+    ".rdata": "0x8013E340"
+   }
+  },
+  {
+   "name": "PsyQ_LIBPRESS_BUILD",
+   "module": "LIBPRESS:BUILD",
+   "address": "0x8013FD60",
+   "file_offset": 6704,
+   "size": 240,
+   "target_sha256": "ca661b02ecc55c3dcd8c177d101225a67329a22959f2ba3637f471cfdc7fb645",
+   "sections": {
+    ".data": "0x8014288C"
+   }
+  },
+  {
+   "name": "PsyQ_LIBPRESS42_VLC_C",
+   "module": "LIBPRESS42:VLC_C",
+   "address": "0x8013FE50",
+   "file_offset": 6944,
+   "size": 912,
+   "target_sha256": "a890cac9bbd239cf3c5a6edd680cac2536fb4e6ce569a42dc2cebfcf72001f99",
+   "sections": {
+    ".data": "0x8014369C"
+   }
+  },
+  {
+   "name": "PsyQ_LIBMCRD_LIBMCRD",
+   "module": "LIBMCRD:LIBMCRD",
+   "address": "0x801401E0",
+   "file_offset": 7856,
+   "size": 6512,
+   "target_sha256": "0eac9b616fcaf651870932fa13a02aa1a0c298b942c934a8b3e924735575a80e",
+   "sections": {
+    ".bss": "0x80143724",
+    ".data": "0x801436CC",
+    ".rdata": "0x8013E390"
+   }
+  },
+  {
+   "name": "PsyQ_LIBCARD_C171",
+   "module": "LIBCARD:C171",
+   "address": "0x80141B50",
+   "file_offset": 14368,
+   "size": 16,
+   "target_sha256": "11dcfe43209fc9bb5923bffe17270c11ea219ad0e3451eab2b6a33aa4ac963f7",
+   "sections": {}
+  },
+  {
+   "name": "PsyQ_LIBCARD_C172",
+   "module": "LIBCARD:C172",
+   "address": "0x80141B60",
+   "file_offset": 14384,
+   "size": 16,
+   "target_sha256": "a08dc303c2f49e952b8fea94de48c9c9394ad5224d2bed02f3eca73eda4b7dba",
+   "sections": {}
+  },
+  {
+   "name": "PsyQ_LIBCARD_A78",
+   "module": "LIBCARD:A78",
+   "address": "0x80141B70",
+   "file_offset": 14400,
+   "size": 16,
+   "target_sha256": "200c4646072657a6bdc483f97e42a6060cfaf179a8cf487de3f834512a6a04d6",
+   "sections": {}
+  },
+  {
+   "name": "PsyQ_LIBCARD_A80",
+   "module": "LIBCARD:A80",
+   "address": "0x80141B80",
+   "file_offset": 14416,
+   "size": 16,
+   "target_sha256": "9899f3f1d62d45d7ff9083fb267aadebc5f91b0e45585f77c63c0354d134829d",
+   "sections": {}
+  },
+  {
+   "name": "PsyQ_LIBCARD_CARD",
+   "module": "LIBCARD:CARD",
+   "address": "0x80141B90",
+   "file_offset": 14432,
+   "size": 64,
+   "target_sha256": "a6c30b3b985969f4ed8d4c07e9e05322867e69b218416637b4519d8070b10ea7",
+   "sections": {}
+  },
+  {
+   "name": "PsyQ_LIBMCRD_USERFUNC",
+   "module": "LIBMCRD:USERFUNC",
+   "address": "0x80141BD0",
+   "file_offset": 14496,
+   "size": 272,
+   "target_sha256": "4f98bbff26c1342af2f84fe50508ad84d8566b74ac51f9e7445d7d2e2792f435",
+   "sections": {
+    ".bss": "0x80143794",
+    ".data": "0x801436EC",
+    ".rdata": "0x8013E510"
+   }
+  },
+  {
+   "name": "PsyQ_LIBMCRD_BIOS",
+   "module": "LIBMCRD:BIOS",
+   "address": "0x80141CE0",
+   "file_offset": 14768,
+   "size": 1712,
+   "target_sha256": "5e9b6cb2b2c4bd6ba20851d52cd78d66c7d120483e72715fb968918c78db8529",
+   "sections": {
+    ".bss": "0x801437E4"
+   }
+  },
+  {
+   "name": "PsyQ_LIBCARD_INIT",
+   "module": "LIBCARD:INIT",
+   "address": "0x80142390",
+   "file_offset": 16480,
+   "size": 208,
+   "target_sha256": "63b3d2ba280db16af698e0786128d71a285ebb2b138e44837207ee1f6131fda3",
+   "sections": {}
+  },
+  {
+   "name": "PsyQ_LIBCARD_A74",
+   "module": "LIBCARD:A74",
+   "address": "0x80142460",
+   "file_offset": 16688,
+   "size": 16,
+   "target_sha256": "7cfd68eefaba92fdc3389626a5aa4ef88237b50ad00d42c9a2ae8f28d70f1333",
+   "sections": {}
+  },
+  {
+   "name": "PsyQ_LIBCARD_A75",
+   "module": "LIBCARD:A75",
+   "address": "0x80142470",
+   "file_offset": 16704,
+   "size": 16,
+   "target_sha256": "3201dbd265d1f569cf4baf14ae09238125f26cc61e03ebfe31e51f5faf83600d",
+   "sections": {}
+  },
+  {
+   "name": "PsyQ_LIBCARD_A76",
+   "module": "LIBCARD:A76",
+   "address": "0x80142480",
+   "file_offset": 16720,
+   "size": 16,
+   "target_sha256": "dc68b38cc61ea46be7fd2afa6debf2528cfbc6fd5b9ec83e656fe9279c58a244",
+   "sections": {}
+  },
+  {
+   "name": "PsyQ_LIBCARD_PATCH",
+   "module": "LIBCARD:PATCH",
+   "address": "0x80142490",
+   "file_offset": 16736,
+   "size": 464,
+   "target_sha256": "de9d1c03a2150ef75af36c7498cdbec5cbd61db6c88286ddb15d26c1065f8b36",
+   "sections": {
+    ".bss": "0x80143824"
+   }
+  },
+  {
+   "name": "PsyQ_LIBCARD_END",
+   "module": "LIBCARD:END",
+   "address": "0x80142660",
+   "file_offset": 17200,
+   "size": 112,
+   "target_sha256": "63752c3ee8d014847f53763472eb0618f1f43c35813abbccc0eb99f9bc5fe1c5",
+   "sections": {
+    ".bss": "0x80143834"
+   }
+  }
+ ]
+}

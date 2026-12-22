@@ -3,8 +3,8 @@
 
 void sf_InitClearObjectives(void)
 {
-    *SF_DRAFT_PTR(uint32, SF_INIT_BRIEFINGS_ADDRESS) = 0;
-    *SF_DRAFT_PTR(uint32, SF_INIT_OBJECTIVES_ADDRESS) = 0;
+    *SF_GUEST_VIEW(uint32, SF_INIT_BRIEFINGS_ADDRESS, gBriefings) = 0;
+    *SF_GUEST_VIEW(uint32, SF_INIT_OBJECTIVES_ADDRESS, gObjectives) = 0;
 }
 
 void sf_InitResetObject(uint32 object)
@@ -32,5 +32,5 @@ void sf_InitClearRecords(uint32 records, sint32 count)
 
 void sf_InitSetReadyFlag(void)
 {
-    *SF_DRAFT_PTR(uint8, SF_INIT_READY_FLAG_ADDRESS) = 1;
+    *SF_GUEST_VIEW(uint8, SF_INIT_READY_FLAG_ADDRESS, InitReadyFlag) = 1;
 }

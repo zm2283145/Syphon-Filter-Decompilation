@@ -1142,7 +1142,11 @@ void iCaveInit(sint32 mode)
     extern uint8 sf_cvinit_xa_80149E64;
     extern struct SfCiTexts sf_cvinit_data_80149D30;
     extern struct SfCiObjectives *sf_cvinit_objectives_8011699C;
+#if SF_PAL_VIDEO
+    extern char *SfRescueMsg;
+#else
     extern uint8 sf_cvinit_msg_80127D70[];
+#endif
     extern void *sf_cvinit_briefing_801168D4;
     extern uint8 sf_cvinit_next_80149C90[];
     extern void (*sf_cvinit_moviecb_80115C80)();
@@ -1209,7 +1213,11 @@ void iCaveInit(sint32 mode)
         }
         sf_cvinit_SysExeTickQueueTimer(sf_cvinit_GameCamCheckScriptCamDoneCallback, 20, sf_cvinit_CaveQueueXATimers);
     }
+#if SF_PAL_VIDEO
+    sf_cvinit_data_80149D30.texts_04[2] = SfRescueMsg;
+#else
     sf_cvinit_data_80149D30.texts_04[2] = sf_cvinit_msg_80127D70;
+#endif
     if (sf_cvinit_objectives_8011699C != 0 && (sf_cvinit_objectives_8011699C->completed_10 & 2)) {
         sf_cvinit_briefing_801168D4 = sf_cvinit_next_80149C90;
         sf_cvinit_SysSoundSetChaseExciteLevel(50);

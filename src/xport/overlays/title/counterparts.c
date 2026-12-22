@@ -22,10 +22,10 @@ void sf_TitleUpdateCardMenuSprites(void)
     if (sf_title_card_selection == 1 && sf_title_card_result != 0)
         sf_title_card_selection = 0;
     if (sf_title_card_menu_visible) {
-        for (i = 0; i < 4; ++i) {
+        for (i = 0; i < SF_TITLE_MENU_PICTURES; ++i) {
             TitleSpriteGetRGB(&c, &sf_title_card_menu_sprites[i]);
             if ((i == 1 && sf_title_card_result != 0) ||
-                (i == 3 && sf_title_card_result != 7) ||
+                (i == SF_TITLE_MENU_PICTURES - 1 && sf_title_card_result != 7) ||
                 sf_title_card_menu_age >= 629) {
                 if (!c.r)
                     continue;
@@ -74,6 +74,17 @@ void sf_TitleUpdateCardMenuSprites(void)
     }
 }
 
+/* PAL only, Italian 0x80148B90; authored name. The US title has no such routine.
+ * Card failure callback: creates the card file. */
+#if SF_PAL_VIDEO
+void sf_TitleCreateMissingCardFile(void)
+{
+    extern void sf_TitleCreateCardFileConfirm(sint32 yes);
+
+    sf_TitleCreateCardFileConfirm(1);
+}
+#endif
+
 /* TITLE 0x80147F28; see CardOverwriteAnswered in MrSapps/UnfilteredSyphon 76bbd940. */
 void sf_TitleWriteSaveSlot(int32_t confirmed)
 {
@@ -108,7 +119,7 @@ void sf_TitleWriteSaveSlot(int32_t confirmed)
         offset = bytes * sf_title_slot_8014A808 + 640;
         sf_title_MemCardSync(0, 0, 0);
         if (!sf_title_MemCardWriteFile(0, sf_title_save_name_80146D10, (uint8_t *)data, offset, bytes))
-            EGSDebugAssert(1, 0, sf_title_text_80146D04, 1295);
+            EGSDebugAssert(1, 0, sf_title_text_80146D04, SF_TITLE_LINE_SAVE_WRITE);
         slot = sf_title_slot_8014A808;
         mCardSuccessCallback = (uint32_t)(uintptr_t)TitleQueueMode10;
         sf_title_slot_records_8014B470.levels[slot] = (int16_t)gSysInfo[0];
@@ -160,9 +171,9 @@ void sf_TitleSetupCardScreen(void)
     sf_title_movie_func_8013F52C();
     sf_title_card_state_8014A818 = 7;
     sf_TitleQueueCardOp(1);
-    sf_title_sprites_8014B5A0 = sf_title_EGSDisplayPacketAreaMalloc(0xF000);
+    sf_title_sprites_8014B5A0 = sf_title_EGSDisplayPacketAreaMalloc(SF_TITLE_BUFFER_BYTES);
     sf_title_TextSpriteInitialize(sf_title_sprites_8014B5A0, 210);
-    sf_title_TextSpriteInitialize(sf_title_static_sprites_8014B088, 10);
+    sf_title_TextSpriteInitialize(sf_title_static_sprites_8014B088, SF_TITLE_FIXED_SPRITES);
     poly = &sf_title_poly_8014B064;
     sf_title_EGSDisplayBuildPoly4F(poly, 0xB46450, 0, 0, 0, 0);
     sf_title_poly_depth_8014B068 = 1;
@@ -189,11 +200,14 @@ void sf_TitlePlayIntro(void)
     extern void EGSDeviceControllerVibrate(sint32 port, sint32 small, sint32 large);
     extern sint32 sf_title_selection_8014B240[6];
     extern sint32 sf_title_first_sprite_used_8014B518;
-    extern struct SfTiSprite sf_title_movie_sprites_8014B4F0[4];
+    extern struct SfTiSprite sf_title_movie_sprites_8014B4F0[SF_TITLE_MENU_PICTURES];
     extern uint32 sf_title_gTextCamera;
     extern struct SfTiMovie sf_title_intro_movie_8014A6CC;
     extern uint8 SfByte_801168D0;
     extern uint8 SfByte_801168D1;
+#if SF_PAL_VIDEO
+    extern uint8 SfTitleVibrationWasOn; /* authored name: set when the demo starts */
+#endif
     struct SfTiSprite *sprite;
     sint32 i;
     sint32 *selection;
@@ -212,13 +226,16 @@ void sf_TitlePlayIntro(void)
             sf_title_EGSDisplayAddSprite(sf_title_gTextCamera, sprite);
             sprite++;
             i++;
-        } while (i < 4);
+        } while (i < SF_TITLE_MENU_PICTURES);
     }
     sf_title_SysPlayIntroMovie(&sf_title_intro_movie_8014A6CC);
     EGSDisplayTextOverMovies(1);
     SfByte_801168D0 = 0;
     SfByte_801168D1 = 0;
-    EGSDeviceControllerVibrate(3, 0, 0);
+#if SF_PAL_VIDEO
+    if (SfTitleVibrationWasOn)
+#endif
+        EGSDeviceControllerVibrate(3, 0, 0);
 }
 
 void sf_TitleSelectCardAction(void)
@@ -229,6 +246,9 @@ void sf_TitleSelectCardAction(void)
     extern void sf_TitleCardShutdown(void);
     extern sint32 sf_title_func_80148070(sint32 result);
     extern void sf_TitleQueueCardOp(sint32 op);
+#if SF_PAL_VIDEO
+    extern void TitleCreateMissingCardFile(void);
+#endif
     sint32 state;
 
     SysPlaySong(5, 1, 0, 0);
@@ -255,7 +275,11 @@ confirm:
     return;
 format:
     sf_title_func_80148070(4);
+#if SF_PAL_VIDEO /* PAL goes on to read the card again */
+    mCardFailedCallback = (uint32)TitleCreateMissingCardFile;
+#else
     return;
+#endif
 report_card:
     sf_TitleQueueCardOp(3);
 open_slots:
@@ -319,7 +343,7 @@ void sf_TitleSelectSaveSlot(void)
         SysPlaySong(5, 1, 0, 0);
         sf_title_slot_8014A808 = sf_title_cur_item_8014A8F0 - 1;
         if ((uint32)sf_title_slot_8014A808 >= 5)
-            EGSDebugAssert(1, 0, sf_title_text_80146D04, 1937);
+            EGSDebugAssert(1, 0, sf_title_text_80146D04, SF_TITLE_LINE_SAVE_SLOT);
         sf_TitleModePush(5);
     } else {
         SysPlaySong(5, 0, 0, 0);
@@ -415,7 +439,7 @@ void sf_TitleQueueCardOp(sint32 op)
         sf_title_card_head_8014A816 = 0;
     }
     sf_title_card_ops_8014A928[sf_title_card_head_8014A816] = op;
-    if (!(sf_title_card_head_8014A816 != sf_title_card_tail_8014A814)) EGSDebugAssert(1, 0, sf_title_text_80146D04, 0x450);
+    if (!(sf_title_card_head_8014A816 != sf_title_card_tail_8014A814)) EGSDebugAssert(1, 0, sf_title_text_80146D04, SF_TITLE_LINE_CARD_QUEUE);
 }
 
 /* TITLE 0x80147B90; authored name; prototype counterpart func_80142434. Retail empty-queue value 9. */
@@ -465,9 +489,9 @@ void sf_TitleAdvanceAttractMovie(void)
     extern void SysPlayMovie(struct SfMoMovie *movie);
     extern void sf_title_func_8014775C(uint32 mode);
 
-    if (sf_title_gSystemTick >= sf_title_movie_interrupt_8014A80C && (sf_title_cur_item_8014A8F0 != 0 || !sf_title_movie_open_80141A20)) {
+    if (sf_title_gSystemTick >= sf_title_movie_interrupt_8014A80C && (sf_title_cur_item_8014A8F0 >= SF_TITLE_FIRST_SKIPPABLE || !sf_title_movie_open_80141A20)) {
         SysStopMovie();
-        if (++sf_title_cur_item_8014A8F0 < 3) {
+        if (++sf_title_cur_item_8014A8F0 < SF_TITLE_ATTRACT_MOVIES) {
             UnpauseTerrainStream();
             SysPlayMovie(&sf_title_movies_8014A4F8[sf_title_cur_item_8014A8F0]);
             sf_title_movie_interrupt_8014A80C = sf_title_gSystemTick + 40;
@@ -515,6 +539,11 @@ void sf_TitleStartAttractMovie(void)
     extern void SysPlayMovie(struct SfMoMovie *movie);
     extern void TitleAdvanceAttractMovie(void);
 
+#if SF_PAL_VIDEO
+    UnpauseTerrainStream();
+    SysPlayMovie(&sf_title_movies_8014A4F8[sf_title_cur_item_8014A8F0]);
+    sf_title_movie_interrupt_8014A80C = sf_title_gSystemTick + 40;
+#else
     if (sf_title_cur_item_8014A8F0 == 0) {
         UnpauseTerrainStream();
         SysPlayMovie(&sf_title_movies_8014A4F8[0]);
@@ -522,6 +551,7 @@ void sf_TitleStartAttractMovie(void)
     } else {
         TitleAdvanceAttractMovie();
     }
+#endif
 }
 
 /* TITLE 0x80149BEC; authored name; prototype counterpart func_80143EF8. Retail has five save slots. */
@@ -630,12 +660,15 @@ void sf_TitleModePush(uint32 mode)
     extern void TextRemoveWindowNow(sint32 window);
 
     if (!(sf_title_mode_depth_8014A8EC < 10)) {
-        EGSDebugAssert(1, 0, sf_title_text_80146D04, 956);
+        EGSDebugAssert(1, 0, sf_title_text_80146D04, SF_TITLE_LINE_MODE_DEPTH);
     }
     if (!(mode < 7)) {
-        EGSDebugAssert(1, 0, sf_title_text_80146D04, 957);
+        EGSDebugAssert(1, 0, sf_title_text_80146D04, SF_TITLE_LINE_MODE_RANGE);
     }
-    if (mTitleMode != 3) {
+#if !SF_PAL_VIDEO
+    if (mTitleMode != 3)
+#endif
+    {
         sf_title_mode_stack_8014B5D0[sf_title_mode_depth_8014A8EC][1] = mTitleMode;
         sf_title_mode_stack_8014B5D0[sf_title_mode_depth_8014A8EC][0] = sf_title_cur_item_8014A8F0;
         sf_title_mode_depth_8014A8EC++;
@@ -709,7 +742,7 @@ void sf_TitleShowMessage(char *msg, uint32 type, sint32 cursor, void (*cb)(sint3
         sf_title_message_type_8014A838 = type;
         switch (type) {
         case 0:
-            EGSDebugAssert(1, 0, sf_title_text_80146D04, 1165);
+            EGSDebugAssert(1, 0, sf_title_text_80146D04, SF_TITLE_LINE_MESSAGE_TYPE);
             break;
         case 1:
             sf_title_message_items_8014A820[1].count = type;
@@ -824,7 +857,7 @@ void sf_TitleBuildMenu(void)
                         TextAddStringMulti(sf_title_window_8014A810, menu->count, menu->strings, -1, &sf_title_sprites_8014B5A0[sprites], menu->textIds);
                     }
                     if (!(*menu->textIds != 0xFFFF)) {
-                        EGSDebugAssert(1, 0, sf_title_text_80146D04, 2410);
+                        EGSDebugAssert(1, 0, sf_title_text_80146D04, SF_TITLE_LINE_MENU_TEXT);
                     }
                     sprites += TextStringLength(*menu->textIds, 1);
                     if (mTitleMode == 4) {
@@ -947,7 +980,7 @@ void sf_TitleStopMovieSprites(void)
     int i;
 
     sf_title_SysStopMovie();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < SF_TITLE_MENU_PICTURES; i++) {
         sprite = &sf_title_movie_sprites_8014B4F0[i];
         sprite->unk_14 = 0;
         if (sprite->used_28) {
@@ -985,6 +1018,9 @@ void sf_TitleOpenSaveScreen(void)
     sf_title_InterfaceSetMode(7);
     sf_title_TitleQueueCardOp(0);
     sf_title_cur_item_8014A8F0 = 1;
+#if SF_PAL_VIDEO
+    mCardFailedCallback = (uint32)TitleResetState;
+#endif
 }
 
 /* TITLE 0x80148770; authored name (prototype func_80142D8C, main menu X pressed); retail adds the intro XA wait and the full-card block count (MOVIE LIBMCRD MemCardSync/MemCardGetDirentry called, not credited). */
@@ -1027,7 +1063,10 @@ void sf_TitleMainMenuSelect(void)
     sf_timain_SysPlaySong(5, 1, 0, 0);
     TitleStopMovieSprites();
     sf_timain_TextSpriteInitialize(sf_timain_sprites_8014B5A0, 210);
-    if (sf_timain_item_8014A8F0 != 2) {
+#if !SF_PAL_VIDEO
+    if (sf_timain_item_8014A8F0 != 2)
+#endif
+    {
         sf_timain_InterfaceSetMode(7);
     }
     switch (sf_timain_item_8014A8F0) {
@@ -1064,9 +1103,11 @@ void sf_TitleMainMenuSelect(void)
         sf_timain_MemCardSync(0, 0, 0);
         sf_timain_success_8014A8F4 = (void *)TitleSelectSlotMode;
         break;
+#if !SF_PAL_VIDEO
     case 2:
         TitleModePush(6);
         break;
+#endif
     }
 }
 
@@ -1137,10 +1178,15 @@ void sf_TitleRunCardOp(sint32 op)
         ok = sf_tirun_MemCardReadFile(0, sf_tirun_name_80146D10, sf_tirun_savebuf_8014B258, size * sf_tirun_slot_8014A808 + 0x280, size);
         break;
     }
+#if SF_PAL_VIDEO
+    if (ok && *sf_tirun_msgs_8014A4A4[op] != 0)
+#else
     if (!ok) {
-        sf_tirun_EGSDebugAssert(1, 0, sf_tirun_file_80146D04, 1510);
+        sf_tirun_EGSDebugAssert(1, 0, sf_tirun_file_80146D04, SF_TITLE_LINE_CARD_OP);
     }
-    if (*sf_tirun_msgs_8014A4A4[op] != 0) {
+    if (*sf_tirun_msgs_8014A4A4[op] != 0)
+#endif
+    {
         TitleShowMessage((sint32)sf_tirun_msgs_8014A4A4[op], 4, 0, 0);
     }
 }
@@ -1425,13 +1471,13 @@ void sf_TitleReadPad(void)
 void sf_TitleLoadMenuSprites(void)
 {
     struct SfTlColor { uint8 r; uint8 g; uint8 b; uint8 a; };
-    struct SfTlNames { char *name[4]; };
+    struct SfTlNames { char *name[SF_TITLE_MENU_PICTURES]; };
     struct SfTlTexture { uint8 opaque00[48]; };
     struct SfTlSprite { uint8 opaque00[20]; uint8 r; uint8 g; uint8 b; uint8 opaque17[21]; };
     extern struct SfTlColor sf_tlspr_black_80146D88;
     extern struct SfTlNames sf_tlspr_names_80146DB8;
     extern char sf_tlspr_file_80146DC8[];
-    extern struct SfTlSprite sf_tlspr_sprites_8014B4F0[4];
+    extern struct SfTlSprite sf_tlspr_sprites_8014B4F0[SF_TITLE_MENU_PICTURES];
     extern void *sf_tlspr_buffer_8014B5A0;
     extern void sf_tlspr_EGSTextureCreate(struct SfTlTexture *tex);
     extern void sf_tlspr_EGSTextureLoad(struct SfTlTexture *tex);
@@ -1449,8 +1495,8 @@ void sf_TitleLoadMenuSprites(void)
     sint32 x, y;
 
     sf_tlspr_EGSFileOpen(sf_tlspr_file_80146DC8, &file);
-    sf_tlspr_EGSHogOpen_Common(file, 0, &hog, sf_tlspr_buffer_8014B5A0, 0xF000);
-    for (i = 0; i < 4; i++) {
+    sf_tlspr_EGSHogOpen_Common(file, 0, &hog, sf_tlspr_buffer_8014B5A0, SF_TITLE_BUFFER_BYTES);
+    for (i = 0; i < SF_TITLE_MENU_PICTURES; i++) {
         struct SfTlSprite *sprite;
 
         sf_tlspr_EGSHogGetBlockByName(hog, names.name[i], &tex);
@@ -1459,19 +1505,21 @@ void sf_TitleLoadMenuSprites(void)
         switch (i) {
         case 0:
             x = 42;
-            y = 157;
+            y = SF_TITLE_PICTURE_0_Y;
             break;
         case 1:
-            x = 131;
-            y = 157;
+            x = SF_TITLE_PICTURE_1_X;
+            y = SF_TITLE_PICTURE_1_Y;
             break;
+#if !SF_PAL_VIDEO
         case 2:
             x = 233;
             y = 157;
             break;
+#endif
         default:
-            x = 133;
-            y = 166;
+            x = SF_TITLE_PICTURE_LAST_X;
+            y = SF_TITLE_PICTURE_LAST_Y;
             break;
         }
         sprite = &sf_tlspr_sprites_8014B4F0[i];
@@ -1490,10 +1538,14 @@ void sf_TitleLoadMenuSprites(void)
 /* TITLE 0x80149CF4; authored name (UnfilteredSyphon title.c TitleExecute; the prototype counterpart has no SIPHON.MAP name) (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Per-frame title driver: leaving the title (load, demo level cycle, new game), first-frame setup, menu build or mode handler plus pad, attract movie, MemCardSync result handling (retail adds the save verify-and-retry) and the selection slide. */
 void sf_TitleExecute(void)
 {
+#if SF_PAL_VIDEO
+    extern sint32 sf_texec_ControllerVibrate(sint32 a, sint32 b, sint32 c) __asm__("EGSDeviceControllerVibrate");
+    extern uint8 SfTitleVibrationWasOn; /* authored name: read by TitlePlayIntro */
+#endif
     struct SfTeSprite { uint8 opaque00[40]; uint32 used_28; };
     extern sint32 sf_texec_mode_8014A8B0;
     extern sint32 sf_texec_ifmode_80116984;
-    extern struct SfTeSprite sf_texec_sprites_8014B4F0[4];
+    extern struct SfTeSprite sf_texec_sprites_8014B4F0[SF_TITLE_MENU_PICTURES];
     extern void *gTextCamera;
     extern uint8 sf_texec_reload_80116AF0;
     extern sint32 sf_texec_demo_80116B8C;
@@ -1550,8 +1602,13 @@ void sf_TitleExecute(void)
     sf_texec_InterfaceAnimate();
     if ((uint32)sf_texec_mode_8014A8B0 >= 8) {
         if (sf_texec_ifmode_80116984 == 0) {
-            for (i = 0; i < 4; i++) {
-                if (&sf_texec_sprites_8014B4F0[i].used_28 != 0) {
+            for (i = 0; i < SF_TITLE_MENU_PICTURES; i++) {
+#if SF_PAL_VIDEO
+                if (sf_texec_sprites_8014B4F0[i].used_28 != 0)
+#else
+                if (&sf_texec_sprites_8014B4F0[i].used_28 != 0) /* always true in the US build */
+#endif
+                {
                     sf_texec_EGSDisplayDeleteSprite(gTextCamera, &sf_texec_sprites_8014B4F0[i]);
                 }
             }
@@ -1562,7 +1619,16 @@ void sf_TitleExecute(void)
                 break;
             case 11:
                 sf_texec_reload_80116AF0 = 1;
+#if SF_PAL_VIDEO
+                if (sf_texec_ControllerVibrate(5, 0, 0) == 7) {
+                    SfTitleVibrationWasOn = 1;
+                    sf_texec_EGSDeviceControllerVibrate(4, 0, 0);
+                } else {
+                    SfTitleVibrationWasOn = 0;
+                }
+#else
                 sf_texec_EGSDeviceControllerVibrate(4, 0, 0);
+#endif
                 sf_texec_SysChangeLevel(sf_texec_levels_80115E34[sf_texec_demo_80116B8C++]);
                 if (sf_texec_demo_80116B8C == 2) {
                     sf_texec_demo_80116B8C = 0;
@@ -1582,11 +1648,18 @@ void sf_TitleExecute(void)
         sf_texec_TitleSetupCardScreen();
         sf_texec_TitleLoadMenuSprites();
         sf_texec_busy_8014A840 = 1;
+#if SF_PAL_VIDEO
+        sf_texec_TitleModePush(3);
+        if (gSystemTick > 40) {
+            sf_texec_TitleModePush(0);
+        }
+#else
         if (gSystemTick < 40) {
             sf_texec_TitleModePush(3);
         } else {
             sf_texec_TitleModePush(0);
         }
+#endif
     }
     if (sf_texec_mode_8014A8B0 == 3 || (uint32)sf_texec_mode_8014A8B0 < 2 || sf_texec_state_8014A818 != 7) {
         if (sf_texec_new_menu_8014B468) {
@@ -1719,7 +1792,11 @@ sint32 sf_TitleCardResult(sint32 result)
         sf_tcres_state_8014A818 = 7;
         break;
     case 1:
+#if SF_PAL_VIDEO
+        sf_tcres_state_8014A818 = 7;
+#else
         sf_tcres_state_8014A818 = 1;
+#endif
         break;
     case 7:
         sf_tcres_state_8014A818 = 6;

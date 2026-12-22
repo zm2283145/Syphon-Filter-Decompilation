@@ -14,14 +14,259 @@
    "size": 416,
    "target_sha256": "a0c6a7c909e427378c1b34922a73e49e2c7b98a65f151e8ea73195e1886ada08"
   },
-  "same_bank_calls_checked": 0,
-  "functions": 7,
-  "bytes": 780,
-  "us_functions": 12,
-  "us_bytes": 2616
+  "same_bank_calls_checked": 4,
+  "functions": 12,
+  "bytes": 2648,
+  "bank_functions": 12,
+  "bank_bytes": 2648
  },
  "skipped": [],
  "entries": [
+  {
+   "row": {
+    "build": "pal-f",
+    "version": "SCES_019.11_MAIN",
+    "bank": "LEVSPEC",
+    "name": "LevspecObjectiveCount1",
+    "address": "0x8014734c",
+    "size": 84,
+    "file_offset": 1596,
+    "file_sha256": "67105ed1c6e7e51a3ff42e9e6e11ee7f8d7b32a364e232f1da1f77fe6c1e87ec",
+    "target_sha256": "ad4e1583d42e105663e327fe689b9fbc67fc50b812f2905712c9461ac20172f0",
+    "load_address": "0x80146d10",
+    "located": "regional_inventory",
+    "us_address": "0x80146b68"
+   },
+   "bank": "LEVSPEC",
+   "header": "include/sf/overlay_levspec.h",
+   "header_sha256": "dbdf1d403d39538a3736087c0bf655f3fbcfc23c3e29a61b9f7cf6e36072f854",
+   "function": {
+    "name": "LevspecObjectiveCount1",
+    "guest_name": "sf_LevspecObjectiveCount1",
+    "address": "0x8014734c",
+    "size": 84,
+    "target_sha256": "ad4e1583d42e105663e327fe689b9fbc67fc50b812f2905712c9461ac20172f0",
+    "native_source": "src/overlays/levspec.c",
+    "native_body_sha256": "1641a627d20ae87679dcd94d25c88235f397798ea20f4a95ae74229b3385e511",
+    "guest_source": "src/xport/overlays/levspec/leaves.c",
+    "guest_body_sha256": "51d6e93705bd4118f1285075669bec8b2e1afb8b446196020f529a6d541d9585",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_levspec_text_80147630",
+      "address": "0x80147e4c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_levspec_word_801476B4",
+      "address": "0x80147f50",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_levspec_word_801476B0",
+      "address": "0x80147f4c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "LevspecCountTexts1",
+      "address": "0x80147df0",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "StringObjectiveObjectsRemaining2",
+      "address": "0x8008c0ec"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-f",
+    "version": "SCES_019.11_MAIN",
+    "bank": "LEVSPEC",
+    "name": "LevspecObjectiveCount2",
+    "address": "0x801473a0",
+    "size": 84,
+    "file_offset": 1680,
+    "file_sha256": "67105ed1c6e7e51a3ff42e9e6e11ee7f8d7b32a364e232f1da1f77fe6c1e87ec",
+    "target_sha256": "eea0de530d41a208b12f4f103fddd861cf6a3c75590aad662d9762727b483b02",
+    "load_address": "0x80146d10",
+    "located": "regional_inventory",
+    "us_address": "0x80146bbc"
+   },
+   "bank": "LEVSPEC",
+   "header": "include/sf/overlay_levspec.h",
+   "header_sha256": "dbdf1d403d39538a3736087c0bf655f3fbcfc23c3e29a61b9f7cf6e36072f854",
+   "function": {
+    "name": "LevspecObjectiveCount2",
+    "guest_name": "sf_LevspecObjectiveCount2",
+    "address": "0x801473a0",
+    "size": 84,
+    "target_sha256": "eea0de530d41a208b12f4f103fddd861cf6a3c75590aad662d9762727b483b02",
+    "native_source": "src/overlays/levspec.c",
+    "native_body_sha256": "ec93b25457d07ab18bc57aebaad25c9402915028f5840a76715dc3178eb63083",
+    "guest_source": "src/xport/overlays/levspec/leaves.c",
+    "guest_body_sha256": "39ed5c3a496a1732fcefcc2f581d475c2993d4dd21fd099bbde327bac390d0f9",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_levspec_text_80147670",
+      "address": "0x80147e8c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_levspec_word_801476BC",
+      "address": "0x80147f58",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_levspec_word_801476B8",
+      "address": "0x80147f54",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "LevspecCountTexts2",
+      "address": "0x80147dfc",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "StringObjectiveObjectsRemaining2",
+      "address": "0x8008c0ec"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-f",
+    "version": "SCES_019.11_MAIN",
+    "bank": "LEVSPEC",
+    "name": "LevspecObjectKilled",
+    "address": "0x801473f4",
+    "size": 512,
+    "file_offset": 1764,
+    "file_sha256": "67105ed1c6e7e51a3ff42e9e6e11ee7f8d7b32a364e232f1da1f77fe6c1e87ec",
+    "target_sha256": "ae44ca73d318a198e3adca53388e4d6dbf64c7852b85acf61aca4e9c5ea349f6",
+    "load_address": "0x80146d10",
+    "located": "regional_inventory",
+    "us_address": "0x80146c10"
+   },
+   "bank": "LEVSPEC",
+   "header": "include/sf/overlay_levspec.h",
+   "header_sha256": "dbdf1d403d39538a3736087c0bf655f3fbcfc23c3e29a61b9f7cf6e36072f854",
+   "function": {
+    "name": "LevspecObjectKilled",
+    "guest_name": "sf_LevspecObjectKilled",
+    "address": "0x801473f4",
+    "size": 512,
+    "target_sha256": "ae44ca73d318a198e3adca53388e4d6dbf64c7852b85acf61aca4e9c5ea349f6",
+    "native_source": "src/overlays/levspec.c",
+    "native_body_sha256": "99725ec446d7f21ad05edae1f5850eda4e9c05c51e07923acc7fbace5e0b3675",
+    "guest_source": "src/xport/overlays/levspec/leaves.c",
+    "guest_body_sha256": "d0de97d6a1213bb0f266ea0f27d383330ab1f35733442ced6869c9e4a83dc46a",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_levspec_word_80116AB0",
+      "address": "0x8011722c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_levspec_word_801476B0",
+      "address": "0x80147f4c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_levspec_word_801476B4",
+      "address": "0x80147f50",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_levspec_byte_80116B24",
+      "address": "0x8011729c",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "gObjectives",
+      "address": "0x80117114",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x80116540",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsModelInfo",
+      "address": "0x80117310",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "LevspecKilledFormats",
+      "address": "0x80147e08",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "LevspecKilledText",
+      "address": "0x80147ecc",
+      "size": 1,
+      "access_width": 1
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "SysPostMessage",
+      "address": "0x80015b84"
+     },
+     {
+      "name": "sub_8008C464",
+      "address": "0x8008ca38"
+     },
+     {
+      "name": "sub_80017970",
+      "address": "0x80018190"
+     },
+     {
+      "name": "LevelObjectiveComplete",
+      "address": "0x8001844c"
+     },
+     {
+      "name": "LevspecObjectiveCount1",
+      "address": "0x8014734c"
+     },
+     {
+      "name": "StringInteractObjectsRemaining",
+      "address": "0x8008bfe8"
+     }
+    ]
+   }
+  },
   {
    "row": {
     "build": "pal-f",
@@ -34,8 +279,8 @@
     "file_sha256": "67105ed1c6e7e51a3ff42e9e6e11ee7f8d7b32a364e232f1da1f77fe6c1e87ec",
     "target_sha256": "6fdf6f3b0e7864b9084c69706011165829bd1a66d7c98113fe15dbbffcd5d4d1",
     "load_address": "0x80146d10",
-    "us_address": "0x80146e00",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146e00"
    },
    "bank": "LEVSPEC",
    "header": "include/sf/overlay_levspec.h",
@@ -80,6 +325,93 @@
     "build": "pal-f",
     "version": "SCES_019.11_MAIN",
     "bank": "LEVSPEC",
+    "name": "LevspecObjectHit",
+    "address": "0x80147654",
+    "size": 312,
+    "file_offset": 2372,
+    "file_sha256": "67105ed1c6e7e51a3ff42e9e6e11ee7f8d7b32a364e232f1da1f77fe6c1e87ec",
+    "target_sha256": "ae5ec121bd6be5aedd79de32ffd3c92b17a0f2fca518ff7992edc870b3cc47d3",
+    "load_address": "0x80146d10",
+    "located": "regional_inventory",
+    "us_address": "0x80146e60"
+   },
+   "bank": "LEVSPEC",
+   "header": "include/sf/overlay_levspec.h",
+   "header_sha256": "dbdf1d403d39538a3736087c0bf655f3fbcfc23c3e29a61b9f7cf6e36072f854",
+   "function": {
+    "name": "LevspecObjectHit",
+    "guest_name": "sf_LevspecObjectHit",
+    "address": "0x80147654",
+    "size": 312,
+    "target_sha256": "ae5ec121bd6be5aedd79de32ffd3c92b17a0f2fca518ff7992edc870b3cc47d3",
+    "native_source": "src/overlays/levspec.c",
+    "native_body_sha256": "3f19b22d20fe55e173ccc8713fc16ae0518cf22cdcd8945f85521267b3553eb1",
+    "guest_source": "src/xport/overlays/levspec/leaves.c",
+    "guest_body_sha256": "199eb27079e716426ed51e3c2fb852fd5407c651fb5bb490a02a1247a9312ebf",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x80116540",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_levspec_word_801476BC",
+      "address": "0x80147f58",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_levspec_word_801476B8",
+      "address": "0x80147f54",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "LevspecHitFormats",
+      "address": "0x80147e10",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "LevspecHitText",
+      "address": "0x80147f0c",
+      "size": 1,
+      "access_width": 1
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sub_8006BC98",
+      "address": "0x8006c5a0"
+     },
+     {
+      "name": "LevspecObjectiveCount2",
+      "address": "0x801473a0"
+     },
+     {
+      "name": "LevelObjectiveComplete",
+      "address": "0x8001844c"
+     },
+     {
+      "name": "CASRequestAction",
+      "address": "0x80029768"
+     },
+     {
+      "name": "StringInteractObjectsRemaining",
+      "address": "0x8008bfe8"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-f",
+    "version": "SCES_019.11_MAIN",
+    "bank": "LEVSPEC",
     "name": "LevspecStatusMessage",
     "address": "0x8014778c",
     "size": 76,
@@ -87,8 +419,8 @@
     "file_sha256": "67105ed1c6e7e51a3ff42e9e6e11ee7f8d7b32a364e232f1da1f77fe6c1e87ec",
     "target_sha256": "c18a1c68785a2756f29c2a055676ca6061726ea7e16fbd2ff1c14835e7aa8c58",
     "load_address": "0x80146d10",
-    "us_address": "0x80146f88",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146f88"
    },
    "bank": "LEVSPEC",
    "header": "include/sf/overlay_levspec.h",
@@ -138,8 +470,8 @@
     "file_sha256": "67105ed1c6e7e51a3ff42e9e6e11ee7f8d7b32a364e232f1da1f77fe6c1e87ec",
     "target_sha256": "e73bfd985c3eefe932a15e9d2208405ae57b31bce9419609e03f0123ba4b6f32",
     "load_address": "0x80146d10",
-    "us_address": "0x80146fd4",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80146fd4"
    },
    "bank": "LEVSPEC",
    "header": "include/sf/overlay_levspec.h",
@@ -170,8 +502,7 @@
       "size": 4,
       "access_width": 4
      }
-    ],
-    "external_functions": []
+    ]
    }
   },
   {
@@ -186,8 +517,8 @@
     "file_sha256": "67105ed1c6e7e51a3ff42e9e6e11ee7f8d7b32a364e232f1da1f77fe6c1e87ec",
     "target_sha256": "e532212a3be2f0db57fa58d4d8eac288a549be6e5bb159dd39b4c661f7e8e1e6",
     "load_address": "0x80146d10",
-    "us_address": "0x80147008",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80147008"
    },
    "bank": "LEVSPEC",
    "header": "include/sf/overlay_levspec.h",
@@ -218,8 +549,7 @@
       "size": 4,
       "access_width": 4
      }
-    ],
-    "external_functions": []
+    ]
    }
   },
   {
@@ -234,8 +564,8 @@
     "file_sha256": "67105ed1c6e7e51a3ff42e9e6e11ee7f8d7b32a364e232f1da1f77fe6c1e87ec",
     "target_sha256": "a828c72f06ee9688bc566c491d247988c4267b578cef0bdfeb8207dec1ce1d6b",
     "load_address": "0x80146d10",
-    "us_address": "0x8014703c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014703c"
    },
    "bank": "LEVSPEC",
    "header": "include/sf/overlay_levspec.h",
@@ -317,8 +647,8 @@
     "file_sha256": "67105ed1c6e7e51a3ff42e9e6e11ee7f8d7b32a364e232f1da1f77fe6c1e87ec",
     "target_sha256": "6e4b4e0d79971ef4278083d4d9005c92e878165686ae6aed2ffe7ff65747aba6",
     "load_address": "0x80146d10",
-    "us_address": "0x801470f4",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801470f4"
    },
    "bank": "LEVSPEC",
    "header": "include/sf/overlay_levspec.h",
@@ -376,8 +706,8 @@
     "file_sha256": "67105ed1c6e7e51a3ff42e9e6e11ee7f8d7b32a364e232f1da1f77fe6c1e87ec",
     "target_sha256": "6460f0e94f67450f245ef1368e5c815cceb373cfe27eae9e6c40cbda19fd09f3",
     "load_address": "0x80146d10",
-    "us_address": "0x8014717c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014717c"
    },
    "bank": "LEVSPEC",
    "header": "include/sf/overlay_levspec.h",
@@ -425,6 +755,229 @@
      {
       "name": "GameCameraRequestCutToBehind",
       "address": "0x80020a1c"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-f",
+    "version": "SCES_019.11_MAIN",
+    "bank": "LEVSPEC",
+    "name": "iChurchInit",
+    "address": "0x80147a38",
+    "size": 876,
+    "file_offset": 3368,
+    "file_sha256": "67105ed1c6e7e51a3ff42e9e6e11ee7f8d7b32a364e232f1da1f77fe6c1e87ec",
+    "target_sha256": "7255251193dfe03902716d387fb8cba4435cfdd8c6b0d58df49f0c173a94e66b",
+    "load_address": "0x80146d10",
+    "located": "regional_inventory",
+    "us_address": "0x80147234"
+   },
+   "bank": "LEVSPEC",
+   "header": "include/sf/overlay_levspec.h",
+   "header_sha256": "dbdf1d403d39538a3736087c0bf655f3fbcfc23c3e29a61b9f7cf6e36072f854",
+   "function": {
+    "name": "iChurchInit",
+    "guest_name": "sf_iChurchInit",
+    "address": "0x80147a38",
+    "size": 876,
+    "target_sha256": "7255251193dfe03902716d387fb8cba4435cfdd8c6b0d58df49f0c173a94e66b",
+    "native_source": "src/overlays/levspec.c",
+    "native_body_sha256": "c381b0266b4d205b87402300e2b6f6e61d9699664d3a4acb3d6ada02c06cdf17",
+    "guest_source": "src/xport/overlays/levspec/counterparts.c",
+    "guest_body_sha256": "e4bb650c987b0b1300f486e6182ca412659b301267f8dbe43239a4df673d3481",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_levspec_objectives_80147608",
+      "address": "0x80147e24",
+      "size": 8,
+      "access_width": 4
+     },
+     {
+      "name": "sf_levspec_word_801476B0",
+      "address": "0x80147f4c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_levspec_word_801476B4",
+      "address": "0x80147f50",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_levspec_word_801476B8",
+      "address": "0x80147f54",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_levspec_word_801476BC",
+      "address": "0x80147f58",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_levspec_text_80147630",
+      "address": "0x80147e4c",
+      "size": 4,
+      "access_width": 1
+     },
+     {
+      "name": "sf_levspec_text_80147670",
+      "address": "0x80147e8c",
+      "size": 4,
+      "access_width": 1
+     },
+     {
+      "name": "gObjectives",
+      "address": "0x80117114",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_levspec_level_80130C88",
+      "address": "0x80131368",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "gLevelGameObjCount",
+      "address": "0x801171d4",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x80116540",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsModelInfo",
+      "address": "0x80117310",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gWeaponsAvailable",
+      "address": "0x80116804",
+      "size": 4,
+      "access_width": 1
+     },
+     {
+      "name": "gDefaultLevelDmgFX",
+      "address": "0x80117198",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "SfJpObjectiveCountMsg",
+      "address": "0x8011720c",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "SaveObjectivesNTimersReinit",
+      "address": "0x800928d8"
+     },
+     {
+      "name": "LevelObjectiveAdd",
+      "address": "0x80018704"
+     },
+     {
+      "name": "DamageSetDestroyedCallback",
+      "address": "0x80068ff4"
+     },
+     {
+      "name": "LevelSetEOLCallback",
+      "address": "0x80017c7c"
+     },
+     {
+      "name": "UseSetLevSpecObjCallback",
+      "address": "0x80090be4"
+     },
+     {
+      "name": "UseSetComputerCallback",
+      "address": "0x800917f0"
+     },
+     {
+      "name": "SetLockedStringCallback",
+      "address": "0x8008c454"
+     },
+     {
+      "name": "SetUseStringCallback",
+      "address": "0x8008c464"
+     },
+     {
+      "name": "PickupSetKeyCallback",
+      "address": "0x8008dbf4"
+     },
+     {
+      "name": "ObjectSetSpecialObjectCallback",
+      "address": "0x8002db04"
+     },
+     {
+      "name": "ObjectSetMovieDoneCallback",
+      "address": "0x8002ac20"
+     },
+     {
+      "name": "sf_levspec_CASRequestAction",
+      "address": "0x80029768"
+     },
+     {
+      "name": "WeaponAdd",
+      "address": "0x80045c2c"
+     },
+     {
+      "name": "LevspecObjectiveCount1",
+      "address": "0x8014734c"
+     },
+     {
+      "name": "LevspecObjectiveCount2",
+      "address": "0x801473a0"
+     },
+     {
+      "name": "LevspecObjectKilled",
+      "address": "0x801473f4"
+     },
+     {
+      "name": "LevspecObjectivesDone",
+      "address": "0x801475f4"
+     },
+     {
+      "name": "LevspecObjectHit",
+      "address": "0x80147654"
+     },
+     {
+      "name": "LevspecStatusMessage",
+      "address": "0x8014778c"
+     },
+     {
+      "name": "LevspecLockedMessage",
+      "address": "0x801477d8"
+     },
+     {
+      "name": "LevspecSelectWord",
+      "address": "0x8014780c"
+     },
+     {
+      "name": "LevspecUpdateObjective",
+      "address": "0x80147840"
+     },
+     {
+      "name": "LevspecObjectMovie",
+      "address": "0x801478f8"
+     },
+     {
+      "name": "LevspecCameraCut",
+      "address": "0x80147980"
      }
     ]
    }

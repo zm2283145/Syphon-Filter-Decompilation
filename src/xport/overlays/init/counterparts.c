@@ -33,7 +33,7 @@ int32_t sf_InitAttachObjectPath(void *object, uint8_t requireMultipleNodes)
     if (state->moveInfo)
         return 1;
     if ((uint8_t)LevelGetPathInfo(state->index, &info.velocity, &info.pathAddress) != 1)
-        EGSDebugAssert(1, 0, sf_init_text_8014C284, 2403);
+        EGSDebugAssert(1, 0, sf_init_text_8014C284, SF_INIT_LINE_PATH_A);
     if (info.pathAddress == 0)
         return 1;
     if (!info.velocity)
@@ -44,7 +44,7 @@ int32_t sf_InitAttachObjectPath(void *object, uint8_t requireMultipleNodes)
     path = (struct PathHeader *)(uintptr_t)info.pathAddress;
     path->nodes = (int16_t (*)[4])(path + 1);
     if (!(uint8_t)GameSysInitMoveInfo(&state->moveInfo))
-        EGSDebugAssert(1, 0, sf_init_text_8014C284, 2435);
+        EGSDebugAssert(1, 0, sf_init_text_8014C284, SF_INIT_LINE_PATH_B);
     move = (struct MoveView *)state->moveInfo;
     velocity = info.velocity;
     move->currentNode = 0;
@@ -343,7 +343,7 @@ void sf_InitCreateRuntimes(void)
 
     rt = (struct SfMoInitRuntime36 *)EGSMemMalloc(sf_init_word_80116A5C * sizeof(struct SfMoInitRuntime36));
     if (rt == 0) {
-        EGSDebugAssert(1, 0, sf_init_text_8014C284, 0x2F1);
+        EGSDebugAssert(1, 0, sf_init_text_8014C284, SF_INIT_LINE_RUNTIMES);
     }
     for (i = 0; i < sf_init_word_80116A5C; i++) {
         rt->cas_10 = 0;
@@ -391,7 +391,13 @@ void sf_InitLoadHogTextures(char *name)
     sint32 count;
     sint32 i;
 
-    if (name[8] == 'I') {
+#if SF_PAL_VIDEO
+    /* PAL counts from the end: its paths have a language folder. */
+    if (name[strlen(name) - 8] == 'I')
+#else
+    if (name[8] == 'I')
+#endif
+    {
         hog.data = &sf_init_hog_80160000;
     } else {
         hog.data = &sf_init_hog_80187B00;
@@ -402,7 +408,7 @@ void sf_InitLoadHogTextures(char *name)
     if (count > 0) {
         do {
             if (EGSHogGetBlock((SfHogHandleView4 *)h, i, tex) != 0) {
-                EGSDebugAssert(1, 0, sf_init_text_8014C284, 0x348);
+                EGSDebugAssert(1, 0, sf_init_text_8014C284, SF_INIT_LINE_HOG_TEXTURES);
             }
             EGSTextureCreate((SfSpriteRecord44 *)tex);
             EGSTextureLoad((uint8 *)tex);
@@ -1443,12 +1449,12 @@ void sf_WeaponInit(void)
     }
     sf_iweap_LevelGetModel(sf_iweap_vest_8014C488, &model);
     if (model == 0) {
-        sf_iweap_EGSDebugAssert(1, 0, sf_iweap_file_8014C284, 2311);
+        sf_iweap_EGSDebugAssert(1, 0, sf_iweap_file_8014C284, SF_INIT_LINE_WEAPON_A);
     }
     sf_iweap_vestanim_801168E0 = sf_iweap_EGSAnimCreateMasterAnim(model, 0x04010000);
     sf_iweap_LevelGetModel(sf_iweap_xest_8014C494, &model);
     if (model == 0) {
-        sf_iweap_EGSDebugAssert(1, 0, sf_iweap_file_8014C284, 2314);
+        sf_iweap_EGSDebugAssert(1, 0, sf_iweap_file_8014C284, SF_INIT_LINE_WEAPON_B);
     }
     sf_iweap_vestanim_801168E0->drop_24 = model;
     for (i = 0; i <= 30; i++) {
@@ -1780,7 +1786,11 @@ void sf_InitStreaming(void)
     extern void sf_istream_EGSDebugAssert(sint32 a, sint32 b, char *file, sint32 line);
     extern sint32 sf_istream_CdPosToInt(sint32 pos);
     extern void sf_istream_CdIntToPos(sint32 sector, uint8 *pos);
+#if SF_PAL_VIDEO && !defined(SF_VERSION_PAL_E)
+    uint8 pos[0x18];
+#else
     uint8 pos[0x50];
+#endif
     uint8 *map;
     sint32 file;
     sint32 sector;
@@ -1798,7 +1808,7 @@ void sf_InitStreaming(void)
         file = sf_istream_EGSFileSearchCD(pos, sf_istream_name_8012FF68);
         if (bank == 0) {
             if (file == 0) {
-                sf_istream_EGSDebugAssert(1, 0, sf_istream_file_8014C284, 1830);
+                sf_istream_EGSDebugAssert(1, 0, sf_istream_file_8014C284, SF_INIT_LINE_STREAMING);
             }
         }
         if (file != 0) {
@@ -1922,7 +1932,12 @@ void sf_GameCameraScrimInit(void)
 void sf_LevelLoadCallback(void)
 {
     extern sint32 sf_llcb_busy_801546F8;
+#if SF_PAL_VIDEO && !defined(SF_VERSION_PAL_E)
+    /* FORCED: volatile - the original reads the counter again at every use, also right after storing it. */
+    extern volatile sint32 sf_llcb_ticks_801546A0;
+#else
     extern sint32 sf_llcb_ticks_801546A0;
+#endif
     extern sint32 sf_llcb_gSystemTick;
     extern sint32 sf_llcb_mode_80116984;
     extern sint16 sf_llcb_level_80130C88;
@@ -1939,20 +1954,32 @@ void sf_LevelLoadCallback(void)
 
     if (sf_llcb_busy_801546F8 == 0) {
         sf_llcb_busy_801546F8 = 1;
+#if !SF_PAL_VIDEO || defined(SF_VERSION_PAL_E)
         sf_llcb_ticks_801546A0++;
+#endif
         sf_llcb_gSystemTick++;
+#if !SF_PAL_VIDEO || defined(SF_VERSION_PAL_E)
         sf_llcb_TextUpdate();
+#endif
         if (sf_llcb_mode_80116984 == 9) {
             SPAD_ENTER();
             sf_llcb_InterfaceAnimate();
             SPAD_LEAVE();
         }
+#if SF_PAL_VIDEO && !defined(SF_VERSION_PAL_E)
+        sf_llcb_ticks_801546A0++;
+        sf_llcb_TextUpdate();
+#endif
         count = sf_llcb_counts_801546A4[sf_llcb_level_80130C88];
         if (sf_llcb_ticks_801546A0 <= count + 1) {
             percent = sf_llcb_ticks_801546A0 * 100 / (sint32)count;
             if (percent <= 100) {
                 sf_llcb_InitUpdateModeSixLines(percent);
             }
+#if SF_PAL_VIDEO && !defined(SF_VERSION_PAL_E)
+        }
+        if (sf_llcb_ticks_801546A0 <= sf_llcb_counts_801546A4[sf_llcb_level_80130C88] + 1) {
+#endif
             SPAD_ENTER();
             sf_llcb_EGSDisplaySort(1, 0x7FFFFFFF);
             SPAD_LEAVE();
@@ -2041,11 +2068,11 @@ void sf_SetupTerrain(sint32 sectorsPerBlock, uint8 preload)
     sf_iterr_sprintf(sf_iterr_filename_80128DF8, sf_iterr_fmt_8014C474, sf_iterr_gLevelNames[sf_iterr_level_80130C88]);
     found = sf_iterr_EGSFileSearchCD(&file, sf_iterr_filename_80128DF8);
     if (found == 0) {
-        sf_iterr_EGSDebugAssert(1, 0, sf_iterr_file_8014C284, 2019);
+        sf_iterr_EGSDebugAssert(1, 0, sf_iterr_file_8014C284, SF_INIT_LINE_TERRAIN_A);
     }
     base = sf_iterr_CdPosToInt(found);
     if (sf_iterr_EGSHogOpenDirectoryOnly(sf_iterr_filename_80128DF8, 0, &dir) != 0) {
-        sf_iterr_EGSDebugAssert(1, 0, sf_iterr_file_8014C284, 2023);
+        sf_iterr_EGSDebugAssert(1, 0, sf_iterr_file_8014C284, SF_INIT_LINE_TERRAIN_B);
     }
     sf_iterr_dir_80116A44 = dir;
     hdr = sf_iterr_dir_80116A44;
@@ -2489,7 +2516,7 @@ void sf_ENTEROverlay(sint32 mode)
         sf_enter_startheap_80115CD0 = sf_enter_EGSMemGetHeap();
     } else if (mode == 3) {
         if (sf_enter_restartheap_80115CD4 == 0) {
-            sf_enter_EGSDebugAssert(1, 0, sf_enter_file_8014C284, 1133);
+            sf_enter_EGSDebugAssert(1, 0, sf_enter_file_8014C284, SF_INIT_LINE_ENTER_A);
         }
         sf_enter_LevelLoadData();
         sf_enter_SysPlaySong(3, 0, 0, 0);
@@ -2511,7 +2538,7 @@ void sf_ENTEROverlay(sint32 mode)
         sf_enter_InitStreaming();
         sf_enter_sprintf(path, sf_enter_vlffmt_8014C2E0, sf_enter_gLevelNames[LEVEL]);
         if (sf_enter_EGSHogOpen(path, 0, &hog) != 0) {
-            sf_enter_EGSDebugAssert(1, 0, sf_enter_file_8014C284, 1224);
+            sf_enter_EGSDebugAssert(1, 0, sf_enter_file_8014C284, SF_INIT_LINE_ENTER_B);
         }
         pages = **hog;
         page = 0;
@@ -2549,7 +2576,7 @@ void sf_ENTEROverlay(sint32 mode)
         sf_enter_EGSHogClose(&hog);
         sf_enter_sprintf(path, sf_enter_dlffmt_8014C300, sf_enter_gLevelNames[LEVEL]);
         if (sf_enter_EGSHogOpen(path, 0, &hog) != 0) {
-            sf_enter_EGSDebugAssert(1, 0, sf_enter_file_8014C284, 1269);
+            sf_enter_EGSDebugAssert(1, 0, sf_enter_file_8014C284, SF_INIT_LINE_ENTER_C);
         }
         file = *hog;
         sf_enter_header_80116B94 = (struct SfEnHeader *)((uint8 *)file + file[11]);
@@ -3226,7 +3253,7 @@ void sf_PlayerInit(void *object, sint32 *frame)
     for (i = 0; i < 2; i++) {
         mGrenadeGobj[i] = sf_iplinit_EGSMemMalloc(0x24);
         if (mGrenadeGobj[i] == 0) {
-            sf_iplinit_EGSDebugAssert(1, 0, sf_iplinit_file_8014C284, 2738);
+            sf_iplinit_EGSDebugAssert(1, 0, sf_iplinit_file_8014C284, SF_INIT_LINE_PLAYER);
         }
         sf_iplinit_EGSFrameCreate(&sf_iplinit_frames_80116A80[i]);
         sf_iplinit_LevelGetModel(sf_iplinit_grenade_8014C4E8, &model);

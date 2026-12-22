@@ -14,11 +14,11 @@
    "size": 360,
    "target_sha256": "738387454f69203d7940d136ad9c763749d36eff458c8b798a8ba69ef98e9f8a"
   },
-  "same_bank_calls_checked": 21,
-  "functions": 35,
-  "bytes": 25064,
-  "us_functions": 50,
-  "us_bytes": 33012
+  "same_bank_calls_checked": 31,
+  "functions": 47,
+  "bytes": 32656,
+  "bank_functions": 50,
+  "bank_bytes": 33100
  },
  "skipped": [
   {
@@ -50,8 +50,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "c78c76023df6f31af3578b70ec161c4cc172ced0589c5bd89b9cc6c8a66c99d6",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8014c500",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014c500"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -189,8 +189,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "b1bea2a510b8af2e6e4d5fb4d9f71f58e624ae1bb90e6a0dcd4d38fd6b23a4ad",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8014c834",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014c834"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -294,8 +294,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "e12f0e69113328cae730fa7db67154a3da501a66ef24e05a16634ac7fb31d0a0",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8014c94c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014c94c"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -399,8 +399,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "ee369bf378dbae554e19e038ee1183f4348dd50b4a6c4006483269ec58485cf7",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8014cc70",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014cc70"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -545,6 +545,295 @@
     "build": "pal-g",
     "version": "SCES_019.12_MAIN",
     "bank": "INIT",
+    "name": "InitCreateRuntimes",
+    "address": "0x8014d950",
+    "size": 344,
+    "file_offset": 4216,
+    "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
+    "target_sha256": "e072795150872b73c269b9f004bee6a00a22ba1f35080e72acfca8a7023c2a50",
+    "load_address": "0x8014c8d8",
+    "located": "regional_inventory",
+    "us_address": "0x8014d118"
+   },
+   "bank": "INIT",
+   "header": "include/sf/overlay_init.h",
+   "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+   "function": {
+    "name": "InitCreateRuntimes",
+    "guest_name": "sf_InitCreateRuntimes",
+    "address": "0x8014d950",
+    "size": 344,
+    "target_sha256": "e072795150872b73c269b9f004bee6a00a22ba1f35080e72acfca8a7023c2a50",
+    "native_source": "src/overlays/init.c",
+    "native_body_sha256": "9d150cc5cf09833b2b8865eea62052e06694916d2a2ac497a5780515cf1e85be",
+    "guest_source": "src/xport/overlays/init/counterparts.c",
+    "guest_body_sha256": "7c18f6b69bc335d489efc3f6d01e875af405186a4511d8721eaa4b63f9de6028",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x801165b0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_init_word_80116A5C",
+      "address": "0x80117234",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_init_text_8014C284",
+      "address": "0x8014cab0",
+      "size": 12,
+      "access_width": 1
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "EGSMemMalloc",
+      "address": "0x800deb94"
+     },
+     {
+      "name": "EGSDebugAssert",
+      "address": "0x800de3b4"
+     },
+     {
+      "name": "sf_init_IsInvisibleClass",
+      "address": "0x80017b60"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-g",
+    "version": "SCES_019.12_MAIN",
+    "bank": "INIT",
+    "name": "InitLoadHogTextures",
+    "address": "0x8014daa8",
+    "size": 320,
+    "file_offset": 4560,
+    "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
+    "target_sha256": "f8f1deffa096e8f154c8803bd008cc6983141a1ea223a27d8e0f9b58d614b822",
+    "load_address": "0x8014c8d8",
+    "located": "regional_inventory",
+    "us_address": "0x8014d270"
+   },
+   "bank": "INIT",
+   "header": "include/sf/overlay_init.h",
+   "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+   "function": {
+    "name": "InitLoadHogTextures",
+    "guest_name": "sf_InitLoadHogTextures",
+    "address": "0x8014daa8",
+    "size": 320,
+    "target_sha256": "f8f1deffa096e8f154c8803bd008cc6983141a1ea223a27d8e0f9b58d614b822",
+    "native_source": "src/overlays/init.c",
+    "native_body_sha256": "3ac93578fd53e86c3807ce5aa744d684f5fc8fd62769889af13a32aae112d99f",
+    "guest_source": "src/xport/overlays/init/counterparts.c",
+    "guest_body_sha256": "91db027fe4c53f0a89f549a7ade0746e1abde605e60c5bdef1684f1e3c0af74b",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_init_hog_80160000",
+      "address": "0x80160000",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_init_hog_80187B00",
+      "address": "0x8018d91c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_init_word_8010C240",
+      "address": "0x8010c9c0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_init_text_8014C284",
+      "address": "0x8014cab0",
+      "size": 12,
+      "access_width": 1
+     },
+     {
+      "name": "sf_init_text_8014C290",
+      "address": "0x8014cabc",
+      "size": 20,
+      "access_width": 1
+     },
+     {
+      "name": "sf_init_text_8014C2A4",
+      "address": "0x8014cad4",
+      "size": 16,
+      "access_width": 1
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "EGSHogGetBlockCount",
+      "address": "0x800e0450"
+     },
+     {
+      "name": "EGSHogGetBlock",
+      "address": "0x800e0474"
+     },
+     {
+      "name": "EGSDebugAssert",
+      "address": "0x800de3b4"
+     },
+     {
+      "name": "EGSTextureCreate",
+      "address": "0x800de4a4"
+     },
+     {
+      "name": "EGSTextureLoad",
+      "address": "0x800de704"
+     },
+     {
+      "name": "strcmp",
+      "address": "0x800ed174"
+     },
+     {
+      "name": "SpriteSetupInterface",
+      "address": "0x8003a6c4"
+     },
+     {
+      "name": "SetupMultiTextures",
+      "address": "0x8003a808"
+     },
+     {
+      "name": "SpriteCreateFootFx",
+      "address": "0x8003a9ac"
+     },
+     {
+      "name": "ObjectTextureAnimationsHack",
+      "address": "0x8002a6f8"
+     },
+     {
+      "name": "strlen",
+      "address": "0x800ed194"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-g",
+    "version": "SCES_019.12_MAIN",
+    "bank": "INIT",
+    "name": "LevelLoadCallback",
+    "address": "0x8014dbe8",
+    "size": 412,
+    "file_offset": 4880,
+    "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
+    "target_sha256": "1e6127c8aa017c7e0be225c2d26195a06c2c5663fbab038b63ff6dc692b566ed",
+    "load_address": "0x8014c8d8",
+    "located": "regional_inventory",
+    "us_address": "0x8014d3a8"
+   },
+   "bank": "INIT",
+   "header": "include/sf/overlay_init.h",
+   "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+   "function": {
+    "name": "LevelLoadCallback",
+    "guest_name": "sf_LevelLoadCallback",
+    "address": "0x8014dbe8",
+    "size": 412,
+    "original_inline_asm": "scratchpad_stack_switch",
+    "original_inline_asm_ranges": [
+     [
+      "0x8014d40c",
+      "0x8014d42c"
+     ],
+     [
+      "0x8014d4b4",
+      "0x8014d4dc"
+     ]
+    ],
+    "target_sha256": "1e6127c8aa017c7e0be225c2d26195a06c2c5663fbab038b63ff6dc692b566ed",
+    "native_source": "src/overlays/init.c",
+    "native_body_sha256": "7e032b6bb3d173e9c5e22a32003dbdd5c1957badaa4118e12c9ede2b0311c5c8",
+    "guest_source": "src/xport/overlays/init/counterparts.c",
+    "guest_body_sha256": "9afabf6d8a621aa97d2df81820bca694e53f02e71224bfcd963ca5cd83f3f3d9",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [
+     "--expand-div"
+    ],
+    "global_symbols": [
+     {
+      "name": "sf_llcb_busy_801546F8",
+      "address": "0x80154f88",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_llcb_ticks_801546A0",
+      "address": "0x80154f30",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_llcb_gSystemTick",
+      "address": "0x8011717c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_llcb_mode_80116984",
+      "address": "0x8011715c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_llcb_level_80130C88",
+      "address": "0x80131450",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_llcb_counts_801546A4",
+      "address": "0x80154f34",
+      "size": 80,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_llcb_TextUpdate",
+      "address": "0x800871d8"
+     },
+     {
+      "name": "sf_llcb_InterfaceAnimate",
+      "address": "0x8003bbcc"
+     },
+     {
+      "name": "sf_llcb_InitUpdateModeSixLines",
+      "address": "0x8014dd84"
+     },
+     {
+      "name": "sf_llcb_EGSDisplaySort",
+      "address": "0x800c9de0"
+     }
+    ],
+    "forced_match": [
+     "volatile"
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-g",
+    "version": "SCES_019.12_MAIN",
+    "bank": "INIT",
     "name": "InitUpdateModeSixLines",
     "address": "0x8014dd84",
     "size": 172,
@@ -552,8 +841,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "887308163400af07ea0ce60dcb12d0986eec3d894b5494207af80366ea03c1f5",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8014d4f4",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014d4f4"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -611,8 +900,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "1c577d7993b1108b69f3c22d40d58bff85adf36542dececf7af3be098da52a63",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8014d5a0",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014d5a0"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -697,6 +986,720 @@
     "build": "pal-g",
     "version": "SCES_019.12_MAIN",
     "bank": "INIT",
+    "name": "ClearHeapBelow",
+    "address": "0x8014dfd4",
+    "size": 104,
+    "file_offset": 5884,
+    "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
+    "target_sha256": "0ac100a5dc2adb4926e242150829c159c526113fcf00b61518658b1b642291bb",
+    "load_address": "0x8014c8d8",
+    "located": "regional_inventory",
+    "us_address": "0x8014d744"
+   },
+   "bank": "INIT",
+   "header": "include/sf/overlay_init.h",
+   "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+   "function": {
+    "name": "ClearHeapBelow",
+    "guest_name": "sf_ClearHeapBelow",
+    "address": "0x8014dfd4",
+    "size": 104,
+    "target_sha256": "0ac100a5dc2adb4926e242150829c159c526113fcf00b61518658b1b642291bb",
+    "native_source": "src/overlays/init.c",
+    "native_body_sha256": "70843d8291976aa643213bc47f83af0ba9912229bc7f70791ce20c9fd007124a",
+    "guest_source": "src/xport/overlays/init/counterparts.c",
+    "guest_body_sha256": "f5dcc7852b1d25e6997dd1179eb667bbc3a0367e08cbd832fb503b74ed8d1062",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [],
+    "external_functions": [
+     {
+      "name": "sf_init_EGSMemAvail",
+      "address": "0x800deb7c"
+     }
+    ],
+    "absolute_symbols": [
+     {
+      "name": "SfAbs_00009038",
+      "value": "0x00009098",
+      "identity_evidence": "Retail INIT 0x8014D760 lui v0,0x1 / addiu v0,v0,-0x6FC8 materialises the link-time constant 0x9038 (absolute, not a RAM address) and shifts it right by 2 as a word count; the prototype ClearHeapBelow uses its absolute symbol D_5EE8 the same way."
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-g",
+    "version": "SCES_019.12_MAIN",
+    "bank": "INIT",
+    "name": "ENTEROverlay",
+    "address": "0x8014e03c",
+    "size": 2312,
+    "file_offset": 5988,
+    "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
+    "target_sha256": "bee266b2bf4e1fe625f3ae3b29adeb29d0242a97432a16a32660d5876b062a59",
+    "load_address": "0x8014c8d8",
+    "located": "regional_inventory",
+    "us_address": "0x8014d7ac"
+   },
+   "bank": "INIT",
+   "header": "include/sf/overlay_init.h",
+   "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+   "function": {
+    "name": "ENTEROverlay",
+    "guest_name": "sf_ENTEROverlay",
+    "address": "0x8014e03c",
+    "size": 2312,
+    "target_sha256": "bee266b2bf4e1fe625f3ae3b29adeb29d0242a97432a16a32660d5876b062a59",
+    "native_source": "src/overlays/init.c",
+    "native_body_sha256": "cdb3d5917852d38e91eae1043bf4da9dda75eddce8f56df6c7315e895a3eea69",
+    "guest_source": "src/xport/overlays/init/counterparts.c",
+    "guest_body_sha256": "32bdd5c39451283feb4f5e2d4cbcf9a51d0dbad2fde80012c5f42c0519e62136",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_enter_sysinfo_80130C88",
+      "address": "0x80131450",
+      "size": 32,
+      "access_width": 2
+     },
+     {
+      "name": "sf_enter_camera_8012D78C",
+      "address": "0x8012df74",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_moviedone_80115C80",
+      "address": "0x80116568",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_gBriefings",
+      "address": "0x801170ac",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_briefings_80154648",
+      "address": "0x80154ed8",
+      "size": 80,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_hogtex_8014C290",
+      "address": "0x8014cabc",
+      "size": 20,
+      "access_width": 1
+     },
+     {
+      "name": "sf_enter_hogtex_8014C2A4",
+      "address": "0x8014cad4",
+      "size": 28,
+      "access_width": 1
+     },
+     {
+      "name": "sf_enter_fakehanhog_80116900",
+      "address": "0x801170d8",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_pchan_800982FC",
+      "address": "0x800989a0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_gHanHogFile",
+      "address": "0x801170e8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_startheap_80115CD0",
+      "address": "0x801165b4",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_restartheap_80115CD4",
+      "address": "0x801165b8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_file_8014C284",
+      "address": "0x8014cab0",
+      "size": 12,
+      "access_width": 1
+     },
+     {
+      "name": "sf_enter_gLevelReady",
+      "address": "0x8011713a",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_enter_gLevelNames",
+      "address": "0x8010349c",
+      "size": 80,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_fogfmt_8014C2C0",
+      "address": "0x8014caf4",
+      "size": 16,
+      "access_width": 1
+     },
+     {
+      "name": "sf_enter_ovlfmt_8014C22C",
+      "address": "0x8014ca58",
+      "size": 8,
+      "access_width": 1
+     },
+     {
+      "name": "sf_enter_ovlnames_801545F4",
+      "address": "0x80154e84",
+      "size": 80,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_ovlbase_80146630",
+      "address": "0x80146df8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_slffmt_8014C2D0",
+      "address": "0x8014cb04",
+      "size": 16,
+      "access_width": 1
+     },
+     {
+      "name": "sf_enter_vlffmt_8014C2E0",
+      "address": "0x8014cb14",
+      "size": 16,
+      "access_width": 1
+     },
+     {
+      "name": "sf_enter_rect_8014C2F0",
+      "address": "0x8014cb24",
+      "size": 8,
+      "access_width": 2
+     },
+     {
+      "name": "sf_enter_rect_8014C2F8",
+      "address": "0x8014cb2c",
+      "size": 8,
+      "access_width": 2
+     },
+     {
+      "name": "sf_enter_dlffmt_8014C300",
+      "address": "0x8014cb34",
+      "size": 16,
+      "access_width": 1
+     },
+     {
+      "name": "sf_enter_gTexturePageMap",
+      "address": "0x801284b8",
+      "size": 64,
+      "access_width": 1
+     },
+     {
+      "name": "sf_enter_header_80116B94",
+      "address": "0x8011736c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_word_80116AF4",
+      "address": "0x801172cc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_levdata_8012F148",
+      "address": "0x8012f930",
+      "size": 512,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_gLevData",
+      "address": "0x80117238",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_permhog_80116958",
+      "address": "0x80117130",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_gPermHogFile",
+      "address": "0x801171a0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_hanlvlhog_80116A68",
+      "address": "0x80117240",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_gHanLvlHogFile",
+      "address": "0x801172a8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_gWorldBin",
+      "address": "0x801172f0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_gGabeSector",
+      "address": "0x8011711e",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_enter_gExeTick",
+      "address": "0x80117260",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_eolfade_80116B25",
+      "address": "0x801172fd",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_enter_eolstate_801168D8",
+      "address": "0x801170b0",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "gPlayerOffset",
+      "address": "0x8011728c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_gameObjectsInfo",
+      "address": "0x801165b0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_alerted_80116A95",
+      "address": "0x80117271",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_enter_failed_80116B24",
+      "address": "0x801172fc",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_enter_word_80116B4C",
+      "address": "0x80117324",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_reload_80116AF0",
+      "address": "0x801172c8",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_enter_loadstr_80116350",
+      "address": "0x80116b40",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_gInitHeap",
+      "address": "0x80116c94",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_enter_loading_8015469C",
+      "address": "0x80154f2c",
+      "size": 2,
+      "access_width": 2
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_enter_GameCameraInit",
+      "address": "0x8002057c"
+     },
+     {
+      "name": "sf_enter_TextInitialize",
+      "address": "0x80085010"
+     },
+     {
+      "name": "sf_enter_InterfaceSetup",
+      "address": "0x8003bcf0"
+     },
+     {
+      "name": "sf_enter_EGSDisplayCameraMalloc",
+      "address": "0x800cb510"
+     },
+     {
+      "name": "sf_enter_SysStatePush",
+      "address": "0x800168cc"
+     },
+     {
+      "name": "sf_enter_EGSDisplayFadeOff",
+      "address": "0x800cadb8"
+     },
+     {
+      "name": "sf_enter_InitLoadHogTextures",
+      "address": "0x8014daa8"
+     },
+     {
+      "name": "sf_enter_LoadPlayerAnimations",
+      "address": "0x80154230"
+     },
+     {
+      "name": "sf_enter_SetupSound",
+      "address": "0x800bf208"
+     },
+     {
+      "name": "sf_enter_SysInitMenuSoundBank",
+      "address": "0x8006bf88"
+     },
+     {
+      "name": "sf_enter_EGSMemGetHeap",
+      "address": "0x800dec78"
+     },
+     {
+      "name": "sf_enter_EGSDebugAssert",
+      "address": "0x800de3b4"
+     },
+     {
+      "name": "sf_enter_LevelLoadData",
+      "address": "0x8014d06c"
+     },
+     {
+      "name": "sf_enter_SysPlaySong",
+      "address": "0x8006c610"
+     },
+     {
+      "name": "sf_enter_EGSMemSetHeap",
+      "address": "0x800dec6c"
+     },
+     {
+      "name": "sf_enter_InitStreamRequests",
+      "address": "0x80082cd0"
+     },
+     {
+      "name": "sf_enter_sprintf",
+      "address": "0x800ed214"
+     },
+     {
+      "name": "sf_enter_EGSFileOpenFog",
+      "address": "0x800df3fc"
+     },
+     {
+      "name": "sf_enter_SysLoadOverlay",
+      "address": "0x800162ac"
+     },
+     {
+      "name": "sf_enter_LevelShowBriefing",
+      "address": "0x8014de30"
+     },
+     {
+      "name": "sf_enter_ClearHeapBelow",
+      "address": "0x8014dfd4"
+     },
+     {
+      "name": "sf_enter_SysInitSound",
+      "address": "0x8006bc44"
+     },
+     {
+      "name": "sf_enter_EGSDeviceCounterSetPeriodicCallback",
+      "address": "0x800d90b0"
+     },
+     {
+      "name": "sf_enter_LevelLoadCallback",
+      "address": "0x8014dbe8"
+     },
+     {
+      "name": "sf_enter_InitStreaming",
+      "address": "0x801535fc"
+     },
+     {
+      "name": "sf_enter_EGSHogOpen",
+      "address": "0x800e02f4"
+     },
+     {
+      "name": "sf_enter_LoadImage",
+      "address": "0x800e5b9c"
+     },
+     {
+      "name": "sf_enter_DrawSync",
+      "address": "0x800e58f0"
+     },
+     {
+      "name": "sf_enter_EGSHogClose",
+      "address": "0x800e03e4"
+     },
+     {
+      "name": "sf_enter_EGSMiscMemcpy",
+      "address": "0x800c74ec"
+     },
+     {
+      "name": "sf_enter_EGSDisplaySetCollideXZ",
+      "address": "0x800cde5c"
+     },
+     {
+      "name": "sf_enter_EGSDisplaySetCollideY",
+      "address": "0x800cde6c"
+     },
+     {
+      "name": "sf_enter_EGSMemFree",
+      "address": "0x800dec24"
+     },
+     {
+      "name": "sf_enter_EGSDisplaySetTerrainFog",
+      "address": "0x800cbbf8"
+     },
+     {
+      "name": "sf_enter_InitRelocateWorld",
+      "address": "0x8014cd38"
+     },
+     {
+      "name": "sf_enter_ParticleInit",
+      "address": "0x8004c514"
+     },
+     {
+      "name": "sf_enter_CASAnimInit",
+      "address": "0x8015184c"
+     },
+     {
+      "name": "sf_enter_NPCInit",
+      "address": "0x80056ef8"
+     },
+     {
+      "name": "sf_enter_TargetInit",
+      "address": "0x80032fe8"
+     },
+     {
+      "name": "sf_enter_SetupTerrain",
+      "address": "0x8015377c"
+     },
+     {
+      "name": "sf_enter_GameCameraScrimInit",
+      "address": "0x80154aac"
+     },
+     {
+      "name": "sf_enter_DamageInit",
+      "address": "0x80069074"
+     },
+     {
+      "name": "sf_enter_NPCInitData",
+      "address": "0x80056eb8"
+     },
+     {
+      "name": "sf_enter_PickupInitData",
+      "address": "0x8008c358"
+     },
+     {
+      "name": "sf_enter_FixupTerrain",
+      "address": "0x80080ef8"
+     },
+     {
+      "name": "sf_enter_CobjInit",
+      "address": "0x800747c0"
+     },
+     {
+      "name": "sf_enter_SysExeTickQueueInit",
+      "address": "0x80017098"
+     },
+     {
+      "name": "sf_enter_InitCreateRuntimes",
+      "address": "0x8014d950"
+     },
+     {
+      "name": "sf_enter_LevelFindModels",
+      "address": "0x8014d4a8"
+     },
+     {
+      "name": "sf_enter_LevelSetupLights",
+      "address": "0x80017c3c"
+     },
+     {
+      "name": "sf_enter_CollisionInit",
+      "address": "0x8006e9dc"
+     },
+     {
+      "name": "sf_enter_AnimateInit",
+      "address": "0x8007f020"
+     },
+     {
+      "name": "sf_enter_StringInitMessages",
+      "address": "0x8008c1a8"
+     },
+     {
+      "name": "sf_enter_GameCameraActivateAndDisplay",
+      "address": "0x80020a60"
+     },
+     {
+      "name": "sf_enter_GameCameraRequestCutToBehind",
+      "address": "0x80020aa8"
+     },
+     {
+      "name": "sf_enter_SysPostMessage",
+      "address": "0x80015c10"
+     },
+     {
+      "name": "sf_enter_InitUpdateModeSixLines",
+      "address": "0x8014dd84"
+     },
+     {
+      "name": "sf_enter_EGSDeviceCounterUnsetPeriodicCallback",
+      "address": "0x800d9158"
+     },
+     {
+      "name": "sf_enter_SysStatePop",
+      "address": "0x80016940"
+     },
+     {
+      "name": "sf_enter_InitResetLevelDispatch",
+      "address": "0x8014e95c"
+     },
+     {
+      "name": "sf_enter_GameSysSetLetterBoxMode",
+      "address": "0x8001783c"
+     },
+     {
+      "name": "sf_enter_EGSDisplayQueueInterrupt",
+      "address": "0x800c9140"
+     },
+     {
+      "name": "sf_enter_LevelPlaySOLMovie",
+      "address": "0x80017c98"
+     },
+     {
+      "name": "sf_enter_EGSDisplayFadeFull",
+      "address": "0x800cad80"
+     },
+     {
+      "name": "sf_enter_EGSDisplayFade",
+      "address": "0x800cade8"
+     },
+     {
+      "name": "sf_enter_strlen",
+      "address": "0x800ed194"
+     },
+     {
+      "name": "sf_enter_TextSpriteInitialize",
+      "address": "0x8008524c"
+     },
+     {
+      "name": "sf_enter_TextAddPersistentString",
+      "address": "0x800867c0"
+     },
+     {
+      "name": "sf_enter_TextSetStringJustification",
+      "address": "0x80086c10"
+     },
+     {
+      "name": "sf_enter_TextStringLength",
+      "address": "0x80086c98"
+     },
+     {
+      "name": "sf_enter_TextSetStringIntensity",
+      "address": "0x80087750"
+     },
+     {
+      "name": "sf_enter_EGSDisplayMalloc",
+      "address": "0x800cb640"
+     },
+     {
+      "name": "sf_enter_EGSMemAvail",
+      "address": "0x800deb7c"
+     },
+     {
+      "name": "sf_enter_InterfaceSetMode",
+      "address": "0x800451d4"
+     },
+     {
+      "name": "sf_enter_LevelSetMusic",
+      "address": "0x800c7fe4"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-g",
+    "version": "SCES_019.12_MAIN",
+    "bank": "INIT",
+    "name": "InitClearObjectives",
+    "address": "0x8014e944",
+    "size": 24,
+    "file_offset": 8300,
+    "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
+    "target_sha256": "031ad9b1095c7477fafd182d3dc46783d38570782385073be5fff6b55a49bca5",
+    "load_address": "0x8014c8d8",
+    "located": "regional_inventory",
+    "us_address": "0x8014e0b4"
+   },
+   "bank": "INIT",
+   "header": "include/sf/overlay_init.h",
+   "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+   "function": {
+    "name": "InitClearObjectives",
+    "guest_name": "sf_InitClearObjectives",
+    "address": "0x8014e944",
+    "size": 24,
+    "target_sha256": "031ad9b1095c7477fafd182d3dc46783d38570782385073be5fff6b55a49bca5",
+    "native_source": "src/overlays/init.c",
+    "native_body_sha256": "dbe59ba84d6faa9eeda334b5f228a0a44bb7001d344146d4a5019c9c95e2cdca",
+    "guest_source": "src/xport/overlays/init/leaves.c",
+    "guest_body_sha256": "7ebfa7ac8bd965cb92cea1fc03fc94e9ad92cac5790eb5cb2b6c9dc079c3fed9",
+    "compiler": "gcc-2.7.2-cdk",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gBriefings",
+      "address": "0x801170ac",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gObjectives",
+      "address": "0x80117174",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": []
+   }
+  },
+  {
+   "row": {
+    "build": "pal-g",
+    "version": "SCES_019.12_MAIN",
+    "bank": "INIT",
     "name": "InitResetLevelDispatch",
     "address": "0x8014e95c",
     "size": 236,
@@ -704,8 +1707,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "2df8656e53e0fa06fa49e58bc4a926bce7720f3cfd257bddf72443b8a82d6100",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8014e0cc",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014e0cc"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -861,8 +1864,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "72bba7a2c34127e88d1a8c1ceb31b5965474bd1c4cafcbdaa6b49f21babcfa93",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8014e1b8",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014e1b8"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -964,8 +1967,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "756bfa8be8f1daaaefc96f18c7dfddd8d22c54d5f5ec093a45c410ea4ee2cdeb",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8014e8c0",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014e8c0"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -999,8 +2002,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "03b0b0607a5eb591bd386a5fefa0bd6b22f4d1a227df7924858124db88577348",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8014eb54",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014eb54"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1039,8 +2042,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "d645608b5c66115cbdf133260f7a96e54e50bd20dbfb9f45b09d5a5b92a4e371",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8014ebd4",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014ebd4"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1132,8 +2135,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "e29db633fe75686df26453a1c79f92bd4817fe55a9d091ffd2917dd69d706536",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8014edbc",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014edbc"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1179,8 +2182,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "5c93683842b8be804796a4e412635880a4f0942b066d12fc3bc660018ff440d3",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8014ee38",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014ee38"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1234,8 +2237,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "9bb08867b42d7a47f62d5a2b83f334d8fabfb80fd278f3b6c473245ba601c943",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8014eed8",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014eed8"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1282,8 +2285,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "bc6a47a366cc60dc64cbe1b948778971225eb5e098d3f6cae53bb57654024154",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8014f04c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014f04c"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1364,8 +2367,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "8be1daf42936c602e307b5614bf5e2acedc14c425c4e13b0b1433eaf3ad32041",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8014f344",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014f344"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1415,8 +2418,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "9ddc0c493b136c3c481280ef77d7335a5d8d436a223badfe5d71b5c9a6cb9fb1",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8014f400",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014f400"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1459,8 +2462,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "4dd2eb49c04b69921470443182684ca1c5621945b8df5bf67ebd1dd8c6843dad",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8014f444",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014f444"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1511,8 +2514,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "0580b4ab4a17b76455fd7d34ec4fab2081d7b630f0238803bac684f07a5d935e",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8014f5cc",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014f5cc"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1555,8 +2558,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "aa61351aea1131f4e6b5d6594e4ca17769cc51936d5d7ab94fa70f2d0d86818c",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8014f6d0",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014f6d0"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1614,8 +2617,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "9f3d3a045d23a1d699244dddfd0137191ff234b1ada05973ba14caceec69739b",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8014f818",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014f818"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1679,8 +2682,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "34542cc3d3dc55c772c24897a7c3bd74c6272a27302aa76bac62fad2b1736a53",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8014fa84",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014fa84"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1746,8 +2749,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "195fda07d367657d5372b09de827a2c399e99757ee5cb2c3ace9591c8d465e02",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8014fca0",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014fca0"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1790,8 +2793,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "f4d0d255f2c23364a2165904b4fed50daeb76ec48d9c96b34239eaf32de2ae7c",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8014fd78",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8014fd78"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1875,8 +2878,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "b5f5c490298e17e6501ffeb5201361054c666550294cee7cf14811b1c890bdab",
     "load_address": "0x8014c8d8",
-    "us_address": "0x80150148",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80150148"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1940,8 +2943,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "2bc2273e2cec2c9566f632a92989486cfb8880ca2277dd96b3724a52bc00a86b",
     "load_address": "0x8014c8d8",
-    "us_address": "0x801502f0",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801502f0"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -1992,8 +2995,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "bfc7d0eb34b1e9656750afb97fa39cefdf7af891d1d87036dfbc635139bc3704",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8015037c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8015037c"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -2051,8 +3054,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "4e663fd1465181567a1d9917f599e157746a1f4bea8a278031eb058b02fa3a71",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8015050c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8015050c"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -2112,8 +3115,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "422493e5a7aa016bc0fe7bd631d72f42117af8a30e9fc5f5f32a71e44eaa4e85",
     "load_address": "0x8014c8d8",
-    "us_address": "0x80150c64",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80150c64"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -2165,18 +3168,18 @@
       "address": "0x8006ea50"
      }
     ],
+    "forced_match": [
+     "shaping_local"
+    ],
     "rodata": {
      "address": "0x8014cb70",
      "size": 284,
      "target_sha256": "9e44b1e8260f179798d501c08165bc7db45adda511000080f951d130c9727f3b",
      "unowned_alignment_pad": {
       "bytes": 4,
-      "reason": "The 71 destinations occupy 284 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump table."
+      "reason": "The compiler rounds a table with an odd number of entries up to eight bytes. The zero word is not part of it."
      }
-    },
-    "forced_match": [
-     "shaping_local"
-    ]
+    }
    }
   },
   {
@@ -2191,8 +3194,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "3dbf3378fdafe3c1b2ef7ea0de90376012bf01d68e4fea0d157abc159db609d0",
     "load_address": "0x8014c8d8",
-    "us_address": "0x80150e9c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80150e9c"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -2254,8 +3257,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "59de76e7fdad9919b6d9df3a63e2ddf83173f8e6a3a44594e1c5b56ec25e7880",
     "load_address": "0x8014c8d8",
-    "us_address": "0x80150fbc",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80150fbc"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -2468,9 +3471,506 @@
      }
     ],
     "forced_match": [
+     "asm_barrier",
      "block_barrier",
-     "shaping_local",
-     "asm_barrier"
+     "shaping_local"
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-g",
+    "version": "SCES_019.12_MAIN",
+    "bank": "INIT",
+    "name": "InitSetReadyFlag",
+    "address": "0x801535e8",
+    "size": 20,
+    "file_offset": 27920,
+    "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
+    "target_sha256": "98b6dc2a1a384a17a466f62af16a5758499599ae9abc0571970b33af2b81ab46",
+    "load_address": "0x8014c8d8",
+    "located": "regional_inventory",
+    "us_address": "0x80152d58"
+   },
+   "bank": "INIT",
+   "header": "include/sf/overlay_init.h",
+   "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+   "function": {
+    "name": "InitSetReadyFlag",
+    "guest_name": "sf_InitSetReadyFlag",
+    "address": "0x801535e8",
+    "size": 20,
+    "target_sha256": "98b6dc2a1a384a17a466f62af16a5758499599ae9abc0571970b33af2b81ab46",
+    "native_source": "src/overlays/init.c",
+    "native_body_sha256": "34defaeeb5e47e970e51ae8c089a7a960de1c449fe5eee958144f31d20884a6e",
+    "guest_source": "src/xport/overlays/init/leaves.c",
+    "guest_body_sha256": "530cac0f6b7a0b67f84837cb2dc7a25c7d9e16695803a0c8c91f819f4fab8f8e",
+    "compiler": "gcc-2.7.2-cdk",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "InitReadyFlag",
+      "address": "0x80116918",
+      "size": 1,
+      "access_width": 1
+     }
+    ],
+    "external_functions": []
+   }
+  },
+  {
+   "row": {
+    "build": "pal-g",
+    "version": "SCES_019.12_MAIN",
+    "bank": "INIT",
+    "name": "InitStreaming",
+    "address": "0x801535fc",
+    "size": 384,
+    "file_offset": 27940,
+    "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
+    "target_sha256": "57fd16583be804f14563db110241ab5af0a9fab06173fede4b47cd7c58903a82",
+    "load_address": "0x8014c8d8",
+    "located": "regional_inventory",
+    "us_address": "0x80152d6c"
+   },
+   "bank": "INIT",
+   "header": "include/sf/overlay_init.h",
+   "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+   "function": {
+    "name": "InitStreaming",
+    "guest_name": "sf_InitStreaming",
+    "address": "0x801535fc",
+    "size": 384,
+    "target_sha256": "57fd16583be804f14563db110241ab5af0a9fab06173fede4b47cd7c58903a82",
+    "native_source": "src/overlays/init.c",
+    "native_body_sha256": "d9ee9942ca1cd45efafe257d345ff11599ba6da97b486a42f6e6324b92921ca0",
+    "guest_source": "src/xport/overlays/init/counterparts.c",
+    "guest_body_sha256": "f7d577c511404eb08da8cf2cda85f53615fd1ae8d0bb941a5256dbf02fa4a4cf",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gTexturePageMap",
+      "address": "0x801284b8",
+      "size": 64,
+      "access_width": 1
+     },
+     {
+      "name": "sf_istream_name_8012FF68",
+      "address": "0x80130750",
+      "size": 4,
+      "access_width": 1
+     },
+     {
+      "name": "sf_istream_format_8014C45C",
+      "address": "0x8014cc8c",
+      "size": 4,
+      "access_width": 1
+     },
+     {
+      "name": "gLevelNames",
+      "address": "0x8010349c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_istream_level_80130C88",
+      "address": "0x80131450",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_istream_bank0_8014C0A8",
+      "address": "0x8014cca4",
+      "size": 4,
+      "access_width": 1
+     },
+     {
+      "name": "sf_istream_bank1_8014C470",
+      "address": "0x8014cca0",
+      "size": 4,
+      "access_width": 1
+     },
+     {
+      "name": "sf_istream_file_8014C284",
+      "address": "0x8014cab0",
+      "size": 12,
+      "access_width": 1
+     },
+     {
+      "name": "gVramHogCount",
+      "address": "0x8011690c",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "gVRAMMap",
+      "address": "0x8012e3a0",
+      "size": 1056,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_istream_InitStreamRequests",
+      "address": "0x80082cd0"
+     },
+     {
+      "name": "sf_istream_sprintf",
+      "address": "0x800ed214"
+     },
+     {
+      "name": "sf_istream_EGSFileSearchCD",
+      "address": "0x800df2d0"
+     },
+     {
+      "name": "sf_istream_EGSDebugAssert",
+      "address": "0x800de3b4"
+     },
+     {
+      "name": "sf_istream_CdPosToInt",
+      "address": "0x800ee414"
+     },
+     {
+      "name": "sf_istream_CdIntToPos",
+      "address": "0x800ee310"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-g",
+    "version": "SCES_019.12_MAIN",
+    "bank": "INIT",
+    "name": "SetupTerrain",
+    "address": "0x8015377c",
+    "size": 1676,
+    "file_offset": 28324,
+    "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
+    "target_sha256": "06d08a0b3b6e0c4ca7503bb886e63832994047b7f95b5ea463b4df4fa9c81552",
+    "load_address": "0x8014c8d8",
+    "located": "regional_inventory",
+    "us_address": "0x80152eec"
+   },
+   "bank": "INIT",
+   "header": "include/sf/overlay_init.h",
+   "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+   "function": {
+    "name": "SetupTerrain",
+    "guest_name": "sf_SetupTerrain",
+    "address": "0x8015377c",
+    "size": 1676,
+    "target_sha256": "06d08a0b3b6e0c4ca7503bb886e63832994047b7f95b5ea463b4df4fa9c81552",
+    "native_source": "src/overlays/init.c",
+    "native_body_sha256": "ac93ce618dc10826df67e59fac3fc0caf83bac2dea689e54c5870e8fd4cfca50",
+    "guest_source": "src/xport/overlays/init/counterparts.c",
+    "guest_body_sha256": "f8ddba53a082c3ad666ea59795439502c6ddbdc6ae0b02b9459aabf6e85171b9",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [
+     "--expand-div"
+    ],
+    "global_symbols": [
+     {
+      "name": "sf_iterr_level_80130C88",
+      "address": "0x80131450",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_iterr_activation_80116B54",
+      "address": "0x8011732c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iterr_gLevData",
+      "address": "0x80117238",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iterr_perblock_8011696C",
+      "address": "0x80117144",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iterr_filename_80128DF8",
+      "address": "0x801295e0",
+      "size": 64,
+      "access_width": 1
+     },
+     {
+      "name": "sf_iterr_fmt_8014C474",
+      "address": "0x8014cca8",
+      "size": 20,
+      "access_width": 1
+     },
+     {
+      "name": "sf_iterr_gLevelNames",
+      "address": "0x8010349c",
+      "size": 80,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iterr_file_8014C284",
+      "address": "0x8014cab0",
+      "size": 12,
+      "access_width": 1
+     },
+     {
+      "name": "sf_iterr_dir_80116A44",
+      "address": "0x8011721c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iterr_map_80116BA4",
+      "address": "0x8011737c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iterr_sector_80116994",
+      "address": "0x8011716c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iterr_count_801169B0",
+      "address": "0x80117188",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iterr_identity_8010E1EC",
+      "address": "0x8010ead4",
+      "size": 32,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iterr_blocks_80116950",
+      "address": "0x80117128",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iterr_free_80116A50",
+      "address": "0x80117228",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iterr_inactive_801169E4",
+      "address": "0x801171bc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iterr_cache_80116A8C",
+      "address": "0x80117264",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iterr_header_80116B94",
+      "address": "0x8011736c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iterr_gcache_8011693C",
+      "address": "0x80117114",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_iterr_sprintf",
+      "address": "0x800ed214"
+     },
+     {
+      "name": "sf_iterr_EGSFileSearchCD",
+      "address": "0x800df2d0"
+     },
+     {
+      "name": "sf_iterr_EGSDebugAssert",
+      "address": "0x800de3b4"
+     },
+     {
+      "name": "sf_iterr_CdPosToInt",
+      "address": "0x800ee414"
+     },
+     {
+      "name": "sf_iterr_EGSHogOpenDirectoryOnly",
+      "address": "0x800e011c"
+     },
+     {
+      "name": "sf_iterr_EGSMemMalloc",
+      "address": "0x800deb94"
+     },
+     {
+      "name": "sf_iterr_CdIntToPos",
+      "address": "0x800ee310"
+     },
+     {
+      "name": "sf_iterr_strlen",
+      "address": "0x800ed194"
+     },
+     {
+      "name": "sf_iterr_strchr",
+      "address": "0x800ed1a4"
+     },
+     {
+      "name": "sf_iterr_EGSAnimSimpleCreate",
+      "address": "0x800d945c"
+     },
+     {
+      "name": "sf_iterr_TerrainStreamCallback",
+      "address": "0x800810d0"
+     },
+     {
+      "name": "sf_iterr_SysLoadTextureCacheOverlay",
+      "address": "0x80016414"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-g",
+    "version": "SCES_019.12_MAIN",
+    "bank": "INIT",
+    "name": "WeaponInit",
+    "address": "0x80153e08",
+    "size": 564,
+    "file_offset": 30000,
+    "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
+    "target_sha256": "7c59341084958c7947e79e60064a58d15b2a9d9e9cfa844cb7181cfe56c83162",
+    "load_address": "0x8014c8d8",
+    "located": "regional_inventory",
+    "us_address": "0x80153578"
+   },
+   "bank": "INIT",
+   "header": "include/sf/overlay_init.h",
+   "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+   "function": {
+    "name": "WeaponInit",
+    "guest_name": "sf_WeaponInit",
+    "address": "0x80153e08",
+    "size": 564,
+    "target_sha256": "7c59341084958c7947e79e60064a58d15b2a9d9e9cfa844cb7181cfe56c83162",
+    "native_source": "src/overlays/init.c",
+    "native_body_sha256": "83ae46c381a8df93fe957c81f6b3ad416fe27fc8884ef3554ce575034c9fb40a",
+    "guest_source": "src/xport/overlays/init/counterparts.c",
+    "guest_body_sha256": "7aabe033198d57e84059520b58d7708c744c85ef272727c3e86db80d764e4aee",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_iweap_available_80115FBC",
+      "address": "0x80116874",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iweap_state_8012F0B0",
+      "address": "0x8012f898",
+      "size": 4,
+      "access_width": 2
+     },
+     {
+      "name": "sf_iweap_info_8010C384",
+      "address": "0x8010cb04",
+      "size": 32,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iweap_permhog_801169C8",
+      "address": "0x801171a0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iweap_file_8014C284",
+      "address": "0x8014cab0",
+      "size": 12,
+      "access_width": 1
+     },
+     {
+      "name": "sf_iweap_vest_8014C488",
+      "address": "0x8014ccbc",
+      "size": 12,
+      "access_width": 1
+     },
+     {
+      "name": "sf_iweap_xest_8014C494",
+      "address": "0x8014ccc8",
+      "size": 12,
+      "access_width": 1
+     },
+     {
+      "name": "sf_iweap_vestanim_801168E0",
+      "address": "0x801170b8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iweap_drops_8012B828",
+      "address": "0x8012c010",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iweap_anims_80127CE8",
+      "address": "0x801284f8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iweap_taser_801169A0",
+      "address": "0x80117178",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_iweap_ready_80116A74",
+      "address": "0x8011724c",
+      "size": 1,
+      "access_width": 1
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_iweap_EGSHogGetBlockByName",
+      "address": "0x800e04e4"
+     },
+     {
+      "name": "sf_iweap_EGSAnimCreateMasterAnim",
+      "address": "0x800d9568"
+     },
+     {
+      "name": "sf_iweap_strcpy",
+      "address": "0x800ed184"
+     },
+     {
+      "name": "sf_iweap_LevelGetModel",
+      "address": "0x80017b1c"
+     },
+     {
+      "name": "sf_iweap_EGSDebugAssert",
+      "address": "0x800de3b4"
+     },
+     {
+      "name": "sf_iweap_EGSAnimSimpleCreate",
+      "address": "0x800d945c"
+     }
     ]
    }
   },
@@ -2486,8 +3986,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "1a103824b3fc6c380a2cb393af000a1502e15f35a9a9a9808dc8982659d7293b",
     "load_address": "0x8014c8d8",
-    "us_address": "0x801537ac",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801537ac"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -2565,9 +4065,64 @@
      "target_sha256": "87b48a2e3cca775128c6ebf495bd16c701a87ca34fc13ed5e765d08d63f25c25",
      "unowned_alignment_pad": {
       "bytes": 4,
-      "reason": "The 15 destinations occupy 60 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump table."
+      "reason": "The compiler rounds a table with an odd number of entries up to eight bytes. The zero word is not part of it."
      }
     }
+   }
+  },
+  {
+   "row": {
+    "build": "pal-g",
+    "version": "SCES_019.12_MAIN",
+    "bank": "INIT",
+    "name": "InitAttachObjectPath",
+    "address": "0x8015412c",
+    "size": 260,
+    "file_offset": 30804,
+    "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
+    "target_sha256": "051585d192bd993bc0103825cfd07da4fe659bf488147ad134f6784eed24b133",
+    "load_address": "0x8014c8d8",
+    "located": "regional_inventory",
+    "us_address": "0x8015389c"
+   },
+   "bank": "INIT",
+   "header": "include/sf/overlay_init.h",
+   "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+   "function": {
+    "name": "InitAttachObjectPath",
+    "guest_name": "sf_InitAttachObjectPath",
+    "address": "0x8015412c",
+    "size": 260,
+    "target_sha256": "051585d192bd993bc0103825cfd07da4fe659bf488147ad134f6784eed24b133",
+    "native_source": "src/overlays/init.c",
+    "native_body_sha256": "e3855e6febf3fd188849379d9d2077ed8e0ee72b89d29506ebbdd57108332068",
+    "guest_source": "src/xport/overlays/init/counterparts.c",
+    "guest_body_sha256": "59759cb17c3a6dd3df7aa9bb7dc8d989790d86824d1ee2c0bad0b73e0a2f1c96",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_init_text_8014C284",
+      "address": "0x8014cab0",
+      "size": 12,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "LevelGetPathInfo",
+      "address": "0x800179ec"
+     },
+     {
+      "name": "GameSysInitMoveInfo",
+      "address": "0x80017310"
+     },
+     {
+      "name": "EGSDebugAssert",
+      "address": "0x800de3b4"
+     }
+    ]
    }
   },
   {
@@ -2582,8 +4137,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "610fdcafbf03e45cf8fedb8e2198d5d52845f3bbd6d181ba88008ef27ac07b29",
     "load_address": "0x8014c8d8",
-    "us_address": "0x801539a0",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x801539a0"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -2653,8 +4208,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "25fb7abc1323777db9f8277c9625a7a0fe77fee58e3f36de17854d05144f42dd",
     "load_address": "0x8014c8d8",
-    "us_address": "0x80153a50",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x80153a50"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",
@@ -2757,8 +4312,306 @@
      }
     ],
     "forced_match": [
-     "block_barrier",
      "asm_barrier",
+     "block_barrier",
+     "shaping_local"
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-g",
+    "version": "SCES_019.12_MAIN",
+    "bank": "INIT",
+    "name": "PlayerInit",
+    "address": "0x80154618",
+    "size": 1172,
+    "file_offset": 32064,
+    "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
+    "target_sha256": "0076e86e123bb65ebcda9dadcb76628fa5c7c21647e6dc4a75a45462bf6a7da8",
+    "load_address": "0x8014c8d8",
+    "located": "regional_inventory",
+    "us_address": "0x80153d88"
+   },
+   "bank": "INIT",
+   "header": "include/sf/overlay_init.h",
+   "header_sha256": "a3d34ed15fb84c23710fb84910cd8aca3840b3a5beaa0c22a33c66150e24f8fe",
+   "function": {
+    "name": "PlayerInit",
+    "guest_name": "sf_PlayerInit",
+    "address": "0x80154618",
+    "size": 1172,
+    "target_sha256": "0076e86e123bb65ebcda9dadcb76628fa5c7c21647e6dc4a75a45462bf6a7da8",
+    "native_source": "src/overlays/init.c",
+    "native_body_sha256": "70879b2cef5673c86a1c0539d7b26d67903bf1c1ea22248b5a0b6990f6a9c1f9",
+    "guest_source": "src/xport/overlays/init/counterparts.c",
+    "guest_body_sha256": "244bfc2078790c3fda84f24a0eeb4d6ccbf4d77051588d8107dd84d6885198c5",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_iplinit_hmdname_8014C4DC",
+      "address": "0x8014cd14",
+      "size": 4,
+      "access_width": 1
+     },
+     {
+      "name": "sf_iplinit_hmd_80116AEC",
+      "address": "0x801172c4",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "iAnimationArray",
+      "address": "0x801285a8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iplinit_player_80116B9C",
+      "address": "0x80117374",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iplinit_camera_80115D84",
+      "address": "0x80116660",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iplinit_point_80135D88",
+      "address": "0x80136550",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "mGrenadeGobj",
+      "address": "0x801171b0",
+      "size": 8,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iplinit_file_8014C284",
+      "address": "0x8014cab0",
+      "size": 12,
+      "access_width": 1
+     },
+     {
+      "name": "sf_iplinit_frames_80116A80",
+      "address": "0x80117258",
+      "size": 8,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iplinit_grenade_8014C4E8",
+      "address": "0x8014cd20",
+      "size": 4,
+      "access_width": 1
+     },
+     {
+      "name": "sf_iplinit_info_80115CCC",
+      "address": "0x801165b0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gPlayerFlashlight",
+      "address": "0x801301a0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gLevData",
+      "address": "0x80117238",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iplinit_byte_80127D98",
+      "address": "0x80128580",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_iplinit_word_80127DA0",
+      "address": "0x80128588",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iplinit_word_80127D9C",
+      "address": "0x80128584",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "mShootReqFlag",
+      "address": "0x80117270",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_iplinit_sniper_80115E80",
+      "address": "0x80116744",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iplinit_byte_80116B32",
+      "address": "0x8011730a",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "gPlayerRadioFlag",
+      "address": "0x8011711c",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_iplinit_level_80130C88",
+      "address": "0x80131450",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "mFootFx",
+      "address": "0x801171d8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_iplinit_word_80116938",
+      "address": "0x80117110",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "mUseInfo",
+      "address": "0x80117274",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_iplinit_target_80116A9A",
+      "address": "0x80117276",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "gPlayerOnFireFlag",
+      "address": "0x80117198",
+      "size": 1,
+      "access_width": 1
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_iplinit_LevelGetHMDModel",
+      "address": "0x80017af0"
+     },
+     {
+      "name": "sf_iplinit_EGSAnimHMDCreate",
+      "address": "0x800d9890"
+     },
+     {
+      "name": "sf_iplinit_EGSAnimSetReferenceAnim",
+      "address": "0x800cbb94"
+     },
+     {
+      "name": "sf_iplinit_InitBxv",
+      "address": "0x80077308"
+     },
+     {
+      "name": "sf_iplinit_EGSDisplayAddAnim",
+      "address": "0x800c8830"
+     },
+     {
+      "name": "sf_iplinit_CobjAddBulletCollisionBoxGobj",
+      "address": "0x80074650"
+     },
+     {
+      "name": "sf_iplinit_EGSDisplayPointSourceInit",
+      "address": "0x800cdc5c"
+     },
+     {
+      "name": "sf_iplinit_EGSDisplayPointSourceFrame",
+      "address": "0x800cdc70"
+     },
+     {
+      "name": "sf_iplinit_EGSDisplayPointSourceParams",
+      "address": "0x800cdc78"
+     },
+     {
+      "name": "sf_iplinit_LevelGetGameObjectMatrix",
+      "address": "0x800178f8"
+     },
+     {
+      "name": "sf_iplinit_MovementGobjInit",
+      "address": "0x800491e8"
+     },
+     {
+      "name": "sf_iplinit_MovementGobjInitCAS",
+      "address": "0x8004aba4"
+     },
+     {
+      "name": "sf_iplinit_PhysicsGobjBasicInit",
+      "address": "0x80022c98"
+     },
+     {
+      "name": "InitPlayerCollision",
+      "address": "0x801542e0"
+     },
+     {
+      "name": "sf_iplinit_EGSMemMalloc",
+      "address": "0x800deb94"
+     },
+     {
+      "name": "sf_iplinit_EGSDebugAssert",
+      "address": "0x800de3b4"
+     },
+     {
+      "name": "sf_iplinit_EGSFrameCreate",
+      "address": "0x800dbcd8"
+     },
+     {
+      "name": "sf_iplinit_LevelGetModel",
+      "address": "0x80017b1c"
+     },
+     {
+      "name": "sf_iplinit_EGSAnimSimpleCreate",
+      "address": "0x800d945c"
+     },
+     {
+      "name": "sf_iplinit_CollisionGobjBasicInit",
+      "address": "0x8006ea50"
+     },
+     {
+      "name": "sf_iplinit_EGSDisplayFlashlightInit",
+      "address": "0x800cdd2c"
+     },
+     {
+      "name": "sf_iplinit_EGSDisplayFlashlightFrame",
+      "address": "0x800cdd64"
+     },
+     {
+      "name": "sf_iplinit_EGSDisplayFlashlightParams",
+      "address": "0x800cdd78"
+     },
+     {
+      "name": "sf_iplinit_PlayerSetFlashlightChangeStateCallback",
+      "address": "0x80024b30"
+     },
+     {
+      "name": "sf_iplinit_SysSoundResetXARequests",
+      "address": "0x8006d19c"
+     }
+    ],
+    "forced_match": [
+     "block_barrier",
+     "duplicate_alias",
      "shaping_local"
     ]
    }
@@ -2775,8 +4628,8 @@
     "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
     "target_sha256": "46f8ca1a5478c76a18534c2ce2f2ac0acca9024bc85d3f616f35097ad5d22f77",
     "load_address": "0x8014c8d8",
-    "us_address": "0x8015421c",
-    "located": "unique_masked_copy"
+    "located": "regional_inventory",
+    "us_address": "0x8015421c"
    },
    "bank": "INIT",
    "header": "include/sf/overlay_init.h",

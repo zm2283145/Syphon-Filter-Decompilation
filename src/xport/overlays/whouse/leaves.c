@@ -56,8 +56,14 @@ sint32 sf_WhouseSelectMessage(sint32 object, sint16 code)
 /* Authored name; no prototype MAP counterpart. */
 void sf_WhouseShowObjectiveCount(void)
 {
+#if SF_PAL_VIDEO
+    extern char *WhouseCountTexts[3]; /* title, plural and singular formats */
+
+    StringObjectiveObjectsRemaining2(sf_whouse_data_80148578, (sint32)WhouseCountTexts[0], (sint32)WhouseCountTexts[1], (void *)WhouseCountTexts[2], sf_whouse_half_80148610, sf_whouse_half_8014860C);
+#else
     StringObjectiveObjectsRemaining2(sf_whouse_data_80148578, sf_whouse_word_8014850C, sf_whouse_word_80116318,
                                      sf_whouse_data_80146634, sf_whouse_half_80148610, sf_whouse_half_8014860C);
+#endif
 }
 
 /* Authored name; no prototype MAP counterpart. */
@@ -154,6 +160,11 @@ sint32 sf_WhouseFenceShutdown(sint16 index)
 /* Authored name; no prototype MAP counterpart. */
 void sf_WhouseCrateDestroyed(sint16 index)
 {
+#if SF_PAL_VIDEO
+    extern void StringInteractObjectsRemaining(char *out, char *many, char *one, sint32 left);
+    extern char WhouseCrateText[];
+    extern char *WhouseCrateFormats[2]; /* plural and singular */
+#endif
     sint32 cls;
     sint16 count;
     if (index != 0x29A)
@@ -163,7 +174,11 @@ void sf_WhouseCrateDestroyed(sint16 index)
     if (cls == 0x59) {
         count = ++sf_whouse_half_80148610;
         if (count < sf_whouse_half_8014860C) {
+#if SF_PAL_VIDEO
+            StringInteractObjectsRemaining(WhouseCrateText, WhouseCrateFormats[0], WhouseCrateFormats[1], sf_whouse_half_8014860C - count);
+#else
             sub_8008B9B4(sf_whouse_word_80148510, sf_whouse_half_8014860C - count);
+#endif
             WhouseShowObjectiveCount();
             if (sf_whouse_half_80148610 == 1 && sf_whouse_half_80130C88 == 0xE) {
                 sub_8006C9D4(-1, 0x7E);

@@ -48,3 +48,25 @@ def test_leftover_labels_are_found():
     assert leftover_labels(row, {}, 'void f(void) { do { } while (0); }') == []
     assert leftover_labels(row, dict(forced_match=['block_barrier']), 'void f(void) { g(); }') == []
     assert leftover_labels(dict(forced_match=['scratch_call_asm']), {}, 'void f(void) { SF_SPAD_CALL1(g, 1); }') == []
+
+
+def test_each_build_sees_only_its_own_source_text():
+    from audit_forced_matches import select_build
+    text = """a
+#if SF_PAL_VIDEO && !defined(SF_VERSION_PAL_E)
+volatile int x;
+#elif defined(SF_VERSION_NTSC_J)
+japan
+#else
+other
+#endif
+#ifdef SF_PS1_MATCHING
+matching
+#else
+port
+#endif"""
+    italian = select_build(text, 'SF_VERSION_PAL_I', matching=True)
+    assert italian.split('\n') == ['a', 'volatile int x;', 'matching']
+    assert 'volatile' not in select_build(text, 'SF_VERSION_PAL_E')
+    assert 'japan' in select_build(text, 'SF_VERSION_NTSC_J') and 'other' in select_build(text)
+    assert 'port' in select_build(text) and 'matching' in select_build(text)

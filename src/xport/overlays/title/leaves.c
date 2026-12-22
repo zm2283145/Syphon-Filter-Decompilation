@@ -3,10 +3,10 @@
 
 void sf_TitleResetState(void)
 {
-    *SF_DRAFT_PTR(sint16, SF_TITLE_SHORT_A_ADDRESS) = -1;
-    *SF_DRAFT_PTR(sint16, SF_TITLE_SHORT_B_ADDRESS) = -1;
-    *SF_DRAFT_PTR(uint32, SF_TITLE_CARD_SUCCESS_ADDRESS) = 0;
-    *SF_DRAFT_PTR(uint32, SF_TITLE_CARD_FAILED_ADDRESS) = 0;
+    *SF_GUEST_VIEW(sint16, SF_TITLE_SHORT_A_ADDRESS, TitleShortA) = -1;
+    *SF_GUEST_VIEW(sint16, SF_TITLE_SHORT_B_ADDRESS, TitleShortB) = -1;
+    *SF_GUEST_VIEW(uint32, SF_TITLE_CARD_SUCCESS_ADDRESS, mCardSuccessCallback) = 0;
+    *SF_GUEST_VIEW(uint32, SF_TITLE_CARD_FAILED_ADDRESS, mCardFailedCallback) = 0;
 }
 
 void sf_TitleShutdown(void)
@@ -20,7 +20,7 @@ void sf_TitleEnterMode8(sint32 enable)
 {
     if (enable) {
         sf_sub_80147A70();
-        *SF_DRAFT_PTR(sint32, SF_TITLE_MODE_ADDRESS) = 8;
+        *SF_GUEST_VIEW(sint32, SF_TITLE_MODE_ADDRESS, mTitleMode) = 8;
     }
 }
 
@@ -36,14 +36,14 @@ void sf_TitleLoadWindow(void)
 
 void sf_TitlePopModeUnlessBusy(void)
 {
-    if (!*SF_DRAFT_PTR(uint8, SF_TITLE_BUSY_FLAG_ADDRESS))
+    if (!*SF_GUEST_VIEW(uint8, SF_TITLE_BUSY_FLAG_ADDRESS, TitleBusyFlag))
         sf_sub_8014785C();
 }
 
 void sf_TitleSetMode10(void)
 {
     sf_sub_80147A70();
-    *SF_DRAFT_PTR(sint32, SF_TITLE_MODE_ADDRESS) = 10;
+    *SF_GUEST_VIEW(sint32, SF_TITLE_MODE_ADDRESS, mTitleMode) = 10;
 }
 
 void sf_TitleQueueMode10(void)

@@ -100,6 +100,9 @@ void ParkUpdateSineOffset(void *object)
 /* PARK 0x801469E8; authored name; prototype func_801413B8 (objectives-remaining message). */
 void ParkObjectivesRemaining(void)
 {
+#if SF_PAL_VIDEO
+    extern char *ParkCountTexts[3]; /* title, plural and singular formats */
+#endif
     extern uint8 ParkRemainingText[];
     extern uint32 ParkRemainingWord;
     extern uint32 gRemainingMsg;
@@ -109,9 +112,13 @@ void ParkObjectivesRemaining(void)
     extern uint8 ParkRemainingDone;
     extern void StringObjectiveObjectsRemaining2(void *text, uint32 first, uint32 second, uint32 format, uint32 third, uint32 fourth);
 
+#if SF_PAL_VIDEO
+    StringObjectiveObjectsRemaining2(ParkRemainingText, (uint32)ParkCountTexts[0], (uint32)ParkCountTexts[1], (uint32)ParkCountTexts[2], ParkRemainingDone, ParkRemainingTotal);
+#else
     StringObjectiveObjectsRemaining2(ParkRemainingText, ParkRemainingWord, gRemainingMsg,
                                      ParkRemainingDone != ParkRemainingTotal - 1 ? ParkRemainingFormatMany : ParkRemainingFormatLast,
                                      ParkRemainingDone, ParkRemainingTotal);
+#endif
 }
 
 /* PARK 0x80146A64; authored name; prototype func_8014152C (detonate the visible bombs; retail ObjectBombDeath3(2, 0x3F, 0)). */
@@ -356,6 +363,11 @@ sint32 ParkMeixingContact(void)
 /* PARK 0x801471D0; authored name; prototype func_80141C6C counterpart (bomb defused: a cop linked to the bomb plays XA 0x43 and starts the hazmat run; otherwise counts the defused bomb, with the retail checkpoint save gated on player health and state; the last bomb aborts the countdown, queues XA 0x4E and clears objective flag 4). */
 void ParkBombDefused(sint16 id, sint16 by)
 {
+#if SF_PAL_VIDEO
+    extern void StringInteractObjectsRemaining(char *out, char *many, char *one, sint32 left);
+    extern char ParkDefuseText[];
+    extern char *ParkDefuseFormats[2]; /* plural and singular */
+#endif
     struct SfPkObjectives { uint8 opaque00[32]; sint32 flags_20; sint32 active_24; };
     struct SfPkHealth { uint8 opaque00[8]; sint16 health_08; };
     struct SfPkState { uint8 opaque00[8]; uint8 mode_08; };
@@ -395,7 +407,11 @@ void ParkBombDefused(sint16 id, sint16 by)
     defused = ++ParkRemainingDone;
     if (sf_park_gObjectives_8011699C == 0 || !(sf_park_gObjectives_8011699C->flags_20 & 4)) {
         if (defused < ParkRemainingTotal) {
+#if SF_PAL_VIDEO
+            StringInteractObjectsRemaining(ParkDefuseText, ParkDefuseFormats[0], ParkDefuseFormats[1], ParkRemainingTotal - defused);
+#else
             sf_park_StringInteractObjectsRemaining(sf_park_defuse_msg_80148BD4, ParkRemainingTotal - defused);
+#endif
             sf_park_ParkObjectivesRemaining();
             if (!sf_park_mission_failed_80116B24 && sf_park_gObjPlayer_80116B9C->health_18->health_08 > 0
                 && sf_park_gObjPlayer_80116B9C->state_10->mode_08 != 6) {
