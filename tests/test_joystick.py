@@ -44,7 +44,7 @@ def test_joystick_and_full_camera_chains(request, sandbox, psx_globals, build_na
     addresses = {n: int(s[symbol_key], 16) for n, s in symbols.items() if s.get(symbol_key) is not None}
     guest_addresses = {n: int(s['address'], 16) for n, s in symbols.items()}
     caller = FUNCTIONS[name]
-    apply_fn = next(f for f in MATCHING['external_functions'] if f['name'] == 'GameCameraApplyMode')
+    apply_fn = next(f for f in MATCHING['functions'] if f['name'] == 'GameCameraApplyMode')
     apply_entry = int(apply_fn[symbol_key], 16)
     stride, state_offset = (28, 0x14) if prototype else (24, 0x10)
     config_stride, table_size = 16 * stride, 8 * 16 * stride
