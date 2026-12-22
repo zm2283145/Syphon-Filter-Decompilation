@@ -250,12 +250,15 @@ def report_fixture():
     report['measures'] = copy.deepcopy(report['categories'][0]['measures'])
     spec = report_regional.overlays.scope(version)
     size = sum(e['row']['size'] for e in spec['entries'])
+    waiting = spec['uncredited']
     for category in report_regional.overlays.categories(spec):
         included = spec['entries'] if category['id'] == 'overlays' else [
             e for e in spec['entries'] if category['id'] == 'overlay_' + e['bank'].lower()]
+        unmatched = [f for f in waiting if category['id'] in ('overlays', 'overlay_' + f['bank'].lower())]
         subtotal = sum(e['row']['size'] for e in included)
         report['categories'].append(dict(category, measures=dict(
-            total_code=str(subtotal), matched_code=str(subtotal), total_functions=len(included), matched_functions=len(included))))
+            total_code=str(subtotal + sum(f['size'] for f in unmatched)), matched_code=str(subtotal),
+            total_functions=len(included) + len(unmatched), matched_functions=len(included))))
     for entry in spec['entries']:
         row = entry['row']
         measures = dict(total_code=str(row['size']), matched_code=str(row['size']), total_functions=1, matched_functions=1)
@@ -263,8 +266,13 @@ def report_fixture():
             name='overlays/' + entry['bank'] + '/' + row['name'], measures=measures, sections=[dict(name='.text', size=str(row['size']))],
             functions=[dict(name=row['name'], size=str(row['size']), fuzzy_match_percent=100)],
             metadata=dict(source_path=entry['function']['native_source'], progress_categories=['overlays', 'overlay_' + entry['bank'].lower()])))
-    for key in ('total_code', 'matched_code'):
-        report['measures'][key] = str(int(report['measures'][key]) + size)
+    for f in waiting:
+        report['units'].append(dict(
+            name='overlays/' + f['bank'] + '/' + f['name'], measures=dict(total_code=str(f['size']), total_functions=1),
+            sections=[dict(name='.text', size=str(f['size']))], functions=[dict(name=f['name'], size=str(f['size']))],
+            metadata=dict(source_path='src/xport', progress_categories=['overlays', 'overlay_' + f['bank'].lower()])))
+    for key, amount in (('total_code', size + sum(f['size'] for f in waiting)), ('matched_code', size)):
+        report['measures'][key] = str(int(report['measures'][key]) + amount)
     return report_regional, regional_lib, version, report
 
 
@@ -274,21 +282,26 @@ def test_canonical_overlay_summary_preserves_core_and_labels_the_unknown_remaind
     result = reporter.summary(version, report, ledger)
     assert result['main_matched_bytes'] == (sum(f['size'] for f in ledger['functions'])
                                             + sum(r['size'] for r in library.sdk_functions(version, ledger)))
-    assert result['overlay_code_bytes'] == result['overlay_matched_bytes'] == 147236
-    assert result['overlay_matched_functions'] == 413
-    assert result['overlay_unmapped_file_bytes'] == 332736 - 1576  # counts the reviewed proofs only, not bank transfers
+    assert (result['overlay_matched_bytes'], result['overlay_code_bytes']) == (147236, 192044)
+    assert (result['overlay_matched_functions'], result['overlay_functions']) == (413, 523)
+    assert result['overlay_unmapped_file_bytes'] == 332736 - 192044  # every listed routine is mapped, matched or not
     assert result['overlay_unknown_data_and_padding'] is True
     alias = next(v for v in library.load_versions() if v.get('identity_alias_of'))
     with pytest.raises(ValueError, match='Unqualified regional overlay'):
         reporter.overlays.check(alias, report)
 
 
+def matched_unit(report):
+    return next(u for u in report['units'] if u['name'].startswith('overlays/') and 'matched_code' in u['measures'])
+
+
 @pytest.mark.parametrize('mutate,match', [
     (lambda r: r['categories'][1]['measures'].update(total_code='69'), 'denominator'),
     (lambda r: r['categories'][-1]['measures'].update(total_code='480'), 'denominator'),
-    (lambda r: r['units'][-1]['measures'].update(matched_functions=2), 'denominator'),
-    (lambda r: r['units'][-1]['functions'][0].update(fuzzy_match_percent=99), 'false overlay'),
-    (lambda r: r['units'][-1]['sections'][0].update(size='72'), 'false overlay'),
+    (lambda r: matched_unit(r)['measures'].update(matched_functions=2), 'denominator'),
+    (lambda r: matched_unit(r)['functions'][0].update(fuzzy_match_percent=99), 'false overlay'),
+    (lambda r: matched_unit(r)['sections'][0].update(size='72'), 'false overlay'),
+    (lambda r: r['units'][-1]['measures'].update(matched_code='4'), 'carries credit'),
     (lambda r: r['units'].append(copy.deepcopy(r['units'][-1])), 'scope differs'),
     (lambda r: r['measures'].update(matched_code='1'), 'global totals'),
 ])

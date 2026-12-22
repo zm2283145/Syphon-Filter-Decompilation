@@ -1,0 +1,172 @@
+# PAL handoff (2026-12-22)
+
+Follows [the 2026-12-21 handoff](PAL_HANDOFF_2026-12-21.md). Counting rules
+are those in [regional versions](REGIONAL_VERSIONS.md). Figures are per
+release; do not add them up.
+
+## MAIN totals per release
+
+| Release | Functions | Bytes | C | Hand-written assembly | SDK | Left out as data |
+|---|---|---|---|---|---|---|
+| Italian `SCES_019.13_MAIN` | 2,358 / 2,358 | 818,492 / 818,492 (100%) | 1,741 / 658,696 | 64 / 34,000 | 553 / 125,796 | 132 |
+| English `SCES_019.10_MAIN` | 2,358 / 2,358 | 819,184 / 819,184 (100%) | 1,741 / 659,388 | 64 / 34,000 | 553 / 125,796 | 132 |
+| French `SCES_019.11_MAIN` | 2,356 / 2,356 | 817,468 / 817,468 (100%) | 1,741 / 657,736 | 64 / 34,000 | 551 / 125,732 | 132 |
+| German `SCES_019.12_MAIN` | 2,356 / 2,356 | 817,440 / 817,440 (100%) | 1,741 / 657,708 | 64 / 34,000 | 551 / 125,732 | 132 |
+| Spanish `SCES_019.14_MAIN` | 2,358 / 2,358 | 818,492 / 818,492 (100%) | 1,741 / 658,696 | 64 / 34,000 | 553 / 125,796 | 132 |
+
+**The last step to 100% comes from a smaller total, not from new matches.**
+Each release leaves out 132 bytes of data and padding inside `.text`, as the
+US build does. Against the old total, all five releases stand at
+99.98%.
+
+## Data inside `.text`
+
+`regional/text_data/<VERSION>.json` lists 14 slots in six ranges per release:
+`gLOSFace`; `gTestHit` and `gTestRay`; `gEmergencyRA`; `SfFlatLightOff` and 12
+bytes of padding; `gSortInfo`; and an 84-byte run from `lowColor` to
+`gCollidePolys` that includes two text strings. `prove_text_data.py` checked
+every range in every release:
+
+* it lies between the same two routines as in the US, and its bytes equal the
+  US bytes;
+* the routine before it ends in a jump;
+* no jump, call or branch in MAIN or in any overlay file targets it;
+* no stored word in the executable or in any overlay file points into it.
+
+All six ranges passed in all five releases. They earn no data credit.
+
+## English `EGSDeviceControllerPoll`
+
+The English routine ends with a test of buttons 11 and 8 of the second
+controller, and the body of that test is one `nop`. GCC drops an empty body
+together with its test, so the source writes `__asm__ volatile("nop")`. The
+line is inside `#if defined(SF_VERSION_PAL_E)`. Its forced label is
+`inline_nop`, a new category. The audit accepts only that exact statement
+inside a single-release guard, and only with a ledger row that lists the nop's
+address. `build.json` shows it under `main_forced_labels`.
+
+`StringGetAmmoKind` (US, 176 bytes) does not exist in any PAL release. The PAL
+message helpers fill its range.
+
+## This round
+
+* Round 83 adds the routines that Japan had and PAL did not: 14 in Italian,
+  72 in English, 70 in French, 72 in German and 70 in Spanish. It includes
+  `InterfaceModeInfraredAnimate` in the four remaining releases.
+* German has its own code in two routines. `ParticleHitGobj` uses green blood
+  (0x64C864 and 0x408040), and `InterfaceSetSniperDoodads` has no target-lock
+  message.
+* `SfJpWaitFrame_800D7C48` is now C. Japan and all five PAL releases have it;
+  the US does not.
+* SDK rows now cover every US library row. The 72 rows that were held back
+  had inventory entries inside them. 45 of those entries are calls into the
+  library's own static routines. They moved to `local_entries` in the SDK
+  manifest, as the US inventory does not split these rows either. This lowers
+  the function total by 45 per release and does not change the byte total.
+* `CheckCallback`, `GetVideoMode`, `GsInitCoordinate2`, `CdStatus` and
+  `_spu_getInTransfer` moved from regional C to SDK, where the US counts them.
+* `GetClut` and `SetSprt` are credited in Italian, English and Spanish. French
+  and German do not contain them. A search of every PsyQ 4.3 and 4.4 module
+  found no other library module that only PAL links.
+* `ParticleUpdateMovement`, `SetSoundVol` and `SetupAllLoaded` lost their
+  forced labels in PAL. The shared source no longer uses the constructs.
+  `ParticleUpdate`, `CAMERAObjDispatch`, `InterfaceUpdate`, `NPCObjDispatch`
+  and `MovementGobjMoveCAS` keep theirs, because the source still uses them.
+
+Linked (`link/pal.json`):
+
+| Release | Functions | Code bytes | Of these, assembly | Of these, SDK |
+|---|---|---|---|---|
+| Italian | 861 | 191,428 | 16 / 3,400 | 32 / 4,296 |
+| English | 801 | 170,992 | 13 / 2,888 | 29 / 4,040 |
+| French, German, Spanish (each) | 799 | 169,924 | 13 / 2,888 | 29 / 4,040 |
+## Overlays
+
+Each release now has its own list of overlay routines,
+`regional/overlays/inventory/<VERSION>.json`, written by
+`regional/overlays/inventory.py`. The reports measure overlay code against
+that list, so unmatched routines count in the total.
+
+| Release | Matched | Release total |
+|---|---|---|
+| Italian | 417 / 150,504 | 523 / 191,540 |
+| English | 420 / 151,352 | 523 / 191,428 |
+| French | 417 / 150,504 | 523 / 191,532 |
+| German | 417 / 150,504 | 523 / 191,540 |
+| Spanish | 417 / 150,504 | 523 / 191,532 |
+| Japan | 413 / 147,236 | 523 / 192,044 |
+
+* The tool finds routine boundaries from control flow. On the 17 US banks it
+  reproduces all 522 ledger boundaries, and it writes nothing unless it does.
+* Every PAL release and Japan have one 32-byte routine in TITLE that the US
+  lacks. It is listed by address until its source is added.
+* In Japan the tool could not pair US `LevelShowBriefing` with the 320-byte
+  INIT routine at 0x8014dcb8. That routine is probably the same one rewritten,
+  so check it by hand.
+* The list covers game code. The PsyQ code linked into MOVIE (12,288 bytes in
+  the US) is not listed yet, so it is still counted in
+  `overlay_unmapped_file_bytes`. That figure is now the file size minus all
+  listed code. Before, it ignored every transferred routine.
+
+## For the Japan work
+
+* **Frame wait:** `SfJpWaitFrame_800D7C48` is now C in `src/main/egsdev.c`, and
+  its guard includes `SF_VERSION_NTSC_J`. It matches Japan at 0x800d7c48 (104
+  bytes) outside relocation fields. Flags: `-G8 --dont-force-G0`, compiler
+  `gcc-2.7.2-psx`. Mark the row `"regional_only": true` and give it no
+  `us_address`. New symbol: `SfJpLastWaitCount` (gp + 0x870 in Japan).
+* **SDK gap:** the Japan manifest lacks 78 US rows (31,552 bytes), and 77 of
+  them already have verified addresses in `call_bindings`. PAL had the same
+  gap. The blockers were 45 inventory entries that are PsyQ's own static
+  routines. Move each such entry into its library row as `local_entries`, but
+  only if its sole evidence is `direct_JAL_destination_candidate`. Then link
+  every row. `regional_lib.sdk_functions` accepts `local_entries`.
+* **Library routines credited as C:** `CheckCallback`, `GetVideoMode`,
+  `GsInitCoordinate2`, `CdStatus` and `_spu_getInTransfer` block complete
+  sections. The US counts them as SDK, so PAL moved them from C to SDK. In
+  Japan, check `format` as well.
+* **Data inside `.text`:** `python3 regional/tools/prove_text_data.py --version
+  SLPS_022.16_MAIN` finds the same 14 slots (132 bytes), and every check
+  passes. `gLOSFace` is at 0x80077750, `gTestHit` at 0x800778cc, `gEmergencyRA`
+  at 0x800c7d7c, `SfFlatLightOff` at 0x800d3180, `gSortInfo` at 0x800d35f8 and
+  `lowColor` at 0x800d3d54. Add `--write` to record them. This work did not
+  change the Japan ledger.
+* **Forced labels:** `ParticleUpdateMovement` and `SetSoundVol` still carry
+  `block_barrier` in Japan. The shared source no longer uses it, and
+  `tests/test_regional_forced_labels.py` fails until both labels are removed.
+
+## Ledger size
+
+Four PAL ledgers and the Japan ledger are at about 1.03 MB. The limit for a
+source file is 1,048,576 bytes. Overlay rows have their own files, and PAL MAIN
+has no code left to add, so nothing is blocked now.
+
+Proposal: move `external_functions` and `global_symbols` to
+`regional/bindings/<VERSION>.json`. That takes about 118 KB out of the English
+ledger and about 179 KB out of the Italian one. `ledger_for` would join the two
+files, and `digest_inputs` would cover both. Splitting off the assembly rows
+would save only 28 KB. The change touches every regional ledger, so it should
+be its own commit after the Japan round is published.
+
+## Order of work
+
+Matched code, matched data and linked bytes are three separate figures. Never
+present one as another.
+
+1. Publish the MAIN round above once the Japan round is on main.
+2. Finish the overlay code in all five releases.
+3. Match the data: MAIN first, then the overlays. Text and tables that differ
+   by region are matched from source for each release. Original bytes are never
+   copied into the source.
+4. Finish the linking: all of MAIN, then each overlay, then every file compared
+   with retail. Italian comes first because it has the most linked. The US
+   joint link is the model.
+
+Each clean stage is published through the full gate, in turn with the Japan
+work.
+
+**Overlay banks in progress for PAL:** all 17. The source branches for every
+bank are written and are being proved on each release. They will be in the next
+PAL round. They test `SF_PAL_VIDEO`, so Japan can join a branch by adding
+`defined(SF_VERSION_NTSC_J)`. To avoid double work, the Japan side should wait
+for that round before it writes MENU, TITLE, INIT or objective-text branches.

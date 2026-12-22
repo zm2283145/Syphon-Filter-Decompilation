@@ -3,7 +3,7 @@
  "target_executable_sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
  "release": "Sony PsyQ Runtime Library 4.3; LIBCD.LIB:CDREAD from 4.4",
  "library_dir": "SF_PSYQ_LIB (default ../../sdk/4.3/LIB); CDREAD only: SF_PSYQ_LIB_44 (default sibling 4.4/LIB); never committed",
- "method": "The published US rows (config/sdk_functions.json) placed at this build's addresses and linked with tools/sdk_functions.py against the regional image, bindings and the data operands below. Rows that contain a regional inventory entry, overlap regional C, reuse another inventory name, or share a partitioned section with such a row are omitted; call_bindings keeps their verified addresses for the links of the credited rows.",
+ "method": "Every published US row (config/sdk_functions.json) placed at this build's address and linked with tools/sdk_functions.py against the regional image, bindings and the data operands below. local_entries lists calls into a library's own static routines inside a row; the US row covers the same bytes without splitting them. regional_only_functions are library modules that this release links and the US executable does not.",
  "data_bindings": {
   "GsOUT_PACKET_P": "0x8012d5c0",
   "_svm_damper": "0x8012d768",
@@ -12,85 +12,7 @@
   "StStartFrame": "0x8012fb70",
   "StEndFrame": "0x8013d2d0"
  },
- "call_bindings": {
-  "VSync": "0x800E4CDC",
-  "ResetCallback": "0x800E4F0C",
-  "InterruptCallback": "0x800E4F3C",
-  "DMACallback": "0x800E4F6C",
-  "VSyncCallback": "0x800E4F9C",
-  "VSyncCallbacks": "0x800E4FD0",
-  "sub_800E4250": "0x800E4FD8",
-  "StopCallback": "0x800E5000",
-  "RestartCallback": "0x800E5030",
-  "CheckCallback": "0x800E5060",
-  "GetIntrMask": "0x800E5070",
-  "SetIntrMask": "0x800E5088",
-  "startIntrVSync": "0x800E561C",
-  "sub_800E4958": "0x800E56E0",
-  "startIntrDMA": "0x800E573C",
-  "SetVideoMode": "0x800E59DC",
-  "GetVideoMode": "0x800E59F0",
-  "ResetGraph": "0x800E5A0C",
-  "SetGraphDebug": "0x800E5B80",
-  "SetGraphQueue": "0x800E5BDC",
-  "GetGraphDebug": "0x800E5C80",
-  "DrawSyncCallback": "0x800E5C90",
-  "SetDispMask": "0x800E5CF0",
-  "DrawSync": "0x800E5D88",
-  "ClearImage": "0x800E5F0C",
-  "ClearImage2": "0x800E5F9C",
-  "LoadImage": "0x800E6034",
-  "StoreImage": "0x800E6094",
-  "MoveImage": "0x800E60F4",
-  "ClearOTag": "0x800E61AC",
-  "ClearOTagR": "0x800E6274",
-  "DrawPrim": "0x800E6320",
-  "DrawOTag": "0x800E637C",
-  "PutDrawEnv": "0x800E63EC",
-  "DrawOTagEnv": "0x800E64AC",
-  "GetDrawEnv": "0x800E6584",
-  "PutDispEnv": "0x800E65B8",
-  "GetDispEnv": "0x800E6AB0",
-  "GetODE": "0x800E6AE4",
-  "SetTexWindow": "0x800E6B14",
-  "SetDrawArea": "0x800E6B4C",
-  "SetDrawOffset": "0x800E6BCC",
-  "SetPriority": "0x800E6C0C",
-  "SetDrawStp": "0x800E6C34",
-  "SetDrawMode": "0x800E6C5C",
-  "SetDrawEnv": "0x800E6CB0",
-  "sub_800E63B0": "0x800E7138",
-  "sub_800E6448": "0x800E71D0",
-  "LoadImage2": "0x800E85B0",
-  "StoreImage2": "0x800E869C",
-  "MoveImage2": "0x800E8788",
-  "DrawOTag2": "0x800E88CC",
-  "GsInitGraph": "0x800E96FC",
-  "GsInitGraph2": "0x800E988C",
-  "sub_800E8B2C": "0x800E98F4",
-  "GsSortClear": "0x800E9B14",
-  "GsInitCoordinate2": "0x800E9E9C",
-  "GsSetFlatLight": "0x800EA39C",
-  "VectorNormalSS": "0x800EB82C",
-  "CdInit": "0x800EE07C",
-  "CdStatus": "0x800EE1DC",
-  "CdSearchFile": "0x800F00CC",
-  "sub_800EFC84": "0x800F0A4C",
-  "CdReadBreak": "0x800F0FAC",
-  "CdRead": "0x800F114C",
-  "CdReadSync": "0x800F12E8",
-  "CdReadCallback": "0x800F13EC",
-  "CdReadMode": "0x800F1400",
-  "StCdInterrupt": "0x800F18FC",
-  "_spu_init": "0x800F259C",
-  "_spu_FsetPCR": "0x800F2FCC",
-  "_spu_getInTransfer": "0x800FBCE4",
-  "_padInitSioMode": "0x80100978",
-  "_padCmdParaMode": "0x80101B08",
-  "PadInitDirect": "0x801021AC",
-  "_dirFailAuto": "0x80102BA0",
-  "StopPAD": "0x80103218"
- },
+ "call_bindings": {},
  "functions": [
   {
    "name": "PClseek",
@@ -213,6 +135,19 @@
    "target_sha256": "337e0379c98ef8e50e87f995ada5850437223f6909c40aecca6dafc7bf734570"
   },
   {
+   "name": "VSync",
+   "library": "LIBETC.LIB",
+   "module": "VSYNC",
+   "symbol": "VSync",
+   "us_address": "0x800E3F54",
+   "address": "0x800E4CDC",
+   "size": 528,
+   "target_sha256": "9d67e1c0992cffebb6c60891de31b30402a2b307771371ca9f28bf8578a53d15",
+   "local_entries": [
+    "0x800E4E54"
+   ]
+  },
+  {
    "name": "ChangeClearPAD",
    "library": "LIBAPI.LIB",
    "module": "A91",
@@ -231,6 +166,122 @@
    "address": "0x800E4EFC",
    "size": 16,
    "target_sha256": "b66aac87180e52cdbfb2ad4683f941695a8f429d21e312d4ec840810df4a54cf"
+  },
+  {
+   "name": "ResetCallback",
+   "library": "LIBETC.LIB",
+   "module": "INTR",
+   "symbol": "ResetCallback",
+   "us_address": "0x800E4184",
+   "address": "0x800E4F0C",
+   "size": 48,
+   "target_sha256": "01115f63e26bc17b5a89d0ad6e5c72b80e2b6b3fdac8f04ce2c35ba45f1e66ef"
+  },
+  {
+   "name": "InterruptCallback",
+   "library": "LIBETC.LIB",
+   "module": "INTR",
+   "symbol": "InterruptCallback",
+   "us_address": "0x800E41B4",
+   "address": "0x800E4F3C",
+   "size": 48,
+   "target_sha256": "f1ebface97fbe9c9fbf46c4f685c2ec10a98e8ec026c683c5536916850f161e6"
+  },
+  {
+   "name": "DMACallback",
+   "library": "LIBETC.LIB",
+   "module": "INTR",
+   "symbol": "DMACallback",
+   "us_address": "0x800E41E4",
+   "address": "0x800E4F6C",
+   "size": 48,
+   "target_sha256": "5348b3bacd1284d4bc2786d7c5affa21bc658348c5b7f3720922a618bcc169b2"
+  },
+  {
+   "name": "VSyncCallback",
+   "library": "LIBETC.LIB",
+   "module": "INTR",
+   "symbol": "VSyncCallback",
+   "us_address": "0x800E4214",
+   "address": "0x800E4F9C",
+   "size": 52,
+   "target_sha256": "b151090675e7775e460b8ca399cedf558f675fdc0b5ff959453c9b330dabbe76"
+  },
+  {
+   "name": "VSyncCallbacks",
+   "library": "LIBETC.LIB",
+   "module": "INTR",
+   "symbol": "VSyncCallbacks",
+   "us_address": "0x800E4248",
+   "address": "0x800E4FD0",
+   "size": 8,
+   "target_sha256": "a87c7e5dfa6588eb543fcf3451148c4c03f2fe436bbdb1be83f5deec3fac4086",
+   "section_offset": 196
+  },
+  {
+   "name": "sub_800E4250",
+   "library": "LIBETC.LIB",
+   "module": "INTR",
+   "symbol": "sub_800E4250",
+   "us_address": "0x800E4250",
+   "address": "0x800E4FD8",
+   "size": 40,
+   "target_sha256": "1e9b3e5f00fae1fb6523fc3d73150e4f88c31820ece046d13955e0f9158d264e",
+   "section_offset": 204
+  },
+  {
+   "name": "StopCallback",
+   "library": "LIBETC.LIB",
+   "module": "INTR",
+   "symbol": "StopCallback",
+   "us_address": "0x800E4278",
+   "address": "0x800E5000",
+   "size": 48,
+   "target_sha256": "a2fa4e8c2a5024869e0eda62d06da36ac2913ea600de80c248bb390b7780889a"
+  },
+  {
+   "name": "RestartCallback",
+   "library": "LIBETC.LIB",
+   "module": "INTR",
+   "symbol": "RestartCallback",
+   "us_address": "0x800E42A8",
+   "address": "0x800E5030",
+   "size": 48,
+   "target_sha256": "29eaead872ab709895db3e8ea199a4119b59f07a50246c99ba00d9886f1ea6a7"
+  },
+  {
+   "name": "CheckCallback",
+   "library": "LIBETC.LIB",
+   "module": "INTR",
+   "symbol": "CheckCallback",
+   "us_address": "0x800E42D8",
+   "address": "0x800E5060",
+   "size": 16,
+   "target_sha256": "f3dd5ede9fb9aa865d17042c3b2697c56ddc0c747313e46d25ec539db94a0047"
+  },
+  {
+   "name": "GetIntrMask",
+   "library": "LIBETC.LIB",
+   "module": "INTR",
+   "symbol": "GetIntrMask",
+   "us_address": "0x800E42E8",
+   "address": "0x800E5070",
+   "size": 24,
+   "target_sha256": "104f9d121369088b84f8d2799e8946ac23397c6e796ae602405176a7e969525b"
+  },
+  {
+   "name": "SetIntrMask",
+   "library": "LIBETC.LIB",
+   "module": "INTR",
+   "symbol": "SetIntrMask",
+   "us_address": "0x800E4300",
+   "address": "0x800E5088",
+   "size": 1348,
+   "target_sha256": "5cd3b94727f09fc6cb6397678bafc9954489fab963802bd055fcba869f7d8b09",
+   "local_entries": [
+    "0x800E5178",
+    "0x800E55A8"
+   ]
   },
   {
    "name": "C114_text_prefix",
@@ -282,6 +333,440 @@
    "address": "0x800E560C",
    "size": 16,
    "target_sha256": "71bc7d71dd0d687c9d2831da8cfefac289bd4e79b870095ce0e51d39f49f64e8"
+  },
+  {
+   "name": "startIntrVSync",
+   "library": "LIBETC.LIB",
+   "module": "INTR_VB",
+   "symbol": "startIntrVSync",
+   "us_address": "0x800E4894",
+   "address": "0x800E561C",
+   "size": 196,
+   "target_sha256": "a1e2d29c653638a501b510b5e14f40994c36fa23006e42f6e42553adbeb9dff1",
+   "section_offset": 0
+  },
+  {
+   "name": "sub_800E4958",
+   "library": "LIBETC.LIB",
+   "module": "INTR_VB",
+   "symbol": "sub_800E4958",
+   "us_address": "0x800E4958",
+   "address": "0x800E56E0",
+   "size": 92,
+   "target_sha256": "649c581bba9464d3253676625d235e76d6b56bab9e19cb32cce9633720690607",
+   "section_offset": 196,
+   "local_entries": [
+    "0x800E570C"
+   ]
+  },
+  {
+   "name": "startIntrDMA",
+   "library": "LIBETC.LIB",
+   "module": "INTR_DMA",
+   "symbol": "startIntrDMA",
+   "us_address": "0x800E49B4",
+   "address": "0x800E573C",
+   "size": 672,
+   "target_sha256": "a6971797c8b3275ddda9a8f628b2ead703f4e4988eb3c5d230b122d6dce25265",
+   "local_entries": [
+    "0x800E59B4"
+   ]
+  },
+  {
+   "name": "SetVideoMode",
+   "library": "LIBETC.LIB",
+   "module": "VMODE",
+   "symbol": "SetVideoMode",
+   "us_address": "0x800E4C54",
+   "address": "0x800E59DC",
+   "size": 20,
+   "target_sha256": "fc551867697a33f58e2d9ecaefe74696a6037128a82aa44008b74b6465f5ae79",
+   "section_offset": 0
+  },
+  {
+   "name": "GetVideoMode",
+   "library": "LIBETC.LIB",
+   "module": "VMODE",
+   "symbol": "GetVideoMode",
+   "us_address": "0x800E4C68",
+   "address": "0x800E59F0",
+   "size": 28,
+   "target_sha256": "9ba2f8930ab1539c56404dc8d80815e84927cff171f4152204be80b3fe0d32dd"
+  },
+  {
+   "name": "ResetGraph",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "ResetGraph",
+   "us_address": "0x800E4C84",
+   "address": "0x800E5A0C",
+   "size": 372,
+   "target_sha256": "c4865b1f4d3d18298224170e1491cae53c905ac5989b0d6d63f330a0e30af407"
+  },
+  {
+   "name": "SetGraphDebug",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "SetGraphDebug",
+   "us_address": "0x800E4DF8",
+   "address": "0x800E5B80",
+   "size": 92,
+   "target_sha256": "d9d9a4729313d4bf76c59776c819569aaa13aa82b3180483e17c850fe4dc1763"
+  },
+  {
+   "name": "SetGraphQueue",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "SetGraphQueue",
+   "us_address": "0x800E4E54",
+   "address": "0x800E5BDC",
+   "size": 164,
+   "target_sha256": "ff69a4b3a025abb29f145e0d5c60f058134ca829c11fb135ebcffb927821ced5"
+  },
+  {
+   "name": "GetGraphDebug",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "GetGraphDebug",
+   "us_address": "0x800E4EF8",
+   "address": "0x800E5C80",
+   "size": 16,
+   "target_sha256": "b65483bf403fb12fc8fe1350a69c3e4e726502793f8541e51ad19f169a2ef887"
+  },
+  {
+   "name": "DrawSyncCallback",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "DrawSyncCallback",
+   "us_address": "0x800E4F08",
+   "address": "0x800E5C90",
+   "size": 96,
+   "target_sha256": "b22292766f2fa02e70282e4253b910a54f121220c5323728f63510746cd151f8"
+  },
+  {
+   "name": "SetDispMask",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "SetDispMask",
+   "us_address": "0x800E4F68",
+   "address": "0x800E5CF0",
+   "size": 152,
+   "target_sha256": "cfcddf617db7d533ba0b63de8111fe8e8c3cfc7ad1ee0613396d7668319a15a1"
+  },
+  {
+   "name": "DrawSync",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "DrawSync",
+   "us_address": "0x800E5000",
+   "address": "0x800E5D88",
+   "size": 388,
+   "target_sha256": "8da4d7e5ebd935f78e8be6db0c5d481ed08e54be653af317832febf768dd0ba7",
+   "local_entries": [
+    "0x800E5DF0"
+   ]
+  },
+  {
+   "name": "ClearImage",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "ClearImage",
+   "us_address": "0x800E5184",
+   "address": "0x800E5F0C",
+   "size": 144,
+   "target_sha256": "afd6305d91330fceab8eab69e2917614f42f839d6d1753f65dafa42b0ee54143"
+  },
+  {
+   "name": "ClearImage2",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "ClearImage2",
+   "us_address": "0x800E5214",
+   "address": "0x800E5F9C",
+   "size": 152,
+   "target_sha256": "d1cc5eb403aff874b1acd0fa86bcd8deb8609c0cbcd0d65c7ddf59bf788b7f7c"
+  },
+  {
+   "name": "LoadImage",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "LoadImage",
+   "us_address": "0x800E52AC",
+   "address": "0x800E6034",
+   "size": 96,
+   "target_sha256": "ef54c9e1f3cbbc90c119641afd7bfa44c300f1e80c2e6ea2212822299adbddde"
+  },
+  {
+   "name": "StoreImage",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "StoreImage",
+   "us_address": "0x800E530C",
+   "address": "0x800E6094",
+   "size": 96,
+   "target_sha256": "6510d90aa52678ad7433a9a863c8b787563af45874a33991edbaff38fca0c64f"
+  },
+  {
+   "name": "MoveImage",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "MoveImage",
+   "us_address": "0x800E536C",
+   "address": "0x800E60F4",
+   "size": 184,
+   "target_sha256": "a8462d39d54254ef3294212c27d1644c1d1592f667bee94bea7ca45ac4b3e002"
+  },
+  {
+   "name": "ClearOTag",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "ClearOTag",
+   "us_address": "0x800E5424",
+   "address": "0x800E61AC",
+   "size": 200,
+   "target_sha256": "7b6d6029bb7beb73890f65db4d8e26a7b8235b4ae29496605bc4f814fabf1ec8"
+  },
+  {
+   "name": "ClearOTagR",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "ClearOTagR",
+   "us_address": "0x800E54EC",
+   "address": "0x800E6274",
+   "size": 172,
+   "target_sha256": "07ca68fe788bdf918c490c0110f6d77322728563173e1cec7eafa5c2bae74027"
+  },
+  {
+   "name": "DrawPrim",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "DrawPrim",
+   "us_address": "0x800E5598",
+   "address": "0x800E6320",
+   "size": 92,
+   "target_sha256": "0760e44b4b4fe127887d76d4e4af19b31002d56758ae7587707b5ed6fe749e4f"
+  },
+  {
+   "name": "DrawOTag",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "DrawOTag",
+   "us_address": "0x800E55F4",
+   "address": "0x800E637C",
+   "size": 112,
+   "target_sha256": "7eaa51f5ec1914bcbd2c86dbd7598b92f0c92d4b1982b8427758c9c23c753c94"
+  },
+  {
+   "name": "PutDrawEnv",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "PutDrawEnv",
+   "us_address": "0x800E5664",
+   "address": "0x800E63EC",
+   "size": 192,
+   "target_sha256": "81dddfd3e37b9398af0ce6ae9c3a43c92c6a8c3a9953449cbfd175f260107d51"
+  },
+  {
+   "name": "DrawOTagEnv",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "DrawOTagEnv",
+   "us_address": "0x800E5724",
+   "address": "0x800E64AC",
+   "size": 216,
+   "target_sha256": "98c6c6934c7914f687d503dd58f0bd986cbcf461d2e03593dd35de1d4f4d50f1"
+  },
+  {
+   "name": "GetDrawEnv",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "GetDrawEnv",
+   "us_address": "0x800E57FC",
+   "address": "0x800E6584",
+   "size": 52,
+   "target_sha256": "690604cdfd9352f7a5ac528b023473667a7af1f76447e92f56204919bb75881a"
+  },
+  {
+   "name": "PutDispEnv",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "PutDispEnv",
+   "us_address": "0x800E5830",
+   "address": "0x800E65B8",
+   "size": 1272,
+   "target_sha256": "61771fa4ae380d1525fba775023181ef3cc975da4fe897937b42d86f3c488646"
+  },
+  {
+   "name": "GetDispEnv",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "GetDispEnv",
+   "us_address": "0x800E5D28",
+   "address": "0x800E6AB0",
+   "size": 52,
+   "target_sha256": "447dfe97c11dc1a48b483a598edcf67d159c388dd946579c3f8d9a605f003e3c"
+  },
+  {
+   "name": "GetODE",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "GetODE",
+   "us_address": "0x800E5D5C",
+   "address": "0x800E6AE4",
+   "size": 48,
+   "target_sha256": "3422a4c065aef241edfceb1b01fa215032a8f85d65b6c07da76e3ad7f0a6fcdb"
+  },
+  {
+   "name": "SetTexWindow",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "SetTexWindow",
+   "us_address": "0x800E5D8C",
+   "address": "0x800E6B14",
+   "size": 56,
+   "target_sha256": "6f14e41a6e4a11684969cc7624453623ee56d96d88c9e724799ffb9e462e8258"
+  },
+  {
+   "name": "SetDrawArea",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "SetDrawArea",
+   "us_address": "0x800E5DC4",
+   "address": "0x800E6B4C",
+   "size": 128,
+   "target_sha256": "d002ec72aed0299b4e2f8f12fd762cad9fa29e2e78dc97a8a0050979342e5d26"
+  },
+  {
+   "name": "SetDrawOffset",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "SetDrawOffset",
+   "us_address": "0x800E5E44",
+   "address": "0x800E6BCC",
+   "size": 64,
+   "target_sha256": "b96efd4cd171de0e06a591e10e78053f013db50d1f09a839b268937d92916c5f"
+  },
+  {
+   "name": "SetPriority",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "SetPriority",
+   "us_address": "0x800E5E84",
+   "address": "0x800E6C0C",
+   "size": 40,
+   "target_sha256": "637072a9e55503f843c92751a24b1ed92d627e2f489b07ff781cc199f2f2a39d"
+  },
+  {
+   "name": "SetDrawStp",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "SetDrawStp",
+   "us_address": "0x800E5EAC",
+   "address": "0x800E6C34",
+   "size": 40,
+   "target_sha256": "6657a04a795be90ab4ccd261483ffb71125957dca8ebf27695e96de55354af25"
+  },
+  {
+   "name": "SetDrawMode",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "SetDrawMode",
+   "us_address": "0x800E5ED4",
+   "address": "0x800E6C5C",
+   "size": 84,
+   "target_sha256": "e6c9f927c415c60aa8d7ce06981d350e9ce94606d97f37eddf18e1fce24071cb"
+  },
+  {
+   "name": "SetDrawEnv",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "SetDrawEnv",
+   "us_address": "0x800E5F28",
+   "address": "0x800E6CB0",
+   "size": 1160,
+   "target_sha256": "b2d59475112f86f92b2ff36da57539d7cbcdee6bb862674678d6a9351aa85f8b",
+   "section_offset": 4772,
+   "local_entries": [
+    "0x800E6EA8",
+    "0x800E7118"
+   ]
+  },
+  {
+   "name": "sub_800E63B0",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "sub_800E63B0",
+   "us_address": "0x800E63B0",
+   "address": "0x800E7138",
+   "size": 152,
+   "target_sha256": "04486cd50a911f66fd54acfa250de9e8dc1a1bcfe095fc77738cf8d3ac6c3d52",
+   "section_offset": 5932
+  },
+  {
+   "name": "sub_800E6448",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "sub_800E6448",
+   "us_address": "0x800E6448",
+   "address": "0x800E71D0",
+   "size": 5088,
+   "target_sha256": "5a99e2275fcb9fc25920485fe86216ec35e56ce198ab5a3f82838b86bd1bb31e",
+   "section_offset": 6084,
+   "local_entries": [
+    "0x800E7268",
+    "0x800E7284",
+    "0x800E7B60",
+    "0x800E7BA8",
+    "0x800E7BFC",
+    "0x800E7EAC",
+    "0x800E810C",
+    "0x800E8398",
+    "0x800E83CC",
+    "0x800E8510"
+   ]
+  },
+  {
+   "name": "LoadImage2",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "LoadImage2",
+   "us_address": "0x800E7828",
+   "address": "0x800E85B0",
+   "size": 236,
+   "target_sha256": "466bebad4f978e536fcb508aabbed2c832e5bb4469f48f13800387f4e61f3907"
+  },
+  {
+   "name": "StoreImage2",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "StoreImage2",
+   "us_address": "0x800E7914",
+   "address": "0x800E869C",
+   "size": 236,
+   "target_sha256": "7667c5dc8b580e162cc4457b3f2b92ff76fa87cc95e71ee911c0356e47c9c8c3"
+  },
+  {
+   "name": "MoveImage2",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "MoveImage2",
+   "us_address": "0x800E7A00",
+   "address": "0x800E8788",
+   "size": 324,
+   "target_sha256": "57393d96d0af9dc8574a6bbef9c8d3210e618caa433665286d3ebbd87b564b07"
+  },
+  {
+   "name": "DrawOTag2",
+   "library": "LIBGPU.LIB",
+   "module": "SYS",
+   "symbol": "DrawOTag2",
+   "us_address": "0x800E7B44",
+   "address": "0x800E88CC",
+   "size": 336,
+   "target_sha256": "8675abf6dab94ba59ca0397c1cedfecfd904ce9aab00e1e8236e131c380e2770",
+   "local_entries": [
+    "0x800E89F0"
+   ]
   },
   {
    "name": "GPU_cw",
@@ -414,6 +899,51 @@
    "target_sha256": "37b5220d023bb72f1b482e627f080a832b6c7388f7ed5c02e8bc247bbf9c8824"
   },
   {
+   "name": "GsInitGraph",
+   "library": "LIBGS.LIB",
+   "module": "GS_001",
+   "symbol": "GsInitGraph",
+   "us_address": "0x800E8934",
+   "address": "0x800E96FC",
+   "size": 400,
+   "target_sha256": "4babedbb9b863d8d1b92d14ab1cbc4dc05d7639c7202d052587317bf0ad7b309",
+   "local_entries": [
+    "0x800E9770"
+   ]
+  },
+  {
+   "name": "GsInitGraph2",
+   "library": "LIBGS.LIB",
+   "module": "GS_001",
+   "symbol": "GsInitGraph2",
+   "us_address": "0x800E8AC4",
+   "address": "0x800E988C",
+   "size": 104,
+   "target_sha256": "77e7a291162b850bbe8851ecc08ff3bc6aa178a7fdfdfe1705965aa1cefcdce8",
+   "section_offset": 400
+  },
+  {
+   "name": "sub_800E8B2C",
+   "library": "LIBGS.LIB",
+   "module": "GS_001",
+   "symbol": "sub_800E8B2C",
+   "us_address": "0x800E8B2C",
+   "address": "0x800E98F4",
+   "size": 544,
+   "target_sha256": "a833513f9d83f201f42f689cf21c25868ca1d38e1f43a7c9c127422042467048",
+   "section_offset": 504
+  },
+  {
+   "name": "GsSortClear",
+   "library": "LIBGS.LIB",
+   "module": "GS_001",
+   "symbol": "GsSortClear",
+   "us_address": "0x800E8D4C",
+   "address": "0x800E9B14",
+   "size": 312,
+   "target_sha256": "61cf9daf28c39916290a2ea9586759f9245db98518b310eda02e85c21e256fb8"
+  },
+  {
    "name": "GsGetActiveBuff",
    "library": "LIBGS.LIB",
    "module": "GS_002",
@@ -452,6 +982,16 @@
    "address": "0x800E9DEC",
    "size": 176,
    "target_sha256": "37b0b2b78d2efbacedca94adedfb283aa3f66893e5a2072375e43247188f534c"
+  },
+  {
+   "name": "GsInitCoordinate2",
+   "library": "LIBGS.LIB",
+   "module": "MATRIX",
+   "symbol": "GsInitCoordinate2",
+   "us_address": "0x800E90D4",
+   "address": "0x800E9E9C",
+   "size": 112,
+   "target_sha256": "c1d7580383a75854889d05b03a7c128a01e9393e9ef0d2745d033c8524d89898"
   },
   {
    "name": "GsInitCoord2param",
@@ -573,6 +1113,20 @@
    "size": 32,
    "target_sha256": "47f2fe1feeb92309893b65700cc26e73dc35fecc0321fd915536e852bcb88022",
    "section_offset": 0
+  },
+  {
+   "name": "GsSetFlatLight",
+   "library": "LIBGS.LIB",
+   "module": "GS_107",
+   "symbol": "GsSetFlatLight",
+   "us_address": "0x800E95D4",
+   "address": "0x800EA39C",
+   "size": 1392,
+   "target_sha256": "6e6d1a094ac0f825e484b71b9d6dd99121bbb65630403ebd733a0aaaac97fbc7",
+   "local_entries": [
+    "0x800EA854",
+    "0x800EA8B8"
+   ]
   },
   {
    "name": "GsSetLightMode",
@@ -806,6 +1360,19 @@
    "address": "0x800EB7FC",
    "size": 48,
    "target_sha256": "a94a09baf0a6d05e2729d05a966b581ee2c5210a4b5ea4ae521d4eda78d23bc9"
+  },
+  {
+   "name": "VectorNormalSS",
+   "library": "LIBGTE.LIB",
+   "module": "MSC02",
+   "symbol": "VectorNormalSS",
+   "us_address": "0x800EAA64",
+   "address": "0x800EB82C",
+   "size": 240,
+   "target_sha256": "d8fdb82577ef8fbd7d030e0605429f68a6f006a0560df20f9c564a450a00d2ed",
+   "local_entries": [
+    "0x800EB85C"
+   ]
   },
   {
    "name": "MatrixNormal",
@@ -1582,6 +2149,19 @@
    "section_offset": 0
   },
   {
+   "name": "CdInit",
+   "library": "LIBCD.LIB",
+   "module": "EVENT",
+   "symbol": "CdInit",
+   "us_address": "0x800ED2B4",
+   "address": "0x800EE07C",
+   "size": 336,
+   "target_sha256": "c850473d17c53fb87ea3f70ddb141d1283ec08a43fd4c34e33dc1a2a0d07b712",
+   "local_entries": [
+    "0x800EE10C"
+   ]
+  },
+  {
    "name": "DeliverEvent",
    "library": "LIBAPI.LIB",
    "module": "A07",
@@ -1590,6 +2170,16 @@
    "address": "0x800EE1CC",
    "size": 16,
    "target_sha256": "1649362cdd2b6d2dbb17c6e881b19a2a2b4da5254ba5764cc1b9db5aee1677df"
+  },
+  {
+   "name": "CdStatus",
+   "library": "LIBCD.LIB",
+   "module": "SYS",
+   "symbol": "CdStatus",
+   "us_address": "0x800ED414",
+   "address": "0x800EE1DC",
+   "size": 16,
+   "target_sha256": "4640f75a105b447f59ef626454f5c129e16734e820bcb3ac36461dfcd706f2fe"
   },
   {
    "name": "CdMode",
@@ -1943,6 +2533,23 @@
    "target_sha256": "af06a9a0fa01d41cc7c70e39c86a76f09801a501f0165e39544e795ec7f73bb8"
   },
   {
+   "name": "CdSearchFile",
+   "library": "LIBCD.LIB",
+   "module": "ISO9660",
+   "symbol": "CdSearchFile",
+   "us_address": "0x800EF304",
+   "address": "0x800F00CC",
+   "size": 2416,
+   "target_sha256": "0bbb7e6518f76fc38e93acf037d0718a0c2803cf8cb678aba0d487e46c3fb64c",
+   "local_entries": [
+    "0x800F03A4",
+    "0x800F03C4",
+    "0x800F0688",
+    "0x800F072C",
+    "0x800F09C8"
+   ]
+  },
+  {
    "name": "strncmp",
    "library": "LIBC.LIB",
    "module": "C24",
@@ -1951,6 +2558,75 @@
    "address": "0x800F0A3C",
    "size": 16,
    "target_sha256": "bdbc720eea468b392fda982eea65ddec5bbc068fa3fab6fcf707543078f5ebdc"
+  },
+  {
+   "name": "sub_800EFC84",
+   "library": "LIBCD.LIB",
+   "module": "CDREAD",
+   "symbol": "sub_800EFC84",
+   "us_address": "0x800EFC84",
+   "address": "0x800F0A4C",
+   "size": 1376,
+   "target_sha256": "105b1dd1be8794e40e4748ba927aaf23e7073f527f57570a90d76e246c8fb566",
+   "section_offset": 0,
+   "local_entries": [
+    "0x800F0DC4"
+   ]
+  },
+  {
+   "name": "CdReadBreak",
+   "library": "LIBCD.LIB",
+   "module": "CDREAD",
+   "symbol": "CdReadBreak",
+   "us_address": "0x800F01E4",
+   "address": "0x800F0FAC",
+   "size": 416,
+   "target_sha256": "d5a0296b2ca6955327c2819055916ac99da698a478e513a897c3e38a548afb60",
+   "section_offset": 1376
+  },
+  {
+   "name": "CdRead",
+   "library": "LIBCD.LIB",
+   "module": "CDREAD",
+   "symbol": "CdRead",
+   "us_address": "0x800F0384",
+   "address": "0x800F114C",
+   "size": 412,
+   "target_sha256": "c2aab7598c265303e498513d1fe619e27ff7241c83fab05234c4d8b5c4e2f64a",
+   "section_offset": 1792
+  },
+  {
+   "name": "CdReadSync",
+   "library": "LIBCD.LIB",
+   "module": "CDREAD",
+   "symbol": "CdReadSync",
+   "us_address": "0x800F0520",
+   "address": "0x800F12E8",
+   "size": 260,
+   "target_sha256": "671e10c2d8d1c5114007bdb27d49cd7a57ff1dcc124b259e51197acbb5fca774",
+   "section_offset": 2204
+  },
+  {
+   "name": "CdReadCallback",
+   "library": "LIBCD.LIB",
+   "module": "CDREAD",
+   "symbol": "CdReadCallback",
+   "us_address": "0x800F0624",
+   "address": "0x800F13EC",
+   "size": 20,
+   "target_sha256": "d68294903ac532bd691e030c35802bdfc8c8cb34ab18fb1350169b0beec914ea",
+   "section_offset": 2464
+  },
+  {
+   "name": "CdReadMode",
+   "library": "LIBCD.LIB",
+   "module": "CDREAD",
+   "symbol": "CdReadMode",
+   "us_address": "0x800F0638",
+   "address": "0x800F1400",
+   "size": 28,
+   "target_sha256": "10f35c09cc70d547686b306b9b87f1bfa61078c37b5f25173310bda999446d77",
+   "section_offset": 2484
   },
   {
    "name": "CdRead2",
@@ -2054,6 +2730,20 @@
    "section_offset": 0
   },
   {
+   "name": "StCdInterrupt",
+   "library": "LIBCD.LIB",
+   "module": "C_011",
+   "symbol": "StCdInterrupt",
+   "us_address": "0x800F0B34",
+   "address": "0x800F18FC",
+   "size": 2800,
+   "target_sha256": "60a81deab1e59042672cf4e4fb12153497ef9fc07682445e6d2a0bceccadf5db",
+   "local_entries": [
+    "0x800F2218",
+    "0x800F2244"
+   ]
+  },
+  {
    "name": "SpuClearReverbWorkArea",
    "library": "LIBSPU.LIB",
    "module": "S_CRWA",
@@ -2072,6 +2762,19 @@
    "address": "0x800F258C",
    "size": 16,
    "target_sha256": "046432c378ef027da5f1a518e7e0aa980f68e4deb8bdf6250c7d8bcc3be752be"
+  },
+  {
+   "name": "_spu_init",
+   "library": "LIBSPU.LIB",
+   "module": "SPU",
+   "symbol": "_spu_init",
+   "us_address": "0x800F17D4",
+   "address": "0x800F259C",
+   "size": 1088,
+   "target_sha256": "0203d4df0ec84a4390d83418d15a4779630e11f1b69488967a88df39d74b67cc",
+   "local_entries": [
+    "0x800F281C"
+   ]
   },
   {
    "name": "_spu_FiDMA",
@@ -2152,6 +2855,20 @@
    "address": "0x800F2F90",
    "size": 60,
    "target_sha256": "a3a243a67597f2c3145f751608a4a7ab12cea59b09374c0ad8497627b2cbf76c"
+  },
+  {
+   "name": "_spu_FsetPCR",
+   "library": "LIBSPU.LIB",
+   "module": "SPU",
+   "symbol": "_spu_FsetPCR",
+   "us_address": "0x800F2204",
+   "address": "0x800F2FCC",
+   "size": 168,
+   "target_sha256": "964e0090cdc7620ef518ff7ec038e9eac5526d217b7846957d345d734380e714",
+   "local_entries": [
+    "0x800F3024",
+    "0x800F304C"
+   ]
   },
   {
    "name": "_spu_Fw1ts",
@@ -3636,6 +4353,16 @@
    "target_sha256": "a83dd1ddb1b579eb1dbb3ccd37b5717dc18861ce32ef7f28cae5a57a9180bff4"
   },
   {
+   "name": "_spu_getInTransfer",
+   "library": "LIBSPU.LIB",
+   "module": "S_IT",
+   "symbol": "_spu_getInTransfer",
+   "us_address": "0x800FB08C",
+   "address": "0x800FBCE4",
+   "size": 24,
+   "target_sha256": "5a2789a15d738566cbab85eedc155998830735acfe55ce6713483c700ed2dce4"
+  },
+  {
    "name": "_SsVmKeyOn",
    "library": "LIBSND.LIB",
    "module": "VM_KEY",
@@ -4429,6 +5156,19 @@
    "target_sha256": "ef98026484935acf098a2c5857cc314209199462e29be3a44a08f6885a2547ae"
   },
   {
+   "name": "_padInitSioMode",
+   "library": "LIBPAD.LIB",
+   "module": "PADMAIN",
+   "symbol": "_padInitSioMode",
+   "us_address": "0x800FFD20",
+   "address": "0x80100978",
+   "size": 1020,
+   "target_sha256": "cee5e1352a547235a3dffb0f7e469bf733ae60a95a585ff1e4d6e5e22606ce61",
+   "local_entries": [
+    "0x80100CAC"
+   ]
+  },
+  {
    "name": "_padSioRW",
    "library": "LIBPAD.LIB",
    "module": "PADMAIN",
@@ -4569,6 +5309,23 @@
    "target_sha256": "51c9410fa433ee1ed6c9a0eb71e70bbcded41615812b3a8b458a4e614940c040"
   },
   {
+   "name": "_padCmdParaMode",
+   "library": "LIBPAD.LIB",
+   "module": "PADCMD",
+   "symbol": "_padCmdParaMode",
+   "us_address": "0x80100EB0",
+   "address": "0x80101B08",
+   "size": 180,
+   "target_sha256": "6f5842158fce6e4e9c6a49ebda6d67399b035004a41395a555fb40719d2c5435",
+   "local_entries": [
+    "0x80101B28",
+    "0x80101B3C",
+    "0x80101B5C",
+    "0x80101B7C",
+    "0x80101B9C"
+   ]
+  },
+  {
    "name": "sub_80100F64",
    "library": "LIBPAD.LIB",
    "module": "PADIF",
@@ -4578,6 +5335,19 @@
    "size": 1520,
    "target_sha256": "7881ef31ad02d44a9491ba8cd9e119f7740e3ed49903d1818b30221cd6c6978a",
    "section_offset": 0
+  },
+  {
+   "name": "PadInitDirect",
+   "library": "LIBPAD.LIB",
+   "module": "PADPORTD",
+   "symbol": "PadInitDirect",
+   "us_address": "0x80101554",
+   "address": "0x801021AC",
+   "size": 1632,
+   "target_sha256": "517aa43f5b0a25791ed49d135a2d8b2ee8de833bb7103a9353824b174fae2135",
+   "local_entries": [
+    "0x80102468"
+   ]
   },
   {
    "name": "bzero",
@@ -4598,6 +5368,19 @@
    "address": "0x8010281C",
    "size": 900,
    "target_sha256": "29a024facca85570a2bc9fec163e594e2971a81926de5024e156f3b8742a6e97"
+  },
+  {
+   "name": "_dirFailAuto",
+   "library": "LIBPAD.LIB",
+   "module": "PADSEQD",
+   "symbol": "_dirFailAuto",
+   "us_address": "0x80101F48",
+   "address": "0x80102BA0",
+   "size": 268,
+   "target_sha256": "328bd737116fde60a39282752c1b90e0a63610c7c5a947a5661ae15f110edda6",
+   "local_entries": [
+    "0x80102C7C"
+   ]
   },
   {
    "name": "setRC2wait",
@@ -4781,6 +5564,20 @@
    "target_sha256": "76178053f566fe47be4380ac45815dac224a729d6a79c9c9e33508684ae6a892"
   },
   {
+   "name": "StopPAD",
+   "library": "LIBAPI.LIB",
+   "module": "PAD",
+   "symbol": "StopPAD",
+   "us_address": "0x801025C0",
+   "address": "0x80103218",
+   "size": 404,
+   "target_sha256": "d7d35f824242195b8b4bcb02b2adf8eea27a6afd258e70045d7410494f933092",
+   "local_entries": [
+    "0x80103250",
+    "0x801032C8"
+   ]
+  },
+  {
    "name": "InitPAD2",
    "library": "LIBAPI.LIB",
    "module": "A18",
@@ -4859,6 +5656,30 @@
    "address": "0x8010348C",
    "size": 112,
    "target_sha256": "4999c8dff61bf9e3f500afc1cb3514cac659afe3b2b00f5250e6f8bc297112e8"
+  }
+ ],
+ "regional_only_functions": [
+  {
+   "name": "GetClut",
+   "library": "LIBGPU.LIB",
+   "module": "P01",
+   "symbol": "GetClut",
+   "release": "4.3",
+   "regional_only": true,
+   "address": "0x800E8CDC",
+   "size": 32,
+   "target_sha256": "7158fec7f274391ed03daa7da08daff7e63217cf2b52a1244346e194d7ce5957"
+  },
+  {
+   "name": "SetSprt",
+   "library": "LIBGPU.LIB",
+   "module": "P22",
+   "symbol": "SetSprt",
+   "release": "4.3",
+   "regional_only": true,
+   "address": "0x800E8D3C",
+   "size": 32,
+   "target_sha256": "1134be0a8722a9c97d1b443e6e2c66e1cd8785c6bd86eabd0be276480478010c"
   }
  ]
 }

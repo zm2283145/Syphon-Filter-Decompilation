@@ -37,8 +37,8 @@ char *StringGetAmmoKind(int16_t id, uint8_t named, uint8_t shell)
 /* StringTakeAmmoMsg: formats item name, ammo kind, plural suffix and the "taken" text (all retail data). */
 int32_t StringTakeAmmoMsg(char *output, int16_t count, int16_t item, uint8_t named, uint8_t plural)
 {
-#if defined(SF_VERSION_NTSC_J)
-    /* Japan: hand back a fixed string; the two grenade kinds have separate plural strings. */
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+    /* Japan and PAL: hand back a fixed string; the two grenade kinds have separate plural strings. */
     extern char *SfJpTakeAmmoMsgs[];
     char *text;
 
@@ -78,8 +78,8 @@ int32_t StringObjectiveObjectsRemaining2(char *output, const char *format, const
 
     if (completed != total)
         remaining = total - completed;
-#if defined(SF_VERSION_NTSC_J)
-    /* Japan: unit and detail are the plural and singular formats for a partial count. */
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+    /* Japan and PAL: unit and detail are the plural and singular formats for a partial count. */
     if (remaining != total) {
         format = (const char *)detail;
         if (remaining >= 2)
@@ -98,8 +98,8 @@ int32_t StringObjectiveObjectsRemaining2(char *output, const char *format, const
 /* 0x8008B7C8 */
 void StringMaxedAmmoMsg(char *buffer, int16_t item, uint8_t named, uint8_t plural)
 {
-#if defined(SF_VERSION_NTSC_J)
-    /* Japan: the two grenade kinds use the plural strings. */
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+    /* Japan and PAL: the two grenade kinds use the plural strings. */
     extern char *SfJpMaxedAmmoMsgs[];
     char *text;
 
@@ -131,7 +131,7 @@ void StringMaxedAmmoMsg(char *buffer, int16_t item, uint8_t named, uint8_t plura
 /* 0x8008B8B0: StringUndamagedFlakJacket (existing binding name; prototype MAP StringUndamagedFlakJacket, UnfilteredSyphon strings.c). Formats use message 24 into the buffer. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void StringUndamagedFlakJacket(char *buffer)
 {
-#if defined(SF_VERSION_NTSC_J)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     extern char *SfJpMaxedAmmoMsgs[];
 
     *(char **)buffer = SfJpMaxedAmmoMsgs[24];
@@ -150,8 +150,8 @@ void StringUndamagedFlakJacket(char *buffer)
 /* 0x8008B82C: StringTakeObjectMsg (existing binding name; prototype MAP StringTakeObjectMsg, UnfilteredSyphon strings.c). Formats the take-object message with the plural suffix for items 18 and 19 when count is not 1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void StringTakeObjectMsg(char *buffer, int32_t count, int16_t id)
 {
-#if defined(SF_VERSION_NTSC_J)
-    /* Japan: hand back a fixed string; the two grenade kinds have separate plural strings. */
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+    /* Japan and PAL: hand back a fixed string; the two grenade kinds have separate plural strings. */
     extern char *SfJpTakeObjectMsgs[];
     char *text;
 
@@ -182,8 +182,8 @@ void StringTakeObjectMsg(char *buffer, int32_t count, int16_t id)
 /* 0x8008B8DC: StringObjectiveMsg (prototype MAP name). Formats the objective status line from two completion flags. */
 void StringObjectiveMsg(char *buffer, int32_t unused, uint32_t primary, uint32_t secondary)
 {
-#if defined(SF_VERSION_NTSC_J)
-    /* Japan: three fixed strings instead of an assembled sentence. */
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+    /* Japan and PAL: three fixed strings instead of an assembled sentence. */
     extern char *SfJpObjectiveMsg0;
     extern char *SfJpObjectiveMsg1;
     extern char *SfJpObjectiveMsg2;
@@ -246,7 +246,7 @@ void StringInitMessages(void)
     extern char *SfStrTbl_8010DE84[];
     extern char SfText_80130130[];
     extern char gEliminateRhoemerMsg[];
-#if defined(SF_VERSION_NTSC_J)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     extern char *SfJpObjectiveCountMsg;
     extern char *SfJpObjectiveCountSingle;
     extern char *SfJpObjectiveCountPlural;
@@ -257,7 +257,7 @@ void StringInitMessages(void)
         sfSubObjInfo[i].handle = 0xFFFF;
         sfSubObjInfo[i].fmt = 0;
     }
-#if defined(SF_VERSION_NTSC_J)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     SfJpObjectiveCountMsg = sfWord80116B2C[0] < 2 ? SfJpObjectiveCountSingle : SfJpObjectiveCountPlural;
 #else
     sprintf(SfText_80130130, SfStrPtr_801161D0, SfStrTbl_8010DE84[0],
@@ -324,8 +324,8 @@ void StringReplaceContactMeiXingMsg(char *msg)
 /* 0x8008B9B4: StringInteractObjectsRemaining (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Formats the objects-remaining message, replaces the previous sub-objective status string and records the new handle. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
 void StringInteractObjectsRemaining(
-#if defined(SF_VERSION_NTSC_J)
-    char *buf, char *fmt, char *single, /* Japan: the caller supplies the buffer and both formats */
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+    char *buf, char *fmt, char *single, /* Japan and PAL: the caller supplies the buffer and both formats */
 #else
     char *fmt,
 #endif
@@ -337,13 +337,13 @@ void StringInteractObjectsRemaining(
     extern int32_t TextIsStringShowing(uint16_t handle);
     extern void TextRemoveString(uint16_t handle);
     extern uint16_t TextStatusMessage(char *text, int32_t mode);
-#if !defined(SF_VERSION_NTSC_J)
+#if !(defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S))
     char buf[128];
 #endif
     int32_t i;
     int32_t slot = 2;
 
-#if defined(SF_VERSION_NTSC_J)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     sprintf(buf, left < 2 ? single : fmt, left);
 #else
     sprintf(buf, fmt, left, left != 1 ? SfPluralSuffix : SfEmptyString);

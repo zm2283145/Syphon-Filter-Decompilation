@@ -18,6 +18,25 @@ void *FindFreeCallback(void)
 }
 
 
+/* SF1 unit: regional frame wait */
+/* Japan 0x800D7C48, Italian 0x800D7DC0; the US executable has no such routine.
+ * Waits until 250 root-counter ticks per frame of the frame interval have
+ * passed since the last call. GsSwapDispBuff callers pass a flag that this
+ * routine does not read. */
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+void SfJpWaitFrame_800D7C48(uint8_t run)
+{
+    extern int32_t GetRCnt(uint32_t counter);
+    extern int16_t SfHalf_80116484[];
+    extern uint32_t SfJpLastWaitCount;
+
+    while ((GetRCnt(0xF2000001) & 0xFFFF) - SfJpLastWaitCount <= (uint32_t)(SfHalf_80116484[0] * 250)) {
+    }
+    SfJpLastWaitCount = GetRCnt(0xF2000001);
+}
+#endif
+
+
 /* SF1 unit: egs_device_b part 1 of 3 */
 #include "sf/recovered.h"
 
@@ -506,6 +525,10 @@ int32_t EGSDeviceControllerPoll(void)
     extern uint8_t SfData_80122658[2][34];
     extern void EGSDeviceControllerDecodePacket(void *device, uint8_t *packet, int32_t port);
     int32_t port;
+#if defined(SF_VERSION_PAL_E)
+    uint32_t buttons;
+    const uint32_t *held;
+#endif
 
     for (port = 0; port < 2; port++) {
         if (SfData_80122658[port][1] == 0x80) {
@@ -520,6 +543,16 @@ int32_t EGSDeviceControllerPoll(void)
             SfData_80122478[port * 4 + 3].present = 0;
         }
     }
+#if defined(SF_VERSION_PAL_E)
+    /* FORCED: inline_nop. The English build still tests two buttons of the
+     * second controller, but the body of that test is a single nop. GCC drops
+     * an empty body together with its test, so the nop is written out here. */
+    buttons = *(uint16_t *)&SfData_80122478[4].unknown_02[2];
+    held = &buttons;
+    if (SF_BIT_ARRAY_TEST(held, 11) && SF_BIT_ARRAY_TEST(held, 8)) {
+        __asm__ volatile("nop");
+    }
+#endif
     return 0;
 }
 

@@ -16,12 +16,13 @@ import subprocess
 import sys
 
 from regional_lib import (BUILD, PROGRESS, ROOT, digest, ledger_for, load_versions, matching_config, read_json,
-                          sdk_functions, sha, write_json)
+                          sdk_functions, sha, text_data, write_json)
 from bootstrap_matching import bootstrap
 from bytematch import validate_report
 from check_repo import size_limit
 from compare_builds import exe_info
 from elf32 import write_text_elf
+from embedded_assets import core_code_size
 from matching import coverage, function_spans
 sys.path.insert(0, str(ROOT / 'regional/overlays'))
 import reporting as overlays
@@ -70,7 +71,8 @@ def summary(version, report, ledger):
     matched = int(measures.get('matched_code', 0))
     if matched != sum(f['size'] for f in ledger['functions']) + sum(r['size'] for r in sdk):
         raise ValueError(version['version'] + ': objdiff matched bytes differ from the regional ledger')
-    if int(measures['total_code']) != version['text_size'] - sum(a['size'] for a in version.get('embedded_assets', [])):
+    config = matching_config(version, ledger, sdk)
+    if int(measures['total_code']) != core_code_size(config):
         raise ValueError(version['version'] + ': objdiff denominator differs from the regional code scope')
     result = dict(version=version['version'], verified_us_commit=ledger.get('verified_us_commit'),
                 main_code_bytes=int(measures['total_code']), main_matched_bytes=matched,
@@ -82,6 +84,19 @@ def summary(version, report, ledger):
     if sdk:
         # PsyQ library objects count in matched code and are also reported separately; never C.
         result.update(main_sdk_functions=len(sdk), main_sdk_bytes=sum(r['size'] for r in sdk))
+    inline = text_data(version)
+    if inline:
+        # Data and padding inside .text, left out of main_code_bytes as in the US build. Never matched code.
+        result.update(main_text_data_slots=len(inline), main_text_data_bytes_excluded=sum(r['size'] for r in inline))
+    forced = [f for f in ledger['functions'] if f.get('forced_match')]
+    if forced:
+        labels = sorted({label for f in forced for label in f['forced_match']})
+        result.update(main_forced_functions=len(forced), main_forced_bytes=sum(f['size'] for f in forced),
+                      main_forced_labels={label: sum(label in f['forced_match'] for f in forced) for label in labels})
+    only = [f for f in ledger['functions'] + sdk if f.get('regional_only')]
+    if only:
+        # Routines that the US executable does not have. Counted here and never in a US total.
+        result.update(main_regional_only_functions=len(only), main_regional_only_bytes=sum(f['size'] for f in only))
     asm = [f for f in ledger['functions'] if f.get('original_inline_asm')]
     if asm:
         result.update(main_original_inline_asm_functions=len(asm), main_original_inline_asm_bytes=sum(

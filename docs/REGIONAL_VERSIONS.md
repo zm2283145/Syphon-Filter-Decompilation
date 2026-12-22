@@ -1237,7 +1237,8 @@ All 551 US routines (125,732 bytes) link byte-for-byte in every PAL
 release. The PAL link order differs from the US in two places. LIBAPI
 `COUNTER` (five routines, 368 bytes) comes before `VSync`. Italian,
 English and Spanish also link two 32-byte LIBGPU modules that the US
-lacks (`GetClut` and `SetSprt`). These stay uncredited provisional code.
+lacks (`GetClut` and `SetSprt`). Round 83 credits them, and it replaces the
+credit table below: every US library row now counts in every PAL release.
 The earlier `VSyncCallbacks` failure came from the search, not the
 library. That 8-byte routine also fits a window 0x170 bytes away. With
 one placement per module, LIBETC `INTR` links in full.
@@ -1395,8 +1396,8 @@ pc, ra and sp are printed with `EmergencyPrintNum`. Pad button 11 then
 restarts `MainLoop` with a fresh stack and system state 2; button 8
 resumes the thread through `EGSEmergencyBreak`, with the old ra saved in
 `gEmergencyRA`. French and German keep the US routine, which they already
-credit. `SetSprt` and `GetClut` are bound by name only; their SDK rows
-stay on hold.
+credit. `SetSprt` and `GetClut` were bound by name only in this round;
+round 83 credits them.
 The MOVIE dependency increment records the existing published
 `EGSDeviceGraphicsGetColorMode`20 C in round17 for all six releases:
 **120 additional regional verification bytes, zero unique C**. Each original
@@ -2172,6 +2173,71 @@ The overlay percentage in the report covers only transferred code. It reads
 100% because routines without a match are not in its total: 109 US overlay
 routines (44,136 B) do not transfer yet, mostly in MENU and TITLE (22 each),
 INIT (14), BASEEXT and CAVE (10 each). CHOPPER and PARK2 are complete.
+
+## Routines that only a regional release has
+
+A function or library module that a regional release has and the US executable
+does not belongs in that release's report, and in no other.
+
+* It counts in that release's total whether it matches or not. A percentage
+  can therefore go down when such a routine is found.
+* It never enters the US reports, the US manifests or a shared total.
+* A library routine is credited only when the unmodified PsyQ object, relocated
+  to its address, equals the original bytes. It is listed under
+  `regional_only_functions` in `regional/sdk/<VERSION>.json` with its library,
+  module, release and hash. If no library object matches, try C or assembly
+  under that release and keep the routine in the total as unmatched.
+* C or assembly rows carry `"regional_only": true` in the ledger and have no
+  `us_address`.
+
+`build.json` reports these rows as `main_regional_only_functions` and
+`main_regional_only_bytes`. They are part of the C, assembly or SDK counts,
+not an extra category. `tests/test_regional_builds.py` fails if such a row
+appears in the US manifests, inventory or report, or if a regional library row
+reuses a US module or symbol.
+
+| Routine | Releases | Category | Bytes |
+|---|---|---|---|
+| `GetClut` (LIBGPU `P01`, PsyQ 4.3) | Italian, English, Spanish | SDK | 32 |
+| `SetSprt` (LIBGPU `P22`, PsyQ 4.3) | Italian, English, Spanish | SDK | 32 |
+| `SfJpWaitFrame_800D7C48` | all five PAL releases; also in Japan | C | 104 |
+
+Every module of PsyQ 4.3 and 4.4 was searched in each PAL executable. No other
+module that only PAL links was found.
+
+## PAL round 83 (2026-12-22)
+
+`round83-000.json`, each routine built twice without cache: 14 routines / 964
+bytes in Italian, 72 / 30,600 in English, 70 / 28,416 in French, 72 / 30,672 in
+German and 70 / 27,864 in Spanish. Most use branches that Japan already
+selected.
+
+* A tiny body with several copies is placed by its two neighbours: the same
+  named routines must touch it on both sides in both executables. The proof
+  lists every copy.
+* Five inventory starts inside `MovementGobjJumpCAS`, `AUTOPICKUPObjDispatch`
+  and `ParticleInit` were retired. Each came from a word that looks like a
+  `jal`, and all of those words lie in the embedded animation archive.
+* All 551 US library rows now count in every PAL release. Library-internal
+  call targets inside a row moved from the inventory to the row's
+  `local_entries`. Five one-block library routines moved from C to SDK, where
+  the US counts them.
+* Three rows lost forced labels that the shared source no longer needs.
+  `tests/test_regional_forced_labels.py` now checks both directions.
+
+## PAL round 84 and data inside .text (2026-12-22)
+
+* Round 84 credits English `EGSDeviceControllerPoll` (516 bytes). Its source
+  holds one `__asm__ volatile("nop")`, labelled `inline_nop` (owner decision
+  2026-12-22). `tools/audit_forced_matches.py` states the rule.
+* `regional/text_data/<VERSION>.json` lists data and padding inside `.text`.
+  Each slot must be a US `text_data` slot with the same bytes. The slots leave
+  the code total and earn no data credit. All five PAL releases have 132 bytes.
+  This raises the percentage by lowering the total: from 99.98% to 100%, with
+  no new match.
+* `build.json` reports `main_text_data_slots`, `main_text_data_bytes_excluded`,
+  `main_forced_functions`, `main_forced_bytes` and `main_forced_labels`.
+
 ## CI: regional jobs manual-only (2026-12-13)
 
 Regional jobs manual-only since 2026-12-13 by owner decision; re-enable by restoring the push trigger.

@@ -47,7 +47,7 @@ def test_ledger_rows_are_tracked_c_inside_scope_with_exact_spans(version):
     for row in ledger['functions']:
         assert slots[row['name']]['address'] == int(row['address'], 16)
         assert slots[row['name']]['size'] == row['size']
-    assert sum(s['size'] for s in matching.coverage(config)) == config['text_size'] - sum(a['size'] for a in config['embedded_assets'])
+    assert sum(s['size'] for s in matching.coverage(config)) == matching.core_code_size(config)
     assert ledger['verified_functions'] == len(ledger['functions'])
     assert ledger['verified_bytes'] == sum(f['size'] for f in ledger['functions'])
     regional_lib.defines(version)
@@ -83,9 +83,12 @@ def test_regional_sdk_rows_reuse_published_us_library_rows_with_exact_spans(vers
     slots = {s['name']: s for s in matching.function_spans(config)}
     taken = [(int(f['address'], 16), int(f['address'], 16) + f['size']) for f in ledger['functions']]
     for row in sdk:
-        source = us[row['name']]
-        assert (row['library'], row['module'], row['symbol'], row['size'], row['us_address']) == (
-            source['library'], source['module'], source['symbol'], source['size'], source['address'])
+        if row.get('regional_only'):
+            assert row['name'] not in us and 'us_address' not in row and row['release']
+        else:
+            source = us[row['name']]
+            assert (row['library'], row['module'], row['symbol'], row['size'], row['us_address']) == (
+                source['library'], source['module'], source['symbol'], source['size'], source['address'])
         address = int(row['address'], 16)
         assert slots[row['name']]['address'] == address and slots[row['name']]['size'] == row['size']
         assert not any(a < address + row['size'] and address < b for a, b in taken)
@@ -123,6 +126,100 @@ def test_regional_sdk_manifest_rejects_changed_rows(tmp_path, monkeypatch, mutat
     (tmp_path / (version['version'] + '.json')).write_text(json.dumps(manifest))
     with pytest.raises(ValueError):
         regional_lib.sdk_functions(version, ledger)
+
+
+def regional_only_rows():
+    """(version, row) for every routine that a regional build has and the US executable does not."""
+    for version in VERSIONS:
+        ledger = regional_lib.ledger_for(version)
+        for row in ledger['functions'] + regional_lib.sdk_functions(version, ledger):
+            if row.get('regional_only'):
+                yield version, row
+
+
+def test_regional_only_rows_never_enter_the_us_build():
+    rows = list(regional_only_rows())
+    assert rows
+    names = {row['name'] for _, row in rows} | {row['symbol'] for _, row in rows if 'symbol' in row}
+    us = regional_lib.read_json(ROOT / 'config/ps1_matching.json')
+    sdk = regional_lib.read_json(ROOT / 'config/sdk_functions.json')['functions']
+    inventory = regional_lib.read_json(ROOT / us['function_inventory'])['entries']
+    assert not names & {f['name'] for f in us['functions']}
+    assert not names & {n for f in sdk for n in (f['name'], f['symbol'])}
+    assert not names & {e.get('name') for e in inventory}
+    report = regional_lib.read_json(ROOT / 'config/progress/SCUS_942.40_MAIN/report.json')
+    assert not names & {f['name'] for unit in report['units'] for f in unit.get('functions', [])}
+    for version, row in rows:
+        assert not version['version'].startswith('SCUS_') and 'us_address' not in row
+
+
+def test_every_ledger_row_without_a_us_routine_is_marked_regional_only():
+    us = {f['name'] for path in ('config/ps1_matching.json', 'config/sdk_functions.json')
+          for f in regional_lib.read_json(ROOT / path)['functions']}
+    for version in VERSIONS:
+        for row in regional_lib.ledger_for(version)['functions']:
+            assert (row['name'] not in us) == bool(row.get('regional_only')), (version['version'], row['name'])
+
+
+@pytest.mark.parametrize('mutation', ['us_module', 'us_symbol', 'us_address', 'unmarked', 'us_release'])
+def test_regional_only_sdk_rows_reject_us_library_code(tmp_path, monkeypatch, mutation):
+    version = next(v for v in VERSIONS if v['version'] == 'SCES_019.13_MAIN')
+    ledger = regional_lib.ledger_for(version)
+    manifest = regional_lib.read_json(regional_lib.SDK / (version['version'] + '.json'))
+    row, us = manifest['regional_only_functions'][0], manifest['functions'][0]
+    if mutation == 'us_module':
+        row.update(library=us['library'], module=us['module'])
+    elif mutation == 'us_symbol':
+        row['symbol'] = us['symbol']
+    elif mutation == 'us_address':
+        row['us_address'] = us['us_address']
+    elif mutation == 'unmarked':
+        del row['regional_only']
+    else:
+        version = dict(version, preprocessor_define=None)
+    monkeypatch.setattr(regional_lib, 'SDK', tmp_path)
+    (tmp_path / (version['version'] + '.json')).write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match='regional-only'):
+        regional_lib.sdk_functions(version, ledger)
+
+
+def test_text_data_rows_are_us_slots_between_credited_routines():
+    slots = {r['name']: r for r in regional_lib.read_json(ROOT / 'config/ps1_matching.json')['text_data']}
+    for version in VERSIONS:
+        rows = regional_lib.text_data(version)
+        if not rows:
+            continue
+        ledger = regional_lib.ledger_for(version)
+        code = [(int(f['address'], 16), int(f['address'], 16) + f['size'])
+                for f in ledger['functions'] + regional_lib.sdk_functions(version, ledger)]
+        for row in rows:
+            address = int(row['address'], 16)
+            assert row['sha256'] == slots[row['name']]['sha256'] and row['size'] == slots[row['name']]['size']
+            assert not any(a < address + row['size'] and address < b for a, b in code)
+        built = json.loads((regional_lib.PROGRESS / version['version'] / 'build.json').read_text())
+        excluded = sum(r['size'] for r in rows)
+        assert built['main_text_data_bytes_excluded'] == excluded
+        assert built['main_code_bytes'] == version['text_size'] - excluded - sum(
+            a['size'] for a in version['embedded_assets'])
+
+
+@pytest.mark.parametrize('mutation', ['bytes', 'size', 'name', 'executable'])
+def test_text_data_rejects_anything_but_a_us_slot(tmp_path, monkeypatch, mutation):
+    version = next(v for v in VERSIONS if v['version'] == 'SCES_019.13_MAIN')
+    spec = regional_lib.read_json(regional_lib.TEXT_DATA / (version['version'] + '.json'))
+    row = spec['text_data'][0]
+    if mutation == 'bytes':
+        row['sha256'] = '0' * 64
+    elif mutation == 'size':
+        row['size'] += 4
+    elif mutation == 'name':
+        row['name'] = 'EGSDeviceControllerPoll'
+    else:
+        spec['target_executable_sha256'] = '0' * 64
+    monkeypatch.setattr(regional_lib, 'TEXT_DATA', tmp_path)
+    (tmp_path / (version['version'] + '.json')).write_text(json.dumps(spec))
+    with pytest.raises(ValueError):
+        regional_lib.text_data(version)
 
 
 def test_regional_switches_are_named_only():

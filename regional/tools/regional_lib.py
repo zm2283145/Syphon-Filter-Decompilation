@@ -21,6 +21,7 @@ FUNCTIONS = REGIONAL / 'functions'
 INVENTORY = REGIONAL / 'inventory'
 PROGRESS = REGIONAL / 'progress'
 SDK = REGIONAL / 'sdk'
+TEXT_DATA = REGIONAL / 'text_data'
 BUILD = ROOT / 'local/build/regional'
 REGION_DEFINES = {'SF_VERSION_NTSC_J', 'SF_VERSION_PAL_E', 'SF_VERSION_PAL_F',
                   'SF_VERSION_PAL_G', 'SF_VERSION_PAL_I', 'SF_VERSION_PAL_S'}
@@ -120,6 +121,11 @@ def sdk_functions(version, ledger=None):
     manifest and its placement only; report_regional.py --generate links every row from
     the library objects against the regional image. Regional C and assembly keep their
     rows: an SDK row may not overlap one or reuse its name.
+
+    regional_only_functions lists library modules that this release links and the US
+    executable does not. They belong to this release's report alone: the US manifest may
+    not name the same module, routine or symbol. local_entries keeps the starts of the
+    library's own static routines inside a row, which the US row does not split either.
     """
     path = SDK / (version['version'] + '.json')
     if not path.is_file():
@@ -139,11 +145,15 @@ def sdk_functions(version, ledger=None):
         if symbol['name'] in data and int(symbol['address'], 16) != int(data[symbol['name']], 16):
             raise ValueError(version['version'] + ': SDK data binding differs from the regional ledger')
     rows, cursor = [], start
-    for row in manifest['functions']:
-        source = us.get(row['name'])
+    regional_only = regional_only_sdk(version, manifest, us)
+    entries = {int(e['address'], 16) for e in read_json(INVENTORY / (version['version'] + '.json'))['entries']}
+    for row in sorted(manifest['functions'] + regional_only, key=lambda r: int(r['address'], 16)):
+        source = row if row.get('regional_only') else us.get(row['name'])
         address, size = int(row['address'], 16), row['size']
         keys = ('library', 'module', 'symbol', 'size', 'section_offset')
-        if (source is None or row['us_address'] != source['address']
+        if (source is None or (source is not row and row['us_address'] != source['address'])
+                or any(not address < int(a, 16) < address + size or int(a, 16) in entries
+                       for a in row.get('local_entries', []))
                 or any(row.get(k) != source.get(k) for k in keys) or row['name'] in names
                 or address < cursor or address + size > end or address % 4
                 or any(a < address + size and address < b for a, b in taken)
@@ -161,14 +171,50 @@ def sdk_functions(version, ledger=None):
     from sdk_functions import section_groups, validate_sections
     validate_sections(rows)
     for key, group in section_groups(rows).items():
-        if len(group) != sum((r['library'], r['module']) == key for r in us.values()):
+        if len(group) != sum((r['library'], r['module']) == key for r in [*us.values(), *regional_only]):
             raise ValueError(version['version'] + ': partitioned SDK section is incomplete')
+    return rows
+
+
+def regional_only_sdk(version, manifest, us):
+    """Library rows of modules that only this release links. None may appear in the US build."""
+    rows = manifest.get('regional_only_functions', [])
+    if rows and version.get('preprocessor_define') not in REGION_DEFINES:
+        raise ValueError(version['version'] + ': regional-only rows need a named regional release')
+    modules = {(r['library'], r['module']) for r in us.values()}
+    names = {n for r in us.values() for n in (r['name'], r['symbol'])}
+    names |= {f['name'] for f in read_json(ROOT / 'config/ps1_matching.json')['functions']}
+    for row in rows:
+        if (row.get('regional_only') is not True or 'us_address' in row or not row.get('release')
+                or (row['library'], row['module']) in modules or {row['name'], row['symbol']} & names):
+            raise ValueError(f"{version['version']}: invalid regional-only SDK row {row['name']}")
     return rows
 
 
 def sdk_data_symbols():
     from sdk_functions import DATA_BINDINGS
     return DATA_BINDINGS
+
+
+def text_data(version):
+    """Data and padding inside .text (regional/text_data/<VERSION>.json, written by prove_text_data.py).
+
+    Each row is a US text_data slot with the same content at its regional address. The slots leave
+    the code total, as in the US build; they earn no data credit."""
+    path = TEXT_DATA / (version['version'] + '.json')
+    if not path.is_file():
+        return []
+    spec = read_json(path)
+    if (spec.get('schema_version') != 1 or spec.get('version') != version['version']
+            or spec.get('target_executable_sha256') != version['executable_sha256']):
+        raise ValueError(version['version'] + ': text data belongs to a different executable')
+    us = {r['name']: r for r in read_json(ROOT / 'config/ps1_matching.json')['text_data']}
+    for row in spec['text_data']:
+        slot = us.get(row['name'])
+        if (slot is None or (row['us_address'], row['size'], row['sha256']) != (slot['address'], slot['size'], slot['sha256'])
+                or ('presumed_padding' in row) != ('presumed_padding' in slot)):
+            raise ValueError(f"{version['version']}: {row['name']} is not a US data slot inside .text")
+    return spec['text_data']
 
 
 def matching_config(version, ledger, sdk=None):
@@ -190,7 +236,8 @@ def matching_config(version, ledger, sdk=None):
                              for r in (sdk_functions(version, ledger) if sdk is None else sdk)],
                 external_functions=ledger.get('external_functions', []),
                 global_symbols=ledger.get('global_symbols', []),
-                embedded_assets=version.get('embedded_assets', []))
+                # Both kinds are non-code ranges that leave the code total.
+                embedded_assets=version.get('embedded_assets', []) + text_data(version))
     for key in ('overlay_matching_inventory', 'overlay_scope_inventory'):
         if key in version:
             config[key] = version[key]
@@ -201,6 +248,8 @@ def digest_inputs(version_id):
     paths = [VERSIONS, FUNCTIONS / (version_id + '.json'), INVENTORY / (version_id + '.json')]
     if (SDK / (version_id + '.json')).is_file():
         paths.append(SDK / (version_id + '.json'))
+    if (TEXT_DATA / (version_id + '.json')).is_file():
+        paths.append(TEXT_DATA / (version_id + '.json'))
     version = load_versions([version_id])[0]
     paths += proof_manifests(version, read_json(FUNCTIONS / (version_id + '.json')))
     for key in ('overlay_matching_inventory', 'overlay_scope_inventory'):
@@ -216,6 +265,7 @@ def digest_inputs(version_id):
         if any(not p.resolve().is_relative_to(REGIONAL.resolve()) for p in paths):
             raise ValueError('Regional overlay registry must stay inside regional/')
     paths += sorted((REGIONAL / 'overlays/banks' / version_id).glob('*.json'))  # transferred overlay C
+    paths += sorted((REGIONAL / 'overlays/inventory').glob(version_id + '.json'))  # every overlay routine
     return paths + sorted((REGIONAL / 'tools').glob('*.py')) + sorted(
         p for p in (REGIONAL / 'overlays').iterdir() if p.suffix in {'.py', '.json'} and p.is_file())
 

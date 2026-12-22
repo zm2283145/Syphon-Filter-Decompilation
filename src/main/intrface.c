@@ -4321,8 +4321,10 @@ void InterfaceSetSniperDoodads(int32_t angle, int32_t pitch, int32_t zoom)
     if (SF_ISD_GOBJ >= 0 && SF_ISD_INFO[SF_ISD_GOBJ].runtime[34] == 2) {
         if (SfSniperLockTick == -1) {
             SfSniperLockTick = SF_ISD_TICK + 10;
+#if !defined(SF_VERSION_PAL_G) /* German has no target-lock message */
         } else if ((uint32_t)SfSniperLockTick == SF_ISD_TICK) {
             TextAddString(gSpareTextWindow, SF_ISD_LOCK_MSG, 60, 0);
+#endif
         } else if (SF_ISD_TICK >= (uint32_t)(SfSniperLockTick + 10)) {
             msg = 0;
             if (SF_ISD_BONES & 1) {

@@ -119,6 +119,17 @@ def main_value(version, ledger, routine, symbol, scratch):
     return value, dict(symbol=symbol, value='0x%08x' % value, routine=routine, address=row['address'],
                        size=row['size'], target_sha256=row['target_sha256'])
 
+def load_addresses(version, banks, scratch=ROOT / 'local/build/regional-overlay-banks'):
+    """Regional load address of each bank, from the credited MAIN loader routine."""
+    ledger, values = rl.ledger_for(version), {}
+    for bank in banks:
+        key = LOADERS[H(rl.read_json(ROOT / f'config/overlay_matching/SCUS_942.40_MAIN/{bank}.json')['load_address'])]
+        if key not in values:
+            values[key] = main_value(version, ledger, key[1], key[0], scratch)[0]
+    return {bank: values[LOADERS[H(rl.read_json(ROOT / f'config/overlay_matching/SCUS_942.40_MAIN/{bank}.json')['load_address'])]]
+            for bank in banks}
+
+
 def prove(keys, banks, scratch, log):
     us = rl.read_json(ROOT / 'config/ps1_matching.json')
     uconf = dict(version='SCUS_942.40_MAIN', global_pointer=us['global_pointer'], compiler=us['compiler'],

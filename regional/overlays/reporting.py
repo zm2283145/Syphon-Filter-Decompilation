@@ -20,6 +20,32 @@ def bank_files(version_id=None):
     return sorted((folder / version_id).glob('*.json')) if version_id else sorted(folder.glob('*/*.json'))
 
 
+def inventory(version):
+    """Every routine of the release's overlay banks (inventory.py), or None when it has no list yet."""
+    path = ROOT / 'regional/overlays/inventory' / (version['version'] + '.json')
+    if not path.is_file():
+        return None
+    doc = read_json(path)
+    if doc['version'] != version['version']:
+        raise ValueError('Regional overlay inventory belongs to another release')
+    return [dict(f, bank=b['bank'], file_sha256=b['file_sha256']) for b in doc['banks'] for f in b['functions']]
+
+
+def uncredited(version, entries):
+    """Inventory routines without a verified match. They count in the total with no credit."""
+    listed = inventory(version)
+    if listed is None:
+        return []
+    places = {(f['bank'], f['address'].lower()): f for f in listed}
+    for entry in entries:
+        row = entry['row']
+        place = places.pop((entry['bank'], row['address'].lower()), None)
+        if (place is None or (place['name'], place['size'], place['target_sha256'])
+                != (row['name'], row['size'], row['target_sha256'])):
+            raise ValueError('Credited overlay routine is not in the release inventory: ' + row['name'])
+    return list(places.values())
+
+
 def scope(version, banks=True):
     tracked = tracking()
     region = next((r for r in tracked['regions'] if r['version'] == version['version']), None)
@@ -98,16 +124,30 @@ def scope(version, banks=True):
             if any(a[1] > b[0] for a, b in zip(ranges, ranges[1:])):
                 raise ValueError('Regional overlay credit overlaps in ' + bank)
         entries += transferred
-    return dict(region=region, row=row, baseline=evidence['baseline'], entries=entries)
+    spec = dict(region=region, row=row, baseline=evidence['baseline'], entries=entries)
+    listed = inventory(version) if banks else None
+    if listed is not None:
+        spec['uncredited'] = uncredited(version, entries)
+        spec['total'] = {}
+        for f in listed:
+            spec['total'][f['bank']] = spec['total'].get(f['bank'], 0) + f['size']
+        if set(spec['total']) != {e['bank'] for e in entries}:
+            raise ValueError('A regional overlay bank has no verified routine')
+    return spec
 
 
 def categories(spec):
     if spec is None:
         return []
-    result = [dict(id='overlays', name='Overlays: known code only; other bytes unmapped')]
+    result = [dict(id='overlays', name='Overlays: every listed routine; data not mapped' if 'total' in spec
+                   else 'Overlays: known code only; other bytes unmapped')]
     for bank in dict.fromkeys(e['bank'] for e in spec['entries']):
         size = sum(e['row']['size'] for e in spec['entries'] if e['bank'] == bank)
-        result.append(dict(id='overlay_' + bank.lower(), name=f'{bank}: {size}-byte native subset; rest unmapped'))
+        if 'total' in spec:
+            label = f"{bank}: {size} of {spec['total'][bank]} code bytes; data not mapped"
+        else:
+            label = f'{bank}: {size}-byte native subset; rest unmapped'
+        result.append(dict(id='overlay_' + bank.lower(), name=label))
     return result
 
 
@@ -200,6 +240,17 @@ def units(version, build):
                            base_path=str((ROOT / function['variants']['native']['base_artifact']).resolve()),
                            metadata=dict(source_path=entry['function']['native_source'], complete=False,
                                          progress_categories=['overlays', 'overlay_' + bank.lower()])))
+    for f in spec.get('uncredited', []):
+        raw = originals[f['bank']]
+        code = raw[f['file_offset']:f['file_offset'] + f['size']]
+        if sha(raw) != f['file_sha256'] or sha(code) != f['target_sha256']:
+            raise ValueError('Regional original overlay routine changed: ' + f['name'])
+        target = build / 'overlays' / f['bank'] / f['name'] / 'target.elf'
+        target.parent.mkdir(parents=True, exist_ok=True)
+        write_text_elf(target, code, int(f['address'], 16), f['name'])
+        result.append(dict(name='overlays/' + f['bank'] + '/' + f['name'], target_path=str(target.resolve()),
+                           metadata=dict(source_path='src/xport', complete=False,
+                                         progress_categories=['overlays', 'overlay_' + f['bank'].lower()])))
     return result
 
 
@@ -211,12 +262,20 @@ def check(version, report):
         if overlay_units or overlay_categories:
             raise ValueError('Unqualified regional overlay cannot acquire report credit')
         return None
-    entries = spec['entries']
-    if [u['name'] for u in overlay_units] != ['overlays/' + e['bank'] + '/' + e['row']['name'] for e in entries]:
+    entries, open_rows = spec['entries'], spec.get('uncredited', [])
+    if [u['name'] for u in overlay_units] != ['overlays/' + e['bank'] + '/' + e['row']['name'] for e in entries] + [
+            'overlays/' + f['bank'] + '/' + f['name'] for f in open_rows]:
         raise ValueError('Regional overlay report scope differs from independent native evidence')
     if [{k: c[k] for k in ('id', 'name')} for c in overlay_categories] != categories(spec):
         raise ValueError('Regional overlay categories must label their partial known-code scope')
-    for entry, unit in zip(entries, overlay_units, strict=True):
+    for f, unit in zip(open_rows, overlay_units[len(entries):], strict=True):
+        measures = unit['measures']
+        if (unit['metadata']['progress_categories'] != ['overlays', 'overlay_' + f['bank'].lower()]
+                or [(g['name'], int(g['size'])) for g in unit.get('functions', [])] != [(f['name'], f['size'])]
+                or int(measures['total_code']) != f['size'] or int(measures.get('matched_code', 0))
+                or int(measures.get('matched_functions', 0)) or int(measures.get('total_data', 0))):
+            raise ValueError('An unmatched overlay routine carries credit: ' + f['name'])
+    for entry, unit in zip(entries, overlay_units[:len(entries)], strict=True):
         row = entry['row']
         if (unit['metadata']['progress_categories'] != ['overlays', 'overlay_' + entry['bank'].lower()]
             or unit['metadata']['source_path'] != entry['function']['native_source']
@@ -236,14 +295,26 @@ def check(version, report):
         measures = category['measures']
         included = entries if category['id'] == 'overlays' else [
             e for e in entries if category['id'] == 'overlay_' + e['bank'].lower()]
+        waiting = [f for f in open_rows if category['id'] in ('overlays', 'overlay_' + f['bank'].lower())]
         expected_size = sum(e['row']['size'] for e in included)
-        if (int(measures['total_code']) != expected_size or int(measures['matched_code']) != expected_size
-                or int(measures['total_functions']) != len(included) or int(measures['matched_functions']) != len(included)
+        if (int(measures['total_code']) != expected_size + sum(f['size'] for f in waiting)
+                or int(measures['matched_code']) != expected_size
+                or int(measures['total_functions']) != len(included) + len(waiting)
+                or int(measures['matched_functions']) != len(included)
                 or int(measures.get('total_data', 0)) or int(measures.get('matched_data', 0))):
             raise ValueError('Regional overlay report denominator/credit differs from its bounded proof')
     description = '; '.join(c['name'] for c in categories(spec)[1:])
-    return dict(overlay_code_bytes=size, overlay_matched_bytes=size, overlay_matched_functions=len(entries),
-                overlay_scope=description + '; all other file bytes unmapped',
-                overlay_unmapped_file_bytes=sum(f['unmapped_file_bytes'] for f in spec['region']['files']),
+    totals = {}
+    if 'total' in spec:
+        only = [e['row'] for e in entries if e['row'].get('regional_only')]
+        totals = dict(overlay_functions=len(entries) + len(open_rows))
+        if only:
+            totals.update(overlay_regional_only_functions=len(only), overlay_regional_only_bytes=sum(r['size'] for r in only))
+    return dict(overlay_code_bytes=size + sum(f['size'] for f in open_rows), overlay_matched_bytes=size,
+                overlay_matched_functions=len(entries), **totals,
+                overlay_scope=description + ('' if 'total' in spec else '; all other file bytes unmapped'),
+                # File bytes outside the listed code: data, padding and any library code not listed yet.
+                overlay_unmapped_file_bytes=spec['region']['total_file_bytes'] - (
+                    sum(spec['total'].values()) if 'total' in spec else size),
                 overlay_inventory_files=spec['region']['overlay_count'],
                 overlay_unknown_data_and_padding=True)

@@ -1,4 +1,5 @@
 import json
+import json
 import sys
 from pathlib import Path
 
@@ -31,6 +32,38 @@ def test_grandfathered_rows_are_credited_rows():
     for units in load_inventory('config/overlay_matching.json', ROOT)['versions'].values():
         names |= {row['name'] for unit in units for row in unit['functions']}
     assert rows == sorted(rows) and set(rows) <= names
+
+NOP_BODY = '\n'.join(['int f(void)', '{', '#if defined(SF_VERSION_PAL_E)', '    if (g()) {', '        %s', '    }', '#endif',
+                      '    return 0;', '}', ''])
+
+
+def test_regional_nops_recognise_only_a_guarded_bare_nop():
+    body = NOP_BODY % '__asm__ volatile("nop"); /* FORCED: */'
+    stripped, found = audit.regional_nops(body)
+    assert found == {'SF_VERSION_PAL_E': 1} and audit.inline_asm_uses(stripped) == []
+    for other in ('__asm__ volatile("nop; nop");', '__asm__ volatile("break");', '__asm__ volatile("nop" : : "r"(1));',
+                  '__asm__("nop");'):
+        text = NOP_BODY % other
+        assert audit.regional_nops(text) == (text, {}) and audit.inline_asm_uses(text)
+    unguarded = 'int f(void) { __asm__ volatile("nop"); return 0; }'
+    assert audit.regional_nops(unguarded) == (unguarded, {})
+
+
+def test_regional_nops_and_labels_must_agree(tmp_path):
+    def check(row, body):
+        (tmp_path / 'regional/functions').mkdir(parents=True, exist_ok=True)
+        (tmp_path / 'regional/versions.json').write_text(json.dumps(dict(versions=[
+            dict(version='E', preprocessor_define='SF_VERSION_PAL_E')])))
+        (tmp_path / 'regional/functions/E.json').write_text(json.dumps(dict(functions=[row])))
+        return audit.check_regional_nops(tmp_path, {'f': [(body, '')]})
+    body = NOP_BODY % '__asm__ volatile("nop"); /* FORCED: */'
+    good = dict(name='f', size=64, forced_match=['inline_nop'], inline_nop_sites=['0x80010000'])
+    assert check(good, body) == ([], [('SF_VERSION_PAL_E', 'f', 64)])
+    assert check(dict(name='f', size=64), body)[0]
+    assert check(dict(good, inline_nop_sites=[]), body)[0]
+    assert check(good, 'int f(void) { return 0; }')[0]
+    assert check(good, body.replace('FORCED:', ''))[0]
+
 
 def test_original_inline_asm_rows_allow_only_the_scratchpad_stack_switch():
     body = 'void f(void) { SF_SPAD_STACK_ENTER(); g(); SF_SPAD_STACK_LEAVE(); }'

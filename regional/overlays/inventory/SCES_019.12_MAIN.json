@@ -1,0 +1,4900 @@
+{
+ "schema_version": 1,
+ "version": "SCES_019.12_MAIN",
+ "tool": "regional/overlays/inventory.py",
+ "banks": [
+  {
+   "bank": "BASEEXT",
+   "load_address": "0x80146df8",
+   "file_sha256": "4b2d4ed423e500f8119204feab0ee3fc9470a7cb207cc67f56a79dbccc58affc",
+   "file_bytes": 22248,
+   "code_start": 3072,
+   "code_end": 18860,
+   "functions": [
+    {
+     "address": "0x801479f8",
+     "file_offset": 3072,
+     "size": 84,
+     "target_sha256": "943ee9be722d9b151259b04edcb4b88ba763ebfd881efbcb39cdc39917b89bb4",
+     "name": "BaseextObjectivesRemainingA",
+     "us_size": 84,
+     "similarity": 0.857
+    },
+    {
+     "address": "0x80147a4c",
+     "file_offset": 3156,
+     "size": 192,
+     "target_sha256": "92c7a3f68ba6c5823e7bf1d468061a45960ad37fde2baa0275fd25294073883e",
+     "name": "BaseextFuelTankHitXA",
+     "us_size": 192,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147b0c",
+     "file_offset": 3348,
+     "size": 92,
+     "target_sha256": "1e95cf500b21ea51a7fde09c6901c484976956b3b71e1bf9d6a7bfc6aad34c08",
+     "name": "iBaseextDetonateExplosives",
+     "us_size": 92,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147b68",
+     "file_offset": 3440,
+     "size": 144,
+     "target_sha256": "9dd957d493d1de904626abc9ff07caf90647b051af35e9493896a71e5aabf1cb",
+     "name": "iBaseextExplosivesDeath",
+     "us_size": 144,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147bf8",
+     "file_offset": 3584,
+     "size": 124,
+     "target_sha256": "1660dd0aaea20f381061e91941816de97f013d4ee426b97676250d96e5c3cfb4",
+     "name": "BaseextDetonateLinked",
+     "us_size": 124,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147c74",
+     "file_offset": 3708,
+     "size": 520,
+     "target_sha256": "75f08804ef8f32599465ac7dc8858e32e66412cc318d6bb0c349d12a4ac238ae",
+     "name": "BaseextObjectAction",
+     "us_size": 520,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147e7c",
+     "file_offset": 4228,
+     "size": 424,
+     "target_sha256": "c25e3c47d755deb9e79a624234ba88b43bd0d663f1bab54e0867f90492c3f9d5",
+     "name": "BaseextObjectHit",
+     "us_size": 424,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148024",
+     "file_offset": 4652,
+     "size": 236,
+     "target_sha256": "a793ff760ac945f4e4f61686d4d18d0635345faa5ef70cffb28510c37f89edfb",
+     "name": "BaseextLightCheck",
+     "us_size": 236,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148110",
+     "file_offset": 4888,
+     "size": 44,
+     "target_sha256": "3553ebdeac51db3140c67749e0024316cc0cb3e99669e8c5ad1d53bd08ea6c49",
+     "name": "BaseextPlaySong15",
+     "us_size": 44,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014813c",
+     "file_offset": 4932,
+     "size": 556,
+     "target_sha256": "b7a609d8bf22209627d504bc0dc61cf08a433420406a098504e4b1f433968fe4",
+     "name": "BaseextProcessObjects",
+     "us_size": 556,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148368",
+     "file_offset": 5488,
+     "size": 68,
+     "target_sha256": "52207d9fa49c073e830d7ab4567d8a2744be364e4be5395f49ea319b15ded1a6",
+     "name": "BaseextAlert",
+     "us_size": 68,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801483ac",
+     "file_offset": 5556,
+     "size": 156,
+     "target_sha256": "73cf7a272529a5a2fe1ef2f8b6d3577d3d69a712f48efe724700dc51da345b07",
+     "name": "BaseextShotFired",
+     "us_size": 156,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148448",
+     "file_offset": 5712,
+     "size": 104,
+     "target_sha256": "5f6493370dd8c1dab30ef4a3efa79870cf553c423dafc0f667df479cd9b4dd6a",
+     "name": "BaseextExitCheck",
+     "us_size": 104,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801484b0",
+     "file_offset": 5816,
+     "size": 36,
+     "target_sha256": "2c4e08942ab791c41f2e40d9584620af1c5f79ddfbc748abf630b49ac6e475d4",
+     "name": "BaseextStopSong15",
+     "us_size": 36,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801484d4",
+     "file_offset": 5852,
+     "size": 484,
+     "target_sha256": "805e2d465203281ff4ac8ca6c93b13de25e6b98a908b321ced6d4477082f9113",
+     "name": "BaseextUseLevSpecObj",
+     "us_size": 468,
+     "similarity": 0.95
+    },
+    {
+     "address": "0x801486b8",
+     "file_offset": 6336,
+     "size": 108,
+     "target_sha256": "a0e9fa45f5ad855e13393f3fea9ba58e12de2ea62afa88e0037316cebb71b43f",
+     "name": "BaseextLightTrigger",
+     "us_size": 108,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148724",
+     "file_offset": 6444,
+     "size": 364,
+     "target_sha256": "ca46224fb51542eec486d6106a9827012e88359956d908a5bbcfd2dc358e846e",
+     "name": "BaseextUseLight",
+     "us_size": 364,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148890",
+     "file_offset": 6808,
+     "size": 112,
+     "target_sha256": "72ddf301b4c8b98383871d6adf69370a64af59ddc92e33f856125e96e631118b",
+     "name": "BaseextLinkedObjectFlag5",
+     "us_size": 112,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148900",
+     "file_offset": 6920,
+     "size": 304,
+     "target_sha256": "6ba760856d67df61c5a5724789e059ac4d93a8e0163adaf4827b39b9dcd848ce",
+     "name": "BaseextSpecialObject",
+     "us_size": 304,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148a30",
+     "file_offset": 7224,
+     "size": 8,
+     "target_sha256": "f841656ad032ecdf16d8891d330545de2155f73fde75f712b5b56417288e9c4f",
+     "name": "BaseextGetValue28",
+     "us_size": 8,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148a38",
+     "file_offset": 7232,
+     "size": 32,
+     "target_sha256": "b476678d6b60edebdbd760abb23d6f617f355566b16e0aecdc3b6c8cc19fadd7",
+     "name": "BaseextForwardByteArg",
+     "us_size": 32,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148a58",
+     "file_offset": 7264,
+     "size": 48,
+     "target_sha256": "82b2ece3e3a6b764ed63838c0f3fd4d662be84d536a793977f0d676b21e93474",
+     "name": "BaseextObjectivesIncomplete",
+     "us_size": 48,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148a88",
+     "file_offset": 7312,
+     "size": 156,
+     "target_sha256": "2134962dc9b0d57fe06b31a7a6c3bd060944016766868a634a6f75a79019bafd",
+     "name": "BaseextGetObjectText",
+     "us_size": 156,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148b24",
+     "file_offset": 7468,
+     "size": 60,
+     "target_sha256": "6ed6c4ceeb1ea86a124d46fc04981433417a9f7853d7d5c8fa219043ea90d676",
+     "name": "BaseextCompleteObjective1",
+     "us_size": 60,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148b60",
+     "file_offset": 7528,
+     "size": 1580,
+     "target_sha256": "aae38bef1d64164e67ca4b19e756e3ae3e60b43cd255f64b7a64897a53250fcd",
+     "name": "iBaseextInit",
+     "us_size": 1580,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014918c",
+     "file_offset": 9108,
+     "size": 260,
+     "target_sha256": "c22ca9b0a351dc6aa991d4447729507e3e08da8428a219611aabf25876e7922a",
+     "name": "BaseextDetonateAll",
+     "us_size": 260,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80149290",
+     "file_offset": 9368,
+     "size": 48,
+     "target_sha256": "515d1c0c27604127d29903b230eca75e9dc3ce8de49f18f7964daf3613bac95b",
+     "name": "BaseextForwardObjectAction",
+     "us_size": 48,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801492c0",
+     "file_offset": 9416,
+     "size": 512,
+     "target_sha256": "93af2ffe7dadaf5d5bace58e7d622b9f49cba4564eedef19c379d84200984bd5",
+     "name": "iBaseext2Init",
+     "us_size": 512,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801494c0",
+     "file_offset": 9928,
+     "size": 124,
+     "target_sha256": "330a639828aad03ee7e4ad804bc26fedf72d98431d1941604b1b8cdc8fa2de7e",
+     "name": "BaseextAlarmStart",
+     "us_size": 124,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014953c",
+     "file_offset": 10052,
+     "size": 328,
+     "target_sha256": "fae98f74a40550dad8745a18e9a44db69c79f8e9d9814d918ebb32228e269ce3",
+     "name": "BaseextAlarmSwitch",
+     "us_size": 328,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80149684",
+     "file_offset": 10380,
+     "size": 84,
+     "target_sha256": "f6ed9f4717a6377bf67c01bdbc788197a1fe610f08b7578a287dd51ddcdd3bbb",
+     "name": "BaseextObjectivesRemainingB",
+     "us_size": 84,
+     "similarity": 0.857
+    },
+    {
+     "address": "0x801496d8",
+     "file_offset": 10464,
+     "size": 236,
+     "target_sha256": "a5ad1ad1c4e61cc3bab4ae249189bd953c620fa5c1bd76bf8d8f28bb9107c7db",
+     "name": "BaseextCompleteObjectiveBit",
+     "us_size": 236,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801497c4",
+     "file_offset": 10700,
+     "size": 180,
+     "target_sha256": "dcaf54538740975c50020fc46379dc3e2299a6285df3d9a49cf18e8a6aa784e4",
+     "name": "BaseextMissileHitXA",
+     "us_size": 180,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80149878",
+     "file_offset": 10880,
+     "size": 236,
+     "target_sha256": "ad11b5e192625c0eaa6737a0ad9649aab74d9826452a035530c95ca5b0859ebb",
+     "name": "BaseextMissileDetonated",
+     "us_size": 236,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80149964",
+     "file_offset": 11116,
+     "size": 276,
+     "target_sha256": "7ea9a03cfadd258d44530a5421f5aa16ed49c549d411f328322920dd4b7414bb",
+     "name": "BaseextMissileArmed",
+     "us_size": 260,
+     "similarity": 0.91
+    },
+    {
+     "address": "0x80149a78",
+     "file_offset": 11392,
+     "size": 308,
+     "target_sha256": "d27d416763ff1db713ddfa1f9a5bf08a93298dfe74077146e786c6a0125c1e1a",
+     "name": "BaseextUseSwitch",
+     "us_size": 308,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80149bac",
+     "file_offset": 11700,
+     "size": 72,
+     "target_sha256": "3570a66190e60aad0e690d5a022f51dd38120b8f0070a72d894ae11e4135f5f9",
+     "name": "BaseextLockedMessage",
+     "us_size": 72,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80149bf4",
+     "file_offset": 11772,
+     "size": 336,
+     "target_sha256": "68d5144f57505654babbe0b3d08e0c78b943d627bb824a15d963e17026216d4c",
+     "name": "BaseextUseText",
+     "us_size": 336,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80149d44",
+     "file_offset": 12108,
+     "size": 652,
+     "target_sha256": "4467fbcb42fbb52747655475546437ced3536093f7cc1614b5cddcd069e21d5a",
+     "name": "BaseextBunkerInit",
+     "us_size": 652,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80149fd0",
+     "file_offset": 12760,
+     "size": 72,
+     "target_sha256": "2b9e6b299c9345aad1786fc216b0d3d4aedb1c400197c5eaa43446e159d2247a",
+     "name": "BaseextConfigureFlashlight",
+     "us_size": 72,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014a018",
+     "file_offset": 12832,
+     "size": 148,
+     "target_sha256": "bd17359956ff71b5f780c9b570073b0c7076f7ced2387acd0157bc19cbed5dfe",
+     "name": "BaseextSpinLightInit",
+     "us_size": 148,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014a0ac",
+     "file_offset": 12980,
+     "size": 92,
+     "target_sha256": "067dc124a6227ea4950c73eefe593b647ba16999ea193cc2bcb5f8311338f0d9",
+     "name": "BaseextRemoveFlashlightObject",
+     "us_size": 92,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014a108",
+     "file_offset": 13072,
+     "size": 724,
+     "target_sha256": "8db367298a30f4798bff7b138b1ce6df37d199f134754c4d963d5ad485dbac0a",
+     "name": "ALERTLIGHTObjDispatch",
+     "us_size": 724,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014a3dc",
+     "file_offset": 13796,
+     "size": 1588,
+     "target_sha256": "d0089a34f4fcbacf3be7d149b93d34fbb05bf33a1717444234872dbc0824fc79",
+     "name": "SPOTLIGHTObjDispatch",
+     "us_size": 1588,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014aa10",
+     "file_offset": 15384,
+     "size": 556,
+     "target_sha256": "ad80ec65d1a5a7f93ac6dc9277fa3ce6f0af93ff07fd37a2802610c065aa4bf2",
+     "name": "BaseextAlarmBoxObjDispatch",
+     "us_size": 556,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014ac3c",
+     "file_offset": 15940,
+     "size": 208,
+     "target_sha256": "a6185dec2cf302bdd2b8936044c36b1de90549cabcbaaca9ccfe7d5025186234",
+     "name": "BaseExtUpdatePhaseVector",
+     "us_size": 208,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014ad0c",
+     "file_offset": 16148,
+     "size": 144,
+     "target_sha256": "5987b3d6b2eaa87e649619d097a3ff0b93b0a1c7cf1231cda1eb01d968026cba",
+     "name": "BaseExtUpdateSineOffset",
+     "us_size": 144,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014ad9c",
+     "file_offset": 16292,
+     "size": 376,
+     "target_sha256": "b272a7b3ffdac54ea122a0ebf1b56f5f36a8d14253894f19776358c08e2c3e47",
+     "name": "BaseExtInitializeSmoke",
+     "us_size": 376,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014af14",
+     "file_offset": 16668,
+     "size": 52,
+     "target_sha256": "ff4d8052c21cfe5cd4e17ead0084b1325c6a86ee6cdd837ba13d3044f7daf65a",
+     "name": "BaseExtReleaseParticleGroup",
+     "us_size": 52,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014af48",
+     "file_offset": 16720,
+     "size": 1428,
+     "target_sha256": "41243b5ee858228c49378cd123401283b3d81ee692c557fae332c12a3bacbb21",
+     "name": "BaseextParticleUpdateSnow",
+     "us_size": 1428,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014b4dc",
+     "file_offset": 18148,
+     "size": 712,
+     "target_sha256": "930a368a417c01f2774769facfb70c63592589cfd7770818ac00114ec5a4136f",
+     "name": "BaseextParticleBreath",
+     "us_size": 712,
+     "similarity": 1.0
+    }
+   ],
+   "us_routines_absent": []
+  },
+  {
+   "bank": "CATACOMB",
+   "load_address": "0x80146df8",
+   "file_sha256": "48dfe984888a80abaa4f768d42238c46f31834f21e03f00593719df54c0ba1a8",
+   "file_bytes": 5816,
+   "code_start": 860,
+   "code_end": 5316,
+   "functions": [
+    {
+     "address": "0x80147154",
+     "file_offset": 860,
+     "size": 340,
+     "target_sha256": "d6a73eaac61a641083ca83be032fd9f4e9fa9680b3b8a9d0be5208620c6d945e",
+     "name": "CatacombPostDoorMessages",
+     "us_size": 340,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801472a8",
+     "file_offset": 1200,
+     "size": 104,
+     "target_sha256": "5187aa645279779eba4f9d1a237acf9ce47d8d4fc1e66522d4c4103cd50767f3",
+     "name": "CatacombShowStatus",
+     "us_size": 104,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147310",
+     "file_offset": 1304,
+     "size": 252,
+     "target_sha256": "115017dc95eb86d5cec7d200273c4d5edf76d06e3119639b36e275d8d1751331",
+     "name": "CatacombGuardHit",
+     "us_size": 252,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014740c",
+     "file_offset": 1556,
+     "size": 116,
+     "target_sha256": "4a4fb286631348dcdfe4b3fe61bca511ea8c97ed8960185023add7a7a0e2132b",
+     "name": "CatacombMarkObjective",
+     "us_size": 116,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147480",
+     "file_offset": 1672,
+     "size": 216,
+     "target_sha256": "a7c80351c39cbd4819ceca87f34edb59599a2a0e5553ad757217a38af7008075",
+     "name": "CatacombObjectEvent",
+     "us_size": 216,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147558",
+     "file_offset": 1888,
+     "size": 244,
+     "target_sha256": "9d8387d84d03e3af5e6612763e170bf471fdb706c5b4bba1de766eb5b11ed452",
+     "name": "CatacombDistanceCheck",
+     "us_size": 244,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014764c",
+     "file_offset": 2132,
+     "size": 52,
+     "target_sha256": "3f6d2dbc0302b6d4a75d020c121e016a2756204852dcf34ebe54cb357f56d0d1",
+     "name": "CatacombDestroyOnId",
+     "us_size": 52,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147680",
+     "file_offset": 2184,
+     "size": 52,
+     "target_sha256": "ab453d4a006cde037b01336bd552d0e3a734acc78ebc46962db30f2adaf337ab",
+     "name": "CatacombDestroyOnId2",
+     "us_size": 52,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801476b4",
+     "file_offset": 2236,
+     "size": 244,
+     "target_sha256": "6fb0cfcd7a8bd14233ac29bb7d12aeb8e87e2fdfac7d5a231e4f77d516883059",
+     "name": "CatacombGuardActivate",
+     "us_size": 244,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801477a8",
+     "file_offset": 2480,
+     "size": 44,
+     "target_sha256": "e465d9158a137050b89a5638ef8b897d431b39af4e37de7118beeb577732f59c",
+     "name": "CatacombStartGenerator",
+     "us_size": 44,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801477d4",
+     "file_offset": 2524,
+     "size": 36,
+     "target_sha256": "180027c846f4308c3e912eabbd72c2370b4df1649aca1051e4f2e31248efe5fb",
+     "name": "CatacombStopChannel",
+     "us_size": 36,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801477f8",
+     "file_offset": 2560,
+     "size": 160,
+     "target_sha256": "e8a0f0f438e44875f2d4324d9427d6132507af7f15f8981c99a5d74ca9f09c27",
+     "name": "CatacombObjectivesDone",
+     "us_size": 160,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147898",
+     "file_offset": 2720,
+     "size": 68,
+     "target_sha256": "e46b6a051e73248d5977c81f5143fd8a28b508089d6d5f9e7b8360134d331df9",
+     "name": "CatacombTriggerOnId",
+     "us_size": 68,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801478dc",
+     "file_offset": 2788,
+     "size": 48,
+     "target_sha256": "de388550a3986c9b6d78570f12fc66d515e3f161129ac8f9d0436893b108ffe1",
+     "name": "CatacombPlayMovie",
+     "us_size": 48,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014790c",
+     "file_offset": 2836,
+     "size": 124,
+     "target_sha256": "071a76619afac8f97383dc3ec6e0cdb1e045caf7e2b9f600979bd7f7442c666c",
+     "name": "CatacombPlayMovieAndFlag",
+     "us_size": 124,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147988",
+     "file_offset": 2960,
+     "size": 220,
+     "target_sha256": "d19c63330c9b6bcebea04aa20798f0a7ab13f8370de492e119af2076bfbead6e",
+     "name": "CatacombTriggerMovies",
+     "us_size": 220,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147a64",
+     "file_offset": 3180,
+     "size": 272,
+     "target_sha256": "d70ec5d01a40b26f15eb446a4436298c0ec6b0ef9100b7a016548c3f7f61daab",
+     "name": "CatacombDoorEvent",
+     "us_size": 272,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147b74",
+     "file_offset": 3452,
+     "size": 476,
+     "target_sha256": "6ebb84924046be2c0094d0f1e3da71aa5ea520401d1405412399a3424c3f6ae4",
+     "name": "CatacombGuardReleased",
+     "us_size": 476,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147d50",
+     "file_offset": 3928,
+     "size": 80,
+     "target_sha256": "c99089987f77e49eb2f281be9bb516a4464b083a6181fadc5e553d3be954524f",
+     "name": "CatacombCheckFlag",
+     "us_size": 80,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147da0",
+     "file_offset": 4008,
+     "size": 1308,
+     "target_sha256": "09d03d8966a83325e29c5312bc588c35c360b3c8573aacc071407ce2516142ff",
+     "name": "iCatacombInit",
+     "us_size": 1308,
+     "similarity": 1.0
+    }
+   ],
+   "us_routines_absent": []
+  },
+  {
+   "bank": "CAVE",
+   "load_address": "0x80146df8",
+   "file_sha256": "3cddc1d67c56bdbb5bb57b03e98cbc1710d4774baabdbebedf68145404d769b1",
+   "file_bytes": 14532,
+   "code_start": 2736,
+   "code_end": 13960,
+   "functions": [
+    {
+     "address": "0x801478a8",
+     "file_offset": 2736,
+     "size": 368,
+     "target_sha256": "59e52e07c4d6eba1facca1d0a25e626f733704549cb4004c0c5a03cf69eba0bb",
+     "name": "CaveStartFallingChain",
+     "us_size": 368,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147a18",
+     "file_offset": 3104,
+     "size": 44,
+     "target_sha256": "e465d9158a137050b89a5638ef8b897d431b39af4e37de7118beeb577732f59c",
+     "name": "CavePlaySong12A",
+     "us_size": 44,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147a44",
+     "file_offset": 3148,
+     "size": 60,
+     "target_sha256": "4df1b10404c9d3e7d6ab326429b3e7a1dd0ea6bb81bd2c29087941df7bf62831",
+     "name": "CaveStopSongs24_9_12",
+     "us_size": 60,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147a80",
+     "file_offset": 3208,
+     "size": 92,
+     "target_sha256": "2b2000b4d2bca179db1aec01096bac2575dfc8e653536ada6f249f9b68150079",
+     "name": "CaveApplyClass111",
+     "us_size": 92,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147adc",
+     "file_offset": 3300,
+     "size": 296,
+     "target_sha256": "85bdae121569c28ecf863923aff2ce88d7b3c4b16ed91b73a9bdf1293b8f5ce8",
+     "name": "CaveSiloCharge",
+     "us_size": 296,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147c04",
+     "file_offset": 3596,
+     "size": 564,
+     "target_sha256": "cc9a9bc2caf4f2b438bda120e32e9f6e2ba9002bef7a5ba7740db75b5621eb83",
+     "name": "CaveUseLinkedTrigger",
+     "us_size": 564,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147e38",
+     "file_offset": 4160,
+     "size": 120,
+     "target_sha256": "6e7c78cbbd15ab50b0daac0dfe95188cca997a6fb96ed399719b6eb79d2a6049",
+     "name": "CaveLinkedObjectActive",
+     "us_size": 120,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147eb0",
+     "file_offset": 4280,
+     "size": 92,
+     "target_sha256": "8ea87f608ee5833b5f190e1e4007b4b1f0bf260d3842095e890d0db3f06ae7bb",
+     "name": "CaveObjectiveTarget",
+     "us_size": 92,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147f0c",
+     "file_offset": 4372,
+     "size": 8,
+     "target_sha256": "d042b87232f554e54621d0446a6f2fbbb0a0ccbe8bc1743fda1093a677991dc2",
+     "name": "CaveReturnMinus1A",
+     "us_size": 8,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147f14",
+     "file_offset": 4380,
+     "size": 16,
+     "target_sha256": "59cd4c6886448ae6181170ae52b3a12d5e629eb93255a48769eb4ae8122e00f6",
+     "name": "CaveGetStateWord",
+     "us_size": 16,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147f24",
+     "file_offset": 4396,
+     "size": 224,
+     "target_sha256": "31bd3a2ae53841e9865a750de8d5c024084805abb6b7dd6ec4ec088d52b9a85e",
+     "name": "CaveSwitchMessage",
+     "us_size": 224,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148004",
+     "file_offset": 4620,
+     "size": 728,
+     "target_sha256": "db25e2c4db9026752fc33d5236432b9c3d3134a5726ded00ca450cbdf5f6c678",
+     "name": "CaveLevelInit",
+     "us_size": 728,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801482dc",
+     "file_offset": 5348,
+     "size": 36,
+     "target_sha256": "180027c846f4308c3e912eabbd72c2370b4df1649aca1051e4f2e31248efe5fb",
+     "name": "CaveStopSong12",
+     "us_size": 36,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148300",
+     "file_offset": 5384,
+     "size": 132,
+     "target_sha256": "8c5339a1153a546fbb17b483812ca88817329778dc8f49ec385b6c3d46856514",
+     "name": "CaveFogZone",
+     "us_size": 132,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148384",
+     "file_offset": 5516,
+     "size": 8,
+     "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+     "name": "CaveNoOp",
+     "us_size": 8,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014838c",
+     "file_offset": 5524,
+     "size": 36,
+     "target_sha256": "037284f5f1994fdc790bdf29df0e5fd211645175b6874075dc8729771f44a549",
+     "name": "CaveElevatorMessage",
+     "us_size": 36,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801483b0",
+     "file_offset": 5560,
+     "size": 480,
+     "target_sha256": "ba06afa985019632277e51244a08663220615265d018bbaaaa156a97973d9be0",
+     "name": "CaveLevelSetup",
+     "us_size": 480,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148590",
+     "file_offset": 6040,
+     "size": 204,
+     "target_sha256": "4874091f88a39496ca5dd76b24d3a1a7bb7e5a00ba02fd4831528a520f79a766",
+     "name": "CaveKillVisibleNpcs",
+     "us_size": 204,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014865c",
+     "file_offset": 6244,
+     "size": 84,
+     "target_sha256": "3194b25173da4895fdd33ca52d648db1f48ebf718ad11060b46053cef947e1ee",
+     "name": "CaveDisableObject",
+     "us_size": 84,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801486b0",
+     "file_offset": 6328,
+     "size": 124,
+     "target_sha256": "f5593fc58769a66f6209848995e33c4916a424b09ce6916660183f7f0aa363f2",
+     "name": "CaveKillPlayer",
+     "us_size": 124,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014872c",
+     "file_offset": 6452,
+     "size": 44,
+     "target_sha256": "b9982bc9999a3fbfd0454ad41a64fee887b262e0a3d51e465b4af4613326c50c",
+     "name": "CavePostObjectMessage24",
+     "us_size": 44,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148758",
+     "file_offset": 6496,
+     "size": 72,
+     "target_sha256": "e96f4013b0659460219dcda8b00de1737a7d7407134658f1d96cdcc02180881b",
+     "name": "CaveCheckObjectiveFailed",
+     "us_size": 72,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801487a0",
+     "file_offset": 6568,
+     "size": 376,
+     "target_sha256": "225976b5356397d350358ea8fdccccde828ea6dcfad230e361a8d1a4e2661a09",
+     "name": "CaveIgniteObjects",
+     "us_size": 376,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148918",
+     "file_offset": 6944,
+     "size": 292,
+     "target_sha256": "b1e32298ad712385e99f28a6d0f77d3fd2635947e4adeff286516d64bf16e3ed",
+     "name": "CaveFadeFires",
+     "us_size": 292,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148a3c",
+     "file_offset": 7236,
+     "size": 776,
+     "target_sha256": "2fe1445173716c9efb20b14d3674011117bcd5098c825aaf24938706e9a3f771",
+     "name": "CaveTimerCallback",
+     "us_size": 776,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148d44",
+     "file_offset": 8012,
+     "size": 72,
+     "target_sha256": "f825074be77ae64e192e2997f9a7ef881d91b42533eb7f42f79862be4ce12e88",
+     "name": "CaveObjectiveOpen",
+     "us_size": 72,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148d8c",
+     "file_offset": 8084,
+     "size": 68,
+     "target_sha256": "d138fb1e55ee863817e5cc5987488fb1828b9aabdce45ed945347a58b9a0f44e",
+     "name": "CaveQueueXATimers",
+     "us_size": 68,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148dd0",
+     "file_offset": 8152,
+     "size": 424,
+     "target_sha256": "8c4cd201910eb91b876a72023cf780cab3a4cf5511b436604b9fb9468620a786",
+     "name": "SiloMissileAction",
+     "us_size": 424,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148f78",
+     "file_offset": 8576,
+     "size": 180,
+     "target_sha256": "d45e7b9462b21daa0921ba915ae94f31bae2e858d8b04686024311f9a70971d2",
+     "name": "CaveHitXA",
+     "us_size": 180,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014902c",
+     "file_offset": 8756,
+     "size": 384,
+     "target_sha256": "fe5c66090c7c1287fff586a6a365a2f71879872320fb50f15edd8ce0921703eb",
+     "name": "CaveSiloDestroyed",
+     "us_size": 384,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801491ac",
+     "file_offset": 9140,
+     "size": 44,
+     "target_sha256": "e465d9158a137050b89a5638ef8b897d431b39af4e37de7118beeb577732f59c",
+     "name": "CavePlaySong12B",
+     "us_size": 44,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801491d8",
+     "file_offset": 9184,
+     "size": 48,
+     "target_sha256": "b25184ac901c33ae465f5da4d1b0800cc509223d8010c4a5c958c5d1b1d83e5e",
+     "name": "CaveStopSongs9_12",
+     "us_size": 48,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80149208",
+     "file_offset": 9232,
+     "size": 88,
+     "target_sha256": "1664da02f5a542e809d4fc16828d823d363103e76887f9d99304a8c1a2a48253",
+     "name": "CaveNpcStartMovie",
+     "us_size": 88,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80149260",
+     "file_offset": 9320,
+     "size": 264,
+     "target_sha256": "6a262877807116937dc50cbc0a8b23cbe7aa29b3f43ff71a56490fe1d2e10b29",
+     "name": "CaveSiloActivate",
+     "us_size": 264,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80149368",
+     "file_offset": 9584,
+     "size": 108,
+     "target_sha256": "dd0552ddbcf7cf89b9154881876197c5e7e32ea5fa3b19c67fa7ad13346e7116",
+     "name": "CaveLinkedObjectiveOpen",
+     "us_size": 108,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801493d4",
+     "file_offset": 9692,
+     "size": 464,
+     "target_sha256": "61bedae50e1e2476c125dce7cac8647fe80038b55202e48daa94196d84cb3a6e",
+     "name": "CaveUseSwitchPair",
+     "us_size": 464,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801495a4",
+     "file_offset": 10156,
+     "size": 424,
+     "target_sha256": "aab5419f0860adb5528fbd8e5d5120a3d5b43ffd9ce39ff2e3987915124aaaac",
+     "name": "CaveHandleObjectTransition",
+     "us_size": 424,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014974c",
+     "file_offset": 10580,
+     "size": 8,
+     "target_sha256": "d042b87232f554e54621d0446a6f2fbbb0a0ccbe8bc1743fda1093a677991dc2",
+     "name": "CaveReturnMinus1B",
+     "us_size": 8,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80149754",
+     "file_offset": 10588,
+     "size": 244,
+     "target_sha256": "dcd268518303a66870e5a822058af0555f6a30850db91c9d108c0cbf3f18addf",
+     "name": "CaveUseText",
+     "us_size": 244,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80149848",
+     "file_offset": 10832,
+     "size": 52,
+     "target_sha256": "f2b7215ce35e6c1705ac7e44bc8ad0bceb8c4318cb402b46ba390679a2fec1ec",
+     "name": "CaveActionMessage",
+     "us_size": 52,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014987c",
+     "file_offset": 10884,
+     "size": 1500,
+     "target_sha256": "b62eb978302b07c248b977d7a561fcb2a38bdcf431a534694c4b2bbe70866cf5",
+     "name": "iCaveInit",
+     "us_size": 1496,
+     "similarity": 0.993
+    },
+    {
+     "address": "0x80149e58",
+     "file_offset": 12384,
+     "size": 1576,
+     "target_sha256": "6fa69e44bba5b13958f4e2c23f2e8b7c095ff9c797df85cc6b122e156e566295",
+     "name": "FALLINGObjDispatch",
+     "us_size": 1576,
+     "similarity": 1.0
+    }
+   ],
+   "us_routines_absent": []
+  },
+  {
+   "bank": "CHOPPER",
+   "load_address": "0x80146df8",
+   "file_sha256": "66fb3f53889b1489c407cf525bcacbd8180c94265e5b90888630d955a46cd898",
+   "file_bytes": 22040,
+   "code_start": 1152,
+   "code_end": 18752,
+   "functions": [
+    {
+     "address": "0x80147278",
+     "file_offset": 1152,
+     "size": 148,
+     "target_sha256": "4b8d64694e0cec6a6bd661365a243ca9c62a45e5f738de33b2076378fc5857ed",
+     "name": "ChopperAimAtPoint",
+     "us_size": 148,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014730c",
+     "file_offset": 1300,
+     "size": 68,
+     "target_sha256": "87bc826ce1b8d6a5ef3d4b81ad54dad3caa35684e8369149d044d46c8e169da2",
+     "name": "ChopperStartGenerator13",
+     "us_size": 68,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147350",
+     "file_offset": 1368,
+     "size": 64,
+     "target_sha256": "6799b126565de05b1dfbc5afb5ad28c6a40acdafbeb56f3c0a8eeafc2d43be5e",
+     "name": "ChopperStopChannel13",
+     "us_size": 64,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147390",
+     "file_offset": 1432,
+     "size": 44,
+     "target_sha256": "341b74e70981cec1248195d103542c80af0d9e642f23fc8e2b8bb9308fa1fb26",
+     "name": "ChopperStopChannels",
+     "us_size": 44,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801473bc",
+     "file_offset": 1476,
+     "size": 304,
+     "target_sha256": "b8c3e0ecfa49febc2c7305feeaee6c3179fc37c11671c7d05bbac6aeb6d4e9b9",
+     "name": "ChopperStartApproach",
+     "us_size": 304,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801474ec",
+     "file_offset": 1780,
+     "size": 68,
+     "target_sha256": "4cc0e0760f517a45ab34c821635c978fc51b8d3f2f210a438cc571d0ff3dfbd8",
+     "name": "ChopperPostMessage",
+     "us_size": 68,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147530",
+     "file_offset": 1848,
+     "size": 200,
+     "target_sha256": "035ef80155aceb3ebf117dce388e1e92f411c60a2fd2212ef7232f2e4537526b",
+     "name": "ChopperResumeState",
+     "us_size": 200,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801475f8",
+     "file_offset": 2048,
+     "size": 132,
+     "target_sha256": "98eb7f30a2933c6fe35294e1e0612405f18f13e2823766dd5fd8b196f4daf524",
+     "name": "ChopperStartTimer",
+     "us_size": 132,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014767c",
+     "file_offset": 2180,
+     "size": 176,
+     "target_sha256": "65c7b7d45f8077b819577a89ed46abb2f306fb201bbf1e89c0711483a7c607d0",
+     "name": "ChopperTimerTick",
+     "us_size": 176,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014772c",
+     "file_offset": 2356,
+     "size": 92,
+     "target_sha256": "8816a4b7e93c280eb3b2772a625ae383ee0cd4d4104267b753c888196ad45b37",
+     "name": "ChopperSetObjectFlags",
+     "us_size": 92,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147788",
+     "file_offset": 2448,
+     "size": 100,
+     "target_sha256": "2306e59116261b64fbb9c2c9eb5fc3676b127a814762f700b46d68c8b053378e",
+     "name": "ChopperCheckGenerator",
+     "us_size": 100,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801477ec",
+     "file_offset": 2548,
+     "size": 760,
+     "target_sha256": "ec0e7ec8ebc0390cd96dd7484e450d34e165101290193747bcb0696a673ed43b",
+     "name": "ChopperObjectInit",
+     "us_size": 760,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147ae4",
+     "file_offset": 3308,
+     "size": 1396,
+     "target_sha256": "d594c2b88f24f654f0f1c72c05ad625de0c0f9d8e54973cf67fafd53a880b354",
+     "name": "ChopperBeginAttackRun",
+     "us_size": 1396,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148058",
+     "file_offset": 4704,
+     "size": 6628,
+     "target_sha256": "f6dd710635bcc247bdad0eeba71b7cd6cfd5a9f525e18165aed4ba6efec6acc0",
+     "name": "ChopperUpdateFlight",
+     "us_size": 6628,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80149a3c",
+     "file_offset": 11332,
+     "size": 1836,
+     "target_sha256": "79f34185d0c75d9c7b3ed8596d1286d42088c7bdb3073c420922d8fa356a23db",
+     "name": "ChopperTrackTarget",
+     "us_size": 1836,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014a168",
+     "file_offset": 13168,
+     "size": 344,
+     "target_sha256": "9ddf9798ecdcc7de284bafaa44145bd8d9c058de249a784f41af212d406c94de",
+     "name": "ChopperFireGun",
+     "us_size": 344,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014a2c0",
+     "file_offset": 13512,
+     "size": 1120,
+     "target_sha256": "ee2915f0acdfdc42a8458768fa71e0568e4bf5ba59abec175ca05640138897fc",
+     "name": "ChopperTargeting",
+     "us_size": 1120,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014a720",
+     "file_offset": 14632,
+     "size": 396,
+     "target_sha256": "f35fc7322c4ad488a85ed15417009a995c20b2d30811b823436ad5220701346b",
+     "name": "ChopperPickAttack",
+     "us_size": 396,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014a8ac",
+     "file_offset": 15028,
+     "size": 168,
+     "target_sha256": "1e8cc58143849c11961ffe22ad9c1e06f9bdd0319d6d2dcb11fdabad7fd83fab",
+     "name": "ChopperSpawnEffect",
+     "us_size": 168,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014a954",
+     "file_offset": 15196,
+     "size": 336,
+     "target_sha256": "251bba1f46d1c597f627e025265bc1bd061331adf27234707ad9c70f69fbf342",
+     "name": "ChopperDestroyObjective",
+     "us_size": 336,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014aaa4",
+     "file_offset": 15532,
+     "size": 32,
+     "target_sha256": "c5b4e896d0afd55285bb950fa78c89fa51d318d3699ade354e3588dedb880fdb",
+     "name": "ChopperStopAll",
+     "us_size": 32,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014aac4",
+     "file_offset": 15564,
+     "size": 116,
+     "target_sha256": "7df194652bd14d65833f47baf2a16111828767714c4c74d8233d74b0706e8273",
+     "name": "ChopperDamageObject",
+     "us_size": 116,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014ab38",
+     "file_offset": 15680,
+     "size": 16,
+     "target_sha256": "b8d18d5d378d0c120360f4fca41b0891a64ea169d43a115700b36a81352d0005",
+     "name": "ChopperGetWord",
+     "us_size": 16,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014ab48",
+     "file_offset": 15696,
+     "size": 1008,
+     "target_sha256": "672dc7d77df6b0658f3bb8b791d7f9e72a3f0bf3f21739422ac943b5fab1ec2d",
+     "name": "iChopperLevelInit",
+     "us_size": 1008,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014af38",
+     "file_offset": 16704,
+     "size": 1336,
+     "target_sha256": "100c365de9673075f12ce8e01aab6abf060c998f6ea8cd1eab59685eb0aac6d7",
+     "name": "CHOPPERObjDispatch",
+     "us_size": 1336,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014b470",
+     "file_offset": 18040,
+     "size": 712,
+     "target_sha256": "38deddcfca557b81cf74cb0545fe06af1e5f29f08f55e4afad45b6319d3daddc",
+     "name": "ChopperParticleBreath",
+     "us_size": 712,
+     "similarity": 1.0
+    }
+   ],
+   "us_routines_absent": []
+  },
+  {
+   "bank": "INIT",
+   "load_address": "0x8014c8d8",
+   "file_sha256": "bae0c7fa99dac8fc8f85dd44de7e2cc668b7b6647a822eca6572778c03c2bd19",
+   "file_bytes": 37016,
+   "code_start": 1120,
+   "code_end": 34220,
+   "functions": [
+    {
+     "address": "0x8014cd38",
+     "file_offset": 1120,
+     "size": 820,
+     "target_sha256": "c78c76023df6f31af3578b70ec161c4cc172ced0589c5bd89b9cc6c8a66c99d6",
+     "name": "InitRelocateWorld",
+     "us_size": 820,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014d06c",
+     "file_offset": 1940,
+     "size": 280,
+     "target_sha256": "b1bea2a510b8af2e6e4d5fb4d9f71f58e624ae1bb90e6a0dcd4d38fd6b23a4ad",
+     "name": "LevelLoadData",
+     "us_size": 280,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014d184",
+     "file_offset": 2220,
+     "size": 804,
+     "target_sha256": "e12f0e69113328cae730fa7db67154a3da501a66ef24e05a16634ac7fb31d0a0",
+     "name": "LevelCreateGOBJ",
+     "us_size": 804,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014d4a8",
+     "file_offset": 3024,
+     "size": 1192,
+     "target_sha256": "ee369bf378dbae554e19e038ee1183f4348dd50b4a6c4006483269ec58485cf7",
+     "name": "LevelFindModels",
+     "us_size": 1192,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014d950",
+     "file_offset": 4216,
+     "size": 344,
+     "target_sha256": "e072795150872b73c269b9f004bee6a00a22ba1f35080e72acfca8a7023c2a50",
+     "name": "InitCreateRuntimes",
+     "us_size": 344,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014daa8",
+     "file_offset": 4560,
+     "size": 320,
+     "target_sha256": "f8f1deffa096e8f154c8803bd008cc6983141a1ea223a27d8e0f9b58d614b822",
+     "name": "InitLoadHogTextures",
+     "us_size": 312,
+     "similarity": 0.975
+    },
+    {
+     "address": "0x8014dbe8",
+     "file_offset": 4880,
+     "size": 412,
+     "target_sha256": "1e6127c8aa017c7e0be225c2d26195a06c2c5663fbab038b63ff6dc692b566ed",
+     "name": "LevelLoadCallback",
+     "us_size": 332,
+     "similarity": 0.785
+    },
+    {
+     "address": "0x8014dd84",
+     "file_offset": 5292,
+     "size": 172,
+     "target_sha256": "887308163400af07ea0ce60dcb12d0986eec3d894b5494207af80366ea03c1f5",
+     "name": "InitUpdateModeSixLines",
+     "us_size": 172,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014de30",
+     "file_offset": 5464,
+     "size": 420,
+     "target_sha256": "1c577d7993b1108b69f3c22d40d58bff85adf36542dececf7af3be098da52a63",
+     "name": "LevelShowBriefing",
+     "us_size": 420,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014dfd4",
+     "file_offset": 5884,
+     "size": 104,
+     "target_sha256": "0ac100a5dc2adb4926e242150829c159c526113fcf00b61518658b1b642291bb",
+     "name": "ClearHeapBelow",
+     "us_size": 104,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014e03c",
+     "file_offset": 5988,
+     "size": 2312,
+     "target_sha256": "bee266b2bf4e1fe625f3ae3b29adeb29d0242a97432a16a32660d5876b062a59",
+     "name": "ENTEROverlay",
+     "us_size": 2312,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014e944",
+     "file_offset": 8300,
+     "size": 24,
+     "target_sha256": "031ad9b1095c7477fafd182d3dc46783d38570782385073be5fff6b55a49bca5",
+     "name": "InitClearObjectives",
+     "us_size": 24,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014e95c",
+     "file_offset": 8324,
+     "size": 236,
+     "target_sha256": "2df8656e53e0fa06fa49e58bc4a926bce7720f3cfd257bddf72443b8a82d6100",
+     "name": "InitResetLevelDispatch",
+     "us_size": 236,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014ea48",
+     "file_offset": 8560,
+     "size": 1424,
+     "target_sha256": "72bba7a2c34127e88d1a8c1ceb31b5965474bd1c4cafcbdaa6b49f21babcfa93",
+     "name": "InitAnimateModeSixScreen",
+     "us_size": 1424,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014efd8",
+     "file_offset": 9984,
+     "size": 188,
+     "target_sha256": "1d94e45bacc6f927f3b1fccbc52a09c1fa05d10782e918ba339587ea704b382c",
+     "name": "ObjectMakeMinimumBox",
+     "us_size": 188,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014f094",
+     "file_offset": 10172,
+     "size": 188,
+     "target_sha256": "30de78e110bfd550f6f8d78f1357fb74c7e4de4f061572b37de3466a2a331405",
+     "name": "ObjectMakeMaximumBox",
+     "us_size": 188,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014f150",
+     "file_offset": 10360,
+     "size": 660,
+     "target_sha256": "756bfa8be8f1daaaefc96f18c7dfddd8d22c54d5f5ec093a45c410ea4ee2cdeb",
+     "name": "ObjectRaiseTopOfBoxIfTooShort",
+     "us_size": 660,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014f3e4",
+     "file_offset": 11020,
+     "size": 128,
+     "target_sha256": "03b0b0607a5eb591bd386a5fefa0bd6b22f4d1a227df7924858124db88577348",
+     "name": "UseObjectTeleportCameraSetup",
+     "us_size": 128,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014f464",
+     "file_offset": 11148,
+     "size": 488,
+     "target_sha256": "d645608b5c66115cbdf133260f7a96e54e50bd20dbfb9f45b09d5a5b92a4e371",
+     "name": "InitCreateKeycardAnim",
+     "us_size": 488,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014f64c",
+     "file_offset": 11636,
+     "size": 124,
+     "target_sha256": "e29db633fe75686df26453a1c79f92bd4817fe55a9d091ffd2917dd69d706536",
+     "name": "AUTOPICKUPObjInit",
+     "us_size": 124,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014f6c8",
+     "file_offset": 11760,
+     "size": 160,
+     "target_sha256": "5c93683842b8be804796a4e412635880a4f0942b066d12fc3bc660018ff440d3",
+     "name": "COMPUTERObjInit",
+     "us_size": 160,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014f768",
+     "file_offset": 11920,
+     "size": 372,
+     "target_sha256": "9bb08867b42d7a47f62d5a2b83f334d8fabfb80fd278f3b6c473245ba601c943",
+     "name": "InitFindLinkedCamera",
+     "us_size": 372,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014f8dc",
+     "file_offset": 12292,
+     "size": 760,
+     "target_sha256": "bc6a47a366cc60dc64cbe1b948778971225eb5e098d3f6cae53bb57654024154",
+     "name": "DOORObjInit",
+     "us_size": 760,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014fbd4",
+     "file_offset": 13052,
+     "size": 188,
+     "target_sha256": "8be1daf42936c602e307b5614bf5e2acedc14c425c4e13b0b1433eaf3ad32041",
+     "name": "EFFECTSObjInit",
+     "us_size": 188,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014fc90",
+     "file_offset": 13240,
+     "size": 68,
+     "target_sha256": "9ddc0c493b136c3c481280ef77d7335a5d8d436a223badfe5d71b5c9a6cb9fb1",
+     "name": "InitResetObject",
+     "us_size": 68,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014fcd4",
+     "file_offset": 13308,
+     "size": 392,
+     "target_sha256": "4dd2eb49c04b69921470443182684ca1c5621945b8df5bf67ebd1dd8c6843dad",
+     "name": "ELEVATORObjInit",
+     "us_size": 392,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014fe5c",
+     "file_offset": 13700,
+     "size": 260,
+     "target_sha256": "0580b4ab4a17b76455fd7d34ec4fab2081d7b630f0238803bac684f07a5d935e",
+     "name": "FIREObjInit",
+     "us_size": 260,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014ff60",
+     "file_offset": 13960,
+     "size": 328,
+     "target_sha256": "aa61351aea1131f4e6b5d6594e4ca17769cc51936d5d7ab94fa70f2d0d86818c",
+     "name": "InitGENObjInit",
+     "us_size": 328,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801500a8",
+     "file_offset": 14288,
+     "size": 620,
+     "target_sha256": "9f3d3a045d23a1d699244dddfd0137191ff234b1ada05973ba14caceec69739b",
+     "name": "GLASSObjInit",
+     "us_size": 620,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80150314",
+     "file_offset": 14908,
+     "size": 540,
+     "target_sha256": "34542cc3d3dc55c772c24897a7c3bd74c6272a27302aa76bac62fad2b1736a53",
+     "name": "INTERACTObjInit",
+     "us_size": 540,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80150530",
+     "file_offset": 15448,
+     "size": 216,
+     "target_sha256": "195fda07d367657d5372b09de827a2c399e99757ee5cb2c3ace9591c8d465e02",
+     "name": "LASERObjInit",
+     "us_size": 216,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80150608",
+     "file_offset": 15664,
+     "size": 976,
+     "target_sha256": "f4d0d255f2c23364a2165904b4fed50daeb76ec48d9c96b34239eaf32de2ae7c",
+     "name": "LIGHTObjInit",
+     "us_size": 976,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801509d8",
+     "file_offset": 16640,
+     "size": 424,
+     "target_sha256": "b5f5c490298e17e6501ffeb5201361054c666550294cee7cf14811b1c890bdab",
+     "name": "PICKUPObjInit",
+     "us_size": 424,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80150b80",
+     "file_offset": 17064,
+     "size": 140,
+     "target_sha256": "2bc2273e2cec2c9566f632a92989486cfb8880ca2277dd96b3724a52bc00a86b",
+     "name": "ROTATINGObjInit",
+     "us_size": 140,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80150c0c",
+     "file_offset": 17204,
+     "size": 400,
+     "target_sha256": "bfc7d0eb34b1e9656750afb97fa39cefdf7af891d1d87036dfbc635139bc3704",
+     "name": "SWITCHObjInit",
+     "us_size": 400,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80150d9c",
+     "file_offset": 17604,
+     "size": 1880,
+     "target_sha256": "4e663fd1465181567a1d9917f599e157746a1f4bea8a278031eb058b02fa3a71",
+     "name": "ObjectSetupCar",
+     "us_size": 1880,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801514f4",
+     "file_offset": 19484,
+     "size": 568,
+     "target_sha256": "422493e5a7aa016bc0fe7bd631d72f42117af8a30e9fc5f5f32a71e44eaa4e85",
+     "name": "TGTObjInit",
+     "us_size": 568,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8015172c",
+     "file_offset": 20052,
+     "size": 220,
+     "target_sha256": "3dbf3378fdafe3c1b2ef7ea0de90376012bf01d68e4fea0d157abc159db609d0",
+     "name": "InitConfigureSwitchObject",
+     "us_size": 220,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80151808",
+     "file_offset": 20272,
+     "size": 68,
+     "target_sha256": "58470da861b3d180ff240af19183807e5d6efe73981e3cedc838e310c52f0ebd",
+     "name": "InitClearRecords",
+     "us_size": 68,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8015184c",
+     "file_offset": 20340,
+     "size": 7580,
+     "target_sha256": "59de76e7fdad9919b6d9df3a63e2ddf83173f8e6a3a44594e1c5b56ec25e7880",
+     "name": "CASAnimInit",
+     "us_size": 7580,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801535e8",
+     "file_offset": 27920,
+     "size": 20,
+     "target_sha256": "98b6dc2a1a384a17a466f62af16a5758499599ae9abc0571970b33af2b81ab46",
+     "name": "InitSetReadyFlag",
+     "us_size": 20,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801535fc",
+     "file_offset": 27940,
+     "size": 384,
+     "target_sha256": "57fd16583be804f14563db110241ab5af0a9fab06173fede4b47cd7c58903a82",
+     "name": "InitStreaming",
+     "us_size": 384,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8015377c",
+     "file_offset": 28324,
+     "size": 1676,
+     "target_sha256": "06d08a0b3b6e0c4ca7503bb886e63832994047b7f95b5ea463b4df4fa9c81552",
+     "name": "SetupTerrain",
+     "us_size": 1676,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80153e08",
+     "file_offset": 30000,
+     "size": 564,
+     "target_sha256": "7c59341084958c7947e79e60064a58d15b2a9d9e9cfa844cb7181cfe56c83162",
+     "name": "WeaponInit",
+     "us_size": 564,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8015403c",
+     "file_offset": 30564,
+     "size": 240,
+     "target_sha256": "1a103824b3fc6c380a2cb393af000a1502e15f35a9a9a9808dc8982659d7293b",
+     "name": "InitLevelPlayerSetup",
+     "us_size": 240,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8015412c",
+     "file_offset": 30804,
+     "size": 260,
+     "target_sha256": "051585d192bd993bc0103825cfd07da4fe659bf488147ad134f6784eed24b133",
+     "name": "InitAttachObjectPath",
+     "us_size": 260,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80154230",
+     "file_offset": 31064,
+     "size": 176,
+     "target_sha256": "610fdcafbf03e45cf8fedb8e2198d5d52845f3bbd6d181ba88008ef27ac07b29",
+     "name": "LoadPlayerAnimations",
+     "us_size": 176,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801542e0",
+     "file_offset": 31240,
+     "size": 824,
+     "target_sha256": "25fb7abc1323777db9f8277c9625a7a0fe77fee58e3f36de17854d05144f42dd",
+     "name": "InitPlayerCollision",
+     "us_size": 824,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80154618",
+     "file_offset": 32064,
+     "size": 1172,
+     "target_sha256": "0076e86e123bb65ebcda9dadcb76628fa5c7c21647e6dc4a75a45462bf6a7da8",
+     "name": "PlayerInit",
+     "us_size": 1172,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80154aac",
+     "file_offset": 33236,
+     "size": 984,
+     "target_sha256": "46f8ca1a5478c76a18534c2ce2f2ac0acca9024bc85d3f616f35097ad5d22f77",
+     "name": "GameCameraScrimInit",
+     "us_size": 984,
+     "similarity": 1.0
+    }
+   ],
+   "us_routines_absent": []
+  },
+  {
+   "bank": "LEVSPEC",
+   "load_address": "0x80146df8",
+   "file_sha256": "6c63916c645686d8d2f62503fb06168b4614c84c219d408dedc7b828e998b306",
+   "file_bytes": 4704,
+   "code_start": 1616,
+   "code_end": 4264,
+   "functions": [
+    {
+     "address": "0x80147448",
+     "file_offset": 1616,
+     "size": 84,
+     "target_sha256": "500bfe98f14dabe120643b6d3496b6c68da0595bc0a446f5ebef6b8bfee80502",
+     "name": "LevspecObjectiveCount1",
+     "us_size": 84,
+     "similarity": 0.857
+    },
+    {
+     "address": "0x8014749c",
+     "file_offset": 1700,
+     "size": 84,
+     "target_sha256": "3aea0456ae056d3e95fbddc02f881abff99b02d589bd1e238ccf977f011aaef3",
+     "name": "LevspecObjectiveCount2",
+     "us_size": 84,
+     "similarity": 0.857
+    },
+    {
+     "address": "0x801474f0",
+     "file_offset": 1784,
+     "size": 512,
+     "target_sha256": "663ada443182bf4325c2c2f022d1efa910f96238f195cdfd7fea0e572494be77",
+     "name": "LevspecObjectKilled",
+     "us_size": 496,
+     "similarity": 0.952
+    },
+    {
+     "address": "0x801476f0",
+     "file_offset": 2296,
+     "size": 96,
+     "target_sha256": "18a1249aa247f099a3419286f414a695fff1197b963dd9557603255c7f7c8bef",
+     "name": "LevspecObjectivesDone",
+     "us_size": 96,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147750",
+     "file_offset": 2392,
+     "size": 312,
+     "target_sha256": "be25bc86ee9213dfc4c23964c38226d7e1424855a1a233e85ad5fecdae92578b",
+     "name": "LevspecObjectHit",
+     "us_size": 296,
+     "similarity": 0.921
+    },
+    {
+     "address": "0x80147888",
+     "file_offset": 2704,
+     "size": 76,
+     "target_sha256": "a36a5f3b8e607c0c36a1867b2a337e450a4e4ecf2d90105845085d85277e892c",
+     "name": "LevspecStatusMessage",
+     "us_size": 76,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801478d4",
+     "file_offset": 2780,
+     "size": 52,
+     "target_sha256": "22b387c3b3c90a2b95231f4797e91b5fd98f853262fcdcc1c114c958c7b70918",
+     "name": "LevspecLockedMessage",
+     "us_size": 52,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147908",
+     "file_offset": 2832,
+     "size": 52,
+     "target_sha256": "54f20b144d79d0bbff28df19b18c6b447a8be4e50c89e5c8e0e0d80c9459d49b",
+     "name": "LevspecSelectWord",
+     "us_size": 52,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014793c",
+     "file_offset": 2884,
+     "size": 184,
+     "target_sha256": "1356d4e2f673a2d58c28f0a14b56e775af1a0d717ee2cff24e4485eef425c3c1",
+     "name": "LevspecUpdateObjective",
+     "us_size": 184,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801479f4",
+     "file_offset": 3068,
+     "size": 136,
+     "target_sha256": "ea21aaeabaeaf90171169cbbbf252f2443a44a824c4915a234648bfb5e3275ce",
+     "name": "LevspecObjectMovie",
+     "us_size": 136,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147a7c",
+     "file_offset": 3204,
+     "size": 184,
+     "target_sha256": "16f0668ea7a82f819f38496fd2a9a388fc56fbfffef952a8d19c6536a5c90058",
+     "name": "LevspecCameraCut",
+     "us_size": 184,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147b34",
+     "file_offset": 3388,
+     "size": 876,
+     "target_sha256": "5bcb879d7513c9719619f64f368d932a3b524ef2f0276d611441fb2aee000794",
+     "name": "iChurchInit",
+     "us_size": 876,
+     "similarity": 0.991
+    }
+   ],
+   "us_routines_absent": []
+  },
+  {
+   "bank": "MENU",
+   "load_address": "0x8013ddf8",
+   "file_sha256": "f68848bc09f9c0b633138218d25f08c102b56471327058a8aad4fc93c7c11baf",
+   "file_bytes": 36748,
+   "code_start": 2588,
+   "code_end": 34524,
+   "functions": [
+    {
+     "address": "0x8013e814",
+     "file_offset": 2588,
+     "size": 72,
+     "target_sha256": "beff76e8e09a86216d04e1246d4e666bba7f25f1ce2e4cf1455e3de3b427c408",
+     "name": "iMenuVolumeMusicStop",
+     "us_size": 72,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013e85c",
+     "file_offset": 2660,
+     "size": 484,
+     "target_sha256": "79e3f5151f4f07469eb605c2b7751ce80f195fa560803508b9434278e82c6b4e",
+     "name": "MapLocateSubway",
+     "us_size": 484,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013ea40",
+     "file_offset": 3144,
+     "size": 96,
+     "target_sha256": "9f0889fe24874a925eb81f9d1c284f10844a318bcf123d1c0758010c38e29856",
+     "name": "MenuMapLocate_8013E180",
+     "us_size": 96,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013eaa0",
+     "file_offset": 3240,
+     "size": 96,
+     "target_sha256": "c717783b29e47daf1a09dd1e3f151b6dc532cc7a5833209d4e77cbfa9a636b19",
+     "name": "MapLocatePark",
+     "us_size": 96,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013eb00",
+     "file_offset": 3336,
+     "size": 100,
+     "target_sha256": "c74f1c1054d6c13fb82b7b9721f5bf0e89a4c3689767c4e67c986298457363c6",
+     "name": "MapLocateMuseum",
+     "us_size": 100,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013eb64",
+     "file_offset": 3436,
+     "size": 96,
+     "target_sha256": "e711f42783d398bdec349bfa5d33eaf843dd01d33dd16c9f1a8fcb7f4677d8f5",
+     "name": "MapLocateMuseum2",
+     "us_size": 96,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013ebc4",
+     "file_offset": 3532,
+     "size": 112,
+     "target_sha256": "5a818be067e2370e585a5573a035bc355f67af25ad2e68e8b547be396bb7b27a",
+     "name": "MapLocateBaseExt",
+     "us_size": 112,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013ec34",
+     "file_offset": 3644,
+     "size": 100,
+     "target_sha256": "c3761e4550deef5ef51deb21ba1a408bc4d832f6c9dc295616c30abeb2f299ed",
+     "name": "MenuMapLocate_8013E374",
+     "us_size": 100,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013ec98",
+     "file_offset": 3744,
+     "size": 100,
+     "target_sha256": "d95f9aa8561f208685298f64122ca6b48fd1acbd44ca6162ed6db3e14dc8016c",
+     "name": "MapLocateChurch",
+     "us_size": 100,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013ecfc",
+     "file_offset": 3844,
+     "size": 100,
+     "target_sha256": "48a4cb89a534f7de58cdfaaeb2f032372d38358a134c67541a84c0af5aa9f4dc",
+     "name": "MapLocateChurch2",
+     "us_size": 100,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013ed60",
+     "file_offset": 3944,
+     "size": 108,
+     "target_sha256": "103b0b0d17b7b0384f415c3fdd47e75afde9de1c69055ed28478ae96d803ee2c",
+     "name": "MapLocateWhouse",
+     "us_size": 108,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013edcc",
+     "file_offset": 4052,
+     "size": 100,
+     "target_sha256": "1a31bd3d03e4d800f8aed240494eea3b8a90d6f3bc05a3f6729f7e4b55ec4730",
+     "name": "MapLocateInWhouse",
+     "us_size": 100,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013ee30",
+     "file_offset": 4152,
+     "size": 244,
+     "target_sha256": "3872db271fe44270771af459756334bc9a4704325b517be48ae99d196fc318ec",
+     "name": "MapLocateSilo",
+     "us_size": 244,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013ef24",
+     "file_offset": 4396,
+     "size": 836,
+     "target_sha256": "2d4fdd039a2323f011f109f84d7c0968ab59a1e86b9071791f61886d137c1aba",
+     "name": "MenuPulseHighlight",
+     "us_size": 836,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013f268",
+     "file_offset": 5232,
+     "size": 472,
+     "target_sha256": "df45f2be6d1dfe711f725ac989e60cee51f9d0be74674b381b27e27b71622a07",
+     "name": "MenuRefreshHeading",
+     "us_size": 392,
+     "similarity": 0.898
+    },
+    {
+     "address": "0x8013f440",
+     "file_offset": 5704,
+     "size": 240,
+     "target_sha256": "4aad95e7d874d5babe00db292b819852daff809d429284dd6648edf3c4026b5f",
+     "name": "MenuSetScaledFrameBounds",
+     "us_size": 240,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013f530",
+     "file_offset": 5944,
+     "size": 64,
+     "target_sha256": "49d524fec4b76cd4ff9e0b614a23a28158bd11fad085f979e57b4375dade40be",
+     "name": "MenuDrawFrame",
+     "us_size": 64,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013f570",
+     "file_offset": 6008,
+     "size": 700,
+     "target_sha256": "d2b2232484d727e4e75bcaf04bfb134b3292e268772ec2bb69eb055a2bfb058a",
+     "name": "MenuSwitchTo",
+     "us_size": 700,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013f82c",
+     "file_offset": 6708,
+     "size": 260,
+     "target_sha256": "ec83b40bc9b2f7b14aede58924c0c0ca6d1d76875b4c7af377ecdf0d065b1cad",
+     "name": "MenuPushMenu",
+     "us_size": 260,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013f930",
+     "file_offset": 6968,
+     "size": 176,
+     "target_sha256": "7401024480695c04e2d905cada428b1bff8b8f136e33cf1dbb7f04b599e5545b",
+     "name": "MenuPopMenu",
+     "us_size": 176,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013f9e0",
+     "file_offset": 7144,
+     "size": 72,
+     "target_sha256": "dc06c4a0cc119f6d36ae3a2e3e1aeca244a479a861d0f4daeb2503e7f0795c4e",
+     "name": "MenuHaltGame",
+     "us_size": 72,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013fa28",
+     "file_offset": 7216,
+     "size": 48,
+     "target_sha256": "afb8f4c852cd4bef7a0dcc255740aba5a8a2ec4a2fb259f0e998ceac6e8f68da",
+     "name": "MenuRestartLevel",
+     "us_size": 48,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013fa58",
+     "file_offset": 7264,
+     "size": 64,
+     "target_sha256": "003728b65cb768a85f9e78e91aaf6d76786d7e6ffc9a19cc228b69939692e0ec",
+     "name": "MenuReturnToLevelStart",
+     "us_size": 64,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013fa98",
+     "file_offset": 7328,
+     "size": 272,
+     "target_sha256": "1d539697315e980e096e95bbc667987c6209ca020b1a485847bd3d26fc28f442",
+     "name": "MenuShowMessage",
+     "us_size": 272,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013fba8",
+     "file_offset": 7600,
+     "size": 300,
+     "target_sha256": "5b35f04ba68146b15f01044d7a617ec3f5843d146eb768c0d5a8f91469bfcc99",
+     "name": "MenuColorToggleText",
+     "us_size": 300,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013fcd4",
+     "file_offset": 7900,
+     "size": 404,
+     "target_sha256": "0725879dcf56b504af7df7dfb91dc2a9fa968990b845359f899d4c498f0b8c62",
+     "name": "MenuBuildSliderBox",
+     "us_size": 404,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013fe68",
+     "file_offset": 8304,
+     "size": 164,
+     "target_sha256": "d688b0af698ba7ed6a0e8c1616d5b89f90175b6f9479eb71b4af591b0b7aba23",
+     "name": "MenuBoxHighlight",
+     "us_size": 164,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013ff0c",
+     "file_offset": 8468,
+     "size": 116,
+     "target_sha256": "d7d1cfa4f69e5caa00bf46a91c1b44912b3e7ecdfe3164e012c95356d40bbbeb",
+     "name": "MenuSetBoxWidth",
+     "us_size": 116,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013ff80",
+     "file_offset": 8584,
+     "size": 164,
+     "target_sha256": "b298a1f510ac8990bc35614ef60c88ebd7823acd78ad6ca9209febce54f070d5",
+     "name": "MenuDeleteSliderPolys",
+     "us_size": 164,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80140024",
+     "file_offset": 8748,
+     "size": 100,
+     "target_sha256": "cb86dcef56106784c2407fd48fe84232c5aa867d7aae441c9c0ecb86c33c8cd6",
+     "name": "MenuMainSelect",
+     "us_size": 100,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80140088",
+     "file_offset": 8848,
+     "size": 40,
+     "target_sha256": "f70a43c546301f4d1c7386283232b1c55bd6e8ada380694a67e51f7f10115fa4",
+     "name": "MenuSelectNext",
+     "us_size": 40,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801400b0",
+     "file_offset": 8888,
+     "size": 332,
+     "target_sha256": "7ddf02c0b99125b0d7dda7cd15993f7495fd87bacf60a8179e6ca8db0ca9b6c7",
+     "name": "MenuSelectDebugOption",
+     "us_size": 332,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801401fc",
+     "file_offset": 9220,
+     "size": 92,
+     "target_sha256": "e8fe0bb94e02574df5a7845d9b29c48c7fbba37f55371b42688736d5ecb58aad",
+     "name": "MenuStartSelectedLevel",
+     "us_size": 92,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80140258",
+     "file_offset": 9312,
+     "size": 272,
+     "target_sha256": "c869e55a4dddaff8c75bf5f72b053071a1bf34a804c090a74487c1f50ef61032",
+     "name": "MenuOpenLevelOption",
+     "us_size": 272,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80140368",
+     "file_offset": 9584,
+     "size": 104,
+     "target_sha256": "67531ad3467383cec58d768ecf499bd3147ab48cbab4262bff1182e1299b8764",
+     "name": "MenuPlayerReady",
+     "us_size": 104,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801403d0",
+     "file_offset": 9688,
+     "size": 248,
+     "target_sha256": "eaa2cf527616765c987d43d51c1f68ffd5c30df88c806d912033cd317854d4a2",
+     "name": "MenuWeaponSelectConfirm",
+     "us_size": 248,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801404c8",
+     "file_offset": 9936,
+     "size": 252,
+     "target_sha256": "dc99ed087ac5702b50ce9a36e591fc7f82f96384d5cfd0324647e5808e5f9d86",
+     "name": "MenuWeaponSelectAsk",
+     "us_size": 252,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801405c4",
+     "file_offset": 10188,
+     "size": 144,
+     "target_sha256": "cf24628d23d475facacd0e48bdb64e1fc7f35cd2d163e26d9dfee4fce60a15e8",
+     "name": "MenuConfirmSelection",
+     "us_size": 144,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80140654",
+     "file_offset": 10332,
+     "size": 52,
+     "target_sha256": "936c71971bebbde19a16232c5f36c067487169044cf88185af69e208c3ad2598",
+     "name": "MenuAcceptBrightness",
+     "us_size": 52,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80140688",
+     "file_offset": 10384,
+     "size": 64,
+     "target_sha256": "fc5f923105bce7f5140f05b46f921be84e85e81847233039635694fc6cd8dd2c",
+     "name": "MenuCopyPosition",
+     "us_size": 64,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801406c8",
+     "file_offset": 10448,
+     "size": 200,
+     "target_sha256": "3f5ceb97814156bf0ad038a77c789abd557ad3e551cbb2525ec9634f9f60b46a",
+     "name": "MenuTruncateTextItems",
+     "us_size": 200,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80140790",
+     "file_offset": 10648,
+     "size": 472,
+     "target_sha256": "2fca7151a30a9f1ac128eeb6be0dc936156c3d03eddc9d652e10cb0b9088e272",
+     "name": "MenuMoveSubmenuCursor",
+     "us_size": 472,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80140968",
+     "file_offset": 11120,
+     "size": 628,
+     "target_sha256": "727a526f126dcb5dcf776854602050459cd5b8b41348658861642bb5f1d50db7",
+     "name": "MenuMainMoveCursor",
+     "us_size": 628,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80140bdc",
+     "file_offset": 11748,
+     "size": 688,
+     "target_sha256": "ff4d09b5cea2fd74eaffc3dc6303eaaa2e77a47f40cc178888c7d24fa979cd83",
+     "name": "MenuMovePairedItemCursor",
+     "us_size": 688,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80140e8c",
+     "file_offset": 12436,
+     "size": 336,
+     "target_sha256": "51c20ca47c55ada693af176754bc96014d037967db7ceecd0e0a8f97b8dec485",
+     "name": "MenuSelectBriefingObjective",
+     "us_size": 336,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80140fdc",
+     "file_offset": 12772,
+     "size": 268,
+     "target_sha256": "9fe32ae2d346e0f67facff67ce847ac33e8bf961043334280b6f696caffbc466",
+     "name": "MenuSetListCursor",
+     "us_size": 268,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801410e8",
+     "file_offset": 13040,
+     "size": 1500,
+     "target_sha256": "75fe053632b594930c2e64ae9da4898b614e055ae6c2a8e0b13ea6423c0cf194",
+     "name": "MenuMapRefresh",
+     "us_size": 1500,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801416c4",
+     "file_offset": 14540,
+     "size": 120,
+     "target_sha256": "12313182f8f31832af36c1a4ef16fc3eb9d743fd35725361a5fe9a4b1b3a7f07",
+     "name": "MenuMoveBrightnessCursor",
+     "us_size": 120,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014173c",
+     "file_offset": 14660,
+     "size": 8,
+     "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+     "name": "MenuNoOp",
+     "us_size": 8,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80141744",
+     "file_offset": 14668,
+     "size": 400,
+     "target_sha256": "53e3c887e9922cb0b97412aee6d299161533af2df3e0b6a8ada7d67964d26366",
+     "name": "MenuWeaponsMoveCursor",
+     "us_size": 400,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801418d4",
+     "file_offset": 15068,
+     "size": 80,
+     "target_sha256": "97032b4fbe985db61d35da4e42fb5fd7a36015eca8ca8fc14185755f480ef9e9",
+     "name": "MenuResetVolumeBoxes",
+     "us_size": 80,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80141924",
+     "file_offset": 15148,
+     "size": 376,
+     "target_sha256": "21df6503c34ffe6312d4303de6c49b1381f0cfdabdba0e7bf17fe9c48970699a",
+     "name": "MenuWeaponsRemove",
+     "us_size": 376,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80141a9c",
+     "file_offset": 15524,
+     "size": 108,
+     "target_sha256": "b452233765caf853365a78734644e8bddae4f4d2e13b4cee23d37310d9ea909c",
+     "name": "MenuCloseBrightnessEditor",
+     "us_size": 108,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80141b08",
+     "file_offset": 15632,
+     "size": 236,
+     "target_sha256": "017ae40bf12869508cfcb9231e46dcd4985f7008a4aea8904dc246273a32fd72",
+     "name": "MenuClosePositionEditor",
+     "us_size": 236,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80141bf4",
+     "file_offset": 15868,
+     "size": 84,
+     "target_sha256": "73cb502b0d9a1b54b6102221c516ae33b69435b5961bcb4a4b5643cdda9f3d93",
+     "name": "MenuRefreshObjectiveSprites",
+     "us_size": 84,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80141c48",
+     "file_offset": 15952,
+     "size": 132,
+     "target_sha256": "1895e1a132706f5aea86ac91c48857e00e27a356587c59d1766c4223070c2d58",
+     "name": "MenuGetCheatFlags",
+     "us_size": 132,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80141ccc",
+     "file_offset": 16084,
+     "size": 228,
+     "target_sha256": "cb9b5ab268efaa0f0c7d1dd5ef511dd8bbf97f29dd9200eb4571af41449daae6",
+     "name": "MenuCheatCursorMove",
+     "us_size": 228,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80141db0",
+     "file_offset": 16312,
+     "size": 240,
+     "target_sha256": "080d2a1b5c1794ac8fec2b6300dc3a1636d0f168e4984deb8638d8786b0edd08",
+     "name": "MenuEnableCheat",
+     "us_size": 240,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80141ea0",
+     "file_offset": 16552,
+     "size": 236,
+     "target_sha256": "ce253b3a8303a4d20afade8d4529c0e8a32efcd9658f62f6f762496ae12b1804",
+     "name": "MenuDisableCheat",
+     "us_size": 236,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80141f8c",
+     "file_offset": 16788,
+     "size": 476,
+     "target_sha256": "6d97652575ed6b0e668a80249f8f650fc045f0300e71601d80498c216871717e",
+     "name": "MenuMoveAudioOptionCursor",
+     "us_size": 476,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80142168",
+     "file_offset": 17264,
+     "size": 196,
+     "target_sha256": "724f597aa46e96890b5bc40a21063559d8ad0e95700e0e57d315abbc20befeef",
+     "name": "MenuPreviewPositionalSound",
+     "us_size": 196,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014222c",
+     "file_offset": 17460,
+     "size": 72,
+     "target_sha256": "b67fbb950fc47e787923c8c469700cdbc6fcd6aeb01f867826e40433047b301d",
+     "name": "MenuStopAudio",
+     "us_size": 72,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80142274",
+     "file_offset": 17532,
+     "size": 144,
+     "target_sha256": "13d635978415990c5f3ebf290008413de5e5834397cd8e1cd9f8524c72ca6c1d",
+     "name": "MenuPreviewSpeech",
+     "us_size": 144,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80142304",
+     "file_offset": 17676,
+     "size": 164,
+     "target_sha256": "b4120f58995b43ccae249a7610d4c41daf32d2c69e20c7f865163a2f02aea21d",
+     "name": "MenuVolumeChange",
+     "us_size": 164,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801423a8",
+     "file_offset": 17840,
+     "size": 260,
+     "target_sha256": "5371f6d0d999eaa34686a91da65e3f5217a6d49252a497071b1d6038ec0801b9",
+     "name": "MenuAdjustAudioOption",
+     "us_size": 260,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801424ac",
+     "file_offset": 18100,
+     "size": 552,
+     "target_sha256": "000b9265adc3d92ae5991e8fd1e8b280f49e44feb605ecceab53d8d34923ecef",
+     "name": "MenuMoveJoyMapCursor",
+     "us_size": 580,
+     "similarity": 0.968
+    },
+    {
+     "address": "0x801426d4",
+     "file_offset": 18652,
+     "size": 100,
+     "target_sha256": "b7ed41320958217a78786d05f95a141c75107cdf8396bff1b08e28a95da88d93",
+     "name": "MenuMatchCheatCode",
+     "us_size": 100,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80142738",
+     "file_offset": 18752,
+     "size": 68,
+     "target_sha256": "75d64e1493b4be1bef3125cef14b39d333aa9fa2744fd053d4fa4ea85b9dd68c",
+     "name": "MenuJoyMapChanged",
+     "us_size": 68,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014277c",
+     "file_offset": 18820,
+     "size": 2312,
+     "target_sha256": "c63a3df5c9d3af706794359a4018b600607fe91a78c379281f4b0c1400288977",
+     "name": "MenuJoyMapHandleInput",
+     "us_size": 2312,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80143084",
+     "file_offset": 21132,
+     "size": 448,
+     "target_sha256": "b3c98cf415b049e5e079a7a85da6c4453b5e11b94acaaec73a6b38215eb8e7ee",
+     "name": "MenuApplyCheatCode",
+     "us_size": 448,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80143244",
+     "file_offset": 21580,
+     "size": 2472,
+     "target_sha256": "25fa23cb24edcaab7fede01de77365f1ade1f5f1a176ce4207ff33b06609941b",
+     "name": "MenuReadPad",
+     "us_size": 2472,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80143bec",
+     "file_offset": 24052,
+     "size": 816,
+     "target_sha256": "e8fc61baaaf6481712fc3459d6e62a04826b29b56097a9b1014fe8311a11c93b",
+     "name": "MenuLoadWeaponDescriptions",
+     "us_size": 816,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80143f1c",
+     "file_offset": 24868,
+     "size": 344,
+     "target_sha256": "00ad35c396e04e83efbdc519587dba74f189304f0be3eeaa5134881914a13476",
+     "name": "MenuWeaponsInit",
+     "us_size": 344,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80144074",
+     "file_offset": 25212,
+     "size": 976,
+     "target_sha256": "3864694af61ffad96a621efc29eaa0d0af4c16380b4d62f4ba8a9439e1593139",
+     "name": "MenuMapUpdatePlayerArrow",
+     "us_size": 976,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80144444",
+     "file_offset": 26188,
+     "size": 284,
+     "target_sha256": "b4a96d31924df5c7ecec2840b4500ffda38521bc4ba60b1e847aa440394c1d54",
+     "name": "MenuStreamNextMapTexture",
+     "us_size": 284,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80144560",
+     "file_offset": 26472,
+     "size": 920,
+     "target_sha256": "1f940736bcb8ef34dbbd13a0aac28800b940230d9ed1f5c97924061b1f624f2f",
+     "name": "MenuMapInit",
+     "us_size": 920,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801448f8",
+     "file_offset": 27392,
+     "size": 828,
+     "target_sha256": "cf3ddd230a036eb32b2de6accc62efb2240480f2218b223a5f1ac98c673205a2",
+     "name": "MenuBuildPrimaryObjectiveList",
+     "us_size": 828,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80144c34",
+     "file_offset": 28220,
+     "size": 596,
+     "target_sha256": "6d41709999bab94c2f774513833cccefa7ff7d2e434d7a4c41e664641e961fd0",
+     "name": "MenuBuildObjectiveList",
+     "us_size": 596,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80144e88",
+     "file_offset": 28816,
+     "size": 148,
+     "target_sha256": "53819df088e75bfcf188de8e05d750fdc251b6df01b8ed10e8f37d26ebf0e158",
+     "name": "MenuBuildBriefingList",
+     "us_size": 148,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80144f1c",
+     "file_offset": 28964,
+     "size": 436,
+     "target_sha256": "66726cd091215a362f25dac16a78fb48c9f24a1bf00e009271e60740c47df206",
+     "name": "MenuOpenPositionEditor",
+     "us_size": 436,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801450d0",
+     "file_offset": 29400,
+     "size": 244,
+     "target_sha256": "9dd26607910b0b8d2be2d3c016cc4e871d6f107f418cd35c75b73dd59467ed5a",
+     "name": "MenuShowCheatStates",
+     "us_size": 244,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801451c4",
+     "file_offset": 29644,
+     "size": 172,
+     "target_sha256": "d8c5b2f837e7907e834da1c187f58351cb85a457862e27fa41c6b60ee093b994",
+     "name": "MenuInitializeVolumeBoxes",
+     "us_size": 172,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80145270",
+     "file_offset": 29816,
+     "size": 24,
+     "target_sha256": "e4769f7a3dfdb03e7b69d0d5505bf42b13398a174fbd8cb6e17bc121735063b7",
+     "name": "MenuSelectCurrentLevel",
+     "us_size": 24,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80145288",
+     "file_offset": 29840,
+     "size": 348,
+     "target_sha256": "91d7ec3e924198bb3931ded97bdba6ad0b93e7453caf84ab9c29304e41e3bc6f",
+     "name": "MenuSetupJoyMapItems",
+     "us_size": 348,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801453e4",
+     "file_offset": 30188,
+     "size": 296,
+     "target_sha256": "030f4a0dc01454199813e0c13d2d400d47f3b608e24704e9df725b7e0c07b80f",
+     "name": "MenuOpenBrightnessEditor",
+     "us_size": 296,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014550c",
+     "file_offset": 30484,
+     "size": 772,
+     "target_sha256": "b7f2d5bbb87646d61821c9b4fff5c8f6b78da07a1b7f194baa4d3c6111e711de",
+     "name": "MenuStepHighlight",
+     "us_size": 772,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80145810",
+     "file_offset": 31256,
+     "size": 960,
+     "target_sha256": "b6a766345821e3b211d3ae69c1ae6ee81647e048ca54b4f54f981f14f2f4ce66",
+     "name": "MenuOpen",
+     "us_size": 1080,
+     "similarity": 0.941
+    },
+    {
+     "address": "0x80145bd0",
+     "file_offset": 32216,
+     "size": 196,
+     "target_sha256": "f400c862bd4c3b044a9a2740d55e84eee7492a5acd44f8112fff262e731cee69",
+     "name": "MenuResetState",
+     "us_size": 196,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80145c94",
+     "file_offset": 32412,
+     "size": 804,
+     "target_sha256": "88794574b0ce6f738bdfa01877a855c6246908a96c8466dc71853bb61fd0d647",
+     "name": "MenuClose",
+     "us_size": 804,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80145fb8",
+     "file_offset": 33216,
+     "size": 1004,
+     "target_sha256": "d458af39d45ba1a9e037357b7a3de708eefbd384d623ce4bd2297a0df548d5b8",
+     "name": "MenuBuildItems",
+     "us_size": 912,
+     "similarity": 0.864
+    },
+    {
+     "address": "0x801463a4",
+     "file_offset": 34220,
+     "size": 304,
+     "target_sha256": "9f17058348dd6725168fa99713547c5c680a7c0e4e026fe2a143cf5d1e8740ef",
+     "name": "MenuExecute",
+     "us_size": 304,
+     "similarity": 1.0
+    }
+   ],
+   "us_routines_absent": []
+  },
+  {
+   "bank": "MOVIE",
+   "load_address": "0x8013ddf8",
+   "file_sha256": "37dfc8167074641aeaa9a6666ab4754afdf473bd2190e684eaa6ad8cc55c5368",
+   "file_bytes": 21784,
+   "code_start": 512,
+   "code_end": 5024,
+   "functions": [
+    {
+     "address": "0x8013dff8",
+     "file_offset": 512,
+     "size": 112,
+     "target_sha256": "1f8b5ad3c944234fd2660c21f367f6a992a23937b3e19a61ce71260308571cba",
+     "name": "MovieStreamStart",
+     "us_size": 112,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013e068",
+     "file_offset": 624,
+     "size": 72,
+     "target_sha256": "53a50cb15c2b24edbd01f0b1d20661770d3e5b9e08ec6627ad6cec674359d7a3",
+     "name": "MovieRestartStream",
+     "us_size": 72,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013e0b0",
+     "file_offset": 696,
+     "size": 744,
+     "target_sha256": "e45e9e244c5710bb75fb765dfec3e4a4dabcbd25bb1f7d9ce1800fd8196a18f8",
+     "name": "MovieSetupDecode",
+     "us_size": 744,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013e398",
+     "file_offset": 1440,
+     "size": 528,
+     "target_sha256": "224e5c0c78b849471d8ae34982f75f8f1d180bfcd26d5aa5eeffab9e66d67043",
+     "name": "MovieGetStreamFrame",
+     "us_size": 528,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013e5a8",
+     "file_offset": 1968,
+     "size": 132,
+     "target_sha256": "b8ef9d4255d5eb67bb67f5f853349a45b76b9983e7181a0229daaa869cad872d",
+     "name": "MovieDecodeFrame",
+     "us_size": 132,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013e62c",
+     "file_offset": 2100,
+     "size": 156,
+     "target_sha256": "85f533766cf8302335314d267598061e20bdbc8c27d623b5002af2cf37f9f327",
+     "name": "MovieStartDecode",
+     "us_size": 156,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013e6c8",
+     "file_offset": 2256,
+     "size": 284,
+     "target_sha256": "8b7400a0101f939bd290f880e613b29142301be2fd4d62ff1391953db17758b4",
+     "name": "MovieOutCallback",
+     "us_size": 284,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013e7e4",
+     "file_offset": 2540,
+     "size": 312,
+     "target_sha256": "954844bffbc0c096837e3e3ba254360ee7bcc44c47dcec8f1e5b48970c9c8e3b",
+     "name": "MovieReadFrame",
+     "us_size": 312,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013e91c",
+     "file_offset": 2852,
+     "size": 244,
+     "target_sha256": "2c58f3d1bf649e72681cbea9cf8a3d4ec5c2824957272677e9f213e99504a78b",
+     "name": "MovieStartFrame",
+     "us_size": 244,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013ea10",
+     "file_offset": 3096,
+     "size": 16,
+     "target_sha256": "843246377eed1d7c612371156b1d9994916892eff80ad360ec5f25723a265afc",
+     "name": "MovieSetLoopFlag",
+     "us_size": 16,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013ea20",
+     "file_offset": 3112,
+     "size": 36,
+     "target_sha256": "8a50dda99554d47a3f494a07ac8c322ed0457c850bae9f6e313818dfb2bb58a2",
+     "name": "MovieSetDoubleDecodeBuffers",
+     "us_size": 36,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013ea44",
+     "file_offset": 3148,
+     "size": 16,
+     "target_sha256": "e7d4c6c16798eaa48895d389a7b338ee80e3f16fcd70c0b22c21420165edf177",
+     "name": "MovieSetStreamBufferNumSectors",
+     "us_size": 16,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013ea54",
+     "file_offset": 3164,
+     "size": 596,
+     "target_sha256": "3c50d403e08338d02c7bbd41e181c0686c4f9a5841a169cd44b8cfe5efbbfef3",
+     "name": "MovieOpen",
+     "us_size": 596,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013eca8",
+     "file_offset": 3760,
+     "size": 152,
+     "target_sha256": "67bf11d72959e5e38dd6daa23423a6cf7ce07dc9ea347b9c779b81a16dc0101c",
+     "name": "MovieRewind",
+     "us_size": 152,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013ed40",
+     "file_offset": 3912,
+     "size": 580,
+     "target_sha256": "13b77dff25c79a1035a9b25a6c5da4f8654c49f6f2315ebc083a78815f95655d",
+     "name": "MoviePlayNextFrame",
+     "us_size": 580,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013ef84",
+     "file_offset": 4492,
+     "size": 128,
+     "target_sha256": "42558df80a7a9132b017f6a5bdb15fd78c032ebcdf9c7d840fee3bfe4991055c",
+     "name": "MovieWaitTillFinishDrawFrame",
+     "us_size": 128,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013f004",
+     "file_offset": 4620,
+     "size": 108,
+     "target_sha256": "280d844cfdb15f61dae7f70236a2f05fba72bc0065966334bbf7a4c8fb030cd2",
+     "name": "MoviePause",
+     "us_size": 108,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013f070",
+     "file_offset": 4728,
+     "size": 76,
+     "target_sha256": "98f1b0468541aeef90c4733cf39e102054591f06b52fc3ea86bc9f600660e64e",
+     "name": "MovieUnpause",
+     "us_size": 76,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013f0bc",
+     "file_offset": 4804,
+     "size": 92,
+     "target_sha256": "3cb7dd58253c2d59faa5c635d1732ed27c40adc1416c23d59b790eafc5e20ff2",
+     "name": "MovieClose",
+     "us_size": 92,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8013f118",
+     "file_offset": 4896,
+     "size": 128,
+     "target_sha256": "53a053acfc5d3667d2919227b4bace6b349abb7a9e3af0e1d29da5aacb1e3f56",
+     "name": "EGSMovieWaitTillFinishDrawFrame",
+     "us_size": 128,
+     "similarity": 1.0
+    }
+   ],
+   "us_routines_absent": []
+  },
+  {
+   "bank": "MUSEUM",
+   "load_address": "0x80146df8",
+   "file_sha256": "445219885736be2c77223e5a0c4e43d3a89baccbcc94c091cec0132a759d8914",
+   "file_bytes": 5920,
+   "code_start": 984,
+   "code_end": 5604,
+   "functions": [
+    {
+     "address": "0x801471d0",
+     "file_offset": 984,
+     "size": 136,
+     "target_sha256": "3c8ed4298f080e048b5b1f4d79faf7cfc77a7df8369bdebad90851a5c87c7ca9",
+     "name": "MuseumReleaseMoverAndClearCallbacks",
+     "us_size": 136,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147258",
+     "file_offset": 1120,
+     "size": 316,
+     "target_sha256": "6aef5a45dfce10ba06ed8b215bafeecebfe7c90af3ed31a882c667d433367a54",
+     "name": "MuseumNpcInteraction",
+     "us_size": 316,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147394",
+     "file_offset": 1436,
+     "size": 92,
+     "target_sha256": "59a2eb469a4afbc8d391760726b4ad154a9dfea0d4b75bd54c730e3315175ecb",
+     "name": "MuseumOnPlayerContact",
+     "us_size": 92,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801473f0",
+     "file_offset": 1528,
+     "size": 188,
+     "target_sha256": "db1129bb4443de7b331aef0a41fe8bc440adedccab3598c312fd7036eb0e1dbb",
+     "name": "MuseumNpcKilled",
+     "us_size": 188,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801474ac",
+     "file_offset": 1716,
+     "size": 44,
+     "target_sha256": "e465d9158a137050b89a5638ef8b897d431b39af4e37de7118beeb577732f59c",
+     "name": "MuseumPlaySong12",
+     "us_size": 44,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801474d8",
+     "file_offset": 1760,
+     "size": 36,
+     "target_sha256": "180027c846f4308c3e912eabbd72c2370b4df1649aca1051e4f2e31248efe5fb",
+     "name": "MuseumStopSong12",
+     "us_size": 36,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801474fc",
+     "file_offset": 1796,
+     "size": 56,
+     "target_sha256": "0e2213746e62a186371f641ac7883fbfacca6aa7308b230bad33660ccdff2f7d",
+     "name": "MuseumMissionNotFailed",
+     "us_size": 56,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147534",
+     "file_offset": 1852,
+     "size": 76,
+     "target_sha256": "5ebfa5d9253247ffef333ffe46591463de6be323c843d043441ee1303e20254b",
+     "name": "MuseumQueueNpcInteraction",
+     "us_size": 76,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147580",
+     "file_offset": 1928,
+     "size": 264,
+     "target_sha256": "e764cf00dea77c960c032bc7f24ff054848359c7ed87bdef02aabedc3f7f18e7",
+     "name": "MuseumSwitchUse",
+     "us_size": 264,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147688",
+     "file_offset": 2192,
+     "size": 120,
+     "target_sha256": "df37b861f7ab0b7aa689a7baec6a550fcddc27e4a0d1387a11466fe6c1a1d438",
+     "name": "MuseumLinkedObjectReady",
+     "us_size": 120,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147700",
+     "file_offset": 2312,
+     "size": 120,
+     "target_sha256": "1abf5711bcf075a7c9f393f87b51474675c2a41ba8ba892fde95a540957034b9",
+     "name": "MuseumNpcStartMovie",
+     "us_size": 120,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147778",
+     "file_offset": 2432,
+     "size": 208,
+     "target_sha256": "3835a4b3c6ad709ebad65b681c19707aef8e361b7acb4cacea3ead72ebdbb6e0",
+     "name": "MuseumGuardSurrender",
+     "us_size": 208,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147848",
+     "file_offset": 2640,
+     "size": 68,
+     "target_sha256": "365eb9b0932edeefda2712e1a33d32bb28be136ff89c8c9de783e2dbed8dc3b2",
+     "name": "MuseumObjectMode",
+     "us_size": 68,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014788c",
+     "file_offset": 2708,
+     "size": 136,
+     "target_sha256": "b04efedf8571ffecf37719b37fc9fe9589060afbd26ff6e91701fb12a1922aa3",
+     "name": "MuseumLockCodeMessage",
+     "us_size": 136,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147914",
+     "file_offset": 2844,
+     "size": 204,
+     "target_sha256": "f3e52a23e551d884f5e15a4ffaede5db611771a5a40c6dce6643831d0ea1ecbb",
+     "name": "MuseumUseText",
+     "us_size": 204,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801479e0",
+     "file_offset": 3048,
+     "size": 324,
+     "target_sha256": "d3a18f68ca5b6030467ae6b36254170ccea644a87b9bb6b8911fd1ce71317bc8",
+     "name": "MuseumUseLevSpecObj",
+     "us_size": 324,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147b24",
+     "file_offset": 3372,
+     "size": 84,
+     "target_sha256": "3872c79adf586328920399eede8ec37c287e1240d6b50ae57496f3a469dc5cb4",
+     "name": "MuseumWeaponCheck",
+     "us_size": 84,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147b78",
+     "file_offset": 3456,
+     "size": 1500,
+     "target_sha256": "36bb579197876c7254b39c11e5946514fa182db2d5ac1e4911afe9fd0a82796e",
+     "name": "MuseumLevelInit",
+     "us_size": 1500,
+     "similarity": 0.987
+    },
+    {
+     "address": "0x80148154",
+     "file_offset": 4956,
+     "size": 8,
+     "target_sha256": "6d64edf91449c1b17746c1ef18afa2eb25c70bdf1322ab3df5a2630993b7e2f1",
+     "name": "MuseumNoOp",
+     "us_size": 8,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014815c",
+     "file_offset": 4964,
+     "size": 640,
+     "target_sha256": "a379a1b5bb822e4745a7bd0529221c2d185e915dc5e1cda864f78613fa22cb23",
+     "name": "TGTMUSEUMObjDispatch",
+     "us_size": 640,
+     "similarity": 1.0
+    }
+   ],
+   "us_routines_absent": []
+  },
+  {
+   "bank": "MUSEUM2",
+   "load_address": "0x80146df8",
+   "file_sha256": "0e4d2e7ed1e400cbfbc82691b6a8c383d19d11cbc284ad82117a93d82e217936",
+   "file_bytes": 5928,
+   "code_start": 736,
+   "code_end": 5356,
+   "functions": [
+    {
+     "address": "0x801470d8",
+     "file_offset": 736,
+     "size": 60,
+     "target_sha256": "af30c993aeb08d4737cc0ce3e4ba592104b55ed2a733b546ce9e607f02823451",
+     "name": "Museum2InitTextureAnimation0",
+     "us_size": 60,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147114",
+     "file_offset": 796,
+     "size": 64,
+     "target_sha256": "f3923c0eb9524975bd5071c2344a3d127c872c3561f3b1b6212b5b4f009f8b3c",
+     "name": "Museum2InitTextureAnimation5",
+     "us_size": 64,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147154",
+     "file_offset": 860,
+     "size": 64,
+     "target_sha256": "fc5071df60ea277f3cd632545c43e37bafa98e927f8d799d578c4fb28451e262",
+     "name": "Museum2InitTextureAnimation1",
+     "us_size": 64,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147194",
+     "file_offset": 924,
+     "size": 64,
+     "target_sha256": "9d8b0897ef7523d5364ac9e252a5c2c8456abb67b0d5ed25778b6105d3374b23",
+     "name": "Museum2InitTextureAnimation3",
+     "us_size": 64,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801471d4",
+     "file_offset": 988,
+     "size": 64,
+     "target_sha256": "9de14a7774addaf022ad9869eddf72c429edf05e41698ae87c47727b704e6668",
+     "name": "Museum2InitTextureAnimation2",
+     "us_size": 64,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147214",
+     "file_offset": 1052,
+     "size": 76,
+     "target_sha256": "235bdb855505b44e0688e110e29a3bd7be5da094be8b22f090ddbb6c5d004320",
+     "name": "Museum2SoundObject",
+     "us_size": 76,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147260",
+     "file_offset": 1128,
+     "size": 224,
+     "target_sha256": "2b1efd4bbea7b3b7c887d930fecd18ea7cc453c8bbdc2af42c4518d023a63f97",
+     "name": "Museum2GuardKilled",
+     "us_size": 224,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147340",
+     "file_offset": 1352,
+     "size": 224,
+     "target_sha256": "76a3c27dc1f76f51f32dfe2ffacf3eaae323003d5cf6e79e7611849febe0c7c8",
+     "name": "Museum2StartAlarm",
+     "us_size": 224,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147420",
+     "file_offset": 1576,
+     "size": 68,
+     "target_sha256": "0b39a4900f5adeedc384c529b77ace2ae3d40571b62e6a5e69ffadc98dc16c76",
+     "name": "Museum2ClearObjectiveFlag",
+     "us_size": 68,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147464",
+     "file_offset": 1644,
+     "size": 44,
+     "target_sha256": "e465d9158a137050b89a5638ef8b897d431b39af4e37de7118beeb577732f59c",
+     "name": "Museum2StartGenerator",
+     "us_size": 44,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147490",
+     "file_offset": 1688,
+     "size": 36,
+     "target_sha256": "180027c846f4308c3e912eabbd72c2370b4df1649aca1051e4f2e31248efe5fb",
+     "name": "Museum2StopChannel",
+     "us_size": 36,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801474b4",
+     "file_offset": 1724,
+     "size": 108,
+     "target_sha256": "2b9cb0c8dfe1ff2855db47252dd474c6712346d7c499353f889f40ca670dd383",
+     "name": "Museum2ObjectiveCheck",
+     "us_size": 108,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147520",
+     "file_offset": 1832,
+     "size": 52,
+     "target_sha256": "ccda498ea8849193df443c866c3090cb8bec0cd25c50b88bf1c70bf75ded028d",
+     "name": "Museum2TriggerOnId",
+     "us_size": 52,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147554",
+     "file_offset": 1884,
+     "size": 72,
+     "target_sha256": "f8e3409ed95023b382413ec60d8fe4063ea61208ef41366d06e233f51e95ad72",
+     "name": "Museum2ObjectiveOpen",
+     "us_size": 72,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014759c",
+     "file_offset": 1956,
+     "size": 188,
+     "target_sha256": "99bcf1099975ff65c8a0c87023a44a0e37a70cf915b4a45b2b8b69f03cae46f1",
+     "name": "Museum2ObjectMovie",
+     "us_size": 188,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147658",
+     "file_offset": 2144,
+     "size": 180,
+     "target_sha256": "c5f590b5d7868749a8bb1eed236d16a8be9e204ac845c6528d4f1f9f05ed40bc",
+     "name": "Museum2CameraCut",
+     "us_size": 180,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014770c",
+     "file_offset": 2324,
+     "size": 16,
+     "target_sha256": "b5d8977c912598898612222de41f90fbd00a11fc3637ecc622362810a5ff52fa",
+     "name": "Museum2LockedMessage",
+     "us_size": 16,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014771c",
+     "file_offset": 2340,
+     "size": 188,
+     "target_sha256": "76cd4446fb128e2cccf60af7883dccbb4028d66579ae5d407f113e97bb582722",
+     "name": "Museum2UseString",
+     "us_size": 188,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801477d8",
+     "file_offset": 2528,
+     "size": 184,
+     "target_sha256": "08c69948d0e6314d4f84a5d5c42d2210aaac13a194049ae499a71231cd99ab1d",
+     "name": "Museum2UpdateObjective",
+     "us_size": 184,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147890",
+     "file_offset": 2712,
+     "size": 156,
+     "target_sha256": "07b6f48509297b325c1e5b107e6dae168289d35591fbba802b2362b1af3990fa",
+     "name": "Museum2DisarmGuard",
+     "us_size": 156,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014792c",
+     "file_offset": 2868,
+     "size": 212,
+     "target_sha256": "4930b60986480e2685c0af4ab73dd8e7de314eaf2e08bb306bf98935f80dcd76",
+     "name": "Museum2GuardDefeated",
+     "us_size": 212,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147a00",
+     "file_offset": 3080,
+     "size": 324,
+     "target_sha256": "f157aea84eeb5ac7552cc6f9dddec0002a50089eed068fb8e66223812e300e65",
+     "name": "Museum2GuardEvent",
+     "us_size": 324,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147b44",
+     "file_offset": 3404,
+     "size": 176,
+     "target_sha256": "43d924fa6914c775a4841caaadbf23580891f04223089a7e6fbd59084a0048b7",
+     "name": "Museum2GuardHit",
+     "us_size": 176,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147bf4",
+     "file_offset": 3580,
+     "size": 76,
+     "target_sha256": "047b554a6ba0599668fa6037813eba9e6c1b5e09827914b6bdef188a2af55aa9",
+     "name": "Museum2ObjectiveOpenForId",
+     "us_size": 76,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147c40",
+     "file_offset": 3656,
+     "size": 1144,
+     "target_sha256": "ae790872765d6de446d6d0b74a4156070a2ab33c0609c1aa2be51e44ef34c0b5",
+     "name": "Museum2LevelInit",
+     "us_size": 1144,
+     "similarity": 0.993
+    },
+    {
+     "address": "0x801480b8",
+     "file_offset": 4800,
+     "size": 556,
+     "target_sha256": "569fb26d9f202f537ef7cab2fd3320b3e3cfae493b27cff1ee97a31c21e04344",
+     "name": "TGTMUSEUM2ObjDispatch",
+     "us_size": 556,
+     "similarity": 1.0
+    }
+   ],
+   "us_routines_absent": []
+  },
+  {
+   "bank": "PARK",
+   "load_address": "0x80146df8",
+   "file_sha256": "4323a140cfb8b052d00c78c34aa8ada8b6ce8f23d8e5419777f37d40670c65ab",
+   "file_bytes": 14500,
+   "code_start": 1128,
+   "code_end": 9712,
+   "functions": [
+    {
+     "address": "0x80147260",
+     "file_offset": 1128,
+     "size": 84,
+     "target_sha256": "2fe1928dd9794fc7359131cb9bbf0ab13ea5ba34e16fcfa79997eeca75902926",
+     "name": "ParkObjectivesRemaining",
+     "us_size": 124,
+     "similarity": 0.538
+    },
+    {
+     "address": "0x801472b4",
+     "file_offset": 1212,
+     "size": 304,
+     "target_sha256": "cc311041e1fc7c3b4134bcbcbc312adbe3ede66c5ecdc886589752228d3ca457",
+     "name": "ParkDetonateBombs",
+     "us_size": 304,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801473e4",
+     "file_offset": 1516,
+     "size": 300,
+     "target_sha256": "98c966972def9f46cb3b9883f9ea97daf269bae97de7afad327df45c1f394268",
+     "name": "ParkObjectDamaged",
+     "us_size": 300,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147510",
+     "file_offset": 1816,
+     "size": 52,
+     "target_sha256": "dcb69321857cf7705373d06bba42a0cd78a7c4a722c31399c2a6f7536e6c432c",
+     "name": "ParkCompleteObjective1",
+     "us_size": 52,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147544",
+     "file_offset": 1868,
+     "size": 184,
+     "target_sha256": "14c0f2847a74d6dd268e0dfaeef6fe8b06325206ee18ee7cbd76018a73a958d1",
+     "name": "ParkHostageTakerStart",
+     "us_size": 184,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801475fc",
+     "file_offset": 2052,
+     "size": 736,
+     "target_sha256": "0e6ed963a3e4c35fe280ea541fe3468050d74aaaa2d3ee6e4f6814c0b6ea086d",
+     "name": "ParkObjectKilled",
+     "us_size": 736,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801478dc",
+     "file_offset": 2788,
+     "size": 124,
+     "target_sha256": "dd234b3420e312a614351150656ee25ff02accc07bcba966b441c88cf87b6099",
+     "name": "ParkExitCheck",
+     "us_size": 124,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147958",
+     "file_offset": 2912,
+     "size": 48,
+     "target_sha256": "2a2b7e55e4cf666b399590b4068a58bcfec2198d7949f259fc558ccd03b4c15c",
+     "name": "ParkStopSongs22_23",
+     "us_size": 48,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147988",
+     "file_offset": 2960,
+     "size": 56,
+     "target_sha256": "f19867fd3c3ecedf21eb1621da9fe6498f40c1ceefb8fe7580f0a9d9f8fdab43",
+     "name": "ParkPlaySongs22_23",
+     "us_size": 56,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801479c0",
+     "file_offset": 3016,
+     "size": 96,
+     "target_sha256": "835d660e9adcae419b263a193ad027bd83ebece4f8d97185228955d4c11b90dc",
+     "name": "ParkNpcTrigger",
+     "us_size": 96,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147a20",
+     "file_offset": 3112,
+     "size": 564,
+     "target_sha256": "27a692cd545e8fd6c4e1607d58739c5a643003292a449e84a65aed2a713e4a64",
+     "name": "ParkBombDefused",
+     "us_size": 548,
+     "similarity": 0.957
+    },
+    {
+     "address": "0x80147c54",
+     "file_offset": 3676,
+     "size": 260,
+     "target_sha256": "fd269b4f7888cb73dde01e89fb4e511784b5941f222fc4470f308582848c4412",
+     "name": "ParkMeixingContact",
+     "us_size": 260,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147d58",
+     "file_offset": 3936,
+     "size": 152,
+     "target_sha256": "3869b37cdf7591dca6f8b48e2785563ade183268bb7399e2a864378ad4952ed5",
+     "name": "ParkQuipCheck",
+     "us_size": 152,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147df0",
+     "file_offset": 4088,
+     "size": 256,
+     "target_sha256": "f49a04518c9ff7d6864b1d310c6ca6d53b0ffecd406a8a71af5a93df7bfc12c2",
+     "name": "iMuseumInit",
+     "us_size": 256,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147ef0",
+     "file_offset": 4344,
+     "size": 32,
+     "target_sha256": "b476678d6b60edebdbd760abb23d6f617f355566b16e0aecdc3b6c8cc19fadd7",
+     "name": "ParkForwardByteArg",
+     "us_size": 32,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147f10",
+     "file_offset": 4376,
+     "size": 36,
+     "target_sha256": "468dd86556f5b91323016a74192e7ed86f90344dda83b21e3831f0c744e18c3b",
+     "name": "ParkCommArrayMessage",
+     "us_size": 36,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147f34",
+     "file_offset": 4412,
+     "size": 1880,
+     "target_sha256": "ab4005907697d031a03698b8c79ceeca0195f52e1e3ee94b23bb2b5ba0ebcc3d",
+     "name": "iParkInit",
+     "us_size": 1880,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014868c",
+     "file_offset": 6292,
+     "size": 208,
+     "target_sha256": "18e6d4253e3589404fcec401974fd1d70a3bf9d5bebad1633ee3f03d79d958ef",
+     "name": "ParkUpdatePhaseVector",
+     "us_size": 208,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014875c",
+     "file_offset": 6500,
+     "size": 144,
+     "target_sha256": "0979f12b9bcb57f7643cf7b46823a872ca3c00514abd2a233cf4c021cad06514",
+     "name": "ParkUpdateSineOffset",
+     "us_size": 144,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801487ec",
+     "file_offset": 6644,
+     "size": 344,
+     "target_sha256": "f59df5dace2a1403090069c3e483b4cf38f36e820433b5c32ba241a9f04a62ce",
+     "name": "ParkInitializeParticles",
+     "us_size": 344,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148944",
+     "file_offset": 6988,
+     "size": 1824,
+     "target_sha256": "5cf9d1202c2d8a66769fd62811e72a42c975d45de631281c9df6a2cc7a5886ec",
+     "name": "ParkParticleDisplayRain",
+     "us_size": 1824,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80149064",
+     "file_offset": 8812,
+     "size": 900,
+     "target_sha256": "dbe01b9b6e97171185a5e85dc8349afc7f77cff8c036216f18d35783af810679",
+     "name": "ParkPlayerSplash",
+     "us_size": 900,
+     "similarity": 1.0
+    }
+   ],
+   "us_routines_absent": []
+  },
+  {
+   "bank": "PARK2",
+   "load_address": "0x80146df8",
+   "file_sha256": "4c448e1858d5f094c2ffe775b8e11b05960503a784ad8d1ef6481ad0dd1f0184",
+   "file_bytes": 23264,
+   "code_start": 784,
+   "code_end": 10132,
+   "functions": [
+    {
+     "address": "0x80147108",
+     "file_offset": 784,
+     "size": 128,
+     "target_sha256": "03282be2d09f5707772a456957694c0a144ad4b33792e8805a83be0a302f0bc7",
+     "name": "Park2SpawnObjectBlast",
+     "us_size": 128,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147188",
+     "file_offset": 912,
+     "size": 260,
+     "target_sha256": "6236e0d6f7e8ecea2871bac627bef9b5a48ed249e61b11a3db0c1e4d6057dc03",
+     "name": "Park2TriggerLinkedBlast",
+     "us_size": 260,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014728c",
+     "file_offset": 1172,
+     "size": 44,
+     "target_sha256": "03ce6e7cd21a9fc211bdd033cfb4ebc745d23096c57d6e0381d61d60bd3cf9e4",
+     "name": "Park2PlayEncounterLine",
+     "us_size": 44,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801472b8",
+     "file_offset": 1216,
+     "size": 56,
+     "target_sha256": "eec9685bb37be484bdc0f7182b318ce4d48777ff607870f617f9cc4b6baa9c76",
+     "name": "Park2BombDamaged",
+     "us_size": 56,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801472f0",
+     "file_offset": 1272,
+     "size": 408,
+     "target_sha256": "739fc2f8ec84ac5036f03df8487f0e0763ebca84502c2adb19b792a51299ee34",
+     "name": "Park2ObjectTrigger",
+     "us_size": 408,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147488",
+     "file_offset": 1680,
+     "size": 80,
+     "target_sha256": "36f480657f673c10ed678e88c204816efbbd73d4a71b9bad05bfa2709ca23f43",
+     "name": "Park2MessageOnCode",
+     "us_size": 80,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801474d8",
+     "file_offset": 1760,
+     "size": 372,
+     "target_sha256": "e17cdc00d08513b9eaa16ce4a5be13221b6d7139e7e0a42836f95f25dc9a4446",
+     "name": "iPark2Init",
+     "us_size": 372,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014764c",
+     "file_offset": 2132,
+     "size": 40,
+     "target_sha256": "27e123fc776a3752db603b1a9273a8346ba8d7f9d5a045ace1b191d0a936e1e9",
+     "name": "Park2InitState",
+     "us_size": 40,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147674",
+     "file_offset": 2172,
+     "size": 212,
+     "target_sha256": "07bbe5dfac756153fb80b8283cdbc1c9487cd624796e3b8b6675e3a9cf3a4743",
+     "name": "BossCASInit",
+     "us_size": 212,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147748",
+     "file_offset": 2384,
+     "size": 236,
+     "target_sha256": "39937c981bd5b99b7bbef4d86435bbdd6040b1d4f2b2043e63233b3b280509a7",
+     "name": "Park2BossAttackTimer",
+     "us_size": 236,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147834",
+     "file_offset": 2620,
+     "size": 1580,
+     "target_sha256": "2a7fd21f4ef7a236d65c7562b2437737406f869201acfc8c3f53a67a906364ad",
+     "name": "BOSSObjDispatch",
+     "us_size": 1580,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147e60",
+     "file_offset": 4200,
+     "size": 432,
+     "target_sha256": "710d1d9b1ce4603353a2121e8ee6bf557c49e1a18d672e7fad672d4402222be4",
+     "name": "Park2InitializeDisplayPools",
+     "us_size": 432,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148010",
+     "file_offset": 4632,
+     "size": 684,
+     "target_sha256": "630d231743386e7316b0fed8e13627a2f0a80a1510223e3135b66018197e4c8f",
+     "name": "Park2RetireFireSegment",
+     "us_size": 684,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801482bc",
+     "file_offset": 5316,
+     "size": 2496,
+     "target_sha256": "b8acd0159dbe5b187f02c49f4f1f3f78497f6b4b14fd3cc53b0768382fbd7b0a",
+     "name": "Park2UpdateFlameJets",
+     "us_size": 2496,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148c7c",
+     "file_offset": 7812,
+     "size": 2320,
+     "target_sha256": "afd2fa6df7dc9f8f0df67e7397845bec7f7cc2a68c99cd127f88d1798787b3ee",
+     "name": "Park2FireFlameSegment",
+     "us_size": 2320,
+     "similarity": 1.0
+    }
+   ],
+   "us_routines_absent": []
+  },
+  {
+   "bank": "SUBWAY",
+   "load_address": "0x80146df8",
+   "file_sha256": "0768c478556db7c46b90f22e2f29bd968b3dcaca7b80c871187d69cba71186f9",
+   "file_bytes": 13636,
+   "code_start": 1620,
+   "code_end": 12808,
+   "functions": [
+    {
+     "address": "0x8014744c",
+     "file_offset": 1620,
+     "size": 112,
+     "target_sha256": "932aafba92a2ccbcf10da4d921ea2d8d1acd5f514de332f99cf2e2c71f5d2869",
+     "name": "SubwayStartTextureAnimations",
+     "us_size": 112,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801474bc",
+     "file_offset": 1732,
+     "size": 104,
+     "target_sha256": "0e9207dcc7762fc62606405b68b50a4423e79ea0eb8385f6533f774cdd3bb566",
+     "name": "SubwayStopTextureAnimations",
+     "us_size": 104,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147524",
+     "file_offset": 1836,
+     "size": 176,
+     "target_sha256": "99db5a3ae4227f9be0535e9944d2bb099e514064e9396765a30ca8e5deb8eeea",
+     "name": "SubwayFlashlightSetup",
+     "us_size": 176,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801475d4",
+     "file_offset": 2012,
+     "size": 600,
+     "target_sha256": "812f84521d895308186e97d2a1cb80cdcb4fc6e7b98a07c8f18ab0d2373d0e56",
+     "name": "SubwayBuildTrain",
+     "us_size": 600,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014782c",
+     "file_offset": 2612,
+     "size": 332,
+     "target_sha256": "4062f44c4b2f52da56c3d47ddff4a77fccf13be2144a623731a5421850dfb020",
+     "name": "SubwayNearestTrainFlags",
+     "us_size": 332,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147978",
+     "file_offset": 2944,
+     "size": 2260,
+     "target_sha256": "8c6f6c0388bfa672f169a7a0ba8c4c31136c4d3177e9a080c29c1ded03b9bf54",
+     "name": "TRAINObjDispatch",
+     "us_size": 2260,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014824c",
+     "file_offset": 5204,
+     "size": 336,
+     "target_sha256": "463d8439c62b60db8f25c4467db90d4b883c6154574c58dd4eb9d75e101922f8",
+     "name": "SubwayResetGroup",
+     "us_size": 336,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014839c",
+     "file_offset": 5540,
+     "size": 256,
+     "target_sha256": "4280f6fffda5a0da1ed62f9667646cffb7a85eacfbfd872d2433963867e7aaba",
+     "name": "SubwayParkTrains",
+     "us_size": 256,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014849c",
+     "file_offset": 5796,
+     "size": 288,
+     "target_sha256": "3d311d715af38ee48496c594d87a53fc03101928a514bdfd8d10f97c49078c74",
+     "name": "SubwayReleaseTrains",
+     "us_size": 288,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801485bc",
+     "file_offset": 6084,
+     "size": 192,
+     "target_sha256": "54ee56daa997c5b76f596e97f27531fbf19225d27ed8be4bc61172e1a5d814b1",
+     "name": "SubwayObjectiveResult",
+     "us_size": 192,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014867c",
+     "file_offset": 6276,
+     "size": 276,
+     "target_sha256": "5f74c10827deac4de42eb7047e4d6a38bc3cacf4ac756c6a4e685c0574913950",
+     "name": "SubwayCopDamaged",
+     "us_size": 276,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148790",
+     "file_offset": 6552,
+     "size": 524,
+     "target_sha256": "5f5127cf1cf8d70ac047eb61ae483b797694597674cc07d2d33613bcd3127b25",
+     "name": "SubwayTrainHitGuards",
+     "us_size": 524,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014899c",
+     "file_offset": 7076,
+     "size": 868,
+     "target_sha256": "6e9df8896aca6146910660f4949edb90802ddf6cf0ebaeca6b1897029e9968e4",
+     "name": "SubwayObjectKilled",
+     "us_size": 868,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148d00",
+     "file_offset": 7944,
+     "size": 124,
+     "target_sha256": "3397aaea8bc4236eeacbea92cb122040268e70d5b1a2dc2e272ec182cb0dd926",
+     "name": "SubwayExitCheck",
+     "us_size": 124,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148d7c",
+     "file_offset": 8068,
+     "size": 72,
+     "target_sha256": "337ee3d16638fc0ad2d531c7be7629fa005742bdb9a3041dc653048bade242a1",
+     "name": "SubwayStopSongs",
+     "us_size": 72,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148dc4",
+     "file_offset": 8140,
+     "size": 40,
+     "target_sha256": "775edab7534ec3fad0a9777696b6c9c9bc20be8a147007cdaec53c75507f9f41",
+     "name": "SubwayObjectiveInstructions",
+     "us_size": 40,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148dec",
+     "file_offset": 8180,
+     "size": 84,
+     "target_sha256": "f251147525050b477e5f6bf4424a68a773a25052c36f3dbb03afb7351fa0f77e",
+     "name": "SubwayCompleteObjective",
+     "us_size": 84,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148e40",
+     "file_offset": 8264,
+     "size": 208,
+     "target_sha256": "114128cdb3242d9cd7675535f468ad98acb48fe981bc4f6a113c4c9bba4aff06",
+     "name": "SubwaySwitchObjectiveResult",
+     "us_size": 208,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148f10",
+     "file_offset": 8472,
+     "size": 232,
+     "target_sha256": "0f1c09a84cefe26d2d9c2259fad7783a52d28213c72a1c9a3730f825a193d2f4",
+     "name": "SubwayWatchPlayer",
+     "us_size": 232,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148ff8",
+     "file_offset": 8704,
+     "size": 260,
+     "target_sha256": "41665a38da69ccafff27fdbb925e26d8d76a368d9bd71261944caef587ae9b3d",
+     "name": "SubwayQuipCheck",
+     "us_size": 260,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801490fc",
+     "file_offset": 8964,
+     "size": 504,
+     "target_sha256": "9e2edbff14cdc44efb10e0b8c3ee149de15946a396e985d1a4c8070f49f506e0",
+     "name": "SubwayPrepareExitMovie",
+     "us_size": 504,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801492f4",
+     "file_offset": 9468,
+     "size": 156,
+     "target_sha256": "67e5fa09ac4417d97951710183387b2ff0854d5d7435134e062cc37a98978706",
+     "name": "SubwayExitCallback",
+     "us_size": 156,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80149390",
+     "file_offset": 9624,
+     "size": 80,
+     "target_sha256": "89d02ebb3b9a906b560e1d7fa5604508d0c49a6b3ec48002f56c5c447f7fdd61",
+     "name": "SubwayShutdown",
+     "us_size": 80,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801493e0",
+     "file_offset": 9704,
+     "size": 236,
+     "target_sha256": "fce9b33d960ca0c7aca11e0b66a0f6bf48b07b682af64e50775ca7b47857aa35",
+     "name": "SubwayTunnelZone",
+     "us_size": 236,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801494cc",
+     "file_offset": 9940,
+     "size": 36,
+     "target_sha256": "567ed9715d54fc05a593a05164bb80322db7bada0b64ccf96ca759b88e7c19bc",
+     "name": "SubwayLockedMessage",
+     "us_size": 36,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801494f0",
+     "file_offset": 9976,
+     "size": 248,
+     "target_sha256": "accb3ead734bc08692c69c927472333b27aa2d81d16a487f93b20461cbf7fe27",
+     "name": "SubwayShowFacingMessage",
+     "us_size": 248,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801495e8",
+     "file_offset": 10224,
+     "size": 284,
+     "target_sha256": "de1a470d330e781ea93c4d1097a49404704756378875d66dc4a305fa050f02b8",
+     "name": "SubwayHandleUseMessage",
+     "us_size": 284,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80149704",
+     "file_offset": 10508,
+     "size": 2300,
+     "target_sha256": "d8084c3b5361b031ada49976858850a5f9fe58f19e73c70f014be66ef9662f9d",
+     "name": "iSubwayInit",
+     "us_size": 2300,
+     "similarity": 0.997
+    }
+   ],
+   "us_routines_absent": []
+  },
+  {
+   "bank": "SUBWAY2",
+   "load_address": "0x80146df8",
+   "file_sha256": "a6a955524a466b7cd6aa100c48105c2a7c8ef0d754e9c6435cea84b13e5ed9cb",
+   "file_bytes": 4908,
+   "code_start": 904,
+   "code_end": 4768,
+   "functions": [
+    {
+     "address": "0x80147180",
+     "file_offset": 904,
+     "size": 276,
+     "target_sha256": "efbc96f4ed96576ed3f627bc80a799b597a5195374e2604ec186c04b920e43c6",
+     "name": "Subway2FinishBombCountdown",
+     "us_size": 276,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147294",
+     "file_offset": 1180,
+     "size": 92,
+     "target_sha256": "59ac3fc7a6c3e2c37b367bcde1fb6b950f4c62b6d3a33b4393dd359339851ec1",
+     "name": "Subway2BombDamaged",
+     "us_size": 92,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801472f0",
+     "file_offset": 1272,
+     "size": 344,
+     "target_sha256": "da810dcdb6238761960a92c5b7f50d1fc7677279bc37d29cd14a73224e5b5995",
+     "name": "Subway2ObjectHit",
+     "us_size": 344,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147448",
+     "file_offset": 1616,
+     "size": 64,
+     "target_sha256": "f80bc3adb4159aa367a98baeddb0dc73be86e9b7a09b274937aaef9fae105c82",
+     "name": "Subway2StartGenerators",
+     "us_size": 64,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147488",
+     "file_offset": 1680,
+     "size": 48,
+     "target_sha256": "0cf1bc5abe19fce18eeccb9079eeaf5204bb63b39e2b28c30a7817dd212c43b5",
+     "name": "Subway2StopChannels",
+     "us_size": 48,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801474b8",
+     "file_offset": 1728,
+     "size": 184,
+     "target_sha256": "75d040b230c6262f0d4236a9fbdf78fca1704492c591244aa0f08401eab07113",
+     "name": "Subway2ExitCheck",
+     "us_size": 184,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147570",
+     "file_offset": 1912,
+     "size": 40,
+     "target_sha256": "fb357f8f278edcfe0361895249787c33753b8d3266b14e35d293f2caa8fc9001",
+     "name": "Subway2CompleteObjective",
+     "us_size": 40,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147598",
+     "file_offset": 1952,
+     "size": 340,
+     "target_sha256": "2b15c8404ba1942e7b9391557de840bef521572fd20b65ef965e5deb1dd8d564",
+     "name": "Subway2BombPickup",
+     "us_size": 340,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801476ec",
+     "file_offset": 2292,
+     "size": 316,
+     "target_sha256": "67e1257a36409d2f2d9edab63cbc55ce49a9dba8deb13adeb39c9cfa9e868862",
+     "name": "Subway2BombDisarm",
+     "us_size": 316,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147828",
+     "file_offset": 2608,
+     "size": 544,
+     "target_sha256": "0cf8ff71b11883076f5e1a711213b53988d6392db4f6c70c93769452ae14b70f",
+     "name": "Subway2QuipObject",
+     "us_size": 544,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147a48",
+     "file_offset": 3152,
+     "size": 184,
+     "target_sha256": "136265ff3e38dc87b0e160165a6d77d8122d566c58aa93c34b9805b01a33d232",
+     "name": "Subway2ObjectiveTarget",
+     "us_size": 184,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147b00",
+     "file_offset": 3336,
+     "size": 16,
+     "target_sha256": "0c8865644998ec8bd5f4bb6fd09ef34eba45244b0d27fbc2fe4050c8148607df",
+     "name": "Subway2GetWord",
+     "us_size": 16,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147b10",
+     "file_offset": 3352,
+     "size": 172,
+     "target_sha256": "894ea97f6a3403a86c92d8556d03097277540a200873b39dfb8acbf850b7db00",
+     "name": "Subway2SelectMessage",
+     "us_size": 172,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147bbc",
+     "file_offset": 3524,
+     "size": 1244,
+     "target_sha256": "fa83247c10b30f88db109d75d8e3d78019f073dbfcbe14afc7afb1053b543553",
+     "name": "iSubway2Init",
+     "us_size": 1240,
+     "similarity": 0.995
+    }
+   ],
+   "us_routines_absent": []
+  },
+  {
+   "bank": "SUBWAY3",
+   "load_address": "0x80146df8",
+   "file_sha256": "46d7cae618d1a657c587b1d03b941b02c5e47f49f4a1a0f584e6897b91ac8d11",
+   "file_bytes": 9964,
+   "code_start": 864,
+   "code_end": 9324,
+   "functions": [
+    {
+     "address": "0x80147158",
+     "file_offset": 864,
+     "size": 176,
+     "target_sha256": "516095108ca659f159fdd0f879dbca17a475d7257300c814378c105ca50e43c9",
+     "name": "Subway3FlashlightInit",
+     "us_size": 176,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147208",
+     "file_offset": 1040,
+     "size": 600,
+     "target_sha256": "e733eacef63ce9e55ffeb2577c9fde9da31d7813b12c90e3a1466d473e281ba9",
+     "name": "Subway3BuildTrain",
+     "us_size": 600,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147460",
+     "file_offset": 1640,
+     "size": 372,
+     "target_sha256": "2f1f4662f759598aa435e87da8c3e3b23a71d6ace7ee9e09f1b5ab1cdf87e0ad",
+     "name": "Subway3NearestCar",
+     "us_size": 372,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801475d4",
+     "file_offset": 2012,
+     "size": 332,
+     "target_sha256": "7e1e1e2ee63a50f171d910ed3289bf734ca44cf27d05e0f454db31dd3b88d8fb",
+     "name": "Subway3NearestTrainFlags",
+     "us_size": 332,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147720",
+     "file_offset": 2344,
+     "size": 2288,
+     "target_sha256": "d4f100e0732ddd31f4da2afad3d0a4e3f81681d39686e9aaab87fd2c3ea45db7",
+     "name": "TRAIN3ObjDispatch",
+     "us_size": 2288,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148010",
+     "file_offset": 4632,
+     "size": 428,
+     "target_sha256": "492baecc8b833ff7ddb638015a082b187e902c2912f46cc2baa0e89fc9dff582",
+     "name": "Subway3TrainRestart",
+     "us_size": 428,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801481bc",
+     "file_offset": 5060,
+     "size": 176,
+     "target_sha256": "53a51d77caf32b983f2a2450c90ed41d0c016a7825e632fbfc67599d29091b90",
+     "name": "Subway3TrainSetSpeed",
+     "us_size": 176,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014826c",
+     "file_offset": 5236,
+     "size": 492,
+     "target_sha256": "c5ad2047cfcd48a8dc35727bd00c55ba3ed04db601ede48b934f96b48f2c3cbd",
+     "name": "Subway3TrainPlace",
+     "us_size": 492,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148458",
+     "file_offset": 5728,
+     "size": 376,
+     "target_sha256": "5ba70209ace0567ef40e4939199e522e856b6b7139763cb7081b6503b815e36d",
+     "name": "Subway3TrainReset",
+     "us_size": 376,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801485d0",
+     "file_offset": 6104,
+     "size": 160,
+     "target_sha256": "83d300c4e081f151f27460a7b92e013c4c260636f748c8c268313f361545cac5",
+     "name": "Subway3TrainCarsClear",
+     "us_size": 160,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148670",
+     "file_offset": 6264,
+     "size": 168,
+     "target_sha256": "883981ce14c8a2e588adec65d63cb9a3722d4e843a4afb7c1aef287b2201ff94",
+     "name": "Subway3AramovNextPoint",
+     "us_size": 168,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148718",
+     "file_offset": 6432,
+     "size": 420,
+     "target_sha256": "58098d7d65a638d4836a736e0d0081cfd28017b82b38b2e241f0a1cf9bd63a53",
+     "name": "Subway3AramovNearTrain",
+     "us_size": 420,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801488bc",
+     "file_offset": 6852,
+     "size": 1388,
+     "target_sha256": "1459f59ed5dbb6f6e2516a9b1a45fb8ab785c5c298535d659bdbaf5120ed8981",
+     "name": "Subway3AramovUpdate",
+     "us_size": 1388,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148e28",
+     "file_offset": 8240,
+     "size": 144,
+     "target_sha256": "7bd982eddb6c33f441899b06136c4d1b2ccae669e53dc6e79a2f2da02b7aea08",
+     "name": "Subway3NpcKilled",
+     "us_size": 144,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148eb8",
+     "file_offset": 8384,
+     "size": 80,
+     "target_sha256": "34dc0871e705fe58319cd49af1cb805441c2a0872f36f36585bf5a075ad48d16",
+     "name": "Subway3FailOnAction",
+     "us_size": 80,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148f08",
+     "file_offset": 8464,
+     "size": 44,
+     "target_sha256": "e5200e5531665f6eebb864d8bc5c32d5163881f1ab02d8e3d4f755bf7cd094b3",
+     "name": "Subway3PlayXA225",
+     "us_size": 44,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148f34",
+     "file_offset": 8508,
+     "size": 44,
+     "target_sha256": "4d8bf879d481ead10d02a94ec4ca4d39ce90340e0e7b5b9b13202b653a9064eb",
+     "name": "Subway3QueuePlayXA225",
+     "us_size": 44,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148f60",
+     "file_offset": 8552,
+     "size": 36,
+     "target_sha256": "55cea09f1fda9a1b76c555fc076d764048ffff741a669cc3a45fd68bc0e7deae",
+     "name": "Subway3StopSong24",
+     "us_size": 36,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148f84",
+     "file_offset": 8588,
+     "size": 736,
+     "target_sha256": "0a942bed2ee880fb392cfe4826a31888d4deb12dc1fc6cf1fe1d81fb46e956e7",
+     "name": "iSubway3Init",
+     "us_size": 736,
+     "similarity": 1.0
+    }
+   ],
+   "us_routines_absent": []
+  },
+  {
+   "bank": "TITLE",
+   "load_address": "0x80146df8",
+   "file_sha256": "894444b002e5230f4ea84f497cbacb61a8e36bbcf2d640f0b84f34c1a029861a",
+   "file_bytes": 20664,
+   "code_start": 1972,
+   "code_end": 15936,
+   "functions": [
+    {
+     "address": "0x801475ac",
+     "file_offset": 1972,
+     "size": 1468,
+     "target_sha256": "c065926c5ee967e5bcb2a1ea6f3c235f09124ddeafb9a31ae657ca8df681c0da",
+     "name": "AnimateMemCardScreen",
+     "us_size": 1468,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147b68",
+     "file_offset": 3440,
+     "size": 232,
+     "target_sha256": "52b6192b63f21ddfbd87fd9164e60a17544e6402467685579c011599e4ed83cc",
+     "name": "TitleSetSelectionTarget",
+     "us_size": 232,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147c50",
+     "file_offset": 3672,
+     "size": 720,
+     "target_sha256": "ef8f7aaa9b90704a605209a4f57ab3f57b8922e78a5600f6f1d50acde5178935",
+     "name": "TitleSlideSelection",
+     "us_size": 720,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147f20",
+     "file_offset": 4392,
+     "size": 244,
+     "target_sha256": "13365bb2f42059d333b79676c153058164a29ba3f0d2f4bb22d7367fa9e02112",
+     "name": "TitleModePush",
+     "us_size": 256,
+     "similarity": 0.864
+    },
+    {
+     "address": "0x80148014",
+     "file_offset": 4636,
+     "size": 200,
+     "target_sha256": "e4954329b1077ce80efb4ef4bfa6498e303e756b93162cb70098b8e7698a1ea9",
+     "name": "TitleModePop",
+     "us_size": 200,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801480dc",
+     "file_offset": 4836,
+     "size": 332,
+     "target_sha256": "f9a72e94d966382b7cada57ccd4c0b818c9a8a8a903afb8ab27749e6374bef3c",
+     "name": "TitleSetupCardScreen",
+     "us_size": 332,
+     "similarity": 0.988
+    },
+    {
+     "address": "0x80148228",
+     "file_offset": 5168,
+     "size": 156,
+     "target_sha256": "43cfcc61ae35dcac3e4542ba03a4db3117493f9803f52ea56a8c9f82f49ba494",
+     "name": "TitleCardShutdown",
+     "us_size": 156,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801482c4",
+     "file_offset": 5324,
+     "size": 132,
+     "target_sha256": "7a7b496e3c0f3efd6a7a0d56b45ca504e378126a693dca9e45849390f74b40ae",
+     "name": "TitleQueueCardOp",
+     "us_size": 132,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148348",
+     "file_offset": 5456,
+     "size": 120,
+     "target_sha256": "589609718ce0a051d94e0d06fb0fb1afb6046c9164d4a2ede9113f3c13591dea",
+     "name": "TitleNextCardOp",
+     "us_size": 120,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801483c0",
+     "file_offset": 5576,
+     "size": 44,
+     "target_sha256": "5827e7ace31d325d62edd3dfc4f1395530cf4d3b50b436852023ccc239d24d08",
+     "name": "TitleResetState",
+     "us_size": 44,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801483ec",
+     "file_offset": 5620,
+     "size": 324,
+     "target_sha256": "64c6a4e1365c13e8571c7dcddf319a3d6957d06518ffb0db91f0a59c72e4f397",
+     "name": "TitleShowMessage",
+     "us_size": 324,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148530",
+     "file_offset": 5944,
+     "size": 136,
+     "target_sha256": "de8aa186d7a5da65436b65b10bb5089451e5f2eb887ba96acee6fdc9c7f2cbff",
+     "name": "TitleFormatCardConfirm",
+     "us_size": 136,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801485b8",
+     "file_offset": 6080,
+     "size": 296,
+     "target_sha256": "f14a69f7e72cb32fe24e8139df0483ab236a0bdb6eb1f37482b3b38251f1a371",
+     "name": "TitleCreateCardFileConfirm",
+     "us_size": 296,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801486e0",
+     "file_offset": 6376,
+     "size": 32,
+     "target_sha256": "021b01c64cbdcb73dbb9cdac0a6b9c36f5a00acd45aff6c9043887eb7cde489a",
+     "name": "TitleRegional_801486E0",
+     "region_only": true
+    },
+    {
+     "address": "0x80148700",
+     "file_offset": 6408,
+     "size": 328,
+     "target_sha256": "66382409fc15768e3a865a8f5107164c1fafff6c310d6c4239f7f3515123371a",
+     "name": "TitleWriteSaveSlot",
+     "us_size": 328,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148848",
+     "file_offset": 6736,
+     "size": 448,
+     "target_sha256": "8b4520a14a321ad4ee4d569322caa6dd06a9df3010acf0cdd17d92d6984253d6",
+     "name": "TitleCardResult",
+     "us_size": 448,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148a08",
+     "file_offset": 7184,
+     "size": 552,
+     "target_sha256": "982ac219f5afdb8caff5febf6ac39c8189819092119f51369faf02543cbc6281",
+     "name": "TitleRunCardOp",
+     "us_size": 580,
+     "similarity": 0.968
+    },
+    {
+     "address": "0x80148c30",
+     "file_offset": 7736,
+     "size": 360,
+     "target_sha256": "c4fc5c9aac7702cb29cd3e5bdd5c39db199f47a12fe8a95db05ed0ce8103cef0",
+     "name": "TitleLoadMenuSprites",
+     "us_size": 412,
+     "similarity": 0.922
+    },
+    {
+     "address": "0x80148d98",
+     "file_offset": 8096,
+     "size": 152,
+     "target_sha256": "c794eb619decbf5309fb05657682ed02581e5b9091623a7fbfc7ea1316f4301a",
+     "name": "TitleHighlightText",
+     "us_size": 152,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148e30",
+     "file_offset": 8248,
+     "size": 104,
+     "target_sha256": "70ddb76b755e3f0952439065069ab7c50e00db40103ac2d1d874c18156eb3d71",
+     "name": "TitleStopMovieSprites",
+     "us_size": 104,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148e98",
+     "file_offset": 8352,
+     "size": 48,
+     "target_sha256": "f5f6edf6f1ae41e53bc87d921e74abe8923aa95edd3abed7743297e7134a0cf2",
+     "name": "TitleShutdown",
+     "us_size": 48,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148ec8",
+     "file_offset": 8400,
+     "size": 48,
+     "target_sha256": "46a440f6ba5eca25366657e03979cf0917de683423fc97735ef3ac03b4a88bb6",
+     "name": "TitleEnterMode8",
+     "us_size": 48,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148ef8",
+     "file_offset": 8448,
+     "size": 556,
+     "target_sha256": "ccca88b3a18c7070d58016c9e2857467f5253865920bce28db08646640242e7b",
+     "name": "TitleMainMenuSelect",
+     "us_size": 616,
+     "similarity": 0.928
+    },
+    {
+     "address": "0x80149124",
+     "file_offset": 9004,
+     "size": 124,
+     "target_sha256": "92a3aae07b66c668c4117b2cb1746021bfdcc64eb2d2d7fd0b54e235fd7d49e7",
+     "name": "TitleMessageDone",
+     "us_size": 124,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801491a0",
+     "file_offset": 9128,
+     "size": 208,
+     "target_sha256": "742fef317f366f4bf51da565c7e1dc26910af09cec7b452296bf5faaa1741942",
+     "name": "TitleSelectCardAction",
+     "us_size": 200,
+     "similarity": 0.941
+    },
+    {
+     "address": "0x80149270",
+     "file_offset": 9336,
+     "size": 232,
+     "target_sha256": "bb6ff4ae5c67e3acc7d44c936bbd8be58eeda242c38f332e6ac7e573653f575b",
+     "name": "TitleAdvanceAttractMovie",
+     "us_size": 228,
+     "similarity": 0.974
+    },
+    {
+     "address": "0x80149358",
+     "file_offset": 9568,
+     "size": 180,
+     "target_sha256": "deacfec252be863bc1ce697dd2b03ccf860c2487b5a2c839c6df4d946bf2b5de",
+     "name": "TitleSelectSaveSlot",
+     "us_size": 180,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014940c",
+     "file_offset": 9748,
+     "size": 32,
+     "target_sha256": "320f012a0cadb3c5ed5878d4f563cb2d62233298e6a276f3bad8037e8a74ccbc",
+     "name": "TitlePopMode",
+     "us_size": 32,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014942c",
+     "file_offset": 9780,
+     "size": 180,
+     "target_sha256": "05c1712a8df4a7b317bb516d92f84a3a3756ee4a20ba87cee581a358545f2bb6",
+     "name": "TitleMoveSaveSlot",
+     "us_size": 180,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801494e0",
+     "file_offset": 9960,
+     "size": 232,
+     "target_sha256": "f2e5746d195f2abbcbaa24bba7020991b9b81c93478c7981da52ecce8059da1e",
+     "name": "TitleMoveMenuHighlight",
+     "us_size": 232,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801495c8",
+     "file_offset": 10192,
+     "size": 264,
+     "target_sha256": "43c8d756e98e83a0fd1a7d210045eafbe13967e05fc337032f463c210e19180c",
+     "name": "TitleSlotMenuSelect",
+     "us_size": 264,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801496d0",
+     "file_offset": 10456,
+     "size": 220,
+     "target_sha256": "bf696fd0018e8364aa61d66e1bd126e5958edae3e79ffd7a680203a7ef850611",
+     "name": "TitlePlayIntro",
+     "us_size": 208,
+     "similarity": 0.935
+    },
+    {
+     "address": "0x801497ac",
+     "file_offset": 10676,
+     "size": 268,
+     "target_sha256": "332433a046cab863c56bf96e0eeb4f56c3061f8ed1b425faa2b9c9cf50ecef41",
+     "name": "TitleHighlightMenu",
+     "us_size": 268,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801498b8",
+     "file_offset": 10944,
+     "size": 104,
+     "target_sha256": "a56211896cb23c4127e426f6099f19ea97bf599fd71508db85064d92ef01959c",
+     "name": "TitleStartAttractMovie",
+     "us_size": 100,
+     "similarity": 0.627
+    },
+    {
+     "address": "0x80149920",
+     "file_offset": 11048,
+     "size": 328,
+     "target_sha256": "85bb2b07bd2eb0d0b0d528842eedbad4e27b26fc19396b9a72d9a27a2e862468",
+     "name": "TitleBuildSlotTimes",
+     "us_size": 328,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80149a68",
+     "file_offset": 11376,
+     "size": 40,
+     "target_sha256": "0aad776d0fb55f8b05590cc64c38b361f9cae28a1be674647700ddea006a7622",
+     "name": "TitleLoadWindow",
+     "us_size": 40,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80149a90",
+     "file_offset": 11416,
+     "size": 516,
+     "target_sha256": "6c340508d1214798f9440d89787b2d14849a84e35099e695e482a7e5beb082bf",
+     "name": "TitleUpdateCardMenuSprites",
+     "us_size": 516,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80149c94",
+     "file_offset": 11932,
+     "size": 44,
+     "target_sha256": "0714f3c7375bd13652ee4c5ae4d6266d795ae769586a400f1424620e916f3526",
+     "name": "TitlePopModeUnlessBusy",
+     "us_size": 44,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80149cc0",
+     "file_offset": 11976,
+     "size": 728,
+     "target_sha256": "a760ee4c52760af649c424aa0e7b10b28f984a517221ea8a4940051d10f8efd7",
+     "name": "TitleBuildMenu",
+     "us_size": 728,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80149f98",
+     "file_offset": 12704,
+     "size": 80,
+     "target_sha256": "3004147c7bd6b896e99aaa199d442827f2d8f4c995f56e2c0b79a5aaf9039339",
+     "name": "TitleStartMusic",
+     "us_size": 80,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80149fe8",
+     "file_offset": 12784,
+     "size": 876,
+     "target_sha256": "f3da99a64b18483586fd79ff5c9a72b9b5e8f742ea616c5a5f308d7f430edc3e",
+     "name": "TitleReadPad",
+     "us_size": 876,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014a354",
+     "file_offset": 13660,
+     "size": 264,
+     "target_sha256": "10e37902707b59f112ee137fa288f17bf82c138616a632166ba5a993a1dc3123",
+     "name": "TitleBuildSlotMenu",
+     "us_size": 264,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014a45c",
+     "file_offset": 13924,
+     "size": 1728,
+     "target_sha256": "1188cc791aff0e86d0cb9ca0efc486d3f66daa3b33fdd62b24f836bf63472161",
+     "name": "TitleExecute",
+     "us_size": 1660,
+     "similarity": 0.945
+    },
+    {
+     "address": "0x8014ab1c",
+     "file_offset": 15652,
+     "size": 44,
+     "target_sha256": "efbc80ec458eeb5a14a842a0d0fbf3e15d9bbb802cc650e59e45b21507052a09",
+     "name": "TitleSetMode10",
+     "us_size": 44,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014ab48",
+     "file_offset": 15696,
+     "size": 52,
+     "target_sha256": "b40a022ec0ecfa6f9dc905f49a79a5bb8d2df173ae0eb3acd1484bfdaef41473",
+     "name": "TitleQueueMode10",
+     "us_size": 52,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014ab7c",
+     "file_offset": 15748,
+     "size": 96,
+     "target_sha256": "8368a7e74c97069451fd70aea102ea90ab9bea7fdcffa087bfe564ecdf47c6fe",
+     "name": "TitleSelectSlotMode",
+     "us_size": 96,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x8014abdc",
+     "file_offset": 15844,
+     "size": 92,
+     "target_sha256": "45c3f1c402593ed6cd8aacc158533ae162515ad07691f561d33093daf6f7b042",
+     "name": "TitleOpenSaveScreen",
+     "us_size": 76,
+     "similarity": 0.905
+    }
+   ],
+   "us_routines_absent": []
+  },
+  {
+   "bank": "WHOUSE",
+   "load_address": "0x80146df8",
+   "file_sha256": "e1431ac271d53bed12978e41b61d502a7f0230279bce19d13346e39b78e9eac1",
+   "file_bytes": 8436,
+   "code_start": 2352,
+   "code_end": 7980,
+   "functions": [
+    {
+     "address": "0x80147728",
+     "file_offset": 2352,
+     "size": 164,
+     "target_sha256": "7ead5e0035007623c0cb0b3dde2ea606dc53ada79b23ba0649c03a2daec22443",
+     "name": "WhouseCountdownExpired",
+     "us_size": 164,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801477cc",
+     "file_offset": 2516,
+     "size": 56,
+     "target_sha256": "23d1f6c864489a3e100d572b9d4b493c0dea006017969bd8ad2cdf36abac5b9e",
+     "name": "WhouseStartGenerators",
+     "us_size": 56,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147804",
+     "file_offset": 2572,
+     "size": 48,
+     "target_sha256": "f44bb71b09235885d6b3c22c52a7dcc7e295c985e969626e4a2adef436809e05",
+     "name": "WhouseStopChannels",
+     "us_size": 48,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147834",
+     "file_offset": 2620,
+     "size": 364,
+     "target_sha256": "d5ba240e2c4c7ac697f1d4950e3654cefa9d653d88cc6e24477bf47b8d80af0d",
+     "name": "WhouseLevelAlert",
+     "us_size": 364,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801479a0",
+     "file_offset": 2984,
+     "size": 84,
+     "target_sha256": "fe169438f79b370a28cdce4f3cb06bc00d3016875370c5e54ec3cb14d1ad43d6",
+     "name": "WhouseShowObjectiveCount",
+     "us_size": 84,
+     "similarity": 0.857
+    },
+    {
+     "address": "0x801479f4",
+     "file_offset": 3068,
+     "size": 164,
+     "target_sha256": "ea14c75f2d4296013920742f949f54eaa2075b50ecba0ead9587b7cfbb5bc6cb",
+     "name": "WhouseAlarmOnId",
+     "us_size": 164,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147a98",
+     "file_offset": 3232,
+     "size": 180,
+     "target_sha256": "d90256d7522853b9e18ae0e0895966e20241236792a4d954fed3e37230c1049a",
+     "name": "WhouseAlarmTriggered",
+     "us_size": 180,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147b4c",
+     "file_offset": 3412,
+     "size": 96,
+     "target_sha256": "31af2b3ced8b4804d1e2e5a547d029f08a724aa036058b339bedad7d1c621b6e",
+     "name": "WhouseObjectiveFlags5",
+     "us_size": 96,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147bac",
+     "file_offset": 3508,
+     "size": 532,
+     "target_sha256": "572c1ae2a06346e561365af8b20da087f9153151a38038735773201230f68eb5",
+     "name": "WhouseCrateDestroyed",
+     "us_size": 516,
+     "similarity": 0.954
+    },
+    {
+     "address": "0x80147dc0",
+     "file_offset": 4040,
+     "size": 344,
+     "target_sha256": "16cc27ebd9225a7008638b8072abf12f81008f399daab18b0c8ba2dbc7503c12",
+     "name": "WhouseFenceShutdown",
+     "us_size": 344,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147f18",
+     "file_offset": 4384,
+     "size": 120,
+     "target_sha256": "5ee41ad51ed32fe456cbd70887ba521b0906a2b345d931576f4250a072705d8e",
+     "name": "WhouseMovieOnId",
+     "us_size": 120,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80147f90",
+     "file_offset": 4504,
+     "size": 192,
+     "target_sha256": "a084d4f0765007309e4fb968c706d7a54a16916b75efc2ff75805a47e1d7270a",
+     "name": "WhouseFinishObjective",
+     "us_size": 192,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148050",
+     "file_offset": 4696,
+     "size": 32,
+     "target_sha256": "f33b7eca2228ab902bdb6112908a4e8cbfb7c5aa3ea0fac8521233f1c354fcd2",
+     "name": "WhouseFenceMessageId",
+     "us_size": 32,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148070",
+     "file_offset": 4728,
+     "size": 16,
+     "target_sha256": "38de5f1d7216233270616307479c3d4076f84e5685d3747e88b5ac5d4fcc2449",
+     "name": "WhouseGetData",
+     "us_size": 16,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148080",
+     "file_offset": 4744,
+     "size": 80,
+     "target_sha256": "6396922a9383446943f594be3587730bd034aa3d7ff13958d82d4d729ba89156",
+     "name": "WhouseSelectMessage",
+     "us_size": 80,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801480d0",
+     "file_offset": 4824,
+     "size": 976,
+     "target_sha256": "d07314c3c93f06c2dd34625fc66db2e47843c205803a609fe07ac3f9707fe799",
+     "name": "iWhouseInit",
+     "us_size": 976,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801484a0",
+     "file_offset": 5800,
+     "size": 88,
+     "target_sha256": "da53868dda02c1cdadade6a099455c23e0f35be50844e6d53715b5fb784cf315",
+     "name": "WhouseObjectiveFlag4",
+     "us_size": 88,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801484f8",
+     "file_offset": 5888,
+     "size": 32,
+     "target_sha256": "683d70c64e8771b57d849c3b2157a41b45cc6aba0cb74b7702a3126592d1f8b2",
+     "name": "WhouseSelectData",
+     "us_size": 32,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x80148518",
+     "file_offset": 5920,
+     "size": 472,
+     "target_sha256": "2209cbe87f08407ab80ce92cb35c6bb79ddcfae58933fa5bed2a7fe379ef1c06",
+     "name": "iWhouse2Init",
+     "us_size": 472,
+     "similarity": 1.0
+    },
+    {
+     "address": "0x801486f0",
+     "file_offset": 6392,
+     "size": 1588,
+     "target_sha256": "e5c0d6cd92ad83a15e7aa56fb773d8c682eb24dc51ac4d0189e90b63b2882083",
+     "name": "WhousePlatformObjDispatch",
+     "us_size": 1588,
+     "similarity": 1.0
+    }
+   ],
+   "us_routines_absent": []
+  }
+ ]
+}

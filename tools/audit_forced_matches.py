@@ -78,7 +78,7 @@ class _EmptyAsm:
 
 VOCABULARY = {'register_hint', 'asm_barrier', 'block_barrier', 'shaping_local', 'volatile', 'duplicate_alias',
               'offset_arithmetic', 'dummy_argument', 'scratch_call_asm', 'spelled_arithmetic', 'dummy_case',
-              'load_delay_asm', 'gte_lzc_asm', 'srav_asm'}
+              'load_delay_asm', 'gte_lzc_asm', 'srav_asm', 'inline_nop'}
 # Owner-approved PS1 SRAV semantics for negative fog shifts: name -> (address, size, target sha256, sites).
 SRAV_ROWS = {
     'sub_800D3100': ('0x800D3100', 1704, '5021f88a097caf910cc1cf8b045abd8a2bc91815ae4f303a299bbc686bfbb9f8',
@@ -177,6 +177,52 @@ def asm_instructions(body):
         text = ''.join(lit if lit or not arg else 'sym_' + arg for lit, arg in parts)  # an empty literal emits nothing
         out.append([i.strip() for i in re.split(r'\\n|\\t|;', text) if i.strip()])
     return out
+
+
+# inline_nop (owner decision 2026-12-22): one bare `__asm__ volatile("nop");` that a single regional build needs. It
+# must stand inside `#if defined(SF_VERSION_X)` ... `#endif`, so no other build compiles it, and that build's ledger
+# row carries forced_match inline_nop with one inline_nop_sites address per nop.
+REGIONAL_BLOCK = re.compile(r'^[ \t]*#[ \t]*if[ \t]+defined\((SF_VERSION_\w+)\)[ \t]*\n((?:(?![ \t]*#).*\n)*?)[ \t]*#[ \t]*endif', re.M)
+BARE_NOP = re.compile(r'__asm__ volatile\("nop"\);')
+
+
+def regional_nops(body):
+    """(body without its regional bare nops, {build switch: number of nops}). Any other asm stays for the usual checks."""
+    found = {}
+    clean = COMMENTS.sub(' ', body)
+
+    def strip(m):
+        text, n = BARE_NOP.subn('', m.group(2))
+        if n:
+            found[m.group(1)] = found.get(m.group(1), 0) + n
+        return m.group(0).replace(m.group(2), text) if n else m.group(0)
+    clean = REGIONAL_BLOCK.sub(strip, clean)
+    return (clean if found else body), found
+
+
+def check_regional_nops(root, bodies):
+    """Match every guarded nop with a labelled regional row, and every label with a guarded nop."""
+    errors, rows, credited = [], [], {}
+    for version in json.loads((root / 'regional/versions.json').read_text(encoding='utf-8'))['versions']:
+        ledger = json.loads((root / 'regional/functions' / (version['version'] + '.json')).read_text(encoding='utf-8'))
+        for row in ledger['functions']:
+            credited[version.get('preprocessor_define'), row['name']] = row
+    for name, variants in bodies.items():
+        for body, lead in variants:
+            for switch, count in regional_nops(body)[1].items():
+                row = credited.get((switch, name))
+                if row is None:
+                    errors.append(f'{name}: {switch} has a bare nop but no credited row')
+                elif 'inline_nop' not in row.get('forced_match', []) or len(row.get('inline_nop_sites', [])) != count:
+                    errors.append(f'{name}: {switch} needs forced_match inline_nop and one site per nop')
+                if 'FORCED:' not in body and 'FORCED:' not in lead:
+                    errors.append(f'{name}: inline_nop without a FORCED: source comment')
+    for (switch, name), row in credited.items():
+        if 'inline_nop' in row.get('forced_match', []) or 'inline_nop_sites' in row:
+            if not any(regional_nops(body)[1].get(switch) for body, _ in bodies.get(name, [])):
+                errors.append(f'{name}: {switch} declares inline_nop without a bare nop in its source')
+            rows.append((switch, name, row['size']))
+    return errors, rows
 
 
 def check_pane_lzc(row, variants, scope):
@@ -455,8 +501,15 @@ def audit(root=ROOT):
                     extra = '\n'.join(body for body, _ in cache[src].get(helper.get('name'), []))
                     variants = [(body + '\n' + extra + '\n', lead) for body, lead in variants]
                 groups.append(('OVERLAY', row, variants))
+    if (root / 'regional/versions.json').is_file():
+        nop_errors, nop_rows = check_regional_nops(root, main_bodies)
+        errors.extend(nop_errors)
+        if nop_rows:
+            totals['REGIONAL C forced inline_nop'] = [len(nop_rows), sum(size for _, _, size in nop_rows)]
     for scope, row, variants in groups:
         name, flag = row['name'], row.get('forced_match')
+        if scope == 'MAIN':  # the US build never compiles these nops; check_regional_nops audits them
+            variants = [(regional_nops(body)[0], lead) for body, lead in variants]
         found = sorted({c for body, _ in variants for c in detect(body)})
         errors.extend(check_original_inline_asm(row, variants, scope))
         if flag is not None:

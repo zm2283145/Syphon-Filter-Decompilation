@@ -1,0 +1,122 @@
+{
+ "schema_version": 1,
+ "version": "SCES_019.12_MAIN",
+ "target_executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
+ "tool": "regional/tools/prove_text_data.py",
+ "text_data": [
+  {
+   "name": "gLOSFace",
+   "us_address": "0x800770F4",
+   "address": "0x80077a6c",
+   "size": 4,
+   "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+   "evidence": "Same bytes and offset as the US slot, between GTELOSLoop and SfLosTestBoxFace. No jump, call, branch or stored address in MAIN or 18 overlay files points into the range."
+  },
+  {
+   "name": "gTestHit",
+   "us_address": "0x80077270",
+   "address": "0x80077be8",
+   "size": 4,
+   "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+   "evidence": "Same bytes and offset as the US slot, between SfLosTestBoxFace and LOSRotBoxV. No jump, call, branch or stored address in MAIN or 18 overlay files points into the range."
+  },
+  {
+   "name": "gTestRay",
+   "us_address": "0x80077274",
+   "address": "0x80077bec",
+   "size": 4,
+   "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+   "evidence": "Same bytes and offset as the US slot, between SfLosTestBoxFace and LOSRotBoxV. No jump, call, branch or stored address in MAIN or 18 overlay files points into the range."
+  },
+  {
+   "name": "gEmergencyRA",
+   "us_address": "0x800C77D8",
+   "address": "0x800c7e7c",
+   "size": 4,
+   "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+   "evidence": "Same bytes and offset as the US slot, between EGSFrameUpdateHierarchy and EGSEmergencyBreak. No jump, call, branch or stored address in MAIN or 18 overlay files points into the range."
+  },
+  {
+   "name": "SfFlatLightOff",
+   "us_address": "0x800D2BD4",
+   "address": "0x800d3228",
+   "size": 16,
+   "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+   "evidence": "Same bytes and offset as the US slot, between EGSDisplayPointColor and EGSDisplayFindHMDBoneNormalFacing. No jump, call, branch or stored address in MAIN or 18 overlay files points into the range."
+  },
+  {
+   "name": "SfPresumedPadding_800D2BE4",
+   "us_address": "0x800D2BE4",
+   "address": "0x800d3238",
+   "size": 12,
+   "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+   "evidence": "Same bytes and offset as the US slot, between EGSDisplayPointColor and EGSDisplayFindHMDBoneNormalFacing. No jump, call, branch or stored address in MAIN or 18 overlay files points into the range.",
+   "presumed_padding": "Counted as padding, as in the US configuration."
+  },
+  {
+   "name": "gSortInfo",
+   "us_address": "0x800D304C",
+   "address": "0x800d36a0",
+   "size": 4,
+   "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+   "evidence": "Same bytes and offset as the US slot, between EGSDisplayFindAnimBoneVertexNearAndFacing and SortDamage. No jump, call, branch or stored address in MAIN or 18 overlay files points into the range."
+  },
+  {
+   "name": "lowColor",
+   "us_address": "0x800D37A8",
+   "address": "0x800d3dfc",
+   "size": 4,
+   "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+   "evidence": "Same bytes and offset as the US slot, between sub_800D3100 and EGSDisplaySetupGTENoLight. No jump, call, branch or stored address in MAIN or 18 overlay files points into the range."
+  },
+  {
+   "name": "SfEgsEmdaStrings",
+   "us_address": "0x800D37AC",
+   "address": "0x800d3e00",
+   "size": 60,
+   "sha256": "dd0b334bc5baa06eefb0a99b00dbf82058000e04267a8db265e6ffab50a3edfd",
+   "evidence": "Same bytes and offset as the US slot, between sub_800D3100 and EGSDisplaySetupGTENoLight. No jump, call, branch or stored address in MAIN or 18 overlay files points into the range."
+  },
+  {
+   "name": "gFlashlightShift",
+   "us_address": "0x800D37E8",
+   "address": "0x800d3e3c",
+   "size": 4,
+   "sha256": "07ff8009033955c773aa19ed65ad883cd83f896d1cf9a628f5f1a1109f85eae8",
+   "evidence": "Same bytes and offset as the US slot, between sub_800D3100 and EGSDisplaySetupGTENoLight. No jump, call, branch or stored address in MAIN or 18 overlay files points into the range."
+  },
+  {
+   "name": "gFlashlightIntensity",
+   "us_address": "0x800D37EC",
+   "address": "0x800d3e40",
+   "size": 4,
+   "sha256": "29374cfdd45d8433713bb3252954e48841401c4ee254a651cfffd2287f5360de",
+   "evidence": "Same bytes and offset as the US slot, between sub_800D3100 and EGSDisplaySetupGTENoLight. No jump, call, branch or stored address in MAIN or 18 overlay files points into the range."
+  },
+  {
+   "name": "gFlashIntensity",
+   "us_address": "0x800D37F0",
+   "address": "0x800d3e44",
+   "size": 4,
+   "sha256": "3f56473d402a3176f3cb8bbe1a85ae9805d876cb1a8398188774c6afc929cb8b",
+   "evidence": "Same bytes and offset as the US slot, between sub_800D3100 and EGSDisplaySetupGTENoLight. No jump, call, branch or stored address in MAIN or 18 overlay files points into the range."
+  },
+  {
+   "name": "gAmbientLight",
+   "us_address": "0x800D37F4",
+   "address": "0x800d3e48",
+   "size": 4,
+   "sha256": "f62a189bbc9901b9bfe27e2299e8edb014560cdd50c0b2095f9b2608414736b5",
+   "evidence": "Same bytes and offset as the US slot, between sub_800D3100 and EGSDisplaySetupGTENoLight. No jump, call, branch or stored address in MAIN or 18 overlay files points into the range."
+  },
+  {
+   "name": "gCollidePolys",
+   "us_address": "0x800D37F8",
+   "address": "0x800d3e4c",
+   "size": 4,
+   "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+   "evidence": "Same bytes and offset as the US slot, between sub_800D3100 and EGSDisplaySetupGTENoLight. No jump, call, branch or stored address in MAIN or 18 overlay files points into the range."
+  }
+ ],
+ "still_counted_as_code": []
+}

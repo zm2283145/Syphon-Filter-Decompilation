@@ -1,0 +1,254 @@
+{
+ "schema_version": 1,
+ "version": "SCES_019.10_MAIN",
+ "executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
+ "published_us_pin": "2c9dd84cc415f27607a07c631b428c9a60a5763d",
+ "common_evidence": {
+  "us_executable_sha256": "bac292061ad5bc718ce137ef5b43d3d7e9b1b65248fb0d52229f328ccfe4ab4e",
+  "us_gp": "0x80115C68",
+  "regional_gp": "0x801168fc",
+  "source_pin_status": "local commit on codex/sf1-italian-082806a4; not yet published",
+  "method": "Compile the PAL-selected shared C twice without cache at the regional address and require identical .c/.i/.s/.o/.elf outputs, a linked body equal to the original, every compiler data block equal to its original bytes, and every named relocation resolved to the recorded regional binding. Entry identity uses direct calls from same-named callers in both the US and regional originals, or the startup call for main.",
+  "credit": "Regional C selected by the PAL version switches. The same source serves all five PAL releases; per-release totals must not be summed. No data, SDK, overlay or link credit."
+ },
+ "functions": [
+  {
+   "name": "EGSDeviceControllerPoll",
+   "proof": {
+    "round": "round84",
+    "published_us_pin": "2c9dd84cc415f27607a07c631b428c9a60a5763d",
+    "full_function_sha256": "52871403113f7be1043c8d7203d49bb0a8319cac9c987ae7d88cfd4899e600be",
+    "us_address": "0x800D837C",
+    "address": "0x800d8ae4",
+    "size": 516,
+    "us_sha256": "f84eef49d14c31fce43e67e363b357d7b8c02fb5b43850da7d81250193dc7d8f",
+    "regional_differs_from_us": true,
+    "source_change": "pal_selected_source",
+    "original_entry_evidence": {
+     "regional_direct_calls": [
+      {
+       "site": "0x80014bf4",
+       "caller": "MainLoop",
+       "offset": 220
+      },
+      {
+       "site": "0x800d91e4",
+       "caller": "ServiceCallbacks",
+       "offset": 516
+      }
+     ],
+     "us_direct_calls": [
+      {
+       "site": "0x8001469c",
+       "caller": "MainLoop",
+       "offset": 232
+      }
+     ],
+     "paired_caller_names": [
+      "MainLoop"
+     ],
+     "credited_regional_callers": [
+      "MainLoop",
+      "ServiceCallbacks"
+     ],
+     "regional_pointer_slots": [],
+     "prior_inventory_entry": {
+      "address": "0x800D8AE4",
+      "name": "sub_800D8AE4",
+      "evidence": [
+       "direct_JAL_destination_candidate"
+      ]
+     },
+     "paired_neighbours": [
+      {
+       "side": "before",
+       "name": "EGSDeviceControllerDecodePacket"
+      },
+      {
+       "side": "after",
+       "name": "EGSDeviceControllerRead"
+      }
+     ],
+     "us_pointer_slots": [],
+     "paired_pointer_tables": [],
+     "size_paired_context": [],
+     "unique_bodies": {
+      "regional": 1,
+      "us": 1
+     }
+    },
+    "named_relocations": [
+     {
+      "symbol": "SfData_80122478",
+      "kind": "HI16/LO16",
+      "offsets": [
+       24,
+       28
+      ],
+      "addend": 0,
+      "regional": "0x8012304c"
+     },
+     {
+      "symbol": "SfData_80122658",
+      "kind": "HI16/LO16",
+      "offsets": [
+       44,
+       48
+      ],
+      "addend": 2,
+      "regional": "0x8012322e"
+     },
+     {
+      "symbol": "SfData_80122658",
+      "kind": "HI16/LO16",
+      "offsets": [
+       88,
+       96
+      ],
+      "addend": 1,
+      "regional": "0x8012322d"
+     },
+     {
+      "symbol": "EGSDeviceControllerDecodePacket",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       116
+      ],
+      "addend": 0,
+      "regional": "0x800d8254"
+     },
+     {
+      "symbol": "SfData_80122478",
+      "kind": "HI16/LO16",
+      "offsets": [
+       124,
+       128
+      ],
+      "addend": 0,
+      "regional": "0x8012304c"
+     },
+     {
+      "symbol": "EGSDeviceControllerDecodePacket",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       148
+      ],
+      "addend": 0,
+      "regional": "0x800d8254"
+     },
+     {
+      "symbol": "SfData_80122478",
+      "kind": "HI16/LO16",
+      "offsets": [
+       156,
+       160
+      ],
+      "addend": 0,
+      "regional": "0x8012304c"
+     },
+     {
+      "symbol": "EGSDeviceControllerDecodePacket",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       180
+      ],
+      "addend": 0,
+      "regional": "0x800d8254"
+     },
+     {
+      "symbol": "EGSDeviceControllerDecodePacket",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       196
+      ],
+      "addend": 0,
+      "regional": "0x800d8254"
+     },
+     {
+      "symbol": "",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       204
+      ],
+      "addend": 272,
+      "regional": "0x800d8bf4"
+     },
+     {
+      "symbol": "SfData_80122658",
+      "kind": "HI16/LO16",
+      "offsets": [
+       212,
+       216
+      ],
+      "addend": 0,
+      "regional": "0x8012322c"
+     },
+     {
+      "symbol": "EGSDeviceControllerDecodePacket",
+      "kind": "R_MIPS_26",
+      "offsets": [
+       224
+      ],
+      "addend": 0,
+      "regional": "0x800d8254"
+     },
+     {
+      "symbol": "SfData_80122478",
+      "kind": "HI16/LO16",
+      "offsets": [
+       232,
+       240
+      ],
+      "addend": -119,
+      "regional": "0x80122fd5"
+     },
+     {
+      "symbol": "SfData_80122478",
+      "kind": "HI16/LO16",
+      "offsets": [
+       244,
+       252
+      ],
+      "addend": -59,
+      "regional": "0x80123011"
+     },
+     {
+      "symbol": "SfData_80122478",
+      "kind": "HI16/LO16",
+      "offsets": [
+       256,
+       264
+      ],
+      "addend": 1,
+      "regional": "0x8012304d"
+     },
+     {
+      "symbol": "SfData_80122478",
+      "kind": "HI16/LO16",
+      "offsets": [
+       320,
+       324
+      ],
+      "addend": 244,
+      "regional": "0x80123140"
+     }
+    ],
+    "regional_unlinked_text_sha256": "67504322ff16a2b003a44b23dcd4d5dc000ab1f4ad6e63d98197326c4a1f88df",
+    "regional_object_sha256": "c4acf39d57c4d1d3cc689e7007339536ad032f0bb202bfa120b1f68e7b2219a1",
+    "two_uncached_builds_identical": [
+     "function.c",
+     "function.i",
+     "function.s",
+     "function.o",
+     "function.elf"
+    ],
+    "forced_match": [
+     "inline_nop"
+    ],
+    "inline_nop_sites": [
+     "0x800d8cac"
+    ]
+   }
+  }
+ ]
+}
