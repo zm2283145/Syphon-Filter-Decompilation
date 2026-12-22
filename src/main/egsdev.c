@@ -54,8 +54,8 @@ void EGSDeviceRender(void)
 /* SF1 unit: video_mode part 2 of 2 */
 uint32_t EGSDeviceSetVideoType(uint32_t value)
 {
-#if SF_PAL_VIDEO
-    /* PAL clears all of VRAM before switching the display mode. */
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
+    /* PAL and Japan clear all of VRAM before switching the display mode. */
     extern const SfClearRect SfPalVideoClear;
     SfClearRect rect = SfPalVideoClear;
 
@@ -74,7 +74,7 @@ int32_t EGSDeviceGetVideoType(void)
 /* SF1 unit: egs_ports_b part 4 of 10 */
 int32_t EGSDeviceGraphicsInit(int32_t width, int32_t height, uint32_t mode)
 {
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     /* These names are access views only. */
     extern int16_t SfPalDisplayWindow[];
     extern int16_t gCurrentDrawBuffer[];
@@ -92,7 +92,7 @@ int32_t EGSDeviceGraphicsInit(int32_t width, int32_t height, uint32_t mode)
         SfScreenWidth = width;
         SfScreenHeight = height;
         SfGraphicsColorMode = mode;
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
         SetDispMask(1);
         gCurrentDrawBuffer[0] = 0;
         SfDisplayBufferIndex[0] = 1;
@@ -105,7 +105,7 @@ int32_t EGSDeviceGraphicsInit(int32_t width, int32_t height, uint32_t mode)
 
 int32_t EGSDeviceGraphicsReInit(int32_t width, int32_t height, int32_t mode)
 {
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     /* Halfword access views. PAL also programs the display window
      * and resets both buffer indices before clearing the screen. */
     extern int16_t SfPalDisplayWindow[];
@@ -130,7 +130,7 @@ int32_t EGSDeviceGraphicsReInit(int32_t width, int32_t height, int32_t mode)
     SfGraphicsColorMode = mode;
     POSITION.x = SfScreenOffset.x + (width >> 1);
     POSITION.y = SfScreenOffset.y + (height >> 1);
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     SetDispMask(1);
     gCurrentDrawBuffer[0] = 0;
     SfDisplayBufferIndex[0] = 1;
@@ -299,7 +299,11 @@ int32_t EGSDeviceControllerInit(void)
     MemCardInit(0);
     PadInitDirect(sfPadBuffers, sfPadBuffers + 34);
     PadStartCom();
+#if defined(SF_VERSION_NTSC_J)
+    sfControllerInitFlag = 0; /* Japan clears the flag */
+#else
     sfControllerInitFlag = 1;
+#endif
     return 0;
 }
 

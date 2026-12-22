@@ -21,7 +21,7 @@ char *UseMsgGetItemText(int16_t item)
 #define SF_AM_SPRINTF(o, f, a, b) sf_host_sprintf6(o, f, (uint32_t)(uintptr_t)(a), (uint32_t)(uintptr_t)(b), 0, 0)
 #endif
     extern char *gUseMsgs[];
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     /* PAL keeps translated plural names ("Granate", "Gas Grenades", ...) instead of adding a suffix. */
     extern char *SfUseMsgGrenadesPlural;
     extern char *SfUseMsgGasGrenadesPlural;
@@ -978,7 +978,7 @@ int32_t PickupObjectIsNotMaxed(int32_t object_id)
     extern SfPickupWeapon sfPickupWeapons[] __asm__("gWeaponInfo");
     extern uint8_t WeaponIsFull(int32_t ammo_type);
     extern void PickupShowStatusMsg(char *text, int32_t index);
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     /* PAL: the message helpers return pointers to translated strings. */
     extern void StringMaxedAmmoMsg(char **out, int32_t description, int32_t plural, int32_t bullets);
     extern void StringUndamagedFlakJacket(char **out);
@@ -1106,11 +1106,23 @@ uint8_t PickupObjectTake(uint8_t manual)
 #define sfPtAddAmmo(weapon, ammo) (WeaponAddAmmo((weapon), (ammo)), (int16_t)0)
 #define sfPtRemove(index) PickupDeletePendingSlot((index), 0)
 #endif
+#if !defined(SF_VERSION_NTSC_J)
     char flak_msg[64];
     char taken_msg[64];
+#define SF_PT_MSG(m) (m)
+#endif
     uint8_t took;
     uint8_t any = 0;
     uint8_t notify = 0;
+#if defined(SF_VERSION_NTSC_J)
+    /* Japan's message routines hand back a pointer to a fixed string instead of
+       filling a buffer; the shared prototypes still name a char buffer. The
+       player's health is read before the two pointers are cleared. */
+    int32_t health = (*(struct SfPtHealth **)(gObjPlayer + 24))->health;
+    char *flak_msg = 0;
+    char *taken_msg = 0;
+#define SF_PT_MSG(m) ((char *)&(m))
+#endif
     int32_t i;
     struct SfPtSlot *slot;
     int32_t type;
@@ -1123,7 +1135,12 @@ uint8_t PickupObjectTake(uint8_t manual)
     int16_t key;
     int32_t wpn;
 
-    if ((*(struct SfPtHealth **)(gObjPlayer + 24))->health <= 0) {
+#if defined(SF_VERSION_NTSC_J)
+    if (health <= 0)
+#else
+    if ((*(struct SfPtHealth **)(gObjPlayer + 24))->health <= 0)
+#endif
+    {
         return 0;
     }
     i = SfWord_80116840 - 1;
@@ -1155,14 +1172,14 @@ uint8_t PickupObjectTake(uint8_t manual)
                         if (!WeaponIsFull(weapon)) {
                             added = sfPtAddAmmo(weapon, sfPtSlots[i].amount);
                             took = 1;
-                            StringTakeAmmoMsg(taken_msg, added, sfPtWeapons[wpn].name, not_grenade, not_pistol);
+                            StringTakeAmmoMsg(SF_PT_MSG(taken_msg), added, sfPtWeapons[wpn].name, not_grenade, not_pistol);
                         } else {
-                            StringMaxedAmmoMsg(taken_msg, sfPtWeapons[wpn].name, not_grenade, not_pistol);
+                            StringMaxedAmmoMsg(SF_PT_MSG(taken_msg), sfPtWeapons[wpn].name, not_grenade, not_pistol);
                         }
                     } else {
                         took = 1;
                         WeaponAdd(weapon, sfPtSlots[i].amount);
-                        StringTakeObjectMsg(taken_msg, sfPtSlots[i].amount, sfPtWeapons[wpn].name);
+                        StringTakeObjectMsg(SF_PT_MSG(taken_msg), sfPtSlots[i].amount, sfPtWeapons[wpn].name);
                         if (weapon == 18) {
                             SysPlayXA(130, 0, 1);
                         }
@@ -1173,7 +1190,7 @@ uint8_t PickupObjectTake(uint8_t manual)
                 case 1:
                     if ((*(struct SfPtHealth **)(gObjPlayer + 24))->armor < 600) {
                         armor_taken = 1;
-                        StringTakeObjectMsg(flak_msg, 1, 24);
+                        StringTakeObjectMsg(SF_PT_MSG(flak_msg), 1, 24);
                         if (consumed) {
                             struct SfPtHealth *health = *(struct SfPtHealth **)(gObjPlayer + 24);
                             int32_t armor = health->armor;
@@ -1188,7 +1205,7 @@ uint8_t PickupObjectTake(uint8_t manual)
                             (*(struct SfPtHealth **)(gObjPlayer + 24))->armor = 600;
                         }
                     } else {
-                        StringUndamagedFlakJacket(flak_msg);
+                        StringUndamagedFlakJacket(SF_PT_MSG(flak_msg));
                     }
                     PickupShowStatusMsg(flak_msg, 26);
                     break;
@@ -1201,7 +1218,7 @@ uint8_t PickupObjectTake(uint8_t manual)
                         EGSDebugAssert(1, 0, SfPickupSourceFile, 886);
                     }
                     armor_taken = 1;
-                    StringTakeObjectMsg(flak_msg, 1, 25);
+                    StringTakeObjectMsg(SF_PT_MSG(flak_msg), 1, 25);
                     WeaponAdd(23, 0);
                     if (key != -1) {
                         SysPostMessage(27, 5, sfPtSlots[i].ref_id, key, 0, 0, 0, 0);
@@ -1234,6 +1251,7 @@ uint8_t PickupObjectTake(uint8_t manual)
 #undef SF_PT_OBJECTS
 #undef sfPtAddAmmo
 #undef sfPtRemove
+#undef SF_PT_MSG
 }
 
 

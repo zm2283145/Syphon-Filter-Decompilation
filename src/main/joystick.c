@@ -209,7 +209,11 @@ typedef struct SfJoyControllerView {
     int32_t i;
 
     if (ctl->initialized == 0) {
+#if defined(SF_VERSION_NTSC_J)
+        SfJoystickFlightControls = 0; /* Japan stores 0 here */
+#else
         SfJoystickFlightControls = 1;
+#endif
     }
     ctl->initialized = 1;
     D_80115EB4 = -1;
@@ -1381,6 +1385,13 @@ int32_t JoystickUpdateLook(void *controller)
         extern int32_t gCASJoystickGobjID;
         extern const SfOffset4 D_80011440, SfJoyZeroVector, D_80011460, D_80011470, D_80011480;
         extern void InterfaceSetSniperDoodads(int32_t, int32_t, int32_t);
+#if defined(SF_VERSION_NTSC_J)
+#define JOY_DEAD_ZONE 227
+#define JOY_DEAD_ZONE_RANGE 4096
+#else
+#define JOY_DEAD_ZONE 284
+#define JOY_DEAD_ZONE_RANGE 2960
+#endif
 #define JOY_ANGLE(r) ((int32_t)((r) ? 0u - JoyDirection(look, 1) : (uint32_t)JoyDirection(look, 0)))
 #define JOY_ABS(x) ((x) >= 0 ? (x) : (int32_t)(0u - (uint32_t)(x)))
 #define JOY_SCALE(a, b, k)                                                                                        \
@@ -1577,21 +1588,41 @@ int32_t JoystickUpdateLook(void *controller)
                 goto apply_length;
             }
             if (r_u32((uint32_t)controller + 356u)) {
-                int32_t units = JoySpeedUnits(speed);
-                if (JOY_ABS(JOY_ANGLE(0)) <= 1024)
-                    speed = (uint32_t)((int32_t)((uint32_t)units * (uint32_t)JOY_ABS(JOY_ANGLE(0))) / 4096) << 12;
-                else
-                    speed = (uint32_t)(units / 4) << 12;
+#if defined(SF_VERSION_NTSC_J)
+                /* Japan: a digital or centred stick axis gets the dead zone and a quarter-speed limit. */
+                if (r_u32(look + 36u) == 1 || r_u32(look + 40u) == 1 || r_u32(look + 36u) == 0 ||
+                    r_u32(look + 40u) == 0) {
+                    int32_t angle = JOY_ABS(JOY_ANGLE(0));
+                    if (angle < 228 || angle > 1820)
+                        angle = 0;
+                    else {
+                        angle -= 227;
+                        if (angle > 1024)
+                            angle = 1024;
+                    }
+                    speed = (uint32_t)((int32_t)((uint32_t)((int32_t)((uint32_t)speed << 2) >= 0
+                                                                ? (int32_t)((uint32_t)speed << 2) >> 12
+                                                                : (int32_t)(0u - (uint32_t)((int32_t)(0u - ((uint32_t)speed << 2)) >> 12))) *
+                                                 (uint32_t)angle) / 4096) << 12;
+                } else
+#endif
+                {
+                    int32_t units = JoySpeedUnits(speed);
+                    if (JOY_ABS(JOY_ANGLE(0)) <= 1024)
+                        speed = (uint32_t)((int32_t)((uint32_t)units * (uint32_t)JOY_ABS(JOY_ANGLE(0))) / 4096) << 12;
+                    else
+                        speed = (uint32_t)(units / 4) << 12;
+                }
             } else if (!still) {
                 if (r_u32(look + 36u) == 1 || r_u32(look + 40u) == 1 || r_u32(look + 36u) == 0 ||
                     r_u32(look + 40u) == 0) {
                     if (r_u32((uint32_t)controller + 348u) >= 2) {
-                        if ((int32_t)((uint32_t)JOY_ABS(JOY_ANGLE(1)) - 284u) > 0)
-                            speed = JOY_SCALE(1, 284, 2960);
+                        if ((int32_t)((uint32_t)JOY_ABS(JOY_ANGLE(1)) - (uint32_t)JOY_DEAD_ZONE) > 0)
+                            speed = JOY_SCALE(1, JOY_DEAD_ZONE, JOY_DEAD_ZONE_RANGE);
                         else
                             speed = 0;
-                    } else if ((int32_t)((uint32_t)JOY_ABS(JOY_ANGLE(0)) - 284u) > 0)
-                        speed = JOY_SCALE(0, 284, 2960);
+                    } else if ((int32_t)((uint32_t)JOY_ABS(JOY_ANGLE(0)) - (uint32_t)JOY_DEAD_ZONE) > 0)
+                        speed = JOY_SCALE(0, JOY_DEAD_ZONE, JOY_DEAD_ZONE_RANGE);
                     else
                         speed = 0;
                 } else if (r_u32((uint32_t)controller + 348u) >= 2)
@@ -1831,6 +1862,8 @@ int32_t JoystickUpdateLook(void *controller)
 #undef r_u32
 #undef w_u32
 #undef JOY_ANGLE
+#undef JOY_DEAD_ZONE
+#undef JOY_DEAD_ZONE_RANGE
 #undef JOY_ABS
 #undef JOY_SCALE
 }

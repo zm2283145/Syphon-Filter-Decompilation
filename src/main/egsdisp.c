@@ -1998,6 +1998,9 @@ int32_t EGSDisplaySort(uint8_t run, int32_t tick)
     extern void EGSDisplaySubdividePolys_(void) __asm__("EGSDisplaySubdividePolys");
     extern void AddPrim_(uint32_t *ot, void *p) __asm__("AddPrim");
     extern void StreamPacketFull_(void) __asm__("PlayerRollSndCASAnimCB");
+#if defined(SF_VERSION_NTSC_J)
+    extern void SfJpWaitFrame_800D7C48(uint8_t run);
+#endif
     static const SfGteVector upInit = {0, 0x1000, 0, 0};
     SfGteVector dir;
     SfGteVector up;
@@ -2036,15 +2039,19 @@ int32_t EGSDisplaySort(uint8_t run, int32_t tick)
         if (stream) {
             gPacketAreaSize_ -= 8188;
             sfPacketAreaEnd_ -= 8188;
+#if !defined(SF_VERSION_NTSC_J) /* Japan has no packet-area check here */
             if (sfPacketAreaEnd_ + gPacketAreaSize_ >= gOtbl_[7].tag) {
                 sf_ui_assert(1, 0, SfEgsdispSourceFile, 1378);
             }
+#endif
         } else {
             gPacketAreaSize_ += 8188;
             sfPacketAreaEnd_ += 8188;
+#if !defined(SF_VERSION_NTSC_J) /* Japan has no packet-area check here */
             if (sfPacketAreaEnd_ + gPacketAreaSize_ >= gOtbl_[5].tag) {
                 sf_ui_assert(1, 0, SfEgsdispSourceFile, 1384);
             }
+#endif
         }
         sfPacketAreaReady_ = stream;
         DrawSync(0);
@@ -2227,9 +2234,15 @@ int32_t EGSDisplaySort(uint8_t run, int32_t tick)
     } else {
         gLoadP_ = (GsOUT_PACKET_P_ - gOutPacket_[gCurrentDrawBuffer_]) / 40;
     }
+#if defined(SF_VERSION_NTSC_J)
+    t = gCurrentDrawBuffer_;
+    gDisplayBuffer_ = t;
+    gCurrentDrawBuffer_ = 1 - t;
+#else
     t = gDisplayBuffer_;
     gDisplayBuffer_ = gCurrentDrawBuffer_;
     gCurrentDrawBuffer_ = t;
+#endif
     if (!movie) {
         if (gOtbl_[0].length != 0) {
             VSync(1);
@@ -2279,9 +2292,18 @@ int32_t EGSDisplaySort(uint8_t run, int32_t tick)
     }
     if (!gRunFlag_) {
         VSync(2);
+#if defined(SF_VERSION_NTSC_J)
+    } else if (gGameTick_ == 0x7FFFFFFF) {
+        while (VSync(-1) < gLastVSync_ + (run ? gFrameRate_ : 2)) {
+        }
+    } else {
+        /* Japan paces running frames in a separate device routine. */
+        SfJpWaitFrame_800D7C48(run);
+#else
     } else {
         while (VSync(-1) < gLastVSync_ + (run ? gFrameRate_ : 2)) {
         }
+#endif
     }
     gLastVSync_ = VSync(-1);
     if (!stream || gLoadP_ < gMaxPackets_) {
@@ -2479,17 +2501,21 @@ int32_t EGSDisplayDraw(void)
     extern void SetDrawArea(SfEddArea *area, SfEddRect *rect);
     extern void AddPrim(void *ot, void *prim);
     extern void GsSortBoxFill(SfEddBox *box, SfEddOt *ot, uint16_t pri);
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     extern int32_t GsGetActiveBuff(void);
+#endif
+#if defined(SF_VERSION_NTSC_J)
+    extern uint8_t gLevelReady;
+    extern uint8_t gSysHaltState;
 #endif
 #define SF_EDD_OTBL ((SfEddOt *)(void *)gOtbl)
     uint16_t res[2];
     SfEddDispEnv env;
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     SfEddRect rect;
     int32_t y;
 #endif
-#if !(defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S))
+#if !(defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S))
     uint8_t lace;
 #endif
     SfClearRect clear;
@@ -2526,7 +2552,7 @@ int32_t EGSDisplayDraw(void)
         }
     } else {
         GetDispEnv(&env);
-#if !(defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S))
+#if !(defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S))
         lace = env.y;
 #endif
         for (pri = 0; pri < 5; pri++) {
@@ -2541,7 +2567,7 @@ int32_t EGSDisplayDraw(void)
                 if (r->w == 0 || r->h == 0) {
                     continue;
                 }
-#if !(defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S))
+#if !(defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S))
                 if (lace == 0 && r->y < 240) {
                     r->y += 240;
                 } else if (r->y >= 240) {
@@ -2551,12 +2577,12 @@ int32_t EGSDisplayDraw(void)
                 if (!(camera->flags & 1)) {
                     continue;
                 }
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
                 {
-                    /* PAL draws into a 256-line buffer selected by GsGetActiveBuff. */
+                    /* PAL draws into a 256-line (Japan: 240-line) buffer selected by GsGetActiveBuff. */
                     rect = *camera->region;
                     y = rect.y;
-                    rect.y = GsGetActiveBuff() ? y + 256 : y;
+                    rect.y = GsGetActiveBuff() ? y + SF_VIEW_HEIGHT : y;
                     area = &SfData_80122400[idx];
                     SetDrawArea(area, &rect);
                 }
@@ -2567,7 +2593,16 @@ int32_t EGSDisplayDraw(void)
                 AddPrim(ot->org + ((4 << ot->length) - 4), area);
                 if (!cleared) {
                     clear = *(SfClearRect *)camera->region;
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J)
+                    /* Japan: 240-line buffers; while a level loads in halt state 4, a later camera keeps its own y. */
+                    if (camera->index != 0 && gLevelReady == 0 && gSysHaltState == 4) {
+                        y = clear.y;
+                        clear.y = GsGetActiveBuff() ? y + 240 : y;
+                    } else {
+                        clear.y = GsGetActiveBuff() != 0 ? 240 : 0;
+                        clear.h = 240;
+                    }
+#elif defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
                     clear.y = GsGetActiveBuff() != 0 ? 256 : 0;
                     clear.h = 256;
 #else

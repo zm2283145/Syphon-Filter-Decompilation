@@ -675,6 +675,9 @@ void SysStopMovie(void)
     extern uint8_t gLevelReady;
     extern int32_t gSystemState;
     extern uint8_t SfMovieStatus;
+#if defined(SF_VERSION_NTSC_J)
+    extern uint8_t gSysHaltState;
+#endif
     extern SfSmInfo sfSmInfo __asm__("gMovieInfo");
     extern uint8_t sfSmPages[] __asm__("SfData_80102AE8");
     extern uint8_t sfSmPageMap[] __asm__("gTexturePageMap");
@@ -697,6 +700,9 @@ void SysStopMovie(void)
 
     volume = SysSoundGetMasterVolume(2);
     SysSoundSetMasterVolume(2, 0);
+#if defined(SF_VERSION_NTSC_J)
+    gSysHaltState = 0; /* Japan also clears the halt state */
+#endif
     camera = *sfSmCamera;
     gLevelReady = 1;
     EGSDisplayDeleteMovie(camera);

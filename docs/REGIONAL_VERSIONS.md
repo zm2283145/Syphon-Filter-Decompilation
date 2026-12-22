@@ -1939,6 +1939,141 @@ two register hints. Japanese sizes come from the full compiled bodies:
 and `iSaveCreateContinue` 1,288 (the rest of each inventory span stays
 uncredited). Two new inventory starts raise the provisional count to 2,381.
 
+## Japan round 28 (2026-12-21)
+
+| Japan | Functions | Code bytes | Share of 818,168 |
+| --- | ---: | ---: | ---: |
+| Before | 2,176 / 2,381 | 718,028 | 87.76% |
+| Round28 Japanese C variants | +10 | +6,632 | |
+| Round28 shared C | +9 | +3,752 | |
+| After | 2,195 / 2,382 | 728,412 | 89.03% |
+
+**Japanese variants** (`round28-000.json`). Each source change is a
+`defined(SF_VERSION_NTSC_J)` branch; US and PAL preprocessing is unchanged
+and the US build, both US reports and all PAL rebuilds are byte-identical.
+
+* `InterfaceSetup` (2,656 B): Japan sets up nine countdown sprites (as PAL)
+  and 18 radar text sprites (`include/sf/regional_geometry.h`). The two
+  radar text offsets keep the US values (6 and 12), as the already credited
+  Japanese `InterfaceMetersUpdate` requires.
+* `SysStopMovie` (528 B): also clears `gSysHaltState`.
+* `EGSDeviceControllerInit` (60 B): stores 0 in the controller flag.
+* `EGSDeviceSetVideoType` (124 B): clears VRAM first, as PAL does. The row
+  uses the PAL row's compiler and assembler settings (`gcc-2.7.2-psx`,
+  `--absolute-la`); with the US `gcc-2.7.2-cdk` profile the three zero
+  arguments to `ClearImage` share one register.
+* `SysInit` (568 B): also calls `SsInit`, as PAL does (Japan keeps the
+  240-line screen).
+* `EGSDeviceGraphicsInit` (208 B) / `EGSDeviceGraphicsReInit` (248 B): the PAL
+  `SetDispMask` and buffer-index stores, without the PAL display window.
+* `GameSysJoystickInit` (420 B): stores 0 in `SfJoystickFlightControls`.
+* `TextGetGlyphIndex` (700 B): the large font also maps `;` and the degree
+  sign (0xB0), so the mini-font punctuation starts 8 bytes later in the
+  table. The `SfTextPunctGlyphs` view grows from 76 to 84 bytes (minimum
+  access only).
+* `TextAnimateWindowStrings` (1,120 B): Japan picks 6-pixel lines when bit 4
+  of the window's first word is set, instead of the string's 0x80 flag. It
+  keeps the US `register_hint` label.
+
+**Shared C** (unchanged source): `PLAYERObjDispatch` (3,604 B), now with its two
+`rodata_slots` (48-byte table and 172-byte jump table with four unowned
+alignment bytes) at the Japanese addresses; `SysResetLetterBox` (64 B, paired through its neighbours and
+the callback pointer in `SysStopMovie`) and seven 12-byte routines
+(`SfLevelGetLoadHeader`, `sub_8005653C`, `SysSoundGetStereoFlag`,
+`sub_800C2ED4`, `GetStereoMode`, `EGSDisplaySetCollideY`,
+`EGSDebugSetAssertCallback`). `EGSGeometry_TransformSegment` was rejected
+(body not unique). `NPCLosCheck` still needs a reviewed Japanese CHOPPER
+overlay entry for its overlay call.
+
+## Japan round 29 (2026-12-21)
+
+| Japan | Functions | Code bytes | Share of 818,168 |
+| --- | ---: | ---: | ---: |
+| Before | 2,195 / 2,382 | 728,412 | 89.03% |
+| Round29 Italian assertion lines | +3 | +1,632 | |
+| Round29 shared C (newly paired) | +8 | +696 | |
+| After | 2,206 / 2,388 | 730,740 | 89.31% |
+
+**Assertion lines** (`round29-000.json`). Japan also passes the Italian
+lines in `SaveRestoreContinue` (700 B), `SysInitSound` (836 B) and
+`EGSDeviceControllerGetStatus` (96 B); `include/sf/regional_source_lines.h`
+adds `SF_VERSION_NTSC_J` to those three Italian guards. US and PAL
+preprocessing is unchanged.
+
+**Newly paired shared C.** A search compiled each still-unpaired US C
+routine under `SF_VERSION_NTSC_J` and looked for relocation-masked windows
+anywhere in the Japanese text that no credited row covers. Single free
+windows that passed the round checks: `SetupSound` (416 B),
+`EGSMath_VectorApplyReverseRotationMatrix` (180 B), `SoundRegisterVABWhole`
+(32 B), `GameCameraSetTransitionTime` and `SysGetMovieStatus` (16 B each),
+`unidentified_code_800C7940`, `EGSDisplaySetFrameRate` and
+`EGSDisplaySetFrameInterval` (12 B each). Rejected by the round checks:
+`GameSysGetYRotationFromZ`, `EGSMath_VectorApplyMatrix` and
+`GameCameraShakeStop` (body not unique), `MovementGobjCrouchCAS` and
+`SaveGetMemoryCardBlock` (no entry evidence), `MovementGobjJumpCAS` and
+`AUTOPICKUPObjDispatch` (a Japanese inventory entry inside the window).
+Four sound getters, the 160-byte `sub_800DD9A8` family and several 8-byte
+stubs match more than one free window and stay unpaired.
+
+All rounds 26-29 rows were built twice without cache by the round tool,
+then the whole Japanese ledger was rebuilt without cache; the US build
+(uncached), both US reports, US 1.1 and all five PAL ledgers were rebuilt
+and are unchanged apart from the US source digest.
+
+## Japan round 30 (2026-12-21)
+
+| Japan | Functions | Code bytes | Share of 818,168 |
+| --- | ---: | ---: | ---: |
+| Before | 2,206 / 2,388 | 730,740 | 89.31% |
+| Round30 Japanese C variants | +20 | +22,988 | |
+| Round30 shared C | +34 | +7,872 | |
+| Round30 hand-written assembly | +20 | +18,404 | |
+| After | 2,280 / 2,408 | 780,004 | 95.34% |
+
+**Entry evidence.** Between credited neighbours the Japanese routines have
+the same names, order and gaps as US 1.0. A routine whose body also occurs
+elsewhere is accepted only inside a unique complete window between two
+already credited routines (the PAL round24 rule); each proof records it as
+`anchored_window`. Two provisional inventory entries inside
+`MovementGobjJumpCAS` (`0x8004C000`) and `AUTOPICKUPObjDispatch`
+(`0x8008DFE8`) moved to `rejected_provisional_entries`: every apparent JAL to
+them is a data word of the embedded animation archive, as in PAL.
+
+**Japanese variants** (`round30-000.json`), all behind `SF_VERSION_NTSC_J`:
+
+* `MainLoop` (1,432 B): before leaving the loading state it resets the text
+  camera view to y 0, height 240. It has no overlay-base local, as in most
+  PAL releases.
+* `JoystickUpdateLook` (5,932 B): dead zone 227 instead of 284, all scales
+  divide by 4,096, and the +356 mode has its own clamped branch.
+* `EGSDisplayDraw` (1,276 B) and `EGSDisplaySort` (3,744 B): the PAL draw
+  buffer path with 240 lines; no packet-area assertions, and running frames
+  are paced by a Japan-only routine at `0x800D7C48` (not credited).
+* `iTextAddStringCommon` (2,076 B): a backslash marks a soft hyphen. When the
+  line wraps there, a `-` glyph is drawn.
+* `InterfaceModeMenuAnimate` (3,984 B): half as many marks.
+* `PickupObjectTake` (1,504 B) and eight `String...` routines (820 B): fixed
+  Japanese strings by pointer instead of assembled sentences. The new
+  `SfJp...` globals are authored names and access views only.
+* PAL branches that Japan also takes: `SysInitMenuSoundBank`,
+  `UseMsgGetItemText`, `PickupObjectIsNotMaxed`, `SaveBuildMemoryCardBlock`
+  and `SaveMemoryCardLoaded` (the vibration bit).
+
+`MainLoop` and `EGSDisplayDraw` add absolute-address externs to their
+assembler flags. No new forcing construct was added; `MainLoop`,
+`JoystickUpdateLook`, `EGSDisplaySort` and `sub_800CDE88` keep the US labels.
+
+**Shared C** includes `sub_800CDE88` (3,868 B), `AUTOPICKUPObjDispatch`
+(1,160 B), `MovementGobjJumpCAS` (556 B) and `SysExeTickQueueTimer` (284 B,
+with the Italian assertion line). **Assembly**: the 20 remaining US
+hand-written routines, assembled from the unchanged sources with Japanese
+bindings; this category now equals the PAL one (64 / 34,000 B).
+
+Still uncredited: `NPCLosCheck` (6,552 B, exact, but its CHOPPER overlay call
+needs a reviewed Japanese overlay entry), the 8-byte
+`StringMissionCompletedMsg`, the 104-byte Japan-only frame routine and the
+SDK ranges left out by the PAL-style SDK partition rules.
+
 ## CI: regional jobs manual-only (2026-12-13)
 
 Regional jobs manual-only since 2026-12-13 by owner decision; re-enable by restoring the push trigger.

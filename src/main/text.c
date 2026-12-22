@@ -1193,11 +1193,23 @@ uint16_t iTextAddStringCommon(void *w, char *text, int32_t ticks, void *sprites,
     int32_t total;
     int32_t wrapped;
     uint8_t code;
+#if defined(SF_VERSION_NTSC_J)
+    extern uint8_t SfTextHyphenGlyph[3]; /* the large font's '-' entry */
+    /* Japan: a backslash marks a soft hyphen; a '-' is drawn there if the line wraps at it. */
+    int32_t soft;
+#endif
 
+#if defined(SF_VERSION_NTSC_J)
+    lines = 1;
+    sum = 0;
+    startX = *x;
+    wordStart = 0;
+#else
     wordStart = 0;
     sum = 0;
     startX = *x;
     lines = 1;
+#endif
     if ((w != 0 && (((SfTbWindow *)w)->w == 0 || ((SfTbWindow *)w)->h == 0)) || (sprites != 0 && ((SfTbGlyph *)sprites)->node != 0)) {
         return 0xFFFF;
     }
@@ -1260,11 +1272,23 @@ uint16_t iTextAddStringCommon(void *w, char *text, int32_t ticks, void *sprites,
     }
     ch = s->chars;
     n = 0;
+#if defined(SF_VERSION_NTSC_J)
+    soft = 0;
+#endif
     for (; *text != 0; text++) {
         code = *text;
         sum += code;
         switch (code) {
+#if defined(SF_VERSION_NTSC_J)
+        case '\\':
+            soft = 1;
+            wordStart = 0;
+            break;
+#endif
         case ' ':
+#if defined(SF_VERSION_NTSC_J)
+            soft = 0;
+#endif
             wordStart = 0;
             *x += 4;
             break;
@@ -1276,11 +1300,17 @@ uint16_t iTextAddStringCommon(void *w, char *text, int32_t ticks, void *sprites,
             } else {
                 *x = ((SfTbGlyph *)sprites)->x + ((*x - ((SfTbGlyph *)sprites)->x) / 25 + 1) * 25;
             }
+#if defined(SF_VERSION_NTSC_J)
+            soft = 0;
+#endif
             wordStart = 0;
             break;
         case '\n':
             *x = startX;
             *y += (w != 0 && (((SfTbWindow *)w)->flags & 0x10)) ? 6 : 8;
+#if defined(SF_VERSION_NTSC_J)
+            soft = 0;
+#endif
             wordStart = 0;
             lines++;
             break;
@@ -1312,15 +1342,61 @@ uint16_t iTextAddStringCommon(void *w, char *text, int32_t ticks, void *sprites,
                 } else {
                     *x += sfTbGlyph(*text, ch, w != 0 && (((SfTbWindow *)w)->flags & 0x10));
                 }
+#if defined(SF_VERSION_NTSC_J)
+                if (*text == '-') {
+                    soft = 0;
+                    wordStart = 0;
+                }
+#endif
                 ch++;
                 n++;
             } else {
                 if (wordStart != 0) {
                     dx = wordStart->x - startX;
+#if defined(SF_VERSION_NTSC_J)
+                    if (soft) {
+                        int16_t top;
+                        uint8_t u;
+                        uint8_t v;
+                        uint8_t width;
+
+                        n++;
+                        ch->x = wordStart->x;
+                        top = wordStart->y;
+                        width = SfTextHyphenGlyph[2];
+                        u = SfTextHyphenGlyph[0];
+                        v = SfTextHyphenGlyph[1];
+                        ch->y = top;
+                        ch->h = 8;
+                        ch->w = width;
+                        ch->u = u;
+                        ch->v = v;
+                        ch->b = 0;
+                        ch->g = 0;
+                        ch->r = 0;
+                        ch->tpage = 13;
+                        if (ch->node == 0) {
+                            ch->node = sfTbListAdd(sfTbCamera + 144, ch);
+                        }
+                    }
+#endif
+#if defined(SF_VERSION_NTSC_J)
+                    for (; wordStart != ch; wordStart++) {
+                        wordStart->x -= dx;
+                        wordStart->y += (w != 0 && (((SfTbWindow *)w)->flags & 0x10)) ? 6 : 8;
+                    }
+#else
                     for (p = wordStart; p != ch; p++) {
                         p->x -= dx;
                         p->y += (w != 0 && (((SfTbWindow *)w)->flags & 0x10)) ? 6 : 8;
                     }
+#endif
+#if defined(SF_VERSION_NTSC_J)
+                    if (soft) {
+                        ch++;
+                        soft = 0;
+                    }
+#endif
                     wordStart = 0;
                     *x -= dx;
                 } else {
@@ -2006,7 +2082,12 @@ uint32_t TextAnimateWindowStrings(void *window)
                 dt = gSystemTick - s->endTick;
                 scale = 8;
                 /* Italian, French, German and Spanish: every string uses 8-pixel lines. */
-#if !(defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S))
+#if defined(SF_VERSION_NTSC_J)
+                /* Japan: 6-pixel lines when the window's first word has bit 4 set. */
+                if (w != NULL && (*(uint32_t *)w & 0x10)) {
+                    scale = 6;
+                }
+#elif !(defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S))
                 if (s->flags & 0x80) {
                     scale = 6;
                 }
@@ -2483,6 +2564,15 @@ uint8_t TextGetGlyphIndex(uint8_t c, uint8_t *chPtr, uint8_t mini)
     uint8_t w;
     int32_t r;
 
+    /* The mini-font punctuation follows the large-font entries; Japan's
+     * table has two more large-font entries (';' and the degree sign), so
+     * the mini entries start 8 bytes later. */
+#if defined(SF_VERSION_NTSC_J)
+#define SF_TEXT_MINI_PUNCT 52
+#else
+#define SF_TEXT_MINI_PUNCT 44
+#endif
+
 #if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     /* Italian, French, German and Spanish: one Latin-1 table for every size, with accented letters and extra punctuation. */
     {
@@ -2574,34 +2664,35 @@ uint8_t TextGetGlyphIndex(uint8_t c, uint8_t *chPtr, uint8_t mini)
             glyph = SfTextMiniGlyphsDigits[c - '0'];
             break;
         case ':':
-            glyph = SfTextPunctGlyphs + 44;
+            glyph = SfTextPunctGlyphs + SF_TEXT_MINI_PUNCT;
             break;
         case '?':
-            glyph = SfTextPunctGlyphs + 52;
+            glyph = SfTextPunctGlyphs + SF_TEXT_MINI_PUNCT + 8;
             break;
         case '!':
-            glyph = SfTextPunctGlyphs + 56;
+            glyph = SfTextPunctGlyphs + SF_TEXT_MINI_PUNCT + 12;
             break;
         case '.':
-            glyph = SfTextPunctGlyphs + 48;
+            glyph = SfTextPunctGlyphs + SF_TEXT_MINI_PUNCT + 4;
             break;
         case ',':
-            glyph = SfTextPunctGlyphs + 68;
+            glyph = SfTextPunctGlyphs + SF_TEXT_MINI_PUNCT + 24;
             break;
         case '\'':
-            glyph = SfTextPunctGlyphs + 60;
+            glyph = SfTextPunctGlyphs + SF_TEXT_MINI_PUNCT + 16;
             break;
         case '"':
-            glyph = SfTextPunctGlyphs + 64;
+            glyph = SfTextPunctGlyphs + SF_TEXT_MINI_PUNCT + 20;
             break;
         case '-':
-            glyph = SfTextPunctGlyphs + 72;
+            glyph = SfTextPunctGlyphs + SF_TEXT_MINI_PUNCT + 28;
             break;
         default:
             glyph = 0;
             break;
         }
         ch->h = 6;
+#undef SF_TEXT_MINI_PUNCT
     } else {
         switch (c) {
         case 'a' ... 'z':
@@ -2646,6 +2737,16 @@ uint8_t TextGetGlyphIndex(uint8_t c, uint8_t *chPtr, uint8_t mini)
         case ')':
             glyph = SfTextPunctGlyphs + 40;
             break;
+#if defined(SF_VERSION_NTSC_J)
+        /* Japan's large font also maps ';' and the degree sign, as the
+         * Latin-1 PAL table does. */
+        case ';':
+            glyph = SfTextPunctGlyphs + 44;
+            break;
+        case 0xB0:
+            glyph = SfTextPunctGlyphs + 48;
+            break;
+#endif
         default:
             glyph = 0;
             break;

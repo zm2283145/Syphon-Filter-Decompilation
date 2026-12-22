@@ -3608,12 +3608,20 @@ uint8_t InterfaceModeMenuAnimate(uint8_t active)
     from = lvl * 30 / 12;
     tick0 = lvl * 26 / 12;
     rule0 = tick0;
+#if defined(SF_VERSION_NTSC_J)
+    mark0 = lvl; /* Japan draws half as many marks */
+#else
     mark0 = lvl * 2;
+#endif
     lvl = *level;
     to = lvl * 30 / 12;
     tick1 = lvl * 26 / 12;
     rule1 = tick1;
+#if defined(SF_VERSION_NTSC_J)
+    mark1 = lvl;
+#else
     mark1 = lvl * 2;
+#endif
     if (lvl <= 0) {
         if (active) {
             SfMnLine *l = sfMnCursor;

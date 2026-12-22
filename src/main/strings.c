@@ -37,6 +37,19 @@ char *StringGetAmmoKind(int16_t id, uint8_t named, uint8_t shell)
 /* StringTakeAmmoMsg: formats item name, ammo kind, plural suffix and the "taken" text (all retail data). */
 int32_t StringTakeAmmoMsg(char *output, int16_t count, int16_t item, uint8_t named, uint8_t plural)
 {
+#if defined(SF_VERSION_NTSC_J)
+    /* Japan: hand back a fixed string; the two grenade kinds have separate plural strings. */
+    extern char *SfJpTakeAmmoMsgs[];
+    char *text;
+
+    if ((item != 18 && item != 19) || count == 1)
+        text = SfJpTakeAmmoMsgs[item];
+    else if (item == 18)
+        text = SfJpTakeAmmoMsgs[28];
+    else
+        text = SfJpTakeAmmoMsgs[29];
+    *(char **)output = text;
+#else
     extern char *gUseMsgs[];
 #ifdef SF_PS1_MATCHING
     extern int sprintf(char *out, const char *format, ...);
@@ -49,6 +62,7 @@ int32_t StringTakeAmmoMsg(char *output, int16_t count, int16_t item, uint8_t nam
     return SF_USE_SPRINTF6(output, SfTakeAmmoFormat, gUseMsgs[item], kind,
                            count != 1 ? SfPluralSuffix : SfEmptyString, SfTakenText);
 #undef SF_USE_SPRINTF6
+#endif
 }
 
 int32_t StringObjectiveObjectsRemaining2(char *output, const char *format, const char *unit,
@@ -64,8 +78,18 @@ int32_t StringObjectiveObjectsRemaining2(char *output, const char *format, const
 
     if (completed != total)
         remaining = total - completed;
+#if defined(SF_VERSION_NTSC_J)
+    /* Japan: unit and detail are the plural and singular formats for a partial count. */
+    if (remaining != total) {
+        format = (const char *)detail;
+        if (remaining >= 2)
+            format = unit;
+    }
+    return sprintf(output, format, remaining);
+#else
     return SF_USE_SPRINTF6(output, format, remaining, remaining == total ? SfEmptyString : unit,
                            remaining != 1 ? SfPluralSuffix : SfEmptyString, detail);
+#endif
 #undef SF_USE_SPRINTF6
 }
 
@@ -74,6 +98,19 @@ int32_t StringObjectiveObjectsRemaining2(char *output, const char *format, const
 /* 0x8008B7C8 */
 void StringMaxedAmmoMsg(char *buffer, int16_t item, uint8_t named, uint8_t plural)
 {
+#if defined(SF_VERSION_NTSC_J)
+    /* Japan: the two grenade kinds use the plural strings. */
+    extern char *SfJpMaxedAmmoMsgs[];
+    char *text;
+
+    if (item != 18 && item != 19)
+        text = SfJpMaxedAmmoMsgs[item];
+    else if (item == 18)
+        text = SfJpMaxedAmmoMsgs[28];
+    else
+        text = SfJpMaxedAmmoMsgs[29];
+    *(char **)buffer = text;
+#else
     extern char *gUseMsgs[];
     extern const char *SfWord_80116154;
 #ifdef SF_PS1_MATCHING
@@ -86,6 +123,7 @@ void StringMaxedAmmoMsg(char *buffer, int16_t item, uint8_t named, uint8_t plura
 
     SF_MAXED_SPRINTF(buffer, SfWord_80116154, gUseMsgs[item], StringGetAmmoKind(item, named, plural));
 #undef SF_MAXED_SPRINTF
+#endif
 }
 
 
@@ -93,6 +131,11 @@ void StringMaxedAmmoMsg(char *buffer, int16_t item, uint8_t named, uint8_t plura
 /* 0x8008B8B0: StringUndamagedFlakJacket (existing binding name; prototype MAP StringUndamagedFlakJacket, UnfilteredSyphon strings.c). Formats use message 24 into the buffer. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void StringUndamagedFlakJacket(char *buffer)
 {
+#if defined(SF_VERSION_NTSC_J)
+    extern char *SfJpMaxedAmmoMsgs[];
+
+    *(char **)buffer = SfJpMaxedAmmoMsgs[24];
+#else
     extern char *gUseMsgs[];
     extern const char *SfWord_80116158;
 #ifdef SF_PS1_MATCHING
@@ -101,11 +144,25 @@ void StringUndamagedFlakJacket(char *buffer)
 #else
     sf_host_sprintf6(buffer, SfWord_80116158, (uint32_t)(uintptr_t)gUseMsgs[24], 0, 0, 0);
 #endif
+#endif
 }
 
 /* 0x8008B82C: StringTakeObjectMsg (existing binding name; prototype MAP StringTakeObjectMsg, UnfilteredSyphon strings.c). Formats the take-object message with the plural suffix for items 18 and 19 when count is not 1. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 void StringTakeObjectMsg(char *buffer, int32_t count, int16_t id)
 {
+#if defined(SF_VERSION_NTSC_J)
+    /* Japan: hand back a fixed string; the two grenade kinds have separate plural strings. */
+    extern char *SfJpTakeObjectMsgs[];
+    char *text;
+
+    if ((id != 18 && id != 19) || count == 1)
+        text = SfJpTakeObjectMsgs[id];
+    else if (id == 18)
+        text = SfJpTakeObjectMsgs[28];
+    else
+        text = SfJpTakeObjectMsgs[29];
+    *(char **)buffer = text;
+#else
     extern char *gUseMsgs[];
     extern const char *SfWord_8011614C;
 #ifdef SF_PS1_MATCHING
@@ -117,6 +174,7 @@ void StringTakeObjectMsg(char *buffer, int32_t count, int16_t id)
             (uint32_t)(uintptr_t)((id == 18 || id == 19) ? (count != 1 ? SfPluralSuffix : SfEmptyString) : SfEmptyString),
             (uint32_t)(uintptr_t)SfTakenText, 0);
 #endif
+#endif
 }
 
 
@@ -124,6 +182,23 @@ void StringTakeObjectMsg(char *buffer, int32_t count, int16_t id)
 /* 0x8008B8DC: StringObjectiveMsg (prototype MAP name). Formats the objective status line from two completion flags. */
 void StringObjectiveMsg(char *buffer, int32_t unused, uint32_t primary, uint32_t secondary)
 {
+#if defined(SF_VERSION_NTSC_J)
+    /* Japan: three fixed strings instead of an assembled sentence. */
+    extern char *SfJpObjectiveMsg0;
+    extern char *SfJpObjectiveMsg1;
+    extern char *SfJpObjectiveMsg2;
+    char *text;
+
+    if ((uint8_t)primary) {
+        if (!(uint8_t)secondary)
+            text = SfJpObjectiveMsg1;
+        else
+            text = SfJpObjectiveMsg2;
+    } else {
+        text = SfJpObjectiveMsg0;
+    }
+    *(char **)buffer = text;
+#else
 #ifdef SF_PS1_MATCHING
     extern int sprintf(char *buffer, const char *format, ...);
 #define SF_OBJECTIVE_SPRINTF3(out, format, a, b, c) sprintf(out, format, a, b, c)
@@ -151,6 +226,7 @@ void StringObjectiveMsg(char *buffer, int32_t unused, uint32_t primary, uint32_t
                           (uint8_t)secondary ? SfWord_801161C0 : SfWord_801161BC);
 #undef SF_OBJECTIVE_SPRINTF3
 #undef SF_OBJECTIVE_SPRINTF2
+#endif
 }
 
 
@@ -170,15 +246,24 @@ void StringInitMessages(void)
     extern char *SfStrTbl_8010DE84[];
     extern char SfText_80130130[];
     extern char gEliminateRhoemerMsg[];
+#if defined(SF_VERSION_NTSC_J)
+    extern char *SfJpObjectiveCountMsg;
+    extern char *SfJpObjectiveCountSingle;
+    extern char *SfJpObjectiveCountPlural;
+#endif
     int32_t i;
 
     for (i = 0; i < 2; i++) {
         sfSubObjInfo[i].handle = 0xFFFF;
         sfSubObjInfo[i].fmt = 0;
     }
+#if defined(SF_VERSION_NTSC_J)
+    SfJpObjectiveCountMsg = sfWord80116B2C[0] < 2 ? SfJpObjectiveCountSingle : SfJpObjectiveCountPlural;
+#else
     sprintf(SfText_80130130, SfStrPtr_801161D0, SfStrTbl_8010DE84[0],
             sfWord80116B2C[0] != 1 ? SfPluralSuffix : SfEmptyString);
     sprintf(gEliminateRhoemerMsg, SfStrPtr_801161CC, SfStrPtr_80116348);
+#endif
 }
 #endif
 
@@ -238,7 +323,13 @@ void StringReplaceContactMeiXingMsg(char *msg)
 /* SF1 unit: demo_map_matches part 30 of 270 */
 /* 0x8008B9B4: StringInteractObjectsRemaining (prototype SIPHON.MAP name, also present in the demo SIPHON.MAP at the aligned position). Formats the objects-remaining message, replaces the previous sub-objective status string and records the new handle. Reconstructed from US retail with MrSapps/UnfilteredSyphon (upstream 8950f27, used with the author's permission) as orientation. */
 #ifdef SF_PS1_MATCHING
-void StringInteractObjectsRemaining(char *fmt, int32_t left)
+void StringInteractObjectsRemaining(
+#if defined(SF_VERSION_NTSC_J)
+    char *buf, char *fmt, char *single, /* Japan: the caller supplies the buffer and both formats */
+#else
+    char *fmt,
+#endif
+    int32_t left)
 {
     typedef struct { uint16_t handle; uint16_t pad2; char *fmt; } SfSubObjectiveString;
     extern SfSubObjectiveString mStringSubObjectiveInfo[2];
@@ -246,11 +337,17 @@ void StringInteractObjectsRemaining(char *fmt, int32_t left)
     extern int32_t TextIsStringShowing(uint16_t handle);
     extern void TextRemoveString(uint16_t handle);
     extern uint16_t TextStatusMessage(char *text, int32_t mode);
+#if !defined(SF_VERSION_NTSC_J)
     char buf[128];
+#endif
     int32_t i;
     int32_t slot = 2;
 
+#if defined(SF_VERSION_NTSC_J)
+    sprintf(buf, left < 2 ? single : fmt, left);
+#else
     sprintf(buf, fmt, left, left != 1 ? SfPluralSuffix : SfEmptyString);
+#endif
     for (i = 0; i < 2; i++) {
         if (!TextIsStringShowing(mStringSubObjectiveInfo[i].handle)) {
             slot = i;
