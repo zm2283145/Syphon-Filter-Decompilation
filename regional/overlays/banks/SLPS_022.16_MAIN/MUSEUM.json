@@ -15,8 +15,8 @@
    "target_sha256": "7ca32c7a53f45894d4729c7fa49a46c00fe48adbe75ff3d72548a46ec48a3953"
   },
   "same_bank_calls_checked": 5,
-  "functions": 19,
-  "bytes": 3120,
+  "functions": 20,
+  "bytes": 4620,
   "bank_functions": 20,
   "bank_bytes": 4620
  },
@@ -1114,6 +1114,275 @@
      {
       "name": "sf_MuseumNpcInteraction",
       "address": "0x80147138"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "ntsc-j",
+    "version": "SLPS_022.16_MAIN",
+    "bank": "MUSEUM",
+    "name": "MuseumLevelInit",
+    "address": "0x80147a58",
+    "size": 1500,
+    "file_offset": 3408,
+    "file_sha256": "603ad9b26d6c4b3aa6123c5b3d9e2f317d0649fcf13ba7b2bdaab2ec322ca0ba",
+    "target_sha256": "da0d9cb62cef98e563e335560450330d5a42a986596ba4e71481aef78146573d",
+    "load_address": "0x80146d08",
+    "located": "regional_inventory",
+    "us_address": "0x80147398"
+   },
+   "bank": "MUSEUM",
+   "header": "include/sf/overlay_museum.h",
+   "header_sha256": "95ba14b0981d3ecbe5cb547f7f1b7c1db4fbb4bdf0569e87dfa818c3a0dcee54",
+   "function": {
+    "name": "MuseumLevelInit",
+    "guest_name": "sf_MuseumLevelInit",
+    "address": "0x80147a58",
+    "size": 1500,
+    "target_sha256": "da0d9cb62cef98e563e335560450330d5a42a986596ba4e71481aef78146573d",
+    "native_source": "src/overlays/museum.c",
+    "native_body_sha256": "a79874bce812136eb27ec950f00455ac1374e7342ff37ec3939849c6c6a6c593",
+    "guest_source": "src/xport/overlays/museum/counterparts.c",
+    "guest_body_sha256": "695f1db55554ca26fd28ffc4518e50ad0b2623dfab885161d676dc7a2741de6a",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x801164cc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_museum_cb_80115C80",
+      "address": "0x80116484",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_museum_npc_text_80116330",
+      "address": "0x80116a84",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_museum_npc_name_80116934",
+      "address": "0x80117074",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_museum_npc2_name_80116970",
+      "address": "0x801170b0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_museum_objective_8011699C",
+      "address": "0x801170dc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_museum_half_80116A20",
+      "address": "0x80117160",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_museum_count_80116A5C",
+      "address": "0x8011719c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_museum_npc_id_80116AAE",
+      "address": "0x801171f2",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_museum_npc2_id_80116B00",
+      "address": "0x80117240",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_museum_models_80116B98",
+      "address": "0x801172d8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_museum_npc2_text_80147C28",
+      "address": "0x801482e8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_museum_data_80147C30",
+      "address": "0x801482f0",
+      "size": 8,
+      "access_width": 4
+     },
+     {
+      "name": "sf_museum_switch_80147D30",
+      "address": "0x801483f0",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_museum_alarm_80147D34",
+      "address": "0x801483f4",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "SfJpObjectiveCountMsg",
+      "address": "0x801171d4",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_museum_LevelSetEOLCallback",
+      "address": "0x800179dc"
+     },
+     {
+      "name": "sf_museum_LevelSetObjectiveInstructionsCallback",
+      "address": "0x800179ec"
+     },
+     {
+      "name": "sf_museum_LevelObjectiveAdd",
+      "address": "0x80018464"
+     },
+     {
+      "name": "sf_museum_PathGetNumPoints",
+      "address": "0x80022f20"
+     },
+     {
+      "name": "sf_museum_PathSetPositionToPoint",
+      "address": "0x80023034"
+     },
+     {
+      "name": "sf_museum_ObjectSetMovieDoneCallback",
+      "address": "0x8002a980"
+     },
+     {
+      "name": "sf_museum_ObjectSetQuipObjectCallback",
+      "address": "0x8002d854"
+     },
+     {
+      "name": "sf_museum_ObjectSetSpecialObjectCallback",
+      "address": "0x8002d864"
+     },
+     {
+      "name": "sf_museum_ObjectSetAmbientSndIdxCallback",
+      "address": "0x8002daf8"
+     },
+     {
+      "name": "sf_museum_WeaponSetWeaponFiredCallback",
+      "address": "0x800470a8"
+     },
+     {
+      "name": "sf_museum_npcSetLevelAlert",
+      "address": "0x8005a7d0"
+     },
+     {
+      "name": "sf_museum_NPCCombatModeCallback",
+      "address": "0x80067594"
+     },
+     {
+      "name": "sf_museum_DamageSetDamagedCallback",
+      "address": "0x80068d38"
+     },
+     {
+      "name": "sf_museum_DamageSetDestroyedCallback",
+      "address": "0x80068d48"
+     },
+     {
+      "name": "sf_museum_SetLockedStringCallback",
+      "address": "0x8008c3c4"
+     },
+     {
+      "name": "sf_museum_SetUseStringCallback",
+      "address": "0x8008c3d4"
+     },
+     {
+      "name": "sf_museum_PickupSetKeyCallback",
+      "address": "0x8008db64"
+     },
+     {
+      "name": "sf_museum_UseSetSwitchCallback",
+      "address": "0x80091760"
+     },
+     {
+      "name": "sf_museum_SaveObjectivesNTimersReinit",
+      "address": "0x80092848"
+     },
+     {
+      "name": "sf_museum_cb_80146BB4",
+      "address": "0x80147274"
+     },
+     {
+      "name": "sf_museum_cb_80146C10",
+      "address": "0x801472d0"
+     },
+     {
+      "name": "sf_museum_cb_80146CCC",
+      "address": "0x8014738c"
+     },
+     {
+      "name": "sf_museum_cb_80146CF8",
+      "address": "0x801473b8"
+     },
+     {
+      "name": "sf_museum_cb_80146D1C",
+      "address": "0x801473dc"
+     },
+     {
+      "name": "sf_museum_cb_80146D54",
+      "address": "0x80147414"
+     },
+     {
+      "name": "sf_museum_cb_80146DA0",
+      "address": "0x80147460"
+     },
+     {
+      "name": "sf_museum_cb_80146EA8",
+      "address": "0x80147568"
+     },
+     {
+      "name": "sf_museum_cb_80146F20",
+      "address": "0x801475e0"
+     },
+     {
+      "name": "sf_museum_cb_80146F98",
+      "address": "0x80147658"
+     },
+     {
+      "name": "sf_museum_cb_80147068",
+      "address": "0x80147728"
+     },
+     {
+      "name": "sf_museum_cb_801470AC",
+      "address": "0x8014776c"
+     },
+     {
+      "name": "sf_museum_cb_80147134",
+      "address": "0x801477f4"
+     },
+     {
+      "name": "sf_museum_cb_80147200",
+      "address": "0x801478c0"
+     },
+     {
+      "name": "sf_museum_cb_80147344",
+      "address": "0x80147a04"
      }
     ]
    }

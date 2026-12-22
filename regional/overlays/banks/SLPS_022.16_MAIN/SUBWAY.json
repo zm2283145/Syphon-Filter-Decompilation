@@ -15,8 +15,8 @@
    "target_sha256": "7ca32c7a53f45894d4729c7fa49a46c00fe48adbe75ff3d72548a46ec48a3953"
   },
   "same_bank_calls_checked": 3,
-  "functions": 27,
-  "bytes": 8888,
+  "functions": 28,
+  "bytes": 11188,
   "bank_functions": 28,
   "bank_bytes": 11188
  },
@@ -2093,6 +2093,371 @@
      {
       "name": "sf_subway_func_80148CBC",
       "address": "0x80149368"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "ntsc-j",
+    "version": "SLPS_022.16_MAIN",
+    "bank": "SUBWAY",
+    "name": "iSubwayInit",
+    "address": "0x8014957c",
+    "size": 2300,
+    "file_offset": 10356,
+    "file_sha256": "3ee7d863de20ba3e65b66a5ef1589256634dae75a286edf56cb25dd88dfc9d5b",
+    "target_sha256": "23b45c3f6c58d7c56e06a257eb8b2d8ab77e86ba18b1e8e7ec912b7286ede215",
+    "load_address": "0x80146d08",
+    "located": "regional_inventory",
+    "us_address": "0x80148ed0"
+   },
+   "bank": "SUBWAY",
+   "header": "include/sf/overlay_subway.h",
+   "header_sha256": "7a39022e7de2731b936162d126b8e3fc19e830e4ec2f94bce7700931c78920e3",
+   "function": {
+    "name": "iSubwayInit",
+    "guest_name": "sf_iSubwayInit",
+    "address": "0x8014957c",
+    "size": 2300,
+    "target_sha256": "23b45c3f6c58d7c56e06a257eb8b2d8ab77e86ba18b1e8e7ec912b7286ede215",
+    "native_source": "src/overlays/subway.c",
+    "native_body_sha256": "138ba1f99d9ed7f0a484918333d21d679d71ba7ee76f9141c7a4743128f9f637",
+    "guest_source": "src/xport/overlays/subway/counterparts.c",
+    "guest_body_sha256": "367f70b992bbfb3ff0d020292548a2051670d2e4e326368e56e62cd47b79fff4",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_swinit_animA_801498EC",
+      "address": "0x80149f98",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_animB_801498F0",
+      "address": "0x80149f9c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_animAOn_801498F4",
+      "address": "0x80149fa0",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_swinit_animBOn_801498F8",
+      "address": "0x80149fa4",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_swinit_animAFrames_80149808",
+      "address": "0x80149eb4",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_animATimes_8014980C",
+      "address": "0x80149eb8",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_animBFrames_8014981C",
+      "address": "0x80149ec8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_animBTimes_80149820",
+      "address": "0x80149ecc",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_flags_80149910",
+      "address": "0x80149fbc",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_swinit_crate_8014990C",
+      "address": "0x80149fb8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_zoom_80149B04",
+      "address": "0x8014a1b0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_cratePos_801498FC",
+      "address": "0x80149fa8",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_objdata_80149830",
+      "address": "0x80149edc",
+      "size": 8,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_objectives_8011699C",
+      "address": "0x801170dc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_count_80116A5C",
+      "address": "0x8011719c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_info_80115CCC",
+      "address": "0x801164cc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_models_80116B98",
+      "address": "0x801172d8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_npcid_80116AAE",
+      "address": "0x801171f2",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_swinit_level_80130C88",
+      "address": "0x80131360",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_swinit_innocents_8011698C",
+      "address": "0x801170cc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_groups_80149AE4",
+      "address": "0x8014a190",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_swinit_npcname_80149804",
+      "address": "0x80149eb0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_npcname_80116934",
+      "address": "0x80117074",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_swinit_dmgfx_80116A20",
+      "address": "0x80117160",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "SfRescueMsg",
+      "address": "0x80116aa0",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_swinit_EGSDisplayInitTextureAnimation",
+      "address": "0x800ccd5c"
+     },
+     {
+      "name": "sf_swinit_npcSetLevelAlert",
+      "address": "0x8005a7d0"
+     },
+     {
+      "name": "sf_swinit_InterfaceViralRadarInit",
+      "address": "0x8003d3f0"
+     },
+     {
+      "name": "sf_swinit_SubwayFlashlightSetup",
+      "address": "0x8014739c"
+     },
+     {
+      "name": "sf_swinit_SaveObjectivesNTimersReinit",
+      "address": "0x80092848"
+     },
+     {
+      "name": "sf_swinit_LevelObjectiveAdd",
+      "address": "0x80018464"
+     },
+     {
+      "name": "sf_swinit_SysExeTickQueueTimer",
+      "address": "0x80016db4"
+     },
+     {
+      "name": "sf_swinit_GameCamCheckScriptCamDoneCallback",
+      "address": "0x80021870"
+     },
+     {
+      "name": "sf_swinit_LevelAddingObjectiveInstruction",
+      "address": "0x80018304"
+     },
+     {
+      "name": "sf_swinit_SysStopSong",
+      "address": "0x8006c46c"
+     },
+     {
+      "name": "sf_swinit_DamageSetDamagedCallback",
+      "address": "0x80068d38"
+     },
+     {
+      "name": "sf_swinit_DamageSetDestroyedCallback",
+      "address": "0x80068d48"
+     },
+     {
+      "name": "sf_swinit_LevelSetEOLCallback",
+      "address": "0x800179dc"
+     },
+     {
+      "name": "sf_swinit_SetCallback8001746C",
+      "address": "0x800179ec"
+     },
+     {
+      "name": "sf_swinit_LevelSetObjectiveInstructionsCallback",
+      "address": "0x800179fc"
+     },
+     {
+      "name": "sf_swinit_NPCSetCopDeactivateCallback",
+      "address": "0x800675a4"
+     },
+     {
+      "name": "sf_swinit_cop_80066848",
+      "address": "0x80066e9c"
+     },
+     {
+      "name": "sf_swinit_UseSetSwitchCallback",
+      "address": "0x80092238"
+     },
+     {
+      "name": "sf_swinit_UseSetComputerCallback",
+      "address": "0x80091760"
+     },
+     {
+      "name": "sf_swinit_ObjectSetQuipObjectCallback",
+      "address": "0x8002d854"
+     },
+     {
+      "name": "sf_swinit_ObjectSetSpecialObjectCallback",
+      "address": "0x8002d864"
+     },
+     {
+      "name": "sf_swinit_ObjectSetSpecialAmbientCallback",
+      "address": "0x8002d874"
+     },
+     {
+      "name": "sf_swinit_SetLockedStringCallback",
+      "address": "0x8008c3c4"
+     },
+     {
+      "name": "sf_swinit_SetUseStringCallback",
+      "address": "0x8008c3d4"
+     },
+     {
+      "name": "sf_swinit_ObjectSetupCar",
+      "address": "0x80150d78",
+      "bank": "INIT",
+      "identity_evidence": "INIT.OVL routine ObjectSetupCar 0x8015050C (matched INIT row; prototype SIPHON.MAP ObjectSetupCar); INIT stays resident below the level bank while a level runs (level banks are loaded at 0x80146630 and call INIT entries)"
+     },
+     {
+      "name": "sf_swinit_SubwayBuildTrain",
+      "address": "0x8014744c"
+     },
+     {
+      "name": "sf_swinit_SysSoundIsThisRightQuip",
+      "address": "0x8006cffc"
+     },
+     {
+      "name": "sf_swinit_SubwayObjectiveResult",
+      "address": "0x80148434"
+     },
+     {
+      "name": "sf_swinit_ObjectMatchToRefID",
+      "address": "0x8002abc0"
+     },
+     {
+      "name": "sf_swinit_SubwayParkTrains",
+      "address": "0x80148214"
+     },
+     {
+      "name": "sf_swinit_ObjectUpdateAmbientObjectSetting",
+      "address": "0x8002d884"
+     },
+     {
+      "name": "sf_swinit_SubwayTunnelZone",
+      "address": "0x80149258"
+     },
+     {
+      "name": "sf_swinit_cb_80147E48",
+      "address": "0x801484f4"
+     },
+     {
+      "name": "sf_swinit_cb_80148168",
+      "address": "0x80148814"
+     },
+     {
+      "name": "sf_swinit_cb_801484CC",
+      "address": "0x80148b78"
+     },
+     {
+      "name": "sf_swinit_cb_80148548",
+      "address": "0x80148bf4"
+     },
+     {
+      "name": "sf_swinit_cb_80148590",
+      "address": "0x80148c3c"
+     },
+     {
+      "name": "sf_swinit_cb_801485B8",
+      "address": "0x80148c64"
+     },
+     {
+      "name": "sf_swinit_cb_8014860C",
+      "address": "0x80148cb8"
+     },
+     {
+      "name": "sf_swinit_cb_801487C4",
+      "address": "0x80148e70"
+     },
+     {
+      "name": "sf_swinit_cb_801488C8",
+      "address": "0x80148f74"
+     },
+     {
+      "name": "sf_swinit_cb_80148C98",
+      "address": "0x80149344"
+     },
+     {
+      "name": "sf_swinit_cb_80148DB4",
+      "address": "0x80149460"
+     },
+     {
+      "name": "sf_swinit_cb_801486DC",
+      "address": "0x80148d88"
      }
     ]
    }

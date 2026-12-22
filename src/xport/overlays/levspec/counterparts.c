@@ -15,7 +15,7 @@ void sf_iChurchInit(void)
     extern sint32 sf_levspec_word_801476B4;
     extern sint32 sf_levspec_word_801476B8;
     extern sint32 sf_levspec_word_801476BC;
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     extern char *SfJpObjectiveCountMsg;
 #else
     extern char sf_levspec_text_80130130[];
@@ -49,7 +49,7 @@ void sf_iChurchInit(void)
     sf_levspec_word_801476BC = 0;
     sf_levspec_objectives_80147608.texts_04[0] = (char *)sf_levspec_text_80147630;
     sf_levspec_objectives_80147608.texts_04[1] = (char *)sf_levspec_text_80147670;
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     sf_levspec_objectives_80147608.texts_04[2] = SfJpObjectiveCountMsg;
 #else
     sf_levspec_objectives_80147608.texts_04[2] = sf_levspec_text_80130130;

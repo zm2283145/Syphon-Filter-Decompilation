@@ -1880,7 +1880,8 @@ inexact build (`PlayXADirectByIDwCB`), four without entry evidence and
 three non-unique bodies.
 
 State, remaining classification and next steps:
-[Japan handoff](JAPAN_HANDOFF_2026-12-21.md) (earlier:
+[Japan handoff](JAPAN_HANDOFF_2026-12-22.md) (earlier:
+[2026-12-21](JAPAN_HANDOFF_2026-12-21.md),
 [2026-12-20](JAPAN_HANDOFF_2026-12-20.md)).
 
 ## Japan round 26 (2026-12-21)
@@ -2237,6 +2238,69 @@ selected.
   no new match.
 * `build.json` reports `main_text_data_slots`, `main_text_data_bytes_excluded`,
   `main_forced_functions`, `main_forced_bytes` and `main_forced_labels`.
+
+## Japan round 32: main program complete (2026-12-22)
+
+| Japan main core | Functions | Bytes |
+| --- | ---: | ---: |
+| Before | 2,281 / 2,408 | 786,556 / 818,168 (96.14%) |
+| After | 2,356 / 2,356 | 818,036 / 818,036 (100%) |
+| C | 1,741 | 658,304 |
+| Hand-written assembly | 64 | 34,000 |
+| PsyQ SDK | 551 | 125,732 |
+
+The rules are those of PAL rounds 83 and 84.
+
+* **Library rows.** 550 of the 551 US rows are in Japan and all are linked
+  from the library objects. 45 library-internal call targets moved from the
+  inventory to `local_entries`. `CheckCallback`, `GetVideoMode`,
+  `GsInitCoordinate2`, `CdStatus` and `_spu_getInTransfer` moved from C to SDK.
+  The 551st US row, `format` (LIBAPI `A65`), does not occur in Japan.
+* **Code that US does not have** (`regional_only`). `strncpy` (LIBC `C26`, 16
+  bytes at `0x80102f34`) is linked only by Japan. The Japanese MOVIE overlay
+  calls it. `SfJpWaitFrame_800D7C48` (104 bytes) is shared with PAL.
+* **`StringMissionCompletedMsg`** (8 bytes) is placed by its two neighbours. The
+  proof lists every copy of the body. Both C rows are in `round32-000.json`.
+* **Data inside `.text`.** The same 14 slots as in US and PAL, 132 bytes, leave
+  the total. Against the old total Japan stands at 99.98%. The slots earn no
+  data credit.
+
+The function total falls from 2,408 to 2,356 because provisional inventory
+starts were resolved, not because routines were dropped. 74 routines (144,052
+bytes) carry forced-match labels, listed in `build.json`.
+
+## Japan overlays complete (2026-12-22)
+
+| Japan overlay C | Routines | Bytes |
+| --- | ---: | ---: |
+| Before | 458 / 523 | 150,036 / 192,044 |
+| After | 524 / 524 | 192,092 / 192,092 (100%) |
+
+This is game C only: no overlay data, whole bank or link credit. The PsyQ library
+code inside the MOVIE bank is not in this total yet. Rows are proved by
+`prove_banks.py`, as in PAL.
+
+* **Shared branches.** Japan takes almost every PAL overlay branch. The
+  conditions now read `SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)`, in both the
+  native and the guest source. That alone completes 14 of the 17 banks.
+* **MENU.** The main page has three entries instead of six, there are 124 line
+  records instead of 136, and assertion lines are Japan's own.
+* **TITLE.** Japan keeps the options picture that PAL dropped, clears flight
+  controls after a demo, and handles a few memory card cases differently.
+* **INIT.** Japan shows one picture per level while loading, where US and PAL
+  show the text briefing. `InitLoadLevelPicture` (320 bytes) loads it,
+  `InitAnimateModeSixScreen` fades it in and `ENTEROverlay` places the text
+  camera around it. `LevelShowBriefing` does not exist in Japan.
+* **Only in Japan:** `InitLoadLevelPicture` and `MenuRemoveObjectiveText` (48
+  bytes, a helper that other releases have inline in `MenuClose`). Both names
+  are ours, as are the `SfJp...` data names.
+* **Inventory fix.** `inventory.py` missed a routine that lies before the first
+  US one in a bank. In Japan that is `MenuRemoveObjectiveText`, so the list
+  grew from 523 to 524 routines. The five PAL lists are byte-identical.
+
+`ENTEROverlay` reads the load counter as `volatile`, because an interrupt
+callback changes it while the loop waits. Its row carries that label. US and
+PAL compile to the same bytes as before; only source fingerprints change.
 
 ## CI: regional jobs manual-only (2026-12-13)
 

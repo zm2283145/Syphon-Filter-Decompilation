@@ -87,7 +87,7 @@ that list, so unmatched routines count in the total.
 | French | 523 / 191,532 of 523 / 191,532 | 17 / 12,288 | 540 / 203,820 (100%) |
 | German | 523 / 191,540 of 523 / 191,540 | 17 / 12,288 | 540 / 203,828 (100%) |
 | Spanish | 523 / 191,532 of 523 / 191,532 | 17 / 12,288 | 540 / 203,820 (100%) |
-| Japan | 458 / 150,036 of 523 / 192,044 | not listed yet | 458 / 150,036 of 523 / 192,044 |
+| Japan | 524 / 192,092 of 524 / 192,092 | not matched, not in the total | game code only |
 
 This is code only. Data and linking have their own sections.
 
@@ -207,6 +207,10 @@ file, and all five have the original SHA-256 (1,824,768 bytes). In Italian that 
   Japanese executable, which holds the same archives, so a PAL executable is
   never compared with its own bytes. SPFX.HOG also equals the file on the US 1.0
   disc, except for its time stamp.
+* To build a release without any other disc, run `python3 link/full_link.py --version
+  SCES_019.13_MAIN --sdk-dir <PsyQ 4.3 LIB>`. It takes the three archives from the
+  release's own executable and says so. That is fine for playing or testing, but
+  it proves nothing about the archives, so the evidence uses the other discs.
 * 19 of the 104 pictures in INTRFACE.HOG were found only in the PAL and Japanese
   executables, in no other file on the Italian or Japanese disc.
 

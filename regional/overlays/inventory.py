@@ -168,6 +168,11 @@ def bank_inventory(version, bank, load):
     raw = (ROOT / 'analysis' / version['build'] / f'extracted/BIN/{bank}.OVL').read_bytes()
     w = words(raw)
     start = first_routine(w, load, us_load, us_words, us_rows)
+    # A release can have a routine of its own before the first US one: a prologue whose walk ends exactly there.
+    for k in range(start // 4 - 1, -1, -1):
+        if w[k] >> 16 == 0x27bd and w[k] & 0x8000 and end_of(w, load, k) == start // 4:
+            start = 4 * k
+            break
     us_shapes = [shape(us_words, o, s) for o, s, _ in us_rows]
     rows, i, limit = [], start // 4, len(us_rows) + 6
     while i < len(w) and len(rows) < limit:
@@ -189,7 +194,7 @@ def bank_inventory(version, bank, load):
             row.update(name=us_rows[pair[0]][2], us_size=us_rows[pair[0]][1], similarity=pair[1])
         else:
             known = [r for r in rl.read_json(ROOT / REGIONAL_ONLY)['routines'] if r['bank'] == bank
-                     and version['version'] in r['versions'] and functions and r['after'] == functions[-1]['name']]
+                     and version['version'] in r['versions'] and r['after'] == (functions[-1]['name'] if functions else None)]
             row.update(name=known[0]['name'] if known else f'{bank.capitalize()}Regional_{load + offset:08X}', region_only=True)
         functions.append(row)
     used = {p[0] for p in pairs if p}

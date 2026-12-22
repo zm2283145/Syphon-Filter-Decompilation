@@ -351,19 +351,23 @@ def named_memory(items):
     return out
 
 
-def media(version, common):
+def media(version, common=None):
     """PCHAN.HOG is a game file that the original build put between two routines. It is not source and gets no credit."""
     out = []
     for asset in version['embedded_assets']:
         if asset['name'].startswith('PCHAN.HOG'):
-            data = (common / 'PCHAN.HOG').read_bytes()
+            if common is None:  # the release's own copy, for a build without another disc
+                at = 0x800 + H(asset['address']) - 0x80010000
+                data = (ROOT / version['executable']).read_bytes()[at:at + asset['size']]
+            else:
+                data = (common / 'PCHAN.HOG').read_bytes()
             if sha(data) != asset['sha256'] or len(data) != asset['size']:
                 raise ValueError('Another PCHAN.HOG')
             out.append(Input('MAIN', 'PCHAN_HOG', 'media', H(asset['address']), data))
     return out
 
 
-def gather(version, lib_dir):
+def gather(version, lib_dir, common=None):
     key = version['version']
     build = rl.BUILD / key
     ledger = rl.ledger_for(version)
@@ -385,7 +389,7 @@ def gather(version, lib_dir):
     for o, item in data_inputs('MAIN', version, main['objects'], build / 'link', False):
         items['MAIN'].append(item or table_input('MAIN', o, build / o['function'] / 'function.o', H(rows[o['function']]['address'])))
     views['MAIN'] += named_memory(items['MAIN'])
-    items['MAIN'] += media(version, Path(os.environ['SF_COMMON']))
+    items['MAIN'] += media(version, common)
     for g in ledger['global_symbols']:
         views['MAIN'].append((H(g['address']), g['size']))
     # Overlays
@@ -487,10 +491,10 @@ def resolve(version, items, views, raws, loads):
     return targets, missing, out, shared, numbers
 
 
-def link(version, lib_dir):
+def link(version, lib_dir, common=None):
     folder = rl.BUILD / version['version'] / 'full-link'
     folder.mkdir(parents=True, exist_ok=True)
-    items, views, raws, loads = gather(version, lib_dir)
+    items, views, raws, loads = gather(version, lib_dir, common)
     targets, missing, out, shared, numbers = resolve(version, items, views, raws, loads)
     kept = {bank: [i for i in group if i.key not in out] for bank, group in items.items()}
     script = [f'{name} = {value:#x};' for name, value in sorted((f'number_{v:08X}', v) for v in set(numbers.values()))]
@@ -522,27 +526,6 @@ def link(version, lib_dir):
             counts[item.kind][1] += item.size
         summary[bank] = {k: tuple(v) for k, v in counts.items()}
     return items, kept, summary, wrong, missing, out, shared, numbers
-
-
-def uncovered(version, items):
-    """File bytes that no input holds: [(address, size, all zero)] for MAIN and each overlay."""
-    exe = (ROOT / version['executable']).read_bytes()[0x800:]
-    out = {}
-    for bank, group in items.items():
-        if bank == 'MAIN':
-            raw, load = exe, 0x80010000
-        else:
-            raw = (ROOT / 'analysis' / version['build'] / f'extracted/BIN/{bank}.OVL').read_bytes()
-            load = next(H(b['load_address']) for b in data_report.load_overlays(version)['banks'] if b['bank'] == bank)
-        cursor, holes = load, []
-        for item in sorted(group, key=lambda i: i.address) + [Input(bank, 'end', 'end', load + len(raw), b'')]:
-            start = min(item.address, load + len(raw))
-            if start > cursor:
-                holes.append((hex(cursor), start - cursor, not any(raw[cursor - load:start - load])))
-            cursor = max(cursor, item.address + item.size)
-        if holes:
-            out[bank] = holes if len(holes) < 12 else (len(holes), 'holes', sum(h[1] for h in holes), 'bytes; not zero:', [h for h in holes if not h[2]][:12])
-    return out
 
 
 ARCHIVES = 0x80160000   # INTRFACE.HOG and then SPFX.HOG, in every release
@@ -581,15 +564,26 @@ def archives(common):
     return {'INTRFACE.HOG': first, 'SPFX.HOG': second}
 
 
-def rebuild(version, items, sections, common):
-    """Put the executable together from linked bytes, supplied archives and zeros. Returns (file, bytes by origin)."""
+def own_archives(version):
+    """INTRFACE.HOG and SPFX.HOG from the release's own executable, for a build without another disc."""
+    exe = (ROOT / version['executable']).read_bytes()
+    if sha(exe) != version['executable_sha256']:
+        raise ValueError('Another executable: ' + version['version'])
+    at = 0x800 + ARCHIVES - 0x80010000
+    return {'INTRFACE.HOG': exe[at:at + INTRFACE_SIZE], 'SPFX.HOG': exe[at + INTRFACE_SIZE:at + INTRFACE_SIZE + SPFX_SIZE]}
+
+
+def rebuild(version, items, sections, supplied):
+    """Put the executable together from linked bytes, supplied archives and zeros. Returns (file, bytes by origin).
+
+    With archives from the release's own executable the comparison says nothing about those archives."""
     original = (ROOT / version['executable']).read_bytes()  # its length only, until the comparison
     size = len(original) - 0x800
     out, origin = bytearray(size), bytearray(size)
     parts = [(i.address, sections[f'.MAIN.{n}']['data'], 2 if i.kind == 'media' else 1)
              for n, i in enumerate(items['MAIN'], 1) if i.data is not None]
     address = ARCHIVES
-    for data in archives(common).values():
+    for data in supplied.values():
         parts.append((address, data, 2))
         address += len(data)
     for address, data, kind in parts:
@@ -601,7 +595,7 @@ def rebuild(version, items, sections, common):
     file = header(entry, size) + bytes(out)
     if file != original or sha(file) != version['executable_sha256']:
         raise ValueError('The rebuilt executable differs: ' + version['version'])
-    return dict(sha256=sha(file), bytes=len(file), linked=origin.count(1), supplied_game_data=origin.count(2),
+    return file, dict(sha256=sha(file), bytes=len(file), linked=origin.count(1), supplied_game_data=origin.count(2),
                 zero=origin.count(0), header=0x800)
 
 
@@ -622,9 +616,9 @@ def whole_files(folder, items, raws, loads):
     return sorted(result)
 
 
-def evidence(version, lib_dir):
+def evidence(version, lib_dir, common):
     """Link the release and describe the result; every input must be linked and equal to the original."""
-    items, kept, summary, wrong, missing, out, shared, numbers = link(version, lib_dir)
+    items, kept, summary, wrong, missing, out, shared, numbers = link(version, lib_dir, common)
     if wrong or missing or out:
         raise ValueError(f"{version['version']}: {len(wrong)} linked inputs differ, {len(out)} are left out")
     folder = rl.BUILD / version['version'] / 'full-link'
@@ -644,27 +638,44 @@ def evidence(version, lib_dir):
                 numbers={k: hex(v) for k, v in sorted(numbers.items())}, shared_addresses=dict(sorted(shared.items())),
                 whole_files=whole_files(folder, items, raws, loads),
                 whole_executable=rebuild(version, items, {s['name']: s for s in read_elf(folder / 'full.elf')['sections']},
-                                         Path(os.environ['SF_COMMON'])),
+                                         archives(common))[1],
                 main_zero_bytes_between_inputs=end - sum(i.size for i in main))
 
 
+def build(version, lib_dir, common, output):
+    """Write the executable and the overlay files of a release that the link rebuilds."""
+    items, _, _, wrong, missing, out, _, _ = link(version, lib_dir, common)
+    if wrong or missing or out:
+        raise ValueError('The link is not complete: ' + version['version'])
+    folder = rl.BUILD / version['version'] / 'full-link'
+    sections = {s['name']: s for s in read_elf(folder / 'full.elf')['sections']}
+    file, origin = rebuild(version, items, sections, archives(common) if common else own_archives(version))
+    raws, loads = {}, {}
+    for bank in data_report.load_overlays(version)['banks']:
+        raws[bank['bank']] = (ROOT / 'analysis' / version['build'] / f"extracted/BIN/{bank['bank']}.OVL").read_bytes()
+        loads[bank['bank']] = H(bank['load_address'])
+    (output / 'BIN').mkdir(parents=True, exist_ok=True)
+    (output / Path(version['executable']).name).write_bytes(file)
+    for bank in whole_files(folder, items, raws, loads):  # equal to the originals, as just compared
+        (output / 'BIN' / (bank + '.OVL')).write_bytes(raws[bank])
+    print(f"{version['version']}: {origin}")
+    print('Supplied game data (PCHAN.HOG, INTRFACE.HOG, SPFX.HOG) comes from',
+          'other discs' if common else "this release's own executable", '- it is not matched or linked source.')
+    print('TCACHE.OVL is not rebuilt.')
+
+
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--version', action='append', required=True)
+    parser = argparse.ArgumentParser(description='Rebuild a PAL executable and its overlays from source and supplied game data.')
+    parser.add_argument('--version', required=True)
+    parser.add_argument('--sdk-dir', type=Path, required=True)
+    parser.add_argument('--common', type=Path, help='take the archives from the US disc files in this folder and from the '
+                        "Japanese executable; without it they come from the release's own executable")
+    parser.add_argument('--output', type=Path, default=ROOT / 'local/build/rebuilt')
     args = parser.parse_args()
-    for version in rl.load_versions(args.version):
-        items, kept, summary, wrong, missing, out, shared, numbers = link(version, Path(os.environ['SF_PSYQ_LIB']))
-        for bank, row in summary.items():
-            total = sum(i.size for i in items[bank] if i.kind != 'storage')
-            print(version['version'], bank, sum(v[1] for k, v in row.items() if k != 'storage'), 'of', total, row)
-        print('differs from the original:', len(wrong), wrong[:20])
-        print('no input holds a target:', len(missing))
-        for k, v in list(missing.items())[:60]:
-            print('  ', k, v[:3])
-        print('left out:', len(out), '; numbers', len(numbers), sorted((hex(v), k) for k, v in numbers.items())[:40])
-        print('shared addresses:', len(shared))
-        for bank, holes in uncovered(version, items).items():
-            print('not covered', bank, holes)
+    if not args.output.resolve().is_relative_to((ROOT / 'local').resolve()):
+        raise SystemExit('Rebuilt game files must stay in the ignored local/ folder')
+    version, = rl.load_versions([args.version])
+    build(version, args.sdk_dir.resolve(), args.common and args.common.resolve(), args.output / args.version)
 
 
 if __name__ == '__main__':

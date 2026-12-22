@@ -19,7 +19,7 @@
 #define SF_INIT_LINE_PATH_A 2430
 #define SF_INIT_LINE_PATH_B 2462
 #define SF_INIT_LINE_PLAYER 2765
-#elif SF_PAL_VIDEO
+#elif SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
 #define SF_INIT_LINE_RUNTIMES 758
 #define SF_INIT_LINE_HOG_TEXTURES 841
 #define SF_INIT_LINE_ENTER_A 1183
@@ -50,8 +50,19 @@
 #endif
 
 /* MENU: assertion lines, text sprites (44 bytes each) and the pad screen. The
- * PAL pad screen has eight actions, so its last entry moves up by one. */
-#if SF_PAL_VIDEO
+ * later pad screen has eight actions, so its last entry moves up by one. */
+#if defined(SF_VERSION_NTSC_J)
+#define SF_MENU_LINE_HEADING 1743
+#define SF_MENU_LINE_PAIRED_CURSOR 2643
+#define SF_MENU_LINE_WEAPON_TEXT 4270
+#define SF_MENU_LINE_MAP_A 4497
+#define SF_MENU_LINE_MAP_B 4498
+#define SF_MENU_LINE_BUILD_ITEMS 5383
+#define SF_MENU_ITEM_SPRITES 380
+#define SF_MENU_HEADING_SPRITES 35
+#define SF_MENU_ITEM_WINDOW_HEIGHT 185
+#define SF_MENU_PAD_ACTIONS 8
+#elif SF_PAL_VIDEO
 #define SF_MENU_LINE_HEADING 1744
 #define SF_MENU_LINE_PAIRED_CURSOR 2644
 #define SF_MENU_LINE_WEAPON_TEXT 4271
@@ -75,14 +86,26 @@
 #define SF_MENU_PAD_ACTIONS 9
 #endif
 /* Sprites, map cells, the 60 KB streaming buffer and the drawing records. */
-#define SF_MENU_PACKET_BYTES ((SF_MENU_ITEM_SPRITES + 45 + SF_MENU_HEADING_SPRITES) * 44 + 0x2C0 + 0xF000 + 0x1FC8)
+#define SF_MENU_PACKET_BYTES ((SF_MENU_ITEM_SPRITES + 45 + SF_MENU_HEADING_SPRITES) * 44 + 0x2C0 + 0xF000 + 0x1FC8 - (136 - SF_MENU_LINES) * 24)
+
+/* Japan's main page has three entries instead of six: it lacks the three pages
+ * that the cursor tests single out, so those tests use values it never has. */
+#if defined(SF_VERSION_NTSC_J)
+#define SF_MENU_MAIN_ENTRIES 3
+#define SF_MENU_ENTRY(n) ((n) + 99)
+#define SF_MENU_LINES 124
+#else
+#define SF_MENU_MAIN_ENTRIES 6
+#define SF_MENU_ENTRY(n) (n)
+#define SF_MENU_LINES 136
+#endif
 #define SF_MENU_PAD_LAST (SF_MENU_PAD_ACTIONS + 4)
 
 /* First text sprite of the map title and of the weapon list. */
 #if defined(SF_VERSION_PAL_I)
 #define SF_MENU_MAP_TITLE_SPRITE 345
 #define SF_MENU_WEAPON_SPRITE 364
-#elif defined(SF_VERSION_PAL_E)
+#elif defined(SF_VERSION_PAL_E) || defined(SF_VERSION_NTSC_J)
 #define SF_MENU_MAP_TITLE_SPRITE 351
 #define SF_MENU_WEAPON_SPRITE 369
 #elif defined(SF_VERSION_PAL_F)
@@ -107,7 +130,15 @@
 #endif
 
 /* TITLE: assertion lines. */
-#if defined(SF_VERSION_PAL_E)
+#if defined(SF_VERSION_NTSC_J)
+#define SF_TITLE_LINE_MODE_DEPTH 1309
+#define SF_TITLE_LINE_MODE_RANGE 1310
+#define SF_TITLE_LINE_CARD_QUEUE 1459
+#define SF_TITLE_LINE_MESSAGE_TYPE 1520
+#define SF_TITLE_LINE_SAVE_WRITE 1663
+#define SF_TITLE_LINE_SAVE_SLOT 2355
+#define SF_TITLE_LINE_MENU_TEXT 2854
+#elif defined(SF_VERSION_PAL_E)
 #define SF_TITLE_LINE_MODE_DEPTH 1284
 #define SF_TITLE_LINE_MODE_RANGE 1285
 #define SF_TITLE_LINE_CARD_QUEUE 1432
@@ -138,9 +169,12 @@
  * more fixed sprites in some languages. */
 #if SF_PAL_VIDEO
 #define SF_TITLE_MENU_PICTURES 3
-#define SF_TITLE_BUFFER_BYTES 0x10000
 #else
 #define SF_TITLE_MENU_PICTURES 4
+#endif
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
+#define SF_TITLE_BUFFER_BYTES 0x10000
+#else
 #define SF_TITLE_BUFFER_BYTES 0xF000
 #endif
 #if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_G)
@@ -154,7 +188,7 @@
 #endif
 
 /* Attract movies, and the first one that ends early on its own timer. */
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
 #define SF_TITLE_ATTRACT_MOVIES 4
 #define SF_TITLE_FIRST_SKIPPABLE 3
 #else

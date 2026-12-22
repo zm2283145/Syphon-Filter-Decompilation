@@ -391,7 +391,7 @@ void sf_InitLoadHogTextures(char *name)
     sint32 count;
     sint32 i;
 
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     /* PAL counts from the end: its paths have a language folder. */
     if (name[strlen(name) - 8] == 'I')
 #else
@@ -1786,7 +1786,7 @@ void sf_InitStreaming(void)
     extern void sf_istream_EGSDebugAssert(sint32 a, sint32 b, char *file, sint32 line);
     extern sint32 sf_istream_CdPosToInt(sint32 pos);
     extern void sf_istream_CdIntToPos(sint32 sector, uint8 *pos);
-#if SF_PAL_VIDEO && !defined(SF_VERSION_PAL_E)
+#if (SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)) && !defined(SF_VERSION_PAL_E)
     uint8 pos[0x18];
 #else
     uint8 pos[0x50];
@@ -1932,7 +1932,7 @@ void sf_GameCameraScrimInit(void)
 void sf_LevelLoadCallback(void)
 {
     extern sint32 sf_llcb_busy_801546F8;
-#if SF_PAL_VIDEO && !defined(SF_VERSION_PAL_E)
+#if (SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)) && !defined(SF_VERSION_PAL_E)
     /* FORCED: volatile - the original reads the counter again at every use, also right after storing it. */
     extern volatile sint32 sf_llcb_ticks_801546A0;
 #else
@@ -1954,11 +1954,11 @@ void sf_LevelLoadCallback(void)
 
     if (sf_llcb_busy_801546F8 == 0) {
         sf_llcb_busy_801546F8 = 1;
-#if !SF_PAL_VIDEO || defined(SF_VERSION_PAL_E)
+#if (!SF_PAL_VIDEO && !defined(SF_VERSION_NTSC_J)) || defined(SF_VERSION_PAL_E)
         sf_llcb_ticks_801546A0++;
 #endif
         sf_llcb_gSystemTick++;
-#if !SF_PAL_VIDEO || defined(SF_VERSION_PAL_E)
+#if (!SF_PAL_VIDEO && !defined(SF_VERSION_NTSC_J)) || defined(SF_VERSION_PAL_E)
         sf_llcb_TextUpdate();
 #endif
         if (sf_llcb_mode_80116984 == 9) {
@@ -1966,7 +1966,10 @@ void sf_LevelLoadCallback(void)
             sf_llcb_InterfaceAnimate();
             SPAD_LEAVE();
         }
-#if SF_PAL_VIDEO && !defined(SF_VERSION_PAL_E)
+#if defined(SF_VERSION_NTSC_J) /* no progress while the picture page animates */
+        else {
+#endif
+#if (SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)) && !defined(SF_VERSION_PAL_E)
         sf_llcb_ticks_801546A0++;
         sf_llcb_TextUpdate();
 #endif
@@ -1976,7 +1979,10 @@ void sf_LevelLoadCallback(void)
             if (percent <= 100) {
                 sf_llcb_InitUpdateModeSixLines(percent);
             }
-#if SF_PAL_VIDEO && !defined(SF_VERSION_PAL_E)
+#if defined(SF_VERSION_NTSC_J)
+        }
+#endif
+#if (SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)) && !defined(SF_VERSION_PAL_E)
         }
         if (sf_llcb_ticks_801546A0 <= sf_llcb_counts_801546A4[sf_llcb_level_80130C88] + 1) {
 #endif
@@ -2194,6 +2200,52 @@ void sf_SetupTerrain(sint32 sectorsPerBlock, uint8 preload)
     sf_iterr_SysLoadTextureCacheOverlay(0, 0);
 }
 
+#if defined(SF_VERSION_NTSC_J)
+/* INIT 0x8014DCB8 in Japan; authored name. Loads one picture per level and
+ * splits it into two sprites. Other releases show the text briefing instead. */
+void sf_InitLoadLevelPicture(void)
+{
+    struct SfIpTexture { void *data; uint8 opaque04[12]; uint16 u_10; uint8 opaque12[30]; };
+    struct SfIpSprite { uint8 opaque00[44]; };
+    extern void sf_ipic_InterfaceSetMode(sint32 mode);
+    extern sint32 sf_ipic_sprintf(char *out, char *format, ...);
+    extern sint32 sf_ipic_EGSFileOpen(char *name, sint32 *file);
+    extern sint32 sf_ipic_EGSFileRead(sint32 file, void *out, sint32 size, uint32 *got);
+    extern sint32 sf_ipic_EGSFileClose(sint32 *file);
+    extern void sf_ipic_EGSDebugAssert(sint32 a, sint32 b, char *file, sint32 line);
+    extern void sf_ipic_EGSTextureCreate(struct SfIpTexture *texture);
+    extern void sf_ipic_EGSTextureLoad(struct SfIpTexture *texture);
+    extern void sf_ipic_EGSTextureCreateSprite(struct SfIpTexture *texture, struct SfIpSprite *sprite, sint32 x, sint32 y, sint32 w, sint32 h);
+    extern sint16 sf_ipic_level_80130C88;
+    extern char *sf_ipic_gLevelNames[20];
+    extern char SfJpLevelPictureFormat[];
+    extern char sf_ipic_file_8014C284[];
+    extern uint8 SfJpLevelPictureData[0x5000];
+    extern struct SfIpSprite SfJpLevelPicture[2];
+    struct SfIpTexture texture;
+    char name[40];
+    sint32 file;
+    uint32 got;
+
+    sf_ipic_InterfaceSetMode(6);
+    sf_ipic_sprintf(name, SfJpLevelPictureFormat, sf_ipic_gLevelNames[sf_ipic_level_80130C88]);
+    if (sf_ipic_EGSFileOpen(name, &file) != 0) {
+        sf_ipic_EGSDebugAssert(1, 0, sf_ipic_file_8014C284, 1003);
+    }
+    sf_ipic_EGSFileRead(file, SfJpLevelPictureData, sizeof(SfJpLevelPictureData), &got);
+    if (got >= sizeof(SfJpLevelPictureData)) {
+        sf_ipic_EGSDebugAssert(1, 0, sf_ipic_file_8014C284, 1005);
+    }
+    sf_ipic_EGSFileClose(&file);
+    texture.data = SfJpLevelPictureData;
+    sf_ipic_EGSTextureCreate(&texture);
+    sf_ipic_EGSTextureLoad(&texture);
+    sf_ipic_EGSTextureCreateSprite(&texture, &SfJpLevelPicture[0], 60, 33, 256, 0);
+    texture.u_10 += 64;
+    sf_ipic_EGSTextureCreateSprite(&texture, &SfJpLevelPicture[1], 316, 33, 8, 0);
+}
+#endif
+
 /* INIT 0x8014E1B8; authored name (no prototype SIPHON.MAP entry; INIT's counterpart of the TITLE AnimateMemCardScreen frame, MrSapps/UnfilteredSyphon title.c used as orientation; retail decides). Builds (frame <= 0) and animates the level-load (mode six) frame: 17 outline polys with their edge lines, 43 grid lines and three accent lines; on = adds them progressively with frame (edges 11/15 stay hidden), off = removes the spare text window and deletes them. Calls InitUpdateModeSixLines(0) after building the polys. */
 uint8 sf_InitAnimateModeSixScreen(uint8 on, sint32 frame)
 {
@@ -2214,12 +2266,23 @@ uint8 sf_InitAnimateModeSixScreen(uint8 on, sint32 frame)
     extern void sf_im6_EGSDisplayAddPoly(void *camera, void *poly);
     extern void sf_im6_EGSDisplayDeletePoly(void *camera, void *poly);
     extern void sf_im6_TextRemoveWindowNow(sint32 window);
+#if defined(SF_VERSION_NTSC_J)
+    struct SfM6Sprite { uint8 opaque00[20]; uint8 r, g, b; uint8 opaque17[21]; };
+    extern struct SfM6Sprite SfJpLevelPicture[2]; /* authored name */
+    extern void sf_im6_EGSDisplayAddSprite(void *camera, struct SfM6Sprite *sprite);
+    extern void sf_im6_EGSDisplayDeleteSprite(void *camera, struct SfM6Sprite *sprite);
+    extern void *sf_im6_memset(void *out, sint32 value, uint32 n);
+#endif
     sint32 i;
     sint32 x;
     sint16 y;
     struct SfM6Line *line;
 
+#if defined(SF_VERSION_NTSC_J)
+    if (frame <= 0) if (on) {
+#else
     if (frame <= 0 && on) {
+#endif
         const sint32 (*pt)[2] = sf_im6_points_8014C17C;
         struct SfM6Poly *poly = sf_im6_polys_801546FC;
         struct SfM6Line *edge = sf_im6_edges_80154960[0];
@@ -2269,7 +2332,16 @@ uint8 sf_InitAnimateModeSixScreen(uint8 on, sint32 frame)
                 sf_im6_EGSDisplayBuildLineF(x3, 0xFFB478, SF_M6_XY(-50, (uint16)(i + 79)), SF_M6_XY(-50, (uint16)(i + 79)));
             }
         }
+#if defined(SF_VERSION_NTSC_J)
+        sf_im6_EGSDisplayAddSprite(sf_im6_camera_80116964, &SfJpLevelPicture[0]);
+        sf_im6_EGSDisplayAddSprite(sf_im6_camera_80116964, &SfJpLevelPicture[1]);
+    } else {
+        sf_im6_EGSDisplayDeleteSprite(sf_im6_camera_80116964, &SfJpLevelPicture[0]);
+        sf_im6_EGSDisplayDeleteSprite(sf_im6_camera_80116964, &SfJpLevelPicture[1]);
     }
+#else
+    }
+#endif
     if (on) {
         struct SfM6Poly *p = sf_im6_polys_801546FC;
         struct SfM6Line *e = sf_im6_edges_80154960[0];
@@ -2309,6 +2381,23 @@ uint8 sf_InitAnimateModeSixScreen(uint8 on, sint32 frame)
             sf_im6_EGSDisplayAddPoly(sf_im6_camera_80116964, l);
             l->rgbc = 0x40F0B478;
         }
+#if defined(SF_VERSION_NTSC_J)
+        {
+            /* The picture fades in with the frame. */
+            struct { uint8 r, g, b, a; } color;
+
+            sf_im6_memset(&color, 0, 4);
+            color.r = frame * 110 / 12;
+            color.g = frame * 130 / 12;
+            color.b = frame * 200 / 12;
+            SfJpLevelPicture[0].r = color.r;
+            SfJpLevelPicture[0].g = color.g;
+            SfJpLevelPicture[0].b = color.b;
+            SfJpLevelPicture[1].r = color.r;
+            SfJpLevelPicture[1].g = color.g;
+            SfJpLevelPicture[1].b = color.b;
+        }
+#endif
     } else {
         struct SfM6Poly *p;
         struct SfM6Line *e;
@@ -2482,6 +2571,13 @@ void sf_ENTEROverlay(sint32 mode)
     extern sint32 sf_enter_EGSMemAvail(void);
     extern void sf_enter_InterfaceSetMode(sint32 a);
     extern void sf_enter_LevelSetMusic(sint16 level);
+#if defined(SF_VERSION_NTSC_J)
+    struct SfEnCamera { uint8 pad00[12]; struct SfEnRect *view_0c; };
+    extern struct SfEnCamera *sf_enter_text_camera;
+    extern sint16 SfJpLetterBox_8012CEAA[]; /* authored name */
+    extern volatile sint32 sf_enter_ticks_801546A0;
+    extern void InitLoadLevelPicture(void);
+#endif
 #define LEVEL sf_enter_sysinfo_80130C88.level
     char path[32];
     uint8 sound[32];
@@ -2528,13 +2624,29 @@ void sf_ENTEROverlay(sint32 mode)
         sf_enter_EGSFileOpenFog(str);
         sf_enter_sprintf(str, sf_enter_ovlfmt_8014C22C, sf_enter_ovlnames_801545F4[LEVEL]);
         sf_enter_SysLoadOverlay(str, sf_enter_ovlbase_80146630, 1);
+#if defined(SF_VERSION_NTSC_J)
+        InitLoadLevelPicture();
+#else
         sf_enter_LevelShowBriefing();
+#endif
         sf_enter_EGSMemSetHeap(sf_enter_startheap_80115CD0);
         sf_enter_ClearHeapBelow(sf_enter_startheap_80115CD0);
         sf_enter_sprintf(path, sf_enter_slffmt_8014C2D0, sf_enter_gLevelNames[LEVEL]);
         sf_enter_SysInitSound(path, 0, sound, 0);
         sf_enter_SysPlaySong(3, 0, 0, 0);
         sf_enter_EGSDeviceCounterSetPeriodicCallback(sf_enter_LevelLoadCallback, 3, &callback);
+#if defined(SF_VERSION_NTSC_J)
+        if (mode == 4) {
+            struct SfEnCamera *camera;
+
+            /* FORCED: volatile - the callback above changes the counter while this loop waits for it. */
+            while (sf_enter_ticks_801546A0 == 0) {
+            }
+            camera = sf_enter_text_camera;
+            camera->view_0c->y = SfJpLetterBox_8012CEAA[0] + 74;
+            camera->view_0c->h = 166 - SfJpLetterBox_8012CEAA[0];
+        }
+#endif
         sf_enter_InitStreaming();
         sf_enter_sprintf(path, sf_enter_vlffmt_8014C2E0, sf_enter_gLevelNames[LEVEL]);
         if (sf_enter_EGSHogOpen(path, 0, &hog) != 0) {
@@ -2653,6 +2765,14 @@ void sf_ENTEROverlay(sint32 mode)
     if (mode != 1) {
         sf_enter_InitResetLevelDispatch(mode);
         sf_enter_GameSysSetLetterBoxMode(3);
+#if defined(SF_VERSION_NTSC_J)
+        if (mode == 4) {
+            struct SfEnCamera *camera = sf_enter_text_camera;
+
+            camera->view_0c->y = SfJpLetterBox_8012CEAA[0] + 74;
+            camera->view_0c->h = 166 - SfJpLetterBox_8012CEAA[0];
+        }
+#endif
         if (mode != 3 && sf_enter_reload_80116AF0 == 0) {
             sf_enter_EGSDisplayQueueInterrupt(sf_enter_LevelPlaySOLMovie, 2, 0);
         } else {

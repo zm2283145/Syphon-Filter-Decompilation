@@ -7515,25 +7515,11 @@
    ]
   },
   {
-   "address": "0x80077750",
-   "name": "unidentified_code_80077750",
-   "evidence": [
-    "unidentified_boundary_after_shared_C_function"
-   ]
-  },
-  {
    "address": "0x80077754",
    "name": "SfLosTestBoxFace",
    "evidence": [
     "direct_JAL_destination_candidate",
     "us_hand_written_assembly_counterpart_round24"
-   ]
-  },
-  {
-   "address": "0x800778CC",
-   "name": "unidentified_code_800778CC",
-   "evidence": [
-    "unidentified_boundary_after_shared_C_function"
    ]
   },
   {
@@ -8899,9 +8885,10 @@
   },
   {
    "address": "0x8008BF2C",
-   "name": "unidentified_code_8008BF2C",
+   "name": "StringMissionCompletedMsg",
    "evidence": [
-    "unidentified_boundary_after_shared_C_function"
+    "unidentified_boundary_after_shared_C_function",
+    "japan_selected_regional_C_round32"
    ]
   },
   {
@@ -10688,13 +10675,6 @@
    ]
   },
   {
-   "address": "0x800C7D7C",
-   "name": "unidentified_code_800C7D7C",
-   "evidence": [
-    "unidentified_boundary_after_shared_C_function"
-   ]
-  },
-  {
    "address": "0x800C7D80",
    "evidence": [
     "us_hand_written_assembly_counterpart_round30"
@@ -12170,13 +12150,6 @@
    ]
   },
   {
-   "address": "0x800D3180",
-   "name": "unidentified_code_800D3180",
-   "evidence": [
-    "unidentified_boundary_after_shared_C_function"
-   ]
-  },
-  {
    "address": "0x800D319C",
    "name": "EGSDisplayFindHMDBoneNormalFacing",
    "evidence": [
@@ -12193,13 +12166,6 @@
    ]
   },
   {
-   "address": "0x800D35F8",
-   "name": "unidentified_code_800D35F8",
-   "evidence": [
-    "unidentified_boundary_after_shared_C_function"
-   ]
-  },
-  {
    "address": "0x800D35FC",
    "name": "SortDamage",
    "evidence": [
@@ -12213,13 +12179,6 @@
    "evidence": [
     "direct_JAL_destination_candidate",
     "us_established_C_counterpart_round26"
-   ]
-  },
-  {
-   "address": "0x800D3D54",
-   "name": "unidentified_code_800D3D54",
-   "evidence": [
-    "unidentified_boundary_after_shared_C_function"
    ]
   },
   {
@@ -12392,9 +12351,10 @@
   },
   {
    "address": "0x800D7C48",
-   "name": "sub_800D7C48",
+   "name": "SfJpWaitFrame_800D7C48",
    "evidence": [
-    "direct_JAL_destination_candidate"
+    "direct_JAL_destination_candidate",
+    "japan_selected_regional_C_round32"
    ]
   },
   {
@@ -14535,185 +14495,201 @@
   },
   {
    "address": "0x800E4420",
-   "name": "sub_800E4420",
+   "name": "PClseek",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E4444",
    "name": "__SN_ENTRY_POINT",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E44EC",
-   "name": "sub_800E44EC",
+   "name": "__main",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E455C",
    "name": "__do_global_dtors",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E45C4",
-   "name": "sub_800E45C4",
+   "name": "InitHeap",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E45D4",
-   "name": "sub_800E45D4",
+   "name": "EnterCriticalSection",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E45E4",
-   "name": "sub_800E45E4",
+   "name": "ExitCriticalSection",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E45F4",
-   "name": "sub_800E45F4",
+   "name": "SetRCnt",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E4690",
-   "name": "sub_800E4690",
+   "name": "GetRCnt",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E46C8",
    "name": "StartRCnt",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E46F8",
    "name": "StopRCnt",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E472C",
-   "name": "sub_800E472C",
+   "name": "ResetRCnt",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E4764",
-   "name": "sub_800E4764",
+   "name": "VSync",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
-   ]
-  },
-  {
-   "address": "0x800E48DC",
-   "name": "sub_800E48DC",
-   "evidence": [
-    "direct_JAL_destination_candidate"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E4974",
-   "name": "sub_800E4974",
+   "name": "ChangeClearPAD",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E4984",
-   "name": "sub_800E4984",
+   "name": "ChangeClearRCnt",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E4994",
-   "name": "sub_800E4994",
+   "name": "ResetCallback",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E49C4",
-   "name": "sub_800E49C4",
+   "name": "InterruptCallback",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E49F4",
-   "name": "sub_800E49F4",
+   "name": "DMACallback",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E4A24",
-   "name": "sub_800E4A24",
+   "name": "VSyncCallback",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E4A58",
    "name": "VSyncCallbacks",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E4A60",
    "name": "sub_800E4250",
    "evidence": [
-    "psyq_section_partition_at_published_US_boundary"
+    "psyq_section_partition_at_published_US_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E4A88",
    "name": "StopCallback",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E4AB8",
    "name": "RestartCallback",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
@@ -14723,121 +14699,105 @@
     "independent_compiled_fingerprint_required",
     "psyq_4.3_library_object_boundary",
     "regional_counterpart_of_published_us_c",
-    "shared_C_function_candidate"
+    "shared_C_function_candidate",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E4AF8",
-   "name": "unidentified_code_800E4AF8",
+   "name": "GetIntrMask",
    "evidence": [
     "psyq_4.3_library_object_boundary",
-    "unidentified_boundary_after_shared_C_function"
+    "unidentified_boundary_after_shared_C_function",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E4B10",
-   "name": "sub_800E4B10",
+   "name": "SetIntrMask",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
-   ]
-  },
-  {
-   "address": "0x800E4C00",
-   "name": "sub_800E4C00",
-   "evidence": [
-    "direct_JAL_destination_candidate"
-   ]
-  },
-  {
-   "address": "0x800E5030",
-   "name": "sub_800E5030",
-   "evidence": [
-    "direct_JAL_destination_candidate"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E5054",
    "name": "C114_text_prefix",
    "evidence": [
-    "psyq_section_partition_at_published_US_boundary"
+    "psyq_section_partition_at_published_US_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E505C",
-   "name": "sub_800E505C",
+   "name": "_96_remove",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E5074",
-   "name": "sub_800E5074",
+   "name": "ReturnFromException",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E5084",
-   "name": "sub_800E5084",
+   "name": "ResetEntryInt",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E5094",
-   "name": "sub_800E5094",
+   "name": "HookEntryInt",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E50A4",
-   "name": "sub_800E50A4",
+   "name": "startIntrVSync",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E5168",
    "name": "sub_800E4958",
    "evidence": [
-    "psyq_section_partition_at_published_US_boundary"
-   ]
-  },
-  {
-   "address": "0x800E5194",
-   "name": "sub_800E5194",
-   "evidence": [
-    "direct_JAL_destination_candidate"
+    "psyq_section_partition_at_published_US_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E51C4",
-   "name": "sub_800E51C4",
+   "name": "startIntrDMA",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
-   ]
-  },
-  {
-   "address": "0x800E543C",
-   "name": "sub_800E543C",
-   "evidence": [
-    "direct_JAL_destination_candidate"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E5464",
-   "name": "sub_800E5464",
+   "name": "SetVideoMode",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
@@ -14847,545 +14807,490 @@
     "independent_compiled_fingerprint_required",
     "psyq_4.3_library_object_boundary",
     "regional_counterpart_of_published_us_c",
-    "shared_C_function_candidate"
-   ]
-  },
-  {
-   "address": "0x800E5488",
-   "name": "unidentified_code_800E5488",
-   "evidence": [
-    "unidentified_boundary_after_shared_C_function"
+    "shared_C_function_candidate",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E5494",
-   "name": "sub_800E5494",
+   "name": "ResetGraph",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E5608",
    "name": "SetGraphDebug",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E5664",
    "name": "SetGraphQueue",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E5708",
    "name": "GetGraphDebug",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E5718",
    "name": "DrawSyncCallback",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E5778",
-   "name": "sub_800E5778",
+   "name": "SetDispMask",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E5810",
-   "name": "sub_800E5810",
+   "name": "DrawSync",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
-   ]
-  },
-  {
-   "address": "0x800E5878",
-   "name": "sub_800E5878",
-   "evidence": [
-    "direct_JAL_destination_candidate"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E5994",
-   "name": "sub_800E5994",
+   "name": "ClearImage",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E5A24",
    "name": "ClearImage2",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E5ABC",
-   "name": "sub_800E5ABC",
+   "name": "LoadImage",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E5B1C",
    "name": "StoreImage",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E5B7C",
-   "name": "sub_800E5B7C",
+   "name": "MoveImage",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E5C34",
    "name": "ClearOTag",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E5CFC",
-   "name": "sub_800E5CFC",
+   "name": "ClearOTagR",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E5DA8",
-   "name": "sub_800E5DA8",
+   "name": "DrawPrim",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E5E04",
-   "name": "sub_800E5E04",
+   "name": "DrawOTag",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E5E74",
-   "name": "sub_800E5E74",
+   "name": "PutDrawEnv",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E5F34",
    "name": "DrawOTagEnv",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E600C",
    "name": "GetDrawEnv",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E6040",
-   "name": "sub_800E6040",
+   "name": "PutDispEnv",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E6538",
-   "name": "sub_800E6538",
+   "name": "GetDispEnv",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E656C",
    "name": "GetODE",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E659C",
    "name": "SetTexWindow",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E65D4",
-   "name": "sub_800E65D4",
+   "name": "SetDrawArea",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E6654",
    "name": "SetDrawOffset",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E6694",
    "name": "SetPriority",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E66BC",
    "name": "SetDrawStp",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E66E4",
-   "name": "sub_800E66E4",
+   "name": "SetDrawMode",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E6738",
    "name": "SetDrawEnv",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
-   ]
-  },
-  {
-   "address": "0x800E6930",
-   "name": "sub_800E6930",
-   "evidence": [
-    "direct_JAL_destination_candidate"
-   ]
-  },
-  {
-   "address": "0x800E6BA0",
-   "name": "sub_800E6BA0",
-   "evidence": [
-    "direct_JAL_destination_candidate"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E6BC0",
-   "name": "sub_800E6BC0",
+   "name": "sub_800E63B0",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_section_partition_at_published_US_boundary"
+    "psyq_section_partition_at_published_US_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E6C58",
-   "name": "sub_800E6C58",
+   "name": "sub_800E6448",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_section_partition_at_published_US_boundary"
-   ]
-  },
-  {
-   "address": "0x800E6CF0",
-   "name": "sub_800E6CF0",
-   "evidence": [
-    "direct_JAL_destination_candidate"
-   ]
-  },
-  {
-   "address": "0x800E6D0C",
-   "name": "sub_800E6D0C",
-   "evidence": [
-    "direct_JAL_destination_candidate"
-   ]
-  },
-  {
-   "address": "0x800E75E8",
-   "name": "sub_800E75E8",
-   "evidence": [
-    "direct_JAL_destination_candidate"
-   ]
-  },
-  {
-   "address": "0x800E7630",
-   "name": "sub_800E7630",
-   "evidence": [
-    "direct_JAL_destination_candidate"
-   ]
-  },
-  {
-   "address": "0x800E7684",
-   "name": "sub_800E7684",
-   "evidence": [
-    "direct_JAL_destination_candidate"
-   ]
-  },
-  {
-   "address": "0x800E7934",
-   "name": "sub_800E7934",
-   "evidence": [
-    "direct_JAL_destination_candidate"
-   ]
-  },
-  {
-   "address": "0x800E7B94",
-   "name": "sub_800E7B94",
-   "evidence": [
-    "direct_JAL_destination_candidate"
-   ]
-  },
-  {
-   "address": "0x800E7E20",
-   "name": "sub_800E7E20",
-   "evidence": [
-    "direct_JAL_destination_candidate"
-   ]
-  },
-  {
-   "address": "0x800E7E54",
-   "name": "sub_800E7E54",
-   "evidence": [
-    "direct_JAL_destination_candidate"
-   ]
-  },
-  {
-   "address": "0x800E7F98",
-   "name": "sub_800E7F98",
-   "evidence": [
-    "direct_JAL_destination_candidate"
+    "psyq_section_partition_at_published_US_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E8038",
    "name": "LoadImage2",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E8124",
    "name": "StoreImage2",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E8210",
    "name": "MoveImage2",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E8354",
    "name": "DrawOTag2",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
-   ]
-  },
-  {
-   "address": "0x800E8478",
-   "name": "sub_800E8478",
-   "evidence": [
-    "direct_JAL_destination_candidate"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E84A4",
-   "name": "sub_800E84A4",
+   "name": "GPU_cw",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E84B4",
-   "name": "sub_800E84B4",
+   "name": "BreakDraw",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E8548",
    "name": "IsIdleGPU",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E85A8",
    "name": "ContinueDraw",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E8724",
-   "name": "sub_800E8724",
+   "name": "GetTPage",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E8764",
-   "name": "sub_800E8764",
+   "name": "AddPrim",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E87A4",
-   "name": "sub_800E87A4",
+   "name": "SetDrawTPage",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E87D4",
    "name": "SetDrawMove",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E8834",
-   "name": "sub_800E8834",
+   "name": "GsSortGLine",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E8944",
-   "name": "sub_800E8944",
+   "name": "_make_packet",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E89E4",
-   "name": "sub_800E89E4",
+   "name": "GsSortBoxFill",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E8AC4",
-   "name": "sub_800E8AC4",
+   "name": "GsSortSprite",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E8FC4",
-   "name": "sub_800E8FC4",
+   "name": "GsSortFastSprite",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E9144",
-   "name": "sub_800E9144",
+   "name": "GsInitGraph",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
-   ]
-  },
-  {
-   "address": "0x800E91B8",
-   "name": "sub_800E91B8",
-   "evidence": [
-    "direct_JAL_destination_candidate"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E92D4",
-   "name": "sub_800E92D4",
+   "name": "GsInitGraph2",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E933C",
-   "name": "sub_800E933C",
+   "name": "sub_800E8B2C",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_section_partition_at_published_US_boundary"
+    "psyq_section_partition_at_published_US_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E955C",
-   "name": "sub_800E955C",
+   "name": "GsSortClear",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E9694",
-   "name": "sub_800E9694",
+   "name": "GsGetActiveBuff",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E96A4",
-   "name": "sub_800E96A4",
+   "name": "GsSetDrawBuffOffset",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E97B4",
-   "name": "sub_800E97B4",
+   "name": "GsSetDrawBuffClip",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E9834",
-   "name": "sub_800E9834",
+   "name": "GsSwapDispBuff",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
@@ -15396,921 +15301,1010 @@
     "direct_JAL_destination_candidate",
     "psyq_4.3_library_object_boundary",
     "regional_counterpart_of_published_us_c",
-    "regional_linked_C_full_bytes_exact"
+    "regional_linked_C_full_bytes_exact",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E9954",
-   "name": "unidentified_code_800E9954",
+   "name": "GsInitCoord2param",
    "evidence": [
     "psyq_4.3_library_object_boundary",
-    "unidentified_code_after_reconstructed_function"
+    "unidentified_code_after_reconstructed_function",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E9980",
    "name": "GsSetLsMatrix",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E99AC",
    "name": "GsSetLightMatrix",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E9A40",
    "name": "GsSetLightMatrix2",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E9A70",
    "name": "GsMulCoord0",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E9B00",
-   "name": "sub_800E9B00",
+   "name": "GsMulCoord2",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E9B80",
-   "name": "sub_800E9B80",
+   "name": "GsMulCoord3",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E9C00",
    "name": "print_matrix",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E9C70",
    "name": "print_vector",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E9CA4",
-   "name": "sub_800E9CA4",
+   "name": "GsDefDispBuff",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E9D44",
-   "name": "sub_800E9D44",
+   "name": "GsInit3D",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E9DC4",
-   "name": "sub_800E9DC4",
+   "name": "GsSetProjection",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800E9DE4",
-   "name": "sub_800E9DE4",
+   "name": "GsSetFlatLight",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
-   ]
-  },
-  {
-   "address": "0x800EA29C",
-   "name": "sub_800EA29C",
-   "evidence": [
-    "direct_JAL_destination_candidate"
-   ]
-  },
-  {
-   "address": "0x800EA300",
-   "name": "sub_800EA300",
-   "evidence": [
-    "direct_JAL_destination_candidate"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EA354",
-   "name": "sub_800EA354",
+   "name": "GsSetLightMode",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EA3D4",
-   "name": "sub_800EA3D4",
+   "name": "GsSetFogParam",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EA424",
-   "name": "sub_800EA424",
+   "name": "GsDrawOt",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EA454",
-   "name": "sub_800EA454",
+   "name": "GsClearOt",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EA4B4",
-   "name": "sub_800EA4B4",
+   "name": "GsSortOt",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EA574",
-   "name": "sub_800EA574",
+   "name": "gte_init",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EA5C4",
-   "name": "sub_800EA5C4",
+   "name": "GsGetTimInfo",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EA6B4",
    "name": "Gssub_make_matrix",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EA784",
-   "name": "sub_800EA784",
+   "name": "GsSetWorkBase",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EA794",
-   "name": "sub_800EA794",
+   "name": "GsSetView2",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EA8F4",
-   "name": "sub_800EA8F4",
+   "name": "GsGetLw",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EABB4",
-   "name": "sub_800EABB4",
+   "name": "rsin",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EABF0",
-   "name": "sub_800EABF0",
+   "name": "sin_1",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EAC84",
-   "name": "sub_800EAC84",
+   "name": "rcos",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EAD24",
-   "name": "sub_800EAD24",
+   "name": "MatrixNormal_0",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EAE40",
    "name": "MatrixNormal_1",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EAF5C",
    "name": "MatrixNormal_2",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EB084",
    "name": "MSC00_text_prefix",
    "evidence": [
-    "psyq_section_partition_at_published_US_boundary"
+    "psyq_section_partition_at_published_US_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EB08C",
-   "name": "sub_800EB08C",
+   "name": "InitGeom",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EB114",
-   "name": "sub_800EB114",
+   "name": "SquareRoot0",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EB1A4",
    "name": "InvSquareRoot",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EB230",
    "name": "VectorNormalS",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EB244",
-   "name": "sub_800EB244",
+   "name": "VectorNormal",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EB274",
    "name": "VectorNormalSS",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
-   ]
-  },
-  {
-   "address": "0x800EB2A4",
-   "name": "sub_800EB2A4",
-   "evidence": [
-    "direct_JAL_destination_candidate"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EB364",
    "name": "MatrixNormal",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EB454",
-   "name": "sub_800EB454",
+   "name": "SquareRoot12",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EB4F4",
-   "name": "sub_800EB4F4",
+   "name": "MulMatrix0",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EB604",
-   "name": "sub_800EB604",
+   "name": "ApplyMatrixLV",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EB764",
-   "name": "sub_800EB764",
+   "name": "ApplyRotMatrix",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EB794",
-   "name": "sub_800EB794",
+   "name": "PushMatrix",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EB838",
-   "name": "sub_800EB838",
+   "name": "PopMatrix",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EB8E4",
-   "name": "sub_800EB8E4",
+   "name": "CompMatrixLV",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EBB34",
-   "name": "sub_800EBB34",
+   "name": "MulMatrix",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EBC44",
-   "name": "sub_800EBC44",
+   "name": "MulMatrix2",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EBD54",
-   "name": "sub_800EBD54",
+   "name": "ApplyMatrixSV",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EBDB4",
-   "name": "sub_800EBDB4",
+   "name": "TransMatrix",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EBDE4",
-   "name": "sub_800EBDE4",
+   "name": "ScaleMatrix",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EBF24",
-   "name": "sub_800EBF24",
+   "name": "SetRotMatrix",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EBF54",
-   "name": "sub_800EBF54",
+   "name": "SetLightMatrix",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EBF84",
-   "name": "sub_800EBF84",
+   "name": "SetColorMatrix",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EBFB4",
-   "name": "sub_800EBFB4",
+   "name": "SetTransMatrix",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EBFD4",
    "name": "SetVertex0",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EBFE4",
    "name": "SetVertex1",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EBFF4",
    "name": "SetVertex2",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC004",
    "name": "SetVertexTri",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC024",
    "name": "SetRGBfifo",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC038",
    "name": "SetIR123",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC04C",
    "name": "SetIR0",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC058",
    "name": "SetSZfifo3",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC06C",
    "name": "SetSZfifo4",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC084",
    "name": "SetSXSYfifo",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC098",
    "name": "SetRii",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC0AC",
    "name": "SetMAC123",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC0C0",
    "name": "SetData32",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC0CC",
-   "name": "sub_800EC0CC",
+   "name": "SetDQA",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC0D8",
-   "name": "sub_800EC0D8",
+   "name": "SetDQB",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC0E4",
-   "name": "sub_800EC0E4",
+   "name": "ReadGeomScreen",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC0F4",
-   "name": "sub_800EC0F4",
+   "name": "SetFarColor",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC114",
-   "name": "sub_800EC114",
+   "name": "SetGeomOffset",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC134",
-   "name": "sub_800EC134",
+   "name": "SetGeomScreen",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC144",
    "name": "LightColor",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC16C",
    "name": "DpqColorLight",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC194",
    "name": "DpqColor3",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC1D0",
    "name": "Intpl",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC1F4",
    "name": "Square12",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC21C",
    "name": "Square0",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC244",
    "name": "AverageZ3",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC264",
    "name": "AverageZ4",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC288",
-   "name": "sub_800EC288",
+   "name": "OuterProduct12",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC2E0",
-   "name": "sub_800EC2E0",
+   "name": "OuterProduct0",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC338",
    "name": "Lzc",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC354",
-   "name": "sub_800EC354",
+   "name": "RotTransPers4",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC3D4",
-   "name": "sub_800EC3D4",
+   "name": "TransposeMatrix",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC414",
-   "name": "sub_800EC414",
+   "name": "RotMatrix",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC6A4",
-   "name": "sub_800EC6A4",
+   "name": "RotMatrixYXZ",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EC934",
-   "name": "sub_800EC934",
+   "name": "ratan2",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800ECAB4",
-   "name": "sub_800ECAB4",
+   "name": "_patch_gte",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800ECB94",
-   "name": "sub_800ECB94",
+   "name": "FlushCache",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800ECBA4",
    "name": "TransRot_32",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800ECD44",
    "name": "TransRotPers",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800ECDB8",
    "name": "TransRotPers3",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800ECE9C",
-   "name": "sub_800ECE9C",
+   "name": "ApplyTransposeMatrixLV",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800ED054",
    "name": "A63_text_prefix",
    "evidence": [
-    "psyq_section_partition_at_published_US_boundary"
+    "psyq_section_partition_at_published_US_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800ED05C",
-   "name": "sub_800ED05C",
+   "name": "puts",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800ED074",
-   "name": "sub_800ED074",
+   "name": "setjmp",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800ED084",
-   "name": "sub_800ED084",
+   "name": "strcat",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800ED094",
-   "name": "sub_800ED094",
+   "name": "strcmp",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800ED0A4",
-   "name": "sub_800ED0A4",
+   "name": "strcpy",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800ED0B4",
-   "name": "sub_800ED0B4",
+   "name": "strlen",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800ED0C4",
-   "name": "sub_800ED0C4",
+   "name": "strchr",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800ED0D4",
-   "name": "sub_800ED0D4",
+   "name": "strrchr",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800ED0E4",
-   "name": "sub_800ED0E4",
+   "name": "memcpy",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800ED0F4",
-   "name": "sub_800ED0F4",
+   "name": "memset",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800ED104",
-   "name": "sub_800ED104",
+   "name": "rand",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800ED114",
-   "name": "sub_800ED114",
+   "name": "srand",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800ED124",
-   "name": "sub_800ED124",
+   "name": "printf",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800ED134",
-   "name": "sub_800ED134",
+   "name": "sprintf",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800ED9C4",
-   "name": "sub_800ED9C4",
+   "name": "memchr",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800ED9D4",
-   "name": "sub_800ED9D4",
+   "name": "memmove",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EDA44",
    "name": "memcmp",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EDA94",
    "name": "StSetRing",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EDAC4",
-   "name": "sub_800EDAC4",
+   "name": "CdInit",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
-   ]
-  },
-  {
-   "address": "0x800EDB54",
-   "name": "sub_800EDB54",
-   "evidence": [
-    "direct_JAL_destination_candidate"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EDC14",
-   "name": "sub_800EDC14",
+   "name": "DeliverEvent",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
@@ -16321,1714 +16315,1851 @@
     "direct_JAL_destination_candidate",
     "psyq_4.3_library_object_boundary",
     "regional_counterpart_of_published_us_c",
-    "regional_linked_C_full_bytes_exact"
+    "regional_linked_C_full_bytes_exact",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EDC34",
-   "name": "sub_800EDC34",
+   "name": "CdMode",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EDC44",
    "name": "CdLastCom",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EDC54",
-   "name": "sub_800EDC54",
+   "name": "CdLastPos",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EDC60",
    "name": "CdReset",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EDCCC",
-   "name": "sub_800EDCCC",
+   "name": "CdFlush",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EDCEC",
    "name": "CdSetDebug",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EDD00",
    "name": "CdComstr",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EDD34",
    "name": "CdIntstr",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EDD68",
-   "name": "sub_800EDD68",
+   "name": "CdSync",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EDD88",
-   "name": "sub_800EDD88",
+   "name": "CdReady",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EDDA8",
-   "name": "sub_800EDDA8",
+   "name": "CdSyncCallback",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EDDBC",
-   "name": "sub_800EDDBC",
+   "name": "CdReadyCallback",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EDDD0",
-   "name": "sub_800EDDD0",
+   "name": "CdControl",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EDF0C",
-   "name": "sub_800EDF0C",
+   "name": "CdControlF",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EE040",
-   "name": "sub_800EE040",
+   "name": "CdControlB",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EE18C",
    "name": "CdMix",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EE1AC",
-   "name": "sub_800EE1AC",
+   "name": "CdGetSector",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EE1CC",
-   "name": "sub_800EE1CC",
+   "name": "CdGetSector2",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EE1EC",
-   "name": "sub_800EE1EC",
+   "name": "CdDataCallback",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EE210",
-   "name": "sub_800EE210",
+   "name": "CdDataSync",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EE230",
-   "name": "sub_800EE230",
+   "name": "CdIntToPos",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EE334",
-   "name": "sub_800EE334",
+   "name": "CdPosToInt",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EE3B4",
-   "name": "sub_800EE3B4",
+   "name": "sub_800EDBA4",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_section_partition_at_published_US_boundary"
+    "psyq_section_partition_at_published_US_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EE910",
-   "name": "sub_800EE910",
+   "name": "CD_sync",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EEB90",
-   "name": "sub_800EEB90",
+   "name": "CD_ready",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EEE58",
-   "name": "sub_800EEE58",
+   "name": "CD_cw",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EF264",
-   "name": "sub_800EF264",
+   "name": "CD_vol",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EF2EC",
-   "name": "sub_800EF2EC",
+   "name": "CD_flush",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EF3C0",
-   "name": "sub_800EF3C0",
+   "name": "CD_initvol",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EF4B0",
-   "name": "sub_800EF4B0",
+   "name": "CD_initintr",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EF4FC",
-   "name": "sub_800EF4FC",
+   "name": "CD_init",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EF6DC",
-   "name": "sub_800EF6DC",
+   "name": "CD_datasync",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EF844",
-   "name": "sub_800EF844",
+   "name": "CD_getsector",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EF944",
-   "name": "sub_800EF944",
+   "name": "CD_getsector2",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EFA30",
    "name": "CD_set_test_parmnum",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800EFB14",
-   "name": "sub_800EFB14",
+   "name": "CdSearchFile",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
-   ]
-  },
-  {
-   "address": "0x800EFDEC",
-   "name": "sub_800EFDEC",
-   "evidence": [
-    "direct_JAL_destination_candidate"
-   ]
-  },
-  {
-   "address": "0x800EFE0C",
-   "name": "sub_800EFE0C",
-   "evidence": [
-    "direct_JAL_destination_candidate"
-   ]
-  },
-  {
-   "address": "0x800F00D0",
-   "name": "sub_800F00D0",
-   "evidence": [
-    "direct_JAL_destination_candidate"
-   ]
-  },
-  {
-   "address": "0x800F0174",
-   "name": "sub_800F0174",
-   "evidence": [
-    "direct_JAL_destination_candidate"
-   ]
-  },
-  {
-   "address": "0x800F0410",
-   "name": "sub_800F0410",
-   "evidence": [
-    "direct_JAL_destination_candidate"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F0484",
-   "name": "sub_800F0484",
+   "name": "strncmp",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F0494",
    "name": "sub_800EFC84",
    "evidence": [
-    "psyq_section_partition_at_published_US_boundary"
-   ]
-  },
-  {
-   "address": "0x800F080C",
-   "name": "sub_800F080C",
-   "evidence": [
-    "direct_JAL_destination_candidate"
+    "psyq_section_partition_at_published_US_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F09F4",
    "name": "CdReadBreak",
    "evidence": [
-    "psyq_section_partition_at_published_US_boundary"
+    "psyq_section_partition_at_published_US_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F0B94",
-   "name": "sub_800F0B94",
+   "name": "CdRead",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_section_partition_at_published_US_boundary"
+    "psyq_section_partition_at_published_US_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F0D30",
-   "name": "sub_800F0D30",
+   "name": "CdReadSync",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_section_partition_at_published_US_boundary"
+    "psyq_section_partition_at_published_US_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F0E34",
    "name": "CdReadCallback",
    "evidence": [
-    "psyq_section_partition_at_published_US_boundary"
+    "psyq_section_partition_at_published_US_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F0E48",
    "name": "CdReadMode",
    "evidence": [
-    "psyq_section_partition_at_published_US_boundary"
+    "psyq_section_partition_at_published_US_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F0E64",
-   "name": "sub_800F0E64",
+   "name": "CdRead2",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F0F14",
-   "name": "sub_800F0F14",
+   "name": "StClearRing",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F0F74",
    "name": "StUnSetRing",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F0FF4",
-   "name": "sub_800F0FF4",
+   "name": "data_ready_callback",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F1080",
    "name": "StGetBackloc",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F10E4",
    "name": "StSetStream",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F1174",
    "name": "StFreeRing",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F1224",
-   "name": "sub_800F1224",
+   "name": "init_ring_status",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F1264",
    "name": "StGetNext",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F1324",
-   "name": "sub_800F1324",
+   "name": "StSetMask",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F1344",
-   "name": "sub_800F1344",
+   "name": "StCdInterrupt",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
-   ]
-  },
-  {
-   "address": "0x800F1C60",
-   "name": "sub_800F1C60",
-   "evidence": [
-    "direct_JAL_destination_candidate"
-   ]
-  },
-  {
-   "address": "0x800F1C8C",
-   "name": "sub_800F1C8C",
-   "evidence": [
-    "direct_JAL_destination_candidate"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F1E34",
-   "name": "sub_800F1E34",
+   "name": "SpuClearReverbWorkArea",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F1FD4",
-   "name": "sub_800F1FD4",
+   "name": "WaitEvent",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F1FE4",
-   "name": "sub_800F1FE4",
+   "name": "_spu_init",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
-   ]
-  },
-  {
-   "address": "0x800F2264",
-   "name": "sub_800F2264",
-   "evidence": [
-    "direct_JAL_destination_candidate"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F2424",
    "name": "_spu_FiDMA",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F24E0",
    "name": "_spu_Fr_",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F2588",
-   "name": "sub_800F2588",
+   "name": "_spu_t",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F2808",
-   "name": "sub_800F2808",
+   "name": "_spu_Fw",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F288C",
    "name": "_spu_Fr",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F28F0",
-   "name": "sub_800F28F0",
+   "name": "_spu_FsetRXX",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F2934",
-   "name": "sub_800F2934",
+   "name": "_spu_FsetRXXa",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F29D8",
    "name": "_spu_FgetRXXa",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F2A14",
    "name": "_spu_FsetPCR",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
-   ]
-  },
-  {
-   "address": "0x800F2A6C",
-   "name": "sub_800F2A6C",
-   "evidence": [
-    "direct_JAL_destination_candidate"
-   ]
-  },
-  {
-   "address": "0x800F2A94",
-   "name": "sub_800F2A94",
-   "evidence": [
-    "direct_JAL_destination_candidate"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F2ABC",
-   "name": "sub_800F2ABC",
+   "name": "_spu_Fw1ts",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F2B24",
-   "name": "sub_800F2B24",
+   "name": "_SpuInit",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F2C0C",
-   "name": "sub_800F2C0C",
+   "name": "SpuStart",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F2C84",
-   "name": "sub_800F2C84",
+   "name": "OpenEvent",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F2C94",
-   "name": "sub_800F2C94",
+   "name": "EnableEvent",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F2CA4",
-   "name": "sub_800F2CA4",
+   "name": "_SpuDataCallback",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F2CD4",
    "name": "_SpuIsInAllocateArea",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F2D54",
-   "name": "sub_800F2D54",
+   "name": "_SpuIsInAllocateArea_",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F2DE4",
-   "name": "sub_800F2DE4",
+   "name": "sub_800F25D4",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_section_partition_at_published_US_boundary"
+    "psyq_section_partition_at_published_US_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F2F60",
-   "name": "sub_800F2F60",
+   "name": "SsSeqClose",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F2F84",
-   "name": "sub_800F2F84",
+   "name": "SsSepClose",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F2FB4",
-   "name": "sub_800F2FB4",
+   "name": "SsChannelMute",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F2FF0",
    "name": "SsGetChannelMute",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F3034",
    "name": "_SsSndSetCres",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F30D4",
-   "name": "sub_800F30D4",
+   "name": "SsSeqSetCrescendo",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F3150",
-   "name": "sub_800F3150",
+   "name": "SsSepSetCrescendo",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F31F4",
-   "name": "sub_800F31F4",
+   "name": "SsEnd",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F32A4",
-   "name": "sub_800F32A4",
+   "name": "_SsInit",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F3394",
-   "name": "sub_800F3394",
+   "name": "SsInit",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F33D4",
-   "name": "sub_800F33D4",
+   "name": "SpuInit",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F33F4",
    "name": "SsSetLoop",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F3434",
-   "name": "sub_800F3434",
+   "name": "SsIsEos",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F3474",
-   "name": "sub_800F3474",
+   "name": "SsSetMarkCallback",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F34A4",
-   "name": "sub_800F34A4",
+   "name": "SsSepOpen",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F37B4",
    "name": "_SsContBankChange",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F3834",
    "name": "_SsContDataEntry",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F3BB4",
    "name": "_SsContMainVol",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F3C84",
    "name": "_SsContPanpot",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F3D54",
    "name": "_SsContExpression",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F3E44",
    "name": "_SsContDamper",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F3EF4",
    "name": "_SsContExternal",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F3F84",
    "name": "_SsContNrpn1",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F4084",
    "name": "_SsContNrpn2",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F41C4",
    "name": "_SsContRpn1",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F4234",
    "name": "_SsContRpn2",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F42A4",
    "name": "_SsContResetAll",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F4364",
    "name": "_SsSetNrpnVabAttr0",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F43F4",
    "name": "_SsSetNrpnVabAttr1",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F44B4",
    "name": "_SsSetNrpnVabAttr2",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F4544",
    "name": "_SsSetNrpnVabAttr3",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F45D4",
    "name": "_SsSetNrpnVabAttr4",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F4684",
-   "name": "sub_800F4684",
+   "name": "_SsUtResolveADSR",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F46E0",
-   "name": "sub_800F46E0",
+   "name": "_SsUtBuildADSR",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F4784",
    "name": "_SsSetNrpnVabAttr5",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F4844",
    "name": "_SsSetNrpnVabAttr6",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F48F4",
    "name": "_SsSetNrpnVabAttr7",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F49A4",
    "name": "_SsSetNrpnVabAttr8",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F4A54",
    "name": "_SsSetNrpnVabAttr9",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F4B14",
    "name": "_SsSetNrpnVabAttr10",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F4BC4",
    "name": "_SsSetNrpnVabAttr11",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F4C74",
    "name": "_SsSetNrpnVabAttr12",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F4D54",
    "name": "_SsSetNrpnVabAttr13",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F4DF4",
    "name": "_SsSetNrpnVabAttr14",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F4E94",
    "name": "_SsSetNrpnVabAttr15",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F4EC4",
    "name": "_SsSetNrpnVabAttr16",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F4EF4",
    "name": "_SsSetNrpnVabAttr17",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F4F24",
    "name": "_SsSetNrpnVabAttr18",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F4F54",
    "name": "_SsSetNrpnVabAttr19",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F4F84",
    "name": "_SsSetPitchBend",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F5034",
    "name": "_SsSetControlChange",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F5264",
    "name": "_SsGetMetaEvent",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F5434",
    "name": "_SsNoteOn",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F5514",
    "name": "_SsSetProgramChange",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F5584",
-   "name": "sub_800F5584",
+   "name": "_SsReadDeltaValue",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F5634",
-   "name": "sub_800F5634",
+   "name": "_SsInitSoundSep",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F5A14",
-   "name": "sub_800F5A14",
+   "name": "SsSeqOpen",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F5CB4",
-   "name": "sub_800F5CB4",
+   "name": "_SsInitSoundSeq",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F6004",
-   "name": "sub_800F6004",
+   "name": "_SsSndSetPauseMode",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F60D0",
    "name": "SsSeqPause",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F60F8",
-   "name": "sub_800F60F8",
+   "name": "SsSepPause",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F6124",
-   "name": "sub_800F6124",
+   "name": "SsSeqPlay",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F615C",
-   "name": "sub_800F615C",
+   "name": "SsSepPlay",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F61A4",
-   "name": "sub_800F61A4",
+   "name": "SsQuit",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F61C4",
-   "name": "sub_800F61C4",
+   "name": "SpuQuit",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F6244",
-   "name": "sub_800F6244",
+   "name": "CloseEvent",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F6254",
-   "name": "sub_800F6254",
+   "name": "DisableEvent",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F6264",
-   "name": "sub_800F6264",
+   "name": "_SsSndSetReplayMode",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F6300",
    "name": "SsSeqReplay",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F6328",
-   "name": "sub_800F6328",
+   "name": "SsSepReplay",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F6354",
-   "name": "sub_800F6354",
+   "name": "Snd_SetPlayMode",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F6474",
-   "name": "sub_800F6474",
+   "name": "SsSetSerialAttr",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F6534",
-   "name": "sub_800F6534",
+   "name": "SpuSetCommonAttr",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F68B4",
-   "name": "sub_800F68B4",
+   "name": "SsSetMVol",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F6904",
-   "name": "sub_800F6904",
+   "name": "sub_800F60F4",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_section_partition_at_published_US_boundary"
+    "psyq_section_partition_at_published_US_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F6B34",
-   "name": "sub_800F6B34",
+   "name": "SsStart",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F6B54",
    "name": "SsStart2",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F6C14",
    "name": "SsSeqCalledTbyT",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F6E84",
-   "name": "sub_800F6E84",
+   "name": "_SsSndCrescendo",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F7094",
-   "name": "sub_800F7094",
+   "name": "_SsSndPause",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F7134",
-   "name": "sub_800F7134",
+   "name": "_SsSndPlay",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F7164",
-   "name": "sub_800F7164",
+   "name": "_SsSeqPlay",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F7260",
-   "name": "sub_800F7260",
+   "name": "_SsSeqGetEof",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F74A4",
-   "name": "sub_800F74A4",
+   "name": "_SsGetSeqData",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F7854",
-   "name": "sub_800F7854",
+   "name": "_SsSndNextSep",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F7954",
-   "name": "sub_800F7954",
+   "name": "_SsSndReplay",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F79B4",
-   "name": "sub_800F79B4",
+   "name": "_SsSndStop",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F7B34",
-   "name": "sub_800F7B34",
+   "name": "SsSeqStop",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F7B5C",
-   "name": "sub_800F7B5C",
+   "name": "SsSepStop",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F7B94",
-   "name": "sub_800F7B94",
+   "name": "SsSetSerialVol",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F7CA4",
-   "name": "sub_800F7CA4",
+   "name": "SsSetTableSize",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F7EC4",
-   "name": "sub_800F7EC4",
+   "name": "SsSetTickMode",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F8014",
-   "name": "sub_800F8014",
+   "name": "SsVoKeyOff",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F8054",
-   "name": "sub_800F8054",
+   "name": "SsVoKeyOn",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F80A4",
    "name": "_SsSndSetVol",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F8134",
-   "name": "sub_800F8134",
+   "name": "SsSeqSetVol",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F819C",
-   "name": "sub_800F819C",
+   "name": "SsSepSetVol",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F822C",
    "name": "SsSeqGetVol",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F8264",
-   "name": "sub_800F8264",
+   "name": "_SsSndTempo",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F8484",
-   "name": "sub_800F8484",
+   "name": "_SsSndSetVolData",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F84F4",
-   "name": "sub_800F84F4",
+   "name": "SsUtAllKeyOff",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F8634",
-   "name": "sub_800F8634",
+   "name": "SpuSetVoiceAttr",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F8C34",
-   "name": "sub_800F8C34",
+   "name": "_spu_note2pitch",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F8D04",
    "name": "_spu_pitch2note",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F8E34",
-   "name": "sub_800F8E34",
+   "name": "SsUtChangeADSR",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F8F04",
-   "name": "sub_800F8F04",
+   "name": "SsUtChangePitch",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F9044",
-   "name": "sub_800F9044",
+   "name": "SsUtGetProgAtr",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F9154",
-   "name": "sub_800F9154",
+   "name": "SsUtGetVagAtr",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F9394",
    "name": "SsUtKeyOnV",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F96DC",
-   "name": "sub_800F96DC",
+   "name": "SsUtKeyOffV",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F9754",
-   "name": "sub_800F9754",
+   "name": "SsUtSetReverbDelay",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F9794",
-   "name": "sub_800F9794",
+   "name": "SpuSetReverbModeParam",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800F9C74",
-   "name": "sub_800F9C74",
+   "name": "_spu_setReverbAttr",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FA144",
-   "name": "sub_800FA144",
+   "name": "SsUtSetReverbDepth",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FA1D4",
-   "name": "sub_800FA1D4",
+   "name": "SsUtSetReverbType",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FA270",
    "name": "SsUtGetReverbType",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FA284",
-   "name": "sub_800FA284",
+   "name": "SpuSetReverb",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FA354",
-   "name": "sub_800FA354",
+   "name": "SsUtSetReverbFeedback",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FA394",
-   "name": "sub_800FA394",
+   "name": "SsUtReverbOff",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FA3B4",
-   "name": "sub_800FA3B4",
+   "name": "SsUtReverbOn",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FA3D4",
-   "name": "sub_800FA3D4",
+   "name": "SsUtSetVagAtr",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FA5A4",
    "name": "SsUtGetDetVVol",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FA5E0",
-   "name": "sub_800FA5E0",
+   "name": "SsUtSetDetVVol",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FA644",
    "name": "SsUtGetVVol",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FA6F0",
    "name": "SsUtSetVVol",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FA774",
-   "name": "sub_800FA774",
+   "name": "SpuGetVoiceVolume",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FA7D4",
-   "name": "sub_800FA7D4",
+   "name": "_SsVmDoAllocate",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FA9A4",
-   "name": "sub_800FA9A4",
+   "name": "_SsVmDamperOff",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FA9B4",
-   "name": "sub_800FA9B4",
+   "name": "_SsVmDamperOn",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FA9C4",
-   "name": "sub_800FA9C4",
+   "name": "_SsVmFlush",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FAE54",
-   "name": "sub_800FAE54",
+   "name": "SpuSetNoiseVoice",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FAE84",
-   "name": "sub_800FAE84",
+   "name": "_SpuSetAnyVoice",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FB144",
-   "name": "sub_800FB144",
+   "name": "SpuSetReverbVoice",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FB174",
-   "name": "sub_800FB174",
+   "name": "SpuSetKey",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FB334",
-   "name": "sub_800FB334",
+   "name": "SpuGetVoiceEnvelope",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FB354",
-   "name": "sub_800FB354",
+   "name": "_SsVmInit",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FB6A4",
-   "name": "sub_800FB6A4",
+   "name": "SpuInitMalloc",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FB704",
-   "name": "sub_800FB704",
+   "name": "_spu_setInTransfer",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
@@ -18037,1054 +18168,1112 @@
    "evidence": [
     "direct_JAL_destination_candidate",
     "psyq_4.3_library_object_boundary",
-    "regional_counterpart_of_published_us_c"
+    "regional_counterpart_of_published_us_c",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FB744",
-   "name": "sub_800FB744",
+   "name": "_SsVmKeyOn",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FBCA0",
-   "name": "sub_800FBCA0",
+   "name": "_SsVmKeyOff",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FBE08",
-   "name": "sub_800FBE08",
+   "name": "_SsVmSeKeyOn",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FBEF4",
-   "name": "sub_800FBEF4",
+   "name": "_SsVmSeKeyOff",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FBF28",
    "name": "KeyOnCheck",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FBF34",
-   "name": "sub_800FBF34",
+   "name": "_SsVmAlloc",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FC1C4",
-   "name": "sub_800FC1C4",
+   "name": "note2pitch",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FC1F8",
-   "name": "sub_800FC1F8",
+   "name": "note2pitch2",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FC260",
-   "name": "sub_800FC260",
+   "name": "SsPitchFromNote",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FC384",
-   "name": "sub_800FC384",
+   "name": "vmNoiseOn",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FC904",
-   "name": "sub_800FC904",
+   "name": "SpuSetNoiseClock",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FC954",
-   "name": "sub_800FC954",
+   "name": "vmNoiseOff",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FC994",
-   "name": "sub_800FC994",
+   "name": "_SsVmKeyOffNow",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FCA64",
-   "name": "sub_800FCA64",
+   "name": "_SsVmKeyOnNow",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FCF34",
-   "name": "sub_800FCF34",
+   "name": "_SsVmPBVoice",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FD130",
-   "name": "sub_800FD130",
+   "name": "_SsVmPitchBend",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FD214",
-   "name": "sub_800FD214",
+   "name": "_SsVmSetProgVol",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FD284",
    "name": "_SsVmGetProgVol",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FD2D4",
    "name": "_SsVmSetProgPan",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FD344",
    "name": "_SsVmGetProgPan",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FD394",
-   "name": "sub_800FD394",
+   "name": "_SsVmSetSeqVol",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FD918",
-   "name": "sub_800FD918",
+   "name": "_SsVmGetSeqVol",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FD97C",
    "name": "_SsVmGetSeqLVol",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FD9C4",
    "name": "_SsVmGetSeqRVol",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FDA0C",
-   "name": "sub_800FDA0C",
+   "name": "_SsVmSeqKeyOff",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FDAC4",
-   "name": "sub_800FDAC4",
+   "name": "_SsVmSelectToneAndVag",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FDB94",
-   "name": "sub_800FDB94",
+   "name": "_SsVmSetVol",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FE154",
-   "name": "sub_800FE154",
+   "name": "_SsVmVSetUp",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FE214",
-   "name": "sub_800FE214",
+   "name": "SsSetMono",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FE224",
-   "name": "sub_800FE224",
+   "name": "SsSetStereo",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FE234",
-   "name": "sub_800FE234",
+   "name": "SsVabClose",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FE2B4",
-   "name": "sub_800FE2B4",
+   "name": "SpuFree",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FE334",
-   "name": "sub_800FE334",
+   "name": "_spu_gcSPU",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FE634",
-   "name": "sub_800FE634",
+   "name": "SsVabOpenHeadSticky",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FE668",
    "name": "SsVabFakeHead",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FE6A4",
-   "name": "sub_800FE6A4",
+   "name": "_SsVabOpenHeadWithMode",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FEA84",
-   "name": "sub_800FEA84",
+   "name": "SsVabTransBody",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FEB44",
-   "name": "sub_800FEB44",
+   "name": "SpuWrite",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FEBA4",
-   "name": "sub_800FEBA4",
+   "name": "SpuSetTransferStartAddr",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FEC04",
-   "name": "sub_800FEC04",
+   "name": "SpuSetTransferMode",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FEC34",
-   "name": "sub_800FEC34",
+   "name": "SsVabTransBodyPartly",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FEDC4",
-   "name": "sub_800FEDC4",
+   "name": "SpuWritePartly",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FEE54",
-   "name": "sub_800FEE54",
+   "name": "SsVabTransCompleted",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FEE84",
-   "name": "sub_800FEE84",
+   "name": "SpuIsTransferCompleted",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FEF34",
-   "name": "sub_800FEF34",
+   "name": "TestEvent",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FEF44",
    "name": "SsQueueKeyOn",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FF010",
    "name": "SsQueueReverb",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FF0E0",
    "name": "SsQueueRegisters",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FF2DC",
    "name": "SsGetActualProgFromProg",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FF33C",
    "name": "SsSetVoiceSettings",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FF3F4",
-   "name": "sub_800FF3F4",
+   "name": "SsVoiceCheck",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FF474",
-   "name": "sub_800FF474",
+   "name": "__eqdf2",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FF4C4",
    "name": "__fixdfsi",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FF5C4",
-   "name": "sub_800FF5C4",
+   "name": "_dbl_shift",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FF684",
-   "name": "sub_800FF684",
+   "name": "__floatsidf",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FF784",
-   "name": "sub_800FF784",
+   "name": "_dbl_shift_us",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FF844",
-   "name": "sub_800FF844",
+   "name": "__gedf2",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FF924",
-   "name": "sub_800FF924",
+   "name": "__gtdf2",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FFA04",
-   "name": "sub_800FFA04",
+   "name": "_err_math",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FFA74",
    "name": "DsSyncCallback",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FFA88",
-   "name": "sub_800FFA88",
+   "name": "DsReadyCallback",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FFA9C",
    "name": "DsStartCallback",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FFAB0",
-   "name": "sub_800FFAB0",
+   "name": "DsDataCallback",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FFAD4",
    "name": "PadChkVsync",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FFAF4",
-   "name": "sub_800FFAF4",
+   "name": "PadStartCom",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FFB14",
-   "name": "sub_800FFB14",
+   "name": "PadStopCom",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FFB34",
    "name": "PadChkMtap",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FFB80",
-   "name": "sub_800FFB80",
+   "name": "PadGetState",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FFC40",
-   "name": "sub_800FFC40",
+   "name": "PadInfoMode",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FFD38",
    "name": "PadInfoAct",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FFE0C",
    "name": "PadInfoComb",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FFEB4",
-   "name": "sub_800FFEB4",
+   "name": "PadSetActAlign",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FFEEC",
    "name": "PadSetMainMode",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FFF34",
-   "name": "sub_800FFF34",
+   "name": "PadSetAct",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x800FFF84",
    "name": "PadEnableCom",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x8010009C",
-   "name": "sub_8010009C",
+   "name": "_padSetVsyncParam",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x8010029C",
-   "name": "sub_8010029C",
+   "name": "_padChkVsync",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x801002B0",
-   "name": "sub_801002B0",
+   "name": "_padStartCom",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x8010037C",
-   "name": "sub_8010037C",
+   "name": "_padStopCom",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x801003C0",
-   "name": "sub_801003C0",
+   "name": "_padInitSioMode",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
-   ]
-  },
-  {
-   "address": "0x801006F4",
-   "name": "sub_801006F4",
-   "evidence": [
-    "direct_JAL_destination_candidate"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x801007BC",
-   "name": "sub_801007BC",
+   "name": "_padSioRW",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80100994",
-   "name": "sub_80100994",
+   "name": "_padSioRW2",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80100BCC",
-   "name": "sub_80100BCC",
+   "name": "_padClrIntSio0",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80100C5C",
-   "name": "sub_80100C5C",
+   "name": "_padWaitRXready",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80100C84",
-   "name": "sub_80100C84",
+   "name": "SysEnqIntRP",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80100C94",
-   "name": "sub_80100C94",
+   "name": "SysDeqIntRP",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80100CA4",
-   "name": "sub_80100CA4",
+   "name": "_padSetAct",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80100CB0",
    "name": "_padSetCmd",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80100CC0",
-   "name": "sub_80100CC0",
+   "name": "_padSendAtLoadInfo",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80100D44",
-   "name": "sub_80100D44",
+   "name": "_padRecvAtLoadInfo",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80100E90",
-   "name": "sub_80100E90",
+   "name": "_padGetActSize",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80100EC8",
-   "name": "sub_80100EC8",
+   "name": "_padLoadActInfo",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x801012B8",
-   "name": "sub_801012B8",
+   "name": "_padSetActAlign",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80101404",
-   "name": "sub_80101404",
+   "name": "_padSetMainMode",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80101550",
-   "name": "sub_80101550",
+   "name": "_padCmdParaMode",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
-   ]
-  },
-  {
-   "address": "0x80101570",
-   "name": "sub_80101570",
-   "evidence": [
-    "direct_JAL_destination_candidate"
-   ]
-  },
-  {
-   "address": "0x80101584",
-   "name": "sub_80101584",
-   "evidence": [
-    "direct_JAL_destination_candidate"
-   ]
-  },
-  {
-   "address": "0x801015A4",
-   "name": "sub_801015A4",
-   "evidence": [
-    "direct_JAL_destination_candidate"
-   ]
-  },
-  {
-   "address": "0x801015C4",
-   "name": "sub_801015C4",
-   "evidence": [
-    "direct_JAL_destination_candidate"
-   ]
-  },
-  {
-   "address": "0x801015E4",
-   "name": "sub_801015E4",
-   "evidence": [
-    "direct_JAL_destination_candidate"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80101604",
    "name": "sub_80100F64",
    "evidence": [
-    "psyq_section_partition_at_published_US_boundary"
+    "psyq_section_partition_at_published_US_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80101BF4",
-   "name": "sub_80101BF4",
+   "name": "PadInitDirect",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
-   ]
-  },
-  {
-   "address": "0x80101EB0",
-   "name": "sub_80101EB0",
-   "evidence": [
-    "direct_JAL_destination_candidate"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80102254",
-   "name": "sub_80102254",
+   "name": "bzero",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80102264",
-   "name": "sub_80102264",
+   "name": "_padInitDirSeq",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x801025E8",
-   "name": "sub_801025E8",
+   "name": "_dirFailAuto",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
-   ]
-  },
-  {
-   "address": "0x801026C4",
-   "name": "sub_801026C4",
-   "evidence": [
-    "direct_JAL_destination_candidate"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x801026F4",
-   "name": "sub_801026F4",
+   "name": "setRC2wait",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80102714",
-   "name": "sub_80102714",
+   "name": "chkRC2wait",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x801027B4",
    "name": "_bu_init",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x801027C4",
    "name": "SetInitPadFlag",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x801027D0",
    "name": "ReadInitPadFlag",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x801027E0",
    "name": "PAD_init",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80102870",
    "name": "InitPAD",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80102900",
    "name": "StartPAD",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80102930",
    "name": "StopPAD",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
-   ]
-  },
-  {
-   "address": "0x80102968",
-   "name": "sub_80102968",
-   "evidence": [
-    "direct_JAL_destination_candidate"
-   ]
-  },
-  {
-   "address": "0x801029E0",
-   "name": "sub_801029E0",
-   "evidence": [
-    "direct_JAL_destination_candidate"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80102AC4",
-   "name": "sub_80102AC4",
+   "name": "InitPAD2",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80102AD4",
-   "name": "sub_80102AD4",
+   "name": "StartPAD2",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80102AE4",
-   "name": "sub_80102AE4",
+   "name": "StopPAD2",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80102AF4",
-   "name": "sub_80102AF4",
+   "name": "PAD_init2",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80102B04",
-   "name": "sub_80102B04",
+   "name": "EnablePAD",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80102B18",
-   "name": "sub_80102B18",
+   "name": "DisablePAD",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80102B2C",
-   "name": "sub_80102B2C",
+   "name": "_patch_pad",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80102BA4",
-   "name": "sub_80102BA4",
+   "name": "_remove_ChgclrPAD",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80102C14",
    "name": "open",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80102C24",
    "name": "lseek",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80102C34",
    "name": "read",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80102C44",
    "name": "write",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80102C54",
    "name": "close",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80102C64",
    "name": "nextfile",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80102C74",
    "name": "erase",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80102C84",
    "name": "firstfile",
    "evidence": [
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80102F24",
-   "name": "sub_80102F24",
+   "name": "firstfile2",
    "evidence": [
     "direct_JAL_destination_candidate",
-    "psyq_4.3_library_object_boundary"
+    "psyq_4.3_library_object_boundary",
+    "psyq_4.3_library_object_linked"
    ]
   },
   {
    "address": "0x80102F34",
-   "name": "unidentified_code_80102F34",
+   "name": "strncpy",
    "evidence": [
-    "unidentified_code_after_psyq_library_object"
+    "unidentified_code_after_psyq_library_object",
+    "psyq_4.3_library_object_linked"
    ]
   }
  ],

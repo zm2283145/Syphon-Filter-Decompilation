@@ -15,8 +15,8 @@
    "target_sha256": "7ca32c7a53f45894d4729c7fa49a46c00fe48adbe75ff3d72548a46ec48a3953"
   },
   "same_bank_calls_checked": 0,
-  "functions": 41,
-  "bytes": 9724,
+  "functions": 42,
+  "bytes": 11224,
   "bank_functions": 42,
   "bank_bytes": 11224
  },
@@ -2785,6 +2785,305 @@
      }
     ],
     "external_functions": []
+   }
+  },
+  {
+   "row": {
+    "build": "ntsc-j",
+    "version": "SLPS_022.16_MAIN",
+    "bank": "CAVE",
+    "name": "iCaveInit",
+    "address": "0x801496f4",
+    "size": 1500,
+    "file_offset": 10732,
+    "file_sha256": "bd070cdeb3f6111bae0976b4ad8fd5d458476412b98613389b34d9c770fdc2db",
+    "target_sha256": "05b031d12da93392f80d55daf397c4231d148788bad8adf826a20a29bac1b0ff",
+    "load_address": "0x80146d08",
+    "located": "regional_inventory",
+    "us_address": "0x80149034"
+   },
+   "bank": "CAVE",
+   "header": "include/sf/overlay_cave.h",
+   "header_sha256": "44a99b655f091690a4e1a1642f0048ad829102e22bdd8d42aa71bbe5cf219658",
+   "function": {
+    "name": "iCaveInit",
+    "guest_name": "sf_iCaveInit",
+    "address": "0x801496f4",
+    "size": 1500,
+    "target_sha256": "05b031d12da93392f80d55daf397c4231d148788bad8adf826a20a29bac1b0ff",
+    "native_source": "src/overlays/cave.c",
+    "native_body_sha256": "56ecc407d0a7583afd58cf93b76399b7e2e3e24b11648c51d1811dbdc14fc7e6",
+    "guest_source": "src/xport/overlays/cave/counterparts.c",
+    "guest_body_sha256": "2edb53c915c48ae8c0e4c07f45e6e1a74b174194dad22534eb06378bf9aeceb7",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_cvinit_ref_80149E50",
+      "address": "0x8014a514",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_cvinit_id_80149E54",
+      "address": "0x8014a518",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_cvinit_id_80149E58",
+      "address": "0x8014a51c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_cvinit_msg_80149E5C",
+      "address": "0x8014a520",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_cvinit_silo_80149E60",
+      "address": "0x8014a524",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_cvinit_xa_80149E64",
+      "address": "0x8014a528",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_cvinit_data_80149D30",
+      "address": "0x8014a3f4",
+      "size": 8,
+      "access_width": 4
+     },
+     {
+      "name": "sf_cvinit_objectives_8011699C",
+      "address": "0x801170dc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_cvinit_briefing_801168D4",
+      "address": "0x80117014",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_cvinit_next_80149C90",
+      "address": "0x8014a354",
+      "size": 4,
+      "access_width": 1
+     },
+     {
+      "name": "sf_cvinit_moviecb_80115C80",
+      "address": "0x80116484",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_cvinit_done_80149E68",
+      "address": "0x8014a52c",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_cvinit_busy_80149E6C",
+      "address": "0x8014a530",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_cvinit_count_80116A5C",
+      "address": "0x8011719c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_cvinit_info_80115CCC",
+      "address": "0x801164cc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_cvinit_models_80116B98",
+      "address": "0x801172d8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_cvinit_npc2_80116B00",
+      "address": "0x80117240",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_cvinit_npc2name_80116970",
+      "address": "0x801170b0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_cvinit_str_80116348",
+      "address": "0x80116a9c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_cvinit_dmgfx_80116A20",
+      "address": "0x80117160",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "SfRescueMsg",
+      "address": "0x80116aa0",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_cvinit_SaveObjectivesNTimersReinit",
+      "address": "0x80092848"
+     },
+     {
+      "name": "sf_cvinit_LevelObjectiveAdd",
+      "address": "0x80018464"
+     },
+     {
+      "name": "sf_cvinit_SysExeTickQueueTimer",
+      "address": "0x80016db4"
+     },
+     {
+      "name": "sf_cvinit_GameCamCheckScriptCamDoneCallback",
+      "address": "0x80021870"
+     },
+     {
+      "name": "sf_cvinit_CaveQueueXATimers",
+      "address": "0x80148c04"
+     },
+     {
+      "name": "sf_cvinit_SysSoundSetChaseExciteLevel",
+      "address": "0x8006da18"
+     },
+     {
+      "name": "sf_cvinit_CavePlaySong12B",
+      "address": "0x80149024"
+     },
+     {
+      "name": "sf_cvinit_DamageSetDamagedCallback",
+      "address": "0x80068d38"
+     },
+     {
+      "name": "sf_cvinit_DamageSetDestroyedCallback",
+      "address": "0x80068d48"
+     },
+     {
+      "name": "sf_cvinit_LevelSetObjectiveInstructionsCallback",
+      "address": "0x800179ec"
+     },
+     {
+      "name": "sf_cvinit_UseSetBombCallback",
+      "address": "0x8008e358"
+     },
+     {
+      "name": "sf_cvinit_UseSetLevSpecObjCallback",
+      "address": "0x80090b54"
+     },
+     {
+      "name": "sf_cvinit_ObjectSetQuipObjectCallback",
+      "address": "0x8002d854"
+     },
+     {
+      "name": "sf_cvinit_ObjectSetSpecialObjectCallback",
+      "address": "0x8002d864"
+     },
+     {
+      "name": "sf_cvinit_SfObjectSetCallback8002D56C",
+      "address": "0x8002daf8"
+     },
+     {
+      "name": "sf_cvinit_ObjectSetMovieDoneCallback",
+      "address": "0x8002a980"
+     },
+     {
+      "name": "sf_cvinit_SetLockedStringCallback",
+      "address": "0x8008c3c4"
+     },
+     {
+      "name": "sf_cvinit_SetUseStringCallback",
+      "address": "0x8008c3d4"
+     },
+     {
+      "name": "sf_cvinit_CaveHitXA",
+      "address": "0x80148df0"
+     },
+     {
+      "name": "sf_cvinit_CaveSiloDestroyed",
+      "address": "0x80148ea4"
+     },
+     {
+      "name": "sf_cvinit_CaveStopSongs9_12",
+      "address": "0x80149050"
+     },
+     {
+      "name": "sf_cvinit_CaveNpcStartMovie",
+      "address": "0x80149080"
+     },
+     {
+      "name": "sf_cvinit_CaveSiloActivate",
+      "address": "0x801490d8"
+     },
+     {
+      "name": "sf_cvinit_CaveLinkedObjectiveOpen",
+      "address": "0x801491e0"
+     },
+     {
+      "name": "sf_cvinit_CaveUseSwitchPair",
+      "address": "0x8014924c"
+     },
+     {
+      "name": "sf_cvinit_CaveReturnMinus1B",
+      "address": "0x801495c4"
+     },
+     {
+      "name": "sf_cvinit_CaveHandleObjectTransition",
+      "address": "0x8014941c"
+     },
+     {
+      "name": "sf_cvinit_CaveActionMessage",
+      "address": "0x801496c0"
+     },
+     {
+      "name": "sf_cvinit_CaveUseText",
+      "address": "0x801495cc"
+     },
+     {
+      "name": "sf_cvinit_MovementGobjInit",
+      "address": "0x80048ed8"
+     },
+     {
+      "name": "sf_cvinit_PhysicsGobjBasicInit",
+      "address": "0x8002296c"
+     },
+     {
+      "name": "sf_cvinit_PathGetNumPoints",
+      "address": "0x80022f20"
+     },
+     {
+      "name": "sf_cvinit_PathSetPositionToPoint",
+      "address": "0x80023034"
+     },
+     {
+      "name": "sf_cvinit_CaveTimerCallback",
+      "address": "0x801488b4"
+     }
+    ]
    }
   },
   {

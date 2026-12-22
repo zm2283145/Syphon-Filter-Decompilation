@@ -10,7 +10,6 @@ linked again. Linked bytes are counted here only; matched bytes stay in the repo
 import argparse
 from hashlib import sha256
 import json
-import os
 from pathlib import Path
 import re
 import sys
@@ -106,12 +105,11 @@ def stats(record):
 
 def generate(sdk_dir, common, keys):
     sys.path[:0] = [str(ROOT / d) for d in ('link', 'regional/tools', 'tools')]
-    os.environ.update(SF_PSYQ_LIB=str(sdk_dir), SF_COMMON=str(common))
     import full_link
     import regional_lib
     versions = {}
     for version in regional_lib.load_versions(keys):
-        record = full_link.evidence(version, sdk_dir)
+        record = full_link.evidence(version, sdk_dir, common)
         versions[version['version']] = dict(inputs_sha256=inputs(version['version']), **record)
     return dict(schema_version=1, tool='link/full_link.py', covers=COVERS, versions=versions)
 

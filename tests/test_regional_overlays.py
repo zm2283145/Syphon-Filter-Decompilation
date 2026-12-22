@@ -238,7 +238,7 @@ def test_native_reference_normalization_preserves_branch_and_non_address_constan
     assert edges(jump(0x80020004)) != edges(jump(0x80020008))
 
 
-JAPAN = (458, 150036)  # matched overlay routines and bytes
+JAPAN = (524, 192092)  # matched overlay routines and bytes
 
 
 def report_fixture():
@@ -285,14 +285,35 @@ def test_canonical_overlay_summary_preserves_core_and_labels_the_unknown_remaind
     result = reporter.summary(version, report, ledger)
     assert result['main_matched_bytes'] == (sum(f['size'] for f in ledger['functions'])
                                             + sum(r['size'] for r in library.sdk_functions(version, ledger)))
-    assert (result['overlay_matched_bytes'], result['overlay_code_bytes']) == (JAPAN[1], 192044)
-    assert (result['overlay_matched_functions'], result['overlay_functions']) == (JAPAN[0], 523)
-    assert result['overlay_unmapped_file_bytes'] == 332736 - 192044  # every listed routine is mapped, matched or not
+    assert (result['overlay_matched_bytes'], result['overlay_code_bytes']) == (JAPAN[1], 192092)
+    assert (result['overlay_matched_functions'], result['overlay_functions']) == (JAPAN[0], 524)
+    assert result['overlay_unmapped_file_bytes'] == 332736 - 192092  # every listed routine is mapped, matched or not
     assert result['overlay_unknown_data_and_padding'] is True
     alias = next(v for v in library.load_versions() if v.get('identity_alias_of'))
     with pytest.raises(ValueError, match='Unqualified regional overlay'):
         reporter.overlays.check(alias, report)
 
+
+def test_an_unmatched_overlay_routine_cannot_carry_credit(monkeypatch):
+    # Every Japanese routine is matched, so one is held back here to keep the rule tested.
+    import sys
+    sys.path.insert(0, str(ROOT / 'regional/tools'))
+    import report_regional
+    real = report_regional.overlays.scope
+
+    def held_back(version):
+        spec = real(version)
+        last = spec['entries'][-1]
+        row = last['row']
+        waiting = dict(bank=last['bank'], name=row['name'], size=row['size'])
+        return dict(spec, entries=spec['entries'][:-1], uncredited=[*spec['uncredited'], waiting])
+
+    monkeypatch.setattr(report_regional.overlays, 'scope', held_back)
+    reporter, _, version, report = report_fixture()
+    reporter.overlays.check(version, report)
+    report['units'][-1]['measures'].update(matched_code='4')
+    with pytest.raises(ValueError, match='carries credit'):
+        reporter.overlays.check(version, report)
 
 def matched_unit(report):
     return next(u for u in report['units'] if u['name'].startswith('overlays/') and 'matched_code' in u['measures'])
@@ -304,7 +325,6 @@ def matched_unit(report):
     (lambda r: matched_unit(r)['measures'].update(matched_functions=2), 'denominator'),
     (lambda r: matched_unit(r)['functions'][0].update(fuzzy_match_percent=99), 'false overlay'),
     (lambda r: matched_unit(r)['sections'][0].update(size='72'), 'false overlay'),
-    (lambda r: r['units'][-1]['measures'].update(matched_code='4'), 'carries credit'),
     (lambda r: r['units'].append(copy.deepcopy(r['units'][-1])), 'scope differs'),
     (lambda r: r['measures'].update(matched_code='1'), 'global totals'),
 ])
