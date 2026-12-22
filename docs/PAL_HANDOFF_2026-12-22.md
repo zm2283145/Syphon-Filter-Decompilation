@@ -224,13 +224,21 @@ file, and all five have the original SHA-256 (1,824,768 bytes). In Italian that 
 How the link works:
 
 * Every address that one input takes from another becomes a symbol that is
-  defined inside the input holding it. Seven names stay numbers: null, four flag
-  words and two sizes.
+  defined inside the input holding it. Only null and four flag words stay
+  numbers.
 * The place of each input comes from the matched lists, as in the US link. The
-  link proves that the inputs fit together. It does not prove that a name is the
-  right one.
-* Overlays share load addresses, so for about 25 names several overlays qualify.
-  The first one is used; `shared_addresses` lists them.
+  link proves that the inputs fit together. Within MAIN or one overlay it does
+  not prove that a name is the right one.
+* Overlays share load addresses, so for a reference from one overlay or MAIN into
+  another the address does not say which overlay is meant. Each such reference has
+  one owner, found by name (`Owners` in `full_link.py`): the overlay that holds the
+  same name at the same place in the US build, the name a PsyQ archive exports, or
+  the reviewed owner lists of the US link. The link stops if none of them settles it.
+  `overlay_references` counts the references by kind of proof.
+* Names for the start of overlay memory, such as `sf_upstream_heap_boundary`, mean
+  the memory itself and not one overlay. They become `slot_low`, `slot_level` and
+  `slot_init`, and the linker checks that all overlays of a slot start there. The
+  sizes of the lower slot and of INIT are worked out by the linker as well.
 * Cleared memory has addresses only. Its sizes come from the PsyQ archives and
   from the variables that the matched code names.
 

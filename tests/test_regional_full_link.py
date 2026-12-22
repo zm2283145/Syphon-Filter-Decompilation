@@ -38,6 +38,26 @@ def test_supplied_game_files_are_in_no_total(version):
     assert whole['linked'] == sum(full_evidence.expected(version)['MAIN'].values())
 
 
+@version
+def test_references_between_overlays_have_one_proven_owner(version):
+    record = full_evidence.load(version)
+    assert sorted(record['numbers'].values()) == ['0x0', '0x80000000', '0x80000001', '0x80000002', '0x8000000c']
+    found = record['overlay_references']
+    assert found['owners']['level initializer'] == 21 and sorted(found['slots']) == ['slot_init', 'slot_level', 'slot_low']
+
+
+def test_an_address_alone_does_not_choose_an_overlay():
+    sys.path[:0] = [str(ROOT / d) for d in ('regional/tools', 'tools', 'link')]
+    import full_link
+    owners = full_link.Owners()
+    item = full_link.Input('MAIN', 'Caller', 'code', 0x80010000, b'')
+    maps = {'MAIN': full_link.Map([])}
+    for bank, name in (('PARK', 'First'), ('CAVE', 'Second')):
+        maps[bank] = full_link.Map([full_link.Input(bank, name, 'code', 0x80147000, bytes(16))])
+    assert owners.choose(item, 'Second', 0x80147000, maps, 0, 4) == ('CAVE', 'own name')
+    with pytest.raises(ValueError, match='no single owner'):
+        owners.choose(item, 'UnknownName', 0x80147000, maps, 0, 4)
+
 @pytest.mark.parametrize('damage,match', [
     (lambda r: r.update(inputs_sha256='0' * 64), 'Stale'),
     (lambda r: r.update(elf_sha256='x'), 'fingerprint'),

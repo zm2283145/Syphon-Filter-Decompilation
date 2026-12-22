@@ -12,7 +12,7 @@
   "SCES_019.10_MAIN": {
    "inputs_sha256": "864e13a130df60dd48982232fe152d643c9d01558adcfd9c5197cbc58800f011",
    "executable_sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
-   "elf_sha256": "8ceb0c33c9ba9662e5ba1258b36e7a52e737300aee403b618dbb1b4296716849",
+   "elf_sha256": "f14d9348299461b4f6f64d7e9f9536a4708250472ffb6c19b4eea42275e80c9a",
    "banks": {
     "MAIN": {
      "assembly": [
@@ -288,144 +288,40 @@
     "D_80000000": "0x80000000",
     "D_80000001": "0x80000001",
     "D_80000002": "0x80000002",
-    "D_8000000C": "0x8000000c",
-    "SfAbs_00009038": "0x9048",
-    "_tcache_size": "0x9000"
+    "D_8000000C": "0x8000000c"
    },
-   "shared_addresses": {
-    "0x8013e1b8": [
-     "MENU",
-     "MOVIE"
-    ],
-    "D_80146CA8": [
-     "CATACOMB",
-     "PARK2"
-    ],
-    "D_80146F10": [
-     "LEVSPEC",
-     "SUBWAY3",
-     "WHOUSE"
-    ],
-    "D_80147004": [
-     "PARK2",
-     "SUBWAY"
-    ],
-    "D_80147234": [
-     "LEVSPEC",
-     "MUSEUM2"
-    ],
-    "SfOverlayLoadBase": [
-     "MENU",
-     "MOVIE"
-    ],
-    "SfStateOverlayBase_80146630": [
-     "BASEEXT",
-     "CATACOMB",
-     "CAVE",
-     "CHOPPER",
-     "LEVSPEC",
-     "MUSEUM",
-     "MUSEUM2",
-     "PARK",
-     "PARK2",
-     "SUBWAY",
-     "SUBWAY2",
-     "SUBWAY3",
-     "TITLE",
-     "WHOUSE"
-    ],
-    "SfSubdividePacketsB": [
-     "MENU",
-     "MOVIE"
-    ],
-    "chopperPos": [
-     "BASEEXT",
-     "CHOPPER"
-    ],
-    "sf_enter_ovlbase_80146630": [
-     "BASEEXT",
-     "CATACOMB",
-     "CAVE",
-     "CHOPPER",
-     "LEVSPEC",
-     "MUSEUM",
-     "MUSEUM2",
-     "PARK",
-     "PARK2",
-     "SUBWAY",
-     "SUBWAY2",
-     "SUBWAY3",
-     "TITLE",
-     "WHOUSE"
-    ],
-    "sf_init_level_overlay_80146630": [
-     "BASEEXT",
-     "CATACOMB",
-     "CAVE",
-     "CHOPPER",
-     "LEVSPEC",
-     "MUSEUM",
-     "MUSEUM2",
-     "PARK",
-     "PARK2",
-     "SUBWAY",
-     "SUBWAY2",
-     "SUBWAY3",
-     "TITLE",
-     "WHOUSE"
-    ],
-    "sf_texec_MemCardSync": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_timain_MemCardGetDirentry": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_timain_MemCardSync": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_tirun_MemCardAccept": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_tirun_MemCardExist": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_tirun_MemCardReadFile": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_tirun_MemCardWriteFile": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_MemCardCreateFile": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_MemCardFormat": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_MemCardStop": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_MemCardSync": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_MemCardWriteFile": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_movie_func_8013F52C": [
-     "MENU",
-     "MOVIE"
-    ]
+   "overlay_references": {
+    "slots": {
+     "slot_init": {
+      "address": "0x8014cc28",
+      "names": [
+       "sf_upstream_heap_boundary"
+      ]
+     },
+     "slot_level": {
+      "address": "0x801471b8",
+      "names": [
+       "SfStateOverlayBase_80146630",
+       "sf_enter_ovlbase_80146630",
+       "sf_init_level_overlay_80146630"
+      ]
+     },
+     "slot_low": {
+      "address": "0x8013e1b8",
+      "names": [
+       "SfOverlayLoadBase",
+       "__SN_ENTRY_POINT"
+      ]
+     }
+    },
+    "owners": {
+     "US name": 48,
+     "level initializer": 21,
+     "library name": 19,
+     "only routine that starts there": 1,
+     "own name": 44,
+     "reviewed owner": 29
+    }
    },
    "whole_files": [
     "BASEEXT",
@@ -459,7 +355,7 @@
   "SCES_019.11_MAIN": {
    "inputs_sha256": "035ef9f7b3482f96d0eee250c55c27e0377dde9cebb71f373ad0369f56cf0a23",
    "executable_sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
-   "elf_sha256": "559be619007a575ca645d09f6286cb35d1bbffa3d1391ddddf07cd4bd4843eb6",
+   "elf_sha256": "043407bcf719b9b1a9f7cbb4b72429ca635369514e423fb0f51b6f1f7b13c9ac",
    "banks": {
     "MAIN": {
      "assembly": [
@@ -735,140 +631,40 @@
     "D_80000000": "0x80000000",
     "D_80000001": "0x80000001",
     "D_80000002": "0x80000002",
-    "D_8000000C": "0x8000000c",
-    "SfAbs_00009038": "0x9098",
-    "_tcache_size": "0x9000"
+    "D_8000000C": "0x8000000c"
    },
-   "shared_addresses": {
-    "0x8013dd10": [
-     "MENU",
-     "MOVIE"
-    ],
-    "D_80146F10": [
-     "MUSEUM",
-     "PARK2",
-     "SUBWAY3"
-    ],
-    "D_80147004": [
-     "CHOPPER",
-     "PARK2"
-    ],
-    "SfOverlayLoadBase": [
-     "MENU",
-     "MOVIE"
-    ],
-    "SfOvlEntry_8013E578": [
-     "MENU",
-     "MOVIE"
-    ],
-    "SfOvlEntry_80146A5C": [
-     "PARK",
-     "PARK2"
-    ],
-    "SfStateOverlayBase_80146630": [
-     "BASEEXT",
-     "CATACOMB",
-     "CAVE",
-     "CHOPPER",
-     "LEVSPEC",
-     "MUSEUM",
-     "MUSEUM2",
-     "PARK",
-     "PARK2",
-     "SUBWAY",
-     "SUBWAY2",
-     "SUBWAY3",
-     "TITLE",
-     "WHOUSE"
-    ],
-    "SfSubdividePacketsB": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_enter_ovlbase_80146630": [
-     "BASEEXT",
-     "CATACOMB",
-     "CAVE",
-     "CHOPPER",
-     "LEVSPEC",
-     "MUSEUM",
-     "MUSEUM2",
-     "PARK",
-     "PARK2",
-     "SUBWAY",
-     "SUBWAY2",
-     "SUBWAY3",
-     "TITLE",
-     "WHOUSE"
-    ],
-    "sf_init_level_overlay_80146630": [
-     "BASEEXT",
-     "CATACOMB",
-     "CAVE",
-     "CHOPPER",
-     "LEVSPEC",
-     "MUSEUM",
-     "MUSEUM2",
-     "PARK",
-     "PARK2",
-     "SUBWAY",
-     "SUBWAY2",
-     "SUBWAY3",
-     "TITLE",
-     "WHOUSE"
-    ],
-    "sf_texec_MemCardSync": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_timain_MemCardGetDirentry": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_timain_MemCardSync": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_tirun_MemCardAccept": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_tirun_MemCardExist": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_tirun_MemCardReadFile": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_tirun_MemCardWriteFile": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_MemCardCreateFile": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_MemCardFormat": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_MemCardStop": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_MemCardSync": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_MemCardWriteFile": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_movie_func_8013F52C": [
-     "MENU",
-     "MOVIE"
-    ]
+   "overlay_references": {
+    "slots": {
+     "slot_init": {
+      "address": "0x8014c7a8",
+      "names": [
+       "sf_upstream_heap_boundary"
+      ]
+     },
+     "slot_level": {
+      "address": "0x80146d10",
+      "names": [
+       "SfStateOverlayBase_80146630",
+       "sf_enter_ovlbase_80146630",
+       "sf_init_level_overlay_80146630"
+      ]
+     },
+     "slot_low": {
+      "address": "0x8013dd10",
+      "names": [
+       "SfOverlayLoadBase",
+       "__SN_ENTRY_POINT"
+      ]
+     }
+    },
+    "owners": {
+     "US name": 48,
+     "level initializer": 21,
+     "library name": 19,
+     "only routine that starts there": 1,
+     "own name": 44,
+     "reviewed owner": 29
+    }
    },
    "whole_files": [
     "BASEEXT",
@@ -902,7 +698,7 @@
   "SCES_019.12_MAIN": {
    "inputs_sha256": "f2989d2d9c8292411b79a5264215e2c3e0a5aaae50d5a4ec002d0dd2835bda0b",
    "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
-   "elf_sha256": "9f915b255415d79c81735d2516157074025463699acb50d464e3d415ec958577",
+   "elf_sha256": "84c44bfec8ee09957e9d8d5be8279d090a41bef0573291671f183957b533ef8f",
    "banks": {
     "MAIN": {
      "assembly": [
@@ -1178,139 +974,40 @@
     "D_80000000": "0x80000000",
     "D_80000001": "0x80000001",
     "D_80000002": "0x80000002",
-    "D_8000000C": "0x8000000c",
-    "SfAbs_00009038": "0x9098",
-    "_tcache_size": "0x9000"
+    "D_8000000C": "0x8000000c"
    },
-   "shared_addresses": {
-    "0x8013ddf8": [
-     "MENU",
-     "MOVIE"
-    ],
-    "D_80146CA8": [
-     "MUSEUM",
-     "PARK2"
-    ],
-    "D_80146FBC": [
-     "PARK2",
-     "WHOUSE"
-    ],
-    "D_80147004": [
-     "PARK2",
-     "WHOUSE"
-    ],
-    "D_8014A348": [
-     "CHOPPER",
-     "TITLE"
-    ],
-    "SfOverlayLoadBase": [
-     "MENU",
-     "MOVIE"
-    ],
-    "SfStateOverlayBase_80146630": [
-     "BASEEXT",
-     "CATACOMB",
-     "CAVE",
-     "CHOPPER",
-     "LEVSPEC",
-     "MUSEUM",
-     "MUSEUM2",
-     "PARK",
-     "PARK2",
-     "SUBWAY",
-     "SUBWAY2",
-     "SUBWAY3",
-     "TITLE",
-     "WHOUSE"
-    ],
-    "SfSubdividePacketsB": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_enter_ovlbase_80146630": [
-     "BASEEXT",
-     "CATACOMB",
-     "CAVE",
-     "CHOPPER",
-     "LEVSPEC",
-     "MUSEUM",
-     "MUSEUM2",
-     "PARK",
-     "PARK2",
-     "SUBWAY",
-     "SUBWAY2",
-     "SUBWAY3",
-     "TITLE",
-     "WHOUSE"
-    ],
-    "sf_init_level_overlay_80146630": [
-     "BASEEXT",
-     "CATACOMB",
-     "CAVE",
-     "CHOPPER",
-     "LEVSPEC",
-     "MUSEUM",
-     "MUSEUM2",
-     "PARK",
-     "PARK2",
-     "SUBWAY",
-     "SUBWAY2",
-     "SUBWAY3",
-     "TITLE",
-     "WHOUSE"
-    ],
-    "sf_texec_MemCardSync": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_timain_MemCardGetDirentry": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_timain_MemCardSync": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_tirun_MemCardAccept": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_tirun_MemCardExist": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_tirun_MemCardReadFile": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_tirun_MemCardWriteFile": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_MemCardCreateFile": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_MemCardFormat": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_MemCardStop": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_MemCardSync": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_MemCardWriteFile": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_movie_func_8013F52C": [
-     "MENU",
-     "MOVIE"
-    ]
+   "overlay_references": {
+    "slots": {
+     "slot_init": {
+      "address": "0x8014c8d8",
+      "names": [
+       "sf_upstream_heap_boundary"
+      ]
+     },
+     "slot_level": {
+      "address": "0x80146df8",
+      "names": [
+       "SfStateOverlayBase_80146630",
+       "sf_enter_ovlbase_80146630",
+       "sf_init_level_overlay_80146630"
+      ]
+     },
+     "slot_low": {
+      "address": "0x8013ddf8",
+      "names": [
+       "SfOverlayLoadBase",
+       "__SN_ENTRY_POINT"
+      ]
+     }
+    },
+    "owners": {
+     "US name": 48,
+     "level initializer": 21,
+     "library name": 19,
+     "only routine that starts there": 1,
+     "own name": 44,
+     "reviewed owner": 29
+    }
    },
    "whole_files": [
     "BASEEXT",
@@ -1344,7 +1041,7 @@
   "SCES_019.13_MAIN": {
    "inputs_sha256": "d4125242c7e12992901076476d20439542d13a5ba729a2a0daffcc2a2f8cabf4",
    "executable_sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
-   "elf_sha256": "445b98fc140bc097d1b9b2bcd9cc3d2364a0c0cca9c3167408ae024890f95ff5",
+   "elf_sha256": "57bc338480267c6609dafc5b411a3ca115ed8b504ab768546119c7aeba2596ba",
    "banks": {
     "MAIN": {
      "assembly": [
@@ -1620,147 +1317,40 @@
     "D_80000000": "0x80000000",
     "D_80000001": "0x80000001",
     "D_80000002": "0x80000002",
-    "D_8000000C": "0x8000000c",
-    "SfAbs_00009038": "0x9098",
-    "_tcache_size": "0x9000"
+    "D_8000000C": "0x8000000c"
    },
-   "shared_addresses": {
-    "0x8013e2d8": [
-     "MENU",
-     "MOVIE"
-    ],
-    "D_80146FBC": [
-     "CATACOMB",
-     "WHOUSE"
-    ],
-    "D_80147234": [
-     "CHOPPER",
-     "LEVSPEC"
-    ],
-    "D_801477BC": [
-     "CAVE",
-     "TITLE"
-    ],
-    "D_80147848": [
-     "MUSEUM2",
-     "WHOUSE"
-    ],
-    "D_801478C8": [
-     "MUSEUM2",
-     "WHOUSE"
-    ],
-    "D_80147B68": [
-     "CAVE",
-     "TITLE"
-    ],
-    "SfOverlayLoadBase": [
-     "MENU",
-     "MOVIE"
-    ],
-    "SfStateOverlayBase_80146630": [
-     "BASEEXT",
-     "CATACOMB",
-     "CAVE",
-     "CHOPPER",
-     "LEVSPEC",
-     "MUSEUM",
-     "MUSEUM2",
-     "PARK",
-     "PARK2",
-     "SUBWAY",
-     "SUBWAY2",
-     "SUBWAY3",
-     "TITLE",
-     "WHOUSE"
-    ],
-    "SfSubdividePacketsB": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_enter_ovlbase_80146630": [
-     "BASEEXT",
-     "CATACOMB",
-     "CAVE",
-     "CHOPPER",
-     "LEVSPEC",
-     "MUSEUM",
-     "MUSEUM2",
-     "PARK",
-     "PARK2",
-     "SUBWAY",
-     "SUBWAY2",
-     "SUBWAY3",
-     "TITLE",
-     "WHOUSE"
-    ],
-    "sf_init_level_overlay_80146630": [
-     "BASEEXT",
-     "CATACOMB",
-     "CAVE",
-     "CHOPPER",
-     "LEVSPEC",
-     "MUSEUM",
-     "MUSEUM2",
-     "PARK",
-     "PARK2",
-     "SUBWAY",
-     "SUBWAY2",
-     "SUBWAY3",
-     "TITLE",
-     "WHOUSE"
-    ],
-    "sf_texec_MemCardSync": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_timain_MemCardGetDirentry": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_timain_MemCardSync": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_tirun_MemCardAccept": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_tirun_MemCardExist": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_tirun_MemCardReadFile": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_tirun_MemCardWriteFile": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_MemCardCreateFile": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_MemCardFormat": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_MemCardStop": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_MemCardSync": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_MemCardWriteFile": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_movie_func_8013F52C": [
-     "MENU",
-     "MOVIE"
-    ]
+   "overlay_references": {
+    "slots": {
+     "slot_init": {
+      "address": "0x8014cd70",
+      "names": [
+       "sf_upstream_heap_boundary"
+      ]
+     },
+     "slot_level": {
+      "address": "0x801472d8",
+      "names": [
+       "SfStateOverlayBase_80146630",
+       "sf_enter_ovlbase_80146630",
+       "sf_init_level_overlay_80146630"
+      ]
+     },
+     "slot_low": {
+      "address": "0x8013e2d8",
+      "names": [
+       "SfOverlayLoadBase",
+       "__SN_ENTRY_POINT"
+      ]
+     }
+    },
+    "owners": {
+     "US name": 48,
+     "level initializer": 21,
+     "library name": 19,
+     "only routine that starts there": 1,
+     "own name": 44,
+     "reviewed owner": 29
+    }
    },
    "whole_files": [
     "BASEEXT",
@@ -1794,7 +1384,7 @@
   "SCES_019.14_MAIN": {
    "inputs_sha256": "1cb5350219055fefcfb679fe48031139b063708366f5a34f3a78fe3109337619",
    "executable_sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
-   "elf_sha256": "ff92beb20ad721cdf765ee9b70b6ffb9b1338179170c7cffa9fcb3be4600448c",
+   "elf_sha256": "3967cb6a8b663d9d6f8f52b2c871fcb5bb90e1a58d0522fc21e8cf2b38b4c971",
    "banks": {
     "MAIN": {
      "assembly": [
@@ -2070,139 +1660,40 @@
     "D_80000000": "0x80000000",
     "D_80000001": "0x80000001",
     "D_80000002": "0x80000002",
-    "D_8000000C": "0x8000000c",
-    "SfAbs_00009038": "0x9098",
-    "_tcache_size": "0x9000"
+    "D_8000000C": "0x8000000c"
    },
-   "shared_addresses": {
-    "0x8013e330": [
-     "MENU",
-     "MOVIE"
-    ],
-    "D_80146FBC": [
-     "SUBWAY",
-     "WHOUSE"
-    ],
-    "D_801478C8": [
-     "MUSEUM2",
-     "WHOUSE"
-    ],
-    "D_80148958": [
-     "BASEEXT",
-     "TITLE"
-    ],
-    "SfOverlayLoadBase": [
-     "MENU",
-     "MOVIE"
-    ],
-    "SfOvlEntry_801468D8": [
-     "MUSEUM2",
-     "PARK2"
-    ],
-    "SfStateOverlayBase_80146630": [
-     "BASEEXT",
-     "CATACOMB",
-     "CAVE",
-     "CHOPPER",
-     "LEVSPEC",
-     "MUSEUM",
-     "MUSEUM2",
-     "PARK",
-     "PARK2",
-     "SUBWAY",
-     "SUBWAY2",
-     "SUBWAY3",
-     "TITLE",
-     "WHOUSE"
-    ],
-    "SfSubdividePacketsB": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_enter_ovlbase_80146630": [
-     "BASEEXT",
-     "CATACOMB",
-     "CAVE",
-     "CHOPPER",
-     "LEVSPEC",
-     "MUSEUM",
-     "MUSEUM2",
-     "PARK",
-     "PARK2",
-     "SUBWAY",
-     "SUBWAY2",
-     "SUBWAY3",
-     "TITLE",
-     "WHOUSE"
-    ],
-    "sf_init_level_overlay_80146630": [
-     "BASEEXT",
-     "CATACOMB",
-     "CAVE",
-     "CHOPPER",
-     "LEVSPEC",
-     "MUSEUM",
-     "MUSEUM2",
-     "PARK",
-     "PARK2",
-     "SUBWAY",
-     "SUBWAY2",
-     "SUBWAY3",
-     "TITLE",
-     "WHOUSE"
-    ],
-    "sf_texec_MemCardSync": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_timain_MemCardGetDirentry": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_timain_MemCardSync": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_tirun_MemCardAccept": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_tirun_MemCardExist": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_tirun_MemCardReadFile": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_tirun_MemCardWriteFile": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_MemCardCreateFile": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_MemCardFormat": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_MemCardStop": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_MemCardSync": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_MemCardWriteFile": [
-     "MENU",
-     "MOVIE"
-    ],
-    "sf_title_movie_func_8013F52C": [
-     "MENU",
-     "MOVIE"
-    ]
+   "overlay_references": {
+    "slots": {
+     "slot_init": {
+      "address": "0x8014cdc8",
+      "names": [
+       "sf_upstream_heap_boundary"
+      ]
+     },
+     "slot_level": {
+      "address": "0x80147330",
+      "names": [
+       "SfStateOverlayBase_80146630",
+       "sf_enter_ovlbase_80146630",
+       "sf_init_level_overlay_80146630"
+      ]
+     },
+     "slot_low": {
+      "address": "0x8013e330",
+      "names": [
+       "SfOverlayLoadBase",
+       "__SN_ENTRY_POINT"
+      ]
+     }
+    },
+    "owners": {
+     "US name": 48,
+     "level initializer": 21,
+     "library name": 19,
+     "only routine that starts there": 1,
+     "own name": 44,
+     "reviewed owner": 29
+    }
    },
    "whole_files": [
     "BASEEXT",

@@ -48,6 +48,7 @@ class Input:
         self.size = len(data) if data is not None else size
         self.refs = []      # (offset, relocation type, value of the symbol, bank hint)
         self.labels = {0}   # offsets that something refers to
+        self.exports = {}   # {offset: name} that a library archive exports
 
     @property
     def key(self):
@@ -422,10 +423,77 @@ def gather(version, lib_dir, common=None):
         text = next(s for s in objects[archive, module].sections.values() if s.name == '.text')
         item = library_input('MOVIE', r['name'], H(r['address']), text.data[:r['size']], text.patches, 0,
                              raws['MOVIE'], loads['MOVIE'])
+        item.exports = {o: n for n, sid, o in objects[archive, module].xdefs.values() if sid == text.id and o is not None}
         items['MOVIE'].append(item)
         used.setdefault((archive, module), (objects[archive, module], []))[1].append(item)
     views['MOVIE'] += library_storage(list(used.values()))
     return items, views, raws, loads
+
+
+class Owners:
+    """Which overlay a reference into the shared overlay memory means.
+
+    Several overlays load at one address, so an address alone proves nothing. A name does: in the US build the same name
+    has an address too, and the input that holds it there must be the input of the same name here, at the same offset.
+    Library modules go by the names that their archive exports, and the 21 level initializers by the reviewed US list
+    (native_link.MISSION_ENTRIES). Where two overlays are left, or cleared memory without a US name, the reviewed owners
+    of the US link decide (native_link.PARK_IMPORTS)."""
+
+    def __init__(self):
+        from native_link import MISSION_ENTRIES, PARK_IMPORTS
+        self.reviewed, self.entries = PARK_IMPORTS, [e[0] for e in MISSION_ENTRIES]
+        self.held, self.rows, self.names = {}, {}, {}
+        for path in sorted((ROOT / 'config/overlay_matching/SCUS_942.40_MAIN').glob('*.json')):
+            unit = rl.read_json(path)
+            self.held[unit['id']] = [(H(f['address']), f['size'], f['name']) for f in unit['functions']]
+            for f in unit['functions']:
+                self.rows[unit['id'], f['name']] = {g['name']: H(g['address']) for k in ('global_symbols', 'external_functions')
+                                                    for g in f.get(k, [])}
+        data = rl.read_json(ROOT / 'config/overlay_data.json')['objects']
+        for o in data:
+            self.held.setdefault(o['bank'], []).append((H(o['address']), o['size'], o['name']))
+        us = rl.read_json(ROOT / 'config/ps1_matching.json')
+        for g in us.get('external_functions', []) + rl.read_json(ROOT / 'config/ps1_matching_globals.json')['global_symbols']:
+            self.names[g['name']] = H(g['address'])
+        for o in rl.read_json(ROOT / 'config/main_data.json')['objects'] + data:
+            self.names.update({n: H(a) for n, a in o.get('symbols', {}).items()})
+
+    def us_address(self, item, label):
+        found = self.rows.get((item.bank, item.name), {}).get(label, self.names.get(label))
+        if found is None and re.fullmatch(r'\w*_8[0-9A-F]{7}', label or '') and not label.startswith('SfPal'):
+            found = int(label[-8:], 16)
+        return found
+
+    def choose(self, item, label, value, maps, at, kind):
+        """(bank, how it is known); raises when nothing proves one owner."""
+        places = {b: maps[b].holding(value) for b in maps if b not in ('MAIN', item.bank) and maps[b].holding(value)}
+        if item.key == 'INIT.D_INIT_8014C128':  # one initializer for each of the 21 levels, named in the US link
+            exact = [b for b, p in places.items() if p.name == self.entries[at // 4] and p.address == value]
+            if len(exact) == 1:
+                return exact[0], 'level initializer'
+        exact = [b for b, p in places.items() if p.name == label]
+        if len(exact) == 1:
+            return exact[0], 'own name'
+        library = [b for b, p in places.items() if p.kind == 'sdk' and value - p.address in p.exports
+                   and (label or '').endswith(p.exports[value - p.address])]
+        if len(library) == 1:
+            return library[0], 'library name'
+        address, same = self.us_address(item, label), []
+        for b, p in places.items():
+            for start, size, name in self.held.get(b, []) if address is not None else []:
+                if start <= address < start + size and name == p.name and address - start == value - p.address:
+                    same.append(b)
+        owner = self.reviewed.get((item.name, label))
+        if owner in same or not same and owner in places and places[owner].kind == 'storage':
+            return owner, 'reviewed owner'
+        if len(same) == 1:
+            return same[0], 'US name'
+        starts = [b for b, p in places.items() if p.kind in ('code', 'assembly') and p.address == value
+                  or value - p.address in p.exports]
+        if kind == 4 and len(starts) == 1:  # a call goes to the start of a routine
+            return starts[0], 'only routine that starts there'
+        raise ValueError(f'{item.key}: no single owner for {label} at {value:#x} (US {address and hex(address)}): '
+                         f'{ {b: p.key for b, p in places.items()} }, same name {same}, reviewed {owner}')
 
 
 def resolve(version, items, views, raws, loads):
@@ -442,26 +510,41 @@ def resolve(version, items, views, raws, loads):
         if bank != 'MAIN':
             items[bank] += storage(bank, views[bank], loads[bank], 0x801C8000, maps[bank])
     maps = {bank: Map(group) for bank, group in items.items()}
-    from_name = {}
-    for bank, group in items.items():
-        for item in group:
-            from_name.setdefault(item.name, set()).add(bank)
-    targets, missing, shared, numbers = {}, {}, {}, {}
+    targets, missing, numbers = {}, {}, {}
+    init = [i for i in items['INIT'] if i.kind != 'storage']
+    extent = max(i.address + i.size for i in init) - min(i.address for i in init)
+    # A name for the start of overlay memory means the memory, whichever overlay is there.
+    low, level = min(loads[b] for b in loads if b != 'MAIN'), loads['TITLE']
+    slots, used, owners, proof, unproven = {low: 'slot_low', level: 'slot_level', loads['INIT']: 'slot_init'}, {}, Owners(), {}, []
+    sizes = {('_tcache_size', level - low): 'slot_low_size', ('SfAbs_00009038', extent): 'init_size'}
     for bank, group in items.items():
         for item in group:
             found = []
             for at, kind, value, label in item.refs:
+                if (label, value) in sizes:
+                    found.append(sizes[label, value])
+                    continue
                 place = maps[bank].holding(value)
                 if place is None and value < top:
                     place = maps['MAIN'].holding(value)
                 if place is None and value >= top and not number(label, value):  # another overlay
-                    banks = [b for b in maps if b not in ('MAIN', bank) and maps[b].holding(value)]
-                    named = [b for b in banks if label in (maps[b].holding(value).name,)]
-                    exact = [b for b in banks if maps[b].holding(value).address == value]
-                    choice = named or [b for b in exact if maps[b].holding(value).kind == 'code'] or exact or banks
-                    if len(choice) > 1:
-                        shared.setdefault(label or hex(value), sorted(choice))
-                    place = maps[sorted(choice)[0]].holding(value) if choice else None
+                    if value == low + (level - low) // 2 and label == 'SfSubdividePacketsB':
+                        found.append('slot_low_middle')  # packet workspace between the two slots, held by no overlay
+                        continue
+                    named = any(p and p.name == label for p in (maps[b].holding(value) for b in maps if b != 'MAIN'))
+                    if value in slots and not named and (label or item.name == '__SN_ENTRY_POINT'):  # which clears up to there
+                        used.setdefault(slots[value], (value, set()))[1].add(label or item.name)
+                        found.append(slots[value])
+                        continue
+                    if any(maps[b].holding(value) for b in maps if b != 'MAIN'):
+                        try:
+                            owner, how = owners.choose(item, label, value, maps, at, kind)
+                        except ValueError as error:
+                            unproven.append(str(error))
+                            found.append(None)
+                            continue
+                        place = maps[owner].holding(value)
+                        proof[how] = proof.get(how, 0) + 1
                 if place is None:  # the end of an overlay, where the heap starts
                     place = next((i for b in sorted(maps) for i in maps[b].items if b != 'MAIN'
                                   and i.kind == 'data' and i.address + i.size == value == max(
@@ -488,7 +571,9 @@ def resolve(version, items, views, raws, loads):
                     lost = next((t for t in targets[item.key] if t and t.split('+')[0] in out), None)
                     if lost:
                         out[item.key], changed = 'needs ' + lost.split('+')[0], True
-    return targets, missing, out, shared, numbers
+    if unproven:
+        raise ValueError('References without a proven overlay:\n' + '\n'.join(unproven))
+    return targets, missing, out, dict(slots=used, owners=proof), numbers
 
 
 def link(version, lib_dir, common=None):
@@ -497,6 +582,8 @@ def link(version, lib_dir, common=None):
     items, views, raws, loads = gather(version, lib_dir, common)
     targets, missing, out, shared, numbers = resolve(version, items, views, raws, loads)
     kept = {bank: [i for i in group if i.key not in out] for bank, group in items.items()}
+    at = {a: s for s, (a, _) in shared['slots'].items()}
+    slots = {b: at[loads[b]] for b in kept if b != 'MAIN' and loads[b] in at}
     script = [f'{name} = {value:#x};' for name, value in sorted((f'number_{v:08X}', v) for v in set(numbers.values()))]
     script += [f"_gp = {version['global_pointer']};", 'SECTIONS {']
     for bank, group in kept.items():
@@ -504,6 +591,13 @@ def link(version, lib_dir, common=None):
         for n, item in enumerate(group, 1):
             script.append(f' .{bank}.{n} {item.address:#x} : SUBALIGN(1) {{ {bank}.o(.in{n}) }}')
     script.append('}')
+    init = sorted((i.address, n, i.size) for n, i in enumerate(kept['INIT'], 1) if i.kind != 'storage')
+    script += ['slot_low_size = slot_level - slot_low;', 'slot_low_middle = slot_low + slot_low_size / 2;',
+               f'init_size = ADDR(.INIT.{init[-1][1]}) + SIZEOF(.INIT.{init[-1][1]}) - ADDR(.INIT.{init[0][1]});']
+    for slot in sorted(set(slots.values())):  # defined by the first overlay there; the others must start at the same place
+        first = [f'ADDR(.{b}.{1 + min(range(len(kept[b])), key=lambda n: kept[b][n].address)})' for b in slots if slots[b] == slot]
+        script.append(f'{slot} = {first[0]};')
+        script += [f'ASSERT({slot} == {other}, "overlays of {slot} start at different places")' for other in first[1:]]
     (folder / 'link.ld').write_text('\n'.join(script) + '\n')
     run = subprocess.run(['mipsel-linux-gnu-ld', '--no-check-sections', '-nostdlib', '-e', '0', '-G', '0', '-T', 'link.ld', '-Map', 'link.map',
                           '-o', 'full.elf', *[b + '.o' for b in kept]], cwd=folder, capture_output=True, text=True)
@@ -635,7 +729,9 @@ def evidence(version, lib_dir, common):
         raise ValueError('Bytes between the linked inputs of MAIN are not zero')
     return dict(executable_sha256=version['executable_sha256'], elf_sha256=sha((folder / 'full.elf').read_bytes()),
                 banks={b: {k: list(v) for k, v in sorted(kinds.items())} for b, kinds in summary.items()},
-                numbers={k: hex(v) for k, v in sorted(numbers.items())}, shared_addresses=dict(sorted(shared.items())),
+                numbers={k: hex(v) for k, v in sorted(numbers.items())}, overlay_references=dict(
+                    slots={k: dict(address=hex(a), names=sorted(n))
+                           for k, (a, n) in sorted(shared['slots'].items())}, owners=dict(sorted(shared['owners'].items()))),
                 whole_files=whole_files(folder, items, raws, loads),
                 whole_executable=rebuild(version, items, {s['name']: s for s in read_elf(folder / 'full.elf')['sections']},
                                          archives(common))[1],
