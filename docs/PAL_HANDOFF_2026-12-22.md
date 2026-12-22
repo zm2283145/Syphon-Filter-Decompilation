@@ -123,6 +123,11 @@ This is code only. Data is below; linking comes later.
 * In Japan the tool could not pair US `LevelShowBriefing` with the 320-byte
   INIT routine at 0x8014dcb8. That routine is probably the same one rewritten,
   so check it by hand.
+* **A name to settle:** in SUBWAY, `SubwayObjectiveInstructions` and
+  `iSubwayInit` call the routine at US 0x8001747C as
+  `LevelSetObjectiveInstructionsCallback`. MAIN gives that name to the routine 16
+  bytes earlier and has the called one as `sub_8001747C`. The US overlay files say the
+  same, so PAL has the conflict too. The bytes match; one of the names is wrong.
 
 ## Data
 

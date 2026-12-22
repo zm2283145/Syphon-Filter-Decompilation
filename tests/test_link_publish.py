@@ -59,17 +59,22 @@ def test_region_preserves_all_code_and_accounts_for_all_initialized_gaps(version
         assert m[field] == raw['measures'][field]
     assert int(m['complete_code']) == summary['linked_unit_bytes']
     assert summary['linked_unit_bytes'] < summary['code']
-    assert int(m['matched_data']) == int(m['complete_data']) == summary['data']
+    # Without a matched data list the link is the only proof of data; with one, matched and linked data stay apart.
+    listed = next((c['measures'] for c in raw['categories'] if c['id'] == 'main_data'), None)
+    assert int(m['complete_data']) == summary['data']
+    assert int(m['matched_data']) == (int(raw['measures']['matched_data']) if listed else summary['data'])
     assert int(m['total_data']) > summary['data']
     data = next(c['measures'] for c in result['categories'] if c['id'] == 'main_data')
-    assert data['total_data'] == m['total_data']
+    assert data['total_data'] == (listed['total_data'] if listed else m['total_data'])
+    assert int(data['matched_data']) == (int(listed['matched_data']) if listed else summary['data'])
     for name, (lo, hi) in publish.regional_evidence(version).initialized_ranges(version).items():
         group = [u for u in result['units'] if 'main_data' in u['metadata']['progress_categories']
                  and u['sections'][0]['name'] == name]
         assert sum(int(u['measures']['total_data']) for u in group) == hi-lo
         for unit in group:
             if not unit['metadata']['complete']:
-                assert int(unit['measures']['matched_data']) == 0
+                assert int(unit['measures']['complete_data']) == 0
+                assert listed or int(unit['measures']['matched_data']) == 0
     for unit in result['units']:
         if unit['metadata']['complete']:
             assert 'overlays' not in unit['metadata']['progress_categories']
