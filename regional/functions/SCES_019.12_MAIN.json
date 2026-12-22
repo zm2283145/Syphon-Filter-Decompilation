@@ -1,7 +1,7 @@
 {
  "version": "SCES_019.12_MAIN",
  "executable_sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
- "verified_us_commit": "ff726d99faae20005b65118a4ad90b258a9e29ab",
+ "verified_us_commit": "9b761ff7e40b0ad001c6de8cbdc50d3546bea330",
  "functions": [
   {"name":"ReverbOn","source_path":"src/main/snddrv.c","us_address":"0x800C2C38","address":"0x800C32DC","size":48,"target_sha256":"d885e5750f2a6a386c096aadec376956f7cd76506eb960876a061d8eb59c0da0","assembler_flags":["-G8","--dont-force-G0"]},
   {"name":"ReverbOff","source_path":"src/main/snddrv.c","us_address":"0x800C2C68","address":"0x800C330C","size":44,"target_sha256":"a832abc165d20ae63420cf2df73b19f0d5c0c2b2f2f4eaa09fbd3517413ae406","compiler":"gcc-2.7.2-psx","assembler_flags":["-G8","--dont-force-G0"]},
@@ -1711,11 +1711,11 @@
   {"name":"EGSDisplaySetAlternateViewpoint","source_path":"src/main/egsdisp.c","us_address":"0x800CD35C","compiler":"gcc-2.7.2-psx","assembler_flags":["-G8","--dont-force-G0"],"address":"0x800cd99c","size":576,"target_sha256":"f88c4112625d2ec94805eb24ac9778cc599db92bb0b35be0488d9c501759b698","counterpart_proof":{"manifest":"regional/proofs/SCES_019.12_MAIN/round75-000.json","sha256":"b1feadb350bfe0da764bf7c2b3a7371c13ed994bb4cae5134b39ccfaa6311265"}},
   {"name":"SfTextStringRectOf","source_path":"src/main/text.c","us_address":"0x8008634C","compiler":"gcc-2.7.2-psx","assembler_flags":["-G8","--dont-force-G0"],"address":"0x80086d08","size":408,"target_sha256":"806d7a0169ee69f829bd4209f9623f895ddcdc0edc4c41fda2569b07ce7291b5","counterpart_proof":{"manifest":"regional/proofs/SCES_019.12_MAIN/round75-000.json","sha256":"43b64c9dabcf4e7f461251246f61e286ea62f3983de7d0311741642b09059fcd"}},
   {"name":"TextGetGlyphIndex","source_path":"src/main/text.c","us_address":"0x800876F0","compiler":"gcc-2.7.2-psx","assembler_flags":["-G8","--dont-force-G0"],"address":"0x80087ffc","size":536,"target_sha256":"90676fdc890400750778c98b9cd1f451e792e507ef5ae9de96a7a655517c11d4","rodata":{"address":"0x800124f0","size":880,"target_sha256":"76a66ff83eab796abc9d76ee3ef70ce64871376183683b152f5b2a0fbd208ed6"},"counterpart_proof":{"manifest":"regional/proofs/SCES_019.12_MAIN/round76-000.json","sha256":"989e755f8b8a41277290f63f37c8d82c165df4077332c471670b90e4605abb26"}},
-  {"name":"TextAnimateWindowStrings","source_path":"src/main/text.c","us_address":"0x800869EC","compiler":"gcc-2.7.2-psx","assembler_flags":["-G8","--dont-force-G0","--expand-div","--absolute-la","--absolute-externs=gSystemTick,gCamera,sf_upstream_text_windows"],"address":"0x80087394","size":956,"target_sha256":"b9749b171b950d0d6c9733890193b9c801fb65ee44b29bed2638a24a50ebed71","counterpart_proof":{"manifest":"regional/proofs/SCES_019.12_MAIN/round76-000.json","sha256":"d408f3a00639c5045d51ad915ee2cdb07a516181fb332cdc9536f0e203bb1f52"}},
+  {"name":"TextAnimateWindowStrings","source_path":"src/main/text.c","us_address":"0x800869EC","compiler":"gcc-2.7.2-psx","assembler_flags":["-G8","--dont-force-G0","--expand-div","--absolute-la","--absolute-externs=gSystemTick,gCamera,sf_upstream_text_windows"],"address":"0x80087394","size":956,"target_sha256":"b9749b171b950d0d6c9733890193b9c801fb65ee44b29bed2638a24a50ebed71","forced_match":["register_hint"],"counterpart_proof":{"manifest":"regional/proofs/SCES_019.12_MAIN/round76-000.json","sha256":"d408f3a00639c5045d51ad915ee2cdb07a516181fb332cdc9536f0e203bb1f52"}},
   {"name":"SaveMemoryCardLoaded","source_path":"src/main/save.c","us_address":"0x800932DC","compiler":"gcc-2.7.2-psx","assembler_flags":["-G8","--dont-force-G0","--absolute-externs=SfByte_801168D0,SfScreenOffset,gAmbientLight,SfSaveGameState,mLevelData"],"address":"0x80093950","size":560,"target_sha256":"123ecb9ac01f5384186fb0f996ddc38e0aad6e4949485086973f48ade0a0ae96","counterpart_proof":{"manifest":"regional/proofs/SCES_019.12_MAIN/round76-000.json","sha256":"3ea317be953dccaa3f8064ef40af04c433dc9548bb1ce9f320dd895d5e219ad9"}},
   {"name":"EGSDisplayDraw","source_path":"src/main/egsdisp.c","us_address":"0x800CA7FC","compiler":"gcc-2.7.2-psx","assembler_flags":["-G8","--dont-force-G0","--absolute-externs=SfByte_801165BB,gInfraredColor,SfWord_80116540,sf_multi_origin"],"address":"0x800cae64","size":1188,"target_sha256":"319549321201a71f4a886e35a5c299dd0c1143111414c8ccc60d8832bc7ba98d","counterpart_proof":{"manifest":"regional/proofs/SCES_019.12_MAIN/round77-000.json","sha256":"c41d7fcea650d615c49005d04a5154cd77e3652a739607ef8af2ef957ecbc8f9"}},
   {"name":"JoystickUpdateMovement","source_path":"src/main/joystick.c","us_address":"0x800362C4","compiler":"gcc-2.7.2-psx","assembler_flags":["-G8","--dont-force-G0","--absolute-externs=gameObjectsInfo,gCASJoystickGobjID,SfJoyZeroVector"],"address":"0x80036b7c","size":1936,"target_sha256":"9722dd716556100ae711e07a33911571df134120b9e7c7dae8674c8007e5cca9","counterpart_proof":{"manifest":"regional/proofs/SCES_019.12_MAIN/round78-000.json","sha256":"19ea08a9fb75d8823bc670d8dc858080e0c2a58d0f38aaa9088eeffed0aa8fb7"}},
-  {"name":"JoystickUpdateFacing","source_path":"src/main/joystick.c","us_address":"0x800382B0","compiler":"gcc-2.7.2-psx","assembler_flags":["-G8","--dont-force-G0","--absolute-externs=gCamera,gameObjectsInfo,gCASJoystickGobjID"],"address":"0x80038c50","size":2100,"target_sha256":"0e6d0c6f677298f83aaeaa656967640e1ca697f864968a52307f03faa008fe38","counterpart_proof":{"manifest":"regional/proofs/SCES_019.12_MAIN/round78-000.json","sha256":"997c7710687e6a7dd2fb23a1deb669f9747c8aee8c434d84a8bc1e091e25d103"}},
+  {"name":"JoystickUpdateFacing","source_path":"src/main/joystick.c","us_address":"0x800382B0","compiler":"gcc-2.7.2-psx","assembler_flags":["-G8","--dont-force-G0","--absolute-externs=gCamera,gameObjectsInfo,gCASJoystickGobjID"],"address":"0x80038c50","size":2100,"target_sha256":"0e6d0c6f677298f83aaeaa656967640e1ca697f864968a52307f03faa008fe38","forced_match":["register_hint","shaping_local"],"counterpart_proof":{"manifest":"regional/proofs/SCES_019.12_MAIN/round78-000.json","sha256":"997c7710687e6a7dd2fb23a1deb669f9747c8aee8c434d84a8bc1e091e25d103"}},
   {"name":"InterfaceModeScopeAnimate","source_path":"src/main/intrface.c","us_address":"0x80041830","compiler":"gcc-2.7.2-psx","assembler_flags":["-G8","--dont-force-G0","--absolute-externs=gMultiTextures,sf_multi_origin,gSniperView,SfTargetCursorPolys,SfSniperArrowPolys,SfSniperBarPolys","--expand-div"],"address":"0x80042200","size":3600,"target_sha256":"de360213c001840cc4bdcf3cd15487ed28ccbf46b993563255d123a3f22bbb4a","rodata":{"address":"0x80011d20","size":48,"target_sha256":"1ea89901b7fe03f4126b1bf5b40e65dc52add56b7d8a3c2878af4a8594e0b7e1"},"counterpart_proof":{"manifest":"regional/proofs/SCES_019.12_MAIN/round78-000.json","sha256":"11dd3710b9447cc7b2846d0df79b91661722ad1169a517c1730f23bc63f8efba"}},
   {"name":"EGSRotMatYXZ","source_path":"src/asm/egs_rot_mat_yxz.s","asm_source":"src/asm/egs_rot_mat_yxz.s","us_address":"0x800D1608","address":"0x800d1c5c","size":656,"target_sha256":"9736ea108987f5366590ab300d44b331275c2c62c750e60029b87416f3b13892","counterpart_proof":{"manifest":"regional/proofs/SCES_019.12_MAIN/round80-000.json","sha256":"f8f81990996dd597223f918b0d006a374ee1a6918a9b01acc8f8aed4bf4157ba"}},
   {"name":"EGSDeviceProtectedCall","source_path":"src/asm/egs_device_protected_call.s","asm_source":"src/asm/egs_device_protected_call.s","us_address":"0x800C77F4","address":"0x800c7e98","size":212,"target_sha256":"bbc50941e44823db5ce0cd225bb12a88304d9b0f3ea85e4db6ce70209b0a7fae","counterpart_proof":{"manifest":"regional/proofs/SCES_019.12_MAIN/round80-000.json","sha256":"40832e1d503140826e4ce15b3838aaa56947c8d24d7aa2af2b608d32cb279076"}},
@@ -1735,7 +1735,12 @@
   {"name":"EGSDisplayEMDOnScreen","source_path":"src/asm/egs_display_emd_on_screen.s","asm_source":"src/asm/egs_display_emd_on_screen.s","us_address":"0x800D6960","address":"0x800d6fb4","size":120,"target_sha256":"12ba1bd3a06a37d0025dd7fe30e6df3c1ee39846903c5f0ee23699058482c5aa","counterpart_proof":{"manifest":"regional/proofs/SCES_019.12_MAIN/round80-000.json","sha256":"b414609c6be1c35209ec7cd21ada09cf817ed5e398d0c855cde094afa70a46f2"}},
   {"name":"EGSDisplayTMDOnScreen","source_path":"src/asm/egs_display_tmd_on_screen.s","asm_source":"src/asm/egs_display_tmd_on_screen.s","us_address":"0x800CF06C","address":"0x800cf6c0","size":120,"target_sha256":"12ba1bd3a06a37d0025dd7fe30e6df3c1ee39846903c5f0ee23699058482c5aa","counterpart_proof":{"manifest":"regional/proofs/SCES_019.12_MAIN/round80-000.json","sha256":"92638e6b82ca5dd158db17ff4862122287fe981889e56a9427cb927fb14fa1bc"}},
   {"name":"LOSSetupGTE","source_path":"src/asm/los_setup_gte.s","asm_source":"src/asm/los_setup_gte.s","us_address":"0x80077BFC","address":"0x80078574","size":436,"target_sha256":"ad47fe536d9d6fc297c94f4d2c6b0dd19ccc2b0453edd964341a0fab6ead463d","counterpart_proof":{"manifest":"regional/proofs/SCES_019.12_MAIN/round80-000.json","sha256":"14219e287205c5d28a343eef233719e56d430a3dd2ad7109d5357d2d772ad6d9"}},
-  {"name":"EGSDeviceProtectReturn","source_path":"src/asm/egs_device_protect_return.s","asm_source":"src/asm/egs_device_protect_return.s","us_address":"0x800C78C8","address":"0x800c7f6c","size":120,"target_sha256":"890a16d52854b2101dc3e611db5ac2cc96564f9bb6a60a3ddb9c9b7cee277d92","counterpart_proof":{"manifest":"regional/proofs/SCES_019.12_MAIN/round80-000.json","sha256":"90ce38e12eebdd488d8b4d9b94e2226b7258a4114f96a25ec4ccfed579de28a7"}}
+  {"name":"EGSDeviceProtectReturn","source_path":"src/asm/egs_device_protect_return.s","asm_source":"src/asm/egs_device_protect_return.s","us_address":"0x800C78C8","address":"0x800c7f6c","size":120,"target_sha256":"890a16d52854b2101dc3e611db5ac2cc96564f9bb6a60a3ddb9c9b7cee277d92","counterpart_proof":{"manifest":"regional/proofs/SCES_019.12_MAIN/round80-000.json","sha256":"90ce38e12eebdd488d8b4d9b94e2226b7258a4114f96a25ec4ccfed579de28a7"}},
+  {"name":"iTextGetWindowOffsets","source_path":"src/main/text.c","us_address":"0x80085794","compiler":"gcc-2.7.2-psx","assembler_flags":[],"address":"0x80086178","size":112,"target_sha256":"ee82c8df50bcd912eb82ccffa519878489def72b25fe8e0267cd5327b72ac4cf","counterpart_proof":{"manifest":"regional/proofs/SCES_019.12_MAIN/round82-000.json","sha256":"4e16700bdb001096ff96b0958c0fec9b35fe5c39d5a566e2e64c90948af517d6"}},
+  {"name":"PickupObjectTake","source_path":"src/main/pickup.c","us_address":"0x8008CF8C","compiler":"gcc-2.7.2-psx","assembler_flags":["-G8","--dont-force-G0","--absolute-externs=gObjPlayer"],"address":"0x8008d5cc","size":1504,"target_sha256":"8c01f86c5dcd3f54c35222d797cda493f6daab3dcff00b80d55752b2d4ea1916","counterpart_proof":{"manifest":"regional/proofs/SCES_019.12_MAIN/round82-000.json","sha256":"617160273bc641bf381baae86210aaa2de86acad5b5799eacbfd87f8840f19ed"}},
+  {"name":"iTextAddStringCommon","source_path":"src/main/text.c","us_address":"0x8008507C","compiler":"gcc-2.7.2-psx","assembler_flags":["-G8","--dont-force-G0","--absolute-externs=gSystemTick,sf_text_string_records,SfTextSprites"],"address":"0x800859e0","size":1944,"target_sha256":"2bc717d25b87c6004a7ac575193e9bf6b4b608377ee3e676f78af639368a7049","counterpart_proof":{"manifest":"regional/proofs/SCES_019.12_MAIN/round82-000.json","sha256":"58c3ebff6776225e14fcd71c0c11b212431b00b65030ad51858dca2080361b82"}},
+  {"name":"JoystickUpdateLook","source_path":"src/main/joystick.c","us_address":"0x80036A1C","compiler":"gcc-2.7.2-psx","assembler_flags":["-G8","--dont-force-G0","--absolute-externs=gCASJoystickGobjID,gameObjectsInfo,gCamera,gSniperMode"],"forced_match":["shaping_local","block_barrier","offset_arithmetic","spelled_arithmetic"],"address":"0x8003730c","size":5932,"target_sha256":"8bf44688f261aaf1d86cd08e2034c10bf2bed8246855ae6d04c9fd3c34c63708","counterpart_proof":{"manifest":"regional/proofs/SCES_019.12_MAIN/round82-000.json","sha256":"a6154d91896f6dd7b5b86fe6254b2f79a10e5058e69640e99047c7a6993ce05c"}},
+  {"name":"EGSDisplaySort","source_path":"src/main/egsdisp.c","us_address":"0x800C973C","compiler":"gcc-2.7.2-psx","assembler_flags":["-G8","--dont-force-G0","--absolute-la","--absolute-externs=gImagePtr,lastCounterTick,lastCounterTickSort,gOutPacket,GsOUT_PACKET_P,SfStreamFlags,sf_packet_area_end,SfByte_801165BB,D_801165BC"],"address":"0x800c9de0","size":3744,"target_sha256":"e9ad5d6d759fb89112b8e3c39e0b0ff868c397a611c99943078b5c9394e660a5","rodata":{"address":"0x80014140","size":16,"target_sha256":"babe6c808271fe64a7dfbbbace8ad2af8d06bc89875c721edee6af2831802c4a"},"forced_match":["duplicate_alias","shaping_local","block_barrier"],"original_inline_asm":"scratchpad_stack_switch","original_inline_asm_ranges":[["0x800CA8D0","0x800CA8E0"],["0x800CA8E8","0x800CA8F0"]],"counterpart_proof":{"manifest":"regional/proofs/SCES_019.12_MAIN/round82-000.json","sha256":"4587ebd0f235030a46875c0d8a3dd016236791fe92ea6b19796ee519ca4bfa6b"}}
  ],
  "external_functions": [
   {"name":"ApplyMatrixLV","address":"0x800EB6E4"},
@@ -2008,8 +2013,6 @@
   {"name":"ParticleExplosion","address":"0x8005004c"},
   {"name":"sub_800F7AFC","address":"0x800f827c"},
   {"name":"PauseMusicUnderscore","address":"0x800c111c"},
-  {"name":"iTextGetWindowOffsets","address":"0x80086178"},
-  {"name":"iTextAddStringCommon","address":"0x800859e0"},
   {"name":"sub_8008507C","address":"0x800859e0"},
   {"name":"OuterProduct0","address":"0x800ec3c0"},
   {"name":"FindFreeFile","address":"0x800df4ac"},
@@ -2039,7 +2042,6 @@
   {"name":"JoystickReloadDirDefaults","address":"0x800364bc"},
   {"name":"JoystickUpdateInputState","address":"0x80036610"},
   {"name":"JoystickUpdateAimState","address":"0x80038a38"},
-  {"name":"JoystickUpdateLook","address":"0x8003730c"},
   {"name":"sub_80076C58","address":"0x800775d0"},
   {"name":"GameCamCollide","address":"0x80096090"},
   {"name":"InitDamagePolys","address":"0x800cd3e8"},
@@ -2094,7 +2096,6 @@
   {"name":"SsUtAllKeyOff","address":"0x800f85d4"},
   {"name":"SsEnd","address":"0x800f32d4"},
   {"name":"sub_800F6324","address":"0x800f6c14"},
-  {"name":"PickupObjectTake","address":"0x8008d5cc"},
   {"name":"SsIsEos","address":"0x800f3514"},
   {"name":"SsSepPause","address":"0x800f61d8"},
   {"name":"EnterCriticalSection","address":"0x800e46b4"},
@@ -2142,7 +2143,6 @@
   {"name":"EGSGeometry_VectorToRotationMatrix","address":"0x800e19c4"},
   {"name":"iEGSFrameUpdateHierarchyAbove","address":"0x800dbb9c"},
   {"name":"BreakDraw","address":"0x800e8594"},
-  {"name":"EGSDisplaySort","address":"0x800c9de0"},
   {"name":"GsDefDispBuff","address":"0x800e9d84"},
   {"name":"GsInit3D","address":"0x800e9e24"},
   {"name":"GsInitGraph","address":"0x800e9224"},
@@ -2187,7 +2187,13 @@
   {"name":"SoundRegisterVABWhole","address":"0x800bf3a8"},
   {"name":"GetDispEnv","address":"0x800e6618"},
   {"name":"SetDrawArea","address":"0x800e66b4"},
-  {"name":"sub_800E9C14","address":"0x800ea504"}
+  {"name":"sub_800E9C14","address":"0x800ea504"},
+  {"name":"EGSDisplayFlashlightOffInterrupt","address":"0x800c9db8"},
+  {"name":"InterfaceSetSniperDoodads","address":"0x800452f4"},
+  {"name":"SfJpWaitFrame_800D7C48","address":"0x800d7cf0"},
+  {"name":"StringTakeAmmoMsg","address":"0x8008bf18"},
+  {"name":"StringTakeObjectMsg","address":"0x8008beb0"},
+  {"name":"sub_800E9F74","address":"0x800ea864"}
  ],
  "global_symbols": [
   {"name":"CD_status","address":"0x801155D4","size":1},
@@ -3368,10 +3374,27 @@
   {"name":"gCameraWSMatrix","address":"0x8013ce50","size":32},
   {"name":"gCollideY","address":"0x80116ca0","size":2,"access_width":2},
   {"name":"gEmergencyRA","address":"0x800c7e7c","size":4},
-  {"name":"rcossin_tbl","address":"0x80110d00","size":4}
+  {"name":"rcossin_tbl","address":"0x80110d00","size":4},
+  {"name":"D_80011440","address":"0x80011440","size":16,"access_width":4},
+  {"name":"D_80011460","address":"0x80011460","size":16,"access_width":4},
+  {"name":"D_80011470","address":"0x80011470","size":16,"access_width":4},
+  {"name":"D_80011480","address":"0x80011480","size":16,"access_width":4},
+  {"name":"SfByte_80116A90","address":"0x80117268","size":1,"access_width":1},
+  {"name":"SfHalf_80116484","address":"0x80116c64","size":2,"access_width":2},
+  {"name":"SfHalf_80116974","address":"0x8011714c","size":2,"access_width":2},
+  {"name":"SfInterruptFlashlight","address":"0x80136580","size":4,"access_width":4},
+  {"name":"SfIrImageTags","address":"0x8010ea80","size":12},
+  {"name":"SfPickupSourceFile","address":"0x800135e4","size":11,"access_width":1},
+  {"name":"SfTextHyphenGlyph","address":"0x80116994","size":4,"access_width":1},
+  {"name":"SfWord_801164F8","address":"0x80116ce0","size":4,"access_width":4},
+  {"name":"SfWord_801164FC","address":"0x80116c6c","size":4,"access_width":4},
+  {"name":"SfWord_80116A58","address":"0x80117230","size":4,"access_width":4},
+  {"name":"gFLArray","address":"0x801304f0","size":512,"access_width":4},
+  {"name":"gFoo","address":"0x8010e8f4","size":16},
+  {"name":"gGabeView","address":"0x801319b8","size":36}
  ],
- "verified_functions": 1733,
- "verified_bytes": 647984,
+ "verified_functions": 1738,
+ "verified_bytes": 661220,
  "catchup_rounds": [
   {"published_us_pin":"99cf65b4e8690fa2e7453b60b85af434b4b5d7fd","round":"round1","functions":118,"regional_verification_bytes":8404,"unique_C_bytes":0,"first_compiler_receipt_sha256":"577c1e8b1e2101a62f8f8016775e4ef1eb6988a970bfa905f607e9b6ee8acc99"},
   {"published_us_pin":"99cf65b4e8690fa2e7453b60b85af434b4b5d7fd","round":"round2","functions":436,"regional_verification_bytes":169420,"unique_C_bytes":0,"first_compiler_receipt_sha256":"c0cf91773331b8618d3f5833046f0581cf47e7e686bc9361f67cd1dc5ce78fc2","proof_manifests":[{"path":"regional/proofs/SCES_019.12_MAIN/round2-000.json","sha256":"8e0fd9ae3a61ea10642cd4898264693d9f267425b3552dc89e88d02950502745"},{"path":"regional/proofs/SCES_019.12_MAIN/round2-001.json","sha256":"3d46cddfacee0fe9b1f435adac8952d14d2c0e69941e764ca966f7adb85fbe19"},{"path":"regional/proofs/SCES_019.12_MAIN/round2-002.json","sha256":"075b508191ab5f4937c7f362bc2288d52e8bc3e17bdcbfc18e8c3e9d640ab43c"},{"path":"regional/proofs/SCES_019.12_MAIN/round2-003.json","sha256":"d42b199065812a0293b533b2fcb341b9ad8abda8c31e4e9d58b4316aa98bc793"},{"path":"regional/proofs/SCES_019.12_MAIN/round2-004.json","sha256":"565d511287e68972953e2f5b872c2449a16174627324428b4ff0283367f6790b"}],"proofs_requalified_in_later_rounds":[{"name":"GameCameraSnapToTargets","size":1372,"round":"round23","published_us_pin":"26554f80cb43ae738c0fe49dd898527504516953"}]},
@@ -3407,6 +3430,7 @@
   {"round":"round76","published_us_pin":"ff726d99faae20005b65118a4ad90b258a9e29ab","functions":3,"regional_verification_bytes":2052,"unique_C_bytes":2052,"proof_manifests":[{"path":"regional/proofs/SCES_019.12_MAIN/round76-000.json","sha256":"a0109c3ea89161af10409e5c92d94a4f82120cbb6a8be0073ccc651653035166"}]},
   {"round":"round77","published_us_pin":"ff726d99faae20005b65118a4ad90b258a9e29ab","functions":1,"regional_verification_bytes":1188,"unique_C_bytes":1188,"proof_manifests":[{"path":"regional/proofs/SCES_019.12_MAIN/round77-000.json","sha256":"486f72501a7b9dc3cf6a97db868819ddd1bcf64a4d2f683edc0817f785b655bd"}]},
   {"round":"round78","published_us_pin":"ff726d99faae20005b65118a4ad90b258a9e29ab","functions":3,"regional_verification_bytes":7636,"unique_C_bytes":7636,"proof_manifests":[{"path":"regional/proofs/SCES_019.12_MAIN/round78-000.json","sha256":"42e8d1e92013f33613fb54d033cf5311539c49fc7e9ba7d6d4c634cab990775f"}]},
-  {"round":"round80","published_us_pin":"ff726d99faae20005b65118a4ad90b258a9e29ab","functions":19,"regional_verification_bytes":18284,"unique_C_bytes":0,"proof_manifests":[{"path":"regional/proofs/SCES_019.12_MAIN/round80-000.json","sha256":"a1d299f4ad24a5b257028d78d0cc94a4d7bd15ea84e48f15ded1086e6c02d7af"}]}
+  {"round":"round80","published_us_pin":"ff726d99faae20005b65118a4ad90b258a9e29ab","functions":19,"regional_verification_bytes":18284,"unique_C_bytes":0,"proof_manifests":[{"path":"regional/proofs/SCES_019.12_MAIN/round80-000.json","sha256":"a1d299f4ad24a5b257028d78d0cc94a4d7bd15ea84e48f15ded1086e6c02d7af"}]},
+  {"round":"round82","published_us_pin":"9b761ff7e40b0ad001c6de8cbdc50d3546bea330","functions":5,"regional_verification_bytes":13236,"unique_C_bytes":13236,"proof_manifests":[{"path":"regional/proofs/SCES_019.12_MAIN/round82-000.json","sha256":"7eba119da3653b6e7612f5f2597ddc4d6afe2df746f2e52f20025964a4608133"}]}
  ]
 }

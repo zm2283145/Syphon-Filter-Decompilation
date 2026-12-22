@@ -1385,7 +1385,7 @@ int32_t JoystickUpdateLook(void *controller)
         extern int32_t gCASJoystickGobjID;
         extern const SfOffset4 D_80011440, SfJoyZeroVector, D_80011460, D_80011470, D_80011480;
         extern void InterfaceSetSniperDoodads(int32_t, int32_t, int32_t);
-#if defined(SF_VERSION_NTSC_J)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
 #define JOY_DEAD_ZONE 227
 #define JOY_DEAD_ZONE_RANGE 4096
 #else
@@ -1588,8 +1588,8 @@ int32_t JoystickUpdateLook(void *controller)
                 goto apply_length;
             }
             if (r_u32((uint32_t)controller + 356u)) {
-#if defined(SF_VERSION_NTSC_J)
-                /* Japan: a digital or centred stick axis gets the dead zone and a quarter-speed limit. */
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+                /* Japan and PAL: a digital or centred stick axis gets the dead zone and a quarter-speed limit. */
                 if (r_u32(look + 36u) == 1 || r_u32(look + 40u) == 1 || r_u32(look + 36u) == 0 ||
                     r_u32(look + 40u) == 0) {
                     int32_t angle = JOY_ABS(JOY_ANGLE(0));

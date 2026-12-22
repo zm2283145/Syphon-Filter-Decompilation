@@ -1106,7 +1106,7 @@ uint8_t PickupObjectTake(uint8_t manual)
 #define sfPtAddAmmo(weapon, ammo) (WeaponAddAmmo((weapon), (ammo)), (int16_t)0)
 #define sfPtRemove(index) PickupDeletePendingSlot((index), 0)
 #endif
-#if !defined(SF_VERSION_NTSC_J)
+#if !(defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S))
     char flak_msg[64];
     char taken_msg[64];
 #define SF_PT_MSG(m) (m)
@@ -1114,8 +1114,8 @@ uint8_t PickupObjectTake(uint8_t manual)
     uint8_t took;
     uint8_t any = 0;
     uint8_t notify = 0;
-#if defined(SF_VERSION_NTSC_J)
-    /* Japan's message routines hand back a pointer to a fixed string instead of
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+    /* Japan's and PAL's message routines hand back a pointer to a fixed string instead of
        filling a buffer; the shared prototypes still name a char buffer. The
        player's health is read before the two pointers are cleared. */
     int32_t health = (*(struct SfPtHealth **)(gObjPlayer + 24))->health;
@@ -1135,7 +1135,7 @@ uint8_t PickupObjectTake(uint8_t manual)
     int16_t key;
     int32_t wpn;
 
-#if defined(SF_VERSION_NTSC_J)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     if (health <= 0)
 #else
     if ((*(struct SfPtHealth **)(gObjPlayer + 24))->health <= 0)

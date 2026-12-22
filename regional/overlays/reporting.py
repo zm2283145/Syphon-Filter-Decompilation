@@ -10,7 +10,17 @@ import overlay_matching as compiler
 from track import EVIDENCE, MOVIE, SECTOR, OPEN, CLOSE, PAUSE, OUT, LOS, read_json, sha, tracking
 
 
-def scope(version):
+BANKS = 'regional/overlays/banks'
+
+
+def bank_files(version_id=None):
+    folder = ROOT / BANKS
+    if not folder.is_dir():
+        return []
+    return sorted((folder / version_id).glob('*.json')) if version_id else sorted(folder.glob('*/*.json'))
+
+
+def scope(version, banks=True):
     tracked = tracking()
     region = next((r for r in tracked['regions'] if r['version'] == version['version']), None)
     if region is None:
@@ -61,6 +71,33 @@ def scope(version):
     if version['build'] == 'pal-i':
         for entry in read_json(ROOT / LOS)['entries']:
             entries.append(dict(entry, bank=entry['row']['bank']))
+    if banks:
+        # US overlay C transferred bank by bank (regional/overlays/prove_banks.py): code only.
+        transferred = []
+        for path in bank_files(version['version']):
+            doc = read_json(path)
+            if doc['version'] != version['version'] or doc['bank'] != path.stem or any(e['bank'] != path.stem for e in doc['entries']):
+                raise ValueError('Transferred regional overlay file names another bank or release: ' + path.name)
+            transferred += doc['entries']
+        seen = {(e['bank'], e['row']['name']) for e in entries}
+        spans = {}
+        for entry in entries + transferred:
+            row = entry['row']
+            spans.setdefault(entry['bank'], []).append((int(row['address'], 16), int(row['address'], 16) + row['size']))
+        for entry in transferred:
+            row = entry['row']
+            if ((entry['bank'], row['name']) in seen or row['version'] != version['version']
+                    or row['build'] != version['build'] or row['bank'] != entry['bank']
+                    or entry['function']['address'] != row['address'] or entry['function']['size'] != row['size']
+                    or entry['function']['target_sha256'] != row['target_sha256']
+                    or int(row['address'], 16) != int(row['load_address'], 16) + row['file_offset']):
+                raise ValueError('Transferred regional overlay row is duplicated or inconsistent: ' + row['name'])
+            seen.add((entry['bank'], row['name']))
+        for bank, ranges in spans.items():
+            ranges.sort()
+            if any(a[1] > b[0] for a, b in zip(ranges, ranges[1:])):
+                raise ValueError('Regional overlay credit overlaps in ' + bank)
+        entries += transferred
     return dict(region=region, row=row, baseline=evidence['baseline'], entries=entries)
 
 
@@ -75,7 +112,8 @@ def categories(spec):
 
 
 def evidence_fingerprints():
-    return {path: sha((ROOT / path).read_bytes()) for path in (EVIDENCE, MOVIE, SECTOR, OPEN, CLOSE, PAUSE, OUT, LOS)}
+    paths = (EVIDENCE, MOVIE, SECTOR, OPEN, CLOSE, PAUSE, OUT, LOS) + tuple(p.relative_to(ROOT).as_posix() for p in bank_files())
+    return {path: sha((ROOT / path).read_bytes()) for path in paths}
 
 
 def rebuild(version, build):

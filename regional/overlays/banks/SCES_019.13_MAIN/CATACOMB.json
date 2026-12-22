@@ -1,0 +1,1509 @@
+{
+ "schema_version": 1,
+ "tool": "regional/overlays/prove_banks.py",
+ "version": "SCES_019.13_MAIN",
+ "bank": "CATACOMB",
+ "evidence": {
+  "bank": "CATACOMB",
+  "load_address": "0x801472d8",
+  "loader": {
+   "symbol": "SfStateOverlayBase_80146630",
+   "value": "0x801472d8",
+   "routine": "SfSysStateApply",
+   "address": "0x800166f8",
+   "size": 416,
+   "target_sha256": "fb47fe3d192522398891bebf61428555574f511f6d046795b7c49ead74fd83af"
+  },
+  "same_bank_calls_checked": 11,
+  "functions": 18,
+  "bytes": 4352,
+  "us_functions": 20,
+  "us_bytes": 4456
+ },
+ "skipped": [],
+ "entries": [
+  {
+   "row": {
+    "build": "pal-i",
+    "version": "SCES_019.13_MAIN",
+    "bank": "CATACOMB",
+    "name": "CatacombPostDoorMessages",
+    "address": "0x80147648",
+    "size": 340,
+    "file_offset": 880,
+    "file_sha256": "1b7e50bda6da6c56c706c55eaebbaef689215c377eb55b46f312a32b8d9d4e3f",
+    "target_sha256": "29476f55ac8819ef4bcf507f9b2551004912f8b8f38302ddf307a4d6b001b166",
+    "load_address": "0x801472d8",
+    "us_address": "0x80146978",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CATACOMB",
+   "header": "include/sf/overlay_catacomb.h",
+   "header_sha256": "b7755dc7de39e2888b7b9632447bb869d3ae9b10727fc7075d89961d15a9d522",
+   "function": {
+    "name": "CatacombPostDoorMessages",
+    "guest_name": "sf_CatacombPostDoorMessages",
+    "address": "0x80147648",
+    "size": 340,
+    "target_sha256": "29476f55ac8819ef4bcf507f9b2551004912f8b8f38302ddf307a4d6b001b166",
+    "native_source": "src/overlays/catacomb.c",
+    "native_body_sha256": "1bb0f327161d82a1b0fa897831f1c89d49fd3d2dbc433c80941dcdec6af200d9",
+    "guest_source": "src/xport/overlays/catacomb/counterparts.c",
+    "guest_body_sha256": "f8a3878215418f7c7bbc8c4c6a2e4aa7f10039192381994a8b30bc473e23cd45",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_catacomb_ids_80147CB8",
+      "address": "0x80148988",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_catacomb_ids_80147CBC",
+      "address": "0x8014898c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_catacomb_ids_80147CC0",
+      "address": "0x80148990",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_catacomb_word_80147CC4",
+      "address": "0x80148994",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_catacomb_word_80147CC8",
+      "address": "0x80148998",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_catacomb_half_80116AAE",
+      "address": "0x8011768a",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_catacomb_word_80116AB0",
+      "address": "0x8011768c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_catacomb_objectives_8011699C",
+      "address": "0x80117574",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_catacomb_SysPostMessage",
+      "address": "0x80015bdc"
+     },
+     {
+      "name": "LevelObjectiveAdd",
+      "address": "0x8001875c"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-i",
+    "version": "SCES_019.13_MAIN",
+    "bank": "CATACOMB",
+    "name": "CatacombShowStatus",
+    "address": "0x8014779c",
+    "size": 104,
+    "file_offset": 1220,
+    "file_sha256": "1b7e50bda6da6c56c706c55eaebbaef689215c377eb55b46f312a32b8d9d4e3f",
+    "target_sha256": "1d249aa1df44c805954049ede9a1e4651d0585561deb349dfcd5a1e07569defe",
+    "load_address": "0x801472d8",
+    "us_address": "0x80146acc",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CATACOMB",
+   "header": "include/sf/overlay_catacomb.h",
+   "header_sha256": "b7755dc7de39e2888b7b9632447bb869d3ae9b10727fc7075d89961d15a9d522",
+   "function": {
+    "name": "CatacombShowStatus",
+    "guest_name": "sf_CatacombShowStatus",
+    "address": "0x8014779c",
+    "size": 104,
+    "target_sha256": "1d249aa1df44c805954049ede9a1e4651d0585561deb349dfcd5a1e07569defe",
+    "native_source": "src/overlays/catacomb.c",
+    "native_body_sha256": "d3300a1edf3d2da532feb5fd3fe1dabb9bfce470233527daf3ced4439bf43e00",
+    "guest_source": "src/xport/overlays/catacomb/leaves.c",
+    "guest_body_sha256": "bf9efe65473cdf86ba29af47a2ac97167581312a3569613655f055c23739183f",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_catacomb_byte_80116A95",
+      "address": "0x80117671",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_catacomb_word_801162F0",
+      "address": "0x80116ed4",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "TextStatusMessage",
+      "address": "0x800866b4"
+     },
+     {
+      "name": "sub_800861AC",
+      "address": "0x80086b5c"
+     },
+     {
+      "name": "sub_8005A17C",
+      "address": "0x8005aad4"
+     },
+     {
+      "name": "sub_80046A54",
+      "address": "0x800473ac"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-i",
+    "version": "SCES_019.13_MAIN",
+    "bank": "CATACOMB",
+    "name": "CatacombGuardHit",
+    "address": "0x80147804",
+    "size": 252,
+    "file_offset": 1324,
+    "file_sha256": "1b7e50bda6da6c56c706c55eaebbaef689215c377eb55b46f312a32b8d9d4e3f",
+    "target_sha256": "e048739b32d63274c267f74e38b35609c4d949ef1eeeddb0b1afef7ab3e5b12d",
+    "load_address": "0x801472d8",
+    "us_address": "0x80146b34",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CATACOMB",
+   "header": "include/sf/overlay_catacomb.h",
+   "header_sha256": "b7755dc7de39e2888b7b9632447bb869d3ae9b10727fc7075d89961d15a9d522",
+   "function": {
+    "name": "CatacombGuardHit",
+    "guest_name": "sf_CatacombGuardHit",
+    "address": "0x80147804",
+    "size": 252,
+    "target_sha256": "e048739b32d63274c267f74e38b35609c4d949ef1eeeddb0b1afef7ab3e5b12d",
+    "native_source": "src/overlays/catacomb.c",
+    "native_body_sha256": "6ba8990e3f8685719f07d9b1ed73ab8eb11fcfd3346266a52a228041268c228b",
+    "guest_source": "src/xport/overlays/catacomb/leaves.c",
+    "guest_body_sha256": "f668472fe7c03b572ab2c6be37f98749949e849451c4403a1dc0ca4172246a7b",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_catacomb_half_80116AAE",
+      "address": "0x8011768a",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_catacomb_half_80116B00",
+      "address": "0x801176d8",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_catacomb_word_80116AB0",
+      "address": "0x8011768c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x801169a4",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_catacomb_msg_80147B88",
+      "address": "0x80148858",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_catacomb_msg_80147C20",
+      "address": "0x801488f0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_catacomb_msg_80147C6C",
+      "address": "0x8014893c",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "rand",
+      "address": "0x800ed5c4"
+     },
+     {
+      "name": "sub_8006CC94",
+      "address": "0x8006d5f4"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-i",
+    "version": "SCES_019.13_MAIN",
+    "bank": "CATACOMB",
+    "name": "CatacombMarkObjective",
+    "address": "0x80147900",
+    "size": 116,
+    "file_offset": 1576,
+    "file_sha256": "1b7e50bda6da6c56c706c55eaebbaef689215c377eb55b46f312a32b8d9d4e3f",
+    "target_sha256": "9e017cf2fad3013ce79a23630423d38df300c214edf264a81043aba1168402dd",
+    "load_address": "0x801472d8",
+    "us_address": "0x80146c30",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CATACOMB",
+   "header": "include/sf/overlay_catacomb.h",
+   "header_sha256": "b7755dc7de39e2888b7b9632447bb869d3ae9b10727fc7075d89961d15a9d522",
+   "function": {
+    "name": "CatacombMarkObjective",
+    "guest_name": "sf_CatacombMarkObjective",
+    "address": "0x80147900",
+    "size": 116,
+    "target_sha256": "9e017cf2fad3013ce79a23630423d38df300c214edf264a81043aba1168402dd",
+    "native_source": "src/overlays/catacomb.c",
+    "native_body_sha256": "11b5219ff6111adce85a551ee270d590b9cbae010cc20b4776ab3ba3afcdbae9",
+    "guest_source": "src/xport/overlays/catacomb/leaves.c",
+    "guest_body_sha256": "4d72ef26aef93030d86ffbc9eca916ffa72d6222ca0e8ba4cf2f83c766280ed8",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gObjectives",
+      "address": "0x80117574",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sub_80017970",
+      "address": "0x800181e8"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-i",
+    "version": "SCES_019.13_MAIN",
+    "bank": "CATACOMB",
+    "name": "CatacombObjectEvent",
+    "address": "0x80147974",
+    "size": 216,
+    "file_offset": 1692,
+    "file_sha256": "1b7e50bda6da6c56c706c55eaebbaef689215c377eb55b46f312a32b8d9d4e3f",
+    "target_sha256": "7bedea0e9c983a637ae25faa441a425a52877e159143476fbfb3621d6ee04f7f",
+    "load_address": "0x801472d8",
+    "us_address": "0x80146ca4",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CATACOMB",
+   "header": "include/sf/overlay_catacomb.h",
+   "header_sha256": "b7755dc7de39e2888b7b9632447bb869d3ae9b10727fc7075d89961d15a9d522",
+   "function": {
+    "name": "CatacombObjectEvent",
+    "guest_name": "sf_CatacombObjectEvent",
+    "address": "0x80147974",
+    "size": 216,
+    "target_sha256": "7bedea0e9c983a637ae25faa441a425a52877e159143476fbfb3621d6ee04f7f",
+    "native_source": "src/overlays/catacomb.c",
+    "native_body_sha256": "448aa615ef8601164f9f61edf32378fe1ecd58d489a3aa711f14d948b0a96672",
+    "guest_source": "src/xport/overlays/catacomb/leaves.c",
+    "guest_body_sha256": "aa8e58cede3c8c2f830acdfb11fab720eece5760f27d8014a400cc0b4ac9b383",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_catacomb_byte_80116B24",
+      "address": "0x801176fc",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_catacomb_half_80116AAE",
+      "address": "0x8011768a",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_catacomb_half_80116B00",
+      "address": "0x801176d8",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x801169a4",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsModelInfo",
+      "address": "0x80117770",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "CatacombMarkObjective",
+      "address": "0x80147900"
+     },
+     {
+      "name": "sub_80017970",
+      "address": "0x800181e8"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-i",
+    "version": "SCES_019.13_MAIN",
+    "bank": "CATACOMB",
+    "name": "CatacombDistanceCheck",
+    "address": "0x80147a4c",
+    "size": 244,
+    "file_offset": 1908,
+    "file_sha256": "1b7e50bda6da6c56c706c55eaebbaef689215c377eb55b46f312a32b8d9d4e3f",
+    "target_sha256": "dd278752cf07c2fed2fa4330b31ca7f1e79b8d83f5ff16011a618fb37075b0f2",
+    "load_address": "0x801472d8",
+    "us_address": "0x80146d7c",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CATACOMB",
+   "header": "include/sf/overlay_catacomb.h",
+   "header_sha256": "b7755dc7de39e2888b7b9632447bb869d3ae9b10727fc7075d89961d15a9d522",
+   "function": {
+    "name": "CatacombDistanceCheck",
+    "guest_name": "sf_CatacombDistanceCheck",
+    "address": "0x80147a4c",
+    "size": 244,
+    "target_sha256": "dd278752cf07c2fed2fa4330b31ca7f1e79b8d83f5ff16011a618fb37075b0f2",
+    "native_source": "src/overlays/catacomb.c",
+    "native_body_sha256": "2265e6a754e009ca1d221e0105cef58c9d0397e54fb58d0710345f6e1b4ab341",
+    "guest_source": "src/xport/overlays/catacomb/leaves.c",
+    "guest_body_sha256": "1f41dbba169e54ad4fc8ea229bdb29149f9f32667b07c7357c85952342c49fbe",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gObjPlayer",
+      "address": "0x80117774",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_catacomb_half_80116AAE",
+      "address": "0x8011768a",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_catacomb_msg_80147B3C",
+      "address": "0x8014880c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_catacomb_msg_80147BD4",
+      "address": "0x801488a4",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "CatacombDistanceCheck",
+      "address": "0x80147a4c"
+     },
+     {
+      "name": "EGSGeometry_GetFuzzyXZDistancePoint2Point",
+      "address": "0x800e0dfc"
+     },
+     {
+      "name": "sub_8006CC94",
+      "address": "0x8006d5f4"
+     },
+     {
+      "name": "SysExeTickQueueTimer",
+      "address": "0x800170ac"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-i",
+    "version": "SCES_019.13_MAIN",
+    "bank": "CATACOMB",
+    "name": "CatacombGuardActivate",
+    "address": "0x80147ba8",
+    "size": 244,
+    "file_offset": 2256,
+    "file_sha256": "1b7e50bda6da6c56c706c55eaebbaef689215c377eb55b46f312a32b8d9d4e3f",
+    "target_sha256": "ed1c8bacd7fc30471d59108fe8cf1b84c7b5f6ac48586c3913c3bad2e76b817b",
+    "load_address": "0x801472d8",
+    "us_address": "0x80146ed8",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CATACOMB",
+   "header": "include/sf/overlay_catacomb.h",
+   "header_sha256": "b7755dc7de39e2888b7b9632447bb869d3ae9b10727fc7075d89961d15a9d522",
+   "function": {
+    "name": "CatacombGuardActivate",
+    "guest_name": "sf_CatacombGuardActivate",
+    "address": "0x80147ba8",
+    "size": 244,
+    "target_sha256": "ed1c8bacd7fc30471d59108fe8cf1b84c7b5f6ac48586c3913c3bad2e76b817b",
+    "native_source": "src/overlays/catacomb.c",
+    "native_body_sha256": "7c1d65f9563850645f18df2a5eaee4c21ad1ef39fdf7d9e63a7244cf7c147ef0",
+    "guest_source": "src/xport/overlays/catacomb/leaves.c",
+    "guest_body_sha256": "846f5fb7502685adb5af0cf2f90124034cf02bebdeda49b891f9fd893ae11621",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_catacomb_half_80116AAE",
+      "address": "0x8011768a",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_catacomb_half_80116B00",
+      "address": "0x801176d8",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x801169a4",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "NPCSetCopDeactivateCallback",
+      "address": "0x800678a8"
+     },
+     {
+      "name": "CatacombDestroyOnId",
+      "address": "0x80147b40"
+     },
+     {
+      "name": "CatacombDestroyOnId2",
+      "address": "0x80147b74"
+     },
+     {
+      "name": "SysExeTickQueueTimer",
+      "address": "0x800170ac"
+     },
+     {
+      "name": "CatacombDistanceCheck",
+      "address": "0x80147a4c"
+     },
+     {
+      "name": "sub_8006C620",
+      "address": "0x8006cf80"
+     },
+     {
+      "name": "sub_8003B020",
+      "address": "0x8003b9bc"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-i",
+    "version": "SCES_019.13_MAIN",
+    "bank": "CATACOMB",
+    "name": "CatacombStartGenerator",
+    "address": "0x80147c9c",
+    "size": 44,
+    "file_offset": 2500,
+    "file_sha256": "1b7e50bda6da6c56c706c55eaebbaef689215c377eb55b46f312a32b8d9d4e3f",
+    "target_sha256": "f63bc0e98297333b3adb3399436066f73efdd4f5e227bc2e90fea882ce72e723",
+    "load_address": "0x801472d8",
+    "us_address": "0x80146fcc",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CATACOMB",
+   "header": "include/sf/overlay_catacomb.h",
+   "header_sha256": "b7755dc7de39e2888b7b9632447bb869d3ae9b10727fc7075d89961d15a9d522",
+   "function": {
+    "name": "CatacombStartGenerator",
+    "guest_name": "sf_CatacombStartGenerator",
+    "address": "0x80147c9c",
+    "size": 44,
+    "target_sha256": "f63bc0e98297333b3adb3399436066f73efdd4f5e227bc2e90fea882ce72e723",
+    "native_source": "src/overlays/catacomb.c",
+    "native_body_sha256": "23f273d9aadea0304059292cf5fdeebd308051b4209635bc22670144386341d6",
+    "guest_source": "src/xport/overlays/catacomb/leaves.c",
+    "guest_body_sha256": "0d48d94c2fa469de823689778c86f4ee6be7c22e3ee6c491b16856c6e6fe07cf",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [],
+    "external_functions": [
+     {
+      "name": "sub_8006BC98",
+      "address": "0x8006c5f8"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-i",
+    "version": "SCES_019.13_MAIN",
+    "bank": "CATACOMB",
+    "name": "CatacombStopChannel",
+    "address": "0x80147cc8",
+    "size": 36,
+    "file_offset": 2544,
+    "file_sha256": "1b7e50bda6da6c56c706c55eaebbaef689215c377eb55b46f312a32b8d9d4e3f",
+    "target_sha256": "7639f2b12feba26396a70297b8cf123afe525467ca1fe35328759079f6bfc38f",
+    "load_address": "0x801472d8",
+    "us_address": "0x80146ff8",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CATACOMB",
+   "header": "include/sf/overlay_catacomb.h",
+   "header_sha256": "b7755dc7de39e2888b7b9632447bb869d3ae9b10727fc7075d89961d15a9d522",
+   "function": {
+    "name": "CatacombStopChannel",
+    "guest_name": "sf_CatacombStopChannel",
+    "address": "0x80147cc8",
+    "size": 36,
+    "target_sha256": "7639f2b12feba26396a70297b8cf123afe525467ca1fe35328759079f6bfc38f",
+    "native_source": "src/overlays/catacomb.c",
+    "native_body_sha256": "e77dd9195bf923b6e6f12d5162d3e8fd0895e741cd1f406161eaff7e638420e4",
+    "guest_source": "src/xport/overlays/catacomb/leaves.c",
+    "guest_body_sha256": "f3089989795f1bf335a4b916c32c1efad82272f97f773c7315908ea041509cfa",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [],
+    "external_functions": [
+     {
+      "name": "sub_8006BE10",
+      "address": "0x8006c770"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-i",
+    "version": "SCES_019.13_MAIN",
+    "bank": "CATACOMB",
+    "name": "CatacombObjectivesDone",
+    "address": "0x80147cec",
+    "size": 160,
+    "file_offset": 2580,
+    "file_sha256": "1b7e50bda6da6c56c706c55eaebbaef689215c377eb55b46f312a32b8d9d4e3f",
+    "target_sha256": "cf11df10deb7dda581c56b3b7837a5e1eeec2bac7a9d2510bae1166055d06977",
+    "load_address": "0x801472d8",
+    "us_address": "0x8014701c",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CATACOMB",
+   "header": "include/sf/overlay_catacomb.h",
+   "header_sha256": "b7755dc7de39e2888b7b9632447bb869d3ae9b10727fc7075d89961d15a9d522",
+   "function": {
+    "name": "CatacombObjectivesDone",
+    "guest_name": "sf_CatacombObjectivesDone",
+    "address": "0x80147cec",
+    "size": 160,
+    "target_sha256": "cf11df10deb7dda581c56b3b7837a5e1eeec2bac7a9d2510bae1166055d06977",
+    "native_source": "src/overlays/catacomb.c",
+    "native_body_sha256": "292b2469a41a50f126eb29696fab6526c561a6274cde41601395d6d56911419e",
+    "guest_source": "src/xport/overlays/catacomb/leaves.c",
+    "guest_body_sha256": "1a6ad2cb6311eae05328fea5e043897f6dae683ca0200bb29d15dc2aa6952418",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_catacomb_byte_80116B24",
+      "address": "0x801176fc",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "gObjectives",
+      "address": "0x80117574",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x801169a4",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_catacomb_half_80116B00",
+      "address": "0x801176d8",
+      "size": 2,
+      "access_width": 2
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sub_8006C620",
+      "address": "0x8006cf80"
+     },
+     {
+      "name": "LevelReportMissionFailed",
+      "address": "0x80018430"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-i",
+    "version": "SCES_019.13_MAIN",
+    "bank": "CATACOMB",
+    "name": "CatacombTriggerOnId",
+    "address": "0x80147d8c",
+    "size": 68,
+    "file_offset": 2740,
+    "file_sha256": "1b7e50bda6da6c56c706c55eaebbaef689215c377eb55b46f312a32b8d9d4e3f",
+    "target_sha256": "409973eccf60be4cf8442e9adffa01bf6be3acaf8f38926d32e29ca83eadccde",
+    "load_address": "0x801472d8",
+    "us_address": "0x801470bc",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CATACOMB",
+   "header": "include/sf/overlay_catacomb.h",
+   "header_sha256": "b7755dc7de39e2888b7b9632447bb869d3ae9b10727fc7075d89961d15a9d522",
+   "function": {
+    "name": "CatacombTriggerOnId",
+    "guest_name": "sf_CatacombTriggerOnId",
+    "address": "0x80147d8c",
+    "size": 68,
+    "target_sha256": "409973eccf60be4cf8442e9adffa01bf6be3acaf8f38926d32e29ca83eadccde",
+    "native_source": "src/overlays/catacomb.c",
+    "native_body_sha256": "8a16634ceeee22b653bc8075718d1b1061c274823e303cd02a789c7a3d226d1c",
+    "guest_source": "src/xport/overlays/catacomb/leaves.c",
+    "guest_body_sha256": "b8a15af493795bcba6ff61e730a08fdaf948487a44735d62cc410b215189906a",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_catacomb_ids_80147CB8",
+      "address": "0x80148988",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "CatacombShowStatus",
+      "address": "0x8014779c"
+     },
+     {
+      "name": "CatacombMarkObjective",
+      "address": "0x80147900"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-i",
+    "version": "SCES_019.13_MAIN",
+    "bank": "CATACOMB",
+    "name": "CatacombPlayMovie",
+    "address": "0x80147dd0",
+    "size": 48,
+    "file_offset": 2808,
+    "file_sha256": "1b7e50bda6da6c56c706c55eaebbaef689215c377eb55b46f312a32b8d9d4e3f",
+    "target_sha256": "917229b01f72c40adb23b6441fba561a80d58fd62c05e1f551f4c3f6bd7f88d8",
+    "load_address": "0x801472d8",
+    "us_address": "0x80147100",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CATACOMB",
+   "header": "include/sf/overlay_catacomb.h",
+   "header_sha256": "b7755dc7de39e2888b7b9632447bb869d3ae9b10727fc7075d89961d15a9d522",
+   "function": {
+    "name": "CatacombPlayMovie",
+    "guest_name": "sf_CatacombPlayMovie",
+    "address": "0x80147dd0",
+    "size": 48,
+    "target_sha256": "917229b01f72c40adb23b6441fba561a80d58fd62c05e1f551f4c3f6bd7f88d8",
+    "native_source": "src/overlays/catacomb.c",
+    "native_body_sha256": "1105db291747e08452c761a81b3ec326c76886bfe6555200082d93b7ba8f378d",
+    "guest_source": "src/xport/overlays/catacomb/leaves.c",
+    "guest_body_sha256": "3f42e97ac8841a732865fe277003c1fac1550a3c931f84ceac0666fcdc5da0fa",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_catacomb_movie_80146958",
+      "address": "0x80147628",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "ObjectDoMovieEx",
+      "address": "0x8002ab24"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-i",
+    "version": "SCES_019.13_MAIN",
+    "bank": "CATACOMB",
+    "name": "CatacombPlayMovieAndFlag",
+    "address": "0x80147e00",
+    "size": 124,
+    "file_offset": 2856,
+    "file_sha256": "1b7e50bda6da6c56c706c55eaebbaef689215c377eb55b46f312a32b8d9d4e3f",
+    "target_sha256": "20a89affbb0df7d60cc40ef8a6bd5b0e2aa08949a9f734d321de37f0046e319b",
+    "load_address": "0x801472d8",
+    "us_address": "0x80147130",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CATACOMB",
+   "header": "include/sf/overlay_catacomb.h",
+   "header_sha256": "b7755dc7de39e2888b7b9632447bb869d3ae9b10727fc7075d89961d15a9d522",
+   "function": {
+    "name": "CatacombPlayMovieAndFlag",
+    "guest_name": "sf_CatacombPlayMovieAndFlag",
+    "address": "0x80147e00",
+    "size": 124,
+    "target_sha256": "20a89affbb0df7d60cc40ef8a6bd5b0e2aa08949a9f734d321de37f0046e319b",
+    "native_source": "src/overlays/catacomb.c",
+    "native_body_sha256": "6c55a8914c9e415dd976e2c985a572c8a91c23add9482152dfe0c35ad365a786",
+    "guest_source": "src/xport/overlays/catacomb/leaves.c",
+    "guest_body_sha256": "4d734bd1f105afd4708cd9a72b323b57bc95a78a0b0ebec99d2105d8eec7b05e",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x801169a4",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_catacomb_half_80116AAE",
+      "address": "0x8011768a",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_catacomb_movie_80146964",
+      "address": "0x80147634",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "NPCSetCopDeactivateCallback",
+      "address": "0x800678a8"
+     },
+     {
+      "name": "ObjectDoMovieEx",
+      "address": "0x8002ab24"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-i",
+    "version": "SCES_019.13_MAIN",
+    "bank": "CATACOMB",
+    "name": "CatacombTriggerMovies",
+    "address": "0x80147e7c",
+    "size": 220,
+    "file_offset": 2980,
+    "file_sha256": "1b7e50bda6da6c56c706c55eaebbaef689215c377eb55b46f312a32b8d9d4e3f",
+    "target_sha256": "d9421e627aac176eb10ec6b89fe49827eb488ef56efffe20795a978835f662b9",
+    "load_address": "0x801472d8",
+    "us_address": "0x801471ac",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CATACOMB",
+   "header": "include/sf/overlay_catacomb.h",
+   "header_sha256": "b7755dc7de39e2888b7b9632447bb869d3ae9b10727fc7075d89961d15a9d522",
+   "function": {
+    "name": "CatacombTriggerMovies",
+    "guest_name": "sf_CatacombTriggerMovies",
+    "address": "0x80147e7c",
+    "size": 220,
+    "target_sha256": "d9421e627aac176eb10ec6b89fe49827eb488ef56efffe20795a978835f662b9",
+    "native_source": "src/overlays/catacomb.c",
+    "native_body_sha256": "4739b374742d1a8d9cb56605f754c32c58261f5f87ec057f06662bc453c213e4",
+    "guest_source": "src/xport/overlays/catacomb/leaves.c",
+    "guest_body_sha256": "63ccf269043b28ef1c2f3b107047f0714dc60f208131cc2e76870644cd64e996",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_catacomb_ids_80147CBC",
+      "address": "0x8014898c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_catacomb_ids_80147CC0",
+      "address": "0x80148990",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_catacomb_byte_80147CCC",
+      "address": "0x8014899c",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_catacomb_byte_80147CD0",
+      "address": "0x801489a0",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_catacomb_word_80147CC4",
+      "address": "0x80148994",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_catacomb_word_80147CC8",
+      "address": "0x80148998",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_catacomb_half_80116AAE",
+      "address": "0x8011768a",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x801169a4",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "CatacombPlayMovie",
+      "address": "0x80147dd0"
+     },
+     {
+      "name": "CatacombDistanceCheck",
+      "address": "0x80147a4c"
+     },
+     {
+      "name": "SysExeTickQueueTimer",
+      "address": "0x800170ac"
+     },
+     {
+      "name": "CatacombPlayMovieAndFlag",
+      "address": "0x80147e00"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-i",
+    "version": "SCES_019.13_MAIN",
+    "bank": "CATACOMB",
+    "name": "CatacombDoorEvent",
+    "address": "0x80147f58",
+    "size": 272,
+    "file_offset": 3200,
+    "file_sha256": "1b7e50bda6da6c56c706c55eaebbaef689215c377eb55b46f312a32b8d9d4e3f",
+    "target_sha256": "12515b31370bffc5d872f45d425b6ad054fdf117e881de37eb8790b56550e382",
+    "load_address": "0x801472d8",
+    "us_address": "0x80147288",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CATACOMB",
+   "header": "include/sf/overlay_catacomb.h",
+   "header_sha256": "b7755dc7de39e2888b7b9632447bb869d3ae9b10727fc7075d89961d15a9d522",
+   "function": {
+    "name": "CatacombDoorEvent",
+    "guest_name": "sf_CatacombDoorEvent",
+    "address": "0x80147f58",
+    "size": 272,
+    "target_sha256": "12515b31370bffc5d872f45d425b6ad054fdf117e881de37eb8790b56550e382",
+    "native_source": "src/overlays/catacomb.c",
+    "native_body_sha256": "dd6554a180c20ceb823c447618dc1c08e840a230f8aeac85144c975bf33fc8b2",
+    "guest_source": "src/xport/overlays/catacomb/leaves.c",
+    "guest_body_sha256": "271d3b922aed937841f7daa00a8f38a07215660bc613e3769aedd73079f9baf2",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_catacomb_byte_80116B24",
+      "address": "0x801176fc",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x801169a4",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_catacomb_half_80116AAE",
+      "address": "0x8011768a",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_catacomb_ids_80147CBC",
+      "address": "0x8014898c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_catacomb_ids_80147CC0",
+      "address": "0x80148990",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_catacomb_byte_80147CCC",
+      "address": "0x8014899c",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_catacomb_byte_80147CD0",
+      "address": "0x801489a0",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_catacomb_word_80147CC4",
+      "address": "0x80148994",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_catacomb_word_80147CC8",
+      "address": "0x80148998",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "SysExeTickQueueTimer",
+      "address": "0x800170ac"
+     },
+     {
+      "name": "CatacombDistanceCheck",
+      "address": "0x80147a4c"
+     },
+     {
+      "name": "CatacombPlayMovie",
+      "address": "0x80147dd0"
+     },
+     {
+      "name": "CatacombPlayMovieAndFlag",
+      "address": "0x80147e00"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-i",
+    "version": "SCES_019.13_MAIN",
+    "bank": "CATACOMB",
+    "name": "CatacombGuardReleased",
+    "address": "0x80148068",
+    "size": 476,
+    "file_offset": 3472,
+    "file_sha256": "1b7e50bda6da6c56c706c55eaebbaef689215c377eb55b46f312a32b8d9d4e3f",
+    "target_sha256": "fb696d3db80d21619216141f65bc40d3968ee47bc8a122447667b40caf489c19",
+    "load_address": "0x801472d8",
+    "us_address": "0x80147398",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CATACOMB",
+   "header": "include/sf/overlay_catacomb.h",
+   "header_sha256": "b7755dc7de39e2888b7b9632447bb869d3ae9b10727fc7075d89961d15a9d522",
+   "function": {
+    "name": "CatacombGuardReleased",
+    "guest_name": "sf_CatacombGuardReleased",
+    "address": "0x80148068",
+    "size": 476,
+    "target_sha256": "fb696d3db80d21619216141f65bc40d3968ee47bc8a122447667b40caf489c19",
+    "native_source": "src/overlays/catacomb.c",
+    "native_body_sha256": "e93b5d550acc68c026e666c6c09195e4cbdb2f95a1ecd62b84e9b2027d1ad1d4",
+    "guest_source": "src/xport/overlays/catacomb/leaves.c",
+    "guest_body_sha256": "c5c73837da47ff0a3a2e899ef311fb3b313e18f5b7ac6d6dcd896af4ecd4edca",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x801169a4",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_catacomb_byte_80116A95",
+      "address": "0x80117671",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_catacomb_half_80116AAE",
+      "address": "0x8011768a",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_catacomb_half_80116B00",
+      "address": "0x801176d8",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "gObjectives",
+      "address": "0x80117574",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_catacomb_name_8014696C",
+      "address": "0x8014763c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_catacomb_name_80146970",
+      "address": "0x80147640",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "CatacombShowStatus",
+      "address": "0x8014779c"
+     },
+     {
+      "name": "sub_80082044",
+      "address": "0x800829a4"
+     },
+     {
+      "name": "sub_8002CFAC",
+      "address": "0x8002d830"
+     },
+     {
+      "name": "GameCameraRequestCutToBehind",
+      "address": "0x80020a74"
+     },
+     {
+      "name": "sub_8003B020",
+      "address": "0x8003b9bc"
+     },
+     {
+      "name": "CatacombGuardActivate",
+      "address": "0x80147ba8"
+     },
+     {
+      "name": "LevelObjectiveAdd",
+      "address": "0x8001875c"
+     },
+     {
+      "name": "LevelObjectiveComplete",
+      "address": "0x800184a4"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-i",
+    "version": "SCES_019.13_MAIN",
+    "bank": "CATACOMB",
+    "name": "CatacombCheckFlag",
+    "address": "0x80148244",
+    "size": 80,
+    "file_offset": 3948,
+    "file_sha256": "1b7e50bda6da6c56c706c55eaebbaef689215c377eb55b46f312a32b8d9d4e3f",
+    "target_sha256": "17d64ce3359c54161ca4ca59f1ef21805cd5f1ae322985b742eee0b5a0c06917",
+    "load_address": "0x801472d8",
+    "us_address": "0x80147574",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CATACOMB",
+   "header": "include/sf/overlay_catacomb.h",
+   "header_sha256": "b7755dc7de39e2888b7b9632447bb869d3ae9b10727fc7075d89961d15a9d522",
+   "function": {
+    "name": "CatacombCheckFlag",
+    "guest_name": "sf_CatacombCheckFlag",
+    "address": "0x80148244",
+    "size": 80,
+    "target_sha256": "17d64ce3359c54161ca4ca59f1ef21805cd5f1ae322985b742eee0b5a0c06917",
+    "native_source": "src/overlays/catacomb.c",
+    "native_body_sha256": "266377176ebe261738255c33bf74007fbbe402c897dd5a86a5755182c666c816",
+    "guest_source": "src/xport/overlays/catacomb/leaves.c",
+    "guest_body_sha256": "ef42a0516e1c2cbe456d1474f8008d373f88fa4ff8da94a24ff2eef02bfdee6a",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_catacomb_table_8010C390",
+      "address": "0x8010cef0",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "CatacombShowStatus",
+      "address": "0x8014779c"
+     },
+     {
+      "name": "CatacombMarkObjective",
+      "address": "0x80147900"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-i",
+    "version": "SCES_019.13_MAIN",
+    "bank": "CATACOMB",
+    "name": "iCatacombInit",
+    "address": "0x80148294",
+    "size": 1308,
+    "file_offset": 4028,
+    "file_sha256": "1b7e50bda6da6c56c706c55eaebbaef689215c377eb55b46f312a32b8d9d4e3f",
+    "target_sha256": "6478f042cee16ffb8cf01229d96f2d8b02fb93128a4fc90174258e2fcc73594a",
+    "load_address": "0x801472d8",
+    "us_address": "0x801475c4",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CATACOMB",
+   "header": "include/sf/overlay_catacomb.h",
+   "header_sha256": "b7755dc7de39e2888b7b9632447bb869d3ae9b10727fc7075d89961d15a9d522",
+   "function": {
+    "name": "iCatacombInit",
+    "guest_name": "sf_iCatacombInit",
+    "address": "0x80148294",
+    "size": 1308,
+    "target_sha256": "6478f042cee16ffb8cf01229d96f2d8b02fb93128a4fc90174258e2fcc73594a",
+    "native_source": "src/overlays/catacomb.c",
+    "native_body_sha256": "742df733b8dfb81aaee75d1f293c1d4ed57d2f3b2048e78f919a91007f6ce5bb",
+    "guest_source": "src/xport/overlays/catacomb/counterparts.c",
+    "guest_body_sha256": "740f1f6b5ee229d78222173f2e44ebe2089f31803fd4877e5feb8c32c7a04b32",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_ccinit_obj_80147CB8",
+      "address": "0x80148988",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_ccinit_obj_80147CBC",
+      "address": "0x8014898c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_ccinit_obj_80147CC0",
+      "address": "0x80148990",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_ccinit_id_80147CC4",
+      "address": "0x80148994",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_ccinit_id_80147CC8",
+      "address": "0x80148998",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_ccinit_seen_80147CCC",
+      "address": "0x8014899c",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_ccinit_seen_80147CD0",
+      "address": "0x801489a0",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_ccinit_data_80147B14",
+      "address": "0x801487e4",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_ccinit_objective_8011699C",
+      "address": "0x80117574",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_ccinit_cb_80115C80",
+      "address": "0x8011695c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_ccinit_alerted_80116A95",
+      "address": "0x80117671",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_ccinit_count_80116A5C",
+      "address": "0x80117634",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x801169a4",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsModelInfo",
+      "address": "0x80117770",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_ccinit_npc_id_80116AAE",
+      "address": "0x8011768a",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_ccinit_npc_text_80116330",
+      "address": "0x80116f08",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_ccinit_npc_name_80116934",
+      "address": "0x8011750c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_ccinit_npc2_id_80116B00",
+      "address": "0x801176d8",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_ccinit_npc2_text_80116324",
+      "address": "0x80116efc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_ccinit_npc2_name_80116970",
+      "address": "0x80117548",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_ccinit_dmgfx_80116A20",
+      "address": "0x801175f8",
+      "size": 2,
+      "access_width": 2
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_ccinit_SaveObjectivesNTimersReinit",
+      "address": "0x8009293c"
+     },
+     {
+      "name": "sf_ccinit_LevelObjectiveAdd",
+      "address": "0x8001875c"
+     },
+     {
+      "name": "CatacombStartGenerator",
+      "address": "0x80147c9c"
+     },
+     {
+      "name": "sf_ccinit_DamageSetDamagedCallback",
+      "address": "0x8006903c"
+     },
+     {
+      "name": "sf_ccinit_DamageSetDestroyedCallback",
+      "address": "0x8006904c"
+     },
+     {
+      "name": "sf_ccinit_LevelSetEOLCallback",
+      "address": "0x80017cd4"
+     },
+     {
+      "name": "sf_ccinit_SetCallback8001746C",
+      "address": "0x80017ce4"
+     },
+     {
+      "name": "sf_ccinit_UseSetComputerCallback",
+      "address": "0x80091854"
+     },
+     {
+      "name": "sf_ccinit_ObjectSetSpecialObjectCallback",
+      "address": "0x8002db5c"
+     },
+     {
+      "name": "sf_ccinit_ObjectSetMovieDoneCallback",
+      "address": "0x8002ac78"
+     },
+     {
+      "name": "sf_ccinit_NPCCombatModeCallback",
+      "address": "0x80067898"
+     },
+     {
+      "name": "sf_ccinit_WeaponSetWeaponFiredCallback",
+      "address": "0x800473ac"
+     },
+     {
+      "name": "sf_ccinit_npcSetLevelAlert",
+      "address": "0x8005aad4"
+     },
+     {
+      "name": "sub_8003B020",
+      "address": "0x8003b9bc"
+     },
+     {
+      "name": "sf_ccinit_NPCSetCopDeactivateCallback",
+      "address": "0x800678a8"
+     },
+     {
+      "name": "CatacombGuardHit",
+      "address": "0x80147804"
+     },
+     {
+      "name": "CatacombObjectEvent",
+      "address": "0x80147974"
+     },
+     {
+      "name": "CatacombObjectivesDone",
+      "address": "0x80147cec"
+     },
+     {
+      "name": "CatacombStopChannel",
+      "address": "0x80147cc8"
+     },
+     {
+      "name": "CatacombTriggerMovies",
+      "address": "0x80147e7c"
+     },
+     {
+      "name": "CatacombDoorEvent",
+      "address": "0x80147f58"
+     },
+     {
+      "name": "CatacombGuardReleased",
+      "address": "0x80148068"
+     },
+     {
+      "name": "CatacombTriggerOnId",
+      "address": "0x80147d8c"
+     },
+     {
+      "name": "CatacombCheckFlag",
+      "address": "0x80148244"
+     },
+     {
+      "name": "CatacombGuardActivate",
+      "address": "0x80147ba8"
+     },
+     {
+      "name": "CatacombDestroyOnId",
+      "address": "0x80147b40"
+     },
+     {
+      "name": "CatacombDestroyOnId2",
+      "address": "0x80147b74"
+     }
+    ],
+    "forced_match": [
+     "offset_arithmetic",
+     "block_barrier",
+     "shaping_local"
+    ]
+   }
+  }
+ ]
+}

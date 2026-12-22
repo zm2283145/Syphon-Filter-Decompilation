@@ -1,0 +1,3188 @@
+{
+ "schema_version": 1,
+ "tool": "regional/overlays/prove_banks.py",
+ "version": "SCES_019.10_MAIN",
+ "bank": "CHOPPER",
+ "evidence": {
+  "bank": "CHOPPER",
+  "load_address": "0x801471b8",
+  "loader": {
+   "symbol": "SfStateOverlayBase_80146630",
+   "value": "0x801471b8",
+   "routine": "SfSysStateApply",
+   "address": "0x800163fc",
+   "size": 416,
+   "target_sha256": "f4265796e9fe35fd7e9678d7b1c8f0ab2eb0ceccaedbdeeeae66637f265b2570"
+  },
+  "same_bank_calls_checked": 23,
+  "functions": 26,
+  "bytes": 17600,
+  "us_functions": 26,
+  "us_bytes": 17600
+ },
+ "skipped": [],
+ "entries": [
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "CHOPPER",
+    "name": "ChopperAimAtPoint",
+    "address": "0x801475f8",
+    "size": 148,
+    "file_offset": 1088,
+    "file_sha256": "128cb90b69a93bf9b77af9a56776e535043ed1ac4b9e8b693c5927b7fc0767cc",
+    "target_sha256": "345a8cd9f4b9027cec3400af583587c21a1b9cc73dd5c280a0c38dc02f8d6fee",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146a78",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CHOPPER",
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+   "function": {
+    "name": "ChopperAimAtPoint",
+    "guest_name": "sf_ChopperAimAtPoint",
+    "address": "0x801475f8",
+    "size": 148,
+    "target_sha256": "345a8cd9f4b9027cec3400af583587c21a1b9cc73dd5c280a0c38dc02f8d6fee",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "2e8b5bac79a2bedda3eb9330c43cbdf9017a9d6afd6d6c0867883f9f0eaf1463",
+    "guest_source": "src/xport/overlays/chopper/leaves.c",
+    "guest_body_sha256": "be2360058115115a54cdebc769bfed037353e1bec8a84b2522079e27987eda4f",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_chopper_object",
+      "address": "0x8014c600",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_origin",
+      "address": "0x8014c780",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_aim",
+      "address": "0x8014c664",
+      "size": 16,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sub_80048108",
+      "address": "0x80048764"
+     },
+     {
+      "name": "sub_800C720C",
+      "address": "0x800c77bc"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "CHOPPER",
+    "name": "ChopperStartGenerator13",
+    "address": "0x8014768c",
+    "size": 68,
+    "file_offset": 1236,
+    "file_sha256": "128cb90b69a93bf9b77af9a56776e535043ed1ac4b9e8b693c5927b7fc0767cc",
+    "target_sha256": "e4589b4e31d5fbe1eb75ce9996fc2d0b658fb9e31079372b04eaf9b511a54136",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146b0c",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CHOPPER",
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+   "function": {
+    "name": "ChopperStartGenerator13",
+    "guest_name": "sf_ChopperStartGenerator13",
+    "address": "0x8014768c",
+    "size": 68,
+    "target_sha256": "e4589b4e31d5fbe1eb75ce9996fc2d0b658fb9e31079372b04eaf9b511a54136",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "cd1fd69b2d806b2f1b1f94a799c7cab94e589d5b50d7f0d8a9dd25a4cd9ff16f",
+    "guest_source": "src/xport/overlays/chopper/leaves.c",
+    "guest_body_sha256": "58eb156a83c202264883f9f8db7eae039e503be9efd64583b94246b7c0ea8d1e",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_chopper_channel_state",
+      "address": "0x8014c770",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sub_8006BC98",
+      "address": "0x8006c2f4"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "CHOPPER",
+    "name": "ChopperStopChannel13",
+    "address": "0x801476d0",
+    "size": 64,
+    "file_offset": 1304,
+    "file_sha256": "128cb90b69a93bf9b77af9a56776e535043ed1ac4b9e8b693c5927b7fc0767cc",
+    "target_sha256": "a5a655218fe12726b1c0cda39a2981f01548a80492cb79971bb95c7369ada6d6",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146b50",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CHOPPER",
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+   "function": {
+    "name": "ChopperStopChannel13",
+    "guest_name": "sf_ChopperStopChannel13",
+    "address": "0x801476d0",
+    "size": 64,
+    "target_sha256": "a5a655218fe12726b1c0cda39a2981f01548a80492cb79971bb95c7369ada6d6",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "4a9108f940ed1551af7ce829d65e685ecb6d185a0dd81300d0f9b5cd6de6b3d2",
+    "guest_source": "src/xport/overlays/chopper/leaves.c",
+    "guest_body_sha256": "657fac55be2e12cef1f36e10ade77c83be996df630a558ea248e10d6d5d4efb1",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_chopper_channel_state",
+      "address": "0x8014c770",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sub_8006BE10",
+      "address": "0x8006c46c"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "CHOPPER",
+    "name": "ChopperStopChannels",
+    "address": "0x80147710",
+    "size": 44,
+    "file_offset": 1368,
+    "file_sha256": "128cb90b69a93bf9b77af9a56776e535043ed1ac4b9e8b693c5927b7fc0767cc",
+    "target_sha256": "c6aeb6727fe4c3f866c375fc2308b0df40241f479eee56fa08007d3d277e2691",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146b90",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CHOPPER",
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+   "function": {
+    "name": "ChopperStopChannels",
+    "guest_name": "sf_ChopperStopChannels",
+    "address": "0x80147710",
+    "size": 44,
+    "target_sha256": "c6aeb6727fe4c3f866c375fc2308b0df40241f479eee56fa08007d3d277e2691",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "034de29164a5fb0d79afe52819f83451e42c94a63823b042f217eb915bf8ce4f",
+    "guest_source": "src/xport/overlays/chopper/leaves.c",
+    "guest_body_sha256": "e42af4527c40dff683bc8b2eefc3d595c8a7ff4e0983b2fd14b14dea3b297111",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [],
+    "external_functions": [
+     {
+      "name": "sub_8006BE10",
+      "address": "0x8006c46c"
+     },
+     {
+      "name": "ChopperStopChannel13",
+      "address": "0x801476d0"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "CHOPPER",
+    "name": "ChopperStartApproach",
+    "address": "0x8014773c",
+    "size": 304,
+    "file_offset": 1412,
+    "file_sha256": "128cb90b69a93bf9b77af9a56776e535043ed1ac4b9e8b693c5927b7fc0767cc",
+    "target_sha256": "8da84a7131ebb5223864ac03f1faffcacce28bafb1116e2ee8a589529780fdca",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146bbc",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CHOPPER",
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+   "function": {
+    "name": "ChopperStartApproach",
+    "guest_name": "sf_ChopperStartApproach",
+    "address": "0x8014773c",
+    "size": 304,
+    "target_sha256": "8da84a7131ebb5223864ac03f1faffcacce28bafb1116e2ee8a589529780fdca",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "0d6d0f0755c87399ad256acbcf91f4f082c84196067d96166a8790007d1a0c9f",
+    "guest_source": "src/xport/overlays/chopper/counterparts.c",
+    "guest_body_sha256": "aa45669ceef8696fe4a203013f0c283ea7e463c8dcd2f18e93ec087d9b8e70ee",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_chopper_object",
+      "address": "0x8014c600",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_light_8014BA84",
+      "address": "0x8014c604",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_start_8014BAC4",
+      "address": "0x8014c644",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_target_8014BAD4",
+      "address": "0x8014c654",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_origin",
+      "address": "0x8014c780",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_byte_8014AFCD",
+      "address": "0x8014bb4d",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_byte_8014AFD3",
+      "address": "0x8014bb53",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_mode_8014BBF4",
+      "address": "0x8014c774",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_gObjPlayer_80116B9C",
+      "address": "0x80117784",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_chopper_EGSDisplayFlashlightOn",
+      "address": "0x800cdd70"
+     },
+     {
+      "name": "ChopperAimAtPoint",
+      "address": "0x801475f8"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "CHOPPER",
+    "name": "ChopperPostMessage",
+    "address": "0x8014786c",
+    "size": 68,
+    "file_offset": 1716,
+    "file_sha256": "128cb90b69a93bf9b77af9a56776e535043ed1ac4b9e8b693c5927b7fc0767cc",
+    "target_sha256": "c63c5f818ac7c9e2ee0be57ba8c55172a0c643d14160fd4b87bc1056d46d1d82",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146cec",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CHOPPER",
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+   "function": {
+    "name": "ChopperPostMessage",
+    "guest_name": "sf_ChopperPostMessage",
+    "address": "0x8014786c",
+    "size": 68,
+    "target_sha256": "c63c5f818ac7c9e2ee0be57ba8c55172a0c643d14160fd4b87bc1056d46d1d82",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "b029703b85ea08c9a865f909e7bec26e26c54dd6128fb3cb9738905f955ca4f8",
+    "guest_source": "src/xport/overlays/chopper/leaves.c",
+    "guest_body_sha256": "536355ac67206b18feb86a3226cbd802a8fd72131f9af0cd0dbd3a8b7e1628fe",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_chopper_object",
+      "address": "0x8014c600",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "SysPostMessage",
+      "address": "0x800158e0"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "CHOPPER",
+    "name": "ChopperResumeState",
+    "address": "0x801478b0",
+    "size": 200,
+    "file_offset": 1784,
+    "file_sha256": "128cb90b69a93bf9b77af9a56776e535043ed1ac4b9e8b693c5927b7fc0767cc",
+    "target_sha256": "89ebdc7b087921e579a6fb347238608d45cb1eb720731c625396eb0d24e040cb",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146d30",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CHOPPER",
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+   "function": {
+    "name": "ChopperResumeState",
+    "guest_name": "sf_ChopperResumeState",
+    "address": "0x801478b0",
+    "size": 200,
+    "target_sha256": "89ebdc7b087921e579a6fb347238608d45cb1eb720731c625396eb0d24e040cb",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "60e6360195ab6dba5a20da437e36eb3fc2876be164fdc4b94890d3f2ee4ffe2b",
+    "guest_source": "src/xport/overlays/chopper/leaves.c",
+    "guest_body_sha256": "671fff866c800ecc26fb9699315df832de142222cb702c22a6f383544b177733",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gObjectives",
+      "address": "0x80117584",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_object",
+      "address": "0x8014c600",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_light_8014BA84",
+      "address": "0x8014c604",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "ChopperRoutine_80146BBC",
+      "address": "0x8014773c"
+     },
+     {
+      "name": "sub_8006BC98",
+      "address": "0x8006c2f4"
+     },
+     {
+      "name": "EGSDisplayFlashlightOff",
+      "address": "0x800cddcc"
+     },
+     {
+      "name": "sub_80073CD8",
+      "address": "0x80074334"
+     },
+     {
+      "name": "SysExeTickQueueTimer",
+      "address": "0x80016db0"
+     },
+     {
+      "name": "ChopperPostMessage",
+      "address": "0x8014786c"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "CHOPPER",
+    "name": "ChopperStartTimer",
+    "address": "0x80147978",
+    "size": 132,
+    "file_offset": 1984,
+    "file_sha256": "128cb90b69a93bf9b77af9a56776e535043ed1ac4b9e8b693c5927b7fc0767cc",
+    "target_sha256": "ee8a8b4abdb3e51cb22ff0b90d2f4ee525fad773b2a4d831c2b8ec877877a2c9",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146df8",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CHOPPER",
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+   "function": {
+    "name": "ChopperStartTimer",
+    "guest_name": "sf_ChopperStartTimer",
+    "address": "0x80147978",
+    "size": 132,
+    "target_sha256": "ee8a8b4abdb3e51cb22ff0b90d2f4ee525fad773b2a4d831c2b8ec877877a2c9",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "492038b5bb4fdcb93cf719fa4780b6f68ec194c6d5715315416c021f24c73368",
+    "guest_source": "src/xport/overlays/chopper/leaves.c",
+    "guest_body_sha256": "51865ced9ca744f09ba4dc6db2567c303b16a91012e27c4b6c8ecc48fa589642",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_chopper_byte_8014AFDA",
+      "address": "0x8014bb5a",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_text_8014AF5C",
+      "address": "0x8014badc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_status_text",
+      "address": "0x801174bc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_word_801162E4",
+      "address": "0x80116ec4",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "SysExeTickQueueTimer",
+      "address": "0x80016db0"
+     },
+     {
+      "name": "ChopperTimerTick",
+      "address": "0x801479fc"
+     },
+     {
+      "name": "TextStatusMessage",
+      "address": "0x80086470"
+     },
+     {
+      "name": "sub_800861AC",
+      "address": "0x80086918"
+     },
+     {
+      "name": "ChopperResumeState",
+      "address": "0x801478b0"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "CHOPPER",
+    "name": "ChopperTimerTick",
+    "address": "0x801479fc",
+    "size": 176,
+    "file_offset": 2116,
+    "file_sha256": "128cb90b69a93bf9b77af9a56776e535043ed1ac4b9e8b693c5927b7fc0767cc",
+    "target_sha256": "cee48bf6f2165759d4e7a3fd519f7a0bc451e69eca98a489cd56036bd57a962b",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146e7c",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CHOPPER",
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+   "function": {
+    "name": "ChopperTimerTick",
+    "guest_name": "sf_ChopperTimerTick",
+    "address": "0x801479fc",
+    "size": 176,
+    "target_sha256": "cee48bf6f2165759d4e7a3fd519f7a0bc451e69eca98a489cd56036bd57a962b",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "53122041638e47cee47d3549e654b2486e59ed060daecf6de54e9483067ec30f",
+    "guest_source": "src/xport/overlays/chopper/leaves.c",
+    "guest_body_sha256": "923c9e69f57cda694018ca518b6ba956de3abfaa71308fca2836da5d8ffb4850",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_chopper_byte_8014AFDA",
+      "address": "0x8014bb5a",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_text_8014AF5C",
+      "address": "0x8014badc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_status_text",
+      "address": "0x801174bc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_word_801162E4",
+      "address": "0x80116ec4",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "SysSoundIsXAPlaying",
+      "address": "0x8006c7dc"
+     },
+     {
+      "name": "SysExeTickQueueTimer",
+      "address": "0x80016db0"
+     },
+     {
+      "name": "ChopperStartTimer",
+      "address": "0x80147978"
+     },
+     {
+      "name": "TextStatusMessage",
+      "address": "0x80086470"
+     },
+     {
+      "name": "sub_800861AC",
+      "address": "0x80086918"
+     },
+     {
+      "name": "ChopperResumeState",
+      "address": "0x801478b0"
+     },
+     {
+      "name": "ChopperTimerTick",
+      "address": "0x801479fc"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "CHOPPER",
+    "name": "ChopperSetObjectFlags",
+    "address": "0x80147aac",
+    "size": 92,
+    "file_offset": 2292,
+    "file_sha256": "128cb90b69a93bf9b77af9a56776e535043ed1ac4b9e8b693c5927b7fc0767cc",
+    "target_sha256": "79b9bae51d9a287cba0b116245cb44d6957d1a0dcdde8bf264749162a2186b74",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146f2c",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CHOPPER",
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+   "function": {
+    "name": "ChopperSetObjectFlags",
+    "guest_name": "sf_ChopperSetObjectFlags",
+    "address": "0x80147aac",
+    "size": 92,
+    "target_sha256": "79b9bae51d9a287cba0b116245cb44d6957d1a0dcdde8bf264749162a2186b74",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "cfecb6a4e19363fff0f192d2c8bed2a81326e1c0722c5df732e6f7e461711fb5",
+    "guest_source": "src/xport/overlays/chopper/leaves.c",
+    "guest_body_sha256": "74da7f1db5c950939abce0cec93cd0b386cadf11e314b90a753736eb3b5fc76a",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_chopper_object",
+      "address": "0x8014c600",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sub_80073DF8",
+      "address": "0x80074454"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "CHOPPER",
+    "name": "ChopperCheckGenerator",
+    "address": "0x80147b08",
+    "size": 100,
+    "file_offset": 2384,
+    "file_sha256": "128cb90b69a93bf9b77af9a56776e535043ed1ac4b9e8b693c5927b7fc0767cc",
+    "target_sha256": "662b9778c77135cc47fc5bb43a424ca2e7e2a7fe3106f95728264d014b0d30b3",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146f88",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CHOPPER",
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+   "function": {
+    "name": "ChopperCheckGenerator",
+    "guest_name": "sf_ChopperCheckGenerator",
+    "address": "0x80147b08",
+    "size": 100,
+    "target_sha256": "662b9778c77135cc47fc5bb43a424ca2e7e2a7fe3106f95728264d014b0d30b3",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "5abd083d259854d22bab500b26560a7afbde0ec86a8c47fd8fd21724f8f1b652",
+    "guest_source": "src/xport/overlays/chopper/leaves.c",
+    "guest_body_sha256": "521ff9b93535ac2a19d44a849557887857648dce0232e55301bf95eda40a7021",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x8011695c",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "NPCEnableGenerator",
+      "address": "0x80060360"
+     },
+     {
+      "name": "NPCCheckGenerators",
+      "address": "0x8005fe90"
+     },
+     {
+      "name": "NPCDisableGenerator",
+      "address": "0x8006032c"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "CHOPPER",
+    "name": "ChopperObjectInit",
+    "address": "0x80147b6c",
+    "size": 760,
+    "file_offset": 2484,
+    "file_sha256": "128cb90b69a93bf9b77af9a56776e535043ed1ac4b9e8b693c5927b7fc0767cc",
+    "target_sha256": "913fba98a2ee79c01ddfc5814932cdd4822c62ca7a14aa921afc73630167e46d",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146fec",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CHOPPER",
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+   "function": {
+    "name": "ChopperObjectInit",
+    "guest_name": "sf_ChopperObjectInit",
+    "address": "0x80147b6c",
+    "size": 760,
+    "target_sha256": "913fba98a2ee79c01ddfc5814932cdd4822c62ca7a14aa921afc73630167e46d",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "fdc109f57a01986691c42e22e3d6179f2e68f6ebe54bf6378a62660fd8fe7b03",
+    "guest_source": "src/xport/overlays/chopper/counterparts.c",
+    "guest_body_sha256": "95dffc1f0fe2280a327f04cf36c3a0e535234676f8b4ad7670182e9da5ddcfb3",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x8011695c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_object",
+      "address": "0x8014c600",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_path_start_8014BBB0",
+      "address": "0x8014c730",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_radar_8014BBE0",
+      "address": "0x8014c760",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_origin",
+      "address": "0x8014c780",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_dir_8014BAE4",
+      "address": "0x8014c664",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_param_8014AFB8",
+      "address": "0x8014bb38",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_param_8014AFBC",
+      "address": "0x8014bb3c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_param_8014AFC0",
+      "address": "0x8014bb40",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_param_8014AFC4",
+      "address": "0x8014bb44",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_param_8014AFC8",
+      "address": "0x8014bb48",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_vel_8014BB44",
+      "address": "0x8014c6c4",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_acc_8014BB74",
+      "address": "0x8014c6f4",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_npc_8014B9D8",
+      "address": "0x8014c558",
+      "size": 64,
+      "access_width": 4
+     },
+     {
+      "name": "gWeaponInfo",
+      "address": "0x8010ce9c",
+      "size": 736,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_gSystemTick_801169A4",
+      "address": "0x8011758c",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_chopper_LevelCreateGOBJ",
+      "address": "0x8014d4d4",
+      "bank": "INIT",
+      "identity_evidence": "INIT.OVL stays resident below the level bank while a level runs (level banks are loaded at 0x80146630 and call INIT entries); 0x8014C94C is the INIT entry LevelCreateGOBJ (prototype SIPHON.MAP LevelCreateGOBJ, INIT 0x801463A4), preceded by jr ra."
+     },
+     {
+      "name": "sf_chopper_LevelGetPathInfo",
+      "address": "0x800176bc"
+     },
+     {
+      "name": "sf_chopper_NPCAddGobjToRadar",
+      "address": "0x80066dc4"
+     },
+     {
+      "name": "sf_chopper_TargetInitGobj",
+      "address": "0x80032d0c"
+     },
+     {
+      "name": "sf_chopper_MovementGobjInit",
+      "address": "0x80048ee0"
+     },
+     {
+      "name": "sf_chopper_MovementAddGobj",
+      "address": "0x80049054"
+     },
+     {
+      "name": "sf_chopper_EGSAnimSetBox",
+      "address": "0x800d9ae0"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "CHOPPER",
+    "name": "ChopperBeginAttackRun",
+    "address": "0x80147e64",
+    "size": 1396,
+    "file_offset": 3244,
+    "file_sha256": "128cb90b69a93bf9b77af9a56776e535043ed1ac4b9e8b693c5927b7fc0767cc",
+    "target_sha256": "e77162c15da602ea50728299ed1a7f5daf497fc14e45513d9677d0af27480dfb",
+    "load_address": "0x801471b8",
+    "us_address": "0x801472e4",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CHOPPER",
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+   "function": {
+    "name": "ChopperBeginAttackRun",
+    "guest_name": "sf_ChopperBeginAttackRun",
+    "address": "0x80147e64",
+    "size": 1396,
+    "target_sha256": "e77162c15da602ea50728299ed1a7f5daf497fc14e45513d9677d0af27480dfb",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "f7628625eb1e24a7bbe5864a9212f5cdde131acb633922b4cb92d1ce7cab1a9e",
+    "guest_source": "src/xport/overlays/chopper/counterparts.c",
+    "guest_body_sha256": "8f409354089edf2e0448ba8eff47b4428c87b9d1db68d2d81ab61c027834b886",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_chopper_object",
+      "address": "0x8014c600",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_light_8014BA84",
+      "address": "0x8014c604",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_light_range_8014BA9C",
+      "address": "0x8014c61c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_target_8014BAD4",
+      "address": "0x8014c654",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_dir_8014BAE4",
+      "address": "0x8014c664",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_ground_8014BAF4",
+      "address": "0x8014c674",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_gun_base_8014BB04",
+      "address": "0x8014c684",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_gun_end_8014BB14",
+      "address": "0x8014c694",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_gun_dir_8014BB24",
+      "address": "0x8014c6a4",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_alt_8014BB90",
+      "address": "0x8014c710",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_alt_8014BB94",
+      "address": "0x8014c714",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_alt_8014BB98",
+      "address": "0x8014c718",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_alt_8014BB9C",
+      "address": "0x8014c71c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_alt_8014BBA0",
+      "address": "0x8014c720",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_alt_8014BBA4",
+      "address": "0x8014c724",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_alt_8014BBA8",
+      "address": "0x8014c728",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_range_8014BBAC",
+      "address": "0x8014c72c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_path_start_8014BBB0",
+      "address": "0x8014c730",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_radius_8014BBB4",
+      "address": "0x8014c734",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_radius_8014BBB8",
+      "address": "0x8014c738",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_radius_8014BBBC",
+      "address": "0x8014c73c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_armor_8014BBC8",
+      "address": "0x8014c748",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_armor_steps_8014BBCC",
+      "address": "0x8014c74c",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_mode_8014BBF4",
+      "address": "0x8014c774",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_placed_8014BBFC",
+      "address": "0x8014c77c",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_origin",
+      "address": "0x8014c780",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_param_8014AFBC",
+      "address": "0x8014bb3c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_byte_8014AFDA",
+      "address": "0x8014bb5a",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_gObjPlayer_80116B9C",
+      "address": "0x80117784",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x8011695c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gObjectives",
+      "address": "0x80117584",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_chopper_SysExeTickQueueTimer",
+      "address": "0x80016db0"
+     },
+     {
+      "name": "sf_chopper_InterfaceSetRadarWorldRadius",
+      "address": "0x8003b944"
+     },
+     {
+      "name": "sf_chopper_WeaponReplace",
+      "address": "0x80046260"
+     },
+     {
+      "name": "sf_chopper_EGSMathFIXMul",
+      "address": "0x800c72fc"
+     },
+     {
+      "name": "sf_chopper_EGSFrameUpdateHierarchy",
+      "address": "0x800c7d2c"
+     },
+     {
+      "name": "sf_chopper_EGSDisplayFlashlightInit",
+      "address": "0x800cdd14"
+     },
+     {
+      "name": "sf_chopper_EGSDisplayFlashlightFrame",
+      "address": "0x800cdd4c"
+     },
+     {
+      "name": "sf_chopper_EGSDisplayFlashlightParams",
+      "address": "0x800cdd60"
+     },
+     {
+      "name": "sf_chopper_GetDistancePointToPoint",
+      "address": "0x800e0cf8"
+     },
+     {
+      "name": "sf_chopper_VectorGetAngleFromXZPlane",
+      "address": "0x800e16d8"
+     },
+     {
+      "name": "sf_chopper_ratan2",
+      "address": "0x800ecdac"
+     },
+     {
+      "name": "ChopperStartTimer",
+      "address": "0x80147978"
+     },
+     {
+      "name": "ChopperResumeState",
+      "address": "0x801478b0"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "CHOPPER",
+    "name": "ChopperUpdateFlight",
+    "address": "0x801483d8",
+    "size": 6628,
+    "file_offset": 4640,
+    "file_sha256": "128cb90b69a93bf9b77af9a56776e535043ed1ac4b9e8b693c5927b7fc0767cc",
+    "target_sha256": "8b3ae551281ebb5cb8aebfd7f1ac32ab1b3c8ab3eeb7174e88a6b4c1d05c1c77",
+    "load_address": "0x801471b8",
+    "us_address": "0x80147858",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CHOPPER",
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+   "function": {
+    "name": "ChopperUpdateFlight",
+    "guest_name": "sf_ChopperUpdateFlight",
+    "address": "0x801483d8",
+    "size": 6628,
+    "target_sha256": "8b3ae551281ebb5cb8aebfd7f1ac32ab1b3c8ab3eeb7174e88a6b4c1d05c1c77",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "31e5f2f7d702449ab8d655e86fbd233a82d07ab530b6c94dbe06e784fa892522",
+    "guest_source": "src/xport/overlays/chopper/counterparts.c",
+    "guest_body_sha256": "29a1d2d569c52eabe2855deb61a75667a040d455405b36e975e5167320a9b467",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_chupd_zero_801469C0",
+      "address": "0x80147544",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_object_8014BA80",
+      "address": "0x8014c600",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_light_8014BA84",
+      "address": "0x8014c604",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_player_80116B9C",
+      "address": "0x80117784",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_objinfo_80115CCC",
+      "address": "0x8011695c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_objectives_8011699C",
+      "address": "0x80117584",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_lightframe_8014AFBC",
+      "address": "0x8014bb3c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_gunframe_8014AFC0",
+      "address": "0x8014bb40",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_up_8014AFCD",
+      "address": "0x8014bb4d",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chupd_lit_8014AFCE",
+      "address": "0x8014bb4e",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chupd_hit_8014AFD1",
+      "address": "0x8014bb51",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chupd_facing_8014AFD2",
+      "address": "0x8014bb52",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chupd_strafed_8014AFD3",
+      "address": "0x8014bb53",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chupd_run_8014AFD4",
+      "address": "0x8014bb54",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chupd_arrived_8014AFD5",
+      "address": "0x8014bb55",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chupd_hover_8014AFD6",
+      "address": "0x8014bb56",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chupd_leave_8014AFD7",
+      "address": "0x8014bb57",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chupd_dive_8014AFD8",
+      "address": "0x8014bb58",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chupd_stay_8014AFDA",
+      "address": "0x8014bb5a",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chupd_moving_8014BA20",
+      "address": "0x8014c5a0",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chupd_boxa_8014BA30",
+      "address": "0x8014c5b0",
+      "size": 32,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_boxb_8014BA50",
+      "address": "0x8014c5d0",
+      "size": 32,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_spots_8014BA70",
+      "address": "0x8014c5f0",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_ppos_8014BAD4",
+      "address": "0x8014c654",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_dir_8014BAE4",
+      "address": "0x8014c664",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_gunpos_8014BB04",
+      "address": "0x8014c684",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_gundir_8014BB24",
+      "address": "0x8014c6a4",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_gunrot_8014BB34",
+      "address": "0x8014c6b4",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_spot_8014BB54",
+      "address": "0x8014c6d4",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_spotdir_8014BB64",
+      "address": "0x8014c6e4",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_heat_8014BB84",
+      "address": "0x8014c704",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_radius_8014BB8C",
+      "address": "0x8014c70c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_alt0_8014BB90",
+      "address": "0x8014c710",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_lightalt_8014BB94",
+      "address": "0x8014c714",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_lowalt_8014BB98",
+      "address": "0x8014c718",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_cruise_8014BB9C",
+      "address": "0x8014c71c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_climb_8014BBA0",
+      "address": "0x8014c720",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_bankalt_8014BBA8",
+      "address": "0x8014c728",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_far_8014BBAC",
+      "address": "0x8014c72c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_speed_8014BBB0",
+      "address": "0x8014c730",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_divespd_8014BBB4",
+      "address": "0x8014c734",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_divemax_8014BBB8",
+      "address": "0x8014c738",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_farspd_8014BBBC",
+      "address": "0x8014c73c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_curspd_8014BBC0",
+      "address": "0x8014c740",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_vspd_8014BBC4",
+      "address": "0x8014c744",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_started_8014BBDC",
+      "address": "0x8014c75c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_nspots_8014BBE4",
+      "address": "0x8014c764",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_spotid_8014BBE8",
+      "address": "0x8014c768",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_wait_8014BBEC",
+      "address": "0x8014c76c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_song_8014BBF0",
+      "address": "0x8014c770",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_mode_8014BBF4",
+      "address": "0x8014c774",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chupd_side_8014BBF8",
+      "address": "0x8014c778",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chupd_pos_8014BC00",
+      "address": "0x8014c780",
+      "size": 16,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_chupd_GetFuzzyXZDistance",
+      "address": "0x800e0db4"
+     },
+     {
+      "name": "sf_chupd_ratan2",
+      "address": "0x800ecdac"
+     },
+     {
+      "name": "sf_chupd_VectorNormal",
+      "address": "0x800c77bc"
+     },
+     {
+      "name": "sf_chupd_FIXMul",
+      "address": "0x800c72fc"
+     },
+     {
+      "name": "sf_chupd_IsIntersectXZPoint2UnrotBox",
+      "address": "0x800e3274"
+     },
+     {
+      "name": "sf_chupd_VectorGetAngleFromXZPlane",
+      "address": "0x800e16d8"
+     },
+     {
+      "name": "sf_chupd_rand",
+      "address": "0x800ed57c"
+     },
+     {
+      "name": "sf_chupd_VectorRotateYXZ",
+      "address": "0x800e1464"
+     },
+     {
+      "name": "sf_chupd_MovementGobjLookAtPoint",
+      "address": "0x80048764"
+     },
+     {
+      "name": "sf_chupd_GetXZDistance",
+      "address": "0x800e0d54"
+     },
+     {
+      "name": "sf_chupd_FlashlightOn",
+      "address": "0x800cdd70"
+     },
+     {
+      "name": "sf_chupd_FlashlightOff",
+      "address": "0x800cddcc"
+     },
+     {
+      "name": "ChopperAimAtPoint",
+      "address": "0x801475f8"
+     },
+     {
+      "name": "ChopperStartGenerator13",
+      "address": "0x8014768c"
+     },
+     {
+      "name": "ChopperStopChannel13",
+      "address": "0x801476d0"
+     },
+     {
+      "name": "ChopperSetObjectFlags",
+      "address": "0x80147aac"
+     },
+     {
+      "name": "ChopperCheckGenerator",
+      "address": "0x80147b08"
+     },
+     {
+      "name": "memset",
+      "address": "0x800ed56c"
+     }
+    ],
+    "inline_helpers": [
+     {
+      "name": "ChopperSpotFromObject",
+      "native_body_sha256": "80932cefc3ad9c1d449ed1071d2918c6de7938f2a05003d6c1089e76f30b7cb8",
+      "guest_body_sha256": "43e82823d7563d1ad2682a0a2eb9524f90181dd851241cf90e27361f4563b29a"
+     }
+    ],
+    "forced_match": [
+     "shaping_local"
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "CHOPPER",
+    "name": "ChopperTrackTarget",
+    "address": "0x80149dbc",
+    "size": 1836,
+    "file_offset": 11268,
+    "file_sha256": "128cb90b69a93bf9b77af9a56776e535043ed1ac4b9e8b693c5927b7fc0767cc",
+    "target_sha256": "11236dff6b20613c4bdb2aa77603888f7b4f0ac21ba5b4de3cd49f8874dfcc12",
+    "load_address": "0x801471b8",
+    "us_address": "0x8014923c",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CHOPPER",
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+   "function": {
+    "name": "ChopperTrackTarget",
+    "guest_name": "sf_ChopperTrackTarget",
+    "address": "0x80149dbc",
+    "size": 1836,
+    "target_sha256": "11236dff6b20613c4bdb2aa77603888f7b4f0ac21ba5b4de3cd49f8874dfcc12",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "803488e65f9a32d4579a1e17ca10e6adce8e2b0e005be82acb3b4d990f8ea3a2",
+    "guest_source": "src/xport/overlays/chopper/counterparts.c",
+    "guest_body_sha256": "0531c3eac17da941c4c3c161edf4f2024be629b2d9127b553e038d6a4f27b2ca",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_chopper_object",
+      "address": "0x8014c600",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_gun_flash_8014BA20",
+      "address": "0x8014c5a0",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_target_8014BAD4",
+      "address": "0x8014c654",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_aim",
+      "address": "0x8014c664",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_ground_8014BAF4",
+      "address": "0x8014c674",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_gun_base_8014BB04",
+      "address": "0x8014c684",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_gun_end_8014BB14",
+      "address": "0x8014c694",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_gun_dir_8014BB24",
+      "address": "0x8014c6a4",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_rotor_8014BB44",
+      "address": "0x8014c6c4",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_rotor_8014BB74",
+      "address": "0x8014c6f4",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_gun_heat_8014BB84",
+      "address": "0x8014c704",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_alt_8014BB94",
+      "address": "0x8014c714",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_mode_8014BBF4",
+      "address": "0x8014c774",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_origin",
+      "address": "0x8014c780",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_param_8014AFBC",
+      "address": "0x8014bb3c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_param_8014AFC0",
+      "address": "0x8014bb40",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_param_8014AFC4",
+      "address": "0x8014bb44",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_param_8014AFC8",
+      "address": "0x8014bb48",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_firing_8014AFCC",
+      "address": "0x8014bb4c",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_byte_8014AFCD",
+      "address": "0x8014bb4d",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_searching_8014AFCE",
+      "address": "0x8014bb4e",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_byte_8014AFD8",
+      "address": "0x8014bb58",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_close_8014AFD9",
+      "address": "0x8014bb59",
+      "size": 1,
+      "access_width": 1
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_chopper_EGSMathFIXMul",
+      "address": "0x800c72fc"
+     },
+     {
+      "name": "sf_chopper_GTEMath_VectorNormal",
+      "address": "0x800c77bc"
+     },
+     {
+      "name": "sf_chopper_VectorScaleDownByPowerOf2",
+      "address": "0x800da6e8"
+     },
+     {
+      "name": "sf_chopper_EGSFrameSetRotationParentYXZ",
+      "address": "0x800dca70"
+     },
+     {
+      "name": "sf_chopper_EGSFrameLookAtPoint",
+      "address": "0x800ddf3c"
+     },
+     {
+      "name": "sf_chopper_GetFuzzyXZDistancePoint2Point",
+      "address": "0x800e0db4"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "CHOPPER",
+    "name": "ChopperFireGun",
+    "address": "0x8014a4e8",
+    "size": 344,
+    "file_offset": 13104,
+    "file_sha256": "128cb90b69a93bf9b77af9a56776e535043ed1ac4b9e8b693c5927b7fc0767cc",
+    "target_sha256": "52c49a23cd5e5c25374ffdf5be1134dcd1de02e983fd30fb5cb53cf49c8b2ea0",
+    "load_address": "0x801471b8",
+    "us_address": "0x80149968",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CHOPPER",
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+   "function": {
+    "name": "ChopperFireGun",
+    "guest_name": "sf_ChopperFireGun",
+    "address": "0x8014a4e8",
+    "size": 344,
+    "target_sha256": "52c49a23cd5e5c25374ffdf5be1134dcd1de02e983fd30fb5cb53cf49c8b2ea0",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "8f26c74793d77310ba475072030c04bbb4017e5c8ec0f4fcea93ec4ab0aa6767",
+    "guest_source": "src/xport/overlays/chopper/leaves.c",
+    "guest_body_sha256": "36eafa2e4be2c9ff51c355420e7fc26f42fb114e6c2d87fc78d7b4c25fb34665",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_chopper_byte_8014AFDB",
+      "address": "0x8014bb5b",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_half_8014AFDC",
+      "address": "0x8014bb5c",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_chopper_timer_8014B9FC",
+      "address": "0x8014c57c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_word_8010C658",
+      "address": "0x8010d170",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_flags_80116A88",
+      "address": "0x80117670",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_object",
+      "address": "0x8014c600",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_aim",
+      "address": "0x8014c664",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "GameSysIsTime",
+      "address": "0x8001705c"
+     },
+     {
+      "name": "sub_800CCC08",
+      "address": "0x800cd230"
+     },
+     {
+      "name": "sub_80046A3C",
+      "address": "0x80047098"
+     },
+     {
+      "name": "sub_80069CB0",
+      "address": "0x8006a30c"
+     },
+     {
+      "name": "BulletTextureGet",
+      "address": "0x8003a624"
+     },
+     {
+      "name": "EGSDisplayRegisterDamage",
+      "address": "0x800cd3f8"
+     },
+     {
+      "name": "DamageTerrain",
+      "address": "0x8006a09c"
+     },
+     {
+      "name": "sub_8006BC98",
+      "address": "0x8006c2f4"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "CHOPPER",
+    "name": "ChopperTargeting",
+    "address": "0x8014a640",
+    "size": 1120,
+    "file_offset": 13448,
+    "file_sha256": "128cb90b69a93bf9b77af9a56776e535043ed1ac4b9e8b693c5927b7fc0767cc",
+    "target_sha256": "2e965538bd3e44aa083dd287f33d5dbe445c45b9ba52a2871f4efde9a774a9d0",
+    "load_address": "0x801471b8",
+    "us_address": "0x80149ac0",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CHOPPER",
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+   "function": {
+    "name": "ChopperTargeting",
+    "guest_name": "sf_ChopperTargeting",
+    "address": "0x8014a640",
+    "size": 1120,
+    "target_sha256": "2e965538bd3e44aa083dd287f33d5dbe445c45b9ba52a2871f4efde9a774a9d0",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "d0604091b60fa4b81965c7a4a9a4e13402524e35422641761ecd039007b8e9c6",
+    "guest_source": "src/xport/overlays/chopper/counterparts.c",
+    "guest_body_sha256": "9448638dae700feb59a4da97fea62800118f90e4bed8a0cb193bdbf97121dfb0",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_chopper_object",
+      "address": "0x8014c600",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_target_8014BAD4",
+      "address": "0x8014c654",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_gun_base_8014BB04",
+      "address": "0x8014c684",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_gun_dir_8014BB24",
+      "address": "0x8014c6a4",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_gun_rot_8014BB34",
+      "address": "0x8014c6b4",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_gun_heat_8014BB84",
+      "address": "0x8014c704",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_firing_8014AFCC",
+      "address": "0x8014bb4c",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_byte_8014AFCD",
+      "address": "0x8014bb4d",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_byte_8014AFD8",
+      "address": "0x8014bb58",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_close_8014AFD9",
+      "address": "0x8014bb59",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_byte_8014AFDB",
+      "address": "0x8014bb5b",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_damage_8014AFDC",
+      "address": "0x8014bb5c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_word_8010C658",
+      "address": "0x8010d170",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x8011695c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_player_id_80116AB0",
+      "address": "0x8011769c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_losBlocker_801168F0",
+      "address": "0x801174d8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_gObjPlayer_80116B9C",
+      "address": "0x80117784",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_chopper_LOSPoint2Point",
+      "address": "0x8003aa68"
+     },
+     {
+      "name": "sf_chopper_EGSMathFIXMul",
+      "address": "0x800c72fc"
+     },
+     {
+      "name": "sf_chopper_GTEMath_VectorNormal",
+      "address": "0x800c77bc"
+     },
+     {
+      "name": "sf_chopper_GetFuzzyDistancePoint2Point",
+      "address": "0x800e0e3c"
+     },
+     {
+      "name": "sf_chopper_AngleToVectorYX",
+      "address": "0x800e1ac0"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "CHOPPER",
+    "name": "ChopperPickAttack",
+    "address": "0x8014aaa0",
+    "size": 396,
+    "file_offset": 14568,
+    "file_sha256": "128cb90b69a93bf9b77af9a56776e535043ed1ac4b9e8b693c5927b7fc0767cc",
+    "target_sha256": "c20ce465c53de4f1e1176cb07bd9f1d1f2fa96733e9c259ddaa144a783a82c97",
+    "load_address": "0x801471b8",
+    "us_address": "0x80149f20",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CHOPPER",
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+   "function": {
+    "name": "ChopperPickAttack",
+    "guest_name": "sf_ChopperPickAttack",
+    "address": "0x8014aaa0",
+    "size": 396,
+    "target_sha256": "c20ce465c53de4f1e1176cb07bd9f1d1f2fa96733e9c259ddaa144a783a82c97",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "6e1a9d822b178c4a772dae3f93bef6a54c699601d69deb46922a0dde8e5bf282",
+    "guest_source": "src/xport/overlays/chopper/counterparts.c",
+    "guest_body_sha256": "d05443bc924d8a90cd16953c1a8d040c4fcfd10c9595c9c58ae5cbc535baba84",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_chopper_object",
+      "address": "0x8014c600",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_started_8014BBDC",
+      "address": "0x8014c75c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_mode_8014BBF4",
+      "address": "0x8014c774",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_timer_8014BBEC",
+      "address": "0x8014c76c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_byte_8014AFCF",
+      "address": "0x8014bb4f",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_byte_8014AFD0",
+      "address": "0x8014bb50",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_byte_8014AFD1",
+      "address": "0x8014bb51",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_byte_8014AFD3",
+      "address": "0x8014bb53",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_byte_8014AFD4",
+      "address": "0x8014bb54",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_byte_8014AFD5",
+      "address": "0x8014bb55",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_byte_8014AFD6",
+      "address": "0x8014bb56",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_byte_8014AFD7",
+      "address": "0x8014bb57",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_byte_8014AFD8",
+      "address": "0x8014bb58",
+      "size": 1,
+      "access_width": 1
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "ChopperStartGenerator13",
+      "address": "0x8014768c"
+     },
+     {
+      "name": "sf_chopper_rand",
+      "address": "0x800ed57c"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "CHOPPER",
+    "name": "ChopperSpawnEffect",
+    "address": "0x8014ac2c",
+    "size": 168,
+    "file_offset": 14964,
+    "file_sha256": "128cb90b69a93bf9b77af9a56776e535043ed1ac4b9e8b693c5927b7fc0767cc",
+    "target_sha256": "6709a238b86a2b5154cdd27d624850041061edc9d6dd64cfefa65ca9c237d723",
+    "load_address": "0x801471b8",
+    "us_address": "0x8014a0ac",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CHOPPER",
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+   "function": {
+    "name": "ChopperSpawnEffect",
+    "guest_name": "sf_ChopperSpawnEffect",
+    "address": "0x8014ac2c",
+    "size": 168,
+    "target_sha256": "6709a238b86a2b5154cdd27d624850041061edc9d6dd64cfefa65ca9c237d723",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "2343f37d27e12e090c9a706fd84ebf2b730b1fd7b61d3ee94566e159cee77859",
+    "guest_source": "src/xport/overlays/chopper/leaves.c",
+    "guest_body_sha256": "933f3f0b14d60739d7ade7ec9639b0b3213d0f1a5cd9e5c39da403769cf58627",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_chopper_byte_8014AFCD",
+      "address": "0x8014bb4d",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chopper_flags_80116A88",
+      "address": "0x80117670",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_object",
+      "address": "0x8014c600",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_data_8014BC00",
+      "address": "0x8014c780",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_data_8010B780",
+      "address": "0x8010c298",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sub_8004FB1C",
+      "address": "0x80050178"
+     },
+     {
+      "name": "sub_8004F6DC",
+      "address": "0x8004fd38"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "CHOPPER",
+    "name": "ChopperDestroyObjective",
+    "address": "0x8014acd4",
+    "size": 336,
+    "file_offset": 15132,
+    "file_sha256": "128cb90b69a93bf9b77af9a56776e535043ed1ac4b9e8b693c5927b7fc0767cc",
+    "target_sha256": "1da2f1cb0fae99428c3decb0eaca10d852a8ed9f3baef9c1034788617b77a3a8",
+    "load_address": "0x801471b8",
+    "us_address": "0x8014a154",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CHOPPER",
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+   "function": {
+    "name": "ChopperDestroyObjective",
+    "guest_name": "sf_ChopperDestroyObjective",
+    "address": "0x8014acd4",
+    "size": 336,
+    "target_sha256": "1da2f1cb0fae99428c3decb0eaca10d852a8ed9f3baef9c1034788617b77a3a8",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "f0218687328a639955fa1d970eff44f704d47d66aceb12edea1eec59611658da",
+    "guest_source": "src/xport/overlays/chopper/leaves.c",
+    "guest_body_sha256": "d2fcb99bdaf02b6aa858a185a4da8e2bcdf5fb2fb897d2730bf08efbb262971f",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x8011695c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsModelInfo",
+      "address": "0x80117780",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gObjectives",
+      "address": "0x80117584",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_byte_8014AFDA",
+      "address": "0x8014bb5a",
+      "size": 1,
+      "access_width": 1
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sub_8006C620",
+      "address": "0x8006cc7c"
+     },
+     {
+      "name": "SysExeTickQueueTimer",
+      "address": "0x80016db0"
+     },
+     {
+      "name": "ChopperStartTimer",
+      "address": "0x80147978"
+     },
+     {
+      "name": "ChopperTimerTick",
+      "address": "0x801479fc"
+     },
+     {
+      "name": "LevelObjectiveAdd",
+      "address": "0x80018460"
+     },
+     {
+      "name": "LevelObjectiveComplete",
+      "address": "0x800181a8"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "CHOPPER",
+    "name": "ChopperStopAll",
+    "address": "0x8014ae24",
+    "size": 32,
+    "file_offset": 15468,
+    "file_sha256": "128cb90b69a93bf9b77af9a56776e535043ed1ac4b9e8b693c5927b7fc0767cc",
+    "target_sha256": "86b8ea4f140e3ba9e24f9ab8c1a1b9ff752f112ccfb4151f446288704e1454f1",
+    "load_address": "0x801471b8",
+    "us_address": "0x8014a2a4",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CHOPPER",
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+   "function": {
+    "name": "ChopperStopAll",
+    "guest_name": "sf_ChopperStopAll",
+    "address": "0x8014ae24",
+    "size": 32,
+    "target_sha256": "86b8ea4f140e3ba9e24f9ab8c1a1b9ff752f112ccfb4151f446288704e1454f1",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "3572fe3e727996fd10c9360be5fc4f45bc046047ff1e6f719479a19551b4d40c",
+    "guest_source": "src/xport/overlays/chopper/leaves.c",
+    "guest_body_sha256": "eb7892bec4816b3dfb12790deba10e84ee4c9bff3a9519f31118175cb5f1669b",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [],
+    "external_functions": [
+     {
+      "name": "ChopperStopChannels",
+      "address": "0x80147710"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "CHOPPER",
+    "name": "ChopperDamageObject",
+    "address": "0x8014ae44",
+    "size": 116,
+    "file_offset": 15500,
+    "file_sha256": "128cb90b69a93bf9b77af9a56776e535043ed1ac4b9e8b693c5927b7fc0767cc",
+    "target_sha256": "8713ee0467b1dbe545a942005efe57164757d05c448ba480cea884a58f6df10a",
+    "load_address": "0x801471b8",
+    "us_address": "0x8014a2c4",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CHOPPER",
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+   "function": {
+    "name": "ChopperDamageObject",
+    "guest_name": "sf_ChopperDamageObject",
+    "address": "0x8014ae44",
+    "size": 116,
+    "target_sha256": "8713ee0467b1dbe545a942005efe57164757d05c448ba480cea884a58f6df10a",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "36eac39d548bd3b9afd014fd0f34db2d12892556c8d4f40edabd6c9addd23c68",
+    "guest_source": "src/xport/overlays/chopper/leaves.c",
+    "guest_body_sha256": "672051112879d0d99190e17835f1253f505c1151a42ffd58ddd4aabb27564090",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x8011695c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_half_80116AB0",
+      "address": "0x8011769c",
+      "size": 2,
+      "access_width": 2
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sub_80069CB0",
+      "address": "0x8006a30c"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "CHOPPER",
+    "name": "ChopperGetWord",
+    "address": "0x8014aeb8",
+    "size": 16,
+    "file_offset": 15616,
+    "file_sha256": "128cb90b69a93bf9b77af9a56776e535043ed1ac4b9e8b693c5927b7fc0767cc",
+    "target_sha256": "20dce1d359a5f10b2f0f4931b6691f03c252673292e99647cea443123861f86a",
+    "load_address": "0x801471b8",
+    "us_address": "0x8014a338",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CHOPPER",
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+   "function": {
+    "name": "ChopperGetWord",
+    "guest_name": "sf_ChopperGetWord",
+    "address": "0x8014aeb8",
+    "size": 16,
+    "target_sha256": "20dce1d359a5f10b2f0f4931b6691f03c252673292e99647cea443123861f86a",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "594fb62388481d4bdcb8967a3671374b580e6555b6781c816593c70ab94c4223",
+    "guest_source": "src/xport/overlays/chopper/leaves.c",
+    "guest_body_sha256": "e58ee44dfc5af1aec5fbdcece80197d53c6a6aa85c585c9da067588466badd8e",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_chopper_word_8014AF78",
+      "address": "0x8014baf8",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": []
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "CHOPPER",
+    "name": "iChopperLevelInit",
+    "address": "0x8014aec8",
+    "size": 1008,
+    "file_offset": 15632,
+    "file_sha256": "128cb90b69a93bf9b77af9a56776e535043ed1ac4b9e8b693c5927b7fc0767cc",
+    "target_sha256": "cc909f812e93709cb9c7da9903dfbe7d0d52bc87d132cedf2cd7e03bac090ce0",
+    "load_address": "0x801471b8",
+    "us_address": "0x8014a348",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CHOPPER",
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+   "function": {
+    "name": "iChopperLevelInit",
+    "guest_name": "sf_iChopperLevelInit",
+    "address": "0x8014aec8",
+    "size": 1008,
+    "target_sha256": "cc909f812e93709cb9c7da9903dfbe7d0d52bc87d132cedf2cd7e03bac090ce0",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "b0f0bedd1f82470764ac67e1eeaf2f3e78b58d55f18c7bbefd04231824a216d7",
+    "guest_source": "src/xport/overlays/chopper/counterparts.c",
+    "guest_body_sha256": "a444afdb3b4f8fdb1ad66ff564dbaaefd21c852a1f3166f88da519d9340dfe2e",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_chinit_fog_8014B990",
+      "address": "0x8014c510",
+      "size": 64,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_anim_8014AF7C",
+      "address": "0x8014bafc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_frames_8014AF80",
+      "address": "0x8014bb00",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_word_8014B9D0",
+      "address": "0x8014c550",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_timers_8014AF90",
+      "address": "0x8014bb10",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_pt_8014BA30",
+      "address": "0x8014c5b0",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_pt_8014BA40",
+      "address": "0x8014c5c0",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_pt_8014BA50",
+      "address": "0x8014c5d0",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_pt_8014BA60",
+      "address": "0x8014c5e0",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_lights_8014BA70",
+      "address": "0x8014c5f0",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_w_8014BB84",
+      "address": "0x8014c704",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_w_8014BB88",
+      "address": "0x8014c708",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_w_8014BB8C",
+      "address": "0x8014c70c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_w_8014BB90",
+      "address": "0x8014c710",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_w_8014BB9C",
+      "address": "0x8014c71c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_w_8014BBA0",
+      "address": "0x8014c720",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_w_8014BBA4",
+      "address": "0x8014c724",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_w_8014BBA8",
+      "address": "0x8014c728",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_w_8014BBAC",
+      "address": "0x8014c72c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_w_8014BBBC",
+      "address": "0x8014c73c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_w_8014BBC0",
+      "address": "0x8014c740",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_w_8014BBC4",
+      "address": "0x8014c744",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_w_8014BBC8",
+      "address": "0x8014c748",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_w_8014BBDC",
+      "address": "0x8014c75c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_w_8014BBE0",
+      "address": "0x8014c760",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_w_8014BBE4",
+      "address": "0x8014c764",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_w_8014BBE8",
+      "address": "0x8014c768",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_w_8014BBEC",
+      "address": "0x8014c76c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_w_8014BBF0",
+      "address": "0x8014c770",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_w_8014BBF4",
+      "address": "0x8014c774",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_b_8014AFCC",
+      "address": "0x8014bb4c",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chinit_b_8014AFCD",
+      "address": "0x8014bb4d",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chinit_b_8014AFCE",
+      "address": "0x8014bb4e",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chinit_b_8014AFCF",
+      "address": "0x8014bb4f",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chinit_b_8014AFD0",
+      "address": "0x8014bb50",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chinit_b_8014AFD1",
+      "address": "0x8014bb51",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chinit_b_8014AFD2",
+      "address": "0x8014bb52",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chinit_b_8014BBF8",
+      "address": "0x8014c778",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chinit_b_8014AFD4",
+      "address": "0x8014bb54",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chinit_b_8014AFD5",
+      "address": "0x8014bb55",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chinit_b_8014AFD6",
+      "address": "0x8014bb56",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chinit_b_8014AFD7",
+      "address": "0x8014bb57",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chinit_b_8014AFD8",
+      "address": "0x8014bb58",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chinit_b_8014AFD9",
+      "address": "0x8014bb59",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chinit_b_8014AFDA",
+      "address": "0x8014bb5a",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "particleBreathFlag",
+      "address": "0x80117688",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_chinit_objectives_8011699C",
+      "address": "0x80117584",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_status_text",
+      "address": "0x801174bc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chopper_text_8014AF5C",
+      "address": "0x8014badc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_count_80116A5C",
+      "address": "0x80117644",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x8011695c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsModelInfo",
+      "address": "0x80117780",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chinit_dmgfx_80116A20",
+      "address": "0x80117608",
+      "size": 2,
+      "access_width": 2
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_chinit_RegisterFogScrim",
+      "address": "0x800ce170"
+     },
+     {
+      "name": "sf_chinit_InitTextureAnimation",
+      "address": "0x800ccdec"
+     },
+     {
+      "name": "sf_chinit_SaveObjectivesNTimersReinit",
+      "address": "0x80092854"
+     },
+     {
+      "name": "sf_chinit_LevelObjectiveAdd",
+      "address": "0x80018460"
+     },
+     {
+      "name": "sf_chinit_DamageSetDestroyedCallback",
+      "address": "0x80068d50"
+     },
+     {
+      "name": "sf_chinit_SetCallback8001746C",
+      "address": "0x800179e8"
+     },
+     {
+      "name": "sf_chinit_UseSetComputerCallback",
+      "address": "0x8008e364"
+     },
+     {
+      "name": "sf_chinit_SetUseStringCallback",
+      "address": "0x8008c3e0"
+     },
+     {
+      "name": "ChopperDestroyObjective",
+      "address": "0x8014acd4"
+     },
+     {
+      "name": "ChopperStopAll",
+      "address": "0x8014ae24"
+     },
+     {
+      "name": "ChopperDamageObject",
+      "address": "0x8014ae44"
+     },
+     {
+      "name": "ChopperGetWord",
+      "address": "0x8014aeb8"
+     },
+     {
+      "name": "ChopperBeginAttackRun",
+      "address": "0x80147e64"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "CHOPPER",
+    "name": "CHOPPERObjDispatch",
+    "address": "0x8014b2b8",
+    "size": 1336,
+    "file_offset": 16640,
+    "file_sha256": "128cb90b69a93bf9b77af9a56776e535043ed1ac4b9e8b693c5927b7fc0767cc",
+    "target_sha256": "265b3c7a83fc8af082d22664fe955edc4081be64ee094e531d3ad71e9b556707",
+    "load_address": "0x801471b8",
+    "us_address": "0x8014a738",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CHOPPER",
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+   "function": {
+    "name": "CHOPPERObjDispatch",
+    "guest_name": "sf_CHOPPERObjDispatch",
+    "address": "0x8014b2b8",
+    "size": 1336,
+    "target_sha256": "265b3c7a83fc8af082d22664fe955edc4081be64ee094e531d3ad71e9b556707",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "0f827ae7b124ad20d6c3719435029f25948bf79678f7341a9ecccde7e258941b",
+    "guest_source": "src/xport/overlays/chopper/counterparts.c",
+    "guest_body_sha256": "c7539f2bad0f066c8adbd4164feb873a03101345d95e351baa79e5443e6e60e8",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_chdisp_object_8014BA80",
+      "address": "0x8014c600",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chdisp_heat_8014BB84",
+      "address": "0x8014c704",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chdisp_lastheat_8014BB88",
+      "address": "0x8014c708",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chdisp_steps_8014BBCC",
+      "address": "0x8014c74c",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chdisp_light_8014BA84",
+      "address": "0x8014c604",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chdisp_pos_8014BC00",
+      "address": "0x8014c780",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chdisp_explodir_8010B780",
+      "address": "0x8010c298",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chdisp_dir_8014BAE4",
+      "address": "0x8014c664",
+      "size": 12,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chdisp_objectives_8011699C",
+      "address": "0x80117584",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chdisp_start_8014BAC4",
+      "address": "0x8014c644",
+      "size": 16,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chdisp_player_80116B9C",
+      "address": "0x80117784",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chdisp_target_8014BAD4",
+      "address": "0x8014c654",
+      "size": 12,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chdisp_channel_8014BBF0",
+      "address": "0x8014c770",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chdisp_mode_8014BBF4",
+      "address": "0x8014c774",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_chdisp_flag_8014AFD3",
+      "address": "0x8014bb53",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_chdisp_placed_8014BBFC",
+      "address": "0x8014c77c",
+      "size": 1,
+      "access_width": 1
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_chdisp_update_80147858",
+      "address": "0x801483d8"
+     },
+     {
+      "name": "ChopperFireGun",
+      "address": "0x8014a4e8"
+     },
+     {
+      "name": "ChopperTrackTarget",
+      "address": "0x80149dbc"
+     },
+     {
+      "name": "ChopperPickAttack",
+      "address": "0x8014aaa0"
+     },
+     {
+      "name": "ChopperSpawnEffect",
+      "address": "0x8014ac2c"
+     },
+     {
+      "name": "sf_chdisp_NPCRemoveDead",
+      "address": "0x80060990"
+     },
+     {
+      "name": "sf_chdisp_SysSetSongVolPan",
+      "address": "0x8006c64c"
+     },
+     {
+      "name": "sf_chdisp_SysPostMessage",
+      "address": "0x800158e0"
+     },
+     {
+      "name": "sf_chdisp_EGSDisplayFlashlightOff",
+      "address": "0x800cddcc"
+     },
+     {
+      "name": "sf_chdisp_ParticleSmoke",
+      "address": "0x80050178"
+     },
+     {
+      "name": "sf_chdisp_EGSMathFIXMul",
+      "address": "0x800c72fc"
+     },
+     {
+      "name": "sf_chdisp_LevelObjectiveAdd",
+      "address": "0x80018460"
+     },
+     {
+      "name": "sf_chdisp_LevelDoEOL",
+      "address": "0x80017c14"
+     },
+     {
+      "name": "sf_chdisp_AimAtPoint",
+      "address": "0x801475f8"
+     },
+     {
+      "name": "sf_chdisp_ObjectInit",
+      "address": "0x80147b6c"
+     }
+    ],
+    "rodata": {
+     "address": "0x80147554",
+     "size": 164,
+     "target_sha256": "d23c2ce6e1c2403a6d58f5c70ce3206309a015efff86963703f9f2a69f8c9bc2",
+     "unowned_alignment_pad": {
+      "bytes": 4,
+      "reason": "The 41 destinations occupy 164 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump table."
+     }
+    }
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "CHOPPER",
+    "name": "ChopperParticleBreath",
+    "address": "0x8014b7f0",
+    "size": 712,
+    "file_offset": 17976,
+    "file_sha256": "128cb90b69a93bf9b77af9a56776e535043ed1ac4b9e8b693c5927b7fc0767cc",
+    "target_sha256": "1b1479fe499eca0ad4a21ee4f3021674219386942666aa1bcea8c9398d96cacf",
+    "load_address": "0x801471b8",
+    "us_address": "0x8014ac70",
+    "located": "unique_masked_copy"
+   },
+   "bank": "CHOPPER",
+   "header": "include/sf/overlay_chopper.h",
+   "header_sha256": "eb14a226f2ac3fd4998d97c107e99f68989910b6d509d843269cf64725dbee9b",
+   "function": {
+    "name": "ChopperParticleBreath",
+    "guest_name": "sf_ChopperParticleBreath",
+    "address": "0x8014b7f0",
+    "size": 712,
+    "target_sha256": "1b1479fe499eca0ad4a21ee4f3021674219386942666aa1bcea8c9398d96cacf",
+    "native_source": "src/overlays/chopper.c",
+    "native_body_sha256": "78c2e38bb248592373dd6f3a1bf9ea90372b9a2948c090de2504397c89dc82b7",
+    "guest_source": "src/xport/overlays/chopper/counterparts.c",
+    "guest_body_sha256": "177bcd99e539a2401614244cf5e6fb2d00a068aa5b86aa26bb50073434d6c152",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gPlayerOffset",
+      "address": "0x8011769c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gParticleSmokeSize",
+      "address": "0x80117564",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_breath_gameObjectsInfo",
+      "address": "0x8011695c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_breath_gSniperMode",
+      "address": "0x80116af0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_breath_textures_8010C254",
+      "address": "0x8010cd6c",
+      "size": 20,
+      "access_width": 2
+     },
+     {
+      "name": "sf_breath_particles_80137740",
+      "address": "0x801382c8",
+      "size": 16640,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_breath_LifeColorNoInfrared",
+      "address": "0x8004cc38"
+     },
+     {
+      "name": "sf_breath_iParticleExplosion",
+      "address": "0x8004f9d4"
+     },
+     {
+      "name": "sf_breath_AnimSide",
+      "address": "0x800d0664"
+     },
+     {
+      "name": "sf_breath_rand",
+      "address": "0x800ed57c"
+     },
+     {
+      "name": "sf_breath_SetSpriteTransparency",
+      "address": "0x800dedf4"
+     }
+    ]
+   }
+  }
+ ]
+}
